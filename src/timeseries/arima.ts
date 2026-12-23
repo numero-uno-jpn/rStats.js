@@ -9,7 +9,8 @@
 //   y_t    = alpha_t[0] + sum_k delta_k y_{t-k}       (delta from (1 - B)^d (1 - B^s)^D)
 // with the stationary ARMA covariance as the initial covariance of the ARMA block and kappa I (kappa = 1e6) for the
 // presample values (R's finite diffuse prior; log 2-4). Observations whose prediction variance is at least 1e4 (still
-// controlled by that prior) are left out of the likelihood. The innovations variance is concentrated out.
+// controlled by that prior) are left out of the likelihood. The prior's centre 0 makes the results depend on the level of
+// the series; where that shows, the filter runs without what the differencing removes (removedParts, 1.49.2). The innovations variance is concentrated out.
 
 import { checkSteps } from "../internal/integer.js";
 // generated: na-normalize.mjs (import)
@@ -416,7 +417,7 @@ function stationaryCovarianceDoubling(phi: readonly number[], theta: readonly nu
   return out;
 }
 
-interface FilterResult { ssq: number; sumlog: number; nu: number; resid: number[]; a: number[]; P: number[][]; }
+interface FilterResult { ssq: number; sumlog: number; nu: number; resid: number[]; a: number[]; P: number[][]; /** the observations in the likelihood */ counted: number[]; }
 
 /** Kalman filter of y (NaN missing) for the model; prediction variances in units of sigma2. */
 function kalman(y: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], kappa: number, light = false): FilterResult {
@@ -429,7 +430,7 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
   for (let i = 0; i < rd; i++) for (let j = 0; j < rd; j++) P[i * rd + j] = i < r && j < r ? P0[i]![j]! : i === j ? kappa : 0;
   const Rv = new Float64Array(r); Rv[0] = 1; for (let i = 1; i < r; i++) Rv[i] = theta[i - 1] ?? 0;
   // light (the objective's evaluations): without the residuals and the final state, whose arrays took much of the time
-  const n = y.length; const resid: number[] = light ? [] : new Array<number>(n).fill(NaN);
+  const n = y.length; const resid: number[] = light ? [] : new Array<number>(n).fill(NaN); const counted: number[] = [];
   let ssq = 0, sumlog = 0, nu = 0;
   // (T x)_i = phi_i x_0 + x_{i+1} (i < r); (T x)_r = x_0 + sum_k delta_k x_{r+k}; (T x)_{r+k} = x_{r+k-1}
   // applied to the vector x[off + stride * k], k = 0..rd-1, written to out[oo + ostride * i]
@@ -483,14 +484,14 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
     let F = PZ[0]!; for (let k = 0; k < nd; k++) F += PZ[r + k]! * dl[k]!;
     const v = yt - fc;
     if (!light) resid[t] = v / Math.sqrt(F);
-    if (F < 1e4) { ssq += (v * v) / F; sumlog += Math.log(F); nu++; }
+    if (F < 1e4) { ssq += (v * v) / F; sumlog += Math.log(F); nu++; if (!light) counted.push(t); }
     for (let k = 0; k < rd; k++) a[k]! += (PZ[k]! * v) / F;
     for (let i = 0; i < rd; i++) { const pi = PZ[i]! / F; for (let j = 0; j < rd; j++) P[i * rd + j]! -= pi * PZ[j]!; }
   }
   void M;
-  if (light) return { ssq, sumlog, nu, resid, a: [], P: [] };
+  if (light) return { ssq, sumlog, nu, resid, a: [], P: [], counted };
   const Pout: number[][] = []; for (let i = 0; i < rd; i++) Pout.push(Array.from(P.subarray(i * rd, (i + 1) * rd)));
-  return { ssq, sumlog, nu, resid, a: Array.from(a), P: Pout };
+  return { ssq, sumlog, nu, resid, a: Array.from(a), P: Pout, counted };
 }
 
 /** CSS residuals of the differenced series w (mean / regression already removed before differencing). */
@@ -548,9 +549,46 @@ function normalizeSeasonal(opt: ArimaOptions): { P: number; D: number; Q: number
   return { P: order[0]!, D: order[1]!, Q: order[2]!, s: Math.trunc(period) };
 }
 
-/** The differences of `v` at the lags of `delta` (a value with a missing one among them is missing) */
+/** The differences of `v` at the lags of `delta` (missing where a value they use, at a lag of coefficient not 0, is) */
 const differenced = (v: readonly number[], delta: readonly number[]): number[] =>
-  v.slice(delta.length).map((w, i) => delta.reduce((z, dk, k) => z - dk * v[i + delta.length - k - 1]!, w));
+  v.slice(delta.length).map((w, i) => delta.reduce((z, dk, k) => (dk === 0 ? z : z - dk * v[i + delta.length - k - 1]!), w));
+
+/**
+ * For each of `columns` the solution g of g_t = sum_k delta_k g_{t-k} (a sequence the differencing removes: a level, a
+ * trend, a seasonal pattern) that meets the column at the first of `rows` (rows without a missing value) that determine
+ * it, as many as there are lags. A column less its g has the same differences as the column, whatever its level.
+ * Directions that no row determines (a season never observed) stay at the level of the first row.
+ */
+function removedParts(columns: readonly (readonly number[])[], rows: readonly number[], n: number, delta: readonly number[]): number[][] {
+  const nd = delta.length, lags = delta.flatMap((dk, k) => (dk === 0 ? [] : [k]));
+  const extend = (start: readonly number[]): number[] => {
+    const g = start.slice(0, n);
+    for (let t = g.length; t < n; t++) { let v = 0; for (const k of lags) v += delta[k]! * g[t - k - 1]!; g.push(v); }
+    return g;
+  };
+  // (the level first: it is exact, and the rest is then of the size of the steps)
+  const level = columns.map((col) => col[rows[0]!]!);
+  let starts: number[][];
+  if (rows.length >= nd && rows[nd - 1] === nd - 1) starts = columns.map((col, c) => col.slice(0, nd).map((v) => v - level[c]!));
+  else {
+    // the first nd values as unknowns, from the rows by Gauss-Jordan elimination; a row that adds nothing is passed over
+    const basis = Array.from({ length: nd }, (_, j) => extend(Array.from({ length: nd }, (_, i) => (i === j ? 1 : 0))));
+    const solved: { pivot: number; row: number[] }[] = [];
+    for (const t of rows) {
+      if (solved.length === nd) break;
+      const row = [...basis.map((g) => g[t]!), ...columns.map((col, c) => col[t]! - level[c]!)];
+      const own = maxOf(row.slice(0, nd).map(Math.abs));
+      for (const { pivot, row: r } of solved) { const f = row[pivot]!; if (f !== 0) for (let j = 0; j < row.length; j++) row[j]! -= f * r[j]!; }
+      let pivot = 0; for (let j = 1; j < nd; j++) if (Math.abs(row[j]!) > Math.abs(row[pivot]!)) pivot = j;
+      if (!(Math.abs(row[pivot]!) > 1e-9 * own)) continue;
+      const by = row[pivot]!; for (let j = 0; j < row.length; j++) row[j]! /= by;
+      for (const { row: r } of solved) { const f = r[pivot]!; if (f !== 0) for (let j = 0; j < row.length; j++) r[j]! -= f * row[j]!; }
+      solved.push({ pivot, row });
+    }
+    starts = columns.map((_, c) => { const start = new Array<number>(nd).fill(0); for (const { pivot, row } of solved) start[pivot] = row[nd + c]!; return start; });
+  }
+  return starts.map((start, c) => extend(start).map((v) => v + level[c]!));
+}
 
 /**
  * Gram-Schmidt (twice, for the rounding) of the columns over the rows given: `norms` the length of each column's part
@@ -594,6 +632,11 @@ function regressorsIdentified(xreg: readonly (readonly number[])[], observed: re
 /**
  * Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's
  * `arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.
+ *
+ * A differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,
+ * through the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the
+ * log-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level
+ * otherwise; with `kappa` given it is always R's.
  *
  * @param xIn Numeric time series; missing observations are represented by `NaN`.
  * @param options See {@link ArimaOptions}.
@@ -673,9 +716,15 @@ export function arimaFields<T extends ArimaResult>(r: T): Omit<T, "scaledFit"> {
   return fields;
 }
 
-/** Internal, a key of arima's options: the ratio of the level to the steps from which the filter takes the level out,
- * where the residuals of the past levels are counted */
-export const FAR_LEVEL: unique symbol = Symbol("far level");
+/** The difference in the log-likelihood up to which the level of the series stays in the filter, as in R's */
+const LEVEL_LOGLIK = 0.01;
+
+/** The ratio of the level to the size of the differences beyond which it is always taken out (R's prior then moves the
+ * first state by a hundredth of a step or more) */
+const LEVEL_RATIO = 1e4;
+
+/** The share of the sum of squared residuals up to which those of the past levels are reported as R's */
+const LEVEL_SHARE = 0.01;
 
 function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const n = x.length;
@@ -725,70 +774,96 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   const regScales = new Array<number>(nreg).fill(1);
   // the coefficients of the free regressors as given, from those of the regressors the fit is made in
   let toOriginal: number[][] | undefined;
-  if (nreg > 0) {
-    const yy = differenced(x, delta); let XX = xreg.map((col) => differenced(col, delta));
-    const ok = yy.map((v, i) => !Number.isNaN(v) && XX.every((c) => !Number.isNaN(c[i]!)));
-    const rows = ok.map((v, i) => (v ? i : -1)).filter((i) => i >= 0), freeRegs = xreg.map((_, i) => i).filter((i) => mask[narma + i]);
+  // the rows with a value of the series and of every regressor, those the likelihood uses
+  const complete = x.map((v, t) => (!Number.isNaN(v) && xreg.every((col) => !Number.isNaN(col[t]!)) ? t : -1)).filter((t) => t >= 0);
+  // The level of the series, the origins of the regressors and all else that the differencing removes drop out of the
+  // likelihood of the differences, but not out of the prior of the past levels, normal about 0 with variance kappa
+  // sigma^2: with it the estimates depended on the level, the more the higher the order (1.49.2, T8, T1; TS6, TS7). So
+  // the filter runs on the columns less the part the differencing removes (`removedParts`), which leaves every
+  // difference as it is and brings the past levels to about 0, where the prior does not matter. Not with a kappa given,
+  // which is a prior asked for
+  const levelFree = delta.length > 0 && options.kappa === undefined;
+  const withoutLevels = (columns: readonly (readonly number[])[]): { columns: number[][]; removed: number[][] } => {
+    const removed = removedParts(columns, complete, n, delta);
+    return { columns: columns.map((col, c) => col.map((v, t) => v - removed[c]![t]!)), removed };
+  };
+  const freeRegs = xreg.map((_, i) => i).filter((i) => mask[narma + i]);
+  if (freeRegs.length > 0) {
+    // (a coefficient fixed by the caller is no part of the regression: its regressor is taken off the series)
+    const response = mask.slice(narma).every(Boolean) ? x : x.map((v, t) => xreg.reduce((z, col, i) => (mask[narma + i] ? z : z - fixed[narma + i]! * col[t]!), v));
+    // With missing values in a differenced series few differences are complete, or none; the innovations of the model
+    // without ARMA terms given all values before are the same regression with every value used (1.49.2, TS4)
+    const gaps = delta.length > 0 && complete.length < n;
+    const differences = (columns: readonly (readonly number[])[]): { values: number[][]; rows: number[] } => {
+      if (!gaps) return { values: columns.map((col) => differenced(col, delta)), rows: complete.slice(delta.length).map((t) => t - delta.length) };
+      const isComplete = new Set(complete);
+      const f = withoutLevels(columns).columns.map((col) => kalman(col.map((v, t) => (isComplete.has(t) ? v : NaN)), [], [], delta, kappa));
+      return { values: f.map((r) => r.resid), rows: f[0]!.counted };
+    };
+    let { values: [yy, ...XX], rows } = differences([response, ...freeRegs.map((i) => xreg[i]!)]) as { values: [number[], ...number[][]]; rows: number[] };
     // 1.49.2 (T5): coefficients the data do not determine (two dummies that add up to 1 beside the mean, a column given
     // twice, a constant column in a differenced model) gave NaN or 0 standard errors; R's optimiser stops there
-    const { norms } = orthogonalise(freeRegs.map((i) => XX[i]!), rows);
+    const { norms } = orthogonalise(XX, rows);
     // (a differenced column of rounding errors only: a seasonal pattern under a seasonal difference)
-    const vanishes = freeRegs.map((i) => delta.length > 0 && maxOf(rows.map((t) => Math.abs(XX[i]![t]!))) <= 1e-14 * maxOf(xreg[i]!.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v)))));
+    const vanishes = freeRegs.map((i, j) => delta.length > 0 && maxOf(rows.map((t) => Math.abs(XX[j]![t]!))) <= (gaps ? 1e-11 : 1e-14) * maxOf(xreg[i]!.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v)))));
     const deficient = norms.some((v, i) => !(v > COLLINEAR) || vanishes[i]!);
     if (deficient) {
-      const observed = x.map((v, t) => (!Number.isNaN(v) && xreg.every((col) => !Number.isNaN(col[t]!)) ? t : -1)).filter((t) => t >= 0);
-      if (!regressorsIdentified(freeRegs.map((i) => xreg[i]!), observed, n, d, D, s)) {
+      if (!regressorsIdentified(freeRegs.map((i) => xreg[i]!), complete, n, d, D, s)) {
         throw new RangeError(`the regressors are collinear${includeMean ? " (with the mean or with each other)" : d + D > 0 ? " after the differencing" : ""}: their coefficients are not determined`);
       }
     } else if (norms.some((v) => v < ILL_CONDITIONED)) {
       // 1.49.2 (T1): nearly collinear regressors (dates of 45000 beside the mean, year and year^2): the numerical Hessian
       // was that of a nearly singular problem and the standard errors were wrong by any factor, or NaN. The fit is made
       // in the parts of the regressors outside the ones before them (each less a combination of those), and mapped back
-      const { columns, map } = regressionBasis(freeRegs.map((i) => xreg[i]!), freeRegs.map((i) => XX[i]!), rows);
+      const { columns, map } = regressionBasis(freeRegs.map((i) => xreg[i]!), XX, rows);
       const work = xreg.slice(); freeRegs.forEach((i, j) => { work[i] = columns[j]!; });
-      xreg = work; XX = xreg.map((col) => differenced(col, delta)); toOriginal = map;
+      xreg = work; XX = differences([response, ...columns]).values.slice(1); toOriginal = map;
     }
     const k = XX.length; const A = Array.from({ length: k }, () => new Array<number>(k).fill(0)); const b = new Array<number>(k).fill(0);
-    for (let i = 0; i < yy.length; i++) { if (!ok[i]) continue; for (let a1 = 0; a1 < k; a1++) { b[a1]! += XX[a1]![i]! * yy[i]!; for (let a2 = 0; a2 < k; a2++) A[a1]![a2]! += XX[a1]![i]! * XX[a2]![i]!; } }
-    const sol = solveSymmetric(A.map((r) => r.slice()), b);
-    for (let i = 0; i < k; i++) init[narma + i] = Number.isFinite(sol[i]!) ? sol[i]! : 0;
-    let ssr = 0, m = 0;
-    for (let i = 0; i < yy.length; i++) { if (!ok[i]) continue; let e = yy[i]!; for (let a1 = 0; a1 < k; a1++) e -= init[narma + a1]! * XX[a1]![i]!; ssr += e * e; m++; }
-    for (let a1 = 0; a1 < k; a1++) { const sc = Math.sqrt(A[a1]![a1]! / (ssr > 0 ? ssr : m || 1)); regScales[a1] = Number.isFinite(sc) && sc > 0 ? sc : 1; }
+    for (const i of rows) for (let a1 = 0; a1 < k; a1++) { b[a1]! += XX[a1]![i]! * yy[i]!; for (let a2 = 0; a2 < k; a2++) A[a1]![a2]! += XX[a1]![i]! * XX[a2]![i]!; }
+    const sol = solveSymmetric(A.map((r) => r.slice()), b).map((v) => (Number.isFinite(v) ? v : 0));
+    let ssr = 0;
+    for (const i of rows) { let e = yy[i]!; for (let a1 = 0; a1 < k; a1++) e -= sol[a1]! * XX[a1]![i]!; ssr += e * e; }
+    freeRegs.forEach((i, a1) => {
+      init[narma + i] = sol[a1]!;
+      const sc = Math.sqrt(A[a1]![a1]! / (ssr > 0 ? ssr : rows.length || 1)); regScales[i] = Number.isFinite(sc) && sc > 0 ? sc : 1;
+    });
   }
   if (options.init) {
     // (starting values are given for the regressors as given)
-    const freeRegs = xreg.map((_, i) => narma + i).filter((i) => mask[i]);
-    if (toOriginal) mapBack(toOriginal, freeRegs.map((i) => init[i]!)).forEach((v, j) => { init[freeRegs[j]!] = v; });
+    const free = freeRegs.map((i) => narma + i);
+    if (toOriginal) mapBack(toOriginal, free.map((i) => init[i]!)).forEach((v, j) => { init[free[j]!] = v; });
     options.init.forEach((v, i) => { if (!Number.isNaN(Number(v))) init[i] = Number(v); });
-    if (toOriginal) mapForward(toOriginal, freeRegs.map((i) => init[i]!)).forEach((v, j) => { init[freeRegs[j]!] = v; });
+    if (toOriginal) mapForward(toOriginal, free.map((i) => init[i]!)).forEach((v, j) => { init[free[j]!] = v; });
   }
   for (let i = 0; i < ncoef; i++) if (!mask[i]) init[i] = fixed[i]!;
 
-  // A differenced model does not depend on the level of the series, but the prior of its past levels, normal about 0 with
-  // variance kappa sigma^2, does once the level reaches about sqrt(kappa) times the size of the steps (1.49.2, T8: the
-  // log-likelihood of lh + 1e6 under ARIMA(0,2,2) was -45.7 for -36.1). There the filter runs on the series less its
-  // first observed value. Not below, where the fit is R's; not with a kappa given, which is a prior asked for
-  // (forecastArima asks for a lower ratio of level to steps, FAR_LEVEL: it counts the residuals of the past levels
-  // too, one for each lag of the differences, so the ratio is that over the square root of their number)
-  const counted = (options as { [FAR_LEVEL]?: number })[FAR_LEVEL];
-  const farRatio = counted === undefined ? 1e4 : counted / Math.sqrt(delta.length);
-  const firstOf = (z: readonly number[]): number => z.find((v) => !Number.isNaN(v)) ?? 0;
+  const work = levelFree ? withoutLevels([x, ...xreg]) : undefined;
+  const combined = (columns: readonly (readonly number[])[], reg: readonly number[], t: number): number => {
+    let z = columns[0]![t]!; for (let k = 0; k < nreg; k++) z -= reg[k]! * columns[k + 1]![t]!; return z;
+  };
+  let ownLevels = !work;
   const filtered = (reg: readonly number[], phi: readonly number[], theta: readonly number[], light = false): FilterResult => {
-    const z = residualSeries(reg);
-    if (!farLevel) return kalman(z, phi, theta, delta, kappa, light);
-    const level = firstOf(z), f = kalman(z.map((v) => v - level), phi, theta, delta, kappa, light);
+    if (!work || ownLevels) return kalman(residualSeries(reg), phi, theta, delta, kappa, light);
+    const f = kalman(x.map((_, t) => combined(work.columns, reg, t)), phi, theta, delta, kappa, light);
+    // (the state ends with the values before the last one, back to the length of the differencing)
     const lags = Math.max(phi.length, theta.length + 1);
-    return light ? f : { ...f, a: f.a.map((v, i) => (i >= lags ? v + level : v)) };
+    return light ? f : { ...f, a: f.a.map((v, i) => (i >= lags ? v + combined(work.removed, reg, n - 2 - (i - lags)) : v)) };
+  };
+  /**
+   * The residuals reported: R's, whose first ones, of the past levels, are the series over sqrt(kappa), while they are
+   * nothing beside the others; else (a level far above the steps) those of the filter without the levels, about 0 there
+   */
+  const reportedResiduals = (f: FilterResult, reg: readonly number[], phi: readonly number[], theta: readonly number[]): number[] => {
+    if (!work) return f.resid;
+    if (ownLevels) f = kalman(x.map((_, t) => combined(work.columns, reg, t)), phi, theta, delta, kappa);
+    const squares = (v: readonly number[]): number => v.reduce((a, e) => (Number.isNaN(e) ? a : a + e * e), 0);
+    const own = kalman(residualSeries(reg), phi, theta, delta, kappa).resid;
+    return squares(own) - squares(f.resid) <= LEVEL_SHARE * squares(f.resid) ? own : f.resid;
   };
   const split = (cf: readonly number[]): { ar: number[]; ma: number[]; sar: number[]; sma: number[]; reg: number[] } => ({
     ar: cf.slice(0, p), ma: cf.slice(p, p + q), sar: cf.slice(p + q, p + q + P), sma: cf.slice(p + q + P, narma), reg: cf.slice(narma) });
   const residualSeries = (reg: readonly number[]): number[] => x.map((v, t) => { let z = v; for (let k = 0; k < nreg; k++) z -= reg[k]! * xreg[k]![t]!; return z; });
-  const farLevel = delta.length > 0 && options.kappa === undefined && (() => {
-    const z = residualSeries(init.slice(narma)), steps = differenced(z, delta).filter((v) => !Number.isNaN(v));
-    const size = Math.sqrt(steps.reduce((a, v) => a + v * v, 0) / steps.length);
-    return size > 0 && Math.abs(firstOf(z)) > farRatio * size;
-  })();
   // transformed <-> natural parameters
   const toNatural = (u: readonly number[]): number[] => {
     if (!transformPars) return u.slice();
@@ -874,17 +949,8 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
         throw new Error("non-stationary AR part from CSS");
     }
   }
-  let sigma2: number, loglik: number, resid: number[], nobs: number, model: ArimaStateModel;
-  if (method === "CSS") {
-    const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
-    const r = cssResiduals(residualSeries(reg), phi, theta, delta, nCond);
-    sigma2 = r.ssq / r.nu;
-    nobs = x.filter((v) => !Number.isNaN(v)).length - delta.length;
-    loglik = -0.5 * nobs * (Math.log(2 * Math.PI * sigma2) + 1);
-    resid = r.resid;
-    const f = filtered(reg, phi, theta);
-    model = { phi, theta, delta, a: f.a, P: f.P };
-  } else {
+  // the maximum likelihood fit from `coefNat`
+  const maximise = (): void => {
     const startU = toTransformed(coefNat);
     const res = tightBfgs((u) => mlObjectiveNat(toNatural(full(u))), freeOf(startU));
     coefNat = toNatural(full(res.par)); code = res.code;
@@ -927,11 +993,53 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
         }
       }
     }
+  };
+  const loglikAt = (cf: readonly number[]): number => {
+    const { ar, ma, sar, sma, reg } = split(cf); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
+    const f = filtered(reg, phi, theta, true);
+    return -0.5 * (f.nu * Math.log(f.ssq / f.nu) + f.sumlog);
+  };
+  // Near 0 the results are R's, whose filter takes the series with its level: at the estimates found without the levels
+  // the two log-likelihoods are compared, and up to LEVEL_LOGLIK apart the fit goes on to R's maximum. (A limit there has
+  // to be: without one R's estimates of ordinary series, USAccDeaths among them, were missed in the fifth digit. Decided
+  // from the maximum without levels, so that the likelihood given is within the limit of that of the series at level 0.)
+  const closeToOwn = (): boolean => {
+    // (also some standard errors of each slope away: a date from 45000 on at a slope of about 0 changes nothing at the
+    // maximum, but any other slope moves the level, and the standard error was that of the level's prior; TS7)
+    const points = [coefNat, ...freeRegs.flatMap((k) => [-3, 3].map((by) => coefNat.map((v, i) => (i === narma + k ? v + by / (regScales[k]! * Math.sqrt(complete.length)) : v))))];
+    const free = points.map(loglikAt); ownLevels = true;
+    const own = points.map(loglikAt); ownLevels = false;
+    if (free.some((v, i) => Math.abs(v - own[i]!) > LEVEL_LOGLIK)) return false;
+    const { reg } = split(coefNat), z = residualSeries(reg), first = Math.abs(z.find((v) => !Number.isNaN(v)) ?? 0);
+    const size = differenced(z, delta).filter((v) => !Number.isNaN(v));
+    return !(first > LEVEL_RATIO * Math.sqrt(size.reduce((a, v) => a + v * v, 0) / size.length));
+  };
+  let sigma2: number, loglik: number, resid: number[], nobs: number, model: ArimaStateModel;
+  if (method === "CSS") {
+    const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
+    const r = cssResiduals(residualSeries(reg), phi, theta, delta, nCond);
+    sigma2 = r.ssq / r.nu;
+    nobs = x.filter((v) => !Number.isNaN(v)).length - delta.length;
+    loglik = -0.5 * nobs * (Math.log(2 * Math.PI * sigma2) + 1);
+    resid = r.resid;
+    if (work) ownLevels = closeToOwn();
+    const f = filtered(reg, phi, theta);
+    model = { phi, theta, delta, a: f.a, P: f.P };
+  } else {
+    // (a series the starting regression leaves no innovations of but rounding: its likelihood without the levels is
+    // unbounded, and the fit is the one of R's prior)
+    if (work) {
+      const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
+      const f = filtered(reg, phi, theta, true);
+      ownLevels = !(Math.sqrt(f.ssq / f.nu) > 1e-13 * maxOf(x.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v)))));
+    }
+    maximise();
+    if (work && !ownLevels && closeToOwn()) { ownLevels = true; if (mask.some(Boolean)) maximise(); }
     const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
     const f = filtered(reg, phi, theta);
     sigma2 = f.ssq / f.nu; nobs = f.nu;
     loglik = -0.5 * (f.nu * Math.log(2 * Math.PI * sigma2) + f.sumlog + f.nu);
-    resid = f.resid;
+    resid = reportedResiduals(f, reg, phi, theta);
     model = { phi, theta, delta, a: f.a, P: f.P };
   }
   // variance matrix (R's numerical Hessian, log 4): Hu = optimHess of n * objective at the transformed estimate,
@@ -974,6 +1082,10 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   }
   const npar = nFree + 1;
   const aic = method === "CSS" ? NaN : -2 * loglik + 2 * npar;
+  const freeNames = coefNames.filter((_, i) => mask[i]!), noSe = freeNames.filter((_, i) => !(varCoef[i]![i]! >= 0));
+  // (an exact fit has no variance to speak of, and no warning)
+  const exact = !(sigma2 > (1e-13 * maxOf(x.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v))))) ** 2);
+  if (noSe.length > 0 && !exact) warnings.push(`no standard error for ${noSe.join(", ")}: the likelihood is not curved downwards at the estimates`);
   if (code !== 0) warnings.push(`possible convergence problem: optim gave code = ${code}`);
   return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, Math.trunc(s), d, D], residuals: resid, method,
     nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean, warnings };

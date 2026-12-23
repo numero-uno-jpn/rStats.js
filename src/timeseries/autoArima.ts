@@ -257,7 +257,8 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   const constantAllowed = d + D <= 1 && (d + D === 0 ? allowmean : allowdrift);
   // an exact fit (the differenced series constant: a constant series, a straight line, an exact seasonal pattern):
   // ARIMA(0,d,0)(0,D,0) with the constant (mean or drift) equal to that value and sigma2 = 0, as R's (log 108); the
-  // likelihood is unbounded there, so no search
+  // likelihood is unbounded there, so no search. (A seasonal difference is m steps of the drift, the step per period:
+  // with the difference itself as the drift the forecasts rose m times too fast; 1.49.2, TS3)
   let ddx = dx; for (let k = 0; k < d; k++) ddx = ddx.slice(1).map((v, i) => v - ddx[i]!);
   // (the observed differences all equal is not enough with a missing value between: 1, 2, 3, NaN, 4, 5 is no line; the
   // series continued from its first values at that step must meet every observed one)
@@ -277,10 +278,12 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
     return true;
   };
   if (!options.xreg && lambda === null && steps.length > 0 && steps.every((v) => v === steps[0]) && exact()) {
-    const fit = forecastArimaFixed(z0, { order: [0, d, 0], seasonal: [0, D, 0], frequency: m, includeConstant: constantAllowed }, constantAllowed ? [steps[0]!] : []);
+    const fit = forecastArimaFixed(z0, { order: [0, d, 0], seasonal: [0, D, 0], frequency: m, includeConstant: constantAllowed }, constantAllowed ? [d === 0 && D > 0 ? steps[0]! / m : steps[0]!] : []);
     return reported("autoArima", { ...arimaFields(fit), warnings: [...warnings, ...fit.warnings], trace: [{ order: [0, d, 0], seasonal: [0, D, 0], constant: constantAllowed, ic: fit.aicc }] });
   }
 
+  // the error of regressors whose coefficients the data do not determine, the reason why no model could be fitted
+  let collinear: RangeError | undefined;
   const fitted = new Map<string, { ic: number; fit?: ForecastArimaResult }>();
   const trace: AutoArimaTraceEntry[] = [];
   const key = (s: Spec): string => `${s.p},${s.d},${s.q},${s.P},${s.D},${s.Q},${s.constant}`;
@@ -292,7 +295,10 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
         ...(lambda !== null ? { lambda } : {}), biasadj: options.biasadj ?? false, method: approx ? "CSS" : "CSS-ML",
         ...(options.xreg ? { xreg: options.xreg, ...(options.xregNames ? { xregNames: options.xregNames } : {}) } : {}),
       }));
-    } catch { return { ic: Infinity }; }
+    } catch (e) {
+      if (e instanceof RangeError && e.message.startsWith("the regressors are collinear")) collinear ??= e;
+      return { ic: Infinity };
+    }
     // the AR and MA polynomials with the seasonal parts multiplied out: a root of modulus < 1.01 rejects the model
     const phi = fit.model.phi, theta = fit.model.theta;
     if (phi.length && minRootModulus(phi.map((v) => -v)) < 1.01) return { ic: Infinity, fit };
@@ -356,7 +362,8 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
       for (const constant of consts) consider({ p, d, q, P, D, Q, constant });
     }
   }
-  if (!best) throw new Error("auto.arima: no suitable ARIMA model found");
+  const noModel = (): Error => (collinear ? new RangeError(`auto.arima: ${collinear.message}`) : new Error("auto.arima: no suitable ARIMA model found"));
+  if (!best) throw noModel();
   let chosen: ForecastArimaResult | undefined;
   if (approximation) {
     // refit the best without approximation; when it is rejected, the next best
@@ -366,7 +373,7 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
       const r = evaluate(s, false);
       if (Number.isFinite(r.ic) && r.fit) { chosen = r.fit; break; }
     }
-    if (!chosen) throw new Error("auto.arima: no suitable ARIMA model found");
+    if (!chosen) throw noModel();
   } else chosen = fitted.get(key(best))!.fit!;
   // (the warnings of the chosen model's fit; R's auto.arima gave none on the series of experiments/check134-C-log.md, 3)
   // (with the chosen fit's scaled fit: the result's fields are the chosen fit's, so that its forecasts come from the fit of

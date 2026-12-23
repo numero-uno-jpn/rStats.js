@@ -178,8 +178,8 @@ export function forecastStlm(fit: StlmResult, options: ForecastStlmOptions = {})
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "forecastStlm", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
-  const m = fit.frequency; const h = options.h ?? 2 * m; const level = forecastLevels(options.level);
-  const fc = "spec" in fit.model ? forecastEts(fit.model, { h, level }) : forecastFromArima(fit.model, { h, level });
+  const m = fit.frequency; const h = options.h ?? 2 * m; const asked = options.level ?? [80, 95], level = forecastLevels(asked);
+  const fc = "spec" in fit.model ? forecastEts(fit.model, { h, level: asked }) : forecastFromArima(fit.model, { h, level: asked });
   const seas = fit.stl.seasonal ?? new Array<number>(fit.adjusted.length).fill(0);
   const last = seas.slice(seas.length - m); const add = (i: number): number => last[i % m] ?? 0;
   let mean = fc.mean.map((v, i) => v + add(i));
@@ -236,26 +236,27 @@ export function forecast(
   checkOptions(options, FORECAST_KEYS, "forecast"); // generated: option-keys.mjs
   object = naNumbers(object); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
-  const level = forecastLevels(options.level);
+  // (the functions called read fractions as percent themselves: converting them twice made 0.5 percent 50; 1.49.2, TS9)
+  const asked = options.level ?? [80, 95], level = forecastLevels(asked);
   const hFor = (m: number): number => options.h ?? (m > 1 ? 2 * m : 10);
   if (Array.isArray(object)) {
     const y = (object as readonly number[]).map(Number); const m = options.frequency ?? 1;
     // R's forecast of a series of at most three values (missing ones counted) is meanf's, whatever the frequency
     // (experiments/check1351-p2k-forecast-short1.txt)
     if (y.length <= 3) {
-      const fc = unreported(() => meanf(y, { h: hFor(m), level }));
+      const fc = unreported(() => meanf(y, { h: hFor(m), level: asked }));
       return reported("forecast", { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings });
     }
-    if (m > 12 && y.length > 2 * m) return reported("forecast", unreported(() => stlf(y, { frequency: m, h: hFor(m), level })));
-    const f = unreported(() => ets(y, { frequency: m })); const fc = forecastEts(f, { h: hFor(m), level });
+    if (m > 12 && y.length > 2 * m) return reported("forecast", unreported(() => stlf(y, { frequency: m, h: hFor(m), level: asked })));
+    const f = unreported(() => ets(y, { frequency: m })); const fc = forecastEts(f, { h: hFor(m), level: asked });
     return reported("forecast", { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings });
   }
   const o = object as object;
-  if (isStlm(o)) return forecastStlm(o, { h: hFor(o.frequency), level });
-  if (isEts(o)) { const fc = forecastEts(o, { h: hFor(o.spec.m), level }); return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings }; }
-  if (isForecastArima(o)) { const fc = forecastFromArima(o, { h: hFor(o.arma[4]), level }); return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings }; }
+  if (isStlm(o)) return forecastStlm(o, { h: hFor(o.frequency), level: asked });
+  if (isEts(o)) { const fc = forecastEts(o, { h: hFor(o.spec.m), level: asked }); return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings }; }
+  if (isForecastArima(o)) { const fc = forecastFromArima(o, { h: hFor(o.arma[4]), level: asked }); return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings }; }
   if (isArima(o)) {
-    const fc = forecastFromArima(o, { h: hFor(o.arma[4]), level });
+    const fc = forecastFromArima(o, { h: hFor(o.arma[4]), level: asked });
     return { mean: fc.mean, lower: fc.lower, upper: fc.upper, level, method: fc.method, warnings: fc.warnings };
   }
   if (isHoltWinters(o)) {
