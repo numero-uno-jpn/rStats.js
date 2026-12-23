@@ -141,6 +141,8 @@ const recycle = (v: number | readonly number[] | undefined, n: number, d: number
 export function nlminb(start: readonly number[], objective: (x: number[]) => number, options: NlminbOptions = {}): NlminbResult {
   checkOptions(options, NLMINB_KEYS, "nlminb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLMINB_CONTROL_KEYS, "nlminb", "control"); // generated: option-keys.mjs
+  start = naNumbers(start); // generated: na-normalize.mjs
+  options = naOptions(options, ["scale", "lower", "upper"]); // generated: na-normalize.mjs
   const run = minimise(start, objective, options, false);
   return reported("nlminb", "refused" in run ? run.result : improve(run, objective, options));
 }
@@ -165,8 +167,6 @@ interface Run {
  * objective where the objective is not finite, and one-sided differences next to such a point.
  */
 function minimise(start: readonly number[], objective: (x: number[]) => number, options: NlminbOptions, soft: boolean): Run {
-  start = naNumbers(start); // generated: na-normalize.mjs
-  options = naOptions(options, ["scale", "lower", "upper"]); // generated: na-normalize.mjs
   const n = start.length;
   if (n === 0) throw new RangeError("'d' must be a nonempty numeric (double) vector");
   const d = options.scale === undefined ? undefined : recycle(options.scale, n, 1);
