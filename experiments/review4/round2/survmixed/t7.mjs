@@ -1,0 +1,1 @@
+for(const L of ["new","mid","old"]){process.env.LIB=L;process.env.N="0";const q=await import("./lm3.mjs?"+L);const m=await import("../lib/"+L+".mjs");const d=q.gen(7);const f=m.lmer("y~x+I(x^2)+"+d.re,{y:d.y,x:d.x.map(v=>v+2000),g:d.g,h:d.h});console.log(L,f.fixef,f.messages,f.REMLcrit);const n=20;}

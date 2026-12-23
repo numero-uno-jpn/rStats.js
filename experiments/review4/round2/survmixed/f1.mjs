@@ -1,0 +1,4 @@
+import {rng} from "./h.mjs";
+const r=rng(1),n=60,year=[],birth=[],f=[];for(let i=0;i<n;i++){year.push(2000+Math.floor(r.u()*20));birth.push(1930+Math.floor(r.u()*40));f.push(r.pick(["a","b"]))}const age=year.map((y,i)=>y-birth[i]);const t=age.map(a=>-Math.log(r.u())*Math.exp(-.03*(a-50))),st=t.map(()=>r.u()<.8?1:0);const D={t,st,f,year,birth,age};
+for(const L of ["new","mid","old"]){const m=await import("../lib/"+L+".mjs");m.setWarningHandler?.(()=>{});
+for(const rhs of ["f+year+I(year^2)+age+birth","f+year+I(year^2)+age"]){const q=m.coxph("Surv(t,st)~"+rhs,D);const g=m.emmeans(q,"f");const e=m.emmSummary(g).data,c=m.emmSummary(m.contrast(g,"pairwise")).data;const jt=(()=>{try{return m.jointTests(q)}catch(e){return e.message}})();console.log(L,rhs,"coef f",q.coefficients[0].toFixed(5),"emmean",e.emmean,"SE",e.SE,"contrast",c.estimate,c.SE, "at age:",m.emmSummary(m.emmeans(q,"age",{at:{age:[40,60]}})).data.emmean)}}

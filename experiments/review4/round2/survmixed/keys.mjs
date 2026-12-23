@@ -1,0 +1,3 @@
+process.env.N="0";process.env.S0="1";process.argv[2]="new";const q=await import("./lm3.mjs");const {summ,make}=await import("./cox1.mjs");
+const p=(o,d=0)=>o===undefined?"UNDEF":o===null?"NULL":typeof o==="string"?o.slice(0,60):Array.isArray(o)?(o.length?"["+o.length+":"+o.slice(0,7).map(v=>p(v,d+1)).join(",")+"]":"[]"):typeof o==="object"?"{"+Object.entries(o).map(([k,v])=>k+"="+p(v,d+1)).join(" ")+"}":String(o).slice(0,7);
+for(const [k,v] of Object.entries(q.go(q.gen(2),0,1)))console.log(k,p(v).slice(0,170));console.log("--cox");for(const [k,v] of Object.entries(summ(make(6),0,1)))console.log(k,p(v).slice(0,170));

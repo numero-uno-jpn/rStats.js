@@ -1,0 +1,6 @@
+import {rng,attempt} from "./h.mjs";import {writeSync} from "node:fs";
+const [,,L,fx,re,As,G0]=process.argv;const m=await import("../lib/"+L+".mjs");m.setWarningHandler?.(()=>{});
+const r=rng(12),G=+(G0||12),n=G*10,g=[],yr=[],z=[],f=[];for(let i=0;i<n;i++){g.push("g"+i%G);yr.push((Math.floor(r.u()*13)-6)*+(process.env.K||1));z.push(r.z());f.push(r.pick(["a","b"]))}const b=Array.from({length:G},()=>[r.z()*.5,r.z()*.1]);
+const t=yr.map((v,i)=>-Math.log(r.u())*Math.exp(-(.1*v+.03*v*v+.3*z[i]+b[i%G][0]+b[i%G][1]*v))),st=t.map(()=>r.u()<.8?1:0);
+for(const A of As.split(",").map(Number)){const T=Date.now();const D={t,st,year:yr.map(v=>v+A),g,z,f};const F=attempt(()=>m.coxme("Surv(t,st)~"+fx+"+"+re,D));writeSync(1,[L,A,fx,re,"n"+n,(Date.now()-T)+"ms",typeof F==="string"?F:JSON.stringify([F.loglik.map(v=>+v.toFixed(4)),F.coefficients.map(v=>+v.toPrecision(6)),F.se.map(v=>+v.toPrecision(6)),F.varCorr[0].stdDev.map(v=>+v.toPrecision(5)),F.converged,F.warnings],(k,v)=>Number.isNaN(v)?"NaN":v)].join(" ")+"\n")
+ if(typeof F!=="string"){const e=attempt(()=>{const q=m.emmSummary(m.contrast(m.emmeans(F,"year",{at:{year:[A-6,A,A+6]}}),"pairwise")).data;return [q.estimate,q.SE].map(v=>v.map(x=>+x.toPrecision(5)))});writeSync(1,"   emm "+JSON.stringify(e)+"\n")}}
