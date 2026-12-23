@@ -1,0 +1,10 @@
+- rmaGlmm, CM.EL: tables that all lie at an end of their range and whose likelihood rises to its supremum at tau = Inf (rare events) ran for 40 s or more and gave an arbitrary tau (853); an error now, within a second. Such tables with a finite maximum are fitted.
+- rmaGlmm, CM.EL: moderators that separate tables at an end of their range from the others gave an arbitrary slope with a standard error of NaN; an error now.
+- rmaGlmm, CM.EL: up to 45 times faster for tau above 1.5 (15 trials of 300 per arm 27 s, now 0.5 s), with the same results.
+- rmaGlmm: QE.Wld was rounding noise where the tables with a weight do not identify a moderator (2 instead of 1.383 for a year), and depended on the origin of a moderator.
+- profileRmaMv, confintRmaMv: the other components were maximised near the fit's values only, so that a profile could be too low and a limit too near (tau2 to 2.82 instead of 3.31).
+- rma, ML and REML: with effects in units of 1e4 or more the search for the highest maximum was left out in a few fits (tau2 0.373 instead of 0 times the unit squared).
+- predictRma, predictRmaMv: a vector newmods of as many values as columns given, in a model that kept one of them, is one row if it agrees with their redundancy, else one value per prediction.
+- rma, rmaMv: a cubic of a year over 5 years, a quartic over 10 to 30 or a cubic of a day number over 30 to 60 days no longer loses a column as redundant.
+- rmaMv, struct DIAG: a higher maximum with one variance at 0 was missed in rare cases.
+- confintGlmer, profile: with a covariate far from 0 (x + 300) minutes and NaN limits; the limits at any origin are now those at the origin.

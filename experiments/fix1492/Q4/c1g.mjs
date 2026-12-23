@@ -1,0 +1,4 @@
+import{rng}from'/Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/fix1492/experiments/fix1492/P6/h.mjs';
+const N=await import('./now.mjs'),W=await import('../r5/lib/new.mjs');const R=rng(9),d={y:[],x:[],g:[],z:[]};for(let k=0;k<8;k++){const a=R.n()*.8;for(let j=0;j<10;j++){const x=R.i(0,4);d.x.push(x);d.z.push(R.n());d.g.push('g'+k);d.y.push(R.u()<1/(1+Math.exp(.6-a-.3*x))?1:0)}}
+const go=(L,nm,f,q,o={})=>{const F=L.glmer(f,{...d,x:d.x.map(v=>v+q)},{family:'binomial',...o});const t=performance.now();const r=L.confintGlmer(F);console.log(nm,f,q,JSON.stringify(o),JSON.stringify(r.lower.map((v,i)=>[+v.toPrecision(9),+r.upper[i].toPrecision(9)])),r.warnings.join(),(performance.now()-t).toFixed())};
+for(const [f,o] of [['y ~ x + z + (1 | g)',{}],['y ~ x + (1 | g)',{nAGQ:7}],['y ~ x + I(x^2) + (1 | g)',{}]])for(const q of[0,15,300,2000])for(const[nm,L]of[['now',N]])go(L,nm,f,q,o)

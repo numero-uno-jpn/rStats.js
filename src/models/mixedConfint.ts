@@ -9,7 +9,8 @@ import { profiledDeviance } from "./mixedDeviance.js";
 import { bootInterval, bootMerGlmer, bootMerLmer, type MixedBootType } from "./mixedBoot.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserSettings } from "./mixedMinimiser.js";
 import type { MixedModelStructure, RandomEffectsTerm } from "./mixedStructure.js";
-import { onBases, slopeCoordinate, thetaOnBases } from "./mixedBasis.js";
+import { lowerFactor, onBases, slopeCoordinate, solveUpper, thetaOnBases } from "./mixedBasis.js";
+import { designBasis, ILL_CONDITIONED } from "./designBasis.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { inheritUsage } from "../internal/dataUsage.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";
@@ -222,8 +223,13 @@ interface ProfileCoordinates {
   parameters: Parameter[];
   scales: number[];
   evaluate: (values: readonly number[], target: number, targetValue: number) => number;
+  gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined;
   /** Other coordinates in which the minimum is looked for as well, the lower one kept */
   other?: Omit<ProfileCoordinates, "other">;
+  /** For an intercept: the estimate of its standard deviation in the centred slopes */
+  centredSd?: number;
+  /** The values of the target for which `other` is minimised (default: all) */
+  otherAt?: (value: number) => boolean;
 }
 
 /**
@@ -316,6 +322,7 @@ function centredCoordinates(
       parameters,
       scales: own,
       other,
+      centredSd: hat[i0]!,
       evaluate: (values, _i, v) => {
         if (atEstimate(values, v)) return run(hat[i0]!, hat[i1]!, hat[ir]!, values);
         const s0 = values[i1]! * v,
@@ -343,6 +350,141 @@ function centredCoordinates(
       return t * m > 0 ? run((m * s1) / t, s1, r, values) : Infinity;
     },
   };
+}
+
+/**
+ * The profile of one parameter of glmer where a covariate is far from 0. Its deviance is a function of the fixed effects too,
+ * so that they are nuisance parameters like those of the random effects: at x + 300 the intercept is about -300 times
+ * the slope, and the minimisation creeps along that valley. The model is that of the centred slopes
+ * ({@link centredCoordinates}), and the nuisance fixed effects are the coefficients of an orthogonal basis of their
+ * columns, from the estimate moved along with a fixed effect that is the target (so that the linear predictor keeps
+ * its fitted values as near as the columns allow). `devianceAt` takes theta and the fixed effects of a structure
+ */
+function glmerCoordinates(
+  s: MixedModelStructure,
+  thetaHat: readonly number[],
+  u: readonly number[] | undefined,
+  given: readonly Parameter[],
+  scales: readonly number[],
+  vcov: readonly (readonly number[])[],
+  target: number,
+  devianceAt: (structure: MixedModelStructure, theta: readonly number[], beta: readonly number[], u: readonly number[] | undefined, gradient: boolean) => { deviance: number; gradient?: number[] } | undefined,
+): ProfileCoordinates | undefined {
+  // (called by centredCoordinates with the point of its model: kept here, evaluated below)
+  let point: { structure: MixedModelStructure; values: number[] } | undefined;
+  const keep = (structure: MixedModelStructure, values: readonly number[], _given: readonly Parameter[], i: number, value: number): number => {
+    const all = values.slice();
+    all[i] = value;
+    point = { structure, values: all };
+    return 0;
+  };
+  // the fixed effects: where there are any beside the target
+  const betaAt = given.flatMap((p, i) => (p.kind === "beta" ? [i] : [])),
+    betaHat = betaAt.map((i) => given[i]!.value),
+    own = betaAt.indexOf(target);
+  const columns = betaAt.map((_, j) => j).filter((j) => j !== own);
+  const whole = s.x[0]!.map((_, j) => s.x.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0) || 1),
+    size = columns.map((j) => whole[j]!);
+  const basis = designBasis(s.x.map((row) => columns.map((j, a) => row[j]! / size[a]!)));
+  const centred = centredCoordinates(s, thetaHat, given, scales, target, 1, keep);
+  const far = designBasis(s.x.map((row) => row.map((v, j) => v / whole[j]!))).smallest < ILL_CONDITIONED;
+  if (basis.aliased.size > 0 || (centred === undefined && !(columns.length > 0 && far))) return undefined;
+  const solved = (v: readonly number[]): number[] => solveUpper(basis.r, v).map((c, a) => c / size[a]!);
+  const along = own < 0 ? [] : solved(columns.map((_, a) => s.x.reduce((sum, row, i) => sum + basis.q[i]![a]! * row[own]!, 0) / s.x.length));
+  // The linear predictor from the fitted one: the columns are the fitted values (coefficient 1), what the basis leaves of
+  // the target's column (the target less its estimate) and the basis (0 at the estimate). Computed from the
+  // columns given it would carry the rounding of numbers 1000 times its size, on which the minimisation does not settle
+  const x = s.x.map((row, i) => [
+    row.reduce((sum, v, j) => sum + v * betaHat[j]!, 0),
+    ...(own < 0 ? [] : [row[own]! - columns.reduce((sum, j, a) => sum + row[j]! * along[a]!, 0)]),
+    ...basis.q[i]!,
+  ]);
+  const before = own < 0 ? 1 : 2;
+  const betaOf = (values: readonly number[]): number[] => [1, ...(own < 0 ? [] : [values[target]! - betaHat[own]!]), ...columns.map((j) => values[betaAt[j]!]!)];
+  const named = x[0]!.map((_, j) => `column ${j + 1}`), assigned = x[0]!.map((_, j) => j);
+  const models = new Map<MixedModelStructure, MixedModelStructure>();
+  const modelOf = (structure: MixedModelStructure): MixedModelStructure => {
+    let m = models.get(structure);
+    if (m === undefined) models.set(structure, (m = { ...structure, x, xColNames: named, xAssign: assigned }));
+    return m;
+  };
+  // the standard errors in the basis, those given the target where it is a fixed effect (the units of the minimisation)
+  const factor = basis.r.map((row) => row.map((v, a) => v * size[a]!));
+  const conditional = (i: number, j: number): number => vcov[i]![j]! - (own < 0 ? 0 : (vcov[i]![own]! / vcov[own]![own]!) * vcov[own]![j]!);
+  const variance = factor.map((row) => row.reduce((sum, v, a) => sum + v * row.reduce((t, w, b) => t + w * conditional(columns[a]!, columns[b]!), 0), 0));
+  const withBeta = <T>(list: readonly T[], at: (item: T, a: number) => T): T[] => {
+    const out = list.slice();
+    columns.forEach((j, a) => { out[betaAt[j]!] = at(out[betaAt[j]!]!, a); });
+    return out;
+  };
+  const uOf = new Map<MixedModelStructure, readonly number[] | undefined>([[s, u]]);
+  // (the modes of the fit in the centred slopes: b* = R b = R T u = (R T Q) Q'u)
+  const modes = (structure: MixedModelStructure): readonly number[] | undefined => {
+    if (!uOf.has(structure)) uOf.set(structure, u === undefined ? undefined : centredModes(s, structure, thetaHat, u));
+    return uOf.get(structure);
+  };
+  const complete = (c: Omit<ProfileCoordinates, "other">): Omit<ProfileCoordinates, "other"> => {
+    const parameters = withBeta(c.parameters, (p) => ({ ...p, value: 0 }));
+    const pointAt = (values: readonly number[], value: number): { structure: MixedModelStructure; theta: number[] } | undefined => {
+      point = undefined;
+      const f = c.evaluate(values, target, value);
+      if (!Number.isFinite(f) || point === undefined) return undefined;
+      const { structure, values: all } = point as { structure: MixedModelStructure; values: number[] };
+      const theta = thetaOf(s.terms, given, all, 1, false);
+      return theta?.every(Number.isFinite) ? { structure, theta } : undefined;
+    };
+    return {
+      parameters,
+      scales: withBeta(c.scales, (_, a) => (variance[a]! > 0 && Number.isFinite(variance[a]!) ? Math.sqrt(variance[a]!) : 1)),
+      evaluate: (values, i, value) => {
+        const at = values.slice();
+        at[i] = value;
+        const q = pointAt(at, value);
+        return q === undefined ? Infinity : (devianceAt(modelOf(q.structure), q.theta, betaOf(at), modes(q.structure), false)?.deviance ?? Infinity);
+      },
+      gradientOf: (values) => {
+        const q = pointAt(values, values[target]!);
+        const r = q === undefined ? undefined : devianceAt(modelOf(q.structure), q.theta, betaOf(values), modes(q.structure), true);
+        if (q === undefined || r?.gradient === undefined) return undefined;
+        const g = r.gradient, n = q.theta.length;
+        const out = values.map((v, i) => {
+          if (i === target || given[i]!.kind === "beta") return 0;
+          const h = 1e-7 * (given[i]!.kind === "sd" ? Math.max(Math.abs(v), 1e-3 * Math.abs(c.scales[i]!)) : 1);
+          const [plus, minus] = [h, -h].map((d) => { const w = values.slice(); w[i] = v + d; return pointAt(w, w[target]!)?.theta; });
+          if (plus === undefined && minus === undefined) return NaN;
+          const width = plus !== undefined && minus !== undefined ? 2 * h : h;
+          return (plus ?? q.theta).reduce((sum, t, k) => sum + (g[k]! * (t - (minus ?? q.theta)[k]!)) / width, 0);
+        });
+        columns.forEach((j, a) => { out[betaAt[j]!] = g[n + before + a]!; });
+        return { f: r.deviance, g: out };
+      },
+    };
+  };
+  const { other, ...first }: ProfileCoordinates = centred ?? { parameters: given.map((p) => ({ ...p })), scales: scales.slice(), evaluate: (values: readonly number[], i: number, value: number): number => keep(s, values, given, i, value) };
+  // The table's own parameters are needed where the slope's variance is near 0: the intercept's standard deviation is
+  // then that of the centred intercept, and the correlation away from -1 and 1. Elsewhere they are the narrow valley,
+  // in which one point takes seconds
+  const { kind } = given[target]!, reach = 10 * (first.centredSd || 1);
+  const otherAt = (value: number): boolean => (kind === "cor" ? 1 - value * value > 1e-3 : value <= reach);
+  return { ...complete(first), ...(other === undefined ? {} : { other: complete(other), otherAt }) };
+}
+
+/** The spherical random effects u of the structure s, at theta, for the structure with centred slopes */
+function centredModes(s: MixedModelStructure, centred: MixedModelStructure, theta: readonly number[], u: readonly number[]): number[] {
+  const out = u.slice();
+  s.terms.forEach((t, k) => {
+    const m = centred.terms[k]!.matrix;
+    if (m === t.matrix || t.columns.length !== 2) return;
+    const shift = t.matrix[0]![1]! - m[0]![1]!;
+    const [a, b, c] = [theta[t.thetaOffset]!, theta[t.thetaOffset + 1]!, theta[t.thetaOffset + 2]!];
+    const { Q } = lowerFactor([[a + shift * b, shift * c], [b, c]]);
+    for (let j = 0; j < s.groups[t.group]!.levels.length; j++) {
+      const i = t.zOffset + 2 * j, [v, w] = [u[i]!, u[i + 1]!];
+      out[i] = Q[0]![0]! * v + Q[1]![0]! * w;
+      out[i + 1] = Q[0]![1]! * v + Q[1]![1]! * w;
+    }
+  });
+  return out;
 }
 
 /** Minimise the profile criterion with one user-scale parameter fixed. */
@@ -638,6 +780,7 @@ function profileIntervals(
   warnings: string[],
   gradientOf?: (values: readonly number[]) => { f: number; g: number[] } | undefined,
   other?: ProfileCoordinates["other"],
+  otherAt?: ProfileCoordinates["otherAt"],
 ): { lower: number[]; upper: number[] } {
   const z = qnorm((1 + level) / 2) as number;
   const lower = new Array<number>(parameters.length).fill(NaN);
@@ -660,7 +803,7 @@ function profileIntervals(
       const cached = pointCache.get(value);
       if (cached !== undefined) return cached;
       let result = profileAt(kind, parameters, evaluate, index, value, parameterScales, gradientOf);
-      if (other !== undefined) result = Math.min(result, profileAt(kind, other.parameters, other.evaluate, index, value, other.scales));
+      if (other !== undefined && (otherAt === undefined || otherAt(value))) result = Math.min(result, profileAt(kind, other.parameters, other.evaluate, index, value, other.scales, other.gradientOf));
       pointCache.set(value, result);
       return result;
     };
@@ -986,8 +1129,27 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
     });
     return { f: r.deviance, g: out };
   };
-  const profile = (): { lower: number[]; upper: number[] } =>
-    profileIntervals("glmer", set.parameters, evaluate, selected, level, parameterScales, new Map(), warnings, gradientOf);
+  const devianceAt: Parameters<typeof glmerCoordinates>[7] = (structure, theta, beta, u, gradient) => {
+    const options = { ...(gradient ? { gradient } : {}), ...(u === undefined ? {} : { uStart: u }) };
+    try {
+      const own = structure as typeof s;
+      return fit.nAGQ > 1 ? glmerAgqDeviance(own, theta, beta, fit.nAGQ, options) : glmerDeviance(own, theta, beta, 1, options);
+    } catch (e) {
+      if (gradient) return undefined;
+      throw e;
+    }
+  };
+  const profile = (): { lower: number[]; upper: number[] } => {
+    const lower = new Array<number>(set.parameters.length).fill(NaN),
+      upper = lower.slice();
+    for (const index of selected) {
+      const own = glmerCoordinates(s, internals.theta, uStart, set.parameters, parameterScales, fit.vcov, index, devianceAt);
+      const r = profileIntervals("glmer", own?.parameters ?? set.parameters, own?.evaluate ?? evaluate, [index], level, own?.scales ?? parameterScales, new Map(), warnings, own === undefined ? gradientOf : own.gradientOf, own?.other, own?.otherAt);
+      lower[index] = r.lower[index]!;
+      upper[index] = r.upper[index]!;
+    }
+    return { lower, upper };
+  };
   const standardErrors = set.parameters.map((p) => (p.kind === "beta" ? fit.coefTable.stdError[p.beta!]! : NaN));
   const result = finish(set.parameters, names, selected, level, method, profile, standardErrors, warnings);
   if (withSigma !== undefined && selectedFull.includes(sigmaAt)) {

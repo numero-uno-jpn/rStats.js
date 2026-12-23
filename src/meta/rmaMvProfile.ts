@@ -8,7 +8,7 @@ import { requireKind } from "../models/fitKind.js";
 import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
-import { rmaMv, rmaMvBounds, rmaMvModel, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
+import { rmaMv, rmaMvBounds, rmaMvModel, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
 import { unreported } from "../internal/warnings.js";
 import { metaforLevel } from "../models/metaAnalysis.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -57,8 +57,9 @@ function refitAt(fit: RmaMvResult, group: Group, index: number, x: number): RmaM
   const fixedNow = fit.fixed[group];
   const vec = cur.map((v, i) => (i === index ? x : fixedNow[i] ? v : null));
   (o as Record<string, unknown>)[group] = vec;
-  // start from the fit's values of the others (the same maximum, found faster)
-  const ctl = { ...(o.control ?? {}) };
+  // start from the fit's values of the others (the same maximum, found faster), and look for a higher one: with the
+  // component fixed elsewhere the likelihood can have its maximum far from there (at a correlation of -1, say)
+  const ctl: NonNullable<RmaMvOptions["control"]> & { [SEARCH_ALL]?: boolean } = { ...(o.control ?? {}), [SEARCH_ALL]: true };
   if (fit.sigma2.length > 0) ctl.sigma2Init = fit.sigma2.map((v) => (v > 0 ? v : 1e-4 * (fit.sigma2.reduce((a, b) => a + b, 0) || 1)));
   if (fit.tau2.length > 0) ctl.tau2Init = fit.tau2.map((v) => (v > 0 ? v : 1e-4));
   // the correlations inside their bounds (a factor's [-1, 1], CAR's [0, 1]; a spatial range > 0)

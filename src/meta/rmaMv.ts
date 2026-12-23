@@ -1030,6 +1030,12 @@ function geodesicKm(lon1: number, lat1: number, lon2: number, lat2: number): num
 }
 
 /**
+ * Internal: a key of rmaMv's control under which starting values do not turn off the search for the highest maximum (the
+ * refits of profileRmaMv and confintRmaMv)
+ */
+export const SEARCH_ALL: unique symbol = Symbol("searchAll");
+
+/**
  * Points from which the scoring may reach a higher maximum than the one at `at`: the maxima, other than its own, of the
  * likelihood along each variance component with the others as they are and with the others at 0, along all of them
  * together, along each correlation, and over the only correlation of a term with a common variance. The grids follow
@@ -1056,6 +1062,8 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
     if (variances.length > 1) line(grid, (t) => at.map((z, j) => (j === i ? t : variances.includes(j) ? 0 : z)));
   }
   if (variances.length > 1) line(grid, (t) => at.map((z, j) => (variances.includes(j) ? t : z)));
+  // (and all of them but one, for a maximum with one level without variance)
+  if (variances.length > 2) for (const i of variances) line(grid, (t) => at.map((z, j) => (j === i ? 0 : variances.includes(j) ? t : z)));
   free.forEach((s, i) => {
     if (variances.includes(i) || !Number.isFinite(s.upper)) return;
     const points = Array.from({ length: 21 }, (_, q) => s.lower + ((s.upper - s.lower) * q) / 20);
@@ -1333,7 +1341,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // (no studies or one: metafor's message, before the design is built; F4, experiments/debug144-f4-probe.txt)
   if (kAll <= 1) throw new RangeError("Processing terminated since k <= 1.");
   // the design (all rows), then the rows with missing values dropped
-  const built = buildDesign(kAll, options.mods, options.intercept ?? true, options.data);
+  const built = buildDesign(kAll, options.mods, options.intercept ?? true, options.data, false, true);
   // 1.44.3 (K2): an infinite moderator stops, with metafor's message; a missing one (NaN) drops its row below, as metafor
   if (built.x.some((r) => r.some((v) => v === Infinity || v === -Infinity))) throw new RangeError("Error in check for redundant predictors.");
   for (const w of built.warnings) warnings.push(w);
@@ -1489,7 +1497,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   }
   // another maximum of the likelihood that is higher (review 4, M5), sought again from each one found. A start given by the
   // caller asks for the maximum near it, as in rma
-  const initGiven = [init.sigma2Init, init.tau2Init, init.rhoInit, init.gamma2Init, init.phiInit].some((z) => z !== undefined);
+  // (the refits of a profile start at the fit's values and ask for the highest maximum)
+  const initGiven = (init as { [SEARCH_ALL]?: boolean })[SEARCH_ALL] !== true && [init.sigma2Init, init.tau2Init, init.rhoInit, init.gamma2Init, init.phiInit].some((z) => z !== undefined);
   for (let round = 0; !initGiven && free.length > 0 && round < 10; round++) {
     const here = opt.cur.ll, better = here + 1e-9 * Math.max(1, Math.abs(here));
     let starts = otherMaxima(model, free, opt.theta, here, validG).slice(0, 10).map((z) => z.theta);

@@ -18,12 +18,14 @@ import { glm, glmSummary } from "../models/glm.js";
 import { glmer } from "../models/glmer.js";
 import { buildDesign, escalc, metaforLevel, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
 import type { DataFrame } from "../models/modelFrame.js";
+import { designBasis, ILL_CONDITIONED } from "../models/designBasis.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { optim } from "../optim/optim.js";
 import { checkChoice } from "../internal/choice.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
-import { logDensity, logIntegrated, logIntegratedWide, tableMargins, type TableMargins } from "./noncentralHypergeometric.js";
+import { aboveTheLimit, coordinatesOf, direction } from "./conditionalMaximum.js";
+import { logDensity, logIntegrated, tableMargins, wideIntegral, type TableMargins } from "./noncentralHypergeometric.js";
 import type { RmaCorrectionTo } from "./rmaMh.js";
 import { maxOf } from "../internal/extremes.js";
 import { attachUsage, studyUsage } from "../internal/dataUsage.js";
@@ -267,9 +269,17 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   };
 }
 
+/** Whether the products of the columns lose digits, or have no inverse */
+function nearlyCollinear(X: number[][]): boolean {
+  const { smallest, aliased } = designBasis(X);
+  return aliased.size > 0 || smallest < ILL_CONDITIONED;
+}
+
 /** The saturated and equal-effects comparison: Wald statistic of theta in span(X) and the deviance difference. */
-function waldInSpan(theta: number[], S: number[][], X: number[][]): number {
-  const k = theta.length, p = X[0]?.length ?? 0;
+function waldInSpan(theta: number[], S: number[][], given: number[][]): number {
+  const p = given[0]?.length ?? 0;
+  // (the span is that of the columns less a constant; the products of a year or its powers lose digits)
+  const X = p > 0 && nearlyCollinear(given) ? coordinatesOf(given).q : given;
   const Si = invert(S);
   const SX = Si.map((r) => Array.from({ length: p }, (_, j) => r.reduce((s, v, q) => s + v * X[q]![j]!, 0)));
   const XSX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, r, q) => s + r[a]! * SX[q]![b]!, 0)));
@@ -278,7 +288,6 @@ function waldInSpan(theta: number[], S: number[][], X: number[][]): number {
   let q = theta.reduce((s, t, i) => s + t * St[i]!, 0);
   const XSt = Array.from({ length: p }, (_, a) => X.reduce((s, r, i) => s + r[a]! * St[i]!, 0));
   for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) q -= XSt[a]! * C[a]![b]! * XSt[b]!;
-  void k;
   return q;
 }
 function invert(A: number[][]): number[][] {
@@ -296,35 +305,28 @@ function invert(A: number[][]): number[][] {
 /** The Wald statistic of theta in span(X) with independent estimates of weights w (inverse variances; 0 allowed). */
 function waldDiagonal(theta: number[], w: number[], X: number[][]): number {
   const p = X[0]?.length ?? 0;
+  if (p > 0) {
+    const used = theta.map((_, i) => i).filter((i) => w[i]! > 0);
+    if (used.length === 0) return 0;
+    // the tables of positive weight need not identify every coefficient (their columns can be collinear), and the
+    // products of the columns of a year or of its powers lose digits: then the residual sum of squares on an orthogonal basis
+    const icol = X[0]!.findIndex((_, j) => X.every((r) => r[j] === 1));
+    const ref = X[0]!.map((_, j) => (icol < 0 || j === icol ? 0 : X[used[0]!]![j]!));
+    const size = X[0]!.map((_, j) => used.reduce((m, i) => Math.max(m, Math.abs(X[i]![j]! - ref[j]!)), 0) || 1);
+    const root = used.map((i) => Math.sqrt(w[i]!));
+    if (nearlyCollinear(used.map((i, a) => X[i]!.map((v) => v * root[a]!)))) {
+      const { q } = designBasis(used.map((i, a) => X[i]!.map((v, j) => ((v - ref[j]!) / size[j]!) * root[a]!)));
+      let left = used.map((i, a) => theta[i]! * root[a]!);
+      for (let j = 0; j < p; j++) { const c = q.reduce((s, r, a) => s + r[j]! * left[a]!, 0) / used.length; left = left.map((z, a) => z - c * q[a]![j]!); }
+      return left.reduce((s, z) => s + z * z, 0);
+    }
+  }
   const XWX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, r, i) => s + r[a]! * w[i]! * r[b]!, 0)));
   const XWt = Array.from({ length: p }, (_, a) => X.reduce((s, r, i) => s + r[a]! * w[i]! * theta[i]!, 0));
   let q = theta.reduce((s, t, i) => s + w[i]! * t * t, 0);
-  if (p > 0) {
-    let C: number[][];
-    try {
-      C = invert(XWX);
-    } catch {
-      return residualSquares(theta, w, X);
-    } for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) q -= XWt[a]! * C[a]![b]! * XWt[b]!; }
+  const C = p > 0 ? invert(XWX) : [];
+  for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) q -= XWt[a]! * C[a]![b]! * XWt[b]!;
   return q;
-}
-
-/**
- * The same where the tables of positive weight do not identify every coefficient (their columns are collinear): the
- * weighted residual sum of squares, with a column that adds nothing to those before it left out
- */
-function residualSquares(theta: readonly number[], w: readonly number[], X: readonly (readonly number[])[]): number {
-  const root = w.map(Math.sqrt), basis: number[][] = [];
-  const left = (v: number[]): number[] => {
-    let r = v;
-    for (let pass = 0; pass < 2; pass++) for (const b of basis) { const c = b.reduce((s, z, i) => s + z * r[i]!, 0); r = r.map((z, i) => z - c * b[i]!); }
-    return r;
-  };
-  X[0]!.forEach((_, j) => {
-    const v = X.map((row, i) => row[j]! * root[i]!), r = left(v), n = Math.hypot(...r);
-    if (n > 1e-9 * Math.hypot(...v)) basis.push(r.map((z) => z / n));
-  });
-  return left(theta.map((t, i) => t * root[i]!)).reduce((s, z) => s + z * z, 0);
 }
 
 /** A GLM fit by rStats.js's glm (R's glm.fit): coefficients, their covariance, the deviance and log-likelihood. */
@@ -648,12 +650,15 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   // the conditional MLE is at -+Inf when every table's first cell is at the same end of its support (R: "Cannot fit
   // ML model", experiment 6)
   if (T.every((t) => t.x === t.lo) || T.every((t) => t.x === t.hi)) throw new RangeError("Cannot fit FE model: the first cell of every table is at the end of its range (the odds ratio is 0 or Inf).");
-  const ee = newtonEE(X);
-  // (nor is there one where the moderators separate the tables of the lower end from those of the upper end; the message
-  // was "singular matrix")
-  if (ee.cov.some((r) => r.some(Number.isNaN)) && T.every((t) => t.x === t.lo || t.x === t.hi)) {
-    throw new RangeError("Cannot fit FE model: the moderators separate the tables whose first cell is at the lower end of its range from those at the upper end (a coefficient is infinite).");
+  // (nor is there one where the moderators separate tables at the ends from the others: conditionalMaximum.ts)
+  const coordinates = coordinatesOf(X), away = direction(T, coordinates.q, coordinates.deficient);
+  if (away === "separated") {
+    throw new RangeError(T.every((t) => t.x === t.lo || t.x === t.hi)
+      ? "Cannot fit FE model: the moderators separate the tables whose first cell is at the lower end of its range from those at the upper end (a coefficient is infinite)."
+      : "Cannot fit FE model: the moderators separate tables whose first cell is at an end of its range from the other tables (a coefficient is infinite).");
   }
+  if (away === "undetermined") throw new RangeError("Cannot fit FE model: the tables with events and non-events do not determine every coefficient (the moderators are collinear on them).");
+  const ee = newtonEE(X);
   // the saturated model study by study: the conditional MLE of each table's log odds ratio and its information
   // Var(X | theta); a table whose first cell is at the end of its support has its MLE at -+Inf, where its
   // log-likelihood is 0 and its term of the Wald statistic, theta^2 Var, tends to 0 (weight 0)
@@ -674,12 +679,21 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   const QEW = waldDiagonal(th, wt, X);
   if (method === "EE") return { beta: ee.beta, vb: ee.cov, tau2: 0, ll: ee.ll, llEE: ee.ll, llSat: sat.ll, QEW };
   // random effects: maximise sum log int over (beta, tau) by BFGS, then Newton polish with the numerical Hessian
-  let integral = logIntegrated;
+  // (the Gauss-Hermite rule is 1e-2 off from tau = 8, and a run that strays there goes on for thousands of steps)
+  const wide = T.map(wideIntegral);
+  let wideFrom = 8;
   const negll = (par: number[]): number => {
     const tau = Math.abs(par[p]!); let s = 0;
-    for (let i = 0; i < k; i++) s += integral(T[i]!, eta(par, i), tau);
+    for (let i = 0; i < k; i++) s += tau > wideFrom ? wide[i]!.logLik(eta(par, i), tau) : logIntegrated(T[i]!, eta(par, i), tau);
     return -s;
   };
+  // with every table at an end of its range the likelihood can have its supremum at tau = Inf only
+  let finite: number[] | undefined;
+  if (T.every((t) => t.x === t.lo || t.x === t.hi)) {
+    const above = aboveTheLimit(T, wide, coordinates.q, ee.ll);
+    if (above === undefined) throw new RangeError("Cannot fit ML model: the first cell of every table is at an end of its range, and the likelihood has no finite maximum (it rises to its supremum as tau goes to Inf). Try method: \"EE\".");
+    if (above !== "at 0") finite = [...coordinates.beta(above.g), above.tau];
+  }
   const bfgs = (from: number[]) => unreported(() => optim(from, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } }));
   let par = bfgs([...ee.beta, 0.3]).par.slice();
   // one run can leave the maximum far behind (a long first step to a huge tau, where the likelihood is flat: tau2 1681
@@ -721,8 +735,9 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   if (one >= 0 && p > 1) centredSearch();
   // the Gauss-Hermite rule loses digits for a wide random effect: the maximum is sought again, and the Hessian below
   // taken, with the integral that is exact there
-  if (Math.abs(par[p]!) > 1.5) {
-    integral = logIntegratedWide;
+  if (Math.abs(par[p]!) > 1.5 || finite !== undefined) {
+    wideFrom = -1;
+    if (finite !== undefined && negll(finite) < negll(par)) par = finite;
     centredSearch();
   }
   // compare with tau = 0 (the boundary)

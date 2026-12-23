@@ -71,8 +71,8 @@ describe("M2, M4: rows of newmods in the order of the columns given", () => {
   });
 
   it("a row that fits no reading is an error that names the columns", () => {
-    // two groups at once; no 1 for the constant; a length that is neither; a vector that is a row or two predictions
-    for (const [o, rows] of [[dummies, [[1, 1, 0]]], [last, [[1, 4]]], [dummies, [[1, 0, 0, 0, 0]]], [last, [4, 1]]] as const) {
+    // two groups at once; no 1 for the constant; a length that is neither
+    for (const [o, rows] of [[dummies, [[1, 1, 0]]], [last, [[1, 4]]], [dummies, [[1, 0, 0, 0, 0]]]] as const) {
       for (const p of both(o, rows as unknown as number[][])) expect(p).toThrow(/Give rows with one value for each column of the moderators given \(column 1, column 2/);
     }
   });

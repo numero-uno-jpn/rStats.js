@@ -353,7 +353,9 @@ export interface PredictRmaMvOptions {
   /**
    * The moderators of the predictions (one row per prediction, without the intercept column). Where the model moved a
    * constant column of the moderators to the front or dropped redundant ones, a row with a value for every column given
-   * is read in their order, one with a value for each moderator kept as those; any other is an error.
+   * is read in their order, one with a value for each moderator kept as those; any other is an error. A vector is one
+   * value per prediction for a model with one moderator, and one row for a model with two or more, or if it has a value
+   * for every column given and agrees with their redundancy.
    */
   newmods?: readonly number[] | readonly (readonly number[])[];
   /** The levels of the first inner | outer term's tau^2 for the prediction intervals (one per prediction; 1-based or names). */

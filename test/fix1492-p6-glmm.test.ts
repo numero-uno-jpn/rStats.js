@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { metacum, metainf, metapropGlmm, rmaGlmm, rng } from "./helpers/p6.js";
-import { logDensity, logIntegrated, logIntegratedWide, tableMargins, type TableMargins } from "../src/meta/noncentralHypergeometric.js";
+import { logDensity, logIntegrated, tableMargins, wideIntegral, type TableMargins } from "../src/meta/noncentralHypergeometric.js";
 
 /** The log integral by the trapezoid rule on 14 standard deviations of the random effect */
 function trapezoid(m: TableMargins, eta: number, tau: number, n = 4000): number {
@@ -23,7 +23,7 @@ describe("M1: the conditional likelihood of rmaGlmm integrated over the random e
       if (a + c === 0 || a + c === n1 + n2) continue;
       const m = tableMargins(a, n1 - a, c, n2 - c), eta = r.u() * 8 - 4, tau = [0.3, 1, 1.5, 3, 6][tables % 5]!;
       const truth = trapezoid(m, eta, tau);
-      expect(Math.abs(logIntegratedWide(m, eta, tau) - truth)).toBeLessThan(1e-9);
+      expect(Math.abs(wideIntegral(m).logLik(eta, tau) - truth)).toBeLessThan(1e-9);
       if (tau <= 1.5) expect(Math.abs(logIntegrated(m, eta, tau) - truth)).toBeLessThan(1e-8);
       tables++;
     }
