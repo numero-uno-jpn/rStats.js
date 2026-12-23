@@ -36,3 +36,9 @@ The definition contradicts expected values of test/fix1492-q13-causal.test.ts: t
 ## Item 4 (O10)
 The generated line and notOptions: null where the position takes options only gives {}. null-options.mjs, 17613 calls f(..., null) over the exports, before -> after: raw "Cannot read properties of null" and the like 5987 -> 3200; 1109 calls now answer as without options; no value changed, none lost. (Most of the calls have arguments that do not fit the function, so the rest is not a count of faults.)
 Left: positions that also take data (tTest(x, null), cor(x, null)): null there may be a missing second sample, and stays as it was.
+
+## Scripts of the reviews again (round 5; rounds 3 and 4), now against before Q17
+- Differences only where intended: the causal refusals and values, clmConfint, ksTest's text, null options (cb4: raw TypeErrors 315 -> 28). e1, e6, pw, pw2, pw4, rq, rq2 of rounds 3 and 5 count what fits in a time budget or print times, so their totals differ from run to run.
+- cb2 (round 5) exits with 1 under a limit of 60 s with either bundle; run to the end it exits with 0 with both, and only the null calls differ.
+- ca2 (round 4): `x*scale(z) + x:z` is refused by simSlopes as aliased, as in 1.49.1 (the last repair answered it): the interaction's coefficient is not estimable, the slope is. Left.
+- clm7 (round 5): 1 jump left, x at 0, the statistic 0.99 before and 6.15 at the point; 0 bad limits.
