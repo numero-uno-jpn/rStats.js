@@ -20,3 +20,19 @@
 - surv S3 (survreg interval2 (0, u] read as left censored for location-scale distributions): test/fix1492-surv2-interval2.test.ts, 2 failed before; R 4.6.2 keeps the interval (02-int2.txt); fixed.
 - again/models-robust 6 (rq fn Cholesky): test/fix1492-robust2-fn.test.ts failed before; fixed (the iterate is taken where already within 1e-7).
 - again/models-robust F12 (SSlogis, decreasing data): test/fix1492-robust2-sslogis.test.ts failed before; fixed (start of scal takes the sign of the trend).
+- End of block: typecheck and spec:validate pass; 213 test files that use the changed functions: 5720 passed, 2 skipped,
+  1 failed (demo.test roc-partial-var-power, pROC power: htest, no file of this block; not fixed here).
+
+## Not done
+- From C2, low or suspected: cuminc cost (S8); coxphResiduals/coxZph on tt() fits (cox C8, S2); concordance(fit) ignores
+  cluster; collapse by id; tmerge id 1 against "1"; glmnet class labels (F7); coxme nested labels with "/" and levels of
+  a grouping column (F8, F9); polrConfint profile at extreme scales; loglmAnova order; emmeans polr offset option;
+  cum.prob interval wording in clm's TSDoc and guide 03. (deviance weighted: above, needs a decision.)
+- From C1: nlsConfint port bounds (S2, suspected); weight 0 in rlm's MAD (S1, suspected); rqAnova without intercept
+  (S3, suspected); backSpline between knots; "no feasible restricted basis" for y = 0..3 cases (partly, F5); poly
+  max.degree and lmer prior weights in emmeans grids (need R; the second is a mixed-model file).
+- Meta: regtest of a fit ignores its level (S1, suspected) and refits without control (S2); estimable tolerance (S1).
+
+## For others
+- src/random: rnegbin(theta = Infinity) returns NaN.
+- differences/ D0633 to be changed (differences.md).
