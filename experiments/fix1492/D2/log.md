@@ -17,3 +17,4 @@
   M and return sqrt(w) d. It contradicts the R comparison of weighted deviance (2 cases #19, #20 of an existing fixture
   test), so the item stopped here (rule 4).
 - surv N9: test/fix1492-surv2-coxres.test.ts, 6 of 8 failed before; fixed (the variance in the fit's units where it leaves the doubles; a robust fit's naive variance there stays open).
+- surv S3 (survreg interval2 (0, u] read as left censored for location-scale distributions): test/fix1492-surv2-interval2.test.ts, 2 failed before; R 4.6.2 keeps the interval (02-int2.txt); fixed.
