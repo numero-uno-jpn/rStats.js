@@ -1616,7 +1616,7 @@ function scatteredStarts(model: MvModel, free: readonly ParamSpec[], innerTerms:
   // (a linear congruential generator: only that the points differ matters)
   let state = 20241;
   const uniform = (): number => { state = (state * 69069 + 1) % 4294967296; return state / 4294967296; };
-  const points = Array.from({ length: 12 * count }, () => {
+  const points = Array.from({ length: 3 * count }, () => {
     const matrix = innerTerms.map((t) => { const q = freeLevels(t); return Array.from({ length: q }, () => Array.from({ length: q }, () => uniform() + uniform() - 1)); });
     const theta = free.map((s, i) => {
       const q = s.term < 0 ? 0 : freeLevels(innerTerms[s.term]!), rho = s.group === "rho" || s.group === "phi";
@@ -2064,7 +2064,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near).forEach(take);
     // (a maximum at a singular matrix, of few data as a rule: there are often others, so more starts, each with other
     // correlations and variances)
-    if (matrices && isAtEdge(innerTerms, model.full(opt.theta), total)) smoothStarts(model, free, innerTerms, opt.theta, total, validG, scatteredStarts(model, free, innerTerms, opt.theta, total, wide ? 6 : 20)).forEach(take);
+    if (matrices && isAtEdge(innerTerms, model.full(opt.theta), total)) smoothStarts(model, free, innerTerms, opt.theta, total, validG, scatteredStarts(model, free, innerTerms, opt.theta, total, wide ? 8 : 40)).forEach(take);
   }
   // another maximum of the likelihood that is higher (review 4, M5), sought again from each one found. A start given by the
   // caller asks for the maximum near it, as in rma
