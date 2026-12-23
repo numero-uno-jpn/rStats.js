@@ -1,0 +1,110 @@
+[
+ {
+  "item": "format F2/F3/F8/F9",
+  "severity": "high",
+  "area": "format",
+  "en": "format() of an emmeans grid ignored non-estimable rows, type \"response\" and warnings"
+ },
+ {
+  "item": "format p",
+  "severity": "high",
+  "area": "format",
+  "en": "a count or proportion named p was labelled p-value"
+ },
+ {
+  "item": "format vectors",
+  "severity": "high",
+  "area": "format",
+  "en": "unrelated vectors of one length were tabled on coefficient or variable rows"
+ },
+ {
+  "item": "report wilcoxon",
+  "severity": "high",
+  "area": "format",
+  "en": "report() called a Wilcoxon location shift a CI for mean difference"
+ },
+ {
+  "item": "format arima",
+  "severity": "high",
+  "area": "format",
+  "en": "format() shifted ARIMA standard errors with fixed coefficients"
+ },
+ {
+  "item": "format misc",
+  "severity": "medium",
+  "area": "format",
+  "en": "robust Cox se, knha headings, k=2 heterogeneity, aovSummary strata, report of Fisher's test"
+ },
+ {
+  "item": "format level",
+  "severity": "low",
+  "area": "format",
+  "en": "confidence level rounded with digits or printed with all decimals; a covariate pA shown as a p-value"
+ },
+ {
+  "item": "IO1",
+  "severity": "high",
+  "area": "io",
+  "en": "readXpt returned later members as rows of the first"
+ },
+ {
+  "item": "IO2 por",
+  "severity": "high",
+  "area": "io",
+  "en": "readPor lost a missing range followed by a discrete value"
+ },
+ {
+  "item": "IO3 blanks",
+  "severity": "high",
+  "area": "io",
+  "en": "string missing values and value labels lost leading blanks"
+ },
+ {
+  "item": "IO misc",
+  "severity": "medium",
+  "area": "io",
+  "en": "xlsx rows without r, _xHHHH_ escapes, duplicate colNames, CP932, non-ASCII set names, variable set names, sas7bdat names"
+ },
+ {
+  "item": "IO low",
+  "severity": "low",
+  "area": "io",
+  "en": "date labels and missing values in file units, long-string label order, ISO 1000 ms, __proto__ columns, colNames with skip"
+ },
+ {
+  "item": "P1",
+  "severity": "high",
+  "area": "plot",
+  "en": "survPlotData/survTableData did not read survfitCoxph results"
+ },
+ {
+  "item": "P2",
+  "severity": "high",
+  "area": "plot",
+  "en": "emmeans comparison arrows on another scale than the means"
+ },
+ {
+  "item": "P3 ordinal",
+  "severity": "high",
+  "area": "plot",
+  "en": "ordinalProbData held factor(x) at its mean"
+ },
+ {
+  "item": "P4 forest",
+  "severity": "high",
+  "area": "plot",
+  "en": "forest studies renumbered and slab ignored"
+ },
+ {
+  "item": "P misc",
+  "severity": "medium",
+  "area": "plot",
+  "en": "emmipData type, funnel of meta-regression, rma.mh weights, np centre line"
+ },
+ {
+  "item": "P low",
+  "severity": "low",
+  "area": "plot",
+  "en": "data-frame newdata, truncated prcomp, array of arrays"
+ }
+]

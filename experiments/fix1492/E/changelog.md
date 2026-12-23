@@ -21,3 +21,11 @@
 - readSav etc. with dates "iso": 59.9999999 s gave "00:00:59"; now "00:01:00".
 - readXlsx: rows without r were put two rows apart; _xHHHH_ escapes were returned literally; duplicate colNames lost a column; one name per unskipped column was refused.
 - readXlsx, readCsv family, haven readers: a column "__proto__" was missing from data.
+- survPlotData, survTableData with a survfitCoxph result: empty layers or whole curves as y; now one curve per newdata row and stratum.
+- emmPlotData on a type "response" grid: comparison arrows (and SE) on the link scale, or without the grid's bias adjustment; now as the means.
+- emmipData on a response grid: link-scale values; now the grid's type.
+- ordinalProbData (clm) with factor(x): x held at its mean, not its first level (or an error); now the first level.
+- forestPlotData: studies renumbered after a dropped one, slab ignored (rma.mh, rma.peto, rma.mv); rma.mh weights from uncorrected tables when add[1] is not 0.
+- funnelPlotData of a meta-regression: used the intercept as the centre; now a RangeError unless reference is a number.
+- qccPlotData, np chart with newdata: new groups' centre line repeated the last calibration group's.
+- predictionBandData with a data-frame newdata: empty band. biplotData of a rank-truncated prcomp: NaN. boxplotData of an array of arrays: one box of NaN; now a TypeError.

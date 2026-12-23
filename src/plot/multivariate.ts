@@ -163,7 +163,8 @@ export function biplotData(
   checkOptions(options, BIPLOT_DATA_KEYS, "biplotData"); // generated: option-keys.mjs
   options = naOptions(options, ["choices"]); // generated: na-normalize.mjs
   const [c1, c2] = options.choices ?? [1, 2];
-  const p = fit.sdev.length;
+  // (a fit truncated with `rank` keeps fewer columns than standard deviations)
+  const p = fit.rotation[0]?.length ?? 0;
   for (const c of [c1, c2]) if (!(Number.isInteger(c) && c >= 1 && c <= p)) throw new RangeError("'choices' must be components of the fit");
   const n = fit.x.length;
   const scale = options.scale ?? 1;

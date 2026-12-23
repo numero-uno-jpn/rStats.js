@@ -28,3 +28,18 @@
   description: `setname= member1 member2 ...`, no prefix required); fixed.
 - IO11 (colNames per unskipped column): confirmed by readxl's help page (readxl-help.txt); fixed.
 - Code pages 437 and 850 mapped to "ibm437"/"ibm850", which TextDecoder lacks: open (still a clear TypeError).
+
+## plot
+- The 14 tests of test/fix1492-plot-data.test.ts all failed against the unfixed source.
+- survfitCoxph in survPlotData/survTableData, emmeans arrows on response grids (grid type and bias adjustment), emmipData
+  grid type, ordinalProbData with factor(x) (clm), forest labels after dropped studies (rma.mh, rma.peto, rma.mv),
+  rma.mh weights with add[1], funnel of a meta-regression, np chart centre of new groups, predictionBandData with a data
+  frame, biplot of a truncated prcomp, boxplot of an array of arrays: fixed.
+- ordinalProbData with polr and factor(x): open, the fault is polrPredict's (for others).
+- forest labels of rmaGlmm after a dropped study: open, the result does not say which rows were kept (for others).
+- ksTest(x, "pnorm"): fixed elsewhere. metagen dataUsage reason, forecast level: for others.
+- ordinalProbData ignores an unknown key of `at`; netgraphData/forecastPlotData do not check lengths (swept patterns,
+  no finding): open.
+- predictionBandData with a data frame: handled at run time, the declared type (and spec) unchanged.
+- At the end: typecheck and spec:validate pass; 85 test files that import the plot, format or io sources pass (4773 tests,
+  2 skipped).
