@@ -960,8 +960,11 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
   const residualScale = parameters.find((p) => p.kind === "sigma")?.value ?? 1;
   const parameterScales = parameters.map((p) => {
     if (p.kind === "beta") return profileFit.coefTable.stdError[p.beta!]!;
-    // (a standard deviation of 0: the residual one in the unit of the effect's column)
-    if (p.kind === "sd") return p.value > 0 ? p.value : residualScale / (Math.sqrt(s.terms[p.term!]!.matrix.reduce((sum, row) => sum + row[p.row!]! ** 2, 0) / s.y.length) || 1);
+    if (p.kind === "sd") {
+      // (a standard deviation of 0, or of 0 to rounding: the residual one in the unit of the effect's column)
+      const residual = residualScale / (Math.sqrt(s.terms[p.term!]!.matrix.reduce((sum, row) => sum + row[p.row!]! ** 2, 0) / s.y.length) || 1);
+      return p.value > 1e-6 * residual ? p.value : residual;
+    }
     if (p.kind === "sigma") return p.value;
     return 1;
   });
