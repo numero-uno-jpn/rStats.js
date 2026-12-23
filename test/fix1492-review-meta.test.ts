@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { pWeightedChisq } from "../src/meta/genq.js";
 import { predictRmaMv, robustRma } from "../src/meta/rmaRobust.js";
 import { rmaMv } from "../src/meta/rmaMv.js";
+import { rmaGlmm } from "../src/meta/rmaGlmm.js";
 import { metabin } from "../src/meta/metabin.js";
 import { metacum, metainf } from "../src/meta/metaextra.js";
 import { metagen } from "../src/meta/metagen.js";
@@ -67,5 +68,45 @@ describe("the third reading: predictRmaMv with a CR2 covariance (M1)", () => {
   it("refuses a copy of the robust result", () => {
     const raw = fitAt(0);
     expect(() => predictRmaMv(raw.fit, { newmods: [1], robust: { ...raw.robust } })).toThrow(/the object robustRma returned/);
+  });
+});
+
+describe("the third reading: rmaGlmm CM.EL with a large odds ratio and rare control events (M3)", () => {
+  const t = { ai: [14, 14, 10, 8, 13], bi: [46, 31, 62, 27, 41], ci: [7, 9, 12, 6, 9], di: [461, 281, 392, 353, 366] };
+  // the log odds ratio of each table's conditional likelihood by bisection, from the binomial coefficients
+  const lf = [0];
+  for (let i = 1; i <= 600; i++) lf.push(lf[i - 1]! + Math.log(i));
+  const choose = (n: number, k: number) => lf[n]! - lf[k]! - lf[n - k]!;
+  const moments = (i: number, u: number) => {
+    const n1 = t.ai[i]! + t.bi[i]!, n2 = t.ci[i]! + t.di[i]!, m = t.ai[i]! + t.ci[i]!, x = t.ai[i]!;
+    const terms: [number, number][] = [];
+    for (let v = Math.max(0, m - n2); v <= Math.min(m, n1); v++) terms.push([v, choose(n1, v) + choose(n2, m - v) + v * u]);
+    const top = Math.max(...terms.map((e) => e[1])), sum = terms.reduce((a, e) => a + Math.exp(e[1] - top), 0);
+    const mean = terms.reduce((a, e) => a + e[0] * Math.exp(e[1] - top), 0) / sum,
+      variance = terms.reduce((a, e) => a + (e[0] - mean) ** 2 * Math.exp(e[1] - top), 0) / sum;
+    return { mean, variance, ll: choose(n1, x) + choose(n2, m - x) + x * u - top - Math.log(sum) };
+  };
+  const solve = (score: (u: number) => number) => {
+    let lo = -30, hi = 30;
+    for (let k = 0; k < 100; k++) {
+      const mid = (lo + hi) / 2;
+      if (score(mid) > 0) lo = mid; else hi = mid;
+    }
+    return lo;
+  };
+  it("gives the tests of heterogeneity", () => {
+    const common = solve((u) => t.ai.reduce((a, x, i) => a + x - moments(i, u).mean, 0));
+    let lrt = 0, wald = 0, w = 0, wt = 0;
+    const each = t.ai.map((x, i) => solve((u) => x - moments(i, u).mean));
+    each.forEach((u, i) => {
+      const at = moments(i, u);
+      lrt += 2 * (at.ll - moments(i, common).ll);
+      w += at.variance;
+      wt += at.variance * u;
+    });
+    each.forEach((u, i) => (wald += moments(i, u).variance * (u - wt / w) ** 2));
+    const fit = rmaGlmm({ measure: "OR", model: "CM.EL", method: "EE", ...t });
+    expect(fit["QE.LRT"]).toBeCloseTo(lrt, 8);
+    expect(fit["QE.Wld"]).toBeCloseTo(wald, 8);
   });
 });

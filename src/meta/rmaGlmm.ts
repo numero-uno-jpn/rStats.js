@@ -573,6 +573,19 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   return withFormula(Pall.info, reported("rmaGlmm", attachUsage(res, studyUsage(Pall0.kInput, Pall0.idx, "study", () => "table", "invalidValue"))));
 }
 
+/** The root of a decreasing function, by doubling a bracket from [-1, 1] and bisection. */
+function rootOfDecreasing(f: (u: number) => number): number {
+  let lo = -1, hi = 1;
+  while (lo > -2000 && !(f(lo) > 0)) lo *= 2;
+  while (hi < 2000 && !(f(hi) < 0)) hi *= 2;
+  for (let it = 0; it < 100; it++) {
+    const mid = (lo + hi) / 2;
+    if (mid === lo || mid === hi) break;
+    if (f(mid) > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
 /** CM.EL for OR: the conditional likelihood (noncentral hypergeometric), with a normal random effect for ML. */
 function fitCmEl(P: Prepared, method: "ML" | "EE") {
   const { k, X } = P, p = X[0]!.length;
@@ -620,8 +633,11 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   for (let i = 0; i < k; i++) {
     const t = T[i]!;
     if (t.x === t.lo || t.x === t.hi) { th.push(0); wt.push(0); continue; }
-    let u = 0;
-    for (let it = 0; it < 200; it++) { const dd = logDensity(t, u); const step = dd.d1 / -dd.d2; u += step; if (Math.abs(step) <= 1e-15 * Math.max(1, Math.abs(u))) break; }
+    let u = 0, converged = false;
+    for (let it = 0; it < 200 && !converged; it++) { const dd = logDensity(t, u); const step = dd.d1 / -dd.d2; u += step; converged = Number.isFinite(u) && Math.abs(step) <= 1e-15 * Math.max(1, Math.abs(u)); }
+    // Newton's full step from 0 overshoots and overflows where the odds ratio is large and the events of one group
+    // rare: the root of the score (which decreases in u) is then bracketed and bisected
+    if (!converged) u = rootOfDecreasing((v) => logDensity(t, v).d1);
     const dd = logDensity(t, u);
     satLl += dd.ll; th.push(u); wt.push(-dd.d2);
   }
