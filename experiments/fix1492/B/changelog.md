@@ -30,3 +30,6 @@
 - free1wayConfint: a finite limit (113.2 at cloglog) where the statistic never reaches the quantile, from rounding noise far out → NaN with the warning.
 - tTOST/bootTTOST, paired with pairs on a line or equal differences (also in resamples): standard errors and intervals of the standardised difference depended on the units (NaN, 1e-8, 7e13) → rounding noise taken as 0.
 - aov(x, g): a group label "" was an error → a group of its own, as aov("y ~ g").
+- blandAltmanRepeated: a missing subject label (NaN/null/undefined) was a subject of its own → left out (dataUsage).
+- blandAltmanRepeated "zou", negative between-subject variance: silent → warning.
+- blandAltmanRegression: means equal up to rounding gave a slope of 7e15 → the error for equal means.

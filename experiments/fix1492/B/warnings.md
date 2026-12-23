@@ -14,3 +14,4 @@
 - powerRocTest: "'auc' cannot be given with a curve: the AUC is the curve's"; "'ncases' and 'ncontrols' cannot be given with two curves: the sizes are the curves'".
 - auc (smoothRoc curve, correct): "Partial AUC correction not defined for ROC curves below the diagonal."
 - tamhaneT2Test: "tamhaneT2Test: levels apply to the form (x, g)".
+- blandAltmanRepeated (method "zou"): "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it".

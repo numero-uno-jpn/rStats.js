@@ -174,16 +174,19 @@ export function blandAltmanRegression(x: Sample, y: Sample, options: BlandAltman
   if (xs.length !== ys.length) throw new TypeError("'x' and 'y' must have the same length");
   const means: number[] = [];
   const diffs: number[] = [];
+  let size = 0;
   for (let i = 0; i < xs.length; i++) {
     const u = xs[i]!;
     const v = ys[i]!;
     if (Number.isNaN(u) || Number.isNaN(v)) continue;
+    size = Math.max(size, Math.abs(u), Math.abs(v));
     means.push(u / 2 + v / 2);
     diffs.push(mode === 1 ? u - v : v - u);
   }
   const n = means.length;
   if (n < 3) throw new RangeError("at least 3 complete pairs are needed");
-  if (means.every((v) => v === means[0])) throw new RangeError("the means of the pairs are all equal: the bias has no slope");
+  // equal up to rounding (0.1 and 0.7, 0.2 and 0.6: means an ulp apart, and a slope of 7e15)
+  if (means.every((v) => Math.abs(v - means[0]!) <= 4 * Number.EPSILON * size)) throw new RangeError("the means of the pairs are all equal: the bias has no slope");
   // the fits on the data scaled by one power of 2 (exact), so that the sums of squares neither overflow nor
   // underflow; the slopes have no units, the intercepts are scaled back
   const { groups, k: e } = scaleToUnit([means, diffs]);
@@ -241,7 +244,8 @@ export interface BlandAltmanRepeatedOptions {
    * `"varying"`: the estimates. `"anova"` (the default): Bland and Altman (1999, 2007), the mean of all the pairs and the
    * variance components of the one-way analysis of variance, without intervals of the limits; `"zou"`: Zou (2013), the
    * mean of the subjects' mean differences and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w, with MOVER intervals of
-   * the limits. The two agree when every subject has the same number of pairs. `"constant"`: the estimates of both are
+   * the limits. The two agree when every subject has the same number of pairs and the between-subject variance is not
+   * negative ("anova" sets a negative one to 0, "zou"'s variance keeps it; both warn). `"constant"`: the estimates of both are
    * the same, and the intervals are given with either.
    */
   method?: "anova" | "zou" | (string & {});
@@ -390,9 +394,10 @@ function moverLimits(md: number, terms: readonly (readonly [number, number])[], 
  *   (a method without replicates contributes 0; without any, these are the ordinary limits of the subjects).
  *
  * The limits are the mean difference ± `two` times the standard deviation. Values with a missing measurement are
- * dropped (`"varying"`: the pair). With `method` `"zou"` (`"varying"`) the estimates are Zou's (2013): the mean of the
+ * dropped (`"varying"`: the pair), and so are those with a missing subject label. With `method` `"zou"` (`"varying"`) the estimates are Zou's (2013): the mean of the
  * subjects' mean differences d̄_i and the variance var(d̄_i) + (1 − mean(1/m_i)) s²_w (s²_w the within-subject mean
- * square of the differences), equal to the above when every subject has the same number of pairs.
+ * square of the differences), equal to the above when every subject has the same number of pairs and the between-subject
+ * variance is not negative.
  *
  * Intervals of the limits (`"constant"`, and `"varying"` with `"zou"`) are Zou's (2013) MOVER: the variance components
  * get the chi-squared intervals of their degrees of freedom (n − 1 for var(d̄_i), N − n for a within-subject mean
@@ -444,6 +449,8 @@ export function blandAltmanRepeated(
   // (dataUsage, 1.46.0: pairs; with a constant true value x and y are used apart, so only a pair missing both is left out)
   const usage = trueValue === "varying" ? pairUsage(xs, ys, "pair") : new Usage("pair", xs.length);
   if (trueValue !== "varying") xs.forEach((v, i) => { if (Number.isNaN(v) && Number.isNaN(ys[i]!)) { usage.drop(i, "incompletePair", "x"); usage.drop(i, "incompletePair", "y"); } });
+  // a measurement without its subject (NaN, or from JavaScript null or undefined) is left out, as a missing one
+  const noSubject = (l: unknown): boolean => l === null || l === undefined || (typeof l === "number" && Number.isNaN(l));
   // the data scaled by one power of 2 (exact): the variances are scaled back by 2^(2e), the means by 2^e
   const e = scaleToUnit([xs.filter((v) => !Number.isNaN(v)), ys.filter((v) => !Number.isNaN(v))]).k;
   const unit = (v: number): number => ldexp(v, -e);
@@ -456,7 +463,8 @@ export function blandAltmanRepeated(
     const s: (string | number)[] = [];
     xs.forEach((u, i) => {
       const v = ys[i]!;
-      if (Number.isNaN(u) || Number.isNaN(v)) return;
+      if (noSubject(subject[i])) usage.drop(i, "missingLabel", "subject");
+      if (Number.isNaN(u) || Number.isNaN(v) || noSubject(subject[i])) return;
       d.push(sign * (unit(u) - unit(v)));
       s.push(subject[i]!);
     });
@@ -478,6 +486,10 @@ export function blandAltmanRepeated(
       const f = 1 - groups.reduce((t, g) => t + 1 / g.length, 0) / n;
       const sdU = Math.sqrt(varD + f * msw);
       const ci = moverLimits(md, [[varD, n - 1], [f * msw, N - n]], n, two, confLevel);
+      // Zou's sd does not set a negative between-subject variance to 0 (the components do): it is then below "anova"'s
+      if (varD < (1 - f) * msw) {
+        warnings.push('the between-subject variance of the differences is negative: 0 in components; the sd of method "zou" keeps it');
+      }
       const meanDiff = back(md);
       const sd = back(sdU);
       return reported("blandAltmanRepeated", attachUsage({
@@ -524,8 +536,14 @@ export function blandAltmanRepeated(
   }
   const ySubject = options.ySubject ?? subject;
   if (!Array.isArray(ySubject) || ySubject.length !== ys.length) throw new TypeError("'ySubject' must have the length of 'y'");
-  const gx = groupsOf(xs.filter((v) => !Number.isNaN(v)).map(unit), subject.filter((_, i) => !Number.isNaN(xs[i]!)));
-  const gy = groupsOf(ys.filter((v) => !Number.isNaN(v)).map(unit), ySubject.filter((_, i) => !Number.isNaN(ys[i]!)));
+  const useX = xs.map((v, i) => !Number.isNaN(v) && !noSubject(subject[i]));
+  const useY = ys.map((v, i) => !Number.isNaN(v) && !noSubject(ySubject[i]));
+  // (a pair is left out where neither of its values is used)
+  xs.forEach((v, i) => {
+    if (!useX[i] && !useY[i] && (noSubject(subject[i]) || noSubject(ySubject[i])) && !(Number.isNaN(v) && Number.isNaN(ys[i]!))) usage.drop(i, "missingLabel", "subject");
+  });
+  const gx = groupsOf(xs.filter((_, i) => useX[i]).map(unit), subject.filter((_, i) => useX[i]));
+  const gy = groupsOf(ys.filter((_, i) => useY[i]).map(unit), ySubject.filter((_, i) => useY[i]));
   // the subjects measured by both methods, in the order of x
   const both = [...gx.keys()].filter((k) => gy.has(k));
   if (both.length < 2) throw new RangeError("at least 2 subjects measured by both methods are needed");
