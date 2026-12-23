@@ -1,7 +1,8 @@
 // Elastic-net regularized generalized linear models, derived from the published objective and public numerical output.
 // The path solver uses IRLS with coordinate descent; no glmnet or R implementation code is used.
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naVectorized } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
 import { median } from "../internal/denseHelpers.js";
 import { maxOf } from "../internal/extremes.js";
@@ -1201,6 +1202,7 @@ export function glmnet(x: readonly (readonly number[])[], y: readonly (number | 
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
   const family = options.family ?? "gaussian";
+  y = plainArrays(y);
   const coded = glmnetLevels(y, options, "glmnet");
   if (coded !== undefined) {
     if (coded.order === undefined) return reported("glmnet", attachUsage(glmnetScalar(x, coded.y as number[], coded.options), rowCount(x)));
@@ -1264,7 +1266,7 @@ export function glmnetCoef(fit: GlmnetScalarResult, s?: number | readonly number
  */
 export function glmnetCoef(fit: GlmnetMultinomialResult, s?: number | readonly number[]): Record<string, number[][]>;
 export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): number[][] | Record<string, number[][]> {
-  s = naNumbers(naNumber(s)); // generated: na-normalize.mjs
+  s = naVectorized(s); // generated: na-normalize.mjs
   const values = s === undefined ? fit.lambda : typeof s === "number" ? [s] : Array.from(s);
   if (values.some(v => !(v > 0) || !Number.isFinite(v))) throw new RangeError("s must contain positive finite lambda values");
   if (fit.family === "multinomial") {
@@ -1519,6 +1521,7 @@ export function cvGlmnet(
   checkOptionChoice(options, "typeMultinomial", CV_GLMNET_TYPE_MULTINOMIAL_VALUES, "cvGlmnet"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
+  y = plainArrays(y);
   const coded = glmnetLevels(y, options, "cvGlmnet");
   if (coded !== undefined) {
     if (coded.order === undefined) return cvGlmnet(x, coded.y as number[], coded.options);

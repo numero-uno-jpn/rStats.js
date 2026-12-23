@@ -18,36 +18,55 @@ function isNumeric(x: readonly unknown[]): boolean {
   return other;
 }
 
-/** Whether an array (or a nested row) holds null, undefined or (among numbers) "" somewhere */
-function hasMissing(x: readonly unknown[]): boolean {
+/** A typed array of numbers (not a DataView, which has no elements) */
+const isTyped = (v: unknown): v is ArrayLike<number> => ArrayBuffer.isView(v) && !(v instanceof DataView);
+
+/** Whether an array (or a nested row) holds null, undefined, a typed array or (among numbers) "" somewhere */
+function needsCopy(x: readonly unknown[]): boolean {
   for (let i = 0; i < x.length; i++) {
     const v = x[i];
     // (nearly every value is a number: the first test, as this pass runs for every call of a public function)
     if (typeof v === "number") continue;
-    if (v === null || v === undefined || (v === "" && isNumeric(x))) return true;
-    if (Array.isArray(v) && hasMissing(v)) return true;
+    if (v === null || v === undefined || isTyped(v) || (v === "" && isNumeric(x))) return true;
+    if (Array.isArray(v) && needsCopy(v)) return true;
   }
   return false;
 }
 
-/** A copy of an array with null, undefined and (among numbers) "" as NaN; nested arrays (rows) copied only where they hold one */
-function replaceMissing(x: readonly unknown[]): unknown[] {
+/**
+ * A copy of an array with null, undefined and (among numbers) "" as NaN and typed rows as plain arrays; nested arrays copied only where
+ * they need it
+ */
+function plainCopy(x: readonly unknown[]): unknown[] {
   const out = new Array<unknown>(x.length);
   const empty = x.includes("") && isNumeric(x);
   for (let i = 0; i < x.length; i++) {
     const v = x[i];
-    out[i] = v === null || v === undefined || (empty && v === "") ? NaN : Array.isArray(v) && hasMissing(v) ? replaceMissing(v) : v;
+    out[i] = v === null || v === undefined || (empty && v === "") ? NaN : isTyped(v) ? Array.from(v) : Array.isArray(v) && needsCopy(v) ? plainCopy(v) : v;
   }
   return out;
 }
 
 /**
- * `x` itself when it is not an array (a number, a typed array, null or undefined) or holds no null or undefined
- * element, also inside nested arrays (a matrix as an array of rows); else a copy with those elements as NaN.
+ * The numbers of an argument as the functions read them. `x` itself when it is not an array or holds no null, undefined
+ * or typed array, also inside nested arrays (a matrix as an array of rows); else a copy with null and undefined as NaN.
+ * A typed array (Float64Array, Int32Array, ...), alone or as a row, becomes a plain array: code that maps, flattens or
+ * tests with Array.isArray would give another result for it.
  */
 export function naNumbers<T>(x: T): T {
-  if (!Array.isArray(x) || !hasMissing(x)) return x;
-  return replaceMissing(x) as T;
+  if (Array.isArray(x)) return needsCopy(x) ? (plainCopy(x) as T) : x;
+  return isTyped(x) ? (Array.from(x) as T) : x;
+}
+
+/**
+ * The first argument of a vectorised function (a number or an array): as naNumbers, but a Float64Array stays one and
+ * another typed array becomes a Float64Array (its `map` would truncate the results to integers), since such a function
+ * gives a Float64Array for a typed array
+ */
+export function naVectorized<T>(x: T): T {
+  if (x === null) return NaN as T;
+  if (x instanceof Float64Array) return x;
+  return isTyped(x) ? (Float64Array.from(x) as T) : naNumbers(x);
 }
 
 /** NaN for null, `x` otherwise (undefined stays undefined: it means the default) */
@@ -56,7 +75,7 @@ export function naNumber<T>(x: T): T {
 }
 
 /**
- * `options` itself when it is not a plain object or none of `keys` holds an array with null or undefined in it and none
+ * `options` itself when it is not a plain object or none of `keys` holds a value that naNumbers changes and none
  * of `numberKeys` holds null; else a shallow copy with those arrays through naNumbers (the numeric arrays of an options
  * object: weights, start values) and those nulls as NaN (a number option given as null is a missing value, as R's NA,
  * not the default: dnorm(1, { mean: null }) is NaN; undefined still means the default).
@@ -67,7 +86,8 @@ export function naOptions<T>(options: T, keys: readonly string[], numberKeys: re
   let out: Record<string, unknown> | undefined;
   for (const k of keys) {
     const v = o[k];
-    if (Array.isArray(v) && hasMissing(v)) (out ??= { ...o })[k] = replaceMissing(v);
+    const w = naNumbers(v);
+    if (w !== v) (out ??= { ...o })[k] = w;
   }
   for (const k of numberKeys) if (o[k] === null) (out ??= { ...o })[k] = NaN;
   return (out ?? options) as T;

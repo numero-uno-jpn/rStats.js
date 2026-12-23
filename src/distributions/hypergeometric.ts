@@ -7,7 +7,7 @@
 // probabilities) (products and sums in double-double). Quantiles use an integer search on the distribution function.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -335,7 +335,7 @@ function dhyperScalar<T extends Vectorizable>(
   k: number,
   options: DensityOptions = {},
 ): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   k = naNumber(k); // generated: na-normalize.mjs
@@ -379,7 +379,7 @@ function phyperScalar<T extends Vectorizable>(
   k: number,
   options: TailOptions = {},
 ): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   k = naNumber(k); // generated: na-normalize.mjs
@@ -423,7 +423,7 @@ function qhyperScalar<T extends Vectorizable>(
   k: number,
   options: TailOptions = {},
 ): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   k = naNumber(k); // generated: na-normalize.mjs

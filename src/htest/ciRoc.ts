@@ -5,7 +5,7 @@
 // pROC's help page and the output of its public functions (experiments/w148/b2/01 to 03; no ported code).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naVectorized } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { quantile } from "../descriptive/quantile.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
@@ -199,7 +199,7 @@ function ciAt(curve: RocResult, which: "specificity" | "sensitivity", at: number
 export function ciSe(curve: RocResult, specificities?: number | readonly number[], options: CiRocOptions = {}): CiRocResult {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ciSe", ["confLevel","confLevel: ...","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_SE_KEYS, "ciSe"); // generated: option-keys.mjs
-  specificities = naNumbers(naNumber(specificities)); // generated: na-normalize.mjs
+  specificities = naVectorized(specificities); // generated: na-normalize.mjs
   return ciAt(curve, "specificity", specificities, options, "ciSe");
 }
 
@@ -224,7 +224,7 @@ export function ciSe(curve: RocResult, specificities?: number | readonly number[
 export function ciSp(curve: RocResult, sensitivities?: number | readonly number[], options: CiRocOptions = {}): CiRocResult {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ciSp", ["confLevel","confLevel: ...","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_SP_KEYS, "ciSp"); // generated: option-keys.mjs
-  sensitivities = naNumbers(naNumber(sensitivities)); // generated: na-normalize.mjs
+  sensitivities = naVectorized(sensitivities); // generated: na-normalize.mjs
   return ciAt(curve, "sensitivity", sensitivities, options, "ciSp");
 }
 

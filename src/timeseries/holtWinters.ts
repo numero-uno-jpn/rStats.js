@@ -2,6 +2,7 @@
 // oracle/tsmeta-behaviour.md with the details found in experiments/tsmeta120-log.md (items 12-13, 16). No R or package
 // source was read.
 
+import { checkSteps } from "../internal/integer.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim } from "../optim/optim.js";
@@ -224,6 +225,7 @@ export function predictHoltWinters(fit: HoltWintersResult, options: PredictHoltW
   const h = options.nAhead ?? 1; const f = fit.frequency;
   // (R's error for a horizon below 1: experiments/fuzz1351-timeseries-expsmooth.json)
   if (!(h >= 1)) throw new RangeError("'n.ahead' must be at least 1");
+  checkSteps(h, "nAhead");
   const hasB = fit.beta !== false; const hasS = fit.gamma !== false;
   const a = fit.coefficients[0]!; const b = hasB ? fit.coefficients[1]! : 0; const s = hasS ? fit.coefficients.slice(hasB ? 2 : 1) : [];
   const sAt = (k: number): number => s[(k - 1) % f]!; // k = 1..: the season of horizon k

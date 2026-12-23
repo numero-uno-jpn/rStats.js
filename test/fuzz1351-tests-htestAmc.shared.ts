@@ -110,6 +110,27 @@ const onlyP = (c: FuzzCase, tol: number): boolean => {
   return same(flat(t[stat]), nums(v[stat]), (x, y) => Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y)))
     && same(flat(t.p), nums(v.p), (x, y) => Math.abs(x - y) <= tol);
 };
+/**
+ * dunnettTest two-sided, 1.49.2 (review r3 F1): PMCMRplus' p is min(1, 2 P(max T >= |t|)), rStats.js's the two-sided
+ * probability P(max |T| >= |t|), never above it. Known where the statistics agree, R's p is that formula of the one-sided
+ * probabilities (within mvtnorm's 1e-3) and rStats.js's p is not above it
+ */
+const dunnettTwice = (c: FuzzCase): boolean => {
+  const v = c.r.value as Any;
+  if (v === undefined || c.fn !== "dunnettTest" || (c.opts.alternative ?? "two.sided") !== "two.sided") return false;
+  // (CALLS takes no options for dunnettTest)
+  const run = (alternative: string): Any => dunnettTest(nums(c.input.x), [c.input.g].flat() as string[], { ...camelOptions(c.opts), alternative } as Any);
+  const two = run("two.sided"), greater = run("greater"), less = run("less");
+  const flat = (u: unknown): number[] => [u].flat(Infinity) as number[];
+  const t = flat(two.statistic), rt = nums(v.statistic), rp = nums(v.p);
+  if (t.length !== rt.length) return false;
+  return t.every((u, k) => {
+    if (Number.isNaN(u)) return Number.isNaN(rt[k]!);
+    const twice = Math.min(1, 2 * flat(u >= 0 ? greater.pValue : less.pValue)[k]!);
+    const p = flat(two.pValue)[k]!;
+    return Math.abs(u - rt[k]!) <= 1e-6 * Math.max(1, Math.abs(u)) && Math.abs(twice - rp[k]!) <= 1e-3 && p <= twice + 1e-12;
+  });
+};
 /** Two p-values equal or within 1e-12 relative */
 const nearTies = (p: number[]): boolean => p.some((x, i) => p.some((y, j) => j > i && Math.abs(x - y) <= 1e-12 * Math.max(x, y)));
 const singleStep = (c: FuzzCase): boolean => (c.opts["p.adjust.method"] ?? "single-step") === "single-step";
@@ -160,6 +181,7 @@ export const KNOWN: KnownFuzz[] = [
     reason: "D1329 (NEW-htestA-14, design, documented in src/htest/multipleComparisons.ts dunnAdjust): dunn.test's step-down and step-up adjustments rank equal p-values in the order of the comparisons, so they get different adjusted values (0.7327 and 1 for two p-values 0.3663 with hochberg); rStats.js gives a run of equal p-values its first rank. P-values equal to a few ulps (Z of +-0.2657 that differ in the last digit) are ranked by those ulps in both, in either order",
   },
   { fn: "tamhaneT2Test", when: (c) => c.opts.welch === false && rWarned(c, /not balanced/), reason: "UNRESOLVED-htestA-9 (was NEW-htestA-9; R's warning; narrowed in 1.47.0, experiments/w147/w3/14-t2-warning.R): PMCMRplus' T2' (welch false) warns \"Sample sizes or standard errors are not balanced. T2 test is recommended.\"; rStats.js has no such warning. Its rule, from groups of exact sizes and SDs: never with equal sizes (whatever the SDs) nor with equal standard errors (whatever the sizes); otherwise by the ratio of the largest to the smallest standard error, but at a threshold that moves with the sizes (6, 6, 24: 1.05 no, 1.1 yes; 6, 6, 8 at 1.155 no; 10, 10, 14 at 1.183 yes): not determined, so not imitated" },
+  { fn: "dunnettTest", when: dunnettTwice, reason: "1.49.2 (review r3 F1, r-bug): PMCMRplus' two-sided p-values are min(1, 2 P(max T >= |t|)); rStats.js's are P(max |T| >= |t|), as multcomp (experiments/fix1492/I/dunnett.out)" },
   { fn: "manyOneUTest", when: (c) => rankSumSign(c), reason: "1.49.2 (review htest-6 F1, r-bug): PMCMRplus takes the sign of z from the rank sums, which also depend on the group sizes: with unequal sizes a higher group can get a negative z (and the one-sided p-values of the other direction); rStats.js takes the sign of U - n1 nj / 2" },
 ];
 

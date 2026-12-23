@@ -3,7 +3,7 @@
 // no package implementation or R source is used.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naVectorized } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { groupMoments, standardize } from "../internal/summary.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
@@ -99,7 +99,7 @@ function pgrubbs10(q: number, n: number): number {
  * @category Distributions
  */
 export function pgrubbs<T extends Vectorizable>(q: T, n: number, type: number = 10): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   type = naNumber(type); // generated: na-normalize.mjs
   if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported (type 10 only)`);
@@ -144,7 +144,7 @@ function qgrubbs10(p: number, n: number): number {
  * @category Distributions
  */
 export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 10): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   type = naNumber(type); // generated: na-normalize.mjs
   if (type !== 10) throw new RangeError(`Grubbs type ${type} is not supported (type 10 only)`);

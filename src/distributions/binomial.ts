@@ -5,7 +5,7 @@
 // Quantiles use an integer search from a Cornish-Fisher starting value.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -143,7 +143,7 @@ function dbinomScalar<T extends Vectorizable>(
   prob: number,
   options: DensityOptions = {},
 ): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   const log = options.log ?? false;
@@ -184,7 +184,7 @@ function pbinomScalar<T extends Vectorizable>(
   prob: number,
   options: TailOptions = {},
 ): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -225,7 +225,7 @@ function qbinomScalar<T extends Vectorizable>(
   prob: number,
   options: TailOptions = {},
 ): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

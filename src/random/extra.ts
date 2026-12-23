@@ -9,7 +9,7 @@
 // drawing. rarcsine (not in extraDistr) inverts the distribution function at the uniform.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { qarcsine1 } from "../distributions/arcsine.js";
 import { qkumar1 } from "../distributions/kumaraswamy.js";
 import { qpareto1 } from "../distributions/pareto.js";
@@ -50,7 +50,7 @@ export function rinvgamma(n: number, alpha: Vectorizable, options: { /** Scale p
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rinvgamma", ["beta","beta: ...","beta: ..."]); // generated: option-keys.mjs
   checkOptions(options, RINVGAMMA_KEYS, "rinvgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  alpha = naNumbers(naNumber(alpha)); // generated: na-normalize.mjs
+  alpha = naVectorized(alpha); // generated: na-normalize.mjs
   options = naOptions(options, ["beta"], ["beta"]); // generated: na-normalize.mjs
   const { beta = 1 } = options;
   if (typeof alpha !== "number" || typeof beta !== "number") return recycleDraws(n, [alpha, beta], (a, b) => rinvgamma(1, a!, { beta: b! })[0]!);
@@ -80,8 +80,8 @@ export function rinvgamma(n: number, alpha: Vectorizable, options: { /** Scale p
  */
 export function rkumar(n: number, a: Vectorizable, b: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  a = naNumbers(naNumber(a)); // generated: na-normalize.mjs
-  b = naNumbers(naNumber(b)); // generated: na-normalize.mjs
+  a = naVectorized(a); // generated: na-normalize.mjs
+  b = naVectorized(b); // generated: na-normalize.mjs
   if (typeof a !== "number" || typeof b !== "number") return recycleDraws(n, [a, b], (x, y) => rkumar(1, x!, y!)[0]!);
   return generate(n, () => {
     if (Number.isNaN(a) || Number.isNaN(b) || !(a > 0) || !(b > 0)) return NaN;

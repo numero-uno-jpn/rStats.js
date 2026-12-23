@@ -8,7 +8,7 @@
 // quantiles.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { dbinom1, pbinom1 } from "../distributions/binomial.js";
 import { qbeta1 } from "../distributions/beta.js";
 import { firstTrue, lastTrue } from "../internal/discrete.js";
@@ -116,7 +116,7 @@ export function binomTest(
   checkOptions(n, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "binomTest", ["p","alternative","p: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   // 1.44.3 (U4): counts as strings gave "incorrect length of 'x'" or "'n' is required" (R: "non-numeric argument to mathematical function")
   checkNotCharacter(x, "non-numeric argument to mathematical function");
   checkNotCharacter(n, "non-numeric argument to mathematical function");

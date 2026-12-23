@@ -25,7 +25,10 @@ const fixture = JSON.parse(readFileSync(new URL("./fixtures/precleanroom-bits.js
 const decided: Record<string, Record<string, string>> = {};
 /** The same by a pattern of the case names, for a decision that covers many cases */
 const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
-  G1: [[/^both prob and mu$/, "1.44.3 GLM distributions2-deep G1: distSummary's nbinom with prob and mu both is an error, as dnbinom"]],
+  G1: [[/^both prob and mu$/, "1.44.3 GLM distributions2-deep G1: distSummary's nbinom with prob and mu both is an error, as dnbinom"],
+    // the median of F with df1 = 1e300 comes from qf's limit for large df1: Inf, not 0, for df2 = 1e-300; for the
+    // others the relative error is at most 3e-15 (5e-16 before; experiments/fix1492/F1/f-median.txt)
+    [/^f \{"df1":1e\+300,"df2":[\d.e-]+\}$/, "1.49.2 F1: qf with large df1"]],
   G4: [
     // R: matrix(1:4, 2) + numeric(0) is numeric(0) (experiments/review1443-log.md 15, GLM linalg G3)
     [/^(add|subtract|multiply|divide) (\S+ v0|v0 \S+|\S+ m0|m0 \S+)$/, "1.44.3 GLM linalg G3: an operation with a zero-length vector is zero-length, as R"],
@@ -35,6 +38,7 @@ const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
     [/^(spline|splineN|splineMM) (empty|len) foo$/, "1.44.3 GLM numerics H1: the method is matched first, as R's match.arg"],
     // knots whose range is outside [2^-100, 2^100] built in x / 2^k (NaN before, R's values on the rescaled data now)
     [/^(spline|splineN|splineMM) tiny |^splinefun (tiny|huge hyman) /, "1.47.0 W3 num-2 (D1504): splines of knots about 1e+-300 apart, experiments/w147/w3/log.md"],
+    [/^splinefunH empty$/, "1.49.2 F2: no points at all is an error, as in splinefun"],
   ],
 };
 
@@ -44,6 +48,18 @@ const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
  * is recorded again. The log records each step.
  */
 const inProgress: Record<string, readonly string[]> = {};
+
+/**
+ * The recorded result of splinefun's cases with the one value that changed on purpose: the third derivative at
+ * x = NaN (the last x), which was that of a piece and is NaN now (1.49.2 F2, experiments/fix1492/F2/log.md)
+ */
+const recorded = (name: string, result: unknown): unknown => {
+  if (!name.startsWith("splinefun ")) return result;
+  const r = structuredClone(result) as [Array<unknown[] | string>?] | string;
+  const third = Array.isArray(r) && Array.isArray(r[0]) ? r[0][3] : undefined;
+  if (Array.isArray(third) && third.length === 17) third[16] = "NaN";
+  return r;
+};
 
 const cases = precleanroomCases();
 for (const [group, rec] of Object.entries(fixture.groups)) {
@@ -56,7 +72,8 @@ for (const [group, rec] of Object.entries(fixture.groups)) {
     for (const c of mine) {
       const got = outcome(c.run);
       if (decided[group]?.[c.name] !== undefined || decidedPatterns[group]?.some(([re]) => re.test(c.name)) || inProgress[group]?.some((p) => c.name.startsWith(p))) continue;
-      if (JSON.stringify(got) !== JSON.stringify(rec.results[c.name])) changed.push(`${c.name}\n  old ${JSON.stringify(rec.results[c.name])}\n  new ${JSON.stringify(got)}`);
+      const old = JSON.stringify(recorded(c.name, rec.results[c.name]));
+      if (JSON.stringify(got) !== old) changed.push(`${c.name}\n  old ${old}\n  new ${JSON.stringify(got)}`);
     }
     it("gives the same results", () => expect(changed.slice(0, 20).join("\n")).toBe(""));
     it("changes no more than counted", () => expect(changed.length).toBe(0));

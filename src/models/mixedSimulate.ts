@@ -7,6 +7,7 @@
 // by level, the columns of a level), then the responses replicate by replicate. A term that is conditioned on keeps
 // the conditional modes: with newparams, those of the spherical effects u kept and b = Λ(θ_new) u (lme4's, checked in
 // experiments/feat135-mixed-sim2.txt); a level new to the fit adds 0.
+import { float64Column } from "../internal/typed.js";
 import { setSeed } from "../random/rng.js";
 import { rnorm1 } from "../random/continuous.js";
 import { rbinom1 } from "../random/binomial.js";
@@ -330,6 +331,7 @@ function parameters(
   if (typeof newparams !== "object" || newparams === null || Array.isArray(newparams)) throw new TypeError("newparams must be an object with theta, beta and sigma");
   const numbers = (v: unknown, name: string): number[] | undefined => {
     if (v === undefined) return undefined;
+    v = float64Column(v);
     if (!Array.isArray(v) && !(v instanceof Float64Array)) throw new TypeError(`newparams.${name} must be an array of numbers`);
     return Array.from(v as ArrayLike<unknown>, (x) => {
       if (typeof x !== "number") throw new TypeError(`newparams.${name} must be an array of numbers`);

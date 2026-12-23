@@ -6,7 +6,7 @@
 // are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 import { checkParams, generate, recycleDraws, recycledAt, type RecycledParam } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
@@ -152,8 +152,8 @@ export function rbeta(n: number, shape1: Vectorizable, shape2: Vectorizable, opt
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "rbeta", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
   checkOptions(options, RBETA_KEYS, "rbeta"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  shape1 = naNumbers(naNumber(shape1)); // generated: na-normalize.mjs
-  shape2 = naNumbers(naNumber(shape2)); // generated: na-normalize.mjs
+  shape1 = naVectorized(shape1); // generated: na-normalize.mjs
+  shape2 = naVectorized(shape2); // generated: na-normalize.mjs
   options = naOptions(options, ["ncp"], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (typeof shape1 !== "number" || typeof shape2 !== "number" || typeof ncp === "object") return rbetaRecycled(n, shape1, shape2, ncp);

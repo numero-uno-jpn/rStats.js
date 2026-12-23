@@ -12,6 +12,7 @@
 // A data frame (an object of columns, 1.48.0) gives a named matrix (rowNames, colNames, values), as R's cor(d) with
 // its dimnames: R's results and errors of data frames in experiments/w148/b9/02-cor-dataframe.txt and 02b.
 
+import { matrixValues } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { kendall, pearsonDD, pearsonOf, type CorMethod } from "../htest/cor.js";
@@ -242,7 +243,7 @@ export function cov(x: Sample | readonly (readonly number[])[] | DataFrame, y?: 
    checkOptions(options, COV_KEYS, "cov"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    y = naNumbers(y); // generated: na-normalize.mjs
-  return dispatch(x, y, options, false);
+  return dispatch(matrixValues(x), matrixValues(y), options, false);
 }
 
 /**
@@ -275,5 +276,5 @@ export function cor(x: Sample | readonly (readonly number[])[] | DataFrame, y?: 
    checkOptions(options, COR_KEYS, "cor"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    y = naNumbers(y); // generated: na-normalize.mjs
-  return dispatch(x, y, options, true);
+  return dispatch(matrixValues(x), matrixValues(y), options, true);
 }

@@ -6,6 +6,7 @@
 // Proc. R. Soc. A 160, 1937): K^2 = (N log s_p^2 - sum n_i log s_i^2) / (1 + (sum 1/n_i - 1/N) / (3 (k - 1))), with
 // n_i = size - 1, N = sum n_i and s_p^2 the pooled variance; chi-squared with k - 1 degrees of freedom.
 
+import { checkSample } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pf1, qf1 } from "../distributions/f.js";
@@ -97,6 +98,8 @@ export function varTest(x: Sample | string, y: Sample | DataFrame, options: VarT
     const { value: d, usage } = testFormulaData(x, y as DataFrame, options.naAction, "varTest", () => twoGroupData(x as string, y as DataFrame, options.levels));
     return withLevelsKeyWarnings("varTest", attachUsage(varTest(d.x, d.y, withoutLevels(options, "varTest", true)), usage), options.levels, y as DataFrame);
   }
+  checkSample(x, "x", 'varTest(x, y) takes two samples, or varTest("y ~ g", data)');
+  checkSample(y, "y", 'varTest(x, y) takes two samples, or varTest("y ~ g", data)');
   withoutLevels(options, "varTest", false);
   // as in R, infinite values are dropped along with NaN
   const usage = Usage.ofSamples("row", { x: x.length, y: (y as Sample).length });
@@ -208,7 +211,10 @@ export function bartlettTest(x: readonly Sample[] | string, data?: DataFrame, op
     const { value: d, usage } = testFormulaData(x, data!, options.naAction, "bartlettTest", () => kSampleData(x as string, data!));
     return attachUsage(bartlettTest(samplesByLevel(d.values, d.group)), usage);
   }
-  const groups = x;
+  if (data !== undefined || !Array.isArray(x) || !x.every((v) => Array.isArray(v) || ArrayBuffer.isView(v))) {
+    throw new TypeError('bartlettTest takes the groups as an array of samples, bartlettTest([a, b, ...]), or a formula and data, bartlettTest("y ~ g", data); not values with their group labels');
+  }
+  const groups = x as readonly Sample[];
   const k = groups.length;
   if (k < 2) throw new RangeError("'x' must be a list with at least 2 elements");
   // as in R, infinite values are dropped along with NaN

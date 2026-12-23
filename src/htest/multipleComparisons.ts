@@ -331,13 +331,14 @@ function manyOneNormalP(z: readonly number[], lambda: readonly number[], alterna
 /**
  * Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to
  * `PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by
- * randomised integration); two-sided, as in PMCMRplus, `min(1, 2 P(max T_i >= |t|))`.
+ * randomised integration); two-sided, `P(max |T_i| >= |t|)`, as `multcomp`'s Dunnett contrasts ({@link glhtDunnett}).
+ * PMCMRplus gives `min(1, 2 P(max T_i >= |t|))` there, which is larger (1.49.2).
  *
  * @example
  * ```ts
  * const x = [1.2, 2.3, 1.8, 2.9, 3.1, 3.6, 4.0, 4.4, 5.2];
  * const g = ["a", "a", "a", "b", "b", "b", "c", "c", "c"];
- * dunnettTest(x, g).pValue; // [[0.026103399464872296], [0.0011111316275120736]]
+ * dunnettTest(x, g).pValue; // [[0.02601829573165104], [0.0011091043143827048]]
  * ```
  *
  * @param x Numeric response values.
@@ -358,7 +359,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
   const lambda = idx.map((j) => d.n[j]! / (d.n[j]! + d.n[0]!));
   const p = t.map((v) =>
     alternative === "two.sided"
-      ? Math.min(1, 2 * pDunnettUpper(Math.abs(v), lambda, df, false))
+      ? pDunnettUpper(Math.abs(v), lambda, df, true)
       : pDunnettUpper(alternative === "greater" ? v : -v, lambda, df, false),
   );
   return reported("dunnettTest", manyOne(d, "Dunnett's-test for multiple\t\n                         comparisons with one control", t, p, "single-step"));

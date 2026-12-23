@@ -6,6 +6,7 @@
 // the standard deviation pooled over all groups, s^2 = sum (n_i - 1) s_i^2 / sum (n_i - 1), with its degrees of
 // freedom; the other comparisons are the two-sample tests themselves.
 
+import { checkSample, checkLabels } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
@@ -168,6 +169,8 @@ export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: Pair
   if (paired && poolSd) throw new RangeError("pooling of SD is incompatible with paired tests");
   const alternative = matchAlternative(options.alternative);
   const adjust = options.pAdjustMethod ?? "holm";
+  checkLabels(g, "pairwiseTTest(x, g)");
+  checkSample(x, "x", "pairwiseTTest(x, g) takes the values and their group labels");
   const lv = groupLevels(g, options.levels, "pairwiseTTest");
   const { levels, groups, usage } = byLevel(x, lv.g, !paired, lv.order);
   const k = levels.length;

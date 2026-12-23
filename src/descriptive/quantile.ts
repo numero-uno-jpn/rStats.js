@@ -11,7 +11,7 @@
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumbers, naVectorized } from "../internal/missing.js";
 import { orderStatistics, sortNumbers } from "../internal/sortNumbers.js";
 import { median, values, type NaRmOptions } from "./basic.js";
 import type { Sample } from "../htest/types.js";
@@ -123,7 +123,7 @@ export function quantile(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "quantile", ["type","type: ...","naRm"]); // generated: option-keys.mjs
   checkOptions(options, QUANTILE_KEYS, "quantile"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
-  probs = naNumbers(naNumber(probs)); // generated: na-normalize.mjs
+  probs = naVectorized(probs); // generated: na-normalize.mjs
   const type = options.type ?? 7;
   if (!Number.isInteger(type) || type < 1 || type > 9) throw new RangeError("'type' must be an integer in 1..9");
   const v = values(x, options.naRm);

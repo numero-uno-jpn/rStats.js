@@ -10,7 +10,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { erf, erfcxNonNegative } from "../special/erf.js";
 import { ndtri, ndtriExp } from "../special/ndtri.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
@@ -205,7 +205,7 @@ function dnormScalar<T extends Vectorizable>(
   x: T,
   options: { mean?: number; sd?: number; log?: boolean } = {},
 ): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1, log = false } = options;
   return vectorize(x, (v) => dnorm1(v, mean, sd, log));
@@ -241,7 +241,7 @@ export function pnorm(q: Vectorizable, options: Recycled<NormalOptions> = {}): n
 }
 
 function pnormScalar<T extends Vectorizable>(q: T, options: NormalOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pnorm1(v, mean, sd, lowerTail, logP));
@@ -275,7 +275,7 @@ export function qnorm(p: Vectorizable, options: Recycled<NormalOptions> = {}): n
 }
 
 function qnormScalar<T extends Vectorizable>(p: T, options: NormalOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
   const { mean = 0, sd = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qnorm1(v, mean, sd, lowerTail, logP));

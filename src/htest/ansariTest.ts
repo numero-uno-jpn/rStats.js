@@ -17,6 +17,7 @@
 // values and of the negative values. The candidate sets, evaluation points, search range, tolerance and the cases
 // returned as NaN (R's NA) follow R's documented and observed behaviour.
 
+import { checkSample } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -106,6 +107,8 @@ export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: A
     const { value: d, usage } = testFormulaData(x, y as DataFrame, options.naAction, "ansariTest", () => twoGroupData(x as string, y as DataFrame, options.levels));
     return withLevelsKeyWarnings("ansariTest", attachUsage(ansariTest(d.x, d.y, withoutLevels(options, "ansariTest", true)), usage), options.levels, y as DataFrame);
   }
+  checkSample(x, "x", 'ansariTest(x, y) takes two samples, or ansariTest("y ~ g", data)');
+  checkSample(y, "y", 'ansariTest(x, y) takes two samples, or ansariTest("y ~ g", data)');
   withoutLevels(options, "ansariTest", false);
   const usage = Usage.ofSamples("row", { x: x.length, y: (y as Sample).length });
   const xs = keptValues(x, usage.sample("x"), "x");

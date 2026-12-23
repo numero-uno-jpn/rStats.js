@@ -27,7 +27,7 @@
 // center for m = n = 400); a method stable for large samples near the center remains to be found.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
@@ -402,7 +402,7 @@ export function dwilcox(x: Vectorizable, m: RecycledParam, n: RecycledParam, opt
 }
 
 function dwilcoxScalar<T extends Vectorizable>(x: T, m: number, n: number, options: DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G1): a null `log` is R's NA, not the default false
@@ -446,7 +446,7 @@ export function pwilcox(q: Vectorizable, m: RecycledParam, n: RecycledParam, opt
 }
 
 function pwilcoxScalar<T extends Vectorizable>(q: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G1): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
@@ -490,7 +490,7 @@ export function qwilcox(p: Vectorizable, m: RecycledParam, n: RecycledParam, opt
 }
 
 function qwilcoxScalar<T extends Vectorizable>(p: T, m: number, n: number, options: TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   m = naNumber(m); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G1): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)

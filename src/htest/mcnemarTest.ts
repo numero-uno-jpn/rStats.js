@@ -4,6 +4,7 @@
 // sum over i < j of (n_ij - n_ji)^2 / (n_ij + n_ji), chi-squared with r (r - 1) / 2 degrees of freedom. For a 2 x 2
 // table the continuity correction replaces |n_12 - n_21| by max(0, |n_12 - n_21| - 1).
 
+import { plainArrays } from "../internal/typed.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { ldexp, squareOver } from "../internal/summary.js";
 import { compareLabels, factorLabels } from "./groups.js";
@@ -68,6 +69,8 @@ export function mcnemarTest(
   if (isOptionsObject(y)) checkOptions(y, MCNEMAR_TEST_KEYS, "mcnemarTest"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "mcnemarTest", ["correct: ...","correct: ...","correct"]); // generated: option-keys.mjs
   checkOptions(options, MCNEMAR_TEST_KEYS, "mcnemarTest"); // generated: option-keys.mjs
+  x = plainArrays(x);
+  y = plainArrays(y);
   let table: number[][];
   // (dataUsage, 1.46.0: a table's counts are its entries; two factors' rows, a missing label left out)
   let usage: Usage | DataUsage;

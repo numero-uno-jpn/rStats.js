@@ -3,6 +3,7 @@
 // table (pareto.chart), grouping (qcc.groups), and the median chart (Me-R) of ReactiveStat. Values only, no plots.
 // Behaviour: oracle/qcc-bt-behaviour.md (clean room: from qcc's documentation, the papers it names and the output of R;
 // no source of R or of a package was read). Written for rStats.js.
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -632,6 +633,7 @@ export interface QccGroupsResult {
  */
 export function qccGroups(data: readonly number[], sample: readonly (number | string)[]): QccGroupsResult {
   data = naNumbers(data); // generated: na-normalize.mjs
+  sample = plainArrays(sample);
   if (data.length !== sample.length) throw new RangeError("data and sample must have the same length");
   // a missing label (null, undefined or NaN) leaves its row out, as R's NA label (experiments/levels146/09-fixes/
   // 04-qcc-groups.txt). R makes a NaN label a group of its own ("NaN", last); in JavaScript NaN is how a missing number

@@ -8,6 +8,7 @@
 // chirp) and the multiples of a quarter and an eighth of a turn are exact, so the relative error stays about 1e-15 for
 // every length. R's algorithm (Singleton's) is quadratic in a prime factor and its error grows to about 3e-13 there: the
 // two agree to 1e-12 relative, R being the less accurate one for large primes.
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { fftInPlace } from "../internal/fft.js";
@@ -236,6 +237,7 @@ export function fft(z: readonly number[] | ComplexVector, options: FftOptions = 
 export function mvfft(columns: readonly (readonly number[] | ComplexVector)[], options: FftOptions = {}): ComplexVector[] {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "mvfft", ["inverse: ...","inverse: ...","inverse"]); // generated: option-keys.mjs
   checkOptions(options, MVFFT_KEYS, "mvfft"); // generated: option-keys.mjs
+  columns = plainArrays(columns);
   const len = (c: readonly number[] | ComplexVector): number => (Array.isArray(c) ? c.length : (c as ComplexVector).re.length);
   if (columns.some((c) => len(c) !== len(columns[0]!))) throw new RangeError("the columns must have the same length");
   return columns.map((c) => fft(c, options));

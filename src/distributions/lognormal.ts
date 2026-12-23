@@ -11,7 +11,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -216,7 +216,7 @@ export function dlnorm(x: Vectorizable, options: Recycled<LognormalParams & Dens
 }
 
 function dlnormScalar<T extends Vectorizable>(x: T, options: LognormalParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1, log = false } = options;
   return vectorize(x, (v) => dlnorm1(v, meanlog, sdlog, log));
@@ -249,7 +249,7 @@ export function plnorm(q: Vectorizable, options: Recycled<LognormalParams & Tail
 }
 
 function plnormScalar<T extends Vectorizable>(q: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => plnorm1(v, meanlog, sdlog, lowerTail, logP));
@@ -282,7 +282,7 @@ export function qlnorm(p: Vectorizable, options: Recycled<LognormalParams & Tail
 }
 
 function qlnormScalar<T extends Vectorizable>(p: T, options: LognormalParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
   const { meanlog = 0, sdlog = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qlnorm1(v, meanlog, sdlog, lowerTail, logP));

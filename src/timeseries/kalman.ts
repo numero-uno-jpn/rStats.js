@@ -11,6 +11,8 @@
 // and s2 = ssq / nu over the nu observed values. The smoother is the fixed-interval smoother of Durbin and Koopman
 // (backward recursion for r and N; no matrix is inverted). Unlike R, nit must be -1 or 0, the shapes are checked, and
 // makeArima rejects a non-stationary AR part and an unknown SSinit.
+import { checkSteps } from "../internal/integer.js";
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
@@ -62,6 +64,18 @@ const mm = (A: M, B: M): M => A.map((r) => B[0]!.map((_, j) => r.reduce((s, v, k
 const tr = (A: M): M => A[0]!.map((_, j) => A.map((r) => r[j]!));
 const add = (A: M, B: M): M => A.map((r, i) => r.map((v, j) => v + B[i]![j]!));
 const copyM = (A: M): M => A.map((r) => r.slice());
+
+/** The model with its typed arrays (and typed rows) as plain arrays; itself when it has none */
+export function plainModel(mod: StateSpaceModel): StateSpaceModel {
+  if (typeof mod !== "object" || mod === null) return mod;
+  let out: StateSpaceModel | undefined;
+  for (const k of ["T", "V", "P", "Pn", "Z", "a"] as const) {
+    const v = mod[k] as unknown;
+    const w = plainArrays(v);
+    if (w !== v) (out ??= { ...mod } as StateSpaceModel)[k] = w as never;
+  }
+  return out ?? mod;
+}
 
 function checkModel(mod: StateSpaceModel): number {
   const p = mod.a?.length ?? 0;
@@ -174,6 +188,7 @@ export function kalmanLike(y: readonly number[], mod: StateSpaceModel, options: 
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanLike", ["nit: ...","nit","update"]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_LIKE_KEYS_2, "kalmanLike"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  mod = plainModel(mod);
   const r = runFilter(y, mod, options.nit ?? 0);
   return { Lik: r.Lik, s2: r.s2, ...(options.update === true ? { mod: updated(mod, r.a, r.P, r.Pn) } : {}) };
 }
@@ -217,6 +232,7 @@ export function kalmanRun(y: readonly number[], mod: StateSpaceModel, options: K
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanRun", ["nit: ...","nit","update"]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_RUN_KEYS_2, "kalmanRun"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  mod = plainModel(mod);
   const r = runFilter(y, mod, options.nit ?? 0);
   return { values: [r.Lik, r.s2], resid: r.resid, states: r.states, ...(options.update === true ? { mod: updated(mod, r.a, r.P, r.Pn) } : {}) };
 }
@@ -255,6 +271,7 @@ export function kalmanSmooth(y: readonly number[], mod: StateSpaceModel, options
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanSmooth", ["nit: ...","nit","nit: ..."]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_SMOOTH_KEYS_2, "kalmanSmooth"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  mod = plainModel(mod);
   const r = runFilter(y, mod, options.nit ?? 0);
   const p = mod.a.length, n = y.length;
   const T = mod.T, Tt = tr(T), Z = mod.Z;
@@ -318,9 +335,10 @@ export function kalmanForecast(nAhead: number, mod: StateSpaceModel, options: { 
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanForecast", ["update: ...","update: ...","update"]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_FORECAST_KEYS_2, "kalmanForecast"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
+  mod = plainModel(mod);
   checkModel(mod);
-  const n = Math.floor(nAhead);
-  if (!(n >= 0)) throw new RangeError("'nAhead' must be non-negative");
+  if (!(nAhead >= 0)) throw new RangeError("'nAhead' must be non-negative");
+  const n = checkSteps(nAhead, "nAhead", 0);
   let a = mod.a.slice(), P = copyM(mod.P);
   const Tt = tr(mod.T);
   const pred: number[] = [], vr: number[] = [];

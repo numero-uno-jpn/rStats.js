@@ -10,6 +10,7 @@
 // a variable use the levels present (`presentLevels`).
 
 import { naNumbers } from "../internal/missing.js";
+import { float64Column } from "../internal/typed.js";
 import type { Sample } from "../htest/types.js";
 import { currentUsage } from "../internal/dataUsage.js";
 import { emptyIsMissingIn, levelKey, type LevelValue } from "../internal/levels.js";
@@ -187,14 +188,15 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
     if (isMatrix(v)) return Float64Array.from(matrices[v]!.cols[0] ?? []);
     const c = Object.prototype.hasOwnProperty.call(data, v) ? data[v] : undefined;
     if (c === undefined) throw new RangeError(`object '${v}' not found`);
-    if (!Array.isArray(c) && !(c instanceof Float64Array)) throw new TypeError(`column '${v}' must be an array`);
-    return c;
+    const column = float64Column(c);
+    if (!Array.isArray(column) && !(column instanceof Float64Array)) throw new TypeError(`column '${v}' must be an array`);
+    return column;
   });
   let w: Raw | undefined;
   if (typeof options.weights === "string") {
     const c = Object.prototype.hasOwnProperty.call(data, options.weights) ? data[options.weights] : undefined;
     if (c === undefined) throw new RangeError(`object '${options.weights}' not found`);
-    w = c;
+    w = float64Column(c);
   } else if (options.weights !== undefined) w = Array.from(options.weights);
   const n = cols.length > 0 ? cols[0]!.length : (w?.length ?? Object.values(data)[0]?.length ?? 0);
   names.forEach((v, i) => {

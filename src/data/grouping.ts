@@ -8,6 +8,7 @@
 // aggregate's grouping columns hold the labels of each group's first row, which for numbers may differ from the
 // level's value.
 
+import { float64Column, plainArrays } from "../internal/typed.js";
 import { reportWarnings } from "../internal/warnings.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { formatR } from "../htest/core/simulate.js";
@@ -293,6 +294,8 @@ export function split<T>(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "split", ["drop: ...","sep","drop"]); // generated: option-keys.mjs
   checkOptions(options, SPLIT_KEYS, "split"); // generated: option-keys.mjs
   const sep = options.sep ?? ".";
+  x = float64Column(x);
+  f = plainArrays(f);
   const lists = labelLists(f);
   const frame = !isLabelArray(x);
   if (frame && (typeof x !== "object" || x === null)) throw new TypeError("x must be an array or a data frame");

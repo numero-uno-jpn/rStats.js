@@ -9,7 +9,7 @@
 //
 //   x = naNumbers(x); // generated: na-normalize.mjs              (arrays, matrices as arrays of rows)
 //   mu = naNumber(mu); // generated: na-normalize.mjs             (a number)
-//   x = naNumbers(naNumber(x)); // generated: na-normalize.mjs    (a number or an array: the vectorised arguments)
+//   x = naVectorized(x); // generated: na-normalize.mjs             (a number or an array: the vectorised arguments)
 //   options = naOptions(options, ["weights", "start"]); // generated: na-normalize.mjs  (numeric arrays in options)
 //   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs    (numbers in options)
 //
@@ -56,7 +56,7 @@ const LINE_MARK = " // generated: na-normalize.mjs";
 const IMPORT_MARK = "// generated: na-normalize.mjs (import)";
 /** The helpers' file, and a use of a helper (also by hand, outside the generated lines) */
 const HELPER_FILE = "src/internal/missing.ts";
-const HAND_USE = /\bna(Numbers?|Options)\(/;
+const HAND_USE = /\bna(Numbers?|Options|Vectorized)\(/;
 const OPTION_KEYS_MARK = " // generated: option-keys.mjs";
 /** Statements that stay first in a body (see BEFORE_GENERATED in scripts/option-keys.mjs) */
 const STAYS_FIRST = /^checkLmerOptions\(.*\);$/;
@@ -282,7 +282,7 @@ for (const entryFile of readdirSync(`${root}src/entries`).filter((f) => f.endsWi
       const readsNull = new RegExp(`\\b${name}\\s*(\\?\\?|[!=]==?\\s*null\\b)|\\bnull\\s*[!=]==?\\s*${name}\\b`).test(bodyText);
       if (kind.number && readsNull) readsNullParams.push(`${exp.name}.${name}`);
       const number = kind.number && !readsNull;
-      if (number && kind.arrays) lines.push(`${name} = naNumbers(naNumber(${name}));`);
+      if (number && kind.arrays) lines.push(`${name} = naVectorized(${name});`);
       else if (kind.arrays) lines.push(`${name} = naNumbers(${name});`);
       else if (number) lines.push(`${name} = naNumber(${name});`);
     });
@@ -373,7 +373,7 @@ function placeLines(file, text, fns) {
   return out;
 }
 
-const HELPERS = ["naNumber", "naNumbers", "naOptions"];
+const HELPERS = ["naNumber", "naNumbers", "naOptions", "naVectorized"];
 const MISSING_IMPORT = /^import \{([^}\n]*)\} from "[./]*internal\/missing\.js";\r?$/gm;
 
 /**

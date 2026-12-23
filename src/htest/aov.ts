@@ -11,6 +11,7 @@
 // samples, normal quantiles for the interval around the estimate); its input checks (at least 3 observations,
 // confLevel allowed in the closed [0, 1]) follow BSDA's documented/observed behaviour, with messages of our own.
 
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
@@ -242,6 +243,7 @@ export function TukeyHSD(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = plainArrays(g);
   let labels: readonly GroupLabel[] | undefined;
   if (g !== undefined && !Array.isArray(g)) options = g as TukeyHSDOptions;
   else labels = g as readonly GroupLabel[] | undefined;

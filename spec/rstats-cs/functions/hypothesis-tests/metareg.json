@@ -37,10 +37,10 @@
           {
             "id": "mods",
             "position": 2,
-            "type": "matrix",
+            "type": "numeric-vector-or-rows",
             "required": true,
-            "tsType": "readonly (readonly number[])[]",
-            "description": "Moderator matrix with one row per study in `m`.",
+            "tsType": "readonly number[] | readonly (readonly number[])[]",
+            "description": "Moderator matrix with one row per study in `m`, or one moderator as a vector.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -54,7 +54,7 @@
             }
           }
         ],
-        "tsSignature": "(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult",
+        "tsSignature": "(m: MetaResult, mods: readonly number[] | readonly (readonly number[])[]): RmaResult",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

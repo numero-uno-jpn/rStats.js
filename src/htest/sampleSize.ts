@@ -1,6 +1,7 @@
 // Sample-size and power calculations: epiR parallel designs, exact McNemar power, Freedman/Schoenfeld and Simon designs.
 // Written for rStats.js from the published formulae and public package documentation (no R or GPL package source ported).
 
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { naNumber } from "../internal/missing.js";
@@ -665,6 +666,7 @@ function ctPilot(pilot: CTPilot, RR: number, name: string, levels?: LevelsOption
   let { time, status, group } = pilot;
   // the status and the group coded by the levels given (1.46.0): status 0/1, group "C"/"E" (a missing value NaN / null)
   checkLevelsKeys(levels, ["pilot.status", "pilot.group"], name);
+  time = plainArrays(time); status = plainArrays(status); group = plainArrays(group);
   if (Array.isArray(status)) status = binaryLevels(status, levels, { fn: name, name: "pilot.status", survival: true }) ?? status;
   if (Array.isArray(group)) {
     const g = binaryLevels(group, levels, { fn: name, name: "pilot.group" });
@@ -899,10 +901,10 @@ export interface NumDEpiPilotResult {
  * oracle/powersurvepi2.R). */
 function epiPilot(pilot: EpiPilot, name: string, withFailures: boolean, levels?: LevelsOption): EpiPilotEstimates {
   if (pilot === null || typeof pilot !== "object") throw new TypeError(`${name}: the pilot data must be an object with x1 and x2`);
-  let { x1, failureFlag } = pilot;
-  const x2 = naNumbers(pilot.x2);
+  let { x1, x2, failureFlag } = pilot;
   // x1 and the failures coded 0/1 by the levels given (1.46.0)
   checkLevelsKeys(levels, withFailures ? ["pilot.x1", "pilot.failureFlag"] : ["pilot.x1"], name);
+  x1 = plainArrays(x1); x2 = naNumbers(plainArrays(x2)); failureFlag = plainArrays(failureFlag);
   if (Array.isArray(x1)) x1 = binaryLevels(x1, levels, { fn: name, name: "pilot.x1" }) ?? x1;
   if (withFailures && Array.isArray(failureFlag)) failureFlag = binaryLevels(failureFlag, levels, { fn: name, name: "pilot.failureFlag" }) ?? failureFlag;
   if (!Array.isArray(x1) || !Array.isArray(x2)) throw new TypeError(`${name}: 'x1' and 'x2' must be arrays`);

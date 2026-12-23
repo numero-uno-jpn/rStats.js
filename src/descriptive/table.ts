@@ -8,7 +8,7 @@
 // from R's help, the published definitions, the tests and the outputs of the earlier code, without its bodies.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumbers, naVectorized } from "../internal/missing.js";
 import { numberLevels } from "../internal/levels.js";
 import { seqLength } from "../internal/seq.js";
 import type { Sample } from "../htest/types.js";
@@ -205,7 +205,7 @@ export function cut(x: Sample, breaks: number | readonly number[], options: CutO
    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cut", ["right: ...","right: ...","right"]); // generated: option-keys.mjs
    checkOptions(options, CUT_KEYS, "cut"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
-   breaks = naNumbers(naNumber(breaks)); // generated: na-normalize.mjs
+   breaks = naVectorized(breaks); // generated: na-normalize.mjs
   // 1.44.3 (descriptive2 H2): a single number in breaks is the number of intervals, as in R's cut
   if (Array.isArray(breaks) && breaks.length === 1) breaks = breaks[0]!;
   const right = options.right ?? true;

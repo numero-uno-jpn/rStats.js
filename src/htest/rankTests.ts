@@ -17,6 +17,7 @@
 //   Technometrics 9, 1967); the sum over the first sample is standardised with the exact mean and variance of a linear
 //   rank statistic, E = m mean(a), V = m n / (N (N - 1)) sum (a_i - mean(a))^2, and compared with the normal.
 
+import { checkSample, checkBlocks } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
@@ -175,6 +176,7 @@ export function friedmanTest(y: readonly (readonly number[])[] | string, data?: 
     const { value: m, usage } = testFormulaData(y, data!, options.naAction, "friedmanTest", () => blockData(y as string, data!));
     return rowsWithInner(friedmanTest(m), usage);
   }
+  checkBlocks(y, "friedmanTest");
   const blocks = new Usage("block", y.length);
   const rows = completeRows(y, blocks);
   const n = rows.length;
@@ -460,6 +462,7 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
     const { value: m, usage } = testFormulaData(y, data!, options.naAction, "quadeTest", () => blockData(y as string, data!));
     return rowsWithInner(quadeTest(m), usage);
   }
+  checkBlocks(y, "quadeTest");
   const blocks = new Usage("block", y.length);
   const rows = completeRows(y, blocks);
   // b is the number of complete blocks, those the statistic is computed from. R's quade.test (4.5.2) counts the
@@ -642,6 +645,8 @@ export function moodTest(x: Sample | string, y: Sample | DataFrame, options: Moo
     const { value: d, usage } = testFormulaData(x, y as DataFrame, options.naAction, "moodTest", () => twoGroupData(x as string, y as DataFrame, options.levels));
     return withLevelsKeyWarnings("moodTest", attachUsage(moodTest(d.x, d.y, withoutLevels(options, "moodTest", true)), usage), options.levels, y as DataFrame);
   }
+  checkSample(x, "x", 'moodTest(x, y) takes two samples, or moodTest("y ~ g", data)');
+  checkSample(y, "y", 'moodTest(x, y) takes two samples, or moodTest("y ~ g", data)');
   withoutLevels(options, "moodTest", false);
   // as in R, infinite values are dropped along with NaN (dataUsage: "nonFinite", 1.46.0)
   const usage = Usage.ofSamples("row", { x: x.length, y: (y as Sample).length });

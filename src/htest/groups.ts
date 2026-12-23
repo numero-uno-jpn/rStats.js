@@ -83,6 +83,10 @@ export function labelledGroups(
   emptyGroups: "drop" | "error" = "drop",
   order?: readonly string[],
 ): LabelledGroups & { usage: Usage } {
+  // (1.49.2: a fitted model, such as aov's, which R's TukeyHSD takes, was "map is not a function")
+  if (!Array.isArray(x) && !ArrayBuffer.isView(x)) {
+    throw new TypeError("give the values and their group labels, (x, g), or an array of groups, ([a, b, ...]); a fitted model (aov, lm) is not taken: give the response and the factor of its data");
+  }
   if (g === undefined) {
     const list = x as readonly Sample[];
     if (list.length > 0 && typeof list[0] === "number") throw new TypeError("'g' is required when 'x' is a single sample");

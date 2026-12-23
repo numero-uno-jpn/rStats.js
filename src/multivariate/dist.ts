@@ -1,4 +1,5 @@
 // Pairwise dissimilarities and conversion to condensed form.
+import { matrixValues } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
@@ -206,7 +207,7 @@ export function dist(
   const method = methodName(options.method ?? "euclidean");
   const p = options.p ?? 2;
   if (method === "minkowski" && !(Number.isFinite(p) && p > 0)) throw new RangeError("distance(): invalid p");
-  const input = inputMatrix(x);
+  const input = inputMatrix(matrixValues(x));
   const n = input.rows.length;
   if (options.labels !== undefined && options.labels.length !== n) throw new RangeError("labels must have one entry per row");
   const labels = options.labels === undefined ? input.labels : [...options.labels];

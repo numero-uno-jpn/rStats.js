@@ -1,0 +1,17 @@
+suppressMessages({library(PMCMRplus); library(multcomp); library(mvtnorm)})
+show <- function(x, g) {
+  set.seed(1)
+  g <- factor(g)
+  a <- dunnettTest(x, g)
+  print(a$p.value, digits = 8)
+  fit <- aov(x ~ g)
+  h <- summary(glht(fit, linfct = mcp(g = "Dunnett")))
+  print(as.numeric(h$test$pvalues), digits = 8)
+  print(as.numeric(h$test$tstat), digits = 8)
+}
+x <- c(0.9,1.4,0.2,1.8,1.1,0.4,2.0,1.3,0.7,1.0,1.6,0.5,1.2,0.8)
+show(x, rep(c("a","b","c"), length.out = 14))
+x2 <- c(5.1,4.8,5.5,5.0,4.6, 5.2,4.9,5.6,5.3,4.7, 5.4,5.0,5.2,5.1)
+show(x2, rep(c("a","b","c"), c(5,5,4)))
+x3 <- c(5.0,5.2,4.8,5.0, 5.01,5.2,4.8,5.0, 5.0,5.21,4.8,5.0)
+show(x3, rep(c("a","b","c"), each = 4))

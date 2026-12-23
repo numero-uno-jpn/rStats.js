@@ -11,6 +11,7 @@
 // presample values (R's finite diffuse prior; log 2-4). Observations whose prediction variance is at least 1e4 (still
 // controlled by that prior) are left out of the likelihood. The innovations variance is concentrated out.
 
+import { checkSteps } from "../internal/integer.js";
 // generated: na-normalize.mjs (import)
 import { memoizeVector } from "../internal/memoize.js";
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
@@ -924,6 +925,7 @@ export function predictArima(fit: ArimaResult, nAhead = 1, options: { /** Future
   options = naOptions(options, ["newxreg"]); // generated: na-normalize.mjs
   // 1.44.4: an NA horizon (null or NaN) gave no predictions; experiments/review1444-log.md 3
   if (Number.isNaN(nAhead)) throw new RangeError("'n.ahead' is NA");
+  checkSteps(nAhead, "nAhead");
   // a fit far from unit scale: from its standardised fit (sigma2 may be out of range as a square)
   const sc = scaledArima(fit);
   if (sc) {

@@ -9,7 +9,7 @@
 // concentrates at 1); an infinite b gives NaN.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -146,7 +146,7 @@ export function dkumar(x: Vectorizable, a: RecycledParam, b: RecycledParam, opti
 }
 
 function dkumarScalar<T extends Vectorizable>(x: T, a: number, b: number, options: DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
   const { log = false } = options;
@@ -180,7 +180,7 @@ export function pkumar(q: Vectorizable, a: RecycledParam, b: RecycledParam, opti
 }
 
 function pkumarScalar<T extends Vectorizable>(q: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -214,7 +214,7 @@ export function qkumar(p: Vectorizable, a: RecycledParam, b: RecycledParam, opti
 }
 
 function qkumarScalar<T extends Vectorizable>(p: T, a: number, b: number, options: TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
   b = naNumber(b); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

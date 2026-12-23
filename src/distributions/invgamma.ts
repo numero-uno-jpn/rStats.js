@@ -9,7 +9,7 @@
 // at the rounded z. An infinite alpha is the limit (the distribution concentrates at 0).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -216,7 +216,7 @@ export function dinvgamma(x: Vectorizable, alpha: RecycledParam, options: Recycl
 }
 
 function dinvgammaScalar<T extends Vectorizable>(x: T, alpha: number, options: InvgammaParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
   const { beta = 1, log = false } = options;
@@ -250,7 +250,7 @@ export function pinvgamma(q: Vectorizable, alpha: RecycledParam, options: Recycl
 }
 
 function pinvgammaScalar<T extends Vectorizable>(q: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
   const { beta = 1, lowerTail = true, logP = false } = options;
@@ -284,7 +284,7 @@ export function qinvgamma(p: Vectorizable, alpha: RecycledParam, options: Recycl
 }
 
 function qinvgammaScalar<T extends Vectorizable>(p: T, alpha: number, options: InvgammaParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
   options = naOptions(options, [], ["beta"]); // generated: na-normalize.mjs
   const { beta = 1, lowerTail = true, logP = false } = options;

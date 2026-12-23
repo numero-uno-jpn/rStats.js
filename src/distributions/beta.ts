@@ -6,7 +6,7 @@
 // cancellation near 1. Passing ncp gives the noncentral beta (src/distributions/nbeta.ts).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, smallerTail, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -329,7 +329,7 @@ function dbetaScalar<T extends Vectorizable>(
   shape2: number,
   options: DensityOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
   shape2 = naNumber(shape2); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
@@ -373,7 +373,7 @@ function pbetaScalar<T extends Vectorizable>(
   shape2: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
   shape2 = naNumber(shape2); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs
@@ -418,7 +418,7 @@ function qbetaScalar<T extends Vectorizable>(
   shape2: number,
   options: TailOptions & NoncentralOption = {},
 ): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
   shape2 = naNumber(shape2); // generated: na-normalize.mjs
   options = naOptions(options, [], ["ncp"]); // generated: na-normalize.mjs

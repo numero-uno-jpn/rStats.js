@@ -1,8 +1,9 @@
 // Shewhart control charts (qcc's qcc and shewhart.rules), the cusum and ewma charts and ewmaSmooth: the values only,
 // no plots. Behaviour: oracle/qcc-bt-behaviour.md (clean room: from qcc's documentation, the textbook definitions it
 // names and the output of R; no source of R or of a package was read). Written for rStats.js.
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naVectorized } from "../internal/missing.js";
 import { lgamma } from "../special/gamma.js";
 import { qnorm } from "../distributions/normal.js";
 import { qtukey } from "../distributions/tukey.js";
@@ -191,8 +192,8 @@ const num = (v: number | null | undefined): number => (v === null || v === undef
 const isMatrix = (d: QccData): d is readonly (readonly (number | null)[])[] => d.length > 0 && Array.isArray(d[0]);
 
 /** The groups of a data set: rows of a matrix (missing values dropped) or one value per group */
-function groupsOf(d: QccData): number[][] {
-  d = naNumbers(d);
+function groupsOf(data: QccData): number[][] {
+  const d = naNumbers(plainArrays(data));
   if (isMatrix(d)) return d.map((row) => row.map(num).filter((v) => !Number.isNaN(v)));
   return (d as readonly (number | null)[]).map((v) => [num(v)]);
 }
@@ -472,7 +473,7 @@ export function shewhartRules(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "shewhartRules", ["runLength","runLength: ...","runLength: ..."]); // generated: option-keys.mjs
   checkOptions(options, SHEWHART_RULES_KEYS_3, "shewhartRules"); // generated: option-keys.mjs
   statistics = naNumbers(statistics); // generated: na-normalize.mjs
-  center = naNumbers(naNumber(center)); // generated: na-normalize.mjs
+  center = naVectorized(center); // generated: na-normalize.mjs
   // null in the limits is a missing value, as NaN (experiments/debug144-log.md null)
   limits = { lcl: naNumbers(limits.lcl), ucl: naNumbers(limits.ucl) };
   // one value for all points or one per point; another length would compare points with undefined and find nothing
@@ -535,6 +536,7 @@ export function qcc(data: QccData, options: QccOptions = {}): QccResult {
 }
 
 function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings"> {
+  data = plainArrays(data);
   // qcc's default chart, with its warning (1.35.1 P3e)
   if (options.type === undefined) warn("chart 'type' not specified, assuming \"xbar\"");
   const type = options.type ?? "xbar";
@@ -722,6 +724,7 @@ export function cusum(data: QccData, options: CusumOptions = {}): CusumResult {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "cusum", ["sizes","stdDev","sizes: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUSUM_KEYS, "cusum"); // generated: option-keys.mjs
   checkOptionChoice(options, "stdDev", CUSUM_STD_DEV_VALUES, "cusum"); // generated: option-keys.mjs
+  data = plainArrays(data);
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs
   const h = options.decisionInterval ?? 5, shift = options.seShift ?? 1, h0 = options.headStart ?? 0;
   if (!(h0 >= 0 && h0 < h)) throw new RangeError("head.start must be non-negative and less than decision.interval");
@@ -821,6 +824,7 @@ export interface EwmaResult {
 export function ewma(data: QccData, options: EwmaOptions = {}): EwmaResult {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "ewma", ["sizes","stdDev","sizes: ..."]); // generated: option-keys.mjs
   checkOptions(options, EWMA_KEYS, "ewma"); // generated: option-keys.mjs
+  data = plainArrays(data);
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs
   const lambda = options.lambda ?? 0.2, nsigmas = options.nsigmas ?? 3;
   if (!(lambda >= 0 && lambda <= 1)) throw new RangeError("lambda must be in [0, 1]");

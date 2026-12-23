@@ -8,7 +8,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
@@ -106,7 +106,7 @@ export function dunif(x: Vectorizable, options: Recycled<UniformParams & Density
 }
 
 function dunifScalar<T extends Vectorizable>(x: T, options: UniformParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G2): a null `log` is R's NA, not the default false
   rejectNullOptions(options, ["log"], []);
@@ -141,7 +141,7 @@ export function punif(q: Vectorizable, options: Recycled<UniformParams & TailOpt
 }
 
 function punifScalar<T extends Vectorizable>(q: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G2): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
   rejectNullOptions(options, ["lowerTail", "logP"], []);
@@ -176,7 +176,7 @@ export function qunif(p: Vectorizable, options: Recycled<UniformParams & TailOpt
 }
 
 function qunifScalar<T extends Vectorizable>(p: T, options: UniformParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G2): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
   rejectNullOptions(options, ["lowerTail", "logP"], []);

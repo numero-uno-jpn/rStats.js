@@ -27,6 +27,7 @@
 //   (only for alternative = "less" is reachability judged with the α/2 quantile; R's behaviour kept as is).
 //   The two-sample interval is clamped at the ends and the confidence level is kept
 
+import { checkSample } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { meanRank, rankAndTies, ranksFromRuns, runsOf, tiesOfRuns } from "../internal/sortNumbers.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
@@ -205,6 +206,8 @@ export function wilcoxTest(
   if (y !== undefined && !ArrayBuffer.isView(y) && !Array.isArray(y))
     options = y as WilcoxTestOptions;
   else ys = y as Sample | undefined;
+  checkSample(x, "x", 'wilcoxTest(x) or wilcoxTest(x, y) take samples, or wilcoxTest("y ~ g", data)');
+  if (ys !== undefined) checkSample(ys, "y", 'wilcoxTest(x) or wilcoxTest(x, y) take samples, or wilcoxTest("y ~ g", data)');
   const alternative = matchAlternative(options.alternative);
   // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default (confLevel and
   // tolRoot only with the interval, as R)

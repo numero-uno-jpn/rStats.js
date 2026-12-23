@@ -16,6 +16,7 @@
 //   residual mean square of its one-way analysis of variance) times (1 - mean(1/m_i)), m_i its numbers of
 //   replicates.
 
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
@@ -445,6 +446,8 @@ export function blandAltmanRepeated(
   if (!(typeof confLevel === "number" && confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be a number between 0 and 1");
   const xs = sampleOf(x, "x");
   const ys = sampleOf(y, "y");
+  subject = plainArrays(subject);
+  if (options.ySubject !== undefined) options = { ...options, ySubject: plainArrays(options.ySubject) };
   if (!Array.isArray(subject) || subject.length !== xs.length) throw new TypeError("'subject' must have the length of 'x'");
   const sign = mode === 1 ? 1 : -1;
   const warnings: string[] = [];
