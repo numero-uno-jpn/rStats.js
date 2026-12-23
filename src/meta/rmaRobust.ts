@@ -213,7 +213,7 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
     } else { QM = Q / m; QMp = pf1(QM, m, df, false, false); }
   }
   const sizes = [...groups.values()].map((r) => r.length);
-  const result = inheritUsage(reported("robustRma", {
+  const result: RobustRmaResult = inheritUsage(reported("robustRma", {
     names, beta, se, zval, pval, "ci.lb": beta.map((b, i) => b - crits[i]! * se[i]!), "ci.ub": beta.map((b, i) => b + crits[i]! * se[i]!), vb,
     QM, QMp, QMdf: [m, QMdf2], ddf, n, "cluster.sizes": [minOf(sizes), maxOf(sizes)], adjust, vcov: cr2 ? "CR2" : adjust ? "CR1" : "CR0", level, warnings,
   }), [fit]);
