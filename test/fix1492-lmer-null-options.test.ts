@@ -8,9 +8,10 @@ const none = null as unknown as undefined;
 
 describe("null as the options of the mixed models is no options", () => {
   it("lmer, glmer and the functions of their fits", () => {
-    const f = lmer("y ~ x + (1 | g)", data), h = glmer("b ~ x + (1 | g)", data);
+    const f = lmer("y ~ x + (1 | g)", data), h = glmer("b ~ x + (1 | g)", data, { family: "binomial" });
     expect(lmer("y ~ x + (1 | g)", data, none).fixef).toEqual(f.fixef);
-    expect(glmer("b ~ x + (1 | g)", data, none).fixef).toEqual(h.fixef);
+    // (without a family glmer is gaussian, the error of the call without options)
+    expect(() => glmer("b ~ x + (1 | g)", data, none)).toThrow("use lmer");
     for (const [a, c] of [[lmerSummary(f, none), lmerSummary(f)], [lmerAnova(f, none), lmerAnova(f)], [lmerContest(f, [0, 1], none), lmerContest(f, [0, 1])], [glmerAnova(h, none), glmerAnova(h)]]) expect(JSON.stringify(a)).toBe(JSON.stringify(c));
   });
 });
