@@ -17,6 +17,7 @@ import type { DataFrame } from "../models/modelFrame.js";
 import { fitColumns, formulaInfoOf, type FormulaModelInfo } from "../models/formulaPredict.js";
 import { evaluateCalls, type ColumnPart } from "../models/modelMatrix.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
+import { effectModel, effectOf, effectWeights, isCombination, readsOf } from "./effectOf.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { mean as meanDD, standardDeviation } from "../internal/summary.js";
 import { qt, pt } from "../distributions/t.js";
@@ -155,36 +156,17 @@ const isPlain = (part: ColumnPart, name: string): boolean => part.factor === und
 /**
  * The columns of a fit with one column of a call (`log(M)`, `scale(X)`) or of a factor (`Trtreated`, `factor(X)1`) in
  * the place of a predictor of that name, and the data with its values: the slope is then the one in that column (for
- * treatment contrasts the difference between its level and the reference level), the other columns of a factor at 0. An
- * error where the other terms and offsets read all the data that it reads, so that the column cannot change alone. The columns and data as they
- * are when no coefficient has the name
+ * treatment contrasts the difference between its level and the reference level), the other columns of a factor at 0. The
+ * columns and data as they are when no coefficient has the name
  */
-function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame, rows: readonly number[], coefficients: ArrayLike<number>, pred: string, modx: string): { columns: FitColumns; data: DataFrame } {
+function columnAsPredictor(columns: ReturnType<typeof fitColumns>, data: DataFrame, rows: readonly number[], pred: string): { columns: FitColumns; data: DataFrame } {
   const j = columns.parts.findIndex((q) => q.length === 1 && q[0]!.name === pred);
   if (j < 0) return { columns, data };
   const own = columns.parts[j]![0]!;
-  const reads = columns.columnsOf(own.variable);
   const isOwn = (part: ColumnPart): boolean => part.variable === own.variable && part.index === own.index;
-  // The column can change alone, the moderator held, when some column of the data that it reads is read by nothing else:
-  // w for I(w / h^2) beside I(w0 / h^2), x for I(x - z) with the moderator z
-  let free = reads.filter((c) => c !== modx);
-  // (an aliased term, x beside I(x - z) and z, is not in the fit)
-  for (const q of columns.parts.filter((_, i) => !Number.isNaN(coefficients[i]!))) {
-    for (const part of q) {
-      if (isOwn(part) || (part.variable === own.variable && part.factor !== undefined)) continue;
-      const of = columns.columnsOf(part.variable);
-      // (a term of the moderator does not change with it held)
-      if (!free.some((c) => c !== modx && of.includes(c))) continue;
-      free = free.filter((c) => !of.includes(c));
-      if (free.length === 0) throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself through the term '${q.map((part) => part.name).join(":")}': the model has no single slope`);
-    }
-    if (q.some((part) => part.variable === own.variable && part.factor?.indicators === true)) {
-      throw new RangeError(`the term '${q.map((part) => part.name).join(":")}' has a column for every level: the coefficient of '${pred}' is no difference between levels (fit the model with an intercept and the main effects)`);
-    }
-  }
-  const offsets = [...columns.offsets.flatMap(columns.columnsOf), info.offsetColumn];
-  if (free.every((c) => offsets.includes(c))) {
-    throw new RangeError(`the model has an offset of '${reads.join("', '")}': the coefficient of '${pred}' is not the slope`);
+  const indicators = columns.parts.find((q) => q.some((part) => part.variable === own.variable && part.factor?.indicators === true));
+  if (indicators !== undefined) {
+    throw new RangeError(`the term '${indicators.map((part) => part.name).join(":")}' has a column for every level: the coefficient of '${pred}' is no difference between levels (fit the model with an intercept and the main effects)`);
   }
   const values: number[] = [];
   rows.forEach((r, i) => { values[r] = columns.x[i]![j]!; });
@@ -196,6 +178,42 @@ function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: Formula
       calls: new Map([...columns.calls].filter(([name]) => name !== own.variable)),
       offsets: columns.offsets,
     },
+  };
+}
+
+/**
+ * The weights of the coefficients in the slope of the predictor's column j at a value of the moderator, by the definition
+ * of effectOf.ts: undefined where they are 1 and, for the interaction jz, the moderator's value (and for other products of
+ * the column what the caller holds their variables at). Others are those of a
+ * model with another term that changes in proportion with the predictor (x beside I(x - c)), or in which the predictor or
+ * the interaction is aliased (I(x - z) after x and z): the slope of the fitted function, whatever the order of the terms.
+ * An error where the slope is not one number at each value of the moderator, or an offset changes with the predictor
+ */
+function slopeWeights(info: FormulaModelInfo, data: DataFrame, rows: readonly number[], coefficients: ArrayLike<number>, j: number, jz: number, pred: string, modx: string): ((w: number) => number[]) | undefined {
+  const model = effectModel(info, data, rows, coefficients);
+  const aliased = [j, jz].filter((k) => !model.kept.includes(k));
+  if (aliased.length > 0 && !isCombination(model, aliased)) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
+  const reads = readsOf(model, j);
+  // (products of the column itself, factor(X)1:C, and of other levels of its factor: the caller holds C and those levels)
+  const own = model.columns.parts[j]![0]!;
+  const ofOwn = (q: ColumnPart): boolean => q.variable === own.variable && (q.index === own.index || q.factor !== undefined);
+  const apart = model.columns.parts.map((_, k) => k).filter((k) => k !== j && model.columns.parts[k]!.some(ofOwn));
+  const effect = effectOf(model, j, { apart, held: modx });
+  const refuse = (terms: readonly number[]): never => {
+    const label = terms.length === 0 ? "" : ` through the term '${model.columns.parts[terms[0]!]!.map((part) => part.name).join(":")}'`;
+    throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself${label}: the model has no single slope`);
+  };
+  if (!effect.ok) return refuse(effect.terms);
+  if (effect.curved.length > 0) return refuse(effect.curved);
+  const offsets = [...model.columns.offsets.flatMap(model.columns.columnsOf), info.offsetColumn];
+  const { carrier } = effect;
+  if (carrier === undefined ? reads.filter((c) => c !== modx).every((c) => offsets.includes(c)) : offsets.includes(carrier)) {
+    throw new RangeError(`the model has an offset of '${reads.join("', '")}': the coefficient of '${pred}' is not the slope`);
+  }
+  if (aliased.length === 0 && effect.proportions.size === 0) return undefined;
+  return (w) => {
+    const weights = carrier === undefined ? undefined : effectWeights(model, j, carrier, { [modx]: w });
+    return weights === undefined ? refuse([...effect.proportions.keys()]) : model.kept.map((k) => weights[k]!);
   };
 }
 
@@ -221,8 +239,10 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   const weights = prior === undefined ? undefined : Array.from(prior).filter((_, i) => positive[i]);
   const fitted = fitColumns(info, data, allRows);
   let columns: FitColumns = fitted;
+  const raw = data;
   // (pred is a column of the data, or the name of a coefficient of a call or a factor)
-  if (fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred))) ({ columns, data } = columnAsPredictor(fitted, info, data, allRows, fit.coefficients, pred, modx));
+  const isCall = fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred));
+  if (isCall) ({ columns, data } = columnAsPredictor(fitted, data, allRows, pred));
   // the columns by the variables of their parts (a name does not tell: "G2" is a column or a level of G)
   const find = (...variables: string[]): number =>
     columns.parts.findIndex((q) => q.length === variables.length && q.every((part) => variables.some((v) => isPlain(part, v))));
@@ -232,11 +252,12 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   const cov = hc ?? modelCovariance(fit);
   // (the covariance leaves the aliased columns out)
   const kept = names.map((_, j) => j).filter((j) => !Number.isNaN(fit.coefficients[j]!));
-  if (!kept.includes(j1) || !kept.includes(j3)) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
   const col = data[modx];
   if (col === undefined) throw new RangeError(`object '${modx}' not found`);
   const w = rows.map((r) => Number(col[r]));
   if (w.some((v) => !Number.isFinite(v))) throw new RangeError(`'${modx}' must be numeric`);
+  const isAliased = !kept.includes(j1) || !kept.includes(j3);
+  const direct = isCall || isAliased ? slopeWeights(info, raw, allRows, fit.coefficients, j1, j3, pred, modx) : undefined;
   if ([...columns.offsets.flatMap(columns.columnsOf), info.offsetColumn].includes(pred)) {
     throw new RangeError(`the model has an offset of '${pred}': its coefficient is not the slope`);
   }
@@ -247,7 +268,17 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   /** The columns whose part of the slope is no line in modx, as a function of it */
   const curved = new Map<number, (w: number) => number>();
   const x = rows.map((r) => Number(data[pred]![r]));
-  kept.forEach((j, k) => {
+  // (the slope as a function of the moderator's value where it is no line in it)
+  let curve: ((v: number) => number[]) | undefined;
+  if (direct !== undefined) {
+    const [lo, hi] = [minOf(w), maxOf(w)], [zero, one] = [direct(0), direct(1)];
+    const isLine = [lo, hi].every((v) => direct(v).every((u, k) => {
+      const expected = zero[k]! + v * (one[k]! - zero[k]!);
+      return Math.abs(u - expected) <= 1e-8 * (Math.abs(zero[k]!) + Math.abs(v * one[k]!) + Math.abs(v * zero[k]!));
+    }));
+    if (isLine) kept.forEach((_, k) => { [a[k], b[k]] = [zero[k]!, one[k]! - zero[k]!]; });
+    else curve = direct;
+  } else kept.forEach((j, k) => {
     const all = columns.parts[j]!;
     const reads = (part: ColumnPart, name: string): boolean => columns.columnsOf(part.variable).includes(name);
     if (j === j1 || j === j3 || !all.some((part) => reads(part, pred))) return;
@@ -275,9 +306,9 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   return {
     b1: combine(a), b3: combine(b), v11: covariance(a, a), v13: covariance(a, b), v33: covariance(b, b),
     df: fit.dfResidual, isGlm: isGlm && (fit as GlmFormulaResult).family === "binomial", w, weights,
-    ...(curved.size === 0 ? {} : {
+    ...(curved.size === 0 && curve === undefined ? {} : {
       slopeAt: (v: number) => {
-        const contrast = kept.map((_, k) => curved.get(k)?.(v) ?? a[k]! + v * b[k]!);
+        const contrast = curve?.(v) ?? kept.map((_, k) => curved.get(k)?.(v) ?? a[k]! + v * b[k]!);
         return { estimate: combine(contrast), variance: covariance(contrast, contrast) };
       },
     }),

@@ -785,6 +785,7 @@ const Z0 = 1.4;
  * is a tie in U with a = 1 (Theil-Sen: mcr's values follow this in most cases tried, not in all), a vertical pair of
  * equivariant Passing-Bablok has a = 1 (|dy/dx| infinite) and a repeated point a = 0 (for equivariant Passing-Bablok
  * an infinite slope in the positions of the slope's interval).
+ * τ_b of a group whose pairs are all ties in U or in V is 0 (mcr: NaN).
  * Positions beyond the slopes are the first and the last (mcr). Undefined (NaN, defined false) where the slope's SE is
  * not a positive finite number (an end at a vertical pair, or both ends at one value) or n < 4
  */
@@ -911,9 +912,9 @@ function equiAnalytic(
   const scaled = (g: number): number => {
     const n0 = (size[g]! * (size[g]! - 1)) / 2;
     const d = (n0 - tiesU[g]!) * (n0 - tiesV[g]!);
-    // (a group of fewer than 2 points adds nothing; Kendall's τ_b of tied values only is NaN, and so then the
-    // intercept's SE, as mcr)
-    return n0 === 0 ? 0 : d > 0 ? (n0 * sum[g]!) / Math.sqrt(d) : NaN;
+    // (a group of fewer than 2 points adds nothing, nor does one in which all pairs are ties: whole numbers whose points
+    // above the line lie on one line of its slope. mcr's τ_b is 0/0 there, and its standard error NaN)
+    return d > 0 ? (n0 * sum[g]!) / Math.sqrt(d) : 0;
   };
   const cov = (2 * (scaled(0) - scaled(1))) / N;
   let rho = cov / Math.sqrt(n * vtau);
