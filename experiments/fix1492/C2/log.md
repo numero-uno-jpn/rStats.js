@@ -17,3 +17,4 @@
   numbers, so the item stopped here (rule 4). The change would be, in models/survival.ts:
   `seLog = stype===1 ? (S===0?NaN:robustS/S) : robustH; seS = stype===1 ? robustS : S*robustH` (no ctype branch).
 - coxmeAnova: test/fix1492-surv-coxme.test.ts, 5 tests failed before. Fixed: strata, rows, comparison of different rows. coxme offset (F1/A2): done by block A.
+- cvGlmnet auc: test/fix1492-surv-glmnet.test.ts failed before; matches R (04-auc) to 1e-8. glmnetPredict without offset: already an error (block A); the report's example is covered.

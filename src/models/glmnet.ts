@@ -1597,35 +1597,32 @@ export function cvGlmnet(
     }
     return classes * (predicted - observed) ** 2;
   };
-  const auc = (indices: readonly number[], k: number): number => {
-    let concordant = 0, ties = 0, pairs = 0;
-    for (const i of indices) if (numericY[i]! >= 0.5) for (const j of indices) if (numericY[j]! < 0.5) {
-      pairs++;
-      if (predictions[i]![k]! > predictions[j]![k]!) concordant++;
-      else if (predictions[i]![k] === predictions[j]![k]) ties++;
-    }
-    return pairs === 0 ? NaN : 1 - (concordant + ties / 2) / pairs;
-  };
   // The measures weighted by the observation weights, as R (1.35.1 P3, p3p: they were unweighted;
   // experiments/check1351-p3p-glmnetprobe5.txt (3) gives R's cvm and cvsd as these formulas): ungrouped, the weighted
   // mean of the losses and sqrt(weighted mean of the squared deviations / (n - 1)); grouped, the folds' weighted mean
-  // losses combined with the folds' sums of weights as weights, sqrt(... / (folds - 1)). The AUC as before (each fold's,
-  // their plain mean)
+  // losses combined with the folds' sums of weights as weights, sqrt(... / (folds - 1)). The AUC of a fold counts each
+  // pair (event, non-event) with the product of its weights, and the folds' AUCs are combined as the grouped losses are
+  // (experiments/fix1492/C2/04-auc.txt)
   const caseWeights = options.weights === undefined ? numericY.map(() => 1) : Array.from(options.weights);
   const weightedMean = (values: readonly number[], weights: readonly number[]): number => {
     let total = 0, wsum = 0;
     for (let i = 0; i < values.length; i++) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
     return total / wsum;
   };
+  const auc = (indices: readonly number[], k: number): number => {
+    let concordant = 0, pairs = 0;
+    for (const i of indices) if (numericY[i]! >= 0.5) for (const j of indices) if (numericY[j]! < 0.5) {
+      const weight = caseWeights[i]! * caseWeights[j]!;
+      pairs += weight;
+      if (predictions[i]![k]! > predictions[j]![k]!) concordant += weight;
+      else if (predictions[i]![k] === predictions[j]![k]) concordant += weight / 2;
+    }
+    return pairs === 0 ? NaN : concordant / pairs;
+  };
   const cvm: number[] = [], cvsd: number[] = [];
   for (let k = 0; k < lambda.length; k++) {
-    if (measure === "auc") {
-      const values = foldScores.map(indices => auc(indices, k));
-      const m = sum(values) / folds.length;
-      cvm.push(m);
-      cvsd.push(Math.sqrt(sum(values.map(v => (v - m) ** 2)) / (folds.length - 1) / folds.length));
-    } else if (grouped) {
-      const values = foldScores.map(indices => weightedMean(indices.map(i => loss(i, k)), indices.map(i => caseWeights[i]!)));
+    if (measure === "auc" || grouped) {
+      const values = foldScores.map(indices => measure === "auc" ? auc(indices, k) : weightedMean(indices.map(i => loss(i, k)), indices.map(i => caseWeights[i]!)));
       const foldWeights = foldScores.map(indices => sum(indices.map(i => caseWeights[i]!)));
       const m = weightedMean(values, foldWeights);
       cvm.push(m);
@@ -1637,10 +1634,12 @@ export function cvGlmnet(
       cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), caseWeights) / (values.length - 1)));
     }
   }
-  let min=0;for(let k=1;k<cvm.length;k++)if(cvm[k]!<cvm[min]!)min=k;
-  const cutoff=cvm[min]!+cvsd[min]!;
-  // (the largest lambda within one standard error of the minimum, as cvGlmnetMultinomial)
-  let one=min;for(let k=lambda.length-1;k>=0;k--)if(cvm[k]!<=cutoff)one=k;
+  // the best lambda has the smallest loss, the largest AUC
+  const worse = measure === "auc" ? cvm.map(v => -v) : cvm;
+  let min=0;for(let k=1;k<cvm.length;k++)if(worse[k]!<worse[min]!)min=k;
+  const cutoff=worse[min]!+cvsd[min]!;
+  // (the largest lambda within one standard error of the best, as cvGlmnetMultinomial)
+  let one=min;for(let k=lambda.length-1;k>=0;k--)if(worse[k]!<=cutoff)one=k;
   return reported("cvGlmnet", attachUsage({fit,lambda,cvm,cvsd,cvup:cvm.map((v,i)=>v+cvsd[i]!),cvlo:cvm.map((v,i)=>v-cvsd[i]!),
     nzero:fit.df.slice(0, lambda.length),lambdaMin:lambda[min]!,lambda1se:lambda[one]!,foldid,name:measure,warnings,
     ...(options.keep?{fitPreval:predictions}:{})}, rowCount(x)));

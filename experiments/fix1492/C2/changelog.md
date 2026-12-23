@@ -16,3 +16,5 @@
 - `coxmeAnova`: one fit with strata(): returned intermediate rows refitted without strata: wrong loglik, negative chisq; now refits stratified.
 - `coxmeAnova`: one fit, a later term with missing values: returned smaller models on more rows: negative chisq; now all on the rows of the fit.
 - `coxmeAnova`: several fits on different rows: returned a p-value; now an error.
+- `cvGlmnet`: typeMeasure "auc": returned 1 - AUC as cvm/cvup/cvlo; now the AUC (lambdaMin and lambda1se choose as before).
+- `cvGlmnet`: typeMeasure "auc" with weights or unequal folds: returned unweighted pairs and a plain mean of the folds; now weighted pairs, folds weighted by their weights (R's numbers).
