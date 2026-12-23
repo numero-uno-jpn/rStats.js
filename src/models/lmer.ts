@@ -752,7 +752,8 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   const n = weights === undefined ? nAll : weights.reduce((c, w) => c + (w > 0 ? 1 : 0), 0);
   const p = original.xColNames.length;
   // β₀, the least-squares coefficients of y on X, and the residuals y − X β₀ (see the header)
-  const beta0 = p === 0 ? [] : qrCoef(qr(original.x), original.y);
+  // (a column that this QR takes to be collinear has no coefficient, NaN: 0, as any β₀ gives the same model)
+  const beta0 = p === 0 ? [] : qrCoef(qr(original.x), original.y).map((b) => (Number.isNaN(b) ? 0 : b));
   const yc = original.y.map((y, i) => y - original.x[i]!.reduce((sum, v, k) => sum + v * beta0[k]!, 0));
   // a response in the column space of X: the criterion is −∞ for every θ (no estimate)
   const maxAbs = (v: readonly number[]): number => v.reduce((m, x) => Math.max(m, Math.abs(x)), 0);

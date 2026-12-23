@@ -26,5 +26,6 @@ confintGlmer against a constrained minimisation of the Laplace deviance. bits.mj
 ## Left
 - Several variance parameters: no proof. On sets of 8 to 21 rows (t3.mjs of round 3, seeds 1 and 2: 1706 fits) the dense search finds a lower point in 4 fits, and 1.49.1 is lower in 4;
   the new fit is lower than 1.49.1's in 14 of the 851 of seed 2.
-- err324.json: three covariates of 1000 +- 1e-4 with weights: the error "decreases without bound", although the criterion has a minimum (1.49.1: "did not converge").
+- t1.mjs of round 3 (seed 1, 3376 fits of one scalar effect, covariates 1000 +- 1e-4 among them): 3 errors where the criterion has a minimum and 1 fit above it, all with such covariates or not looked into.
+  (err324.json was one: a column that the QR of X takes to be collinear made the response NaN; repaired.)
 - A criterion that falls to a finite limit has the same message as one without bound.
