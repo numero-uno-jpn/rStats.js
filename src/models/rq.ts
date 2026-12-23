@@ -7,6 +7,7 @@ import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { qr, qrCoef } from "../linalg/qr.js";
+import { powerOfTwoScale } from "../timeseries/scale.js";
 import { parseFormula } from "./formula.js";
 import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, predictionMatrix, predictionState, setFormulaState, type FormulaModelInfo } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
@@ -1259,10 +1260,21 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
 }
 function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, level: number): [number, number][] {
   const w = model.weights;
-  const x = model.x.map((row, i) => row.map((v) => v * w[i]!));
-  const y = model.y.map((v, i) => v * w[i]!);
+  const xw = model.x.map((row, i) => row.map((v) => v * w[i]!));
+  const yw = model.y.map((v, i) => v * w[i]!);
   const p = beta.length;
-  const residuals = y.map((v, i) => v - dot(x[i]!, beta));
+  // the tolerances of the path are absolute: a response or a column far from 1 is taken in units of a power of two
+  // (exact; the intervals are equivariant under a change of units). One of ordinary size is left as it is
+  const unit = (v: readonly number[]): number => {
+    const k = powerOfTwoScale(v);
+    return k < 2 ** -8 || k > 2 ** 20 ? k : 1;
+  };
+  const ky = unit(yw);
+  const kx = beta.map((_, j) => unit(xw.map((row) => row[j]!)));
+  const x = xw.map((row) => row.map((v, j) => v / kx[j]!));
+  const y = yw.map((v) => v / ky);
+  const scaled = beta.map((b, j) => (b / ky) * kx[j]!);
+  const residuals = y.map((v, i) => v - dot(x[i]!, scaled));
   const order = residuals.map((r, i) => [Math.abs(r), i] as const).sort((u, v) => u[0] - v[0]).map(([, i]) => i);
   // p of the rows of smallest residual that have full rank (several rows of zero residual may share their x)
   const startBasis: number[] = [];
@@ -1272,10 +1284,15 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
     if (startBasis.length === p) break;
   }
   const critical = qt((1 + level) / 2, y.length - p) as number;
-  return beta.map((bj, j) => [
-    rqRankEndpoint(x, y, j, tau, bj, startBasis, -1, critical),
-    rqRankEndpoint(x, y, j, tau, bj, startBasis, 1, critical),
-  ]);
+  return scaled.map((bj, j) => {
+    const back = (v: number): number => (v / kx[j]!) * ky;
+    // (the estimate itself where the path returns it: (b / ky) * kx and back need not round to b)
+    const end = (direction: 1 | -1): number => {
+      const v = rqRankEndpoint(x, y, j, tau, bj, startBasis, direction, critical);
+      return v === bj ? beta[j]! : back(v);
+    };
+    return [end(-1), end(1)];
+  });
 }
 
 /** Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. Equivalent to R's `summary.rq()`.

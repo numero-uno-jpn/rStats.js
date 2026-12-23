@@ -7,3 +7,4 @@
 - N3 (null effect), confintRma of EE/FE, N4 (option strings): done by block D, re-run of the report's calls confirms. N10, N11: test/fix1492-meta2-labels.test.ts, 3 of 3 failed before; fixed.
 - F3 lm influence at tiny responses, F7 dfbetas flags: test/fix1492-surv2-influence.test.ts, 4 of 4 failed before; fixed.
 - F5 rma EE/FE with a zero variance: test/fix1492-meta2-zerov.test.ts, 2 failed before; an error.
+- again/models-robust 3 (rq rank intervals): test/fix1492-robust2-rank.test.ts, 8 of 11 failed before; fixed (response and columns far from 1 taken in units of a power of two).

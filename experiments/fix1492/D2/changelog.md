@@ -7,3 +7,4 @@
 - lmDffits, lmCovratio, lmDfbetas, lmRstudent, lmInfluence, lmInfluenceMeasures: a response near 1e-161 or below gave wrong digits, then NaN; now the values of the unscaled data.
 - lm/glmInfluenceMeasures: isInfluential.dfbetas was false where dfbetas is NaN; now null.
 - rma with method EE or FE and a zero sampling variance: all NaN, no warning; now a RangeError.
+- rqSummary se "rank": with y near 1e-8 or smaller, or x near 1e12, the limits were wrong, of zero width, infinite, or an error; now those of the same data in other units.
