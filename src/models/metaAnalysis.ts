@@ -949,6 +949,9 @@ function independentColumnIndices(allRows: number[][], powers = false): number[]
   // (no more columns than rows: beyond that one of them is redundant whatever its rounding)
   const wellLeft = new Set<number>();
   const aliased = powers && hasOne && rows[0]!.length <= rows.length ? roundingOnly(rows) : undefined;
+  // (the least share of a column kept that is outside the columns before it: the direction found for it is only as good as
+  // the rounding of the column divided by this, and a redundant column next to it seems to have that much left)
+  let least = 1;
   for (let j = 0; j < rows[0]!.length; j++) {
     const raw = rows.map((r) => r[j]!);
     const isOne = raw.every((z) => z === 1);
@@ -962,9 +965,11 @@ function independentColumnIndices(allRows: number[][], powers = false): number[]
       residual = residual.map((z, i) => z - a * q[i]!);
     }
     const norm = Math.sqrt(dot(residual, residual));
-    if (norm > 1e-10 * original) wellLeft.add(j);
-    if (original > 0 && (norm > 1e-10 * original || (aliased !== undefined && !aliased.has(j) && norm > 0))) {
+    const enough = norm > 1e-10 * original && !(aliased?.has(j) === true && least < 1e-4);
+    if (enough) wellLeft.add(j);
+    if (original > 0 && (enough || (aliased !== undefined && !aliased.has(j) && norm > 0))) {
       keep.push(j);
+      least = Math.min(least, norm / original);
       basis.push(residual.map((z) => z / norm));
     }
   }

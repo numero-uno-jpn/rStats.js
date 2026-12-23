@@ -25,7 +25,7 @@ import { checkChoice } from "../internal/choice.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { aboveTheLimit, coordinatesOf, direction } from "./conditionalMaximum.js";
-import { logDensity, logIntegrated, tableMargins, wideIntegral, type TableMargins } from "./noncentralHypergeometric.js";
+import { logDensity, logIntegrated, tableEnd, tableMargins, wideIntegral, type TableMargins } from "./noncentralHypergeometric.js";
 import type { RmaCorrectionTo } from "./rmaMh.js";
 import { maxOf } from "../internal/extremes.js";
 import { attachUsage, studyUsage } from "../internal/dataUsage.js";
@@ -614,6 +614,16 @@ function rootOfDecreasing(f: (u: number) => number): number {
 
 /** CM.EL for OR: the conditional likelihood (noncentral hypergeometric), with a normal random effect for ML. */
 function fitCmEl(P: Prepared, method: "ML" | "EE") {
+  // (moderators as far from 0 as a calendar year, or nearly collinear: BFGS stops short of the maximum in their
+  // coefficients, and takes 5 to 10 times as long. The fit is that in the coordinates of the basis, changed back)
+  if (!nearlyCollinear(P.X)) return fitCmElIn(P, method, false);
+  const given = coordinatesOf(P.X);
+  if (given.deficient) return fitCmElIn(P, method, false);
+  const fit = fitCmElIn({ ...P, X: given.q }, method, true);
+  return { ...fit, beta: given.beta(fit.beta), vb: given.cov(fit.vb) };
+}
+/** The fit in the columns given; `basis`: they are an orthogonal basis */
+function fitCmElIn(P: Prepared, method: "ML" | "EE", basis: boolean) {
   const { k, X } = P, p = X[0]!.length;
   const T: TableMargins[] = Array.from({ length: k }, (_, i) => tableMargins(P.a[i]!, P.b[i]!, P.c[i]!, P.d[i]!));
   const eta = (beta: readonly number[], i: number): number => X[i]!.reduce((s, x, j) => s + x * beta[j]!, 0);
@@ -649,11 +659,13 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   };
   // the conditional MLE is at -+Inf when every table's first cell is at the same end of its support (R: "Cannot fit
   // ML model", experiment 6)
-  if (T.every((t) => t.x === t.lo) || T.every((t) => t.x === t.hi)) throw new RangeError("Cannot fit FE model: the first cell of every table is at the end of its range (the odds ratio is 0 or Inf).");
+  // (a table with one possible value, as of a study with an empty group, is at neither end: it has no information)
+  const ends = T.map(tableEnd).filter((e) => e !== undefined);
+  if (ends.every((e) => e === -1) || ends.every((e) => e === 1)) throw new RangeError("Cannot fit FE model: the first cell of every table is at the end of its range (the odds ratio is 0 or Inf).");
   // (nor is there one where the moderators separate tables at the ends from the others: conditionalMaximum.ts)
   const coordinates = coordinatesOf(X), away = direction(T, coordinates.q, coordinates.deficient);
   if (away === "separated") {
-    throw new RangeError(T.every((t) => t.x === t.lo || t.x === t.hi)
+    throw new RangeError(ends.every((e) => e !== 0)
       ? "Cannot fit FE model: the moderators separate the tables whose first cell is at the lower end of its range from those at the upper end (a coefficient is infinite)."
       : "Cannot fit FE model: the moderators separate tables whose first cell is at an end of its range from the other tables (a coefficient is infinite).");
   }
@@ -689,7 +701,7 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   };
   // with every table at an end of its range the likelihood can have its supremum at tau = Inf only
   let finite: number[] | undefined;
-  if (T.every((t) => t.x === t.lo || t.x === t.hi)) {
+  if (ends.every((e) => e !== 0)) {
     const above = aboveTheLimit(T, wide, coordinates.q, ee.ll);
     if (above === undefined) throw new RangeError("Cannot fit ML model: the first cell of every table is at an end of its range, and the likelihood has no finite maximum (it rises to its supremum as tau goes to Inf). Try method: \"EE\".");
     if (above !== "at 0") finite = [...coordinates.beta(above.g), above.tau];
@@ -732,7 +744,7 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     const again = toBeta(g), before = negll(par);
     if (negll(again) < before - 1e-8 * Math.max(1, Math.abs(before))) par = again;
   };
-  if (one >= 0 && p > 1) centredSearch();
+  if ((one >= 0 || basis) && p > 1) centredSearch();
   // the Gauss-Hermite rule loses digits for a wide random effect: the maximum is sought again, and the Hessian below
   // taken, with the integral that is exact there
   if (Math.abs(par[p]!) > 1.5 || finite !== undefined) {

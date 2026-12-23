@@ -8,7 +8,7 @@ import { requireKind } from "../models/fitKind.js";
 import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
-import { rmaMv, rmaMvBounds, rmaMvModel, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
+import { rmaMv, rmaMvBounds, rmaMvModel, rmaMvRange, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
 import { unreported } from "../internal/warnings.js";
 import { metaforLevel } from "../models/metaAnalysis.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -101,7 +101,8 @@ export interface ProfileRmaMvResult extends DataUsageResult {
   index: number;
   /** The values of the component at which the likelihood was evaluated. */
   x: number[];
-  /** The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed). */
+  /** The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed, or where no
+   * correlation matrix of the model has this value). */
   ll: number[];
   /** The estimate of the component in the fit. */
   estimate: number;
@@ -194,7 +195,8 @@ export interface ConfintRmaMvResult extends DataUsageResult {
 /**
  * Profile-likelihood confidence intervals of the variance and correlation components of an {@link rmaMv} fit: the
  * values where the profiled (restricted) log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the
- * parameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1). Equivalent to
+ * parameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1, narrower beside
+ * fixed correlations with which not every value gives a correlation matrix). Equivalent to
  * `metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search
  * stops.
  *
@@ -217,7 +219,8 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
     const isCor = group === "rho" || group === "phi";
     const f = (x: number): number => { try { return llOf(refitAt(fit, group, index, x)) - (llMax - crit); } catch { return -Infinity; } };
     // the bounds of the component: a variance [0, Inf); a correlation [-1, 1] (CAR [0, 1]); a spatial range [0, Inf)
-    const [lower, upper] = rmaMvBounds(fit, group, index);
+    // (narrower beside correlations that are fixed: the values with which a correlation matrix exists)
+    const [lower, upper] = rmaMvRange(fit, group, index);
     const bounded = Number.isFinite(upper);
     // below the estimate: the bound when the profile there is still above the cut
     let lb: number, ub: number;

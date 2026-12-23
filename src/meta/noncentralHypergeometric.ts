@@ -17,8 +17,11 @@ export function tableMargins(a: number, b: number, c: number, d: number): TableM
   return { x: a, n1, n2, m1, lo, hi, lc };
 }
 
-/** -1 for a table whose first cell is at the lower end of its range, 1 at the upper end, 0 inside */
-export const tableEnd = (m: TableMargins): -1 | 0 | 1 => (m.x === m.lo ? -1 : m.x === m.hi ? 1 : 0);
+/**
+ * -1 for a table whose first cell is at the lower end of its range, 1 at the upper end, 0 inside; undefined for a table
+ * with one possible value (an empty group, no events or only events), whose likelihood is 1 for every parameter
+ */
+export const tableEnd = (m: TableMargins): -1 | 0 | 1 | undefined => (m.lo === m.hi ? undefined : m.x === m.lo ? -1 : m.x === m.hi ? 1 : 0);
 
 /**
  * log P(X = x) at the log odds ratio t, with its first two derivatives in t (the mean and the variance of X under t):
@@ -152,7 +155,7 @@ export function wideIntegral(m: TableMargins): WideIntegral {
   const { lo, hi, x, lc } = m;
   if (hi === lo) return { logLik: () => 0 };
   const h = Math.min(0.4, 0.5 / Math.sqrt((hi - lo) / 4 + 1));
-  const end = tableEnd(m);
+  const end = tableEnd(m)!;
   /** f(t) at the nodes, on the log scale */
   const logLatent = (t: number): number => {
     let mx = -Infinity;
