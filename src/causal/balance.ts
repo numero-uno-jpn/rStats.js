@@ -166,7 +166,7 @@ export function balTab(tr: readonly (number | string | boolean | null)[],
     options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const { match: m, weightit: wi, binary = "raw", levels = {} } = options;
   if (m !== undefined && wi !== undefined) throw new RangeError("give 'match' or 'weightit', not both");
-  const weights = m !== undefined ? matchWeights(m) : wi !== undefined ? wi.weights : options.weights;
+  let weights = m !== undefined ? matchWeights(m) : wi !== undefined ? wi.weights : options.weights;
   // without a Match or weightit object and without an estimand cobalt uses the pooled SD ("Note: `s.d.denom` not
   // specified; assuming \"pooled\"."), the ATE's (1.35.1, experiments/fuzz1351-causal-fns.R)
   const estimand = m?.estimand ?? wi?.estimand ?? options.estimand ?? "ATE";
@@ -179,6 +179,18 @@ export function balTab(tr: readonly (number | string | boolean | null)[],
   const g = tr.map(isTreated);
   if (!g.includes(true) || !g.includes(false)) throw new RangeError("'tr' must contain both groups");
   if (weights !== undefined && weights.length !== n) throw new RangeError("'weights' must have the length of 'tr'");
+  if (weights !== undefined) {
+    const bad = weights.findIndex((v) => !(v >= 0 && v < Infinity));
+    if (bad >= 0) throw new RangeError(`'weights' must be finite and not negative (element ${bad + 1})`);
+    // (only ratios of sums of the weights enter: divided by a power of 2, exactly, so that their squares neither
+    // overflow nor underflow)
+    let top = 0;
+    for (const v of weights) top = Math.max(top, v);
+    if (top > 0) {
+      const unit = 2 ** Math.floor(Math.log2(top));
+      weights = weights.map((v) => v / unit);
+    }
+  }
   if (estimand === "ATO" && weights === undefined) throw new RangeError("estimand 'ATO' needs the weights");
   // the rows: the propensity score, then the covariates with a string covariate split into its levels
   const columns: [string, readonly number[], "Distance" | null][] = [];
@@ -322,7 +334,8 @@ export function tableOneSmd(x: readonly (number | string | null)[], group: reado
   // the groups coded 0/1 by the levels given (1.46.0; a missing one NaN, in no group)
   checkLevelsKeys(options.levels, ["group"], "tableOneSmd");
   group = binaryLevels(group, options.levels, { fn: "tableOneSmd", name: "group" }) ?? group;
-  const glev = [...new Set(group)].filter((v) => options.levels?.group === undefined || !(typeof v === "number" && Number.isNaN(v))).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  // (a unit with a missing group is in neither, with or without levels.group)
+  const glev = [...new Set(group)].filter((v) => v !== null && !(typeof v === "number" && Number.isNaN(v))).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   if (glev.length !== 2) throw new RangeError("'group' must have exactly two levels");
   const keep = (v: number | string | null): boolean => v !== null && !(typeof v === "number" && Number.isNaN(v));
   const parts = glev.map((lv) => x.filter((v, i) => group[i] === lv && keep(v)));

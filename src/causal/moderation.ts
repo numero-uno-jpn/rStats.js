@@ -9,6 +9,7 @@
 // - robust "HC3": sandwich's vcovHC with type HC3
 
 // generated: na-normalize.mjs (import)
+import { fitOptions } from "../models/fitOptions.js";
 import { naOptions } from "../internal/missing.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
@@ -137,6 +138,8 @@ interface Parts {
   df: number;
   isGlm: boolean;
   w: number[];
+  /** The fit's prior weights on the same rows */
+  weights: number[] | undefined;
   /** The fit's warnings and those of its HC3 covariance */
   warnings: string[];
 }
@@ -158,15 +161,57 @@ function parts(fit: ModerationModel, data: DataFrame, pred: string, modx: string
   if (i1 < 0 || i3 < 0) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
   const c = fit.coefficients;
   const rows = isGlm ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows;
+  const prior = fitOptions(fit)?.weights;
+  const weights = prior === undefined ? undefined : rows.map((r) => Number(typeof prior === "string" ? data[prior]![r] : (prior as ArrayLike<number>)[r]));
   const col = data[modx];
   if (col === undefined) throw new RangeError(`object '${modx}' not found`);
   const w = rows.map((r) => Number(col[r]));
   if (w.some((v) => !Number.isFinite(v))) throw new RangeError(`'${modx}' must be numeric`);
+  // The slope of pred at modx = w is b1 + b3 w, where b1 and b3 also carry the other interactions of pred, their other
+  // variables held at their (prior-weighted) means and factors at their reference level (interactions::sim_slopes
+  // centres these: with a covariate left at 0, the slope depended on its origin)
+  const a: number[] = cov.names.map((term) => (term === pred ? 1 : 0)), b: number[] = cov.names.map((term) => (term === inter ? 1 : 0));
+  cov.names.forEach((term, j) => {
+    const all = term.split(":");
+    if (term === pred || term === inter || !all.includes(pred)) return;
+    let value = 1;
+    for (const part of all) if (part !== pred && part !== modx) value *= heldAt(data, rows, weights, part);
+    (all.includes(modx) ? b : a)[j] = value;
+  });
+  const coefficients = cov.names.map((term) => c[names.indexOf(term)]!);
+  const combine = (x: readonly number[]): number => x.reduce((sum, v, j) => (v === 0 ? sum : sum + v * coefficients[j]!), 0);
+  const covariance = (x: readonly number[], y: readonly number[]): number =>
+    x.reduce((sum, v, i) => (v === 0 ? sum : sum + y.reduce((s, u, j) => (u === 0 ? s : s + v * u * cov.vcov[i]![j]!), 0)), 0);
   return {
-    b1: c[names.indexOf(pred)]!, b3: c[names.indexOf(inter)]!, v11: cov.vcov[i1]![i1]!, v13: cov.vcov[i1]![i3]!,
-    v33: cov.vcov[i3]![i3]!, df: fit.dfResidual, isGlm: isGlm && (fit as GlmFormulaResult).family === "binomial", w,
+    b1: combine(a), b3: combine(b), v11: covariance(a, a), v13: covariance(a, b), v33: covariance(b, b),
+    df: fit.dfResidual, isGlm: isGlm && (fit as GlmFormulaResult).family === "binomial", w, weights,
     warnings: [...new Set([...(fit.warnings ?? []), ...(hc?.warnings ?? [])])],
   };
+}
+
+/** The value at which a variable of an interaction with the predictor is held: its mean, or 0 for a factor's column */
+function heldAt(data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, part: string): number {
+  const column = data[part] as readonly unknown[] | undefined;
+  if (column !== undefined && rows.every((r) => typeof column[r] === "number")) return weightedMeanSd(rows.map((r) => column[r] as number), weights).mean;
+  const factor = part.startsWith("factor(") || Object.keys(data).some((name) => part.startsWith(name) && (data[name] as readonly unknown[]).some((v) => typeof v !== "number" && v !== null));
+  if (!factor) throw new RangeError(`cannot hold '${part}', which interacts with the predictor, at its mean: make it a column of 'data' and refit`);
+  return 0;
+}
+
+/**
+ * The mean and standard deviation, with prior weights the weighted ones: the weights normalised to a sum of the number
+ * of rows of positive weight n, the squares divided by n − 1 (sd() for equal weights). interactions divides by Σw − 1
+ * of the weights as given, which depends on their unit
+ */
+function weightedMeanSd(v: readonly number[], weights: readonly number[] | undefined): { mean: number; sd: number } {
+  if (weights === undefined || weights.every((w) => w === weights[0])) return { mean: meanDD(v), sd: v.length > 1 ? standardDeviation(v) : NaN };
+  const total = weights.reduce((s, w) => s + w, 0);
+  const n = weights.filter((w) => w > 0).length;
+  const mean = v.reduce((s, x, i) => s + (weights[i]! / total) * x, 0);
+  // (deviations in units of the largest one: their squares neither overflow nor underflow)
+  const unit = v.reduce((m, x) => Math.max(m, Math.abs(x - mean)), 0) || 1;
+  const ss = v.reduce((s, x, i) => s + (weights[i]! / total) * ((x - mean) / unit) ** 2, 0);
+  return { mean, sd: unit * Math.sqrt((ss * n) / (n - 1)) };
 }
 
 function jn(q: Parts, alpha: number): JohnsonNeymanResult {
@@ -242,6 +287,9 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
  * The slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or
  * its HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution
  * for glm. `"mean-plus-minus"` takes the moderator's mean and mean ± SD on the model's rows.
+ * Other interactions of the predictor are included with their other variables held at their means (a factor at its
+ * reference level), as sim_slopes centres them; b_X and b_XW stand for these sums. With prior weights the means and
+ * the SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).
  *
  * @param fit A formula fit of {@link lm} or {@link glm} (binomial or gaussian) with the interaction `pred:modx`.
  * @param data The data it was fitted on.
@@ -274,7 +322,7 @@ export function simSlopes(fit: ModerationModel, data: DataFrame, options: SimSlo
   if (mv === "mean-plus-minus") {
     // (the standard deviation from the scaled deviations, the same bits as sqrt(variance) where that is a normal
     // number: a moderator near 1e200 made the variance Infinity and the values -Inf and Inf; 1.47.0)
-    const m = meanDD(q.w), s = standardDeviation(q.w);
+    const { mean: m, sd: s } = weightedMeanSd(q.w, q.weights);
     values = [m - s, m, m + s];
   } else if (Array.isArray(mv) && mv.every((v) => Number.isFinite(v))) values = [...mv];
   else throw new RangeError("modxValues must be \"mean-plus-minus\" or finite numbers");

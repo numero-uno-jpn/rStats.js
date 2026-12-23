@@ -181,6 +181,8 @@ function prepare(fit: MediationModel, data: DataFrame, role: "mediator" | "outco
   // (an offset() term was left out of the predictions without a word: 1.49.2)
   rejectOffsets(formula, `mediate (the ${role} model)`);
   const d = design(parseFormula(formula, false, false, true), data, {
+    // (the fit's intercept option: without it the rows and columns did not match)
+    ...(options.intercept === undefined ? {} : { intercept: options.intercept as boolean }),
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts as never }),
     ...(options.levels === undefined ? {} : { levels: options.levels as never }),
     dropUnusedLevels: true,

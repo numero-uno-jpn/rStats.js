@@ -323,12 +323,42 @@ function twoValues(data: DataFrame, rows: readonly number[], name: string): [num
   return [m - s, m + s];
 }
 
-const isLinearFit = (fit: MediationModel): boolean => !("family" in fit) || (fit as GlmFormulaResult).family === "gaussian";
+const isLinearFit = (fit: MediationModel): boolean =>
+  !("family" in fit) || ((fit as GlmFormulaResult).family === "gaussian" && (fit as GlmFormulaResult).link === "identity");
+
+/**
+ * The coefficient name of a variable: its own, or, for a boolean or "0"/"1" string column (a factor in the models),
+ * the column of its second level (`WTRUE`, `W1`), whose coefficient is that of the 0/1 number
+ */
+function indicatorName(data: DataFrame, name: string, names: readonly string[]): string {
+  const value = (data[name] as readonly unknown[] | undefined)?.find((v) => v !== null && v !== undefined);
+  if (typeof value !== "boolean" && typeof value !== "string") return name;
+  const coded = `${name}${typeof value === "boolean" ? "TRUE" : "1"}`;
+  if (!names.some((term) => term.split(":").includes(coded)))
+    throw new RangeError(`method "monteCarlo" needs '${name}' as numbers, booleans or "0"/"1" (no coefficient '${coded}')`);
+  return coded;
+}
+
+/** Refuses a term that involves one of `variables` and is none of `allowed`: the formulas of the Monte Carlo form leave it out */
+function checkTerms(names: readonly string[], variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
+  const involves = (part: string): boolean =>
+    variables.some((v) => new RegExp(`(^|[^\\p{L}\\p{N}_.])${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}_.(])`, "u").test(part));
+  for (const term of names) {
+    const parts = term.split(":");
+    if (!parts.some(involves)) continue;
+    if (allowed.some((a) => a.length === parts.length && a.every((x) => parts.includes(x)))) continue;
+    throw new RangeError(`method "monteCarlo" does not take the term '${term}' of the ${model} model (its effects would be left out); use method "mediate"`);
+  }
+}
 const rowsOfFit = (fit: MediationModel): number[] => ("family" in fit ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows);
 
 /**
  * Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct
  * (ADE) and total effects at a low and a high value of a moderator W that enters both models.
+ *
+ * `method: "monteCarlo"` refuses a model that is not linear and any other term with the treatment (mediator model) or
+ * with the treatment or mediator (outcome model), a treatment × mediator interaction for example: use `"mediate"` then.
+ * A boolean or "0"/"1" treatment or moderator is the 0/1 number.
  *
  * With `method: "monteCarlo"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator
  * model's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are
@@ -395,6 +425,8 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
     }, modelM, modelY), [modelM, modelY]);
   }
   if (method !== "monteCarlo") throw new RangeError("method must be \"monteCarlo\" or \"mediate\"");
+  if (!isLinearFit(modelM) || !isLinearFit(modelY))
+    throw new RangeError("method \"monteCarlo\" is for linear models (a product of coefficients is not an effect on the response's scale); use method \"mediate\"");
   const nmc = Math.trunc(options.nmc ?? 20000);
   if (!(nmc >= 2)) throw new RangeError("nmc must be at least 2");
   const covM = options.robustSE ? unreported(() => vcovHC(modelM, { type: "HC3" })) : { ...modelCovariance(modelM), warnings: [] };
@@ -411,9 +443,13 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
     if (b === undefined && k < 0) throw new RangeError(`a model has no coefficient '${a}'`);
     return k;
   };
-  const a1 = find(covM.names, treat), a3 = find(covM.names, treat, moderator);
-  const b1 = find(covY.names, mediator), b3 = find(covY.names, mediator, moderator);
-  const c1 = find(covY.names, treat), c3 = find(covY.names, treat, moderator);
+  const allNames = [...covM.names, ...covY.names];
+  const t = indicatorName(data, treat, allNames), w = indicatorName(data, moderator, allNames);
+  const a1 = find(covM.names, t), a3 = find(covM.names, t, w);
+  const b1 = find(covY.names, mediator), b3 = find(covY.names, mediator, w);
+  const c1 = find(covY.names, t), c3 = find(covY.names, t, w);
+  checkTerms(covM.names, [treat], [[t], [t, w]], "mediator");
+  checkTerms(covY.names, [treat, mediator], [[t], [mediator], [mediator, w], [t, w]], "outcome");
   const at = (v: readonly number[], k: number) => (k < 0 ? 0 : v[k]!);
   const dx = t1 - t0;
   const acme = (m: readonly number[], o: readonly number[], w: number) => dx * (at(m, a1) + at(m, a3) * w) * (at(o, b1) + at(o, b3) * w);

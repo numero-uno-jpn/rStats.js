@@ -24,3 +24,18 @@
 - mixed-2 #1 (simulateGlmer weights) and #6 (bootstrap with a weight-0 row): fixed.
 - glmer F2 low (x||g, Gamma inverse) and the inverse.gaussian/identity second basin: not reproduced from data here;
   local minima inside the region remain possible (D0543).
+6. test/fix1492-mixed-simulate.test.ts run against the unfixed simulate and boot sources: 3 failed (sd 9.8 and 10.0
+   times the model's, 5 failures of 5).
+7. Causal tests (test/fix1492-causal-review.test.ts) against the unfixed source: all 8 failed.
+8. trimWeights with a count and NaN: first an error, but fuzz1351 case trim#1186 holds R's value. R (01-trim-simslopes)
+   leaves NaN out of the order and counts positions on the length with NaN: that is done now.
+9. simSlopes: R's sim_slopes holds numeric covariates at their means and factors at the reference level (01). Weighted
+   fits (02): R's centre of a covariate could not be reproduced (4.30851 where the weighted mean gives 4.30835; 2 tries,
+   left): rStats.js uses the weighted mean.
+
+## Causal items
+- C1, C2 offset, C3 boot: fixed by block A. C4 monteCarlo logistic, C5 interaction (and X:M), boolean moderator,
+  simSlopes covariates (C4/S1), S2 weighted moderator values, weights of extreme unit (C6), trimWeights NaN (C7),
+  intercept: false (C8), negative weights (C9), tableOneSmd NaN group: fixed.
+- Not changed: sobelTest and mediationMonteCarlo use the main coefficient as their documented product of coefficients;
+  moderation's modrange includes rows of weight 0 (S1 suspected, low).
