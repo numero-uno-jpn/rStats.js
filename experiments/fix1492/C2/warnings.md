@@ -1,0 +1,2 @@
+- concordance: 'weights' must be finite and not negative (RangeError)
+- clogit (exact): 'confLevel' must be between 0 and 1 (RangeError)

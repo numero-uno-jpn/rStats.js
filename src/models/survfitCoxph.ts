@@ -277,10 +277,12 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   // differences lose its digits in the centring; newdata is mapped the same way
   // (the maps from the rows the fit uses: experiments/debug144-log.md S6)
   const maps = (x[0] ?? []).map((_, j) => columnMap(rows.map((i) => x[i]![j]!)));
-  const scaledX = x.map((r) => r.map((v, j) => maps[j]!(v ?? NaN)));
+  const scaledX = x.map((r) => r.map((v, j) => maps[j]!.map(v ?? NaN)));
   // (columns that need no rescaling: the fit above is the same)
   const same = scaledX.every((r, i) => r.every((v, j) => Object.is(v, x[i]![j] ?? NaN)));
-  const work = same ? fit : unreported(() => coxph(time, status, scaledX, coxOptions));
+  // (`init` is given in the units of the columns: in those of the rescaled ones, b 2^e)
+  const scaledOptions = coxOptions.init === undefined ? coxOptions : { ...coxOptions, init: coxOptions.init.map((b, j) => ldexp(b, maps[j]!.exponent)) };
+  const work = same ? fit : unreported(() => coxph(time, status, scaledX, scaledOptions));
   const p = work.coefficients.length;
   const beta = work.coefficients.map((b) => (Number.isFinite(b) ? b : 0));
   // the variance of the fit as R keeps it in `var`: the robust one when the fit uses it
@@ -373,7 +375,7 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   if (newdata?.some((z) => z.length !== p)) throw new RangeError("each row of 'newdata' must have one value per column of 'x'");
   // the default profile is the means of the fit as R keeps them (0 for the columns coxph does not centre)
   // (a null or undefined value of newdata is missing, as NaN: experiments/debug144-log.md S2)
-  const profiles = (newdata ?? [fit.means]).map((z) => z.map((v, j) => maps[j]!(v ?? NaN)));
+  const profiles = (newdata ?? [fit.means]).map((z) => z.map((v, j) => maps[j]!.map(v ?? NaN)));
   const zq = confInt < 1 - 1e-8 ? qnorm(1 - (1 - confInt) / 2) : qnorm((1 - confInt) / 2, { lowerTail: false });
   const surv: number[][] = [], stdErr: number[][] = [], lower: number[][] = [], upper: number[][] = [], cumhaz: number[][] = [];
   for (const z of profiles) {
@@ -389,7 +391,9 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
         for (let a = 0; a < p; a++) q[a]! += zc[a]! * hazard[j]! - xbarHaz[j]![a]!;
         let quad = 0;
         for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) quad += q[a]! * V[a]![b]! * q[b]!;
-        const cum = rz * H, sv = Math.exp(-cum), e = rz * Math.sqrt(v1 + quad);
+        // (no event yet: 0 also where the risk score overflows, not Infinity * 0)
+        const se1 = Math.sqrt(v1 + quad);
+        const cum = H === 0 ? 0 : rz * H, sv = Math.exp(-cum), e = se1 === 0 ? 0 : rz * se1;
         ch.push(cum); s.push(sv); se.push(e);
         const [l, u] = limits(sv, e, zq, confType);
         lo.push(l); up.push(u);
@@ -449,7 +453,7 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
 }
 
 /** The exact map of a column to units near 1: v 2^-e1 less the first such value, times 2^-e2 */
-function columnMap(c: readonly number[]): (v: number) => number {
+function columnMap(c: readonly number[]): { map: (v: number) => number; exponent: number } {
   const exponent = (vals: readonly number[]): number => {
     let top = 0;
     for (const v of vals) if (Number.isFinite(v) && Math.abs(v) > top) top = Math.abs(v);
@@ -458,7 +462,7 @@ function columnMap(c: readonly number[]): (v: number) => number {
   const e1 = exponent(c);
   const first = ldexp(c.find((v) => Number.isFinite(v)) ?? 0, -e1);
   const e2 = exponent(c.map((v) => ldexp(v, -e1) - first));
-  return (v) => ldexp(ldexp(v, -e1) - first, -e2);
+  return { map: (v) => ldexp(ldexp(v, -e1) - first, -e2), exponent: e1 + e2 };
 }
 
 /** Pointwise limits of a survival value from the standard error of its cumulative hazard */

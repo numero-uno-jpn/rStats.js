@@ -1,0 +1,6 @@
+- `clogit`: method "exact" with covariates in very different units: returned NaN for one coefficient and a wrong other one, without warning; now the same fit whatever the unit.
+- `survfitCoxph`: `init` with a column that is rescaled inside: returned wrong curves; now `init` is rescaled with the column.
+- `concordance`: a missing status: returned the row counted as censored; now the row is dropped.
+- `concordance`: a time censored at Infinity, a NaN stratum, negative or infinite weights, times equal up to rounding in the array form: returned a dropped or uncounted row, a number from negative weights, or a result unlike coxph; now the censoring is kept, the NaN stratum dropped, such weights an error, near-equal times merged.
+- `clogit`: confLevel outside (0, 1) with method "exact": returned NaN limits; now a RangeError.
+- `survfitCoxph`: a newdata profile with a very large risk score: returned NaN before the first event; now survival 1 there.

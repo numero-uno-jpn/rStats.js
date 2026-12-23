@@ -8,6 +8,7 @@
 // Atkinson, concordance vignette) and R's output, no ported code. O(n^2).
 
 // generated: na-normalize.mjs (import)
+import { mergeTiedTimes } from "./tiedTimes.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import type { GroupLabel } from "../htest/groups.js";
 import { eventStatus } from "../internal/eventCode.js";
@@ -133,9 +134,17 @@ export function concordance(
   // rows with a missing value are dropped (R's na.omit)
   const keep: number[] = [];
   for (let i = 0; i < nIn; i++) {
-    const missing = !Number.isFinite(t[i]!) || Number.isNaN(score[i]!) || (w !== undefined && !Number.isFinite(w[i]!)) || (g !== undefined && (g[i] === null || g[i] === undefined));
+    // (a time censored at Infinity is kept, as coxph: it is after every event)
+    const missing = Number.isNaN(t[i]!) || Number.isNaN(s[i]!) || Number.isNaN(score[i]!) || (w !== undefined && Number.isNaN(w[i]!)) ||
+      (g !== undefined && (g[i] === null || g[i] === undefined || Number.isNaN(g[i])));
     if (!missing) keep.push(i);
   }
+  if (w !== undefined && keep.some((i) => w[i]! < 0 || w[i] === Infinity)) throw new RangeError("concordance: 'weights' must be finite and not negative");
+  // times equal up to rounding are one time, as coxph and survfit take them (R's timefix)
+  const merged = mergeTiedTimes(keep.map((i) => t[i]!));
+  const time0 = t.slice();
+  keep.forEach((i, k) => (time0[i] = merged[k]!));
+  t = time0;
   const n = keep.length;
   const sign = reverse ? -1 : 1;
   const cnt = { concordant: 0, discordant: 0, tiedX: 0, tiedY: 0, tiedXY: 0 };

@@ -4,6 +4,7 @@
 // Cox partial likelihood with Breslow's ties on equal times (coxph). Newton-Raphson as coxph (Therneau & Grambsch
 // 2000, chapter 3). Written for rStats.js from the documentation and the published output (no ported code).
 // generated: na-normalize.mjs (import)
+import { ldexp } from "../internal/summary.js";
 import { naNumbers } from "../internal/missing.js";
 import { eventStatusLevels } from "../internal/eventCode.js";
 import { checkLevelsKeys, type LevelsOption } from "../internal/levels.js";
@@ -213,6 +214,7 @@ export function clogit(y: readonly (number | string | boolean | null)[], x: read
   if (p === 0 || x.some((row) => row.length !== p || row.some((v) => !Number.isFinite(v)))) {
     throw new RangeError("'x' must have the same positive number of finite covariates in every row");
   }
+  if (!(confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be between 0 and 1");
   const zq = qnorm((1 + confLevel) / 2);
   const finish = (coefficients: number[], variance: number[][], loglik: [number, number], score: number, wald: number,
     iter: number, m: "exact" | "breslow", warnings: string[]): ClogitResult => {
@@ -235,11 +237,18 @@ export function clogit(y: readonly (number | string | boolean | null)[], x: read
 
   // matched sets with the cases first; covariates centred on the overall means (the likelihood does not change)
   const means = Array.from({ length: p }, (_, j) => x.reduce((s, row) => s + row[j]!, 0) / n);
+  // Each column is divided by a power of 2 near its mean absolute deviation (exact, so the likelihood and Newton's steps
+  // are those of the columns as given), as coxph scales its columns: the pivot tolerance below compares the columns
+  // with each other, and without it a column in another unit (yen beside 0/1) was dropped as aliased
+  const unit = means.map((m, j) => {
+    const d = x.reduce((s, row) => s + Math.abs(row[j]! - m), 0) / n;
+    return d > 0 && d < Infinity ? Math.floor(Math.log2(d)) : 0;
+  });
   const groups = new Map<Label, { cases: number[][]; controls: number[][] }>();
   for (let i = 0; i < n; i++) {
     let g = groups.get(strata[i]!);
     if (g === undefined) { g = { cases: [], controls: [] }; groups.set(strata[i]!, g); }
-    (cases[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => v - means[j]!));
+    (cases[i] === 1 ? g.cases : g.controls).push(x[i]!.map((v, j) => ldexp(v - means[j]!, -unit[j]!)));
   }
   const sets = [...groups.values()].map((g) => ({ x: [...g.cases, ...g.controls], cases: g.cases.length }));
 
@@ -300,10 +309,13 @@ export function clogit(y: readonly (number | string | boolean | null)[], x: read
   loglik[1] = ev.loglik;
   const fin = factorOf(ev.info);
   const inverse = cholInverse(fin.f);
-  const coefficients = beta.map((b, j) => (fin.rank < p && inverse[j]![j] === 0 ? NaN : b));
+  const scaled = beta.map((b, j) => (fin.rank < p && inverse[j]![j] === 0 ? NaN : b));
   // Wald statistic beta' var^-1 beta over the coefficients kept
-  const kept = coefficients.map((c, j) => (Number.isNaN(c) ? -1 : j)).filter((j) => j >= 0);
+  const kept = scaled.map((c, j) => (Number.isNaN(c) ? -1 : j)).filter((j) => j >= 0);
   let wald = 0;
   for (const a of kept) for (const b of kept) wald += beta[a]! * ev.info[a]![b]! * beta[b]!;
-  return inheritUsage(finish(coefficients, inverse, loglik, score, wald, iter, "exact", warnings), [{ dataUsage: usage }]);
+  // back to the units of the columns
+  const coefficients = scaled.map((c, j) => ldexp(c, -unit[j]!));
+  const variance = inverse.map((row, i) => row.map((v, j) => ldexp(v, -unit[i]! - unit[j]!)));
+  return inheritUsage(finish(coefficients, variance, loglik, score, wald, iter, "exact", warnings), [{ dataUsage: usage }]);
 }
