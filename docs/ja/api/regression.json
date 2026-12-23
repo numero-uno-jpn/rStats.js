@@ -5475,9 +5475,9 @@
     "ja": "R の予測のリストです。"
   },
   "clmPredict#summary": {
-    "hash": "afe2c88cdb0a",
-    "en": "Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear\npredictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `ordinal::predict.clm()`.\n\nDifferences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its\ncategories as documented (R 4.6.2 with ordinal 2026.7.26 fails with \"non-conformable arguments\"); the outer\nlinear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are formed on the logit scale as those\nof `prob` (R's are symmetric on the probability scale and can leave [0, 1]).",
-    "ja": "累積リンクモデルからの予測です: カテゴリの確率、クラス、累積確率、または線形予測子を、標準誤差 (デルタ法) と信頼区間とともに返します。R の `ordinal::predict.clm()` と同等です。\n\nR との違い (docs/differences-from-r.md): `newdata` に応答変数がある場合、予測は文書どおりそのカテゴリに対するものになります (R 4.6.2 と ordinal 2026.7.26 では \"non-conformable arguments\" で失敗します)。外側の線形予測子は ±Infinity です (R では ±1e5 − xβ です)。`cum.prob` の区間は、`prob` と同じく logit 尺度で作ります (R のものは確率尺度上で対称であり、[0, 1] の外に出ることがあります)。"
+    "hash": "5f6cd0699968",
+    "en": "Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear\npredictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `ordinal::predict.clm()`.\n\nDifferences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its\ncategories as documented (R 4.6.2 with ordinal 2026.7.26 fails with \"non-conformable arguments\"); the outer\nlinear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are Wald\nlimits on the probability scale as R's (they can leave [0, 1]), those of `prob` are formed on the logit scale.",
+    "ja": "累積リンクモデルからの予測です: カテゴリの確率、クラス、累積確率、または線形予測子を、標準誤差 (デルタ法) と信頼区間とともに返します。R の `ordinal::predict.clm()` と同等です。\n\nR との違い (docs/differences-from-r.md): `newdata` に応答変数がある場合、予測は文書どおりそのカテゴリに対するものになります (R 4.6.2 と ordinal 2026.7.26 では \"non-conformable arguments\" で失敗します)。外側の線形予測子は ±Infinity です (R では ±1e5 − xβ です)。`cum.prob` の区間は R と同じく確率尺度の Wald の区間で ([0, 1] の外に出ることがあります)、`prob` の区間は logit 尺度で作ります。"
   },
   "clmScaleTest#@example": {
     "hash": "f2167be5edf2",

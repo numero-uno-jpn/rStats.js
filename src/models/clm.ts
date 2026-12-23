@@ -980,8 +980,8 @@ const expit = (x: number): number => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp
  *
  * Differences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its
  * categories as documented (R 4.6.2 with ordinal 2026.7.26 fails with "non-conformable arguments"); the outer
- * linear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are formed on the logit scale as those
- * of `prob` (R's are symmetric on the probability scale and can leave [0, 1]).
+ * linear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are Wald
+ * limits on the probability scale as R's (they can leave [0, 1]), those of `prob` are formed on the logit scale.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options New data, the type, standard errors, intervals and level.
