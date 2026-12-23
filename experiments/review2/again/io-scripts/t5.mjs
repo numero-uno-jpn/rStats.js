@@ -1,0 +1,10 @@
+import * as R from '../../stage1/lib/rstats.mjs'; import {xlsx,t,n} from './xl.mjs';
+const show=(f)=>{try{const r=f();console.log(JSON.stringify(r.data),JSON.stringify(r.columns),r.warnings.join('|'))}catch(e){console.log('ERR',e.message)}};
+const b=xlsx(`<row r="1">${t('A1','x')}${t('B1','y')}</row><row r="2">${n('A2',1)}${n('B2',2)}</row>`);
+show(()=>R.readXlsx(b,{colNames:['a','a']}));
+show(()=>R.readXlsx(b,{colTypes:['skip','numeric'],colNames:['only']}));
+show(()=>R.readXlsx(xlsx(`<row r="1">${t('A1','__proto__')}${t('B1','y')}</row><row r="2">${n('A2',1)}${n('B2',2)}</row>`)));
+show(()=>R.readXlsx(xlsx(`<row r="1">${t('A1','s')}</row><row r="2">${t('A2','line1_x000D_\nline2')}</row><row r="3"><c r="A3" t="s"><v>0</v></c></row>`,{shared:'<si><t>a_x005F_x000D_b_x0009_c</t></si>'})));
+show(()=>R.readXlsx(b,{range:'A1:C3'}));
+show(()=>R.readXlsx(b,{range:'B2',colNames:false}));
+show(()=>R.readXlsx(b,{skip:1,colNames:false,nMax:0}));
