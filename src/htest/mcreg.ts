@@ -51,6 +51,7 @@ import { ldexp, ldexpAll, ldexpWide, meanDD, scaleToUnit, standardDeviation } fr
 import { reported } from "../internal/warnings.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
 import { roundHalfEven } from "../internal/integer.js";
+import { dataError, subtractionError, tieRounded, ulpOf } from "../internal/roundingTies.js";
 import { matchChoice } from "./power.js";
 import type { Sample } from "./types.js";
 import { attachUsage, countEntries, pairUsage, Usage } from "../internal/dataUsage.js";
@@ -418,19 +419,57 @@ const angle = (s: number): number => Math.atan(s);
 /** The slope of an entry of the sorted list: dy/dx itself, tan(±π/2) for a vertical pair (as mcr's tan of the angle) */
 const slopeOf = (s: number): number => (Number.isFinite(s) ? s : Math.tan(angle(s)));
 
-/** Passing-Bablok's sorted slopes and the counts of the shifted median */
+/**
+ * 1 or -1 where the slope dy/dx of the points (xj, yj) and (xk, yk) is that number up to the rounding of the data
+ * (internal/roundingTies.ts), else 0: (3.6 - 3.7)/(3.8 - 3.7) is -1.0000000000000044 in doubles
+ */
+function unitSlope(xj: number, xk: number, yj: number, yk: number, dx: number, dy: number): number {
+  const d = Math.abs(Math.abs(dy) - Math.abs(dx));
+  if (d !== 0) {
+    // (no pair has a larger error)
+    if (d > 4 * Number.EPSILON * (Math.abs(xj) + Math.abs(xk) + Math.abs(yj) + Math.abs(yk))) return 0;
+    if (d > differenceError(xk, xj) + differenceError(yk, yj)) return 0;
+  }
+  return dx > 0 === dy > 0 ? 1 : -1;
+}
+
+/** The bound of the rounding error of a - b, a and b values of the data */
+const differenceError = (a: number, b: number): number => (a === b ? 0 : dataError(a) + dataError(b) + subtractionError(a, b));
+
+/** The bound of the rounding error of the computed slope s = dy/dx of two points with different x */
+function slopeError(xj: number, xk: number, yj: number, yk: number, s: number): number {
+  return (differenceError(yk, yj) + Math.abs(s) * differenceError(xk, xj)) / Math.abs(xk - xj) + ulpOf(s);
+}
+
+/**
+ * The bounds of the rounding errors of the slopes `values` (entries of the sorted slopes): the smallest among the pairs
+ * with that slope (|dy/dx| with absolute true), 0 for an infinite one
+ */
+function slopeErrors(x: readonly number[], y: readonly number[], values: readonly number[], absolute: boolean): number[] {
+  const out = values.map((v) => (Number.isFinite(v) ? Infinity : 0));
+  for (let j = 0; j < x.length; j++) {
+    for (let k = j + 1; k < x.length; k++) {
+      let s = (y[k]! - y[j]!) / (x[k]! - x[j]!);
+      if (absolute) s = Math.abs(s);
+      for (let i = 0; i < values.length; i++) if (s === values[i]) out[i] = Math.min(out[i]!, slopeError(x[j]!, x[k]!, y[j]!, y[k]!, s));
+    }
+  }
+  return out.map((v) => (v === Infinity ? 0 : v));
+}
+
+/** Passing-Bablok's sorted slopes and the count of the shifted median */
 interface PabaSlopes {
+  /** The slopes but those of -1 (+1 with a negative correlation), which Passing and Bablok (1983) leave out */
   sorted: Float64Array;
-  /** Offset O of the positions (2K + E with a positive correlation, -(2K + E) otherwise) */
+  /** Offset of the positions: 2K with a positive correlation, -2K otherwise, K the number of slopes below -1 (above 1) */
   offset: number;
-  /** Number E of slopes exactly -1 (+1 with a negative correlation) */
-  e: number;
 }
 
 /**
  * The pairwise slopes of Passing-Bablok, sorted. Differences below a relative 1e-12 are 0 (mcr's rule); a vertical pair
  * is +Infinity for a positive (or zero) Kendall correlation and -Infinity otherwise, a pair with both differences 0
- * is left out. The counts compare the angles atan(dy/dx) with ∓π/4, as mcr
+ * is left out, and so is a slope of -1 (+1) up to the rounding of the data. mcr compares the computed angles with ∓π/4,
+ * so that its estimate changes when the data are divided by 10
  */
 function pabaSlopes(x: readonly number[], y: readonly number[]): PabaSlopes {
   const n = x.length;
@@ -442,28 +481,23 @@ function pabaSlopes(x: readonly number[], y: readonly number[]): PabaSlopes {
   const posCor = s >= 0;
   const slopes = new Float64Array((n * (n - 1)) / 2);
   let m = 0;
-  let e = 0;
   let kk = 0;
-  const quarter = Math.PI / 4;
+  const left = posCor ? -1 : 1;
   for (let j = 0; j < n; j++) {
     for (let k = j + 1; k < n; k++) {
       const dx = tieDiff(x[k]!, x[j]!);
       const dy = tieDiff(y[k]!, y[j]!);
       let v: number;
-      if (dx !== 0) v = dy / dx;
-      else if (dy !== 0) v = posCor ? Infinity : -Infinity;
+      if (dx !== 0) {
+        if (dy !== 0 && unitSlope(x[j]!, x[k]!, y[j]!, y[k]!, dx, dy) === left) continue;
+        v = dy / dx;
+      } else if (dy !== 0) v = posCor ? Infinity : -Infinity;
       else continue;
       slopes[m++] = v;
-      const t = angle(v);
-      if (posCor) {
-        if (t === -quarter) e++;
-        else if (t < -quarter) kk++;
-      } else if (t === quarter) e++;
-      else if (t > quarter) kk++;
+      if (posCor ? v < -1 : v > 1) kk++;
     }
   }
-  const sorted = slopes.subarray(0, m).sort();
-  return { sorted, offset: posCor ? 2 * kk + e : -(2 * kk + e), e };
+  return { sorted: slopes.subarray(0, m).sort(), offset: posCor ? 2 * kk : -2 * kk };
 }
 
 /**
@@ -515,14 +549,14 @@ function pabaInterval(
   tangent: boolean,
 ): { slope: [number, number]; intercept: [number, number]; defined: boolean } {
   const n = x.length;
-  const { sorted, offset, e } = slopes;
+  const { sorted, offset } = slopes;
   const len = sorted.length;
   // (Math.round rounds halves up, which for positive values is C's round, away from zero)
   const c = Math.round(z * Math.sqrt((n * (n - 1) * (2 * n + 5)) / 18));
   const end = (m: number, lower: boolean): number => {
     // C's integer division: truncation toward 0
     const j = Math.trunc((m + 1) / 2);
-    if (lower ? j < 2 * e + 1 : j > len) return NaN;
+    if (lower ? j < 1 : j > len) return NaN;
     if (m % 2 === 0) {
       if (j + 1 > len) return NaN;
       const l = sorted[j - 1]!;
@@ -538,18 +572,53 @@ function pabaInterval(
 }
 
 /**
+ * Which points lie on the fitted line y = b0 + b1 x up to rounding, b0 the median of y - b1 x and `error` the bound of
+ * the rounding error of b1. These are the points with the residual of the median's: the slope between the two is b1.
+ * With an even number of points and two different middle residuals the line passes between the points
+ */
+function onLine(x: readonly number[], y: readonly number[], r: readonly number[], b1: number, error: number): boolean[] {
+  const n = x.length;
+  const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => r[a]! - r[b]!);
+  const near = (i: number, j: number): boolean => {
+    if (i === j) return true;
+    const dx = x[i]! - x[j]!;
+    const dy = y[i]! - y[j]!;
+    const bdx = b1 * dx;
+    const bound = differenceError(y[i]!, y[j]!) + Math.abs(b1) * differenceError(x[i]!, x[j]!) + Math.abs(dx) * error + ulpOf(bdx) + ulpOf(dy);
+    return Math.abs(dy - bdx) <= bound;
+  };
+  const a = order[(n - 1) >> 1]!;
+  const b = order[n >> 1]!;
+  return near(a, b) ? x.map((_, i) => near(i, a) && near(i, b)) : x.map(() => false);
+}
+
+/**
  * Passing and Bablok's linearity statistic for the fit (b0, b1): the scores +sqrt(L/l) of the l points above the line
  * and -sqrt(l/L) of the L below (0 on it), cumulated in the order of the projections (y + x/b1 - b0)/sqrt(1 + 1/b1²)
- * (ties in the data order)
+ * (ties in the data order). Points on the line and equal projections are found up to rounding (mcr: as computed, so that
+ * its counts change when the data are divided by 10). `error`: the bound of the rounding error of b1
  */
-function cusumOf(x: readonly number[], y: readonly number[], b0: number, b1: number): { nPos: number; nNeg: number; maxCusum: number } {
+function cusumOf(x: readonly number[], y: readonly number[], b0: number, b1: number, error: number): { nPos: number; nNeg: number; maxCusum: number } {
   const n = x.length;
-  const r = x.map((v, i) => y[i]! - b0 - b1 * v);
+  const res = x.map((v, i) => y[i]! - b0 - b1 * v);
+  const zero = onLine(x, y, res, b1, error);
+  const r = res.map((v, i) => (zero[i] ? 0 : v));
   const l = r.filter((v) => v > 0).length;
   const L = r.filter((v) => v < 0).length;
   const up = Math.sqrt(L / l);
   const down = -Math.sqrt(l / L);
-  const d = x.map((v, i) => (y[i]! + v / b1 - b0) / Math.sqrt(1 + 1 / (b1 * b1)));
+  const f = Math.sqrt(1 + 1 / (b1 * b1));
+  let d = x.map((v, i) => (y[i]! + v / b1 - b0) / f);
+  if (d.every(Number.isFinite)) {
+    d = tieRounded({
+      value: d,
+      error: x.map((v, i) => {
+        const q = v / b1;
+        const e = dataError(y[i]!) + dataError(v) / Math.abs(b1) + Math.abs(q / b1) * error + ulpOf(q) + ulpOf(y[i]! + q) + ulpOf(y[i]! + q - b0);
+        return e / f + 2 * ulpOf(d[i]!);
+      }),
+    });
+  }
   const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => d[a]! - d[b]! || a - b);
   let s = 0;
   let max = 0;
@@ -559,6 +628,18 @@ function cusumOf(x: readonly number[], y: readonly number[], b0: number, b1: num
     max = Math.max(max, Math.abs(s));
   }
   return { nPos: l, nNeg: L, maxCusum: max };
+}
+
+/**
+ * The bound of the rounding error of Passing-Bablok's slope: that of the middle slopes it comes from, and a few units in
+ * the last place for the mean of their angles. For the binned slope only the latter: it is the tangent of a class
+ */
+function pabaSlopeError(x: readonly number[], y: readonly number[], b1: number, slopes: PabaSlopes | undefined): number {
+  const own = 4 * ulpOf(b1);
+  if (slopes === undefined) return own;
+  const m = slopes.sorted.length + slopes.offset;
+  const middle = (m % 2 !== 0 ? [(m + 1) / 2] : [m / 2, m / 2 + 1]).map((j) => slopes.sorted[j - 1]!);
+  return own + Math.max(...slopeErrors(x, y, middle, false));
 }
 
 /**
@@ -655,7 +736,7 @@ const Z0 = 1.4;
  *   equivariant Passing-Bablok slope below 0: mcr works on -x there);
  * - x_w = x0 - (σ_b/σ_m) ρ (the point of least variance, mcr's "center of gravity" @xmean) and SE(b0) =
  *   sqrt(max(0, σ_b² (1 - ρ²) + σ_m² x_w²)) (ρ is not clipped to [-1, 1], as mcr).
- * Ties are exact: a pair whose slope is the estimate (an odd number of slopes) is a tie in V with a = 0; a pair tied in x
+ * Ties are found up to the rounding of the data (mcr: as computed): a pair whose slope is the estimate is a tie in V with a = 0; a pair tied in x
  * is a tie in U with a = 1 (Theil-Sen: mcr's values follow this in most cases tried, not in all), a vertical pair of
  * equivariant Passing-Bablok has a = 1 (|dy/dx| infinite) and a repeated point a = 0 (for equivariant Passing-Bablok
  * an infinite slope in the positions of the slope's interval).
@@ -674,11 +755,20 @@ function equiAnalytic(
   const N = (n * (n - 1)) / 2;
   const am = Math.abs(b1);
   const none = { se0: NaN, se1: NaN, xw: NaN, defined: false };
-  // Where the estimate is one of the slopes (an odd number of them), slopes equal to it within a relative 1e-12 are
-  // ties (decimal data: dy/dx of pairs on one line differ in the last bits); where it is the tan of a mean angle (even),
-  // equality is exact (mcr's tan(atan(1)) = 1 - 2^-53 leaves the pairs of slope 1 untied: its output shows both)
-  const odd = sorted.length % 2 === 1;
-  const same = (u: number, v: number): boolean => u === v || (odd && Math.abs(u - v) <= 1e-12 * Math.abs(v));
+  // Slopes equal to the estimate up to rounding are ties (decimal data: dy/dx of pairs on one line differ in the last
+  // bits), also where the estimate is the mean of two such slopes (tan of their mean angle is 1 - 2^-53 for two slopes
+  // of 1). The mean of two different slopes is no pair's slope
+  const middle = [sorted[(sorted.length - 1) >> 1]!, sorted[sorted.length >> 1]!];
+  const middleError = slopeErrors(x, y, middle, !ts);
+  const near = (u: number, eu: number, v: number, ev: number): boolean =>
+    u === v || (Math.abs(v) < Infinity && Math.abs(u - v) <= Math.max(1e-12 * Math.abs(v), eu + ev));
+  const estimateIsSlope = near(middle[0]!, middleError[0]!, middle[1]!, middleError[1]!);
+  const same = (s: number, i: number, j: number): boolean => {
+    if (!estimateIsSlope) return false;
+    if (s === middle[0] || s === middle[1]) return true;
+    const e = slopeError(x[i]!, x[j]!, y[i]!, y[j]!, s);
+    return near(s, e, middle[0]!, middleError[0]!) && near(s, e, middle[1]!, middleError[1]!);
+  };
   /**
    * The sign a_ij of the pair and its ties, coded 4 (a + 1) + ties with ties 1 a tie in U, 2 a tie in V (bit flags).
    * Theil-Sen: sign(dy/dx - b1); equivariant Passing-Bablok: sign(|dy/dx| - |b1|) (= sign(dU dV) for U, V above)
@@ -692,11 +782,11 @@ function equiAnalytic(
       return ts ? 8 + 1 : 8;
     }
     const s = dy / dx;
-    if (ts) return same(s, b1) ? 4 + 2 : s > b1 ? 8 : 0;
+    if (ts) return same(s, i, j) ? 4 + 2 : s > b1 ? 8 : 0;
     const as = Math.abs(s);
-    if (!same(as, am)) return as > am ? 8 : 0;
+    if (!same(as, i, j)) return as > am ? 8 : 0;
     // |s| = |b1|: dV = 0 where s = b1, dU = 0 where s = -b1 (both where b1 = 0 and dy = 0)
-    return 4 + (am === 0 ? 3 : same(s, b1) ? 2 : 1);
+    return 4 + (am === 0 ? 3 : s > 0 === b1 > 0 ? 2 : 1);
   };
   // pass 1: the t_i and the pairs tied in V (points on one line of slope b1)
   const t = new Float64Array(n);
@@ -735,7 +825,11 @@ function equiAnalytic(
   const kL = Math.max(1, roundHalfEven((M - C) / 2));
   const kU = Math.min(M, roundHalfEven((M + C) / 2));
   if (M === 0) return none;
-  const sm = (at(kU) - at(kL)) / (2 * q);
+  // (both ends at one slope: no interval, also where rounding tells them apart)
+  const ends = [at(kL), at(kU)];
+  const endsError = slopeErrors(x, y, ends, !ts);
+  if (near(ends[0]!, endsError[0]!, ends[1]!, endsError[1]!)) return none;
+  const sm = (ends[1]! - ends[0]!) / (2 * q);
   if (!(sm > 0 && sm < Infinity)) return none;
   // the residuals; those tied (in V) with the median's have sign 0
   const r = x.map((v, i) => y[i]! - b1 * v - b0);
@@ -794,17 +888,16 @@ interface PabaBins {
   bins: Float64Array | Int32Array;
   /** Cumulative counts by class (cum[j] = number of slopes in classes 0..j), where the classes were counted */
   cum: Float64Array | undefined;
-  /** Number of slopes */
+  /** Number of slopes (without those of -1, or +1, as in PabaSlopes) */
   len: number;
   offset: number;
-  e: number;
   nBins: number;
 }
 
 /**
  * mcr's binned Passing-Bablok ("PaBaLarge"): each pairwise angle θ = atan(dy/dx) in the class round(nBins (θ + π/2)/π)
- * (halves up), a vertical pair in class nBins (positive Kendall correlation) or 0; the counts E and K from the exact
- * angles as in Passing-Bablok. The classes are counted in an array of nBins + 1 counts where that is at most 2^24
+ * (halves up), a vertical pair in class nBins (positive Kendall correlation) or 0; the slopes of -1 left out and the
+ * count K as in Passing-Bablok. The classes are counted in an array of nBins + 1 counts where that is at most 2^24
  * long and there are at least nBins / 32 pairs, and otherwise the classes of the slopes are sorted (the same order
  * statistics, so the same results; 1.35.1 P3q: the counts of the default 1e6 classes for the 105 pairs of 15 points,
  * an array of 8 MB filled and summed for each resample of the bootstrap, took 20 s for one nested bootstrap)
@@ -821,32 +914,26 @@ function pabaBins(x: readonly number[], y: readonly number[], nBins: number): Pa
   const counts = counted ? new Float64Array(nBins + 1) : undefined;
   const all = counted ? undefined : new Float64Array((n * (n - 1)) / 2);
   let len = 0;
-  let e = 0;
   let kk = 0;
-  const quarter = Math.PI / 4;
+  const left = posCor ? -1 : 1;
   for (let j = 0; j < n; j++) {
     for (let k = j + 1; k < n; k++) {
       const dx = tieDiff(x[k]!, x[j]!);
       const dy = tieDiff(y[k]!, y[j]!);
       let bin: number;
-      let t: number;
       if (dx !== 0) {
-        t = Math.atan(dy / dx);
-        bin = Math.floor(0.5 + (nBins * (t + Math.PI / 2)) / Math.PI);
-      } else if (dy !== 0) {
-        t = posCor ? Math.PI / 2 : -Math.PI / 2;
-        bin = posCor ? nBins : 0;
-      } else continue;
+        const unit = dy === 0 ? 0 : unitSlope(x[j]!, x[k]!, y[j]!, y[k]!, dx, dy);
+        if (unit === left) continue;
+        const v = unit === 0 ? dy / dx : unit;
+        if (posCor ? v < -1 : v > 1) kk++;
+        bin = Math.floor(0.5 + (nBins * (Math.atan(v) + Math.PI / 2)) / Math.PI);
+      } else if (dy !== 0) bin = posCor ? nBins : 0;
+      else continue;
       if (counts !== undefined) counts[bin]!++;
       // (a class NaN, of an angle NaN, is not counted, and binAt then gives nBins at its positions: the same here where
       // the classes could have been counted)
       else all![len] = countable && Number.isNaN(bin) ? nBins : bin;
       len++;
-      if (posCor) {
-        if (t === -quarter) e++;
-        else if (t < -quarter) kk++;
-      } else if (t === quarter) e++;
-      else if (t > quarter) kk++;
     }
   }
   let cum: Float64Array | undefined;
@@ -858,8 +945,7 @@ function pabaBins(x: readonly number[], y: readonly number[], nBins: number): Pa
     bins: all === undefined ? new Float64Array(0) : all.subarray(0, len).sort(),
     cum,
     len,
-    offset: posCor ? 2 * kk + e : -(2 * kk + e),
-    e,
+    offset: posCor ? 2 * kk : -2 * kk,
     nBins,
   };
 }
@@ -919,11 +1005,11 @@ function pabaLargeInterval(
   tangent: boolean,
 ): { slope: [number, number]; intercept: [number, number]; defined: boolean } {
   const n = x.length;
-  const { len, offset, e } = bins;
+  const { len, offset } = bins;
   const c = Math.round(z * Math.sqrt((n * (n - 1) * (2 * n + 5)) / 18));
   const end = (m: number, lower: boolean): number => {
     const j = Math.trunc((m + 1) / 2);
-    if (lower ? j < 2 * e + 1 : j > len) return NaN;
+    if (lower ? j < 1 : j > len) return NaN;
     return binnedAt(bins, m % 2 === 0 ? 2 * j : 2 * j - 1, tangent);
   };
   const lo = end(len - c + offset, true);
@@ -1426,7 +1512,7 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     ...(weights === undefined ? {} : { weights }),
     ...(jack === undefined ? {} : { jackknife: { intercept: jack[0].map((v) => ldexp(v, ky)), slope: jack[1].map((v) => ldexp(v, ky - kx)) } }),
     ...(boot === undefined ? {} : { bootstrap: boot }),
-    ...(methodReg === "PaBa" || methodReg === "PaBaLarge" ? { cusum: cusumOf(xs, ys, global.b0, global.b1) } : {}),
+    ...(methodReg === "PaBa" || methodReg === "PaBaLarge" ? { cusum: cusumOf(xs, ys, global.b0, global.b1, pabaSlopeError(xs, ys, global.b1, pabaSlopesAll)) } : {}),
     warnings: [...warnings],
   };
   return reported("mcreg", attachUsage(result, pairUsage(x, y)));
