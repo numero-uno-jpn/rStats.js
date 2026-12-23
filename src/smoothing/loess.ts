@@ -80,7 +80,7 @@ export interface LoessOptions extends NaActionOptions {
 }
 
 /** The local fit's operator rows: its value at the point and (one predictor) its slope */
-interface LocalOps { value: number[]; slope: number[]; /** No observation has a positive weight: there is no estimate (the operators are 0) */ empty?: boolean }
+interface LocalOps { value: number[]; slope: number[]; /** No observation has a positive weight: there is no estimate (the operators are 0) */ empty?: boolean; /** At a vertex: the observations around it do not determine the full degree */ reduced?: boolean }
 
 /** The model: data scaled for the distances, and the settings */
 interface Model {
@@ -94,6 +94,7 @@ interface Model {
   dropSquare: Set<number>;
   n: number;
   p: number;
+  rounding?: number; // of a distance, from that of the predictors as given (0 in fits stored by earlier versions)
 }
 
 /**
@@ -143,6 +144,8 @@ function trimmedSd(v: readonly number[]): number {
   const s = v.slice().sort((a, b) => a - b);
   const t = Math.ceil(0.1 * s.length);
   const kept = s.slice(t, s.length - t);
+  // (equal values: their mean is rounded, and 1e-17 as the scale would make this predictor the whole distance)
+  if (kept[0] === kept[kept.length - 1]) return 0;
   const m = kept.reduce((a, b) => a + b, 0) / kept.length;
   return Math.sqrt(kept.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, kept.length - 1));
 }
@@ -225,22 +228,37 @@ function unitOf(v: number): number {
   return v > 0 && v < Infinity && (v > 2 ** 40 || v < 2 ** -40) ? 2 ** Math.round(Math.log2(v)) : 1;
 }
 
-/** The weighted normal equations of the design Z: (Z'WZ)^+, and whether a direction was dropped */
-function normalInverse(Z: readonly (readonly number[])[], w: readonly number[]): { inv: number[][]; dropped: boolean } {
-  const k = Z[0]?.length ?? 1;
+/** Whether a row reproduces the columns of the design: sum l_i z_ij = c_j, up to rounding beside the terms */
+const reproduces = (row: readonly number[], Z: readonly (readonly number[])[], c: readonly number[]): boolean => c.every((cj, j) => {
+  let sum = 0, size = 0;
+  row.forEach((l, i) => { const t = l * Z[i]![j]!; sum += t; size += Math.abs(t); });
+  return Math.abs(sum - cj) <= 1e-11 * Math.max(size, Math.abs(cj));
+});
+
+/**
+ * c' (Z'WZ)^-1 Z'W for each c of `at` by the normal equations. Undefined where they lose a direction or a row does not
+ * reproduce the polynomial (they square the ratios of the directions, and of weights such as 1 and 1e-30)
+ */
+function normalRows(Z: readonly (readonly number[])[], w: readonly number[], at: readonly (readonly number[])[]): number[][] | undefined {
+  const k = Z[0]!.length;
   const ZtWZ = Array.from({ length: k }, () => new Array<number>(k).fill(0));
   Z.forEach((z, r) => {
     for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) ZtWZ[a]![b]! += w[r]! * z[a]! * z[b]!;
   });
-  const dropped = { any: false };
-  return { inv: pseudoSolve(ZtWZ, dropped), dropped: dropped.any };
+  const dropped = { any: false }, inv = pseudoSolve(ZtWZ, dropped);
+  if (dropped.any) return undefined;
+  const rows = at.map((c) => {
+    const b = c.map((_, j) => c.reduce((a, v, l) => a + v * inv[l]![j]!, 0));
+    return Z.map((z, r) => z.reduce((a, v, j) => a + v * b[j]!, 0) * w[r]!);
+  });
+  return rows.every((row, i) => reproduces(row, Z, at[i]!)) ? rows : undefined;
 }
 
 /**
- * The least squares fit by the columns of Z times the square roots of the weights made orthogonal (Gram-Schmidt, twice).
- * `row(c)` is c' (Z'WZ)^-1 Z'W. Undefined if less than 1e-10 of a column is left beside the ones before it
+ * The same by the columns of Z times the square roots of the weights made orthogonal (Gram-Schmidt, twice). Undefined
+ * if less than 1e-10 of a column is left beside the ones before it: the data do not determine the polynomial
  */
-function orthogonalColumns(Z: readonly (readonly number[])[], w: readonly number[]): { row: (c: readonly number[]) => number[] } | undefined {
+function orthogonalRows(Z: readonly (readonly number[])[], w: readonly number[], at: readonly (readonly number[])[]): number[][] | undefined {
   const root = w.map(Math.sqrt), Q: number[][] = [], R: number[][] = [];
   for (let j = 0; j < Z[0]!.length; j++) {
     let q = Z.map((z, i) => z[j]! * root[i]!);
@@ -257,33 +275,35 @@ function orthogonalColumns(Z: readonly (readonly number[])[], w: readonly number
     Q.push(q.map((v) => v / left));
     R.push([...r, left]);
   }
-  return {
-    row: (c) => {
-      const b: number[] = [];
-      R.forEach((r, j) => { b.push((c[j]! - b.reduce((s, v, a) => s + v * r[a]!, 0)) / r[j]!); });
-      return root.map((v, i) => v * b.reduce((s, bv, a) => s + bv * Q[a]![i]!, 0));
-    },
+  const rowOf = (c: readonly number[]): number[] => {
+    const b: number[] = [];
+    R.forEach((r, j) => { b.push((c[j]! - b.reduce((s, v, a) => s + v * r[a]!, 0)) / r[j]!); });
+    return root.map((v, i) => v * b.reduce((s, bv, a) => s + bv * Q[a]![i]!, 0));
   };
+  return at.map((c) => {
+    // (beside weights of 1e-16 times the largest the rounding leaves a sum other than c: what is missing is added)
+    let row = rowOf(c);
+    for (let step = 0; step < 3 && !reproduces(row, Z, c); step++) {
+      const rest = rowOf(c.map((v, j) => row.reduce((s, l, i) => s - l * Z[i]![j]!, v)));
+      row = row.map((l, i) => l + rest[i]!);
+    }
+    return row;
+  });
 }
 
 /**
- * The value and slope (in the first predictor) of the local polynomial at x0 in a basis centred at the weighted mean of
- * the observations and scaled by their spread: e(x0)' (Z'WZ)^-1 Z'W. Far from the data the basis centred at x0 is
- * nearly collinear and loses a direction, where this one does not. If the normal equations of this one lose one too
- * (they square the ratio of the directions), the columns are made orthogonal. Undefined if a column is then nothing but
- * rounding beside the ones before it: the data do not determine the polynomial
+ * The value and slope (in the first predictor) of the local polynomial at x0 by orthogonal columns, in a basis centred
+ * at the weighted mean of the observations and scaled by their spread: far from the data the basis centred at x0 is
+ * nearly collinear and loses a direction, where this one does not. Undefined if the data do not determine the polynomial
  */
-function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): { v: number[]; s: number[] } | undefined {
+function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): NeighbourRows | undefined {
   const p = x0.length;
   const total = w.reduce((a, b) => a + b, 0);
   const mid = x0.map((_, j) => x.reduce((a, r, i) => a + w[i]! * r[j]!, 0) / total);
   const spread = mid.map((m, j) => maxOf(x.map((r) => Math.abs(r[j]! - m))) || 1);
   const to = (r: readonly number[]): number[] => r.map((v, j) => (v - mid[j]!) / spread[j]!);
   const zero = new Array<number>(p).fill(0);
-  const Z = x.map((r) => design(to(r), zero, degree, drop));
   const at = to(x0);
-  const e = design(at, zero, degree, drop);
-  const { inv, dropped } = normalInverse(Z, w);
   // the derivative of the basis in the first predictor, in the order of design()
   const de = [0];
   if (degree >= 1) for (let j = 0; j < p; j++) de.push(j === 0 ? 1 / spread[0]! : 0);
@@ -295,21 +315,8 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
       }
     }
   }
-  const basis = dropped ? orthogonalColumns(Z, w) : undefined;
-  if (dropped && basis === undefined) return undefined;
-  const rowOf = (c: readonly number[]): number[] => {
-    if (basis !== undefined) return basis.row(c);
-    const b = inv.map((col) => col.reduce((a, v, j) => a + v * c[j]!, 0));
-    return Z.map((z, r) => w[r]! * z.reduce((a, v, j) => a + v * b[j]!, 0));
-  };
-  const row = (c: readonly number[], sum: number): number[] => {
-    const out = rowOf(c);
-    // the weights of a value add up to 1 and those of a slope to 0; beside weights of 1e-16 times the largest the
-    // rounding of the mean does not leave them so, and the points of large weight take up the rest
-    const rest = sum - out.reduce((a, v) => a + v, 0);
-    return Math.abs(rest) > 1e-9 * out.reduce((a, v) => a + Math.abs(v), 0) ? out.map((v, r) => v + (w[r]! / total) * rest) : out;
-  };
-  return { v: row(e, 1), s: row(de, 0) };
+  const rows = orthogonalRows(x.map((r) => design(to(r), zero, degree, drop)), w, [design(at, zero, degree, drop), de]);
+  return rows && { v: rows[0]!, s: rows[1]! };
 }
 
 /**
@@ -420,7 +427,7 @@ function snapper(column: readonly number[], centre: number): (v: number) => numb
 
 /** The tricube weights of the observations in the neighbourhood of x0 times `extra` */
 function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]): number[] {
-  const { n, xs, scale, distVars, span } = m;
+  const { n, xs, scale, distVars, span, rounding = 0 } = m;
   const x0s = x0.map((v, j) => v / scale[j]!);
   const d = xs.map((r) => {
     // one predictor: |difference|, the same as the square root of its square where that stays in range
@@ -440,9 +447,9 @@ function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]
   return d.map((di, i) => {
     if (!(h > 0)) return di === 0 ? extra[i]! : 0;
     const u = di / h;
-    // (a point at the distance h has weight 0, also where its distance is rounded to just below: beside other points of
-    // weight 0 its 1e-45 would decide the fit)
-    return u < 1 - 1e-12 ? (1 - u ** 3) ** 3 * extra[i]! : 0;
+    // (a point at the distance h has weight 0, also where the rounding of x puts it just below: beside other points of
+    // weight 0 its 1e-34 would decide the fit)
+    return u < 1 - 1e-12 && h - di > rounding ? (1 - u ** 3) ** 3 * extra[i]! : 0;
   });
 }
 
@@ -490,19 +497,12 @@ function neighbourhood(m: Model, x0: readonly number[], extra: readonly number[]
   const xu = rows.map((i) => inUnits(x[i]!)), x0u = inUnits(x0);
   const w = rows.map((i) => wts[i]!);
   const polynomial = (degree: number): NeighbourRows | undefined => {
-    // (the lower degrees are asked for only where the full one fails, far from the data or beside a wide gap)
-    if (degree < m.degree) return centredFit(xu, w, x0u, degree, m.dropSquare);
-    const Z = xu.map((r) => design(r, x0u, degree, m.dropSquare));
-    const k = Z[0]!.length;
-    const { inv, dropped } = normalInverse(Z, w);
-    if (dropped) return centredFit(xu, w, x0u, degree, m.dropSquare);
-    const direct: NeighbourRows = { v: [], s: [] };
-    Z.forEach((z, r) => {
-      let v = 0, s = 0;
-      for (let b = 0; b < k; b++) { v += inv[0]![b]! * z[b]!; if (k > 1) s += inv[1]![b]! * z[b]!; }
-      direct.v.push(v * w[r]!); direct.s.push(s * w[r]!);
-    });
-    return direct;
+    if (degree === m.degree) {
+      const Z = xu.map((r) => design(r, x0u, degree, m.dropSquare)), unitRow = (j: number): number[] => Z[0]!.map((_, b) => (b === j ? 1 : 0));
+      const rows = normalRows(Z, w, degree > 0 ? [unitRow(0), unitRow(1)] : [[1]]);
+      if (rows !== undefined) return { v: rows[0]!, s: rows[1] ?? [] };
+    }
+    return centredFit(xu, w, x0u, degree, m.dropSquare);
   };
   // A point outside the range of the data is far from its neighbours however well they determine the polynomial: the
   // extrapolation asked for. Whether they do is judged at the nearest point of the range
@@ -560,9 +560,8 @@ function vertexFit(m: Model, x0: number, extra: readonly number[]): LocalOps {
   if (near === undefined) return { value: new Array<number>(m.n).fill(0), slope: new Array<number>(m.n).fill(0), empty: true };
   for (let deg = m.degree; ; deg--) {
     const f = near.polynomial(deg);
-    if (f === undefined && deg > 0) continue;
-    const ops = near.operators(f!);
-    return deg === 0 ? { ...ops, slope: ops.slope.fill(0) } : ops;
+    if (f === undefined) continue; // (a constant is always determined)
+    return { ...near.operators(f), ...(deg < m.degree ? { reduced: true } : {}) };
   }
 }
 
@@ -617,11 +616,29 @@ function hermiteWeights(v: readonly number[], x: number, nv: number): number[] {
 }
 
 /**
- * The limit on the terms of an interpolated value (the absolute Hermite weights times the sums of absolute weights of the
- * values and slopes at the vertices). They are 1 to 5 in ordinary data and up to 45 beside the largest values of very
- * skewed predictors (experiments/fix1492/Q10/log.md)
+ * How many times as large as in the local fit at the point itself the sum of absolute weights of the interpolant may be.
+ * Between the points of small ordinary data sets R's interpolant has up to about 2 where the local fit has 1; a larger
+ * limit leaves larger errors beside the largest values of skewed predictors (experiments/fix1492/Q12/log.md)
  */
-const MAX_TERMS = 50;
+const MAX_RATIO = 2;
+
+/**
+ * The limit on the sum of absolute weights of the value at a vertex. The vertices at the ends lie outside the data by 0.5 %
+ * of the range, which beside a gap or an outlier is far from the nearest points
+ */
+const MAX_AT_VERTEX = 10;
+
+/**
+ * The limit on the sum of absolute weights of the slope at a vertex times the width of the cell: about 1 to 20 in
+ * ordinary data, and 1e5 where a jitter of 1e-5 of the width decides the slope
+ */
+const MAX_SLOPE = 200;
+
+/**
+ * The limit on the sum of absolute weights of a local fit of lower degree where the full one is not determined: a line
+ * between two doses has 1, one that leaves the points behind more
+ */
+const MAX_LOWER = 3;
 
 /** The vertices of the interpolated surface and their fits */
 interface Vertices { v: number[]; ops: LocalOps[] }
@@ -630,14 +647,20 @@ interface Vertices { v: number[]; ops: LocalOps[] }
 interface SurfaceRow { row: number[]; share: number; other?: number[] }
 
 /**
- * The interpolated surface at x; null where a vertex with a weight there has no estimate.
+ * The interpolated surface at x; null where neither x nor a vertex beside it has an observation of positive weight.
  *
- * The Hermite interpolant multiplies the slopes by up to 4/27 of the width of the cell. Across a gap many times as wide
- * as the group of points beside it this carries the noise of the group to any size, while beside the vertex, at the
- * points of the group, the same slope is right. So neither the fits at the vertices are changed nor the cell as a whole:
- * the interpolated value is judged at x, by the size of the terms it is made of. Beyond the limit it is the local fit at
- * x itself where that is determined (always so at an observation: with l its row and w the weights, sum l_i^2 / w_i is
- * at most 1 / w there). In the middle of the gap neither is, and the curve goes from the value at one vertex to the other
+ * The Hermite interpolant stands for the local fit at x. It multiplies the slopes at the vertices by up to 4/27 of the
+ * width of the cell, and a slope is as uncertain as its neighbours are close to each other: across a gap, or beside
+ * doses with a small jitter, it can carry the noise of y to any size where the local fit is a mean of its neighbours.
+ * Both are rows of weights that do not depend on y, so the two rows are compared: the interpolant is the value as long
+ * as its sum of absolute weights is at most MAX_RATIO times that of the local fit, and beyond that the value passes over
+ * to the local fit. (Weights of a value add up to 1, so up to MAX_RATIO no local fit is needed.) As every value lies
+ * between the interpolant and the local fit, none is further from the local fit than the interpolant is. The value also
+ * passes over to the local fit, where that is determined, if the fit at a vertex is not (a lower degree, or an uncertain
+ * value or slope).
+ *
+ * Where the neighbours do not determine the fit at x, in the middle of a wide gap, the values at the two vertices are
+ * joined by a smooth step in its place
  */
 function surfaceRow(m: Model, extra: readonly number[], vertices: Vertices, x: number): SurfaceRow | null {
   const { v, ops } = vertices;
@@ -645,33 +668,32 @@ function surfaceRow(m: Model, extra: readonly number[], vertices: Vertices, x: n
   while (c < v.length - 2 && x > v[c + 1]!) c++;
   const h = hermite(x, v[c]!, v[c + 1]!);
   const A = ops[c]!, B = ops[c + 1]!;
-  if ((A.empty === true && (h[0] !== 0 || h[1] !== 0)) || (B.empty === true && (h[2] !== 0 || h[3] !== 0))) return null;
-  const rowOf = (a: LocalOps, b: LocalOps): number[] => a.value.map((_, i) => h[0] * a.value[i]! + h[1] * a.slope[i]! + h[2] * b.value[i]! + h[3] * b.slope[i]!);
-  const row = rowOf(A, B);
-  // (a vertex whose own value is not determined, as those just outside the range of the data can be, bends the
-  // interpolant long before its terms are large: they count by as much more as its value is beyond the limit)
-  const termsOf = (o: LocalOps, hv: number, hs: number): number => {
-    const own = growth(o.value);
-    return (Math.abs(hv) * own + Math.abs(hs) * growth(o.slope)) * Math.max(1, own / MAX_GROWTH);
-  };
-  const terms = termsOf(A, h[0], h[1]) + termsOf(B, h[2], h[3]);
-  const share = shareOf(terms, MAX_TERMS);
-  if (share === 1) return { row, share };
-  /** From the determined value at one vertex to that at the other, level at both */
+  const used = [...(h[0] !== 0 || h[1] !== 0 ? [A] : []), ...(h[2] !== 0 || h[3] !== 0 ? [B] : [])];
+  const missing = used.some((o) => o.empty === true);
+  const row = A.value.map((_, i) => h[0] * A.value[i]! + h[1] * A.slope[i]! + h[2] * B.value[i]! + h[3] * B.slope[i]!);
+  const size = growth(row);
+  // the share of the interpolant by the fits at the vertices, whatever little of them arrives at x
+  const width = v[c + 1]! - v[c]!;
+  const trust = Math.min(...used.map((o) => (missing || o.reduced === true ? 0 : shareOf(growth(o.value), MAX_AT_VERTEX) * shareOf(width * growth(o.slope), MAX_SLOPE))));
+  if (trust === 1 && size <= MAX_RATIO) return { row, share: 1 };
+  const near = neighbourhood(m, [x], extra);
+  if (near === undefined && missing) return null;
   const level = (): number[] => {
     const [a, b] = [v[c]!, v[c + 1]!].map((at) => localFit(m, [at], extra).value) as [number[], number[]];
     return a.map((l, i) => h[0] * l + h[2] * b[i]!);
   };
-  const near = neighbourhood(m, [x], extra);
-  let other: number[] | undefined;
-  for (let deg = m.degree; near !== undefined && other === undefined && deg >= 0; deg--) {
-    const f = near.polynomial(deg);
-    if (f === undefined) continue;
-    const part = near.share(f, deg), { value } = near.operators(f);
-    other = part === 1 ? value : mix(part, value, level());
-  }
-  other ??= level();
-  return { row: mix(share, row, other), share, other };
+  let determined = 0; // the share of the local fit of the full degree at x
+  const valueOf = (degree: number): number[] => {
+    if (near === undefined) return level();
+    const f = near.polynomial(degree);
+    if (f === undefined) return valueOf(degree - 1);
+    const part = shareOf(growth(f.v), degree === m.degree ? MAX_GROWTH : MAX_LOWER), { value } = near.operators(f);
+    if (degree === m.degree) determined = part;
+    return part === 1 ? value : mix(part, value, degree > 1 || missing ? valueOf(degree - 1) : level());
+  };
+  const other = valueOf(m.degree);
+  const share = missing ? 0 : (1 - determined * (1 - trust)) * shareOf(size, MAX_RATIO * growth(other));
+  return share === 1 ? { row, share } : { row: mix(share, row, other), share, other };
 }
 
 /**
@@ -822,6 +844,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const model: Model = {
     x: X, xs: X.map((r) => r.map((v, j) => v / scale[j]!)), scale, distVars, w, span, degree,
     dropSquare: new Set(options.dropSquare ?? []), n, p,
+    rounding: 4 * Number.EPSILON * distVars.reduce((a, j) => a + maxOf(X.map((r) => Math.abs(r[j]! + centre[j]!))) / scale[j]!, 0),
   };
   const xRange = p === 1 ? maxOf(X.map((r) => r[0]!)) - minOf(X.map((r) => r[0]!)) : 0;
   const surface = (options.surface ?? "interpolate") === "interpolate" && p === 1 && xRange > 0 ? "interpolate" : "direct";
