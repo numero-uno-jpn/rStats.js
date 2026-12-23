@@ -282,7 +282,15 @@ function minimiseProfile(
   // A fixed effect is minimised in units of its standard error (the finite differences below use steps of about 1e-4,
   // which for x in units of 1e150 or 1e-150 were far from the fixed effect's scale; 1.35.0)
   const unit = (i: number): number => (parameters[i]!.kind === "beta" && scales[i]! > 0 && Number.isFinite(scales[i]!) ? scales[i]! : 1);
-  const start = free.map((i) => release.get(i) ?? transform(parameters[i]!) / unit(i));
+  const asFitted = free.map((i) => release.get(i) ?? transform(parameters[i]!) / unit(i));
+  // A correlation of ±1 at the estimate starts at atanh(±(1 − 1e-12)), where tanh is flat (slope 2e-12): the gradient
+  // is 0 and the correlation never moved, so the profile was not the minimum and the limits too narrow. Such a
+  // correlation starts at ±0.99; the start as fitted only where that finds nothing
+  const inside = free.map((i, j) => {
+    const p = parameters[i]!;
+    return p.kind === "cor" && Math.abs(p.value) > 1 - 1e-6 ? Math.atanh(Math.sign(p.value) * 0.99) : asFitted[j]!;
+  });
+  const starts = inside.every((v, j) => v === asFitted[j]) ? [asFitted] : [inside, asFitted];
   const valuesAt = (x: readonly number[]): number[] => {
     const values = parameters.map((p) => p.value);
     free.forEach((i, j) => (values[i] = inverseTransform(parameters[i]!, x[j]! * unit(i))));
@@ -339,15 +347,17 @@ function minimiseProfile(
   };
   // A profile point can be harder to minimise than the fitted model. If the trust-region
   // iteration stalls, restart from its best finite point; never treat an unconverged value as a profile.
-  let from = start;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const result = minimiseWithRestarts(problem, from, [], { bestOnFailure: true });
-      if (result.converged) return { f: result.f, values: valuesAt(result.theta) };
-      if (result.theta.every((v, i) => v === from[i])) break;
-      from = result.theta;
-    } catch {
-      return { f: Infinity };
+  for (const start of starts) {
+    let from = start;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const result = minimiseWithRestarts(problem, from, [], { bestOnFailure: true });
+        if (result.converged) return { f: result.f, values: valuesAt(result.theta) };
+        if (result.theta.every((v, i) => v === from[i])) break;
+        from = result.theta;
+      } catch {
+        break;
+      }
     }
   }
   return { f: Infinity };
