@@ -1,0 +1,6 @@
+import {N,M,O,rng,q} from "./h.mjs";
+// time of confint when upper limit is Inf / small m
+for(const s of [1000,1002,1003,1]){const u=rng(s*31+1),gen=s%2===0,m=4+Math.floor(u()*5),J=3,y=[],V=[],st=[],Z=[],lv=[];const sd=u()<.5?.2:.8;const L=Array.from({length:J},(_,i)=>Array.from({length:i+1},()=>u.n()*sd));
+ for(let i=0;i<m;i++){const z=L.map(()=>u.n());for(let e=0;e<3;e++){if(u()<.2)continue;const r=gen?[1,+u.n().toFixed(2),+u.n().toFixed(2)]:[0,1,2].map(a=>+(a===e));const v=.03+.1*u();Z.push(r);lv.push(e);st.push(i);y.push(+(r.reduce((a,b,ii)=>a+b*L[ii].reduce((g,h,jj)=>g+h*z[jj],0),0)+Math.sqrt(v)*u.n()).toFixed(3));V.push(+v.toFixed(3));}}
+ const data={a:Z.map(r=>r[1]),b:Z.map(r=>r[2]),st:st.map(i=>"s"+i),lv:lv.map(l=>"L"+l)};const o=gen?{random:"~ a + b | st",struct:"GEN",data}:{random:"~ lv | st",struct:"UN",data};
+ for(const w of["tau2","rho"])for(const i of [1,2]){const out=[];for(const[n,l]of Object.entries({N,O})){const f=q(()=>l.rmaMv(y,V,o));if(f.err){out.push(f.err);continue;}let a=performance.now();const c=q(()=>l.confintRmaMv(f,{[w]:i}));const r=c.random?.[0];out.push(n,(performance.now()-a)|0,r?[r.estimate,r["ci.lb"],r["ci.ub"]].map(v=>+v.toFixed(4)).join("/"):c.err);}console.log(s,gen,y.length,w,i,out.join(" "));}}
