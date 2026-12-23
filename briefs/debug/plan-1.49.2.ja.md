@@ -92,3 +92,7 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
   - デモの ROC の例は、Obuchowski の分散が R と違うので DeLong の分散に替えた。
   - 最後にまとめて: fuzzCoverage の因子の表、spec の rpareto の a・b の説明 (8 言語で形と尺度が逆)、timeseries の locales の古い文、generated の作り直し。
 - F2 を fix1492f で 12-23 開始。
+- **塊 A〜F はすべて済み、1 本に統合 (12-23、e7d10c771)**。代表例などの比較で、1.49.1 との違いは説明のつくものだけ (epiSssupc・rlm の丸め・survfitCox の NaN → 1・極端に小さい y の lm の影響度・trimfill・足した欄)。直した誤りの一覧は experiments/fix1492/*/bugs.json (243 行)。
+  - 私の判断: coxphResiduals の重みつき偏差残差は sqrt(w) d に (R は事象の行で違う値か NaN)。lmer・glmer の追加の出発点で、(x | g) の当てはめは約 3 倍遅い (300 行で lmer 5 → 15 ms、glmer 65 → 250 ms)。既知の谷で打ち切る案は、よりよい解を取り逃がしたのでやめた。
+  - C3 の残り: 1e+-155 以上の単位での lsMeans の SE・Kenward-Roger。
+- 塊 G (オプションの検査、fix1492) と、切り口 1・2 の横断の調査 3 体 (欠測・重み・水準・単位 / モデルのつなぎ目 / 検定・分布・検出力の整合) を 12-23 昼に開始。依頼文は briefs/debug/cross-review-1492.md。全体の試験 (Node 24) を統合した木で流している。
