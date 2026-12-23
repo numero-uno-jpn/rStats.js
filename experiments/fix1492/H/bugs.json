@@ -52,5 +52,11 @@
     "severity": "medium",
     "area": "plot",
     "en": "forestPlotData and funnelPlotData drew the study intervals at 95 % whatever confidence level the meta-analysis was fitted with, so the level option of metagen, metabin and the other meta functions had no effect."
+  },
+  {
+    "item": "K4",
+    "severity": "low",
+    "area": "causal",
+    "en": "moderatedMediation computed its default moderator and treatment values from rows of weight 0 too."
   }
 ]

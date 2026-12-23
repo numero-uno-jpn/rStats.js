@@ -247,7 +247,8 @@ export interface ModeratedMediationOptions extends SobelTestOptions {
   treatValue?: number;
   /** The control value (default: the smaller value of a binary treatment, else its mean − SD). */
   controlValue?: number;
-  /** The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD). */
+  /** The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD;
+   * unweighted, over the rows of positive weight). */
   wLow?: number;
   /** The moderator's high value (default: the larger value of a binary moderator, else its mean + SD). */
   wHigh?: number;
@@ -309,7 +310,7 @@ export interface ModeratedMediationResult extends DataUsageResult {
   warnings: string[];
 }
 
-/** ReactiveStat's two values of a variable: the two values if binary, else mean ± SD (on the model's rows) */
+/** ReactiveStat's two values of a variable: the two values if binary, else mean ± SD (unweighted, on the rows given) */
 function twoValues(data: DataFrame, rows: readonly number[], name: string): [number, number] {
   const col = data[name];
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
@@ -351,6 +352,9 @@ function checkTerms(names: readonly string[], variables: readonly string[], allo
   }
 }
 const rowsOfFit = (fit: MediationModel): number[] => ("family" in fit ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows);
+
+/** The weight of the i-th row used by a fit (1 without weights) */
+const weightOf = (fit: MediationModel, i: number): number => ("family" in fit ? (fit as GlmFormulaResult).priorWeights[i] : (fit as LmFormulaResult).weights?.[i]) ?? 1;
 
 /**
  * Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct
@@ -398,7 +402,10 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
     throw new TypeError("'treat', 'mediator' and 'moderator' are required");
   const level = options.confLevel ?? 0.95;
   checkLevel(level);
-  const rows = rowsOfFit(modelM);
+  // the rows the defaults are computed from: those of positive weight in one of the models (a row of weight 0 in both is
+  // as a deleted row; 1.49.2, experiments/review2/cross/kinds-1.md K4)
+  const inY = new Set(rowsOfFit(modelY).filter((_, i) => weightOf(modelY, i) > 0));
+  const rows = rowsOfFit(modelM).filter((r, i) => weightOf(modelM, i) > 0 || inY.has(r));
   const [cvDefault, tvDefault] = twoValues(data, rows, treat);
   const [wloDefault, whiDefault] = twoValues(data, rows, moderator);
   const t1 = options.treatValue ?? tvDefault, t0 = options.controlValue ?? cvDefault;

@@ -7,3 +7,4 @@
 - `predictRma` with `newmods` as an object of columns, a single number or an empty array returned empty results; `predictRmaMv` failed internally. Both now stop with a message.
 - `format()` of `multinom`, `multinomSummary`, `multinomConfint`: the matrices had no class or term names (`multinomSummary` and `multinomConfint` results now have `levels` and `columnNames`). `format()` of `survfitCoxph`: the medians' columns were unnamed and a limit not reached was shown as NaN.
 - `forestPlotData`, `funnelPlotData`: the study intervals (the pseudo region) were at 95 % whatever level the fit was given, so the `level` of the meta functions had no effect on any output; the default is now the fit's level.
+- `moderatedMediation` with weights: the default `wLow`, `wHigh` (and treatment values) included rows of weight 0.

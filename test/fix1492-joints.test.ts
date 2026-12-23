@@ -7,8 +7,9 @@ import * as X from "../src/entries/mixed.js";
 import * as P from "../src/entries/plot.js";
 import * as T from "../src/entries/tests.js";
 import * as F from "../src/entries/format.js";
+import * as C from "../src/entries/causal.js";
 
-const R = { ...M, ...G, ...X, ...E, ...P, ...T, ...F };
+const R = { ...M, ...G, ...X, ...E, ...P, ...T, ...F, ...C };
 
 const n = 24;
 const idx = Array.from({ length: n }, (_, i) => i);
@@ -182,5 +183,22 @@ describe("R2-3: the study intervals of the plot data are at the fit's level", ()
     const fit = R.metagen([0.2, 0.5, -0.1], [0.1, 0.2, 0.15], { level: 0.9 });
     expect(R.funnelPlotData(fit)).toEqual(R.funnelPlotData(fit, { level: 0.9 }));
     expect(R.funnelPlotData(fit)).not.toEqual(R.funnelPlotData(fit, { level: 0.95 }));
+  });
+});
+
+describe("K4: moderatedMediation's default values with rows of weight 0", () => {
+  it("are those of the data without the rows", () => {
+    const m = 20;
+    const I = Array.from({ length: m }, (_, i) => i);
+    const data = {
+      X: I.map((i) => (i % 2)), W: I.map((i) => (i < 16 ? 1 + ((i * 7) % 11) / 3 : 40)), w: I.map((i) => (i < 16 ? 1 : 0)),
+      M: I.map((i) => (i % 2) + Math.sin(i * 1.3)), Y: I.map((i) => (i % 2) + Math.cos(i * 2.1) + Math.sin(i * 0.7)),
+    };
+    const sub = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.slice(0, 16)])) as typeof data;
+    const run = (dd: typeof data) => R.moderatedMediation(
+      R.lm("M ~ X * W", dd, { weights: "w" }), R.lm("Y ~ X * W + M * W", dd, { weights: "w" }), dd,
+      { treat: "X", mediator: "M", moderator: "W", nmc: 50 });
+    const a = run(data), b = run(sub);
+    expect([a.wLow, a.wHigh]).toEqual([b.wLow, b.wHigh]);
   });
 });
