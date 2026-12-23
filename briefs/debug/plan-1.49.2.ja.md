@@ -1,0 +1,41 @@
+# 1.49.2 の計画 (2026-12-23)
+
+状態: 決定 (2026-12-23、ユーザー了承: 重大から軽いものまで 1 つの版、A から)。
+もとの報告: `experiments/review2/stage1/*.md`・`stage2/*.md` (32 体)。番号はその報告の番号。
+
+## 1. 決まり
+- 直す前に、報告の再現コードを「落ちる試験」にする。直した後に通ることと、ほかの結果が変わらないこと (experiments/dup1491/bits*.mjs で 1.49.1 と比べ、違いは意図したものだけ) を確かめる。
+- R にも同じ動きがありそうなものは、先に R の出力を見る (r-experiment-check の後)。R の誤りは模倣せず、differences/ に登録する。
+- 1 件ごとに同じ型を全体で探す。新しい関数は足さない。
+- 誤りの記録 (reliability/bugs.json) と CHANGELOG に、誤っていた条件と影響を書く。
+
+## 2. 順番
+| 塊 | 内容 | 報告 |
+|---|---|---|
+| A. offset | 式の offset() を取り出す所を 1 か所にまとめ、従属の関数は必ずそこを通す。扱えない関数はエラーにする | causal C2、models-lm M1〜M3、models-glm G1、models-cat F1・F6・F10、models-coxme F1・F5、models-emm E2・E5、htest-2 F3、models-mixed-2 F5、format F1 |
+| B. 検定と検出力 | 向き・片側・人数 | htest-1・htest-3・htest-4・htest-5・htest-6、htest-2 F1・F2 |
+| C. モデル | 当てはめ・推測 | models-* の残り、causal、ts-*、multivariate |
+| D. メタ分析 | | meta、models-metaanalysis |
+| E. 読み込み・表示・描画 | | io、format、internal-plot |
+| F. 数値の土台 | ほかの関数の結果にも波及するので最後に 1 つずつ | numeric、dist-1、dist-2、linalg、special、random-smoothing、descriptive |
+| G. 全関数の機械的な調査 | 知らない選択肢の文字列、長さの違い、null を 0 と読む、行の数が違う当てはめどうしの比較 | 全体 |
+
+## 3. 数値が変わる直し (重大だけ)
+正しい入力でも変わるもの (条件つき):
+- offset を使う当てはめ: step・add1・drop1・Anova(lm)・geeglm・polr・coxme・mediate・emmeans (counterfactuals)・format(emmGrid)
+- 検定: manyOneUTest (人数が違う群の符号)、pageTest (less・両側)、free1waySummary (並べ替えの片側)、mantelhaenTest exact (大きな表)、rocTest (式 + 欠測)、polyserial、ICC (欠測)、smoothRoc fitdistr (logistic・cauchy)、concordance (欠測の status)
+- 検出力: wpCorrelation (rho0 が 0 以外)、powerPaired2x2 (帰無のオッズ比が 1 以外)、epiSssup*・epiSsequ* (許容幅の外)
+- モデル: lmer (出発点)、confintLmer (相関 ±1)、rlm・rq br・nls port、geeglm unstructured + waves、geeQIC の quasi 族、emmeans (重み 0 のセル、clm・polr・coxph の重み)、survregPredict (頑健な標準誤差)、coxmeAnova (欠測)、cvGlmnet auc (1 - AUC → AUC)、mediate の I()、dummyCoef の levels、列名 T・F
+- 時系列: autoArima (xreg・lambda)、rwf (lag + drift)、cvLm
+- メタ分析: rmaGlmm CM.EL、netmeta (比較の欠け)、discomb、metaSubgroup、metainf・metacum (metapropGlmm)、confintRma (EE・FE)
+- 土台: nlm、nlminb、loess symmetric、pbirthday、emmeans の dunnettx (自由度が約 10 万以上)、qcc (群の大きさ 25・50)、ocCurves、kmeans の null
+誤った値やエラーが、正しい値になるだけのもの: readXpt・readSav・readPor、classIntervals dpih、survPlotData・survTableData、emmPlotData、ordinalProbData、forestPlotData、tmerge、format・report の見出し。
+
+## 4. R の出力で先に確かめるもの
+mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()、manyOneUTest・pageTest・quadeTest (PMCMRplus)、powerPaired2x2 (exact2x2)、epiSssup*・epiSsequ* (epiR)、wpCorrelation (WebPower)、cvGlmnet auc、lmer の出発点、type II の x:z (lmerTest)、powerRocTest の kappa (pROC)、confintRma の EE/FE。
+
+## 5. 試験と公開
+塊ごとに関係する試験。全体の試験 (Node 24・22)、Linux、独立レビュー 1 回は最後にまとめて。その後 1.49.2 を公開し、rstats-ui は文が変わったときだけ上げる。
+
+## 6. その後
+重大・中が 3 件以上だった部分の 2 周目 (段階 3) は、1.49.2 の後にユーザーと範囲を決める。

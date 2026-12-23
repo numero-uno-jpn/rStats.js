@@ -1,0 +1,11 @@
+import * as m from "../../stage1/lib/rstats.mjs";
+const t=(k,f)=>{try{console.log(k,JSON.stringify(f()))}catch(e){console.log(k,"E",e.message.slice(0,150))}};
+const tab={measure:"OR",ai:[45,5,30,10,25],bi:[5,45,20,40,25],ci:[5,40,10,30,24],di:[45,10,40,20,26]};
+for(const model of ["CM.EL","UM.FS","CM.AL"])t("M1 "+model,()=>{const r=m.rmaGlmm({...tab,model});return {tau2:r.tau2,b:r.beta??r.b,se:r.se,ll:r.logLik??r.ll??r.fitStats,w:r.warnings}});
+t("M2",()=>{const r=m.netmeta([.1,.3,.5],[.2,.25,.2],["A","A","A"],["B","C","B"],["s1","s1","s2"]);return {se:r["seTE.common"]??r.common?.seTE,w:r.warnings}});
+const TE=[.1,.9,.8,1.5,-.4,.6],se=[.2,.25,.3,.2,.2,.3],a=["A","A","B","A","B","A"],b=["B","C","C","B","C","C"],s=["s1","s1","s1","s2","s3","s4"];
+t("M4 netmeta",()=>{const r=m.netmeta(TE,se,a,b,s);return {df:r["df.Q"]??r.dfQ,tau2:r.tau2??r.tau**2}});
+t("M4 discomb",()=>{const r=m.discomb(TE,se,a,b,s,{inactive:"A"});return {df:r["df.Q.additive"],tau2:r.tau2??r.tau**2}});
+const q=m.metapropGlmm([1,5,30,2,18],[20,40,50,60,25]);
+t("M6 all",()=>[q["TE.common"],q["TE.random"]]);t("M6 metacum",()=>m.metacum(q,{pooled:"random"}).TE);t("M6 metainf",()=>m.metainf(q).TE);
+t("M6 refit w/o 3",()=>{const r=m.metapropGlmm([1,5,2,18],[20,40,60,25]);return [r["TE.common"],r["TE.random"]]});
