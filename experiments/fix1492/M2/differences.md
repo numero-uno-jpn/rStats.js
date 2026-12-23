@@ -7,3 +7,5 @@
 - K6 (only if K6.patch is applied): wilcox.test's tolerance for data whose range is below 0.1. rStats.js: a millionth of
   the range; R 4.6.2: 1e-4 whatever the unit, so that for values in 1e-6 the interval is the whole range
   (experiments/fix1492/r-reports-repro2.txt).
+
+- `survreg`, `clmm`: with a covariate far from 0 and a product with it, R drops or misestimates the column; rStats.js refits in residualised columns and reports the coefficients of the columns as given.

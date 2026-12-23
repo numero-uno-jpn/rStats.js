@@ -1,6 +1,50 @@
 [
-  {"item":"K2","severity":"high","area":"regression","en":"rq (method br) could stop at a vertex that is not the minimum, without a warning, when a covariate lies far from 0 (calendar years)"},
-  {"item":"K5","severity":"high","area":"survival","en":"survfit of a Cox model with newdata and predictCrr returned 0, 1 or NaN after a fit on a covariate far from 0"},
-  {"item":"K5","severity":"high","area":"regression","en":"clmPredict and emmeans of a clm with a scale model returned 0 or NaN for a scale covariate far from 0"},
-  {"item":"K14","severity":"low","area":"regression","en":"clmConvergence stopped with a singular matrix, and clmScaleTest gave NaN, for covariates far from 0 or in large or small units"}
+ {
+  "item": "K2",
+  "severity": "high",
+  "area": "regression",
+  "en": "rq (method br) could stop at a vertex that is not the minimum, without a warning, when a covariate lies far from 0 (calendar years)"
+ },
+ {
+  "item": "K5",
+  "severity": "high",
+  "area": "survival",
+  "en": "survfit of a Cox model with newdata and predictCrr returned 0, 1 or NaN after a fit on a covariate far from 0"
+ },
+ {
+  "item": "K5",
+  "severity": "high",
+  "area": "regression",
+  "en": "clmPredict and emmeans of a clm with a scale model returned 0 or NaN for a scale covariate far from 0"
+ },
+ {
+  "item": "K14",
+  "severity": "low",
+  "area": "regression",
+  "en": "clmConvergence stopped with a singular matrix, and clmScaleTest gave NaN, for covariates far from 0 or in large or small units"
+ },
+ {
+  "item": "rq-rank-far",
+  "severity": "wrong-result",
+  "area": "regression",
+  "en": "rqSummary se rank on tied data with a covariate far from 0: errors, and limits that moved with the origin"
+ },
+ {
+  "item": "survreg-product",
+  "severity": "wrong-result",
+  "area": "survival",
+  "en": "survreg dropped a product term with a covariate far from 0 (NaN coefficient and predictions)"
+ },
+ {
+  "item": "clmm-far",
+  "severity": "wrong-result",
+  "area": "mixed",
+  "en": "clmm with a product term of a covariate far from 0 stopped short of the maximum (probabilities off by 3 %)"
+ },
+ {
+  "item": "clm-scale-near",
+  "severity": "wrong-result",
+  "area": "regression",
+  "en": "clm with a scale covariate a few ranges from 0 reported a singular Hessian and NaN standard errors"
+ }
 ]
