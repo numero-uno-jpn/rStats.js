@@ -1,0 +1,2 @@
+- No new text. lmer's error that the deviance decreases without bound now comes at every origin of the covariate (before at some only).
+- simulateLmer's error "newdata must have the column 'w' (the prior weights)" (block J3) is kept.
