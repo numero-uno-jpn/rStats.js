@@ -222,6 +222,8 @@ export function coefPlotData(
 ) {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "coefPlotData", ["level","level: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, COEF_PLOT_DATA_KEYS, "coefPlotData"); // generated: option-keys.mjs
+  const kind = fitKind(fit);
+  if (kind !== undefined) throw new TypeError(`coefPlotData needs a fit of lm or aov${notKind(kind)}`);
   const ci = confint(fit, { level: levelCheck(options.level ?? 0.95) });
   const names = fit.coefNames ?? fit.coefficients.map((_, i) => (fit.intercept ? (i === 0 ? "(Intercept)" : `x${i}`) : `x${i + 1}`));
   const keep = fit.coefficients.map((_, i) => i).filter((i) => (options.intercept ?? true) || names[i] !== "(Intercept)");
@@ -256,7 +258,7 @@ export function coefPlotData(
  * new observation), from {@link predict}, over the given new predictor values.
  * Not an R function. R's plots draw these values without returning them.
  *
- * Layer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.
+ * Layer `band`: `x` (the first predictor's value; the level of a factor), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.
  *
  *  * @param fit The fitted linear model used to calculate the fitted line and its intervals.
  * @param newdata The new predictor values at which to calculate fitted values and intervals.
@@ -283,11 +285,13 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
   let rows = newdata as ArrayLike<number | readonly number[]>;
   if (!Array.isArray(newdata) && !ArrayBuffer.isView(newdata)) {
     const frame = newdata as unknown as Record<string, ArrayLike<number>>;
-    const formula = (fit as { formula?: string }).formula ?? "";
-    const names = formula.slice(formula.indexOf("~") + 1).match(/[\p{L}_.][\p{L}\p{N}_.]*/gu) ?? [];
+    // (from the terms: they hold neither the offset nor the response, and `.` is written out)
+    const { termLabels = [], formula = "" } = fit as { termLabels?: readonly string[]; formula?: string };
+    const names = [...termLabels, formula.slice(formula.indexOf("~") + 1)].flatMap((s) => s.match(/[\p{L}_.][\p{L}\p{N}_.]*/gu) ?? []);
     rows = frame[names.find((v) => Object.hasOwn(frame, v)) ?? Object.keys(frame)[0]!]!;
   }
-  const xs = Array.from(rows, (r) => (typeof r === "number" ? r : r[0]!));
+  // (a factor's levels as they are)
+  const xs = Array.from(rows as ArrayLike<number | string | boolean | null | readonly number[]>, (r): number | string => (Array.isArray(r) || ArrayBuffer.isView(r) ? (r as readonly number[])[0]! : typeof r === "string" ? r : typeof r === "boolean" ? String(r) : (r as number | null) ?? NaN));
   const band = xs.map((x, i) => ({
     /** The value of the first predictor. */
     x,

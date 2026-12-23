@@ -206,7 +206,9 @@ export function forestPlotData(
     const [a, b] = [tf(lo), tf(hi)];
     pooled.push({ label, y: -pooled.length - 1, estimate: tf(est), lower: Math.min(a, b), upper: Math.max(a, b), type });
   };
-  if (rma) add("RE Model", "random", fit.beta.rows[0]![0]!, scalar(fit["ci.lb"]), scalar(fit["ci.ub"]));
+  // (the models without between-study variance, as metafor's forest names them)
+  const common = rma && /^(?:FE|EE|CE)$/.test(fit.method);
+  if (rma) add(common ? `${fit.method} Model` : "RE Model", common ? "common" : "random", fit.beta.rows[0]![0]!, scalar(fit["ci.lb"]), scalar(fit["ci.ub"]));
   else {
     if (showCommon) add("Common effect model", "common", fit["TE.common"], fit["lower.common"], fit["upper.common"]);
     if (showRandom) add("Random effects model", "random", fit["TE.random"], fit["lower.random"], fit["upper.random"]);
@@ -714,7 +716,9 @@ function forestMetafor(fit: RmaMhResult | RmaMvResult | RmaGlmmResult, options: 
     const anyZero = t.a.some((_, i) => zero(i));
     const W = t.a.map((a0, i) => {
       const inc = to === "all" || (to === "only0" && zero(i)) || (to === "if0all" && anyZero) ? add : 0;
-      const a = a0 + inc, b = t.b[i]! + inc, c = t.c[i]! + inc, d = t.d[i]! + inc, n = a + b + c + d;
+      // (the person-times of IRR and IRD, b and d, are not corrected)
+      const time = fit.measure === "IRR" || fit.measure === "IRD" ? 0 : inc;
+      const a = a0 + inc, b = t.b[i]! + time, c = t.c[i]! + inc, d = t.d[i]! + time, n = a + b + c + d;
       if (fit.model === "rma.peto") { const n1 = a + b, n2 = c + d, m1 = a + c; return (n1 / n) * (n2 / n) * m1 * ((n - m1) / (n - 1)); }
       switch (fit.measure) {
         case "OR": return (b * c) / n;

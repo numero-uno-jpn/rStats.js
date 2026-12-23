@@ -6,7 +6,7 @@
 // and those of violating runs marked; ?cusum and ?ewma: the upper and lower cumulative sums with the decision
 // interval, the smoothed values with their limits).
 import type { BlandAltmanResult } from "../htest/blandAltman.js";
-import type { CusumResult, EwmaResult, QccResult } from "../descriptive/qcc.js";
+import { npCenters, type CusumResult, type EwmaResult, type QccResult } from "../descriptive/qcc.js";
 
 /**
  * Plot data for a Bland-Altman plot from {@link blandAltman}: the points (mean, difference) of the pairs, the mean
@@ -129,8 +129,8 @@ export function qccPlotData(fit: QccResult) {
   }));
   const one = fit.limits.lcl.length === 1;
   // (an np chart's centre is the group's size times p-bar, for the new groups too)
-  const centerAt = (i: number): number =>
-    fit.type === "np" && i >= nCal && Array.isArray(fit.center) ? (sizes[i]! * (fit.center as number[])[0]!) / sizes[0]! : at(fit.center, i);
+  const centers = npCenters(fit);
+  const centerAt = (i: number): number => centers?.[i] ?? at(fit.center, i);
   const limits = stats.map((_, i) => ({
     /** The group's 1-based index. */
     x: i + 1,

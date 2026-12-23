@@ -617,8 +617,7 @@ function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings">
   // R chart beyond the d3 table, or with sigma NA: NA limits (qcc's)
   const runLength = options.runLength ?? 7;
   const allStats = [...statistics, ...newstatistics];
-  const centerAll = typeof center === "number" ? center
-    : [...center, ...newsizes.map((n) => n * (center[0]! / sizes[0]!))];
+  const centerAll = npCenters({ type, statistics, sizes, newsizes, center }) ?? center;
   const violations = shewhartRules(allStats, centerAll, limits, { runLength });
   const labels = options.labels === undefined ? null
     : [...options.labels, ...(options.newlabels ?? [])];
@@ -627,6 +626,23 @@ function fitQcc(data: QccData, options: QccOptions): Omit<QccResult, "warnings">
     nsigmas: conf === null ? nsigmas : null, confidenceLevel: conf, newstatistics, newsizes, labels, violations,
     data: groups, runLength,
   };
+}
+
+/**
+ * The centre of every group of an np chart whose sizes are not all equal, data then newdata: the group's size times the
+ * proportion of the calibration groups. Undefined for other charts, and where the center was given (it is then one value,
+ * whatever the sizes).
+ * @internal
+ */
+export function npCenters(fit: Pick<QccResult, "type" | "statistics" | "sizes" | "newsizes" | "center">): number[] | undefined {
+  const { type, statistics, sizes, newsizes, center } = fit;
+  if (type !== "np") return undefined;
+  if (typeof center !== "number") return [...center, ...newsizes.map((n) => n * (center[0]! / sizes[0]!))];
+  if ([...sizes, ...newsizes].every((n) => n === sizes[0])) return undefined;
+  const used = statistics.flatMap((v, i) => (Number.isNaN(v) ? [] : [i]));
+  const own = (sizes[0]! * used.reduce((s, i) => s + statistics[i]!, 0)) / used.reduce((s, i) => s + sizes[i]!, 0);
+  if (!(Math.abs(center - own) <= 1e-9 * own)) return undefined;
+  return [...sizes, ...newsizes].map((n) => n * (center / sizes[0]!));
 }
 
 /**

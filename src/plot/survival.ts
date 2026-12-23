@@ -63,13 +63,14 @@ function curvesOf(fit: SurvfitResult | SurvfitCoxphResult) {
     for (const k of columns) {
       const v = cox[k] as number[] | number[][];
       // (time and the counts are one vector for all the curves; surv, the limits and cumhaz have one per curve)
-      out[k].push(...(Array.isArray(v[0]) ? (v as number[][])[c]! : (v as number[])));
+      // (one by one: a spread of some 100,000 values overflows the call stack)
+      for (const u of Array.isArray(v[0]) ? (v as number[][])[c]! : (v as number[])) out[k].push(u);
     }
-    out.strata.push(...cox.time.map((_t, i) => {
+    cox.time.forEach((_t, i) => {
       const stratum = cox.strata?.[i];
-      if (cox.surv.length === 1) return stratum ?? "all";
-      return stratum === undefined ? `curve ${c + 1}` : `${stratum}, ${c + 1}`;
-    }));
+      const many = stratum === undefined ? `curve ${c + 1}` : `${stratum}, ${c + 1}`;
+      out.strata.push(cox.surv.length === 1 ? (stratum ?? "all") : many);
+    });
   });
   return out;
 }
@@ -386,10 +387,19 @@ export function survTableData(fit: SurvfitResult | SurvfitCoxphResult, options: 
   };
 }
 
+/** The levels in a coefficient's name without the names of the variables: "ghi:hb" of the term "g:h" is "hi:b" */
+function levelOf(term: string, name: string): string {
+  const vars = term.split(":"), parts = name.split(":");
+  // (a level or a call with a colon: the name as it is)
+  if (vars.length !== parts.length || !parts.every((p, i) => p.startsWith(vars[i]!))) return name;
+  return parts.map((p, i) => (p === vars[i] ? p : p.slice(vars[i]!.length))).join(":");
+}
+
 /**
  * Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph}), as survminer's
  * `ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for
- * its reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).
+ * its reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used). A factor
+ * with other contrasts than treatment contrasts has no reference level: one row per coefficient.
  * Not an R function. ggforest draws these values without returning them.
  *
  * Layer `rows`: `term`, `level` (`""` for a numeric covariate), `coef` (the coefficient's name, `""` for a reference),
@@ -426,14 +436,23 @@ export function coxphForestData(fit: CoxphFormulaResult) {
       pValue: fit.pValue[j]!,
       reference: false,
     });
-    if (fv?.kind === "factor" && cols.length === fv.levels.length - 1) {
+    // each level's column, where the coefficients are those of treatment contrasts: every level but one, the reference,
+    // has a column of its name, 1 in the rows of the level and 0 elsewhere. With other contrasts (contr.sum, contr.poly,
+    // ...) no level has the hazard ratio 1, and the coefficients are shown as they are
+    const treatment = (f: { levels: readonly string[]; codes: ArrayLike<number> }): (number | undefined)[] | undefined => {
+      const own = f.levels.map((lev) => cols.find((c) => fit.coefNames[c] === `${label}${lev}`));
+      if (cols.length !== f.levels.length - 1 || own.filter((j) => j !== undefined).length !== cols.length) return undefined;
+      return fr.x.every((r, i) => own.every((j, k) => j === undefined || r[j] === (f.codes[i] === k ? 1 : 0))) ? own : undefined;
+    };
+    const own = fv?.kind === "factor" ? treatment(fv) : undefined;
+    if (fv?.kind === "factor" && own !== undefined) {
       const count = (k: number): number => fv.codes.filter((c) => c === k).length;
       fv.levels.forEach((lev, k) => {
-        const j = cols.find((c) => fit.coefNames[c] === `${label}${lev}`);
+        const j = own[k];
         if (j === undefined) rows.push({ term: label, level: lev, coef: "", n: count(k), estimate: 1, lower: NaN, upper: NaN, pValue: NaN, reference: true });
         else rows.push(row(j, lev, count(k)));
       });
-    } else for (const j of cols) rows.push(row(j, cols.length === 1 ? "" : fit.coefNames[j]!.slice(label.length), nAll));
+    } else for (const j of cols) rows.push(row(j, cols.length === 1 && fv?.kind !== "factor" ? "" : levelOf(label, fit.coefNames[j]!), nAll));
   });
   return {
     /** The data layers to draw. */

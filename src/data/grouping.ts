@@ -98,7 +98,7 @@ const isLabelArray = (v: unknown): v is GroupingLabels => Array.isArray(v) || v 
 
 /** One array of labels, or an array of such arrays (one per factor), as a list of factors' labels */
 function labelLists(index: GroupingLabels | readonly GroupingLabels[]): GroupingLabels[] {
-  if (index instanceof Float64Array) return [index];
+  index = plainArrays(index);
   if (!Array.isArray(index)) throw new TypeError("the group labels must be an array or an array of arrays");
   if (index.length > 0 && index.every(isLabelArray)) return [...(index as readonly GroupingLabels[])];
   if (index.some(isLabelArray)) throw new TypeError("the group labels must be an array or an array of arrays");
@@ -248,7 +248,8 @@ export interface SplitOptions {
 /** The rows of a data frame, each column keeping its kind (array or Float64Array) */
 function rowsOf(data: DataFrame, rows: readonly number[]): DataFrame {
   const out: DataFrame = {};
-  for (const [name, col] of Object.entries(data)) {
+  for (const [name, given] of Object.entries(data)) {
+    const col = float64Column(given);
     // (addColumn: a column named "__proto__" stays an own column; issue #35)
     addColumn(out, name, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!));
   }
@@ -259,7 +260,7 @@ function rowCount(data: DataFrame): number {
   const cols = Object.values(data);
   const n = cols[0]?.length ?? 0;
   for (const [name, col] of Object.entries(data)) {
-    if (!isLabelArray(col)) throw new TypeError(`column '${name}' must be an array`);
+    if (!isLabelArray(float64Column(col))) throw new TypeError(`column '${name}' must be an array`);
     if (col.length !== n) throw new RangeError(`the columns of the data frame have different lengths (found for '${name}')`);
   }
   return n;
@@ -344,13 +345,15 @@ function numericColumn(name: string, col: DataFrame[string] | undefined): number
   if (!isLabelArray(col) && !ArrayBuffer.isView(col)) throw new TypeError(`column '${name}' must be an array`);
   return Array.from(col as ArrayLike<Label>, (v) => {
     if (v === null) return NaN;
+    // ("" and undefined are missing too, as in the formulas of the tests)
+    if ((v as unknown) === "" || v === undefined) return NaN;
     if (typeof v !== "number") throw new TypeError(`column '${name}' to summarise must be numeric`);
     return v;
   });
 }
 
 function labelColumn(data: DataFrame, name: string): GroupingLabels {
-  const col = Object.prototype.hasOwnProperty.call(data, name) ? data[name] : undefined;
+  const col = float64Column(Object.prototype.hasOwnProperty.call(data, name) ? data[name] : undefined);
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
   if (!isLabelArray(col)) throw new TypeError(`column '${name}' must be an array`);
   return col;

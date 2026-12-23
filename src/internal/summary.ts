@@ -345,6 +345,9 @@ function meanOfFinite(x: Values): DD {
   const b = boundedSum(x);
   const m = b.shift !== 0 ? scaledMean(x) : meanFromSum(x, [b.hi, b.lo]);
   if (b.lost > 0 && mayMissMean(b, m, n)) return exactMean(x);
+  // The sum itself exact, but the correction by the deviations lost some of them (values of 1e308 that cancel beside
+  // small ones): the mean then differs from the quotient of the sum
+  if (b.lost === 0 && b.shift === 0 && ddDivNum([b.hi, b.lo], n)[0] !== m[0]) return exactMean(x);
   return m;
 }
 
