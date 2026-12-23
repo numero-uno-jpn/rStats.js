@@ -8,3 +8,7 @@ infinitesimal jackknife of S is 0.1094). ctype does not change a stype 1 curve: 
 stype and ctype, and the limits are those of ctype 1. Test by the numeric derivative in the weights:
 test/fix1492-surv2-survfit.test.ts. D0633 must be changed: its statement that stype 1 takes the log-scale interval from
 the unscaled KM influence, and the public stdErr, no longer hold.
+
+## btm with random player effects: contests without an outcome
+BTm stops on a missing outcome with random effects (fuzz1351-regression-btm case BTm#61); rStats.js leaves out the
+contests without an outcome or without a win on either side, as its fit without random effects does.

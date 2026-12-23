@@ -85,6 +85,13 @@ const separated = (c: FuzzCase): boolean => fitWarns(c, /data may be separated/)
 const bothStopped = (c: FuzzCase): boolean => fitWarns(c, /algorithm did not converge/) && (c.fn !== "BTm" || (c.r.warnings ?? []).some((w) => /did not converge/.test(w)));
 const saturated = (c: FuzzCase): boolean => fitWarns(c, /Player ability saturated/);
 const random = (c: FuzzCase): boolean => /\(1 \| \.\.\)/.test(String(c.opts.formula ?? ""));
+/** A contest without a win on either side (or with a missing count) */
+const noOutcome = (c: FuzzCase): boolean => {
+  const data = c.input as Any;
+  if (data.result !== undefined) return nums(data.result).some(Number.isNaN);
+  const w1 = nums(data.win1), w2 = nums(data.win2);
+  return w1.some((w, i) => !(w + w2[i]! > 0));
+};
 /** The largest difference of the numbers of the fields from R's: relative, or absolute for the fields `abs` */
 const relDiff = (c: FuzzCase, fields: readonly string[], abs: readonly string[] = []): number => {
   const js = CALLS[c.fn]!.call(c.input, c.opts) as Any;
@@ -96,6 +103,7 @@ const relDiff = (c: FuzzCase, fields: readonly string[], abs: readonly string[] 
   return m;
 };
 const KNOWN: KnownFuzz[] = [
+  { fn: "BTm", when: (c) => random(c) && c.r.error !== undefined && noOutcome(c), reason: "D-new (fix1492 D2, C2 cat F7): random player effects with a contest that has no outcome: BTm stops on the missing outcome; rStats.js leaves the contest out, as its fit without random effects does" },
   // ---- covariates that saturate the abilities (players of the contests at most the covariates + 1) ----
   ...["BTm", "BTabilities", "qvcalc"].map((fn): KnownFuzz => ({ fn, when: (c) => saturated(c) && random(c), reason: "D1193 (NEW-btm-1): random player effects where the covariates saturate the abilities: BTm reports sigma 0.1 (its value without a fit; rStats.js NaN, the glm's fit), BTabilities' variances with that sigma, and fails where x is far from 1 (\"the leading minor of order 1 is not positive\") or in qvcalc (\"no valid set of coefficients has been found\"); experiments/check1351-p3s-btmsat1.txt" })),
   // ---- separation (D0104): rStats.js warns, both stop where the iterations stop ----

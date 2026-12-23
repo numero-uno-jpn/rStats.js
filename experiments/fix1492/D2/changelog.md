@@ -1,1 +1,2 @@
 - survfit: robust variance with ctype 2 and stype 1 returned stdErr = S times the jackknife se and log limits from the survival-scale se; now the se of ctype 1 (the same curve) and its limits.
+- btm with random effects: a contest with a missing outcome or no win on either side made the fit NaN or throw "separated"; it is left out.
