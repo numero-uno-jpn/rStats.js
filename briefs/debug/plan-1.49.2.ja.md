@@ -62,3 +62,7 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 塊 B (12-23): 大半が済み (f946b9214 まで)。1.49.1 との比較 約 7,000 件で違いは 1 件だけ (epiSssupc の文書の例: 0.850 → 7.5e-6。平均が同じ 2 群で「5 以上優れる」と言える確率なので、直した後が正しい)。残りは B2 のエージェント。icc の平均の区間 (H5-6) は被覆率を比べ、今のまま (experiments/fix1492/checks/icc-average-coverage.mjs)。
 - 塊 D (12-23): 済み (dev/fix-1.49.2-d)。1.49.1 との比較 約 7,000 件で、変わった数値は trimfill の tau2 の上限だけ (0.005114 → 0.005130。元の当てはめの区間の方法 (J) を受け継ぐ直し)、ほかは足した欄。新しい試験 393 件のうち 141 件が直す前のコードで落ちることを確かめた (残りは、もとから正しい組み合わせ)。netmeta の欠けた比較はエラーに (D1346 は差異から消す)。残り: fuzzCoverage の因子の表を統合の後に作り直す。
 - C2 は fix1492d (dev/fix-1.49.2-d に dev/fix-1.49.2 を取り込んだもの、7309bf911) で始めた (12-23)。
+- 未確認の所の検証 2 (experiments/review2/unverified/models2.md、12-23)。行き先:
+  - C2 (依頼済み): N2 survfit の ctype 2 の頑健 SE (重大、再現済み)、N5 crr の遅さ、N9 coxphResiduals の極端な尺度。
+  - **D2 (塊 D の後に見つかった分、未着手)**: N1 rmaMv の UN・HCS・HAR が最大に届かず止まる (重大、再現済み: REML -55.548 対 -53.893)、N3 metainf・metacum・trimfill が nullEffect を落とす (重大、再現済み: p 0.377 が 0)、N4 知らない選択肢 (D で直した分を除いた残りを確かめる)、N10 baujat の studlab、N11 netconnection の長さ。
+  - C3: N6 boxCoxLambda、N7 bizdays などの frequency、N8 findfrequency、疑い N12 (caCoord)・N13 (NYSE の休場日)。
