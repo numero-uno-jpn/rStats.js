@@ -117,13 +117,16 @@ function aovGroups(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): Lm
   // 1.44.3 (T1): one sample with labels is fitted in the input order, with its missing values and labels as missing
   // rows (as aov("y ~ g") and R's aov(x ~ g)): sorted by group, residuals[i] was not the residual of x[i] and the rows
   // left out had no trace in rows, inputRowCount and naAction
+  // the labels as the levels, to make a factor of numeric labels in their order. Not where "" is a label (which `levels`
+  // refuses): the labels are all text there, and the formula's own order, by code point, is the same
+  const order = labels.includes("") ? {} : { levels: { g: labels } };
   if (g !== undefined) {
     // (dataUsage: the rows of x and g with their groups, 1.46.0, as the other tests of groups)
-    return attachUsage(aovFormula("y ~ g", { y: Array.from(x as Sample), g: factorLabels(g) }, { levels: { g: labels } }) as LmFormulaResult, usage);
+    return attachUsage(aovFormula("y ~ g", { y: Array.from(x as Sample), g: factorLabels(g) }, order) as LmFormulaResult, usage);
   }
   const y = groups.flat();
   const gs = groups.flatMap((s, i) => s.map(() => labels[i]!));
-  return attachUsage(aovFormula("y ~ g", { y, g: gs }, { levels: { g: labels } }) as LmFormulaResult, usage);
+  return attachUsage(aovFormula("y ~ g", { y, g: gs }, order) as LmFormulaResult, usage);
 }
 
 /** The one-way ANOVA table from groups (for leveneTest) */
