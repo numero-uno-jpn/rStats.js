@@ -328,7 +328,9 @@ function profileIntervals(
         const place = Number.isNaN(limit) ? estimate + direction * scale : limit;
         const f = profile(place);
         const searched = at(place, true);
-        if (!(searched < f - 1e-6)) return limit;
+        // (or the profile fell during the search for the limit: it is then not where the level is crossed)
+        const inside = place === limit && Math.abs(limit) !== 1 && limit !== 0 && searched < cutoff - 1e-4;
+        if (!(searched < f - 1e-6) && !inside) return limit;
         pointCache.clear();
         pointCache.set(estimate, dHat);
         pointCache.set(place, searched);

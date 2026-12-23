@@ -59,10 +59,11 @@ export function lmerProfile(s: MixedModelStructure, theta: readonly number[], si
         n.structure.x.forEach((row, i) => (own[i]! -= c * row[j]!));
       }
     }
-    const hat = toNormalised(rest, n, theta);
+    // (and lme4's start, from which lmer's first minimisation goes)
+    const [hat, first] = [theta, s.theta].map((t) => toNormalised(rest, n, t)) as [number[], number[]];
     return (value) => {
       const structure = { ...n.structure, y: s.y.map((y, i) => y - own[i]! * (value - origin)) };
-      const e = globalMinimum(structure, undefined, [hat, ...kept]);
+      const e = globalMinimum(structure, undefined, [hat, first, ...kept]);
       if (e === undefined) return Infinity;
       keep(e.theta);
       return e.f;
@@ -71,14 +72,14 @@ export function lmerProfile(s: MixedModelStructure, theta: readonly number[], si
   if (target.kind === "cor") return correlationProfile(s, theta, sigma, target);
   const n = normalised(s);
   const parts = criterionParts(n.structure, false);
-  const hat = toNormalised(s, n, theta);
+  const [hat, first] = [theta, s.theta].map((t) => toNormalised(s, n, t)) as [number[], number[]];
   const row = target.kind === "sd" ? inverseRow(n.bases[target.term], s.terms[target.term]!.columns.length, target.row) : [];
   return (value) => {
     const v = Math.max(value, NEAR_ZERO * scale);
     const own: Target = target.kind === "sigma" ? { kind: "sigma", value: v } : { kind: "sd", value: v, term: target.term, row };
     // (sigma = v / |row T|: the same groups' standard deviations with another sigma)
     const starts = target.kind === "sigma" ? [hat.map((t) => (t * sigma) / v)] : [];
-    const e = globalMinimum(n.structure, own, [hat, ...starts, ...kept], parts);
+    const e = globalMinimum(n.structure, own, [hat, first, ...starts, ...kept], parts);
     if (e === undefined) return Infinity;
     keep(e.theta);
     return e.f;
@@ -143,7 +144,7 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
   const far = nc === 2 && Math.abs(m) > r[1]![1]!;
   const heldRows = correlation ? 2 : 1;
   // (beside an effect of standard deviation 0 the other of two has one parameter, not a row of two)
-  const nil = nc === 2 && !correlation ? 2 * NEAR_ZERO * sizeOf(given, target.term, target.row, 1) : -1;
+  const nil = nc === 2 && !correlation ? 2 * NEAR_ZERO * sizeOf(given, target.term, target.row, 1) : -Infinity;
   /** The rows of T that are free, in the units of the basis, and the other terms */
   const tail = [...lower.flatMap((line, i) => (i < heldRows ? [] : line.slice(0, i + 1).map((w) => w * r[i]![i]!))), ...others.map((j) => hat[j]!)];
   /** R T at the coordinates, a polynomial of degree 2 in them, and the number of coordinates it takes */
@@ -196,7 +197,9 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
     if (nc !== 2) return [own, ...[0.3, 3].map((c) => own.map((v, j) => c * (v || (j % 2 ? 0.1 : 0.3))))];
     const rest = own.slice(2);
     if (value <= nil) return [Math.hypot(tail[0]!, tail[1]!), 0.1, 1, 4].map((v) => [v, ...rest]);
-    return [own, ...[-2, -0.5, 0, 0.5, 2].flatMap((a) => [0.1, 1].map((b) => [a, b, ...rest])), ...(rest.length === 0 ? [] : [own.map((v, j) => (j < 2 ? v : 3 * (v || 0.3)))])];
+    // (the last: the other effect nearly proportional to this one, of its size, however large that is)
+    const large = r[0]![0]! * value;
+    return [own, ...[-2, -0.5, 0, 0.5, 2].flatMap((a) => [0.1, 1].map((b) => [a, b, ...rest])), ...[-1, -0.3, 0.3, 1].map((c) => [c * large, 0.1, ...rest]), ...(rest.length === 0 ? [] : [own.map((v, j) => (j < 2 ? v : 3 * (v || 0.3)))])];
   };
   // With M = R T and L = M Q its lower triangle, Q a rotation: dL = dM Q + L A for the antisymmetric A that keeps L a triangle
   const gradient = (x: readonly number[], value: number, g: readonly number[]): number[] => {

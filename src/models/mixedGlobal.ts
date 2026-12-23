@@ -456,18 +456,20 @@ export function lowerMinimum(
   const see = (e: { theta: number[]; f: number }): void => { seen.push({ theta: sameSign(e.theta), f: e.f }); };
   if (known !== undefined) see({ theta: [...known.theta], f: known.f });
   // (the lowest of each kind of point: the lowest of all are often of one minimum)
-  const points = [...starts.map((t) => [[...t]]), ...searchPoints(s)].flatMap((kind) => {
+  const lowestOf = (kinds: readonly (readonly number[][])[]): { theta: number[]; f: number }[] => kinds.flatMap((kind) => {
     let lowest: { theta: number[]; f: number } | undefined;
     for (const theta of kind) {
       const f = criterion(theta, false)?.f;
       if (f !== undefined && Number.isFinite(f) && !(f >= (lowest?.f ?? Infinity))) lowest = { theta, f };
     }
     return lowest === undefined ? [] : [lowest];
-  });
-  points.sort((a, b) => a.f - b.f);
-  let best = known === undefined ? undefined : { theta: [...known.theta], f: known.f };
+  }).sort((a, b) => a.f - b.f);
   const several = s.terms.some((t) => t.group !== s.terms[0]!.group);
-  for (const p of points.slice(0, isSmall(s) ? DESCENTS_SMALL : several && s.y.length > LARGE ? DESCENTS_LARGE : DESCENTS)) {
+  const descents = isSmall(s) ? DESCENTS_SMALL : several && s.y.length > LARGE ? DESCENTS_LARGE : DESCENTS;
+  // (the given starts all, whatever their criterion)
+  const points = [...lowestOf(starts.map((t) => [[...t]])), ...lowestOf(searchPoints(s)).slice(0, descents)];
+  let best = known === undefined ? undefined : { theta: [...known.theta], f: known.f };
+  for (const p of points) {
     const e = descend(criterion, p.theta, seen, sameSign);
     // (a point on the way to infinity is no minimum)
     if (e === undefined || (!bounded && (e.theta.some((v) => Math.abs(v) > LARGEST) || !((criterion(e.theta.map((v) => 30 * v), false)?.f ?? Infinity) > e.f + clearly(e.f))))) continue;

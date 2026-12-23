@@ -563,9 +563,9 @@ export function glmerFixedProfile(fit: GlmerResult, column: number): Profile {
     if (search || found === undefined) {
       const whole = at(value, true, [theta]);
       if (whole !== undefined && !(whole.f >= (found?.f ?? Infinity) - 1e-6)) {
-        others.push(whole.theta);
         found = whole;
       }
+      if (search && found !== undefined) others.push(found.theta);
     }
     if (found === undefined) return Infinity;
     last = found.theta;
@@ -612,9 +612,10 @@ export function glmerVarianceProfile(fit: GlmerResult, target: Extract<ProfileTa
     if (search || found === undefined) {
       const whole = minimum(value, held.starts(value), true);
       if (whole !== undefined && !(whole.f >= (found?.f ?? Infinity) - 1e-6)) {
-        if (last !== undefined) others.push(whole.theta);
         found = whole;
       }
+      // (kept: the points of the next search for the limit start from it too)
+      if (search && found !== undefined) others.push(found.theta);
     }
     if (found !== undefined) last = found.theta;
     return Math.min(withoutOne(), found?.f ?? Infinity);
