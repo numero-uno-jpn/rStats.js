@@ -2073,7 +2073,6 @@
       "test/fix1492-meta2-zerov.test.ts",
       "test/fix1492-metareg.test.ts",
       "test/fix1492-offset.test.ts",
-      "test/fix1492-review-meta.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/formatB2146-stage3.test.ts",

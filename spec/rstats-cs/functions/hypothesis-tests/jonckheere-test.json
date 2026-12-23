@@ -155,7 +155,7 @@
                 "type": "level-list",
                 "required": false,
                 "tsType": "readonly LevelValue[]",
-                "description": "The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point). Matched by their\ntext, as R's `factor(g, levels = ...)` (a boolean as \"TRUE\" / \"FALSE\").",
+                "description": "The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point). Matched by their\ntext, as R's `factor(g, levels = ...)` (a boolean as \"TRUE\" / \"FALSE\"); with levels a row with the empty string as\nits label is missing.",
                 "conditional": "always",
                 "constraints": [],
                 "typeParameters": {
@@ -804,6 +804,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fix1492-sample-forms.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-tests-htestAprop.test.ts",

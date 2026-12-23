@@ -987,7 +987,7 @@ export function coxph(
     options: { ...options },
     nInput: time.length,
     ...(options.cluster === undefined ? {} : { cluster: options.cluster.slice() }),
-    ...(options.start === undefined || options.id === undefined ? {} : { id: options.id.slice() }),
+    ...(options.id === undefined ? {} : { id: options.id.slice() }),
   };
   return reported("coxph", fit);
 }
@@ -1326,8 +1326,8 @@ function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormula
     ...(offset === undefined ? {} : { offset }),
     ...(f.cluster === undefined ? {} : { cluster: f.cluster }),
     ...(f.clusterLevels === undefined ? {} : { clusterLevels: f.clusterLevels }),
-    // (as the matrix form: the ids for collapse with counting process data)
-    ...(f.start === undefined || f.id === undefined ? {} : { id: f.id }),
+    // (as the matrix form: the ids for collapse)
+    ...(f.id === undefined ? {} : { id: f.id }),
   };
   return reported("coxph", attachSurvInfo(out, f));
 }

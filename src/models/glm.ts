@@ -405,6 +405,15 @@ const DEVIANCE_UNIT_LIMIT = 20;
 
 /** The change of the linear predictor in the last iteration above which a converged fit is reported separated */
 const SEPARATION_STEP = 0.1;
+/**
+ * The scale on which a linear predictor that goes to infinity moves by about 1 per iteration: eta itself, but for the
+ * complementary log-log link towards a probability of 1, 1 - exp(-exp(eta)), exp(eta) (eta moves by exp(-eta) only, 0.03
+ * where the deviance settles, so that a group whose responses are all 1 went unreported: 1.49.2). From exp(eta) = 40 on,
+ * where the deviance (exp(-40)) has long settled, eta again: a finite predictor of 7 moves by less than rounding there
+ */
+const CLOGLOG_SETTLED = Math.log(40);
+const separationScale = (link: string, eta: number): number =>
+  link !== "cloglog" || eta <= 0 ? eta : eta <= CLOGLOG_SETTLED ? Math.expm1(eta) : 39 + eta - CLOGLOG_SETTLED;
 /** The links whose linear predictor has no units (it goes to an infinite limit on separated data) */
 const UNITLESS_ETA = new Set(["logit", "probit", "cauchit", "cloglog", "loglog", "log"]);
 
@@ -595,7 +604,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         // inverse, sqrt and power links eta has the response's units (a response near 1e8: its last step of 0.1 is
         // rounding; 1.35.1 BUG-reg-14) and no such limit: the step is taken relative to the largest |eta|
         let moved = 0, size = 0;
-        for (let i = 0; i < n; i++) if (used[i]) { moved = Math.max(moved, Math.abs(eta[i]! - etaBefore[i]!)); size = Math.max(size, Math.abs(etaBefore[i]!)); }
+        for (let i = 0; i < n; i++) if (used[i]) { moved = Math.max(moved, Math.abs(separationScale(fam.name, eta[i]!) - separationScale(fam.name, etaBefore[i]!))); size = Math.max(size, Math.abs(etaBefore[i]!)); }
         if (moved > SEPARATION_STEP * (UNITLESS_ETA.has(fam.name) ? 1 : Math.max(1, size))) {
           warnings.add("glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)");
         }
@@ -945,6 +954,7 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   withUsedRows(fit.usedRows, out);
   const info = formulaModelInfo(parsed, d, data, contrasts);
   if (typeof options.offset === "string") info.offsetColumn = options.offset;
+  else if (options.offset !== undefined) info.offsetArray = true;
   return attachFormulaInfo(recordNaAction(reported("glm", setInputRowCount(out, nAll)), na, rows, nAll, sink), info);
 }
 
@@ -1532,7 +1542,10 @@ export interface GlmPredictOptions {
    * offset column if the fit's offset named one, are evaluated on it).
    */
   newdata?: MatrixInput | Sample | DataFrame;
-  /** Offset for `newdata` (added to the formula's offsets for a data frame). Default 0. RangeError without `newdata`. */
+  /**
+   * Offset for `newdata` (added to the formula's offsets for a data frame). Default 0; required when the fit's offset was
+   * given as an array other than 0, or when a fit with an offset is given a matrix (a RangeError without it). RangeError without `newdata`.
+   */
   newoffset?: Sample;
   /** `"link"` (default; the linear predictor) or `"response"` (the mean). */
   type?: "link" | "response";
@@ -1582,6 +1595,13 @@ export function glmPredict(
   let X: number[][];
   let eta: number[];
   let frameWarnings: string[] = [];
+  // an offset given to the fit as an array has no values for new rows, nor has any offset for new rows given as a matrix
+  // (geePredict and glmnetPredict stop alike; 1.49.2: it was taken as 0 silently, the log exposure of a rate model say)
+  const info = formulaInfoOf(given);
+  if (options.newdata !== undefined && options.newoffset === undefined && given.model.offset.some((o) => o !== 0)
+    && (isDataFrame(options.newdata) ? info?.offsetArray === true : true)) {
+    throw new RangeError("newoffset is required with newdata: the fit has an offset, whose values for the new rows are not known");
+  }
   if (options.newdata === undefined) {
     if (options.newoffset !== undefined) throw new RangeError("newoffset is the offset of newdata: give newdata with it");
     X = fit.model.x;
@@ -1589,7 +1609,6 @@ export function glmPredict(
   } else if (isDataFrame(options.newdata)) {
     // a fit from a formula: the model matrix of the new data (its calls reuse the fit's state, R's safe prediction),
     // the offset() terms and an offset column evaluated on the new data, plus newoffset
-    const info = formulaInfoOf(given);
     if (info === undefined) throw new TypeError("newdata as a data frame needs a fit from a formula");
     const pm = predictionMatrix(info, options.newdata);
     frameWarnings = pm.warnings;

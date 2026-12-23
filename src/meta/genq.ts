@@ -52,13 +52,24 @@ export function pWeightedChisq(q0: number, lambda0: readonly number[]): number {
       total += ck * F; csum += ck;
       if (Math.abs(1 - csum) < 1e-16 && Math.abs(ck) < 1e-18) break;
     }
-    return Math.min(1, Math.max(0, total));
+    // K follows from rho alone, but the coefficients (they sum to 1) sit at a k that grows with the number of weights:
+    // the series is taken only where the terms left out, at most about |1 - csum| F, are negligible and c_0 has not
+    // underflowed; otherwise the integral, in units of the sum's standard deviation so that its narrow integrand is found
+    if (c[0]! > 1e-280 && (Math.abs(1 - csum) <= 1e-10 || Math.abs(1 - csum) * F <= 1e-15))
+      return Math.min(1, Math.max(0, total));
+    return imhof(q, lam, 1 / Math.sqrt(sum(lam.map((l) => l * l))));
   }
-  const f = (u: number): number => {
-    if (u === 0) return 0.5 * (sum(lam) - q);
+  return imhof(q, lam, 1);
+}
+
+/** Imhof's (1961) integral for {@link pWeightedChisq}, over u / `unit`. */
+function imhof(q: number, lam: readonly number[], unit: number): number {
+  const f = (t: number): number => {
+    if (t === 0) return 0.5 * (sum(lam) - q) * unit;
+    const u = t * unit;
     let th = 0, lr = 0;
     for (const l of lam) { th += Math.atan(l * u); lr += Math.log1p(l * l * u * u); }
-    return Math.sin(0.5 * th - 0.5 * q * u) / (u * Math.exp(0.25 * lr));
+    return Math.sin(0.5 * th - 0.5 * q * u) / (t * Math.exp(0.25 * lr));
   };
   const res = integrate(f, 0, Infinity, { relTol: 1e-10, subdivisions: 5000, stopOnError: false });
   return Math.min(1, Math.max(0, 0.5 - res.value / Math.PI));

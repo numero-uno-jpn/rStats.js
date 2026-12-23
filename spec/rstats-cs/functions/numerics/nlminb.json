@@ -1283,8 +1283,7 @@
       "test/guide09.test.ts",
       "test/optim131edge.test.ts",
       "test/optim131nlminb.test.ts",
-      "test/review1444.test.ts",
-      "test/zz-d.test.ts"
+      "test/review1444.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

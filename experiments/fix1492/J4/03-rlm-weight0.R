@@ -1,0 +1,13 @@
+# R5 again: the weights as columns of the data (02's wrapper hid them from rlm)
+options(warn = 1)
+show <- function(tag, e) { r <- tryCatch(e, error = function(x) paste("ERROR", conditionMessage(x))); cat("##", tag, "\n"); print(r, digits = 10) }
+library(MASS)
+x <- 1:10; y <- c(2.1,3.9,6.3,7.8,10.4,11.9,14.6,15.7,18.2,25)
+d <- data.frame(x = c(x, 3,5,7,8,2,4), y = c(y, 50,0,1,2,3,4), w = rep(c(1, 0), c(10, 6)))
+g <- function(r) list(coef = summary(r)$coefficients, s = r$s, stddev = summary(r)$stddev, w = r$w, df = summary(r)$df)
+show("inv, 6 rows of weight 0", g(rlm(y ~ x, d, weights = w)))
+show("case, 6 rows of weight 0", g(rlm(y ~ x, d, weights = w, wt.method = "case")))
+show("inv proposal 2, 6 rows of weight 0", g(rlm(y ~ x, d, weights = w, scale.est = "proposal 2")))
+show("inv proposal 2 Huber, 6 rows of weight 0", g(rlm(y ~ x, d, weights = w, scale.est = "Huber")))
+show("MM 6 rows of weight 0", { set.seed(1); g(rlm(y ~ x, d, weights = w, method = "MM")) })
+show("inv, 6 rows of weight 1e-12", g(rlm(y ~ x, d, weights = pmax(w, 1e-12))))

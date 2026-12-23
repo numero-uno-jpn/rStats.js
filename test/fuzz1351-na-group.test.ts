@@ -3,6 +3,7 @@
 // experiments/fuzz1351-na-group.R, the arrays briefs/check-1.35.1/arrays/fuzz1351-na-group.json). R's missing label is
 // NA; rStats.js's is null, NaN or undefined (the case's naKind), in the (x, g) forms and in the data frames of the
 // formula forms. Each field within 1e-6 (relative above 1); R's warnings are not compared (design rule 1).
+import { FLIGNER_TIES, flignerSplitTies, groupsOf } from "./helpers/exactRanks.js";
 import { describe, expect, it } from "vitest";
 import * as R from "../src/api-reference.js";
 import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
@@ -137,6 +138,14 @@ const dunnettTwice = (c: FuzzCase): boolean => {
   });
 };
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "fligner.test",
+    when: (c) => {
+      const d = data(c.input);
+      return flignerSplitTies(groupsOf(d.x, d.g), nums((c.r.value as Any)?.statistic)[0]!, A.flignerTest(d.x, d.g).statistic);
+    },
+    reason: FLIGNER_TIES,
+  },
   { fn: "dunnettTest", when: dunnettTwice, reason: "1.49.2 (review r3 F1, r-bug): PMCMRplus' two-sided p-values are min(1, 2 P(max T >= |t|)); rStats.js's are P(max |T| >= |t|), as multcomp (experiments/fix1492/I/dunnett.out)" },
   {
     fn: "JonckheereTerpstraTest",

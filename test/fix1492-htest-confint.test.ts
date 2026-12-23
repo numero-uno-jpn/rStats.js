@@ -22,14 +22,11 @@ const quietly = <T>(f: () => T): { value: T; warnings: string[] } => {
 };
 
 describe("free1wayConfint where a limit does not exist", () => {
-  it("cloglog, permutation: the statistic levels off at 2.47, so there is no upper limit", () => {
+  it("cloglog, permutation: the statistic has a limit on both sides (it levelled off at 2.47 before 1.49.2)", () => {
     const fit = free1way(v, g, { link: "cloglog" });
-    for (const m of [12, 20, 50, 100]) expect(statistic(fit, "Permutation", m)).toBeLessThan(2.5);
-    for (const level of [0.95, 0.9]) {
-      const { value, warnings } = quietly(() => free1wayConfint(fit, { level }));
-      expect(value[0]).toEqual([NaN, NaN]);
-      expect(warnings.join()).toMatch(/failed to compute confidence interval/);
-    }
+    const { value, warnings } = quietly(() => free1wayConfint(fit));
+    expect(value[0]!.every(Number.isFinite)).toBe(true);
+    expect(warnings).toEqual([]);
   });
   it.each(["logit", "probit", "cloglog", "loglog"] as const)("%s: every finite limit solves its equation", (link) => {
     const fit = free1way(v, g, { link });

@@ -1,0 +1,21 @@
+# Changes of block J5
+
+- wilcoxTest, pairwiseWilcoxTest: differences (x - y, x - mu) equal up to floating-point rounding were ranked as different, so p changed with the unit of the data (paired one-decimal data p 0.0410, times 10 as integers 0.0332). Now ties: 0.0332 in both. `digitsRank: Infinity` gives R's ranks.
+- wilcoxTOST: the same, also in the rank-biserial correlation (p 0.0402, now 0.0168 as for the integers); new option `digitsRank`.
+- flignerTest: the same for deviations from the median (3.506, p 0.173; now 3.316, p 0.191). All deviations equal: statistic Infinity, p 0; now NaN.
+- quadeTest: the same for the ranges of the blocks (F 0.537, p 0.604; now 0.775, p 0.493).
+- ansariTest: the exact interval takes ratios equal up to rounding as ties.
+- leveneTest: groups with equal deviations in decimals gave F = 1, p 0.46 from rounding; now NaN (or Infinity) as in whole units.
+- tTOST, tsumTOST (glass, smdCi "nct" or "goulet"): the interval of Glass's delta was wrong for unequal SDs and could exclude the estimate (0.999 [0.372, 0.521]; now [0.831, 1.167]). Paired: it ignored the correlation (r 0.9, n 30: [0.607, 1.327]; now [0.722, 1.216]). The df are those of the SD used (n - 1).
+- tTest, tost, tTOST, logTOST, cohensD (paired): differences constant up to rounding gave t = 1.5e14 or a meaningless p; now the error "data are essentially constant", as in whole units (cohensD: as in whole units).
+- pearsonTest: values equal to the mean changed their class with the unit for an even number of classes (P 10.27, p 0.016; now 3.73, p 0.292).
+- bootTTOST: resamples with the observed statistic were counted by rounding (two-sided p 0.857 in whole units, 0.947 in tenths; now 0.857 in both).
+- shapiroTest: W lost digits for data far from 0 (0.84644910 for 0.84586525 at an origin of 1e15); now the same at every origin.
+- bartlettTest, TukeyHSD: a warning when every group is constant (NaN without one before).
+- shirleyWilliamsTest ("boot"): permutations with the observed statistic were left out where rounding put them below it (p 0.0764, now 0.0862; exact 0.0875).
+- dunnTest with levels: chi2 counted the rows with the missing label "" as a group (10.38; now 7.2).
+- chisqTest (simulatePValue): p 0.0005 for a NaN statistic; now NaN.
+- pairwisePropTest: a pair with no success (or no failure) stopped the whole table; now NaN for that pair, with a warning.
+- propTest, two groups with p: the continuity correction exceeded the distance (X-squared 0.15 for a perfect fit; now 0, p 1).
+- frdAllPairsConoverTest, frdManyOneNemenyiTest, pageTest: typed-array labels in the long form were refused.
+- jonckheereTest with levels: the label "" was an error; now missing, as in the other tests.

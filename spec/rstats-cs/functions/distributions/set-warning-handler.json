@@ -173,6 +173,8 @@
       "test/emmRegridSigma.test.ts",
       "test/fix1492-htest-confint.test.ts",
       "test/fix1492-mv-review.test.ts",
+      "test/fix1492-review-htest2.test.ts",
+      "test/fix1492-review-ranks.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz135-emmixed.test.ts",
       "test/fuzz135-meta.test.ts",

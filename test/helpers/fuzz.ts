@@ -74,6 +74,11 @@ export interface FuzzCall {
    * read as numbers, as every other recorded vector (1.35.1 P3).
    */
   keepStrings?: boolean;
+  /**
+   * Indices of cases whose computed differences tie up to rounding (1.49.2: ties by default, R ranks them as computed):
+   * called with digitsRank: Infinity, R's ranks. A case that agrees with R without it is reported.
+   */
+  rankedAsComputed?: readonly number[];
 }
 
 /**
@@ -446,6 +451,10 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       counts[c.fn] = (counts[c.fn] ?? 0) + 1;
       const options = typeof f.options === "function" ? f.options(c) : f.options;
       const r = f.prepareR === undefined ? c.r : f.prepareR(c);
+      if (f.rankedAsComputed?.includes(i)) {
+        if (f.map === undefined && compareCall(r, () => f.call(c.input, camelOptions(c.opts, f.keepStrings)), options).length === 0) unexpected.push(`${label(c, i)}: no longer needs rankedAsComputed`);
+        c = { ...c, opts: { ...c.opts, "digits.rank": Infinity } };
+      }
       const bad = f.relTol !== undefined
         ? compareRelative(r, () => f.call(c.input, camelOptions(c.opts, f.keepStrings)), f.relTol, options)
         : f.normTol !== undefined

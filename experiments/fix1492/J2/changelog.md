@@ -1,0 +1,13 @@
+- `survreg`, `tobit`: with covariates of very different units (x of 15000 to 60000, or of 0.001 to 0.003 beside a response of spread 200) log(scale) or the covariate was dropped as aliased: wrong scale, standard errors, log-likelihood or a NaN slope, without a warning. They now do not depend on a covariate's unit.
+- `survreg`: a NaN cluster label made the row a cluster of its own (null was an error); the row is now left out, as in the formula form and `coxph`.
+- `coxphResiduals`: `collapse: true` on a right-censored fit with `id` was an error; it collapses by id.
+- `predictRmaMv` with a CR2 (`clubSandwich`) `robust`: every prediction used the intercept's degrees of freedom; each now has its own.
+- `pWeightedChisq` (`genqInterval`, the J, BJ and GENQ intervals of tau2, GENQ/GENQM estimates): with many unequal weights the probability was far too small (1e-8 for 0.51 with 300); it is now right.
+- `rmaGlmm` CM.EL (OR): with a large odds ratio and rare control events QE.Wld, QE.LRT and their p were NaN; they are computed.
+- `rmaGlmm` CM.EL ML with moderators: the search could stop short (slope off by up to 0.07 standard errors by the moderator's origin); it reaches the maximum.
+- `metaSubgroup`: a missing subgroup label was a subgroup of its own; now an error.
+- `discomb`, `netcomb`: an `inactive` naming no component was ignored; now an error.
+- `metacont` SMD: the standard error was 3 % off at 1e7 per group, 15 % at 1e8, the study dropped at 1e9.
+- `pairwise` MD: with an sd of 0 in one arm the standard error came from the other arm; now NaN, as R and `metacont`.
+- `free1wayConfint` PI, AUC, OVL: depended on `mu`; small logit shifts lost their digits; OVL of loglog/cloglog shifts beyond 8 was wrong (4e-6 for 8e-5); a `level` outside (0, 1) gave NaN.
+- `powerFree1wayTest`: a class of probability 0 gave too low a power or NaN (solved n 2); a fractional `allocRatio` could not be solved for n.

@@ -7,6 +7,7 @@
 // and Bates (1995) for adaptive Gauss-Hermite quadrature, and experiments/ordinal125-log.md.
 
 // generated: na-normalize.mjs (import)
+import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { chol, chol2inv } from "../linalg/chol.js";
@@ -26,7 +27,7 @@ import {
   CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkLogCdf, linkQuantile,
   logCategoryProbability, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold,
 } from "./clmCore.js";
-import { ordinalLrTable, type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
+import { independentColumns, ordinalLrTable, type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
 import { type NaActionOptions, type NaActionResult, padFields, withNaAction } from "./naAction.js";
 import { failBeforeFit, formulaMissing } from "./naFail.js";
 import { withoutNaAction } from "./naAction.js";
@@ -438,6 +439,158 @@ function thetaFromTau(s: MixedModelStructure, tau: readonly number[], scalarPath
   return theta;
 }
 
+/**
+ * The coordinates in which the random effects of one term are fitted: column c is (z_c - centre_c) / 2^exp_c, the centre
+ * taken out through the term's intercept. With b the effects of the columns as given, b* = T b, T = [[1, centre'],
+ * [0, diag(2^exp)]], so the term's covariance factor is the rotation to lower-triangular form of T^-1 L*.
+ */
+interface TermCoordinates { centre: number[]; exp: number[]; active: boolean }
+
+/** A covariate of a random slope whose middle is more than this many half-ranges from 0 is centred */
+const FAR_FROM_ZERO = 8;
+
+/**
+ * The structure on which the likelihood is searched, and the coordinates of each term. The search's steps and bounds of
+ * theta are absolute, so a slope is taken in a unit in which its covariate is about 1; and a covariate far from 0 (a
+ * year, 2015 to 2022) makes the term's intercept and slope nearly collinear, so it is centred where the term has the
+ * intercept that takes up the centre (an unstructured (1 + x | g) is the same model for x and x - c; `(0 + x | g)` is
+ * not, and is only scaled). Without such a covariate the structure is returned as it is.
+ */
+function searchStructure(s: MixedModelStructure): { structure: MixedModelStructure; coords: TermCoordinates[] } {
+  const z = s.z.slice();
+  let any = false;
+  const coords = s.terms.map((t): TermCoordinates => {
+    const k = t.columns.length, L = s.groups[t.group]!.levels.length;
+    const centre = new Array<number>(k).fill(0), exp = new Array<number>(k).fill(0);
+    const hasIntercept = t.columns[0] === "(Intercept)";
+    for (let c = hasIntercept ? 1 : 0; c < k; c++) {
+      const cols = Array.from({ length: L }, (_, g) => t.zOffset + g * k + c);
+      // (the entries of 0 are not in the sparse columns)
+      const entries = cols.reduce((m, j) => m + s.z[j]!.rows.length, 0);
+      let lo = entries < s.rows.length ? 0 : Infinity, hi = entries < s.rows.length ? 0 : -Infinity;
+      for (const j of cols) for (const v of s.z[j]!.values) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      const mid = lo / 2 + hi / 2, half = hi / 2 - lo / 2;
+      if (hasIntercept && half > 0 && Math.abs(mid) > FAR_FROM_ZERO * half) centre[c] = mid;
+      const size = Math.max(Math.abs(lo - centre[c]!), Math.abs(hi - centre[c]!));
+      if (size > 0 && Number.isFinite(size) && (size < 1 || size > 256)) exp[c] = Math.round(Math.log2(size));
+      if (centre[c] === 0 && exp[c] === 0) continue;
+      any = true;
+      cols.forEach((j, g) => {
+        const own = s.z[j]!;
+        if (centre[c] === 0) { z[j] = { rows: own.rows, values: own.values.map((v) => ldexp(v, -exp[c]!)) }; return; }
+        // (centred, a row of the level whose value was 0 has an entry too: the rows are those of the intercept's column)
+        const at = new Map(own.rows.map((r, i) => [r, own.values[i]!]));
+        const rows = s.z[t.zOffset + g * k]!.rows;
+        z[j] = { rows, values: rows.map((r) => ldexp((at.get(r) ?? 0) - centre[c]!, -exp[c]!)) };
+      });
+    }
+    return { centre, exp, active: centre.some((v) => v !== 0) || exp.some((v) => v !== 0) };
+  });
+  return any ? { structure: { ...s, z }, coords } : { structure: s, coords };
+}
+
+/** The k x k lower-triangular factor of a term from tau (its diagonal, then the entries below it by columns) */
+function factorOf(tau: readonly number[], k: number): number[][] {
+  const L = Array.from({ length: k }, () => new Array<number>(k).fill(0));
+  let pos = 0;
+  for (let d = 0; d < k; d++) L[d]![d] = tau[pos++]!;
+  for (let c = 0; c < k; c++) for (let r = c + 1; r < k; r++) L[r]![c] = tau[pos++]!;
+  return L;
+}
+
+/** The inverse of {@link factorOf} */
+function tauOfFactor(L: readonly (readonly number[])[]): number[] {
+  const k = L.length, out: number[] = [];
+  for (let d = 0; d < k; d++) out.push(L[d]![d]!);
+  for (let c = 0; c < k; c++) for (let r = c + 1; r < k; r++) out.push(L[r]![c]!);
+  return out;
+}
+
+/** The lower-triangular L with a diagonal >= 0 and the rotation Q with A Q = L (the same covariance A A' = L L') */
+function lowerFactor(A: readonly (readonly number[])[]): { L: number[][]; Q: number[][] } {
+  const k = A.length;
+  const L = A.map((r) => r.slice());
+  const Q: number[][] = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
+  for (let r = 0; r < k; r++) {
+    const size = Math.hypot(...L[r]!);
+    for (let c = r + 1; c < k; c++) {
+      const x = L[r]![r]!, y = L[r]![c]!, h = Math.hypot(x, y);
+      if (y === 0) continue;
+      for (const M of [L, Q]) for (const row of M) { const p = row[r]!, q = row[c]!; row[r] = (x * p + y * q) / h; row[c] = (x * q - y * p) / h; }
+      L[r]![c] = 0;
+    }
+    // (what is left of a row in the span of those above it is rounding: a variance of 0)
+    if (Math.abs(L[r]![r]!) < 1e-13 * size) L[r]![r] = 0;
+    if (L[r]![r]! < 0) for (const M of [L, Q]) for (const row of M) row[r] = -row[r]!;
+  }
+  return { L, Q };
+}
+
+/** T^-1 M for a term's coordinates: a row of slopes is divided by its unit, the intercept's row loses centre times them */
+function fromSearch(t: TermCoordinates, M: readonly (readonly number[])[]): number[][] {
+  const slopes = M.map((r, i) => r.map((v) => ldexp(v, -t.exp[i]!)));
+  if (t.centre.some((v) => v !== 0)) slopes[0] = slopes[0]!.map((v, j) => v - t.centre.reduce((a, m, c) => (m === 0 ? a : a + m * slopes[c]![j]!), 0));
+  return slopes;
+}
+
+/** T M, the inverse of {@link fromSearch} */
+function toSearch(t: TermCoordinates, M: readonly (readonly number[])[]): number[][] {
+  const out = M.map((r, i) => r.map((v) => ldexp(v, t.exp[i]!)));
+  if (t.centre.some((v) => v !== 0)) out[0] = M[0]!.map((v, j) => v + t.centre.reduce((a, m, c) => (m === 0 ? a : a + m * M[c]![j]!), 0));
+  return out;
+}
+
+/** tau (R's variance parameters) in the other coordinates: `map` is fromSearch or toSearch */
+function mapTau(s: MixedModelStructure, coords: readonly TermCoordinates[], tau: readonly number[], scalarPath: boolean, map: typeof fromSearch): number[] {
+  if (scalarPath) return [tau[0]! + (map === fromSearch ? -1 : 1) * coords[0]!.exp[0]! * Math.LN2];
+  let pos = 0;
+  return s.terms.flatMap((t, i) => {
+    const k = t.columns.length, m = (k * (k + 1)) / 2;
+    const own = tau.slice(pos, pos += m);
+    return coords[i]!.active ? tauOfFactor(lowerFactor(map(coords[i]!, factorOf(own, k))).L) : own;
+  });
+}
+
+/**
+ * The Jacobian of tau in the model's coordinates with respect to tau in the search's. For a term, L = T^-1 L* Q; from
+ * L L' constant under rotations, dL = L Phi(B + B') with B = Q' L*^-1 dL* Q and Phi the lower triangle with half the
+ * diagonal. A singular factor (a variance of 0) has no L*^-1: central differences there.
+ */
+function tauJacobian(s: MixedModelStructure, coords: readonly TermCoordinates[], tauS: readonly number[], scalarPath: boolean): number[][] {
+  const m = tauS.length;
+  const J: number[][] = Array.from({ length: m }, (_, i) => Array.from({ length: m }, (_, j) => (i === j ? 1 : 0)));
+  if (scalarPath) return J;
+  let pos = 0;
+  s.terms.forEach((t, i) => {
+    const k = t.columns.length, size = (k * (k + 1)) / 2, at = pos;
+    pos += size;
+    const co = coords[i]!;
+    if (!co.active) return;
+    const own = tauS.slice(at, at + size), Ls = factorOf(own, k);
+    const { L, Q } = lowerFactor(fromSearch(co, Ls));
+    const regular = Ls.every((r, d) => Math.abs(r[d]!) > 1e-10 * Math.hypot(...r));
+    for (let p = 0; p < size; p++) {
+      const unit = own.map((_, j) => (j === p ? 1 : 0));
+      let d: number[];
+      if (regular) {
+        const dL = factorOf(unit, k);
+        const V: number[][] = [];
+        for (let r = 0; r < k; r++) V.push(dL[r]!.map((v, c) => (v - V.reduce((a, row, q) => a + Ls[r]![q]! * row[c]!, 0)) / Ls[r]![r]!));
+        const B = Q.map((_, a) => Q.map((_, b) => V.reduce((acc, row, x) => acc + Q[x]![a]! * row.reduce((w, v, y) => w + v * Q[y]![b]!, 0), 0)));
+        const Phi = B.map((r, a) => r.map((v, b) => (a < b ? 0 : a === b ? v : v + B[b]![a]!)));
+        d = tauOfFactor(L.map((r) => r.map((_, c) => r.reduce((w, v, x) => w + v * Phi[x]![c]!, 0))));
+      } else {
+        const h = 1e-6 * Math.max(1e-3, ...own.map(Math.abs));
+        const at2 = (sgn: number): number[] => tauOfFactor(lowerFactor(fromSearch(co, factorOf(own.map((v, j) => v + sgn * h * unit[j]!), k))).L);
+        const up = at2(1), dn = at2(-1);
+        d = up.map((v, j) => (v - dn[j]!) / (2 * h));
+      }
+      d.forEach((v, r) => { J[at + r]![at + p] = v; });
+    }
+  });
+  return J;
+}
+
 /** A numerical Hessian with Richardson extrapolation (central differences, 4 halvings) */
 function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: readonly number[], levels = 4): number[][] {
   const P = x.length;
@@ -481,6 +634,12 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * and Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a
  * Richardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard
  * errors move in the second digit with its tolerance).
+ *
+ * The columns of a random slope that lie far from 0 for their spread (a year, a temperature in kelvin), or whose size is
+ * far from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,
+ * modes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the
+ * unit of the covariate (R stops there with "optimizer nlminb failed to converge"). A `convergence` of 1 is also in
+ * `warnings`.
  *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
  * @param data The data frame: an object of columns.
@@ -531,7 +690,10 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     frameData = Object.fromEntries(Object.entries(data).map(([k, col]) => [k, col.length === nAll ? (col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)) : col])) as DataFrame;
   }
   const { levels, contrasts } = options;
-  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
+  const given = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
+  // (s: the random-effects columns in the coordinates of the search)
+  const { structure: s, coords } = searchStructure(given);
+  const moved = coords.some((c) => c.active);
   const rows = kept === undefined ? s.rows : s.rows.map((i) => kept![i]!);
   const n = rows.length;
   const resp = s.response?.[0];
@@ -554,8 +716,16 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
 
   // the location columns without the intercept (aliased ones already dropped by the structure)
   const hasInt = s.xColNames[0] === "(Intercept)";
-  const xIdx = s.xColNames.map((_, j) => j).filter((j) => !(hasInt && j === 0));
-  const xNames = xIdx.map((j) => s.xColNames[j]!);
+  let xIdx = s.xColNames.map((_, j) => j).filter((j) => !(hasInt && j === 0));
+  // the thresholds are an intercept, so without one in the formula a column in the span of the constant and the earlier
+  // columns has no coefficient of its own: dropped, as clm and R do (1.49.2: y ~ 0 + g had one parameter too many)
+  if (!hasInt) {
+    warnings.push("an intercept is needed and assumed in 'formula'");
+    const keep = independentColumns(xIdx.map((j) => s.x.map((r) => r[j]!)), [new Array<number>(n).fill(1)]);
+    if (keep.length < xIdx.length) warnings.push(`design is column rank deficient so dropping ${xIdx.length - keep.length} coef${xIdx.length - keep.length > 1 ? "s" : ""}`);
+    xIdx = keep.map((k) => xIdx[k]!);
+  }
+  const xNames = distinctNames(xIdx.map((j) => s.xColNames[j]!), warnings);
   const Xraw = s.x.map((r) => xIdx.map((j) => r[j]!));
   const offset = s.formulaOffset ?? new Array<number>(n).fill(0);
   const shift = commonShift(tJac);
@@ -601,7 +771,8 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     // to the fit's coordinates: β' = 2^e β, the thresholds less the centring shift
     const betaInt = fixedR.slice(a).map((v, k) => ldexp(v, xExp[k]!));
     const alphaInt = fixedR.slice(0, a).map((v, k) => v - (shift?.[k] ?? 0) * betaInt.reduce((t, b, r) => t + b * ldexp(xCentre[r]!, -xExp[r]!), 0));
-    start = [...alphaInt, ...betaInt, ...thetaFromTau(s, st.slice(a + pX), scalarPath)];
+    const tauGiven = st.slice(a + pX);
+    start = [...alphaInt, ...betaInt, ...thetaFromTau(s, moved ? mapTau(s, coords, tauGiven, scalarPath, toSearch) : tauGiven, scalarPath)];
   }
   // clm's fit (the random effects left out): the default start, and the fit at the boundary where every variance is 0
   let clmPsi: number[] | undefined;
@@ -698,19 +869,21 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const betaR = psi.slice(a, a + pX).map((v, k) => ldexp(v, -xExp[k]!));
   const shiftTotal = betaR.reduce((t, b, r) => t + b * xCentre[r]!, 0);
   const alphaR = psi.slice(0, a).map((v, k) => v + (shift?.[k] ?? 0) * shiftTotal);
-  const tau = tauFromTheta(s, theta, scalarPath);
+  const tauS = tauFromTheta(s, theta, scalarPath);
+  const tau = moved ? mapTau(s, coords, tauS, scalarPath, fromSearch) : tauS;
 
   // the covariance: the Hessian of −logLik in (α', β', tau) with the variances at 0 left out, mapped to R's α, β
   const bound = atBound(psi);
-  const tauBound = scalarPath ? [bound[a + pX]!] : (() => { const tb = new Array<boolean>(tau.length).fill(false); const th0 = thetaFromTau(s, tau.map((_, k) => k), false); void th0; tau.forEach((v, k) => { tb[k] = v === 0; }); return tb; })();
+  const boundOf = (v: readonly number[]): boolean[] => (scalarPath ? [bound[a + pX]!] : v.map((x) => x === 0));
+  const tauBound = boundOf(tauS);
   const fixedPart = psi.slice(0, a + pX);
   const objR = (x: number[]): number => {
-    const tauX = tau.slice();
+    const tauX = tauS.slice();
     let pos = a + pX;
-    tau.forEach((_, k) => { if (!tauBound[k]) tauX[k] = x[pos++]!; });
+    tauS.forEach((_, k) => { if (!tauBound[k]) tauX[k] = x[pos++]!; });
     return negLogLik([...x.slice(0, a + pX), ...thetaFromTau(s, tauX, scalarPath)], false);
   };
-  const xR = [...fixedPart, ...tau.filter((_, k) => !tauBound[k])];
+  const xR = [...fixedPart, ...tauS.filter((_, k) => !tauBound[k])];
   const Hm = numericHessian(objR, xR, xR.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 3);
   const Hw = Hm.map((r) => r.map((v) => ldexp(v, wExp)));
   let code = 0, message = "successful convergence";
@@ -718,23 +891,51 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   try { covInt = chol2inv(chol(Hw)); } catch { covInt = Hw.map((r) => r.map(() => NaN)); code = 1; message = "the Hessian is not positive definite"; }
   const range = eigenRange(Hw);
   if (code === 0 && !(range.min > Math.sqrt(Number.EPSILON) * range.max)) { code = 1; message = "the Hessian is numerically singular"; }
+  if (code !== 0) warnings.push(`${message}: the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)`);
   if (tauBound.some(Boolean)) warnings.push("a variance parameter is at its bound 0; it is left out of the covariance");
   // map: R = D M (int); M: alpha rows gain shift·(c_r 2^−e_r) per β'; exps: β e, tau 0
   const PR = xR.length;
-  const exps = [...new Array<number>(a).fill(0), ...xExp, ...new Array<number>(PR - a - pX).fill(0)];
-  const M = Array.from({ length: PR }, (_, i) => Array.from({ length: PR }, (_, j) => (i === j ? 1 : 0) as number));
+  // (the variance parameters of the model's coordinates that are not 0: those of the search, or as many mapped from them)
+  const freeS = tauS.flatMap((_, k) => (tauBound[k] ? [] : [k]));
+  const freeOut = moved && !scalarPath ? tau.flatMap((v, k) => (v === 0 ? [] : [k])) : freeS;
+  const M: number[][] = Array.from({ length: a + pX + freeOut.length }, (_, i) => Array.from({ length: PR }, (_, j): number => (i === j ? 1 : 0)));
+  const tauJ = moved ? tauJacobian(s, coords, tauS, scalarPath) : undefined;
+  if (tauJ !== undefined) freeOut.forEach((r, i) => { M[a + pX + i] = [...new Array<number>(a + pX).fill(0), ...freeS.map((c) => tauJ[r]![c]!)]; });
   if (shift !== undefined) for (let k = 0; k < a; k++) for (let r = 0; r < pX; r++) M[k]![a + r] = shift[k]! * ldexp(xCentre[r]!, -xExp[r]!);
+  const exps = [...new Array<number>(a).fill(0), ...xExp, ...new Array<number>(freeOut.length).fill(0)];
   const cov = M.map((ri) => M.map((rj) => { let t = 0; for (let x1 = 0; x1 < PR; x1++) { if (ri[x1] === 0) continue; for (let z = 0; z < PR; z++) t += ri[x1]! * covInt[x1]![z]! * rj[z]!; } return t; }));
   // the gradient of the log-likelihood in R's parameters (numerical)
   const gInt = (() => { const h = hStep(xR); return xR.map((_, k) => { const u2 = xR.slice(), d2 = xR.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return -(objR(u2) - objR(d2)) / (2 * h[k]!); }); })().map((v) => ldexp(v, wExp));
   const gradient = gInt.slice();
   for (let r = 0; r < pX; r++) for (let k = 0; k < a; k++) gradient[a + r] = gradient[a + r]! - M[k]![a + r]! * gradient[k]!;
   for (let r = 0; r < pX; r++) gradient[a + r] = ldexp(gradient[a + r]!, xExp[r]!);
+  // (of tau: the solution of J' g = g_search, the shortest where a variance is 0 and J is not square)
+  if (tauJ !== undefined && !scalarPath) {
+    const Jf = freeOut.map((r) => freeS.map((c) => tauJ[r]![c]!)), gs = gradient.slice(a + pX);
+    let mapped: number[];
+    try {
+      const inv = chol2inv(chol(freeS.map((_, c1) => freeS.map((_, c2) => Jf.reduce((t, r) => t + r[c1]! * r[c2]!, 0)))));
+      mapped = Jf.map((r) => r.reduce((t, v, c) => t + v * inv[c]!.reduce((w, x, d) => w + x * gs[d]!, 0), 0));
+    } catch {
+      mapped = freeOut.map(() => NaN);
+    }
+    gradient.splice(a + pX, gs.length, ...mapped);
+  }
 
   // VarCorr, ranef, condVar
-  const Lam = lambdaMatrix(s, theta);
-  const b = Lam.map((row) => row.reduce((t, v, c) => t + v * fin.u[c]!, 0));
-  const condCov = Lam.map((ri) => Lam.map((rj) => { let t = 0; for (let x1 = 0; x1 < q; x1++) { if (ri[x1] === 0) continue; for (let z = 0; z < q; z++) t += ri[x1]! * fin.hInv![x1]![z]! * rj[z]!; } return t; }));
+  const LamS = lambdaMatrix(s, theta), Lam = lambdaMatrix(s, moved ? thetaFromTau(s, tau, scalarPath) : theta);
+  // (the effects b = T^-1 L* u of the columns as given: T^-1 L* is Lam but for a rotation, which u is not in)
+  const effects = LamS.map((r) => r.slice());
+  s.terms.forEach((t, i) => {
+    if (!coords[i]!.active) return;
+    const k = t.columns.length;
+    s.groups[t.group]!.levels.forEach((_, g) => {
+      const at = t.zOffset + g * k;
+      fromSearch(coords[i]!, Array.from({ length: k }, (_, r) => LamS[at + r]!.slice(at, at + k))).forEach((r, c) => { r.forEach((v, d) => { effects[at + c]![at + d] = v; }); });
+    });
+  });
+  const b = effects.map((row) => row.reduce((t, v, c) => t + v * fin.u[c]!, 0));
+  const condCov = effects.map((ri) => effects.map((rj) => { let t = 0; for (let x1 = 0; x1 < q; x1++) { if (ri[x1] === 0) continue; for (let z = 0; z < q; z++) t += ri[x1]! * fin.hInv![x1]![z]! * rj[z]!; } return t; }));
   const varCorr: ClmmVarCorr[] = s.terms.map((t) => {
     const k = t.columns.length;
     const Lb = Array.from({ length: k }, (_, r) => Array.from({ length: k }, (_, c) => Lam[t.zOffset + r]![t.zOffset + c]!));
@@ -764,6 +965,9 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const edf = a + pX + tau.length;
   const coefNames = [...thrNames, ...xNames];
   const fd = fixedPartDesign(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
+  // the positions of the fit's columns in the fixed design (whose aliased columns the structure has dropped): by term and
+  // name, which together are of one column
+  const xKeep = xIdx.map((j) => fd.fixedDesign.colNames.findIndex((nm, c) => nm === s.xColNames[j] && fd.fixedDesign.assign[c] === s.xAssign[j]));
   const location = formulaModelInfo(fd.parsed, fd.fixedDesign, frameData, contrasts, splitBarTerms(fd.parsed.rhs).fixed ?? { type: "num", value: 1, text: "1" });
   const result: ClmmResult = {
     formula, link, threshold, nAGQ, coefficients: [...alphaR, ...betaR], coefNames,
@@ -773,8 +977,8 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     maxGradient: gradient.reduce((m, v) => Math.max(m, Math.abs(v)), 0), condH: range.max / range.min,
     convergence: { code, message }, rows: rows.slice(), warnings: [...new Set(warnings)],
   };
-  const covNames = [...coefNames, ...tau.flatMap((_, k) => (tauBound[k] ? [] : [`ST${k + 1}`]))];
-  result.clmmState = { problem, A, q, psi, cov, exps, nFixed: a + pX, covNames, location, xKeep: xIdx, xNames, xCentre, xExp, structure: s, u: fin.u };
+  const covNames = [...coefNames, ...freeOut.map((k) => `ST${k + 1}`)];
+  result.clmmState = { problem, A, q, psi, cov, exps, nFixed: a + pX, covNames, location, xKeep, xNames, xCentre, xExp, structure: given, u: fin.u };
   attachFormulaInfo(result, location);
   return reported("clmm", result);
 }
@@ -893,7 +1097,7 @@ export interface ClmmPredictOptions {
   newdata?: DataFrame;
   /** `"prob"` (default), `"class"`, `"cum.prob"` or `"linear.predictor"`. */
   type?: "prob" | "class" | "cum.prob" | "linear.predictor";
-  /** Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0). */
+  /** Include the conditional modes of the random effects (levels not in the fit get 0; the grouping factors must be in `newdata`). Default false: the population predictions (random effects 0). */
   conditional?: boolean;
 }
 
@@ -959,7 +1163,7 @@ export function clmmPredictRows(fit: ClmmResult, options: ClmmPredictOptions = {
     const nd = options.newdata;
     if (dataRowCount(nd, []) === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     const pm = predictionMatrix(st.location, nd);
-    const colIdx = st.xNames.map((nm) => st.location.colNames.indexOf(nm));
+    const colIdx = st.xKeep;
     X = pm.x.map((r) => colIdx.map((j, k) => ldexp(r[j]! - st.xCentre[k]!, -st.xExp[k]!)));
     offset = pm.offset; nRows = pm.n;
     re = new Array<number>(nRows).fill(0);
@@ -968,7 +1172,8 @@ export function clmmPredictRows(fit: ClmmResult, options: ClmmPredictOptions = {
         const term = st.structure.terms.find((x) => st.structure.groups[x.group]!.name === t.group && x.columns.join() === t.columns.join());
         if (term === undefined) continue;
         const vars = t.group.split(":");
-        if (vars.some((v) => !Object.hasOwn(nd, v))) continue;
+        const without = vars.find((v) => !Object.hasOwn(nd, v));
+        if (without !== undefined) throw new RangeError(`clmmPredict: conditional predictions need the grouping factor '${without}' in newdata (a level that is not in the fit has the random effects 0)`);
         // the term's columns on newdata: intercept or covariates (factors in a term's lhs are not supported here)
         const absent = t.columns.find((cn) => cn !== "(Intercept)" && !Object.hasOwn(nd, cn));
         if (absent !== undefined) {

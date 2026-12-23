@@ -319,15 +319,13 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "defaultExpression": "Infinity",
-                "description": "R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked\n(the shifted differences, at every shift of the interval's search too), so that values equal to that precision tie.\nDefault `Infinity` (no rounding). A number below 1 means 1; a non-integer is rounded; `NaN` means no rounding.",
+                "description": "R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked\n(the shifted differences, at every shift of the interval's search too), so that values equal to that precision tie.\nA number below 1 means 1; a non-integer is rounded.\n\nWithout it, differences (`x - y`, `x - mu`) that differ only by floating-point rounding are ties, and a difference\nthat is 0 up to rounding is 0: the result does not depend on the unit of the data (36.5 − 36.3 ties with\n36.8 − 36.6, as 365 − 363 with 368 − 366). `Infinity` ranks the computed differences as they are, as R does by\ndefault.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-sonnet-5.5",
                 "constraints": [],
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -1032,6 +1030,7 @@
   "verification": {
     "tests": [
       "test/dataUsage146.test.ts",
+      "test/fix1492-review-ranks.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/fuzz1351-gaps-htest.test.ts",
       "test/htest-basic.test.ts",

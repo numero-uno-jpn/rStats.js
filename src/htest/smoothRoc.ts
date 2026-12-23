@@ -95,7 +95,9 @@ export interface SmoothRocResult extends DataUsageResult {
  * @param curve A curve from {@link roc}.
  * @param options See {@link SmoothRocOptions}.
  * @throws Error `ROC curve not smoothable (not enough points).` (pROC's) for a binormal fit with fewer than two
- * points inside the unit square; RangeError for an `n` below 2 or not an integer, or an invalid bandwidth.
+ * points inside the unit square, or whose points have no line of positive slope; RangeError for an `n` below 2 or not an
+ * integer, an invalid bandwidth, or a fitted density that is infinite at a value of the data (a gamma density of shape
+ * below 1 at 0).
  *
  * @example
  * ```ts
@@ -151,8 +153,10 @@ export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): Smo
       sxx += (xs[i]! - mx) ** 2;
       sxy += (xs[i]! - mx) * (ys[i]! - my);
     }
-    // (all the points at one sensitivity: R's lm gives an NA slope and the curve NaN)
-    const b = sxx === 0 ? NaN : sxy / sxx;
+    // (all the points at one sensitivity or one specificity, two cases or two controls say: no line falls through them. An
+    // error, as binormalFit's; pROC's lm gives an NA slope and a curve of NaN, or a flat line and an area of 0.5)
+    if (!(sxx > 0 && sxy < 0)) throw new Error("ROC curve not smoothable (not enough points).");
+    const b = sxy / sxx;
     const a = my - b * mx;
     const by = 1 / (n - 1);
     const se: number[] = [1];
@@ -201,6 +205,11 @@ export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): Smo
     const grid = Array.from({ length: points }, (_, i) => (i === points - 1 ? hi : lo + (i * (hi - lo)) / (points - 1)));
     const dc = fittedDensity(dcName, curve.controls)(grid);
     const dk = fittedDensity(dkName, curve.cases)(grid);
+    for (const [name, d, who] of [[dcName, dc, "controls"], [dkName, dk, "cases"]] as const) {
+      // (a gamma or Weibull density of shape below 1 at the value 0 of the other class)
+      const at = d.findIndex((v) => !Number.isFinite(v));
+      if (at >= 0) throw new RangeError(`the ${name} density fitted to the ${who} is infinite at ${grid[at]}, a value of the data: the curve cannot be computed (use another density)`);
+    }
     return reported("smoothRoc", inheritUsage({ ...cumulate(dc, dk, points, direction), method, direction, warnings: [] }, [curve]));
   }
   const bwIn = naNumber(options.bw) ?? "nrd0";

@@ -105,7 +105,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
+                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr. tukey is changed to sidak where a family joins several sets of pairwise comparisons (`by: null`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [

@@ -6,6 +6,7 @@
 // experiments in experiments/ordinal125-log.md (oracle/ordinal-behaviour.md).
 
 // generated: na-normalize.mjs (import)
+import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -24,7 +25,7 @@ import { attachFormulaInfo, formulaModelInfo, predictionMatrix, type FormulaMode
 import { design, type Design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
-import { lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
+import { fullDummyMatrix, lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
 import {
   CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
   linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, thresholdStructure,
@@ -208,10 +209,14 @@ interface ClmState {
   /** The scaling of the model matrices: centres and exponents of X, exponents of N's and S's columns */
   xCentre: number[];
   xExp: number[];
+  /** The centres of the columns of N (0 unless a column is far from 0) */
+  nCentre: number[];
   nExp: number[];
   sExp: number[];
   /** The common shift of the thresholds used by the centring (tJac v = 1), if any */
   shift?: number[];
+  /** The fit with its scale covariates centred, when one is far from 0: the profile likelihood is found there */
+  centred?: { problem: ClmProblem; psi: number[]; vInternal: number[][]; sExp: number[] };
   /** The weight scale (a power of 2) */
   wExp: number;
   location: FormulaModelInfo;
@@ -298,6 +303,47 @@ const scaleExponent = (values: readonly number[]): number => {
   return m > 0 ? Math.round(Math.log2(m)) : 0;
 };
 
+/** The middle of a column's range when it is more than 8 half-ranges from 0 (a year: the fit centres the column), else 0 */
+function farCentre(c: readonly number[]): number {
+  const lo = minOf(c), hi = maxOf(c), mid = lo / 2 + hi / 2, half = hi / 2 - lo / 2;
+  return half > 0 && Math.abs(mid) > 8 * half ? mid : 0;
+}
+
+/**
+ * The coordinates of a fit whose scale covariates are centred: exp(z zeta) = exp(c zeta) exp((z - c) zeta), and the
+ * constant goes into the thresholds and the location coefficients (alpha' = exp(-kappa) alpha, beta' the same, kappa =
+ * sum c_t zeta_t; the offset as in {@link ClmProblem}). Undefined when no covariate has its middle more than 8 half-ranges
+ * from 0. `at` is the number of the parameters before zeta, `sExp` the exponents of the columns as they are.
+ */
+function scaleCentring(cols: readonly (readonly number[])[], sExp: readonly number[], at: number) {
+  const raw = cols.map(farCentre);
+  if (raw.every((c) => c === 0)) return undefined;
+  const exps = cols.map((c, t) => (raw[t] === 0 ? sExp[t]! : scaleExponent(c.map((v) => v - raw[t]!))));
+  const centre = raw.map((c, t) => ldexp(c, -exps[t]!));
+  const S = cols[0]!.map((_, i) => cols.map((c, t) => ldexp(c[i]! - raw[t]!, -exps[t]!)));
+  const kappa = (zeta: readonly number[]): number => zeta.reduce((s, v, t) => s + v * centre[t]!, 0);
+  // (zeta itself in the units of the two scalings)
+  const up = (v: number, t: number): number => ldexp(v, sExp[t]! - exps[t]!), down = (v: number, t: number): number => ldexp(v, exps[t]! - sExp[t]!);
+  return {
+    S, centre, exps,
+    from: (psi: readonly number[]): number[] => { const f = Math.exp(kappa(psi.slice(at))); return psi.map((v, i) => (i < at ? f * v : up(v, i - at))); },
+    to: (psi: readonly number[]): number[] => { const z = psi.slice(at).map(down), f = Math.exp(-kappa(z)); return psi.map((v, i) => (i < at ? f * v : z[i - at]!)); },
+    /** The gradient in the coordinates as they are, from that at the centred psi */
+    gradient: (g: readonly number[], psi: readonly number[]): number[] => {
+      const f = Math.exp(-kappa(psi.slice(at)));
+      const own = g.reduce((s, v, i) => (i < at ? s + v * psi[i]! : s), 0);
+      return g.map((v, i) => (i < at ? f * v : down(v - centre[i - at]! * own, i - at)));
+    },
+    /** The covariance in the coordinates as they are (the delta method, exact for the normal approximation at the maximum) */
+    covariance: (V: readonly (readonly number[])[], psi: readonly number[]): number[][] => {
+      const f = Math.exp(kappa(psi.slice(at)));
+      const D = V.map((_, i) => V.map((_, j) => (i < at ? (i === j ? f : j >= at ? f * psi[i]! * centre[j - at]! : 0) : i === j ? up(1, i - at) : 0)));
+      const DV = D.map((r) => V.map((_, j) => r.reduce((s, v, x) => (v === 0 ? s : s + v * V[x]![j]!), 0)));
+      return DV.map((r) => D.map((d) => d.reduce((s, v, x) => (v === 0 ? s : s + v * r[x]!), 0)));
+    },
+  };
+}
+
 /**
  * Columns of `cols` (n × k, by columns) that are not in the span of `basis0` and the earlier kept ones: modified
  * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm (R's QR tolerance). The norm is that of the column
@@ -376,7 +422,10 @@ const newtonSteps = (maxIter: number | undefined): number => (maxIter === undefi
  *
  * The estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),
  * on model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common
- * shift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit.
+ * shift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit. Covariates of
+ * `scale` and `nominal` far from 0 for their spread are centred likewise. With a numeric `nominal` variable the fit is
+ * invalid (`convergence` −3) when the thresholds are out of order both at the value 0 of the variable, R's test, and at a
+ * row of the data: a change of the variable's origin alone does not make a fit invalid (in R it does).
  *
  * @param formula A formula such as `"rating ~ temp + contact"`; the response a factor (its levels in order).
  * @param data The data frame: an object of columns.
@@ -449,7 +498,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   if (!hasIntercept) warnings.push("an intercept is needed and assumed in 'formula'");
   const xCols = d.colNames.map((_, j) => j).filter((j) => !(hasIntercept && j === 0));
   const Xraw = d.x.map((r) => xCols.map((j) => r[j]!));
-  const xNamesAll = xCols.map((j) => d.colNames[j]!);
+  const xNamesAll = distinctNames(xCols.map((j) => d.colNames[j]!), warnings);
   const offset = d.offset ?? new Array<number>(nRows).fill(0);
   if (Xraw.some((r) => r.some((v) => !Number.isFinite(v))) || offset.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in model matrix or offset");
 
@@ -469,7 +518,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   const dN = parsedN === undefined ? undefined : partDesign(parsedN, "nominal");
   const sColsAll = dS === undefined ? [] : dS.colNames.map((_, j) => j).filter((j) => !(dS.terms.intercept && j === 0));
   const Sraw = dS === undefined ? rows.map(() => [] as number[]) : dS.x.map((r) => sColsAll.map((j) => r[j]!));
-  const sNamesAll = dS === undefined ? [] : sColsAll.map((j) => dS.colNames[j]!);
+  const sNamesAll = dS === undefined ? [] : distinctNames(sColsAll.map((j) => dS.colNames[j]!), warnings);
   const scaleOffset = dS?.offset ?? new Array<number>(nRows).fill(0);
   let Nraw: number[][], nNamesAll: string[];
   if (dN === undefined) { Nraw = rows.map(() => [1]); nNamesAll = ["(Intercept)"]; }
@@ -478,6 +527,8 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   if (Sraw.some((r) => r.some((v) => !Number.isFinite(v))) || scaleOffset.some((v) => !Number.isFinite(v)) || Nraw.some((r) => r.some((v) => !Number.isFinite(v)))) {
     throw new RangeError("NA/NaN/Inf in the scale or nominal model matrix");
   }
+
+  nNamesAll = distinctNames(nNamesAll, warnings);
 
   // aliasing: N among itself, X against N, S against the constant (vignette 4.11.2)
   const nKeep = independentColumns(nNamesAll.map((_, j) => column(Nraw, j)), []);
@@ -505,16 +556,19 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     return lo === hi ? 0 : (lo + hi) / 2;
   });
   const xExp = xKeep.map((j, k) => scaleExponent(column(Xraw, j).map((v) => v - xCentre[k]!)));
-  const nExp = nKeep.map((j) => (j === 0 ? 0 : scaleExponent(column(Nraw, j))));
+  // (a numeric nominal column far from 0 is centred, its centre going into the thresholds of the intercept)
+  const nCentre = nKeep.map((j) => (j === 0 ? 0 : farCentre(column(Nraw, j))));
+  const nExp = nKeep.map((j, k) => (j === 0 ? 0 : scaleExponent(column(Nraw, j).map((v) => v - nCentre[k]!))));
   const sExp = sKeep.map((j) => scaleExponent(column(Sraw, j)));
   const X = Xraw.map((r) => xKeep.map((j, k) => ldexp(r[j]! - xCentre[k]!, -xExp[k]!)));
-  const N = Nraw.map((r) => nKeep.map((j, k) => ldexp(r[j]!, -nExp[k]!)));
+  const N = Nraw.map((r) => nKeep.map((j, k) => ldexp(r[j]! - nCentre[k]!, -nExp[k]!)));
   const S = Sraw.map((r) => sKeep.map((j, k) => ldexp(r[j]!, -sExp[k]!)));
   const wPos = weightsAll.filter((w) => w > 0);
   const wExp = Math.round(Math.log2(wPos.reduce((s, w) => s + w / wPos.length, 0)));
   const weights = ldexpAll(weightsAll, -wExp);
   const problem: ClmProblem = { link, y, J, tJac, N, X, S, offset, scaleOffset, weights };
   const sizes = clmSizes(problem);
+  const centring = scaleCentring(sKeep.map((j) => column(Sraw, j)), sExp, sizes.nA + sizes.pX);
 
   // R's parameters (free ones) = 2^−e (M ψ)
   const freeAlphaIdx = alphaAliased.flatMap((al, i) => (al ? [] : [i]));
@@ -531,11 +585,13 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
       for (let r = 0; r < sizes.pX; r++) M[q]![sizes.nA + r] = shift[q]! * ldexp(xCentre[r]!, -xExp[r]!);
     }
   }
+  // alpha = alpha' - sum_c centre_c alpha_c for the intercept set
+  nCentre.forEach((c, k) => { if (c !== 0) for (let q = 0; q < a; q++) M[q]![k * a + q] = -ldexp(c, -nExp[k]!); });
   const toR = (psi: readonly number[]): number[] => M.map((row, i) => ldexp(row.reduce((s, v, j) => s + v * psi[j]!, 0), -exps[i]!));
   const fromR = (theta: readonly number[]): number[] => {
     // M is unit upper triangular in the intercept rows only: ψ_beta, ψ_zeta from their rows, then alpha
     const psi = theta.map((v, i) => ldexp(v, exps[i]!));
-    for (let q = 0; q < a; q++) for (let r = 0; r < sizes.pX; r++) psi[q] = psi[q]! - M[q]![sizes.nA + r]! * psi[sizes.nA + r]!;
+    for (let q = 0; q < a; q++) for (let j = a; j < P; j++) if (M[q]![j] !== 0) psi[q] = psi[q]! - M[q]![j]! * psi[j]!;
     return psi;
   };
 
@@ -549,7 +605,10 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     // (the centring moved the thresholds: the location of the centred covariates is 0 at β = 0)
     start = [...a0, ...new Array<number>(P - a).fill(0)];
   }
-  const evaluate = (psi: readonly number[]) => clmEvaluate(problem, psi);
+  // (a scale covariate far from 0, a year say: the fit is made with it centred, else the iterations stop short)
+  const used: ClmProblem = centring === undefined ? problem : { ...problem, S: centring.S, sCentre: centring.centre };
+  if (centring !== undefined) start = centring.to(start);
+  const evaluate = (psi: readonly number[]) => clmEvaluate(used, psi);
   if (options.start === undefined && (sizes.pS > 0 || link === "cauchit")) {
     // as R: start from the fit without the scale part (and with the probit link for cauchit)
     const pre: ClmProblem = { ...problem, link: link === "cauchit" ? "probit" : link, S: S.map(() => []), scaleOffset };
@@ -559,12 +618,13 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
-  const est = toR(fit.psi);
+  const psiHat = centring === undefined ? fit.psi : centring.from(fit.psi);
+  const est = toR(psiHat);
   // the gradient of the log-likelihood in R's parameters: g_R = −2^e M⁻ᵀ g_ψ (weights scaled back)
-  const gPsi = fit.evaluation.gradient.map((v) => -ldexp(v, wExp));
+  const gPsi = (centring === undefined ? fit.evaluation.gradient : centring.gradient(fit.evaluation.gradient, fit.psi)).map((v) => -ldexp(v, wExp));
   const gR = gPsi.slice();
   // (M⁻ᵀ: the beta entries lose the intercept rows' share)
-  for (let r = 0; r < sizes.pX; r++) for (let q = 0; q < a; q++) gR[sizes.nA + r] = gR[sizes.nA + r]! - M[q]![sizes.nA + r]! * gR[q]!;
+  for (let j = a; j < P; j++) for (let q = 0; q < a; q++) if (M[q]![j] !== 0) gR[j] = gR[j]! - M[q]![j]! * gR[q]!;
   const gradient = gR.map((v, i) => ldexp(v, exps[i]!));
   const H = fit.evaluation.hessian;
   const { min: eMin, max: eMax } = eigenRange(H);
@@ -599,6 +659,8 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   if (code === 0) {
     try { vInternal = chol2inv(chol(H)).map((r) => r.map((v) => ldexp(v, -wExp))); } catch { code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined"; }
   }
+  const vCentred = vInternal;
+  if (centring !== undefined) vInternal = centring.covariance(vCentred, fit.psi);
   const cov = M.map((ri) => M.map((rj) => {
     let s = 0;
     for (let x = 0; x < P; x++) { if (ri[x] === 0) continue; for (let z = 0; z < P; z++) s += ri[x]! * vInternal[x]![z]! * rj[z]!; }
@@ -607,11 +669,12 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   // the condition number in R's parameters (H_R = 2^e M⁻ᵀ H M⁻¹ 2^e)
   let condH = NaN;
   {
+    const HM = centring === undefined ? H : clmEvaluate(problem, psiHat).hessian;
     const Minv = M.map((r) => r.slice());
-    for (let q = 0; q < a; q++) for (let r = 0; r < sizes.pX; r++) Minv[q]![sizes.nA + r] = -M[q]![sizes.nA + r]!;
+    for (let q = 0; q < a; q++) for (let j = a; j < P; j++) if (M[q]![j] !== 0) Minv[q]![j] = -M[q]![j]!;
     const HR = Array.from({ length: P }, (_, i) => Array.from({ length: P }, (_, j) => {
       let s = 0;
-      for (let x = 0; x < P; x++) for (let z = 0; z < P; z++) s += Minv[x]![i]! * H[x]![z]! * Minv[z]![j]!;
+      for (let x = 0; x < P; x++) for (let z = 0; z < P; z++) s += Minv[x]![i]! * HM[x]![z]! * Minv[z]![j]!;
       return ldexp(ldexp(s, wExp), exps[i]! + exps[j]!);
     }));
     const rr = eigenRange(HR);
@@ -675,7 +738,12 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   };
   const thetaOf = (nRow: readonly number[]): number[] => tJac.map((tr) => nRow.reduce((s, nc, k) => s + nc * tr.reduce((t, v, q) => t + v * alphaSets[k]![q]!, 0), 0));
   const thetaRows = combos.map((c) => thetaOf(nRowFor(c)));
-  if (thetaRows.some((r) => r.some((v, j) => j > 0 && !(v >= r[j - 1]!)))) {
+  // R's test of a valid fit is that of Theta, whose numeric nominal variables are at 0. That can be far from every row (a
+  // covariate less 50 makes the same fit "invalid", experiments/fix1492/J4/05-ordinal2.txt): the thresholds of the rows
+  // must be out of order too
+  const disordered = (r: readonly number[]): boolean => r.some((v, j) => j > 0 && !(v >= r[j - 1]!));
+  const numericNominal = dN !== undefined && dN.terms.variables.some((_, i) => dN.frame.variables[i]?.kind !== "factor" && dN.terms.factors[i]?.some((v) => v > 0));
+  if (thetaRows.some(disordered) && (!numericNominal || y.some((_, i) => weightsAll[i]! > 0 && disordered(thetaOfRow(problem, psiHat, i))))) {
     code = -3; message = "Not all thresholds are increasing: fit is invalid";
     warnings.push(message);
   }
@@ -685,11 +753,11 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   // rows of weight 0 out: experiments/check1351-p3b-clmw0probe1.txt)
   const fittedValues = y.flatMap((k, i) => {
     if (!(weightsAll[i]! > 0)) return [];
-    const th = thetaOfRow(problem, fit.psi, i);
+    const th = thetaOfRow(problem, psiHat, i);
     let lin = offset[i]!;
-    for (let r = 0; r < sizes.pX; r++) lin += X[i]![r]! * fit.psi[sizes.nA + r]!;
+    for (let r = 0; r < sizes.pX; r++) lin += X[i]![r]! * psiHat[sizes.nA + r]!;
     let ls = scaleOffset[i]!;
-    for (let t = 0; t < sizes.pS; t++) ls += S[i]![t]! * fit.psi[sizes.nA + sizes.pX + t]!;
+    for (let t = 0; t < sizes.pS; t++) ls += S[i]![t]! * psiHat[sizes.nA + sizes.pX + t]!;
     const sg = Math.exp(ls);
     const u = k === J - 1 ? Infinity : (th[k]! - lin) / sg, l = k === 0 ? -Infinity : (th[k - 1]! - lin) / sg;
     return [Math.exp(logCategoryProbability(u, l, link))];
@@ -717,7 +785,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   };
   const description: FixedEffectsDescription = {
     x: d.x.map((r) => [...(hasIntercept ? [r[0]!] : [1]), ...xKeep.map((j) => r[xCols[j]!]!)]),
-    colNames: ["(Intercept)", ...xKeep.map((j) => xNamesAll[j]!)],
+    colNames: ["(Intercept)", ...xKeep.map((j) => d.colNames[xCols[j]!]!)],
     assign: [0, ...xKeep.map((j) => d.assign[xCols[j]!]!)],
     intercept: true,
     terms: d.terms.terms.map((t, k) => ({ label: d.terms.termLabels[k]!, variables: t.map((v) => d.terms.variables[v]!), codes: t.map((v) => d.terms.factors[v]![k]!) })),
@@ -725,8 +793,8 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     contrasts: Object.fromEntries(d.terms.variables.filter((_, v) => d.frame.variables[v]?.kind === "factor" && v !== 0).map((n) => [n, contrasts?.[n] ?? "contr.treatment"])),
   };
   result.clmState = {
-    problem, psi: fit.psi, free: [...alphaAliased.map((x) => !x), ...betaAliased.map((x) => !x), ...zetaAliased.map((x) => !x)],
-    vInternal, exps, M, cov, xCentre, xExp, nExp, sExp, ...(shift === undefined ? {} : { shift }), wExp,
+    problem, psi: psiHat, ...(centring === undefined ? {} : { centred: { problem: used, psi: fit.psi, vInternal: vCentred, sExp: centring.exps } }), free: [...alphaAliased.map((x) => !x), ...betaAliased.map((x) => !x), ...zetaAliased.map((x) => !x)],
+    vInternal, exps, M, cov, xCentre, xExp, nCentre, nExp, sExp, ...(shift === undefined ? {} : { shift }), wExp,
     location: locationInfo, ...(scaleInfo === undefined ? {} : { scaleInfo }), ...(nominalInfo === undefined ? {} : { nominalInfo }),
     xKeep, nKeep, sKeep, xNames: xNamesAll, nNames: nNamesAll, sNames: sNamesAll, thresholdNames: thrNames,
     data, options, response: parsed.response, responseLevels: lv, description, hasIntercept,
@@ -934,7 +1002,7 @@ function newRows(s: ClmState, newdata: DataFrame): { X: number[][]; N: number[][
     const pn = predictionMatrix(s.nominalInfo, newdata);
     N = pn.x.map((r) => {
       const row = s.nominalInfo!.intercept ? r : [1, ...r];
-      return s.nKeep.map((j, k) => ldexp(row[j]!, -s.nExp[k]!));
+      return s.nKeep.map((j, k) => ldexp(row[j]! - s.nCentre[k]!, -s.nExp[k]!));
     });
   }
   let S: number[][] = Array.from({ length: n }, () => []);
@@ -1168,6 +1236,28 @@ export interface OrdinalLikelihoodFit {
   formula: string;
 }
 
+/**
+ * The description of a design in which two columns have one name (a factor g with a level "2" and a variable g2) with
+ * each variable's name ended by a character that no name has, so that the hypotheses, which find a column by its name,
+ * find the right one. A design without a repeated name is returned as it is.
+ */
+function distinctColumns(desc: FixedEffectsDescription): FixedEffectsDescription {
+  if (new Set(desc.colNames).size === desc.colNames.length) return desc;
+  const END = "\u0000", end = (name: string): string => name + END;
+  const named: FixedEffectsDescription = {
+    ...desc,
+    terms: desc.terms.map((t) => ({ ...t, variables: t.variables.map(end) })),
+    variables: desc.variables.map((v) => ({ ...v, name: end(v.name) })),
+    contrasts: Object.fromEntries(Object.entries(desc.contrasts).map(([name, c]) => [end(name), c])),
+  };
+  const full = fullDummyMatrix(named);
+  return {
+    ...named,
+    // (with the treatment contrasts a column is the full-dummy column of its name; with others the names are not looked up)
+    colNames: desc.colNames.map((name, j) => full.colNames.find((nm, c) => nm.replaceAll(END, "") === name && desc.x.every((r, i) => r[j] === full.x[i]![c])) ?? name),
+  };
+}
+
 /** The Wald table of the location terms of one clm fit (Types I, II, III: lmerTest's SAS definitions) */
 export function clmWaldTable(desc: FixedEffectsDescription, beta: readonly number[], vBeta: readonly (readonly number[])[], type: HypothesisType): ClmAnovaResult {
   const hyps = lmerHypotheses(desc, type).hypotheses;
@@ -1273,7 +1363,7 @@ export function clmAnova(fit: ClmResult, ...rest: (OrdinalLikelihoodFit | ClmAno
   const beta = s.xKeep.map((j, k) => ldexp(fit.beta[s.xNames[j]!]!, ce[k]!));
   const vBeta = Array.from({ length: pX }, (_, i) => Array.from({ length: pX }, (_, j) =>
     ldexp(s.cov[nAfree + i]![nAfree + j]!, ce[i]! + ce[j]! - s.exps[nAfree + i]! - s.exps[nAfree + j]!)));
-  return inheritUsage(reported("clmAnova", clmWaldTable(scaledDesc, beta, vBeta, type)), [fit]);
+  return inheritUsage(reported("clmAnova", clmWaldTable(distinctColumns(scaledDesc), beta, vBeta, type)), [fit]);
 }
 
 /**
@@ -1367,24 +1457,37 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
     return inheritUsage({ rows: cand.map((c) => c.label), columns, values: cand.map((c) => [est[c.k]! - z * se[c.k]!, est[c.k]! + z * se[c.k]!]), warnings: [] }, [fit]);
   }
   const warnings: string[] = [];
-  const nll0 = clmEvaluate(s.problem, s.psi, false).value;
+  const nll0 = s.centred === undefined ? clmEvaluate(s.problem, s.psi, false).value : clmEvaluate(s.centred.problem, s.centred.psi, false).value;
   const wScale = 2 ** s.wExp;
+  const { nA: before, pX: slopes } = clmSizes(s.problem);
   const values = cand.map((c) => {
     // in the fit's coordinates the location and scale parameters are R's times 2^e (M is the identity there)
     const k = c.k;
-    const hat = s.psi[k]!;
-    const seInt = Math.sqrt(s.vInternal[k]![k]!);
+    // (with centred scale covariates: a scale coefficient is the same there; a location coefficient beta = exp(kappa)
+    // beta' is held at b by taking b x as an offset, its column left out)
+    const cs = s.centred, asOffset = cs !== undefined && k < before + slopes, own = cs !== undefined && !asOffset;
+    const hat = own ? cs.psi[k]! : s.psi[k]!;
+    const seInt = Math.sqrt(own ? cs.vInternal[k]![k]! : s.vInternal[k]![k]!);
+    const exp = own ? cs.sExp[k - before - slopes]! : s.exps[k]!;
     if (!Number.isFinite(seInt)) return [NaN, NaN];
-    let warm = s.psi.slice();
-    const evaluate = memoizeVector((p) => clmEvaluate(s.problem, p));
+    const from = cs === undefined ? s.psi : cs.psi;
+    let warm = from.slice();
+    const evaluate = memoizeVector((p) => clmEvaluate(cs === undefined ? s.problem : cs.problem, p));
+    const constrained = (b: number): { value: number; psi: number[] } => {
+      if (cs === undefined || !asOffset) return profileFit(s, evaluate, k, b, warm);
+      const p = cs.problem, r0 = k - before;
+      const held: ClmProblem = { ...p, X: p.X.map((r) => r.filter((_, j) => j !== r0)), offset: p.offset.map((o, i) => o + p.X[i]![r0]! * b) };
+      const r = newtonFit((v) => clmEvaluate(held, v), warm.filter((_, j) => j !== k), { ridge: ldexp(1, -s.wExp) });
+      return { value: r.evaluation.value, psi: [...r.psi.slice(0, k), 0, ...r.psi.slice(k)] };
+    };
     const root = (b: number): number => {
-      const r = profileFit(s, evaluate, k, b, warm);
+      const r = constrained(b);
       warm = r.psi;
       const lr = Math.max(0, 2 * (r.value - nll0) * wScale);
       return Math.sign(b - hat) * Math.sqrt(lr);
     };
     const limit = (dir: 1 | -1): number => {
-      warm = s.psi.slice();
+      warm = from.slice();
       let lo = hat, step = seInt * z;
       let hi = hat + dir * step;
       let fhi = root(hi);
@@ -1394,11 +1497,11 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
         if (!Number.isFinite(fhi)) break;
       }
       if (!(Math.abs(fhi) >= z)) { warnings.push(`the profile of ${c.label} does not reach the ${dir > 0 ? "upper" : "lower"} limit`); return dir * Infinity; }
-      warm = s.psi.slice();
+      warm = from.slice();
       const r = uniroot((b) => root(b) - dir * z, Math.min(lo, hi), Math.max(lo, hi), { tol: 1e-12 * Math.max(1, Math.abs(hat), Math.abs(step)) });
       return r;
     };
-    const lims = [limit(-1), limit(1)].map((v) => ldexp(v, -s.exps[k]!));
+    const lims = [limit(-1), limit(1)].map((v) => ldexp(v, -exp));
     return lims;
   });
   return inheritUsage(reported("clmConfint", { rows: cand.map((c) => c.label), columns, values, warnings: [...new Set(warnings)] }), [fit]);

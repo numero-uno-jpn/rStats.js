@@ -66,7 +66,7 @@
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): ChisqStatTestResult",
-        "description": "Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`.",
+        "description": "Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`. Absolute deviations\nfrom the medians that differ only by floating-point rounding are ties, so that the result does not depend on the unit\nof the data (R ranks them as computed). When all the deviations are equal (constant groups, or 0/1 data\nwith medians 0.5) the statistic is 0/0: it and the p-value are `NaN`.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -199,7 +199,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`.\nFligner-Killeen test from a formula and a data frame. As R's `fligner.test(formula, data)`: `\"y ~ g\"`,\none group per level of `g`. Only the variables of the formula count: the rows where one of them is missing are\ndropped.",
+    "summary": "Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`. Absolute deviations\nfrom the medians that differ only by floating-point rounding are ties, so that the result does not depend on the unit\nof the data (R ranks them as computed). When all the deviations are equal (constant groups, or 0/1 data\nwith medians 0.5) the statistic is 0/0: it and the p-value are `NaN`.\nFligner-Killeen test from a formula and a data frame. As R's `fligner.test(formula, data)`: `\"y ~ g\"`,\none group per level of `g`. Only the variables of the formula count: the rows where one of them is missing are\ndropped.",
     "details": [
       "The test centres each group at its median, takes the absolute deviations, ranks them and computes the Fligner-Killeen chi-squared statistic with k - 1 degrees of freedom, where k is the number of groups.",
       "The statistic and p-value in the example are returned as a ChisqStatTestResult.",
@@ -782,7 +782,7 @@
         "Hypothesis tests"
       ],
       "examples": [
-        "```ts\nconst r = flignerTest([[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]);\nr.statistic; // 5.209183208821734\nr.pValue;    // 0.07393332507668932\n```"
+        "```ts\nconst r = flignerTest([[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]);\nr.statistic; // 5.223344723047877\nr.pValue;    // 0.0734116701945392\n```"
       ]
     },
     "provenance": {
@@ -792,6 +792,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-review-ranks.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",

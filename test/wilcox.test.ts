@@ -197,9 +197,12 @@ htestSuite({
         confInt: arg.bool(a.confInt),
         confLevel: arg.num(a.confLevel),
         tolRoot: arg.num(a.tolRoot),
+        digitsRank: arg.num(a.digitsRank),
       }),
     ),
   tolerance: 1e-12,
+  // differences tied up to rounding by default (1.49.2), where R splits them (experiments/fix1492/J5/log.md)
+  rankedAsComputed: [522, 530, 532, 533, 534, 535, 538, 540, 543, 546, 549, 552, 555, 1167, 1238, 1247, 1249, 1356, 1364, 1372, 1438, 1439, 1441, 1446, 1447, 1449, 1454, 1455, 1457, 1459, 1460, 1462, 1463, 1465, 1466, 1468, 1469, 1471, 1472, 1474, 1475],
   // With the normal approximation, interval endpoints and the estimate are roots of a step function. When the
   // true root (a Walsh average or difference) is 0, the root search stops at a small value around 1e-5 that
   // relative error cannot measure. Use the data scale as the floor

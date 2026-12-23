@@ -306,7 +306,12 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
  * statistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose
  * qnorm(0.95)); with `"boot"` (implied by the default two-sided alternative, with R's message) the p-values come from
  * `nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being
- * the two-sided normal one.
+ * the two-sided normal one. Permutations whose statistic equals the observed one up to rounding count.
+ *
+ * The permutation test of the doses after the first is not symmetric, as in PMCMRplus: its statistic is the largest mean
+ * rank of the amalgamated doses less the control's, whatever the direction of the trend, and its p-value counts the
+ * statistics as large in absolute value. The data and their negatives have different p-values; a decreasing trend is
+ * tested by `-x`, or by `"less"` with the critical values.
  *
  * @param x Response values (missing values are dropped).
  * @param g Group labels, parallel to `x`: the control and the doses in the order of the sorted labels, the first being
@@ -353,7 +358,8 @@ export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options
   const count = new Array<number>(m).fill(0);
   for (let b = 0; b < nperm; b++) {
     const ts = shirleyStatistics(sample(all), d.n, m, "greater");
-    for (let k = 1; k < m; k++) if (Math.abs(ts[k]!) >= Math.abs(statistic[k]!)) count[k]!++;
+    // (statistics equal but for the rounding of their mean ranks count as equal: 64 units in the last place, as venkatraman)
+    for (let k = 1; k < m; k++) if (Math.abs(ts[k]!) >= Math.abs(statistic[k]!) * (1 - 64 * Number.EPSILON)) count[k]!++;
   }
   const pValue = statistic.map((t, k) => (k === 0 ? 2 * pnorm(-Math.abs(t)) : count[k]! / nperm));
   return reported("shirleyWilliamsTest", withLayoutUsage(d, { ...common, statistic, critValue: null, pValue, reject: null, warnings }));

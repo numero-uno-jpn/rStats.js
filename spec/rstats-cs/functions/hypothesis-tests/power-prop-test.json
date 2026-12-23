@@ -927,6 +927,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-Bpower.test.ts",
       "test/guide15.test.ts",
       "test/issue311.test.ts",

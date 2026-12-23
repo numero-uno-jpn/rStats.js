@@ -213,6 +213,8 @@ export interface TukeyHSDResult extends DataUsageResult {
   warnings: string[];
 }
 
+const CONSTANT_GROUPS = "every group is constant: the residual variance is 0; equal means have the p-value NaN, other means 0";
+
 /**
  * Tukey's honest significant differences between the group means of a one-way ANOVA (Tukey-Kramer for unequal
  * sizes). Equivalent to R's `TukeyHSD(aov(y ~ g))`.
@@ -268,10 +270,12 @@ export function TukeyHSD(
   if (df < 2) throw new RangeError("the studentized range needs at least 2 residual degrees of freedom");
   // means and MSE of the data scaled by 2^-e (groupMoments): the differences and limits are scaled back
   const { ssWithin: ssw, mean: means, k: e } = groupMoments(groups);
-  const mse = ssw / df;
+  // (constant groups have no residual variance, also where the rounding of their means leaves some)
+  const constant = groups.every((s) => s.every((v) => v === s[0]));
+  const mse = constant ? 0 : ssw / df;
   const q = qtukey(confLevel, k, df);
   const pAdj: number[] = [];
-  const out: TukeyHSDResult = { names: [], i: [], j: [], diff: [], lwr: [], upr: [], pAdj, pAdjusted: pAdj, warnings: [] };
+  const out: TukeyHSDResult = { names: [], i: [], j: [], diff: [], lwr: [], upr: [], pAdj, pAdjusted: pAdj, warnings: constant ? [CONSTANT_GROUPS] : [] };
   for (let b = 0; b < k - 1; b++) {
     for (let a = b + 1; a < k; a++) {
       const diff = means[a]! - means[b]!;

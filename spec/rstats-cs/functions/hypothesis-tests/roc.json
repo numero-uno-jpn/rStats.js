@@ -1137,6 +1137,7 @@
       "test/fix1492-htest-roc.test.ts",
       "test/fix1492-htest-roc2.test.ts",
       "test/fix1492-htest-unverified.test.ts",
+      "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/fuzz1351-tests-cicoords.test.ts",
       "test/fuzz1351-tests-roc.test.ts",

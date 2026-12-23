@@ -127,6 +127,11 @@ function rocTestThrowsOr(c: FuzzCase, test: (t: Fields) => boolean): boolean {
   }
 }
 
+/** Whether a marker of the case has two equal values */
+const tiedMarker = (c: FuzzCase): boolean => {
+  const i = c.input, markers = i.response !== undefined ? [nums(i.predictor1), nums(i.predictor2)] : [[...nums(i.controls1), ...nums(i.cases1)], [...nums(i.controls2), ...nums(i.cases2)]];
+  return markers.some((v) => new Set(v).size < v.length);
+};
 const KNOWN: KnownFuzz[] = [
   {
     fn: "smooth",
@@ -183,6 +188,12 @@ const KNOWN: KnownFuzz[] = [
   },
   // (UNRESOLVED-roc-3, class scores with a missing value, was resolved in 1.44.3 (W3): a missing score drops its row only
   // from the curves of its column, as pROC)
+  // (last, so that the entries above keep their cases)
+  {
+    fn: "roc.test",
+    when: (c) => c.opts.method === "venkatraman" && c.r.error === undefined && tiedMarker(c),
+    reason: "1.49.2 (design): Venkatraman's test with tied values: pROC ranks them in the order of the rows, so that E and p depend on that order; rStats.js cuts between the distinct values only (experiments/fix1492/J4/06-venkatraman-size.txt, test/fix1492-review-roc.test.ts)",
+  },
 ];
 
 describe("fuzz1351-tests-roc: smooth, multiclass.roc, roc.test and epi.tests on covering arrays", () => {
