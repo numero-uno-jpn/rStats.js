@@ -39,3 +39,21 @@
 
 ## Afterwards (main session)
 K6 applied: the owner had agreed to the repair with values that differ from R. With `tolRoot: 1e-4` said aloud all cases of test/wilcox.test.ts match R as before, and the 10 cases of wilcox_TOST too, so the finer default is the only difference.
+
+## Second round (on dev/fix-1.49.2-e): the four faults left
+
+- rqSummary se "rank", tied data, far covariate: fixed (slopes walked on the centred design; the intercept's paths on an
+  orthogonal basis of the other columns, from the residuals of the centred fit). Tried first: centring the slopes only
+  (errors unchanged, all from the intercept), then the orthogonal basis alone (still errors: the estimate near -6e5
+  carried its rounding into every tie). 300 random tied sets (generator of rq-moved.mjs), errors at +45000 / +1e5 /
+  +2.46e6: before 4 / 8 / 12, after 0 / 1 / 2. Slopes' limits differing from those of x about its midrange at +2.46e6:
+  before 17, after 11. LEFT: on those sets the limit is not unique (several restricted paths cross the critical value);
+  which one is taken depends on rounding, so it can differ between origins. +100 and +2000 (not centred: under 1024
+  ranges) are computed as before.
+- survreg x * z far from 0: fixed (second refit on residualised columns where a column that is not an exact alias is
+  still dropped and the design has a far covariate).
+- clmm x * z far from 0: fixed (the fit's columns are residualised and scaled; coefficients carried back).
+- clm scale covariate a few ranges from 0: fixed (a fit that does not converge is made again with the scale covariates
+  centred; taken only if it converges at least as high).
+- coxph x * z: right to +45000 on non-separated data (covariate range 1 and 30). At +2.46e6 with a covariate of range 1
+  the product is dropped as singular (NaN): LEFT.

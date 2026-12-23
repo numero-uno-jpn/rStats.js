@@ -1347,7 +1347,8 @@ const RANK_TIE_TOL = 1e-9;
  * The endpoint is then the interpolation between the events around the crossing, as for data without ties.
  */
 function rqRankTiedEndpoint(x: readonly number[][], y: readonly number[], j: number, tau: number, start: number,
-  direction: 1 | -1, critical: number): number {
+  direction: 1 | -1, critical: number,
+  about?: { x: readonly number[][]; coefficient: (b: readonly number[]) => number }): number {
   const size = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
   // a fixed sequence over (-0.5, 0.5) without linear relations (a multiplicative congruential generator of its own),
   // given in the order of the rows' values: the result does not use the random stream nor depend on the rows' order
@@ -1362,10 +1363,12 @@ function rqRankTiedEndpoint(x: readonly number[][], y: readonly number[], j: num
     state = (state * 48271) % 2147483647;
     perturbed[i] = y[i]! + 1e-6 * size * (state / 2147483647 - 0.5);
   }
-  const fit = fitOne(x.map((r) => [...r]), perturbed, y.map(() => 1), tau, "br", 500, 1e-12);
-  const basis = rankStartBasis(x, perturbed.map((v, i) => v - dot(x[i]!, fit.beta)));
+  const xf = about?.x ?? x;
+  const fit = fitOne(xf.map((r) => [...r]), perturbed, y.map(() => 1), tau, "br", 500, 1e-12);
+  const basis = rankStartBasis(xf, perturbed.map((v, i) => v - dot(xf[i]!, fit.beta)));
   const record: RqRankSteps = { exactY: y, steps: [] };
-  const end = rqRankEndpoint(x, perturbed, j, tau, fit.beta[j]!, basis, direction, critical, record);
+  const at = about === undefined ? fit.beta[j]! : about.coefficient(fit.beta);
+  const end = rqRankEndpoint(x, perturbed, j, tau, at, basis, direction, critical, record);
   if (record.steps.length === 0) return end; // T cannot reach the critical value
   record.steps[0]!.b = startFit(x, basis, y)[j]!;
   // the steps beyond the estimate, those of one b put together. Between two minimisers T is 0
@@ -1395,9 +1398,51 @@ function rankStartBasis(x: readonly number[][], residuals: readonly number[]): n
   }
   return basis;
 }
+/** x with the columns other than k replaced by orthogonal ones (of largest entry about 1) spanning the same space */
+function orthogonalOthers(x: readonly number[][], k: number): number[][] {
+  const cols: number[][] = [];
+  const out = x.map((row) => [...row]);
+  for (let j = 0; j < x[0]!.length; j++) {
+    if (j === k) continue;
+    const v = x.map((row) => row[j]!);
+    for (let pass = 0; pass < 2; pass++)
+      for (const q of cols) {
+        const c = v.reduce((s, a, i) => s + a * q[i]!, 0) / q.reduce((s, a) => s + a * a, 0);
+        for (let i = 0; i < v.length; i++) v[i] = v[i]! - c * q[i]!;
+      }
+    cols.push(v);
+    const top = v.reduce((m, a) => Math.max(m, Math.abs(a)), 0) || 1, unit = 2 ** Math.round(Math.log2(top));
+    for (let i = 0; i < v.length; i++) out[i]![j] = v[i]! / unit;
+  }
+  return out;
+}
 function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, level: number): [number, number][] {
+  const cen = designCentering(model.x);
+  if (cen === undefined) {
+    const own = rqRankOn(model, model.x, beta, tau, level);
+    return beta.map((_, j) => own(j));
+  }
+  // With a covariate far from 0 the restricted paths lose their vertices (no feasible basis on tied data, limits that
+  // move with the origin). The restricted problem of a coefficient depends only on the span of the other columns, so
+  // for every coefficient but the intercept's it is the same with that column taken about its midrange: those paths
+  // are walked there, as the fit is (see designCentering)
+  const centred = [...beta];
+  for (let j = 0; j < beta.length; j++) if (j !== cen.k) centred[cen.k] = centred[cen.k]! + cen.ratio[j]! * beta[j]!;
+  const design = centerRows(model.x, cen);
+  const about = rqRankOn(model, design, centred, tau, level);
+  // (the intercept's paths are walked on the design as it is, with the start and the fit of the tied case taken from
+  // the centred one: the same rows, where their rank can be told)
+  const atZero = rqRankOn(model, model.x, beta, tau, level, { design, beta: centred, ...cen });
+  return beta.map((_, j) => (j === cen.k ? atZero(j) : about(j)));
+}
+/**
+ * The interval of coefficient j by the path on the design `design` with the estimate `beta`. `about` is the centred
+ * design of the same column space, for the choice of rows where `design` has columns far from 0
+ */
+function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly number[], tau: number, level: number,
+  about?: { design: readonly number[][]; beta: readonly number[]; k: number; ratio: number[] }): (j: number) => [number, number] {
   const w = model.weights;
-  const xw = model.x.map((row, i) => row.map((v) => v * w[i]!));
+  const xw = design.map((row, i) => row.map((v) => v * w[i]!));
   const yw = model.y.map((v, i) => v * w[i]!);
   const p = beta.length;
   // the tolerances of the path are absolute: a response or a column far from 1 is taken in units of a power of two
@@ -1411,23 +1456,50 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
   const x = xw.map((row) => row.map((v, j) => v / kx[j]!));
   const y = yw.map((v) => v / ky);
   const scaled = beta.map((b, j) => (b / ky) * kx[j]!);
-  const startBasis = rankStartBasis(x, y.map((v, i) => v - dot(x[i]!, scaled)));
+  let start: number[] | undefined;
   const critical = qt((1 + level) / 2, y.length - p) as number;
-  return scaled.map((bj, j) => {
+  // (the estimate on the centred design in those units)
+  const centred = about === undefined ? undefined : about.beta.map((b, j) => (b / ky) * kx[j]!);
+  // (the centred design in the same units; its columns span those of x)
+  const xc = about?.design.map((row, i) => row.map((v, j) => (v * w[i]!) / kx[j]!));
+  // The paths of the intercept depend only on the span of the other columns. Columns far from 0 are nearly parallel
+  // to each other once weighted, and the duals (often exactly 0 or 1) are lost in rounding: an orthogonal basis of the
+  // same span is used
+  const onSpan = about === undefined ? x : orthogonalOthers(x, about.k);
+  return (j) => {
+    const residuals = y.map((v, i) => v - dot(x[i]!, scaled));
+    const startBasis = (start ??= rankStartBasis(xc ?? x, residuals));
+    // for the intercept of a design with a far column the path is walked from the residuals of the centred fit (the
+    // same paths: adding a combination of the columns to y moves b by the same), where the start is 0: the estimate
+    // there, -1e5 say, would carry the rounding of y - x b into every tie
+    const moved = xc !== undefined && j === about!.k;
+    let response = y, bj = scaled[j]!;
+    if (moved) {
+      const fitted = xc.map((row) => dot(row, centred!));
+      // (a rounding of 0 is 0: the rows of the vertex)
+      response = y.map((v, i) => (Math.abs(v - fitted[i]!) <= 64 * Number.EPSILON * Math.abs(v) ? 0 : v - fitted[i]!));
+      bj = 0;
+    }
+    // the coefficient j of the design from those of the centred one
+    const other = xc === undefined ? undefined : {
+      x: xc,
+      coefficient: (b: readonly number[]): number =>
+        j !== about!.k ? b[j]! : b.reduce((s, v, m) => (m === j ? s : s - (about!.ratio[m]! * v * kx[j]!) / kx[m]!), b[j]!),
+    };
     const back = (v: number): number => (v / kx[j]!) * ky;
     // (the estimate itself where the path returns it: (b / ky) * kx and back need not round to b)
     const end = (direction: 1 | -1): number => {
       let v: number;
       try {
-        v = rqRankEndpoint(x, y, j, tau, bj, startBasis, direction, critical);
+        v = rqRankEndpoint(onSpan, response, j, tau, bj, startBasis, direction, critical);
       } catch (error) {
         if (!(error instanceof RankPathError)) throw error;
-        v = rqRankTiedEndpoint(x, y, j, tau, bj, direction, critical);
+        v = rqRankTiedEndpoint(onSpan, response, j, tau, bj, direction, critical, other);
       }
-      return v === bj ? beta[j]! : back(v);
+      return v === bj ? beta[j]! : moved ? beta[j]! + back(v) : back(v);
     };
     return [end(-1), end(1)];
-  });
+  };
 }
 
 /** Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. Equivalent to R's `summary.rq()`.

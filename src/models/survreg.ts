@@ -1602,6 +1602,68 @@ function survregArraysAsIs(
       };
     }
   }
+  // Centring each column by itself leaves a product with a covariate far from 0 (x * z with x a date or a calendar
+  // year) as collinear with z as before: the column of x:z minus its mean is still about origin * (z - mean z). Where a
+  // column is still dropped, it is not an exact alias and the design has a covariate far from 0, each column is replaced
+  // by its residual on the columns before it (Gram-Schmidt: Q = X T with T unit upper triangular, the same column
+  // space), and the coefficients, covariance and score are taken back. R drops the column (NA coefficient)
+  if (!isNull && intercept && p > 2 && model.z.slice(1, p).some(Number.isNaN)) {
+    const far = Array.from({ length: p }, (_, j) => X.map((r) => r[j]!)).some((v) => {
+      const least = v.reduce((a, b) => Math.min(a, b), Infinity),
+        most = v.reduce((a, b) => Math.max(a, b), -Infinity);
+      return most > least && Math.abs(least / 2 + most / 2) > 1000 * (most / 2 - least / 2);
+    });
+    const exact = aliasedColumns(X, control.tolerChol ?? TOLER_CHOL);
+    if (far && model.z.slice(1, p).some((z, j) => Number.isNaN(z) && !exact.has(j + 1))) {
+      const Q: number[][] = [],
+        T: number[][] = []; // columns of the basis and of the transformation
+      for (let j = 0; j < p; j++) {
+        const v = X.map((r) => r[j]!),
+          t = Array.from({ length: p }, (_, i) => (i === j ? 1 : 0));
+        for (let pass = 0; pass < 2; pass++)
+          Q.forEach((col, i) => {
+            const own = col.reduce((a, x) => a + x * x, 0);
+            if (!(own > 0) || exact.has(i)) return;
+            const c = v.reduce((a, x, m) => a + x * col[m]!, 0) / own;
+            for (let m = 0; m < v.length; m++) v[m]! -= c * col[m]!;
+            for (let m = 0; m < p; m++) t[m]! -= c * T[i]![m]!;
+          });
+        Q.push(v);
+        T.push(t);
+      }
+      const Xq = X.map((_, m) => Q.map((col) => col[m]!));
+      // X = Q R with R = T^-1, unit upper triangular: R[i][j] = the share of basis column i in column j
+      const R = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j): number => (i === j ? 1 : 0)));
+      for (let j = 0; j < p; j++)
+        for (let i = j - 1; i >= 0; i--) {
+          let c = 0;
+          for (let m = i + 1; m <= j; m++) c += T[m]![i]! * R[m]![j]!;
+          R[i]![j] = -c;
+        }
+      const startQ = [...matVec(R, start.slice(0, p)), ...start.slice(p)];
+      const refit = fitCore(Xq, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, startQ, maxiter, tol, control.tolerChol ?? TOLER_CHOL, llShift);
+      const dropped = (z: number[]): number => z.slice(0, p).filter(Number.isNaN).length;
+      if (dropped(refit.z) < dropped(model.z)) {
+        const q2 = refit.b.length,
+          full = Array.from({ length: q2 }, (_, i) =>
+            Array.from({ length: q2 }, (_, j) => (i < p && j < p ? T[j]![i]! : i === j ? 1 : 0)),
+          );
+        const b = matVec(full, refit.b),
+          V = full.map((r) => full.map((t) => dot(r, matVec(refit.V, t))));
+        const score = refit.score.slice();
+        for (let j = 0; j < p; j++) score[j] = R.slice(0, j + 1).reduce((a, row, i) => a + row[j]! * refit.score[i]!, 0);
+        model = {
+          ...refit,
+          b,
+          V,
+          score,
+          VScaled: V.map((r) => r.slice()),
+          xExponent: Array(p).fill(0),
+          z: V.map((r, j) => (r[j]! > 0 ? b[j]! / Math.sqrt(r[j]!) : NaN)),
+        };
+      }
+    }
+  }
   const jac = logTime ? rows.reduce((s, orig, j) => s + (st[j] === 1 ? ww[j]! * Math.log(time[orig]!) : 0), 0) * -1 : 0;
   const varmat = model.V.map((r) => r.slice());
   const coefs = model.b.slice(0, p).map((v, j) => (Number.isNaN(model.z[j]!) ? NaN : v));
