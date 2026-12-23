@@ -1,0 +1,3 @@
+[
+  {"item": "K1", "severity": "high", "area": "models", "en": "modelTables and proj (fits without Error strata): for some row orders the projections used effects whose signs belong to another decomposition, so a group's mean or effect was given under another group's name, without a warning (about 0 to 2 % of random row orders of one-way designs)."}
+]

@@ -1,0 +1,1 @@
+- `modelTables` and `proj`: in some row orders (about 0 to 2 % of random orders of a one-way design) the means and effects of the groups came out under the wrong groups' names, as the effects and the decomposition used had opposite signs. The coefficients, fitted values and ANOVA tables were right.

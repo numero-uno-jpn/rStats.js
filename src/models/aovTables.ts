@@ -151,14 +151,16 @@ export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions =
   const rank = qr.rank;
   const rows = qrRows(fit);
   const m = rows.length;
-  // Without residual degrees of freedom the fit's effects (R's: its last row of the QR has no reflection) are not those
-  // of qrQty with this decomposition (the last one had the opposite sign, and the columns of a saturated one-way fit
-  // came out in reverse order); there Q'y from the decomposition itself (1.34.0, experiments/check134-X3b-log.md).
-  // Elsewhere the fit's effects, as before
+  // The fit's effects come from its double-double decomposition, whose reflections can have the opposite sign to those
+  // of `qr` where a leading element is 0 up to rounding (always possible in the last row of a saturated fit: 1.34.0,
+  // experiments/check134-X3b-log.md). With such effects the projections are wrong (the means of groups came out under
+  // other groups' names, 1.49.2), so there Q'(y - offset) from `qr` itself; elsewhere the fit's effects, as they are
+  // more precise.
   const swq = fit.weights?.map((w) => Math.sqrt(w));
-  const eff = m === rank && !/\boffset\s*\(/.test(fit.formula)
-    ? qrQty(qr, rows.map((r) => fit.y[r]! * (swq?.[r] ?? 1)))
-    : fit.effects;
+  const own = qrQty(qr, rows.map((r) => (fit.y[r]! - (fit.offset?.[r] ?? 0)) * (swq?.[r] ?? 1)));
+  const largest = own.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+  const agree = own.every((v, k) => Math.abs(v - fit.effects[k]!) <= 1e-7 * largest);
+  const eff = m > rank && agree ? fit.effects : own;
   const groups: { name: string; idx: number[] }[] = [];
   if (options.onedf === true) {
     for (let j = 0; j < rank; j++) groups.push({ name: fit.coefNames[qr.pivot[j]!]!, idx: [j] });

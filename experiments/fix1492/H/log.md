@@ -1,0 +1,2 @@
+# Block H: findings of the reviews across functions (experiments/review2/cross)
+- K1 (kinds-1.md), fixed. Reproduced on 1.49.0, 1.49.1 and e7d10c771: means [101, 11, 2] for groups whose means are 2, 11, 101; wrong tables in 1, 0, 11 and 3 of 500 random orders for 3x3, 2x5, 4x5 and 3x10. proj now takes Q'(y - offset) from the fit's own decomposition where the fit's effects do not agree with it; elsewhere the same bits. test/fix1492-proj-signs.test.ts: 6 of 7 fail before.
