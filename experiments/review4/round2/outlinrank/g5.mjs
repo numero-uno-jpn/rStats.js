@@ -1,0 +1,17 @@
+import {L,run,rng,norm,J,S} from "./h.mjs";
+const m=L.new,r=rng(18);const n=72;const d={t:[],s:[],x:[],y:[],c:[],p:[],o:[],b:[],id:[],tm:[],ev:[],w:[]};
+for(let i=0;i<n;i++){const t=i%3;d.t.push(["","u","v"][t]);d.s.push(["","q"][Math.floor(r()*2)]);const x=+norm(r).toFixed(2);d.x.push(x);const e=t*.4+.5*x+norm(r);d.y.push(+e.toFixed(2));d.c.push(Math.max(0,Math.round(e+1)));d.b.push(e>.5?1:0);d.p.push(+(1/(1+Math.exp(-e))).toFixed(3));d.o.push(["a","b","c"][e<0?0:e<1?1:2]);d.id.push(1+(i>>2));d.tm.push(+(Math.exp(-e*.3)*(-Math.log(1-r()))*10+.1).toFixed(2));d.ev.push(r()<.7?1:0);d.w.push(1+i%2)}
+const A=a=>a.map(z=>z===""?"A":z);const D={...d,t:A(d.t),s:A(d.s)};
+const nd={t:["","u","v",""],s:["q","","q",""],x:[.1,.2,.3,.4],id:[1,2,3,4],c:[1,1,1,1],y:[0,0,0,0]},ND={...nd,t:A(nd.t),s:A(nd.s)};
+const F={lm:q=>m.lm("y~t*s+x",q),glm:q=>m.glm("b~t+s+x",q,{family:"binomial"}),nb:q=>m.glmNb("c~t+s+x",q),polr:q=>m.polr("o~t+s+x",q),clm:q=>m.clm("o~t+s+x",q),clmn:q=>m.clm("o~x+s",q,{nominal:"~t"}),clms:q=>m.clm("o~x+s",q,{scale:"~t"}),clmm:q=>m.clmm("o~t+s+x+(1|id)",q),multi:q=>m.multinom("o~t+s+x",q),beta:q=>m.betareg("p~t+x|s",q),gee:q=>m.geeglm("c~t+s+x",q,{id:"id",family:"poisson"}),lmer:q=>m.lmer("y~t*s+x+(1|id)",q),lmerg:q=>m.lmer("y~x+(1|t:s)",q),glmer:q=>m.glmer("b~t+s+x+(1|id)",q,{family:"binomial"}),aov:q=>m.aov("y~t*s",q),rlm:q=>m.rlm("y~t+s+x",q),rq:q=>m.rq("y~t+s+x",q),cox:q=>m.coxph("Surv(tm,ev)~t+s+x",q),coxst:q=>m.coxph("Surv(tm,ev)~t+x+strata(s)",q),sreg:q=>m.survreg("Surv(tm,ev)~t+s+x",q),tobit:q=>m.tobit("c~t+s+x",q),sf:q=>m.survfit("Surv(tm,ev)~t+s",q),nls:q=>m.nls("y~a+k*x",q,{start:{a:0,k:1}}),lda:q=>m.lda("t~x+y",q),gls:q=>m.gls?.("y~t+s+x",q),manova:q=>m.manova?.("cbind(y,x)~t*s",q),loess:q=>m.loess("y~x",q)};
+const nrm=o=>J(o)?.replace(/"dataUsage":\{[^}]*\}/g,"").replace(/=A\b/g,"=").replace(/"A"/g,'""').replace(/([ts(: ,"-])A(?=[: ,")|-])/g,"$1");
+const cmp=(n,f,g)=>{const a=run(f),b=run(g);const x=nrm(a),y=nrm(b);if(x===undefined||x==="undefined")return;const nums=s=>s.match(/-?\d+(\.\d+)?(e[-+]?\d+)?/g)??[];const same=x===y||J(nums(x))===J(nums(y))&&!(typeof a==="string"^typeof b==="string");if(!same)console.log("DIFF",n,"\n   ",S(a,260),"\n   ",S(b,260));else cnt++;if(typeof b==="string"&&b.startsWith("ERR"))console.log("  both err",n,b.slice(0,110))};let cnt=0;const used=new Set();
+for(const k in F){const f=run(()=>F[k](d)),g=run(()=>F[k](D));if(typeof g==="string"||g===undefined){console.log(k,"fit",String(g).slice(0,140),"|",String(f).slice(0,80));continue}
+ if(typeof f==="string"){console.log("DIFF FIT",k,f.slice(0,200));continue}
+ cmp(k+" coef",()=>[f.coefficients??f.fixef??f.beta,f.stdError??f.se],()=>[g.coefficients??g.fixef??g.beta,g.stdError??g.se]);
+ for(const fn of Object.keys(m).filter(z=>/anova|step$|predict|aov|lsmeans|difflsmeans|tukey|ranova|confint|summary|wald|loglik|influence|residual|marginal|vcov|cld|pwpm|curve|baseline|PlotData|simslopes|johnson/i.test(z)&&!/power|ssize|pwr/i.test(z))){const a0=run(()=>m[fn](g));if(typeof a0==="string"||a0===undefined)continue;used.add(fn+":"+k);cmp(k+" "+fn,()=>m[fn](f),()=>m[fn](g))}
+ for(const fn of Object.keys(m).filter(z=>/predict/i.test(z))){const a0=run(()=>m[fn](g,{newdata:ND}));if(typeof a0!=="string"&&a0!==undefined){used.add("P"+fn+":"+k);cmp(k+" P "+fn,()=>m[fn](f,{newdata:nd}),()=>m[fn](g,{newdata:ND}))}}
+}
+console.log("same",cnt);
+
+console.log([...used].join(" "));
