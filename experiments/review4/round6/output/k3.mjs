@@ -1,0 +1,4 @@
+import fs from "node:fs";import {make,bfgs,profile} from "./prof.mjs";
+const l=await import("../lib/new.mjs");l.setWarningHandler?.(()=>{});const c=JSON.parse(fs.readFileSync("clmcase2.json"));
+for(const link of ["probit","logit"]){const f=l.clm("y ~ x + g",c,{scale:"~ g",link});const m=make({y:c.y.map(v=>+v[1]-1),X:c.x.map((x,i)=>[x,c.g[i]]),S:c.g.map(g=>[g])},3,link);const co=f.coefficients;const s0=[co[0],Math.log(co[1]-co[0]),...co.slice(2)];const r=l.clmConfint(f);console.log(link,JSON.stringify(r.values),r.warnings,m.nll(s0),f.logLik);
+ for(const [a,lab] of [[0,"x"],[1,"g"]]){const o=[];const k=m.nt+a;let st=[s0];for(const b of a?[-1000,-100,-30,-10,-3,-1,1,3,10,30,100,1000]:[...r.values[0].filter(Number.isFinite),-3,-.5,.07458,2.3,4.4]){const p=profile(m,k,b,[...st,s0]);o.push(b+":"+(2*(p.f+f.logLik)).toFixed(4))}console.log(lab,o.join("  "))}}
