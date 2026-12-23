@@ -220,10 +220,10 @@ const CALLS: Record<string, FuzzCall> = {
   },
   trimfill: {
     call: (i, o) => {
-      // R's left (studies missing on the left, filled there) is rStats.js's side "right" (the side trimmed); R's
+      // R's left (studies missing on the left, filled there) is rStats.js's side "left"; R's
       // trimfill of a meta object takes no method.tau (it refits with the object's, REML)
       const { left } = o as Opts;
-      const t = trimfill(gen(i, {}), left === undefined ? {} : { side: left ? "right" : "left" });
+      const t = trimfill(gen(i, {}), left === undefined ? {} : { side: left ? "left" : "right" });
       return {
         k0: t.k0, TE: t.TE, seTE: t.seTE, "TE.common": t.meta["TE.common"], "seTE.common": t.meta["seTE.common"],
         "TE.random": t.meta["TE.random"], "seTE.random": t.meta["seTE.random"], "lower.random": t.meta["lower.random"],
