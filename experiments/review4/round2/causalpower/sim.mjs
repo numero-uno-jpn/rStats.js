@@ -1,0 +1,19 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';
+console.warn=()=>{};
+let s=11;const U=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};const G=()=>Math.sqrt(-2*Math.log(U()+1e-12))*Math.cos(6.283185*U());
+const n=120;const X=[],M_=[],Y=[],C=[],D=[],T=[],g=[],h=[],B=[],TB=[],W=[];
+for(let i=0;i<n;i++){X.push(G()+3);T.push(i%2);TB.push(i%2==1);C.push(G()+5);D.push(G()+4);g.push('abc'[i%3]);h.push('pq'[Math.floor(i/3)%2]);W.push(1+i%4);M_.push(8+.5*X[i]+.3*T[i]+.3*C[i]+G());B.push(U()<.3+.2*T[i]?1:0);Y.push(1+.4*M_[i]+.2*X[i]+.3*C[i]+.5*B[i]+G())}
+const df={X,M:M_,Y,C,D,T,TB,g,h,B,W,Trt:T.map(t=>t?'treated':'control'),BB:B.map(Boolean),lM:M_.map(Math.log)};
+const run=(L,fm,fy,treat,mediator,fn='sobelTest',o)=>{try{const a=L.lm(fm,df),b=L.lm(fy,df);const r=L[fn](a,b,{treat,mediator,...o});return `ab ${(r.ab??r.estimate??NaN).toPrecision?.(7)} p ${(r.pValue??r.p??NaN)?.toPrecision?.(4)}`}catch(e){return 'E:'+e.message.slice(0,170)}};
+df.Td=df.T;df.logX=df.X.map(x=>Math.log(Math.abs(x)+1));df.aX=df.X.map(x=>Math.abs(x)+1);df.gb=df.g.map(v=>v=='b'?1:0);df.gc=df.g.map(v=>v=='c'?1:0);df.scX=(()=>{const m=N.mean(df.X),s=N.sd(df.X);return df.X.map(x=>(x-m)/s)})();df.XmC=df.X.map((x,i)=>x-df.C[i]);df.hq=df.h.map(v=>v=='q'?1:0);df.lC=df.C.map(c=>Math.log(Math.abs(c)+1));df.aC=df.C.map(c=>Math.abs(c)+1);df.lCsc=df.lC;
+const sl=(L,f,pred,modx,o={})=>{try{const m=(o.glm?L.glm(f,df,{family:'binomial'}):L.lm(f,df,o.w?{weights:'W'}:{}));const {glm,w,...r}=o;const s=L.simSlopes(m,df,{pred,modx,modxValues:[0,1],...r});const jn=(()=>{try{const j=L.johnsonNeyman(m,df,{pred,modx});return JSON.stringify(j.bounds??j.interval??j.roots??Object.keys(j),(k,v)=>typeof v=='number'?+v.toPrecision(6):v)}catch(e){return e.message.slice(0,80)}})();return s.estimate.map((v,i)=>v.toPrecision(7)+' ('+s.se[i].toPrecision(6)+')').join(' ')+' JN '+jn}catch(e){return 'E:'+e.message.slice(0,200)}};
+// [formula, pred, modx, equivalent formula, pred, opts]
+const P=[
+['Y~Trt*C','Trttreated','C','Y~Td*C','Td'],['Y~TB*C','TBTRUE','C','Y~Td*C','Td'],['Y~factor(T)*C','factor(T)1','C','Y~Td*C','Td'],['Y~g*C','gb','C','Y~gb*C+gc*C','gb'],['Y~g*C','gc','C','Y~gb*C+gc*C','gc'],
+['Y~g*C+g*D','gc','C','Y~gb*C+gc*C+gb*D+gc*D','gc'],['Y~g*h*C','gc','C','Y~gb*hq*C+gc*hq*C','gc'],['Y~g*h+g*C','gc','C','Y~gb*hq+gc*hq+gb*C+gc*C','gc'],
+['Y~log(aX)*C','log(aX)','C','Y~logX*C','logX'],['Y~log(aX)*C+log(aX):D+D','log(aX)','C','Y~logX*C+logX:D+D','logX'],['Y~scale(X)*C','scale(X)','C','Y~scX*C','scX'],['Y~I(X-C)*C','I(X - C)','C','Y~XmC*C','XmC'],['Y~I(X-C)*D','I(X - C)','D','Y~XmC*D','XmC'],
+['Y~log(aX)*C+X','log(aX)','C'],['Y~X*C+I(X^2)','X','C'],['Y~C*D+X*C','X','C','Y~C*D+X*C','X'],
+['Y~Trt*C','Trttreated','C','Y~Td*C','Td',{w:1}],['Y~g*C','gc','C','Y~gb*C+gc*C','gc',{w:1,robust:'HC3'}],['B~Trt*C','Trttreated','C','B~Td*C','Td',{glm:1}],
+['Y~X*log(aC)','X','log(aC)'],['Y~X*log(aC)','X','aC'],['Y~X*g','X','gb'],['Y~Trt*g','Trttreated','gb'],['Y~g*C-1','gb','C'],['Y~C+Trt:C','Trttreated','C'],['Y~Trt/C','Trttreated','C'],['Y~Trt*C','Trt','C'],['Y~poly(X,2)*C','poly(X, 2)1','C'],['Y~g*C+log(aX)*D','gb','C','Y~gb*C+gc*C+logX*D','gb'],['Y~Trt*C+I(T*D)','Trttreated','C','Y~Td*C+I(Td*D)','Td'],['Y~Trt*C+offset(D)','Trttreated','C','Y~Td*C+offset(D)','Td'],['Y~TB*C+TB:g+g','TBTRUE','C','Y~Td*C+Td:g+g','Td'],['Y~g*C+gb','gc','C'],
+['Y~X*Trt','X','Trttreated','Y~X*Td','X','MODX'],['Y~X*TB','X','TBTRUE'],['Y~X*TB','X','TB'],['Y~X*Trt','X','Trt'],['Y~X*factor(T)','X','factor(T)1'],['Y~X*log(aC)+D','X','log(aC)'],['Y~X*scale(C)','X','scale(C)'],['Y~X*BB+C','X','BBTRUE'],['Y~X*Trt+I(X^2)','X','Trttreated']];
+for(const [f,p,m,f2,p2,o] of P){const a=sl(N,f,p,m,o),b=f2?sl(N,f2,p2,m,o):'',c=sl(O,f,p,m,o),d=sl(M,f,p,m,o);console.log(f,p,m,JSON.stringify(o??''),a===b?'SAME':'DIFF','\n  N',a,a===b?'':'\n  eq '+b,c===a?'':'\n  O '+c,d===a?'':'\n  M '+d)}

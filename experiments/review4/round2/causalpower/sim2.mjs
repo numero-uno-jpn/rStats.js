@@ -1,0 +1,11 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';
+console.warn=()=>{};
+let s=11;const U=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};const G=()=>Math.sqrt(-2*Math.log(U()+1e-12))*Math.cos(6.283185*U());
+const n=120;const X=[],M_=[],Y=[],C=[],D=[],T=[],g=[],h=[],B=[],TB=[],W=[];
+for(let i=0;i<n;i++){X.push(G()+3);T.push(i%2);TB.push(i%2==1);C.push(G()+5);D.push(G()+4);g.push('abc'[i%3]);h.push('pq'[Math.floor(i/3)%2]);W.push(1+i%4);M_.push(8+.5*X[i]+.3*T[i]+.3*C[i]+G());B.push(U()<.3+.2*T[i]?1:0);Y.push(1+.4*M_[i]+.2*X[i]+.3*C[i]+.5*B[i]+G())}
+const df={X,M:M_,Y,C,D,T,TB,g,h,B,W,Trt:T.map(t=>t?'treated':'control'),BB:B.map(Boolean),lM:M_.map(Math.log)};
+const run=(L,fm,fy,treat,mediator,fn='sobelTest',o)=>{try{const a=L.lm(fm,df),b=L.lm(fy,df);const r=L[fn](a,b,{treat,mediator,...o});return `ab ${(r.ab??r.estimate??NaN).toPrecision?.(7)} p ${(r.pValue??r.p??NaN)?.toPrecision?.(4)}`}catch(e){return 'E:'+e.message.slice(0,170)}};
+df.Td=df.T;df.logX=df.X.map(x=>Math.log(Math.abs(x)+1));df.aX=df.X.map(x=>Math.abs(x)+1);df.gb=df.g.map(v=>v=='b'?1:0);df.gc=df.g.map(v=>v=='c'?1:0);df.scX=(()=>{const m=N.mean(df.X),s=N.sd(df.X);return df.X.map(x=>(x-m)/s)})();df.XmC=df.X.map((x,i)=>x-df.C[i]);df.hq=df.h.map(v=>v=='q'?1:0);df.lC=df.C.map(c=>Math.log(Math.abs(c)+1));df.aC=df.C.map(c=>Math.abs(c)+1);df.lCsc=df.lC;
+const sl=(L,f,pred,modx,o={})=>{try{const m=(o.glm?L.glm(f,df,{family:'binomial'}):L.lm(f,df,o.w?{weights:'W'}:{}));const {glm,w,...r}=o;const s=L.simSlopes(m,df,{pred,modx,modxValues:[0,1],...r});const jn=(()=>{try{const j=L.johnsonNeyman(m,df,{pred,modx});return JSON.stringify(j.bounds??j.interval??j.roots??Object.keys(j),(k,v)=>typeof v=='number'?+v.toPrecision(6):v)}catch(e){return e.message.slice(0,80)}})();return s.estimate.map((v,i)=>v.toPrecision(7)+' ('+s.se[i].toPrecision(6)+')').join(' ')+' JN '+jn}catch(e){return 'E:'+e.message.slice(0,200)}};
+// [formula, pred, modx, equivalent formula, pred, opts]
+for(const f of ['Y~Trt*C+I(T*D)','Y~Trt*C+T:D','Y~Trt*C+I(Td*D)','Y~Trt*C+I(X*D)','Y~Trt*C+log(aC)+log(aC):D']){const m=N.lm(f,df);console.log(f,m.coefficientNames??m.terms??Object.keys(m).join(),Array.from(m.coefficients));for(const L of [N,O])console.log(sl(L,f,'Trttreated','C'))}
