@@ -312,7 +312,23 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   const centred = (v: readonly number[]): number[] => v.map((e, j) => e - work.means[j]!);
   const risk = new Map<number, number>();
   const cx = new Map<number, number[]>();
-  for (const i of rows) { const c = centred(scaledX[i]!); cx.set(i, c); risk.set(i, Math.exp(c.reduce((a, e, j) => a + e * beta[j]!, 0))); }
+  const lp = (c: readonly number[]): number => c.reduce((a, e, j) => a + e * beta[j]!, 0);
+  for (const i of rows) cx.set(i, centred(scaledX[i]!));
+  // Each stratum's risk scores are relative to a reference linear predictor, which cancels between the baseline hazard
+  // and a profile's score. It is 0 (the means of the columns) unless a linear predictor is large: a product with a
+  // covariate far from 0 (a date) beside a 0/1 column left uncentred moves all of them by thousands, and exp() of
+  // that overflowed or underflowed
+  const reference: number[] = [];
+  for (let s = 0; s < nStrata; s++) {
+    let top = 0, sum = 0, count = 0;
+    for (const i of rows) {
+      if (stratumOf(i) !== s) continue;
+      const v = lp(cx.get(i)!);
+      top = Math.max(top, Math.abs(v)); sum += v; count++;
+    }
+    reference.push(top > 30 ? sum / count : 0);
+  }
+  for (const i of rows) risk.set(i, Math.exp(lp(cx.get(i)!) - reference[stratumOf(i)]!));
   // the distinct times of each stratum, with the sums over the risk set
   const distinct: number[] = [];
   const strataStart: number[] = [];
@@ -387,10 +403,10 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   const surv: number[][] = [], stdErr: number[][] = [], lower: number[][] = [], upper: number[][] = [], cumhaz: number[][] = [];
   for (const z of profiles) {
     const zc = centred(z);
-    const rz = Math.exp(zc.reduce((a, e, j) => a + e * beta[j]!, 0));
     const s: number[] = [], se: number[] = [], lo: number[] = [], up: number[] = [], ch: number[] = [];
     // the cumulative hazard of each stratum starts at 0
     for (let g = 0; g < strataStart.length - 1; g++) {
+      const rz = Math.exp(lp(zc) - reference[g]!);
       let H = 0, v1 = 0;
       const q = new Array<number>(p).fill(0);
       for (let j = strataStart[g]!; j < strataStart[g + 1]!; j++) {
