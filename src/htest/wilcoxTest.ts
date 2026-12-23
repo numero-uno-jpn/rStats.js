@@ -49,7 +49,7 @@ import type { DataFrame } from "../models/modelFrame.js";
 import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
-import { dataError, minus, minusPaired, type Rounded, subtractionError, tieMagnitudes, tieRounded, ulpOf } from "../internal/roundingTies.js";
+import { dataError, minus, minusPaired, type Rounded, subtractionError, tieMagnitudes, tieRounded, ulpOf, wholeFactor } from "../internal/roundingTies.js";
 import {
   lowerTail,
   MAX_SCORE_TABLE,
@@ -899,6 +899,17 @@ function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
 }
 
 /**
+ * The context of the same test on the data times s, whole numbers: nothing to tie up to rounding, the caller's tolRoot
+ * in the new unit, the warnings (given by the first search already) dropped
+ */
+const inWholeUnit = (ctx: Context, s: number, nx: number, ny: number | undefined): Context => ({
+  ...ctx,
+  errors: { x: new Array<number>(nx).fill(0), y: ny === undefined ? undefined : new Array<number>(ny).fill(0), mu: 0, computed: false },
+  tolRoot: ctx.tolRoot === undefined ? undefined : ctx.tolRoot * s,
+  warnings: new Warnings(),
+});
+
+/**
  * Normal-approximation interval: the shifts d at which the standardised signed rank statistic of x - d crosses the
  * normal quantiles, and the estimate where it crosses 0 (found with uniroot, tolerance tolRoot)
  */
@@ -913,8 +924,9 @@ function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
   const lo = minOf(x);
   const hi = maxOf(x);
   // The ends of the search are observations, where ties and zeros up to rounding are counted (`tied`). Between them the
-  // shifted values are taken as computed, as R's: a shift where two of them tie is a single point of the step function,
-  // and moves the root by less than the tolerance of the search
+  // shifted values are taken as computed, as R's: a shift where two of them tie is a single point of the step function.
+  // A search that steps on such a point takes another path: the same root within the tolerance, except where the
+  // statistic is flat at its mean (see the estimate below)
   const shifted = (d: number, tied: boolean): number[] => {
     const e = x.map((v) => v - d);
     return (tied ? resolved(e, x, d, errors?.x[x.indexOf(d)] ?? 0, ctx) : e).filter((v) => v !== 0);
@@ -957,7 +969,12 @@ function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
   } else if (alternative === "greater") confInt = [crossing(zUpper(a)), Infinity];
   else if (alternative === "less") confInt = [-Infinity, crossing(qnorm(a))];
   else confInt = [crossing(zUpper(a / 2)), crossing(qnorm(a / 2))];
-  const estimate = crossing(0, false, [stat(lo, false, true), stat(hi, false, true)]);
+  let estimate = crossing(0, false, [stat(lo, false, true), stat(hi, false, true)]);
+  // Where the statistic is 0 on a whole stretch, every point of it is a root, and the one found depends on the path of
+  // the search, so on the unit of the data (-17.1 for whole numbers, -12.9 for the same numbers over 10). Fractions are
+  // then searched as the whole numbers they stand for, which gives R's value for those
+  const s = errors === undefined || stat(estimate, false) !== 0 ? 1 : wholeFactor(x0, errors.x);
+  if (s !== 1) estimate = signedRankNormalCI(x0.map((v) => Math.round(v * s)), inWholeUnit(ctx, s, n, undefined)).estimate! / s;
   return {
     confInt,
     confLevel: enlarged ? 1 - Math.min(1, a) : confLevel,
@@ -1231,10 +1248,17 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
   if (alternative === "greater") confInt = [crossing(-qnorm(a), correct), Infinity];
   else if (alternative === "less") confInt = [-Infinity, crossing(qnorm(a), correct)];
   else confInt = [crossing(-qnorm(a / 2), correct), crossing(qnorm(a / 2), correct)];
+  let estimate = crossing(0, false);
+  // a statistic flat at its mean: as in signedRankNormalCI
+  const s = errors === undefined || stat(estimate, false) !== 0 ? 1 : wholeFactor([...x, ...y], [...errors.x, ...errors.y!]);
+  if (s !== 1) {
+    const whole = (v: readonly number[]): number[] => v.map((u) => Math.round(u * s));
+    estimate = rankSumNormalCI(whole(x), whole(y), inWholeUnit(ctx, s, nx, y.length)).estimate! / s;
+  }
   return {
     confInt,
     confLevel,
-    estimate: crossing(0, false),
+    estimate,
     estimateNames: "difference in location",
   };
 }

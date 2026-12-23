@@ -153,3 +153,21 @@ export function constantDifferences(a: readonly number[], b: readonly number[]):
  * The distribution moves by less than about 1e-6 over the range taken as 2
  */
 export const studentizedDf = (df: number): number => (df < 2 && df > 2 - 1e-6 ? 2 : df);
+
+/**
+ * The factor s by which data that are fractions become whole numbers, up to their rounding (the error bounds): the
+ * smallest power of 2 to 2^10 for binary fractions (v / 16), else the smallest power of 10 to 10^12 for decimals. 1 for
+ * whole numbers and for data that are neither (thirds, measurements with all their digits). The whole numbers stay
+ * below 2^40, so that they are told from their neighbours
+ */
+export function wholeFactor(value: readonly number[], error: readonly number[]): number {
+  const whole = (s: number, slack: boolean): boolean =>
+    value.every((v, i) => {
+      const w = v * s;
+      return Math.abs(w) < 2 ** 40 && Math.abs(w - Math.round(w)) <= (slack ? s * error[i]! + 2 * ulpOf(w) : 0);
+    });
+  if (whole(1, true)) return 1;
+  for (let s = 2; s <= 1024; s *= 2) if (whole(s, false)) return s;
+  for (let k = 1; k <= 12; k++) if (whole(10 ** k, true)) return 10 ** k;
+  return 1;
+}
