@@ -232,6 +232,8 @@ export interface SurvFrame {
   time: number[];
   status: number[];
   start?: number[];
+  /** The contrasts given (the model matrix of new data is built with them) */
+  contrasts?: Record<string, DesignContrast>;
   /** The model matrix without the intercept column (and whether the formula has an intercept) */
   x: number[][];
   intercept: boolean;
@@ -391,6 +393,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     rhs: modelRhs,
     data,
   };
+  if (options.contrasts !== undefined) out.contrasts = options.contrasts;
   if (sv.start !== undefined) out.start = col(SYN.start);
   if (strata.length > 0) out.strataCall = { t: "call", fn: "strata", args: strata.flatMap((c) => c.args.filter((a) => a.name === undefined)) };
   if (strataValue_ !== undefined) {
@@ -487,7 +490,7 @@ export function attachSurvInfo<T extends object>(fit: T, f: SurvFrame): T {
   if (f.strata !== undefined) info.strataNames = f.strata.names;
   if (f.strataCall !== undefined) info.strataCall = f.strataCall;
   (fit as { survInfo?: SurvFormulaInfo }).survInfo = info;
-  const pi = formulaModelInfo({ response: undefined, rhs: f.rhs }, f.design, f.data, undefined, f.rhs);
+  const pi = formulaModelInfo({ response: undefined, rhs: f.rhs }, f.design, f.data, f.contrasts, f.rhs);
   return attachFormulaInfo(fit, pi);
 }
 

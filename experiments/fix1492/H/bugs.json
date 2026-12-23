@@ -10,5 +10,23 @@
     "severity": "medium",
     "area": "models",
     "en": "aov results (without Error strata) were refused by predict on a data frame, emmeans and related functions, and (weighted fits) by drop1 and step, although the same lm fit is accepted; dummyCoef of an aov fit with contrasts returned wrong effects without a warning."
+  },
+  {
+    "item": "R2-2",
+    "severity": "medium",
+    "area": "survival",
+    "en": "coxph, survreg and coxme fits with contrasts could not be used for predictions on new data: survfitCoxph(newdata), survregPredict(newdata), emmeans and jointTests stopped with an error."
+  },
+  {
+    "item": "R2-6",
+    "severity": "low",
+    "area": "models",
+    "en": "drop1, step, add1, extractAIC and predict given a fit they do not support failed with an internal TypeError, extractAIC of mixed models returned NaN, and predictionBandData of a glm fit returned NaN limits."
+  },
+  {
+    "item": "K5",
+    "severity": "low",
+    "area": "models",
+    "en": "predict of a coxph fit in array form failed with an internal TypeError."
   }
 ]

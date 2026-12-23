@@ -5,6 +5,7 @@
 // rStats.js from the documented content of those plots (?plot.lm, ?panel.smooth, ?plot.acf, forecast's
 // ?plot.forecast); the values are those of the functions it calls.
 // generated: na-normalize.mjs (import)
+import { fitKind, notKind } from "../models/fitKind.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { lowess } from "../descriptive/lowess.js";
 import { qqnorm } from "../descriptive/qq.js";
@@ -270,6 +271,9 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
   checkOptions(options, PREDICTION_BAND_DATA_KEYS, "predictionBandData"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   const level = levelCheck(options.level ?? 0.95);
+  // a glm fit has no residual standard deviation: its bands would be NaN
+  const kind = fitKind(fit);
+  if (kind !== undefined) throw new TypeError(`predictionBandData needs a fit of lm or aov${notKind(kind)}`);
   const c = predict(fit, newdata, { interval: "confidence", level });
   const p = predict(fit, newdata, { interval: "prediction", level });
   // the first predictor of each row: of a data frame (a formula fit), the column of the formula's first variable

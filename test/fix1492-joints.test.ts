@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import * as M from "../src/index.js";
 import * as E from "../src/entries/emmeans.js";
 import * as G from "../src/entries/regression.js";
+import * as X from "../src/entries/mixed.js";
+import * as P from "../src/entries/plot.js";
 
-const R = { ...M, ...G, ...E };
+const R = { ...M, ...G, ...X, ...E, ...P };
 
 const n = 24;
 const idx = Array.from({ length: n }, (_, i) => i);
@@ -36,5 +38,57 @@ describe("R2-1: an aov fit is accepted where the lm fit of the same call is", ()
     const fit = R.aov(x, ["a", "a", "a", "b", "b", "c"]);
     const em = R.emmSummary(R.emmeans(fit, "~g")).data as Record<string, number[]>;
     [2, 5.5, 10].forEach((v, i) => expect(em.emmean![i]).toBeCloseTo(v, 12));
+  });
+});
+
+describe("R2-2: predictions of survival fits do not depend on the contrasts", () => {
+  const data = {
+    t: idx.map((i) => 1 + ((i * 7) % 23) + i / 10),
+    st: idx.map((i) => (i % 5 === 0 ? 0 : 1)),
+    x: d.x, g: d.g, cl: idx.map((i) => "pqrs"[i % 4]!),
+  };
+  const nd = { x: [0, 1], g: ["a", "c"] };
+  const close = (a: unknown, b: unknown) => {
+    if (typeof a === "number") expect(b).toBeCloseTo(a, 6);
+    else if (a !== null && typeof a === "object") {
+      for (const k of Object.keys(a)) close((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]);
+    } else expect(b).toEqual(a);
+  };
+  const run = (contrasts?: M.ContrastName) => {
+    const o = contrasts === undefined ? {} : { contrasts: { g: contrasts } };
+    const c = R.coxph("Surv(t, st) ~ x + g", data, o);
+    const s = R.survreg("Surv(t, st) ~ x + g", data, o);
+    const me = R.coxme("Surv(t, st) ~ x + g + (1 | cl)", data, o);
+    const means = (f: object) => R.emmSummary(R.emmeans(f, "~g")).data;
+    return {
+      surv: R.survfitCoxph(c, { newdata: nd }).surv,
+      sr: R.survregPredict(s, { newdata: nd }),
+      // coxph's means have no intercept: their level is that of the coding's reference (as R's emmeans), so differences
+      em: (means(c).emmean as number[]).map((v, _, a) => v - a[0]!),
+      emme: means(me),
+      joint: [R.jointTests(c).data, R.jointTests(me).data],
+    };
+  };
+  const base = run();
+  for (const k of ["contr.sum", "contr.helmert", "contr.poly"] as const) {
+    it(k, () => close(base, run(k)));
+  }
+});
+
+describe("R2-6 and K5: fits a function does not take are refused by name", () => {
+  const data = { t: idx.map((i) => 1 + ((i * 7) % 23) + i / 10), st: idx.map((i) => (i % 5 === 0 ? 0 : 1)), x: d.x, z: d.z, g: d.g };
+  const cox = () => R.coxph("Surv(t, st) ~ x + g", data);
+  it("drop1, step, stepAIC, add1, extractAIC on coxph", () => {
+    for (const name of ["drop1", "step", "stepAIC", "add1"] as const) {
+      expect(() => (R[name] as (...a: unknown[]) => unknown)(cox(), data, name === "add1" ? { scope: "~ x + g + z" } : {})).toThrow(new RegExp(`^${name} needs a fit of lm or glm with a formula, not a coxph fit`));
+    }
+    expect(() => R.extractAIC(cox() as never)).toThrow("extractAIC needs a fit of lm or glm, not a coxph fit");
+    expect(() => R.extractAIC(R.lmer("t ~ x + (1 | g)", data) as never)).toThrow("not a lmer fit");
+  });
+  it("predict on coxph fits of both forms, survreg", () => {
+    const arr = R.coxph(data.t, data.st, data.x.map((v, i) => [v, data.z[i]!]));
+    for (const fit of [arr, cox()]) expect(() => R.predict(fit as never, [[1, 2]])).toThrow("predict needs a fit of lm or aov, not a coxph fit (use survfitCoxph)");
+    expect(() => R.predict(R.survreg("Surv(t, st) ~ x", data) as never, { x: [1] })).toThrow("(use survregPredict)");
+    expect(() => R.predictionBandData(R.glm("st ~ x", data, { family: "binomial" }) as never, { x: [1] } as never)).toThrow("not a glm fit");
   });
 });

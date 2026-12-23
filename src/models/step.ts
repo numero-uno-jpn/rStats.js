@@ -17,6 +17,7 @@ import { glmNb, isGlmNbFit, type GlmNbFormulaOptions } from "./glmNb.js";
 import type { GlmFamilySpec } from "./glmFamily.js";
 import { parseFormula, termsOf } from "./formula.js";
 import { modelFrame, type DataFrame } from "./modelFrame.js";
+import { fitKind, notKind } from "./fitKind.js";
 import { fitOptions } from "./fitOptions.js";
 import { maxOf } from "../internal/extremes.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -228,8 +229,10 @@ interface Context {
 const isGlmFit = (fit: StepModel): fit is GlmFormulaResult => "linearPredictors" in fit;
 
 function contextOf(fit: StepModel, data: DataFrame, caller: string): Context {
-  if (typeof fit !== "object" || fit === null || typeof (fit as { formula?: unknown }).formula !== "string" || !Array.isArray((fit as { termLabels?: unknown }).termLabels)) {
-    throw new TypeError(`${caller} needs a fit of lm or glm with a formula`);
+  // (a coxph fit has a formula, terms and linear predictors too: refused by its kind)
+  const kind = fitKind(fit);
+  if ((kind !== undefined && kind !== "glm") || typeof fit !== "object" || fit === null || typeof (fit as { formula?: unknown }).formula !== "string" || !Array.isArray((fit as { termLabels?: unknown }).termLabels)) {
+    throw new TypeError(`${caller} needs a fit of lm or glm with a formula${notKind(kind)}`);
   }
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
   const g = isGlmFit(fit);
@@ -612,6 +615,10 @@ export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [nu
   checkOptions(options, EXTRACT_AIC_KEYS, "extractAIC"); // generated: option-keys.mjs
   const k = checkNumber(options.k ?? 2, "k");
   const scale = checkNumber(options.scale ?? 0, "scale", true);
+  const kind = fitKind(fit);
+  if ((kind !== undefined && kind !== "glm" && kind !== "nls") || typeof fit !== "object" || fit === null || !("rank" in fit || kind === "nls")) {
+    throw new TypeError(`extractAIC needs a fit of lm or glm${notKind(kind)}`);
+  }
   return criterionOf(fit, k, scale);
 }
 

@@ -1,0 +1,4 @@
+- drop1, step, stepAIC, add1, a fit of another kind: "<fn> needs a fit of lm or glm with a formula, not a <kind> fit" (the first part as before).
+- extractAIC, a fit of another kind: "extractAIC needs a fit of lm or glm, not a <kind> fit".
+- predict, a fit of another kind: "predict needs a fit of lm or aov, not a <kind> fit (use <function>)".
+- predictionBandData, a fit of another kind (glm too): "predictionBandData needs a fit of lm or aov, not a <kind> fit".
