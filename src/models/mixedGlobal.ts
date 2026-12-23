@@ -107,7 +107,9 @@ export function growthOfCriterion(s: MixedModelStructure, reml: boolean, parts: 
   const n = s.y.length;
   const nObs = s.nObs ?? n;
   const p = s.xColNames.length;
-  const [zero, far] = [0, 1e6].map((v) => parts(s.theta.map((_, j) => (s.lower[j] === 0 ? v : 0)))?.prss);
+  const prssAt = (v: number): number | undefined => parts(s.theta.map((_, j) => (s.lower[j] === 0 ? v : 0)))?.prss;
+  // (so large that a level whose covariate is near 0 throughout is fitted too)
+  const [zero, far] = [prssAt(0), prssAt(1e8) ?? prssAt(1e6)];
   // (the whole span first, from an evaluation: y is outside it, and so outside all the others)
   if (zero !== undefined && far !== undefined && far > 1e-8 * zero) return "rises";
   if (n * (p + s.z.length) ** 2 > SPAN_WORK) return "rises";
