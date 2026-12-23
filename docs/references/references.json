@@ -17812,6 +17812,31 @@
     "zh-Hans": "本文研究小频数列联表的卡方近似，并提出 Yates 连续性校正，即对观测频数与期望频数之差作 0.5 的调整。该文是 2×2 列联表 Pearson 卡方检验中 Yates 校正的历史来源。由于该校正可能较为保守，应结合样本量和检验目的判断其适用性。"
    }
   },
+  "yeo_johnson2000": {
+   "type": "article",
+   "authors": [
+    "Yeo IK",
+    "Johnson RA"
+   ],
+   "year": 2000,
+   "title": "A New Family of Power Transformations to Improve Normality or Symmetry",
+   "journal": "Biometrika",
+   "volume": 87,
+   "issue": 4,
+   "pages": "954-959",
+   "doi": "10.1093/biomet/87.4.954",
+   "links": [],
+   "note": {
+    "ja": "0 や負の値を含むデータにも使えるべき変換 (Yeo–Johnson 変換) を提案した原著論文。Box–Cox 変換を実数全体に広げ、分布を正規分布や対称な形に近づける。",
+    "en": "The original paper on the Yeo–Johnson power transformation, which extends the Box–Cox idea to data with zero and negative values in order to bring a distribution closer to normality or symmetry.",
+    "de": "Der Originalartikel zur Yeo-Johnson-Potenztransformation. Sie erweitert die Idee von Box und Cox auf Daten mit Nullen und negativen Werten, um eine Verteilung der Normalverteilung oder der Symmetrie anzunähern.",
+    "es": "Artículo original sobre la transformación de potencia de Yeo-Johnson, que extiende la idea de Box-Cox a datos con ceros y valores negativos para acercar una distribución a la normalidad o a la simetría.",
+    "fr": "Article original sur la transformation de puissance de Yeo–Johnson, qui étend l’idée de Box–Cox aux données comportant des valeurs nulles ou négatives afin de rapprocher une distribution de la normalité ou de la symétrie.",
+    "ko": "Yeo–Johnson 거듭제곱 변환을 제안한 원저 논문이다. Box–Cox의 개념을 0과 음수 값을 포함하는 자료로 확장하여 분포를 정규분포나 대칭에 가깝게 만든다.",
+    "pt-BR": "Artigo original sobre a transformação de potência de Yeo–Johnson, que estende a ideia de Box–Cox a dados com zeros e valores negativos para aproximar uma distribuição da normalidade ou da simetria.",
+    "zh-Hans": "提出 Yeo–Johnson 幂变换的原始论文。该变换将 Box–Cox 的思想推广到包含零和负值的数据，使分布更接近正态或对称。"
+   }
+  },
   "yohai1987": {
    "type": "article",
    "authors": [
