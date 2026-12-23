@@ -2,6 +2,7 @@
 // Written for rStats.js from the published formulae and public package documentation (no R or GPL package source ported).
 
 // generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { naNumber } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -673,6 +674,8 @@ function ctPilot(pilot: CTPilot, RR: number, name: string, levels?: LevelsOption
   if (!Array.isArray(time) || !Array.isArray(status) || !Array.isArray(group)) throw new TypeError(`${name}: 'time', 'status' and 'group' must be arrays`);
   if (time.length !== status.length || time.length !== group.length) throw new RangeError(`${name}: 'time', 'status' and 'group' must have the same length`);
   const ctrl: number[] = [];
+  time = naNumbers(time);
+  status = naNumbers(status);
   for (let i = 0; i < time.length; i++) {
     const t = time[i], st = status[i], g = group[i];
     if (typeof t !== "number" || typeof st !== "number") throw new TypeError(`${name}: 'time' and 'status' must be numeric`);
@@ -898,7 +901,7 @@ export interface NumDEpiPilotResult {
 function epiPilot(pilot: EpiPilot, name: string, withFailures: boolean, levels?: LevelsOption): EpiPilotEstimates {
   if (pilot === null || typeof pilot !== "object") throw new TypeError(`${name}: the pilot data must be an object with x1 and x2`);
   let { x1, failureFlag } = pilot;
-  const { x2 } = pilot;
+  const x2 = naNumbers(pilot.x2);
   // x1 and the failures coded 0/1 by the levels given (1.46.0)
   checkLevelsKeys(levels, withFailures ? ["pilot.x1", "pilot.failureFlag"] : ["pilot.x1"], name);
   if (Array.isArray(x1)) x1 = binaryLevels(x1, levels, { fn: name, name: "pilot.x1" }) ?? x1;

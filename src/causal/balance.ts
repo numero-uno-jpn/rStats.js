@@ -4,6 +4,7 @@
 // (2012), "A unified approach to measuring the effect size between two groups using SAS", SAS Global Forum 335, for
 // the categorical SMD. Written for rStats.js (no ported code).
 // generated: na-normalize.mjs (import)
+import { naNumbers } from "../internal/missing.js";
 import { naOptions } from "../internal/missing.js";
 import { ginv } from "../linalg/kappa.js";
 import type { MatchResult } from "./match.js";
@@ -337,6 +338,8 @@ export function tableOneSmd(x: readonly (number | string | null)[], group: reado
     checkOptions(options, TABLE_ONE_SMD_KEYS, "tableOneSmd"); // generated: option-keys.mjs
   const { factor = false } = options;
   if (x.length !== group.length) throw new RangeError("'x' and 'group' must have the same length");
+  // (null and "" among numbers are missing values; with factor the strings are categories)
+  if (!factor) x = naNumbers(x);
   // the groups coded 0/1 by the levels given (1.46.0; a missing one NaN, in no group)
   checkLevelsKeys(options.levels, ["group"], "tableOneSmd");
   group = binaryLevels(group, options.levels, { fn: "tableOneSmd", name: "group" }) ?? group;

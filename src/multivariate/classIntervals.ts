@@ -230,7 +230,7 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
   let closure = options.intervalClosure ?? "left";
   if (closure !== "left" && closure !== "right") throw new RangeError('intervalClosure must be "left" or "right"');
   const warnings: string[] = [];
-  const all = Array.from(x, (v) => (v === null || v === undefined ? NaN : Number(v)));
+  const all = Array.from(x, (v) => (v === null || v === undefined || (v as unknown) === "" ? NaN : Number(v)));
   if (all.some((v) => Number.isNaN(v))) warnings.push("var has missing values, omitted in finding classes");
   // infinite values are left out of the breaks too, with classInt's warning (they gave NaN or no breaks)
   if (all.some((v) => v === Infinity || v === -Infinity)) warnings.push("var has infinite values, omitted in finding classes");

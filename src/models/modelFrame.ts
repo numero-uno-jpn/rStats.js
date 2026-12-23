@@ -9,6 +9,7 @@
 // drop.unused.levels = TRUE, used by lm and aov); it does not apply to boolean columns. Functions that group rows by
 // a variable use the levels present (`presentLevels`).
 
+import { naNumbers } from "../internal/missing.js";
 import type { Sample } from "../htest/types.js";
 import { currentUsage } from "../internal/dataUsage.js";
 import { emptyIsMissingIn, levelKey, type LevelValue } from "../internal/levels.js";
@@ -108,7 +109,9 @@ function convert(
     }
     if (i === raw.length) return { v: { kind: "numeric", values }, missing };
   }
-  const vals = Array.from(col as ArrayLike<number | string | boolean | null | undefined>);
+  let vals = Array.from(col as ArrayLike<number | string | boolean | null | undefined>);
+  // ("" among numbers is a missing value, 1.49.2; in a column of strings it stays a level: naNumbers)
+  if (levels === undefined && vals.includes("")) vals = naNumbers(vals);
   // a missing value is null, NaN or undefined in a column of any kind (as the formula's own columns,
   // src/models/formulaExpr.ts; a NaN or undefined in a string column threw "mixes string and number values", 1.43.0)
   const isMissing = (x: unknown): boolean => x === null || x === undefined || (typeof x === "number" && Number.isNaN(x));

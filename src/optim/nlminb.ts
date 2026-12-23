@@ -142,6 +142,8 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "nlminb", ["scale","gradient: ...","gradient: ..."]); // generated: option-keys.mjs
   checkOptions(options, NLMINB_KEYS, "nlminb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLMINB_CONTROL_KEYS, "nlminb", "control"); // generated: option-keys.mjs
+  start = naNumbers(start); // generated: na-normalize.mjs
+  options = naOptions(options, ["scale", "lower", "upper"]); // generated: na-normalize.mjs
   const run = minimise(start, objective, options, false);
   return reported("nlminb", "refused" in run ? run.result : improve(run, objective, options));
 }

@@ -230,7 +230,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
   // an outcome of strings was silently missing (Number("won") is NaN; 1.45.1): numbers or booleans only, as Surv()'s
   // event (R's BTm stops on a character outcome, experiments/levels/04-more.txt)
   const outcomeColumn = (name: string): number[] => {
-    const c = column(contests, name);
+    const c = naNumbers(column(contests, name));
     if (c.length !== raw1.length) throw new RangeError(`btm: the outcome '${name}' must have one value per contest (${raw1.length}), not ${c.length}`);
     if (c.some((v) => v !== null && v !== undefined && typeof v !== "number" && typeof v !== "boolean")) {
       throw new TypeError(`btm: the outcome '${name}' must be numeric or logical; found ${foundValues(c)}`);

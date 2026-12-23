@@ -192,6 +192,7 @@ const isMatrix = (d: QccData): d is readonly (readonly (number | null)[])[] => d
 
 /** The groups of a data set: rows of a matrix (missing values dropped) or one value per group */
 function groupsOf(d: QccData): number[][] {
+  d = naNumbers(d);
   if (isMatrix(d)) return d.map((row) => row.map(num).filter((v) => !Number.isNaN(v)));
   return (d as readonly (number | null)[]).map((v) => [num(v)]);
 }

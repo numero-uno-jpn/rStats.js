@@ -101,7 +101,8 @@ function frameColumns(d: DataFrame, notNumeric: string): { names: string[]; cols
   const cols = names.map((k) => {
     const c = d[k] as unknown;
     if (!Array.isArray(c) && !ArrayBuffer.isView(c)) throw new TypeError(notNumeric);
-    return Array.from(c as ArrayLike<unknown>, (v) => {
+    // (naNumbers: "" among numbers is a missing value)
+    return Array.from(naNumbers(c) as ArrayLike<unknown>, (v) => {
       if (typeof v === "number") return v;
       if (v === null || v === undefined) return NaN;
       if (typeof v === "boolean") return v ? 1 : 0;
