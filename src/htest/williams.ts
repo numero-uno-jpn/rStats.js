@@ -77,8 +77,11 @@ export interface WilliamsTestResult extends DataUsageResult {
   critValue: number[] | null;
   /** The permutation p-values (`method` `"boot"`), or `null`. */
   pValue: number[] | null;
-  /** Whether each statistic exceeds its critical value (R's "reject"), or `null` for the permutation p-values. */
-  reject: boolean[] | null;
+  /**
+   * Whether each statistic exceeds its critical value (R's "reject"; `null` for a dose without a critical value), or
+   * `null` for the permutation p-values.
+   */
+  reject: (boolean | null)[] | null;
   /** The degrees of freedom of the critical values (Infinity for the rank version). */
   df: number;
   /** The alternative. */
@@ -205,7 +208,7 @@ const ratioWarning = (r: number, i: number): string =>
  * adjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the
  * pooled s (for `"less"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05
  * one-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,
- * as in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA)
+ * as in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA, and `reject` null)
  * and up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the
  * one-sided t test.
  *
@@ -251,7 +254,8 @@ export function williamsTest(x: Sample, g: readonly GroupLabel[], options: Willi
     statistic,
     critValue: crit,
     pValue: null,
-    reject: statistic.map((t, i) => t > crit[i]!),
+    // no critical value (df < 5): unknown, not "not rejected"
+    reject: statistic.map((t, i) => (Number.isNaN(crit[i]!) ? null : t > crit[i]!)),
     df,
     alternative,
     rowNames: d.labels.slice(1),

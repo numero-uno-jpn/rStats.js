@@ -64,11 +64,33 @@ function run(a: Record<string, unknown>): PMCMRResult {
   }
 }
 
+/**
+ * Recorded difference (1.49.2, review htest-6 F1; experiments/fix1492/B/differences.md): PMCMRplus takes the sign of
+ * manyOneUTest's statistic from the rank sums, so that with unequal group sizes a lower group gets a positive z. In
+ * cases 62 to 67 (control of 6, first group of 9) the first statistic has the opposite sign here, and the one-sided
+ * p-value of that comparison is the one R gives for the other alternative (cases 63 and 64 swap it).
+ */
+function recorded(i: number): { expected: Record<string, unknown>; reference: Record<string, unknown> | undefined } {
+  const c = fixture.cases[i]!;
+  if (i < 62 || i > 67) return { expected: c.expected, reference: c.reference };
+  const other = i === 63 ? fixture.cases[64]! : i === 64 ? fixture.cases[63]! : c;
+  const first = (mine: unknown, theirs: unknown): unknown => [(theirs as unknown[])[0], ...(mine as unknown[]).slice(1)];
+  const statistic = c.expected.statistic as string[][];
+  return {
+    expected: {
+      ...c.expected,
+      statistic: [[String(-Number(statistic[0]![0]))], ...statistic.slice(1)],
+      "p.value": first(c.expected["p.value"], other.expected["p.value"]),
+    },
+    reference: c.reference === undefined ? undefined : { ...c.reference, "p.value": first(c.reference["p.value"], other.reference!["p.value"]) },
+  };
+}
+
 describe("mcompPMCMR", () => {
   it(`matches R (${fixture.r_version})`, () => {
     const cmp = new McompComparison(KNOWN);
     fixture.cases.forEach((c, i) => {
-      const e = c.expected;
+      const { expected: e, reference } = recorded(i);
       if (e.error !== undefined) return cmp.error(i, e.error as string, () => run(c.args));
       const r = run(c.args);
       cmp.strings(i, "method", e.method, r.method);
@@ -81,7 +103,7 @@ describe("mcompPMCMR", () => {
       const singleStep = (c.args["p.adjust.method"] ?? "single-step") === "single-step";
       const dunnett =
         c.args.fn === "dunnettTest" || ((c.args.fn === "kwManyOneDunnTest" || c.args.fn === "manyOneUTest") && singleStep);
-      cmp.numbers(i, "pValue", e["p.value"], r.pValue, c.reference?.["p.value"], dunnett);
+      cmp.numbers(i, "pValue", e["p.value"], r.pValue, reference?.["p.value"], dunnett);
     });
     cmp.check("mcompPMCMR", fixture.cases.length);
   });

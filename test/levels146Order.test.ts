@@ -51,7 +51,10 @@ describe("many-to-one tests: the first level is the control (R's factor(g, level
   it("frdManyOneNemenyiTest and pageTest with the long form (key groups)", () => {
     const b = Array.from({ length: 20 }, (_, i) => Math.floor(i / 4) + 1);
     close(frdManyOneNemenyiTest(x, g, b, { levels: { groups: L.g } }).statistic.flat(), [1.22474487139159, 1.46969384566991, -0.244948974278318]);
-    close([pageTest(x, g, b, { levels: { groups: L.g } }).statistic], [-0.232379000772445]);
+    // PMCMRplus's z is -0.232379000772445: it subtracts the continuity correction also when L is below its
+    // expectation (recorded difference, 1.49.2); here L moves half a unit towards it, sd = sqrt(v) = 1 / 0.15491933...
+    const sd = Math.sqrt((5 * 4 ** 2 * 3 * 5 ** 2) / 144);
+    close([pageTest(x, g, b, { levels: { groups: L.g } }).statistic], [-0.232379000772445 + 1 / sd]);
     expect(() => pageTest(x, g, b, { levels: { g: L.g } })).toThrow(LevelsError);
   });
   it("williamsTest: the doses in the order given (strings 0, 5, 10, 20, not the code-point order)", () => {
