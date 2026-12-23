@@ -90,10 +90,10 @@ function curveOf(fit: RmaMvResult, group: Group, index: number) {
   const freeOf = (f: RmaMvResult): number[] => f.mvModel!.params.filter((s) => !s.fixed && !(s.group === group && s.index === index)).map((s) => s.value);
   type Point = { x: number; ll: number; free: readonly number[] };
   const known: Point[] = [{ x: fit[group][index]!, ll: llOf(fit), free: freeOf(fit) }];
-  // the nearest point on each side (or at x), the highest of those at one x
+  // the point at x, if known, and the nearest on each side, the highest of those at one x
   const nearest = (x: number): Point[] => {
     const best = (side: Point[]): Point[] => (side.length === 0 ? [] : [side.reduce((a, b) => { const d = Math.abs(b.x - x) - Math.abs(a.x - x); return d < 0 || (d === 0 && b.ll > a.ll) ? b : a; })]);
-    return [...best(known.filter((p) => p.x <= x)), ...best(known.filter((p) => p.x > x))];
+    return [...best(known.filter((p) => p.x === x)), ...best(known.filter((p) => p.x < x)), ...best(known.filter((p) => p.x > x))];
   };
   const at = (x: number, near: readonly Point[], search: boolean): Point => {
     try {

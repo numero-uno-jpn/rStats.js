@@ -1450,8 +1450,18 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
       continue;
     }
     try {
-      const fit = variableMetric({ f: (w) => at(w).value, g: (w) => at(w).grad.slice() }, toW(theta), -Infinity, 1e-12, 500);
-      found.push(toTheta(fit.par).theta);
+      const search = (w: readonly number[], most: number) => variableMetric({ f: (z) => at(z).value, g: (z) => at(z).grad.slice() }, w, -Infinity, 1e-12, most).par;
+      let w = toW(theta);
+      if (!free.some(isRange)) w = search(w, 500);
+      else for (let round = 0; round < 6; round++) {
+        // (beside a range the coordinates have very different scales: in those in which the Hessian at the start is 1)
+        const before = at(w).value, axes = scaledAxes(w, (z) => at(z).grad.slice());
+        const from = w, put = (u: readonly number[]): number[] => from.map((v, i) => { let t = v; for (let q = 0; q < u.length; q++) t += axes[i]![q]! * u[q]!; return t; });
+        const u = variableMetric({ f: (z) => at(put(z)).value, g: (z) => { const g = at(put(z)).grad; return z.map((_, q) => g.reduce((t, v, i) => t + v * axes[i]![q]!, 0)); } }, w.map(() => 0), -Infinity, 1e-11, 40).par;
+        w = put(u);
+        if (!(before - at(w).value > 1e-9 * (1 + Math.abs(before)))) break;
+      }
+      found.push(toTheta(w).theta);
     } catch { /* (a start without a finite likelihood) */ }
   }
   return found;
@@ -1590,6 +1600,23 @@ function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly
   const values = best.map((z) => z?.ll ?? -Infinity), high = maxOf(values);
   return peaks(values).filter((i) => values[i]! > high - 2).sort((a, b) => values[b]! - values[a]!).slice(0, 4)
     .map((i) => refine(best[i]!, grid[i - 1] ?? 0, grid[i + 1] ?? 3 * grid[i]!));
+}
+
+/** The matrix A with A' H A = 1 for the Hessian H (made positive definite) of the function with the gradient `slope` at w */
+function scaledAxes(w: readonly number[], slope: (w: readonly number[]) => number[]): number[][] {
+  const n = w.length, g = slope(w), h = w.map((v) => 1e-5 * Math.max(1e-2, Math.abs(v)));
+  const H = w.map((_, i) => { const e = slope(w.map((v, j) => (j === i ? v + h[i]! : v))); return e.map((v, j) => { const d = (v - g[j]!) / h[i]!; return Number.isFinite(d) ? d : 0; }); });
+  const own = H.map((r, i) => Math.max(Math.abs(r[i]!), 1e-3));
+  for (let ridge = 0; ; ridge = ridge === 0 ? 1e-2 : 4 * ridge) {
+    const A = new Float64Array(n * n);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) A[i * n + j] = i === j ? H[i]![i]! + ridge * own[i]! : (H[i]![j]! + H[j]![i]!) / 2;
+    const L = cholesky(A, n);
+    if (L === null) { if (ridge < 1e9) continue; return w.map((_, i) => w.map((_v, j) => (i === j ? 1 : 0))); }
+    // L^-T, column by column
+    const out = w.map(() => new Array<number>(n).fill(0));
+    for (let q = 0; q < n; q++) for (let i = q; i >= 0; i--) { let t = i === q ? 1 : 0; for (let a = i + 1; a <= q; a++) t -= L[a * n + i]! * out[a]![q]!; out[i]![q] = t / L[i * n + i]!; }
+    return out;
+  }
 }
 
 function maximise(model: MvModel, start: number[], lower: number[], upper: number[], maxiter: number, validG: (theta: number[]) => boolean) {
