@@ -75,11 +75,12 @@ export function sphericityW(U: DDMatrix): number {
 
 /**
  * The p-value of Mauchly's W by the asymptotic expansion: pp the dimension tested, n the degrees of freedom of the
- * cross-products, k the number of measurements per subject.
+ * cross-products. The third term of the coefficient is 3 pp, as Box's expansion gives it
+ * (experiments/fix1492/J10/05-mauchly-expansion.py); R has 3 times the number of measurements.
  */
-export function mauchlyPValue(W: number, pp: number, n: number, k: number): number {
+export function mauchlyPValue(W: number, pp: number, n: number): number {
   const rho = 1 - (2 * pp * pp + pp + 2) / (6 * pp * n);
-  const w2 = ((pp + 2) * (pp - 1) * (pp - 2) * (2 * pp ** 3 + 6 * pp * pp + 3 * k + 2)) / (288 * (n * pp * rho) ** 2);
+  const w2 = ((pp + 2) * (pp - 1) * (pp - 2) * (2 * pp ** 3 + 6 * pp * pp + 3 * pp + 2)) / (288 * (n * pp * rho) ** 2);
   const z = -n * rho * Math.log(W);
   const f = (pp * (pp + 1)) / 2 - 1;
   const p1 = upperChisq(z, f);
@@ -194,5 +195,5 @@ export function mauchlyTest(y: MatrixInput, options: MauchlyTestOptions = {}): M
   const W = sphericityW(U);
   // (dataUsage, 1.46.0: the rows with a missing value in y or a missing group are left out)
   const usage = columnsUsage(all.length, { y: all, ...(group === undefined ? {} : { group: group as ArrayLike<number> }) });
-  return attachUsage({ statistic: W, statisticName: "W", pValue: mauchlyPValue(W, pp, n, k), method: "Mauchly's test of sphericity", warnings: [] }, usage);
+  return attachUsage({ statistic: W, statisticName: "W", pValue: mauchlyPValue(W, pp, n), method: "Mauchly's test of sphericity", warnings: [] }, usage);
 }

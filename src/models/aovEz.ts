@@ -510,7 +510,7 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
         }
         if (corrected && ev.every((v) => v > zero)) {
           mw = sphericityW(ddMatMul(M, PEP));
-          mp = mauchlyPValue(mw, p, d, nc);
+          mp = mauchlyPValue(mw, p, d);
         } else if (corrected) {
           warnings.push(`The error SSP matrix of ${term} is singular: no Mauchly test (the epsilons are still defined)`);
         }

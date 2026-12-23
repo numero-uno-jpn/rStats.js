@@ -7,7 +7,13 @@ import { num } from "./helpers/fixture.js";
 /** Values that differ from R by more than 1e-12 but are within 1e-12 of the exact reference */
 const R_W = (r: string) => `R's W is ${r} from the exact value; rStats.js's (double-double) matches it`;
 const NEAR_ONE = "W = 0.9927 is near 1, where the p-value amplifies R's 1.9e-13 error in W to 1.3e-12";
+/** p-values with the right third term of the expansion (experiments/fix1492/CG9/01-reference-3p.txt, 40 digits) */
+const P_3P = new Map([
+  [1, "0.480229159491307017"], [3, "0.473841398800436803"], [4, "0.680548935847606533"],
+  [5, "0.0675467297773729063"], [6, "0.0675467297773729063"],
+]);
 const KNOWN: KnownDifference[] = [
+  ...[...P_3P.keys()].map((i) => ({ case: i, table: "pValue", row: "pValue", col: "", reason: "R has 3 times the number of measurements in the third term of the expansion, where the dimension tested belongs; the reference is made with it (experiments/fix1492/CG9)" })),
   { case: 2, table: "pValue", row: "pValue", col: "", reason: NEAR_ONE },
   { case: 7, table: "statistic", row: "W", col: "", reason: R_W("1.4e-12") },
   { case: 7, table: "pValue", row: "pValue", col: "", reason: `the p-value at R's W (${R_W("1.4e-12")})` },
@@ -48,7 +54,7 @@ describe("mauchlyTest", () => {
       }
       const e = c.expected;
       cmp.numbers(index, "statistic", e.statistic, r.statistic, c.reference?.statistic, ["W"]);
-      cmp.numbers(index, "pValue", e.pValue, r.pValue, c.reference?.pValue, ["pValue"]);
+      cmp.numbers(index, "pValue", e.pValue, r.pValue, P_3P.get(index) ?? c.reference?.pValue, ["pValue"]);
       cmp.strings(index, "statisticName", e.statisticName, r.statisticName);
       cmp.strings(index, "method", e.method, r.method);
     });
