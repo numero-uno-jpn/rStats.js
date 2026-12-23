@@ -89,7 +89,8 @@ const llOf = (f: RmaMvResult): number => f["fit.stats"][f.method].ll;
 function curveOf(fit: RmaMvResult, group: Group, index: number) {
   const freeOf = (f: RmaMvResult): number[] => f.mvModel!.params.filter((s) => !s.fixed && !(s.group === group && s.index === index)).map((s) => s.value);
   type Point = { x: number; ll: number; free: readonly number[]; searched?: boolean };
-  let known: Point[] = [{ x: fit[group][index]!, ll: llOf(fit), free: freeOf(fit), searched: true }];
+  const estimate: Point = { x: fit[group][index]!, ll: llOf(fit), free: freeOf(fit), searched: true };
+  let known: Point[] = [estimate];
   // the point at x, if known, and the nearest on each side, the highest of those at one x
   const nearest = (x: number): Point[] => {
     const best = (side: Point[]): Point[] => (side.length === 0 ? [] : [side.reduce((a, b) => { const d = Math.abs(b.x - x) - Math.abs(a.x - x); return d < 0 || (d === 0 && b.ll > a.ll) ? b : a; })]);
@@ -104,7 +105,7 @@ function curveOf(fit: RmaMvResult, group: Group, index: number) {
   };
   // `forget`: the points followed, where the search has found a higher maximum beside them
   const forget = (): void => { known = known.filter((p) => p.searched === true); };
-  return { forget, full: (x: number) => at(x, nearest(x), true), beside: (x: number, of?: Point) => at(x, of === undefined ? nearest(x) : [of], false) };
+  return { estimate, forget, full: (x: number) => at(x, nearest(x), true), beside: (x: number, of?: Point) => at(x, of === undefined ? nearest(x) : [of], false) };
 }
 /** A difference of the log-likelihood beyond the accuracy of a maximum */
 const DIFFERENT = 1e-7;
@@ -120,17 +121,17 @@ const isCostly = (fit: RmaMvResult): boolean => {
 
 /** The profile at the values xs: the full search at both ends and two or more between them, the others followed from both sides */
 function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly number[]): number[] {
-  const { full, beside } = curveOf(fit, group, index);
+  const { full, beside, estimate } = curveOf(fit, group, index);
   if (!isCostly(fit) || xs.length < 6 || !xs.every(Number.isFinite)) return xs.map((x) => full(x).ll);
   const order = xs.map((_, i) => i).sort((a, b) => xs[a]! - xs[b]!), out = new Array<number>(xs.length).fill(NaN);
   const anchors = order.map((_, i) => i).filter((i) => i % Math.min(7, Math.ceil(xs.length / 3)) === 0 || i === order.length - 1);
   const ends = anchors.map((i) => full(xs[order[i]!]!));
   anchors.forEach((i, a) => { out[order[i]!] = ends[a]!.ll; });
   type Point = (typeof ends)[number];
-  /** The points between two of them, followed from both sides; where the two differ, first the search at the one in the middle */
-  const between = (from: number, a: Point, to: number, b: Point): void => {
-    const inner = order.slice(from + 1, to), up: number[] = [], down: number[] = [];
+  /** The points `inner` between two others, followed from both sides; where the two differ, first the search at the one in the middle */
+  const between = (inner: readonly number[], a: Point, b: Point): void => {
     if (inner.length === 0) return;
+    const up: number[] = [], down: number[] = [];
     let p = a;
     for (const i of inner) { p = beside(xs[i]!, p); up.push(p.ll); }
     const top = beside(b.x, p).ll;
@@ -140,12 +141,19 @@ function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly n
     // (both ways the same curve, which goes from one end to the other)
     const same = Math.abs(top - b.ll) < DIFFERENT && Math.abs(bottom - a.ll) < DIFFERENT && up.every((v, i) => Math.abs(v - down[i]!) < DIFFERENT);
     if (same) { inner.forEach((i, z) => { out[i] = Math.max(up[z]!, down[z]!); }); return; }
-    const mid = from + 1 + (inner.length >> 1), point = full(xs[order[mid]!]!);
-    out[order[mid]!] = [point.ll, up[mid - from - 1]!, down[mid - from - 1]!].reduce((s, v) => (Number.isNaN(s) || v > s ? v : s));
-    between(from, a, mid, point);
-    between(mid, point, to, b);
+    const mid = inner.length >> 1, i = inner[mid]!, point = full(xs[i]!);
+    out[i] = [point.ll, up[mid]!, down[mid]!].reduce((s, v) => (Number.isNaN(s) || v > s ? v : s));
+    between(inner.slice(0, mid), a, point);
+    between(inner.slice(mid + 1), point, b);
   };
-  for (let a = 1; a < anchors.length; a++) between(anchors[a - 1]!, ends[a - 1]!, anchors[a]!, ends[a]!);
+  for (let a = 1; a < anchors.length; a++) {
+    const inner = order.slice(anchors[a - 1]! + 1, anchors[a]!), from = ends[a - 1]!, to = ends[a]!;
+    // (the fit is one more point of the curve)
+    if (from.x < estimate.x && estimate.x < to.x) {
+      between(inner.filter((i) => xs[i]! <= estimate.x), from, estimate);
+      between(inner.filter((i) => xs[i]! > estimate.x), estimate, to);
+    } else between(inner, from, to);
+  }
   return out;
 }
 

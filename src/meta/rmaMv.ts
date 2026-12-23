@@ -1580,12 +1580,13 @@ function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly
     return best;
   };
   if (!wide) return from.map((z) => (z.theta[at]! > 0 ? refine(z, z.theta[at]! / RANGE_RATIO, z.theta[at]! * RANGE_RATIO) : z));
-  const ratio = Math.max(RANGE_RATIO, (8 * largest / least) ** (1 / 30)), grid = [0];
+  // (with many estimates linked with each other, where a step costs seconds, fewer ranges and steps)
+  const large = maxOf(model.blocks.map((r) => r.length)) > 100, ratio = Math.max(large ? 2.5 : RANGE_RATIO, (8 * largest / least) ** (large ? 1 / 10 : 1 / 30)), grid = [0];
   for (let r = least / 2; r < 4 * largest * ratio; r *= ratio) grid.push(r);
   const best: (Found | undefined)[] = grid.map(() => undefined);
   const visit = (i: number, near: readonly (Found | undefined)[]): void => {
     const starts = [best[i], ...near].flatMap((z) => (z === undefined ? [] : [z.theta]));
-    const o = starts.length === 0 ? undefined : besideRange(starts, grid[i]!, 4);
+    const o = starts.length === 0 ? undefined : besideRange(starts, grid[i]!, large ? 1 : 4);
     if (o !== undefined && o.ll > (best[i]?.ll ?? -Infinity)) best[i] = o;
   };
   const top = from.reduce((a, b) => (b.ll > a.ll ? b : a)), mid = Math.max(0, grid.filter((r) => r <= top.theta[at]!).length - 1);
@@ -1593,9 +1594,9 @@ function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly
   for (let i = 1; i < grid.length; i++) visit(i, [best[i - 1], ...(i === mid + 1 ? [top] : [])]);
   // (towards infinity as long as it rises)
   for (let i = grid.length; i < 70 && best[i - 1] !== undefined && best[i - 1]!.ll > (best[i - 2]?.ll ?? -Infinity) + 1e-7; i++) { grid.push(3 * grid[i - 1]!); best.push(undefined); visit(i, [best[i - 1]]); }
-  for (let i = grid.length - 2; i >= 0; i--) visit(i, [best[i + 1]]);
+  if (!large) for (let i = grid.length - 2; i >= 0; i--) visit(i, [best[i + 1]]);
   const values = best.map((z) => z?.ll ?? -Infinity), high = maxOf(values);
-  return peaks(values).filter((i) => values[i]! > high - 2).sort((a, b) => values[b]! - values[a]!).slice(0, 4)
+  return peaks(values).filter((i) => values[i]! > high - (large ? 0.5 : 2)).sort((a, b) => values[b]! - values[a]!).slice(0, large ? 2 : 4)
     .map((i) => refine(best[i]!, grid[i - 1] ?? 0, grid[i + 1] ?? 3 * grid[i]!));
 }
 
@@ -2064,7 +2065,12 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near).forEach(take);
     // (a maximum at a singular matrix, of few data as a rule: there are often others, so more starts, each with other
     // correlations and variances)
-    if (matrices && isAtEdge(innerTerms, model.full(opt.theta), total)) smoothStarts(model, free, innerTerms, opt.theta, total, validG, scatteredStarts(model, free, innerTerms, opt.theta, total, wide ? 8 : 40)).forEach(take);
+    if (matrices && isAtEdge(innerTerms, model.full(opt.theta), total)) {
+      // (a few steps from each, then the best of them to the end)
+      const scattered = smoothStarts(model, free, innerTerms, opt.theta, total, validG, scatteredStarts(model, free, innerTerms, opt.theta, total, wide ? 8 : 40), [], 25);
+      const best = scattered.map((theta) => ({ theta, ll: model.logLikelihood(theta) })).filter((z) => z.ll > opt!.cur.ll - 2).sort((a, b) => b.ll - a.ll).slice(0, 5);
+      smoothStarts(model, free, innerTerms, opt.theta, total, validG, best.map((z) => z.theta)).forEach(take);
+    }
   }
   // another maximum of the likelihood that is higher (review 4, M5), sought again from each one found. A start given by the
   // caller asks for the maximum near it, as in rma
