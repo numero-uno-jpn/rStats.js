@@ -215,6 +215,7 @@ function makeBasis(kind: "bs" | "ns", x: readonly number[], options: SplineBasis
     const drop = Math.trunc(nk + 2) - 1;
     const probs = Array.from({ length: L }, (_, i) => (L === 1 ? 0 : i / (L - 1))).filter((_, i) => i !== 0 && i !== drop);
     const inside = ok.filter((v) => v >= boundary[0] && v <= boundary[1]);
+    if (probs.length > 0 && inside.length === 0) throw new RangeError("no values of 'x' within the boundary knots, to take the interior knots from");
     knots = probs.map((p) => {
       const h = (inside.length - 1) * p, l = Math.floor(h);
       return h === l ? inside[l]! : inside[l]! + (h - l) * (inside[Math.min(l + 1, inside.length - 1)]! - inside[l]!);
@@ -505,6 +506,12 @@ export function periodicSpline(x: readonly number[], y: readonly number[], optio
     return row;
   });
   const a = solveDense(A, ys);
+  // (a periodic spline of odd order through an even number of equally spaced points has no solution: a pivot of
+  // rounding size was used, the coefficients were of size 1e13 and the curve missed the data)
+  const size = ys.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  if (A.some((row, i) => Math.abs(row.reduce((t, v, k) => t + v * a[k]!, 0) - ys[i]!) > 1e-8 * size)) {
+    throw new RangeError("the interpolation system is singular");
+  }
   return { kind: "pbSpline", knots: t, coefficients: [...a, ...a.slice(0, ord - 1)], order: ord, period };
 }
 
@@ -558,6 +565,7 @@ export function polySpline(s: SplineObject): PolySpline {
   checkSplineObject(s, "polySpline");
   if (!isBSpline(s)) return { ...s, knots: [...s.knots], coefficients: s.coefficients.map((r) => [...r]) };
   const ord = s.order;
+  if (ord > 4) throw new RangeError("polySpline: the polynomial form holds cubics, not a spline of order above 4");
   const t = s.knots;
   const n = s.kind === "nbSpline" ? t.length - 6 : t.length - 2 * ord + 1;
   const xs = t.slice(ord - 1, ord - 1 + n);
