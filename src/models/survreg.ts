@@ -1633,7 +1633,7 @@ function survregArraysAsIs(
       }
       const Xq = X.map((_, m) => Q.map((col) => col[m]!));
       // X = Q R with R = T^-1, unit upper triangular: R[i][j] = the share of basis column i in column j
-      const R = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : 0)));
+      const R = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j): number => (i === j ? 1 : 0)));
       for (let j = 0; j < p; j++)
         for (let i = j - 1; i >= 0; i--) {
           let c = 0;
