@@ -55,4 +55,6 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 ### 塊 G に足す型: オプションの代わりに数や文字を渡した呼び出し (12-23、私が見つけた)
 `rnorm(3, 100, 1)`・`pnorm(1, 5, 2)`・`tTest(x, y, "less")`・`pAdjust(p, "BH")`・`cor(x, y, "spearman")` は、R の書き方のまま渡すと、エラーも警告もなく既定の設定で計算する (checkOptions が物でない options を素通しにする)。TypeScript では型の誤りになるが、JavaScript では気づけない。再現: experiments/review2/unverified/options-not-object.mjs。
 - 文字列と真偽値: エラーにする (正しい呼び出しではありえない)。
-- 数: `xs.map(mean)` や `[1, 2].map(pnorm)` は 2 番目に番号が渡るので、単純にエラーにすると正しいコードを壊す。**ユーザーの判断待ち。**
+- 数: `xs.map(mean)` や `[1, 2].map(pnorm)` は 2 番目に番号が渡るので、単純にエラーにすると正しいコードを壊す。**決定 (ユーザー、12-23): 数もエラーにする。ただし `map` などから呼ばれた場合 (次の引数が配列) は今までどおり通す。**
+- 注意: `Array.from(xs, mean)` は番号だけを渡し、配列を渡さないので区別できず、エラーになる。エラーの文に書き方 (`{ mean: ... }` と `Array.from(xs, (x) => mean(x))`) を入れる。
+- 全関数の checkOptions の行 (scripts/option-keys.mjs が作る) を変えるので、A〜F を取り込んだ後に行う。
