@@ -118,6 +118,10 @@ const recycle = (v: number | readonly number[] | undefined, n: number, d: number
  * Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with
  * R's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian
  * is given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.
+ * Where a first search cannot be trusted (an objective below 1 in size, where that method's stopping test is absolute;
+ * a failed line search; a value not finite on the way; a non-negative objective with a parameter beyond 1e10 times its
+ * start) it searches again from the point found, and keeps the second result only where it is better. The counts then
+ * add up both searches.
  *
  * @param start The initial parameter vector.
  * @param objective The objective function to minimize.

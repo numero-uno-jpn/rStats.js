@@ -85,7 +85,9 @@ export type FnValue =
 /**
  * Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or
  * an object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the
- * same tolerance); the iteration counts are rStats.js's own.
+ * same tolerance); the iteration counts are rStats.js's own. Where the search stops with code 2 or 3 (and `steptol` is
+ * not above its default) but the Newton step of the hessian by differences is large and lowers f, it goes on from
+ * there, so f is called for that hessian at such a stop.
  *
  * @param f The objective function; it returns a value or a value with its analytic gradient.
  * @param p The initial parameter vector.
