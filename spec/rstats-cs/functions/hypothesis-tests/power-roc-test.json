@@ -1911,6 +1911,20 @@
         }
       },
       {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
@@ -2269,7 +2283,7 @@
         "Hypothesis tests"
       ],
       "examples": [
-        "```ts\npowerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855\npowerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993\n```\n\nWith two curves and `power`, a `kappa` other than the curves' ratio of controls to cases enters DeLong's variance of\nfull AUCs as S10 + S01 / kappa per case (pROC changes `ncontrols` only; so do the other methods here)."
+        "```ts\npowerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855\npowerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993\n```\n\nWith two curves and `power`, a `kappa` other than the curves' ratio of controls to cases enters DeLong's variance of\nfull AUCs as S10 + S01 / kappa per case, of paired and of unpaired curves (pROC changes `ncontrols` only; so do the other methods here)."
       ]
     },
     "provenance": {
@@ -2283,6 +2297,7 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fix1492-htest-roc.test.ts",
       "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/guide06.test.ts",
       "test/tests128.test.ts",

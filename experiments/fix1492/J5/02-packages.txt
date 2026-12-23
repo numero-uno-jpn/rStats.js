@@ -1,0 +1,135 @@
+## up-down x
+$alt
+[1] "two.sided"
+
+$statistic
+[1] 2.88230676849157 1.70332492187301
+
+$p
+[1] 0.00394775185690346 0.07049999999999999
+
+$crit
+NULL
+
+Warning message:
+In shirleyWilliamsTest.default(x, g, alternative = alt, nperm = 4000) :
+  As alternative is 'two.sided', method was set to 'boot'.
+## up-down -x
+$alt
+[1] "two.sided"
+
+$statistic
+[1] -2.882306768491568 -0.324442842261525
+
+$p
+[1] 1.00000 0.76275
+
+$crit
+NULL
+
+Warning message:
+In shirleyWilliamsTest.default(x, g, alternative = alt, nperm = 4000) :
+  As alternative is 'two.sided', method was set to 'boot'.
+## up-down x greater, less
+$alt
+[1] "greater"
+
+$statistic
+[1] 2.88230676849157 1.70332492187301
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+$alt
+[1] "less"
+
+$statistic
+[1] -2.882306768491568 -0.324442842261525
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+## up-down -x greater, less
+$alt
+[1] "greater"
+
+$statistic
+[1] -2.882306768491568 -0.324442842261525
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+$alt
+[1] "less"
+
+$statistic
+[1] 2.88230676849157 1.70332492187301
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+## falling
+$alt
+[1] "two.sided"
+
+$statistic
+[1] -1.96396101212393 -2.01246117974981 -2.03809866146027
+
+$p
+[1] 1.00000 0.03150 0.02625
+
+$crit
+NULL
+
+Warning message:
+In shirleyWilliamsTest.default(x, g, alternative = alt, nperm = 4000) :
+  As alternative is 'two.sided', method was set to 'boot'.
+## rising
+$alt
+[1] "two.sided"
+
+$statistic
+[1] 1.96396101212393 2.68328157299975 3.05714799219041
+
+$p
+[1] 0.0495346134356267 0.0010000000000000 0.0000000000000000
+
+$crit
+NULL
+
+Warning message:
+In shirleyWilliamsTest.default(x, g, alternative = alt, nperm = 4000) :
+  As alternative is 'two.sided', method was set to 'boot'.
+Levene's Test for Homogeneity of Variance (center = median)
+      Df F value  Pr(>F)
+group  2 0.57656 0.61393
+       3                
+Levene's Test for Homogeneity of Variance (center = median)
+      Df F value  Pr(>F)
+group  2       1 0.46476
+       3                
+Warning message:
+In anova.lm(lm(resp ~ group)) :
+  ANOVA F-tests on an essentially perfect fit are unreliable
+      statistic.P           p.value 
+3.727272727272728 0.292459617220315 
+      statistic.P           p.value 
+3.727272727272728 0.292459617220315 
+                          estimate                SE          lower.ci
+Raw              1.000000000000000 0.100000000000000 0.835389467420501
+Glass's delta(g) 0.999249029990889 0.102517115990648 0.372403833061812
+                          upper.ci conf.level
+Raw              1.164610532579499        0.9
+Glass's delta(g) 0.521241395788237        0.9

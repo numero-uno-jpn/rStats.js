@@ -384,6 +384,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-htestA2.test.ts",
       "test/issue393.test.ts",
       "test/moreTests.test.ts",

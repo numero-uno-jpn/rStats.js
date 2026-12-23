@@ -8,41 +8,55 @@
 import { unifRand } from "../random/rng.js";
 import { sample } from "../random/sample.js";
 
-/** Ranks 1..N with ties in order of appearance (R's rank(ties.method = "first")) */
-function ranksFirst(x: readonly number[]): Int32Array {
+// Tied values (1.49.2). The papers are for continuous markers. pROC ranks tied values in the order of the rows, so that E
+// and p depended on that order (experiments/fix1492/J4/log.md, item htest3 1). Here a marker's cuts are between its
+// distinct values only: inside a block of ties the errors (paired) and the curve (unpaired) are the straight line between
+// the block's ends, which is the mean over the orders of the block and the segment that the ROC curve itself has there.
+// In a permutation the values of a block stay tied: one jitter for the block, on its middle rank. Without ties every
+// block is one value and each number, the random stream included, is pROC's.
+
+/** The blocks of equal values in increasing order, as the end of each in `order` */
+interface Blocks { order: number[]; ends: number[] }
+
+function blocksOf(x: readonly number[]): Blocks {
   const order = x.map((_, i) => i).sort((a, b) => x[a]! - x[b]! || a - b);
-  const r = new Int32Array(x.length);
-  order.forEach((i, k) => (r[i] = k + 1));
-  return r;
+  const ends: number[] = [];
+  for (let k = 0; k < order.length; k++) if (k + 1 === order.length || x[order[k + 1]!] !== x[order[k]!]) ends.push(k + 1);
+  return { order, ends };
 }
 
-/**
- * The paired statistic E = Σ_k |(fn_S(k) + fp_S(k)) − (fn_R(k) + fp_R(k))| over k = 1..N, fn(k) the cases ranked at
- * most k and fp(k) the controls ranked above k (the misclassifications at the k-th cut)
- */
-function pairedE(r: Int32Array, s: Int32Array, isCase: readonly boolean[]): number {
-  const n = r.length;
-  // the class at each rank
-  const caseAtR = new Uint8Array(n + 1);
-  const caseAtS = new Uint8Array(n + 1);
-  let controls = 0;
-  for (let i = 0; i < n; i++) {
-    caseAtR[r[i]!] = isCase[i] ? 1 : 0;
-    caseAtS[s[i]!] = isCase[i] ? 1 : 0;
-    if (!isCase[i]) controls++;
+/** The middle ranks (1..N) of the values, and for each the first row of its block (whose jitter is the block's) */
+function middleRanks(x: readonly number[]): { rank: number[]; first: number[] } {
+  const { order, ends } = blocksOf(x);
+  const rank = new Array<number>(x.length), first = new Array<number>(x.length);
+  let from = 0;
+  for (const end of ends) {
+    for (let k = from; k < end; k++) { rank[order[k]!] = (from + 1 + end) / 2; first[order[k]!] = order[from]!; }
+    from = end;
   }
-  let fnR = 0;
-  let fnS = 0;
-  let fpR = controls;
-  let fpS = controls;
+  return { rank, first };
+}
+
+/** fn(k) + fp(k), k = 1..N: the cases ranked at most k and the controls ranked above k (linear inside a block of ties) */
+function misclassified(x: readonly number[], isCase: readonly boolean[]): number[] {
+  const { order, ends } = blocksOf(x);
+  const out: number[] = [];
+  let at = isCase.reduce((s, c) => s + (c ? 0 : 1), 0), from = 0;
+  for (const end of ends) {
+    let change = 0;
+    for (let k = from; k < end; k++) change += isCase[order[k]!] ? 1 : -1;
+    for (let k = from + 1; k <= end; k++) out.push(at + (change * (k - from)) / (end - from));
+    at += change;
+    from = end;
+  }
+  return out;
+}
+
+/** The paired statistic E = Σ_k |(fn_S(k) + fp_S(k)) − (fn_R(k) + fp_R(k))| over k = 1..N */
+function pairedE(r: readonly number[], s: readonly number[], isCase: readonly boolean[]): number {
+  const a = misclassified(r, isCase), b = misclassified(s, isCase);
   let e = 0;
-  for (let k = 1; k <= n; k++) {
-    if (caseAtR[k] === 1) fnR++;
-    else fpR--;
-    if (caseAtS[k] === 1) fnS++;
-    else fpS--;
-    e += Math.abs(fnS + fpS - (fnR + fpR));
-  }
+  for (let k = 0; k < a.length; k++) e += Math.abs(b[k]! - a[k]!);
   return e;
 }
 
@@ -68,8 +82,8 @@ export function venkatramanPaired(
   const n = values1.length;
   // (the predictors as they are, whatever the curves' directions: pROC's ranks; with equal directions the same E
   // as the oriented ones, with different ones roc.test warns)
-  const r = ranksFirst(values1);
-  const s = ranksFirst(values2);
+  const { rank: r, first: fr } = middleRanks(values1);
+  const { rank: s, first: fs } = middleRanks(values2);
   const e = pairedE(r, s, isCase);
   let exceed = 0;
   const rj = new Array<number>(n);
@@ -78,7 +92,9 @@ export function venkatramanPaired(
   const s2 = new Array<number>(n);
   for (let b = 0; b < bootN; b++) {
     for (let i = 0; i < n; i++) rj[i] = r[i]! + unifRand() - 0.5;
+    for (let i = 0; i < n; i++) rj[i] = rj[fr[i]!]!;
     for (let i = 0; i < n; i++) sj[i] = s[i]! + unifRand() - 0.5;
+    for (let i = 0; i < n; i++) sj[i] = sj[fs[i]!]!;
     for (let i = 0; i < n; i++) {
       // q = 1 − round(U) (R's round: half to even, so U = 0.5 keeps the order)
       const u = unifRand();
@@ -86,35 +102,35 @@ export function venkatramanPaired(
       r2[i] = q === 1 ? rj[i]! : s[i]!;
       s2[i] = q === 1 ? sj[i]! : r[i]!;
     }
-    if (atLeast(pairedE(ranksFirst(r2), ranksFirst(s2), isCase), e)) exceed++;
+    if (atLeast(pairedE(r2, s2, isCase), e)) exceed++;
   }
   return { statistic: e, exceed };
 }
 
 /**
- * The points (p(k), e(k)) of an unpaired curve, k = 1..N in the order of the ranks: p = mp F + (1 − mp) G and e =
- * mp F + (1 − mp)(1 − G), F and G the proportions of the cases and of the controls ranked at most k
+ * The points (p(k), e(k)) of an unpaired curve at the ends k of its blocks of equal values: p = mp F + (1 − mp) G and
+ * e = mp F + (1 − mp)(1 − G), F and G the proportions of the cases and of the controls ranked at most k; with ties in the
+ * first block the point of k = 0 too, where the segment to the block's end begins
  */
-function unpairedPoints(ranks: Int32Array, isCase: readonly boolean[], mp: number): { p: number[]; e: number[] } {
-  const n = ranks.length;
-  const caseAt = new Uint8Array(n + 1);
-  let m = 0;
-  for (let i = 0; i < n; i++) {
-    caseAt[ranks[i]!] = isCase[i] ? 1 : 0;
-    if (isCase[i]) m++;
-  }
-  const c = n - m;
+function unpairedPoints(x: readonly number[], isCase: readonly boolean[], mp: number): { p: number[]; e: number[] } {
+  const { order, ends } = blocksOf(x);
+  const m = isCase.reduce((s, c) => s + (c ? 1 : 0), 0), c = order.length - m;
   const p: number[] = [];
   const e: number[] = [];
   let cases = 0;
   let controls = 0;
-  for (let k = 1; k <= n; k++) {
-    if (caseAt[k] === 1) cases++;
-    else controls++;
+  const add = (): void => {
     const f = cases / m;
     const g = controls / c;
     p.push(mp * f + (1 - mp) * g);
     e.push(mp * f + (1 - mp) * (1 - g));
+  };
+  if (ends[0]! > 1) add();
+  let from = 0;
+  for (const end of ends) {
+    for (let k = from; k < end; k++) if (isCase[order[k]!]) cases++; else controls++;
+    add();
+    from = end;
   }
   return { p, e };
 }
@@ -152,7 +168,7 @@ function interpolate(x: readonly number[], y: readonly number[], at: readonly nu
 }
 
 /** The unpaired statistic: the trapezoidal integral of |e_1(p) − e_2(p)| over the union of the p values */
-function unpairedE(r1: Int32Array, c1: readonly boolean[], r2: Int32Array, c2: readonly boolean[], mp: number): number {
+function unpairedE(r1: readonly number[], c1: readonly boolean[], r2: readonly number[], c2: readonly boolean[], mp: number): number {
   const a = unpairedPoints(r1, c1, mp);
   const b = unpairedPoints(r2, c2, mp);
   const grid = [...new Set([...a.p, ...b.p])].sort((u, v) => u - v);
@@ -180,8 +196,8 @@ export function venkatramanUnpaired(
   bootN: number,
   mp: number,
 ): { statistic: number; exceed: number } {
-  const r1 = ranksFirst(values1);
-  const r2 = ranksFirst(values2);
+  const { rank: r1, first: f1 } = middleRanks(values1);
+  const { rank: r2, first: f2 } = middleRanks(values2);
   const e = unpairedE(r1, isCase1, r2, isCase2, mp);
   // the indices of the controls and cases of each curve, in order
   const ctrl1 = isCase1.flatMap((c, i) => (c ? [] : [i]));
@@ -192,8 +208,8 @@ export function venkatramanUnpaired(
   const shuffle = (x: number[]): number[] => sample(x);
   let exceed = 0;
   for (let b = 0; b < bootN; b++) {
-    const j1 = Array.from(r1, (v) => v + unifRand() - 0.5);
-    const j2 = Array.from(r2, (v) => v + unifRand() - 0.5);
+    const u1 = r1.map((v) => v + unifRand() - 0.5), j1 = f1.map((i) => u1[i]!);
+    const u2 = r2.map((v) => v + unifRand() - 0.5), j2 = f2.map((i) => u2[i]!);
     const controls = shuffle([...ctrl1.map((i) => j1[i]!), ...ctrl2.map((i) => j2[i]!)]);
     const cases = shuffle([...case1.map((i) => j1[i]!), ...case2.map((i) => j2[i]!)]);
     const p1 = j1.slice();
@@ -202,7 +218,7 @@ export function venkatramanUnpaired(
     ctrl2.forEach((i, k) => (p2[i] = controls[ctrl1.length + k]!));
     case1.forEach((i, k) => (p1[i] = cases[k]!));
     case2.forEach((i, k) => (p2[i] = cases[case1.length + k]!));
-    if (atLeast(unpairedE(ranksFirst(p1), isCase1, ranksFirst(p2), isCase2, mp), e)) exceed++;
+    if (atLeast(unpairedE(p1, isCase1, p2, isCase2, mp), e)) exceed++;
   }
   return { statistic: e, exceed };
 }

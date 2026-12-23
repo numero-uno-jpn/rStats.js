@@ -416,7 +416,8 @@ const KNOWN_MIXED: KnownFuzz[] = [
   { fn: "predict.lmer.w148", when: (c) => c.opts["random.only"] === true && c.opts["se.fit"] === true && c.input.newdata === undefined && nums(rValue(c).seFit).length > nums(rValue(c).fit).length && [...fieldGaps(c).keys()].every((k) => k === "seFit"), reason: SEFIT_RANDOM },
   { fn: "glmer.w148", when: (c) => nAGQ(c) >= 2 && thetaGap(c) <= 1e-3 && fixedGaps(c, ["crit", "messages"]) <= 1e-2, reason: AGQ_LOGLIK },
   ...["bootMer.lmer.w148", "bootMer.glmer.w148"].map((fn) => ({ fn, when: (c: FuzzCase) => replicates(c) === "ok", reason: REFITS })),
-  { fn: "bootMer.lmer.w148", when: (c) => replicates(c) === "jsFails", reason: REFIT_NO_MINIMUM },
+  // (1.49.2: case 2122 alone, whose second refit has a minimum at sd/sigma 1e4 that rStats.js now finds, as lme4's)
+  { fn: "bootMer.lmer.w148", when: (c) => replicates(c) === "jsFails", reason: REFIT_NO_MINIMUM, optional: true },
   { fn: "bootMer.glmer.w148", when: (c) => replicates(c) === "jsFails", reason: REFIT_FAILS },
   { fn: "bootMer.glmer.w148", when: (c) => c.opts.type === "semiparametric" && /semiparametric/.test(jsError(c)), reason: SEMI_GLMER },
 ];

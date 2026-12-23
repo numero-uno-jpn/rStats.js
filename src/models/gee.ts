@@ -1101,7 +1101,7 @@ function refitForAnova(fit: GeeResult, formula: string): GeeResult {
     id: fit.model.ids, waves: fit.model.waves, family: fit.model.family,
     ...(Object.keys(levels).length === 0 ? {} : { levels }),
     ...(fit.model.link === undefined ? {} : { link: fit.model.link }),
-    corstr: fit.model.corstr, "std.err": "san.se", weights: fit.model.weights, offset: fit.model.offset,
+    corstr: fit.model.corstr, "std.err": fit.stdErr, weights: fit.model.weights, offset: fit.model.offset,
     "scale.fix": fit.model.scaleFix, "scale.value": fit.model.scaleValue, epsilon: fit.model.epsilon, maxit: fit.model.maxit,
     ...(fit.model.zcor === undefined ? {} : { zcor: fit.model.zcor }),
   };
@@ -1145,7 +1145,9 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
     return reported("geeAnova", { rows: ["Model"], columns: ["Df", "X2", "Pr(>Chi)"] as ["Df", "X2", "Pr(>Chi)"],
       values: [[test.df, test.statistic, test.p]], warnings: [] }, fit);
   }
-  // (the warnings of the refits of the smaller models, as R's anova refits them)
+  // (the warnings of the refits of the smaller models, as R's anova refits them). Every row's Wald statistic uses the
+  // kind of covariance of the fit (std.err), as the comparison of two fits and the summary do; geepack's anova of one fit
+  // takes the sandwich covariance in every row whatever std.err (experiments/fix1492/J4/02-rlm-gee-glm.txt), not copied
   const rows: string[] = [], values: number[][] = [], refitWarnings = new Warnings();
   for (let j = 0; j < labels.length; j++) {
     const prefix = labels.slice(0, j + 1);

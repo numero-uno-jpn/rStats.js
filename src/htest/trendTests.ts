@@ -205,7 +205,8 @@ export interface JonckheereTestOptions {
   variant?: "DescTools" | "clinfun";
   /**
    * The order of the groups. Default: the labels sorted (numbers as numbers, strings by code point). Matched by their
-   * text, as R's `factor(g, levels = ...)` (a boolean as "TRUE" / "FALSE").
+   * text, as R's `factor(g, levels = ...)` (a boolean as "TRUE" / "FALSE"); with levels a row with the empty string as
+   * its label is missing.
    */
   levels?: readonly LevelValue[];
 }
@@ -228,6 +229,9 @@ const MAX_EXACT_WORK = 2 ** 32;
 const NOT_EXACT = "Sample size > 100 or data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value";
 const TIES = "Sample data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value.";
 
+/** Beside levels the empty string is a missing label, as in the other tests of groups (unless it is one of the levels) */
+const emptyLabel = (label: unknown, levels: readonly LevelValue[] | undefined): boolean => label === "" && levels !== undefined && !levels.includes("");
+
 /**
  * The groups in order: the labels sorted (numbers as numbers, strings by code point) or as `levels`. Pairs with a NaN
  * are dropped, and with `finiteOnly` also those with an infinite value or numeric label
@@ -236,7 +240,7 @@ function orderedGroups(x: Sample, g: readonly GroupLabel[], levels: readonly Lev
   const xs = Array.from(x);
   if (xs.length !== g.length) throw new RangeError("'x' and 'g' must have the same length");
   const bad = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && (finiteOnly ? !Number.isFinite(v) : Number.isNaN(v)));
-  const keep = xs.flatMap((v, i) => (bad(v) || bad(g[i]) ? [] : [i]));
+  const keep = xs.flatMap((v, i) => (bad(v) || bad(g[i]) || emptyLabel(g[i], levels) ? [] : [i]));
   // numeric labels with the same 15-digit text are one level, as in R's factor() (only without given levels, which
   // are matched by their text)
   if (levels === undefined) g = numberLevels(g);
@@ -324,7 +328,7 @@ export function jonckheereTest(x: Sample, g: readonly GroupLabel[], options: Jon
   Array.from(x).forEach((v, i) => {
     if (Number.isNaN(v)) usage.drop(i, "missing", "x");
     else if (variant === "clinfun" && !Number.isFinite(v)) usage.drop(i, "nonFinite", "x");
-    if (noLabel(g[i])) usage.drop(i, "missingLabel", "g");
+    if (noLabel(g[i]) || emptyLabel(g[i], options.levels)) usage.drop(i, "missingLabel", "g");
   });
   // with fewer than 2 nonempty groups there is no pair to compare (the packages' errors)
   if (groups.filter((gi) => gi.length > 0).length < 2)

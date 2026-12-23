@@ -48,12 +48,13 @@ const CALLS: Record<string, FuzzCall> = {
       const opts = eqbOf(o);
       const r = wilcoxTOST(x, y, opts);
       const mu: number = opts.mu ?? 0;
+      const ranks = opts.digitsRank === undefined ? {} : { digitsRank: opts.digitsRank as number };
       // D1072: TOSTER tests the bounds themselves, rStats.js mu + the bounds: with mu, TOSTER's bound tests are
       // rStats.js's wilcoxTest at the bounds (normal approximation with continuity correction, as wilcoxTOST)
       const bound = (b: number, alternative: "less" | "greater"): number[] => {
         const t = y === undefined
-          ? wilcoxTest(x, { mu: b, alternative, exact: false, correct: true })
-          : wilcoxTest(x, y, { mu: b, alternative, paired: opts.paired ?? false, exact: false, correct: true });
+          ? wilcoxTest(x, { mu: b, alternative, exact: false, correct: true, ...ranks })
+          : wilcoxTest(x, y, { mu: b, alternative, paired: opts.paired ?? false, exact: false, correct: true, ...ranks });
         return [t.statistic as number, t.pValue];
       };
       const equ = r.hypothesis === "EQU";
@@ -82,6 +83,8 @@ const CALLS: Record<string, FuzzCall> = {
         warnings: [],
       };
     },
+    // differences tied up to rounding by default, where R splits them (experiments/fix1492/J5/log.md)
+    rankedAsComputed: [90, 127, 244],
     // D1072: with mu and signed ranks TOSTER's effect sizes are of the data without mu (rStats.js: x - y - mu)
     options: (c: FuzzCase) => (c.opts.mu !== undefined && c.opts.mu !== 0 && (c.input.y === undefined || c.opts.paired === true) ? { skip: ["ses"] } : {}),
   },

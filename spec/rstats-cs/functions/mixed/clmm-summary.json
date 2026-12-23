@@ -220,6 +220,7 @@
   "verification": {
     "tests": [
       "test/degenerate134b-followups.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/guide03.test.ts",
       "test/ordinal125.test.ts",
       "test/ordinal125edge.test.ts"

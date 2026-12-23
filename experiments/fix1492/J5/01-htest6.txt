@@ -1,0 +1,102 @@
+## H1 fligner 0/1 
+Fligner-Killeen:med chi-squared                              df 
+                            NaN                               1 
+                              p 
+                            NaN 
+## H1 fligner constant 
+Fligner-Killeen:med chi-squared                              df 
+                            NaN                               2 
+                              p 
+                            NaN 
+## H2 fligner integers 
+Fligner-Killeen:med chi-squared                              df 
+              3.315620505694625               2.000000000000000 
+                              p 
+              0.190555792582233 
+## H2 fligner /10 
+Fligner-Killeen:med chi-squared                              df 
+               3.50597442249314                2.00000000000000 
+                              p 
+               0.17325561853066 
+## H3 quade integers 
+          Quade F            num df          denom df                 p 
+0.774774774774775 2.000000000000000 8.000000000000000 0.492525138784315 
+## H3 quade /10 
+          Quade F            num df          denom df                 p 
+0.536940686784599 2.000000000000000 8.000000000000000 0.604209513214755 
+## H2-3 wilcox paired decimals 
+           V            p 
+47.500000000  0.041015625 
+## H2-3 wilcox paired integers 
+           V            p 
+47.500000000  0.033203125 
+## H2-3 wilcox paired decimals, digits.rank 7 
+           V            p 
+47.500000000  0.033203125 
+## H7 poisson 
+[[1]]
+            count1    expected count1                  p 
+11.000000000000000  7.974201114042803  0.858386940659581 
+
+[[2]]
+expected count1 
+7.9742011140428 
+
+## H7 poisson r = 1 
+[[1]]
+            count1    expected count1                  p 
+11.000000000000000  7.137234321700341  0.136634447064282 
+
+[[2]]
+ expected count1 
+7.13723432170034 
+
+## H7 poisson one 
+[[1]]
+  number of events          time base                  p 
+11.000000000000000  8.000000000000000  0.258824635775004 
+
+[[2]]
+time base 
+        8 
+
+## H8 chisq p = 0 
+X-squared        df         p 
+      NaN        NA        NA 
+  warning: Chi-squared approximation may be incorrect 
+  warning: Chi-squared approximation may be incorrect 
+  warning: Chi-squared approximation may be incorrect 
+## H9 pairwise.prop 
+                   1                  2
+2                NaN                 NA
+3 0.0388671038124172 0.0388671038124172
+## H10 prop.test p given 
+        X-squared                df                 p 
+0.150000000000000 2.000000000000000 0.927743486328553 
+## H10 prop.test p given, 6 of 10 
+        X-squared                df                 p 
+0.150000000000000 2.000000000000000 0.927743486328553 
+## H10 prop.test one group 
+X-squared        df         p 
+        0         1         1 
+## H2-4 t.test 
+                   t                   df                    p 
+1.48942557732818e+14 7.00000000000000e+00 1.62421511798471e-97 
+## H2-4 t.test mu 0.2 
+                 t                 df                  p 
+-0.537418235059995  7.000000000000000  0.607631422406898 
+## H2-9 bartlett 
+Bartlett's K-squared                   df                    p 
+                 NaN                    1                  NaN 
+## H2-9 Tukey 
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = y ~ g, data = d)
+
+$g
+                    diff                   lwr                  upr
+b-a 2.22044604925031e-16 -3.66826255534477e-16 8.10915465384539e-16
+                p adj
+b-a 0.316262114698239
+

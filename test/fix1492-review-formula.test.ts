@@ -5,8 +5,12 @@ import { refGrid } from "../src/models/emmGrid.js";
 import { clm } from "../src/models/clm.js";
 import { coxph } from "../src/models/coxph.js";
 import { lm } from "../src/models/lm.js";
+import { glm } from "../src/models/glm.js";
+import { aov } from "../src/htest/aov.js";
+import { modelTables } from "../src/models/aovTables.js";
+import { anova } from "../src/models/anovaSequential.js";
 import { predict } from "../src/models/lm.js";
-import { add1, step } from "../src/models/step.js";
+import { add1, drop1, extractAIC, step } from "../src/models/step.js";
 
 const n = 30;
 const x = Array.from({ length: n }, (_, i) => ((i * 7) % 11) + i / 10), z = x.map((_, i) => (i * 5) % 7);
@@ -51,5 +55,100 @@ describe("the third reading: typed columns", () => {
     expect(table(typed)).toEqual(table(plain));
     const last = (d: object): unknown => (step(lm("y ~ x + z", d as never), d as never) as { model?: { coefficients: unknown } }).model?.coefficients;
     expect(last(typed)).toEqual(last(plain));
+  });
+});
+
+// Block J1: the lm items of the review of 1.49.2 (experiments/review3/lm.md)
+describe("L1: modelTables means without an intercept", () => {
+  const d = { y: [4, 5, 6, 7, 8, 9.5, 10, 12], g: ["a", "a", "b", "b", "a", "a", "b", "b"], h: ["u", "v", "u", "v", "u", "v", "u", "v"] };
+  for (const [with1, without] of [["y ~ g", "y ~ g - 1"], ["y ~ g + h", "y ~ g + h - 1"], ["y ~ g * h", "y ~ g * h - 1"]]) {
+    it(without!, () => {
+      const a = modelTables(aov(with1!, d) as never, d, { type: "means" }).tables, b = modelTables(aov(without!, d) as never, d, { type: "means" }).tables;
+      expect(Object.keys(b)).toEqual(Object.keys(a));
+      for (const k of Object.keys(a)) b[k]!.values.forEach((v, i) => expect(v).toBeCloseTo(a[k]!.values[i]!, 10));
+      expect(b.g!.values[0]).toBeCloseTo(26.5 / 4, 10);
+    });
+  }
+});
+
+const d2 = { y: [5, 1, 6, 2, 5.5, 6.2, 1.4, 2.1, 3, 4], g: ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a"], h: ["u", "u", "v", "v", "u", "v", "u", "v", "u", "v"] };
+
+describe("L2: without an intercept the reduced model is the formula without the term", () => {
+  const fit = lm("y ~ h + g - 1", d2);
+  const refitted = anova(lm("y ~ g - 1", d2), fit);
+  it("drop1 equals the comparison of the two fits", () => {
+    const t = drop1(fit, d2, { test: "F" });
+    const i = t.term.indexOf("h");
+    expect(t.deviance[i]).toBeCloseTo(refitted.table[0]![1]!, 10);
+    expect(t.df[i]).toBe(1);
+    expect(t.statistic![i]).toBeCloseTo(refitted.table[1]![4]!, 10);
+  });
+  it("glm the same", () => {
+    const t = drop1(glm("y ~ h + g - 1", d2, { family: "poisson" }), d2);
+    expect(t.deviance[t.term.indexOf("h")]).toBeCloseTo(glm("y ~ g - 1", d2, { family: "poisson" }).deviance, 8);
+  });
+  it("step moves to the model its table shows", () => {
+    const s = step(fit, d2);
+    expect(s.fit.formula.replace(/\s/g, "")).not.toBe("y~h+g-1");
+    expect(s.anova.aic.at(-1)).toBeCloseTo(extractAIC(lm(s.fit.formula, d2))[1], 10);
+    const first = s.visits[0]!.table!;
+    expect(first.aic[first.move.indexOf("- h")]).toBeCloseTo(extractAIC(lm("y ~ g - 1", d2))[1], 10);
+  });
+});
+
+describe("L3, L13: comparisons in calls", () => {
+  const smoker = [true, false, true, false, true, false, true, true];
+  const d = { y: [3, 5, 4, 6, 7, 5, 8, 9], x: [1, 2, 3, 4, 5, 6, 7, 9], smoker, s: smoker.map((v) => (v ? "TRUE" : "FALSE")) };
+  it("a logical equals the text TRUE or FALSE", () => {
+    const want = lm("y ~ I((smoker == TRUE) * x) + x", d).coefficients;
+    for (const f of ['(smoker == "TRUE")', '(smoker != "FALSE")', "(factor(smoker) == TRUE)", "(s == TRUE)"]) expect(lm(`y ~ I(${f} * x) + x`, d).coefficients).toEqual(want);
+  });
+  it("factors have no order", () => expect(() => lm('y ~ I(factor(x) < "3")', d)).toThrow(/not meaningful for factors/));
+});
+
+describe("L4: the levels option reaches the calls", () => {
+  const d = { y: [4, 5, 6, 7, 8, 9.5, 10, 12], g: ["a", "b", "c", "a", "b", "c", "a", "b"], x: [1, 2, 3, 4, 5, 6, 7, 9] };
+  it("factor(g) takes the order and drops the values not listed", () => {
+    const levels = { g: ["c", "a", "b"] };
+    expect(lm("y ~ factor(g)", d, { levels }).coefficients).toEqual(lm("y ~ g", d, { levels }).coefficients);
+    expect(glm("y ~ factor(g)", d, { levels }).coefficients).toEqual(glm("y ~ g", d, { levels }).coefficients);
+    expect(lm("y ~ factor(g)", d, { levels: { g: ["c", "a"] } }).rows).toHaveLength(5);
+    expect(lm('y ~ x + I(g == "a")', d, { levels: { g: ["c", "a"] } }).rows).toHaveLength(5);
+  });
+});
+
+describe("L5: other offsets are not nested", () => {
+  const d = { y: [1.2, 2.1, 2.8, 4.4, 5.1, 5.8, 7.3, 8.1], x: [1, 2, 3, 4, 5, 6, 7, 8], z: [3, 1, 4, 1, 5, 9, 2, 6] };
+  it("no F test unless the difference of the offsets lies in the larger model", () => {
+    expect(anova(lm("y ~ offset(10 * z)", d), lm("y ~ x", d)).table[1]![4]).toBeNaN();
+    expect(anova(lm("y ~ offset(2 * x)", d), lm("y ~ x", d)).table[1]![4]).toBeGreaterThan(0);
+  });
+});
+
+describe("L7: factor(g) with a level only in dropped rows", () => {
+  const d = { y: [NaN, 5, 6, 7, 8, 9.5, 10], g: ["z", "u", "v", "u", "v", "u", "v"] };
+  const fit = lm("y ~ factor(g)", d);
+  it("predicts", () => {
+    expect(predict(fit, { g: ["u", "v"] }).fit).toEqual(predict(lm("y ~ g", d), { g: ["u", "v"] }).fit);
+    expect(() => predict(fit, { g: ["z"] })).toThrow(/new level z/);
+    expect(refGrid(fit).variables[0]!.levels).toEqual(["u", "v"]);
+    expect((emmeans(fit, "g") as { linfct: unknown[] }).linfct).toHaveLength(2);
+  });
+});
+
+describe("L11: an empty string in a weights column", () => {
+  const d = { y: [4, 5, 6, 7, 8, 9.5], x: [1, 2, 3, 4, 5, 7], w: [1, 2, "", 1, 2, 1] as never };
+  it("drops the row, as null", () => {
+    const want = lm("y ~ x", { ...d, w: [1, 2, null, 1, 2, 1] as never }, { weights: "w" }).coefficients;
+    expect(lm("y ~ x", d, { weights: "w" }).coefficients).toEqual(want);
+    expect(glm("y ~ x", d, { weights: "w" }).model.rows).toHaveLength(5);
+  });
+});
+
+describe("L12: poly with an unnamed degree after several variables", () => {
+  const d = { y: [4, 5, 6, 7, 8, 9.5, 10, 12], x: [1, 2, 3, 4, 5, 6, 7, 9], z: [3, 1, 4, 1, 5, 9, 2, 6] };
+  it("is an error", () => {
+    expect(() => lm("y ~ poly(x, z, 2, raw = TRUE)", d)).toThrow(/degree = 2/);
+    expect(lm("y ~ poly(x, z, degree = 2, raw = TRUE)", d).rows).toHaveLength(8);
   });
 });

@@ -1113,6 +1113,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-toster.test.ts",
       "test/tests1443f.test.ts",
       "test/tosterExtra.test.ts",

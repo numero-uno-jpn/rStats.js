@@ -86,7 +86,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
+                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr. tukey is changed to sidak where a family joins several sets of pairwise comparisons (`by: null`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -729,6 +729,7 @@
       "test/emmeans124.test.ts",
       "test/emmeans135.test.ts",
       "test/emmeansSimpleEach.test.ts",
+      "test/fix1492-review-emm.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/resultWarnings134b.test.ts"

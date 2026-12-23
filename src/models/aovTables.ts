@@ -298,6 +298,9 @@ export function modelTables(fit: LmFormulaResult | AovStrataFit, data: DataFrame
   }
   // the mean of y - offset, what proj() splits (R's model.tables of a fit with offset(): experiments/fix1492/A/03)
   const grand = fit.y.reduce((a, b, i) => a + b - (fit.offset?.[i] ?? 0), 0) / fit.y.length;
+  // without an intercept the first factor term has an indicator for every level, so its projection holds the grand mean
+  // already: it is not added again to the tables that sum that term (the group means of y ~ g - 1 were twice the mean)
+  const holder = p.colNames.includes("(Intercept)") ? undefined : termIdx[0];
   const tables: Record<string, FactorTable> = {}, n: Record<string, number | number[]> = {};
   let balanced = true;
   const reps: Record<string, number> = {};
@@ -311,7 +314,8 @@ export function modelTables(fit: LmFormulaResult | AovStrataFit, data: DataFrame
       const mine = new Set(fr.termVars[t - 1]);
       const margins = termIdx.filter((u) => fr.termVars[u - 1]!.every((x) => mine.has(x)));
       const parts = margins.map((u) => col(fit.termLabels[u - 1]!));
-      v = fit.y.map((_, i) => grand + parts.reduce((a, q) => a + q[i]!, 0));
+      const mean = holder !== undefined && margins.includes(holder) ? 0 : grand;
+      v = fit.y.map((_, i) => mean + parts.reduce((a, q) => a + q[i]!, 0));
     }
     const sum = new Array<number>(c.ncell).fill(0), cnt = new Array<number>(c.ncell).fill(0);
     c.cell.forEach((k, i) => { sum[k]! += v[i]!; cnt[k]!++; });

@@ -55,7 +55,8 @@ function bsplineAll(t: readonly number[], ord: number, u: number, deriv: number,
   const i = interval(t, u, closeAt);
   // outside all knots, and R's (ord - 1)-th derivative exactly at the right end of the domain: zero (R's output:
   // splineDesign's derivs = 3 at x = 7 for knots 1..10, and the third derivative of the B-spline forms at their end)
-  if (i < 0 || (u === closeAt && deriv > 0 && deriv === ord - 1)) return new Array<number>(ncol).fill(0);
+  // (and the derivatives of order ord and above, everywhere: the pieces are polynomials of degree ord - 1)
+  if (i < 0 || deriv >= ord || (u === closeAt && deriv > 0 && deriv === ord - 1)) return new Array<number>(ncol).fill(0);
   const m = t.length - 1;
   let N = new Array<number>(m).fill(0);
   N[i] = 1;

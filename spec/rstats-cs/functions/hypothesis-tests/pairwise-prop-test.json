@@ -145,7 +145,7 @@
     ]
   },
   "semantics": {
-    "summary": "Pairwise two-group tests of equal proportions, with adjusted p-values. Equivalent to R's `pairwise.prop.test()`.",
+    "summary": "Pairwise two-group tests of equal proportions, with adjusted p-values. Equivalent to R's `pairwise.prop.test()`. A pair\nwith no success, or no failure, in either group has the p-value `NaN`, as in R, with a warning.",
     "details": [
       "Each pair of groups is compared with a two-group test of equal proportions, and the resulting p-values are adjusted for multiple comparisons with the method given by pAdjustMethod (default \"holm\").",
       "Groups with NaN in x or n are dropped before testing; the rows and columns of the result are then numbered over the groups that remain.",
@@ -382,6 +382,20 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -491,6 +505,7 @@
   "verification": {
     "tests": [
       "test/dataUsage146.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/htestWarnings.test.ts",

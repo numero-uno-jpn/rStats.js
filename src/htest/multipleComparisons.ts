@@ -669,7 +669,8 @@ export function dunnTest(x: Sample, g: readonly GroupLabel[], options: DunnTestO
   const method = options.method ?? "none";
   const altp = options.altp ?? false;
   const d = levelsLayout(x, g, options.levels, "dunnTest");
-  const chi2 = kruskalTest(x, g).statistic;
+  // (of the groups compared: with levels, a row with the missing label "" is in none)
+  const chi2 = kruskalTest(d.groups).statistic;
   const { R, C } = meanRanks(d);
   const v = (d.N * (d.N + 1)) / 12 - C;
   const Z: number[] = [];

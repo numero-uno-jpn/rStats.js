@@ -1378,7 +1378,8 @@
     "tests": [
       "test/bootTTOST.test.ts",
       "test/bootTTOSTEdge.test.ts",
-      "test/fix1492-htest-tost.test.ts"
+      "test/fix1492-htest-tost.test.ts",
+      "test/fix1492-review-htest2.test.ts"
     ],
     "fixtures": [
       "test/fixtures/bootTTOST.json",

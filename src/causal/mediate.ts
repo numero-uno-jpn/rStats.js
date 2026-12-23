@@ -237,7 +237,13 @@ function rowsWith(p: Prepared, values: ReadonlyMap<string, number | readonly num
     const info = p.relearned === undefined ? own : { ...own, state: p.relearned };
     const at: Record<string, unknown> = Object.fromEntries(Object.entries(p.data).map(([k, col]) => [k, col.length === p.d.rowCount ? p.rows.map((r) => (col as ArrayLike<unknown>)[r]) : col]));
     for (const [name, v] of values) at[name] = typeof v === "number" ? new Array<number>(n).fill(v) : v.slice();
-    return predictionMatrix(info, at as DataFrame).x;
+    const x = predictionMatrix(info, at as DataFrame).x;
+    if (x.some((row) => row.some((v) => !Number.isFinite(v)))) {
+      const simulated = [...values].find(([, v]) => typeof v !== "number")?.[0];
+      const call = [...p.calls].find(([, used]) => used.some((u) => (simulated === undefined ? values.has(u) : u === simulated)))?.[0] ?? "";
+      throw new RangeError(`mediate: '${call}' is not finite at ${simulated === undefined ? "the values set" : `a simulated value of '${simulated}' (a normal mediator model also gives values outside the range of log or sqrt: model the transformed mediator)`}`);
+    }
+    return x;
   }
   const vars: FrameVariable[] = p.d.frame.variables.map((v, j) => {
     const s = set.get(j);
@@ -523,9 +529,10 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
     const [p0, p1, q0, q1, pt] = point;
     est = [p0, p1, q0, q1, pt, p0 / pt, p1 / pt, (p0 + p1) / 2, (q0 + q1) / 2, (p0 / pt + p1 / pt) / 2];
   }
-  const INT = y.d.terms.termLabels.some((l) => {
-    const parts = l.split(":");
-    return parts.length > 1 && parts.includes(treat) && parts.includes(mediator);
+  // (a call of both, I(X * M), is such an interaction too)
+  const INT = y.d.terms.terms.some((t) => {
+    const read = t.map((v) => y.d.terms.variables[v]!).flatMap((v) => y.calls.get(v) ?? [v]);
+    return read.includes(treat) && read.includes(mediator);
   });
   return inheritUsage(reported("mediate", {
     d0: summarise(d0, est[0]!), d1: summarise(d1, est[1]!), z0: summarise(z0, est[2]!), z1: summarise(z1, est[3]!),

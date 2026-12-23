@@ -1,0 +1,19 @@
+[
+{"item":"E1","severity":"high","area":"emmeans","en":"Contrasts of log2 or log10 responses were back-transformed with exp."},
+{"item":"E2","severity":"high","area":"emmeans","en":"lmer/glmer weights were not in the reference grid's frequencies."},
+{"item":"E3","severity":"high","area":"emmeans","en":"coxme weights were not in the reference grid's frequencies."},
+{"item":"E4","severity":"medium","area":"emmeans","en":"The offset option of ordinal grids had the wrong sign, lost rescale or was ignored."},
+{"item":"E5","severity":"medium","area":"emmeans","en":"Tukey used the family of one set for families joining several sets."},
+{"item":"E6","severity":"medium","area":"emmeans","en":"jointTests ignored grid options given with a grid."},
+{"item":"E7","severity":"low","area":"emmeans","en":"'at' was ignored in silence for non-counterfactual variables."},
+{"item":"E8","severity":"low","area":"emmeans","en":"log(y, base) was not back-transformed."},
+{"item":"L1","severity":"high","area":"anova","en":"modelTables means without intercept added the grand mean twice."},
+{"item":"L2","severity":"medium","area":"model selection","en":"drop1/step without intercept dropped a term into a model that is not the formula without it."},
+{"item":"L3","severity":"medium","area":"formula","en":"A logical compared with a string in a formula call was never equal."},
+{"item":"L4","severity":"medium","area":"formula","en":"The levels option was ignored inside formula calls."},
+{"item":"L5","severity":"medium","area":"anova","en":"anova of lm gave an F test for non-nested offsets."},
+{"item":"L7","severity":"medium","area":"predict","en":"factor(g) with a level only in dropped rows made predict stop."},
+{"item":"L11","severity":"low","area":"formula","en":"An empty string in a weights column was a TypeError."},
+{"item":"L12","severity":"low","area":"formula","en":"poly() with an unnamed degree after several variables fitted one row."},
+{"item":"L13","severity":"low","area":"formula","en":"Ordering comparisons of factors compared text."}
+]

@@ -3,6 +3,7 @@
 // correlation), Shapiro-Wilk, k samples (Kruskal-Wallis, Fligner-Killeen, Bartlett, Welch's one-way, the pairwise
 // tests), blocks (Friedman, Quade) and counts (binomial, proportions, Poisson, chi-squared, Fisher, McNemar,
 // Cochran-Mantel-Haenszel). Each case is one R call; see test/helpers/fuzz.ts.
+import { FLIGNER_TIES, flignerSplitTies, groupsOf } from "./helpers/exactRanks.js";
 import { describe, expect, it } from "vitest";
 import {
   ansariTest,
@@ -74,7 +75,7 @@ const KS_TOL = (c: { opts: Record<string, unknown> }) => (c.opts.exact === false
 
 const CALLS: Record<string, FuzzCall> = {
   "t.test": { call: twoSample(tTest as never) },
-  "wilcox.test": { call: twoSample(wilcoxTest as never) },
+  "wilcox.test": { call: twoSample(wilcoxTest as never), rankedAsComputed: [340] },
   "var.test": { call: (i, o) => ht(varTest(nums(i.x), nums(i.y), o)) },
   "ansari.test": { call: (i, o) => ht(ansariTest(nums(i.x), nums(i.y), o)) },
   "mood.test": { call: (i, o) => ht(moodTest(nums(i.x), nums(i.y), o)) },
@@ -109,6 +110,7 @@ const CALLS: Record<string, FuzzCall> = {
 const rError = (re: RegExp) => (c: { r: { error?: string } }): boolean => re.test(c.r.error ?? "");
 const rValue = (c: { r: { value?: unknown } }): Record<string, unknown> => (c.r.value ?? {}) as Record<string, unknown>;
 const KNOWN: KnownFuzz[] = [
+  { fn: "fligner.test", when: (c) => flignerSplitTies(groupsOf(nums(c.input.x), labels(c.input.g)), Number(rValue(c).statistic), flignerTest(nums(c.input.x), labels(c.input.g)).statistic), reason: FLIGNER_TIES },
   { fn: "ansari.test", when: rError(/object 'cint' not found/), reason: "D0242: R fails for conf.int with ties when the exact interval is asked for (by default for m, n < 50); rStats.js gives the normal approximation" },
   { fn: "cor.test", when: (c) => c.opts.method === "kendall" && nums(c.input.x).filter((v, i) => !Number.isNaN(v) && !Number.isNaN(nums(c.input.y)[i]!)).length === 2, reason: "D0172: Kendall's tau of two pairs without the exact test: R NaN" },
   { fn: "oneway.test", when: (c) => c.opts["var.equal"] !== true && rValue(c).statistic?.toString() === "NaN", reason: "D0080: Welch's test with one constant group: R NaN, rStats.js the limit as its variance tends to 0" },

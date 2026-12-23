@@ -25,7 +25,8 @@ import { reported, unreported, Warnings } from "../internal/warnings.js";
 import { kenwardRoger, type KenwardRoger } from "./kenwardRoger.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { ldexp, ldexpAll } from "../internal/summary.js";
-import { checkLmerOptions, extremeColumnExponents, lmerInternals, logicalOption, thetaColumnExponents, type LmerResult } from "./lmer.js";
+import { basisView } from "./mixedBasis.js";
+import { checkLmerOptions, extremeColumnExponents, lmerInternals, logicalOption, thetaColumnExponents, type LmerInternals, type LmerResult } from "./lmer.js";
 import { varparDerivatives } from "./mixedDerivatives.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";
@@ -110,9 +111,31 @@ export function lmerSatterthwaite(fit: LmerResult): LmerSatterthwaite {
   const cached = stateOf<LmerSatterthwaite>(fit, SATTERTHWAITE);
   if (cached !== undefined) return cached;
   const internals = lmerInternals(fit);
-  const result = satterthwaiteAt(internals.structure, internals.theta, internals.reml, internals.beta0);
+  const result = satterthwaiteOnBases(internals);
   attachState(fit, SATTERTHWAITE, result);
   return result;
+}
+
+/** The part of a column outside those before it, over its norm, below which {@link satterthwaiteOnBases} uses bases */
+const SATTERTHWAITE_LIMIT = 0.01;
+
+/**
+ * {@link satterthwaiteAt} of a fit, computed on orthogonal bases where the columns of X or of a random-effects term are
+ * nearly collinear (a covariate far from 0 next to an intercept), with the covariance of the fixed effects and its
+ * Jacobians taken back to the given X; the variance parameters are then those of the bases, on which no contrast
+ * depends (in the units of the data the df of a slope on x + 10000 were off by 1 %, of x + 45292 by a factor of 8)
+ */
+function satterthwaiteOnBases({ structure, theta, reml, beta0 }: LmerInternals): LmerSatterthwaite {
+  const extreme = extremeColumnExponents(structure.x, structure.xColNames.length).some((e) => e !== 0);
+  const view = extreme ? undefined : basisView(structure, theta, SATTERTHWAITE_LIMIT);
+  if (view === undefined) return satterthwaiteAt(structure, theta, reml, beta0);
+  const s = satterthwaiteAt(view.structure, view.theta, reml);
+  return {
+    ...s,
+    beta: view.fixedEffects(s.beta).map((b, k) => b + ldexp(beta0[k] ?? 0, -s.scale)),
+    vcov: view.fixedCovariance(s.vcov),
+    jacobian: s.jacobian.map(view.fixedCovariance),
+  };
 }
 
 /**
@@ -277,6 +300,24 @@ function krRowOf(sigma: number, f: number, numDF: number, denDF: number, fUnscal
   return { sumSq: fUnscaled * s2 * numDF, meanSq: fUnscaled * s2, numDF, denDF, F: f, pValue: pf1(f, numDF, denDF, false, false) };
 }
 
+/** The number of eigenvalues of L V L' above {@link RANK_TOLERANCE} times the largest */
+const rankOf = (d: readonly number[]): number => d.filter((v) => v > Math.max(RANK_TOLERANCE * d[0]!, 0)).length;
+
+/**
+ * The powers of 2 by which the rows of L are to be divided for a joint test, where their units hide a hypothesis: a
+ * coefficient per 50000 next to one per 1 has an eigenvalue of L V L' below the tolerance, and lmerTest tests the other
+ * alone (numDF 1 for 2; experiments/fix1492/J3/03-lmertest.txt). Undefined where L has its full count of rows as it is
+ * or on rows of a common size; the eigenvectors, on which Satterthwaite's joint df depend, are then lmerTest's.
+ */
+function rowUnits(lvl: readonly (readonly number[])[], values: readonly number[]): number[] | undefined {
+  const r = lvl.length;
+  if (rankOf(values) >= r) return undefined;
+  const units = lvl.map((row, i) => (row[i]! > 0 && Number.isFinite(row[i]!) ? Math.round(Math.log2(row[i]!) / 2) : 0));
+  if (units.every((u) => u === units[0])) return undefined;
+  const scaled = eigen(lvl.map((row, i) => row.map((v, j) => ldexp(v, -units[i]! - units[j]!))), { symmetric: true }).values;
+  return rankOf(scaled) > rankOf(values) ? units : undefined;
+}
+
 /**
  * The joint F-test of the rows of L with Kenward and Roger's adjusted covariance, the scaling λ of the Wald F and their
  * denominator df, as lmerTest's `ddf = "Kenward-Roger"` (pbkrtest's `Ftest`; internal). The rows are rotated to the
@@ -296,8 +337,11 @@ export function krFTest(kr: KenwardRoger, beta0: readonly number[], sigma: numbe
   }
   if (L.some((row) => row.some(Number.isNaN)) || right.some(Number.isNaN)) return krRowOf(sigma, NaN, NaN, NaN);
   const lv = L.map((row) => V.map((_, j) => row.reduce((sum, v, k) => sum + v * V[k]![j]!, 0)));
-  const e = eigen(lv.map((a) => L.map((rj) => dot(a, rj))), { symmetric: true });
+  const lvl = lv.map((a) => L.map((rj) => dot(a, rj)));
+  const e = eigen(lvl, { symmetric: true });
   const d = e.values;
+  const units = rowUnits(lvl, d);
+  if (units !== undefined) return krFTest(kr, beta0, sigma, L.map((row, i) => row.map((v) => ldexp(v, -units[i]!))), rhs?.map((v, i) => ldexp(v, -units[i]!)), warnings);
   const cut = Math.max(RANK_TOLERANCE * d[0]!, 0);
   let kept = 0;
   while (kept < r && d[kept]! > cut) kept++;
@@ -360,11 +404,11 @@ export function fTestOf(s: LmerSatterthwaite, L0: readonly (readonly number[])[]
   if (L.some((row) => row.some(Number.isNaN)) || right.some(Number.isNaN)) return fRowOf(s, NaN, NaN, NaN);
   // L V L' and its eigendecomposition
   const lv = L.map((row) => s.vcov.map((_, j) => row.reduce((sum, v, k) => sum + v * s.vcov[k]![j]!, 0)));
-  const e = eigen(
-    lv.map((a) => L.map((rj) => dot(a, rj))),
-    { symmetric: true },
-  );
+  const lvl = lv.map((a) => L.map((rj) => dot(a, rj)));
+  const e = eigen(lvl, { symmetric: true });
   const d = e.values;
+  const units = rowUnits(lvl, d);
+  if (units !== undefined) return fTestOf(s, L0.map((row, i) => row.map((v) => ldexp(v, -units[i]!))), rhs?.map((v, i) => ldexp(v, -units[i]!)), warnings);
   const cut = Math.max(RANK_TOLERANCE * d[0]!, 0);
   let kept = 0;
   while (kept < r && d[kept]! > cut) kept++;

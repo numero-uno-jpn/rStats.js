@@ -48,7 +48,7 @@
           }
         ],
         "tsSignature": "(groups: readonly Sample[]): BartlettTestResult",
-        "description": "Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`.\nTakes a list of samples. `NaN` and infinite values are dropped, as in R.",
+        "description": "Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`. When every\ngroup is constant the statistic and the p-value are `NaN`, with a warning.\nTakes a list of samples. `NaN` and infinite values are dropped, as in R.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -181,7 +181,7 @@
     ]
   },
   "semantics": {
-    "summary": "Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`.\nTakes a list of samples. `NaN` and infinite values are dropped, as in R.\nBartlett's test from a formula and a data frame. As R's `bartlett.test(formula, data)`: `\"y ~ g\"`, one\ngroup per level of `g`, in the order of the levels. Only the variables of the formula count: the rows where one of\nthem is missing are dropped.",
+    "summary": "Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`. When every\ngroup is constant the statistic and the p-value are `NaN`, with a warning.\nTakes a list of samples. `NaN` and infinite values are dropped, as in R.\nBartlett's test from a formula and a data frame. As R's `bartlett.test(formula, data)`: `\"y ~ g\"`, one\ngroup per level of `g`, in the order of the levels. Only the variables of the formula count: the rows where one of\nthem is missing are dropped.",
     "details": [
       "Samples are passed through naNumbers, so NaN and infinite values are dropped before the test; each sample must still keep at least two observations.",
       "With a formula, only the variables named in the formula are checked for missing values; rows missing one of them are dropped by default.",
@@ -626,6 +626,20 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -752,6 +766,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fix1492-sample-forms.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",

@@ -1,0 +1,53 @@
+two samples: coverage with scale sqrt(1/nG + r^2/nO), nct with df nG-1 | n1+n2-2; goulet quantiles with df nG-1
+8 8 sd2/sd1 0.5 delta 0.3 0.914 0.893 0.871
+8 8 sd2/sd1 0.5 delta 1 0.905 0.859 0.850
+8 8 sd2/sd1 0.5 delta 2 0.896 0.819 0.845
+8 8 sd2/sd1 1 delta 0.3 0.924 0.903 0.881
+8 8 sd2/sd1 1 delta 1 0.907 0.883 0.877
+8 8 sd2/sd1 1 delta 2 0.899 0.849 0.868
+8 8 sd2/sd1 2 delta 0.3 0.919 0.899 0.883
+8 8 sd2/sd1 2 delta 1 0.901 0.871 0.859
+8 8 sd2/sd1 2 delta 2 0.913 0.887 0.894
+30 30 sd2/sd1 0.5 delta 0.3 0.899 0.891 0.888
+30 30 sd2/sd1 0.5 delta 1 0.901 0.877 0.895
+30 30 sd2/sd1 0.5 delta 2 0.895 0.817 0.883
+30 30 sd2/sd1 1 delta 0.3 0.915 0.910 0.903
+30 30 sd2/sd1 1 delta 1 0.893 0.877 0.889
+30 30 sd2/sd1 1 delta 2 0.887 0.828 0.885
+30 30 sd2/sd1 2 delta 0.3 0.891 0.884 0.879
+30 30 sd2/sd1 2 delta 1 0.898 0.888 0.895
+30 30 sd2/sd1 2 delta 2 0.899 0.867 0.895
+10 40 sd2/sd1 0.5 delta 0.3 0.899 0.865 0.864
+10 40 sd2/sd1 0.5 delta 1 0.915 0.827 0.870
+10 40 sd2/sd1 0.5 delta 2 0.890 0.719 0.857
+10 40 sd2/sd1 1 delta 0.3 0.909 0.886 0.880
+10 40 sd2/sd1 1 delta 1 0.920 0.844 0.874
+10 40 sd2/sd1 1 delta 2 0.889 0.737 0.867
+10 40 sd2/sd1 2 delta 0.3 0.929 0.899 0.895
+10 40 sd2/sd1 2 delta 1 0.910 0.857 0.878
+10 40 sd2/sd1 2 delta 2 0.910 0.786 0.877
+paired: scale sdif/(s1 sqrt n), nct df n-1; goulet quantiles df n-1 | 2n-2
+8 rho 0.9 sd2/sd1 1 delta 0.3 0.903 0.875 0.856
+8 rho 0.9 sd2/sd1 1 delta 1 0.907 0.869 0.789
+8 rho 0.9 sd2/sd1 1 delta 2 0.899 0.833 0.740
+8 rho 0 sd2/sd1 1 delta 0.3 0.907 0.871 0.869
+8 rho 0 sd2/sd1 1 delta 1 0.903 0.878 0.853
+8 rho 0 sd2/sd1 1 delta 2 0.892 0.845 0.798
+8 rho 0.5 sd2/sd1 2 delta 0.3 0.899 0.849 0.846
+8 rho 0.5 sd2/sd1 2 delta 1 0.893 0.869 0.845
+8 rho 0.5 sd2/sd1 2 delta 2 0.898 0.883 0.830
+8 rho 0.5 sd2/sd1 0.5 delta 0.3 0.900 0.856 0.851
+8 rho 0.5 sd2/sd1 0.5 delta 1 0.907 0.867 0.815
+8 rho 0.5 sd2/sd1 0.5 delta 2 0.887 0.843 0.766
+30 rho 0.9 sd2/sd1 1 delta 0.3 0.899 0.892 0.869
+30 rho 0.9 sd2/sd1 1 delta 1 0.909 0.909 0.816
+30 rho 0.9 sd2/sd1 1 delta 2 0.905 0.889 0.764
+30 rho 0 sd2/sd1 1 delta 0.3 0.911 0.905 0.903
+30 rho 0 sd2/sd1 1 delta 1 0.906 0.890 0.877
+30 rho 0 sd2/sd1 1 delta 2 0.893 0.897 0.831
+30 rho 0.5 sd2/sd1 2 delta 0.3 0.897 0.887 0.887
+30 rho 0.5 sd2/sd1 2 delta 1 0.893 0.885 0.873
+30 rho 0.5 sd2/sd1 2 delta 2 0.910 0.897 0.867
+30 rho 0.5 sd2/sd1 0.5 delta 0.3 0.905 0.899 0.894
+30 rho 0.5 sd2/sd1 0.5 delta 1 0.900 0.888 0.852
+30 rho 0.5 sd2/sd1 0.5 delta 2 0.915 0.895 0.812
