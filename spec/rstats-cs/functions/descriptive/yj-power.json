@@ -136,9 +136,18 @@
     "tests": [
       "test/fix1492-l-powerTransform.test.ts"
     ],
-    "fixtures": [],
+    "fixtures": [
+      "test/fixtures/fix1492-powerTransform.json"
+    ],
     "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/fix1492-l-powerTransform.test.ts",
+        "fixture": "test/fixtures/fix1492-powerTransform.json"
+      }
+    ],
     "provenance": {
+      "comparisons": "scaffold",
       "fixtures": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"

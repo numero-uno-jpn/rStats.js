@@ -344,6 +344,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `forecast::monthdays()` | `monthdays` | 各月・四半期の日数 |
 | `forecast::mstl()` | `mstl` | 多重季節性の STL 分解 |
 | `mvfft()` | `mvfft` | 列ごとの離散フーリエ変換。 |
+| `imputeTS::na_kalman()` | `naKalman` | 時系列の欠測値をカルマン平滑化で補完 |
 | `forecast::na.interp()` | `naInterp` | 時系列の欠測値補間 |
 | `forecast::naive()` | `naive` | ナイーブ予測 |
 | `forecast::ndiffs()` | `ndiffs` | 定常性に必要な 1 階差分の回数 |
@@ -947,6 +948,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `qcc::pareto.chart()` | `paretoChart` | パレート図の表 (度数の降順と累積の割合) |
 | `tidyr::pivot_longer()` | `pivotLonger` | データフレームの wide から long への変形: 選んだ列が行になる |
 | `tidyr::pivot_wider()` | `pivotWider` | データフレームの long から wide への変形: `namesFrom` の値が列になり、`valuesFrom` の値で埋まる |
+| `car::powerTransform()` | `powerTransform` | 標本の Box-Cox / Yeo-Johnson 変換の lambda の最尤推定 |
 | `ppoints()` | `ppoints` | Q-Q プロットの確率点 |
 | `pretty()` | `pretty` | `x` の範囲を覆う、約 n + 1 個の等間隔の「きりのよい」値 |
 | `qcc::process.capability()` | `processCapability` | 工程能力指数 (Cp・Cp_l・Cp_u・Cp_k・Cpm と信頼区間、規格外の割合) |
@@ -974,6 +976,7 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | `var()` | `variance` | 標本分散 |
 | `weighted.mean()` | `weightedMean` | 加重平均 `sum(x w) / sum(w)` |
 | `xtabs()` | `xtabs` | データフレームの行の、式の変数による分割表: `"~ a + b"` は行を数え、`"n ~ a + b"` は列 `n` を合計する (または `weights`)。 |
+| `car::yjPower()` | `yjPower` | Yeo-Johnson 変換 |
 | (R にない) | `fromRows` | 行オブジェクトの配列 (JSON や解析した CSV の通常の形) からのデータフレーム |
 | (R にない) | `medianChart` | メディアン管理図 (Me-R 管理図、JIS の係数 A4・D3・D4、群の大きさ 2〜10) |
 | (R にない) | `toRows` | データフレームの行のオブジェクトの配列 (`fromRows` の逆) |

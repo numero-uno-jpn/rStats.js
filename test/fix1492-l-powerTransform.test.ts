@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { powerTransform, yjPower } from "../src/entries/descriptive.js";
 import { boxCox } from "../src/entries/timeseries.js";
@@ -7,6 +8,11 @@ const mpg = [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4,
 const hp = [110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180, 205, 215, 230, 66, 52, 65, 97, 150, 150, 245, 175, 66, 91, 113, 264, 175, 335, 109];
 const five = [1.2, 3.4, 2.2, 8.9, 15.1];
 const neg = [-3.2, -1.1, 0, 0.4, 1.9, 2.5, 4.8, 9.7, 15.2];
+
+const load = <T>(name: string): T => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8")) as T;
+type Family = "bcPower" | "yjPower";
+const car = load<{ powerTransform: { sample: string; family: Family; x: number[]; lambda: number[]; confInt: number[]; lrt: number[] }[]; mpgConfInt90: number[]; yjPower: { x: number[]; cases: { lambda: number; y: number[] }[] } }>("fix1492-powerTransform.json");
+const exact = load<{ cases: Record<string, { x: number[]; family: Family; lambda_: number; se: number; logLik: number; lrt0: number; lrt1: number }> }>("fix1492-powerTransform.mpmath.json");
 
 function near(got: number, want: number, rel: number): void {
   expect(Math.abs(got - want)).toBeLessThanOrEqual(rel * Math.max(Math.abs(want), 1e-12));
@@ -46,33 +52,26 @@ describe("powerTransform", () => {
   });
 
   // experiments/fix1492/L/mp_pt.py: the textbook likelihood at 200 digits
-  it.each([
-    ["five bc", [1.2, 3.4, 2.2, 8.9, 15.1], "bcPower", [-0.09948067688303855, 0.5933641256051784, -13.759222802809752, 0.02803478273146883, 3.162405257598425]],
-    ["five yj", [1.2, 3.4, 2.2, 8.9, 15.1], "yjPower", [-0.2952396248698074, 0.7710964255568042, -13.968379212128378, 0.14693339227271524, 2.7440924389611725]],
-    ["neg yj", [-3.2, -1.1, 0, 0.4, 1.9, 2.5, 4.8, 9.7, 15.2], "yjPower", [0.6065401299485133, 0.20576858993830122, -26.46839023875557, 8.24507224147866, 3.1581182841440367]],
-    ["allneg yj", [-9.5, -4, -3.1, -1, -0.5, -0.1], "yjPower", [2.242833643466401, 0.6235305902355599, -13.452215530430124, 12.448071179692834, 4.1266878683060115]],
-    ["dates bc", [18262, 18263, 18265, 18270, 18300, 18628], "bcPower", [-250.58126994950098, 108.52427487678482, -33.726789370797405, 8.20979284793193, 8.28592292888733]],
-    ["tiny bc", [1e-09, 2e-09, 3.5e-09, 9e-09, 4e-08], "bcPower", [-0.24790988323040855, 0.39887249024111776, 87.64518285418974, 0.39520459870419344, 9.133659534834772]],
-    ["huge bc", [1000000000000, 3000000000000, 4000000000000, 9000000000000, 50000000000000], "bcPower", [-0.1951898162357803, 0.35500171468220465, -155.01462731506479, 0.3050714559584464, 9.642055817881461]],
-    ["offset bc", [1000000000000, 1000000000001, 1000000000002, 1000000000007], "bcPower", [-283767436650.56165, 245915699519.51105, -8.93594353231742, 1.4036270764589427, 1.4036270764688736]],
-    ["outlier bc", [1, 2, 3, 4, 5, 1000000000000], "bcPower", [-0.19885545273008845, 0.0833576129285199, -50.25223029869602, 8.935724549435617, 236.25056903603857]],
-    ["mixed scales bc", [1e-09, 0.001, 1, 2, 1000000000000], "bcPower", [-0.017574314156716564, 0.02783640214812444, -21.37213400379419, 0.4027009565031458, 238.5924211649948]],
-    ["tiny yj", [-3e-09, -1e-09, 1e-09, 2e-09, 8e-09], "yjPower", [-110328213.37714005, 129867375.19048487, 90.32660707839646, 0.7477558566931106, 0.7477558703231684]],
-    ["huge mixed yj", [-2, 0.5, 1000000000, 2000000000, 2500000000, 7000000000], "yjPower", [0.10050527298830042, 0.06654663494693114, -107.43095232373894, 2.583974461428261, 61.28880665468992]],
-    ["two bc", [1, 1, 1, 2], "bcPower", [-5.1843418976969335, 3.2801962554268442, 0.07965851770244875, 3.2691105632221693, 4.814919566755593]],
-    ["ties bc", [1, 1, 1, 2], "bcPower", [-5.1843418976969335, 3.2801962554268442, 0.07965851770244875, 3.2691105632221693, 4.814919566755593]],
-    ["ties yj", [1, 1, 1, 2], "yjPower", [-8.862691012339337, 5.607532536500951, -0.26041799154068895, 3.2691105632221693, 4.134766548269318]],
-    ["three bc", [1, 2, 7], "bcPower", [-0.35867255246149404, 0.9390592223990811, -6.173343282702391, 0.14574573670560584, 1.9566740569498708]],
-    ["three yj", [1, 2, 7], "yjPower", [-0.7346267928276415, 1.351070435453059, -6.356094491795465, 0.29586366269555947, 1.5911716387637223]],
-    ["big bc", [1, 2, 3, 4, 5, 1000000], "bcPower", [-0.3315366886225441, 0.1400208917864114, -32.75881971053734, 7.588691774320278, 105.45122751683863]],
-    ["big yj", [1, 2, 3, 4, 5, 1000000], "yjPower", [-0.3899927332376326, 0.16311734114798696, -33.947591277687124, 8.420119522071296, 103.07368438253906]],
-  ] as const)("against mpmath: %s", (_, x, family, [lambda, se, logLik, lrt0, lrt1]) => {
-    const r = powerTransform(x, { family });
-    near(r.lambda, lambda, 1e-10);
-    near(r.se, se, 1e-10);
-    near(r.logLik, logLik, 1e-10);
-    expect(Math.abs(r.tests.lambda0.statistic - lrt0)).toBeLessThan(1e-9 * (1 + lrt0));
-    expect(Math.abs(r.tests.lambda1.statistic - lrt1)).toBeLessThan(1e-9 * (1 + lrt1));
+  it.each(Object.entries(exact.cases))("against mpmath: %s", (_, c) => {
+    const r = powerTransform(c.x, { family: c.family });
+    near(r.lambda, c.lambda_, 1e-10);
+    near(r.se, c.se, 1e-10);
+    near(r.logLik, c.logLik, 1e-10);
+    expect(Math.abs(r.tests.lambda0.statistic - c.lrt0)).toBeLessThan(1e-9 * (1 + c.lrt0));
+    expect(Math.abs(r.tests.lambda1.statistic - c.lrt1)).toBeLessThan(1e-9 * (1 + c.lrt1));
+  });
+
+  // car 3.1.5 in the oracle image (experiments/fix1492/L/fixtures.R)
+  it.each(car.powerTransform)("against car: $sample $family", (c) => {
+    const r = powerTransform(c.x, { family: c.family });
+    expect(Math.abs(r.lambda - c.lambda[0]!)).toBeLessThan(5e-6);
+    r.confInt.forEach((v, i) => expect(Math.abs(v - c.confInt[i]!)).toBeLessThan(5e-5));
+    near(r.tests.lambda0.statistic, c.lrt[0]!, 1e-5);
+    near(r.tests.lambda1.statistic, c.lrt[1]!, 1e-5);
+  });
+
+  it("car's interval at another level", () => {
+    powerTransform(mpg, { confLevel: 0.9 }).confInt.forEach((v, i) => expect(Math.abs(v - car.mpgConfInt90[i]!)).toBeLessThan(5e-5));
   });
 
   it("does not depend on the order of the sample", () => {
@@ -138,6 +137,10 @@ describe("yjPower", () => {
     const x = [-2, -0.5, 0, 1, 3];
     yjPower(x, 0.5).forEach((v, i) => expect(Math.abs(v - [-2.7974349, -0.5580782, 0, 0.8284271, 2][i]!)).toBeLessThan(1e-7));
     near(yjPower([-2], 2)[0]!, -Math.log(3), 1e-15);
+  });
+
+  it.each(car.yjPower.cases)("against car::yjPower at lambda = $lambda", ({ lambda, y }) => {
+    yjPower(car.yjPower.x, lambda).forEach((v, i) => near(v, y[i]!, 1e-13));
   });
 
   it("exact at 0 and 2, accurate beside them", () => {

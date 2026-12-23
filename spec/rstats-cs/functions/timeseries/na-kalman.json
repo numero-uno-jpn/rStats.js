@@ -311,9 +311,18 @@
     "tests": [
       "test/fix1492-l-naKalman.test.ts"
     ],
-    "fixtures": [],
+    "fixtures": [
+      "test/fixtures/fix1492-naKalman.json"
+    ],
     "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/fix1492-l-naKalman.test.ts",
+        "fixture": "test/fixtures/fix1492-naKalman.json"
+      }
+    ],
     "provenance": {
+      "comparisons": "scaffold",
       "fixtures": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"

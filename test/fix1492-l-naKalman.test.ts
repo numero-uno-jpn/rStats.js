@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { naKalman, structTS, tsSmooth } from "../src/entries/timeseries.js";
 import { setWarningHandler } from "../src/internal/warnings.js";
@@ -15,17 +16,19 @@ function close(got: readonly number[], want: readonly number[], rel: number): vo
   want.forEach((w, i) => expect(Math.abs(got[i]! - w)).toBeLessThanOrEqual(rel * Math.abs(w)));
 }
 
+const fixture = JSON.parse(readFileSync(new URL("./fixtures/fix1492-naKalman.json", import.meta.url), "utf8")) as {
+  bsm: { x: (number | null)[]; structTS: number[] };
+  cases: { series: string; type: "trend" | "level"; x: (number | null)[]; structTS: number[]; imputeTS: number[] }[];
+};
+
 describe("naKalman", () => {
-  // imputeTS 3.4, R 4.5.2: the request's table (claude-code-work #13)
-  it.each([
-    ["A", A, "trend", [5.82833022, 9.35193073, 16.19395836]],
-    ["B", B, "trend", [5.31991869, 5.69047864, 21.67576201]],
-    ["C", C, "trend", [8.79272547, 12.61483677, 13.57467343, 17.42556455]],
-    ["A", A, "level", [5.00261223, 9.96424701, 16.00123313]],
-    ["B", B, "level", [5.01207812, 5.10872895, 20.60216614]],
-    ["C", C, "level", [7.69896966, 12.43689748, 13.55498368, 17.49697884]],
-  ] as const)("series %s, type %#: na_kalman's values", (_, x, type, want) => {
-    close(filled(x, naKalman(x, { type })), want, 1e-7);
+  // imputeTS 3.4, R 4.5.2: the request's tables (claude-code-work #13); structTS: R's StructTS and tsSmooth on the
+  // series with a missing first value set to the first observed one (experiments/fix1492/L/fixtures.R)
+  it.each(fixture.cases)("series $series, type $type: na_kalman's values", (c) => {
+    const x = c.x.map((v) => v ?? N);
+    const got = filled(x, naKalman(x, { type: c.type }));
+    close(got, c.imputeTS, 1e-7);
+    close(got, c.structTS, 1e-7);
   });
 
   it("the default type is trend without a season, and observed values are as given", () => {
@@ -46,6 +49,11 @@ describe("naKalman", () => {
     const out = naKalman(y, { frequency: 4 });
     expect(out).toEqual(y.map((v, i) => (Number.isNaN(v) ? s.level![i]! + s.sea![i]! : v)));
     expect(out.every(Number.isFinite)).toBe(true);
+  });
+
+  it("BSM with a missing first value: R's StructTS and tsSmooth", () => {
+    const x = fixture.bsm.x.map((v) => v ?? N);
+    close(filled(x, naKalman(x, { type: "BSM", frequency: 4 })), fixture.bsm.structTS, 1e-6);
   });
 
   it("units and origin of the values", () => {

@@ -55,6 +55,18 @@
     {
       "fn": "simulateGlm",
       "reason": "compared with R in the fixture simulateFit (oracle/simulateFit.R, test/simulateFit.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "powerTransform",
+      "reason": "compared with car::powerTransform in the fixture fix1492-powerTransform (experiments/fix1492/L/fixtures.R) and with mpmath (test/fix1492-l-powerTransform.test.ts), both families and confLevel, not in a covering array (the lighter coverage of new functions since 1.48.0)"
+    },
+    {
+      "fn": "yjPower",
+      "reason": "compared with car::yjPower in the fixture fix1492-powerTransform (test/fix1492-l-powerTransform.test.ts), not in a covering array (the lighter coverage of new functions since 1.48.0)"
+    },
+    {
+      "fn": "naKalman",
+      "reason": "compared with R's StructTS and tsSmooth and imputeTS::na_kalman's printed values in the fixture fix1492-naKalman (test/fix1492-l-naKalman.test.ts), every type and frequency, not in a covering array (the lighter coverage of new functions since 1.48.0); imputeTS is not in the oracle image"
     }
   ],
   "options": [
