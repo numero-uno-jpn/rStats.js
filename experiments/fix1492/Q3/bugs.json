@@ -1,0 +1,13 @@
+[
+ {"item":"R1","severity":"high","area":"regression","en":"rqPredictInterval, rqAnova and rqSummary (nid, ker) were wrong without a warning for squares and products of covariates far from 0"},
+ {"item":"R2","severity":"medium","area":"regression","en":"rqSummary rank limits of tied data jumped under a noise of 1e-6 in the response"},
+ {"item":"R3","severity":"low","area":"regression","en":"rqSummary rank limits of tied data: an error, or a limit that depended on the order of the rows, for years with x^2"},
+ {"item":"R2b","severity":"low","area":"regression","en":"rqSummary rank limits depended on the unit of a covariate (absolute tolerances)"},
+ {"item":"O1","severity":"high","area":"regression","en":"clmConfint profile limits that did not reach the level for cloglog and loglog with a covariate far from 0"},
+ {"item":"O2","severity":"medium","area":"regression","en":"clmConfint stopped or gave wrong limits with scale terms of a covariate at 60 to 1000"},
+ {"item":"O3","severity":"medium","area":"emmeans","en":"emmeans of polr and clmm lost digits for x^2 of dates"},
+ {"item":"O4","severity":"low","area":"emmeans","en":"emmeans of clm with a scale term: standard errors off by up to 0.4 % near x = 2000"},
+ {"item":"O4b","severity":"medium","area":"emmeans","en":"emmeans (latent) of clm with a nominal interaction of dates off by up to 25 %"},
+ {"item":"O5","severity":"medium","area":"regression","en":"clm and clmm dropped x^2 of dates without a warning"},
+ {"item":"N2","severity":"medium","area":"regression","en":"nls port stopped with 'step factor reduced below minFactor' where the bounded minimum exists (7 % of random problems)"}
+]

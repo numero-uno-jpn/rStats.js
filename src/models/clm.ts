@@ -30,6 +30,7 @@ import {
   CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
   linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, thresholdStructure,
   type ClmEvaluation, type ClmLink, type ClmProblem, type ClmThreshold,
+  type NewtonResult,
 } from "./clmCore.js";
 import { type NaActionOptions, type NaActionResult, padFields, withNaAction } from "./naAction.js";
 import { withoutNaAction } from "./naAction.js";
@@ -432,12 +433,13 @@ const farScaleCoefficients = (far: ClmFarScale, zeta: readonly number[]): number
 
 /**
  * Columns of `cols` (n × k, by columns) that are not in the span of `basis0` and the earlier kept ones: modified
- * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm (R's QR tolerance). The norm is that of the column
- * as it is, its mean included, as R's clm judges: x1 = c + x is kept up to c = 1e6 and dropped from c = 1e7 (spread 1),
- * 1 + s x from s = 1e-7 (1.35.1 BUG-reg-8, experiments/check1351-p3b-rankprobe1.txt; before, the norm about the mean
- * kept x1 = 1e8 + x, which R drops)
+ * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm. R's QR takes the norm of the column with its mean and
+ * drops the square of a date; here the column about its mean counts too where a constant is in the span, as in the fit's
+ * coordinates, as long as what is left is well above the rounding of the cells (1e-11, polr's bound). A column that is
+ * itself constant to 1e-7 of its norm (1e8 + x) is dropped, as in R, and so is one that differs from another by 1e-9 of
+ * its spread. `lost` receives the columns dropped although they are not constant and more than rounding is left of them
  */
-export function independentColumns(cols: readonly (readonly number[])[], basis0: readonly (readonly number[])[]): number[] {
+export function independentColumns(cols: readonly (readonly number[])[], basis0: readonly (readonly number[])[], lost?: number[]): number[] {
   const norm = (v: readonly number[]): number => {
     let s = 0;
     for (const x of v) s = Math.max(s, Math.abs(x));
@@ -446,11 +448,14 @@ export function independentColumns(cols: readonly (readonly number[])[], basis0:
     for (const x of v) t += (x / s) ** 2;
     return s * Math.sqrt(t);
   };
+  const constant = basis0.some((v) => v[0] !== 0 && v.every((x) => x === v[0]));
   const basis: number[][] = [];
-  const add = (v: number[]): boolean => {
+  const add = (v: number[], j = -1): boolean => {
     const n0 = norm(v);
     if (!(n0 > 0) || !Number.isFinite(n0)) return false;
     let w = v.map((x) => x / n0);
+    const mean = w[0]! + w.reduce((s, x) => s + (x - w[0]!), 0) / w.length;
+    const spread = constant ? norm(w.map((x) => x - mean)) : 1;
     for (let pass = 0; pass < 2; pass++) {
       for (const b of basis) {
         let d = 0;
@@ -459,14 +464,17 @@ export function independentColumns(cols: readonly (readonly number[])[], basis0:
       }
     }
     const n1 = norm(w);
-    if (!(n1 > 1e-7)) return false;
+    if (!(n1 > 1e-7 || (spread > 1e-7 && n1 > 1e-11 && n1 > 1e-7 * spread))) {
+      if (n1 > 1e-14 && spread > 1e-7) lost?.push(j);
+      return false;
+    }
     w = w.map((x) => x / n1);
     basis.push(w);
     return true;
   };
   for (const b of basis0) add(b.slice());
   const kept: number[] = [];
-  cols.forEach((c, j) => { if (add(c.slice())) kept.push(j); });
+  cols.forEach((c, j) => { if (add(c.slice(), j)) kept.push(j); });
   return kept;
 }
 
@@ -620,10 +628,13 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
   nNamesAll = distinctNames(nNamesAll, warnings);
 
   // aliasing: N among itself, X against N, S against the constant (vignette 4.11.2)
-  const nKeep = independentColumns(nNamesAll.map((_, j) => column(Nraw, j)), []);
+  const lost: number[] = [];
+  const nKeep = [0, ...independentColumns(nNamesAll.slice(1).map((_, j) => column(Nraw, j + 1)), [new Array<number>(nRows).fill(1)], lost).map((j) => j + 1)];
   const nKept = nKeep.map((j) => column(Nraw, j));
-  const xKeep = independentColumns(xNamesAll.map((_, j) => column(Xraw, j)), nKept);
-  const sKeep = independentColumns(sNamesAll.map((_, j) => column(Sraw, j)), [new Array<number>(nRows).fill(1)]);
+  const xKeep = independentColumns(xNamesAll.map((_, j) => column(Xraw, j)), nKept, lost);
+  const sKeep = independentColumns(sNamesAll.map((_, j) => column(Sraw, j)), [new Array<number>(nRows).fill(1)], lost);
+  // (a coefficient of NaN tells of an exact alias, as in R; a column that is not one is not left out without a word)
+  if (lost.length > 0) warnings.push(`design is column rank deficient so dropping ${lost.length} coef${lost.length > 1 ? "s" : ""}`);
 
   const flexNames = yLevels.slice(0, -1).map((l, j) => `${l}|${yLevels[j + 1]}`);
   const { tJac, names: thrNames } = thresholdStructure(J - 1, threshold, flexNames);
@@ -827,7 +838,8 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
       again = undefined;
     }
     const here = -ldexp(fit.evaluation.value, wExp);
-    if (again !== undefined && again.convergence.code === 0 && !(again.logLik < here - 1e-8 * (1 + Math.abs(here)))) return reported("clm", again);
+    // (-3, thresholds out of order, is a judgement on a maximum that was found)
+    if (again !== undefined && converged(again) && !(again.logLik < here - 1e-8 * (1 + Math.abs(here)))) return reported("clm", again);
   }
   const vCentred = vInternal;
   if (centring !== undefined) vInternal = centring.covariance(vCentred, fit.psi);
@@ -1014,6 +1026,40 @@ function stateOf(fit: ClmResult, fn: string): ClmState {
   return s;
 }
 
+/** Did the iterations end at a maximum, valid thresholds or not */
+const converged = (fit: ClmResult): boolean => fit.convergence.code === 0 || fit.convergence.code === -3;
+
+/** Above this share of the columns left, and with the scale covariates' middles within this many half-ranges of 0, a computation on the fit's coordinates as they are loses nothing */
+const CONDITIONED_SHARE = 0.1, CONDITIONED_RATIO = 2;
+
+/**
+ * The fit in coordinates where every column is about its middle and orthogonal to the others, for the computations that
+ * move the parameters far from the maximum (profiles) or take a small variance out of large terms. The fit itself is made
+ * there only where its iterations need it; where its columns or scale covariates are less extreme than that but not
+ * ordinary (or with `always`), the coordinates are those of a fit made again from the maximum. The state of the fit
+ * itself where that has nothing to add or does not end at the same maximum
+ */
+export function conditionedState(fit: ClmResult, s: ClmState, always = false): ClmState {
+  if (!converged(fit)) return s;
+  const { X, N, S } = s.problem;
+  const share = (): number => {
+    if (s.basis !== undefined || X[0]!.length + N[0]!.length < 3) return 1;
+    const own = N.map((r) => r.slice(1));
+    return s.shift !== undefined ? triangularBasis(own.map((r, i) => [...r, ...X[i]!])).share : Math.min(triangularBasis(own).share, triangularBasis(X, false).share);
+  };
+  const farScale = s.centred === undefined && S[0]!.some((_, t) => farCentre(column(S, t), CONDITIONED_RATIO) !== 0);
+  if (!always && !farScale && !(share() < CONDITIONED_SHARE)) return s;
+  const { maxIter: _, start: __, ...options } = s.options;
+  void _; void __;
+  try {
+    const again = unreported(() => clmFit(fit.formula, s.data, { ...withoutNaAction(options), start: fit.coefficients.filter((_v, i) => s.free[i]) }, true));
+    if (converged(again) && Math.abs(again.logLik - fit.logLik) < 1e-7 * (1 + Math.abs(fit.logLik))) return stateField(again)!;
+  } catch {
+    // (the fit as it is)
+  }
+  return s;
+}
+
 /** The standard errors of R's parameters (free ones), from the scaled covariance */
 function standardErrors(s: ClmState): number[] {
   return s.cov.map((r, i) => ldexp(Math.sqrt(r[i]!), -s.exps[i]!));
@@ -1189,8 +1235,11 @@ export interface ClmPredictResult extends DataUsageResult {
 /** An offset as it enters the fit */
 const lessCentre = (s: ClmState, offset: number[]): number[] => (s.oCentre === undefined ? offset : offset.map((v) => v - s.oCentre!));
 
-/** The rows of the three model matrices of new data, in the fit's coordinates (NaN where a value is missing) */
-export function newRows(s: ClmState, newdata: DataFrame): { X: number[][]; N: number[][]; S: number[][]; offset: number[]; sOffset: number[]; n: number } {
+/**
+ * The rows of the three model matrices of new data, in the fit's coordinates (NaN where a value is missing). With
+ * `meanNominal` every row has the mean of the nominal rows (on a basis the two parts are in the same coordinates)
+ */
+export function newRows(s: ClmState, newdata: DataFrame, meanNominal = false): { X: number[][]; N: number[][]; S: number[][]; offset: number[]; sOffset: number[]; n: number } {
   const pm = predictionMatrix(s.location, newdata);
   const n = pm.n;
   const X = pm.x.map((r) => s.xKeep.map((j, k) => ldexp(r[(s.hasIntercept ? 1 : 0) + j]! - s.xCentre[k]!, -s.xExp[k]!)));
@@ -1201,6 +1250,10 @@ export function newRows(s: ClmState, newdata: DataFrame): { X: number[][]; N: nu
       const row = s.nominalInfo!.intercept ? r : [1, ...r];
       return s.nKeep.map((j, k) => ldexp(row[j]! - s.nCentre[k]!, -s.nExp[k]!));
     });
+  }
+  if (meanNominal) {
+    const mean = s.nKeep.map((_, k) => N.reduce((t, r) => t + r[k]! / n, 0));
+    N = N.map(() => mean);
   }
   let S: number[][] = Array.from({ length: n }, () => []);
   let sOffset = new Array<number>(n).fill(0);
@@ -1604,13 +1657,16 @@ export interface ClmConfintResult extends DataUsageResult {
 }
 
 /** The negative log-likelihood (internal) maximised with one parameter fixed */
-function profileFit(s: ClmState, evaluate: (psi: readonly number[]) => ClmEvaluation, idx: number, value: number, start: readonly number[]): { value: number; psi: number[] } {
+function profileFit(s: ClmState, evaluate: (psi: readonly number[]) => ClmEvaluation, idx: number, value: number, start: readonly number[]): NewtonResult {
   const psi = start.slice();
   psi[idx] = value;
   const fixed = psi.map((_, j) => j === idx);
-  const r = newtonFit(evaluate, psi, { fixed, ridge: ldexp(1, -s.wExp) });
-  return { value: r.evaluation.value, psi: r.psi };
+  return newtonFit(evaluate, psi, { fixed, ridge: ldexp(1, -s.wExp) });
 }
+
+/** Did a search of the profile end away from its maximum: no step went up and the gradient (per case) is not small */
+const stopsShort = (r: NewtonResult, free: (j: number) => boolean = () => true): boolean =>
+  r.status !== 0 && r.evaluation.gradient.some((v, j) => free(j) && !(Math.abs(v) < 1e-5));
 
 /**
  * The problem in which a coefficient on the basis of nearly collinear columns is held at a value b (in the units of the
@@ -1688,10 +1744,34 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
     return inheritUsage({ rows: cand.map((c) => c.label), columns, values: cand.map((c) => [est[c.k]! - z * se[c.k]!, est[c.k]! + z * se[c.k]!]), warnings: [] }, [fit]);
   }
   const warnings: string[] = [];
+  // (limits that could not be followed on the coordinates of an ordinary fit are found again on orthogonal ones)
+  const own = conditionedState(fit, s);
+  let robust: ClmState | undefined = own === s ? undefined : own;
+  const values = cand.map((c) => {
+    if (robust === undefined || own === s) {
+      const direct = profileLimits(s, c, z, false);
+      if (direct.limits !== undefined) { warnings.push(...direct.warnings); return direct.limits; }
+      robust ??= conditionedState(fit, s, true);
+    }
+    const r = profileLimits(robust, c, z, true);
+    warnings.push(...r.warnings);
+    return r.limits!;
+  });
+  return inheritUsage(reported("clmConfint", { rows: cand.map((c) => c.label), columns, values, warnings: [...new Set(warnings)] }), [fit]);
+}
+
+/**
+ * The profile likelihood limits of the coefficient `c.k`, the points where the likelihood-ratio statistic is z^2. With
+ * `follow`, the others start where the covariance at the maximum takes them, points out of reach are gone to by way of the
+ * middle, and a limit that cannot be found is NaN with a warning. Without, the limits are undefined where a search failed
+ */
+function profileLimits(s: ClmState, c: { k: number; label: string }, z: number, follows: boolean): { limits?: number[]; warnings: string[] } {
+  const warnings: string[] = [];
+  let failed = false;
   const nll0 = s.centred === undefined ? clmEvaluate(s.problem, s.psi, false).value : clmEvaluate(s.centred.problem, s.centred.psi, false).value;
   const wScale = 2 ** s.wExp;
   const { nA: before, pX: slopes } = clmSizes(s.problem);
-  const values = cand.map((c) => {
+  const limits = ((): number[] => {
     // in the fit's coordinates the location and scale parameters are R's times 2^e (M is the identity there)
     const k = c.k;
     // (with centred scale covariates: a scale coefficient is the same there; a location coefficient beta = exp(kappa)
@@ -1711,7 +1791,7 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
     let warm = from.slice();
     // where the others go with the coefficient, by the covariance at the maximum: a coefficient at the origin of a far
     // covariate has a standard error of many times its size, and the others must follow it to have a likelihood at all
-    const follow = cs === undefined && heldAt === undefined ? undefined : ((): number[] => {
+    const follow = !follows && cs === undefined && heldAt === undefined ? undefined : ((): number[] => {
       const V = cs?.vInternal ?? s.vInternal, at = before + slopes, m = new Array<number>(V.length).fill(0);
       if (scaleRow !== undefined) scaleRow.forEach((v, j) => { m[at + j] = v; });
       else if (own) m[k] = 1;
@@ -1727,7 +1807,7 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
       return Vm.map((v) => v / size);
     })();
     const evaluate = memoizeVector((p) => clmEvaluate(cs === undefined ? s.problem : cs.problem, p));
-    const constrained = (b: number): { value: number; psi: number[] } => {
+    const constrained = (b: number): { value: number; psi: number[]; short: boolean } => {
       const near = follow === undefined ? undefined : (cs?.psi ?? s.psi).map((v, j) => v + (b - hat) * follow[j]!);
       /** The better of the two starts */
       const startOf = (problem: ClmProblem, a: number[], b: number[]): number[] =>
@@ -1735,25 +1815,32 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
       if (heldAt !== undefined) {
         const problem = heldAt.at(b);
         const r = newtonFit((v) => clmEvaluate(problem, v), startOf(problem, heldAt.start(near!), warm), { ridge: ldexp(1, -s.wExp) });
-        return { value: r.evaluation.value, psi: r.psi };
+        return { value: r.evaluation.value, psi: r.psi, short: stopsShort(r) };
       }
-      if (cs === undefined || !asOffset) return profileFit(s, evaluate, k, b, near === undefined ? warm : startOf(cs!.problem, near, warm.map((v, j) => (j === k ? b : v))));
+      if (cs === undefined || !asOffset) {
+        const r = profileFit(s, evaluate, k, b, near === undefined ? warm : startOf(cs?.problem ?? s.problem, near, warm.map((v, j) => (j === k ? b : v))));
+        return { value: r.evaluation.value, psi: r.psi, short: stopsShort(r, (j) => j !== k) };
+      }
       const p = cs.problem, r0 = k - before;
       const held: ClmProblem = { ...p, X: p.X.map((r) => r.filter((_, j) => j !== r0)), offset: p.offset.map((o, i) => o + p.X[i]![r0]! * b) };
       const less = (v: readonly number[]): number[] => v.filter((_, j) => j !== k);
       const r = newtonFit((v) => clmEvaluate(held, v), startOf(held, less(near!), less(warm)), { ridge: ldexp(1, -s.wExp) });
-      return { value: r.evaluation.value, psi: [...r.psi.slice(0, k), 0, ...r.psi.slice(k)] };
+      return { value: r.evaluation.value, psi: [...r.psi.slice(0, k), 0, ...r.psi.slice(k)], short: stopsShort(r) };
     };
     // (a value too far from the last one for its start to have a likelihood: by way of the middle)
     let last = hat;
     const reach = (b: number, depth = 0): { value: number; psi: number[] } => {
       try {
         const r = constrained(b);
+        if (r.short) {
+          if (follows && depth < 6 && Math.abs(b - last) > 1e-9 * Math.abs(b - hat)) throw new RangeError("the search stopped short of the maximum");
+          failed = true;
+        }
         warm = r.psi;
         last = b;
         return r;
       } catch (e) {
-        if (depth >= 6 || cs === undefined) throw e;
+        if (depth >= 6 || (cs === undefined && !follows)) throw e;
         reach(last / 2 + b / 2, depth + 1);
         return reach(b, depth + 1);
       }
@@ -1771,7 +1858,7 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
       let fhi = root(hi);
       for (let t = 0; t < 60 && Math.abs(fhi) < z; t++) {
         lo = hi; step *= 2; hi = hat + dir * step;
-        try { fhi = root(hi); } catch { fhi = NaN; break; }
+        try { fhi = root(hi); } catch { fhi = NaN; failed = true; break; }
         if (!Number.isFinite(fhi)) break;
       }
       if (!(Math.abs(fhi) >= z)) { warnings.push(`the profile of ${c.label} does not reach the ${dir > 0 ? "upper" : "lower"} limit`); return dir * Infinity; }
@@ -1784,15 +1871,16 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
     // profile that cannot be followed there leaves the other coefficients their limits)
     const tried = (dir: 1 | -1): number => {
       try { return limit(dir); } catch (e) {
-        if (cs === undefined) throw e;
+        void e;
+        failed = true;
         warnings.push(`the profile of ${c.label} could not be followed to the ${dir > 0 ? "upper" : "lower"} limit`);
         return NaN;
       }
     };
     const lims = [tried(-1), tried(1)].map((v) => ldexp(v, -exp));
     return lims;
-  });
-  return inheritUsage(reported("clmConfint", { rows: cand.map((c) => c.label), columns, values, warnings: [...new Set(warnings)] }), [fit]);
+  })();
+  return failed && !follows ? { warnings } : { limits, warnings };
 }
 
 /**

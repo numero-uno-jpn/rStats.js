@@ -19,6 +19,7 @@ import { optim } from "../optim/optim.js";
 import type { Sample } from "../htest/types.js";
 import { parseFormula, splitBarTerms } from "./formula.js";
 import { attachFormulaInfo, formulaModelInfo, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
+import { DEFAULT_CHECKS } from "./mixedControl.js";
 import { mixedModelStructure, fixedPartDesign, keptColumns, type MixedModelStructure } from "./mixedStructure.js";
 import { rowValues } from "./glmerStructure.js";
 import { gaussHermiteRule } from "./glmerDeviance.js";
@@ -209,6 +210,11 @@ interface ClmmState {
   xExp: number[];
   structure: MixedModelStructure;
   u: number[];
+  /**
+   * With nearly collinear columns or one far from 0: the estimates and covariance of the thresholds and coefficients in
+   * the coordinates of the fit, where a row of `X` is `X T`
+   */
+  own?: { T: number[][]; psi: number[]; cov: number[][] };
 }
 
 /** The state of a clmm fit (its field `clmmState`), or undefined */
@@ -653,7 +659,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     frameData = Object.fromEntries(Object.entries(data).map(([k, col]) => [k, col.length === nAll ? (col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)) : col])) as DataFrame;
   }
   const { levels, contrasts } = options;
-  const given = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
+  const given = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), checks: { ...DEFAULT_CHECKS, rankX: "ignore" } }, true);
   // (s: the random-effects columns in the coordinates of the search)
   const { structure: s, coords } = searchStructure(given);
   const moved = coords.some((c) => c.active);
@@ -677,13 +683,14 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const { tJac, names: thrNames } = thresholdStructure(J - 1, threshold, flexNames);
   const a = tJac[0]!.length;
 
-  // the location columns without the intercept (aliased ones already dropped by the structure)
+  // the location columns without the intercept
   const hasInt = s.xColNames[0] === "(Intercept)";
   let xIdx = s.xColNames.map((_, j) => j).filter((j) => !(hasInt && j === 0));
   // the thresholds are an intercept, so without one in the formula a column in the span of the constant and the earlier
   // columns has no coefficient of its own: dropped, as clm and R do (1.49.2: y ~ 0 + g had one parameter too many)
-  if (!hasInt) {
-    warnings.push("an intercept is needed and assumed in 'formula'");
+  // The columns are judged by clm's rule, which keeps the square of a date
+  if (!hasInt) warnings.push("an intercept is needed and assumed in 'formula'");
+  {
     const keep = independentColumns(xIdx.map((j) => s.x.map((r) => r[j]!)), [new Array<number>(n).fill(1)]);
     if (keep.length < xIdx.length) warnings.push(`design is column rank deficient so dropping ${xIdx.length - keep.length} coef${xIdx.length - keep.length > 1 ? "s" : ""}`);
     xIdx = keep.map((k) => xIdx[k]!);
@@ -988,7 +995,13 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const covNames = [...coefNames, ...freeOut.map((k) => `ST${k + 1}`)];
   // (the state is of the offsets as given)
   const psiGiven = oCentre === 0 ? own : own.map((v, k) => (k < a ? v + shift![k]! * oCentre : v));
-  result.clmmState = { problem: { ...problem, X, offset: offsetGiven }, A, q, psi: psiGiven, cov, exps, nFixed: a + pX, covNames, location, xKeep, xNames, xCentre, xExp, structure: given, u: fin.u };
+  const farX = xCentre.some((c, k) => Math.abs(c) > ldexp(1000, xExp[k]!));
+  const ownFit = T === undefined && !farX ? undefined : {
+    T: T ?? xNames.map((_, i) => xNames.map((__, j): number => (i === j ? 1 : 0))),
+    psi: psi.slice(0, a + pX).map((v, k) => (oCentre !== 0 && k < a ? v + shift![k]! * oCentre : v)),
+    cov: covInt.slice(0, a + pX).map((r) => r.slice(0, a + pX)),
+  };
+  result.clmmState = { problem: { ...problem, X, offset: offsetGiven }, A, q, psi: psiGiven, cov, exps, nFixed: a + pX, covNames, location, xKeep, xNames, xCentre, xExp, structure: given, u: fin.u, ...(ownFit === undefined ? {} : { own: ownFit }) };
   attachFormulaInfo(result, location);
   return reported("clmm", result);
 }

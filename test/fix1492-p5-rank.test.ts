@@ -1,7 +1,6 @@
-// 1.49.2, block P5, R3, R4, R5: the rank limits of tied data. The expected limits are those of the definition,
-// T(b) = -V'(b) / scale with V the least check loss for the coefficient held at b, computed by brute force
-// (experiments/review4/robustreg/rank.mjs), and R's where the path of the inversion is determined
-// (experiments/fix1492/P5/01-rank-limits.txt).
+// 1.49.2, block P5, R3, R4, R5: the rank limits of tied data. The expected limits are those of quantreg for the data
+// with a noise of 1e-6, the same in 300 of 300 noises (experiments/fix1492/Q3/01-rank-noise.R; block P5 had taken the
+// limits of the definition, 2.9691992 and 1.9696058, which jump under the noise).
 import { describe, expect, it } from "vitest";
 import { rq, rqSummary } from "../src/models/rq.js";
 
@@ -23,7 +22,7 @@ describe("rqSummary se = rank on tied data", () => {
   it("the same limits in every order of the rows (R4)", () => {
     const data = { x: [4, 4, 1, 3, 3, 1, 3, 1], y: [4, 6, 1, 7, 4, 3, 6, 2], z: [1, 0, 1, 1, 1, 0, 0, 0] };
     const base = limits("y~x+z", data, 0.75);
-    expect(base[1]![1]).toBeCloseTo(2.969199244575422, 8);
+    expect(base[1]![1]).toBeCloseTo(2.97946616, 7);
     let state = 5;
     for (let k = 0; k < 40; k++) {
       const order = data.x.map((_, i) => i).map((i) => [(state = (state * 48271) % 2147483647), i] as const).sort((a, b) => a[0] - b[0]).map((v) => v[1]);
@@ -32,8 +31,8 @@ describe("rqSummary se = rank on tied data", () => {
       }));
     }
   });
-  it("the limit of the definition (R5)", () => {
+  it("the limit of the data without ties (R5)", () => {
     const got = limits("y~x+z", { x: [3, 0, 0, 1, 1, 2, 0, 3, 0], y: [6, 2, 1, 3, 1, 3, 2, 4, 0], z: [0, 1, 0, 2, 1, 1, 1, 3, 1] }, 0.5123, 0.8);
-    expect(got[0]![1]).toBeCloseTo(1.9696058, 6);
+    expect(got[0]![1]).toBeCloseTo(2.6666667, 6);
   });
 });
