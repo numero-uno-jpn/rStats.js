@@ -1,0 +1,11 @@
+const L=await import(process.argv[2]),B=await import('./base.mjs');import {rng,tr} from './h.mjs';
+const r=rng(+(process.argv[3]??3));const N=+(process.argv[4]??3000);
+const ll=(y,v,X,t,reml)=>{const w=v.map(z=>1/(z+t));const p=X[0].length;const A=X[0].map((_,a)=>X[0].map((_,b)=>X.reduce((s,q,i)=>s+w[i]*q[a]*q[b],0)));const c=X[0].map((_,a)=>X.reduce((s,q,i)=>s+w[i]*q[a]*y[i],0));let det,b;if(p===1){det=A[0][0];b=[c[0]/det]}else{det=A[0][0]*A[1][1]-A[0][1]*A[1][0];b=[(A[1][1]*c[0]-A[0][1]*c[1])/det,(A[0][0]*c[1]-A[1][0]*c[0])/det]}
+ const q=y.reduce((s,z,i)=>{const e=z-X[i].reduce((u,x,j)=>u+x*b[j],0);return s+w[i]*e*e},0);return -.5*(v.reduce((s,z)=>s+Math.log(z+t),0)+(reml?Math.log(det):0)+q)};
+let n=0,bits=0,ns={},bs={},tl=0,tb=0,big=0;const ex=[];const mode=process.argv[5]??'wild';
+for(let q=0;q<N;q++){const k=r.i(2,mode==='ord'?30:12);const unit=mode==='ord'?1:[1,1,1e-3,1e-6,1e3][r.i(0,4)];const s=Array.from({length:k},()=>mode==='ord'?.1+.3*r.u():Math.exp(-3+(mode==='wild'?3.2:1)*r.u()+(r.u()<.2?-1:0)));const t0=[0,.05,.3][r.i(0,2)];const x=s.map(()=>+r.n().toFixed(2));const y=s.map((z,i)=>+(r.n()*Math.hypot(z,t0)+.3).toFixed(3)*unit);const v=s.map(z=>+(z*z).toFixed(6)*unit*unit);const mod=k>3&&q%3===0;const X=x.map(z=>mod?[1,z]:[1]);
+ const method=q%2?'ML':'REML';let a=performance.now();const f=tr(()=>L.rma(y,v,{method,...(mod?{mods:x}:{})}));tl+=performance.now()-a;a=performance.now();const b=tr(()=>B.rma(y,v,{method,...(mod?{mods:x}:{})}));tb+=performance.now()-a;n++;
+ if(JSON.stringify(f)===JSON.stringify(b))bits++;else if(ex.length<6)ex.push(['DIFF',q,k,unit,method,f.tau2/unit**2,b.tau2/unit**2,f.tau2===undefined?f:'',ll(y,v,X,f.tau2,method==='REML')-ll(y,v,X,b.tau2,method==='REML')]);
+ const mn=Math.min(...v),hi=100*(Math.max(...y.map(z=>(z-y[0])**2))+Math.max(...v));let m=ll(y,v,X,0,method==='REML');const G=600;for(let i=0;i<=G;i++)m=Math.max(m,ll(y,v,X,1e-3*mn*(hi/(1e-3*mn))**(i/G),method==='REML'));
+ for(const [o,g] of [[ns,f],[bs,b]]){const d=typeof g==='string'?'ERR '+g:m-ll(y,v,X,g.tau2,method==='REML');if(o===ns&&d>1e-4)console.log(q,JSON.stringify({y,v,x:mod?x:0,method}),f.tau2,d);const key=typeof d==='string'?d:d>1e-2?'>1e-2':d>1e-3?'>1e-3':d>1e-4?'>1e-4':d>1e-5?'>1e-5':'ok';o[key]=(o[key]??0)+1}}
+console.log({n,bits,ns,bs,tl,tb});ex.forEach(e=>console.log(e.join(' | ')));

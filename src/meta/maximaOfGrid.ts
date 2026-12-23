@@ -13,7 +13,8 @@ const RATIO = 1.3;
 export function varianceGrid(least: number, largest: number, sumOfSquares: number, ratio = RATIO): number[] {
   const out = [0], high = 4 * (sumOfSquares + largest);
   if (!(least > 0) || !Number.isFinite(high)) return out;
-  for (let t = 1e-3 * least; out[out.length - 1]! < high; t *= ratio) out.push(t);
+  // (the first point not below 1e-60 of the last, which bounds the grid and keeps it above 0 for variances near 1e-320)
+  for (let t = Math.max(1e-3 * least, 1e-60 * high, Number.MIN_VALUE / Number.EPSILON); out[out.length - 1]! < high; t *= ratio) out.push(t);
   return out;
 }
 

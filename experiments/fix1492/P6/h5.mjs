@@ -1,0 +1,2 @@
+export * from './h.mjs';export * as N from './m1.mjs';export * as O from './base.mjs';
+export function inv(A){const n=A.length;const M=A.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);let ld=0;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];ld+=Math.log(Math.abs(d));for(let j=0;j<2*n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];if(f)for(let j=0;j<2*n;j++)M[r][j]-=f*M[c][j]}}return{I:M.map(r=>r.slice(n)),ld}}

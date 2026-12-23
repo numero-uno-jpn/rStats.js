@@ -1,0 +1,12 @@
+[
+{"item":"M1","severity":"high","area":"rmaGlmm","en":"CM.EL: the Newton steps for the mode of the integrand did not settle in some tables; likelihood, estimates and standard errors wrong without a message. The 40-node quadrature was also inexact for tau above about 2."},
+{"item":"M2","severity":"high","area":"predictRma","en":"A row of newmods in the order of the user's columns was read in the model's order when a constant column had been moved: wrong predictions without a message. Also metareg, rmaMv and robust predictions."},
+{"item":"M3","severity":"medium","area":"metapropGlmm","en":"Equal proportions: an error, and steps of metacum and metainf were lost."},
+{"item":"M4","severity":"medium","area":"predictRma","en":"Rows with a value for every column given were refused when a redundant column had been dropped."},
+{"item":"M5","severity":"high","area":"rmaMv","en":"The search ended at a lower maximum of the likelihood, so that rmaMv and rma differed for the same model."},
+{"item":"M6","severity":"high","area":"rma","en":"REML and ML could miss the highest maximum of the likelihood in tau2 between the points of a coarse search."},
+{"item":"M7","severity":"high","area":"predictRma","en":"Cubic of a year: standard errors of predictions off by 20 %, in rmaMv also the predictions (8 %), in robustRma the omnibus test."},
+{"item":"M8","severity":"medium","area":"rma","en":"The absolute threshold 1e-5 of tau2 stopped the iteration far from the maximum for effects in small units."},
+{"item":"M9","severity":"medium","area":"pWeightedChisq","en":"Two or a few very unequal weights: errors of 1e-4 to 1e-3 in the probability."},
+{"item":"M10","severity":"low","area":"rma","en":"Giving control.maxiter turned off the search that follows an iteration that cycles: maxiter 1000 was an error where the default gave an estimate."}
+]

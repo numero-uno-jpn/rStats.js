@@ -1296,6 +1296,20 @@
         }
       },
       {
+        "id": "modsGiven",
+        "type": "typescript-type",
+        "tsType": "GivenModerators",
+        "description": "The moderators as given, where the model moved a constant column to the front or dropped redundant ones: `newmods`\nis matched to them. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",
@@ -2305,7 +2319,9 @@
       "test/fix1492-format-results.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta2-mvsearch.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/fix1492-review-meta.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/fuzz1351-tests-metamv.test.ts",

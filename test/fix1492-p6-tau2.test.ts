@@ -53,6 +53,16 @@ describe("M5, M6: the highest maximum of the likelihood in tau2", () => {
     }
   });
 
+  it("the search ends for variances at the limits of the numbers", () => {
+    for (const [y, v] of [[[1e150, 2e150, 4e150], [5e-324, 1e-310, 1e-320]], [[1, 2, 4], [5e-324, 1e-300, 1]], [[1e-160, 3e-160, 9e-160], [1e-320, 2e-320, 4e-320]]] as const) {
+      const start = Date.now();
+      let tau2 = 0;
+      try { tau2 = rma(y, v).tau2; } catch (e) { expect((e as Error).message).not.toMatch(/array length/); }
+      expect(tau2).toBeGreaterThanOrEqual(0);
+      expect(Date.now() - start).toBeLessThan(2000);
+    }
+  });
+
   it("rmaMv with several components is not below a grid of starts", () => {
     const r = rng(23), outcome = Array.from({ length: 18 }, (_, i) => ["a", "b"][i % 2]!), study = outcome.map((_, i) => `s${i >> 1}`), id = outcome.map((_, i) => i);
     for (let set = 0; set < 12; set++) {
