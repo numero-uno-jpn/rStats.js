@@ -1,0 +1,10 @@
+export let a32=7;export const R=()=>{a32|=0;a32=a32+0x6D2B79F5|0;let t=Math.imul(a32^a32>>>15,1|a32);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+export const Z=()=>Math.sqrt(-2*Math.log(1-R()))*Math.cos(2*Math.PI*R());
+export const A=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+export const pick=v=>v[Math.floor(R()*v.length)];
+export const mean=v=>v.reduce((a,b)=>a+b,0)/v.length;
+export const cov=(a,b)=>{const x=mean(a),y=mean(b);return a.reduce((s,v,i)=>s+(v-x)*(b[i]-y),0)/(a.length-1)};
+export const sd=v=>Math.sqrt(cov(v,v));
+export const T=f=>{try{return f()}catch(e){return {err:e.message}}};
+export const near=(a,b,t=1e-8)=>a===b||(Number.isNaN(a)&&Number.isNaN(b))||Math.abs(a-b)<=t*Math.max(1e-300,Math.abs(a),Math.abs(b));
+export const shuffle=v=>{v=[...v];for(let i=v.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v};
