@@ -912,39 +912,111 @@ class MvModel {
   }
   /** Each block's pairs of an inner term: positions a, b in the block, inner levels ia, ib (made at the first use) */
   private blockPairs: Int32Array[][] | undefined;
-  /**
-   * The log-likelihood of {@link evaluate} alone, from the blocks of M without the k x k matrices; -Infinity if M is not
-   * positive definite
-   */
-  logLikelihood(theta: readonly number[]): number {
-    const { k, p, y, X, V, blocks } = this, c = this.components(this.full(theta));
-    this.blockPairs ??= this.innerTerms.map((t) => {
+  private pairsOfBlocks(): Int32Array[][] {
+    const { k, blocks } = this;
+    return this.blockPairs ??= this.innerTerms.map((t) => {
       const block = new Int32Array(k), place = new Int32Array(k);
       blocks.forEach((rows, q) => rows.forEach((r, i) => { block[r] = q; place[r] = i; }));
       const lists: number[][] = blocks.map(() => []);
       for (let z = 0; z < t.pairs.length; z += 4) lists[block[t.pairs[z]!]!]!.push(place[t.pairs[z]!]!, place[t.pairs[z + 1]!]!, t.pairs[z + 2]!, t.pairs[z + 3]!);
       return lists.map((l) => Int32Array.from(l));
     });
+  }
+  /** The lower triangle of a block of M with the variances s2 and the covariances G of the inner terms' levels */
+  private blockOf(q: number, s2: readonly number[], G: readonly number[][][]): Float64Array {
+    const { k, V } = this, rows = this.blocks[q]!, n = rows.length, B = new Float64Array(n * n);
+    for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) B[a * n + b] = V[rows[a]! * k + rows[b]!]!;
+    this.sigma2Terms.forEach((t, j) => {
+      const v = s2[j]!, g = t.groups, R = t.Rm, m = t.nlevels;
+      if (v === 0) return;
+      for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) {
+        const ga = g[rows[a]!]!, gb = g[rows[b]!]!;
+        if (R !== undefined) B[a * n + b]! += v * R[ga * m + gb]!;
+        else if (ga === gb) B[a * n + b]! += v;
+      }
+    });
+    this.innerTerms.forEach((_, ti) => {
+      const P = this.pairsOfBlocks()[ti]![q]!, g = G[ti]!;
+      for (let z = 0; z < P.length; z += 4) B[Math.max(P[z]!, P[z + 1]!) * n + Math.min(P[z]!, P[z + 1]!)]! += g[P[z + 2]!]![P[z + 3]!]!;
+    });
+    return B;
+  }
+  /** The log-likelihood and its gradient of {@link evaluate}, from the blocks of M alone; null if M is not positive definite */
+  slope(theta: readonly number[]): { ll: number; grad: number[] } | null {
+    const { k, p, y, X, blocks } = this, ps = this.full(theta), c = this.components(ps);
+    const G = this.innerTerms.map((t, ti) => innerG(t, c.inner[ti]!.t, c.inner[ti]!.r));
+    let logDet = 0;
+    const XWX = Array.from({ length: p }, () => new Array<number>(p).fill(0)), XWy = new Array<number>(p).fill(0);
+    const parts: { W: Float64Array; WX: Float64Array }[] = [];
+    for (let q = 0; q < blocks.length; q++) {
+      const rows = blocks[q]!, n = rows.length, L = cholesky(this.blockOf(q, c.s2, G), n);
+      if (L === null) return null;
+      logDet += logDetChol(L, n);
+      const W = cholInverse(L, n), WX = new Float64Array(n * p);
+      for (let i = 0; i < n; i++) for (let a = 0; a < n; a++) { const w = W[i * n + a]!, x = X[rows[a]!]!; for (let j = 0; j < p; j++) WX[i * p + j]! += w * x[j]!; }
+      for (let i = 0; i < n; i++) {
+        const x = X[rows[i]!]!, yi = y[rows[i]!]!;
+        for (let a = 0; a < p; a++) { const v = WX[i * p + a]!; XWy[a]! += v * yi; for (let b = 0; b < p; b++) XWX[a]![b]! += v * x[b]!; }
+      }
+      parts.push({ W, WX });
+    }
+    let C: number[][] = [], logDetX = 0;
+    if (p > 0) {
+      const f = new Float64Array(p * p); XWX.forEach((r, i) => r.forEach((v, j) => { f[i * p + j] = v; }));
+      const L = cholesky(f, p);
+      if (L === null) return null;
+      logDetX = logDetChol(L, p);
+      const inv = cholInverse(L, p);
+      C = Array.from({ length: p }, (_, i) => Array.from(inv.subarray(i * p, i * p + p)));
+    }
+    const beta = C.map((r) => r.reduce((s, v, j) => s + v * XWy[j]!, 0)), r = y.map((v, i) => { const x = X[i]!; let s = v; for (let j = 0; j < p; j++) s -= x[j]! * beta[j]!; return s; });
+    let rss = 0;
+    // the derivatives of ll by the variances sigma^2 and by the entries of each G
+    const dS = c.s2.map(() => 0), dG = G.map((g) => g.map((z) => new Array<number>(z.length).fill(0)));
+    for (let q = 0; q < blocks.length; q++) {
+      const rows = blocks[q]!, n = rows.length, { W, WX } = parts[q]!, H = new Float64Array(n * n), Py = new Float64Array(n);
+      for (let i = 0; i < n; i++) { let s = 0; for (let a = 0; a < n; a++) s += W[i * n + a]! * r[rows[a]!]!; Py[i] = s; rss += s * r[rows[i]!]!; }
+      for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+        let t = W[i * n + j]!;
+        if (this.reml) for (let a = 0; a < p; a++) { const ca = C[a]!; let s = 0; for (let b = 0; b < p; b++) s += ca[b]! * WX[j * p + b]!; t -= WX[i * p + a]! * s; }
+        H[i * n + j] = (i === j ? 0.5 : 1) * (Py[i]! * Py[j]! - t);
+      }
+      this.sigma2Terms.forEach(({ groups: g, Rm: R, nlevels: m }, s) => {
+        for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+          const gi = g[rows[i]!]!, gj = g[rows[j]!]!;
+          if (R !== undefined) dS[s]! += R[gi * m + gj]! * H[i * n + j]!;
+          else if (gi === gj) dS[s]! += H[i * n + j]!;
+        }
+      });
+      dG.forEach((d, ti) => {
+        const P = this.pairsOfBlocks()[ti]![q]!;
+        for (let z = 0; z < P.length; z += 4) d[P[z + 2]!]![P[z + 3]!]! += H[Math.max(P[z]!, P[z + 1]!) * n + Math.min(P[z]!, P[z + 1]!)]!;
+      });
+    }
+    const grad: number[] = [];
+    for (const s of ps) {
+      if (s.fixed) continue;
+      if (s.group === "sigma2") { grad.push(dS[s.index]!); continue; }
+      const D = innerDerivative(this.innerTerms[s.term]!, c.inner[s.term]!.t, c.inner[s.term]!.r, s.group === "tau2" || s.group === "gamma2" ? "t" : "r", s.index), d = dG[s.term]!;
+      let sum = 0;
+      for (let i = 0; i < d.length; i++) for (let j = 0; j < d.length; j++) if (d[i]![j] !== 0) sum += d[i]![j]! * D[i]![j]!;
+      grad.push(sum);
+    }
+    const ll = -0.5 * (this.reml ? (k - p) * Math.log(2 * Math.PI) + logDet + logDetX + rss : k * Math.log(2 * Math.PI) + logDet + rss);
+    return { ll, grad };
+  }
+  /**
+   * The log-likelihood of {@link evaluate} alone, from the blocks of M without the k x k matrices; -Infinity if M is not
+   * positive definite
+   */
+  logLikelihood(theta: readonly number[]): number {
+    const { k, p, y, X, blocks } = this, c = this.components(this.full(theta));
     const G = this.innerTerms.map((t, ti) => innerG(t, c.inner[ti]!.t, c.inner[ti]!.r));
     let logDet = 0;
     // [X y]' M^-1 [X y], added up over the blocks
     const S = new Float64Array((p + 1) * (p + 1));
     for (let q = 0; q < blocks.length; q++) {
-      const rows = blocks[q]!, n = rows.length, B = new Float64Array(n * n);
-      for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) B[a * n + b] = V[rows[a]! * k + rows[b]!]!;
-      this.sigma2Terms.forEach((t, j) => {
-        const v = c.s2[j]!, g = t.groups, R = t.Rm, m = t.nlevels;
-        if (v === 0) return;
-        for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) {
-          const ga = g[rows[a]!]!, gb = g[rows[b]!]!;
-          if (R !== undefined) B[a * n + b]! += v * R[ga * m + gb]!;
-          else if (ga === gb) B[a * n + b]! += v;
-        }
-      });
-      this.innerTerms.forEach((_, ti) => {
-        const P = this.blockPairs![ti]![q]!, g = G[ti]!;
-        for (let z = 0; z < P.length; z += 4) B[Math.max(P[z]!, P[z + 1]!) * n + Math.min(P[z]!, P[z + 1]!)]! += g[P[z + 2]!]![P[z + 3]!]!;
-      });
+      const rows = blocks[q]!, n = rows.length, B = this.blockOf(q, c.s2, G);
       const L = cholesky(B, n);
       if (L === null) return -Infinity;
       logDet += logDetChol(L, n);
@@ -1130,11 +1202,11 @@ function geodesicKm(lon1: number, lat1: number, lon2: number, lat2: number): num
  */
 export const SEARCH_ALL: unique symbol = Symbol("searchAll");
 /**
- * Internal: a key of rmaMv's control with the free components (internal scale) of a fit nearby. The maximum is followed
- * from there, without a search for others (confintRmaMv, profileRmaMv)
+ * Internal: a key of rmaMv's control with the free components (internal scale) of fits nearby: starts besides those of every
+ * fit where {@link SEARCH_ALL} is true, else the only ones, followed to the maximum beside each without a search for others
  */
 export const FOLLOW: unique symbol = Symbol("follow");
-type RefitControl = { [SEARCH_ALL]?: boolean; [FOLLOW]?: readonly number[] };
+type RefitControl = { [SEARCH_ALL]?: boolean; [FOLLOW]?: readonly (readonly number[])[] };
 
 /**
  * Points from which the scoring may reach a higher maximum than the one at `at`: the maxima, other than its own, of the
@@ -1336,7 +1408,7 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
     if (last?.key === key) return last;
     const { theta, chain } = toTheta(w);
     // (with coordinates for correlations that are not in the likelihood every point is valid, and the test costs a search)
-    const e = theta.every(Number.isFinite) && (size > nf || validG(theta)) ? model.evaluate(theta, true, true) : null;
+    const e = theta.every(Number.isFinite) && (size > nf || validG(theta)) ? model.slope(theta) : null;
     last = { key, value: e === null ? Infinity : -e.ll, grad: e === null ? w.map(() => 0) : chain(e.grad).map((v) => -v) };
     return last;
   };
@@ -1378,6 +1450,82 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
     } catch { /* (a start without a finite likelihood) */ }
   }
   return found;
+}
+
+/** The ratio of neighbouring ranges of {@link rangeSearch} */
+const RANGE_RATIO = 1.4;
+type Found = { theta: number[]; ll: number };
+/**
+ * The maximum over the range of a spatial term, the free component `at`. The likelihood has several maxima in it, one of them
+ * often at 0 or at infinity, and with SPLIN a kink at each distance, where it can have a maximum without a slope of 0. The
+ * other components are maximised at each range of a grid (upwards and downwards, each from the one before) and the ranges
+ * between are sought from each peak; or, without a grid, near the points `from` alone.
+ */
+function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly ParamSpec[], from: readonly Found[], lower: readonly number[], upper: readonly number[], validG: (theta: number[]) => boolean, wide: boolean): Found[] {
+  const { J, dist: D, pairs: P } = term, set = new Set<number>();
+  for (let z = 0; z < P.length; z += 4) set.add(D![P[z + 2]! * J + P[z + 3]!]!);
+  const distances = [...set].filter((d) => d > 0).sort((a, b) => a - b);
+  if (distances.length === 0) return [];
+  const least = distances[0]!, largest = distances[distances.length - 1]!, tau = free.findIndex((s) => s.term === free[at]!.term && (s.group === "tau2" || s.group === "gamma2"));
+  const ll = (theta: number[]): number => (validG(theta) ? model.logLikelihood(theta) : -Infinity);
+  /** The other components maximised from the better of the starts, the range between a and b */
+  const within = (starts: readonly (readonly number[])[], a: number, b: number, r: number, steps: number): Found | undefined => {
+    let start: number[] | undefined, best = -Infinity;
+    for (const z of starts) {
+      // (a long range: the likelihood depends on tau^2 / range more than on either)
+      for (const by of tau >= 0 && r > z[at]! && z[at]! > 0 ? [1, r / z[at]!] : tau >= 0 && r > least && z[at]! > r ? [1, r / z[at]!] : [1]) {
+        const theta = z.slice(); theta[at] = r;
+        if (by !== 1) theta[tau]! *= by;
+        const v = ll(theta);
+        if (v > best) { best = v; start = theta; }
+      }
+    }
+    if (start === undefined) return undefined;
+    try {
+      const o = maximise(model, start, lower.map((v, i) => (i === at ? a : v)), upper.map((v, i) => (i === at ? b : v)), steps, validG);
+      return o.cur.ll >= best ? { theta: o.theta, ll: o.cur.ll } : { theta: start, ll: best };
+    } catch { return undefined; }
+  };
+  /** The maximum near a point, between the ranges a and b */
+  const refine = (point: Found, a: number, b: number): Found => {
+    let best = point;
+    const take = (z: Found | undefined): boolean => { const higher = z !== undefined && z.ll > best.ll + 1e-10 * (1 + Math.abs(best.ll)); if (higher) best = z; return higher; };
+    const kinks = term.struct === "SPLIN" ? distances : [];
+    for (let round = 0; round < 8; round++) {
+      const inner = term.struct === "SPLIN" || term.struct === "SPSPH" ? distances.filter((d) => d > a && d < b) : [], some = inner.filter((_, i) => i % Math.ceil(inner.length / 60) === 0);
+      const points = [...some, ...Array.from({ length: 11 }, (_, i) => Math.max(a, 0.01 * least) * (b / Math.max(a, 0.01 * least)) ** ((i + 1) / 12))].sort((x, y) => x - y);
+      const values = points.map((r) => ll(best.theta.map((v, i) => (i === at ? r : v))));
+      const tops = peaks(values).sort((x, y) => values[y]! - values[x]!).slice(0, 2).map((i) => points[i]!);
+      let moved = false;
+      for (const r of tops) if (Math.abs(r - best.theta[at]!) > 1e-9 * r) moved = take(within([best.theta], r, r, r, 6)) || moved;
+      // to the maximum: between the kinks on both sides
+      const here = best.theta[at]!, low = kinks.filter((d) => d < here).pop() ?? 0, high = kinks.find((d) => d > here) ?? Infinity, is = kinks.includes(here);
+      if (is) for (const [x, z] of [[low, here], [here, high]] as const) moved = take(within([best.theta], x, z, z === Infinity ? 1.2 * here : (x + z) / 2, 100)) || moved;
+      else moved = take(within([best.theta], low, high, here, 100)) || moved;
+      if (is) take(within([best.theta], here, here, here, 100));
+      if (!moved) break;
+      if (best.theta[at]! <= a || best.theta[at]! >= b) { a = Math.min(a, best.theta[at]! / RANGE_RATIO); b = Math.max(b, best.theta[at]! * RANGE_RATIO); }
+    }
+    return best;
+  };
+  if (!wide) return from.map((z) => (z.theta[at]! > 0 ? refine(z, z.theta[at]! / RANGE_RATIO, z.theta[at]! * RANGE_RATIO) : z));
+  const ratio = Math.max(RANGE_RATIO, (8 * largest / least) ** (1 / 30)), grid = [0];
+  for (let r = least / 2; r < 4 * largest * ratio; r *= ratio) grid.push(r);
+  const best: (Found | undefined)[] = grid.map(() => undefined);
+  const visit = (i: number, near: readonly (Found | undefined)[]): void => {
+    const starts = [best[i], ...near].flatMap((z) => (z === undefined ? [] : [z.theta]));
+    const o = starts.length === 0 ? undefined : within(starts, grid[i]!, grid[i]!, grid[i]!, 5);
+    if (o !== undefined && o.ll > (best[i]?.ll ?? -Infinity)) best[i] = o;
+  };
+  const top = from.reduce((a, b) => (b.ll > a.ll ? b : a)), mid = Math.max(0, grid.filter((r) => r <= top.theta[at]!).length - 1);
+  for (let i = mid; i >= 0; i--) visit(i, [best[i + 1] ?? top]);
+  for (let i = 1; i < grid.length; i++) visit(i, [best[i - 1], ...(i === mid + 1 ? [top] : [])]);
+  // (towards infinity as long as it rises)
+  for (let i = grid.length; i < 70 && best[i - 1] !== undefined && best[i - 1]!.ll > (best[i - 2]?.ll ?? -Infinity) + 1e-7; i++) { grid.push(3 * grid[i - 1]!); best.push(undefined); visit(i, [best[i - 1]]); }
+  for (let i = grid.length - 2; i >= 0; i--) visit(i, [best[i + 1]]);
+  const values = best.map((z) => z?.ll ?? -Infinity), high = maxOf(values);
+  return peaks(values).filter((i) => values[i]! > high - 2).sort((a, b) => values[b]! - values[a]!).slice(0, 4)
+    .map((i) => refine(best[i]!, grid[i - 1] ?? 0, grid[i + 1] ?? 3 * grid[i]!));
 }
 
 function maximise(model: MvModel, start: number[], lower: number[], upper: number[], maxiter: number, validG: (theta: number[]) => boolean) {
@@ -1626,14 +1774,14 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       if (f === null && t.struct === "CAR" && t.J === 1) warnings.push("Inner factor has only a single level, so fixed value of rho to 0.");
       const unidentified = f === null && ((t.J === 1 && t.struct !== "GEN") || (t.struct === "UN" && !together.has(j)));
       let start = rInit?.[j] !== undefined ? rInit[j]! / unit : spatial ? NaN : t.struct === "GEN" ? 0 : 0.5;
-      if (f === null && !unidentified && spatial && Number.isNaN(start)) {
+      if (f === null && !unidentified && spatial && (Number.isNaN(start) || (init as RefitControl)[SEARCH_ALL] === true)) {
         // the starts: quantiles of the positive distances between the levels, half the smallest (nearly independent
         // effects) and twice the largest (nearly equal ones)
         const D = t.dist!, J = t.J, ds: number[] = [];
         for (let i = 0; i < J; i++) for (let jj = i + 1; jj < J; jj++) if (D[i * J + jj]! > 0) ds.push(D[i * J + jj]!);
         ds.sort((a, b) => a - b);
         const qs = ds.length === 0 ? [1] : [...new Set([0.1, 0.25, 0.5, 0.75, 0.9].map((q) => ds[Math.min(ds.length - 1, Math.floor(q * (ds.length - 1)))]!)), ds[0]! / 2, 2 * ds[ds.length - 1]!];
-        start = qs[0]!;
+        if (Number.isNaN(start)) start = qs[0]!;
         rangeStarts.push({ param: params.length, values: qs });
       }
       params.push({ group: rg, index: j, term: ti, lower: lowerRho, upper: upperRho, fixed: f !== null || unidentified, value: f !== null ? f / unit : unidentified ? (spatial ? 1 : 0) : start, unit, ...((t.struct === "UN" || t.struct === "GEN") && !together.has(j) ? { inert: true } : {}) });
@@ -1657,7 +1805,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       return { q, own, space: undefined, test: undefined };
     }
     const keeps = own.map((s) => s.fixed && s.inert !== true), tester = partialCorrelation(q, (i, j) => keeps[unIndex(q, i, j)]!);
-    const by = shrinkToMatrix(q, own, refit[SEARCH_ALL] === true ? 1e-9 : 0.005 * (q - 1) * (1 + 1e-9), tester);
+    const by = shrinkToMatrix(q, own, refit[FOLLOW] !== undefined ? 1e-9 : 0.005 * (q - 1) * (1 + 1e-9), tester);
     if (by === undefined) throw impossible();
     if (by < 1) for (const s of kept) s.value *= by;
     if (1 - by > 5e-5 * (q - 1)) warnings.push(`No correlation matrix has the fixed value(s) of ${name}. They were multiplied by ${by.toPrecision(4)}.`);
@@ -1691,34 +1839,57 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     return inside;
   };
   const start = free.map((s) => s.value);
-  // the fit from each combination of the ranges' starts (one when no range is estimated), the best kept
+  // the starts of every fit: from each combination of the ranges' starts (one when no range is estimated), the best kept.
+  // A refit of a profile has the same and first those of the points nearby: a point of a profile is a fit with that component fixed
+  const wide = refit[SEARCH_ALL] === true, nearby = refit[FOLLOW] ?? [], follow = refit[FOLLOW] !== undefined && !wide;
+  const isRho = (s: ParamSpec): boolean => s.group === "rho" || s.group === "phi";
+  const plain = !wide ? start : free.map((s) => (!isRho(s) ? total / nComp : !Number.isFinite(s.upper) ? s.value : innerTerms[s.term]!.struct === "GEN" ? 0 : 0.5));
   const freeIndex = (pi: number): number => free.indexOf(params[pi]!);
-  let combos: number[][] = [start];
+  let combos: number[][] = [plain];
   for (const rs of rangeStarts) combos = combos.flatMap((st) => rs.values.map((v) => { const c0 = st.slice(); c0[freeIndex(rs.param)] = v; return c0; }));
+  const first = wide ? [start, ...nearby.map((z) => z.slice())] : [];
   let opt: ReturnType<typeof maximise> | null = null, firstError: unknown = null;
-  const ranges: number[][] = [];
-  const follow = refit[FOLLOW];
-  if (follow !== undefined) {
-    // (a variance of 0 has no slope in its square root: from there also with it above 0)
-    const st = possible(follow), up = st.map((v, i) => (free[i]!.group !== "rho" && free[i]!.group !== "phi" && v <= 1e-8 * total ? 0.05 * total : v));
-    for (const theta of [st, ...smoothStarts(model, free, innerTerms, st, total, validG, up.some((v, i) => v !== st[i]) ? [st, up] : [st])]) {
-      const cur = model.evaluate(theta, false);
-      if (cur !== null && (opt === null || cur.ll > opt.cur.ll)) opt = { theta, cur, iterations: 0 };
+  const ranges: number[][] = [], near: number[][] = wide ? first.slice() : [];
+  const spatialAt = free.flatMap((s, i) => (isRho(s) && !Number.isFinite(s.upper) ? [i] : []));
+  // the maximum over each range, sought where `all` over the whole of it, else near the points given
+  const overRanges = (from: readonly number[][], all: boolean): void => {
+    let points = from.map((theta) => ({ theta, ll: model.logLikelihood(theta) }));
+    for (let round = 0; round < (spatialAt.length > 1 ? 3 : 1); round++) {
+      const before = opt?.cur.ll ?? -Infinity;
+      for (const i of spatialAt) for (const { theta, ll } of (points = rangeSearch(model, innerTerms[free[i]!.term]!, i, free, points, lowerB, upperB, validG, all))) {
+        if (!(ll > (opt === null ? -Infinity : opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3)))) continue;
+        const cur = model.evaluate(theta, true);
+        if (cur !== null && (opt === null || cur.ll > opt.cur.ll)) opt = { theta, cur, iterations: opt?.iterations ?? 0 };
+      }
+      if (points.length === 0 || !(opt!.cur.ll > before + 1e-7)) break;
     }
+  };
+  if (follow) {
+    // (a variance of 0 has no slope in its square root: from there also with it above 0)
+    for (const z of nearby) {
+      const st = possible(z), up = st.map((v, i) => (!isRho(free[i]!) && v <= 1e-8 * total ? 0.05 * total : v));
+      for (const theta of [st, ...smoothStarts(model, free, innerTerms, st, total, validG, up.some((v, i) => v !== st[i]) ? [st, up] : [st])]) {
+        const cur = model.evaluate(theta, false);
+        if (cur !== null && (opt === null || cur.ll > opt.cur.ll)) opt = { theta, cur, iterations: 0 };
+      }
+    }
+    if (opt !== null && spatialAt.length > 0) overRanges([(opt as ReturnType<typeof maximise>).theta], false);
     combos = opt === null ? combos : [];
-  }
+  } else combos = [...first, ...combos];
   for (const st of combos) {
     try {
       const o = maximise(model, possible(st), lowerB, upperB, maxiter, validG);
       if (rangeStarts.length > 0) ranges.push(o.theta, st);
-      if (opt === null || o.cur.ll > opt.cur.ll) opt = o;
+      if (wide && st === combos[first.length]) near.push(o.theta);
+      // (in a refit those of every fit after the points nearby: only for a higher maximum)
+      if (opt === null || o.cur.ll > opt.cur.ll + (wide ? 1e-9 * (1 + Math.abs(opt.cur.ll)) : 0)) opt = o;
     } catch (e) { firstError ??= e; }
   }
   if (opt === null) throw firstError;
   // 1.47.0 (W3, UNRESOLVED-metamv-7): a correlation that ends on a bound may have stopped on the lower of two maxima, one
   // at each end (GEN on equal estimates: rho -1 from the start 0 where metafor reaches the higher +1;
   // experiments/w147/w3/c20-metamv91.mts): one more fit from the other side, the better kept
-  for (const [i, s] of follow === undefined ? free.entries() : []) {
+  for (const [i, s] of follow ? [] : free.entries()) {
     if ((s.group !== "rho" && s.group !== "phi") || s.inert === true || !Number.isFinite(s.upper)) continue;
     const v = opt.theta[i]!, lo = s.lower, hi = s.upper;
     if (!(v <= lo || v >= hi)) continue;
@@ -1729,18 +1900,12 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       if (o.cur.ll > opt.cur.ll) opt = o;
     } catch { /* (the first fit stands) */ }
   }
+  if (!follow && spatialAt.length > 0) overRanges([opt.theta], true);
   // 1.49.2 (review N1): with UN, HCS or HAR the scoring can stop well short of the maximum (at a singular G, or at a
   // tau^2 of 0 where a correlation's covariance has an infinite slope). More starts, in coordinates without those edges;
   // a fit is replaced only where the likelihood is higher, so that one at the maximum keeps its bits
   // (review 4, M5: DIAG and AR too)
-  if (follow === undefined && innerTerms.some((t) => ["UN", "HCS", "HAR", "DIAG", "AR"].includes(t.struct) || (t.struct === "GEN" && t.innerNames.length > 2))) {
-    // (a refit of a profile: its start, the fit's values, and where the scoring goes from the start of a fit without one)
-    const near: number[][] = [];
-    if (refit[SEARCH_ALL] === true) {
-      const own = free.map((s) => (s.group !== "rho" && s.group !== "phi" ? total / nComp : !Number.isFinite(s.upper) ? s.value : innerTerms[s.term]!.struct === "GEN" ? 0 : 0.5));
-      near.push(start);
-      try { near.push(maximise(model, possible(own), lowerB, upperB, maxiter, validG).theta); } catch { /* (the other starts) */ }
-    }
+  if (!follow && innerTerms.some((t) => ["UN", "HCS", "HAR", "DIAG", "AR"].includes(t.struct) || (t.struct === "GEN" && t.innerNames.length > 2))) {
     for (const st of smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near, ranges)) {
       const better = opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3);
       try {
@@ -1757,7 +1922,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // another maximum of the likelihood that is higher (review 4, M5), sought again from each one found. A start given by the
   // caller asks for the maximum near it, as in rma
   // (the refits of a profile start at the fit's values and ask for the highest maximum)
-  const initGiven = follow !== undefined || refit[SEARCH_ALL] !== true && [init.sigma2Init, init.tau2Init, init.rhoInit, init.gamma2Init, init.phiInit].some((z) => z !== undefined);
+  const initGiven = follow || refit[SEARCH_ALL] !== true && [init.sigma2Init, init.tau2Init, init.rhoInit, init.gamma2Init, init.phiInit].some((z) => z !== undefined);
+  const found = opt.cur.ll;
   for (let round = 0; !initGiven && free.length > 0 && round < 10; round++) {
     const here = opt.cur.ll, better = here + 1e-9 * Math.max(1, Math.abs(here));
     let starts = otherMaxima(model, free, opt.theta, here, validG).slice(0, 10).map((z) => z.theta);
@@ -1776,6 +1942,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     }
     if (!(opt.cur.ll > better)) break;
   }
+  if (!follow && spatialAt.length > 0 && opt.cur.ll > found + 1e-6) overRanges([opt.theta], true);
   // (GEN: a correlation that is not in the likelihood is given a value with which the matrix is a correlation matrix)
   for (const { q, own } of spaces) {
     if (q < 3 || !own.some((s) => s.inert === true && !s.fixed)) continue;
