@@ -13,7 +13,9 @@ import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQu
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
 import { studentizedDf } from "../internal/roundingTies.js";
-import { gridVariables, NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { stateOf } from "../internal/fitState.js";
+import { rowOnBasis } from "./designBasis.js";
+import { COV_BASIS, type CovBasis, gridVariables, NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
@@ -1147,6 +1149,11 @@ function sideOf(side: EmmSummaryOptions["side"]): -1 | 0 | 1 {
  */
 export function rowsCovariance(g: Pick<EmmGrid, "cov" | "covExp" | "sd">, rows: readonly (readonly number[])[]): { W: number[][]; s: number[] } {
   const e = g.covExp;
+  const basis = stateOf<CovBasis>(g.cov, COV_BASIS);
+  if (basis !== undefined) {
+    const inBasis = rows.map((l) => rowOnBasis(basis.r, l.map((v, a) => (v === 0 ? 0 : ldexp(v, -e[a]!)))));
+    return rowsCovariance({ cov: basis.unit, covExp: e.map(() => 0), sd: g.sd }, inBasis);
+  }
   // (a column of covariance 0, such as an aliased coefficient's, adds nothing and does not set the scale: a constant
   // covariate of 1e294 aliased with the intercept otherwise scaled the other columns of its row to 0, check1351
   // emmixed log)

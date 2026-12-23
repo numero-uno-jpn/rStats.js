@@ -43,13 +43,19 @@ export function columnBasis(a: readonly (readonly number[])[]): (ColumnBasis & {
   return { q: a.map((_, i) => columns.map((c) => c[i]!)), r, smallest };
 }
 
-/** The bases of the terms that need one (undefined for the others); undefined when none does */
-export function farOriginBases(s: MixedModelStructure): (ColumnBasis | undefined)[] | undefined {
+/** The bases of the terms with a column below `limit` (undefined for the others); undefined when there is none */
+export function farOriginBases(s: MixedModelStructure, limit = FAR_ORIGIN): (ColumnBasis | undefined)[] | undefined {
   const bases = s.terms.map((t) => {
     if (t.columns.length < 2) return undefined;
     const b = columnBasis(t.matrix);
-    return b !== undefined && b.smallest < FAR_ORIGIN ? b : undefined;
+    return b !== undefined && b.smallest < limit ? b : undefined;
   });
+  return bases.some((b) => b !== undefined) ? bases : undefined;
+}
+
+/** The bases of all the terms with more than one column; undefined where there is none */
+export function slopeBases(s: MixedModelStructure): (ColumnBasis | undefined)[] | undefined {
+  const bases = s.terms.map((t) => (t.columns.length < 2 ? undefined : columnBasis(t.matrix)));
   return bases.some((b) => b !== undefined) ? bases : undefined;
 }
 
@@ -225,10 +231,13 @@ export interface TermCoordinates { centre: number[]; exp: number[]; active: bool
 /** A covariate of a random slope whose middle is more than this many half-ranges from 0 is centred */
 const FAR_FROM_ZERO = 8;
 
-/** The coordinate of a slope's column with the least and the largest value given (0 included for rows without it) */
-export function slopeCoordinate(lo: number, hi: number, hasIntercept: boolean): { centre: number; exp: number } {
+/**
+ * The coordinate of a slope's column with the least and the largest value given (0 included for rows without it);
+ * `far`: the half-ranges of its middle from 0 beyond which it is centred
+ */
+export function slopeCoordinate(lo: number, hi: number, hasIntercept: boolean, far = FAR_FROM_ZERO): { centre: number; exp: number } {
   const mid = lo / 2 + hi / 2, half = hi / 2 - lo / 2;
-  const centre = hasIntercept && half > 0 && Math.abs(mid) > FAR_FROM_ZERO * half ? mid : 0;
+  const centre = hasIntercept && half > 0 && Math.abs(mid) > far * half ? mid : 0;
   const size = Math.max(Math.abs(lo - centre), Math.abs(hi - centre));
   return { centre, exp: size > 0 && Number.isFinite(size) && (size < 1 || size > 256) ? Math.round(Math.log2(size)) : 0 };
 }

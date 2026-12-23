@@ -28,7 +28,7 @@
 import { offsetTerms } from "./offsets.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { naOptions } from "../internal/missing.js";
-import { ldexp, norm2 } from "../internal/summary.js";
+import { ldexp, mean as meanOf, norm2 } from "../internal/summary.js";
 import { pchisq } from "../distributions/chisq.js";
 import type { CoxphFormulaResult, CoxphVarUnits } from "./coxph.js";
 import { formatR } from "../htest/core/simulate.js";
@@ -98,7 +98,9 @@ export interface CoxmeOptions extends NaActionOptions {
   vinit?: readonly (number | readonly number[] | null)[];
   /**
    * coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact
-   * Laplace approximation.
+   * Laplace approximation. The second derivatives between two different sparse levels are taken as 0, as in R. For a
+   * term with random slopes the intercepts of the levels are taken at the mean of each covariate, so that the fit does
+   * not depend on the covariate's origin (R's approximation, with the intercepts at 0, does).
    */
   sparse?: readonly [number, number] | false;
   /** Control of the inner Newton-Raphson iterations. */
@@ -553,7 +555,8 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   // The coordinates of the random slopes: the steps and limits of the maximisation are absolute, so that a slope on a
   // covariate of a large unit had a variance of 0 (steps per day, an SD of 3000 or more), and one far from 0 next to an
   // intercept (a year) stopped before the maximum. Its columns are centred and divided by a power of 2 for the fit, as
-  // clmm's, and everything is given for the columns of the data. (A shrinkage term has one variance, so one unit.) Terms
+  // clmm's (where its range does not hold 0: an age of 60 +- 10 took 8 times as long as given), and everything is
+  // given for the columns of the data. (A shrinkage term has one variance, so one unit.) Terms
   // of fixed variances, and columns near 0 of a size from 1 to 256, are taken as they are
   const coords = terms.map((term, t): TermCoordinates => {
     if (!term.grouped) {
@@ -561,7 +564,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       const { exp } = slopeCoordinate(0, size, false);
       return { centre: [0], exp: [exp], active: exp !== 0 && !isFixed(t) };
     }
-    const own = term.columns.map((c) => slopeCoordinate(minOf(c), maxOf(c), term.intercept));
+    const own = term.columns.map((c) => slopeCoordinate(minOf(c), maxOf(c), term.intercept, 1));
     if (term.intercept) own.unshift({ centre: 0, exp: 0 });
     return { centre: own.map((c) => c.centre), exp: own.map((c) => c.exp), active: own.some((c) => c.centre !== 0 || c.exp !== 0) && !isFixed(t) };
   });
@@ -706,8 +709,22 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   const newtonFlags = exactNewton ? [] : sparseFlags;
   // The first term with slopes and sparse levels: R drops the elements between the sparse intercepts in the
   // information of b (log 4.3), which in u = Λ⁻¹b mixes with the slopes: the approximate information is formed in b
-  // (the raw design), the elements dropped, and mapped to u: A = Λ'DΛ + I (dense)
+  // (the design of the data), the elements dropped, and mapped to u: A = Λ'DΛ + I (dense).
+  // Dropping them is not invariant to the origin of the covariate, as R's: an intercept is the effect at x = 0, and with
+  // the mean of x two standard deviations from 0 the variance of the slope is already 1.2 times, at three 1.8 times,
+  // that of the same data with x around 0; further away the matrix is no information any more and the search does not
+  // end. The intercepts are therefore those at the mean of the covariate (a 0/1 column is taken as it is), so that the
+  // approximation is that of the centred data at every origin
   const sparseSlopes = hasSparse && terms[0]!.variables.length > 1;
+  const sparseCentre = !sparseSlopes ? [] : terms[0]!.columns.map((c) => (c.every((v) => v === 0 || v === 1 || v === -1) ? 0 : meanOf(c)));
+  /** The factors for the columns of that design */
+  const sparseFactors = (lambda: readonly number[][][]): number[][][] =>
+    givenFactors(lambda).map((given, t) => {
+      if (t > 0 || !sparseCentre.some((c) => c !== 0)) return given;
+      const { active, centre, exp } = coords[0]!;
+      const slopes = lambda[0]!.map((row, r) => (active ? row.map((v) => ldexp(v, -exp[r]!)) : row));
+      return slopes.map((row, r) => (r > 0 ? row : row.map((v, c) => slopes.reduce((sum, own, j) => (j === 0 ? sum : sum + (sparseCentre[j - 1]! - (active ? centre[j]! : 0)) * own[c]!), v))));
+    });
   const zRaw: SparseRow[] = sparseSlopes ? order.map(() => ({ cols: [], vals: [] })) : [];
   if (sparseSlopes) {
     const inputRow = new Int32Array(n);
@@ -726,7 +743,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
         const L = term.levels.length;
         const l = term.codes[k]!;
         term.variables.forEach((_, c) => {
-          const v = term.intercept ? (c === 0 ? 1 : term.columns[c - 1]![k]!) : term.columns[c]![k]!;
+          const v = term.intercept ? (c === 0 ? 1 : term.columns[c - 1]![k]! - (t === 0 ? sparseCentre[c - 1]! : 0)) : term.columns[c]![k]!;
           if (v !== 0) {
             zRaw[r]!.cols.push(off + c * L + l);
             zRaw[r]!.vals.push(v);
@@ -749,14 +766,14 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const l = (j - off) % L;
     const idx: number[] = [];
     const coef: number[] = [];
-    for (let a = coords[t]!.active ? 0 : c; a < T.length; a++) {
+    for (let a = coords[t]!.active || (t === 0 && sparseCentre.some((v) => v !== 0)) ? 0 : c; a < T.length; a++) {
       idx.push(off + a * L + l);
       coef.push(T[a]![c]!);
     }
     return { idx, coef };
   };
   const sparseSlopeFactor = (theta: readonly number[], u: ArrayLike<number>): StructuredFactor => {
-    const lambda = givenFactors(lambdaOf(theta));
+    const lambda = sparseFactors(lambdaOf(theta));
     const maps = Array.from({ length: m }, (_, j) => uToB(lambda, j));
     const bc = new Float64Array(m);
     maps.forEach((mp, j) => mp.idx.forEach((i, a) => (bc[i]! += mp.coef[a]! * u[j]!)));

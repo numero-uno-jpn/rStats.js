@@ -1,0 +1,3 @@
+sigma 1.255341 
+newdata with y x g w : sd of the first four rows 1.243321 1.254774 1.292115 1.26895 
+newdata with x g : sd of the first four rows 1.243321 1.254774 1.292115 1.26895 

@@ -5,6 +5,7 @@
 // and the variance of the predicted cumulative hazard (Tsiatis 1981). Written for rStats.js (no ported code).
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
+import { rowOnBasis } from "./designBasis.js";
 import { coxph, coxphFrameOf, type CoxphFormulaResult, type CoxphOptions, type CoxphResult } from "./coxph.js";
 import type { DataFrame } from "./modelFrame.js";
 import { formulaInfoOf, predictionMatrix } from "./formulaPredict.js";
@@ -286,7 +287,8 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   // variance of a coefficient of a column near 1e300 (about 1e-600) would underflow, and a column 1e15 + small
   // differences lose its digits in the centring; newdata is mapped the same way
   // (the maps from the rows the fit uses: experiments/debug144-log.md S6)
-  const maps = (x[0] ?? []).map((_, j) => columnMap(rows.map((i) => x[i]![j]!)));
+  // (a fit in the orthogonal basis of its covariates has neither fault: its columns as they are)
+  const maps = (x[0] ?? []).map((_, j) => (fit.varUnits?.basis !== undefined ? { map: (v: number): number => v, exponent: 0 } : columnMap(rows.map((i) => x[i]![j]!))));
   const scaledX = x.map((r) => r.map((v, j) => maps[j]!.map(v ?? NaN)));
   // (columns that need no rescaling: the fit above is the same)
   const same = scaledX.every((r, i) => r.every((v, j) => Object.is(v, x[i]![j] ?? NaN)));
@@ -297,6 +299,8 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   const beta = work.coefficients.map((b) => (Number.isFinite(b) ? b : 0));
   // the variance of the fit as R keeps it in `var`: the robust one when the fit uses it
   const V = work.var.map((r) => r.map((v) => (Number.isFinite(v) ? v : 0)));
+  // (nearly collinear covariates: the quadratic form is taken in the orthogonal basis of the fit)
+  const basis = work.varUnits?.basis === undefined ? undefined : { ...work.varUnits.basis, exp: work.varUnits.exp };
   // times within the tolerance of coxph's timefix (R's aeqSurv) are one time, as in the fit; merged over the rows the
   // fit used only (experiments/debug144-log.md S6); with start, the start and stop times are merged together
   const merged = time.slice();
@@ -415,8 +419,8 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
       for (let j = strataStart[g]!; j < strataStart[g + 1]!; j++) {
         H += hazard[j]!; v1 += varTerm[j]!;
         for (let a = 0; a < p; a++) q[a]! += zc[a]! * hazard[j]! - xbarHaz[j]![a]!;
-        let quad = 0;
-        for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) quad += q[a]! * V[a]![b]! * q[b]!;
+        let quad = basis === undefined ? 0 : quadInBasis(basis, q);
+        if (basis === undefined) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) quad += q[a]! * V[a]![b]! * q[b]!;
         // (no event yet: 0 also where the risk score overflows, not Infinity * 0)
         const se1 = Math.sqrt(v1 + quad);
         const cum = H === 0 ? 0 : rz * H, sv = Math.exp(-cum), e = se1 === 0 ? 0 : rz * se1;
@@ -476,6 +480,12 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
     if (result.at !== undefined) result.at.time = result.at.time.map((t) => t / scale);
   }
   return reported("survfitCoxph", result);
+}
+
+/** l' V l with V = r^-1 unit r^-T in units of powers of 2 */
+function quadInBasis(v: { r: number[][]; unit: number[][]; exp: number[] }, l: readonly number[]): number {
+  const g = rowOnBasis(v.r, l.map((e, j) => ldexp(e, -v.exp[j]!)));
+  return v.unit.reduce((sum, row, a) => sum + g[a]! * row.reduce((s, u, b) => s + u * g[b]!, 0), 0);
 }
 
 /** The exact map of a column to units near 1: v 2^-e1 less the first such value, times 2^-e2 */

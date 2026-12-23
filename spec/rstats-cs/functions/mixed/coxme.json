@@ -240,7 +240,7 @@
                   50,
                   0.02
                 ],
-                "description": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation.",
+                "description": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation. The second derivatives between two different sparse levels are taken as 0, as in R. For a\nterm with random slopes the intercepts of the levels are taken at the mean of each covariate, so that the fit does\nnot depend on the covariate's origin (R's approximation, with the intercepts at 0, does).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -1576,7 +1576,7 @@
         "widget": "union-input",
         "order": 8,
         "label": "Sparse approximation",
-        "help": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation.",
+        "help": "coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact\nLaplace approximation. The second derivatives between two different sparse levels are taken as 0, as in R. For a\nterm with random slopes the intercepts of the levels are taken at the mean of each covariate, so that the fit does\nnot depend on the covariate's origin (R's approximation, with the intercepts at 0, does).",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

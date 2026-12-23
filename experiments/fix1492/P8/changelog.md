@@ -1,0 +1,6 @@
+- coxph (with survfitCoxph, coxphResiduals, coxZph, frailty, tt() and emmeans of the fit): a narrow covariate far from 0 (a calendar year, a date) with its square or products lost columns (NaN); now the fit of the centred covariate. Exact aliases stay NaN.
+- coxme: with 50 groups or more and (1 + x | g) the fit did not end for x away from 0; now the same fit at every origin. The sparse approximation takes the intercepts at the covariate's mean; fits with 50 groups or more and a random slope change slightly (about the 7th digit of the log likelihood).
+- lmer: (x | g) with a mean of x between about 10 and 500 standard deviations from 0 could stop at a local minimum; now the optimum of the centred covariate. Fits with a random slope take up to about 1.5 times as long.
+- glmer: (x | g) of a Gamma fit with the inverse link depended on the unit of x, and the standard errors were off by up to 2 % for means of 200 to 500 standard deviations.
+- lmerAnova, type III: the F of a factor depended on the unit of a covariate that is constant in a level of another factor.
+- confintLmer (profile): did not end for (x | g) with x far from 0; a limit of the correlation could come from a local minimum.

@@ -28,6 +28,8 @@ import type { GroupLabel } from "../htest/groups.js";
 import { checkLevelsKeys, numberLevels, type LevelsOption } from "../internal/levels.js";
 import { ldexp, mean, scaleToUnit } from "../internal/summary.js";
 import { mergeTiedTimes } from "./tiedTimes.js";
+import { covarianceOfDesign, designBasis, ILL_CONDITIONED, rowOnBasis, toBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import { reported, Warnings } from "../internal/warnings.js";
 import { maxOf } from "../internal/extremes.js";
 import type { DataFrame, FrameVariable } from "./modelFrame.js";
@@ -173,6 +175,12 @@ export interface CoxphZphData {
   inverseCovariateScale: number[];
   weightExp: number;
   ties: "efron" | "breslow" | "exact";
+  /**
+   * For a fit made in the orthogonal basis of nearly collinear covariates: the rows of the basis Q and the upper
+   * triangular R with `sortedX` = Q R + (a constant of the stratum), the coefficients in the basis and the offset of
+   * each sorted observation there
+   */
+  basis?: { x: number[][]; r: number[][]; beta: number[]; offset?: number[] };
 }
 
 /**
@@ -276,6 +284,12 @@ export interface CoxphVarUnits {
   exp: number[];
   /** The model-based variance of a robust fit in units too, where it leaves the double range */
   naive?: { unit: number[][]; exp: number[] };
+  /**
+   * For a fit made in the orthogonal basis of nearly collinear covariates (x + I(x^2) of a calendar year): the variance
+   * there, with `r` upper triangular and V_ab = [r^-1 unit r^-T]_ab 2^(exp_a + exp_b); the variance of a linear
+   * function taken from it keeps the digits that V has lost. `naive`: the model-based one of a robust fit
+   */
+  basis?: { r: number[][]; unit: number[][]; naive?: number[][] };
 }
 
 const isMissingLabel = (v: GroupLabel | null | undefined): boolean =>
@@ -837,6 +851,144 @@ export function cholInverse(m: number[][]): number[][] {
   }
   for (let i = 0; i < p; i++) for (let j = 0; j < i; j++) m[i]![j] = m[j]![i]!;
   return m;
+}
+
+/** A fit in the orthogonal basis of its covariates (see fitCoxph) */
+interface BasisFit {
+  /** The basis of all the columns that are not aliased, with the starting coefficients, the last ones and the score there */
+  all: { data: SortedData; r: number[][]; start: number[]; beta: number[]; score: number[] };
+  /** The basis of the columns that have a variance, with their coefficients, score and covariance */
+  data: SortedData;
+  r: number[][];
+  beta: number[];
+  score: number[];
+  inverse: number[][];
+  /** The columns without a variance, and their coefficients (0 for the others) */
+  held: boolean[];
+  left: number[];
+  /** The scaled covariates less their means in the stratum, and these means for each row */
+  centred: number[][];
+  centre: number[][];
+}
+
+/** A row of a basis as one of the design: q' R */
+const timesR = (row: readonly number[], r: readonly (readonly number[])[]): number[] =>
+  row.map((_, j) => r.reduce((sum, rk, k) => (k > j ? sum : sum + row[k]! * rk[j]!), 0));
+
+/**
+ * Whether the values other than 0 of some covariate lie far from 0 for their range (a year, a date, their squares and
+ * their products with 0/1 columns): the middle of the range more than 8 half-ranges from 0
+ * @internal
+ */
+export function hasFarColumn(x: readonly (readonly number[])[]): boolean {
+  return x[0]!.some((_, j) => {
+    let lo = Infinity,
+      hi = -Infinity;
+    for (const row of x) {
+      const v = row[j]!;
+      if (v === 0) continue;
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    return hi > lo && Math.abs(lo / 2 + hi / 2) > 8 * (hi / 2 - lo / 2);
+  });
+}
+
+/**
+ * The last rows of the blocks of rows that no risk set joins: the strata, and in counting-process data (a tt() term: one
+ * interval per event time) the stretches of time that no interval at risk crosses. A constant added to a covariate in a
+ * block does not change the likelihood
+ */
+function riskBlocks(data: Pick<SortedData, "stratumEnd" | "time" | "start" | "event">): boolean[] {
+  const { time, start, event } = data,
+    ends = data.stratumEnd.slice();
+  if (start === undefined) return ends;
+  for (let lo = 0; lo < time.length; ) {
+    let hi = lo;
+    while (!data.stratumEnd[hi]) hi++;
+    const events: number[] = [];
+    for (let i = lo; i <= hi; i++) if (event[i] && events[events.length - 1] !== time[i]) events.push(time[i]!);
+    // the number of event times up to t
+    const upTo = (t: number): number => {
+      let a = 0,
+        b = events.length;
+      while (a < b) {
+        const m = (a + b) >> 1;
+        if (events[m]! <= t) a = m + 1;
+        else b = m;
+      }
+      return a;
+    };
+    // changes of the number of rows at risk both at event k and at the next one
+    const change = new Array<number>(events.length + 1).fill(0);
+    for (let i = lo; i <= hi; i++) {
+      const first = upTo(start[i]!),
+        last = upTo(time[i]!) - 1;
+      if (first < last) {
+        change[first]!++;
+        change[last]!--;
+      }
+    }
+    let across = 0,
+      row = lo;
+    for (let k = 0; k + 1 < events.length; k++) {
+      across += change[k]!;
+      while (time[row]! < events[k + 1]!) row++;
+      if (across === 0) ends[row - 1] = true;
+    }
+    lo = hi + 1;
+  }
+  return ends;
+}
+
+/**
+ * The orthogonal basis of the scaled covariates centred within the strata; `smallest` is the least share of a centred
+ * column, not aliased, that lies outside the columns before it.
+ * @internal
+ * @param centres the constants taken out of the scaled covariates before
+ */
+export function stratumBasis(data: Pick<SortedData, "x" | "stratumEnd" | "time" | "start" | "event">, centres: readonly number[]): { basis: ReturnType<typeof designBasis>; centred: number[][]; centre: number[][]; sizes: number[]; smallest: number } {
+  const { x } = data,
+    blockEnd = riskBlocks(data);
+  const centred: number[][] = [],
+    centre: number[][] = [];
+  for (let lo = 0; lo < x.length; ) {
+    let hi = lo;
+    while (!blockEnd[hi]) hi++;
+    const m = centres.map((_, j) => {
+      let sum = 0;
+      for (let i = lo; i <= hi; i++) sum += x[i]![j]!;
+      return sum / (hi - lo + 1);
+    });
+    for (let i = lo; i <= hi; i++) {
+      centred.push(x[i]!.map((v, j) => v - m[j]!));
+      centre.push(m);
+    }
+    lo = hi + 1;
+  }
+  const sizes = centres.map((c, j) => Math.sqrt(x.reduce((sum, row) => sum + (row[j]! + c) ** 2, 0) / x.length));
+  const basis = designBasis(centred, undefined, sizes);
+  const smallest = centres.reduce((least, _, j) => (basis.aliased.has(j) ? least : Math.min(least, basis.r[j]![j]! / Math.hypot(...basis.r.map((row) => row[j]!)))), 1);
+  return { basis, centred, centre, sizes, smallest };
+}
+
+/** The linear predictors of a fit in its basis, in input order; the columns of `without` are left out of them */
+function basisPredictors(fit: BasisFit, order: readonly number[], beta: readonly number[], without: readonly boolean[], offset: readonly number[] | undefined): number[] {
+  const out = new Array<number>(order.length);
+  let of: number[] | undefined,
+    constant = 0;
+  order.forEach((k, i) => {
+    const m = fit.centre[i]!;
+    if (m !== of) {
+      of = m;
+      constant = rowOnBasis(fit.r, m.map((v, j) => (fit.held[j] ? 0 : v))).reduce((s, v, j) => s + v * fit.beta[j]!, 0);
+    }
+    let eta = constant + (offset?.[i] ?? 0);
+    fit.data.x[i]!.forEach((v, j) => (eta += v * fit.beta[j]!));
+    fit.held.forEach((h, j) => h && !without[j] && (eta += (fit.centred[i]![j]! + m[j]!) * beta[j]!));
+    out[k] = eta;
+  });
+  return out;
 }
 
 /** A test statistic with its upper chi-squared tail */
@@ -1569,21 +1721,8 @@ export function fitCoxph(
   };
   const efron = ties === "efron";
   const exact = ties === "exact";
-  const evalAt = (b: readonly number[]): Evaluation => (exact ? evaluateExact(data, b) : evaluate(data, b, efron));
 
   // 3.-5. Newton-Raphson on the scaled coefficients
-  let beta = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
-  let ev = evalAt(beta);
-  const loglik: [number, number] = [ev.loglik, ev.loglik];
-  let factor = ev.info.map((row) => row.slice());
-  let rank = cholFactor(factor, tolerChol);
-  let step = cholSolve(factor, ev.score);
-  let scoreTest = 0;
-  for (let i = 0; i < p; i++) scoreTest += ev.score[i]! * step[i]!;
-  let iter = 0;
-  let inverse: number[][];
-  let ranOut = false;
-  let converged = iterMax === 0;
   // Weights of 2^64 or more, or below 2^-64 (1.35.0, BUG-diag-2): R's test of convergence, the relative change of
   // the log partial likelihood, is not invariant to the scale k of the weights, since L(k w) = k (L(w) − D log k) (D
   // the deaths' weight): with weights times 1e200 the term D log k dominates and the iterations stopped one earlier, 1e-8
@@ -1600,61 +1739,149 @@ export function fitCoxph(
   // w / 2^cw, and ev.loglik is 2^-cw L(w) = L(w') − D' cw log 2 (logUnit); smaller ones are w, and L(w') 2^cw =
   // ev.loglik + D cw log 2)
   const criterion = (loglik: number): number => (extremeWeights ? loglik + deathWeight * (weightExp !== 0 ? weightExp : unitExp) * Math.LN2 : loglik);
-  if (iterMax === 0 || !Number.isFinite(ev.loglik)) {
-    inverse = cholInverse(factor);
-  } else {
-    let best = ev.loglik;
-    let next = beta.map((b, i) => b + step[i]!);
-    let halvings = 0;
-    converged = false;
-    for (iter = 1; iter <= iterMax; iter++) {
-      ev = evalAt(next);
-      factor = ev.info.map((row) => row.slice());
-      rank = cholFactor(factor, tolerChol);
-      const finite =
-        Number.isFinite(ev.loglik) && ev.score.every(Number.isFinite) && ev.info.every((row) => row.every(Number.isFinite));
-      // an unchanged log likelihood is converged too (both 0, as for coxph([1], [1], [[0]]), made the ratio 0/0 = NaN and
-      // ran out of iterations, as R)
-      if (finite && (ev.loglik === best || Math.abs(1 - criterion(best) / criterion(ev.loglik)) <= eps)) {
-        converged = true;
-        loglik[1] = ev.loglik;
-        beta = next;
-        break;
-      }
-      if (!finite || ev.loglik < best) {
-        halvings++;
-        next = next.map((b, i) => (b + halvings * beta[i]!) / (halvings + 1));
-      } else {
-        halvings = 0;
-        best = ev.loglik;
-        loglik[1] = best;
-        step = cholSolve(factor, ev.score);
-        beta = next;
-        next = next.map((b, i) => b + step[i]!);
-      }
-    }
-    if (converged) {
+  const initial = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
+  const newton = (d: SortedData, first: number[], maxIter: number) => {
+    const evalAt = (b: readonly number[]): Evaluation => (exact ? evaluateExact(d, b) : evaluate(d, b, efron));
+    let beta = first;
+    let ev = evalAt(beta);
+    const loglik: [number, number] = [ev.loglik, ev.loglik];
+    let factor = ev.info.map((row) => row.slice());
+    let rank = cholFactor(factor, tolerChol);
+    let step = cholSolve(factor, ev.score);
+    let scoreTest = 0;
+    for (let i = 0; i < p; i++) scoreTest += ev.score[i]! * step[i]!;
+    let iter = 0;
+    let inverse: number[][];
+    let ranOut = false;
+    let converged = maxIter === 0;
+    if (maxIter === 0 || !Number.isFinite(ev.loglik)) {
       inverse = cholInverse(factor);
     } else {
-      iter = start === undefined ? iterMax + 1 : iterMax;
-      ranOut = true;
-      if (start !== undefined) {
-        // Counting-process fits use the information at the last accepted coefficient, including iter.max = 1.
-        ev = evalAt(beta);
-        loglik[1] = ev.loglik;
+      let best = ev.loglik;
+      let next = beta.map((b, i) => b + step[i]!);
+      let halvings = 0;
+      converged = false;
+      for (iter = 1; iter <= maxIter; iter++) {
+        ev = evalAt(next);
         factor = ev.info.map((row) => row.slice());
         rank = cholFactor(factor, tolerChol);
+        const finite =
+          Number.isFinite(ev.loglik) && ev.score.every(Number.isFinite) && ev.info.every((row) => row.every(Number.isFinite));
+        // an unchanged log likelihood is converged too (both 0, as for coxph([1], [1], [[0]]), made the ratio 0/0 = NaN and
+        // ran out of iterations, as R)
+        if (finite && (ev.loglik === best || Math.abs(1 - criterion(best) / criterion(ev.loglik)) <= eps)) {
+          converged = true;
+          loglik[1] = ev.loglik;
+          beta = next;
+          break;
+        }
+        if (!finite || ev.loglik < best) {
+          halvings++;
+          next = next.map((b, i) => (b + halvings * beta[i]!) / (halvings + 1));
+        } else {
+          halvings = 0;
+          best = ev.loglik;
+          loglik[1] = best;
+          step = cholSolve(factor, ev.score);
+          beta = next;
+          next = next.map((b, i) => b + step[i]!);
+        }
+      }
+      if (converged) {
         inverse = cholInverse(factor);
-      } else if (iterMax > 1) {
-        // R recomputes at the last accepted point and applies the inverse step without factorising: that step reads
-        // the triangle the accumulation leaves at zero, so only the diagonal survives (off-diagonal entries -0)
-        ev = evalAt(beta);
-        loglik[1] = ev.loglik;
-        inverse = ev.info.map((row, i) => row.map((_, j) => (i === j ? (row[i]! > 0 ? 1 / row[i]! : 0) : -0)));
       } else {
-        inverse = cholInverse(factor);
+        iter = start === undefined ? maxIter + 1 : maxIter;
+        ranOut = true;
+        if (start !== undefined) {
+          // Counting-process fits use the information at the last accepted coefficient, including iter.max = 1.
+          ev = evalAt(beta);
+          loglik[1] = ev.loglik;
+          factor = ev.info.map((row) => row.slice());
+          rank = cholFactor(factor, tolerChol);
+          inverse = cholInverse(factor);
+        } else if (maxIter > 1) {
+          // R recomputes at the last accepted point and applies the inverse step without factorising: that step reads
+          // the triangle the accumulation leaves at zero, so only the diagonal survives (off-diagonal entries -0)
+          ev = evalAt(beta);
+          loglik[1] = ev.loglik;
+          inverse = ev.info.map((row, i) => row.map((_, j) => (i === j ? (row[i]! > 0 ? 1 / row[i]! : 0) : -0)));
+        } else {
+          inverse = cholInverse(factor);
+        }
       }
     }
+    // (the variance of a right-censored fit that ran out of iterations is that of the columns one by one)
+    return { beta, ev, loglik, rank, scoreTest, iter, inverse, ranOut, converged, diagonal: ranOut && start === undefined && maxIter > 1 };
+  };
+  // Nearly collinear covariates (x + I(x^2), x * z with x far from 0: a calendar year, a date) are the model at the
+  // origin, but the information squares what is left of a column outside the others: columns were dropped (as R's, NA)
+  // and the variance of a linear predictor lost its digits. The likelihood does not change with a constant added to a
+  // covariate within a stratum, so the design is centred within the strata, and where less than 1 % of a column is left
+  // outside the earlier ones the fit is made in the orthogonal basis (designBasis.ts), where the rank is judged too.
+  // Newton's steps are the same in exact arithmetic. Other designs are fitted as they are, among them those with a
+  // covariate that is nearly another one while none lies far from 0: it is dropped, as R drops it (issue #13)
+  const plainFit = (): ReturnType<typeof newton> => newton(data, initial, iterMax);
+  let model: ReturnType<typeof newton>;
+  let inBasis: BasisFit | undefined;
+  const design = p > 1 && hasFarColumn(keep.map((i) => x[i]!)) ? stratumBasis(data, means.map((m, j) => ldexp(m, -shift[j]!) * scales[j]!)) : undefined;
+  const lost = (m: ReturnType<typeof newton>): number[] =>
+    iterMax > 0 && Math.abs(m.rank) < p ? m.inverse.flatMap((row, j) => (row[j] === 0 && !design!.basis.aliased.has(j) ? [j] : [])) : [];
+  const fitInBasis = (): void => {
+    const { basis, centred, centre, sizes } = design!;
+    // the coefficients kept at fixed values: those of aliased columns stay at `init`
+    const held = initial.map((_, j) => basis.aliased.has(j)),
+      kept = initial.map((v, j) => (held[j] ? v : 0));
+    const dataOf = (q: number[][], left: readonly number[]): SortedData =>
+      left.every((v) => v === 0)
+        ? { ...data, x: q }
+        : { ...data, x: q, offset: centred.map((row, i) => row.reduce((e, v, j) => (left[j] === 0 ? e : e + v * left[j]!), data.offset?.[i] ?? 0)) };
+    const first = dataOf(basis.q, kept),
+      start0 = toBasis(basis.r, initial);
+    model = newton(first, start0, iterMax);
+    const { beta: b, ev: at, inverse: v } = model;
+    inBasis = { all: { data: first, r: basis.r, start: start0, beta: b, score: at.score }, data: first, r: basis.r, beta: b, score: at.score, inverse: v, held, left: kept, centred, centre };
+    // Columns the information cannot tell from the others at the end (separated data) have no variance: their
+    // coefficients stay as the iterations left them, and the variances of the others are those with these fixed
+    const more = lost(model);
+    if (more.length === 0 || model.diagonal) return;
+    const values = solveUpper(basis.r, b).map((v, j) => (held[j] ? kept[j]! : v)),
+      fixed = held.map((h, j) => h || more.includes(j)),
+      left = values.map((v, j) => (fixed[j] ? v : 0)),
+      own = designBasis(centred, new Set(more), sizes),
+      g = toBasis(own.r, values.map((v, j) => (fixed[j] ? 0 : v))),
+      d = dataOf(own.q, left),
+      again = newton(d, g, 0);
+    inBasis = { ...inBasis, data: d, r: own.r, beta: g, score: again.ev.score, inverse: again.inverse, held: fixed, left };
+  };
+  if (design !== undefined && design.smallest < ILL_CONDITIONED) fitInBasis();
+  else {
+    model = plainFit();
+    // a column dropped though it is not aliased (the weights of the risk sets make it nearly collinear): the fit in the
+    // basis is taken where it keeps more columns and is not below this one
+    if (design !== undefined && iterMax > 0 && lost(model).length > 0) {
+      const plain = model;
+      fitInBasis();
+      const [, own] = model.loglik,
+        [, other] = plain.loglik;
+      if (!(lost(model).length < lost(plain).length && own >= other - 1e-9 * (1 + Math.abs(other)))) {
+        model = plain;
+        inBasis = undefined;
+      }
+    }
+  }
+  const { ev, loglik, rank, scoreTest, iter, ranOut, converged } = model!;
+  // the scaled coefficients, their covariance and the score, in the columns given
+  const beta = inBasis === undefined ? model!.beta : solveUpper(inBasis.r, inBasis.beta).map((v, j) => (inBasis!.held[j] ? inBasis!.left[j]! : v));
+  const scoreScaled = inBasis === undefined ? ev.score : timesR(inBasis.all.score, inBasis.all.r);
+  let inverse = inBasis === undefined ? model!.inverse : covarianceOfDesign(inBasis.r, inBasis.inverse);
+  if (inBasis !== undefined && model!.diagonal) {
+    const { r } = inBasis,
+      half = ev.info.map((row) => timesR(row, r));
+    inverse = r.map((_, i) => {
+      const v = r.reduce((sum, row, k) => sum + row[i]! * half[k]![i]!, 0);
+      return r.map((_row, j) => (i === j ? (v > 0 ? 1 / v : 0) : -0));
+    });
+    inBasis = undefined;
   }
 
   // back to the original scale. Each column's scale s_j is split as s~_j 2^e_j (s~_j in [1, 2)): the coefficients,
@@ -1668,7 +1895,7 @@ export function fitCoxph(
   const coefUnit = beta.map((b, j) => b * mant[j]!);
   // (the score and the variance of the weights divided by 2^c: the fit's variance is 2^-c varFit, which is kept apart,
   // as 2^-c and the units 2^e_j can be far from 1 in opposite directions, e.g. a weight of 1e300 among weights 1)
-  const uUnit = ev.score.map((v, j) => v / mant[j]!);
+  const uUnit = scoreScaled.map((v, j) => v / mant[j]!);
   const varFit = inverse.map((row, i) => row.map((v, j) => v * mant[i]! * mant[j]!));
   const internal = coefUnit.map((c, j) => ldexp(c, expo[j]!));
   const variance = varFit.map((row, i) => row.map((v, j) => ldexp(v, expo[i]! + expo[j]! - weightExp)));
@@ -1682,14 +1909,16 @@ export function fitCoxph(
   let centre = 0;
   for (let j = 0; j < p; j++) centre += lpBeta[j]! * means[j]!;
   // (R's linear predictors include the offset, which is not centred)
-  const linearPredictors = keep.map((i) => {
+  const linearPredictors = inBasis !== undefined ? basisPredictors(inBasis, order, beta, start === undefined ? [] : coefficients.map(Number.isNaN), data.offset) : keep.map((i) => {
     let s = 0;
     for (let j = 0; j < p; j++) s += x[i]![j]! * lpBeta[j]!;
     return s - centre + (offset?.[i] ?? 0);
   });
   if (iterMax > 1) {
     // abs(u' var) in units of 2^-e_j
+    const basisMove = inBasis === undefined ? undefined : solveUpper(inBasis.r, inBasis.inverse.map((row) => row.reduce((s, v, i) => s + v * inBasis!.score[i]!, 0)));
     const infinity = varFit.map((_, j) => {
+      if (basisMove !== undefined) return Math.abs(basisMove[j]! * mant[j]!);
       let s = 0;
       for (let i = 0; i < p; i++) s += uUnit[i]! * varFit[i]![j]!;
       return Math.abs(s);
@@ -1753,16 +1982,19 @@ export function fitCoxph(
     }
     // R fails here with an unrelated message ("(subscript) logical subscript too long")
     if (useRobust && nClusters < 2) throw new RangeError(start === undefined ? "at least two clusters are needed for the robust variance" : "(subscript) logical subscript too long");
-    const toUnit = (rows: number[][]): number[][] => rows.map((row) => row.map((v, j) => v / mant[j]!));
+    // (of a fit in its orthogonal basis: the sums are those of the basis's coefficients, taken back as a whole)
+    const toUnit = (rows: number[][]): number[][] => (inBasis !== undefined ? rows : rows.map((row) => row.map((v, j) => v / mant[j]!)));
+    const V = inBasis?.inverse ?? varFit;
+    const scoresOf = (d: SortedData, b: readonly number[]): number[][] => (start === undefined ? scoreResiduals(d, b, efron) : scoreResidualsCounting(d, b, efron));
     // dfbeta_j = w_j s_j' V_naive (V_naive with zero rows and columns for NaN coefficients), summed by cluster
-    const sUnit = toUnit(start === undefined ? scoreResiduals(data, beta, efron) : scoreResidualsCounting(data, beta, efron));
+    const sUnit = toUnit(inBasis === undefined ? scoresOf(data, beta) : scoresOf(inBasis.data, inBasis.beta));
     // (w 2^-c varFit = (w 2^-c) (s' varFit)). With the weights divided by 2^c, the product is taken times 2^dfExp, dfExp
     // such that its largest value is near 1: w 2^-c and s' varFit can both be near the bottom of the doubles (a weight of
     // 1e300 among weights 1, whose units 2^e_j are then about 1e300 too), where the plain product underflowed to 0
     const sv = sUnit.map((s) =>
-      varFit.map((_, l) => {
+      V.map((_, l) => {
         let v = 0;
-        for (let i = 0; i < p; i++) v += s[i]! * varFit[i]![l]!;
+        for (let i = 0; i < p; i++) v += s[i]! * V[i]![l]!;
         return v;
       }),
     );
@@ -1801,9 +2033,8 @@ export function fitCoxph(
       // does not depend on the scale of the weights, and u u' and T_c T_c' scale as its square (overflowing or
       // underflowing for weights around 2^+-512): T_c is formed from the weights in units of a power of 2 (exact)
       const wUnit = scaleToUnit([sortedW]).groups[0]!;
-      const beta0 = init === undefined ? new Array<number>(p).fill(0) : init.map((v, j) => ldexp(v / scales[j]!, shift[j]!));
       // (with the offset, as the score test: R's robust score test leaves the offset out here, D1014)
-      const initialResiduals = start === undefined ? scoreResiduals(data, beta0, efron) : scoreResidualsCounting(data, beta0, efron);
+      const initialResiduals = inBasis === undefined ? scoresOf(data, initial) : scoresOf(inBasis.all.data, inBasis.all.start);
       const t = clusterSums(toUnit(initialResiduals).map((s, r) => s.map((v) => wUnit[r]! * v)));
       const u = new Array<number>(p).fill(0);
       for (const row of t) for (let i = 0; i < p; i++) u[i]! += row[i]!;
@@ -1819,13 +2050,18 @@ export function fitCoxph(
     // the residuals in the original units and the input order
     const scoreOut: number[][] = new Array<number[]>(n);
     const dfbetaOut: number[][] = new Array<number[]>(n);
+    const sOut = inBasis === undefined ? sUnit : scoresOf(inBasis.all.data, inBasis.all.beta).map((row) => timesR(row, inBasis!.all.r).map((v, j) => v / mant[j]!));
+    const dOut = inBasis === undefined ? dfbeta : dfbeta.map((row) => solveUpper(inBasis!.r, row).map((v, j) => v * mant[j]!));
     order.forEach((kk, r) => {
-      scoreOut[kk] = sUnit[r]!.map((v, j) => ldexp(v, -expo[j]!));
-      dfbetaOut[kk] = dfbeta[r]!.map((v, j) => ldexp(v, expo[j]! - dfExp));
+      scoreOut[kk] = sOut[r]!.map((v, j) => ldexp(v, -expo[j]!));
+      dfbetaOut[kk] = dOut[r]!.map((v, j) => ldexp(v, expo[j]! - dfExp));
     });
     residuals = { scoreResiduals: scoreOut, dfbeta: dfbetaOut };
   }
   const usedRobust = robustUnit !== undefined;
+  // (in the basis, kept for the Wald test and emmeans)
+  const robustBasis = inBasis === undefined ? undefined : robustUnit;
+  if (robustBasis !== undefined) robustUnit = covarianceOfDesign(inBasis!.r, robustBasis).map((row, i) => row.map((v, j) => v * mant[i]! * mant[j]!));
   // the variance of z, p, the intervals and the Wald test: the robust one when used (the se stays the naive one, as R),
   // as testUnit 2^testExp
   const testUnit = robustUnit ?? varFit;
@@ -1833,12 +2069,14 @@ export function fitCoxph(
 
   // 8. tests and the summary
   // (in units of 2^e_j)
-  const b = used.map((j) => coefUnit[j]! - (init === undefined ? 0 : ldexp(init[j]!, -expo[j]!)));
+  const initBasis = inBasis === undefined ? undefined : toBasis(inBasis.r, initial.map((v, j) => (inBasis!.held[j] ? 0 : v)));
+  const b = used.map((j) => (inBasis !== undefined ? inBasis.beta[j]! - initBasis![j]! : coefUnit[j]! - (init === undefined ? 0 : ldexp(init[j]!, -expo[j]!))));
+  const waldUnit = inBasis === undefined ? testUnit : (robustBasis ?? inBasis.inverse);
   let wald = 0;
   if (k === 1) {
-    wald = (b[0]! * b[0]!) / testUnit[used[0]!]![used[0]!]!;
+    wald = (b[0]! * b[0]!) / waldUnit[used[0]!]![used[0]!]!;
   } else if (k > 1) {
-    const v = used.map((i) => used.map((j) => testUnit[i]![j]!));
+    const v = used.map((i) => used.map((j) => waldUnit[i]![j]!));
     cholFactor(v, tolerChol);
     const y = cholSolve(v, b);
     for (let i = 0; i < k; i++) wald += b[i]! * y[i]!;
@@ -1894,7 +2132,7 @@ export function fitCoxph(
   };
   // Convert the score from the centred/scaled covariates to the original covariate units:
   // x_scaled = (x / 2^shift - mean) * scale, so dℓ/dβ_original = (dℓ/dβ_scaled) * 2^shift / scale.
-  const first = ev.score.map((v, j) => ldexp(v / scales[j]!, shift[j]! + weightExp));
+  const first = scoreScaled.map((v, j) => ldexp(v / scales[j]!, shift[j]! + weightExp));
   // the variance in units (for emmeans): var_ij = unit_ij 2^(-e_i - e_j), whatever the covariates' scales (a
   // covariate of 1e300 has a variance of 1e−600, below the doubles)
   {
@@ -1904,6 +2142,14 @@ export function fitCoxph(
       return { unit: src.map((row) => row.map((v) => (odd ? v * 2 : v))), exp: expo.map((e) => -(e + g / 2)) };
     };
     result.varUnits = robustUnit === undefined ? inUnits(varFit, -weightExp) : inUnits(robustUnit, -2 * dfExp);
+    if (inBasis !== undefined) {
+      // (r for the coefficients in units of 2^e_j)
+      result.varUnits.basis = {
+        r: inBasis.r.map((row) => row.map((v, j) => v / mant[j]!)),
+        unit: robustBasis === undefined ? inUnits(inBasis.inverse, -weightExp).unit : robustBasis,
+        ...(robustBasis === undefined ? {} : { naive: inBasis.inverse.map((row) => row.map((v) => ldexp(v, 2 * dfExp - weightExp))) }),
+      };
+    }
     if (robustUnit !== undefined && variance.some((r, j) => !Number.isNaN(beta[j]!) && !(r[j]! > 2 ** -1000 && r[j]! < 2 ** 1000))) result.varUnits.naive = inUnits(varFit, -weightExp);
   }
   result.coxZphData = {
@@ -1926,6 +2172,9 @@ export function fitCoxph(
     inverseCovariateScale: mant.map((v, j) => ldexp(1 / v, -expo[j]!)),
     weightExp,
     ties,
+    ...(inBasis === undefined
+      ? {}
+      : { basis: { x: inBasis.all.data.x, r: inBasis.all.r, beta: inBasis.all.beta, ...(inBasis.all.data.offset === undefined ? {} : { offset: inBasis.all.data.offset }) } }),
   } satisfies CoxphZphData;
   return { result, ...residuals, first, converged, keep };
 }
