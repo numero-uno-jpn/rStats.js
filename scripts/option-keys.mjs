@@ -248,6 +248,23 @@ function analyse(t, paramName, depth, seen) {
   return { kind: "options", keys, nested, nestedExcluded, flags, values, kinds, nullable };
 }
 
+/** The primitive types (number, string, boolean) that a parameter's type accepts; all three for any and unknown */
+function primitiveKinds(t, found = new Set()) {
+  for (const m of members(t)) {
+    if (m.flags & (TypeFlags.Any | TypeFlags.Unknown)) for (const k of ["number", "string", "boolean"]) found.add(k);
+    else if (m.isNumberLiteralType() || m.flags & TypeFlags.Number) found.add("number");
+    else if (m.isStringLiteralType() || m.flags & (TypeFlags.String | TypeFlags.TemplateLiteral)) found.add("string");
+    else if (m.flags & (TypeFlags.BooleanLiteral | TypeFlags.Boolean)) found.add("boolean");
+    else if (m.isIntersectionType() && m.getTypes().some((x) => x.flags & TypeFlags.String)) found.add("string");
+    else if (m.isTypeParameter()) {
+      const c = checker.getBaseConstraintOfType(m);
+      if (c && c.id !== m.id) primitiveKinds(c, found);
+      else for (const k of ["number", "string", "boolean"]) found.add(k);
+    }
+  }
+  return [...found];
+}
+
 /** The kind of a parameter for the table: options, primitive, or excluded with the reasons. */
 const kindOf = (a) => (a.kind === "excluded" ? `excluded:${[...new Set(a.reasons.map((r) => r.reason))].join("|")}` : a.kind);
 
@@ -324,13 +341,14 @@ for (const entryFile of entries) {
     sigs.forEach((sig, overload) => {
       counts.signatures++;
       const params = sig.getParameters();
-      const sigOut = { overload, params: params.map((p) => p.name), kinds: [], options: [] };
+      const sigOut = { overload, params: params.map((p) => p.name), kinds: [], prims: [], options: [] };
       params.forEach((p, index) => {
         counts.parameters++;
         const pt = checker.getTypeOfSymbol(p);
         const rest = sig.hasRestParameter && index === params.length - 1;
         const a = analyse(pt, p.name, 0, new Set(objectIds(pt)));
         sigOut.kinds.push(kindOf(a));
+        sigOut.prims.push(primitiveKinds(pt));
         if (a.kind === "primitive") {
           counts.primitiveParameters++;
         } else if (a.kind === "excluded") {
@@ -538,6 +556,29 @@ function positionReasons(fn, p) {
   return reasons;
 }
 
+/**
+ * The line that refuses a primitive at the options position `p`, of the types that no signature takes there; the next
+ * argument goes with it, by which a callback of Array.prototype.map is known. The keys of the example in the message
+ * are inside the branch, so that the check costs one comparison of the type.
+ */
+function primitiveCheck(fn, p, expr, params, restIndex) {
+  const taken = new Set(fn.signatures.flatMap((s) => s.prims[p] ?? []));
+  const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k));
+  if (!refused.length) return undefined;
+  const condition = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
+  const next = p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
+  const pos = fn.byPosition[p] ?? { keys: [], kinds: {} };
+  const keyOf = (...kinds) => pos.keys.find((k) => kinds.some((kind) => pos.kinds?.[k]?.includes(kind))) ?? (pos.keys[0] ? `${pos.keys[0]}: ...` : "");
+  const examples = [keyOf("number"), keyOf("literal", "string"), keyOf("boolean")];
+  // A position that also takes data in some signature (tTest(x, y) and tTest(x, options)), or an object that is not
+  // named as options (kernelValue's kernel): the message names the argument instead
+  const names = [...new Set(fn.signatures.map((s) => s.params[p]).filter(Boolean))];
+  const optionsOnly = fn.signatures.every((s) => s.kinds[p] === undefined || s.kinds[p] === "options") && names.every((n) => /options|opts|control/i.test(n));
+  const what = optionsOnly ? "" : `, ${JSON.stringify(names.map((n) => n.replace(/OrOptions$/, "")).join(" or "))}`;
+  // The options of a callback are set to {}: the index must not go on to a function that the body calls
+  return `if (${condition}) ${optionsOnly ? `${expr} = ` : ""}notOptions(${expr}, ${next}, ${JSON.stringify(fn.name)}, ${JSON.stringify(examples)}${what});`;
+}
+
 /** The plan of the checks of one function: its constants and the lines at the start of its body, or the problems */
 function planFunction(fn, body, taken) {
   const problems = [];
@@ -595,6 +636,14 @@ function planFunction(fn, body, taken) {
     const name = constantFor(distinct > 1 ? `${base}_KEYS_${p}` : `${base}_KEYS`, pos.keys);
     const guard = condition ? `if (${condition}) ` : "";
     const named = POSITION_PATHS[fn.name]?.[p];
+    // A number, string or boolean where the options object belongs (1.49.2): R's way of writing, pnorm(1, 5, 2), was
+    // silently ignored. Not for the rest parameters (optionalArgs names them), and not for a first argument that is
+    // also the data
+    const prim = !(restIndex >= 0 && p >= restIndex) && !(p === 0 && (reasons.has("array") || reasons.has("typedArray"))) && primitiveCheck(fn, p, expr, params, restIndex);
+    if (prim) {
+      lines.push(prim);
+      imports.add("notOptions");
+    }
     lines.push(`${guard}checkOptions(${expr}, ${name}, ${JSON.stringify(fn.name)}${named ? `, ${JSON.stringify(named)}` : ""});`);
     for (const [path, keys] of Object.entries(pos.nested)) {
       const nestedName = constantFor(`${base}_${constName(path.replace(/\./g, "_"))}_KEYS`, keys);
@@ -680,7 +729,7 @@ function writeChecks(fns) {
     if (entry.constants.length) {
       const up = file.split("/").length - 2;
       const internal = `${up === 0 ? "./" : "../".repeat(up)}internal/`;
-      const fromCheck = ["checkOptions", "nestedOptions"].filter((i) => entry.imports.has(i));
+      const fromCheck = ["checkOptions", "nestedOptions", "notOptions"].filter((i) => entry.imports.has(i));
       const fromArgs = ["isOptionsObject", "optionsIn"].filter((i) => entry.imports.has(i));
       const block = [GENERATED_BEGIN, `import { ${fromCheck.join(", ")} } from "${internal}checkOptions.js";`];
       if (fromArgs.length) block.push(`import { ${fromArgs.join(", ")} } from "${internal}optionalArgs.js";`);
