@@ -140,8 +140,6 @@ export interface MetaSubgroupResult extends DataUsageResult {
  * @param subgroup Subgroup label for each study in `overall`.
  * @param refit Callback that refits the same meta-analysis using the supplied zero-based study-row indices.
  * @param options Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.
- * Without `tauCommon` the subgroup fits are those of `refit`: settings of their random effects (`methodTau`,
- * `methodRandomCi`, levels) are given there.
  * @category Meta-analysis
  */
 export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Whether to estimate one common between-study variance across the subgroups; defaults to false. */ tauCommon?: boolean } = {}): MetaSubgroupResult {
