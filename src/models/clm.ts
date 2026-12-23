@@ -344,6 +344,33 @@ function scaleCentring(cols: readonly (readonly number[])[], sExp: readonly numb
   };
 }
 
+/** The centred coordinates of a fit for the computations after it, where the coordinates as they are lose the fit */
+export interface ClmFarScale {
+  problem: ClmProblem;
+  psi: number[];
+  vInternal: number[][];
+  /** The exponents of the centred columns of S, and the centres taken out of them in their units */
+  sExp: number[];
+  centre: number[];
+  /** exp(-kappa), by which the location offset enters */
+  gamma: number;
+}
+
+/**
+ * A scale covariate far from 0 (a date): with it as it is, the thresholds and coefficients carry the factor
+ * exp(sum centre_t zeta_t), and exp(z zeta) over- or underflows. Predictions then use the centred coordinates of the fit.
+ * Undefined for other fits, which are computed as they are.
+ */
+export function clmFarScale(state: Pick<ClmState, "centred">, always = false): ClmFarScale | undefined {
+  const c = state.centred;
+  if (c === undefined) return undefined;
+  const centre = [...c.problem.sCentre!], at = clmSizes(c.problem).nA + clmSizes(c.problem).pX;
+  const kappa = centre.reduce((s, v, t) => s + v * c.psi[at + t]!, 0);
+  // (below these the coordinates as they are lose no more than a few of the last digits, and are kept)
+  if (!(always || Math.abs(kappa) > 30 || centre.some((v) => Math.abs(v) > 1000))) return undefined;
+  return { problem: c.problem, psi: c.psi, vInternal: c.vInternal, sExp: c.sExp, centre, gamma: Math.exp(-kappa) };
+}
+
 /**
  * Columns of `cols` (n × k, by columns) that are not in the span of `basis0` and the earlier kept ones: modified
  * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm (R's QR tolerance). The norm is that of the column
@@ -587,7 +614,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   }
   // alpha = alpha' - sum_c centre_c alpha_c for the intercept set
   nCentre.forEach((c, k) => { if (c !== 0) for (let q = 0; q < a; q++) M[q]![k * a + q] = -ldexp(c, -nExp[k]!); });
-  const toR = (psi: readonly number[]): number[] => M.map((row, i) => ldexp(row.reduce((s, v, j) => s + v * psi[j]!, 0), -exps[i]!));
+  const toR = (psi: readonly number[]): number[] => M.map((row, i) => ldexp(row.reduce((s, v, j) => (v === 0 ? s : s + v * psi[j]!), 0), -exps[i]!));
   const fromR = (theta: readonly number[]): number[] => {
     // M is unit upper triangular in the intercept rows only: ψ_beta, ψ_zeta from their rows, then alpha
     const psi = theta.map((v, i) => ldexp(v, exps[i]!));
@@ -663,12 +690,16 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   if (centring !== undefined) vInternal = centring.covariance(vCentred, fit.psi);
   const cov = M.map((ri) => M.map((rj) => {
     let s = 0;
-    for (let x = 0; x < P; x++) { if (ri[x] === 0) continue; for (let z = 0; z < P; z++) s += ri[x]! * vInternal[x]![z]! * rj[z]!; }
+    for (let x = 0; x < P; x++) { if (ri[x] === 0) continue; for (let z = 0; z < P; z++) if (rj[z] !== 0) s += ri[x]! * vInternal[x]![z]! * rj[z]!; }
     return s;
   }));
   // the condition number in R's parameters (H_R = 2^e M⁻ᵀ H M⁻¹ 2^e)
+  const far = clmFarScale(centring === undefined ? {} : { centred: { problem: used, psi: fit.psi, vInternal: vCentred, sExp: centring.exps } });
   let condH = NaN;
-  {
+  if (far !== undefined) {
+    const eig = code === 0 ? squaredSingularValues(hessianRoot({ problem, psi: psiHat, M, exps, sExp, wExp }, far)) : [];
+    condH = eig.length > 0 ? eig[0]! / eig[eig.length - 1]! : NaN;
+  } else {
     const HM = centring === undefined ? H : clmEvaluate(problem, psiHat).hessian;
     const Minv = M.map((r) => r.slice());
     for (let q = 0; q < a; q++) for (let j = a; j < P; j++) if (M[q]![j] !== 0) Minv[q]![j] = -M[q]![j]!;
@@ -736,14 +767,18 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     const row = dN.terms.intercept ? x : [1, ...x];
     return nKeep.map((j) => row[j]!);
   };
-  const thetaOf = (nRow: readonly number[]): number[] => tJac.map((tr) => nRow.reduce((s, nc, k) => s + nc * tr.reduce((t, v, q) => t + v * alphaSets[k]![q]!, 0), 0));
+  const thetaOf = (nRow: readonly number[]): number[] => tJac.map((tr) => nRow.reduce((s, nc, k) => s + nc * tr.reduce((t, v, q) => (v === 0 ? t : t + v * alphaSets[k]![q]!), 0), 0));
   const thetaRows = combos.map((c) => thetaOf(nRowFor(c)));
   // R's test of a valid fit is that of Theta, whose numeric nominal variables are at 0. That can be far from every row (a
   // covariate less 50 makes the same fit "invalid", experiments/fix1492/J4/05-ordinal2.txt): the thresholds of the rows
   // must be out of order too
   const disordered = (r: readonly number[]): boolean => r.some((v, j) => j > 0 && !(v >= r[j - 1]!));
   const numericNominal = dN !== undefined && dN.terms.variables.some((_, i) => dN.frame.variables[i]?.kind !== "factor" && dN.terms.factors[i]?.some((v) => v > 0));
-  if (thetaRows.some(disordered) && (!numericNominal || y.some((_, i) => weightsAll[i]! > 0 && disordered(thetaOfRow(problem, psiHat, i))))) {
+  // (a scale covariate far from 0: the thresholds as they are over- or underflow; their order is that of the rows' in
+  // the centred coordinates, a positive factor apart)
+  const outOfRange = !thetaRows.every((r) => r.every((v) => Number.isFinite(v) && v !== 0));
+  const rowsDisordered = (at: readonly number[]): boolean => y.some((_, i) => weightsAll[i]! > 0 && disordered(thetaOfRow(problem, at, i)));
+  if (outOfRange && centring !== undefined ? rowsDisordered(fit.psi) : thetaRows.some(disordered) && (!numericNominal || rowsDisordered(psiHat))) {
     code = -3; message = "Not all thresholds are increasing: fit is invalid";
     warnings.push(message);
   }
@@ -753,11 +788,12 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   // rows of weight 0 out: experiments/check1351-p3b-clmw0probe1.txt)
   const fittedValues = y.flatMap((k, i) => {
     if (!(weightsAll[i]! > 0)) return [];
-    const th = thetaOfRow(problem, psiHat, i);
-    let lin = offset[i]!;
-    for (let r = 0; r < sizes.pX; r++) lin += X[i]![r]! * psiHat[sizes.nA + r]!;
+    const at = far?.psi ?? psiHat, scaleRow = far === undefined ? S[i]! : far.problem.S[i]!;
+    const th = thetaOfRow(problem, at, i);
+    let lin = offset[i] === 0 ? 0 : offset[i]! * (far?.gamma ?? 1);
+    for (let r = 0; r < sizes.pX; r++) lin += X[i]![r]! * at[sizes.nA + r]!;
     let ls = scaleOffset[i]!;
-    for (let t = 0; t < sizes.pS; t++) ls += S[i]![t]! * psiHat[sizes.nA + sizes.pX + t]!;
+    for (let t = 0; t < sizes.pS; t++) ls += scaleRow[t]! * at[sizes.nA + sizes.pX + t]!;
     const sg = Math.exp(ls);
     const u = k === J - 1 ? Infinity : (th[k]! - lin) / sg, l = k === 0 ? -Infinity : (th[k - 1]! - lin) / sg;
     return [Math.exp(logCategoryProbability(u, l, link))];
@@ -1016,9 +1052,9 @@ function newRows(s: ClmState, newdata: DataFrame): { X: number[][]; N: number[][
 }
 
 /** η_j (j = 0 … J − 2) of a row and its gradient in the fit's coordinates */
-function etaWithGradient(s: ClmState, x: readonly number[], nrow: readonly number[], srow: readonly number[], off: number, soff: number, j: number): { eta: number; grad: number[] } {
+function etaWithGradient(s: ClmState, x: readonly number[], nrow: readonly number[], srow: readonly number[], off0: number, soff: number, j: number, far?: ClmFarScale): { eta: number; grad: number[] } {
   const p = s.problem, { nA, a, nN, pX, pS, total } = clmSizes(p);
-  const psi = s.psi;
+  const psi = far?.psi ?? s.psi, off = off0 === 0 ? 0 : off0 * (far?.gamma ?? 1);
   let th = 0;
   for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) th += nrow[c]! * p.tJac[j]![q]! * psi[c * a + q]!;
   let lin = off;
@@ -1030,7 +1066,7 @@ function etaWithGradient(s: ClmState, x: readonly number[], nrow: readonly numbe
   const grad = new Array<number>(total).fill(0);
   for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) grad[c * a + q] = (nrow[c]! * p.tJac[j]![q]!) / sg;
   for (let r = 0; r < pX; r++) grad[nA + r] = -x[r]! / sg;
-  for (let t = 0; t < pS; t++) grad[nA + pX + t] = -eta * srow[t]!;
+  for (let t = 0; t < pS; t++) grad[nA + pX + t] = -eta * srow[t]! + (far === undefined || off === 0 ? 0 : (off * far.centre[t]!) / sg);
   return { eta, grad };
 }
 
@@ -1087,19 +1123,22 @@ export function clmPredictRows(fit: ClmResult, options: ClmPredictOptions = {}):
   const zq = qnorm((1 + level) / 2) as number;
   const wantSe = (options.seFit ?? false) || (options.interval ?? false);
   const p = s.problem, J = p.J, link = p.link;
+  const far = clmFarScale(s);
   let rows: { X: number[][]; N: number[][]; S: number[][]; offset: number[]; sOffset: number[]; n: number };
   let given: (number | undefined)[] | undefined;
   if (options.newdata === undefined) {
     // the rows of positive weight, as R's predict without newdata (experiments/check1351-p3b-clmw0probe1.txt)
     const used = p.y.map((_, i) => i).filter((i) => p.weights[i]! > 0);
     const at = <T>(v: readonly T[]): T[] => used.map((i) => v[i]!);
-    rows = { X: at(p.X as number[][]), N: at(p.N as number[][]), S: at(p.S as number[][]), offset: at(p.offset as number[]), sOffset: at(p.scaleOffset as number[]), n: used.length };
+    rows = { X: at(p.X as number[][]), N: at(p.N as number[][]), S: at((far?.problem ?? p).S as number[][]), offset: at(p.offset as number[]), sOffset: at(p.scaleOffset as number[]), n: used.length };
     given = at(p.y);
   } else {
     const nd = options.newdata;
     const nRows = dataRowCount(nd, []);
     if (nRows === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     rows = newRows(s, nd);
+    // (the columns of S as the centred coordinates have them)
+    if (far !== undefined) rows = { ...rows, S: rows.S.map((r) => r.map((v, t) => ldexp(v, s.sExp[t]! - far.sExp[t]!) - far.centre[t]!)) };
     if (Object.hasOwn(nd, s.response)) {
       given = Array.from(nd[s.response] as ArrayLike<unknown>, (v) => {
         if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) return undefined;
@@ -1109,11 +1148,11 @@ export function clmPredictRows(fit: ClmResult, options: ClmPredictOptions = {}):
       });
     }
   }
-  const V = s.vInternal;
+  const V = far?.vInternal ?? s.vInternal;
   const per = (i: number) => {
     const xr = rows.X[i]!, nr = rows.N[i]!, sr = rows.S[i]!;
     const missing = [...xr, ...nr, ...sr, rows.offset[i]!, rows.sOffset[i]!].some((v) => Number.isNaN(v));
-    const etas = Array.from({ length: J - 1 }, (_, j) => (missing ? { eta: NaN, grad: [] as number[] } : etaWithGradient(s, xr, nr, sr, rows.offset[i]!, rows.sOffset[i]!, j)));
+    const etas = Array.from({ length: J - 1 }, (_, j) => (missing ? { eta: NaN, grad: [] as number[] } : etaWithGradient(s, xr, nr, sr, rows.offset[i]!, rows.sOffset[i]!, j, far)));
     return { etas, missing };
   };
   // R's warnings: standard errors and intervals are not given for classes, and a fit with aliased location columns
@@ -1668,6 +1707,56 @@ export interface ClmConvergenceResult extends DataUsageResult {
 }
 
 /**
+ * A matrix B with B'B the Hessian in R's parameters, as the Cholesky factor of the Hessian in the fit's coordinates
+ * (centred and scaled columns, where it is well conditioned) times the Jacobian from R's parameters to them
+ */
+function hessianRoot(s: Pick<ClmState, "problem" | "psi" | "M" | "exps" | "sExp" | "wExp">, far: ClmFarScale | undefined): number[][] {
+  const P = s.psi.length;
+  // psi = M^-1 (2^e theta): M is the unit matrix but for the intercept rows
+  const J: number[][] = Array.from({ length: P }, (_, i) => Array.from({ length: P }, (_, j) => (i === j ? 1 : -s.M[i]![j]!)));
+  for (const row of J) for (let j = 0; j < P; j++) row[j] = ldexp(row[j]!, s.exps[j]!);
+  let H: number[][];
+  let K = J;
+  if (far === undefined) H = clmEvaluate(s.problem, s.psi, true).hessian;
+  else {
+    H = clmEvaluate(far.problem, far.psi, true).hessian;
+    const { nA, pX } = clmSizes(s.problem), at = nA + pX, f = 1 / far.gamma;
+    const unit = (t: number): number => ldexp(1, far.sExp[t]! - s.sExp[t]!);
+    K = J.map((row, i) => (i >= at ? row.map((v) => v * unit(i - at))
+      : row.map((v, j) => v / f - far.psi[i]! * far.centre.reduce((acc, c, t) => acc + c * unit(t) * J[at + t]![j]!, 0))));
+  }
+  const root = chol(H.map((r) => r.map((v) => ldexp(v, s.wExp))));
+  return root.map((r) => K[0]!.map((_, j) => r.reduce((acc, v, k) => (v === 0 ? acc : acc + v * K[k]![j]!), 0)));
+}
+
+/**
+ * The squares of the singular values of B, decreasing: the eigenvalues of B'B, by one-sided Jacobi rotations, which keep
+ * the small ones of a matrix whose columns differ greatly in size (Demmel and Veselic 1992)
+ */
+function squaredSingularValues(B: readonly (readonly number[])[]): number[] {
+  const columns = B[0]!.map((_, j) => B.map((r) => r[j]!));
+  const inner = (a: readonly number[], b: readonly number[]): number => a.reduce((s, v, i) => s + v * b[i]!, 0);
+  for (let sweep = 0, moved = true; moved && sweep < 60; sweep++) {
+    moved = false;
+    for (let p = 0; p < columns.length; p++) for (let q = p + 1; q < columns.length; q++) {
+      const x = columns[p]!, y = columns[q]!;
+      const a = inner(x, x), b = inner(y, y), c = inner(x, y);
+      if (!(Math.abs(c) > Number.EPSILON * Math.sqrt(a) * Math.sqrt(b))) continue;
+      const zeta = (b - a) / (2 * c), t = (Math.sign(zeta) || 1) / (Math.abs(zeta) + Math.hypot(1, zeta));
+      const cos = 1 / Math.hypot(1, t), sin = cos * t;
+      if (sin === 0) continue;
+      moved = true;
+      for (let i = 0; i < x.length; i++) {
+        const u = x[i]!, v = y[i]!;
+        x[i] = cos * u - sin * v;
+        y[i] = sin * u + cos * v;
+      }
+    }
+  }
+  return columns.map((c) => inner(c, c)).sort((a, b) => b - a);
+}
+
+/**
  * The convergence diagnostics of a cumulative link model: its estimates, standard errors, the gradient at the
  * optimum, the error of each estimate predicted by one more Newton step, the eigenvalues of the Hessian and the
  * fit's convergence message. Equivalent to R's `ordinal::convergence()`. Its columns `Cor.Dec` and `Sig.Dig`
@@ -1693,8 +1782,15 @@ export function clmConvergence(fit: ClmResult): ClmConvergenceResult {
   const grad = keep.map((i) => fit.gradient[i]!);
   const covR = s.cov.map((r, i) => r.map((v, j) => ldexp(ldexp(v, -s.exps[i]!), -s.exps[j]!)));
   const error = covR.map((row) => row.reduce((acc, v, j) => acc + v * grad[j]!, 0));
-  const H = solve(covR);
-  const eigenValues = eigen(H, { symmetric: true, onlyValues: true }).values.slice().sort((a, b) => b - a);
+  // (where the covariance in R's parameters is too badly conditioned to be inverted, a covariate far from 0 or in
+  // units of 1e-6, from a root of the Hessian in the fit's coordinates)
+  const far = clmFarScale(s);
+  let eigenValues: number[] | undefined;
+  if (far === undefined) {
+    try { eigenValues = eigen(solve(covR), { symmetric: true, onlyValues: true }).values.slice().sort((a, b) => b - a); }
+    catch (error) { if (!covR.every((r) => r.every(Number.isFinite))) throw error; }
+  }
+  eigenValues ??= squaredSingularValues(hessianRoot(s, clmFarScale(s, true)));
   return inheritUsage({
     info: { nobs: fit.nobs, logLik: fit.logLik, niter: fit.niter, maxGrad: fit.maxGradient, condH: fit.condH },
     rows: names,
@@ -1770,10 +1866,21 @@ export function clmSlice(fit: ClmResult, options: ClmSliceOptions = {}): ClmSlic
   const P = est.length;
   // R's parameters theta = 2^-e (M psi): psi = M^-1 (2^e theta)
   const toPsi = (theta: readonly number[]): number[] => solve(s.M, theta.map((t, i) => ldexp(t, s.exps[i]!))) as number[];
-  const ev = clmEvaluate(s.problem, s.psi, true);
+  const far = clmFarScale(s);
+  // (the centred coordinates of psi: the factor exp(kappa) taken out of the thresholds and location coefficients)
+  const centred = (psi: readonly number[]): number[] => {
+    if (far === undefined) return psi.slice();
+    const at = clmSizes(s.problem).nA + clmSizes(s.problem).pX;
+    const zeta = psi.slice(at).map((v, t) => ldexp(v, far.sExp[t]! - s.sExp[t]!));
+    const f = Math.exp(-zeta.reduce((acc, v, t) => acc + v * far.centre[t]!, 0));
+    return psi.map((v, i) => (i < at ? f * v : zeta[i - at]!));
+  };
+  const at0 = far?.psi ?? s.psi, problem = far?.problem ?? s.problem;
+  const ev = clmEvaluate(problem, at0, true);
   // the Hessian in R's parameters, H_R = 2^e M^-T H M^-1 2^e (the weights' scale 2^wExp)
   const Minv = solve(s.M) as number[][];
-  const HR = Array.from({ length: P }, (_, i) => Array.from({ length: P }, (_, j) => {
+  const B = far === undefined ? undefined : hessianRoot(s, far);
+  const HR = B !== undefined ? B[0]!.map((_, i) => B[0]!.map((_, j) => B.reduce((acc, r) => acc + r[i]! * r[j]!, 0))) : Array.from({ length: P }, (_, i) => Array.from({ length: P }, (_, j) => {
     let acc = 0;
     for (let x = 0; x < P; x++) for (let z = 0; z < P; z++) acc += Minv[x]![i]! * ev.hessian[x]![z]! * Minv[z]![j]!;
     return ldexp(ldexp(acc, s.wExp), s.exps[i]! + s.exps[j]!);
@@ -1786,7 +1893,7 @@ export function clmSlice(fit: ClmResult, options: ClmSliceOptions = {}): ClmSlic
     const logLik = value.map((v) => {
       const theta = est.slice();
       theta[k] = v;
-      return -(clmEvaluate(s.problem, toPsi(theta), false).value - nll0) * wScale;
+      return -(clmEvaluate(problem, centred(toPsi(theta)), false).value - nll0) * wScale;
     });
     const out: ClmSliceResult["slices"][number] = { name: names[k]!, value, logLik };
     if (options.quadApprox !== false) out.quad = value.map((v) => -0.5 * ((v - est[k]!) / sd) ** 2);

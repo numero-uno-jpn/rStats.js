@@ -52,7 +52,7 @@ const REPRO = {
   "K11 aggregate \"\" in y": () => ["", null].map((v) => m.aggregate("y ~ g", { ...en, y: put(h, 5, v) }, (t) => m.mean(t)).y),
   "K12 coxph frailty weight 0": () => [m.coxph("Surv(T, E) ~ C + frailty(g)", { T, E, C, g: g.map((v) => "abc"[v - 1]) }, { weights: T.map((_, i) => i === 1 ? "" : 1) }).n, 11],
   "K13 forecastArima sigma2, y + 45000": () => [45000, 0].map((k) => m.forecastArima(add(AIR, k), { order: [1, 1, 1] }).sigma2),
-  "K14 clmConvergence, x + 45000": () => [45000, 0].map((k) => m.clmConvergence(m.clm("o ~ G + X", { ...B, X: add(x, k) })).convergence ?? 0),
+  "K14 clmConvergence, x + 45000": () => [45000, 0].map((k) => m.clmConvergence(m.clm("o ~ G + X", { ...B, X: add(x, k) })).coefficients.stdErr.slice(2)),
   "K15 glmer, x + 2.46e6": () => [2.46e6, 0].map((k) => m.glmer("b ~ X + (1|s)", { ...B, X: add(x, k) }, { family: "binomial" }).logLik),
   "K16 match, * 0.1": () => [10, 1].map((k) => m.match([1, 0, 0, 0, 1, 0, 0, 1, 0], [3, 1, 5, 9, 12, 11, 13, 20, 19].map((v) => (v + 370) / k)).tieSizes),
 };
