@@ -143,15 +143,20 @@ function effectText(effect: unknown, digits: number, markdown: boolean, d: Dict)
 function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: number, markdown: boolean): string {
   const estimateName = Array.isArray(x.estimateNames) ? x.estimateNames.join(" ") :
     typeof x.estimateNames === "string" ? x.estimateNames : "";
+  // (a one-sided interval, open at one end, shows the side; otherwise it is said: without an interval, or with one that
+  // is closed at both ends, as of a probability, a correlation or a ratio of variances. jonckheereTest's alternatives are
+  // "increasing" and "decreasing"; ksTest's is a sentence, its one-sided statistics D^+ and D^-)
+  const sided = ["less", "greater", "increasing", "decreasing"].includes(x.alternative as string) || x.statisticName === "D^+" || x.statisticName === "D^-";
+  const open = isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!) && (x.confInt[0] === -Infinity || x.confInt[1] === Infinity);
+  const oneSided = sided && !open ? d.comma + d.oneSided : "";
   if (typeof x.method === "string" && /fisher/i.test(x.method) && /odds ratio/i.test(estimateName) &&
       isNum(x.estimate) && isPValue(x.pValue)) {
     let s = "OR = " + number(x.estimate, digits);
     s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
+    s += oneSided;
     return finish(s, d);
   }
-  // (a one-sided interval, open at one end, shows the side; without an interval it is said)
-  const oneSided = x.alternative === "less" || x.alternative === "greater" ? d.comma + d.oneSided : "";
   if (!isNum(x.statistic) || !Number.isFinite(x.statistic) || typeof x.statisticName !== "string" || !isPValue(x.pValue)) throw new TypeError(d.unsupported);
   const corrName = estimateName;
   const correlation = typeof x.method === "string" && /correlation/i.test(x.method) &&
@@ -162,7 +167,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
       " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d, true);
-    else s += oneSided;
+    s += oneSided;
     return finish(s, d);
   }
   const symbol = statName(x.statisticName, markdown);
@@ -186,7 +191,8 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
         .replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits));
       sentence += d.comma + interval;
     } else sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
-  } else sentence += oneSided;
+  }
+  sentence += oneSided;
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || (o.effectSize.name !== "Cohens_d" && o.effectSize.name !== "Hedges_g"))) throw new TypeError("report(): an HTest requires a CohensDResult as effectSize");
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
   if (effects.length) sentence += d.comma + effects.join(d.comma);

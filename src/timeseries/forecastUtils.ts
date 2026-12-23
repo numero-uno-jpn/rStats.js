@@ -479,6 +479,8 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   pValue: number;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /** The alternative, when a one-sided one was asked. */
+  alternative?: "less" | "greater";
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
@@ -524,7 +526,7 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   const k = Math.sqrt((n + 1 - 2 * h + (h * (h - 1)) / n) / n); const statistic = stat0 * k;
   const df = n - 1;
   const pValue = alt === "two.sided" ? 2 * (pt(-Math.abs(statistic), df) as number) : alt === "less" ? (pt(statistic, df) as number) : (pt(statistic, df, { lowerTail: false }) as number);
-  return attachUsage(reported("dmTest", { statistic, parameter: df, pValue, warnings }), pairUsage(e1, e2));
+  return attachUsage(reported("dmTest", { statistic, parameter: df, pValue, warnings, ...(alt === "two.sided" ? {} : { alternative: alt }) }), pairUsage(e1, e2));
 }
 
 /**

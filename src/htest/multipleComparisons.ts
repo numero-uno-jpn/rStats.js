@@ -76,7 +76,7 @@ export interface PMCMRResult extends DataUsageResult {
   dist?: string;
   /** The parameters of that distribution, as R's `parameter` (e.g. `[k, df]` for the studentized range). */
   parameter?: number[];
-  /** The alternative of the many-to-one tests added in 1.28.0. */
+  /** The alternative of a many-to-one test; dunnettTest, kwManyOneDunnTest and manyOneUTest give it only for a one-sided one. */
   alternative?: Alternative;
   /** R's warnings. */
   warnings: string[];
@@ -212,6 +212,9 @@ export function manyOne(d: Layout, method: string, statistic: number[], pValue: 
   });
 }
 
+/** The field `alternative` of a result that has it only when a side was asked for (the two-sided result is as before) */
+export const sideAsked = (alternative: Alternative): { alternative?: Alternative } => (alternative === "two.sided" ? {} : { alternative });
+
 /** A result made from a layout with the layout's counts (dataUsage, 1.46.0) */
 export function withLayoutUsage<T extends object>(d: Layout, result: T): T {
   return d.usage === undefined ? result : attachUsage(result, d.usage);
@@ -309,7 +312,7 @@ export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: 
   const z = idx.map((j) => (R[j]! - R[0]!) / Math.sqrt(v * (1 / d.n[0]! + 1 / d.n[j]!)));
   const lambda = idx.map((j) => d.n[j]! / (d.n[j]! + d.n[0]!));
   const p = manyOneNormalP(z, lambda, alternative, adjust);
-  return reported("kwManyOneDunnTest", manyOne(d, "Dunn's many-to-one test", z, p, adjust, C !== 0 ? [TIES_WARNING] : []));
+  return reported("kwManyOneDunnTest", { ...manyOne(d, "Dunn's many-to-one test", z, p, adjust, C !== 0 ? [TIES_WARNING] : []), ...sideAsked(alternative) });
 }
 
 /**
@@ -366,7 +369,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
       ? pDunnettUpper(Math.abs(v), lambda, df, true)
       : pDunnettUpper(alternative === "greater" ? v : -v, lambda, df, false),
   );
-  return reported("dunnettTest", manyOne(d, "Dunnett's-test for multiple\t\n                         comparisons with one control", t, p, "single-step"));
+  return reported("dunnettTest", { ...manyOne(d, "Dunnett's-test for multiple\t\n                         comparisons with one control", t, p, "single-step"), ...sideAsked(alternative) });
 }
 
 /**
@@ -424,7 +427,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
   });
   const lambda = idx.map((j) => d.n[j]! / (d.n[j]! + n1));
   const p = manyOneNormalP(z, lambda, alternative, adjust);
-  return reported("manyOneUTest", manyOne(d, "Wilcoxon, Mann, Whittney U-test\n\tfor multiple comparisons with one control", z, p, adjust));
+  return reported("manyOneUTest", { ...manyOne(d, "Wilcoxon, Mann, Whittney U-test\n\tfor multiple comparisons with one control", z, p, adjust), ...sideAsked(alternative) });
 }
 
 /**
@@ -780,6 +783,8 @@ export interface GlhtDunnettResult extends DataUsageResult {
   df: number;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /** The alternative, when a one-sided one was asked. */
+  alternative?: Alternative;
 }
 
 /**
@@ -823,5 +828,5 @@ export function glhtDunnett(x: Sample, g: readonly GroupLabel[], options: GlhtDu
       ? pDunnettUpper(v, lambda, df, true)
       : pDunnettUpper(alternative === "greater" ? v : -v, lambda, df, false),
   );
-  return withLayoutUsage(d, { names: idx.map((j) => `${d.labels[j]} - ${d.labels[0]}`), estimate, se, t, p, stdError: se, tValue: t, pValue: p, df, warnings: [] });
+  return withLayoutUsage(d, { names: idx.map((j) => `${d.labels[j]} - ${d.labels[0]}`), estimate, se, t, p, stdError: se, tValue: t, pValue: p, df, warnings: [], ...sideAsked(alternative) });
 }
