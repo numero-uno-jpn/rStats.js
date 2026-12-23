@@ -558,10 +558,14 @@ export function withScale(p: ClmProblem, psi: readonly number[], zeta: readonly 
  * doubles. `status` 0 there, 2 where no step goes up before that, 1 after the last iteration
  */
 export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation, start: readonly number[], held?: number, maxIter = 300): NewtonResult {
-  const idx = start.flatMap((_, j) => (j === held ? [] : [j]));
+  const all = start.flatMap((_, j) => (j === held ? [] : [j]));
   let psi = start.slice(), ev = evaluate(psi), halvings = 0, iter = 0, status = 1;
   if (!Number.isFinite(ev.value)) throw new RangeError("the likelihood is 0 at the starting values");
   for (; iter < maxIter; iter++) {
+    // (a parameter so far out that the likelihood no longer changes with it, the threshold of a category that a group lacks,
+    // stays: in the units below the rounding of the other steps would move it by 1e50)
+    const own = all.map((j) => Math.abs(ev.hessian[j]![j]!)), least = 1e-28 * maxAbs(own);
+    const idx = all.filter((j, i) => !(own[i]! < least && ev.gradient[j]! ** 2 <= 1e-16 * own[i]!));
     const g = idx.map((j) => ev.gradient[j]!), H = idx.map((i) => idx.map((j) => ev.hessian[i]![j]!));
     if (g.some((v) => !Number.isFinite(v)) || H.some((r) => r.some((v) => !Number.isFinite(v)))) { status = 2; break; }
     if (g.every((v) => v === 0)) { status = 0; break; }

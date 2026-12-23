@@ -1,0 +1,1 @@
+- clmConfint, link "cauchit": the profile is that of the highest maximum with the coefficient held, also without a scale part; a profile that follows one maximum from the estimates gives narrower limits in some small samples. Checked against an own likelihood; R was not run for these cases.
