@@ -291,7 +291,7 @@ export function lm(formula: string, data: DataFrame, options?: LmFormulaOptions)
  */
 export function lm(x: MatrixInput | Sample, y: Sample, options?: LmOptions): LmResult;
 export function lm(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: LmOptions | LmFormulaOptions = {}): LmResult | LmFormulaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "lm", ["weights: ...","weights","intercept"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "lm", ["weights: ...","weights","intercept"]); // generated: option-keys.mjs
   checkOptions(options, LM_KEYS, "lm"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -653,7 +653,7 @@ export function confint(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "confint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "confint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_KEYS, "confint"); // generated: option-keys.mjs
   const level = options.level ?? 0.95;
   // R's confint gives NaN limits for a level outside (0, 1) and predict an interval of some other coverage; an error
@@ -737,7 +737,7 @@ export function predict(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "predict", ["level","interval","interval: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predict", ["level","interval","interval: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_KEYS, "predict"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   newdata = naCells(newdata);

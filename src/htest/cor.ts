@@ -444,7 +444,7 @@ export function corTest(x: Sample, y: Sample, options?: CorTestOptions): CorTest
  */
 export function corTest(formula: string, data: DataFrame, options?: CorTestOptions): CorTestResult;
 export function corTest(x: Sample | string, y: Sample | DataFrame, options: CorTestOptions = {}): CorTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "corTest", ["confLevel","alternative","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "corTest", ["confLevel","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, COR_TEST_KEYS, "corTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", COR_TEST_NA_ACTION_VALUES, "corTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

@@ -128,7 +128,7 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptionChoice(y, "naAction", T_TEST_NA_ACTION_VALUES, "tTest", []); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptionChoice(y, "alternative", T_TEST_ALTERNATIVE_VALUES, "tTest"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
   checkOptions(options, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", T_TEST_NA_ACTION_VALUES, "tTest", []); // generated: option-keys.mjs
   checkOptionChoice(options, "alternative", T_TEST_ALTERNATIVE_VALUES, "tTest"); // generated: option-keys.mjs

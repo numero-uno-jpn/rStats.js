@@ -221,7 +221,7 @@ function lookup(table: Record<string, boolean>, name: string | undefined, what: 
  * @category Random numbers
  */
 export function RNGkind(options: RNGKindOptions = {}): RNGKinds {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "RNGkind", ["kind: ...","kind","kind: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "RNGkind", ["kind: ...","kind","kind: ..."]); // generated: option-keys.mjs
   checkOptions(options, RNGKIND_KEYS, "RNGkind"); // generated: option-keys.mjs
   const previous: RNGKinds = {
     kind: uniformKind,

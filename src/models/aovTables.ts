@@ -132,7 +132,7 @@ export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
  */
 export function proj(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult;
 export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions = {}): ProjResult | ProjStrataResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "proj", ["onedf: ...","onedf: ...","onedf"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "proj", ["onedf: ...","onedf: ...","onedf"]); // generated: option-keys.mjs
   checkOptions(options, PROJ_KEYS, "proj"); // generated: option-keys.mjs
   if ("multistratum" in fit) {
     const fits = strataProjections(stateOf(fit));
@@ -269,7 +269,7 @@ export interface ModelTablesResult extends DataUsageResult {
  * @category Linear models and ANOVA
  */
 export function modelTables(fit: LmFormulaResult | AovStrataFit, data: DataFrame, options: ModelTablesOptions = {}): ModelTablesResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "modelTables", ["type: ...","type","se"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "modelTables", ["type: ...","type","se"]); // generated: option-keys.mjs
   checkOptions(options, MODEL_TABLES_KEYS, "modelTables"); // generated: option-keys.mjs
   const type = options.type ?? "effects";
   if (type !== "effects" && type !== "means") throw new RangeError("'type' must be \"effects\" or \"means\"");
@@ -429,7 +429,7 @@ export interface SeContrastOptions {
  * @category Linear models and ANOVA
  */
 export function seContrast(fit: LmFormulaResult | AovStrataFit, contrast: readonly (readonly boolean[])[] | readonly (readonly number[])[], options: SeContrastOptions = {}): number | number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "seContrast", ["coef: ...","coef: ...","coef: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "seContrast", ["coef: ...","coef: ...","coef: ..."]); // generated: option-keys.mjs
   checkOptions(options, SE_CONTRAST_KEYS, "seContrast"); // generated: option-keys.mjs
   options = naOptions(options, ["coef"]); // generated: na-normalize.mjs
   if (contrast.length === 0) throw new RangeError("'contrast' must not be empty");
@@ -610,7 +610,7 @@ export function alias(fit: LmFormulaResult, options: {
   /** Whether to compute `partial`. Default `false`. */
   partial?: boolean;
 } = {}): AliasResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "alias", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "alias", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
   checkOptions(options, ALIAS_KEYS, "alias"); // generated: option-keys.mjs
   const { qr } = fit;
   const rank = qr.rank, p = qr.pivot.length;
@@ -692,7 +692,7 @@ export function dummyCoef(fit: LmFormulaResult, data: DataFrame, options: DummyC
   /** The coefficient of each level, in the order of `names`. */
   values: number[];
 }> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dummyCoef", ["useNa: ...","useNa: ...","useNa"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dummyCoef", ["useNa: ...","useNa: ...","useNa"]); // generated: option-keys.mjs
   checkOptions(options, DUMMY_COEF_KEYS, "dummyCoef"); // generated: option-keys.mjs
   // the contrasts the fit records when none are given (1.44.3: the default contrasts were used, and with contr.sum
   // the values were silently wrong; R's dummy.coef uses the fit's)

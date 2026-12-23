@@ -313,7 +313,7 @@ export function dgamma<T extends Vectorizable>(x: T, shape: number, options?: Ga
 /** @hidden */
 export function dgamma<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<GammaParams & DensityOptions>): RecycledOut<T>;
 export function dgamma(x: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dgamma", ["rate","rate: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dgamma", ["rate","rate: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DGAMMA_KEYS, "dgamma"); // generated: option-keys.mjs
   return recycleDpq(dgammaScalar, x, [shape], options);
 }
@@ -356,7 +356,7 @@ export function pgamma<T extends Vectorizable>(q: T, shape: number, options?: Ga
 /** @hidden */
 export function pgamma<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
 export function pgamma(q: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pgamma", ["rate","rate: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pgamma", ["rate","rate: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PGAMMA_KEYS, "pgamma"); // generated: option-keys.mjs
   return recycleDpq(pgammaScalar, q, [shape], options);
 }
@@ -398,7 +398,7 @@ export function qgamma<T extends Vectorizable>(p: T, shape: number, options?: Ga
 /** @hidden */
 export function qgamma<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<GammaParams & TailOptions>): RecycledOut<T>;
 export function qgamma(p: Vectorizable, shape: RecycledParam, options: Recycled<GammaParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qgamma", ["rate","rate: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qgamma", ["rate","rate: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QGAMMA_KEYS, "qgamma"); // generated: option-keys.mjs
   return recycleDpq(qgammaScalar, p, [shape], options);
 }

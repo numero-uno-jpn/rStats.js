@@ -86,7 +86,7 @@ export interface VcalcResult {
  * @category Meta-analysis
  */
 export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "vcalc", ["rho","cluster: ...","checkpd"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "vcalc", ["rho","cluster: ...","checkpd"]); // generated: option-keys.mjs
   checkOptions(options, VCALC_KEYS, "vcalc"); // generated: option-keys.mjs
   vi = naNumbers(vi); // generated: na-normalize.mjs
   options = naOptions(options, ["time1", "time2", "w1", "w2", "rho"]); // generated: na-normalize.mjs

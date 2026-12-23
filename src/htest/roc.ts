@@ -462,7 +462,7 @@ export function roc(
   if (isOptionsObject(x)) checkOptions(x, ROC_KEYS_0, "roc"); // generated: option-keys.mjs
   if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "roc", ["levels: ...","direction","naRm"], "predictor or data or options"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "roc", ["levels: ...","direction","naRm"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "roc", ["levels: ...","direction","naRm"]); // generated: option-keys.mjs
   checkOptions(options, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   x = naLabels(x); // generated: na-normalize.mjs
@@ -713,7 +713,7 @@ function mcClishFromIntegers(X: readonly bigint[], Y: readonly bigint[], bdx: bi
  * @category Hypothesis tests
  */
 export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "auc", ["partialAuc: ...","focus","correct"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "auc", ["partialAuc: ...","focus","correct"]); // generated: option-keys.mjs
   checkOptions(options, AUC_KEYS, "auc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   // 1.44.3 (W5, W6): a null focus or correct is an error, not the default
@@ -983,7 +983,7 @@ function countsAtInput(curve: RocResult, values: readonly number[], input: "spec
  * @category Hypothesis tests
  */
 export function coords(curve: RocResult, x: "all" | "best" | (string & {}) | number | readonly number[] = "all", options: CoordsOptions = {}): CoordsResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "coords", ["bestMethod: ...","bestMethod","bestMethod: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "coords", ["bestMethod: ...","bestMethod","bestMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, COORDS_KEYS, "coords"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["bestWeights"]); // generated: na-normalize.mjs

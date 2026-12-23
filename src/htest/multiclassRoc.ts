@@ -103,7 +103,7 @@ export function multiclassRoc(
   predictor: Sample | Readonly<Record<string, Sample>>,
   options: MulticlassRocOptions = {},
 ): MulticlassRocResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "multiclassRoc", ["levels: ...","direction","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "multiclassRoc", ["levels: ...","direction","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, MULTICLASS_ROC_KEYS, "multiclassRoc"); // generated: option-keys.mjs
   predictor = naNumbers(predictor); // generated: na-normalize.mjs
   response = naLabels(response); // generated: na-normalize.mjs

@@ -83,7 +83,7 @@ const TOL = Number.EPSILON ** 0.25;
  * @category Numerical methods
  */
 export function integrate(f: (x: number) => number, lower: number, upper: number, options: IntegrateOptions = {}): IntegrateResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "integrate", ["subdivisions","subdivisions: ...","stopOnError"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "integrate", ["subdivisions","subdivisions: ...","stopOnError"]); // generated: option-keys.mjs
   checkOptions(options, INTEGRATE_KEYS, "integrate"); // generated: option-keys.mjs
   lower = naNumber(lower); // generated: na-normalize.mjs
   upper = naNumber(upper); // generated: na-normalize.mjs
@@ -177,7 +177,7 @@ export function optimize(
   /** Value of the function there. */
   objective: number;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "optimize", ["tol","maximum: ...","maximum"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "optimize", ["tol","maximum: ...","maximum"]); // generated: option-keys.mjs
   checkOptions(options, OPTIMIZE_KEYS, "optimize"); // generated: option-keys.mjs
   lower = naNumber(lower); // generated: na-normalize.mjs
   upper = naNumber(upper); // generated: na-normalize.mjs
@@ -296,7 +296,7 @@ function extendIntArg(e: unknown): "no" | "yes" | "downX" | "upX" {
  * @category Numerical methods
  */
 export function uniroot(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}): UnirootResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "uniroot", ["tol","extendInt","tol: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "uniroot", ["tol","extendInt","tol: ..."]); // generated: option-keys.mjs
   checkOptions(options, UNIROOT_KEYS, "uniroot"); // generated: option-keys.mjs
   lower = naNumber(lower); // generated: na-normalize.mjs
   upper = naNumber(upper); // generated: na-normalize.mjs

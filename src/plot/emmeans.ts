@@ -84,7 +84,7 @@ export function emmipData(object: object, formula: string, options: EmmipDataOpt
     warnings: string[];
   };
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "emmipData", ["level","covReduce","CIs"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "emmipData", ["level","covReduce","CIs"]); // generated: option-keys.mjs
   checkOptions(options, EMMIP_DATA_KEYS, "emmipData"); // generated: option-keys.mjs
   checkOptionChoice(options, "covReduce", EMMIP_DATA_COV_REDUCE_VALUES, "emmipData"); // generated: option-keys.mjs
   checkOptionChoice(options, "wtNuis", EMMIP_DATA_WT_NUIS_VALUES, "emmipData"); // generated: option-keys.mjs
@@ -307,7 +307,7 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
     warnings: string[];
   };
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "emmPlotData", ["level","type","comparisons"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "emmPlotData", ["level","type","comparisons"]); // generated: option-keys.mjs
   checkOptions(options, EMM_PLOT_DATA_KEYS, "emmPlotData"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", EMM_PLOT_DATA_TYPE_VALUES, "emmPlotData", []); // generated: option-keys.mjs
   if (!isEmmGrid(grid)) throw new TypeError("emmPlotData: the first argument must be a grid from emmeans");

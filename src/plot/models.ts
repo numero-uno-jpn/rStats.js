@@ -86,7 +86,7 @@ export function lmDiagnosticsData(
   fit: LmResult,
   options: LmDiagnosticsDataOptions = {},
 ) {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lmDiagnosticsData", ["idN","idN: ...","idN: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lmDiagnosticsData", ["idN","idN: ...","idN: ..."]); // generated: option-keys.mjs
   checkOptions(options, LM_DIAGNOSTICS_DATA_KEYS, "lmDiagnosticsData"); // generated: option-keys.mjs
   options = naOptions(options, ["cookLevels"]); // generated: na-normalize.mjs
   const span = options.span ?? 2 / 3;
@@ -221,7 +221,7 @@ export function coefPlotData(
   fit: LmResult & { coefNames?: readonly string[] },
   options: { /** Confidence level for the coefficient intervals. Default `0.95`. */ level?: number; /** Whether to include the intercept coefficient. Default `true`. */ intercept?: boolean } = {},
 ) {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "coefPlotData", ["level","level: ...","intercept"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "coefPlotData", ["level","level: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, COEF_PLOT_DATA_KEYS, "coefPlotData"); // generated: option-keys.mjs
   const kind = fitKind(fit);
   if (kind !== undefined) throw new TypeError(`coefPlotData needs a fit of lm or aov${notKind(kind)}`);
@@ -273,7 +273,7 @@ export function coefPlotData(
  * @category Plot data
  */
 export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample, options: { /** Confidence level for both intervals. Default `0.95`. */ level?: number } = {}) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "predictionBandData", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predictionBandData", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICTION_BAND_DATA_KEYS, "predictionBandData"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   newdata = naCells(newdata);
@@ -411,7 +411,7 @@ export function forecastPlotData(
   fc: ForecastResult,
   options: ForecastPlotDataOptions = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "forecastPlotData", ["start","start: ...","start: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "forecastPlotData", ["start","start: ...","start: ..."]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_PLOT_DATA_KEYS, "forecastPlotData"); // generated: option-keys.mjs
   history = naNumbers(history); // generated: na-normalize.mjs
   const start = options.start ?? 1, freq = options.frequency ?? 1;

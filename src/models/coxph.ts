@@ -1107,7 +1107,7 @@ export function coxph(
   if (isOptionsObject(x)) checkOptions(x, COXPH_KEYS_2, "coxph"); // generated: option-keys.mjs
   if (isOptionsObject(x)) checkOptions(nestedOptions(x, "control"), COXPH_CONTROL_KEYS, "coxph", "control"); // generated: option-keys.mjs
   if (isOptionsObject(x)) checkOptionChoice(x, "ties", COXPH_TIES_VALUES, "coxph"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "coxph", ["confLevel","ties","robust"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "coxph", ["confLevel","ties","robust"]); // generated: option-keys.mjs
   checkOptions(options, COXPH_KEYS_3, "coxph"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), COXPH_CONTROL_KEYS, "coxph", "control"); // generated: option-keys.mjs
   checkOptionChoice(options, "ties", COXPH_TIES_VALUES, "coxph"); // generated: option-keys.mjs

@@ -67,7 +67,7 @@ export interface SvdResult {
  * @category Linear algebra
  */
 export function svd(x: MatrixInput, options: SvdOptions = {}): SvdResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "svd", ["nu","nu: ...","nu: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "svd", ["nu","nu: ...","nu: ..."]); // generated: option-keys.mjs
   checkOptions(options, SVD_KEYS, "svd"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const { s, ...r } = svdScaled(x, options);

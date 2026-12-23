@@ -149,7 +149,7 @@ function halfNoncentralChisq(shape: number, ncp: number): number {
  * @category Random numbers
  */
 export function rbeta(n: number, shape1: Vectorizable, shape2: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "rbeta", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "rbeta", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
   checkOptions(options, RBETA_KEYS, "rbeta"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   shape1 = naVectorized(shape1); // generated: na-normalize.mjs

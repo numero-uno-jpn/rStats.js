@@ -67,7 +67,7 @@ export interface PrettyOptions {
  */
 export function pretty(x: Sample, options: PrettyOptions = {}): number[]
  {
-   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pretty", ["n","n: ...","n: ..."]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pretty", ["n","n: ...","n: ..."]); // generated: option-keys.mjs
    checkOptions(options, PRETTY_KEYS, "pretty"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const n0 = options.n ?? 5;
@@ -279,7 +279,7 @@ function fuzz(br: readonly number[], lo: number, hi: number): number {
  */
 export function hist(x: Sample, options: HistOptions = {}): HistResult
  {
-   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "hist", ["breaks","breaks","right"]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "hist", ["breaks","breaks","right"]); // generated: option-keys.mjs
    checkOptions(options, HIST_KEYS, "hist"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    options = naOptions(options, ["breaks"]); // generated: na-normalize.mjs

@@ -143,7 +143,7 @@ export function binomDiffLimits(a1: number, m1: number, a2: number, m2: number, 
  * @category Hypothesis tests
  */
 export function binomDiffCI(x1: number, n1: number, x2: number, n2: number, options: BinomDiffCIOptions = {}): BinomDiffCIResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "binomDiffCI", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "binomDiffCI", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_DIFF_CI_KEYS, "binomDiffCI"); // generated: option-keys.mjs
   x1 = naNumber(x1); // generated: na-normalize.mjs
   n1 = naNumber(n1); // generated: na-normalize.mjs
@@ -235,7 +235,7 @@ function katzInterval(x1: number, n1: number, x2: number, n2: number, z: number)
  * @category Hypothesis tests
  */
 export function binomRatioCI(x1: number, n1: number, x2: number, n2: number, options: BinomRatioCIOptions = {}): BinomRatioCIResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "binomRatioCI", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "binomRatioCI", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_RATIO_CI_KEYS, "binomRatioCI"); // generated: option-keys.mjs
   x1 = naNumber(x1); // generated: na-normalize.mjs
   n1 = naNumber(n1); // generated: na-normalize.mjs
@@ -387,7 +387,7 @@ function sumRange(v: Float64Array, from: number, to: number): number {
  * @category Hypothesis tests
  */
 export function oddsRatio(table: readonly Counts[], options: OddsRatioOptions = {}): OddsRatioResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "oddsRatio", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "oddsRatio", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, ODDS_RATIO_KEYS, "oddsRatio"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
   const method = matchChoice(options.method, OR_METHODS);

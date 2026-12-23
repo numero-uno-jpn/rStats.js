@@ -366,7 +366,7 @@ export function rmst2(
   arm: readonly (number | string | boolean | null)[],
   options: Rmst2Options = {},
 ): Rmst2Result {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "rmst2", ["tau","tau: ...","tau: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "rmst2", ["tau","tau: ...","tau: ..."]); // generated: option-keys.mjs
   checkOptions(options, RMST2_KEYS, "rmst2"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   status = naNumbers(status); // generated: na-normalize.mjs

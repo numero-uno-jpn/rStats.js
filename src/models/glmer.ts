@@ -477,7 +477,7 @@ function metricFactor(m: readonly (readonly number[])[], phi: number): Float64Ar
  */
 export function glmer(formula: string, data: DataFrame, options?: GlmerOptions): GlmerResult {
   checkLmerOptions("glmer", options, GLMER_UNSUPPORTED);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glmer", ["nAGQ","family","family: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "glmer", ["nAGQ","family","family: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLMER_KEYS, "glmer"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "start"), GLMER_START_KEYS, "glmer", "start"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), GLMER_CONTROL_KEYS, "glmer", "control"); // generated: option-keys.mjs

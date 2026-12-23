@@ -144,7 +144,7 @@ export function naiveBayes(formula: string, data: DataFrame, options?: NaiveBaye
  */
 export function naiveBayes(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { /** Predictor names corresponding to the columns of a matrix input. */ names?: readonly string[] }): NaiveBayesFit;
 export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[], b: DataFrame | readonly Cell[], options: NaiveBayesOptions & { names?: readonly string[] } = {}): NaiveBayesFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "naiveBayes", ["laplace","naAction","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "naiveBayes", ["laplace","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, NAIVE_BAYES_KEYS, "naiveBayes"); // generated: option-keys.mjs
   a = naNumbers(a); // generated: na-normalize.mjs
   b = naLabels(b); // generated: na-normalize.mjs
@@ -303,7 +303,7 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
  */
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (string | null)[];
 export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions = {}): (string | null)[] | number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "naiveBayesPredict", ["threshold","type","type: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "naiveBayesPredict", ["threshold","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, NAIVE_BAYES_PREDICT_KEYS, "naiveBayesPredict"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   const type = options.type ?? "class";

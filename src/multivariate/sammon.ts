@@ -211,7 +211,7 @@ export function sammon(
   input: DistResult | SammonInputTable | readonly (readonly number[])[],
   options: SammonOptions = {},
 ): SammonResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "sammon", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "sammon", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
   checkOptions(options, SAMMON_KEYS, "sammon"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   options = naOptions(options, ["y"]); // generated: na-normalize.mjs

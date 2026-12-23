@@ -49,7 +49,7 @@ export interface MultinomialOptions {
  * @category Distributions
  */
 export function dmultinom(x: readonly number[], prob: readonly number[], options: MultinomialOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dmultinom", ["size","size: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dmultinom", ["size","size: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DMULTINOM_KEYS, "dmultinom"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   prob = naNumbers(prob); // generated: na-normalize.mjs

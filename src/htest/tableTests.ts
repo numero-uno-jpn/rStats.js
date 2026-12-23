@@ -190,7 +190,7 @@ const G_METHOD = "Log likelihood ratio (G-test)";
  * @category Hypothesis tests
  */
 export function gTest(x: Counts | readonly Counts[], options: GTestOptions = {}): GTestResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "gTest", ["correct: ...","correct","rescaleP"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "gTest", ["correct: ...","correct","rescaleP"]); // generated: option-keys.mjs
   checkOptions(options, G_TEST_KEYS, "gTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["p"]); // generated: na-normalize.mjs
@@ -538,7 +538,7 @@ export interface GoodmanKruskalGammaResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function goodmanKruskalGamma(table: readonly Counts[], options: GoodmanKruskalGammaOptions = {}): GoodmanKruskalGammaResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "goodmanKruskalGamma", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "goodmanKruskalGamma", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
   checkOptions(options, GOODMAN_KRUSKAL_GAMMA_KEYS, "goodmanKruskalGamma"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
   // 1.44.3 (U2): null is R's NA (NaN, rejected below), not the default; undefined is the default
@@ -709,7 +709,7 @@ export type LblTestResult = HTest;
  * @category Hypothesis tests
  */
 export function lblTest(table: readonly Counts[], options: LblTestOptions = {}): LblTestResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lblTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lblTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, LBL_TEST_KEYS, "lblTest"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
   options = naOptions(options, ["rowScores", "colScores"]); // generated: na-normalize.mjs

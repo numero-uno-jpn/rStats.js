@@ -451,7 +451,7 @@ export function thetaMl(fit: GlmResult): ThetaMlResult;
  */
 export function thetaMl(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult;
 export function thetaMl(first: Sample | GlmResult, mu?: Sample, options?: ThetaOptions): ThetaMlResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "thetaMl", ["weights: ...","weights: ...","weights: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "thetaMl", ["weights: ...","weights: ...","weights: ..."]); // generated: option-keys.mjs
   checkOptions(options, THETA_ML_KEYS, "thetaMl"); // generated: option-keys.mjs
   first = naNumbers(first); // generated: na-normalize.mjs
   mu = naNumbers(mu); // generated: na-normalize.mjs
@@ -505,7 +505,7 @@ export function thetaMd(fit: GlmResult): ThetaResult;
  */
 export function thetaMd(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMd(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "thetaMd", ["weights: ...","weights: ...","weights: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "thetaMd", ["weights: ...","weights: ...","weights: ..."]); // generated: option-keys.mjs
   checkOptions(options, THETA_MD_KEYS, "thetaMd"); // generated: option-keys.mjs
   first = naNumbers(first); // generated: na-normalize.mjs
   mu = naNumbers(mu); // generated: na-normalize.mjs
@@ -551,7 +551,7 @@ export function thetaMm(fit: GlmResult): ThetaResult;
  */
 export function thetaMm(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult;
 export function thetaMm(first: Sample | GlmResult, mu?: Sample, dfr?: number, options?: ThetaOptions): ThetaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "thetaMm", ["weights: ...","weights: ...","weights: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "thetaMm", ["weights: ...","weights: ...","weights: ..."]); // generated: option-keys.mjs
   checkOptions(options, THETA_MM_KEYS, "thetaMm"); // generated: option-keys.mjs
   first = naNumbers(first); // generated: na-normalize.mjs
   mu = naNumbers(mu); // generated: na-normalize.mjs
@@ -684,7 +684,7 @@ export function glmNb(formula: string, data: DataFrame, options?: GlmNbFormulaOp
  */
 export function glmNb(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions): GlmNbResult;
 export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: GlmNbOptions | GlmNbFormulaOptions = {}): GlmNbResult | GlmNbFormulaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glmNb", ["initTheta","link","intercept"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "glmNb", ["initTheta","link","intercept"]); // generated: option-keys.mjs
   checkOptions(options, GLM_NB_KEYS, "glmNb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GLM_NB_LINK_KEYS, "glmNb", "link"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

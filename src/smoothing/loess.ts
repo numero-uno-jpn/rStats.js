@@ -772,7 +772,7 @@ export function loess(x: readonly number[] | readonly (readonly number[])[], y: 
  */
 export function loess(formula: string, data: Record<string, readonly (number | null)[]>, options?: LoessOptions): LoessResult;
 export function loess(xIn: string | readonly number[] | readonly (readonly number[])[], yIn: readonly number[] | Record<string, readonly (number | null)[]>, options: LoessOptions = {}): LoessResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "loess", ["span","degree","normalize"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "loess", ["span","degree","normalize"]); // generated: option-keys.mjs
   checkOptions(options, LOESS_KEYS, "loess"); // generated: option-keys.mjs
   checkOptionChoice(options, "traceHat", LOESS_TRACE_HAT_VALUES, "loess"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", LOESS_NA_ACTION_VALUES, "loess", []); // generated: option-keys.mjs
@@ -1018,7 +1018,7 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "predictLoess", ["se: ...","se: ...","se"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predictLoess", ["se: ...","se: ...","se"]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_LOESS_KEYS, "predictLoess"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   const st = typeof fit === "object" && fit !== null && typeof fit.loessState === "object" && fit.loessState !== null ? fit.loessState : undefined;
@@ -1146,7 +1146,7 @@ export function loessSmooth(x: readonly number[], y: readonly number[], options:
   /** The fitted loess values at them. */
   y: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "loessSmooth", ["span","degree","span: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "loessSmooth", ["span","degree","span: ..."]); // generated: option-keys.mjs
   checkOptions(options, LOESS_SMOOTH_KEYS, "loessSmooth"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

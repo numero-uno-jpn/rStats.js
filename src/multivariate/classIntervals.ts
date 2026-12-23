@@ -217,7 +217,7 @@ function optimalRuns(x: readonly number[], k: number): number[] {
  * ```
  */
 export function classIntervals(x: readonly (number | null)[], n?: number, options: ClassIntervalsOptions = {}): ClassIntervalsResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "classIntervals", ["dataPrecision","method","warnLargeN"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "classIntervals", ["dataPrecision","method","warnLargeN"]); // generated: option-keys.mjs
   checkOptions(options, CLASS_INTERVALS_KEYS, "classIntervals"); // generated: option-keys.mjs
   checkOptionChoice(options, "scalest", CLASS_INTERVALS_SCALEST_VALUES, "classIntervals"); // generated: option-keys.mjs
   options = naOptions(options, ["fixedBreaks", "sdM", "rangeX"]); // generated: na-normalize.mjs

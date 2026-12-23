@@ -88,7 +88,7 @@ export function aov(
   g?: readonly GroupLabel[] | DataFrame,
   options: LmFormulaOptions = {},
 ): LmFormulaResult | AovStrataFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "aov", ["weights: ...","weights","weights: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "aov", ["weights: ...","weights","weights: ..."]); // generated: option-keys.mjs
   checkOptions(options, AOV_KEYS, "aov"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
@@ -243,7 +243,7 @@ export function TukeyHSD(
 ): TukeyHSDResult {
   if ((typeof g !== "object" && g !== undefined) || arguments[2] instanceof Set) g = notOptions(g, arguments, "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."], "g"); // generated: option-keys.mjs
   if (isOptionsObject(g)) checkOptions(g, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -331,7 +331,7 @@ export function zTest(x: Sample, y?: Sample | ZTestOptions, options: ZTestOption
   if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "zTest", ["sigmaX","alternative","sigmaX: ..."], "y"); // generated: option-keys.mjs
   if (isOptionsObject(y)) checkOptions(y, Z_TEST_KEYS, "zTest"); // generated: option-keys.mjs
   if (isOptionsObject(y)) checkOptionChoice(y, "alternative", Z_TEST_ALTERNATIVE_VALUES, "zTest"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "zTest", ["sigmaX","alternative","sigmaX: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "zTest", ["sigmaX","alternative","sigmaX: ..."]); // generated: option-keys.mjs
   checkOptions(options, Z_TEST_KEYS, "zTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "alternative", Z_TEST_ALTERNATIVE_VALUES, "zTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

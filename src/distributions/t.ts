@@ -292,7 +292,7 @@ export function dt<T extends Vectorizable>(x: T, df: number, options?: DensityOp
 /** @hidden */
 export function dt<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dt(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dt", ["ncp","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dt", ["ncp","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DT_KEYS, "dt"); // generated: option-keys.mjs
   return recycleDpq(dtScalar, x, [df], options);
 }
@@ -334,7 +334,7 @@ export function pt<T extends Vectorizable>(q: T, df: number, options?: TailOptio
 /** @hidden */
 export function pt<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pt(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pt", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pt", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PT_KEYS, "pt"); // generated: option-keys.mjs
   return recycleDpq(ptScalar, q, [df], options);
 }
@@ -376,7 +376,7 @@ export function qt<T extends Vectorizable>(p: T, df: number, options?: TailOptio
 /** @hidden */
 export function qt<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qt(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qt", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qt", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QT_KEYS, "qt"); // generated: option-keys.mjs
   return recycleDpq(qtScalar, p, [df], options);
 }

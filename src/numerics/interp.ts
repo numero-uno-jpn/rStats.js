@@ -265,7 +265,7 @@ export function approx(
   /** The interpolated values, one per point of `x`. */
   y: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "approx", ["n","method","xout: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "approx", ["n","method","xout: ..."]); // generated: option-keys.mjs
   checkOptions(options, APPROX_KEYS, "approx"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -685,7 +685,7 @@ export function spline(
   /** The interpolated values, one per point of `x`. */
   y: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "spline", ["n","method","n: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "spline", ["n","method","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, SPLINE_KEYS, "spline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -775,7 +775,7 @@ export interface SplineFunction {
  * @category Numerical methods
  */
 export function splinefun(x: Sample, y: Sample, options: SplinefunOptions = {}): SplineFunction {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "splinefun", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "splinefun", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, SPLINEFUN_KEYS, "splinefun"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

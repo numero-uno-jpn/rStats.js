@@ -66,7 +66,7 @@ export interface LeveneTestResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function leveneTest(y: Sample, g: readonly GroupLabel[], options: LeveneTestOptions = {}): LeveneTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "leveneTest", ["center: ...","center","center: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "leveneTest", ["center: ...","center","center: ..."]); // generated: option-keys.mjs
   checkOptions(options, LEVENE_TEST_KEYS, "leveneTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs

@@ -187,7 +187,7 @@ export function checkCovariance(Sigma: readonly (readonly number[])[], p: number
  * @category Random numbers
  */
 export function mvrnorm(n: number, mu: readonly number[], Sigma: MatrixInput, options: MvrnormOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "mvrnorm", ["tol","tol: ...","tol: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "mvrnorm", ["tol","tol: ...","tol: ..."]); // generated: option-keys.mjs
   checkOptions(options, MVRNORM_KEYS, "mvrnorm"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   mu = naNumbers(mu); // generated: na-normalize.mjs

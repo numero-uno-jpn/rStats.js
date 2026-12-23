@@ -384,7 +384,7 @@ export interface DiagOptions {
  */
 export function diag(x: Operand, options: DiagOptions = {}): number[] | number[][]
  {
-   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diag", ["nrow","nrow: ...","nrow: ..."]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diag", ["nrow","nrow: ...","nrow: ..."]); // generated: option-keys.mjs
    checkOptions(options, DIAG_KEYS, "diag"); // generated: option-keys.mjs
    x = naVectorized(x); // generated: na-normalize.mjs
   if (isMatrix(x)) {
@@ -599,7 +599,7 @@ function dimArg(d: number | undefined, name: string): number | undefined {
  */
 export function matrix(data: number | Sample, options: MatrixOptions = {}): number[][]
  {
-   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "matrix", ["nrow","nrow: ...","byrow"]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "matrix", ["nrow","nrow: ...","byrow"]); // generated: option-keys.mjs
    checkOptions(options, MATRIX_KEYS, "matrix"); // generated: option-keys.mjs
    data = naVectorized(data); // generated: na-normalize.mjs
   const v = typeof data === "number" ? [data] : Array.from(data);
@@ -683,7 +683,7 @@ export interface SeqOptions {
  */
 export function seq(from?: number, to?: number, options: SeqOptions = {}): number[]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "seq", ["by","by: ...","by: ..."]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "seq", ["by","by: ...","by: ..."]); // generated: option-keys.mjs
    checkOptions(options, SEQ_KEYS, "seq"); // generated: option-keys.mjs
   // 1.44.4: a null from or to is R's NA (seq(NA, 5) is an error in R); from = null gave 1:5
   if ((from as unknown) === null) throw new RangeError("'from' must be a finite number");

@@ -283,7 +283,7 @@ interface LongValue {
  * @category Data frames
  */
 export function pivotLonger(data: DataFrame, options: PivotLongerOptions): DataFrame {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pivotLonger", ["cols: ...","namesTo","valuesDropNa"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pivotLonger", ["cols: ...","namesTo","valuesDropNa"]); // generated: option-keys.mjs
   checkOptions(options, PIVOT_LONGER_KEYS, "pivotLonger"); // generated: option-keys.mjs
   const colsVary = varyArg("cols_vary", options.colsVary);
   data = withoutBlanks(data);
@@ -467,7 +467,7 @@ function perColumn<T>(
  * @category Data frames
  */
 export function pivotWider(data: DataFrame, options: PivotWiderOptions = {}): DataFrame {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pivotWider", ["valuesFill","namesFrom","namesSort"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pivotWider", ["valuesFill","namesFrom","namesSort"]); // generated: option-keys.mjs
   checkOptions(options, PIVOT_WIDER_KEYS, "pivotWider"); // generated: option-keys.mjs
   const namesVary = varyArg("names_vary", options.namesVary);
   data = withoutBlanks(data);

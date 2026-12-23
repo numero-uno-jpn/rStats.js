@@ -106,7 +106,7 @@ export type PsiResult = PsiOutput | PsiOutput[];
  * @category Regression
  */
 export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "psiHuber", ["k","deriv","deriv: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "psiHuber", ["k","deriv","deriv: ..."]); // generated: option-keys.mjs
   checkOptions(options, PSI_HUBER_KEYS, "psiHuber"); // generated: option-keys.mjs
   u = naVectorized(u); // generated: na-normalize.mjs
  const k = options.k ?? 1.345;
@@ -132,7 +132,7 @@ export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResu
  * @category Regression
  */
 export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): number | number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "psiHampel", ["a","deriv","deriv: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "psiHampel", ["a","deriv","deriv: ..."]); // generated: option-keys.mjs
   checkOptions(options, PSI_HAMPEL_KEYS, "psiHampel"); // generated: option-keys.mjs
   u = naVectorized(u); // generated: na-normalize.mjs
  const a = options.a ?? 2, b = options.b ?? 4, c = options.c ?? 8;
@@ -171,7 +171,7 @@ export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): numbe
  * @category Regression
  */
 export function psiBisquare(u: PsiInput, options: RlmPsiBisquareOptions = {}): number | number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "psiBisquare", ["c","deriv","deriv: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "psiBisquare", ["c","deriv","deriv: ..."]); // generated: option-keys.mjs
   checkOptions(options, PSI_BISQUARE_KEYS, "psiBisquare"); // generated: option-keys.mjs
   u = naVectorized(u); // generated: na-normalize.mjs
  const c = options.c ?? 4.685;
@@ -785,7 +785,7 @@ function sStart(
  * @category Regression
  */
 export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}): RlmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rlm", ["k","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rlm", ["k","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, RLM_KEYS, "rlm"); // generated: option-keys.mjs
   options = naOptions(options, ["init", "weights"]); // generated: na-normalize.mjs
   return withNaAction(() => rlmFit(formula, data, withoutNaAction(options)), options, data, "rlm", undefined, (u) => formulaMissing(formula, data, u, options.weights));
@@ -1029,7 +1029,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  * @param options Reserved for future options; currently this must be an empty object.
  */
 export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}): RlmSummaryResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rlmSummary", ["","",""]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rlmSummary", ["","",""]); // generated: option-keys.mjs
   checkOptions(options, RLM_SUMMARY_KEYS, "rlmSummary"); // generated: option-keys.mjs
  const rows = fit.model.columnNames;
  const values = rows.map((_, i) => {
@@ -1054,7 +1054,7 @@ export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}):
  * @param options Reserved for future options; currently this must be an empty object.
  */
 export function rlmVcov(fit: RlmResult, options: Record<string, never> = {}): RlmVcovResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rlmVcov", ["","",""]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rlmVcov", ["","",""]); // generated: option-keys.mjs
   checkOptions(options, RLM_VCOV_KEYS, "rlmVcov"); // generated: option-keys.mjs
  return reported("rlmVcov", {
    rows: fit.model.columnNames, columns: fit.model.columnNames,

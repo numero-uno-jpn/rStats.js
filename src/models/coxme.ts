@@ -430,7 +430,7 @@ interface InnerFit {
  * @category Mixed models
  */
 export function coxme(formula: string, data: DataFrame, options: CoxmeOptions = {}): CoxmeResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "coxme", ["ties: ...","ties","sparse"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "coxme", ["ties: ...","ties","sparse"]); // generated: option-keys.mjs
   checkOptions(options, COXME_KEYS, "coxme"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), COXME_CONTROL_KEYS, "coxme", "control"); // generated: option-keys.mjs
   options = naOptions(options, ["sparse"]); // generated: na-normalize.mjs

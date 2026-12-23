@@ -82,7 +82,7 @@ const horizonOf = (h: number, what: string): number => {
  * @category Time series
  */
 export function meanf(y: readonly number[], options: SimpleForecastOptions = {}): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "meanf", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "meanf", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, MEANF_KEYS, "meanf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -173,7 +173,7 @@ interface SimpleForecastOptions {
  * @category Time series
  */
 export function rwf(y: readonly number[], options: RwfOptions = {}): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rwf", ["h","h: ...","drift"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rwf", ["h","h: ...","drift"]); // generated: option-keys.mjs
   checkOptions(options, RWF_KEYS, "rwf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -224,7 +224,7 @@ export function rwf(y: readonly number[], options: RwfOptions = {}): SimpleForec
  * @category Time series
  */
 export function naive(y: readonly number[], options: SimpleForecastOptions = {}): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "naive", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "naive", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, NAIVE_KEYS, "naive"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -242,7 +242,7 @@ export function naive(y: readonly number[], options: SimpleForecastOptions = {})
  * @category Time series
  */
 export function snaive(y: readonly number[], options: SnaiveOptions): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "snaive", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "snaive", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, SNAIVE_KEYS, "snaive"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -282,7 +282,7 @@ function fromEts(fit: EtsResult, h: number, asked: readonly number[] | undefined
  * @category Time series
  */
 export function ses(y: readonly number[], options: SesOptions = {}): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ses", ["h","initial","h: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ses", ["h","initial","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, SES_KEYS, "ses"); // generated: option-keys.mjs
   checkOptionChoice(options, "initial", SES_INITIAL_VALUES, "ses", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -330,7 +330,7 @@ interface HoltOptions {
  * @category Time series
  */
 export function holt(y: readonly number[], options: HoltOptions = {}): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "holt", ["h","initial","damped"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "holt", ["h","initial","damped"]); // generated: option-keys.mjs
   checkOptions(options, HOLT_KEYS, "holt"); // generated: option-keys.mjs
   checkOptionChoice(options, "initial", HOLT_INITIAL_VALUES, "holt", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -379,7 +379,7 @@ interface HwOptions {
  * @category Time series
  */
 export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "hw", ["frequency","seasonal","damped"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "hw", ["frequency","seasonal","damped"]); // generated: option-keys.mjs
   checkOptions(options, HW_KEYS, "hw"); // generated: option-keys.mjs
   checkOptionChoice(options, "initial", HW_INITIAL_VALUES, "hw", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -451,7 +451,7 @@ interface TslmOptions {
  * @category Time series
  */
 export function thetaf(y: readonly number[], options: ThetafOptions = {}): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "thetaf", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "thetaf", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, THETAF_KEYS, "thetaf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -516,7 +516,7 @@ export function croston(y: readonly number[], options: CrostonOptions = {}): {
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "croston", ["h","type","h: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "croston", ["h","type","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, CROSTON_KEYS, "croston"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const h = horizonOf(options.h ?? 10, "croston"); const alpha = options.alpha ?? 0.1; const type = options.type ?? "croston";
@@ -556,7 +556,7 @@ export function croston(y: readonly number[], options: CrostonOptions = {}): {
  * @category Time series
  */
 export function stlf(y: readonly number[], options: StlfOptions): SimpleForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "stlf", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "stlf", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, STLF_KEYS, "stlf"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
@@ -621,7 +621,7 @@ export interface TslmResult {
  * @category Time series
  */
 export function tslm(y: readonly number[], options: TslmOptions = {}): TslmResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tslm", ["frequency","frequency: ...","trend"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tslm", ["frequency","frequency: ...","trend"]); // generated: option-keys.mjs
   checkOptions(options, TSLM_KEYS, "tslm"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;

@@ -112,7 +112,7 @@ export interface SplineDesignOptions {
  * @category Smoothing
  */
 export function splineDesign(knots: readonly number[], x: readonly number[], options: SplineDesignOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "splineDesign", ["ord","ord: ...","outerOk"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "splineDesign", ["ord","ord: ...","outerOk"]); // generated: option-keys.mjs
   checkOptions(options, SPLINE_DESIGN_KEYS, "splineDesign"); // generated: option-keys.mjs
   knots = naNumbers(knots); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -268,7 +268,7 @@ function makeBasis(kind: "bs" | "ns", x: readonly number[], options: SplineBasis
  * @category Smoothing
  */
 export function bs(x: readonly number[], options: SplineBasisOptions = {}): SplineBasis {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "bs", ["df","df: ...","intercept"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "bs", ["df","df: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, BS_KEYS, "bs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["knots", "boundaryKnots"]); // generated: na-normalize.mjs
@@ -290,7 +290,7 @@ export function bs(x: readonly number[], options: SplineBasisOptions = {}): Spli
  * @category Smoothing
  */
 export function ns(x: readonly number[], options: Omit<SplineBasisOptions, "degree" | "warnOutside"> = {}): SplineBasis {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ns", ["df","df: ...","intercept"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ns", ["df","df: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, NS_KEYS, "ns"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["knots", "boundaryKnots"]); // generated: na-normalize.mjs
@@ -424,7 +424,7 @@ export interface InterpSplineOptions {
  * @category Smoothing
  */
 export function interpSpline(x: readonly number[], y: readonly number[], options: InterpSplineOptions = {}): SplineObject {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "interpSpline", ["bSpline: ...","bSpline: ...","bSpline"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "interpSpline", ["bSpline: ...","bSpline: ...","bSpline"]); // generated: option-keys.mjs
   checkOptions(options, INTERP_SPLINE_KEYS, "interpSpline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -495,7 +495,7 @@ export interface PeriodicSplineOptions {
  * @category Smoothing
  */
 export function periodicSpline(x: readonly number[], y: readonly number[], options: PeriodicSplineOptions = {}): BSpline {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "periodicSpline", ["period","period: ...","period: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "periodicSpline", ["period","period: ...","period: ..."]); // generated: option-keys.mjs
   checkOptions(options, PERIODIC_SPLINE_KEYS, "periodicSpline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -617,7 +617,7 @@ export function predictSpline(s: SplineObject, x: readonly number[], options: { 
 } {
   if (typeof s !== "object" && s !== undefined) notOptions(s, x, "predictSpline", ["order","kind","kind: ..."], "s"); // generated: option-keys.mjs
   checkOptions(s, PREDICT_SPLINE_KEYS_0, "predictSpline"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "predictSpline", ["deriv","deriv: ...","deriv: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predictSpline", ["deriv","deriv: ...","deriv: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_SPLINE_KEYS_2, "predictSpline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   x = naCells(x);

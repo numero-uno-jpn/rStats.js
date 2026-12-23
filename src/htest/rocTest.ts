@@ -242,7 +242,7 @@ export interface CiAucResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ciAuc", ["confLevel","method","bootStratified"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ciAuc", ["confLevel","method","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_AUC_KEYS, "ciAuc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   // 1.44.3 (W5, W6): a null confLevel or bootN is a missing value (an error in the checks), a null method or
@@ -467,7 +467,7 @@ export function rocTest(
 ): RocTestResult {
   if (typeof c !== "object" && c !== undefined) notOptions(c, d, "rocTest", ["specificity","alternative","correct"], "options or predictor2"); // generated: option-keys.mjs
   if (isOptionsObject(c)) checkOptions(c, ROC_TEST_KEYS, "rocTest"); // generated: option-keys.mjs
-  if (typeof d !== "object" && d !== undefined) d = notOptions(d, arguments[4], "rocTest", ["specificity","alternative","correct"]); // generated: option-keys.mjs
+  if (d === null || (typeof d !== "object" && d !== undefined)) d = notOptions(d, arguments[4], "rocTest", ["specificity","alternative","correct"]); // generated: option-keys.mjs
   checkOptions(d, ROC_TEST_KEYS, "rocTest"); // generated: option-keys.mjs
   b = naNumbers(b); // generated: na-normalize.mjs
   c = naNumbers(c); // generated: na-normalize.mjs

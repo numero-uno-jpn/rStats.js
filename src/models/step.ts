@@ -631,7 +631,7 @@ function checkNumber(v: unknown, name: string, positive = false): number {
  * @category Model selection
  */
 export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [number, number] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "extractAIC", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "extractAIC", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
   checkOptions(options, EXTRACT_AIC_KEYS, "extractAIC"); // generated: option-keys.mjs
   const k = checkNumber(options.k ?? 2, "k");
   const scale = checkNumber(options.scale ?? 0, "scale", true);
@@ -665,7 +665,7 @@ export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [nu
  * @category Model selection
  */
 export function drop1(fit: StepModel, data: DataFrame, options: AddDropOptions = {}): AddDropTable {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "drop1", ["scale","scope","scale: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "drop1", ["scale","scope","scale: ..."]); // generated: option-keys.mjs
   checkOptions(options, DROP1_KEYS, "drop1"); // generated: option-keys.mjs
   checkOptionChoice(options, "test", DROP1_TEST_VALUES, "drop1", ["Chisq","LRT","F"]); // generated: option-keys.mjs
   const ctx = contextOf(fit, data, "drop1");
@@ -709,7 +709,7 @@ export function drop1(fit: StepModel, data: DataFrame, options: AddDropOptions =
  * @category Model selection
  */
 export function add1(fit: StepModel, data: DataFrame, options: AddDropOptions = {}): AddDropTable {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "add1", ["scale","scope","scale: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "add1", ["scale","scope","scale: ..."]); // generated: option-keys.mjs
   checkOptions(options, ADD1_KEYS, "add1"); // generated: option-keys.mjs
   checkOptionChoice(options, "test", ADD1_TEST_VALUES, "add1", ["Chisq","LRT","F"]); // generated: option-keys.mjs
   const ctx = contextOf(fit, data, "add1");
@@ -868,7 +868,7 @@ const cmp = (a: number, b: number): number => (Number.isNaN(a) ? (Number.isNaN(b
  * @category Model selection
  */
 export function step<F extends StepModel>(fit: F, data: DataFrame, options: StepOptions = {}): StepResult<F> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "step", ["k","scope","scope: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "step", ["k","scope","scope: ..."]); // generated: option-keys.mjs
   checkOptions(options, STEP_KEYS, "step"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "scope"), STEP_SCOPE_KEYS, "step", "scope"); // generated: option-keys.mjs
   return inheritUsage(search(fit, data, options, "step"), [fit]);
@@ -893,7 +893,7 @@ export function step<F extends StepModel>(fit: F, data: DataFrame, options: Step
  * @category Model selection
  */
 export function stepAIC<F extends StepModel>(fit: F, data: DataFrame, options: StepOptions = {}): StepResult<F> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "stepAIC", ["k","scope","scope: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "stepAIC", ["k","scope","scope: ..."]); // generated: option-keys.mjs
   checkOptions(options, STEP_AIC_KEYS, "stepAIC"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "scope"), STEP_AIC_SCOPE_KEYS, "stepAIC", "scope"); // generated: option-keys.mjs
   return inheritUsage(search(fit, data, options, "stepAIC"), [fit]);

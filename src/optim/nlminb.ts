@@ -140,7 +140,7 @@ const recycle = (v: number | readonly number[] | undefined, n: number, d: number
  * @category Numerical methods
  */
 export function nlminb(start: readonly number[], objective: (x: number[]) => number, options: NlminbOptions = {}): NlminbResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "nlminb", ["scale","gradient: ...","gradient: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "nlminb", ["scale","gradient: ...","gradient: ..."]); // generated: option-keys.mjs
   checkOptions(options, NLMINB_KEYS, "nlminb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLMINB_CONTROL_KEYS, "nlminb", "control"); // generated: option-keys.mjs
   start = naNumbers(start); // generated: na-normalize.mjs

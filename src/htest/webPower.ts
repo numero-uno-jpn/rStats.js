@@ -153,7 +153,7 @@ function rmanovaPower(n: number, ng: number, nm: number, f: number, nscor: numbe
  * @category Effect sizes and power
  */
 export function wpRmanova(options: WpRmanovaOptions): WpRmanovaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "wpRmanova", ["n","type","n: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "wpRmanova", ["n","type","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, WP_RMANOVA_KEYS, "wpRmanova"); // generated: option-keys.mjs
   const fn = "wpRmanova";
   let { n, f, power } = options;
@@ -318,7 +318,7 @@ function correlationPower(n: number, r: number, p: number, rho0: number, alpha: 
  * @category Effect sizes and power
  */
 export function wpCorrelation(options: WpCorrelationOptions = {}): WpCorrelationResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "wpCorrelation", ["n","alternative","n: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "wpCorrelation", ["n","alternative","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, WP_CORRELATION_KEYS, "wpCorrelation"); // generated: option-keys.mjs
   const fn = "wpCorrelation";
   let { n, r, power } = options;

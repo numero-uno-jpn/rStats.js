@@ -322,7 +322,7 @@ export function survdiff(
   group: readonly (GroupLabel | null)[],
   options: SurvdiffOptions = {},
 ): SurvdiffResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "survdiff", ["rho","rho: ...","rho: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "survdiff", ["rho","rho: ...","rho: ..."]); // generated: option-keys.mjs
   checkOptions(options, SURVDIFF_KEYS, "survdiff"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   status = naLabels(status); // generated: na-normalize.mjs
@@ -492,7 +492,7 @@ export function survfit(time: readonly number[] | string | CoxphFormulaResult, s
   if ((typeof status !== "object" && status !== undefined) || arguments[2] instanceof Set) status = notOptions(status, arguments, "survfit", ["confInt","confType","newdata: ..."], "status or data or options"); // generated: option-keys.mjs
   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_KEYS_1, "survfit"); // generated: option-keys.mjs
   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptionChoice(status, "confType", SURVFIT_CONF_TYPE_VALUES, "survfit"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "survfit", ["rmean","id","robust"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "survfit", ["rmean","id","robust"]); // generated: option-keys.mjs
   checkOptions(options, SURVFIT_KEYS_2, "survfit"); // generated: option-keys.mjs
   checkOptionChoice(options, "confType", SURVFIT_CONF_TYPE_VALUES_2, "survfit"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", SURVFIT_NA_ACTION_VALUES, "survfit", []); // generated: option-keys.mjs

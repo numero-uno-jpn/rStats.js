@@ -1184,7 +1184,7 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  * @category Agreement, reliability and factor analysis
  */
 export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "mcreg", ["errorRatio","methodReg","naRm"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "mcreg", ["errorRatio","methodReg","naRm"]); // generated: option-keys.mjs
   checkOptions(options, MCREG_KEYS, "mcreg"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

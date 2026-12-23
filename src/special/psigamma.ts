@@ -299,7 +299,7 @@ export function digamma(x: number): number {
  * @category Special functions
  */
 export function trigamma(x: number, options?: RCompatibleOptions): number {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "trigamma", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "trigamma", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
   checkOptions(options, TRIGAMMA_KEYS, "trigamma"); // generated: option-keys.mjs
   x = naNumber(x); // generated: na-normalize.mjs
   return polygamma(1, x, options?.rCompatible ?? true);
@@ -327,7 +327,7 @@ export function trigamma(x: number, options?: RCompatibleOptions): number {
  * @category Special functions
  */
 export function psigamma(x: number, deriv = 0, options?: RCompatibleOptions): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "psigamma", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "psigamma", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
   checkOptions(options, PSIGAMMA_KEYS, "psigamma"); // generated: option-keys.mjs
   x = naNumber(x); // generated: na-normalize.mjs
   deriv = naNumber(deriv); // generated: na-normalize.mjs

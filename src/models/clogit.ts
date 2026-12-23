@@ -189,7 +189,7 @@ function test(statistic: number, df: number): CoxphTest {
  */
 export function clogit(y: readonly (number | string | boolean | null)[], x: readonly (readonly number[])[], strata: readonly Label[],
   options: ClogitOptions = {}): ClogitResult {
-    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "clogit", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+    if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "clogit", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
     checkOptions(options, CLOGIT_KEYS, "clogit"); // generated: option-keys.mjs
     checkOptions(nestedOptions(options, "control"), CLOGIT_CONTROL_KEYS, "clogit", "control"); // generated: option-keys.mjs
     y = naNumbers(y); // generated: na-normalize.mjs

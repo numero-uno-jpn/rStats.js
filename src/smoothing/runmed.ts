@@ -137,7 +137,7 @@ export interface RunmedResult {
  * @param options End-rule and missing-value handling settings.
  */
 export function runmed(x: readonly number[], k: number, options: RunmedOptions = {}): RunmedResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "runmed", ["endrule: ...","endrule","endrule: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "runmed", ["endrule: ...","endrule","endrule: ..."]); // generated: option-keys.mjs
   checkOptions(options, RUNMED_KEYS, "runmed"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   k = naNumber(k); // generated: na-normalize.mjs

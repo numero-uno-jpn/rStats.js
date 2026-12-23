@@ -426,7 +426,7 @@ export interface BesselOptions {
  * @category Special functions
  */
 export function besselI(x: number, nu: number, options: BesselOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "besselI", ["exponScaled: ...","exponScaled: ...","exponScaled"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "besselI", ["exponScaled: ...","exponScaled: ...","exponScaled"]); // generated: option-keys.mjs
   checkOptions(options, BESSEL_I_KEYS, "besselI"); // generated: option-keys.mjs
   x = naNumber(x); // generated: na-normalize.mjs
   nu = naNumber(nu); // generated: na-normalize.mjs
@@ -493,7 +493,7 @@ export function besselI(x: number, nu: number, options: BesselOptions = {}): num
  * @category Special functions
  */
 export function besselK(x: number, nu: number, options: BesselOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "besselK", ["exponScaled: ...","exponScaled: ...","exponScaled"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "besselK", ["exponScaled: ...","exponScaled: ...","exponScaled"]); // generated: option-keys.mjs
   checkOptions(options, BESSEL_K_KEYS, "besselK"); // generated: option-keys.mjs
   x = naNumber(x); // generated: na-normalize.mjs
   nu = naNumber(nu); // generated: na-normalize.mjs

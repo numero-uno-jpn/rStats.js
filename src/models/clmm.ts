@@ -656,7 +656,7 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * @category Mixed models
  */
 export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}): ClmmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "clmm", ["nAGQ","link","link: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "clmm", ["nAGQ","link","link: ..."]); // generated: option-keys.mjs
   checkOptions(options, CLMM_KEYS, "clmm"); // generated: option-keys.mjs
   options = naOptions(options, ["weights", "start"]); // generated: na-normalize.mjs
   failBeforeFit(formula, data, options, "clmm");
@@ -1237,7 +1237,7 @@ export interface ClmmPredictResult extends DataUsageResult {
  * @category Mixed models
  */
 export function clmmPredict(fit: ClmmResult, options: ClmmPredictOptions = {}): ClmmPredictResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "clmmPredict", ["newdata: ...","type","conditional"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "clmmPredict", ["newdata: ...","type","conditional"]); // generated: option-keys.mjs
   checkOptions(options, CLMM_PREDICT_KEYS, "clmmPredict"); // generated: option-keys.mjs
   const out = clmmPredictRows(fit, options);
   if ((options as { newdata?: unknown } | undefined)?.newdata !== undefined) return inheritUsage(out, [fit]);

@@ -200,7 +200,7 @@ export function wilcoxTest(
   if (typeof y === "number" || typeof y === "boolean" || arguments[2] instanceof Set) y = notOptions(y, arguments, "wilcoxTest", ["mu","alternative","paired"], "y or data"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, WILCOX_TEST_KEYS, "wilcoxTest"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptionChoice(y, "naAction", WILCOX_TEST_NA_ACTION_VALUES, "wilcoxTest", []); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "wilcoxTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "wilcoxTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
   checkOptions(options, WILCOX_TEST_KEYS, "wilcoxTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", WILCOX_TEST_NA_ACTION_VALUES, "wilcoxTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

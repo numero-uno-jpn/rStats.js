@@ -329,7 +329,7 @@ function coefficient(fit: MediationModel, name: string, role: string): Coefficie
  * @category Causal inference
  */
 export function sobelTest(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions): SobelTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "sobelTest", ["treat: ...","treat","treat: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "sobelTest", ["treat: ...","treat","treat: ..."]); // generated: option-keys.mjs
   checkOptions(options, SOBEL_TEST_KEYS, "sobelTest"); // generated: option-keys.mjs
   coefficient(modelM, options.treat, "mediator");
   coefficient(modelY, options.mediator, "outcome");
@@ -425,7 +425,7 @@ function checkLevel(level: number): void {
  * @category Causal inference
  */
 export function mediationMonteCarlo(modelM: MediationModel, modelY: MediationModel, options: MediationMonteCarloOptions): MediationMonteCarloResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "mediationMonteCarlo", ["nmc","treat","nmc: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "mediationMonteCarlo", ["nmc","treat","nmc: ..."]); // generated: option-keys.mjs
   checkOptions(options, MEDIATION_MONTE_CARLO_KEYS, "mediationMonteCarlo"); // generated: option-keys.mjs
   const nmc = Math.trunc(options.nmc ?? 20000), level = options.confLevel ?? 0.95;
   checkLevel(level);
@@ -645,7 +645,7 @@ const weightOf = (fit: MediationModel, i: number): number => ("family" in fit ? 
  * @category Causal inference
  */
 export function moderatedMediation(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: ModeratedMediationOptions): ModeratedMediationResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "moderatedMediation", ["treatValue","method","robustSE"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "moderatedMediation", ["treatValue","method","robustSE"]); // generated: option-keys.mjs
   checkOptions(options, MODERATED_MEDIATION_KEYS, "moderatedMediation"); // generated: option-keys.mjs
   const { treat, mediator, moderator } = options;
   if (typeof treat !== "string" || typeof mediator !== "string" || typeof moderator !== "string")

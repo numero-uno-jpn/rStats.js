@@ -60,7 +60,7 @@ export interface BoxplotStatsResult {
  * @category Descriptive statistics
  */
 export function boxplotStats(x: Sample, options: BoxplotStatsOptions = {}): BoxplotStatsResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxplotStats", ["coef","coef: ...","doConf"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxplotStats", ["coef","coef: ...","doConf"]); // generated: option-keys.mjs
   checkOptions(options, BOXPLOT_STATS_KEYS, "boxplotStats"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const coef = options.coef ?? 1.5;

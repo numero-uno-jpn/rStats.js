@@ -113,7 +113,7 @@ export interface SvyglmResult extends DataUsageResult {
  * ```
  */
 export function svyglm(x: MatrixInput | Sample, y: Sample | readonly (number | string | boolean | null)[], options: SvyglmOptions): SvyglmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "svyglm", ["epsilon","family","weights: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "svyglm", ["epsilon","family","weights: ..."]); // generated: option-keys.mjs
   checkOptions(options, SVYGLM_KEYS, "svyglm"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "family"), SVYGLM_FAMILY_KEYS, "svyglm", "family"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "family.link"), SVYGLM_FAMILY_LINK_KEYS, "svyglm", "family.link"); // generated: option-keys.mjs

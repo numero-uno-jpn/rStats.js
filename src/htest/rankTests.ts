@@ -114,7 +114,7 @@ export function kruskalTest(x: Sample | readonly Sample[], g?: readonly GroupLab
  */
 export function kruskalTest(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult;
 export function kruskalTest(x: Sample | readonly Sample[] | string, g?: readonly GroupLabel[] | DataFrame, options: TestNaActionOptions = {}): ChisqStatTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kruskalTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kruskalTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, KRUSKAL_TEST_KEYS, "kruskalTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", KRUSKAL_TEST_NA_ACTION_VALUES, "kruskalTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -171,7 +171,7 @@ export function friedmanTest(y: readonly (readonly number[])[]): ChisqStatTestRe
  */
 export function friedmanTest(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult;
 export function friedmanTest(y: readonly (readonly number[])[] | string, data?: DataFrame, options: TestNaActionOptions = {}): ChisqStatTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "friedmanTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "friedmanTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, FRIEDMAN_TEST_KEYS, "friedmanTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", FRIEDMAN_TEST_NA_ACTION_VALUES, "friedmanTest", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -262,7 +262,7 @@ export function pageTest(
   if (isOptionsObject(blocks)) checkOptions(blocks, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
   if (isOptionsObject(blocks)) checkOptionChoice(blocks, "alternative", PAGE_TEST_ALTERNATIVE_VALUES, "pageTest"); // generated: option-keys.mjs
   if (isOptionsObject(blocks)) checkOptionChoice(blocks, "naAction", PAGE_TEST_NA_ACTION_VALUES, "pageTest", []); // generated: option-keys.mjs
-  if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[4], "pageTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (maybeOptions === null || (typeof maybeOptions !== "object" && maybeOptions !== undefined)) maybeOptions = notOptions(maybeOptions, arguments[4], "pageTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(maybeOptions, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
   checkOptionChoice(maybeOptions, "alternative", PAGE_TEST_ALTERNATIVE_VALUES, "pageTest"); // generated: option-keys.mjs
   checkOptionChoice(maybeOptions, "naAction", PAGE_TEST_NA_ACTION_VALUES, "pageTest", []); // generated: option-keys.mjs
@@ -402,7 +402,7 @@ export interface CochranQTestOptions {
  * @category Hypothesis tests
  */
 export function cochranQTest(y: readonly (readonly (number | string | boolean | null)[])[], options: CochranQTestOptions = {}): ChisqStatTestResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, COCHRAN_QTEST_KEYS, "cochranQTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   y = naLabels(y); // generated: na-normalize.mjs
@@ -465,7 +465,7 @@ export function quadeTest(y: readonly (readonly number[])[]): QuadeTestResult;
  */
 export function quadeTest(formula: string, data: DataFrame, options?: TestNaActionOptions): QuadeTestResult;
 export function quadeTest(y: readonly (readonly number[])[] | string, data?: DataFrame, options: TestNaActionOptions = {}): QuadeTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "quadeTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "quadeTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, QUADE_TEST_KEYS, "quadeTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", QUADE_TEST_NA_ACTION_VALUES, "quadeTest", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -571,7 +571,7 @@ export function flignerTest(x: Sample | readonly Sample[], g?: readonly GroupLab
  */
 export function flignerTest(formula: string, data: DataFrame, options?: TestNaActionOptions): ChisqStatTestResult;
 export function flignerTest(x: Sample | readonly Sample[] | string, g?: readonly GroupLabel[] | DataFrame, options: TestNaActionOptions = {}): ChisqStatTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "flignerTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "flignerTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, FLIGNER_TEST_KEYS, "flignerTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", FLIGNER_TEST_NA_ACTION_VALUES, "flignerTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -657,7 +657,7 @@ export function moodTest(x: Sample, y: Sample, options?: MoodTestOptions): HTest
  */
 export function moodTest(formula: string, data: DataFrame, options?: MoodTestOptions): HTest;
 export function moodTest(x: Sample | string, y: Sample | DataFrame, options: MoodTestOptions = {}): HTest {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "moodTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "moodTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, MOOD_TEST_KEYS, "moodTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", MOOD_TEST_NA_ACTION_VALUES, "moodTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

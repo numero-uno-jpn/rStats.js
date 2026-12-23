@@ -318,7 +318,7 @@ export function dbeta<T extends Vectorizable>(x: T, shape1: number, shape2: numb
 /** @hidden */
 export function dbeta<T extends Vectorizable>(x: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dbeta(x: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "dbeta", ["ncp","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "dbeta", ["ncp","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DBETA_KEYS, "dbeta"); // generated: option-keys.mjs
   return recycleDpq(dbetaScalar, x, [shape1, shape2], options);
 }
@@ -362,7 +362,7 @@ export function pbeta<T extends Vectorizable>(q: T, shape1: number, shape2: numb
 /** @hidden */
 export function pbeta<T extends Vectorizable>(q: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pbeta(q: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "pbeta", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "pbeta", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PBETA_KEYS, "pbeta"); // generated: option-keys.mjs
   return recycleDpq(pbetaScalar, q, [shape1, shape2], options);
 }
@@ -407,7 +407,7 @@ export function qbeta<T extends Vectorizable>(p: T, shape1: number, shape2: numb
 /** @hidden */
 export function qbeta<T extends Vectorizable>(p: T, shape1: RecycledParam, shape2: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qbeta(p: Vectorizable, shape1: RecycledParam, shape2: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "qbeta", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "qbeta", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QBETA_KEYS, "qbeta"); // generated: option-keys.mjs
   return recycleDpq(qbetaScalar, p, [shape1, shape2], options);
 }

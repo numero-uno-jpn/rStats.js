@@ -200,7 +200,7 @@ const numberOf = cellNumber;
  * @category Regression
  */
 export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "btm", ["outcome: ...","outcome","outcome: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "btm", ["outcome: ...","outcome","outcome: ..."]); // generated: option-keys.mjs
   checkOptions(options, BTM_KEYS, "btm"); // generated: option-keys.mjs
   const warnings = new Warnings();
   const terms = parseBtFormula(options.formula ?? "~ ..");

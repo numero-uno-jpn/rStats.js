@@ -93,7 +93,7 @@ export function qqPlotData(y: Sample) {
  * @category Plot data
  */
 export function densityPlotData(x: Sample, options: KernelDensityOptions = {}) {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "densityPlotData", ["bw","bw","naRm"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "densityPlotData", ["bw","bw","naRm"]); // generated: option-keys.mjs
   checkOptions(options, DENSITY_PLOT_DATA_KEYS, "densityPlotData"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
@@ -153,7 +153,7 @@ export function boxplotData(
   groups: Sample | Readonly<Record<string, Sample>>,
   options: BoxplotStatsOptions = {},
 ) {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxplotData", ["coef","coef: ...","doConf"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxplotData", ["coef","coef: ...","doConf"]); // generated: option-keys.mjs
   checkOptions(options, BOXPLOT_DATA_KEYS, "boxplotData"); // generated: option-keys.mjs
   groups = naNumbers(groups); // generated: na-normalize.mjs
   const named: [string, Sample][] = Array.isArray(groups) || groups instanceof Float64Array
@@ -266,7 +266,7 @@ export function ecdfPlotData(x: Sample) {
  * @category Plot data
  */
 export function histPlotData(x: Sample | HistResult, options: HistOptions = {}) {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "histPlotData", ["breaks","breaks","right"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "histPlotData", ["breaks","breaks","right"]); // generated: option-keys.mjs
   checkOptions(options, HIST_PLOT_DATA_KEYS, "histPlotData"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["breaks"]); // generated: na-normalize.mjs

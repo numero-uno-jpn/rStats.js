@@ -54,7 +54,7 @@ interface TsFilterOptions {
  * @category Time series
  */
 export function tsFilter(x: readonly number[], f: readonly number[], options: TsFilterOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tsFilter", ["method: ...","method","circular"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tsFilter", ["method: ...","method","circular"]); // generated: option-keys.mjs
   checkOptions(options, TS_FILTER_KEYS, "tsFilter"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   f = naNumbers(f); // generated: na-normalize.mjs
@@ -136,7 +136,7 @@ export function boxTest(x: readonly number[], options: BoxTestOptions = {}): {
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxTest", ["lag","type","lag: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxTest", ["lag","type","lag: ..."]); // generated: option-keys.mjs
   checkOptions(options, BOX_TEST_KEYS, "boxTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const type = matchChoice(options.type, ["Box-Pierce", "Ljung-Box"] as const, "type"); const fitdf = options.fitdf ?? 0;
@@ -191,7 +191,7 @@ interface DiffInvOptions {
  * @category Time series
  */
 export function diffinv(x: readonly number[], options: DiffInvOptions = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diffinv", ["lag","lag: ...","lag: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diffinv", ["lag","lag: ...","lag: ..."]); // generated: option-keys.mjs
   checkOptions(options, DIFFINV_KEYS, "diffinv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["xi"]); // generated: na-normalize.mjs
@@ -250,7 +250,7 @@ export interface DecomposeResult {
  * @category Time series
  */
 export function decompose(x: readonly number[], options: DecomposeOptions): DecomposeResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "decompose", ["frequency","type","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "decompose", ["frequency","type","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, DECOMPOSE_KEYS, "decompose"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["filter"]); // generated: na-normalize.mjs
@@ -346,7 +346,7 @@ interface ArOptions {
  * @category Time series
  */
 export function ar(x: readonly number[], options: ArOptions = {}): ArResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ar", ["orderMax","method","aic"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ar", ["orderMax","method","aic"]); // generated: option-keys.mjs
   checkOptions(options, AR_KEYS, "ar"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // R's match.arg of the method, "yw" being its other name of "yule-walker"
@@ -553,7 +553,7 @@ interface Arima0Options {
  * @category Time series
  */
 export function arima0(x: readonly number[], options: Arima0Options = {}): ArimaResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "arima0", ["frequency","order: ...","includeMean"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "arima0", ["frequency","order: ...","includeMean"]); // generated: option-keys.mjs
   checkOptions(options, ARIMA0_KEYS, "arima0"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["order", "seasonal"]); // generated: na-normalize.mjs

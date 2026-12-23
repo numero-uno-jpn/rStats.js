@@ -119,7 +119,7 @@ export interface CiCoordsResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function ciCoords(curve: RocResult, x: number | readonly number[] | "best", options: CiCoordsOptions = {}): CiCoordsResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ciCoords", ["confLevel","bestMethod","bootStratified"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ciCoords", ["confLevel","bestMethod","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_COORDS_KEYS, "ciCoords"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["bestWeights"]); // generated: na-normalize.mjs

@@ -181,7 +181,7 @@ function naRows(cols: readonly (readonly number[])[], action: SpecNaAction): [nu
  * @category Time series
  */
 export function specPgram(x: readonly number[] | readonly (readonly number[])[], options: SpecPgramOptions = {}): SpecResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "specPgram", ["spans","naAction","fast"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "specPgram", ["spans","naAction","fast"]); // generated: option-keys.mjs
   checkOptions(options, SPEC_PGRAM_KEYS, "specPgram"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "kernel"), SPEC_PGRAM_KERNEL_KEYS, "specPgram", "kernel"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", SPEC_PGRAM_NA_ACTION_VALUES, "specPgram", []); // generated: option-keys.mjs
@@ -314,7 +314,7 @@ export interface SpectrumOptions extends SpecPgramOptions {
  * @category Time series
  */
 export function spectrum(x: readonly number[] | readonly (readonly number[])[], options: SpectrumOptions = {}): SpecResult | SpecArResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "spectrum", ["nFreq","method","fast"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "spectrum", ["nFreq","method","fast"]); // generated: option-keys.mjs
   checkOptions(options, SPECTRUM_KEYS, "spectrum"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "kernel"), SPECTRUM_KERNEL_KEYS, "spectrum", "kernel"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", SPECTRUM_NA_ACTION_VALUES, "spectrum", []); // generated: option-keys.mjs
@@ -380,7 +380,7 @@ export interface CpgramResult {
  * @category Time series
  */
 export function cpgram(x: readonly number[], options: CpgramOptions = {}): CpgramResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cpgram", ["taper","taper: ...","taper: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cpgram", ["taper","taper: ...","taper: ..."]); // generated: option-keys.mjs
   checkOptions(options, CPGRAM_KEYS, "cpgram"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const taper = options.taper ?? 0.1, frequency = options.frequency ?? 1;

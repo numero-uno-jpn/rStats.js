@@ -246,7 +246,7 @@ const SIG_MESSAGE = "'sig.level' must be numeric in [0, 1]";
  * @category Effect sizes and power
  */
 export function powerTTest(options: PowerTTestOptions = {}): PowerTTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "powerTTest", ["n","alternative","strict"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "powerTTest", ["n","alternative","strict"]); // generated: option-keys.mjs
   checkOptions(options, POWER_TTEST_KEYS, "powerTTest"); // generated: option-keys.mjs
   let { n, delta, power } = options;
   let sd = options.sd === undefined ? 1 : options.sd;
@@ -391,7 +391,7 @@ export interface PowerPropTestResult {
  * @category Effect sizes and power
  */
 export function powerPropTest(options: PowerPropTestOptions = {}): PowerPropTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "powerPropTest", ["n","alternative","strict"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "powerPropTest", ["n","alternative","strict"]); // generated: option-keys.mjs
   checkOptions(options, POWER_PROP_TEST_KEYS, "powerPropTest"); // generated: option-keys.mjs
   let { n, p1, p2, power } = options;
   let sigLevel = options.sigLevel === undefined ? 0.05 : options.sigLevel;
@@ -560,7 +560,7 @@ function scaledProductOver(a: number, b: number, c: number, d: number): number {
  * @category Effect sizes and power
  */
 export function powerAnovaTest(options: PowerAnovaTestOptions = {}): PowerAnovaTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "powerAnovaTest", ["groups","groups: ...","groups: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "powerAnovaTest", ["groups","groups: ...","groups: ..."]); // generated: option-keys.mjs
   checkOptions(options, POWER_ANOVA_TEST_KEYS, "powerAnovaTest"); // generated: option-keys.mjs
   let { groups, n, betweenVar, withinVar, power } = options;
   let sigLevel = options.sigLevel === undefined ? 0.05 : options.sigLevel;

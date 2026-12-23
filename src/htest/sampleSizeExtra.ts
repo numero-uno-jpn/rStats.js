@@ -196,7 +196,7 @@ function epiIntFactor(cov: EpiIntCovariates, name: string): { factor: number; pi
 export function powerEpiInt(n: number, theta: number, psi: number, covariates: EpiIntCovariates, options: EpiIntOptions = {}): PowerEpiIntResult {
   if (typeof covariates !== "object" && covariates !== undefined) notOptions(covariates, options, "powerEpiInt", ["p","p: ...","p: ..."], "covariates"); // generated: option-keys.mjs
   checkOptions(covariates, POWER_EPI_INT_KEYS_3, "powerEpiInt"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "powerEpiInt", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "powerEpiInt", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
   checkOptions(options, POWER_EPI_INT_KEYS_4, "powerEpiInt"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   theta = naNumber(theta); // generated: na-normalize.mjs
@@ -232,7 +232,7 @@ export function powerEpiInt(n: number, theta: number, psi: number, covariates: E
 export function ssizeEpiInt(power: number, theta: number, psi: number, covariates: EpiIntCovariates, options: EpiIntOptions = {}): SsizeEpiIntResult {
   if (typeof covariates !== "object" && covariates !== undefined) notOptions(covariates, options, "ssizeEpiInt", ["p","p: ...","p: ..."], "covariates"); // generated: option-keys.mjs
   checkOptions(covariates, SSIZE_EPI_INT_KEYS_3, "ssizeEpiInt"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "ssizeEpiInt", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "ssizeEpiInt", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
   checkOptions(options, SSIZE_EPI_INT_KEYS_4, "ssizeEpiInt"); // generated: option-keys.mjs
   power = naNumber(power); // generated: na-normalize.mjs
   theta = naNumber(theta); // generated: na-normalize.mjs
@@ -323,7 +323,7 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
  * @category Effect sizes and power
  */
 export function powerStratify(n: number, timeUnit: number, gVec: readonly number[], PVec: readonly number[], HR: number, lambda0Vec: readonly number[], options: StratifyOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[7], "powerStratify", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[7], "powerStratify", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
   checkOptions(options, POWER_STRATIFY_KEYS, "powerStratify"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   timeUnit = naNumber(timeUnit); // generated: na-normalize.mjs
@@ -358,7 +358,7 @@ export function powerStratify(n: number, timeUnit: number, gVec: readonly number
  * @category Effect sizes and power
  */
 export function ssizeStratify(power: number, timeUnit: number, gVec: readonly number[], PVec: readonly number[], HR: number, lambda0Vec: readonly number[], options: StratifyOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[7], "ssizeStratify", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[7], "ssizeStratify", ["alpha","alpha: ...","alpha: ..."]); // generated: option-keys.mjs
   checkOptions(options, SSIZE_STRATIFY_KEYS, "ssizeStratify"); // generated: option-keys.mjs
   power = naNumber(power); // generated: na-normalize.mjs
   timeUnit = naNumber(timeUnit); // generated: na-normalize.mjs
@@ -420,7 +420,7 @@ export interface SsizePaired2x2Result {
  * @category Effect sizes and power
  */
 export function ssizePaired2x2(pb: number, pc: number, power: number, options: SsizePaired2x2Options = {}): SsizePaired2x2Result {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "ssizePaired2x2", ["nmax","alternative","strict"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "ssizePaired2x2", ["nmax","alternative","strict"]); // generated: option-keys.mjs
   checkOptions(options, SSIZE_PAIRED2X2_KEYS, "ssizePaired2x2"); // generated: option-keys.mjs
   pb = naNumber(pb); // generated: na-normalize.mjs
   pc = naNumber(pc); // generated: na-normalize.mjs
@@ -478,7 +478,7 @@ export interface EpiSssimpleestbOptions {
  * @category Effect sizes and power
  */
 export function epiSssimpleestb(Py: number, epsilon: number, options: EpiSssimpleestbOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "epiSssimpleestb", ["N","error","nfractional"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "epiSssimpleestb", ["N","error","nfractional"]); // generated: option-keys.mjs
   checkOptions(options, EPI_SSSIMPLEESTB_KEYS, "epiSssimpleestb"); // generated: option-keys.mjs
   Py = naNumber(Py); // generated: na-normalize.mjs
   epsilon = naNumber(epsilon); // generated: na-normalize.mjs
@@ -537,7 +537,7 @@ export interface EpiSssimpleestcOptions {
  * @category Effect sizes and power
  */
 export function epiSssimpleestc(xbar: number, sigma: number, epsilon: number, options: EpiSssimpleestcOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "epiSssimpleestc", ["N","error","nfractional"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "epiSssimpleestc", ["N","error","nfractional"]); // generated: option-keys.mjs
   checkOptions(options, EPI_SSSIMPLEESTC_KEYS, "epiSssimpleestc"); // generated: option-keys.mjs
   xbar = naNumber(xbar); // generated: na-normalize.mjs
   sigma = naNumber(sigma); // generated: na-normalize.mjs

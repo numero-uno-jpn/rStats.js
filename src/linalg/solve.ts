@@ -362,7 +362,7 @@ export function solve(a: MatrixInput, b: MatrixInput, options?: SolveOptions): n
  */
 export function solve(a: MatrixInput, b?: VectorOrMatrix, options?: SolveOptions): number[] | number[][];
 export function solve(a: MatrixInput, b?: VectorOrMatrix, options: SolveOptions = {}): number[] | number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "solve", ["tol","tol: ...","tol: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "solve", ["tol","tol: ...","tol: ..."]); // generated: option-keys.mjs
   checkOptions(options, SOLVE_KEYS, "solve"); // generated: option-keys.mjs
   // 1.44.4: a null b (R's NA) failed inside with a TypeError; leaving b out gives the inverse
   if ((b as unknown) === null) throw new RangeError("'b' is null (R's NA); leave it out for the inverse");
@@ -476,7 +476,7 @@ export interface Determinant {
  * @category Linear algebra
  */
 export function determinant(x: MatrixInput, options: { /** Whether to return the natural logarithm of the absolute determinant. Default `true`. */ logarithm?: boolean } = {}): Determinant {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "determinant", ["logarithm: ...","logarithm: ...","logarithm"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "determinant", ["logarithm: ...","logarithm: ...","logarithm"]); // generated: option-keys.mjs
   checkOptions(options, DETERMINANT_KEYS, "determinant"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const logarithm = options.logarithm ?? true;
@@ -614,7 +614,7 @@ export interface RcondOptions {
  * @category Linear algebra
  */
 export function rcond(x: MatrixInput, options: RcondOptions = {}): number {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rcond", ["norm: ...","norm","triangular"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rcond", ["norm: ...","norm","triangular"]); // generated: option-keys.mjs
   checkOptions(options, RCOND_KEYS, "rcond"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const norm = options.norm ?? "O";

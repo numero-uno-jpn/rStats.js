@@ -46,7 +46,7 @@ const LOG_MEASURES = new Set(["RR", "OR", "IRR", "PETO", "IRLN", "ROM", "PLN", "
  * @category Estimated marginal means
  */
 export function emmprep(fit: RmaResult | RmaMvResult | RmaGlmmResult, options: EmmprepOptions = {}): EmmprepObject {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "emmprep", ["df","measure","df: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "emmprep", ["df","measure","df: ..."]); // generated: option-keys.mjs
   checkOptions(options, EMMPREP_KEYS, "emmprep"); // generated: option-keys.mjs
   requireKind("emmprep", fit, "rma", "rma.mv", "rma.glmm");
   let beta: number[], vb: number[][], df: number, sigma: number, measure: string | undefined;

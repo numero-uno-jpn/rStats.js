@@ -244,7 +244,7 @@ function poissonOfGamma(sz: number, num: number, den: number): number {
  * @category Random numbers
  */
 export function rnbinom(n: number, size: Vectorizable, options: { /** Probability of success in each trial. Give exactly one of `prob` and `mu`. */ prob?: Vectorizable; /** Mean (alternative parameterization). Give exactly one of `prob` and `mu`. */ mu?: Vectorizable }): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rnbinom", ["prob","prob: ...","prob: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rnbinom", ["prob","prob: ...","prob: ..."]); // generated: option-keys.mjs
   checkOptions(options, RNBINOM_KEYS, "rnbinom"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   size = naVectorized(size); // generated: na-normalize.mjs

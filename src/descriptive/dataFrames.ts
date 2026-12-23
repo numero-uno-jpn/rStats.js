@@ -228,7 +228,7 @@ function keyColumns(frame: DataFrame, names: readonly string[]): Column[] {
  * @category Data frames
  */
 export function merge(x: DataFrame, y: DataFrame, options: MergeOptions = {}): DataFrame {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "merge", ["by: ...","by","all"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "merge", ["by: ...","by","all"]); // generated: option-keys.mjs
   checkOptions(options, MERGE_KEYS, "merge"); // generated: option-keys.mjs
   const xNames = Object.keys(x);
   const yNames = Object.keys(y);
@@ -376,7 +376,7 @@ export function subset(
   keep: readonly (boolean | null)[] | ((row: DataRow) => boolean | null | undefined),
   options: SubsetOptions = {},
 ): DataFrame {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "subset", ["select: ...","select: ...","select: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "subset", ["select: ...","select: ...","select: ..."]); // generated: option-keys.mjs
   checkOptions(options, SUBSET_KEYS, "subset"); // generated: option-keys.mjs
   const names = Object.keys(data);
   const n = rowCount(data);
@@ -475,7 +475,7 @@ export interface FromRowsOptions {
  * @category Data frames
  */
 export function fromRows(rows: readonly Readonly<Record<string, unknown>>[], options: FromRowsOptions = {}): DataFrame {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "fromRows", ["columns: ...","columns: ...","columns: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "fromRows", ["columns: ...","columns: ...","columns: ..."]); // generated: option-keys.mjs
   checkOptions(options, FROM_ROWS_KEYS, "fromRows"); // generated: option-keys.mjs
   let names = options.columns;
   if (names === undefined) {

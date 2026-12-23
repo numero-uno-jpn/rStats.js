@@ -51,7 +51,7 @@ export interface OdeOptions {
  * @category Numerical methods
  */
 export function ode(y: readonly number[], times: readonly number[], func: OdeFunc, parms: readonly number[] = [], options: OdeOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "ode", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "ode", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, ODE_KEYS, "ode"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   times = naNumbers(times); // generated: na-normalize.mjs

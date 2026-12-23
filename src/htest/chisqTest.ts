@@ -202,7 +202,7 @@ export function chisqTest(
 ): ChisqTestResult {
   if ((typeof yOrOptions !== "object" && yOrOptions !== undefined) || arguments[2] instanceof Set) yOrOptions = notOptions(yOrOptions, arguments, "chisqTest", ["B","correct: ...","correct"], "options or y"); // generated: option-keys.mjs
   if (isOptionsObject(yOrOptions)) checkOptions(yOrOptions, CHISQ_TEST_KEYS, "chisqTest"); // generated: option-keys.mjs
-  if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "chisqTest", ["B","correct: ...","correct"]); // generated: option-keys.mjs
+  if (maybeOptions === null || (typeof maybeOptions !== "object" && maybeOptions !== undefined)) maybeOptions = notOptions(maybeOptions, arguments[3], "chisqTest", ["B","correct: ...","correct"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, CHISQ_TEST_KEYS, "chisqTest"); // generated: option-keys.mjs
   yOrOptions = naOptions(yOrOptions, ["p"]); // generated: na-normalize.mjs
   maybeOptions = naOptions(maybeOptions, ["p"]); // generated: na-normalize.mjs

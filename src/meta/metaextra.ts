@@ -143,7 +143,7 @@ export interface MetaSubgroupResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Whether to estimate one common between-study variance across the subgroups; defaults to false. */ tauCommon?: boolean } = {}): MetaSubgroupResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "metaSubgroup", ["level","methodTau","tauCommon"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "metaSubgroup", ["level","methodTau","tauCommon"]); // generated: option-keys.mjs
   checkOptions(options, META_SUBGROUP_KEYS, "metaSubgroup"); // generated: option-keys.mjs
   checkOptionChoice(options, "methodTau", META_SUBGROUP_METHOD_TAU_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   checkOptionChoice(options, "methodRandomCi", META_SUBGROUP_METHOD_RANDOM_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
@@ -269,7 +269,7 @@ interface MetabiasOptions {
  * @category Meta-analysis
  */
 export function metabias(m: MetaResult, options: MetabiasOptions = {}): MetabiasResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "metabias", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "metabias", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, METABIAS_KEYS, "metabias"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "counts"), METABIAS_COUNTS_KEYS, "metabias", "counts"); // generated: option-keys.mjs
   requireKind("metabias", m, "meta");
@@ -539,7 +539,7 @@ function sequenceOf(m: MetaResult | MetapropGlmmResult, subsets: number[][], poo
  * @category Meta-analysis
  */
 export function metainf(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "metainf", ["level","methodTau","methodTau: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "metainf", ["level","methodTau","methodTau: ..."]); // generated: option-keys.mjs
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   requireKind("metainf", m, "meta");
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
@@ -560,7 +560,7 @@ export function metainf(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCo
  * @category Meta-analysis
  */
 export function metacum(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "metacum", ["level","methodTau","methodTau: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "metacum", ["level","methodTau","methodTau: ..."]); // generated: option-keys.mjs
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
   requireKind("metacum", m, "meta");
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
@@ -655,7 +655,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. Stopped there before the number of missing studies settles, the filled studies mirror the last iteration's estimate, as meta's `n.iter.max`. */ maxiter?: number } = {}): TrimfillResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "trimfill", ["level","methodTau","methodTau: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "trimfill", ["level","methodTau","methodTau: ..."]); // generated: option-keys.mjs
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   requireKind("trimfill", m, "meta");
   checkChoice("trimfill", "side", options.side, ["left", "right"]);

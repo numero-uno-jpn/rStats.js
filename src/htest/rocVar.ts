@@ -238,7 +238,7 @@ const fgOf = (p: { A: number; B: number }, spec: AucSpec | null): { f: number; g
  * @category Hypothesis tests
  */
 export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "varRoc", ["bootN","method","correct"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "varRoc", ["bootN","method","correct"]); // generated: option-keys.mjs
   checkOptions(options, VAR_ROC_KEYS, "varRoc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   const spec = aucSpecOf(options);
@@ -284,7 +284,7 @@ export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocRes
  * @category Hypothesis tests
  */
 export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions = {}): VarRocResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "covRoc", ["bootN","method","correct"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "covRoc", ["bootN","method","correct"]); // generated: option-keys.mjs
   checkOptions(options, COV_ROC_KEYS, "covRoc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   if (!isCurve(roc1) || !isCurve(roc2)) throw new TypeError("roc1 and roc2 must be curves from roc()");

@@ -213,7 +213,7 @@ export interface TapplyResult<R> {
  * @param fun Function applied to the values in each non-empty group.
  */
 export function tapply<T, R>(x: readonly T[] | Float64Array, index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options: TapplyOptions = {}): TapplyResult<R> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "tapply", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "tapply", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, TAPPLY_KEYS, "tapply"); // generated: option-keys.mjs
   index = naLabels(index); // generated: na-normalize.mjs
   const xs = Array.from(x as ArrayLike<T>);
@@ -297,7 +297,7 @@ export function split<T>(
   f: GroupingLabels | readonly GroupingLabels[],
   options: SplitOptions = {},
 ): Map<string, T[] | number[] | DataFrame> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "split", ["drop: ...","sep","drop"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "split", ["drop: ...","sep","drop"]); // generated: option-keys.mjs
   checkOptions(options, SPLIT_KEYS, "split"); // generated: option-keys.mjs
   f = naLabels(f); // generated: na-normalize.mjs
   const sep = options.sep ?? ".";
@@ -488,7 +488,7 @@ export function aggregate(
   fun: (values: number[]) => AggregateValue,
   options: AggregateOptions = {},
 ): DataFrame {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "aggregate", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "aggregate", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, AGGREGATE_KEYS, "aggregate"); // generated: option-keys.mjs
   if (typeof second !== "object" || second === null) throw new TypeError("the data must be an object of columns");
   if (typeof first === "string") {

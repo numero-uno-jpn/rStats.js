@@ -123,7 +123,7 @@ export interface TostResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function tost(x: Sample, y: Sample, options: TostOptions = {}): TostResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tost", ["epsilon","epsilon: ...","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tost", ["epsilon","epsilon: ...","paired"]); // generated: option-keys.mjs
   checkOptions(options, TOST_KEYS, "tost"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -278,7 +278,7 @@ export function binomDiffEquivalenceTest(
   n2: number,
   options: BinomDiffEquivalenceTestOptions = {},
 ): BinomDiffEquivalenceTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "binomDiffEquivalenceTest", ["margin","method","margin: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "binomDiffEquivalenceTest", ["margin","method","margin: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_DIFF_EQUIVALENCE_TEST_KEYS, "binomDiffEquivalenceTest"); // generated: option-keys.mjs
   x1 = naNumber(x1); // generated: na-normalize.mjs
   n1 = naNumber(n1); // generated: na-normalize.mjs

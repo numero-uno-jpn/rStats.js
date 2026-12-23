@@ -100,7 +100,7 @@ export function chol(x: MatrixInput, options: CholOptions & { pivot: true }): Ch
  */
 export function chol(x: MatrixInput, options?: CholOptions): number[][] | CholPivotResult;
 export function chol(x: MatrixInput, options: CholOptions = {}): number[][] | CholPivotResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "chol", ["tol","pivot: ...","pivot"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "chol", ["tol","pivot: ...","pivot"]); // generated: option-keys.mjs
   checkOptions(options, CHOL_KEYS, "chol"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const a = toMat(x);
@@ -245,7 +245,7 @@ export interface Chol2InvOptions {
  * @category Linear algebra
  */
 export function chol2inv(x: MatrixInput | readonly number[] | Float64Array, options: Chol2InvOptions = {}): number[][] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "chol2inv", ["size","size: ...","size: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "chol2inv", ["size","size: ...","size: ..."]); // generated: option-keys.mjs
   checkOptions(options, CHOL2INV_KEYS, "chol2inv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = toMatOrColumn(x);

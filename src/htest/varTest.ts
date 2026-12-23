@@ -90,7 +90,7 @@ export function varTest(x: Sample, y: Sample, options?: VarTestOptions): VarTest
  */
 export function varTest(formula: string, data: DataFrame, options?: VarTestOptions): VarTestResult;
 export function varTest(x: Sample | string, y: Sample | DataFrame, options: VarTestOptions = {}): VarTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "varTest", ["ratio","alternative","ratio: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "varTest", ["ratio","alternative","ratio: ..."]); // generated: option-keys.mjs
   checkOptions(options, VAR_TEST_KEYS, "varTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", VAR_TEST_NA_ACTION_VALUES, "varTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -205,7 +205,7 @@ export function bartlettTest(groups: readonly Sample[]): BartlettTestResult;
  */
 export function bartlettTest(formula: string, data: DataFrame, options?: TestNaActionOptions): BartlettTestResult;
 export function bartlettTest(x: readonly Sample[] | string, data?: DataFrame, options: TestNaActionOptions = {}): BartlettTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "bartlettTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "bartlettTest", ["naAction: ...","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, BARTLETT_TEST_KEYS, "bartlettTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", BARTLETT_TEST_NA_ACTION_VALUES, "bartlettTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

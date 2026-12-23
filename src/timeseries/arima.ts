@@ -755,7 +755,7 @@ function identifiedInCss(xreg: readonly (readonly number[])[], complete: readonl
  * @category Time series
  */
 export function arima(xIn: readonly number[], options: ArimaOptions = {}): ArimaResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "arima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "arima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
   checkOptions(options, ARIMA_KEYS, "arima"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "seasonal"), ARIMA_SEASONAL_KEYS, "arima", "seasonal"); // generated: option-keys.mjs
   checkOptionChoice(options, "hessian", ARIMA_HESSIAN_VALUES, "arima"); // generated: option-keys.mjs
@@ -1467,7 +1467,7 @@ export interface PredictArimaResult {
  * @param options `newxreg` supplies future regressor values; `sigma2` overrides the innovation variance.
  */
 export function predictArima(fit: ArimaResult, nAhead = 1, options: { /** Future values of the regressors, one array per regressor (column), each with a value per horizon. */ newxreg?: readonly (readonly number[])[]; /** Innovation variance used for prediction instead of the fit's estimate. */ sigma2?: number } = {}): PredictArimaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "predictArima", ["sigma2","newxreg: ...","newxreg: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predictArima", ["sigma2","newxreg: ...","newxreg: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_ARIMA_KEYS, "predictArima"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   options = naOptions(options, ["newxreg"]); // generated: na-normalize.mjs

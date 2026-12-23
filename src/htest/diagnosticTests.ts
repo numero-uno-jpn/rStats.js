@@ -133,7 +133,7 @@ export interface DiagnosticTestsResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function diagnosticTests(table: readonly (readonly number[])[], options: DiagnosticTestsOptions = {}): DiagnosticTestsResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diagnosticTests", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diagnosticTests", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, DIAGNOSTIC_TESTS_KEYS, "diagnosticTests"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
   // 1.44.3 (W5, W6): a null method is an error, a null confLevel a missing value (an error in the check), not the default

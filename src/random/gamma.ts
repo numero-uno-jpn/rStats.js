@@ -156,7 +156,7 @@ export function rgamma1(a: number, scale: number): number {
  * @category Random numbers
  */
 export function rgamma(n: number, shape: Vectorizable, options: { /** Rate parameter. Default `1`. Give either `rate` or `scale`. */ rate?: Vectorizable; /** Scale parameter (`1 / rate`). Default `1`. Giving both is an error unless `scale = 1 / rate`. */ scale?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rgamma", ["rate","rate: ...","rate: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rgamma", ["rate","rate: ...","rate: ..."]); // generated: option-keys.mjs
   checkOptions(options, RGAMMA_KEYS, "rgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   shape = naVectorized(shape); // generated: na-normalize.mjs
@@ -207,7 +207,7 @@ export function rnchisq1(df: number, ncp: number): number {
  * @category Random numbers
  */
 export function rchisq(n: number, df: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rchisq", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rchisq", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
   checkOptions(options, RCHISQ_KEYS, "rchisq"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   df = naVectorized(df); // generated: na-normalize.mjs
@@ -238,7 +238,7 @@ export function rchisq(n: number, df: Vectorizable, options: { /** Non-centralit
  * @category Random numbers
  */
 export function rt(n: number, df: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rt", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rt", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
   checkOptions(options, RT_KEYS, "rt"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   df = naVectorized(df); // generated: na-normalize.mjs
@@ -284,7 +284,7 @@ export function rt(n: number, df: Vectorizable, options: { /** Non-centrality pa
  * @category Random numbers
  */
 export function rf(n: number, df1: Vectorizable, df2: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "rf", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "rf", ["ncp","ncp: ...","ncp: ..."]); // generated: option-keys.mjs
   checkOptions(options, RF_KEYS, "rf"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   df1 = naVectorized(df1); // generated: na-normalize.mjs

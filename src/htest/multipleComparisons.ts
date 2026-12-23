@@ -264,7 +264,7 @@ export function checkPooledVariance(df: number, ssWithin: number): void {
  * @category Multiple comparisons
  */
 export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options: KwAllPairsDunnTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwAllPairsDunnTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kwAllPairsDunnTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_ALL_PAIRS_DUNN_TEST_KEYS, "kwAllPairsDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -297,7 +297,7 @@ export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options:
  * @category Multiple comparisons
  */
 export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: KwManyOneDunnTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwManyOneDunnTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kwManyOneDunnTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_MANY_ONE_DUNN_TEST_KEYS, "kwManyOneDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -353,7 +353,7 @@ function manyOneNormalP(z: readonly number[], lambda: readonly number[], alterna
  * @category Multiple comparisons
  */
 export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOneTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dunnettTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dunnettTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, DUNNETT_TEST_KEYS, "dunnettTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -395,7 +395,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
  * @category Multiple comparisons
  */
 export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyOneUTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "manyOneUTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "manyOneUTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, MANY_ONE_UTEST_KEYS, "manyOneUTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -448,7 +448,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
  * @category Multiple comparisons
  */
 export function dscfAllPairsTest(x: Sample, g: readonly GroupLabel[], options: GroupLevelsOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dscfAllPairsTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dscfAllPairsTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, DSCF_ALL_PAIRS_TEST_KEYS, "dscfAllPairsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -498,7 +498,7 @@ export function tamhaneT2Test(
   g?: readonly GroupLabel[],
   options: TamhaneT2Options = {},
 ): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tamhaneT2Test", ["welch: ...","welch: ...","welch"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tamhaneT2Test", ["welch: ...","welch: ...","welch"]); // generated: option-keys.mjs
   checkOptions(options, TAMHANE_T2_TEST_KEYS, "tamhaneT2Test"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -561,7 +561,7 @@ export function tamhaneT2Test(
  * @category Multiple comparisons
  */
 export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: GroupLevelsOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "gamesHowellTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "gamesHowellTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, GAMES_HOWELL_TEST_KEYS, "gamesHowellTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -594,7 +594,7 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: Gr
  * @category Multiple comparisons
  */
 export function tukeyTest(x: Sample, g: readonly GroupLabel[], options: GroupLevelsOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tukeyTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tukeyTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_TEST_KEYS, "tukeyTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -673,7 +673,7 @@ export interface DunnTestResult extends DataUsageResult {
  * @category Multiple comparisons
  */
 export function dunnTest(x: Sample, g: readonly GroupLabel[], options: DunnTestOptions = {}): DunnTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dunnTest", ["method: ...","method","altp"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dunnTest", ["method: ...","method","altp"]); // generated: option-keys.mjs
   checkOptions(options, DUNN_TEST_KEYS, "dunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -808,7 +808,7 @@ export interface GlhtDunnettResult extends DataUsageResult {
  * @category Multiple comparisons
  */
 export function glhtDunnett(x: Sample, g: readonly GroupLabel[], options: GlhtDunnettOptions = {}): GlhtDunnettResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glhtDunnett", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "glhtDunnett", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLHT_DUNNETT_KEYS, "glhtDunnett"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs

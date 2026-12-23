@@ -126,7 +126,7 @@ export function dlaplace<T extends Vectorizable>(x: T, options?: LaplaceParams &
 /** @hidden */
 export function dlaplace<T extends Vectorizable>(x: T, options?: Recycled<LaplaceParams & DensityOptions>): RecycledOut<T>;
 export function dlaplace(x: Vectorizable, options: Recycled<LaplaceParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dlaplace", ["mu","mu: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dlaplace", ["mu","mu: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DLAPLACE_KEYS, "dlaplace"); // generated: option-keys.mjs
   return recycleDpq(dlaplaceScalar, x, [], options);
 }
@@ -157,7 +157,7 @@ export function plaplace<T extends Vectorizable>(q: T, options?: LaplaceParams &
 /** @hidden */
 export function plaplace<T extends Vectorizable>(q: T, options?: Recycled<LaplaceParams & TailOptions>): RecycledOut<T>;
 export function plaplace(q: Vectorizable, options: Recycled<LaplaceParams & TailOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "plaplace", ["mu","mu: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "plaplace", ["mu","mu: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PLAPLACE_KEYS, "plaplace"); // generated: option-keys.mjs
   return recycleDpq(plaplaceScalar, q, [], options);
 }
@@ -188,7 +188,7 @@ export function qlaplace<T extends Vectorizable>(p: T, options?: LaplaceParams &
 /** @hidden */
 export function qlaplace<T extends Vectorizable>(p: T, options?: Recycled<LaplaceParams & TailOptions>): RecycledOut<T>;
 export function qlaplace(p: Vectorizable, options: Recycled<LaplaceParams & TailOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qlaplace", ["mu","mu: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qlaplace", ["mu","mu: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QLAPLACE_KEYS, "qlaplace"); // generated: option-keys.mjs
   return recycleDpq(qlaplaceScalar, p, [], options);
 }

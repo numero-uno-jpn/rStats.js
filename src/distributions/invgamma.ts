@@ -210,7 +210,7 @@ export function dinvgamma<T extends Vectorizable>(x: T, alpha: number, options?:
 /** @hidden */
 export function dinvgamma<T extends Vectorizable>(x: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & DensityOptions>): RecycledOut<T>;
 export function dinvgamma(x: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dinvgamma", ["beta","beta: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dinvgamma", ["beta","beta: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DINVGAMMA_KEYS, "dinvgamma"); // generated: option-keys.mjs
   return recycleDpq(dinvgammaScalar, x, [alpha], options);
 }
@@ -244,7 +244,7 @@ export function pinvgamma<T extends Vectorizable>(q: T, alpha: number, options?:
 /** @hidden */
 export function pinvgamma<T extends Vectorizable>(q: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
 export function pinvgamma(q: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pinvgamma", ["beta","beta: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pinvgamma", ["beta","beta: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PINVGAMMA_KEYS, "pinvgamma"); // generated: option-keys.mjs
   return recycleDpq(pinvgammaScalar, q, [alpha], options);
 }
@@ -278,7 +278,7 @@ export function qinvgamma<T extends Vectorizable>(p: T, alpha: number, options?:
 /** @hidden */
 export function qinvgamma<T extends Vectorizable>(p: T, alpha: RecycledParam, options?: Recycled<InvgammaParams & TailOptions>): RecycledOut<T>;
 export function qinvgamma(p: Vectorizable, alpha: RecycledParam, options: Recycled<InvgammaParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qinvgamma", ["beta","beta: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qinvgamma", ["beta","beta: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QINVGAMMA_KEYS, "qinvgamma"); // generated: option-keys.mjs
   return recycleDpq(qinvgammaScalar, p, [alpha], options);
 }

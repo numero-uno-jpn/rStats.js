@@ -293,7 +293,7 @@ function bootstrap<F extends { messages: string[]; warnings: string[] }>(
  * @category Mixed models
  */
 export function bootMerLmer(fit: LmerResult, statistic: MixedBootStatistic<LmerResult>, options: MixedBootOptions = {}): MixedBootResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "bootMerLmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "bootMerLmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
   checkOptions(options, BOOT_MER_LMER_KEYS, "bootMerLmer"); // generated: option-keys.mjs
   lmerInternals(fit);
   const result = bootstrap(fit, statistic, options, simulateLmer, (f, y) =>
@@ -324,7 +324,7 @@ export function bootMerLmer(fit: LmerResult, statistic: MixedBootStatistic<LmerR
  * @category Mixed models
  */
 export function bootMerGlmer(fit: GlmerResult, statistic: MixedBootStatistic<GlmerResult>, options: MixedBootOptions = {}): MixedBootResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "bootMerGlmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "bootMerGlmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
   checkOptions(options, BOOT_MER_GLMER_KEYS, "bootMerGlmer"); // generated: option-keys.mjs
   if (!isGlmerFit(fit)) throw new TypeError("fit must be a result returned by glmer");
   // (lme4 warns "semiparametric bootstrapping is questionable for GLMMs" and its refits of the resampled responses fail)

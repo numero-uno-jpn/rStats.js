@@ -182,7 +182,7 @@ export function dweibull<T extends Vectorizable>(x: T, shape: number, options?: 
 /** @hidden */
 export function dweibull<T extends Vectorizable>(x: T, shape: RecycledParam, options?: Recycled<WeibullParams & DensityOptions>): RecycledOut<T>;
 export function dweibull(x: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dweibull", ["scale","scale: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dweibull", ["scale","scale: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DWEIBULL_KEYS, "dweibull"); // generated: option-keys.mjs
   return recycleDpq(dweibullScalar, x, [shape], options);
 }
@@ -223,7 +223,7 @@ export function pweibull<T extends Vectorizable>(q: T, shape: number, options?: 
 /** @hidden */
 export function pweibull<T extends Vectorizable>(q: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
 export function pweibull(q: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pweibull", ["scale","scale: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pweibull", ["scale","scale: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PWEIBULL_KEYS, "pweibull"); // generated: option-keys.mjs
   return recycleDpq(pweibullScalar, q, [shape], options);
 }
@@ -264,7 +264,7 @@ export function qweibull<T extends Vectorizable>(p: T, shape: number, options?: 
 /** @hidden */
 export function qweibull<T extends Vectorizable>(p: T, shape: RecycledParam, options?: Recycled<WeibullParams & TailOptions>): RecycledOut<T>;
 export function qweibull(p: Vectorizable, shape: RecycledParam, options: Recycled<WeibullParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qweibull", ["scale","scale: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qweibull", ["scale","scale: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QWEIBULL_KEYS, "qweibull"); // generated: option-keys.mjs
   return recycleDpq(qweibullScalar, p, [shape], options);
 }

@@ -199,7 +199,7 @@ function cholesky(A: number[][]): number[][] | null {
  * @param options Weights, smoothing parameter or target degrees of freedom, and cross-validation settings.
  */
 export function smoothSpline(x: readonly number[], y: readonly number[], options: SmoothSplineOptions = {}): SmoothSplineResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "smoothSpline", ["df","w: ...","cv"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "smoothSpline", ["df","w: ...","cv"]); // generated: option-keys.mjs
   checkOptions(options, SMOOTH_SPLINE_KEYS, "smoothSpline"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "controlSpar"), SMOOTH_SPLINE_CONTROL_SPAR_KEYS, "smoothSpline", "controlSpar"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -418,7 +418,7 @@ export interface PredictSmoothSplineOptions {
  * @param options Derivative order to evaluate; defaults to the spline itself.
  */
 export function predictSmoothSpline(fit: SmoothSplineResult, x: readonly number[], options: PredictSmoothSplineOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "predictSmoothSpline", ["deriv","deriv: ...","deriv: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predictSmoothSpline", ["deriv","deriv: ...","deriv: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_SMOOTH_SPLINE_KEYS, "predictSmoothSpline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   x = naCells(x);

@@ -160,7 +160,7 @@ export function cmdscale(
   input: DistResult | readonly (readonly number[])[] | CmdscaleInputTable,
   options: CmdscaleOptions = {},
 ): CmdscaleResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cmdscale", ["k","k: ...","add"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cmdscale", ["k","k: ...","add"]); // generated: option-keys.mjs
   checkOptions(options, CMDSCALE_KEYS, "cmdscale"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   const parsed = readDistances(input);

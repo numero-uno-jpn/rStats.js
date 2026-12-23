@@ -186,7 +186,7 @@ export function cuminc(
   status: readonly GroupLabel[],
   options: CumincOptions = {},
 ): CumincResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cuminc", ["rho","cencode","group: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cuminc", ["rho","cencode","group: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUMINC_KEYS, "cuminc"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   status = naLabels(status); // generated: na-normalize.mjs
@@ -599,7 +599,7 @@ export function crr(
   cov1: readonly (readonly number[])[] | undefined,
   options: CrrOptions = {},
 ): CrrResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "crr", ["failcode","failcode","variance"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "crr", ["failcode","failcode","variance"]); // generated: option-keys.mjs
   checkOptions(options, CRR_KEYS, "crr"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   cov1 = naNumbers(cov1); // generated: na-normalize.mjs

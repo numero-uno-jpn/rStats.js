@@ -645,7 +645,7 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  */
 export function lmer(formula: string, data: DataFrame, options?: LmerOptions): LmerResult {
   checkLmerOptions("lmer", options, LMER_UNSUPPORTED);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "lmer", ["REML: ...","weights","REML"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "lmer", ["REML: ...","weights","REML"]); // generated: option-keys.mjs
   checkOptions(options, LMER_KEYS, "lmer"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), LMER_CONTROL_KEYS, "lmer", "control"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control.check.conv.singular"), LMER_CONTROL_CHECK_CONV_SINGULAR_KEYS, "lmer", "control.check.conv.singular"); // generated: option-keys.mjs

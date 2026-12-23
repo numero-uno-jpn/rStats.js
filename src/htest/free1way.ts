@@ -609,7 +609,7 @@ function startThetas(blocks: readonly Block[], L: LinkFns): number[][] {
  * @category Hypothesis tests
  */
 export function free1way(yIn: readonly number[], groups: readonly (string | number)[], options: Free1wayOptions = {}): Free1wayResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "free1way", ["mu","link","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "free1way", ["mu","link","exact"]); // generated: option-keys.mjs
   checkOptions(options, FREE1WAY_KEYS, "free1way"); // generated: option-keys.mjs
   yIn = naNumbers(yIn); // generated: na-normalize.mjs
   options = naOptions(options, ["weights", "mu"]); // generated: na-normalize.mjs
@@ -1095,7 +1095,7 @@ export interface Free1waySummary extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function free1waySummary(fit: Free1wayResult, options: { /** Test to include; when omitted, only the coefficient table is returned. */ test?: Free1wayTest; /** Direction of the alternative hypothesis; defaults to two-sided. */ alternative?: "two.sided" | "less" | "greater" } = {}): Free1waySummary {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "free1waySummary", ["test: ...","alternative","test: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "free1waySummary", ["test: ...","alternative","test: ..."]); // generated: option-keys.mjs
   checkOptions(options, FREE1WAY_SUMMARY_KEYS, "free1waySummary"); // generated: option-keys.mjs
   const coefficients = fit.coefficients.map((e, i) => {
     const se = Math.sqrt(fit.vcov[i]![i]!), z = e / se;
@@ -1181,7 +1181,7 @@ export interface Free1wayConfintOptions {
  * @category Hypothesis tests
  */
 export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOptions = {}): number[][] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "free1wayConfint", ["level","test","test: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "free1wayConfint", ["level","test","test: ..."]); // generated: option-keys.mjs
   checkOptions(options, FREE1WAY_CONFINT_KEYS, "free1wayConfint"); // generated: option-keys.mjs
   checkOptionChoice(options, "test", FREE1WAY_CONFINT_TEST_VALUES, "free1wayConfint", []); // generated: option-keys.mjs
   // a fit penalised by Jeffreys's prior: Wald intervals only (R's default there)
@@ -1398,7 +1398,7 @@ export function rfree1way(n: number, options: Free1wayDesign = {}): {
   /** The block of each outcome ("block1", ...); present only with several blocks. */
   blocks?: string[];
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rfree1way", ["allocRatio","link","prob: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rfree1way", ["allocRatio","link","prob: ..."]); // generated: option-keys.mjs
   checkOptions(options, RFREE1WAY_KEYS, "rfree1way"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["prob", "allocRatio", "strataRatio", "delta"]); // generated: na-normalize.mjs
@@ -1476,7 +1476,7 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
   /** R's warnings: always an empty array (power.free1way.test gives none; experiments/check134-C2-misc.json). */
   warnings: string[];
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "powerFree1wayTest", ["mu","alternative","mu: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "powerFree1wayTest", ["mu","alternative","mu: ..."]); // generated: option-keys.mjs
   checkOptions(options, POWER_FREE1WAY_TEST_KEYS, "powerFree1wayTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "alternative", POWER_FREE1WAY_TEST_ALTERNATIVE_VALUES, "powerFree1wayTest", []); // generated: option-keys.mjs
   // (1.44.6: n NaN, R's NA, is R's error; it made an array of an invalid length. null solves for n. An n not a positive

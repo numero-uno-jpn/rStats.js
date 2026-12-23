@@ -125,7 +125,7 @@ function logChooseLarge(n: number, k: number): { log: DD; sign: number } | undef
  * @category Special functions
  */
 export function choose(n: number, k: number, options?: RCompatibleOptions): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "choose", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "choose", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
   checkOptions(options, CHOOSE_KEYS, "choose"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   k = naNumber(k); // generated: na-normalize.mjs
@@ -181,7 +181,7 @@ export function choose(n: number, k: number, options?: RCompatibleOptions): numb
  * @category Special functions
  */
 export function lchoose(n: number, k: number, options?: RCompatibleOptions): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "lchoose", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "lchoose", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
   checkOptions(options, LCHOOSE_KEYS, "lchoose"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   k = naNumber(k); // generated: na-normalize.mjs

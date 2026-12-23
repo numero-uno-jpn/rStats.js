@@ -124,7 +124,7 @@ export interface MatchResult extends DataUsageResult {
  * @param options Matching estimand, number of matches, caliper, and tie-handling settings.
  */
 export function match(tr: readonly (number | string | boolean | null)[], x: readonly number[], options: MatchOptions = {}): MatchResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "match", ["M","estimand","estimand: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "match", ["M","estimand","estimand: ..."]); // generated: option-keys.mjs
   checkOptions(options, MATCH_KEYS, "match"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   tr = naLabels(tr); // generated: na-normalize.mjs

@@ -697,7 +697,7 @@ function startWarnings(
  * @category Regression
  */
 export function polr(formula: string, data: DataFrame, options: PolrOptions = {}): PolrResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "polr", ["maxit","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "polr", ["maxit","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, POLR_KEYS, "polr"); // generated: option-keys.mjs
   options = naOptions(options, ["weights", "offset", "start"]); // generated: na-normalize.mjs
   return withNaAction(() => polrFit(formula, data, withoutNaAction(options)), options, data, "polr", undefined, (u) => formulaMissing(formula, data, u, options.weights));
@@ -961,7 +961,7 @@ const covarianceOf = (fit: PolrResult): number[][] | undefined => (typeof fit ==
  * @category Regression
  */
 export function polrPredict(fit: PolrResult, options: PolrPredictOptions = {}): PolrPredictResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "polrPredict", ["newdata: ...","type","newdata: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "polrPredict", ["newdata: ...","type","newdata: ..."]); // generated: option-keys.mjs
   checkOptions(options, POLR_PREDICT_KEYS, "polrPredict"); // generated: option-keys.mjs
   const out = polrPredictRows(fit, options);
   if ((options as { newdata?: unknown } | undefined)?.newdata !== undefined) return inheritUsage(out, [fit]);
@@ -1344,7 +1344,7 @@ function profileEndpoint(
  * @category Regression
  */
 export function polrConfint(fit: PolrResult, options: PolrConfintOptions = {}): PolrConfintResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "polrConfint", ["level","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "polrConfint", ["level","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, POLR_CONFINT_KEYS, "polrConfint"); // generated: option-keys.mjs
   const method = options.method ?? "profile";
   if (method !== "profile" && method !== "wald") throw new RangeError(`unknown confidence-interval method '${String(method)}'`);

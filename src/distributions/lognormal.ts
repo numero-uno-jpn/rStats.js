@@ -210,7 +210,7 @@ export function dlnorm<T extends Vectorizable>(x: T, options?: LognormalParams &
 /** @hidden */
 export function dlnorm<T extends Vectorizable>(x: T, options?: Recycled<LognormalParams & DensityOptions>): RecycledOut<T>;
 export function dlnorm(x: Vectorizable, options: Recycled<LognormalParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dlnorm", ["meanlog","meanlog: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dlnorm", ["meanlog","meanlog: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DLNORM_KEYS, "dlnorm"); // generated: option-keys.mjs
   return recycleDpq(dlnormScalar, x, [], options);
 }
@@ -243,7 +243,7 @@ export function plnorm<T extends Vectorizable>(q: T, options?: LognormalParams &
 /** @hidden */
 export function plnorm<T extends Vectorizable>(q: T, options?: Recycled<LognormalParams & TailOptions>): RecycledOut<T>;
 export function plnorm(q: Vectorizable, options: Recycled<LognormalParams & TailOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "plnorm", ["meanlog","meanlog: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "plnorm", ["meanlog","meanlog: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PLNORM_KEYS, "plnorm"); // generated: option-keys.mjs
   return recycleDpq(plnormScalar, q, [], options);
 }
@@ -276,7 +276,7 @@ export function qlnorm<T extends Vectorizable>(p: T, options?: LognormalParams &
 /** @hidden */
 export function qlnorm<T extends Vectorizable>(p: T, options?: Recycled<LognormalParams & TailOptions>): RecycledOut<T>;
 export function qlnorm(p: Vectorizable, options: Recycled<LognormalParams & TailOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qlnorm", ["meanlog","meanlog: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qlnorm", ["meanlog","meanlog: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QLNORM_KEYS, "qlnorm"); // generated: option-keys.mjs
   return recycleDpq(qlnormScalar, p, [], options);
 }

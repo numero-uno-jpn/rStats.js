@@ -100,7 +100,7 @@ function encode(node: number, n: number): number { return node < n ? -(node + 1)
  * @category Multivariate analysis
  */
 export function hclust(d: DistResult, options: HclustOptions = {}): HclustFit {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "hclust", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "hclust", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, HCLUST_KEYS, "hclust"); // generated: option-keys.mjs
   options = naOptions(options, ["members"]); // generated: na-normalize.mjs
   if (!d || typeof d !== "object" || !Array.isArray(d.values) || !Number.isInteger(d.size)) {
@@ -226,7 +226,7 @@ export function hclust(d: DistResult, options: HclustOptions = {}): HclustFit {
  * @category Multivariate analysis
  */
 export function cutree(tree: HclustFit, options: CutreeOptions = {}): CutreeResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cutree", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cutree", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUTREE_KEYS, "cutree"); // generated: option-keys.mjs
   options = naOptions(options, ["k", "h"]); // generated: na-normalize.mjs
   const n = tree.order.length;

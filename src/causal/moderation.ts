@@ -494,7 +494,7 @@ function jn(q: Parts, alpha: number): JohnsonNeymanResult {
  * @category Causal inference
  */
 export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: JohnsonNeymanOptions): JohnsonNeymanResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "johnsonNeyman", ["alpha","pred","robust"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "johnsonNeyman", ["alpha","pred","robust"]); // generated: option-keys.mjs
   checkOptions(options, JOHNSON_NEYMAN_KEYS, "johnsonNeyman"); // generated: option-keys.mjs
   return reported("johnsonNeyman", jn(parts("johnsonNeyman", fit, data, options.pred, options.modx, options.robust ?? false), options.alpha ?? 0.05), fit);
 }
@@ -538,7 +538,7 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
  * @category Causal inference
  */
 export function simSlopes(fit: ModerationModel, data: DataFrame, options: SimSlopesOptions): SimSlopesResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "simSlopes", ["jnAlpha","pred","johnsonNeyman"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "simSlopes", ["jnAlpha","pred","johnsonNeyman"]); // generated: option-keys.mjs
   checkOptions(options, SIM_SLOPES_KEYS, "simSlopes"); // generated: option-keys.mjs
   options = naOptions(options, ["modxValues"]); // generated: na-normalize.mjs
   const q = parts("simSlopes", fit, data, options.pred, options.modx, options.robust ?? false);
