@@ -111,7 +111,7 @@ export interface SurvregOptions {
   robust?: boolean;
   /**
    * The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.
-   * In the formula form, a `cluster(id)` term.
+   * In the formula form, a `cluster(id)` term. A row whose label is missing (null or NaN) is left out.
    */
   cluster?: readonly (string | number | boolean | null)[];
   /** Whether to fit an intercept. Default `true`. */
@@ -998,19 +998,22 @@ export function survreg(
     }
     options = rest;
   }
+  const { cluster } = options;
+  if (cluster !== undefined && cluster.length !== time.length) throw new RangeError("'cluster' must have the same length as 'time'");
+  // a row with a missing cluster label is left out, as in the formula form and coxph
+  const unlabelled = (i: number): boolean => cluster !== undefined && (cluster[i] == null || Number.isNaN(cluster[i]));
   const fit0 = survregArrays(
-    time,
+    cluster === undefined ? time : time.map((v, i) => (unlabelled(i) ? NaN : v)),
     ev as readonly (number | boolean)[] | undefined,
     x as readonly (readonly number[])[],
     options,
   );
-  if (options.cluster !== undefined && options.cluster.length !== time.length) throw new RangeError("'cluster' must have the same length as 'time'");
-  const fit = applyRobust(fit0, options.cluster === undefined ? undefined : fit0.rows.map((i) => options.cluster![i] ?? null), options.robust);
+  const fit = applyRobust(fit0, cluster === undefined ? undefined : fit0.rows.map((i) => cluster[i]!), options.robust);
   // (dataUsage, 1.46.0: the rows left out by variable)
   const o = options as SurvregOptions;
   return attachUsage(fit, keptUsage(time.length, fit.rows, [
     { name: "time", values: time }, { name: "event", values: ev as ArrayLike<unknown> | undefined }, { name: "x", values: x as readonly (readonly number[])[] },
-    { name: "time2", values: o.time2 }, { name: "(weights)", values: o.weights, reason: "missingWeight" }, { name: "(offset)", values: o.offset },
+    { name: "time2", values: o.time2 }, { name: "cluster", values: cluster, reason: "missingLabel" }, { name: "(weights)", values: o.weights, reason: "missingWeight" }, { name: "(offset)", values: o.offset },
   ], undefined, o.weights));
 }
 
@@ -1077,14 +1080,13 @@ function applyRobust(fit: SurvregResult, cluster: readonly (string | number | bo
   if (robust !== undefined && typeof robust !== "boolean") throw new TypeError("'robust' must be true or false");
   const use = robust ?? cluster !== undefined;
   if (!use) return fit;
-  const n = fit.rows.length;
+  const n = fit.rows.length; // (rows with a missing cluster label are already left out)
   const dfbeta = survregResidualsRows(fit, { type: "dfbeta", weighted: true }) as number[][];
   const q = fit.var.length;
   const index = new Map<string, number>();
   const sums: number[][] = [];
   for (let i = 0; i < n; i++) {
     const label = cluster === undefined ? String(i) : String(cluster[i]);
-    if (cluster !== undefined && (cluster[i] === null || cluster[i] === undefined)) throw new RangeError("'cluster' contains missing values");
     let g = index.get(label);
     if (g === undefined) {
       g = sums.length;

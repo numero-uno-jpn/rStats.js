@@ -74,3 +74,17 @@ describe("S3: survregPredict of a fit with an aliased column", () => {
     expect(q[0]).toBeCloseTo((survregPredict(fit, { type: "quantile", p: 0.5 }) as number[])[3]!, 10);
   });
 });
+
+describe("S5: survreg leaves out a row with a missing cluster label", () => {
+  const t = [2, 5, 3, 9, 4, 12, 7, 8, 1, 15], e = [1, 1, 0, 1, 0, 1, 1, 1, 1, 1], x = [0, 1, 0, 2, 0, 3, 1, 0, 4, 1];
+  const cl = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+
+  it.each([NaN, null])("label %s", (missing) => {
+    const fit = survreg(t, e, x.map((v) => [v]), { cluster: cl.map((c, i) => (i === 4 ? missing : c)) }),
+      keep = <T>(v: T[]): T[] => v.filter((_, i) => i !== 4),
+      without = survreg(keep(t), keep(e), keep(x).map((v) => [v]), { cluster: keep(cl) });
+    expect(fit.n).toBe(without.n);
+    expect(fit.coefficients).toEqual(without.coefficients);
+    expect(fit.var).toEqual(without.var);
+  });
+});
