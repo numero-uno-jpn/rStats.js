@@ -19,7 +19,7 @@ for (let t = 0; t < 400; t++) {
   cmp("smoothRoc", L => L.smoothRoc(roc(L))); cmp("varRoc", L => L.varRoc(roc(L), { method: "obuchowski" }));
   cmp("mqcc", L => L.mqcc(X, { newdata: X.slice(0, 5) }));
   const d = { X: x, M: y, W: r(30), Y: x.map((v, i) => v + y[i] + u()), id: x.map((_, i) => i), a: x, b: y };
-  cmp("sobelTest", L => L.sobelTest(L.lm("M ~ X", d), L.lm("Y ~ X + M", d), "X", "M")); cmp("simSlopes", L => L.simSlopes(L.lm("Y ~ X * W", d), d, { pred: "X", modx: "W" }));
+  cmp("sobelTest", L => L.sobelTest(L.lm("M ~ X", d), L.lm("Y ~ X + M", d), { treat: "X", mediator: "M" })); cmp("simSlopes", L => L.simSlopes(L.lm("Y ~ X * W", d), d, { pred: "X", modx: "W" }));
   const rows = x.map((v, i) => ({ v, g: g[i], w: i % 4 ? y[i] : null }));
   cmp("fromRows", L => L.fromRows(rows)); cmp("pivotLonger", L => L.pivotLonger({ id: d.id, a: x, b: y }, { cols: ["a", "b"] }));
   cmp("pivotWider", L => L.pivotWider({ id: d.id.map(i => i >> 1), name: d.id.map(i => "ab"[i % 2]), value: x }));
