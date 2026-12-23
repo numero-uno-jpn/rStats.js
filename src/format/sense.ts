@@ -7,6 +7,12 @@ import type { Obj } from "./shape.js";
 const isNumbers = (v: unknown): boolean => Array.isArray(v) || ArrayBuffer.isView(v);
 
 /** For each name, the key of the label when the value `v` of the object `x` is meant in the other sense */
+const sameValues = (a: unknown, b: unknown): boolean => {
+  if (!isNumbers(a) || !isNumbers(b)) return Object.is(a, b);
+  const [u, v] = [a as ArrayLike<unknown>, b as ArrayLike<unknown>];
+  return u.length === v.length && Array.from(u).every((w, i) => Object.is(w, v[i]));
+};
+
 /** What a p-value stands beside: its test statistic, or the estimate or interval it is about */
 const TESTED = ["statistic", "statisticName", "z", "t", "f", "F", "chisq", "Chisq", "stat", "tValue", "zValue", "estimate", "effect", "ci", "confInt", "wald", "F.ratio", "t.ratio", "z.ratio", "W", "Q", "lrt", "LRT"];
 
@@ -26,7 +32,11 @@ const SENSES: Readonly<Record<string, (v: unknown, x: Obj) => string | undefined
   correct: (_, x) => (x.partialAuc !== undefined ? "partialAucStandardised" : undefined),
   // (a property `p` is a p-value beside a test or an estimate, with no p-value of another name; elsewhere it is a count
   // of coefficients (rma, rma.mv), a proportion (ssizeEpi, selectionDesign) or a power of a distance, shown as "p")
-  p: (_, x) => (x.pValue === undefined && x.pval === undefined && x["p.value"] === undefined && TESTED.some((k) => x[k] !== undefined) ? undefined : "symbolP"),
+  // (coxph and coxZph have the same p-values under both names)
+  p: (v, x) => {
+    const other = x.pValue ?? x.pval ?? x["p.value"];
+    return (other === undefined ? TESTED.some((k) => x[k] !== undefined) : sameValues(v, other)) ? undefined : "symbolP";
+  },
   // (clm's zeta are the coefficients of its scale; polr's are its thresholds)
   zeta: (_, x) => (typeof x.threshold === "string" ? "scaleCoefficients" : undefined),
   // (lmerStep's table of the fixed effects; rmaMv's fixed says which components were fixed)

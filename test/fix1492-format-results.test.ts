@@ -114,4 +114,12 @@ describe("aovSummary with Error strata", () => {
     expect(out).toContain("Error: s");
     expect(rows(out).some((l) => /^Residuals 3 /.test(l))).toBe(true);
   });
+  it("keeps the p-values' label where the result has them under two names, and the related vectors in one table", () => {
+    const s = { time: [4, 3, 1, 1, 2, 2, 3, 5], status: [1, 1, 1, 0, 1, 1, 0, 1], x: [0, 2, 1, 1, 1, 0, 0, 2] };
+    const fit = R.coxph("Surv(time,status) ~ x", s);
+    expect(format(fit)).toContain("p-value");
+    expect(format(R.coxZph(fit))).toContain("p-value");
+    const mv = R.rmaMv([0.1, 0.3, 0.2, 0.5, 0.4, 0.8], [0.01, 0.02, 0.03, 0.01, 0.02, 0.03], { random: "~ 1 | study/id", data: { study: [1, 1, 2, 2, 3, 3], id: [1, 2, 3, 4, 5, 6] } });
+    expect(format(mv).split("\n").some((l) => /sigma².*names of the sigma² terms/.test(l))).toBe(true);
+  });
 });

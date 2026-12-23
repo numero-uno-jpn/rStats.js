@@ -119,7 +119,10 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       keys.push(k);
     }
     const numeric = keys.filter((k) => isNumArray(x[k]));
-    if (numeric.length === 0 || (nm === undefined && numeric.length < 3)) continue;
+    // (without names of that length, two numeric vectors are related when one holds p-values, or when a vector names
+    // the rows, as rma.mv's s.names beside sigma2 and s.nlevels)
+    const related = keys.some((k) => (isStrArray(x[k]) && /names$/i.test(k)) || (numeric.includes(k) && isPValueName(x, k)));
+    if (numeric.length === 0 || (nm === undefined && numeric.length < (related ? 2 : 3))) continue;
     for (const k of keys) done.add(k);
     if (g.depth > 0 && !showAll) {
       hidden.push(...keys);
