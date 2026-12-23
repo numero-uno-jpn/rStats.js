@@ -158,7 +158,9 @@ export interface WilcoxTestResult extends HTest {
  * R actually does). The conditional interval follows R-devel (r91087, PR#19404: the tails are those of the
  * original data's null distribution; R 4.6.2 differs). Where R 4.6.2 is wrong, see also small
  * two-sided normal p-values, docs/differences-from-r.md. Differences equal up to floating-point rounding are ties
- * (R ranks them as computed: give `digitsRank: Infinity` for its values).
+ * (R ranks them as computed: give `digitsRank: Infinity` for its values). Where the statistic of the normal
+ * approximation is 0 on a whole stretch of shifts, the estimate of decimals is that of the whole numbers they stand for
+ * (in their unit); R's depends on the unit.
  *
  * @param x Sample.
  * @param y Second sample for a two-sample or paired test. May be omitted, and the options

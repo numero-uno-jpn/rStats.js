@@ -11,3 +11,4 @@
 - Seen, not fixed: ansariTest(confInt, exact: false) with x and y constant (one ratio only) throws "lower < upper  is not fulfilled", as 1.49.1.
 
 Old against new, 7300 random calls (whole, whole up to 2300, one decimal, continuous; wilcoxTest, ansariTest, gamesHowellTest, tTOST, chisqTest, bootTTOST): only estimates differ. wilcoxTest: decimals only (two samples 109 of 200, one sample 50, paired 44), none for whole or continuous data. ansariTest: 74 estimates, all of them ends of the range in 1.49.1 (R4).
+TSDoc of wilcoxTest and ansariTest says the two departures. spec/rstats-cs not edited: it has no statement on these estimates that changes.

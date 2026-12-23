@@ -70,7 +70,8 @@ export interface AnsariTestOptions extends TestNaActionOptions, FormulaGroupLeve
  * values, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits
  * that cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails
  * ("object 'cint' not found"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the
- * warnings R gives before it stops.
+ * warnings R gives before it stops. With the normal approximation, R can return an end of its search range as the
+ * estimate although the statistic crosses its mean inside the range: the estimate here is that crossing.
  *
  * @param x First numeric sample; `NaN` values are omitted.
  * @param y Second numeric sample; `NaN` values are omitted.
