@@ -685,9 +685,9 @@
     "ja": "数値の応答値です。"
   },
   "dunnettTest#summary": {
-    "hash": "ef9f7fe78b4c",
-    "en": "Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to\n`PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by\nrandomised integration); two-sided, as in PMCMRplus, `min(1, 2 P(max T_i >= |t|))`.",
-    "ja": "併合分散を用いた Dunnett の多対一検定です。各群の平均を対照群 (最初の群) と比べます。R の\n`PMCMRplus::dunnettTest()` と同等です。p 値は、多変量 t 分布の正確な確率です (R は乱数による\n積分で近似します)。PMCMRplus と同じく両側です (`min(1, 2 P(max T_i >= |t|))`)。"
+    "hash": "70b4833d70ae",
+    "en": "Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to\n`PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by\nrandomised integration); two-sided, `P(max |T_i| >= |t|)`, as `multcomp`'s Dunnett contrasts ({@link glhtDunnett}).\nPMCMRplus gives `min(1, 2 P(max T_i >= |t|))` there, which is larger (1.49.2).",
+    "ja": "併合分散を用いた Dunnett の多対一検定です。各群の平均を対照群 (最初の群) と比べます。R の\n`PMCMRplus::dunnettTest()` と同等です。p 値は、多変量 t 分布の正確な確率です (R は乱数による\n積分で近似します)。両側の場合は、`multcomp` の Dunnett 対比と同じ `P(max |T_i| >= |t|)` です ({@link glhtDunnett})。\nPMCMRplus はこの場合に `min(1, 2 P(max T_i >= |t|))` を返し、値が大きくなります (1.49.2)。"
   },
   "frdAllPairsConoverTest(0)#@example": {
     "hash": "f2167be5edf2",

@@ -3780,9 +3780,9 @@
     "ja": "研究の効果をモデレーターに回帰する、メタ分析の結果です。"
   },
   "metareg#@param mods": {
-    "hash": "19c407d632ad",
-    "en": "Moderator matrix with one row per study in `m`.",
-    "ja": "`m` の研究ごとに 1 行を持つモデレーターの行列です。"
+    "hash": "0ed60e6addf0",
+    "en": "Moderator matrix with one row per study in `m`, or one moderator as a vector.",
+    "ja": "`m` の研究ごとに 1 行を持つモデレーターの行列、または 1 つのモデレーターのベクトルです。"
   },
   "metareg#summary": {
     "hash": "f826ec7d0d10",
