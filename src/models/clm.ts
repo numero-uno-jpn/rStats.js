@@ -303,10 +303,13 @@ const scaleExponent = (values: readonly number[]): number => {
   return m > 0 ? Math.round(Math.log2(m)) : 0;
 };
 
-/** The middle of a column's range when it is more than 8 half-ranges from 0 (a year: the fit centres the column), else 0 */
-function farCentre(c: readonly number[]): number {
+/** How many half-ranges from 0 the middle of a column must lie for the fit to centre it at once */
+const FAR_RATIO = 8;
+
+/** The middle of a column's range when it is more than `ratio` half-ranges from 0 (a year: the fit centres the column), else 0 */
+function farCentre(c: readonly number[], ratio = FAR_RATIO): number {
   const lo = minOf(c), hi = maxOf(c), mid = lo / 2 + hi / 2, half = hi / 2 - lo / 2;
-  return half > 0 && Math.abs(mid) > 8 * half ? mid : 0;
+  return half > 0 && Math.abs(mid) > ratio * half ? mid : 0;
 }
 
 /**
@@ -315,8 +318,8 @@ function farCentre(c: readonly number[]): number {
  * sum c_t zeta_t; the offset as in {@link ClmProblem}). Undefined when no covariate has its middle more than 8 half-ranges
  * from 0. `at` is the number of the parameters before zeta, `sExp` the exponents of the columns as they are.
  */
-function scaleCentring(cols: readonly (readonly number[])[], sExp: readonly number[], at: number) {
-  const raw = cols.map(farCentre);
+function scaleCentring(cols: readonly (readonly number[])[], sExp: readonly number[], at: number, ratio = FAR_RATIO) {
+  const raw = cols.map((c) => farCentre(c, ratio));
   if (raw.every((c) => c === 0)) return undefined;
   const exps = cols.map((c, t) => (raw[t] === 0 ? sExp[t]! : scaleExponent(c.map((v) => v - raw[t]!))));
   const centre = raw.map((c, t) => ldexp(c, -exps[t]!));
@@ -477,7 +480,7 @@ export function clm(formula: string, data: DataFrame, options: ClmOptions = {}):
   return withNaAction(() => clmFit(formula, data, withoutNaAction(options)), options, data, "clm", undefined, (u) => formulaMissing(formula, data, u, options.weights));
 }
 
-function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): ClmResult {
+function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, farRatio = FAR_RATIO): ClmResult {
   const link = options.link ?? "logit";
   if (!CLM_LINKS.includes(link)) throw new RangeError(`'link' should be one of ${CLM_LINKS.map((l) => `"${l}"`).join(", ")}`);
   const threshold = options.threshold ?? "flexible";
@@ -595,7 +598,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   const weights = ldexpAll(weightsAll, -wExp);
   const problem: ClmProblem = { link, y, J, tJac, N, X, S, offset, scaleOffset, weights };
   const sizes = clmSizes(problem);
-  const centring = scaleCentring(sKeep.map((j) => column(Sraw, j)), sExp, sizes.nA + sizes.pX);
+  const centring = scaleCentring(sKeep.map((j) => column(Sraw, j)), sExp, sizes.nA + sizes.pX, farRatio);
 
   // R's parameters (free ones) = 2^−e (M ψ)
   const freeAlphaIdx = alphaAliased.flatMap((al, i) => (al ? [] : [i]));
@@ -685,6 +688,19 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
   }
   if (code === 0) {
     try { vInternal = chol2inv(chol(H)).map((r) => r.map((v) => ldexp(v, -wExp))); } catch { code = 1; message = "Hessian is numerically singular: parameters are not uniquely determined"; }
+  }
+  // A scale covariate that is not far from 0 by the rule above (x from 112 to 150) can still leave the thresholds and
+  // zeta too collinear: a fit that did not converge is made again with such covariates centred, and that fit taken if it
+  // converges at least as high. Fits that converge as they are keep their computations
+  if (code !== 0 && farRatio > 1 && sKeep.some((j) => farCentre(column(Sraw, j), 1) !== 0 && farCentre(column(Sraw, j)) === 0)) {
+    let again: ClmResult | undefined;
+    try {
+      again = unreported(() => clmFit(formula, data, options, 1));
+    } catch {
+      again = undefined;
+    }
+    const here = -ldexp(fit.evaluation.value, wExp);
+    if (again !== undefined && again.convergence.code === 0 && !(again.logLik < here - 1e-8 * (1 + Math.abs(here)))) return reported("clm", again);
   }
   const vCentred = vInternal;
   if (centring !== undefined) vInternal = centring.covariance(vCentred, fit.psi);
