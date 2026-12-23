@@ -1,0 +1,3 @@
+- arima, forecastArima, autoArima, new warning: "no standard error for <names>: the likelihood is not curved downwards at the estimates", where a variance of a coefficient is negative or NaN; not for an exact fit (sigma2 0).
+- autoArima, new error (RangeError): "auto.arima: the regressors are collinear ...: their coefficients are not determined", where no candidate could be fitted and that was the reason; before "auto.arima: no suitable ARIMA model found".
+- arima0, new error: "the seasonal period must be at least 1" for a seasonal order with a frequency below 1 (arima's text).

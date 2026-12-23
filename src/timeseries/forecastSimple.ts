@@ -251,7 +251,9 @@ export function snaive(y: readonly number[], options: SnaiveOptions): SimpleFore
   return reported("snaive", unreported(() => rwf(y, { h: options.h ?? 2 * options.frequency, lag: options.frequency, ...(options.level ? { level: options.level } : {}) })));
 }
 
-function fromEts(fit: EtsResult, h: number, level: number[], method: string, simple = false): SimpleForecast {
+function fromEts(fit: EtsResult, h: number, asked: readonly number[] | undefined, method: string, simple = false): SimpleForecast {
+  // (forecastEts reads fractions as percent itself: 1.49.2, TS9)
+  const levels = asked ?? [80, 95], level = forecastLevels(levels);
   // initial = "simple": R's sigma2 is SSE / n (log 91). R's hw(initial = "simple") also puts its Holt-Winters beta*
   // (beta = alpha beta*) into the ets variance as if it were beta; rStats.js uses the model's beta (a departure)
   if (simple) {
@@ -262,7 +264,7 @@ function fromEts(fit: EtsResult, h: number, level: number[], method: string, sim
     const sc = fit.scaledFit;
     if (sc !== undefined) sc.fit.sigma2 = fit.spec.error === "A" ? fit.sigma2 / sc.c / sc.c : fit.sigma2;
   }
-  const fc = forecastEts(fit, { h, level });
+  const fc = forecastEts(fit, { h, level: levels });
   // as R's: the model's innovations (relative for multiplicative errors) for an ets fit, y - fitted with
   // initial = "simple" (log 91)
   const residuals = simple ? fit.x.map((v, i) => v - fit.fitted[i]!) : fit.residuals.slice();
@@ -285,12 +287,12 @@ export function ses(y: readonly number[], options: SesOptions = {}): SimpleForec
   checkOptionChoice(options, "initial", SES_INITIAL_VALUES, "ses", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
-  const h = horizonOf(options.h ?? 10, "forecast"); const level = forecastLevels(options.level);
+  const h = horizonOf(options.h ?? 10, "forecast");
   const fixed = options.alpha !== undefined ? { alpha: options.alpha } : {};
   const fit = options.initial === "simple"
     ? unreported(() => etsFixedInitial(y, { error: "A", trend: "N", damped: false, season: "N", m: 1 }, { l: y.find((v) => !Number.isNaN(v)) ?? NaN }, fixed, "mse", "simple"))
     : unreported(() => ets(y, { model: "ANN", ...fixed }));
-  return reported("ses", fromEts(fit, h, level, "Simple exponential smoothing", options.initial === "simple"));
+  return reported("ses", fromEts(fit, h, options.level, "Simple exponential smoothing", options.initial === "simple"));
 }
 
 /** Holt's simple start: the first value and the step to the second; from the first two observed values where one is missing */
@@ -333,7 +335,7 @@ export function holt(y: readonly number[], options: HoltOptions = {}): SimpleFor
   checkOptionChoice(options, "initial", HOLT_INITIAL_VALUES, "holt", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
-  const h = horizonOf(options.h ?? 10, "forecast"); const level = forecastLevels(options.level);
+  const h = horizonOf(options.h ?? 10, "forecast");
   const damped = options.damped ?? false; const expo = options.exponential ?? false;
   // (R's check and warning: experiments/fuzz1351-timeseries-expsmooth.json)
   if (y.length < 2) throw new RangeError("At least two observations are required to estimate the trend.");
@@ -345,7 +347,7 @@ export function holt(y: readonly number[], options: HoltOptions = {}): SimpleFor
     ? unreported(() => etsFixedInitial(y, spec, simpleTrend(y, expo), {}, "mse", "simple"))
     : unreported(() => ets(y, { model: expo ? "MMN" : "AAN", damped }));
   const method = damped ? (expo ? "Damped Holt's method with exponential trend" : "Damped Holt's method") : expo ? "Holt's method with exponential trend" : "Holt's method";
-  const r = fromEts(fit, h, level, method, simple);
+  const r = fromEts(fit, h, options.level, method, simple);
   return reported("holt", { ...r, warnings: [...new Set([...r.warnings, ...warnings])] });
 }
 
@@ -384,7 +386,7 @@ export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = options.frequency;
   if (!(m > 1)) throw new Error("Can't fit a seasonal model to non-seasonal data. (hw: give the seasonal period, 'frequency')");
-  const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = forecastLevels(options.level);
+  const h = horizonOf(options.h ?? 2 * m, "forecast");
   const mult = matchChoice(options.seasonal, ["additive", "multiplicative"] as const, "seasonal") === "multiplicative"; const damped = options.damped ?? false;
   // R's minimum (log 109: "I need at least m + 3 observations to estimate seasonality", 15 for m = 12, 7 for m = 4)
   if (!Number.isInteger(m)) throw new RangeError("hw: 'frequency' must be a whole number");
@@ -403,7 +405,7 @@ export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
     fit = unreported(() => etsFixedInitial(y, spec, { l, b, s }, {}, "mse", "simple"));
   } else fit = unreported(() => ets(y, { frequency: m, model: mult ? "MAM" : "AAA", damped }));
   const method = `${damped ? "Damped " : ""}Holt-Winters' ${mult ? "multiplicative" : "additive"} method`;
-  const r = fromEts(fit, h, level, method, simple);
+  const r = fromEts(fit, h, options.level, method, simple);
   return reported("hw", { ...r, warnings: [...new Set([...r.warnings, ...(damped && options.initial === "simple" ? ["Damped methods require optimal initialization."] : [])])] });
 }
 
@@ -477,7 +479,7 @@ export function thetaf(y: readonly number[], options: ThetafOptions = {}): Simpl
   let adj = y.slice(); let sidx: number[] = [];
   if (seasonal) { const d = unreported(() => decompose(y, { frequency: m, type: additive ? "additive" : "multiplicative" })); sidx = d.figure; adj = y.map((v, i) => (additive ? v - sidx[i % m]! : v / sidx[i % m]!)); }
   const fit = unreported(() => ets(adj, { model: "ANN", optCrit: "mse" })); const alpha = fit.par.alpha;
-  const fc = forecastEts(fit, { h, level });
+  const fc = forecastEts(fit, { h, level: options.level ?? [80, 95] });
   const seen = adj.map((v, t) => (Number.isNaN(v) ? -1 : t)).filter((t) => t >= 0);
   const b = unreported(() => lm(seen.map((t) => [t + 1]), seen.map((t) => adj[t]!), {})).coefficients[1]!;
   const add = Array.from({ length: h }, (_, i) => (b / 2) * (i + 1 - 1 + 1 / alpha - (1 - alpha) ** n / alpha));
@@ -569,7 +571,7 @@ export function stlf(y: readonly number[], options: StlfOptions): SimpleForecast
   // values and residuals stay missing where y is)
   const adjMissing = y.map((v, i) => v - seas[i]!);
   const adj = adjMissing.some((v) => Number.isNaN(v)) ? unreported(() => naInterp(adjMissing, { frequency: m })) : adjMissing;
-  const fit = unreported(() => ets(adj, { model: "ZZN" })); const fc = forecastEts(fit, { h, level });
+  const fit = unreported(() => ets(adj, { model: "ZZN" })); const fc = forecastEts(fit, { h, level: options.level ?? [80, 95] });
   // without a seasonal component (fewer than two periods: mstl's trend only) the forecasts are not reseasonalised
   const n = y.length; const lastCycle = seas.slice(n - m);
   const sAt = (i: number): number => (d.seasonal ? lastCycle[i % m]! : 0);

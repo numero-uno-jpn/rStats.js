@@ -233,9 +233,10 @@ function normalInverse(Z: readonly (readonly number[])[], w: readonly number[]):
  * The value and slope (in the first predictor) of the local polynomial at x0 in a basis centred at the weighted mean of
  * the observations and scaled by their spread: e(x0)' (Z'WZ)^-1 Z'W. Far from the data the basis centred at x0 is
  * nearly collinear and loses a direction, where this one does not. Undefined if this one loses one too (the data do not
- * determine the polynomial)
+ * determine the polynomial); with `aroundMean` then the weighted mean and the shortest coefficients of the other terms
+ * less their means, so that a constant is always reproduced
  */
-function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): { v: number[]; s: number[] } | undefined {
+function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>, aroundMean = false): { v: number[]; s: number[] } | undefined {
   const p = x0.length;
   const total = w.reduce((a, b) => a + b, 0);
   const mid = x0.map((_, j) => x.reduce((a, r, i) => a + w[i]! * r[j]!, 0) / total);
@@ -243,10 +244,15 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
   const to = (r: readonly number[]): number[] => r.map((v, j) => (v - mid[j]!) / spread[j]!);
   const zero = new Array<number>(p).fill(0);
   const Z = x.map((r) => design(to(r), zero, degree, drop));
-  const { inv, dropped } = normalInverse(Z, w);
-  if (dropped) return undefined;
   const at = to(x0);
   const e = design(at, zero, degree, drop);
+  if (aroundMean) for (let j = 1; j < e.length; j++) {
+    const m = Z.reduce((a, z, i) => a + w[i]! * z[j]!, 0) / total;
+    for (const z of Z) z[j]! -= m;
+    e[j]! -= m;
+  }
+  const { inv, dropped } = normalInverse(Z, w);
+  if (dropped && !aroundMean) return undefined;
   // the derivative of the basis in the first predictor, in the order of design()
   const de = [0];
   if (degree >= 1) for (let j = 0; j < p; j++) de.push(j === 0 ? 1 / spread[0]! : 0);
@@ -258,11 +264,15 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
       }
     }
   }
-  const row = (c: readonly number[]): number[] => {
+  const row = (c: readonly number[], sum: number): number[] => {
     const b = inv.map((col) => col.reduce((a, v, j) => a + v * c[j]!, 0));
-    return Z.map((z, r) => w[r]! * z.reduce((a, v, j) => a + v * b[j]!, 0));
+    const out = Z.map((z, r) => w[r]! * z.reduce((a, v, j) => a + v * b[j]!, 0));
+    // the weights of a value add up to 1 and those of a slope to 0; beside weights of 1e-16 times the largest the
+    // rounding of the mean does not leave them so, and the points of large weight take up the rest
+    const rest = sum - out.reduce((a, v) => a + v, 0);
+    return Math.abs(rest) > 1e-9 * out.reduce((a, v) => a + Math.abs(v), 0) ? out.map((v, r) => v + (w[r]! / total) * rest) : out;
   };
-  return { v: row(e), s: row(de) };
+  return { v: row(e, 1), s: row(de, 0) };
 }
 
 /** The tricube weights of the observations in the neighbourhood of x0 times `extra` */
@@ -287,7 +297,9 @@ function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]
   return d.map((di, i) => {
     if (!(h > 0)) return di === 0 ? extra[i]! : 0;
     const u = di / h;
-    return u < 1 ? (1 - u ** 3) ** 3 * extra[i]! : 0;
+    // (a point at the distance h has weight 0, also where its distance is rounded to just below: beside other points of
+    // weight 0 its 1e-45 would decide the fit)
+    return u < 1 - 1e-12 ? (1 - u ** 3) ** 3 * extra[i]! : 0;
   });
 }
 
@@ -323,7 +335,13 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): Lo
   const Z = xu.map((r) => design(r, x0u, degree, m.dropSquare));
   const k = Z[0]!.length;
   const { inv, dropped } = normalInverse(Z, w);
-  const centred = dropped && degree >= 1 ? centredFit(xu, w, x0u, degree, m.dropSquare) : undefined;
+  let centred: { v: number[]; s: number[] } | undefined;
+  // Data that do not determine the polynomial: the pseudoinverse draws its value towards 0, so that a constant added to y
+  // was not added to the fit (1.49.2, TS8). One predictor with fewer different values than coefficients gets the highest
+  // degree they determine; several predictors (collinear ones too) the polynomial around the weighted mean
+  for (let deg = degree; dropped && centred === undefined && deg >= 0; deg--) {
+    centred = centredFit(xu, w, x0u, deg, m.dropSquare) ?? (x0.length > 1 ? centredFit(xu, w, x0u, deg, m.dropSquare, true) : undefined);
+  }
   rows.forEach((i, r) => {
     const z = Z[r]!, wi = w[r]!;
     let v = 0, s = 0;

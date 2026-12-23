@@ -557,9 +557,13 @@ export function arima0(x: readonly number[], options: Arima0Options = {}): Arima
   checkOptions(options, ARIMA0_KEYS, "arima0"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["order", "seasonal"]); // generated: na-normalize.mjs
-  const order = options.order ?? [0, 0, 0]; const seasonal = options.seasonal ?? [0, 0, 0]; const s = options.frequency ?? 1;
+  const order = options.order ?? [0, 0, 0]; const seasonal = options.seasonal ?? [0, 0, 0]; const frequency = options.frequency ?? 1;
   // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-arima.json)
-  if (!(s > 0)) throw new RangeError("'frequency' must be positive");
+  if (!(frequency > 0)) throw new RangeError("'frequency' must be positive");
+  // (a period that is not an integer is truncated, as arima's)
+  const isSeasonal = seasonal.some((v) => v > 0);
+  if (isSeasonal && !(frequency >= 1)) throw new RangeError("the seasonal period must be at least 1");
+  const s = isSeasonal ? Math.trunc(frequency) : frequency;
   const delta0 = options.delta ?? 0.01;
   let w = tsInput(x, "arima0", { missing: "allow" });
   const levels = w;
