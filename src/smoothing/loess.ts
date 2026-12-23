@@ -25,6 +25,7 @@
 import { cellNumber } from "../internal/missing.js";
 import { checkColumnLengths } from "../internal/frameLengths.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
+import { orderStatistics } from "../internal/sortNumbers.js";
 import { reported } from "../internal/warnings.js";
 import { pf } from "../distributions/f.js";
 import { type NaActionOptions, type NaActionResult, finishNaAction, naActionOption } from "../models/naAction.js";
@@ -80,7 +81,14 @@ export interface LoessOptions extends NaActionOptions {
 }
 
 /** The local fit's operator rows: its value at the point and (one predictor) its slope */
-interface LocalOps { value: number[]; slope: number[]; /** No observation has a positive weight: there is no estimate (the operators are 0) */ empty?: boolean }
+interface LocalOps {
+  value: number[];
+  slope: number[];
+  /** No observation has a positive weight: there is no estimate (the operators are 0) */
+  empty?: boolean;
+  /** The neighbours have too few different values for the degree of the fit: the polynomial is of a lower one */
+  lower?: boolean;
+}
 
 /** The model: data scaled for the distances, and the settings */
 interface Model {
@@ -147,7 +155,17 @@ function trimmedSd(v: readonly number[]): number {
   // (equal values: their mean is rounded, and 1e-17 as the scale would make this predictor the whole distance)
   if (kept[0] === kept[kept.length - 1]) return 0;
   const m = kept.reduce((a, b) => a + b, 0) / kept.length;
-  return Math.sqrt(kept.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, kept.length - 1));
+  const unit = powerOfTwo(kept[kept.length - 1]! - kept[0]!);
+  return unit * Math.sqrt(kept.reduce((a, b) => a + ((b - m) / unit) ** 2, 0) / Math.max(1, kept.length - 1));
+}
+
+/**
+ * The power of 2 at or below v > 0: a unit in which the squares of differences of about v stay in range (those of 1e160
+ * and 1e-170 do not) and that changes no digit
+ */
+function powerOfTwo(v: number): number {
+  const unit = 2 ** Math.floor(Math.log2(v));
+  return unit > 0 && 1 / unit > 0 && unit < Infinity && 1 / unit < Infinity ? unit : 1;
 }
 
 const medianOfSorted = (a: readonly number[]): number =>
@@ -213,10 +231,36 @@ function pseudoSolve(A: readonly (readonly number[])[], size: number, isUsed: (d
   }));
 }
 
+/** The columns of a design, one array each (flat arrays: a fit of 3000 observations has 12000 of these) */
+type Columns = readonly Float64Array[];
+
+/** f(0), ..., f(m - 1) (Float64Array.from with a function takes several times as long) */
+function filled(m: number, f: (i: number) => number): Float64Array {
+  const out = new Float64Array(m);
+  for (let i = 0; i < m; i++) out[i] = f(i);
+  return out;
+}
+
+const dotOf = (a: Float64Array, b: Float64Array): number => {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!;
+  return s;
+};
+
+/** The length of a vector; its squares stay in range (weights such as 1e-200) */
+function lengthOf(a: Float64Array): number {
+  const square = dotOf(a, a);
+  if (square > 1e-200 && square < 1e200) return Math.sqrt(square);
+  const largest = a.reduce((s, v) => Math.max(s, Math.abs(v)), 0);
+  if (largest === 0) return 0;
+  return largest * Math.sqrt(a.reduce((s, v) => s + (v / largest) ** 2, 0));
+}
+
 /** Whether a row reproduces the columns of the design: sum l_i z_ij = c_j, up to rounding beside the terms */
-const reproduces = (row: readonly number[], Z: readonly (readonly number[])[], c: readonly number[]): boolean => c.every((cj, j) => {
+const reproduces = (row: Float64Array, Z: Columns, c: readonly number[]): boolean => c.every((cj, j) => {
+  const z = Z[j]!;
   let sum = 0, size = 0;
-  row.forEach((l, i) => { const t = l * Z[i]![j]!; sum += t; size += Math.abs(t); });
+  for (let i = 0; i < row.length; i++) { const t = row[i]! * z[i]!; sum += t; size += Math.abs(t); }
   return Math.abs(sum - cj) <= 1e-11 * Math.max(size, Math.abs(cj));
 });
 
@@ -225,65 +269,71 @@ const reproduces = (row: readonly number[], Z: readonly (readonly number[])[], c
  * (Gram-Schmidt, twice). (The normal equations would square the ratios of the directions, and of weights such as 1 and
  * 1e-30.) Undefined if less than 1e-10 of a column is left beside the ones before it: the data do not determine the polynomial
  */
-function orthogonalRows(Z: readonly (readonly number[])[], w: readonly number[], at: readonly (readonly number[])[]): number[][] | undefined {
-  const root = w.map(Math.sqrt), Q: number[][] = [], R: number[][] = [];
-  for (let j = 0; j < Z[0]!.length; j++) {
-    let q = Z.map((z, i) => z[j]! * root[i]!);
-    const whole = Math.hypot(...q), r = new Array<number>(j).fill(0);
+function orthogonalRows(Z: Columns, w: readonly number[], at: readonly (readonly number[])[]): number[][] | undefined {
+  const m = w.length, root = filled(w.length, (i) => Math.sqrt(w[i]!)), Q: Float64Array[] = [], R: number[][] = [];
+  for (const z of Z) {
+    const q = new Float64Array(m);
+    for (let i = 0; i < m; i++) q[i] = z[i]! * root[i]!;
+    const whole = lengthOf(q), r = new Array<number>(Q.length).fill(0);
     for (let pass = 0; pass < 2; pass++) {
       Q.forEach((b, a) => {
-        const t = b.reduce((s, v, i) => s + v * q[i]!, 0);
+        const t = dotOf(b, q);
         r[a]! += t;
-        q = q.map((v, i) => v - t * b[i]!);
+        for (let i = 0; i < m; i++) q[i]! -= t * b[i]!;
       });
     }
-    const left = Math.hypot(...q);
+    const left = lengthOf(q);
     if (!(left > 1e-10 * whole)) return undefined;
-    Q.push(q.map((v) => v / left));
+    for (let i = 0; i < m; i++) q[i]! /= left;
+    Q.push(q);
     R.push([...r, left]);
   }
-  const rowOf = (c: readonly number[]): number[] => {
-    const b: number[] = [];
+  const rowOf = (c: readonly number[]): Float64Array => {
+    const b: number[] = [], row = new Float64Array(m);
     R.forEach((r, j) => { b.push((c[j]! - b.reduce((s, v, a) => s + v * r[a]!, 0)) / r[j]!); });
-    return root.map((v, i) => v * b.reduce((s, bv, a) => s + bv * Q[a]![i]!, 0));
+    Q.forEach((q, a) => { const v = b[a]!; for (let i = 0; i < m; i++) row[i]! += v * q[i]!; });
+    for (let i = 0; i < m; i++) row[i]! *= root[i]!;
+    return row;
   };
   return at.map((c) => {
     // (beside weights of 1e-16 times the largest the rounding leaves a sum other than c: what is missing is added)
-    let row = rowOf(c);
+    const row = rowOf(c);
     for (let step = 0; step < 3 && !reproduces(row, Z, c); step++) {
-      const rest = rowOf(c.map((v, j) => row.reduce((s, l, i) => s - l * Z[i]![j]!, v)));
-      row = row.map((l, i) => l + rest[i]!);
+      const rest = rowOf(c.map((v, j) => row.reduce((s, l, i) => s - l * Z[j]![i]!, v)));
+      for (let i = 0; i < m; i++) row[i]! += rest[i]!;
     }
-    return row;
+    return Array.from(row);
   });
 }
 
 /**
- * The value and slope (in the first predictor) of the local polynomial at x0 in a basis centred
+ * The value, and with `isSlope` the slope (in the first predictor), of the local polynomial at x0 in a basis centred
  * at the weighted mean of the observations and scaled by their spread: far from the data the basis centred at x0 is
  * nearly collinear and loses a direction, where this one does not. Undefined if the data do not determine the polynomial
  */
-function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): NeighbourRows | undefined {
-  const p = x0.length;
+function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>, isSlope: boolean): NeighbourRows | undefined {
+  const p = x0.length, m = w.length;
   const total = w.reduce((a, b) => a + b, 0);
-  const mid = x0.map((_, j) => x.reduce((a, r, i) => a + w[i]! * r[j]!, 0) / total);
-  const spread = mid.map((m, j) => maxOf(x.map((r) => Math.abs(r[j]! - m))) || 1);
-  const to = (r: readonly number[]): number[] => r.map((v, j) => (v - mid[j]!) / spread[j]!);
-  const zero = new Array<number>(p).fill(0);
-  const at = to(x0);
-  // the derivative of the basis in the first predictor, in the order of design()
-  const de = [0];
-  if (degree >= 1) for (let j = 0; j < p; j++) de.push(j === 0 ? 1 / spread[0]! : 0);
+  const mid = x0.map((_, j) => { let s = 0; for (let i = 0; i < m; i++) s += w[i]! * x[i]![j]!; return s / total; });
+  const spread = mid.map((c, j) => { let s = 0; for (let i = 0; i < m; i++) s = Math.max(s, Math.abs(x[i]![j]! - c)); return s || 1; });
+  const linear = mid.map((c, j) => filled(m, (i) => (x[i]![j]! - c) / spread[j]!));
+  // the columns in the order of design(), and their values and derivatives in the first predictor at x0
+  const at = x0.map((v, j) => (v - mid[j]!) / spread[j]!);
+  const Z: Float64Array[] = [new Float64Array(m).fill(1)], value = [1], slope = [0];
+  if (degree >= 1) linear.forEach((u, j) => { Z.push(u); value.push(at[j]!); slope.push(j === 0 ? 1 / spread[0]! : 0); });
   if (degree >= 2) {
     for (let j = 0; j < p; j++) {
       for (let k = j; k < p; k++) {
         if (j === k && drop.has(j)) continue;
-        de.push(j === 0 ? (k === 0 ? 2 * at[0]! : at[k]!) / spread[0]! : 0);
+        const a = linear[j]!, b = linear[k]!;
+        Z.push(filled(m, (i) => a[i]! * b[i]!));
+        value.push(at[j]! * at[k]!);
+        slope.push(j === 0 ? (k === 0 ? 2 * at[0]! : at[k]!) / spread[0]! : 0);
       }
     }
   }
-  const rows = orthogonalRows(x.map((r) => design(to(r), zero, degree, drop)), w, [design(at, zero, degree, drop), de]);
-  return rows && { v: rows[0]!, s: rows[1]! };
+  const rows = orthogonalRows(Z, w, isSlope ? [value, slope] : [value]);
+  return rows && { v: rows[0]!, s: rows[1] ?? [] };
 }
 
 /**
@@ -405,8 +455,7 @@ function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]
   let h: number;
   if (span <= 1) {
     const q = Math.floor(n * span + 1e-5);
-    const sorted = d.slice().sort((a, b) => a - b);
-    h = sorted[Math.max(0, Math.min(n, q) - 1)]!;
+    h = orderStatistics(d)(Math.max(0, Math.min(n, q) - 1))!;
   } else {
     const dmax = maxOf(d);
     h = dmax * span ** (1 / Math.max(1, distVars.length));
@@ -442,22 +491,41 @@ function localMedian(m: Model, x0: readonly number[], y: readonly number[]): num
   return NaN;
 }
 
+/**
+ * The weights of the neighbours in the value at x0 of a polynomial through all of them: those at x0 share it by their
+ * weights. Undefined if x0 is none of them or there are more different points than the polynomial has terms. (A row
+ * computed by least squares is this one up to rounding, and a fit whose rows are all of this kind has no residual degrees of
+ * freedom: their number must be 0, not the rounding.)
+ */
+function throughPoint(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): number[] | undefined {
+  const equal = (a: readonly number[], b: readonly number[]): boolean => a.every((v, j) => v === b[j]);
+  const terms = design(x0, x0, degree, drop).length, points: (readonly number[])[] = [];
+  for (const r of x) {
+    if (points.some((q) => equal(q, r))) continue;
+    if (points.length === terms) return undefined;
+    points.push(r);
+  }
+  const here = x.map((r) => equal(r, x0)), total = w.reduce((a, v, i) => (here[i]! ? a + v : a), 0);
+  if (total === 0) return undefined;
+  return w.map((v, i) => (here[i]! ? v / total : 0));
+}
+
 /** The weights of the neighbours in the value and the slope of a local polynomial */
 interface NeighbourRows { v: number[]; s: number[] }
 
 /**
  * The observations of positive weight around x0 (original units) with the weights `extra` (prior times robustness), and
- * their local polynomials; undefined if there are none
+ * their local polynomials, with `isSlope` also the slopes; undefined if there are none
  */
-function neighbourhood(m: Model, x0: readonly number[], extra: readonly number[]): {
+function neighbourhood(m: Model, x0: readonly number[], extra: readonly number[], isSlope = false): {
   /** The local polynomial of a degree (undefined if the neighbours do not determine it) */
   polynomial: (degree: number) => NeighbourRows | undefined;
   /** The share the value of a polynomial has in the result (shareOf) */
   share: (f: NeighbourRows, degree: number) => number;
   /** The value of shortestFit */
   shortest: () => number[];
-  /** Weights of the neighbours as weights of all observations */
-  whole: (row: readonly number[]) => number[];
+  /** Weights of the neighbours as weights of all observations; those of a value at x0 without the rounding (throughPoint) */
+  whole: (row: readonly number[], isValue?: boolean) => number[];
 } | undefined {
   const { n, x } = m;
   const wts = kernelWeights(m, x0, extra);
@@ -465,7 +533,7 @@ function neighbourhood(m: Model, x0: readonly number[], extra: readonly number[]
   for (let i = 0; i < n; i++) if (wts[i]! > 0) rows.push(i);
   if (rows.length === 0) return undefined;
   const near = rows.map((i) => x[i]!), w = rows.map((i) => wts[i]!);
-  const polynomial = (degree: number): NeighbourRows | undefined => centredFit(near, w, x0, degree, m.dropSquare);
+  const polynomial = (degree: number): NeighbourRows | undefined => centredFit(near, w, x0, degree, m.dropSquare, isSlope);
   // A point outside the range of the data is far from its neighbours however well they determine the polynomial: the
   // extrapolation asked for. Whether they do is judged at the nearest point of the range
   const inside = (): number[] => x0.map((v, j) => {
@@ -477,15 +545,16 @@ function neighbourhood(m: Model, x0: readonly number[], extra: readonly number[]
     if (here === 1) return 1;
     const at = inside();
     if (at.every((v, j) => v === x0[j])) return here;
-    const there = centredFit(near, w, at, degree, m.dropSquare);
+    const there = centredFit(near, w, at, degree, m.dropSquare, false);
     return Math.max(here, there === undefined ? 0 : shareOf(growth(there.v)));
   };
   return {
     polynomial, share,
     shortest: () => shortestFit(near, w, x0, inside(), m.degree, m.dropSquare),
-    whole: (row) => {
-      const out = new Array<number>(n).fill(0);
-      rows.forEach((i, r) => { out[i] = row[r]!; });
+    whole: (row, isValue = false) => {
+      const out = new Array<number>(n).fill(0), exact = isValue ? throughPoint(near, w, x0, m.degree, m.dropSquare) : undefined;
+      const used = exact?.every((v, r) => Math.abs(v - row[r]!) < 1e-5) ? exact : row;
+      rows.forEach((i, r) => { out[i] = used[r]!; });
       return out;
     },
   };
@@ -507,7 +576,7 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): { 
     const other = x0.length > 1 ? near.shortest() : valueOf(degree - 1);
     return share === 0 ? other : mix(share, f!.v, other);
   };
-  return { value: near.whole(valueOf(m.degree)) };
+  return { value: near.whole(valueOf(m.degree), true) };
 }
 
 /**
@@ -515,11 +584,12 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): { 
  * determine at all, however uncertain its value or slope there (judge looks at the interpolant they make)
  */
 function vertexFit(m: Model, x0: number, extra: readonly number[]): LocalOps {
-  const near = neighbourhood(m, [x0], extra);
+  const near = neighbourhood(m, [x0], extra, true);
   if (near === undefined) return { value: new Array<number>(m.n).fill(0), slope: new Array<number>(m.n).fill(0), empty: true };
   for (let deg = m.degree; ; deg--) {
     const f = near.polynomial(deg);
-    if (f !== undefined) return { value: near.whole(f.v), slope: near.whole(f.s) }; // (a constant is always determined)
+    // (a constant is always determined)
+    if (f !== undefined) return { value: near.whole(f.v, true), slope: near.whole(f.s), ...(deg < m.degree ? { lower: true } : {}) };
   }
 }
 
@@ -590,14 +660,22 @@ const MAX_BETWEEN = 1000;
 const WARN_BETWEEN = 30;
 
 /**
+ * The bound where a vertex has too few different neighbours for the degree: at an observation, and in a cell beside such
+ * a vertex for the largest rows of both fits there. The slope of the lower degree, by two neighbouring values close to
+ * each other, is carried over the whole cell, where the local fits have further observations (a value repeated in half of
+ * the data; experiments/fix1492/Q18/log.md: at most 1.6 between scores of 3 to 8 levels, 5 at an age beside a frequent one)
+ */
+const MAX_LOWER = 2;
+
+/**
  * How well the interpolant stands in for the local fits. "unstable": a vertex has no observation of positive weight
  * around it, or the interpolant is many times as uncertain as the local fit itself at an observation (`L` its rows there)
- * or in a cell; "uncertain": only in a cell, and less so. It multiplies the slopes at the vertices by up to 4/27 of the
+ * or in a cell; "few": the same by MAX_LOWER, near a vertex with a polynomial of a lower degree; "uncertain": only in a cell, and less so. It multiplies the slopes at the vertices by up to 4/27 of the
  * width of the cell, and a slope is as uncertain as its neighbours are close to each other: beside doses with a small
  * jitter, or a group of points and a wide gap, it carries the noise of y to any size. Both fits are rows of weights that
  * do not depend on y or on a unit. (The weights of a value add up to 1, so up to the bound no local fit is needed.)
  */
-function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readonly (readonly number[])[]): "stable" | "uncertain" | "unstable" {
+function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readonly (readonly number[])[]): "stable" | "uncertain" | "few" | "unstable" {
   const { v, ops } = vertices;
   if (ops.some((o) => o.empty === true)) return "unstable";
   /** The size of the row beside that of the local fit, or 1 where it is within the bound */
@@ -607,12 +685,20 @@ function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readon
     const local = localFit(m, [x], extra);
     return local.empty === true ? 1 : size / growth(local.value);
   };
-  if (L.some((row, i) => ratio(m.x[i]![0]!, row, MAX_AT_DATA) > MAX_AT_DATA)) return "unstable";
-  const between = maxOf(v.slice(1).flatMap((b, c) => [1, 2, 3, 4, 5, 6, 7].map((k) => {
-    const x = v[c]! + ((b - v[c]!) * k) / 8;
-    return ratio(x, interpolantRow(vertices, x), WARN_BETWEEN);
-  })));
-  return between > MAX_BETWEEN ? "unstable" : between > WARN_BETWEEN ? "uncertain" : "stable";
+  const isLower = ops.some((o) => o.lower === true), bound = isLower ? MAX_LOWER : MAX_AT_DATA;
+  const atData = L.reduce((a, row, i) => Math.max(a, ratio(m.x[i]![0]!, row, bound)), 1);
+  if (atData > MAX_AT_DATA) return "unstable";
+  const inCell = (c: number): number[] => [1, 2, 3, 4, 5, 6, 7].map((k) => v[c]! + ((v[c + 1]! - v[c]!) * k) / 8);
+  const cells = v.slice(1).map((_, c) => c);
+  const between = maxOf(cells.flatMap((c) => inCell(c).map((x) => ratio(x, interpolantRow(vertices, x), WARN_BETWEEN))));
+  if (between > MAX_BETWEEN) return "unstable";
+  if (atData > bound) return "few";
+  if (isLower && cells.some((c) => {
+    if (ops[c]!.lower !== true && ops[c + 1]!.lower !== true) return false;
+    const size = maxOf(inCell(c).map((x) => growth(interpolantRow(vertices, x))));
+    return size > bound && size > bound * maxOf(inCell(c).map((x) => { const local = localFit(m, [x], extra); return local.empty === true ? Infinity : growth(local.value); }));
+  })) return "few";
+  return between > WARN_BETWEEN ? "uncertain" : "stable";
 }
 
 /**
@@ -620,51 +706,78 @@ function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readon
  * A = W^(1/2) L W^(-1/2) on the observations of positive weight: E(sum w_i r_i^2) = sigma^2 tr(M) where the i-th
  * observation has the variance sigma^2 / w_i. (R's are those of L itself, so that its s of a weighted straight line is not
  * lm's: not imitated.) tr(M M) is the sum of the squared products of the rows of I - A; with `order` that of the first
- * predictor a row is 0 outside its neighbourhood
+ * predictor a row is 0 outside its neighbourhood. With `sizes`, the sums of the absolute terms of the rows of L, tr(M) counts
+ * as 0 where it is no more than the rounding of the rows
  */
-function deltas(L: readonly (readonly number[])[], w: readonly number[], order: readonly number[]): [number, number] {
-  const rows = order.filter((i) => w[i]! > 0), n = rows.length, B = new Float64Array(n * n);
-  const from = new Int32Array(n), to = new Int32Array(n);
-  let one = 0, two = 0;
+function deltas(L: readonly (readonly number[])[], w: readonly number[], order: readonly number[], sizes?: readonly number[]): [number, number] {
+  const rows = order.filter((i) => w[i]! > 0), n = rows.length, padded = 4 * Math.ceil(n / 4);
+  // the rows of I - A (some of 0 at the end) and the ranges outside which they are 0
+  const B = Array.from({ length: padded }, () => new Float64Array(n));
+  const from = new Int32Array(padded).fill(n), to = new Int32Array(padded);
   rows.forEach((i, r) => {
-    const l = L[i]!;
+    const l = L[i]!, row = B[r]!;
     from[r] = r;
     rows.forEach((j, c) => {
       const b = (r === c ? 1 : 0) - (w[i] === w[j] ? l[j]! : l[j]! * Math.sqrt(w[i]! / w[j]!));
       if (b === 0) return;
-      B[r * n + c] = b;
+      row[c] = b;
       if (c < from[r]!) from[r] = c;
       to[r] = c + 1;
     });
   });
-  for (let i = 0; i < n; i++) {
-    for (let j = i; j < n; j++) {
-      const lo = Math.max(from[i]!, from[j]!), hi = Math.min(to[i]!, to[j]!), d = (j - i) * n;
-      let p = i * n + lo, a = 0, b = 0, c = 0, e = 0;
-      for (const end = i * n + hi; p < end - 3; p += 4) {
-        a += B[p]! * B[p + d]!;
-        b += B[p + 1]! * B[p + d + 1]!;
-        c += B[p + 2]! * B[p + d + 2]!;
-        e += B[p + 3]! * B[p + d + 3]!;
+  let one = 0, two = 0;
+  /** The products of rows i and i + 1 with j to j + 3: two rows by four, so that each number read has a part in several products */
+  const products = (i: number, j: number, out: Float64Array): void => {
+    const p = B[i]!, q = B[i + 1]!, r = B[j]!, s = B[j + 1]!, t = B[j + 2]!, u = B[j + 3]!;
+    const lo = Math.max(Math.min(from[i]!, from[i + 1]!), Math.min(from[j]!, from[j + 1]!, from[j + 2]!, from[j + 3]!));
+    const hi = Math.min(Math.max(to[i]!, to[i + 1]!), Math.max(to[j]!, to[j + 1]!, to[j + 2]!, to[j + 3]!));
+    let pr = 0, ps = 0, pt = 0, pu = 0, qr = 0, qs = 0, qt = 0, qu = 0;
+    for (let k = lo; k < hi; k++) {
+      const a = p[k]!, b = q[k]!, c = r[k]!, d = s[k]!, e = t[k]!, f = u[k]!;
+      pr += a * c; ps += a * d; pt += a * e; pu += a * f;
+      qr += b * c; qs += b * d; qt += b * e; qu += b * f;
+    }
+    out[0] = pr; out[1] = ps; out[2] = pt; out[3] = pu; out[4] = qr; out[5] = qs; out[6] = qt; out[7] = qu;
+  };
+  const out = new Float64Array(8);
+  for (let i = 0; i < n; i += 2) {
+    for (let j = i - (i % 4); j < n; j += 4) {
+      products(i, j, out);
+      for (let k = 0; k < 8; k++) {
+        const row = i + (k >> 2), column = j + (k & 3), m = out[k]!;
+        if (row === column) { one += m; two += m * m; }
+        else if (row < column) two += 2 * m * m;
       }
-      for (const end = i * n + hi; p < end; p++) a += B[p]! * B[p + d]!;
-      const m = a + b + c + e;
-      if (i === j) { one += m; two += m * m; }
-      else two += 2 * m * m;
     }
   }
+  const rounding = sizes === undefined ? 0 : rows.reduce((s, i) => s + (ROW_ROUNDING * (1 + sizes[i]!)) ** 2, 0);
+  if (one <= rounding) return [0, 0];
   return [one, two];
 }
+
+/** The rounding of a row of the operator beside the sum of its absolute terms: some tens of units in the last place */
+const ROW_ROUNDING = 64 * Number.EPSILON;
+
+/** The sums of the absolute terms of the rows of L, with the weights as in deltas() */
+const rowSizes = (L: readonly (readonly number[])[], w: readonly number[], vertices: Vertices | undefined, x: readonly number[]): number[] => L.map((row, i) => {
+  const at = vertices && cellOf(vertices.v, x[i]!), A = at && vertices.ops[at.c]!, B = at && vertices.ops[at.c + 1]!;
+  return row.reduce((s, l, j) => {
+    const size = at === undefined ? Math.abs(l) : Math.abs(at.h[0] * A!.value[j]!) + Math.abs(at.h[1] * A!.slope[j]!) + Math.abs(at.h[2] * B!.value[j]!) + Math.abs(at.h[3] * B!.slope[j]!);
+    return w[j] === 0 ? s : s + size * Math.sqrt(w[i]! / w[j]!);
+  }, 0);
+});
 
 /**
  * The same without weights for the interpolated surface, in O(n^2 m), m = twice the vertices: L = H G, G the operator rows of the
  * values and slopes at the vertices and H the Hermite weights, and M = I - L - L' + G'(H'H)G
  */
 function interpolantDeltas(L: readonly (readonly number[])[], { v, ops }: Vertices, x: readonly number[]): [number, number] {
-  const n = L.length, G = ops.flatMap((o) => [Float64Array.from(o.value), Float64Array.from(o.slope)]);
+  // (slopes per range of x, about: the squares of slopes and of widths of 1e160 are out of range)
+  const unit = powerOfTwo(v[v.length - 1]! - v[0]!);
+  const n = L.length, G = ops.flatMap((o) => [Float64Array.from(o.value), Float64Array.from(o.slope, (b) => b * unit)]);
   const W = G.map(() => new Float64Array(G.length));
   for (const xi of x) {
-    const { c, h } = cellOf(v, xi);
+    const { c, h: [a0, a1, b0, b1] } = cellOf(v, xi), h = [a0, a1 / unit, b0, b1 / unit];
     h.forEach((a, p) => h.forEach((b, q) => { W[2 * c + p]![2 * c + q]! += a * b; }));
   }
   const WG = W.map((row) => G[0]!.map((_, j) => row.reduce((s, wv, r) => s + wv * G[r]![j]!, 0)));
@@ -716,7 +829,8 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
  * small jitter), very skewed x, or a group of points and a gap a thousand times as wide. Where the sum of the absolute
  * weights of the observations in it is more than 5 times that of the local fit at an observation, or 1000 times between
  * them, the whole fit (values, statistics, standard errors and predictions) uses the direct surface instead, and a
- * warning says so. This depends on x, the weights, `span`, `degree` and `cell`, not on y (with family `"symmetric"` also on
+ * warning says so. Where a value of x is so frequent that the observations near a vertex of the surface have too few
+ * different values for the degree (R warns "pseudoinverse used"), 2 times is enough. This depends on x, the weights, `span`, `degree` and `cell`, not on y (with family `"symmetric"` also on
  * the robustness weights). Below these limits the result is R's: between groups of points that lie close together the
  * curve can leave the range of y, with standard errors as large, and from 30 times on a warning says so.
  *
@@ -851,10 +965,9 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     return { L: X.map((xi) => interpolantRow(vertices, xi[0]!)), none, vertices };
   };
   const yScale = Y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
-  // the fit with all its iterations
-  const fitAll = (): { first: Operator; cur: Operator; fitted: number[]; robust: number[] } => {
+  // the fit with all its iterations, from the operator without robustness weights
+  const fitAll = (first: Operator): { first: Operator; cur: Operator; fitted: number[]; robust: number[] } => {
     let robust = new Array<number>(n).fill(1);
-    const first = operator(robust);
     let cur = first;
     const fittedBy = (op: Operator): number[] => op.L.map((row, k) => (op.none[k]! ? NaN : row.reduce((s, l, i) => s + l * Y[i]!, 0)));
     let fitted = fittedBy(cur);
@@ -886,18 +999,26 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     }
     return { first, cur, fitted, robust };
   };
-  let done = fitAll();
   // one decision for the whole fit: values, statistics, standard errors and predictions are of one surface. The first
   // operator depends on x alone, the last has the robustness weights
-  const verdicts = [{ op: done.first, extra: w }, ...(done.cur === done.first ? [] : [{ op: done.cur, extra: w.map((v, i) => v * done.robust[i]!) }])]
-    .map(({ op, extra }) => (op.vertices === undefined ? "stable" : judge(model, extra, op.vertices, op.L)));
-  const unstable = verdicts.includes("unstable");
-  if (unstable) {
+  const equal = new Array<number>(n).fill(1);
+  const verdictOf = (op: Operator, extra: readonly number[]) => (op.vertices === undefined ? "stable" : judge(model, extra, op.vertices, op.L));
+  let start = operator(equal);
+  const byX = verdictOf(start, w);
+  let done = byX === "unstable" || byX === "few" ? undefined : fitAll(start);
+  const byWeights = done === undefined || done.cur === start ? "stable" : verdictOf(done.cur, w.map((v, i) => v * done!.robust[i]!));
+  const switched = done === undefined || byWeights === "unstable" || byWeights === "few";
+  if (switched) {
     surface = "direct";
-    warnings.push("the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"");
-    done = fitAll();
-  } else if (verdicts.includes("uncertain")) warnings.push("between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions");
-  const { first, cur, fitted, robust } = done;
+    warnings.push(byX === "unstable"
+      ? "the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\""
+      : byX === "few"
+        ? "the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface \"direct\""
+        : "the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface \"direct\"");
+    start = operator(equal);
+    done = fitAll(start);
+  } else if (byX === "uncertain" || byWeights === "uncertain") warnings.push("between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions");
+  const { first, cur, fitted, robust } = done!;
   // (1.49.2: these were 0, or a blend with 0, without a word)
   if (fitted.some((v) => Number.isNaN(v))) warnings.push("no observation has a positive weight near some points: their fitted values are NaN");
   const residuals = Y.map((v, i) => v - fitted[i]!);
@@ -908,12 +1029,14 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     const { L, vertices } = first;
     enp = 0;
     L.forEach((row, i) => { traceHat += row[i]!; for (const l of row) enp += l * l; });
-    [oneDelta, twoDelta] = vertices !== undefined && w.every((v) => v === w[0])
-      ? interpolantDeltas(L, vertices, X.map((r) => r[0]!))
-      : deltas(L, w, w.map((_, i) => i).sort((a, b) => X[a]![0]! - X[b]![0]!));
+    const x1 = X.map((r) => r[0]!);
+    if (vertices !== undefined && w.every((v) => v === w[0])) [oneDelta, twoDelta] = interpolantDeltas(L, vertices, x1);
+    // (interpolantDeltas adds terms of about n: a small sum is rounding there, and none in a sum of squares)
+    if (!(oneDelta > 1e-6 * n)) [oneDelta, twoDelta] = deltas(L, w, w.map((_, i) => i).sort((a, b) => x1[a]! - x1[b]!), rowSizes(L, w, vertices, x1));
   }
   let s: number;
-  if (stats === "none") s = Infinity;
+  // (a saturated fit has no residual degrees of freedom: s is not known, as 1.49.1)
+  if (stats === "none" || oneDelta === 0) s = Infinity;
   // (a point of weight 0 may have no estimate: it has no part in s)
   else if (family === "gaussian") s = Math.sqrt(residuals.reduce((a, r, i) => (w[i] === 0 || Number.isNaN(r) ? a : a + w[i]! * r * r), 0) / oneDelta);
   else {
@@ -930,7 +1053,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const out: LoessResult = {
     fitted, residuals, enp, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
   };
-  out.loessState = { model: { ...model, dropSquare: [...model.dropSquare] }, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), ...(unstable ? { inRange: true } : {}), family, centre };
+  out.loessState = { model: { ...model, dropSquare: [...model.dropSquare] }, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), ...(switched ? { inRange: true } : {}), family, centre };
   // (dataUsage, 1.46.0: the rows of the vectors, or of the data with the formula's columns as the reasons)
   return formulaRows === undefined
     ? reported("loess", attachUsage(out, rowUsage(X.length, [{ name: "y", missing: (i) => Number.isNaN(Y[i]!) }, { name: "x", missing: (i) => X[i]!.some(Number.isNaN) }])))

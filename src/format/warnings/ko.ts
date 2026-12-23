@@ -433,6 +433,8 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.infinite-omitted": "변수에 무한대 값이 있어 계급을 정할 때 제외했습니다",
   "smoothing.loess.no-positive-weight": "일부 점 근처에 가중치가 양수인 관측값이 없습니다: 해당 점의 적합값은 NaN입니다",
   "smoothing.loess.unstable-interpolation": "이 x 값들에서는 보간 곡면이 불안정합니다(거의 같은 값 또는 넓은 간격): surface \"direct\"와 같이 모든 점에서 국소 적합을 계산했습니다",
+  "smoothing.loess.few-values": "보간 곡면이 불안정합니다: 일부 점 근처에서 서로 다른 x 값의 수가 차수에 비해 부족합니다. surface \"direct\"와 같이 모든 점에서 국소 적합을 계산했습니다",
+  "smoothing.loess.robustness-weights": "로버스트 가중치(일부 관측값에서 0)를 적용하면 보간 곡면이 불안정합니다: surface \"direct\"와 같이 모든 점에서 국소 적합을 계산했습니다",
   "smoothing.loess.uncertain-between": "일부 x 값 사이에서 곡선의 불확실성이 데이터 위치보다 훨씬 큽니다(거의 같은 값 또는 넓은 간격): 예측값의 표준오차를 확인하십시오",
   "htest.free1way.monte-carlo-permutation-unavailable": "free1way에서 몬테카를로 순열 분포를 계산할 수 없습니다",
   "htest.bland-altman.negative-between-variance-zou": "피험자 간 차이 분산이 음수입니다: components에서는 0으로 하고, \"zou\" 방법의 표준편차에는 그대로 사용합니다",

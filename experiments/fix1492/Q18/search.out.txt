@@ -1,0 +1,35 @@
+fits of a kind with a fault, old/before/now. obs: an observation more than .2 ranges from the exact fit; wild: the curve more than 3 ranges outside
+uniform                | 191 | switched 1 | obs 0/0/0 | worst 0.08/0.08/0.08 | enp 12.94/12.94/12.94 | wild 2/2/1 | line 5/0/1 | constant 0/0/0 | jump 0/0/0 | se 1/1/1 | nan 0/0/0
+normal                 | 191 | switched 1 | obs 0/0/0 | worst 0.08/0.08/0.08 | enp 13.8/13.8/13.8 | wild 2/3/3 | line 9/0/1 | constant 0/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+exponential            | 191 | switched 1 | obs 3/2/2 | worst 0.71/0.27/0.27 | enp 14.14/13.19/13.19 | wild 0/0/0 | line 3/0/0 | constant 0/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+integers               | 191 | switched 0 | obs 0/0/0 | worst 0.07/0.07/0.07 | enp 4e+5/10/10 | wild 8/0/0 | line 54/49/49 | constant 19/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+ages                   | 191 | switched 0 | obs 0/0/0 | worst 0.06/0.06/0.06 | enp 12.82/12.82/12.82 | wild 1/0/0 | line 9/7/7 | constant 1/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+years                  | 191 | switched 0 | obs 1/1/1 | worst 0.21/0.21/0.21 | enp 13.3/13.3/13.3 | wild 0/0/0 | line 22/17/17 | constant 1/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+years .1               | 191 | switched 0 | obs 1/1/1 | worst 0.25/0.25/0.25 | enp 13.75/13.75/13.75 | wild 6/0/0 | line 24/16/16 | constant 16/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+lognormal .5           | 191 | switched 0 | obs 2/2/2 | worst 0.29/0.29/0.29 | enp 17.87/17.87/17.87 | wild 1/2/2 | line 4/0/0 | constant 0/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+lognormal 1            | 191 | switched 0 | obs 12/12/12 | worst 0.85/0.85/0.85 | enp 16.18/16.18/16.18 | wild 0/0/0 | line 5/0/0 | constant 0/0/0 | jump 0/0/0 | se 2/2/2 | nan 0/0/0
+lognormal 2            | 191 | switched 26 | obs 39/19/19 | worst 3.49/0.78/0.78 | enp 252.82/20/20 | wild 2/3/3 | line 2/0/0 | constant 0/0/0 | jump 0/0/0 | se 11/10/10 | nan 0/0/0
+1/u                    | 191 | switched 27 | obs 41/17/17 | worst 2.74/0.68/0.68 | enp 316.55/19.13/19.13 | wild 5/6/6 | line 7/0/0 | constant 0/0/0 | jump 0/0/0 | se 12/11/11 | nan 0/0/0
+likert                 | 191 | switched 0 | obs 0/0/0 | worst 0.01/0.01/0.01 | enp 5/5/5 | wild 43/0/0 | line 127/127/127 | constant 71/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+counts                 | 191 | switched 12 | obs 14/12/11 | worst 1.03/0.78/0.78 | enp 35.58/12.56/12.56 | wild 0/0/0 | line 84/79/78 | constant 1/0/0 | jump 0/0/0 | se 3/3/3 | nan 0/0/0
+doses                  | 191 | switched 2 | obs 1/1/0 | worst 0.21/0.33/0 | enp 5/5/5 | wild 41/0/0 | line 101/68/68 | constant 81/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+log doses              | 191 | switched 0 | obs 0/0/0 | worst 0/0/0 | enp 5/5/5 | wild 84/49/49 | line 89/63/63 | constant 65/0/0 | jump 0/0/0 | se 56/56/56 | nan 0/0/0
+doses 1e-9             | 191 | switched 90 | obs 5/0/0 | worst 4e+5/0.11/0.11 | enp 8e+13/14.05/14.05 | wild 71/0/0 | line 32/42/42 | constant 23/0/0 | jump 34/0/0 | se 16/56/51 | nan 0/0/0
+doses 1e-7             | 191 | switched 94 | obs 14/0/0 | worst 7e+3/0.17/0.17 | enp 1e+9/14.34/14.34 | wild 81/2/2 | line 29/42/42 | constant 9/0/0 | jump 17/0/0 | se 24/55/50 | nan 0/0/0
+doses 0.00001          | 191 | switched 85 | obs 12/0/0 | worst 1e+4/0.11/0.11 | enp 3e+9/14.14/14.14 | wild 67/0/0 | line 24/40/40 | constant 9/0/0 | jump 0/0/0 | se 23/57/56 | nan 0/0/0
+doses 0.001            | 191 | switched 56 | obs 5/0/0 | worst 99.77/0.11/0.11 | enp 1e+6/13.58/13.58 | wild 92/83/83 | line 9/45/45 | constant 2/0/0 | jump 0/0/0 | se 10/40/37 | nan 0/0/0
+doses 0.01             | 191 | switched 8 | obs 0/0/0 | worst 0.13/0.13/0.13 | enp 13.53/13.53/13.53 | wild 47/47/47 | line 4/5/8 | constant 0/0/0 | jump 0/0/0 | se 9/13/9 | nan 0/0/0
+visits                 | 191 | switched 0 | obs 0/0/0 | worst 0.11/0.11/0.11 | enp 13.76/13.76/13.76 | wild 1/0/0 | line 14/12/12 | constant 1/0/0 | jump 0/0/0 | se 2/2/2 | nan 0/0/0
+2 groups 5             | 191 | switched 2 | obs 0/0/0 | worst 0.06/0.06/0.06 | enp 13.79/13.79/13.79 | wild 3/4/4 | line 5/1/2 | constant 0/0/0 | jump 0/0/0 | se 34/35/34 | nan 0/0/0
+2 groups 100           | 191 | switched 8 | obs 0/0/0 | worst 0.08/0.08/0.08 | enp 12.67/12.67/12.67 | wild 103/102/102 | line 6/4/7 | constant 0/0/0 | jump 0/0/0 | se 33/34/33 | nan 0/0/0
+2 groups 1e4           | 191 | switched 191 | obs 3/0/0 | worst 3.09/0/0 | enp 235.49/13.31/13.31 | wild 109/3/3 | line 7/109/109 | constant 6/0/0 | jump 0/0/0 | se 29/102/97 | nan 0/0/0
+one outlier            | 191 | switched 2 | obs 11/10/10 | worst 0.72/0.72/0.72 | enp 39.01/13.17/13.17 | wild 32/33/33 | line 5/0/1 | constant 0/0/0 | jump 0/0/0 | se 40/40/40 | nan 0/0/0
+one far outlier        | 191 | switched 191 | obs 43/0/0 | worst 2.22/0/0 | enp 96.4/13.68/13.68 | wild 107/5/5 | line 101/107/107 | constant 60/0/0 | jump 0/0/0 | se 51/101/94 | nan 0/0/0
+70% one value          | 184 | switched 26 | obs 28/13/13 | worst 2.61/0.42/0.42 | enp 345.48/17.93/17.93 | wild 18/5/5 | line 147/142/142 | constant 31/0/0 | jump 0/0/0 | se 19/17/16 | nan 0/0/0
+40% zeros              | 191 | switched 6 | obs 4/3/3 | worst 0.54/0.54/0.54 | enp 43.64/11.67/11.67 | wild 2/2/2 | line 59/53/52 | constant 0/0/0 | jump 0/0/0 | se 4/4/4 | nan 0/0/0
+own: lunar months      | 191 | switched 4 | obs 3/1/1 | worst 6.18/0.21/0.21 | enp 226.38/14.74/14.74 | wild 10/10/10 | line 2/0/2 | constant 0/0/0 | jump 0/0/0 | se 5/5/5 | nan 0/0/0
+own: clock times       | 191 | switched 0 | obs 0/0/0 | worst 0.12/0.12/0.12 | enp 14.57/14.57/14.57 | wild 7/2/2 | line 38/29/29 | constant 9/0/0 | jump 0/0/0 | se 4/4/4 | nan 0/0/0
+own: powers of 3       | 191 | switched 2 | obs 5/3/3 | worst 0.87/0.87/0.87 | enp 36.84/10.94/10.94 | wild 28/1/1 | line 53/41/41 | constant 39/0/0 | jump 0/0/0 | se 6/6/6 | nan 0/0/0
+own: arcsine           | 191 | switched 1 | obs 0/0/0 | worst 0.17/0.17/0.17 | enp 13.46/13.46/13.46 | wild 1/1/1 | line 4/0/1 | constant 0/0/0 | jump 0/0/0 | se 0/0/0 | nan 0/0/0
+own: detection limit   | 191 | switched 9 | obs 11/7/7 | worst 1.6/0.41/0.41 | enp 96.84/15.58/15.58 | wild 1/1/1 | line 25/19/17 | constant 0/0/0 | jump 0/0/0 | se 5/5/5 | nan 0/0/0
+own: cauchy            | 191 | switched 31 | obs 59/29/29 | worst 6.61/0.92/0.92 | enp 346.18/20.06/20.06 | wild 10/9/9 | line 6/2/2 | constant 1/0/0 | jump 0/0/0 | se 14/13/13 | nan 0/0/0
