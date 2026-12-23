@@ -141,7 +141,7 @@ function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly n
     const same = Math.abs(top - b.ll) < DIFFERENT && Math.abs(bottom - a.ll) < DIFFERENT && up.every((v, i) => Math.abs(v - down[i]!) < DIFFERENT);
     if (same) { inner.forEach((i, z) => { out[i] = Math.max(up[z]!, down[z]!); }); return; }
     const mid = from + 1 + (inner.length >> 1), point = full(xs[order[mid]!]!);
-    out[order[mid]!] = Math.max(...[point.ll, up[mid - from - 1]!, down[mid - from - 1]!].filter(Number.isFinite));
+    out[order[mid]!] = [point.ll, up[mid - from - 1]!, down[mid - from - 1]!].reduce((s, v) => (Number.isNaN(s) || v > s ? v : s));
     between(from, a, mid, point);
     between(mid, point, to, b);
   };
