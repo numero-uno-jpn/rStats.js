@@ -52,3 +52,9 @@ Not changed, by the definition of the model or by R's rules:
   weight was tried in the three and gave the fits without the rows; taken back, since no item asks for it.
 - Several local maxima with a scale model on 40 rows (seed 86): the origin found the lower one (-43.387), +2000 the higher (-42.516).
 - multinom (older remark): not looked at.
+
+Results: rand.mjs, 2000 random models a seed, agreement to 2e-5 (log-likelihood, code, predictions, emmeans, last coefficient's z):
+seed 6 before 529 of 1904 apart, after 17; seeds 7 and 8 after 15 of 1904 and 9 of 1907. Those left: code -3 at one origin and 0 at another
+(O7's rule), 40 rows with separated nominal models or two maxima, polr's emmeans standard errors at 2.46e6 (2e-5 to 5e-5).
+bits.mjs: 441 ordinary fits identical but for `scale = ~ year` (year about 2010: 1e-9 and less for the fit, profile limits to 3e-7)
+and one confint that was an error. test/fix1492-p1-ordinal.test.ts: 22 of its first 22 tests failed on ff4389a14. The 98 files that call the changed code: all pass.
