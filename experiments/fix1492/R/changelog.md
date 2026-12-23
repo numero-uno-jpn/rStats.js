@@ -7,3 +7,6 @@
 - `simSlopes`, `johnsonNeyman`: an interaction such as `X:sqrt(Z)` was held at 0 without a word when the data had a string column whose name begins the call.
 - `coxphResiduals` (`scaledsch`, `dfbetas`) of robust fits, `survregPredict` of `tobit` fits: values near 1e200 or 1e-200.
 - `btm`: `contestCovariates` columns of another length than the contests are an error (contests were dropped without a word).
+- `metagen` (and every function on it), `metaSubgroup`, `rma`: on about 0.2 % of small data sets the REML or ML iterations went to and fro over the maximum and the last value was given as tau² without a warning (p = 5e-6 for 0.033 in one case); now the maximum. `rma` does not stop with "Fisher scoring algorithm did not converge" there, as metafor does, unless `control.maxiter` is given.
+- `metainf`, `metacum`, `trimfill`, `metaSubgroup`: an option given as `undefined` replaced the fit's own setting by the library's default.
+- Changed: `rmaMv` with struct HCS, HAR or UN takes 2 to 40 times longer (more starting values: it finds higher maxima).

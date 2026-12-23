@@ -61,8 +61,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Convergence of the scoring iterations of `rma`** (1.49.2): a change of tau² below 1e-10 counts as converged even where the given threshold is smaller; the fits inside `metagen` and `metaSubgroup` never give the convergence error.",
-        "ja": "- **`rma` のスコア法の収束** (1.49.2): 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。`metagen` と `metaSubgroup` の内部の当てはめは収束のエラーを出しません。"
+        "en": "- **Convergence of the scoring iterations of `rma`** (1.49.2): a change of tau² below 1e-10 counts as converged even where the given threshold is smaller; where the iterations go to and fro over the maximum, metafor stops with an error; rStats.js finds the maximum by the sign of the score (with `control.maxiter` given, `rma` stops as metafor).",
+        "ja": "- **`rma` のスコア法の収束** (1.49.2): 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。反復が最大の両側を行き来するとき、metafor はエラーで止まりますが、rStats.js はスコアの符号から最大を求めます (`control.maxiter` を指定した `rma` は metafor と同じく止まります)。"
       },
       "functions": [
         "metaSubgroup",

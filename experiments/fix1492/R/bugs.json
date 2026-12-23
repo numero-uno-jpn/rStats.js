@@ -52,5 +52,17 @@
   "severity": "low",
   "area": "models",
   "en": "btm: contestCovariates columns shorter than the contests dropped contests without a word."
+ },
+ {
+  "item": "D1",
+  "severity": "high",
+  "area": "meta",
+  "en": "metagen, metaSubgroup, rma (REML, ML): on about 0.2 % of small data sets the scoring iterations cycled and the last value was given as tau2 without a warning, far from the maximum (p = 5e-6 for 0.033)."
+ },
+ {
+  "item": "D5",
+  "severity": "low",
+  "area": "meta",
+  "en": "metainf, metacum, trimfill, metaSubgroup: an option given as undefined replaced the fit's own setting by the library's default."
  }
 ]

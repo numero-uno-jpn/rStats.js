@@ -14,7 +14,7 @@ const sameValues = (a: unknown, b: unknown): boolean => {
 };
 
 /** What a p-value stands beside: its test statistic, or the estimate or interval it is about */
-const TESTED = ["statistic", "statisticName", "z", "t", "f", "F", "chisq", "Chisq", "stat", "tValue", "zValue", "estimate", "effect", "ci", "confInt", "wald", "F.ratio", "t.ratio", "z.ratio", "W", "Q", "lrt", "LRT"];
+const TESTED = ["statistic", "statisticName", "z", "t", "f", "F", "chisq", "Chisq", "stat", "tValue", "zValue", "estimate", "effect", "ci", "confInt", "wald", "F.ratio", "t.ratio", "z.ratio", "W", "Q", "lrt", "LRT", "deltaDeviance"];
 
 const SENSES: Readonly<Record<string, (v: unknown, x: Obj) => string | undefined>> = {
   // (the seasonal period of holtWinters, stl and stlm, a number beside the series' values; modes' is how often its

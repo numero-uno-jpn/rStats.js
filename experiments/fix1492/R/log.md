@@ -23,3 +23,11 @@ Part b (b-mixed-survival-causal.md); tests test/fix1492-review-causal.test.ts.
 - B8 (older): survregPredict's se of a tobit fit with a response near 1e200 (numericState.yExponent).
 - B9 (older): btm's contestCovariates of another length.
 - B11 left as it is: sobelTest and mediationMonteCarlo take a * b whatever other terms the models have (documented procedures; a choice for the owner).
+
+Part d (d-meta-series-format.md); tests test/fix1492-review-meta.test.ts.
+- D1 (older), D2 (new): the scoring steps of REML and ML can cycle; metagen kept the last iterate (p 5.1e-6 for 0.033), rma threw. After the iterations the maximum is bracketed by the sign of the score. rma with control.maxiter given keeps metafor's error.
+- D3 (older, fix incomplete): "" in a row or vector of nothing else is missing, unless another row holds text.
+- D4 (new): the p-value of loglmAnova's deltaDeviance is labelled as a p-value again.
+- D5 (older): options given as undefined to metainf, metacum, trimfill and metaSubgroup.
+- D6 (new): hw without frequency.
+- D7: rmaMv's HCS, HAR and UN are slower for more starts (a correct fix); listed under Changed.

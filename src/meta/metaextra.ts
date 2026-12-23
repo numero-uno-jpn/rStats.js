@@ -173,7 +173,8 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
     if (tau2Common === undefined) return f;
     // the random part with the common tau2, with the refit's own interval method and levels (an option of metaSubgroup
     // given takes their place)
-    const { tauCommon: _tauCommon, ...given } = options; void _tauCommon;
+    const { tauCommon: _tauCommon, ...rest } = options; void _tauCommon;
+    const given = definedOf(rest);
     const j = finiteIdx(f); const r = metaCore(j.map((i) => f.TE[i]!), j.map((i) => f.seTE[i]!), { ...settingsOf(f, given), ...given, fixedTau2: tau2Common });
     return { ...f, "TE.random": r["TE.random"], "seTE.random": r["seTE.random"], "lower.random": r["lower.random"], "upper.random": r["upper.random"], tau2: tau2Common };
   });
@@ -489,6 +490,9 @@ function refitOf(m: MetaResult | MetapropGlmmResult): ((rows: readonly number[],
   });
 }
 
+/** The options without those given as undefined, which stand for what the fit used */
+const definedOf = <T extends object>(options: T): T => Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)) as T;
+
 /**
  * The steps of metainf and metacum on the given subsets of the study rows: the fits of a meta-analysis that is not
  * pooled by the inverse variance alone (metabin and metainc with Mantel-Haenszel, metabin with Peto) are refitted with
@@ -497,7 +501,8 @@ function refitOf(m: MetaResult | MetapropGlmmResult): ((rows: readonly number[],
  */
 function sequenceOf(m: MetaResult | MetapropGlmmResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): Omit<MetaInfluenceResult, "studlab" | "action"> {
   const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { k: [], TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
-  const { pooled: _pooled, ...given } = options; void _pooled;
+  const { pooled: _pooled, ...rest } = options; void _pooled;
+  const given = definedOf(rest);
   checkChoice("metainf / metacum", "pooled", options.pooled, ["common", "random"]);
   // a GLMM's steps are GLMMs: no other estimator of tau2 can be asked for
   if ((m.refitInputs as MetaRefitInputs | undefined)?.fn === "metapropGlmm" && (given.methodTau !== undefined || given.methodTauCi !== undefined))
@@ -681,7 +686,8 @@ export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studla
   const filledY = ys.slice(k - k0).map((v) => 2 * theta - v); const filledS = ss.slice(k - k0);
   const TE = [...te0, ...filledY.map((v) => sgn * v)].map((v) => v * cs), seTE = [...se0, ...filledS].map((v) => v * cs);
   // the settings of m (its interval methods, levels and null effect), as meta's trimfill; the options given take their place
-  const { side: _side, maxiter: _maxiter, ...given } = options; void _side; void _maxiter;
+  const { side: _side, maxiter: _maxiter, ...rest } = options; void _side; void _maxiter;
+  const given = definedOf(rest);
   const meta = metaCore(TE, seTE, { ...settingsOf(m, given), ...given });
   const studlab = [...(m.studlab ? idx.map((i) => m.studlab![i]!) : idx.map((i) => String(i + 1))), ...Array.from({ length: k0 }, (_, i) => `Filled study ${i + 1}`)];
   const metaWithLabels = { ...meta, studlab, ...(m.sm !== undefined ? { sm: m.sm } : {}) };

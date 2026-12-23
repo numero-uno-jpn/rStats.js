@@ -666,6 +666,39 @@ function sjCrudeStart(y: readonly number[]): number {
  */
 export const LAST_ITERATE: unique symbol = Symbol("lastIterate");
 
+/**
+ * The zero of the score next to t where it changes from positive to negative (a maximum of the likelihood), or 0 where
+ * the score is negative all the way down: t moved uphill by steps that double, then bisection. undefined if none is found
+ */
+function scoreRoot(score: (t: number) => number, t: number, step: number): number | undefined {
+  const s = score(t);
+  if (s === 0) return t;
+  let lo = t, hi = t;
+  let bracketed = false;
+  for (let h = step / 64; !bracketed && Number.isFinite(h) && h > 0; h *= 2) {
+    if (s > 0) {
+      hi = t + h;
+      if (!(hi < Infinity)) return undefined;
+      bracketed = score(hi) <= 0;
+      if (!bracketed) lo = hi;
+    } else if (s < 0) {
+      lo = Math.max(0, t - h);
+      bracketed = score(lo) > 0;
+      if (!bracketed) {
+        if (lo === 0) return 0;
+        hi = lo;
+      }
+    } else return undefined;
+  }
+  for (let i = 0; bracketed && i < 200; i++) {
+    const mid = lo + (hi - lo) / 2;
+    if (mid === lo || mid === hi) break;
+    if (score(mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  return bracketed ? lo + (hi - lo) / 2 : undefined;
+}
+
 function tauEstimate(
   y: number[],
   v: number[],
@@ -756,8 +789,15 @@ function tauEstimate(
     if (change < threshold) return next;
     tau2 = next;
   }
-  // out of iterations: metafor's error. (A change at the rounding level of tau2 is convergence too: a threshold below
+  // out of iterations: the scoring steps can jump to and fro over the maximum for ever (0.3 % of small data sets; 1.49.2:
+  // the last iterate was taken for the estimate). The maximum is then found between two values where the score changes
+  // its sign, unless the caller limits the iterations; else metafor's error. (A change at the rounding level of tau2 is convergence too: a threshold below
   // it can never be met. The meta functions' own fits keep the last iterate, LAST_ITERATE)
+  if (change > 1e-10 * tau2 && (control.maxiter === undefined || (control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE])) {
+    const scoreAt = (t: number): number => (method === "REML" ? fitAt(t).score : fitAt(t).mlScore);
+    const found = scoreRoot(scoreAt, tau2, change);
+    if (found !== undefined) return found;
+  }
   if (change > 1e-10 * tau2 && !(control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) throw new Error("Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.");
   return tau2;
 }

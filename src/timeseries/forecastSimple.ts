@@ -362,7 +362,9 @@ export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
   checkOptionChoice(options, "initial", HW_INITIAL_VALUES, "hw", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
-  const m = options.frequency; const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = forecastLevels(options.level);
+  const m = options.frequency;
+  if (!(m > 1)) throw new Error("Can't fit a seasonal model to non-seasonal data. (hw: give the seasonal period, 'frequency')");
+  const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = forecastLevels(options.level);
   const mult = matchChoice(options.seasonal, ["additive", "multiplicative"] as const, "seasonal") === "multiplicative"; const damped = options.damped ?? false;
   // R's minimum (log 109: "I need at least m + 3 observations to estimate seasonality", 15 for m = 12, 7 for m = 4)
   if (!Number.isInteger(m)) throw new RangeError("hw: 'frequency' must be a whole number");

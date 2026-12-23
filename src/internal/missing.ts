@@ -7,28 +7,29 @@
 //
 // Written for rStats.js, no ported code.
 
-/** Whether an array with an empty string is one of numbers: no other string, and a value that is not "" */
-function isNumeric(x: readonly unknown[]): boolean {
-  let other = false;
-  for (const v of x) {
-    if (v === "") continue;
-    if (typeof v === "string" || (typeof v === "object" && v !== null)) return false;
-    other = true;
-  }
-  return other;
+/** Whether an array holds text: a string other than "", also in its rows when `deep` */
+const holdsText = (x: readonly unknown[], deep: boolean): boolean => x.some((v) => (typeof v === "string" ? v !== "" : deep && Array.isArray(v) && holdsText(v, true)));
+
+/**
+ * Whether "" is a missing number in this array (a row of `whole`, or `whole` itself): no other string or object beside it,
+ * and where the row holds nothing but "", no text in the other rows either (a matrix of one column has rows of one "")
+ */
+function isNumeric(x: readonly unknown[], whole: readonly unknown[]): boolean {
+  if (x.some((v) => (typeof v === "string" && v !== "") || (typeof v === "object" && v !== null))) return false;
+  return x.some((v) => v !== "") || !holdsText(whole, true);
 }
 
 /** A typed array of numbers (not a DataView, which has no elements) */
 const isTyped = (v: unknown): v is ArrayLike<number> => ArrayBuffer.isView(v) && !(v instanceof DataView);
 
 /** Whether an array (or a nested row) holds null, undefined, a typed array or (among numbers) "" somewhere */
-function needsCopy(x: readonly unknown[]): boolean {
+function needsCopy(x: readonly unknown[], whole: readonly unknown[] = x): boolean {
   for (let i = 0; i < x.length; i++) {
     const v = x[i];
     // (nearly every value is a number: the first test, as this pass runs for every call of a public function)
     if (typeof v === "number") continue;
-    if (v === null || v === undefined || isTyped(v) || (v === "" && isNumeric(x))) return true;
-    if (Array.isArray(v) && needsCopy(v)) return true;
+    if (v === null || v === undefined || isTyped(v) || (v === "" && isNumeric(x, whole))) return true;
+    if (Array.isArray(v) && needsCopy(v, whole)) return true;
   }
   return false;
 }
@@ -37,12 +38,12 @@ function needsCopy(x: readonly unknown[]): boolean {
  * A copy of an array with null, undefined and (among numbers) "" as NaN and typed rows as plain arrays; nested arrays copied only where
  * they need it
  */
-function plainCopy(x: readonly unknown[]): unknown[] {
+function plainCopy(x: readonly unknown[], whole: readonly unknown[] = x): unknown[] {
   const out = new Array<unknown>(x.length);
-  const empty = x.includes("") && isNumeric(x);
+  const empty = x.includes("") && isNumeric(x, whole);
   for (let i = 0; i < x.length; i++) {
     const v = x[i];
-    out[i] = v === null || v === undefined || (empty && v === "") ? NaN : isTyped(v) ? Array.from(v) : Array.isArray(v) && needsCopy(v) ? plainCopy(v) : v;
+    out[i] = v === null || v === undefined || (empty && v === "") ? NaN : isTyped(v) ? Array.from(v) : Array.isArray(v) && needsCopy(v, whole) ? plainCopy(v, whole) : v;
   }
   return out;
 }

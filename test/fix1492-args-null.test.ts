@@ -30,7 +30,8 @@ describe("null and \"\" among numbers", () => {
 
   it("leaves \"\" among labels", () => {
     expect(naNumbers(["a", "", "b"])).toEqual(["a", "", "b"]);
-    expect(naNumbers(["", ""])).toEqual(["", ""]);
+    // (nothing but empty cells: missing, 1.49.2; as labels they would tell nothing either)
+    expect(naNumbers(["", ""])).toEqual([NaN, NaN]);
     expect(naNumbers([[1, ""], ["u", ""]])).toEqual([[1, NaN], ["u", ""]]);
   });
 });
