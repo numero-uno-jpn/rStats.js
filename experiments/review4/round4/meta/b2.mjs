@@ -1,0 +1,6 @@
+// confint/profile where a pair never meets
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';import {rng,LL} from './h.mjs';import {maxOwn,cov} from './g.mjs';
+const R=rng(5),y=[],v=[],a=[],o=[];for(let s=0;s<16;s++){const u=R.n()*.5;const pr=s%2?['A','B']:['B','C'];for(const q of pr){const vv=.03+.05*R.u();y.push(.2+u+.1*R.n()+Math.sqrt(vv)*R.n());v.push(vv);a.push(q);o.push('s'+s)}}
+const lev=['A','B','C'];const D={k:y.length,V:v.map((q,i)=>v.map((_,j)=>i===j?q:0)),sig:[],terms:[{struct:'UN',lev,in:a.map(z=>lev.indexOf(z)),out:o}],y,X:a.map(q=>[1,+(q==='B'),+(q==='C')]),reml:true};
+for(const r of [[null,null,null],[null,0,null],[.9,null,.9],[.8,null,.8]]){const b=maxOwn(D,{sigma2:[],terms:[{t:[null,null,null],r}]},rng(1),{starts:12});console.log('own',r,b.ll,JSON.stringify(b.th.terms))}
+for(const [n,L] of [['new',N],['mid',M],['old',O]]){const f=L.rmaMv(y,v,{mods:'~ a',random:'~ a | o',struct:'UN',data:{a,o}});const t=performance.now();try{console.log(n,f.warnings,f.fixed.rho,JSON.stringify(L.confintRmaMv(f).random.map(z=>[z.component,z.estimate,z['ci.lb'],z['ci.ub']])),performance.now()-t|0)}catch(e){console.log(n,e.message)}}

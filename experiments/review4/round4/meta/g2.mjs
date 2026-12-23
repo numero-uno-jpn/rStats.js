@@ -1,0 +1,6 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import {rng} from './h.mjs';import {maxOwn,thOf} from './g.mjs';
+// spatial first term beside UN / GEN second term
+let n=0,b=0;const T0=Date.now();for(let s=0;s<60&&Date.now()-T0<52000;s++){const R=rng(s+900),y=[],v=[],b1=[],o=[],g=[],x=[];for(let q=0;q<8;q++){const u=R.n()*.3;for(let j=0;j<3;j++){const vv=.02+.05*R.u();y.push(u+.3*R.n()+Math.sqrt(vv)*R.n());v.push(vv);b1.push('pqr'[R.i(0,2)]);o.push('s'+q);g.push('g'+R.i(1,5));x.push(j)}}
+ const st=['SPGAU','SPEXP','CAR'][s%3];const f=N.rmaMv(y,v,{random:['~ x | o','~ b | g'],struct:[st,'UN'],data:{x,o,b:b1,g}});if(f.fixed.phi.some(q=>q))continue;const D={k:24,V:v.map((q,i)=>v.map((_,j)=>i===j?q:0)),sig:[],terms:[{struct:st,lev:[0,1],co:x.map(q=>[q]),out:o},{struct:'UN',lev:['p','q','r'],in:b1.map(z=>'pqr'.indexOf(z)),out:g}],y,X:y.map(()=>[1]),reml:true};
+ const w=maxOwn(D,{sigma2:[],terms:[{t:[null],r:[null]},{t:[null,null,null],r:[null,null,null]}]},R,{from:thOf(f),starts:3,polish:false});n++;const d=w.ll-f['fit.stats'].REML.ll;if(d>1e-3){b++;console.log(s,st,'gap',d.toFixed(4),'lib',f.tau2,f.rho,f.gamma2.map(q=>q.toFixed(3))+'',f.phi.map(q=>q.toFixed(3))+'','own',JSON.stringify(w.th.terms.map(z=>[z.t,z.r].map(q=>q.map(r=>+r.toFixed(3))))))}}
+console.log({n,b})
