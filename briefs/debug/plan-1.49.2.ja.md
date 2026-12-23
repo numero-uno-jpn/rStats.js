@@ -45,3 +45,9 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 2. **関数の組み合わせ** (当てはめ → 予測 → 検定 → 表示)。A〜F を取り込んだ後のコードで。
 3. **「確かめていない」と報告された所** (各報告の Coverage)。
 4. **同じ範囲を別の読み手が、リストなしで** (先に始める。前回と同じ版の写しを使う): 4 分野。重なりから残りの数を見積もる (n1*n2/重なり)。
+
+## 8. 塊 C の分け方と、読み直しで増えたもの (12-23)
+- C1 (fix1492、A の続き): lm・式・step・aov の表、glm・gee・svyglm・simulateFit、rlm・rq・nls・mle・splines、emmeans。報告: stage2 と again の models-lm・glm・robust・emm、unverified/models1 の M1〜M6
+- C2: Cox・生存時間・順序と多項・coxme・glmnet
+- C3: 混合モデル、因果推論・時系列・多変量
+- 塊 A は完了 (offsets.ts、189 ファイルの試験、1.49.1 との比較 約 7,000 件で意図しない違い 0)
