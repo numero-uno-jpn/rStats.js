@@ -31,3 +31,10 @@ Seen and left:
   the draws (which leave it out) would shift. Not checked.
 - coefci's `parm` by a name that two coefficients share gives both rows.
 - match: a distance at the caliper is compared as computed.
+
+Checks. Ordinary data before (ee0eb6de3) and after: 17,700 + 500 calls over 50 functions, the same bits except match on
+decimals that are near ties (40 of 300 such calls; all 300 now match like the integers, 260 before).
+367 test files (those that import a changed module or name a changed function): the run found causalEdge "large common
+offset" (x near 1e15) changed by K16; match now ties by rounding only where the rounding is below 1e-8 of the range of
+x, and the test passes unchanged. The other 3 failures are also in ee0eb6de3: docExamples naKalman and powerTransform,
+fix1492-args-strings ("naKalman 1 type"). typecheck, spec:validate, na-normalize --check, option-keys --check pass.
