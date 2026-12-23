@@ -1,0 +1,10 @@
+import {N,O,M,direct,dot} from "./u.mjs";
+const jump=(t,x,y,op={})=>{const F=[N,M,O].map(L=>L.loess(x,y,op)),p=(i,v)=>[N,M,O][i].predictLoess(F[i],[v]).fit[0];const lo=Math.min(...x),hi=Math.max(...x);console.log('\n'+t,'yrange',Math.min(...y),Math.max(...y));
+ [0,1,2].forEach(i=>{let b=[0];for(let q=0;q<2000;q++){const u=lo+(hi-lo)*q/2000,v=lo+(hi-lo)*(q+1)/2000,d=Math.abs(p(i,v)-p(i,u));if(d>b[0])b=[d,u,v]}let[,u,v]=b;for(let s=0;s<40&&v-u>1e-9*(hi-lo);s++){const m=(u+v)/2;if(Math.abs(p(i,m)-p(i,u))>Math.abs(p(i,v)-p(i,m)))v=m;else u=m}
+ const D=[u,v].map(q=>direct(x,x.map(()=>1),q,op.span??.75,op.degree??2));console.log(['new','mid','old'][i],'largest step/2000',b[0].toFixed(3),'at',u,'bisected: ',p(i,u).toFixed(3),'->',p(i,v).toFixed(3),'dx',(v-u).toExponential(1),'direct',D.map(d=>d&&dot(d.row,y).toFixed(2)+' g='+d.growth.toExponential(1)+d.full).join(' | '))})};
+jump('normal n10 d1',[60.73,54.72,46.71,54.71,46.13,46.3,59.21,61.55,46.07,57.72],[10.75,9.53,9.81,9.63,10.44,10.64,11.07,11.06,9.97,10.12],{degree:1,span:2/3});
+jump('int n10 d1',[5,24,24,3,5,10,1,11,11,10],[10.79,10.62,10.99,10.95,11.27,9.46,10.34,9.2,9.24,9.6],{degree:1,span:2/3});
+const x=[60.73,54.72,46.71,54.71,46.13,46.3,59.21,61.55,46.07,57.72],y=[10.75,9.53,9.81,9.63,10.44,10.64,11.07,11.06,9.97,10.12];
+const g=[46.71,47,48,49,49.5,50,50.2,50.4,50.6,50.8,51,51.5,52,53,54,54.7];for(const q of [{degree:1,span:2/3}]){const P=[N,M,O].map(L=>L.predictLoess(L.loess(x,y,q),g,{se:true}));const d=N.predictLoess(N.loess(x,y,{...q,surface:'direct'}),g).fit;g.forEach((v,i)=>{const D=direct(x,x.map(()=>1),v,2/3,1);console.log(v,P.map(p=>p.fit[i].toFixed(2)+'('+p.se[i].toFixed(2)+')').join(' '),d[i].toFixed(2),D.growth.toFixed(1),D.full)})}
+const xs=[58,57,40,40,40,40,40,40,40,33,57,62,40,40,23,40,40,40,54,40],ys=[26.3,25,24.3,23.8,24.6,23.1,24.1,24.4,23.7,24.1,25.6,25.6,24.2,23.5,23,24,23.6,24.9,24.6,24.35];
+const line=xs.map((v,i)=>v);const al=[N,M,O].map(L=>L.anovaLoess(L.loess(xs,ys),L.loess(xs,ys,{span:1})));console.log(al.map(a=>[a.enp,a.fValue[1],a.pValue[1]]));

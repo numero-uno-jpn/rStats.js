@@ -1,0 +1,8 @@
+import {N,O,M,rng,nor,direct,dot,kinds} from "./u.mjs";
+const r=rng(43),T=Date.now(),L=[];const tot={};let c=0;const ks=['unif','norm','exp','int30','age','year'];
+while(Date.now()-T<45000){const k=ks[c++%ks.length],n=[10,15,20,30,50][Math.floor(r()*5)],x=Array.from({length:n},()=>+kinds[k](r).toFixed(2));const degree=1+Math.floor(r()*2),span=[.5,2/3,.75,.75][Math.floor(r()*4)];if(new Set(x).size<5)continue;const f=v=>10+Math.sin(v/3),y=x.map(v=>+(f(v)+.3*nor(r)).toFixed(2)),a=N.loess(x,y,{degree,span}),o=O.loess(x,y,{degree,span});
+ const lo=Math.min(...x),hi=Math.max(...x),g=Array.from({length:120},(_,i)=>lo+(hi-lo)*i/119),pa=N.predictLoess(a,g).fit,po=O.predictLoess(o,g).fit;const key=k+(span===.5?' .5':' def')+' d'+degree;const t=tot[key]??={fits:0,ch:0,far:0,badNew:0,badOld:0,jump:0};t.fits++;let ch=0,far=0,jn=0,jo=0,bn=0,bo=0,w=null;
+ g.forEach((v,i)=>{if(Math.abs(pa[i]-po[i])>1e-6)ch=1;bn=Math.max(bn,Math.abs(pa[i]-f(v)));bo=Math.max(bo,Math.abs(po[i]-f(v)));if(i){jn=Math.max(jn,Math.abs(pa[i]-pa[i-1]));jo=Math.max(jo,Math.abs(po[i]-po[i-1]))}
+  const D=direct(x,x.map(()=>1),v,span,degree);if(D?.full){const e=dot(D.row,y),q=Math.abs(pa[i]-e)-Math.abs(po[i]-e);if(q>.2&&(!w||q>w.q))w={k,n,degree,span,v,q,new:pa[i],old:po[i],direct:e,g:D.growth,true:f(v),x:n<16?x.join():'',y:n<16?y.join():''}}});
+ t.ch+=ch;if(w){t.far++;L.push(w)}if(bn>bo+1)t.badNew++;if(bo>bn+1)t.badOld++;if(jn>.5&&jo<.25){t.jump++;L.push({jump:1,k,n,degree,span,jn,jo,bn,bo,x:n<21?x.join():'',y:n<21?y.join():''})}}
+console.table(tot);L.sort((a,b)=>a.n-b.n||0);console.log(L.length);L.filter(v=>v.span>.6).slice(0,8).forEach(v=>console.log(JSON.stringify(v)));L.filter(v=>v.jump&&v.n>=15).slice(0,5).forEach(v=>console.log(JSON.stringify(v)));
