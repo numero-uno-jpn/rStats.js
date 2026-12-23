@@ -34,5 +34,9 @@ Scripts: 01-checks.R (R 4.6.2), arima-random.mjs, timing.mjs, bundle.sh. The rev
   log-likelihood (0.03) always right, y + 100 the same in all, none ended at a unit root below the maximum.
 - Open: 29 of these 790 have another ordinary maximum that is higher (by up to 2.6), found from one of 8 other starting points,
   most of them (2,d,1), where an AR and an MA root cancel. The same before and in R (one start).
-- Time (timing.mjs, ms): (1,1,1) n 100: 5.8 to 9.4, method ML 5.3 to 7.0; (0,1,1)(0,1,1)12 n 144: 332 to 285; (1,1,1)(0,1,1)12: 661 to 437, ML 661 to 608,
-  with 9 missing values 516 to 838; (1,2,1)(0,1,1)12: 671 to 489. All with the same bits.
+- Time (timing.mjs, ms, last build): (1,1,1) n 100: 6.5 to 6.9, method ML 6.2 to 7.9; (2,1,2) n 300: 65 to 107; (0,1,1)(0,1,1)12 n 144: 445 to 322;
+  (1,1,1)(0,1,1)12: 808 to 566, ML 852 to 713, with 9 missing values 681 to 896; (1,2,1)(0,1,1)12: 805 to 617. All with the same bits. With 20 missing
+  values of 300, (2,1,1)(0,1,1)12: 3.2 to 5.6 s.
+- P10/same.mjs: 122 of 122 ordinary series the same bits. arima-random.mjs again on the last build, seeds 101, 202, 1101, 1303: as above.
+- Tests: the 116 files that name arima, loess, autoArima, the two entries or the warning catalogue: 3514 passed, 2 skipped. The two new files on the code before
+  this block: 35 of 56 failed (one test was added later). experiments/w147/a/warning-catalog-supplement.json: the new warning, and the line of the one beside it (it had moved by over 200).
