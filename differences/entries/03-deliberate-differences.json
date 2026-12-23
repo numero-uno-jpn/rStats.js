@@ -940,6 +940,106 @@
       ]
     },
     {
+      "id": "D1626",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Arguments in place of the options object, and unknown choices** (all functions, 1.49.2): R takes arguments by position, rStats.js in an options object, and a number, string or boolean where the object belongs is a TypeError (a number followed by an array is let through, for `Array.prototype.map`). A string outside the values of an option is a RangeError; R's partial matching is kept where it worked, and where a prefix gave another method without a message it is an error.",
+        "ja": "- **オプションの位置の引数と知らない選択肢** (すべての関数, 1.49.2): R は引数を位置で受け取りますが、rStats.js はオプションのオブジェクトで受け取り、そこに数・文字列・真偽値を置くと TypeError です (`Array.prototype.map` のため、次が配列の数は通します)。選択肢にない文字列は RangeError です。R の部分一致は効いていた所では残し、接頭辞がメッセージなしに別の方法になっていた所はエラーです。"
+      },
+      "functions": [],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/G/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1627",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`\"\"` among numbers and columns of different lengths** (1.49.2): an empty string among numbers is a missing value (in R `c(1, \"\")` is a character vector and the functions stop); among other strings it stays a label. Columns named by a formula that differ in length are an error (an R data frame cannot hold them); a column the formula does not name may have another length.",
+        "ja": "- **数の中の `\"\"` と長さの違う列** (1.49.2): 数の中の空文字は欠測です (R では `c(1, \"\")` は文字のベクトルになり、関数は停止します)。ほかの文字列の中ではラベルのままです。式が指す列の長さが違えばエラーです (R のデータフレームは持てません)。式が指さない列は長さが違っても構いません。"
+      },
+      "functions": [],
+      "rFunctions": [
+        "c"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/G/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0966",
       "kind": "item",
       "section": {
@@ -1311,8 +1411,8 @@
       },
       "version": "1.41.1",
       "text": {
-        "en": "- **Data whose values reach about 1e±300** (`princomp`, `cancor`, `cmdscale`, `glmnet`, `polr`, `rlm`, `loess`, `arima`, `lmInfluence` and the others of class O in `experiments/scalesilent-classes.txt`, 50 functions; 1.41.1): a sum of squares or a higher power of the data leaves the range of the doubles, and the result can be NaN, 0 or Infinity without an error. The same data scaled to 2^±250 (about 1e±75) give the right answer, and R mostly behaves the same (not checked function by function). For `naiveBayes`, `polySpline`, `predict.spline`, `convolve` and `rma.mv` the true answer itself leaves the range there. These are not fixed (only fixes that matter in practice are made): rescale such data, for example to units near 1, before the analysis. 43 other functions stop with an error there instead.",
-        "ja": "- **値が約 1e±300 に達するデータ** (`princomp`、`cancor`、`cmdscale`、`glmnet`、`polr`、`rlm`、`loess`、`arima`、`lmInfluence` など、`experiments/scalesilent-classes.txt` の O の 50 関数, 1.41.1): データの 2 乗和や高次の冪が倍精度の範囲を出て、エラーなしに NaN、0 または Infinity を返すことがあります。同じデータを 2^±250 (約 1e±75) に尺度を変えれば正しい値になり、R もおおむね同じ挙動です (関数ごとには確かめていません)。`naiveBayes`、`polySpline`、`predict.spline`、`convolve`、`rma.mv` では、そこでは真の値そのものが範囲を出ます。これらは直していません (実用で効く修正だけをしています): そのようなデータは、分析の前に 1 に近い単位などへ尺度を変えてください。ほかの 43 関数は、そこではエラーで止まります。"
+        "en": "- **Data whose values reach about 1e±300** (`princomp`, `cancor`, `cmdscale`, `glmnet`, `polr`, `rlm`, `loess` with several predictors, `arima` and the others of class O in `experiments/scalesilent-classes.txt`, 50 functions when listed; 1.41.1): a sum of squares or a higher power of the data leaves the range of the doubles, and the result can be NaN, 0 or Infinity without an error. The same data scaled to 2^±250 (about 1e±75) give the right answer, and R mostly behaves the same (not checked function by function). For `naiveBayes`, `polySpline`, `predict.spline`, `convolve` and `rma.mv` the true answer itself leaves the range there. These are not fixed (only fixes that matter in practice are made): rescale such data, for example to units near 1, before the analysis. 43 other functions stop with an error there instead. Since 1.49.2 the lm influence functions and `loess` with one predictor are exact there.",
+        "ja": "- **値が約 1e±300 に達するデータ** (`princomp`、`cancor`、`cmdscale`、`glmnet`、`polr`、`rlm`、複数の予測変数の `loess`、`arima` など、`experiments/scalesilent-classes.txt` の O の関数 (一覧の時点で 50), 1.41.1): データの 2 乗和や高次の冪が倍精度の範囲を出て、エラーなしに NaN、0 または Infinity を返すことがあります。同じデータを 2^±250 (約 1e±75) に尺度を変えれば正しい値になり、R もおおむね同じ挙動です (関数ごとには確かめていません)。`naiveBayes`、`polySpline`、`predict.spline`、`convolve`、`rma.mv` では、そこでは真の値そのものが範囲を出ます。これらは直していません (実用で効く修正だけをしています): そのようなデータは、分析の前に 1 に近い単位などへ尺度を変えてください。ほかの 43 関数は、そこではエラーで止まります。 1.49.2 からは、lm の影響度の関数と予測変数 1 つの `loess` はそこでも正確です。"
       },
       "functions": [
         "arima",
@@ -1320,7 +1420,6 @@
         "cmdscale",
         "convolve",
         "glmnet",
-        "lmInfluence",
         "loess",
         "naiveBayes",
         "polr",
@@ -1348,11 +1447,10 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-10"
+        "date": "2026-12-23"
       },
       "notes": "",
       "tags": [
-        "area:linear-models-and-anova",
         "area:multivariate-analysis",
         "area:regression",
         "area:smoothing",
@@ -4223,6 +4321,57 @@
         "pkg:pROC",
         "topic:missing",
         "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1603",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Arguments of `powerRocTest` that the curves already fix** (1.49.2): `auc` with a curve, and `ncases`/`ncontrols` with two curves, are errors; pROC ignores them.",
+        "ja": "- **曲線で決まる値の `powerRocTest` の引数** (1.49.2): 曲線と一緒の `auc`、2 曲線と一緒の `ncases`・`ncontrols` はエラーです。pROC は無視します。"
+      },
+      "functions": [
+        "auc",
+        "powerRocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/05-power.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:interface",
+        "topic:validation"
       ]
     },
     {
@@ -9890,6 +10039,58 @@
       ]
     },
     {
+      "id": "D1621",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形モデル"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Rank intervals of `rq` for data near 1e±300** (`rqSummary`, 1.49.2): R stops; rStats.js returns the intervals of the same data in other units.",
+        "ja": "- **1e±300 付近のデータの `rq` の順位の区間** (`rqSummary`, 1.49.2): R は停止します。rStats.js は同じデータを別の単位にしたときの区間を返します。"
+      },
+      "functions": [
+        "rq",
+        "rqSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/D2/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:overflow",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D0512",
       "kind": "item",
       "section": {
@@ -13474,8 +13675,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Local minima:** the criterion can have several local minima (for example crossed groups without a fixed\n  intercept, where one term can take the place of the intercept). After the local minimisation, rStats.js compares\n  the fit with the boundary points where one random-effects term is removed (its variances set to 0), minimised\n  over the other terms, and continues from the lowest of them if it is lower. This finds the global minimum in the\n  usual case of two crossed terms, but it is not a global optimiser: with three or more terms, two of them can\n  change roles (one taking the place of the intercept instead of the other), and the fit can then stay above the\n  model without one of its terms. lme4 can stop at a higher local minimum where rStats.js does not; rStats.js then\n  reports a different (better) fit of the same model, often singular.",
-        "ja": "- **局所解:** 基準には局所的な最小が複数あることがあります (たとえば固定効果の切片がない交差のモデルで、\n  ある項が切片の代わりをする場合)。rStats.js は局所的な最小化の後で、変量効果の項を 1 つ外した (その分散を 0 にした)\n  境界の点を、ほかの項について最小化したものと比べ、低ければそこから続けます。交差した項が 2 つの普通の場合は\n  これで大域的な最小が見つかりますが、大域的な最適化ではありません。項が 3 つ以上あると、2 つの項が役割を入れ替える\n  (切片の代わりをする項が入れ替わる) ことがあり、そのときは項を 1 つ外したモデルより基準が高いまま止まることがあります。\n  lme4 が高い方の局所解で止まり rStats.js は止まらない場合、rStats.js は同じモデルの別の (よりよい) 当てはめを\n  報告します (特異になることが多いです)。"
+        "en": "- **Local minima:** the criterion can have several local minima (for example crossed groups without a fixed\n  intercept, where one term can take the place of the intercept, or a covariate in a unit far from 1). rStats.js\n  therefore minimises from several starting points and keeps the lowest: for `lmer`, after the first start, theta = 1\n  of the data and 8 in rescaled columns, and on the boundary 32 and the terms exchanged; for `glmer`, theta = 1, 1/2\n  and 2, and on the boundary 1, 1/16 and the terms exchanged (1.49.2). This is still not a global optimiser. lme4 can\n  stop at a higher local minimum where rStats.js does not; rStats.js then reports a different (better) fit of the same\n  model, often singular. A further start of `lmer` that ends on a plateau (theta above 100, sigma near 0) is not\n  taken, although its criterion is lower than the local minimum reported (6 rows, `y ~ A + (1|S) + (1|I)`, ML: 7.52\n  against 8.02, which lme4 also gives).",
+        "ja": "- **局所解:** 基準には局所的な最小が複数あることがあります (たとえば固定効果の切片がない交差のモデルで、\n  ある項が切片の代わりをする場合や、共変量の単位が 1 から遠い場合)。そこで rStats.js はいくつかの出発点から最小化し、\n  最も低いものを採ります: `lmer` は最初の出発点の後、尺度を変えた列で theta = データの 1 と 8、境界では 32 と項の入れ替え、\n  `glmer` は theta = 1・1/2・2、境界では 1・1/16 と項の入れ替えです (1.49.2)。それでも大域的な最適化ではありません。\n  lme4 が高い方の局所解で止まり rStats.js は止まらない場合、rStats.js は同じモデルの別の (よりよい) 当てはめを\n  報告します (特異になることが多いです)。`lmer` の追加の出発点が平らな所 (theta が 100 超、sigma が 0 付近) で終わる\n  場合は、基準が報告する局所解より低くても採りません (6 行の `y ~ A + (1|S) + (1|I)`、ML: 8.02 に対して 7.52。\n  lme4 も 8.02)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -13495,16 +13696,14 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-23"
       },
       "notes": "",
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
         "topic:convergence",
-        "topic:degenerate",
-        "topic:random"
+        "topic:degenerate"
       ]
     },
     {
@@ -14009,8 +14208,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the residual of row i with standard deviation σ / √w_i, as the model says; a row of weight 0 gets NaN. lme4 2.0.6 draws σ for every row, as if the weights were 1 (the standard deviations of 4000 simulations of experiments/w148/b3/02-lmer-weights-downstream.R are those of unit weights). The draws use R's stream: with weights 1 the values are R's. The parametric bootstrap (`bootMerLmer`, `confintLmer` with method boot) follows from it.",
-        "ja": "- **重みつき lmer の simulate** (`simulateLmer`; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN です。lme4 2.0.6 は重みが 1 であるかのようにすべての行で σ を使います (experiments/w148/b3/02-lmer-weights-downstream.R の 4000 回の模擬の標準偏差は重み 1 のものです)。乱数は R の列を使うので、重みが 1 の行の値は R と同じです。パラメトリック・ブートストラップ (`bootMerLmer`、method boot の `confintLmer`) もこれに従います。"
+        "en": "- **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the residual of row i with standard deviation σ / √w_i, as the model says; a row of weight 0 gets NaN. lme4 2.0.6 draws σ for every row, as if the weights were 1 (the standard deviations of 4000 simulations of experiments/w148/b3/02-lmer-weights-downstream.R are those of unit weights). The draws use R's stream: with weights 1 the values are R's. The parametric bootstrap (`bootMerLmer`, `confintLmer` with method boot) follows from it. `simulateGlmer`, the parametric `bootMerGlmer` and the bootstrap of `confintGlmer` do the same for the Gamma and gaussian families (dispersion σ² / w_i; 1.49.2); R's behaviour for these was not checked.",
+        "ja": "- **重みつき lmer の simulate** (`simulateLmer`; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN です。lme4 2.0.6 は重みが 1 であるかのようにすべての行で σ を使います (experiments/w148/b3/02-lmer-weights-downstream.R の 4000 回の模擬の標準偏差は重み 1 のものです)。乱数は R の列を使うので、重みが 1 の行の値は R と同じです。パラメトリック・ブートストラップ (`bootMerLmer`、method boot の `confintLmer`) もこれに従います。 Gamma と gaussian の `simulateGlmer`、パラメトリックな `bootMerGlmer`、`confintGlmer` のブートストラップも同じです (分散パラメータ σ² / w_i、1.49.2)。これらでの R の挙動は確かめていません。"
       },
       "functions": [
         "bootMerLmer",
@@ -14037,7 +14236,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-22"
+        "date": "2026-12-23"
       },
       "notes": "",
       "tags": [
@@ -14045,6 +14244,7 @@
         "pkg:lme4",
         "topic:intervals",
         "topic:random",
+        "topic:validation",
         "topic:weights"
       ]
     },
@@ -16719,6 +16919,55 @@
         "area:numerical-methods",
         "topic:intervals",
         "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1624",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Monotone Hermite splines with a flat interval after a steep one** (`splinefun`, `method: \"monoH.FC\"`, 1.49.2): R gives 15.032 and 15.0115 between 1.5 and 1.9 for the data (0, 13, 15, 15), above the data and falling again; rStats.js keeps the curve monotone (a slope left above three secants beside a slope set to 0 is brought to three secants).",
+        "ja": "- **急な区間の後に平らな区間がある単調な Hermite スプライン** (`method: \"monoH.FC\"` の `splinefun`, 1.49.2): R はデータ (0, 13, 15, 15) に対し 1.5 と 1.9 の間で 15.032 と 15.0115 を返し、データより上に出て下がります。rStats.js は曲線を単調に保ちます (0 にした傾きの隣で割線の 3 倍を超える傾きは 3 倍にする)。"
+      },
+      "functions": [
+        "splinefun"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/F2/r-diffs.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:splines",
+        "topic:intervals"
       ]
     },
     {

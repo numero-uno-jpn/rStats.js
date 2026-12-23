@@ -173,6 +173,56 @@
       }
     },
     {
+      "id": "D1623",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A matrix that is not positive semidefinite** (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, 1.49.2): an error (what mvtnorm does was not checked).",
+        "ja": "- **半正定値でない行列** (`pmvnorm`、`pmvt`、`qmvnorm`、`qmvt`, 1.49.2): エラーです (mvtnorm の挙動は確かめていない)。"
+      },
+      "functions": [
+        "pmvnorm",
+        "pmvt",
+        "qmvnorm",
+        "qmvt"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/F1/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:mvtnorm",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0951",
       "kind": "item",
       "section": {

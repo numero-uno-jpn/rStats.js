@@ -1933,6 +1933,55 @@
       ]
     },
     {
+      "id": "D1604",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Discrete densities of `smoothRoc`** (`method: \"fitdistr\"` with poisson or geometric, 1.49.2): pROC evaluates the fitted probabilities at n points between the smallest and the largest value, rStats.js on the integers there, so the result does not depend on n. Observations that are not integers, and a discrete density with a continuous one, are errors.",
+        "ja": "- **`smoothRoc` の離散の分布** (poisson・geometric の `method: \"fitdistr\"`, 1.49.2): pROC は当てはめた確率を最小値と最大値の間の n 点で評価します。rStats.js はその間の整数で評価するので、結果は n によりません。整数でない観測値と、離散と連続の分布の組はエラーです。"
+      },
+      "functions": [
+        "smoothRoc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1585",
       "kind": "item",
       "section": {

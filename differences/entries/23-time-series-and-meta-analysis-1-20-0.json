@@ -746,6 +746,55 @@
       ]
     },
     {
+      "id": "D1613",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **New York closings of 2018-12-05 and 2025-01-09** (`bizdays`, 1.49.2): the exchange was closed on both days; R's forecast package counts one more trading day in December 2018 and January 2025.",
+        "ja": "- **2018-12-05 と 2025-01-09 のニューヨークの休場** (`bizdays`, 1.49.2): 取引所は両日とも休場でした。R の forecast パッケージは 2018 年 12 月と 2025 年 1 月の営業日を 1 日多く数えます。"
+      },
+      "functions": [
+        "bizdays"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C4/r2.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:dates-calendar"
+      ]
+    },
+    {
       "id": "D1249",
       "kind": "item",
       "section": {
@@ -1003,56 +1052,6 @@
         "topic:intervals",
         "topic:overflow",
         "topic:scale"
-      ]
-    },
-    {
-      "id": "D1346",
-      "kind": "item",
-      "section": {
-        "en": [
-          "Time series and meta-analysis (1.20.0)",
-          "Scale"
-        ],
-        "ja": [
-          "時系列とメタ分析 (1.20.0)",
-          "尺度"
-        ]
-      },
-      "version": "1.35.1",
-      "text": {
-        "en": "- **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study.",
-        "ja": "- **多群研究の対比が欠測の netmeta** (`netmeta`, 1.35.1): R は内部で失敗します (\"object 'allstudies' not found\")。rStats.js は 2 群研究と同じく、netmeta の警告つきでその対比を除外します。"
-      },
-      "functions": [
-        "netmeta"
-      ],
-      "rFunctions": [],
-      "links": {
-        "paths": [],
-        "urls": []
-      },
-      "classification": "r-fails",
-      "classSource": "manual",
-      "bug": {
-        "verdict": "n/a",
-        "basis": ""
-      },
-      "reports": [],
-      "evidence": [
-        "experiments/fuzz1351-tests-Cnet.json"
-      ],
-      "followUp": [],
-      "review": {
-        "status": "reviewed",
-        "by": "claude",
-        "date": "2026-12-06"
-      },
-      "notes": "",
-      "tags": [
-        "area:meta-analysis",
-        "pkg:netmeta",
-        "topic:missing",
-        "topic:output"
       ]
     },
     {
@@ -2390,6 +2389,60 @@
       }
     },
     {
+      "id": "D1618",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Stricter input in the meta-analysis functions** (1.49.2): `netrank`'s `smallValues` takes only \"desirable\" and \"undesirable\" (netmeta also takes abbreviations, other case and \"good\"/\"bad\"); `pairwise` with events above n is an error (netmeta: NA); `metainf` and `metacum` of a `metapropGlmm` fit refuse `methodTau` and `methodTauCi`.",
+        "ja": "- **メタ分析の関数のより厳しい入力** (1.49.2): `netrank` の `smallValues` は \"desirable\" と \"undesirable\" だけです (netmeta は省略形、大文字小文字の違い、\"good\"・\"bad\" も受け付ける)。イベント数が n を超える `pairwise` はエラーです (netmeta は NA)。`metapropGlmm` の当てはめの `metainf`・`metacum` は `methodTau` と `methodTauCi` を受け付けません。"
+      },
+      "functions": [
+        "metacum",
+        "metainf",
+        "metapropGlmm",
+        "netrank",
+        "pairwise"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/D/01-r.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:netmeta",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1566",
       "kind": "item",
       "section": {
@@ -3157,6 +3210,59 @@
         "area:time-series",
         "pkg:base-r",
         "topic:interface"
+      ]
+    },
+    {
+      "id": "D1614",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Frequencies and lags that are not whole numbers** (`snaive`, `rwf`, `stl`, `mstl`, `decompose`, `hw`, 1.49.2): errors; R's `snaive` warns \"'k' is not an integer\" and returns values or NA.",
+        "ja": "- **整数でない頻度やラグ** (`snaive`、`rwf`、`stl`、`mstl`、`decompose`、`hw`, 1.49.2): エラーです。R の `snaive` は \"'k' is not an integer\" と警告して値か NA を返します。"
+      },
+      "functions": [
+        "decompose",
+        "hw",
+        "mstl",
+        "rwf",
+        "snaive",
+        "stl"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C4/r3.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r"
       ]
     },
     {

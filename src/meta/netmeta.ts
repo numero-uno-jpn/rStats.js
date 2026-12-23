@@ -168,7 +168,7 @@ interface Fit { theta: number[]; Lp: Mat; Q: number; w: number[]; B: Mat }
 /**
  * Every pair of arms of a study once, as netmeta: a contrast not given would count as a variance of 0 and a repeated
  * one twice. Checked again on what remains after the comparisons with a missing TE or seTE (or a seTE of 0) are left out:
- * a multi-arm study must keep every pair of its remaining arms (D1346).
+ * a multi-arm study must keep every pair of its remaining arms.
  */
 function checkComparisons(t1: readonly string[], t2: readonly string[], stud: readonly string[]): void {
   for (const s of new Set(stud)) {

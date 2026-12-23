@@ -49,6 +49,54 @@
       ]
     },
     {
+      "id": "D1619",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Convergence of the scoring iterations of `rma`** (1.49.2): a change of tau² below 1e-10 counts as converged even where the given threshold is smaller; the fits inside `metagen` and `metaSubgroup` never give the convergence error.",
+        "ja": "- **`rma` のスコア法の収束** (1.49.2): 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。`metagen` と `metaSubgroup` の内部の当てはめは収束のエラーを出しません。"
+      },
+      "functions": [
+        "metaSubgroup",
+        "metagen",
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/D/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D0875",
       "kind": "item",
       "section": {
@@ -132,6 +180,53 @@
       "tags": [
         "area:meta-analysis",
         "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1622",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`funnelPlotData` of a meta-regression** (1.49.2): an error unless `reference` is a number (metafor's `funnel` draws the residuals about 0).",
+        "ja": "- **メタ回帰の `funnelPlotData`** (1.49.2): `reference` が数でなければエラーです (metafor の `funnel` は残差を 0 の周りに描きます)。"
+      },
+      "functions": [
+        "funnelPlotData"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/E/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:plot-data",
+        "pkg:meta",
+        "pkg:metafor"
       ]
     },
     {

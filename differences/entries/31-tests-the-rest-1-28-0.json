@@ -336,6 +336,106 @@
       ]
     },
     {
+      "id": "D1600",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`kappa` in `power.roc.test` for two curves** (`powerRocTest`, DeLong's method on full AUCs, 1.49.2): pROC uses `kappa` for the number of controls only and returns the same number of cases whatever it is; rStats.js takes it into the variance (S10 + S01/κ). The bootstrap, Obuchowski and partial-AUC forms follow pROC.",
+        "ja": "- **2 曲線の `power.roc.test` の `kappa`** (`powerRocTest`、全面積の DeLong の方法, 1.49.2): pROC は `kappa` を対照の人数にだけ使い、症例数は `kappa` によらず同じです。rStats.js は分散に入れます (S10 + S01/κ)。ブートストラップ・Obuchowski・部分面積の形は pROC に合わせています。"
+      },
+      "functions": [
+        "kappa",
+        "powerRocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/03-power.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:linear-algebra",
+        "pkg:pROC",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1601",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Obuchowski's variance with unequal standard deviations and partial areas** (`varRoc`, `covRoc`, `rocTest`, `powerRocTest` with `method: \"obuchowski\"`, 1.49.2): pROC's values correspond to A and B with the two standard deviations exchanged and, for a partial area, to the specificity limits read as false-positive-rate limits. rStats.js uses A and B of the binormal model as defined and the false positive rates 1 − specificity (checked against a numerical delta method); it gave pROC's values before.",
+        "ja": "- **標準偏差が異なる場合と部分面積の Obuchowski の分散** (`method: \"obuchowski\"` の `varRoc`、`covRoc`、`rocTest`、`powerRocTest`, 1.49.2): pROC の値は、2 つの標準偏差を入れ替えた A と B、部分面積では特異度の限界を偽陽性率の限界と読んだものに当たります。rStats.js は両正規モデルの定義どおりの A と B と、偽陽性率 1 − 特異度を使います (数値的なデルタ法で確かめた)。以前は pROC と同じ値でした。"
+      },
+      "functions": [
+        "covRoc",
+        "powerRocTest",
+        "rocTest",
+        "varRoc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/04-roc.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:cancellation",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1522",
       "kind": "item",
       "section": {
@@ -492,6 +592,55 @@
         "pkg:PMCMRplus",
         "pkg:pROC",
         "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1595",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`offset()` in `aov` with `Error()`** (`aov`, 1.49.2): rStats.js subtracts the offset from the response, as without `Error()`; R's `aov` ignores it without a warning.",
+        "ja": "- **`Error()` のある `aov` の `offset()`** (`aov`, 1.49.2): rStats.js は `Error()` がないときと同じく、応答から offset を引きます。R の `aov` は警告なしに無視します。"
+      },
+      "functions": [
+        "aov"
+      ],
+      "rFunctions": [
+        "offset"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/A/02-aov-error-offset.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:output"
       ]
     },
     {
@@ -922,6 +1071,54 @@
         "area:hypothesis-tests",
         "pkg:pROC",
         "topic:missing"
+      ]
+    },
+    {
+      "id": "D1602",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Covariance of two ROC curves of opposite directions** (`covRoc`, `powerRocTest` with `method: \"obuchowski\"`, 1.49.2): pROC correlates the markers as given, so negating one marker changes the sign of the covariance (0.010954 against −0.008094 on the experiment's data), with a warning; rStats.js negates one of the two and gives the same value for both.",
+        "ja": "- **向きが反対の 2 つの ROC 曲線の共分散** (`method: \"obuchowski\"` の `covRoc`、`powerRocTest`, 1.49.2): pROC はマーカーをそのまま相関させるので、片方のマーカーの符号を変えると共分散の符号が変わります (実験のデータで 0.010954 と −0.008094、警告つき)。rStats.js は片方の符号を変えて計算し、どちらも同じ値です。"
+      },
+      "functions": [
+        "covRoc",
+        "powerRocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/04-roc.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:output"
       ]
     },
     {

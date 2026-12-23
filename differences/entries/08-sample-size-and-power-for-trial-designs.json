@@ -247,6 +247,55 @@
       ]
     },
     {
+      "id": "D1599",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Sample sizes for a true difference on the side of the null** (`epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`, 1.49.2): epiR returns a finite sample size (with power near 1); rStats.js stops with an error, as for non-inferiority. The superiority power below the margin is that of declaring superiority.",
+        "ja": "- **真の差が帰無の側にあるときの標本サイズ** (`epiSssupb`、`epiSssupc`、`epiSsequb`、`epiSsequc`, 1.49.2): epiR は有限の人数を返します (検出力は 1 に近くなります)。rStats.js は非劣性と同じくエラーにします。マージンより下の優越性の検出力は、優越と結論する確率です。"
+      },
+      "functions": [
+        "epiSsequb",
+        "epiSsequc",
+        "epiSssupb",
+        "epiSssupc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/03-power.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR"
+      ]
+    },
+    {
       "id": "D0663",
       "kind": "item",
       "section": {
@@ -297,6 +346,53 @@
         "area:effect-sizes-and-power",
         "pkg:exact2x2",
         "topic:exact",
+        "topic:tail"
+      ]
+    },
+    {
+      "id": "D1598",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`powerPaired2x2` with a null odds ratio other than 1** (1.49.2): exact2x2 takes the tail by the order of `pb` and `pc`; rStats.js by `pb` against `pc` times the null odds ratio.",
+        "ja": "- **帰無のオッズ比が 1 でない `powerPaired2x2`** (1.49.2): exact2x2 は裾を `pb` と `pc` の大小で決めます。rStats.js は `pb` と、`pc` に帰無のオッズ比を掛けた値の大小で決めます。"
+      },
+      "functions": [
+        "powerPaired2x2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/03-power.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:exact2x2",
         "topic:tail"
       ]
     },
@@ -1176,6 +1272,53 @@
       }
     },
     {
+      "id": "D1597",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **WebPower's `wp.correlation` with a negative r** (`wpCorrelation`, 1.49.2): it takes |r|, so with `rho0` other than 0 the power of r = −0.3 is that of 0.3, and solving for r fails; rStats.js keeps the sign (n = 50, `rho0` 0.2: power 0.944 at −0.3, 0.114 at 0.3).",
+        "ja": "- **負の r の WebPower の `wp.correlation`** (`wpCorrelation`, 1.49.2): |r| をとるので、`rho0` が 0 以外だと r = −0.3 の検出力が 0.3 の値になり、r を解くと失敗します。rStats.js は符号を保ちます (n = 50、`rho0` 0.2: −0.3 で検出力 0.944、0.3 で 0.114)。"
+      },
+      "functions": [
+        "wpCorrelation"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/03-power.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:WebPower",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D1454",
       "kind": "item",
       "section": {
@@ -1341,6 +1484,54 @@
         "pkg:pwr",
         "topic:convergence",
         "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1606",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`pwr.r.test`, one-sided, with `sig.level` above 0.5** (`pwrRTest`, 1.49.2): pwr takes the critical correlation as a positive square root, so it gives the power of 1 − `sig.level` (0.1004 at r = 0 and level 0.9, where the power must be the level); rStats.js keeps the sign (0.899 at n = 30) and can solve for the level, where pwr always stops.",
+        "ja": "- **片側で `sig.level` が 0.5 を超える `pwr.r.test`** (`pwrRTest`, 1.49.2): pwr は臨界の相関を正の平方根にとるので、1 − `sig.level` の検出力になります (r = 0、水準 0.9 で 0.1004。検出力は水準に等しいはず)。rStats.js は符号を保ち (n = 30 で 0.899)、pwr が必ず停止する水準の逆算もできます。"
+      },
+      "functions": [
+        "pwrRTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:pwr",
+        "topic:cancellation",
+        "topic:validation"
       ]
     },
     {

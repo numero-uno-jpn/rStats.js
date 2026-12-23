@@ -826,6 +826,51 @@
       ]
     },
     {
+      "id": "D1605",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`power.free1way.test` solving delta for \"less\"** (`powerFree1wayTest`, 1.49.2): R cannot solve it; rStats.js searches the side of the alternative.",
+        "ja": "- **\"less\" で delta を解く `power.free1way.test`** (`powerFree1wayTest`, 1.49.2): R は解けません。rStats.js は対立仮説の側を探します。"
+      },
+      "functions": [
+        "powerFree1wayTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests"
+      ]
+    },
+    {
       "id": "D1474",
       "kind": "item",
       "section": {
@@ -1032,6 +1077,55 @@
         "area:linear-models-and-anova",
         "pkg:base-r",
         "topic:missing"
+      ]
+    },
+    {
+      "id": "D1607",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Splines, ANOVA helpers, free1way, medpolish and line (1.33.0)"
+        ],
+        "ja": [
+          "スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Input without a result in `seContrast` and the spline functions** (1.49.2): a contrast matrix whose rows are not the N observations (`seContrast`), a system without a solution (`periodicSpline`) and a spline of order above 4 (`polySpline`) are errors.",
+        "ja": "- **`seContrast` とスプラインの結果のない入力** (1.49.2): 行が N 個の観測値でない対比の行列 (`seContrast`)、解のない連立方程式 (`periodicSpline`)、位数が 4 を超えるスプライン (`polySpline`) はエラーです。"
+      },
+      "functions": [
+        "periodicSpline",
+        "polySpline",
+        "seContrast"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C1/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:smoothing",
+        "topic:validation"
       ]
     },
     {

@@ -63,6 +63,59 @@
       ]
     },
     {
+      "id": "D1594",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`mediate`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`mediate`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Terms computed from the treatment or the mediator in `mediate`** (`mediate`, 1.49.2): rStats.js recomputes `I(M^2)`, `I(X*M)`, `log(M)`, `poly()` and the like for the set values of the treatment and the mediator. mediation::mediate keeps them at their observed values (on the data of the experiment its d0 is 0.7366; 3.822 computed by hand and with R's own predictions). An `offset()` in a formula is an error.",
+        "ja": "- **処置や媒介変数から計算した項の `mediate`** (`mediate`, 1.49.2): rStats.js は `I(M^2)`、`I(X*M)`、`log(M)`、`poly()` などを、処置と媒介変数の設定値について計算し直します。mediation::mediate は観測値のままにします (実験のデータで d0 は 0.7366。手計算と R 自身の予測では 3.822)。式の `offset()` はエラーです。"
+      },
+      "functions": [
+        "mediate"
+      ],
+      "rFunctions": [
+        "log",
+        "offset",
+        "poly"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/A/04-mediate-derived.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:mediation",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0753",
       "kind": "item",
       "section": {
@@ -414,6 +467,104 @@
         "pkg:interactions",
         "topic:degenerate",
         "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1611",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`simSlopes`, `johnsonNeyman`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`simSlopes`, `johnsonNeyman`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`moderatedMediation` with `method: \"monteCarlo\"`** (1.49.2): it is for linear models; non-linear models and terms outside its formulas are errors (they were silently left out before).",
+        "ja": "- **`method: \"monteCarlo\"` の `moderatedMediation`** (1.49.2): 線形モデル用で、線形でないモデルと式の形に合わない項はエラーです (以前は黙って落としました)。"
+      },
+      "functions": [
+        "moderatedMediation"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C3/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1612",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mediation and moderation (1.16.0)",
+          "`simSlopes`, `johnsonNeyman`"
+        ],
+        "ja": [
+          "媒介分析と調整分析 (1.16.0)",
+          "`simSlopes`, `johnsonNeyman`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Weighted fits in `simSlopes`** (`simSlopes`, `johnsonNeyman`, 1.49.2): the SD of the moderator uses the weights normalised to mean 1; interactions divides by the sum of the weights as given minus 1. Covariates that interact with the predictor are held at their weighted mean, where interactions' value differs in the fourth digit (4.308514 against 4.308350) for a reason not found.",
+        "ja": "- **重みつきの当てはめの `simSlopes`** (`simSlopes`、`johnsonNeyman`, 1.49.2): 調整変数の SD は平均 1 に直した重みで計算します。interactions は与えた重みの和 − 1 で割ります。予測変数と交互作用する共変量は重みつき平均に固定し、interactions の値とは 4 桁目で違います (4.308514 と 4.308350。理由は分かっていない)。"
+      },
+      "functions": [
+        "johnsonNeyman",
+        "simSlopes"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C3/02-simslopes-weighted.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:causal-inference",
+        "pkg:interactions",
+        "topic:weights"
       ]
     },
     {

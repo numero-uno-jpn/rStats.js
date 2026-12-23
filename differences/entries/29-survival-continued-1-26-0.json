@@ -1409,6 +1409,56 @@
       }
     },
     {
+      "id": "D1609",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Robust variance of `coxph` with `tt()`** (`coxph`, 1.49.2): with `robust: true`, or weights that are not integers, and no `cluster()`, rStats.js sums the sandwich over the subjects. R sums over the rows split at the event times as if they were independent (weighted default se 0.2888 and 0.1921 against 0.3066 and 0.2200 by subject, which R also gives with `cluster(id)`).",
+        "ja": "- **`tt()` のある `coxph` の頑健分散** (`coxph`, 1.49.2): `robust: true` か整数でない重みで `cluster()` がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R はイベント時刻で分割した行を独立として和をとります (重みつきの既定の se は 0.2888 と 0.1921。対象者ごとでは 0.3066 と 0.2200 で、R も `cluster(id)` をつけるとこの値)。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [
+        "cluster",
+        "tt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C2/02-tt.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:sandwich",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1088",
       "kind": "item",
       "section": {

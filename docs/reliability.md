@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 659 |
-| R fails | 411 |
-| R inaccurate | 239 |
-| R bug | 144 |
+| design choice | 673 |
+| R fails | 413 |
+| R inaccurate | 240 |
+| R bug | 159 |
 | matched to R | 67 |
-| note | 37 |
+| note | 38 |
 | unsupported | 35 |
-| **total** | 1592 |
+| **total** | 1625 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions

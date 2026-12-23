@@ -1044,6 +1044,54 @@
       ]
     },
     {
+      "id": "D1616",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Distances and inertias of the rows in `mjca`** (`rowdist`, `rowinertia`, 1.49.2): rStats.js gives the chi-square distances and inertias of the rows, whose sum is the total inertia. R's ca sums the squared differences without dividing by the masses and divides by √n (0.1283 where the norm of its own principal coordinates is 1.0488).",
+        "ja": "- **`mjca` の行の距離と慣性** (`rowdist`、`rowinertia`, 1.49.2): rStats.js は行のカイ二乗距離と慣性を返し、和が全慣性になります。R の ca は質量で割らずに差の 2 乗の和をとり、√n で割ります (自分の主座標のノルムが 1.0488 のところが 0.1283)。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C4/r4.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca"
+      ]
+    },
+    {
       "id": "D1558",
       "kind": "item",
       "section": {
