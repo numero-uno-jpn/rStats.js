@@ -118,11 +118,12 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => c.factors?.N === "default",
     reason: "D1077: without N epiR takes a population of 10^7 and rStats.js an infinite one (relative n / 10^7: 2e-5 in a fractional size of 179, 3 in the rounded size 5580)",
   },
-  {
-    fn: "ssize.stratify",
-    when: (c) => c.r.value !== undefined && rValue(c, "value") === "NaN",
-    reason: "D0401: a timeUnit below 1 makes the formula's fraction of events negative; R returns NaN with \"NaNs produced\", rStats.js an error (it returned a negative size before 1.35.1)",
-  },
+  // (the power.stratify entry above also covers a timeUnit below 1 where R's optim fails)
+  ...(["power.stratify", "ssize.stratify"] as const).map((fn) => ({
+    fn,
+    when: (c: FuzzCase) => c.r.value !== undefined && n1(c.input.timeUnit) < 1,
+    reason: "D0401 (1.49.2, review htest4 H5): a timeUnit below 1, a study that ends before the entry period (the unit): the formula gives the later entrants a negative probability of an event; R returns a number, or NaN with \"NaNs produced\", rStats.js an error",
+  })),
 ];
 
 describe("fuzz1351-tests-power: the power and sample-size functions of 1.35.0 on covering arrays", () => {

@@ -46,7 +46,7 @@ describe("solving for a variance or a difference in small units (H3)", () => {
       expect(Math.abs(w / (L * L) / 7.84 - 1)).toBeLessThan(2e-2);
       const d = powerTTest({ n: 20, sd: 0.2 * L, power: 0.8 }).delta;
       expect(powerTTest({ n: 20, sd: 0.2 * L, delta: d }).power).toBeCloseTo(0.8, 2);
-      const s = powerTTest({ n: 20, delta: 0.2 * L, power: 0.8 }).sd;
+      const s = powerTTest({ n: 20, delta: 0.2 * L, sd: null, power: 0.8 }).sd;
       expect(powerTTest({ n: 20, sd: s, delta: 0.2 * L }).power).toBeCloseTo(0.8, 2);
     }
   });
