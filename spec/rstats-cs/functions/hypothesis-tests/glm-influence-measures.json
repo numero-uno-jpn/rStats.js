@@ -147,7 +147,7 @@
       {
         "id": "isInfluential",
         "type": "typescript-type",
-        "tsType": "{ dfbetas: boolean[][]; dffit: (boolean | null)[]; covRatio: (boolean | null)[]; cookD: (boolean | null)[]; hat: boolean[]; }",
+        "tsType": "{ dfbetas: (boolean | null)[][]; dffit: (boolean | null)[]; covRatio: (boolean | null)[]; cookD: (boolean | null)[]; hat: boolean[]; }",
         "description": "Which values are influential (R's `is.inf`), by R's rules: |dfbetas| > 1, |dffit| > 3 sqrt(p / (n - p)),\n|1 - cov.r| > 3 p / (n - p), the F(p, n - p) distribution function at cook.d > 0.5, hat > 3 p / n. `null` where the\nvalue is NaN (R: NA).",
         "required": true,
         "provenance": {

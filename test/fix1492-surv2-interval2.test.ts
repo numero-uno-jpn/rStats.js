@@ -7,8 +7,8 @@ describe("survreg interval2 with a lower bound of 0, location-scale distribution
   it("gaussian: R 4.6.2's fit (experiments/fix1492/D2/02-int2.txt)", () => {
     const f = survreg(lo, undefined, [], { type: "interval2", time2: hi, dist: "gaussian" });
     expect(f.coefficients[0]!).toBeCloseTo(3.5231241, 6);
-    expect(f.scale as number).toBeCloseTo(1.9749832, 6);
-    expect((f.loglik as number[])[1]).toBeCloseTo(-9.0187754, 6);
+    expect([f.scale].flat()[0] as number).toBeCloseTo(1.9749832, 6);
+    expect((f.loglik as unknown as number[])[1]).toBeCloseTo(-9.0187754, 6);
   });
   it("is the fit of the same rows as type interval", () => {
     for (const dist of ["logistic", "extreme", "t"] as const) {

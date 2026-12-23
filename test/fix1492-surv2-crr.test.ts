@@ -7,7 +7,7 @@ const x = [.578263, .691738, .509081, .00758536, .511708, .67922, .230737, .8688
 
 describe("crr: data whose full Newton step overshoots", () => {
   it("converges to the maximum found from a start near it", () => {
-    const near = crr(t, st, x.map((v) => [v]), undefined, { init: [0.05] } as never);
+    const near = crr(t, st, x.map((v) => [v]), { init: [0.05] });
     const fit = crr(t, st, x.map((v) => [v]));
     expect(near.converged).toBe(true);
     expect(fit.converged).toBe(true);

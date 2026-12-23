@@ -653,14 +653,14 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}): Clm
     // row of the data (for a factor, a row with the combination's level); the columns of terms with a numeric variable
     // are then set to 0, as their variable is
     const calls = dN.terms.variables.some((v) => !Object.hasOwn(sub, v));
-    if (calls) for (const [name, column] of Object.entries(sub)) nd[name] = [(column as ArrayLike<never>)[0]!];
+    if (calls) for (const [name, column] of Object.entries(sub)) nd[name] = [(column as ArrayLike<unknown>)[0] as never];
     dN.terms.variables.forEach((v, i) => {
       const fv = dN.frame.variables[i];
       const level = fv?.kind === "factor" ? combo[nFactors.findIndex((f) => f.name === v)]! : undefined;
       if (Object.hasOwn(sub, v)) nd[v] = [level ?? 0];
       else if (fv?.kind === "factor") {
         const row = fv.codes.indexOf(fv.levels.indexOf(level!));
-        for (const name of rawColumns(parseFormula(`~ ${v}`).rhs!, [])) nd[name] = [(sub[name] as ArrayLike<never>)[row]!];
+        for (const name of rawColumns(parseFormula(`~ ${v}`).rhs!, [])) nd[name] = [(sub[name] as ArrayLike<unknown>)[row] as never];
       }
     });
     const pm = predictionMatrix(nominalInfo!, nd);
