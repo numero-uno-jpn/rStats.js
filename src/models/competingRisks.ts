@@ -834,12 +834,14 @@ export function crr(
     maxOf(score.map((u, j) => Math.abs(u) * Math.max(Math.abs(b[j]!), floor[j]!))) < tolerance * Math.max(Math.abs(loglik), 1);
   // In the basis: the test of the columns as given (one covariate far from 0 has the score it has at the origin, so the
   // iterations stop where they do there), or, as the rounding of the scores of x^2 far from 0 can keep that test from
-  // passing, a stricter one of the basis's columns (of mean square 1)
+  // passing, a stricter one of the basis's columns (of mean square 1). The test of the columns as given depends on
+  // their units, and passes at once for a column in a large unit: it is used where every column spreads by 0.01 or more
+  const givenUnits = basis !== undefined && basis.r.every((row, j) => ldexp(row[j]!, colExp[j]!) >= 0.01);
   const criterion = (st: CrrState, b: readonly number[]): boolean => {
     if (basis === undefined) return within(st.score, b, testFloor, gtol, st.loglik);
     const { r } = basis;
     const given = r.map((_, j) => sum(r.map((row, i) => (i > j ? 0 : row[j]! * st.score[i]!))));
-    return within(given, solveUpper(r, b), testFloor, gtol, st.loglik) ||
+    return (givenUnits && within(given, solveUpper(r, b), testFloor, gtol, st.loglik)) ||
       within(st.score, b, r.map(() => 1), Math.max(gtol * 1e-4, Math.min(gtol, 1e-12)), st.loglik);
   };
   for (;;) {

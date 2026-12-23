@@ -23,7 +23,8 @@
   variance, information, score, residuals and baseline taken back. First version used the tolerance gtol in the basis:
   it stopped one step earlier than the fit at the origin (z off by 3e-5); then gtol * 1e-4 there: one step later than
   the origin for a single covariate, and test/fix1492-m2-predict.test.ts missed by 5.05e-8 against 5e-8 (the error of
-  the fit at the origin). Now the test of the columns as given, or the stricter one of the basis. fixed.
+  the fit at the origin). Now the test of the columns as given (only where
+  every column spreads by 0.01 or more: in days times 1e-6 it passed at the first step), or the stricter one of the basis. fixed.
 - S10 clogit (exact): the same basis on the columns centred within the sets. Warning for a coefficient that the next
   Newton step would still move, or without information though not an alias; R warns there too
   (01-clogit-separated.R, .txt: same coefficients, iterations and text). fixed.
