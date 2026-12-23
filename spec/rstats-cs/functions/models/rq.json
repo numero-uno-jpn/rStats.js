@@ -1031,6 +1031,20 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1276,6 +1290,8 @@
       "test/edgeall.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-robust.test.ts",
+      "test/fix1492-review-cat.test.ts",
+      "test/fix1492-review-robust.test.ts",
       "test/fix1492-robust2-fn.test.ts",
       "test/fix1492-robust2-rank.test.ts",
       "test/formula122.test.ts",

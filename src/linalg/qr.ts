@@ -184,27 +184,43 @@ function linpackQR(A: Mat, tol: number): { qraux: Float64Array; pivot: number[];
   const a = A.data;
   const qraux = new Float64Array(p);
   const orig = new Float64Array(p); // original norms (used for the test; 1 if 0)
+  const last = new Float64Array(p); // norms when last computed from the elements (qraux is updated from there)
   const transformed = new Uint8Array(p); // 1 where qraux holds a Householder vector's leading element (not a norm)
   const pivot = Array.from({ length: p }, (_, j) => j + 1);
   for (let j = 0; j < p; j++) {
     qraux[j] = nrm2(a, j * n, n);
     orig[j] = qraux[j] === 0 ? 1 : qraux[j]!;
+    last[j] = qraux[j]!;
   }
   const col = new Float64Array(n);
   const lup = Math.min(n, p);
   let k = p; // number of columns not moved to the right end
+  // Whether column l is dependent. The updated norm has an absolute error of about eps times the last computed norm
+  // squared (in its square), so after several steps that each took a part it says 1e-8 for a remainder of 0: it is
+  // enough for a tolerance of 1e-7, not for glm's 1e-11 (a date beside its year, month and day was kept). Where it has
+  // fallen below 1e-3 of the last computed norm the test takes the norm of the elements left
+  const dependent = (l: number): boolean => {
+    let now = qraux[l]!;
+    if (now < 1e-3 * last[l]!) {
+      now = nrm2(a, l * n + l, n - l);
+      if (now < orig[l]! * tol !== qraux[l]! < orig[l]! * tol) qraux[l] = last[l] = now;
+    }
+    return now < orig[l]! * tol;
+  };
   for (let l = 0; l < lup; l++) {
     // Move columns whose norm has become small to the right end (shifting the rest left)
-    while (l < k && qraux[l]! < orig[l]! * tol) {
+    while (l < k && dependent(l)) {
       col.set(a.subarray(l * n, (l + 1) * n));
-      const [q0, o0, p0] = [qraux[l]!, orig[l]!, pivot[l]!];
+      const [q0, o0, p0, r0] = [qraux[l]!, orig[l]!, pivot[l]!, last[l]!];
       a.copyWithin(l * n, (l + 1) * n, p * n);
       a.set(col, (p - 1) * n);
       qraux.copyWithin(l, l + 1);
       orig.copyWithin(l, l + 1);
+      last.copyWithin(l, l + 1);
       pivot.copyWithin(l, l + 1);
       qraux[p - 1] = q0;
       orig[p - 1] = o0;
+      last[p - 1] = r0;
       pivot[p - 1] = p0;
       k--;
     }
@@ -212,7 +228,11 @@ function linpackQR(A: Mat, tol: number): { qraux: Float64Array; pivot: number[];
     if (l === n - 1) break;
     const cl = l * n;
     let nrmxl = nrm2(a, cl + l, n - l);
-    if (nrmxl === 0) continue;
+    if (nrmxl === 0) {
+      // no transformation at this step (a tolerance of 0): qraux must not be read as one
+      if (l < k) qraux[l] = 0;
+      continue;
+    }
     if (a[cl + l] !== 0) nrmxl = Math.sign(a[cl + l]!) * Math.abs(nrmxl);
     for (let i = l; i < n; i++) a[cl + i]! /= nrmxl;
     a[cl + l] = 1 + a[cl + l]!;
@@ -225,7 +245,7 @@ function linpackQR(A: Mat, tol: number): { qraux: Float64Array; pivot: number[];
       for (let i = l; i < n; i++) a[cj + i]! += t * a[cl + i]!;
       if (qraux[j] === 0) continue;
       const tt = Math.max(1 - (Math.abs(a[cj + l]!) / qraux[j]!) ** 2, 0);
-      if (tt < 1e-6) qraux[j] = nrm2(a, cj + l + 1, n - l - 1);
+      if (tt < 1e-6) qraux[j] = last[j] = nrm2(a, cj + l + 1, n - l - 1);
       else qraux[j]! *= Math.sqrt(tt);
     }
     qraux[l] = a[cl + l]!;

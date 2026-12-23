@@ -108,8 +108,15 @@ describe("HoltWinters and predict (stats)", () => {
       close(p.fit, arr(c.fit), tol * 10, sc);
       // multiplicative intervals: R reads the seasonal factors at fixed positions (R bug 19369); equal for h < f
       const nCompare = f.seasonal === "multiplicative" ? f.frequency - 1 : h;
-      close(p.upr!.slice(0, nCompare), arr(c.upr).slice(0, nCompare), tol * 10, sc);
-      close(p.lwr!.slice(0, nCompare), arr(c.lwr).slice(0, nCompare), tol * 10, sc);
+      // and R's first term is psi_0 = alpha + gamma (1 - alpha), not 1 (1.49.2): its variance with 1 - psi_0^2 of the
+      // residuals' variance added
+      const res = f.x.slice(f.start).map((v, i) => v - f.fitted[i]!), m = res.reduce((s, v) => s + v, 0) / res.length;
+      const v = res.reduce((s, e) => s + (e - m) ** 2, 0) / (res.length - 1), psi0 = f.alpha + (f.gamma || 0) * (1 - f.alpha);
+      const more = f.seasonal === "multiplicative" ? 1.959963984540054 ** 2 * v * (1 - psi0 ** 2) : 0;
+      const half = (l: unknown): number[] => arr(l).map((u, i) => Math.sqrt((u - num(arr(c.fit)[i])) ** 2 + more));
+      const upr = more === 0 ? arr(c.upr) : arr(c.fit).map((u, i) => u + half(c.upr)[i]!), lwr = more === 0 ? arr(c.lwr) : arr(c.fit).map((u, i) => u - half(c.lwr)[i]!);
+      close(p.upr!.slice(0, nCompare), upr.slice(0, nCompare), tol * 10, sc);
+      close(p.lwr!.slice(0, nCompare), lwr.slice(0, nCompare), tol * 10, sc);
     });
   }
 });

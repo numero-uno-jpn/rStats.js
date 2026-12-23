@@ -82,7 +82,10 @@ export interface NaiveBayesFit extends NaActionResult {
 export interface NaiveBayesPredictOptions {
   /** `"class"` (the default: the most probable class of each row) or `"raw"` (the posterior probabilities) */
   type?: "class" | "raw";
-  /** The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001 */
+  /**
+   * The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001. Without `threshold` and
+   * `eps` given, a normal density too small for a number is not replaced: its logarithm is used.
+   */
   threshold?: number;
   /** The bound under which a probability or standard deviation is replaced by `threshold`. Default 0 */
   eps?: number;
@@ -200,20 +203,21 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
     } else {
       cols = a as Record<string, ArrayLike<Cell>>;
       usage = usageOf(yCol, cols);
-      // 1.44.3 (GLM multivariate-deep G2): naAction was ignored on the (x, y) form; apply it as in the formula form
-      if (options.naAction !== undefined) {
-        const na = naActionOption(options.naAction, "naiveBayes");
-        const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
-        const vars = Object.keys(cols);
-        const all = yCol.length;
-        const keep = Array.from({ length: all }, (_, i) => i).filter((i) => !miss(yCol[i]) && vars.every((v) => !miss(cols[v]![i])));
-        naFail(na, keep.length, all);
-        if (keep.length < all) {
-          naKept = { action: na, rows: keep, total: all };
-          const y0 = yCol;
-          cols = Object.fromEntries(Object.entries(cols).map(([v, c]) => [v, keep.map((i) => c[i]!)]));
-          yCol = keep.map((i) => y0[i]!);
-        }
+    }
+    // 1.44.3 (GLM multivariate-deep G2): naAction was ignored on the (x, y) form; applied as in the formula form (a matrix
+    // of predictors too: 1.49.2)
+    if (options.naAction !== undefined) {
+      const na = naActionOption(options.naAction, "naiveBayes");
+      const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
+      const vars = Object.keys(cols);
+      const all = yCol.length;
+      const keep = Array.from({ length: all }, (_, i) => i).filter((i) => !miss(yCol[i]) && vars.every((v) => !miss(cols[v]![i])));
+      naFail(na, keep.length, all);
+      if (keep.length < all) {
+        naKept = { action: na, rows: keep, total: all };
+        const y0 = yCol;
+        cols = Object.fromEntries(Object.entries(cols).map(([v, c]) => [v, keep.map((i) => c[i]!)]));
+        yCol = keep.map((i) => y0[i]!);
       }
     }
   }
@@ -275,7 +279,8 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
 /**
  * The classes (or, with `type: "raw"`, the posterior probabilities of the classes) of new rows from a
  * {@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;
- * probabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to
+ * probabilities (and standard deviations) at most `eps` are replaced by `threshold` (a normal density that underflows only
+ * where one of the two is given: e1071 always replaces it, which depends on the unit of the variable). Equivalent to
  * `e1071::predict.naiveBayes()` in R.
  *
  * @param fit - a result of {@link naiveBayes}
@@ -300,6 +305,7 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
   if (type !== "class" && type !== "raw") throw new RangeError('type must be "class" or "raw"');
   const threshold = options.threshold ?? 0.001;
   const eps = options.eps ?? 0;
+  const given = options.threshold !== undefined || options.eps !== undefined;
   let cols: Record<string, ArrayLike<Cell>>;
   if (Array.isArray(newdata)) {
     const rows = newdata as readonly (readonly number[])[];
@@ -320,6 +326,11 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
   // experiments/hold1444, multivariate G2; the predictions were the same but no warning was given)
   const missing = fit.predictors.find((v) => !(v in cols));
   if (missing !== undefined && n > 0) warnings.push(`Type mismatch between training and new data for variable '${missing}'. Did you use factors with numeric labels for training, and numeric values for new data?`);
+  for (const v of used) {
+    const t = fit.tables[v]!;
+    const alone = t.kind === "numeric" ? fit.levels.filter((_, c) => fit.apriori[c]! > 0 && Number.isNaN(t.sd[c]!)) : [];
+    if (alone.length > 0 && n > 0) warnings.push(`class ${alone.map((l) => `'${l}'`).join(", ")} has fewer than two values of '${v}', so no standard deviation: its density is not known and it is not predicted`);
+  }
   const raw: number[][] = [];
   const cls: (string | null)[] = [];
   for (let i = 0; i < n; i++) {
@@ -331,9 +342,14 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
         if (x === null || x === undefined || (typeof x === "number" && Number.isNaN(x))) continue;
         const xv = Number(x);
         for (let c = 0; c < k; c++) {
+          if (fit.apriori[c] === 0) continue;
           let sd = t.sd[c]!;
           if (sd <= eps) sd = threshold;
           let p = dnorm(xv, { mean: t.mean[c]!, sd }) as number;
+          // a density that underflows to 0 keeps its logarithm: e1071's 0.001 in its place is above the densities of a
+          // variable in large units, so that the class 49 sd away won (1.49.2). As e1071 with a threshold or eps given
+          const lp = p === 0 && !given ? dnorm(xv, { mean: t.mean[c]!, sd, log: true }) as number : -Infinity;
+          if (lp > -Infinity) { L[c] = L[c]! + lp; continue; }
           if (p <= eps) p = threshold;
           L[c] = L[c]! + Math.log(p);
         }
@@ -341,7 +357,7 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
         // e1071 takes a number given for a factor as the index of its level, with a warning
         let li: number;
         if (typeof x === "number" && !Number.isNaN(x)) {
-          if (!warnings.length) warnings.push(`Type mismatch between training and new data for variable '${v}'. Did you use factors with numeric labels for training, and numeric values for new data?`);
+          if (!warnings.some((w) => w.startsWith("Type mismatch"))) warnings.push(`Type mismatch between training and new data for variable '${v}'. Did you use factors with numeric labels for training, and numeric values for new data?`);
           li = Number.isInteger(x) && x >= 1 && x <= t.levels.length ? x - 1 : -1;
         } else {
           const lv = asLevel(x);
@@ -349,13 +365,16 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
         }
         if (li < 0) continue;
         for (let c = 0; c < k; c++) {
+          if (fit.apriori[c] === 0) continue;
           let p = t.prob[c]![li]!;
           if (p <= eps) p = threshold;
           L[c] = L[c]! + Math.log(p);
         }
       }
     }
-    const post = L.map((li) => 1 / L.reduce((s, lj) => s + Math.exp(lj - li), 0));
+    // (a declared class without training rows has the prior 0, so the posterior 0; its tables, 0 / 0, made every
+    // posterior NaN before 1.49.2, as in e1071)
+    const post = L.map((li, c) => fit.apriori[c] === 0 && total > 0 ? 0 : 1 / L.reduce((s, lj) => s + Math.exp(lj - li), 0));
     raw.push(post);
     // the first class of the largest log posterior (missing ones aside)
     let best = -1;

@@ -1133,6 +1133,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/guide03.test.ts",
       "test/levels146Same.test.ts",
       "test/ordinal125.test.ts",

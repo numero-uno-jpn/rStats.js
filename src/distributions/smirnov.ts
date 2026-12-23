@@ -122,6 +122,7 @@ export function psmirnov(q: number | readonly number[], sizes: readonly number[]
   const [m, n] = checkSizes(sizes, "psmirnov");
   const alternative = checkAlternative(options.alternative, "psmirnov");
   if (options.z !== undefined && options.z.length !== m + n) throw new RangeError("psmirnov: 'z' must have m + n values");
+  if (options.z?.some(Number.isNaN)) throw new RangeError("psmirnov: 'z' contains missing values");
   const lower = options.lowerTail ?? true;
   // Monte Carlo: one simulation of B statistics for all the q (R's simulate = TRUE); the upper tail is 1 - the lower
   const sim = options.simulate === true ? simulateSmirnov(checkB(options.B, "psmirnov"), m, n, alternative, options.z) : undefined;
@@ -219,6 +220,7 @@ export function qsmirnov(p: number | readonly number[], sizes: readonly number[]
   const alternative = checkAlternative(options.alternative, "qsmirnov");
   const N = m + n;
   if (options.z !== undefined && options.z.length !== N) throw new RangeError("qsmirnov: 'z' must have m + n values");
+  if (options.z?.some(Number.isNaN)) throw new RangeError("qsmirnov: 'z' contains missing values");
   // the candidates on the integer scale i n - j m (the statistic times m n), 0 included (the start of every path): the
   // whole lattice also with ties in z, as R (the distribution given z puts no mass on some of them, but the quantile is
   // the smallest lattice value q with P(D < q) >= p; limiting the candidates to the values D can take given z gave 0.5
@@ -311,6 +313,7 @@ export function rsmirnov(n: number, sizes: readonly number[], options: RsmirnovO
   const [m, k] = checkSizes(sizes, "rsmirnov");
   const alternative = checkAlternative(options.alternative, "rsmirnov");
   if (options.z !== undefined && options.z.length !== m + k) throw new RangeError("rsmirnov: 'z' must have m + n values");
+  if (options.z?.some(Number.isNaN)) throw new RangeError("rsmirnov: 'z' contains missing values");
   return simulateSmirnov(n, m, k, alternative, options.z).map((d) => d / (m * k));
 }
 

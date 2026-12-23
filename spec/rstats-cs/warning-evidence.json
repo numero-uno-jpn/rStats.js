@@ -3135,6 +3135,7 @@
       "static": [
         "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.intercept-assumed",
         "models.clmm.variance-bound-zero",
         "models.contrasts.variable-absent",
         "models.formula-expr.df-too-small",
@@ -3154,6 +3155,7 @@
         "models.mixed.rank-deficient-one-column",
         "models.mixed.single-level-grouping",
         "models.splines.outside-boundary-knots",
+        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -8068,6 +8070,7 @@
         "models.lm.complete-loss-accuracy-modulus",
         "models.polr.rank-deficient-design",
         "models.splines.outside-boundary-knots",
+        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -8282,6 +8285,7 @@
         "htest.roc.response-more-than-two-levels",
         "htest.roc.unpaired-curves",
         "htest.roc.variance-perfect-auc",
+        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -9600,7 +9604,8 @@
         "models.rlm.majority-exact-fit",
         "models.rlm.minimum-c",
         "models.rlm.nonconvergence-steps",
-        "models.splines.outside-boundary-knots"
+        "models.splines.outside-boundary-knots",
+        "models.warning.prefixed"
       ],
       "runtime": [
         "models.rlm.deterministic-search-incomplete",
@@ -9926,7 +9931,8 @@
         "models.lm.complete-loss-accuracy-modulus",
         "models.rq.nonconvergence-limit",
         "models.rq.nonunique-solution",
-        "models.splines.outside-boundary-knots"
+        "models.splines.outside-boundary-knots",
+        "models.warning.prefixed"
       ],
       "runtime": [
         "models.levels.unknown-key",

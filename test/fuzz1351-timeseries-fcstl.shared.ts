@@ -7,7 +7,7 @@
 import { ets, forecast, forecastStlm, stlf, stlm, tslm } from "../src/entries/timeseries.js";
 import { setWarningHandler } from "../src/index.js";
 import { camelOptions, checkFuzzPart, nums, onceEach, type FuzzCall, type FuzzCase, type FuzzPart, type KnownFuzz } from "./helpers/fuzz.js";
-import type { Fields } from "./helpers/degenerate.js";
+import { compareCall, type Fields } from "./helpers/degenerate.js";
 
 export const EXP = "fuzz1351-timeseries-fcstl";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -110,6 +110,11 @@ export const KNOWN: KnownFuzz[] = [
     when: (c: FuzzCase) => has(c, "na") && series(c).slice(0, 10).some(Number.isNaN),
     reason: "D0957 and D0812: a missing value among the first 10 observations (of the series, or of its seasonally adjusted series): R's ets fits from other initial states (another model; forecast 9.0.2 warned \"1 missing value deleted\", 9.1.0 does not)",
   })),
+  {
+    fn: "forecast.stlm",
+    when: (c) => series(c).some(Number.isNaN) && compareCall(c.r, () => js(c) as Fields, { skip: ["lower", "upper"] }).length === 0,
+    reason: "1.49.2: a missing value: R's variance of an ets fit is the sum of squares of the observed errors over the length of the series less the parameters, so its limits are too narrow; rStats.js divides by the number of observed values less them (everything but the limits agrees, checked here)",
+  },
   // (stlf's tiny series agree since its missing values are interpolated as R's: experiments/check1351-ts9-log.md)
   { fn: "forecast", when: tiny, reason: TINY },
   ...["stlf", "stlm"].map((fn) => ({ fn, when: (c: FuzzCase) => notWorse(c, js(c)?.loglik as number | undefined), reason: D0802 })),

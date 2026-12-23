@@ -221,10 +221,13 @@ function student(df: number): DistSummary {
 }
 
 function fisher(d1: number, d2: number): DistSummary {
-  if (!positive(d1, d2)) return NAN;
+  if (!positive(d1) || !(d2 > 0)) return NAN;
   const median = med(() => qf(0.5, d1, d2));
+  // (df2 = Infinity: the chi-square with df1 degrees of freedom over df1)
+  if (d2 === Infinity) return result(1, div(2, d1), median, d1 > 2 ? num(div(sub(d1, 2), d1)) : 0, num(sqrt(div(8, d1))), num(div(12, d1)));
   const mode = d1 > 2 ? num(div(mul(sub(d1, 2), d2), mul(d1, add(d2, 2)))) : 0;
-  if (!(d2 > 2)) return { ...NAN, median, mode };
+  // (the integral of the mean diverges to Infinity)
+  if (!(d2 > 2)) return { ...NAN, mean: Infinity, median, mode };
   const mean = num(div(d2, sub(d2, 2)));
   const s = add(d1, sub(d2, 2));
   const variance = d2 > 4 ? div(mul(2, d2, d2, s), mul(d1, pow(sub(d2, 2), 2), sub(d2, 4))) : sc(Infinity);

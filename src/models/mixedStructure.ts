@@ -22,7 +22,7 @@
 
 import { formatR } from "../htest/core/simulate.js";
 import { qr } from "../linalg/qr.js";
-import { deparseFormula, expandRhs, parseFormula, splitBarTerms, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { deparseFormula, expandRhs, formulaCalls, parseFormula, splitBarTerms, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { presentLevels, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import { design, type Design, type DesignContrast, type ModelMatrixOptions } from "./modelMatrix.js";
 import type { LevelsOption } from "../internal/levels.js";
@@ -120,7 +120,10 @@ export interface MixedModelStructure {
 /** Options of {@link mixedModelStructure}: those of the fixed-effects model matrix (contr.poly accepted too). */
 export type MixedModelStructureOptions = Omit<ModelMatrixOptions, "contrasts"> & {
   contrasts?: Record<string, DesignContrast>;
-  /** The model frame's weights: NaN marks a row to drop after the formula's calls are evaluated (a missing weight) */
+  /**
+   * The model frame's weights: NaN marks a row to drop after the formula's calls are evaluated (a missing weight), 0 a
+   * row that the rank of X does not count
+   */
   dropMask?: readonly number[];
   /** The other arguments that drop a row where NaN (offset, mustart, etastart; the model frame's option missingIn) */
   missingIn?: Readonly<Record<string, readonly number[]>>;
@@ -231,6 +234,8 @@ export function fixedPartDesign(formula: string, data: DataFrame, options: Mixed
   return { parsed, bars, fixedDesign, variables, frameOptions, responseOptions };
 }
 
+const ONE: FormulaNode = { type: "num", value: 1, text: "1" };
+
 /** A random-effects term after the expansion of `||` and of its grouping expression (internal, also for prediction) */
 export interface ExpandedRandomTerm {
   /** The left-hand side */
@@ -253,13 +258,16 @@ export function expandRandomTerms(
 ): { expanded: ExpandedRandomTerm[]; noColumns: number | undefined } {
   const expanded: ExpandedRandomTerm[] = [];
   let noColumns: number | undefined;
+  // (a call, log(x), stays a call: predictions evaluate it on their data)
+  const calls = formulaCalls({ response: undefined, rhs: ONE }, ...bars.map((bar) => bar.lhs));
+  const variable = (name: string): FormulaNode => ({ type: "var", name, ...(calls.has(name) ? { expr: calls.get(name)! } : {}) });
   bars.forEach((bar, barIndex) => {
     let lhsList: FormulaNode[] = [bar.lhs];
     if (bar.double) {
       const lhsTerms = termsOf(parsed, columns, bar.lhs);
       lhsList = lhsTerms.intercept ? [{ type: "num", value: 1, text: "1" }] : [];
       for (const t of lhsTerms.terms) {
-        const term = t.map((v): FormulaNode => ({ type: "var", name: lhsTerms.variables[v]! })).reduce((l, r) => ({ type: "binary", op: ":", left: l, right: r }));
+        const term = t.map((v) => variable(lhsTerms.variables[v]!)).reduce((l, r) => ({ type: "binary", op: ":", left: l, right: r }));
         lhsList.push({ type: "binary", op: "+", left: { type: "num", value: 0, text: "0" }, right: term });
       }
       if (lhsList.length === 0) noColumns ??= barIndex;
@@ -478,7 +486,10 @@ export function mixedModelStructure(
   let xColNames = fixedDesign.colNames;
   let xAssign = fixedDesign.assign;
   if (xColNames.length > 0 && checks.rankX !== "ignore") {
-    const decomposition = qr(x);
+    // (by the rows of positive weight, those of the fit: a level that occurs only in rows of weight 0 has a column of
+    // zeros there, and the fit failed)
+    const weights = options.dropMask === undefined ? undefined : frame.rows.map((i) => options.dropMask![i]!);
+    const decomposition = qr(weights?.some((w) => w === 0) ? x.filter((_, i) => weights[i]! !== 0) : x);
     const aliased = new Set(decomposition.pivot.slice(decomposition.rank));
     if (aliased.size > 0) {
       if (checks.rankX === "stop.deficient") {

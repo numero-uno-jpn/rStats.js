@@ -390,7 +390,8 @@ export function cpgram(x: readonly number[], options: CpgramOptions = {}): Cpgra
   const n = v0.length;
   if (n < 4) throw new RangeError("cpgram needs at least 4 values");
   // (less a large common value and, near the end of the range, divided by a power of two: as specPgram)
-  const u0 = centred(v0); const p0 = powerOfTwoScale(u0); const u = Math.log2(p0) > 500 ? u0.map((t) => t / p0) : u0;
+  // (a constant series has no periodogram: 0, not the rounding of its mean)
+  const u0 = v0.every((t) => t === v0[0]) ? v0.map(() => 0) : centred(v0); const p0 = powerOfTwoScale(u0); const u = Math.log2(p0) > 500 ? u0.map((t) => t / p0) : u0;
   const xm = u.reduce((a, b) => a + b, 0) / n;
   // the centred series divided by a power of two near its largest value (exact; the cumulative periodogram is a ratio):
   // the squares of the transform neither overflow nor underflow (1.32.0: NaN for x scaled by 1e300)

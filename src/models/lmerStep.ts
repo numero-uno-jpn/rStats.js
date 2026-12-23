@@ -26,7 +26,7 @@
 import { lmer, lmerInternals, type LmerOptions, type LmerResult } from "./lmer.js";
 import { lmerAnova, sameFrame } from "./lmerAnova.js";
 import { emmeans, emmSummary, contrast } from "./emmeans.js";
-import { deparseFormula, splitBarTerms, termsOf, offsetVariables } from "./formula.js";
+import { deparseFormula, formulaCalls, parseFormula, splitBarTerms, termsOf, offsetVariables } from "./formula.js";
 import { expandRandomTerms, fixedPartDesign } from "./mixedStructure.js";
 import type { DataFrame } from "./modelFrame.js";
 import { pgamma1 } from "../distributions/gamma.js";
@@ -90,6 +90,9 @@ function piecesOf(fit: LmerResult): FormulaPieces {
   };
 }
 
+/** The variable of a label factor(n) of a term, undefined for another call or a column */
+const factorOf = (label: string): string | undefined => /^(?:as\.)?factor\(([A-Za-z.][\w.]*)\)$/.exec(label)?.[1];
+
 /** The formula of the pieces with the given random-effects terms and fixed terms (identical random terms once) */
 function formulaOf(p: FormulaPieces, random: readonly string[], fixedLabels: readonly string[] = p.fixedLabels): string {
   const fixed = [...(p.fixedIntercept ? [] : ["0"]), ...fixedLabels, ...p.offsets];
@@ -116,10 +119,28 @@ interface LmFit {
   logLik: number;
 }
 
+/**
+ * The weights over all rows of the data that keep the fit's rows only (NaN: a row dropped after the calls of the formula
+ * are evaluated), where the formula has calls and the fit has dropped rows: scale(x) and poly(x, 2) depend on the rows
+ * they see, and a model on the fit's rows alone had other columns than the fit, so another REML criterion
+ */
+function rowMask(fit: LmerResult): number[] | undefined {
+  const internals = lmerInternals(fit);
+  const all = Object.values(internals.snapshot)[0]?.length ?? 0;
+  if (fit.rows.length === all) return undefined;
+  const parsed = parseFormula(fit.formula, false, true, false);
+  if (formulaCalls({ response: undefined, rhs: parsed.rhs }).size === 0) return undefined;
+  const mask = new Array<number>(all).fill(NaN);
+  fit.rows.forEach((row, i) => (mask[row] = internals.weights?.[i] ?? 1));
+  return mask;
+}
+
 /** The data and options of the refits: the fit's data at its rows, its options without start and naAction */
 function refitInputs(fit: LmerResult): { data: DataFrame; options: LmerOptions } {
   const internals = lmerInternals(fit);
   const { start: _s, naAction: _n, ...rest } = internals.options;
+  const mask = rowMask(fit);
+  if (mask !== undefined) return { data: internals.snapshot, options: { ...rest, weights: mask } };
   return { data: internals.snapshot, options: { ...rest, subset: fit.rows } };
 }
 
@@ -142,9 +163,10 @@ function finalModel(model: LmerResult, fit: LmerResult): LmerResult {
 function lmOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[], reml: boolean): LmFit {
   const internals = lmerInternals(fit);
   const rows = fit.rows;
-  const data: DataFrame = Object.fromEntries(Object.entries(internals.snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)]));
+  const mask = rowMask(fit);
+  const data: DataFrame = mask !== undefined ? internals.snapshot : Object.fromEntries(Object.entries(internals.snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)]));
   const formula = formulaOf(p, [], fixedLabels);
-  const { fixedDesign } = fixedPartDesign(formula, data, structureOptionsOf(internals.options) as never);
+  const { fixedDesign } = fixedPartDesign(formula, data, { ...structureOptionsOf(internals.options), ...(mask === undefined ? {} : { dropMask: mask }) } as never);
   const n0 = fixedDesign.x.length;
   const w = internals.weights ?? new Array<number>(n0).fill(1);
   const o = internals.offset ?? new Array<number>(n0).fill(0);
@@ -391,11 +413,13 @@ export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable
   const out: LsMeansTable = { terms: [], estimate: [], stdError: [], df: [], tValue: [], lower: [], upper: [], pValue: [], ddf, level, messages: [], warnings: [] };
   const lmerDf = ddf === "Kenward-Roger" ? "kenward-roger" : "satterthwaite";
   for (const term of which) {
-    const vars = term.split(":");
+    const labels = t.terms[t.termLabels.indexOf(term)]!.map((v) => t.variables[v]!);
+    // (the grid's variable of factor(n) is n)
+    const vars = labels.map((v) => (Object.hasOwn(internals.snapshot, v) ? undefined : factorOf(v)) ?? v);
     // (lmerTest's means are over the full grid of the factors' levels, a mean with an empty cell under it not estimable:
     // emmeans' detection of nesting from the data is switched off, as lmerTest has none)
     const grid = unreported(() => emmeans(fit, vars, { lmerDf, nesting: null }));
-    const names = grid.grid[vars[0]!]!.map((_, i) => vars.map((v) => `${v}${String(grid.grid[v]![i])}`).join(":"));
+    const names = grid.grid[vars[0]!]!.map((_, i) => vars.map((v, k) => `${labels[k]!}${String(grid.grid[v]![i])}`).join(":"));
     const g = pairwise ? unreported(() => contrast(grid, "pairwise", { adjust: "none" })) : grid;
     const s = emmSummary(g, { infer: [true, true], adjust: "none", level } as never);
     const est = (pairwise ? s.data.estimate : s.data.emmean) as number[];

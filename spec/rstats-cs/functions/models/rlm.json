@@ -180,7 +180,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "Sample | string",
-                "description": "Non-negative observation weights, or a column name.",
+                "description": "Non-negative observation weights, or a column name. A row of weight 0 is left out of the estimation (its fitted value\nand residual are given), with either `wtMethod`.",
                 "conditional": "not (method == \"MM\" and wtMethod == \"case\")",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -1320,6 +1320,20 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1720,7 +1734,9 @@
       "test/degenerate134-models2.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-robust.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/fix1492-review-models.test.ts",
+      "test/fix1492-review-robust.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-regression-robust.test.ts",

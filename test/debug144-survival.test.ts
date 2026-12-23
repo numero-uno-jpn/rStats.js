@@ -2,6 +2,7 @@
 // experiments/debug144-log.md S1-S12), each with the input that showed it.
 import { describe, expect, it } from "vitest";
 import { coxph, survdiff, survfit, survfitCoxph, survreg, survregPredict, survSplit, tmerge } from "../src/entries/tests.js";
+import { jackknifeSeRmean } from "./helpers/survfitJackknife.js";
 
 const without = <T,>(a: readonly T[], i: number): T[] => a.filter((_, k) => k !== i);
 const withValue = <T,>(a: readonly T[], i: number, v: unknown): T[] => a.map((e, k) => (k === i ? (v as T) : e));
@@ -178,10 +179,12 @@ describe("S9: survfit without the cubic and quadratic costs", () => {
     const near = (a: readonly number[], b: readonly number[]): void => a.forEach((v, k) => expect(Math.abs(v - b[k]!) / b[k]!).toBeLessThan(1e-13));
     const rc = survfit(d.time, d.status, { weights: d.weights });
     near(rc.stdErr.slice(1, 4), [0.0015972474939545392, 0.003446516114452658, 0.005058742450268787]);
-    near(rc.seRmean, [0.6540737764872635]);
+    // (seRmean of a robust curve is the jackknife since 1.49.2, not Greenwood's sum as R's: test/helpers/survfitJackknife.ts)
+    const seOf = (o: object): number => jackknifeSeRmean((weights) => survfit(d.time, d.status, { ...o, weights, robust: true }).rmean, d.weights)[0]!;
+    expect(rc.seRmean[0]! / seOf({})).toBeCloseTo(1, 6);
     const cp = survfit(d.time, d.status, { weights: d.weights, start: d.start });
     near(cp.stdErr.slice(1, 4), [0.030646739911287333, 0.06379652956596973, 0.07644441335799293]);
-    near(cp.seRmean, [1.5605006400331465]);
+    expect(cp.seRmean[0]! / seOf({ start: d.start })).toBeCloseTo(1, 6);
     expect(cp.nRisk[5]).toBe(41.35000000000001);
   });
   it("beyond 2000 rows the counting-process risk set with non-integer weights agrees with the former scan to 1e-13", () => {

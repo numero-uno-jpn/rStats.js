@@ -1279,6 +1279,20 @@
         }
       },
       {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
@@ -1804,6 +1818,7 @@
       "test/fix1492-cat-misc.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-emm.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/fix1492-review-emm.test.ts",
       "test/fix1492-review-models.test.ts",
       "test/fix1492-surv2-small.test.ts",

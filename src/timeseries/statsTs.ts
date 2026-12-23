@@ -115,7 +115,8 @@ interface DecomposeOptions {
  * Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by
  * n), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.
  * Equivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of
- * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA).
+ * n or more (one observation, too) gives a statistic and p-value of NaN (R's NA). With `fitdf` equal to `lag` no degrees
+ * of freedom are left and the p-value is 0 whatever the series, as R's: take a larger lag.
  *
  * @param x Numeric time-series observations.
  * @param options See {@link BoxTestOptions}.
@@ -383,7 +384,7 @@ function arFit(x: readonly number[], options: { method?: "yule-walker" | "burg" 
   // a given order.max truncated (R's: OLS with 0.5 fits order 0; rStats.js threw reading the fit of order 0.5) and
   // below the number of values (R's error; rStats.js limited it; experiments/fuzz1351-timeseries-arsim.json)
   if (options.orderMax !== undefined && Math.floor(options.orderMax) >= n) throw new RangeError("'order.max' must be < 'n.used'");
-  const orderMax = Math.min(options.orderMax !== undefined ? Math.floor(options.orderMax) : Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" ? 12 : Infinity, n - 1);
+  const orderMax = Math.min(options.orderMax !== undefined ? Math.floor(options.orderMax) : Math.floor(Math.min(n - 1, 10 * Math.log10(n))), method === "mle" && options.orderMax === undefined ? 12 : Infinity, n - 1);
   const pickOrder = (aic: number[]): number => { if (!useAic) return orderMax; let b = 0; for (let k = 1; k < aic.length; k++) if (aic[k]! < aic[b]!) b = k; return b; };
   // (an exact fit's -Inf is 0 and every other order Inf, as R's: OLS of a constant; experiments/
   // fuzz1351-timeseries-arsim.json)

@@ -1,0 +1,187 @@
+ [1]   7.192   9.933   3.503  -2.744  -9.420  -8.639   0.487   8.557  10.325
+[10]   4.033  -2.827  -9.359  -8.440  -2.215   8.943   9.704   4.323  -3.395
+[19]  -8.928  -7.224   0.919   8.600   9.824   2.349  -3.719  -9.805  -7.974
+[28]  -1.471   7.340  10.167   5.698  -4.442  -9.362  -7.872  -1.377   7.403
+[37]   9.355   4.280  -3.239  -8.986  -7.983  -0.253   8.515  10.306   3.650
+[46]  -5.046  -9.385  -7.050  -0.112   8.699  10.147   3.727  -3.998 -10.879
+[55]  -6.385   1.980   7.451   8.705   4.909  -4.474  -7.348  -7.858   0.690
+[64]   7.846   9.006   4.528  -6.144  -8.284  -7.665   2.173   8.294   9.039
+[73]   4.950  -5.273 -11.003  -7.527  -0.443   7.819   9.824   3.749
+## Arima 6 
+Series: ts(u, frequency = f) 
+ARIMA(1,0,0)(0,1,0)[6] 
+
+Coefficients:
+          ar1
+      0.59315
+s.e.  0.09476
+
+sigma^2 = 25.292:  log likelihood = -224.24
+AIC=452.49   AICc=452.66   BIC=457.1
+## arima 6 
+
+Call:
+arima(x = ts(u, frequency = f), order = c(1, 0, 0), seasonal = c(0, 1, 0))
+
+Coefficients:
+          ar1
+      0.59315
+s.e.  0.09476
+
+sigma^2 estimated as 24.951:  log likelihood = -224.24,  aic = 452.49
+## auto 6 
+Series: ts(u, frequency = f) 
+ARIMA(0,0,2)(0,0,2)[6] with zero mean 
+
+Coefficients:
+          ma1      ma2     sma1     sma2
+      0.92020  0.92616  1.02466  0.34730
+s.e.  0.06944  0.04876  0.11932  0.10789
+
+sigma^2 = 6.7498:  log likelihood = -191.88
+AIC=393.75   AICc=394.56   BIC=405.66
+## nsdiffs 6 
+[1] 0
+## Arima 6.2 
+Series: ts(u, frequency = f) 
+ARIMA(1,0,0)(0,1,0)[6] 
+
+Coefficients:
+          ar1
+      0.59315
+s.e.  0.09476
+
+sigma^2 = 25.292:  log likelihood = -224.24
+AIC=452.49   AICc=452.66   BIC=457.1
+## arima 6.2 
+
+Call:
+arima(x = ts(u, frequency = f), order = c(1, 0, 0), seasonal = c(0, 1, 0))
+
+Coefficients:
+          ar1
+      0.59315
+s.e.  0.09476
+
+sigma^2 estimated as 24.951:  log likelihood = -224.24,  aic = 452.49
+## auto 6.2 
+Series: ts(u, frequency = f) 
+ARIMA(0,0,2)(0,0,2)[6] with zero mean 
+
+Coefficients:
+          ma1      ma2     sma1     sma2
+      0.92020  0.92616  1.02466  0.34730
+s.e.  0.06944  0.04876  0.11932  0.10789
+
+sigma^2 = 6.7498:  log likelihood = -191.88
+AIC=393.75   AICc=394.56   BIC=405.66
+## nsdiffs 6.2 
+[1] 0
+## Arima 6.9 
+Series: ts(u, frequency = f) 
+ARIMA(1,0,0)(0,1,0)[6] 
+
+Coefficients:
+          ar1
+      0.59315
+s.e.  0.09476
+
+sigma^2 = 25.292:  log likelihood = -224.24
+AIC=452.49   AICc=452.66   BIC=457.1
+## arima 6.9 
+
+Call:
+arima(x = ts(u, frequency = f), order = c(1, 0, 0), seasonal = c(0, 1, 0))
+
+Coefficients:
+          ar1
+      0.59315
+s.e.  0.09476
+
+sigma^2 estimated as 24.951:  log likelihood = -224.24,  aic = 452.49
+## auto 6.9 
+Series: ts(u, frequency = f) 
+ARIMA(0,0,2)(0,0,2)[6] with zero mean 
+
+Coefficients:
+          ma1      ma2     sma1     sma2
+      0.92020  0.92616  1.02466  0.34730
+s.e.  0.06944  0.04876  0.11932  0.10789
+
+sigma^2 = 6.7498:  log likelihood = -191.88
+AIC=393.75   AICc=394.56   BIC=405.66
+## nsdiffs 6.9 
+[1] 0
+## Arima 7 
+Series: ts(u, frequency = f) 
+ARIMA(1,0,0)(0,1,0)[7] 
+
+Coefficients:
+           ar1
+      -0.00695
+s.e.   0.11796
+
+sigma^2 = 1.5701:  log likelihood = -119.55
+AIC=243.09   AICc=243.26   BIC=247.67
+## arima 7 
+
+Call:
+arima(x = ts(u, frequency = f), order = c(1, 0, 0), seasonal = c(0, 1, 0))
+
+Coefficients:
+           ar1
+      -0.00695
+s.e.   0.11796
+
+sigma^2 estimated as 1.5486:  log likelihood = -119.55,  aic = 243.09
+## auto 7 
+Series: ts(u, frequency = f) 
+ARIMA(0,0,0)(0,1,1)[7] 
+
+Coefficients:
+          sma1
+      -0.73361
+s.e.   0.09713
+
+sigma^2 = 0.9538:  log likelihood = -104.05
+AIC=212.11   AICc=212.28   BIC=216.69
+## nsdiffs 7 
+[1] 1
+[1] 1
+## auto NA m4 
+
+ ARIMA(2,0,2)(1,1,1)[4] with drift         : Inf
+ ARIMA(0,0,0)(0,1,0)[4] with drift         : 81.078291
+ ARIMA(1,0,0)(1,1,0)[4] with drift         : 78.052883
+ ARIMA(0,0,1)(0,1,1)[4] with drift         : Inf
+ ARIMA(0,0,0)(0,1,0)[4]                    : 97.286204
+ ARIMA(1,0,0)(0,1,0)[4] with drift         : 82.111627
+ ARIMA(1,0,0)(2,1,0)[4] with drift         : 76.53623
+ ARIMA(1,0,0)(2,1,1)[4] with drift         : 78.687914
+ ARIMA(1,0,0)(1,1,1)[4] with drift         : Inf
+ ARIMA(0,0,0)(2,1,0)[4] with drift         : 75.287764
+ ARIMA(0,0,0)(1,1,0)[4] with drift         : 77.206831
+ ARIMA(0,0,0)(2,1,1)[4] with drift         : 75.93056
+ ARIMA(0,0,0)(1,1,1)[4] with drift         : Inf
+ ARIMA(0,0,1)(2,1,0)[4] with drift         : 72.816656
+ ARIMA(0,0,1)(1,1,0)[4] with drift         : Inf
+ ARIMA(0,0,1)(2,1,1)[4] with drift         : 75.457511
+ ARIMA(0,0,1)(1,1,1)[4] with drift         : Inf
+ ARIMA(1,0,1)(2,1,0)[4] with drift         : Inf
+ ARIMA(0,0,2)(2,1,0)[4] with drift         : Inf
+ ARIMA(1,0,2)(2,1,0)[4] with drift         : Inf
+ ARIMA(0,0,1)(2,1,0)[4]                    : Inf
+
+ Best model: ARIMA(0,0,1)(2,1,0)[4] with drift         
+
+Series: ts(v, frequency = 4) 
+ARIMA(0,0,1)(2,1,0)[4] with drift 
+
+Coefficients:
+          ma1      sar1      sar2    drift
+      0.83284  -0.71676  -0.45617  0.26682
+s.e.  0.25306   0.18781   0.19957  0.03095
+
+sigma^2 = 0.57505:  log likelihood = -29.83
+AIC=69.66   AICc=72.39   BIC=76.32
+[1] ‘9.0.2’

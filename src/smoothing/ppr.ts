@@ -104,8 +104,12 @@ const normalize = (a: number[]): number[] => { const s = Math.sqrt(dot(a, a)); r
 /** Solves a small symmetric system (with a tiny ridge for safety); null when singular */
 function solve(A: number[][], b: number[]): number[] | null {
   const n = A.length;
-  const scale = Math.max(maxOf(A.map((r, i) => Math.abs(r[i]!))), 1e-300);
-  const M = A.map((r, i) => [...r.map((v, j) => v + (i === j ? 1e-10 * scale : 0)), b[i]!]);
+  const diagonal = A.map((r, i) => Math.abs(r[i]!));
+  const scale = Math.max(maxOf(diagonal), 1e-300);
+  // (the ridge in proportion to the largest diagonal element, or, for predictors of very different units, where that
+  // would swamp the small ones and lose the direction, to each its own)
+  const own = diagonal.some((v) => v > 0 && v < 1e-8 * scale);
+  const M = A.map((r, i) => [...r.map((v, j) => v + (i === j ? 1e-10 * (own ? diagonal[i]! || scale : scale) : 0)), b[i]!]);
   for (let c = 0; c < n; c++) {
     let p = c;
     for (let r = c + 1; r < n; r++) if (Math.abs(M[r]![c]!) > Math.abs(M[p]![c]!)) p = r;
@@ -156,11 +160,14 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
   let X: number[][], y: number[], xNames: string[];
   // (dataUsage, 1.46.0: the rows of the data the model frame leaves out; the matrix form takes no missing value)
   let usage: DataUsage;
+  let keptRows: { rows: readonly number[]; total: number } | undefined;
   if (typeof xIn === "string") {
     const parsed = parseFormula(xIn);
     rejectOffsets(parsed.rhs, "ppr");
     const { value: d, sink } = frameUsage(() => design(parsed, yIn as DataFrame, {}));
-    usage = fitUsage(d.frame.rows, sink.nInput < 0 ? d.frame.rows.length : sink.nInput, sink);
+    const total = sink.nInput < 0 ? d.frame.rows.length : sink.nInput;
+    usage = fitUsage(d.frame.rows, total, sink);
+    keptRows = { rows: d.frame.rows, total };
     if (d.y === undefined) throw new RangeError("ppr: the formula has no response");
     const keep = d.colNames.map((_, j) => j).filter((j) => d.colNames[j] !== "(Intercept)");
     X = d.x.map((r) => keep.map((j) => r[j]!));
@@ -186,7 +193,9 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
   const span0 = options.span ?? 0, span = span0 <= 0 ? 0 : Math.min(1, span0);
   const method = options.smMethod ?? "supsmu";
   if (method !== "supsmu" && method !== "spline" && method !== "gcvspline") throw new RangeError(`ppr: 'sm.method' should be one of "supsmu", "spline", "gcvspline"`);
-  const w0 = options.weights ?? new Array<number>(n).fill(1);
+  let w0 = options.weights ?? new Array<number>(n).fill(1);
+  // (a formula's rows with a missing value are left out with their weights, as loess)
+  if (keptRows !== undefined && w0.length === keptRows.total && n < keptRows.total) w0 = keptRows.rows.map((i) => w0[i]!);
   if (w0.length !== n) throw new RangeError("ppr: 'weights' must have one value per case");
   if (w0.some((v) => !(v >= 0))) throw new RangeError("ppr: 'weights' must be non-negative");
   const wsum = w0.reduce((a, b) => a + b, 0);

@@ -997,6 +997,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-cat.test.ts",
       "test/guide03.test.ts",
       "test/ordinal125.test.ts",
       "test/ordinal125edge.test.ts"

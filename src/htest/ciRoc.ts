@@ -91,8 +91,12 @@ export interface CiThresholdsResult extends DataUsageResult {
   warnings: string[];
 }
 
-/** seq(0, 1, 0.1) as R computes it */
-const TENTHS = Array.from({ length: 11 }, (_, i) => i * 0.1);
+/**
+ * 0, 0.1, ..., 1, each the double nearest to the decimal. (R's seq(0, 1, 0.1) is i * 0.1, whose 0.3, 0.6 and 0.7 are
+ * 0.30000000000000004, ...: beyond the curve's points at 3, 6 and 7 tenths, so that the bottom of the vertical step was
+ * read there and not its top, 1.49.2)
+ */
+const TENTHS = Array.from({ length: 11 }, (_, i) => i / 10);
 
 /** The bootstrap loop shared by the three functions: `value` reads the replicate's curve, one array of numbers per replicate */
 function bootstrap(

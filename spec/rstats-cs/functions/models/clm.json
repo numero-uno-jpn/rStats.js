@@ -404,7 +404,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit.",
+    "summary": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit. Covariates of\n`scale` and `nominal` far from 0 for their spread are centred likewise. With a numeric `nominal` variable the fit is\ninvalid (`convergence` −3) when the thresholds are out of order both at the value 0 of the variable, R's test, and at a\nrow of the data: a change of the variable's origin alone does not make a fit invalid (in R it does).",
     "details": [
       "Without options the link is logit (proportional odds model) and the thresholds are flexible; scale and nominal effects are absent unless given.",
       "The levels of the response factor, in order, give the category order; the levels option sets it explicitly.",
@@ -1838,6 +1838,7 @@
       "test/fitState.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-emm.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/fix1492-review-emm.test.ts",
       "test/fix1492-review-formula.test.ts",
       "test/fix1492-surv2-clm.test.ts",

@@ -274,11 +274,18 @@ function probSampleNoReplace(prob: Float64Array, k: number): number[] {
       mass += p[j]!;
       if (rT <= mass) break;
     }
+    // (past the sum of the weights left by rounding: the last positive one, never an element of weight 0)
+    while (j > 0 && p[j] === 0) j--;
     out[i] = perm[j]!;
     totalMass -= p[j]!;
     for (let t = j; t < n1; t++) {
       p[t] = p[t + 1]!;
       perm[t] = perm[t + 1]!;
+    }
+    // a small remainder of the subtractions is mostly their rounding error: the weights left are summed again
+    if (totalMass < 1e-6) {
+      totalMass = 0;
+      for (let t = 0; t < n1; t++) totalMass += p[t]!;
     }
   }
   return out;

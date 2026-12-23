@@ -139,6 +139,11 @@ htestSuite({
   },
 });
 
+// Venkatraman's tests with ties: the values are checked in test/fix1492-review-roc.test.ts; here the random stream is
+// pROC's in every case, and the statistic and p-value are in the cases without ties
+const TIES = "1.49.2 (design): with tied values pROC ranks them in the order of the rows, so that E and p depend on that order; rStats.js cuts between the distinct values only (experiments/fix1492/J4/06-venkatraman-size.txt)";
+const hasTies = (a: HTestCase["args"]): boolean => curves(a).some((r) => { const v = [...r.controls, ...r.cases]; return new Set(v).size < v.length; });
+
 htestSuite({
   name: "rocTestBoot",
   call: (a) => {
@@ -159,8 +164,10 @@ htestSuite({
   // the unpaired Venkatraman cases of unequal sizes: pROC's pooled proportion of cases (D1067); their statistic
   // and p-value are checked with pROC's proportion below, the right ones in rocVenkatraman's reference
   substitute: (c) => {
-    if (strOrNull(c.args.method) !== "venkatraman" || c.args.controls1 === undefined) return undefined;
+    if (strOrNull(c.args.method) !== "venkatraman") return undefined;
     const { statistic: _s, pValue: _p, ...rest } = c.expected;
+    if (hasTies(c.args)) return { expected: rest, reason: TIES };
+    if (c.args.controls1 === undefined) return undefined;
     return { expected: rest, reason: "pROC's pooled proportion of cases (m1 + m2)/(2 N1) (D1067)" };
   },
 });
@@ -176,10 +183,12 @@ htestSuite({
     const t = rocTest(r1, r2, { method: "venkatraman", ...options(a) });
     return { ...t, next: runif(1)[0]! };
   },
-  // 1.47.0 (D1523): a permutation whose E ties the observed one exactly counts as at least as extreme; pROC's sums
-  // put such a tie a bit either side (case 16: its p 0.60 misses one tie, rStats.js 0.61)
-  knownDifference: (args, field, expected, actual) =>
-    field === "pValue" && Math.abs(actual - expected - 1 / arg.num(args.bootN)!) < 1e-12 ? "D1523: an exact tie of E counted by rStats.js, not by pROC's rounding" : undefined,
+  // (D1523, a permutation whose E ties the observed one, was of case 16, which has tied values: TIES)
+  substitute: (c) => {
+    if (!hasTies(c.args)) return undefined;
+    const { statistic: _s, pValue: _p, ...rest } = c.expected;
+    return { expected: rest, reason: TIES };
+  },
   tolerance: 1e-13,
 });
 
@@ -187,7 +196,7 @@ describe("Venkatraman's unpaired test with pROC's pooled proportion", () => {
   it("reproduces R's statistic, p-value and random stream", () => {
     const read = (name: string): HTestCase[] =>
       (JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8")) as { cases: HTestCase[] }).cases;
-    let checked = 0;
+    let checked = 0, untied = 0;
     for (const c of [...read("rocVenkatraman"), ...read("rocTestBoot")]) {
       const a = c.args;
       if (a.controls1 === undefined || c.expected.statisticName !== "E") continue;
@@ -200,11 +209,16 @@ describe("Venkatraman's unpaired test with pROC's pooled proportion", () => {
       setSeed(arg.num(a.seed)!);
       const t = venkatramanUnpaired(v1, k1, v2, k2, bootN, (r1.cases.length + r2.cases.length) / (2 * v1.length));
       expect(runif(1)[0]).toBe(Number(c.expected.next));
-      expect(Math.abs(t.statistic - Number(c.expected.statistic))).toBeLessThan(1e-15);
-      expect(t.exceed / bootN).toBeCloseTo(Number(c.expected.pValue), 14);
+      // (with ties the statistic is not pROC's: TIES)
+      if (!hasTies(a)) {
+        expect(Math.abs(t.statistic - Number(c.expected.statistic))).toBeLessThan(1e-15);
+        expect(t.exceed / bootN).toBeCloseTo(Number(c.expected.pValue), 14);
+        untied++;
+      }
       checked++;
     }
     expect(checked).toBe(10);
+    expect(untied).toBeGreaterThan(0);
   });
 });
 

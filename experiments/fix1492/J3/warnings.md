@@ -1,0 +1,7 @@
+- mediate, error: "mediate: 'log(M)' is not finite at a simulated value of 'M' (a normal mediator model also gives values outside the range of log or sqrt: model the transformed mediator)" (new; also "... at the values set")
+- sobelTest, mediationMonteCarlo, moderatedMediation, error: "the outcome model has the term 'M:C' besides 'M': the coefficient of 'M', which <function> takes for its effect, is then the effect at 0 of the other variables only; use mediate" (extended to every interaction)
+- mediationMonteCarlo, error: "method \"monteCarlo\" does not take the term '...' of the ... model (its effects would be left out); use method \"mediate\"" (changed)
+- simSlopes, johnsonNeyman, errors (new): "the model has an offset of 'X': its coefficient is not the slope"; "the slope of 'X' depends on 'X' itself through the term '...': the model has no single slope"; "the slope of 'X' cannot be evaluated through the term '...'"; "cannot hold '...' of the term '...' at one value: make the term a column of 'data' and refit"; "the data do not give the model's columns (pass the data it was fitted on)"
+- johnsonNeyman, error (new): "the Johnson-Neyman interval needs a slope that is a line in the moderator, and a term of the model curves it (simSlopes with johnsonNeyman: false gives the slopes)"
+- simulateLmer, error (new here, as simulateGlmer): "newdata must have the column 'w' (the prior weights)"
+- lmer, glmer: "boundary (singular) fit: see help('isSingular')" is no longer given or withheld by the unit of a covariate.

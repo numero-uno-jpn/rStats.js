@@ -15,7 +15,8 @@
 //   surface is "direct" (Choice 1: R's two-dimensional interpolation is not reproduced).
 // - The statistics are exact (Choice 2): the operator L of the fitted values, trace.hat = tr(L), one.delta =
 //   tr((I - L)'(I - L)), two.delta = tr(((I - L)'(I - L))^2), enp = one.delta + 2 trace.hat - n, s = sqrt(sum(w r^2) /
-//   one.delta). R's default approximates the deltas (Cleveland and Grosse 1991; up to 14% off for small spans).
+//   one.delta). With unequal prior weights the deltas are those of W^(1/2) L W^(-1/2) (weightedDeltas), so that s is that
+//   of the weighted regression; R's are of L itself. R's default approximates the deltas (Cleveland and Grosse 1991; up to 14% off for small spans).
 // - family "symmetric": `iterations` - 1 rounds of biweight robustness weights (1 - (r / 6m)^2)^2, m = median |r|; the
 //   statistics are those of the first (Gaussian) operator, as R; s from Cleveland's pseudovalues (approximate:
 //   R's rule not found, Choice 10).
@@ -25,7 +26,7 @@ import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
 import { pf } from "../distributions/f.js";
 import { type NaActionOptions, type NaActionResult, finishNaAction, naActionOption } from "../models/naAction.js";
-import { maxOf, minOf } from "../internal/extremes.js";
+import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { inheritUsage } from "../internal/dataUsage.js";
 import { attachUsage, rowUsage } from "../internal/dataUsage.js";
 import { formulaMissing } from "../models/naFail.js";
@@ -103,13 +104,13 @@ export interface LoessResult extends NaActionResult {
   fitted: number[];
   /** The residuals y - fitted. */
   residuals: number[];
-  /** The equivalent number of parameters, one.delta + 2 traceHat - n. */
+  /** The equivalent number of parameters, tr(L'L) (one.delta + 2 traceHat - n without weights). */
   enp: number;
   /** The residual standard error. */
   s: number;
-  /** tr((I - L)'(I - L)) (exact). */
+  /** tr((I - L)'(I - L)) (exact); with unequal prior weights W of W^(1/2) L W^(-1/2). */
   oneDelta: number;
-  /** tr(((I - L)'(I - L))^2) (exact). */
+  /** tr(((I - L)'(I - L))^2) (exact), with weights as oneDelta. */
   twoDelta: number;
   /** The trace of the hat matrix L. */
   traceHat: number;
@@ -263,9 +264,9 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
   return { v: row(e), s: row(de) };
 }
 
-/** The local fit at x0 (original units) with the weights `extra` (prior times robustness): value and slope operators */
-function localFit(m: Model, x0: readonly number[], extra: readonly number[]): LocalOps {
-  const { n, xs, x, scale, distVars, span, degree } = m;
+/** The tricube weights of the observations in the neighbourhood of x0 times `extra` */
+function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]): number[] {
+  const { n, xs, scale, distVars, span } = m;
   const x0s = x0.map((v, j) => v / scale[j]!);
   const d = xs.map((r) => {
     // one predictor: |difference|, the same as the square root of its square where that stays in range
@@ -282,11 +283,32 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): Lo
     const dmax = maxOf(d);
     h = dmax * span ** (1 / Math.max(1, distVars.length));
   }
-  const wts = d.map((di, i) => {
+  return d.map((di, i) => {
     if (!(h > 0)) return di === 0 ? extra[i]! : 0;
     const u = di / h;
     return u < 1 ? (1 - u ** 3) ** 3 * extra[i]! : 0;
   });
+}
+
+/** The median of y in the neighbourhood of x0, weighted (NaN without an observation there) */
+function localMedian(m: Model, x0: readonly number[], y: readonly number[]): number {
+  const wts = kernelWeights(m, x0, m.w);
+  const order = wts.flatMap((v, i) => (v > 0 ? [i] : [])).sort((a, b) => y[a]! - y[b]!);
+  const half = order.reduce((a, i) => a + wts[i]!, 0) / 2;
+  let sum = 0;
+  for (let k = 0; k < order.length; k++) {
+    sum += wts[order[k]!]!;
+    // (exactly half the weight on each side: the mean of the two, so that neither of a pair is taken as the centre)
+    if (sum === half && k + 1 < order.length) return midpoint(y[order[k]!]!, y[order[k + 1]!]!);
+    if (sum >= half) return y[order[k]!]!;
+  }
+  return NaN;
+}
+
+/** The local fit at x0 (original units) with the weights `extra` (prior times robustness): value and slope operators */
+function localFit(m: Model, x0: readonly number[], extra: readonly number[]): LocalOps {
+  const { n, x, degree } = m;
+  const wts = kernelWeights(m, x0, extra);
   const rows: number[] = [];
   for (let i = 0; i < n; i++) if (wts[i]! > 0) rows.push(i);
   const value = new Array<number>(n).fill(0), slope = new Array<number>(n).fill(0);
@@ -375,6 +397,26 @@ function interpRow(vert: { v: number[]; ops: LocalOps[] }, x: number): number[] 
   const A = vert.ops[c]!, B = vert.ops[c + 1]!;
   if ((A.empty === true && (h0 !== 0 || h1 !== 0)) || (B.empty === true && (h2 !== 0 || h3 !== 0))) return null;
   return A.value.map((_, i) => h0 * A.value[i]! + h1 * A.slope[i]! + h2 * B.value[i]! + h3 * B.slope[i]!);
+}
+
+/**
+ * one.delta and two.delta for unequal prior weights: E(sum w_i r_i^2) = sigma^2 tr(M) where the i-th observation has the
+ * variance sigma^2 / w_i, M = (I - A)'(I - A) and A = W^(1/2) L W^(-1/2) on the observations of positive weight. (R's
+ * are those of L itself, so that its s of a weighted straight line is not lm's: not imitated)
+ */
+function weightedDeltas(L: readonly (readonly number[])[], w: readonly number[]): [number, number] {
+  const rows = w.flatMap((v, i) => (v > 0 ? [i] : []));
+  const B = rows.map((i) => rows.map((j) => (i === j ? 1 : 0) - L[i]![j]! * Math.sqrt(w[i]! / w[j]!)));
+  let one = 0, two = 0;
+  for (let i = 0; i < rows.length; i++) {
+    for (let j = i; j < rows.length; j++) {
+      let m = 0;
+      for (const b of B) m += b[i]! * b[j]!;
+      if (i === j) { one += m; two += m * m; }
+      else two += 2 * m * m;
+    }
+  }
+  return [one, two];
 }
 
 function parseFormula(formula: string, data: Record<string, readonly (number | null)[]>): { x: number[][]; y: number[]; names: string[]; rows: number[]; total: number } {
@@ -473,12 +515,14 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const parametric = new Set(options.parametric ?? []);
   if (parametric.size >= p) throw new RangeError("specified parametric for all predictors");
   const distVars = Array.from({ length: p }, (_, j) => j).filter((j) => !parametric.has(j));
-  // span from enp.target: span = 1.2 k / target (k the local parameters: 3 for degree 2 and 2 for degree 1 in one predictor)
+  // span from enp.target: span = 1.2 k / target (k the local parameters: 3 for degree 2 and 2 for degree 1 in one predictor;
+  // a dropped square is none of them, as R)
   let span = options.span ?? 0.75;
   if (options.enpTarget !== undefined) {
     if (options.span !== undefined) warnings.push("both 'span' and 'enp.target' specified: 'span' will be used");
     else {
-      const k = degree === 0 ? 1 : degree === 1 ? p + 1 : ((p + 1) * (p + 2)) / 2;
+      const dropped = new Set(options.dropSquare ?? []).size;
+      const k = degree === 0 ? 1 : degree === 1 ? p + 1 : ((p + 1) * (p + 2)) / 2 - dropped;
       span = (1.2 * k) / options.enpTarget;
     }
   }
@@ -546,11 +590,21 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     const abs = r.map(Math.abs).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
     const med = medianOfSorted(abs);
     // half or more of the points are fitted exactly (up to rounding): the bisquare has no scale, and every weight would
-    // be 0 (the fit became 0) or decided by rounding residue. The fit reached is kept, as lowess does
-    if (med <= 8 * Number.EPSILON * yScale || 6 * med < 1e-7 * (abs.reduce((a, b) => a + b, 0) / abs.length)) break;
-    robust = r.map((v) => {
-      // (a point without an estimate keeps the weight 1)
-      if (Number.isNaN(v)) return 1;
+    // be 0 (the fit became 0) or decided by rounding residue. The fit reached is kept, as lowess does. (Exactly:
+    // residuals of rounding size against the terms of their own fits. The median is also small beside the largest y
+    // or the mean residual where a single y is 1e8 times the others, and that outlier is what the iterations are for)
+    if (med <= 8 * Number.EPSILON * yScale || 6 * med < 1e-7 * (abs.reduce((a, b) => a + b, 0) / abs.length)) {
+      const relative = r.flatMap((v, i) => {
+        if (Number.isNaN(v)) return [];
+        const terms = cur.L[i]!.reduce((s, l, j) => s + Math.abs(l * Y[j]!), Math.abs(Y[i]!));
+        return [v === 0 ? 0 : Math.abs(v) / terms];
+      }).sort((a, b) => a - b);
+      if (medianOfSorted(relative) <= 1e-10) break;
+    }
+    robust = r.map((v0, i) => {
+      // (a point without an estimate, all its neighbours weighted 0 beside a gross outlier, is judged by its distance
+      // from the median of its neighbourhood: the outlier stays out and the others come back)
+      const v = Number.isNaN(v0) ? Y[i]! - localMedian(model, X[i]!, Y) : v0;
       const u = v / (6 * med);
       return Math.abs(u) < 1 ? (1 - u * u) ** 2 : 0;
     });
@@ -562,7 +616,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const residuals = Y.map((v, i) => v - fitted[i]!);
   // the statistics of the first (Gaussian) operator
   const stats = options.statistics ?? "approximate";
-  let traceHat = 0, oneDelta = 0, twoDelta = 0;
+  let traceHat = 0, oneDelta = 0, twoDelta = 0, unweighted = 0;
   if (stats !== "none") {
     const L = first.L;
     for (let i = 0; i < n; i++) traceHat += L[i]![i]!;
@@ -593,6 +647,8 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
         twoDelta += mij * mij;
       }
     }
+    unweighted = oneDelta;
+    if (w.some((v) => v !== w[0])) [oneDelta, twoDelta] = weightedDeltas(L, w);
   }
   let s: number;
   if (stats === "none") s = Infinity;
@@ -610,7 +666,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     s = c6 === 0 ? 0 : Math.sqrt(psi.reduce((a, v, i) => (w[i] === 0 || Number.isNaN(v) ? a : a + w[i]! * (cc * v * c6) ** 2), 0) / oneDelta);
   }
   const out: LoessResult = {
-    fitted, residuals, enp: stats === "none" ? -n : oneDelta + 2 * traceHat - n, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
+    fitted, residuals, enp: stats === "none" ? -n : unweighted + 2 * traceHat - n, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
   };
   out.loessState = { model: { ...model, dropSquare: [...model.dropSquare] }, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), family, centre };
   // (dataUsage, 1.46.0: the rows of the vectors, or of the data with the formula's columns as the reasons)
@@ -632,8 +688,8 @@ export interface PredictLoessOptions {
 /**
  * Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's
  * `predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard
- * errors s ||l|| (l the operator row of the prediction), the residual scale and the degrees of freedom one.delta^2 /
- * two.delta.
+ * errors s sqrt(sum l_i^2 / w_i) (l the operator row of the prediction, w the prior weights: an observation has the
+ * variance s^2 / w_i), the residual scale and the degrees of freedom one.delta^2 / two.delta.
  *
  * @example
  * ```ts
@@ -683,7 +739,7 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
     fit: rows.map((r) => (r === null ? NaN : r.reduce((s, l, i) => s + l * y[i]!, 0))),
   };
   if (options.se === true) {
-    out.se = rows.map((r) => (r === null ? NaN : fit.s * Math.sqrt(r.reduce((s, l) => s + l * l, 0))));
+    out.se = rows.map((r) => (r === null ? NaN : fit.s * Math.sqrt(r.reduce((s, l, i) => (l === 0 ? s : s + (l * l) / model.w[i]!), 0))));
     out.residualScale = fit.s;
     out.df = fit.oneDelta ** 2 / fit.twoDelta;
   }
@@ -698,7 +754,7 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
 export interface AnovaLoessResult extends DataUsageResult {
   /** The equivalent number of parameters of each model. */
   enp: number[];
-  /** The residual sums of squares. */
+  /** The residual sums of squares (weighted by the prior weights). */
   rss: number[];
   /** F of each model against the one before (NaN in the first row). */
   fValue: number[];
@@ -728,7 +784,11 @@ export interface AnovaLoessResult extends DataUsageResult {
  */
 export function anovaLoess(...fits: LoessResult[]): AnovaLoessResult {
   if (fits.length < 2) throw new RangeError("no models to compare");
-  const rss = fits.map((f) => f.residuals.reduce((a, r) => a + r * r, 0));
+  // (weighted, as s: an observation of weight 0 has no part, also where it has no estimate)
+  const rss = fits.map((f) => {
+    const w = f.loessState?.model.w;
+    return f.residuals.reduce((a, r, i) => (w?.[i] === 0 ? a : a + (w?.[i] ?? 1) * r * r), 0);
+  });
   const fValue = [NaN], pValue = [NaN];
   for (let i = 1; i < fits.length; i++) {
     let a = i - 1, b = i;
@@ -794,6 +854,6 @@ export function loessSmooth(x: readonly number[], y: readonly number[], options:
   const fit = loess(x, y, { span: options.span ?? 2 / 3, degree: options.degree ?? 1, family: options.family ?? "symmetric" });
   const m = Math.ceil(options.evaluation ?? 50); // (a fraction rounded up, as seq(length.out))
   const lo = minOf(x), hi = maxOf(x);
-  const grid = Array.from({ length: m }, (_, i) => (m === 1 ? lo : lo + ((hi - lo) * i) / (m - 1)));
+  const grid = Array.from({ length: m }, (_, i) => (m === 1 ? lo : i === m - 1 ? hi : Math.min(lo + ((hi - lo) * i) / (m - 1), hi))); // (lo + (hi - lo) can round above hi)
   return { x: grid, y: predictLoess(fit, grid).fit };
 }
