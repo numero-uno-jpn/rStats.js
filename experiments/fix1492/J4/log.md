@@ -62,3 +62,4 @@ R: 01 to 05 (.R, .txt). Simulation: 06-venkatraman-size (.mts, .txt).
 - lmer/glmer random slopes far from 0 (the fault of C1): not checked.
 - spec/rstats-cs/functions/numerics/nlminb.json named the removed test/zz-d.test.ts, so that spec:validate failed at the
   base commit; regenerated. Regenerating also changes about 60 contracts of other blocks: not included.
+- test/specLocales.test.ts: "stale emmeans jointTests:options:help". The English help of jointTests was changed by another block and its locale entry not synchronised (it shows once the UI manifest is regenerated, which is not tracked). Not of this block; needs `locales.mjs --sync` and translations.
