@@ -1,0 +1,4 @@
+[
+  {"item": "A6", "severity": "medium", "area": "models", "en": "geeSummary: the p-values were 2 (1 - pnorm(|z|)), exactly 0 beyond z of about 8.3 and with few digits before."},
+  {"item": "A7", "severity": "low", "area": "models", "en": "polrConfint (profile likelihood): NaN limits for a covariate whose values are above about 1e20."}
+]

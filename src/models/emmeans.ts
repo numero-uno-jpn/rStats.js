@@ -676,6 +676,27 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
 
 const POLY_NAMES = ["linear", "quadratic", "cubic", "quartic"];
 
+/**
+ * The orthogonal polynomial of degree d on k equally spaced points in its smallest integers, exactly, by the recurrence
+ * of the discrete Chebyshev polynomials, (n + 1) t[n+1](x) = (2n + 1) (2x - k + 1) t[n](x) - n (k^2 - n^2) t[n-1](x);
+ * undefined where the largest is above 1e9
+ */
+function exactPolynomial(k: number, d: number): number[] | undefined {
+  const N = BigInt(k);
+  let before = Array.from({ length: k }, () => 0n);
+  let t = Array.from({ length: k }, () => 1n);
+  for (let n = 0n; n < BigInt(d); n++) {
+    const next = t.map((v, x) => ((2n * n + 1n) * (2n * BigInt(x) - N + 1n) * v - n * (N * N - n * n) * before[x]!) / (n + 1n));
+    before = t;
+    t = next;
+  }
+  const size = (v: bigint): bigint => (v < 0n ? -v : v);
+  let divisor = 0n;
+  for (const v of t) for (let a = size(v), b = divisor; ; [a, b] = [b, a % b]) if (b === 0n) { divisor = a; break; }
+  const out = t.map((v) => Number(v / divisor));
+  return out.every((v) => Math.abs(v) <= 1e9) ? out : undefined;
+}
+
 /** Orthogonal polynomial coefficients for k equally spaced levels, scaled to the smallest integers (log 2.1) */
 export function polyCoefficients(k: number): { K: number[][]; names: string[] } {
   const K: number[][] = [];
@@ -697,8 +718,9 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
     basis.push(u);
     // (a polynomial of high degree with entries far below the others has no small integers: it stays at length 1;
     // dividing by the smallest entry, or zeroing the tiny ones, gave a vector that is no contrast)
+    // unless its exact integers are moderate (k = 23, degree 22: the binomial coefficients)
     if (u.some((t) => Math.abs(t) > 1e-13 && Math.abs(t) < 1e-6)) {
-      K.push(u);
+      K.push(exactPolynomial(k, d) ?? u);
       continue;
     }
     // the integer version: divide by the smallest non-zero magnitude, then the smallest multiplier giving integers

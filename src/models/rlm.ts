@@ -577,8 +577,12 @@ function majorityExactResiduals(x: readonly (readonly number[])[], y: readonly n
  const median = (v: number[]): number => v.sort((a, b) => a - b)[Math.floor(v.length / 2)]!;
  const centre = median([...y]);
  const spread = median(y.map((v) => Math.abs(v - centre)));
+ // a response of 0 has no size of its own (its fitted value is only the rounding left, so the row was never exact and
+ // the iterations never ended): that of the middle one of the others
+ const others = y.filter((v) => v !== 0).map(Math.abs);
+ const typical = others.length > 0 ? median(others) : 0;
  return y.map((value, i) => {
-   const size = Math.max(Math.abs(value), Math.abs(fitted[i]!), Number.MIN_VALUE);
+   const size = Math.max(value === 0 ? typical : Math.abs(value), Math.abs(fitted[i]!), Number.MIN_VALUE);
    const tolerance = Math.min(64 * Number.EPSILON * size, Math.max(4 * Number.EPSILON * size, 1e-9 * spread));
    return Math.abs(value - fitted[i]!) <= tolerance;
  });

@@ -1356,17 +1356,17 @@ export function glmnetPredict(
       return type === "response" ? probabilities : eta;
     }));
   }
+  if (type === "nonzero") return values.map(s => {
+    const result = interpolate(fit, s), indices: number[] = [];
+    for (let j = 0; j < result.beta.length; j++) if (result.beta[j] !== 0) indices.push(j + 1);
+    return indices;
+  });
   // a fit with an offset cannot predict without the offset of the new rows (R's predict.glmnet asks for newoffset)
   if (options.offset === undefined && fit.model.offset.some((v) => v !== 0)) {
     throw new RangeError("the fit used an offset: give the offset of the rows of newx (option offset)");
   }
   const offset = options.offset ?? new Array<number>(newx.length).fill(0);
   if (offset.length !== newx.length) throw new RangeError("offset length must match newx");
-  if (type === "nonzero") return values.map(s => {
-    const result = interpolate(fit, s), indices: number[] = [];
-    for (let j = 0; j < result.beta.length; j++) if (result.beta[j] !== 0) indices.push(j + 1);
-    return indices;
-  });
   return values.map(s => {
     const result = interpolate(fit, s);
     return newx.map((row, i) => {

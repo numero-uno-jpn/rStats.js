@@ -267,7 +267,7 @@ function selfStartCall(formula: string): { model: string; inputs: string[]; cano
 // The generic starting values of the self-starting models, from the predictor x and the response y (1.31.0: they
 // were called with x and y swapped, which went unnoticed while both had about the same range; the floors are relative
 // to the data's scale, so that the start follows x and y scaled by any power of ten)
-function initialValue(name: string, x: number[], y: number[]): number {
+function initialValue(name: string, x: number[], y: number[], model?: string): number {
   const ymin = minOf(y), ymax = maxOf(y), xMin = minOf(x), xMax = maxOf(x);
   const range = xMax - xMin > 0 ? xMax - xMin : Math.max(Math.abs(xMax), Number.MIN_VALUE);
   const lower = name.toLowerCase();
@@ -281,8 +281,9 @@ function initialValue(name: string, x: number[], y: number[]): number {
     return Math.abs(x[best]!) > 0 ? Math.abs(x[best]!) : 1e-6 * range;
   }
   if (name === "xmid" || name === "c0") return (xMin + xMax) / 2;
-  // (a logistic that falls has a negative scal: with the sign of a rise the iterations failed, 1.49.2)
-  if (name === "scal") return (linearTrend(x, y)?.slope ?? 0) < 0 ? -range / 4 : range / 4;
+  // (an SSlogis that falls has a negative scal: with the sign of a rise the iterations failed, 1.49.2; SSfpl falls with
+  // A > B and a positive scal, A being the asymptote at small x)
+  if (name === "scal") return model !== "SSfpl" && (linearTrend(x, y)?.slope ?? 0) < 0 ? -range / 4 : range / 4;
   // the rates (as their logs) and b3 fit data whose x spans about 9.5 (11.75 for SSbiexp, 23.75 for SSfol's time):
   // they move with the scale of x, so that the start has the same shape whatever the unit of x (1.31.0)
   const logRate = (value: number, reference: number): number => value - Math.log(range / reference);
@@ -810,7 +811,7 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   const startX = column(data, startPredictor ?? parsed.response);
   const complete = rawY.map((v, i) => Number.isFinite(v) && Number.isFinite(startX[i]!));
   const startXs = startX.filter((_, i) => complete[i]), startYs = rawY.filter((_, i) => complete[i]);
-  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(canonicalOf(name), startXs, startYs));
+  let start = options.start ? parameterNames.map(name => options.start![name]!) : parameterNames.map(name => initialValue(canonicalOf(name), startXs, startYs, ssCall?.model));
   if (!options.start && /\bSSmicmen\s*\(/.test(formula)) {
     const predictorName = startPredictor;
     if (predictorName) {

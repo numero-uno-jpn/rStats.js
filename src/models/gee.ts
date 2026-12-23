@@ -999,7 +999,7 @@ export function geeSummary(fit: GeeResult, options: Record<string, never> = {}):
   const values = fit.coefficients.map((estimate, i) => {
     const se = Math.sqrt(fit.covariance[i]![i]!);
     const z = estimate / se;
-    return [estimate, se, z * z, 2 * (1 - (pnorm(Math.abs(z)) as number))];
+    return [estimate, se, z * z, 2 * (pnorm(-Math.abs(z)) as number)];
   });
   return reported("geeSummary", { rows: fit.columnNames, columns: ["Estimate", "Std. Error", "Wald", "Pr(>|W|)"],
     values, scale: fit.scale, correlation: { rows: fit.alpha.map((_, i) => "alpha" + (i + 1)), estimate: fit.alpha.slice() },

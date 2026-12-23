@@ -1153,7 +1153,8 @@ function profileEndpoint(
   // not from a Newton step at the singular point.
   const centreValue = { x: estimate, g: -target, r: 0, score: 0 };
   let inside = centreValue;
-  let distance = Math.max(Math.abs(target) * standardError, standardError, 1e-6);
+  // (no floor in the units of the covariate: with 1e20 times the covariate it was 1e14 standard errors away)
+  let distance = Math.max(Math.abs(target) * standardError, standardError) || 1e-6;
   let outside = evaluate(estimate + Math.sign(target) * distance);
   for (let iteration = 0; iteration < 60 && (outside === null || inside.g * outside.g > 0); iteration++) {
     distance *= 2;

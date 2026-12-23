@@ -548,6 +548,7 @@ function testColumns(rows: readonly Row[], test: "F" | "Chisq", adding: boolean,
   const base = none.fit!;
   const statistic = [NaN];
   const pValue = [NaN];
+  const exactBelow = isGlmFit(base) ? NaN : logRss({ ...base, rss: NaN, residuals: base.y }) + 2 * Math.log(Number.EPSILON);
   for (const r of rows.slice(1)) {
     const big = adding ? r : none;
     let change = Math.abs(r.deviance - none.deviance);
@@ -557,6 +558,12 @@ function testColumns(rows: readonly Row[], test: "F" | "Chisq", adding: boolean,
     if (!isGlmFit(base) && !(scale > 0) && [r.deviance, none.deviance].some((v) => !Number.isFinite(v) || v < 2 ** -900)) {
       change = Math.abs(Math.expm1(r.logDev - none.logDev));
       residual = Math.exp(big.logDev - none.logDev);
+      // an exact fit: its residual sum of squares is 0 up to rounding, so F is Inf, or NaN where the smaller fit is
+      // exact too (the ratio of two rounding errors gave F = 1)
+      if (big.logDev < exactBelow) {
+        residual = 0;
+        change = (adding ? none : r).logDev < exactBelow ? 0 : 1;
+      }
     }
     let s: number;
     let p: number;
