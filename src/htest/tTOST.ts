@@ -225,8 +225,9 @@ export function pairSpread(a: readonly number[], b: readonly number[], s1: numbe
   if (s1 <= near && flat(a)) s1 = 0;
   if (s2 <= near && flat(b)) s2 = 0;
   if (sdif <= near && flat(a.map((u, i) => u - b[i]!))) sdif = 0;
-  // 1 - r = (sdif² - (s1 - s2)²) / (2 s1 s2)
-  let oneMinusR = ((sdif - (s1 - s2)) * (sdif + (s1 - s2))) / (2 * s1 * s2);
+  // 1 - r = (sdif² - (s1 - s2)²) / (2 s1 s2); undefined for a constant x or y, where the quotient by 0 was NaN or
+  // ±Infinity by the last bit of sdif (a resample of bootTTOST then counted in one unit and not in another)
+  let oneMinusR = s1 === 0 || s2 === 0 ? NaN : ((sdif - (s1 - s2)) * (sdif + (s1 - s2))) / (2 * s1 * s2);
   if (s1 > 0 && s2 > 0 && !(oneMinusR > 1e-6 && oneMinusR < 2 - 1e-6)) {
     // on a line: every point's cross product with the point farthest from the first is 0 up to rounding
     let j = 0;
