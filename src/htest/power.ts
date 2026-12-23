@@ -59,42 +59,45 @@ export function checkExactlyOne(values: readonly unknown[], message: string): vo
   if (values.filter(isUnknown).length !== 1) throw new RangeError(message);
 }
 
-/** The root of f(x) = 0 by uniroot, as the power functions call it */
-export function solveFor(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}): number {
-  return uniroot(f, lower, upper, options).root;
+/**
+ * The x for which f(x), a power, is the power asked for, by uniroot as R's power functions call it. R's absolute
+ * tolerance of eps^0.25 = 1.2e-4 is no precision for a root of that size or for a power that is steep in x (data in
+ * metres instead of millimetres: a variance within the groups of 3.2e-5 came out as 4e-13, the lower end of the
+ * interval, whose power is 1 and not the 0.8 asked for). R's root is kept where it has the power asked for to 0.5 % of
+ * the smaller of the power and 1 - power (0.001 at a power of 0.8), and any other is refined to the precision of the
+ * doubles, unless `exact` is false (a tolerance given by the user)
+ */
+export function solveFor(f: (x: number) => number, power: number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
+  const g = (x: number): number => f(x) - power;
+  const root = uniroot(g, lower, upper, options).root;
+  if (!exact || power <= 0 || power >= 1 || !(Math.abs(g(root)) > 0.005 * Math.min(power, 1 - power))) return root;
+  return refined(g, root, lower, upper, options);
+}
+
+/** As {@link solveFor}, for a significance level: a root below 2e-4 is refined whatever its power (1.49.2) */
+export function solveLevel(f: (x: number) => number, power: number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
+  return solveSmall(f, power, lower, upper, options, exact, 2e-4);
 }
 
 /**
- * The significance level for a power, as the power functions solve it: R's uniroot, whose absolute tolerance of
- * eps^0.25 = 1.2e-4 is larger than the level itself where the level is small (1.1e-4 for a level of 1e-6). A root
- * below 2e-4 is refined to a relative error of about 1e-12 (1.49.2), unless `exact` is false (a tolerance given by the
- * user)
+ * As {@link solveFor}, for a variance, standard deviation or difference > 0: a root below 0.0125, where the tolerance
+ * is about 1 % of it or more, is refined whatever its power (1.49.2, review htest4 H3)
  */
-export function solveLevel(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
-  const root = solveFor(f, lower, upper, options);
-  return exact && root > 0 && root < SMALL_LEVEL ? refined(f, root) : root;
+function solveScale(f: (x: number) => number, power: number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
+  return solveSmall(f, power, lower, upper, options, exact, 0.0125);
 }
 
-const SMALL_LEVEL = 2e-4;
-
-/**
- * A variance, standard deviation or difference > 0 for a power: R's uniroot, whose absolute tolerance of 1.2e-4 makes a
- * root of that size useless (data in metres instead of millimetres: a variance of 1.7e-6 came out as 6.8e-5, whose
- * power is 1 and not the 0.8 asked for). A root below 0.0125, where the tolerance is about 1 % of it or more, is refined as
- * a small level is (1.49.2, review htest4 H3); larger ones are R's roots. A tolerance given by the user is kept
- */
-function solveScale(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
-  const root = solveFor(f, lower, upper, options);
-  return exact && root > 0 && root < SMALL_SCALE ? refined(f, root) : root;
+function solveSmall(f: (x: number) => number, power: number, lower: number, upper: number, options: UnirootOptions, exact: boolean, small: number): number {
+  const root = solveFor(f, power, lower, upper, options, exact);
+  return exact && root > 0 && root < small ? refined((x) => f(x) - power, root, lower, upper, options) : root;
 }
 
-const SMALL_SCALE = 0.0125;
-
 /**
- * The root of f next to x0 > 0: a bracket x0 / k to x0 k widened until f changes sign, then uniroot to the doubles. x0
- * itself where there is none (f NaN outside the quantity's range, or no sign change)
+ * The root of f near x0: a bracket x0 / k to x0 k widened until f changes sign, then uniroot to the doubles; where
+ * there is none, uniroot over the whole interval [lower, upper] with a tolerance of 0. x0 itself where that has no root
+ * either (f NaN outside the quantity's range, or no sign change)
  */
-function refined(f: (x: number) => number, x0: number): number {
+function refined(f: (x: number) => number, x0: number, lower: number, upper: number, options: UnirootOptions): number {
   const at = (x: number): number => {
     try {
       return f(x);
@@ -104,19 +107,22 @@ function refined(f: (x: number) => number, x0: number): number {
   };
   const f0 = at(x0);
   if (f0 === 0 || Number.isNaN(f0)) return x0;
-  for (let h = 1e-4; h < 1e8; h *= 8) {
+  for (let h = 1e-4; h < 1e8 && x0 !== 0; h *= 8) {
     for (const x of [x0 / (1 + h), x0 * (1 + h)]) {
       const fx = at(x);
       if (fx === 0) return x;
       if (Math.sign(fx) * Math.sign(f0) < 0) {
         const [a, b, fa, fb] = x < x0 ? [x, x0, fx, f0] : [x0, x, f0, fx];
-        return uniroot(at, a, b, { tol: x0 * 1e-14, maxiter: 200, fLower: fa, fUpper: fb }).root;
+        return uniroot(at, a, b, { tol: Math.abs(x0) * 1e-14, maxiter: 200, fLower: fa, fUpper: fb }).root;
       }
     }
   }
-  return x0;
+  try {
+    return uniroot(at, lower, upper, { ...options, tol: 0, maxiter: 5000 }).root;
+  } catch {
+    return x0;
+  }
 }
-
 
 /** pt(q, df, ncp) in one tail */
 export const ptNcp = (q: number, df: number, ncp: number, lowerTail: boolean): number => pt(q, df, { ncp, lowerTail });
@@ -235,17 +241,17 @@ export function powerTTest(options: PowerTTestOptions = {}): PowerTTestResult {
     if (isUnknown(n)) {
       // with delta = 0 the power does not depend on n (R and before #311: the search failed with "no sign change")
       if (delta === 0) throw new RangeError("'n' cannot be determined when 'delta' is 0: the power does not depend on it");
-      n = solveFor((x) => powerOf(x, delta!, sd!, sigLevel!) - target, 2, 1e7, { tol, extendInt: "upX" });
+      n = solveFor((x) => powerOf(x, delta!, sd!, sigLevel!), target, 2, 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
     } else if (isUnknown(sd)) {
       // with delta = 0 the power does not depend on sd (R: "lower < upper is not fulfilled"); with a negative delta (one
       // sided) the power rises towards sigLevel as sd grows, so the search runs over |delta| the other way
       if (delta === 0) throw new RangeError("'sd' cannot be determined when 'delta' is 0: the power does not depend on it");
       const ad = Math.abs(delta!);
-      sd = solveScale((x) => powerOf(n!, delta!, x, sigLevel!) - target, ad * 1e-7, ad * 1e7, { tol, extendInt: delta! > 0 ? "downX" : "upX" }, tolIn === undefined);
+      sd = solveScale((x) => powerOf(n!, delta!, x, sigLevel!), target, ad * 1e-7, ad * 1e7, { tol, extendInt: delta! > 0 ? "downX" : "upX" }, tolIn === undefined);
     } else if (isUnknown(delta)) {
-      delta = solveScale((x) => powerOf(n!, x, sd!, sigLevel!) - target, sd * 1e-7, sd * 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
+      delta = solveScale((x) => powerOf(n!, x, sd!, sigLevel!), target, sd * 1e-7, sd * 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
     } else {
-      sigLevel = solveLevel((x) => powerOf(n!, delta!, sd!, x) - target, 1e-10, 1 - 1e-10, { tol, extendInt: "yes" }, tolIn === undefined);
+      sigLevel = solveLevel((x) => powerOf(n!, delta!, sd!, x), target, 1e-10, 1 - 1e-10, { tol, extendInt: "yes" }, tolIn === undefined);
       // 1.44.3 (X4): R returns the same value outside [0, 1] with only "NaNs produced" (from the extended search);
       // powerPropTest's (R's power.prop.test's) warning says what it means (D1467)
       if (sigLevel < 0 || sigLevel > 1) warnings.push("No significance level [0, 1] can be found to achieve the desired power");
@@ -379,19 +385,19 @@ export function powerPropTest(options: PowerPropTestOptions = {}): PowerPropTest
     if (isUnknown(n)) {
       // with p1 = p2 the power does not depend on n (R and before #311: the search failed with "no sign change")
       if (p1 === p2) throw new RangeError("'n' cannot be determined when 'p1' equals 'p2': the power does not depend on it");
-      n = solveFor((x) => powerOf(x, p1!, p2!, sigLevel!) - target, 1, 1e7, { tol, extendInt: "upX" });
+      n = solveFor((x) => powerOf(x, p1!, p2!, sigLevel!), target, 1, 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
     } else if (isUnknown(p1)) {
       // p1 is searched in [0, p2]: with p2 = 0 that is a point (R and before #312: "lower < upper is not fulfilled")
       if (p2 === 0) throw new RangeError("'p1' cannot be determined when 'p2' is 0: no p1 in [0, p2] differs from p2");
-      p1 = solveFor((x) => powerOf(n!, x, p2!, sigLevel!) - target, 0, p2!, { tol, extendInt: "yes" });
+      p1 = solveFor((x) => powerOf(n!, x, p2!, sigLevel!), target, 0, p2!, { tol, extendInt: "yes" }, tolIn === undefined);
       if (p1 < 0) warnings.push("No p1 in [0, p2] can be found to achieve the desired power");
     } else if (isUnknown(p2)) {
       // p2 is searched in [p1, 1]: with p1 = 1 that is a point (as for p1 above)
       if (p1 === 1) throw new RangeError("'p2' cannot be determined when 'p1' is 1: no p2 in [p1, 1] differs from p1");
-      p2 = solveFor((x) => powerOf(n!, p1!, x, sigLevel!) - target, p1, 1, { tol, extendInt: "yes" });
+      p2 = solveFor((x) => powerOf(n!, p1!, x, sigLevel!), target, p1, 1, { tol, extendInt: "yes" }, tolIn === undefined);
       if (p2 > 1) warnings.push("No p2 in [p1, 1] can be found to achieve the desired power");
     } else {
-      sigLevel = solveLevel((x) => powerOf(n!, p1!, p2!, x) - target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" }, tolIn === undefined);
+      sigLevel = solveLevel((x) => powerOf(n!, p1!, p2!, x), target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" }, tolIn === undefined);
       if (sigLevel < 0 || sigLevel > 1) warnings.push("No significance level [0, 1] can be found to achieve the desired power");
     }
   }
@@ -546,22 +552,22 @@ export function powerAnovaTest(options: PowerAnovaTestOptions = {}): PowerAnovaT
       // returned its lower end, R "f() values at end points not of opposite sign": 1.35.1 P3t,
       // experiments/fuzz1351-tests-Bpower.json)
       if (betweenVar === 0) throw new RangeError("'groups' cannot be determined when 'betweenVar' is 0: the power does not depend on it");
-      groups = solveFor((x) => powerOf(x, n!, betweenVar!, withinVar!, sigLevel!) - target, 2, 100);
+      groups = solveFor((x) => powerOf(x, n!, betweenVar!, withinVar!, sigLevel!), target, 2, 100);
     }
     else if (isUnknown(n)) {
       // (with betweenVar = 0 the power does not depend on n; R and before #311: "f() values at end points not of
       // opposite sign")
       if (betweenVar === 0) throw new RangeError("'n' cannot be determined when 'betweenVar' is 0: the power does not depend on it");
-      n = solveFor((x) => powerOf(groups!, x, betweenVar!, withinVar!, sigLevel!) - target, 2, 1e5);
+      n = solveFor((x) => powerOf(groups!, x, betweenVar!, withinVar!, sigLevel!), target, 2, 1e5);
     }
     else if (isUnknown(withinVar)) {
       // (with betweenVar = 0 the power does not depend on withinVar; R: "lower < upper is not fulfilled")
       if (betweenVar === 0) throw new RangeError("'withinVar' cannot be determined when 'betweenVar' is 0: the power does not depend on it");
-      withinVar = solveScale((x) => powerOf(groups!, n!, betweenVar!, x, sigLevel!) - target, betweenVar! * 1e-7, betweenVar! * 1e7);
+      withinVar = solveScale((x) => powerOf(groups!, n!, betweenVar!, x, sigLevel!), target, betweenVar! * 1e-7, betweenVar! * 1e7);
     } else if (isUnknown(betweenVar)) {
-      betweenVar = solveScale((x) => powerOf(groups!, n!, x, withinVar!, sigLevel!) - target, withinVar * 1e-7, withinVar * 1e7);
+      betweenVar = solveScale((x) => powerOf(groups!, n!, x, withinVar!, sigLevel!), target, withinVar * 1e-7, withinVar * 1e7);
     } else {
-      sigLevel = solveLevel((x) => powerOf(groups!, n!, betweenVar!, withinVar!, x) - target, 1e-10, 1 - 1e-10);
+      sigLevel = solveLevel((x) => powerOf(groups!, n!, betweenVar!, withinVar!, x), target, 1e-10, 1 - 1e-10);
     }
   }
   return {

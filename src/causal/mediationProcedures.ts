@@ -103,6 +103,8 @@ interface ModelColumn {
   parts: ColumnPart[];
   /** The columns of the data that the term reads */
   reads: string[];
+  /** Those that a variable of the model (a column or a call) reads */
+  readsOf: (variable: string) => readonly string[];
 }
 
 /** The columns of a model by the variables of their terms (the names also hold the levels of the factors) */
@@ -112,7 +114,7 @@ function columnsOfFit(fit: MediationModel, fn: string): ModelColumn[] {
   const { parts, columnsOf } = fitColumns(info, info.data, rowsOfFit(fit));
   return parts.map((p, j) => ({ j, parts: p, reads: p.flatMap((q) => columnsOf(q.variable)) }))
     .filter(({ j }) => !Number.isNaN(fit.coefficients[j]!))
-    .map(({ parts, reads }, k) => ({ k, parts, reads }));
+    .map(({ parts, reads }, k) => ({ k, parts, reads, readsOf: columnsOf }));
 }
 
 const labelOf = (column: ModelColumn): string => column.parts.map((q) => q.variable).join(":");
@@ -122,27 +124,61 @@ const variableOf = (columns: readonly ModelColumn[], name: string): string =>
   columns.find((c) => c.parts.length === 1 && c.parts[0]!.name === name)?.parts[0]!.variable ?? name;
 
 /**
+ * The columns of the data whose change changes a variable (`["M"]` for `log(M)`, `scale(M)` or `factor(M)`). Of a call
+ * of several columns, `I(M - C)`, those that are no term of their own in the model (C is a covariate where the model has
+ * it too), all where each is
+ */
+function columnsBehind(columns: readonly ModelColumn[], variable: string): string[] {
+  const reads = [...new Set(columns.flatMap((c) => [...c.readsOf(variable)]))];
+  if (reads.length < 2) return reads.length === 0 ? [variable] : reads;
+  const own = reads.filter((v) => !columns.some((c) => c.parts.length === 1 && c.parts[0]!.variable === v));
+  return own.length === 0 ? reads : own;
+}
+
+/**
  * Throws when the product of the two coefficients is not the indirect effect, or a coefficient taken as an effect is
  * not one, because another term reads the same variable: T:M (or I(T * M)) in the outcome model, T:C in the mediator
  * model, M:C in the outcome model; `direct`: T:C in the outcome model too. The coefficient is then the effect at 0 of
- * the other variable, and changes with its origin. Also when the mediator model is a model of something else.
+ * the other variable, and changes with its origin. The terms are compared by the columns of the data that they read, so
+ * that T:log(M) is an interaction for the mediators M, log(M) and scale(M). A second term of the mediator alone
+ * (I(M^2)) is let through, see sobelTest. Also throws when the mediator model is a model of something else.
  */
 function checkEffects(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions, fn: string, direct: boolean): void {
   const inM = columnsOfFit(modelM, fn), inY = columnsOfFit(modelY, fn);
-  const mediator = variableOf(inY, options.mediator), treat = variableOf(inY, options.treat);
-  checkResponse(modelM, [options.mediator, mediator]);
-  if (inY.some((c) => c.reads.includes(treat) && c.reads.includes(mediator))) {
+  const mediator = variableOf(inY, options.mediator), treat = variableOf(inM, options.treat);
+  checkResponse(modelM, [options.mediator, mediator, ...sameAsLevel(inY, modelY, options.mediator)]);
+  const isTerm = (c: ModelColumn, variable: string): boolean => c.parts.length === 1 && c.parts[0]!.variable === variable;
+  const treatColumns = columnsBehind(inM, treat), mediatorColumns = columnsBehind(inY, mediator);
+  if (inY.some((c) => !isTerm(c, treat) && !isTerm(c, mediator) && treatColumns.some((v) => c.reads.includes(v)) && mediatorColumns.some((v) => c.reads.includes(v)))) {
     throw new RangeError(`the outcome model has an interaction of '${options.treat}' and '${options.mediator}': the product of two coefficients, ${fn}'s indirect effect, is then the effect at '${options.treat}' 0 only; use mediate`);
   }
   const alone = (columns: readonly ModelColumn[], name: string, model: string): void => {
     const variable = variableOf(columns, name);
-    const other = columns.find((c) => c.reads.includes(variable) && c.reads.some((v) => v !== variable));
+    const own = columnsBehind(columns, variable);
+    const other = columns.find((c) => !isTerm(c, variable) && own.some((v) => c.reads.includes(v)) && c.reads.some((v) => !own.includes(v)));
     if (other === undefined) return;
     throw new RangeError(`the ${model} model has the term '${labelOf(other)}' besides '${name}': the coefficient of '${name}', which ${fn} takes for its effect, is then the effect at 0 of the other variables only; use mediate`);
   };
   alone(inM, options.treat, "mediator");
   alone(inY, options.mediator, "outcome");
   if (direct) alone(inY, options.treat, "outcome");
+}
+
+/**
+ * The column of the data that the coefficient of a call's level measures: M for `factor(M)1`, where the call reads M
+ * alone and M takes two values one apart (0 and 1, or a boolean), so that a step between the levels is a step of 1 in M
+ */
+function sameAsLevel(columns: readonly ModelColumn[], fit: MediationModel, name: string): string[] {
+  const column = columns.find((c) => c.parts.length === 1 && c.parts[0]!.name === name);
+  const part = column?.parts[0];
+  if (column === undefined || part?.factor === undefined || part.factor.levels.length !== 2) return [];
+  const [variable, ...more] = column.readsOf(part.variable);
+  const { data } = formulaInfoOf(fit)!;
+  if (variable === undefined || variable === part.variable || more.length > 0) return [];
+  const values = [...new Set(rowsOfFit(fit).map((r) => Number(data![variable]![r])))].sort((a, b) => a - b);
+  const [low, high] = part.factor.levels.map((level) => (level === "TRUE" ? 1 : level === "FALSE" ? 0 : Number(level))).map((v) => values.indexOf(v));
+  if (values.length !== 2 || values[1]! - values[0]! !== 1 || low! < 0 || high! < 0) return [];
+  return (part.factor.values[1]! - part.factor.values[0]!) * (high! - low!) === 1 ? [variable] : [];
 }
 
 /** Throws unless the response of the mediator model is the mediator (as mediate) */
@@ -177,6 +213,12 @@ function coefficient(fit: MediationModel, name: string, role: string): { value: 
  * The Sobel test of the indirect effect a b (the product of the treatment's coefficient in the mediator model and the
  * mediator's in the outcome model), as ReactiveStat computes it: SE = sqrt(b² sa² + a² sb²), z = a b / SE, p from the
  * normal distribution. Not an R function. ReactiveStat computes it from the two models' coefficients.
+ *
+ * An outcome model with a second term of the mediator alone, such as `Y ~ X + M + I(M^2)`, is accepted, but `ab` is then
+ * not the indirect effect: b is the slope of the outcome in the mediator at M = 0 only, so that `ab` holds for a mediator
+ * near 0 and changes when a constant is added to M. Subtract the mediator's mean from it in both models for the effect
+ * at the mean, or use {@link mediate}, which averages over the values of M. The same holds for a second term of the
+ * treatment in the mediator model, and for {@link mediationMonteCarlo}.
  *
  * @param modelM The mediator model (a formula fit of {@link lm} or {@link glm}).
  * @param modelY The outcome model.
@@ -435,8 +477,10 @@ function codedColumn(columns: readonly ModelColumn[], name: string): Coded {
  * it out
  */
 function checkTerms(columns: readonly ModelColumn[], variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
+  // (a mediator log(M) by the column M that it reads)
+  const read = variables.flatMap((v) => [v, ...columnsBehind(columns, v)]);
   for (const c of columns) {
-    if (!c.reads.some((v) => variables.includes(v))) continue;
+    if (!c.reads.some((v) => read.includes(v))) continue;
     const term = c.parts.map((q) => q.variable);
     if (allowed.some((a) => a.length === term.length && a.every((x) => term.includes(x)))) continue;
     throw new RangeError(`method "monteCarlo" does not take the term '${labelOf(c)}' of the ${model} model (its effects would be left out); use method "mediate"`);

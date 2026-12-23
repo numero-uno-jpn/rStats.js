@@ -241,9 +241,9 @@ function esInterval(alt: Alternative, two: [number, number]): [number, number] {
  * that end (1e-10) as the root; pwr's power there is a few ulps above the level and its uniroot stops with
  * "f() values at end points not of opposite sign", as here (1.34.0, experiments/degenerate134d-pwr.R)
  */
-function solveEffect(f: (x: number) => number, lower: number, upper: number, power: number, sigLevel: number, twoSided: boolean): number {
+function solveEffect(f: (x: number) => number, power: number, lower: number, upper: number, sigLevel: number, twoSided: boolean): number {
   if (twoSided && power <= sigLevel) throw new RangeError("f() values at end points not of opposite sign");
-  return solveFor(f, lower, upper);
+  return solveFor(f, power, lower, upper);
 }
 
 /**
@@ -252,9 +252,9 @@ function solveEffect(f: (x: number) => number, lower: number, upper: number, pow
  * not of opposite sign" unless the power is exactly the level, where rStats.js's search returned the lower end
  * (pwr.p.test with h = 0, sig.level = power = 0.5: 1.35.1 P3t, experiments/fuzz1351-tests-Bpwr.json)
  */
-function solveSize(es: number, name: string, f: (x: number) => number, lower: number, upper: number, what = "the sample size"): number {
+function solveSize(es: number, name: string, f: (x: number) => number, power: number, lower: number, upper: number, what = "the sample size"): number {
   if (es === 0) throw new RangeError(`${what} cannot be determined when '${name}' is 0: the power does not depend on it`);
-  return solveFor(f, lower, upper);
+  return solveFor(f, power, lower, upper);
 }
 
 /** The power of a t test with nu degrees of freedom and noncentrality ncp, by pwr's rejection regions */
@@ -374,9 +374,9 @@ export function pwrTTest(options: PwrTTestOptions = {}): PwrTTestResult {
   if (isUnknown(power)) power = powerOf(n!, d!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(n)) n = solveSize(d!, "d", (x) => powerOf(x, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(d)) d = solveFor((x) => powerOf(n!, x, sigLevel!) - target, ...esInterval(alt, [1e-7, 10]));
-    else sigLevel = solveLevel((x) => powerOf(n!, d!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(n)) n = solveSize(d!, "d", (x) => powerOf(x, d!, sigLevel!), target, 2 + 1e-10, 1e9);
+    else if (isUnknown(d)) d = solveFor((x) => powerOf(n!, x, sigLevel!), target, ...esInterval(alt, [1e-7, 10]));
+    else sigLevel = solveLevel((x) => powerOf(n!, d!, x), target, 1e-10, 1 - 1e-10);
   }
   const note = type === "paired" ? "n is number of *pairs*" : type === "two.sample" ? "n is number in *each* group" : undefined;
   const method = { "two.sample": "Two-sample", "one.sample": "One-sample", paired: "Paired" }[type] + " t test power calculation";
@@ -454,10 +454,10 @@ export function pwrT2nTest(options: PwrT2nTestOptions = {}): PwrT2nTestResult {
   if (isUnknown(power)) power = powerOf(n1!, n2!, d!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(n1)) n1 = solveSize(d!, "d", (x) => powerOf(x, n2!, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(n2)) n2 = solveSize(d!, "d", (x) => powerOf(n1!, x, d!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(d)) d = solveFor((x) => powerOf(n1!, n2!, x, sigLevel!) - target, ...esInterval(alt, [1e-7, 10]));
-    else sigLevel = solveLevel((x) => powerOf(n1!, n2!, d!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(n1)) n1 = solveSize(d!, "d", (x) => powerOf(x, n2!, d!, sigLevel!), target, 2 + 1e-10, 1e9);
+    else if (isUnknown(n2)) n2 = solveSize(d!, "d", (x) => powerOf(n1!, x, d!, sigLevel!), target, 2 + 1e-10, 1e9);
+    else if (isUnknown(d)) d = solveFor((x) => powerOf(n1!, n2!, x, sigLevel!), target, ...esInterval(alt, [1e-7, 10]));
+    else sigLevel = solveLevel((x) => powerOf(n1!, n2!, d!, x), target, 1e-10, 1 - 1e-10);
   }
   return { n1: n1!, n2: n2!, d: d!, sigLevel: sigLevel!, power, alternative: alt, method: "t test power calculation", warnings: [] };
 }
@@ -519,9 +519,9 @@ function normalTest(
   if (isUnknown(power)) power = powerOf(es!, n!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(es)) es = solveEffect((x) => powerOf(x, n!, sigLevel!) - target, ...esInterval(alt, [esLower, 10]), target, sigLevel!, alt === "two.sided");
-    else if (isUnknown(n)) n = solveSize(es!, name, (x) => powerOf(es!, x, sigLevel!) - target, nLower, 1e9);
-    else sigLevel = solveLevel((x) => powerOf(es!, n!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(es)) es = solveEffect((x) => powerOf(x, n!, sigLevel!), target, ...esInterval(alt, [esLower, 10]), sigLevel!, alt === "two.sided");
+    else if (isUnknown(n)) n = solveSize(es!, name, (x) => powerOf(es!, x, sigLevel!), target, nLower, 1e9);
+    else sigLevel = solveLevel((x) => powerOf(es!, n!, x), target, 1e-10, 1 - 1e-10);
   }
   return { es: es!, n: n!, sigLevel: sigLevel!, power, alternative: alt };
 }
@@ -728,10 +728,10 @@ export function pwr2p2nTest(options: Pwr2p2nTestOptions = {}): Pwr2p2nTestResult
   if (isUnknown(power)) power = powerOf(h!, n1!, n2!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(h)) h = solveEffect((x) => powerOf(x, n1!, n2!, sigLevel!) - target, ...esInterval(alt, [1e-10, 10]), target, sigLevel!, alt === "two.sided");
-    else if (isUnknown(n1)) n1 = solveSize(h!, "h", (x) => powerOf(h!, x, n2!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(n2)) n2 = solveSize(h!, "h", (x) => powerOf(h!, n1!, x, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else sigLevel = solveLevel((x) => powerOf(h!, n1!, n2!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(h)) h = solveEffect((x) => powerOf(x, n1!, n2!, sigLevel!), target, ...esInterval(alt, [1e-10, 10]), sigLevel!, alt === "two.sided");
+    else if (isUnknown(n1)) n1 = solveSize(h!, "h", (x) => powerOf(h!, x, n2!, sigLevel!), target, 2 + 1e-10, 1e9);
+    else if (isUnknown(n2)) n2 = solveSize(h!, "h", (x) => powerOf(h!, n1!, x, sigLevel!), target, 2 + 1e-10, 1e9);
+    else sigLevel = solveLevel((x) => powerOf(h!, n1!, n2!, x), target, 1e-10, 1 - 1e-10);
   }
   return {
     h: h!,
@@ -828,11 +828,11 @@ export function pwrRTest(options: PwrRTestOptions = {}): PwrRTestResult {
     if (alt === "less") r = -r!;
   } else {
     const target = power;
-    if (isUnknown(n)) n = solveSize(r!, "r", (x) => powerOf(x, r!, sigLevel!) - target, 4 + 1e-10, 1e9);
+    if (isUnknown(n)) n = solveSize(r!, "r", (x) => powerOf(x, r!, sigLevel!), target, 4 + 1e-10, 1e9);
     else if (isUnknown(r)) {
       const [lo, hi] = alt === "two.sided" ? [1e-10, 1 - 1e-10] : [-1 + 1e-10, 1 - 1e-10];
-      r = solveFor((x) => powerOf(n!, x, sigLevel!) - target, lo, hi);
-    } else sigLevel = solveLevel((x) => powerOf(n!, r!, x) - target, 1e-10, 1 - 1e-10);
+      r = solveFor((x) => powerOf(n!, x, sigLevel!), target, lo, hi);
+    } else sigLevel = solveLevel((x) => powerOf(n!, r!, x), target, 1e-10, 1 - 1e-10);
   }
   return {
     n: n!,
@@ -918,9 +918,9 @@ export function pwrChisqTest(options: PwrChisqTestOptions): PwrChisqTestResult {
   if (isUnknown(power)) power = powerOf(w!, N!, sigLevel!);
   else {
     const target = power;
-    if (isUnknown(w)) w = solveEffect((x) => powerOf(x, N!, sigLevel!) - target, 1e-10, 1e9, target, sigLevel!, true);
-    else if (isUnknown(N)) N = solveSize(w!, "w", (x) => powerOf(w!, x, sigLevel!) - target, 1 + 1e-10, 1e9);
-    else sigLevel = solveLevel((x) => powerOf(w!, N!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(w)) w = solveEffect((x) => powerOf(x, N!, sigLevel!), target, 1e-10, 1e9, sigLevel!, true);
+    else if (isUnknown(N)) N = solveSize(w!, "w", (x) => powerOf(w!, x, sigLevel!), target, 1 + 1e-10, 1e9);
+    else sigLevel = solveLevel((x) => powerOf(w!, N!, x), target, 1e-10, 1 - 1e-10);
   }
   return { w: w!, N: N!, df, sigLevel: sigLevel!, power, method: "Chi squared power calculation", note: "N is the number of observations", warnings: [] };
 }
@@ -1007,10 +1007,10 @@ export function pwrAnovaTest(options: PwrAnovaTestOptions = {}): PwrAnovaTestRes
     // 1.44.3 (X1): with f = 0 the power is the level at every k and n; with the power equal to the level the search
     // returned an end of its interval (n 1e9, k 93.4). An error, as the other pwr functions (pwr: "f() values at end
     // points not of opposite sign")
-    if (isUnknown(k)) k = solveSize(f!, "f", (x) => powerOf(x, n!, f!, sigLevel!) - target, 2 + 1e-10, 100, "the number of groups");
-    else if (isUnknown(n)) n = solveSize(f!, "f", (x) => powerOf(k!, x, f!, sigLevel!) - target, 2 + 1e-10, 1e9);
-    else if (isUnknown(f)) f = solveFor((x) => powerOf(k!, n!, x, sigLevel!) - target, 1e-7, 1e7);
-    else sigLevel = solveLevel((x) => powerOf(k!, n!, f!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(k)) k = solveSize(f!, "f", (x) => powerOf(x, n!, f!, sigLevel!), target, 2 + 1e-10, 100, "the number of groups");
+    else if (isUnknown(n)) n = solveSize(f!, "f", (x) => powerOf(k!, x, f!, sigLevel!), target, 2 + 1e-10, 1e9);
+    else if (isUnknown(f)) f = solveFor((x) => powerOf(k!, n!, x, sigLevel!), target, 1e-7, 1e7);
+    else sigLevel = solveLevel((x) => powerOf(k!, n!, f!, x), target, 1e-10, 1 - 1e-10);
   }
   return {
     k: k!,
@@ -1102,10 +1102,10 @@ export function pwrF2Test(options: PwrF2TestOptions = {}): PwrF2TestResult {
     // 1.44.3 (X1): with f2 = 0 the power is the level at every u and v; with the power equal to the level the search
     // returned an end of its interval (1). An error, as the other pwr functions (pwr stops for v; for u it returns a
     // point picked by the rounding of the power, 1.438 for v = 50: D1466)
-    if (isUnknown(u)) u = solveSize(f2!, "f2", (x) => powerOf(x, v!, f2!, sigLevel!) - target, 1 + 1e-10, 100, "the degrees of freedom 'u'");
-    else if (isUnknown(v)) v = solveSize(f2!, "f2", (x) => powerOf(u!, x, f2!, sigLevel!) - target, 1 + 1e-10, 1e9, "the degrees of freedom 'v'");
-    else if (isUnknown(f2)) f2 = solveFor((x) => powerOf(u!, v!, x, sigLevel!) - target, 1e-7, 1e7);
-    else sigLevel = solveLevel((x) => powerOf(u!, v!, f2!, x) - target, 1e-10, 1 - 1e-10);
+    if (isUnknown(u)) u = solveSize(f2!, "f2", (x) => powerOf(x, v!, f2!, sigLevel!), target, 1 + 1e-10, 100, "the degrees of freedom 'u'");
+    else if (isUnknown(v)) v = solveSize(f2!, "f2", (x) => powerOf(u!, x, f2!, sigLevel!), target, 1 + 1e-10, 1e9, "the degrees of freedom 'v'");
+    else if (isUnknown(f2)) f2 = solveFor((x) => powerOf(u!, v!, x, sigLevel!), target, 1e-7, 1e7);
+    else sigLevel = solveLevel((x) => powerOf(u!, v!, f2!, x), target, 1e-10, 1 - 1e-10);
   }
   return { u: u!, v: v!, f2: f2!, sigLevel: sigLevel!, power, method: "Multiple regression power calculation", warnings: [] };
 }
