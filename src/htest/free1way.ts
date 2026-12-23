@@ -1138,7 +1138,8 @@ export interface Free1wayConfintOptions {
 /**
  * Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on
  * the shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits. Where the test
- * cannot be inverted (its statistic never reaches the quantile, as for separated groups) the limits are NaN with R's
+ * cannot be inverted (its statistic never reaches the quantile, as for separated groups or a statistic that levels off
+ * below it) both limits are NaN with R's
  * warning "failed to compute confidence interval in confint.free1way" (passed to the warning handler, see
  * {@link setWarningHandler}). The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10;
  * R's stop earlier (differences of about 1e-6 from rStats.js's, which are closer to the roots).
@@ -1176,21 +1177,51 @@ export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOpt
       const r = fit.fitAt(mu, K1 > 1 ? i : undefined);
       return test === "LRT" ? 2 * (fit.logLik - r.logLik) : r.rao;
     };
-    const f = (m: number): number => stat(m) - q2;
-    let lo = e - q * se, hi = e + q * se;
-    let step = se;
-    for (let t = 0; t < 60 && f(lo) < 0; t++) { lo -= step; step *= 1.5; }
-    step = se;
-    for (let t = 0; t < 60 && f(hi) < 0; t++) { hi += step; step *= 1.5; }
-    // no change of sign (a separated fit): NaN limits with R's warning, as R's NA (1.35.1 P3t: "ci2" of
-    // experiments/check1351-p3t-fixes1.txt and three cases of experiments/fuzz1351-tests-htestA2fw.json; 1.35.0 threw
-    // uniroot's error)
-    try {
-      return [uniroot(f, lo, e, { tol: 1e-10 }), uniroot(f, e, hi, { tol: 1e-10 })];
-    } catch {
-      failed = true;
-      return [NaN, NaN];
-    }
+    // a statistic that is NaN or negative is the fit broken down by rounding (shifts of 30 and more)
+    const f = (m: number): number => {
+      const s = stat(m);
+      // (0 at the estimate itself up to rounding)
+      return s >= -1e-6 ? s - q2 : NaN;
+    };
+    /** The limit on one side of the estimate, or NaN where the statistic does not reach the quantile there */
+    const limit = (side: -1 | 1): number => {
+      let far = e + side * q * se;
+      let near = e;
+      let step = se;
+      let value = f(far);
+      for (let t = 0; t < 60 && value < 0; t++) {
+        near = far;
+        far += side * step;
+        step *= 1.5;
+        value = f(far);
+      }
+      // the fit broke down before the statistic reached the quantile: does it reach it short of the breakdown?
+      for (let t = 0; t < 60 && Number.isNaN(value); t++) {
+        const mid = (near + far) / 2;
+        const atMid = f(mid);
+        if (atMid < 0) near = mid;
+        else {
+          far = mid;
+          value = atMid;
+        }
+      }
+      if (!(value >= 0)) return NaN;
+      try {
+        const root = side < 0 ? uniroot(f, far, e, { tol: 1e-10 }) : uniroot(f, e, far, { tol: 1e-10 });
+        // a change of sign at a jump of the rounding noise is not a root (a statistic that levels off below the
+        // quantile and jumps over it far out gave a finite limit where there is none)
+        return Math.abs(f(root)) <= 1e-3 * q2 ? root : NaN;
+      } catch {
+        return NaN;
+      }
+    };
+    // no change of sign (a separated fit, or a statistic that levels off): NaN with R's warning, as R's NA (1.35.1 P3t:
+    // "ci2" of experiments/check1351-p3t-fixes1.txt and three cases of experiments/fuzz1351-tests-htestA2fw.json)
+    const ends = [limit(-1), limit(1)];
+    if (!ends.some(Number.isNaN)) return ends;
+    // (both limits NaN where one does not exist, as since 1.35.1)
+    failed = true;
+    return [NaN, NaN];
   }).map((ci, i) => ci.map((v) => v - fit.mu[i]!));
   if (failed) reportWarnings("free1wayConfint", ["failed to compute confidence interval in confint.free1way"]);
   const what = matchChoice(options.what, ["shift", "PI", "AUC", "OVL"] as const, "what");

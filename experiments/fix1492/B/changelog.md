@@ -27,3 +27,4 @@
 - polyserial ML/stdErr: rho 0.9999 with infinite variance where the two-step estimate was inadmissible and the maximum interior (0.9326) → the maximum.
 - polychor (near-perfect tables): cell probabilities below about 1e-15 were rounding noise: rho off by 2e-5 and more, negative variances → accurate (also in the chi-square).
 - tamhaneT2Test (list of samples): levels were ignored → error.
+- free1wayConfint: a finite limit (113.2 at cloglog) where the statistic never reaches the quantile, from rounding noise far out → NaN with the warning.
