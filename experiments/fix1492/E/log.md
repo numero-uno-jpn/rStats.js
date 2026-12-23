@@ -16,3 +16,15 @@
   format description or R output settles.
 - Against the unfixed src/format: 14 of the 15 tests of test/fix1492-format-results.test.ts failed (the offset test passed).
   The aovSummary test failed before its layout was wired in.
+
+## io
+- The 20 tests of test/fix1492-io-files.test.ts all failed against the unfixed source (run before the fix; the sas7bdat
+  one first failed only because its patch looked for the wrong bytes: after that correction it was not re-run unfixed;
+  the fault was reproduced by the reviewer and is the toLowerCase folding of the names read as windows-1252).
+- XPT second member (v5, v8), POR range + discrete value, leading blanks (sav, por), xlsx rows without r, _xHHHH_,
+  duplicate colNames, CP932 declared, non-ASCII multiple-response variables, sas7bdat auto names, labels/missing of date
+  columns, long-string label order, 1000 ms carry, "__proto__" columns: all fixed.
+- IO9 (variable set names without "$"): confirmed by the PSPP developers guide, "Variable Sets Record" (the format
+  description: `setname= member1 member2 ...`, no prefix required); fixed.
+- IO11 (colNames per unskipped column): confirmed by readxl's help page (readxl-help.txt); fixed.
+- Code pages 437 and 850 mapped to "ibm437"/"ibm850", which TextDecoder lacks: open (still a clear TypeError).

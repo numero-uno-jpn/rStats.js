@@ -3,6 +3,7 @@
  * semantics are adaptations of MIT-licensed ReadStat components; see
  * THIRD_PARTY_NOTICES.md for the pinned upstream files and required notice.
  */
+import { encodingLabel } from "./encoding.js";
 import type { BinaryBufferInput } from "./binary.js";
 import type { DataValue, ImportMetadata, ImportResult } from "./types.js";
 import { SpssSavCompressedStream, decompressSpssZsavData } from "./spss-compression.js";
@@ -331,7 +332,7 @@ function parseVariableSets(info: RawInfo[], decoder: TextDecoder): SpssSavVariab
     const equals = line.indexOf("=");
     if (equals <= 0) throw savSyntax("SPSS SAV: malformed variable set line.", "MALFORMED_VARIABLE_SET_LINE", record.offset, "info-record:5", record.record);
     const name = line.slice(0, equals).trim();
-    if (!name.startsWith("$") || names.has(name)) {
+    if (!name || names.has(name)) {
       throw savSyntax("SPSS SAV: invalid or duplicate variable set name.", "INVALID_VARIABLE_SET_NAME", record.offset, "info-record:5", record.record);
     }
     names.add(name);
@@ -418,7 +419,7 @@ function parseMultipleResponseSets(info: RawInfo[], decoder: TextDecoder): SpssS
         if (cursor >= end || bytes[cursor++] !== 0x20) throw savSyntax("SPSS SAV: missing multiple-response set variable separator.", "MISSING_MULTIPLE_RESPONSE_VARIABLE_SEPARATOR", record.offset + cursor, `info-record:${record.subtype}`, record.record);
         const members = decode(bytes.subarray(cursor, end)).trim();
         const variables = members ? members.split(/ +/) : [];
-        if (variables.some((variable) => !/^[a-z@][a-z0-9#$_\.]*$/.test(variable))) {
+        if (variables.some((variable) => !/^[\p{L}@][\p{L}\p{N}\p{M}#$_.]*$/u.test(variable))) {
           throw savSyntax("SPSS SAV: invalid multiple-response set variable name.", "INVALID_MULTIPLE_RESPONSE_VARIABLE", record.offset + cursor, `info-record:${record.subtype}`, record.record);
         }
         result.push({ name, kind, categoryLabels, labelSource, countedValue, label: label || null, variables });
@@ -531,8 +532,9 @@ function readPascalString(data: Uint8Array, offset: number, littleEndian: boolea
   return { value: decoder.decode(data.subarray(offset, offset + length)), next: offset + length };
 }
 
-function parseLongStringValueLabels(info: RawInfo[], decoder: TextDecoder, littleEndian: boolean): Map<string, Record<string, string>> {
-  const result = new Map<string, Record<string, string>>();
+function parseLongStringValueLabels(info: RawInfo[], decoder: TextDecoder, littleEndian: boolean): Map<string, Map<string, string>> {
+  // (a Map keeps the file's order; an object puts keys such as "10" first)
+  const result = new Map<string, Map<string, string>>();
   for (const record of info) {
     if (record.subtype !== 21) continue;
     if (record.size !== 1) throw savSyntax("SPSS SAV: long-string value-label record must use byte elements.", "INVALID_LONG_STRING_LABEL_ELEMENT_SIZE", record.offset, "info-record:21", record.record);
@@ -547,19 +549,19 @@ function parseLongStringValueLabels(info: RawInfo[], decoder: TextDecoder, littl
       const labelCount = new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(offset, littleEndian);
       offset += 4;
       if (labelCount > 1_000_000) throw savRange("SPSS SAV: long-string value-label count exceeds limit.", "LONG_STRING_LABEL_LIMIT", record.offset + offset - 4, "info-record:21", record.record);
-      const labels = result.get(name) ?? {};
+      const labels = result.get(name) ?? new Map<string, string>();
       for (let i = 0; i < labelCount; i++) {
         if (offset + 4 > data.length) throw savRange("SPSS SAV: truncated long-string label value length.", "TRUNCATED_LONG_STRING_VALUE_LENGTH", record.offset + offset, "info-record:21", record.record);
         const valueLength = new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(offset, littleEndian);
         offset += 4;
         if (valueLength > data.length - offset) throw savRange("SPSS SAV: truncated long-string label value.", "TRUNCATED_LONG_STRING_VALUE", record.offset + offset, "info-record:21", record.record);
-        const value = trimField(decoder.decode(data.subarray(offset, offset + valueLength)));
+        const value = trimEndField(decoder.decode(data.subarray(offset, offset + valueLength)));
         offset += valueLength;
         if (offset + 4 > data.length) throw savRange("SPSS SAV: truncated long-string label text length.", "TRUNCATED_LONG_STRING_LABEL_LENGTH", record.offset + offset, "info-record:21", record.record);
         const labelLength = new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(offset, littleEndian);
         offset += 4;
         if (labelLength > data.length - offset) throw savRange("SPSS SAV: truncated long-string label text.", "TRUNCATED_LONG_STRING_LABEL", record.offset + offset, "info-record:21", record.record);
-        labels[value] = trimField(decoder.decode(data.subarray(offset, offset + labelLength)));
+        labels.set(value, trimField(decoder.decode(data.subarray(offset, offset + labelLength))));
         offset += labelLength;
       }
       result.set(name, labels);
@@ -592,7 +594,7 @@ function parseLongStringMissingValues(info: RawInfo[], decoder: TextDecoder, lit
           if (repeated === 8) offset += 4;
         }
         if (valueLength > data.length - offset) throw savRange("SPSS SAV: truncated long-string missing value.", "TRUNCATED_LONG_STRING_MISSING_VALUE", record.offset + offset, "info-record:22", record.record);
-        values.push(trimField(decoder.decode(data.subarray(offset, offset + valueLength))));
+        values.push(trimEndField(decoder.decode(data.subarray(offset, offset + valueLength))));
         offset += valueLength;
       }
       result.set(name, values);
@@ -847,7 +849,7 @@ function makeVariables(
             }
           ));
         } else {
-          missingValues.push(trimField(decoder.decode(bytes)));
+          missingValues.push(trimEndField(decoder.decode(bytes)));
         }
       }
     }
@@ -862,9 +864,8 @@ function makeVariables(
       writeFormat: formatInfo(record.write),
       missingKind: extendedMissing ? "discrete" : (record.missingCount < 0 ? "range" : (record.missingCount > 0 ? "discrete" : null)),
       missingValues,
-      valueLabels: { ...(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? {}) },
-      valueLabelList: Object.entries(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? {})
-        .map(([value, label]) => ({ value, label })),
+      valueLabels: Object.fromEntries(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? []),
+      valueLabelList: Array.from(longLabels.get(name.toUpperCase()) ?? longLabels.get(shortName.toUpperCase()) ?? [], ([value, label]) => ({ value, label })),
       display: null
     });
   }
@@ -970,7 +971,7 @@ function applyValueLabels(
         key = value === null ? "<system-missing>" : String(value);
         if (value !== null) list.push({ value, label: trimField(decoder.decode(entry.labelBytes)) });
       } else {
-        key = trimField(decoder.decode(entry.rawValue));
+        key = trimEndField(decoder.decode(entry.rawValue));
         list.push({ value: key, label: trimField(decoder.decode(entry.labelBytes)) });
       }
       labels[key] = trimField(decoder.decode(entry.labelBytes));
@@ -1060,7 +1061,8 @@ export function readSpssSav(
   let encoding = options.encoding ?? machine.charsetName ?? encodingForCode(machine.charsetCode) ?? "windows-1252";
   let decoder: TextDecoder;
   try {
-    decoder = new TextDecoder(encoding);
+    // (the names R and iconv give, "CP932" among them, as for the encoding option)
+    decoder = new TextDecoder(encodingLabel(encoding, "SPSS SAV"));
   } catch {
     throw new TypeError(`SPSS SAV: unsupported character encoding ${encoding}.`);
   }

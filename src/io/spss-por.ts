@@ -72,6 +72,8 @@ function decodePortable(bytes: Uint8Array, map: Uint16Array): string {
   return result;
 }
 function trim(value: string): string { return value.replace(/[\0 ]+$/g, "").replace(/^[ ]+/g, ""); }
+/** A string value (of the data, a missing value or a labelled value): trailing blanks and NULs dropped, leading kept */
+function trimEnd(value: string): string { return value.replace(/[\0 ]+$/g, ""); }
 function porSyntax(message: string, code: string, section: string, offset?: number): BinaryFormatSyntaxError {
   return new BinaryFormatSyntaxError(message, { format: "SPSS POR", code, section, ...(offset === undefined ? {} : { offset }) });
 }
@@ -239,6 +241,7 @@ class PorCursor {
     return result.value;
   }
   readConvertedString(): string { return trim(this.readString()); }
+  readValueString(): string { return trimEnd(this.readString()); }
 }
 interface PorVariable {
   name: string; label: string; type: "numeric" | "string"; width: number;
@@ -252,8 +255,9 @@ interface PorVariable {
 function isMissing(variable: PorVariable, value: number | string): boolean {
   if (variable.missingKind === "range" && variable.missingValues.length >= 2) {
     const [low, high] = variable.missingValues;
-    if (typeof value === "number" && typeof low === "number" && typeof high === "number") return value >= low && value <= high;
-    if (typeof value === "string" && typeof low === "string" && typeof high === "string") return value >= low && value <= high;
+    if (typeof value === "number" && typeof low === "number" && typeof high === "number" && value >= low && value <= high) return true;
+    if (typeof value === "string" && typeof low === "string" && typeof high === "string" && value >= low && value <= high) return true;
+    return variable.missingValues.slice(2).includes(value);
   }
   return variable.missingValues.some(v => v === value);
 }
@@ -338,20 +342,24 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
       }
       case "8": {
         const v=variables[varOffset]; if(!v||v.missingValues.length>=3) throw porSyntax("SPSS POR: invalid discrete missing-value record.", "INVALID_DISCRETE_MISSING_VALUE", "missing-value-record", tagOffset);
-        v.missingValues.push(v.type==="numeric"?cursor.readDouble():cursor.readConvertedString());
-        v.missingKind="discrete"; break;
+        v.missingValues.push(v.type==="numeric"?cursor.readDouble():cursor.readValueString());
+        // (a range and one value may both be declared: the value follows the range's limits)
+        v.missingKind=v.missingKind==="range"?"range":"discrete"; break;
       }
       case "B": {
         const v=variables[varOffset]; if(!v) throw porSyntax("SPSS POR: missing-value range precedes variable.", "MISSING_RANGE_BEFORE_VARIABLE", "missing-value-record", tagOffset);
-        v.missingKind="range"; v.missingValues=[v.type==="numeric"?cursor.readDouble():cursor.readConvertedString(),v.type==="numeric"?cursor.readDouble():cursor.readConvertedString()]; break;
+        const values=v.missingKind==="discrete"?v.missingValues:[];
+        v.missingKind="range"; v.missingValues=[v.type==="numeric"?cursor.readDouble():cursor.readValueString(),v.type==="numeric"?cursor.readDouble():cursor.readValueString(),...values]; break;
       }
       case "9": {
         const v=variables[varOffset]; if(!v) throw porSyntax("SPSS POR: low-range missing value precedes variable.", "LOW_RANGE_BEFORE_VARIABLE", "missing-value-record", tagOffset);
-        v.missingKind="range"; v.missingValues=[v.type==="numeric"?Number.NEGATIVE_INFINITY:"",v.type==="numeric"?cursor.readDouble():cursor.readConvertedString()]; break;
+        const values=v.missingKind==="discrete"?v.missingValues:[];
+        v.missingKind="range"; v.missingValues=[v.type==="numeric"?Number.NEGATIVE_INFINITY:"",v.type==="numeric"?cursor.readDouble():cursor.readValueString(),...values]; break;
       }
       case "A": {
         const v=variables[varOffset]; if(!v) throw porSyntax("SPSS POR: high-range missing value precedes variable.", "HIGH_RANGE_BEFORE_VARIABLE", "missing-value-record", tagOffset);
-        v.missingKind="range"; v.missingValues=[v.type==="numeric"?cursor.readDouble():cursor.readConvertedString(),v.type==="numeric"?Number.POSITIVE_INFINITY:""]; break;
+        const values=v.missingKind==="discrete"?v.missingValues:[];
+        v.missingKind="range"; v.missingValues=[v.type==="numeric"?cursor.readDouble():cursor.readValueString(),v.type==="numeric"?Number.POSITIVE_INFINITY:"",...values]; break;
       }
       case "C": {
         const v=variables[varOffset]; if(!v) throw porSyntax("SPSS POR: variable label precedes variable.", "LABEL_BEFORE_VARIABLE", "variable-label-record", tagOffset);
@@ -372,7 +380,7 @@ export function readSpssPor(inputValue: BinaryBufferInput, options: ReadSpssPorO
         void labelName;
         const pairs:[number|string,string][]=[];
         for(let i=0;i<labelCount;i++) {
-          const key=type==="numeric"?cursor.readDouble():cursor.readConvertedString();
+          const key=type==="numeric"?cursor.readDouble():cursor.readValueString();
           const label=cursor.readConvertedString();
           pairs.push([key,label]);
         }

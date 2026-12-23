@@ -12,3 +12,12 @@
 - report(fisherTest): TypeError; now "OR = ..., p = ..., CI".
 - report(): an achieved level printed with all its decimals; now four significant digits.
 - report(result with rho != 0): "Log-rank test"; now "G-rho test (rho = ...)" (needs survdiff to carry rho).
+- readXpt: a file of two or more members returned the later members' headers and data as rows; now the first member.
+- readPor: a missing range followed by a discrete value lost the range; now both.
+- readSav, readPor: string missing values and value labels lost leading blanks (data kept them), so wrong cells were null and labels did not match; now kept.
+- readSav: "CP932" declared in the file, a multiple-response set of non-ASCII names and a variable set name without "$" made the file unreadable; long-string labels keyed like "10" were reordered.
+- readSas: two different Japanese names were "duplicate" with the automatic encoding.
+- readSav, readPor, readDta: value labels and missing values of date, date-time and time columns stayed in file units; now in the data's.
+- readSav etc. with dates "iso": 59.9999999 s gave "00:00:59"; now "00:01:00".
+- readXlsx: rows without r were put two rows apart; _xHHHH_ escapes were returned literally; duplicate colNames lost a column; one name per unskipped column was refused.
+- readXlsx, readCsv family, haven readers: a column "__proto__" was missing from data.

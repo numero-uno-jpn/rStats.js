@@ -66,7 +66,8 @@ export interface FileVariable {
   readonly format: string | null;
   /**
    * The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has
-   * none. A label may name a value the data do not contain.
+   * none. A label may name a value the data do not contain. The values of a date, date-time or time column are in the
+   * data's form (converted with them).
    */
   readonly valueLabels?: readonly {
     /**
@@ -88,7 +89,8 @@ export interface FileVariable {
   /**
    * SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).
    * Absent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;
-   * with `userNa: true` they are kept.
+   * with `userNa: true` they are kept. The discrete values of a date, date-time or time column are in the data's form
+   * (converted with them); a range stays in numbers.
    */
   readonly userMissing?: {
     /** The discrete missing values (none when the column has only a range) */
@@ -258,8 +260,10 @@ const pad2 = (n: number): string => String(n).padStart(2, "0");
 function isoTime(seconds: number): string {
   const sign = seconds < 0 ? "-" : "";
   const s = Math.abs(seconds);
-  const whole = Math.floor(s);
-  const frac = s - whole;
+  // (a fraction that rounds to 1000 ms is the next second)
+  const up = Math.round((s - Math.floor(s)) * 1000) === 1000;
+  const whole = Math.floor(s) + (up ? 1 : 0);
+  const frac = up ? 0 : s - whole;
   const text = `${sign}${pad2(Math.floor(whole / 3600))}:${pad2(Math.floor((whole % 3600) / 60))}:${pad2(whole % 60)}`;
   return frac > 0 ? text + fraction(frac) : text;
 }
@@ -278,7 +282,12 @@ function isoDate(days: number | bigint): string {
 
 /** A date-time (seconds since 1970-01-01 UTC) as "YYYY-MM-DDTHH:MM:SSZ" (with a fraction when there is one) */
 function isoDateTime(seconds: number): string {
-  const { days, rest } = splitDays(seconds, 86400); // experiments/debug144-log.md I9
+  let { days, rest } = splitDays(seconds, 86400); // experiments/debug144-log.md I9
+  // (a time that rounds to 24:00:00 is the next day's start)
+  if (Math.round(rest * 1000) === 86400000) {
+    rest = 0;
+    days = typeof days === "number" ? days + 1 : days + 1n;
+  }
   return `${isoDate(days)}T${isoTime(rest)}Z`;
 }
 
@@ -333,25 +342,32 @@ function finish(source: string, cols: RawColumn[], nrow: number, label: string, 
   const data: Record<string, (number | string | null)[]> = {};
   const variables: FileVariable[] = [];
   for (const c of chosen) {
-    const values = c.values.slice(from, to).map((v): number | string | null => {
-      if (v === null || typeof v === "string") return v;
-      if (typeof v === "boolean") return v ? 1 : 0;
+    const shown = (v: number): number | string => {
       if (dates === "iso" && Number.isFinite(v)) {
         if (c.type === "date") return isoDate(v);
         if (c.type === "datetime") return isoDateTime(v);
         if (c.type === "time") return isoTime(v);
       }
       return v;
+    };
+    const values = c.values.slice(from, to).map((v): number | string | null => {
+      if (v === null || typeof v === "string") return v;
+      if (typeof v === "boolean") return v ? 1 : 0;
+      return shown(v);
     });
-    data[c.name] = values;
+    // (data[c.name] = values would set the prototype for a column named "__proto__")
+    Object.defineProperty(data, c.name, { value: values, enumerable: true, writable: true, configurable: true });
+    // the labelled and the missing values in the form of the data's (a range stays in numbers)
+    const valueLabels = c.valueLabels?.map((l) => (typeof l.value === "number" ? { ...l, value: shown(l.value) } : l));
+    const userMissing = c.userMissing && { ...c.userMissing, values: c.userMissing.values.map((v) => (typeof v === "number" ? shown(v) : v)) };
     const tags = c.tags?.slice(from, to);
     variables.push({
       name: c.name,
       label: c.label === "" ? null : c.label,
       type: c.type,
       format: c.format,
-      ...(c.valueLabels && c.valueLabels.length > 0 ? { valueLabels: c.valueLabels } : {}),
-      ...(c.userMissing ? { userMissing: c.userMissing } : {}),
+      ...(valueLabels && valueLabels.length > 0 ? { valueLabels } : {}),
+      ...(userMissing ? { userMissing } : {}),
       ...(tags && tags.some((t) => t !== null) ? { missingTags: tags } : {}),
     });
   }
@@ -565,11 +581,14 @@ function spssColumns(variables: readonly {
     // a very long string's format is its first segment's (A255); haven gives the whole width
     const format = v.type === "string" && v.width > 255 ? `A${v.width}` : spssFormat(v.printFormat);
     const type: FileVariableType = v.type === "string" ? "character" : spssType(SPSS_FORMATS[v.printFormat.type] ?? "");
-    const userMissing = spssMissing(v.userMissing);
+    // (the labelled and missing values of a date column are in the file's seconds, as the data: converted with them)
+    const converted = (x: number | string): number | string => spssValue(x, type) as number | string;
+    const m = spssMissing(v.userMissing);
+    const userMissing = m && { values: m.values.map(converted), ...(m.range ? { range: [converted(m.range[0]), converted(m.range[1])] as [number, number] } : {}) };
     return {
       name: v.name, label: v.label, type, format,
       values: columns[v.name]!.map((x) => spssValue(x, type)),
-      valueLabels: v.valueLabelList.map((l) => ({ value: l.value, label: l.label })),
+      valueLabels: v.valueLabelList.map((l) => ({ value: converted(l.value), label: l.label })),
       ...(userMissing ? { userMissing } : {}),
     };
   });
@@ -679,9 +698,10 @@ function dtaColumns(r: DtaFile): RawColumn[] {
     const character = v.storage === "str" || v.storage === "strL" || (v.storage === "alias" && /s$/.test(v.format));
     const { type, leap } = character ? { type: "character" as const, leap: false } : stataType(v.format);
     const raw = r.columns[j]!;
-    const values = type === "date" ? raw.map((x) => (typeof x === "number" ? x - STATA_EPOCH_DAYS : x))
-      : type === "datetime" ? raw.map((x) => (typeof x === "number" ? (leap ? tCToTc(x) : x) / 1000 - STATA_EPOCH_DAYS * 86400 : x))
-      : raw;
+    // (dates and date-times from Stata's origin and unit to R's; the labelled values with them)
+    const converted = <T,>(x: T): T | number => (typeof x !== "number" || (type !== "date" && type !== "datetime") ? x
+      : type === "date" ? x - STATA_EPOCH_DAYS : (leap ? tCToTc(x) : x) / 1000 - STATA_EPOCH_DAYS * 86400);
+    const values = raw.map(converted);
     const labels = !character && v.valueLabelName !== "" ? r.valueLabels.get(v.valueLabelName) : undefined;
     return {
       name: v.name,
@@ -690,7 +710,7 @@ function dtaColumns(r: DtaFile): RawColumn[] {
       format: v.format === "" ? null : v.format,
       values,
       ...(labels && labels.length > 0
-        ? { valueLabels: labels.map((l) => (l.tag === undefined ? { value: l.value, label: trimLabel(l.label) } : { value: null, tag: l.tag, label: trimLabel(l.label) })) }
+        ? { valueLabels: labels.map((l) => (l.tag === undefined ? { value: converted(l.value), label: trimLabel(l.label) } : { value: null, tag: l.tag, label: trimLabel(l.label) })) }
         : {}),
       tags: r.tags[j] ?? null,
     };

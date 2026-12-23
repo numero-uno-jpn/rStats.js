@@ -468,6 +468,11 @@ function* elements(xml: string, tag: string, section: string): Generator<{ attrs
   }
 }
 
+/** A string's `_xHHHH_` escapes (ECMA-376 ST_Xstring: Excel writes a CR as `_x000D_`, "_x" itself as `_x005F_x`) */
+function unescapeString(text: string): string {
+  return text.replace(/_x([0-9A-Fa-f]{4})_/g, (_, code: string) => String.fromCharCode(parseInt(code, 16)));
+}
+
 function textRuns(xml: string, decoder: TextDecoder): string {
   // Only the <t> of the string and of its <r> runs: the phonetic runs <rPh> (and <phoneticPr/>) are left out
   // (experiments/debug144-log.md I4); <t/> is an empty run (I5).
@@ -481,11 +486,11 @@ function textRuns(xml: string, decoder: TextDecoder): string {
     close.lastIndex = open.lastIndex;
     const end = close.exec(xml);
     if (end === null) throw malformedXml(match[1]!, "shared-strings");
-    if (match[1] === "t") parts.push(decodeXml(xml.slice(open.lastIndex, end.index)));
+    if (match[1] === "t") parts.push(unescapeString(decodeXml(xml.slice(open.lastIndex, end.index))));
     open.lastIndex = close.lastIndex;
   }
   if (runs) return parts.join("");
-  return decodeXml(xml.replace(/<[^>]*>/g, ""));
+  return unescapeString(decodeXml(xml.replace(/<[^>]*>/g, "")));
 }
 
 
@@ -898,14 +903,17 @@ export function readXlsx(
   let maxColumn = -1;
   let maxRow = -1;
   let firstRow = Number.POSITIVE_INFINITY;
+  // (the r attribute is optional: a row without it follows the row before)
+  let previousRow = 0;
   const maxRows = Math.min(requestedMaxRows, 1_048_576);
   const maxColumns = Math.min(requestedMaxColumns, 16_384);
   // rows and cells in one linear pass; a missing closing tag is an error (experiments/debug144-log.md I6)
   for (const rowElement of elements(sheetXml, "row", "worksheet-row")) {
     const rowAttrs = attributes(rowElement.attrs);
-    const rowNumber = rowAttrs.r ? Number(rowAttrs.r) : maxRow + 2;
+    const rowNumber = rowAttrs.r ? Number(rowAttrs.r) : previousRow + 1;
     if (!Number.isSafeInteger(rowNumber) || rowNumber < 1) throw new BinaryFormatSyntaxError("XLSX: invalid worksheet row number.", { format: "XLSX", code: "INVALID_WORKSHEET_ROW_NUMBER", section: "worksheet-row" });
     if (rowNumber > maxRows) throw new BinaryFormatRangeError(`XLSX: worksheet row exceeds limit ${maxRows}.`, { format: "XLSX", code: "WORKSHEET_ROW_LIMIT", section: "worksheet-row", record: rowNumber });
+    previousRow = rowNumber;
     maxRow = Math.max(maxRow, rowNumber);
     firstRow = Math.min(firstRow, rowNumber);
     let cells = rowMap.get(rowNumber);
