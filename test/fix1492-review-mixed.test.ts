@@ -170,6 +170,7 @@ describe("third reading of 1.49.2: calls in the random terms, weights, units", (
       const fit = glmer("y ~ x + (1 | g)", d, { family: "Gamma", start: { theta: [0.1] } });
       const other = glmer("y ~ x + (0 + two | g)", d, { family: "Gamma" });
       expect(Math.abs(fit.logLik - other.logLik)).toBeLessThan(1e-6);
+      expect(Math.abs(glmer("y ~ x + (1 | g)", d, { family: "Gamma" }).logLik - other.logLik)).toBeLessThan(1e-6);
     }
   });
 

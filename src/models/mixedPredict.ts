@@ -38,7 +38,7 @@ import {
   zTransposeTimes,
   type SparseSystem,
 } from "./mixedDeviance.js";
-import { expandRandomTerms, fixedPartDesign, type ExpandedRandomTerm, type MixedModelStructure } from "./mixedStructure.js";
+import { expandRandomTerms, fixedPartDesign, keptColumns, type ExpandedRandomTerm, type MixedModelStructure } from "./mixedStructure.js";
 import type { DataFrame, FrameVariable } from "./modelFrame.js";
 import { design, evaluateCalls, usedRowCount, type Design, type DesignContrast } from "./modelMatrix.js";
 import { padFields } from "./naAction.js";
@@ -173,7 +173,7 @@ function rType(x: unknown): string {
 }
 
 /** A hook that receives the fixed-effects rows and the offset of a prediction (mixedFixedRows) */
-let capture: ((x: number[][], offset: number[], xFull: number[][], fullNames: string[]) => void) | undefined;
+let capture: ((x: number[][], offset: number[], xFull: number[][], fullNames: string[], kept: number[]) => void) | undefined;
 
 /** The random part of new rows for simulation (mixedNewRows): per random-effects term of the structure */
 export interface MixedNewTermRows {
@@ -213,13 +213,13 @@ export function mixedNewRows(fit: LmerResult | GlmerResult, generalised: boolean
 /**
  * The rows of the fixed-effects model matrix of an lmer or glmer fit for new data, with their offset, built as the
  * predictions build them (the fit's terms, contrasts, levels, dropped columns and the state of its calls); `xFull` and
- * `fullNames` with the columns the fit dropped (rank deficiency) too. Internal: the reference grids of emmeans
+ * `fullNames` with the columns the fit dropped (rank deficiency) too, `kept` the places of the fit's columns in them. Internal: the reference grids of emmeans
  * (src/models/emmGrid.ts).
  */
-export function mixedFixedRows(fit: LmerResult | GlmerResult, generalised: boolean, newdata: DataFrame): { x: number[][]; offset: number[]; xFull: number[][]; fullNames: string[] } {
-  let out: { x: number[][]; offset: number[]; xFull: number[][]; fullNames: string[] } | undefined;
-  capture = (x, offset, xFull, fullNames) => {
-    out = { x, offset, xFull, fullNames };
+export function mixedFixedRows(fit: LmerResult | GlmerResult, generalised: boolean, newdata: DataFrame): { x: number[][]; offset: number[]; xFull: number[][]; fullNames: string[]; kept: number[] } {
+  let out: { x: number[][]; offset: number[]; xFull: number[][]; fullNames: string[]; kept: number[] } | undefined;
+  capture = (x, offset, xFull, fullNames, kept) => {
+    out = { x, offset, xFull, fullNames, kept };
   };
   try {
     if (generalised) glmerPredict(fit as GlmerResult, { newdata, reForm: false });
@@ -349,7 +349,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
   // the fixed part: the rows of X (the fit's dropped columns left out)
   const fd = fixed.fixedDesign;
   const xFull = fd.rowsOf(variablesOf(fd), nRows);
-  const keep = s.xColNames.map((name) => fd.colNames.indexOf(name));
+  const keep = keptColumns(s, fd);
   const x = xFull.map((row) => keep.map((j) => row[j]!));
 
   // the offset (glmer): the fit's (no newdata), a column of newdata (an offset given as a column name), or newoffset
@@ -373,7 +373,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
     }
   }
 
-  capture?.(x, offset, xFull, fd.colNames);
+  capture?.(x, offset, xFull, fd.colNames, keep);
 
   // the random part: for each selected term, the rows of its left-hand side and the level of each row; the grouping
   // columns first, then the covariates
@@ -552,21 +552,28 @@ function selectTerms(
   const { expanded } = expandRandomTerms(re, columns, split.bars);
   const groupOf = (e: ExpandedRandomTerm): number => s.groups.findIndex((g) => g.name === e.groupVariables.join(":"));
   if (expanded.some((e) => groupOf(e) < 0)) throw new RangeError("grouping factors specified in re.form that were not present in original model");
-  // the columns of each term (named as the fit names them; a variable that is not in the data as a numeric one)
+  // the columns of each term (named as the fit names them, and of the same variables: a level "2" of a factor G and a
+  // variable G2 give one name; a variable that is not in the data as a numeric one)
+  const keysOf = (lhs: FormulaNode, data: DataFrame): { names: string[]; keys: string[] } => {
+    const d = design({ response: undefined, rhs: lhs }, data, { ...(m.structureOptions.levels === undefined ? {} : { levels: m.structureOptions.levels }), dropUnusedLevels: true }, lhs);
+    return { names: d.colNames, keys: d.columnParts().map((parts) => parts.map((p) => `${p.variable}\u0000${p.name}`).join("\u0001")) };
+  };
+  const { expanded: own } = expandRandomTerms(parsed, columns, bars);
+  const fitKeys = s.terms.map((term) => keysOf(own.find((x) => `${deparseFormula(x.lhs)} | ${x.groupVariables.join(":")}` === term.label)!.lhs, fitData).keys);
   const missingNames: string[] = [];
   const out = expanded.map((e): SelectedTerm => {
     const group = groupOf(e);
     const lhsParsed: ParsedFormula = { response: undefined, rhs: e.lhs };
     const absent = termsVariables(lhsParsed, columns).filter((v) => !Object.hasOwn(fitData, v));
     const namesData: DataFrame = absent.length === 0 ? fitData : { ...fitData, ...Object.fromEntries(absent.map((v) => [v, new Array<number>(s.rows.length).fill(0)])) };
-    const names = design(lhsParsed, namesData, { ...(m.structureOptions.levels === undefined ? {} : { levels: m.structureOptions.levels }), dropUnusedLevels: true }, e.lhs).colNames;
-    const cols = names.map((name) => {
-      const term = s.terms.findIndex((t) => t.group === group && t.columns.includes(name));
+    const { names, keys } = keysOf(e.lhs, namesData);
+    const cols = names.map((name, c) => {
+      const term = s.terms.findIndex((t, k) => t.group === group && fitKeys[k]!.includes(keys[c]!));
       if (term < 0) {
         if (!missingNames.includes(name)) missingNames.push(name);
         return { term: -1, column: -1 };
       }
-      return { term, column: s.terms[term]!.columns.indexOf(name) };
+      return { term, column: fitKeys[term]!.indexOf(keys[c]!) };
     });
     return { lhs: e.lhs, groupVariables: e.groupVariables, group, columns: cols };
   });

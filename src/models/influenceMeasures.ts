@@ -22,7 +22,7 @@ import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
 import { pf } from "../distributions/f.js";
 import type { LmResult } from "./lm.js";
-import { lmCooksDistanceRows, checkLmFit } from "./lmInfluence.js";
+import { lmCooksDistanceRows, checkLmFit, leftOutRatio } from "./lmInfluence.js";
 import {
   familyOf,
   glmCooksDistanceRows,
@@ -133,7 +133,7 @@ function sigmaRatios(b: InfluenceBase): { s: number; ratio: number[] } {
     if (!(d > 1)) return NaN;
     if (!(h[i]! < 1)) return 1;
     const u = v / s;
-    return Math.sqrt((d - (u * u) / (1 - h[i]!)) / (d - 1));
+    return leftOutRatio(d, u, h[i]!);
   });
   return { s, ratio };
 }

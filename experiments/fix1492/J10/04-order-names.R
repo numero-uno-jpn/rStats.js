@@ -1,0 +1,11 @@
+# M6: where metafor puts an own column of 1; CG11: coxme and coxph with "- 1"
+suppressMessages({library(metafor); library(survival); library(coxme)})
+x <- 1:6; y6 <- c(0.2, 0.5, 0.4, 0.9, 1.1, 1); v6 <- c(0.1, 0.2, 0.1, 0.3, 0.1, 0.2); q <- c(1, 0, 2, 1, 0, 3)
+r <- rma(y6, v6, mods = cbind(x, one = 1, q), intercept = FALSE, method = "EE"); print(coef(r))
+print(predict(r, newmods = cbind(5, 3))$pred)
+r <- rma(y6, v6, mods = cbind(one = 1, x, q), intercept = FALSE, method = "EE"); print(coef(r))
+r <- rma.mv(y6, v6, mods = cbind(x, one = 1, q), intercept = FALSE); print(coef(r)); print(c(r$QM, r[["QMdf"]][1]))
+set.seed(3); g <- rep(1:10, each = 8); x1 <- rnorm(80); b <- rnorm(10, 0, 0.5)
+time <- rexp(80, exp(0.5 * x1 + b[g])); status <- rbinom(80, 1, 0.8); f3 <- factor(rep(c("u", "v", "w"), length.out = 80))
+print(fixef(coxme(Surv(time, status) ~ x1 + f3 - 1 + (1 | g)))); print(fixef(coxme(Surv(time, status) ~ x1 + f3 + (1 | g))))
+print(coef(coxph(Surv(time, status) ~ x1 + f3 - 1)))

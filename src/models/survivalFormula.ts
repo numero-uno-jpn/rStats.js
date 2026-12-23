@@ -325,7 +325,8 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     const w = typeof options.weights === "string" ? data[options.weights] : options.weights;
     if (w === undefined) throw new RangeError(`object '${String(options.weights)}' not found`);
     if (w.length !== n) throw new RangeError("variable lengths differ (found for '(weights)')");
-    extra[SYN.weights] = Array.from(w as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+    // ("" is a missing value, as in the other columns: Number("") is 0, an invalid weight)
+    extra[SYN.weights] = Array.from(w as ArrayLike<number | string | null>, (v) => (v === null || v === "" ? NaN : Number(v)));
   }
   if (options.id !== undefined) {
     // a variable of the model frame, as R's id: a row with a missing id (null, undefined or NaN) is dropped

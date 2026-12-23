@@ -1,0 +1,23 @@
+[
+{"item":"M6","severity":"medium","area":"glmer","en":"Gamma models with the inverse link stopped where a smaller starting theta gives the fit."},
+{"item":"CG1-CG2","severity":"high","area":"coxme","en":"The fit of a random slope depended on the unit and origin of its covariate; the variance could be 0."},
+{"item":"CG3","severity":"high","area":"aov","en":"A covariate far from 0 was left out of its stratum, and the other F-tests were wrong."},
+{"item":"CG4","severity":"medium","area":"glmnet","en":"The null deviance was not that of the intercept model."},
+{"item":"CG5","severity":"medium","area":"glmnet","en":"The multinomial path did not start at the unpenalised fit."},
+{"item":"CG7","severity":"medium","area":"coxme","en":"Nested groups whose joined labels agree were taken for one."},
+{"item":"CG8","severity":"low","area":"glmnet","en":"Folds of weight 0 counted in the standard error."},
+{"item":"CG10","severity":"low","area":"glmnet","en":"A probability of 0.5 gave the second class."},
+{"item":"CG11","severity":"low","area":"coxme","en":"The error for a constant or dependent covariate blamed the weights."},
+{"item":"CG12","severity":"low","area":"coxme","en":"coxmeAnova depended on the order of the models."},
+{"item":"M1","severity":"high","area":"rma","en":"Moderators in large units gave a rank error."},
+{"item":"M2","severity":"medium","area":"rma","en":"The smaller of two maxima of the likelihood was given."},
+{"item":"M3","severity":"high","area":"rma","en":"newmods with a value for a dropped moderator gave wrong predictions."},
+{"item":"M4","severity":"medium","area":"lm","en":"The unit of a predictor hid a prediction that is not estimable."},
+{"item":"M5","severity":"medium","area":"sandwich","en":"Robust standard errors lost digits for a covariate far from 0."},
+{"item":"M6-meta","severity":"medium","area":"rma","en":"An own column of 1 that is not first was not the intercept."},
+{"item":"M7","severity":"medium","area":"regtest","en":"The lm test lost digits for a moderator far from 0."},
+{"item":"M8","severity":"low","area":"rma","en":"Equal estimates through the origin gave QE 0."},
+{"item":"M9","severity":"low","area":"lm","en":"The studentized residual of the one wrong point of an exact line was NaN or noise."},
+{"item":"names","severity":"high","area":"lmer","en":"A factor level and a variable of one column name were mixed up in predictions, reForm and emmeans."},
+{"item":"weights","severity":"low","area":"survival","en":"An empty text in the weights' column was an error, not a missing value."}
+]

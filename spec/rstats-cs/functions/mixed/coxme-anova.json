@@ -47,12 +47,12 @@
     ]
   },
   "semantics": {
-    "summary": "Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood\n(no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each\nmodel refitted with the random terms; R refits through the fit's call, which fails for more than one term, log\n3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph } formula fits, from the\nsmallest): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one\nbefore, Df the change of the degrees of freedom (the integrated df of a coxme fit, the number of coefficients of a\ncoxph fit).",
+    "summary": "Analysis of deviance of coxme fits. Equivalent to R's `coxme::anova.coxme()`. One fit: a sequential table, the null log partial likelihood\n(no covariates, no random effects) and then the integrated likelihood as each fixed term is added in turn (each\nmodel refitted with the random terms; R refits through the fit's call, which fails for more than one term, log\n3.7), Df the number of the term's coefficients. Several fits (coxme or {@link coxph } formula fits, in either\norder of size): their log likelihoods (integrated for coxme) and the likelihood-ratio tests of each against the one\nbefore, Df the change of the degrees of freedom (the integrated df of a coxme fit, the number of coefficients of a\ncoxph fit).",
     "details": [
       "With one fit, the table has a NULL row for the null log partial likelihood (no covariates and no random effects), then one row per fixed term, each giving the integrated likelihood of the model with that term added in turn.",
       "Each model in the single-fit table is refitted with the random terms of the original fit, by re-running the fit's call. This fails when there is more than one fixed term (R's error, log item 3.7).",
       "Df for a single-fit row is the number of coefficients of that term.",
-      "With several fits, rows follow the order given (the text says from the smallest model, but the order is not checked). Each row gives the log likelihood (integrated for coxme fits) and a likelihood-ratio test against the row before it.",
+      "With several fits, rows follow the order given (of two neighbours either can be the larger; the test is the same). Each row gives the log likelihood (integrated for coxme fits) and a likelihood-ratio test against the row before it.",
       "Df in the several-fit table is the change in degrees of freedom: the integrated df for a coxme fit, and the number of coefficients for a coxph formula fit."
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

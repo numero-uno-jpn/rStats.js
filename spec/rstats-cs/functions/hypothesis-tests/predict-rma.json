@@ -48,7 +48,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "MatrixInput | readonly number[]",
-                "description": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
+                "description": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor). Not the\nvalues of moderators that the fit dropped as redundant (an error).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -369,7 +369,7 @@
         "widget": "union-input",
         "order": 2,
         "label": "Moderator values",
-        "help": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
+        "help": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor). Not the\nvalues of moderators that the fit dropped as redundant (an error).",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

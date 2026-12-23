@@ -117,6 +117,14 @@ export interface MixedModelStructure {
   response?: FrameVariable[];
 }
 
+/**
+ * The place of each column of a fit's X (aliased columns dropped) in the full design of its fixed part: by term and name,
+ * as a level of a factor and a variable can give two columns of one name (a level "2" of G beside a variable G2)
+ */
+export function keptColumns(s: MixedModelStructure, design: { colNames: readonly string[]; assign: readonly number[] }): number[] {
+  return s.xColNames.map((name, j) => design.colNames.findIndex((nm, c) => nm === name && design.assign[c] === s.xAssign[j]));
+}
+
 /** Options of {@link mixedModelStructure}: those of the fixed-effects model matrix (contr.poly accepted too). */
 export type MixedModelStructureOptions = Omit<ModelMatrixOptions, "contrasts"> & {
   contrasts?: Record<string, DesignContrast>;

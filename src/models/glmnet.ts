@@ -700,7 +700,9 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
   if (!Number.isInteger(dfmax) || dfmax < 1 || !Number.isInteger(pmax) || pmax < 1) throw new RangeError("dfmax and pmax must be positive integers");
   if (!(fdev >= 0) || !Number.isFinite(fdev) || !(devmax > 0 && devmax <= 1)) throw new RangeError("invalid fdev or devmax");
   const a0: number[] = [], beta: number[][] = [], df: number[] = [], devRatio: number[] = [], converged: boolean[] = [], kktResidual: number[] = [];
-  const nullDev = deviance(y, eta0, w, family);
+  // (the null model has the intercept and the offset only, also where columns are not penalised, as R's nulldev:
+  // experiments/fix1492/J10/02-coxme-glmnet.txt; the path itself starts at the fit of those columns, eta0)
+  const nullDev = deviance(y, pf.some(v => v === 0) ? offset.map(v => y0 + v) : eta0, w, family);
   // (reported with the weights as given, as R: the fit's weights are normalised to sum to n; 1.35.1 P3, the weighted
   // cases of experiments/fuzz1351-regression-glmnet.json all differed by the factor sum(w) / n)
   const reportedNullDev = (family === "gaussian" ? nullDev * n : nullDev) * (wsum / n);
@@ -1083,11 +1085,32 @@ function glmnetMultinomial(
   let center = 0; for (const v of initialA) center += v; center /= kCount;
   const aNull = intercept ? initialA.map(v => v - center) : new Array<number>(kCount).fill(0);
   const nullDev = 2 * multinomialObjective(xs, y, w, aNull, xs[0]!.map(() => new Array<number>(kCount).fill(0)), 0, alpha, penalty, grouped, ridgePenalty);
+  const maxit = options.maxit ?? 100000, thresh = options.thresh ?? 1e-7;
+  if (!Number.isInteger(maxit) || maxit < 1 || !(thresh > 0) || !Number.isFinite(thresh)) throw new RangeError("maxit and thresh must be positive");
+  const lower = normalizeVector(options.lowerLimits, p, -Infinity), upper = normalizeVector(options.upperLimits, p, Infinity);
+  for (let j = 0; j < p; j++) {
+    if (Number.isNaN(lower[j]) || Number.isNaN(upper[j])) throw new RangeError(MISSING_LIMIT); // (1.44.3, as glmnetScalar)
+    if (lower[j]! > 0) throw new RangeError("Lower limits should be non-positive");
+    if (upper[j]! < 0) throw new RangeError("Upper limits should be non-negative");
+    lower[j] = lower[j]! * fitScale[j]!; upper[j] = upper[j]! * fitScale[j]!;
+  }
+  // The path starts at the fit of the columns that are not penalised (the intercepts alone where there are none), as
+  // glmnetScalar's: its first lambda is the smallest at which no penalised column enters
+  let startA = aNull.slice(), startB = Array.from({ length: p }, () => new Array<number>(kCount).fill(0));
+  let etaNull: number[][] | undefined;
+  if (penalty.some((v, j) => v === 0 && !constant[j])) {
+    const own = xs.map(row => row.map((v, j) => penalty[j] === 0 ? v : 0));
+    const nullFit = fitMultinomialOne(own, y, w, startA, startB, 0, alpha, penalty, grouped, lower, upper, maxit, thresh, intercept, ridgePenalty);
+    startA = nullFit.a0; startB = nullFit.beta; etaNull = nullFit.eta;
+  }
   const gradient = Array.from({ length: p }, () => new Array<number>(kCount).fill(0));
   let nullDenominator = 0; for (const v of aNull) nullDenominator += Math.exp(v);
   for (let i = 0; i < n; i++) {
+    const own = etaNull?.[i];
+    const largest = own === undefined ? 0 : maxOf(own);
+    const denominator = own === undefined ? nullDenominator : own.reduce((v, e) => v + Math.exp(e - largest), 0);
     for (let k = 0; k < kCount; k++) {
-      const prob = Math.exp(aNull[k]!) / nullDenominator;
+      const prob = Math.exp(own === undefined ? aNull[k]! : own[k]! - largest) / denominator;
       const residual = w[i]! * (prob - (y[i] === k ? 1 : 0)) / n;
       for (let j = 0; j < p; j++) gradient[j]![k] = gradient[j]![k]! + residual * xs[i]![j]!;
     }
@@ -1109,20 +1132,11 @@ function glmnetMultinomial(
   const lambdas = options.lambda ? Array.from(options.lambda).sort((a, b) => b - a) : // (sorted as glmnetScalar's; 1.44.3)
     Array.from({ length: nlambda }, (_, i) => lambdaMax * Math.exp(Math.log(minRatio) * i / Math.max(1, nlambda - 1)));
   if (!lambdas.length || lambdas.some((v, i) => !(v > 0) || (i > 0 && v > lambdas[i - 1]!))) throw new RangeError("lambda must be a decreasing positive sequence");
-  const lower = normalizeVector(options.lowerLimits, p, -Infinity), upper = normalizeVector(options.upperLimits, p, Infinity);
-  for (let j = 0; j < p; j++) {
-    if (Number.isNaN(lower[j]) || Number.isNaN(upper[j])) throw new RangeError(MISSING_LIMIT); // (1.44.3, as glmnetScalar)
-    if (lower[j]! > 0) throw new RangeError("Lower limits should be non-positive");
-    if (upper[j]! < 0) throw new RangeError("Upper limits should be non-negative");
-    lower[j] = lower[j]! * fitScale[j]!; upper[j] = upper[j]! * fitScale[j]!;
-  }
-  const maxit = options.maxit ?? 100000, thresh = options.thresh ?? 1e-7;
   const fdev = options.fdev ?? 1e-5, devmax = options.devmax ?? 0.999;
-  if (!Number.isInteger(maxit) || maxit < 1 || !(thresh > 0) || !Number.isFinite(thresh)) throw new RangeError("maxit and thresh must be positive");
   if (!(fdev >= 0) || !Number.isFinite(fdev) || !(devmax > 0 && devmax <= 1)) throw new RangeError("invalid fdev or devmax");
   const a0: number[][] = classes.map(() => [] as number[]), betaByClass: Record<string, number[][]> = Object.fromEntries(classes.map(name => [name, Array.from({ length: p }, () => [] as number[])]));
   const dfmat = classes.map(() => [] as number[]), devRatio: number[] = [], converged: boolean[] = [], kktResidual: number[] = [];
-  let startA = aNull.slice(), startB = Array.from({ length: p }, () => new Array<number>(kCount).fill(0)), npasses = 0;
+  let npasses = 0;
   const everActive = new Set<number>();
   let pastPmax: string | undefined;
   const dfmax = options.dfmax ?? p + 1, pmax = options.pmax ?? p;
@@ -1374,7 +1388,7 @@ export function glmnetPredict(
     return newx.map((row, i) => {
       const eta = result.a0 + offset[i]! + row.reduce((v, z, j) => v + z * result.beta[j]!, 0);
       if (type === "response") return inverseLink(eta, fit.family);
-      if (type === "class") return inverseLink(eta, fit.family) >= 0.5 ? 1 : 0;
+      if (type === "class") return inverseLink(eta, fit.family) > 0.5 ? 1 : 0;
       return eta;
     });
   });
@@ -1453,7 +1467,8 @@ function cvGlmnetMultinomial(
   const caseWeights = options.weights === undefined ? y.map(() => 1) : Array.from(options.weights);
   const weightedMean = (values: readonly number[], weights: readonly number[]): number => {
     let total = 0, wsum = 0;
-    for (let i = 0; i < values.length; i++) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
+    // (a fold of weight 0 has no mean loss and does not count)
+    for (let i = 0; i < values.length; i++) if (weights[i] !== 0) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
     return total / wsum;
   };
   const foldRows = folds.map(fold => y.map((_, i) => i).filter(i => foldid[i] === fold));
@@ -1464,7 +1479,7 @@ function cvGlmnetMultinomial(
       const values = foldRows.map(rows => weightedMean(rows.map(i => observationLoss(i, k)), rows.map(i => caseWeights[i]!)));
       const m = weightedMean(values, foldWeights);
       cvm.push(m);
-      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), foldWeights) / (folds.length - 1)));
+      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), foldWeights) / (foldWeights.filter(v => v > 0).length - 1)));
     } else {
       const values = y.map((_, i) => observationLoss(i, k));
       const m = weightedMean(values, caseWeights);
@@ -1600,7 +1615,8 @@ export function cvGlmnet(
   const loss = (i: number, k: number): number => {
     const observed = numericY[i]!, predicted = predictions[i]![k]!;
     if (measure === "mae") return classes * Math.abs(predicted - observed);
-    if (measure === "class") return (predicted >= 0.5) === (observed >= 0.5) ? 0 : 1;
+    // (a tie is the first class, as in glmnetPredict)
+    if (measure === "class") return (predicted > 0.5) === (observed >= 0.5) ? 0 : 1;
     if (measure === "deviance" && fit.family === "binomial") {
       const mu = Math.max(1e-15, Math.min(1 - 1e-15, predicted));
       return 2 * ((observed > 0 ? observed * Math.log(observed / mu) : 0) + (observed < 1 ? (1 - observed) * Math.log((1 - observed) / (1 - mu)) : 0));
@@ -1620,7 +1636,8 @@ export function cvGlmnet(
   const caseWeights = options.weights === undefined ? numericY.map(() => 1) : Array.from(options.weights);
   const weightedMean = (values: readonly number[], weights: readonly number[]): number => {
     let total = 0, wsum = 0;
-    for (let i = 0; i < values.length; i++) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
+    // (a fold of weight 0 has no mean loss and does not count)
+    for (let i = 0; i < values.length; i++) if (weights[i] !== 0) { total += weights[i]! * values[i]!; wsum += weights[i]!; }
     return total / wsum;
   };
   const auc = (indices: readonly number[], k: number): number => {
@@ -1640,7 +1657,7 @@ export function cvGlmnet(
       const foldWeights = foldScores.map(indices => sum(indices.map(i => caseWeights[i]!)));
       const m = weightedMean(values, foldWeights);
       cvm.push(m);
-      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), foldWeights) / (folds.length - 1)));
+      cvsd.push(Math.sqrt(weightedMean(values.map(v => (v - m) ** 2), foldWeights) / (foldWeights.filter(v => v > 0).length - 1)));
     } else {
       const values = numericY.map((_, i) => loss(i, k));
       const m = weightedMean(values, caseWeights);
