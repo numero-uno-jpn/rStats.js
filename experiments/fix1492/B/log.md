@@ -14,3 +14,13 @@
 - P4 gsdesign: fixed (panels refined where the next look's law is narrower than 0.03; alpha off by 8.9e-6 at t1 = 0.999999 before, < 5e-10 now; same bits otherwise)
 - P5 powerEpiInt/ssizeEpiInt: fixed (p00..p11 must sum to 1 within 0.01)
 - P6 pwrChisqTest: fixed (N with w = 0 is an error)
+
+## htest-1
+- F1 free1waySummary one-sided permutation p: fixed. The report's expected less/greater are the other way round: free1way's "greater" is a positive shift of the second group (its asymptotic test and the sign of z), which is wilcoxTest's "less" of (first, second).
+- (swept) unknown alternative/test/what strings: fixed (errors).
+- F3 fractional weights with exact: fixed (warning, no p-value).
+- F4 dead block in the exact p-value: fixed.
+- F5 exact with probit etc.: fixed (counted by halves above 4e6 partial sums, up to N = 44; above, R's "cannot compute" warning). Same results as the direct count (compared for n = 9..24).
+- F6 PI for large shifts: fixed (closed forms above |d| = 8: probit normal, cloglog/loglog logistic).
+- F7 PI of NaN limits: fixed (NaN).
+- new, found while fixing F4: Monte Carlo p-value ignored the weights (weights all 3, B = 20000: p = 0; the expanded data: 0.069): fixed (hypergeometric counts of the copies; unit weights keep R's stream).
