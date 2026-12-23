@@ -6,6 +6,7 @@
 // rStats.js goes to the maximum (the choices of oracle/glmnb-behaviour.md).
 
 // generated: na-normalize.mjs (import)
+import { checkSameResponse } from "./glmAnova.js";
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { unirootCore } from "../numerics/integrate.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
@@ -892,6 +893,7 @@ export function glmNbAnova(...fits: (GlmNbResult | GlmNbFormulaResult)[]): GlmNb
   }
   const n = (f: GlmResult): number => f.priorWeights.filter((w) => w > 0).length;
   if (fits.some((f) => n(f) !== n(fits[0]!))) throw new RangeError("glmNbAnova: the fits must have the same number of observations");
+  checkSameResponse(fits);
   // (a stable sort: fits of equal residual df stay in the order given)
   const ordered = fits.map((f, i) => ({ f, i })).sort((a, b) => b.f.dfResidual - a.f.dfResidual || a.i - b.i).map((e) => e.f);
   const rows = ordered.map((f, i): GlmNbAnovaRow => {
