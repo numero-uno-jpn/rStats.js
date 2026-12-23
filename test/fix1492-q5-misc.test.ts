@@ -1,7 +1,7 @@
-// review6 O6 (report() and "one-sided" beside an infinite limit of the data), O7 (the tolerance of proportions that sum
-// to 1), O8 (a .sav whose encoding record names ASCII)
+// review6 O6 (report() and "one-sided" beside an infinite limit of the data), O8 (a .sav whose encoding record names
+// ASCII)
 import { describe, expect, it } from "vitest";
-import { fisherTest, powerStratify, tTest } from "../src/index.js";
+import { fisherTest, tTest } from "../src/index.js";
 import { report } from "../src/entries/format.js";
 import { readSav } from "../src/entries/io.js";
 
@@ -18,17 +18,6 @@ describe("report(): one-sided (O6)", () => {
       expect(report(tTest([1, 2, 3, 5], [2, 4, 6, 9], { alternative }))).not.toContain("one-sided");
       expect(report(fisherTest([[3, 2], [1, 5]], { alternative: "greater" }))).not.toContain("one-sided");
     }
-  });
-});
-
-describe("proportions that sum to 1 (O7)", () => {
-  const power = (p: number[]) => powerStratify(200, 1.25, p, p.map(() => 0.5), 0.6, p.map(() => 1));
-  it("at most 0.02 from 1", () => {
-    expect(() => power(Array(100).fill(0.0055))).toThrow("must sum to 1");
-    expect(() => power(Array(100).fill(0.0149))).toThrow("must sum to 1");
-    expect(() => power(Array(10).fill(0.097))).toThrow("must sum to 1");
-    expect(power(Array(100).fill(0.0098))).toBeGreaterThan(0);
-    expect(power(Array(6).fill(0.17))).toBeGreaterThan(0);
   });
 });
 

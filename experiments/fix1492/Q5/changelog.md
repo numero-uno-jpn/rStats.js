@@ -6,5 +6,4 @@
 - qcc, cusum, ewma, mqcc: "" alone in newdata was "" or 0; now missing.
 - ansariTest (confInt, large samples): up to 100 s and 3 GB; now 0.3 s for normal data of 8000 per group (skewed data 3 s).
 - report(): "one-sided" is said where the infinite limit or estimate comes from the data.
-- powerStratify, powerEpiInt: proportions may differ from a sum of 1 by at most 0.02.
 - readSav: an encoding record naming ASCII is treated as the ASCII codes are.
