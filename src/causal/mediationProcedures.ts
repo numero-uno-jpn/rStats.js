@@ -136,22 +136,37 @@ function columnsBehind(columns: readonly ModelColumn[], variable: string): strin
 }
 
 /**
- * Whether a term is a function of a variable (the treatment or the mediator): it reads every column of the data that the
- * variable reads, as `log(M)`, `scale(M)` or `I(M * 2)` do for M. Of a variable that is a call of several columns, a
- * term that shares only some of them is a covariate (`I(w0 / h^2)` beside the mediator `I(w / h^2)`), unless the parts
- * of the term read the columns of the call that are no term of their own and nothing else (`X:M` for the mediator
- * `I(M - C)` where C is a term)
+ * Whether a term changes with a variable (the treatment or the mediator), from the columns of the data that the two
+ * read, so that `X:M`, `I(X * M)` and `X:log(M)` are one case. It does where it reads every column that the variable
+ * reads (`log(M)`, `scale(M)` or `I(M * 2)` for M). Of a variable that is a call of several columns, `I(M - C)`, those
+ * that are terms of their own (C) are covariates held at their values ({@link columnsBehind} gives the others). A term
+ * that reads one of the others changes with the variable where it is an interaction with the treatment or a covariate
+ * of the model, that is, where it also reads a column that another term alone reads: `X:M`, `I(X * M)`, `I(M * G)`
+ * beside G. `I(w0 / h^2)` beside the mediator `I(w / h^2)` is a covariate, and so are the columns of such a covariate
+ * within a term (`X:I(w0 / h^2)`). A product term with a part that reads the others alone is an interaction too (`M:G`
+ * without G)
  */
 function carries(columns: readonly ModelColumn[], column: ModelColumn, variable: string): boolean {
   const read = [...new Set(columns.flatMap((c) => [...c.readsOf(variable)]))];
   if ((read.length === 0 ? [variable] : read).every((v) => column.reads.includes(v))) return true;
+  if (read.length < 2) return false;
   const own = columnsBehind(columns, variable);
-  if (own.length >= read.length) return false;
-  const within = column.parts.flatMap((q) => {
-    const of = column.readsOf(q.variable);
-    return of.every((v) => own.includes(v)) ? of : [];
-  });
-  return own.every((v) => within.includes(v));
+  if (own.length < read.length) {
+    const within = column.parts.flatMap((q) => {
+      const of = column.readsOf(q.variable);
+      return of.every((v) => own.includes(v)) ? of : [];
+    });
+    if (own.every((v) => within.includes(v))) return true;
+  }
+  // the other terms of one variable, and the columns of the term without those of the covariates in it
+  const single = columns.filter((c) => c !== column && c.parts.length === 1 && c.parts[0]!.variable !== variable);
+  const size = new Set(column.reads).size;
+  let rest = column.reads;
+  for (const c of single) {
+    const inside = c.reads.length < size && c.reads.some((v) => own.includes(v)) && c.reads.every((v) => column.reads.includes(v));
+    if (inside && !carries(columns, c, variable)) rest = rest.filter((v) => !c.reads.includes(v));
+  }
+  return rest.some((v) => own.includes(v)) && rest.some((v) => !own.includes(v) && single.some((c) => c.reads.every((u) => u === v)));
 }
 
 /**
