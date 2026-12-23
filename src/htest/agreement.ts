@@ -101,7 +101,7 @@ export interface KappaResult extends DataUsageResult {
  * The levels are the distinct ratings of both raters sorted as R sorts their character forms (so 10 sorts before 2,
  * which matters for the weighted kappas). Rows with a missing value (`NaN`) are dropped. The variance of the test is
  * the one under the null hypothesis; the p-value is computed as 2 Φ(−|z|), so small p-values are more accurate than
- * irr's.
+ * irr's. Where one rater gives every subject the same rating, kappa is 0 and the test is not defined (`NaN`).
  *
  * @param ratings - An n × 2 matrix (array of rows): the ratings of the two raters for each subject, with at least 2
  *   complete rows.
@@ -158,8 +158,12 @@ export function kappa2(ratings: readonly (readonly (number | string | null)[])[]
   const u = Array.from({ length: c }, (_, r) => sum(b.map((bs, s) => bs * W[r]![s]!)));
   const v = Array.from({ length: c }, (_, s) => sum(a.map((ar, r) => ar * W[r]![s]!)));
   const variance0 = (terms((r, s) => a[r]! * b[s]! * (W[r]![s]! - (u[r]! + v[s]!)) ** 2) - pe * pe) / (n * (1 - pe) ** 2);
-  const statistic = value / Math.sqrt(variance0);
-  const result: Required<KappaResult> = { value, statistic, pValue: twoSidedP(statistic), warnings: [], dataUsage: usage.build() };
+  // One rater with a single category: the expected agreement is the observed one whatever the other's ratings, so that
+  // kappa is 0 and its null variance 0; the rounding of the sums left z = 0, NaN or -4e-8
+  const oneCategory = a.includes(1) || b.includes(1);
+  const undefinedTest = oneCategory && pe < 1;
+  const statistic = undefinedTest ? NaN : value / Math.sqrt(variance0);
+  const result: Required<KappaResult> = { value: undefinedTest ? 0 : value, statistic, pValue: twoSidedP(statistic), warnings: [], dataUsage: usage.build() };
   return attachUsage(result, result.dataUsage);
 }
 
@@ -341,7 +345,7 @@ export function icc(ratings: readonly (readonly number[])[], options: IccOptions
     const FU = ratio * q(df2, df1);
     const [value, Fvalue, bound] =
       unit === "single"
-        ? [(msr - ms) / (msr + (k - 1) * ms), (ratio * (1 - r0)) / (1 + (k - 1) * r0), (f: number) => (f - 1) / (f + k - 1)]
+        ? [(msr - ms) / (msr + (k - 1) * ms), (ratio * (1 - r0)) / (1 + (k - 1) * r0), (f: number) => (f === Infinity ? 1 : (f - 1) / (f + k - 1))]
         : [(msr - ms) / msr, ratio * (1 - r0), (f: number) => 1 - 1 / f];
     return attachUsage({ value, Fvalue, fValue: Fvalue, df1, df2, pValue: upper(Fvalue, df1, df2), lbound: bound(FL), ubound: bound(FU), warnings: [] }, ratings.length);
   }
@@ -353,20 +357,22 @@ export function icc(ratings: readonly (readonly number[])[], options: IccOptions
     unit === "single" ? (msr - mse) / (msr + (k - 1) * mse + (k / n) * (msc - mse)) : (msr - mse) / (msr + (msc - mse) / n);
   const [a0, b0] = coefficients(r0);
   const Fvalue = msr / (a0 * msc + b0 * mse);
-  const df2 = dfOf(a0, b0);
+  // (no residual variation: the combination is 0; with r0 = 0 it is MSe alone, on its own degrees of freedom)
+  const df2 = r0 === 0 && mse === 0 ? (n - 1) * (k - 1) : dfOf(a0, b0);
   // the bounds use the coefficients of the estimate, with k in both units
   const [a, b] = [(k * value) / (n * (1 - value)), 1 + (k * value * (n - 1)) / (n * (1 - value))];
   const v = dfOf(a, b);
   const FL = q(df1, v);
   const FU = q(v, df1);
-  const [lbound, ubound] =
+  // (raters who agree everywhere: 1; F Infinity has the p-value 0 whatever the degrees of freedom)
+  const [lbound, ubound] = msc === 0 && mse === 0 && msr > 0 ? [1, 1] :
     unit === "single"
       ? [
           (n * (msr - FL * mse)) / (FL * (k * msc + (k * n - k - n) * mse) + n * msr),
           (n * (FU * msr - mse)) / (k * msc + (k * n - k - n) * mse + n * FU * msr),
         ]
       : [(n * (msr - FL * mse)) / (FL * (msc - mse) + n * msr), (n * (FU * msr - mse)) / (msc - mse + n * FU * msr)];
-  return attachUsage({ value, Fvalue, fValue: Fvalue, df1, df2, pValue: upper(Fvalue, df1, df2), lbound, ubound, warnings: [] }, ratings.length);
+  return attachUsage({ value, Fvalue, fValue: Fvalue, df1, df2, pValue: Fvalue === Infinity ? 0 : upper(Fvalue, df1, df2), lbound, ubound, warnings: [] }, ratings.length);
 }
 
 /**

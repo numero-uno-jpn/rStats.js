@@ -102,6 +102,9 @@ function ncpOfT(t: number, df: number, p: number): number {
   return uniroot((ncp) => pt(t, df, { ncp }) - p, t - h, t + h, { ...EXACT, extendInt: "downX" }).root;
 }
 
+/** The largest absolute value, missing values left out */
+const maxAbs = (v: readonly number[]): number => v.reduce((m, u) => Math.max(m, Number.isNaN(u) ? 0 : Math.abs(u)), 0);
+
 function standardizedDifference(x: Sample, y: Sample | undefined, options: CohensDOptions, adjust: boolean): CohensDResult {
   // 1.44.3 (V6): null is R's NA (NaN for mu, rejected below; an error for pooledSd, paired and adjust), not the
   // default; undefined is the default
@@ -167,7 +170,9 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
     }
   }
   const j = adjust ? hedgesJ(df) : 1;
-  const muS = ldexp(mu, -k);
+  let muS = ldexp(mu, -k);
+  // (paired differences that are all mu up to the rounding of the data, 5.3 - 5.1 and 0.2: 0/0, as in whole units)
+  if (ys !== undefined && paired && s === 0 && Math.abs(d - muS) <= 8 * Number.EPSILON * ldexp(maxAbs(xs) + maxAbs(ys), -k)) muS = d;
   const value = ((d - muS) / s) * j;
   const name = adjust ? "Hedges_g" : "Cohens_d";
   if (ci === null) return { name, value, warnings };
