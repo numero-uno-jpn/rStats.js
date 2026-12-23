@@ -573,7 +573,7 @@
     },
     "shewhartRules": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
-      "groups": [],
+      "groups": [["lcl","ucl"]],
       "factors": {
         "lcl": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "ucl": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
@@ -648,7 +648,7 @@
     },
     "qccOverdispersionTest": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
-      "groups": [],
+      "groups": [["size","type"]],
       "factors": {
         "size": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2},{"level":"given","type":"any"}]},
         "type": {"levels":[{"level":"default","absent":true},{"level":"binomial","eq":["binomial"]},{"level":"poisson","eq":["poisson"]}]}

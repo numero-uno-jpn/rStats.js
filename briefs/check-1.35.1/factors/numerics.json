@@ -199,7 +199,7 @@
     "nlm": {
       "axes": ["na","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
       "axesEdited": true,
-      "groups": [],
+      "groups": [["iterlim","steptol"],["steptol","typsize"]],
       "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one parameter is not 2"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one parameter is constant anyway"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"an outlier needs other parameters"},{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"constant parameters have no outlier"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale at a time"}],
       "factors": {
         "hessian": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
