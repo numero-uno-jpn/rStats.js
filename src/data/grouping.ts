@@ -9,6 +9,7 @@
 // level's value.
 
 // generated: na-normalize.mjs (import)
+import { isName } from "../models/formulaExpr.js";
 import { naLabels } from "../internal/missing.js";
 import { float64Column, plainArrays } from "../internal/typed.js";
 import { reportWarnings } from "../internal/warnings.js";
@@ -376,12 +377,11 @@ function aggregateFormula(formula: string, columns: readonly string[]): { values
   if (tilde < 0) throw new SyntaxError("invalid formula: missing '~'");
   const lhs = formula.slice(0, tilde).trim();
   const { rhs } = parseFormula(`~ ${formula.slice(tilde + 1)}`);
-  const name = /^[A-Za-z.][A-Za-z0-9._]*$/;
   let values: string[] | undefined;
   if (lhs !== ".") {
     const m = /^cbind\s*\((.*)\)$/s.exec(lhs);
     values = m === null ? [lhs] : m[1]!.split(",").map((s) => s.trim());
-    if (values.some((v) => !name.test(v) || v === ".")) {
+    if (values.some((v) => !isName(v) || v === ".")) {
       throw new SyntaxError("invalid formula: the left-hand side must be a variable, cbind(...) of variables or '.'");
     }
   } else if (formulaVariables(rhs, []).length < formulaVariables(rhs, ["."]).length) {

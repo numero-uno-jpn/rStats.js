@@ -6,6 +6,7 @@
 // source was read. The components are maximised to the optimum (metafor's nlminb stops near it, 1e-5 relative).
 
 // generated: na-normalize.mjs (import)
+import { nameSource } from "../models/formulaExpr.js";
 import { checkChoice } from "../internal/choice.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -532,7 +533,7 @@ function parseRandom(options: RmaMvOptions, kAll: number, rows: number[], struct
     } else {
       // GEN: random intercept and slopes of the inner formula's columns, one level per distinct row of its model matrix
       // (a missing value in a variable of the inner formula: R's error; the model frame would drop the row)
-      for (const nm of new Set(lhs.match(/[A-Za-z.][A-Za-z0-9._]*/g) ?? [])) if (data !== undefined && nm in data && rows.some((i) => isMissing((data[nm] as ArrayLike<unknown>)[i]))) naError();
+      for (const nm of new Set(lhs.match(new RegExp(nameSource, "gu")) ?? [])) if (data !== undefined && nm in data && rows.some((i) => isMissing((data[nm] as ArrayLike<unknown>)[i]))) naError();
       const built = buildDesign(kAll, `~ ${lhs}`, true, data);
       const Z = rows.map((i) => built.x[i]!);
       if (!Z.every((r) => r.every(Number.isFinite))) naError();

@@ -5,6 +5,7 @@
 // documentation, the papers they cite and the output of R; no source of R or of a package was read). Written for
 // rStats.js.
 // generated: na-normalize.mjs (import)
+import { isName } from "./formulaExpr.js";
 import { cellNumber } from "../internal/missing.js";
 import { plainArrays } from "../internal/typed.js";
 import { naNumbers } from "../internal/missing.js";
@@ -165,8 +166,8 @@ function parseBtFormula(formula: string): Terms {
   for (const raw of f.split("+").map((s) => s.trim())) {
     if (raw === "..") t.player = true;
     else if (/^\(\s*1\s*\|\s*\.\.\s*\)$/.test(raw)) t.random = true;
-    else if (/^[A-Za-z._][A-Za-z0-9._]*\[\s*\.\.\s*\]$/.test(raw)) t.covariates.push(raw.replace(/\s/g, "").replace(/\[\.\.\]$/, ""));
-    else if (/^[A-Za-z._][A-Za-z0-9._]*$/.test(raw)) t.contest.push(raw);
+    else if (/\[\s*\.\.\s*\]$/.test(raw) && isName(raw.replace(/\[\s*\.\.\s*\]$/, "").replace(/^_/, "."))) t.covariates.push(raw.replace(/\s/g, "").replace(/\[\.\.\]$/, ""));
+    else if (isName(raw.replace(/^_/, "."))) t.contest.push(raw);
     else throw new RangeError(`unsupported term "${raw}" in the formula of btm`);
   }
   return t;

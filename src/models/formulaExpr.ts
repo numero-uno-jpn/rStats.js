@@ -19,7 +19,12 @@ import { compareCodePoints } from "./modelFrame.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 
 /** A syntactic name (as src/models/formula.ts) */
-export const NAME = /^(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*/u;
+// (the source of a name, for the other patterns of the library that hold one: nameSource; with the flag "u")
+export const nameSource = String.raw`(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*`;
+export const NAME = new RegExp(`^${nameSource}`, "u");
+const WHOLE_NAME = new RegExp(`^${nameSource}$`, "u");
+/** Whether a text is a variable name as the formulas read one (as lm: letters of any script) */
+export const isName = (s: string): boolean => WHOLE_NAME.test(s);
 
 /** An expression inside a formula call. */
 export type Expr =

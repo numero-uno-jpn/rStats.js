@@ -5,6 +5,7 @@
 // The maximum is found by Newton's method on the (penalised) log-likelihood to machine precision; nnet's BFGS stops
 // earlier (about 1e-5 from the maximum by default), so the fixtures compare with R converged tightly.
 // generated: na-normalize.mjs (import)
+import { isName } from "./formulaExpr.js";
 import { naOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -634,7 +635,7 @@ export function multinomPredictRows(fit: MultinomResult, options: MultinomPredic
       const column = data[name];
       // a factor made in the formula (`factor(g)`) is not a column of newdata: the design evaluates it (1.44.3: an
       // error, "object 'factor(g)' not found")
-      if (column === undefined && !/^[A-Za-z.][A-Za-z0-9._]*$/.test(name)) continue;
+      if (column === undefined && !isName(name)) continue;
       if (column === undefined) throw new RangeError(`object '${name}' not found`);
       for (const raw of column) {
         if (raw === null || raw === undefined || (typeof raw === "number" && Number.isNaN(raw))) continue;

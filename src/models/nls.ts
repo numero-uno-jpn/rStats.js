@@ -3,6 +3,7 @@
 // Golub & Pereyra (1973), and oracle/nls-behaviour.md. No R or PORT source was used.
 
 // generated: na-normalize.mjs (import)
+import { isName } from "./formulaExpr.js";
 import { cellNumber } from "../internal/missing.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
@@ -263,7 +264,7 @@ function selfStartCall(formula: string): { model: string; inputs: string[]; cano
   const spec = SELF_START_PARAMETERS[m[1]!];
   if (spec === undefined) return undefined;
   const args = m[2]!.split(",").map((a) => a.trim());
-  if (args.length !== spec.inputs + spec.parameters.length || !args.every((a) => /^[A-Za-z.][A-Za-z0-9._]*$/.test(a))) return undefined;
+  if (args.length !== spec.inputs + spec.parameters.length || !args.every(isName)) return undefined;
   const canonical = new Map(args.slice(spec.inputs).map((a, k) => [a, spec.parameters[k]!] as const));
   return { model: m[1]!, inputs: args.slice(0, spec.inputs), canonical };
 }
