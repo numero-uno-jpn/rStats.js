@@ -7,6 +7,7 @@
 // that its largest absolute element is positive (Choice 4 of oracle/core129-behaviour.md; R's signs come from LAPACK).
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
+import { naCells } from "../internal/missing.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import type { MatrixInput } from "../linalg/matrix.js";
@@ -413,6 +414,7 @@ function princompScores(fit: PrincompResult, rows: number[][]): number[][] {
  */
 export function princompPredict(fit: PrincompResult, newdata: MatrixInput | Sample): number[][] {
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
+  newdata = naCells(newdata);
   if (fit.center.some(Number.isNaN)) throw new RangeError("princompPredict: the fit has no centre (it was made from 'covmat')");
   return princompScores(fit, rowsOf(newdata, "princompPredict"));
 }

@@ -8,6 +8,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
+import { naCells } from "../internal/missing.js";
 import { zeros } from "../internal/denseHelpers.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -999,6 +1000,8 @@ export function predictCrr(
 ): number[][] {
   cov1 = naNumbers(cov1); // generated: na-normalize.mjs
   cov2 = naNumbers(cov2); // generated: na-normalize.mjs
+  cov1 = naCells(cov1);
+  cov2 = naCells(cov2);
   const [p1, p2] = fit.covariateDimensions;
   if (p1 > 0 && cov1 === undefined) throw new TypeError("'cov1' is required by this fit");
   if (p2 > 0 && cov2 === undefined) throw new TypeError("'cov2' is required by this fit");

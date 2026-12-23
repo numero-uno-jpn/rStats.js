@@ -117,6 +117,7 @@ export function splineDesign(knots: readonly number[], x: readonly number[], opt
   knots = naNumbers(knots); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["derivs"]); // generated: na-normalize.mjs
+  x = naCells(x);
   const ord = options.ord ?? 4;
   const t = [...knots].sort((a, b) => a - b);
   const nk = t.length;

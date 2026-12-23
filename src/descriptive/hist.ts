@@ -399,7 +399,7 @@ export function ecdf(x: Sample): (q: number) => number
   return (q: number): number => {
     // null is a missing value, as NaN (experiments/debug144-log.md null)
     q = naNumber(q);
-    if (Number.isNaN(q)) return NaN;
+    if (Number.isNaN(q) || (q as unknown) === "") return NaN;
     // the number of values at or below q
     let a = 0;
     let b = n;

@@ -16,6 +16,7 @@
 //   gofn holds the weighted residual sum of squares for each number of terms (0 below nterms), gof that of nterms.
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
+import { naCells } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { supsmu } from "../timeseries/stl.js";
 import { smoothSpline, predictSmoothSpline } from "./smoothSpline.js";
@@ -353,6 +354,7 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
  */
 export function pprPredict(fit: PprResult, newx: readonly (readonly number[])[]): number[] {
   newx = naNumbers(newx); // generated: na-normalize.mjs
+  newx = naCells(newx);
   const width = fit.xNames.length;
   return newx.map((row) => {
     if (row.length !== width) throw new RangeError(`pprPredict: each row of newx must have the ${width} predictor(s) of the fit`);

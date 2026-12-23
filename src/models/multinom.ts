@@ -13,7 +13,7 @@ import { runif } from "../random/continuous.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { ldexp } from "../internal/summary.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
-import { predictionState, setFormulaState, checkNewLevels, blankCells } from "./formulaPredict.js";
+import { predictionState, setFormulaState, checkNewLevels, blankCells, blankColumns } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -66,6 +66,8 @@ export interface MultinomModel {
   predictorVariables: string[];
   /** Levels of the factor predictors. */
   factorLevels: Record<string, readonly string[]>;
+  /** The columns of strings of the data that hold "" as a value (absent when there is none): "" in new data is that value */
+  blankColumns?: string[];
   /** Contrasts used; internal. @internal */
   contrasts: Record<string, DesignContrast>;
   /** The model matrix (with its intercept column). */
@@ -438,7 +440,7 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
     parameterNames: levels.slice(1).flatMap((lv) => d.colNames.map((c) => `${lv}:${c}`)),
     value, deviance: 2 * value, logLik: -value, edf, aic: 2 * value + 2 * edf,
     fittedValues: probabilities(xs, scaledCoef), n: y.length, decay, converged, iter,
-    model: { formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))), predictorVariables: d.terms.variables.slice(1), factorLevels,
+    model: { formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))), predictorVariables: d.terms.variables.slice(1), factorLevels, ...blankColumns(data),
       contrasts: (options.contrasts ?? {}) as Record<string, DesignContrast>, x, y, weights, rows: d.frame.rows,
       internal: { centre, exps, kept, intercept, scaledCoef } },
     warnings,
@@ -630,7 +632,7 @@ export function multinomPredictRows(fit: MultinomResult, options: MultinomPredic
   let probs: number[][];
   if (options.newdata === undefined) probs = fit.fittedValues.map((r) => r.slice());
   else {
-    const model = fit.model, data = blankCells(options.newdata, model.factorLevels);
+    const model = fit.model, data = blankCells(options.newdata, model.factorLevels, model.blankColumns);
     if (dataRowCount(data, model.predictorVariables) === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     for (const [name, levels] of Object.entries(model.factorLevels)) {
       const column = data[name];

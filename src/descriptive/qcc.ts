@@ -756,7 +756,7 @@ function baseChart(data: QccData, o: { sizes?: number | readonly number[]; cente
   const sizes = type === "xbar" ? q.sizes : sizesOf(o.sizes, q.statistics.length, "sizes") ?? q.sizes;
   // (newsizes without newdata are not used, as qcc; 1.35.1 P3e)
   const newsizes = type === "xbar" || o.newdata === undefined ? q.newsizes
-    : sizesOf(o.newsizes ?? (typeof o.sizes === "number" ? o.sizes : undefined), q.newstatistics.length, "newsizes") ?? q.newsizes;
+    : sizesOf(naCells(o.newsizes) ?? (typeof o.sizes === "number" ? o.sizes : undefined), q.newstatistics.length, "newsizes") ?? q.newsizes;
   return { stats: [...q.statistics, ...q.newstatistics], sizes: [...sizes, ...newsizes], count: q.statistics.length,
     center: q.center as number, sd: q.stdDev as number };
 }

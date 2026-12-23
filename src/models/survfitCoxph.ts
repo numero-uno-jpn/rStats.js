@@ -5,6 +5,7 @@
 // and the variance of the predicted cumulative hazard (Tsiatis 1981). Written for rStats.js (no ported code).
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
+import { naCellOptions } from "../internal/missing.js";
 import { rowOnBasis } from "./designBasis.js";
 import { coxph, coxphFrameOf, type CoxphFormulaResult, type CoxphOptions, type CoxphResult } from "./coxph.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -183,6 +184,7 @@ export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, statu
     options = naOptions(options, ["newdata", "times", "start", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
     status = naLabels(status); // generated: na-normalize.mjs
     options = naLabelOptions(options, ["strata"]); // generated: na-normalize.mjs
+    options = naCellOptions(options, ["newdata"]);
   if (!Array.isArray(time)) return inheritUsage(survfitCoxphFit(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions), [time]);
   return survfitCoxphArrays(time as readonly number[], status as readonly (number | string | boolean | null)[], x!, options);
 }

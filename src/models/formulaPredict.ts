@@ -132,9 +132,10 @@ export function dataRows(data: DataFrame, rows: readonly number[]): DataFrame {
  * New data with "" (an empty cell) as the missing value null wherever the fit cannot have met it as a value: a column
  * that the fit read as numbers, or a factor without the level "". `levels` are those of the fit's factors (by variable,
  * such as "g" or "factor(g)"), `data` the fit's data where it is at hand: a column of strings holding "" may be
- * compared with "" in a call, and stays. `newdata` itself when there is nothing to change
+ * compared with "" in a call, and stays; a fit that does not keep its data keeps the names of those columns instead
+ * ({@link blankColumns}). `newdata` itself when there is nothing to change
  */
-export function blankCells<T>(newdata: T, levels: Readonly<Record<string, readonly unknown[]>>, data?: object): T {
+export function blankCells<T>(newdata: T, levels: Readonly<Record<string, readonly unknown[]>>, data: object | readonly string[] | undefined): T {
   if (!isDataFrame(newdata)) return newdata;
   let out: Record<string, unknown> | undefined;
   for (const [name, column] of Object.entries(newdata)) {
@@ -146,12 +147,19 @@ export function blankCells<T>(newdata: T, levels: Readonly<Record<string, readon
       // a column that a call reads: factor(g), interaction(g, h), ifelse(g == "", ...)
       const word = new RegExp(`(^|[^A-Za-z0-9._])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^A-Za-z0-9._])`);
       if (Object.entries(levels).some(([key, lv]) => lv.includes("") && word.test(key))) continue;
-      const fitted = (data as Record<string, unknown> | undefined)?.[name];
-      if (Array.isArray(fitted) && (naLabels(fitted) as readonly unknown[]).includes("")) continue;
+      if (Array.isArray(data) ? data.includes(name) : holdsBlank((data as Record<string, unknown> | undefined)?.[name])) continue;
     }
     (out ??= { ...(newdata as Record<string, unknown>) })[name] = values.map((v) => (v === "" ? null : v));
   }
   return (out ?? newdata) as T;
+}
+
+const holdsBlank = (column: unknown): boolean => Array.isArray(column) && column.includes("") && (naLabels(column) as readonly unknown[]).includes("");
+
+/** The columns of strings of a fit's data that hold "" as a value, as an option of the fit's model (none: no field) */
+export function blankColumns(data: DataFrame): { blankColumns?: string[] } {
+  const names = Object.keys(data).filter((name) => holdsBlank(data[name]));
+  return names.length === 0 ? {} : { blankColumns: names };
 }
 
 /** An error for a value of a factor's column in new data that is none of the fit's levels */

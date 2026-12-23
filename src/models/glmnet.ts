@@ -3,6 +3,7 @@
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions, naVectorized, naLabels } from "../internal/missing.js";
+import { naCells } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
 import { median } from "../internal/denseHelpers.js";
 import { maxOf } from "../internal/extremes.js";
@@ -1337,6 +1338,7 @@ export function glmnetPredict(
   checkOptionChoice(options, "type", GLMNET_PREDICT_TYPE_VALUES, "glmnetPredict", ["link","response","class"]); // generated: option-keys.mjs
   newx = naNumbers(newx); // generated: na-normalize.mjs
   options = naOptions(options, ["s", "offset"]); // generated: na-normalize.mjs
+  newx = naCells(newx);
   if (newx.some(r => r.length !== fit.model.columns || r.some(v => !Number.isFinite(v)))) throw new RangeError("newx must be finite and have the fitted number of columns");
   const values = options.s === undefined ? fit.lambda.slice() :
     typeof options.s === "number" ? [options.s] : Array.from(options.s);

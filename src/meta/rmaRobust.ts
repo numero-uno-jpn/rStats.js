@@ -449,7 +449,8 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
       throw new RangeError(`Dimensions of 'newmods' (${r.length}) do not match the number of coefficients (${p - (hasInt ? 1 : 0)}).`);
     });
   }
-  if (rows.some((r) => r.some(Number.isNaN))) {
+  // (a missing value in newmods gives a missing prediction for its row, as predictRma)
+  if (options.newmods === undefined && rows.some((r) => r.some(Number.isNaN))) {
     if (p !== 1 || !hasInt) throw new RangeError("Need to specify 'newmods' argument for a model with moderators.");
   }
   const df = options.robust !== undefined ? options.robust.ddf[0]! : fit.test === "t" ? minOf(fit.ddf) : NaN;
