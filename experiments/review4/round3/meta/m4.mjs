@@ -1,0 +1,3 @@
+import*as R from"./ref.mjs";const L={};for(const n of["new","mid","old"]){L[n]=await import(`../lib/${n}.mjs`);L[n].setWarningHandler?.(()=>{})}
+for(const s of[1,2,3,4]){const r=R.rng(s*77),y=[],x=[],g=[];const sb=[.3,.05,.5,.1][s-1];for(let i=0;i<9;i++){const a=R.norm(r),b=sb*R.norm(r);for(let j=0;j<7;j++){const z=Math.round(r()*40-20)/10;x.push(z);g.push("g"+i);y.push(.2+.4*z+a+b*z+.6*R.norm(r))}}
+ for(const[n,sh]of[["old",0],["new",0],["new",14],["new",300]]){const t=Date.now();try{const f=L[n].lmer("y ~ x + (x | g)",{y,x:x.map(z=>z+sh),g});const c=L[n].confintLmer(f);console.log(s,n,sh,c.names.map((q,i)=>`${q} ${c.lower[i].toPrecision(6)} ${c.upper[i].toPrecision(6)}`).join(" | "),Date.now()-t,"ms",c.warnings.length)}catch(e){console.log(s,n,sh,e.message)}}}

@@ -1,0 +1,10 @@
+import*as R from"./ref.mjs";const L={};for(const n of["new","old"]){L[n]=await import(`../lib/${n}.mjs`);L[n].setWarningHandler?.(()=>{})}
+const T0=Date.now(),cnt={};let s;const kinds=["UN2nd","GEN3","HCS3","CS3","AR3","UN2","CAR+ID"];
+for(s=1;Date.now()-T0<52000;s++){const r=R.rng(s*9176),kd=kinds[s%kinds.length],N=8+Math.floor(r()*5),J=kd==="UN2"?2:3;const D={id:[],inn:[],t:[],z:[],lab:[]},y=[],v=[];
+ for(let i=0;i<N;i++){const a=R.norm(r);for(let j=0;j<J;j++){if(r()<.1)continue;D.id.push("i"+i);D.lab.push("l"+(i%4));D.inn.push("L"+j);D.t.push(j+.5*(j>1));D.z.push(Math.round(r()*20)/10);const w=.03+.15*r();v.push(w);y.push(.3+(.4+.3*j)*(.7*a+.7*R.norm(r))+Math.sqrt(w)*R.norm(r))}}
+ const o=kd==="UN2nd"?{random:["~ t | id","~ inn | lab"],struct:["CAR","UN"]}:kd==="GEN3"?{random:"~ t + z | id",struct:"GEN"}:kd==="CAR+ID"?{random:["~ inn | id","~ t | lab"],struct:["ID","CAR"]}:{random:"~ inn | id",struct:kd.replace(/\d/,"")};o.data=D;
+ const g=kd==="UN2nd"?"phi":"rho",c=kd==="UN2nd"||kd==="GEN3"?1+Math.floor(r()*3):1;const q=cnt[kd]??={n:0,above:0,nan:0,oldAbove:0,oldNan:0,err:0};q.n++;const xs=kd==="CAR+ID"?[.1,.5,.9]:[-.9,-.4,.1,.5,.9];
+ for(const n in L)try{const f=L[n].rmaMv(y,v,o);const gg=f[g].length?g:"tau2";const p=L[n].profileRmaMv(f,{[gg]:c,steps:xs});const d=p.ll.map(z=>z-p.llMax);if(d.some(z=>z>1e-3)){q[n==="new"?"above":"oldAbove"]++;if(q.above<=2&&n==="new")console.log(s,kd,gg,c,f[gg].map(z=>+z.toFixed(3)).join(),"d",d.map(z=>+z.toFixed(3)).join(" "))}if(d.some(Number.isNaN))q[n==="new"?"nan":"oldNan"]++}catch(e){q.err++;if(q.err<2)console.log(kd,n,e.message)}}
+console.log(cnt,"last",s);
+const go=(k,n,tau)=>{const r=R.rng(k*n+7);const d={ai:[],n1i:[],ci:[],n2i:[]};for(let i=0;i<k;i++){d.ai.push(R.binom(r,n,1/(1+Math.exp(1.5-.4-tau*R.norm(r)))));d.n1i.push(n);d.ci.push(R.binom(r,n,1/(1+Math.exp(1.5))));d.n2i.push(n)}const out=[];for(const m in L){const t=Date.now();const f=L[m].rmaGlmm({measure:"OR",model:"CM.EL",...d});out.push(m+" "+(Date.now()-t)+"ms tau2 "+f.tau2.toPrecision(6))}console.log("time k",k,"n",n,"tau",tau,out.join(" | "))};
+go(10,50,.4);go(15,300,.4);go(15,300,2);go(10,1500,.3);

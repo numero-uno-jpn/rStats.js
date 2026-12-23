@@ -1,0 +1,2 @@
+const d={ai:[1,0,2,0,1],n1i:[50,60,40,80,50],ci:[0,1,0,1,0],n2i:[50,60,40,80,50]};const e={ai:[...d.ai,0],n1i:[...d.n1i,0],ci:[...d.ci,5],n2i:[...d.n2i,40]};
+for(const n of["old","mid","new"]){const m=await import(`../lib/${n}.mjs`);m.setWarningHandler?.(()=>{});for(const[l,a]of[["5 studies",d],["+ a study with an empty arm (0 of 0, 5 of 40)",e]]){if(n!=="new"&&l[0]==="5")continue;try{const f=m.rmaGlmm({measure:"OR",model:"CM.EL",...a});console.log(n,l,"beta",f.beta,"se",f.se,"tau2",f.tau2,f.warnings)}catch(x){console.log(n,l,"ERR",x.message)}}}
