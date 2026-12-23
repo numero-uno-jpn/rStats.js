@@ -7,6 +7,9 @@ import type { Obj } from "./shape.js";
 const isNumbers = (v: unknown): boolean => Array.isArray(v) || ArrayBuffer.isView(v);
 
 /** For each name, the key of the label when the value `v` of the object `x` is meant in the other sense */
+/** What a p-value stands beside: its test statistic, or the estimate or interval it is about */
+const TESTED = ["statistic", "statisticName", "z", "t", "f", "F", "chisq", "Chisq", "stat", "tValue", "zValue", "estimate", "effect", "ci", "confInt", "wald", "F.ratio", "t.ratio", "z.ratio", "W", "Q", "lrt", "LRT"];
+
 const SENSES: Readonly<Record<string, (v: unknown, x: Obj) => string | undefined>> = {
   // (the seasonal period of holtWinters, stl and stlm, a number beside the series' values; modes' is how often its
   // `value` occurs, and paretoChart's frequencies are a vector)
@@ -21,6 +24,9 @@ const SENSES: Readonly<Record<string, (v: unknown, x: Obj) => string | undefined
   mode: (_, x) => (x.diffs !== undefined ? "differenceMode" : undefined),
   // (auc's correct standardises a partial area; elsewhere it is a continuity correction)
   correct: (_, x) => (x.partialAuc !== undefined ? "partialAucStandardised" : undefined),
+  // (a property `p` is a p-value beside a test or an estimate, with no p-value of another name; elsewhere it is a count
+  // of coefficients (rma, rma.mv), a proportion (ssizeEpi, selectionDesign) or a power of a distance, shown as "p")
+  p: (_, x) => (x.pValue === undefined && x.pval === undefined && x["p.value"] === undefined && TESTED.some((k) => x[k] !== undefined) ? undefined : "symbolP"),
   // (clm's zeta are the coefficients of its scale; polr's are its thresholds)
   zeta: (_, x) => (typeof x.threshold === "string" ? "scaleCoefficients" : undefined),
   // (lmerStep's table of the fixed effects; rmaMv's fixed says which components were fixed)

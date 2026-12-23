@@ -1,0 +1,14 @@
+- format(emmeans grid): showed NaN-free numbers for non-estimable means, link-scale values for type "response" and no warnings; now emmSummary's numbers, names, messages and warnings.
+- format(), print(): a count or proportion named p (ssizeEpi, powerEpi, numDEpi, selectionDesign, rma.mv, rmaGlmm) was labelled "p-value" (and could print "< 0.0001"); now "p".
+- format(): the two log-likelihoods of coxph, survreg and tobit, lda's svd, the limits of confInt and df of QM were put on coefficient, variable or test rows by their length; now fields of their own. Properties starting "_" are shown only with full.
+- format(coxph) with robust errors: showed only se(coef) beside the robust z; now also "robust se".
+- format(rma, test "knha"): headed "z value" and QM(df) for t and F; now "t value" and F(df1, df2).
+- format(arima with fixed): standard errors shifted to other coefficients, NaN for the last; now 0 for a fixed one.
+- format(meta result of two studies): tau², tau, I², H were left out; now shown, without the limits not computed.
+- format(aovSummary with Error strata): no numbers; now each stratum's table.
+- format(emmSummary): a grid variable such as pA printed as a p-value; now as a number.
+- format(test): the confidence level was rounded with digits (97.5 -> "98 percent"); now as given.
+- report(wilcoxTest): location shift called "CI for mean difference"; now "CI".
+- report(fisherTest): TypeError; now "OR = ..., p = ..., CI".
+- report(): an achieved level printed with all its decimals; now four significant digits.
+- report(result with rho != 0): "Log-rank test"; now "G-rho test (rho = ...)" (needs survdiff to carry rho).

@@ -10,6 +10,7 @@ export const messages = {
   forTermInStratum: "{stratum} の層の {term} では",
   welch: "Welch の {symbol}",
   logrank: "ログランク検定: ",
+  gRho: "G-rho 検定 (rho = {rho}): ",
   d: "{name} = {value}",
   se: "SE = {value}",
   effectCiNoLevel:"{name} の信頼区間 [{lower}, {upper}]", effectCi: "{name} の {level}% 信頼区間 [{lower}, {upper}]",

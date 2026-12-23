@@ -18,6 +18,16 @@ type TableBlock = Extract<Block, { type: "table" }>;
 
 /** Names of properties that only label others (shown through them) */
 const LABEL_KEYS = new Set([...NAME_ARRAYS, "statisticName", "parameterName", "nullValueName", "colNames", "columnNames"]);
+// A vector is a column of a table only when it has one entry per row of it: vectors of one length are not otherwise
+// related. These are indexed by something their meaning fixes, whatever the names of that length: the two limits of an
+// interval, the two log-likelihoods or coefficients of the intercept-only and the fitted model (coxph, survreg), the
+// numbers of the two degrees of freedom of a test, lda's singular value of each discriminant, lists of the model's
+// variables (naiveBayes' predictors, lm's variables) and, unless the names are the groups', the counts and priors of
+// the classes. A name that starts with "_" is internal: never a column, and shown only with `full`.
+const NOT_PER_ROW = new Set(["confInt", "ci", "loglik", "logLik", "icoef", "QMdf", "svd", "variables", "predictors", "termLabels"]);
+const PER_GROUP = new Set(["counts", "prior"]);
+const GROUP_NAMES = new Set(["levels", "groups", "names", "labels", "rowNames", "values", "strata"]);
+const internal = (k: string): boolean => k.startsWith("_");
 /** Pairs that hold the same scalar under two names (the second is not shown when it equals the first) */
 const ALIASES: Readonly<Record<string, string>> = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik", pAdjusted: "pAdj" };
 /** Lists of sentences shown as lists */
@@ -84,7 +94,8 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   done.add("dataUsage");
   // (the fields of state that later functions use, src/internal/fitState.ts, are not shown)
   const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v) || STATE_FIELDS.has(k);
-  const restricted = (k: string): boolean => g.only !== undefined && !showAll && !g.only.has(k);
+  const restricted = (k: string): boolean => (g.only !== undefined && !showAll && !g.only.has(k)) || (!dataNames && !showAll && internal(k));
+  const column = (k: string, n: number): boolean => dataNames || (!internal(k) && !NOT_PER_ROW.has(k) && (!PER_GROUP.has(k) || names.get(n) === undefined || GROUP_NAMES.has(names.get(n)!.key)));
 
   // Parallel columns: vectors of one length make one table (with the names of that length, or three or more vectors)
   const byLength = new Map<number, string[]>();
@@ -92,7 +103,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
     if (skip(k, v) || restricted(k)) continue;
     if ((isNumArray(v) && !isMatrix(v)) || isStrArray(v) || isBoolArray(v)) {
       const n = (v as ArrayLike<unknown>).length;
-      if (n >= 2) byLength.set(n, [...(byLength.get(n) ?? []), k]);
+      if (n >= 2 && column(k, n)) byLength.set(n, [...(byLength.get(n) ?? []), k]);
     }
   }
   for (const [n, keys0] of byLength) {
@@ -306,6 +317,9 @@ export function anovaColumns(keys: readonly string[], rows: number): boolean {
 /** A missing cell of an analysis-of-variance table: NaN, null, undefined or the string "NA" (nlsAnova, polrAnova) */
 const missingCell = (v: unknown): boolean => v === null || v === undefined || v === "NA" || (typeof v === "number" && Number.isNaN(v));
 
+/** Whether property k of x holds p-values: by its name, and for a plain "p" by what stands beside it (sense.ts) */
+const isPValueName = (x: Obj, k: string): boolean => isPName(k) && labelOf(x, k).sense !== "symbolP";
+
 function cell(v: unknown, ctx: Ctx, p: boolean): Text {
   if (typeof v === "number") return p && !Number.isNaN(v) ? ctx.pval(v) : ctx.num(v);
   return scalarText(v, ctx);
@@ -321,7 +335,7 @@ function probabilities(v: unknown): boolean {
 export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowNames: string[] | undefined, ctx: Ctx, title?: Text): TableBlock {
   // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
   const data = isMarkedData(x);
-  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPName(k) && probabilities(x[k]) }));
+  const cols = keys.map((k) => ({ k, v: x[k] as ArrayLike<unknown>, p: !data && isPValueName(x, k) && probabilities(x[k]) }));
   const blank = !data && anovaColumns(keys, n);
   return {
     type: "table",
@@ -419,7 +433,7 @@ export function rowsBlock(rows: readonly Obj[], ctx: Ctx, title?: string | Label
   const keys: string[] = [];
   for (const r of rows) for (const k of Object.keys(r)) if (!keys.includes(k) && typeof r[k] !== "function") keys.push(k);
   const data = isMarkedData(rows);
-  const ps = keys.map((k) => !data && isPName(k) && rows.every((r) => probabilities([r[k]])));
+  const ps = keys.map((k) => !data && rows.every((r) => probabilities([r[k]]) && (r[k] === undefined || isPValueName(r, k))));
   const blank = !data && anovaColumns(keys, rows.length);
   return {
     type: "table",

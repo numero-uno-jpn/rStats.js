@@ -6,9 +6,12 @@
 import { en } from "./locale.js";
 import type { Block, Text } from "./ir.js";
 import { columnsBlock, matrixBlock, objectTable } from "./generic.js";
-import { formatNumber, P_FLOOR } from "./number.js";
+import { markData } from "../internal/dataMark.js";
+import { formatLevel, formatNumber, P_FLOOR } from "./number.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isStrArray, namedMatrix, scalarText } from "./shape.js";
-import { rowsCovariance } from "../models/emmeans.js";
+import { emmSummary as summariseGrid } from "../models/emmeans.js";
+import type { EmmGrid } from "../models/emmGrid.js";
+import { unreported } from "../internal/warnings.js";
 import { exponentiatedMeasureLabel, shouldExponentiate } from "./exponentiation.js";
 
 export interface Layout {
@@ -66,7 +69,7 @@ const htest: Family = {
       else head.push(line(msg("alternative.other.plain", { alt: { term: alt } })));
     }
     if (isNumArray(x.confInt) && x.confInt.length === 2) {
-      const level = num0(x.confLevel) ? num(100 * x.confLevel) : "95";
+      const level = num0(x.confLevel) ? formatLevel(x.confLevel) : "95";
       // two different limits that round to the same text (a tiny interval: "1  1") get digits until they differ
       const [lo, hi] = Array.from(x.confInt);
       let ends = [num(lo!), num(hi!)];
@@ -88,6 +91,21 @@ export function htestExplanations(x: Obj): Block {
   const shown = ["statistic", "parameter", "pValue", "alternative", "confInt", "estimate"].filter((k) => x[k] !== undefined);
   return { type: "fields", title: msg("explanations"), rows: shown.map((k) => ({ label: { label: k }, value: { explain: k, family: "htest" } })) };
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// aov with Error() strata (aovSummary): the table of each stratum under its name, as R's print
+
+const aovStrata: Family = {
+  name: "aovStrata",
+  test: (x) => Array.isArray(x.strata) && x.strata.length > 0 && x.strata.every((s) => isObj(s) && typeof s.stratum === "string" && isStrArray(s.colNames) && isMatrix(s.table)),
+  layout(x, ctx) {
+    const head = (x.strata as Obj[]).flatMap((s): Block[] => {
+      const t = objectTable(s, ctx);
+      return t === undefined ? [] : [{ type: "title", text: s.stratum as string }, t];
+    });
+    return { head, used: new Set(["strata"]) };
+  },
+};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Power calculations (power.t.test, pwr): the method as the title, the values, then the note
@@ -227,11 +245,14 @@ const coxph: Family = {
     const p = isNumArray(x.p) ? x.p : undefined;
     const used = new Set(["coefNames", "coefficients", "se", "z", "p", "stdError", "zValue", "pValue", "lower", "upper", "logtest", "waldtest", "sctest", "loglik", "score", "wald", "var", "means", "linearPredictors"]);
     const head = formulaLines(x, used);
+    // (with robust standard errors z, p and the limits are theirs: shown beside se(coef), as R's print)
+    const robust = x.usedRobust === true && isNumArray(x.robustSe) ? x.robustSe : undefined;
+    if (robust !== undefined) used.add("robustSe").add("usedRobust");
     head.push({
       type: "table",
-      columns: [{ label: "coef" }, { label: "exp(coef)" }, { label: "se(coef)" }, { label: "z" }, { label: "p" }],
+      columns: [{ label: "coef" }, { label: "exp(coef)" }, { label: "se(coef)" }, ...(robust !== undefined ? [{ label: "robust se" }] : []), { label: "z" }, { label: "p" }],
       rowNames: [...names],
-      cells: names.map((_, i) => [num(b[i]!), num(Math.exp(b[i]!)), num(se[i]!), z !== undefined ? num(z[i]!) : "", p !== undefined ? pval(p[i]!) : ""]),
+      cells: names.map((_, i) => [num(b[i]!), num(Math.exp(b[i]!)), num(se[i]!), ...(robust !== undefined ? [num(robust[i]!)] : []), z !== undefined ? num(z[i]!) : "", p !== undefined ? pval(p[i]!) : ""]),
     });
     for (const [k, m] of [["logtest", "likelihoodRatio"], ["waldtest", "waldTest"], ["sctest", "scoreTest"]] as const) {
       const t = x[k];
@@ -303,14 +324,21 @@ const rma: Family = {
     if (rows.length > 0) head.push({ type: "fields", rows });
     const p = num0(x.p) ? x.p : 1;
     head.push(line(msg("heterogeneityTest", { df: num((x.k as number) - p), value: num(x.QE as number), p: pval(x.QEp as number) })));
-    if (num0(x.QM) && (p > 1 || x.intercept === false)) head.push(line(msg("moderatorsTest", { df: num0(x.m) ? num(x.m) : num(p), value: num(x.QM), p: pval(x.QMp as number) })));
+    // (with t tests of the coefficients, test = "t" or "knha", QM is an F statistic on (m, k - p) degrees of freedom)
+    const tTests = x.test === "t" || x.test === "knha";
+    if (num0(x.QM) && (p > 1 || x.intercept === false)) {
+      const df = num0(x.m) ? num(x.m) : num(p);
+      const rest = { value: num(x.QM), p: pval(x.QMp as number) };
+      const df2 = isNumArray(x.QMdf) && Number.isFinite(x.QMdf[1]!) ? x.QMdf[1]! : (x.k as number) - p;
+      head.push(line(tTests ? msg("moderatorsTestF", { df1: df, df2: num(df2), ...rest }) : msg("moderatorsTest", { df, ...rest })));
+    }
     const m = namedMatrix(x.beta as Obj)!;
     const col = (k: string): ArrayLike<number> | undefined => (num0(x[k]) ? [x[k] as number] : isNumArray(x[k]) ? (x[k] as ArrayLike<number>) : undefined);
     const keys = ["se", "zval", "pval", "ci.lb", "ci.ub"].filter((k) => col(k)?.length === m.rows.length);
     head.push({
       type: "table",
       title: msg("modelResults"),
-      columns: [{ label: "estimate" }, ...keys.map((k) => ({ label: k === "zval" && x.test === "t" ? "tval" : k }))],
+      columns: [{ label: "estimate" }, ...keys.map((k) => ({ label: k === "zval" && tTests ? "tval" : k }))],
       rowNames: m.rowNames ?? m.rows.map((_, i) => String(i + 1)),
       cells: m.rows.map((r, i) => [num(r[0]!), ...keys.map((k) => (isPName(k) ? pval(col(k)![i]!) : num(col(k)![i]!)))]),
     });
@@ -325,37 +353,29 @@ const emmGrid: Family = {
   name: "emmGrid",
   test: (x) => x.emmGrid === true && isObj(x.grid) && isMatrix(x.linfct) && isNumArray(x.bhat) && isMatrix(x.cov),
   layout(x, ctx) {
-    const { num } = ctx;
-    const grid = x.grid as Obj;
-    const L = (x.linfct as ArrayLike<number>[]).map((r) => Array.from(r));
-    const bhat = Array.from(x.bhat as ArrayLike<number>);
-    // the estimate of a row is its linear function of the coefficients plus its offset, as emmSummary's
-    const offset = isNumArray(x.offset) ? Array.from(x.offset as ArrayLike<number>) : [];
-    const est = L.map((l, i) => l.reduce((s, v, j) => (v === 0 ? s : s + v * bhat[j]!), 0) + (Number.isNaN(offset[i] ?? 0) ? 0 : (offset[i] ?? 0)));
-    let se: number[] | undefined;
-    try {
-      const { W, s } = rowsCovariance(x as never, L);
-      se = W.map((r, i) => s[i]! * Math.sqrt(r[i]!));
-    } catch {
-      se = undefined;
-    }
-    const cols = columnTable(grid);
-    const gkeys = cols?.keys ?? [];
-    const n = L.length;
-    const estName = typeof x.estName === "string" ? x.estName : "estimate";
+    // (the numbers are emmSummary's, without tests or intervals: offsets, non-estimable rows, the type of the grid and
+    // its back-transformation, and the grid's messages and warnings, as format(emmSummary(x)) shows them; `unreported`,
+    // as the grid's warnings were passed to the handler when it was made)
+    const summary = unreported(() => summariseGrid(x as unknown as EmmGrid, { infer: false }));
+    const data = summary.data;
+    const keys = summary.columns.slice(0, summary.columns.indexOf("SE") + 1);
+    const vars = keys.slice(0, -2);
+    const est = data[keys[keys.length - 2]!]!;
+    const n = est.length;
     // (the grid's variables are the model's names, shown as they are; "contrast" is emmeans' own)
-    const columns: Text[] = [...gkeys.map((k): Text => (k === "contrast" ? { label: k } : k)), { label: estName }, ...(se !== undefined ? [{ label: "SE" }] : [])];
+    const columns: Text[] = [...vars.map((k): Text => (k === "contrast" ? { label: k } : k)), keys[keys.length - 2]!, { label: "SE" }];
     const cells = Array.from({ length: n }, (_, i) => [
-      ...gkeys.map((k) => {
-        const v = (grid[k] as ArrayLike<unknown>)[i];
-        return typeof v === "number" ? num(v) : String(v);
+      ...vars.map((k) => {
+        const v = data[k]![i];
+        return typeof v === "number" ? ctx.num(v) : String(v);
       }),
-      Number.isNaN(est[i]!) ? "nonEst" : num(est[i]!),
-      ...(se !== undefined ? [Number.isNaN(est[i]!) ? "" : num(se[i]!)] : []),
+      Number.isNaN(est[i] as number) ? "nonEst" : ctx.num(est[i] as number),
+      Number.isNaN(est[i] as number) ? "" : ctx.num(data.SE![i] as number),
     ]);
     const head: Block[] = [{ type: "table", columns, cells }];
     head.push({ type: "note", developer: true, text: "Degrees of freedom, confidence intervals and tests: format(emmSummary(x))" });
-    return { head, used: new Set(Object.keys(x)), only: new Set() };
+    const tail: Block[] = summary.messages.length > 0 ? [{ type: "list", title: { label: "messages" }, items: summary.messages.slice() }] : [];
+    return { head, tail: [...tail, ...warningBlocks(summary as unknown as Obj)], used: new Set(Object.keys(x)), only: new Set() };
   },
 };
 
@@ -368,13 +388,27 @@ const emmSummary: Family = {
     const keys = (x.columns as string[]).filter((k) => data[k] !== undefined);
     const n = columnTable(data)!.n;
     const t = columnsBlock(data, keys, n, undefined, ctx);
+    // (the grid's variables are data: a covariate "pA" is not a p-value)
+    const vars = columnsBlock(markData({ ...data }), keys, n, undefined, ctx);
     // (the columns before the estimate, which precedes "SE", are the grid's variables: the model's names, shown as they
     // are, except emmeans' own "contrast")
     const se = keys.indexOf("SE");
     const columns = t.columns.map((c, j): Text => (j < se - 1 && keys[j] !== "contrast" ? keys[j]! : c));
-    return { head: [{ type: "table", columns, cells: t.cells }], used: new Set(["columns", "data"]) };
+    const cells = t.cells.map((row, i) => row.map((c, j) => (j < se - 1 ? vars.cells[i]![j]! : c)));
+    return { head: [{ type: "table", columns, cells }], used: new Set(["columns", "data"]) };
   },
 };
+
+/** The standard errors of n coefficients from the covariance matrix of those estimated (mask true; all without one) */
+function stdErrors(v: readonly ArrayLike<number>[], mask: unknown, n: number): number[] {
+  const free = isBoolArray(mask) && mask.length === n ? mask : undefined;
+  let j = 0;
+  return Array.from({ length: n }, (_, i) => {
+    if (free !== undefined && !free[i]) return 0;
+    const k = free === undefined ? i : j++;
+    return Math.sqrt(v[k]?.[k] ?? NaN);
+  });
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // ARIMA fits: coefficients with standard errors, sigma², log-likelihood and AIC
@@ -392,10 +426,11 @@ const arima: Family = {
       title: msg("coefficients"),
       columns: [...names],
       rowNames: ["coef", "s.e."],
-      cells: [Array.from(b, num), names.map((_, i) => num(Math.sqrt(v[i]?.[i] ?? NaN)))],
+      // (varCoef covers the coefficients estimated, `mask`; a fixed one has s.e. 0, as R's print)
+      cells: [Array.from(b, num), stdErrors(v, x.mask, names.length).map(num)],
     }];
     head.push(line(msg("arimaFit", { sigma2: num(x.sigma2 as number), loglik: num(x.loglik as number), aic: num(x.aic as number) })));
-    return { head, used: new Set(["coef", "coefNames", "varCoef", "sigma2", "loglik", "aic"]), only: new Set(["method", "nobs"]) };
+    return { head, used: new Set(["coef", "coefNames", "varCoef", "mask", "sigma2", "loglik", "aic"]), only: new Set(["method", "nobs"]) };
   },
 };
 
@@ -721,15 +756,17 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
   const rows = pooled.filter((p) => num0(x[`TE.${p}`]) && num0(x[`lower.${p}`]) && num0(x[`upper.${p}`]));
   const head: Block[] = [];
   if (num0(x.k)) head.push(line(msg("numberStudies", { k: ctx.num(x.k) })));
-  const het = [x["tau2"],x["lower.tau2"],x["upper.tau2"],x["tau"],x["lower.tau"],x["upper.tau"],x["I2"],x["lower.I2"],x["upper.I2"],x["H"],x["lower.H"],x["upper.H"]];
-  if (het.every((v) => typeof v === "number" && Number.isFinite(v))) {
+  // (the estimates are shown also where their limits are not computed, as for two studies)
+  if ([x.tau2, x.tau, x.I2, x.H].every((v) => typeof v === "number" && Number.isFinite(v))) {
+    const limits = (lo: unknown, hi: unknown, scale: number, unit: string): string =>
+      typeof lo === "number" && typeof hi === "number" && Number.isFinite(lo) && Number.isFinite(hi) ? `[${ctx.num(scale * lo)}${unit}; ${ctx.num(scale * hi)}${unit}]` : "";
     head.push({type:"table",title:msg("heterogeneity"),columns:[{label:"estimate"},{label:"confInt"}],
       rowNames:[{label:"tau2"},{label:"tau"},{label:"I2"},{label:"H"}],
       cells:[
-        [ctx.num(x.tau2 as number),`[${ctx.num(x["lower.tau2"] as number)}; ${ctx.num(x["upper.tau2"] as number)}]`],
-        [ctx.num(x.tau as number),`[${ctx.num(x["lower.tau"] as number)}; ${ctx.num(x["upper.tau"] as number)}]`],
-        [`${ctx.num(100*(x.I2 as number))}%`,`[${ctx.num(100*(x["lower.I2"] as number))}%; ${ctx.num(100*(x["upper.I2"] as number))}%]`],
-        [ctx.num(x.H as number),`[${ctx.num(x["lower.H"] as number)}; ${ctx.num(x["upper.H"] as number)}]`],
+        [ctx.num(x.tau2 as number), limits(x["lower.tau2"], x["upper.tau2"], 1, "")],
+        [ctx.num(x.tau as number), limits(x["lower.tau"], x["upper.tau"], 1, "")],
+        [`${ctx.num(100*(x.I2 as number))}%`, limits(x["lower.I2"], x["upper.I2"], 100, "%")],
+        [ctx.num(x.H as number), limits(x["lower.H"], x["upper.H"], 1, "")],
       ]});
   }
   if ([x["Q"],x["df.Q"],x["pval.Q"]].every((v) => typeof v === "number" && Number.isFinite(v))) {
@@ -833,4 +870,4 @@ const trimfill: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+export const FAMILIES: readonly Family[] = [power, htest, aovStrata, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

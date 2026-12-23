@@ -1,0 +1,18 @@
+# Block E (io, format, plot), in order of time
+
+## format
+- F1 stage2 / F1 second reading (offset): not a fault in 1.49.1 (the layout already added the offset; the new test passed
+  against the unfixed source). The layout is now built from emmSummary anyway.
+- emmGrid layout (non-estimable rows, type "response", warnings, messages): fixed, from emmSummary({infer:false}).
+- labels: a property p that is a count or a proportion: fixed, general rule in sense.ts (a p-value stands beside a test
+  statistic, an estimate or an interval and has no p-value of another name).
+- vectors tabled together: fixed, general rule in generic.ts (a property whose entries are indexed by something its
+  meaning fixes is never a column). Checked by a sweep over the values of all doc examples (exampleValues) before the fix.
+- report: Wilcoxon interval, Fisher, level digits: fixed. survdiff rho: report side done, needs the field (for others).
+- meta k = 2 heterogeneity, arima fixed, robust coxph, knha headings, aovSummary strata, pA covariate, level rounded by
+  digits: fixed.
+- report(glm fit) TypeError: not a code fault (glmSummary is the way; guide 13's wording: for others).
+- S1 (report's SE on the log scale unmarked), S2 ("-0.00", "p = 1.000", tiny scales): open, a matter of style that no
+  format description or R output settles.
+- Against the unfixed src/format: 14 of the 15 tests of test/fix1492-format-results.test.ts failed (the offset test passed).
+  The aovSummary test failed before its layout was wired in.

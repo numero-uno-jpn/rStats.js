@@ -10,6 +10,7 @@ export const messages = {
   forTermInStratum: "For {term} in the {stratum} stratum, ",
   welch: "Welch's {symbol}",
   logrank: "Log-rank test: ",
+  gRho: "G-rho test (rho = {rho}): ",
   d: "{name} = {value}",
   se: "SE = {value}",
   effectCiNoLevel:"CI for {name} [{lower}, {upper}]", effectCi: "{level}% CI for {name} [{lower}, {upper}]",
