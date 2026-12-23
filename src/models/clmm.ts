@@ -695,16 +695,34 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     for (const r of Xraw) mx = Math.max(mx, Math.abs(r[k]! - xCentre[k]!));
     return mx > 0 ? Math.round(Math.log2(mx)) : 0;
   });
-  const X = Xraw.map((r) => r.map((v, k) => ldexp(v - xCentre[k]!, -xExp[k]!)));
+  let X = Xraw.map((r) => r.map((v, k) => ldexp(v - xCentre[k]!, -xExp[k]!)));
   const pX = xNames.length;
+  // With a covariate far from 0 (a date, a calendar year), centring column by column leaves a product with it
+  // (x * z) nearly collinear with z, and the search stops short of the maximum. The fit then takes each column's
+  // residual on the constant and the columns before it: Q = (X - m) T with T unit upper triangular, X - m = Q U. The
+  // coefficients of the columns of X are T times those of Q; the means m join the centres
+  const far = shift !== undefined && pX > 1 && Xraw.length > 0 && xIdx.some((_, k) => {
+    const c = Xraw.map((r) => r[k]!), lo = minOf(c), hi = maxOf(c);
+    return hi > lo && Math.abs(lo / 2 + hi / 2) > 1000 * (hi / 2 - lo / 2);
+  });
+  const xOwn = far ? triangularBasis(X) : undefined;
+  if (xOwn !== undefined) {
+    xOwn.mean.forEach((m, k) => (xCentre[k] = xCentre[k]! + ldexp(m, xExp[k]!)));
+    X = X.map((r) => r.map((v, k) => v - xOwn.mean[k]!));
+  }
+  const Q = xOwn?.Q ?? X;
+  const T = xOwn?.T, U = xOwn?.U;
+  /** The coefficients of the columns of X from those of the fit (and back), in psi */
+  const ofColumns = (psi: readonly number[], M: number[][] | undefined): number[] =>
+    M === undefined ? psi.slice() : psi.map((v, i) => (i < a || i >= a + pX ? v : M[i - a]!.reduce((t, c, k) => t + c * psi[a + k]!, 0)));
   // (the weights are not rescaled as in clm: the Laplace and quadrature approximations are not linear in them)
   const wExp = 0;
   const weights = wRaw.slice();
-  const problem: ClmProblem = { link, y, J, tJac, N: rows.map(() => [1]), X, S: rows.map(() => []), offset, scaleOffset: new Array<number>(n).fill(0), weights };
+  const problem: ClmProblem = { link, y, J, tJac, N: rows.map(() => [1]), X: Q, S: rows.map(() => []), offset, scaleOffset: new Array<number>(n).fill(0), weights };
   const nTheta = s.theta.length;
   const P = a + pX + nTheta;
   const thresholdsOf = (psi: readonly number[]): number[] => tJac.map((row) => row.reduce((t, v, k) => t + v * psi[k]!, 0));
-  const baseOf = (psi: readonly number[]): number[] => X.map((r, i) => r.reduce((t, v, k) => t + v * psi[a + k]!, offset[i]!));
+  const baseOf = (psi: readonly number[]): number[] => Q.map((r, i) => r.reduce((t, v, k) => t + v * psi[a + k]!, offset[i]!));
   const q = s.q;
   let uWarm = new Array<number>(q).fill(0);
   const negLogLik = (psi: readonly number[], keep = true): number => {
@@ -727,7 +745,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     const betaInt = fixedR.slice(a).map((v, k) => ldexp(v, xExp[k]!));
     const alphaInt = fixedR.slice(0, a).map((v, k) => v - (shift?.[k] ?? 0) * betaInt.reduce((t, b, r) => t + b * ldexp(xCentre[r]!, -xExp[r]!), 0));
     const tauGiven = st.slice(a + pX);
-    start = [...alphaInt, ...betaInt, ...thetaFromTau(s, moved ? mapTau(s, coords, tauGiven, scalarPath, toSearch) : tauGiven, scalarPath)];
+    start = ofColumns([...alphaInt, ...betaInt, ...thetaFromTau(s, moved ? mapTau(s, coords, tauGiven, scalarPath, toSearch) : tauGiven, scalarPath)], U);
   }
   // clm's fit (the random effects left out): the default start, and the fit at the boundary where every variance is 0
   let clmPsi: number[] | undefined;
@@ -821,7 +839,8 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const fin = finOrNot;
 
   // R's parameters: thresholds and β back from the fit's coordinates, tau
-  const betaR = psi.slice(a, a + pX).map((v, k) => ldexp(v, -xExp[k]!));
+  const own = ofColumns(psi, T);
+  const betaR = own.slice(a, a + pX).map((v, k) => ldexp(v, -xExp[k]!));
   const shiftTotal = betaR.reduce((t, b, r) => t + b * xCentre[r]!, 0);
   const alphaR = psi.slice(0, a).map((v, k) => v + (shift?.[k] ?? 0) * shiftTotal);
   const tauS = tauFromTheta(s, theta, scalarPath);
@@ -857,12 +876,21 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const tauJ = moved ? tauJacobian(s, coords, tauS, scalarPath) : undefined;
   if (tauJ !== undefined) freeOut.forEach((r, i) => { M[a + pX + i] = [...new Array<number>(a + pX).fill(0), ...freeS.map((c) => tauJ[r]![c]!)]; });
   if (shift !== undefined) for (let k = 0; k < a; k++) for (let r = 0; r < pX; r++) M[k]![a + r] = shift[k]! * ldexp(xCentre[r]!, -xExp[r]!);
+  // (the columns of the fit to those of X: the rows of R above are in the latter)
+  if (T !== undefined)
+    for (let i = 0; i < a + pX; i++) {
+      const row = M[i]!.slice(a, a + pX);
+      for (let k = 0; k < pX; k++) M[i]![a + k] = i < a ? row.reduce((t, v, r) => t + v * T[r]![k]!, 0) : T[i - a]![k]!;
+    }
   const exps = [...new Array<number>(a).fill(0), ...xExp, ...new Array<number>(freeOut.length).fill(0)];
   const cov = M.map((ri) => M.map((rj) => { let t = 0; for (let x1 = 0; x1 < PR; x1++) { if (ri[x1] === 0) continue; for (let z = 0; z < PR; z++) t += ri[x1]! * covInt[x1]![z]! * rj[z]!; } return t; }));
   // the gradient of the log-likelihood in R's parameters (numerical)
   const gInt = (() => { const h = hStep(xR); return xR.map((_, k) => { const u2 = xR.slice(), d2 = xR.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return -(objR(u2) - objR(d2)) / (2 * h[k]!); }); })().map((v) => ldexp(v, wExp));
+  // (the gradient in the coefficients of the columns of X: U' g)
   const gradient = gInt.slice();
-  for (let r = 0; r < pX; r++) for (let k = 0; k < a; k++) gradient[a + r] = gradient[a + r]! - M[k]![a + r]! * gradient[k]!;
+  if (U !== undefined) for (let r = 0; r < pX; r++) gradient[a + r] = U.reduce((t, row, i) => t + row[r]! * gInt[a + i]!, 0);
+  if (shift !== undefined)
+    for (let r = 0; r < pX; r++) for (let k = 0; k < a; k++) gradient[a + r] = gradient[a + r]! - shift[k]! * ldexp(xCentre[r]!, -xExp[r]!) * gradient[k]!;
   for (let r = 0; r < pX; r++) gradient[a + r] = ldexp(gradient[a + r]!, xExp[r]!);
   // (of tau: the solution of J' g = g_search, the shortest where a variance is 0 and J is not square)
   if (tauJ !== undefined && !scalarPath) {
@@ -934,9 +962,35 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     convergence: { code, message }, rows: rows.slice(), warnings: [...new Set(warnings)],
   };
   const covNames = [...coefNames, ...freeOut.map((k) => `ST${k + 1}`)];
-  result.clmmState = { problem, A, q, psi, cov, exps, nFixed: a + pX, covNames, location, xKeep, xNames, xCentre, xExp, structure: given, u: fin.u };
+  result.clmmState = { problem: { ...problem, X }, A, q, psi: own, cov, exps, nFixed: a + pX, covNames, location, xKeep, xNames, xCentre, xExp, structure: given, u: fin.u };
   attachFormulaInfo(result, location);
   return reported("clmm", result);
+}
+
+/** Q = (X - mean) T: each column less its projection on the constant and the earlier columns of Q; U = T^-1 */
+function triangularBasis(X: readonly (readonly number[])[]): { mean: number[]; Q: number[][]; T: number[][]; U: number[][] } {
+  const p = X[0]!.length, n = X.length;
+  const mean = Array.from({ length: p }, (_, k) => X.reduce((t, r) => t + r[k]!, 0) / n);
+  const cols: number[][] = [], combos: number[][] = [];
+  const U = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j): number => (i === j ? 1 : 0)));
+  for (let j = 0; j < p; j++) {
+    const v = X.map((r) => r[j]! - mean[j]!), t = Array.from({ length: p }, (_, i): number => (i === j ? 1 : 0));
+    for (let pass = 0; pass < 2; pass++)
+      cols.forEach((col, i) => {
+        const own = col.reduce((s, x) => s + x * x, 0);
+        if (!(own > 0)) return;
+        const c = v.reduce((s, x, m) => s + x * col[m]!, 0) / own;
+        for (let m = 0; m < n; m++) v[m] = v[m]! - c * col[m]!;
+        for (let m = 0; m < p; m++) t[m] = t[m]! - c * combos[i]![m]!;
+        U[i]![j] = U[i]![j]! + c;
+      });
+    // (the residual brought to about 1, as the other columns of the fit)
+    const top = v.reduce((m, x) => Math.max(m, Math.abs(x)), 0), e = top > 0 ? Math.round(Math.log2(top)) : 0;
+    cols.push(v.map((x) => ldexp(x, -e)));
+    combos.push(t.map((x) => ldexp(x, -e)));
+    for (let m = 0; m < p; m++) U[j]![m] = ldexp(U[j]![m]!, e);
+  }
+  return { mean, Q: X.map((_, i) => cols.map((c) => c[i]!)), T: Array.from({ length: p }, (_, i) => combos.map((c) => c[i]!)), U };
 }
 
 function startThresholds(y: readonly number[], w: readonly number[], J: number, tJac: readonly (readonly number[])[], link: ClmLink): number[] {
