@@ -183,7 +183,7 @@
             }
           }
         ],
-        "tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): { statistic: number; parameter: number; pValue: number; warnings: string[]; dataUsage?: DataUsage; }",
+        "tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): { statistic: number; parameter: number; pValue: number; warnings: string[]; alternative?: \"less\" | \"greater\"; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

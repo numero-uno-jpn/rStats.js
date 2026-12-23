@@ -818,7 +818,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `timeROC::timeROC()` | `timeROC` | Time-dependent ROC curves and AUC for censored event times, with a single event or competing risks: the cumulative/dynamic definition (cases T < t with the cause, controls T > t, and for competing risks definition (ii) also the subjects with another event before t), inverse probability of censoring weights from the Kaplan-Meier of the censoring, a Cox model or Aalen's additive model with the marker and `otherMarkers`; ties in the marker count 1/2. |
 | `survival::tmerge()` | `tmerge` | Build (tstart, tstop] data with time-dependent covariates and events. |
 | `equivalence::tost()` | `tost` | Two one-sided t tests of equivalence of two means. |
-| `meta::trimfill()` | `trimfill` | Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated, the side opposite to the asymmetry; the k0 mirrored studies 2 theta - TE added, then the meta-analysis of the augmented data. |
+| `meta::trimfill()` | `trimfill` | Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated; the k0 mirrored studies 2 theta - TE added on the other side, then the meta-analysis of the augmented data. |
 | `TOSTER::tsum_TOST()` | `tsumTOST` | `tTOST` from summary statistics: means, standard deviations, sample sizes and, for paired samples, the correlation of the pairs. |
 | `TukeyHSD()` | `TukeyHSD` | Tukey's honest significant differences between the group means of a one-way ANOVA. |
 | `PMCMRplus::tukeyTest()` | `tukeyTest` | Tukey's all-pairs test of means. |

@@ -620,7 +620,7 @@ export interface TrimfillResult extends DataUsageResult {
   studlab: string[];
   /** The estimated number of missing studies. */
   k0: number;
-  /** The side on which studies were filled. */
+  /** The side on which studies were filled (meta's `left`, metafor's `side`), also when none was needed. */
   side: "left" | "right";
   /** The study estimates: the originals followed by the filled ones. */
   TE: number[];
@@ -640,9 +640,11 @@ export interface TrimfillResult extends DataUsageResult {
 
 /**
  * Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated
- * (trim the k0 most extreme studies on one side, re-estimate, re-rank), the side opposite to the asymmetry (the sign of
- * the Egger-type regression of TE on seTE); the k0 mirrored studies 2 theta - TE added, then the meta-analysis of the
- * augmented data (random effect with the given tau2 method, default REML). Studies without weight (an NA estimate or
+ * (trim the k0 most extreme studies on one side, re-estimate, re-rank); the k0 mirrored studies 2 theta - TE added on the
+ * other side, then the meta-analysis of the augmented data (random effect with the given tau2 method, default REML).
+ * `side` is the side where studies are filled, as meta's `left` and metafor's `side`; when not given it is the side
+ * opposite to the asymmetry (the sign of the Egger-type regression of TE on seTE). (Until 1.49.1 it named the side
+ * trimmed, the opposite one.) Studies without weight (an NA estimate or
  * standard error) are left out, with R's note in `warnings`.
  * Equivalent to `meta::trimfill()` in R.
  *
@@ -668,11 +670,13 @@ export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studla
   let side = options.side;
   if (!side) {
     const f = unreported(() => rma(te0, se0.map((s) => s * s), { method: "FE", mods: se0.map((s) => [s]) }));
-    // the missing studies are on the side opposite to the asymmetry (log 100)
-    side = (f.beta.rows as number[][])[1]![0]! < 0 ? "left" : "right";
+    // the missing studies are on the side opposite to the asymmetry (log 100): the left, where the small studies have
+    // the large estimates
+    side = (f.beta.rows as number[][])[1]![0]! < 0 ? "right" : "left";
   }
-  // work on the side to trim as the right side: mirror the values for "left"
-  const sgn = side === "right" ? 1 : -1; const y = te0.map((t) => sgn * t);
+  // the studies trimmed are those of the other side: work on them as the right side, mirroring the values to fill on the
+  // right
+  const sgn = side === "left" ? 1 : -1; const y = te0.map((t) => sgn * t);
   const order = y.map((_, i) => i).sort((a, b) => y[a]! - y[b]!);
   const ys = order.map((i) => y[i]!), ss = order.map((i) => se0[i]!);
   const fe = (n: number): number => { const w = ss.slice(0, n).map((s) => 1 / (s * s)); return sum(w.map((wi, j) => wi * ys[j]!)) / sum(w); };

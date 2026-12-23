@@ -15,7 +15,7 @@ import { levelText } from "../internal/levels.js";
 import { groupMoments } from "../internal/summary.js";
 import { compareLabels, factorLabels, groupLevels, type GroupLabel, type GroupLevelsOptions } from "./groups.js";
 import { levelComparator } from "../internal/levels.js";
-import { checkPooledVariance } from "./multipleComparisons.js";
+import { sideAsked, checkPooledVariance } from "./multipleComparisons.js";
 import { pAdjust, type PAdjustMethod } from "./pAdjust.js";
 import { propTest } from "./propTest.js";
 import { tTest } from "./tTest.js";
@@ -52,6 +52,8 @@ export interface PairwiseResult extends DataUsageResult {
   colNames: string[];
   /** Adjustment method. */
   pAdjustMethod: PAdjustMethod | string;
+  /** The alternative, when a one-sided one was asked. */
+  alternative?: Alternative;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
 }
@@ -201,7 +203,7 @@ export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: Pair
     method = paired ? "paired t tests" : "t tests with non-pooled SD";
     compare = (i, j) => unreported(() => tTest(groups[i]!, groups[j]!, { paired, alternative })).pValue;
   }
-  return attachUsage(result(method, levels, table(k, compare, adjust), adjust), usage);
+  return attachUsage({ ...result(method, levels, table(k, compare, adjust), adjust), ...sideAsked(alternative) }, usage);
 }
 
 /**
@@ -261,7 +263,8 @@ export function pairwiseWilcoxTest(
     },
     adjust,
   );
-  return reported("pairwiseWilcoxTest", attachUsage(result(method, levels, pv, adjust, warnings.list), usage));
+  const side = sideAsked(matchAlternative(alternative));
+  return reported("pairwiseWilcoxTest", attachUsage({ ...result(method, levels, pv, adjust, warnings.list), ...side }, usage));
 }
 
 /**

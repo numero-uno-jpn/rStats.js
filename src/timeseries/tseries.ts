@@ -49,6 +49,8 @@ export interface TseriesTest extends DataUsageResult {
   method: string;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
+  /** The alternative, when one other than the default was asked ("explosive"; "less" or "greater" of runsTest). */
+  alternative?: "explosive" | "less" | "greater";
 }
 
 /**
@@ -151,7 +153,7 @@ export function adfTest(x: readonly number[], options: AdfTestOptions = {}): Tse
   const fit = unreported(() => lm(rows, resp, {}));
   const statistic = fit.coefTable.tValue[1]!;
   const table = fullerP(TAU_TAU, n, statistic); const p = matchChoice(options.alternative, ["stationary", "explosive"] as const, "alternative") === "explosive" ? 1 - table.p : table.p;
-  return attachUsage(reported("adfTest", { statistic, parameter: k, pValue: p, method: "Augmented Dickey-Fuller Test", warnings: fit.warnings.length > 0 ? fit.warnings : table.warnings }), sampleUsage(x));
+  return attachUsage(reported("adfTest", { statistic, parameter: k, pValue: p, method: "Augmented Dickey-Fuller Test", warnings: fit.warnings.length > 0 ? fit.warnings : table.warnings, ...(options.alternative !== undefined && matchChoice(options.alternative, ["stationary", "explosive"] as const, "alternative") === "explosive" ? { alternative: "explosive" as const } : {}) }), sampleUsage(x));
 }
 
 /**
@@ -237,7 +239,7 @@ export function ppTest(x: readonly number[], options: PpTestOptions = {}): Tseri
   // too short a series (n = 3: the regression on 1, t, y_{t-1} has no residual degree of freedom): an error, as R's (log 109)
   if (!Number.isFinite(statistic)) throw new RangeError(`ppTest: the series is too short (${n} values)`);
   const table = fullerP(type === "Z(alpha)" ? RHO_TAU : TAU_TAU, nn, statistic); const p = matchChoice(options.alternative, ["stationary", "explosive"] as const, "alternative") === "explosive" ? 1 - table.p : table.p;
-  return attachUsage(reported("ppTest", { statistic, parameter: l, pValue: p, method: "Phillips-Perron Unit Root Test", warnings: table.warnings }), sampleUsage(x));
+  return attachUsage(reported("ppTest", { statistic, parameter: l, pValue: p, method: "Phillips-Perron Unit Root Test", warnings: table.warnings, ...(options.alternative !== undefined && matchChoice(options.alternative, ["stationary", "explosive"] as const, "alternative") === "explosive" ? { alternative: "explosive" as const } : {}) }), sampleUsage(x));
 }
 
 // Phillips and Ouliaris (1990), Table Ib (demeaned) and Ia, rows: 2..6 variables (log 18)
@@ -349,7 +351,7 @@ export function runsTest(x: readonly (boolean | number | string)[], options: { /
   const mean = 1 + (2 * n1 * n2) / n; const v = (2 * n1 * n2 * (2 * n1 * n2 - n)) / (n * n * (n - 1));
   const z = (R - mean) / Math.sqrt(v); const alt = matchChoice(options.alternative, ["two.sided", "less", "greater"] as const, "alternative");
   const pValue = alt === "two.sided" ? 2 * (pnorm(-Math.abs(z)) as number) : alt === "less" ? (pnorm(z) as number) : (pnorm(z, { lowerTail: false }) as number);
-  return attachUsage(reported("runsTest", { statistic: z, parameter: [], pValue, method: "Runs Test", warnings: [] }), x.length);
+  return attachUsage(reported("runsTest", { statistic: z, parameter: [], pValue, method: "Runs Test", warnings: [], ...(alt === "two.sided" ? {} : { alternative: alt }) }), x.length);
 }
 
 const scaleSeries = (y: readonly number[]): number[] => {

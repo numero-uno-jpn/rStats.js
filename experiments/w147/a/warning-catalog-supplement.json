@@ -1,5 +1,5 @@
 {
-  "recordCount": 140,
+  "recordCount": 165,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1682,6 +1682,308 @@
       "classification": "typed-template",
       "targetWarningIds": [
         "htest.bland-altman.negative-between-variance-zou"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/descriptive/powerTransform.ts",
+      "line": 305,
+      "function": "powerTransform",
+      "kind": "literal",
+      "text": "only 2 different values: a power transformation cannot change the shape of the sample",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "descriptive.power-transform.two-values"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/descriptive/qcc.ts",
+      "line": 781,
+      "function": "cusum",
+      "kind": "template",
+      "text": "the cumulative sums",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "descriptive.cusum.missing-statistic"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/descriptive/qcc.ts",
+      "line": 882,
+      "function": "ewma",
+      "kind": "template",
+      "text": "the smoothed values",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "descriptive.ewma.missing-statistic"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/aov.ts",
+      "line": 217,
+      "function": null,
+      "kind": "literal",
+      "text": "every group is constant: the residual variance is 0; equal means have the p-value NaN, other means 0",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.means.constant-groups"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/varTest.ts",
+      "line": 267,
+      "function": null,
+      "kind": "literal",
+      "text": "every group is constant: the variances are all 0 and their test is not defined",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.var-test.constant-groups"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 853,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.free1way.not-exchangeable"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 856,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "cannot compute exact permutation distribution in free1way: ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.free1way.exact-permutation-unavailable-reason"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 876,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "cannot compute Monte Carlo permutation distribution in free1way: ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.free1way.monte-carlo-permutation-unavailable-reason"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/pairwise.ts",
+      "line": 108,
+      "function": "pairwisePropTest",
+      "kind": "literal",
+      "text": "the comparison of two groups with all proportions 0, or all 1, is not defined: its p-value is NaN",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.pairwise-prop.degenerate-pair"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/rocVar.ts",
+      "line": 601,
+      "function": "powerRocTest",
+      "kind": "literal",
+      "text": "'partialAuc' is ignored with one curve: the power is that of its full AUC",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.power-roc.partial-auc-ignored"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 1788,
+      "function": "clmConfint",
+      "kind": "template",
+      "text": "could not be followed to the",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clm.profile-upper-limit-not-followed",
+        "models.clm.profile-lower-limit-not-followed"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/clmm.ts",
+      "line": 688,
+      "function": "clmm",
+      "kind": "literal",
+      "text": "design is column rank deficient so dropping ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clmm.design-rank-deficient-one"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/clmm.ts",
+      "line": 688,
+      "function": "clmm",
+      "kind": "template",
+      "text": "design is column rank deficient so dropping ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clmm.design-rank-deficient"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/clmm.ts",
+      "line": 892,
+      "function": "clmm",
+      "kind": "template",
+      "text": "the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clmm.standard-errors-unreliable"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/coefficientNames.ts",
+      "line": 21,
+      "function": null,
+      "kind": "template",
+      "text": "columns of the model matrix have the name",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/emmeans.ts",
+      "line": 1373,
+      "function": "emmeans",
+      "kind": "literal",
+      "text": "Note: adjust = ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.emmeans.tukey-changed-to-sidak"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/rq.ts",
+      "line": 575,
+      "function": "rq",
+      "kind": "literal",
+      "text": "the solution could not be verified as a minimum of the check loss",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.rq.solution-not-verified"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/multivariate/naiveBayes.ts",
+      "line": 337,
+      "function": "predictNaiveBayes",
+      "kind": "template",
+      "text": "has fewer than two values of",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "multivariate.naive-bayes.no-standard-deviation"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/arima.ts",
+      "line": 1112,
+      "function": "arima",
+      "kind": "template",
+      "text": "the likelihood is not curved downwards at the estimates",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.arima.no-standard-error"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/forecastArima.ts",
+      "line": 52,
+      "function": null,
+      "kind": "literal",
+      "text": "Box-Cox transform with this 'lambda'",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.box-cox.negative-value-missing"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/forecastArima.ts",
+      "line": 52,
+      "function": null,
+      "kind": "template",
+      "text": "Box-Cox transform with this 'lambda'",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.box-cox.negative-values-missing"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/forecastSimple.ts",
+      "line": 409,
+      "function": "hw",
+      "kind": "literal",
+      "text": "Damped methods require optimal initialization.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.hw.damped-requires-optimal-init"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/forecastSimple.ts",
+      "line": 492,
+      "function": "thetaf",
+      "kind": "literal",
+      "text": "the series has values at or below 0: the seasonal adjustment is additive, not multiplicative",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.thetaf.nonpositive-additive"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/structTS.ts",
+      "line": 291,
+      "function": "naKalman",
+      "kind": "literal",
+      "text": "the observed values are all equal: the missing values are filled with that value",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.na-kalman.all-equal"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/io/haven.ts",
+      "line": 686,
+      "function": "readSav",
+      "kind": "literal",
+      "text": "the file only declares ",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "io.haven.ascii-read-as-utf8"
       ],
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
     }

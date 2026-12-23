@@ -29,11 +29,11 @@ describe("format 1.46.0 b2, stage 4", () => {
       const term = (k: string): string => (l.terms as Record<string, string>)[k] ?? (l.labels as Record<string, string>)[k]!;
       return [l, msg.studyEstimates!, msg.pooledEstimates!, msg.heterogeneity!, msg.subgroupBetweenCommon!, msg.commonEffectModel!,
         msg.randomEffectsModel!, msg.omittingStudy!.replace("{study}", "Smith 2001"),
-        msg.addingStudy!.replace("{study}", "Smith 2001").replace("{k}", "1"), term("right")];
+        msg.addingStudy!.replace("{study}", "Smith 2001").replace("{k}", "1"), term("left")];
     };
     const cases = [localeJa(), localeZh(), localeKo(), localeEs(), localeDe(), localeFr(), localePt()].map(words);
     // (the Japanese words written out once, so that a change of the dictionary shows here too)
-    expect(cases[0]!.slice(1)).toEqual(["研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","右"]);
+    expect(cases[0]!.slice(1)).toEqual(["研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","左"]);
     for(const [locale,studyTitle,pooledTitle,hetTitle,between,common,random,omit,add,side] of cases){
       const mText=format(m,{locale}),sgText=format(sg,{locale}),infText=format(metainf(m),{locale}),cumText=format(metacum(m),{locale}),tfText=format(tf,{locale});
       expect(mText).toContain(studyTitle);

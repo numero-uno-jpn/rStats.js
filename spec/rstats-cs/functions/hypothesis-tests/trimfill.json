@@ -276,7 +276,7 @@
     ]
   },
   "semantics": {
-    "summary": "Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated\n(trim the k0 most extreme studies on one side, re-estimate, re-rank), the side opposite to the asymmetry (the sign of\nthe Egger-type regression of TE on seTE); the k0 mirrored studies 2 theta - TE added, then the meta-analysis of the\naugmented data (random effect with the given tau2 method, default REML). Studies without weight (an NA estimate or\nstandard error) are left out, with R's note in `warnings`.\nEquivalent to `meta::trimfill()` in R.",
+    "summary": "Duval and Tweedie's trim-and-fill (meta's `trimfill()`): the L0 estimator on the common-effect model, iterated\n(trim the k0 most extreme studies on one side, re-estimate, re-rank); the k0 mirrored studies 2 theta - TE added on the\nother side, then the meta-analysis of the augmented data (random effect with the given tau2 method, default REML).\n`side` is the side where studies are filled, as meta's `left` and metafor's `side`; when not given it is the side\nopposite to the asymmetry (the sign of the Egger-type regression of TE on seTE). (Until 1.49.1 it named the side\ntrimmed, the opposite one.) Studies without weight (an NA estimate or\nstandard error) are left out, with R's note in `warnings`.\nEquivalent to `meta::trimfill()` in R.",
     "details": [
       "Studies without weight (an NA estimate or standard error) are left out, and R's note is returned in warnings.",
       "When side is not given, the side opposite to the asymmetry is chosen from the sign of the Egger-type regression of TE on seTE.",
@@ -324,7 +324,7 @@
         "id": "side",
         "type": "string",
         "tsType": "\"left\" | \"right\"",
-        "description": "The side on which studies were filled.",
+        "description": "The side on which studies were filled (meta's `left`, metafor's `side`), also when none was needed.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -927,18 +927,18 @@
         "argument": "options.side",
         "widget": "select",
         "order": 9,
-        "label": "Side to trim",
+        "label": "Side to fill",
         "choices": [
           {
             "value": "left",
-            "help": "Trim and fill on the left side of the funnel",
+            "help": "Fill missing studies on the left side of the funnel",
             "provenance": {
               "help": "llm"
             }
           },
           {
             "value": "right",
-            "help": "Trim and fill on the right side of the funnel",
+            "help": "Fill missing studies on the right side of the funnel",
             "provenance": {
               "help": "llm"
             }
