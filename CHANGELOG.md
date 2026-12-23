@@ -33,6 +33,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `predict` of a `glm` or `glmNb` fit returned the linear predictor with standard errors and limits of NaN; now an error that names `glmPredict`. `predict` without `newdata` has a clear error. `predictionBandData` of a glm fit returned NaN limits.
 - `drop1`, `step`, `stepAIC`, `add1`, `extractAIC`, `predict` (also of a `coxph` fit given an array): an internal TypeError, or two NaN from `extractAIC` of `lmer`/`glmer`; now an error naming the function and the kind of fit.
 - The lm influence functions of a `glm` fit returned NaN, and the glm ones of an `lm` fit failed from inside; now a TypeError that names the other family.
+- `sobelTest`, `mediationMonteCarlo`: an outcome model with an interaction of the treatment and the mediator (`T*M`, `I(T*M)`) gave the effect at treatment 0 as the indirect effect; now an error that names `mediate`.
 - Functions of `rma` and of the meta-analysis functions given another kind of meta-analysis, and `simSlopes`, `johnsonNeyman`, `sobelTest`, `mediationMonteCarlo`, `moderatedMediation` given a mixed model: internal TypeErrors (or "a meta-regression" from `funnelPlotData`); now an error naming the function and the kind of fit.
 
 #### Regression, ANOVA and models
@@ -184,6 +185,7 @@ Wrong input that used to give a number (or an unclear failure).
 #### Power and sample size
 
 - `wpCorrelation`: a negative `r` with `rho0` other than 0 used |r|, and `r` could not be solved.
+- `powerTTest`, `powerPropTest`, `powerAnovaTest` and the `pwr*` functions: a significance level below 2e-4 solved for was up to 100 times too large (1.1e-4 for 1e-6, as in R, whose search stops at 1.2e-4); it is now exact. Larger levels are R's, off by up to about 10 % near 1e-3.
 - `powerPaired2x2`: the wrong direction for a null odds ratio other than 1.
 - `epiSss*`: the power of superiority; `epiSssupb`, `epiSssupc` also counted rejections in the wrong direction on and just above the margin (twice alpha on it). `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`: a lost type I error for narrow densities.
 - `pwrRTest` (one-sided): `sigLevel` above 0.5 gave the power of 1 - sigLevel, and solving for `sigLevel` always failed.

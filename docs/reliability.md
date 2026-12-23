@@ -179,12 +179,12 @@ where R is at fault, the report sent to R's maintainers.
 |---|---:|
 | design choice | 675 |
 | R fails | 413 |
-| R inaccurate | 240 |
+| R inaccurate | 241 |
 | R bug | 160 |
 | matched to R | 67 |
 | note | 38 |
 | unsupported | 35 |
-| **total** | 1628 |
+| **total** | 1629 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,8 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV281 | powerTTest, powerPropTest, powerAnovaTest and the pwr functions: a significance level below 2e-4 solved for was up to 100 times too large (as in R). | medium | ? | 1.49.2 | independent review |
+| RV280 | sobelTest and mediationMonteCarlo accepted an outcome model with an interaction of the treatment and the mediator and gave the effect at treatment 0 as the indirect effect. | medium | ? | 1.49.2 | independent review |
 | RV279 | nls with SSfpl and no starting values stopped with an error for about half of falling data sets. | low | ? | 1.49.2 | independent review |
 | RV278 | Polynomial contrasts of 21 or more levels were not scaled to integers for many degrees (estimates and standard errors on another scale; t and p the same). | low | ? | 1.49.2 | independent review |
 | RV277 | metainf, metacum, trimfill, metaSubgroup: an option given as undefined replaced the fit's own setting by the library's default. | low | ? | 1.49.2 | independent review |

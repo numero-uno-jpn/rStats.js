@@ -4750,6 +4750,26 @@
    "area": "regression",
    "en": "nls with SSfpl and no starting values stopped with an error for about half of falling data sets.",
    "ja": "`nls` の `SSfpl` が、初期値なしでは、減少するデータの約半分でエラーになった"
+  },
+  {
+   "id": "RV280",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "causal",
+   "en": "sobelTest and mediationMonteCarlo accepted an outcome model with an interaction of the treatment and the mediator and gave the effect at treatment 0 as the indirect effect.",
+   "ja": "`sobelTest` と `mediationMonteCarlo` が、処置と媒介変数の交互作用のある結果の模型を受け付け、処置が 0 のときの効果を間接効果として返した"
+  },
+  {
+   "id": "RV281",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "powerTTest, powerPropTest, powerAnovaTest and the pwr functions: a significance level below 2e-4 solved for was up to 100 times too large (as in R).",
+   "ja": "`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr` の関数で、2e-4 より小さい有意水準を逆算すると、最大で約 100 倍大きい値になった (R も同じ)"
   }
  ]
 }

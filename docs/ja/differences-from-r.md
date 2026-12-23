@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (160)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (413)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (240)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (241)
 - [意図的な違い](#design-choice) (675)
 - [R に合わせた挙動](#matched) (67)
 - [対応していないもの](#unsupported) (35)
@@ -1123,7 +1123,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0125 |  | 非心分布を使う検出力の計算 (`power.t.test`、`power.anova.test`、`pwr.*`) | **R:** R の非心 t は 1e-12 程度、非心 F は 1e-9 程度の精度 (自由度 4e5 を超える t は近似式) なので、検出力とそこから解いた標本サイズが最大 3e-8 ずれる<br>**rStats.js:** 正確な非心分布。解く量は R と同じ `uniroot` の呼び出し (同じ区間と許容) なので、R の許容の精度のまま | R: pwr |
+| D0125 |  | 非心分布を使う検出力の計算 (`power.t.test`、`power.anova.test`、`pwr.*`) | **R:** R の非心 t は 1e-12 程度、非心 F は 1e-9 程度の精度 (自由度 4e5 を超える t は近似式) なので、検出力とそこから解いた標本サイズが最大 3e-8 ずれる<br>**rStats.js:** 正確な非心分布。解く量は R と同じ `uniroot` の呼び出し (同じ区間と許容) なので、R の許容の精度のまま。2e-4 より小さい有意水準だけは正確に求める (D1631) | R: pwr |
 | D0126 |  | effectsize の信頼区間 (`cohens_d`、`hedges_g`、`eta_squared` など) | **R:** 非心度を Nelder-Mead (`optim`) で探すので、限界が 1e-9 程度、最大で相対 3e-3 ずれる (偏 η² の上限が 0.25111 でなく 0.25181)<br>**rStats.js:** 厳密な限界 | R: effectsize |
 | D0132 |  | TOSTER の標準化平均差の非心 t による限界 (`smd_ci = "nct"`) | **R:** 最適化 (`optimize`、`nlm`) で求めるので相対 1e-9 程度ずれる (テストでは最大 7e-9)<br>**rStats.js:** `cohensD` と同じく非心 t 分布の根。非心度が 37.62 を超えると R の `pt` 自体が正規近似 (Abramowitz and Stegun 26.7.10) を使うので、R の `pt` の根はそこでずれる (非心度 50 で 1%: 8 個の値の 1 標本で g が 11.2 のとき上限 15.96 に対して 15.80) | R: TOSTER |
 | D1073 | 1.35.0 | `ph2single` | (clinfun の ph2single、1.35.0): 第 1 種の過誤は二項分布の上側確率です (clinfun の 1 − pbinom は 1e-4 より下で桁を落とします)。clinfun が返らない、デザインのない入力 (pu ≥ pa、ep1 = 0) はエラーです。 | R: clinfun |
@@ -1132,6 +1132,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1077 | 1.35.0 | `epiSssimpleestc` | (epiR の epi.sssimpleestc、1.35.0): N があるとき epiR は Levy と Lemeshow の z² N σ² / (z² σ² + (N − 1) ε²) を使い (ヘルプの n / (1 + n / N) ではない)、rStats.js も同じです。N がないとき epiR は同じ式に N = 10^7 を入れ (z² σ² / ε² = 34.5731294 に対して 34.5730133)、rStats.js は無限母集団の式を使います (相対 3e-6。fixture では丸めた値は同じ)。 | R: epiR |
 | D1306 | 1.35.1 | 共通のオフセットが大きいデータでの Cohen の d | (`cohensD` とそのほかの標準化された差, 1.35.1): 1e8 に 1e-5 の値を加えたデータでは、R の d は相対で最大 1.5e-5 ずれます。rStats.js のものは厳密な d です。 | R: R 本体 |
 | D1453 | 1.44.0 | WebPower の求めた値 | (`wpRmanova`、`wpCorrelation`、1.44.0): `wp.rmanova` と `wp.correlation` は、省いた n・効果・相関・水準を R の根の探索の既定の許容誤差 (絶対で約 1.22e-4) で求めるので、求めた相関 0.3838 は根から 2e-5、求めた水準 1e-4 は 20 % ずれます。rStats.js は最後の桁まで求めます (その根での検出力は目標と 1e-12 で等しい)。試験は WebPower の求めた値と、相対 1e-4 または絶対 1.3e-4 で比べます。experiments/ssize144-webpower-check.txt。 R の探索の範囲: `wp.rmanova` は、解いた n が探索区間より下にある所 (ng = 1 で n = 1.25、ng = 3 で 3.56 と 6.38) と、n = 1e7 で f を解くとき区間の端の検出力が NA になる所で止まります。rStats.js は区間を広げながら n > ng と f > 0 の範囲を探します (段階 3、experiments/fuzz1351-ssize-wp.R)。 | R: WebPower |
+| D1631 | 1.49.2 | 逆算した小さな有意水準 | (`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr*` の関数、1.49.2): 2e-4 より小さい水準は倍精度まで正確に求めます。R の関数は絶対値で約 1.2e-4 の許容で止まるので、1e-6 の水準が 1.1e-4 になります。それより大きい水準と、ほかの逆算する量は、R と同じ許容での R の根です。`powerTTest` と `powerPropTest` に `tol` を与えたときは、その値をそのまま使います。 | R: pwr |
 
 <a id="r-inaccurate-agreement-reliability-and-factor-analysis"></a>
 

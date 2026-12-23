@@ -1591,6 +1591,55 @@
       }
     },
     {
+      "id": "D1631",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A small significance level solved for** (`powerTTest`, `powerPropTest`, `powerAnovaTest` and the `pwr*` functions, 1.49.2): a level below 2e-4 is refined to the doubles. R's functions stop at an absolute tolerance of about 1.2e-4, so a level of 1e-6 comes out as 1.1e-4. Larger levels, and the other quantities solved for, are R's roots at R's tolerance; a `tol` given to `powerTTest` or `powerPropTest` is used as it is.",
+        "ja": "- **逆算した小さな有意水準** (`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr*` の関数、1.49.2): 2e-4 より小さい水準は倍精度まで正確に求めます。R の関数は絶対値で約 1.2e-4 の許容で止まるので、1e-6 の水準が 1.1e-4 になります。それより大きい水準と、ほかの逆算する量は、R と同じ許容での R の根です。`powerTTest` と `powerPropTest` に `tol` を与えたときは、その値をそのまま使います。"
+      },
+      "functions": [
+        "powerAnovaTest",
+        "powerPropTest",
+        "powerTTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/I/power-roots.mjs"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:pwr",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D1468",
       "kind": "item",
       "section": {

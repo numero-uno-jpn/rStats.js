@@ -78,7 +78,6 @@ function modelWarnings(...fits: readonly MediationModel[]): string[] {
   return [...new Set(fits.flatMap((f) => f.warnings ?? []))];
 }
 
-/** A coefficient and its variance, by name */
 /** Throws for a model of another kind than lm or glm (a glmer fit has a family too) */
 function requireModel(fit: MediationModel, role: string): void {
   const kind = fitKind(fit);
@@ -96,6 +95,20 @@ function checkRange(V: readonly (readonly number[])[], role: string): void {
     throw new RangeError(`the ${role} model's coefficient covariance is out of the double range (rescale the variables)`);
 }
 
+/**
+ * Throws when the outcome model has a term of both the treatment and the mediator (T:M, I(T * M)): the mediator's
+ * coefficient is then its effect at treatment 0 only, and a b not the indirect effect
+ */
+function checkNoInteraction(modelY: MediationModel, names: readonly string[], options: SobelTestOptions, fn: string): void {
+  const { terms, columnsOf } = termsOfFit(modelY, fn);
+  const both = (parts: readonly string[]): boolean => parts.includes(options.treat) && parts.includes(options.mediator);
+  // (by the coefficients, whose parts hold the levels of a factor, and by the columns that the calls of a term read)
+  if (names.some((c) => both(c.split(":"))) || terms.some((t) => both(t.flatMap(columnsOf)))) {
+    throw new RangeError(`the outcome model has an interaction of '${options.treat}' and '${options.mediator}': the product of two coefficients, ${fn}'s indirect effect, is then the effect at '${options.treat}' 0 only; use mediate`);
+  }
+}
+
+/** A coefficient and its variance, by name */
 function coefficient(fit: MediationModel, name: string, role: string): { value: number; v: number; names: string[]; vcov: number[][] } {
   requireModel(fit, role);
   const cov = modelCovariance(fit);
@@ -114,7 +127,8 @@ function coefficient(fit: MediationModel, name: string, role: string): { value: 
  * @param modelY The outcome model.
  * @param options See {@link SobelTestOptions}.
  * @returns See {@link SobelTestResult}.
- * @throws RangeError if a model lacks the coefficient.
+ * @throws RangeError if a model lacks the coefficient, or the outcome model has an interaction of the treatment and the
+ * mediator (use {@link mediate}).
  *
  * @example
  * ```ts
@@ -135,6 +149,7 @@ export function sobelTest(modelM: MediationModel, modelY: MediationModel, option
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "sobelTest", ["treat: ...","treat","treat: ..."]); // generated: option-keys.mjs
   checkOptions(options, SOBEL_TEST_KEYS, "sobelTest"); // generated: option-keys.mjs
   const ca = coefficient(modelM, options.treat, "mediator"), cb = coefficient(modelY, options.mediator, "outcome");
+  checkNoInteraction(modelY, cb.names, options, "sobelTest");
   checkRange([[ca.v]], "mediator"); checkRange([[cb.v]], "outcome");
   const a = ca.value, b = cb.value, sa = Math.sqrt(ca.v), sb = Math.sqrt(cb.v);
   // hypot: b^2 sa^2 + a^2 sb^2 overflows or underflows for variables far from 1 in size
@@ -208,7 +223,8 @@ function checkLevel(level: number): void {
  * @param modelY The outcome model.
  * @param options See {@link MediationMonteCarloOptions}.
  * @returns See {@link MediationMonteCarloResult}.
- * @throws RangeError if a model lacks the coefficients or `confLevel` is outside (0, 1).
+ * @throws RangeError if a model lacks the coefficients, `confLevel` is outside (0, 1), or the outcome model has an
+ * interaction of the treatment and the mediator (use {@link mediate}).
  *
  * @example
  * ```ts
@@ -231,6 +247,7 @@ export function mediationMonteCarlo(modelM: MediationModel, modelY: MediationMod
   if (!(nmc >= 2)) throw new RangeError("nmc must be at least 2");
   const ca = coefficient(modelM, options.treat, "mediator");
   const cb = coefficient(modelY, options.mediator, "outcome"), cc = coefficient(modelY, options.treat, "outcome");
+  checkNoInteraction(modelY, cb.names, options, "mediationMonteCarlo");
   const iM = cb.names.indexOf(options.mediator), iX = cb.names.indexOf(options.treat);
   checkRange([[ca.v]], "mediator");
   checkRange([[cb.vcov[iM]![iM]!, cb.vcov[iM]![iX]!], [cb.vcov[iX]![iM]!, cb.vcov[iX]![iX]!]], "outcome");
@@ -354,9 +371,9 @@ function indicatorName(data: DataFrame, name: string, names: readonly string[], 
   return coded;
 }
 
-function termsOfFit(fit: MediationModel): ReturnType<typeof termVariables> {
+function termsOfFit(fit: MediationModel, fn = "moderatedMediation"): ReturnType<typeof termVariables> {
   const info = formulaInfoOf(fit);
-  if (info === undefined) throw new TypeError("moderatedMediation: pass the fits as returned by lm or glm");
+  if (info === undefined) throw new TypeError(`${fn}: pass the fits as returned by lm or glm`);
   return termVariables(info);
 }
 

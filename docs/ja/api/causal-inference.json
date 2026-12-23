@@ -1210,9 +1210,9 @@
     "ja": "{@link MediationMonteCarloResult} を参照してください。"
   },
   "mediationMonteCarlo#@throws": {
-    "hash": "8c1c2258dac7",
-    "en": "RangeError if a model lacks the coefficients or `confLevel` is outside (0, 1).",
-    "ja": "モデルに必要な係数が無いとき、または `confLevel` が (0, 1) の範囲外のときは RangeError を投げます。"
+    "hash": "39a1b4ead3e7",
+    "en": "RangeError if a model lacks the coefficients, `confLevel` is outside (0, 1), or the outcome model has an\ninteraction of the treatment and the mediator (use {@link mediate}).",
+    "ja": "モデルに必要な係数が無いとき、`confLevel` が (0, 1) の範囲外のとき、または結果のモデルに処置と媒介変数の交互作用があるとき ({@link mediate} を使います) は RangeError を投げます。"
   },
   "mediationMonteCarlo#summary": {
     "hash": "575237252380",
@@ -1320,9 +1320,9 @@
     "ja": "{@link SobelTestResult} を参照してください。"
   },
   "sobelTest#@throws": {
-    "hash": "268e139f88b1",
-    "en": "RangeError if a model lacks the coefficient.",
-    "ja": "モデルに必要な係数が無いときは RangeError を投げます。"
+    "hash": "23e6184e8a06",
+    "en": "RangeError if a model lacks the coefficient, or the outcome model has an interaction of the treatment and the\nmediator (use {@link mediate}).",
+    "ja": "モデルに必要な係数が無いとき、または結果のモデルに処置と媒介変数の交互作用があるとき ({@link mediate} を使います) は RangeError を投げます。"
   },
   "sobelTest#summary": {
     "hash": "8a80566c3a26",

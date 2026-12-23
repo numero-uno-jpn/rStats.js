@@ -2,7 +2,7 @@
 // (experiments/fix1492/R/log.md)
 import { describe, expect, it } from "vitest";
 import { mediate } from "../src/causal/mediate.js";
-import { moderatedMediation } from "../src/causal/mediationProcedures.js";
+import { mediationMonteCarlo, moderatedMediation, sobelTest } from "../src/causal/mediationProcedures.js";
 import { simSlopes } from "../src/causal/moderation.js";
 import { coxph } from "../src/models/coxph.js";
 import { coxphResiduals } from "../src/models/coxphResiduals.js";
@@ -101,6 +101,18 @@ describe("review of 1.49.2: survival and paired contests", () => {
     const one = se(1);
     expect(one).toBeGreaterThan(0);
     for (const k of [1e60, 1e100, 1e200, 1e-60, 1e-200]) expect(se(k) / one).toBeCloseTo(1, 5);
+  });
+
+  it("B11: sobelTest and mediationMonteCarlo refuse an outcome model with treatment by mediator", () => {
+    const n = 40, t = Array.from({ length: n }, (_, i) => i % 2), g = t.map((v) => (v ? "b" : "a"));
+    const m = t.map((v) => 0.5 * v + normal()), w = t.map(() => normal()), y = m.map((v, i) => v + t[i]! + normal());
+    const d = { t, g, m, w, y };
+    for (const f of [sobelTest, mediationMonteCarlo]) {
+      const run = (rhs: string, treat = "t"): unknown => f(lm(`m ~ ${treat === "t" ? "t" : "g"}`, d), lm(`y ~ ${rhs}`, d), { treat, mediator: "m" });
+      for (const rhs of ["t * m", "t + m + I(t * m)", "t * m * w"]) expect(() => run(rhs)).toThrow("use mediate");
+      expect(() => run("g * m", "gb")).toThrow("use mediate");
+      for (const rhs of ["t + m", "t + m + w", "t + m + I(m^2)"]) expect(() => run(rhs)).not.toThrow();
+    }
   });
 
   it("B9: btm refuses contest covariates of another length", () => {

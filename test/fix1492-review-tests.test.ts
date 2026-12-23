@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { free1way } from "../src/htest/free1way.js";
 import { gsdesignNormal } from "../src/htest/gsdesign.js";
 import { epiSssupc } from "../src/htest/sampleSize.js";
+import { powerAnovaTest, powerPropTest, powerTTest } from "../src/htest/power.js";
+import { pwrChisqTest, pwrRTest, pwrTTest } from "../src/htest/pwr.js";
 import { mjca } from "../src/multivariate/mjca.js";
 
 describe("review of 1.49.2: tests", () => {
@@ -21,6 +23,23 @@ describe("review of 1.49.2: tests", () => {
     expect(close.drift).toBeCloseTo(3.2531838999861944, 8);
     expect(() => gsdesignNormal([0.5, 0.50000001, 1], 0.3, o)).toThrow("closer than 1e-6");
   }, 30000);
+
+  it("F12: a small significance level solved for is the one the power came from", () => {
+    const level = (f: (o: never) => { power: number; sigLevel: number }, o: object, sigLevel: number): number => {
+      const { power } = f({ ...o, sigLevel } as never);
+      return f({ ...o, sigLevel: null, power } as never).sigLevel / sigLevel;
+    };
+    for (const a of [1e-8, 1e-6, 1e-4]) {
+      expect(level(powerTTest as never, { n: 60, delta: 1, sd: 1 }, a)).toBeCloseTo(1, 8);
+      expect(level(powerPropTest as never, { n: 100, p1: 0.3, p2: 0.6 }, a)).toBeCloseTo(1, 8);
+      expect(level(powerAnovaTest as never, { groups: 4, n: 20, betweenVar: 1, withinVar: 3 }, a)).toBeCloseTo(1, 8);
+      expect(level(pwrTTest as never, { n: 60, d: 1 }, a)).toBeCloseTo(1, 8);
+      expect(level(pwrRTest as never, { n: 80, r: 0.5 }, a)).toBeCloseTo(1, 8);
+      expect(level(pwrChisqTest as never, { w: 0.5, N: 120, df: 3 }, a)).toBeCloseTo(1, 8);
+    }
+    // (a tolerance given by the user is used as it is)
+    expect(level(powerTTest as never, { n: 60, delta: 1, sd: 1, tol: 1e-3 }, 1e-6)).toBeGreaterThan(2);
+  });
 
   it("C4: with subsetcat the row inertias add up to the total of the subset", () => {
     const rows = Array.from({ length: 40 }, (_, i) => i);

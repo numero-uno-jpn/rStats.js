@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (160)
 - [Where R fails and rStats.js returns a value](#r-fails) (413)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (240)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (241)
 - [Deliberate differences](#design-choice) (675)
 - [Behaviour matched to R](#matched) (67)
 - [Not supported](#unsupported) (35)
@@ -1122,7 +1122,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0125 |  | Power calculations with noncentral distributions (`power.t.test`, `power.anova.test`, `pwr.*`) | **R:** R's noncentral t is accurate to about 1e-12 and its noncentral F to about 1e-9 (and t with more than 4e5 degrees of freedom uses an approximation), so computed powers and the sample sizes solved from them are off by up to 3e-8<br>**rStats.js:** accurate noncentral distributions; the solved quantities follow R's `uniroot` calls (same interval and tolerance), so they keep R's tolerance | R: pwr |
+| D0125 |  | Power calculations with noncentral distributions (`power.t.test`, `power.anova.test`, `pwr.*`) | **R:** R's noncentral t is accurate to about 1e-12 and its noncentral F to about 1e-9 (and t with more than 4e5 degrees of freedom uses an approximation), so computed powers and the sample sizes solved from them are off by up to 3e-8<br>**rStats.js:** accurate noncentral distributions; the solved quantities follow R's `uniroot` calls (same interval and tolerance), so they keep R's tolerance, except a significance level below 2e-4, which is exact (D1631) | R: pwr |
 | D0126 |  | effectsize's confidence intervals (`cohens_d`, `hedges_g`, `eta_squared`, ...) | **R:** the noncentrality parameters are found with Nelder-Mead (`optim`): limits off by about 1e-9, up to 3e-3 relative (a partial eta² upper limit of 0.25181 instead of 0.25111)<br>**rStats.js:** the exact limits | R: effectsize |
 | D0132 |  | TOSTER's noncentral-t limits of the standardised mean difference (`smd_ci = "nct"`) | **R:** found by an optimiser (`optimize`, `nlm`): about 1e-9 relative off (up to 7e-9 in the tests)<br>**rStats.js:** the roots of the noncentral t, as `cohensD`; for a noncentrality above 37.62 R's own `pt` uses a normal approximation (Abramowitz and Stegun 26.7.10), so roots of R's `pt` are off there (1% at ncp 50: an upper limit 15.80 for 15.96 for a one-sample g of 11.2 with 8 values) | R: TOSTER |
 | D1073 | 1.35.0 | `ph2single` | (clinfun's ph2single, 1.35.0): the type I error is the binomial upper tail (clinfun's 1 − pbinom loses digits below 1e-4); inputs without a design (pu ≥ pa, ep1 = 0), for which clinfun does not return, are errors. | R: clinfun |
@@ -1131,6 +1131,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1077 | 1.35.0 | `epiSssimpleestc` | (epiR's epi.sssimpleestc, 1.35.0): with N, epiR uses Levy and Lemeshow's z² N σ² / (z² σ² + (N − 1) ε²) (not the help's n / (1 + n / N)), as rStats.js; without N it uses the same formula with N = 10^7 (34.5730133 where z² σ² / ε² = 34.5731294), and rStats.js the infinite population (3e-6 relative; the same rounded sizes in the fixture). | R: epiR |
 | D1306 | 1.35.1 | Cohen's d of data with a large common offset | (`cohensD` and the other standardized differences, 1.35.1): on 1e8 plus values of 1e-5 R's d is up to 1.5e-5 relative off; rStats.js's is the exact d. | R: base R |
 | D1453 | 1.44.0 | WebPower's solved values | (`wpRmanova`, `wpCorrelation`, 1.44.0): `wp.rmanova` and `wp.correlation` solve for the n, effect, correlation or level left out with R's root finder at its default tolerance (about 1.22e-4 absolute), so that a solved correlation of 0.3838 is 2e-5 off the root and a solved level of 1e-4 20 % off; rStats.js solves to the last digits (the power at its root equals the target to 1e-12). The tests compare WebPower's solved values at 1e-4 relative or 1.3e-4 absolute. experiments/ssize144-webpower-check.txt. R's search range: `wp.rmanova` stops where the solved n lies below its interval (ng = 1: n = 1.25; ng = 3: 3.56 and 6.38) and, solving f at n = 1e7, where the power at the interval's end is NA; rStats.js searches n > ng and f > 0, widening the interval (stage 3, experiments/fuzz1351-ssize-wp.R). | R: WebPower |
+| D1631 | 1.49.2 | A small significance level solved for | (`powerTTest`, `powerPropTest`, `powerAnovaTest` and the `pwr*` functions, 1.49.2): a level below 2e-4 is refined to the doubles. R's functions stop at an absolute tolerance of about 1.2e-4, so a level of 1e-6 comes out as 1.1e-4. Larger levels, and the other quantities solved for, are R's roots at R's tolerance; a `tol` given to `powerTTest` or `powerPropTest` is used as it is. | R: pwr |
 
 <a id="r-inaccurate-agreement-reliability-and-factor-analysis"></a>
 
