@@ -38,7 +38,7 @@ const calls: Call[] = [
   ["isoMDS", [mat.map((r) => mat.map((s) => Math.hypot(...r.map((v, k) => v - s[k]!))))]], ["cor", [mat]], ["cov", [mat]], ["prcomp", [mat]],
   ["cancor", [mat, z.map((v) => [v])]], ["ca", [ratings]], ["varimax", [mat]], ["promax", [mat]],
   ["ansariTest", [y, z]], ["bartlettTest", [[y, z]]], ["corTest", [y, z]], ["varTest", [y, z]], ["wilcoxTest", [y, z]], ["runsTest", [bin]], ["grubbsTest", [y]],
-  ["tamhaneT2Test", [y, g2]], ["tamhaneT2Test", [ints, bin]], ["kruskalTest", [[y, z]]], ["tTest", [y, z]],
+  ["tamhaneT2Test", [y, g2]], ["tamhaneT2Test", [ints, bin]], ["TukeyHSD", [y, bin]], ["onewayTest", [y, bin]], ["qccGroups", [y, bin]], ["kruskalTest", [[y, z]]], ["tTest", [y, z]],
   ["acf", [series]], ["ccf", [series, series.slice().reverse()]], ["boxCox", [y, 0.5]], ["boxCoxLambda", [series, { frequency: 12 }]], ["boxTest", [y, { lag: 3 }]], ["invBoxCox", [y, 0.5]],
   ["diffinv", [y, { xi: [1] }]], ["dmTest", [y, z]], ["kpssTest", [series]], ["poTest", [series.map((v, i) => [v, v / 2 + (i % 3)])]], ["ndiffs", [series]], ["findfrequency", [series]],
   ["ets", [series]], ["ses", [series]], ["holt", [series]], ["meanf", [series]], ["naive", [series]], ["rwf", [series]], ["snaive", [series, { frequency: 12 }]], ["ma", [series, 4]],

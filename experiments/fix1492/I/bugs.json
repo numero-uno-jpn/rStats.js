@@ -1,0 +1,9 @@
+[
+ {"item":"1","severity":"medium","area":"input","en":"Typed arrays in the place of numeric arrays or matrix rows gave NaN, another result or a cryptic error in several functions (cusum, ewma, qcc, kappamFleiss, spectrum, balTab, weightit, Kalman filters and others)."},
+ {"item":"1","severity":"medium","area":"distributions","en":"Vectorised distribution functions gave integer-truncated results for an Int32Array."},
+ {"item":"2","severity":"medium","area":"tests","en":"dunnettTest's two-sided p-value was min(1, 2 P(max T >= |t|)) instead of P(max |T| >= |t|)."},
+ {"item":"3","severity":"low","area":"timeseries","en":"A negative, fractional or non-numeric horizon gave an empty or wrong-length forecast in predictArima, predictAr, predictHoltWinters and kalmanForecast."},
+ {"item":"4","severity":"low","area":"tests","en":"Data in another test's form (an array of groups or labels as a sample) gave NaN or another p-value without an error (tTest, wilcoxTest)."},
+ {"item":"5","severity":"low","area":"tests","en":"A fitted model given to TukeyHSD or another post hoc test was a cryptic TypeError."},
+ {"item":"6","severity":"low","area":"meta","en":"metareg refused a moderator given as a vector with a cryptic TypeError."}
+]

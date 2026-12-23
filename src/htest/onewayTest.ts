@@ -6,6 +6,7 @@
 // c = sum (1 - w_i / sum w)^2 / (n_i - 1) / (k^2 - 1), on (k - 1, 1 / (3 c)) degrees of freedom.
 // shapiro.test: W and its p-value from src/htest/core/shapiro.ts (Royston's AS R94).
 
+import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
@@ -94,6 +95,7 @@ export function onewayTest(
   if (typeof x !== "string" && isOptionsObject(g)) checkOptions(g, ONEWAY_TEST_KEYS, "onewayTest"); // generated: option-keys.mjs
   checkOptions(options, ONEWAY_TEST_KEYS, "onewayTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = plainArrays(g);
   if (typeof x === "string") {
     const { value: d, usage } = testFormulaData(x, g as DataFrame, options.naAction, "onewayTest", () => onewayData(x as string, g as DataFrame));
     return attachUsage(onewayTest(d.values, d.groups, options), usage);

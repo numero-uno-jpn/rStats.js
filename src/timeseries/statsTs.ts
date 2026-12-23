@@ -469,7 +469,7 @@ export function predictAr(fit: ArResult, nAhead = 1): {
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   // 1.44.4: an NA horizon (null or NaN) gave no predictions but one standard error; experiments/review1444-log.md 3
   if (Number.isNaN(nAhead)) throw new RangeError("'n.ahead' is NA");
-  checkSteps(nAhead, "nAhead");
+  checkSteps(nAhead, "nAhead", 0); // 0 gives empty results
   const p = fit.order; const x = fit.x; const mu = fit.xMean; const c = fit.xIntercept ?? 0;
   const hist = x.map((v) => v - mu); const pred: number[] = [];
   for (let h = 0; h < nAhead; h++) {

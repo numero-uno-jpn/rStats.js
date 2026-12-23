@@ -117,8 +117,9 @@ const onlyP = (c: FuzzCase, tol: number): boolean => {
  */
 const dunnettTwice = (c: FuzzCase): boolean => {
   const v = c.r.value as Any;
-  if (v === undefined || (c.opts.alternative ?? "two.sided") !== "two.sided") return false;
-  const run = (alternative: string): Any => CALLS[c.fn]!.call(c.input, { ...camelOptions(c.opts), alternative });
+  if (v === undefined || c.fn !== "dunnettTest" || (c.opts.alternative ?? "two.sided") !== "two.sided") return false;
+  // (CALLS takes no options for dunnettTest)
+  const run = (alternative: string): Any => dunnettTest(nums(c.input.x), [c.input.g].flat() as string[], { ...camelOptions(c.opts), alternative } as Any);
   const two = run("two.sided"), greater = run("greater"), less = run("less");
   const flat = (u: unknown): number[] => [u].flat(Infinity) as number[];
   const t = flat(two.statistic), rt = nums(v.statistic), rp = nums(v.p);

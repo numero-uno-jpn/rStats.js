@@ -715,8 +715,8 @@ function baseChart(data: QccData, o: { sizes?: number | readonly number[]; cente
  * @param options CUSUM chart settings, including group sizes, target, reference value, and decision interval.
  */
 export function cusum(data: QccData, options: CusumOptions = {}): CusumResult {
-  data = plainArrays(data);
   checkOptions(options, CUSUM_KEYS, "cusum"); // generated: option-keys.mjs
+  data = plainArrays(data);
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs
   const h = options.decisionInterval ?? 5, shift = options.seShift ?? 1, h0 = options.headStart ?? 0;
   if (!(h0 >= 0 && h0 < h)) throw new RangeError("head.start must be non-negative and less than decision.interval");
@@ -814,8 +814,8 @@ export interface EwmaResult {
  * @param options EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.
  */
 export function ewma(data: QccData, options: EwmaOptions = {}): EwmaResult {
-  data = plainArrays(data);
   checkOptions(options, EWMA_KEYS, "ewma"); // generated: option-keys.mjs
+  data = plainArrays(data);
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs
   const lambda = options.lambda ?? 0.2, nsigmas = options.nsigmas ?? 3;
   if (!(lambda >= 0 && lambda <= 1)) throw new RangeError("lambda must be in [0, 1]");

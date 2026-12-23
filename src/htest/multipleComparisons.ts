@@ -336,7 +336,7 @@ function manyOneNormalP(z: readonly number[], lambda: readonly number[], alterna
  * ```ts
  * const x = [1.2, 2.3, 1.8, 2.9, 3.1, 3.6, 4.0, 4.4, 5.2];
  * const g = ["a", "a", "a", "b", "b", "b", "c", "c", "c"];
- * dunnettTest(x, g).pValue; // [[0.026103399464872296], [0.0011111316275120736]]
+ * dunnettTest(x, g).pValue; // [[0.02601829573165104], [0.0011091043143827048]]
  * ```
  *
  * @param x Numeric response values.
