@@ -19,7 +19,7 @@ describe("Obuchowski's covariance does not depend on the sign of a marker", () =
     expect(N.sensitivities).toEqual(A.sensitivities);
   });
   it.each([undefined, [1, 0.6]])("covRoc and powerRocTest, partialAuc %s", (partialAuc) => {
-    const opts = { ...o, partialAuc };
+    const opts = partialAuc === undefined ? o : { ...o, partialAuc };
     const full = covRoc(B, A, opts).value;
     expect(covRoc(B, N, opts).value).toBe(full);
     expect(covRoc(N, B, opts).value).toBe(covRoc(A, B, opts).value);
@@ -37,7 +37,7 @@ describe("powerRocTest with curves", () => {
     expect(() => powerRocTest(A, B, { auc: 0.6 })).toThrow(/'auc'/);
   });
   it("takes auc: undefined", () => {
-    expect(powerRocTest(A, { auc: undefined }).power).toBe(powerRocTest(A).power);
+    expect(powerRocTest(A, { auc: undefined as unknown as number }).power).toBe(powerRocTest(A).power);
   });
 });
 

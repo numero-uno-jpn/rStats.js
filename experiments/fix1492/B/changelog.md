@@ -24,3 +24,5 @@
 - powerRocTest: auc with a curve, and ncases/ncontrols with two curves, were ignored → errors.
 - auc: partialAuc of a smoothRoc curve threw a TypeError → the area of its points (with correct, McClish's map).
 - timeROCConfint: no dataUsage without competing risks → the fit's.
+- polyserial ML/stdErr: rho 0.9999 with infinite variance where the two-step estimate was inadmissible and the maximum interior (0.9326) → the maximum.
+- polychor (near-perfect tables): cell probabilities below about 1e-15 were rounding noise: rho off by 2e-5 and more, negative variances → accurate (also in the chi-square).

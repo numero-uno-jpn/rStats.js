@@ -118,5 +118,17 @@
   "severity": "low",
   "area": "htest",
   "en": "powerRocTest ignored options; auc of a smoothed curve with partialAuc threw; timeROCConfint dataUsage"
+ },
+ {
+  "item": "htest-2 F1",
+  "severity": "high",
+  "area": "htest",
+  "en": "polyserial ML/stdErr returned the bound where the maximum is interior"
+ },
+ {
+  "item": "htest-2 F2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "polychor: negative variance and wrong estimate from inaccurate small cell probabilities"
  }
 ]

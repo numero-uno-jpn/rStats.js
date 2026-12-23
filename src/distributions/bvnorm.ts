@@ -15,7 +15,7 @@ import { naNumber, naNumbers } from "../internal/missing.js";
 import { pnorm } from "./normal.js";
 
 /** Nodes in (0, 1) and weights of the n-point Gauss-Legendre rule on [−1, 1] (the symmetric half), by Newton's method */
-function gaussLegendre(n: number): { x: number[]; w: number[] } {
+export function gaussLegendre(n: number): { x: number[]; w: number[] } {
   const x: number[] = [];
   const w: number[] = [];
   for (let i = 1; i <= n / 2; i++) {
