@@ -1331,7 +1331,8 @@ function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormula
     time: f.time, status: f.status, x: f.x, options: o, nInput: dataRowCount(data, f.rows), dataRows: f.rows,
     ...(offset === undefined ? {} : { offset }),
     ...(f.cluster === undefined ? {} : { cluster: f.cluster }),
-    ...(f.clusterLevels === undefined ? {} : { clusterLevels: f.clusterLevels }),
+    // (the order of the rows of collapse: true, which sums over the clusters, else the ids)
+    ...((f.clusterLevels ?? f.idLevels) === undefined ? {} : { clusterLevels: f.clusterLevels ?? f.idLevels! }),
     // (as the matrix form: the ids for collapse)
     ...(f.id === undefined ? {} : { id: f.id }),
   };

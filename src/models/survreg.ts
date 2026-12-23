@@ -17,6 +17,8 @@ import type { Value } from "./formulaExpr.js";
 import { binaryLevels, checkLevelsKeys, numberLevels, type LevelsOption } from "../internal/levels.js";
 import { ldexpWide, scaleToUnit } from "../internal/summary.js";
 import { checkedDot } from "../linalg/dot.js";
+import { covarianceOfDesign, designBasis, ILL_CONDITIONED, rowOnBasis, toBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { type NaActionOptions, type NaActionResult, padOut, padPrediction, withNaAction } from "./naAction.js";
 import { failBeforeFit, formulaMissing } from "./naFail.js";
@@ -256,6 +258,13 @@ export interface SurvregNumericState {
    * the response divided by 2^e, whose squares would over- or underflow
    */
   yExponent?: number;
+  /**
+   * For a design whose columns are nearly collinear (`x + I(x^2)` or `x * z` with x far from 0): the coordinates of the
+   * fit. With X the design in the scaled units, X = Q R (Q orthogonal, R upper triangular), `b` = R times the
+   * coefficients and `V` (`robustV`) their covariance, the log scales after them. The variances of predictions and the
+   * residuals are formed from these: the entries of the covariance in the units of the design cancel
+   */
+  basis?: { r: number[][]; b: number[]; V: number[][]; robustV?: number[][] };
 }
 /** Prediction options for {@link survregPredict}.
  * @category Survival analysis
@@ -1083,7 +1092,10 @@ function applyRobust(fit: SurvregResult, cluster: readonly (string | number | bo
   const use = robust ?? cluster !== undefined;
   if (!use) return fit;
   const n = fit.rows.length; // (rows with a missing cluster label are already left out)
-  const dfbeta = survregResidualsRows(fit, { type: "dfbeta", weighted: true }) as number[][];
+  const state = survregScaledState(fit),
+    basis = state?.basis;
+  // (in the coordinates of the fit where it was made in an orthogonal basis: the sandwich is taken back as a whole)
+  const dfbeta = survregResidualsRows(fit, { type: "dfbeta", weighted: true }, basis !== undefined) as number[][];
   const q = fit.var.length;
   const index = new Map<string, number>();
   const sums: number[][] = [];
@@ -1097,17 +1109,29 @@ function applyRobust(fit: SurvregResult, cluster: readonly (string | number | bo
     }
     for (let j = 0; j < q; j++) sums[g]![j]! += dfbeta[i]![j]!;
   }
-  const v = Array.from({ length: q }, () => new Array<number>(q).fill(0));
+  let v = Array.from({ length: q }, () => new Array<number>(q).fill(0));
   for (const row of sums) for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) v[a]![b]! += row[a]! * row[b]!;
-  const state = survregScaledState(fit);
   const p0 = fit.coefficients.length;
   const yE = state?.yExponent ?? 0;
   // the same sandwich in the scaled coordinates of numericState
   const exponent = (j: number): number => (state === undefined || j >= p0 ? 0 : state.xExponent[j]! - yE);
-  const robustV = Array.from({ length: q }, () => new Array<number>(q).fill(0));
+  let robustV = Array.from({ length: q }, () => new Array<number>(q).fill(0));
   for (const row of sums) {
     const s = row.map((x, j) => ldexpWide(x, exponent(j)));
     for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) robustV[a]![b]! += s[a]! * s[b]!;
+  }
+  let robustBasis: SurvregNumericState["basis"];
+  if (state !== undefined && basis !== undefined) {
+    // the sums are those of the basis's coefficients
+    const down = (j: number): number => (j < p0 ? -yE : 0);
+    const core = Array.from({ length: q }, () => new Array<number>(q).fill(0));
+    for (const row of sums) {
+      const s = row.map((x, j) => ldexpWide(x, down(j)));
+      for (let a = 0; a < q; a++) for (let b = 0; b < q; b++) core[a]![b]! += s[a]! * s[b]!;
+    }
+    robustBasis = { ...basis, robustV: core };
+    robustV = covarianceOfDesign(basis.r, core);
+    v = robustV.map((row, a) => row.map((x, b) => ldexpWide(x, -exponent(a) - exponent(b))));
   }
   // (the standard error from the scaled sum where the variance itself over- or underflows)
   const se = fit.value.map((_, j) =>
@@ -1124,7 +1148,7 @@ function applyRobust(fit: SurvregResult, cluster: readonly (string | number | bo
     se,
     z,
     p,
-    ...(state === undefined ? {} : { numericState: { ...state, robustV } }),
+    ...(state === undefined ? {} : { numericState: { ...state, robustV, ...(robustBasis === undefined ? {} : { basis: robustBasis }) } }),
   };
 }
 
@@ -1229,11 +1253,17 @@ function responseUnscaled(f: SurvregResult, e: number): SurvregResult {
   };
   const state = survregScaledState(f);
   if (state !== undefined && Math.abs(e) > EXTREME_RESPONSE) {
-    out.numericState = { V: state.V, xExponent: state.xExponent.slice(), yExponent: e };
+    out.numericState = { ...state, xExponent: state.xExponent.slice(), yExponent: e };
   } else if (state !== undefined) {
+    const upV = (V: number[][]): number[][] =>
+      V.map((row, a) => row.map((v, b) => ldexpWide(v, (isCoef(a) ? e : 0) + (isCoef(b) ? e : 0))));
+    const { basis } = state;
     out.numericState = {
-      V: state.V.map((row, a) => row.map((v, b) => ldexpWide(v, (isCoef(a) ? e : 0) + (isCoef(b) ? e : 0)))),
+      V: upV(state.V),
       xExponent: state.xExponent.slice(),
+      ...(basis === undefined
+        ? {}
+        : { basis: { r: basis.r, b: basis.b.map((v, j) => (isCoef(j) ? up(v) : v + ls)), V: upV(basis.V) } }),
     };
   }
   return out;
@@ -1517,150 +1547,115 @@ function survregArraysAsIs(
     control.tolerChol ?? TOLER_CHOL,
     llShift,
   );
-  let start = base.slice();
-  if (fixed === undefined) for (let s = 0; s < k; s++) start[p + s] = nullFit.b[1 + s]!;
-  if (!isNull && options.init !== undefined) {
-    for (let j = 0; j < p; j++) start[j] = options.init[j]!;
-    if (options.init.length === q) for (let j = p; j < q; j++) start[j] = options.init[j]!;
-  } else if (!isNull && p > 0) {
-    // weighted least-squares start from the null scales
-    const z = xx.map((_, i) => {
-      const sig = fixed ?? Math.exp(nullFit.b[1 + sid[i]!]!);
-      const gg = deriv(lo[i]!, hi[i]!, st[i]!, yy[i]!, sig, d, nu),
-        w = -ww[i]! * gg.ee;
-      return w > 0 && Number.isFinite(w) ? { w, r: yy[i]! - gg.e / gg.ee - oo[i]! } : { w: 0, r: 0 };
-    });
-    const scaled = scaleDesign(X, control.tolerChol ?? TOLER_CHOL),
-      A = Array.from({ length: p }, (_, a) =>
-        Array.from({ length: p }, (_, b) => scaled.values.reduce((s, row, i) => s + z[i]!.w * row[a]! * row[b]!, 0)),
-      );
-    const rhs = Array.from({ length: p }, (_, a) =>
-      scaled.values.reduce((s, row, i) => s + z[i]!.w * row[a]! * z[i]!.r, 0),
-    );
-    try {
-      const factor = A.map((r) => r.slice()),
-        rank = cholFactor(factor, control.tolerChol ?? TOLER_CHOL, aliasedColumns(scaled.values, control.tolerChol ?? TOLER_CHOL));
-      const theta = rank >= 0 ? cholSolve(factor, rhs) : matVec(solve(A), rhs);
-      start.splice(0, p, ...theta.map((v, j) => ldexpWide(v, -scaled.exponent[j]!)));
-    } catch {}
-  }
-  let model = isNull
-    ? nullFit
-    : fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, control.tolerChol ?? TOLER_CHOL, llShift);
-  // A fit that ends below the intercept-only fit, a point of the same model, has failed (BUG-survival-5 of 1.34.1: with
-  // an aliased column on 3 observations the start's information was indefinite and the steps from the scores too short
-  // to get anywhere in 30 iterations; weibull ended at -296 against the null fit's -4.81): it is fitted again from the
-  // null fit (the intercept first, the other coefficients 0), and that fit kept if it converges higher. Fits that end
-  // above it are not touched, so that their iterations stay R's, nor fits stopped on purpose (maxiter 0 or 1)
-  if (!isNull && intercept && options.init === undefined && maxiter >= 2 && model.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
-    const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
-    const again = fitCore(X, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, control.tolerChol ?? TOLER_CHOL, llShift);
-    if (!again.warn && again.ll > model.ll) model = again;
-  }
-  // A covariate with a large common value (x + 1e8) is collinear with the intercept to the Cholesky tolerance, though
-  // R's survreg fits it (experiments/qccbt118-old-extreme.R): when a coefficient comes out aliased, fit again with the
-  // covariates centred and take the intercept and the covariance back exactly (b0 = b0c - sum c_j b_j, V = T Vc T').
-  // Ordinary fits are not refitted, so their iterations stay R's.
-  if (!isNull && intercept && p > 1 && model.z.slice(1, p).some(Number.isNaN)) {
-    const c = Array.from({ length: p }, (_, j) => (j === 0 ? 0 : X.reduce((s, r) => s + r[j]!, 0) / X.length));
-    const Xc = X.map((r) => r.map((v, j) => v - c[j]!)),
-      startC = start.slice();
-    startC[0] = start[0]! + c.reduce((s, cj, j) => s + cj * start[j]!, 0);
-    const refit = fitCore(
-      Xc,
-      yy,
-      lo,
-      hi,
-      st,
-      ww,
-      oo,
-      sid,
-      k,
-      d,
-      nu,
-      fixed,
-      startC,
-      maxiter,
-      tol,
-      control.tolerChol ?? TOLER_CHOL,
-      llShift,
-    );
-    if (!refit.z.slice(0, p).some(Number.isNaN)) {
-      const q2 = refit.b.length,
-        T = Array.from({ length: q2 }, (_, i) =>
-          Array.from({ length: q2 }, (_, j) => (i === j ? 1 : i === 0 && j > 0 && j < p ? -c[j]! : 0)),
+  const tolerChol = control.tolerChol ?? TOLER_CHOL;
+  /** The fit with the columns of D as the design; `init`: starting values of their coefficients */
+  const fitDesign = (D: number[][], init: readonly number[] | undefined): ReturnType<typeof fitCore> => {
+    const start = base.slice();
+    if (fixed === undefined) for (let s = 0; s < k; s++) start[p + s] = nullFit.b[1 + s]!;
+    if (init !== undefined) {
+      for (let j = 0; j < p; j++) start[j] = init[j]!;
+      if (init.length === q) for (let j = p; j < q; j++) start[j] = init[j]!;
+    } else if (p > 0) {
+      // weighted least-squares start from the null scales
+      const z = D.map((_, i) => {
+        const sig = fixed ?? Math.exp(nullFit.b[1 + sid[i]!]!);
+        const gg = deriv(lo[i]!, hi[i]!, st[i]!, yy[i]!, sig, d, nu),
+          w = -ww[i]! * gg.ee;
+        return w > 0 && Number.isFinite(w) ? { w, r: yy[i]! - gg.e / gg.ee - oo[i]! } : { w: 0, r: 0 };
+      });
+      const scaled = scaleDesign(D, tolerChol),
+        A = Array.from({ length: p }, (_, a) =>
+          Array.from({ length: p }, (_, b) => scaled.values.reduce((s, row, i) => s + z[i]!.w * row[a]! * row[b]!, 0)),
         );
-      const b = matVec(T, refit.b),
-        V = T.map((r) => T.map((t) => dot(r, matVec(refit.V, t))));
-      model = {
-        ...refit,
-        b,
-        V,
-        VScaled: V.map((r) => r.slice()),
-        xExponent: Array(p).fill(0),
-        z: V.map((r, j) => (r[j]! > 0 ? b[j]! / Math.sqrt(r[j]!) : NaN)),
-      };
+      const rhs = Array.from({ length: p }, (_, a) =>
+        scaled.values.reduce((s, row, i) => s + z[i]!.w * row[a]! * z[i]!.r, 0),
+      );
+      try {
+        const factor = A.map((r) => r.slice()),
+          rank = cholFactor(factor, tolerChol, aliasedColumns(scaled.values, tolerChol));
+        const theta = rank >= 0 ? cholSolve(factor, rhs) : matVec(solve(A), rhs);
+        start.splice(0, p, ...theta.map((v, j) => ldexpWide(v, -scaled.exponent[j]!)));
+      } catch {}
     }
-  }
-  // Centring each column by itself leaves a product with a covariate far from 0 (x * z with x a date or a calendar
-  // year) as collinear with z as before: the column of x:z minus its mean is still about origin * (z - mean z). Where a
-  // column is still dropped, it is not an exact alias and the design has a covariate far from 0, each column is replaced
-  // by its residual on the columns before it (Gram-Schmidt: Q = X T with T unit upper triangular, the same column
-  // space), and the coefficients, covariance and score are taken back. R drops the column (NA coefficient)
-  if (!isNull && intercept && p > 2 && model.z.slice(1, p).some(Number.isNaN)) {
-    const far = Array.from({ length: p }, (_, j) => X.map((r) => r[j]!)).some((v) => {
-      const least = v.reduce((a, b) => Math.min(a, b), Infinity),
-        most = v.reduce((a, b) => Math.max(a, b), -Infinity);
-      return most > least && Math.abs(least / 2 + most / 2) > 1000 * (most / 2 - least / 2);
-    });
-    const exact = aliasedColumns(X, control.tolerChol ?? TOLER_CHOL);
-    if (far && model.z.slice(1, p).some((z, j) => Number.isNaN(z) && !exact.has(j + 1))) {
-      const Q: number[][] = [],
-        T: number[][] = []; // columns of the basis and of the transformation
-      for (let j = 0; j < p; j++) {
-        const v = X.map((r) => r[j]!),
-          t = Array.from({ length: p }, (_, i) => (i === j ? 1 : 0));
-        for (let pass = 0; pass < 2; pass++)
-          Q.forEach((col, i) => {
-            const own = col.reduce((a, x) => a + x * x, 0);
-            if (!(own > 0) || exact.has(i)) return;
-            const c = v.reduce((a, x, m) => a + x * col[m]!, 0) / own;
-            for (let m = 0; m < v.length; m++) v[m]! -= c * col[m]!;
-            for (let m = 0; m < p; m++) t[m]! -= c * T[i]![m]!;
-          });
-        Q.push(v);
-        T.push(t);
+    const fit = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, tolerChol, llShift);
+    // A fit that ends below the intercept-only fit, a point of the same model, has failed (BUG-survival-5 of 1.34.1:
+    // with an aliased column on 3 observations the start's information was indefinite and the steps from the scores too
+    // short to get anywhere in 30 iterations; weibull ended at -296 against the null fit's -4.81): it is fitted again
+    // from the null fit (the intercept first, the other coefficients 0), and that fit kept if it converges higher. Fits
+    // that end above it are not touched, so that their iterations stay R's, nor fits stopped on purpose (maxiter 0 or 1)
+    if (intercept && init === undefined && maxiter >= 2 && fit.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
+      const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
+      const again = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, tolerChol, llShift);
+      if (!again.warn && again.ll > fit.ll) return again;
+    }
+    return fit;
+  };
+  let model = nullFit,
+    basisState: SurvregNumericState["basis"],
+    eta: number[] | undefined;
+  if (!isNull) {
+    // A covariate far from 0 (a date, a calendar year) is nearly collinear with the intercept, its square with both, and
+    // its product with z with z, though the model is the one at the origin. The information squares that: columns were
+    // dropped (as R's, NA) and the variances of predictions lost their digits. A design with a column of which less than
+    // 1 % lies outside the earlier columns is therefore fitted in its orthogonal basis (designBasis.ts), where the rank
+    // is judged too, and the result taken back. The iterations are the same in exact arithmetic. Other designs are
+    // fitted as they are
+    const { values, exponent } = scaleDesign(X);
+    const basis = p > 1 ? designBasis(values) : undefined;
+    const dropped = (z: readonly number[]): number[] => z.slice(0, p).flatMap((v, j) => (Number.isNaN(v) ? [j] : []));
+    const fitInBasis = (): void => {
+      const init =
+        options.init === undefined ? undefined : options.init.map((v, j) => (j < p ? ldexpWide(v, exponent[j]!) : v));
+      let own = basis!,
+        offsets = oo,
+        fit = fitDesign(own.q, init === undefined ? undefined : [...toBasis(own.r, init.slice(0, p)), ...init.slice(p)]);
+      // Columns the information cannot tell from the others at the end (separated data) have no variance: their
+      // coefficients stay as the iterations left them, as in a fit of the design itself, and the variances of the
+      // others are those with these coefficients fixed, not those of the basis's
+      const more = dropped(fit.z).filter((j) => !own.aliased.has(j));
+      if (more.length > 0) {
+        const at = solveUpper(own.r, fit.b.slice(0, p));
+        const left = at.map((v, j) => (more.includes(j) ? v : 0)),
+          rest = at.map((v, j) => (more.includes(j) ? 0 : v));
+        own = designBasis(values, new Set(more));
+        offsets = oo.map((v, i) => v + dot(values[i]!, left));
+        const g = [...toBasis(own.r, rest), ...fit.b.slice(p)];
+        const again = fitCore(own.q, yy, lo, hi, st, ww, offsets, sid, k, d, nu, fixed, g, 0, tol, tolerChol, llShift);
+        more.forEach((j) => (g[j] = left[j]!));
+        fit = { ...again, b: g, ll: fit.ll, iter: fit.iter, warn: fit.warn };
       }
-      const Xq = X.map((_, m) => Q.map((col) => col[m]!));
-      // X = Q R with R = T^-1, unit upper triangular: R[i][j] = the share of basis column i in column j
-      const R = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j): number => (i === j ? 1 : 0)));
-      for (let j = 0; j < p; j++)
-        for (let i = j - 1; i >= 0; i--) {
-          let c = 0;
-          for (let m = i + 1; m <= j; m++) c += T[m]![i]! * R[m]![j]!;
-          R[i]![j] = -c;
+      const { q: Q, r } = own,
+        g = fit.b.slice(0, p),
+        scaledB = [...solveUpper(r, g), ...fit.b.slice(p)],
+        VScaled = covarianceOfDesign(r, fit.V),
+        e = (j: number): number => (j < p ? exponent[j]! : 0);
+      model = {
+        ...fit,
+        b: scaledB.map((v, j) => ldexpWide(v, -e(j))),
+        V: VScaled.map((row, i) => row.map((v, j) => ldexpWide(v, -e(i) - e(j)))),
+        VScaled,
+        xExponent: exponent,
+        // the score of the design's coefficients: R' times that of the basis's
+        score: fit.score.map((v, j) =>
+          j < p ? ldexpWide(r.reduce((a, row, i) => (i > j ? a : a + row[j]! * fit.score[i]!), 0), e(j)) : v,
+        ),
+        z: VScaled.map((row, j) => (row[j]! > 0 ? scaledB[j]! / Math.sqrt(row[j]!) : NaN)),
+      };
+      basisState = { r, b: fit.b, V: fit.V };
+      eta = Q.map((row, i) => dot(row, g) + offsets[i]!);
+    };
+    if (basis !== undefined && basis.smallest < ILL_CONDITIONED) fitInBasis();
+    else {
+      model = fitDesign(X, options.init);
+      // a column dropped though it is not aliased (the weights of the information make it nearly collinear): the fit in
+      // the basis is taken where it keeps more columns and is not below this one
+      if (basis !== undefined && dropped(model.z).some((j) => !basis.aliased.has(j))) {
+        const plain = model;
+        fitInBasis();
+        if (!(dropped(model.z).length < dropped(plain.z).length && model.ll >= plain.ll - 1e-9 * (1 + Math.abs(plain.ll)))) {
+          model = plain;
+          basisState = eta = undefined;
         }
-      const startQ = [...matVec(R, start.slice(0, p)), ...start.slice(p)];
-      const refit = fitCore(Xq, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, startQ, maxiter, tol, control.tolerChol ?? TOLER_CHOL, llShift);
-      const dropped = (z: number[]): number => z.slice(0, p).filter(Number.isNaN).length;
-      if (dropped(refit.z) < dropped(model.z)) {
-        const q2 = refit.b.length,
-          full = Array.from({ length: q2 }, (_, i) =>
-            Array.from({ length: q2 }, (_, j) => (i < p && j < p ? T[j]![i]! : i === j ? 1 : 0)),
-          );
-        const b = matVec(full, refit.b),
-          V = full.map((r) => full.map((t) => dot(r, matVec(refit.V, t))));
-        const score = refit.score.slice();
-        for (let j = 0; j < p; j++) score[j] = R.slice(0, j + 1).reduce((a, row, i) => a + row[j]! * refit.score[i]!, 0);
-        model = {
-          ...refit,
-          b,
-          V,
-          score,
-          VScaled: V.map((r) => r.slice()),
-          xExponent: Array(p).fill(0),
-          z: V.map((r, j) => (r[j]! > 0 ? b[j]! / Math.sqrt(r[j]!) : NaN)),
-        };
       }
     }
   }
@@ -1676,7 +1671,7 @@ function survregArraysAsIs(
   const scales = fixed !== undefined ? [fixed] : Array.from({ length: k }, (_, s) => Math.exp(model.b[p + s]!));
   const means = Array.from({ length: p }, (_, j) => X.reduce((s, r) => s + r[j]!, 0) / X.length);
   // The score is the gradient in the original (un-centred) coefficient coordinates: X' * dℓ/dη.
-  const lp = X.map((r, i) => dot(r, model.b.slice(0, p)) + oo[i]!);
+  const lp = eta ?? X.map((r, i) => dot(r, model.b.slice(0, p)) + oo[i]!);
   const chi = 2 * (model.ll + jac - (nullFit.ll + jac)),
     chiDf = p + (fixed === undefined ? k : 0) - (1 + (fixed === undefined ? k : 0));
   const tableNames = [
@@ -1736,7 +1731,7 @@ function survregArraysAsIs(
         : []),
     ],
   };
-  result.numericState = { V: model.VScaled, xExponent: model.xExponent };
+  result.numericState = { V: model.VScaled, xExponent: model.xExponent, ...(basisState === undefined ? {} : { basis: basisState }) };
   return reported("survreg", result);
 }
 
@@ -1830,11 +1825,14 @@ export function survregPredict(
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[ss[i]!]!;
     const numeric = survregScaledState(fit),
       // `var` of a robust fit is the robust variance: its copy in the scaled coordinates, not the model-based V
-      covariance = (fit.usedRobust ? numeric?.robustV : numeric?.V) ?? fit.var,
+      basis = numeric?.basis,
+      covariance = (fit.usedRobust ? (basis ?? numeric)?.robustV : (basis ?? numeric)?.V) ?? fit.var,
       yE = numeric?.yExponent ?? 0;
+    const inUnits = numeric ? r.map((x, j) => ldexpWide(x, -numeric.xExponent[j]!)) : r,
+      row = basis ? rowOnBasis(basis.r, inUnits) : inUnits;
     const one = (z: number) => {
       const v = Array(covariance.length).fill(0);
-      for (let j = 0; j < r.length; j++) v[j] = numeric ? ldexpWide(r[j]!, -numeric.xExponent[j]!) : r[j]!;
+      for (let j = 0; j < r.length; j++) v[j] = row[j]!;
       if (covariance.length > r.length) v[r.length + ss[i]!] = ldexpWide(z * sig, -yE);
       return ldexpWide(Math.sqrt(Math.max(0, dot(v, matVec(covariance, v)))), yE);
     };
@@ -1874,8 +1872,11 @@ export function survregResiduals(fit: SurvregResult, options: SurvregResidualsOp
   return padOut(fit, survregResidualsRows(fit, options));
 }
 
-/** survregResiduals without the padding of naAction "exclude" (one value per row used), for the internal callers */
-export function survregResidualsRows(fit: SurvregResult, options: SurvregResidualsOptions = {}): number[] | number[][] {
+/**
+ * survregResiduals without the padding of naAction "exclude" (one value per row used), for the internal callers.
+ * `inBasis`: the dfbeta of the coefficients of `numericState.basis`, for a fit that has one
+ */
+export function survregResidualsRows(fit: SurvregResult, options: SurvregResidualsOptions = {}, inBasis = false): number[] | number[][] {
   const type = options.type ?? "response",
     nu = fit.distributionDf,
     p = fit.coefficients.length,
@@ -1884,7 +1885,8 @@ export function survregResidualsRows(fit: SurvregResult, options: SurvregResidua
   if (!["response", "deviance", "working", "dfbeta", "dfbetas", "ldcase", "ldresp", "ldshape", "matrix"].includes(type))
     throw new RangeError("invalid residual type");
   const numeric = survregScaledState(fit),
-    V = numeric?.V ?? fit.var;
+    basis = numeric?.basis,
+    V = basis?.V ?? numeric?.V ?? fit.var;
   const yE = numeric?.yExponent ?? 0;
   if (yE !== 0 && type !== "matrix") {
     // a response of extreme size: the residuals of the response divided by 2^yE (the squares of the derivatives stay
@@ -1892,9 +1894,9 @@ export function survregResidualsRows(fit: SurvregResult, options: SurvregResidua
     const down = (a: number): number => ldexpWide(a, -yE);
     const scaled: SurvregResult = {
       ...fit, linearPredictors: fit.linearPredictors.map(down), scale: fit.scale.map(down), lower: fit.lower.map(down),
-      upper: fit.upper.map(down), y: fit.y.map(down), numericState: { V, xExponent: numeric!.xExponent },
+      upper: fit.upper.map(down), y: fit.y.map(down), numericState: { ...numeric!, yExponent: 0 },
     };
-    const res = survregResidualsRows(scaled, options);
+    const res = survregResidualsRows(scaled, options, inBasis);
     if (type === "dfbeta") return (res as number[][]).map((row) => row.map((a, j) => (j < p ? ldexpWide(a, yE) : a)));
     if (type === "working" || type === "response") return (res as number[]).map((a) => ldexpWide(a, yE));
     return res;
@@ -1904,17 +1906,20 @@ export function survregResidualsRows(fit: SurvregResult, options: SurvregResidua
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[fit.strata[i]!]!;
     const g = deriv(fit.lower[i]!, fit.upper[i]!, fit.status[i]!, eta, sig, fit.dist, nu);
     const v = weighted ? fit.weights[i]! : 1;
-    const sx = x.map((value, j) => (numeric ? ldexpWide(value, -numeric.xExponent[j]!) : value));
+    const scaledX = x.map((value, j) => (numeric ? ldexpWide(value, -numeric.xExponent[j]!) : value)),
+      sx = basis ? rowOnBasis(basis.r, scaledX) : scaledX;
     const s = Array(q).fill(0);
     for (let j = 0; j < p; j++) s[j] = sx[j]! * g.e;
     if (q > p) s[p + fit.strata[i]!] = g.t;
-    const dfbScaled = matVec(V, s),
-      dfb = dfbScaled.map((value, j) => (numeric && j < p ? ldexpWide(value, -numeric.xExponent[j]!) : value)),
-      quad = dot(s, dfbScaled);
+    const dfbFit = matVec(V, s),
+      // (from the coordinates of the fit to those of the design)
+      dfbScaled = basis && !inBasis ? [...solveUpper(basis.r, dfbFit.slice(0, p)), ...dfbFit.slice(p)] : dfbFit,
+      dfb = dfbScaled.map((value, j) => (numeric && j < p && !inBasis ? ldexpWide(value, -numeric.xExponent[j]!) : value)),
+      quad = dot(s, dfbFit);
     if (type === "matrix") return [g.g, g.e, g.ee, g.t, g.tt, g.et].map((a) => a * v);
     if (type === "working") return (-g.e / g.ee) * v;
     if (type === "dfbeta") return dfb.map((a) => a * v);
-    if (type === "dfbetas") return dfbScaled.map((a, j) => (a / Math.sqrt(V[j]?.[j] ?? NaN)) * v);
+    if (type === "dfbetas") return dfbScaled.map((a, j) => (a / Math.sqrt((numeric?.V ?? V)[j]?.[j] ?? NaN)) * v);
     if (type === "ldcase") return quad * v;
     if (type === "ldresp" || type === "ldshape") {
       const d = Array(q).fill(0);

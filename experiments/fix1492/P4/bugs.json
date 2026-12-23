@@ -1,0 +1,12 @@
+[
+ {"item":"S1","severity":"high","area":"survival","en":"survregPredict and tobit: standard errors of predictions wrong without a warning for x with x^2 or products far from 0"},
+ {"item":"S2","severity":"medium","area":"survival","en":"survreg dropped columns (NaN) of (x + x^2) * z in a range of origins and returned a lower likelihood"},
+ {"item":"S3","severity":"medium","area":"survival","en":"survreg with x * z * g and strata far from 0 stopped below the maximum"},
+ {"item":"S4","severity":"high","area":"survival","en":"tmerge read an empty string in a numeric value column as 0"},
+ {"item":"S5","severity":"medium","area":"survival","en":"coxph and survfit formulas took an empty string in a numeric id column as a subject"},
+ {"item":"S6","severity":"low","area":"survival","en":"survfit formulas refused an empty string in the weights column"},
+ {"item":"S7","severity":"low","area":"survival","en":"survSplit refused an empty string in the status column"},
+ {"item":"S8","severity":"low","area":"survival","en":"coxphResiduals with collapse: true ordered numeric ids as text"},
+ {"item":"S9","severity":"medium","area":"survival","en":"crr with x and x^2 far from 0: wrong standard errors, no convergence"},
+ {"item":"S10","severity":"low","area":"survival","en":"clogit (exact): NaN and a wrong Wald statistic without a warning for separated data with a product far from 0"}
+]

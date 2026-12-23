@@ -179,13 +179,19 @@ function tobitFit(formula: string, data: DataFrame, options: TobitOptions = {}):
   };
   if (innerState) {
     result.numericState = Math.abs(e) > 300 && scaled
-      ? { V: innerState.V, xExponent: innerState.xExponent.slice(), yExponent: e }
-      : { V: innerState.V, xExponent: innerState.xExponent.map((v) => v - (scaled ? e : 0)) };
+      ? { ...innerState, xExponent: innerState.xExponent.slice(), yExponent: e }
+      : { ...innerState, xExponent: innerState.xExponent.map((v) => v - (scaled ? e : 0)) };
   }
   // the Wald statistic does not change with the scale of the response or of a covariate: tobitSummary computes it in
   // the inner fit's scaled coordinates (a covariate near 1e+-300 has a variance outside the doubles)
   const state = survregScaledState(inner);
-  if (state) result.waldState = { V: state.V, exponent: state.xExponent, b: inner.coefficients.slice() };
+  // (for a fit made in an orthogonal basis, a covariate far from 0, the statistic is that of the basis's coefficients:
+  // those of the columns after the intercept are the design's times a triangular matrix)
+  if (state?.basis) {
+    const { b, V } = state.basis;
+    const n = inner.coefficients.length;
+    result.waldState = { V, exponent: new Array<number>(n).fill(0), b: b.slice(0, n).map((v, j) => (Number.isNaN(inner.coefficients[j]!) ? NaN : v)) };
+  } else if (state) result.waldState = { V: state.V, exponent: state.xExponent, b: inner.coefficients.slice() };
   return reported("tobit", result);
 }
 
