@@ -13,3 +13,6 @@ In order; failures included.
 9. F10: the covariance of a fit with a category missing in a group is that of the parameters with a finite estimate (generalised inverse).
 10. F13: with more than 100 rows the limits of the plain search are taken if each is 0.6 to 1.7 times as far as the Wald limit.
 11. F11: pAdjust. lmer and glmer were being changed by somebody else: not touched.
+12. test/fix1492-q21-clm.test.ts: on the code before 4 of 5 fail (F8, F9, F10, F11); the F13 test guards the limits, not the time. Times (f13.mjs, "~ g"): n 2000 1194 -> 165 ms (1.49.1 149), n 300 198 -> 31 (30), n 60 105 -> 113 (19); the limits are the same.
+13. The infinite limits that k2 and k4 of round 6 count as "hit" (seed 1, sets 7, 9, 17): with the scale coefficient held by an offset in the scale model the statistic is at most 0.53, 0.60 and 0.87, so the scripts' own search stopped short.
+14. 108 test files that name the changed functions: 3246 passed, 13 failed, all in q2, q9, p7 (older-tests.patch).
