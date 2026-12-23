@@ -18,3 +18,4 @@
 - `coxmeAnova`: several fits on different rows: returned a p-value; now an error.
 - `cvGlmnet`: typeMeasure "auc": returned 1 - AUC as cvm/cvup/cvlo; now the AUC (lambdaMin and lambda1se choose as before).
 - `cvGlmnet`: typeMeasure "auc" with weights or unequal folds: returned unweighted pairs and a plain mean of the folds; now weighted pairs, folds weighted by their weights (R's numbers).
+- `clmm`: a single slope term (0 + x | s) with abs(nAGQ) > 1: returned a likelihood without the rows with x = 0 (wrong thresholds, coefficients, SD); now all rows.

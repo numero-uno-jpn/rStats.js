@@ -118,5 +118,11 @@
   "severity": "medium",
   "area": "glmnet",
   "en": "cvGlmnet: typeMeasure \"auc\" with weights or unequal folds, returned unweighted pairs and a plain mean of the folds; now weighted pairs, folds weighted by their weights (R's numbers)."
+ },
+ {
+  "item": "cat-again F1",
+  "severity": "high",
+  "area": "ordinal",
+  "en": "clmm: a single slope term (0 + x | s) with abs(nAGQ) > 1, returned a likelihood without the rows with x = 0 (wrong thresholds, coefficients, SD); now all rows."
  }
 ]

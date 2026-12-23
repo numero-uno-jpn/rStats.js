@@ -322,8 +322,18 @@ function approximate(
     // one scalar term: the groups are independent; A has one entry per row
     const rule = gaussHermiteRule(Math.abs(nAGQ));
     const groupRows: number[][] = Array.from({ length: q }, () => []);
-    for (let i = 0; i < n; i++) if (A[i]!.cols.length > 0 && p.weights[i]! !== 0) groupRows[A[i]!.cols[0]!]!.push(i);
     logLik = 0;
+    for (let i = 0; i < n; i++) {
+      if (p.weights[i]! === 0) continue;
+      if (A[i]!.cols.length > 0) groupRows[A[i]!.cols[0]!]!.push(i);
+      else {
+        // a row whose slope is 0 (A has no entry for it) is in no group's integral: its probability does not depend on
+        // the random effect and enters as it is
+        const ct = rowTerms(p, thetaVec, base[i]!, 0, i);
+        if (ct === undefined) return undefined;
+        logLik += p.weights[i]! * ct.logP;
+      }
+    }
     for (let c = 0; c < q; c++) {
       const ell = (uc: number): number | undefined => {
         let s = 0;
