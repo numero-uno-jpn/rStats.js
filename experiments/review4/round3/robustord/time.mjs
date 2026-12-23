@@ -1,0 +1,3 @@
+import {N,M,O,rng,run} from "./h.mjs";
+for(const [n,tied,f] of [[100,1,"y ~ x + z + g"],[300,1,"y ~ x + z + g"],[300,0,"y ~ x + z + g"],[600,1,"y ~ x + z + g"],[1000,1,"y ~ x"]]){const r=rng(n);const x=Array.from({length:n},()=>r.int(0,9)),z=x.map(()=>r.int(1,5)),g=x.map(()=>r.pick(["a","b","c"]));const y=x.map((v,i)=>{const e=v+.5*z[i]+2*r.z();return tied?Math.round(e):e});
+for(const [nm,m] of [["old",O],["mid",M],["new",N]]){const F=m.rq(f,{x,y,z,g},{tau:.5});const o=[];for(const se of ["rank","nid","ker"]){const t=performance.now();const q=run(()=>m.rqSummary(F,{se}));o.push(se,((performance.now()-t)|0)+"ms",q.e??"")}console.log(n,tied?"tied":"untied",f,nm,o.join(" "))}}

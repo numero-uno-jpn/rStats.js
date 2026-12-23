@@ -1,0 +1,10 @@
+import {rng,run} from "./h.mjs";import fs from "fs";
+if(!fs.existsSync("force.mjs")){let s=fs.readFileSync("../lib/new.mjs","utf8");const a=s.length;s=s.replace(/try \{\s*v = rqRankEndpoint\(/,"if(globalThis.FORCE) return ofTies(j, direction2);\n try { v = rqRankEndpoint(");s=s.replace("take(0, 3);","take(0, 9);").replace(/if \(found\.length === 0\) return void 0;/,"globalThis.DBG?.(found.map(b=>rank6.estimate+b*back2),direction2);if (found.length === 0) return void 0;").replace(/if \(found\.length < 3 \|\|[^\n]*\n/,"\n");if(s.length===a)throw 1;fs.writeFileSync("force.mjs",s)}
+const m=await import("./force.mjs");m.setWarningHandler?.(()=>{});
+const src=fs.readFileSync("rq5.mjs","utf8");const d=eval("("+src.match(/const d=(\{.*?\});/)[1]+")");
+let nt=0;const go=(d,f,o,force,j)=>{globalThis.FORCE=force;nt=0;globalThis.DBG=()=>nt++;return m.rqSummary(m.rq(f,d,o),{se:"rank"}).coefficients.flatMap(c=>[c.lower,c.upper])};
+for(const e of [1e-1,1e-2,1e-4,1e-6]){const r0=rng(7);let bad=0,N0=0,ex=[];for(let k=0;k<150;k++){const y=d.y.map(v=>v+e*(r0.u()-.5)),dd={...d,y};const a=go(dd,"y ~ x + g",{tau:.25},false);const direct=nt===0;const b=go(dd,"y ~ x + g",{tau:.25},true);a.forEach((v,i)=>{N0++;if(v!==b[i]&&Math.abs(v-b[i])>1e-6*(1+Math.abs(v))){bad++;if(ex.length<4)ex.push([k,i,v,b[i],direct])}})}console.log(e,N0,"diff",bad,JSON.stringify(ex))}
+// general untied
+let bad=0,n0=0,ex=[];for(let s=1;s<250;s++){const r=rng(s+50),n=r.int(12,40);const g=Array.from({length:n},()=>r.pick(["a","b","c"])),x=Array.from({length:n},()=>r.pick([1,2,3,4])),z=x.map(()=>r.z()),w=x.map(()=>r.pick([1,2,.5])),y=x.map((v,i)=>v+r.z());const f=r.pick(["y ~ x","y ~ x + g","y ~ x + z","y ~ z * g"]);const o={tau:r.pick([.5,.25,.1,.8]),...(r.u()<.4?{weights:w}:{})};
+const a=run(()=>go({y,x,z,g},f,o,false)),t=nt,b=run(()=>go({y,x,z,g},f,o,true));if(a.e||b.e){console.log(s,a.e,b.e);continue}a.v.forEach((v,i)=>{n0++;if(v!==b.v[i]&&Math.abs(v-b.v[i])>1e-6*(1+Math.abs(v))){bad++;if(ex.length<8)ex.push([s,f,o.tau,!!o.weights,i,v,b.v[i],"ofTies calls "+t])}})}
+console.log("general",n0,bad,ex.map(x=>JSON.stringify(x)).join("\n"))
