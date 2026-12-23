@@ -59,7 +59,8 @@ export interface GammaincResult {
 export function gammainc(x: number, a: number): GammaincResult {
   x = naNumber(x); // generated: na-normalize.mjs
   a = naNumber(a); // generated: na-normalize.mjs
-  if (Number.isNaN(x) || Number.isNaN(a) || x < 0 || !(a > 0)) return { lower: NaN, upper: NaN, logLower: NaN, logUpper: NaN };
+  // isNaN: also what is no number at all (an array as `a` did not end)
+  if (isNaN(x) || isNaN(a) || x < 0 || !(a > 0)) return { lower: NaN, upper: NaN, logLower: NaN, logUpper: NaN };
   // a = Infinity: the limits as a grows. The lower function tends to 0 for x <= 1 (it is below x^a / a) and to Infinity
   // for x > 1, the upper one to Infinity (0 at x = Infinity). 1.35.0 gave a lower 0 for every x (1.35.1 P2,
   // experiments/check1351-p2-log.md); R's pgamma(x, a) * gamma(a) is 0 * Inf = NaN for the lower one.

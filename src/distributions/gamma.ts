@@ -154,7 +154,8 @@ export function dgamma1(x: number, shape: number, scale: number, log: boolean): 
 }
 
 export function pgamma1(q: number, shape: number, scale: number, lowerTail: boolean, logP: boolean): number {
-  if (Number.isNaN(q) || Number.isNaN(shape) || Number.isNaN(scale)) return NaN;
+  // isNaN, not Number.isNaN: a missing or non-numeric parameter is NaN at once, not after the longest continued fraction
+  if (Number.isNaN(q) || isNaN(shape) || isNaN(scale)) return NaN;
   if (shape < 0 || scale <= 0) return NaN;
   // P[X <= Inf] = 1 also at scale = Inf (from a subnormal rate, 1/rate overflows), where q / scale is NaN. R 4.5.2
   // gives NaN there (pgamma(Inf, 892.4, rate = 2.8e-316))
@@ -274,7 +275,7 @@ export function qgammaStd(p: number, shape: number, lowerTail: boolean, logP: bo
 }
 
 export function qgamma1(p: number, shape: number, scale: number, lowerTail: boolean, logP: boolean): number {
-  if (Number.isNaN(p) || Number.isNaN(shape) || Number.isNaN(scale)) return NaN;
+  if (Number.isNaN(p) || isNaN(shape) || isNaN(scale)) return NaN;
   // parameters that define no distribution before the ends, as dgamma and pgamma (R gives 0 and Inf at p = 0 and 1)
   if (shape < 0 || scale <= 0) return NaN;
   const b = quantileBoundaries(p, 0, Infinity, lowerTail, logP);

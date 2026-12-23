@@ -55,6 +55,14 @@ function holds(object: unknown, key: unknown, value: unknown): boolean {
 }
 
 /**
+ * Whether the arguments of a call are those of a callback, (value, index, array), (value, key, object) or a Map's
+ * forEach, its second argument then not meant for the function
+ */
+export function isCallbackCall(all: ArrayLike<unknown>): boolean {
+  return holds(all[2], all[1], all[0]);
+}
+
+/**
  * Throws a TypeError for a number, string or boolean given where the options object belongs (1.49.2): R's positional
  * arguments, pnorm(1, 5, 2) or tTest(x, y, "less"), would otherwise be ignored and the defaults used. Where `value` is
  * the second argument of the function, `next` is all its arguments, and a callback is let through: (value, index, array)
@@ -73,8 +81,7 @@ export function notOptions<T>(value: T, next: unknown, fnName: string, examples:
   const at = kinds.indexOf(kind);
   if (at < 0) return value;
   if (Object.prototype.toString.call(next) === "[object Arguments]") {
-    const all = next as ArrayLike<unknown>;
-    if (holds(all[2], value, all[0])) return (argument === undefined ? {} : undefined) as T;
+    if (isCallbackCall(next as ArrayLike<unknown>)) return (argument === undefined ? {} : undefined) as T;
   }
   const shown = kind === "string" ? JSON.stringify(value) : String(value);
   const key = examples[at]!;

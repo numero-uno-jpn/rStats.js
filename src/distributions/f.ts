@@ -236,11 +236,12 @@ const hugeBoth = (m: number, n: number): boolean => Number.isFinite(n) && m >= 1
  * a = m/2 and b = n/2 (Temme; the form of Lugannani and Rice), relative error of the order of 1 / min(a, b)^(3/2) in the
  * bulk and 1 / min(a, b) far out: Φ(±r) ± φ(r) (1/r - 1/u), r² / 2 = -a log1pmx(δ1) - b log1pmx(δ2) with δ1 and δ2 the
  * relative distances of p = m q / (n + m q) and 1 - p from a / (a + b) and its complement (a δ1 + b δ2 = 0). Everything
- * is computed from d = q - 1, without forming a difference of nearly equal numbers
+ * is computed from d = q - 1, without forming a difference of nearly equal numbers; `q` itself for a small quantile, which
+ * d has lost below 1e-16
  */
-function pfHugeBoth(d: number, m: number, n: number, lower: boolean, log: boolean): number {
+function pfHugeBoth(d: number, m: number, n: number, lower: boolean, log: boolean, q = 1 + d): number {
   const a = Math.min(m, Number.MAX_VALUE) / 2, b = n / 2;
-  const q = 1 + d, ab = a / b, ba = b / a;
+  const ab = a / b, ba = b / a;
   const d1 = ab * q < Infinity ? d / (1 + ab * q) : (d / q) * ba, d2 = -d / (q + ba);
   // log1pmx of δ1 and δ2; near -1, where 1 + δ has lost its digits, the logarithm from q
   const l1 = d1 < -0.5 ? Math.log(q) + Math.log1p(ab) - Math.log1p(ab * q) - d1 : log1pmx(d1);
@@ -252,6 +253,10 @@ function pfHugeBoth(d: number, m: number, n: number, lower: boolean, log: boolea
   const sign = lower ? 1 : -1;
   const main = pnorm1(sign * r, 0, 1, true, true);
   if (main === -Infinity) return log ? -Infinity : 0;
+  // far out Φ is φ/|r|, and with it the sum is φ/|u|: no difference of the logarithms, each r²/2, which has lost its
+  // digits there and gave NaN from r = 1e8
+  const far = -sign * r;
+  if (far > 1e5) return log ? main + Math.log(far) - Math.log(Math.abs(d1)) - Math.log(a) - Math.log(1 / a + 1 / b) / 2 : 0;
   // (relative to Φ, so that the logarithm holds where Φ underflows)
   const relative = sign * c * Math.exp(-(r * r) / 2 - Math.log(2 * Math.PI) / 2 - main);
   return log ? main + Math.log1p(relative) : Math.exp(main) * (1 + relative);
@@ -279,7 +284,7 @@ function qfHugeBoth(p: number, m: number, n: number, lowerTail: boolean, logP: b
   let lo = -745, hi = 709.78;
   for (let i = 0; i < 200; i++) {
     const t = (lo + hi) / 2;
-    const above = pfHugeBoth(Math.expm1(t), m, n, lower, true) > logTarget;
+    const above = pfHugeBoth(Math.expm1(t), m, n, lower, true, Math.exp(t)) > logTarget;
     if (above === lower) hi = t;
     else lo = t;
   }
@@ -307,7 +312,7 @@ export function pf1(q: number, m: number, n: number, lowerTail: boolean, logP: b
     return q < 1 ? dt0(lowerTail, logP) : dt1(lowerTail, logP);
   }
   if (!Number.isFinite(n)) return pChisqLimit(q, m, lowerTail, logP); // χ²_m
-  if (hugeBoth(m, n)) return pfHugeBoth(q - 1, m, n, lowerTail, logP);
+  if (hugeBoth(m, n)) return pfHugeBoth(q - 1, m, n, lowerTail, logP, q);
   if (hugeDf1(m, n)) return pgamma1(n / q, n / 2, 2, !lowerTail, logP); // n / χ²_n
   return pfRaw(q, m, n, lowerTail, logP);
 }

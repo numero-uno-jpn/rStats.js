@@ -9,7 +9,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { dbeta1, pbeta1, qbeta1 } from "../distributions/beta.js";
 import { digamma, trigamma, psigamma } from "../special/psigamma.js";
 import { parseFormula, type FormulaNode } from "./formula.js";
-import { predictionState, setFormulaState, checkNewLevels, blankCells } from "./formulaPredict.js";
+import { predictionState, setFormulaState, checkNewLevels, blankCells, blankColumns } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -133,6 +133,8 @@ export interface BetaregModel {
   precisionRhs: unknown;
   /** The levels of the factors. */
   factorLevels: Record<string, readonly string[]>;
+  /** The columns of strings of the data that hold "" as a value (absent when there is none): "" in new data is that value */
+  blankColumns?: string[];
   /** The contrasts given. */
   contrasts: Record<string, DesignContrast>;
   /** The variables of both parts (without the response). */
@@ -464,7 +466,7 @@ function betaregFit(formula: string, data: DataFrame, options: BetaregOptions = 
   if (yUsed.every((v) => v === yUsed[0])) throw new Error("the response is constant: the precision has no finite estimate");
   const sx = scaleColumns(x), sz = scaleColumns(z);
   const model: BetaregModel = {
-    meanRhs: parsed.rhs, precisionRhs: parsedZ?.rhs, factorLevels, contrasts,
+    meanRhs: parsed.rhs, precisionRhs: parsedZ?.rhs, factorLevels, ...blankColumns(data), contrasts,
     variables: [...new Set([...d.terms.variables.slice(1), ...zVars])], x, z, y, weights, rows, xScaled: sx.scaled,
   };
   const fitModel: BetaregModel = { ...model, x: sx.scaled, z: sz.scaled };
@@ -729,7 +731,7 @@ export function betaregPredictRows(fit: BetaregResult, options: BetaregPredictOp
   let e1: number[], e2: number[];
   if (options.newdata === undefined) { e1 = fit.linearPredictor.slice(); e2 = fit.precision.map((f) => l2.fun(f)); }
   else {
-    const m = fit.model, data = blankCells(options.newdata, m.factorLevels);
+    const m = fit.model, data = blankCells(options.newdata, m.factorLevels, m.blankColumns);
     const nRows = dataRowCount(data, m.variables);
     if (nRows === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     // a level the fit did not see is an error (the design would take it as missing)

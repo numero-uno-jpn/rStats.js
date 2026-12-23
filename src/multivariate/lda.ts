@@ -3,6 +3,7 @@
 // generated: na-normalize.mjs (import)
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
+import { naCellOptions } from "../internal/missing.js";
 import { zeros, mul } from "../internal/denseHelpers.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr } from "../linalg/qr.js";
@@ -519,6 +520,7 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ldaPredict", ["dimen","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, LDA_PREDICT_KEYS, "ldaPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newdata", "prior"]); // generated: na-normalize.mjs
+  options = naCellOptions(options, ["newdata"]);
   if (options.method !== undefined && options.method !== "plug-in") throw new RangeError("only method = 'plug-in' is supported");
   // newdata as columns by name (natural after a formula fit): the fitted predictors, in their order
   let given: unknown = options.newdata;

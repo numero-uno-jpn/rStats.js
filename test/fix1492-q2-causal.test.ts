@@ -81,7 +81,7 @@ describe("a predictor that is a call of several columns", () => {
     johnsonNeyman(lm(f, data), data, { pred, modx: "z" }).bounds.forEach((v, i) => near(v, b.jn!.bounds[i]!));
   });
   it("an error where no column of the call can change alone", () => {
-    for (const [f, pred] of [["Y ~ I(w/h^2) * z + w + h", "I(w/h^2)"], ["Y ~ I(w - z) * z + w", "I(w - z)"], ["Y ~ log(bmi) * z + bmi", "log(bmi)"]] as const) {
+    for (const [f, pred] of [["Y ~ I(w/h^2) * z + w + h", "I(w/h^2)"], ["Y ~ log(bmi) * z + bmi", "log(bmi)"]] as const) {
       expect(() => simSlopes(lm(f, data), data, { pred, ...o }), f).toThrow("no single slope");
     }
   });

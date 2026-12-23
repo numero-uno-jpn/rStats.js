@@ -16,6 +16,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
+import { naCellOptions, naCells } from "../internal/missing.js";
 import { ldexp, ldexpWide, mean } from "../internal/summary.js";
 import type { Sample } from "../htest/types.js";
 import { seqLength } from "../internal/seq.js";
@@ -269,6 +270,7 @@ export function approx(
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["xout", "rule"]); // generated: na-normalize.mjs
+  options = naCellOptions(options, ["xout"]);
   const { n = 50, f = 0, rule = 1, ties = "mean" } = options;
   const method = approxMethod(options.method);
   const [ruleLeft, ruleRight] = approxRule(rule);
@@ -688,6 +690,7 @@ export function spline(
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["xout"]); // generated: na-normalize.mjs
+  options = naCellOptions(options, ["xout"]);
   // 1.44.3 (GLM numerics H1): the method is matched by unique prefix, as in R
   const method = splineMethod(options.method, ["fmm", "periodic", "natural", "hyman"]) as SplineMethod;
   const ties = options.ties ?? "mean";
@@ -779,7 +782,7 @@ export function splinefun(x: Sample, y: Sample, options: SplinefunOptions = {}):
   const f = splinefunOrder(x, y, options);
   reportWarnings("splinefun", interpWarnings("splinefun", x, y, options.ties, splineMethod(options.method, SPLINEFUN_METHODS)));
   // null in the points is a missing value, as NaN (experiments/debug144-log.md null)
-  return (xq: Sample, ...args: unknown[]) => f(naNumbers(xq), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefun").deriv ?? 0);
+  return (xq: Sample, ...args: unknown[]) => f(naCells(naNumbers(xq)), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefun").deriv ?? 0);
 }
 
 const SPLINEFUN_METHODS = ["fmm", "periodic", "natural", "monoH.FC", "hyman"] as const;
@@ -1005,7 +1008,7 @@ export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
   const k = knotScale(X);
   const Xs = k === 0 ? X : X.map((v) => ldexp(v, -k));
   // null in the points is a missing value, as NaN (experiments/debug144-log.md null)
-  return (xq: Sample, ...args: unknown[]) => evalHermite(Xs, Y, M, k, 0, naNumbers(xq), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefunH").deriv ?? 0);
+  return (xq: Sample, ...args: unknown[]) => evalHermite(Xs, Y, M, k, 0, naCells(naNumbers(xq)), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefunH").deriv ?? 0);
 }
 
 /**

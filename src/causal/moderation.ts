@@ -159,7 +159,7 @@ const isPlain = (part: ColumnPart, name: string): boolean => part.factor === und
  * error where the other terms and offsets read all the data that it reads, so that the column cannot change alone. The columns and data as they
  * are when no coefficient has the name
  */
-function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame, rows: readonly number[], pred: string, modx: string): { columns: FitColumns; data: DataFrame } {
+function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame, rows: readonly number[], coefficients: ArrayLike<number>, pred: string, modx: string): { columns: FitColumns; data: DataFrame } {
   const j = columns.parts.findIndex((q) => q.length === 1 && q[0]!.name === pred);
   if (j < 0) return { columns, data };
   const own = columns.parts[j]![0]!;
@@ -168,7 +168,8 @@ function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: Formula
   // The column can change alone, the moderator held, when some column of the data that it reads is read by nothing else:
   // w for I(w / h^2) beside I(w0 / h^2), x for I(x - z) with the moderator z
   let free = reads.filter((c) => c !== modx);
-  for (const q of columns.parts) {
+  // (an aliased term, x beside I(x - z) and z, is not in the fit)
+  for (const q of columns.parts.filter((_, i) => !Number.isNaN(coefficients[i]!))) {
     for (const part of q) {
       if (isOwn(part) || (part.variable === own.variable && part.factor !== undefined)) continue;
       const of = columns.columnsOf(part.variable);
@@ -221,7 +222,7 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   const fitted = fitColumns(info, data, allRows);
   let columns: FitColumns = fitted;
   // (pred is a column of the data, or the name of a coefficient of a call or a factor)
-  if (fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred))) ({ columns, data } = columnAsPredictor(fitted, info, data, allRows, pred, modx));
+  if (fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred))) ({ columns, data } = columnAsPredictor(fitted, info, data, allRows, fit.coefficients, pred, modx));
   // the columns by the variables of their parts (a name does not tell: "G2" is a column or a level of G)
   const find = (...variables: string[]): number =>
     columns.parts.findIndex((q) => q.length === variables.length && q.every((part) => variables.some((v) => isPlain(part, v))));

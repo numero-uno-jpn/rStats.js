@@ -25,7 +25,7 @@ const QPOIS_KEYS = ["lowerTail", "logP"] as const;
 export const nonInteger = nonInt;
 
 export function dpois1(x: number, lambda: number, log: boolean): number {
-  if (Number.isNaN(x) || Number.isNaN(lambda)) return NaN;
+  if (Number.isNaN(x) || isNaN(lambda)) return NaN;
   if (lambda < 0) return NaN;
   if (nonInteger(x)) return d0(log);
   if (x < 0 || !Number.isFinite(x)) return d0(log);
@@ -33,7 +33,7 @@ export function dpois1(x: number, lambda: number, log: boolean): number {
 }
 
 export function ppois1(q: number, lambda: number, lowerTail: boolean, logP: boolean): number {
-  if (Number.isNaN(q) || Number.isNaN(lambda)) return NaN;
+  if (Number.isNaN(q) || isNaN(lambda)) return NaN;
   if (lambda < 0) return NaN;
   if (q < 0) return dt0(lowerTail, logP);
   if (lambda === 0) return dt1(lowerTail, logP);
@@ -62,7 +62,7 @@ export function ppois1(q: number, lambda: number, lowerTail: boolean, logP: bool
 }
 
 export function qpois1(p: number, lambda: number, lowerTail: boolean, logP: boolean): number {
-  if (Number.isNaN(p) || Number.isNaN(lambda)) return NaN;
+  if (Number.isNaN(p) || isNaN(lambda)) return NaN;
   if (!Number.isFinite(lambda) || lambda < 0) return NaN;
   const b = quantileBoundaries(p, 0, Infinity, lowerTail, logP);
   if (b !== undefined) return lambda === 0 && !Number.isNaN(b) ? 0 : b;

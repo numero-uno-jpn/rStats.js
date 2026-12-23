@@ -1,0 +1,21 @@
+   1 [1] 1.015410838 0.950600000 0.001230000
+   9 W: NaNs produced 
+   1 [1] 0.0494000000 0.9598519098 0.0012300000
+   4 W: NaNs produced 
+   1 [1] 0.0494000000 0.9953430072 0.0012300000
+   1 W: NaNs produced 
+   1 [1] 0.8538831133 0.2000000000 0.9000000000
+   1 W: NaNs produced 
+   1 W: No p2 in [p1, 1] can be found to achieve the desired power 
+   1 [1] 0.800000000 1.093745358 0.900000000
+   7 W: NaNs produced 
+   1 [1] 1.175311361 0.500000000 0.990000000
+   2 W: NaNs produced 
+   1 W: No p2 in [p1, 1] can be found to achieve the desired power 
+   1 [1] 0.500000000 1.175320492 0.990000000
+1042 W: NaNs produced 
+   1 [1] "no sign change found in 1000 iterations"
+1048 W: NaNs produced 
+   1 [1] "no sign change found in 1000 iterations"
+2084 W: NaNs produced 
+   1 [1] "no sign change found in 1000 iterations"

@@ -129,6 +129,16 @@ export function naCells<T>(x: T): T {
   return (visit(x) as T | undefined) ?? x;
 }
 
+/** `options` with the numbers of new data under `keys` through naCells; `options` itself when nothing changes */
+export function naCellOptions<T extends object>(options: T, keys: readonly (keyof T)[]): T {
+  let out = options;
+  for (const k of keys) {
+    const w = naCells(out[k]);
+    if (w !== out[k]) out = { ...out, [k]: w };
+  }
+  return out;
+}
+
 /** NaN for null, `x` otherwise (undefined stays undefined: it means the default) */
 export function naNumber<T>(x: T): T {
   return (x === null ? NaN : x) as T;

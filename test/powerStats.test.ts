@@ -15,6 +15,7 @@ const KNOWN: KnownDifference[] = [
   { case: 33, table: "power", row: "0", col: "", reason: `${PNT} (a small upper tail, 1e-6, with a negative ncp)` },
   { case: 35, table: "power", row: "0", col: "", reason: `${PNT} (199 998 degrees of freedom)` },
   { case: 37, table: "power", row: "0", col: "", reason: PNT },
+  { case: 53, table: "p2", row: "0", col: "", value: 0.17385824411360515, reason: "R gives p2 = 1.05, no proportion; here the root on the other side of p1, with R's warning (1.49.2)" },
   { case: 54, table: "power", row: "0", col: "", reason: PNF },
   { case: 55, table: "n", row: "0", col: "", reason: PNF_ROOT },
   { case: 56, table: "groups", row: "0", col: "", reason: PNF_ROOT },

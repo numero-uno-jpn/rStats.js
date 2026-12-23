@@ -18,7 +18,7 @@ import { glm } from "./glm.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { formulaVariables, dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
 import { addOffsets, offsetTerms } from "./offsets.js";
-import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState, type FormulaModelInfo, checkNewLevels, blankCells } from "./formulaPredict.js";
+import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, predictionState, setFormulaState, type FormulaModelInfo, checkNewLevels, blankCells } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -992,7 +992,7 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
       : Array.from(options.rowNames);
   } else {
     if (model.externalOffset) throw new TypeError("newdata prediction requires the offset in the formula");
-    const data = blankCells(options.newdata, model.factorLevels);
+    const data = blankCells(options.newdata, model.factorLevels, formulaInfoOf(fit)?.data);
     const n = dataRowCount(data, model.predictorVariables) ?? dataRowCount(data, formulaVariables(model.rhs, []));
     if (n === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     rowNames = options.rowNames === undefined

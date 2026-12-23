@@ -298,10 +298,25 @@ function demingSlope(u: number, q: number, p: number, lambda: number): number {
   return a >= 0 ? (a + r) / (2 * p) : (2 * p) / lambda / (r - a);
 }
 
+/**
+ * The bound of the error of the sum of products Σ(x - x̄)(y - ȳ) from the rounding of the data ({@link dataError}) and
+ * of the double-double means: a covariance of 0 is about 1e-17 for data in tenths and 1e-32 for whole numbers with a
+ * mean in sevenths, which gave Deming slopes of 1e16 and 1e32
+ */
+function covarianceError(x: readonly number[], y: readonly number[], mx: number, my: number): number {
+  const largest = (v: readonly number[]): number => v.reduce((t, u) => Math.max(t, dataError(u) + 2 ** -100 * Math.abs(u)), 0);
+  const ex = largest(x);
+  const ey = largest(y);
+  let bound = 0;
+  for (let i = 0; i < x.length; i++) bound += Math.abs(x[i]! - mx) * ey + Math.abs(y[i]! - my) * ex;
+  return 2 * bound;
+}
+
 /** Deming regression with Strike's analytical standard errors, on scaled data */
 function demingFit(x: readonly number[], y: readonly number[], lambda: number): DemingFit {
   const n = x.length;
-  const { u, q, p, mx, my } = moments(x, y);
+  const { u, q, p: sum, mx, my } = moments(x, y);
+  const p: DD = Math.abs(sum[0]) <= covarianceError(x, y, mx[0], my[0]) ? [0, 0] : sum;
   const b1 = demingSlope(u[0], q[0], p[0], lambda);
   const b0 = ddSub(my, ddMul([b1, 0], mx))[0];
   // 1 - r² = (uq - p²)/(uq), formed in double-double (mcr's 1 - p²/(uq) loses digits for r near 1), set to 0 by the
@@ -650,6 +665,8 @@ function pabaSlopeError(x: readonly number[], y: readonly number[], b1: number, 
  */
 function linregFit(x: readonly number[], y: readonly number[], weighted: boolean): DemingFit {
   const n = x.length;
+  // (the mean of equal decimals can be an ulp of the double-double from them)
+  if (constant(x)) return { b0: NaN, b1: NaN, se0: NaN, se1: NaN, xmean: x[0]! };
   let xMin = Infinity;
   if (weighted) for (const v of x) xMin = Math.min(xMin, Math.abs(v));
   const w = weighted ? x.map((v) => (xMin / v) ** 2) : x.map(() => 1);
@@ -1030,6 +1047,12 @@ function positiveInteger(v: number, name: string): number {
 /** Type 7 quantile of the values at p in [0, 1] */
 const q7 = (v: readonly number[], p: number): number => quantile(v, p);
 
+/** {@link q7} of bootstrap-t statistics: between -Infinity and Infinity (no finite one there) the end of the side of p */
+const tQuantile = (t: readonly number[], p: number): number => {
+  const q = q7(t, p);
+  return Number.isNaN(q) ? (p < 0.5 ? -Infinity : Infinity) : q;
+};
+
 /** Standard deviation without the NaN values (R's sd(na.rm = TRUE)) */
 const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) => !Number.isNaN(u)));
 
@@ -1085,10 +1108,15 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  *   `"Student"` estimate ± t sd(B), `"BCa"` the bias-corrected and accelerated interval (jackknife acceleration),
  *   `"tBoot"` the bootstrap-t interval with the analytical standard errors (Deming) or, with `"nestedbootstrap"`, the
  *   standard deviation of `nnested` inner resamples of each resample. Resamples with constant x or y are dropped
- *   with mcr's warning (an error when more than 5% are). The resamples are drawn as R's `sample(1:n, n, replace =
+ *   with mcr's warning (an error when more than 5% are). Those with a covariance of 0 (Deming) are left out with a
+ *   warning, and are an error only when fewer than half of the resamples are left. The resamples are drawn as R's `sample(1:n, n, replace =
  *   TRUE)` from the current random stream, or from `set.seed(rngSeed)` as mcr's `rng.seed` (the generator's state is
  *   then restored if it had one), so the values are mcr's for the same seed. With very few points (n = 5) the
  *   bootstrap-t limits can be infinite or huge, because resamples of 2 or 3 distinct points have standard errors 0.
+ *   The t statistic of a resample with standard error 0 is its limit, ±Infinity with the sign of the difference from the
+ *   estimate; a resample with the estimate itself (0/0) is left out of the quantiles, and data whose own standard error
+ *   is 0 have the estimate as both limits (mcr stops with an error at a NaN). Equality is judged up to the rounding of
+ *   the data, so that every bootstrap interval is the same in every unit.
  *
  * Unlike mcr, the default interval is `"analytical"` (`"jackknife"` for weighted Deming) rather than a random
  * bootstrap; `confLevel` replaces mcr's `alpha` (= 1 - confLevel); 2 or fewer points, constant x or y, infinite
@@ -1386,13 +1414,20 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     const b1: number[] = [];
     const s0: number[] = [];
     const s1: number[] = [];
+    // resamples left out: of constant x or y, and of covariance 0
     let dropped = 0;
-    // A standard error within the rounding of the estimates is 0, as it is for the same data in whole units (a resample
-    // of points on a line, or inner resamples with one estimate, gave 1e-17 in decimals, and bootstrap-t limits of 1e14
-    // where whole numbers give Infinity)
+    let unrelated = 0;
+    // Bounds of the rounding errors of the estimates: values that differ by less are equal, and a standard error below
+    // is 0, as they are for the same data in whole numbers. A slope over a distance d of x has an error of about
+    // ε(|y| + |b1 x|)/d. The smallest distance of the data is that of the slopes that tie in data on a grid; continuous
+    // data have pairs much closer than the ones that matter, so it counts as at least 1/1024 of the range
     const size = (v: readonly number[]): number => v.reduce((t, u) => Math.max(t, Math.abs(u)), 0);
-    const slopeSize = Math.max(Math.abs(est[1]), 1);
-    const noise: [number, number] = [size(ys) + slopeSize * size(xs), slopeSize].map((v) => 1024 * Number.EPSILON * v) as [number, number];
+    const grid = Float64Array.from(new Set(xs)).sort();
+    let gap = Infinity;
+    for (let i = 1; i < grid.length; i++) gap = Math.min(gap, grid[i]! - grid[i - 1]!);
+    gap = Math.max(gap, (grid[grid.length - 1]! - grid[0]!) / 1024);
+    const rounding = 64 * Number.EPSILON * (size(ys) + Math.abs(est[1]) * size(xs));
+    const noise: [number, number] = [rounding + (rounding / gap) * size(xs), rounding / gap];
     const settle = (v: number, c: 0 | 1): number => (Math.abs(v) <= noise[c] ? 0 : v);
     const draw = (): number[] => Array.from({ length: n }, () => unifIndex(n));
     const resample = (idx: readonly number[], withSe = false): Fit & { se0?: number; se1?: number } => {
@@ -1429,7 +1464,8 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         } else if (analyticSe || equi) sig = [settle(f.se0 ?? NaN, 0), settle(f.se1 ?? NaN, 1)];
         else sig = globSigma;
         if (Number.isNaN(f.b0) || Number.isNaN(f.b1)) {
-          dropped++;
+          if (deming && !constant(idx.map((i) => xs[i]!)) && !constant(idx.map((i) => ys[i]!))) unrelated++;
+          else dropped++;
           continue;
         }
         b0.push(f.b0);
@@ -1453,6 +1489,10 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     } else run();
     if (dropped > 0.05 * nsamples) throw new RangeError("There were too many resamples with undetermined regression coefficients!");
     const kept = b0.length;
+    if (unrelated > 0) {
+      if (kept < nsamples / 2) throw new RangeError("the covariance of x and y is 0 in more than half of the resamples: the Deming slope is not defined there");
+      warnings.add(`the covariance of x and y is 0 in ${unrelated} of the ${nsamples} resamples: the Deming slope is not defined there, and they are left out`);
+    }
     const boots: [number[], number[]] = [b0, b1];
     const sigmas: [number[], number[]] = [s0, s1];
     for (const c of [0, 1] as const) {
@@ -1464,8 +1504,10 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         se[c] = standardDeviation(B);
         ci[c] = [th - tq * se[c], th + tq * se[c]];
       } else if (methodBootstrapCi === "BCa") {
-        let p = B.filter((v) => v < th).length;
-        if (B.every((v) => v === th)) p = kept / 2;
+        // (replicates equal to the estimate up to rounding are not below it, nor is the jackknife's spread within
+        // rounding one: the interval is the same in every unit)
+        let p = B.filter((v) => settle(v - th, c) < 0).length;
+        if (B.every((v) => settle(v - th, c) === 0)) p = kept / 2;
         else if (p === 0) p = 0.5;
         else if (p === kept) p = kept - 0.5;
         const z0 = qnorm(p / kept);
@@ -1474,7 +1516,7 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         let s2 = 0;
         let s3 = 0;
         for (const v of jk) {
-          const dv = jm - v;
+          const dv = settle(jm - v, c);
           s2 += dv * dv;
           s3 += dv * dv * dv;
         }
@@ -1485,12 +1527,14 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         const il = pnorm(z0 - (zU - z0) / (1 + acc * (zU - z0)));
         ci[c] = [q7(B, il), q7(B, iu)];
       } else {
-        // bootstrap-t
-        // (where the standard error is 0, a difference within rounding is 0 too: 0/0, not ±Infinity)
-        const t = B.map((v, i) => (sigmas[c][i] === 0 ? settle(v - th, c) : v - th) / sigmas[c][i]!);
-        const sHat = Number.isNaN(globSigma[c]) ? standardDeviation(B) : globSigma[c];
+        // bootstrap-t. A resample with standard error 0 has the limit of t: ±Infinity where its estimate differs from
+        // the one of the data. Where it does not, 0/0 says nothing about the limits and the resample is left out (as
+        // one whose standard error is not defined)
+        const t = B.map((v, i) => (sigmas[c][i] === 0 ? settle(v - th, c) : v - th) / sigmas[c][i]!).filter((v) => !Number.isNaN(v));
+        const sHat = settle(Number.isNaN(globSigma[c]) ? standardDeviation(B) : globSigma[c], c);
         se[c] = sHat;
-        ci[c] = [th - q7(t, 1 - alpha / 2) * sHat, th - q7(t, alpha / 2) * sHat];
+        // (no spread in the data: no width, whatever t is)
+        ci[c] = sHat === 0 || t.length === 0 ? [th, th] : [th - tQuantile(t, 1 - alpha / 2) * sHat, th - tQuantile(t, alpha / 2) * sHat];
       }
     }
     boot = {
