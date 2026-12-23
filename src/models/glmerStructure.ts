@@ -118,7 +118,7 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
     ...(etastartAll === undefined ? {} : { "(etastart)": etastartAll }),
   };
   // (the model frame's weights only mark the missing weights: the family and its checks read weightsAll)
-  const dropMask = weightsAll?.map((w) => (Number.isNaN(w) ? NaN : 1));
+  const dropMask = weightsAll?.map((w) => (Number.isNaN(w) ? NaN : w === 0 ? 0 : 1));
 
   const { levels, contrasts, checks } = options;
   const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), ...(dropMask === undefined ? {} : { dropMask }), missingIn, ...(checks === undefined ? {} : { checks }) }, true);
