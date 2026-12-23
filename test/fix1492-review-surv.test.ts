@@ -1,6 +1,6 @@
 // 1.49.2, third reading: survival (experiments/fix1492/J2).
 import { describe, expect, it } from "vitest";
-import { survreg } from "../src/models/survreg.js";
+import { survreg, survregPredict } from "../src/models/survreg.js";
 import { tobit } from "../src/models/tobit.js";
 
 /** A small multiplicative generator: the data of a case is the same in every run. */
@@ -56,5 +56,21 @@ describe("S1: survreg does not depend on the unit of a covariate", () => {
     expect(full.coefficients[2]).toBeNaN();
     expect(full.coefficients[1]! / reduced.coefficients[1]!).toBeCloseTo(1, 7);
     expect(full.loglik[1]).toBeCloseTo(reduced.loglik[1]!, 8);
+  });
+});
+
+describe("S3: survregPredict of a fit with an aliased column", () => {
+  const t = [2, 5, 3, 9, 4, 12, 7, 8, 1, 15], e = [1, 1, 0, 1, 0, 1, 1, 1, 1, 1], a = [0, 1, 0, 2, 0, 3, 1, 0, 4, 1];
+  const fit = survreg(t, e, a.map((v) => [v, 2 * v]));
+
+  it("gives for a row of the data what the fit has for it", () => {
+    expect(fit.coefficients[2]).toBeNaN();
+    const newX = a.map((v) => [v, 2 * v]);
+    const lp = survregPredict(fit, { newX, seFit: true }) as { fit: number[]; seFit: number[] },
+      own = survregPredict(fit, { seFit: true }) as { fit: number[]; seFit: number[] };
+    lp.fit.forEach((v, i) => expect(v).toBeCloseTo(fit.linearPredictors[i]!, 12));
+    lp.seFit.forEach((v, i) => expect(v).toBeCloseTo(own.seFit[i]!, 12));
+    const q = survregPredict(fit, { newX: [newX[3]!], type: "quantile", p: 0.5 }) as number[];
+    expect(q[0]).toBeCloseTo((survregPredict(fit, { type: "quantile", p: 0.5 }) as number[])[3]!, 10);
   });
 });
