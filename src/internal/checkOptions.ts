@@ -9,7 +9,16 @@
 import { NAN_OPTIONS, NULLABLE_OPTIONS } from "./nullableOptions.js";
 
 /**
- * Throws a RangeError if `options` has an enumerable key that is not in `keys`, or a key whose value is null where the
+ * The functions whose value for the arguments of a Set's forEach, (x, x, set), is that of f(x): cor(x, x), or a second
+ * argument that belongs to another form of the call and is left out
+ */
+const ONE_ARGUMENT: readonly string[] = ["bartlettTest", "cor", "cov", "friedmanTest", "mcnemarTest", "pageTest", "propTest", "quadeTest"];
+
+/** The Sets whose forEach {@link notOptions} let through, with the function called: it sees the Set as its options */
+const passedSets = new WeakMap<object, string>();
+
+/**
+ * Throws a TypeError if `options` is a Set, and a RangeError if it has an enumerable key that is not in `keys`, or a key whose value is null where the
  * option's type does not allow null (src/internal/nullableOptions.ts). `undefined` and `null` options, and
  * values that are not objects, are left to the function. A key whose value is `undefined` is still checked. `path` is
  * the key of a nested options object (such as `"control"`), written before the unknown key in the message.
@@ -21,6 +30,10 @@ export function checkOptions(
   path?: string,
 ): void {
   if (typeof options !== "object" || options === null) return;
+  // (1.49.2: a Set's forEach calls (value, value, set): tTest(a, a, set) is no test of a against itself)
+  if (options instanceof Set && !ONE_ARGUMENT.includes(fnName) && passedSets.get(options) !== fnName) {
+    throw new TypeError(`${fnName}: the options must be an object, not a Set. In a callback write (x) => ${fnName}(x)`);
+  }
   for (const key in options) {
     const name = path === undefined ? key : `${path}.${key}`;
     if (Array.isArray(keys) ? (keys as readonly string[]).includes(key) : (keys as ReadonlySet<string>).has(key)) {
@@ -46,17 +59,18 @@ export function checkOptions(
 
 /**
  * Whether `object` holds `value` (NaN as itself) under `key`: an array or typed array at an index, a Map or an object
- * under a key
+ * under a key, a Set under the value itself (its forEach passes the value twice)
  */
 function holds(object: unknown, key: unknown, value: unknown): boolean {
   if (typeof object !== "object" || object === null) return false;
+  if (object instanceof Set) return Object.is(key, value) && object.has(value);
   if (object instanceof Map) return object.has(key) && Object.is(object.get(key), value);
   return (typeof key === "string" || typeof key === "number") && Object.hasOwn(object, key) && Object.is((object as Record<string, unknown>)[key], value);
 }
 
 /**
- * Whether the arguments of a call are those of a callback, (value, index, array), (value, key, object) or a Map's
- * forEach, its second argument then not meant for the function
+ * Whether the arguments of a call are those of a callback, (value, index, array), (value, key, object), a Map's
+ * forEach or a Set's (value, value, set), its second argument then not meant for the function
  */
 export function isCallbackCall(all: ArrayLike<unknown>): boolean {
   return holds(all[2], all[1], all[0]);
@@ -66,8 +80,8 @@ export function isCallbackCall(all: ArrayLike<unknown>): boolean {
  * Throws a TypeError for a number, string or boolean given where the options object belongs (1.49.2): R's positional
  * arguments, pnorm(1, 5, 2) or tTest(x, y, "less"), would otherwise be ignored and the defaults used. Where `value` is
  * the second argument of the function, `next` is all its arguments, and a callback is let through: (value, index, array)
- * with array[index] the first argument, so that xs.map(mean) keeps working, and (value, key, object) or a Map's forEach
- * with the first argument under that key, as lodash's mapValues(groups, sd) calls it. Else `next` is the argument after
+ * with array[index] the first argument, so that xs.map(mean) keeps working, and (value, key, object) or the forEach of a Map
+ * or a Set with the first argument under that key, as lodash's mapValues(groups, sd) calls it. Else `next` is the argument after
  * `value`, and everything is an error. `examples` are keys for the message, for a number, a string and a boolean; one
  * with a colon is written as it is. `argument` is the name of the argument where the position is not only the options
  * (data in another form of the call).
@@ -76,6 +90,11 @@ export function isCallbackCall(all: ArrayLike<unknown>): boolean {
  * function behaves as without it, and what it passes its arguments on to is not given the value.
  */
 export function notOptions<T>(value: T, next: unknown, fnName: string, examples: readonly string[], argument?: string): T {
+  const set = Object.prototype.toString.call(next) === "[object Arguments]" ? (next as ArrayLike<unknown>)[2] : undefined;
+  if (set instanceof Set && isCallbackCall(next as ArrayLike<unknown>)) {
+    passedSets.set(set, fnName);
+    return (argument === undefined ? {} : undefined) as T;
+  }
   const kinds = ["number", "string", "boolean"];
   const kind = typeof value;
   const at = kinds.indexOf(kind);

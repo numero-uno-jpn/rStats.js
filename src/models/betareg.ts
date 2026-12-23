@@ -669,7 +669,7 @@ export interface BetaregConfintResult extends DataUsageResult {
  * @category Regression
  */
 export function betaregConfint(fit: BetaregResult, options: BetaregConfintOptions = {}): BetaregConfintResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "betaregConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "betaregConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, BETAREG_CONFINT_KEYS, "betaregConfint"); // generated: option-keys.mjs
   const level = options.level ?? 0.95;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be between 0 and 1");
@@ -715,7 +715,7 @@ export interface BetaregPredictOptions {
  * @category Regression
  */
 export function betaregPredict(fit: BetaregResult, options: BetaregPredictOptions = {}): number[] | number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "betaregPredict", ["at","type","elementwise"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "betaregPredict", ["at","type","elementwise"]); // generated: option-keys.mjs
   checkOptions(options, BETAREG_PREDICT_KEYS, "betaregPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["at"]); // generated: na-normalize.mjs
   const out = betaregPredictRows(fit, options);
@@ -798,7 +798,7 @@ export interface BetaregResidualsOptions {
  * @category Regression
  */
 export function betaregResiduals(fit: BetaregResult, options: BetaregResidualsOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "betaregResiduals", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "betaregResiduals", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, BETAREG_RESIDUALS_KEYS, "betaregResiduals"); // generated: option-keys.mjs
   return padOut(fit, betaregResidualsRows(fit, options));
 }

@@ -76,32 +76,42 @@ export function solveFor(f: (x: number) => number, power: number, lower: number,
 
 /**
  * As {@link solveFor}, for an unknown proportion searched in [lower, upper], one end of which is the known proportion
- * `known`. Where the power asked for is not between those of the two ends, the search leaves the interval, also [0, 1],
- * although the power may pass it twice inside (3 per group: the power at p1 = 0 is lower than at 0.3): the root nearest to
- * the known proportion is then taken, on the other side of it, with R's warning, if the interval has none. An error where no proportion in
- * [0, 1] has the power (R returns one below 0 or above 1)
+ * `known` (the proper side). The search may fail, leave the interval or return the root on the other side of the known
+ * proportion, although the power passes the one asked for twice within the interval (3 per group: the power at p1 = 0 is
+ * lower than at 0.3). So: a root of the search on the proper side; else the root nearest to the known proportion on that
+ * side; else, with R's warning, one on the other side in [0, 1]; else an error (R returns a value below 0 or above 1)
  */
 function solveProportion(f: (x: number) => number, power: number, lower: number, upper: number, known: number, name: string, options: UnirootOptions, exact: boolean, warnings: string[]): number {
-  const found = solveFor(f, power, lower, upper, options, exact);
-  if (found >= 0 && found <= 1) return found;
+  let found: number;
+  try {
+    found = solveFor(f, power, lower, upper, options, exact);
+  } catch {
+    // ("no sign change found in 1000 iterations")
+    found = NaN;
+  }
+  if (found >= lower && found <= upper) return found;
   const g = (x: number): number => f(x) - power;
   const first = known === upper ? 0 : 1;
-  for (const end of [first, 1 - first]) {
+  const nearest = (end: number): number | undefined => {
     // from the known proportion to the end, in steps that grow from 1e-9 of the way and shrink again to the other end
     let before = NaN, at = known;
     for (let i = 0; i <= 800; i++) {
       const s = i / 400 - 1;
       const x = known + (end - known) * (s < 0 ? 10 ** (9 * s) / 2 : 1 - (s === 1 ? 0 : 10 ** (-9 * s) / 2));
       const now = g(x);
-      if (now === 0 || Math.sign(before) * Math.sign(now) < 0) {
-        if (end !== first) warnings.push(`No ${name} in ${name === "p1" ? "[0, p2]" : "[p1, 1]"} can be found to achieve the desired power`);
-        return now === 0 ? x : uniroot(g, Math.min(at, x), Math.max(at, x), { tol: 1e-15, maxiter: 200 }).root;
-      }
+      if (now === 0) return x;
+      if (Math.sign(before) * Math.sign(now) < 0) return uniroot(g, Math.min(at, x), Math.max(at, x), { tol: 1e-15, maxiter: 200 }).root;
       before = now;
       at = x;
     }
-  }
-  throw new RangeError(`No ${name} in [0, 1] can be found to achieve the desired power`);
+    return undefined;
+  };
+  const proper = nearest(first);
+  if (proper !== undefined) return proper;
+  const other = found >= 0 && found <= 1 ? found : nearest(1 - first);
+  if (other === undefined) throw new RangeError(`No ${name} in [0, 1] can be found to achieve the desired power`);
+  warnings.push(`No ${name} in ${name === "p1" ? "[0, p2]" : "[p1, 1]"} can be found to achieve the desired power`);
+  return other;
 }
 
 /** As {@link solveFor}, for a significance level: a root below 2e-4 is refined whatever its power (1.49.2) */
@@ -368,7 +378,8 @@ export interface PowerPropTestResult {
  *
  * @param options See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.
  * @returns See {@link PowerPropTestResult}. An unknown proportion is the one between 0 and `p2` (for `p1`) or between
- * `p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always.
+ * `p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always; one on the other side of the known proportion
+ * comes with R's warning (R gives it for `p2` above 1 only).
  * @throws RangeError if no proportion in [0, 1] has the power asked for (R returns one below 0 or above 1, for `p1`
  * above 1 without a warning), or for an invalid option.
  *

@@ -437,7 +437,7 @@ function drawEffects(
  * @category Mixed models
  */
 export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}): MixedSimulations {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "simulateLmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "simulateLmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
   checkOptions(options, SIMULATE_LMER_KEYS, "simulateLmer"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "newparams"), SIMULATE_LMER_NEWPARAMS_KEYS, "simulateLmer", "newparams"); // generated: option-keys.mjs
   if (typeof fit !== "object" || fit === null) throw new TypeError("fit must be a result returned by lmer");
@@ -498,7 +498,7 @@ export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}
  * @category Mixed models
  */
 export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = {}): MixedSimulations {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "simulateGlmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "simulateGlmer", ["nsim","reForm","useU"]); // generated: option-keys.mjs
   checkOptions(options, SIMULATE_GLMER_KEYS, "simulateGlmer"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "newparams"), SIMULATE_GLMER_NEWPARAMS_KEYS, "simulateGlmer", "newparams"); // generated: option-keys.mjs
   if (!isGlmerFit(fit)) throw new TypeError("fit must be a result returned by glmer");

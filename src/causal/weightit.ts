@@ -501,7 +501,7 @@ const ALL_SAME_GROUPS = "Weights are all the same in each treatment group and wi
 export function trimWeights(w: WeightitResult, options: TrimWeightsOptions): WeightitResult;
 export function trimWeights(w: readonly number[], options: TrimWeightsOptions): number[];
 export function trimWeights(w: WeightitResult | readonly number[], options: TrimWeightsOptions): WeightitResult | number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "trimWeights", ["at","at: ...","lower"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "trimWeights", ["at","at: ...","lower"]); // generated: option-keys.mjs
   checkOptions(options, TRIM_WEIGHTS_KEYS, "trimWeights"); // generated: option-keys.mjs
   w = naNumbers(w); // generated: na-normalize.mjs
   options = naLabelOptions(options, ["treat"]); // generated: na-normalize.mjs

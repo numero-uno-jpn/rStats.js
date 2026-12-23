@@ -326,7 +326,7 @@ function fit(input: readonly (readonly number[])[] | CaInputTable, options: CaOp
  * @category Multivariate analysis
  */
 export function ca(input: readonly (readonly number[])[] | CaInputTable, options: CaOptions = {}): CaFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ca", ["nd","nd: ...","nd: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ca", ["nd","nd: ...","nd: ..."]); // generated: option-keys.mjs
   checkOptions(options, CA_KEYS, "ca"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   options = naOptions(options, ["suprow", "supcol"]); // generated: na-normalize.mjs
@@ -461,7 +461,7 @@ export interface CaCoordMaps {
  * @category Multivariate analysis
  */
 export function caCoord(result: CaFit, options: CaCoordOptions = {}): CaMatrix | CaCoordMaps {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "caCoord", ["type: ...","type","rows"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "caCoord", ["type: ...","type","rows"]); // generated: option-keys.mjs
   checkOptions(options, CA_COORD_KEYS, "caCoord"); // generated: option-keys.mjs
   options = naOptions(options, ["dim"]); // generated: na-normalize.mjs
   const type = options.type ?? "standard",

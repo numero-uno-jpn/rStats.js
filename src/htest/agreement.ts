@@ -115,7 +115,7 @@ export interface KappaResult extends DataUsageResult {
  * @category Agreement, reliability and factor analysis
  */
 export function kappa2(ratings: readonly (readonly (number | string | null)[])[], options: Kappa2Options = {}): Required<KappaResult> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kappa2", ["weight: ...","weight","weight: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "kappa2", ["weight: ...","weight","weight: ..."]); // generated: option-keys.mjs
   checkOptions(options, KAPPA2_KEYS, "kappa2"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
   ratings = naLabels(ratings); // generated: na-normalize.mjs
@@ -195,7 +195,7 @@ export interface KappamFleissOptions {
  * @category Agreement, reliability and factor analysis
  */
 export function kappamFleiss(ratings: readonly (readonly number[])[], options: KappamFleissOptions = {}): KappaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kappamFleiss", ["exact: ...","exact: ...","exact"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "kappamFleiss", ["exact: ...","exact: ...","exact"]); // generated: option-keys.mjs
   checkOptions(options, KAPPAM_FLEISS_KEYS, "kappamFleiss"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
   // 1.44.3 (Y4): a null exact is an error (R's NA), not the default
@@ -301,7 +301,7 @@ export interface IccResult extends DataUsageResult {
  * @category Agreement, reliability and factor analysis
  */
 export function icc(ratings: readonly (readonly number[])[], options: IccOptions = {}): IccResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "icc", ["r0","model","model: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "icc", ["r0","model","model: ..."]); // generated: option-keys.mjs
   checkOptions(options, ICC_KEYS, "icc"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
   const model = matchChoice(options.model, ["oneway", "twoway"] as const);

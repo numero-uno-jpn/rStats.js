@@ -160,7 +160,7 @@ export function quantile(
  */
 export function IQR(x: Sample, options: QuantileOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "IQR", ["type","type: ...","naRm"]); // generated: option-keys.mjs
+   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "IQR", ["type","type: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, IQR_KEYS, "IQR"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const q = quantile(x, [0.25, 0.75], options);
@@ -229,7 +229,7 @@ export interface MadOptions extends NaRmOptions {
  */
 export function mad(x: Sample, options: MadOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mad", ["center","center: ...","low"]); // generated: option-keys.mjs
+   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mad", ["center","center: ...","low"]); // generated: option-keys.mjs
    checkOptions(options, MAD_KEYS, "mad"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const naRm = options.naRm ?? false;

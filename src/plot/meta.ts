@@ -148,7 +148,7 @@ export function forestPlotData(
   fit: MetaResult | RmaResult | RmaMhResult | RmaMvResult | RmaGlmmResult,
   options: ForestPlotDataOptions = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "forestPlotData", ["level","labels: ...","common"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "forestPlotData", ["level","labels: ...","common"]); // generated: option-keys.mjs
   checkOptions(options, FOREST_PLOT_DATA_KEYS, "forestPlotData"); // generated: option-keys.mjs
   if ("model" in fit) return forestMetafor(fit, options);
   const zq = z(options.level ?? studyLevel(fit));
@@ -298,7 +298,7 @@ export function funnelPlotData(
   fit: MetaResult | RmaResult,
   options: FunnelPlotDataOptions = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "funnelPlotData", ["level","reference","level: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "funnelPlotData", ["level","reference","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, FUNNEL_PLOT_DATA_KEYS, "funnelPlotData"); // generated: option-keys.mjs
   options = naOptions(options, ["contours"]); // generated: na-normalize.mjs
   requireKind("funnelPlotData", fit, "rma", "meta");
@@ -512,7 +512,7 @@ export interface LabbePlotDataOptions {
  * @category Plot data
  */
 export function labbePlotData(fit: RmaMhResult, options: LabbePlotDataOptions = {}) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "labbePlotData", ["flip: ...","flip: ...","flip"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "labbePlotData", ["flip: ...","flip: ...","flip"]); // generated: option-keys.mjs
   checkOptions(options, LABBE_PLOT_DATA_KEYS, "labbePlotData"); // generated: option-keys.mjs
   options = naOptions(options, ["plim"]); // generated: na-normalize.mjs
   const t = rmaTablesOf(fit);

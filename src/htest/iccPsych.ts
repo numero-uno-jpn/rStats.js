@@ -524,7 +524,7 @@ function remlCrossed(
  * @category Agreement, reliability and factor analysis
  */
 export function ICC(x: readonly (readonly number[])[], options: ICCOptions = {}): ICCResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ICC", ["alpha","alpha: ...","lmer"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ICC", ["alpha","alpha: ...","lmer"]); // generated: option-keys.mjs
   checkOptions(options, ICC_KEYS, "ICC"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (Y4): a null lmer is an error and a null confLevel a missing value (R's NA), not the defaults

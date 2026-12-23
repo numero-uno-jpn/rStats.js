@@ -384,7 +384,7 @@ export interface DiagOptions {
  */
 export function diag(x: Operand, options: DiagOptions = {}): number[] | number[][]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "diag", ["nrow","nrow: ...","nrow: ..."]); // generated: option-keys.mjs
+   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "diag", ["nrow","nrow: ...","nrow: ..."]); // generated: option-keys.mjs
    checkOptions(options, DIAG_KEYS, "diag"); // generated: option-keys.mjs
    x = naVectorized(x); // generated: na-normalize.mjs
   if (isMatrix(x)) {
@@ -599,7 +599,7 @@ function dimArg(d: number | undefined, name: string): number | undefined {
  */
 export function matrix(data: number | Sample, options: MatrixOptions = {}): number[][]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "matrix", ["nrow","nrow: ...","byrow"]); // generated: option-keys.mjs
+   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "matrix", ["nrow","nrow: ...","byrow"]); // generated: option-keys.mjs
    checkOptions(options, MATRIX_KEYS, "matrix"); // generated: option-keys.mjs
    data = naVectorized(data); // generated: na-normalize.mjs
   const v = typeof data === "number" ? [data] : Array.from(data);

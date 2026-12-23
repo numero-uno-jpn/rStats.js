@@ -94,7 +94,7 @@ export function concordance(
   x?: readonly number[],
   options: ConcordanceOptions = {},
 ): ConcordanceResult {
-  if (typeof status !== "object" && status !== undefined) status = notOptions(status, arguments, "concordance", ["reverse: ...","reverse: ...","reverse"], "status or options"); // generated: option-keys.mjs
+  if ((typeof status !== "object" && status !== undefined) || arguments[2] instanceof Set) status = notOptions(status, arguments, "concordance", ["reverse: ...","reverse: ...","reverse"], "status or options"); // generated: option-keys.mjs
   if (isOptionsObject(status)) checkOptions(status, CONCORDANCE_KEYS, "concordance"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "concordance", ["reverse: ...","reverse: ...","reverse"]); // generated: option-keys.mjs
   checkOptions(options, CONCORDANCE_KEYS, "concordance"); // generated: option-keys.mjs

@@ -152,7 +152,7 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
  * @category Time series
  */
 export function structTS(x: readonly number[], options: StructTSOptions = {}): StructTSResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "structTS", ["frequency","type","type: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "structTS", ["frequency","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, STRUCT_TS_KEYS, "structTS"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "optimControl"), STRUCT_TS_OPTIM_CONTROL_KEYS, "structTS", "optimControl"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -275,7 +275,7 @@ export interface NaKalmanOptions {
  * @category Time series
  */
 export function naKalman(x: readonly number[], options: NaKalmanOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "naKalman", ["frequency","type","type: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "naKalman", ["frequency","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, NA_KALMAN_KEYS, "naKalman"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const out = Array.from(x);
@@ -370,7 +370,7 @@ export interface TsdiagResult {
  * @category Time series
  */
 export function tsdiag(fit: StructTSResult | ArimaResult, options: { /** Number of lags used for the Ljung-Box goodness-of-fit tests. Default `10`. */ gofLag?: number } = {}): TsdiagResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "tsdiag", ["gofLag","gofLag: ...","gofLag: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsdiag", ["gofLag","gofLag: ...","gofLag: ..."]); // generated: option-keys.mjs
   checkOptions(options, TSDIAG_KEYS, "tsdiag"); // generated: option-keys.mjs
   const gofLag = options.gofLag ?? 10;
   // R stops for gof.lag 0 ("'x' and 'y' lengths differ") and below ("invalid 'length' argument")

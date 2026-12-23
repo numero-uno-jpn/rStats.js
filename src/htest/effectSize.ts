@@ -612,7 +612,7 @@ function strataEffectSize(model: StrataModel, kind: Kind, options: EtaSquaredOpt
  * @category Effect sizes and power
  */
 export function etaSquared(model: AnovaEffectSizeModel, options: EtaSquaredOptions = {}): AnovaEffectSizeTable {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "etaSquared", ["ci","alternative","generalized"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "etaSquared", ["ci","alternative","generalized"]); // generated: option-keys.mjs
   checkOptions(options, ETA_SQUARED_KEYS, "etaSquared"); // generated: option-keys.mjs
   return reported("etaSquared", anovaEffectSize(model, "Eta2", options), model);
 }
@@ -633,7 +633,7 @@ export function etaSquared(model: AnovaEffectSizeModel, options: EtaSquaredOptio
  * @category Effect sizes and power
  */
 export function omegaSquared(model: AnovaEffectSizeModel, options: AnovaEffectSizeOptions = {}): AnovaEffectSizeTable {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "omegaSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "omegaSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
   checkOptions(options, OMEGA_SQUARED_KEYS, "omegaSquared"); // generated: option-keys.mjs
   return reported("omegaSquared", anovaEffectSize(model, "Omega2", options), model);
 }
@@ -654,7 +654,7 @@ export function omegaSquared(model: AnovaEffectSizeModel, options: AnovaEffectSi
  * @category Effect sizes and power
  */
 export function epsilonSquared(model: AnovaEffectSizeModel, options: AnovaEffectSizeOptions = {}): AnovaEffectSizeTable {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "epsilonSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "epsilonSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
   checkOptions(options, EPSILON_SQUARED_KEYS, "epsilonSquared"); // generated: option-keys.mjs
   return reported("epsilonSquared", anovaEffectSize(model, "Epsilon2", options), model);
 }

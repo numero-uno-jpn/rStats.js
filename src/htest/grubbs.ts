@@ -165,7 +165,7 @@ export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 
  * @category Hypothesis tests
  */
 export function grubbsTest(x: Sample, options: GrubbsTestOptions = {}): GrubbsTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "grubbsTest", ["type: ...","type","opposite"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "grubbsTest", ["type: ...","type","opposite"]); // generated: option-keys.mjs
   checkOptions(options, GRUBBS_TEST_KEYS, "grubbsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null type, opposite or twoSided is R's NA, an error (before: the default); undefined is the default

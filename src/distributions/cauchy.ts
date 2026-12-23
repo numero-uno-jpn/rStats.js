@@ -205,7 +205,7 @@ export function dcauchy<T extends Vectorizable>(x: T, options?: LocationScalePar
 /** @hidden */
 export function dcauchy<T extends Vectorizable>(x: T, options?: Recycled<LocationScaleParams & DensityOptions>): RecycledOut<T>;
 export function dcauchy(x: Vectorizable, options: Recycled<LocationScaleParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dcauchy", ["location","location: ...","log"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dcauchy", ["location","location: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DCAUCHY_KEYS, "dcauchy"); // generated: option-keys.mjs
   return recycleDpq(dcauchyScalar, x, [], options);
 }
@@ -238,7 +238,7 @@ export function pcauchy<T extends Vectorizable>(q: T, options?: LocationScalePar
 /** @hidden */
 export function pcauchy<T extends Vectorizable>(q: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
 export function pcauchy(q: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "pcauchy", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pcauchy", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PCAUCHY_KEYS, "pcauchy"); // generated: option-keys.mjs
   return recycleDpq(pcauchyScalar, q, [], options);
 }
@@ -271,7 +271,7 @@ export function qcauchy<T extends Vectorizable>(p: T, options?: LocationScalePar
 /** @hidden */
 export function qcauchy<T extends Vectorizable>(p: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
 export function qcauchy(p: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qcauchy", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qcauchy", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QCAUCHY_KEYS, "qcauchy"); // generated: option-keys.mjs
   return recycleDpq(qcauchyScalar, p, [], options);
 }

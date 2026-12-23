@@ -210,7 +210,7 @@ const toComplex = (z: readonly number[] | ComplexVector): [Float64Array, Float64
  */
 export function fft(z: readonly number[] | ComplexVector, options: FftOptions = {}): ComplexVector {
   if (isOptionsObject(z)) checkOptions(z, FFT_KEYS_0, "fft"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "fft", ["inverse: ...","inverse: ...","inverse"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "fft", ["inverse: ...","inverse: ...","inverse"]); // generated: option-keys.mjs
   checkOptions(options, FFT_KEYS_1, "fft"); // generated: option-keys.mjs
   z = naNumbers(z); // generated: na-normalize.mjs
   const [re, im] = toComplex(z);
@@ -235,7 +235,7 @@ export function fft(z: readonly number[] | ComplexVector, options: FftOptions = 
  * @category Time series
  */
 export function mvfft(columns: readonly (readonly number[] | ComplexVector)[], options: FftOptions = {}): ComplexVector[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mvfft", ["inverse: ...","inverse: ...","inverse"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mvfft", ["inverse: ...","inverse: ...","inverse"]); // generated: option-keys.mjs
   checkOptions(options, MVFFT_KEYS, "mvfft"); // generated: option-keys.mjs
   columns = plainArrays(columns);
   const len = (c: readonly number[] | ComplexVector): number => (Array.isArray(c) ? c.length : (c as ComplexVector).re.length);

@@ -7,11 +7,11 @@
 const isLabel = (v: unknown): boolean => typeof v === "string" && v !== "" && v !== "NA" && v !== "NaN" && Number.isNaN(Number(v));
 
 /**
- * Throws unless `v` is a sample: an array without arrays in it and without strings that are no numbers. `form` says
+ * Throws unless `v` is a sample: not a string (the key of a Map's forEach), an array without arrays in it and without strings that are no numbers. `form` says
  * how the function takes its data.
  */
 export function checkSample(v: unknown, name: string, form: string): void {
-  if (v === undefined || (Array.isArray(v) && v.some((e) => Array.isArray(e) || ArrayBuffer.isView(e) || isLabel(e)))) {
+  if (v === undefined || typeof v === "string" || (Array.isArray(v) && v.some((e) => Array.isArray(e) || ArrayBuffer.isView(e) || isLabel(e)))) {
     throw new TypeError(`'${name}' must be an array of numbers: ${form}`);
   }
 }

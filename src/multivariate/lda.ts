@@ -517,7 +517,7 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
  * @category Multivariate analysis
  */
 export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): LdaPrediction {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ldaPredict", ["dimen","method","method: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ldaPredict", ["dimen","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, LDA_PREDICT_KEYS, "ldaPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newdata", "prior"]); // generated: na-normalize.mjs
   options = naCellOptions(options, ["newdata"]);

@@ -543,7 +543,7 @@ const GEOM_WARNING = "The Geometric distribution is quite skewed, it is better t
  * @category Descriptive statistics
  */
 export function qcc(data: QccData, options: QccOptions = {}): QccResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qcc", ["sizes","type","type: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qcc", ["sizes","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, QCC_KEYS, "qcc"); // generated: option-keys.mjs
   checkOptionChoice(options, "stdDev", QCC_STD_DEV_VALUES, "qcc"); // generated: option-keys.mjs
   options = naOptions(options, ["sizes", "limits", "newsizes"]); // generated: na-normalize.mjs
@@ -772,7 +772,7 @@ function baseChart(data: QccData, o: { sizes?: number | readonly number[]; cente
  * @param options CUSUM chart settings, including group sizes, target, reference value, and decision interval.
  */
 export function cusum(data: QccData, options: CusumOptions = {}): CusumResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "cusum", ["sizes","stdDev","sizes: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cusum", ["sizes","stdDev","sizes: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUSUM_KEYS, "cusum"); // generated: option-keys.mjs
   checkOptionChoice(options, "stdDev", CUSUM_STD_DEV_VALUES, "cusum"); // generated: option-keys.mjs
   data = plainArrays(data);
@@ -874,7 +874,7 @@ export interface EwmaResult {
  * @param options EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.
  */
 export function ewma(data: QccData, options: EwmaOptions = {}): EwmaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ewma", ["sizes","stdDev","sizes: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ewma", ["sizes","stdDev","sizes: ..."]); // generated: option-keys.mjs
   checkOptions(options, EWMA_KEYS, "ewma"); // generated: option-keys.mjs
   data = plainArrays(data);
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs

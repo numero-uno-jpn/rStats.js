@@ -56,11 +56,17 @@ export interface GroupLevelsOptions {
   levels?: LevelsOption;
 }
 
+/** Throws for one string in the place of the labels: its characters would be taken for them (the key of a Map's forEach) */
+function refuseString(g: unknown, name: string): void {
+  if (typeof g === "string") throw new TypeError(`'${name}' must be an array of group labels, not a string`);
+}
+
 /**
  * The labels of the groups with `levels.g` applied (1.46.0): the texts of the levels (NaN missing) and their order;
  * the labels as they are and no order without it. `keys` are the keys `levels` may have.
  */
 export function groupLevels(g: readonly GroupLabel[], levels: LevelsOption | undefined, fn: string, name = "g", keys: readonly string[] = [name]): { g: readonly GroupLabel[]; order?: string[] } {
+  refuseString(g, name);
   checkLevelsKeys(levels, keys, fn);
   const o = orderedLevels(g, levels, { fn, name });
   return o === undefined ? { g } : { g: o.labels, order: o.order };
@@ -87,6 +93,7 @@ export function labelledGroups(
   if (!Array.isArray(x) && !ArrayBuffer.isView(x)) {
     throw new TypeError("give the values and their group labels, (x, g), or an array of groups, ([a, b, ...]); a fitted model (aov, lm) is not taken: give the response and the factor of its data");
   }
+  refuseString(g, "g");
   if (g === undefined) {
     const list = x as readonly Sample[];
     if (list.length > 0 && typeof list[0] === "number") throw new TypeError("'g' is required when 'x' is a single sample");

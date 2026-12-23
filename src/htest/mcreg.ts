@@ -457,6 +457,34 @@ function slopeError(xj: number, xk: number, yj: number, yk: number, s: number): 
 }
 
 /**
+ * Whether the data have ties at the slope b1: whether the slopes of two or more pairs of points are, up to rounding, the
+ * next one to it, on either side (`absolute`: of the slopes without sign). In continuous data every pair has a slope of
+ * its own; on whole numbers many pairs share one, so that an estimate made of the pairwise slopes is the same in many
+ * resamples
+ */
+function estimateIsTied(x: readonly number[], y: readonly number[], b1: number, absolute: boolean): boolean {
+  const target = absolute ? Math.abs(b1) : b1;
+  // the slopes next to the estimate below (0) and above it (1), the bounds of their rounding, and how many there are
+  const next = [-Infinity, Infinity], error = [0, 0], count = [0, 0];
+  for (let i = 0; i < x.length; i++) {
+    for (let j = i + 1; j < x.length; j++) {
+      const dx = x[j]! - x[i]!, dy = y[j]! - y[i]!;
+      if (dx === 0) continue;
+      const s = absolute ? Math.abs(dy / dx) : dy / dx;
+      const side = s < target ? 0 : 1;
+      const e = slopeError(x[i]!, x[j]!, y[i]!, y[j]!, s);
+      if (Math.abs(s - next[side]!) <= e + error[side]!) count[side]!++;
+      else if (side === 0 ? s > next[0]! : s < next[1]!) {
+        next[side] = s;
+        error[side] = e;
+        count[side] = 1;
+      }
+    }
+  }
+  return count[0]! > 1 || count[1]! > 1 || next[1]! - next[0]! <= error[0]! + error[1]!;
+}
+
+/**
  * The bounds of the rounding errors of the slopes `values` (entries of the sorted slopes): the smallest among the pairs
  * with that slope (|dy/dx| with absolute true), 0 for an infinite one
  */
@@ -884,7 +912,7 @@ function equiAnalytic(
     const n0 = (size[g]! * (size[g]! - 1)) / 2;
     const d = (n0 - tiesU[g]!) * (n0 - tiesV[g]!);
     // (a group of fewer than 2 points adds nothing; Kendall's τ_b of tied values only is NaN, and so then the
-    // intercept's SE, as mcr)
+    // intercept's SE, as mcr: whole numbers whose points above the line lie on one line of its slope, for example)
     return n0 === 0 ? 0 : d > 0 ? (n0 * sum[g]!) / Math.sqrt(d) : NaN;
   };
   const cov = (2 * (scaled(0) - scaled(1))) / N;
@@ -1097,7 +1125,8 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  *   residuals' signs with τ (Kendall's τ_b among the positive and among the negative residuals) and x_w (`xmean`) the
  *   point of least variance. As in mcr, the SEs do not depend on `confLevel` (a fixed 0.05 inside). Where the two ends
  *   of the slope's interval coincide or one is vertical (few points, as n = 4 or 5 often; mcr: SE 0) or Kendall's τ_b
- *   of a group of tied residuals is not defined (mcr: NaN), the interval is -Infinity to Infinity with a warning.
+ *   of a group of tied residuals is not defined (mcr: NaN), the interval is -Infinity to Infinity with a warning; so for
+ *   many data in whole numbers whose differences are only a few units (use a bootstrap or jackknife interval there).
  *   Ties are exact (slopes equal to 1e-12 where the estimate is a slope); a pair tied in x counts as concordant for
  *   Theil-Sen. mcr's values differ for Theil-Sen with ties in x and for data with many tied slopes in decimals (its
  *   rounding sees ties in part), and its quasilinear Theil-Sen can miss the median for slopes in the thousands
@@ -1116,7 +1145,9 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  *   The t statistic of a resample with standard error 0 is its limit, ±Infinity with the sign of the difference from the
  *   estimate; a resample with the estimate itself (0/0) is left out of the quantiles, and data whose own standard error
  *   is 0 have the estimate as both limits (mcr stops with an error at a NaN). Equality is judged up to the rounding of
- *   the data, so that every bootstrap interval is the same in every unit.
+ *   the data, so that every bootstrap interval is the same in every unit. For BCa the resamples below the estimate are
+ *   counted as mcr does; where several pairs of points have the estimated slope (whole numbers), so that many resamples
+ *   equal the estimate, half of these count as below it (mcr: none, and its interval may leave the estimate out).
  *
  * Unlike mcr, the default interval is `"analytical"` (`"jackknife"` for weighted Deming) rather than a random
  * bootstrap; `confLevel` replaces mcr's `alpha` (= 1 - confLevel); 2 or fewer points, constant x or y, infinite
@@ -1496,7 +1527,7 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     const boots: [number[], number[]] = [b0, b1];
     const sigmas: [number[], number[]] = [s0, s1];
     for (const c of [0, 1] as const) {
-      const B = boots[c];
+      let B = boots[c];
       const th = est[c];
       if (methodBootstrapCi === "quantile") {
         ci[c] = [q7(B, alpha / 2), q7(B, 1 - alpha / 2)];
@@ -1504,11 +1535,17 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         se[c] = standardDeviation(B);
         ci[c] = [th - tq * se[c], th + tq * se[c]];
       } else if (methodBootstrapCi === "BCa") {
-        // (replicates equal to the estimate up to rounding are not below it, nor is the jackknife's spread within
-        // rounding one: the interval is the same in every unit)
+        // (replicates equal to the estimate up to rounding are not below it, as mcr counts them; where several pairs of
+        // points have the estimated slope (whole numbers) they may be nearly all replicates, and half of them counts as
+        // below. The jackknife's spread within rounding is none: the interval is the same in every unit)
         let p = B.filter((v) => settle(v - th, c) < 0).length;
-        if (B.every((v) => settle(v - th, c) === 0)) p = kept / 2;
-        else if (p === 0) p = 0.5;
+        const ties = B.filter((v) => settle(v - th, c) === 0).length;
+        if (ties === kept) p = kept / 2;
+        else if (ties > 0 && estimateIsTied(xs, ys, est[1], methodReg === "PBequi")) {
+          p += ties / 2;
+          B = B.map((v) => (settle(v - th, c) === 0 ? th : v));
+        }
+        if (p === 0) p = 0.5;
         else if (p === kept) p = kept - 0.5;
         const z0 = qnorm(p / kept);
         const jk = jack![c];

@@ -239,7 +239,7 @@ function nobsOf(fit: RobustFit): number {
  * @category Linear models and ANOVA
  */
 export function coeftest(fit: RobustFit, options: CoeftestOptions = {}): CoeftestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "coeftest", ["df","vcov: ...","vcov: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "coeftest", ["df","vcov: ...","vcov: ..."]); // generated: option-keys.mjs
   checkOptions(options, COEFTEST_KEYS, "coeftest"); // generated: option-keys.mjs
   options = naOptions(options, ["vcov"]); // generated: na-normalize.mjs
   const { est, se, names, warnings } = coefficientTable(fit, options.vcov);
@@ -307,7 +307,7 @@ function percentNames(a: number): [string, string] {
  * @category Linear models and ANOVA
  */
 export function coefci(fit: RobustFit, options: CoefciOptions = {}): CoefciResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "coefci", ["parm","parm","parm: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "coefci", ["parm","parm","parm: ..."]); // generated: option-keys.mjs
   checkOptions(options, COEFCI_KEYS, "coefci"); // generated: option-keys.mjs
   options = naOptions(options, ["vcov"]); // generated: na-normalize.mjs
   const level = options.level ?? 0.95;

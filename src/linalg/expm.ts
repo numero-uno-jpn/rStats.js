@@ -82,7 +82,7 @@ export interface ExpmOptions {
  * @category Linear algebra
  */
 export function expm(x: MatrixInput, options: ExpmOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "expm", ["order","method","method: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "expm", ["order","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, EXPM_KEYS, "expm"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const method = options.method ?? "Higham08.b";

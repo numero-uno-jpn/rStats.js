@@ -510,9 +510,17 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
     let ci: [number, number];
     if (boot && ciType === "bca") {
       const mv = meanDD(v);
+      // (a draw equal to the mean up to rounding counts half as below it: draws that are all one value have no bias and
+      // no skewness, and the interval is that value, where the rounding of their mean gave NaN)
+      const rounding = 64 * Number.EPSILON * v.reduce((t, x) => Math.max(t, Math.abs(x)), 0);
       let s2 = 0, s3 = 0, below = 0;
-      for (const x of v) { const u = mv - x; s2 += u * u; s3 += u * u * u; if (x < mv) below++; }
-      const a = s3 / (6 * s2 ** 1.5);
+      for (const x of v) {
+        const u = Math.abs(mv - x) <= rounding ? 0 : mv - x;
+        s2 += u * u;
+        s3 += u * u * u;
+        below += u === 0 ? 0.5 : u > 0 ? 1 : 0;
+      }
+      const a = s2 === 0 ? 0 : s3 / (6 * s2 ** 1.5);
       const z0b = qnorm(below / v.length);
       const level = (zq: number) => pnorm(z0b + (z0b + zq) / (1 - a * (z0b + zq)));
       ci = q7(v, level(qnorm(lo)), level(qnorm(hi)));

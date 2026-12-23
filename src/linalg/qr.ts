@@ -111,7 +111,7 @@ export interface QR {
  * @category Linear algebra
  */
 export function qr(x: MatrixInput, options: QROptions = {}): QR {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qr", ["tol","tol: ...","lapack"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qr", ["tol","tol: ...","lapack"]); // generated: option-keys.mjs
   checkOptions(options, QR_KEYS, "qr"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const a = toMat(x);
@@ -723,7 +723,7 @@ export interface QRQOptions {
  * @category Linear algebra
  */
 export function qrQ(q: QR, options: QRQOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qrQ", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qrQ", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
   checkOptions(options, QR_Q_KEYS, "qrQ"); // generated: option-keys.mjs
   options = naOptions(options, ["dvec"]); // generated: na-normalize.mjs
   const d = decomp(q);
@@ -754,7 +754,7 @@ export function qrQ(q: QR, options: QRQOptions = {}): number[][] {
  * @category Linear algebra
  */
 export function qrR(q: QR, options: { /** Whether to return all rows of the upper triangular factor. Default `false`. */ complete?: boolean } = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qrR", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qrR", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
   checkOptions(options, QR_R_KEYS, "qrR"); // generated: option-keys.mjs
   const a = toMat(q.qr);
   const nr = options.complete ? a.nrow : Math.min(a.nrow, a.ncol);
@@ -783,7 +783,7 @@ export function qrR(q: QR, options: { /** Whether to return all rows of the uppe
  * @category Linear algebra
  */
 export function qrX(q: QR, options: { /** Whether the default column count includes all rows of `Q`. Default `false`. */ complete?: boolean; /** Number of columns to reconstruct. */ ncol?: number } = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qrX", ["ncol","complete: ...","complete"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qrX", ["ncol","complete: ...","complete"]); // generated: option-keys.mjs
   checkOptions(options, QR_X_KEYS, "qrX"); // generated: option-keys.mjs
   const d = decomp(q);
   const n = d.a.nrow;

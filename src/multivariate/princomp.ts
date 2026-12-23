@@ -185,7 +185,7 @@ function frameRows(d: DataFrame): { names: string[]; rows: number[][] } {
 export function covWt(x: MatrixInput, options?: CovWtOptions): CovWtResult;
 export function covWt(x: DataFrame, options?: CovWtOptions): CovWtFrameResult;
 export function covWt(x: MatrixInput | DataFrame, options: CovWtOptions = {}): CovWtResult | CovWtFrameResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "covWt", ["wt: ...","method","cor"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "covWt", ["wt: ...","method","cor"]); // generated: option-keys.mjs
   checkOptions(options, COV_WT_KEYS, "covWt"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["wt", "center"]); // generated: na-normalize.mjs
@@ -344,7 +344,7 @@ function orient(vectors: number[][]): number[][] {
  * @category Multivariate analysis
  */
 export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): PrincompResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "princomp", ["cor: ...","cor: ...","cor"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "princomp", ["cor: ...","cor: ...","cor"]); // generated: option-keys.mjs
   checkOptions(options, PRINCOMP_KEYS, "princomp"); // generated: option-keys.mjs
   options = naOptions(options, ["covmat"]); // generated: na-normalize.mjs
   let cv: number[][];
@@ -485,7 +485,7 @@ export function varimax(x: MatrixInput, options: VarimaxOptions = {}): {
   /** The rotation matrix (factors x factors). */
   rotmat: number[][];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "varimax", ["eps","normalize: ...","normalize"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "varimax", ["eps","normalize: ...","normalize"]); // generated: option-keys.mjs
   checkOptions(options, VARIMAX_KEYS, "varimax"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const L = x.map((r) => Array.from(r));
@@ -551,7 +551,7 @@ export function promax(x: MatrixInput, options: PromaxOptions = {}): {
   /** The rotation matrix (factors x factors). */
   rotmat: number[][];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "promax", ["m","m: ...","m: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "promax", ["m","m: ...","m: ..."]); // generated: option-keys.mjs
   checkOptions(options, PROMAX_KEYS, "promax"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const L = x.map((r) => Array.from(r));

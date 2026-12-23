@@ -1600,7 +1600,7 @@ function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly nu
  * @category Regression
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rqSummary", ["R","se","covariance"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rqSummary", ["R","se","covariance"]); // generated: option-keys.mjs
   checkOptions(options, RQ_SUMMARY_KEYS, "rqSummary"); // generated: option-keys.mjs
   const model = fit.model;
   const requestedSe = options.se as string | undefined;

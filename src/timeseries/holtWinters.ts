@@ -90,7 +90,7 @@ export interface HoltWintersResult {
  * @category Time series
  */
 export function holtWinters(x: readonly number[], options: HoltWintersOptions = {}): HoltWintersResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "holtWinters", ["frequency","seasonal","beta"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "holtWinters", ["frequency","seasonal","beta"]); // generated: option-keys.mjs
   checkOptions(options, HOLT_WINTERS_KEYS, "holtWinters"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["sStart"]); // generated: na-normalize.mjs
@@ -220,7 +220,7 @@ export function predictHoltWinters(fit: HoltWintersResult, options: PredictHoltW
   /** The lower limits of the prediction intervals (with `predictionInterval`). */
   lwr?: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "predictHoltWinters", ["nAhead","nAhead: ...","predictionInterval"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "predictHoltWinters", ["nAhead","nAhead: ...","predictionInterval"]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_HOLT_WINTERS_KEYS, "predictHoltWinters"); // generated: option-keys.mjs
   const h = options.nAhead ?? 1; const f = fit.frequency;
   // (R's error for a horizon below 1: experiments/fuzz1351-timeseries-expsmooth.json)

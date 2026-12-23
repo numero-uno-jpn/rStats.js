@@ -99,7 +99,7 @@ export interface LmRstandardOptions {
  * @category Linear models and ANOVA
  */
 export function lmRstandard(fit: LmResult, options: LmRstandardOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "lmRstandard", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lmRstandard", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, LM_RSTANDARD_KEYS, "lmRstandard"); // generated: option-keys.mjs
   return padOut(fit, lmRstandardRows(fit, options), undefined, fit.weights);
 }

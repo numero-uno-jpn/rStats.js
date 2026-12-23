@@ -354,7 +354,7 @@ function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}
  * @category Multivariate analysis
  */
 export function manovaSummary(fit: ManovaFit, options: ManovaSummaryOptions = {}): ManovaSummary {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "manovaSummary", ["tol","tol: ...","intercept"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "manovaSummary", ["tol","tol: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, MANOVA_SUMMARY_KEYS, "manovaSummary"); // generated: option-keys.mjs
   const tol = options.tol ?? 1e-7;
   if (!(Number.isFinite(tol) && tol >= 0)) throw new RangeError("'tol' must be a non-negative finite number");

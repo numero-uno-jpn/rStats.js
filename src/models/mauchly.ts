@@ -136,7 +136,7 @@ export function contrastCrossprod(S: DDMatrix, mcols: number[][], xcols: number[
  * @category Linear models and ANOVA
  */
 export function mauchlyTest(y: MatrixInput, options: MauchlyTestOptions = {}): MauchlyTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mauchlyTest", ["group: ...","M","group: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mauchlyTest", ["group: ...","M","group: ..."]); // generated: option-keys.mjs
   checkOptions(options, MAUCHLY_TEST_KEYS, "mauchlyTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naLabelOptions(options, ["group"]); // generated: na-normalize.mjs

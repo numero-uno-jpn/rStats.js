@@ -132,7 +132,7 @@ export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
  */
 export function proj(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult;
 export function proj(fit: LmFormulaResult | AovStrataFit, options: ProjOptions = {}): ProjResult | ProjStrataResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "proj", ["onedf: ...","onedf: ...","onedf"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "proj", ["onedf: ...","onedf: ...","onedf"]); // generated: option-keys.mjs
   checkOptions(options, PROJ_KEYS, "proj"); // generated: option-keys.mjs
   if ("multistratum" in fit) {
     const fits = strataProjections(stateOf(fit));
@@ -610,7 +610,7 @@ export function alias(fit: LmFormulaResult, options: {
   /** Whether to compute `partial`. Default `false`. */
   partial?: boolean;
 } = {}): AliasResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "alias", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "alias", ["complete: ...","complete: ...","complete"]); // generated: option-keys.mjs
   checkOptions(options, ALIAS_KEYS, "alias"); // generated: option-keys.mjs
   const { qr } = fit;
   const rank = qr.rank, p = qr.pivot.length;

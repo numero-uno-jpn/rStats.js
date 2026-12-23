@@ -489,7 +489,7 @@ export function survfit(formula: string, data: DataFrame, options?: SurvfitFormu
  */
 export function survfit(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult;
 export function survfit(time: readonly number[] | string | CoxphFormulaResult, status?: readonly (number | string | boolean | null)[] | DataFrame | SurvfitCoxphFitOptions, options: SurvfitOptions | SurvfitFormulaOptions = {}): SurvfitResult | SurvfitCoxphResult {
-  if (typeof status !== "object" && status !== undefined) status = notOptions(status, arguments, "survfit", ["confInt","confType","newdata: ..."], "status or data or options"); // generated: option-keys.mjs
+  if ((typeof status !== "object" && status !== undefined) || arguments[2] instanceof Set) status = notOptions(status, arguments, "survfit", ["confInt","confType","newdata: ..."], "status or data or options"); // generated: option-keys.mjs
   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_KEYS_1, "survfit"); // generated: option-keys.mjs
   if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptionChoice(status, "confType", SURVFIT_CONF_TYPE_VALUES, "survfit"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "survfit", ["rmean","id","robust"]); // generated: option-keys.mjs

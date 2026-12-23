@@ -237,7 +237,7 @@ export function cov(x: DataFrame, y: DataFrame, options?: CovOptions): NamedMatr
 export function cov(x: DataFrame, options?: CovOptions): NamedMatrix;
 export function cov(x: Sample | readonly (readonly number[])[] | DataFrame, y?: Sample | readonly (readonly number[])[] | DataFrame | CovOptions, options: CovOptions = {}): number | number[][] | NamedMatrix
  {
-   if (typeof y !== "object" && y !== undefined) y = notOptions(y, arguments, "cov", ["method: ...","method","method: ..."], "y or options"); // generated: option-keys.mjs
+   if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "cov", ["method: ...","method","method: ..."], "y or options"); // generated: option-keys.mjs
    if (isOptionsObject(y) && !isFrameArg(y)) checkOptions(y, COV_KEYS, "cov"); // generated: option-keys.mjs
    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cov", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
    checkOptions(options, COV_KEYS, "cov"); // generated: option-keys.mjs
@@ -270,7 +270,7 @@ export function cor(x: DataFrame, y: DataFrame, options?: CovOptions): NamedMatr
 export function cor(x: DataFrame, options?: CovOptions): NamedMatrix;
 export function cor(x: Sample | readonly (readonly number[])[] | DataFrame, y?: Sample | readonly (readonly number[])[] | DataFrame | CovOptions, options: CovOptions = {}): number | number[][] | NamedMatrix
  {
-   if (typeof y !== "object" && y !== undefined) y = notOptions(y, arguments, "cor", ["method: ...","method","method: ..."], "y or options"); // generated: option-keys.mjs
+   if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "cor", ["method: ...","method","method: ..."], "y or options"); // generated: option-keys.mjs
    if (isOptionsObject(y) && !isFrameArg(y)) checkOptions(y, COR_KEYS, "cor"); // generated: option-keys.mjs
    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cor", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
    checkOptions(options, COR_KEYS, "cor"); // generated: option-keys.mjs

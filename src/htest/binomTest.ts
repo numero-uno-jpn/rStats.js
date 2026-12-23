@@ -112,7 +112,7 @@ export function binomTest(
   n?: number | BinomTestOptions,
   options: BinomTestOptions = {},
 ): BinomTestResult {
-  if (typeof n === "boolean") n = notOptions(n, arguments, "binomTest", ["p","alternative","p: ..."], "n"); // generated: option-keys.mjs
+  if (typeof n === "boolean" || arguments[2] instanceof Set) n = notOptions(n, arguments, "binomTest", ["p","alternative","p: ..."], "n"); // generated: option-keys.mjs
   checkOptions(n, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "binomTest", ["p","alternative","p: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
