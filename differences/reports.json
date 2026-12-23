@@ -5761,5 +5761,33 @@
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+  },
+  {
+    "id": "R128",
+    "title": "wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data",
+    "package": "R (stats)",
+    "component": "wilcox.test (conf.int = TRUE, normal approximation)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro2.R",
+      "experiments/fix1492/r-reports-repro2.txt"
+    ],
+    "entries": [],
+    "summary": "tol.root is absolute (1e-4): for two samples of 10 the interval is [-14, -1]; the same data times 1e-6 give the whole range, [-24, 12] in that unit, with the estimate 12 for -7.5, without a warning. The p-value is right.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
   }
 ]

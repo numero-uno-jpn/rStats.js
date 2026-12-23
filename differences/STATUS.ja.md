@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1629 件 (箇条書き 1187、表の行 442)、報告 127 件。
+項目 1629 件 (箇条書き 1187、表の行 442)、報告 128 件。
 
 ## 分類ごと
 
@@ -405,6 +405,7 @@
 | R125 | mcr | mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit | 候補 |  |  |  |
 | R126 | readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | 候補 |  |  |  |
 | R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | 候補 |  |  |  |
+| R128 | R (stats) | wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data | 候補 |  |  |  |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -698,6 +699,7 @@
 - R125 candidate: decide whether to send (mcr: mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit)
 - R126 candidate: decide whether to send (readxl: read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1)
 - R127 candidate: decide whether to send (pwr: pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level)
+- R128 candidate: decide whether to send (R (stats): wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
