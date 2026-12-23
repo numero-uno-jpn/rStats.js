@@ -78,7 +78,7 @@ export function rqMinimum(x: readonly number[][], y: readonly number[], w: reado
   const basis = independentRows(x, Array.from({ length: n }, (_, i) => i).sort((a, b) => Math.abs(residual[a]!) - Math.abs(residual[b]!) || a - b));
   if (basis === undefined) return undefined;
   // the side of a row outside the basis: the sign of its residual, kept while the residual is 0 (degenerate vertices)
-  const side = residual.map((r) => (r < 0 ? -1 : 1));
+  const side = residual.map((r): number => (r < 0 ? -1 : 1));
   const inBasis = new Array<boolean>(n).fill(false);
   for (const i of basis) inBasis[i] = true;
   // long steps first; then the smallest indices and one breakpoint a step (Bland), which cannot go round
