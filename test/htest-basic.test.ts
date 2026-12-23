@@ -18,6 +18,7 @@ import { ksTest } from "../src/htest/ksTest.js";
 import { pairwisePropTest, pairwiseTTest, pairwiseWilcoxTest } from "../src/htest/pairwise.js";
 import { pexp, pf, pnorm, punif } from "../src/index.js";
 import { mean, variance } from "../src/internal/summary.js";
+import { FLIGNER_TIES, flignerSplitTies } from "./helpers/exactRanks.js";
 import { flignerTest, friedmanTest, kruskalTest, moodTest, quadeTest } from "../src/htest/rankTests.js";
 import type { Alternative } from "../src/htest/types.js";
 import { num, relativeError } from "./helpers/fixture.js";
@@ -139,6 +140,11 @@ for (const [name, [tolerance, call]] of Object.entries(calls)) {
           continue;
         }
         const actual = call(c.args);
+        // (SciPy ranks the deviations as computed, as R)
+        if (name === "flignerTest" && flignerSplitTies((c.args.groups as string[][]).map(nums), num(c.expected.statistic as string), actual.statistic as number)) {
+          skips.set(FLIGNER_TIES, (skips.get(FLIGNER_TIES) ?? 0) + 1);
+          continue;
+        }
         for (const [field, exp] of Object.entries(c.expected)) {
           const e = Array.isArray(exp) ? exp.map(num) : [num(exp)];
           const v = actual[field];
@@ -314,6 +320,15 @@ htestSuite({
   tolerance: 1e-12,
   // a statistic that is exactly 0 here is rounding residue (1e-31) in R, which subtracts sum S^2 / n - n mean(a)^2
   floor: { statistic: 1e-10 },
+  // (a p-value is known where its case's statistic is)
+  knownDifference: (() => {
+    let known = "";
+    return (a, field, expected, actual) => {
+      const key = JSON.stringify(a);
+      if (field === "statistic" && flignerSplitTies(rGroups(a), expected, actual)) known = key;
+      return known === key ? FLIGNER_TIES : undefined;
+    };
+  })(),
 });
 htestSuite({
   name: "propTest",

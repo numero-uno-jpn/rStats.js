@@ -29,6 +29,7 @@ import { checkAnsariExactSize, pansariExact, qansariR } from "./core/ansari.js";
 import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevelOpen, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, minOf } from "../internal/extremes.js";
+import { dataError, tieRounded, ulpOf } from "../internal/roundingTies.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
 import { testFormulaData } from "../models/naFail.js";
 import { attachUsage, keptValues, Usage } from "../internal/dataUsage.js";
@@ -214,15 +215,24 @@ interface CIPart {
   estimate: number;
 }
 
-/** AB statistic of x / s against y, with the scores of all observations and whether there are ties */
-function scaledStatistic(xs: readonly number[], ys: readonly number[], s: number): { ab: number; a: number[]; ties: boolean } {
+/** The error bound of the computed ratio x / s from those of x and s */
+const ratioError = (x: number, xError: number, s: number, sError: number): number => (xError + Math.abs(x / s) * sError) / Math.abs(s) + ulpOf(x / s) / 2;
+
+/**
+ * AB statistic of x / s against y, with the scores of all observations and whether there are ties. With sError, the
+ * error bound of s, the x / s and y equal up to rounding tie: s is then a ratio x_i / y_j (or lies between two equal
+ * ones), at which x_i / s is y_j. Without it the values are ranked as computed
+ */
+function scaledStatistic(xs: readonly number[], ys: readonly number[], s: number, sError?: number): { ab: number; a: number[]; ties: boolean } {
   const m = xs.length;
   const N = m + ys.length;
   const q = xs.map((v) => v / s);
   // x / s can overflow to Infinity or fall below the normal range (to 0) for a finite s, tying distinct observations
   // (R's ansari.test does the same): only there rank by a comparison of x / s that keeps the order (#507)
   const lossy = s > 0 && s < Infinity && q.some((v, i) => Number.isFinite(xs[i]) && (!Number.isFinite(v) || (xs[i] !== 0 && Math.abs(v) < MIN_NORMAL)));
-  const r = lossy ? orderedRanks(xs.map((v) => key(v, s)).concat(ys.map((v) => key(v, 1)))) : rankNaNLast(q.concat(ys));
+  const tied = (v: number[]): number[] =>
+    sError === undefined || !(s > 0 && s < Infinity) ? v : tieRounded({ value: v, error: v.map((_, i) => (i < m ? ratioError(xs[i]!, dataError(xs[i]!), s, sError) : dataError(ys[i - m]!))) });
+  const r = lossy ? orderedRanks(xs.map((v) => key(v, s)).concat(ys.map((v) => key(v, 1)))) : rankNaNLast(tied(q.concat(ys)));
   const a = r.map((v) => Math.min(v, N - v + 1));
   let ab = 0;
   for (let i = 0; i < m; i++) ab += a[i]!;
@@ -309,17 +319,23 @@ function exactInterval(
 ): CIPart {
   const m = xs.length;
   const n = ys.length;
-  const sigma: number[] = [];
-  for (const x of xs) for (const y of ys) if (x / y >= 0) sigma.push(x / y);
-  sigma.sort((p, q) => p - q);
+  const ratios: { ratio: number; error: number }[] = [];
+  for (const x of xs) for (const y of ys) if (x / y >= 0) ratios.push({ ratio: x / y, error: ratioError(x, dataError(x), y, dataError(y)) });
+  ratios.sort((p, q) => p.ratio - q.ratio);
+  const sigma = ratios.map((c) => c.ratio);
   const L = sigma.length;
   // (R then stops: "object 'absigma' not found")
   if (L === 0) {
     warnings.add("cannot compute confidence set, returning NA");
     return { confInt: shapeInterval(alternative, 1 - confLevel, () => [NaN, NaN]), estimate: NaN };
   }
-  // AB between consecutive candidates, and at 2.01 times the largest
-  const abs = sigma.map((v, k) => scaledStatistic(xs, ys, v + (k < L - 1 ? (sigma[k + 1]! - v) / 2 : v * 1.01)).ab);
+  // AB between consecutive candidates, and at 2.01 times the largest. Between two that differ only by rounding it is that
+  // at their common value, as for equal ones: the limits do not depend on the unit of the data (R ranks as computed)
+  const abs = sigma.map((v, k) =>
+    k < L - 1
+      ? scaledStatistic(xs, ys, v + (sigma[k + 1]! - v) / 2, Math.max(ratios[k]!.error, ratios[k + 1]!.error)).ab
+      : scaledStatistic(xs, ys, v + v * 1.01, ratios[k]!.error).ab,
+  );
   // the largest candidate with the smallest positive AB - q (or the smallest with the smallest AB - q >= 0)
   const crossing = (q: number, strict: boolean, largest: boolean): number => {
     let best = Infinity;

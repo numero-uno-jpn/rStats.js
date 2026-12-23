@@ -1,0 +1,83 @@
+## up-down x
+$alt
+[1] "two.sided"
+
+$statistic
+[1] 2.88230676849157 1.70332492187301
+
+$p
+[1] 0.00394775185690346 0.07049999999999999
+
+$crit
+NULL
+
+Warning message:
+In shirleyWilliamsTest.default(x, g, alternative = alt, nperm = 4000) :
+  As alternative is 'two.sided', method was set to 'boot'.
+## up-down -x
+$alt
+[1] "two.sided"
+
+$statistic
+[1] -2.882306768491568 -0.324442842261525
+
+$p
+[1] 1.00000 0.76275
+
+$crit
+NULL
+
+Warning message:
+In shirleyWilliamsTest.default(x, g, alternative = alt, nperm = 4000) :
+  As alternative is 'two.sided', method was set to 'boot'.
+## up-down x greater, less
+$alt
+[1] "greater"
+
+$statistic
+[1] 2.88230676849157 1.70332492187301
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+$alt
+[1] "less"
+
+$statistic
+[1] -2.882306768491568 -0.324442842261525
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+## up-down -x greater, less
+$alt
+[1] "greater"
+
+$statistic
+[1] -2.882306768491568 -0.324442842261525
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+$alt
+[1] "less"
+
+$statistic
+[1] 2.88230676849157 1.70332492187301
+
+$p
+NULL
+
+$crit
+[1] 1.64485362695147 1.71600000000000
+
+## falling

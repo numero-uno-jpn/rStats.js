@@ -41,7 +41,11 @@ const CALLS: Record<string, FuzzCall> = {
       return ht(y === undefined ? wilcoxTest(nums(i.x), o as Any) : wilcoxTest(nums(i.x), y, o as Any));
     },
   },
-  "pairwise.wilcox.test": { call: (i, o) => pw(pairwiseWilcoxTest(nums(i.x), labels(i.g), o as Any)) },
+  "pairwise.wilcox.test": { 
+    call: (i, o) => pw(pairwiseWilcoxTest(nums(i.x), labels(i.g), o as Any)),
+    // differences tied up to rounding by default, where R splits them (experiments/fix1492/J5/log.md)
+    rankedAsComputed: [113, 120, 126, 132, 140, 151, 154, 158, 168, 171, 195, 200, 207, 212],
+  },
   "pairwise.t.test": { call: (i, o) => pw(pairwiseTTest(nums(i.x), labels(i.g), o as Any)), keepStrings: true },
   "chisq.test": {
     call: (i, o) => {
