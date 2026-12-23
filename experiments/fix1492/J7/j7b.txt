@@ -1,0 +1,4 @@
+Error in simpleLoess(y, x, w, span, degree = degree, parametric = parametric,  : 
+  specified the square of a factor predictor to be dropped when degree = 1
+Calls: print -> s -> loess -> simpleLoess
+Execution halted
