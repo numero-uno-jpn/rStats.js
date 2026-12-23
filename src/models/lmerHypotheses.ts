@@ -422,6 +422,9 @@ function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
   const rowSizes = columnSizes(rd.x, rd.colNames.length), sizes = columnSizes(xt.x, xt.colNames.length);
   const L0 = zapCoefficients(transpose(solve(rd.x), rd.colNames.length), rowSizes, sizes);
   const containing = containingTerms(desc);
+  const numeric = new Set(desc.variables.filter((v) => v.frame.kind !== "factor").map((v) => v.name));
+  /** The covariates of each term */
+  const signature = desc.terms.map((t) => t.variables.filter((v) => numeric.has(v)).sort().join("\u0000"));
   const byOrder = desc.terms.map((t, k) => ({ k, order: t.variables.length })).sort((a, b) => b.order - a.order || a.k - b.k);
   for (const { k } of byOrder) {
     if (containing[k]!.length === 0) continue;
@@ -429,7 +432,23 @@ function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
     if (cols.length === 0) continue;
     const others = containing[k]!.flatMap((term) => termColumns(xt.assign, term));
     let block = columnsOf(L0, cols);
-    if (others.length > 0) block = qrResid(qr(columnsOf(L0, others)), block);
+    if (others.length > 0) {
+      const beside = columnsOf(L0, others);
+      // A covariate that is constant in a level of a factor makes rows of its own terms (x:fb = 1.5 fb) enter columns
+      // of factors only. Their entries are of the size of x, so that the projection over all the rows, as lmerTest's,
+      // depends on its unit (the F of h in y ~ x * f * h: 0.099 for x / 1000, 0.00005 for x, 0.0061 for 8 x;
+      // experiments/fix1492/P8/02-lmertest-type3-unit.txt). The coefficients of the projection are then taken from the rows of
+      // terms with the covariates of the term itself, which is lmerTest's result in the limit of a small unit
+      const own = signature[k]!;
+      const mine = rd.assign.map((a) => (a === 0 ? "" : signature[a - 1]!) === own);
+      const mixed = mine.some((is, i) => !is && [...block[i]!, ...beside[i]!].some((v) => v !== 0));
+      if (!mixed) block = qrResid(qr(beside), block);
+      else {
+        const pick = (m: readonly number[][]): number[][] => m.map((row, i) => (mine[i] ? row : row.map(() => 0)));
+        const b = qrCoef(qr(pick(beside)), pick(block));
+        block = block.map((row, i) => row.map((v, c) => beside[i]!.reduce((sum, e, j) => (Number.isNaN(b[j]![c]!) ? sum : sum - e * b[j]![c]!), v)));
+      }
+    }
     const zapped = zapCoefficients(block, rowSizes, cols.map((j) => sizes[j]!));
     L0.forEach((row, i) => cols.forEach((j, c) => (row[j] = zapped[i]![c]!)));
   }

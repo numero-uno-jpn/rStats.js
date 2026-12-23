@@ -98,7 +98,9 @@ export interface CoxmeOptions extends NaActionOptions {
   vinit?: readonly (number | readonly number[] | null)[];
   /**
    * coxme's sparse approximation `[minLevels, maxShare]` (default `[50, 0.02]`, R's), or `false` for the exact
-   * Laplace approximation.
+   * Laplace approximation. The second derivatives between two different sparse levels are taken as 0, as in R. For a
+   * term with random slopes the intercepts of the levels are taken at the mean of each covariate, so that the fit does
+   * not depend on the covariate's origin (R's approximation, with the intercepts at 0, does).
    */
   sparse?: readonly [number, number] | false;
   /** Control of the inner Newton-Raphson iterations. */
