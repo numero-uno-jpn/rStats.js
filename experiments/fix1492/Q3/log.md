@@ -28,3 +28,6 @@
   wide on one side, which the review's grid of 1500 steps passed over (n2.mjs).
 - Bits: bits.mjs, ordinary data (clm in 5 kinds, polr, clmm, nls, port): all equal to before. Rank limits of untied data: 14529
   of 14763 equal, the others within 1e-9.
+- The new tests on the source before this block (a99ab41b2): 65 of 128 fail (nls 3, origins 27, profile 30, rank 5); on the
+  source now all pass. The 5 anova p values of last.mjs that still move with the origin (of 60, whole x of 0 to 10) are all
+  data sets with several solutions at one of the tau: another vertex.
