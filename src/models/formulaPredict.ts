@@ -128,6 +128,32 @@ export function dataRows(data: DataFrame, rows: readonly number[]): DataFrame {
   })) as DataFrame;
 }
 
+/**
+ * New data with "" (an empty cell) as the missing value null wherever the fit cannot have met it as a value: a column
+ * that the fit read as numbers, or a factor without the level "". `levels` are those of the fit's factors (by variable,
+ * such as "g" or "factor(g)"), `data` the fit's data where it is at hand: a column of strings holding "" may be
+ * compared with "" in a call, and stays. `newdata` itself when there is nothing to change
+ */
+export function blankCells<T>(newdata: T, levels: Readonly<Record<string, readonly unknown[]>>, data?: object): T {
+  if (!isDataFrame(newdata)) return newdata;
+  let out: Record<string, unknown> | undefined;
+  for (const [name, column] of Object.entries(newdata)) {
+    const values = column as ArrayLike<unknown> | null | undefined;
+    if (!Array.isArray(values) || !values.includes("")) continue;
+    if (Object.hasOwn(levels, name)) {
+      if (levels[name]!.includes("")) continue;
+    } else {
+      // a column that a call reads: factor(g), interaction(g, h), ifelse(g == "", ...)
+      const word = new RegExp(`(^|[^A-Za-z0-9._])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^A-Za-z0-9._])`);
+      if (Object.entries(levels).some(([key, lv]) => lv.includes("") && word.test(key))) continue;
+      const fitted = (data as Record<string, unknown> | undefined)?.[name];
+      if (Array.isArray(fitted) && (naLabels(fitted) as readonly unknown[]).includes("")) continue;
+    }
+    (out ??= { ...(newdata as Record<string, unknown>) })[name] = values.map((v) => (v === "" ? null : v));
+  }
+  return (out ?? newdata) as T;
+}
+
 /** An error for a value of a factor's column in new data that is none of the fit's levels */
 export function checkNewLevels(name: string, column: ArrayLike<unknown>, levels: readonly string[]): void {
   let values = Array.from(column);
@@ -148,6 +174,7 @@ export function checkNewLevels(name: string, column: ArrayLike<unknown>, levels:
  * offset of each row (0 without offset() terms, NaN where missing).
  */
 export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { x: number[][]; offset: number[]; n: number; warnings: string[] } {
+  newdata = blankCells(newdata, info.xlevels, info.data);
   // a level not seen in the fit, in a plain column (calls check theirs)
   for (const [name, levels] of Object.entries(info.xlevels)) {
     if (Object.hasOwn(newdata, name)) checkNewLevels(name, newdata[name] as ArrayLike<unknown>, levels);

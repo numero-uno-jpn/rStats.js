@@ -13,7 +13,7 @@ import { runif } from "../random/continuous.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { ldexp } from "../internal/summary.js";
 import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
-import { predictionState, setFormulaState, checkNewLevels } from "./formulaPredict.js";
+import { predictionState, setFormulaState, checkNewLevels, blankCells } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -630,7 +630,7 @@ export function multinomPredictRows(fit: MultinomResult, options: MultinomPredic
   let probs: number[][];
   if (options.newdata === undefined) probs = fit.fittedValues.map((r) => r.slice());
   else {
-    const model = fit.model, data = options.newdata;
+    const model = fit.model, data = blankCells(options.newdata, model.factorLevels);
     if (dataRowCount(data, model.predictorVariables) === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     for (const [name, levels] of Object.entries(model.factorLevels)) {
       const column = data[name];
