@@ -1,0 +1,3 @@
+- profile.rma.mv, a spatial term (SPEXP, spData of test/fixtures/rmamv135.json, tau2 = 0.0825 and 0.0956): metafor's points are -18.3196 and -17.4320; the maximum over the range is at the range 0, -18.2749 and -17.4065, which rma.mv's likelihood with tau2 and the range fixed there has. rStats.js returns the maximum.
+- confint.rma.mv, the upper limit of a spatial range: Infinity where the profile stays above the cut; metafor ends at 10 times the estimate (as before).
+- rma.mv, struct CS or HCS, a fixed correlation just below -1/(J - 1) (an estimate rounded): multiplied to the least possible value; metafor uses it as it is (extends the entry of Q14).

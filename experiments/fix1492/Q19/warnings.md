@@ -1,0 +1,3 @@
+- given in more cases, rmaMv (own text): `No correlation matrix has the fixed value(s) of rho. They were multiplied by 0.9804.` (or `phi`; the factor): now also CS and HCS, a value below -1/(J - 1) by more than the 4th decimal, up to the factor 1 - 0.005 (J - 1). Beyond it the error of before.
+- given less often, rmaMv (the same warning and the error `No correlation matrix has the fixed value(s) of rho (struct UN).`): no longer for possible values beside two or more free correlations.
+- no new texts.

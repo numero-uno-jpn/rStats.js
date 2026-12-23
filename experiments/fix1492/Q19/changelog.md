@@ -1,0 +1,7 @@
+- profileRmaMv, confintRmaMv: with a spatial term every point that decides a limit is the maximum over the range (a point of a profile is the fit with that component fixed). Limits that were too narrow are wider: the upper limit of tau2 0.651 -> 2.694 (SPLIN beside `~ 1 | id`), 0.157 -> 0.187 (SPSPH), a lower limit 0.0198 -> 0.0040 (SPLIN beside HCS).
+- confintRmaMv: the upper limit of a spatial range is Infinity where the profile stays above the cut (it could be a number near 1e300).
+- rmaMv: a spatial term beside another term: the maximum over the range is sought between the distances, at them (SPLIN, SPSPH) and up to the range at which all effects are equal, also with a fixed variance.
+- rmaMv, struct CS and HCS: an estimate at the least possible correlation, given back rounded to 2 decimals or more, is accepted, as for UN and GEN (one rule).
+- rmaMv, struct UN and GEN: with two or more correlations free beside fixed ones, possible values are never changed or refused, impossible ones are refused.
+- rmaMv, struct GEN with 3 or 4 columns (and UN): more starts where the maximum found lies at a singular matrix.
+- confintRmaMv: UN with 2 levels and HCS about as fast as in 1.49.1 again (5.7 s -> 0.4 s; 7 s -> 1.3 s).
