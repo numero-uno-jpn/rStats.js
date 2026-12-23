@@ -1,0 +1,8 @@
+[
+ {"item":"R1","severity":"medium","area":"tests","en":"bootTTOST paired: the studentized interval of a standardised difference depended on the unit of the data when a resample was constant."},
+ {"item":"R3","severity":"medium","area":"tests","en":"ansariTest with the normal approximation: the estimate could be NaN in one unit and a number in another."},
+ {"item":"R4","severity":"medium","area":"tests","en":"ansariTest with the normal approximation: the estimate could be an end of the search range although the statistic crosses its mean inside (as R)."},
+ {"item":"R5","severity":"medium","area":"tests","en":"gamesHowellTest, emmeans and tTOST: degrees of freedom of 2 that rounded below 2 gave NaN."},
+ {"item":"R6","severity":"medium","area":"tests","en":"chisqTest(x, y): a typed array y was taken as the options."},
+ {"item":"R7","severity":"low","area":"tests","en":"Rank tests: ties of decimals near 1e12 were missed."}
+]

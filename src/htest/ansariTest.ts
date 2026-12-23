@@ -29,7 +29,7 @@ import { checkAnsariExactSize, pansariExact, qansariR } from "./core/ansari.js";
 import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevelOpen, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, minOf } from "../internal/extremes.js";
-import { dataError, tieRounded, ulpOf } from "../internal/roundingTies.js";
+import { dataError, startValue, tieRounded, ulpOf } from "../internal/roundingTies.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
 import { testFormulaData } from "../models/naFail.js";
 import { attachUsage, keptValues, Usage } from "../internal/dataUsage.js";
@@ -70,7 +70,8 @@ export interface AnsariTestOptions extends TestNaActionOptions, FormulaGroupLeve
  * values, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits
  * that cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails
  * ("object 'cint' not found"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the
- * warnings R gives before it stops.
+ * warnings R gives before it stops. With the normal approximation, R can return an end of its search range as the
+ * estimate although the statistic crosses its mean inside the range: the estimate here is that crossing.
  *
  * @param x First numeric sample; `NaN` values are omitted.
  * @param y Second numeric sample; `NaN` values are omitted.
@@ -375,6 +376,42 @@ function exactInterval(
   return { confInt, estimate };
 }
 
+/**
+ * Two points a < b inside (lo, hi) with f(a) < 0 < f(b), for a statistic f that steps at the ratios x_i / y_j: the
+ * middles of two steps (of up to 256, evenly spread) between which f goes from below 0 to above with only zeros between.
+ * Where there are several such pairs, the middle one. undefined where there is none
+ */
+function insideBracket(
+  xs: readonly number[],
+  ys: readonly number[],
+  lo: number,
+  hi: number,
+  f: (s: number) => number,
+): { a: number; b: number; za: number; zb: number } | undefined {
+  const inner: number[] = [];
+  for (const x of xs) for (const y of ys) if (x / y > lo && x / y < hi) inner.push(x / y);
+  inner.sort((p, q) => p - q);
+  // the ends of the steps, without those that differ only by rounding
+  const ends = [lo];
+  for (const r of inner) if (r - ends[ends.length - 1]! > 1e-12 * r && hi - r > 1e-12 * hi) ends.push(r);
+  ends.push(hi);
+  const steps = ends.length - 1;
+  const samples = Math.min(steps, 256);
+  const found: { a: number; b: number; za: number; zb: number }[] = [];
+  let below: { s: number; value: number } | undefined;
+  for (let i = 0; i < samples; i++) {
+    const k = samples === 1 ? 0 : Math.round((i * (steps - 1)) / (samples - 1));
+    const s = ends[k]! + (ends[k + 1]! - ends[k]!) / 2;
+    const value = f(s);
+    if (value < 0) below = { s, value };
+    else if (value > 0 && below !== undefined) {
+      found.push({ a: below.s, b: s, za: below.value, zb: value });
+      below = undefined;
+    }
+  }
+  return found[(found.length - 1) >> 1];
+}
+
 /** Normal-approximation interval and estimate (undefined when the search range is not finite, NaN when it is empty) */
 function normalInterval(
   xs: readonly number[],
@@ -390,10 +427,10 @@ function normalInterval(
     return normalized(ab, a, ties, m, n) - zq;
   };
   // search range: the ratios of the positive values, and of the non-positive x to the negative y
-  const ends: number[] = [];
+  const ends: { s: number; error: number }[] = [];
   const range = (xp: number[], yp: number[]): void => {
     if (xp.length === 0 || yp.length === 0) return;
-    ends.push(minOf(xp) / maxOf(yp), maxOf(xp) / minOf(yp));
+    for (const [a, b] of [[minOf(xp), maxOf(yp)], [maxOf(xp), minOf(yp)]] as const) ends.push({ s: a / b, error: ratioError(a, dataError(a), b, dataError(b)) });
   };
   range(
     xs.filter((v) => v > 0),
@@ -403,7 +440,7 @@ function normalInterval(
     xs.filter((v) => v <= 0),
     ys.filter((v) => v < 0),
   );
-  if (ends.some((v) => !Number.isFinite(v))) {
+  if (ends.some((v) => !Number.isFinite(v.s))) {
     warnings.add("cannot compute asymptotic confidence set or estimator");
     return undefined;
   }
@@ -415,17 +452,29 @@ function normalInterval(
     warnings.add("samples differ in location: cannot compute confidence set, returning NA");
     return { confInt: shapeInterval(alternative, 1 - confLevel, () => [NaN, NaN]), estimate: NaN };
   }
-  const lo = minOf(ends);
-  const hi = maxOf(ends);
-  const root = (zq: number): number => uniroot((s) => z(s, zq), lo, hi, {
-    // R's 1e-4; a millionth of the range where every ratio is small (samples in different units), which 1e-4 would leave
-    // at the ends of the range
-    tol: hi < 0.1 && hi > lo ? 1e-6 * (hi - lo) : 1e-4,
-  });
+  ends.sort((a, b) => a.s - b.s);
+  const lower = ends[0]!;
+  const upper = ends[ends.length - 1]!;
+  const lo = lower.s;
+  const hi = upper.s;
+  // The ends are ratios x_i / y_j, where x_i / s ties with y_j: AB there is taken with the ties up to rounding, as at
+  // the candidates of the exact interval (x_i / (x_i / y_j) need not round to y_j, which left an estimate NaN in one
+  // unit and a number in another)
+  const zEnd = (end: { s: number; error: number }, zq: number): number => {
+    // (one ratio only: no search range, left as it was)
+    if (lo === hi) return z(lo, zq);
+    const { ab, a, ties } = scaledStatistic(xs, ys, end.s, end.error);
+    return normalized(ab, a, ties, m, n) - zq;
+  };
+  // R's 1e-4; a millionth of the range where every ratio is small (samples in different units), which 1e-4 would leave
+  // at the ends of the range
+  const tol = hi < 0.1 && hi > lo ? 1e-6 * (hi - lo) : 1e-4;
+  const root = (zq: number): number =>
+    uniroot((s) => z(s, zq), lo, hi, { tol, fLower: startValue(z(lo, zq), zEnd(lower, zq)), fUpper: startValue(z(hi, zq), zEnd(upper, zq)) });
   const limits = (alpha: number): [number, number] => {
     const zLow = qnorm(alpha / 2);
     const zHigh = qnorm(alpha / 2, { lowerTail: false });
-    if (z(lo, zLow) > 0 || z(hi, zHigh) < 0) {
+    if (zEnd(lower, zLow) > 0 || zEnd(upper, zHigh) < 0) {
       warnings.add("samples differ in location: cannot compute confidence set, returning NA");
       return [NaN, NaN];
     }
@@ -434,8 +483,17 @@ function normalInterval(
     return u <= l ? [u, l] : [l, u];
   };
   const confInt = shapeInterval(alternative, 1 - confLevel, limits);
-  const noEstimate = z(lo, 0) > 0 || z(hi, 0) < 0;
+  const zLower = zEnd(lower, 0);
+  const zUpper = zEnd(upper, 0);
+  const noEstimate = zLower > 0 || zUpper < 0;
   if (noEstimate) warnings.add("cannot compute estimate, returning NA");
-  const estimate = noEstimate ? NaN : root(0);
+  let estimate = noEstimate ? NaN : root(0);
+  // AB at an end of the range can be at its mean although it lies below it further up and above it further down (where
+  // x / s and y are separated and m = n, say): R, whose uniroot then returns that end, gives an estimate far from the
+  // crossing inside. The search is then between two steps of AB where it goes from below its mean to above
+  if (!noEstimate && (zLower === 0 || zUpper === 0)) {
+    const inside = insideBracket(xs, ys, lo, hi, (s) => z(s, 0));
+    if (inside !== undefined) estimate = uniroot((s) => z(s, 0), inside.a, inside.b, { tol, fLower: inside.za, fUpper: inside.zb });
+  }
   return { confInt, estimate };
 }

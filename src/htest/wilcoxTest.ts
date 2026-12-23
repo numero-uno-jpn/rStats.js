@@ -49,7 +49,7 @@ import type { DataFrame } from "../models/modelFrame.js";
 import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
-import { dataError, minus, minusPaired, type Rounded, subtractionError, tieMagnitudes, tieRounded, ulpOf } from "../internal/roundingTies.js";
+import { dataError, minus, minusPaired, type Rounded, startValue, subtractionError, tieMagnitudes, tieRounded, ulpOf } from "../internal/roundingTies.js";
 import {
   lowerTail,
   MAX_SCORE_TABLE,
@@ -626,12 +626,6 @@ function rootTolerance(tolRoot: number | undefined, lo: number, hi: number): num
   return tol;
 }
 
-/**
- * The value at an end of an interval's search: as computed (R's, which its steps follow), unless its sign is not that
- * with the ties up to rounding, which decides whether the root lies inside
- */
-const startValue = (computed: number, tied: number): number => (Math.sign(computed) === Math.sign(tied) ? computed : tied);
-
 /** Values in ascending order with the bounds of their rounding errors, without the NaN */
 function sortedRounded(v: Rounded): Rounded {
   const order = v.value.map((_, i) => i).filter((i) => !Number.isNaN(v.value[i]!)).sort((i, j) => v.value[i]! - v.value[j]! || i - j);
@@ -913,8 +907,9 @@ function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
   const lo = minOf(x);
   const hi = maxOf(x);
   // The ends of the search are observations, where ties and zeros up to rounding are counted (`tied`). Between them the
-  // shifted values are taken as computed, as R's: a shift where two of them tie is a single point of the step function,
-  // and moves the root by less than the tolerance of the search
+  // shifted values are taken as computed, as R's. A search that steps on a shift where two of them tie, exact for whole
+  // numbers and missed in decimals, takes another path: the roots agree within the tolerance, except where the statistic
+  // is flat at its mean, where every point of the stretch is a root and the estimate (R's too) depends on the unit
   const shifted = (d: number, tied: boolean): number[] => {
     const e = x.map((v) => v - d);
     return (tied ? resolved(e, x, d, errors?.x[x.indexOf(d)] ?? 0, ctx) : e).filter((v) => v !== 0);

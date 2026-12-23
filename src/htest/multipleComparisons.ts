@@ -23,6 +23,7 @@ import { pnorm } from "../distributions/normal.js";
 import { ptukey } from "../distributions/tukey.js";
 import { pt } from "../distributions/t.js";
 import { groupMoments, ldexp, rank, satterthwaiteDfPM } from "../internal/summary.js";
+import { studentizedDf } from "../internal/roundingTies.js";
 import { pDunnettUpper } from "./dunnett.js";
 import { groupLevels, labelledGroups, type GroupLabel, type GroupLevelsOptions } from "./groups.js";
 import type { LevelsOption } from "../internal/levels.js";
@@ -569,7 +570,7 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: Gr
   const q = lowerTable(d.k, (i, j) => ((m[i]! - m[j]!) / Math.sqrt(w[i]! + w[j]!)) * Math.SQRT2);
   const p = lowerTable(d.k, (i, j) => {
     const df = satterthwaiteDfPM([gm.variance[i]!, gm.variance[j]!], [d.n[i]!, d.n[j]!]);
-    return upperRange(q[i - 1]![j]!, d.k, df);
+    return upperRange(q[i - 1]![j]!, d.k, studentizedDf(df));
   });
   return reported("gamesHowellTest", allPairs(d, "Games-Howell test", q, p, "none"));
 }
