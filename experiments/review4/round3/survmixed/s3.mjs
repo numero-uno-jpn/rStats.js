@@ -1,0 +1,8 @@
+import {N,M,O,rng} from './lib.mjs';import {own} from './s1.mjs';
+// continuity at 300 and ordinary old=new, incl. timing
+const u=rng(4);const n=60,time=Array.from({length:n},()=>1+u.i(20)),stat=time.map(()=>+(u()<.7)),X=time.map(()=>[u.n()]);
+const mx=X.reduce((a,r)=>Math.max(a,r[0]),-9);
+for(const zscore of [299.9,299.99999,300.00001,300.1]){const b=1;const z=[[zscore],[-zscore]];const f=N.survfitCoxph(time,stat,X,{init:[b],control:{iterMax:0},newdata:z});const m=X.reduce((a,r)=>a+r[0],0)/n;console.log(zscore,f.cumhaz.map(r=>Math.log(r.at(-1))),f.stdErr.map(r=>Math.log(r.at(-1))),f.surv.map(r=>r.at(-1)))}
+// exact ties
+let bad=0,tot=0,bold=0;for(let it=0;it<400;it++){const n=8+u.i(20),t=Array.from({length:n},()=>1+u.i(9)),s=t.map(()=>+(u()<.6)),x=t.map(()=>[u.n(),u.i(2)]);if(s.reduce((a,b)=>a+b)<3)continue;for(const ties of ['efron','breslow','exact'])for(const confType of ['log','log-log','plain','none']){try{const o={ties,confType,newdata:[[0,1],[2,0]],...(it%3?{}:{strata:t.map((_,i)=>i%2)}),...(it%2||ties==='exact'?{}:{weights:t.map((_,i)=>1+i%3/2)})};const a=N.survfitCoxph(t,s,x,o),b=O.survfitCoxph(t,s,x,o);tot++;for(const k of ['surv','stdErr','lower','upper','cumhaz','median'])if(JSON.stringify(a[k])!==JSON.stringify(b[k])){let d=0;a[k].flat().forEach((v,i)=>{const w=b[k].flat()[i];if(v!==w)d=Math.max(d,Math.abs(v-w)/Math.max(Math.abs(v),Math.abs(w)))});if(!(d<1e-8)){bad++;a[k].forEach((r,c)=>r.forEach((v,j)=>{if(!Object.is(v,b[k][c][j]))console.log(it,ties,confType,k,c,j,'new',v,'old',b[k][c][j],'S',a.surv[c][j],b.surv[c][j],'H',a.cumhaz[c][j],b.cumhaz[c][j],'se',a.stdErr[c][j],b.stdErr[c][j])}))}}}catch(e){bold++}}}
+console.log({bad,tot,bold});
