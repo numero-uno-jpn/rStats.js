@@ -298,6 +298,8 @@ export function standardised(m: Moments, o: Settings): { label: string; denom: n
       denom = Math.sqrt((v1 + v2) / 2);
       // (the df of the average variance: (n1 - 1)(n2 - 1)(s1² + s2²)² / ((n2 - 1)s1⁴ + (n1 - 1)s2⁴))
       df = ((n1 - 1) * (n2 - 1) * (v1 + v2) ** 2) / ((n2 - 1) * v1 * v1 + (n1 - 1) * v2 * v2);
+      // (3 values beside a constant sample have df 2, where df / (df - 2) is infinite: rounded below 2 it was negative)
+      if (Math.abs(df - 2) < 1e-12) df = 2;
       label = bc ? "Hedges's g(av)" : "Cohen's d(av)";
       J = bc ? hedgesJ(df) : 1;
       g = (J * ad) / denom;

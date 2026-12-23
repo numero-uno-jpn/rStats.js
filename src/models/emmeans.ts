@@ -12,6 +12,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { ptukey1, qtukey1 } from "../distributions/tukey.js";
+import { studentizedDf } from "../internal/roundingTies.js";
 import { gridVariables, NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
@@ -1400,7 +1401,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
         const oneSided = side !== 0;
         switch (a) {
           case "tukey":
-            crit = qtukey1(level, famOfRow(r), d, 1, true, false) / Math.SQRT2;
+            crit = qtukey1(level, famOfRow(r), studentizedDf(d), 1, true, false) / Math.SQRT2;
             break;
           case "sidak":
             crit = oneSided ? qt1(1 - (1 - level ** (1 / m)), d, true, false) : qt1(1 - (1 - level ** (1 / m)) / 2, d, true, false);
@@ -1434,7 +1435,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
       let adj: number[];
       switch (a) {
         case "tukey":
-          adj = rows.map((r) => ptukey1(Math.SQRT2 * Math.abs(tRatio[r]!), famOfRow(r), df[r]!, 1, false, false));
+          adj = rows.map((r) => ptukey1(Math.SQRT2 * Math.abs(tRatio[r]!), famOfRow(r), studentizedDf(df[r]!), 1, false, false));
           break;
         case "sidak":
           adj = raw.map((p) => -Math.expm1(m * Math.log1p(-Math.min(p, 1))));

@@ -146,3 +146,10 @@ export function constantDifferences(a: readonly number[], b: readonly number[]):
   const t = tieRounded(minusPaired(a, b));
   return t.every((v) => v === t[0]);
 }
+
+/**
+ * The degrees of freedom of a studentized range, which starts at 2: a computed value (Welch's, Satterthwaite's,
+ * Kenward-Roger's) that is 2 in exact arithmetic often rounds to 1.999999999999997, where ptukey and qtukey are NaN.
+ * The distribution moves by less than about 1e-6 over the range taken as 2
+ */
+export const studentizedDf = (df: number): number => (df < 2 && df > 2 - 1e-6 ? 2 : df);
