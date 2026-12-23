@@ -233,7 +233,7 @@ export interface PearsonTestOptions {
  * @category Hypothesis tests
  */
 export function pearsonTest(x: Sample, options: PearsonTestOptions = {}): NormalityTestResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pearsonTest", ["nClasses","nClasses: ...","adjust"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pearsonTest", ["nClasses","nClasses: ...","adjust"]); // generated: option-keys.mjs
   checkOptions(options, PEARSON_TEST_KEYS, "pearsonTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const xs = sorted(x);

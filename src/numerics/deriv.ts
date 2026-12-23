@@ -120,7 +120,7 @@ function method(options: DerivOptions): "Richardson" | "simple" {
  * @category Numerical methods
  */
 export function grad(func: (x: number[]) => number, x: readonly number[], options: DerivOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "grad", ["eps","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "grad", ["eps","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, GRAD_KEYS, "grad"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const xs = [...x];
@@ -169,7 +169,7 @@ export function grad(func: (x: number[]) => number, x: readonly number[], option
  * @category Numerical methods
  */
 export function jacobian(func: (x: number[]) => readonly number[], x: readonly number[], options: DerivOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "jacobian", ["eps","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "jacobian", ["eps","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, JACOBIAN_KEYS, "jacobian"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const xs = [...x];
@@ -220,7 +220,7 @@ export function jacobian(func: (x: number[]) => readonly number[], x: readonly n
  * @category Numerical methods
  */
 export function hessian(func: (x: number[]) => number, x: readonly number[], options: DerivOptions = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "hessian", ["eps","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "hessian", ["eps","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, HESSIAN_KEYS, "hessian"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (GLM numerics G4): a null (NA) method matches nothing in match.arg: an error

@@ -154,7 +154,7 @@ function oneWayRanks(d: Layout): { R: number[]; ssWithin: number; ties: boolean;
  * @category Multiple comparisons
  */
 export function kwAllPairsConoverTest(x: Sample, g: readonly GroupLabel[], options: ConoverTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kwAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_ALL_PAIRS_CONOVER_TEST_KEYS, "kwAllPairsConoverTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -194,7 +194,7 @@ export function kwAllPairsConoverTest(x: Sample, g: readonly GroupLabel[], optio
  * @category Multiple comparisons
  */
 export function kwManyOneConoverTest(x: Sample, g: readonly GroupLabel[], options: KwManyOneConoverTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwManyOneConoverTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kwManyOneConoverTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_MANY_ONE_CONOVER_TEST_KEYS, "kwManyOneConoverTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -247,7 +247,7 @@ function manyOneUpper(v: number, lambda: readonly number[], df: number, alternat
  * @category Multiple comparisons
  */
 export function kwAllPairsNemenyiTest(x: Sample, g: readonly GroupLabel[], options: KwAllPairsNemenyiTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwAllPairsNemenyiTest", ["dist: ...","dist","dist: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kwAllPairsNemenyiTest", ["dist: ...","dist","dist: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_ALL_PAIRS_NEMENYI_TEST_KEYS, "kwAllPairsNemenyiTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -382,7 +382,7 @@ export function frdAllPairsConoverTest(
   if ((typeof a !== "object" && a !== undefined) || arguments[2] instanceof Set) a = notOptions(a, arguments, "frdAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."], "options or groups"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptions(a, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptionChoice(a, "pAdjustMethod", FRD_ALL_PAIRS_CONOVER_TEST_P_ADJUST_METHOD_VALUES, "frdAllPairsConoverTest"); // generated: option-keys.mjs
-  if (typeof c !== "object" && c !== undefined) c = notOptions(c, arguments[4], "frdAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (c === null || (typeof c !== "object" && c !== undefined)) c = notOptions(c, arguments[4], "frdAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(c, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   checkOptionChoice(c, "pAdjustMethod", FRD_ALL_PAIRS_CONOVER_TEST_P_ADJUST_METHOD_VALUES, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -493,7 +493,7 @@ export function frdManyOneNemenyiTest(
   if ((typeof a !== "object" && a !== undefined) || arguments[2] instanceof Set) a = notOptions(a, arguments, "frdManyOneNemenyiTest", ["alternative: ...","alternative","alternative: ..."], "options or groups"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptions(a, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptionChoice(a, "alternative", FRD_MANY_ONE_NEMENYI_TEST_ALTERNATIVE_VALUES, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
-  if (typeof c !== "object" && c !== undefined) c = notOptions(c, arguments[4], "frdManyOneNemenyiTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (c === null || (typeof c !== "object" && c !== undefined)) c = notOptions(c, arguments[4], "frdManyOneNemenyiTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(c, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   checkOptionChoice(c, "alternative", FRD_MANY_ONE_NEMENYI_TEST_ALTERNATIVE_VALUES, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

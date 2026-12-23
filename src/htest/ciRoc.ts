@@ -201,7 +201,7 @@ function ciAt(curve: RocResult, which: "specificity" | "sensitivity", at: number
  * @category Hypothesis tests
  */
 export function ciSe(curve: RocResult, specificities?: number | readonly number[], options: CiRocOptions = {}): CiRocResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ciSe", ["confLevel","confLevel: ...","bootStratified"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ciSe", ["confLevel","confLevel: ...","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_SE_KEYS, "ciSe"); // generated: option-keys.mjs
   specificities = naVectorized(specificities); // generated: na-normalize.mjs
   return ciAt(curve, "specificity", specificities, options, "ciSe");
@@ -226,7 +226,7 @@ export function ciSe(curve: RocResult, specificities?: number | readonly number[
  * @category Hypothesis tests
  */
 export function ciSp(curve: RocResult, sensitivities?: number | readonly number[], options: CiRocOptions = {}): CiRocResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ciSp", ["confLevel","confLevel: ...","bootStratified"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ciSp", ["confLevel","confLevel: ...","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_SP_KEYS, "ciSp"); // generated: option-keys.mjs
   sensitivities = naVectorized(sensitivities); // generated: na-normalize.mjs
   return ciAt(curve, "sensitivity", sensitivities, options, "ciSp");
@@ -269,7 +269,7 @@ function localMaxima(curve: RocResult): number[] {
  * @category Hypothesis tests
  */
 export function ciThresholds(curve: RocResult, thresholds: "all" | "best" | "local maximas" | (string & {}) | number | readonly number[] = "local maximas", options: CiThresholdsOptions = {}): CiThresholdsResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ciThresholds", ["confLevel","bestMethod","bootStratified"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ciThresholds", ["confLevel","bestMethod","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_THRESHOLDS_KEYS, "ciThresholds"); // generated: option-keys.mjs
   checkOptionChoice(options, "bestMethod", CI_THRESHOLDS_BEST_METHOD_VALUES, "ciThresholds"); // generated: option-keys.mjs
   thresholds = naNumbers(thresholds); // generated: na-normalize.mjs

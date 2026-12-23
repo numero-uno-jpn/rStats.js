@@ -80,7 +80,7 @@ const uniq = (xs: readonly number[]): number[] => xs.filter((v, i) => xs.indexOf
  * @param options Operating-characteristic curve settings, including the shift range and number of points.
  */
 export function ocCurves(chart: QccResult, options: OcCurvesOptions = {}): OcCurvesResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ocCurves", ["nsigmas","n: ...","n: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ocCurves", ["nsigmas","n: ...","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, OC_CURVES_KEYS, "ocCurves"); // generated: option-keys.mjs
   options = naOptions(options, ["n", "c"]); // generated: na-normalize.mjs
   const type = chart.type;
@@ -215,7 +215,7 @@ export interface ProcessCapabilityResult {
  */
 export function processCapability(chart: QccResult, specLimits: readonly [number, number] | readonly number[],
   options: ProcessCapabilityOptions = {}): ProcessCapabilityResult {
-    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "processCapability", ["target","target: ...","target: ..."]); // generated: option-keys.mjs
+    if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "processCapability", ["target","target: ...","target: ..."]); // generated: option-keys.mjs
     checkOptions(options, PROCESS_CAPABILITY_KEYS, "processCapability"); // generated: option-keys.mjs
     specLimits = naNumbers(specLimits); // generated: na-normalize.mjs
   if (chart.type !== "xbar" && chart.type !== "xbar.one") {
@@ -373,7 +373,7 @@ function covOf(rows: readonly (readonly number[])[], about?: readonly number[]):
  */
 export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[],
   options: MqccOptions = {}): MqccResult {
-    if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mqcc", ["confidenceLevel","type","predLimits"]); // generated: option-keys.mjs
+    if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mqcc", ["confidenceLevel","type","predLimits"]); // generated: option-keys.mjs
     checkOptions(options, MQCC_KEYS, "mqcc"); // generated: option-keys.mjs
     data = naNumbers(data); // generated: na-normalize.mjs
     options = naOptions(options, ["center", "cov", "newdata"]); // generated: na-normalize.mjs
@@ -544,7 +544,7 @@ export interface QccOverdispersionTestResult extends DataUsageResult {
  * @category Descriptive statistics
  */
 export function qccOverdispersionTest(x: readonly number[], options: QccOverdispersionTestOptions = {}): QccOverdispersionTestResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qccOverdispersionTest", ["size","type","size: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qccOverdispersionTest", ["size","type","size: ..."]); // generated: option-keys.mjs
   checkOptions(options, QCC_OVERDISPERSION_TEST_KEYS, "qccOverdispersionTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", QCC_OVERDISPERSION_TEST_TYPE_VALUES, "qccOverdispersionTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

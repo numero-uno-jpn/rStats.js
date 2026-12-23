@@ -210,7 +210,7 @@ function matchKernel(k: unknown): DensityKernel {
  * @category Descriptive statistics
  */
 export function density(x: Sample, options: KernelDensityOptions = {}): KernelDensityResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "density", ["bw","bw","naRm"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "density", ["bw","bw","naRm"]); // generated: option-keys.mjs
   checkOptions(options, DENSITY_KEYS, "density"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs

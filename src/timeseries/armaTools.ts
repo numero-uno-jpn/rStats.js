@@ -100,7 +100,7 @@ export interface ArmaAcfOptions {
  * @category Time series
  */
 export function armaAcf(ar: readonly number[] = [], ma: readonly number[] = [], options: ArmaAcfOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "armaAcf", ["lagMax","lagMax: ...","pacf"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "armaAcf", ["lagMax","lagMax: ...","pacf"]); // generated: option-keys.mjs
   checkOptions(options, ARMA_ACF_KEYS, "armaAcf"); // generated: option-keys.mjs
   ar = naNumbers(ar); // generated: na-normalize.mjs
   ma = naNumbers(ma); // generated: na-normalize.mjs
@@ -239,7 +239,7 @@ export interface ArimaSimOptions {
  * @category Time series
  */
 export function arimaSim(model: ArimaSimModel, n: number, options: ArimaSimOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "arimaSim", ["sd","randGen: ...","randGen: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "arimaSim", ["sd","randGen: ...","randGen: ..."]); // generated: option-keys.mjs
   checkOptions(options, ARIMA_SIM_KEYS, "arimaSim"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["innov", "startInnov"]); // generated: na-normalize.mjs

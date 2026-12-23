@@ -396,7 +396,7 @@ export function dwilcox<T extends Vectorizable>(x: T, m: number, n: number, opti
 /** @hidden */
 export function dwilcox<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dwilcox(x: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "dwilcox", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "dwilcox", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DWILCOX_KEYS, "dwilcox"); // generated: option-keys.mjs
   return recycleDpq(dwilcoxScalar, x, [m, n], options);
 }
@@ -440,7 +440,7 @@ export function pwilcox<T extends Vectorizable>(q: T, m: number, n: number, opti
 /** @hidden */
 export function pwilcox<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pwilcox(q: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "pwilcox", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "pwilcox", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PWILCOX_KEYS, "pwilcox"); // generated: option-keys.mjs
   return recycleDpq(pwilcoxScalar, q, [m, n], options);
 }
@@ -484,7 +484,7 @@ export function qwilcox<T extends Vectorizable>(p: T, m: number, n: number, opti
 /** @hidden */
 export function qwilcox<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qwilcox(p: Vectorizable, m: RecycledParam, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "qwilcox", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "qwilcox", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QWILCOX_KEYS, "qwilcox"); // generated: option-keys.mjs
   return recycleDpq(qwilcoxScalar, p, [m, n], options);
 }

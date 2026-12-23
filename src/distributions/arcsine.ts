@@ -146,7 +146,7 @@ export function darcsine<T extends Vectorizable>(x: T, options?: ArcsineParams &
 /** @hidden */
 export function darcsine<T extends Vectorizable>(x: T, options?: Recycled<ArcsineParams & DensityOptions>): RecycledOut<T>;
 export function darcsine(x: Vectorizable, options: Recycled<ArcsineParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "darcsine", ["a","a: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "darcsine", ["a","a: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DARCSINE_KEYS, "darcsine"); // generated: option-keys.mjs
   return recycleDpq(darcsineScalar, x, [], options);
 }
@@ -178,7 +178,7 @@ export function parcsine<T extends Vectorizable>(q: T, options?: ArcsineParams &
 /** @hidden */
 export function parcsine<T extends Vectorizable>(q: T, options?: Recycled<ArcsineParams & TailOptions>): RecycledOut<T>;
 export function parcsine(q: Vectorizable, options: Recycled<ArcsineParams & TailOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "parcsine", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "parcsine", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PARCSINE_KEYS, "parcsine"); // generated: option-keys.mjs
   return recycleDpq(parcsineScalar, q, [], options);
 }
@@ -210,7 +210,7 @@ export function qarcsine<T extends Vectorizable>(p: T, options?: ArcsineParams &
 /** @hidden */
 export function qarcsine<T extends Vectorizable>(p: T, options?: Recycled<ArcsineParams & TailOptions>): RecycledOut<T>;
 export function qarcsine(p: Vectorizable, options: Recycled<ArcsineParams & TailOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qarcsine", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qarcsine", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QARCSINE_KEYS, "qarcsine"); // generated: option-keys.mjs
   return recycleDpq(qarcsineScalar, p, [], options);
 }

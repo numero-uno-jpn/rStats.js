@@ -157,7 +157,7 @@ interface Split {
  * ```
  */
 export function ckmeans(x: readonly number[], k: number | readonly [number, number] = [1, 9], options: CkmeansOptions = {}): CkmeansFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ckmeans", ["y","method","y: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ckmeans", ["y","method","y: ..."]); // generated: option-keys.mjs
   checkOptions(options, CKMEANS_KEYS, "ckmeans"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   k = naVectorized(k); // generated: na-normalize.mjs

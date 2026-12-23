@@ -116,7 +116,7 @@ const STATE = "mle";
  * @category Regression
  */
 export function mle(minuslogl: (p: MleParams) => number, options: MleOptions): MleFit {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mle", ["nobs","method","start: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mle", ["nobs","method","start: ..."]); // generated: option-keys.mjs
   checkOptions(options, MLE_KEYS, "mle"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), MLE_CONTROL_KEYS, "mle", "control"); // generated: option-keys.mjs
   const start = options.start;
@@ -332,7 +332,7 @@ function profileAt(fit: MleFit, st: MleState, i: number, theta: number, init: nu
  * @category Regression
  */
 export function mleProfile(fit: MleFit, options: MleProfileOptions = {}): MleProfile[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mleProfile", ["maxsteps","which: ...","which: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mleProfile", ["maxsteps","which: ...","which: ..."]); // generated: option-keys.mjs
   checkOptions(options, MLE_PROFILE_KEYS, "mleProfile"); // generated: option-keys.mjs
   const st = typeof fit === "object" && fit !== null ? stateOf<MleState>(fit, STATE) : undefined;
   if (st === undefined) throw new RangeError("mleProfile: not an mle fit");
@@ -397,7 +397,7 @@ export function mleConfint(fit: MleFit, options: MleConfintOptions = {}): {
    */
   warnings: string[];
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mleConfint", ["level","method","parm: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mleConfint", ["level","method","parm: ..."]); // generated: option-keys.mjs
   checkOptions(options, MLE_CONFINT_KEYS, "mleConfint"); // generated: option-keys.mjs
   checkOptionChoice(options, "method", MLE_CONFINT_METHOD_VALUES, "mleConfint", []); // generated: option-keys.mjs
   const st = typeof fit === "object" && fit !== null ? stateOf<MleState>(fit, STATE) : undefined;

@@ -139,7 +139,7 @@ const times = (t: number, s: number): number => (s === 0 ? 0 : t * s);
  * @category Agreement, reliability and factor analysis
  */
 export function blandAltman(x: Sample, y: Sample, options: BlandAltmanOptions = {}): BlandAltmanResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "blandAltman", ["two","mode","two: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "blandAltman", ["two","mode","two: ..."]); // generated: option-keys.mjs
   checkOptions(options, BLAND_ALTMAN_KEYS, "blandAltman"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

@@ -412,7 +412,7 @@ const strip = (d: ReturnType<typeof design>): Omit<GsdesignResult, "sampleSize" 
  * @category Effect sizes and power
  */
 export function gsdesignNormal(ifrac: readonly number[], delta: number, options: GsdesignNormalOptions = {}): GsdesignResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "gsdesignNormal", ["sd","alternative","sd: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "gsdesignNormal", ["sd","alternative","sd: ..."]); // generated: option-keys.mjs
   checkOptions(options, GSDESIGN_NORMAL_KEYS, "gsdesignNormal"); // generated: option-keys.mjs
   ifrac = naNumbers(ifrac); // generated: na-normalize.mjs
   delta = naNumber(delta); // generated: na-normalize.mjs
@@ -450,7 +450,7 @@ export function gsdesignNormal(ifrac: readonly number[], delta: number, options:
  * @category Effect sizes and power
  */
 export function gsdesignBinomial(ifrac: readonly number[], pC: number, pE: number, options: GsdesignBinomialOptions = {}): GsdesignResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "gsdesignBinomial", ["r","alternative","pooledVariance"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "gsdesignBinomial", ["r","alternative","pooledVariance"]); // generated: option-keys.mjs
   checkOptions(options, GSDESIGN_BINOMIAL_KEYS, "gsdesignBinomial"); // generated: option-keys.mjs
   ifrac = naNumbers(ifrac); // generated: na-normalize.mjs
   pC = naNumber(pC); // generated: na-normalize.mjs
@@ -493,7 +493,7 @@ export function gsdesignBinomial(ifrac: readonly number[], pC: number, pE: numbe
  * @category Effect sizes and power
  */
 export function gsdesignSurvival(ifrac: readonly number[], hazRatio: number, options: GsdesignOptions = {}): GsdesignResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "gsdesignSurvival", ["r","alternative","r: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "gsdesignSurvival", ["r","alternative","r: ..."]); // generated: option-keys.mjs
   checkOptions(options, GSDESIGN_SURVIVAL_KEYS, "gsdesignSurvival"); // generated: option-keys.mjs
   ifrac = naNumbers(ifrac); // generated: na-normalize.mjs
   hazRatio = naNumber(hazRatio); // generated: na-normalize.mjs

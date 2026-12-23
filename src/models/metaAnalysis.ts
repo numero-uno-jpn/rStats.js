@@ -1215,7 +1215,7 @@ function hedgesCorrection(df: number): number {
  * @category Meta-analysis
  */
 export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "escalc", ["add","to","drop00"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "escalc", ["add","to","drop00"]); // generated: option-keys.mjs
   checkOptions(options, ESCALC_KEYS, "escalc"); // generated: option-keys.mjs
   options = naOptions(options, ["ai", "bi", "ci", "di", "m1i", "sd1i", "n1i", "m2i", "sd2i", "n2i", "ri", "ni", "x1i", "t1i", "x2i", "t2i", "xi", "mi", "ti"]); // generated: na-normalize.mjs
   checkChoice("escalc", "measure", measure, ["RR", "OR", "RD", "PETO", "MD", "SMD", "ZCOR", "IRR", "IRD", "PLO", "PLN", "PR", "IRLN"]);
@@ -1578,10 +1578,10 @@ export function rma(
   viOrOptions?: readonly number[] | RmaOptions,
   maybeOptions: RmaOptions = {},
 ): RmaResult {
-  if ((typeof viOrOptions !== "object" && viOrOptions !== undefined) || arguments[2] instanceof Set) viOrOptions = notOptions(viOrOptions, arguments, "rma", ["level","method","intercept"]); // generated: option-keys.mjs
+  if (viOrOptions === null || (typeof viOrOptions !== "object" && viOrOptions !== undefined) || arguments[2] instanceof Set) viOrOptions = notOptions(viOrOptions, arguments, "rma", ["level","method","intercept"]); // generated: option-keys.mjs
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, RMA_KEYS, "rma"); // generated: option-keys.mjs
   if (isOptionsObject(viOrOptions)) checkOptions(nestedOptions(viOrOptions, "control"), RMA_CONTROL_KEYS, "rma", "control"); // generated: option-keys.mjs
-  if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "rma", ["level","method","intercept"]); // generated: option-keys.mjs
+  if (maybeOptions === null || (typeof maybeOptions !== "object" && maybeOptions !== undefined)) maybeOptions = notOptions(maybeOptions, arguments[3], "rma", ["level","method","intercept"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, RMA_KEYS, "rma"); // generated: option-keys.mjs
   checkOptions(nestedOptions(maybeOptions, "control"), RMA_CONTROL_KEYS, "rma", "control"); // generated: option-keys.mjs
   yi = naNumbers(yi); // generated: na-normalize.mjs
@@ -1841,7 +1841,7 @@ export function confintRma(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "confintRma", ["level","type","type: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "confintRma", ["level","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_RMA_KEYS, "confintRma"); // generated: option-keys.mjs
   requireKind("confintRma", object, "rma");
   const type = options.type ?? (object.method === "GENQ" || object.method === "GENQM" ? "GENQ" : "QP"),
@@ -1987,7 +1987,7 @@ export function predictRma(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "predictRma", ["level","predtype","newmods: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "predictRma", ["level","predtype","newmods: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
   requireKind("predictRma", object, "rma");
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs
@@ -2107,9 +2107,9 @@ export function regtest(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof viOrOptions !== "object" && viOrOptions !== undefined) || arguments[2] instanceof Set) viOrOptions = notOptions(viOrOptions, arguments, "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
+  if (viOrOptions === null || (typeof viOrOptions !== "object" && viOrOptions !== undefined) || arguments[2] instanceof Set) viOrOptions = notOptions(viOrOptions, arguments, "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
-  if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
+  if (maybeOptions === null || (typeof maybeOptions !== "object" && maybeOptions !== undefined)) maybeOptions = notOptions(maybeOptions, arguments[3], "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   requireKind("regtest", x, "rma");
   x = naNumbers(x); // generated: na-normalize.mjs

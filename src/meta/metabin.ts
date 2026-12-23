@@ -64,7 +64,7 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * @category Meta-analysis
  */
 export function metabin(e1: readonly number[], n1: readonly number[], e2: readonly number[], n2: readonly number[], options: MetabinOptions = {}): MetaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "metabin", ["incr","method","allstudies"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "metabin", ["incr","method","allstudies"]); // generated: option-keys.mjs
   checkOptions(options, METABIN_KEYS, "metabin"); // generated: option-keys.mjs
   e1 = naNumbers(e1); // generated: na-normalize.mjs
   n1 = naNumbers(n1); // generated: na-normalize.mjs

@@ -412,7 +412,7 @@ const q7 = (v: readonly number[], lo: number, hi: number): [number, number] => {
  * @category Causal inference
  */
 export function mediate(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: MediateOptions): MediateResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "mediate", ["treatValue","treat","boot"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "mediate", ["treatValue","treat","boot"]); // generated: option-keys.mjs
   checkOptions(options, MEDIATE_KEYS, "mediate"); // generated: option-keys.mjs
   const { treat, mediator } = options;
   if (typeof treat !== "string" || typeof mediator !== "string") throw new TypeError("'treat' and 'mediator' are required");

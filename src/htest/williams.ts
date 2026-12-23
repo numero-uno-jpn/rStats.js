@@ -229,7 +229,7 @@ const ratioWarning = (r: number, i: number): string =>
  * @category Multiple comparisons
  */
 export function williamsTest(x: Sample, g: readonly GroupLabel[], options: WilliamsTestOptions = {}): WilliamsTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "williamsTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "williamsTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, WILLIAMS_TEST_KEYS, "williamsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs
@@ -338,7 +338,7 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
  * @category Multiple comparisons
  */
 export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options: ShirleyWilliamsTestOptions = {}): WilliamsTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "shirleyWilliamsTest", ["nperm","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "shirleyWilliamsTest", ["nperm","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, SHIRLEY_WILLIAMS_TEST_KEYS, "shirleyWilliamsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs

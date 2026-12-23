@@ -219,7 +219,7 @@ export function promaxRotation(L: readonly (readonly number[])[], m = 4): { load
  * @category Agreement, reliability and factor analysis
  */
 export function factanal(x: readonly (readonly number[])[] | null, factors: number, options: FactanalOptions = {}): FactanalResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "factanal", ["nObs","rotation","covmat: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "factanal", ["nObs","rotation","covmat: ..."]); // generated: option-keys.mjs
   checkOptions(options, FACTANAL_KEYS, "factanal"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), FACTANAL_CONTROL_KEYS, "factanal", "control"); // generated: option-keys.mjs
   factors = naNumber(factors); // generated: na-normalize.mjs

@@ -61,7 +61,7 @@ export function ksmooth(x: readonly number[], y: readonly number[], options: Ksm
   /** The smoothed values at them (NaN where no observation has weight). */
   y: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ksmooth", ["bandwidth","kernel","kernel: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ksmooth", ["bandwidth","kernel","kernel: ..."]); // generated: option-keys.mjs
   checkOptions(options, KSMOOTH_KEYS, "ksmooth"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

@@ -185,7 +185,7 @@ export interface KalmanLikeResult {
 export function kalmanLike(y: readonly number[], mod: StateSpaceModel, options: KalmanOptions = {}): KalmanLikeResult {
   if ((typeof mod !== "object" && mod !== undefined) || arguments[2] instanceof Set) mod = notOptions(mod, arguments, "kalmanLike", ["h","T: ...","T: ..."], "mod"); // generated: option-keys.mjs
   checkOptions(mod, KALMAN_LIKE_KEYS_1, "kalmanLike"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanLike", ["nit: ...","nit","update"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kalmanLike", ["nit: ...","nit","update"]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_LIKE_KEYS_2, "kalmanLike"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   mod = plainModel(mod);
@@ -229,7 +229,7 @@ export interface KalmanRunResult {
 export function kalmanRun(y: readonly number[], mod: StateSpaceModel, options: KalmanOptions = {}): KalmanRunResult {
   if ((typeof mod !== "object" && mod !== undefined) || arguments[2] instanceof Set) mod = notOptions(mod, arguments, "kalmanRun", ["h","T: ...","T: ..."], "mod"); // generated: option-keys.mjs
   checkOptions(mod, KALMAN_RUN_KEYS_1, "kalmanRun"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanRun", ["nit: ...","nit","update"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kalmanRun", ["nit: ...","nit","update"]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_RUN_KEYS_2, "kalmanRun"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   mod = plainModel(mod);
@@ -268,7 +268,7 @@ export interface KalmanSmoothResult {
 export function kalmanSmooth(y: readonly number[], mod: StateSpaceModel, options: { /** Initialization / iteration mode: `-1` predicts before each observation; `0` starts from the first observation. */ nit?: -1 | 0 } = {}): KalmanSmoothResult {
   if ((typeof mod !== "object" && mod !== undefined) || arguments[2] instanceof Set) mod = notOptions(mod, arguments, "kalmanSmooth", ["h","T: ...","T: ..."], "mod"); // generated: option-keys.mjs
   checkOptions(mod, KALMAN_SMOOTH_KEYS_1, "kalmanSmooth"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanSmooth", ["nit: ...","nit","nit: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kalmanSmooth", ["nit: ...","nit","nit: ..."]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_SMOOTH_KEYS_2, "kalmanSmooth"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   mod = plainModel(mod);
@@ -332,7 +332,7 @@ export interface KalmanForecastResult {
 export function kalmanForecast(nAhead: number, mod: StateSpaceModel, options: { /** Whether to write the forecasted state and covariance back into the model. Default `false`. */ update?: boolean } = {}): KalmanForecastResult {
   if ((typeof mod !== "object" && mod !== undefined) || arguments[2] instanceof Set) mod = notOptions(mod, arguments, "kalmanForecast", ["h","T: ...","T: ..."], "mod"); // generated: option-keys.mjs
   checkOptions(mod, KALMAN_FORECAST_KEYS_1, "kalmanForecast"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kalmanForecast", ["update: ...","update: ...","update"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kalmanForecast", ["update: ...","update: ...","update"]); // generated: option-keys.mjs
   checkOptions(options, KALMAN_FORECAST_KEYS_2, "kalmanForecast"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   mod = plainModel(mod);
@@ -382,7 +382,7 @@ export interface MakeArimaOptions {
  * @category Time series
  */
 export function makeArima(phi: readonly number[], theta: readonly number[], delta: readonly number[], options: MakeArimaOptions = {}): StateSpaceModel {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "makeArima", ["kappa","ssInit","kappa: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "makeArima", ["kappa","ssInit","kappa: ..."]); // generated: option-keys.mjs
   checkOptions(options, MAKE_ARIMA_KEYS, "makeArima"); // generated: option-keys.mjs
   phi = naNumbers(phi); // generated: na-normalize.mjs
   theta = naNumbers(theta); // generated: na-normalize.mjs

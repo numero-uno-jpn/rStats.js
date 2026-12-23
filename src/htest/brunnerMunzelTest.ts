@@ -63,7 +63,7 @@ export interface BrunnerMunzelTestOptions {
  * @category Hypothesis tests
  */
 export function brunnerMunzelTest(x: Sample, y: Sample, options: BrunnerMunzelTestOptions = {}): HTest {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "brunnerMunzelTest", ["confLevel","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "brunnerMunzelTest", ["confLevel","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, BRUNNER_MUNZEL_TEST_KEYS, "brunnerMunzelTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

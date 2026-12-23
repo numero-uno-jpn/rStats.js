@@ -518,7 +518,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
  * @category Linear models and ANOVA
  */
 export function modelMatrix(formula: string, data: DataFrame, options: ModelMatrixOptions = {}): ModelMatrixResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "modelMatrix", ["contrasts: ...","contrasts: ...","contrasts: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "modelMatrix", ["contrasts: ...","contrasts: ...","contrasts: ..."]); // generated: option-keys.mjs
   checkOptions(options, MODEL_MATRIX_KEYS, "modelMatrix"); // generated: option-keys.mjs
   // the response only drops the rows where it is missing: any type, as R's model.matrix (#453)
   const d = design(parseFormula(formula), data, { ...options, anyResponse: true });

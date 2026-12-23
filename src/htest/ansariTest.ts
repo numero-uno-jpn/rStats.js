@@ -100,7 +100,7 @@ export function ansariTest(x: Sample, y: Sample, options?: AnsariTestOptions): H
  */
 export function ansariTest(formula: string, data: DataFrame, options?: AnsariTestOptions): HTest;
 export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: AnsariTestOptions = {}): HTest {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ansariTest", ["confLevel","alternative","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ansariTest", ["confLevel","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, ANSARI_TEST_KEYS, "ansariTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", ANSARI_TEST_NA_ACTION_VALUES, "ansariTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

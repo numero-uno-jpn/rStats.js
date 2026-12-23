@@ -577,8 +577,6 @@ function primitiveCheck(fn, p, expr, params, restIndex) {
   const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k) && !REFUSED_BY_ITSELF[fn.name]?.[p]?.includes(k));
   if (!refused.length) return undefined;
   const primitive = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
-  // (a Set's forEach passes the value twice, which may be an array: new Set([a, b]).forEach(median))
-  const condition = p === 1 ? `${refused.length === 3 ? `(${primitive})` : primitive} || arguments[2] instanceof Set` : primitive;
   // (at the second position all the arguments go: a callback of (value, index, array) or (value, key, object) is known
   // by its third argument holding its first)
   const next = p === 1 ? "arguments" : p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
@@ -593,6 +591,11 @@ function primitiveCheck(fn, p, expr, params, restIndex) {
   // named as options (kernelValue's kernel): the message names the argument instead
   const names = [...new Set(fn.signatures.map((s) => s.params[p]).filter(Boolean))];
   const optionsOnly = fn.signatures.every((s) => s.kinds[p] === undefined || s.kinds[p] === "options") && names.every((n) => /options|opts|control/i.test(n));
+  // (options given as null are none, as undefined: notOptions gives {})
+  const all = [optionsOnly && refused.length === 3 ? `${expr} === null` : "", refused.length === 3 && (p === 1 || optionsOnly) ? `(${primitive})` : primitive];
+  // (a Set's forEach passes the value twice, which may be an array: new Set([a, b]).forEach(median))
+  if (p === 1) all.push("arguments[2] instanceof Set");
+  const condition = all.filter((v) => v !== "").join(" || ");
   const what = optionsOnly ? "" : `, ${JSON.stringify(names.map((n) => n.replace(/OrOptions$/, "")).join(" or "))}`;
   // The options of a callback are set to {}: the index must not go on to a function that the body calls
   return `if (${condition}) ${optionsOnly || (p === 1 && /^[A-Za-z_]\w*$/.test(expr)) ? `${expr} = ` : ""}notOptions(${expr}, ${next}, ${JSON.stringify(fn.name)}, ${JSON.stringify(examples)}${what});`;

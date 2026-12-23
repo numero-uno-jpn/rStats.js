@@ -101,7 +101,7 @@ export type FnValue =
  * @category Numerical methods
  */
 export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: NlmOptions = {}): NlmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "nlm", ["typsize","hessian: ...","hessian"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "nlm", ["typsize","hessian: ...","hessian"]); // generated: option-keys.mjs
   checkOptions(options, NLM_KEYS, "nlm"); // generated: option-keys.mjs
   p = naNumbers(p); // generated: na-normalize.mjs
   options = naOptions(options, ["typsize"]); // generated: na-normalize.mjs

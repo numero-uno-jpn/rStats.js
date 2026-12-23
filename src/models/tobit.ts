@@ -117,7 +117,7 @@ export interface TobitCounts {
  * @category Regression
  */
 export function tobit(formula: string, data: DataFrame, options: TobitOptions = {}): TobitResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tobit", ["left","dist","naAction: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tobit", ["left","dist","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, TOBIT_KEYS, "tobit"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), TOBIT_CONTROL_KEYS, "tobit", "control"); // generated: option-keys.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs

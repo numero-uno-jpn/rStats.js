@@ -180,7 +180,7 @@ function smoothOnce(x: readonly number[], kind: TukeySmoothKind, tukey: boolean,
  * @param options Smoother sequence, twicing, end-rule, and end-splitting settings.
  */
 export function tukeySmooth(x: readonly number[], options: TukeySmoothOptions = {}): TukeySmoothResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tukeySmooth", ["kind: ...","kind","twiceit"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tukeySmooth", ["kind: ...","kind","twiceit"]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_SMOOTH_KEYS, "tukeySmooth"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const kind = options.kind ?? "3RS3R";

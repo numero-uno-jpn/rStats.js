@@ -84,7 +84,7 @@ export interface MedpolishResult {
  * @category Descriptive statistics
  */
 export function medpolish(x: readonly (readonly number[])[], options: MedpolishOptions = {}): MedpolishResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "medpolish", ["eps","eps: ...","naRm"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "medpolish", ["eps","eps: ...","naRm"]); // generated: option-keys.mjs
   checkOptions(options, MEDPOLISH_KEYS, "medpolish"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const nr = x.length, nc = nr > 0 ? x[0]!.length : 0;
@@ -158,7 +158,7 @@ export function line(x: readonly number[], y?: readonly number[], options: {
   /** The number of fits: 1 is the resistant line itself, each further one corrects the slope by the residuals' medians. Default `1`. A positive integer. */
   iter?: number;
 } = {}): LineResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "line", ["iter","iter: ...","iter: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "line", ["iter","iter: ...","iter: ..."]); // generated: option-keys.mjs
   checkOptions(options, LINE_KEYS, "line"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

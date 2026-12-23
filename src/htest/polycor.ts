@@ -582,7 +582,7 @@ export function polychor(
 ): PolycorResult | PolychorStdErrResult {
   if ((typeof yOrOptions !== "object" && yOrOptions !== undefined) || arguments[2] instanceof Set) yOrOptions = notOptions(yOrOptions, arguments, "polychor", ["ML: ...","ML: ...","ML"], "options or y"); // generated: option-keys.mjs
   if (isOptionsObject(yOrOptions)) checkOptions(yOrOptions, POLYCHOR_KEYS, "polychor"); // generated: option-keys.mjs
-  if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "polychor", ["ML: ...","ML: ...","ML"]); // generated: option-keys.mjs
+  if (maybeOptions === null || (typeof maybeOptions !== "object" && maybeOptions !== undefined)) maybeOptions = notOptions(maybeOptions, arguments[3], "polychor", ["ML: ...","ML: ...","ML"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, POLYCHOR_KEYS, "polychor"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   yOrOptions = naNumbers(yOrOptions); // generated: na-normalize.mjs
@@ -767,7 +767,7 @@ export function polyserial(x: readonly number[], y: readonly number[], options: 
  */
 export function polyserial(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult;
 export function polyserial(x: readonly number[], y: readonly number[], options: PolycorOptions = {}): PolycorResult | PolyserialStdErrResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "polyserial", ["ML: ...","ML: ...","ML"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "polyserial", ["ML: ...","ML: ...","ML"]); // generated: option-keys.mjs
   checkOptions(options, POLYSERIAL_KEYS, "polyserial"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

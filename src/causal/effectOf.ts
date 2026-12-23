@@ -3,20 +3,19 @@
 // model matrix on changed data, that is, from the functions that its columns span, never from the names of the terms:
 // `pre * G` and `G + G:pre`, or `C + pre` and `I(C - pre) + C`, are one case. Written for rStats.js (no ported code).
 //
-// The definition. The column m is a function of columns of the data (I(M - pre) of M and pre). Its effect is the change of
-// the prediction for one unit more of m, brought about by one column of the data that m reads, its carrier, with all other
-// columns of the data held. The carriers are tried in this order: those in which m increases (M of M - pre, w of w / h^2),
-// then the others. The first for which the change of the prediction is the same in every row is taken (rows of one value of
-// m and of the moderator are compared). Then
-// - where no other column of the model changes with the carrier, the effect is the coefficient of m;
-// - where others change in proportion (I(C - M) beside M, M beside M - pre), it is the sum of the coefficients with these
-//   proportions, the same number as in the spelling where none does (C beside M, pre beside M - pre);
-// - where others change as another function of m alone (I(M^2)), it depends on m: the caller decides.
-// No effect: the change differs between rows through a column of the data that m does not read (X:M, M:G, I(M / Z)): an
-// interaction. Where it differs through m's own columns only (w beside w / h^2), the next carrier is tried (h); and if
-// none is left, the coefficient is the effect if some change of the data leaves all other columns of the model as they are
-// and changes m (I(w0 / h^2) and w beside I(w / h^2)), else there is none.
-// Two models whose columns span the same functions have the same answer, also with aliased terms in any order.
+// The definition. The column m is a quantity of its own, whatever its spelling. Its effect is the change of the linear
+// predictor for one unit more of m with every covariate held: those of its model and those of a second model (the mediator
+// model for a mediator of the outcome model). The offset is a column with the coefficient 1.
+// - A column contains m when it is a function of m and of columns of the data that m does not read: all that read M for
+//   M or log(M); X:I(M - pre) for I(M - pre), but neither M nor pre. Those that change in proportion with m are counted in
+//   the effect (I(C - M) beside M); those that are another function of m alone (I(M^2)) are left to the caller; where the
+//   change depends on another column (X:M), there is no effect: an interaction.
+// - The others are covariates, and are held: the effect is the coefficient of m, as for a column of the data with the
+//   numbers of m. That holds with the same covariates in both models. Where they differ there is no effect if the covariates
+//   beside m fix it (w and h beside I(w / h^2)), or if one of them is m and what the second model holds (M beside I(M - pre)
+//   with pre in the second model): with that one held, or pre, the effect is another.
+// - A covariate in which a column of m interacts with something else (M:G beside I(M - pre)) is held where the second model
+//   reads that column. Otherwise there is no effect for a column in which m increases (M), and pre:G is a covariate.
 
 import { evaluateCalls } from "../models/modelMatrix.js";
 import { dataRows, fitColumns, type FormulaModelInfo } from "../models/formulaPredict.js";
@@ -29,15 +28,41 @@ export interface EffectModel {
   /** The data on the rows of the fit */
   data: DataFrame;
   n: number;
+  /** The columns, and last the offset where the model has one */
   columns: ReturnType<typeof fitColumns>;
   /** The columns with an estimated coefficient, in order */
   kept: number[];
+  /** The place of the offset among the columns (-1 without one) */
+  offset: number;
 }
 
 export function effectModel(info: FormulaModelInfo, data: DataFrame, rows: readonly number[], coefficients: ArrayLike<number>): EffectModel {
   const own = dataRows(data, rows);
-  const columns = fitColumns(info, own, rows.map((_, i) => i));
-  return { info, data: own, n: rows.length, columns, kept: columns.parts.map((_, j) => j).filter((j) => !Number.isNaN(coefficients[j]!)) };
+  const fitted = fitColumns(info, own, rows.map((_, i) => i));
+  const offsets = offsetsOf(fitted, info);
+  const kept = fitted.parts.map((_, j) => j).filter((j) => !Number.isNaN(coefficients[j]!));
+  if (offsets.length === 0) return { info, data: own, n: rows.length, columns: fitted, kept, offset: -1 };
+  const label = `offset(${offsets.join(" + ")})`;
+  const columns = {
+    ...fitted,
+    x: withOffset(fitted, info, own),
+    parts: [...fitted.parts, [{ variable: label, name: label, index: 0 }]],
+    columnsOf: (variable: string) => (variable === label ? offsets.flatMap(fitted.columnsOf) : fitted.columnsOf(variable)),
+  };
+  return { info, data: own, n: rows.length, columns, kept, offset: fitted.parts.length };
+}
+
+/** The offsets of a model that are functions of columns of the data */
+const offsetsOf = (columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo): string[] =>
+  [...columns.offsets, ...(info.offsetColumn === undefined ? [] : [info.offsetColumn])];
+
+/** The model matrix with the offset as the last column */
+function withOffset(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame): number[][] {
+  const values = offsetsOf(columns, info).map((variable) => {
+    const call = columns.calls.get(variable);
+    return (call === undefined ? data[variable] : evaluateCalls(new Map([[variable, call]]), data, info.state, columns.columnsOf(variable)).data[variable]) as ArrayLike<number>;
+  });
+  return columns.x.map((r, i) => [...r, values.reduce((t, v) => t + v[i]!, 0)]);
 }
 
 /** Whether a column of the data holds numbers (booleans and strings are the levels of factors) */
@@ -49,7 +74,9 @@ const numbers = (model: EffectModel, name: string): number[] => Array.from({ len
 
 /** The model matrix with other values of some columns of the data */
 function matrixAt(model: EffectModel, change: Readonly<Record<string, readonly unknown[]>>): number[][] {
-  return fitColumns(model.info, { ...model.data, ...change } as DataFrame, Array.from({ length: model.n }, (_, i) => i)).x;
+  const data = { ...model.data, ...change } as DataFrame;
+  const columns = fitColumns(model.info, data, Array.from({ length: model.n }, (_, i) => i));
+  return model.offset < 0 ? columns.x : withOffset(columns, model.info, data);
 }
 
 /** One column of the model of one variable, on changed data */
@@ -68,8 +95,15 @@ export const readsOf = (model: EffectModel, j: number): string[] =>
 /** The rounding of the values of a column, relative to the largest */
 const TOLERANCE = 1e-11;
 
-/** The part of `target` outside the span of `vectors`, relative to its size (Gram-Schmidt, each step twice) */
+const length = (v: readonly number[]): number => Math.sqrt(v.reduce((t, x) => t + x * x, 0));
+
+/** The size of the part of `target` outside the span of `vectors`, relative to that of `target` */
 function outside(target: readonly number[], vectors: readonly (readonly number[])[], drop: number): number {
+  return length(residual(target, vectors, drop).part);
+}
+
+/** The part of `target`, in units of its size, outside the span of `vectors` (Gram-Schmidt, each step twice) */
+function residual(target: readonly number[], vectors: readonly (readonly number[])[], drop: number): { part: number[]; size: number } {
   const basis: number[][] = [];
   const unit = (v: readonly number[]): number[] | undefined => {
     const size = Math.max(...v.map(Math.abs), 0);
@@ -85,7 +119,6 @@ function outside(target: readonly number[], vectors: readonly (readonly number[]
     }
     return r;
   };
-  const length = (v: readonly number[]): number => Math.sqrt(v.reduce((t, x) => t + x * x, 0));
   for (const v of vectors) {
     const u = unit(v);
     if (u === undefined) continue;
@@ -93,7 +126,7 @@ function outside(target: readonly number[], vectors: readonly (readonly number[]
     if (length(r) > drop) basis.push(unit(r)!);
   }
   const t = unit(target);
-  return t === undefined ? 0 : length(reduce(t));
+  return t === undefined ? { part: target.map(() => 0), size: 0 } : { part: reduce(t), size: length(target) };
 }
 
 const median = (v: readonly number[]): number => v.slice().sort((a, b) => a - b)[v.length >> 1]!;
@@ -187,89 +220,121 @@ function changesOf(model: EffectModel, j: number, s: string, ks: readonly number
   return out;
 }
 
-/** Whether some change of the data leaves all the columns `others` as they are and changes the column j, in every row */
-function canChangeAlone(model: EffectModel, j: number, others: readonly number[], fixed: readonly string[]): boolean {
-  const read = [...new Set([j, ...others].flatMap((k) => readsOf(model, k)))].filter((v) => isNumeric(model, v) && !fixed.includes(v));
-  const slopes = read.map((v) => {
-    const raw = numbers(model, v), h = 1e-5 * (maxOf(raw) - minOf(raw));
+/**
+ * The derivatives of the columns of a model in each row, with respect to the columns `names` of the data, in units of
+ * their ranges: by row, then column of the model, then name
+ */
+function gradients(model: EffectModel, names: readonly string[]): number[][][] {
+  const slopes = names.map((v) => {
+    if (!Object.hasOwn(model.data, v)) return undefined;
+    const raw = numbers(model, v), range = maxOf(raw) - minOf(raw);
+    // (steps that the rounding of values near 1e8 with a range of 1 does not blur)
+    const h = Math.max(1e-5 * range, 2e-9 * Math.max(Math.abs(maxOf(raw)), Math.abs(minOf(raw))));
     const [up, down] = [h, -h].map((d) => matrixAt(model, { [v]: raw.map((u) => u + d) }));
-    return up!.map((r, i) => r.map((u, k) => u - down![i]![k]!));
+    return up!.map((r, i) => r.map((u, k) => ((u - down![i]![k]!) / h) * range));
   });
-  for (let i = 0; i < model.n; i++) {
-    const gradient = (k: number): number[] => slopes.map((d) => d[i]![k]!);
-    if (gradient(j).every((v) => v === 0)) continue;
-    if (!(outside(gradient(j), others.map(gradient), 1e-6) > 1e-5)) return false;
-  }
-  return true;
+  return model.columns.x.map((r, i) => r.map((_, k) => slopes.map((d) => d?.[i]![k] ?? 0)));
 }
 
+const isZero = (v: readonly number[]): boolean => v.every((u) => u === 0);
+
 /**
- * The result of {@link effectOf}: the carrier (undefined where the coefficient is the effect without one), the other
- * columns that change with it in proportion, with these proportions, and those that are another function of the column
- * alone; or the terms that forbid an effect
+ * The result of {@link effectOf}: the other columns that change with the column in proportion, with these proportions,
+ * those that are another function of it alone, and the column of the data through which they were changed (undefined where
+ * there are none); or the terms that forbid an effect: interactions, or (`open`) covariates that cannot be held
  */
-export type Effect = { ok: true; carrier: string | undefined; proportions: Map<number, number>; curved: number[] } | { ok: false; terms: number[] };
+export type Effect = { ok: true; carrier: string | undefined; proportions: Map<number, number>; curved: number[] } | { ok: false; open?: true; terms: number[] };
 
 /**
  * The effect of the column j by the definition at the top of the file. `apart` are columns that the caller accounts for
- * itself (the interaction with the moderator); `held` is a column of the data that the caller holds (the moderator): an
- * interaction with it is none, and it is no carrier.
+ * itself (the interaction with the moderator) or that are held (those that contain the mediator, in the effect of the
+ * treatment); `held` is a column of the data that is held (the moderator): an interaction with it is none. `second` is the
+ * second model, on the same data
  */
-export function effectOf(model: EffectModel, j: number, options: { apart?: readonly number[]; held?: string } = {}): Effect {
-  const { apart = [], held } = options;
+export function effectOf(model: EffectModel, j: number, options: { apart?: readonly number[]; held?: string; second?: EffectModel | undefined } = {}): Effect {
+  const { apart = [], held, second } = options;
   const coefficientAlone: Effect = { ok: true, carrier: undefined, proportions: new Map(), curved: [] };
   const reads = readsOf(model, j).filter((v) => v !== held);
+  const carriers = reads.length === 1 ? reads : reads.filter((v) => isNumeric(model, v));
+  if (carriers.length === 0) return coefficientAlone;
   // (the columns of the other levels of a factor are contrasts beside j, no covariates)
   const own = model.columns.parts[j]!.length === 1 ? model.columns.parts[j]![0]! : undefined;
   const isSibling = (k: number): boolean => own?.factor !== undefined && model.columns.parts[k]!.length === 1 && model.columns.parts[k]![0]!.variable === own.variable;
-  const others = model.kept.filter((k) => k !== j && !apart.includes(k) && !isSibling(k));
+  const others = [...model.kept, ...(model.offset < 0 ? [] : [model.offset])].filter((k) => k !== j && !apart.includes(k) && !isSibling(k));
   const constant = (name: string): Record<string, readonly unknown[]> => {
     const raw = model.data[name] as ArrayLike<unknown>;
     const v = isNumeric(model, name) ? median(numbers(model, name)) : raw[0];
     return { [name]: model.columns.x.map(() => v) };
   };
   const fixed = held !== undefined && Object.hasOwn(model.data, held) ? constant(held) : {};
-  const carriers = reads.length === 1 ? reads : reads.filter((v) => isNumeric(model, v));
-  if (carriers.length === 0) return coefficientAlone;
-  let terms: number[] = [];
-  const through = (s: string): Effect | "interaction" | undefined => {
-    const changed = changedBy(model, s, others);
-    const inW = others.filter((k) => changed.has(k));
-    const changes = changesOf(model, j, s, inW, fixed);
-    const bad = inW.filter((k) => changes.get(k)!.kind === "varies");
-    if (bad.length === 0) {
-      const proportions = new Map<number, number>();
-      for (const [k, c] of changes) if (c.kind === "linear") proportions.set(k, c.slope);
-      return { ok: true, carrier: s, proportions, curved: inW.filter((k) => changes.get(k)!.kind === "curved") };
-    }
-    if (terms.length === 0) terms = bad;
-    if (reads.length === 1) return "interaction";
+  const changedWith = new Map(carriers.map((s) => [s, changedBy(model, s, others)]));
+  const changing = others.filter((k) => carriers.some((s) => changedWith.get(s)!.has(k)));
+  if (changing.length === 0) return coefficientAlone;
+
+  // the derivatives with respect to the columns that j reads
+  const ownGradients = reads.length === 1 ? undefined : gradients(model, carriers);
+  const containing = ownGradients === undefined ? changing : reads.length > carriers.length ? [] : changing.filter((k) =>
+    model.columns.parts[k]!.some((q) => q.variable === own?.variable) || ownGradients.every((g) => isZero(g[j]!) || outside(g[k]!, [g[j]!], 1e-9) < 1e-7));
+  let effect = coefficientAlone;
+  if (containing.length > 0) {
+    const [carrier] = carriers as [string];
+    const changes = changesOf(model, j, carrier, containing, fixed);
+    const terms = containing.filter((k) => changes.get(k)!.kind === "varies");
+    if (terms.length > 0) return { ok: false, terms };
+    const proportions = new Map<number, number>();
+    for (const [k, c] of changes) if (c.kind === "linear") proportions.set(k, c.slope);
+    effect = { ok: true, carrier, proportions, curved: containing.filter((k) => changes.get(k)!.kind === "curved") };
+  }
+  const covariates = changing.filter((k) => !containing.includes(k));
+  if (covariates.length === 0) return effect;
+
+  // functions of what the second model holds
+  const secondOwn = second === undefined ? undefined : gradients(second, carriers);
+  if (secondOwn !== undefined && ownGradients!.every((g, i) => {
+    const holds = second!.kept.map((k) => secondOwn[i]![k]!);
+    return covariates.every((k) => outside(g[k]!, holds, 1e-6) < 1e-5);
+  })) return effect;
+
+  // a column of j in interaction with something that j does not read
+  const readBySecond = new Set(second?.kept.flatMap((k) => readsOf(second, k)));
+  const free = carriers.filter((v) => !readBySecond.has(v));
+  const base = columnAt(model, j, {});
+  const rising = free.filter((v) => {
+    const raw = numbers(model, v), h = 1e-3 * (maxOf(raw) - minOf(raw));
+    return columnAt(model, j, { [v]: raw.map((u) => u + h) }).reduce((t, u, i) => t + (Number(u) - Number(base[i]!) || 0), 0) > 0;
+  });
+  for (const s of rising.length > 0 ? rising : free) {
+    const inS = covariates.filter((k) => changedWith.get(s)!.has(k));
+    const varies = (ks: readonly number[], at: Readonly<Record<string, readonly unknown[]>>): number[] => {
+      const changes = changesOf(model, j, s, ks, at);
+      return ks.filter((k) => changes.get(k)!.kind === "varies");
+    };
     // with the other columns that j reads at one value in all rows, only what j does not read can make a difference
     const alike = Object.assign({}, fixed, ...reads.filter((v) => v !== s).map(constant)) as Record<string, readonly unknown[]>;
-    const outer = bad.filter((k) => changesOf(model, j, s, [k], alike).get(k)!.kind === "varies");
-    if (outer.length === 0) return undefined;
-    terms = outer;
-    return "interaction";
-  };
-  let first = carriers;
-  if (carriers.length > 1) {
-    const base = columnAt(model, j, {});
-    const rises = carriers.filter((v) => {
-      const raw = numbers(model, v), h = 1e-3 * (maxOf(raw) - minOf(raw));
-      return columnAt(model, j, { [v]: raw.map((u) => u + h) }).reduce((t, u, i) => t + (Number(u) - Number(base[i]!) || 0), 0) > 0;
+    const terms = varies(varies(inS, fixed), alike);
+    if (terms.length > 0) return { ok: false, terms };
+  }
+  // a covariate that is m and what the second model holds: M = m + pre beside m = M - pre, with pre in the second model
+  if (secondOwn !== undefined) {
+    const holds = secondOwn.map((g) => second!.kept.map((k) => g[k]!));
+    const alike = covariates.filter((k) => {
+      const ratios = ownGradients!.map((g, i) => {
+        const [a, b] = [residual(g[k]!, holds[i]!, 1e-6), residual(g[j]!, holds[i]!, 1e-6)];
+        const size = b.part.reduce((t, v) => t + v * v, 0), ratio = b.part.reduce((t, v, c) => t + v * a.part[c]!, 0) / size;
+        return size > 1e-10 && a.part.every((v, c) => Math.abs(v - ratio * b.part[c]!) <= 1e-6) ? (ratio * a.size) / b.size : NaN;
+      });
+      const most = maxOf(ratios.map(Math.abs));
+      return most > 1e-6 && ratios.every((v) => Math.abs(v - ratios[0]!) <= 1e-6 * most);
     });
-    if (rises.length > 0) first = rises;
+    if (alike.length > 0) return { ok: false, open: true, terms: alike };
   }
-  for (const s of first) {
-    const effect = through(s);
-    if (effect === "interaction") return { ok: false, terms };
-    if (effect !== undefined) return effect;
-  }
-  for (const s of carriers.filter((v) => !first.includes(v))) {
-    const effect = through(s);
-    if (typeof effect === "object") return effect;
-  }
-  return canChangeAlone(model, j, others, held === undefined ? [] : [held]) ? coefficientAlone : { ok: false, terms };
+  return canChangeAlone(model, j, others.filter((k) => !containing.includes(k)), held) ? effect : { ok: false, open: true, terms: covariates };
+}
+
+/** Whether some change of the data changes the column j in every row, and leaves the columns `others` as they are */
+function canChangeAlone(model: EffectModel, j: number, others: readonly number[], held: string | undefined): boolean {
+  const read = [...new Set([j, ...others].flatMap((k) => readsOf(model, k)))].filter((v) => v !== held && isNumeric(model, v));
+  return gradients(model, read).every((row) => isZero(row[j]!) || outside(row[j]!, others.map((k) => row[k]!), 1e-6) > 1e-5);
 }
 
 /**
@@ -289,23 +354,26 @@ export function isCombination(model: EffectModel, js: readonly number[]): boolea
 }
 
 /**
- * The change of every column of the model for one unit of the column j through the column s of the data, with `fixed` at
- * given values: the weights of the coefficients in the effect of j. Undefined where it differs between rows or between
- * values of j
+ * The change of the columns `ks` of the model for one unit of the column j through the column s of the data, with `fixed`
+ * at given values: the weights of the coefficients in the effect of j, 0 for all other columns. Undefined where it differs
+ * between rows or between values of j
  */
-export function effectWeights(model: EffectModel, j: number, s: string, fixed: Readonly<Record<string, number>>): number[] | undefined {
+export function effectWeights(model: EffectModel, j: number, s: string, ks: readonly number[], fixed: Readonly<Record<string, number>>): number[] | undefined {
   const at = Object.fromEntries(Object.entries(fixed).map(([k, v]) => [k, model.columns.x.map(() => v)]));
   const { x, value, rows } = atCommonValues(model, j, s, at);
   if (rows.length === 0 || value.length < 2) return undefined;
   const last = value.length - 1, step = value[last]! - value[0]!;
-  const weights = model.columns.parts.map((_, k) => (x[last]![rows[0]!]![k]! - x[0]![rows[0]!]![k]!) / step);
-  for (const k of model.kept) {
-    const size = Math.max(...x.flatMap((m) => rows.map((i) => Math.abs(m[i]![k]!))));
+  const weights = model.columns.parts.map((_, k): number => (k === j ? 1 : 0));
+  for (const k of ks) {
+    if (k === j) continue;
+    const size = maxOf(x.flatMap((m) => rows.map((i) => Math.abs(m[i]![k]!))));
+    const w = (x[last]![rows[0]!]![k]! - x[0]![rows[0]!]![k]!) / step;
     for (let v = 1; v <= last; v++) for (const i of rows) {
-      const expected = weights[k]! * (value[v]! - value[0]!);
+      const expected = w * (value[v]! - value[0]!);
       if (!(Math.abs(x[v]![i]![k]! - x[0]![i]![k]! - expected) <= TOLERANCE * 100 * Math.max(size, Math.abs(expected)))) return undefined;
     }
+    // (weights of 0 and 1 without the rounding of the differences)
+    weights[k] = Math.abs(w - Math.round(w)) <= 1e-9 * Math.max(1, maxOf(rows.map((i) => Math.abs(x[0]![i]![k]!))) / Math.abs(step)) ? Math.round(w) : w;
   }
-  // (weights of 0 and 1 without the rounding of the differences)
-  return weights.map((w, k) => (Math.abs(w - Math.round(w)) <= 1e-9 * Math.max(1, Math.max(...rows.map((i) => Math.abs(x[0]![i]![k]!))) / Math.abs(step)) ? Math.round(w) : w));
+  return weights;
 }

@@ -112,7 +112,7 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
 } {
   if (typeof training !== "object" && training !== undefined) notOptions(training, options, "accuracy", ["y: ...","y: ...","y: ..."], "training"); // generated: option-keys.mjs
   checkOptions(training, ACCURACY_KEYS_0, "accuracy"); // generated: option-keys.mjs
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "accuracy", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "accuracy", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, ACCURACY_KEYS_1, "accuracy"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "test"), ACCURACY_TEST_KEYS, "accuracy", "test"); // generated: option-keys.mjs
   const f = options.frequency ?? 1;
@@ -161,7 +161,7 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
  * @category Time series
  */
 export function ma(x: readonly number[], order: number, options: { /** Whether to centre the moving average; for even orders this uses a 2-by-order average. Default `true`. */ centre?: boolean } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ma", ["centre: ...","centre: ...","centre"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ma", ["centre: ...","centre: ...","centre"]); // generated: option-keys.mjs
   checkOptions(options, MA_KEYS, "ma"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   order = naNumber(order); // generated: na-normalize.mjs
@@ -266,7 +266,7 @@ export function fourier(options: FourierOptions): {
   /** The columns, one array of values per name. */
   columns: number[][];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "fourier", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "fourier", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, FOURIER_KEYS, "fourier"); // generated: option-keys.mjs
   const m = options.frequency; const t0 = options.h !== undefined ? Math.floor(options.n) : 0; const len = options.h ?? options.n;
   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
@@ -295,7 +295,7 @@ export function fourier(options: FourierOptions): {
  * @category Time series
  */
 export function seasonaldummy(options: SeasonalDummyOptions): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "seasonaldummy", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "seasonaldummy", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, SEASONALDUMMY_KEYS, "seasonaldummy"); // generated: option-keys.mjs
   const m = options.frequency; const s0 = (options.start ?? 1) - 1 + (options.h !== undefined ? options.n : 0); const len = options.h ?? options.n;
   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
@@ -335,7 +335,7 @@ const monthsOf = (p: number, frequency: 12 | 4): number[] => (frequency === 12 ?
  * @category Time series
  */
 export function monthdays(options: MonthdaysOptions): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "monthdays", ["startYear","frequency","startYear: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "monthdays", ["startYear","frequency","startYear: ..."]); // generated: option-keys.mjs
   checkOptions(options, MONTHDAYS_KEYS, "monthdays"); // generated: option-keys.mjs
   const f = options.frequency ?? 12; calendarArgs(options);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => monthsOf(p, f).reduce((a, mo) => a + daysInMonth(Y, mo), 0));
@@ -366,7 +366,7 @@ export function easterSunday(Y: number): [number, number] {
  * @category Time series
  */
 export function easter(options: EasterOptions): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "easter", ["startYear","frequency","easterMon"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "easter", ["startYear","frequency","easterMon"]); // generated: option-keys.mjs
   checkOptions(options, EASTER_KEYS, "easter"); // generated: option-keys.mjs
   const f = options.frequency ?? 12; calendarArgs(options);
   return periodsOf(options.startYear, options.startPeriod ?? 1, options.n, f).map(({ Y, p }) => {
@@ -430,7 +430,7 @@ const HOLIDAYS: Record<string, (Y: number) => Ymd[]> = {
  * @category Time series
  */
 export function bizdays(options: BizdaysOptions): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "bizdays", ["startYear","frequency","startYear: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "bizdays", ["startYear","frequency","startYear: ..."]); // generated: option-keys.mjs
   checkOptions(options, BIZDAYS_KEYS, "bizdays"); // generated: option-keys.mjs
   checkOptionChoice(options, "finCenter", BIZDAYS_FIN_CENTER_VALUES, "bizdays", []); // generated: option-keys.mjs
   const f = options.frequency ?? 12; const hol = HOLIDAYS[options.finCenter ?? "New York"]!; calendarArgs(options);
@@ -484,7 +484,7 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dmTest", ["h","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dmTest", ["h","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, DM_TEST_KEYS, "dmTest"); // generated: option-keys.mjs
   e1 = naNumbers(e1); // generated: na-normalize.mjs
   e2 = naNumbers(e2); // generated: na-normalize.mjs
@@ -632,7 +632,7 @@ export function checkresiduals(residuals: readonly number[], options: { /** Seas
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "checkresiduals", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "checkresiduals", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, CHECKRESIDUALS_KEYS, "checkresiduals"); // generated: option-keys.mjs
   residuals = naNumbers(residuals); // generated: na-normalize.mjs
   const m = options.frequency ?? 1; const df = options.df ?? 0;
@@ -668,7 +668,7 @@ export function armaCoefficients(fit: ArimaResult): number { return fit.arma[0] 
  * @category Time series
  */
 export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options: { /** Number of future observations forecast at each origin. Default `1`. */ h?: number } = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tsCV", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tsCV", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, TS_CV_KEYS, "tsCV"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const h = Math.floor(options.h ?? 1); const n = y.length;
@@ -756,7 +756,7 @@ export interface SpecArResult {
  * @category Time series
  */
 export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "specAr", ["nFreq","method","nFreq: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "specAr", ["nFreq","method","nFreq: ..."]); // generated: option-keys.mjs
   checkOptions(options, SPEC_AR_KEYS, "specAr"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const nf = Math.ceil(options.nFreq ?? 500);
@@ -857,7 +857,7 @@ function approxRule2(x: readonly number[]): number[] {
  * @category Time series
  */
 export function naInterp(x: readonly number[], options: { /** Seasonal frequency used by the interpolation procedure. */ frequency?: number } = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "naInterp", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "naInterp", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, NA_INTERP_KEYS, "naInterp"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   x = tsInput(x, "naInterp", { missing: "allow" });
@@ -947,7 +947,7 @@ export function tsoutliers(x: readonly number[], options: { /** Seasonal frequen
   /** The values that replace them, in the same order. */
   replacements: number[];
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsoutliers", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsoutliers", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, TSOUTLIERS_KEYS, "tsoutliers"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // as forecast: a frequency of 0 or below and fewer than two observed values with missing ones are errors, and an
@@ -993,7 +993,7 @@ interface TscleanOptions {
  * @category Time series
  */
 export function tsclean(x: readonly number[], options: TscleanOptions = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsclean", ["frequency","frequency: ...","replaceMissing"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsclean", ["frequency","frequency: ...","replaceMissing"]); // generated: option-keys.mjs
   checkOptions(options, TSCLEAN_KEYS, "tsclean"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;

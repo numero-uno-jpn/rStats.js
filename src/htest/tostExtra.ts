@@ -168,7 +168,7 @@ function positiveSample(v: unknown, name: string): number[] {
  * @category Hypothesis tests
  */
 export function logTOST(x: Sample, y: Sample, options: LogTOSTOptions = {}): LogTOSTResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "logTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "logTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
   checkOptions(options, LOG_TOST_KEYS, "logTOST"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -460,7 +460,7 @@ function effectRanks(xs: readonly number[], ys: readonly number[] | undefined, p
  * @category Hypothesis tests
  */
 export function wilcoxTOST(x: Sample, y?: Sample, options: WilcoxTOSTOptions = {}): WilcoxTOSTResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "wilcoxTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "wilcoxTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
   checkOptions(options, WILCOX_TOST_KEYS, "wilcoxTOST"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -746,7 +746,7 @@ export type BootStatistic = "studentized" | "toster";
  * @category Hypothesis tests
  */
 export function bootTTOST(x: Sample, y?: Sample, options: BootTTOSTOptions = {}): BootTTOSTResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "bootTTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "bootTTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
   checkOptions(options, BOOT_TTOST_KEYS, "bootTTOST"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

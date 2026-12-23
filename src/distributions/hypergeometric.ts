@@ -323,7 +323,7 @@ export function dhyper<T extends Vectorizable>(x: T, m: number, n: number, k: nu
 /** @hidden */
 export function dhyper<T extends Vectorizable>(x: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dhyper(x: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "dhyper", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "dhyper", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DHYPER_KEYS, "dhyper"); // generated: option-keys.mjs
   return recycleDpq(dhyperScalar, x, [m, n, k], options);
 }
@@ -367,7 +367,7 @@ export function phyper<T extends Vectorizable>(q: T, m: number, n: number, k: nu
 /** @hidden */
 export function phyper<T extends Vectorizable>(q: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function phyper(q: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "phyper", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "phyper", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PHYPER_KEYS, "phyper"); // generated: option-keys.mjs
   return recycleDpq(phyperScalar, q, [m, n, k], options);
 }
@@ -411,7 +411,7 @@ export function qhyper<T extends Vectorizable>(p: T, m: number, n: number, k: nu
 /** @hidden */
 export function qhyper<T extends Vectorizable>(p: T, m: RecycledParam, n: RecycledParam, k: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qhyper(p: Vectorizable, m: RecycledParam, n: RecycledParam, k: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "qhyper", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "qhyper", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QHYPER_KEYS, "qhyper"); // generated: option-keys.mjs
   return recycleDpq(qhyperScalar, p, [m, n, k], options);
 }

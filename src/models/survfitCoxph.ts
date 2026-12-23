@@ -172,7 +172,7 @@ export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, statu
     if ((typeof status !== "object" && status !== undefined) || arguments[2] instanceof Set) status = notOptions(status, arguments, "survfitCoxph", ["confInt","confType","newdata: ..."], "status or options"); // generated: option-keys.mjs
     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_COXPH_KEYS_1, "survfitCoxph"); // generated: option-keys.mjs
     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptionChoice(status, "confType", SURVFIT_COXPH_CONF_TYPE_VALUES, "survfitCoxph"); // generated: option-keys.mjs
-    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "survfitCoxph", ["confInt","confType","robust"]); // generated: option-keys.mjs
+    if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "survfitCoxph", ["confInt","confType","robust"]); // generated: option-keys.mjs
     checkOptions(options, SURVFIT_COXPH_KEYS_3, "survfitCoxph"); // generated: option-keys.mjs
     checkOptions(nestedOptions(options, "control"), SURVFIT_COXPH_CONTROL_KEYS, "survfitCoxph", "control"); // generated: option-keys.mjs
     checkOptionChoice(options, "confType", SURVFIT_COXPH_CONF_TYPE_VALUES, "survfitCoxph"); // generated: option-keys.mjs

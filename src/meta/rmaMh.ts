@@ -352,7 +352,7 @@ function finish(fit: Omit<RmaMhResult, "zval" | "pval" | "ci.lb" | "ci.ub" | "QE
  * @category Meta-analysis
  */
 export function rmaMh(options: RmaMhOptions): RmaMhResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "rmaMh", ["add","measure","correct"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "rmaMh", ["add","measure","correct"]); // generated: option-keys.mjs
   checkOptions(options, RMA_MH_KEYS, "rmaMh"); // generated: option-keys.mjs
   options = naOptions(options, ["x1i", "t1i", "x2i", "t2i", "ai", "bi", "ci", "di", "n1i", "n2i", "add"]); // generated: na-normalize.mjs
   const measure = options.measure ?? "OR";
@@ -465,7 +465,7 @@ export function rmaMh(options: RmaMhOptions): RmaMhResult {
  * @category Meta-analysis
  */
 export function rmaPeto(options: RmaPetoOptions): RmaMhResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "rmaPeto", ["add","to","drop00"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "rmaPeto", ["add","to","drop00"]); // generated: option-keys.mjs
   checkOptions(options, RMA_PETO_KEYS, "rmaPeto"); // generated: option-keys.mjs
   options = naOptions(options, ["ai", "bi", "ci", "di", "n1i", "n2i", "add"]); // generated: na-normalize.mjs
   const p = prepare("PETO", options);
@@ -618,7 +618,7 @@ export function leave1outRmaMh(fit: RmaMhResult): RmaMhStepsResult {
  * @category Meta-analysis
  */
 export function cumulRmaMh(fit: RmaMhResult, options: CumulRmaMhOptions = {}): RmaMhStepsResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cumulRmaMh", ["order: ...","order: ...","order: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cumulRmaMh", ["order: ...","order: ...","order: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUMUL_RMA_MH_KEYS, "cumulRmaMh"); // generated: option-keys.mjs
   options = naOptions(options, ["order"]); // generated: na-normalize.mjs
   checkOptions(options, ["order"] as const, "cumulRmaMh");

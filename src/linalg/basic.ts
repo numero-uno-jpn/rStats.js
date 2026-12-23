@@ -169,7 +169,7 @@ export function backsolve(r: MatrixInput, x: MatrixInput, options?: BacksolveOpt
  */
 export function backsolve(r: MatrixInput, x: VectorOrMatrix, options?: BacksolveOptions): number[] | number[][];
 export function backsolve(r: MatrixInput, x: VectorOrMatrix, options: BacksolveOptions = {}): number[] | number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "backsolve", ["k","k: ...","upperTri"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "backsolve", ["k","k: ...","upperTri"]); // generated: option-keys.mjs
   checkOptions(options, BACKSOLVE_KEYS, "backsolve"); // generated: option-keys.mjs
   r = naNumbers(r); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -214,7 +214,7 @@ export function forwardsolve(l: MatrixInput, x: MatrixInput, options?: Backsolve
  */
 export function forwardsolve(l: MatrixInput, x: VectorOrMatrix, options?: BacksolveOptions): number[] | number[][];
 export function forwardsolve(l: MatrixInput, x: VectorOrMatrix, options: BacksolveOptions = {}): number[] | number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "forwardsolve", ["k","k: ...","upperTri"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "forwardsolve", ["k","k: ...","upperTri"]); // generated: option-keys.mjs
   checkOptions(options, FORWARDSOLVE_KEYS, "forwardsolve"); // generated: option-keys.mjs
   l = naNumbers(l); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

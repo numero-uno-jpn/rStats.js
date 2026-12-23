@@ -47,7 +47,7 @@ const RARCSINE_KEYS = ["a", "b"] as const;
  * @category Random numbers
  */
 export function rinvgamma(n: number, alpha: Vectorizable, options: { /** Scale parameter. Default `1`. */ beta?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rinvgamma", ["beta","beta: ...","beta: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rinvgamma", ["beta","beta: ...","beta: ..."]); // generated: option-keys.mjs
   checkOptions(options, RINVGAMMA_KEYS, "rinvgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   alpha = naVectorized(alpha); // generated: na-normalize.mjs
@@ -105,7 +105,7 @@ export function rkumar(n: number, a: Vectorizable, b: Vectorizable): number[] {
  * @category Random numbers
  */
 export function rpareto(n: number, options: { /** Positive shape parameter. Default `1`. */ a?: Vectorizable; /** Positive scale parameter: the lower end of the support. Default `1`. */ b?: Vectorizable } = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rpareto", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rpareto", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
   checkOptions(options, RPARETO_KEYS, "rpareto"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["a", "b"], ["a", "b"]); // generated: na-normalize.mjs
@@ -134,7 +134,7 @@ export function rpareto(n: number, options: { /** Positive shape parameter. Defa
  * @category Random numbers
  */
 export function rtriang(n: number, options: { /** Lower endpoint of the support. Default `-1`. */ a?: Vectorizable; /** Upper endpoint of the support. Default `1`. */ b?: Vectorizable; /** Mode of the distribution. Default: the midpoint of `a` and `b`. */ c?: Vectorizable } = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rtriang", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rtriang", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
   checkOptions(options, RTRIANG_KEYS, "rtriang"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["a", "b", "c"], ["a", "b", "c"]); // generated: na-normalize.mjs
@@ -170,7 +170,7 @@ export function rtriang(n: number, options: { /** Lower endpoint of the support.
  * @category Random numbers
  */
 export function rlaplace(n: number, options: { /** Location parameter. Default `0`. */ mu?: Vectorizable; /** Positive scale parameter. Default `1`. */ sigma?: Vectorizable } = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rlaplace", ["mu","mu: ...","mu: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rlaplace", ["mu","mu: ...","mu: ..."]); // generated: option-keys.mjs
   checkOptions(options, RLAPLACE_KEYS, "rlaplace"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["mu", "sigma"], ["mu", "sigma"]); // generated: na-normalize.mjs
@@ -203,7 +203,7 @@ export function rlaplace(n: number, options: { /** Location parameter. Default `
  * @category Random numbers
  */
 export function rarcsine(n: number, options: { /** Lower endpoint of the support interval. */ a?: Vectorizable; /** Upper endpoint of the support interval. */ b?: Vectorizable } = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rarcsine", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rarcsine", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
   checkOptions(options, RARCSINE_KEYS, "rarcsine"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["a", "b"], ["a", "b"]); // generated: na-normalize.mjs

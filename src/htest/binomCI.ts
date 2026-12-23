@@ -256,7 +256,7 @@ function midpLimit(x: number, n: number, alpha: number, upper: boolean): number 
  * @category Hypothesis tests
  */
 export function binomCI(x: number, n: number, options: BinomCIOptions = {}): BinomCIResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "binomCI", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "binomCI", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_CI_KEYS, "binomCI"); // generated: option-keys.mjs
   x = naNumber(x); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs

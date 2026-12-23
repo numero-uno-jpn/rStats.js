@@ -150,7 +150,7 @@ export function dgeom<T extends Vectorizable>(x: T, prob: number, options?: Dens
 /** @hidden */
 export function dgeom<T extends Vectorizable>(x: T, prob: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dgeom(x: Vectorizable, prob: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dgeom", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dgeom", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DGEOM_KEYS, "dgeom"); // generated: option-keys.mjs
   return recycleDpq(dgeomScalar, x, [prob], options);
 }
@@ -184,7 +184,7 @@ export function pgeom<T extends Vectorizable>(q: T, prob: number, options?: Tail
 /** @hidden */
 export function pgeom<T extends Vectorizable>(q: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pgeom(q: Vectorizable, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pgeom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pgeom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PGEOM_KEYS, "pgeom"); // generated: option-keys.mjs
   return recycleDpq(pgeomScalar, q, [prob], options);
 }
@@ -218,7 +218,7 @@ export function qgeom<T extends Vectorizable>(p: T, prob: number, options?: Tail
 /** @hidden */
 export function qgeom<T extends Vectorizable>(p: T, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qgeom(p: Vectorizable, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qgeom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qgeom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QGEOM_KEYS, "qgeom"); // generated: option-keys.mjs
   return recycleDpq(qgeomScalar, p, [prob], options);
 }

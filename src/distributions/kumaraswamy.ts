@@ -140,7 +140,7 @@ export function dkumar<T extends Vectorizable>(x: T, a: number, b: number, optio
 /** @hidden */
 export function dkumar<T extends Vectorizable>(x: T, a: RecycledParam, b: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dkumar(x: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "dkumar", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "dkumar", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DKUMAR_KEYS, "dkumar"); // generated: option-keys.mjs
   return recycleDpq(dkumarScalar, x, [a, b], options);
 }
@@ -174,7 +174,7 @@ export function pkumar<T extends Vectorizable>(q: T, a: number, b: number, optio
 /** @hidden */
 export function pkumar<T extends Vectorizable>(q: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pkumar(q: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "pkumar", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "pkumar", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PKUMAR_KEYS, "pkumar"); // generated: option-keys.mjs
   return recycleDpq(pkumarScalar, q, [a, b], options);
 }
@@ -208,7 +208,7 @@ export function qkumar<T extends Vectorizable>(p: T, a: number, b: number, optio
 /** @hidden */
 export function qkumar<T extends Vectorizable>(p: T, a: RecycledParam, b: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qkumar(p: Vectorizable, a: RecycledParam, b: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "qkumar", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "qkumar", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QKUMAR_KEYS, "qkumar"); // generated: option-keys.mjs
   return recycleDpq(qkumarScalar, p, [a, b], options);
 }

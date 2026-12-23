@@ -86,6 +86,8 @@ export function isCallbackCall(all: ArrayLike<unknown>): boolean {
  * with a colon is written as it is. `argument` is the name of the argument where the position is not only the options
  * (data in another form of the call).
  *
+ * null in the place of the options is no options, {}.
+ *
  * A value that is let through comes back as {}, or as undefined with `argument`, which the generated line assigns: the
  * function behaves as without it, and what it passes its arguments on to is not given the value.
  */
@@ -95,6 +97,8 @@ export function notOptions<T>(value: T, next: unknown, fnName: string, examples:
     passedSets.set(set, fnName);
     return (argument === undefined ? {} : undefined) as T;
   }
+  // (options given as null: none, as undefined)
+  if (value === null && argument === undefined) return {} as T;
   const kinds = ["number", "string", "boolean"];
   const kind = typeof value;
   const at = kinds.indexOf(kind);

@@ -112,7 +112,7 @@ export function ksTest(
   y: Sample | ((q: number) => number) | DataFrame,
   options: KsTestOptions = {},
 ): KsTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ksTest", ["naAction: ...","alternative","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ksTest", ["naAction: ...","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, KS_TEST_KEYS, "ksTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", KS_TEST_NA_ACTION_VALUES, "ksTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -122,7 +122,7 @@ export function ksTest(
     return withLevelsKeyWarnings("ksTest", attachUsage(ksTest(d.x, d.y, withoutLevels(options, "ksTest", true)), usage), options.levels, y as DataFrame);
   }
   checkSample(x, "x", 'give a numeric sample or a distribution function: ksTest(x, y), or ksTest("y ~ g", data)');
-  if (typeof y !== "function") checkSample(y, "y", "give a numeric sample or a distribution function");
+  if (typeof y !== "function") checkSample(y, "y", "give a numeric sample or a distribution function (the function itself, as (q) => pnorm(q), not its name)");
   withoutLevels(options, "ksTest", false);
   const usage = typeof y === "function" ? new Usage("row", x.length) : Usage.ofSamples("row", { x: x.length, y: (y as Sample).length });
   const xs = sortNumbers(keptValues(x, typeof y === "function" ? usage : usage.sample("x"), "x"));

@@ -138,7 +138,7 @@ interface PpTestOptions {
  * @category Time series
  */
 export function adfTest(x: readonly number[], options: AdfTestOptions = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "adfTest", ["k","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "adfTest", ["k","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, ADF_TEST_KEYS, "adfTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(finite(x, "adfTest"))); const k = options.k ?? Math.trunc((y.length - 1) ** (1 / 3));
@@ -181,7 +181,7 @@ function kpssMissing(y: readonly number[], type: "level" | "trend", lag: number)
  * @category Time series
  */
 export function kpssTest(x: readonly number[], options: KpssTestOptions = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "kpssTest", ["null: ...","null","lshort"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "kpssTest", ["null: ...","null","lshort"]); // generated: option-keys.mjs
   checkOptions(options, KPSS_TEST_KEYS, "kpssTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const y = standardise(centred(tsInput(x, "kpssTest", { missing: "allow", minLength: 2 }))); const n = y.length; const type = matchChoice(options.null, ["Level", "Trend"] as const, "null") === "Trend" ? "trend" : "level";
@@ -215,7 +215,7 @@ export function kpssTest(x: readonly number[], options: KpssTestOptions = {}): T
  * @category Time series
  */
 export function ppTest(x: readonly number[], options: PpTestOptions = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ppTest", ["alternative: ...","alternative","lshort"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ppTest", ["alternative: ...","alternative","lshort"]); // generated: option-keys.mjs
   checkOptions(options, PP_TEST_KEYS, "ppTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // one missing value at the end is accepted, as tseries' (1.47.0, D1443): the regression leaves out its row, and n (in
@@ -283,7 +283,7 @@ interface TerasvirtaTestOptions {
  * @category Time series
  */
 export function poTest(x: readonly (readonly number[])[], options: PoTestOptions = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "poTest", ["demean: ...","demean: ...","demean"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "poTest", ["demean: ...","demean: ...","demean"]); // generated: option-keys.mjs
   checkOptions(options, PO_TEST_KEYS, "poTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const X1 = x.map((r) => finite(r, "poTest")); const n = X1.length; const k = X1[0]?.length ?? 0;
@@ -339,7 +339,7 @@ export function jarqueBeraTest(x: readonly number[]): TseriesTest {
  * @category Time series
  */
 export function runsTest(x: readonly (boolean | number | string)[], options: { /** Alternative hypothesis: `"two.sided"` (default), `"less"`, or `"greater"`. */ alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "runsTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "runsTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, RUNS_TEST_KEYS, "runsTest"); // generated: option-keys.mjs
   x = naLabels(x); // generated: na-normalize.mjs
   // (tseries' error for missing values; experiments/fuzz1351-timeseries-urtest.json)
@@ -393,7 +393,7 @@ function nonlinearityResult(n: number, m: number, df: number, ssr0: number, ssr1
  * @category Time series
  */
 export function terasvirtaTest(x: readonly number[], options: TerasvirtaTestOptions = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "terasvirtaTest", ["lag","type","scale"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "terasvirtaTest", ["lag","type","scale"]); // generated: option-keys.mjs
   checkOptions(options, TERASVIRTA_TEST_KEYS, "terasvirtaTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", TERASVIRTA_TEST_TYPE_VALUES, "terasvirtaTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -450,7 +450,7 @@ interface WhiteTestOptions {
  * @category Time series
  */
 export function whiteTest(x: readonly number[], options: WhiteTestOptions = {}): TseriesTest {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "whiteTest", ["lag","type","scale"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "whiteTest", ["lag","type","scale"]); // generated: option-keys.mjs
   checkOptions(options, WHITE_TEST_KEYS, "whiteTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", WHITE_TEST_TYPE_VALUES, "whiteTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

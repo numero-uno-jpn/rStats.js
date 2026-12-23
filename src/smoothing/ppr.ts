@@ -153,7 +153,7 @@ export function ppr(x: readonly (readonly number[])[], y: readonly number[], opt
  */
 export function ppr(formula: string, data: DataFrame, options: PprOptions): PprResult;
 export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly number[] | DataFrame, options: PprOptions): PprResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ppr", ["nterms","smMethod","nterms: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ppr", ["nterms","smMethod","nterms: ..."]); // generated: option-keys.mjs
   checkOptions(options, PPR_KEYS, "ppr"); // generated: option-keys.mjs
   xIn = naNumbers(xIn); // generated: na-normalize.mjs
   yIn = naNumbers(yIn); // generated: na-normalize.mjs

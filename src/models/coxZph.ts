@@ -180,7 +180,7 @@ function transformTimes(
  * @category Survival analysis
  */
 export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "coxZph", ["transform: ...","transform","terms"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "coxZph", ["transform: ...","transform","terms"]); // generated: option-keys.mjs
   checkOptions(options, COX_ZPH_KEYS, "coxZph"); // generated: option-keys.mjs
   options = naOptions(options, ["terms"]); // generated: na-normalize.mjs
   checkOptions(options, COX_ZPH_KEYS, "coxZph");

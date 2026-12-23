@@ -589,7 +589,7 @@ function tostCore(
  * @category Hypothesis tests
  */
 export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
   checkOptions(options, T_TOST_KEYS, "tTOST"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -683,7 +683,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
 export function tsumTOST(stats: TsumTOSTStatistics, options: TTOSTOptions = {}): TTOSTResult {
   if (typeof stats !== "object" && stats !== undefined) notOptions(stats, options, "tsumTOST", ["m1","m1: ...","m1: ..."], "stats"); // generated: option-keys.mjs
   checkOptions(stats, TSUM_TOST_KEYS_0, "tsumTOST"); // generated: option-keys.mjs
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsumTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "tsumTOST", ["eqb","hypothesis","paired"]); // generated: option-keys.mjs
   checkOptions(options, TSUM_TOST_KEYS_1, "tsumTOST"); // generated: option-keys.mjs
   options = naOptions(options, ["eqb"]); // generated: na-normalize.mjs
   const s = settingsOf(options);

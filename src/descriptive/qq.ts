@@ -41,7 +41,7 @@ export interface PpointsOptions {
  * @category Descriptive statistics
  */
 export function ppoints(n: number | Sample, options: PpointsOptions = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ppoints", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ppoints", ["a","a: ...","a: ..."]); // generated: option-keys.mjs
   checkOptions(options, PPOINTS_KEYS, "ppoints"); // generated: option-keys.mjs
   n = naVectorized(n); // generated: na-normalize.mjs
   // as R: an array of one value is the count itself (length(n) > 1 decides)
@@ -132,7 +132,7 @@ export function qqline(y: Sample, options: QqlineOptions = {}): {
   /** The slope of the line. */
   slope: number;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qqline", ["qtype","probs: ...","datax"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qqline", ["qtype","probs: ...","datax"]); // generated: option-keys.mjs
   checkOptions(options, QQLINE_KEYS, "qqline"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["probs"]); // generated: na-normalize.mjs

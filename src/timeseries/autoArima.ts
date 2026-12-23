@@ -151,7 +151,7 @@ function differencePolynomial(d: number, D: number, m: number): number[] {
  * @category Time series
  */
 export function autoArima(y: readonly number[], options: AutoArimaOptions = {}): AutoArimaResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "autoArima", ["frequency","ic","stationary"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "autoArima", ["frequency","ic","stationary"]); // generated: option-keys.mjs
   checkOptions(options, AUTO_ARIMA_KEYS, "autoArima"); // generated: option-keys.mjs
   checkOptionChoice(options, "ic", AUTO_ARIMA_IC_VALUES, "autoArima", []); // generated: option-keys.mjs
   checkOptionChoice(options, "seasonalTest", AUTO_ARIMA_SEASONAL_TEST_VALUES, "autoArima"); // generated: option-keys.mjs

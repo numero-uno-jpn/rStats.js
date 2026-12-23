@@ -1211,7 +1211,7 @@ export function glmnet(x: readonly (readonly number[])[], y: readonly (string | 
  */
 export function glmnet(x: readonly (readonly number[])[], y: readonly (string | number | boolean | null)[], options: GlmnetOptions & { family: "multinomial" }): GlmnetMultinomialResult;
 export function glmnet(x: readonly (readonly number[])[], y: readonly (number | string | boolean | null)[], options: GlmnetOptions = {}): GlmnetResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glmnet", ["alpha","family","standardize"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "glmnet", ["alpha","family","standardize"]); // generated: option-keys.mjs
   checkOptions(options, GLMNET_KEYS, "glmnet"); // generated: option-keys.mjs
   checkOptionChoice(options, "typeMultinomial", GLMNET_TYPE_MULTINOMIAL_VALUES, "glmnet"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -1333,7 +1333,7 @@ export function glmnetPredict(
 export function glmnetPredict(
   fit: GlmnetResult, newx: readonly (readonly number[])[], options: GlmnetPredictOptions = {},
 ): number[][] | number[][][] | string[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glmnetPredict", ["s","type","s: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "glmnetPredict", ["s","type","s: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLMNET_PREDICT_KEYS, "glmnetPredict"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", GLMNET_PREDICT_TYPE_VALUES, "glmnetPredict", ["link","response","class"]); // generated: option-keys.mjs
   newx = naNumbers(newx); // generated: na-normalize.mjs
@@ -1533,7 +1533,7 @@ export function cvGlmnet(x: readonly (readonly number[])[], y: readonly (string 
 export function cvGlmnet(
   x: readonly (readonly number[])[], y: readonly (number | string | boolean | null)[], options: CvGlmnetOptions,
 ): CvGlmnetResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cvGlmnet", ["alpha","typeMeasure","grouped"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cvGlmnet", ["alpha","typeMeasure","grouped"]); // generated: option-keys.mjs
   checkOptions(options, CV_GLMNET_KEYS, "cvGlmnet"); // generated: option-keys.mjs
   checkOptionChoice(options, "typeMeasure", CV_GLMNET_TYPE_MEASURE_VALUES, "cvGlmnet", ["auc","class"]); // generated: option-keys.mjs
   checkOptionChoice(options, "typeMultinomial", CV_GLMNET_TYPE_MULTINOMIAL_VALUES, "cvGlmnet"); // generated: option-keys.mjs

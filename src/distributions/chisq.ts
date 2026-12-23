@@ -46,7 +46,7 @@ export function dchisq<T extends Vectorizable>(x: T, df: number, options?: Densi
 /** @hidden */
 export function dchisq<T extends Vectorizable>(x: T, df: RecycledParam, options?: Recycled<DensityOptions & NoncentralOption>): RecycledOut<T>;
 export function dchisq(x: Vectorizable, df: RecycledParam, options: Recycled<DensityOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dchisq", ["ncp","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dchisq", ["ncp","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DCHISQ_KEYS, "dchisq"); // generated: option-keys.mjs
   return recycleDpq(dchisqScalar, x, [df], options);
 }
@@ -90,7 +90,7 @@ export function pchisq<T extends Vectorizable>(q: T, df: number, options?: TailO
 /** @hidden */
 export function pchisq<T extends Vectorizable>(q: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function pchisq(q: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pchisq", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pchisq", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PCHISQ_KEYS, "pchisq"); // generated: option-keys.mjs
   return recycleDpq(pchisqScalar, q, [df], options);
 }
@@ -133,7 +133,7 @@ export function qchisq<T extends Vectorizable>(p: T, df: number, options?: TailO
 /** @hidden */
 export function qchisq<T extends Vectorizable>(p: T, df: RecycledParam, options?: Recycled<TailOptions & NoncentralOption>): RecycledOut<T>;
 export function qchisq(p: Vectorizable, df: RecycledParam, options: Recycled<TailOptions & NoncentralOption> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qchisq", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qchisq", ["ncp","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QCHISQ_KEYS, "qchisq"); // generated: option-keys.mjs
   return recycleDpq(qchisqScalar, p, [df], options);
 }

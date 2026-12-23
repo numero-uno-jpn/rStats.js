@@ -196,7 +196,7 @@ export function dnorm<T extends Vectorizable>(x: T, options?: { mean?: number; s
 /** @hidden */
 export function dnorm<T extends Vectorizable>(x: T, options?: Recycled<{ mean?: number; sd?: number; log?: boolean }>): RecycledOut<T>;
 export function dnorm(x: Vectorizable, options: Recycled<{ mean?: number; sd?: number; log?: boolean }> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dnorm", ["mean","mean: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dnorm", ["mean","mean: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DNORM_KEYS, "dnorm"); // generated: option-keys.mjs
   return recycleDpq(dnormScalar, x, [], options);
 }
@@ -235,7 +235,7 @@ export function pnorm<T extends Vectorizable>(q: T, options?: NormalOptions): Ve
 /** @hidden */
 export function pnorm<T extends Vectorizable>(q: T, options?: Recycled<NormalOptions>): RecycledOut<T>;
 export function pnorm(q: Vectorizable, options: Recycled<NormalOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pnorm", ["mean","mean: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pnorm", ["mean","mean: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PNORM_KEYS, "pnorm"); // generated: option-keys.mjs
   return recycleDpq(pnormScalar, q, [], options);
 }
@@ -269,7 +269,7 @@ export function qnorm<T extends Vectorizable>(p: T, options?: NormalOptions): Ve
 /** @hidden */
 export function qnorm<T extends Vectorizable>(p: T, options?: Recycled<NormalOptions>): RecycledOut<T>;
 export function qnorm(p: Vectorizable, options: Recycled<NormalOptions> = {}): number | number[] | Float64Array {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qnorm", ["mean","mean: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qnorm", ["mean","mean: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QNORM_KEYS, "qnorm"); // generated: option-keys.mjs
   return recycleDpq(qnormScalar, p, [], options);
 }

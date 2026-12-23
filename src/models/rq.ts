@@ -823,7 +823,7 @@ function dualAtBound(x: readonly number[][], y: readonly number[], residual: rea
  * @category Regression
  */
 export function rq(formula: string, data: DataFrame, options: RqOptions = {}): RqResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rq", ["tau","method","tau: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rq", ["tau","method","tau: ..."]); // generated: option-keys.mjs
   checkOptions(options, RQ_KEYS, "rq"); // generated: option-keys.mjs
   options = naOptions(options, ["tau", "weights"]); // generated: na-normalize.mjs
   // the rows left out for a missing value are those not in the model frame (the rows of weight 0 are in it, but not in
@@ -969,6 +969,8 @@ export interface RqCoefficientSummary {
    * `-Infinity`, where R reports `-.Machine$double.xmax`.
    * With tied residuals the limit is the one the same path gives when the ties are taken apart by a very small noise (the
    * middle one of nine such paths, always the same ones), where the solution is unique whatever the order of the rows.
+   * With whole-number data the limits of y at tau and of -y at 1 - tau differ in 2 to 3 % of the data sets: the rule of
+   * quantreg that is followed takes the two directions of the test differently where its start is not unique.
    */
   lower?: number;
   /** Upper confidence limit of `se = "rank"`; an unbounded limit is `Infinity`, where R reports `.Machine$double.xmax`. */
@@ -1600,7 +1602,7 @@ function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly nu
  * @category Regression
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rqSummary", ["R","se","covariance"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "rqSummary", ["R","se","covariance"]); // generated: option-keys.mjs
   checkOptions(options, RQ_SUMMARY_KEYS, "rqSummary"); // generated: option-keys.mjs
   const model = fit.model;
   const requestedSe = options.se as string | undefined;
@@ -1669,7 +1671,7 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
  * @category Regression
  */
 export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: RqPredictOptions = {}): RqPredictResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rqPredictInterval", ["level","interval","interval: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rqPredictInterval", ["level","interval","interval: ..."]); // generated: option-keys.mjs
   checkOptions(options, RQ_PREDICT_INTERVAL_KEYS, "rqPredictInterval"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", RQ_PREDICT_INTERVAL_TYPE_VALUES, "rqPredictInterval", []); // generated: option-keys.mjs
   for (const key of Object.keys(options)) if (!["interval", "type", "level"].includes(key)) throw new TypeError("unused argument (" + key + ")");

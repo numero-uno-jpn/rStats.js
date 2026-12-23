@@ -114,7 +114,7 @@ export function psmirnov(q: number, sizes: readonly number[], options?: Psmirnov
  */
 export function psmirnov(q: readonly number[], sizes: readonly number[], options?: PsmirnovOptions): number[];
 export function psmirnov(q: number | readonly number[], sizes: readonly number[], options: PsmirnovOptions = {}): number | number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "psmirnov", ["B","alternative","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "psmirnov", ["B","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, PSMIRNOV_KEYS, "psmirnov"); // generated: option-keys.mjs
   q = naVectorized(q); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs
@@ -211,7 +211,7 @@ export function qsmirnov(p: number, sizes: readonly number[], options?: Qsmirnov
  */
 export function qsmirnov(p: readonly number[], sizes: readonly number[], options?: QsmirnovOptions): number[];
 export function qsmirnov(p: number | readonly number[], sizes: readonly number[], options: QsmirnovOptions = {}): number | number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qsmirnov", ["B","alternative","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qsmirnov", ["B","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, QSMIRNOV_KEYS, "qsmirnov"); // generated: option-keys.mjs
   p = naVectorized(p); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs
@@ -305,7 +305,7 @@ export interface RsmirnovOptions {
  * @category Random numbers
  */
 export function rsmirnov(n: number, sizes: readonly number[], options: RsmirnovOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rsmirnov", ["z: ...","alternative","z: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "rsmirnov", ["z: ...","alternative","z: ..."]); // generated: option-keys.mjs
   checkOptions(options, RSMIRNOV_KEYS, "rsmirnov"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs

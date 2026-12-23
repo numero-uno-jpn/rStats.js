@@ -251,7 +251,7 @@ function statRow(roots0: readonly number[], p: number, q: number, v: number, nam
  * @category Multivariate analysis
  */
 export function manova(formula: string, data: DataFrame, options: ManovaOptions = {}): ManovaFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "manova", ["tol","naAction","singularResiduals"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "manova", ["tol","naAction","singularResiduals"]); // generated: option-keys.mjs
   checkOptions(options, MANOVA_KEYS, "manova"); // generated: option-keys.mjs
   // ("" among the numbers of a column is a missing value, also in a response: 1.49.2)
   data = naLabelOptions(data, typeof data === "object" && data !== null ? Object.keys(data) : []);
@@ -354,7 +354,7 @@ function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}
  * @category Multivariate analysis
  */
 export function manovaSummary(fit: ManovaFit, options: ManovaSummaryOptions = {}): ManovaSummary {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "manovaSummary", ["tol","tol: ...","intercept"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "manovaSummary", ["tol","tol: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, MANOVA_SUMMARY_KEYS, "manovaSummary"); // generated: option-keys.mjs
   const tol = options.tol ?? 1e-7;
   if (!(Number.isFinite(tol) && tol >= 0)) throw new RangeError("'tol' must be a non-negative finite number");

@@ -149,7 +149,7 @@ const isNum = (v: unknown): v is number => typeof v === "number" && !Number.isNa
  * @category Effect sizes and power
  */
 export function selectionDesign(options: SelectionDesignOptions): SelectionDesignResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "selectionDesign", ["p","p: ...","p: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[1], "selectionDesign", ["p","p: ...","p: ..."]); // generated: option-keys.mjs
   checkOptions(options, SELECTION_DESIGN_KEYS, "selectionDesign"); // generated: option-keys.mjs
   const { p, D, k, n, nMax = 10000 } = options;
   need(isNum(p) && p >= 0 && p < 1, "'p' must be a probability in [0, 1)");

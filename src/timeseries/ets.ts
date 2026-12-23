@@ -613,7 +613,7 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
  * @param options See {@link EtsOptions}.
  */
 export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ets", ["frequency","model","damped"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ets", ["frequency","model","damped"]); // generated: option-keys.mjs
   checkOptions(options, ETS_KEYS, "ets"); // generated: option-keys.mjs
   checkOptionChoice(options, "optCrit", ETS_OPT_CRIT_VALUES, "ets", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -833,7 +833,7 @@ interface ForecastEtsOptions {
  * @category Time series
  */
 export function forecastEts(fit: EtsResult, options: ForecastEtsOptions = {}): EtsForecast {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "forecastEts", ["h","h: ...","biasadj"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "forecastEts", ["h","h: ...","biasadj"]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_ETS_KEYS, "forecastEts"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   // from the standardised fit when there is one (ets' fits), then back to the scale of the fit

@@ -105,7 +105,7 @@ export function dpois<T extends Vectorizable>(x: T, lambda: number, options?: De
 /** @hidden */
 export function dpois<T extends Vectorizable>(x: T, lambda: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dpois(x: Vectorizable, lambda: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dpois", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dpois", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DPOIS_KEYS, "dpois"); // generated: option-keys.mjs
   return recycleDpq(dpoisScalar, x, [lambda], options);
 }
@@ -139,7 +139,7 @@ export function ppois<T extends Vectorizable>(q: T, lambda: number, options?: Ta
 /** @hidden */
 export function ppois<T extends Vectorizable>(q: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function ppois(q: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ppois", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ppois", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PPOIS_KEYS, "ppois"); // generated: option-keys.mjs
   return recycleDpq(ppoisScalar, q, [lambda], options);
 }
@@ -173,7 +173,7 @@ export function qpois<T extends Vectorizable>(p: T, lambda: number, options?: Ta
 /** @hidden */
 export function qpois<T extends Vectorizable>(p: T, lambda: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qpois(p: Vectorizable, lambda: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qpois", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qpois", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QPOIS_KEYS, "qpois"); // generated: option-keys.mjs
   return recycleDpq(qpoisScalar, p, [lambda], options);
 }

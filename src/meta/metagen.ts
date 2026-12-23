@@ -379,7 +379,7 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
  * @category Meta-analysis
  */
 export function metagen(TE: readonly number[], seTE: readonly number[], options: MetagenOptions = {}): MetaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "metagen", ["level","sm","sm: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "metagen", ["level","sm","sm: ..."]); // generated: option-keys.mjs
   checkOptions(options, METAGEN_KEYS, "metagen"); // generated: option-keys.mjs
   TE = naNumbers(TE); // generated: na-normalize.mjs
   seTE = naNumbers(seTE); // generated: na-normalize.mjs

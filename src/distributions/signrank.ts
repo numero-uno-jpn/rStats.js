@@ -280,7 +280,7 @@ export function dsignrank<T extends Vectorizable>(x: T, n: number, options?: Den
 /** @hidden */
 export function dsignrank<T extends Vectorizable>(x: T, n: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dsignrank(x: Vectorizable, n: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dsignrank", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "dsignrank", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DSIGNRANK_KEYS, "dsignrank"); // generated: option-keys.mjs
   return recycleDpq(dsignrankScalar, x, [n], options);
 }
@@ -316,7 +316,7 @@ export function psignrank<T extends Vectorizable>(q: T, n: number, options?: Tai
 /** @hidden */
 export function psignrank<T extends Vectorizable>(q: T, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function psignrank(q: Vectorizable, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "psignrank", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "psignrank", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PSIGNRANK_KEYS, "psignrank"); // generated: option-keys.mjs
   return recycleDpq(psignrankScalar, q, [n], options);
 }
@@ -352,7 +352,7 @@ export function qsignrank<T extends Vectorizable>(p: T, n: number, options?: Tai
 /** @hidden */
 export function qsignrank<T extends Vectorizable>(p: T, n: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qsignrank(p: Vectorizable, n: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qsignrank", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qsignrank", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QSIGNRANK_KEYS, "qsignrank"); // generated: option-keys.mjs
   return recycleDpq(qsignrankScalar, p, [n], options);
 }

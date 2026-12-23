@@ -638,7 +638,7 @@ function annealing(s: Scaled, start: readonly number[], maxit: number, perTemper
  * @category Numerical methods
  */
 export function optimHess(par: readonly number[], fn: (par: number[]) => number, gr?: (par: number[]) => number[], control: OptimControl = {}): number[][] {
-  if (typeof control !== "object" && control !== undefined) control = notOptions(control, arguments[4], "optimHess", ["maxit","maxit: ...","maxit: ..."]); // generated: option-keys.mjs
+  if (control === null || (typeof control !== "object" && control !== undefined)) control = notOptions(control, arguments[4], "optimHess", ["maxit","maxit: ...","maxit: ..."]); // generated: option-keys.mjs
   checkOptions(control, OPTIM_HESS_KEYS, "optimHess", "control"); // generated: option-keys.mjs
   par = naNumbers(par); // generated: na-normalize.mjs
   const n = par.length;
@@ -719,7 +719,7 @@ const METHODS: readonly OptimMethod[] = ["Nelder-Mead", "BFGS", "CG", "L-BFGS-B"
  * @category Numerical methods
  */
 export function optim(par: readonly number[], fn: (par: number[]) => number, options: OptimOptions = {}): OptimResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "optim", ["lower","method","hessian"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "optim", ["lower","method","hessian"]); // generated: option-keys.mjs
   checkOptions(options, OPTIM_KEYS, "optim"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), OPTIM_CONTROL_KEYS, "optim", "control"); // generated: option-keys.mjs
   par = naNumbers(par); // generated: na-normalize.mjs

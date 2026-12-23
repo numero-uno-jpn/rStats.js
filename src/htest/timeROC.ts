@@ -711,7 +711,7 @@ export function aucInfluence(data: Data, at: AtTime, definition: "i" | "ii", exa
  * @category Survival analysis
  */
 export function timeROC(time: readonly number[], delta: readonly number[], marker: readonly number[], options: TimeROCOptions): TimeROCResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "timeROC", ["cause","weighting","iid"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "timeROC", ["cause","weighting","iid"]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROC_KEYS, "timeROC"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   delta = naNumbers(delta); // generated: na-normalize.mjs
@@ -868,7 +868,7 @@ function intervals(list: readonly { auc: number[]; iid: number[][]; sd: number[]
  * @category Survival analysis
  */
 export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOptions = {}): TimeROCConfintResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "timeROCConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "timeROCConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROCCONFINT_KEYS, "timeROCConfint"); // generated: option-keys.mjs
   // 1.44.3 (W5): a null level or nSim is a missing value, an error below (before: the default)
   const level = naNumber(options.level) ?? 0.95;
@@ -967,7 +967,7 @@ function comparison(x: { auc: number[]; iid: number[][] }, y: { auc: number[]; i
  * @category Survival analysis
  */
 export function timeROCCompare(x: TimeROCResult, y: TimeROCResult, options: TimeROCCompareOptions = {}): TimeROCCompareResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "timeROCCompare", ["adjusted: ...","adjusted: ...","adjusted"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "timeROCCompare", ["adjusted: ...","adjusted: ...","adjusted"]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROCCOMPARE_KEYS, "timeROCCompare"); // generated: option-keys.mjs
   // 1.44.3 (W5): a null adjusted is R's NA, an error (before: false)
   rejectNullOptions(options, ["adjusted"]);
@@ -1280,7 +1280,7 @@ export interface SeSpPPVNPVResult extends DataUsageResult {
  * @category Survival analysis
  */
 export function seSpPPVNPV(cutpoint: number, time: readonly number[], delta: readonly number[], marker: readonly number[], options: SeSpPPVNPVOptions): SeSpPPVNPVResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "seSpPPVNPV", ["cause","weighting","iid"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "seSpPPVNPV", ["cause","weighting","iid"]); // generated: option-keys.mjs
   checkOptions(options, SE_SP_PPVNPV_KEYS, "seSpPPVNPV"); // generated: option-keys.mjs
   cutpoint = naNumber(cutpoint); // generated: na-normalize.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
@@ -1402,7 +1402,7 @@ export interface TimeROCAucCurveResult extends DataUsageResult {
  * @category Survival analysis
  */
 export function timeROCAucCurve(fit: TimeROCResult, options: TimeROCAucCurveOptions = {}): TimeROCAucCurveResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "timeROCAucCurve", ["level","fp","fp: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "timeROCAucCurve", ["level","fp","fp: ..."]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROCAUC_CURVE_KEYS, "timeROCAucCurve"); // generated: option-keys.mjs
   // 1.44.3 (W5): a null fp, level or nSim is a missing value, an error below (before: the default)
   const which = naNumber(options.fp) ?? 2;
@@ -1451,7 +1451,7 @@ export interface TimeROCAucDiffResult extends DataUsageResult {
  * @category Survival analysis
  */
 export function timeROCAucDiff(x: TimeROCResult, y: TimeROCResult, options: Omit<TimeROCAucCurveOptions, "nSim"> = {}): TimeROCAucDiffResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "timeROCAucDiff", ["level","fp","level: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "timeROCAucDiff", ["level","fp","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROCAUC_DIFF_KEYS, "timeROCAucDiff"); // generated: option-keys.mjs
   // 1.44.3 (W5): a null fp or level is a missing value, an error below (before: the default)
   const which = naNumber(options.fp) ?? 2;
@@ -1654,7 +1654,7 @@ function nneSurvivals(time: readonly number[], status: readonly number[], marker
  * @category Survival analysis
  */
 export function survivalROC(time: readonly number[], status: readonly (number | string | boolean | null)[], marker: readonly number[], options: SurvivalROCOptions): SurvivalROCResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "survivalROC", ["predictTime","method","predictTime: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "survivalROC", ["predictTime","method","predictTime: ..."]); // generated: option-keys.mjs
   checkOptions(options, SURVIVAL_ROC_KEYS, "survivalROC"); // generated: option-keys.mjs
   checkOptionChoice(options, "window", SURVIVAL_ROC_WINDOW_VALUES, "survivalROC"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs

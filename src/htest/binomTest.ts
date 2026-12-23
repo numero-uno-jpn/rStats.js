@@ -114,7 +114,7 @@ export function binomTest(
 ): BinomTestResult {
   if (typeof n === "boolean" || arguments[2] instanceof Set) n = notOptions(n, arguments, "binomTest", ["p","alternative","p: ..."], "n"); // generated: option-keys.mjs
   checkOptions(n, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "binomTest", ["p","alternative","p: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "binomTest", ["p","alternative","p: ..."]); // generated: option-keys.mjs
   checkOptions(options, BINOM_TEST_KEYS, "binomTest"); // generated: option-keys.mjs
   x = naVectorized(x); // generated: na-normalize.mjs
   // 1.44.3 (U4): counts as strings gave "incorrect length of 'x'" or "'n' is required" (R: "non-numeric argument to mathematical function")

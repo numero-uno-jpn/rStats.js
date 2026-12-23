@@ -132,7 +132,7 @@ export function dbinom<T extends Vectorizable>(x: T, size: number, prob: number,
 /** @hidden */
 export function dbinom<T extends Vectorizable>(x: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<DensityOptions>): RecycledOut<T>;
 export function dbinom(x: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "dbinom", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "dbinom", ["log: ...","log: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DBINOM_KEYS, "dbinom"); // generated: option-keys.mjs
   return recycleDpq(dbinomScalar, x, [size, prob], options);
 }
@@ -173,7 +173,7 @@ export function pbinom<T extends Vectorizable>(q: T, size: number, prob: number,
 /** @hidden */
 export function pbinom<T extends Vectorizable>(q: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function pbinom(q: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "pbinom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "pbinom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PBINOM_KEYS, "pbinom"); // generated: option-keys.mjs
   return recycleDpq(pbinomScalar, q, [size, prob], options);
 }
@@ -214,7 +214,7 @@ export function qbinom<T extends Vectorizable>(p: T, size: number, prob: number,
 /** @hidden */
 export function qbinom<T extends Vectorizable>(p: T, size: RecycledParam, prob: RecycledParam, options?: Recycled<TailOptions>): RecycledOut<T>;
 export function qbinom(p: Vectorizable, size: RecycledParam, prob: RecycledParam, options: Recycled<TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "qbinom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "qbinom", ["lowerTail: ...","lowerTail: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QBINOM_KEYS, "qbinom"); // generated: option-keys.mjs
   return recycleDpq(qbinomScalar, p, [size, prob], options);
 }

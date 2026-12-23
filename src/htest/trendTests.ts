@@ -311,7 +311,7 @@ function tiedVariance(groupSizes: readonly number[], all: readonly number[]): nu
  * @category Hypothesis tests
  */
 export function jonckheereTest(x: Sample, g: readonly GroupLabel[], options: JonckheereTestOptions = {}): JonckheereTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "jonckheereTest", ["alternative: ...","alternative","exact"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "jonckheereTest", ["alternative: ...","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, JONCKHEERE_TEST_KEYS, "jonckheereTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   g = naLabels(g); // generated: na-normalize.mjs

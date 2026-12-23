@@ -582,7 +582,7 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
  * @category Distributions
  */
 export function pmvt(lower: readonly number[], upper: readonly number[], df: number, options: MvtOptions = {}): MvtProbability {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "pmvt", ["abseps","corr: ...","corr: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "pmvt", ["abseps","corr: ...","corr: ..."]); // generated: option-keys.mjs
   checkOptions(options, PMVT_KEYS, "pmvt"); // generated: option-keys.mjs
   lower = naNumbers(lower); // generated: na-normalize.mjs
   upper = naNumbers(upper); // generated: na-normalize.mjs
@@ -609,7 +609,7 @@ export function pmvt(lower: readonly number[], upper: readonly number[], df: num
  * @category Distributions
  */
 export function pmvnorm(lower: readonly number[], upper: readonly number[], options: MvtOptions = {}): MvtProbability {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pmvnorm", ["abseps","corr: ...","corr: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "pmvnorm", ["abseps","corr: ...","corr: ..."]); // generated: option-keys.mjs
   checkOptions(options, PMVNORM_KEYS, "pmvnorm"); // generated: option-keys.mjs
   lower = naNumbers(lower); // generated: na-normalize.mjs
   upper = naNumbers(upper); // generated: na-normalize.mjs
@@ -779,7 +779,7 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
  * @category Distributions
  */
 export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "qmvt", ["abseps","tail","tail: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "qmvt", ["abseps","tail","tail: ..."]); // generated: option-keys.mjs
   checkOptions(options, QMVT_KEYS, "qmvt"); // generated: option-keys.mjs
   checkOptionChoice(options, "tail", QMVT_TAIL_VALUES, "qmvt", []); // generated: option-keys.mjs
   p = naNumber(p); // generated: na-normalize.mjs
@@ -809,7 +809,7 @@ export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
  * @category Distributions
  */
 export function qmvnorm(p: number, options: QmvtOptions = {}): number {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qmvnorm", ["abseps","tail","tail: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qmvnorm", ["abseps","tail","tail: ..."]); // generated: option-keys.mjs
   checkOptions(options, QMVNORM_KEYS, "qmvnorm"); // generated: option-keys.mjs
   checkOptionChoice(options, "tail", QMVNORM_TAIL_VALUES, "qmvnorm", []); // generated: option-keys.mjs
   p = naNumber(p); // generated: na-normalize.mjs

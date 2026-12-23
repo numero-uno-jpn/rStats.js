@@ -239,7 +239,7 @@ export function cov(x: Sample | readonly (readonly number[])[] | DataFrame, y?: 
  {
    if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "cov", ["method: ...","method","method: ..."], "y or options"); // generated: option-keys.mjs
    if (isOptionsObject(y) && !isFrameArg(y)) checkOptions(y, COV_KEYS, "cov"); // generated: option-keys.mjs
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cov", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cov", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
    checkOptions(options, COV_KEYS, "cov"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    y = naNumbers(y); // generated: na-normalize.mjs
@@ -272,7 +272,7 @@ export function cor(x: Sample | readonly (readonly number[])[] | DataFrame, y?: 
  {
    if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "cor", ["method: ...","method","method: ..."], "y or options"); // generated: option-keys.mjs
    if (isOptionsObject(y) && !isFrameArg(y)) checkOptions(y, COR_KEYS, "cor"); // generated: option-keys.mjs
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cor", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cor", ["method: ...","method","method: ..."]); // generated: option-keys.mjs
    checkOptions(options, COR_KEYS, "cor"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    y = naNumbers(y); // generated: na-normalize.mjs

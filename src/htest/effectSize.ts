@@ -209,7 +209,7 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
  * @category Effect sizes and power
  */
 export function cohensD(x: Sample, y?: Sample, options: CohensDOptions = {}): CohensDResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cohensD", ["mu","alternative","pooledSd"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cohensD", ["mu","alternative","pooledSd"]); // generated: option-keys.mjs
   checkOptions(options, COHENS_D_KEYS, "cohensD"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -234,7 +234,7 @@ export function cohensD(x: Sample, y?: Sample, options: CohensDOptions = {}): Co
  * @category Effect sizes and power
  */
 export function hedgesG(x: Sample, y?: Sample, options: Omit<CohensDOptions, "adjust"> = {}): CohensDResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "hedgesG", ["mu","alternative","pooledSd"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "hedgesG", ["mu","alternative","pooledSd"]); // generated: option-keys.mjs
   checkOptions(options, HEDGES_G_KEYS, "hedgesG"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -612,7 +612,7 @@ function strataEffectSize(model: StrataModel, kind: Kind, options: EtaSquaredOpt
  * @category Effect sizes and power
  */
 export function etaSquared(model: AnovaEffectSizeModel, options: EtaSquaredOptions = {}): AnovaEffectSizeTable {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "etaSquared", ["ci","alternative","generalized"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "etaSquared", ["ci","alternative","generalized"]); // generated: option-keys.mjs
   checkOptions(options, ETA_SQUARED_KEYS, "etaSquared"); // generated: option-keys.mjs
   return reported("etaSquared", anovaEffectSize(model, "Eta2", options), model);
 }
@@ -633,7 +633,7 @@ export function etaSquared(model: AnovaEffectSizeModel, options: EtaSquaredOptio
  * @category Effect sizes and power
  */
 export function omegaSquared(model: AnovaEffectSizeModel, options: AnovaEffectSizeOptions = {}): AnovaEffectSizeTable {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "omegaSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "omegaSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
   checkOptions(options, OMEGA_SQUARED_KEYS, "omegaSquared"); // generated: option-keys.mjs
   return reported("omegaSquared", anovaEffectSize(model, "Omega2", options), model);
 }
@@ -654,7 +654,7 @@ export function omegaSquared(model: AnovaEffectSizeModel, options: AnovaEffectSi
  * @category Effect sizes and power
  */
 export function epsilonSquared(model: AnovaEffectSizeModel, options: AnovaEffectSizeOptions = {}): AnovaEffectSizeTable {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "epsilonSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "epsilonSquared", ["ci","alternative","partial"]); // generated: option-keys.mjs
   checkOptions(options, EPSILON_SQUARED_KEYS, "epsilonSquared"); // generated: option-keys.mjs
   return reported("epsilonSquared", anovaEffectSize(model, "Epsilon2", options), model);
 }

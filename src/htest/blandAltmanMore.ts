@@ -166,7 +166,7 @@ function line(a: readonly number[], v: readonly number[]): AgreementLine {
  * @category Agreement, reliability and factor analysis
  */
 export function blandAltmanRegression(x: Sample, y: Sample, options: BlandAltmanRegressionOptions = {}): BlandAltmanRegressionResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "blandAltmanRegression", ["two","mode","two: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "blandAltmanRegression", ["two","mode","two: ..."]); // generated: option-keys.mjs
   checkOptions(options, BLAND_ALTMAN_REGRESSION_KEYS, "blandAltmanRegression"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -434,7 +434,7 @@ export function blandAltmanRepeated(
   subject: readonly (string | number)[],
   options: BlandAltmanRepeatedOptions = {},
 ): BlandAltmanRepeatedResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "blandAltmanRepeated", ["two","method","trueValue: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "blandAltmanRepeated", ["two","method","trueValue: ..."]); // generated: option-keys.mjs
   checkOptions(options, BLAND_ALTMAN_REPEATED_KEYS, "blandAltmanRepeated"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

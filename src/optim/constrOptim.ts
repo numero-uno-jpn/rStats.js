@@ -81,7 +81,7 @@ export interface ConstrOptimResult extends OptimResult {
  * @category Numerical methods
  */
 export function constrOptim(theta: readonly number[], f: (theta: number[]) => number, ui: readonly (readonly number[])[], ci: readonly number[], options: ConstrOptimOptions = {}): ConstrOptimResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "constrOptim", ["mu","method","hessian"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[5], "constrOptim", ["mu","method","hessian"]); // generated: option-keys.mjs
   checkOptions(options, CONSTR_OPTIM_KEYS, "constrOptim"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), CONSTR_OPTIM_CONTROL_KEYS, "constrOptim", "control"); // generated: option-keys.mjs
   theta = naNumbers(theta); // generated: na-normalize.mjs

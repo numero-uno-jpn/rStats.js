@@ -166,7 +166,7 @@ function moments(v: readonly number[], w: readonly number[] | null, g: readonly 
  */
 export function balTab(tr: readonly (number | string | boolean | null)[],
   covariates: Readonly<Record<string, readonly number[] | readonly string[]>>, options: BalTabOptions = {}): BalTabResult {
-    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "balTab", ["match: ...","estimand","match: ..."]); // generated: option-keys.mjs
+    if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "balTab", ["match: ...","estimand","match: ..."]); // generated: option-keys.mjs
     checkOptions(options, BAL_TAB_KEYS, "balTab"); // generated: option-keys.mjs
     checkOptionChoice(options, "estimand", BAL_TAB_ESTIMAND_VALUES, "balTab", []); // generated: option-keys.mjs
     checkOptionChoice(options, "binary", BAL_TAB_BINARY_VALUES, "balTab", []); // generated: option-keys.mjs
@@ -338,7 +338,7 @@ export interface TableOneSmdOptions {
  */
 export function tableOneSmd(x: readonly (number | string | null)[], group: readonly (number | string | boolean)[],
   options: TableOneSmdOptions = {}): number {
-    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tableOneSmd", ["factor: ...","factor: ...","factor"]); // generated: option-keys.mjs
+    if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "tableOneSmd", ["factor: ...","factor: ...","factor"]); // generated: option-keys.mjs
     checkOptions(options, TABLE_ONE_SMD_KEYS, "tableOneSmd"); // generated: option-keys.mjs
     x = naLabels(x); // generated: na-normalize.mjs
     group = naLabels(group); // generated: na-normalize.mjs

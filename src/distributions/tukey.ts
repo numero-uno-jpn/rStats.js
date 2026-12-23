@@ -1057,7 +1057,7 @@ export function ptukey<T extends Vectorizable>(q: T, nmeans: number, df: number,
 /** @hidden */
 export function ptukey<T extends Vectorizable>(q: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
 export function ptukey(q: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "ptukey", ["nranges","nranges: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "ptukey", ["nranges","nranges: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PTUKEY_KEYS, "ptukey"); // generated: option-keys.mjs
   return recycleDpq(ptukeyScalar, q, [nmeans, df], options);
 }
@@ -1101,7 +1101,7 @@ export function qtukey<T extends Vectorizable>(p: T, nmeans: number, df: number,
 /** @hidden */
 export function qtukey<T extends Vectorizable>(p: T, nmeans: RecycledParam, df: RecycledParam, options?: Recycled<TukeyOptions>): RecycledOut<T>;
 export function qtukey(p: Vectorizable, nmeans: RecycledParam, df: RecycledParam, options: Recycled<TukeyOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "qtukey", ["nranges","nranges: ...","lowerTail"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[4], "qtukey", ["nranges","nranges: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QTUKEY_KEYS, "qtukey"); // generated: option-keys.mjs
   return recycleDpq(qtukeyScalar, p, [nmeans, df], options);
 }

@@ -512,7 +512,7 @@ export interface LmerSummary extends DataUsageResult {
  */
 export function lmerSummary(fit: LmerResult, options?: LmerSummaryOptions): LmerSummary {
   checkLmerOptions("lmerSummary", options, []);
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lmerSummary", ["ddf: ...","ddf","ddf: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "lmerSummary", ["ddf: ...","ddf","ddf: ..."]); // generated: option-keys.mjs
   checkOptions(options, LMER_SUMMARY_KEYS, "lmerSummary"); // generated: option-keys.mjs
   const ddf = ddfOption(options?.ddf, true);
   const internals = lmerInternals(fit);
@@ -697,7 +697,7 @@ export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (re
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT;
 export function lmerContest(fit: LmerResult, L: readonly number[] | readonly (readonly number[])[], options?: LmerContestOptions): LmerContestF | LmerContestT {
   checkLmerOptions("lmerContest", options, CONTEST_UNSUPPORTED);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "lmerContest", ["rhs","ddf","joint"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "lmerContest", ["rhs","ddf","joint"]); // generated: option-keys.mjs
   checkOptions(options, LMER_CONTEST_KEYS, "lmerContest"); // generated: option-keys.mjs
   L = naNumbers(L); // generated: na-normalize.mjs
   options = naOptions(options, ["rhs"]); // generated: na-normalize.mjs

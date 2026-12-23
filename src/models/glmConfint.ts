@@ -194,7 +194,7 @@ export function glmConfint(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "glmConfint", ["level","test","parm: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "glmConfint", ["level","test","parm: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLM_CONFINT_KEYS, "glmConfint"); // generated: option-keys.mjs
   options = naOptions(options, ["parm"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView); the limits scaled back

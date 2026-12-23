@@ -123,7 +123,7 @@ export function table(
   /** How often each value occurs. */
   counts: number[];
 } {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "table", ["useNA: ...","useNA","useNA: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "table", ["useNA: ...","useNA","useNA: ..."]); // generated: option-keys.mjs
   checkOptions(options, TABLE_KEYS, "table"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (descriptive2 G5): null is R's NA, which R's match.arg rejects
@@ -203,7 +203,7 @@ export interface CutOptions {
  */
 export function cut(x: Sample, breaks: number | readonly number[], options: CutOptions = {}): number[]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cut", ["right: ...","right: ...","right"]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cut", ["right: ...","right: ...","right"]); // generated: option-keys.mjs
    checkOptions(options, CUT_KEYS, "cut"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    breaks = naVectorized(breaks); // generated: na-normalize.mjs
@@ -324,7 +324,7 @@ export interface FindIntervalOptions {
  */
 export function findInterval(x: Sample, vec: readonly number[], options: FindIntervalOptions = {}): number[]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "findInterval", ["rightmostClosed: ...","rightmostClosed: ...","rightmostClosed"]); // generated: option-keys.mjs
+   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "findInterval", ["rightmostClosed: ...","rightmostClosed: ...","rightmostClosed"]); // generated: option-keys.mjs
    checkOptions(options, FIND_INTERVAL_KEYS, "findInterval"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
    vec = naNumbers(vec); // generated: na-normalize.mjs

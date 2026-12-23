@@ -99,7 +99,7 @@ function namesOrDefault(names: readonly string[] | undefined, p: number, prefix:
  * @category Multivariate analysis
  */
 export function cancor(x: VectorOrMatrix, y: VectorOrMatrix, options: CancorOptions = {}): CancorResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cancor", ["tol","xcenter: ...","xcenter"]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "cancor", ["tol","xcenter: ...","xcenter"]); // generated: option-keys.mjs
   checkOptions(options, CANCOR_KEYS, "cancor"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

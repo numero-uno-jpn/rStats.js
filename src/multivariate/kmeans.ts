@@ -287,7 +287,7 @@ export function kmeans(
   centersInput: number | readonly number[] | readonly (readonly number[])[],
   options: KmeansOptions = {},
 ): KmeansFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kmeans", ["iterMax","algorithm","algorithm: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "kmeans", ["iterMax","algorithm","algorithm: ..."]); // generated: option-keys.mjs
   checkOptions(options, KMEANS_KEYS, "kmeans"); // generated: option-keys.mjs
   centersInput = naVectorized(centersInput); // generated: na-normalize.mjs
   x = naLabels(x); // generated: na-normalize.mjs

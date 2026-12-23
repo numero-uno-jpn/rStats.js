@@ -278,7 +278,7 @@ function probabilities(x: readonly (readonly number[])[], coef: readonly (readon
  * ```
  */
 export function multinom(formula: string, data: DataFrame, options: MultinomOptions = {}): MultinomResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "multinom", ["decay","weights","weights: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "multinom", ["decay","weights","weights: ..."]); // generated: option-keys.mjs
   checkOptions(options, MULTINOM_KEYS, "multinom"); // generated: option-keys.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   return withNaAction(() => multinomFit(formula, data, withoutNaAction(options)), options, data, "multinom", undefined, (u) => formulaMissing(formula, data, u, options.weights));
@@ -581,7 +581,7 @@ export interface MultinomConfintResult extends DataUsageResult {
  * @category Regression
  */
 export function multinomConfint(fit: MultinomResult, options: MultinomConfintOptions = {}): MultinomConfintResult {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "multinomConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "multinomConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, MULTINOM_CONFINT_KEYS, "multinomConfint"); // generated: option-keys.mjs
   const { level = 0.95 } = options;
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be between 0 and 1");
@@ -619,7 +619,7 @@ export interface MultinomPredictOptions {
  * @category Regression
  */
 export function multinomPredict(fit: MultinomResult, options: MultinomPredictOptions = {}): (string | null)[] | number[][] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "multinomPredict", ["newdata: ...","type","newdata: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "multinomPredict", ["newdata: ...","type","newdata: ..."]); // generated: option-keys.mjs
   checkOptions(options, MULTINOM_PREDICT_KEYS, "multinomPredict"); // generated: option-keys.mjs
   const out = multinomPredictRows(fit, options);
   return (options as { newdata?: unknown } | undefined)?.newdata === undefined ? padOut(fit, out) : out;

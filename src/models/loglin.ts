@@ -270,7 +270,7 @@ function fitLoglin(t: Table, margins: number[][], start: number[], eps: number, 
  * @category Regression
  */
 export function loglin(table: ArrayTable | NestedTable, margin: readonly (readonly (string | number)[] | string | number)[], options: LoglinOptions = {}): LoglinResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "loglin", ["eps","start: ...","start: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "loglin", ["eps","start: ...","start: ..."]); // generated: option-keys.mjs
   checkOptions(options, LOGLIN_KEYS, "loglin"); // generated: option-keys.mjs
   options = naOptions(options, ["start"]); // generated: na-normalize.mjs
   const t = toTable(table);
@@ -349,7 +349,7 @@ export interface LoglmFrequencies {
  * @category Regression
  */
 export function loglm(formula: string, data: ArrayTable | NestedTable | DataFrame, options: LoglmOptions = {}): LoglmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "loglm", ["eps","start: ...","start: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "loglm", ["eps","start: ...","start: ..."]); // generated: option-keys.mjs
   checkOptions(options, LOGLM_KEYS, "loglm"); // generated: option-keys.mjs
   options = naOptions(options, ["start"]); // generated: na-normalize.mjs
   const isTable = Array.isArray(data) || (typeof (data as ArrayTable).dim === "object" && Array.isArray((data as ArrayTable).counts));
@@ -459,7 +459,7 @@ export interface LoglmResidualsOptions {
  * @category Regression
  */
 export function loglmResiduals(fit: LoglmResult, options: LoglmResidualsOptions = {}): number[] {
-  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "loglmResiduals", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "loglmResiduals", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, LOGLM_RESIDUALS_KEYS, "loglmResiduals"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", LOGLM_RESIDUALS_TYPE_VALUES, "loglmResiduals", []); // generated: option-keys.mjs
   const type = options.type ?? "deviance";

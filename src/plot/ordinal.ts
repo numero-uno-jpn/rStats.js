@@ -79,7 +79,7 @@ export interface OrdinalProbRow {
  * @category Plot data
  */
 export function ordinalProbData(fit: ClmResult | ClmmResult | PolrResult, variable: string, options: OrdinalProbDataOptions = {}) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ordinalProbData", ["n","type","at: ..."]); // generated: option-keys.mjs
+  if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "ordinalProbData", ["n","type","at: ..."]); // generated: option-keys.mjs
   checkOptions(options, ORDINAL_PROB_DATA_KEYS, "ordinalProbData"); // generated: option-keys.mjs
   const info = formulaInfoOf(fit);
   if (info?.data === undefined || info.rows === undefined) throw new TypeError("ordinalProbData: the first argument must be a fit of clm, clmm or polr");
