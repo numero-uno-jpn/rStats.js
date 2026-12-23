@@ -40,3 +40,6 @@ empty (existing test); unknownOptions (generated order in cusum, ewma). naNormal
 generated line (naNumbers(naNumber(x)), now naVectorized(x)): the searched text updated in the test. specLocales fails
 the same way at the base commit abc1aa87e (stale help of other changes): not this block's.
 An unintended full run (not light) was started by mistake before the records and stopped.
+
+End: experiments/dup1491/bits2.mjs (reg surv clm calls other, 7686 calls of the two fixture files) gives the same
+output, bit for bit, as the state before the block (no fixture call reaches a changed result).

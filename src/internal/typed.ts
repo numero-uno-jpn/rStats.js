@@ -19,17 +19,6 @@ export function float64Column<T>(x: T): T {
   return isTyped(x) && !(x instanceof Float64Array) ? (Float64Array.from(x) as T) : x;
 }
 
-/** A data frame with its typed columns as Float64Array (float64Column); itself when there is none to change */
-export function float64Columns<T>(data: T): T {
-  if (typeof data !== "object" || data === null || Array.isArray(data) || ArrayBuffer.isView(data)) return float64Column(data);
-  let out: Record<string, unknown> | undefined;
-  for (const [k, v] of Object.entries(data)) {
-    const w = float64Column(v);
-    if (w !== v) (out ??= { ...(data as Record<string, unknown>) })[k] = w;
-  }
-  return (out ?? data) as T;
-}
-
 /** A record of columns (covariates) with its typed columns as plain arrays; itself when there is none */
 export function plainColumns<T>(data: T): T {
   if (typeof data !== "object" || data === null || Array.isArray(data) || ArrayBuffer.isView(data)) return data;
