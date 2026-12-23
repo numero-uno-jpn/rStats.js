@@ -24,3 +24,11 @@ Scripts take a bundle of the source (bundle.sh). crit.mjs is an independent crit
 - lmer#484: x1 near 1e7 in the fixed effects, theta 0. R_X'R_X squares the condition of X: SE 53.838, 53.706 at the origin. X now in its orthogonal basis where a column is below 1e-4 outside the others.
 - lmer#294: the minimum is on the boundary, and the minimisation in the columns as given stopped at a variance of 4e-5^2 in one unit, 2e-3^2 in another; the df follow. The minimum on the orthogonal bases is now taken where it is lower by 1e-8 (before 1e-7 of the criterion), or equal and on the boundary where the other is not.
 - lmer#533: the same tolerance: the log likelihood was 1.4e-7 below the optimum in one unit. No numerical derivative was at fault.
+
+## Check
+
+- Tests: 239 files that name the functions, 4308 passed. typecheck, spec:validate, na-normalize --check, option-keys --dry-run: no fault. The new tests on the source before: 15 of 30 fail.
+- Tester, seeds 1-600 (lmer, coxph, survfit): lmer 0 unexplained (before 1), coxph#509 (standard errors 1.7e-286 for 0), checks without R 0 changed (before 4 of lmer).
+- Seeds 601-1000, new: 10 unexplained, none new with this block. lmer#908, #933, #949 and one more: R's degrees of freedom with a covariate far from 0 (0.34 for 34); ours do not change with the origin. lmer#693: the deviance falls without bound (s693.mjs), our error is right. coxph#805, #909, #884: R's curves are 1 or 0 where its hazard underflows, ours are the definition's (look2.mjs). coxph#709, #884: R's Wald test, as D0274. survfit#954: survdiff's df 0, R -1.
+- bits.mjs, the tester's data, seeds 1-1000: lmer 969 the same bits; of the other 31, 26 have a covariate far from 0 (standard errors by up to 0.3 %), 2 are the better optima (9, 434). Curves of coxph 995 the same bits.
+- times.txt: old and new side by side on a busy machine.

@@ -3,3 +3,4 @@
 - lmer, a covariate of the fixed effects far from 0 (a mean of 1e4 standard deviations and more) without a random slope on it: the standard errors and the log likelihood lost digits (0.25 % and 2.5e-3 at 1e7); now those at the origin.
 - lmer, a random-effects variance next to 0: whether it was 0 or 1e-10 of the others depended on the unit of the response, and the degrees of freedom of lmerSummary with it (0.628, 0.622, 0.626); now 0 in every unit.
 - survfit, survfitCoxph of a Cox model: NaN where the baseline hazard under- or overflows but its product with exp(x'b) does not (one row far from the others with a large coefficient); now the product, for the curves, standard errors, limits and medians, with and without newdata.
+- survfit, survfitCoxph with newdata: where the variance of the cumulative hazard underflowed, the standard errors were 0 (coxph#909: 0, now 0.0202, 0.0343, ...).
