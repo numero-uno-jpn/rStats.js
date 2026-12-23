@@ -488,6 +488,11 @@ export function orthes(H: Mat, V: Mat): void {
   }
 }
 
+/** 1, or for a size below 2^-400 the power of 2 that brings it to 1 */
+function tinyScale(size: number): number {
+  return size < 2 ** -400 && size > 0 ? 2 ** Math.min(1000, -Math.floor(Math.log2(size))) : 1;
+}
+
 /** Complex division (xr + i xi) / (yr + i yi) (Smith's method) */
 function cdiv(xr: number, xi: number, yr: number, yi: number): [number, number] {
   if (Math.abs(yr) > Math.abs(yi)) {
@@ -548,10 +553,13 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
       iter = 0;
     } else if (l === n - 1) {
       // Two eigenvalues found
-      w = H[at(n, n - 1)]! * H[at(n - 1, n)]!;
       p = (H[at(n - 1, n - 1)]! - H[at(n, n)]!) / 2;
-      q = p * p + w;
-      z = Math.sqrt(Math.abs(q));
+      // (the products of a block far below 1 underflowed: its eigenvalues came from q = 0; they are formed from the
+      // entries multiplied by a power of 2, sc = 1 in the ordinary range)
+      const sc = tinyScale(Math.max(Math.abs(p), Math.abs(H[at(n, n - 1)]!), Math.abs(H[at(n - 1, n)]!)));
+      w = H[at(n, n - 1)]! * sc * (H[at(n - 1, n)]! * sc);
+      q = p * sc * (p * sc) + w;
+      z = Math.sqrt(Math.abs(q)) / sc;
       H[at(n, n)] = H[at(n, n)]! + exshift;
       H[at(n - 1, n - 1)] = H[at(n - 1, n - 1)]! + exshift;
       x = H[at(n, n)]!;
@@ -560,7 +568,7 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
         z = p >= 0 ? p + z : p - z;
         d[n - 1] = x + z;
         d[n] = d[n - 1]!;
-        if (z !== 0) d[n] = x - w / z;
+        if (z !== 0) d[n] = x - w / (z * sc) / sc;
         e[n - 1] = 0;
         e[n] = 0;
         x = H[at(n, n - 1)]!;
@@ -599,9 +607,13 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
       x = H[at(n, n)]!;
       y = 0;
       w = 0;
+      // w = wf wa wb, kept as its factors for the scaled products below
+      let wa = 0, wb = 0, wf = 1;
       if (l < n) {
         y = H[at(n - 1, n - 1)]!;
-        w = H[at(n, n - 1)]! * H[at(n - 1, n)]!;
+        wa = H[at(n, n - 1)]!;
+        wb = H[at(n - 1, n)]!;
+        w = wa * wb;
       }
       // Wilkinson's exceptional shift
       if (iter === 10) {
@@ -610,6 +622,8 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
         s = Math.abs(H[at(n, n - 1)]!) + Math.abs(H[at(n - 1, n - 2)]!);
         x = y = 0.75 * s;
         w = -0.4375 * s * s;
+        wf = -0.4375;
+        wa = wb = s;
       }
       // MATLAB's exceptional shift
       if (iter === 30) {
@@ -622,6 +636,8 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
           for (let i = low; i <= n; i++) H[at(i, i)]! -= s;
           exshift += s;
           x = y = w = 0.964;
+          wf = 0.964;
+          wa = wb = 1;
         }
       }
       iter++;
@@ -630,11 +646,14 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
       let m = n - 2;
       while (m >= l) {
         z = H[at(m, m)]!;
-        r = x - z;
-        s = y - z;
-        p = (r * s - w) / H[at(m + 1, m)]! + H[at(m, m + 1)]!;
-        q = H[at(m + 1, m + 1)]! - z - r - s;
-        r = H[at(m + 2, m + 1)]!;
+        // (p, q, r are used only up to a factor: where the entries are tiny, they are formed from the entries times a
+        // power of 2, so that r s and w do not underflow and the iteration converges for a strongly graded matrix)
+        const sc = tinyScale(Math.max(Math.abs(x), Math.abs(y), Math.abs(z), Math.abs(H[at(m + 1, m)]!), Math.abs(wa), Math.abs(wb)));
+        r = x * sc - z * sc;
+        s = y * sc - z * sc;
+        p = (r * s - (sc === 1 ? w : wf * (wa * sc) * (wb * sc))) / (H[at(m + 1, m)]! * sc) + H[at(m, m + 1)]! * sc;
+        q = H[at(m + 1, m + 1)]! * sc - z * sc - r - s;
+        r = H[at(m + 2, m + 1)]! * sc;
         s = Math.abs(p) + Math.abs(q) + Math.abs(r);
         p /= s;
         q /= s;

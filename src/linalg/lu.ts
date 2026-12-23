@@ -183,7 +183,10 @@ export function prcomp(x: MatrixInput, options: PrcompOptions = {}): PrcompResul
   if (!z.every((r) => r.every(Number.isFinite))) {
     kz = Math.floor(Math.log2(maxOf(x.flatMap((r) => Array.from(r, Math.abs)))));
     const c = sc.center ?? new Array<number>(p).fill(0);
-    z = x.map((r) => Array.from(r, (v, j) => ldexp(v, -kz) - ldexp(c[j]!, -kz)));
+    // (divided by the scale as scaleColumns does: a given scale of 0 or NaN, which gives no finite data, was dropped here
+    // and the columns decomposed unscaled; now svd refuses the values that are not finite)
+    const d = sc.scale;
+    z = x.map((r) => Array.from(r, (v, j) => (ldexp(v, -kz) - ldexp(c[j]!, -kz)) / (d === undefined ? 1 : d[j]!)));
   }
   // the singular values as d 2^s (they can overflow where the data do not)
   const s = svdScaled(z, { nu: 0 });

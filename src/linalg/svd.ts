@@ -121,7 +121,12 @@ function decompose(A: Mat, nu: number, nv: number): { d: Float64Array; u?: Mat; 
   const n = A.nrow;
   const p = A.ncol;
   const d = new Float64Array(p);
-  if (p === 0) return { d, u: newMat(n, n), v: newMat(0, 0) };
+  if (p === 0) {
+    // no column to decompose: u is any orthogonal basis of the rows' space, the identity
+    const u = newMat(n, n);
+    for (let j = 0; j < n; j++) u.data[j + j * n] = 1;
+    return { d, u, v: newMat(0, 0) };
+  }
   const a = { nrow: n, ncol: p, data: A.data.slice() };
   const e = new Float64Array(p); // e[i] is the superdiagonal between d[i-1] and d[i] (e[0] = 0)
   const tauL = new Float64Array(p);

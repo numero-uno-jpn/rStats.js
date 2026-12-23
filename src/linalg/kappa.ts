@@ -100,12 +100,16 @@ export function kappa(z: MatrixInput, options: KappaOptions = {}): number {
   // solve, as in R, instead of the entry 1e-200 becoming 0)
   const zm0 = toMat(z);
   let zm = zm0;
+  let by = 0; // zm = z / 2^by
   if (zm0.data.every(Number.isFinite)) {
     // (brought near 1, not only down to 2^256 as in the decompositions (decompositionExponent): LINPACK's triangular
     // estimate depends on the scale, and kept its values for the matrices it already scaled)
     const e = rangeExponent(zm0.data);
     const scaled = e === 0 ? undefined : { ...zm0, data: zm0.data.map((v) => ldexp(v, -e)) };
-    if (scaled !== undefined && scaled.data.every((v, i) => v === 0 ? zm0.data[i] === 0 : Math.abs(v) >= 2 ** -1022)) zm = scaled;
+    if (scaled !== undefined && scaled.data.every((v, i) => v === 0 ? zm0.data[i] === 0 : Math.abs(v) >= 2 ** -1022)) {
+      zm = scaled;
+      by = e;
+    }
   }
   const zs: MatrixInput = zm === zm0 ? z : fromMat(zm);
   if (options.exact) {
@@ -118,7 +122,7 @@ export function kappa(z: MatrixInput, options: KappaOptions = {}): number {
       return min === 0 ? Infinity : maxOf(d) / min;
     }
     // (R's inv_z: solve(z) is not evaluated when it is given, so a singular or rectangular z has a condition number)
-    if (options.invZ !== undefined) return norm(zs, { type: nrm }) * norm(naNumbers(options.invZ), { type: nrm });
+    if (options.invZ !== undefined) return norm(zs, { type: nrm }) * ldexp(norm(naNumbers(options.invZ), { type: nrm }), by);
     // an exactly singular matrix gives Inf, as the 2-norm (R stops with "exactly singular"); a computationally singular
     // one still stops, as in R (its inverse has no accurate norm)
     let inverse: number[][];
