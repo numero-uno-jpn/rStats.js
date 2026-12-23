@@ -1,0 +1,6 @@
+- rmaMv, struct UN with levels that never occur together (outcomes a and c in no study with both): the correlation was set to 0 and the others were kept to matrices with that 0, so that the fit stopped below the maximum (25 of 30 random chain designs, by up to 2.7 in the log-likelihood), with it the coefficients, standard errors, profiles and confidence limits. It has no influence now; it is still reported as 0, with metafor's warning. GEN with columns never used together: the same.
+- rmaMv: fixed correlations beside such a pair (rho .9, null, .9) were refused as impossible.
+- rmaMv: the estimated correlations of a singular fit given back as `rho` or `phi`, as they are or rounded, were refused; they are accepted down to 2 decimals.
+- profileRmaMv: NaN at an estimate at the limit of its range.
+- rmaMv, struct UN, GEN, HCS, HAR, DIAG or AR beside a spatial term (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH): the fit could stop below the maximum (by up to 1.2 in random sets).
+- confintRmaMv, profileRmaMv, struct UN with 3 levels or more and GEN with 3 columns or more: 2 to 15 times faster. rmaMv with GEN: up to 4 times faster.

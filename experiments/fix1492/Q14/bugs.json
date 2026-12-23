@@ -1,0 +1,7 @@
+[
+  {"item":"Q14-M3","severity":"high","area":"meta","en":"rmaMv with struct UN (or GEN) and a pair of levels that never occurs together: the unidentified correlation was held at 0 and narrowed the others, so that the fit, its standard errors, profiles and limits were not at the maximum of the likelihood."},
+  {"item":"Q14-M2","severity":"medium","area":"meta","en":"rmaMv refused fixed correlations that are possible, where the correlation of a pair that never occurs together was left out."},
+  {"item":"Q14-M1","severity":"medium","area":"meta","en":"rmaMv refused the correlations estimated by a singular fit (UN, GEN) when given back as fixed values, and profileRmaMv was NaN at such an estimate."},
+  {"item":"Q14-M4","severity":"medium","area":"meta","en":"rmaMv with a UN or GEN term beside a spatial term could stop below the maximum of the likelihood."},
+  {"item":"Q14-M5","severity":"low","area":"meta","en":"confintRmaMv and profileRmaMv took 5 to 12 times as long as in 1.49.1 with a matrix of correlations."}
+]
