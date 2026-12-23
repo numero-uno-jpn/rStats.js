@@ -1108,7 +1108,10 @@ function frailtyFormulaFit(formula: string, f: SurvFrame, options: Omit<CoxphFor
   if (f.cluster !== undefined) throw new RangeError("a frailty term implies a mixed effects model and cannot use the robust (cluster) variance");
   // (the penalised fit has its own iterations: not supported rather than ignored)
   for (const k of ["init", "control"] as const) if (options[k] !== undefined) throw new RangeError(`'${k}' is not supported with a frailty term`);
-  // the checks of the times that fitCoxph makes
+  // the checks of the weights and times that fitCoxph makes (R's coxph refuses a weight of 0 with a frailty term too:
+  // experiments/fix1492/M1/k12.R; before 1.49.2 it was taken as 0 here, its row counted in n)
+  if (f.weights?.some((v) => !(v > 0))) throw new RangeError("Invalid weights, must be >0");
+  if (f.weights?.some((v) => v === Infinity)) throw new RangeError("'weights' must be finite");
   for (let i = 0; i < f.time.length; i++) {
     if (f.start !== undefined && !(f.start[i]! < f.time[i]!)) throw new RangeError("stop time must be > start time");
     if (f.time[i] === -Infinity || (f.time[i] === Infinity && f.status[i] === 1)) throw new RangeError("event times must be finite");

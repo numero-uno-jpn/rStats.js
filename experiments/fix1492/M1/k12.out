@@ -1,0 +1,4 @@
+Surv(T,E) ~ C : Invalid weights, must be >0 
+Surv(T,E) ~ C + frailty(g) : Invalid weights, must be >0 
+Surv(T,E) ~ C + frailty(g, sparse=FALSE) : Invalid weights, must be >0 
+Surv(T,E) ~ C + frailty(g, distribution='gaussian') : Invalid weights, must be >0 
