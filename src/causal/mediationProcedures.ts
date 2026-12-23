@@ -136,11 +136,30 @@ function columnsBehind(columns: readonly ModelColumn[], variable: string): strin
 }
 
 /**
+ * Whether a term is a function of a variable (the treatment or the mediator): it reads every column of the data that the
+ * variable reads, as `log(M)`, `scale(M)` or `I(M * 2)` do for M. Of a variable that is a call of several columns, a
+ * term that shares only some of them is a covariate (`I(w0 / h^2)` beside the mediator `I(w / h^2)`), unless the parts
+ * of the term read the columns of the call that are no term of their own and nothing else (`X:M` for the mediator
+ * `I(M - C)` where C is a term)
+ */
+function carries(columns: readonly ModelColumn[], column: ModelColumn, variable: string): boolean {
+  const read = [...new Set(columns.flatMap((c) => [...c.readsOf(variable)]))];
+  if ((read.length === 0 ? [variable] : read).every((v) => column.reads.includes(v))) return true;
+  const own = columnsBehind(columns, variable);
+  if (own.length >= read.length) return false;
+  const within = column.parts.flatMap((q) => {
+    const of = column.readsOf(q.variable);
+    return of.every((v) => own.includes(v)) ? of : [];
+  });
+  return own.every((v) => within.includes(v));
+}
+
+/**
  * Throws when the product of the two coefficients is not the indirect effect, or a coefficient taken as an effect is
  * not one, because another term reads the same variable: T:M (or I(T * M)) in the outcome model, T:C in the mediator
  * model, M:C in the outcome model; `direct`: T:C in the outcome model too. The coefficient is then the effect at 0 of
- * the other variable, and changes with its origin. The terms are compared by the columns of the data that they read, so
- * that T:log(M) is an interaction for the mediators M, log(M) and scale(M). A second term of the mediator alone
+ * the other variable, and changes with its origin. The terms are compared by the columns of the data that they read
+ * ({@link carries}), so that T:log(M) is an interaction for the mediators M, log(M) and scale(M). A second term of the mediator alone
  * (I(M^2)) is let through, see sobelTest. Also throws when the mediator model is a model of something else.
  */
 function checkEffects(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions, fn: string, direct: boolean): void {
@@ -148,14 +167,13 @@ function checkEffects(modelM: MediationModel, modelY: MediationModel, options: S
   const mediator = variableOf(inY, options.mediator), treat = variableOf(inM, options.treat);
   checkResponse(modelM, [options.mediator, mediator, ...sameAsLevel(inY, modelY, options.mediator)]);
   const isTerm = (c: ModelColumn, variable: string): boolean => c.parts.length === 1 && c.parts[0]!.variable === variable;
-  const treatColumns = columnsBehind(inM, treat), mediatorColumns = columnsBehind(inY, mediator);
-  if (inY.some((c) => !isTerm(c, treat) && !isTerm(c, mediator) && treatColumns.some((v) => c.reads.includes(v)) && mediatorColumns.some((v) => c.reads.includes(v)))) {
+  if (inY.some((c) => !isTerm(c, treat) && !isTerm(c, mediator) && carries(inY, c, treat) && carries(inY, c, mediator))) {
     throw new RangeError(`the outcome model has an interaction of '${options.treat}' and '${options.mediator}': the product of two coefficients, ${fn}'s indirect effect, is then the effect at '${options.treat}' 0 only; use mediate`);
   }
   const alone = (columns: readonly ModelColumn[], name: string, model: string): void => {
     const variable = variableOf(columns, name);
     const own = columnsBehind(columns, variable);
-    const other = columns.find((c) => !isTerm(c, variable) && own.some((v) => c.reads.includes(v)) && c.reads.some((v) => !own.includes(v)));
+    const other = columns.find((c) => !isTerm(c, variable) && carries(columns, c, variable) && c.reads.some((v) => !own.includes(v)));
     if (other === undefined) return;
     throw new RangeError(`the ${model} model has the term '${labelOf(other)}' besides '${name}': the coefficient of '${name}', which ${fn} takes for its effect, is then the effect at 0 of the other variables only; use mediate`);
   };
@@ -477,10 +495,9 @@ function codedColumn(columns: readonly ModelColumn[], name: string): Coded {
  * it out
  */
 function checkTerms(columns: readonly ModelColumn[], variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
-  // (a mediator log(M) by the column M that it reads)
-  const read = variables.flatMap((v) => [v, ...columnsBehind(columns, v)]);
   for (const c of columns) {
-    if (!c.reads.some((v) => read.includes(v))) continue;
+    // (a mediator log(M) by the column M that it reads)
+    if (!variables.some((v) => c.parts.some((q) => q.variable === v) || carries(columns, c, v))) continue;
     const term = c.parts.map((q) => q.variable);
     if (allowed.some((a) => a.length === term.length && a.every((x) => term.includes(x)))) continue;
     throw new RangeError(`method "monteCarlo" does not take the term '${labelOf(c)}' of the ${model} model (its effects would be left out); use method "mediate"`);
