@@ -1471,7 +1471,7 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
  */
 function settle(model: MvModel, innerTerms: readonly InnerTerm[], free: readonly ParamSpec[], start: readonly number[], lower: readonly number[], upper: readonly number[], total: number, at: number, a: number, b: number, steps: number): Found | undefined {
   const isVariance = (s: ParamSpec): boolean => s.group !== "rho" && s.group !== "phi";
-  const kind = free.map((s, i) => (i === at ? "at" : !isVariance(s) ? (Number.isFinite(s.upper) ? "rho" : "range") : s.term >= 0 && !SINGLE_TAU.has(innerTerms[s.term]!.struct) ? "sd" : "variance"));
+  const kind = free.map((s, i) => (i === at ? "at" : !isVariance(s) ? (Number.isFinite(s.upper) ? "rho" : "range") : s.term >= 0 && innerTerms[s.term]!.struct !== "DIAG" && !SINGLE_TAU.has(innerTerms[s.term]!.struct) ? "sd" : "variance"));
   // (just above a: at a itself the slope of SPLIN is that of the ranges below it)
   const floor = Math.max(a * (1 + 1e-12), Number.MIN_VALUE), moves = b > floor && start[at]! > 0;
   const tiny = 1e-12 * total;
@@ -1488,9 +1488,18 @@ function settle(model: MvModel, innerTerms: readonly InnerTerm[], free: readonly
   let cur = at0(z);
   if (cur === null) return undefined;
   const typical = free.map((_, i) => (kind[i] === "variance" ? total : kind[i] === "sd" ? Math.sqrt(total) : 1));
-  for (let it = 0; it < steps; it++) {
+  for (let it = 0, tried = 0; it < steps; it++) {
+    // (the slope by a square root is 0 at 0: whether the likelihood is higher a little above it, asked where the steps end)
+    const lift = (): boolean => {
+      if (tried++ > 2) return false;
+      for (const i of z.flatMap((v, q) => (kind[q] === "sd" && v <= 1e-4 * typical[q]! ? [q] : []))) for (const by of [0.03, 0.3]) {
+        const cand = z.map((v, q) => (q === i ? by * typical[i]! : v)), there = at0(cand);
+        if (there !== null && there.ll > cur!.ll + 1e-9) { z = cand; cur = there; return true; }
+      }
+      return false;
+    };
     const set = z.flatMap((v, i) => ((i === at && !moves) || (v <= low[i]! && cur!.g[i]! <= 0) || (v >= high[i]! && cur!.g[i]! >= 0) ? [] : [i]));
-    if (set.length === 0) break;
+    if (set.length === 0) { if (lift()) continue; break; }
     // the Hessian, a column for each parameter, by a step into the space
     const columns = set.map((i) => {
       let h = 1e-4 * (kind[i] === "variance" || kind[i] === "sd" ? Math.max(z[i]!, 1e-2 * typical[i]!) : 1);
@@ -1516,10 +1525,10 @@ function settle(model: MvModel, innerTerms: readonly InnerTerm[], free: readonly
       if (next !== null && next.ll > cur.ll) break;
       next = null;
     }
-    if (next === null) break;
+    if (next === null) { if (lift()) continue; break; }
     const gain = next.ll - cur.ll;
     z = cand; cur = next;
-    if (gain < 1e-11 * (1 + Math.abs(cur.ll))) break;
+    if (gain < 1e-11 * (1 + Math.abs(cur.ll)) && !lift()) break;
   }
   const theta = toTheta(z).map((v, i) => (kind[i] === "sd" && v <= 2 * tiny ? 0 : i === at && moves && v <= floor ? Math.max(a, Number.MIN_VALUE) : v));
   return { theta, ll: model.logLikelihood(theta) };
@@ -1583,6 +1592,8 @@ function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly
   // (with many estimates linked with each other, where a step costs seconds, fewer ranges and steps)
   const large = maxOf(model.blocks.map((r) => r.length)) > 100, ratio = Math.max(large ? 2.5 : RANGE_RATIO, (8 * largest / least) ** (large ? 1 / 10 : 1 / 30)), grid = [0];
   for (let r = least / 2; r < 4 * largest * ratio; r *= ratio) grid.push(r);
+  // (and far ones: the likelihood at infinity, equal effects, can be a maximum with a valley before it)
+  grid.push(30 * largest, 1e3 * largest, 1e6 * largest);
   const best: (Found | undefined)[] = grid.map(() => undefined);
   const visit = (i: number, near: readonly (Found | undefined)[]): void => {
     const starts = [best[i], ...near].flatMap((z) => (z === undefined ? [] : [z.theta]));
