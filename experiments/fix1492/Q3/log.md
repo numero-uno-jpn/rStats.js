@@ -6,7 +6,8 @@
 - R1, O1 to O5: the covariance, profile and grids in the coordinates of the fit. The table found emmeans "latent" of a clm
   with a nominal interaction, 25 % off, which the review had not.
 - O5, first version kept 1e8 + x as well: test check1351Fixes-p3b and ordinal125edge (R's outputs) contradict it, so a
-  column that is itself constant to 1e-7 is dropped as in R.
+  column that is itself constant to 1e-7 is dropped as in R, and silently (the fixtures of fuzz1351-regression-ordinal hold
+  R's silence in 98 cases).
 - R2, R3: first tried an infinitely small noise (pairs of positions, the second from the noise alone). Wrong for data
   with near ties of 1e-8 to 1e-10 (errors in d3.mjs). Now the noise is 1e-6 of the largest residual, the order of the
   events is that of the noisy data and the places are those of the data. Noise from multiples of irrational numbers had a

@@ -436,9 +436,8 @@ const farScaleCoefficients = (far: ClmFarScale, zeta: readonly number[]): number
  * Gram-Schmidt twice, tolerance 1e−7 relative to the column's norm. R's QR takes the norm of the column with its mean and
  * drops the square of a date; here the column about its mean counts too where a constant is in the span, as in the fit's
  * coordinates, as long as what is left is well above the rounding of the cells (1e-11, polr's bound). A column that is
- * itself constant to 1e-7 of its norm (1e8 + x) is dropped, as in R. One that
- * differs from another by 1e-9 of its spread is dropped by both. `lost` receives the columns dropped although more than
- * rounding is left of them
+ * itself constant to 1e-7 of its norm (1e8 + x) is dropped, as in R, and so is one that differs from another by 1e-9 of
+ * its spread. `lost` receives the columns dropped although they are not constant and more than rounding is left of them
  */
 export function independentColumns(cols: readonly (readonly number[])[], basis0: readonly (readonly number[])[], lost?: number[]): number[] {
   const norm = (v: readonly number[]): number => {
@@ -466,7 +465,7 @@ export function independentColumns(cols: readonly (readonly number[])[], basis0:
     }
     const n1 = norm(w);
     if (!(n1 > 1e-7 || (spread > 1e-7 && n1 > 1e-11 && n1 > 1e-7 * spread))) {
-      if (n1 > 1e-14) lost?.push(j);
+      if (n1 > 1e-14 && spread > 1e-7) lost?.push(j);
       return false;
     }
     w = w.map((x) => x / n1);
