@@ -1,0 +1,19 @@
+[
+ {"item":"S1","severity":"high","area":"survival","en":"survreg and tobit dropped log(scale) or a covariate as aliased depending on a covariate's unit, giving wrong scale, standard errors and log-likelihood without a warning."},
+ {"item":"S5","severity":"low","area":"survival","en":"survreg kept a row with a NaN cluster label as a cluster of its own."},
+ {"item":"S7","severity":"low","area":"survival","en":"coxphResiduals refused collapse on a right-censored coxph fit with id."},
+ {"item":"M1","severity":"high","area":"meta","en":"predictRmaMv with a CR2 robust fit used the intercept's degrees of freedom for every prediction."},
+ {"item":"M2","severity":"high","area":"meta","en":"pWeightedChisq was far too small with many unequal weights, giving wrong tau2 intervals and GENQM estimates."},
+ {"item":"M3","severity":"medium","area":"meta","en":"rmaGlmm CM.EL gave NaN heterogeneity tests for large odds ratios with rare control events."},
+ {"item":"M4","severity":"medium","area":"meta","en":"metaSubgroup treated a missing subgroup label as a subgroup."},
+ {"item":"M5","severity":"medium","area":"meta","en":"discomb and netcomb ignored an inactive component name that matched nothing."},
+ {"item":"M7","severity":"low","area":"meta","en":"metacont SMD standard errors lost accuracy for groups of millions."},
+ {"item":"M9","severity":"low","area":"meta","en":"rmaGlmm CM.EL ML could stop short of the maximum, depending on the moderator's origin."},
+ {"item":"M11","severity":"low","area":"meta","en":"pairwise gave a standard error of a mean difference with an sd of 0 in one arm."},
+ {"item":"H3","severity":"medium","area":"tests","en":"powerFree1wayTest was wrong or NaN with a class of probability 0."},
+ {"item":"H4","severity":"medium","area":"tests","en":"free1wayConfint PI, AUC and OVL depended on mu."},
+ {"item":"H5","severity":"medium","area":"tests","en":"powerFree1wayTest could not solve n for a fractional allocRatio."},
+ {"item":"H6","severity":"low","area":"tests","en":"free1wayConfint PI lost digits for small logit shifts."},
+ {"item":"H7","severity":"low","area":"tests","en":"free1wayConfint did not check level."},
+ {"item":"H8","severity":"low","area":"tests","en":"free1wayConfint OVL was wrong for large loglog and cloglog shifts."}
+]

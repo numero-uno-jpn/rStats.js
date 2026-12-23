@@ -1,0 +1,11 @@
+logit 2 60 size 0.052 meanZ2 1.003 Rao size 0.054 coverage 0.947 nan 0
+logit 3 60 size 0.041 meanZ2 0.974 Rao size 0.042 coverage 0.958 nan 0
+probit 1.5 60 size 0.054 meanZ2 1.051 Rao size 0.057 coverage 0.955 nan 0
+cloglog 1.5 60 size 0.054 meanZ2 1.050 Rao size 0.055 coverage 0.957 nan 0
+cloglog 2 60 size 0.047 meanZ2 1.021 Rao size 0.049 coverage 0.953 nan 0
+loglog 1.5 60 size 0.051 meanZ2 1.022 Rao size 0.053 coverage 0.955 nan 0
+loglog 2 60 size 0.058 meanZ2 1.071 Rao size 0.060 coverage 0.938 nan 0
+logit 2 30 size 0.058 meanZ2 1.002 Rao size 0.063 coverage 0.952 nan 0
+cloglog 1.5 30 size 0.060 meanZ2 1.108 Rao size 0.065 coverage 0.938 nan 1
+logit 0 60 size 0.046 meanZ2 0.954 Rao size 0.050 coverage 0.950 nan 0
+cloglog 1e-9 60 size 0.061 meanZ2 1.118 Rao size 0.063 coverage 0.927 nan 0

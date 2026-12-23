@@ -8,6 +8,7 @@
 // item 5) and the paper's identities: the same A_j, Satterthwaite and HTZ (experiments/feat135-cr2-log.md).
 // No R or package source was read.
 
+import { attachState, stateOf } from "../internal/fitState.js";
 // generated: na-normalize.mjs (import)
 import { requireKind } from "../models/fitKind.js";
 import { checkNewmods } from "../internal/newmods.js";
@@ -212,10 +213,15 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
     } else { QM = Q / m; QMp = pf1(QM, m, df, false, false); }
   }
   const sizes = [...groups.values()].map((r) => r.length);
-  return inheritUsage(reported("robustRma", {
+  const result: RobustRmaResult = inheritUsage(reported("robustRma", {
     names, beta, se, zval, pval, "ci.lb": beta.map((b, i) => b - crits[i]! * se[i]!), "ci.ub": beta.map((b, i) => b + crits[i]! * se[i]!), vb,
     QM, QMp, QMdf: [m, QMdf2], ddf, n, "cluster.sizes": [minOf(sizes), maxOf(sizes)], adjust, vcov: cr2 ? "CR2" : adjust ? "CR1" : "CR0", level, warnings,
   }), [fit]);
+  // CR2: each linear combination x'beta has its own Satterthwaite degrees of freedom; the function that gives them is
+  // kept with the result, for predictRmaMv
+  if (C2) attachState(result, "contrastDf", (x: readonly number[]): number =>
+    C2.satterthwaite(zero.map((_, q) => x.reduce((s, v, i) => s + v * Acols[q]![i]!, 0))));
+  return result;
 }
 
 /**
@@ -425,7 +431,15 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     if (p !== 1 || !hasInt) throw new RangeError("Need to specify 'newmods' argument for a model with moderators.");
   }
   const df = options.robust !== undefined ? options.robust.ddf[0]! : fit.test === "t" ? minOf(fit.ddf) : NaN;
-  const crit = Number.isNaN(df) ? (qnorm(1 - (1 - level / 100) / 2) as number) : qt1(1 - (1 - level / 100) / 2, df, true, false);
+  const critOf = (d: number): number =>
+    Number.isNaN(d) ? (qnorm(1 - (1 - level / 100) / 2) as number) : qt1(1 - (1 - level / 100) / 2, d, true, false);
+  // a CR2 (clubSandwich) covariance: the degrees of freedom of each prediction are those of its own x'beta (1.49.2; the
+  // first coefficient's, the intercept's, were used for every prediction, so the interval depended on the origin of the
+  // moderators)
+  const contrastDf = options.robust?.vcov === "CR2" ? stateOf<(x: readonly number[]) => number>(options.robust, "contrastDf") : undefined;
+  if (options.robust?.vcov === "CR2" && contrastDf === undefined) {
+    throw new TypeError("predictRmaMv: a CR2 (clubSandwich) 'robust' must be the object robustRma returned, not a copy of it");
+  }
   const s2 = fit.sigma2.reduce((s, v) => s + v, 0);
   const pick = (vals: number[], levels: string[], given0: readonly (number | string)[] | undefined, i: number): [number, string | null] => {
     const given = fitted ? undefined : given0;
@@ -445,6 +459,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     const [t2, tl] = pick(fit.tau2, fit["g.levels"], options.tau2Levels, i);
     const [g2, gl] = pick(fit.gamma2, fit["h.levels"], options.gamma2Levels, i);
     const sp = Math.sqrt(v + s2 + t2 + g2);
+    const crit = critOf(contrastDf !== undefined && r.some((x) => x !== 0) && r.every(Number.isFinite) ? contrastDf(r) : df);
     out.pred.push(pred); out.se.push(se); out["ci.lb"].push(pred - crit * se); out["ci.ub"].push(pred + crit * se);
     out["pi.lb"].push(pred - crit * sp); out["pi.ub"].push(pred + crit * sp); out["tau2.level"].push(tl); out["gamma2.level"].push(gl);
   });

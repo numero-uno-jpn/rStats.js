@@ -697,11 +697,11 @@ export function pairwise(data: { treat: readonly string[]; studlab: readonly str
     const anyEdge = data.event ? idx.some((i) => data.event![i] === 0 || data.event![i] === data.n[i]) : false;
     for (let a = 0; a < idx.length; a++) for (let b = a + 1; b < idx.length; b++) {
       const i = idx[a]!, j = idx[b]!; let te: number, se: number;
-      // (as R: a mean difference of standard deviations 0 has no standard error; an odds ratio of two arms without
-      // events, or with only events, and a risk ratio of two arms without events have no estimate; 1.34.0,
-      // experiments/check134-X3b-log.md)
+      // (as R: a mean difference with a standard deviation of 0 in either arm has no standard error, as in metacont;
+      // an odds ratio of two arms without events, or with only events, and a risk ratio of two arms without events
+      // have no estimate; 1.34.0, experiments/check134-X3b-log.md)
       const ei = data.event?.[i], ej = data.event?.[j];
-      if (sm === "MD") { te = data.mean![i]! - data.mean![j]!; se = Math.sqrt(data.sd![i]! ** 2 / data.n[i]! + data.sd![j]! ** 2 / data.n[j]!); if (se === 0) se = NaN; }
+      if (sm === "MD") { te = data.mean![i]! - data.mean![j]!; se = Math.sqrt(data.sd![i]! ** 2 / data.n[i]! + data.sd![j]! ** 2 / data.n[j]!); if (data.sd![i] === 0 || data.sd![j] === 0) se = NaN; }
       else if ((sm === "OR" || sm === "RR") && ei === 0 && ej === 0) { te = NaN; se = NaN; }
       else if (sm === "OR" && ei === data.n[i] && ej === data.n[j]) { te = NaN; se = NaN; }
       else {
@@ -795,12 +795,22 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
   seTE = naNumbers(seTE); // generated: na-normalize.mjs
   if (TE.length === 0) throw new RangeError(NO_COMPARISONS);
   checkComparisons(treat1, treat2, studlab);
+  // an 'inactive' that names no component would be ignored without a word, and every estimate would differ
+  if (options.inactive !== undefined) {
+    const known = new Set([...treat1, ...treat2].flatMap((t) => t.split(options.sep ?? "+").map((c) => c.trim())));
+    if (!known.has(options.inactive)) {
+      throw new RangeError(`'inactive' names no component: '${options.inactive}' (components: ${[...known].sort().map((c) => `'${c}'`).join(", ")})`);
+    }
+  }
   // a comparison with TE or seTE missing (NaN) or seTE 0 is left out with netmeta's warning, as in netmeta (1.35.1 P3,
   // experiments/fuzz1351-tests-Cnet.json: discomb fitted them, its estimates NaN)
   const left = TE.map((_, i) => i).filter((i) => Number.isNaN(TE[i]!) || Number.isNaN(seTE[i]!) || seTE[i] === 0);
   if (left.length > 0) {
     const keep = <T,>(x: readonly T[]): T[] => x.filter((_, i) => !left.includes(i));
-    const r = unreported(() => discomb(keep(TE), keep(seTE), keep(treat1), keep(treat2), keep(studlab), options));
+    // (the inactive component may occur only in the comparisons left out)
+    const kept = [keep(treat1), keep(treat2)].flat().some((t) => t.split(options.sep ?? "+").some((c) => c.trim() === options.inactive));
+    const { inactive: _inactive, ...others } = options;
+    const r = unreported(() => discomb(keep(TE), keep(seTE), keep(treat1), keep(treat2), keep(studlab), kept ? options : others));
     return reported("discomb", attachUsage({ ...r, warnings: ["Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.", ...r.warnings] }, comparisonUsage(TE, seTE)));
   }
   if (TE.some((t, i) => !(Number.isFinite(t) && seTE[i]! > 0 && Number.isFinite(seTE[i]!)))) throw new RangeError("discomb: TE must be finite and seTE finite and positive");

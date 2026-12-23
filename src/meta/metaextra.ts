@@ -149,6 +149,10 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
   checkOptionChoice(options, "methodRandomCi", META_SUBGROUP_METHOD_RANDOM_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   checkOptionChoice(options, "methodTauCi", META_SUBGROUP_METHOD_TAU_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   if (subgroup.length !== overall.TE.length) throw new RangeError("metaSubgroup: one subgroup per study");
+  // a missing label is no category of its own
+  if (subgroup.some((g) => g === null || g === undefined || (typeof g === "number" && Number.isNaN(g)))) {
+    throw new RangeError("metaSubgroup: missing values in 'subgroup' (leave those studies out of the meta-analysis)");
+  }
   const ok = new Set(finiteIdx(overall));
   // every subgroup, also one whose studies all have no weight (meta keeps it with k.w 0 and NA values:
   // experiments/check134-meta-log.md, 1 and 3); the between-subgroup statistics use those with studies
