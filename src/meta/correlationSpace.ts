@@ -10,6 +10,7 @@
 // points have no matrix.
 
 import { symmetricEigen } from "../models/mixedMinimiser.js";
+import { variableMetric } from "../optim/optim.js";
 
 /** A pivot below this is that of a level determined by those before it */
 const SINGULAR = 1e-12;
@@ -119,14 +120,14 @@ function factor(R: Matrix, of: readonly number[]): Matrix {
  * levels), with a_ij = acos(r_ij) / pi: whether for each ring of pairs and each odd number of its a_ij, taken as 1 - a_ij,
  * the sum over the ring is 1 or more (Barrett, Johnson and Tarazaga 1993, The real positive definite completion problem
  * for a simple cycle, Linear Algebra Appl. 192, 3-31). That is enough unless 4 levels are joined each with each, directly
- * or through others; then the other entries are looked for too.
+ * or through others; then the other entries are looked for too, or where not `thorough`, those last found are taken.
  */
-export function partialCorrelation(q: number, given: (i: number, j: number) => boolean, slack = 1e-12): { chordal: boolean; test: (R: Matrix) => boolean } {
+export function partialCorrelation(q: number, given: (i: number, j: number) => boolean, slack = 1e-12): { chordal: boolean; test: (R: Matrix, thorough?: boolean) => boolean } {
   const steps = levelOrder(q, given), chordal = isChordal(steps, (i, j) => (given(i, j) ? 1 : undefined));
-  const isPositive = (R: Matrix, of: readonly number[]): boolean => {
+  const isPositive = (R: Matrix, of: readonly number[], room = slack): boolean => {
     const L = of.map(() => new Array<number>(of.length).fill(0));
     for (let j = 0; j < of.length; j++) for (let i = j; i < of.length; i++) {
-      let s = i === j ? 1 + slack : R[of[i]!]![of[j]!]!;
+      let s = i === j ? 1 + room : R[of[i]!]![of[j]!]!;
       for (let a = 0; a < j; a++) s -= L[i]![a]! * L[j]![a]!;
       if (i > j) L[i]![j] = s / L[j]![j]!;
       else if (!(s > 0)) return false;
@@ -142,18 +143,52 @@ export function partialCorrelation(q: number, given: (i: number, j: number) => b
   let last: Matrix | undefined;
   return {
     chordal,
-    test: (R) => {
+    test: (R, thorough = true) => {
       for (const ring of rings) {
         const a = ring.map((i, z) => Math.acos(Math.max(-1, Math.min(1, R[i]![ring[(z + 1) % ring.length]!]!))) / Math.PI);
         if (!(ringSum(a, 1) >= 1 - 1e-9)) return false;
       }
       if (enough) return true;
-      if (isPositive(R.map((r, i) => r.map((v, j) => (i === j || given(i, j) ? v : (last?.[i]![j] ?? 0)))), all)) return true;
+      const filled = R.map((r, i) => r.map((v, j) => (i === j ? 1 : given(i, j) ? v : (last?.[i]![j] ?? 0))));
+      if (isPositive(filled, all, 1e-8)) return true;
+      if (!thorough) return false;
       const found = completed(q, (i, j) => (given(i, j) ? R[i]![j]! : undefined));
-      if (found !== undefined) last = found;
-      return found !== undefined;
+      // (what is accepted here is accepted with these entries later)
+      if (found === undefined || !isPositive(found, all, 1e-8)) return false;
+      last = found;
+      return true;
     },
   };
+}
+/**
+ * {@link completed} where no simple condition decides: q unit vectors in q dimensions whose inner products are nearest to the
+ * entries by least squares; undefined if they differ by more than 1e-9
+ */
+function completedByVectors(q: number, fixed: (i: number, j: number) => number | undefined): Matrix | undefined {
+  const pairs: [number, number, number][] = [];
+  for (let i = 0; i < q; i++) for (let j = 0; j < i; j++) { const r = fixed(i, j); if (r !== undefined) pairs.push([i, j, r]); }
+  const { values, vectors } = symmetricEigen(Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_v, j) => (i === j ? 1 : (fixed(i, j) ?? 0)))));
+  const start = Array.from({ length: q * q }, (_, a) => vectors[a % q]![Math.floor(a / q)]! * Math.sqrt(Math.max(values[a % q]!, 0.01)));
+  const products = (u: readonly number[]): { length: number[]; R: Matrix } => {
+    const rows = Array.from({ length: q }, (_, i) => u.slice(i * q, i * q + q)), length = rows.map((r) => Math.sqrt(inner(r, r)));
+    return { length, R: rows.map((a, i) => rows.map((b, j) => (i === j ? 1 : inner(a, b) / (length[i]! * length[j]!)))) };
+  };
+  const f = (u: readonly number[]): number => { const { R } = products(u); return pairs.reduce((s, [i, j, r]) => s + (R[i]![j]! - r) ** 2, 0); };
+  const g = (u: readonly number[]): number[] => {
+    const { length, R } = products(u), out = new Array<number>(q * q).fill(0);
+    for (const [i, j, r] of pairs) {
+      const e = 2 * (R[i]![j]! - r), c = R[i]![j]!, li = length[i]!, lj = length[j]!;
+      for (let a = 0; a < q; a++) {
+        const x = u[i * q + a]! / li, z = u[j * q + a]! / lj;
+        out[i * q + a]! += (e * (z - c * x)) / li;
+        out[j * q + a]! += (e * (x - c * z)) / lj;
+      }
+    }
+    return out;
+  };
+  const { R } = products(variableMetric({ f, g }, start, 1e-22, 1e-16, 400).par);
+  if (pairs.some(([i, j, r]) => !(Math.abs(R[i]![j]! - r) <= 1e-9))) return undefined;
+  return R.map((row, i) => row.map((c, j) => (i === j ? 1 : (fixed(i, j) ?? c))));
 }
 /** The least sum of the a, a number of them, odd (1) or even (0), taken as 1 - a */
 function ringSum(a: readonly number[], odd: 0 | 1): number {
@@ -219,7 +254,9 @@ function joinsFour(q: number, given: (i: number, j: number) => boolean): boolean
 
 /** A correlation matrix with the entries `fixed`, well inside where there is room; undefined if there is none */
 export function completed(q: number, fixed: (i: number, j: number) => number | undefined): Matrix | undefined {
-  const space = correlationSpace(q, withChords(q, fixed) ?? fixed);
+  const chords = withChords(q, fixed);
+  if (chords === undefined) return completedByVectors(q, fixed);
+  const space = correlationSpace(q, chords);
   const w = space?.near(Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_v, j) => (i === j ? 1 : NaN))));
   return w === undefined ? undefined : space!.at(w);
 }

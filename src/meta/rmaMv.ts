@@ -132,7 +132,10 @@ export interface RmaMvOptions {
   tau2?: number | readonly (number | null)[];
   /** Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J
    * columns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances). Values that no
-   * correlation matrix of the structure has, whatever the ones not fixed are, are an error. */
+   * correlation matrix of the structure has, whatever the ones not fixed are, are an error; those of a singular fit
+   * rounded to 2 decimals or more are accepted, multiplied by the largest factor below 1 with which they are possible (a
+   * warning where that changes more than the 4th decimal). A correlation of two levels that never occur together
+   * may have any value. */
   rho?: number | readonly (number | null)[];
   /** As tau2 and rho, for the second inner | outer term. */
   gamma2?: number | readonly (number | null)[];
@@ -203,13 +206,17 @@ export interface RmaMvResult extends DataUsageResult {
   sigma2: number[];
   /** The tau^2 components of the first inner | outer term (empty when the model has none). */
   tau2: number[];
-  /** The correlations of the first inner | outer term (a spatial structure: its range; empty when the model has none). */
+  /**
+   * The correlations of the first inner | outer term (a spatial structure: its range; empty when the model has none).
+   * UN: 0, with a warning, for two levels that never occur together. The likelihood does not contain that correlation, so
+   * the 0 is not an estimate and the matrix with it need not be a correlation matrix
+   */
   rho: number[];
   /** The gamma^2 components of the second inner | outer term (empty when the model has none). */
   gamma2: number[];
   /** The correlations of the second inner | outer term (empty when the model has none). */
   phi: number[];
-  /** Which components were fixed (given, or fixed to 0 for a single-level factor). */
+  /** Which components were fixed (given, or 0 for a single-level factor and for two levels that never occur together). */
   fixed: {
     /** Which sigma^2 components were fixed. */
     sigma2: boolean[];
@@ -713,12 +720,10 @@ function filledIn(q: number, own: readonly ParamSpec[], R: number[][]): number[]
   return R.map((r, i) => r.map((v, j) => (i !== j && isInert(i, j) ? NaN : v)));
 }
 /**
- * The factor by which the fixed correlations `own` are multiplied to be entries of a correlation matrix: 1 if they are,
- * else the largest not below 1 - `within`; undefined if there is none
+ * The factor by which the fixed correlations `own` are multiplied to be entries of a correlation matrix ({@link partialCorrelation}
+ * for them): 1 if they are, else the largest not below 1 - `within`; undefined if there is none
  */
-function shrinkToMatrix(q: number, own: readonly ParamSpec[], within: number): number | undefined {
-  const kept = own.map((s) => s.fixed && s.inert !== true);
-  const { test, chordal } = partialCorrelation(q, (i, j) => kept[unIndex(q, i, j)]!);
+function shrinkToMatrix(q: number, own: readonly ParamSpec[], within: number, { test, chordal }: ReturnType<typeof partialCorrelation>): number | undefined {
   // (the coordinates of free correlations beside a ring of fixed ones exist only a little inside)
   const some = own.some((s) => !s.fixed && s.inert !== true);
   if (!chordal && some) within = Math.max(within, 4e-6);
@@ -1649,16 +1654,18 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     const impossible = (): RangeError => new RangeError(`No correlation matrix has the fixed value(s) of ${name} (struct ${t.struct}).`);
     if (q < 3) {
       if (own.some((s) => s.fixed && (s.value < s.lower - 1e-12 || s.value > s.upper))) throw impossible();
-      return { q, own, space: undefined };
+      return { q, own, space: undefined, test: undefined };
     }
-    const by = shrinkToMatrix(q, own, refit[SEARCH_ALL] === true ? 1e-9 : 0.005 * (q - 1) * (1 + 1e-9));
+    const keeps = own.map((s) => s.fixed && s.inert !== true), tester = partialCorrelation(q, (i, j) => keeps[unIndex(q, i, j)]!);
+    const by = shrinkToMatrix(q, own, refit[SEARCH_ALL] === true ? 1e-9 : 0.005 * (q - 1) * (1 + 1e-9), tester);
     if (by === undefined) throw impossible();
     if (by < 1) for (const s of kept) s.value *= by;
     if (1 - by > 5e-5 * (q - 1)) warnings.push(`No correlation matrix has the fixed value(s) of ${name}. They were multiplied by ${by.toPrecision(4)}.`);
-    return { q, own, space: spaceOf(q, own) };
+    // (nothing free: the same test, which knows a matrix for them)
+    return { q, own, space: spaceOf(q, own), ...(own.every((s, i) => s.inert === true || keeps[i]) ? { test: tester.test } : {}) };
   });
-  const partial = spaces.map(({ q, own }) => (q > 2 && own.some((s) => s.inert === true) ? partialCorrelation(q, (i, j) => own[unIndex(q, i, j)]!.inert !== true).test : undefined));
-  const validG = (theta: number[]): boolean => {
+  const partial = spaces.map(({ q, own, test: known }) => (q > 2 && own.some((s) => s.inert === true) ? known ?? partialCorrelation(q, (i, j) => own[unIndex(q, i, j)]!.inert !== true).test : undefined));
+  const validG = (theta: number[], thorough = false): boolean => {
     // UN and GEN: the correlation matrix of each term positive semi-definite
     const ps = model.full(theta);
     return innerTerms.every((t, ti) => {
@@ -1666,7 +1673,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       if ((t.struct !== "UN" && t.struct !== "GEN") || q < 3) return true;
       const r = ps.filter((s) => (s.group === "rho" || s.group === "phi") && s.term === ti).map((s) => s.value);
       const test = partial[ti];
-      if (test !== undefined) return test(correlationMatrix(q, r));
+      if (test !== undefined) return test(correlationMatrix(q, r), thorough);
       const R = new Float64Array(q * q);
       for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) R[i * q + j] = i === j ? 1 + 1e-12 : r[unIndex(q, i, j)]!;
       return cholesky(R, q) !== null;
@@ -1675,7 +1682,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const lowerB = free.map((s) => s.lower), upperB = free.map((s) => s.upper), maxiter = init.maxiter ?? 1000;
   const possible = (theta: readonly number[]): number[] => {
     const inside = theta.map((v, i) => Math.min(upperB[i]!, Math.max(lowerB[i]!, v)));
-    if (validG(inside)) return inside;
+    if (validG(inside, true)) return inside;
     for (const { q, own, space } of spaces) {
       const w = space?.near(filledIn(q, own, correlationMatrix(q, own.map((s) => (s.fixed ? s.value : inside[free.indexOf(s)]!)))));
       const R = w === undefined ? undefined : space!.at(w);
@@ -1738,8 +1745,11 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       const better = opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3);
       try {
         // (the scoring only from a point already higher: it costs far more than the search)
-        if (!((model.evaluate(st, false)?.ll ?? -Infinity) > better)) continue;
-        const o = maximise(model, possible(st), lowerB, upperB, maxiter, validG);
+        const there = model.evaluate(st, false);
+        if (!((there?.ll ?? -Infinity) > better)) continue;
+        let o = maximise(model, possible(st), lowerB, upperB, maxiter, validG);
+        // (beside correlations that are not in the likelihood the start may have been moved from an edge)
+        if (partial.some((z) => z !== undefined) && there!.ll > o.cur.ll) o = { theta: st, cur: there!, iterations: o.iterations };
         if (o.cur.ll > better) opt = o;
       } catch { /* (the fit found stands) */ }
     }

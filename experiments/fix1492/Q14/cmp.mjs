@@ -1,0 +1,10 @@
+// Limits and default profiles of complete designs: this code against a build in which every point has the full search.
+// node cmp.mjs now before seconds firstSeed
+import*as R from"../Q8/ref.mjs";const L=[];for(const p of process.argv.slice(2,4)){const m=await import(p);m.setWarningHandler?.(()=>{});L.push(m)}
+const T0=Date.now(),c={n:0,limits:0,off:0,points:0,lower:0,higher:0,nan:0},ms=[0,0];for(let s=+process.argv[5];Date.now()-T0<+process.argv[4]*1000;s++){const st=["UN3","GEN3","UN4","2nd","mix"][s%5],r=R.rng(s*1237),J=st==="UN4"?4:3,N=6+Math.floor(r()*5),D={id:[],inn:[],t:[],z:[],lab:[]},y=[],v=[];
+ for(let i=0;i<N;i++){const a=R.norm(r);for(let j=0;j<J;j++){if(r()<.1)continue;D.id.push("i"+i);D.lab.push("l"+i%5);D.inn.push("L"+j);D.t.push(j);D.z.push(r());const w=.03+.2*r();v.push(w);y.push(.2+a*.5+R.norm(r)*(.2+.4*j)+Math.sqrt(w)*R.norm(r))}}
+ const o={GEN3:{random:"~ t + z | id",struct:"GEN"},"2nd":{random:["~ inn | id","~ inn | lab"],struct:["CS","UN"]},mix:{random:"~ inn | id",struct:"UN",rho:[null,.3,null]}}[st]??{random:"~ inn | id",struct:"UN"};const fs=L.map(m=>m.rmaMv(y,v,{...o,data:D,method:s%2?"ML":"REML"}));const g=st==="2nd"?["gamma2","phi"]:["tau2","rho"];const f=fs[0],k=r()<.5?0:1,i=k===1&&st==="mix"?[0,2][s%2]:Math.floor(r()*3),q={[g[k]]:i+1};
+ const res=L.map((m,b)=>{const t=performance.now();const a=m.confintRmaMv(fs[b],q).random[0],p=m.profileRmaMv(fs[b],q);ms[b]+=performance.now()-t;return[a,p]});c.n++;
+ for(const e of["ci.lb","ci.ub"]){c.limits++;const[a,b]=res.map(z=>z[0][e]);if(!(a===b||Math.abs(a-b)<1e-6*Math.max(1e-3,Math.abs(b)))){c.off++;console.log(s,st,JSON.stringify(q),e,"now",a,"before",b,"est",res[0][0].estimate,"profile there",L.map(m=>{const p=m.profileRmaMv(f,{...q,steps:[a,b]});return p.ll.map(z=>(z-p.llMax).toFixed(6)).join()}).join(" | "))}}
+ res[0][1].ll.forEach((a,z)=>{c.points++;const b=res[1][1].ll[z];if(Number.isNaN(a)!==Number.isNaN(b)){c.nan++;console.log(s,st,"NaN",a,b)}else if(a<b-2e-7){c.lower++;console.log(s,st,JSON.stringify(q),"lower",b-a)}else if(a>b+2e-7)c.higher++})}
+console.log(JSON.stringify(c),"ms",ms.map(z=>(z/c.n)|0).join(" v "));process.exit(0)
