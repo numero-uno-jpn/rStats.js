@@ -567,8 +567,11 @@ const RANK_DEFICIENT = 'prediction from rank-deficient fit; attr(*, "non-estim")
  */
 function aligned(fit: MediationModel, p: Prepared, warnings: string[]): number[] {
   const names = "family" in fit ? (fit as GlmFormulaResult).model.columnNames : (fit as LmFormulaResult).coefNames;
+  // the k-th column of a name is the refit's k-th of that name (a level of a factor and a variable may share one)
+  const seen = new Map<string, number>();
   return p.names.map((nm) => {
-    const k = names.indexOf(nm);
+    const k = names.indexOf(nm, seen.get(nm) ?? 0);
+    if (k >= 0) seen.set(nm, k + 1);
     if (k < 0 || Number.isNaN(fit.coefficients[k]!)) {
       if (!warnings.includes(RANK_DEFICIENT)) warnings.push(RANK_DEFICIENT);
       return 0;

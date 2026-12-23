@@ -406,9 +406,9 @@ export function coefficientNames(fit: RobustFit): string[] {
  * inv_ab d~ 2^(x - e_a - e_b - shift) with the dispersion d = d~ 2^x (x even), so that the standard errors are
  * representable where sigma^2 or the covariance is not (the same bits as A d wherever that is in range)
  */
-export function modelCovariance(fit: RobustFit): { vcov: number[][]; names: string[]; scaledVcov?: ScaledVcov } {
+export function modelCovariance(fit: RobustFit): { vcov: number[][]; names: string[]; cols: number[]; scaledVcov?: ScaledVcov } {
   const names = coefficientNames(fit);
-  if (fit.qr === undefined || fit.rank === 0) return { vcov: [], names: [] };
+  if (fit.qr === undefined || fit.rank === 0) return { vcov: [], names: [], cols: [] };
   const { inv, e, cols } = unscaledParts(fit.qr, fit.rank);
   const shift = isGlm(fit) ? 0 : qrWeightExponent(fit.qr);
   let d: number;
@@ -428,7 +428,8 @@ export function modelCovariance(fit: RobustFit): { vcov: number[][]; names: stri
   const mant = inv.map((r) => r.map((v) => v * d));
   // (shift is even: twice an integer, see lm)
   const s = withScale(mant, e.map((ea) => (x - shift) / 2 - ea));
-  return { vcov: s.V, names: cols.map((j) => names[j]!), scaledVcov: s.rec! };
+  // (cols: the coefficient of each row, as names may repeat)
+  return { vcov: s.V, names: cols.map((j) => names[j]!), cols, scaledVcov: s.rec! };
 }
 
 /** The pieces of the sandwich of a fit (see the header) */

@@ -146,8 +146,9 @@ function coefficientTable(fit: RobustFit, vcov: VcovArgument | undefined): { est
     // the fit's own covariance: the aliased coefficients stay, with NaN (R's vcov has NA rows for them); the standard
     // errors from its scaled form (representable where the covariance is not, responses near 1e±300)
     const m = modelCovariance(fit);
-    const pos = new Map(m.names.map((nm, i) => [nm, i]));
-    const kept = namesAll.map((nm, j) => (aliased[j] ? undefined : pos.get(nm)));
+    // by position: a level of a factor and a variable may have one name (1.49.2: the last of the two was taken)
+    const pos = new Map(m.cols.map((j, i) => [j, i]));
+    const kept = namesAll.map((_, j) => (aliased[j] ? undefined : pos.get(j)));
     V = kept.map((a) => kept.map((b) => (a === undefined || b === undefined ? NaN : m.vcov[a]![b]!)));
     vNames = namesAll;
     // (R's vcov of an lm goes through summary.lm, with its warning on an essentially perfect fit)
