@@ -126,8 +126,8 @@ const dunnettTwice = (c: FuzzCase): boolean => {
   if (t.length !== rt.length) return false;
   return t.every((u, k) => {
     if (Number.isNaN(u)) return Number.isNaN(rt[k]!);
-    const twice = Math.min(1, 2 * flat(u >= 0 ? greater.p : less.p)[k]!);
-    const p = flat(two.p)[k]!;
+    const twice = Math.min(1, 2 * flat(u >= 0 ? greater.pValue : less.pValue)[k]!);
+    const p = flat(two.pValue)[k]!;
     return Math.abs(u - rt[k]!) <= 1e-6 * Math.max(1, Math.abs(u)) && Math.abs(twice - rp[k]!) <= 1e-3 && p <= twice + 1e-12;
   });
 };
