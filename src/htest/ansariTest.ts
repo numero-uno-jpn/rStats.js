@@ -29,7 +29,7 @@ import { checkAnsariExactSize, pansariExact, qansariR } from "./core/ansari.js";
 import { twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevelOpen, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, minOf } from "../internal/extremes.js";
-import { dataError, startValue, tieRounded, ulpOf, wholeFactor } from "../internal/roundingTies.js";
+import { dataError, startValue, tieRounded, ulpOf } from "../internal/roundingTies.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
 import { testFormulaData } from "../models/naFail.js";
 import { attachUsage, keptValues, Usage } from "../internal/dataUsage.js";
@@ -494,18 +494,6 @@ function normalInterval(
   if (!noEstimate && (zLower === 0 || zUpper === 0)) {
     const inside = insideBracket(xs, ys, lo, hi, (s) => z(s, 0));
     if (inside !== undefined) estimate = uniroot((s) => z(s, 0), inside.a, inside.b, { tol, fLower: inside.za, fUpper: inside.zb });
-  }
-  // Where AB is at its mean on a whole stretch, the root found depends on the path of the search, so on the unit of the
-  // data: fractions are then searched as the whole numbers they stand for (the ratio of scales has no unit)
-  if (!noEstimate && z(estimate, 0) === 0) {
-    const all = [...xs, ...ys];
-    const unit = wholeFactor(all, all.map(dataError));
-    if (unit !== 1) {
-      const whole = (v: readonly number[]): number[] => v.map((u) => Math.round(u * unit));
-      const other = normalInterval(whole(xs), whole(ys), alternative, confLevel, new Warnings())!.estimate;
-      // (the same root up to rounding keeps its bits)
-      if (Math.abs(other - estimate) > 1e-9 * estimate) estimate = other;
-    }
   }
   return { confInt, estimate };
 }
