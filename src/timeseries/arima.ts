@@ -999,10 +999,9 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     const f = filtered(reg, phi, theta, true);
     return -0.5 * (f.nu * Math.log(f.ssq / f.nu) + f.sumlog);
   };
-  // Near 0 the results are R's, whose filter takes the series with its level: at the estimates found without the levels
-  // the two log-likelihoods are compared, and up to LEVEL_LOGLIK apart the fit goes on to R's maximum. (A limit there has
-  // to be: without one R's estimates of ordinary series, USAccDeaths among them, were missed in the fifth digit. Decided
-  // from the maximum without levels, so that the likelihood given is within the limit of that of the series at level 0.)
+  // Near 0 the results are R's, whose filter takes the series with its level. The two log-likelihoods are compared at the
+  // estimates, and up to LEVEL_LOGLIK apart those are R's. (A limit there has to be: without one R's estimates of
+  // ordinary series, USAccDeaths among them, were missed in the fifth digit.)
   const closeToOwn = (): boolean => {
     // (also some standard errors of each slope away: a date from 45000 on at a slope of about 0 changes nothing at the
     // maximum, but any other slope moves the level, and the standard error was that of the level's prior; TS7)
@@ -1026,15 +1025,40 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     const f = filtered(reg, phi, theta);
     model = { phi, theta, delta, a: f.a, P: f.P };
   } else {
+    const start = coefNat.slice();
     // (a series the starting regression leaves no innovations of but rounding: its likelihood without the levels is
     // unbounded, and the fit is the one of R's prior)
-    if (work) {
-      const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
+    const isExact = work !== undefined && (() => {
+      const { ar, ma, sar, sma, reg } = split(start); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
       const f = filtered(reg, phi, theta, true);
-      ownLevels = !(Math.sqrt(f.ssq / f.nu) > 1e-13 * maxOf(x.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v)))));
+      return !(Math.sqrt(f.ssq / f.nu) > 1e-13 * maxOf(x.map((v) => (Number.isNaN(v) ? 0 : Math.abs(v)))));
+    })();
+    // R's fit is kept if the level does not matter at its estimates, nor at those without the level found from them (R's
+    // may lie where the level matters least, away from the maximum); else the fit without the level, from the start
+    // again, so that it does not depend on the level
+    const isOwnFit = (): boolean => {
+      ownLevels = true; maximise(); ownLevels = false;
+      if (!closeToOwn()) return false;
+      const own = { coefNat, code };
+      if (mask.some(Boolean)) maximise();
+      const close = closeToOwn();
+      ({ coefNat, code } = own); return close;
+    };
+    if (!work) maximise();
+    else if (isExact) { ownLevels = true; maximise(); }
+    else {
+      let own = false, failed = false;
+      try { own = isOwnFit(); } catch { failed = true; }
+      ownLevels = own;
+      if (!own) {
+        coefNat = start.slice(); maximise();
+        // (R's filter can fail to be maximised near 0 too: the fit is then R's from the estimates without the level)
+        if (failed && closeToOwn()) {
+          const free = { coefNat: coefNat.slice(), code }; ownLevels = true;
+          try { maximise(); } catch { ({ coefNat, code } = free); ownLevels = false; }
+        }
+      }
     }
-    maximise();
-    if (work && !ownLevels && closeToOwn()) { ownLevels = true; if (mask.some(Boolean)) maximise(); }
     const { ar, ma, sar, sma, reg } = split(coefNat); const { phi, theta } = expandArma(ar, ma, sar, sma, s);
     const f = filtered(reg, phi, theta);
     sigma2 = f.ssq / f.nu; nobs = f.nu;

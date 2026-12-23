@@ -1,0 +1,62 @@
+== 1.49.2 before this block
+TS1 +0 (sigma2, width) [1.13444, 4.62779]
+TS1 +2000 (sigma2, width) [2.31691, 6.5782]
+TS1 +45000 (sigma2, width) [594.008, 98.6521]
+TS2 date - 0 (sigma2, MLE, loglik) [4.2909, 1.14837, -72.4549]
+TS2 date - 45000 (sigma2, MLE, loglik) [1.22626, 1.14759, -72.4419]
+TS3 one missing (drift, sigma2, forecasts; true 16 18 21) [[2], 528, [38, 40, 43]]
+TS3 complete (drift, sigma2, forecasts; true 16 18 21) [[2], 505.044, [38, 40, 43]]
+TS4 step+noise [[0.441492, 2.69944, 0.161685], [0.2635, 0.827803, 0.204544], -20.3227, 0]
+TS4 q+step+noise [[0.808013, 0.0453482, 0.00527267, -0.017931], [NaN, NaN, NaN, NaN], -25.3324, 0]
+TS4 of 60: NaN SE without a warning 60 below the nested model 60
+TS5 fits below the maximum of 60: 40
+TS6 +0 (loglik, sigma2, SE at 4) [-75.9097, 5.81135, 9.61724]
+TS6 +5000 (loglik, sigma2, SE at 4) [-83.347, 9.39419, 12.2879]
+TS6 +20000 (loglik, sigma2, SE at 4) [-112.814, 63.1393, 33.6565]
+TS6 +30000 (loglik, sigma2, SE at 4) [-75.9097, 5.81135, 9.61724]
+TS7 date + 0 (slope, SE) [0.00139499, 0.107398]
+TS7 date + 45000 (slope, SE) [0.000287101, 0.017651]
+TS9 forecast 0.5 %, 50 %, forecastEts 0.5 % [[[12.5672]], [[12.5672]], [[11.87]]]
+TS10 arima0 at frequency 4.35, 4 (loglik) Invalid array length
+TS11 (0,1,0) +0 sigma2 1.02986
+TS11 (0,1,0) +990 sigma2 1.11924
+TS11 (0,1,0) +1010 sigma2 1.12288
+TS11 (0,1,0) +5000 sigma2 1.02986
+TS11 (0,1,0) +1000000 sigma2 1.02986
+TS12 auto.arima: no suitable ARIMA model found
+sigma2 of forecastArima: 3 of 300
+    1 0,2,1|0,0,0|4 n22 gaps0 regs0 +2000 @45000 [13.9472, 14.3683]
+    24 0,2,1|0,0,0|4 n40 gaps0.2 regs2 +100 @20000 [10.4905, 13.2633]
+log-likelihood: 44 of 300
+    9 0,0,1|0,1,1|12 n56 gaps0 regs2 fixed +20000 @45000 [-126.393, -126.439]
+    18 1,2,0|0,1,0|12 n55 gaps0.08 regs0 +45000 @0 [-96.8927, -181.493]
+NaN SE without a warning: 1 of 300
+    169 0,1,1|0,1,1|4 n20 gaps0.2 regs2 +1000000 @20000
+{ used: 778, bad: 10, nested: 0, compared: 170 }
+== after
+TS1 +0 (sigma2, width) [1.13444, 4.62779]
+TS1 +2000 (sigma2, width) [1.13443, 4.62779]
+TS1 +45000 (sigma2, width) [1.13443, 4.62779]
+TS2 date - 0 (sigma2, MLE, loglik) [1.22585, 1.1476, -72.442]
+TS2 date - 45000 (sigma2, MLE, loglik) [1.22626, 1.14759, -72.4419]
+TS3 one missing (drift, sigma2, forecasts; true 16 18 21) [[0.166667], 0, [16, 18, 21]]
+TS3 complete (drift, sigma2, forecasts; true 16 18 21) [[0.166667], 0, [16, 18, 21]]
+TS4 step+noise [[0.441494, 2.69944, 0.161687], [0.2635, 0.827805, 0.204544], -20.3227, 0]
+TS4 q+step+noise [[0.337335, -0.0138616, 3.43093, 0.202664], [0.327409, 0.0101511, 0.908766, 0.213161], -19.5151, 0]
+TS4 of 60: NaN SE without a warning 0 below the nested model 0
+TS5 fits below the maximum of 60: 0
+TS6 +0 (loglik, sigma2, SE at 4) [-75.9097, 5.81135, 9.61724]
+TS6 +5000 (loglik, sigma2, SE at 4) [-75.9097, 5.81135, 9.61725]
+TS6 +20000 (loglik, sigma2, SE at 4) [-75.9097, 5.81135, 9.61725]
+TS6 +30000 (loglik, sigma2, SE at 4) [-75.9097, 5.81135, 9.61725]
+TS7 date + 0 (slope, SE) [0.00139499, 0.107398]
+TS7 date + 45000 (slope, SE) [0.0013949, 0.107399]
+TS9 forecast 0.5 %, 50 %, forecastEts 0.5 % [[[11.87]], [[12.5672]], [[11.87]]]
+TS10 arima0 at frequency 4.35, 4 (loglik) [-47.8638, -47.8638]
+TS11 (0,1,0) +0 sigma2 1.02986
+TS11 (0,1,0) +990 sigma2 1.02986
+TS11 (0,1,0) +1010 sigma2 1.02986
+TS11 (0,1,0) +5000 sigma2 1.02986
+TS11 (0,1,0) +1000000 sigma2 1.02986
+TS12 auto.arima: the regressors are collinear after the differencing: their coefficients are not determined
+{ used: 777, bad: 0, nested: 0, compared: 170 }

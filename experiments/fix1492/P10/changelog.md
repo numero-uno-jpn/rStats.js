@@ -1,0 +1,9 @@
+- arima, forecastArima, autoArima (differenced models): the log-likelihood, sigma2, slopes, standard errors and forecasts depended on the level of the series below 10000 steps ((1,2,0)(0,1,0)4 at + 20000: sigma2 63.1 for 5.81) and on the origin of a regressor ((1,2,1)(0,1,0)4 with dates: SE of the slope 0.018 for 0.107); now they do not, beyond 0.01 in the log-likelihood.
+- forecastArima, autoArima: sigma2 grew with the level of a seasonal model with a missing value in each season (594 for 1.13 at + 45000) and with a regressor far from 0 (4.29 for 1.23), and jumped where the level passed a limit; now it is within 1% of that at level 0.
+- arima: with gaps under a seasonal difference and several regressors the search started from a few complete rows and stopped far below the maximum with NaN standard errors, without a warning; now every value is used for the start.
+- arima: a fixed slope on a regressor far from 0 (dates) with a free mean stopped below the maximum in 40 of 60 fits; now at it.
+- autoArima: an exact seasonal pattern with a step per period of the season got the whole step as its drift per observation (forecasts 38, 40, 43 for 16, 18, 21); now the step divided by the period.
+- autoArima: where no model can be fitted because the regressors are collinear, the error says so.
+- forecast, ses, holt, hw, thetaf, stlf, forecastStlm: a level below 1% given as a fraction (0.005) was converted twice and gave the 50% limits; now 0.5%.
+- arima0: a seasonal frequency that is not an integer stopped with "Invalid array length"; now it is truncated, as arima's.
+- loess: with fewer distinct x of positive weight than coefficients (ties, robustness weights of 0) the fit was drawn towards 0 (667 for data at 2000); now the polynomial of the highest degree the data determine.
