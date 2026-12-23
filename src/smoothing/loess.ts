@@ -15,7 +15,8 @@
 //   surface is "direct" (Choice 1: R's two-dimensional interpolation is not reproduced).
 // - The statistics are exact (Choice 2): the operator L of the fitted values, trace.hat = tr(L), one.delta =
 //   tr((I - L)'(I - L)), two.delta = tr(((I - L)'(I - L))^2), enp = one.delta + 2 trace.hat - n, s = sqrt(sum(w r^2) /
-//   one.delta). R's default approximates the deltas (Cleveland and Grosse 1991; up to 14% off for small spans).
+//   one.delta). With unequal prior weights the deltas are those of W^(1/2) L W^(-1/2) (weightedDeltas), so that s is that
+//   of the weighted regression; R's are of L itself. R's default approximates the deltas (Cleveland and Grosse 1991; up to 14% off for small spans).
 // - family "symmetric": `iterations` - 1 rounds of biweight robustness weights (1 - (r / 6m)^2)^2, m = median |r|; the
 //   statistics are those of the first (Gaussian) operator, as R; s from Cleveland's pseudovalues (approximate:
 //   R's rule not found, Choice 10).
@@ -103,13 +104,13 @@ export interface LoessResult extends NaActionResult {
   fitted: number[];
   /** The residuals y - fitted. */
   residuals: number[];
-  /** The equivalent number of parameters, one.delta + 2 traceHat - n. */
+  /** The equivalent number of parameters, tr(L'L) (one.delta + 2 traceHat - n without weights). */
   enp: number;
   /** The residual standard error. */
   s: number;
-  /** tr((I - L)'(I - L)) (exact). */
+  /** tr((I - L)'(I - L)) (exact); with unequal prior weights W of W^(1/2) L W^(-1/2). */
   oneDelta: number;
-  /** tr(((I - L)'(I - L))^2) (exact). */
+  /** tr(((I - L)'(I - L))^2) (exact), with weights as oneDelta. */
   twoDelta: number;
   /** The trace of the hat matrix L. */
   traceHat: number;

@@ -516,7 +516,11 @@ function equilibrated(A: Mat): { by: Mat; exponent: number } {
   const of = (v: number): number => (v === -Infinity ? 0 : v);
   const r = Array.from({ length: n }, (_, i) => of(Array.from({ length: n }, (_, j) => e[i + j * n]!).reduce((a, b) => Math.max(a, b), -Infinity)));
   const c = Array.from({ length: n }, (_, j) => of(r.reduce((a, ri, i) => Math.max(a, e[i + j * n]! - ri), -Infinity)));
-  const by = { ...A, data: A.data.map((v, q) => ldexp(v, -(r[q % n]! + c[Math.floor(q / n)]!))) };
+  // (in two steps: the power can be beyond 2^1023 for a subnormal entry)
+  const by = { ...A, data: A.data.map((v, q) => {
+    const k = -(r[q % n]! + c[Math.floor(q / n)]!), half = Math.trunc(k / 2);
+    return ldexp(ldexp(v, half), k - half);
+  }) };
   return { by, exponent: [...r, ...c].reduce((a, b) => a + b, 0) };
 }
 

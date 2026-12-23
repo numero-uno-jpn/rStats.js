@@ -1,0 +1,26 @@
+- `qr` at a small tolerance, seen through `glm` (also `lda`, `glmConfint`): an exactly dependent column (a date beside its year, month and day) was kept: coefficients of 1e10 and more, wrong deviance and degrees of freedom; it is now dropped (NaN coefficient).
+- `qr` with `tol: 0` and a zero column: Q was not orthogonal and `qrX`, `qrFitted` were wrong.
+- `determinant`, `det`: Infinity, or lost digits, for entries near 1e308 or far apart in size.
+- `rbind`: null and "" stayed in the result; they are NaN, as in `cbind`.
+- `nlminb` (1.49.2 only): could return a point where the objective is NaN, with an invented value.
+- `nlminb`: stopped far from the minimum, with convergence 0, for regressions on covariates of different units, for a parameter starting at 0 with a large objective, and for an objective beyond 2^100 at the start; it reaches the minimum.
+- `splinefun` "monoH.FC": could still fall between increasing data. An abbreviated "periodic" did not warn of unequal ends.
+- `polyroot`: distinct roots up to 6 % apart were returned as double roots.
+- `loess`, `loessSmooth`, family "symmetric" (1.49.2 only): with a gross outlier NaN, or the outlier itself; it is left out again.
+- `predictLoess`: `se` ignored the prior weights (weights of 4 doubled it).
+- `anovaLoess`: the residual sums of squares ignored the weights.
+- `loess` with unequal or zero weights: `s`, `oneDelta`, `twoDelta` did not belong to the weighted sum of squares.
+- `loess` `enpTarget` with `dropSquare`: the dropped squares were counted as parameters.
+- `loessSmooth`: the last value could be NaN.
+- `ppr`: predictors whose units differ by 1e5 or more lost the direction; full-length `weights` with a row left out for a missing value was an error.
+- `sample`, `sampleInt` without replacement: could draw an element of weight 0 beside tiny weights, and lost the ratio of tiny weights.
+- `besselY`, `besselJ` of a negative order: up to 1.6e-3 off for an order next to an integer (0.07 * 100) and x < 1. NaN or a lost term for x below 1e-300; `besselY(1e-310, 3)` was NaN; `besselI(1e-310, -0.9999999)` was Infinity.
+- `pmvt`, `pmvnorm`, `qmvt`, `qmvnorm` (1.49.2 only): a singular correlation matrix rounded to 3 or 6 digits was refused.
+- `pmvt` with three or more variables, few degrees of freedom and limits far out: the tail was missed (1 - P of 1e-15 for 6e-6).
+- `qmvt`: wrong below -3.6e21; in one dimension only as good as `abseps`, now the t quantile.
+- `pbvnorm`: a lower tail beside an unbounded coordinate was 0.
+- d, p and q functions: an Int32Array, Float32Array, ... as a parameter gave a wrong number, NaN or no end.
+- `qf` with df1 from about 6e18: returned its starting value.
+- `distSummary`: "f" mean for df2 <= 2 is Infinity (was NaN), and df2 = Infinity is accepted.
+- `pweibull`, `pexp` with `logP`: -Infinity for an ordinary logarithm such as -11512.9.
+- `psmirnov`, `qsmirnov`, `rsmirnov`: a missing value in `z` was taken as a value; now an error.

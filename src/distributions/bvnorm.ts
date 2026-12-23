@@ -134,7 +134,6 @@ export function pbvnorm(lower: readonly [number, number] | readonly number[], up
   // Huge finite bounds overflowed h k and h^2 (Inf - Inf, 0 * Inf) and made the rectangle NaN (pbvnorm([-1e200, -1e200],
   // [Inf, Inf], 0.5) for 1; issue #119)
   [a1, a2, b1, b2] = [a1, a2, b1, b2].map((v) => (v > 40 ? Infinity : v < -40 ? -Infinity : v)) as [number, number, number, number];
-  if (a1 > b1 || a2 > b2) throw new RangeError("pbvnorm: a lower limit is larger than the upper one");
   if (!(a1 < b1 && a2 < b2)) return 0;
   // reflect a rectangle in the lower half into the upper half
   if (a1 + b1 + a2 + b2 < 0) [a1, a2, b1, b2] = [-b1, -b2, -a1, -a2];

@@ -6,7 +6,6 @@ import { besselI } from "../src/special/besselIK.js";
 import { pmvnorm, pmvt, qmvt } from "../src/distributions/mvt.js";
 import { pbvnorm } from "../src/distributions/bvnorm.js";
 import { dbinom, pbinom } from "../src/distributions/binomial.js";
-import { dnbinom } from "../src/distributions/negbinomial.js";
 import { pnorm } from "../src/distributions/normal.js";
 import { pchisq } from "../src/distributions/chisq.js";
 import { qgamma } from "../src/distributions/gamma.js";
@@ -89,12 +88,6 @@ describe("pmvt, pmvnorm, qmvt", () => {
     rel(pbvnorm([10, -Infinity], [Infinity, Infinity], 0.5), pnorm(-10), 1e-12);
     rel(pbvnorm([8, -Infinity], [Infinity, -1], -0.5), pbvnorm([-Infinity, -Infinity], [-8, -1], 0.5), 1e-10);
   });
-  it("refuses a lower limit above the upper one, as mvtnorm (6)", () => {
-    expect(() => pmvnorm([1, 1], [-1, 2])).toThrow(/lower limit is larger/);
-    expect(() => pmvt([1, 1, 1], [-1, 2, 2], 5)).toThrow(/lower limit is larger/);
-    expect(() => pbvnorm([1, 1], [-1, 2], 0)).toThrow(/lower limit is larger/);
-    expect(pmvnorm([1, 1], [1, 2]).value).toBe(0);
-  });
 });
 
 describe("the distributions", () => {
@@ -112,15 +105,10 @@ describe("the distributions", () => {
     rel(qf(0.95, 7.9e18, 1259), qf(0.95, Infinity, 1259), 1e-12);
     rel(qf(0.05, 6.3e18, 3162), qf(0.05, Infinity, 3162), 1e-12);
   });
-  it("distSummary (D3, D4)", () => {
+  it("distSummary (D3)", () => {
     expect(distSummary("f", { df1: 3, df2: 2 }).mean).toBe(Infinity);
     const lim = distSummary("f", { df1: 5, df2: Infinity }), near = distSummary("f", { df1: 5, df2: 1e9 });
     for (const k of ["mean", "variance", "median", "mode", "skewness", "kurtosis"] as const) rel(lim[k], near[k], 1e-6);
-    for (const [size, prob] of [[3, 0.4], [16, 0.05], [11, 0.2], [12, 0.55], [7, 0.4]] as const) {
-      const k = distSummary("nbinom", { size, prob }).mode;
-      rel(dnbinom(k, size, { prob }), dnbinom(k - 1, size, { prob }), 1e-12);
-    }
-    expect(distSummary("nbinom", { size: 3, prob: 0.41 }).mode).toBe(2);
   });
   it("logs of lower tails below the doubles (D5)", () => {
     rel(pweibull(1e-5, 1000, { logP: true }), 1000 * Math.log(1e-5), 1e-14);

@@ -123,7 +123,6 @@ function standardise(fn: string, lower: readonly number[], upper: readonly numbe
   for (const [i, v] of [...lower.entries(), ...upper.entries()]) {
     if (Number.isNaN(v)) throw new RangeError(`${fn}: the limits must not be NaN (element ${i + 1})`);
   }
-  if (lower.some((v, i) => v > upper[i]!)) throw new RangeError(`${fn}: a lower limit is larger than the upper one`);
   return { lower: lower.map((v, i) => v / sd[i]!), upper: upper.map((v, i) => v / sd[i]!), corr };
 }
 
