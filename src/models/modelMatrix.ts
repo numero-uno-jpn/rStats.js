@@ -262,7 +262,7 @@ export function usedRowCount(names: readonly string[], calls: ReadonlyMap<string
  * its levels) or a matrix (poly, ns, bs), over all the rows of the data (R evaluates them before dropping the rows
  * with missing values). With `state`, the calls reuse it (prediction); otherwise they record what they learn.
  */
-export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState, names?: readonly string[]): EvaluatedCalls {
+export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState, names?: readonly string[], columnLevels?: DesignOptions["levels"]): EvaluatedCalls {
   const out: DataFrame = { ...data };
   const matrices: Record<string, { cols: number[][]; names: string[] }> = {};
   const levels: Record<string, string[]> = {};
@@ -271,7 +271,7 @@ export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame,
   // the rows of the variables of the frame (`names`), not of an unrelated first column, as R's model.frame
   // (experiments/debug144-log.md M7)
   const n = (names === undefined ? undefined : usedRowCount(names, calls, data)) ?? Object.values(data)[0]?.length ?? 0;
-  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings };
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings, ...(columnLevels === undefined ? {} : { levels: columnLevels }) };
   for (const [label, expr] of calls) {
     const v = evalExpr(expr, ctx);
     const len = valueLength(v);
@@ -323,7 +323,9 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
     for (const [name, call] of formulaCalls({ ...parsed, rhs: options.extraCallsRhs }, options.extraCallsRhs)) if (!calls.has(name)) calls.set(name, call);
   }
   for (const name of [...calls.keys()]) if (!frameNames.includes(name)) calls.delete(name);
-  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState, frameNames);
+  // (in a fit, a column given `levels` is that factor inside the calls too, as in factor(g) and I(g == "a"): R's data
+  // hold the factor before the formula is evaluated)
+  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState, frameNames, options.formulaState === undefined ? options.levels : undefined);
   const frameData = evaluated?.data ?? data;
   const frameOptions: Parameters<typeof modelFrame>[2] = {};
   const levelsGiven = evaluated === undefined || Object.keys(evaluated.levels).length === 0 ? options.levels : { ...evaluated.levels, ...options.levels };

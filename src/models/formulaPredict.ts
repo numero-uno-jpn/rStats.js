@@ -6,7 +6,8 @@
 // na.action = na.pass, a row with a missing value gets NaN columns (its prediction NaN), and a factor level not seen in
 // the fit is an error ("factor g has new level d").
 
-import { dotColumns, expandDot, formulaCalls, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { dotColumns, expandDot, formulaCalls, parseFormula, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { qr } from "../linalg/qr.js";
 import { exprVariables, type FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
 import { design, type Design, type DesignContrast } from "./modelMatrix.js";
@@ -91,13 +92,29 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
   const parsed: ParsedFormula = { response: undefined, rhs: info.rhs };
   const levels: Record<string, string[]> = {};
   for (const [name, lv] of Object.entries(info.xlevels)) if (Object.hasOwn(newdata, name)) levels[name] = fittedLevels(lv);
-  const d = design(parsed, newdata, {
-    levels,
+  const options = {
     intercept: info.intercept,
     formulaState: info.state,
     anyResponse: true,
     ...(info.contrasts === undefined ? {} : { contrasts: info.contrasts }),
-  });
+  };
+  let d = design(parsed, newdata, { levels, ...options });
+  if (d.colNames.length !== info.colNames.length) {
+    // a factor call (factor(g)) keeps the levels of its column, also one whose only rows the fit dropped: the columns
+    // are those of the fit's levels, as for a plain column
+    const calls: Record<string, string[]> = {};
+    d.terms.variables.forEach((v, i) => {
+      const fv = d.frame.variables[i];
+      const fitted = Object.hasOwn(info.xlevels, v) ? info.xlevels[v]! : undefined;
+      if (fitted === undefined || Object.hasOwn(newdata, v) || fv?.kind !== "factor") return;
+      for (const code of fv.codes) {
+        const label = code < 0 ? undefined : fv.levels[code]!;
+        if (label !== undefined && !fitted.includes(label)) throw new RangeError(`factor ${v} has new level ${label}`);
+      }
+      calls[v] = fittedLevels(fitted);
+    });
+    d = design(parsed, newdata, { levels: { ...levels, ...calls }, ...options });
+  }
   // the rows of the variables the model uses, not of the first column (experiments/debug144-log.md M2)
   const n = d.rowCount;
   const pos = d.colNames.map((c) => info.colNames.indexOf(c));
@@ -111,6 +128,38 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
     if (d.offset !== undefined) offset[r] = d.offset[k]!;
   });
   return { x, offset, n, warnings: d.warnings };
+}
+
+/**
+ * Without an intercept the first factor of a formula has an indicator for every level and so holds the constant; the
+ * columns left when that term is taken out of the fit's matrix are those of the later factors' contrasts, a space that
+ * the formula without the term does not have (y ~ h + g - 1 without h would be "g with the mean of level a fixed at
+ * 0"). This gives the model matrix of the formula with the terms `labels` alone (and no intercept) on the fit's rows,
+ * when its column space is inside that of the fit's matrix `x` and differs from that of its columns `cols`; else
+ * undefined, and the columns are the reduced model (R's drop1 and car's Anova take the columns in every case).
+ * The rank is judged on the rows of positive weight.
+ */
+export function marginalDesign(fit: object, labels: readonly string[], x: readonly (readonly number[])[], cols: readonly number[], weights?: ArrayLike<number>): number[][] | undefined {
+  const info = formulaInfoOf(fit);
+  if (info?.data === undefined || info.rows === undefined || info.intercept || labels.length === 0) return undefined;
+  const rows = info.rows;
+  const n = Math.max(...rows) + 1;
+  const data = Object.fromEntries(Object.entries(info.data).map(([name, c]) => [name, (c as ArrayLike<unknown> | undefined)?.length! >= n && typeof c !== "string" ? rows.map((i) => (c as ArrayLike<unknown>)[i]) : c])) as DataFrame;
+  const parsed = parseFormula(`~ ${labels.join(" + ")} - 1`);
+  const d = design(parsed, data, {
+    levels: Object.fromEntries(Object.entries(info.xlevels).map(([name, lv]) => [name, fittedLevels(lv)])),
+    formulaState: info.state,
+    anyResponse: true,
+    ...(info.contrasts === undefined ? {} : { contrasts: info.contrasts }),
+  });
+  if (d.x.length !== x.length) return undefined;
+  const used = x.flatMap((_, i) => (weights === undefined || weights[i]! > 0 ? [i] : []));
+  const rank = (m: readonly (readonly number[])[]): number => ((m[0]?.length ?? 0) === 0 ? 0 : qr(used.map((i) => [...m[i]!])).rank);
+  const own = x.map((r) => cols.map((j) => r[j]!));
+  const reduced = rank(d.x);
+  const nested = rank(x.map((r, i) => [...r, ...d.x[i]!])) === rank(x);
+  const same = reduced === rank(own) && rank(own.map((r, i) => [...r, ...d.x[i]!])) === reduced;
+  return nested && !same ? d.x : undefined;
 }
 
 /** The variables of a fit's formula (columns and calls), those of each term, and the columns that a variable reads */
