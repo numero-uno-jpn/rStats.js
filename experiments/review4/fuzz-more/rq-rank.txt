@@ -1,0 +1,121 @@
+== 2 y ~ x1 + x2 + x2:x1 tau 0.9
+given 
+               coefficients        lower bd       upper bd
+(Intercept)  1.00002003e+06  9.99958135e+05 1.00026500e+06
+x1           8.46824113e+00 -1.55002879e+03 1.74883859e+01
+x2          -2.99977287e-01 -7.13371515e+00 1.05646028e+00
+x1:x2       -2.39578580e-01 -4.96043214e-01 1.25060577e+02
+iid = FALSE 
+[1] "non-conformable arguments"
+rows permuted 
+               coefficients        lower bd       upper bd
+(Intercept)  1.00002003e+06  9.99958135e+05 1.00026500e+06
+x1           8.46824113e+00 -1.55002879e+03 1.74883859e+01
+x2          -2.99977287e-01 -7.13371515e+00 1.05646028e+00
+x1:x2       -2.39578580e-01 -4.96043214e-01 1.25060577e+02
+y moved 
+            coefficients        lower bd    upper bd
+(Intercept) 12.028069346   -35.943411616 78.52924857
+x1           8.468241148 -1461.407733855 27.69376935
+x2          -0.299977287    -1.717944200  1.05646028
+x1:x2       -0.239578581    -0.781369334 42.08031010
+y in sd, ties broken by 1e-7 
+            coefficients       lower bd     upper bd
+(Intercept)  7.257202523  -21.448008424 47.050196626
+x1           5.067230858 -935.824377374 16.571412295
+x2          -0.179500621   -1.027983835  0.632165415
+x1:x2       -0.143359165   -0.467556194 25.180039762
+== 42 y ~ g tau 0.75
+given 
+            coefficients    lower bd     upper bd
+(Intercept)          142 133.5897527 147.91024727
+gB                   -13 -22.9883478  -6.75582612
+iid = FALSE 
+            coefficients    lower bd     upper bd
+(Intercept)          142 133.5897527 147.91024727
+gB                   -13 -23.0023905  -6.74820714
+rows permuted 
+            coefficients    lower bd     upper bd
+(Intercept)          142 133.5897527 147.91024727
+gB                   -13 -22.9883478  -6.75582612
+y moved 
+            coefficients    lower bd    upper bd
+(Intercept)           19  10.5897527 24.91024727
+gB                   -13 -22.9883478 -6.75582612
+y in sd, ties broken by 1e-7 
+            coefficients     lower bd     upper bd
+(Intercept)  1.080308222  0.909733208  1.250883238
+gB          -0.739158337 -1.023450048 -0.568583283
+== 38 y ~ x2 + x3 + g tau 0.25
+given 
+            coefficients      lower bd    upper bd
+(Intercept)  4.033391659  2.5782185946 5.055426693
+x2          -0.274618450 -0.4636820656 0.139786067
+x3          -0.437445319 -1.7139305651 0.689103965
+gB           0.568314377  0.0594538979 1.233971335
+gC          -0.443958394 -1.1256072625 0.539479240
+iid = FALSE 
+            coefficients         lower bd    upper bd
+(Intercept)  4.033391659   2.52992781e+00 5.124305210
+x2          -0.274618450  -6.72010826e-01 0.234935529
+x3          -0.437445319  -1.72555180e+00 0.717544251
+gB           0.568314377 -1.79769313e+308 1.506567541
+gC          -0.443958394  -1.15304170e+00 1.230470787
+rows permuted 
+            coefficients      lower bd    upper bd
+(Intercept)  4.033391659  2.5782185946 5.055426693
+x2          -0.274618450 -0.4636820656 0.139786067
+x3          -0.437445319 -1.7139305651 0.689103965
+gB           0.568314377  0.0594538979 1.233971335
+gC          -0.443958394 -1.1256072625 0.539479240
+y moved 
+            coefficients      lower bd    upper bd
+(Intercept)  1.033391659 -0.4217814054 2.055426693
+x2          -0.274618450 -0.4636820656 0.087443406
+x3          -0.437445319 -1.7139305651 0.689103965
+gB           0.568314377  0.0594538979 1.233971335
+gC          -0.443958394 -1.1256072625 0.539479240
+y in sd, ties broken by 1e-7 
+            coefficients      lower bd    upper bd
+(Intercept)  1.717780634 -0.7011168681 3.416684349
+x2          -0.456491330 -0.7707669780 0.345304443
+x3          -0.727154187 -2.8490235388 1.145480327
+gB           0.944694632  0.0988287503 2.051199584
+gC          -0.737980842 -1.8710686076 0.896762895
+== 47 y ~ x1 + x2 tau 0.5
+given 
+            coefficients     lower bd     upper bd
+(Intercept)    52.984375 19.450774236 69.680461915
+x1              0.018750 -0.135909646  0.316654001
+x2             -2.178125 -6.358597183  1.231629120
+iid = FALSE 
+            coefficients     lower bd     upper bd
+(Intercept)    52.984375 19.071083899 69.906973182
+x1              0.018750 -0.137195561  0.316976263
+x2             -2.178125 -6.368665144  1.271682603
+rows permuted 
+            coefficients     lower bd     upper bd
+(Intercept)    52.984375 19.450774236 69.680461915
+x1              0.018750 -0.135909646  0.316654001
+x2             -2.178125 -6.358597183  1.231629120
+y moved 
+            coefficients      lower bd     upper bd
+(Intercept)     3.984375 -29.549225764 20.680461915
+x1              0.018750  -0.135909646  0.316654001
+x2             -2.178125  -6.358597183  1.231629120
+y in sd, ties broken by 1e-7 
+              coefficients      lower bd     upper bd
+(Intercept)  0.37979468449 -2.7007030326 1.9135495903
+x1           0.00172245256 -0.0124850758 0.0290888118
+x2          -0.20008950654 -0.5841201043 0.1131412943
+== 51 y ~ x1 + x2 + x1:x2 tau 0.25
+given 
+[1] "Singular design matrix"
+iid = FALSE 
+[1] "Singular design matrix"
+rows permuted 
+[1] "Singular design matrix"
+y moved 
+[1] "Singular design matrix"
+y in sd, ties broken by 1e-7 
+[1] "Singular design matrix"
