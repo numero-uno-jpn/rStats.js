@@ -34,5 +34,11 @@
     "severity": "medium",
     "area": "models",
     "en": "rq and geeglm stopped with a singular-matrix error when levels declared a level with no observations."
+  },
+  {
+    "item": "R2-5",
+    "severity": "low",
+    "area": "meta",
+    "en": "predictRma returned empty results without a message when newmods was not an array (an object of columns or a single number)."
   }
 ]

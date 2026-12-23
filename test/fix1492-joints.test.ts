@@ -5,8 +5,9 @@ import * as E from "../src/entries/emmeans.js";
 import * as G from "../src/entries/regression.js";
 import * as X from "../src/entries/mixed.js";
 import * as P from "../src/entries/plot.js";
+import * as T from "../src/entries/tests.js";
 
-const R = { ...M, ...G, ...X, ...E, ...P };
+const R = { ...M, ...G, ...X, ...E, ...P, ...T };
 
 const n = 24;
 const idx = Array.from({ length: n }, (_, i) => i);
@@ -122,5 +123,19 @@ describe("R2-4 and K2: a declared level without rows", () => {
     const e = R.geeglm("b ~ x + g", data, { id: "id", family: "binomial", levels: { ...levels, b: ["no", "yes"] } });
     const a = R.geeglm("b ~ x + g", { ...data, b: data.b.map((v) => (v === "yes" ? 1 : 0)) }, { id: "id", family: "binomial" });
     expect(e.coefficients).toEqual(a.coefficients);
+  });
+});
+
+describe("R2-5: newmods in a wrong form", () => {
+  const yi = [0.1, 0.4, 0.3, 0.8, 0.5, 0.9], vi = [0.04, 0.05, 0.03, 0.06, 0.04, 0.05], x = [1, 2, 3, 4, 5, 6];
+  const f = () => R.rma(yi, vi, { mods: "~ x", data: { x } });
+  it("predictRma and predictRmaMv refuse it", () => {
+    for (const newmods of [{ x: [1, 2] }, 2, [], ["1"]]) {
+      expect(() => R.predictRma(f(), { newmods: newmods as never })).toThrow("predictRma: 'newmods' must be");
+    }
+    const mv = R.rmaMv(yi, vi, { data: { x, id: x }, mods: "~ x", random: "~ 1 | id" });
+    expect(() => R.predictRmaMv(mv, { newmods: { x: [1] } as never })).toThrow("predictRmaMv: 'newmods' must be");
+    expect((R.predictRma(f(), { newmods: [1, 2] }).pred as number[]).length).toBe(2);
+    expect((R.predictRma(f(), { newmods: [[1], [2], [3]] }).pred as number[]).length).toBe(3);
   });
 });

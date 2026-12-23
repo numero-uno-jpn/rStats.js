@@ -4,6 +4,7 @@
 // likelihood, and moment equations; no R or package implementation is used.
 
 // generated: na-normalize.mjs (import)
+import { checkNewmods } from "../internal/newmods.js";
 import { checkChoice } from "../internal/choice.js";
 import { lm, type LmResult } from "./lm.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
@@ -1765,6 +1766,7 @@ export function predictRma(
     rows = moderators === 0 ? [object.intercept ? [1] : []] : object.mods.map((r) => r.slice());
   } else {
     const n = options.newmods;
+    checkNewmods("predictRma", n);
     // 1.44.3 (K1): a vector is one value per prediction for a model of one moderator, and one row (the values of the
     // moderators) for two or more, as metafor; each element became a row [1, z] before, wrong for two or more moderators
     if (n.length > 0 && typeof n[0] === "number" && p - (object.intercept ? 1 : 0) > 1) rows = [Array.from(n as readonly number[])];

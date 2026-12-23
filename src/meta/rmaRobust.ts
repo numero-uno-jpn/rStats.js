@@ -9,6 +9,7 @@
 // No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { checkNewmods } from "../internal/newmods.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
@@ -407,6 +408,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
     rows = Array.from({ length: n }, () => Array.from({ length: p }, (_, j) => (j === m.icol ? 1 : NaN)));
   } else {
     const nm = options.newmods;
+    checkNewmods("predictRmaMv", nm);
     const asRows: number[][] = typeof nm[0] === "number" ? (p - (hasInt ? 1 : 0) === 1 ? (nm as readonly number[]).map((v) => [v]) : [Array.from(nm as readonly number[])]) : (nm as readonly (readonly number[])[]).map((r) => Array.from(r));
     rows = asRows.map((r) => {
       if (r.length === p) return r;

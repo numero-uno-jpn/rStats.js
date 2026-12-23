@@ -4,3 +4,4 @@
 - predictionBandData, a fit of another kind (glm too): "predictionBandData needs a fit of lm or aov, not a <kind> fit".
 - survfit, cluster() in the formula: "survfit does not take a cluster() term (coxph and survreg do)".
 - formulas of other fits, cluster(): "cluster() is only allowed as a term of coxph and survreg" (was "... of the survival functions (coxph, survfit, survreg)").
+- predictRma, predictRmaMv, newmods in a wrong form: "<fn>: 'newmods' must be a non-empty array of numbers or an array of rows of numbers (one column per moderator)".
