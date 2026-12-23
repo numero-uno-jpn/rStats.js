@@ -17,4 +17,4 @@ export { kernel, kernelValue, kernelCoefficients, dfKernel, bandwidthKernel, ker
 export { specTaper, specPgram, spectrum, cpgram, type SpecPgramOptions, type SpecResult, type SpecNaAction, type SpectrumOptions, type CpgramOptions, type CpgramResult } from "../timeseries/spectrum.js";
 export { armaAcf, armaToMa, acf2Ar, arimaSim, type ArmaAcfOptions, type ArimaSimModel, type ArimaSimOptions } from "../timeseries/armaTools.js";
 export { makeArima, kalmanLike, kalmanRun, kalmanSmooth, kalmanForecast, type StateSpaceModel, type KalmanOptions, type KalmanLikeResult, type KalmanRunResult, type KalmanSmoothResult, type KalmanForecastResult, type MakeArimaOptions } from "../timeseries/kalman.js";
-export { structTS, tsSmooth, tsdiag, type StructTSOptions, type StructTSResult, type TsdiagResult } from "../timeseries/structTS.js";
+export { structTS, tsSmooth, tsdiag, naKalman, type NaKalmanOptions, type StructTSOptions, type StructTSResult, type TsdiagResult } from "../timeseries/structTS.js";

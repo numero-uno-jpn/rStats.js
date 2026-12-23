@@ -409,6 +409,19 @@
         "doOut": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
     },
+    "powerTransform": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","separation","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "family": {"levels":[{"level":"default","absent":true},{"level":"bcPower","eq":["bcPower"]},{"level":"yjPower","eq":["yjPower"]}]},
+        "confLevel": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]}
+      }
+    },
+    "yjPower": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {}
+    },
     "skewness": {
       "axes": ["na","ties","constant","single","smallN","scaleHuge","scaleTiny","pow2","offset","outlier"],
       "axesEdited": true,

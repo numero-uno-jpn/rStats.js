@@ -304,7 +304,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `bandwidth.kernel()` | `bandwidthKernel` | The bandwidth of a smoothing kernel, sqrt(sum (1/12 + i^2) k[i]). |
 | `forecast::bizdays()` | `bizdays` | Trading days in each month or quarter (forecast's `bizdays()`): weekdays minus the holidays of the financial centre. |
 | `Box.test()` | `boxTest` | Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations, Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom. |
-| `forecast::BoxCox.lambda()` | `boxCoxLambda` | Chooses the Box-Cox lambda by Guerrero's method or the profile log-likelihood. |
+| `forecast::BoxCox.lambda()` | `boxCoxLambda` | Chooses the Box-Cox lambda of a time series by Guerrero's method or the profile log-likelihood. |
 | `forecast::BoxCox()` | `boxCox` | The Box-Cox transformation: log(x) for lambda = 0, (sign(x) \|x\|^lambda - 1) / lambda otherwise. |
 | `stats::ccf()` | `ccf` | Computes cross-correlation or cross-covariance of two equal-length series. |
 | `forecast::checkresiduals()` | `checkresiduals` | The Ljung-Box test of a model's residuals (forecast's `checkresiduals()`, without the plots): lag = min(2m, n/5) for seasonal data or min(10, n/5), at least df + 3, df = the number of ARMA coefficients. |
@@ -344,6 +344,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::monthdays()` | `monthdays` | Days in each month or quarter (forecast's `monthdays()`). |
 | `forecast::mstl()` | `mstl` | forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is supsmu(1:n, x). |
 | `mvfft()` | `mvfft` | The transform of each column. |
+| `imputeTS::na_kalman()` | `naKalman` | Fills the missing values of a time series by Kalman smoothing on a structural model fitted by maximum likelihood: each missing value becomes the smoothed level, plus the smoothed season for "BSM". |
 | `forecast::na.interp()` | `naInterp` | Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series, the ends constant; for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, max(1, floor(n/10))); a term the observed values do not determine counts 0, as R's prediction from a rank-deficient fit), the seasonally adjusted series interpolated linearly; when that leaves [min - r/2, max + r/2] of the observed values the linear interpolation instead. |
 | `forecast::naive()` | `naive` | Naive forecasts (forecast's `naive()`). |
 | `forecast::ndiffs()` | `ndiffs` | The number of first differences needed for stationarity by a unit root test. |
@@ -947,6 +948,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `qcc::pareto.chart()` | `paretoChart` | The table of a Pareto chart without the plot: frequencies in decreasing order with the cumulative frequencies and percentages. |
 | `tidyr::pivot_longer()` | `pivotLonger` | Reshapes a data frame from wide to long: the selected columns become rows. |
 | `tidyr::pivot_wider()` | `pivotWider` | Reshapes a data frame from long to wide: the values of `namesFrom` become columns, filled from `valuesFrom`. |
+| `car::powerTransform()` | `powerTransform` | The maximum likelihood estimate of the parameter of a Box-Cox or Yeo-Johnson transformation of one sample towards normality, with its standard error, Wald interval and likelihood ratio tests of lambda = 0 and 1. |
 | `ppoints()` | `ppoints` | The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. |
 | `pretty()` | `pretty` | About n + 1 equally spaced "round" values covering the range of `x`. |
 | `qcc::process.capability()` | `processCapability` | Process capability indices of an xbar or xbar.one chart. |
@@ -974,6 +976,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `var()` | `variance` | Sample variance. |
 | `weighted.mean()` | `weightedMean` | Weighted mean `sum(x w) / sum(w)`. |
 | `xtabs()` | `xtabs` | Contingency table of the rows of a data frame by the variables of a formula. |
+| `car::yjPower()` | `yjPower` | The Yeo-Johnson transformation: for x >= 0 the Box-Cox transformation of x + 1, ((x + 1)^lambda - 1) / lambda (log(x + 1) at lambda = 0); for x < 0 minus that of 1 - x with 2 - lambda, -((1 - x)^(2 - lambda) - 1) / (-log(1 - x) at lambda = 2). |
 | (not in R) | `fromRows` | A data frame from an array of row objects, the usual shape of JSON and of parsed CSV. |
 | (not in R) | `medianChart` | The median chart of subgroups of equal size 2 to 10, with the JIS factors A4, D3, D4: medians charted around the mean median with limits `+- A4 Rbar`, ranges around Rbar with limits `D3 Rbar`, `D4 Rbar`. |
 | (not in R) | `toRows` | The rows of a data frame as an array of objects, the inverse of `fromRows`. |

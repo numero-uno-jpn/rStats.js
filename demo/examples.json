@@ -2029,6 +2029,21 @@
       "r": "local({ f <- StructTS(Nile, \"level\"); sapply(1:5, function(i) Box.test(f$residuals, lag = i, type = \"Ljung-Box\")$p.value) })",
       "tol": 0.001,
       "tolNote": { "en": "R's optimiser stops near the optimum (StructTS: optim's L-BFGS-B at its default tolerance, which moves the residuals); rStats.js goes on to it, so the values agree to about 4 digits", "ja": "R の最適化 (StructTS が使う optim の L-BFGS-B) は、既定の許容誤差で最適点の手前で止まり、残差もその分ずれます。rStats.js は最適点まで進むので、一致は約 4 桁です。" } },
+    {
+      "id": "ts-na-kalman",
+      "tab": "timeseries",
+      "title": {
+        "en": "Missing values of a series filled by Kalman smoothing, a missing first value included (imputeTS's na_kalman; R's side here is its treatment written with StructTS)",
+        "ja": "カルマン平滑化による系列の欠損値の補完 (先頭の欠損を含む。imputeTS の na_kalman。R 側は同じ扱いを StructTS で書いたもの)"
+      },
+      "js": "(() => { const x = [NaN, 5, 7, 8, NaN, 12, 11, 13, 15, 14, NaN, 18, 17, 21]; return [\"trend\", \"level\"].flatMap((type) => naKalman(x, { type }).filter((_, i) => Number.isNaN(x[i]))); })()",
+      "r": "local({ x <- c(NA, 5, 7, 8, NA, 12, 11, 13, 15, 14, NA, 18, 17, 21); z <- x; z[1] <- x[!is.na(x)][1]; unlist(lapply(c(\"trend\", \"level\"), function(ty) as.numeric(tsSmooth(StructTS(ts(z), type = ty))[, \"level\"])[is.na(x)])) })",
+      "tol": 1e-06,
+      "tolNote": {
+        "en": "the variances are estimated numerically",
+        "ja": "分散は数値的に推定します"
+      }
+    },
     { "id": "splines-eda-133", "tab": "smoothing",
       "title": { "en": "B-spline and natural spline bases (bs, ns) with their knots, and the natural spline basis at new points (predict)", "ja": "B スプラインと自然スプラインの基底 (bs・ns) と結び目、新しい点での自然スプラインの基底 (predict)" },
       "js": "(() => { const x = [1, 2, 2, 3, 5, 8, 9, 12, 14, 15, 17, 20]; const b = bs(x, { df: 5 }); const n = ns(x, { df: 3 }); const pb = predictBasis(n, [0, 25]); return [...b.knots, ...b.basis[4], ...n.knots, ...n.basis[7], ...pb.basis.flat()]; })()",
@@ -2041,6 +2056,21 @@
       "title": { "en": "Tukey's resistant line (line) on the first twelve rows of cars, with one and three iterations", "ja": "cars の最初の 12 行への Tukey の抵抗性直線 (line、反復 1 回と 3 回)" },
       "js": "(() => { const x = [4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11, 12], y = [2, 10, 4, 22, 16, 10, 18, 26, 34, 17, 28, 14]; return [...line(x, y).coefficients, ...line(x, y, { iter: 3 }).coefficients, ...line(x, y, { iter: 3 }).residuals]; })()",
       "r": "local({ x <- cars$speed[1:12]; y <- cars$dist[1:12]; l <- line(x, y, iter = 3); c(coef(line(x, y)), coef(l), residuals(l)) })" },
+    {
+      "id": "desc-power-transform",
+      "tab": "descriptive",
+      "title": {
+        "en": "Box-Cox and Yeo-Johnson transformations of a sample: the maximum likelihood lambda and the likelihood ratio tests of lambda = 0 and 1 (car's powerTransform and yjPower)",
+        "ja": "標本の Box-Cox 変換と Yeo-Johnson 変換: lambda の最尤推定と lambda = 0, 1 の尤度比検定 (car の powerTransform と yjPower)"
+      },
+      "js": "(() => { const x = [1.2, 3.4, 2.2, 8.9, 15.1]; const y = [-3.2, -1.1, 0, 0.4, 1.9, 2.5, 4.8, 9.7, 15.2]; const p = powerTransform(x); const q = powerTransform(y, { family: \"yjPower\" }); return [p.lambda, q.lambda, p.tests.lambda0.statistic, p.tests.lambda1.statistic, ...yjPower(y, 0.5)]; })()",
+      "r": "local({ x <- c(1.2, 3.4, 2.2, 8.9, 15.1); y <- c(-3.2, -1.1, 0, 0.4, 1.9, 2.5, 4.8, 9.7, 15.2); p <- car::powerTransform(x); q <- car::powerTransform(y, family = \"yjPower\"); c(unname(p$lambda), unname(q$lambda), summary(p)$tests[, 1], car::yjPower(y, 0.5)) })",
+      "tol": 1e-05,
+      "tolNote": {
+        "en": "car's optimiser stops about 1e-6 from the maximum of the likelihood",
+        "ja": "car の最適化は尤度の最大点から約 1e-6 の所で止まります"
+      }
+    },
     { "id": "spline-design", "tab": "smoothing",
       "title": { "en": "The B-spline design matrix (splineDesign) of cubic splines on knots 1 to 10, and its first derivative", "ja": "結び目 1〜10 の 3 次 B スプラインの計画行列 (splineDesign) と 1 階導関数" },
       "js": "[...splineDesign([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [4, 4.5, 6.2]).flat(), ...splineDesign([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [4.5], { derivs: 1 })[0]]",

@@ -6573,6 +6573,27 @@
       "area": "regression",
       "spec": "functions/models/simulate-lm.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.descriptive.power-transform",
+      "name": "powerTransform",
+      "area": "descriptive",
+      "spec": "functions/descriptive/power-transform.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.descriptive.yj-power",
+      "name": "yjPower",
+      "area": "descriptive",
+      "spec": "functions/descriptive/yj-power.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.timeseries.na-kalman",
+      "name": "naKalman",
+      "area": "timeseries",
+      "spec": "functions/timeseries/na-kalman.json",
+      "status": "scaffold"
     }
   ]
 }

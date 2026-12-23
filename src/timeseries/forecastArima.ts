@@ -101,13 +101,17 @@ interface BoxCoxLambdaOptions {
 }
 
 /**
- * Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data
+ * Chooses the Box-Cox lambda of a time series by Guerrero's method (default) or the profile log-likelihood. `x` is
+ * always treated as a time series: both methods depend on the order of its values (Guerrero's groups consecutive values;
+ * "loglik" is the likelihood of a regression on a linear trend, with seasonal dummies for a frequency above 1), and
+ * "loglik" lies on a grid of 0.05. For the maximum likelihood lambda of an ordinary sample, which is continuous and does
+ * not depend on the order, use {@link powerTransform}. Guerrero's search of data
  * that are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two
  * periods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns
  * a value there), as is a frequency of 0 or below.
  * Equivalent to `forecast::BoxCox.lambda()` in R.
  *
- * @param x Positive time-series observations to transform or use for lambda selection.
+ * @param x Positive observations of a time series, in order of time.
  * @param options Selection method, lambda search bounds, and seasonal frequency.
  * @category Time series
  */
