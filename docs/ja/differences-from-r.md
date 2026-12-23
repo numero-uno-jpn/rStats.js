@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (159)
+- [R の誤り](#r-bug) (160)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (413)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (240)
-- [意図的な違い](#design-choice) (673)
+- [意図的な違い](#design-choice) (675)
 - [R に合わせた挙動](#matched) (67)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (38)
@@ -116,6 +116,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0990 | 1.34.0 | 2 群 (比較 1 つ) の `dunnettTest` と `williamsTest` | PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 つの比較を返します。 | R: PMCMRplus; R の誤り: 確定; 報告: R063 |
+| D1628 | 1.49.2 | `dunnettTest` の両側の p 値 | : PMCMRplus は min(1, 2 P(max T ≥ \|t\|)) を返します。rStats.js は multcomp の Dunnett 対比と同じ P(max \|T\| ≥ \|t\|) を返します (PMCMRplus が 0.839 の例で 0.777)。2 つのパッケージの出力からの判断で、PMCMRplus のソースは読んでいません。 | R: PMCMRplus, multcomp; R の誤り: 疑い |
 
 <a id="r-bug-effect-sizes-and-power"></a>
 
@@ -130,7 +131,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1076 | 1.35.0 | パイロットデータの powerCT と ssizeCT | : powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / n_1。以降の時間は Rosner の定義どおり d_i / n_i)。そのため、対照が最初の時間に打ち切られると pC と pE が違います (4 人中イベント 1・打ち切り 1 で 0.25 でなく 0.5)。rStats.js は d_1 / n_1 を使い、ほかの行、delta、イベント表は R と同じです。 | R: powerSurvEpi; R の誤り: 疑い |
 | D1597 | 1.49.2 | 負の r の WebPower の `wp.correlation` | (`wpCorrelation`, 1.49.2): \|r\| をとるので、`rho0` が 0 以外だと r = −0.3 の検出力が 0.3 の値になり、r を解くと失敗します。rStats.js は符号を保ちます (n = 50、`rho0` 0.2: −0.3 で検出力 0.944、0.3 で 0.114)。 | R: WebPower; R の誤り: 疑い |
 | D1598 | 1.49.2 | 帰無のオッズ比が 1 でない `powerPaired2x2` | : exact2x2 は裾を `pb` と `pc` の大小で決めます。rStats.js は `pb` と、`pc` に帰無のオッズ比を掛けた値の大小で決めます。 | R: exact2x2; R の誤り: 疑い |
-| D1599 | 1.49.2 | 真の差が帰無の側にあるときの標本サイズ | (`epiSssupb`、`epiSssupc`、`epiSsequb`、`epiSsequc`, 1.49.2): epiR は有限の人数を返します (検出力は 1 に近くなります)。rStats.js は非劣性と同じくエラーにします。マージンより下の優越性の検出力は、優越と結論する確率です。 | R: epiR; R の誤り: 疑い |
+| D1599 | 1.49.2 | 真の差が帰無の側にあるときの標本サイズ | (`epiSssupb`、`epiSssupc`、`epiSsequb`、`epiSsequc`, 1.49.2): epiR は有限の人数を返します (検出力は 1 に近くなります)。rStats.js は非劣性と同じくエラーにします。優越性の検出力は、優越と結論する確率です。epiR は反対向きの棄却も加えます (ずっと劣る治療で 1 に近く、マージン上で α の 2 倍)。 | R: epiR; R の誤り: 疑い |
 | D1606 | 1.49.2 | 片側で `sig.level` が 0.5 を超える `pwr.r.test` | (`pwrRTest`, 1.49.2): pwr は臨界の相関を正の平方根にとるので、1 − `sig.level` の検出力になります (r = 0、水準 0.9 で 0.1004。検出力は水準に等しいはず)。rStats.js は符号を保ち (n = 30 で 0.899)、pwr が必ず停止する水準の逆算もできます。 | R: pwr; R の誤り: 疑い |
 
 <a id="r-bug-agreement-reliability-and-factor-analysis"></a>
@@ -1112,7 +1113,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0120 |  | `TukeyHSD` | **R:** R の `ptukey`・`qtukey` (D0005)。df = 5 で p 値が 3e-6 ずれる (2 群なら t 分布から決まる)<br>**rStats.js:** 高精度の値と一致 | R: R 本体 |
-| D0127 |  | Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | **R:** mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定)<br>**rStats.js:** 1 次元積分で厳密に | R: PMCMRplus, multcomp, mvtnorm |
+| D0127 |  | Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | **R:** mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定)<br>**rStats.js:** 1 次元積分で厳密に。両側の `dunnettTest` は P(max \|T\| ≥ \|t\|) (PMCMRplus は min(1, 2 P(max T ≥ \|t\|))) | R: PMCMRplus, multcomp, mvtnorm |
 | D0128 |  | 多重比較 (Steel-Dwass、Games-Howell、Tukey) のステューデント化範囲の p 値 | **R:** R の `ptukey` は 8 桁程度 (テストで最大 3.4e-8 ずれる)<br>**rStats.js:** 完全な精度 | R: R 本体 |
 | D0885 | 1.28.0 | 同時確率は厳密 | 多対一の single-step の p 値 (`kwManyOneConoverTest`・`frdManyOneNemenyiTest`) は多変量 t・正規の確率を厳密に計算します。R は乱数で積分します (pmvt と、abseps 1e−3 の pmvnorm。最大 1e−4 ずれ、乱数の種で変わる。3 群では厳密)。スチューデント化範囲の p 値は rStats.js の ptukey を使います (R のものは約 8 桁、1e−12 程度より小さいと 0)。 | R: Exact |
 
@@ -1916,7 +1917,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1586 | 1.48.0 | `rmaMv` の `dist: "gcd"` と `cvvc` | : 大円距離 (<code>random: "~ lon + lat &#124; outer"</code>、経度、次に緯度を度で与え、単位はキロメートル) は、WGS84 楕円体上の測地線 (Vincenty の逆公式) です。metafor の `dist = "gcd"` とは、距離の最大 3e-5 (相対) まで違います (赤道上の 2 点は最後の桁まで一致し、子午線に沿った 10 度の弧は、ここでは 1105.8548 km、metafor では 1105.8432 km、真の測地線は 1105.8548 km です。2 点の当てはめの相関から見つけたもので (experiments/w148/b6/03 と 04)、真似てはいません)。そのため gcd での当てはめは、成分と範囲について metafor と約 1e-4 で一致します。赤道から離れた、ほぼ対蹠の 2 点は、反復が収束しないためエラーになります。`cvvc: true` (または `"varcor"`) は、推定された成分の分散共分散行列 `vvc` を与えます。これは推定値における (制限付き) 対数尤度のヘッセ行列の逆行列です。ヘッセ行列は、metafor が numDeriv を使うところで解析的な勾配の中心差分から求めるため、`vvc` は約 1e-3 で一致します (推定値そのものは約 1e-5 違います)。`cvvc: "varcov"` は提供しません。逆行列を計算できないヘッセ行列 (成分が境界上にある場合) は NaN を返し、metafor の警告 "Error when trying to invert the Hessian." を出します。metafor では NA か、境界を越えたステップの数値が出ます。 | R: metafor, numDeriv |
 | D1587 | 1.48.0 | `leave1outRmaMh`、`cumulRmaMh` と `confintRma` の `type: "HT"` | : rma.mh と rma.peto の当てはめに対する metafor の `leave1out()` と `cumul()` は、`leave1outRmaMh(fit)` と `cumulRmaMh(fit, { order })` です。これらは当てはめ自身の補正、`drop00`、水準を使って当て直し (ゼロのセルを含む表は、metafor と同じく各部分集合で補正し直します)、推定値 (比の値は対数尺度。metafor の `transf = exp` には `Math.exp` を適用します。`transf` は提供しません)、se、zval、pval、ci.lb、ci.ub、Q、Qp、I2、H2 の配列を返します。`order` は、metafor と同じく研究を並べ替えるための並べ替えキー (研究ごとの年) のベクトルで、位置の並べ替えではありません。入力の欠測の度数は `rmaMh` 自体でエラーになります (metafor では研究を除きます)。そのため、そのような当てはめはこれらの関数に到達しません。`type: "HT"` は、Higgins and Thompson (2002, 方法 III) による tau^2、tau、I^2、H^2 の検定に基づく区間で、metafor と同じです。推定値は当てはめのもので、log H の標準誤差は Q だけから計算し、H^2 の区間は当てはめの H^2 に exp(-/+ 2 z se) を掛けたもので、下端は少なくとも 1 です (DL、HE、REML の当てはめ、水準、k < Q と Q <= k の場合に metafor と 1e-9 で一致します)。調整変数があるとき、または等効果モデルのときはエラーになり、メッセージは metafor と同じです。 | R: metafor |
 | D1618 | 1.49.2 | メタ分析の関数のより厳しい入力 | : `netrank` の `smallValues` は "desirable" と "undesirable" だけです (netmeta は省略形、大文字小文字の違い、"good"・"bad" も受け付ける)。イベント数が n を超える `pairwise` はエラーです (netmeta は NA)。`metapropGlmm` の当てはめの `metainf`・`metacum` は `methodTau` と `methodTauCi` を受け付けません。 | R: meta, netmeta |
-| D1619 | 1.49.2 | `rma` のスコア法の収束 | : 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。`metagen` と `metaSubgroup` の内部の当てはめは収束のエラーを出しません。 |  |
+| D1619 | 1.49.2 | `rma` のスコア法の収束 | : 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。反復が最大の両側を行き来するとき、metafor はエラーで止まりますが、rStats.js はスコアの符号から最大を求めます (`control.maxiter` を指定した `rma` は metafor と同じく止まります)。 | R: metafor |
+| D1629 | 1.49.2 | `metareg` の調整変数をベクトルで渡した場合 | : `metareg(m, x)` のベクトルは `rma` と同じように受け取り、係数の名前は "mods" です。meta は変数の名前を使います。 | R: meta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2068,6 +2070,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1259 | 1.35.1 | dmTest のパラメータ | (`dmTest`, 1.35.1): rStats.js は t の自由度を報告します。forecast 9.0.2 のパラメータは c(h, power) です。 | R: forecast |
 | D1563 | 1.48.0 | 検定が失敗したときの nsdiffs の警告 | (`nsdiffs`; 1.48.0): forecast と同じく、検定が失敗すると差分をそこで止め、警告 "The chosen seasonal unit root test encountered an error when testing for the first difference. From ...(): ... 0 seasonal differences will be used. Consider using a different unit root test." (調べていた差分と、残す差分の数) を出します。OCSB 検定には短すぎる系列 (m + 5 個以下) では、forecast の中の行は長さによって変わる R の内部のエラーを示します (m + 5 個で "<-(): invalid time series parameters specified (1)"、m = 4 の 8 個で "if(): missing value where TRUE/FALSE needed"、forecast 9.1.0 の 5 個で "ts(): 'ts' object must have one or more observations")。rStats.js の行は何が足りないかを示します("ocsbTest(): 9 values are too few for the test with up to 3 lags (more than m + 5 = 9 are needed)")。内側の欠測("na.omit.ts(): time series contains internal NAs") と、2 周期に満たない季節の強さの検定 ("stl(): series is not periodic or has less than two periods") では R と同じ警告です。experiments/w148/a0/01-nsdiffs-ocsb-fail.R (forecast 9.0.2 と 9.1.0)。 | R: forecast |
 | D1614 | 1.49.2 | 整数でない頻度やラグ | (`snaive`、`rwf`、`stl`、`mstl`、`decompose`、`hw`, 1.49.2): エラーです。R の `snaive` は "'k' is not an integer" と警告して値か NA を返します。 | R: R 本体 |
+| D1630 | 1.49.2 | 予測の先の数 | (`predictArima`・`predictAr`・`predictHoltWinters`・`kalmanForecast`、1.49.2): 整数でない数はエラーです (1 以上、`predictAr` と `kalmanForecast` は 0 以上)。R の `arima`・`ar`・`HoltWinters` の `predict` は 0 と負の数では停止し、1.5 は 1 とします。forecast パッケージの関数、`tsCV`、模擬の回数は R と同じく端数を切り捨てます。 | R: forecast |
 
 <a id="design-choice-smoothing"></a>
 

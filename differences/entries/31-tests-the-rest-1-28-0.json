@@ -1122,6 +1122,55 @@
       ]
     },
     {
+      "id": "D1628",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Two-sided p-values of `dunnettTest`** (1.49.2): PMCMRplus gives min(1, 2 P(max T ≥ |t|)). rStats.js gives P(max |T| ≥ |t|), as multcomp's Dunnett contrasts do (0.777 where PMCMRplus gives 0.839). Judged from the two packages' outputs; PMCMRplus's source was not read.",
+        "ja": "- **`dunnettTest` の両側の p 値** (1.49.2): PMCMRplus は min(1, 2 P(max T ≥ |t|)) を返します。rStats.js は multcomp の Dunnett 対比と同じ P(max |T| ≥ |t|) を返します (PMCMRplus が 0.839 の例で 0.777)。2 つのパッケージの出力からの判断で、PMCMRplus のソースは読んでいません。"
+      },
+      "functions": [
+        "dunnettTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "outputs only: multcomp gives 0.777203 where PMCMRplus gives 0.838653, and PMCMRplus gives 1 where the probability is 0.99966"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/I/dunnett.R",
+        "experiments/fix1492/I/dunnett.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "pkg:multcomp",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1521",
       "kind": "item",
       "section": {

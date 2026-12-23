@@ -177,14 +177,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 673 |
+| design choice | 675 |
 | R fails | 413 |
 | R inaccurate | 240 |
-| R bug | 159 |
+| R bug | 160 |
 | matched to R | 67 |
 | note | 38 |
 | unsupported | 35 |
-| **total** | 1625 |
+| **total** | 1628 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
@@ -197,6 +197,22 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV277 | metainf, metacum, trimfill, metaSubgroup: an option given as undefined replaced the fit's own setting by the library's default. | low | ? | 1.49.2 | independent review |
+| RV276 | btm: contestCovariates columns shorter than the contests dropped contests without a word. | low | ? | 1.49.2 | independent review |
+| RV275 | survregPredict of a tobit fit: a standard error of NaN or 0 for a response near 1e200 or 1e-200. | low | ? | 1.49.2 | independent review |
+| RV274 | simSlopes, johnsonNeyman: an interaction with a call such as sqrt(Z) was held at 0 without a word when the data had a string column whose name begins the call. | medium | ? | 1.49.2 | independent review |
+| RV273 | epiSssupb, epiSssupc: the power on or just above the margin also counted rejections in the wrong direction (twice alpha on the margin). | low | ? | 1.49.2 | independent review |
+| RV272 | gsdesignNormal and the others: looks closer than about 1e-6 of the information gave boundaries with a wrong type I error. | low | ? | 1.49.2 | independent review |
+| RV271 | free1way (exact: true): the exact permutation p-value left out ties when the statistic was 0 or nearly so (0.8 for 1). | medium | ? | 1.49.2 | independent review |
+| RV270 | polrConfint (profile likelihood) gave NaN limits for a covariate with values above about 1e20. | low | ? | 1.49.2 | independent review |
+| RV269 | geeSummary's p-values were 2 (1 - pnorm(|z|)): exactly 0 beyond z of about 8.3, with few digits before. | medium | ? | 1.49.2 | independent review |
+| RV268 | metareg refused a moderator given as a vector with a cryptic TypeError. | low | ? | 1.49.2 | independent review |
+| RV267 | A fitted model given to TukeyHSD or another post hoc test was a cryptic TypeError. | low | ? | 1.49.2 | independent review |
+| RV266 | Data in another test's form (an array of groups or labels as a sample) gave NaN or another p-value without an error (tTest, wilcoxTest). | low | ? | 1.49.2 | independent review |
+| RV265 | A negative, fractional or non-numeric horizon gave an empty or wrong-length forecast in predictArima, predictAr, predictHoltWinters and kalmanForecast. | low | ? | 1.49.2 | independent review |
+| RV264 | dunnettTest's two-sided p-value was min(1, 2 P(max T >= |t|)) instead of P(max |T| >= |t|). | medium | ? | 1.49.2 | independent review |
+| RV263 | Vectorised distribution functions gave integer-truncated results for an Int32Array. | medium | ? | 1.49.2 | independent review |
+| RV262 | Typed arrays in the place of numeric arrays or matrix rows gave NaN, another result or a cryptic error in several functions (cusum, ewma, qcc, kappamFleiss, spectrum, balTab, weightit, the Kalman filters and others). | medium | ? | 1.49.2 | independent review |
 | RV261 | forestPlotData did not use the study labels kept with a meta-analysis fit. | low | ? | 1.49.2 | independent review |
 | RV260 | format() of an mle fit printed the covariance matrix without the parameter names. | low | ? | 1.49.2 | independent review |
 | RV259 | simSlopes, johnsonNeyman and the mediation functions given a mixed model failed with an internal TypeError. | low | ? | 1.49.2 | independent review |
@@ -317,7 +333,7 @@ when known.
 | RV144 | `rma` threw on `mods` given as a typed array | low | ? | 1.49.2 | independent review |
 | RV143 | `regtest`: a dropped predictor returned the moderator's test as the asymmetry test; now an error. | medium | ? | 1.49.2 | independent review |
 | RV142 | `predictRma`: se wrong for moderators with a large common value (1.8 % at 1e8); now stable. | medium | ? | 1.49.2 | independent review |
-| RV141 | `rma`: an iteration that ran out returned the unconverged tau^2 silently; now an error. | medium | ? | 1.49.2 | independent review |
+| RV141 | `metagen`, `metaSubgroup`, `rma` (REML, ML): a scoring iteration that ran out returned the unconverged tau^2 silently; on about 0.2 % of small data sets the steps cycle and the value was far from the maximum (p 5e-6 for 0.033). Now the maximum is found (`rma` with control.maxiter given stops with an error). | high | ? | 1.49.2 | independent review |
 | RV140 | `escalc`: negative cells or ai > n1i gave negative variances; now an error. SMD/ZCOR +-Inf now NaN with the warning. | medium | ? | 1.49.2 | independent review |
 | RV139 | `confintRma`: I^2 0 and H^2 1 for EE/FE fits; now an error (metafor). | high | ? | 1.49.2 | independent review |
 | RV138 | `pairwise`: events > n gave an estimate; now an error. | medium | ? | 1.49.2 | independent review |

@@ -3266,6 +3266,61 @@
       ]
     },
     {
+      "id": "D1630",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Forecast horizons** (`predictArima`, `predictAr`, `predictHoltWinters`, `kalmanForecast`, 1.49.2): a number of steps that is not a whole number (at least 1; at least 0 for `predictAr` and `kalmanForecast`) is an error. R's `predict` methods of `arima`, `ar` and `HoltWinters` stop for 0 and negative numbers and take 1.5 as 1. The functions of the forecast package, `tsCV` and the simulation counts drop a fraction, as R does.",
+        "ja": "- **予測の先の数** (`predictArima`・`predictAr`・`predictHoltWinters`・`kalmanForecast`、1.49.2): 整数でない数はエラーです (1 以上、`predictAr` と `kalmanForecast` は 0 以上)。R の `arima`・`ar`・`HoltWinters` の `predict` は 0 と負の数では停止し、1.5 は 1 とします。forecast パッケージの関数、`tsCV`、模擬の回数は R と同じく端数を切り捨てます。"
+      },
+      "functions": [
+        "kalmanForecast",
+        "predictAr",
+        "predictArima",
+        "predictHoltWinters",
+        "tsCV"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/I/horizon.R",
+        "experiments/fix1492/I/horizon.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1254",
       "kind": "item",
       "section": {

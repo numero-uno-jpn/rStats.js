@@ -1,0 +1,30 @@
+n.ahead = -1 
+== predict.Arima 
+[1] "error: invalid 'times' argument"
+== predict.ar 
+[1] "error: 'n.ahead' must be at least 1"
+== predict.HoltWinters 
+[1] "error: invalid 'times' argument"
+n.ahead = 0 
+== predict.Arima 
+[1] "error: non-conformable arguments"
+== predict.ar 
+[1] "error: 'n.ahead' must be at least 1"
+== predict.HoltWinters 
+[1] "error: 'ts' object must have one or more observations"
+n.ahead = 1.5 
+== predict.Arima 
+Time Series:
+Start = 49 
+End = 49 
+Frequency = 1 
+[1] 2.692626
+== predict.ar 
+Time Series:
+Start = 49 
+End = 49 
+Frequency = 1 
+[1] 2.461588
+== predict.HoltWinters 
+          Jan
+1980 2645.163

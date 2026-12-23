@@ -9595,8 +9595,8 @@
       },
       "version": null,
       "text": {
-        "en": "| Dunnett-type p-values (multcomp's Dunnett, PMCMRplus's `dunnettTest` and single-step `kwManyOneDunnTest` and `manyOneUTest`) | mvtnorm's randomised integration: about 1e-3 absolute, different from run to run (seeded) | exact one-dimensional integral |",
-        "ja": "| Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定) | 1 次元積分で厳密に |"
+        "en": "| Dunnett-type p-values (multcomp's Dunnett, PMCMRplus's `dunnettTest` and single-step `kwManyOneDunnTest` and `manyOneUTest`) | mvtnorm's randomised integration: about 1e-3 absolute, different from run to run (seeded) | exact one-dimensional integral; two-sided `dunnettTest`: P(max \\|T\\| ≥ \\|t\\|), PMCMRplus min(1, 2 P(max T ≥ \\|t\\|)) |",
+        "ja": "| Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定) | 1 次元積分で厳密に。両側の `dunnettTest` は P(max \\|T\\| ≥ \\|t\\|) (PMCMRplus は min(1, 2 P(max T ≥ \\|t\\|))) |"
       },
       "functions": [
         "dunnettTest",

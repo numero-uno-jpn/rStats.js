@@ -3365,11 +3365,11 @@
    "id": "RV141",
    "since": null,
    "fixed": "1.49.2",
-   "severity": "medium",
+   "severity": "high",
    "foundBy": "review",
    "area": "meta",
-   "en": "`rma`: an iteration that ran out returned the unconverged tau^2 silently; now an error.",
-   "ja": "`rma` の反復が打ち切られると、収束していない tau² を黙って返した"
+   "en": "`metagen`, `metaSubgroup`, `rma` (REML, ML): a scoring iteration that ran out returned the unconverged tau^2 silently; on about 0.2 % of small data sets the steps cycle and the value was far from the maximum (p 5e-6 for 0.033). Now the maximum is found (`rma` with control.maxiter given stops with an error).",
+   "ja": "`metagen`・`metaSubgroup`・`rma` (REML・ML) で、スコア法の反復を使い切ると未収束の tau^2 を黙って返した。小さなデータの約 0.2 % では反復が行き来し、値が最大から遠かった (p 値が 0.033 の所で 5e-6)。今は最大を求める (`control.maxiter` を指定した `rma` はエラーで止まる)"
   },
   {
    "id": "RV142",
@@ -4570,6 +4570,166 @@
    "area": "plot",
    "en": "forestPlotData did not use the study labels kept with a meta-analysis fit.",
    "ja": "`forestPlotData` がメタ分析の当てはめの研究ラベルを使わなかった"
+  },
+  {
+   "id": "RV262",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "general",
+   "en": "Typed arrays in the place of numeric arrays or matrix rows gave NaN, another result or a cryptic error in several functions (cusum, ewma, qcc, kappamFleiss, spectrum, balTab, weightit, the Kalman filters and others).",
+   "ja": "数値の配列や行列の行に型付き配列を渡すと、いくつかの関数 (`cusum`・`ewma`・`qcc`・`kappamFleiss`・`spectrum`・`balTab`・`weightit`・カルマンフィルタなど) が NaN や別の結果、分かりにくいエラーになった"
+  },
+  {
+   "id": "RV263",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "Vectorised distribution functions gave integer-truncated results for an Int32Array.",
+   "ja": "ベクトル化した分布の関数が、`Int32Array` に対して整数に切り捨てた結果を返した"
+  },
+  {
+   "id": "RV264",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "dunnettTest's two-sided p-value was min(1, 2 P(max T >= |t|)) instead of P(max |T| >= |t|).",
+   "ja": "`dunnettTest` の両側の p 値が P(max |T| >= |t|) でなく min(1, 2 P(max T >= |t|)) だった"
+  },
+  {
+   "id": "RV265",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "A negative, fractional or non-numeric horizon gave an empty or wrong-length forecast in predictArima, predictAr, predictHoltWinters and kalmanForecast.",
+   "ja": "`predictArima`・`predictAr`・`predictHoltWinters`・`kalmanForecast` で、負、小数、数でない予測の先の数が空や長さの違う予測になった"
+  },
+  {
+   "id": "RV266",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "Data in another test's form (an array of groups or labels as a sample) gave NaN or another p-value without an error (tTest, wilcoxTest).",
+   "ja": "別の検定の形のデータ (標本の所に群の配列やラベル) が、エラーなしに NaN や別の p 値になった (`tTest`・`wilcoxTest`)"
+  },
+  {
+   "id": "RV267",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "A fitted model given to TukeyHSD or another post hoc test was a cryptic TypeError.",
+   "ja": "`TukeyHSD` などの事後検定に当てはめ済みのモデルを渡すと、分かりにくい TypeError になった"
+  },
+  {
+   "id": "RV268",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "metareg refused a moderator given as a vector with a cryptic TypeError.",
+   "ja": "`metareg` がベクトルの調整変数を分かりにくい TypeError で拒んだ"
+  },
+  {
+   "id": "RV269",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "geeSummary's p-values were 2 (1 - pnorm(|z|)): exactly 0 beyond z of about 8.3, with few digits before.",
+   "ja": "`geeSummary` の p 値が 2 (1 - pnorm(|z|)) で、z が約 8.3 を超えるとちょうど 0、その手前でも桁が少なかった"
+  },
+  {
+   "id": "RV270",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "polrConfint (profile likelihood) gave NaN limits for a covariate with values above about 1e20.",
+   "ja": "`polrConfint` (プロファイル尤度) が、値が約 1e20 を超える共変量で NaN の区間になった"
+  },
+  {
+   "id": "RV271",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "free1way (exact: true): the exact permutation p-value left out ties when the statistic was 0 or nearly so (0.8 for 1).",
+   "ja": "`free1way` (`exact: true`) の厳密な並べ替えの p 値が、統計量が 0 かほぼ 0 のとき同順位の分を落とした (1 の所で 0.8)"
+  },
+  {
+   "id": "RV272",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "gsdesignNormal and the others: looks closer than about 1e-6 of the information gave boundaries with a wrong type I error.",
+   "ja": "`gsdesignNormal` などで、情報量の約 1e-6 より近い解析の時点が、第 1 種の誤りの合わない境界を返した"
+  },
+  {
+   "id": "RV273",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "epiSssupb, epiSssupc: the power on or just above the margin also counted rejections in the wrong direction (twice alpha on the margin).",
+   "ja": "`epiSssupb`・`epiSssupc` の検出力が、限界値の上とその少し上で逆向きの棄却も数えた (限界値の上で alpha の 2 倍)"
+  },
+  {
+   "id": "RV274",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "causal",
+   "en": "simSlopes, johnsonNeyman: an interaction with a call such as sqrt(Z) was held at 0 without a word when the data had a string column whose name begins the call.",
+   "ja": "`simSlopes`・`johnsonNeyman` で、呼び出しの名前で始まる名前の文字列の列があると、`sqrt(Z)` などとの交互作用が黙って 0 に固定された"
+  },
+  {
+   "id": "RV275",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "survregPredict of a tobit fit: a standard error of NaN or 0 for a response near 1e200 or 1e-200.",
+   "ja": "`tobit` の当てはめの `survregPredict` が、1e200 や 1e-200 付近の応答で標準誤差を NaN か 0 にした"
+  },
+  {
+   "id": "RV276",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "btm: contestCovariates columns shorter than the contests dropped contests without a word.",
+   "ja": "`btm` で、対戦より短い `contestCovariates` の列があると対戦を黙って落とした"
+  },
+  {
+   "id": "RV277",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "metainf, metacum, trimfill, metaSubgroup: an option given as undefined replaced the fit's own setting by the library's default.",
+   "ja": "`metainf`・`metacum`・`trimfill`・`metaSubgroup` で、`undefined` を渡した選択肢が当てはめの設定を既定値に置き換えた"
   }
  ]
 }
