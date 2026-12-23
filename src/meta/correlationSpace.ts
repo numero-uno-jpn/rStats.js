@@ -98,16 +98,17 @@ export function correlationSpace(q: number, fixed: (i: number, j: number) => num
   };
 }
 
-const inner = (a: readonly number[], b: readonly number[]): number => b.reduce((s, v, i) => s + v * a[i]!, 0);
+/** The sum of a_i b_i over the first `n` */
+const inner = (a: readonly number[], b: readonly number[], n = b.length): number => { let s = 0; for (let i = 0; i < n; i++) s += b[i]! * a[i]!; return s; };
 
 /** The triangular factor of R's rows and columns `of`; a column of 0 where a level is determined by those before it */
 function factor(R: Matrix, of: readonly number[]): Matrix {
   const L = of.map(() => new Array<number>(of.length).fill(0));
   for (let j = 0; j < of.length; j++) {
-    const pivot = R[of[j]!]![of[j]!]! - inner(L[j]!, L[j]!.slice(0, j));
+    const pivot = R[of[j]!]![of[j]!]! - inner(L[j]!, L[j]!, j);
     if (!(pivot > SINGULAR)) continue;
     L[j]![j] = Math.sqrt(pivot);
-    for (let i = j + 1; i < of.length; i++) L[i]![j] = (R[of[i]!]![of[j]!]! - inner(L[i]!, L[j]!.slice(0, j))) / L[j]![j]!;
+    for (let i = j + 1; i < of.length; i++) L[i]![j] = (R[of[i]!]![of[j]!]! - inner(L[i]!, L[j]!, j)) / L[j]![j]!;
   }
   return L;
 }

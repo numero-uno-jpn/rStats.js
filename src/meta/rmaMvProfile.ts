@@ -109,12 +109,12 @@ const DIFFERENT = 1e-7;
  */
 const isCostly = (fit: RmaMvResult): boolean => (["rho", "phi"] as const).some((g) => fit[g].length > 2 && fit.fixed[g].some((v) => !v));
 
-/** The profile at the values xs: the full search at every fourth one, those between followed from both sides */
+/** The profile at the values xs: the full search at both ends and two or more between them, the others followed from both sides */
 function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly number[]): number[] {
   const { full, beside } = curveOf(fit, group, index);
   if (!isCostly(fit) || xs.length < 6 || !xs.every(Number.isFinite)) return xs.map((x) => full(x).ll);
   const order = xs.map((_, i) => i).sort((a, b) => xs[a]! - xs[b]!), out = new Array<number>(xs.length).fill(NaN);
-  const anchors = order.map((_, i) => i).filter((i) => i % 4 === 0 || i === order.length - 1);
+  const anchors = order.map((_, i) => i).filter((i) => i % Math.min(7, Math.ceil(xs.length / 3)) === 0 || i === order.length - 1);
   const ends = anchors.map((i) => full(xs[order[i]!]!));
   anchors.forEach((i, a) => { out[order[i]!] = ends[a]!.ll; });
   for (let a = 1; a < anchors.length; a++) {
@@ -275,12 +275,14 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
     const isCor = group === "rho" || group === "phi";
     const { full, beside } = curveOf(fit, group, index), above = (ll: number): number => (Number.isNaN(ll) ? -Infinity : ll - (llMax - crit));
     const f = (x: number): number => above(full(x).ll);
-    // the root of f: found on the curve followed from the estimate, and kept if the full search finds the same value there
+    // the root of f: found on the curve followed from the estimate, and kept if it is a root by the full search too
     const cheap = isCostly(fit) ? (x: number): number => above(beside(x).ll) : f;
     const root = (from: number, to: number, o: { tol: number; fLower?: number; fUpper?: number }): number => {
       if (cheap === f) return uniroot(f, from, to, o);
       const x = (() => { try { return uniroot(cheap, from, to, o); } catch { return NaN; } })();
-      if (Math.abs(f(x) - cheap(x)) < DIFFERENT) return x;
+      // (not 0 there: the curve followed fell from one maximum to a lower one)
+      const there = f(x);
+      if (Math.abs(there) < 1e-5 && Math.abs(there - cheap(x)) < DIFFERENT) return x;
       let end = to;
       for (let i = 0; !bounded && to > est && i < 200 && f(end) > 0; i++) end *= 2;
       return uniroot(f, from, end, { tol: o.tol });
