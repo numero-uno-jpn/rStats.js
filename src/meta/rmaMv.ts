@@ -1270,9 +1270,10 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
  * With some of them fixed the others are taken in coordinates in which every point is a correlation matrix
  * (correlationSpace.ts). A correlation that is not in the likelihood has a coordinate too, after those of the free
  * components. `starts`: the starts, instead of the general ones;
- * `near`: other points whose neighbourhoods are searched where some correlations are fixed.
+ * `near`: other points whose neighbourhoods are searched where some correlations are fixed;
+ * `most`: the most iterations from each.
  */
-function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, validG: (theta: number[]) => boolean, starts?: number[][], near: readonly (readonly number[])[] = []): number[][] {
+function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, validG: (theta: number[]) => boolean, starts?: number[][], near: readonly (readonly number[])[] = [], most = 500): number[][] {
   const tiny = 1e-10 * total, nf = free.length;
   let size = nf;
   const isTau = (s: ParamSpec): boolean => s.group === "tau2" || s.group === "gamma2";
@@ -1378,6 +1379,7 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
     const w = free.map((s, i) => {
       if (!isRho(s)) return Math.sqrt(Math.max(theta[i]!, tiny));
       if (isRange(s)) return Math.log(Math.max(theta[i]!, 1e-3));
+      if (s.upper === s.lower) return 0;
       return Math.atanh(Math.min(0.999, Math.max(-0.999, (2 * (theta[i]! - s.lower)) / (s.upper - s.lower) - 1)));
     });
     blocks.forEach((b, bi) => {
@@ -1447,7 +1449,7 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
     try {
       const search = (w: readonly number[], most: number) => variableMetric({ f: (z) => at(z).value, g: (z) => at(z).grad.slice() }, w, -Infinity, 1e-12, most).par;
       let w = toW(theta);
-      if (!free.some(isRange)) w = search(w, 500);
+      if (!free.some(isRange)) w = search(w, most);
       else for (let round = 0; round < 6; round++) {
         // (beside a range the coordinates have very different scales: in those in which the Hessian at the start is 1)
         const before = at(w).value, axes = scaledAxes(w, (z) => at(z).grad.slice());
@@ -1595,6 +1597,37 @@ function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly
   const values = best.map((z) => z?.ll ?? -Infinity), high = maxOf(values);
   return peaks(values).filter((i) => values[i]! > high - 2).sort((a, b) => values[b]! - values[a]!).slice(0, 4)
     .map((i) => refine(best[i]!, grid[i - 1] ?? 0, grid[i + 1] ?? 3 * grid[i]!));
+}
+
+/** Whether a term with 3 or more free correlations has a singular matrix or a variance of 0 at the components `ps` */
+function isAtEdge(innerTerms: readonly InnerTerm[], ps: readonly ParamSpec[], total: number): boolean {
+  return innerTerms.some((t, ti) => {
+    const q = freeLevels(t), own = ps.filter((s) => s.term === ti), rho = own.filter((s) => s.group === "rho" || s.group === "phi");
+    if (q < 3 || rho.every((s) => s.fixed)) return false;
+    if (own.some((s) => !rho.includes(s) && !s.fixed && s.value < 1e-6 * total)) return true;
+    return cholesky(Float64Array.from(correlationMatrix(q, rho.map((s) => s.value)).flatMap((r, i) => r.map((v, j) => (i === j ? 1 - 1e-6 : v)))), q) === null;
+  });
+}
+/**
+ * Points of high likelihood among many with scattered variances and correlations of the terms with 3 or more levels, the same
+ * points at every call; the correlations of the others as at `from`
+ */
+function scatteredStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, count: number): number[][] {
+  // (a linear congruential generator: only that the points differ matters)
+  let state = 20241;
+  const uniform = (): number => { state = (state * 69069 + 1) % 4294967296; return state / 4294967296; };
+  const points = Array.from({ length: 12 * count }, () => {
+    const matrix = innerTerms.map((t) => { const q = freeLevels(t); return Array.from({ length: q }, () => Array.from({ length: q }, () => uniform() + uniform() - 1)); });
+    const theta = free.map((s, i) => {
+      const q = s.term < 0 ? 0 : freeLevels(innerTerms[s.term]!), rho = s.group === "rho" || s.group === "phi";
+      if (q < 3) return rho ? from[i]! : Math.max(from[i]!, 0.1 * total) * Math.exp(4 * uniform() - 3);
+      if (!rho) return total * Math.exp(4 * uniform() - 3);
+      const [a, b] = pairOf(q, s.index).map((z) => matrix[s.term]![z]!) as [number[], number[]];
+      return a.reduce((t, v, k) => t + v * b[k]!, 0) / (Math.hypot(...a) * Math.hypot(...b));
+    });
+    return { theta, ll: model.logLikelihood(theta) };
+  });
+  return points.sort((a, b) => b.ll - a.ll).slice(0, count).map((z) => z.theta);
 }
 
 /** The matrix A with A' H A = 1 for the Hessian H (made positive definite) of the function with the gradient `slope` at w */
@@ -1946,14 +1979,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const matrices = innerTerms.some((t, ti) => freeLevels(t) > 2 && free.some((s) => s.term === ti && isRho(s)));
   const climbAt = (at: number) => (theta: readonly number[], a: number, b: number, steps: number): Found | undefined => {
     if (!matrices) return settle(model, innerTerms, free, theta, lowerB, upperB, total, at, a, b, steps);
-    if (a === b) {
-      try {
-        const o = maximise(model, theta.slice(), lowerB.map((v, i) => (i === at ? a : v)), upperB.map((v, i) => (i === at ? b : v)), steps, validG);
-        return { theta: o.theta, ll: o.cur.ll };
-      } catch { return undefined; }
-    }
     const specs = a === 0 && b === Infinity ? free : free.map((s, j) => (j === at ? { ...s, lower: a, upper: b === Infinity ? Math.max(1e3 * a, 1e3 * theta[at]!) : b } : s));
-    const [found] = smoothStarts(model, specs, innerTerms, theta, total, validG, [theta.slice()]);
+    const [found] = smoothStarts(model, specs, innerTerms, theta, total, validG, [theta.slice()], [], a === b ? 5 * steps : 500);
     return found === undefined ? undefined : { theta: found, ll: model.logLikelihood(found) };
   };
   // the maximum over each range, sought where `all` over the whole of it, else near the points given
@@ -2022,18 +2049,22 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // a fit is replaced only where the likelihood is higher, so that one at the maximum keeps its bits
   // (review 4, M5: DIAG and AR too)
   if (!follow && smoothly) {
-    for (const st of smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near)) {
-      const better = opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3);
+    const take = (st: number[]): void => {
+      const better = opt!.cur.ll + 1e-7 * (1 + Math.abs(opt!.cur.ll) * 1e-3);
       try {
         // (the scoring only from a point already higher: it costs far more than the search)
         const there = model.evaluate(st, false);
-        if (!((there?.ll ?? -Infinity) > better)) continue;
+        if (!((there?.ll ?? -Infinity) > better)) return;
         let o = ascend(possible(st), maxiter);
         // (beside correlations that are not in the likelihood the start may have been moved from an edge)
         if (partial.some((z) => z !== undefined) && there!.ll > o.cur.ll) o = { theta: st, cur: there!, iterations: o.iterations };
         if (o.cur.ll > better) opt = o;
       } catch { /* (the fit found stands) */ }
-    }
+    };
+    smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near).forEach(take);
+    // (a maximum at a singular matrix, of few data as a rule: there are often others, so more starts, each with other
+    // correlations and variances)
+    if (matrices && isAtEdge(innerTerms, model.full(opt.theta), total)) smoothStarts(model, free, innerTerms, opt.theta, total, validG, scatteredStarts(model, free, innerTerms, opt.theta, total, wide ? 6 : 20)).forEach(take);
   }
   // another maximum of the likelihood that is higher (review 4, M5), sought again from each one found. A start given by the
   // caller asks for the maximum near it, as in rma
