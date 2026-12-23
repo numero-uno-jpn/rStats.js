@@ -88,8 +88,8 @@ const llOf = (f: RmaMvResult): number => f["fit.stats"][f.method].ll;
 /** The profile of a component over x: `full` by the search of rmaMv, `beside` from the nearest points known, by far cheaper */
 function curveOf(fit: RmaMvResult, group: Group, index: number) {
   const freeOf = (f: RmaMvResult): number[] => f.mvModel!.params.filter((s) => !s.fixed && !(s.group === group && s.index === index)).map((s) => s.value);
-  type Point = { x: number; ll: number; free: readonly number[] };
-  const known: Point[] = [{ x: fit[group][index]!, ll: llOf(fit), free: freeOf(fit) }];
+  type Point = { x: number; ll: number; free: readonly number[]; searched?: boolean };
+  let known: Point[] = [{ x: fit[group][index]!, ll: llOf(fit), free: freeOf(fit), searched: true }];
   // the point at x, if known, and the nearest on each side, the highest of those at one x
   const nearest = (x: number): Point[] => {
     const best = (side: Point[]): Point[] => (side.length === 0 ? [] : [side.reduce((a, b) => { const d = Math.abs(b.x - x) - Math.abs(a.x - x); return d < 0 || (d === 0 && b.ll > a.ll) ? b : a; })]);
@@ -97,12 +97,14 @@ function curveOf(fit: RmaMvResult, group: Group, index: number) {
   };
   const at = (x: number, near: readonly Point[], search: boolean): Point => {
     try {
-      const f = refitAt(fit, group, index, x, near.map((p) => p.free), search), point = { x, ll: llOf(f), free: freeOf(f) };
+      const f = refitAt(fit, group, index, x, near.map((p) => p.free), search), point = { x, ll: llOf(f), free: freeOf(f), searched: search };
       known.push(point);
       return point;
     } catch { return { x, ll: NaN, free: [] }; }
   };
-  return { full: (x: number) => at(x, nearest(x), true), beside: (x: number, of?: Point) => at(x, of === undefined ? nearest(x) : [of], false) };
+  // `forget`: the points followed, where the search has found a higher maximum beside them
+  const forget = (): void => { known = known.filter((p) => p.searched === true); };
+  return { forget, full: (x: number) => at(x, nearest(x), true), beside: (x: number, of?: Point) => at(x, of === undefined ? nearest(x) : [of], false) };
 }
 /** A difference of the log-likelihood beyond the accuracy of a maximum */
 const DIFFERENT = 1e-7;
@@ -124,19 +126,26 @@ function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly n
   const anchors = order.map((_, i) => i).filter((i) => i % Math.min(7, Math.ceil(xs.length / 3)) === 0 || i === order.length - 1);
   const ends = anchors.map((i) => full(xs[order[i]!]!));
   anchors.forEach((i, a) => { out[order[i]!] = ends[a]!.ll; });
-  for (let a = 1; a < anchors.length; a++) {
-    const inner = order.slice(anchors[a - 1]! + 1, anchors[a]!), sides = [ends[a - 1]!, ends[a]!] as const;
-    const up: number[] = [], down: number[] = [];
-    let p = sides[0];
+  type Point = (typeof ends)[number];
+  /** The points between two of them, followed from both sides; where the two differ, first the search at the one in the middle */
+  const between = (from: number, a: Point, to: number, b: Point): void => {
+    const inner = order.slice(from + 1, to), up: number[] = [], down: number[] = [];
+    if (inner.length === 0) return;
+    let p = a;
     for (const i of inner) { p = beside(xs[i]!, p); up.push(p.ll); }
-    const top = beside(sides[1].x, p).ll;
-    p = sides[1];
+    const top = beside(b.x, p).ll;
+    p = b;
     for (const i of inner.slice().reverse()) { p = beside(xs[i]!, p); down.unshift(p.ll); }
-    const bottom = beside(sides[0].x, p).ll;
-    // (both ways the same curve, which goes from one end to the other: else the search at each)
-    const same = Math.abs(top - sides[1].ll) < DIFFERENT && Math.abs(bottom - sides[0].ll) < DIFFERENT && up.every((v, i) => Math.abs(v - down[i]!) < DIFFERENT);
-    inner.forEach((i, z) => { out[i] = same ? Math.max(up[z]!, down[z]!) : Math.max(full(xs[i]!).ll, ...[up[z]!, down[z]!].filter(Number.isFinite)); });
-  }
+    const bottom = beside(a.x, p).ll;
+    // (both ways the same curve, which goes from one end to the other)
+    const same = Math.abs(top - b.ll) < DIFFERENT && Math.abs(bottom - a.ll) < DIFFERENT && up.every((v, i) => Math.abs(v - down[i]!) < DIFFERENT);
+    if (same) { inner.forEach((i, z) => { out[i] = Math.max(up[z]!, down[z]!); }); return; }
+    const mid = from + 1 + (inner.length >> 1), point = full(xs[order[mid]!]!);
+    out[order[mid]!] = Math.max(...[point.ll, up[mid - from - 1]!, down[mid - from - 1]!].filter(Number.isFinite));
+    between(from, a, mid, point);
+    between(mid, point, to, b);
+  };
+  for (let a = 1; a < anchors.length; a++) between(anchors[a - 1]!, ends[a - 1]!, anchors[a]!, ends[a]!);
   return out;
 }
 
@@ -280,7 +289,7 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
   const random = list.map(([group, index]) => {
     const est = fit[group][index]!;
     const isCor = group === "rho" || group === "phi";
-    const { full, beside } = curveOf(fit, group, index), above = (ll: number): number => (Number.isNaN(ll) ? -Infinity : ll - (llMax - crit));
+    const { full, beside, forget } = curveOf(fit, group, index), above = (ll: number): number => (Number.isNaN(ll) ? -Infinity : ll - (llMax - crit));
     const f = (x: number): number => above(full(x).ll);
     // the curve followed from the points known is never above the profile: where it is above the cut, so is the profile
     const costly = isCostly(fit), cheap = costly ? (x: number): number => above(beside(x).ll) : f;
@@ -297,11 +306,14 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
         if (Math.abs(there) < 1e-5) return x;
         // (the curve followed fell short here: the profile is above the cut at x, and the limit beyond it)
         if (!(there > 0)) break;
+        forget();
         a = x; fa = there; fb = cheap(b);
         while (!bounded && b > est && fb > 0 && b < 1e300) { b *= 2; fb = cheap(b); }
         if (fb >= 0) return b;
       }
-      return between(f, est, crit, out, f(out));
+      let end = out, value = f(end);
+      while (!bounded && end > est && value > 0 && end < 1e300) { end *= 2; value = f(end); }
+      return value >= 0 ? end : between(f, est, crit, end, value);
     };
     // the bounds of the component: a variance [0, Inf); a correlation [-1, 1] (CAR [0, 1]); a spatial range [0, Inf)
     // (narrower beside correlations that are fixed: the values with which a correlation matrix exists)

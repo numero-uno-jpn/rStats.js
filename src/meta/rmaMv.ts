@@ -1267,9 +1267,9 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
  * With some of them fixed the others are taken in coordinates in which every point is a correlation matrix
  * (correlationSpace.ts). A correlation that is not in the likelihood has a coordinate too, after those of the free
  * components. `starts`: the starts, instead of the general ones;
- * `near`: other points whose neighbourhoods are searched where some correlations are fixed; `ranges`: points with other ranges.
+ * `near`: other points whose neighbourhoods are searched where some correlations are fixed.
  */
-function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, validG: (theta: number[]) => boolean, starts?: number[][], near: readonly (readonly number[])[] = [], ranges: readonly (readonly number[])[] = []): number[][] {
+function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: readonly InnerTerm[], from: readonly number[], total: number, validG: (theta: number[]) => boolean, starts?: number[][], near: readonly (readonly number[])[] = []): number[][] {
   const tiny = 1e-10 * total, nf = free.length;
   let size = nf;
   const isTau = (s: ParamSpec): boolean => s.group === "tau2" || s.group === "gamma2";
@@ -1417,16 +1417,8 @@ function smoothStarts(model: MvModel, free: readonly ParamSpec[], innerTerms: re
   const thetas = starts ?? [from.map((v, i) => (isTau(free[i]!) && v <= tiny ? meanTau / 2 : v))];
   const base = near[0] ?? thetas[0]!;
   if (starts === undefined && spaces.length > 0) thetas.push(...near.map((z) => z.slice()));
-  if (starts === undefined) thetas.push(...ranges.map((z) => z.map((v, i) => (isTau(free[i]!) && v <= tiny ? meanTau / 2 : v))));
   if (starts === undefined) for (const [tau, rho] of [[1, 0], [1, 0.5], [1, -0.3], [0.25, 0.9], [1, -0.8]] as const) {
     thetas.push(free.map((s, i) => (isTau(s) ? tau * total : isRange(s) ? from[i]! : isRho(s) ? rho : Math.max(from[i]!, 0.1 * total))));
-  }
-  // (spatial ranges: the likelihood has several maxima in them, so equal variances also with each of the ranges of `ranges`; the scoring may have ended at a range of 0)
-  const seen = [from];
-  if (starts === undefined) for (const z of ranges) {
-    if (seen.some((a) => free.every((s, i) => !isRange(s) || Math.abs(Math.log(Math.max(z[i]!, 1e-3) / Math.max(a[i]!, 1e-3))) < 0.1))) continue;
-    seen.push(z);
-    for (const rho of [0, 0.5]) for (const by of [1, 0.25]) thetas.push(free.map((s, i) => (isTau(s) ? by * total : isRange(s) ? z[i]! : isRho(s) ? rho : Math.max(from[i]!, 0.1 * total))));
   }
   // (a variance as w^2 cannot carry a covariance through 0 to the other sign: the point found, or the first of `near`, with the signs
   // of one or more levels changed too, and with one level without variance)
@@ -1940,7 +1932,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   for (const rs of rangeStarts) combos = combos.flatMap((st) => rs.values.map((v) => { const c0 = st.slice(); c0[freeIndex(rs.param)] = v; return c0; }));
   const first = wide ? [start, ...nearby.map((z) => z.slice())] : [];
   let opt: ReturnType<typeof maximise> | null = null, firstError: unknown = null;
-  const ranges: number[][] = [], near: number[][] = wide ? first.slice() : [];
+  const near: number[][] = wide ? first.slice() : [];
   const spatialAt = free.flatMap((s, i) => (isRho(s) && !Number.isFinite(s.upper) ? [i] : []));
   // to the maximum with the range `at` between a and b
   const matrices = innerTerms.some((t, ti) => freeLevels(t) > 2 && free.some((s) => s.term === ti && isRho(s)));
@@ -1995,7 +1987,6 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     try {
       // (in a refit a few steps are enough where the searches below go on from the best)
       const o = ascend(possible(st), wide && (spatialAt.length > 0 || smoothly) ? Math.min(25, maxiter) : maxiter);
-      if (rangeStarts.length > 0 && !wide) ranges.push(o.theta, st);
       if (wide && st === combos[first.length]) near.push(o.theta);
       // (in a refit those of every fit after the points nearby: only for a higher maximum)
       if (opt === null || o.cur.ll > opt.cur.ll + (wide ? 1e-9 * (1 + Math.abs(opt.cur.ll)) : 0)) opt = o;
@@ -2017,12 +2008,13 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     } catch { /* (the first fit stands) */ }
   }
   if (!follow && spatialAt.length > 0) overRanges([opt.theta], true);
+  const found = opt.cur.ll;
   // 1.49.2 (review N1): with UN, HCS or HAR the scoring can stop well short of the maximum (at a singular G, or at a
   // tau^2 of 0 where a correlation's covariance has an infinite slope). More starts, in coordinates without those edges;
   // a fit is replaced only where the likelihood is higher, so that one at the maximum keeps its bits
   // (review 4, M5: DIAG and AR too)
   if (!follow && smoothly) {
-    for (const st of smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near, ranges)) {
+    for (const st of smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near)) {
       const better = opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3);
       try {
         // (the scoring only from a point already higher: it costs far more than the search)
@@ -2039,7 +2031,6 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // caller asks for the maximum near it, as in rma
   // (the refits of a profile start at the fit's values and ask for the highest maximum)
   const initGiven = follow || refit[SEARCH_ALL] !== true && [init.sigma2Init, init.tau2Init, init.rhoInit, init.gamma2Init, init.phiInit].some((z) => z !== undefined);
-  const found = opt.cur.ll;
   for (let round = 0; !initGiven && free.length > 0 && round < 10; round++) {
     const here = opt.cur.ll, better = here + 1e-9 * Math.max(1, Math.abs(here));
     let starts = otherMaxima(model, free, opt.theta, here, validG).slice(0, 10).map((z) => z.theta);
