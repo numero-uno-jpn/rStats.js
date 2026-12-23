@@ -1,0 +1,4 @@
+- clm: new warning "design is column rank deficient so dropping {n} coef(s)" (the text of clmm; models.clmm.design-rank-deficient(-one) in the catalog) for a column dropped although more than rounding is left of it. An exact alias stays silent, as in R.
+- clmm: the same warning now also for a model with an intercept, where the drop was silent.
+- clmConfint: new warning "the profile of ... could not be followed ..." with a limit of NaN, in place of the errors "f() values at end points not of opposite sign" and "the likelihood is 0 at the starting values". Not met in the check scripts. Not yet in src/format/warningCatalog.ts.
+- rqSummary, se "rank": RangeError "rank inversion: the path of the test could not be followed" replaces "... the profile of the check loss could not be followed". Not met in about 13 000 limits of tied data.

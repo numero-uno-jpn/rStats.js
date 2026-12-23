@@ -964,7 +964,8 @@ export interface RqCoefficientSummary {
   /**
    * The confidence limits of `se = "rank"` (R's `lower bd` and `upper bd`); an unbounded limit (few rows) is
    * `-Infinity`, where R reports `-.Machine$double.xmax`.
-   * With tied residuals the limit is that of the profile of the check loss, whatever the order of the rows.
+   * With tied residuals the limit is the one the same path gives when the ties are taken apart by a very small noise (the
+   * middle one of nine such paths, always the same ones), where the solution is unique whatever the order of the rows.
    */
   lower?: number;
   /** Upper confidence limit of `se = "rank"`; an unbounded limit is `Infinity`, where R reports `.Machine$double.xmax`. */

@@ -711,9 +711,10 @@ function fitCore(
     for (let i = 0; i < freeIndices.length; i++) delta[freeIndices[i]!] = reducedDelta[i]!;
     // Gauss-Newton steps that keep falling short of what the linearised model promises: the residuals are large (an
     // active bound keeps the curve away from the data), and their share of the second derivatives, which that model
-    // leaves out, makes the steps pass to and fro. From here on they are Newton's, within the bounds
+    // leaves out, makes the steps pass to and fro. From here on they are Newton's, within the bounds. Where the steps come
+    // nearer by the same small share each time, every second one is
     if (algorithm === "port" && iterations >= 20 && short) newton = true;
-    const within = newton
+    const within = newton || (algorithm === "port" && iterations >= 40 && iterations % 2 === 1)
       ? newtonStep(matrix, rhs, colScale, values, lower, upper, v => {
         const at = evaluate(expr, rows, y, weights, names, v, algorithm);
         return normalEquations(at.jacobian.map(row => row.map((e, k) => e / colScale[k]!)), at.residuals, weights).rhs;
@@ -751,6 +752,28 @@ function fitCore(
     // its rounding noise allows coefficient errors of about sqrt(eps), so a small step is always required.
     const noise = objectiveNoise(current.residuals, y, weights);
     const predictedDecrease = projectedDeltaScaled.reduce((sum, value, i) => sum + value * rhs[i]!, 0);
+    // "port": the least of the linearised model within the bounds, for increasing dampings of its diagonal, until the
+    // objective falls. The step above is Gauss-Newton's cut off at the bounds, which need not lead downhill: the
+    // parameters that are free have been moved for a change of the others that a bound then prevents
+    const boundedFall = (): boolean => {
+      const low = values.map((v, i) => Math.min(0, (lower[i]! - v) * colScale[i]!));
+      const high = values.map((v, i) => Math.max(0, (upper[i]! - v) * colScale[i]!));
+      for (let damping = 0; damping < 1e12; damping = damping === 0 ? 1e-4 : damping * 10) {
+        const damped = matrix.map((row, i) => row.map((v, j) => (i === j ? v * (1 + damping) : v)));
+        const step = boundedStep(damped, rhs, low, high);
+        if (step === undefined) continue;
+        const promised = step.reduce((s, d, i) => s + d * (rhs[i]! - damped[i]!.reduce((t, v, j) => t + v * step[j]!, 0) / 2), 0);
+        // (within the rounding of the objective, or the gradient test: a solution)
+        if (!(promised > Math.max(noise, gradientTolerance ** 2 * current.objective))) return false;
+        const candidate = values.map((v, i) => Math.min(upper[i]!, Math.max(lower[i]!, v + step[i]! / colScale[i]!)));
+        try {
+          const trial = evaluate(expr, rows, y, weights, names, candidate, algorithm);
+          const fall = current.objective - trial.objective;
+          if (fall > 1e-4 * promised) { values = candidate; current = trial; short = fall < promised / 2; return true; }
+        } catch { /* outside the function's domain: a shorter step */ }
+      }
+      return false;
+    };
     let smallStep = algorithm === "port" || stepNorm <= stepTolerance;
     // The rounding floor of the step (1.35.1 P4, BUG-reg-1, experiments/fuzz1351-regression-nls.R): a residual is known
     // only to about eps (|y| + |fitted|), and that error, carried through the Gauss-Newton step, moves the parameters by
@@ -767,6 +790,8 @@ function fitCore(
       }
     }
     if (smallStep && (scaledGradientNorm <= gradientTolerance || predictedDecrease <= noise)) {
+      // (at bounds the step cut off can promise nothing where another one within them leads downhill)
+      if (algorithm === "port" && scaledGradientNorm > gradientTolerance && boundedFall()) continue;
       // Take the final full step when it does not raise the objective: it costs one evaluation and removes the
       // remaining error of order stepTolerance (quadratically small near a zero-residual solution).
       try {
@@ -795,6 +820,7 @@ function fitCore(
       alpha /= 2;
     }
     if (!accepted) {
+      if (algorithm === "port" && boundedFall()) continue;
       if (stepNorm <= stepTolerance * 10) {
         converged = true; break;
       }
@@ -1345,6 +1371,7 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
  * The endpoint, or the one of a branch that runs below it: with the parameter held there the other parameters can have
  * a second minimum with a sum of squares below the target, so that the profile, the least of them, reaches the target
  * further out. The second minimum is looked for from the estimates and from starts 2 standard errors to either side.
+ * One further away is not: the frequency of a wave has such minima without end (the aliases of the sampling).
  */
 function onLowestBranch(fit: NlsResult, index: number, direction: -1 | 1, target: number, found: number): number {
   const names = fit.parameterNames.filter(name => name !== ".lin").filter((_, i) => i !== index);
@@ -1448,6 +1475,10 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
 
 /**
  * Wald or profile confidence intervals for nonlinear parameters. Equivalent to R's `confint.nls()`.
+ *
+ * A profile limit holds for the solution that was fitted. Where the other parameters have another minimum far from
+ * their estimates (the frequency in `a*sin(b*x)`, whose multiples fit few points as well), the limit is not widened
+ * for it.
  *
  * @param fit A fitted nonlinear model.
  * @param options Interval method, confidence level, and parameter names.
