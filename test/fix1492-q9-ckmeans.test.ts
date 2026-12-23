@@ -27,7 +27,7 @@ describe("ckmeans does not depend on the unit (O2)", () => {
           const x = Array.from({ length: n }, () => Math.round(origin + sd * normal(u)));
           const y = weights === "none" ? 1 : x.map((_, i) => (weights === "whole" ? 1 + (i % 4) : weights === "with 0" ? (i + r) % 3 : (1 + (i % 7)) / 10));
           for (const k of [[1, 9], [2, 5], Math.min(3, new Set(x).size)] as (number | [number, number])[]) {
-            const method = (["linear", "loglinear", "quadratic"] as const)[r % 3];
+            const method = (["linear", "loglinear", "quadratic"] as const)[r % 3]!;
             const whole = ckmeans(x, k, { y, estimateK, method });
             for (const [unit, shift] of [[0.1, 0], [1 / 3, 0], [1e-6, 0], [7, 0], [1, 1000], [0.1, 20]] as const) {
               expect(ckmeans(x.map((v) => v * unit + shift), k, { y, estimateK, method }).cluster, JSON.stringify({ x, y, k, unit, shift })).toEqual(whole.cluster);

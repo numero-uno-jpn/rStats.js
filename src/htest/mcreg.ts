@@ -315,8 +315,8 @@ function covarianceError(x: readonly number[], y: readonly number[], mx: number,
 /** Deming regression with Strike's analytical standard errors, on scaled data */
 function demingFit(x: readonly number[], y: readonly number[], lambda: number): DemingFit {
   const n = x.length;
-  const { u, q, p, mx, my } = moments(x, y);
-  if (Math.abs(p[0]) <= covarianceError(x, y, mx[0], my[0])) p[0] = 0;
+  const { u, q, p: sum, mx, my } = moments(x, y);
+  const p: DD = Math.abs(sum[0]) <= covarianceError(x, y, mx[0], my[0]) ? [0, 0] : sum;
   const b1 = demingSlope(u[0], q[0], p[0], lambda);
   const b0 = ddSub(my, ddMul([b1, 0], mx))[0];
   // 1 - r² = (uq - p²)/(uq), formed in double-double (mcr's 1 - p²/(uq) loses digits for r near 1), set to 0 by the

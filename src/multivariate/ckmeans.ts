@@ -184,6 +184,7 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   const counted = xs.filter((_, i) => w[i]! > 0);
   let dataRounding = maxOf(counted.map(dataError));
   if (dataRounding > 1e-9 * (maxOf(counted) - minOf(counted))) dataRounding = 0;
+  const errors = xs.map((v) => (dataRounding > 0 ? dataError(v) : 0));
   if (dataRounding > 0) xs = tieRounded(roundedData(xs));
   let [kmin, kmax] = typeof k === "number" ? [k, k] : [k[0], k[1]];
   if (!Number.isInteger(kmin) || !Number.isInteger(kmax)) throw new RangeError("k must be whole numbers");
@@ -231,12 +232,19 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   const kept = new Set(positive.map((q) => sx[q])).size >= kmax ? positive : sx.map((_, q) => q);
   const nz = kept.length, cz = kept.map((q) => sz[q]!), cw = kept.map((q) => sw[q]!);
   // D[m][i]: the least cost of the values 0..i in m + 1 clusters; B[m][i] the start of the last cluster
-  // Costs that differ by less than `tie` are equal: the rounding of the sums, and that of the data in z (whole numbers
-  // have partitions of one cost, among which the rounding of the same data in tenths would choose)
-  const dataBound = dataRounding / half / 2;
-  const absolute = cz.reduce((t, v, i) => t + cw[i]! * Math.abs(v), 0);
+  // Costs that differ by no more than their rounding are equal: that of the sums, and that of the data (whole numbers
+  // have partitions of one cost, among which the rounding of the same data in tenths would choose). The latter is taken
+  // run by run from the errors e of its own values, sum of 2 w |v - mean| e at most, so that a far value in a run of its
+  // own does not count for the others
+  const squares = new Float64Array(nz + 1);
+  kept.forEach((q, i) => { squares[i + 1] = squares[i]! + cw[i]! * (errors[order[q]!]! / half / 2) ** 2; });
+  const runError = (j: number, i: number, cost: number): number => {
+    const e = squares[i + 1]! - squares[j]!;
+    return cost > 0 && e > 0 ? 4 * (Math.sqrt(cost * e) + e) : 0;
+  };
   const partition = ({ cost: ssq, size }: RunCosts, rounding: number): { D: Float64Array[]; B: Int32Array[] } => {
-    const tie = 8 * rounding * size + 8 * dataBound * absolute;
+    const tie = 8 * rounding * size;
+    let errorsBefore = Float64Array.from({ length: nz }, (_, i) => runError(0, i, ssq(0, i)));
     const D: Float64Array[] = [];
     const B: Int32Array[] = [];
     const first = new Float64Array(nz);
@@ -247,28 +255,34 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
       const prev = D[m - 1]!;
       const cur = new Float64Array(nz).fill(Infinity);
       const back = new Int32Array(nz);
+      const errorsNow = new Float64Array(nz);
       // divide and conquer over i in [lo, hi] with the optimal j in [jlo, jhi] (j >= m: m clusters before it)
       const solve = (lo: number, hi: number, jlo: number, jhi: number): void => {
         if (lo > hi) return;
         const mid = (lo + hi) >> 1;
         let best = Infinity;
         let bj = Math.max(jlo, m);
+        let bestError = 0;
         for (let j = Math.max(jlo, m); j <= Math.min(mid, jhi); j++) {
-          const c = prev[j - 1]! + ssq(j, mid);
+          const run = ssq(j, mid);
+          const c = prev[j - 1]! + run;
+          const error = errorsBefore[j - 1]! + runError(j, mid, run);
           // (the largest j among equal costs)
-          if (c <= best + tie) {
-            best = Math.min(best, c);
+          if (c <= best + tie + error + bestError || best === Infinity) {
+            if (c < best) [best, bestError] = [c, error];
             bj = j;
           }
         }
         cur[mid] = best;
         back[mid] = bj;
+        errorsNow[mid] = bestError;
         solve(lo, mid - 1, jlo, bj);
         solve(mid + 1, hi, bj, jhi);
       };
       solve(m, nz - 1, m, nz - 1);
       D.push(cur);
       B.push(back);
+      errorsBefore = errorsNow;
     }
     return { D, B };
   };
