@@ -1,0 +1,51 @@
+# mixed1: lmer.ts, glmer.ts, mixedDeviance.ts, glmerDeviance.ts, mixedStructure.ts, mixedMinimiser.ts, glmerGradient.ts, mixedDerivatives.ts, glmerFamily.ts, glmerStructure.ts
+
+| id | file:line | what | status | severity | new/older |
+|---|---|---|---|---|---|
+| M1 | lmer.ts FURTHER_LIMIT, minimiseCriterionScaled | a further start that ends at scaled theta > 100 is thrown away: the fit stays at a much worse local minimum that 1.49.1 left | confirmed | high (small data) | NEW |
+| M2 | lmerAnova; expandRandomTerms (`||`) in lmerPredict/glmerPredict | the fix "calls in random terms" stops at the fit: lmerAnova fails for `(log(x)\|g)`; predict with newdata fails for `(log(x)\|\|g)`: "object 'log(x)' not found" | confirmed | medium (wrong error) | NEW (incomplete fix; the fit itself failed before) |
+| M3 | lmer.ts / mixedMinimiser.ts | random slope on a covariate far from 0 (x + 1e5, Julian day, unix seconds): mostly "did not converge", sometimes a silent wrong fit (SE 34 % too small) | confirmed | high for the silent part, medium for the errors | older |
+| M4 | lmer.ts (catch branch, UNBOUNDED_ERROR), mixedMinimiser.ts | (1\|g) with group sd >= 300 x residual sd: false error "fitted exactly ... decreases without bound" (or "did not converge") where a finite closed-form optimum exists | confirmed | medium | older |
+| M5 | glmer.ts `singular` (theta < 1e-4) used for vcov | the unit of a random-slope covariate changes the standard errors, z and `singular` (hessian -> RX) | confirmed | medium/high | older (R: the doc comment says R's default is the same rule; not checked) |
+| M6 | glmer.ts fitGlmer, initial PIRLS | Gamma with its default (inverse) link and (1\|g): "PIRLS loop resulted in NaN value" for 10 % of ordinary data sets; the 1.49.2 retry from smaller theta is skipped when no column of Z is rescaled, and a `start` does not help | confirmed | medium (error, not a number) | older; the 1.49.2 retry left it out |
+| M7 | glmer.ts dispersionOf, BIC, nObs | Gamma/gaussian/inverse.gaussian with rows of weight 0: sigma (and RX standard errors, nAGQ=0 or singular fits, and BIC of every family) are not those of the data without the rows, against D1575 and unlike lmer (D1567) | confirmed | medium | older |
+| M8 | mixedStructure.ts rank check | a factor level that occurs only in rows of weight 0: internal error "the fixed-effects matrix of the penalised least squares is not positive definite" (lmer, glmer) | confirmed | low | older |
+
+## Evidence
+Scripts are in this folder (util.mjs has an independent marginal likelihood from the n x n covariance V; b1.mjs an independent dense Laplace).
+
+**M1** (d1.mjs, d2.mjs). `lmer("y ~ x + (x | g)", d, { REML: false })`,
+y = [123.82,-89.21,107.49,-132.84,649.54,-106.62,108.7,-106.65,187.05,-96.07,67.17],
+x = [234.5,541.7,972.8,875.8,995.9,680.4,985.1,552.4,324.8,600.4,616], g = g0,g1,g2,g3 cycling (11 rows).
+- 1.49.2: deviance 102.2405, theta [0.202,-0.0606,0], sigma 5.394, sd 1.09/0.327, "singular".
+- 1.49.1: deviance 90.3798, theta [48.25,-0.0062,0.7155], sigma 0.454, sd 21.9/0.325, no message.
+- 1.49.2 with `start: [47,-.006,.7]`: 90.3798 too. The independent ML deviance from V at the two estimates: 102.2405 and 90.3798. So the lower one is a true, finite, interior minimum (data generated with residual sd 1 and slope sd 0.3 per unit of x), and it is lower by 11.9.
+- Why: on the scaled column (x / 512) theta is 0.7155 * 512 = 366 > FURTHER_LIMIT = 100, so `further` returns `best`. The limit is meant for the plateau sigma -> 0, but 100 is an ordinary value for a slope on x up to 1000.
+- With x / 1000 both versions give 102.24 (1.49.1 depended on the unit; 1.49.2 is consistent, at the wrong minimum).
+- Rate: in 3899 random small fits, 3 were worse than 1.49.1 (6 better). The other two: seed 227, REML 100.0769 for 99.7992, also a true minimum with sigma 0.58; seed 2479, 79.4397 for 79.2026, sigma 0.0055, which is the plateau the limit is for. 5700 balanced calibration-type fits (4 to 6 batches): none.
+
+**M2** (c2.mjs, c3.mjs). `q = lmer("y~x+f+(log(x)|g)", D)` fits; `lmerAnova(q, {type: "I"|"II"|"III"})` -> "object 'log(x)' not found". Same for `(0+factor(b)|g)`, `(poly(x,2)|g)`, `(1|factor(gn)/h)`, `(sqrt(x)*f|h)`, `(I(x>2)|g)`. `lmerPredict` / `glmerPredict` with newdata fail in the same way for the `||` forms `(log(x)||g)`, `(poly(x,2)||g)`, `(ns(x,2)||g)`, `(factor(b)||g)`, `(I(x-2)||g)`, `(log(x+1)||g/h)`; the `|` forms predict correctly. The same model with a column lx = log(x) works in both functions. lmerSummary (both ddf), lmerContest, confintLmer, emmeans, simulateLmer, lmerStep, ranova, glmerSummary, glmerAnova, confintGlmer (Wald) work.
+
+**M3** (a4.mjs, a6.mjs, h1.mjs). In a model with x and (x | g), x -> x + c is a reparametrisation (intercepts and slopes with a free covariance): the REML criterion, the slope and its SE cannot change. 60 rows, 8 groups, x integers 0..10, 40 data sets, new and old alike: c = 2000 to 20000 all right; c = 45292 (a spreadsheet date) 13 errors; 1e5 22 errors, 1 silent; Julian day 2461000 37 errors, 2 silent; unix seconds 34 errors, 2 silent (with the scale warning). Silent case (data at the end of h1.mjs's output; g cycles over 8 groups):
+  x: REMLcrit 172.9211, slope 0.3040, SE 0.0665; x + 1e5: 175.8865, 0.2889, SE 0.0441; x + 2461000: 175.8867, SE 0.0441. No warning at either shift. The criterion is 2.97 above the minimum, so it is not the minimum. (glmer: x + 1000 on x in 0..3, Gamma inverse, logLik 4.950 for 5.533 and SE 0.046 for 0.135, b2.mjs seed 3.) D1099 says rStats.js fits "1e8 + x" with a random slope.
+
+**M4** (a3.mjs, a4.mjs, h1.mjs). `lmer("y~1+(1|g)")`, 5 groups cycling x 4,
+y = [93.2,49.83,378.81,-609.51,457.05,90.57,49.08,376.46,-611.52,456.91,90.84,49.34,378.29,-609.35,457.68,90.47,47.53,376.13,-610.28,457.02] -> "the criterion decreases without bound ... fitted exactly". Balanced one-way REML has a closed form: sigma = sqrt(MSW) = 1.05139, sd = sqrt((MSB-MSW)/4) = 420.678, theta 400. The library gives exactly these for y + 0.001... (sigma 1.0513856, sd 420.678478) and for the rows reversed; so the error depends on rounding. Failures of 200 data sets (REML): group sd/residual sd 300: 1; 1000: 8; 3000: 14; 5000: 18; 5e4: 28. The minimiser does not converge there (gradient noise), and the catch branch then compares the criterion at large theta with the START, which any strongly grouped data passes, and reports an unbounded criterion.
+
+**M5** (g1.mjs, b5.mjs). `glmer("y ~ x + (x||g)", poisson)`, 64 rows: x: logLik -122.45652691716509, SE 0.13825, z 3.176, vcovFrom hessian, singular false. x*1000: the same. x*10000: the same logLik and estimate, SE (in the unit of x) 0.12457, z 3.525, vcovFrom RX, singular true with the message "boundary (singular) fit". The model is the same, so the SE must scale by 1e4 exactly; theta of the slope is 0.18, not on the boundary. Other cases: SE 0.159 -> 0.111 (poisson, x*1000, seed 16), 0.227 -> 0.149 (Gamma log, x*1e5). lmer: only the flag and the message are affected (also with weights*1e8: theta 0.64 -> 6e-5). The fit is made on scaled columns, where the test would not depend on the unit.
+
+**M6** (f1.mjs). 150 Gamma data sets (36 rows, 6 groups, 1/mu = 0.4 + 0.3x + b, CV 0.25, y 0.8 to 6): `glmer("y ~ x + (1|g)", d, {family:"Gamma"})` fails in 15 with "PIRLS loop resulted in NaN value". The same model written `(0+two|g)`, two = 2 in every row, fits in all 150 (its column is rescaled, so the 1.49.2 retry from theta' = 1/8, 1/64 is used). Seed 4: logLik -25.2370811, theta 0.2337*2; the independent dense Laplace gives -25.2370811 there. `start: {theta: [0.05]}`, 0.1 and 0.2 fail too, as the initial PIRLS is always run at theta = 1 (`if (exponents.theta.every((v) => v === 0)) throw e`). The comment calls it lme4's error; not checked in R.
+
+**M7** (c1.mjs, b5.mjs). `glmer("x2~x+(1|g)", link log, weights w0)` with 10 of 48 weights 0, against the data without those rows: theta, fixef and logLik equal, but sigma 0.25411 for 0.28560 (Gamma), 0.55676 for 0.62574 (gaussian), 0.24677 for 0.27734 (inverse.gaussian): the ratio is sqrt(38/48), dispersionOf divides by s.y.length. BIC uses 48 (89.83 for 88.90). SEs from RX follow sigma: nAGQ = 0 Gamma 0.13471 for 0.13913 (2 added rows of weight 0). D1575: "its fit is that of the data without the row". The nObs field is documented as including such rows.
+
+**M8** (e1.mjs). f has level Z in 6 rows, all of weight 0: `lmer("y~f+x+(1|g)", D, {weights})` and the poisson glmer stop with the internal message; without the rows both fit. The rank of X is checked before the weights.
+
+## Read and tested without a fault
+All ten files and the diff read completely.
+- lmer: REML/ML criterion, fixef, SE against the marginal likelihood from V, 66 fits over 11 formulas (nested, crossed, ||, factor slopes, I(), factor()) with weights, offset, weight 0, missing values: all to 1e-6. 306 fits against 12 random starts each: no lower minimum. Row order, x*1e5, x*1e-4, x+100, x+2000. y*1e-100 to 1e160, y+1e9, weights*1e+-8. contrasts, levels, subset, missing values in the random part only, formula synonyms ((1|g/h), g*h, g+h, x-1, offset()).
+- Satterthwaite df (mixedDerivatives) against numerical derivatives of the marginal likelihood: 36 fits (weighted, REML/ML), all agree.
+- glmer: deviance, optimality and Hessian SE against an independent dense Laplace: 100 fits, 10 family/link pairs, 5 random structures, weights and offset. nAGQ = 25 against numerical integration (24 fits; poisson sqrt differs by up to 0.1 only where eta crosses 0, a two-peaked integrand). 159 fits against 6 random starts: nothing lower. cbind = proportions + weights = 0/1 rows; weight 2 = duplicated row (poisson, Gamma).
+- 1.49.2 against 1.49.1, about 340 glmer fits: none worse, none newly failing, 5 clearly better. 20000 rows: lmer takes 3 to 3.5 times as long as 1.49.1 (2.3 s for 0.7 s crossed, 1.4 s for 0.4 s with a slope).
+
+## Not reached
+The control options one by one; separated data and the `separated()` filter of the further starts; `glmerFrom` refits; identity link of the binomial with weight 0 (read only); extreme columns beyond 2^500; many crossed terms with random slopes; R itself (no comparison was allowed).
