@@ -553,6 +553,39 @@ function tauJacobian(s: MixedModelStructure, coords: readonly TermCoordinates[],
   return J;
 }
 
+/** The coordinates of each term's columns about their means (where the term has an intercept) and in units near their spread */
+function meanCoordinates(s: MixedModelStructure): TermCoordinates[] {
+  return s.terms.map((t) => {
+    const k = t.columns.length, L = s.groups[t.group]!.levels.length, n = s.rows.length;
+    const centre = new Array<number>(k).fill(0), exp = new Array<number>(k).fill(0), withIntercept = t.columns[0] === "(Intercept)";
+    for (let c = withIntercept ? 1 : 0; c < k; c++) {
+      const v = Array.from({ length: L }, (_, g) => s.z[t.zOffset + g * k + c]!.values).flat();
+      const mean = withIntercept ? v.reduce((sum, x) => sum + x, 0) / n : 0;
+      const spread = Math.sqrt((v.reduce((sum, x) => sum + (x - mean) ** 2, 0) + (n - v.length) * mean ** 2) / n);
+      centre[c] = mean;
+      exp[c] = spread > 0 ? Math.round(Math.log2(spread)) : 0;
+    }
+    return { centre, exp, active: k > 1 };
+  });
+}
+
+/** For each term of several columns with a variance at 0, `tau` with that term's part replaced by strong correlations of either sign */
+function correlatedStarts(s: MixedModelStructure, tau: readonly number[], atZero: readonly boolean[]): number[][] {
+  const out: number[][] = [];
+  let pos = 0;
+  for (const t of s.terms) {
+    const k = t.columns.length, at = pos, size = (k * (k + 1)) / 2;
+    pos += size;
+    if (k < 2 || !atZero.slice(at, at + k).some(Boolean)) continue;
+    for (let signs = 0; signs < Math.min(4, 2 ** (k - 1)); signs++) {
+      const e = t.columns.map((_, j) => (j > 0 && (signs >> (j - 1)) & 1 ? -1 : 1));
+      const upper = chol(e.map((x, i) => e.map((y, j) => 0.25 * (i === j ? 1 : 0.95 * x * y))));
+      out.push([...tau.slice(0, at), ...tauOfFactor(upper.map((_, i) => upper.map((row) => row[i]!))), ...tau.slice(pos)]);
+    }
+  }
+  return out;
+}
+
 /** A numerical Hessian with Richardson extrapolation (central differences, 4 halvings) */
 function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: readonly number[], levels = 4): number[][] {
   const P = x.length;
@@ -601,7 +634,9 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * far from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,
  * modes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the
  * unit of the covariate (R stops there with "optimizer nlminb failed to converge"). A product (`x:z`) or square of a covariate
- * away from 0 is fitted on the residuals of the columns on each other, for the same reason. A `convergence` of 1 is also in
+ * away from 0 is fitted on the residuals of the columns on each other, for the same reason. Where a variance or a correlation
+ * ends at its bound in a term of several columns, the search is repeated from strong correlations of either sign, and the
+ * highest maximum is taken. A `convergence` of 1 is also in
  * `warnings`.
  *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
@@ -825,6 +860,48 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
       } catch {
         // (a start where the approximation fails: keep the fit)
       }
+    }
+  }
+  // (a term of several columns with a variance at 0 may have a higher maximum where its correlations have the other sign:
+  // which one the search from theta = 1 finds depends on the origin of the covariate. Searches from strong correlations of
+  // either sign, in coordinates about the means of the columns and in units of their spread, which are the same for every
+  // origin; the best is taken where it is higher)
+  if (!scalarPath && psi.some(nearZero)) {
+    const about = meanCoordinates(s), nFix = a + pX;
+    const toPsi = (x: readonly number[]): number[] => [...x.slice(0, nFix), ...thetaFromTau(s, mapTau(s, about, x.slice(nFix), false, fromSearch), false)];
+    const f = (x: readonly number[], keep = false): number => negLogLik(toPsi(x), keep);
+    const lowerTau = tauFromTheta(s, s.lower, false);
+    const lowerX = [...new Array<number>(nFix).fill(-Infinity), ...lowerTau];
+    const gradX = (x: number[]): number[] => {
+      const h = hStep(x);
+      return x.map((_, j) => {
+        const up = x.slice(), dn = x.slice();
+        up[j] = up[j]! + h[j]!;
+        dn[j] = Math.max(lowerX[j]!, dn[j]! - h[j]!);
+        return (f(up) - f(dn)) / (up[j]! - dn[j]!);
+      });
+    };
+    const search = (x: readonly number[], factr: number, pgtol: number): number[] =>
+      unreported(() => optim(x, (v) => f(v, true), { method: "L-BFGS-B", gr: gradX, lower: lowerX, control: { factr, pgtol, maxit: 1000 } })).par;
+    const tauNow = tauFromTheta(s, psi.slice(nFix), false);
+    const fixedStart = clmPsi ?? psi.slice(0, nFix);
+    let best = negLogLik(psi, false), at: number[] | undefined;
+    for (const tau0 of correlatedStarts(s, mapTau(s, about, tauNow, false, toSearch), tauNow.map((v, j) => lowerTau[j] === 0 && v <= 1e-4))) {
+      try {
+        const x = search([...fixedStart, ...tau0], 1e9, 1e-3), value = f(x);
+        if (value < best - 1e-6 * Math.max(1, Math.abs(best))) { best = value; at = x; }
+      } catch {
+        // (a start where the approximation fails)
+      }
+    }
+    if (at !== undefined) {
+      try {
+        at = search(at, 10, 0);
+      } catch {
+        // (as far as it came; the steps below finish it)
+      }
+      psi = toPsi(at);
+      psi.forEach((v, j) => { if (nearZero(v, j) && Math.abs(v) < 1e-7) psi[j] = 0; });
     }
   }
   const polish = (from: readonly number[]): number[] => {

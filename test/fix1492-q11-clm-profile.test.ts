@@ -91,4 +91,12 @@ describe("clmConfint, a scale covariate far from 0 (R2)", () => {
     expect(hi! / lo!).toBeGreaterThan(Math.exp(1990 * 0.9 * (near.values[1]![1]! - near.values[1]![0]!)));
     expect(far.warnings).toEqual([]);
   }, 60000);
+  it("a coefficient whose value underflows (the scale at the covariate's 0 is e^-838) has limits of NaN and a warning, not [0, 0]", () => {
+    const n = 90, x = Array.from({ length: n }, (_, i) => 1990 + ((i * 7) % 31) / 10), g = x.map((_, i) => "ab"[(i >> 1) % 2]!);
+    const y = x.map((v, i) => { const u = ((i * 37) % 97) / 97 + 0.004, e = 0.9 * (v - 1990) + (g[i] === "b" ? 0.5 : 0) + Math.exp(-0.6 * (v - 1990)) * Math.log(u / (1 - u)); return `L${1 + [0.5, 1.6].filter((c) => e > c).length}`; });
+    const fit = clm("y ~ g", { x, g, y }, { scale: "~ x" }), ci = clmConfint(fit, { parm: ["gb"] });
+    expect(Object.values(fit.coefficients)[2]).toBe(0);
+    expect(ci.values[0]).toEqual([NaN, NaN]);
+    expect(ci.warnings).toHaveLength(2);
+  });
 });

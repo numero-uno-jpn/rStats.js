@@ -1697,6 +1697,10 @@ function heldProblem(s: ClmState, r: number | undefined, t: number | undefined):
  * likelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.
  * R interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.
  *
+ * A profile limit is infinite where the profile levels off below the level (a warning says so), and `NaN` with a warning
+ * where the maximum with the coefficient held could not be found. A scale coefficient whose profile jumps past the level at 0
+ * (a covariate that has values of 0) has its limit at the jump, with a warning.
+ *
  * @param fit A fit returned by {@link clm}.
  * @param options The method, level and coefficients.
  * @returns The limits, one row per coefficient (scale coefficients named `sca.<name>` in the profile intervals, as R).
@@ -1826,7 +1830,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number): 
   // the coefficient as m'psi at the estimates (on a basis a combination; with centred scale covariates a location
   // coefficient is exp(kappa) times that of the fit's coordinates)
   const m = new Array<number>(psi0.length).fill(0), centre = base.sCentre;
-  let hat: number, inLog = false;
+  let hat: number, inLog = false, underflow = false;
   const scaleRow = ofScale ? cs?.T?.[t] : undefined;
   if (ofScale) {
     if (scaleRow !== undefined) scaleRow.forEach((v, j) => { m[at + j] = v; });
@@ -1838,12 +1842,13 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number): 
     hat = Math.exp(kappa) * within;
     // (then by its log, m that of the log's derivative: its variance is not one of numbers near 1e-300)
     inLog = centre !== undefined && hat !== 0 && Number.isFinite(hat);
+    underflow = hat === 0 && within !== 0;
     if (inLog) m.forEach((v, j) => { m[j] = v / within; });
     if (inLog) centre!.forEach((v, j) => { m[at + j] = v; });
   }
   const Vm = V.map((r) => dotOf(r, m)), size = dotOf(m, Vm), exp = ofScale && cs !== undefined ? cs.sExp[t]! : s.exps[k]!;
   const se = Math.sqrt(size) * (inLog ? Math.abs(hat) : 1);
-  if (!(se > 0) || !Number.isFinite(se) || !Number.isFinite(hat) || (inLog && !(Math.abs(hat) > 1e-290 && Math.abs(hat) < 1e290))) {
+  if (!(se > 0) || !Number.isFinite(se) || !Number.isFinite(hat) || underflow || (inLog && !(Math.abs(hat) > 1e-290 && Math.abs(hat) < 1e290))) {
     return { limits: [NaN, NaN], warnings: ["lower", "upper"].map((side) => `the profile of ${c.label} could not be followed to the ${side} limit`) };
   }
   // where the others go with the coefficient (or its log), by the covariance

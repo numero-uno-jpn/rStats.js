@@ -955,7 +955,10 @@ export interface RqCoefficientSummary {
   term: string;
   /** Estimated coefficient value. */
   estimate: number;
-  /** NaN for `se = "rank"`, which gives an interval (`lower`, `upper`) instead. */
+  /**
+   * NaN for `se = "rank"`, which gives an interval (`lower`, `upper`) instead. NaN, with a warning, also where double
+   * precision cannot tell the columns of the design apart (x and x^2 with x = 1e9 + 0..20); the limits too
+   */
   stdError: number;
   /** Wald test statistic for the coefficient. */
   statistic: number;
