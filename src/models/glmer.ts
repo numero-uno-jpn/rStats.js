@@ -45,8 +45,8 @@ import { familyAic, type GlmLinkName } from "./glmFamily.js";
 import { pearsonResidualOf, workingResidualOf, workingWeight, type GlmerFamilyName } from "./glmerFamily.js";
 import { glmerAgqDeviance, glmerDeviance, type GlmerDeviance } from "./glmerDeviance.js";
 import { glmerStructure, type GlmerStructure } from "./glmerStructure.js";
-import { checkLmerOptions, columnsOfTheta, thetaColumnExponents, type LmerContrastName, type LmerRanef, type LmerVarCorr } from "./lmer.js";
-import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserSettings } from "./mixedMinimiser.js";
+import { checkLmerOptions, columnsOfTheta, exchangedTerms, thetaColumnExponents, type LmerContrastName, type LmerRanef, type LmerVarCorr } from "./lmer.js";
+import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserResult, type MinimiserSettings } from "./mixedMinimiser.js";
 import { backSolve, forwardSolve } from "./mixedDeviance.js";
 import type { DataFrame } from "./modelFrame.js";
 import { type NaActionOptions, type NaActionResult, withNaAction } from "./naAction.js";
@@ -571,12 +571,18 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       glmerDeviance(sc, initialTheta, undefined, 0);
     } catch (e) {
       if (exponents.theta.every((v) => v === 0)) throw e;
-      try {
-        glmerDeviance(sc, s.theta, undefined, 0);
-      } catch {
-        throw e;
-      }
-      initialTheta = [...s.theta];
+      // (then from θ' = 1, 1/8 and 1/64 on the diagonals: far from the unit of a covariate, θ = 1 in the units of the
+      // data can be a start where the PIRLS fails)
+      const smaller = [1, 1 / 8, 1 / 64].map((c) => s.theta.map((v) => v * c)).find((from) => {
+        try {
+          glmerDeviance(sc, from, undefined, 0);
+          return true;
+        } catch {
+          return false;
+        }
+      });
+      if (smaller === undefined) throw e;
+      initialTheta = smaller;
     }
 
     // the start, with R's errors in R's order (checked in R: the names first, then θ's length and bounds, then β's
@@ -636,16 +642,23 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     // inverse link, whose joint PIRLS from the starting means gives negative means, and fixed effects are given for
     // nAGQ ≥ 1, d₁ starts from them at the start of θ, as lme4's refit does)
     const fromGiven = nAGQ >= 1 && startFixef !== undefined && nonIntegerCount === undefined && safely(() => d0(thetaStart)) === undefined;
-    const theta0 = nonIntegerCount !== undefined || fromGiven ? thetaStart : minimiseWithRestarts(problemOf(d0, nTheta), thetaStart, blocks, { bestOnFailure: nAGQ >= 1 }).theta;
+    /** The minimisation of d₀ from a start */
+    const stageZero = (from: readonly number[]): MinimiserResult => minimiseWithRestarts(problemOf(d0, nTheta), from, blocks, { bestOnFailure: nAGQ >= 1 });
+    const zero = nonIntegerCount !== undefined || fromGiven ? undefined : stageZero(thetaStart);
 
-    let thetaScaled = theta0;
-    let betaScaled: number[] | undefined;
-    let vcovHessian: (() => number[][] | undefined) | undefined;
-    /** The start of the conditional mode where u = 0 is outside the family's range (glmerDeviance's uStart) */
-    let uStart: number[] | undefined;
-    /** Whether the joint mode of d₀ at θ₀ ended on separated data (glmerDeviance's `separated`) */
-    let separatedStart = false;
-    if (nAGQ >= 1) {
+    /** The estimate reached by the stage(s) after θ₀ */
+    interface Estimate {
+      thetaScaled: number[];
+      betaScaled: number[] | undefined;
+      /** The deviance minimised (d₀, d₁ or D_K) */
+      f: number;
+      vcovHessian?: () => number[][] | undefined;
+      uStart?: number[];
+      separatedStart: boolean;
+    }
+    const stageOne = (theta0: readonly number[], f0: number): Estimate => {
+
+    if (nAGQ === 0) return { thetaScaled: [...theta0], betaScaled: undefined, f: f0, separatedStart: false };
       // β' = β_s + R⁻¹ z, R the Cholesky factor of R_X'R_X / φ of the joint mode at θ₀ (φ the dispersion of the aic
       // term, Σ d_i / Σ w, which sets the curvature of the deviance in β; not lme4's sigma², which includes ‖u‖²): z
       // is β' in the metric of its approximate covariance, so that one step and one tolerance suit every element,
@@ -657,8 +670,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       const betaStart = givenBeta ?? r0.beta;
       // the mode of d₀ at θ₀ is the start of the iterations to the mode of d₁ where u = 0 is outside the family's
       // range (the identity link of the binomial: rma.glmm's RD and PR; 1.35.0, BUG-metafor-1)
-      uStart = r0.u;
-      separatedStart = r0.separated;
+      /** The start of the conditional mode where u = 0 is outside the family's range (glmerDeviance's uStart) */
+      const uStart = r0.u;
       const phi = s.family.family === "binomial" || s.family.family === "poisson" ? 1 : r0.devResid / s.weights.reduce((a, b) => a + b, 0);
       const rFactor = metricFactor(r0.rxtrx!, phi);
       const betaOf = (x: readonly number[]): number[] => {
@@ -669,19 +682,18 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       // d₁(θ, β), or the AGQ deviance D_K(θ, β) for nAGQ = K > 1, with the gradient in z = R (β' − β_s)
       const d1 = (x: readonly number[]): { deviance: number; gradient: number[] } => {
         const theta = x.slice(0, nTheta);
-        const o = { gradient: true, ...(uStart === undefined ? {} : { uStart }) };
+        const o = { gradient: true, uStart };
         const r = nAGQ === 1 ? glmerDeviance(sc, theta, betaOf(x), 1, o) : glmerAgqDeviance(sc, theta, betaOf(x), nAGQ, o);
         const g = r.gradient!;
         const gz = Float64Array.from(g.slice(nTheta));
         forwardSolve(rFactor, p, gz);
         return { deviance: r.deviance, gradient: [...g.slice(0, nTheta), ...gz] };
       };
-      const best = minimiseWithRestarts(problemOf(d1, nTheta + p), [...theta0, ...new Array<number>(p).fill(0)], blocks).theta;
-      thetaScaled = best.slice(0, nTheta);
-      betaScaled = betaOf(best);
+      const minimum = minimiseWithRestarts(problemOf(d1, nTheta + p), [...theta0, ...new Array<number>(p).fill(0)], blocks);
+      const best = minimum.theta;
       // the Hessian of vcov in (θ', z) from 5-point differences of the analytic gradient, then 2 [H⁻¹]_ββ' =
       // 2 R⁻¹ [H⁻¹]_zz R⁻ᵀ (the scaling of θ does not enter); in the units of β'
-      vcovHessian = () => {
+      const vcovHessian = (): number[][] | undefined => {
         const cols = best.map((_, j) => {
           const h = VCOV_HESSIAN_STEP * Math.max(1, Math.abs(best[j]!));
           const g = (d: number): number[] => {
@@ -717,7 +729,68 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
           }),
         );
       };
+      // (separatedStart: whether the joint mode of d₀ at θ₀ ended on separated data, glmerDeviance's `separated`)
+      return { thetaScaled: best.slice(0, nTheta), betaScaled: betaOf(best), f: minimum.f, vcovHessian, uStart, separatedStart: r0.separated };
+    };
+
+    let estimate: Estimate | undefined;
+    let failure: unknown;
+    try {
+      estimate = stageOne(zero?.theta ?? thetaStart, zero?.f ?? Infinity);
+    } catch (e) {
+      failure = e;
     }
+    // The deviance may have more than one local minimum, and θ = 1 in the units of the data is far from θ = 1 of the
+    // scaled columns for a covariate of a large or a small unit: further starts, whose estimate is kept only where it is
+    // clearly lower (also where the first start fails). Not for a start given by the user or for a refit
+    // Nor where the criterion cannot resolve θ (the scale checks below), where another point is no estimate either
+    const resolved = information >= MIN_INFORMATION && (estimate === undefined || !(information < FLAT_INFORMATION * Math.abs(estimate.f)));
+    const further = resolved && startTheta === undefined && startFixef === undefined && !refit && nonIntegerCount === undefined;
+    /** Whether an estimate lies where the means reach the boundary (separated data: its deviance falls without end) */
+    const familyName = s.family.family;
+    const separated = (e: Estimate): boolean => {
+      if (e.separatedStart) return true;
+      if (familyName !== "binomial" && familyName !== "poisson") return false;
+      const o = e.uStart === undefined ? {} : { uStart: e.uStart };
+      const r = e.betaScaled === undefined ? glmerDeviance(sc, e.thetaScaled, undefined, 0) : glmerDeviance(sc, e.thetaScaled, e.betaScaled, 1, o);
+      return r.separated || r.mu.some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10)));
+    };
+    const tryFrom = (run: () => Estimate | undefined): void => {
+      try {
+        const other = run();
+        if (other === undefined || separated(other)) return;
+        if (estimate === undefined || other.f < estimate.f - 1e-8 * Math.max(1, Math.abs(estimate.f))) estimate = other;
+      } catch {
+        // (the estimate so far stands)
+      }
+    };
+    if (further && exponents.theta.some((v) => v !== 0)) {
+      // θ' = 1, 1/2 and 2 (which minimum the first step leads to is not the same for every start near a solution);
+      // d₁ is run only where d₀ ends elsewhere than before
+      const seen = zero === undefined ? [] : [zero.theta];
+      for (const c of [1, 1 / 2, 2]) {
+        tryFrom(() => {
+          const alternative = stageZero(s.theta.map((v) => v * c));
+          if (seen.some((t) => alternative.theta.every((v, j) => Math.abs(v - t[j]!) <= 1e-4 * Math.max(1, Math.abs(v))))) return undefined;
+          seen.push(alternative.theta);
+          return stageOne(alternative.theta, alternative.f);
+        });
+      }
+    }
+    // On the boundary: d₀ (which approximates d₁) can end at 0 where d₁ has a lower minimum inside, behind a barrier,
+    // so d₁ is also started inside, at θ' = 1 and 1/16 on the diagonals and with the terms exchanged
+    if (further && (estimate === undefined || estimate.thetaScaled.some((v, j) => v === 0 && s.lower[j] === 0))) {
+      const exchanged = estimate === undefined ? undefined : exchangedTerms(s, estimate.thetaScaled);
+      for (const from of [s.theta, s.theta.map((v) => v / 16), ...(exchanged === undefined ? [] : [exchanged])]) {
+        tryFrom(() => {
+          if (nAGQ > 0) return stageOne(from, Infinity);
+          const zeroth = stageZero(from);
+          return stageOne(zeroth.theta, zeroth.f);
+        });
+      }
+    }
+    if (estimate === undefined) throw failure;
+    const { thetaScaled, betaScaled, vcovHessian, uStart, separatedStart } = estimate;
 
     // the fit at the estimate (on the scaled structure; β, b and R_X'R_X back in the given units)
     const theta = fromScaled(thetaScaled).map((v) => (v === 0 ? 0 : v));

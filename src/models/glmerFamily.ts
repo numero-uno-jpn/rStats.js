@@ -178,7 +178,9 @@ export function glmerFamily(family: GlmFamilyName | GlmFamilySpec | undefined, l
     variance: lme4Variance(name),
     muEta2: linkSecondDerivative(linkName),
     varianceDerivative: varianceDerivativeOf(name),
-    devResid: glm.devContribution,
+    // (a row of weight 0 contributes nothing, also where its mean is outside the family's range: the identity link of
+    // the binomial gives NaN there, which failed the whole fit)
+    devResid: (y, mu, w) => (w === 0 ? 0 : glm.devContribution(y, mu, w)),
     glm,
   };
 }

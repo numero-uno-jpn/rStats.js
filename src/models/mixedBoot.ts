@@ -138,6 +138,14 @@ function withResponse(snapshot: DataFrame, formula: string, rows: readonly numbe
   return { formula: `${lhs} ${formula.slice(tildeIndex(formula))}`, data, replaced: names };
 }
 
+/**
+ * A row of weight 0 has a simulated response NaN (it has no distribution), which would drop it from the refit, and the
+ * refit's per-row values would be one short of the fit's: its fitted value stands in, which the likelihood does not see
+ */
+function standIn(y: readonly number[], weights: ArrayLike<number> | undefined, fitted: readonly number[]): readonly number[] {
+  return weights === undefined ? y : y.map((v, i) => (weights[i] === 0 && !Number.isFinite(v) ? fitted[i]! : v));
+}
+
 /** The options without the levels of the replaced response columns (a simulated response is numeric) */
 function withoutResponseLevels<T extends { levels?: LevelsOption }>(options: T, replaced: readonly string[]): T {
   if (options.levels === undefined || !replaced.some((r) => Object.hasOwn(options.levels!, r))) return options;
@@ -287,7 +295,9 @@ function bootstrap<F extends { messages: string[]; warnings: string[] }>(
 export function bootMerLmer(fit: LmerResult, statistic: MixedBootStatistic<LmerResult>, options: MixedBootOptions = {}): MixedBootResult {
   checkOptions(options, BOOT_MER_LMER_KEYS, "bootMerLmer"); // generated: option-keys.mjs
   lmerInternals(fit);
-  const result = bootstrap(fit, statistic, options, simulateLmer, (f, y) => refitLmer(f, y as number[]));
+  const result = bootstrap(fit, statistic, options, simulateLmer, (f, y) =>
+    // (a semiparametric replicate keeps the row's NaN, which drops it from the refit)
+    refitLmer(f, options.type === "semiparametric" ? (y as number[]) : standIn(y as number[], lmerInternals(fit).weights, fit.fitted)));
   reportWarnings("bootMerLmer", result.warnings);
   return inheritUsage(result, [fit]);
 }
@@ -317,7 +327,8 @@ export function bootMerGlmer(fit: GlmerResult, statistic: MixedBootStatistic<Glm
   if (!isGlmerFit(fit)) throw new TypeError("fit must be a result returned by glmer");
   // (lme4 warns "semiparametric bootstrapping is questionable for GLMMs" and its refits of the resampled responses fail)
   if (options.type === "semiparametric") throw new RangeError("the semiparametric bootstrap is not available for glmer fits (lme4: \"questionable for GLMMs\", its refits fail)");
-  const result = bootstrap(fit, statistic, options, simulateGlmer, refitGlmer);
+  const result = bootstrap(fit, statistic, options, simulateGlmer, (f, y) =>
+    refitGlmer(f, Array.isArray(y[0]) ? (y as unknown as [number, number][]) : standIn(y as number[], glmerInternals(f).structure.weights, f.fitted)));
   reportWarnings("bootMerGlmer", result.warnings);
   return inheritUsage(result, [fit]);
 }

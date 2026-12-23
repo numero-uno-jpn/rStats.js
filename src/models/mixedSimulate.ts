@@ -552,11 +552,16 @@ export function simulateGlmer(fit: GlmerResult, options: MixedSimulateOptions = 
       // dispersion σ²/w, src/random/invgauss.ts; oracle/mixedsimulate-behaviour.md, "1.35.0")
       const phi = p.sigma * p.sigma;
       sims.push(rinvgaussVector(mu, mu.map((_, i) => weights[i]! / phi)));
-    } else if (family === "Gamma") {
-      const shape = 1 / (p.sigma * p.sigma);
-      sims.push(mu.map((m) => rgamma1(shape, m / shape)));
     } else {
-      sims.push(mu.map((m) => rnorm1(m, p.sigma)));
+      // Prior weights: the dispersion σ² / w_i of row i, as the model says (as simulateLmer, D1568); a row of weight 0
+      // has no distribution, NaN (drawn all the same, so that the other rows keep their stream)
+      sims.push(mu.map((m, i) => {
+        const wi = weights[i] ?? 1;
+        const scale = wi === 0 ? 1 : wi;
+        const shape = scale / (p.sigma * p.sigma);
+        const v = family === "Gamma" ? rgamma1(shape, m / shape) : rnorm1(m, p.sigma / Math.sqrt(scale));
+        return wi === 0 ? NaN : v;
+      }));
     }
   }
   sims.names = Array.from({ length: n }, (_, j) => `sim_${j + 1}`);
