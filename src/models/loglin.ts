@@ -4,7 +4,7 @@
 // generated: na-normalize.mjs (import)
 import { plainArrays } from "../internal/typed.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
-import { naOptions } from "../internal/missing.js";
+import { naOptions, naLabels } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { parseFormula, termsOf } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -375,9 +375,10 @@ export function loglm(formula: string, data: ArrayTable | NestedTable | DataFram
     structural = start.filter((v) => v === 0).length;
   } else {
     if (parsed.response === undefined) throw new TypeError("a data frame needs the frequencies on the left of the formula");
-    const df = data as DataFrame;
-    const terms0 = termsOf(parsed, Object.keys(df));
+    const terms0 = termsOf(parsed, Object.keys(data));
     const vars = terms0.variables.slice(1);
+    // ("" among numbers is a missing value, as in a column of a formula; among strings it is a level)
+    const df = Object.fromEntries(Object.entries(data as DataFrame).map(([name, col]) => [name, naLabels(col)])) as DataFrame;
     const freq = df[parsed.response];
     if (freq === undefined) throw new RangeError(`object '${parsed.response}' not found`);
     const n = freq.length;

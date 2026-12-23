@@ -14,7 +14,7 @@
 
 import type { DataUsage } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, matrixRows } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -310,8 +310,7 @@ export function lm(x: string | MatrixInput | Sample, y: DataFrame | Sample, opti
 
 function lmMatrix(x: MatrixInput | Sample, y: Sample, options: LmOptions): LmResult {
   const intercept = options.intercept ?? true;
-  const xr: number[][] =
-    x.length > 0 && typeof x[0] !== "number" ? (x as MatrixInput).map((r) => Array.from(r)) : Array.from(x as Sample, (v) => [v]);
+  const xr: number[][] = matrixRows(x) ?? Array.from(x as Sample, (v) => [v]);
   const ys = Array.from(y);
   // the shape of all the rows given, before the rows with a missing value are dropped (#463)
   if (xr.some((r) => r.length !== xr[0]!.length)) throw new TypeError("all rows of the matrix must have the same length");
@@ -759,10 +758,7 @@ export function predict(
     // them (experiments/debug144-log.md M3)
     const info = formulaInfoOf(fit);
     if (info !== undefined && offsetVariables(info.rhs).length > 0) throw new TypeError("newdata must be a data frame for a fit with an offset term");
-    const rows: number[][] =
-      newdata.length > 0 && typeof newdata[0] !== "number"
-        ? (newdata as MatrixInput).map((r) => Array.from(r))
-        : Array.from(newdata as Sample, (v) => [v]);
+    const rows: number[][] = matrixRows(newdata as ArrayLike<unknown>) ?? Array.from(newdata as Sample, (v) => [v]);
     X = rows.map((r) => (fit.intercept ? [1, ...r] : r));
   }
   if (X.some((r) => r.length !== fit.coefficients.length)) throw new RangeError("newdata must have one column per predictor of the fit");

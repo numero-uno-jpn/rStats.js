@@ -264,7 +264,7 @@ function partial(correlations: readonly number[]): number[] {
     const next = new Array<number>(k);
     for (let j = 1; j < k; j++) next[j - 1] = previous[j - 1]! - phi * previous[k - j - 1]!;
     next[k - 1] = phi;
-    previous.splice(0, previous.length, ...next);
+    for (let j = 0; j < k; j++) previous[j] = next[j]!;
     out.push(phi);
   }
   return out;

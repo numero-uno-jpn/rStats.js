@@ -8,12 +8,18 @@
 //
 // Written for rStats.js, no ported code.
 
+/** A value that says nothing about the kind of an array of labels: null, undefined, NaN and "" */
+const noKind = (v: unknown): boolean => v === "" || v === null || v === undefined || Number.isNaN(v);
+
 /** What the strings "" of a matrix stand for, decided once: missing numbers where no row holds text and some value is not "" */
 class Whole {
   readonly #x: readonly unknown[];
+  /** Among labels a missing value says nothing about the kind: only a number or a boolean makes "" missing */
+  readonly labels: boolean;
   #numeric: boolean | undefined;
-  constructor(x: readonly unknown[]) {
+  constructor(x: readonly unknown[], labels = false) {
     this.#x = x;
+    this.labels = labels;
   }
   get numeric(): boolean {
     if (this.#numeric === undefined) {
@@ -22,7 +28,7 @@ class Whole {
         for (const v of row) {
           if (text) return;
           if (Array.isArray(v)) look(v);
-          else if (v !== "") {
+          else if (this.labels ? !noKind(v) : v !== "") {
             if (typeof v === "string") text = true;
             else value = true;
           }
@@ -43,7 +49,7 @@ class Whole {
 function isNumeric(x: readonly unknown[], whole: Whole): boolean {
   let other = false;
   for (const v of x) {
-    if (v === "") continue;
+    if (whole.labels ? noKind(v) : v === "") continue;
     if (typeof v === "string" || (typeof v === "object" && v !== null)) return false;
     other = true;
   }
@@ -147,14 +153,15 @@ export function cellNumber(v: unknown): number {
 }
 
 /**
- * The labels of an argument (groups, states, clusters, strata, blocks): "" among numbers (or booleans) is a missing
- * value, NaN, as in a column of a formula; an array with other strings keeps "" as a label of its own. Nothing else is
- * changed (null stays null), and `x` itself comes back when there is no such "". Nested arrays (several factors, a
+ * The labels of an argument or of a column (groups, states, clusters, strata, blocks, factors): "" is a missing value,
+ * NaN, only where the other values that are not missing include a number or a boolean and no string. An array with
+ * other strings keeps "" as a label of its own, and so does an array of nothing but "" and missing values (null,
+ * undefined, NaN): nothing in it says that the values are numbers. Nothing else is changed (null stays null), and `x` itself comes back when there is no such "". Nested arrays (several factors, a
  * matrix) are looked at row by row
  */
 export function naLabels<T>(x: T): T {
   if (!Array.isArray(x)) return x;
-  const whole = new Whole(x);
+  const whole = new Whole(x, true);
   const visit = (a: readonly unknown[]): unknown[] | undefined => {
     let empty: boolean | undefined;
     let out: unknown[] | undefined;
@@ -182,4 +189,15 @@ export function naLabelOptions<T>(options: T, keys: readonly string[]): T {
     if (w !== v) (out ??= { ...o })[k] = w;
   }
   return (out ?? options) as T;
+}
+
+/**
+ * The rows of a matrix given as an array of rows, or undefined when `x` holds no row (a vector). Any row tells that it
+ * is a matrix, not the first one alone, and a row given as null (NaN after naNumbers) is a row of missing values
+ */
+export function matrixRows(x: ArrayLike<unknown>): number[][] | undefined {
+  const all = Array.from(x);
+  const row = all.find((r): r is ArrayLike<number> => Array.isArray(r) || isTyped(r));
+  if (row === undefined) return undefined;
+  return all.map((r) => (r === null || r === undefined || Number.isNaN(r) ? new Array<number>(row.length).fill(NaN) : Array.from(r as ArrayLike<number>)));
 }

@@ -239,7 +239,7 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
   const p = x0.length;
   const total = w.reduce((a, b) => a + b, 0);
   const mid = x0.map((_, j) => x.reduce((a, r, i) => a + w[i]! * r[j]!, 0) / total);
-  const spread = mid.map((m, j) => Math.max(...x.map((r) => Math.abs(r[j]! - m))) || 1);
+  const spread = mid.map((m, j) => maxOf(x.map((r) => Math.abs(r[j]! - m))) || 1);
   const to = (r: readonly number[]): number[] => r.map((v, j) => (v - mid[j]!) / spread[j]!);
   const zero = new Array<number>(p).fill(0);
   const Z = x.map((r) => design(to(r), zero, degree, drop));

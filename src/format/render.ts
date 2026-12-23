@@ -139,7 +139,8 @@ export function renderText(blocks: readonly Block[], locale: FormatLocale): stri
         break;
       }
       case "list":
-        out.push(r(b.title), ...b.items.map((s) => `  - ${s}`));
+        out.push(r(b.title));
+        for (const s of b.items) out.push(`  - ${s}`);
         break;
       case "note":
         out.push("", r(b.text));
@@ -180,7 +181,9 @@ export function renderMarkdown(blocks: readonly Block[], locale: FormatLocale): 
         break;
       }
       case "list":
-        out.push(`**${r(b.title)}**`, "", ...b.items.map((s) => `- ${s}`), "");
+        out.push(`**${r(b.title)}**`, "");
+        for (const s of b.items) out.push(`- ${s}`);
+        out.push("");
         break;
       case "note":
         out.push(`*${r(b.text)}*`, "");

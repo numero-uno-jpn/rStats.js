@@ -12,7 +12,7 @@
 // used wherever the call appears, also nested inside another call (`I(scale(x)^2)`: R recomputes the inner scale()
 // from the new data; the user's choice 2, a documented departure from R).
 
-import { naNumbers } from "../internal/missing.js";
+import { naLabels } from "../internal/missing.js";
 import { formatR } from "../htest/core/simulate.js";
 import { emptyIsMissingIn, levelKey, numberLevels, type LevelValue } from "../internal/levels.js";
 import { compareCodePoints } from "./modelFrame.js";
@@ -276,8 +276,8 @@ function columnValue(name: string, ctx: EvalContext): Value {
   const col = Object.hasOwn(ctx.data, name) ? ctx.data[name] : undefined;
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
   let vals = Array.from(col as ArrayLike<unknown>);
-  // ("" among numbers is a missing value, 1.49.2; in a column of strings it stays a level: naNumbers)
-  if (vals.includes("")) vals = naNumbers(vals);
+  // ("" among numbers is a missing value, 1.49.2; in a column of strings it stays a level: naLabels)
+  if (vals.includes("")) vals = naLabels(vals);
   const given = ctx.levels !== undefined && Object.hasOwn(ctx.levels, name) ? ctx.levels[name] : undefined;
   if (given !== undefined) return givenFactor(name, vals, given);
   const kinds = new Set(vals.filter((x) => x !== null && x !== undefined && !(typeof x === "number" && Number.isNaN(x))).map((x) => typeof x));

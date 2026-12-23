@@ -9,9 +9,9 @@
 // orthogonal to the others for the hypothesis, the residual space for the error. The sums of squares are the traces
 // of these matrices times (P'P)^-1, and the epsilons and Mauchly's W follow from P'EP (src/models/ddMatrix.ts).
 
-import { naNumbers } from "../internal/missing.js";
+import { naLabels, naNumbers } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
-import { levelText, numberLevels } from "../internal/levels.js";
+import { fittedLevels, levelText, numberLevels } from "../internal/levels.js";
 import { ldexp, ldexpAll, scaleToUnit } from "../internal/summary.js";
 import { chol } from "../linalg/chol.js";
 import { eigen } from "../linalg/eigen.js";
@@ -250,11 +250,12 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
 
   // 1. the columns as factors
   // (the id and factor columns as R's factor() makes them: numbers with the same 15-digit text are one level)
-  // Rows with a missing id or factor value (null, undefined or NaN) are dropped, as from a model frame. A missing
+  // Rows with a missing id or factor value (null, undefined, NaN, or "" among numbers) are dropped, as from a model frame. A missing
   // response (null or NaN) makes its cell missing, so that its id is removed in step 6, as afex does
   const isMissing = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   const dvRaw = naNumbers(column(data, options.dv));
-  const keyCols = [options.id, ...between, ...within].map((c) => column(data, c));
+  // ("" among numbers is a missing value, as in the response and in a formula's column; among strings it is a level)
+  const keyCols = [options.id, ...between, ...within].map((c) => naLabels(column(data, c)));
   for (const c of keyCols) if (c.length !== dvRaw.length) throw new RangeError("the columns must have the same length");
   const keep = dvRaw.map((_, i) => keyCols.every((c) => !isMissing(c[i])));
   const used = <T>(c: readonly T[]): T[] => c.filter((_, i) => keep[i]);
@@ -370,7 +371,7 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
   const balias = between.map(names.alias);
   const bdata: DataFrame = Object.fromEntries(balias.map((b, k) => [b, subjects.map((id) => blabels[k]![firstRow.get(id)!]!)]));
   const sum: Record<string, ContrastName> = Object.fromEntries(balias.map((b) => [b, "contr.sum"]));
-  const blevelOpt = Object.fromEntries(balias.map((b, k) => [b, blevels[k]!]));
+  const blevelOpt = Object.fromEntries(balias.map((b, k) => [b, fittedLevels(blevels[k]!)]));
   const rankDeficient = "Rank deficient model matrix; insufficient data to estimate full model.";
 
   if (nc === 1) return reported("aovEz", attachUsage(betweenOnly(), usage));
@@ -440,7 +441,7 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
     const W = unreported(() =>
       modelMatrix(`~ ${walias.join(" * ")}`, cdata, {
         contrasts: Object.fromEntries(walias.map((w) => [w, "contr.sum" as ContrastName])),
-        levels: Object.fromEntries(walias.map((w, k) => [w, wlevels[k]!])),
+        levels: Object.fromEntries(walias.map((w, k) => [w, fittedLevels(wlevels[k]!)])),
       }),
     );
     const wterms = [0, ...W.termLabels.map((_, j) => j + 1)];

@@ -100,6 +100,10 @@ function asLevel(v: Cell): string | null {
   return String(v);
 }
 
+/** The columns of a data frame with "" among numbers as a missing value (naLabels), as in a column of a formula */
+const columnsOf = (data: Record<string, ArrayLike<Cell>>): Record<string, ArrayLike<Cell>> =>
+  Object.fromEntries(Object.entries(data).map(([name, col]) => [name, naLabels(col)]));
+
 function isNumericColumn(col: ArrayLike<Cell>): boolean {
   let seen = false;
   for (let i = 0; i < col.length; i++) {
@@ -170,8 +174,8 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
     const rhs = m[2]!.trim();
     const vars = rhs === "." ? Object.keys(data).filter((k) => k !== response) : rhs.split("+").map((s) => s.trim());
     for (const v of vars) if (!(v in data)) throw new RangeError(`naiveBayes: no column named ${JSON.stringify(v)}`);
-    cols = Object.fromEntries(vars.map((v) => [v, data[v]! as ArrayLike<Cell>]));
-    yCol = data[response]! as ArrayLike<Cell>;
+    cols = columnsOf(Object.fromEntries(vars.map((v) => [v, data[v]! as ArrayLike<Cell>])));
+    yCol = naLabels(data[response]! as ArrayLike<Cell>);
     usage = usageOf(yCol, cols);
     // naAction given: the rows with a missing value in the response or a predictor are left out ("omit", "exclude":
     // the fit has no per-row output) or are an error ("fail"); without it, as R's default na.pass, each variable's
@@ -180,7 +184,7 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
       const na = naActionOption(options.naAction, "naiveBayes");
       const miss = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
       const all = yCol.length;
-      const keep = Array.from({ length: all }, (_, i) => i).filter((i) => !miss(yCol[i]) && vars.every((v) => !miss(data[v]![i])));
+      const keep = Array.from({ length: all }, (_, i) => i).filter((i) => !miss(yCol[i]) && vars.every((v) => !miss(cols[v]![i])));
       naFail(na, keep.length, all);
       if (keep.length < all) {
         naKept = { action: na, rows: keep, total: all };
@@ -202,7 +206,7 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
       cols = Object.fromEntries(nm.map((v, j) => [v, rows.map((r) => r[j]!)]));
       usage = usageOf(yCol, cols);
     } else {
-      cols = a as Record<string, ArrayLike<Cell>>;
+      cols = columnsOf(a as Record<string, ArrayLike<Cell>>);
       usage = usageOf(yCol, cols);
     }
     // 1.44.3 (GLM multivariate-deep G2): naAction was ignored on the (x, y) form; applied as in the formula form (a matrix
