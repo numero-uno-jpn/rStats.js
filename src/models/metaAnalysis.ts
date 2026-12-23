@@ -1859,8 +1859,8 @@ export function regtest(
   dataUsage?: DataUsage;
 } {
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
-  requireKind("regtest", x, "rma");
   checkOptions(maybeOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
+  requireKind("regtest", x, "rma");
   x = naNumbers(x); // generated: na-normalize.mjs
   viOrOptions = naOptions(viOrOptions, ["ni"]); // generated: na-normalize.mjs
   viOrOptions = naNumbers(viOrOptions); // generated: na-normalize.mjs

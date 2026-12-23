@@ -256,9 +256,9 @@ interface MetabiasOptions {
  * @category Meta-analysis
  */
 export function metabias(m: MetaResult, options: MetabiasOptions = {}): MetabiasResult {
-  requireKind("metabias", m, "meta");
   checkOptions(options, METABIAS_KEYS, "metabias"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "counts"), METABIAS_COUNTS_KEYS, "metabias", "counts"); // generated: option-keys.mjs
+  requireKind("metabias", m, "meta");
   checkChoice("metabias", "method", options.method, ["Egger", "Begg", "Thompson", "Harbord", "Peters"]);
   // meta's metabias notes only the studies without weight (experiments/check134-C-log.md, 1;
   // experiments/check134-meta-log.md, 4)
@@ -518,8 +518,8 @@ function sequenceOf(m: MetaResult | MetapropGlmmResult, subsets: number[][], poo
  * @category Meta-analysis
  */
 export function metainf(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
-  requireKind("metainf", m, "meta");
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
+  requireKind("metainf", m, "meta");
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
   return reported("metainf", { ...sequenceOf(m, all.map((i) => all.filter((j) => j !== i)), options.pooled ?? "common", options), studlab: m.studlab ?? all.map((i) => String(i + 1)), action: "omit", ...(m.sm !== undefined ? { sm: m.sm } : {}) }, m);
@@ -538,8 +538,8 @@ export function metainf(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCo
  * @category Meta-analysis
  */
 export function metacum(m: MetaResult | MetapropGlmmResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
-  requireKind("metacum", m, "meta");
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
+  requireKind("metacum", m, "meta");
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
@@ -630,8 +630,8 @@ export interface TrimfillResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. Stopped there before the number of missing studies settles, the filled studies mirror the last iteration's estimate, as meta's `n.iter.max`. */ maxiter?: number } = {}): TrimfillResult {
-  requireKind("trimfill", m, "meta");
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
+  requireKind("trimfill", m, "meta");
   checkChoice("trimfill", "side", options.side, ["left", "right"]);
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
   // studies mapped back (log 110)
