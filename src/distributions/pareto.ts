@@ -102,7 +102,7 @@ export function dpareto<T extends Vectorizable>(x: T, options?: ParetoParams & D
 /** @hidden */
 export function dpareto<T extends Vectorizable>(x: T, options?: Recycled<ParetoParams & DensityOptions>): RecycledOut<T>;
 export function dpareto(x: Vectorizable, options: Recycled<ParetoParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "dpareto", ["a","a: ...","log"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dpareto", ["a","a: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DPARETO_KEYS, "dpareto"); // generated: option-keys.mjs
   return recycleDpq(dparetoScalar, x, [], options);
 }
@@ -133,7 +133,7 @@ export function ppareto<T extends Vectorizable>(q: T, options?: ParetoParams & T
 /** @hidden */
 export function ppareto<T extends Vectorizable>(q: T, options?: Recycled<ParetoParams & TailOptions>): RecycledOut<T>;
 export function ppareto(q: Vectorizable, options: Recycled<ParetoParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "ppareto", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ppareto", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PPARETO_KEYS, "ppareto"); // generated: option-keys.mjs
   return recycleDpq(pparetoScalar, q, [], options);
 }
@@ -164,7 +164,7 @@ export function qpareto<T extends Vectorizable>(p: T, options?: ParetoParams & T
 /** @hidden */
 export function qpareto<T extends Vectorizable>(p: T, options?: Recycled<ParetoParams & TailOptions>): RecycledOut<T>;
 export function qpareto(p: Vectorizable, options: Recycled<ParetoParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "qpareto", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qpareto", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QPARETO_KEYS, "qpareto"); // generated: option-keys.mjs
   return recycleDpq(qparetoScalar, p, [], options);
 }

@@ -316,7 +316,7 @@ function build(x: number[], y: number[], options: { type: "correlation" | "covar
  * @category Time series
  */
 export function acf(input: readonly number[] | readonly (readonly number[])[], options: AcfOptions = {}): AcfResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "acf", ["lagMax","type","demean"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "acf", ["lagMax","type","demean"]); // generated: option-keys.mjs
   checkOptions(options, ACF_KEYS, "acf"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   // demeaned, the series less a large common value (exact; log 110: y + 1e15 lost digits in the mean)
@@ -334,7 +334,7 @@ export function acf(input: readonly number[] | readonly (readonly number[])[], o
  * @category Time series
  */
 export function pacf(input: readonly number[] | readonly (readonly number[])[], options: PacfOptions = {}): AcfResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "pacf", ["lagMax","naAction","lagMax: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "pacf", ["lagMax","naAction","lagMax: ..."]); // generated: option-keys.mjs
   checkOptions(options, PACF_KEYS, "pacf"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   return reported("pacf", unreported(() => acf(input, { ...options, type: "partial" })));

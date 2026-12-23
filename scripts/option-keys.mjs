@@ -577,7 +577,8 @@ function primitiveCheck(fn, p, expr, params, restIndex) {
   const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k) && !REFUSED_BY_ITSELF[fn.name]?.[p]?.includes(k));
   if (!refused.length) return undefined;
   const condition = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
-  const next = p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
+  // (at the second position without a third parameter all the arguments go: for a callback of (value, key, object) too)
+  const next = p === 1 && !(params.length > 2 || (restIndex >= 0 && restIndex <= 2)) ? "arguments" : p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
   const pos = fn.byPosition[p] ?? { keys: [], kinds: {} };
   const keyOf = (...kinds) => pos.keys.find((k) => kinds.some((kind) => pos.kinds?.[k]?.includes(kind))) ?? (pos.keys[0] ? `${pos.keys[0]}: ...` : "");
   // For a string the option that R users give by position most often, and never the handling of missing values
@@ -665,7 +666,7 @@ const CHOICES = {
   mjca: { lambda: "exact" },
   bizdays: { finCenter: "exact" },
   quadeTest: { naAction: "exact" },
-  rank: { naLast: "partial" },
+  rank: { naLast: "exact" },
   readDta: { dates: "exact" },
   readPor: { dates: "exact" },
   readSas: { dates: "exact" },

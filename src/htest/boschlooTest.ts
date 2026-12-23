@@ -131,7 +131,7 @@ const MAX_WORK = 3.4e8;
  * @category Hypothesis tests
  */
 export function boschlooTest(table: readonly Counts[], options: BoschlooTestOptions = {}): BoschlooTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "boschlooTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "boschlooTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, BOSCHLOO_TEST_KEYS, "boschlooTest"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
   if (table.length !== 2 || table.some((r) => r.length !== 2)) throw new TypeError("'table' must be a 2 x 2 table");

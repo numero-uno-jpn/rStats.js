@@ -722,7 +722,7 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
  * @category Mixed models
  */
 export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}): MixedConfintResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "confintLmer", ["level","method","signames"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "confintLmer", ["level","method","signames"]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_LMER_KEYS, "confintLmer"); // generated: option-keys.mjs
   return inheritUsage(confintLmerImpl(fit, options), [fit]);
 }
@@ -739,7 +739,7 @@ export function confintLmer(fit: LmerResult, options: MixedConfintOptions = {}):
  * @category Mixed models
  */
 export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}): MixedConfintResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "confintGlmer", ["level","method","signames"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "confintGlmer", ["level","method","signames"]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_GLMER_KEYS, "confintGlmer"); // generated: option-keys.mjs
   const level = options.level ?? 0.95;
   // (a level that is not a number is an error, as R's: "0.9" gave NaN or was read as 0.9; 1.44.3)

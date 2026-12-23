@@ -980,7 +980,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
  * @category Regression
  */
 export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "geeVcov", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "geeVcov", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, GEE_VCOV_KEYS, "geeVcov"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", GEE_VCOV_TYPE_VALUES, "geeVcov", ["robust"]); // generated: option-keys.mjs
   const a = options.type === "naive" ? fit.modelCovariance : fit.covariance;
@@ -995,7 +995,7 @@ export function geeVcov(fit: GeeResult, options: GeeVcovOptions = {}): GeeVcovRe
  * @category Regression
  */
 export function geeSummary(fit: GeeResult, options: Record<string, never> = {}): GeeSummaryResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "geeSummary", ["","",""]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "geeSummary", ["","",""]); // generated: option-keys.mjs
   checkOptions(options, GEE_SUMMARY_KEYS, "geeSummary"); // generated: option-keys.mjs
   const values = fit.coefficients.map((estimate, i) => {
     const se = Math.sqrt(fit.covariance[i]![i]!);
@@ -1015,7 +1015,7 @@ export function geeSummary(fit: GeeResult, options: Record<string, never> = {}):
  * @category Regression
  */
 export function geePredict(fit: GeeResult, options: GeePredictOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "geePredict", ["newdata: ...","type","newdata: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "geePredict", ["newdata: ...","type","newdata: ..."]); // generated: option-keys.mjs
   checkOptions(options, GEE_PREDICT_KEYS, "geePredict"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", GEE_PREDICT_TYPE_VALUES, "geePredict", []); // generated: option-keys.mjs
   options = naOptions(options, ["newoffset"]); // generated: na-normalize.mjs
@@ -1111,7 +1111,7 @@ function refitForAnova(fit: GeeResult, formula: string): GeeResult {
  * @category Regression
  */
 export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = {}): GeeAnovaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "geeAnova", ["test: ...","test","test: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "geeAnova", ["test: ...","test","test: ..."]); // generated: option-keys.mjs
   if (!isGeeResult(options)) checkOptions(options, GEE_ANOVA_KEYS, "geeAnova"); // generated: option-keys.mjs
   if (isGeeResult(options)) {
     const reduced = options;

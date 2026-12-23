@@ -652,7 +652,7 @@ function termsVariables(parsed: ParsedFormula, columns: readonly string[]): stri
  */
 export function lmerPredict(fit: LmerResult, options?: LmerPredictOptions): MixedPrediction {
   checkLmerOptions("lmerPredict", options, PREDICT_UNSUPPORTED);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "lmerPredict", ["newdata: ...","reForm","reForm"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "lmerPredict", ["newdata: ...","reForm","reForm"]); // generated: option-keys.mjs
   checkOptions(options, LMER_PREDICT_KEYS, "lmerPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newoffset"]); // generated: na-normalize.mjs
   const out = lmerPredictRows(fit, options);
@@ -721,7 +721,7 @@ export function lmerPredictRows(fit: LmerResult, options?: LmerPredictOptions): 
  */
 export function glmerPredict(fit: GlmerResult, options?: GlmerPredictOptions): MixedPrediction {
   checkLmerOptions("glmerPredict", options, PREDICT_UNSUPPORTED);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "glmerPredict", ["newdata: ...","reForm","reForm"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmerPredict", ["newdata: ...","reForm","reForm"]); // generated: option-keys.mjs
   checkOptions(options, GLMER_PREDICT_KEYS, "glmerPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newoffset"]); // generated: na-normalize.mjs
   const out = glmerPredictRows(fit, options);

@@ -81,7 +81,7 @@ export function values(x: Sample, naRm: boolean | undefined): number[] | undefin
  */
 export function sum(x: Sample, options: NaRmOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "sum", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "sum", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, SUM_KEYS, "sum"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -102,7 +102,7 @@ export function sum(x: Sample, options: NaRmOptions = {}): number
  */
 export function prod(x: Sample, options: NaRmOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "prod", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "prod", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, PROD_KEYS, "prod"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -191,7 +191,7 @@ export interface MeanOptions extends NaRmOptions {
  */
 export function mean(x: Sample, options: MeanOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "mean", ["trim","trim: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mean", ["trim","trim: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, MEAN_KEYS, "mean"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const trim = options.trim ?? 0;
@@ -314,7 +314,7 @@ function exactWeightedMean(xs: readonly number[], ws: readonly number[]): number
  */
 export function variance(x: Sample, options: NaRmOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "variance", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "variance", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, VARIANCE_KEYS, "variance"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -335,7 +335,7 @@ export function variance(x: Sample, options: NaRmOptions = {}): number
  */
 export function sd(x: Sample, options: NaRmOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "sd", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "sd", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, SD_KEYS, "sd"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -357,7 +357,7 @@ export function sd(x: Sample, options: NaRmOptions = {}): number
  */
 export function median(x: Sample, options: NaRmOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "median", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "median", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, MEDIAN_KEYS, "median"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -385,7 +385,7 @@ export function median(x: Sample, options: NaRmOptions = {}): number
  */
 export function range(x: Sample, options: NaRmOptions = {}): [number, number]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "range", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "range", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, RANGE_KEYS, "range"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -562,7 +562,7 @@ export interface DiffOptions {
  */
 export function diff(x: Sample, options: DiffOptions = {}): number[]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "diff", ["lag","lag: ...","lag: ..."]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "diff", ["lag","lag: ...","lag: ..."]); // generated: option-keys.mjs
    checkOptions(options, DIFF_KEYS, "diff"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const lag = options.lag ?? 1;

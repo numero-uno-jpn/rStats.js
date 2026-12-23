@@ -1236,7 +1236,7 @@ export function scaledDispersion(d: number, k: number): { m: number; s: number }
  * @category Generalized linear models
  */
 export function glmSummary(given: GlmResult, options: GlmSummaryOptions = {}): GlmSummary {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "glmSummary", ["dispersion","dispersion: ...","dispersion: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmSummary", ["dispersion","dispersion: ...","dispersion: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLM_SUMMARY_KEYS, "glmSummary"); // generated: option-keys.mjs
   // computed on the scaled fit (scaledView); estimates, standard errors and the dispersion scaled back
   const { fit, k } = scaledView(given);
@@ -1457,7 +1457,7 @@ export interface GlmRstandardOptions extends GlmSummaryOptions {
  * @category Generalized linear models
  */
 export function glmRstandard(given: GlmResult, options: GlmRstandardOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "glmRstandard", ["dispersion","type","type: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmRstandard", ["dispersion","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLM_RSTANDARD_KEYS, "glmRstandard"); // generated: option-keys.mjs
   return padOut(given, glmRstandardRows(given, options), undefined, given.priorWeights);
 }
@@ -1497,7 +1497,7 @@ export function glmRstandardRows(given: GlmResult, options: GlmRstandardOptions 
  * @category Generalized linear models
  */
 export function glmCooksDistance(given: GlmResult, options: GlmSummaryOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "glmCooksDistance", ["dispersion","dispersion: ...","dispersion: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmCooksDistance", ["dispersion","dispersion: ...","dispersion: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLM_COOKS_DISTANCE_KEYS, "glmCooksDistance"); // generated: option-keys.mjs
   return padOut(given, glmCooksDistanceRows(given, options), undefined, given.priorWeights);
 }
@@ -1589,7 +1589,7 @@ export function glmPredict(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "glmPredict", ["dispersion","type","newdata: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmPredict", ["dispersion","type","newdata: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLM_PREDICT_KEYS, "glmPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["newdata", "newoffset"]); // generated: na-normalize.mjs
   // on the scaled fit (scaledView), with the new offset and the dispersion scaled alike; predictions and standard

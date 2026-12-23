@@ -1059,7 +1059,7 @@ function bindSimple(parts: readonly EmmGrid[]): EmmGrid {
  * @category Estimated marginal means
  */
 export function pairs(grid: EmmGrid, options: Omit<ContrastOptions, "interaction"> = {}): EmmGrid {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "pairs", ["ref","by","reverse"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "pairs", ["ref","by","reverse"]); // generated: option-keys.mjs
   checkOptions(options, PAIRS_KEYS, "pairs"); // generated: option-keys.mjs
   return inheritUsage(contrast(grid, "pairwise", options), [grid]);
 }
@@ -1296,7 +1296,7 @@ const MVT_TINY = 1e-4;
  * @category Estimated marginal means
  */
 export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmSummary {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "emmSummary", ["level","adjust","infer"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "emmSummary", ["level","adjust","infer"]); // generated: option-keys.mjs
   checkOptions(options, EMM_SUMMARY_KEYS, "emmSummary"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", EMM_SUMMARY_TYPE_VALUES, "emmSummary", []); // generated: option-keys.mjs
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
@@ -1659,7 +1659,7 @@ function adjustMessage(what: string, method: string, fam: number | string, m: nu
  * @param options Summary options other than `infer`; see {@link EmmSummaryOptions}.
  */
 export function emmConfint(grid: EmmGrid, options: Omit<EmmSummaryOptions, "infer"> = {}): EmmSummary {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "emmConfint", ["level","adjust","biasAdjust"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "emmConfint", ["level","adjust","biasAdjust"]); // generated: option-keys.mjs
   checkOptions(options, EMM_CONFINT_KEYS, "emmConfint"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", EMM_CONFINT_TYPE_VALUES, "emmConfint", []); // generated: option-keys.mjs
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
@@ -1687,7 +1687,7 @@ export interface EmmTestOptions extends Omit<EmmSummaryOptions, "infer"> {
  * @param options See {@link EmmTestOptions}; `joint` requests a joint test within each `by` group.
  */
 export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "emmTest", ["level","adjust","joint"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "emmTest", ["level","adjust","joint"]); // generated: option-keys.mjs
   checkOptions(options, EMM_TEST_KEYS, "emmTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", EMM_TEST_TYPE_VALUES, "emmTest", []); // generated: option-keys.mjs
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
@@ -1861,7 +1861,7 @@ export interface JointTestsOptions extends RefGridOptions {
  * @category Estimated marginal means
  */
 export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSummary {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "jointTests", ["covKeep","by","showconf"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "jointTests", ["covKeep","by","showconf"]); // generated: option-keys.mjs
   checkOptions(options, JOINT_TESTS_KEYS, "jointTests"); // generated: option-keys.mjs
   checkOptionChoice(options, "covReduce", JOINT_TESTS_COV_REDUCE_VALUES, "jointTests"); // generated: option-keys.mjs
   checkOptionChoice(options, "wtNuis", JOINT_TESTS_WT_NUIS_VALUES, "jointTests"); // generated: option-keys.mjs
@@ -2151,7 +2151,7 @@ const dnormStd = (x: number): number => Math.exp(-0.5 * x * x) / Math.sqrt(2 * M
  * @param options See {@link RegridOptions}.
  */
 export function regrid(grid: EmmGrid, options: RegridOptions = {}): EmmGrid {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "regrid", ["sigma","transform","biasAdjust"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "regrid", ["sigma","transform","biasAdjust"]); // generated: option-keys.mjs
   checkOptions(options, REGRID_KEYS, "regrid"); // generated: option-keys.mjs
   options = naOptions(options, ["sigma"]); // generated: na-normalize.mjs
   if (!isEmmGrid(grid)) throw new TypeError("regrid: the first argument must be a grid");

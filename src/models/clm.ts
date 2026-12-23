@@ -1270,7 +1270,7 @@ const expit = (x: number): number => (x >= 0 ? 1 / (1 + Math.exp(-x)) : Math.exp
  * @category Regression
  */
 export function clmPredict(fit: ClmResult, options: ClmPredictOptions = {}): ClmPredictResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "clmPredict", ["level","type","seFit"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "clmPredict", ["level","type","seFit"]); // generated: option-keys.mjs
   checkOptions(options, CLM_PREDICT_KEYS, "clmPredict"); // generated: option-keys.mjs
   const out = clmPredictRows(fit, options);
   // the per-row fields named (never guessed by their length, 1.43.0 review); without newdata the values are those of
@@ -1655,7 +1655,7 @@ function heldProblem(s: ClmState, r: number | undefined, t: number | undefined):
  * @category Regression
  */
 export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): ClmConfintResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "clmConfint", ["level","method","method: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "clmConfint", ["level","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, CLM_CONFINT_KEYS, "clmConfint"); // generated: option-keys.mjs
   const s = stateOf(fit, "clmConfint");
   const method = options.method ?? "profile";
@@ -1907,7 +1907,7 @@ function clmQuiet(formula: string, data: DataFrame, options: ClmOptions): ClmRes
  * @category Regression
  */
 export function clmNominalTest(fit: ClmResult, options: ClmTestOptions = {}): ClmTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "clmNominalTest", ["scope: ...","scope: ...","scope: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "clmNominalTest", ["scope: ...","scope: ...","scope: ..."]); // generated: option-keys.mjs
   checkOptions(options, CLM_NOMINAL_TEST_KEYS, "clmNominalTest"); // generated: option-keys.mjs
   return inheritUsage(reported("clmNominalTest", ordinalTestTable(fit, "nominal", options.scope)), [fit]);
 }
@@ -1930,7 +1930,7 @@ export function clmNominalTest(fit: ClmResult, options: ClmTestOptions = {}): Cl
  * @category Regression
  */
 export function clmScaleTest(fit: ClmResult, options: ClmTestOptions = {}): ClmTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "clmScaleTest", ["scope: ...","scope: ...","scope: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "clmScaleTest", ["scope: ...","scope: ...","scope: ..."]); // generated: option-keys.mjs
   checkOptions(options, CLM_SCALE_TEST_KEYS, "clmScaleTest"); // generated: option-keys.mjs
   return inheritUsage(reported("clmScaleTest", ordinalTestTable(fit, "scale", options.scope)), [fit]);
 }
@@ -2095,7 +2095,7 @@ export interface ClmSliceResult extends DataUsageResult {
  * @category Regression
  */
 export function clmSlice(fit: ClmResult, options: ClmSliceOptions = {}): ClmSliceResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "clmSlice", ["parm","parm","quadApprox"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "clmSlice", ["parm","parm","quadApprox"]); // generated: option-keys.mjs
   checkOptions(options, CLM_SLICE_KEYS, "clmSlice"); // generated: option-keys.mjs
   const s = stateOf(fit, "clmSlice");
   const lambda = options.lambda ?? 3;

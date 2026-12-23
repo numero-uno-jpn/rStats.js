@@ -237,7 +237,7 @@ export interface KendallWResult extends DataUsageResult {
  * @category Agreement, reliability and factor analysis
  */
 export function kendallW(ratings: readonly (readonly number[])[], options: KendallWOptions = {}): KendallWResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kendallW", ["correct: ...","correct: ...","correct"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kendallW", ["correct: ...","correct: ...","correct"]); // generated: option-keys.mjs
   checkOptions(options, KENDALL_W_KEYS, "kendallW"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null correct is R's NA, an error (before: the default)

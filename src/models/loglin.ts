@@ -459,7 +459,7 @@ export interface LoglmResidualsOptions {
  * @category Regression
  */
 export function loglmResiduals(fit: LoglmResult, options: LoglmResidualsOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "loglmResiduals", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "loglmResiduals", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, LOGLM_RESIDUALS_KEYS, "loglmResiduals"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", LOGLM_RESIDUALS_TYPE_VALUES, "loglmResiduals", []); // generated: option-keys.mjs
   const type = options.type ?? "deviance";

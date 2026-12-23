@@ -112,7 +112,7 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
 } {
   if (typeof training !== "object" && training !== undefined) notOptions(training, options, "accuracy", ["y: ...","y: ...","y: ..."], "training"); // generated: option-keys.mjs
   checkOptions(training, ACCURACY_KEYS_0, "accuracy"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "accuracy", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "accuracy", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, ACCURACY_KEYS_1, "accuracy"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "test"), ACCURACY_TEST_KEYS, "accuracy", "test"); // generated: option-keys.mjs
   const f = options.frequency ?? 1;
@@ -630,7 +630,7 @@ export function checkresiduals(residuals: readonly number[], options: { /** Seas
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "checkresiduals", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "checkresiduals", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, CHECKRESIDUALS_KEYS, "checkresiduals"); // generated: option-keys.mjs
   residuals = naNumbers(residuals); // generated: na-normalize.mjs
   const m = options.frequency ?? 1; const df = options.df ?? 0;
@@ -754,7 +754,7 @@ export interface SpecArResult {
  * @category Time series
  */
 export function specAr(x: readonly number[] | ArResult, options: SpecArOptions = {}): SpecArResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "specAr", ["nFreq","method","nFreq: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "specAr", ["nFreq","method","nFreq: ..."]); // generated: option-keys.mjs
   checkOptions(options, SPEC_AR_KEYS, "specAr"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const nf = Math.ceil(options.nFreq ?? 500);
@@ -855,7 +855,7 @@ function approxRule2(x: readonly number[]): number[] {
  * @category Time series
  */
 export function naInterp(x: readonly number[], options: { /** Seasonal frequency used by the interpolation procedure. */ frequency?: number } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "naInterp", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "naInterp", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, NA_INTERP_KEYS, "naInterp"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   x = tsInput(x, "naInterp", { missing: "allow" });
@@ -945,7 +945,7 @@ export function tsoutliers(x: readonly number[], options: { /** Seasonal frequen
   /** The values that replace them, in the same order. */
   replacements: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "tsoutliers", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "tsoutliers", ["frequency","frequency: ...","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, TSOUTLIERS_KEYS, "tsoutliers"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // as forecast: a frequency of 0 or below and fewer than two observed values with missing ones are errors, and an
@@ -991,7 +991,7 @@ interface TscleanOptions {
  * @category Time series
  */
 export function tsclean(x: readonly number[], options: TscleanOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "tsclean", ["frequency","frequency: ...","replaceMissing"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "tsclean", ["frequency","frequency: ...","replaceMissing"]); // generated: option-keys.mjs
   checkOptions(options, TSCLEAN_KEYS, "tsclean"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = options.frequency ?? 1;

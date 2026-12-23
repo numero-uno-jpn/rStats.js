@@ -223,12 +223,13 @@ function qChisqLimit(p: number, m: number, lowerTail: boolean, logP: boolean): n
 }
 
 /**
- * df1 infinite, or so large that χ²_m/m is 1 on the scale of the result (it moves it by about n²/m relative, below
- * 1e-20 here): F = n / χ²_n. (The incomplete beta function forms r x - a with a = df1/2, and the 1e-32 of the
- * double-double ratios times an a of 5e34 and more swamped it: pf(0.8, 1e40, 60) was 0.886 for 0.092)
+ * df1 infinite, or so large that χ²_m/m is 1 on the scale of the result: F = n / χ²_n. The limit moves a probability p
+ * by about (1 + |log p|) n/m relative. The incomplete beta function forms r x - a with a = df1/2, and the 1e-32 of the
+ * double-double ratios times a grows with m: its error, about 1e-35 m, was 6e-7 at m = 1e30 and made pf(0.8, 1e40, 60)
+ * 0.886 for 0.092. The limit is taken where it is the closer of the two (experiments/fix1492/P7/f.mjs)
  */
-function hugeDf1(m: number, n: number): boolean {
-  return !Number.isFinite(m) || (m > 1e32 && n * n + 1e6 < 1e-20 * m);
+export function hugeDf1(m: number, n: number): boolean {
+  return !Number.isFinite(m) || (m > 1e20 && n < Math.min(1e-36 * m, 1e-8) * m);
 }
 
 export function pf1(q: number, m: number, n: number, lowerTail: boolean, logP: boolean): number {

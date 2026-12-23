@@ -40,7 +40,7 @@ export { report, type ReportOptions, type ReportStyle, type ReportEffectSize } f
  * @category Output
  */
 export function translateWarning(message: string, locale?: FormatLocale): string {
-  if (typeof locale !== "object" && locale !== undefined) notOptions(locale, arguments[2], "translateWarning", ["tag: ...","tag","tag: ..."], "locale"); // generated: option-keys.mjs
+  if (typeof locale !== "object" && locale !== undefined) notOptions(locale, arguments, "translateWarning", ["tag: ...","tag","tag: ..."], "locale"); // generated: option-keys.mjs
   checkOptions(locale, TRANSLATE_WARNING_KEYS, "translateWarning"); // generated: option-keys.mjs
   return translateWarningFromCatalog(message, locale);
 }
@@ -96,7 +96,7 @@ function checkValues(options: FormatOptions, fn: string): void {
  * @param options Text, locale, detail, and effect-scale settings for the blocks.
  */
 export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "toBlocks", ["digits","as","full"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "toBlocks", ["digits","as","full"]); // generated: option-keys.mjs
   checkOptions(options, TO_BLOCKS_KEYS, "toBlocks"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), TO_BLOCKS_LOCALE_KEYS, "toBlocks", "locale"); // generated: option-keys.mjs
   checkOptionChoice(options, "as", TO_BLOCKS_AS_VALUES, "toBlocks", []); // generated: option-keys.mjs
@@ -129,7 +129,7 @@ export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
  * @param options Output format, locale, numeric precision, detail, and effect-scale settings.
  */
 export function format(x: unknown, options: FormatOptions = {}): string {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "format", ["digits","as","full"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "format", ["digits","as","full"]); // generated: option-keys.mjs
   checkOptions(options, FORMAT_KEYS, "format"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), FORMAT_LOCALE_KEYS, "format", "locale"); // generated: option-keys.mjs
   checkOptionChoice(options, "as", FORMAT_AS_VALUES, "format", []); // generated: option-keys.mjs
@@ -150,7 +150,7 @@ export function format(x: unknown, options: FormatOptions = {}): string {
  * @param options Output format, locale, numeric precision, detail, and effect-scale settings.
  */
 export function print(x: unknown, options: FormatOptions = {}): void {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "print", ["digits","as","full"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "print", ["digits","as","full"]); // generated: option-keys.mjs
   checkOptions(options, PRINT_KEYS, "print"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), PRINT_LOCALE_KEYS, "print", "locale"); // generated: option-keys.mjs
   checkOptionChoice(options, "as", PRINT_AS_VALUES, "print", []); // generated: option-keys.mjs

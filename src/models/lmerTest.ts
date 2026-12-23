@@ -512,7 +512,7 @@ export interface LmerSummary extends DataUsageResult {
  */
 export function lmerSummary(fit: LmerResult, options?: LmerSummaryOptions): LmerSummary {
   checkLmerOptions("lmerSummary", options, []);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "lmerSummary", ["ddf: ...","ddf","ddf: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "lmerSummary", ["ddf: ...","ddf","ddf: ..."]); // generated: option-keys.mjs
   checkOptions(options, LMER_SUMMARY_KEYS, "lmerSummary"); // generated: option-keys.mjs
   const ddf = ddfOption(options?.ddf, true);
   const internals = lmerInternals(fit);

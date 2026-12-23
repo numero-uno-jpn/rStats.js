@@ -102,7 +102,7 @@ function gaussian(fitted: readonly number[], residuals: readonly number[], devia
  * @category Linear models and ANOVA
  */
 export function simulateLm(fit: LmResult, options: SimulateFitOptions = {}): FitSimulations {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "simulateLm", ["nsim","nsim: ...","nsim: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "simulateLm", ["nsim","nsim: ...","nsim: ..."]); // generated: option-keys.mjs
   checkOptions(options, SIMULATE_LM_KEYS, "simulateLm"); // generated: option-keys.mjs
   if (typeof fit !== "object" || fit === null) throw new TypeError("fit must be a result returned by lm");
   const nsim = nsimOf(options.nsim);
@@ -134,7 +134,7 @@ export function simulateLm(fit: LmResult, options: SimulateFitOptions = {}): Fit
  * @category Generalized linear models
  */
 export function simulateGlm(fit: GlmResult | GlmNbResult, options: SimulateFitOptions = {}): FitSimulations {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "simulateGlm", ["nsim","nsim: ...","nsim: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "simulateGlm", ["nsim","nsim: ...","nsim: ..."]); // generated: option-keys.mjs
   checkOptions(options, SIMULATE_GLM_KEYS, "simulateGlm"); // generated: option-keys.mjs
   if (typeof fit !== "object" || fit === null) throw new TypeError("fit must be a result returned by glm");
   const nsim = nsimOf(options.nsim);

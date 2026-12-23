@@ -309,7 +309,7 @@ function ranovaRows(fit: LmerResult, p: FormulaPieces, reduceTerms: boolean): { 
  */
 export function ranova(fit: LmerResult, options?: RanovaOptions): RanovaTable {
   checkLmerOptions("ranova", options, ["reduce.terms"]);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "ranova", ["reduceTerms: ...","reduceTerms: ...","reduceTerms"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ranova", ["reduceTerms: ...","reduceTerms: ...","reduceTerms"]); // generated: option-keys.mjs
   checkOptions(options, RANOVA_KEYS, "ranova"); // generated: option-keys.mjs
   const reduceTerms = logicalOption(options?.reduceTerms, true);
   lmerInternals(fit);
@@ -394,7 +394,7 @@ export interface LsMeansTable extends DataUsageResult {
  */
 export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable {
   checkLmerOptions("lsMeans", options, []);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "lsMeans", ["level","which","pairwise"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "lsMeans", ["level","which","pairwise"]); // generated: option-keys.mjs
   checkOptions(options, LS_MEANS_KEYS, "lsMeans"); // generated: option-keys.mjs
   const internals = lmerInternals(fit);
   const ddf = options?.ddf ?? "Satterthwaite";
@@ -552,7 +552,7 @@ function droppable(labels: readonly string[], keep: readonly string[]): string[]
  */
 export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepResult {
   checkLmerOptions("lmerStep", options, ["alpha.random", "alpha.fixed", "reduce.fixed", "reduce.random", "ddf"]);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "lmerStep", ["alphaRandom","alphaRandom: ...","reduceRandom"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "lmerStep", ["alphaRandom","alphaRandom: ...","reduceRandom"]); // generated: option-keys.mjs
   checkOptions(options, LMER_STEP_KEYS, "lmerStep"); // generated: option-keys.mjs
   const alphaRandom = options?.alphaRandom ?? 0.1;
   const alphaFixed = options?.alphaFixed ?? 0.05;

@@ -95,9 +95,9 @@ function cmp(a: number, b: number): number {
  */
 export function rank(x: Sample, options: RankOptions = {}): number[]
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rank", ["tiesMethod: ...","tiesMethod","tiesMethod: ..."]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rank", ["tiesMethod: ...","tiesMethod","tiesMethod: ..."]); // generated: option-keys.mjs
    checkOptions(options, RANK_KEYS, "rank"); // generated: option-keys.mjs
-   checkOptionChoice(options, "naLast", RANK_NA_LAST_VALUES, "rank"); // generated: option-keys.mjs
+   checkOptionChoice(options, "naLast", RANK_NA_LAST_VALUES, "rank", []); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (descriptive2 G2): R's match.arg validates ties.method (abbreviations allowed; null is R's NA)
   const givenMethod = options.tiesMethod;

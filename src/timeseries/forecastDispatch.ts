@@ -116,7 +116,7 @@ interface StlmOptions {
  * @category Time series
  */
 export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "stlm", ["frequency","method","robust"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "stlm", ["frequency","method","robust"]); // generated: option-keys.mjs
   checkOptions(options, STLM_KEYS, "stlm"); // generated: option-keys.mjs
   checkOptionChoice(options, "method", STLM_METHOD_VALUES, "stlm", []); // generated: option-keys.mjs
   checkOptionChoice(options, "sWindow", STLM_S_WINDOW_VALUES, "stlm", []); // generated: option-keys.mjs
@@ -175,7 +175,7 @@ interface ForecastStlmOptions {
  * @category Time series
  */
 export function forecastStlm(fit: StlmResult, options: ForecastStlmOptions = {}): ForecastOutput {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "forecastStlm", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "forecastStlm", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_STLM_KEYS, "forecastStlm"); // generated: option-keys.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = fit.frequency; const h = options.h ?? 2 * m; const asked = options.level ?? [80, 95], level = forecastLevels(asked);
@@ -232,7 +232,7 @@ export function forecast(
   object: readonly number[] | EtsResult | ForecastArimaResult | ArimaResult | StlmResult | HoltWintersResult | ArResult,
   options: ForecastOptions = {},
 ): ForecastOutput {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "forecast", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "forecast", ["h","h: ...","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_KEYS, "forecast"); // generated: option-keys.mjs
   object = naNumbers(object); // generated: na-normalize.mjs
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs

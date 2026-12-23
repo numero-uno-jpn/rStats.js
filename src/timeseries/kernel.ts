@@ -85,7 +85,7 @@ const checkSum = (coef: readonly number[]): void => {
  * @category Time series
  */
 export function kernel(coef: string | readonly number[], options: KernelOptions = {}): Kernel {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kernel", ["m","name","m: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kernel", ["m","name","m: ..."]); // generated: option-keys.mjs
   checkOptions(options, KERNEL_KEYS, "kernel"); // generated: option-keys.mjs
   coef = naNumbers(coef); // generated: na-normalize.mjs
   options = naOptions(options, ["m"]); // generated: na-normalize.mjs

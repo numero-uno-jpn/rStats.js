@@ -419,7 +419,7 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
  * @category Meta-analysis
  */
 export function netrank(fit: NetmetaResult, options: { /** Use random-effects estimates; default `true` (set `false` for common effects). */ random?: boolean; /** Whether smaller or larger treatment values are desirable; default `"desirable"`. */ smallValues?: "desirable" | "undesirable" } = {}): Record<string, number> {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "netrank", ["random: ...","smallValues","random"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "netrank", ["random: ...","smallValues","random"]); // generated: option-keys.mjs
   checkOptions(options, NETRANK_KEYS, "netrank"); // generated: option-keys.mjs
   checkOptionChoice(options, "smallValues", NETRANK_SMALL_VALUES_VALUES, "netrank", []); // generated: option-keys.mjs
   checkChoice("netrank", "smallValues", options.smallValues, ["desirable", "undesirable"]);
@@ -641,7 +641,7 @@ export function netmeasures(fit: NetmetaResult, options: { /** Use the random-ef
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "netmeasures", ["random: ...","random: ...","random"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "netmeasures", ["random: ...","random: ...","random"]); // generated: option-keys.mjs
   checkOptions(options, NETMEASURES_KEYS, "netmeasures"); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const n = fit.trts.length; const DS = fit[`seTE.direct.${kind}`].values;
   const proportion: Record<string, number> = {}; const cs = extremeEffectScale(fit.TE, fit.seTE);
@@ -679,7 +679,7 @@ export function pairwise(data: { treat: readonly string[]; studlab: readonly str
 } {
   if (typeof data !== "object" && data !== undefined) notOptions(data, options, "pairwise", ["treat: ...","treat: ...","treat: ..."], "data"); // generated: option-keys.mjs
   checkOptions(data, PAIRWISE_KEYS_0, "pairwise"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "pairwise", ["incr","sm","sm: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "pairwise", ["incr","sm","sm: ..."]); // generated: option-keys.mjs
   checkOptions(options, PAIRWISE_KEYS_1, "pairwise"); // generated: option-keys.mjs
   // null in the numeric columns is a missing value, as NaN (experiments/debug144-log.md null)
   data = naOptions(data, ["n", "event", "mean", "sd"]);
@@ -874,7 +874,7 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
  * @category Meta-analysis
  */
 export function netcomb(fit: NetmetaResult, options: { /** Treatment label whose component is treated as inactive and omitted from the component estimates. */ inactive?: string; /** Separator used to split combination-treatment labels into component names; default `"+"`. */ sep?: string } = {}): NetcombResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "netcomb", ["inactive: ...","inactive","inactive: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "netcomb", ["inactive: ...","inactive","inactive: ..."]); // generated: option-keys.mjs
   checkOptions(options, NETCOMB_KEYS, "netcomb"); // generated: option-keys.mjs
   return reported("netcomb", unreported(() => discomb(fit.TE, fit.seTE, fit.treat1, fit.treat2, fit.studlab, options)), fit);
 }
@@ -957,7 +957,7 @@ interface NetleagueOptions {
  * @category Meta-analysis
  */
 export function netleague(fit: NetmetaResult, options: NetleagueOptions = {}): string[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "netleague", ["digits","bracket","random"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "netleague", ["digits","bracket","random"]); // generated: option-keys.mjs
   checkOptions(options, NETLEAGUE_KEYS, "netleague"); // generated: option-keys.mjs
   checkOptionChoice(options, "bracket", NETLEAGUE_BRACKET_VALUES, "netleague", []); // generated: option-keys.mjs
   const kind = options.random === false ? "common" : "random"; const digits = options.digits ?? 2;

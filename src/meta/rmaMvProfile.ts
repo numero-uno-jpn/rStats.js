@@ -124,7 +124,7 @@ export interface ProfileRmaMvResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function profileRmaMv(fit: RmaMvResult, options: ProfileRmaMvOptions): ProfileRmaMvResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "profileRmaMv", ["steps","xlim: ...","xlim: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "profileRmaMv", ["steps","xlim: ...","xlim: ..."]); // generated: option-keys.mjs
   checkOptions(options, PROFILE_RMA_MV_KEYS, "profileRmaMv"); // generated: option-keys.mjs
   requireKind("profileRmaMv", fit, "rma.mv");
   options = naOptions(options, ["xlim", "steps"]); // generated: na-normalize.mjs
@@ -203,7 +203,7 @@ export interface ConfintRmaMvResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}): ConfintRmaMvResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "confintRmaMv", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "confintRmaMv", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_RMA_MV_KEYS, "confintRmaMv"); // generated: option-keys.mjs
   requireKind("confintRmaMv", fit, "rma.mv");
   const level = metaforLevel(options.level ?? fit.level);

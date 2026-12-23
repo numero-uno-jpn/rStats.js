@@ -145,7 +145,7 @@ export interface FisherTestResult extends Omit<HTest, "statistic" | "statisticNa
  * @category Hypothesis tests
  */
 export function fisherTest(x: readonly Counts[], options: FisherTestOptions = {}): FisherTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "fisherTest", ["confLevel","alternative","confInt"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "fisherTest", ["confLevel","alternative","confInt"]); // generated: option-keys.mjs
   checkOptions(options, FISHER_TEST_KEYS, "fisherTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const nr = x.length;

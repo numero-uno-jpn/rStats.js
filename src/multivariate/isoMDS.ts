@@ -65,13 +65,31 @@ export interface IsoMDSResult {
 interface Pair { i: number; j: number; delta: number; group: number; }
 interface Evaluation { stress: number; distances: number[]; disparities: number[]; }
 
+/**
+ * Gives the upper triangle of a square matrix the values of the lower one (those asDist takes) where the two differ by
+ * rounding only, up to 1e-10 of the largest value (1 - the sum of products / |a| / |b| depends on the order of the
+ * divisions). An error where they differ by more
+ */
+export function symmetrize(d: number[][]): void {
+  let largest = 0;
+  for (const r of d) for (const v of r) if (Math.abs(v) < Infinity) largest = Math.max(largest, Math.abs(v));
+  d.forEach((r, i) => {
+    for (let j = 0; j < i; j++) {
+      const a = r[j]!, b = d[j]![i]!;
+      if (a === b || (Number.isNaN(a) && Number.isNaN(b))) continue;
+      if (!(Math.abs(a - b) <= 1e-10 * largest)) throw new RangeError("dissimilarity matrix must be symmetric");
+      d[j]![i] = a;
+    }
+  });
+}
+
 function readD(input: DistResult | readonly (readonly number[])[]): { d: number[][]; missing: boolean; labels: string[] | null } {
   if (Array.isArray(input)) {
     const n = input.length;
     if (n < 2 || input.some((r) => r.length !== n)) throw new RangeError("dissimilarity matrix must be square");
     const d = input.map((r) => Array.from(r, Number));
     // (the start would be made from one triangle and the stress from the other; MASS does so without a word)
-    if (d.some((r, i) => r.some((v, j) => j < i && v !== d[j]![i]! && !(Number.isNaN(v) && Number.isNaN(d[j]![i]!))))) throw new RangeError("dissimilarity matrix must be symmetric");
+    symmetrize(d);
     return { d, missing: d.some((r) => r.some((v) => !Number.isFinite(v))), labels: null };
   }
   if (typeof input !== "object" || input === null || !Array.isArray((input as DistResult).values)) {
@@ -196,7 +214,7 @@ export function isoMDS(
   input: DistResult | readonly (readonly number[])[],
   options: IsoMDSOptions = {},
 ): IsoMDSResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "isoMDS", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "isoMDS", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
   checkOptions(options, ISO_MDS_KEYS, "isoMDS"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   options = naOptions(options, ["y"]); // generated: na-normalize.mjs

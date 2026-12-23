@@ -12,7 +12,7 @@ import { pretty } from "../descriptive/hist.js";
 import { quantile } from "../descriptive/quantile.js";
 import { mean as meanOf, standardDeviation } from "../internal/summary.js";
 import { reported, unreported } from "../internal/warnings.js";
-import { prefixSums } from "./ckmeans.js";
+import { costsLost, runCosts, runCostsExact, type RunCosts } from "./ckmeans.js";
 import { dist } from "./dist.js";
 import { hclust, cutree } from "./hclust.js";
 import { kmeans } from "./kmeans.js";
@@ -154,36 +154,35 @@ function optimalRuns(x: readonly number[], k: number): number[] {
   const span = Math.max(Math.abs(diff(x[0]!)), Math.abs(diff(x[n - 1]!)));
   const unit = span > 0 ? 2 ** Math.ceil(Math.log2(span)) : 1;
   const z = x.map((v) => diff(v) / unit);
-  const { S1, S2 } = prefixSums(z);
-  const ssq = (j: number, i: number): number => {
-    const c = i - j + 1;
-    const s = S1[i + 1]! - S1[j]!;
-    const r = S2[i + 1]! - S2[j]! - (s * s) / c;
-    return r > 0 ? r : 0;
-  };
-  let prev = new Float64Array(n);
-  for (let i = 0; i < n; i++) prev[i] = ssq(0, i);
-  const back: Int32Array[] = [new Int32Array(n)];
-  for (let m = 1; m < k; m++) {
-    const cur = new Float64Array(n).fill(Infinity);
-    const b = new Int32Array(n);
-    for (let i = m; i < n; i++) {
-      let best = Infinity;
-      let bj = m;
-      for (let j = m; j <= i; j++) {
-        const c = prev[j - 1]! + ssq(j, i);
-        // (< : the smallest j among equal costs, the last run as long as it can be)
-        if (c < best) {
-          best = c;
-          bj = j;
+  const partition = ({ cost: ssq }: RunCosts): { back: Int32Array[]; least: number } => {
+    let prev = new Float64Array(n);
+    for (let i = 0; i < n; i++) prev[i] = ssq(0, i);
+    const back: Int32Array[] = [new Int32Array(n)];
+    for (let m = 1; m < k; m++) {
+      const cur = new Float64Array(n).fill(Infinity);
+      const b = new Int32Array(n);
+      for (let i = m; i < n; i++) {
+        let best = Infinity;
+        let bj = m;
+        for (let j = m; j <= i; j++) {
+          const c = prev[j - 1]! + ssq(j, i);
+          // (< : the smallest j among equal costs, the last run as long as it can be)
+          if (c < best) {
+            best = c;
+            bj = j;
+          }
         }
+        cur[i] = best;
+        b[i] = bj;
       }
-      cur[i] = best;
-      b[i] = bj;
+      prev = cur;
+      back.push(b);
     }
-    prev = cur;
-    back.push(b);
-  }
+    return { back, least: prev[n - 1]! };
+  };
+  const costs = runCosts(z);
+  let { back, least } = partition(costs);
+  if (costsLost(z, undefined, costs.size, least, k)) ({ back } = partition(runCostsExact(z)));
   const start = new Array<number>(k);
   let i = n - 1;
   for (let m = k - 1; m >= 1; m--) {

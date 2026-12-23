@@ -243,7 +243,7 @@ function maximise(f: (lambda: number) => Point, spread: number, n: number): Poin
  * @category Descriptive statistics
  */
 export function powerTransform(x: readonly number[], options: PowerTransformOptions = {}): PowerTransformResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "powerTransform", ["confLevel","family","family: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "powerTransform", ["confLevel","family","family: ..."]); // generated: option-keys.mjs
   checkOptions(options, POWER_TRANSFORM_KEYS, "powerTransform"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const family = options.family ?? "bcPower";

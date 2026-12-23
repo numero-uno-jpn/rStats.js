@@ -154,7 +154,7 @@ function rateRatio(x1: number, x2: number, T1: number, T2: number): number {
  * @category Hypothesis tests
  */
 export function poissonTest(x: number | readonly number[], options: PoissonTestOptions = {}): PoissonTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "poissonTest", ["T","alternative","T: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "poissonTest", ["T","alternative","T: ..."]); // generated: option-keys.mjs
   checkOptions(options, POISSON_TEST_KEYS, "poissonTest"); // generated: option-keys.mjs
   x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, ["T"]); // generated: na-normalize.mjs

@@ -352,8 +352,9 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
           if (sd <= eps) sd = threshold;
           let p = dnorm(xv, { mean: t.mean[c]!, sd }) as number;
           // a density that underflows to 0 keeps its logarithm: e1071's 0.001 in its place is above the densities of a
-          // variable in large units, so that the class 49 sd away won (1.49.2). As e1071 with a threshold or eps given
-          const lp = p === 0 && !given ? dnorm(xv, { mean: t.mean[c]!, sd, log: true }) as number : -Infinity;
+          // variable in large units, so that the class 49 sd away won (1.49.2). So does one below the normal doubles,
+          // which has only a few digits left (38.5 sd: up to 25 % off). As e1071 with a threshold or eps given
+          const lp = p < 2 ** -1022 && !given ? dnorm(xv, { mean: t.mean[c]!, sd, log: true }) as number : -Infinity;
           if (lp > -Infinity) { L[c] = L[c]! + lp; continue; }
           if (p <= eps) p = threshold;
           L[c] = L[c]! + Math.log(p);
