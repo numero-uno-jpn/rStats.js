@@ -12,3 +12,6 @@ the unscaled KM influence, and the public stdErr, no longer hold.
 ## btm with random player effects: contests without an outcome
 BTm stops on a missing outcome with random effects (fuzz1351-regression-btm case BTm#61); rStats.js leaves out the
 contests without an outcome or without a win on either side, as its fit without random effects does.
+
+## rq rank intervals at data near 1e+-300
+R stops (fuzz1351-regression-rq summary.rq#488, #489); rStats.js returns the intervals of the data in other units.
