@@ -1,0 +1,4 @@
+- rq (and the fits inside rqSummary do not add it): new warning "the solution could not be verified as a minimum of the check loss", where neither search ended. Not met in about 110 000 random fits. Not yet in src/format/warningCatalog.ts and its languages.
+- rqSummary, se "rank": new RangeError "rank inversion: the profile of the check loss could not be followed" (a search in it did not end). Not met since the last change. The errors "rank inversion: no feasible pivot", "no feasible restricted basis at the estimate" and "did not converge" no longer reach the user.
+- rq: "could not construct a full-rank initial quantile-regression basis" and "invalid interior point in quantile regression" are repaired inside; "singular design matrix" comes only for columns dependent to rounding.
+- nlsConfint: "profile confidence limit could not be found for '...'" also where a lower branch was found and the target not reached on it.

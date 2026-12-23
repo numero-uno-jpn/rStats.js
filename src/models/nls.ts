@@ -583,6 +583,92 @@ function roundingStepFloor(
   return sums.map((s, a) => Math.sqrt(s) / colScale[a]!);
 }
 
+/**
+ * The minimum of d'Md / 2 - rhs'd for low <= d <= high (low <= 0 <= high) by the primal active-set method: from d = 0
+ * towards the minimum over the parameters that are not held, up to the first bound met, which is then held; a bound
+ * whose multiplier has the wrong sign is let go. Undefined where a system is singular or the search does not end.
+ */
+function boundedStep(matrix: number[][], rhs: number[], low: number[], high: number[]): number[] | undefined {
+  const p = rhs.length;
+  const scale = matrix.map((row, i) => Math.sqrt(Math.max(row[i]!, Number.MIN_VALUE)));
+  const d = Array(p).fill(0) as number[];
+  const held = new Set<number>();
+  const slopeAt = (i: number): number => (rhs[i]! - matrix[i]!.reduce((s, v, j) => s + v * d[j]!, 0)) / scale[i]!;
+  const size = Math.hypot(...rhs.map((v, i) => v / scale[i]!));
+  for (let step = 0; step < 20 * (p + 1); step++) {
+    const free = rhs.map((_, i) => i).filter(i => !held.has(i));
+    let move: number[];
+    try {
+      move = free.length === 0 ? [] : solve(free.map(i => free.map(j => matrix[i]![j]! / (scale[i]! * scale[j]!))), free.map(slopeAt));
+    } catch { return undefined; }
+    let share = 1, met = -1;
+    free.forEach((i, k) => {
+      const change = move[k]! / scale[i]!;
+      const room = change < 0 ? low[i]! - d[i]! : high[i]! - d[i]!;
+      if (change !== 0 && room / change < share) { share = Math.max(0, room / change); met = i; }
+    });
+    free.forEach((i, k) => { d[i] = d[i]! + share * move[k]! / scale[i]!; });
+    if (met >= 0) {
+      d[met] = move[free.indexOf(met)]! < 0 ? low[met]! : high[met]!;
+      held.add(met);
+      continue;
+    }
+    let worst = -1, most = 1e-12 * size;
+    for (const i of held) {
+      const inwards = d[i] === low[i] ? slopeAt(i) : -slopeAt(i);
+      if (low[i]! < high[i]! && inwards > most) { most = inwards; worst = i; }
+    }
+    if (worst < 0) return d;
+    held.delete(worst);
+  }
+  return undefined;
+}
+
+/**
+ * Newton's step for the sum of squares within the bounds, in the scaled parameters. Half its Hessian is the change of
+ * -J'W r, by central differences of `gradient`; where it is not positive definite its diagonal is raised.
+ */
+function newtonStep(
+  matrix: number[][], rhs: number[], colScale: number[], values: number[], lower: number[], upper: number[],
+  gradient: (values: number[]) => number[],
+): number[] | undefined {
+  const p = rhs.length;
+  const diagonal = matrix.map((row, i) => Math.max(row[i]!, Number.MIN_VALUE));
+  let hessian: number[][];
+  try {
+    const columns = values.map((v, j) => {
+      const h = Math.cbrt(Number.EPSILON) * Math.max(Math.abs(v), 1e-3 * Math.sqrt(Math.abs(rhs[j]!) / diagonal[j]!) / colScale[j]!, Number.MIN_VALUE * 2 ** 60);
+      const up = Math.min(upper[j]!, v + h), down = Math.max(lower[j]!, v - h);
+      const at = (to: number): number[] => gradient(values.map((u, k) => (k === j ? to : u)));
+      if (!(up > down)) return matrix.map(row => row[j]!);
+      const high = at(up), low = at(down);
+      return high.map((g, i) => (low[i]! - g) / ((up - down) * colScale[j]!));
+    });
+    hessian = matrix.map((_, i) => matrix.map((__, j) => (columns[j]![i]! + columns[i]![j]!) / 2));
+  } catch { return undefined; }
+  if (!hessian.every(row => row.every(Number.isFinite))) return undefined;
+  const low = values.map((v, i) => Math.min(0, (lower[i]! - v) * colScale[i]!));
+  const high = values.map((v, i) => Math.max(0, (upper[i]! - v) * colScale[i]!));
+  for (let raise = 0; raise < 1e6; raise = raise === 0 ? 1e-3 : raise * 10) {
+    const raised = hessian.map((row, i) => row.map((v, j) => v / Math.sqrt(diagonal[i]! * diagonal[j]!) + (i === j ? raise : 0)));
+    if (!positiveDefinite(raised)) continue;
+    return boundedStep(raised.map((row, i) => row.map((v, j) => v * Math.sqrt(diagonal[i]! * diagonal[j]!))), rhs, low, high);
+  }
+  return undefined;
+}
+
+function positiveDefinite(a: number[][]): boolean {
+  const l = a.map(row => [...row]);
+  for (let i = 0; i < a.length; i++) {
+    for (let j = 0; j <= i; j++) {
+      let v = l[i]![j]!;
+      for (let k = 0; k < j; k++) v -= l[i]![k]! * l[j]![k]!;
+      if (i === j) { if (!(v > 1e-10)) return false; l[i]![i] = Math.sqrt(v); } else l[i]![j] = v / l[j]![j]!;
+    }
+  }
+  return true;
+}
+
 function fitCore(
   expr: NlsExpr, rows: Record<string, number>[], y: number[], weights: number[],
   names: string[], start: number[], algorithm: NlsAlgorithm,
@@ -594,6 +680,8 @@ function fitCore(
     : evaluate(expr, rows, y, weights, names, values, algorithm);
   let converged = false, iterations = 0;
   let failureReason = "number of iterations exceeded; nonlinear fit did not converge";
+  // whether the last step brought less than half of the fall predicted for it, and the change to Newton's steps
+  let short = false, newton = false;
   for (; iterations < control.maxiter; iterations++) {
     // The normal equations of the Jacobian with its columns scaled by powers of two (exact), so that the squares of
     // columns of very different sizes neither overflow nor underflow (x or y scaled by 1e+-100: 1.31.0); matrix, rhs
@@ -621,7 +709,17 @@ function fitCore(
     }
     const delta = Array.from({ length: names.length }, () => 0);
     for (let i = 0; i < freeIndices.length; i++) delta[freeIndices[i]!] = reducedDelta[i]!;
-    const projectedDeltaScaled = delta.map((value, i) => {
+    // Gauss-Newton steps that keep falling short of what the linearised model promises: the residuals are large (an
+    // active bound keeps the curve away from the data), and their share of the second derivatives, which that model
+    // leaves out, makes the steps pass to and fro. From here on they are Newton's, within the bounds
+    if (algorithm === "port" && iterations >= 20 && short) newton = true;
+    const within = newton
+      ? newtonStep(matrix, rhs, colScale, values, lower, upper, v => {
+        const at = evaluate(expr, rows, y, weights, names, v, algorithm);
+        return normalEquations(at.jacobian.map(row => row.map((e, k) => e / colScale[k]!)), at.residuals, weights).rhs;
+      })
+      : undefined;
+    const projectedDeltaScaled = within ?? delta.map((value, i) => {
       if (algorithm !== "port") return value;
       // If an active-bound parameter has an inward gradient, never take an infeasible Newton direction.
       if (values[i]! <= lower[i]! + boundTolerance[i]!) {
@@ -688,9 +786,10 @@ function fitCore(
           ? evaluateProfiled(expr, rows, y, weights, names, candidate)
           : evaluate(expr, rows, y, weights, names, candidate, algorithm);
         const candidateStepNorm = alpha * stepNorm;
+        const fall = current.objective - trial.objective;
         if (trial.objective < current.objective
           || (candidateStepNorm <= stepTolerance * 10 && trial.objective <= current.objective + noise)) {
-          values = candidate; current = trial; accepted = true; break;
+          values = candidate; current = trial; accepted = true; short = fall < predictedDecrease / 2; break;
         }
       } catch { /* A trial outside the function domain is rejected and the step is reduced. */ }
       alpha /= 2;
@@ -1232,7 +1331,7 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   for (const predict of [false, true]) {
     try {
       const endpoint = searchEndpoint(fit, index, direction, target, predict);
-      if (Number.isFinite(endpoint)) return endpoint;
+      if (Number.isFinite(endpoint)) return onLowestBranch(fit, index, direction, target, endpoint);
     } catch (error) {
       // (the second search only adds limits: its errors leave the answer of the first)
       if (!predict) failure = { error };
@@ -1242,8 +1341,36 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   return Number.NaN;
 }
 
+/**
+ * The endpoint, or the one of a branch that runs below it: with the parameter held there the other parameters can have
+ * a second minimum with a sum of squares below the target, so that the profile, the least of them, reaches the target
+ * further out. The second minimum is looked for from the estimates and from starts 2 standard errors to either side.
+ */
+function onLowestBranch(fit: NlsResult, index: number, direction: -1 | 1, target: number, found: number): number {
+  const names = fit.parameterNames.filter(name => name !== ".lin").filter((_, i) => i !== index);
+  const estimates = names.map(name => fit.coefficients[name]!);
+  const starts = [estimates, ...names.flatMap((name, i) => {
+    const k = fit.parameterNames.indexOf(name), se = Math.sqrt(fit.covariance[k]![k]!);
+    return se > 0 && Number.isFinite(se) ? [-2, 2].map(m => estimates.map((v, j) => (j === i ? v + m * se : v))) : [];
+  })];
+  let endpoint = found;
+  for (let branch = 0; branch < 4; branch++) {
+    let lowest: ProfilePoint | undefined;
+    for (const start of starts) {
+      try {
+        const point = profilePoint(fit, index, endpoint, start);
+        if (point.objective < target - 1e-4 * (target - fit.deviance) && point.objective < (lowest?.objective ?? Infinity)) lowest = point;
+      } catch { /* a start outside the domain of the expression */ }
+    }
+    if (lowest === undefined) return endpoint;
+    endpoint = searchEndpoint(fit, index, direction, target, false, lowest);
+    if (!Number.isFinite(endpoint)) return Number.NaN;
+  }
+  return Number.NaN;
+}
+
 /** Find one profile endpoint by outward bracketing and safeguarded Newton refinement (unit-free, as profilePoint). */
-function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target: number, predict: boolean): number {
+function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target: number, predict: boolean, from?: ProfilePoint): number {
   const names = fit.parameterNames.filter(name => name !== ".lin");
   const estimate = fit.coefficients[names[index]!]!;
   const seIndex = fit.parameterNames.indexOf(names[index]!);
@@ -1253,8 +1380,10 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
   let warm = nuisanceNames.map(name => fit.coefficients[name]!);
   const est = estimationRows(fit);
   const center: ProfilePoint = { value: estimate, objective: fit.deviance, nuisance: warm, residuals: est.residuals, jacobian: [], slack: 0 };
-  let inside = center, outside: ProfilePoint | undefined;
-  let distance = Math.max(se, Math.abs(estimate) * 1e-4);
+  // (`from`: a point inside the interval, on the branch to be followed)
+  let inside = from ?? center, outside: ProfilePoint | undefined;
+  const begun = direction * (inside.value - estimate);
+  let distance = begun + Math.max(from === undefined ? se : se / 4, Math.abs(estimate) * 1e-4);
   // the change of each nuisance estimate per unit of the fixed one, from the covariance of the estimates
   const slopes = nuisanceNames.map(name => {
     const slope = fit.covariance[fit.parameterNames.indexOf(name)]![seIndex]! / fit.covariance[seIndex]![seIndex]!;
@@ -1270,11 +1399,11 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
       inside = candidate;
       distance *= 1.8;
     } catch {
-      distance *= 0.5;
+      distance = begun + (distance - begun) * 0.5;
     }
   }
   if (!outside) return Number.NaN;
-  let innerT = 0, outerT = direction * (outside.value - estimate);
+  let innerT = begun, outerT = direction * (outside.value - estimate);
   let current = outside;
   let rootValue = Number.NaN;
   for (let iteration = 0; iteration < 100; iteration++) {
@@ -1302,7 +1431,7 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
   }
   const endpoint = Number.isFinite(rootValue) ? rootValue : estimate + direction * ((innerT + outerT) / 2);
   // Independently verify the endpoint from the original fitted nuisance values.
-  const checked = evaluateAt(endpoint, { value: estimate, nuisance: nuisanceNames.map(name => fit.coefficients[name]!) });
+  const checked = evaluateAt(endpoint, from === undefined ? { value: estimate, nuisance: nuisanceNames.map(name => fit.coefficients[name]!) } : inside);
   // (a near-exact fit has an objective known only to the rounding of the response)
   const allowance = Math.max(2e-8 * target, 1e-6 * (target - fit.deviance), 8 * objectiveNoise(checked.residuals, est.y, est.weights));
   if (!(Math.abs(checked.objective - target) <= allowance)) return Number.NaN;
