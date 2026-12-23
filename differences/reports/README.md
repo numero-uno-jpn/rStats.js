@@ -59,7 +59,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387 |
 
-## candidate (48)
+## candidate (47)
 
 worth reporting; nothing drafted or decided yet
 
@@ -75,7 +75,6 @@ worth reporting; nothing drafted or decided yet
 | [R088](R088.md) | R (stats) | prop.test (two groups with p given) |  |  |  |
 | [R089](R089.md) | R (stats) | factanal (promax, scores = "regression") |  |  |  |
 | [R090](R090.md) | R (stats) | predict.HoltWinters (multiplicative, prediction interval) |  |  |  |
-| [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  |  |
 | [R092](R092.md) | R (stats) | optim (method = "CG", value and par) |  |  |  |
 | [R093](R093.md) | R (stats) | loess (weights, one.delta and two.delta) |  |  |  |
 | [R094](R094.md) | R (stats) | loess (family = "symmetric" with a gross outlier) |  |  |  |
@@ -160,7 +159,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (12)
+## withdrawn (13)
 
 not to be reported (decided against)
 
@@ -178,3 +177,4 @@ not to be reported (decided against)
 | [R035](R035.md) | R (stats) | mauchly.test with one tested dimension |  |  | D0346 |
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
 | [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |
+| [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  |  |

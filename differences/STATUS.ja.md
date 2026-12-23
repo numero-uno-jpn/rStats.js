@@ -368,7 +368,7 @@
 | R088 | R (stats) | prop.test (two groups with p given): the continuity correction is used although it exceeds the difference | 候補 |  |  |  |
 | R089 | R (stats) | factanal (promax, scores = "regression"): the scores leave out the correlations of the rotated factors | 候補 |  |  |  |
 | R090 | R (stats) | predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1 | 候補 |  |  |  |
-| R091 | R (stats) | splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15 | 候補 |  |  |  |
+| [R091](https://bugs.r-project.org/show_bug.cgi?id=19344) | R (stats) | splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15 | 取り下げ |  |  |  |
 | R092 | R (stats) | optim (method = "CG", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024 | 候補 |  |  |  |
 | R093 | R (stats) | loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549) | 候補 |  |  |  |
 | R094 | R (stats) | loess (family = "symmetric" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit | 候補 |  |  |  |
@@ -662,7 +662,6 @@
 - R088 candidate: decide whether to send (R (stats): prop.test (two groups with p given): the continuity correction is used although it exceeds the difference)
 - R089 candidate: decide whether to send (R (stats): factanal (promax, scores = "regression"): the scores leave out the correlations of the rotated factors)
 - R090 candidate: decide whether to send (R (stats): predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1)
-- R091 candidate: decide whether to send (R (stats): splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15)
 - R092 candidate: decide whether to send (R (stats): optim (method = "CG", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024)
 - R093 candidate: decide whether to send (R (stats): loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549))
 - R094 candidate: decide whether to send (R (stats): loess (family = "symmetric" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit)
