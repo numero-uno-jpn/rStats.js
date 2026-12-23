@@ -1,0 +1,10 @@
+import * as A from '../lib/new.mjs';import * as O from '../lib/old.mjs';import * as M from '../lib/mid.mjs';import{mk}from'./u.mjs';import{ref}from'./a3.mjs';
+const t0=Date.now();let c=0,b={},ex=[],diffK=0,seed=0,kk=0;
+while(Date.now()-t0<45000){seed++;const R=mk(seed);const s=4,d=R.pick([1,2,2]),D=R.pick([0,1,1,2]);const phi=R.pick([.3,.9,.98,.995]),m=d+D*s,n=m+R.int(20,45);let x=[];for(let i=0,p=0;i<n;i++)x.push(p=p*phi+R.N());for(let k=0;k<d;k++){let a=0;x=x.map(v=>a+=v)}for(let k=0;k<D;k++)x.forEach((v,i)=>{if(i>=s)x[i]=v+x[i-s]});const sc=R.pick([1,1e-6,1e6]);x=x.map(v=>(v+R.pick([200]))*sc);if(R.u()<.4)for(let i=0;i<n;i++)if(R.u()<.07)x[i]=NaN;
+const o={order:[1,d,0],seasonal:{order:[0,D,0],period:s},method:R.pick(['ML','CSS-ML','CSS'])};let f,g,u;try{f=A.arima(x,o);g=o.method==="CSS"?null:A.forecastArima(x,{order:o.order,seasonal:o.seasonal.order,frequency:4,method:o.method})}catch(e){b[e.message]=(b[e.message]||0)+1;continue}c++;
+const sr=f.residuals.reduce((a,v)=>a+(v*v||0),0);if(o.method!=='CSS'&&!(Math.abs(sr/(f.nobs*f.sigma2)-1)<.012))ex.push(['sum',seed,sr/(f.nobs*f.sigma2),JSON.stringify(o)]);
+if(o.method!=='CSS'&&x.every(v=>!Number.isNaN(v))){const r=ref(x,f.coef[0],0,d,D,s);if(!(Math.abs(r.ssq/r.nobs/f.sigma2-1)<.012))ex.push(['s2',seed,r.ssq/r.nobs/f.sigma2])}
+const k=[A,O].map(Z=>{try{return Z.arima(x,{...o,kappa:1e5,nCond:m+3})}catch{return null}});if(k[0]&&k[1]){kk++;if(k[0].residuals.some((v,i)=>Math.abs(v-k[1].residuals[i])>1e-6*sc)){diffK++;const mm=M.arima(x,{...o,kappa:1e5,nCond:m+3});if(diffK<12)console.log(seed,JSON.stringify(o),[k[0],mm,k[1]].map(z=>z.coef[0]+" "+z.loglik+" "+z.sigma2+" "+z.nobs).join(" | "),"nan",x.filter(Number.isNaN).length)}}
+if(seed<4)console.log(Object.keys(g||{}),g?.sigma2,f.sigma2);
+if(g){const F=g.fitted;if(F&&F.some((v,i)=>Math.abs(v-(x[i]-f.residuals[i]))>1e-6*Math.abs(x[i])))ex.push(['fit',seed]);const s2=g.model?.sigma2??g.sigma2;if(s2!==undefined&&!(Math.abs(s2/(sr/(f.nobs-1))-1)<.02))ex.push(["fs2",seed,o.order[1],D,s2/f.sigma2,sr/(f.nobs-1)/f.sigma2])}}
+console.log(c,b,kk,diffK,ex.length);ex.slice(0,15).forEach(e=>console.log(e.join(' ')));

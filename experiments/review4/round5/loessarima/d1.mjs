@@ -1,0 +1,3 @@
+import * as A from '../lib/new.mjs';import * as O from '../lib/old.mjs';import{mk}from'./u.mjs';let c=0,b=0,ex;
+for(let s=1;s<400;s++){const R=mk(s);const n=30;const a=Array.from({length:n},()=>+(R.N()*3+20).toFixed(1)),k=R.int(1,3);const d=a.map((_,i)=>i<k?1:0);const y=a.map((v,i)=>+(30+.5*v+4*d[i]+R.N()).toFixed(1));
+const f=v=>[A,O].map(Z=>Z.loess(a.map((q,i)=>[q,d[i]+v]),y,{degree:1}).fitted);const [p,po]=f(0),[q,qo]=f(1);const D=Math.max(...p.map((v,i)=>Number.isNaN(v-q[i])?99:Math.abs(v-q[i])));c++;if(D>1e-6){b++;ex??=[s,k,D,Math.max(...po.map((v,i)=>Math.abs(v-qo[i]))),a.join(),y.join(),p.map(v=>v.toFixed(2)).join(),q.map(v=>v.toFixed(2)).join(),po.map(v=>v.toFixed(2)).join()]}}console.log(c,b);console.log((ex||[]).join('\n'))
