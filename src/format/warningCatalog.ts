@@ -442,6 +442,8 @@ export const warningTemplates = {
   "models.mle.profile-higher-likelihood": "the profile found a higher likelihood than at the estimates: the fit had not converged, and the profile and its intervals are not to be relied on",
   "multivariate.class-intervals.infinite-omitted": "var has infinite values, omitted in finding classes",
   "smoothing.loess.no-positive-weight": "no observation has a positive weight near some points: their fitted values are NaN",
+  "smoothing.loess.unstable-interpolation": "the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"",
+  "smoothing.loess.uncertain-between": "between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions",
   "htest.free1way.monte-carlo-permutation-unavailable": "cannot compute Monte Carlo permutation distribution in free1way",
   "htest.bland-altman.negative-between-variance-zou": "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it",
   "descriptive.power-transform.two-values": "only 2 different values: a power transformation cannot change the shape of the sample",

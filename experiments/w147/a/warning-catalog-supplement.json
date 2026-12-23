@@ -1,5 +1,5 @@
 {
-  "recordCount": 168,
+  "recordCount": 170,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1658,6 +1658,30 @@
       "classification": "typed-template",
       "targetWarningIds": [
         "smoothing.loess.no-positive-weight"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/smoothing/loess.ts",
+      "line": 896,
+      "function": "loess",
+      "kind": "literal",
+      "text": "the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "smoothing.loess.unstable-interpolation"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/smoothing/loess.ts",
+      "line": 896,
+      "function": "loess",
+      "kind": "literal",
+      "text": "between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "smoothing.loess.uncertain-between"
       ],
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
     },

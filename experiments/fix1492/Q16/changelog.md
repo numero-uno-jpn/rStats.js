@@ -1,0 +1,4 @@
+(These replace the entries of Q10 and Q12 on the interpolated surface.)
+- loess, predictLoess, loessSmooth (one predictor, the default surface): where the interpolated surface is many times as uncertain as the local fits it stands for (near-ties, very skewed x, gaps of a thousand widths) the whole fit takes the direct surface; the result's `surface` is "direct" and a warning says so. 1.49.1 gave fitted values of any size there without a word (127.85 for y = 33.1, enp 2902). Elsewhere the values are 1.49.1's; a new warning tells of curves that are far more uncertain between the values of x than at them.
+- loess, one predictor: around a group of ties as large as the span the fit is that of the nearest values (1.49.1: values drawn towards 0).
+- loess: the statistics of the direct surface are four to ten times as fast (n = 1000: 0.3 s for 3.4 s).

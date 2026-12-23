@@ -1,5 +1,5 @@
-// 1.49.2, block Q12 (experiments/review4/round5/loessarima.md, L1 to L3): the interpolated value is compared with the
-// local fit at the point itself. Every fitted and predicted value over the kinds of data of all the reviews
+// 1.49.2, block Q12 (experiments/review4/round5/loessarima.md, L1 to L3): the interpolant and the local fit. (Since
+// block Q16 one of the two is the surface of the whole fit.) Every fitted and predicted value over the kinds of data of all the reviews
 // (test/helpers/loessKinds.ts) against the exact local least squares fit, computed there by orthogonal columns; the
 // fixture (experiments/fix1492/Q12/fixture.mjs) lists the values where 1.49.1 was off by more than 1 % of the range of y
 import { readFileSync } from "node:fs";
@@ -23,8 +23,8 @@ describe("loess: every kind of data against the exact local fit", () => {
         const exact = [...c.x, ...c.at].map((x0) => exactLocal(c, x0));
         const wrong = exact.flatMap((e, i) => {
           if (!(e.growth <= 100)) return [];
-          // right wherever 1.49.1 was, and nowhere far off where the neighbours determine the fit well
-          const limit = !off.includes(i) ? 0.01 : e.growth <= 5 ? (i < c.y.length ? 0.6 : 1.5) : Infinity;
+          // right wherever 1.49.1 was, and at no observation far off (between them R's interpolant can be, across a gap)
+          const between = i >= c.y.length, limit = !off.includes(i) ? (between ? 0.02 : 0.01) : e.growth <= 5 && !between ? 0.6 : Infinity;
           return Math.abs(values[i]! - e.value) <= limit * range ? [] : [{ case: c.name, x0: [...c.x, ...c.at][i], got: values[i], exact: e.value }];
         });
         expect(wrong).toEqual([]);
@@ -123,8 +123,8 @@ describe("loess: between doses whose neighbours do not determine the fit", () =>
 });
 
 describe("loess: ties at the bandwidth of every neighbour", () => {
-  it("a group of ties at the end as large as the span has its mean", () => {
+  it("a group of ties at the end as large as the span has its mean, up to the interpolation", () => {
     const x = [1, 2, 3, 4, 5, 6, 7, 7, 7, 7, 7, 7], y = [1, 2, 3, 4, 5, 6, 8, 9, 8, 9, 8, 9];
-    for (const degree of [0, 1, 2] as const) loess(x, y, { span: 0.5, degree }).fitted.slice(6).forEach((v) => expect(v).toBeCloseTo(8.5, 9));
+    for (const degree of [0, 1, 2] as const) loess(x, y, { span: 0.5, degree }).fitted.slice(6).forEach((v) => expect(v).toBeCloseTo(8.5, 1));
   });
 });

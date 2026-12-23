@@ -1,0 +1,3 @@
+(These replace the entries of Q10 and Q12 on the surface "interpolate".)
+- loess, surface "interpolate": where a row of R's interpolant is more than 5 times as large (sum of absolute weights) as that of the local fit at an observation, or 1000 times between them, the whole fit is R's surface = "direct", with a warning; R has no such step. predictLoess stays NaN outside the range of x. Evidence: rstats-fuzz loess#571 (R 3133 for data at 40 to 50, rStats.js 51.2).
+- loess, one predictor: if no observation is nearer than the bandwidth (ties), those at the bandwidth count alike (R: its pseudoinverse; D1221 says NaN and needs this exception; NaN remains where all their weights are 0).

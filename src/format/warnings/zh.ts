@@ -432,6 +432,8 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.mle.profile-higher-likelihood": "剖面中发现了高于估计值处的似然：拟合尚未收敛，剖面及其区间不可信",
   "multivariate.class-intervals.infinite-omitted": "变量含有无穷值，划分区间时已忽略",
   "smoothing.loess.no-positive-weight": "某些点附近没有权重为正的观测值：这些点的拟合值为 NaN",
+  "smoothing.loess.unstable-interpolation": "对于这些 x 值，插值曲面不稳定（存在几乎相同的值或较宽的间隔）：已像 surface \"direct\" 那样在每个点计算局部拟合",
+  "smoothing.loess.uncertain-between": "在某些 x 值之间，曲线的不确定性远大于数据点处（存在几乎相同的值或较宽的间隔）：请查看预测值的标准误",
   "htest.free1way.monte-carlo-permutation-unavailable": "无法在 free1way 中计算蒙特卡罗置换分布",
   "htest.bland-altman.negative-between-variance-zou": "受试者间差值方差为负：components 中记为 0；\"zou\" 法的标准差保留该负值",
   "descriptive.power-transform.two-values": "只有 2 个不同的值：幂变换无法改变样本的形状",
