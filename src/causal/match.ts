@@ -109,7 +109,8 @@ export interface MatchResult extends DataUsageResult {
  * R: larger tie sets are broken differently (R's rule is not documented), and distances count as tied when they are
  * equal up to the rounding of `x` (a few units in the last place of the larger of its two values), so that
  * decimals such as 37.3, 37.5 and 37.7 tie as the integers 373, 375 and 377 do (before 1.49.2 only exactly equal
- * distances tied); R treats distances within `distance.tolerance = 1e-5` as ties. `M` below 1 is an error (R
+ * distances tied; where that rounding exceeds 1e-8 of the range of `x`, as with a common offset near 1e15, only
+ * exactly equal distances tie); R treats distances within `distance.tolerance = 1e-5` as ties. `M` below 1 is an error (R
  * warns and uses 1).
  * @category Causal inference
  * @example
@@ -159,6 +160,11 @@ export function match(tr: readonly (number | string | boolean | null)[], x: read
   for (const v of x) top = Math.max(top, Math.abs(v));
   const unitExp = top > 0 ? Math.floor(Math.log2(top)) : 0;
   const xs = ldexpAll(x, -unitExp);
+  // a rounding error above this is no longer small beside the data (a common offset near 1e15): there only exactly
+  // equal distances tie, as R gives the pairs of such data
+  let low = Infinity, high = -Infinity;
+  for (const v of xs) { low = Math.min(low, v); high = Math.max(high, v); }
+  const negligible = (high - low) * 1e-8;
   let ecaliper: number | null = null;
   let reach = Infinity; // the caliper in the units of xs
   if (caliper !== undefined) {
@@ -195,7 +201,8 @@ export function match(tr: readonly (number | string | boolean | null)[], x: read
       if (d > reach) continue;
       if (pool[j]) continue;
       cand.push({ j, d });
-      error.push(xs[i] === xs[j] ? 0 : ldexp(dataError(x[i]!) + dataError(x[j]!), -unitExp) + subtractionError(xs[i]!, xs[j]!));
+      const e = xs[i] === xs[j] ? 0 : ldexp(dataError(x[i]!) + dataError(x[j]!), -unitExp) + subtractionError(xs[i]!, xs[j]!);
+      error.push(e <= negligible ? e : 0);
     }
     if (cand.length < M) {
       ndrops++;
