@@ -35,10 +35,18 @@ describe("glm starts again where the family's start gives no valid step", () => 
   it("sqrt link: a restarted fit that stops at a mean of 0 is short of the maximum, so the error stays", () => {
     const steep = { y: [0, 0, 0, 1, 0, 2, 9, 14, 30, 55], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
     expect(() => glm("y ~ x", steep, { family: "poisson", link: "sqrt" })).toThrow(/no valid set of coefficients/);
-    // identity: the maximum has a mean of 0 at x = 1, that is y ~ 0 + I(x - 1)
-    const f = glm("y ~ x", steep, { family: "poisson", link: "identity" });
-    const b = steep.y.reduce((a, v) => a + v) / steep.x.reduce((a, v) => a + v - 1, 0);
-    const dev = 2 * steep.y.reduce((a, v, i) => a + (v > 0 ? v * Math.log(v / (b * (steep.x[i]! - 1))) : 0), 0);
-    expect(f.deviance).toBeCloseTo(dev, 5);
+    // identity: the maximum has a mean of 0 at x = 1, at the edge of the range, where the steps are halved: the error
+    expect(() => glm("y ~ x", steep, { family: "poisson", link: "identity" })).toThrow(/no valid set of coefficients/);
+  });
+  it("binomial, identity link: never a fit short of the maximum, whatever the order of the rows (review 7, O1)", () => {
+    const x = [7, 4, 4, 5, 3, 7, 5, 6, 9, 4, 5, 8, 7, 6, 4, 7, 9, 7, 4, 1, 5, 10, 2, 1];
+    const g = [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1];
+    const y = [1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0];
+    const opt = { family: "binomial", link: "identity" } as const;
+    for (const d of [{ x, g, y }, { x: [...x].reverse(), g: [...g].reverse(), y: [...y].reverse() }, { x: x.map((v) => v - 5), g, y }]) {
+      let deviance: number | undefined;
+      try { deviance = glm("y ~ x + g", d, opt).deviance; } catch (e) { expect(String(e)).toMatch(/no valid set of coefficients/); }
+      if (deviance !== undefined) expect(deviance).toBeCloseTo(21.6236, 3);
+    }
   });
 });

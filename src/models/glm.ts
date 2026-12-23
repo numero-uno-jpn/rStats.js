@@ -98,7 +98,8 @@ export interface GlmOptions extends NaActionOptions {
   /**
    * Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step
    * from them leaves the range of the link (R's error "no valid set of coefficients has been found"), it starts again
-   * from the constant linear predictor of the intercept-only fit.
+   * from the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum
+   * inside the range (often with binomial and the identity link).
    */
   start?: Sample;
   /** Convergence tolerance on the relative change of the deviance (R's `glm.control(epsilon)`). Default `1e-8`. */
@@ -292,6 +293,8 @@ export interface IrlsFit {
   iter: number;
   converged: boolean;
   boundary: boolean;
+  /** Whether the last step was halved: the fit may then have stopped short of the maximum */
+  halved?: boolean;
   rank: number;
   qr: QR | undefined;
   /** Rows used in the last least squares step */
@@ -473,6 +476,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     let dev = devPrevious;
     let converged = false;
     let boundary = false;
+    let halved = false;
     let iter = 0;
     let coef = new Array<number>(p).fill(0);
     let q: QR | undefined;
@@ -519,6 +523,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       }
       coef = b.map((v) => (Number.isNaN(v) ? 0 : v));
       boundary = false;
+      halved = false;
       const etaBefore = eta;
       eta = linearPredictor(x, coef, offset);
       mu = eta.map((e) => fam.linkinv(e));
@@ -530,6 +535,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         while (!Number.isFinite(dev)) {
           if (halvings >= maxit) throw new Error("inner loop 1; cannot correct step size");
           halvings++;
+          halved = true;
           coef = coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
           mu = eta.map((e) => fam.linkinv(e));
@@ -544,6 +550,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         while (!allOk(eta, mu)) {
           if (halvings >= maxit) throw new Error("inner loop 2; cannot correct step size");
           halvings++;
+          halved = true;
           coef = coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
           mu = eta.map((e) => fam.linkinv(e));
@@ -568,6 +575,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         let halvings = 0;
         while ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise && halvings < maxit) {
           halvings++;
+          halved = true;
           coef = coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
           mu = eta.map((e) => fam.linkinv(e));
@@ -636,6 +644,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       iter,
       converged,
       boundary,
+      halved,
       rank,
       qr: q,
       used,
@@ -680,15 +689,6 @@ function constantStart(input: IrlsInput): number[] | undefined {
     return undefined;
   }
 }
-
-/**
- * Whether halved steps stop short of the maximum at a mean of 0: under the links mu^p, p > 0, whose working weights
- * (mu^(2 a - v), with d mu/d eta = c mu^a and the variance mu^v) stay finite there, as the sqrt link of the poisson.
- * Where they grow without bound the next step keeps the row at 0 and moves along the boundary to the maximum
- * (checked against a search, experiments/review4/fuzz5k/glm-restart.mjs: with sqrt 73 of 94 fits at the boundary were
- * short of it, by up to 15 % of the deviance; none of 311 with the other links)
- */
-const stalls = (fam: Family): boolean => fam.muPower !== undefined && fam.muPower.a < 1 && 2 * fam.muPower.a - (fam.varPower ?? 1) >= 0;
 
 /** Fits a model from its stored data, with the columns `cols` of the model matrix (all by default) */
 export function refit(
@@ -744,7 +744,10 @@ export function refit(
     } catch {
       throw e;
     }
-    if (fit.boundary && stalls(fam)) throw e;
+    // only a maximum that a full scoring step confirmed. Where the steps are halved to stay in the range of the link the
+    // fit can settle at the edge short of the maximum (binomial with identity: 25 % of the restarted fits, poisson with
+    // sqrt: 78 % of those at the edge), and the answer would depend on the order of the rows (1.49.2, review 7)
+    if (!fit.converged || fit.halved) throw e;
     again.list.forEach((m) => warnings.add(m));
   }
   finalWarnings(fit, fam, warnings, cols.length === 0);

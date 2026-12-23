@@ -12,3 +12,11 @@ start alike.
    the halved steps stall. There the error stays (`stalls`).
 3. glmNb: identity now returns the maximum (search: 2 log L -52.928288); sqrt keeps the error (first version: -49.62, the search -47.08).
 4. Tests of glmer, glmerAnova and glmerSummary asked for a TypeError for `null` options: turned to the rule of 549e401bb (null is no options).
+
+5. Review 7 (O1-O3): `stalls` looked only at the link and at the last iteration's `boundary` flag. Binomial with identity: 25-28 % of
+   the restarted fits short of the maximum, log 5-6 %, and the answer changed with the order of the rows. Now a restarted fit is
+   returned only when it converged and its last step was a full scoring step (`halved`), whatever the link; `stalls` is gone.
+   Independent search again (7 families and links): 529 restarted fits, all at the maximum; the error stays for 514 of 521 binomial
+   identity, 588 of 855 log, 264 of 725 poisson identity, 38 of 45 sqrt, 68 of 392 Gamma identity, 0 of Gamma and
+   inverse.gaussian with their own links. Fits that 1.49.1 returned: unchanged.
+6. O8 (moderatedMediation, an offset of X and a missing moderator) and O9 (pAdjust(p, null, "BH")).

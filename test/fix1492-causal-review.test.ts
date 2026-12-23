@@ -29,6 +29,14 @@ describe("moderatedMediation, method monteCarlo", () => {
     expect(b.indirectHigh.estimate).toBeCloseTo(a.indirectHigh.estimate, 10);
   });
 
+  it("an offset of the treatment in a model without the moderator: a missing moderator does not matter there", () => {
+    const W: (number | null)[] = Wn.map((w, i) => w + (i % 5) / 10), all = run(W, "M ~ X + offset(0.2*X)", "Y ~ X + M*W", { wLow: 0, wHigh: 1 });
+    W[0] = null;
+    const one = run(W, "M ~ X + offset(0.2*X)", "Y ~ X + M*W", { wLow: 0, wHigh: 1 });
+    expect(Math.abs(all.indirectHigh.estimate)).toBeGreaterThan(0.3);
+    expect(Math.abs(one.indirectHigh.estimate - all.indirectHigh.estimate)).toBeLessThan(0.1);
+  });
+
   it("a term the formulas of the form leave out is an error", () => {
     expect(() => run(Wn, "M ~ X*W", "Y ~ X*M + M*W + X*W")).toThrow(/X:M.*method "mediate"/);
     expect(() => run(Wn, "M ~ X*W", "Y ~ X*W + M*W + I(M^2)")).toThrow(/I\(M\^2\)/);

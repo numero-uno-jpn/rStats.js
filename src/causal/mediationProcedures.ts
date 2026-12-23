@@ -532,10 +532,12 @@ function effectAt(functions: EffectModel, columns: readonly ModelColumn[], varia
     const terms = effect.ok ? [...effect.curved, ...effect.proportions.keys()] : effect.terms;
     throw new RangeError(`method "monteCarlo" does not take the term '${labelOf(functions, terms[0])}' of the ${model} model (its effects would be left out); use method "mediate"`);
   };
-  if (!effect.ok || effect.curved.length > 0 || !isNumeric(functions, moderator)) return refuse();
+  // (a model that does not read the moderator has one effect for all its values, also where it is missing in a row)
+  const reads = functions.parts.some((_, k) => readsOf(functions, k).includes(moderator));
+  if (!effect.ok || effect.curved.length > 0 || (reads && !isNumeric(functions, moderator))) return refuse();
   const changing = [...products, ...effect.proportions.keys()].filter((k) => functions.kept.includes(k) || k === functions.offset);
   return new Map(at.map((w) => {
-    const weights = effectWeights(functions, j, changing, { [moderator]: w }) ?? refuse();
+    const weights = effectWeights(functions, j, changing, reads ? { [moderator]: w } : {}) ?? refuse();
     return [w, { coefficients: functions.kept.map((k) => weights[k]!), offset: functions.offset < 0 ? 0 : weights[functions.offset]! }];
   }));
 }
