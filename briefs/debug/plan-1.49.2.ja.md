@@ -87,3 +87,8 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - D2 = C2 の残り + メタ分析の追加 + C1 の残り (rq など)。fix1492d で 12-23 開始。
 - **塊 E (12-23): 済み** (dev/fix-1.49.2-e)。代表例の結果を format・format full・report に通した 2,226 件の文面を 1.49.1 と比べ、59 件が変わった。私が見つけて直した 2 点: coxph・coxZph の p 値の見出しが "p" になっていた、rmaMv の分散成分の表が崩れていた。未了: コードページ 437・850 (TextDecoder に無い)、ordinalProbData の at の知らない名前 (G へ)。
   - ほかの塊へ: survdiff の rho・metagen の seTE = 0 の理由 → D2 に依頼済み。forecast の level [0.95] → C4 に依頼済み。手引き 12 章 13 節の「lm and glm」の文 → 文書の仕上げで。
+- **塊 C4・F1 (12-23): 済み**、dev/fix-1.49.2-b に統合。代表例などの 7,679 件で、1.49.1 との違いは epiSssupc (B2) と rlm の丸め (C1) だけ。
+  - 私の判断: mjca の rowdist・rowinertia はカイ二乗距離に直した (R の ca と違う。total と合う)。lda の tol は今のまま (差異に記録)。classIntervals の fixed は R と同じまま (警告が出る)。Cpm の自由度は SAS・qcc と同じまま。loess で局所の点が無いときは NaN + 警告 (警告の目録と 7 言語の訳が要る)。
+  - デモの ROC の例は、Obuchowski の分散が R と違うので DeLong の分散に替えた。
+  - 最後にまとめて: fuzzCoverage の因子の表、spec の rpareto の a・b の説明 (8 言語で形と尺度が逆)、timeseries の locales の古い文、generated の作り直し。
+- F2 を fix1492f で 12-23 開始。
