@@ -1,0 +1,9 @@
+[
+ {"item":"R1","severity":"high","area":"regression","en":"clmConfint took 10 s to minutes with the same factor in scale and nominal"},
+ {"item":"R2","severity":"medium","area":"regression","en":"clmConfint took up to more than 18 s with a scale covariate far from 0"},
+ {"item":"R3","severity":"medium","area":"regression","en":"rq standard errors, intervals and tests wrong with the square of a covariate near 1e8 or in epoch seconds"},
+ {"item":"R4","severity":"medium","area":"regression","en":"clmConfint profile limits without the likelihood ratio of the level where the profile jumps at 0"},
+ {"item":"R5","severity":"medium","area":"regression","en":"clmConfint gave a finite limit where the profile levels off below the level"},
+ {"item":"R6","severity":"low","area":"regression","en":"rqSummary rank limits of tied data changed with the sign of a covariate or of the response"},
+ {"item":"R8","severity":"medium","area":"mixed","en":"clmm with a random slope stopped at a lower maximum for some origins of the covariate"}
+]

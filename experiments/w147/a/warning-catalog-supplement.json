@@ -1,5 +1,5 @@
 {
-  "recordCount": 166,
+  "recordCount": 168,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1817,6 +1817,31 @@
         "models.clm.profile-lower-limit-not-followed"
       ],
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 1979,
+      "function": "clmConfint",
+      "kind": "template",
+      "text": "jumps at the",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clm.profile-upper-limit-jump",
+        "models.clm.profile-lower-limit-jump"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492/Q11)."
+    },
+    {
+      "file": "src/models/rq.ts",
+      "line": 1125,
+      "function": "rqSummary",
+      "kind": "literal",
+      "text": "the columns of the design cannot be told apart in double precision: no standard errors or limits",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.rq.columns-alike"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492/Q11)."
     },
     {
       "file": "src/models/clmm.ts",

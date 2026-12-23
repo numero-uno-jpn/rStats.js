@@ -1,0 +1,5 @@
+- `clmConfint`: profile limits took 10 s to minutes when the same factor is in `scale` and `nominal`, or with a scale covariate far from 0 (years, dates). They take well under a second.
+- `clmConfint`: some limits did not have the likelihood ratio of the level (a finite limit where the profile levels off, or one beyond a jump at 0). A limit has it now, or is infinite, at the jump or `NaN`, each with a warning.
+- `rq`: standard errors, prediction intervals, rank limits and `rqAnova` with the square of a covariate very far from its spread (x = 1e8 + 0..20, times in seconds). They are those of the centred covariate; where double precision no longer holds the square, `NaN` with a warning.
+- `rqSummary` (`se: "rank"`): limits of tied data no longer change when the sign of a covariate changes, and nearly always mirror when that of the response does.
+- `clmm` with a random slope: could stop at a lower maximum, depending on the origin of the covariate, when a variance or correlation is at its bound.

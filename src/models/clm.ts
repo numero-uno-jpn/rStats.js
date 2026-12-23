@@ -28,7 +28,7 @@ import { dataRowCount } from "./inputRows.js";
 import { fullDummyMatrix, lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
 import {
   CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
-  linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, thresholdStructure,
+  linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, scaleInThresholds, steadyNewton, thresholdsInScale, thresholdStructure,
   type ClmEvaluation, type ClmLink, type ClmProblem, type ClmThreshold,
   type NewtonResult,
 } from "./clmCore.js";
@@ -1665,7 +1665,7 @@ function profileFit(s: ClmState, evaluate: (psi: readonly number[]) => ClmEvalua
 }
 
 /** Did a search of the profile end away from its maximum: no step went up and the gradient (per case) is not small */
-const stopsShort = (r: NewtonResult, free: (j: number) => boolean = () => true): boolean =>
+const stopsShort = (r: NewtonResult, free: (j: number) => boolean): boolean =>
   r.status !== 0 && r.evaluation.gradient.some((v, j) => free(j) && !(Math.abs(v) < 1e-5));
 
 /**
@@ -1687,7 +1687,7 @@ function heldProblem(s: ClmState, r: number | undefined, t: number | undefined):
   const rest = centre.filter((_, k) => k !== t).map((c, k) => c - centre[t!]! * held.ratio[k]!);
   const sCentre = rest.map((_, k) => rest.reduce((acc, c, j) => acc + c * held.T[j]![k]!, 0));
   return {
-    at: (b) => ({ ...p, S: held.X, sCentre, scaleOffset: p.scaleOffset.map((o, i) => o + held.unit[i]! * b), offset: p.offset.map((o) => (o === 0 ? 0 : o * Math.exp(-own * b))) }),
+    at: (b) => ({ ...p, S: held.X, sCentre, scaleOffset: p.scaleOffset.map((o, i) => o + held.unit[i]! * b), offsetLog: (p.offsetLog ?? 0) - own * b }),
     start: (psi) => [...psi.slice(0, nA + pX), ...held.of(psi.slice(nA + pX))],
   };
 }
@@ -1696,6 +1696,10 @@ function heldProblem(s: ClmState, r: number | undefined, t: number | undefined):
  * Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the
  * likelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.
  * R interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.
+ *
+ * A profile limit is infinite where the profile levels off below the level (a warning says so), and `NaN` with a warning
+ * where the maximum with the coefficient held could not be found. A scale coefficient whose profile jumps past the level at 0
+ * (a covariate that has values of 0) has its limit at the jump, with a warning.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options The method, level and coefficients.
@@ -1744,143 +1748,243 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
     return inheritUsage({ rows: cand.map((c) => c.label), columns, values: cand.map((c) => [est[c.k]! - z * se[c.k]!, est[c.k]! + z * se[c.k]!]), warnings: [] }, [fit]);
   }
   const warnings: string[] = [];
-  // (limits that could not be followed on the coordinates of an ordinary fit are found again on orthogonal ones)
+  // (the limits of an ordinary fit that its plain search does not find, and those of the others, are `steadyLimits`')
   const own = conditionedState(fit, s);
-  let robust: ClmState | undefined = own === s ? undefined : own;
+  const ordinary = own === s && s.centred === undefined && s.basis === undefined;
   const values = cand.map((c) => {
-    if (robust === undefined || own === s) {
-      const direct = profileLimits(s, c, z, false);
-      if (direct.limits !== undefined) { warnings.push(...direct.warnings); return direct.limits; }
-      robust ??= conditionedState(fit, s, true);
+    if (ordinary) {
+      const direct = profileLimits(s, c, z);
+      if (direct !== undefined) { warnings.push(...direct.warnings); return direct.limits; }
     }
-    const r = profileLimits(robust, c, z, true);
+    const r = steadyLimits(own, c, z);
     warnings.push(...r.warnings);
-    return r.limits!;
+    return r.limits;
   });
   return inheritUsage(reported("clmConfint", { rows: cand.map((c) => c.label), columns, values, warnings: [...new Set(warnings)] }), [fit]);
 }
 
+/** The search for a limit ran into something that `steadyLimits` deals with */
+class NotOrdinary extends Error {}
+
 /**
- * The profile likelihood limits of the coefficient `c.k`, the points where the likelihood-ratio statistic is z^2. With
- * `follow`, the others start where the covariance at the maximum takes them, points out of reach are gone to by way of the
- * middle, and a limit that cannot be found is NaN with a warning. Without, the limits are undefined where a search failed
+ * The profile likelihood limits of the coefficient `c.k`, the points where the likelihood-ratio statistic is z^2, on the
+ * coordinates of an ordinary fit. Undefined as soon as a search ends short of its maximum, a point has no likelihood, or
+ * a limit lies many standard errors away (the likelihood may level off below the limit there): `steadyLimits` finds them
  */
-function profileLimits(s: ClmState, c: { k: number; label: string }, z: number, follows: boolean): { limits?: number[]; warnings: string[] } {
+function profileLimits(s: ClmState, c: { k: number; label: string }, z: number): { limits: number[]; warnings: string[] } | undefined {
   const warnings: string[] = [];
-  let failed = false;
-  const nll0 = s.centred === undefined ? clmEvaluate(s.problem, s.psi, false).value : clmEvaluate(s.centred.problem, s.centred.psi, false).value;
-  const wScale = 2 ** s.wExp;
-  const { nA: before, pX: slopes } = clmSizes(s.problem);
-  const limits = ((): number[] => {
-    // in the fit's coordinates the location and scale parameters are R's times 2^e (M is the identity there)
-    const k = c.k;
-    // (with centred scale covariates: a scale coefficient is the same there; a location coefficient beta = exp(kappa)
-    // beta' is held at b by taking b x as an offset, its column left out)
-    const cs = s.centred, asOffset = cs !== undefined && k < before + slopes, own = cs !== undefined && !asOffset;
-    // (on a basis of nearly collinear columns: the coefficient is a combination of the basis's, held by an offset)
-    const slope = k - before, scaleRow = own ? cs.T?.[slope - slopes] : undefined;
-    const onBasis = scaleRow !== undefined || (s.basis !== undefined && k >= before && k < before + slopes);
-    const zetaHat = own ? cs.psi.slice(before + slopes) : [], vZeta = own ? cs.vInternal.slice(before + slopes).map((r) => r.slice(before + slopes)) : [];
-    const hat = scaleRow !== undefined ? scaleRow.reduce((acc, v, j) => acc + v * zetaHat[j]!, 0) : onBasis ? s.M[k]!.reduce((acc, v, j) => (v === 0 ? acc : acc + v * s.psi[j]!), 0)
-      : own ? cs.psi[k]! : s.psi[k]!;
-    const seInt = Math.sqrt(scaleRow !== undefined ? quadForm(scaleRow, vZeta) : onBasis ? s.cov[k]![k]! : own ? cs.vInternal[k]![k]! : s.vInternal[k]![k]!);
-    const exp = own ? cs.sExp[k - before - slopes]! : s.exps[k]!;
-    if (!Number.isFinite(seInt)) return [NaN, NaN];
-    const heldAt = onBasis ? heldProblem(s, scaleRow === undefined ? slope : undefined, scaleRow === undefined ? undefined : slope - slopes) : undefined;
-    const from = heldAt === undefined ? (cs === undefined ? s.psi : cs.psi) : heldAt.start(cs?.psi ?? s.psi);
-    let warm = from.slice();
-    // where the others go with the coefficient, by the covariance at the maximum: a coefficient at the origin of a far
-    // covariate has a standard error of many times its size, and the others must follow it to have a likelihood at all
-    const follow = !follows && cs === undefined && heldAt === undefined ? undefined : ((): number[] => {
-      const V = cs?.vInternal ?? s.vInternal, at = before + slopes, m = new Array<number>(V.length).fill(0);
-      if (scaleRow !== undefined) scaleRow.forEach((v, j) => { m[at + j] = v; });
-      else if (own) m[k] = 1;
-      else {
-        s.M[k]!.forEach((v, j) => { m[j] = v; });
-        if (cs !== undefined) {
-          const c = cs.problem.sCentre!, f = Math.exp(c.reduce((acc, v, t) => acc + v * cs.psi[at + t]!, 0));
-          for (let j = 0; j < at; j++) m[j] = f * m[j]!;
-          c.forEach((v, t) => { m[at + t] = hat * v; });
+  const nll0 = clmEvaluate(s.problem, s.psi, false).value, wScale = 2 ** s.wExp;
+  // in the fit's coordinates the location and scale parameters are R's times 2^e (M is the identity there)
+  const k = c.k, hat = s.psi[k]!, seInt = Math.sqrt(s.vInternal[k]![k]!);
+  if (!Number.isFinite(seInt)) return { limits: [NaN, NaN], warnings };
+  let warm = s.psi.slice();
+  const evaluate = memoizeVector((p) => clmEvaluate(s.problem, p));
+  // (beyond this a scale coefficient takes the digits of the thresholds away: a part of the scale of e^12)
+  const { nA, pX } = clmSizes(s.problem), farthest = k < nA + pX ? Infinity : 12 / maxOf(s.problem.S.map((r) => Math.abs(r[k - nA - pX]!)));
+  const root = (b: number): number => {
+    if (Math.abs(b) > farthest) throw new NotOrdinary();
+    const r = profileFit(s, evaluate, k, b, warm);
+    if (stopsShort(r, (j) => j !== k)) throw new NotOrdinary();
+    warm = r.psi;
+    return Math.sign(b - hat) * Math.sqrt(Math.max(0, 2 * (r.evaluation.value - nll0) * wScale));
+  };
+  const limit = (dir: 1 | -1): number => {
+    warm = s.psi.slice();
+    let lo = hat, step = seInt * z, hi = hat + dir * step, fhi = root(hi);
+    for (let t = 0; Math.abs(fhi) < z; t++) {
+      if (t === 5) throw new NotOrdinary();
+      lo = hi; step *= 2; hi = hat + dir * step;
+      fhi = root(hi);
+    }
+    if (Number.isNaN(fhi)) throw new NotOrdinary();
+    warm = s.psi.slice();
+    return uniroot((b) => root(b) - dir * z, Math.min(lo, hi), Math.max(lo, hi), { tol: 1e-12 * Math.max(1, Math.abs(hat), Math.abs(step)) });
+  };
+  try {
+    return { limits: [limit(-1), limit(1)].map((v) => ldexp(v, -s.exps[k]!)), warnings };
+  } catch {
+    return undefined;
+  }
+}
+
+/** The number b as a problem's offset x b (with o) in the units of its largest value, whose log goes to `offsetLog` */
+const offsetInUnits = (p: ClmProblem): ClmProblem => {
+  const size = p.offset.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  if (p.sCentre === undefined || !(size > 0) || !Number.isFinite(size)) return p;
+  return { ...p, offset: p.offset.map((v) => v / size), offsetLog: (p.offsetLog ?? 0) + Math.log(size) };
+};
+
+/**
+ * As `profileLimits`, for any fit: covariates far from 0, columns on a basis, a scale of which a group's part runs to 0
+ * or infinity as the coefficient moves. The thresholds are taken in units of the parts of the scale that the nominal
+ * effects share, a slope of a fit with centred scale covariates (that at the covariates' 0, which can be anything from
+ * 1e-200 to 1e200) is moved on the log scale, and the search is `steadyNewton`'s. A statistic that levels off below z^2
+ * has an infinite limit; one that jumps over z^2 (at a slope of 0, where the scale of a group can follow the slope to 0
+ * on one side only) has its limit at the jump; both with a warning, as a limit of NaN where the search failed
+ */
+function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number): { limits: number[]; warnings: string[] } {
+  const warnings: string[] = [];
+  const cs = s.centred, base = cs?.problem ?? s.problem, psi0 = cs?.psi ?? s.psi, V = cs?.vInternal ?? s.vInternal;
+  const nll0 = clmEvaluate(base, psi0, false).value, wScale = 2 ** s.wExp;
+  const { nA, pX, pS } = clmSizes(base), at = nA + pX, k = c.k, ofScale = k >= at, t = k - at;
+  // the coefficient as m'psi at the estimates (on a basis a combination; with centred scale covariates a location
+  // coefficient is exp(kappa) times that of the fit's coordinates)
+  const m = new Array<number>(psi0.length).fill(0), centre = base.sCentre;
+  let hat: number, inLog = false, underflow = false;
+  const scaleRow = ofScale ? cs?.T?.[t] : undefined;
+  if (ofScale) {
+    if (scaleRow !== undefined) scaleRow.forEach((v, j) => { m[at + j] = v; });
+    else m[k] = 1;
+    hat = dotOf(m, psi0);
+  } else {
+    s.M[k]!.forEach((v, j) => { if (j < at) m[j] = v; });
+    const within = dotOf(m, psi0), kappa = centre === undefined ? 0 : centre.reduce((acc, v, j) => acc + v * psi0[at + j]!, 0);
+    hat = Math.exp(kappa) * within;
+    // (then by its log, m that of the log's derivative: its variance is not one of numbers near 1e-300)
+    inLog = centre !== undefined && hat !== 0 && Number.isFinite(hat);
+    underflow = hat === 0 && within !== 0;
+    if (inLog) m.forEach((v, j) => { m[j] = v / within; });
+    if (inLog) centre!.forEach((v, j) => { m[at + j] = v; });
+  }
+  const Vm = V.map((r) => dotOf(r, m)), size = dotOf(m, Vm), exp = ofScale && cs !== undefined ? cs.sExp[t]! : s.exps[k]!;
+  const se = Math.sqrt(size) * (inLog ? Math.abs(hat) : 1);
+  if (!(se > 0) || !Number.isFinite(se) || !Number.isFinite(hat) || underflow || (inLog && !(Math.abs(hat) > 1e-290 && Math.abs(hat) < 1e290))) {
+    return { limits: [NaN, NaN], warnings: ["lower", "upper"].map((side) => `the profile of ${c.label} could not be followed to the ${side} limit`) };
+  }
+  // where the others go with the coefficient (or its log), by the covariance
+  const follow = Vm.map((v) => v / size), sameSide = (a: number, b: number): boolean => Math.sign(a) * Math.sign(b) > 0;
+  const along = (b: number): number[] => psi0.map((v, j) => v + (!inLog ? b - hat : sameSide(b, hat) ? Math.log(b / hat) : 0) * follow[j]!);
+
+  // the problem with the coefficient held: by an offset, its column left out, or (a scale coefficient of its own) fixed
+  const fixed = ofScale && scaleRow === undefined ? k : undefined;
+  const heldAt = fixed !== undefined ? { at: () => base, start: (psi: readonly number[]) => psi.slice() } : heldProblem(s, ofScale ? undefined : k - nA, ofScale ? t : undefined);
+  const flags = scaleInThresholds(heldAt.at(hat));
+  const problemAt = (b: number): ClmProblem => ({ ...offsetInUnits(heldAt.at(b)), inThresholds: flags });
+  const pin = (psi: number[], b: number): number[] => { if (fixed !== undefined) psi[fixed] = b; return psi; };
+  const start0 = thresholdsInScale(problemAt(hat), heldAt.start(psi0));
+  const sizesOf = clmSizes(problemAt(hat)), scaleAt = sizesOf.nA + sizesOf.pX;
+  const heldCentre = problemAt(hat).sCentre;
+  const columnSize = Array.from({ length: sizesOf.pS }, (_, j) => maxOf(problemAt(hat).S.map((r) => Math.abs(r[j]! + (heldCentre?.[j] ?? 0)))));
+
+  interface Point { b: number; value: number; psi: number[]; short: boolean }
+  // the points found, in order of b: a search starts from its neighbours among them
+  const seen: Point[] = [{ b: hat, value: nll0, psi: start0, short: false }];
+  /** Where a scale follows the slope from that at a point to b, or the slopes follow the scale */
+  const moved = (b: number, from: Point): number[][] => {
+    const out: number[][] = [], slope = (j: number): boolean => j >= sizesOf.nA && j < scaleAt;
+    if (!ofScale && sameSide(b, from.b)) {
+      const ratio = b / from.b, by = Math.log(ratio);
+      if (centre !== undefined) {
+        const norm = dotOf(centre, centre);
+        if (norm > 0) out.push(from.psi.map((v, j) => (j >= scaleAt ? v + (by * centre[j - scaleAt]!) / norm : v)));
+      }
+      flags.forEach((f, l) => {
+        const d = by / columnSize[l]!, slopes = Math.exp(-(heldCentre?.[l] ?? 0) * d);
+        // (the other slopes as they are, or following too)
+        if (f) for (const others of sizesOf.pX > 0 && ratio < 1 ? [1, ratio] : [1]) {
+          out.push(from.psi.map((v, j) => (j === scaleAt + l ? v + d : slope(j) ? v * slopes * others : v)));
         }
-      }
-      const Vm = V.map((r) => dotOf(r, m)), size = dotOf(m, Vm);
-      return Vm.map((v) => v / size);
-    })();
-    const evaluate = memoizeVector((p) => clmEvaluate(cs === undefined ? s.problem : cs.problem, p));
-    const constrained = (b: number): { value: number; psi: number[]; short: boolean } => {
-      const near = follow === undefined ? undefined : (cs?.psi ?? s.psi).map((v, j) => v + (b - hat) * follow[j]!);
-      /** The better of the two starts */
-      const startOf = (problem: ClmProblem, a: number[], b: number[]): number[] =>
-        (clmEvaluate(problem, a, false).value <= clmEvaluate(problem, b, false).value ? a : b);
-      if (heldAt !== undefined) {
-        const problem = heldAt.at(b);
-        const r = newtonFit((v) => clmEvaluate(problem, v), startOf(problem, heldAt.start(near!), warm), { ridge: ldexp(1, -s.wExp) });
-        return { value: r.evaluation.value, psi: r.psi, short: stopsShort(r) };
-      }
-      if (cs === undefined || !asOffset) {
-        const r = profileFit(s, evaluate, k, b, near === undefined ? warm : startOf(cs?.problem ?? s.problem, near, warm.map((v, j) => (j === k ? b : v))));
-        return { value: r.evaluation.value, psi: r.psi, short: stopsShort(r, (j) => j !== k) };
-      }
-      const p = cs.problem, r0 = k - before;
-      const held: ClmProblem = { ...p, X: p.X.map((r) => r.filter((_, j) => j !== r0)), offset: p.offset.map((o, i) => o + p.X[i]![r0]! * b) };
-      const less = (v: readonly number[]): number[] => v.filter((_, j) => j !== k);
-      const r = newtonFit((v) => clmEvaluate(held, v), startOf(held, less(near!), less(warm)), { ridge: ldexp(1, -s.wExp) });
-      return { value: r.evaluation.value, psi: [...r.psi.slice(0, k), 0, ...r.psi.slice(k)], short: stopsShort(r) };
-    };
-    // (a value too far from the last one for its start to have a likelihood: by way of the middle)
-    let last = hat;
-    const reach = (b: number, depth = 0): { value: number; psi: number[] } => {
-      try {
-        const r = constrained(b);
-        if (r.short) {
-          if (follows && depth < 6 && Math.abs(b - last) > 1e-9 * Math.abs(b - hat)) throw new RangeError("the search stopped short of the maximum");
-          failed = true;
-        }
-        warm = r.psi;
-        last = b;
-        return r;
-      } catch (e) {
-        if (depth >= 6 || (cs === undefined && !follows)) throw e;
-        reach(last / 2 + b / 2, depth + 1);
-        return reach(b, depth + 1);
-      }
-    };
-    const root = (b: number): number => {
-      const r = reach(b);
-      const lr = Math.max(0, 2 * (r.value - nll0) * wScale);
-      return Math.sign(b - hat) * Math.sqrt(lr);
-    };
-    const limit = (dir: 1 | -1): number => {
-      warm = from.slice();
-      last = hat;
-      let lo = hat, step = seInt * z;
-      let hi = hat + dir * step;
-      let fhi = root(hi);
-      for (let t = 0; t < 60 && Math.abs(fhi) < z; t++) {
-        lo = hi; step *= 2; hi = hat + dir * step;
-        try { fhi = root(hi); } catch { fhi = NaN; failed = true; break; }
-        if (!Number.isFinite(fhi)) break;
-      }
-      if (!(Math.abs(fhi) >= z)) { warnings.push(`the profile of ${c.label} does not reach the ${dir > 0 ? "upper" : "lower"} limit`); return dir * Infinity; }
-      warm = from.slice();
-      last = hat;
-      const r = uniroot((b) => root(b) - dir * z, Math.min(lo, hi), Math.max(lo, hi), { tol: 1e-12 * Math.max(1, Math.abs(hat), Math.abs(step)) });
-      return r;
-    };
-    // (with a scale covariate at 2000 a location coefficient, that at its value 0, can be anything from 1e-60 to 1e60: a
-    // profile that cannot be followed there leaves the other coefficients their limits)
-    const tried = (dir: 1 | -1): number => {
-      try { return limit(dir); } catch (e) {
-        void e;
-        failed = true;
-        warnings.push(`the profile of ${c.label} could not be followed to the ${dir > 0 ? "upper" : "lower"} limit`);
-        return NaN;
-      }
-    };
-    const lims = [tried(-1), tried(1)].map((v) => ldexp(v, -exp));
-    return lims;
-  })();
-  return failed && !follows ? { warnings } : { limits, warnings };
+      });
+    } else if (ofScale && pX > 0) {
+      // (the slopes as small as the smallest scale)
+      const logs = (p: ClmProblem, v: number): number[] => p.scaleOffset.map((o, i) => (fixed === undefined ? o : p.S[i]![t]! * v));
+      const now = logs(problemAt(b), b), then = logs(problemAt(from.b), from.b), least = Math.exp(minOf(now.map((v, i) => v - then[i]!)));
+      if (least < 1) out.push(from.psi.map((v, j) => (slope(j) ? v * least : v)));
+    }
+    return out;
+  };
+  const search = (b: number): Point | undefined => {
+    const problem = problemAt(b), evaluate = (v: readonly number[]): ClmEvaluation => clmEvaluate(problem, v);
+    const above = seen.findIndex((q) => q.b >= b), beside = [seen[above < 0 ? seen.length - 1 : above], seen[above - 1]].filter((q) => q !== undefined);
+    const starts = [...beside.map((q) => q.psi.slice()), thresholdsInScale(problem, heldAt.start(along(b))), ...beside.filter((q) => q.b !== b).flatMap((q) => moved(b, q))]
+      .map((v) => pin(v, b)).map((v) => ({ v, value: v.some((x) => !Number.isFinite(x)) ? Infinity : clmEvaluate(problem, v, false).value }))
+      .filter((v) => Number.isFinite(v.value)).sort((x, y) => x.value - y.value);
+    // (between two close points of one maximum there is no other to look for)
+    const close = beside.length === 2 && Math.abs(beside[0]!.value - beside[1]!.value) < 1e-2 && beside[0]!.psi.every((v, j) => Math.abs(v - beside[1]!.psi[j]!) < 1e-2 * Math.max(1, Math.abs(v)));
+    let best: Point | undefined;
+    for (const start of starts) {
+      // (a start far below another's end leads nowhere)
+      if (best !== undefined && !best.short && start.value > 10 * best.value + 100) break;
+      const r = steadyNewton(evaluate, start.v, fixed);
+      const got = { b, value: r.evaluation.value, psi: r.psi, short: r.status !== 0 };
+      if (best === undefined || (best.short && !got.short) || (best.short === got.short && got.value < best.value)) best = got;
+      if (close && !got.short) break;
+    }
+    if (best !== undefined) seen.splice(above < 0 ? seen.length : above, seen[above]?.b === b ? 1 : 0, best);
+    return best;
+  };
+  /** (a value too far from the others for its start to have a likelihood: by way of the middle) */
+  const reach = (b: number, depth = 0): Point | undefined => {
+    const got = search(b);
+    if (got !== undefined || depth === 8) return got;
+    const from = seen.reduce((m, q) => (Math.abs(q.b - b) < Math.abs(m - b) ? q.b : m), hat);
+    const middle = sameSide(from, b) && Math.abs(Math.log(b / from)) > 2 ? Math.sign(b) * Math.sqrt(Math.abs(b)) * Math.sqrt(Math.abs(from)) : from / 2 + b / 2;
+    return middle === from || middle === b || reach(middle, depth + 1) === undefined ? undefined : reach(b, depth + 1);
+  };
+  /** The signed root of the statistic, infinite where there is no likelihood */
+  const root = (b: number): number => {
+    const r = reach(b);
+    return (b < hat ? -1 : 1) * (r === undefined ? Infinity : Math.sqrt(Math.max(0, 2 * (r.value - nll0) * wScale)));
+  };
+
+  /** The root of `f` between a value on this side of the limit and one beyond it */
+  const between = (f: (u: number) => number, inner: number, outer: number, fInner: number, fOuter: number, tol: number): number => {
+    let a = inner, b = outer, fa = fInner, fb = fOuter;
+    for (let i = 0; i < 200 && !Number.isFinite(fb) && Math.abs(b - a) > tol; i++) {
+      const u = a / 2 + b / 2, fu = f(u);
+      if (Number.isFinite(fu) && fu * fa > 0) { a = u; fa = fu; } else { b = u; fb = fu; }
+    }
+    if (!Number.isFinite(fb) || fa * fb > 0) return a;
+    return a < b ? uniroot(f, a, b, { tol, fLower: fa, fUpper: fb }) : uniroot(f, b, a, { tol, fLower: fb, fUpper: fa });
+  };
+  const limit = (dir: 1 | -1): number => {
+    const f = (b: number): number => root(b) - dir * z, beyond = (v: number): boolean => dir * v >= 0;
+    let step = se * z, lo = hat, flo = -dir * z, hi = hat + dir * step, fhi = f(hi), before = NaN, level = 0;
+    for (let i = 0; i < 80 && !beyond(fhi); i++) {
+      // (a statistic that no longer changes over a wide range has levelled off)
+      level = i > 3 && Math.abs(fhi - before) < 1e-9 * z ? level + 1 : 0;
+      before = fhi;
+      if (level === 3) break;
+      const next = hat + dir * step * (i > 30 && centre !== undefined && !ofScale ? 2 ** (i - 30) : 2);
+      if (!Number.isFinite(next)) break;
+      step = Math.abs(next - hat); lo = hi; flo = fhi; hi = next;
+      fhi = f(hi);
+    }
+    if (!beyond(fhi)) return dir * Infinity;
+    let near = lo, far = hi;
+    if (!ofScale && sameSide(near, -far)) {
+      const f0 = f(0);
+      if (beyond(f0)) { far = 0; fhi = f0; } else { near = 0; flo = f0; }
+    }
+    if (!ofScale && (near === 0 || far === 0)) {
+      const other = near === 0 ? far : near;
+      const tiny = Math.sign(other) * Math.max(1e-300, centre === undefined ? 1e-14 * Math.abs(other) : 0);
+      const ft = f(tiny);
+      if (beyond(ft) === (near === 0)) return 0;
+      if (near === 0) { near = tiny; flo = ft; } else { far = tiny; fhi = ft; }
+    }
+    if (sameSide(near, far) && Math.abs(Math.log(far / near)) > 5) {
+      const sign = Math.sign(near);
+      return sign * Math.exp(between((u) => f(sign * Math.exp(u)), Math.log(Math.abs(near)), Math.log(Math.abs(far)), flo, fhi, 1e-13));
+    }
+    return between(f, near, far, flo, fhi, 1e-12 * (ofScale ? Math.max(1, Math.abs(near), Math.abs(far)) : Math.max(Math.abs(near), Math.abs(far))));
+  };
+  const limits = ([-1, 1] as const).map((dir) => {
+    const side = dir > 0 ? "upper" : "lower";
+    const b = limit(dir);
+    if (!Number.isFinite(b)) {
+      warnings.push(`the profile of ${c.label} does not reach the ${side} limit`);
+      return b;
+    }
+    const at = reach(b);
+    if (at === undefined || at.short) {
+      warnings.push(`the profile of ${c.label} could not be followed to the ${side} limit`);
+      return NaN;
+    }
+    if (Math.abs(Math.abs(root(b)) - z) > 1e-5) warnings.push(`the profile of ${c.label} jumps at the ${side} limit`);
+    return ldexp(b, -exp);
+  });
+  return { limits, warnings };
 }
 
 /**
