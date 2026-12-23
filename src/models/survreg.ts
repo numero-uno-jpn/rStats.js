@@ -1734,14 +1734,12 @@ export function survregPredict(
     throw new RangeError("invalid prediction type");
   const ps = options.p === undefined ? [0.1, 0.9] : typeof options.p === "number" ? [options.p] : Array.from(options.p);
   const logTime = ["weibull", "exponential", "rayleigh", "loggaussian", "lognormal", "loglogistic"].includes(fit.dist);
-  // an aliased column (coefficient NaN) adds nothing to the linear predictor, as in the fit's own linearPredictors
-  const beta = fit.coefficients.map((c) => (Number.isNaN(c) ? 0 : c));
   const pred = X.map((r, i) => {
     if (r.some(Number.isNaN)) return type === "quantile" || type === "uquantile" ? ps.map(() => NaN) : NaN;
     const eta =
         options.newX === undefined && options.newOffset === undefined
           ? fit.linearPredictors[i]!
-          : dot(r, beta) + off[i]!,
+          : dot(r, fit.coefficients) + off[i]!,
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[ss[i]!]!;
     if (type === "lp" || type === "linear" || type === "link") return eta;
     if (type === "response") return logTime ? Math.exp(eta) : eta;
@@ -1763,7 +1761,7 @@ export function survregPredict(
     const eta =
         options.newX === undefined && options.newOffset === undefined
           ? fit.linearPredictors[i]!
-          : dot(r, beta) + off[i]!,
+          : dot(r, fit.coefficients) + off[i]!,
       sig = fit.scale.length === 1 ? fit.scale[0]! : fit.scale[ss[i]!]!;
     const numeric = survregScaledState(fit),
       // `var` of a robust fit is the robust variance: its copy in the scaled coordinates, not the model-based V

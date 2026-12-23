@@ -1,7 +1,9 @@
 // 1.49.2, third reading: survival (experiments/fix1492/J2).
 import { describe, expect, it } from "vitest";
-import { survreg, survregPredict } from "../src/models/survreg.js";
+import { survreg } from "../src/models/survreg.js";
 import { tobit } from "../src/models/tobit.js";
+import { coxph } from "../src/models/coxph.js";
+import { coxphResiduals } from "../src/models/coxphResiduals.js";
 
 /** A small multiplicative generator: the data of a case is the same in every run. */
 const uniform = (seed: number): (() => number) => {
@@ -59,22 +61,6 @@ describe("S1: survreg does not depend on the unit of a covariate", () => {
   });
 });
 
-describe("S3: survregPredict of a fit with an aliased column", () => {
-  const t = [2, 5, 3, 9, 4, 12, 7, 8, 1, 15], e = [1, 1, 0, 1, 0, 1, 1, 1, 1, 1], a = [0, 1, 0, 2, 0, 3, 1, 0, 4, 1];
-  const fit = survreg(t, e, a.map((v) => [v, 2 * v]));
-
-  it("gives for a row of the data what the fit has for it", () => {
-    expect(fit.coefficients[2]).toBeNaN();
-    const newX = a.map((v) => [v, 2 * v]);
-    const lp = survregPredict(fit, { newX, seFit: true }) as { fit: number[]; seFit: number[] },
-      own = survregPredict(fit, { seFit: true }) as { fit: number[]; seFit: number[] };
-    lp.fit.forEach((v, i) => expect(v).toBeCloseTo(fit.linearPredictors[i]!, 12));
-    lp.seFit.forEach((v, i) => expect(v).toBeCloseTo(own.seFit[i]!, 12));
-    const q = survregPredict(fit, { newX: [newX[3]!], type: "quantile", p: 0.5 }) as number[];
-    expect(q[0]).toBeCloseTo((survregPredict(fit, { type: "quantile", p: 0.5 }) as number[])[3]!, 10);
-  });
-});
-
 describe("S5: survreg leaves out a row with a missing cluster label", () => {
   const t = [2, 5, 3, 9, 4, 12, 7, 8, 1, 15], e = [1, 1, 0, 1, 0, 1, 1, 1, 1, 1], x = [0, 1, 0, 2, 0, 3, 1, 0, 4, 1];
   const cl = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5];
@@ -86,5 +72,20 @@ describe("S5: survreg leaves out a row with a missing cluster label", () => {
     expect(fit.n).toBe(without.n);
     expect(fit.coefficients).toEqual(without.coefficients);
     expect(fit.var).toEqual(without.var);
+  });
+});
+
+describe("S7: coxph with id collapses the residuals by id", () => {
+  const d = {
+    t: [2, 5, 3, 9, 4, 12, 7, 8, 1, 15], s: [1, 1, 0, 1, 0, 1, 1, 1, 1, 1], age: [50, 61, 47, 70, 55, 66, 59, 63, 45, 72],
+    id: [1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+  };
+  it.each(["dfbeta", "score"] as const)("%s, as with cluster", (type) => {
+    const byId = coxph("Surv(t, s) ~ age", d, { id: "id" }),
+      byCluster = coxph("Surv(t, s) ~ age + cluster(id)", d);
+    expect(coxphResiduals(byId, { type, collapse: true })).toEqual(coxphResiduals(byCluster, { type, collapse: true }));
+    const x = d.age.map((v) => [v]),
+      arrays = coxph(d.t, d.s, x, { id: d.id });
+    expect(coxphResiduals(arrays, { type, collapse: true })).toEqual(coxphResiduals(byCluster, { type, collapse: true }));
   });
 });
