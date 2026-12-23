@@ -573,6 +573,9 @@ export function glmerFixedProfile(fit: GlmerResult, column: number): Profile {
   };
 }
 
+/** The evaluations of the deviance that may fail in the minimisations of a profile's point */
+const PROFILE_FAILURES = 25;
+
 /** The minimisations of a searched point of {@link glmerVarianceProfile}, from the lowest of its starts */
 const VARIANCE_SEARCH = 5;
 
@@ -709,7 +712,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     // instead (θ = 1 in the units of the scaled columns, as lmer's), if the PIRLS succeeds there
     let initialTheta = toScaled(s.theta);
     // (not for a refit from the estimates of a fit, as lme4's refit: glmerFrom)
-    if (!refit) try {
+    // (nor for a point of a profile that has its own starts)
+    if (!refit && minimum?.search !== false && minimum?.held === undefined) try {
       glmerDeviance(sc, initialTheta, undefined, 0);
     } catch (e) {
       // (then from θ' = 1, 1/8 and 1/64 on the diagonals: far from the unit of a covariate, θ = 1 in the units of the
@@ -760,10 +764,20 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
         throw e;
       }
     };
+    let failures = 0;
     /** The minimisation problem of a deviance of x (θ' first) with its analytic gradient */
-    const problemOf = (f: (x: readonly number[]) => { deviance: number; gradient: number[] }, m: number): MinimiserProblem => ({
+    const problemOf = (f: (x: readonly number[]) => { deviance: number; gradient: number[] }, m: number): MinimiserProblem => { 
+      let state: "new" | "started" | "failed" = "new";
+      return {
       evaluate: (x) => {
-        const r = safely(() => f(x));
+        // (a point of a profile where the deviance cannot be evaluated, at the start or often, is given up, not searched
+        // for minutes)
+        const r = minimum !== undefined && (state === "failed" || failures > PROFILE_FAILURES) ? undefined : safely(() => f(x));
+        if (r !== undefined) state = "started";
+        else {
+          failures++;
+          if (state === "new") state = "failed";
+        }
         return r === undefined ? { f: Infinity, g: new Array<number>(m).fill(NaN) } : { f: r.deviance, g: r.gradient };
       },
       diagonal: [...diagonal, ...new Array<boolean>(m - nTheta).fill(false)],
@@ -773,7 +787,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       rejectNonFinite: true,
       failure: OPTIMISATION_FAILED,
       robust: true,
-    });
+    }; };
 
     // nAGQ = 0: d₀(θ). For nAGQ ≥ 1 it only gives the start of d₁: where it fails (its region of evaluation may end
     // before its minimum), its best point is the start
@@ -915,10 +929,16 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       const r = e.betaScaled === undefined ? glmerDeviance(sc, e.thetaScaled, undefined, 0) : glmerDeviance(sc, e.thetaScaled, e.betaScaled, 1, o);
       return r.separated || r.mu.some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10)));
     };
+    // (of a point of a profile: the coefficient that is held may separate the data)
+    let fallback: Estimate | undefined;
     const tryFrom = (run: () => Estimate | undefined): void => {
       try {
         const other = run();
-        if (other === undefined || separated(other)) return;
+        if (other === undefined) return;
+        if (separated(other)) {
+          if (!(other.f >= (fallback?.f ?? Infinity))) fallback = other;
+          return;
+        }
         if (estimate === undefined || other.f < estimate.f - 1e-8 * Math.max(1, Math.abs(estimate.f))) estimate = other;
       } catch {
         // (the estimate so far stands)
@@ -966,6 +986,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       }
     }
     if (minimum !== undefined && held === undefined) for (const from of minimum.starts) tryFrom(() => stageOne(givenScaled(from), Infinity));
+    if (minimum !== undefined) estimate ??= fallback;
     if (minimum !== undefined && held !== undefined) {
       // (the starts by the deviance at the joint mode, the cheap approximation of the one that is minimised)
       const ranked = minimum.search

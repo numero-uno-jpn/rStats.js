@@ -75,13 +75,14 @@ describe("lmer: the global minimum over the boundary points of whole terms (sect
   }
 });
 
-describe("lmer: the limitation of the rule (section 1)", () => {
-  it("seed 43: two terms changing roles is not found (the model without h is lower)", () => {
+describe("lmer: two terms changing roles (section 1; a limitation until 1.49.2)", () => {
+  it("seed 43: the fit is no worse than the model without h", () => {
     const data = crossedData(43, { hLevels: 6 });
     const full = lmer("y ~ 0 + x + (1 | g) + (1 | item) + (1 | h)", data);
     const withoutH = lmer("y ~ 0 + x + (1 | g) + (1 | item)", data);
-    // documented, not wanted: if a change of the rule finds the lower point, this test should be turned around
-    expect(full.REMLcrit).toBeCloseTo(297.048, 2);
+    // (297.048 until 1.49.1, a local minimum; turned around in 1.49.2, whose search finds the lower one)
+    expect(full.REMLcrit).toBeCloseTo(296.2485, 3);
+    expect(full.REMLcrit).toBeLessThanOrEqual(withoutH.REMLcrit + 1e-6);
     expect(withoutH.REMLcrit).toBeCloseTo(296.249, 2);
   });
 });
