@@ -9,6 +9,7 @@ import {
   aov, aovSummary, factanal, glm, glmAnova, glmConfint, glmCooksDistance, glmPredict, glmSummary, lm, naResid, step, stepAIC,
   svyglm, type StepResult,
 } from "../src/entries/tests.js";
+import { solve } from "../src/linalg/solve.js";
 import type { DataFrame } from "../src/models/modelFrame.js";
 import { checkFuzz, nums, rows, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
@@ -188,6 +189,22 @@ const CALLS: Record<string, FuzzCall> = {
         uniquenesses: f.uniquenesses, loadings: sf.L.flat(), statistic: f.STATISTIC, dof: f.dof, p: f.PVAL,
         ...(sf.S === undefined ? {} : { scores: sf.S.flat() }), warnings: f.warnings,
       };
+    },
+    // R leaves the factors' correlations out of the regression scores of promax (1.49.2, review descriptive D1): its
+    // scores s times Phi = (U' U)^-1 are the right ones. With s = z R^-1 L and the loadings L = L0 U, Phi follows from
+    // the loadings of R itself and of the unrotated solution L0 (U = (L0' L0)^-1 L0' L)
+    prepareR: (c) => {
+      const v = c.r.value as Any;
+      if (v?.scores === undefined || c.opts.rotation !== "promax" || c.opts.scores !== "regression") return c.r;
+      const x = rows(c.input.x, nums(c.input.x).length / (c.input.p as number));
+      const q = c.input.factors as number;
+      const lower = (c.opts.control as Any)?.lower;
+      const L0 = factanal(x, q, { rotation: "none", ...(lower === undefined ? {} : { control: { lower: nums(lower)[0]! } }) }).loadings;
+      const L = rows(v.loadings, L0.length);
+      const cross = (a: number[][], b: number[][]): number[][] => a[0]!.map((_, i) => b[0]!.map((_, j) => a.reduce((s, r, k) => s + r[i]! * b[k]![j]!, 0)));
+      const U = solve(cross(L0, L0), cross(L0, L));
+      const s = rows(v.scores, x.length);
+      return { ...c.r, value: { ...v, scores: s.flatMap((r) => solve(cross(U, U), r)) } };
     },
     keepStrings: true,
   },

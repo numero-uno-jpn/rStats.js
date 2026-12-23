@@ -688,6 +688,9 @@
       "test/core129multivariate.test.ts",
       "test/degenerate134c-numla.test.ts",
       "test/errors.test.ts",
+      "test/factanal.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/guide09.test.ts",
       "test/issue128.test.ts",
@@ -701,6 +704,7 @@
       "test/solve.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/linalg.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/solve.json"
@@ -713,6 +717,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "factanal.w4",
+        "cases": 59
+      },
       {
         "fixture": "test/fixtures/fuzz1351/linalg.json",
         "experiment": "fuzz1351-linalg-fns",

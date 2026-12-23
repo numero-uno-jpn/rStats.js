@@ -9,6 +9,7 @@ import {
   ciAuc, covRoc, kendallW, kwManyOneConoverTest, powerRocTest, roc, rocTest, scheffePostHoc, scheffeTest, shirleyWilliamsTest,
   varRoc, williamsTest,
 } from "../src/entries/tests.js";
+import { upwardTest } from "./helpers/shirleyUpward.js";
 import { pRocCov, pRocVar } from "./helpers/procObuchowski.js";
 import { pnorm, qnorm, setSeed } from "../src/entries/distributions.js";
 
@@ -318,6 +319,20 @@ describe("Williams and Shirley-Williams (experiments 1 to 4 and 6)", () => {
     expect(Number.isNaN(run([2, 2, 2]).critValue![1]!)).toBe(true);
     expect(() => run(new Array(12).fill(2))).toThrow("Critical t-values are only available for up to 10 dose levels.");
   });
+  // R's permutation p-values are those of the upward statistic (1.49.2, htest6 H5: x and -x differ there). rStats.js's
+  // statistic is the larger of the upward and the downward one: where that is the upward one, its p-value is not below R's
+  const upwardP = (seed: number, d: { x: readonly number[]; g: readonly unknown[] }, nperm: number, fromR: unknown, f: { statistic: number[]; pValue: number[] | null }): void => {
+    const p = arr(fromR);
+    setSeed(seed);
+    const groups = [...new Set(d.g)].sort().map((name) => d.x.filter((_, i) => d.g[i] === name));
+    const up = upwardTest(groups.flat(), groups.map((v) => v.length), nperm);
+    expect(rel(up.p, p.slice(1), 1), `seed ${seed}`).toBeLessThan(1e-15);
+    expect(f.pValue![0]!).toBeCloseTo(p[0]!, 14);
+    up.statistic.forEach((t, k) => {
+      if (Math.abs(f.statistic[k]! - t) > 1e-12) expect(f.statistic[k]!).toBeLessThan(-Math.abs(t));
+      else if (k > 0) expect(f.pValue![k]!).toBeGreaterThanOrEqual(p[k]!);
+    });
+  };
   it("shirleyWilliamsTest: look-up, the ratio correction at infinite df, boot with R's stream", () => {
     for (const alt of ["greater", "less"] as const) {
       for (const [nm, d] of [["sachs", sachs], ["x1", oneWay.x1!]] as const) {
@@ -341,20 +356,20 @@ describe("Williams and Shirley-Williams (experiments 1 to 4 and 6)", () => {
     for (const seed of [7, 11]) {
       setSeed(seed);
       const f = shirleyWilliamsTest(oneWay.x1!.x, oneWay.x1!.g, { method: "boot", nperm: 200 });
-      expect(rel(f.pValue!, S[`R${seed}`], 1), `seed ${seed}`).toBeLessThan(1e-15);
+      upwardP(seed, oneWay.x1!, 200, S[`R${seed}`], f);
     }
     setSeed(7);
     const two = shirleyWilliamsTest(oneWay.x1!.x, oneWay.x1!.g, { nperm: 200 });
     expect(two.warnings).toEqual(["As alternative is 'two.sided', method was set to 'boot'."]);
-    expect(rel(two.pValue!, M1["shwBoot_x1_two.sided"]["p.value"].v, 1)).toBeLessThan(1e-15);
+    upwardP(7, oneWay.x1!, 200, M1["shwBoot_x1_two.sided"]["p.value"].v, two);
     setSeed(7);
     const g3 = ["a", "a", "a", "b", "b", "b", "b", "c", "c", "c"];
     setSeed(5);
     const dflt = shirleyWilliamsTest([1, 2, 2, 3, 3, 3, 4, 4, 5, 5], g3);
-    expect(rel(dflt.pValue!, M2.shw_bootDefault.p, 1)).toBeLessThan(1e-15);
+    upwardP(5, { x: [1, 2, 2, 3, 3, 3, 4, 4, 5, 5], g: g3 }, 10000, M2.shw_bootDefault.p, dflt);
     setSeed(5);
     const ties2 = shirleyWilliamsTest([1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 4, 6], [...g3, "d", "d"], { method: "boot", nperm: 500 });
-    expect(rel(ties2.pValue!, M2.shw_bootTies2.p, 1)).toBeLessThan(1e-15);
+    upwardP(5, { x: [1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 4, 6], g: [...g3, "d", "d"] }, 500, M2.shw_bootTies2.p, ties2);
     expect(rel(shirleyWilliamsTest([1, 2, 2, 3, 3, 3, 4, 4, 5, 5], g3, { alternative: "greater" }).statistic, M2.shw_ties.statistic, 1)).toBeLessThan(1e-13);
   });
   it("one dose (R: an error) and a group of one (R: NA)", () => {

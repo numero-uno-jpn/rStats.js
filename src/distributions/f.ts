@@ -286,6 +286,13 @@ export function qf1(p: number, m: number, n: number, lowerTail: boolean, logP: b
     const limit = qChisqLimit(p, m, lowerTail, logP);
     if (limit > 0 && limit < Infinity) x0 = limit;
   }
+  // A df1 far above df2 makes the beta quantile of the guess next to 1, and 1 - y a multiple of 1e-16: the search could
+  // start where F is 0 or 1 and not come back (qf(0.95, 1e21, 1e5) was the start, 0.9007). The limit for df1 = Inf is
+  // very near there
+  if (m > 1e14 * n) {
+    const limit = n / qgamma1(p, n / 2, 2, !lowerTail, logP);
+    if (limit > 0 && limit < Infinity) x0 = limit;
+  }
   return invertContinuous({
     logTarget,
     ...(linearTarget !== undefined && { linearTarget }),

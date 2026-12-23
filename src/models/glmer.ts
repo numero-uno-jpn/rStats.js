@@ -46,6 +46,7 @@ import { pearsonResidualOf, workingResidualOf, workingWeight, type GlmerFamilyNa
 import { glmerAgqDeviance, glmerDeviance, type GlmerDeviance } from "./glmerDeviance.js";
 import { glmerStructure, type GlmerStructure } from "./glmerStructure.js";
 import { checkLmerOptions, columnsOfTheta, exchangedTerms, thetaColumnExponents, type LmerContrastName, type LmerRanef, type LmerVarCorr } from "./lmer.js";
+import { columnBasis, covarianceFromBasis, effectsFromBases, farOriginBases, onBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem, type MinimiserResult, type MinimiserSettings } from "./mixedMinimiser.js";
 import { backSolve, forwardSolve } from "./mixedDeviance.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -203,7 +204,8 @@ export interface GlmerResult extends NaActionResult {
   vcovFrom: "hessian" | "RX";
   /**
    * R's `sigma()`: 1 for binomial and poisson; otherwise the square root of the sum of the squared Pearson residuals
-   * plus the squared length of the spherical random effects, over nObs.
+   * plus the squared length of the spherical random effects, over the number of rows of positive prior weight (R divides
+   * by nObs).
    */
   sigma: number;
   /** The variance components, one entry per random-effects term (R's `VarCorr()`; not scaled by sigma). */
@@ -234,9 +236,13 @@ export interface GlmerResult extends NaActionResult {
   df: number;
   /** Akaike's information criterion (R's `AIC()`). */
   AIC: number;
-  /** Schwarz's Bayesian information criterion (R's `BIC()`). */
+  /** Schwarz's Bayesian information criterion (R's `BIC()`), with the number of rows of positive prior weight. */
   BIC: number;
-  /** Whether the fit is singular: a diagonal element of a relative covariance factor below 1e-4 (R's `isSingular()`). */
+  /**
+   * Whether the fit is singular: a diagonal element of a relative covariance factor below 1e-4, as R's `isSingular()`,
+   * but judged with each column of the random-effects terms scaled by a power of 2 to entries of size about 1, so that
+   * the units of a covariate do not matter (R's changes with them).
+   */
   singular: boolean;
   /** R's messages (a rank-deficient fixed-effects matrix, a singular fit). */
   messages: string[];
@@ -539,17 +545,24 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
   // the computation is on X and Z with their columns divided by powers of 2 (exact; the same model): θ' = 2^e θ as
   // lmer's (thetaColumnExponents) and β' = 2^f β, so that the steps and tolerances suit predictors of any scale and
   // no cross-product of X or Z overflows (a predictor times 1e160 made X'WX overflow, times 1e-160 the vcov)
-  const exponents = thetaColumnExponents(s);
-  const xExponents = columnExponents(s.x, p);
+  // (a random slope on a covariate far from 0 next to an intercept: on orthogonal bases of the columns, as lmer's)
+  const extreme = thetaColumnExponents(s).z.some((v) => Math.abs(v) > 500) || columnExponents(s.x, p).some((v) => Math.abs(v) > 500);
+  const bases = extreme ? undefined : farOriginBases(s);
+  const xBasis = bases === undefined || p === 0 ? undefined : columnBasis(s.x);
+  const sBasis: GlmerStructure = bases === undefined ? s : { ...s, ...onBases(s, bases), ...(xBasis === undefined ? {} : { x: xBasis.q }) };
+  const exponents = thetaColumnExponents(sBasis);
+  const xExponents = columnExponents(sBasis.x, p);
   // a Gamma response with the log link below 2^-40 is fitted divided by 2^ky (see responseExponent): the same model
   // with the offset shifted by −ky log 2, so that θ, β and b are those of the response as given
   const ky = responseExponent(s);
   const sy: GlmerStructure =
     ky === 0
-      ? s
-      : { ...s, y: ldexpAll(s.y, -ky), mustart: ldexpAll(s.mustart, -ky), offset: s.offset.map((o) => o - ky * Math.LN2) };
+      ? sBasis
+      : { ...sBasis, y: ldexpAll(s.y, -ky), mustart: ldexpAll(s.mustart, -ky), offset: s.offset.map((o) => o - ky * Math.LN2) };
   const sc = scaledStructure(sy, exponents.z, xExponents);
   const toScaled = (theta: readonly number[]): number[] => theta.map((v, k) => ldexp(v, exponents.theta[k]!));
+  /** θ in the units of the data on the scaled columns of the fit */
+  const givenScaled = (theta: readonly number[]): number[] => toScaled(bases === undefined ? theta : thetaOnBases(s, bases, theta, false));
   const fromScaled = (theta: readonly number[]): number[] => theta.map((v, k) => ldexp(v, -exponents.theta[k]!));
   // The scale of the response against the Laplace criterion (G21): the information about the random effects at the
   // start, Σ W z² of the largest column of Z (startInformation). Above 2^40 it is an error at once: Λ'Z'WZΛ + I and
@@ -573,10 +586,13 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     if (!refit) try {
       glmerDeviance(sc, initialTheta, undefined, 0);
     } catch (e) {
-      if (exponents.theta.every((v) => v === 0)) throw e;
       // (then from θ' = 1, 1/8 and 1/64 on the diagonals: far from the unit of a covariate, θ = 1 in the units of the
       // data can be a start where the PIRLS fails)
-      const smaller = [1, 1 / 8, 1 / 64].map((c) => s.theta.map((v) => v * c)).find((from) => {
+      const given = options.start?.theta;
+      const own = isThetaOf(given, s) ? [givenScaled(Array.from(given))] : [];
+      // (without a column rescaled and without a start of the user, lme4's error: test/glmer.test.ts, case 27)
+      if (own.length === 0 && exponents.theta.every((v) => v === 0)) throw e;
+      const smaller = [...own, ...[1, 1 / 8, 1 / 64].map((c) => s.theta.map((v) => v * c))].find((from) => {
         try {
           glmerDeviance(sc, from, undefined, 0);
           return true;
@@ -639,7 +655,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       const r = glmerDeviance(sc, x, undefined, 0, { gradient: true });
       return { deviance: r.deviance, gradient: r.gradient! };
     };
-    const thetaStart = startTheta === undefined ? initialTheta : toScaled(startTheta);
+    const thetaStart = startTheta === undefined ? initialTheta : givenScaled(startTheta);
     // (non-integer counts with nAGQ > 1: d₀ is infinite everywhere, so the start, as R's first phase ends there)
     // (1.35.0, BUG-mixed-1: where d₀ cannot be evaluated even at the start, as for a refit of a Gamma fit with the
     // inverse link, whose joint PIRLS from the starting means gives negative means, and fixed effects are given for
@@ -668,7 +684,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       // whatever the scales and the correlations of the predictors (shifting x by 2000 made the intercept and the
       // slope correlated by −1 and the minimisation crawl)
       // (fromGiven: the same metric from the Laplace mode at the given fixed effects)
-      const givenBeta = startFixef?.map((b, k) => ldexp(b, xExponents[k]!));
+      const givenBeta = (startFixef === undefined || xBasis === undefined ? startFixef : xBasis.r.map((row) => row.reduce((sum, v, k) => sum + v * startFixef[k]!, 0)))?.map((b, k) => ldexp(b, xExponents[k]!));
       const r0 = fromGiven ? glmerDeviance(sc, theta0, givenBeta, 1, { rx: true }) : glmerDeviance(sc, theta0, undefined, 0, { rx: true });
       const betaStart = givenBeta ?? r0.beta;
       // the mode of d₀ at θ₀ is the start of the iterations to the mode of d₁ where u = 0 is outside the family's
@@ -796,13 +812,16 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     const { thetaScaled, betaScaled, vcovHessian, uStart, separatedStart } = estimate;
 
     // the fit at the estimate (on the scaled structure; β, b and R_X'R_X back in the given units)
-    const theta = fromScaled(thetaScaled).map((v) => (v === 0 ? 0 : v));
+    const thetaBasis = fromScaled(thetaScaled).map((v) => (v === 0 ? 0 : v));
+    const theta = bases === undefined ? thetaBasis : thetaOnBases(s, bases, thetaBasis, true);
     const r =
       nAGQ > 1
         ? glmerAgqDeviance(sc, thetaScaled, betaScaled!, nAGQ, { rx: true, ...(uStart === undefined ? {} : { uStart }) })
         : glmerDeviance(sc, thetaScaled, betaScaled, nAGQ === 0 ? 0 : 1, { rx: true, ...(uStart === undefined ? {} : { uStart }) });
-    const fixef = r.beta.map((b, k) => ldexp(b, -xExponents[k]!));
-    const bFit = r.b.map((v, j) => ldexp(v, -exponents.z[j]!));
+    const betaBasis = r.beta.map((b, k) => ldexp(b, -xExponents[k]!));
+    const fixef = xBasis === undefined ? betaBasis : solveUpper(xBasis.r, betaBasis);
+    const bBasis = r.b.map((v, j) => ldexp(v, -exponents.z[j]!));
+    const bFit = bases === undefined ? bBasis : effectsFromBases(s, bases, bBasis);
     const fam = s.family;
     const { y, weights: w } = s;
     // (the means and the linear predictor of the response as given: 2^ky μ, η + ky log 2)
@@ -821,14 +840,15 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     const dispersionFamily = fam.family !== "binomial" && fam.family !== "poisson";
     const sigma = dispersionFamily ? Math.sqrt(dispersionOf(sy, r)) : 1;
 
-    // (an absolute threshold on θ's diagonal elements, as lme4's isSingular with its default tolerance 1e-4)
-    const singular = theta.some((v, j) => s.lower[j] === 0 && v < 1e-4);
+    // (lme4's threshold of isSingular, 1e-4, on θ of the scaled columns: on θ in the units of the data, as lme4's, a
+    // covariate of a large unit is singular at any variance; experiments/fix1492/J3/04-singular-units2.txt)
+    const singular = thetaScaled.some((v, j) => s.lower[j] === 0 && v < 1e-4);
     const nParameters = nTheta + (nAGQ >= 1 ? p : 0);
     // (lme4 gives the singular message from its convergence checks, which it runs only for these sizes; the action
     // and tolerance of the control's check.conv.singular)
     const checked = n < maxN && nParameters < maxParameters;
     const messages = [...s.messages];
-    const singularAt = theta.some((v, j) => s.lower[j] === 0 && v < control.singular.tol);
+    const singularAt = thetaScaled.some((v, j) => s.lower[j] === 0 && v < control.singular.tol);
     if (singularAt && checked && control.singular.action === "stop") throw new Error(SINGULAR_MESSAGE);
     if (singularAt && checked && control.singular.action === "message") messages.push(SINGULAR_MESSAGE);
 
@@ -860,21 +880,26 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       const inverse = spdInverse(r.rxtrx!);
       vcovScaled = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => sigma * sigma * (inverse?.[a]![b]! ?? NaN)));
     }
-    const vcov = vcovScaled.map((row, a) => row.map((v, b) => ldexp(v, -xExponents[a]! - xExponents[b]!)));
-    const stdError = vcovScaled.map((row, i) => ldexp(Math.sqrt(row[i]!), -xExponents[i]!));
+    let vcov = vcovScaled.map((row, a) => row.map((v, b) => ldexp(v, -xExponents[a]! - xExponents[b]!)));
+    if (xBasis !== undefined) vcov = covarianceFromBasis(xBasis.r, vcov);
+    const stdError = xBasis !== undefined ? vcov.map((row, i) => Math.sqrt(row[i]!)) : vcovScaled.map((row, i) => ldexp(Math.sqrt(row[i]!), -xExponents[i]!));
     // (a standard error of 0 gives ±Infinity or NaN, as R's division does: not guarded on purpose)
     const zValue = fixef.map((b, i) => b / stdError[i]!);
-    const rxtrx = r.rxtrx!.map((row, a) => row.map((v, b) => ldexp(v, xExponents[a]! + xExponents[b]!)));
+    let rxtrx = r.rxtrx!.map((row, a) => row.map((v, b) => ldexp(v, xExponents[a]! + xExponents[b]!)));
+    if (xBasis !== undefined) {
+      const half = rxtrx.map((row) => row.map((_, j) => row.reduce((sum, v, k) => sum + v * xBasis.r[k]![j]!, 0)));
+      rxtrx = half.map((_, i) => half[0]!.map((_v, j) => half.reduce((sum, row, k) => sum + xBasis.r[k]![i]! * row[j]!, 0)));
+    }
 
     // the blocks T_k and the variance components (not scaled by sigma, as lme4's VarCorr for glmer), from the blocks of
     // θ' (cov = C⁻¹ T'T'ᵀ C⁻¹ with C the powers of 2 of the term's columns: no overflow of the squares of θ)
-    const thetaFit = thetaScaled.map((v) => (v === 0 ? 0 : v));
+    const thetaFit = bases === undefined ? thetaScaled.map((v) => (v === 0 ? 0 : v)) : theta;
     const varCorr: LmerVarCorr[] = s.terms.map((term) => {
       const nc = term.columns.length;
       const t: number[][] = Array.from({ length: nc }, () => new Array<number>(nc).fill(0));
       let k = term.thetaOffset;
       for (let j = 0; j < nc; j++) for (let i = j; i < nc; i++) t[i]![j] = thetaFit[k++]!;
-      const e = Array.from({ length: nc }, (_, i) => exponents.z[term.zOffset + i]!);
+      const e = Array.from({ length: nc }, (_, i) => (bases === undefined ? exponents.z[term.zOffset + i]! : 0));
       const cov = t.map((ti) => t.map((tj) => ti.reduce((sum, v, m) => sum + v * tj[m]!, 0)));
       const sdScaled = cov.map((row, i) => Math.sqrt(row[i]!));
       const sd = sdScaled.map((v, i) => ldexp(v, -e[i]!));
@@ -931,7 +956,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       logLik,
       df,
       AIC: -2 * logLik + 2 * df,
-      BIC: -2 * logLik + Math.log(n) * df,
+      // (the rows of weight 0 have no information: not counted, as in lmer)
+      BIC: -2 * logLik + Math.log(positiveWeights(s)) * df,
       singular,
       messages,
       warnings: warnings.list,
@@ -945,7 +971,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       beta: [...fixef],
       rxtrx,
       b: [...bFit],
-      u: [...r.u],
+      u: bases === undefined ? [...r.u] : sphericalEffects(s, theta, bFit),
       eta: [...eta],
       mu: [...mu],
       sigma,
@@ -1022,7 +1048,11 @@ function responseExponent(s: GlmerStructure): number {
   return Math.floor((Math.floor(Math.log2(low)) + Math.floor(Math.log2(high))) / 2);
 }
 
-/** (Σ w (y − μ)² / V(μ) + ‖u‖²) / n at an evaluation: σ² of lme4's sigma for the families with a dispersion */
+/**
+ * (Σ w (y − μ)² / V(μ) + ‖u‖²) / n at an evaluation: σ² of lme4's sigma for the families with a dispersion. n is the
+ * number of rows of positive weight, as lmer's; lme4 counts those of weight 0 too, so that its sigma changes when such
+ * rows are added (experiments/fix1492/J3/02-glmer-gamma.txt).
+ */
 function dispersionOf(s: GlmerStructure, r: GlmerDeviance): number {
   let sum = r.ussq;
   s.y.forEach((yi, i) => {
@@ -1032,5 +1062,30 @@ function dispersionOf(s: GlmerStructure, r: GlmerDeviance): number {
     // (the square of the Pearson residual where V or the square is out of range: a Gamma mean of 1e200)
     sum += Number.isFinite(term) && Math.abs(v) >= 2 ** -1022 && v < Infinity ? term : pearsonResidualOf(s.family, s.weights[i]!, yi, mu) ** 2;
   });
-  return sum / s.y.length;
+  return sum / positiveWeights(s);
 }
+
+/** The spherical random effects u of b = Λ_θ u (0 where a diagonal element of θ is 0; the start of the penalised IRLS) */
+function sphericalEffects(s: GlmerStructure, theta: readonly number[], b: readonly number[]): number[] {
+  const u = b.slice();
+  for (const t of s.terms) {
+    const nc = t.columns.length;
+    for (let l = 0; l < t.nLevels; l++) {
+      const at = t.zOffset + l * nc;
+      let k = t.thetaOffset;
+      for (let j = 0; j < nc; j++) {
+        const d = theta[k++]!;
+        u[at + j] = d === 0 ? 0 : u[at + j]! / d;
+        for (let i = j + 1; i < nc; i++) u[at + i]! -= theta[k++]! * u[at + j]!;
+      }
+    }
+  }
+  return u;
+}
+
+/** Whether a start's theta is one for the structure (its errors are given after the initial PIRLS) */
+const isThetaOf = (theta: unknown, s: GlmerStructure): theta is readonly number[] =>
+  (Array.isArray(theta) || theta instanceof Float64Array) && theta.length === s.theta.length && Array.prototype.every.call(theta, (v: unknown, j: number) => typeof v === "number" && Number.isFinite(v) && !(s.lower[j] === 0 && v < 0));
+
+/** The number of rows of positive prior weight */
+const positiveWeights = (s: GlmerStructure): number => s.weights.reduce((c, w) => c + (w > 0 ? 1 : 0), 0);

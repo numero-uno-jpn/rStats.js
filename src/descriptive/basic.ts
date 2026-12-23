@@ -206,7 +206,9 @@ export function mean(x: Sample, options: MeanOptions = {}): number
   if (trim > 0) {
     // ?mean: values of trim outside [0, 0.5] are taken as the nearest end; 0.5 trims to the median
     if (trim >= 0.5) return median(v);
-    const lo = Math.floor(n * trim);
+    // (100 * 0.29 = 28.999999999999996 is 29: a whole number up to the rounding of the product)
+    const nt = n * trim;
+    const lo = Math.abs(nt - Math.round(nt)) <= Number.EPSILON * nt ? Math.round(nt) : Math.floor(nt);
     const s = sortNumbers(v);
     return meanOf(s.slice(lo, n - lo));
   }

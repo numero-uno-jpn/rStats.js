@@ -109,7 +109,18 @@ const CALLS: Record<string, FuzzCall> = {
 
 const rError = (re: RegExp) => (c: { r: { error?: string } }): boolean => re.test(c.r.error ?? "");
 const rValue = (c: { r: { value?: unknown } }): Record<string, unknown> => (c.r.value ?? {}) as Record<string, unknown>;
+/** R's expected first count n r T1 / (T1 + r T2) of two counts, where every other field agrees */
+const poissonExpected = (c: Parameters<KnownFuzz["when"]>[0]): boolean => {
+  const [x, T, R] = [nums(c.input.x), nums(c.input.T), rValue(c)];
+  const r = Number(c.opts.r ?? 1);
+  if (x.length !== 2 || r === 1) return false;
+  const near = (a: number, b: number): boolean => a === b || Math.abs(a - b) <= 1e-9 * Math.abs(b);
+  const t = CALLS["poisson.test"]!.call(c.input, { r, alternative: c.opts.alternative, confLevel: c.opts["conf.level"] }) as Record<string, unknown>;
+  return near(nums(R.parameter)[0]!, ((x[0]! + x[1]!) * r * T[0]!) / (T[0]! + r * T[1]!))
+    && ["statistic", "p", "conf", "estimate"].every((k) => nums(R[k]).every((v, i) => near([t[k]].flat()[i] as number, v)));
+};
 const KNOWN: KnownFuzz[] = [
+  { fn: "poisson.test", when: poissonExpected, reason: "1.49.2 (review htest6 H7), D0387: two counts and a ratio r other than 1: R's expected count1 has r on the other time base (the other fields agree)" },
   { fn: "fligner.test", when: (c) => flignerSplitTies(groupsOf(nums(c.input.x), labels(c.input.g)), Number(rValue(c).statistic), flignerTest(nums(c.input.x), labels(c.input.g)).statistic), reason: FLIGNER_TIES },
   { fn: "ansari.test", when: rError(/object 'cint' not found/), reason: "D0242: R fails for conf.int with ties when the exact interval is asked for (by default for m, n < 50); rStats.js gives the normal approximation" },
   { fn: "cor.test", when: (c) => c.opts.method === "kendall" && nums(c.input.x).filter((v, i) => !Number.isNaN(v) && !Number.isNaN(nums(c.input.y)[i]!)).length === 2, reason: "D0172: Kendall's tau of two pairs without the exact test: R NaN" },

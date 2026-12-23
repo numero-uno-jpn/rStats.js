@@ -442,7 +442,7 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(pilot: CTPilot, nE: number, nC: number, RR: number, options?: SurvivalPilotOptions): PowerCTPilotResult",
-        "description": "Freedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times).",
+        "description": "Freedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times). RR lambda_i is a probability and at most 1 (with RR > 1 the product can exceed it; R does not limit it).",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -454,7 +454,7 @@
     ]
   },
   "semantics": {
-    "summary": "Freedman clinical-trial power. Equivalent to `powerSurvEpi::powerCT.default()` and `powerSurvEpi::powerCT()` in R.\nFreedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times).\n\nDifferences from R: R's lambda at the first time counts the censorings at that time as failures ((d_1 + c_1) / n_1;\nat the later times d_i / n_i; experiments/feat135-diag3-pilotct1.R), so its pC and pE differ when a control is\ncensored at the first time; rStats.js uses d_1 / n_1, Rosner's definition.\n\nThe pilot-data form of powerSurvEpi's powerCT (R's counterparts are named on the other form).",
+    "summary": "Freedman clinical-trial power. Equivalent to `powerSurvEpi::powerCT.default()` and `powerSurvEpi::powerCT()` in R.\nFreedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times). RR lambda_i is a probability and at most 1 (with RR > 1 the product can exceed it; R does not limit it).\n\nDifferences from R: R's lambda at the first time counts the censorings at that time as failures ((d_1 + c_1) / n_1;\nat the later times d_i / n_i; experiments/feat135-diag3-pilotct1.R), so its pC and pE differ when a control is\ncensored at the first time; rStats.js uses d_1 / n_1, Rosner's definition.\n\nThe pilot-data form of powerSurvEpi's powerCT (R's counterparts are named on the other form).",
     "details": [
       "The pilot form estimates pC and pE from the control group's life table at its distinct event times, using lambda_i = d_i / n_i and delta_i = c_i / (n_i − d_i) as in Rosner (2006).",
       "At the first time the censorings are not counted as failures, so lambda_1 = d_1 / n_1; this differs from R when a control is censored at the first time.",
@@ -947,6 +947,7 @@
     "tests": [
       "test/check1351Fixes.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
       "test/guide15.test.ts",
       "test/levels146Binary.test.ts",

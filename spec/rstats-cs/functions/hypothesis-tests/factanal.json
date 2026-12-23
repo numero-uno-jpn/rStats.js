@@ -155,7 +155,7 @@
                 "required": false,
                 "tsType": "FactanalScores",
                 "default": "none",
-                "description": "Factor scores to compute from the data (R's `scores`): `\"none\"` (default), `\"regression\"` (Thomson's,\nz R^-1 L) or `\"Bartlett\"` (z W L (L' W L)^-1 with W = diag(1 / uniquenesses)), where z is the data\nstandardised by column (denominator n - 1), R its correlation matrix and L the final loadings. Scores need\n`x`: with `covmat` they are an error.",
+                "description": "Factor scores to compute from the data (R's `scores`): `\"none\"` (default), `\"regression\"` (Thomson's,\nz R^-1 L Phi) or `\"Bartlett\"` (z W L (L' W L)^-1 with W = diag(1 / uniquenesses)), where z is the data\nstandardised by column (denominator n - 1), R its correlation matrix, L the final loadings and Phi the correlation\nmatrix of the factors: the identity, except for `rotation: \"promax\"`, where it is (U' U)^-1 with U = `rotmat` (R\nleaves Phi out, so that its regression scores of a promax rotation differ). Scores need `x`: with `covmat` they are\nan error.",
                 "acceptedValues": [
                   "none",
                   "regression",
@@ -1069,6 +1069,7 @@
     "tests": [
       "test/degenerate134-mvsmooth.test.ts",
       "test/factanal.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/issue21.test.ts",
       "test/review48.test.ts",

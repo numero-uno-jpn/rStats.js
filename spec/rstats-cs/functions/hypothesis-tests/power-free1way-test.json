@@ -210,7 +210,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
+                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -250,7 +250,7 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
+                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -330,7 +330,7 @@
     ]
   },
   "semantics": {
-    "summary": "The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power.\nEquivalent to R's `power.free1way.test()`. The power comes from the expected (Fisher) information at the true shifts,\ncomputed exactly from the design's class probabilities (the steps of each block profiled out), where R approximates\nthat information by `nsim` simulated data sets: R's values vary with the seed by about 1 % and approach rStats.js's as\nnsim grows. Two groups: the normal approximation with ncp (delta - mu) sqrt(I); more groups: the noncentral\nchi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n reaching the power.",
+    "summary": "The power of the Wald test of free1way's shifts, or the control group's size or the shift for a given power.\nEquivalent to R's `power.free1way.test()`. The power comes from the expected (Fisher) information at the true shifts,\ncomputed exactly from the design's class probabilities (the steps of each block profiled out), where R approximates\nthat information by `nsim` simulated data sets: R's values vary with the seed by about 1 % and approach rStats.js's as\nnsim grows. Two groups: the normal approximation with ncp (delta - mu) sqrt(I); more groups: the noncentral\nchi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n (with integer group sizes n * strataRatio * allocRatio) reaching the power.",
     "details": [
       "The power is computed exactly from the expected (Fisher) information at the true shifts, so it does not vary with a seed as R's simulated value does; R's value at nsim = 100 may differ by about 1 %.",
       "n is the size of the control group; each group after the first has size n times its allocRatio entry, and each block after the first has size n times its strataRatio entry relative to the first block.",
@@ -1005,6 +1005,7 @@
     "tests": [
       "test/check1351Fixes-p3v.test.ts",
       "test/fix1492-htest-unverified.test.ts",
+      "test/fix1492-review-htest.test.ts",
       "test/fuzz1351-tests-Bpf.test.ts",
       "test/guide11.test.ts",
       "test/posnan1446.test.ts",

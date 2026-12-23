@@ -52,7 +52,7 @@
             "type": "number",
             "required": true,
             "tsType": "number",
-            "description": "the total study length T",
+            "description": "the total study length T in units of the entry period, at least 1",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -71,7 +71,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "the proportion of the sample size in each stratum",
+            "description": "the proportion of the sample size in each stratum, summing to 1",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -128,7 +128,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "the hazard of group 0 in each stratum",
+            "description": "the hazard of group 0 in each stratum, per entry period",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -430,6 +430,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fuzz1351-tests-power.test.ts",
       "test/power135Edge.test.ts",
       "test/powerSurvEpi2.test.ts",

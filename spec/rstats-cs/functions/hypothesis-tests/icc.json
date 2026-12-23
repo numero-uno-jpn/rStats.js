@@ -795,6 +795,7 @@
     "tests": [
       "test/agreement.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-j8-agree.test.ts",
       "test/fuzz1351-tests-htestAagree.test.ts",
       "test/iccPsych.test.ts",
       "test/issue392.test.ts",

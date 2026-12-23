@@ -400,6 +400,7 @@
   "verification": {
     "tests": [
       "test/descriptive.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-descriptive-basic.test.ts",
       "test/glm1443-descriptive.test.ts",

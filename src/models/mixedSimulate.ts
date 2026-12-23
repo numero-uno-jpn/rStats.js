@@ -48,7 +48,7 @@ export interface MixedSimulateOptions {
    * {@link lmerPredict}). New effects are drawn for the levels present in it; a conditioned term uses the fitted
    * conditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two
    * columns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name
-   * (otherwise 1).
+   * (otherwise 1). The prior weights of other fits, lmer's too, are taken in the same way.
    */
   newdata?: DataFrame;
   /**
@@ -460,13 +460,17 @@ export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}
   if (options.seed !== undefined && options.seed !== null) setSeed(options.seed);
   const effects = drawEffects(n, s, p.theta, design, selection, conditional, p.sigma);
   const sims = [] as unknown as MixedSimulations;
+  const givenWeights = internals.options.weights;
+  const newWeights = options.newdata === undefined || typeof givenWeights !== "string" ? undefined : numericColumn(options.newdata, givenWeights, "the prior weights");
+  if (newWeights?.some((v) => v < 0)) throw new RangeError("all(weights >= 0) is not TRUE");
   for (let j = 0; j < n; j++) {
     // (the fit's own η̂ where every term is conditioned on and nothing is new: R's fitted values, bit for bit)
     const eta = conditionedAll && options.newdata === undefined && options.newparams === undefined ? design.fixed : linearPredictor(design, effects[j]!);
     // Prior weights (the fit's rows): the residual standard deviation σ / √w_i, as the model says (lme4 2.0.6 draws σ
     // for every row, as if the weights were 1: D1568); a row of weight 0 has no distribution, NaN (its normal is drawn
     // all the same, so that the other rows keep R's stream)
-    const w = options.newdata === undefined ? internals.weights : undefined;
+    // With newdata the weights are its column of the name given to lmer (weights given as numbers: 1), as simulateGlmer
+    const w = options.newdata === undefined ? internals.weights : newWeights;
     sims.push(eta.map((m, i) => {
       const wi = w?.[i] ?? 1;
       const v = rnorm1(m, wi === 1 || wi === 0 ? p.sigma : p.sigma / Math.sqrt(wi));

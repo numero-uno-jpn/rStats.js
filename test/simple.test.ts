@@ -154,6 +154,13 @@ fixtureSuite({
 });
 fixtureSuite({
   name: "pweibull",
+  // log P = shape log(q / scale) where (q / scale)^shape underflows to 0 (R: -Inf; 1.49.2)
+  knownDifference: (a, e, x) => {
+    const l = num(a.shape) * Math.log(num(a.q) / num(a.scale));
+    return a.logP === true && a.lowerTail === true && e === -Infinity && l < -744 && Math.abs(x / l - 1) < 1e-13
+      ? "(q / scale)^shape underflows: its log is shape log(q / scale)"
+      : undefined;
+  },
   tolerance: 1e-14,
   call: (a) => pweibull(num(a.q), num(a.shape), { scale: num(a.scale), ...tail(a) }),
 });

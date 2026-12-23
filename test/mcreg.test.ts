@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mcreg, runif, setSeed, type McregOptions, type McregResult } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
+import { cusumAsComputed, hasUnitSlope, hiddenUnitSlope, pabaAsComputed } from "./helpers/pabaAsComputed.js";
 import { arg, loadHTestFixture, type HTestCase } from "./helpers/htest.js";
 
 const fixture = loadHTestFixture("mcreg");
@@ -118,6 +119,10 @@ function errorOf(actual: number, expected: number, floor: number): number {
 const undefinedLarge = (c: HTestCase, r: McregResult): boolean =>
   arg.str(c.args.methodReg) === "PaBaLarge" && r.methodCi === "analytical" && r.slope.confInt[0] === -Infinity;
 
+/** Whether a leave-one-out fit (where mcr returns them) has a slope of -1 hidden by rounding though all the data have none */
+const jackHidden = (x: number[], y: number[], exp: Record<string, number[]>): boolean =>
+  exp.B1jack !== undefined && x.some((_, i) => hiddenUnitSlope(x.filter((__, j) => j !== i), y.filter((__, j) => j !== i)));
+
 describe("mcreg", () => {
   for (const fx of [fixture, fixture2, fixture3])
   it(`matches mcr (${fx === fixture ? "mcreg" : fx === fixture2 ? "mcreg2" : "mcregEqui"}, ${fx.r_version})`, () => {
@@ -221,6 +226,41 @@ describe("mcreg", () => {
           : field === "Intercept" || field === "B0" || field === "B0jack" || field === "sigmaB0"
             ? Math.max(Math.abs(ic[3]! - ic[2]!) || Math.abs(ic[0]!), gs === undefined ? 0 : Math.abs(gs[0]!))
             : 0;
+      // 1.49.2 (review 3 htest5 H5-1, H5-3, r-bug: mcr's values change when the data are divided by 10,
+      // experiments/fix1492/J8/01-mcr.txt): a slope of -1 which the doubles do not show, a lower position missed with
+      // slopes of -1, and points on the line that rounding puts on one side of it. R's values must then be those of
+      // test/helpers/pabaAsComputed.ts; rStats.js's are checked with whole numbers in test/fix1492-j8-mcreg.test.ts
+      if (reg === "PaBa" || reg === "PaBaLarge") {
+        const [x, y] = [arg.vec(c.args.x)!, arg.vec(c.args.y)!];
+        const complete = x.map((_, i) => i).filter((i) => !Number.isNaN(x[i]! + y[i]!));
+        const [u, v] = [complete.map((i) => x[i]!), complete.map((i) => y[i]!)];
+        const tangent = arg.str(c.args.slopeMeasure) === "tangent";
+        const nBins = reg === "PaBa" ? undefined : arg.num(c.args.NBins) ?? 1e6;
+        const close = (a: number, b: number, floor: number): boolean => errorOf(a, b, floor) <= 1e-9;
+        const ci = r.methodCi === "analytical" && hasUnitSlope(u, v) && actual.Slope![2] !== exp.Slope![2] && exp.Slope![2] === -Infinity;
+        if (scale === undefined && (hiddenUnitSlope(u, v) || ci || jackHidden(u, v, exp))) {
+          reasons.set("a slope of -1 hidden by rounding, or the lower position with one (mcr as computed)", (reasons.get("a slope of -1 hidden by rounding, or the lower position with one (mcr as computed)") ?? 0) + 1);
+          const own = pabaAsComputed(u, v, tangent, r.confLevel, nBins);
+          const w = Math.max(...v);
+          const parts = r.methodCi === "analytical" ? [0, 1, 2] : [0];
+          for (const i of parts) {
+            const at = i === 0 ? 0 : i + 1;
+            if (!close(own.slope[i]!, exp.Slope![at]!, 0) || !close(own.intercept[i]!, exp.Intercept![at]!, w)) failures.push(`#${index} as computed [${i}]: ${own.slope[i]} ${own.intercept[i]} / R ${exp.Slope![at]} ${exp.Intercept![at]}`);
+          }
+          (exp.B1jack ?? []).forEach((b, i) => {
+            const f = pabaAsComputed(u.filter((_, j) => j !== i), v.filter((_, j) => j !== i), tangent, 0.95, nBins);
+            if (!close(f.slope[0], b, 0) || !close(f.intercept[0], exp.B0jack![i]!, w)) failures.push(`#${index} jackknife as computed ${i}: ${f.slope[0]} / R ${b}`);
+          });
+          for (const f of Object.keys(exp)) if (!["xmean", "nsamples"].includes(f)) delete exp[f];
+        } else if (exp.nPos !== undefined && scale === undefined) {
+          const seen = cusumAsComputed(u, v, exp.Intercept![0]!, exp.Slope![0]!);
+          if (seen[0] === exp.nPos[0] && seen[1] === exp.nNeg![0] && close(seen[2], exp["max.cusum"]![0]!, 0)
+            && actual.nPos![0]! <= seen[0] && actual.nNeg![0]! <= seen[1] && (actual.nPos![0]! < seen[0] || actual.nNeg![0]! < seen[1])) {
+            reasons.set("CUSUM: points on the line up to rounding (mcr as computed)", (reasons.get("CUSUM: points on the line up to rounding (mcr as computed)") ?? 0) + 1);
+            for (const f of ["nPos", "nNeg", "max.cusum"]) delete exp[f];
+          }
+        }
+      }
       let usedRef = false;
       for (const [field, e] of Object.entries(exp)) {
         const a = actual[field];

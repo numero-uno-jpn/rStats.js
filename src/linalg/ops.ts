@@ -524,7 +524,7 @@ export function rbind(...frames: DataFrame[]): DataFrame;
 export function rbind(...args: (Operand | DataFrame)[]): number[][] | DataFrame
  {
   const frames = framesOf(args);
-  return frames === undefined ? bindParts(args as Operand[], false) : rbindFrames(frames);
+  return frames === undefined ? naNumbers(bindParts(args as Operand[], false)) : rbindFrames(frames);
 }
 
 /**

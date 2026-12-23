@@ -494,6 +494,7 @@
       "test/check1351Fixes-p3n.test.ts",
       "test/degenerate134b-netmeta.test.ts",
       "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/fuzz1351-tests-htestApw.test.ts",
       "test/netmeta.test.ts",
       "test/pairwiseRr134.test.ts"

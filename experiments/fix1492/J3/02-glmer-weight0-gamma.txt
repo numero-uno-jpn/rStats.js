@@ -1,0 +1,10 @@
+gamma w0 sigma 0.30925685 theta 0.751059 logLik -52.423874 nobs 48 BIC 120.33255 SE 0.2228824 0.0669269 
+gamma removed sigma 0.34757469 theta 0.751059 logLik -52.423874 nobs 38 BIC 119.39809 SE 0.2228824 0.0669269 
+poisson w0 sigma 1 theta 0.40449 logLik -80.204758 nobs 48 BIC 172.02312 SE 0.268177 0.125544 
+poisson removed sigma 1 theta 0.40449 logLik -80.204758 nobs 38 BIC 171.32228 SE 0.268177 0.125544 
+1 PIRLS loop resulted in NaN value 
+2 PIRLS loop resulted in NaN value 
+19 PIRLS loop resulted in NaN value 
+23 PIRLS loop resulted in NaN value 
+36 PIRLS loop resulted in NaN value 
+Gamma inverse: failures 5 of 40

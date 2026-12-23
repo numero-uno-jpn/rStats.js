@@ -127,7 +127,7 @@ const CLUSTER = 0.05;
  * as minRootModulus in src/timeseries/arima.ts). Each of the m eigenvalues is then replaced by w. Two simple roots
  * closer than about sqrt(eps) of their size are such a double root (R's polyroot merges them as well); roots 1e-6
  * apart are not. Eigenvalues not taken stay as they are (polished by Newton's method), so a polynomial without close
- * roots keeps its bits. Written for rStats.js (Taylor coefficients by repeated synthetic division).
+ * roots keeps its bits. Two eigenvalues more than 1e-4 of their size (three: 3e-3) from the root are not taken. Written for rStats.js (Taylor coefficients by repeated synthetic division).
  */
 function multipleRoots(c: readonly number[], wr: readonly number[], wi: readonly number[]): Map<number, [number, number]> {
   const out = new Map<number, [number, number]>();
@@ -178,6 +178,10 @@ function multipleAt(c: readonly number[], absC: readonly number[], re: readonly 
     if (Math.hypot(sr, si) <= 4 * Number.EPSILON * Math.hypot(wr, wi)) break;
   }
   if (!Number.isFinite(wr) || !Number.isFinite(wi)) return undefined;
+  // (a polynomial with many close roots is also within rounding of one with a double root in place of two of them 6 %
+  // apart: the eigenvalues must lie as close as those of a double or triple root do, 2e-6 and 5e-4 at most in tests)
+  const reach = (m === 2 ? 1e-4 : m === 3 ? 3e-3 : Infinity) * Math.hypot(wr, wi);
+  if (re.some((v, j) => Math.hypot(v - wr, im[j]! - wi) > reach)) return undefined;
   const T = taylor(c, wr, wi, m - 2);
   const S = taylor(absC, Math.hypot(wr, wi), 0, m - 2);
   return T.every(([tr, ti], j) => Math.hypot(tr, ti) <= tol * S[j]![0]) ? [wr, wi] : undefined;

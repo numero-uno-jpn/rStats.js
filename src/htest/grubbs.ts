@@ -5,7 +5,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naVectorized } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
-import { groupMoments, standardize } from "../internal/summary.js";
+import { groupMoments, mean, standardize } from "../internal/summary.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { betaIncDD } from "../special/incbet.js";
 import { ddDiv, ddMulNum, ddSub, twoProd } from "../special/dd.js";
@@ -153,7 +153,7 @@ export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 
 
 /**
  * Grubbs' test for one outlier. Type 10 tests the value farthest from the mean (the highest or the lowest; the highest
- * on a tie), or with `opposite` the value at the other end, and reports G and U. The alternative names the value as R
+ * on a tie, also a tie up to rounding), or with `opposite` the value at the other end, and reports G and U. The alternative names the value as R
  * prints it (15 significant digits). NaN observations are omitted; infinities are rejected. A constant sample has undefined statistics and p = NaN.
  * The two-sided p-value (`twoSided`) is min(1, 2 × the one-sided p-value); outliers' reflects it to 2 − 2p above 1.
  *
@@ -186,7 +186,11 @@ export function grubbsTest(x: Sample, options: GrubbsTestOptions = {}): GrubbsTe
     if (values[i]! < values[lo]!) lo = i;
   }
   const z = standardize(values);
-  const highest = !(Math.abs(z[lo]!) > Math.abs(z[hi]!)) !== opposite;
+  // (a tie also where only the rounding of the values and of their mean separates the two distances: 0.7 - 0.15 and
+  // 0.15 + 0.4; quarters, so that the differences cannot overflow)
+  const [a, b, m] = [values[lo]! / 4, values[hi]! / 4, mean(values) / 4];
+  const tie = Math.abs(b - m - (m - a)) <= 8 * Number.EPSILON * Math.max(Math.abs(a), Math.abs(b));
+  const highest = (tie || !(Math.abs(z[lo]!) > Math.abs(z[hi]!))) !== opposite;
   const index = highest ? hi : lo;
   const extreme = values[index]!;
   const G = Math.abs(z[index]!);

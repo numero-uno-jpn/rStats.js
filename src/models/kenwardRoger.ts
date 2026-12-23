@@ -22,6 +22,7 @@
 import { plainArrays } from "../internal/typed.js";
 import { lmer, lmerInternals, withoutZeroWeightRows, type LmerResult } from "./lmer.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
+import { basisView } from "./mixedBasis.js";
 import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, transpose, zeros, type Mat } from "./emmLinalg.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
@@ -102,12 +103,43 @@ export function kenwardRoger(fit: LmerResult): KenwardRoger {
   const ri = lmerInternals(reml);
   // (a weighted fit: its whitened structure, whose V is σ² I + Z'GZ' (Var(y') = W^½ Var(y) W^½), without the rows of
   // weight 0: as rows of zeros they would be observations of σ² in the information)
-  const kr = kenwardRogerAt(withoutZeroWeightRows(ri.structure, ri.weights), ri.theta, reml.sigma, internals.reml ? undefined : fit.vcov);
+  const kr = kenwardRogerOnBases(withoutZeroWeightRows(ri.structure, ri.weights), ri.theta, reml.sigma, internals.reml ? undefined : fit.vcov);
   kr.warnings = [...new Set([...fit.warnings, ...(reml === fit ? [] : reml.warnings)])];
   reported("kenwardRoger", kr, fit);
   attachState(fit, CACHE, kr);
   return inheritUsage(copyOf(kr), [fit]);
 }
+
+/**
+ * {@link kenwardRogerAt}, computed on orthogonal bases where the columns of X or of a random-effects term are nearly
+ * collinear (a covariate far from 0 next to an intercept: a year), and taken back to the given columns: the model is the
+ * same, and the information of the variance parameters, whose condition is the fourth power of mean / sd, lost its
+ * digits (the df of a slope on year with (year | g) were wrong by a factor of 2; experiments/fix1492/J3)
+ */
+function kenwardRogerOnBases(s: MixedModelStructure, theta: readonly number[], sigma: number, phiForDf?: readonly (readonly number[])[]): KenwardRoger {
+  const view = basisView(s, theta, KR_LIMIT);
+  if (view === undefined) return kenwardRogerAt(s, theta, sigma, phiForDf);
+  // (Φ of the basis is R Φ R')
+  const phi = phiForDf === undefined ? undefined : view.fixedCovarianceOnBasis(phiForDf);
+  const kr = kenwardRogerAt(view.structure, view.theta, sigma, phi);
+  const map = view.varianceMap();
+  const checked = (L: readonly (readonly number[])[]): number[][] => {
+    const rows = plainArrays(L);
+    if (rows.some((row) => row.length !== s.xColNames.length)) throw new RangeError("non-conformable arguments");
+    return view.contrasts(rows);
+  };
+  return {
+    vcovAdj: view.fixedCovariance(kr.vcovAdj),
+    vcov: view.fixedCovariance(kr.vcov),
+    W: mul(mul(map, kr.W), transpose(map)),
+    ddf: (L) => kr.ddf(checked(L)),
+    fScaling: (L) => kr.fScaling(checked(L)),
+    warnings: kr.warnings,
+  };
+}
+
+/** The part of a column outside those before it, over its norm, below which {@link kenwardRogerOnBases} uses bases */
+const KR_LIMIT = 0.05;
 
 /** A copy of the cached quantities (its matrices too): a caller that changes them does not change what later calls
  * and emmeans see for the fit (1.44.3) */

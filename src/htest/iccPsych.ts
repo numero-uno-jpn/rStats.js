@@ -207,16 +207,120 @@ function ssOfMeans(m: readonly DD[], g: DD, w: number): DD {
 }
 
 /**
+ * REML of the crossed model where the observed ratings are additive, y_ij = a_i + b_j up to rounding, in the limit of a
+ * residual variance of 0; undefined where they are not additive. The effects s_i = a_i - μ - t_c and r_j = b_j + t_c are
+ * then known but for μ and one shift t_c for each connected part c of the table (its n_c subjects and k_c raters), and
+ * the restricted likelihood is their normal density integrated over μ and the t_c. With ρ = σ²_s/σ²_r, w_c = 1/(ρ/n_c +
+ * 1/k_c), d_c the sum of the means of a and b of the part and ν = S + K - C - 1:
+ * -2 log L = S log ρ + Σ log(n_c/ρ + k_c) + log Σ w_c + ν(1 + log(2π Q/ν)), Q = SSa/ρ + SSb + Σ w_c (d_c - d̄)²,
+ * σ²_r = Q/ν, SSa and SSb within the parts. For one part: σ²_s = SSa/(S - 1), σ²_r = SSb/(K - 1).
+ * `exact`: whether there are more ratings than effects, so that the likelihood has no bound as the residual variance
+ * tends to 0 (this limit is then the solution whatever the criterion elsewhere)
+ */
+function remlAdditive(
+  cells: readonly { i: number; j: number; y: number }[],
+  n: number,
+  k: number,
+  size: number,
+): { subject: number; rater: number; crit: number; exact: boolean } | undefined {
+  // a and b by a breadth-first walk of each connected part (nodes: subjects 0..n-1, raters n..n+k-1)
+  const edges: { to: number; y: number }[][] = Array.from({ length: n + k }, () => []);
+  for (const { i, j, y } of cells) {
+    edges[i]!.push({ to: n + j, y });
+    edges[n + j]!.push({ to: i, y });
+  }
+  const value = new Float64Array(n + k);
+  const depth = new Int32Array(n + k).fill(-1);
+  const parts: { a: number[]; b: number[] }[] = [];
+  let steps = 0;
+  for (let from = 0; from < n; from++) {
+    if (depth[from] !== -1 || edges[from]!.length === 0) continue;
+    const part = { a: [] as number[], b: [] as number[] };
+    depth[from] = 0;
+    const queue = [from];
+    for (let q = 0; q < queue.length; q++) {
+      const u = queue[q]!;
+      part[u < n ? "a" : "b"].push(value[u]!);
+      steps = Math.max(steps, depth[u]!);
+      for (const { to, y } of edges[u]!) {
+        if (depth[to] !== -1) continue;
+        depth[to] = depth[u]! + 1;
+        value[to] = y - value[u]!;
+        queue.push(to);
+      }
+    }
+    parts.push(part);
+  }
+  // the rounding of the ratings (size: the largest) and of the sums along the walk
+  const tol = 8 * Number.EPSILON * size * (steps + 1);
+  if (cells.some(({ i, j, y }) => Math.abs(y - value[i]! - value[n + j]!) > tol)) return undefined;
+  const S = parts.reduce((v, p) => v + p.a.length, 0);
+  const K = parts.reduce((v, p) => v + p.b.length, 0);
+  const C = parts.length;
+  const exact = cells.length > S + K - C;
+  const mean = (v: readonly number[]): number => v.reduce((x, y) => x + y, 0) / v.length;
+  const same = (v: readonly number[]): boolean => Math.max(...v) - Math.min(...v) <= 2 * tol;
+  const ss = (v: readonly number[]): number => {
+    if (same(v)) return 0;
+    const m = mean(v);
+    return v.reduce((x, y) => x + (y - m) ** 2, 0);
+  };
+  const SSa = parts.reduce((v, p) => v + ss(p.a), 0);
+  const SSb = parts.reduce((v, p) => v + ss(p.b), 0);
+  if (exact && SSb === 0) {
+    // no differences between the raters: each subject has one value, whose variance is the subjects'
+    const values = parts.flatMap((p) => p.a.map((v) => v + p.b[0]!));
+    return { subject: ss(values) / (S - 1), rater: 0, crit: -Infinity, exact };
+  }
+  if (exact && SSa === 0) return { subject: 0, rater: NaN, crit: -Infinity, exact };
+  const nu = S + K - C - 1;
+  if (C === 1 && (SSa === 0 || SSb === 0)) return undefined;
+  const at = (logRho: number): { crit: number; Q: number } => {
+    const rho = Math.exp(logRho);
+    const w = parts.map((p) => 1 / (rho / p.a.length + 1 / p.b.length));
+    const d = parts.map((p) => mean(p.a) + mean(p.b));
+    const W = w.reduce((x, y) => x + y, 0);
+    const center = w.reduce((x, y, c) => x + y * d[c]!, 0) / W;
+    const Q = SSa / rho + SSb + w.reduce((x, y, c) => x + y * (d[c]! - center) ** 2, 0);
+    const logs = parts.reduce((x, p) => x + Math.log(p.a.length / rho + p.b.length), 0);
+    return { crit: S * logRho + logs + Math.log(W) + nu * (1 + Math.log((2 * Math.PI * Q) / nu)), Q };
+  };
+  let x: number;
+  if (C === 1) x = Math.log(SSa / (S - 1) / (SSb / (K - 1)));
+  else {
+    // the lowest point of a grid, then golden sections between its neighbours
+    const grid = Array.from({ length: 121 }, (_, i) => (i - 60) / 2);
+    const g = grid.reduce((best, v, i) => (at(v).crit < at(grid[best]!).crit ? i : best), 0);
+    if (g === 0 || g === grid.length - 1) return undefined;
+    let [lo, hi] = [grid[g - 1]!, grid[g + 1]!];
+    const section = (Math.sqrt(5) - 1) / 2;
+    while (hi - lo > 1e-9) {
+      const [u, v] = [hi - section * (hi - lo), lo + section * (hi - lo)];
+      if (at(u).crit <= at(v).crit) hi = v;
+      else lo = u;
+    }
+    x = (lo + hi) / 2;
+  }
+  const { crit, Q } = at(x);
+  return { subject: (Math.exp(x) * Q) / nu, rater: Q / nu, crit, exact };
+}
+
+/**
  * REML of the crossed model y_ij = μ + s_i + r_j + e_ij on the observed cells (missing ratings), for ratings scaled to
  * moderate size and centred: the variances of the subjects, the raters and the residual, and the REML criterion
  * (-2 log restricted likelihood, as lme4's REMLcrit). The relative standard deviations θ = (σ_s/σ_e, σ_r/σ_e) >= 0
- * minimise the profiled criterion (nlminb, then Newton steps with a finite-difference Hessian for the last digits)
+ * minimise the profiled criterion (nlminb, then Newton steps with a finite-difference Hessian for the last digits).
+ * Additive ratings, where the residual variance can be 0: {@link remlAdditive}. `size`: the largest rating before the
+ * centring
  */
 function remlCrossed(
   cells: readonly { i: number; j: number; y: number }[],
   n: number,
   k: number,
+  size: number,
 ): { subject: number; rater: number; residual: number; crit: number } {
+  const additive = remlAdditive(cells, n, k, size);
+  if (additive?.exact === true) return { ...additive, residual: 0 };
   const N = cells.length;
   const rowN = new Float64Array(n);
   const colN = new Float64Array(k);
@@ -317,6 +421,21 @@ function remlCrossed(
     const next = search(from).par.map((v) => Math.max(v, 0));
     t = f(next) < low ? next : from;
   }
+  // the criterion can have more than one minimum (sparse tables): search also from the lowest points of a grid
+  const steps = [0, 0.1, 0.3, 1, 3, 10, 30, 100, 300, 1000];
+  const values = steps.map((a) => steps.map((b) => f([a, b])));
+  const minima = steps.flatMap((a, i) =>
+    steps.flatMap((b, j) => {
+      const v = values[i]![j]!;
+      const lowest = [-1, 0, 1].every((di) => [-1, 0, 1].every((dj) => !((values[i + di]?.[j + dj] ?? Infinity) < v)));
+      return lowest ? [{ par: [a, b], v }] : [];
+    }),
+  );
+  for (const { par } of minima.sort((a, b) => a.v - b.v).slice(0, 4)) {
+    const next = search(par).par.map((v) => Math.max(v, 0));
+    const low = f(t);
+    if (f(next) < low - 1e-9 * Math.abs(low)) t = next;
+  }
   // Newton steps on the free coordinates (a coordinate at 0 whose derivative is not negative stays there)
   for (let it = 0; it < 6; it++) {
     // (steps of 1e-3 for the curvature, which is smooth; the gradient's error is that of the step squared)
@@ -357,6 +476,8 @@ function remlCrossed(
   }
   const { crit: value, r2 } = crit(t[0]!, t[1]!);
   const residual = r2 / (N - 1);
+  // as many ratings as effects: the criterion is bounded, with its limit for a residual variance of 0
+  if (additive !== undefined && additive.crit <= value + 1e-7) return { ...additive, residual: 0 };
   return { subject: t[0]! * t[0]! * residual, rater: t[1]! * t[1]! * residual, residual, crit: value };
 }
 
@@ -383,7 +504,8 @@ function remlCrossed(
  * transformed by Spearman-Brown), not irr's (McGraw and Wong's average-agreement interval).
  *
  * Where the residual mean square is 0 (ratings that differ between raters by constants), the F statistics of ICC2 and
- * ICC3 are Infinity with p-value 0, and ICC3, ICC3k and their bounds are 1.
+ * ICC3 are Infinity with p-value 0, and ICC3, ICC3k and their bounds are 1. With missing ratings the same holds: the
+ * variances of the subjects and the raters are then the REML estimates in the limit of a residual variance of 0.
  *
  * @param x An n × k matrix of ratings (array of rows); `NaN` for a missing rating (REML path only).
  * @param options See {@link ICCOptions}.
@@ -455,7 +577,8 @@ export function ICC(x: readonly (readonly number[])[], options: ICCOptions = {})
     const raters = new Set(cells.map((c) => c.j)).size;
     if (subjects < 2 || raters < 2 || cells.length < 3) throw new RangeError("at least 2 subjects and 2 raters with ratings are needed");
     if (cells.every((c) => c.y === cells[0]!.y)) throw new RangeError("all ratings are equal");
-    const v = remlCrossed(cells, n, k);
+    const v = remlCrossed(cells, n, k, sc.reduce((m, r) => r.reduce((u, w) => Math.max(u, Math.abs(w)), m), 0));
+    if (v.subject === 0 && v.residual === 0) throw new RangeError("every subject has the same ratings: the coefficients are undefined");
     // the mean squares as psych forms them from the components, in units 2^(2 kx)
     const S = (u: number): Scaled => ({ v: [u, 0], e: 2 * kx });
     MSB = S(k * v.subject + v.residual);

@@ -1530,7 +1530,7 @@
         "id": "seRmean",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "Standard error of `rmean` per stratum (NaN when rmean is \"none\").",
+        "description": "Standard error of `rmean` per stratum (NaN when rmean is \"none\"): Greenwood's, or for a robust curve the\ninfinitesimal jackknife with the same subjects as `stdErr`.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
         "provenance": {
@@ -2802,6 +2802,7 @@
       "test/diag135SurvivalEdge.test.ts",
       "test/fix1492-args-lengths.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-surv-s2.test.ts",
       "test/fix1492-surv-survreg.test.ts",
       "test/fix1492-surv2-survfit.test.ts",
       "test/format.test.ts",

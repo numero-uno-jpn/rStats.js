@@ -41,7 +41,15 @@ const NDIFFS_TYPE_VALUES = ["level", "trend"] as const;
 export function boxCox(x: readonly number[], lambda: number): number[] {
   x = naNumbers(x); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
-  return x.map((v) => (lambda === 0 ? Math.log(v) : (Math.sign(v) * Math.abs(v) ** lambda - 1) / lambda));
+  // (for lambda < 0 the transform is below -1 / lambda for every positive value and has no value for the others, R's NA; the
+  // sign-preserving form gave numbers above that bound, which invBoxCox does not take back; 1.49.2)
+  return x.map((v) => (lambda === 0 ? Math.log(v) : lambda < 0 && v < 0 ? NaN : (Math.sign(v) * Math.abs(v) ** lambda - 1) / lambda));
+}
+
+/** A warning where the transformation of `x`, giving `z`, left out observed values (the models take them as missing) */
+export function boxCoxDropped(x: readonly number[], z: readonly number[]): string[] {
+  const k = x.reduce((s, v, i) => s + (!Number.isNaN(v) && Number.isNaN(z[i]!) ? 1 : 0), 0);
+  return k > 0 ? [`${k} negative value${k === 1 ? " has" : "s have"} no Box-Cox transform with this 'lambda' and ${k === 1 ? "is" : "are"} treated as missing`] : [];
 }
 
 /**
@@ -221,7 +229,11 @@ export interface ForecastArimaResult extends ArimaResult {
   lambda: number | null;
   /** Whether the back-transformation was bias-adjusted. */
   biasadj: boolean;
-  /** Fitted values on the original scale. */
+  /**
+   * Fitted values on the original scale: the series less `residuals`, as R's. The residuals are divided by the square
+   * root of their variance factor, so after a missing value (and at the start of a series) these are not quite the
+   * one-step predictions.
+   */
   fitted: number[];
   /** The series on the original scale. */
   series: number[];
@@ -290,7 +302,8 @@ function forecastArimaCore(y: readonly number[], options: ForecastArimaOptions, 
   const fittedZ = z.map((v, i) => v - raw[i]!);
   const biasadj = options.biasadj ?? false;
   const fitted = lambda === null ? fittedZ : invBoxCox(fittedZ, lambda, { biasadj, fvar: sigma2 });
-  const out = { ...fit, residuals: raw, sigma2, sigma2Mle: fit.sigma2, aicc, bic, lambda, biasadj, fitted, series: y.slice(), drift };
+  const out = { ...fit, residuals: raw, sigma2, sigma2Mle: fit.sigma2, aicc, bic, lambda, biasadj, fitted, series: y.slice(), drift,
+    warnings: [...(lambda === null ? [] : boxCoxDropped(y, z)), ...fit.warnings] };
   if (c !== 1) registerScaledArima(out, { ...fitS, sigma2: sigma2S }, c);
   return out;
 }

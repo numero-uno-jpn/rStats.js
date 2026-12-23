@@ -1,0 +1,15 @@
+--- a/src/multivariate/classIntervals.ts
++++ b/src/multivariate/classIntervals.ts
+@@ -293,8 +293,10 @@
+         break;
+       case "maximum": {
+         const gaps = sorted.slice(1).map((u, i) => ({ gap: u - sorted[i]!, mid: mid(sorted[i]!, u) }));
+-        const cut = [...gaps].map((g) => g.gap).sort((a, b) => b - a)[nn - 2]!;
+-        brks = [min, ...gaps.filter((g) => g.gap >= cut).map((g) => g.mid).sort((a, b) => a - b), max];
++        // (the n - 1 largest gaps, the first ones among equal gaps: classInt cuts at every gap equal to the last of them,
++        // which gives more than n classes on whole numbers; 1.49.2)
++        const cuts = [...gaps].sort((a, b) => b.gap - a.gap).slice(0, nn - 1);
++        brks = [min, ...cuts.map((g) => g.mid).sort((a, b) => a - b), max];
+         break;
+       }
+       case "headtails": {

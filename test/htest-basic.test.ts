@@ -147,6 +147,14 @@ for (const [name, [tolerance, call]] of Object.entries(calls)) {
         }
         for (const [field, exp] of Object.entries(c.expected)) {
           const e = Array.isArray(exp) ? exp.map(num) : [num(exp)];
+          // SciPy has no expected count: the script that made the fixture took R's formula, with r on the other time
+          // base. Checked against that formula, then replaced by the right one (1.49.2, review htest6 H7)
+          if (name === "poissonTest" && field === "parameter" && (c.args.x as number[]).length === 2) {
+            const [x, T, r] = [c.args.x as number[], nums(c.args.T), num(c.args.r as string)];
+            const top = (x[0]! + x[1]!) * r * T[0]!;
+            expect(relativeError(e[0]!, top / (T[0]! + r * T[1]!))).toBeLessThan(1e-12);
+            e[0] = top / (r * T[0]! + T[1]!);
+          }
           const v = actual[field];
           const av = Array.isArray(v) ? (v as number[]) : [v as number];
           e.forEach((ev, i) => {
@@ -222,6 +230,15 @@ htestSuite({
     ([] as unknown[]).concat(c.args.T).includes("0")
       ? { expected: { error: "'T' must be positive" }, reason: "poisson.test with T = 0: R returns NaN or Infinity" }
       : undefined,
+  // 1.49.2 (review htest6 H7): two counts, the expected first count n r T1 / (r T1 + T2); R: n r T1 / (T1 + r T2)
+  knownDifference: (a, field, expected, actual) => {
+    const x = arg.vec(a.x)!, T = arg.vec(a.T) ?? [1, 1], r = arg.num(a.r) ?? 1;
+    if (field !== "parameter" || x.length !== 2 || r === 1 || T[0] === T[1]) return undefined;
+    const top = (x[0]! + x[1]!) * r * T[0]!;
+    return relativeError(expected, top / (T[0]! + r * T[1]!)) <= 1e-12 && relativeError(actual, top / (r * T[0]! + T[1]!)) <= 1e-12
+      ? "poisson.test with two counts and a ratio r other than 1: R's expected count1 has r on the other time base"
+      : undefined;
+  },
 });
 htestSuite({
   name: "varTest",

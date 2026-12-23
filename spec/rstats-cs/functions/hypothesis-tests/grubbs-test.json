@@ -161,7 +161,7 @@
     ]
   },
   "semantics": {
-    "summary": "Grubbs' test for one outlier. Type 10 tests the value farthest from the mean (the highest or the lowest; the highest\non a tie), or with `opposite` the value at the other end, and reports G and U. The alternative names the value as R\nprints it (15 significant digits). NaN observations are omitted; infinities are rejected. A constant sample has undefined statistics and p = NaN.\nThe two-sided p-value (`twoSided`) is min(1, 2 × the one-sided p-value); outliers' reflects it to 2 − 2p above 1.\n\nEquivalent to R's `outliers::grubbs.test()`. Type 10 only.",
+    "summary": "Grubbs' test for one outlier. Type 10 tests the value farthest from the mean (the highest or the lowest; the highest\non a tie, also a tie up to rounding), or with `opposite` the value at the other end, and reports G and U. The alternative names the value as R\nprints it (15 significant digits). NaN observations are omitted; infinities are rejected. A constant sample has undefined statistics and p = NaN.\nThe two-sided p-value (`twoSided`) is min(1, 2 × the one-sided p-value); outliers' reflects it to 2 − 2p above 1.\n\nEquivalent to R's `outliers::grubbs.test()`. Type 10 only.",
     "details": [
       "The test examines the value farthest from the sample mean, choosing the highest value on a tie; with opposite = true it examines the value at the other end of the sample.",
       "The result reports G and U, and the named value is shown as R prints it (15 significant digits).",
@@ -522,6 +522,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3n.test.ts",
+      "test/fix1492-j8-agree.test.ts",
       "test/fuzz1351-tests-htestAnorm.test.ts",
       "test/grubbsTest.test.ts",
       "test/resultWarnings134b.test.ts",

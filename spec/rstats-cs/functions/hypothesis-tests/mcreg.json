@@ -1449,6 +1449,7 @@
   "verification": {
     "tests": [
       "test/fix1492-htest-agreement.test.ts",
+      "test/fix1492-j8-mcreg.test.ts",
       "test/fuzz1351-tests-agree.test.ts",
       "test/mcreg.test.ts",
       "test/mcreg135Edge.test.ts",

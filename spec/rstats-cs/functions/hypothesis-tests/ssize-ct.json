@@ -1031,6 +1031,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fuzz1351-tests-pilot.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",

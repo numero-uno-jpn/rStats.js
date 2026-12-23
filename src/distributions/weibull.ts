@@ -122,9 +122,9 @@ export function pweibull1(q: number, shape: number, scale: number, lowerTail: bo
   } else {
     const l = mulLarge(logU(q, scale), shape);
     t = ddExp(l);
-    // log(1 - exp(-t)) = log t - t / 2 + ...: below e^-700 it is log t, which stays exact where t is subnormal. Where
-    // t underflows to 0 the result is -Infinity, as in R (pweibull(1e-5, 1000, log.p = TRUE) is -Inf)
-    if (lowerTail && logP && l[0] < -700) return t[0] === 0 ? -Infinity : l[0] + l[1];
+    // log(1 - exp(-t)) = log t - t / 2 + ...: below e^-700 it is log t, which stays exact where t is subnormal or
+    // underflows to 0 (R gives -Inf for the latter: pweibull(1e-5, 1000, log.p = TRUE) is 1000 log(1e-5) = -11512.9)
+    if (lowerTail && logP && l[0] < -700) return l[0] + l[1];
   }
   if (!lowerTail) return logP ? -t[0] - t[1] : expNeg(t);
   const s = t[0] + t[1];

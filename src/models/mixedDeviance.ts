@@ -94,6 +94,12 @@ export interface ProfiledDevianceOptions {
   gradient?: boolean;
   /** Also (R_X' R_X)⁻¹. */
   rxInverse?: boolean;
+  /**
+   * The gradient with Z'res from û = Λ'Z'res where the diagonal elements of a term's block are at least 1. At a large
+   * θ the sums of the residuals in the groups, û / θ, are differences of the group effects, and their rounding kept
+   * the minimisation from converging (θ 400 and more).
+   */
+  exactAtLargeTheta?: boolean;
 }
 
 /** What does not depend on θ: the cross-products, Z by rows, the groups of columns and the pattern of the factor */
@@ -660,7 +666,7 @@ export function profiledDeviance(
     out.rxInverse = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => sInverse![i + j * p]!));
   }
   if (options.gradient === true) {
-    out.gradient = sparseGradient(structure, sys, t, l, theta, reml, { res, uv, prss, ws, xResiduals, sInverse: sInverse! });
+    out.gradient = sparseGradient(structure, sys, t, l, theta, reml, { res, uv, prss, ws, xResiduals, sInverse: sInverse!, exact: options.exactAtLargeTheta === true });
   }
   return out;
 }
@@ -818,6 +824,7 @@ interface GradientInputs {
   ws: Float64Array[];
   xResiduals: Float64Array[];
   sInverse: Float64Array;
+  exact: boolean;
 }
 
 /**
@@ -995,7 +1002,7 @@ function sparseGradient(
   l: Float64Array,
   theta: readonly number[],
   reml: boolean,
-  { res, uv, prss, ws, xResiduals, sInverse }: GradientInputs,
+  { res, uv, prss, ws, xResiduals, sInverse, exact }: GradientInputs,
 ): number[] {
   const { n, p, q } = sys;
   const sums = levelTraceSums(sys, selectedInverse(sys, l), t);
@@ -1012,6 +1019,21 @@ function sparseGradient(
   for (let i = 0; i < n; i++) {
     const ri = res[i]!;
     for (let c = sys.rowStart[i]!; c < sys.rowStart[i + 1]!; c++) zRes[sys.rowCols[c]!]! += sys.rowValues[c]! * ri;
+  }
+  if (exact) {
+    for (let h = 0; h < sys.nGroups; h++) {
+      const k = sys.groupTerm[h]!;
+      const nc = sys.termNc[k]!;
+      const tk = t[k]!;
+      if (!Array.from({ length: nc }, (_, c) => Math.abs(tk[c + c * nc]!) >= 1).every(Boolean)) continue;
+      // T' (Z'res) = û of the group, by back substitution
+      const first = sys.groupStart[h]!;
+      for (let c = nc - 1; c >= 0; c--) {
+        let v = uv[first + c]!;
+        for (let m = c + 1; m < nc; m++) v -= tk[m + c * nc]! * zRes[first + m]!;
+        zRes[first + c] = v / tk[c + c * nc]!;
+      }
+    }
   }
   // REML: V = W S⁻¹ (q × p) and E'Z (p × q), both column-major
   let v: Float64Array | undefined;

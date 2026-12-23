@@ -2,6 +2,7 @@
 // experiments/tsmeta120-log.md items 6-9, 14-15, 17-18, 94).
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { pf } from "../src/entries/distributions.js";
 import { adfTest, jarqueBeraTest, kpssTest, poTest, ppTest, runsTest, terasvirtaTest, whiteTest, type TseriesTest } from "../src/entries/timeseries.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/tseries.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -33,7 +34,14 @@ describe("tseries", () => {
         white: () => whiteTest(y, { seed: 1 }), white_F: () => whiteTest(y, { seed: 7, type: "F" }), white_l2: () => whiteTest(y, { seed: 3, lag: 2, q: 6, qstar: 3 }),
       };
       const bad: string[] = [];
-      for (const [k, run] of Object.entries(runs)) for (const b of check(run(), c[k], 1e-9)) bad.push(`${k}: ${b}`);
+      // the F forms: R takes m - df residual degrees of freedom (m rows, df added terms) and leaves out the intercept and
+      // the lag of the regression; rStats.js the residual degrees of freedom of the larger regression (1.49.2)
+      const expected = (k: string): unknown => {
+        if (k !== "tera_F" && k !== "white_F") return c[k];
+        const [df, m] = arr(c[k].parameter) as [number, number], statistic = (num(c[k].statistic) * (m - 2)) / m;
+        return { statistic, parameter: [df, m - 2], p: pf(statistic, df, m - 2, { lowerTail: false }) };
+      };
+      for (const [k, run] of Object.entries(runs)) for (const b of check(run(), expected(k), 1e-9)) bad.push(`${k}: ${b}`);
       expect(bad).toEqual([]);
     });
   }

@@ -4,6 +4,7 @@ import { qcc, cusum, ewma, ewmaSmooth, type QccData, type QccOptions } from "../
 import {
   ocCurves, processCapability, mqcc, qccOverdispersionTest, paretoChart, qccGroups,
 } from "../src/descriptive/qccTools.js";
+import { rightCpmLimits } from "./helpers/cpmLimits.js";
 
 // R fixture from oracle/qcc.R (npm run oracle -- qcc): qcc 2.7
 const fx = JSON.parse(readFileSync(new URL("./fixtures/qcc.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -183,7 +184,12 @@ describe("processCapability against qcc::process.capability", () => {
       const key = JSON.stringify(c.spec) + JSON.stringify(o), r = c.result;
       if (p.nobs !== r.nobs) bad.push(`${key} nobs`);
       compare(bad, `${key} target`, [p.target], [r.target]);
-      const I = r.indices as (number | null)[][];
+      const I = (r.indices as (number | null)[][]).map((x) => [...x]);
+      // (qcc's Cpm limits have other degrees of freedom: checked against its formula, then the right ones)
+      const cpm = I[4]!;
+      if (cpm[0] !== null) {
+        [cpm[1], cpm[2]] = rightCpmLimits([cpm[1]!, cpm[2]!], cpm[0]!, p.nobs, (p.center - p.target) / p.stdDev, c.conf ?? 0.95);
+      }
       compare(bad, `${key} value`, p.indices.value, I.map((x) => x[0]), 1e-11);
       compare(bad, `${key} lower`, p.indices.lower, I.map((x) => x[1]), 1e-11);
       compare(bad, `${key} upper`, p.indices.upper, I.map((x) => x[2]), 1e-11);

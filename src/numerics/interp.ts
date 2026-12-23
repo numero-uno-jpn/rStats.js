@@ -777,15 +777,17 @@ export function splinefun(x: Sample, y: Sample, options: SplinefunOptions = {}):
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const f = splinefunOrder(x, y, options);
-  reportWarnings("splinefun", interpWarnings("splinefun", x, y, options.ties, options.method));
+  reportWarnings("splinefun", interpWarnings("splinefun", x, y, options.ties, splineMethod(options.method, SPLINEFUN_METHODS)));
   // null in the points is a missing value, as NaN (experiments/debug144-log.md null)
   return (xq: Sample, ...args: unknown[]) => f(naNumbers(xq), optionalArgs<SplineFunctionOptions>(["deriv"], args, "the function from splinefun").deriv ?? 0);
 }
 
+const SPLINEFUN_METHODS = ["fmm", "periodic", "natural", "monoH.FC", "hyman"] as const;
+
 /** splinefun as a function of x and the order of derivative */
 function splinefunOrder(x: Sample, y: Sample, options: SplinefunOptions): (xq: Sample, deriv: number) => number[] {
   // 1.44.3 (GLM numerics H1): the method is matched by unique prefix, as in R
-  const method = splineMethod(options.method, ["fmm", "periodic", "natural", "monoH.FC", "hyman"]) as SplineMethod | "monoH.FC";
+  const method = splineMethod(options.method, SPLINEFUN_METHODS) as SplineMethod | "monoH.FC";
   const ties = options.ties ?? "mean";
   // knots whose range overflows: built in x / 2^k (see knotScale), as spline
   if (method === "monoH.FC") {
@@ -863,6 +865,21 @@ function fritschCarlsonSlopes(x: readonly number[], y: readonly number[]): numbe
     if (Sk === 0) continue;
     if (m[k + 1] === 0 && m[k]! / Sk > 3) m[k] = 3 * Sk;
     if (m[k] === 0 && m[k + 1]! / Sk > 3) m[k + 1] = 3 * Sk;
+  }
+  // In the same way a slope lowered for the interval on its right can leave the one on its left outside the region (the
+  // data 0, 17, 22, 23 at 0, 1, 3, 7 fell between 22 and 22): such intervals are pulled back again until none is left
+  // (slopes only shrink, so this ends). The slack keeps a pair just put on the circle, and its bits
+  for (let pass = 0, again = true; again && pass < 100; pass++) {
+    again = false;
+    for (let k = n - 2; k >= 0; k--) {
+      const Sk = S[k]!, alpha = m[k]! / Sk, beta = m[k + 1]! / Sk;
+      const a = 2 * alpha + beta - 3, b = alpha + 2 * beta - 3;
+      if (Sk === 0 || !(a > 0 && b > 0 && a * a < Infinity) || !(alpha * (a + b) < a * a * (1 - 1e-12))) continue;
+      const tau = (3 * Sk) / Math.sqrt(alpha * alpha + beta * beta);
+      m[k] = tau * alpha;
+      m[k + 1] = tau * beta;
+      again = true;
+    }
   }
   return m;
 }

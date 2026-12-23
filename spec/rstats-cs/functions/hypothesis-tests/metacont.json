@@ -1786,6 +1786,7 @@
       "test/fix1492-format-results.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta-refits.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",
       "test/meta134.test.ts",

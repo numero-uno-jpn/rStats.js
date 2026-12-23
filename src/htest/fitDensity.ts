@@ -1,7 +1,8 @@
 // The densities fitted by maximum likelihood to the controls and to the cases of a ROC curve, for smoothRoc's
 // "fitdistr" method (pROC's smooth(roc, method = "fitdistr"), which fits each density with MASS::fitdistr). The
-// closed-form fits (normal, log-normal, exponential, geometric, Poisson) are exact; the others (logistic, Cauchy,
-// gamma, Weibull) are found by BFGS to the optimum of the likelihood (R's optim stops near it: D1584). Written for
+// closed-form fits (normal, log-normal, exponential, geometric, Poisson) are exact, the Weibull shape is the root of its
+// likelihood equation; the others (logistic, Cauchy, gamma) are found by BFGS to the optimum of the likelihood (R's
+// optim stops near it: D1584). Written for
 // rStats.js from the maximum likelihood equations and the output of pROC's public functions
 // (experiments/w148/b2/04, 05; no ported code).
 
@@ -129,9 +130,34 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       const l = x.map(Math.log);
       const sl = sdMle(l);
       need(sl > 0, "the observations are all equal");
-      const [lsh, lsc] = fit([Math.log(1.2 / sl), mean(l) + 0.572 * sl], (p) => -x.reduce((s, t) => s + dweibull1(t, Math.exp(p[0]!), Math.exp(p[1]!), true), 0));
-      const shape = Math.exp(lsh!);
-      const scale = Math.exp(lsc!);
+      // the profile equation of the shape c on z = log(x), centred and in units of its standard deviation: with weights
+      // exp(c z), the weighted mean of z is 1/c. Its left side less its right side increases in c, from below 0. (A search
+      // of the likelihood over log c and log scale stops early for a small relative spread, where c is in the hundreds.)
+      // The logarithms are those of x / m, m the median, so that close observations keep their differences
+      const m = median(x);
+      const lm = x.map((v) => (Math.abs(v - m) < m / 2 ? Math.log1p((v - m) / m) : Math.log(v / m)));
+      const centre = mean(lm);
+      const unit = sdMle(lm);
+      const z = lm.map((v) => (v - centre) / unit);
+      const top = Math.max(...z);
+      const g = (c: number): number => {
+        let sw = 0;
+        let sz = 0;
+        for (const v of z) {
+          const w = Math.exp(c * (v - top));
+          sw += w;
+          sz += w * v;
+        }
+        return sz / sw - 1 / c;
+      };
+      let [lo, hi] = [0, 1];
+      while (g(hi) < 0) [lo, hi] = [hi, 2 * hi];
+      for (let c = (lo + hi) / 2; c > lo && c < hi; c = (lo + hi) / 2) {
+        if (g(c) < 0) lo = c;
+        else hi = c;
+      }
+      const shape = hi / unit;
+      const scale = m * Math.exp(centre + unit * (top + Math.log(mean(z.map((v) => Math.exp(hi * (v - top))))) / hi));
       return (g) => g.map((t) => dweibull1(t, shape, scale, false));
     }
   }

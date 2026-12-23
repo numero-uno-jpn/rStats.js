@@ -28,7 +28,8 @@ const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
   G1: [[/^both prob and mu$/, "1.44.3 GLM distributions2-deep G1: distSummary's nbinom with prob and mu both is an error, as dnbinom"],
     // the median of F with df1 = 1e300 comes from qf's limit for large df1: Inf, not 0, for df2 = 1e-300; for the
     // others the relative error is at most 3e-15 (5e-16 before; experiments/fix1492/F1/f-median.txt)
-    [/^f \{"df1":1e\+300,"df2":[\d.e-]+\}$/, "1.49.2 F1: qf with large df1"]],
+    [/^f \{"df1":1e\+300,"df2":[\d.e-]+\}$/, "1.49.2 F1: qf with large df1"],
+    [/^f \{"df1":[\d.e+-]+,"df2":"Infinity"\}$/, "1.49.2 J7: distSummary of F with df2 = Infinity, the chi-square over df1 (NaN before)"]],
   G4: [
     // R: matrix(1:4, 2) + numeric(0) is numeric(0) (experiments/review1443-log.md 15, GLM linalg G3)
     [/^(add|subtract|multiply|divide) (\S+ v0|v0 \S+|\S+ m0|m0 \S+)$/, "1.44.3 GLM linalg G3: an operation with a zero-length vector is zero-length, as R"],
@@ -51,9 +52,12 @@ const inProgress: Record<string, readonly string[]> = {};
 
 /**
  * The recorded result of splinefun's cases with the one value that changed on purpose: the third derivative at
- * x = NaN (the last x), which was that of a piece and is NaN now (1.49.2 F2, experiments/fix1492/F2/log.md)
+ * x = NaN (the last x), which was that of a piece and is NaN now (1.49.2 F2, experiments/fix1492/F2/log.md); and the
+ * mean of F for df2 <= 2, which was NaN and is Infinity now (1.49.2 J7), the other fields as recorded
  */
 const recorded = (name: string, result: unknown): unknown => {
+  const f = /^f \{"df1":([\d.e+-]+),"df2":([\d.e+-]+)\}$/.exec(name);
+  if (f !== null && Number(f[1]) > 0 && Number(f[2]) > 0 && Number(f[2]) <= 2) return { ...(result as object), mean: "7ff0000000000000" };
   if (!name.startsWith("splinefun ")) return result;
   const r = structuredClone(result) as [Array<unknown[] | string>?] | string;
   const third = Array.isArray(r) && Array.isArray(r[0]) ? r[0][3] : undefined;

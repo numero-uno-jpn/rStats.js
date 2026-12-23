@@ -49,9 +49,12 @@ describe("nlm and nlminb on scaled problems", () => {
     expect(rel(r.par[1]!, -2 * c)).toBeLessThan(1e-12);
     expect(() => nlminb([0], f, { scale: 0 })).toThrow(/scale/);
   });
-  it("where R stops at the start, so do they (no scale given): the documented limit", () => {
+  it("where R stops at the start (no scale given), so does nlm: the documented limit; nlminb reaches the minimum (1.49.2)", () => {
+    // R's nlminb: the start with convergence 0, for the minimum (1e8, -2e8). Its differences of 1e-9 at 0 are lost
     expect(R1.nlminb["c1e+08_s1"].par).toEqual([0, 0]);
-    expect(Math.max(...nlminb([0, 0], q2(1e8)).par.map(Math.abs)) / 1e8).toBeLessThan(1e-6);
+    const r = nlminb([0, 0], q2(1e8));
+    expect(rel(r.par[0]!, 1e8)).toBeLessThan(1e-6);
+    expect(rel(r.par[1]!, -2e8)).toBeLessThan(1e-6);
     expect(R1.nlm["c1e+08_s1"].est).toEqual([0, 0]);
     expect(Math.max(...nlm(q2(1e8), [0, 0]).estimate.map(Math.abs)) / 1e8).toBeLessThan(1e-6);
   });

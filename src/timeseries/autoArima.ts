@@ -126,6 +126,15 @@ export interface AutoArimaResult extends ForecastArimaResult {
 
 interface Spec { p: number; d: number; q: number; P: number; D: number; Q: number; constant: boolean }
 
+/** The coefficients of (1 - B)^d (1 - B^m)^D, from the power 0 up */
+function differencePolynomial(d: number, D: number, m: number): number[] {
+  let p = [1];
+  const times = (lag: number): void => { p = Array.from({ length: p.length + lag }, (_, i) => (p[i] ?? 0) - (i >= lag ? p[i - lag]! : 0)); };
+  for (let k = 0; k < d; k++) times(1);
+  for (let k = 0; k < D; k++) times(m);
+  return p;
+}
+
 /**
  * Chooses and fits an ARIMA model by forecast's `auto.arima()` rules: d by {@link ndiffs} (after the seasonal
  * differences), D by {@link nsdiffs}, then the stepwise search on the AICc (or all models up to maxOrder with
@@ -147,7 +156,9 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   checkOptionChoice(options, "seasonalTest", AUTO_ARIMA_SEASONAL_TEST_VALUES, "autoArima"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["xreg"]); // generated: na-normalize.mjs
-  const m = options.frequency ?? 1; const seasonalOn = (options.seasonal ?? true) && m > 1;
+  // (a frequency that is not an integer truncated, as R's: experiments/fix1492/J6/04-freq.txt; the seasonal candidates of
+  // 6.09 all failed, without a word)
+  const frequency = options.frequency ?? 1, m = frequency >= 1 ? Math.trunc(frequency) : frequency; const seasonalOn = (options.seasonal ?? true) && m > 1;
   const x = tsInput(y, "autoArima", { missing: "allow" }); const n = x.filter(Number.isFinite).length;
   // a constant series: forecast's ARIMA(0,0,0) with the constant as its mean (sigma2 0, the log-likelihood Inf), before
   // any option is used (the differencing orders, xreg and lambda ignored; experiments/fuzz1351-timeseries-fcarima.json)
@@ -218,15 +229,18 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   // (not for a model that is not seasonal, whose D is 0: fuzz1351-timeseries-fcarima)
   if (!stationary && seasonalOn && options.D !== undefined && options.D >= 2) warnings.push("More than one seasonal difference is not recommended. Consider using only one seasonal difference.");
   if (!stationary && options.d !== undefined && options.d + (seasonalOn ? options.D ?? D : 0) > 2) warnings.push("Three or more differences are not recommended. Consider reducing the total number of differences.");
-  let dx = zd.filter(Number.isFinite);
+  // (the missing values kept in place until the series is differenced: with them left out first, the lag m paired other
+  // seasons; 1.49.2)
+  let dx = zd.slice();
   for (let k = 0; k < D; k++) dx = dx.slice(m).map((v, i) => v - dx[i]!);
+  const seen = dx.filter(Number.isFinite);
   // the unit-root test's alpha limited to [0.01, 0.1] with ndiffs' warnings, passed on as R's auto.arima does
   const alpha = options.alpha ?? 0.05;
   if (!stationary && dGiven === undefined) {
     if (alpha < 0.01) warnings.push("Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.");
     else if (alpha > 0.1) warnings.push("Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.");
   }
-  const d = stationary ? 0 : dGiven ?? unreported(() => ndiffs(dx, { test: options.test ?? "kpss", alpha, maxD: options.maxD ?? 2 }));
+  const d = stationary ? 0 : dGiven ?? unreported(() => ndiffs(seen, { test: options.test ?? "kpss", alpha, maxD: options.maxD ?? 2 }));
   // with regressors R first regresses the differenced series on the differenced regressors (lm): a differenced series
   // without a complete observation is lm's error (fuzz1351-timeseries-fcarima: 4 values with one missing and d = 2)
   if (options.xreg) {
@@ -244,8 +258,25 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   // ARIMA(0,d,0)(0,D,0) with the constant (mean or drift) equal to that value and sigma2 = 0, as R's (log 108); the
   // likelihood is unbounded there, so no search
   let ddx = dx; for (let k = 0; k < d; k++) ddx = ddx.slice(1).map((v, i) => v - ddx[i]!);
-  if (!options.xreg && lambda === null && ddx.length > 0 && ddx.every((v) => v === ddx[0])) {
-    const fit = forecastArimaFixed(z0, { order: [0, d, 0], seasonal: [0, D, 0], frequency: m, includeConstant: constantAllowed }, constantAllowed ? [ddx[0]!] : []);
+  // (the observed differences all equal is not enough with a missing value between: 1, 2, 3, NaN, 4, 5 is no line; the
+  // series continued from its first values at that step must meet every observed one)
+  const steps = ddx.filter(Number.isFinite);
+  const exact = (): boolean => {
+    const z = x.slice(x.findIndex(Number.isFinite)), last = z.length - [...z].reverse().findIndex(Number.isFinite);
+    const lags = d + D * m;
+    if (!z.slice(0, last).some(Number.isNaN)) return true;
+    if (z.slice(0, lags).some(Number.isNaN)) return false;
+    const tol = 1e-12 * Math.max(...z.slice(0, last).filter(Number.isFinite).map(Math.abs));
+    for (let t = lags; t < last; t++) {
+      // the value whose difference is steps[0], from the values before it
+      let w = steps[0]!;
+      for (let i = 1; i <= lags; i++) w -= differencePolynomial(d, D, m)[i]! * z[t - i]!;
+      if (Number.isNaN(z[t]!)) z[t] = w; else if (Math.abs(z[t]! - w) > tol) return false;
+    }
+    return true;
+  };
+  if (!options.xreg && lambda === null && steps.length > 0 && steps.every((v) => v === steps[0]) && exact()) {
+    const fit = forecastArimaFixed(z0, { order: [0, d, 0], seasonal: [0, D, 0], frequency: m, includeConstant: constantAllowed }, constantAllowed ? [steps[0]!] : []);
     return reported("autoArima", { ...arimaFields(fit), warnings: [...warnings, ...fit.warnings], trace: [{ order: [0, d, 0], seasonal: [0, D, 0], constant: constantAllowed, ic: fit.aicc }] });
   }
 
@@ -340,7 +371,7 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   // (with the chosen fit's scaled fit: the result's fields are the chosen fit's, so that its forecasts come from the fit of
   // the series divided by a power of two, as the chosen fit's; 1.48.0 A1: without it the intervals of a series times
   // 2^1000 were infinite and times 2^-1000 wrong, experiments/w148/a1/c17-arima-scaled.mts)
-  const out = reported("autoArima", { ...arimaFields(chosen), warnings: [...warnings, ...chosen.warnings], trace });
+  const out = reported("autoArima", { ...arimaFields(chosen), warnings: [...new Set([...warnings, ...chosen.warnings])], trace });
   const sc = scaledArima(chosen);
   if (sc !== undefined) registerScaledArima(out, sc.fit, sc.c);
   return out;

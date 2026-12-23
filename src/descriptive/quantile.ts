@@ -77,7 +77,9 @@ function quantileOfOrdered(at: (i: number) => number | undefined, n: number, p: 
   }
   j = Math.floor(nppm + FUZZ * Math.max(1, Math.abs(nppm)));
   g = nppm - j;
-  if (Math.abs(g) < FUZZ) g = 0;
+  // (types 1 to 3 jump at a whole n p: 100 * 0.07 = 7.000000000000001 is 7, with the fuzz of j. R's fuzz here is
+  // absolute, and its type 1 quantile at 0.07 of 1..100 is 8 though 7 / 100 is 0.07; 1.49.2, review descriptive D7)
+  if (Math.abs(g) < FUZZ * (type <= 3 ? Math.max(1, Math.abs(nppm)) : 1)) g = 0;
   let gamma: number;
   if (type === 1) gamma = g > 0 ? 1 : 0;
   else if (type === 2) gamma = g > 0 ? 1 : 0.5;

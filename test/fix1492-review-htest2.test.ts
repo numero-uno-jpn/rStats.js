@@ -122,11 +122,11 @@ describe("Values at the border of a class or of a count", () => {
 });
 
 describe("shirleyWilliamsTest, two-sided", () => {
-  /** P(|T2| >= |t2|) over all assignments of 9 values to three groups of 3, from the definition with exact comparison */
+  /** P(T2 >= t2), T2 the larger of the upward and the downward statistic (H5), over all assignments of 9 values to three groups of 3, from the definition with exact comparison */
   const enumerate = (x: readonly number[]): number => {
     // ranks of all 9 (no ties): the mean ranks of dose 1 + 2 and of dose 2 against the control, times 6
     const t = (c: number, d1: number, d2: number): number => {
-      return Math.abs(Math.max(d1 + d2, 2 * d2) - 2 * c);
+      return Math.max(Math.max(d1 + d2, 2 * d2) - 2 * c, 2 * c - Math.min(d1 + d2, 2 * d2));
     };
     const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
     const obs = t(sum(x.slice(0, 3)), sum(x.slice(3, 6)), sum(x.slice(6)));

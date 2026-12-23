@@ -255,6 +255,8 @@
       "test/fix1492-htest-free1way.test.ts",
       "test/fix1492-htest-levels.test.ts",
       "test/fix1492-htest-tost.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
+      "test/fix1492-j8-shirley.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-review-causal.test.ts",
       "test/fix1492-review-htest2.test.ts",

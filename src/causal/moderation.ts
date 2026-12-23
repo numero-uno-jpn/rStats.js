@@ -10,12 +10,12 @@
 
 // generated: na-normalize.mjs (import)
 import { fitKind, notKind } from "../models/fitKind.js";
-import { fitOptions } from "../models/fitOptions.js";
 import { naOptions } from "../internal/missing.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
-import { formulaInfoOf, predictionMatrix } from "../models/formulaPredict.js";
+import { fitColumns, formulaInfoOf, type FormulaModelInfo } from "../models/formulaPredict.js";
+import { evaluateCalls, type ColumnPart } from "../models/modelMatrix.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { mean as meanDD, standardDeviation } from "../internal/summary.js";
@@ -142,6 +142,8 @@ interface Parts {
   w: number[];
   /** The fit's prior weights on the same rows */
   weights: number[] | undefined;
+  /** The slope at a value of the moderator, when it is no line in it (I(X * W^2)); b1 and b3 then lack those terms */
+  slopeAt?: (w: number) => { estimate: number; variance: number };
   /** The fit's warnings and those of its HC3 covariance */
   warnings: string[];
 }
@@ -158,63 +160,159 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   if (names === undefined) throw new TypeError("the model must be a formula fit of lm or glm");
   if (isGlm && (fit as GlmFormulaResult).family !== "binomial" && (fit as GlmFormulaResult).family !== "gaussian")
     throw new RangeError("the model's family is not supported (binomial or gaussian)");
-  const inter = [`${pred}:${modx}`, `${modx}:${pred}`].find((k) => names.includes(k));
-  if (!names.includes(pred) || inter === undefined) throw new RangeError(`the model has no coefficients '${pred}' and '${pred}:${modx}'`);
+  const info = formulaInfoOf(fit);
+  if (info === undefined) throw new TypeError("the model must be a formula fit of lm or glm");
+  // (rows of prior weight 0 are not in the fit: they are neither in the means nor in the moderator's range)
+  const allRows = isGlm ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows;
+  const prior = isGlm ? (fit as GlmFormulaResult).priorWeights : (fit as LmFormulaResult).weights;
+  const positive = allRows.map((_, i) => prior === undefined || prior[i]! > 0);
+  const rows = allRows.filter((_, i) => positive[i]);
+  const weights = prior === undefined ? undefined : Array.from(prior).filter((_, i) => positive[i]);
+  const columns = fitColumns(info, data, allRows);
+  // the columns by the variables of their parts (a name does not tell: "G2" is a column or a level of G)
+  const find = (...variables: string[]): number =>
+    columns.parts.findIndex((q) => q.length === variables.length && q.every((part) => part.factor === undefined && part.name === part.variable && variables.includes(part.variable)));
+  const j1 = find(pred), j3 = find(pred, modx);
+  if (j1 < 0 || j3 < 0) throw new RangeError(`the model has no coefficients '${pred}' and '${pred}:${modx}'`);
   const hc = robust === "HC3" ? unreported(() => vcovHC(fit, { type: "HC3" })) : undefined;
   const cov = hc ?? modelCovariance(fit);
-  const i1 = cov.names.indexOf(pred), i3 = cov.names.indexOf(inter);
-  if (i1 < 0 || i3 < 0) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
-  const c = fit.coefficients;
-  const rows = isGlm ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows;
-  const prior = fitOptions(fit)?.weights;
-  const weights = prior === undefined ? undefined : rows.map((r) => Number(typeof prior === "string" ? data[prior]![r] : (prior as ArrayLike<number>)[r]));
+  // (the covariance leaves the aliased columns out)
+  const kept = names.map((_, j) => j).filter((j) => !Number.isNaN(fit.coefficients[j]!));
+  if (!kept.includes(j1) || !kept.includes(j3)) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
   const col = data[modx];
   if (col === undefined) throw new RangeError(`object '${modx}' not found`);
   const w = rows.map((r) => Number(col[r]));
   if (w.some((v) => !Number.isFinite(v))) throw new RangeError(`'${modx}' must be numeric`);
-  // The slope of pred at modx = w is b1 + b3 w, where b1 and b3 also carry the other interactions of pred, their other
-  // variables held at their (prior-weighted) means and factors at their reference level (interactions::sim_slopes
-  // centres these: with a covariate left at 0, the slope depended on its origin)
-  const a: number[] = cov.names.map((term) => (term === pred ? 1 : 0)), b: number[] = cov.names.map((term) => (term === inter ? 1 : 0));
-  cov.names.forEach((term, j) => {
-    const all = term.split(":");
-    if (term === pred || term === inter || !all.includes(pred)) return;
+  if ([...columns.offsets.flatMap(columns.columnsOf), info.offsetColumn].includes(pred)) {
+    throw new RangeError(`the model has an offset of '${pred}': its coefficient is not the slope`);
+  }
+  // The slope of pred at modx = w is a'coef + w b'coef. The coefficients of pred and pred:modx, and those of the other
+  // terms that read pred, their other variables held at their (prior-weighted) means and factors at their reference
+  // level (interactions::sim_slopes centres these: with a covariate left at 0, the slope depended on its origin)
+  const a: number[] = kept.map((j) => (j === j1 ? 1 : 0)), b: number[] = kept.map((j) => (j === j3 ? 1 : 0));
+  /** The columns whose part of the slope is no line in modx, as a function of it */
+  const curved = new Map<number, (w: number) => number>();
+  const x = rows.map((r) => Number(data[pred]![r]));
+  kept.forEach((j, k) => {
+    const all = columns.parts[j]!;
+    const reads = (part: ColumnPart, name: string): boolean => columns.columnsOf(part.variable).includes(name);
+    if (j === j1 || j === j3 || !all.some((part) => reads(part, pred))) return;
+    const isCall = (part: ColumnPart): boolean => part.variable !== pred && part.variable !== modx && (reads(part, pred) || reads(part, modx));
     let value = 1;
-    for (const part of all) if (part !== pred && part !== modx) value *= heldAt(fit, data, rows, weights, part);
-    (all.includes(modx) ? b : a)[j] = value;
+    for (const part of all) if (part.variable !== pred && part.variable !== modx && !isCall(part)) value *= heldAt(info, data, rows, weights, part);
+    if (!all.some(isCall)) {
+      (all.some((part) => part.variable === modx) ? b : a)[k] = value;
+      return;
+    }
+    // a call reads pred or modx (I(X * Z), I(X * W^2)): the difference of the column between two values of pred
+    if (value === 0) return;
+    const at = slopeOfColumn(info, columns, data, rows, weights, all.filter((part) => part.variable === pred || part.variable === modx || isCall(part)), pred, modx, x);
+    const line = lineThrough(at, w);
+    if (line === undefined) curved.set(k, (v) => value * at(v));
+    else {
+      a[k] = value * line.intercept;
+      b[k] = value * line.slope;
+    }
   });
-  const coefficients = cov.names.map((term) => c[names.indexOf(term)]!);
+  const coefficients = kept.map((j) => fit.coefficients[j]!);
   const combine = (x: readonly number[]): number => x.reduce((sum, v, j) => (v === 0 ? sum : sum + v * coefficients[j]!), 0);
   const covariance = (x: readonly number[], y: readonly number[]): number =>
     x.reduce((sum, v, i) => (v === 0 ? sum : sum + y.reduce((s, u, j) => (u === 0 ? s : s + v * u * cov.vcov[i]![j]!), 0)), 0);
   return {
     b1: combine(a), b3: combine(b), v11: covariance(a, a), v13: covariance(a, b), v33: covariance(b, b),
     df: fit.dfResidual, isGlm: isGlm && (fit as GlmFormulaResult).family === "binomial", w, weights,
+    ...(curved.size === 0 ? {} : {
+      slopeAt: (v: number) => {
+        const contrast = kept.map((_, k) => curved.get(k)?.(v) ?? a[k]! + v * b[k]!);
+        return { estimate: combine(contrast), variance: covariance(contrast, contrast) };
+      },
+    }),
     warnings: [...new Set([...(fit.warnings ?? []), ...(hc?.warnings ?? [])])],
   };
 }
 
 /**
- * The value at which a part of an interaction with the predictor is held: the mean of a numeric column or of scale() of
- * one, 0 for a column of a factor (its reference level)
+ * The slope in pred of a column, or of the product of some of its parts, as a function of modx, the other variables
+ * that its calls read held as {@link heldAt} holds them. An error when the column is no line in pred: the predictor
+ * then has no single slope
  */
-function heldAt(fit: LmFormulaResult | GlmFormulaResult, data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, part: string): number {
-  const column = data[part] as readonly unknown[] | undefined;
-  if (column !== undefined && rows.every((r) => typeof column[r] === "number")) return weightedMeanSd(rows.map((r) => column[r] as number), weights).mean;
-  const info = formulaInfoOf(fit);
-  if (info !== undefined) {
-    // (a factor's column is named by the factor, a column or a call, and the level)
-    if (Object.entries(info.xlevels).some(([name, levels]) => levels.some((l) => part === `${name}${l}`) || (part.startsWith(name) && info.contrasts?.[name] !== undefined))) return 0;
-    if (info.state[part]?.kind === "scale") {
-      const j = info.colNames.indexOf(part);
-      if (j >= 0) {
-        // (the rows used only: another may hold a level the fit has not)
-        const used = Object.fromEntries(Object.entries(data).map(([k, col]) => [k, rows.map((r) => (col as ArrayLike<unknown>)[r])])) as DataFrame;
-        return weightedMeanSd(predictionMatrix(info, used).x.map((row) => row[j]!), weights).mean;
-      }
+function slopeOfColumn(info: FormulaModelInfo, columns: ReturnType<typeof fitColumns>, data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, parts: readonly ColumnPart[], pred: string, modx: string, x: readonly number[]): (w: number) => number {
+  const label = parts.map((part) => part.name).join(":");
+  const held: Record<string, unknown> = {};
+  for (const name of new Set(parts.flatMap((part) => columns.columnsOf(part.variable)))) {
+    if (name === pred || name === modx || !Object.hasOwn(data, name)) continue;
+    const values = rows.map((r) => data[name]![r] as unknown);
+    if (values.every((v) => typeof v === "number")) held[name] = weightedMeanSd(values as number[], weights).mean;
+    else {
+      const reference = info.xlevels[name]?.[0];
+      const value = values.find((v) => (typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : String(v)) === reference);
+      if (value === undefined) throw new RangeError(`cannot hold '${name}' of the term '${label}' at one value: make the term a column of 'data' and refit`);
+      held[name] = value;
     }
   }
-  throw new RangeError(`cannot hold '${part}', which interacts with the predictor, at its mean: make it a column of 'data' and refit`);
+  const lo = minOf(x), hi = maxOf(x);
+  const distinct = new Set(x).size;
+  // (0 and a power of 2 near the largest value first: the column is then evaluated without cancellation)
+  const unit = 2 ** Math.round(Math.log2(Math.max(Math.abs(lo), Math.abs(hi)) || 1));
+  const points = distinct <= 2 ? [lo, hi] : [0, unit, lo, lo + 0.375 * (hi - lo), hi];
+  const calls = new Map([...columns.calls].filter(([name]) => parts.some((part) => part.variable === name)));
+  return (w) => {
+    const at = { ...Object.fromEntries(Object.entries(held).map(([k, v]) => [k, points.map(() => v)])), [pred]: points, [modx]: points.map(() => w) } as DataFrame;
+    const e = evaluateCalls(calls, at, info.state, [pred]);
+    const values = points.map((_, i) => parts.reduce((product, part) => {
+      const v = e.matrices[part.variable] === undefined ? (e.data[part.variable] as readonly unknown[])[i] : e.matrices[part.variable]!.cols[part.index]![i];
+      if (part.factor !== undefined || typeof v !== "number") throw new RangeError(`the slope of '${pred}' cannot be evaluated through the term '${label}'`);
+      return product * v;
+    }, 1));
+    if (distinct <= 2) return (values[1]! - values[0]!) / (hi - lo);
+    const slope = (i: number, k: number): number => (values[k]! - values[i]!) / (points[k]! - points[i]!);
+    const observed = slope(2, 4);
+    const size = Math.max(...values.slice(2).map(Math.abs));
+    // (the rounding of the values over the distance of the points)
+    const near = (s: number): boolean => Math.abs(s - observed) <= 1e-10 * (Math.abs(observed) + size / (0.375 * (hi - lo)));
+    if (!Number.isFinite(observed) || !near(slope(2, 3)) || !near(slope(3, 4))) {
+      throw new RangeError(`the slope of '${pred}' depends on '${pred}' itself through the term '${label}': the model has no single slope`);
+    }
+    const plain = slope(0, 1);
+    return Number.isFinite(plain) && near(plain) ? plain : observed;
+  };
+}
+
+/** The line that a function follows over the range of `w`, or undefined when it follows none */
+function lineThrough(f: (w: number) => number, w: readonly number[]): { intercept: number; slope: number } | undefined {
+  const lo = minOf(w), hi = maxOf(w);
+  if (lo === hi) return { intercept: f(lo), slope: 0 };
+  const points = [lo, lo + 0.375 * (hi - lo), hi];
+  const values = points.map(f);
+  const size = Math.max(...values.map(Math.abs));
+  const observed = (values[2]! - values[0]!) / (hi - lo);
+  if (!values.every(Number.isFinite) || Math.abs(values[0]! + observed * (points[1]! - lo) - values[1]!) > 1e-10 * size) return undefined;
+  // (from 0 and a power of 2 where the function is the same line there: without cancellation)
+  const unit = 2 ** Math.round(Math.log2(Math.max(Math.abs(lo), Math.abs(hi))));
+  const intercept = f(0), slope = (f(unit) - intercept) / unit;
+  if (Number.isFinite(slope) && points.every((p, i) => Math.abs(intercept + slope * p - values[i]!) <= 1e-10 * size)) return { intercept, slope };
+  return { intercept: values[0]! - observed * lo, slope: observed };
+}
+
+/**
+ * The value at which a part of an interaction with the predictor is held: the mean of a numeric column or of scale() of
+ * one; for a factor its reference level (0 in a column of contrasts; with an indicator for every level 1 for the first
+ * and 0 for the others, or, with contrasts other than contr.treatment, whose 0 is the mean of the levels, 1/k)
+ */
+function heldAt(info: FormulaModelInfo, data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, part: ColumnPart): number {
+  const { variable, factor } = part;
+  if (factor !== undefined) {
+    if (!factor.indicators) return 0;
+    return (info.contrasts?.[variable] ?? "contr.treatment") === "contr.treatment" ? factor.values[0]! : 1 / factor.levels.length;
+  }
+  const column = Object.hasOwn(data, variable) ? (data[variable] as readonly unknown[]) : undefined;
+  if (column !== undefined) return weightedMeanSd(rows.map((r) => column[r] as number), weights).mean;
+  if (info.state[variable]?.kind === "scale") {
+    const used = Object.fromEntries(Object.entries(data).map(([k, col]) => [k, rows.map((r) => (col as ArrayLike<unknown>)[r])])) as DataFrame;
+    const call = fitColumns(info, used, rows.map((_, i) => i)).calls.get(variable)!;
+    return weightedMeanSd(evaluateCalls(new Map([[variable, call]]), used, info.state, [variable]).data[variable] as number[], weights).mean;
+  }
+  throw new RangeError(`cannot hold '${part.name}', which interacts with the predictor, at its mean: make it a column of 'data' and refit`);
 }
 
 /**
@@ -235,6 +333,9 @@ function weightedMeanSd(v: readonly number[], weights: readonly number[] | undef
 
 function jn(q: Parts, alpha: number): JohnsonNeymanResult {
   if (!(alpha > 0 && alpha < 1)) throw new RangeError("alpha must be in (0, 1)");
+  if (q.slopeAt !== undefined) {
+    throw new RangeError("the Johnson-Neyman interval needs a slope that is a line in the moderator, and a term of the model curves it (simSlopes with johnsonNeyman: false gives the slopes)");
+  }
   const crit = qt(1 - alpha / 2, q.df) as number;
   const c2 = crit * crit;
   // The quadratic on rescaled coefficients: the outcome's unit k (a power of 2 near sqrt(v11)) and the moderator's unit m
@@ -308,7 +409,10 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
  * its HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution
  * for glm. `"mean-plus-minus"` takes the moderator's mean and mean ± SD on the model's rows.
  * Other interactions of the predictor are included with their other variables held at their means (a factor at its
- * reference level), as sim_slopes centres them; b_X and b_XW stand for these sums. With prior weights the means and
+ * reference level), as sim_slopes centres them; b_X and b_XW stand for these sums. A call that reads the predictor,
+ * such as `I(X * Z)`, counts as such an interaction (sim_slopes leaves it out); where a call makes the slope a curve
+ * in the moderator (`I(X * W^2)`), `johnsonNeyman: false` is needed, and one that makes it depend on the predictor
+ * itself (`I(X^2)`) is an error. Rows of prior weight 0 do not count. With prior weights the means and
  * the SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).
  *
  * @param fit A formula fit of {@link lm} or {@link glm} (binomial or gaussian) with the interaction `pred:modx`.
@@ -348,8 +452,9 @@ export function simSlopes(fit: ModerationModel, data: DataFrame, options: SimSlo
   } else if (Array.isArray(mv) && mv.every((v) => Number.isFinite(v))) values = [...mv];
   else throw new RangeError("modxValues must be \"mean-plus-minus\" or finite numbers");
   const crit = q.isGlm ? (qnorm((1 + width) / 2) as number) : (qt((1 + width) / 2, q.df) as number);
-  const estimate = values.map((w) => q.b1 + q.b3 * w);
-  const se = values.map((w) => Math.sqrt(q.v11 + 2 * w * q.v13 + w * w * q.v33));
+  const curve = q.slopeAt === undefined ? undefined : values.map(q.slopeAt);
+  const estimate = curve?.map((c) => c.estimate) ?? values.map((w) => q.b1 + q.b3 * w);
+  const se = curve?.map((c) => Math.sqrt(c.variance)) ?? values.map((w) => Math.sqrt(q.v11 + 2 * w * q.v13 + w * w * q.v33));
   const statistic = estimate.map((e, i) => e / se[i]!);
   const p = statistic.map((t) => 2 * (q.isGlm ? (pnorm(-Math.abs(t)) as number) : (pt(-Math.abs(t), q.df) as number)));
   const out: SimSlopesResult = {
