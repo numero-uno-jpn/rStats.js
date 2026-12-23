@@ -1,0 +1,148 @@
+== mpg bcPower 
+[1] 0.0295653715022
+se 0.530746051494 loglik 55.3653931650971 
+        Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x 0.0295653715022           1 -1.01069688943 1.06982763243
+                                   LRT df    pval
+LR test, lambda = (0) 0.00310595009321  1 0.95556
+LR test, lambda = (1) 3.21266366069966  1 0.07307
+[1] "ok"
+== mpg yjPower 
+[1] -0.0212269056697
+se 0.560839076483 loglik 55.3729136420933 
+         Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x -0.0212269056697           1 -1.12047149558 1.07801768424
+                                   LRT df     pval
+LR test, lambda = (0) 0.00143169882446  1  0.96982
+LR test, lambda = (1) 3.19762270670721  1 0.073745
+[1] "ok"
+== hp bcPower 
+[1] 0.0940971198435
+se 0.372814856874 loglik 131.875241893373 
+        Est Power Rounded Pwr    Wald Lwr Bnd   Wald Upr Bnd
+x 0.0940971198435           0 -0.636619999629 0.824814239316
+                                  LRT df     pval
+LR test, lambda = (0) 0.0637219688493  1  0.80071
+LR test, lambda = (1) 5.8096290686857  1 0.015939
+[1] "ok"
+== hp yjPower 
+[1] 0.0878494720541
+se 0.376051180033 loglik 131.88234007085 
+        Est Power Rounded Pwr   Wald Lwr Bnd   Wald Upr Bnd
+x 0.0878494720541           0 -0.64921084081 0.824909784918
+                                  LRT df     pval
+LR test, lambda = (0) 0.0545831199978  1  0.81527
+LR test, lambda = (1) 5.7954327137322  1 0.016068
+[1] "ok"
+== a bcPower 
+[1] 0.344575645355
+se 0.12209950835 loglik 236.577720341831 
+       Est Power Rounded Pwr   Wald Lwr Bnd   Wald Upr Bnd
+x 0.344575645355         0.5 0.105260608988 0.583890681722
+                                 LRT df       pval
+LR test, lambda = (0)  9.06472048403  1  0.0026059
+LR test, lambda = (1) 22.07433499607  1 2.6229e-06
+[1] "ok"
+== a yjPower 
+[1] 0.341758406103
+se 0.124102759574 loglik 236.737582656798 
+       Est Power Rounded Pwr    Wald Lwr Bnd   Wald Upr Bnd
+x 0.341758406103         0.5 0.0985169973381 0.584999814868
+                                 LRT df       pval
+LR test, lambda = (0)  8.55394247938  1  0.0034477
+LR test, lambda = (1) 21.75461036613  1 3.0984e-06
+[1] "ok"
+== five bcPower 
+[1] -0.0994802003889
+se 0.593364207561 loglik 6.66453013678671 
+         Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x -0.0994802003889           1 -1.26247404721 1.06351364643
+                                  LRT df     pval
+LR test, lambda = (0) 0.0280347827308  1  0.86703
+LR test, lambda = (1) 3.1624052575978  1 0.075352
+[1] "ok"
+== five yjPower 
+[1] -0.295239634106
+se 0.771096475693 loglik 6.87368654610501 
+        Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x -0.295239634106           1 -1.80658872646 1.21610945825
+                                 LRT df     pval
+LR test, lambda = (0) 0.146933392273  1  0.70148
+LR test, lambda = (1) 2.744092438961  1 0.097614
+[1] "ok"
+== neg bcPower 
+[1] "First argument must be strictly positive."
+== neg yjPower 
+[1] 0.60654033814
+se 0.205768802093 loglik 13.697943439914 
+      Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x 0.60654033814           1 0.203233486037 1.00984719024
+                                LRT df      pval
+LR test, lambda = (0) 8.24507224148  1 0.0040863
+LR test, lambda = (1) 3.15811828414  1   0.07555
+[1] "ok"
+== two bcPower 
+[1] 5.80412458448e-10
+se 2.22785669636 loglik -0.099586417856031 
+          Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x 5.80412458448e-10           1 -4.36659912428 4.36659912544
+                                    LRT df    pval
+LR test, lambda = (0) 1.27529736771e-09  1 0.99997
+LR test, lambda = (1) 1.99172835712e-01  1 0.65539
+[1] "ok"
+== two yjPower 
+[1] "Convergence failure: return code = 52"
+== three bcPower 
+[1] -0.35867258329
+se 0.939059331594 loglik 1.91652768308837 
+       Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x -0.35867258329           1 -2.19922887321 1.48188370663
+                                 LRT df    pval
+LR test, lambda = (0) 0.145745736706  1 0.70263
+LR test, lambda = (1) 1.956674056950  1 0.16187
+[1] "ok"
+== three yjPower 
+[1] -0.734626823195
+se 1.35107050556 loglik 2.09927889218145 
+        Est Power Rounded Pwr   Wald Lwr Bnd Wald Upr Bnd
+x -0.734626823195           1 -3.38272501409 1.9134713677
+                                 LRT df    pval
+LR test, lambda = (0) 0.295863662696  1 0.58649
+LR test, lambda = (1) 1.591171638764  1 0.20716
+[1] "ok"
+== ties bcPower 
+[1] -5.18434146597
+se 3.28019611613 loglik -5.75541265052113 
+       Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x -5.18434146597           1 -11.6135258536 1.24484292164
+                                LRT df     pval
+LR test, lambda = (0) 3.26911056322  1 0.070596
+LR test, lambda = (1) 4.81491956676  1 0.028214
+[1] "ok"
+== ties yjPower 
+[1] -8.86269099286
+se 5.60752385512 loglik -5.41533614127805 
+       Est Power Rounded Pwr   Wald Lwr Bnd  Wald Upr Bnd
+x -8.86269099286           1 -19.8534377489 2.12805576317
+                                LRT df     pval
+LR test, lambda = (0) 3.26911056322  1 0.070596
+LR test, lambda = (1) 4.13476654827  1 0.042011
+[1] "ok"
+== big bcPower 
+[1] -0.331546527014
+se 0.140022998347 loglik 24.2451885137778 
+        Est Power Rounded Pwr    Wald Lwr Bnd     Wald Upr Bnd
+x -0.331546527014        -0.5 -0.605991603774 -0.0571014502546
+                                  LRT df       pval
+LR test, lambda = (0)   7.58869176938  1  0.0058736
+LR test, lambda = (1) 105.45122751190  1 < 2.22e-16
+[1] "ok"
+== big yjPower 
+[1] -0.389994698186
+se 0.163117598994 loglik 25.4339600785316 
+        Est Power Rounded Pwr    Wald Lwr Bnd     Wald Upr Bnd
+x -0.389994698186        -0.5 -0.709705192214 -0.0702842041589
+                                  LRT df       pval
+LR test, lambda = (0)   8.42011952193  1  0.0037109
+LR test, lambda = (1) 103.07368438239  1 < 2.22e-16
+[1] "ok"
