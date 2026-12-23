@@ -60,3 +60,4 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 全関数の checkOptions の行 (scripts/option-keys.mjs が作る) を変えるので、A〜F を取り込んだ後に行う。
 - 乱数の関数 (`rgamma(2, { shape: 2, scale: 3 })`・`rnorm(2, { mean: "5" })`・`rbinom(2, "10", "0.5")` など約 14 関数): パラメータに物や文字列を渡すと recycleDraws が無限に再帰し「Maximum call stack size exceeded」で止まる。黙って誤ることはない (軽) が、文を分かりやすいエラーに。再現: experiments/review2/again/rg.mjs
 - 塊 B (12-23): 大半が済み (f946b9214 まで)。1.49.1 との比較 約 7,000 件で違いは 1 件だけ (epiSssupc の文書の例: 0.850 → 7.5e-6。平均が同じ 2 群で「5 以上優れる」と言える確率なので、直した後が正しい)。残りは B2 のエージェント。icc の平均の区間 (H5-6) は被覆率を比べ、今のまま (experiments/fix1492/checks/icc-average-coverage.mjs)。
+- 塊 D (12-23): 済み (dev/fix-1.49.2-d)。1.49.1 との比較 約 7,000 件で、変わった数値は trimfill の tau2 の上限だけ (0.005114 → 0.005130。元の当てはめの区間の方法 (J) を受け継ぐ直し)、ほかは足した欄。新しい試験 393 件のうち 141 件が直す前のコードで落ちることを確かめた (残りは、もとから正しい組み合わせ)。netmeta の欠けた比較はエラーに (D1346 は差異から消す)。残り: fuzzCoverage の因子の表を統合の後に作り直す。
