@@ -75,6 +75,20 @@ export function notOptions<T>(value: T, next: unknown, fnName: string, examples:
 }
 
 /**
+ * Throws a RangeError for a string option outside the values of its type (1.49.2: `{ method: "banana" }` silently took
+ * another method). A prefix of one of `prefixes` is let through, for R's partial matching where the function has it.
+ * Other values (a number, an array, null) are left to the function.
+ */
+export function checkOptionChoice(options: unknown, key: string, values: readonly string[] | ReadonlySet<string>, fnName: string, prefixes?: readonly string[]): void {
+  if (typeof options !== "object" || options === null) return;
+  const value = (options as Record<string, unknown>)[key];
+  if (typeof value !== "string") return;
+  const all = [...values];
+  if (all.includes(value) || (value !== "" && (prefixes ?? all).some((c) => c.startsWith(value)))) return;
+  throw new RangeError(`${fnName}: option '${key}' must be one of ${all.map((v) => `"${v}"`).join(", ")}, not ${JSON.stringify(value)}`);
+}
+
+/**
  * The nested options object at `path` (keys joined by dots, as `"family.link"`) of `options`, or `undefined` where a
  * step is not an object (a family given by name) or is an array (a seasonal order given as `[0, 1, 1]`, which the
  * option's type allows besides an object): what checkOptions is called with for a nested object.

@@ -579,6 +579,105 @@ function primitiveCheck(fn, p, expr, params, restIndex) {
   return `if (${condition}) ${optionsOnly ? `${expr} = ` : ""}notOptions(${expr}, ${next}, ${JSON.stringify(fn.name)}, ${JSON.stringify(examples)}${what});`;
 }
 
+/**
+ * The options of type "a" | "b" whose unknown strings the function itself did not refuse (1.49.2: another method was
+ * then taken without a sign): checkOptionChoice is generated for them, with the values of the type. "partial": R's partial
+ * matching works there and every prefix of a value is let through; "exact": only the values; a list: the values whose
+ * prefixes are let through (the other prefixes were silently another method).
+ */
+const CHOICES = {
+  add1: { test: ["Chisq", "LRT", "F", "none"].filter((v) => v !== "none") },
+  arima: { hessian: "partial" },
+  autoArima: { ic: "exact", seasonalTest: "partial" },
+  balTab: { estimand: "exact", binary: "exact" },
+  boxCoxLambda: { method: "exact" },
+  ciThresholds: { bestMethod: "partial" },
+  classIntervals: { scalest: "partial" },
+  coxph: { ties: "partial" },
+  cvGlmnet: { typeMeasure: ["auc", "class"], typeMultinomial: "partial" },
+  drop1: { test: ["Chisq", "LRT", "F"] },
+  emmConfint: { type: "exact" },
+  emmeans: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  emmipData: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  emmPlotData: { type: "exact" },
+  emmSummary: { type: "exact" },
+  emmTest: { type: "exact" },
+  emtrends: { wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  ets: { optCrit: "exact" },
+  flignerTest: { naAction: "exact" },
+  format: { as: "exact" },
+  frdAllPairsConoverTest: { pAdjustMethod: "partial" },
+  frdManyOneNemenyiTest: { alternative: "partial" },
+  free1wayConfint: { test: "exact" },
+  friedmanTest: { naAction: "exact" },
+  geePredict: { type: "exact" },
+  geeVcov: { type: ["robust"] },
+  glmnet: { typeMultinomial: "partial" },
+  glmnetPredict: { type: ["link", "response", "class"] },
+  holt: { initial: "exact" },
+  hw: { initial: "exact" },
+  jointTests: { covReduce: "partial", wtNuis: "partial", lmerDf: "exact", type: "exact", regrid: "partial", mode: "partial" },
+  kappa: { norm: "partial", method: "exact", uplo: "exact" },
+  kruskalTest: { naAction: "exact" },
+  ksTest: { naAction: "exact" },
+  loess: { traceHat: "partial", naAction: "exact" },
+  meanAD: { center: "exact" },
+  moodTest: { naAction: "exact" },
+  mstl: { sWindow: "exact" },
+  ndiffs: { type: "exact" },
+  netleague: { bracket: "exact" },
+  nsdiffs: { test: "partial" },
+  ocsbTest: { lagMethod: "partial" },
+  onewayTest: { naAction: "exact" },
+  ansariTest: { naAction: "exact" },
+  bartlettTest: { naAction: "exact" },
+  corTest: { naAction: "exact" },
+  varTest: { naAction: "exact" },
+  wilcoxTest: { naAction: "exact" },
+  pageTest: { alternative: "partial", naAction: "exact" },
+  powerFree1wayTest: { alternative: "exact" },
+  print: { as: "exact" },
+  qccOverdispersionTest: { type: "exact" },
+  qmvt: { tail: "exact" },
+  qmvnorm: { tail: "exact" },
+  metaSubgroup: { methodTau: "partial", methodRandomCi: "partial", methodTauCi: "partial" },
+  qcc: { stdDev: "partial" },
+  cusum: { stdDev: "partial" },
+  mleConfint: { method: "exact" },
+  netrank: { smallValues: "exact" },
+  rmaMv: { struct: "exact", dist: "exact", test: "exact", dfs: "exact" },
+  loglmResiduals: { type: "exact" },
+  mjca: { lambda: "exact" },
+  bizdays: { finCenter: "exact" },
+  quadeTest: { naAction: "exact" },
+  rank: { naLast: "partial" },
+  rcond: { uplo: "exact" },
+  readDta: { dates: "exact" },
+  readPor: { dates: "exact" },
+  readSas: { dates: "exact" },
+  readSav: { dates: "exact" },
+  readXlsx: { dates: "exact", colTypes: "exact" },
+  readXpt: { dates: "exact" },
+  refGrid: { wtNuis: "partial", lmerDf: "exact", type: "exact" },
+  regtest: { model: "partial", predictor: "partial" },
+  rocTest: { method: "partial", focus: "partial", alternative: "partial", direction: "partial" },
+  rqPredictInterval: { type: "exact" },
+  ses: { initial: "exact" },
+  specPgram: { naAction: "exact" },
+  spectrum: { naAction: "exact", arMethod: "partial" },
+  stl: { sWindow: "exact" },
+  stlm: { method: "exact", sWindow: "exact" },
+  survfit: { confType: "partial", naAction: "exact" },
+  survfitCoxph: { confType: "partial", ties: "partial" },
+  survivalROC: { window: "partial" },
+  survreg: { type: "partial", dist: "partial" },
+  terasvirtaTest: { type: "partial" },
+  toBlocks: { as: "exact" },
+  tTest: { naAction: "exact", alternative: "partial" },
+  whiteTest: { type: "partial" },
+  zTest: { alternative: "partial" },
+};
+
 /** The plan of the checks of one function: its constants and the lines at the start of its body, or the problems */
 function planFunction(fn, body, taken) {
   const problems = [];
@@ -650,6 +749,14 @@ function planFunction(fn, body, taken) {
       imports.add("nestedOptions");
       const shown = named ? `${named}.${path}` : path;
       lines.push(`${guard}checkOptions(nestedOptions(${expr}, ${JSON.stringify(path)}), ${nestedName}, ${JSON.stringify(fn.name)}, ${JSON.stringify(shown)});`);
+    }
+    for (const [key, mode] of Object.entries(CHOICES[fn.name] ?? {})) {
+      const values = (fn.byPosition[p]?.values?.[key] ?? []).filter((v) => typeof v === "string");
+      if (!values.length) continue;
+      const list = constantFor(`${base}_${constName(key)}_VALUES`, values);
+      const prefixes = mode === "partial" ? "" : mode === "exact" ? ", []" : `, ${JSON.stringify(mode)}`;
+      imports.add("checkOptionChoice");
+      lines.push(`${guard}checkOptionChoice(${expr}, ${JSON.stringify(key)}, ${list}, ${JSON.stringify(fn.name)}${prefixes});`);
     }
   }
   return { constants, lines, imports, problems };
@@ -729,7 +836,7 @@ function writeChecks(fns) {
     if (entry.constants.length) {
       const up = file.split("/").length - 2;
       const internal = `${up === 0 ? "./" : "../".repeat(up)}internal/`;
-      const fromCheck = ["checkOptions", "nestedOptions", "notOptions"].filter((i) => entry.imports.has(i));
+      const fromCheck = ["checkOptions", "nestedOptions", "notOptions", "checkOptionChoice"].filter((i) => entry.imports.has(i));
       const fromArgs = ["isOptionsObject", "optionsIn"].filter((i) => entry.imports.has(i));
       const block = [GENERATED_BEGIN, `import { ${fromCheck.join(", ")} } from "${internal}checkOptions.js";`];
       if (fromArgs.length) block.push(`import { ${fromArgs.join(", ")} } from "${internal}optionalArgs.js";`);

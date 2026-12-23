@@ -580,6 +580,9 @@ export function powerRocTest(
   // is computed: power.roc.test(auc = 0.8, ..., focus = "bad"); experiments/cs145-lib/p3-tests-power.txt; D1477)
   const focus = (opts as PowerRocTestOptions | undefined)?.focus;
   if (focus !== undefined) matchChoice(focus, ["specificity", "sensitivity"] as const, "focus");
+  // 1.49.2: the same for the variance method, which the form with a given AUC does not use
+  const method = (opts as PowerRocTestOptions | undefined)?.method;
+  if (method !== undefined) matchChoice(method, ["delong", "bootstrap", "obuchowski"] as const, "method");
   if (isCurve(a)) {
     // the AUC of a curve is the curve's, and so are the sizes of two curves: given ones are not ignored (pROC ignores
     // them; experiments/fix1492/B/05-power.R)
