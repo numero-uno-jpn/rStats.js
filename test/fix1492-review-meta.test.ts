@@ -149,3 +149,25 @@ describe("the third reading: pairwise with a standard deviation of 0 (M11)", () 
     expect(p.seTE[1]).toBeCloseTo(Math.sqrt(1 / 6), 12);
   });
 });
+
+describe("the third reading: rmaGlmm CM.EL does not depend on a moderator's origin (M9)", () => {
+  let s = 9;
+  const u = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  const n1: number[] = [], n2: number[] = [], e1: number[] = [], e2: number[] = [], z: number[] = [];
+  const count = (n: number, p: number) => Array.from({ length: n }, () => (u() < p ? 1 : 0) as number).reduce((a, b) => a + b, 0);
+  for (let i = 0; i < 7; i++) {
+    n1.push(40 + Math.floor(100 * u()));
+    n2.push(40 + Math.floor(100 * u()));
+    const v = u() - 0.5;
+    z.push(Math.round(10 * u()) / 10);
+    e1.push(count(n1[i]!, 1 / (1 + Math.exp(1 - v - 0.5 * z[i]!))));
+    e2.push(count(n2[i]!, 0.18));
+  }
+  it("gives the same slope for x and 3 x - 1000", () => {
+    const tables = { measure: "OR" as const, model: "CM.EL" as const, ai: e1, n1i: n1, ci: e2, n2i: n2 };
+    const a = rmaGlmm({ ...tables, mods: z }),
+      b = rmaGlmm({ ...tables, mods: z.map((x) => 3 * x - 1000) });
+    expect(Math.abs(3 * b.beta[1]! - a.beta[1]!) / a.se[1]!).toBeLessThan(1e-4);
+    expect(b.tau2 / a.tau2).toBeCloseTo(1, 4);
+  });
+});

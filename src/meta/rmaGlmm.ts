@@ -669,6 +669,25 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     const again = bfgs(from).par.slice(), v = negll(again);
     if (v < best) par = again;
   }
+  // with moderators far from 0 or of a large unit the coordinates of (beta, tau) are badly conditioned and BFGS stops
+  // short (the slope depended on the moderator's origin by 0.07 standard errors): the maximum is sought again for the
+  // columns centred and scaled, and taken where it is higher
+  const one = X[0]!.map((_, j) => X.every((r) => r[j] === 1)).indexOf(true);
+  if (one >= 0 && p > 1) {
+    const mean = X[0]!.map((_, j) => (j === one ? 0 : X.reduce((s, r) => s + r[j]!, 0) / k));
+    const sd = X[0]!.map((_, j) => (j === one ? 1 : Math.hypot(...X.map((r) => r[j]! - mean[j]!)) / Math.sqrt(k) || 1));
+    // gamma (the coefficients of the centred and scaled columns, then tau) to (beta, tau) and back
+    const toBeta = (g: number[]): number[] =>
+      g.map((v, j) => (j === p ? v : j === one ? v - g.reduce((s, x, q) => s + (q === one || q === p ? 0 : (mean[q]! / sd[q]!) * x), 0) : v / sd[j]!));
+    const toGamma = (b: number[]): number[] =>
+      b.map((v, j) => (j === p ? v : j === one ? v + b.reduce((s, x, q) => s + (q === one || q === p ? 0 : mean[q]! * x), 0) : v * sd[j]!));
+    let g = toGamma(par);
+    for (let round = 0; round < 3; round++) {
+      g = unreported(() => optim(g, (x) => negll(toBeta(x)), { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } })).par.slice();
+    }
+    const again = toBeta(g), before = negll(par);
+    if (negll(again) < before - 1e-8 * Math.max(1, Math.abs(before))) par = again;
+  }
   // compare with tau = 0 (the boundary)
   const atZero = [...ee.beta, 0];
   if (negll(atZero) <= negll(par)) par = atZero;
