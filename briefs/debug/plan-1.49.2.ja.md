@@ -51,3 +51,8 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - C2: Cox・生存時間・順序と多項・coxme・glmnet
 - C3: 混合モデル、因果推論・時系列・多変量
 - 塊 A は完了 (offsets.ts、189 ファイルの試験、1.49.1 との比較 約 7,000 件で意図しない違い 0)
+
+### 塊 G に足す型: オプションの代わりに数や文字を渡した呼び出し (12-23、私が見つけた)
+`rnorm(3, 100, 1)`・`pnorm(1, 5, 2)`・`tTest(x, y, "less")`・`pAdjust(p, "BH")`・`cor(x, y, "spearman")` は、R の書き方のまま渡すと、エラーも警告もなく既定の設定で計算する (checkOptions が物でない options を素通しにする)。TypeScript では型の誤りになるが、JavaScript では気づけない。再現: experiments/review2/unverified/options-not-object.mjs。
+- 文字列と真偽値: エラーにする (正しい呼び出しではありえない)。
+- 数: `xs.map(mean)` や `[1, 2].map(pnorm)` は 2 番目に番号が渡るので、単純にエラーにすると正しいコードを壊す。**ユーザーの判断待ち。**
