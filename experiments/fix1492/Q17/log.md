@@ -42,3 +42,4 @@ Left: positions that also take data (tTest(x, null), cor(x, null)): null there m
 - cb2 (round 5) exits with 1 under a limit of 60 s with either bundle; run to the end it exits with 0 with both, and only the null calls differ.
 - ca2 (round 4): `x*scale(z) + x:z` is refused by simSlopes as aliased, as in 1.49.1 (the last repair answered it): the interaction's coefficient is not estimable, the slope is. Left.
 - clm7 (round 5): 1 jump left, x at 0, the statistic 0.99 before and 6.15 at the point; 0 bad limits.
+- 19 scripts of rounds 3 and 4 were cut off at 12 s and run again to their end (80 s limit): all exit with 0; 18 count what fits in a time budget, so their totals cannot show equality. What does: apart from the generated options line, only causal/effectOf, mediationProcedures, moderation, htest/ksTest (text), models/clm, clmCore, rq (TSDoc) and internal/checkOptions differ from ef16a128d.
