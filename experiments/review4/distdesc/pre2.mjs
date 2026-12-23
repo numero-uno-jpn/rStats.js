@@ -1,0 +1,23 @@
+import * as N from '../lib/new.mjs'; import * as O from '../lib/old.mjs';import {rng} from './lib.mjs';const r=rng(4);
+const T=(name,fn,full,pref)=>{for(const [f,p] of full.map((f,i)=>[f,pref[i]])){const g=v=>(M)=>{M.setSeed(5);try{return JSON.stringify(fn(M,v),(k,w)=>typeof w==='function'?undefined:w)}catch(e){return 'E:'+e.message}};const a=g(f)(N),b=g(p)(N),d=g(undefined)(N);console.log(name,f,p,a===b?(a===d?'ok, but full=default':'ok'):b?.startsWith('E:')?'refused: '+b.slice(0,80):b===d?'SILENTLY THE DEFAULT':'other');}};
+const x=Array.from({length:40},(_,i)=>10+Math.sin(i)+r()*3);const G=Array.from({length:12},()=>Array.from({length:5},()=>10+r()*2+r()));
+const time=x.map((v,i)=>Math.ceil(v*r())),status=x.map(()=>r()<.7?1:0),z=x.map(()=>r()),grp=x.map((_,i)=>i%2);
+
+const xs2=x.map((v,i)=>v+4*Math.sin(i*Math.PI/2));
+T('arima',(M,v)=>M.arima(x,{order:[1,0,1],hessian:v}),['exact'],['ex']);
+T('nsdiffs',(M,v)=>M.nsdiffs(M.ts?M.ts(xs2,{frequency:4}):xs2,{frequency:4,test:v}),['seas'],['s']);
+T('ocsb',(M,v)=>M.ocsbTest(M.ts?M.ts(xs2,{frequency:4}):xs2,{lagMethod:v,maxlag:3}),['BIC','AICc'],['B','AICc']);
+T('spectrum',(M,v)=>M.spectrum(x,{method:'ar',arMethod:v}).spec,['ols','burg','mle'],['o','b','m']);
+T('terasvirta',(M,v)=>M.terasvirtaTest(x,{type:v}),['F'],['F']);
+T('white',(M,v)=>M.whiteTest(x,{type:v}),['Chisq'],['C']);
+T('classInt',(M,v)=>M.classIntervals(x,{style:'dpih',scalest:v,n:5}),['stdev','iqr'],['s','i']);
+T('classIntP',(M,v)=>M.classIntervals(x,{style:'pretty',n:5,scalest:v}),['stdev','iqr'],['s','i']);
+T('loess',(M,v)=>M.loess('x~z',{x,z},{traceHat:v}),['approximate','exact'],['app','e']);
+const fit=M=>M.lm('x~z+grp',{x,z,grp:grp.map(String)});
+T('emmeans',(M,v)=>M.emmeans(fit(M),'grp',{covReduce:v}),['median','range'],['med','r']);
+T('refGrid',(M,v)=>M.refGrid(fit(M),{covReduce:v}),['median','range'],['med','r']);
+T('jointTests',(M,v)=>M.jointTests(fit(M),{covReduce:v}),['median','range'],['med','r']);
+T('coxsf',(M,v)=>M.survfitCoxph(M.coxph('Surv(t,s)~z',{t:time,s:status,z}),{confType:v}),['log-log','plain','none'],['log-','p','n']);
+T('ciThr',(M,v)=>M.ciThresholds(M.roc(grp,x),{bestMethod:v,thresholds:'best',bootN:50}),['closest.topleft','topleft'],['c','t']);
+T('survROC',(M,v)=>M.survivalROC(time,status,x,{predictTime:6,method:'NNE',span:.1,window:v}),['asymmetric'],['a']);
+T('cvg',(M,v)=>M.glmnet(x.map((v,i)=>[v,z[i]]),grp.map((g,i)=>i%3),{family:'multinomial',typeMultinomial:v}).beta,['grouped'],['g']);
