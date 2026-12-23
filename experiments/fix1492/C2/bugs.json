@@ -166,5 +166,17 @@
   "severity": "medium",
   "area": "categorical",
   "en": "polrPredict: newdata with factor(x) in the formula, returned \"object 'factor(x)' not found\"; now predictions."
+ },
+ {
+  "item": "cat F2",
+  "severity": "medium",
+  "area": "categorical",
+  "en": "clmmPredict: conditional newdata with a logical grouping factor, returned population predictions; now the group's."
+ },
+ {
+  "item": "cat F4/F5",
+  "severity": "medium",
+  "area": "categorical",
+  "en": "clmmPredict: conditional newdata with a factor or log() slope, returned NaN, or \"object not found\"; now a clear error (not supported)."
  }
 ]

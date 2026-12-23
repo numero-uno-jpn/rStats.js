@@ -26,3 +26,5 @@
 - `multinom`: about 130000 rows or more: returned stack overflow; now fits.
 - `tobitSummary`: an aliased column: returned Wald df counting it; now df of the estimable coefficients.
 - `polrPredict`: newdata with factor(x) in the formula: returned "object 'factor(x)' not found"; now predictions.
+- `clmmPredict`: conditional newdata with a logical grouping factor: returned population predictions; now the group's.
+- `clmmPredict`: conditional newdata with a factor or log() slope: returned NaN, or "object not found"; now a clear error (not supported).

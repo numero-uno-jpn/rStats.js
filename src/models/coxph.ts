@@ -1284,8 +1284,6 @@ function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormula
     const fit = fitCoxph(e.time, e.status, e.x, o).result;
     fit.n = f.time.length;
     fit.rsq = { rsq: 1 - Math.exp((-2 * (fit.loglik[1] - fit.loglik[0])) / fit.n), maxrsq: 1 - Math.exp((2 * fit.loglik[0]) / fit.n) };
-    // (the clusters added above are the subjects: no cluster() was given)
-    if (e.cluster === undefined) delete fit.nCluster;
     if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
     const out: CoxphFormulaResult = Object.assign(fit, { formula, coefNames: f.colNames, termLabels: f.termLabels, assign: f.assign, rows: f.rows });
     if (f.strata !== undefined) { out.strataNames = f.strata.names; if (f.strata.short !== undefined) out.strataShort = f.strata.short; }

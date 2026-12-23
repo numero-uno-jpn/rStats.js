@@ -1,7 +1,7 @@
 // The likelihood of a scalar random term is the product over the groups of one-dimensional integrals: the expected
 // value is computed here by the trapezoidal rule, at the fit's own parameters.
 import { describe, expect, it } from "vitest";
-import { clmm } from "../src/entries/mixed.js";
+import { clmm, clmmPredict } from "../src/entries/mixed.js";
 
 const d = { y: [] as string[], s: [] as string[], x: [] as number[] };
 let q = 5;
@@ -45,4 +45,19 @@ describe("clmm with a slope and no intercept, by quadrature", () => {
       expect(f.logLik).toBeCloseTo(clmm("y ~ 1 + (0 + x | s)", d, { levels }).logLik, 0);
     });
   }
+});
+
+describe("clmmPredict, conditional, on new data", () => {
+  const data = { ...d, b: d.y.map((y, i) => y === "c" || i % 7 === 0), f: d.s.map((_, i) => (i % 2 ? "u" : "v")) };
+  it("a logical grouping factor is found as in the fit", () => {
+    const fit = clmm("y ~ x + (1 | b)", data, { levels });
+    const all = clmmPredict(fit, { conditional: true }).values;
+    const i = 7;
+    const got = clmmPredict(fit, { newdata: { x: [data.x[i]!], b: [data.b[i]!] }, conditional: true }).values[0]!;
+    got.forEach((v, k) => expect(v).toBeCloseTo(all[i]![k] as number, 12));
+  });
+  it("a factor slope, which cannot be rebuilt from newdata, is an error and not NaN", () => {
+    const fit = clmm("y ~ x + (f | s)", data, { levels });
+    expect(() => clmmPredict(fit, { newdata: { x: [1], s: ["s3"], f: ["u"] }, conditional: true })).toThrow("not supported");
+  });
 });

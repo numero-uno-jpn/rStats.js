@@ -968,8 +968,16 @@ export function clmmPredictRows(fit: ClmmResult, options: ClmmPredictOptions = {
         const vars = t.group.split(":");
         if (vars.some((v) => !Object.hasOwn(nd, v))) continue;
         // the term's columns on newdata: intercept or covariates (factors in a term's lhs are not supported here)
+        const absent = t.columns.find((cn) => cn !== "(Intercept)" && !Object.hasOwn(nd, cn));
+        if (absent !== undefined) {
+          throw new RangeError(`clmmPredict: the random effect '${absent}' is not a column of newdata (a factor or a transformed variable in a random term is not supported with newdata)`);
+        }
         for (let i = 0; i < nRows; i++) {
-          const label = vars.map((v) => String((nd[v] as ArrayLike<unknown>)[i])).join(":");
+          // (a logical value is labelled as the fit's levels, TRUE and FALSE)
+          const label = vars.map((v) => {
+            const value = (nd[v] as ArrayLike<unknown>)[i];
+            return typeof value === "boolean" ? (value ? "TRUE" : "FALSE") : String(value);
+          }).join(":");
           const g = t.levels.indexOf(label);
           if (g < 0) continue;
           t.columns.forEach((cn, c) => {
