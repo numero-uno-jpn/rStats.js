@@ -1,0 +1,1 @@
+No new or changed text. The error "the fixed-effects matrix of the penalised least squares is not positive definite" and "the minimisation of the criterion over theta did not converge" can no longer come where the scan of a scalar random effect finds a finite minimum.

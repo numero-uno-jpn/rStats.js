@@ -249,6 +249,9 @@ function survfitCoxphFit(fit: CoxphFormulaResult, options: SurvfitCoxphFitOption
   return reported("survfitCoxph", unreported(() => survfitCoxphArrays(time, status, x, out, strataNames)), fit);
 }
 
+/** The distance of a linear predictor from its reference beyond which exp() of it, and of twice it, is not formed */
+const WIDE_SCORE = 300;
+
 function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number | string | boolean | null)[], x: readonly (readonly number[])[],
   options: SurvfitCoxphOptions = {}, strataNamesIn?: readonly string[]): SurvfitCoxphResult {
   const { newdata, confType = "log", confInt = 0.95, times, levels, scale = 1, ...coxOptions } = options;
@@ -328,32 +331,49 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
   // covariate far from 0 (a date) beside a 0/1 column left uncentred moves all of them by thousands, and exp() of
   // that overflowed or underflowed
   const reference: number[] = [];
+  // Where a linear predictor is beyond WIDE_SCORE of that reference (one row far from the others with a large
+  // coefficient), the baseline hazard under- or overflows although its product with a profile's score does not. Each
+  // time then has its own reference, the largest linear predictor of its risk set, and the products are formed by time
+  const wide: boolean[] = [];
+  const profileScores = (newdata ?? [fit.means]).map((z) => lp(centred(z.map((v, j) => maps[j]?.map(v ?? NaN) ?? NaN))));
   for (let s = 0; s < nStrata; s++) {
-    let top = 0, sum = 0, count = 0;
+    let top = 0, sum = 0, count = 0, least = Infinity, most = -Infinity;
     for (const i of rows) {
       if (stratumOf(i) !== s) continue;
       const v = lp(cx.get(i)!);
       top = Math.max(top, Math.abs(v)); sum += v; count++;
+      least = Math.min(least, v); most = Math.max(most, v);
     }
-    reference.push(top > 30 ? sum / count : 0);
+    const ref = top > 30 ? sum / count : 0;
+    reference.push(ref);
+    wide.push(most - ref > WIDE_SCORE || ref - least > WIDE_SCORE || profileScores.some((v) => Math.abs(v - ref) > WIDE_SCORE));
   }
-  for (const i of rows) risk.set(i, Math.exp(lp(cx.get(i)!) - reference[stratumOf(i)]!));
+  const scores = new Map<number, number>();
+  for (const i of rows) {
+    const v = lp(cx.get(i)!);
+    scores.set(i, v);
+    risk.set(i, Math.exp(v - reference[stratumOf(i)]!));
+  }
   // the distinct times of each stratum, with the sums over the risk set
   const distinct: number[] = [];
   const strataStart: number[] = [];
   const hazard: number[] = [], varTerm: number[] = [], xbarHaz: number[][] = [];
+  /** The linear predictor that the hazard of each time is relative to */
+  const referenceAt: number[] = [];
   const nRisk: number[] = [], nEvent: number[] = [], nCensor: number[] = [];
   const nRowsOf = new Array<number>(nStrata).fill(0);
   for (let lo = 0, s = 0; lo < rows.length; s++) {
     let hi = lo;
     while (hi < rows.length && stratumOf(rows[hi]!) === stratumOf(rows[lo]!)) hi++;
-    nRowsOf[stratumOf(rows[lo]!)] = hi - lo;
+    const stratum = stratumOf(rows[lo]!), far = wide[stratum]!;
+    nRowsOf[stratum] = hi - lo;
     strataStart.push(distinct.length);
     const times1: number[] = [];
     for (let k = lo; k < hi; k++) if (times1.length === 0 || times1[times1.length - 1] !== merged[rows[k]!]) times1.push(merged[rows[k]!]!);
     const m = times1.length, off = distinct.length;
     for (let j = 0; j < m; j++) {
       distinct.push(times1[j]!); hazard.push(0); varTerm.push(0); xbarHaz.push(new Array<number>(p).fill(0));
+      referenceAt.push(reference[stratum]!);
       nRisk.push(0); nEvent.push(0); nCensor.push(0);
     }
     // sums over the risk set: from the last time backwards (right-censored data), or for each time the rows with
@@ -361,12 +381,27 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
     let S0 = 0, Y = 0;
     let S1 = new Array<number>(p).fill(0);
     let k = hi - 1;
+    // (far: the sums are relative to the largest linear predictor added so far)
+    let shift = -Infinity;
     for (let j = m - 1; j >= 0; j--) {
       const t = times1[j]!;
       let d = 0, dw = 0, E0 = 0;
       const E1 = new Array<number>(p).fill(0);
+      if (far) {
+        let top = mergedStart === undefined ? shift : -Infinity;
+        for (let q = k; q >= lo && merged[rows[q]!] === t; q--) top = Math.max(top, scores.get(rows[q]!)!);
+        if (mergedStart !== undefined) for (let q = k + 1; q < hi; q++) if (mergedStart[rows[q]!]! < t) top = Math.max(top, scores.get(rows[q]!)!);
+        if (top !== shift) {
+          const change = Math.exp(shift - top);
+          S0 *= change;
+          S1 = S1.map((v) => v * change);
+          shift = top;
+        }
+        referenceAt[off + j] = shift;
+      }
+      const scoreOf = (i: number): number => (far ? Math.exp(scores.get(i)! - shift) : risk.get(i)!);
       for (; k >= lo && merged[rows[k]!] === t; k--) {
-        const i = rows[k]!, wi = w(i), ri = risk.get(i)!, xi = cx.get(i)!;
+        const i = rows[k]!, wi = w(i), ri = scoreOf(i), xi = cx.get(i)!;
         if (mergedStart === undefined) {
           S0 += wi * ri; Y += wi;
           for (let a = 0; a < p; a++) S1[a]! += wi * ri * xi[a]!;
@@ -382,7 +417,7 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
         for (let q = k + 1; q < hi; q++) {
           const i = rows[q]!;
           if (!(mergedStart[i]! < t)) continue;
-          const wi = w(i), ri = risk.get(i)!, xi = cx.get(i)!;
+          const wi = w(i), ri = scoreOf(i), xi = cx.get(i)!;
           S0 += wi * ri; Y += wi;
           for (let a = 0; a < p; a++) S1[a]! += wi * ri * xi[a]!;
         }
@@ -418,6 +453,34 @@ function survfitCoxphArrays(time: readonly number[], statusIn: readonly (number 
       const rz = Math.exp(lp(zc) - reference[g]!);
       let H = 0, v1 = 0;
       const q = new Array<number>(p).fill(0);
+      if (wide[g]!) {
+        const score = lp(zc);
+        // (the sums are relative to exp() of the largest exponent so far, `top`)
+        let top = -Infinity;
+        for (let j = strataStart[g]!; j < strataStart[g + 1]!; j++) {
+          if (hazard[j]! > 0) {
+            const at = Math.log(hazard[j]!) + score - referenceAt[j]!;
+            if (at > top) {
+              const change = Math.exp(top - at);
+              H *= change; v1 *= change * change;
+              for (let a = 0; a < p; a++) q[a]! *= change;
+              top = at;
+            }
+            const by = Math.exp(at - top);
+            H += by;
+            v1 += (by * by * (varTerm[j]! / hazard[j]!)) / hazard[j]!;
+            for (let a = 0; a < p; a++) q[a]! += by * (zc[a]! - xbarHaz[j]![a]! / hazard[j]!);
+          }
+          let quad = basis === undefined ? 0 : quadInBasis(basis, q);
+          if (basis === undefined) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) quad += q[a]! * V[a]![b]! * q[b]!;
+          const rz = Math.exp(top), se1 = Math.sqrt(v1 + quad);
+          const cum = H === 0 ? 0 : rz * H, sv = Math.exp(-cum), e = se1 === 0 ? 0 : rz * se1;
+          ch.push(cum); s.push(sv); se.push(e);
+          const [l, u] = limits(sv, e, zq, confType);
+          lo.push(l); up.push(u);
+        }
+        continue;
+      }
       for (let j = strataStart[g]!; j < strataStart[g + 1]!; j++) {
         H += hazard[j]!; v1 += varTerm[j]!;
         for (let a = 0; a < p; a++) q[a]! += zc[a]! * hazard[j]! - xbarHaz[j]![a]!;

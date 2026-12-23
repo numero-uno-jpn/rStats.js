@@ -1,0 +1,5 @@
+// The tester's cases by the two bundles: how many give the same bits, and the size of the other changes
+import {makeCase} from '../../../../../../../rstats-fuzz/src/cases.mjs';import {functions} from '../../../../../../../rstats-fuzz/src/functions.mjs';
+const [o,w,fn,b]=process.argv.slice(2);const O=await import(o),W=await import(w);let same=0;const ch=[];const T=f=>{try{return f()}catch(e){return{logLik:e.message.slice(0,60)}}};
+for(let s=1;s<=+b;s++){const c=makeCase(fn,s),st=functions[fn].steps(c);const run=R=>T(()=>{const fit=new Function('R','d','return '+st[0].js)(R,c.frames.d);if(fn==='coxph'){const v=R.survfit(fit);return {logLik:fit.loglik?.[1],s:[v.surv,v.stdErr,v.lower,v.upper]}}return fit});const x=run(O),y=run(W);const k=v=>JSON.stringify(fn==='lmer'?[v.logLik,v.theta,v.fixef,v.coefTable?.stdError]:v);if(k(x)===k(y))same++;else ch.push([s,c.quirks.join('/'),x.logLik,y.logLik,Math.max(...(x.coefTable?.stdError??[0]).map((v,i)=>Math.abs(v/(y.coefTable?.stdError[i]??NaN)-1))).toExponential(1)])}
+console.log(fn,{same,changed:ch.length});for(const l of ch.slice(0,40))console.log(...l)

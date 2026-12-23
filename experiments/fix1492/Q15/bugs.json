@@ -1,0 +1,7 @@
+[
+  {"item": "1a", "severity": "medium", "area": "mixed", "en": "lmer with one scalar random effect returned the higher of two minima of its criterion on some small data sets (about 1 in 2000 to 5000 sets of 5 to 15 rows)."},
+  {"item": "1b", "severity": "medium", "area": "mixed", "en": "lmer with a random slope missed a better optimum where one point lies far from the others in the covariate, depending on the origin of the covariate."},
+  {"item": "2", "severity": "medium", "area": "survival", "en": "survfit of a coxph fit gave NaN curves where the baseline hazard underflows (one row far from the others with a large coefficient)."},
+  {"item": "3a", "severity": "low", "area": "mixed", "en": "The standard errors of lmer lost digits (0.25 % at 1e7) for a covariate far from 0 without a random slope."},
+  {"item": "3b", "severity": "low", "area": "mixed", "en": "The degrees of freedom of lmerSummary changed by up to 1 % with the unit of the response where a variance is next to 0."}
+]

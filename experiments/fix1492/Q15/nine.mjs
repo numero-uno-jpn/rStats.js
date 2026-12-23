@@ -1,0 +1,2 @@
+import {makeCase} from '../../../../../../../rstats-fuzz/src/cases.mjs';
+const c=makeCase('lmer',9);for(const l of process.argv.slice(2)){const R=await import(l);for(const o of [{},{start:[1,1,1]}])console.log(R.lmer('y ~ x1 + x2 + g + (x1 | id)',c.frames.d,{REML:false,...o}).logLik);const d={...c.frames.d};d.x1=d.x1.map(v=>v-40);const f=R.lmer('y ~ x1 + x2 + g + (x1 | id)',d,{REML:false});console.log('centred',f.logLik,f.theta)}
