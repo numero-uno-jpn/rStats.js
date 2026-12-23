@@ -7,6 +7,7 @@
 // death shares in step m with the weight 1 - f, a row at risk that does not die with the weight 1.
 
 import { survInfoOf } from "./survivalFormula.js";
+import { ldexp } from "../internal/summary.js";
 import type { CoxphResult } from "./coxph.js";
 
 /** The kinds of residual of this module */
@@ -117,11 +118,9 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
   if (wantSchoenfeld) {
     let rows = schoenfeld.map((s) => (weighted ? s.row.map((v) => v * weightOf(s.input)) : s.row));
     if (type === "scaledsch") {
-      const v = fit.naiveVar ?? fit.var;
+      const timesV = timesModelVariance(fit);
       const nd = schoenfeld.length;
-      rows = rows.map((row) => row.map((_, l) => {
-        let sum = 0;
-        for (let j = 0; j < p; j++) sum += row[j]! * v[j]![l]!;
+      rows = rows.map((row) => timesV(row).map((sum, l) => {
         return sum * nd + (Number.isNaN(fit.coefficients[l]!) ? 0 : fit.coefficients[l]!);
       }));
     }
@@ -155,4 +154,24 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
     }
     return (weighted ? m * weightOf(i) : m) + term;
   }));
+}
+
+/**
+ * A row vector times the model-based variance V (naiveVar of a robust fit, else var). Where V itself leaves the doubles
+ * (a covariate near 1e200 has a variance near 1e-400) it is taken in the fit's units, var_ij = unit_ij 2^(-e_i - e_j).
+ */
+export function timesModelVariance(fit: CoxphResult): (row: readonly number[]) => number[] {
+  const v = fit.naiveVar ?? fit.var;
+  const units = fit.naiveVar === undefined && varianceOutOfRange(fit) ? fit.varUnits : undefined;
+  if (units === undefined) return (row) => v.map((_, l) => row.reduce((sum, value, j) => sum + value * v[j]![l]!, 0));
+  return (row) => {
+    const scaled = row.map((value, j) => ldexp(value, -units.exp[j]!));
+    return v.map((_, l) => ldexp(scaled.reduce((sum, value, j) => sum + value * units.unit[j]![l]!, 0), -units.exp[l]!));
+  };
+}
+
+/** Whether a variance of an estimated coefficient underflowed or overflowed */
+export function varianceOutOfRange(fit: CoxphResult): boolean {
+  const v = fit.naiveVar ?? fit.var;
+  return fit.coefficients.some((b, j) => !Number.isNaN(b) && !(v[j]![j]! > 2 ** -1000 && v[j]![j]! < 2 ** 1000));
 }

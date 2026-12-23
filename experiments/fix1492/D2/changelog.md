@@ -11,3 +11,4 @@
 - crr: the full Newton step could diverge and throw "empty Fine-Gray risk set" on data with a finite maximum; the step is halved.
 - crr: time grew as n^4 (45 s at n = 1000); now about 1.5 s.
 - clm: a call in nominal (log(x), factor(k), I()) was an error "object not found", and clmNominalTest gave a NaN row for such a term; now fitted.
+- coxphResiduals dfbetas, dfbeta (weighted false) and scaledsch: Infinity, NaN or wrong numbers for a covariate times 1e+-200; now those of the unscaled data.
