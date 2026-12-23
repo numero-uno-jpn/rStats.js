@@ -76,22 +76,21 @@ index 4db13e8e8..180cafb17 100644
      }
      const varianceScaled=wideSumValue(varianceSum);
      const meanValue=noMean?NaN:area, meanSe=noMean?NaN:Math.sqrt(varianceScaled)*timeScale;
-diff --git a/test/fix1492-review-surv.test.ts b/test/fix1492-review-surv.test.ts
-index 7695207d7..9981b7276 100644
---- a/test/fix1492-review-surv.test.ts
-+++ b/test/fix1492-review-surv.test.ts
-@@ -2,6 +2,7 @@
- import { describe, expect, it } from "vitest";
- import { survreg } from "../src/models/survreg.js";
- import { tobit } from "../src/models/tobit.js";
+diff --git a/test/fix1492-review-surv-s2.test.ts b/test/fix1492-review-surv-s2.test.ts
+new file mode 100644
+index 000000000..39debe6c7
+--- /dev/null
++++ b/test/fix1492-review-surv-s2.test.ts
+@@ -0,0 +1,101 @@
++// 1.49.2, third reading: S2, seRmean of a robust curve (experiments/fix1492/J2).
++import { describe, expect, it } from "vitest";
 +import { survfit, type SurvfitOptions } from "../src/models/survival.js";
- 
- /** A small multiplicative generator: the data of a case is the same in every run. */
- const uniform = (seed: number): (() => number) => {
-@@ -58,3 +59,95 @@ describe("S1: survreg does not depend on the unit of a covariate", () => {
-     expect(full.loglik[1]).toBeCloseTo(reduced.loglik[1]!, 8);
-   });
- });
++
++/** A small multiplicative generator: the data of a case is the same in every run. */
++const uniform = (seed: number): (() => number) => {
++  let s = seed;
++  return () => (s = (s * 48271) % 2147483647) / 2147483647;
++};
 +
 +describe("S2: seRmean of a robust curve", () => {
 +  const time = [1, 2, 3, 4, 5, 6, 7, 8],

@@ -1,5 +1,5 @@
 diff --git a/src/htest/free1way.ts b/src/htest/free1way.ts
-index 2ffa23065..a7e37de6b 100644
+index f35bb2de0..ac8f45c12 100644
 --- a/src/htest/free1way.ts
 +++ b/src/htest/free1way.ts
 @@ -753,9 +753,14 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
@@ -72,11 +72,11 @@ index 2ffa23065..a7e37de6b 100644
   *
   * For a fit made with `exact` or `B`, the permutation p-value is that of those permutations, for the alternative asked
   * (`"greater"`: a positive shift). Exact p-values need integer weights and count the observations of the informative
-diff --git a/test/fix1492-review-htest.test.ts b/test/fix1492-review-htest.test.ts
+diff --git a/test/fix1492-review-htest-h1.test.ts b/test/fix1492-review-htest-h1.test.ts
 new file mode 100644
 index 000000000..3404cc04d
 --- /dev/null
-+++ b/test/fix1492-review-htest.test.ts
++++ b/test/fix1492-review-htest-h1.test.ts
 @@ -0,0 +1,60 @@
 +// 1.49.2, third reading: hypothesis tests (experiments/fix1492/J2).
 +import { describe, expect, it } from "vitest";
