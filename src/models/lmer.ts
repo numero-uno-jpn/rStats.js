@@ -445,8 +445,8 @@ function minimiseCriterion(s: MixedModelStructure, reml: boolean, criterion: Mix
  * keeps a first statement calling this function before its checks).
  */
 export function checkLmerOptions(fn: string, options: unknown, unsupported: readonly string[]): void {
-  if (options === undefined) return;
-  if (typeof options !== "object" || options === null || Array.isArray(options)) throw new TypeError("options must be an object");
+  if (options === undefined || options === null) return; // (null as the options is no options, as everywhere)
+  if (typeof options !== "object" || Array.isArray(options)) throw new TypeError("options must be an object");
   const notSupported = Object.keys(options).find((k) => unsupported.includes(k));
   if (notSupported !== undefined) throw new Error(`${fn}: argument '${notSupported}' is not supported`);
 }
