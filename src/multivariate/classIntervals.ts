@@ -229,7 +229,9 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
   const warnings: string[] = [];
   const all = Array.from(x, (v) => (v === null || v === undefined ? NaN : Number(v)));
   if (all.some((v) => Number.isNaN(v))) warnings.push("var has missing values, omitted in finding classes");
-  const v = all.filter((t) => !Number.isNaN(t));
+  // infinite values are left out of the breaks too, with classInt's warning (they gave NaN or no breaks)
+  if (all.some((v) => v === Infinity || v === -Infinity)) warnings.push("var has infinite values, omitted in finding classes");
+  const v = all.filter((t) => Number.isFinite(t));
   const sorted = [...v].sort((a, b) => a - b);
   const distinct = [...new Set(sorted)];
   const nobs = distinct.length;
@@ -243,7 +245,9 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
   let parameters: { mean: number; sd: number } | undefined;
   // the styles that use n: n at most the number of distinct values; at it, each value its own class. (classInt's
   // messages have a backslash and "n" where a line break was meant: kept as R gives them)
-  if (style !== "headtails" && style !== "box" && style !== "dpih") {
+  // (not "fixed", whose breaks are the caller's: classInt replaces them by the values when n, which "fixed" does not
+  // use, reaches their number)
+  if (style !== "headtails" && style !== "box" && style !== "dpih" && style !== "fixed") {
     const small = options.warnSmallN ?? true;
     if (nn > nobs) {
       if (small) warnings.push("n greater than number of different finite values\\nn reset to number of different finite values");
@@ -276,7 +280,8 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
         break;
       }
       case "equal": {
-        const by = (max - min) / nn;
+        // (a range beyond the largest number: the width from the two ends divided first)
+        const by = Number.isFinite(max - min) ? (max - min) / nn : max / nn - min / nn;
         brks = Array.from({ length: nn + 1 }, (_, i) => (i === nn ? max : min + i * by));
         break;
       }
@@ -313,6 +318,8 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
       }
       case "box": {
         const mult = options.iqrMult ?? 1.5;
+        // a negative multiple puts the fences inside the quartiles: the breaks were not increasing
+        if (!(mult >= 0)) throw new RangeError("iqrMult must not be negative");
         const [q1, q2, q3] = quantile(v, [0.25, 0.5, 0.75]) as [number, number, number];
         const lo = q1 - mult * (q3 - q1);
         const hi = q3 + mult * (q3 - q1);
@@ -328,6 +335,8 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
           warnings.push("N is large, and some styles will run very slowly; sampling imposed");
           const picked = sampleInt(v.length, { size: Math.ceil((options.sampProp ?? 0.1) * nobs) }).map((i) => v[i]!);
           pool = [min, max, ...picked].sort((a, b) => a - b);
+          // fewer values than classes gave repeated and missing breaks
+          if (new Set(pool).size < nn) throw new RangeError("the sample has fewer different values than n classes: increase sampProp");
         }
         const start = optimalRuns(pool, nn);
         const runs = start.map((s, i) => pool.slice(s, i + 1 < start.length ? start[i + 1] : pool.length));
@@ -426,6 +435,8 @@ function dpihWidth(v: readonly number[], lo: number, hi: number, options: ClassI
   const scalest = options.scalest ?? "minim";
   const sc = scalest === "stdev" ? sd : scalest === "iqr" ? iqr : scalest === "minim" ? Math.min(sd, iqr) : NaN;
   if (Number.isNaN(sc)) throw new RangeError('scalest must be "minim", "stdev" or "iqr"');
+  // no scale, no bin width (more than half of the values tied gives an interquartile range of 0): KernSmooth's error
+  if (!(sc > 0)) throw new RangeError('scale estimate is zero for input data; with tied values try scalest: "stdev"');
   const a = (0 - m) / sc;
   const b = (hi - lo - m) / sc;
   const delta = (b - a) / (M - 1);

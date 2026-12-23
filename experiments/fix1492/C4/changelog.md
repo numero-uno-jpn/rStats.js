@@ -1,0 +1,24 @@
+- arima0: with d or D > 0 predictArima/forecast gave the differenced series (-0.086); now the series (26.41), as R.
+- rwf: lag > 1 with drift: forecasts had no drift (18); now last season + k drifts (22), as R; method "Random walk with drift".
+- rwf, snaive: fractional lag gave undefined forecasts; now an error.
+- cvLm: redundant/constant columns changed CV and AIC or gave NaN; large column offsets gave a wrong CV (33.7 for 0.1788); short y dropped rows.
+- forecast functions: level 0.95 was 0.95 %; now 95 %. level below 0 or above 99.99 is an error (was NaN or crossed limits).
+- predictHoltWinters: level outside [0, 1] is an error (was NaN).
+- autoArima: with xreg or lambda, d and D are chosen from the regression residuals / transformed series (was the raw series).
+- ets: damped = true could return a model without a trend.
+- forecastEts: lambda + biasadj with simulated intervals threw; now adjusts from the interval width. forecastStlm ignored biasadj.
+- predictArima: short newxreg or newxreg without regressors gave NaN; now errors.
+- holtWinters: unknown seasonal was multiplicative; short sStart gave NaN.
+- runsTest, adfTest, ppTest, kpssTest, tsFilter, boxTest, ar, decompose, hw: unknown option strings selected another method; now errors (ar "yw" is Yule-Walker, was MLE).
+- adfTest (too many lags, NaN), whiteTest (qstar > q - 1), accuracy and supsmu (unequal lengths), tsFilter (init length), tslm (unobserved season), stl/mstl/decompose/hw (fractional frequency): errors.
+- supsmu: a window without weight gave 0; now NaN. hw simple with NA in the first period failed.
+- fourier: fractional n is truncated with h. predictAr(fit, 0): se is empty.
+- specPgram, cpgram: values with a large common part (y + 1e15) or near 1e307 gave a wrong or NaN spectrum.
+- boxCoxLambda loglik: could not return 0 for some lower.
+- bizdays, monthdays, easter: other frequencies were read as quarterly; startPeriod <= 0 gave wrong periods. New York: 2018-12-05 and 2025-01-09 are holidays.
+- findfrequency: 1 for a series times 1e160; now as unscaled.
+- kmeans: null and "" were 0; now an error as for NaN.
+- classIntervals: dpih with IQR 0 gave no breaks (error now); infinite values gave NaN breaks (left out with a warning); "fixed" ignored fixedBreaks; negative iqrMult and too small samples are errors.
+- lda: CV with an unused class had one column too many; ldaPredict with named columns returned nothing; dataUsage missed a row without a class.
+- isoMDS: a square matrix was rejected. ckmeans: zero weights gave NaN; all zero is an error.
+- naiveBayesPredict: missing matrix columns are warned about, unequal lengths are errors. caCoord: no dim on a smaller nd threw. dist: typed arrays gave size 0.

@@ -301,12 +301,16 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
   let cols: Record<string, ArrayLike<Cell>>;
   if (Array.isArray(newdata)) {
     const rows = newdata as readonly (readonly number[])[];
-    cols = Object.fromEntries(fit.predictors.map((v, j) => [v, rows.map((r) => r[j]!)]));
+    // (a column only for the predictors the rows reach: the others are missing from newdata, and are warned about)
+    const width = rows.reduce((a, r) => Math.max(a, r.length), 0);
+    if (rows.some((r) => r.length !== width)) throw new RangeError("naiveBayesPredict: the rows of newdata must have the same length");
+    cols = Object.fromEntries(fit.predictors.slice(0, width).map((v, j) => [v, rows.map((r) => r[j]!)]));
   } else {
     cols = newdata as Record<string, ArrayLike<Cell>>;
   }
   const used = fit.predictors.filter((v) => v in cols);
   const n = used.length === 0 ? 0 : cols[used[0]!]!.length;
+  if (used.some((v) => cols[v]!.length !== n)) throw new RangeError("naiveBayesPredict: the columns of newdata must have equal lengths");
   const k = fit.levels.length;
   const total = fit.apriori.reduce((s, v) => s + v, 0);
   const warnings: string[] = [];

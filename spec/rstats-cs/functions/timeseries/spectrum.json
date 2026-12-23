@@ -21,7 +21,7 @@
             "type": "numeric-vector-or-rows",
             "required": true,
             "tsType": "readonly (readonly number[])[] | readonly number[]",
-            "description": "Numeric series or a matrix of series, with observations in rows.",
+            "description": "Numeric series, or a matrix given as an array of series (one array per column of observations).",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -975,7 +975,7 @@
         "widget": "union-input",
         "order": 1,
         "label": "Time series",
-        "help": "Numeric series or a matrix of series, with observations in rows.",
+        "help": "Numeric series, or a matrix given as an array of series (one array per column of observations).",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

@@ -71,6 +71,9 @@ function methodName(method: string): DistMethod {
 }
 
 function inputMatrix(input: unknown): { rows: number[][]; labels: string[] | null; warning: boolean } {
+  // typed arrays are vectors like any other (a Float64Array was read as columns by name, its size 0)
+  if (ArrayBuffer.isView(input)) input = Array.from(input as Float64Array);
+  if (Array.isArray(input)) input = input.map((v) => (ArrayBuffer.isView(v) ? Array.from(v as Float64Array) : v));
   if (Array.isArray(input)) {
     if (input.length === 0) throw new RangeError("x must be a non-empty matrix or vector");
     if (!Array.isArray(input[0])) {
