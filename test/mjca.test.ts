@@ -893,7 +893,7 @@ function expectedFit(x:any):any{
     colnames:"colnames",colmass:"colmass",coldist:"coldist",colinertia:"colinertia",
     colcoord:"colcoord",colpcoord:"colpcoord",colctr:"colctr",colcor:"colcor",colsup:"colsup",
     subsetcol:"subsetcol",Burt:"Burt","Burt.upd":"BurtUpd",subinertia:"subinertia",
-    rownames:"rownames",rowmass:"rowmass",rowdist:"rowdist",rowinertia:"rowinertia",
+    rownames:"rownames",rowmass:"rowmass", // (rowdist and rowinertia: not R's, see test/fix1492-mv-review.test.ts)
     rowcoord:"rowcoord",rowpcoord:"rowpcoord",rowctr:"rowctr",rowcor:"rowcor",indmat:"indmat",
   };
   for(const [src,dst] of Object.entries(keys)){

@@ -75,12 +75,18 @@
   "item": "mv-classintervals",
   "severity": "medium",
   "area": "multivariate",
-  "en": "classIntervals: empty or NaN breaks, fixedBreaks ignored"
+  "en": "classIntervals: empty or NaN breaks"
  },
  {
   "item": "mv-shapes",
   "severity": "medium",
   "area": "multivariate",
   "en": "ldaPredict named columns, isoMDS matrix, ckmeans zero weights, naiveBayesPredict, caCoord, dist"
+ },
+ {
+  "item": "mv-mjca-rowdist",
+  "severity": "high",
+  "area": "multivariate",
+  "en": "mjca: rowdist and rowinertia were not the chi-square distances and inertias of the rows (as R's ca)"
  }
 ]

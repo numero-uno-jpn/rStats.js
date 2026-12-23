@@ -101,3 +101,17 @@ describe("caCoord and dist", () => {
     expect(mv.dist([Float64Array.of(1, 2), Float64Array.of(3, 4)] as never)).toEqual(mv.dist([[1, 2], [3, 4]]));
   });
 });
+
+describe("mjca", () => {
+  it("rowdist is the chi-square distance of the row, and the row inertias add up to the total", () => {
+    const rows = ["axu", "axv", "byu", "byv", "cxw", "cyw", "ayu", "bxw", "axu"].map((r) => [...r]);
+    const n = rows.length;
+    const f = mv.mjca({ rows: null, cols: ["A", "B", "C"], values: rows }, { lambda: "indicator" });
+    // by hand: the squared distance of an indicator row is sum(n / n_j) / Q - 1 over its categories
+    const count = (j: number, v: string): number => rows.filter((r) => r[j] === v).length;
+    rows.forEach((r, i) => expect(f.rowdist![i]).toBeCloseTo(Math.sqrt(r.reduce((s, v, j) => s + n / count(j, v), 0) / 3 - 1), 12));
+    expect(f.rowdist![0]).toBeCloseTo(Math.sqrt(1.1), 12);
+    // the total inertia of the indicator matrix is (J - Q) / Q
+    expect(f.rowinertia!.reduce((a, b) => a + b, 0)).toBeCloseTo((8 - 3) / 3, 12);
+  });
+});

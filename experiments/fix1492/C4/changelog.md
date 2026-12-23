@@ -22,3 +22,5 @@
 - lda: CV with an unused class had one column too many; ldaPredict with named columns returned nothing; dataUsage missed a row without a class.
 - isoMDS: a square matrix was rejected. ckmeans: zero weights gave NaN; all zero is an error.
 - naiveBayesPredict: missing matrix columns are warned about, unequal lengths are errors. caCoord: no dim on a smaller nd threw. dist: typed arrays gave size 0.
+
+- mjca: rowdist is the chi-square distance of the row and rowinertia adds up to the total inertia of the table (R's ca leaves the masses of the categories out).
