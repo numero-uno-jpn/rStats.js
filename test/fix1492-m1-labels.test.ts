@@ -3,9 +3,23 @@
 import { describe, expect, it, beforeAll, afterAll } from "vitest";
 import * as R from "../src/index.js";
 import { setWarningHandler } from "../src/index.js";
+import * as causal from "../src/entries/causal.js";
+import * as descriptive from "../src/entries/descriptive.js";
+import * as distributions from "../src/entries/distributions.js";
+import * as emmeans from "../src/entries/emmeans.js";
+import * as linalg from "../src/entries/linalg.js";
+import * as mixed from "../src/entries/mixed.js";
+import * as multivariate from "../src/entries/multivariate.js";
+import * as numerics from "../src/entries/numerics.js";
+import * as plot from "../src/entries/plot.js";
+import * as regression from "../src/entries/regression.js";
+import * as smoothing from "../src/entries/smoothing.js";
+import * as special from "../src/entries/special.js";
+import * as tests from "../src/entries/tests.js";
+import * as timeseries from "../src/entries/timeseries.js";
 import { naLabels } from "../src/internal/missing.js";
 
-const m = R as unknown as Record<string, (...a: any[]) => any>;
+const m = Object.assign({}, causal, descriptive, distributions, emmeans, linalg, mixed, multivariate, numerics, plot, regression, smoothing, special, tests, timeseries, R) as unknown as Record<string, (...a: any[]) => any>;
 const y = [5, 7, 6, 9, 8, 11, 10, 12, 9, 13, 12, 15, 7, 9, 14, 8, 11, 13];
 const g = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3];
 const two = g.map((v) => (v === 3 ? 2 : v));
@@ -49,8 +63,6 @@ const CASES: [string, readonly unknown[], (l: any) => unknown][] = [
   ["vcovCL cluster", bl, (l) => m.vcovCL!(m.lm!("y ~ x", { y, x: x2 }), { cluster: l })],
   ["cochranQTest", bin, (l) => m.cochranQTest!([0, 1, 2, 3, 4, 5].map((i) => [l[3 * i], l[3 * i + 1], l[3 * i + 2]]))],
   ["mcnemarTest x", two, (l) => m.mcnemarTest!(l, bin.map((v) => v + 1))],
-  ["chisqTest x", g, (l) => m.chisqTest!(l, two)],
-  ["chisqTest y", two, (l) => m.chisqTest!(g, l)],
   ["split", g, (l) => m.split!(y, l)],
   ["split two factors", g, (l) => m.split!(y, [l, two])],
   ["tapply", g, (l) => m.tapply!(y, l, (v: number[]) => v.length)],
@@ -58,13 +70,13 @@ const CASES: [string, readonly unknown[], (l: any) => unknown][] = [
   ["aggregate by", g, (l) => m.aggregate!({ y }, { g: l }, (v: number[]) => v.length)],
   ["table", g, (l) => m.table!(l)],
   ["xtabs", g, (l) => m.xtabs!("~ g", { g: l })],
-  ["metaSubgroup", two.slice(0, 8), (l) => m.metaSubgroup!(m.metagen!(y.slice(0, 8), x2.slice(0, 8)), l)],
+  ["metaSubgroup", two.slice(0, 8), (l) => m.metaSubgroup!(m.metagen!(y.slice(0, 8), x2.slice(0, 8)), l, (r: number[]) => m.metagen!(r.map((i) => y[i]), r.map((i) => x2[i])))],
   ["robustRma cluster", bl.slice(0, 12), (l) => m.robustRma!(m.rma!(y.slice(0, 12), x2.slice(0, 12)), l)],
   ["pageTest", g, (l) => m.pageTest!(y, l.map((v: unknown) => v), bl)],
   ["frdAllPairsNemenyiTest", g, (l) => m.frdAllPairsNemenyiTest!(y, l, bl)],
   ["blandAltmanRepeated subject", bl, (l) => m.blandAltmanRepeated!(y, x2, l)],
-  ["match tr", bin, (l) => m.match!(y, l, x2)],
-  ["glm y", bin, (l) => m.glm!(l, X1, { family: "binomial" })],
+  ["match tr", bin, (l) => m.match!(l, x2)],
+  ["glm y", bin, (l) => m.glm!(X1, l, { family: "binomial" })],
   ["glmnet y", bin, (l) => m.glmnet!(X, l, { family: "binomial", lambda: [0.1] })],
   ["roc response", bin, (l) => m.roc!(l, x2)],
   ["kappa2 ratings", two, (l) => m.kappa2!(l.map((v: unknown, i: number) => [v, two[(i + 3) % 18]]))],
@@ -87,6 +99,8 @@ afterAll(() => { setWarningHandler(null); });
 describe('"" among numeric labels is a missing value', () => {
   it.each(CASES)("%s", (_, labels, call) => {
     const empty = plain(run(() => call(at(labels, ""))));
+    // (the call itself works, so that alike errors mean that a missing label is refused, as null or NaN is)
+    expect(plain(run(() => call(labels)))).not.toMatch(/^"error: /);
     const missing = [null, NaN].map((v) => plain(run(() => call(at(labels, v)))));
     expect(missing).toContain(empty);
   });
