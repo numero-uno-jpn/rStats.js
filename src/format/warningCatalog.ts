@@ -465,6 +465,7 @@ export const warningTemplates = {
   "models.rq.solution-not-verified": "the solution could not be verified as a minimum of the check loss",
   "multivariate.naive-bayes.no-standard-deviation": "class {classes} has fewer than two values of '{variable}', so no standard deviation: its density is not known and it is not predicted",
   "timeseries.arima.no-standard-error": "no standard error for {names}: the likelihood is not curved downwards at the estimates",
+  "timeseries.arima.unit-root-edge": "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable",
   "timeseries.box-cox.negative-value-missing": "1 negative value has no Box-Cox transform with this 'lambda' and is treated as missing",
   "timeseries.box-cox.negative-values-missing": "{count} negative values have no Box-Cox transform with this 'lambda' and are treated as missing",
   "timeseries.hw.damped-requires-optimal-init": "Damped methods require optimal initialization.",

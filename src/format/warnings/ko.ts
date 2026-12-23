@@ -455,6 +455,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "해가 체크 손실의 최솟값인지 확인할 수 없었습니다",
   "multivariate.naive-bayes.no-standard-deviation": "클래스 {classes}은(는) '{variable}'의 값이 두 개 미만이어서 표준편차가 없습니다: 밀도를 알 수 없어 예측되지 않습니다",
   "timeseries.arima.no-standard-error": "{names}의 표준오차가 없습니다: 추정값에서 가능도가 아래로 굽어 있지 않습니다",
+  "timeseries.arima.unit-root-edge": "가능도가 AR 부분의 단위근 바로 옆(정상성의 경계)에서 최대입니다: 그곳의 추정값과 표준오차는 신뢰할 수 없습니다",
   "timeseries.box-cox.negative-value-missing": "음수 값 1개는 이 'lambda'로 Box-Cox 변환을 할 수 없어 결측값으로 처리합니다",
   "timeseries.box-cox.negative-values-missing": "음수 값 {count}개는 이 'lambda'로 Box-Cox 변환을 할 수 없어 결측값으로 처리합니다",
   "timeseries.hw.damped-requires-optimal-init": "감쇠 방법에는 최적 초기화가 필요합니다.",

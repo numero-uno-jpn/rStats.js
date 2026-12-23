@@ -455,6 +455,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "解がチェック損失の最小値であることを確認できませんでした",
   "multivariate.naive-bayes.no-standard-deviation": "クラス {classes} は '{variable}' の値が 2 個未満で標準偏差がありません: 密度が分からないため、このクラスは予測されません",
   "timeseries.arima.no-standard-error": "{names} の標準誤差はありません: 推定値で尤度が上に凸になっていません",
+  "timeseries.arima.unit-root-edge": "尤度は AR 部分の単位根のすぐ隣 (定常性の境界) で最大になっています: そこでの推定値と標準誤差は信頼できません",
   "timeseries.box-cox.negative-value-missing": "負の値 1 個はこの 'lambda' では Box-Cox 変換できないため、欠損値として扱います",
   "timeseries.box-cox.negative-values-missing": "負の値 {count} 個はこの 'lambda' では Box-Cox 変換できないため、欠損値として扱います",
   "timeseries.hw.damped-requires-optimal-init": "減衰のある手法には最適な初期化が必要です。",

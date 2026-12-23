@@ -455,6 +455,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "无法验证该解是检验损失 (check loss) 的最小值点",
   "multivariate.naive-bayes.no-standard-deviation": "类别 {classes} 的 '{variable}' 取值少于两个，因此没有标准差：其密度未知，不会被预测",
   "timeseries.arima.no-standard-error": "{names} 没有标准误：似然在估计值处不是向下弯曲的",
+  "timeseries.arima.unit-root-edge": "似然在 AR 部分的单位根附近（平稳性的边界）达到最大：该处的估计值和标准误不可靠",
   "timeseries.box-cox.negative-value-missing": "1 个负值在此 'lambda' 下无法做 Box-Cox 变换，按缺失值处理",
   "timeseries.box-cox.negative-values-missing": "{count} 个负值在此 'lambda' 下无法做 Box-Cox 变换，按缺失值处理",
   "timeseries.hw.damped-requires-optimal-init": "阻尼方法需要最优初始化。",

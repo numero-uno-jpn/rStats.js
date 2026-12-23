@@ -455,6 +455,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "não foi possível verificar que a solução é um mínimo da perda de verificação (check loss)",
   "multivariate.naive-bayes.no-standard-deviation": "a classe {classes} tem menos de dois valores de '{variable}', portanto não há desvio padrão: a sua densidade é desconhecida e ela não é predita",
   "timeseries.arima.no-standard-error": "não há erro padrão para {names}: a verossimilhança não se curva para baixo nas estimativas",
+  "timeseries.arima.unit-root-edge": "a verossimilhança é máxima junto a uma raiz unitária da parte AR (o limite da estacionariedade): as estimativas e os erros padrão ali não são confiáveis",
   "timeseries.box-cox.negative-value-missing": "1 valor negativo não tem transformação de Box-Cox com este 'lambda' e é tratado como ausente",
   "timeseries.box-cox.negative-values-missing": "{count} valores negativos não têm transformação de Box-Cox com este 'lambda' e são tratados como ausentes",
   "timeseries.hw.damped-requires-optimal-init": "Os métodos amortecidos exigem inicialização ótima.",

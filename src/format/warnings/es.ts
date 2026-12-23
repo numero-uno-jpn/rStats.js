@@ -455,6 +455,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "no se pudo verificar que la solución sea un mínimo de la pérdida de verificación (check loss)",
   "multivariate.naive-bayes.no-standard-deviation": "la clase {classes} tiene menos de dos valores de '{variable}', por lo que no hay desviación estándar: su densidad no se conoce y no se predice",
   "timeseries.arima.no-standard-error": "no hay error estándar para {names}: la verosimilitud no se curva hacia abajo en las estimaciones",
+  "timeseries.arima.unit-root-edge": "la verosimilitud es máxima junto a una raíz unitaria de la parte AR (el límite de la estacionariedad): las estimaciones y los errores estándar no son fiables allí",
   "timeseries.box-cox.negative-value-missing": "1 valor negativo no tiene transformación de Box-Cox con este 'lambda' y se trata como ausente",
   "timeseries.box-cox.negative-values-missing": "{count} valores negativos no tienen transformación de Box-Cox con este 'lambda' y se tratan como ausentes",
   "timeseries.hw.damped-requires-optimal-init": "Los métodos amortiguados requieren una inicialización óptima.",
