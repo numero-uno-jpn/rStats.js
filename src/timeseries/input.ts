@@ -19,3 +19,13 @@ export function tsInput(x: readonly number[], what: string, options: { missing?:
   if (observed < min) throw new RangeError(`${what}: at least ${min} observation${min === 1 ? " is" : "s are"} needed (got ${observed})`);
   return y;
 }
+
+/**
+ * The confidence levels of a forecast, in percent (default 80 and 95), by forecast's rule: levels all inside (0, 1) are
+ * fractions and are multiplied by 100; otherwise a level below 0 or above 99.99 is an error.
+ */
+export function forecastLevels(level: readonly number[] = [80, 95]): number[] {
+  if (level.every((l) => l > 0 && l < 1)) return level.map((l) => 100 * l);
+  if (!level.every((l) => l >= 0 && l <= 99.99)) throw new RangeError("Confidence limit out of range");
+  return [...level];
+}

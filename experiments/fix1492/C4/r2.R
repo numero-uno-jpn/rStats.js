@@ -1,0 +1,11 @@
+options(width=200, digits=12)
+suppressMessages({library(forecast)})
+y <- sapply(0:39, function(i) 10+i*0.5+3*sin(i*pi/2)+((i*7919)%%13)/10)
+for (n in c(40,39)) { r <- rwf(ts(y[1:n], frequency=4), h=10, drift=TRUE, lag=4, level=80); print(r$mean); print(r$upper); print(r$method) }
+r <- snaive(ts(y, frequency=4), h=6, level=80); print(r$upper)
+print(bizdays(ts(1:12, start=c(2018,1), frequency=12), "New York"))
+print(bizdays(ts(1:12, start=c(2025,1), frequency=12), "New York"))
+s <- sapply(0:95, function(i) 3+4*(i%%12)+((i*7919)%%101)/100+((i*104729)%%97)/100)
+M <- sapply(1:11, function(k) as.numeric((0:95)%%12==k))
+colnames(M) <- paste0("m",1:11)
+a <- auto.arima(ts(s, frequency=12), xreg=M); print(a); print(a$arma)

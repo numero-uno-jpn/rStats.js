@@ -1,0 +1,30 @@
+options(width=200, digits=10)
+suppressMessages({library(forecast); library(ca); library(classInt); library(MASS)})
+y <- sapply(0:39, function(i) 10+i*0.5+3*sin(i*pi/2)+((i*7919)%%13)/10)
+ys <- ts(y, frequency=4)
+for (m in list(list(c(1,1,0),c(0,0,0)), list(c(0,1,1),c(0,0,0)), list(c(1,0,0),c(0,1,0)), list(c(0,2,1),c(0,0,0)))) {
+  f <- arima0(ys, order=m[[1]], seasonal=list(order=m[[2]], period=4)); p <- predict(f, n.ahead=4)
+  print(m); print(coef(f)); print(f$sigma2); print(p$pred); print(p$se) }
+z <- ts(c(10,20,30,40,14,24,34,44,18,28,38,48), frequency=4)
+r <- rwf(z, h=6, drift=TRUE, lag=4, level=80); print(r$mean); print(r$upper)
+d <- data.frame(A=c("a","a","b","b","c","c","a","b","a"), B=c("x","x","y","y","x","y","y","x","x"), C=c("u","v","u","v","w","w","u","w","u"), stringsAsFactors=TRUE)
+m <- mjca(d, lambda="indicator"); print(m$rowdist); print(m$rowinertia); print(sqrt(rowSums(m$rowpcoord^2)))
+for (st in c("dpih","equal","sd","fisher")) { x <- if (st=="dpih") c(1,1,1,1,1,1,1,1,2) else c(1,2,3,4,5,Inf)
+  cat(st, "\n"); print(tryCatch(classIntervals(x, 3, style=st)$brks, error=function(e) conditionMessage(e))) }
+print(tryCatch(classIntervals(c(0,1,2,0,1,2,0,1), style="fixed", fixedBreaks=c(0,1.5,10))$brks, error=function(e) conditionMessage(e)))
+X <- matrix(c(1,2,2,1,1.5,2.5,5,6,6,5.5,5.5,7,3,3,2,2), ncol=2, byrow=TRUE); g <- factor(c("a","a","a","b","b","b","a","b"))
+x2 <- X; x2[,2] <- x2[,2]*1e-5
+print(tryCatch(lda(x2, g)$svd, error=function(e) conditionMessage(e)))
+print(tryCatch(lda(X, g, prior=c(1,3))$prior, error=function(e) conditionMessage(e)))
+tb <- matrix(c(10,2,3,4, 3,12,4,2, 2,3,14,5, 6,2,3,11), 4)
+cc <- ca(tb, nd=2); print(tryCatch(cacoord(cc), error=function(e) conditionMessage(e)))
+set.seed(1); e <- rnorm(60); xr <- 1:60 + 3*sin(1:60); yr <- 2+0.5*xr+e
+print(yr, digits=17)
+a <- auto.arima(yr, xreg=cbind(x=xr), stepwise=TRUE); print(a); print(a$aicc)
+set.seed(2); xw <- cumsum(rnorm(100)); yw <- 10+2*xw+rnorm(100); print(round(xw,4)); print(round(yw,4))
+a <- auto.arima(round(yw,4), xreg=cbind(x=round(xw,4))); print(a)
+set.seed(3); yl <- round(exp(0.06*(1:120) + 0.4*rnorm(120)), 4); print(yl)
+a <- auto.arima(yl, lambda=0); print(a); print(forecast(a, h=5)$mean)
+print(sum(bizdays(ts(1:12, start=c(2018,1), frequency=12), "NewYork"))); print(bizdays(ts(1:12, start=c(2018,1), frequency=12), "NewYork"))
+print(tryCatch(bizdays(ts(1:12, start=c(2025,1), frequency=12), "NewYork"), error=function(e) conditionMessage(e)))
+print(tryCatch(bizdays(ts(1:4, start=2024, frequency=1)), error=function(e) conditionMessage(e)))

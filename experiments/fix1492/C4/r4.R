@@ -1,0 +1,7 @@
+options(width=200, digits=12)
+suppressMessages({library(ca); library(forecast)})
+nm <- c("Black","Brown","Red","Blond","White","Green","Hazel","light","medium","heavy","asia (michener)","farewell to arms (hemingway)","sound and fury 7 (faulkner)","Aberdeen","Caithness","alcohol","a bc def","ABCDEFG","x.y.z.w.v","Orange juice","ACEINOU","aaaaaaa","Station1","Station2","none","Purple")
+print(unname(abbreviate(nm, 4)))
+tb <- matrix(c(10,2,3,4,5, 3,12,4,2,6, 2,3,14,5,4, 6,2,3,11,2), 5, dimnames=list(c("White","Black","asia (michener)","Green","a bc def"), c("Orange juice","Purple","Station1","none")))
+s <- summary(ca(tb)); print(s$rows$name); print(s$columns$name)
+print(InvBoxCox(c(1,2), lambda=0.5, biasadj=TRUE, fvar=list(level=c(80,95), upper=matrix(c(1.5,2.6,2,3),2), lower=matrix(c(0.5,1.4,0,1),2))))
