@@ -10,3 +10,4 @@
 - again/models-robust 3 (rq rank intervals): test/fix1492-robust2-rank.test.ts, 8 of 11 failed before; fixed (response and columns far from 1 taken in units of a power of two).
 - surv S4/S7 (crr step control and cost): test/fix1492-surv2-crr.test.ts failed before; step halving when the likelihood falls or is undefined; failures tabled once, the censoring sums skipped at times without censoring: n=1000 45 s -> 1.5 s.
 - cat F3 clm calls in nominal: test/fix1492-surv2-clm.test.ts, 5 of 5 failed before; fixed.
+- cat F10/F7 emmeans on clm with an offset-only scale: not a fault at this commit (linear.predictor and latent agree with the formula by hand; test/fix1492-surv2-emmord.test.ts passed unchanged).
