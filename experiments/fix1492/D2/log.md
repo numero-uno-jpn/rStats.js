@@ -11,3 +11,8 @@
 - surv S4/S7 (crr step control and cost): test/fix1492-surv2-crr.test.ts failed before; step halving when the likelihood falls or is undefined; failures tabled once, the censoring sums skipped at times without censoring: n=1000 45 s -> 1.5 s.
 - cat F3 clm calls in nominal: test/fix1492-surv2-clm.test.ts, 5 of 5 failed before; fixed.
 - cat F10/F7 emmeans on clm with an offset-only scale: not a fault at this commit (linear.predictor and latent agree with the formula by hand; test/fix1492-surv2-emmord.test.ts passed unchanged).
+- cox-again S1 (deviance, weighted: true): OPEN, needs a decision; reverted. R 4.6.2 does the same (01-dev.txt: w M put into
+  the deviance formula; NaN where w M > 1 for an event, no deviance otherwise). The consistent definition is sqrt(w) d
+  (R's own value for censored rows; squares sum to the weighted deviance): in models/coxphResidualsMore.ts, compute d from
+  M and return sqrt(w) d. It contradicts the R comparison of weighted deviance (2 cases #19, #20 of an existing fixture
+  test), so the item stopped here (rule 4).

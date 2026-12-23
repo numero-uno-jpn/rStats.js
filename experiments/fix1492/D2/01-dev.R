@@ -1,0 +1,5 @@
+suppressMessages(library(survival))
+time <- c(2,3,5,6,7,9,11,12); status <- c(1,1,0,1,1,0,1,1); x <- c(1,0,1,0,1,1,0,0); w <- c(3,1,2,3,1,2,1,3)
+f <- coxph(Surv(time,status) ~ x, weights=w)
+m <- residuals(f, "martingale"); d <- residuals(f, "deviance"); dw <- residuals(f, "deviance", weighted=TRUE)
+print(cbind(w, status, m, d, dw, w.d = w*d, sqrtw.d = sqrt(w)*d), digits = 8)
