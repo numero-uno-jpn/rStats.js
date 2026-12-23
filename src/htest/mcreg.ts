@@ -1274,6 +1274,9 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     }
   } else if (methodCi === "jackknife") {
     jackknife();
+    if (jack!.some((v) => v.some(Number.isNaN))) {
+      warnings.add("the jackknife standard errors and intervals are not defined: without one of the points the regression is not defined");
+    }
     for (const c of [0, 1] as const) {
       se[c] = jackSe![c];
       ci[c] = [est[c] - tq * se[c], est[c] + tq * se[c]];
