@@ -59,7 +59,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387 |
 
-## candidate (5)
+## candidate (47)
 
 worth reporting; nothing drafted or decided yet
 
@@ -70,6 +70,48 @@ worth reporting; nothing drafted or decided yet
 | [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
 | [R082](R082.md) | emmeans | emmeans with mode "prob", "cum.prob", "exc.prob" or "mean.class" on a clm grid without estimable rows | https://github.com/rvlenth/emmeans/issues |  | D1554 |
 | [R083](R083.md) | emmeans | the help of emmeans()'s offset argument | https://github.com/rvlenth/emmeans/issues |  | D1549 |
+| [R086](R086.md) | R (stats) | glm, lm, qr (rank with several nearly equal columns) |  |  |  |
+| [R087](R087.md) | R (stats) | mauchly.test |  |  |  |
+| [R088](R088.md) | R (stats) | prop.test (two groups with p given) |  |  |  |
+| [R089](R089.md) | R (stats) | factanal (promax, scores = "regression") |  |  |  |
+| [R090](R090.md) | R (stats) | predict.HoltWinters (multiplicative, prediction interval) |  |  |  |
+| [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  |  |
+| [R092](R092.md) | R (stats) | optim (method = "CG", value and par) |  |  |  |
+| [R093](R093.md) | R (stats) | loess (weights, one.delta and two.delta) |  |  |  |
+| [R094](R094.md) | R (stats) | loess (family = "symmetric" with a gross outlier) |  |  |  |
+| [R095](R095.md) | R (stats) | fligner.test, quade.test (ties) |  |  |  |
+| [R096](R096.md) | R (stats) | quade.test (all values tied) |  |  |  |
+| [R097](R097.md) | R (stats) | quantile (types 1 to 3) |  |  |  |
+| [R098](R098.md) | R (stats) | predict.lm, predict.glm (non-estimable predictions) |  |  |  |
+| [R099](R099.md) | R (stats) | psmirnov (missing z) |  |  |  |
+| [R100](R100.md) | survival | summary.survfit (se(rmean) of a robust curve) |  |  |  |
+| [R101](R101.md) | survival | survfit (stype 1 with ctype 2, robust: std.err and logse) |  |  |  |
+| [R102](R102.md) | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction) |  |  |  |
+| [R103](R103.md) | PMCMRplus | dunnettTest (two-sided p) |  |  |  |
+| [R104](R104.md) | PMCMRplus | shirleyWilliamsTest (two-sided permutation test) |  |  |  |
+| [R105](R105.md) | pROC | roc.test (method = "venkatraman") with ties |  |  |  |
+| [R106](R106.md) | TOSTER | smd intervals of Glass's delta (nct, goulet) |  |  |  |
+| [R107](R107.md) | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits) |  |  |  |
+| [R108](R108.md) | qcc | qcc (type "np", newdata of another size) |  |  |  |
+| [R109](R109.md) | qcc | process.capability (Cpm interval) |  |  |  |
+| [R110](R110.md) | tseries | terasvirta.test, white.test (type "F") |  |  |  |
+| [R111](R111.md) | ca | mjca (lambda = "indicator" with supcol) |  |  |  |
+| [R112](R112.md) | e1071 | predict.naiveBayes (densities that underflow) |  |  |  |
+| [R113](R113.md) | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k) |  |  |  |
+| [R114](R114.md) | classInt | classIntervals (style "fixed") |  |  |  |
+| [R115](R115.md) | ordinal | clm (scale covariate far from 0) |  |  |  |
+| [R116](R116.md) | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate |  |  |  |
+| [R117](R117.md) | lme4 | isSingular (units of a random slope) |  |  |  |
+| [R118](R118.md) | lme4 | glmer (rows of weight 0) |  |  |  |
+| [R119](R119.md) | lmerTest | anova, contest (joint F of coefficients in very different units) |  |  |  |
+| [R120](R120.md) | geepack | anova.geeglm (std.err "jack", "j1s", "fij") |  |  |  |
+| [R121](R121.md) | MASS | rlm (wt.method = "inv", weights of 0) |  |  |  |
+| [R122](R122.md) | metafor | rma (ML, REML with two maxima) |  |  |  |
+| [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  |  |  |
+| [R124](R124.md) | interactions | sim_slopes (weighted fit) |  |  |  |
+| [R125](R125.md) | mcr | mcreg (Passing-Bablok, decimals) |  |  |  |
+| [R126](R126.md) | readxl | read_excel (escapes in formula text, quotes in a sheet name of range) |  |  |  |
+| [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  |  |
 
 ## sent (10)
 

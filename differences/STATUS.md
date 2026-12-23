@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1629 entries (1187 list items, 442 table rows) and 85 reports.
+1629 entries (1187 list items, 442 table rows) and 127 reports.
 
 ## By class
 
@@ -363,6 +363,48 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | candidate |  |  | D1549 |
 | R084 | outliers | grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0 | draft |  |  | D1564 |
 | R085 | R (stats) | poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1 | draft |  | 2026-12-23 | D0387 |
+| R086 | R (stats) | glm, lm, qr (rank with several nearly equal columns): an exactly dependent column can be kept | candidate |  |  |  |
+| R087 | R (stats) | mauchly.test: the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p | candidate |  |  |  |
+| R088 | R (stats) | prop.test (two groups with p given): the continuity correction is used although it exceeds the difference | candidate |  |  |  |
+| R089 | R (stats) | factanal (promax, scores = "regression"): the scores leave out the correlations of the rotated factors | candidate |  |  |  |
+| R090 | R (stats) | predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1 | candidate |  |  |  |
+| R091 | R (stats) | splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15 | candidate |  |  |  |
+| R092 | R (stats) | optim (method = "CG", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024 | candidate |  |  |  |
+| R093 | R (stats) | loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549) | candidate |  |  |  |
+| R094 | R (stats) | loess (family = "symmetric" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit | candidate |  |  |  |
+| R095 | R (stats) | fligner.test, quade.test (ties): ranks of computed deviations and ranges are split by rounding | candidate |  |  |  |
+| R096 | R (stats) | quade.test (all values tied): a table in which every block is tied gives p 9.9e-08 instead of no test | candidate |  |  |  |
+| R097 | R (stats) | quantile (types 1 to 3): the fuzz is absolute | candidate |  |  |  |
+| R098 | R (stats) | predict.lm, predict.glm (non-estimable predictions): the check is absolute | candidate |  |  |  |
+| R099 | R (stats) | psmirnov (missing z): a missing value gives a number (0.2) | candidate |  |  |  |
+| R100 | survival | summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust | candidate |  |  |  |
+| R101 | survival | survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE | candidate |  |  |  |
+| R102 | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest | candidate |  |  |  |
+| R103 | PMCMRplus | dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest \|T\| | candidate |  |  |  |
+| R104 | PMCMRplus | shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used | candidate |  |  |  |
+| R105 | pROC | roc.test (method = "venkatraman") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired) | candidate |  |  |  |
+| R106 | TOSTER | smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate | candidate |  |  |  |
+| R107 | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378 | candidate |  |  |  |
+| R108 | qcc | qcc (type "np", newdata of another size): the calibration centre 6 is used for groups whose centre is 12 | candidate |  |  |  |
+| R109 | qcc | process.capability (Cpm interval): the degrees of freedom lack a square | candidate |  |  |  |
+| R110 | tseries | terasvirta.test, white.test (type "F"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df | candidate |  |  |  |
+| R111 | ca | mjca (lambda = "indicator" with supcol): the coordinates of supplementary categories are multiplied by the singular value once too often | candidate |  |  |  |
+| R112 | e1071 | predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes | candidate |  |  |  |
+| R113 | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice | candidate |  |  |  |
+| R114 | classInt | classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values | candidate |  |  |  |
+| R115 | ordinal | clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000) | candidate |  |  |  |
+| R116 | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only ("fit is invalid" for z - 50); clmm fails to converge at t + 200 | candidate |  |  |  |
+| R117 | lme4 | isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data | candidate |  |  |  |
+| R118 | lme4 | glmer (rows of weight 0): sigma, BIC and nobs count them | candidate |  |  |  |
+| R119 | lmerTest | anova, contest (joint F of coefficients in very different units): a degree of freedom is lost | candidate |  |  |  |
+| R120 | geepack | anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own | candidate |  |  |  |
+| R121 | MASS | rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0 | candidate |  |  |  |
+| R122 | metafor | rma (ML, REML with two maxima): the maximum next to the start is returned | candidate |  |  |  |
+| R123 | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns | candidate |  |  |  |
+| R124 | interactions | sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale | candidate |  |  |  |
+| R125 | mcr | mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit | candidate |  |  |  |
+| R126 | readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | candidate |  |  |  |
+| R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | candidate |  |  |  |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -614,6 +656,48 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R083 candidate: decide whether to send (emmeans: Documentation: the scale on which emmeans()'s offset is added when regrid is given)
 - R084 draft: decide whether to send (outliers: grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0)
 - R085 draft: decide whether to send (R (stats): poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1)
+- R086 candidate: decide whether to send (R (stats): glm, lm, qr (rank with several nearly equal columns): an exactly dependent column can be kept)
+- R087 candidate: decide whether to send (R (stats): mauchly.test: the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p)
+- R088 candidate: decide whether to send (R (stats): prop.test (two groups with p given): the continuity correction is used although it exceeds the difference)
+- R089 candidate: decide whether to send (R (stats): factanal (promax, scores = "regression"): the scores leave out the correlations of the rotated factors)
+- R090 candidate: decide whether to send (R (stats): predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1)
+- R091 candidate: decide whether to send (R (stats): splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15)
+- R092 candidate: decide whether to send (R (stats): optim (method = "CG", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024)
+- R093 candidate: decide whether to send (R (stats): loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549))
+- R094 candidate: decide whether to send (R (stats): loess (family = "symmetric" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit)
+- R095 candidate: decide whether to send (R (stats): fligner.test, quade.test (ties): ranks of computed deviations and ranges are split by rounding)
+- R096 candidate: decide whether to send (R (stats): quade.test (all values tied): a table in which every block is tied gives p 9.9e-08 instead of no test)
+- R097 candidate: decide whether to send (R (stats): quantile (types 1 to 3): the fuzz is absolute)
+- R098 candidate: decide whether to send (R (stats): predict.lm, predict.glm (non-estimable predictions): the check is absolute)
+- R099 candidate: decide whether to send (R (stats): psmirnov (missing z): a missing value gives a number (0.2))
+- R100 candidate: decide whether to send (survival: summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust)
+- R101 candidate: decide whether to send (survival: survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE)
+- R102 candidate: decide whether to send (PMCMRplus: manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest)
+- R103 candidate: decide whether to send (PMCMRplus: dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest |T|)
+- R104 candidate: decide whether to send (PMCMRplus: shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used)
+- R105 candidate: decide whether to send (pROC: roc.test (method = "venkatraman") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired))
+- R106 candidate: decide whether to send (TOSTER: smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate)
+- R107 candidate: decide whether to send (mvtnorm: pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378)
+- R108 candidate: decide whether to send (qcc: qcc (type "np", newdata of another size): the calibration centre 6 is used for groups whose centre is 12)
+- R109 candidate: decide whether to send (qcc: process.capability (Cpm interval): the degrees of freedom lack a square)
+- R110 candidate: decide whether to send (tseries: terasvirta.test, white.test (type "F"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df)
+- R111 candidate: decide whether to send (ca: mjca (lambda = "indicator" with supcol): the coordinates of supplementary categories are multiplied by the singular value once too often)
+- R112 candidate: decide whether to send (e1071: predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes)
+- R113 candidate: decide whether to send (Ckmeans.1d.dp: Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice)
+- R114 candidate: decide whether to send (classInt: classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values)
+- R115 candidate: decide whether to send (ordinal: clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000))
+- R116 candidate: decide whether to send (ordinal: clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only ("fit is invalid" for z - 50); clmm fails to converge at t + 200)
+- R117 candidate: decide whether to send (lme4: isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data)
+- R118 candidate: decide whether to send (lme4: glmer (rows of weight 0): sigma, BIC and nobs count them)
+- R119 candidate: decide whether to send (lmerTest: anova, contest (joint F of coefficients in very different units): a degree of freedom is lost)
+- R120 candidate: decide whether to send (geepack: anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own)
+- R121 candidate: decide whether to send (MASS: rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0)
+- R122 candidate: decide whether to send (metafor: rma (ML, REML with two maxima): the maximum next to the start is returned)
+- R123 candidate: decide whether to send (metafor: rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns)
+- R124 candidate: decide whether to send (interactions: sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale)
+- R125 candidate: decide whether to send (mcr: mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit)
+- R126 candidate: decide whether to send (readxl: read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1)
+- R127 candidate: decide whether to send (pwr: pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
