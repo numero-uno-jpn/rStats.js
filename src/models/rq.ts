@@ -297,7 +297,16 @@ function fitFn(
 
     const rcLowerAffine = b.map((v, i) => v * lower[i]!);
     const rcUpperAffine = b.map((v, i) => (1 - v) * upper[i]!);
-    const affine = dualDirection(x, b, lower, upper, rp, rd, rcLowerAffine, rcUpperAffine);
+    // at a degenerate optimum (ties) the weights can make the Gram matrix singular before eps (1e-12) is reached: the
+    // iterate is taken where it is already within 1e-7 of optimal, else the error stands
+    const near = Math.max(equalityNorm, stationarityNorm, gapNorm) <= 1e-7;
+    let affine: DualDirection;
+    try {
+      affine = dualDirection(x, b, lower, upper, rp, rd, rcLowerAffine, rcUpperAffine);
+    } catch (error) {
+      if (near) return { beta, dual: b, iterations };
+      throw error;
+    }
     const alphaPAff = Math.min(1, maxBoxStep(b, affine.db));
     const alphaDAff = Math.min(1, maxPositiveStep(lower, affine.dl), maxPositiveStep(upper, affine.du));
     let gapAffine = 0;
@@ -312,7 +321,13 @@ function fitFn(
     const sigma = mu > 0 ? Math.max(0, Math.min(1, (muAffine / mu) ** 3)) : 0;
     const rcLower = b.map((v, i) => v * lower[i]! + affine.db[i]! * affine.dl[i]! - sigma * mu);
     const rcUpper = b.map((v, i) => (1 - v) * upper[i]! - affine.db[i]! * affine.du[i]! - sigma * mu);
-    const step = dualDirection(x, b, lower, upper, rp, rd, rcLower, rcUpper);
+    let step: DualDirection;
+    try {
+      step = dualDirection(x, b, lower, upper, rp, rd, rcLower, rcUpper);
+    } catch (error) {
+      if (near) return { beta, dual: b, iterations };
+      throw error;
+    }
     const alphaP = Math.min(1, 0.99995 * maxBoxStep(b, step.db));
     const alphaD = Math.min(1, 0.99995 * maxPositiveStep(lower, step.dl), 0.99995 * maxPositiveStep(upper, step.du));
     for (let i = 0; i < n; i++) {

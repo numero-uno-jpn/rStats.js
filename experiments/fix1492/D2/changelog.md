@@ -13,3 +13,4 @@
 - clm: a call in nominal (log(x), factor(k), I()) was an error "object not found", and clmNominalTest gave a NaN row for such a term; now fitted.
 - coxphResiduals dfbetas, dfbeta (weighted false) and scaledsch: Infinity, NaN or wrong numbers for a covariate times 1e+-200; now those of the unscaled data.
 - survreg type interval2, gaussian/logistic/t/extreme: a row (0, u] was fitted as left censored (-Inf, u]; now the interval (0, u], as R.
+- rq method "fn": threw "normal equations are not positive definite" on some tied integer data; returns the optimum.
