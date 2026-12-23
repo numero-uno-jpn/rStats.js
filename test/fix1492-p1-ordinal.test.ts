@@ -44,6 +44,19 @@ describe("O1: clm, an offset with a scale covariate far from 0", () => {
       fit.fittedValues.forEach((v, i) => expect(v).toBeCloseTo(base.fittedValues[i]!, 9));
     }
   });
+  it("an offset spread far beyond the latent scale", () => {
+    // (the scale can grow with the offset: the log-likelihood tends to a limit as the offset is multiplied)
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const e = sample(seed, 150);
+      const at = (k: number) => clm("y ~ 1 + offset(q)", { ...e, z: e.z.map((v) => v + 100), q: e.x.map((v) => k * v) }, { scale: "~ z" });
+      const near = at(1000);
+      for (const k of [10000, 50000]) {
+        const fit = at(k);
+        expect(fit.convergence.code).toBe(0);
+        expect(Math.abs(fit.logLik - near.logLik)).toBeLessThan(10);
+      }
+    }
+  });
   it("the thresholds take it, for each function", () => {
     const a = clm("y ~ x + offset(o)", moved(0, 0)), b = clm("y ~ x + offset(o)", moved(0, 1000));
     Object.values(b.alpha).forEach((v, i) => expect(v - 1000).toBeCloseTo(Object.values(a.alpha)[i]!, 8));

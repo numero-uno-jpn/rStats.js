@@ -33,6 +33,12 @@
   only a fit whose thresholds do cross at a row of the data.
 - Code -1 at +2.46e6 with units of 1e4: the gradient in R's parameters stays above 1e-6 at the maximum by rounding; that in
   the coordinates of the fit is asked too. fixed.
+- First run of the 96 test files concerned: 1 failure of 1867, fix1492-review-cat C4 (a refit with the offset 13873 x and the scale
+  ~ z + 100: log-likelihood -961079, code -2). wide.mjs: with such offsets (5000 to 50000 times x) about half of 12 seeds failed before
+  as after this block, which seeds is chance; C4's seed had been one that converged. The cause is R's start (scale 1 at the
+  centre) for an offset of that spread: a search that stops short of a maximum is started again where the offset has the spread of the latent scale.
+  12 of 12 now; fits that had converged keep their bits. The test was not edited. (z not centred: still code -2, as before; no
+  scale coefficient makes such an offset fit there.) fixed.
 
 Not changed, by the definition of the model or by R's rules:
 - Without a non-constant offset the likelihood, zeta, predictions and emmeans do not depend on the origin of a scale covariate, but

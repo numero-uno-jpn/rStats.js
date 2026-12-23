@@ -746,7 +746,23 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
     const pr = newtonFit((psi) => clmEvaluate(pre, psi), start.slice(0, sizes.nA + sizes.pX), { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
     start = [...pr.psi, ...new Array<number>(sizes.pS).fill(0)];
   }
-  const fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
+  let fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
+  // With a centred scale covariate the offset enters times exp(-kappa). R's start has kappa = 0, and where the offset is
+  // spread far beyond the latent scale the search from there can stop anywhere. If it did, it is started again where the
+  // offset has the spread of the latent scale
+  const spread = centring === undefined ? 0 : maxOf(offsetFit) / 2 - minOf(offsetFit) / 2;
+  if (spread > 8 && fit.status !== 0 && options.start === undefined && options.maxIter === undefined && fit.evaluation.gradient.some((v) => !(Math.abs(v) < 1e-3))) {
+    const c = centring!.centre, norm = c.reduce((s, v) => s + v * v, 0), nLocation = sizes.nA + sizes.pX;
+    for (const width of [4, 1, 16]) {
+      const kappa = Math.log(spread / width);
+      const from = [...startAlpha(y, weights, J, tJac, link), ...new Array<number>(nLocation - a).fill(0), ...c.map((v) => (kappa * v) / norm)];
+      if (!Number.isFinite(evaluate(from).value)) continue;
+      const held = newtonFit(evaluate, from, { ridge: ldexp(1, -wExp), fixed: from.map((_, i) => i >= nLocation) });
+      const again = newtonFit(evaluate, held.psi, { ridge: ldexp(1, -wExp) });
+      if (again.evaluation.value < fit.evaluation.value) fit = again;
+      if (fit.status === 0) break;
+    }
+  }
   if (!Number.isFinite(fit.evaluation.value)) throw new Error("the fit failed: a fitted probability is 0");
 
   const psiHat = centring === undefined ? fit.psi : centring.from(fit.psi);

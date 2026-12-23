@@ -9,3 +9,4 @@
 - `emmeans`, `jointTests`: of a `clmm` without an intercept (`y ~ 0 + g + (1|s)`) estimable means were NaN and the joint tests had wrong p-values (new in 1.49.2, not released).
 - `emmeans`: of `lmer` and `glmer` fits with a cell that has rows of weight 0 only, the means of other cells were NaN.
 - `emmeans`: of a `clm` with a covariate near 1e6, standard errors were off by about 1e-4.
+- `clm`: with a scale covariate far from 0 and an offset spread over thousands, about half of the fits stopped far from the maximum (code -2 or 1); they are started again from a better point.
