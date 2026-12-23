@@ -2358,7 +2358,7 @@ const INTERNAL: Entry[] = [
     point: "-",
   },
   {
-    where: "internal/invert.ts:134",
+    where: "internal/invert.ts:146",
     fns: "every continuous q* on a positive support",
     condition: "|log x| <= 2",
     methods: "Newton polish in x | none",
@@ -3641,7 +3641,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "internal/invert.ts:142",
+    where: "internal/invert.ts:154",
     fns: "every continuous quantile (the polishing in x)",
     condition: "f/F finite",
     methods: "r F/f | the step relative to x, x r F/(x f)",
@@ -4077,7 +4077,7 @@ const EXTREME: Entry[] = [
       "q above about 1e8",
   },
   {
-    where: "distributions/tukey.ts:169, :177, :954; internal/discrete.ts:70, :97; internal/invert.ts:150",
+    where: "distributions/tukey.ts:169, :177, :954; internal/discrete.ts:70, :97; internal/invert.ts:162",
     anchors: ["p.error <= noise", "count >= MAX_PIECES", "i < 200", "Number.EPSILON", "good === Infinity", "Math.abs(r) > 1e-9"],
     fns: "ptukey, qtukey, qpois, qbinom, qnbinom, every continuous quantile",
     condition:
