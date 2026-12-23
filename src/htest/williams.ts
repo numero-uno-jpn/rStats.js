@@ -265,8 +265,11 @@ export function williamsTest(x: Sample, g: readonly GroupLabel[], options: Willi
   }));
 }
 
-/** Shirley-Williams statistics of every dose from the data in group order (sizes n), re-ranked for each dose */
-function shirleyStatistics(all: readonly number[], n: readonly number[], m: number, alternative: "greater" | "less"): number[] {
+/**
+ * Shirley-Williams statistics of every dose from the data in group order (sizes n), re-ranked for each dose. Two-sided:
+ * the larger of the upward ("greater") and the downward ("less") statistic, the downward one with a minus sign
+ */
+function shirleyStatistics(all: readonly number[], n: readonly number[], m: number, alternative: "greater" | "less" | "two.sided"): number[] {
   const out: number[] = [];
   let Ni = n[0]!;
   for (let i = 1; i <= m; i++) {
@@ -284,7 +287,8 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
     let t3 = 0;
     for (const t of ties) t3 += t * t * t - t;
     const v = (Ni * (Ni + 1)) / 12 - t3 / (12 * (Ni - 1));
-    let best = alternative === "greater" ? -Infinity : Infinity;
+    let most = -Infinity;
+    let least = Infinity;
     for (let u = 1; u <= i; u++) {
       let sn = 0;
       let sw = 0;
@@ -292,9 +296,13 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
         sn += n[j]! * R[j]!;
         sw += n[j]!;
       }
-      best = alternative === "greater" ? Math.max(best, sn / sw) : Math.min(best, sn / sw);
+      most = Math.max(most, sn / sw);
+      least = Math.min(least, sn / sw);
     }
-    const diff = alternative === "greater" ? best - R[0]! : R[0]! - best;
+    const up = most - R[0]!;
+    const down = R[0]! - least;
+    // (up and down equal but for rounding: up, so that the sign does not depend on the rounding)
+    const diff = alternative === "greater" || (alternative === "two.sided" && !(down > up * (1 + 64 * Number.EPSILON))) ? up : alternative === "less" ? down : -down;
     out.push(diff / Math.sqrt(v * (1 / n[i]! + 1 / n[0]!)));
   }
   return out;
@@ -308,10 +316,10 @@ function shirleyStatistics(all: readonly number[], n: readonly number[], m: numb
  * `nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being
  * the two-sided normal one. Permutations whose statistic equals the observed one up to rounding count.
  *
- * The permutation test of the doses after the first is not symmetric, as in PMCMRplus: its statistic is the largest mean
- * rank of the amalgamated doses less the control's, whatever the direction of the trend, and its p-value counts the
- * statistics as large in absolute value. The data and their negatives have different p-values; a decreasing trend is
- * tested by `-x`, or by `"less"` with the critical values.
+ * The two-sided statistic is the larger of the statistics of an increasing and of a decreasing trend, the latter with a
+ * minus sign, in the data and in every permutation, so that `x` and `-x` have the same p-values. PMCMRplus takes the
+ * statistic of an increasing trend whatever the direction: its p-values change with the sign of the data, and its values
+ * differ from these where the trend decreases or is not monotone. All values equal: NaN.
  *
  * @param x Response values (missing values are dropped).
  * @param g Group labels, parallel to `x`: the control and the doses in the order of the sorted labels, the first being
@@ -348,8 +356,7 @@ export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options
   const d = levelsLayout(x, g, options.levels, "shirleyWilliamsTest", true);
   const m = checkDoses(d);
   const all = d.groups.flat();
-  const direction = alternative === "less" ? "less" : "greater";
-  const statistic = shirleyStatistics(all, d.n, m, direction);
+  const statistic = shirleyStatistics(all, d.n, m, alternative);
   const common = { method: "Shirley-Williams test", df: Infinity, alternative, rowNames: d.labels.slice(1), control: d.labels[0]! };
   if (method === "look-up") {
     const crit = statistic.map((_, k) => (k === 0 ? qnorm(0.95) : williamsCrit(k + 1, Infinity, d.n[0]! / d.n[k + 1]!)));
@@ -357,10 +364,10 @@ export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options
   }
   const count = new Array<number>(m).fill(0);
   for (let b = 0; b < nperm; b++) {
-    const ts = shirleyStatistics(sample(all), d.n, m, "greater");
+    const ts = shirleyStatistics(sample(all), d.n, m, "two.sided");
     // (statistics equal but for the rounding of their mean ranks count as equal: 64 units in the last place, as venkatraman)
     for (let k = 1; k < m; k++) if (Math.abs(ts[k]!) >= Math.abs(statistic[k]!) * (1 - 64 * Number.EPSILON)) count[k]!++;
   }
-  const pValue = statistic.map((t, k) => (k === 0 ? 2 * pnorm(-Math.abs(t)) : count[k]! / nperm));
+  const pValue = statistic.map((t, k) => (k === 0 ? 2 * pnorm(-Math.abs(t)) : Number.isNaN(t) ? NaN : count[k]! / nperm));
   return reported("shirleyWilliamsTest", withLayoutUsage(d, { ...common, statistic, critValue: null, pValue, reject: null, warnings }));
 }

@@ -13,6 +13,7 @@ import {
   type PMCMRResult,
 } from "../src/entries/tests.js";
 import { setSeed } from "../src/entries/distributions.js";
+import { upwardTest } from "./helpers/shirleyUpward.js";
 import { camelOptions, checkFuzzPart, nums, onceEach, type FuzzCall, type FuzzCase, type FuzzPart, type KnownFuzz } from "./helpers/fuzz.js";
 
 export const EXP = "fuzz1351-tests-htestAmc";
@@ -184,7 +185,23 @@ export const KNOWN: KnownFuzz[] = [
     },
     reason: "1.49.2 (review htest6 H4, r-bug): permutations whose statistic equals the observed one but for the rounding of the mean ranks: rStats.js counts them, R only those not rounded below it (check: the same statistics, p-values larger by at most 0.01, as the enumeration of test/fix1492-review-htest2.test.ts)",
   },
-  { fn: "shirleyWilliamsTest", when: flatGroups, reason: "D0979's kind: every group constant: PMCMRplus' permutation p-values are NA after the first dose, rStats.js's 0 (no ranks differ)" },
+  {
+    fn: "shirleyWilliamsTest",
+    when: (c) => {
+      const v = c.r.value as Any;
+      if (v === undefined || v.p === undefined || v.p === null) return false;
+      const own = CALLS.shirleyWilliamsTest!.call(c.input, camelOptions(c.opts, true)) as Any;
+      setSeed(nums(c.input.rseed)[0]!);
+      const x = nums(c.input.x), g = [c.input.g].flat() as string[];
+      const groups = [...new Set(g)].sort().map((name) => x.filter((u, i) => g[i] === name && !Number.isNaN(u))).filter((u) => u.length > 0);
+      const up = upwardTest(groups.flat(), groups.map((u) => u.length), (c.opts.nperm as number | undefined) ?? 10000);
+      const rt = nums(v.statistic), t = nums(own.statistic);
+      return up.statistic.every((u, k) => Math.abs(u - rt[k]!) <= 1e-9 * Math.max(1, Math.abs(u)))
+        && up.p.every((q, k) => q - nums(v.p)[k + 1]! >= -1e-12 && q - nums(v.p)[k + 1]! <= 0.01)
+        && t.every((u, k) => Math.abs(u) >= Math.abs(rt[k]!) - 1e-9);
+    },
+    reason: "1.49.2 (review htest6 H5, r-bug): PMCMRplus' two-sided permutation test uses the statistic of an increasing trend whatever the direction, so that x and -x have different p-values; rStats.js takes the larger of the upward and the downward statistic, in the data and in the permutations. Known where R's statistics and p-values are those of the upward statistic (test/helpers/shirleyUpward.ts, on the same stream; p to 0.01 for permutations equal but for rounding)",
+  },
   { fn: "dunn.test", when: (c) => rErr(c, /missing value where TRUE\/FALSE needed/) && new Set(groupsOf(c).flat()).size === 1, reason: "D1326 (NEW-htestA-15, r-fails): all values equal: dunn.test stops (\"missing value where TRUE/FALSE needed\"); rStats.js returns its NaN statistics" },
   {
     fn: "dunn.test",
