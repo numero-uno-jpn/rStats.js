@@ -1,0 +1,2 @@
+[{"item":"L1-L4","severity":"high","area":"smoothing","en":"loess, surface \"interpolate\": the value was changed point by point (before release of 1.49.2 only): jumps, lost lines and standard errors that were too small between the observations"},
+{"item":"L5","severity":"medium","area":"smoothing","en":"loess: the statistics of a fit of 3000 points with skewed x took minutes (before release of 1.49.2 only)"}]

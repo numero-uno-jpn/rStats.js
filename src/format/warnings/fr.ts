@@ -432,6 +432,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.mle.profile-higher-likelihood": "le profil a trouvé une vraisemblance plus élevée qu’aux estimations : l’ajustement n’avait pas convergé, et il ne faut pas se fier au profil ni à ses intervalles",
   "multivariate.class-intervals.infinite-omitted": "la variable contient des valeurs infinies, ignorées pour déterminer les classes",
   "smoothing.loess.no-positive-weight": "aucune observation n’a un poids positif près de certains points : leurs valeurs ajustées sont NaN",
+  "smoothing.loess.unstable-interpolation": "la surface interpolée est instable pour ces valeurs de x (valeurs presque égales ou grands intervalles vides) : l’ajustement local a été calculé en chaque point, comme avec surface \"direct\"",
+  "smoothing.loess.uncertain-between": "entre certaines valeurs de x, la courbe est bien plus incertaine qu’aux points observés (valeurs presque égales ou grand intervalle vide) : voir les erreurs standard des prédictions",
   "htest.free1way.monte-carlo-permutation-unavailable": "Impossible de calculer la distribution des permutations par Monte-Carlo dans free1way",
   "htest.bland-altman.negative-between-variance-zou": "la variance inter-sujets des différences est négative : 0 dans components ; l’écart type de la méthode \"zou\" la conserve",
   "descriptive.power-transform.two-values": "seulement 2 valeurs différentes : une transformation de puissance ne peut pas changer la forme de l’échantillon",

@@ -68,17 +68,17 @@ export function snapped(x: readonly number[], x0: number): number {
 }
 
 /**
- * The local least squares fit at x0 and the sum of the absolute weights of y in it (Infinity if it is not determined).
+ * The local least squares fit at x0, the sum of the absolute weights of y in it and their norm (Infinity if it is not determined).
  * A point whose distance is the bandwidth up to the rounding of x has weight 0
  */
-export function exactLocal({ x, y, options: { span, degree, normalize, weights } }: Pick<Case, "x" | "y" | "options">, at: number | number[]): { value: number; growth: number } {
+export function exactLocal({ x, y, options: { span, degree, normalize, weights } }: Pick<Case, "x" | "y" | "options">, at: number | number[]): { value: number; growth: number; norm: number } {
   const X = (x as readonly (number | number[])[]).map((v) => (typeof v === "number" ? [v] : v)), x0 = typeof at === "number" ? [at] : at, p = x0.length;
   const scale = x0.map((_, j) => (normalize && p > 1 ? trimmed(X.map((r) => r[j]!)) : 1));
   const d = X.map((r) => Math.hypot(...r.map((v, j) => (v - x0[j]!) / scale[j]!))), sorted = d.slice().sort((a, b) => a - b);
   const h = span > 1 ? sorted[y.length - 1]! * span ** (1 / p) : sorted[Math.floor(y.length * span + 1e-5) - 1]!;
   const rounding = 1e-15 * x0.reduce((s, _, j) => s + Math.max(...X.map((r) => Math.abs(r[j]!))) / scale[j]!, 0);
   const w = d.map((v, i) => (h === 0 ? (v === 0 ? 1 : 0) : v < h * (1 - 1e-12) && h - v > rounding ? (1 - (v / h) ** 3) ** 3 : 0) * (weights?.[i] ?? 1)), used = w.flatMap((v, i) => (v > 0 ? [i] : []));
-  if (used.length === 0) return { value: NaN, growth: Infinity };
+  if (used.length === 0) return { value: NaN, growth: Infinity, norm: Infinity };
   const total = used.reduce((s, i) => s + w[i]!, 0), mid = x0.map((_, j) => used.reduce((s, i) => s + w[i]! * X[i]![j]!, 0) / total);
   const spread = mid.map((m, j) => Math.max(...used.map((i) => Math.abs(X[i]![j]! - m))) || 1);
   const basis = (r: readonly number[]): number[] => { const t = r.map((v, j) => (v - mid[j]!) / spread[j]!); return [1, ...(degree > 0 ? t : []), ...(degree === 2 ? t.flatMap((v, j) => t.slice(j).map((u) => u * v)) : [])]; };
@@ -90,11 +90,11 @@ export function exactLocal({ x, y, options: { span, degree, normalize, weights }
     const whole = Math.hypot(...q);
     for (let pass = 0; pass < 2; pass++) Q.forEach((b, a) => { const t = b.reduce((s, c, i) => s + c * q[i]!, 0); q = q.map((c, i) => c - t * b[i]!); v -= t * values[a]!; });
     const left = Math.hypot(...q);
-    if (!(left > 1e-9 * whole)) return { value: NaN, growth: Infinity };
+    if (!(left > 1e-9 * whole)) return { value: NaN, growth: Infinity, norm: Infinity };
     Q.push(q.map((c) => c / left)); values.push(v / left);
     row.forEach((_, i) => { row[i]! += (v / left) * Q[j]![i]! * root[i]!; });
   }
-  return { value: row.reduce((s, l, i) => s + l * y[used[i]!]!, 0), growth: row.reduce((s, l) => s + Math.abs(l), 0) };
+  return { value: row.reduce((s, l, i) => s + l * y[used[i]!]!, 0), growth: row.reduce((s, l) => s + Math.abs(l), 0), norm: Math.hypot(...row) };
 }
 
 type Random = ReturnType<typeof generator> & { pick: <T>(a: readonly T[]) => T };

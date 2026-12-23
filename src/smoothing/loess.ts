@@ -11,12 +11,12 @@
 // - surface "interpolate" with one predictor (R's default): a k-d tree of the sorted x, its cells cut at the data value
 //   x[floor((l + u) / 2)] until they hold at most fc = floor(n span cell) points (a tie moved to the nearest boundary
 //   between different values, the right one at equal distance), over [min - 0.005 range, max + 0.005 range]; at every
-//   vertex the local fit's value and slope; in a cell the cubic Hermite interpolant (where that runs off, across a gap
-//   many times as wide as the group of points beside it, the local fit at the point itself: surfaceRow). With two or more predictors the
-//   surface is "direct" (Choice 1: R's two-dimensional interpolation is not reproduced).
+//   vertex the local fit's value and slope; in a cell the cubic Hermite interpolant. Where that is unstable for the x at
+//   hand (judge) the whole fit takes the direct surface, with a warning (1.49.2; R has no such step). With two or more
+//   predictors the surface is "direct" (Choice 1: R's two-dimensional interpolation is not reproduced).
 // - The statistics are exact (Choice 2): the operator L of the fitted values, trace.hat = tr(L), one.delta =
-//   tr((I - L)'(I - L)), two.delta = tr(((I - L)'(I - L))^2), enp = one.delta + 2 trace.hat - n, s = sqrt(sum(w r^2) /
-//   one.delta). With unequal prior weights the deltas are those of W^(1/2) L W^(-1/2) (weightedDeltas), so that s is that
+//   tr((I - L)'(I - L)), two.delta = tr(((I - L)'(I - L))^2), enp = tr(L'L) = one.delta + 2 trace.hat - n, s = sqrt(sum(w r^2) /
+//   one.delta). With unequal prior weights the deltas are those of W^(1/2) L W^(-1/2) (deltas), so that s is that
 //   of the weighted regression; R's are of L itself. R's default approximates the deltas (Cleveland and Grosse 1991; up to 14% off for small spans).
 // - family "symmetric": `iterations` - 1 rounds of biweight robustness weights (1 - (r / 6m)^2)^2, m = median |r|; the
 //   statistics are those of the first (Gaussian) operator, as R; s from Cleveland's pseudovalues (approximate:
@@ -80,7 +80,7 @@ export interface LoessOptions extends NaActionOptions {
 }
 
 /** The local fit's operator rows: its value at the point and (one predictor) its slope */
-interface LocalOps { value: number[]; slope: number[]; /** No observation has a positive weight: there is no estimate (the operators are 0) */ empty?: boolean; /** At a vertex: the observations around it do not determine the full degree */ reduced?: boolean }
+interface LocalOps { value: number[]; slope: number[]; /** No observation has a positive weight: there is no estimate (the operators are 0) */ empty?: boolean }
 
 /** The model: data scaled for the distances, and the settings */
 interface Model {
@@ -121,7 +121,7 @@ export interface LoessResult extends NaActionResult {
   span: number;
   /** The degree. */
   degree: number;
-  /** The surface used (`"direct"` with two or more predictors). */
+  /** The surface used: `"direct"` with two or more predictors, and (with a warning) where the interpolated one is unstable. */
   surface: "interpolate" | "direct";
   /** The number of observations. */
   n: number;
@@ -137,7 +137,7 @@ export interface LoessResult extends NaActionResult {
  *
  * @category Smoothing
  */
-export interface LoessState { model: Omit<Model, "dropSquare"> & { dropSquare: number[] }; y: number[]; robust: number[]; vertices?: Vertices; family: string; centre: number[] }
+export interface LoessState { model: Omit<Model, "dropSquare"> & { dropSquare: number[] }; y: number[]; robust: number[]; vertices?: Vertices; /** No predictions outside the range of x: the direct surface stands in for the interpolated one */ inRange?: boolean; family: string; centre: number[] }
 
 /** The 10%-trimmed standard deviation: ceil(0.1 n) values removed at each end */
 function trimmedSd(v: readonly number[]): number {
@@ -169,19 +169,12 @@ function design(xr: readonly number[], x0: readonly number[], degree: number, dr
   return z;
 }
 
-/** The share of the largest eigenvalue (of the normal equations) below which a direction counts as not determined */
-const RANK_TOL = 1e-10;
-
 /**
- * The inverse (or pseudoinverse) of a small symmetric positive semi-definite matrix by Jacobi rotations, after scaling
- * it to a unit diagonal (the columns of a local polynomial differ in scale by powers of the radius). With `size` it is
- * not scaled, and `size` instead of the largest eigenvalue is what an eigenvalue is compared with. A direction (an
- * eigenvector and its eigenvalue) that `isUsed` refuses is left out as well
+ * The pseudoinverse of a small symmetric positive semi-definite matrix by Jacobi rotations. A direction (an eigenvector
+ * and its eigenvalue) counts as not determined below 1e-10 of `size`, or where `isUsed` refuses it
  */
-function pseudoSolve(A0: number[][], dropped?: { any: boolean }, size?: number, isUsed?: (direction: readonly number[], eigenvalue: number) => boolean): number[][] {
-  const k = A0.length;
-  const dsc = A0.map((r, i) => (size === undefined && r[i]! > 0 ? 1 / Math.sqrt(r[i]!) : 1));
-  const A = A0.map((r, i) => r.map((v, j) => v * dsc[i]! * dsc[j]!));
+function pseudoSolve(A: readonly (readonly number[])[], size: number, isUsed: (direction: readonly number[], eigenvalue: number) => boolean): number[][] {
+  const k = A.length;
   const a = A.map((r) => r.slice());
   const V: number[][] = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? 1 : 0)));
   for (let sweep = 0; sweep < 100; sweep++) {
@@ -212,20 +205,12 @@ function pseudoSolve(A0: number[][], dropped?: { any: boolean }, size?: number, 
       }
     }
   }
-  const ev = a.map((r, i) => r[i]!);
-  const top = size ?? maxOf(ev.map(Math.abs));
-  const inv = ev.map((e, l) => (Math.abs(e) > RANK_TOL * top && (isUsed === undefined || isUsed(V.map((r) => r[l]!), e)) ? 1 / e : 0));
-  if (dropped !== undefined) dropped.any = inv.includes(0);
+  const inv = a.map((r, l) => (Math.abs(r[l]!) > 1e-10 * size && isUsed(V.map((v) => v[l]!), r[l]!) ? 1 / r[l]! : 0));
   return Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => {
     let s = 0;
     for (let l = 0; l < k; l++) s += V[i]![l]! * inv[l]! * V[j]![l]!;
-    return s * dsc[i]! * dsc[j]!;
+    return s;
   }));
-}
-
-/** A power of 2 near `v` where `v` is so far from 1 that fourth powers of it leave the range of the doubles, else 1 */
-function unitOf(v: number): number {
-  return v > 0 && v < Infinity && (v > 2 ** 40 || v < 2 ** -40) ? 2 ** Math.round(Math.log2(v)) : 1;
 }
 
 /** Whether a row reproduces the columns of the design: sum l_i z_ij = c_j, up to rounding beside the terms */
@@ -236,27 +221,9 @@ const reproduces = (row: readonly number[], Z: readonly (readonly number[])[], c
 });
 
 /**
- * c' (Z'WZ)^-1 Z'W for each c of `at` by the normal equations. Undefined where they lose a direction or a row does not
- * reproduce the polynomial (they square the ratios of the directions, and of weights such as 1 and 1e-30)
- */
-function normalRows(Z: readonly (readonly number[])[], w: readonly number[], at: readonly (readonly number[])[]): number[][] | undefined {
-  const k = Z[0]!.length;
-  const ZtWZ = Array.from({ length: k }, () => new Array<number>(k).fill(0));
-  Z.forEach((z, r) => {
-    for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) ZtWZ[a]![b]! += w[r]! * z[a]! * z[b]!;
-  });
-  const dropped = { any: false }, inv = pseudoSolve(ZtWZ, dropped);
-  if (dropped.any) return undefined;
-  const rows = at.map((c) => {
-    const b = c.map((_, j) => c.reduce((a, v, l) => a + v * inv[l]![j]!, 0));
-    return Z.map((z, r) => z.reduce((a, v, j) => a + v * b[j]!, 0) * w[r]!);
-  });
-  return rows.every((row, i) => reproduces(row, Z, at[i]!)) ? rows : undefined;
-}
-
-/**
- * The same by the columns of Z times the square roots of the weights made orthogonal (Gram-Schmidt, twice). Undefined
- * if less than 1e-10 of a column is left beside the ones before it: the data do not determine the polynomial
+ * c' (Z'WZ)^-1 Z'W for each c of `at`, by the columns of Z times the square roots of the weights made orthogonal
+ * (Gram-Schmidt, twice). (The normal equations would square the ratios of the directions, and of weights such as 1 and
+ * 1e-30.) Undefined if less than 1e-10 of a column is left beside the ones before it: the data do not determine the polynomial
  */
 function orthogonalRows(Z: readonly (readonly number[])[], w: readonly number[], at: readonly (readonly number[])[]): number[][] | undefined {
   const root = w.map(Math.sqrt), Q: number[][] = [], R: number[][] = [];
@@ -292,7 +259,7 @@ function orthogonalRows(Z: readonly (readonly number[])[], w: readonly number[],
 }
 
 /**
- * The value and slope (in the first predictor) of the local polynomial at x0 by orthogonal columns, in a basis centred
+ * The value and slope (in the first predictor) of the local polynomial at x0 in a basis centred
  * at the weighted mean of the observations and scaled by their spread: far from the data the basis centred at x0 is
  * nearly collinear and loses a direction, where this one does not. Undefined if the data do not determine the polynomial
  */
@@ -330,10 +297,10 @@ const MAX_GROWTH = 100;
 const growth = (row: readonly number[]): number => row.reduce((a, v) => a + Math.abs(v), 0);
 
 /**
- * The share a value with this sum of absolute weights has in the result: all up to `limit`, none from twice that on,
- * and between them so that the result does not jump where the data change a little (share times sum stays below the limit)
+ * The share a value with this sum of absolute weights has in the result: all up to MAX_GROWTH, none from twice that on,
+ * and between them so that the result does not jump where the data change a little (share times sum stays below MAX_GROWTH)
  */
-const shareOf = (sum: number, limit = MAX_GROWTH): number => (sum <= limit ? 1 : sum < 2 * limit ? 2 - sum / limit : 0);
+const shareOf = (sum: number): number => (sum < 2 * MAX_GROWTH ? Math.min(1, 2 - sum / MAX_GROWTH) : 0);
 
 const mix = (share: number, a: readonly number[], b: readonly number[]): number[] => a.map((v, i) => share * v + (1 - share) * b[i]!);
 
@@ -363,7 +330,7 @@ function shortestFit(x: readonly (readonly number[])[], w: readonly number[], x0
       const by = direction.reduce((s, v, j) => s + v * terms[j]!.judged, 0) / eigenvalue;
       return growth(share.map((v, i) => by * v * direction.reduce((s, c, j) => s + c * terms[j]!.column[i]!, 0))) <= MAX_GROWTH;
     };
-    const G = pseudoSolve(terms.map((a) => terms.map((b) => dot(a.column, b.column))), undefined, size, isUsed);
+    const G = pseudoSolve(terms.map((a) => terms.map((b) => dot(a.column, b.column))), size, isUsed);
     return G.map((g) => share.map((v, i) => v * g.reduce((s, c, j) => s + c * terms[j]!.column[i]!, 0)));
   };
   const reach = x0.map((v, j) => maxOf(x.map((r) => Math.abs(r[j]! - v))) || 1);
@@ -444,6 +411,13 @@ function kernelWeights(m: Model, x0: readonly number[], extra: readonly number[]
     const dmax = maxOf(d);
     h = dmax * span ** (1 / Math.max(1, distVars.length));
   }
+  // one predictor, none nearer than h (a group of ties as large as the span): those at h count alike, the limit of a
+  // bandwidth that is a little larger, else there would be no estimate around such a group. (Not from so far outside
+  // the data that all distances are the same number)
+  if (m.p === 1 && h > 0 && !d.some((di) => di < h * (1 - 1e-12) && h - di > rounding)) {
+    const x = m.xs.map((r) => r[0]!);
+    if (h <= maxOf(x) - minOf(x)) return d.map((di, i) => (di - h <= rounding ? extra[i]! : 0));
+  }
   return d.map((di, i) => {
     if (!(h > 0)) return di === 0 ? extra[i]! : 0;
     const u = di / h;
@@ -482,52 +456,37 @@ function neighbourhood(m: Model, x0: readonly number[], extra: readonly number[]
   share: (f: NeighbourRows, degree: number) => number;
   /** The value of shortestFit */
   shortest: () => number[];
-  /** Rows of the neighbours as rows of all observations */
-  operators: (f: NeighbourRows) => LocalOps;
+  /** Weights of the neighbours as weights of all observations */
+  whole: (row: readonly number[]) => number[];
 } | undefined {
   const { n, x } = m;
   const wts = kernelWeights(m, x0, extra);
   const rows: number[] = [];
   for (let i = 0; i < n; i++) if (wts[i]! > 0) rows.push(i);
   if (rows.length === 0) return undefined;
-  // the polynomial in units of a power of 2 near the reach of each predictor (1 in ordinary ranges): (x - x0)^4 of x
-  // near 1e+-80 overflows or underflows. The value does not depend on the unit, the slope is divided by it
-  const unit = x0.map((v, j) => unitOf(rows.reduce((a, i) => Math.max(a, Math.abs(x[i]![j]! - v)), 0)));
-  const inUnits = (r: readonly number[]): number[] => r.map((v, j) => v / unit[j]!);
-  const xu = rows.map((i) => inUnits(x[i]!)), x0u = inUnits(x0);
-  const w = rows.map((i) => wts[i]!);
-  const polynomial = (degree: number): NeighbourRows | undefined => {
-    if (degree === m.degree) {
-      const Z = xu.map((r) => design(r, x0u, degree, m.dropSquare)), unitRow = (j: number): number[] => Z[0]!.map((_, b) => (b === j ? 1 : 0));
-      const rows = normalRows(Z, w, degree > 0 ? [unitRow(0), unitRow(1)] : [[1]]);
-      if (rows !== undefined) return { v: rows[0]!, s: rows[1] ?? [] };
-    }
-    return centredFit(xu, w, x0u, degree, m.dropSquare);
-  };
+  const near = rows.map((i) => x[i]!), w = rows.map((i) => wts[i]!);
+  const polynomial = (degree: number): NeighbourRows | undefined => centredFit(near, w, x0, degree, m.dropSquare);
   // A point outside the range of the data is far from its neighbours however well they determine the polynomial: the
   // extrapolation asked for. Whether they do is judged at the nearest point of the range
-  const nearest = (): number[] => x0.map((v, j) => {
+  const inside = (): number[] => x0.map((v, j) => {
     const all = x.map((r) => r[j]!);
-    return Math.min(Math.max(v, minOf(all)), maxOf(all)) / unit[j]!;
+    return Math.min(Math.max(v, minOf(all)), maxOf(all));
   });
   const share = (f: NeighbourRows, degree: number): number => {
     const here = shareOf(growth(f.v));
     if (here === 1) return 1;
-    const near = nearest();
-    if (near.every((v, j) => v === x0u[j])) return here;
-    const there = centredFit(xu, w, near, degree, m.dropSquare);
+    const at = inside();
+    if (at.every((v, j) => v === x0[j])) return here;
+    const there = centredFit(near, w, at, degree, m.dropSquare);
     return Math.max(here, there === undefined ? 0 : shareOf(growth(there.v)));
   };
   return {
     polynomial, share,
-    shortest: () => shortestFit(xu, w, x0u, nearest(), m.degree, m.dropSquare),
-    operators: (f) => {
-      const value = new Array<number>(n).fill(0), slope = new Array<number>(n).fill(0);
-      rows.forEach((i, r) => {
-        value[i] = f.v[r]!;
-        slope[i] = (f.s[r] ?? 0) / unit[0]!;
-      });
-      return { value, slope };
+    shortest: () => shortestFit(near, w, x0, inside(), m.degree, m.dropSquare),
+    whole: (row) => {
+      const out = new Array<number>(n).fill(0);
+      rows.forEach((i, r) => { out[i] = row[r]!; });
+      return out;
     },
   };
 }
@@ -548,20 +507,19 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): { 
     const other = x0.length > 1 ? near.shortest() : valueOf(degree - 1);
     return share === 0 ? other : mix(share, f!.v, other);
   };
-  return near.operators({ v: valueOf(m.degree), s: [] });
+  return { value: near.whole(valueOf(m.degree)) };
 }
 
 /**
  * The local fit at a vertex of the interpolated surface, value and slope: of the highest degree that the neighbours
- * determine at all, however uncertain its value or slope there (surfaceRow judges the interpolated values)
+ * determine at all, however uncertain its value or slope there (judge looks at the interpolant they make)
  */
 function vertexFit(m: Model, x0: number, extra: readonly number[]): LocalOps {
   const near = neighbourhood(m, [x0], extra);
   if (near === undefined) return { value: new Array<number>(m.n).fill(0), slope: new Array<number>(m.n).fill(0), empty: true };
   for (let deg = m.degree; ; deg--) {
     const f = near.polynomial(deg);
-    if (f === undefined) continue; // (a constant is always determined)
-    return { ...near.operators(f), ...(deg < m.degree ? { reduced: true } : {}) };
+    if (f !== undefined) return { value: near.whole(f.v), slope: near.whole(f.s) }; // (a constant is always determined)
   }
 }
 
@@ -602,113 +560,124 @@ function hermite(x: number, a: number, b: number): [number, number, number, numb
   return [2 * t ** 3 - 3 * t ** 2 + 1, (t ** 3 - 2 * t ** 2 + t) * h, -2 * t ** 3 + 3 * t ** 2, (t ** 3 - t ** 2) * h];
 }
 
-/** The Hermite weights of x on the values and slopes of the vertices (value 0, slope 0, value 1, slope 1, ...) */
-function hermiteWeights(v: readonly number[], x: number, nv: number): number[] {
-  let c = 0;
-  while (c < v.length - 2 && x > v[c + 1]!) c++;
-  const [h0, h1, h2, h3] = hermite(x, v[c]!, v[c + 1]!);
-  const out = new Array<number>(2 * nv).fill(0);
-  out[2 * c] = h0;
-  out[2 * c + 1] = h1;
-  out[2 * c + 2] = h2;
-  out[2 * c + 3] = h3;
-  return out;
-}
-
-/**
- * How many times as large as in the local fit at the point itself the sum of absolute weights of the interpolant may be.
- * Between the points of small ordinary data sets R's interpolant has up to about 2 where the local fit has 1; a larger
- * limit leaves larger errors beside the largest values of skewed predictors (experiments/fix1492/Q12/log.md)
- */
-const MAX_RATIO = 2;
-
-/**
- * The limit on the sum of absolute weights of the value at a vertex. The vertices at the ends lie outside the data by 0.5 %
- * of the range, which beside a gap or an outlier is far from the nearest points
- */
-const MAX_AT_VERTEX = 10;
-
-/**
- * The limit on the sum of absolute weights of the slope at a vertex times the width of the cell: about 1 to 20 in
- * ordinary data, and 1e5 where a jitter of 1e-5 of the width decides the slope
- */
-const MAX_SLOPE = 200;
-
-/**
- * The limit on the sum of absolute weights of a local fit of lower degree where the full one is not determined: a line
- * between two doses has 1, one that leaves the points behind more
- */
-const MAX_LOWER = 3;
-
 /** The vertices of the interpolated surface and their fits */
 interface Vertices { v: number[]; ops: LocalOps[] }
 
-/** An operator row of the interpolated surface: `share` times the Hermite interpolant plus 1 - `share` times `other` */
-interface SurfaceRow { row: number[]; share: number; other?: number[] }
-
-/**
- * The interpolated surface at x; null where neither x nor a vertex beside it has an observation of positive weight.
- *
- * The Hermite interpolant stands for the local fit at x. It multiplies the slopes at the vertices by up to 4/27 of the
- * width of the cell, and a slope is as uncertain as its neighbours are close to each other: across a gap, or beside
- * doses with a small jitter, it can carry the noise of y to any size where the local fit is a mean of its neighbours.
- * Both are rows of weights that do not depend on y, so the two rows are compared: the interpolant is the value as long
- * as its sum of absolute weights is at most MAX_RATIO times that of the local fit, and beyond that the value passes over
- * to the local fit. (Weights of a value add up to 1, so up to MAX_RATIO no local fit is needed.) As every value lies
- * between the interpolant and the local fit, none is further from the local fit than the interpolant is. The value also
- * passes over to the local fit, where that is determined, if the fit at a vertex is not (a lower degree, or an uncertain
- * value or slope).
- *
- * Where the neighbours do not determine the fit at x, in the middle of a wide gap, the values at the two vertices are
- * joined by a smooth step in its place
- */
-function surfaceRow(m: Model, extra: readonly number[], vertices: Vertices, x: number): SurfaceRow | null {
-  const { v, ops } = vertices;
+/** The cell of x (the index of its left vertex) and the Hermite weights of x there */
+function cellOf(v: readonly number[], x: number): { c: number; h: [number, number, number, number] } {
   let c = 0;
   while (c < v.length - 2 && x > v[c + 1]!) c++;
-  const h = hermite(x, v[c]!, v[c + 1]!);
-  const A = ops[c]!, B = ops[c + 1]!;
-  const used = [...(h[0] !== 0 || h[1] !== 0 ? [A] : []), ...(h[2] !== 0 || h[3] !== 0 ? [B] : [])];
-  const missing = used.some((o) => o.empty === true);
-  const row = A.value.map((_, i) => h[0] * A.value[i]! + h[1] * A.slope[i]! + h[2] * B.value[i]! + h[3] * B.slope[i]!);
-  const size = growth(row);
-  // the share of the interpolant by the fits at the vertices, whatever little of them arrives at x
-  const width = v[c + 1]! - v[c]!;
-  const trust = Math.min(...used.map((o) => (missing || o.reduced === true ? 0 : shareOf(growth(o.value), MAX_AT_VERTEX) * shareOf(width * growth(o.slope), MAX_SLOPE))));
-  if (trust === 1 && size <= MAX_RATIO) return { row, share: 1 };
-  const near = neighbourhood(m, [x], extra);
-  if (near === undefined && missing) return null;
-  const level = (): number[] => {
-    const [a, b] = [v[c]!, v[c + 1]!].map((at) => localFit(m, [at], extra).value) as [number[], number[]];
-    return a.map((l, i) => h[0] * l + h[2] * b[i]!);
-  };
-  let determined = 0; // the share of the local fit of the full degree at x
-  const valueOf = (degree: number): number[] => {
-    if (near === undefined) return level();
-    const f = near.polynomial(degree);
-    if (f === undefined) return valueOf(degree - 1);
-    const part = shareOf(growth(f.v), degree === m.degree ? MAX_GROWTH : MAX_LOWER), { value } = near.operators(f);
-    if (degree === m.degree) determined = part;
-    return part === 1 ? value : mix(part, value, degree > 1 || missing ? valueOf(degree - 1) : level());
-  };
-  const other = valueOf(m.degree);
-  const share = missing ? 0 : (1 - determined * (1 - trust)) * shareOf(size, MAX_RATIO * growth(other));
-  return share === 1 ? { row, share } : { row: mix(share, row, other), share, other };
+  return { c, h: hermite(x, v[c]!, v[c + 1]!) };
+}
+
+/** The operator row of the interpolated surface at x */
+function interpolantRow({ v, ops }: Vertices, x: number): number[] {
+  const { c, h } = cellOf(v, x), A = ops[c]!, B = ops[c + 1]!;
+  return A.value.map((_, i) => h[0] * A.value[i]! + h[1] * A.slope[i]! + h[2] * B.value[i]! + h[3] * B.slope[i]!);
 }
 
 /**
- * one.delta and two.delta for unequal prior weights: E(sum w_i r_i^2) = sigma^2 tr(M) where the i-th observation has the
- * variance sigma^2 / w_i, M = (I - A)'(I - A) and A = W^(1/2) L W^(-1/2) on the observations of positive weight. (R's
- * are those of L itself, so that its s of a weighted straight line is not lm's: not imitated)
+ * How many times as large as in the local fit the sum of absolute weights of the interpolant may be at an observation.
+ * Uniform, normal and exponential x, ages, years and counts have 1 to 3, a lognormal x (sdlog 1) more than 5 in 1 of 80
+ * fits, doses with a jitter of 1e-5 up to 1e5 (experiments/fix1492/Q16/log.md)
  */
-function weightedDeltas(L: readonly (readonly number[])[], w: readonly number[]): [number, number] {
-  const rows = w.flatMap((v, i) => (v > 0 ? [i] : []));
-  const B = rows.map((i) => rows.map((j) => (i === j ? 1 : 0) - L[i]![j]! * Math.sqrt(w[i]! / w[j]!)));
+const MAX_AT_DATA = 5;
+
+/** The same between the observations: up to 8 in ordinary data with spans from 0.3, 4 to 30 beside an outlier or between log doses */
+const MAX_BETWEEN = 1000;
+
+/** Between the observations, where it is as large as this the interpolant stays and a warning says so */
+const WARN_BETWEEN = 30;
+
+/**
+ * How well the interpolant stands in for the local fits. "unstable": a vertex has no observation of positive weight
+ * around it, or the interpolant is many times as uncertain as the local fit itself at an observation (`L` its rows there)
+ * or in a cell; "uncertain": only in a cell, and less so. It multiplies the slopes at the vertices by up to 4/27 of the
+ * width of the cell, and a slope is as uncertain as its neighbours are close to each other: beside doses with a small
+ * jitter, or a group of points and a wide gap, it carries the noise of y to any size. Both fits are rows of weights that
+ * do not depend on y or on a unit. (The weights of a value add up to 1, so up to the bound no local fit is needed.)
+ */
+function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readonly (readonly number[])[]): "stable" | "uncertain" | "unstable" {
+  const { v, ops } = vertices;
+  if (ops.some((o) => o.empty === true)) return "unstable";
+  /** The size of the row beside that of the local fit, or 1 where it is within the bound */
+  const ratio = (x: number, row: readonly number[], bound: number): number => {
+    const size = growth(row);
+    if (size <= bound) return 1;
+    const local = localFit(m, [x], extra);
+    return local.empty === true ? 1 : size / growth(local.value);
+  };
+  if (L.some((row, i) => ratio(m.x[i]![0]!, row, MAX_AT_DATA) > MAX_AT_DATA)) return "unstable";
+  const between = maxOf(v.slice(1).flatMap((b, c) => [1, 2, 3, 4, 5, 6, 7].map((k) => {
+    const x = v[c]! + ((b - v[c]!) * k) / 8;
+    return ratio(x, interpolantRow(vertices, x), WARN_BETWEEN);
+  })));
+  return between > MAX_BETWEEN ? "unstable" : between > WARN_BETWEEN ? "uncertain" : "stable";
+}
+
+/**
+ * one.delta and two.delta of the operator L: tr(M) and tr(M M), M = (I - A)'(I - A). With unequal prior weights
+ * A = W^(1/2) L W^(-1/2) on the observations of positive weight: E(sum w_i r_i^2) = sigma^2 tr(M) where the i-th
+ * observation has the variance sigma^2 / w_i. (R's are those of L itself, so that its s of a weighted straight line is not
+ * lm's: not imitated.) tr(M M) is the sum of the squared products of the rows of I - A; with `order` that of the first
+ * predictor a row is 0 outside its neighbourhood
+ */
+function deltas(L: readonly (readonly number[])[], w: readonly number[], order: readonly number[]): [number, number] {
+  const rows = order.filter((i) => w[i]! > 0), n = rows.length, B = new Float64Array(n * n);
+  const from = new Int32Array(n), to = new Int32Array(n);
   let one = 0, two = 0;
-  for (let i = 0; i < rows.length; i++) {
-    for (let j = i; j < rows.length; j++) {
-      let m = 0;
-      for (const b of B) m += b[i]! * b[j]!;
+  rows.forEach((i, r) => {
+    const l = L[i]!;
+    from[r] = r;
+    rows.forEach((j, c) => {
+      const b = (r === c ? 1 : 0) - (w[i] === w[j] ? l[j]! : l[j]! * Math.sqrt(w[i]! / w[j]!));
+      if (b === 0) return;
+      B[r * n + c] = b;
+      if (c < from[r]!) from[r] = c;
+      to[r] = c + 1;
+    });
+  });
+  for (let i = 0; i < n; i++) {
+    for (let j = i; j < n; j++) {
+      const lo = Math.max(from[i]!, from[j]!), hi = Math.min(to[i]!, to[j]!), d = (j - i) * n;
+      let p = i * n + lo, a = 0, b = 0, c = 0, e = 0;
+      for (const end = i * n + hi; p < end - 3; p += 4) {
+        a += B[p]! * B[p + d]!;
+        b += B[p + 1]! * B[p + d + 1]!;
+        c += B[p + 2]! * B[p + d + 2]!;
+        e += B[p + 3]! * B[p + d + 3]!;
+      }
+      for (const end = i * n + hi; p < end; p++) a += B[p]! * B[p + d]!;
+      const m = a + b + c + e;
+      if (i === j) { one += m; two += m * m; }
+      else two += 2 * m * m;
+    }
+  }
+  return [one, two];
+}
+
+/**
+ * The same without weights for the interpolated surface, in O(n^2 m), m = twice the vertices: L = H G, G the operator rows of the
+ * values and slopes at the vertices and H the Hermite weights, and M = I - L - L' + G'(H'H)G
+ */
+function interpolantDeltas(L: readonly (readonly number[])[], { v, ops }: Vertices, x: readonly number[]): [number, number] {
+  const n = L.length, G = ops.flatMap((o) => [Float64Array.from(o.value), Float64Array.from(o.slope)]);
+  const W = G.map(() => new Float64Array(G.length));
+  for (const xi of x) {
+    const { c, h } = cellOf(v, xi);
+    h.forEach((a, p) => h.forEach((b, q) => { W[2 * c + p]![2 * c + q]! += a * b; }));
+  }
+  const WG = W.map((row) => G[0]!.map((_, j) => row.reduce((s, wv, r) => s + wv * G[r]![j]!, 0)));
+  let one = 0, two = 0;
+  const sums = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    sums.fill(0, i);
+    G.forEach((g, a) => {
+      const f = g[i]!, u = WG[a]!;
+      if (f !== 0) for (let j = i; j < n; j++) sums[j]! += f * u[j]!;
+    });
+    for (let j = i; j < n; j++) {
+      const m = (i === j ? 1 : 0) - L[i]![j]! - L[j]![i]! + sums[j]!;
       if (i === j) { one += m; two += m * m; }
       else two += 2 * m * m;
     }
@@ -742,6 +711,14 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
  * Values of a predictor that differ by rounding only (0.3 and 0.1 + 0.2) are one value. Where the neighbours of a point
  * hardly differ in a direction and the point is far from them beside that difference, the direction is left out of the
  * local polynomial (R uses it, and the value can then be of any size).
+ *
+ * The interpolated surface can be far more uncertain than the local fits it stands for: beside near-ties (doses with a
+ * small jitter), very skewed x, or a group of points and a gap a thousand times as wide. Where the sum of the absolute
+ * weights of the observations in it is more than 5 times that of the local fit at an observation, or 1000 times between
+ * them, the whole fit (values, statistics, standard errors and predictions) uses the direct surface instead, and a
+ * warning says so. This depends on x, the weights, `span`, `degree` and `cell`, not on y (with family `"symmetric"` also on
+ * the robustness weights). Below these limits the result is R's: between groups of points that lie close together the
+ * curve can leave the range of y, with standard errors as large, and from 30 times on a warning says so.
  *
  * @param x Predictor vector or matrix, with one row per observation.
  * @param y Numeric response for each observation.
@@ -847,7 +824,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     rounding: 4 * Number.EPSILON * distVars.reduce((a, j) => a + maxOf(X.map((r) => Math.abs(r[j]! + centre[j]!))) / scale[j]!, 0),
   };
   const xRange = p === 1 ? maxOf(X.map((r) => r[0]!)) - minOf(X.map((r) => r[0]!)) : 0;
-  const surface = (options.surface ?? "interpolate") === "interpolate" && p === 1 && xRange > 0 ? "interpolate" : "direct";
+  let surface: "interpolate" | "direct" = (options.surface ?? "interpolate") === "interpolate" && p === 1 && xRange > 0 ? "interpolate" : "direct";
   const family = options.family ?? "gaussian";
   if (family !== "gaussian" && family !== "symmetric") throw new RangeError("'family' must be \"gaussian\" or \"symmetric\"");
   // 1.44.3 (GLM smoothing G3): R validates surface and statistics with match.arg
@@ -859,100 +836,81 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   if (options.iterations !== undefined && !(Math.trunc(options.iterations) > 0)) throw new RangeError("as.integer(iterations) > 0L is not TRUE");
   const iterations = family === "symmetric" ? Math.trunc(options.iterations ?? 4) : 1;
   const cell = options.cell ?? 0.2;
+  interface Operator { L: number[][]; none: boolean[]; vertices?: Vertices }
   // the operator of the fitted values for given robustness weights
-  const operator = (robust: readonly number[]): { L: number[][]; none: boolean[]; vertices?: Vertices; H?: number[][]; G?: number[][] } => {
+  const operator = (robust: readonly number[]): Operator => {
     const extra = w.map((v, i) => v * robust[i]!);
     if (surface === "direct") {
       const rows = X.map((xi) => localFit(model, xi, extra));
       return { L: rows.map((o) => o.value), none: rows.map((o) => o.empty === true) };
     }
-    const xsorted = X.map((r) => r[0]!).sort((a, b) => a - b);
-    const fc = Math.floor(n * span * cell);
-    const v = kdVertices(xsorted, fc);
+    const v = kdVertices(X.map((r) => r[0]!).sort((a, b) => a - b), Math.floor(n * span * cell));
     const vertices: Vertices = { v, ops: v.map((vv) => vertexFit(model, vv, extra)) };
-    const { ops } = vertices;
-    const at = X.map((xi) => surfaceRow(model, extra, vertices, xi[0]!));
-    // L = H G: H the Hermite weights of the points on the vertices' values and slopes, G their operator rows, and one
-    // more row for each point whose value is not (only) the interpolant
-    const others = at.flatMap((r, i) => (r?.other === undefined ? [] : [{ i, row: r.other }]));
-    const G = [...ops.flatMap((o) => [o.value, o.slope]), ...others.map((o) => o.row)];
-    const H = X.map((xi, i) => {
-      const share = at[i]?.share ?? 1, own = hermiteWeights(v, xi[0]!, ops.length);
-      return [...(share === 1 ? own : own.map((hv) => share * hv)), ...others.map((o) => (o.i === i ? 1 - share : 0))];
-    });
-    // no estimate where a vertex without one has a weight
-    return { L: at.map((r) => r?.row ?? new Array<number>(n).fill(0)), none: at.map((r) => r === null), vertices, H, G };
+    // (no estimate beside a vertex without one, as in an iteration whose residuals a gross outlier decides)
+    const none = X.map((xi) => { const { c } = cellOf(v, xi[0]!); return [c, c + 1].some((k) => vertices.ops[k]!.empty === true); });
+    return { L: X.map((xi) => interpolantRow(vertices, xi[0]!)), none, vertices };
   };
-  let robust = new Array<number>(n).fill(1);
-  const first = operator(robust);
-  let cur = first;
-  const fittedBy = (op: typeof cur): number[] => op.L.map((row, k) => (op.none[k]! ? NaN : row.reduce((s, l, i) => s + l * Y[i]!, 0)));
-  let fitted = fittedBy(cur);
   const yScale = Y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
-  for (let it = 1; it < iterations; it++) {
-    const r = Y.map((v, i) => v - fitted[i]!);
-    const abs = r.map(Math.abs).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
-    const med = medianOfSorted(abs);
-    // half or more of the points are fitted exactly (up to rounding): the bisquare has no scale, and every weight would
-    // be 0 (the fit became 0) or decided by rounding residue. The fit reached is kept, as lowess does. (Exactly:
-    // residuals of rounding size against the terms of their own fits. The median is also small beside the largest y
-    // or the mean residual where a single y is 1e8 times the others, and that outlier is what the iterations are for)
-    if (med <= 8 * Number.EPSILON * yScale || 6 * med < 1e-7 * (abs.reduce((a, b) => a + b, 0) / abs.length)) {
-      const relative = r.flatMap((v, i) => {
-        if (Number.isNaN(v)) return [];
-        const terms = cur.L[i]!.reduce((s, l, j) => s + Math.abs(l * Y[j]!), Math.abs(Y[i]!));
-        return [v === 0 ? 0 : Math.abs(v) / terms];
-      }).sort((a, b) => a - b);
-      if (medianOfSorted(relative) <= 1e-10) break;
+  // the fit with all its iterations
+  const fitAll = (): { first: Operator; cur: Operator; fitted: number[]; robust: number[] } => {
+    let robust = new Array<number>(n).fill(1);
+    const first = operator(robust);
+    let cur = first;
+    const fittedBy = (op: Operator): number[] => op.L.map((row, k) => (op.none[k]! ? NaN : row.reduce((s, l, i) => s + l * Y[i]!, 0)));
+    let fitted = fittedBy(cur);
+    for (let it = 1; it < iterations; it++) {
+      const r = Y.map((v, i) => v - fitted[i]!);
+      const abs = r.map(Math.abs).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);
+      const med = medianOfSorted(abs);
+      // half or more of the points are fitted exactly (up to rounding): the bisquare has no scale, and every weight would
+      // be 0 (the fit became 0) or decided by rounding residue. The fit reached is kept, as lowess does. (Exactly:
+      // residuals of rounding size against the terms of their own fits. The median is also small beside the largest y
+      // or the mean residual where a single y is 1e8 times the others, and that outlier is what the iterations are for)
+      if (med <= 8 * Number.EPSILON * yScale || 6 * med < 1e-7 * (abs.reduce((a, b) => a + b, 0) / abs.length)) {
+        const relative = r.flatMap((v, i) => {
+          if (Number.isNaN(v)) return [];
+          const terms = cur.L[i]!.reduce((s, l, j) => s + Math.abs(l * Y[j]!), Math.abs(Y[i]!));
+          return [v === 0 ? 0 : Math.abs(v) / terms];
+        }).sort((a, b) => a - b);
+        if (medianOfSorted(relative) <= 1e-10) break;
+      }
+      robust = r.map((v0, i) => {
+        // (a point without an estimate, all its neighbours weighted 0 beside a gross outlier, is judged by its distance
+        // from the median of its neighbourhood: the outlier stays out and the others come back)
+        const v = Number.isNaN(v0) ? Y[i]! - localMedian(model, X[i]!, Y) : v0;
+        const u = v / (6 * med);
+        return Math.abs(u) < 1 ? (1 - u * u) ** 2 : 0;
+      });
+      cur = operator(robust);
+      fitted = fittedBy(cur);
     }
-    robust = r.map((v0, i) => {
-      // (a point without an estimate, all its neighbours weighted 0 beside a gross outlier, is judged by its distance
-      // from the median of its neighbourhood: the outlier stays out and the others come back)
-      const v = Number.isNaN(v0) ? Y[i]! - localMedian(model, X[i]!, Y) : v0;
-      const u = v / (6 * med);
-      return Math.abs(u) < 1 ? (1 - u * u) ** 2 : 0;
-    });
-    cur = operator(robust);
-    fitted = fittedBy(cur);
-  }
+    return { first, cur, fitted, robust };
+  };
+  let done = fitAll();
+  // one decision for the whole fit: values, statistics, standard errors and predictions are of one surface. The first
+  // operator depends on x alone, the last has the robustness weights
+  const verdicts = [{ op: done.first, extra: w }, ...(done.cur === done.first ? [] : [{ op: done.cur, extra: w.map((v, i) => v * done.robust[i]!) }])]
+    .map(({ op, extra }) => (op.vertices === undefined ? "stable" : judge(model, extra, op.vertices, op.L)));
+  const unstable = verdicts.includes("unstable");
+  if (unstable) {
+    surface = "direct";
+    warnings.push("the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"");
+    done = fitAll();
+  } else if (verdicts.includes("uncertain")) warnings.push("between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions");
+  const { first, cur, fitted, robust } = done;
   // (1.49.2: these were 0, or a blend with 0, without a word)
   if (fitted.some((v) => Number.isNaN(v))) warnings.push("no observation has a positive weight near some points: their fitted values are NaN");
   const residuals = Y.map((v, i) => v - fitted[i]!);
   // the statistics of the first (Gaussian) operator
   const stats = options.statistics ?? "approximate";
-  let traceHat = 0, oneDelta = 0, twoDelta = 0, unweighted = 0;
+  let traceHat = 0, oneDelta = 0, twoDelta = 0, enp = -n;
   if (stats !== "none") {
-    const L = first.L;
-    for (let i = 0; i < n; i++) traceHat += L[i]![i]!;
-    // M = (I - L)'(I - L) = I - L - L' + L'L; one.delta = tr(M), two.delta = the sum of M's squared elements. L'L in
-    // O(n^2 m) through L = H G (m = twice the vertices) for the interpolated surface, O(n^3) for the direct one
-    let LtL: number[][];
-    if (first.H !== undefined && first.G !== undefined) {
-      const { H, G } = first;
-      const m = G.length;
-      const W = Array.from({ length: m }, (_, a) => Array.from({ length: m }, (_, b) => H.reduce((s2, h) => s2 + h[a]! * h[b]!, 0)));
-      const WG = W.map((row) => G[0]!.map((_, j) => row.reduce((s2, wv, r) => s2 + wv * G[r]![j]!, 0)));
-      LtL = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => {
-        let s2 = 0;
-        for (let a = 0; a < m; a++) s2 += G[a]![i]! * WG[a]![j]!;
-        return s2;
-      }));
-    } else {
-      LtL = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => {
-        let s2 = 0;
-        for (let k = 0; k < n; k++) s2 += L[k]![i]! * L[k]![j]!;
-        return s2;
-      }));
-    }
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n; j++) {
-        const mij = (i === j ? 1 : 0) - L[i]![j]! - L[j]![i]! + LtL[i]![j]!;
-        if (i === j) oneDelta += mij;
-        twoDelta += mij * mij;
-      }
-    }
-    unweighted = oneDelta;
-    if (w.some((v) => v !== w[0])) [oneDelta, twoDelta] = weightedDeltas(L, w);
+    const { L, vertices } = first;
+    enp = 0;
+    L.forEach((row, i) => { traceHat += row[i]!; for (const l of row) enp += l * l; });
+    [oneDelta, twoDelta] = vertices !== undefined && w.every((v) => v === w[0])
+      ? interpolantDeltas(L, vertices, X.map((r) => r[0]!))
+      : deltas(L, w, w.map((_, i) => i).sort((a, b) => X[a]![0]! - X[b]![0]!));
   }
   let s: number;
   if (stats === "none") s = Infinity;
@@ -970,9 +928,9 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     s = c6 === 0 ? 0 : Math.sqrt(psi.reduce((a, v, i) => (w[i] === 0 || Number.isNaN(v) ? a : a + w[i]! * (cc * v * c6) ** 2), 0) / oneDelta);
   }
   const out: LoessResult = {
-    fitted, residuals, enp: stats === "none" ? -n : unweighted + 2 * traceHat - n, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
+    fitted, residuals, enp, s, oneDelta, twoDelta, traceHat, span, degree, surface, n, warnings,
   };
-  out.loessState = { model: { ...model, dropSquare: [...model.dropSquare] }, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), family, centre };
+  out.loessState = { model: { ...model, dropSquare: [...model.dropSquare] }, y: Y, robust, ...(cur.vertices === undefined ? {} : { vertices: cur.vertices }), ...(unstable ? { inRange: true } : {}), family, centre };
   // (dataUsage, 1.46.0: the rows of the vectors, or of the data with the formula's columns as the reasons)
   return formulaRows === undefined
     ? reported("loess", attachUsage(out, rowUsage(X.length, [{ name: "y", missing: (i) => Number.isNaN(Y[i]!) }, { name: "x", missing: (i) => X[i]!.some(Number.isNaN) }])))
@@ -991,7 +949,10 @@ export interface PredictLoessOptions {
 
 /**
  * Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's
- * `predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard
+ * `predict.loess()`. With the interpolated surface, or the direct one that {@link loess} took instead of it, NaN outside
+ * the range of the data (as R). Where the neighbours of a point in a gap determine the direct fit only with a sum of
+ * absolute weights over 100, a polynomial of a lower degree takes its place, and the standard error is that of the lower degree
+ * alone. With `se`, the standard
  * errors s sqrt(sum l_i^2 / w_i) (l the operator row of the prediction, w the prior weights: an observation has the
  * variance s^2 / w_i), the residual scale and the degrees of freedom one.delta^2 / two.delta.
  *
@@ -1034,10 +995,8 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   const extra = model.w.map((v, i) => v * robust[i]!);
   const rows = pts.map((pt) => {
     if (pt.some((v) => Number.isNaN(v))) return null;
-    if (vertices !== undefined) {
-      if (pt[0]! < lo || pt[0]! > hi) return null;
-      return surfaceRow(model, extra, vertices, pt[0]!)?.row ?? null;
-    }
+    if ((vertices !== undefined || st.inRange === true) && (pt[0]! < lo || pt[0]! > hi)) return null;
+    if (vertices !== undefined) return interpolantRow(vertices, pt[0]!);
     const o = localFit(model, pt, extra);
     return o.empty === true ? null : o.value;
   });
@@ -1157,7 +1116,7 @@ export function loessSmooth(x: readonly number[], y: readonly number[], options:
   // R's errors: a negative number of points (seq's), one observation (loess's "span is too small")
   if (options.evaluation !== undefined && !(options.evaluation >= 0)) throw new RangeError("'length.out' must be a non-negative number");
   if (x.length < 2) throw new RangeError("span is too small");
-  const fit = loess(x, y, { span: options.span ?? 2 / 3, degree: options.degree ?? 1, family: options.family ?? "symmetric" });
+  const fit = loess(x, y, { span: options.span ?? 2 / 3, degree: options.degree ?? 1, family: options.family ?? "symmetric", statistics: "none" });
   const m = Math.ceil(options.evaluation ?? 50); // (a fraction rounded up, as seq(length.out))
   const lo = minOf(x), hi = maxOf(x);
   const grid = Array.from({ length: m }, (_, i) => (m === 1 ? lo : i === m - 1 ? hi : Math.min(lo + ((hi - lo) * i) / (m - 1), hi))); // (lo + (hi - lo) can round above hi)

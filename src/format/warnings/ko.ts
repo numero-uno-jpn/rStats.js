@@ -432,6 +432,8 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.mle.profile-higher-likelihood": "프로파일에서 추정값보다 높은 가능도가 발견되었습니다: 적합이 수렴하지 않았으므로 프로파일과 그 구간을 신뢰할 수 없습니다",
   "multivariate.class-intervals.infinite-omitted": "변수에 무한대 값이 있어 계급을 정할 때 제외했습니다",
   "smoothing.loess.no-positive-weight": "일부 점 근처에 가중치가 양수인 관측값이 없습니다: 해당 점의 적합값은 NaN입니다",
+  "smoothing.loess.unstable-interpolation": "이 x 값들에서는 보간 곡면이 불안정합니다(거의 같은 값 또는 넓은 간격): surface \"direct\"와 같이 모든 점에서 국소 적합을 계산했습니다",
+  "smoothing.loess.uncertain-between": "일부 x 값 사이에서 곡선의 불확실성이 데이터 위치보다 훨씬 큽니다(거의 같은 값 또는 넓은 간격): 예측값의 표준오차를 확인하십시오",
   "htest.free1way.monte-carlo-permutation-unavailable": "free1way에서 몬테카를로 순열 분포를 계산할 수 없습니다",
   "htest.bland-altman.negative-between-variance-zou": "피험자 간 차이 분산이 음수입니다: components에서는 0으로 하고, \"zou\" 방법의 표준편차에는 그대로 사용합니다",
   "descriptive.power-transform.two-values": "서로 다른 값이 2개뿐입니다: 거듭제곱 변환으로는 표본의 모양을 바꿀 수 없습니다",

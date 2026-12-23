@@ -432,6 +432,8 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.mle.profile-higher-likelihood": "el perfil encontró una verosimilitud mayor que en las estimaciones: el ajuste no había convergido, y no se puede confiar en el perfil ni en sus intervalos",
   "multivariate.class-intervals.infinite-omitted": "la variable tiene valores infinitos, que se omiten al determinar las clases",
   "smoothing.loess.no-positive-weight": "no hay ninguna observación con peso positivo cerca de algunos puntos: sus valores ajustados son NaN",
+  "smoothing.loess.unstable-interpolation": "la superficie interpolada es inestable para estos valores de x (valores casi iguales o intervalos vacíos amplios): el ajuste local se calculó en cada punto, como con surface \"direct\"",
+  "smoothing.loess.uncertain-between": "entre algunos valores de x la curva es mucho más incierta que en los datos (valores casi iguales o un intervalo vacío amplio): véanse los errores estándar de las predicciones",
   "htest.free1way.monte-carlo-permutation-unavailable": "No se puede calcular la distribución de permutaciones por Monte Carlo en free1way",
   "htest.bland-altman.negative-between-variance-zou": "la varianza entre sujetos de las diferencias es negativa: es 0 en components; la desviación estándar del método \"zou\" la conserva",
   "descriptive.power-transform.two-values": "solo hay 2 valores distintos: una transformación de potencia no puede cambiar la forma de la muestra",
