@@ -7,6 +7,7 @@
 // level. The formula is parsed with src/models/formula.ts; `Pair(a, b)` on the left and `|` on the right, which that
 // parser does not know, are split off the text first.
 
+import { checkColumnLengths, formulaWords } from "../internal/frameLengths.js";
 import { reportWarnings } from "../internal/warnings.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { formulaCalls, parseFormula, termsOf, type Terms } from "../models/formula.js";
@@ -247,6 +248,7 @@ export function blockData(formula: string, data: DataFrame, keepMissingResponse 
     if (!NAME.test(rhsVariables[0]!)) throw new TypeError(INCORRECT_BLOCKS);
     return rhsVariables[0]!;
   };
+  checkColumnLengths(data, formulaWords(formula));
   const { terms } = plainTerms(`${sides.lhs} ~ 1`, data);
   const response = terms.variables[0]!;
   const groupName = one(`~${parts![0]!}`);

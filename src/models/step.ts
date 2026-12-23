@@ -6,6 +6,7 @@
 // labels (the response's text, the labels joined by +, "- 1" or "0" without intercept), as R refits by update(). Terms
 // are compared by their sets of variables (x1:f is f:x1). Where R behaves oddly the code does the same and says why.
 
+import { checkColumnLengths, formulaWords } from "../internal/frameLengths.js";
 import { pchisq } from "../distributions/chisq.js";
 import { design } from "./modelMatrix.js";
 import { offsetTerms } from "./offsets.js";
@@ -246,6 +247,8 @@ function contextOf(fit: StepModel, data: DataFrame, caller: string): Context {
   const intercept = g ? fit.model.intercept : fit.coefNames[0] === "(Intercept)";
   // the rows of the data the fit was made from (another column of the data may be of another length)
   const nAll = (fit as { inputRowCount?: number }).inputRowCount ?? Object.values(data)[0]?.length ?? 0;
+  // the columns of the model must still be those of the fit (R: "number of rows in use has changed")
+  checkColumnLengths(data, formulaWords(fit.formula), nAll);
   return { data, glm: g, nb: g && isGlmNbFit(fit), lhs, intercept, offsets: offsetTerms(fit.formula), options: options ?? {}, nAll };
 }
 

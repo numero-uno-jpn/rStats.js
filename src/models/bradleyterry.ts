@@ -207,6 +207,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
   // 1.44.3: String() made the missing value a player "null" with an ability of its own)
   const absent = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   const raw1 = column(contests, options.player1), raw2 = column(contests, options.player2);
+  if (raw1.length !== raw2.length) throw new RangeError(`btm: '${options.player1}' and '${options.player2}' must have the same length`);
   const lost = raw1.map((v, k) => absent(v) || absent(raw2[k]));
   const p1 = raw1.map(String), p2 = raw2.map(String);
   // (the players given as an array, or as levels.players: matched by String, as the players' columns)
@@ -230,6 +231,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
   // event (R's BTm stops on a character outcome, experiments/levels/04-more.txt)
   const outcomeColumn = (name: string): number[] => {
     const c = column(contests, name);
+    if (c.length !== raw1.length) throw new RangeError(`btm: the outcome '${name}' must have one value per contest (${raw1.length}), not ${c.length}`);
     if (c.some((v) => v !== null && v !== undefined && typeof v !== "number" && typeof v !== "boolean")) {
       throw new TypeError(`btm: the outcome '${name}' must be numeric or logical; found ${foundValues(c)}`);
     }

@@ -112,6 +112,7 @@ export function genqInterval(y: readonly number[], v: readonly number[], a: read
   v = naNumbers(v); // generated: na-normalize.mjs
   a = naNumbers(a); // generated: na-normalize.mjs
   level = naNumber(level); // generated: na-normalize.mjs
+  if (v.length !== y.length || a.length !== y.length) throw new RangeError("genqInterval: 'y', 'v' and 'a' must have the same length");
   const k = y.length; const sa = sum(a); const mu = sum(a.map((w, i) => w * y[i]!)) / sa;
   const qObs = sum(a.map((w, i) => w * (y[i]! - mu) ** 2));
   const cdf = (t2: number): number => {

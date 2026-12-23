@@ -8,6 +8,7 @@
 // for the weights S(t-)^rho; Brookmeyer and Crowley (1982) for the confidence limits of the median.
 
 // generated: na-normalize.mjs (import)
+import { checkColumnLengths, formulaWords } from "../internal/frameLengths.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
@@ -520,6 +521,7 @@ function survfitFormula(formula: string, data: DataFrame, options: SurvfitFormul
 
 function survfitFormulaFit(formula: string, data: DataFrame, options: SurvfitFormulaOptions): SurvfitResult {
   const { weights, id, naAction, levels, ...rest } = options;
+  checkColumnLengths(data, formulaWords(formula));
   const { frame, groups } = survfitGroups(formula, data, levels);
   const pick = <T,>(col: ArrayLike<T> | undefined, what: string): T[] | undefined => {
     if (col === undefined) return undefined;

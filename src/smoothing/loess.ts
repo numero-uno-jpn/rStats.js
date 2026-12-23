@@ -20,6 +20,7 @@
 //   statistics are those of the first (Gaussian) operator, as R; s from Cleveland's pseudovalues (approximate:
 //   R's rule not found, Choice 10).
 // generated: na-normalize.mjs (import)
+import { checkColumnLengths } from "../internal/frameLengths.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
 import { pf } from "../distributions/f.js";
@@ -381,6 +382,7 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
   if (!lhs || !rhs) throw new RangeError("loess: the formula must be 'y ~ x' or 'y ~ x1 + x2' (or '*')");
   if (/\boffset\s*\(/.test(rhs)) throw new RangeError("offset() terms are not supported by loess");
   const names = rhs.split(/[+*]/).map((s) => s.trim()).filter((s) => s !== "");
+  checkColumnLengths(data, [lhs, ...names]);
   const cols = [lhs, ...names].map((nm) => {
     const c = data[nm];
     if (c === undefined) throw new RangeError(`loess: object '${nm}' not found`);
@@ -782,6 +784,7 @@ export function loessSmooth(x: readonly number[], y: readonly number[], options:
   checkOptions(options, LOESS_SMOOTH_KEYS, "loessSmooth"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  if (x.length !== y.length) throw new RangeError("loessSmooth: 'x' and 'y' lengths differ");
   // pairs with a missing or infinite value are left out, as R (1.35.1, experiments/check1351-p2c-smooth-probe1.R)
   const keep = x.map((_, i) => i).filter((i) => Number.isFinite(x[i]!) && Number.isFinite(y[i]!));
   if (keep.length < x.length) { x = keep.map((i) => x[i]!); y = keep.map((i) => y[i]!); }
