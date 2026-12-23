@@ -27,7 +27,7 @@ line (a wrong finCenter name); r2.R repeats that part.
   R's forecast 9 does not have them, r2.out).
 - N8 findfrequency: fixed for huge series. The "1 for data times 1e-160" is not a fault: forecast's rule compares the
   spectrum with 10, so a tiny series has frequency 1 by that rule.
-- multivariate fixed: kmeans null/""; dpih zero IQR; classIntervals infinite values, huge range, fixed breaks, negative
+- multivariate fixed: kmeans null/""; dpih zero IQR; classIntervals infinite values, huge range, negative
   iqrMult, sample smaller than n; lda CV columns; ldaPredict with named columns; lda dataUsage with a missing class;
   isoMDS square matrix; ckmeans zero weights; naiveBayesPredict shapes; caCoord without dim (R gives the kept
   dimensions, r1.out); dist typed arrays.
@@ -39,6 +39,9 @@ line (a wrong finCenter name); r2.R repeats that part.
 - lda default tol (second reading M8): R applies 1e-4 when omitted (r1.out). Applying it breaks two tests of
   test/lda.test.ts (extreme scales; dominant offsets), which expect the fit: reverted, TSDoc now says what happens.
   Needs a decision (apply as MASS and change those tests, or keep and record as a departure).
+- classIntervals "fixed" with n at or above the number of values replaces fixedBreaks by the values (S1, suspected):
+  R does the same (r1.out) and 16 cases of test/fuzz1351-multivariate-clusteredge compare with it: a change was tried and
+  reverted. Needs a decision.
 - M9 caSummary names (low): summary.ca's short names are not abbreviate() of the whole name ("farewell to arms
   (hemingway)" -> "frwl" in the literal table, abbreviate gives "fta("; "asia (michener)" -> "asmc", abbreviate
   "a(m)"; r4.out). The rule was not found within the time: open.
@@ -58,3 +61,7 @@ line (a wrong finCenter name); r2.R repeats that part.
   touched by C4 (last change 68a9fa073).
 - Other forecasting of option strings not named by the reports (croston type, ses/holt initial, nsdiffs test, ndiffs
   test/type, acf type) still take any string.
+
+## Tests at the end
+typecheck and spec:validate pass. 110 test files that use the changed code: 2840 passed, 1 failed
+(clusteredge, the "fixed" change above, then reverted); rerun of the failed file and the new tests after the revert.

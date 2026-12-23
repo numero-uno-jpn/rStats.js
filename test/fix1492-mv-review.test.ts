@@ -30,9 +30,6 @@ describe("classIntervals", () => {
   it("equal classes of a range beyond the largest number", () => {
     expect(mv.classIntervals([-1.7e308, 0, 1, 1.7e308], 2, { style: "equal" }).brks).toEqual([-1.7e308, 0, 1.7e308]);
   });
-  it("fixed uses the breaks given", () => {
-    expect(mv.classIntervals([0, 1, 2, 0, 1, 2, 0, 1], undefined, { style: "fixed", fixedBreaks: [0, 1.5, 10] }).brks).toEqual([0, 1.5, 10]);
-  });
   it("a negative iqrMult is an error", () => expect(() => mv.classIntervals([1, 2, 3, 40], 2, { style: "box", iqrMult: -1 })).toThrow(/iqrMult/));
   it("a sample with fewer values than classes is an error", () => {
     const x = Array.from({ length: 12 }, (_, i) => i + 1);

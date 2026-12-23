@@ -245,9 +245,7 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
   let parameters: { mean: number; sd: number } | undefined;
   // the styles that use n: n at most the number of distinct values; at it, each value its own class. (classInt's
   // messages have a backslash and "n" where a line break was meant: kept as R gives them)
-  // (not "fixed", whose breaks are the caller's: classInt replaces them by the values when n, which "fixed" does not
-  // use, reaches their number)
-  if (style !== "headtails" && style !== "box" && style !== "dpih" && style !== "fixed") {
+  if (style !== "headtails" && style !== "box" && style !== "dpih") {
     const small = options.warnSmallN ?? true;
     if (nn > nobs) {
       if (small) warnings.push("n greater than number of different finite values\\nn reset to number of different finite values");

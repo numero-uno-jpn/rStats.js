@@ -18,7 +18,7 @@
 - bizdays, monthdays, easter: other frequencies were read as quarterly; startPeriod <= 0 gave wrong periods. New York: 2018-12-05 and 2025-01-09 are holidays.
 - findfrequency: 1 for a series times 1e160; now as unscaled.
 - kmeans: null and "" were 0; now an error as for NaN.
-- classIntervals: dpih with IQR 0 gave no breaks (error now); infinite values gave NaN breaks (left out with a warning); "fixed" ignored fixedBreaks; negative iqrMult and too small samples are errors.
+- classIntervals: dpih with IQR 0 gave no breaks (error now); infinite values gave NaN breaks (left out with a warning); negative iqrMult and too small samples are errors.
 - lda: CV with an unused class had one column too many; ldaPredict with named columns returned nothing; dataUsage missed a row without a class.
 - isoMDS: a square matrix was rejected. ckmeans: zero weights gave NaN; all zero is an error.
 - naiveBayesPredict: missing matrix columns are warned about, unequal lengths are errors. caCoord: no dim on a smaller nd threw. dist: typed arrays gave size 0.
