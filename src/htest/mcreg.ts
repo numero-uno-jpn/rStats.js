@@ -1387,6 +1387,13 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     const s0: number[] = [];
     const s1: number[] = [];
     let dropped = 0;
+    // A standard error within the rounding of the estimates is 0, as it is for the same data in whole units (a resample
+    // of points on a line, or inner resamples with one estimate, gave 1e-17 in decimals, and bootstrap-t limits of 1e14
+    // where whole numbers give Infinity)
+    const size = (v: readonly number[]): number => v.reduce((t, u) => Math.max(t, Math.abs(u)), 0);
+    const slopeSize = Math.max(Math.abs(est[1]), 1);
+    const noise: [number, number] = [size(ys) + slopeSize * size(xs), slopeSize].map((v) => 1024 * Number.EPSILON * v) as [number, number];
+    const settle = (v: number, c: 0 | 1): number => (Math.abs(v) <= noise[c] ? 0 : v);
     const draw = (): number[] => Array.from({ length: n }, () => unifIndex(n));
     const resample = (idx: readonly number[], withSe = false): Fit & { se0?: number; se1?: number } => {
       const xv = idx.map((i) => xs[i]!);
@@ -1418,8 +1425,8 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
             i0.push(inner.b0);
             i1.push(inner.b1);
           }
-          sig = [sdNaRm(i0), sdNaRm(i1)];
-        } else if (analyticSe || equi) sig = [f.se0 ?? NaN, f.se1 ?? NaN];
+          sig = [settle(sdNaRm(i0), 0), settle(sdNaRm(i1), 1)];
+        } else if (analyticSe || equi) sig = [settle(f.se0 ?? NaN, 0), settle(f.se1 ?? NaN, 1)];
         else sig = globSigma;
         if (Number.isNaN(f.b0) || Number.isNaN(f.b1)) {
           dropped++;
@@ -1479,7 +1486,8 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         ci[c] = [q7(B, il), q7(B, iu)];
       } else {
         // bootstrap-t
-        const t = B.map((v, i) => (v - th) / sigmas[c][i]!);
+        // (where the standard error is 0, a difference within rounding is 0 too: 0/0, not ±Infinity)
+        const t = B.map((v, i) => (sigmas[c][i] === 0 ? settle(v - th, c) : v - th) / sigmas[c][i]!);
         const sHat = Number.isNaN(globSigma[c]) ? standardDeviation(B) : globSigma[c];
         se[c] = sHat;
         ci[c] = [th - q7(t, 1 - alpha / 2) * sHat, th - q7(t, alpha / 2) * sHat];
