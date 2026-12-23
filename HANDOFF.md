@@ -192,6 +192,8 @@ purge した: 公開の確認は承認の後に)、メタデータは rStats.js 
    (~/.claude/plans/expressive-splashing-quilt.md の「残りの提案」: 警告の多言語化・R のコードの生成・解析の保存・Web Worker・論文の書式・
    前処理・検定の案内)。
 
+**R との乱数照合 (rstats-fuzz)**: 公開 repo numero-uno-jpn/rstats-fuzz の GitHub Actions は使ってよい (ユーザーの決定、2026-12-24)。R の答えだけを作り (`answers_only`、65,000 件で約 5 分)、手元で直し中の版と比べる。未公開の版の束は置かない。定期実行は確認してから。使い方はその repo の README.md。
+
 **ChatGPT との作業の決まり** (ユーザーの決定、記憶 feedback-chatgpt-report-into-branch): 一時ブランチ chatgpt/** (Actions は動かない)
 を作業ツリーに触れず一時的なインデックスで作って push (experiments/levels146/chatgpt-tools/mkbranch.sh)、指示書 briefs/levels/chatgpt-*.ja.md、
 依頼文は experiments/levels146-chatgpt-request-*.ja.md に残す。報告もブランチのファイルに書かせ、チャットには SHA だけ。
