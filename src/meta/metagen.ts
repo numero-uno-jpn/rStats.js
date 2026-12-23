@@ -184,7 +184,11 @@ export interface MetaResult extends DataUsageResult {
    * default of metaprop, metamean and metarate), which the refits of the fit use.
    */
   nullTE: number;
-  /** The summary measure of {@link metabin} or, when supplied, {@link metagen}; used by {@link metabias} and formatting. */
+  /**
+   * The summary measure: the option `sm` or its default ({@link metabin}, {@link metacont}, {@link metainc}, {@link metacor},
+   * {@link metamean}, {@link metarate}, {@link metaprop}); of {@link metagen} only when given. {@link metabias} and
+   * {@link format} use it.
+   */
   sm?: string;
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];

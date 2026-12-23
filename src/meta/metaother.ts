@@ -163,7 +163,7 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
   // (experiments/check134-meta-log.md, 1: in this order)
   const warnings = sm === "ROM" && m1.some((x, i) => x / m2[i]! < 0) ? ["NaNs produced"] : [];
   if (sd1.some((s, i) => s === 0 || sd2[i] === 0)) warnings.push("Note, studies with non-positive values for sd.e or sd.c get no weight in meta-analysis.");
-  return reported("metacont", withStudies(attachStudyLabels(pool(TE, seTE, options, warnings, missing), options.studlab, k, "metacont"), { n1, m1, sd1, n2, m2, sd2 }));
+  return reported("metacont", withStudies(attachStudyLabels({ ...pool(TE, seTE, options, warnings, missing), sm }, options.studlab, k, "metacont"), { n1, m1, sd1, n2, m2, sd2 }));
 }
 
 
@@ -239,7 +239,7 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
     // metacum and metainf pool the steps with MH (experiments/check134-meta2-log.md, a)
     res.refitInputs = { fn: "metainc", data: [e1, t1, e2, t2].map((v) => v.slice()), options: { ...options } };
   }
-  return reported("metainc", withStudies(attachStudyLabels(res, options.studlab, k, "metainc"), { e1, t1, e2, t2 }));
+  return reported("metainc", withStudies(attachStudyLabels({ ...res, sm }, options.studlab, k, "metainc"), { e1, t1, e2, t2 }));
 }
 
 /**
@@ -267,7 +267,7 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
   // a correlation of +-1 has an infinite Fisher z: R pools it to +-Inf, the pooling here would leave it out silently
   // (1.34.0, experiments/check134-X3-log.md)
   check(sm !== "ZCOR" || cor.every((r) => isNA(r) || Math.abs(r) < 1), "metacor: a correlation of 1 or -1 has an infinite Fisher z (use sm = \"COR\")");
-  return reported("metacor", withStudies(attachStudyLabels(pool(cor.map((r) => (sm === "ZCOR" ? Math.atanh(r) : r)), cor.map((r, i) => (sm === "ZCOR" ? 1 / Math.sqrt(n[i]! - 3) : (1 - r * r) / Math.sqrt(n[i]! - 1))), options, [], missingOf(cor, n)), options.studlab, cor.length, "metacor"), { cor, n }));
+  return reported("metacor", withStudies(attachStudyLabels({ ...pool(cor.map((r) => (sm === "ZCOR" ? Math.atanh(r) : r)), cor.map((r, i) => (sm === "ZCOR" ? 1 / Math.sqrt(n[i]! - 3) : (1 - r * r) / Math.sqrt(n[i]! - 1))), options, [], missingOf(cor, n)), sm }, options.studlab, cor.length, "metacor"), { cor, n }));
 }
 
 /**
@@ -310,7 +310,7 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
   // (a study with a missing value: TE NaN where the mean or n is missing and seTE NaN, R's NA)
   const TE = mean.map((m, i) => (isNA(n[i]!) ? NaN : sm === "MRAW" ? m : Math.log(m)));
   const seTE = sd.map((s, i) => (missing[i] || s === 0 || (sm === "MLN" && mean[i]! < 0) ? NaN : sm === "MRAW" ? s / Math.sqrt(n[i]!) : s / (Math.sqrt(n[i]!) * mean[i]!)));
-  return reported("metamean", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }, warnings, missing), options.studlab, n.length, "metamean"), { n, mean, sd }));
+  return reported("metamean", withStudies(attachStudyLabels({ ...pool(TE, seTE, { ...common, nullTE }, warnings, missing), sm }, options.studlab, n.length, "metamean"), { n, mean, sd }));
 }
 
 /**
@@ -345,7 +345,7 @@ export function metarate(event: readonly number[], time: readonly number[], opti
   // IRFT)
   const { nullEffect = NaN, incr: _incr, sm: _sm, ...common } = options; void _incr; void _sm;
   const nullTE = sm === "IRLN" ? Math.log(nullEffect) : sm === "IR" ? nullEffect : Math.sqrt(nullEffect);
-  return reported("metarate", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }, [], missingOf(event, time)), options.studlab, event.length, "metarate"), { event, time }));
+  return reported("metarate", withStudies(attachStudyLabels({ ...pool(TE, seTE, { ...common, nullTE }, [], missingOf(event, time)), sm }, options.studlab, event.length, "metarate"), { event, time }));
 }
 
 /**
@@ -390,7 +390,7 @@ export function metaprop(event: readonly number[], n: readonly number[], options
   const { nullEffect = NaN, incr: _incr, sm: _sm, ...common } = options; void _incr; void _sm;
   const p0 = nullEffect;
   const nullTE = sm === "PLOGIT" ? Math.log(p0 / (1 - p0)) : sm === "PFT" || sm === "PAS" ? Math.asin(Math.sqrt(p0)) : sm === "PRAW" ? p0 : Math.log(p0);
-  return reported("metaprop", withStudies(attachStudyLabels(pool(TE, seTE, { ...common, nullTE }, [], missingOf(event, n)), options.studlab, event.length, "metaprop"), { event, n }));
+  return reported("metaprop", withStudies(attachStudyLabels({ ...pool(TE, seTE, { ...common, nullTE }, [], missingOf(event, n)), sm }, options.studlab, event.length, "metaprop"), { event, n }));
 }
 
 /**
@@ -486,7 +486,7 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
   // no test of the pooled proportions: meta's metaprop has no null effect by default (R's NA; 1.35.0 tested against a
   // proportion of 0.5)
   return reported("metapropGlmm", withStudies(attachStudyLabels({
-    TE: plogit.TE, seTE: plogit.seTE, k,
+    TE: plogit.TE, seTE: plogit.seTE, k, sm: "PLOGIT",
     "TE.common": teC, "seTE.common": seC, "lower.common": teC - z * seC, "upper.common": teC + z * seC, "statistic.common": NaN, "pval.common": NaN,
     "TE.random": teR, "seTE.random": seR, "lower.random": teR - zR * seR, "upper.random": teR + zR * seR, "statistic.random": NaN, "pval.random": NaN, "df.random": hk ? k - 1 : null,
     "seTE.predict": sePred, "lower.predict": teR - tp * sePred, "upper.predict": teR + tp * sePred, "df.predict": df,

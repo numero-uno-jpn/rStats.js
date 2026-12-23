@@ -170,6 +170,7 @@ const labels: Record<string, string> = {
   par: "参数",
   dist: "距离",
   QM: "QM",
+  QMF: "QM (F)",
   QMp: "QM 的 p 值",
   QE: "QE",
   QEp: "QE 的 p 值",

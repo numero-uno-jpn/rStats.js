@@ -69,7 +69,9 @@ const htest: Family = {
       else head.push(line(msg("alternative.other.plain", { alt: { term: alt } })));
     }
     if (isNumArray(x.confInt) && x.confInt.length === 2) {
-      const level = num0(x.confLevel) ? formatLevel(x.confLevel) : "95";
+      // (equivalence's tost keeps the level of its one-sided tests, 1 - alpha; its interval is of level 1 - 2 alpha)
+      const tost = num0(x.confLevel) && num0(x.epsilon) && / TOST$/.test(x.method as string);
+      const level = num0(x.confLevel) ? formatLevel(tost ? 2 * x.confLevel - 1 : x.confLevel) : "95";
       // two different limits that round to the same text (a tiny interval: "1  1") get digits until they differ
       const [lo, hi] = Array.from(x.confInt);
       let ends = [num(lo!), num(hi!)];
@@ -79,8 +81,10 @@ const htest: Family = {
     const est = x.estimate;
     if (num0(est) || isNumArray(est)) {
       const values = num0(est) ? [est] : Array.from(est);
+      // (metabias: the coefficient and its standard error)
+      const pair = values.length === 2 && x.estimateNames === undefined && /test of funnel plot asymmetry/.test(x.method as string);
       const names = isStrArray(x.estimateNames) ? x.estimateNames : typeof x.estimateNames === "string" ? [x.estimateNames] : [];
-      head.push({ type: "fields", title: msg("estimates"), rows: values.map((v, i) => ({ label: names[i] !== undefined ? { term: names[i]! } : { label: "estimate" }, value: num(v) })) });
+      head.push({ type: "fields", title: msg("estimates"), rows: values.map((v, i) => ({ label: names[i] !== undefined ? { term: names[i]! } : { label: pair && i === 1 ? "SE" : "estimate" }, value: num(v) })) });
     }
     return { head, used };
   },
@@ -406,6 +410,30 @@ const rma: Family = {
 // ---------------------------------------------------------------------------------------------------------------
 // Estimated marginal means (a reference grid): the grid with each row's estimate and standard error
 
+/** Columns that emmSummary makes: it refuses a grid with a variable of one of these names */
+const SUMMARY_COLUMNS = new Set(["SE", "df", "null", "t.ratio", "z.ratio", "p.value", "lower.CL", "upper.CL", "asymp.LCL", "asymp.UCL"]);
+
+/**
+ * The grid with its variables of the names above (a factor "SE") renamed, for the summary the layout reads by column,
+ * and the names to show
+ */
+function withoutNameClash(grid: EmmGrid): { grid: EmmGrid; nameOf: (k: string) => string } {
+  const clash = grid.variables.map((v) => v.name).filter((k) => SUMMARY_COLUMNS.has(k) || k === grid.estName || k === grid.invLabel);
+  if (clash.length === 0) return { grid, nameOf: (k) => k };
+  const mark = "\u0000";
+  const rename = (k: string): string => (clash.includes(k) ? k + mark : k);
+  return {
+    grid: {
+      ...grid,
+      variables: grid.variables.map((v) => ({ ...v, name: rename(v.name) })),
+      grid: Object.fromEntries(Object.entries(grid.grid).map(([k, v]) => [rename(k), v])),
+      by: grid.by.map(rename),
+      ...(grid.labelVars !== undefined && { labelVars: grid.labelVars.map(rename) }),
+    },
+    nameOf: (k) => (k.endsWith(mark) ? k.slice(0, -1) : k),
+  };
+}
+
 const emmGrid: Family = {
   name: "emmGrid",
   test: (x) => x.emmGrid === true && isObj(x.grid) && isMatrix(x.linfct) && isNumArray(x.bhat) && isMatrix(x.cov),
@@ -413,14 +441,15 @@ const emmGrid: Family = {
     // (the numbers are emmSummary's, without tests or intervals: offsets, non-estimable rows, the type of the grid and
     // its back-transformation, and the grid's messages and warnings, as format(emmSummary(x)) shows them; `unreported`,
     // as the grid's warnings were passed to the handler when it was made)
-    const summary = unreported(() => summariseGrid(x as unknown as EmmGrid, { infer: false }));
+    const { grid, nameOf } = withoutNameClash(x as unknown as EmmGrid);
+    const summary = unreported(() => summariseGrid(grid, { infer: false }));
     const data = summary.data;
     const keys = summary.columns.slice(0, summary.columns.indexOf("SE") + 1);
     const vars = keys.slice(0, -2);
     const est = data[keys[keys.length - 2]!]!;
     const n = est.length;
     // (the grid's variables are the model's names, shown as they are; "contrast" is emmeans' own)
-    const columns: Text[] = [...vars.map((k): Text => (k === "contrast" ? { label: k } : k)), keys[keys.length - 2]!, { label: "SE" }];
+    const columns: Text[] = [...vars.map((k): Text => (k === "contrast" ? { label: k } : nameOf(k))), keys[keys.length - 2]!, { label: "SE" }];
     const cells = Array.from({ length: n }, (_, i) => [
       ...vars.map((k) => {
         const v = data[k]![i];

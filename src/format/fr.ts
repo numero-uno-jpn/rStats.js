@@ -170,6 +170,7 @@ const labels: Record<string, string> = {
   par: "paramètres",
   dist: "distance",
   QM: "QM",
+  QMF: "QM (F)",
   QMp: "valeur p de QM",
   QE: "QE",
   QEp: "valeur p de QE",

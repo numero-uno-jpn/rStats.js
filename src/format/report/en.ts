@@ -9,6 +9,7 @@ export const messages = {
   forTerm: "For {term}, ",
   forTermInStratum: "For {term} in the {stratum} stratum, ",
   welch: "Welch's {symbol}",
+  oneSided: "one-sided",
   logrank: "Log-rank test: ",
   gRho: "G-rho test (rho = {rho}): ",
   d: "{name} = {value}",

@@ -1,7 +1,7 @@
 // The generic walk of format(): any object field by field, with a few rules instead of a layout per function:
-// - names: an array of names (coefNames, names, levels, ...) labels the vectors of its length and the rows and columns
-//   of matrices of its size;
-// - parallel columns: vectors of one length (with names, or three or more) make one table;
+// - names: an array of names (coefNames, names, levels, ...) labels the vectors and the rows and columns of matrices
+//   known to be about what it names (rows.ts);
+// - parallel columns: vectors known to be about the same rows (with names, or three or more) make one table;
 // - suffix groups: scalars named "base.suffix" (TE.common, lower.random) make a table of suffixes by bases;
 // - tables: tables given by columns, arrays of row objects, analysis-of-variance tables and named matrices;
 // - long vectors, big tables and deep objects are listed by name (shown with `full`).
@@ -12,24 +12,21 @@ import type { Block, Text } from "./ir.js";
 import { type Label, labelOf } from "./sense.js";
 import { type Ctx, type Obj, columnTable, isBoolArray, isMatrix, isNumArray, isObj, isPName, isScalar, isStrArray, namedMatrix, namesByLength, NAME_ARRAYS, sameArray, scalarText } from "./shape.js";
 import { isMarkedData, markData } from "../internal/dataMark.js";
+import { RATIO_MEASURES } from "./exponentiation.js";
+import { matrixNames, rowSets } from "./rows.js";
 import type { DataDrop, DataDropReason, DataUsage, DataUsageUnit } from "../internal/dataUsage.js";
 
 type TableBlock = Extract<Block, { type: "table" }>;
 
 /** Names of properties that only label others (shown through them) */
 const LABEL_KEYS = new Set([...NAME_ARRAYS, "statisticName", "parameterName", "nullValueName", "colNames", "columnNames"]);
-// A vector is a column of a table only when it has one entry per row of it: vectors of one length are not otherwise
-// related. These are indexed by something their meaning fixes, whatever the names of that length: the two limits of an
-// interval, the two log-likelihoods or coefficients of the intercept-only and the fitted model (coxph, survreg), the
-// numbers of the two degrees of freedom of a test, lda's singular value of each discriminant, lists of the model's
-// variables (naiveBayes' predictors, lm's variables) and, unless the names are the groups', the counts and priors of
-// the classes. A name that starts with "_" is internal: never a column, and shown only with `full`.
-const NOT_PER_ROW = new Set(["confInt", "ci", "loglik", "logLik", "icoef", "QMdf", "svd", "variables", "predictors", "termLabels"]);
-const PER_GROUP = new Set(["counts", "prior"]);
-const GROUP_NAMES = new Set(["levels", "groups", "names", "labels", "rowNames", "values", "strata"]);
+// (a name that starts with "_" is internal: never a column, and shown only with `full`)
 const internal = (k: string): boolean => k.startsWith("_");
 /** Pairs that hold the same scalar under two names (the second is not shown when it equals the first) */
 const ALIASES: Readonly<Record<string, string>> = { stdError: "stdErr", stdErr: "stdError", PVAL: "pValue", STATISTIC: "statistic", nObs: "nobs", AIC: "aic", BIC: "bic", logLik: "loglik", pAdjusted: "pAdj" };
+/** Whether two properties are one quantity under two names (se and stdError, z and zValue) */
+const canonical = (k: string): string => k.toLowerCase().replace(/\.f$/, "").replace(/error$/, "err").replace(/^stderr$/, "se").replace(/^(?:p|z|t)val(?:ue)?$/, (m) => m[0]!).replace(/^padj(?:usted)?$/, "padj");
+const synonyms = (a: string, b: string): boolean => ALIASES[a] === b || ALIASES[b] === a || canonical(a) === canonical(b);
 /** Lists of sentences shown as lists */
 export const LIST_KEYS = new Set(["warnings", "messages", "notes"]);
 /** Vectors shown on one line up to this length; tables up to `MAX_ROWS` rows (more with `full`) */
@@ -58,12 +55,11 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const lists: Block[] = [];
   const hidden: string[] = [];
   const shownScalars = new Map<string, unknown>();
-  const shownArrays: ArrayLike<number>[] = [];
+  const shownArrays: { k: string; v: ArrayLike<number> }[] = [];
   const done = new Set<string>(used);
   // (the keys of the user's data, and of a Map such as split()'s groups, are its names: shown as they are, and no
   // column of it names the others; 1.44.2)
   const dataNames = isMarkedData(x);
-  const names = dataNames ? new Map<number, { key: string; names: string[] }>() : namesByLength(x);
   // (a property with more than one sense is labelled by the one meant, src/format/sense.ts)
   const key = (k: string): Label => (dataNames ? { label: k } : labelOf(x, k));
   const name = (k: string): Text => (dataNames ? k : key(k));
@@ -72,7 +68,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const room = (n: number): boolean => showAll || n <= MAX_ROWS;
 
   // Lists of sentences (warnings, messages, notes)
-  for (const k of LIST_KEYS) {
+  for (const k of dataNames ? [] : LIST_KEYS) {
     if (done.has(k)) continue;
     const v = x[k];
     done.add(k);
@@ -83,7 +79,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   }
   // The rows a fit left out for a missing value (its field naAction, 1.43.0): one line, as R's naprint in summaries
   let naLine: Block | undefined;
-  if (!done.has("naAction")) {
+  if (!dataNames && !done.has("naAction")) {
     done.add("naAction");
     const na = x.naAction as { omitted?: unknown } | undefined;
     const k = Array.isArray(na?.omitted) ? na.omitted.length : 0;
@@ -91,48 +87,53 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   }
   // The counts of the observations used and left out (the field dataUsage, 1.46.0) are a known field: not shown as a
   // generic field (their own line, usageLine, is added by the walk for the result at the top)
-  done.add("dataUsage");
+  if (!dataNames) done.add("dataUsage");
   // (the fields of state that later functions use, src/internal/fitState.ts, are not shown)
-  const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || LABEL_KEYS.has(k) && isStrArray(v) || STATE_FIELDS.has(k);
+  const skip = (k: string, v: unknown): boolean => done.has(k) || v === undefined || v === null || typeof v === "function" || (!dataNames && ((LABEL_KEYS.has(k) && isStrArray(v)) || STATE_FIELDS.has(k)));
   const restricted = (k: string): boolean => (g.only !== undefined && !showAll && !g.only.has(k)) || (!dataNames && !showAll && internal(k));
-  const column = (k: string, n: number): boolean => dataNames || (!internal(k) && !NOT_PER_ROW.has(k) && (!PER_GROUP.has(k) || names.get(n) === undefined || GROUP_NAMES.has(names.get(n)!.key)));
 
-  // Parallel columns: vectors of one length make one table (with the names of that length, or three or more vectors)
+  // Parallel columns: the vectors of one length that belong to the same rows (rows.ts) make one table (with the names of
+  // the rows, or three or more vectors); the columns of the user's data all belong together
+  // (clogit, crr and coxph's array form: the limits are those of exp(coef), and stand beside it in a table of their own,
+  // not beside the coefficients; one coefficient has its tables too)
+  const nExp = !dataNames && isObj(x.logtest) && isNumArray(x.coefficients) && isNumArray(x.lower) && isNumArray(x.upper) ? x.coefficients.length : 0;
   const byLength = new Map<number, string[]>();
   for (const [k, v] of Object.entries(x)) {
     if (skip(k, v) || restricted(k)) continue;
     if ((isNumArray(v) && !isMatrix(v)) || isStrArray(v) || isBoolArray(v)) {
       const n = (v as ArrayLike<unknown>).length;
-      if (n >= 2 && column(k, n)) byLength.set(n, [...(byLength.get(n) ?? []), k]);
+      if (n >= (nExp === 1 ? 1 : 2) && (dataNames || !internal(k))) byLength.set(n, [...(byLength.get(n) ?? []), k]);
     }
   }
-  for (const [n, keys0] of byLength) {
-    const nm = names.get(n);
-    // the same values under two names (se and stdError) once
-    const keys: string[] = [];
-    for (const k of keys0) {
-      const v = x[k];
-      if (isNumArray(v) && keys.some((j) => isNumArray(x[j]) && sameArray(x[j] as ArrayLike<number>, v))) {
-        done.add(k);
+  for (const [n, vectors] of byLength) {
+    for (const { keys: keys0, names } of dataNames ? [{ keys: vectors, names: undefined }] : rowSets(x, vectors, n)) {
+      // the same values under two names (se and stdError) once
+      // (two quantities that happen to be equal, as the common and the random weights without heterogeneity, are both shown)
+      const keys: string[] = [];
+      const twice: string[] = [];
+      for (const k of keys0) {
+        const v = x[k];
+        const same = isNumArray(v) && keys.some((j) => synonyms(j, k) && isNumArray(x[j]) && sameArray(x[j] as ArrayLike<number>, v));
+        (same ? twice : keys).push(k);
+      }
+      const numeric = keys.filter((k) => isNumArray(x[k]));
+      // (without names, two numeric vectors make a table when one holds p-values, or when a vector names the rows, as
+      // rma.mv's s.names beside sigma2 and s.nlevels)
+      const related = keys.some((k) => (isStrArray(x[k]) && /names$/i.test(k)) || (numeric.includes(k) && isPValueName(x, k)));
+      if (numeric.length === 0 || (names === undefined && numeric.length < (related ? 2 : 3)) || (n === 1 && !keys.includes("lower"))) continue;
+      for (const k of keys0) done.add(k);
+      if ((g.depth > 0 && !showAll) || !room(n) || (g.brief && names === undefined && !showAll)) {
+        hidden.push(...keys);
         continue;
       }
-      keys.push(k);
+      if (n === nExp && keys.includes("lower") && keys.includes("upper")) {
+        const limits = new Set(["lower", "upper", "expCoef"]);
+        tables.push(columnsBlock(x, keys.filter((k) => !limits.has(k)), n, names, ctx));
+        tables.push(columnsBlock({ ...x, expCoef: x.expCoef ?? Array.from(x.coefficients as ArrayLike<number>, Math.exp) }, ["expCoef", "lower", "upper"], n, names, ctx));
+        continue;
+      }
+      tables.push(columnsBlock(x, keys, n, names, ctx));
     }
-    const numeric = keys.filter((k) => isNumArray(x[k]));
-    // (without names of that length, two numeric vectors are related when one holds p-values, or when a vector names
-    // the rows, as rma.mv's s.names beside sigma2 and s.nlevels)
-    const related = keys.some((k) => (isStrArray(x[k]) && /names$/i.test(k)) || (numeric.includes(k) && isPValueName(x, k)));
-    if (numeric.length === 0 || (nm === undefined && numeric.length < (related ? 2 : 3))) continue;
-    for (const k of keys) done.add(k);
-    if (g.depth > 0 && !showAll) {
-      hidden.push(...keys);
-      continue;
-    }
-    if (!room(n) || (g.brief && nm === undefined && !showAll)) {
-      hidden.push(...keys);
-      continue;
-    }
-    tables.push(columnsBlock(x, keys, n, nm?.names, ctx));
   }
 
   for (const [k, v0] of Object.entries(x)) {
@@ -143,10 +144,10 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       continue;
     }
     try {
-      const v = v0 instanceof Map ? markData(Object.fromEntries(v0)) : v0 instanceof Set ? Array.from(v0) : v0;
+      let v = v0 instanceof Map ? markData(Object.fromEntries(v0)) : v0 instanceof Set ? Array.from(v0) : v0;
       // scalars
       if (isScalar(v) || typeof v === "bigint") {
-        const alias = ALIASES[k];
+        const alias = dataNames ? undefined : ALIASES[k];
         if (alias !== undefined && shownScalars.has(alias) && shownScalars.get(alias) === v) continue;
         if (g.brief && g.depth === 0 && typeof v === "string" && v.length > 80) continue;
         // (the sides of an interval are its limits, not directions: binomCI's and the two-by-two tables' "left", "right")
@@ -163,16 +164,16 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
         const r = v.length;
         const c = v[0]!.length;
         if ((room(r) && c <= 12 && !g.brief) || showAll) {
-          const rn = explicitNames(x, "rowNames", r) ?? names.get(r)?.names;
-          const cn = explicitNames(x, "colNames", c) ?? (r === c ? rn : undefined) ?? names.get(c)?.names;
+          const rn = dataNames ? undefined : explicitNames(x, "rowNames", r) ?? matrixNames(x, k, r, "rows");
+          const cn = dataNames ? undefined : explicitNames(x, "colNames", c) ?? matrixNames(x, k, c, "columns");
           tables.push(titled(matrixBlock(v, rn, cn, ctx, key(k))));
         } else hidden.push(k);
         continue;
       }
       // vectors not in a table of parallel columns
       if (isNumArray(v)) {
-        if (shownArrays.some((a) => sameArray(a, v))) continue;
-        shownArrays.push(v);
+        if (shownArrays.some((a) => synonyms(a.k, k) && sameArray(a.v, v))) continue;
+        shownArrays.push({ k, v });
         if ((v.length <= SHORT && !(g.brief && v.length > 4)) || showAll) fields.push({ label: name(k), value: Array.from(v, ctx.num).join(", ") });
         else hidden.push(k);
         continue;
@@ -188,12 +189,14 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
         else hidden.push(k);
         continue;
       }
+      if (isObj(v0) && namedByUser(x, k)) markData(v = { ...v0 });
       if (isObj(v)) {
         if (ctx.seen.has(v)) {
           fields.push({ label: name(k), value: "<circular>" });
           continue;
         }
-        const t0 = objectTable(v, ctx, key(k));
+        // (betareg's coefficients: those of the mean and those of the precision, of different terms)
+        const t0 = k === "coefficients" && !dataNames && x.meanNames !== undefined ? undefined : objectTable(v, ctx, key(k));
         const t = t0 === undefined ? undefined : titled(t0);
         if (t !== undefined) {
           if ((room(t.cells.length) && (!g.brief || t.cells.length <= 8) && (g.depth === 0 || showAll)) || showAll) tables.push(t);
@@ -230,6 +233,12 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   if (hidden.length > 0 && g.depth === 0) blocks.push({ type: "note", developer: true, text: `Not shown: ${hidden.join(", ")} (format(x, { full: true }) shows them)` });
   return blocks;
 }
+
+// Properties whose own keys are the names of coefficients, variables or groups of the user's model, not properties of
+// the result: rq's, rlm's and polr's coefficients, clm's alpha, beta and zeta, the levels of each factor, ...
+const NAMED_BY_USER = new Set(["coefficients", "alpha", "beta", "zeta", "factorLevels", "xlevels", "contrasts"]);
+/** Whether the keys of property k of x are the user's names (betareg's coefficients are { mean, precision }) */
+const namedByUser = (x: Obj, k: string): boolean => (NAMED_BY_USER.has(k) && x.meanNames === undefined) || (k === "coef" && isStrArray(x.free));
 
 /** The message keys of the units of dataUsage (with "1" for one unit) */
 const UNIT_KEYS: Readonly<Record<DataUsageUnit, string>> = {
@@ -335,6 +344,9 @@ function probabilities(v: unknown): boolean {
   return Array.from(v as ArrayLike<unknown>).every((y) => typeof y !== "number" || Number.isNaN(y) || (y >= 0 && y <= 1));
 }
 
+/** netmeta with its estimates shown as ratios (`sm` "OR"): the contrasts of the data beside them stay on the log scale */
+const logRatios = (x: Obj): boolean => typeof x.sm === "string" && RATIO_MEASURES.has(x.sm) && isObj(x["TE.common"]);
+
 /** A table of parallel columns */
 export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowNames: string[] | undefined, ctx: Ctx, title?: Text): TableBlock {
   // (the user's data shows its own names: a column "df" or "p" is neither translated nor printed as a p-value)
@@ -344,7 +356,7 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
   return {
     type: "table",
     ...(title !== undefined && { title }),
-    columns: keys.map((k): Text => (data ? k : labelOf(x, k))),
+    columns: keys.map((k): Text => (data ? k : k === "TE" && logRatios(x) ? { term: `ln${x.sm as string}` } : labelOf(x, k))),
     rowNames: rowNames ?? Array.from({ length: n }, (_, i) => String(i + 1)),
     cells: Array.from({ length: n }, (_, i) => cols.map((c) => (blank && missingCell(c.v[i]) ? "" : cell(c.v[i], ctx, c.p)))),
   };
@@ -352,8 +364,10 @@ export function columnsBlock(x: Obj, keys: readonly string[], n: number, rowName
 
 export function matrixBlock(v: readonly ArrayLike<number>[], rowNames: readonly string[] | undefined, colNames: readonly string[] | undefined, ctx: Ctx, title?: string | Label): TableBlock {
   const c = v[0]!.length;
-  // (a matrix named as p-values, all in [0, 1]: kalmanLike's P is a covariance, 1.44.2)
-  const p = title !== undefined && isPName(typeof title === "string" ? title : title.label) && v.every(probabilities);
+  // (a matrix named as p-values, all in [0, 1])
+  // (a matrix "P" is a permutation, or kalmanLike's covariance, never p-values)
+  const name = typeof title === "string" ? title : title?.label;
+  const p = name !== undefined && name !== "P" && isPName(name) && v.every(probabilities);
   // (an analysis-of-variance table as a named matrix, clmAnova's: its missing cells empty, as R's print.anova)
   const blank = colNames !== undefined && anovaColumns(colNames, v.length);
   return {

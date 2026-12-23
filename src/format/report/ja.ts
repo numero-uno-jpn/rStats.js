@@ -9,6 +9,7 @@ export const messages = {
   forTerm: "{term} では",
   forTermInStratum: "{stratum} の層の {term} では",
   welch: "Welch の {symbol}",
+  oneSided: "片側検定",
   logrank: "ログランク検定: ",
   gRho: "G-rho 検定 (rho = {rho}): ",
   d: "{name} = {value}",

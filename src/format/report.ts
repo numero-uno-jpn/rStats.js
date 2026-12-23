@@ -69,6 +69,11 @@ const isNums = (x: unknown): x is number[] => Array.isArray(x) && x.every(isNum)
 const isStrings = (x: unknown): x is string[] => Array.isArray(x) && x.every((v) => typeof v === "string");
 const get = (x: Obj, key: string): number | undefined => isNum(x[key]) ? x[key] as number : undefined;
 
+/** The template with its placeholders replaced (at once: a name may hold "{level}", or "$&", which replace() reads) */
+const fill = (template: string, values: Record<string, string>): string => template.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
+/** Fits of a conditional logistic regression (clogit): exp(coef) is an odds ratio */
+const isClogit = (x: Obj): boolean => (x.method === "exact" || x.method === "breslow") && isNum(x.wald) && x.linearPredictors === undefined && x.means === undefined;
+
 function number(v: number, digits: number, omitZero = false): string {
   if (Number.isNaN(v)) return "NA";
   if (v === Infinity) return "∞";
@@ -145,6 +150,8 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
     return finish(s, d);
   }
+  // (a one-sided interval, open at one end, shows the side; without an interval it is said)
+  const oneSided = x.alternative === "less" || x.alternative === "greater" ? d.comma + d.oneSided : "";
   if (!isNum(x.statistic) || !Number.isFinite(x.statistic) || typeof x.statisticName !== "string" || !isPValue(x.pValue)) throw new TypeError(d.unsupported);
   const corrName = estimateName;
   const correlation = typeof x.method === "string" && /correlation/i.test(x.method) &&
@@ -155,13 +162,14 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
       " = " + number(x.estimate as number, digits, true);
     s = withP(s, x.pValue, pDigits, d, markdown);
     if (isNums(x.confInt) && x.confInt.length === 2 && !Number.isNaN(x.confInt[0]!) && !Number.isNaN(x.confInt[1]!)) s += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d, true);
+    else s += oneSided;
     return finish(s, d);
   }
   const symbol = statName(x.statisticName, markdown);
   const rawParameters = Array.isArray(x.parameter) ? x.parameter.filter(isNum) : isNum(x.parameter) ? [x.parameter] : [];
   const rawNames = Array.isArray(x.parameterName) ? x.parameterName : [x.parameterName];
   const parametersAreDfs = rawParameters.length > 0 && rawNames.length === rawParameters.length &&
-    rawNames.every((name) => typeof name === "string" && /^(df|df1|df2|num df|denom df|numerator df|denominator df)$/i.test(name));
+    rawParameters.every((v) => !Number.isNaN(v)) && rawNames.every((name) => typeof name === "string" && /^(df|df1|df2|num df|denom df|numerator df|denominator df)$/i.test(name));
   const dfs = parametersAreDfs ? "(" + rawParameters.map(dfNumber).join(", ") + ")" : "";
   const method = typeof x.method === "string" && /welch/i.test(x.method) ? d.welch.replace("{symbol}", symbol) : "";
   let sentence = (method || symbol) + dfs + " = " + number(x.statistic, digits);
@@ -178,7 +186,7 @@ function htest(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
         .replace("{lower}", number(x.confInt[0]!, digits)).replace("{upper}", number(x.confInt[1]!, digits));
       sentence += d.comma + interval;
     } else sentence += d.comma + ciText(x.confInt[0]!, x.confInt[1]!, get(x, "confLevel"), digits, d);
-  }
+  } else sentence += oneSided;
   if (o.effectSize !== undefined && (!isObj(o.effectSize) || (o.effectSize.name !== "Cohens_d" && o.effectSize.name !== "Hedges_g"))) throw new TypeError("report(): an HTest requires a CohensDResult as effectSize");
   const effects = o.effectSize === undefined ? [] : effectText(o.effectSize, digits, markdown, d);
   if (effects.length) sentence += d.comma + effects.join(d.comma);
@@ -205,7 +213,7 @@ function anova(x: Obj, o: ReportOptions, d: Dict, digits: number, pDigits: numbe
     const df2 = residualDf ?? (denominatorCol >= 0 ? row[denominatorCol] : undefined);
     const f = row[fCol], p = row[pCol];
     if (![df1, df2, f].every((v) => isNum(v) && Number.isFinite(v)) || !isPValue(p)) return;
-    let s = (stratum === undefined ? d.forTerm : d.forTermInStratum.replace("{stratum}", stratum)).replace("{term}", term) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2!) + ") = " + number(f!, digits);
+    let s = fill(stratum === undefined ? d.forTerm : d.forTermInStratum, { stratum: stratum ?? "", term }) + statName("F", markdown) + "(" + dfNumber(df1!) + ", " + dfNumber(df2!) + ") = " + number(f!, digits);
     s = withP(s, p!, pDigits, d, markdown);
     if (o.effectSize !== undefined && isObj(o.effectSize) && isStrings(o.effectSize.colNames) &&
         isStrings(o.effectSize.rowNames) && Array.isArray(o.effectSize.table)) {
@@ -286,7 +294,7 @@ function regression(x: Obj, d: Dict, digits: number, pDigits: number, markdown: 
   if (!valid.length) throw new TypeError(d.unsupported);
   return valid.map((i) => {
     const name = names[i]!;
-    let s = d.regression.replace("{term}", name) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
+    let s = fill(d.regression, { term: name }) + italic("b", markdown) + " = " + number(estimates[i]!, digits) +
       d.comma + "SE = " + number(ses[i]!, digits) + d.comma +
       statName(kind, markdown) + (kind === "t" && df !== undefined ? "(" + dfNumber(df) + ")" : "") + " = " + number(stats[i]!, digits);
     s = withP(s, ps[i]!, pDigits, d, markdown);
@@ -337,7 +345,7 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
   if (!valid.length) throw new TypeError(d.unsupported);
   return valid.map((i) => {
     const name = names[i]!;
-    let s = d.regression.replace("{term}", name) + "HR = " + number(Math.exp(coef[i]!), digits);
+    let s = fill(d.regression, { term: name }) + (isClogit(x) ? "OR = " : "HR = ") + number(Math.exp(coef[i]!), digits);
     if (!Number.isNaN(lo[i]!) && !Number.isNaN(hi[i]!)) s += d.comma + ciText(lo[i]!, hi[i]!, get(x, "confLevel"), digits, d);
     s += d.comma + statName("z", markdown) + " = " + number(z[i]!, digits);
     return finish(withP(s, p[i]!, pDigits, d, markdown), d);

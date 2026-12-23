@@ -173,6 +173,7 @@ const labels: Record<string, string> = {
   stress: "ストレス",
   ddf: "分母の自由度",
   QM: "QM",
+  QMF: "QM (F)",
   QMp: "QM の p 値",
   QE: "QE",
   QEp: "QE の p 値",

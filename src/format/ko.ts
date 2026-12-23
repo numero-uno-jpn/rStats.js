@@ -168,6 +168,7 @@ const labels: Record<string, string> = {
   par: "모수",
   dist: "거리",
   QM: "QM",
+  QMF: "QM (F)",
   QMp: "QM의 p 값",
   QE: "QE",
   QEp: "QE의 p 값",

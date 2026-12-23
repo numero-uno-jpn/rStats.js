@@ -16,6 +16,9 @@ const sameValues = (a: unknown, b: unknown): boolean => {
 /** What a p-value stands beside: its test statistic, or the estimate or interval it is about */
 const TESTED = ["statistic", "statisticName", "z", "t", "f", "F", "chisq", "Chisq", "stat", "tValue", "zValue", "estimate", "effect", "ci", "confInt", "wald", "F.ratio", "t.ratio", "z.ratio", "W", "Q", "lrt", "LRT", "deltaDeviance"];
 
+/** Whether the coefficients of a metafor model are compared with a t distribution (robust's always are) */
+const tTests = (x: Obj): boolean => x.test === "t" || x.test === "knha" || (x["cluster.sizes"] !== undefined && x.ddf !== undefined);
+
 const SENSES: Readonly<Record<string, (v: unknown, x: Obj) => string | undefined>> = {
   // (the seasonal period of holtWinters, stl and stlm, a number beside the series' values; modes' is how often its
   // `value` occurs, and paretoChart's frequencies are a vector)
@@ -37,6 +40,11 @@ const SENSES: Readonly<Record<string, (v: unknown, x: Obj) => string | undefined
     const other = x.pValue ?? x.pval ?? x["p.value"];
     return (other === undefined ? TESTED.some((k) => x[k] !== undefined) : sameValues(v, other)) ? undefined : "symbolP";
   },
+  // (rma.mv, rma.glmm and robust with t tests: the statistics are t, and the omnibus test's is an F)
+  zval: (_, x) => (tTests(x) ? "tval" : undefined),
+  QM: (_, x) => (tTests(x) ? "QMF" : undefined),
+  // (cohensD's `ci` is the level of its interval ciLow, ciHigh)
+  ci: (v) => (typeof v === "number" ? "confLevel" : undefined),
   // (clm's zeta are the coefficients of its scale; polr's are its thresholds)
   zeta: (_, x) => (typeof x.threshold === "string" ? "scaleCoefficients" : undefined),
   // (lmerStep's table of the fixed effects; rmaMv's fixed says which components were fixed)
