@@ -2443,7 +2443,8 @@
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
         "models.lm.complete-loss-accuracy-modulus",
-        "models.splines.outside-boundary-knots"
+        "models.splines.outside-boundary-knots",
+        "models.warning.prefixed"
       ],
       "runtime": [],
       "noWarnings": false
@@ -4177,6 +4178,8 @@
     "drop1": {
       "static": [
         "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
         "models.glm-family.noninteger-binomial-counts",
@@ -4184,7 +4187,10 @@
         "models.glm.no-informative-observations",
         "models.glm.nonfinite-coefficients-iteration",
         "models.glm.zero-weight-dispersion",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
         "models.lm.perfect-fit",
+        "models.splines.outside-boundary-knots",
         "models.step.drop1-quasi-family",
         "models.step.perfect-fit-selection",
         "optim.glm-fit.non-convergence",
@@ -6700,6 +6706,8 @@
     "mediationMonteCarlo": {
       "static": [
         "meta.nan-produced",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
         "models.glm.zero-weight-dispersion"
       ],
       "runtime": [],
@@ -7817,7 +7825,8 @@
     },
     "pairwisePropTest": {
       "static": [
-        "htest.chisq.approximation-may-be-incorrect"
+        "htest.chisq.approximation-may-be-incorrect",
+        "models.warning.prefixed"
       ],
       "runtime": [
         "htest.chisq.approximation-may-be-incorrect"
@@ -10309,6 +10318,8 @@
     "sobelTest": {
       "static": [
         "meta.nan-produced",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
         "models.glm.zero-weight-dispersion"
       ],
       "runtime": [],
@@ -11320,9 +11331,11 @@
       "noWarnings": false
     },
     "TukeyHSD": {
-      "static": [],
+      "static": [
+        "models.warning.prefixed"
+      ],
       "runtime": [],
-      "noWarnings": true
+      "noWarnings": false
     },
     "tukeySmooth": {
       "static": [],

@@ -1838,6 +1838,8 @@
       "test/fitState.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-emm.test.ts",
+      "test/fix1492-review-emm.test.ts",
+      "test/fix1492-review-formula.test.ts",
       "test/fix1492-surv2-clm.test.ts",
       "test/fix1492-surv2-emmord.test.ts",
       "test/formatAnova1451.test.ts",

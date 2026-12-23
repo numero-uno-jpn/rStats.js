@@ -508,6 +508,34 @@
         }
       },
       {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.glm.zero-weight-dispersion",
         "when": "some observations have zero weight while the dispersion is estimated from residuals",
         "message": "observations with zero weight not used for calculating dispersion",
@@ -654,7 +682,7 @@
         "See {@link MediationMonteCarloResult}."
       ],
       "throws": [
-        "RangeError if a model lacks the coefficients or `confLevel` is outside (0, 1)."
+        "RangeError if a model lacks the coefficients, `confLevel` is outside (0, 1), or the outcome model has an\ninteraction of the treatment and the mediator (use {@link mediate})."
       ]
     },
     "provenance": {
@@ -664,6 +692,7 @@
   "verification": {
     "tests": [
       "test/edge116117Third.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/mediationProcedures.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

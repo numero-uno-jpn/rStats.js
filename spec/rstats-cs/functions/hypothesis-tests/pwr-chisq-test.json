@@ -691,6 +691,7 @@
     "tests": [
       "test/degenerate134d-pwr.test.ts",
       "test/fix1492-htest-power.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-Bpwr.test.ts",
       "test/pwr.test.ts",
       "test/review33.test.ts"
