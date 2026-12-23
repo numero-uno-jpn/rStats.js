@@ -23,8 +23,11 @@ describe("loess: right wherever 1.49.1 was (LA1)", () => {
           return e.growth <= 100 && !off.includes(i) && !(Math.abs(values[i]! - e.value) <= 0.01 * range) ? [{ name: c.name, x0, got: values[i], exact: e.value }] : [];
         });
         expect(wrong).toEqual([]);
-        // the values of 1.49.1 themselves
-        first?.forEach((v, i) => expect(values[i]! / v).toBeCloseTo(1, 11));
+        // the values of 1.49.1 themselves, or nearer to the local fit (block Q12: beside the largest values of skewed x)
+        first?.forEach((v, i) => {
+          const e = exactLocal(c, c.x[i]!).value;
+          if (Math.abs(values[i]! - e) >= Math.abs(v - e)) expect(values[i]! / v).toBeCloseTo(1, 11);
+        });
       }
     });
   }
