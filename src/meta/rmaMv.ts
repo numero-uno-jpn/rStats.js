@@ -1595,9 +1595,18 @@ function rangeSearch(model: MvModel, term: InnerTerm, at: number, free: readonly
   // (towards infinity as long as it rises)
   for (let i = grid.length; i < 70 && best[i - 1] !== undefined && best[i - 1]!.ll > (best[i - 2]?.ll ?? -Infinity) + 1e-7; i++) { grid.push(3 * grid[i - 1]!); best.push(undefined); visit(i, [best[i - 1]]); }
   if (!large) for (let i = grid.length - 2; i >= 0; i--) visit(i, [best[i + 1]]);
-  const values = best.map((z) => z?.ll ?? -Infinity), high = maxOf(values);
-  return peaks(values).filter((i) => values[i]! > high - (large ? 0.5 : 2)).sort((a, b) => values[b]! - values[a]!).slice(0, large ? 2 : 4)
-    .map((i) => refine(best[i]!, grid[i - 1] ?? 0, grid[i + 1] ?? 3 * grid[i]!));
+  const values = best.map((z) => z?.ll ?? -Infinity), high = maxOf(values), lowest = high - (large ? 0.5 : 2);
+  const tops = peaks(values).map((i) => ({ point: best[i]!, a: grid[i - 1] ?? 0, b: grid[i + 1] ?? 3 * grid[i]! }));
+  // (a kink can stand above the points of the grid on both sides)
+  if (term.struct === "SPLIN" || term.struct === "SPSPH") for (let i = 1; i < grid.length - 1; i++) {
+    const all = distances.filter((d) => d > grid[i]! && d < grid[i + 1]!), inner = all.filter((_, q) => q % Math.ceil(all.length / 30) === 0), sides = [best[i], best[i + 1]].flatMap((z) => (z === undefined ? [] : [z.theta]));
+    const there = inner.map((d) => Math.max(...sides.map((z) => ll(z.map((v, q) => (q === at ? d : v))))));
+    for (const q of peaks(there).sort((x, y) => there[y]! - there[x]!).slice(0, 2)) {
+      const point = there[q]! > lowest - 1 ? besideRange(sides, inner[q]!, 4) : undefined;
+      if (point !== undefined && point.ll > Math.max(values[i]!, values[i + 1]!)) tops.push({ point, a: grid[i]!, b: grid[i + 1]! });
+    }
+  }
+  return tops.filter((z) => z.point.ll > lowest).sort((x, y) => y.point.ll - x.point.ll).slice(0, large ? 2 : 5).map(({ point, a, b }) => refine(point, a, b));
 }
 
 /** Whether a term with 3 or more free correlations has a singular matrix or a variance of 0 at the components `ps` */
@@ -1986,7 +1995,16 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   };
   // the maximum over each range, sought where `all` over the whole of it, else near the points given
   const overRanges = (from: readonly number[][], all: boolean): void => {
-    let points = from.map((theta) => ({ theta, ll: model.logLikelihood(theta) }));
+    const found = (theta: number[]): Found => ({ theta, ll: model.logLikelihood(theta) });
+    let points = from.map(found);
+    // (beside other terms there are several maxima at one range too: the best of starts with each range, more of the variance
+    // in one term or the other, and correlations of 0 or more)
+    if (all && free.length > 2) for (const { param, values } of rangeStarts) {
+      const at = freeIndex(param), term = params[param]!.term;
+      const starts = values.flatMap((r) => [[1, 1], [0.25, 0.25], [1, 0.05], [0.05, 1]].flatMap(([own, other]) => [0, 0.6].map((rho) =>
+        found(possible(free.map((s, i) => (i === at ? r : !isRho(s) ? total * (s.term === term ? own! : other!) : !Number.isFinite(s.upper) ? opt!.theta[i]! : rho)))))));
+      points.push(...starts.sort((a, b) => b.ll - a.ll).slice(0, matrices ? 5 : 16).flatMap((z) => climbAt(at)(z.theta, 0, Infinity, 25) ?? []));
+    }
     for (let round = 0; round < (spatialAt.length > 1 ? 3 : 1); round++) {
       const before = opt?.cur.ll ?? -Infinity;
       for (const i of spatialAt) for (const { theta, ll } of (points = rangeSearch(model, innerTerms[free[i]!.term]!, i, free, points, validG, all, climbAt(i)))) {
