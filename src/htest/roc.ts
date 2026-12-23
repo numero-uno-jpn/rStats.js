@@ -460,7 +460,7 @@ export function roc(
   options: RocOptions = {},
 ): RocResult {
   if (isOptionsObject(x)) checkOptions(x, ROC_KEYS_0, "roc"); // generated: option-keys.mjs
-  if (typeof y !== "object" && y !== undefined) notOptions(y, options, "roc", ["levels: ...","direction","naRm"], "predictor or data or options"); // generated: option-keys.mjs
+  if (typeof y !== "object" && y !== undefined) y = notOptions(y, arguments, "roc", ["levels: ...","direction","naRm"], "predictor or data or options"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "roc", ["levels: ...","direction","naRm"]); // generated: option-keys.mjs
   checkOptions(options, ROC_KEYS_1, "roc"); // generated: option-keys.mjs

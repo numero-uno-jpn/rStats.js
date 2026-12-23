@@ -379,7 +379,7 @@ export function frdAllPairsConoverTest(
   b?: readonly GroupLabel[],
   c?: ConoverTestOptions,
 ): PMCMRResult {
-  if (typeof a !== "object" && a !== undefined) notOptions(a, b, "frdAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."], "options or groups"); // generated: option-keys.mjs
+  if (typeof a !== "object" && a !== undefined) a = notOptions(a, arguments, "frdAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."], "options or groups"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptions(a, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptionChoice(a, "pAdjustMethod", FRD_ALL_PAIRS_CONOVER_TEST_P_ADJUST_METHOD_VALUES, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   if (typeof c !== "object" && c !== undefined) c = notOptions(c, arguments[4], "frdAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
@@ -490,7 +490,7 @@ export function frdManyOneNemenyiTest(
   b?: readonly GroupLabel[],
   c?: FrdManyOneNemenyiTestOptions,
 ): PMCMRResult {
-  if (typeof a !== "object" && a !== undefined) notOptions(a, b, "frdManyOneNemenyiTest", ["alternative: ...","alternative","alternative: ..."], "options or groups"); // generated: option-keys.mjs
+  if (typeof a !== "object" && a !== undefined) a = notOptions(a, arguments, "frdManyOneNemenyiTest", ["alternative: ...","alternative","alternative: ..."], "options or groups"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptions(a, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   if (isOptionsObject(a)) checkOptionChoice(a, "alternative", FRD_MANY_ONE_NEMENYI_TEST_ALTERNATIVE_VALUES, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   if (typeof c !== "object" && c !== undefined) c = notOptions(c, arguments[4], "frdManyOneNemenyiTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs

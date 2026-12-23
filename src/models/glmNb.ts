@@ -53,7 +53,7 @@ const EPS = Number.EPSILON;
  * @category Generalized linear models
  */
 export function negativeBinomial(theta: number, link?: GlmLink): GlmFamilySpec {
-  if (typeof link === "number" || typeof link === "boolean") notOptions(link, arguments, "negativeBinomial", ["power","power: ...","power: ..."], "link"); // generated: option-keys.mjs
+  if (typeof link === "number" || typeof link === "boolean") link = notOptions(link, arguments, "negativeBinomial", ["power","power: ...","power: ..."], "link"); // generated: option-keys.mjs
   checkOptions(link, NEGATIVE_BINOMIAL_KEYS, "negativeBinomial"); // generated: option-keys.mjs
   theta = naNumber(theta); // generated: na-normalize.mjs
   if (!(theta > 0)) throw new RangeError("'theta' must be positive");
