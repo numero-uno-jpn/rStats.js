@@ -1,0 +1,4 @@
+import {L,N,O,M,js,t,u,z,seed} from "./common.mjs";
+seed(12345);const n=200;const X=Array.from({length:n},()=>u()<.5?1:0),C=X.map(()=>2+.5*z()),G=X.map(()=>z()),M0=X.map((x,i)=>1+x+C[i]+.5*z());const Y=X.map((x,i)=>x+.5*(M0[i]-C[i])+.8*x*M0[i]+z()*.3+G[i]*.2*M0[i]);
+const f=(m,fy,kx,kg,fm="I(M - C) ~ X + C")=>t(()=>{const d={X:X.map(v=>v+kx),G:G.map(v=>v+kg),Y,C,M:M0};const s=m.sobelTest(m.lm(fm,d),m.lm(fy,d),{treat:"X",mediator:"I(M - C)"});return s.ab.toFixed(5)+" p "+s.p.toExponential(2)}).slice(0,75);
+for(const [fy,fm] of [["Y ~ X + C + I(M - C) + X:M"],["Y ~ X + C + I(M - C) + I(X * M)"],["Y ~ X + C + G + I(M - C) + M:G"],["Y ~ X + C + G + I(M - C) + I(M * G)"],["Y ~ X + I(M - C) + X:M","I(M - C) ~ X"]])for(const [k,m]of Object.entries(L))console.log(fy,k,"X 0/1:",f(m,fy,0,0,fm),"| X 1/2:",f(m,fy,1,0,fm),"| G+3:",f(m,fy,0,3,fm));

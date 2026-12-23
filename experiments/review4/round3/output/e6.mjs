@@ -1,0 +1,3 @@
+import {N,M,js,t,u,z} from "./common.mjs";
+const n=8000;const G={norm:()=>z(),logn1:()=>Math.exp(z()),logn3:()=>Math.exp(3*z()),exp:()=>-Math.log(u()),unif:()=>1+u(),shift:()=>10+z(),round:()=>Math.round(Math.exp(z())*100)/100+.01,round3:()=>Math.round(Math.exp(z())*1000)/1000+.001,cauchyabs:()=>Math.abs(z()/z()),neg:()=>-Math.exp(z()),two:()=>u()<.5?1:1+u()*1e-3};
+for(const [k,g] of Object.entries(G))for(const alt of ["two.sided","less"]){if(alt==="less"&&k!=="logn1")continue;const x=Array.from({length:n},()=>1.1*g()),y=Array.from({length:n},g);const a=Date.now();const r=t(()=>N.ansariTest(x,y,{confInt:true,alternative:alt}));console.log(k,alt,((Date.now()-a)/1000).toFixed(1)+"s",js(r.confInt),r.estimate,js(r.warnings),Math.round(process.memoryUsage().rss/1e6)+"MB")}
