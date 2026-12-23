@@ -116,6 +116,8 @@ const KNOWN: KnownFuzz[] = [
   // the exact p-value is not available there (three groups, censoring) and summary's permutation p-value with mu other
   // than 0 is R's other statistic
   { fn: "free1way", when: (c) => c.opts.exact === true && nums(c.opts.mu).some((v) => v !== 0) && c.r.error === undefined && compareCall({ ...c.r, value: { ...(c.r.value as object), pExact: undefined } }, () => { const v = CALLS.free1way!.call(c.input, c.opts); return { ...v, pExact: undefined }; }).every((d) => d.startsWith("pExact")), reason: "D0942: the permutation statistic at mu other than 0 differs from R's (the fit agrees; only summary's permutation p-value differs)" },
+  // (1.49.2) mu other than 0: the residuals are not exchangeable, so no exact or Monte Carlo p-value
+  { fn: "free1way", when: (c) => nums(c.opts.mu).some((v) => v !== 0) && c.r.error === undefined && (tryFit(c)?.warnings.some((w) => /not exchangeable/.test(w)) ?? false) && compareCall({ ...c.r, warnings: c.r.warnings.filter((w) => !/optimisation|NA\/NaN/.test(w)) }, () => { const v = CALLS.free1way!.call(c.input, c.opts); return { ...v, pExact: (c.r.value as Any).pExact, warnings: (v.warnings as string[]).filter((w) => !/not exchangeable/.test(w)) }; }).length === 0, reason: "D0942: at mu other than 0 rStats.js computes no permutation p-value (the residuals are not exchangeable) and warns" },
   // Jeffreys's penalty: rStats.js's penalised log-likelihood is higher than R's (R stopped below the maximum)
   {
     fn: "free1way",

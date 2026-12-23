@@ -204,7 +204,10 @@ export interface SurvfitResult extends NaActionResult {
   events: number[];
   /** Restricted mean survival time per stratum (NaN when rmean is "none"). */
   rmean: number[];
-  /** Standard error of `rmean` per stratum (NaN when rmean is "none"). */
+  /**
+   * Standard error of `rmean` per stratum (NaN when rmean is "none"): Greenwood's, or for a robust curve the
+   * infinitesimal jackknife with the same subjects as `stdErr`.
+   */
   seRmean: number[];
   /** Per stratum: median, lower median limit, upper median limit. */
   median: number[][];
@@ -917,12 +920,58 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
         wideSumAdd(suf,scaleEndpoints?sAt[k]!*(pts[k+1]!-pts[k]!):sAt[k]!*((pts[k+1]!-pts[k]!)/timeScale),pts.length+1);
         fromEnd[k]=wideSumValue(suf);
       }
-      for(let q=0,k=0;q<eventRows.length;q++){const ev=eventRows[q]!;if(ev.t>tau||ev.n<=ev.d)continue;
+      // (areaFrom[q]: the area from the q-th event time to tau, for the event times up to tau, divided by timeScale)
+      const areaFrom:number[]=[];
+      for(let q=0,k=0;q<eventRows.length&&eventRows[q]!.t<=tau;q++){
         while(k+1<pts.length&&pts[k]!<keys[q]!) k++;
-        const A=fromEnd[k]!;
+        areaFrom.push(fromEnd[k]!);
+      }
+      for(let q=0;!robust&&q<areaFrom.length;q++){const ev=eventRows[q]!;if(ev.n<=ev.d)continue;
+        const A=areaFrom[q]!;
         // (one factor at a time where n(n - d) over- or underflows: case weights near 1e200 or 1e-200)
         const den=ev.n*(ev.n-ev.d);
         wideSumAdd(varianceSum,den>=2**-1022&&den<Infinity&&Number.isFinite(A*A*ev.d)?A*A*ev.d/den:(A/ev.n)*(ev.d/(ev.n-ev.d))*A,eventRows.length+1);
+      }
+      // A robust curve: the infinitesimal jackknife of the area, as its standard error at each time (1.49.2; the
+      // Greenwood sum above was kept, which is not robust and shrinks with a common factor of the weights). A subject's
+      // influence on the area is the sum over the event times up to tau of the step its influence on log S (stype 1) or
+      // on -H (stype 2) takes there, times the area from that time on
+      if(robust){
+        // the step at the q-th event time of a row or subject at risk there with `event` events (weighted for a subject
+        // of varying weights, whose `atRisk` is its weight at risk)
+        const stepOf=(q:number):((event:number,atRisk:number)=>number)=>{
+          const ev=eventRows[q]!, h=ev.d/ev.n, A=areaFrom[q]!;
+          if(stype===1) return h<1?(event,atRisk)=>-(event-atRisk*h)/((1-h)*ev.n)*A:()=>0;
+          if(ctype===1) return (event,atRisk)=>-(event-atRisk*h)/ev.n*A;
+          let fd=0,fn=0;
+          for(let k=0;k<ev.e;k++){const a=ev.d/ev.e,den=ev.n-k*a;fd+=(den+ k*a)/(ev.e*den*den);fn-=a/(den*den);}
+          return (event,atRisk)=>-(fd*event+fn*atRisk)*A;
+        };
+        const steps=areaFrom.map((_,q)=>stepOf(q));
+        const add=(influence:number)=>wideSumAdd(varianceSum,influence*influence,robustSubjects.length+1);
+        if(commonRisk){
+          // right-censored rows without id share the steps of the times before their own (O(n + m))
+          const before=[0];
+          for(const step of steps) before.push(before[before.length-1]!+step(0,1));
+          for(let r=0,q=0;r<rows.length;r++){
+            const row=rows[r]!;
+            while(q<steps.length&&eventRows[q]!.t<row.time) q++;
+            add(row.weight*(before[q]!+(q<steps.length&&eventRows[q]!.t===row.time?steps[q]!(row.event?1:0,1):0)));
+          }
+        } else for(const subject of robustSubjects){
+          const ownRows=subjectRows?.get(subject.id), own=ownRows??[subject], weighted=ownRows!==undefined&&varying!.has(subject.id);
+          let influence=0;
+          for(let q=0;q<steps.length;q++){
+            const t=eventRows[q]!.t;
+            let atRisk=0,event=0;
+            for(const row of own){
+              if(row.start<t&&row.time>=t) atRisk=weighted?atRisk+row.weight:1;
+              if(row.time===t&&row.event) event=weighted?event+row.weight:1;
+            }
+            influence+=steps[q]!(event,atRisk);
+          }
+          add(subject.weight*influence);
+        }
       }
     }
     const varianceScaled=wideSumValue(varianceSum);

@@ -41,3 +41,7 @@ In order of work.
 - Tests at the end: 560 test files (those that name a changed function): 10144 passed, 36 skipped, 3 failed: one was a
   TSDoc line of metaSubgroup (taken out, specLocales passes), two are test/fuzzCoverage.test.ts on metagen's factor
   groups, which fail the same way with the src of the base commit 9c4d1c390 (not from this block).
+
+Decided 2026-12-23 (owner's standing rule: faults of R are not imitated): H1 and S2 are applied. S2 leaves five
+comparisons with R (debug144 S9, fuzz135-survival, fuzz1351-tests-surv, survfitCoxph IPW, survival2.fixture) to be
+registered as known differences of seRmean only: block J6.
