@@ -1,18 +1,187 @@
-// The global minimum of lmer's criterion for a model with one scalar random effect, (1 | g) or (0 + x | g). Written for
-// rStats.js (no ported code).
+// The global minimum of the criterion of a linear mixed model over theta: the search that lmer's fit and every point of
+// confintLmer's profiles use, and whether the criterion has a minimum at all. Written for rStats.js (no ported code).
 //
-// With t = theta^2, V = I + t ZZ' and e_i the eigenvalues of ZZ' within the space orthogonal to X, the criterion is
-// A(t) + df B(t) with B = log Σ c_i / (1 + t e_i), c_i >= 0 (the log of the penalised residual sum of squares) and
-// A = Σ log(1 + t e_i) for REML, Σ log(1 + t d_l) over the levels, d_l = z_l'z_l, for ML. A increases and is concave; B
-// decreases and is convex (a sum of log-convex functions is log-convex). Between two values of t the criterion is
-// therefore at least the chord of A plus df times the higher tangent of B, and beyond T at least A(T) + df B(Inf). The
+// The search runs on a normalised structure: the columns of each random-effects term in an orthogonal basis with mean
+// square 1, and X in an orthogonal basis. It is the same for every origin and unit of the covariates, so that what is
+// found does not depend on them.
+
+import { columnBasis, onBases, thetaOnBases, type ColumnBasis } from "./mixedBasis.js";
+import { criterionParts, type PartsAt } from "./mixedCondensed.js";
+import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem } from "./mixedMinimiser.js";
+import type { MixedModelStructure } from "./mixedStructure.js";
+
+/**
+ * What the criterion is minimised under: nothing (the fit), a given residual standard deviation, or a given standard
+ * deviation of one random effect (`row`: that effect as a combination of the columns of the term `term`). The
+ * log-likelihood is then a function of theta alone, sigma being `value` or `value` / |row T|, and the minimisation is
+ * without constraints
+ */
+export type Target = { kind: "sigma"; value: number } | { kind: "sd"; value: number; term: number; row: readonly number[] };
+
+/** A structure on orthogonal bases: see the header. `logScale`: what log det X'V^-1 X loses by the basis of X */
+export interface Normalised {
+  structure: MixedModelStructure;
+  bases: (ColumnBasis | undefined)[];
+  logScale: number;
+}
+
+/** The structure on the bases of its terms and of X (columns dependent to rounding stay as given) */
+export function normalised(s: MixedModelStructure): Normalised {
+  const bases = s.terms.map((t) => columnBasis(t.matrix));
+  const x = s.xColNames.length === 0 ? undefined : columnBasis(s.x);
+  return {
+    structure: { ...onBases(s, bases), ...(x === undefined ? {} : { x: x.q }) },
+    bases,
+    logScale: x === undefined ? 0 : 2 * x.r.reduce((sum, row, k) => sum + Math.log(row[k]!), 0),
+  };
+}
+
+/** theta of the normalised structure from that of the given one */
+export const toNormalised = (s: MixedModelStructure, n: Normalised, theta: readonly number[]): number[] => thetaOnBases(s, n.bases, theta, false);
+/** ... and back */
+export const fromNormalised = (s: MixedModelStructure, n: Normalised, theta: readonly number[]): number[] => thetaOnBases(s, n.bases, theta, true);
+
+/** The criterion (-2 log L, or the REML criterion) of a structure under a target: the value, and the gradient if asked for */
+export type Criterion = (theta: readonly number[], gradient: boolean) => { f: number; g?: number[] } | undefined;
+
+/** The row of theta's block that a target of kind "sd" fixes: r = row' T, by columns of T, and its place in theta */
+function rowOf(s: MixedModelStructure, target: Extract<Target, { kind: "sd" }>, theta: readonly number[]): { r: number[]; place: (i: number, j: number) => number } {
+  const t = s.terms[target.term]!;
+  const nc = t.columns.length;
+  const place = (i: number, j: number): number => t.thetaOffset + j * nc - (j * (j - 1)) / 2 + (i - j);
+  return { place, r: Array.from({ length: nc }, (_, j) => target.row.reduce((sum, w, i) => (i < j ? sum : sum + w * theta[place(i, j)]!), 0)) };
+}
+
+/** The criterion of `s` from its parts */
+export function criterionOf(s: MixedModelStructure, reml: boolean, target?: Target, parts: PartsAt = criterionParts(s, reml)): Criterion {
+  const df = (s.nObs ?? s.y.length) - (reml ? s.xColNames.length : 0);
+  if (target === undefined) {
+    const constant = df * (1 + Math.log((2 * Math.PI) / df));
+    return (theta, gradient) => {
+      const e = parts(theta, gradient ? (prss) => df / prss : undefined);
+      return e === undefined ? undefined : { f: e.a + df * Math.log(e.prss) + constant, ...(e.g === undefined ? {} : { g: e.g }) };
+    };
+  }
+  const v2 = target.value ** 2;
+  if (target.kind === "sigma") {
+    const constant = df * Math.log(2 * Math.PI * v2);
+    return (theta, gradient) => {
+      const e = parts(theta, gradient ? () => 1 / v2 : undefined);
+      return e === undefined ? undefined : { f: e.a + e.prss / v2 + constant, ...(e.g === undefined ? {} : { g: e.g }) };
+    };
+  }
+  return (theta, gradient) => {
+    const { r, place } = rowOf(s, target, theta);
+    const q = r.reduce((sum, v) => sum + v * v, 0);
+    if (!(q > 0)) return undefined;
+    const e = parts(theta, gradient ? () => q / v2 : undefined);
+    if (e === undefined) return undefined;
+    const f = e.a + (e.prss * q) / v2 + df * Math.log((2 * Math.PI * v2) / q);
+    if (e.g === undefined) return { f };
+    const g = e.g.slice();
+    const c = 2 * (e.prss / v2 - df / q);
+    r.forEach((v, j) => target.row.forEach((w, i) => { if (i >= j) g[place(i, j)]! += c * v * w; }));
+    return { f, g };
+  };
+}
+
+// ---------------------------------------------------------------- whether there is a minimum
+
+/** A column (or the response) whose part outside others is below this times its norm lies in their span */
+const IN_SPAN = 1e-9;
+/** The products of the test of the spans beyond which it is not made */
+const SPAN_WORK = 2e9;
+
+/**
+ * How the criterion behaves as variances of random effects grow without end. Let D be the random effects whose variances
+ * grow. The residual sum of squares tends to 0 only if y lies in the span of (X, Z_D), and is then of the order of
+ * 1 / theta^2, so that the criterion changes by -(n - r) log theta^2, with r the rank of Z_D (ML), or by
+ * -(n - r) log theta^2 with r the rank of (X, Z_D) (REML):
+ * - "unbounded": y in the span and r < n for some D. The likelihood has no global maximum;
+ * - "level": y in the span, with r = n only. The criterion tends to a limit, which may be below every minimum;
+ * - "rises": in every other case it rises without end.
+ * It is a property of the spans, the same for every origin and unit of the covariates. D runs over the terms, and in a
+ * term with several columns over the whole of it, each column and a general combination of them.
+ */
+export function growthOfCriterion(s: MixedModelStructure, reml: boolean, parts: PartsAt = criterionParts(s, reml)): "unbounded" | "level" | "rises" {
+  const n = s.y.length;
+  const nObs = s.nObs ?? n;
+  const p = s.xColNames.length;
+  const prssAt = (v: number): number | undefined => parts(s.theta.map((_, j) => (s.lower[j] === 0 ? v : 0)))?.prss;
+  // (so large that a level whose covariate is near 0 throughout is fitted too)
+  const [zero, far] = [prssAt(0), prssAt(1e8) ?? prssAt(1e6)];
+  // (the whole span first, from an evaluation: y is outside it, and so outside all the others)
+  if (zero !== undefined && far !== undefined && far > 1e-8 * zero) return "rises";
+  if (n * (p + s.z.length) ** 2 > SPAN_WORK) return "rises";
+  const choices = s.terms.map((t) => {
+    const nc = t.columns.length;
+    const unit = (c: number): number[] => Array.from({ length: nc }, (_, i) => (i === c ? 1 : 0));
+    const whole = Array.from({ length: nc }, (_, c) => unit(c));
+    return nc === 1 ? [whole, []] : [whole, [Array.from({ length: nc }, (_, i) => Math.cos(1 + 2.3 * i))], ...whole.map((w) => [w]), []];
+  });
+  /** The columns of Z of one choice for a term */
+  const columnsFor = (k: number, combinations: readonly number[][]): number[][] => {
+    const t = s.terms[k]!;
+    const codes = s.groups[t.group]!.codes;
+    return combinations.flatMap((w) => Array.from({ length: t.nLevels }, (_, l) => t.matrix.map((row, i) => (codes[i] === l ? row.reduce((sum, v, c) => sum + v * w[c]!, 0) : 0))));
+  };
+  const orthogonal: number[][] = [];
+  /** What `v` has outside the columns so far, relative to its norm; kept as another where `keep` */
+  const outside = (given: readonly number[], keep: boolean): number => {
+    const norm = Math.hypot(...given);
+    if (norm === 0) return 0;
+    const v = given.map((c) => c / norm);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const q of orthogonal) {
+        const c = q.reduce((sum, w, i) => sum + w * v[i]!, 0);
+        if (c !== 0) q.forEach((w, i) => (v[i]! -= c * w));
+      }
+    }
+    const left = Math.hypot(...v);
+    if (keep && left > IN_SPAN) orthogonal.push(v.map((c) => c / left));
+    return left;
+  };
+  const xColumns = Array.from({ length: p }, (_, j) => s.x.map((row) => row[j]!));
+  let level = false;
+  const visit = (k: number, chosen: number[][][]): boolean => {
+    if (k < s.terms.length) return choices[k]!.some((c) => visit(k + 1, [...chosen, c]));
+    if (chosen.every((c) => c.length === 0)) return false;
+    orthogonal.length = 0;
+    chosen.forEach((c, t) => columnsFor(t, c).forEach((v) => outside(v, true)));
+    const rankZ = orthogonal.length;
+    xColumns.forEach((v) => outside(v, true));
+    if (outside(s.y, false) > IN_SPAN) return false;
+    if ((reml ? orthogonal.length : rankZ) < nObs) return true;
+    level = true;
+    return false;
+  };
+  return visit(0, []) ? "unbounded" : level ? "level" : "rises";
+}
+
+/**
+ * Where the criterion falls as variances grow without end, the theta (normalised: about the ratio of the random effects'
+ * standard deviation to the residual one) at which it is compared with a local minimum. The fall is by log theta^2 only,
+ * from a height that can be far above a local minimum, which is then an estimate as good as others (R reports it). It
+ * is none where the criterion is lower at a ratio that data can have
+ */
+export const LARGEST = 1e4;
+
+// ---------------------------------------------------------------- one scalar random effect: a proof
+//
+// With t = theta^2, V = I + t ZZ' and e_i the eigenvalues of ZZ' within the space orthogonal to X, the residual sum of
+// squares is S(t) = sum c_i / (1 + t e_i), c_i >= 0, and the log determinant A(t) = sum log(1 + t e_i) (REML), or
+// sum log(1 + t z_l'z_l) over the levels (ML). The criterion is a sum of a concave increasing function and a convex
+// decreasing one:
+// - the fit: A(t) and df log S(t) (a sum of log-convex functions is log-convex);
+// - sigma given: A(t) and S(t) / sigma^2;
+// - the standard deviation v of the effect given, sigma^2 = v^2 / t: A(t) + t S(t) / v^2 (a minimum over beta of concave
+//   functions of t) and -n log t.
+// Between two values of t it is therefore at least the chord of the first plus the higher tangent of the second. The
 // intervals whose bound is below the lowest value found are halved until none is left: a proof that there is no lower
 // minimum, in units of the data's own information, with no grid that a narrow valley could slip through.
 
-import type { MixedModelStructure } from "./mixedStructure.js";
-
-/** The criterion at t: its two parts and the derivative of B */
-interface Parts {
+/** The criterion at t: its concave and convex part and the derivative of the convex one */
+interface Point {
   t: number;
   a: number;
   b: number;
@@ -23,184 +192,307 @@ interface Parts {
 /** The evaluations after which the search is given up (30 to 60 are usual; a criterion level to rounding needs more) */
 const MAX_EVALUATIONS = 600;
 
-/** A(t), B(t) and B'(t) of a structure with one term of one column, from the cross-products of the levels */
-function scalarParts(s: MixedModelStructure, reml: boolean): { at: (t: number) => Parts | undefined; df: number; dMin: number; dMax: number } {
-  const p = s.xColNames.length;
-  const m = p + 1;
-  const n = s.y.length;
-  const df = (s.nObs ?? n) - (reml ? p : 0);
-  const row = new Float64Array(m);
-  const total = new Float64Array(m * m);
-  for (let i = 0; i < n; i++) {
-    const xi = s.x[i]!;
-    for (let k = 0; k < p; k++) row[k] = xi[k]!;
-    row[p] = s.y[i]!;
-    for (let j = 0; j < m; j++) for (let k = 0; k <= j; k++) total[j * m + k]! += row[j]! * row[k]!;
-  }
-  // the levels with one z'z (groups of one size) enter through the sum of their cross-products
-  const levels = new Map<number, { d: number; count: number; sum: Float64Array }>();
-  for (const { rows, values } of s.z) {
-    row.fill(0);
-    let d = 0;
-    rows.forEach((i, at) => {
-      const v = values[at]!;
-      d += v * v;
-      const xi = s.x[i]!;
-      for (let k = 0; k < p; k++) row[k]! += v * xi[k]!;
-      row[p]! += v * s.y[i]!;
-    });
-    if (d === 0) continue;
-    let level = levels.get(d);
-    if (level === undefined) levels.set(d, (level = { d, count: 0, sum: new Float64Array(m * m) }));
-    level.count++;
-    for (let j = 0; j < m; j++) for (let k = 0; k <= j; k++) level.sum[j * m + k]! += row[j]! * row[k]!;
-  }
-  const sizes = [...levels.values()];
-  const l = new Float64Array(m * m);
-  const beta = new Float64Array(m);
-  const at = (t: number): Parts | undefined => {
-    l.set(total);
-    let a = 0;
-    for (const { d, count, sum } of sizes) {
-      const w = t / (1 + t * d);
-      a += count * Math.log1p(t * d);
-      for (let e = 0; e < l.length; e++) l[e]! -= w * sum[e]!;
-    }
-    // Cholesky factor of (X, y)' V^-1 (X, y): the last pivot is the penalised residual sum of squares
-    for (let j = 0; j < m; j++) {
-      for (let k = 0; k < j; k++) {
-        let v = l[j * m + k]!;
-        for (let h = 0; h < k; h++) v -= l[j * m + h]! * l[k * m + h]!;
-        l[j * m + k] = v / l[k * m + k]!;
-      }
-      let v = l[j * m + j]!;
-      for (let h = 0; h < j; h++) v -= l[j * m + h]! ** 2;
-      if (!(v > 0)) return undefined;
-      l[j * m + j] = Math.sqrt(v);
-      if (reml && j < p) a += Math.log(v);
-    }
-    const prss = l[p * m + p]! ** 2;
-    // the derivative of prss: -Σ (z_l'r)^2 / (1 + t d_l)^2 for r = y - X beta
-    beta[p] = -1;
-    for (let k = p - 1; k >= 0; k--) {
-      let v = l[p * m + k]!;
-      for (let j = k + 1; j < p; j++) v -= l[j * m + k]! * beta[j]!;
-      beta[k] = v / l[k * m + k]!;
-    }
-    let slope = 0;
-    for (const { d, sum } of sizes) {
-      let v = 0;
-      for (let j = 0; j < m; j++) {
-        v += sum[j * m + j]! * beta[j]! ** 2;
-        for (let k = 0; k < j; k++) v += 2 * sum[j * m + k]! * beta[j]! * beta[k]!;
-      }
-      slope -= Math.max(0, v) / (1 + t * d) ** 2;
-    }
-    const b = df * Math.log(prss);
-    const f = a + b;
-    return Number.isFinite(f) ? { t, a, b, slope: (df * slope) / prss, f } : undefined;
-  };
-  const ds = sizes.map((v) => v.d);
-  return { at, df, dMin: Math.min(...ds), dMax: Math.max(...ds) };
-}
-
 /** The lower bound of the criterion between two values of t */
-function lowerBound(l: Parts, r: Parts): number {
+function lowerBound(l: Point, r: Point): number {
   const h = r.t - l.t;
-  // the two tangents of B meet at l.t + x, where the bound is lowest (it is linear on both sides)
+  // the two tangents of the convex part meet at l.t + x, where the bound is lowest (it is linear on both sides)
   const bend = l.slope === r.slope ? 0 : (r.b - l.b - r.slope * h) / (l.slope - r.slope);
   const x = Math.min(h, Math.max(0, bend));
   return Math.min(l.f, r.f, l.a + ((r.a - l.a) * x) / h + Math.max(l.b + l.slope * x, r.b - r.slope * (h - x)));
 }
 
+/** How much lower a criterion has to be to be another minimum */
+const clearly = (f: number): number => Math.max(1e-6, 1e-8 * Math.abs(f));
+
 /**
- * A theta whose criterion is clearly below that of `found`, for a structure with one term of one column (internal):
- * undefined where there is none, which is then proved to about 1e-6, or where the search is given up. `found`: a theta
- * of the model, or the lowest criterion known of a model that has this one as a special case
+ * The theta of the lowest criterion of a structure with one term of one column, or undefined where it is not clearly
+ * below `known` (which is then proved), the search is given up, or the lowest is the last point (no minimum)
  */
-export function lowerScalarTheta(s: MixedModelStructure, reml: boolean, known: { theta?: number; f?: number } = {}): number | undefined {
-  const { at, df, dMin, dMax } = scalarParts(s, reml);
-  if (!(dMin > 0 && dMax < Infinity)) return undefined;
-  const zero = at(0);
-  const found = known.theta === undefined ? undefined : at(known.theta * known.theta);
-  if (zero === undefined || (known.theta !== undefined && found === undefined)) return undefined;
-  const own = found?.f ?? (known.f === undefined ? Infinity : known.f - df * (1 + Math.log((2 * Math.PI) / df)));
-  const tolerance = Math.max(1e-6, 1e-8 * Math.abs(own === Infinity ? zero.f : own));
-  let best: Parts = { ...zero, f: own };
-  if (found !== undefined) best = found;
-  if (zero.f < best.f - tolerance) best = zero;
-  let evaluations = 2;
-  const evaluate = (t: number): Parts | undefined => {
+function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | undefined, parts: PartsAt, known: { theta: number; f: number } | undefined, bounded: boolean): number | undefined {
+  const df = (s.nObs ?? s.y.length) - (reml ? s.xColNames.length : 0);
+  const v2 = target === undefined ? 1 : target.value ** 2 / (target.kind === "sd" ? target.row[0]! ** 2 : 1);
+  const constant = target === undefined ? df * (1 + Math.log((2 * Math.PI) / df)) : df * Math.log(2 * Math.PI * v2);
+  let evaluations = 0;
+  let best: Point | undefined;
+  const at = (t: number): Point | undefined => {
     evaluations++;
-    const e = at(t);
-    if (e !== undefined && e.f < best.f - tolerance) best = e;
-    return e;
-  };
-  // the last point: farther out the cross-products left within the groups are the rounding of those between them. For
-  // the bound beyond another point it stands for infinity
-  let last = Math.min(1e12 / dMin, 1e11 / dMax);
-  let limit = at(last);
-  for (let k = 0; k < 6 && limit === undefined; k++) limit = at((last /= 16));
-  if (limit === undefined) return undefined;
-  const nodes: Parts[] = found !== undefined && found.t > 0 ? [zero, found] : [zero];
-  for (let end = Math.max(16 / dMin, 16 * (found?.t ?? 0)); ; end *= 256) {
-    const e = end < last ? evaluate(end) : limit;
+    const e = parts([Math.sqrt(t)], () => 0);
     if (e === undefined) return undefined;
-    if (e.t > nodes[nodes.length - 1]!.t) nodes.push(e);
-    if (end >= last || e.a + limit.b >= best.f - tolerance) break;
+    const S = e.prss;
+    const p: Omit<Point, "f"> =
+      target === undefined ? { t, a: e.a, b: df * Math.log(S), slope: (df * e.slope!) / S }
+      : target.kind === "sigma" ? { t, a: e.a, b: S / v2, slope: e.slope! / v2 }
+      : { t, a: e.a + (t * S) / v2, b: -df * Math.log(t), slope: -df / t };
+    const f = p.a + p.b + constant;
+    if (!Number.isFinite(f)) return undefined;
+    const point = { ...p, f };
+    if (best === undefined || f < best.f) best = point;
+    return point;
+  };
+  let [dMin, dMax] = [Infinity, 0];
+  const sums = new Map<number, number>();
+  const { matrix, group } = s.terms[0]!;
+  const { codes } = s.groups[group]!;
+  matrix.forEach((row, i) => sums.set(codes[i]!, (sums.get(codes[i]!) ?? 0) + row[0]! ** 2));
+  for (const d of sums.values()) if (d > 0) [dMin, dMax] = [Math.min(dMin, d), Math.max(dMax, d)];
+  if (!(dMin < Infinity)) return undefined;
+  const from = target?.kind === "sd" ? 1e-12 / dMax : 0;
+  const zero = at(from);
+  const last = bounded ? Math.max(1e12 / dMin, from * 2) : LARGEST ** 2;
+  const limit = at(last);
+  if (zero === undefined || limit === undefined) return undefined;
+  const nodes: Point[] = [zero];
+  const push = (e: Point): void => { if (e.t > nodes[nodes.length - 1]!.t) nodes.push(e); };
+  if (known !== undefined && known.theta ** 2 > from) {
+    const e = at(known.theta ** 2);
+    if (e === undefined) return undefined;
+    push(e);
   }
-  const open: [Parts, Parts][] = nodes.slice(1).map((r, k) => [nodes[k]!, r]);
+  const lowest = (): number => Math.min(best!.f, known?.f ?? Infinity);
+  const start = lowest();
+  const tolerance = clearly(start);
+  for (let end = Math.max(16 / dMin, 16 * nodes[nodes.length - 1]!.t); ; end *= 256) {
+    const e = end < last ? at(end) : limit;
+    if (e === undefined) return undefined;
+    push(e);
+    // (beyond e the criterion is at least the concave part there and the limit of the other; -log t has none)
+    if (end >= last || (target?.kind !== "sd" && e.a + limit.b + constant >= lowest() - tolerance)) break;
+  }
+  const open: [Point, Point][] = nodes.slice(1).map((r, k) => [nodes[k]!, r]);
   while (open.length > 0 && evaluations < MAX_EVALUATIONS) {
     const [l, r] = open.pop()!;
-    if (lowerBound(l, r) >= best.f - tolerance || r.t - l.t <= 1e-9 * r.t) continue;
+    if (lowerBound(l, r) + constant >= lowest() - tolerance || r.t - l.t <= 1e-9 * r.t) continue;
     // (halved on the log scale where the interval spans one, from 0 by the information of the largest group)
     const middle = l.t === 0 ? Math.min(r.t / 16, Math.max(r.t / 65536, 1 / dMax)) : r.t > 4 * l.t ? Math.sqrt(l.t * r.t) : (l.t + r.t) / 2;
-    const e = evaluate(middle);
+    const e = at(middle);
     if (e === undefined) return undefined;
     open.push([l, e], [e, r]);
   }
-  // (the lowest at the last point: a criterion that falls without bound, no minimum)
-  return best.f < own - tolerance && best.t < last ? Math.sqrt(best.t) : undefined;
+  if (best === undefined || (known !== undefined && !(best.f < known.f - tolerance)) || best.t >= last) return undefined;
+  return Math.sqrt(best.t);
 }
 
+// ---------------------------------------------------------------- several variance parameters: a search
+
+/** Whether a model has few rows for its parameters: its criterion has more minima */
+const isSmall = (s: MixedModelStructure): boolean => s.y.length < 4 * (s.xColNames.length + s.theta.length);
+
 /** Positions in the order of a covariate at which a random line is taken to be 0 */
-const ZERO_AT = [0, 0.25, 0.5, 0.75, 1];
+const ZERO_AT = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1];
 
 /**
- * Starts for a model with several variance parameters (internal). A model with one scalar random effect per level, a
- * fixed combination v of a term's columns, is a special case of it (rank 1), and its global minimum is cheap
- * ({@link lowerScalarTheta}). Where that is below `f`, the lowest criterion known, `f` is no global minimum. The
- * combinations: each column, and for each pair of columns the lines that are 0 at the quartiles and ends of the data (a
- * point far from the others pulls a line that is 0 at the median). They do not depend on the unit or the origin.
+ * Points of theta from which a lower minimum is looked for. For one term: independent effects of several sizes, and
+ * for each pair of columns the lines that are 0 at the quartiles and ends of the data (correlations of 1 and -1, where the minima
+ * of small data are; a point far from the others pulls a line that is 0 at the median). For several terms, every
+ * combination of none, small, middle and large variances
  */
-export function lowerSubmodelStarts(s: MixedModelStructure, reml: boolean, f: number): number[][] {
-  const starts: number[][] = [];
-  s.terms.forEach((t) => {
+function searchPoints(s: MixedModelStructure): number[][][] {
+  const blocks = s.terms.map((t) => {
     const nc = t.columns.length;
-    const place = (i: number, j: number): number => t.thetaOffset + j * nc - (j * (j - 1)) / 2 + (i - j);
-    const attempt = (parts: readonly (readonly [number, number])[]): void => {
-      const z = Array.from({ length: t.nLevels }, (_, l) => {
-        const at = new Map<number, number>();
-        for (const [c, v] of parts) s.z[t.zOffset + l * nc + c]!.rows.forEach((row, k) => at.set(row, (at.get(row) ?? 0) + v * s.z[t.zOffset + l * nc + c]!.values[k]!));
-        return { rows: [...at.keys()], values: [...at.values()] };
-      });
-      const lower = lowerScalarTheta({ ...s, z }, reml, { f });
-      if (lower === undefined) return;
-      const start = new Array<number>(s.theta.length).fill(0);
-      for (const [c, v] of parts) start[place(c, parts[0]![0])] = lower * v;
-      starts.push(start);
+    const size = (nc * (nc + 1)) / 2;
+    const place = (i: number, j: number): number => j * nc - (j * (j - 1)) / 2 + (i - j);
+    const diagonal = (values: readonly number[]): number[] => {
+      const out = new Array<number>(size).fill(0);
+      values.forEach((v, i) => (out[place(i, i)] = v));
+      return out;
     };
-    for (let c = 0; c < nc; c++) attempt([[c, 1]]);
+    const lines: number[][] = [];
+    const beside: number[][] = [];
     for (let c = 0; c < nc; c++) {
       for (let e = c + 1; e < nc; e++) {
-        // the lines a z_c + b z_e with a z_c(i) + b z_e(i) = 0, as b / a, and the size of z_c beside z_e
+        // the lines a z_c + b z_e with a z_c(i) + b z_e(i) = 0, as angles
         const angles = t.matrix.flatMap((row) => (row[c] === 0 && row[e] === 0 ? [] : [Math.atan2(row[c]!, -row[e]!)])).map((v) => (v <= -Math.PI / 2 ? v + Math.PI : v > Math.PI / 2 ? v - Math.PI : v));
         angles.sort((a, b) => a - b);
-        const chosen = new Set(ZERO_AT.map((q) => angles[Math.round(q * (angles.length - 1))]!));
-        // (a = cos, b = sin, a > 0; a line that is one of the columns is done already)
-        for (const v of chosen) if (Math.abs(Math.sin(v)) > 1e-6 && Math.cos(v) > 1e-6) attempt([[c, Math.cos(v)], [e, Math.sin(v)]]);
+        for (const v of new Set(ZERO_AT.map((q) => angles[Math.round(q * (angles.length - 1))]!))) {
+          const line = new Array<number>(size).fill(0);
+          line[place(c, c)] = Math.cos(v);
+          line[place(e, c)] = Math.sin(v);
+          lines.push(line);
+          // (and a line with a smaller variance beside it)
+          const wide = line.slice();
+          wide[place(e, e)] = 0.3 * Math.cos(v);
+          beside.push(wide);
+        }
       }
     }
+    return { nc, diagonal, lines, beside };
   });
-  return starts;
+  const times = (block: readonly number[], v: number): number[] => block.map((c) => c * v);
+  if (blocks.length === 1) {
+    const { nc, diagonal, lines, beside } = blocks[0]!;
+    const ones = diagonal(new Array<number>(nc).fill(1));
+    const single = Array.from({ length: nc }, (_, c) => diagonal(Array.from({ length: nc }, (_, i) => (i === c ? 1 : 0))));
+    return [
+      ...[0.25, 1, 4, 32].map((v) => [times(ones, v)]),
+      ...[...single, ...lines, ...beside].map((b) => [0.5, 1.5, 5, 15, 50].map((v) => times(b, v))),
+    ];
+  }
+  // (100 for a model with nearly as many parameters as rows, whose residual variance can be small at a minimum)
+  const small = isSmall(s);
+  const sizes = blocks.length === 2 ? [0, 0.3, 1, 3, 12, ...(small ? [100] : [])] : blocks.length === 3 ? [0, 0.5, 2.5, 12] : [0, 2];
+  let points: number[][] = [[]];
+  for (const { nc, diagonal, lines } of blocks) {
+    const own = sizes.flatMap((v) => [
+      times(diagonal(new Array<number>(nc).fill(1)), v),
+      ...(v > 1 ? lines.filter((_, k) => k % 3 === 0).map((l) => times(l, v)) : []),
+    ]);
+    points = points.flatMap((head) => own.map((block) => [...head, ...block]));
+  }
+  return points.flatMap((v) => (v.some((c) => c !== 0) ? [[v]] : []));
+}
+
+/**
+ * The descents from the lowest of the search points: fewer for larger data of several grouping factors, where an
+ * evaluation costs as much as the fit's. On 2300 random sets of 8 to 60 rows (seven formulas; experiments/fix1492/Q20/miss.mjs)
+ * the first minimisation missed the lowest of 18 to 30 random starts 77 times, this search about 20 times
+ */
+const DESCENTS = 8;
+const DESCENTS_LARGE = 4;
+/** ... and more with nearly as many parameters as rows, where the criterion has many minima */
+const DESCENTS_SMALL = 16;
+const LARGE = 200;
+const DESCENT_STEPS = 60;
+
+/**
+ * A quasi-Newton descent to about 1e-5 of a minimum, given up where it comes close to a point of `seen`: it only has to
+ * tell which minimum is below
+ */
+export function descend(criterion: Criterion, start: readonly number[], seen: readonly { theta: number[]; f: number }[], sameSign: (theta: readonly number[]) => number[]): { theta: number[]; f: number } | undefined {
+  const k = start.length;
+  let x = start.slice();
+  let at = criterion(x, true);
+  if (at?.g === undefined || !Number.isFinite(at.f)) return undefined;
+  // the inverse Hessian, by columns
+  let H: number[][] | undefined;
+  for (let step = 0; step < DESCENT_STEPS; step++) {
+    const g = at.g!;
+    const size = Math.max(1, ...x.map(Math.abs));
+    if (Math.max(...g.map(Math.abs)) * size < 1e-4) break;
+    if (seen.some((s) => at!.f < s.f + 0.01 && sameSign(x).every((v, i) => Math.abs(v - s.theta[i]!) < 0.02 * size))) return undefined;
+    let d = H === undefined ? g.map((v) => -v) : H.map((row) => -row.reduce((sum, h, i) => sum + h * g[i]!, 0));
+    let slope = d.reduce((sum, v, i) => sum + v * g[i]!, 0);
+    if (!(slope < 0)) {
+      H = undefined;
+      d = g.map((v) => -v);
+      slope = -g.reduce((sum, v) => sum + v * v, 0);
+    }
+    const length = Math.hypot(...d);
+    let c = Math.min(1, (H === undefined ? 0.3 : 2) * size / length);
+    let next: { f: number; g?: number[] } | undefined;
+    let y = x;
+    for (let halving = 0; halving < 25; halving++, c *= 0.3) {
+      y = x.map((v, i) => v + c * d[i]!);
+      next = criterion(y, true);
+      if (next !== undefined && next.f <= at.f + 1e-4 * c * slope) break;
+      next = undefined;
+    }
+    if (next === undefined) break;
+    const dx = y.map((v, i) => v - x[i]!), dg = next.g!.map((v, i) => v - g[i]!);
+    const curvature = dx.reduce((sum, v, i) => sum + v * dg[i]!, 0);
+    if (curvature > 1e-12 * Math.hypot(...dx) * Math.hypot(...dg)) {
+      const own = H ?? Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => (i === j ? curvature / dg.reduce((sum, v) => sum + v * v, 0) : 0)));
+      const Hy = own.map((row) => row.reduce((sum, h, i) => sum + h * dg[i]!, 0));
+      const yHy = dg.reduce((sum, v, i) => sum + v * Hy[i]!, 0);
+      H = own.map((row, i) => row.map((h, j) => h + ((1 + yHy / curvature) * dx[i]! * dx[j]! - Hy[i]! * dx[j]! - dx[i]! * Hy[j]!) / curvature));
+    }
+    const gain = at.f - next.f;
+    x = y;
+    at = next;
+    if (gain < 1e-9 && step > 3) break;
+  }
+  return { theta: x, f: at.f };
+}
+
+/** The columns of the terms' blocks as places in theta, the diagonal element first */
+function columnsOf(s: MixedModelStructure): number[][] {
+  return s.terms.flatMap((t) => {
+    let k = t.thetaOffset;
+    return t.columns.map((_, c) => Array.from({ length: t.columns.length - c }, () => k++));
+  });
+}
+
+/** The minimisation problem of a criterion of theta (src/models/mixedMinimiser.ts) */
+export function problemOf(s: MixedModelStructure, criterion: Criterion, failure = "mixed model: the minimisation did not converge"): MinimiserProblem {
+  return {
+    evaluate: (theta) => {
+      const e = criterion(theta, true);
+      return e?.g === undefined ? { f: Infinity, g: theta.map(() => NaN) } : { f: e.f, g: e.g };
+    },
+    diagonal: s.lower.map((b) => b === 0),
+    columns: columnsOf(s),
+    settings: { ...LMER_SETTINGS, stepTolerance: 1e-11 },
+    rejectNonFinite: true,
+    failure,
+    robust: true,
+    pure: true,
+  };
+}
+
+/**
+ * A theta near a minimum of the criterion clearly below `known`, or undefined where none is found (internal). With one scalar
+ * random effect that is a proof; with several variance parameters it is not: the criterion is compared at some tens of points
+ * (searchPoints) and followed down from the lowest of them. `s` is a normalised structure; `starts` are further points
+ */
+export function lowerMinimum(
+  s: MixedModelStructure,
+  reml: boolean,
+  known: { theta: readonly number[]; f: number } | undefined,
+  options: { target?: Target | undefined; parts?: PartsAt; bounded?: boolean; starts?: readonly (readonly number[])[] } = {},
+): number[] | undefined {
+  const { target, starts = [], bounded = true, parts = criterionParts(s, reml) } = options;
+  if (s.theta.length === 1) {
+    const theta = scalarMinimum(s, reml, target, parts, known === undefined ? undefined : { theta: known.theta[0]!, f: known.f }, bounded);
+    return theta === undefined ? undefined : [theta];
+  }
+  const criterion = criterionOf(s, reml, target, parts);
+  const seen: { theta: number[]; f: number }[] = [];
+  const columns = columnsOf(s);
+  /** The same model with the diagonals of the blocks not negative */
+  const sameSign = (theta: readonly number[]): number[] => {
+    const out = theta.slice();
+    for (const c of columns) if (out[c[0]!]! < 0) for (const j of c) out[j] = -out[j]!;
+    return out;
+  };
+  const see = (e: { theta: number[]; f: number }): void => { seen.push({ theta: sameSign(e.theta), f: e.f }); };
+  if (known !== undefined) see({ theta: [...known.theta], f: known.f });
+  // (the lowest of each kind of point: the lowest of all are often of one minimum)
+  const lowestOf = (kinds: readonly (readonly number[][])[]): { theta: number[]; f: number }[] => kinds.flatMap((kind) => {
+    let lowest: { theta: number[]; f: number } | undefined;
+    for (const theta of kind) {
+      const f = criterion(theta, false)?.f;
+      if (f !== undefined && Number.isFinite(f) && !(f >= (lowest?.f ?? Infinity))) lowest = { theta, f };
+    }
+    return lowest === undefined ? [] : [lowest];
+  }).sort((a, b) => a.f - b.f);
+  const several = s.terms.some((t) => t.group !== s.terms[0]!.group);
+  const descents = isSmall(s) ? DESCENTS_SMALL : several && s.y.length > LARGE ? DESCENTS_LARGE : DESCENTS;
+  // (the given starts all, whatever their criterion)
+  const points = [...lowestOf(starts.map((t) => [[...t]])), ...lowestOf(searchPoints(s)).slice(0, descents)];
+  let best = known === undefined ? undefined : { theta: [...known.theta], f: known.f };
+  for (const p of points) {
+    const e = descend(criterion, p.theta, seen, sameSign);
+    // (a point on the way to infinity is no minimum)
+    if (e === undefined || (!bounded && (e.theta.some((v) => Math.abs(v) > LARGEST) || !((criterion(e.theta.map((v) => 30 * v), false)?.f ?? Infinity) > e.f + clearly(e.f))))) continue;
+    see(e);
+    if (best === undefined || e.f < best.f - clearly(best.f)) best = e;
+  }
+  return best === undefined || (known !== undefined && best.f === known.f) ? undefined : best.theta;
+}
+
+/**
+ * The global minimum of the criterion of a normalised structure under a target, from the search and the given starts, with
+ * lmer's minimiser: where that does not converge, the lowest point reached
+ */
+export function globalMinimum(s: MixedModelStructure, target: Target | undefined, starts: readonly (readonly number[])[], parts: PartsAt = criterionParts(s, false)): { theta: number[]; f: number } | undefined {
+  const criterion = criterionOf(s, false, target, parts);
+  const from = lowerMinimum(s, false, undefined, { target, parts, starts });
+  if (from === undefined) return undefined;
+  const blocks = s.terms.map((t) => Array.from({ length: (t.columns.length * (t.columns.length + 1)) / 2 }, (_, i) => t.thetaOffset + i));
+  const reached = { theta: from, f: criterion(from, false)?.f ?? Infinity };
+  try {
+    const e = minimiseWithRestarts(problemOf(s, criterion), from, blocks, { bestOnFailure: true });
+    return e.f <= reached.f ? e : reached;
+  } catch {
+    return Number.isFinite(reached.f) ? reached : undefined;
+  }
 }

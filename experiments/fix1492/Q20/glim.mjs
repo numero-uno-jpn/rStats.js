@@ -1,0 +1,16 @@
+import * as I from './int.mjs';import {rng,tr} from './lib.mjs';import {nm} from './dense.mjs';
+// limits of confintGlmer against a constrained minimisation of the Laplace deviance itself (Nelder-Mead, several starts)
+const S=+process.argv[2],secs=+process.argv[3]||80,t0=Date.now(),st={},inc=(k,v=1)=>st[k]=(st[k]||0)+v;let sh=0,mx=0;
+for(let it=0;Date.now()-t0<secs*1000;it++){const u=rng(S*1e6+it);const G=5+u.i(4),n=G*(4+u.i(5)),g=Array.from({length:n},(_,i)=>i%G),h=g.map(()=>u.i(4)),s0=u.pick([0,.5,1]),s1=u.pick([0,.5]),b0=g.map(()=>u.n()*s0),b1=g.map(()=>u.n()*s1),x=g.map(()=>u.n()),pois=u()<.4;
+ const eta=g.map((q,i)=>.3+b0[q]+(.5+b1[q])*x[i]);const y=eta.map(e=>pois?(()=>{let k=0,p=Math.exp(-Math.exp(e)),s=p,r=u();while(r>s&&k<200){k++;p*=Math.exp(e)/k;s+=p}return k})():+(u()<1/(1+Math.exp(-e))));
+ const fo=u.pick(['y~x+(x|g)','y~x+(x|g)','y~x+(1|g)','y~x+(1|g)+(1|h)']);const d={y,x,g:g.map(q=>'g'+q),h:h.map(q=>'h'+q)};const f=tr(()=>I.glmer(fo,d,{family:pois?'poisson':'binomial'}));if(f.err||f.theta.some(v=>Math.abs(v)>20)){inc('fiterr or separated');continue}
+ const names=[];f.varCorr.forEach((v,k)=>{v.sd.forEach((_,i)=>names.push(['sd',k,i]));if(v.sd.length===2)names.push(['cor',k])});names.push(['b',0],['b',1]);const j=u.i(names.length);
+ const T=performance.now();const ci=tr(()=>I.confintGlmer(f,{parm:j+1}));const ms=performance.now()-T;inc('ms',ms);mx=Math.max(mx,ms);if(ms>5000)console.log('SLOW',it,fo,names[j],ms,f.theta);if(ci.err){inc('cierr');console.log(ci.err);continue}inc('all');if(f.singular)inc('singular');
+ const s=I.glmerInternals(f).structure;const hat=[];f.varCorr.forEach(v=>{hat.push(...v.sd);if(v.sd.length===2)hat.push(Number.isFinite(v.corr[1][0])?v.corr[1][0]:0)});hat.push(...f.fixef);
+ const dev=q=>{const th=[];let a=0;f.varCorr.forEach(v=>{if(v.sd.length===1)th.push(q[a++]);else{const [u0,u1,c]=[q[a],q[a+1],q[a+2]];a+=3;th.push(u0,c*u1,Math.sqrt(Math.max(0,1-c*c))*u1)}});try{return I.glmerDeviance(s,th,q.slice(a),1).deviance}catch{return Infinity}};
+ const base=dev(hat);const prof=val=>{const free=hat.map((_,i)=>i).filter(i=>i!==j);const F=p=>{const q=hat.slice();q[j]=val;free.forEach((i,a)=>q[i]=names[i][0]==='cor'?Math.tanh(p[a]):names[i][0]==='sd'?Math.exp(p[a]):p[a]);return dev(q)};let best=Infinity;
+  for(let r=0;r<3;r++){const p0=free.map(i=>{const h=hat[i];return names[i][0]==='cor'?(r?Math.atanh(u()*1.8-.9):Math.atanh(Math.max(-.95,Math.min(.95,h)))):names[i][0]==='sd'?Math.log(Math.max(h,.1)*(r?u.pick([.3,1,3]):1)):h});const m=nm(F,p0,.4,150);const m2=nm(F,m.x,.1,80);best=Math.min(best,m2.f)}return best};
+ for(const side of ['lower','upper']){const v=ci[side][0];if(Number.isNaN(v)){inc('NaN');const p=prof(names[j][0]==='sd'?hat[j]+20:hat[j]+(side==='lower'?-20:20))-base;console.log('NaN',it,fo,pois,names[j],side,'at +-20',p,f.theta);continue}
+  const bd=(names[j][0]==='sd'&&v===0)||(names[j][0]==='cor'&&Math.abs(v)===1);const p=prof(bd?(v===0?1e-4:v*.9999):v)-base;if(bd){inc(p<3.86?'border ok':'border WRONG');if(p>=3.86)console.log('BORDER',it,fo,names[j],side,v,p,f.theta);continue}
+  inc('lim');if(p<3.8395){inc('NARROW '+names[j][0]);if(sh++<8)console.log('NARROW',it,fo,pois,names[j],side,v,p,n,f.theta)}else if(p>3.85){inc('ref worse')}}}
+for(const k in st)st[k]=Math.round(st[k]);console.log(JSON.stringify(st),'max ms',Math.round(mx));

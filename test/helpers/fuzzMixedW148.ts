@@ -379,7 +379,7 @@ const linkOf = (c: FuzzCase): string | undefined => (c.opts.link === undefined ?
 // (the functions where each rule over several occurs in fuzz1351-mixed-w148: a rule is stale where it occurs in none)
 const ON: Record<string, string[]> = {
   SCALE_FAIL: ["lmer.w148", "glmer.w148", "summary.lmer.w148", "anova.lmer.w148", "contest.lmer.w148", "predict.lmer.w148", "bootMer.lmer.w148", "bootMer.glmer.w148", "ranova.w148", "ls_means.w148", "step.w148"],
-  UNBOUNDED: ["summary.lmer.w148", "anova.lmer.w148", "bootMer.lmer.w148", "step.w148"],
+  UNBOUNDED: ["summary.lmer.w148", "anova.lmer.w148", "bootMer.lmer.w148"],
   EXACT_FIXED: ["anova.lmer.w148"],
   TINY_SLOPE: ["contest.lmer.w148", "step.w148"],
   MIXED_BETTER: ["lmer.w148", "glmer.w148", "bootMer.lmer.w148", "bootMer.glmer.w148"],
