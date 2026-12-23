@@ -287,7 +287,9 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
     const frame = newdata as unknown as Record<string, ArrayLike<number>>;
     // (from the terms: they hold neither the offset nor the response, and `.` is written out)
     const { termLabels = [], formula = "" } = fit as { termLabels?: readonly string[]; formula?: string };
-    const names = [...termLabels, formula.slice(formula.indexOf("~") + 1)].flatMap((s) => s.match(/[\p{L}_.][\p{L}\p{N}_.]*/gu) ?? []);
+    // (without the names of functions, as in log(age), and of their arguments, as in poly(age, degree = 2): a name before
+    // "(" or a single "=")
+    const names = [...termLabels, formula.slice(formula.indexOf("~") + 1)].flatMap((s) => [...s.matchAll(/([\p{L}_.][\p{L}\p{N}_.]*)(\s*(?:\(|=(?!=)))?/gu)].filter((m) => m[2] === undefined).map((m) => m[1]!));
     rows = frame[names.find((v) => Object.hasOwn(frame, v)) ?? Object.keys(frame)[0]!]!;
   }
   // (a factor's levels as they are)

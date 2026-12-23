@@ -681,6 +681,10 @@ export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFil
   }
   const { cols, label, encoding } = auto ? redecode(cols0, r.metadata.fileLabel, warnings, wrong)
     : { cols: cols0, label: r.metadata.fileLabel, encoding: own };
+  // (Shift_JIS and EUC-JP are said by redecode; strings of an "ASCII" file read as UTF-8 are said here)
+  if (auto && !wrong && asked === undefined && r.metadata.encodingUnspecific && encoding === "utf-8" && warnings.length === 0) {
+    warnings.push('the file only declares "ASCII"; its strings were read as UTF-8');
+  }
   return finish("readSav", cols, r.nrow, label, options, warnings, encoding);
 }
 

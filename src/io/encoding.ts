@@ -14,6 +14,8 @@ const ALIASES: Record<string, string> = {
   UTF8: "utf-8", UTF8BOM: "utf-8",
   CP932: "shift_jis", MS932: "shift_jis", WINDOWS31J: "shift_jis", SJIS: "shift_jis", SHIFTJIS: "shift_jis",
   XSJIS: "shift_jis", CSSHIFTJIS: "shift_jis", MSKANJI: "shift_jis", IBM943: "shift_jis",
+  CP936: "gbk", MS936: "gbk", WINDOWS936: "gbk", CP949: "euc-kr", MS949: "euc-kr", CP950: "big5", MS950: "big5",
+  CP874: "windows-874", CP65001: "utf-8",
   EUCJP: "euc-jp", EUCJPMS: "euc-jp", CSEUCPKDFMTJAPANESE: "euc-jp", CP51932: "euc-jp", CP20932: "euc-jp",
   ISO2022JP: "iso-2022-jp", CSISO2022JP: "iso-2022-jp",
   LATIN1: "windows-1252", ISO88591: "windows-1252", CP1252: "windows-1252", WINDOWS1252: "windows-1252",

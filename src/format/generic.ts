@@ -238,7 +238,9 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
 // the result: rq's, rlm's and polr's coefficients, clm's alpha, beta and zeta, the levels of each factor, ...
 const NAMED_BY_USER = new Set(["coefficients", "alpha", "beta", "zeta", "factorLevels", "xlevels", "contrasts"]);
 /** Whether the keys of property k of x are the user's names (betareg's coefficients are { mean, precision }) */
-const namedByUser = (x: Obj, k: string): boolean => (NAMED_BY_USER.has(k) && x.meanNames === undefined) || (k === "coef" && isStrArray(x.free));
+const namedByUser = (x: Obj, k: string): boolean => (NAMED_BY_USER.has(k) && x.meanNames === undefined && !(k === "coefficients" && fixedColumns(x))) || (k === "coef" && isStrArray(x.free));
+/** Coefficients that are properties of the result: clmConvergence's columns (its rows are the names) and rmst2's three models */
+const fixedColumns = (x: Obj): boolean => isObj(x.coefficients) && ((isStrArray(x.rows) && isNumArray(x.coefficients.stdErr)) || isObj(x.coefficients.rmtlRatio));
 
 /** The message keys of the units of dataUsage (with "1" for one unit) */
 const UNIT_KEYS: Readonly<Record<DataUsageUnit, string>> = {
