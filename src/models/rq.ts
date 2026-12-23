@@ -4,7 +4,7 @@
 
 // generated: na-normalize.mjs (import)
 import { distinctNames } from "./coefficientNames.js";
-import { rqImprove, rqMinimum } from "./rqPolish.js";
+import { type CheckLoss, rankLimit, rqCoordinates, rqImprove, rqMinimum, rqVertex, type RqVertex } from "./rqPolish.js";
 import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
@@ -143,7 +143,7 @@ function solveLinear(a: number[][], b: number[]): number[] {
   return m.map((row) => row[n]!);
 }
 
-/** The interior point's Gram matrix is singular in floating point (a degenerate optimum: ties) */
+/** The interior point left the inside of its box, or its Gram matrix is singular, in floating point (a degenerate optimum: ties) */
 class SingularGramError extends RangeError {}
 function cholesky(a: readonly number[][]): number[][] {
   const n = a.length;
@@ -202,7 +202,7 @@ function dualDirection(
     const bi = b[i]!;
     const oneMinus = 1 - bi;
     if (!(bi > 0 && oneMinus > 0 && lower[i]! > 0 && upper[i]! > 0)) {
-      throw new RangeError("invalid interior point in quantile regression");
+      throw new SingularGramError("invalid interior point in quantile regression");
     }
     const w = lower[i]! / bi + upper[i]! / oneMinus;
     inverseW[i] = 1 / w;
@@ -346,7 +346,7 @@ function fitFn(
 }
 
 /**
- * fitFn, or undefined where ties make its Gram matrix singular before the solution is near: the caller then solves the
+ * fitFn, or undefined where ties stop it (its Gram matrix singular) before the solution is near: the caller then solves the
  * same linear program by the simplex.
  */
 function tryFitFn(...args: Parameters<typeof fitFn>): ReturnType<typeof fitFn> | undefined {
@@ -570,7 +570,11 @@ function walkBr(
   throw new Error("quantile regression vertex walk did not converge within maxit");
 }
 
-type RqFit = { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number; nonunique: boolean };
+/** A design whose least share of a column outside the columns before it is below this has nearly parallel columns */
+const NEARLY_PARALLEL = 1e-3;
+const UNCERTIFIED = "the solution could not be verified as a minimum of the check loss";
+
+type RqFit = { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number; nonunique: boolean; uncertified: boolean };
 
 /**
  * A fit for one tau. With an intercept, a column whose values lie far from 0 against their spread (a covariate of
@@ -628,7 +632,12 @@ function fitCore(
   const p = x[0]!.length;
   if (n === 0 || p === 0) throw new RangeError("the design matrix must have at least one column and one row");
   if (n < p) throw new RangeError("singular design matrix");
-  if (qr(x).rank < p) throw new RangeError("singular design matrix");
+  if (x[0]!.some((_, j) => x.every((row) => row[j] === 0))) throw new RangeError("singular design matrix");
+  const constant = p === 1 && x.every((row) => row[0] === x[0]![0]);
+  const coordinates = constant ? undefined : rqCoordinates(x);
+  // qr takes a column with less than 1e-7 of its length outside the others as dependent, which the square of a
+  // calendar year can be: the design is singular where nothing but rounding is left of a column
+  if (coordinates?.dependent && qr(x).rank < p) throw new RangeError("singular design matrix");
 
   const weightScale = weights.reduce((m, v) => Math.max(m, v), 0);
   // The response is first taken about its least-squares fit (the quantile fit is equivariant: y - X b0 has the
@@ -637,22 +646,30 @@ function fitCore(
   // short of the minimum by eps 1e8, and the simplex's tolerances for a descent took real descents for rounding
   // (1.35.1 P4, experiments/fuzz1351-regression-rq.R)
   let shift = new Array<number>(p).fill(0);
-  if (!(p === 1 && x.every((row) => row[0] === x[0]![0]))) {
+  if (!constant) {
     const ls = qrCoef(qr(x), y);
     if (ls.every(Number.isFinite)) shift = ls;
   }
   const yShifted = shift.some((v) => v !== 0) ? y.map((v, i) => v - dot(x[i]!, shift)) : y;
   const yScale = yShifted.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  // a design of nearly parallel columns (the square of a calendar year): the interior point is run, and the uniqueness
+  // told, in coordinates where the columns are orthogonal (rqPolish.ts); the solution is the same
+  const parallel = coordinates !== undefined && coordinates.smallest < NEARLY_PARALLEL;
+  const rotated = parallel ? coordinates.q.map((row) => row.map((v) => v[0])) : x;
+  const rows = method === "fn" ? rotated : x;
   const columnScale = new Array<number>(p).fill(0);
-  for (const row of x) for (let j = 0; j < p; j++) columnScale[j] = Math.max(columnScale[j]!, Math.abs(row[j]!));
+  for (const row of rows) for (let j = 0; j < p; j++) columnScale[j] = Math.max(columnScale[j]!, Math.abs(row[j]!));
   if (columnScale.some((v) => !(v > 0) || !Number.isFinite(v))) throw new RangeError("singular design matrix");
-  const normalizedX = x.map((row, i) => row.map((v, j) => (weights[i]! / weightScale) * (v / columnScale[j]!)));
+  const normalizedX = rows.map((row, i) => row.map((v, j) => (weights[i]! / weightScale) * (v / columnScale[j]!)));
   const normalizedY = yShifted.map((v, i) => (weights[i]! / weightScale) * (v / yScale));
 
   let normalizedBeta: number[];
   let iterations: number;
   let interior: ReturnType<typeof fitFn> | undefined;
-  if (p === 1 && x.every((row) => row[0] === x[0]![0])) {
+  let certified = false;
+  const program: CheckLoss | undefined = coordinates && { ...coordinates, y, w: weights, tau };
+  let found: number[] | undefined;
+  if (constant) {
     const scale = x[0]![0]!;
     const quantile = scale > 0 ? tau : 1 - tau;
     const ordered = y.map((value, i) => ({ value: value / scale, weight: weights[i]! }))
@@ -674,9 +691,9 @@ function fitCore(
     } catch (error) {
       // columns too near to parallel for the walk's tolerances (a product with a covariate at 2.46e6): the search in
       // double-double alone, from the least-squares fit
-      const found = error instanceof RangeError ? rqMinimum(x, y, weights, tau, shift) : undefined;
+      found = error instanceof RangeError && program !== undefined ? rqMinimum(program, x, shift) : undefined;
       if (found === undefined) throw error;
-      fit = { beta: found.map((v, j) => (v - shift[j]!) * columnScale[j]! / yScale), iterations: 0 };
+      fit = { beta: new Array<number>(p).fill(0), iterations: 0 };
     }
     normalizedBeta = fit.beta;
     iterations = fit.iterations;
@@ -723,6 +740,7 @@ function fitCore(
           dualEquality <= 1e-8 * Math.max(1, normalizedX[0]!.reduce((maximum, _, j) => Math.max(maximum,
             Math.abs(normalizedX.reduce((sum, row) => sum + row[j]!, 0))), 0)) &&
           Math.abs(newLoss - dualObjective) <= 1e-8 * Math.max(1, Math.abs(newLoss), Math.abs(dualObjective));
+        certified = certificate;
         if (certificate && newLoss <= oldLoss + 1e-12 * Math.max(1, Math.abs(oldLoss))) normalizedBeta = candidate;
       } catch {
         // Retain the converged central-path estimate if the nearby basis is numerically singular.
@@ -730,21 +748,32 @@ function fitCore(
     }
   }
 
-  let beta = normalizedBeta.map((v, j) => v * yScale / columnScale[j]! + shift[j]!);
-  // the simplex's vertex is checked for optimality and the search goes on where it fails (rqPolish.ts)
-  if (method === "br" || interior === undefined) {
-    const better = p === 1 && x.every((row) => row[0] === x[0]![0]) ? undefined : rqImprove(x, y, weights, tau, beta);
-    if (better !== undefined) {
-      beta = better;
-      normalizedBeta = better.map((v, j) => (v - shift[j]!) * columnScale[j]! / yScale);
-    }
+  let beta: number[];
+  if (found !== undefined) beta = found;
+  else {
+    const own = normalizedBeta.map((v, j) => v * yScale / columnScale[j]!);
+    beta = (rows === x ? own : coordinates!.t.map((row) => dot(row, own))).map((v, j) => v + shift[j]!);
   }
+  // the vertex of the simplex is checked for optimality and the search goes on where it fails (rqPolish.ts); so is the
+  // interior point's solution where its duality gap does not certify it, up to the gap that eps allows
+  let uncertified = false;
+  if (program !== undefined && found === undefined && (method === "br" || interior === undefined || parallel || !certified)) {
+    const slack = interior === undefined ? 0 : (10 * eps + (parallel ? 0 : 1e-9)) * weightScale * yScale;
+    const better = rqImprove(program, x, beta, slack);
+    if (better === "unknown") uncertified = true;
+    else if (better !== "minimum") beta = found = better;
+  }
+  if (found !== undefined && method === "br") normalizedBeta = found.map((v, j) => (v - shift[j]!) * columnScale[j]! / yScale);
   const fitted = x.map((row) => dot(row, beta));
   const residuals = y.map((v, i) => v - fitted[i]!);
   let rho = 0;
   for (let i = 0; i < n; i++) rho += weights[i]! * residuals[i]! * (tau - (residuals[i]! < 0 ? 1 : 0));
-  const nonunique = method === "br" && dualAtBound(normalizedX, normalizedY, normalizedBeta, tau);
-  return { beta, fitted, residuals, rho, converged: true, iterations, nonunique };
+  let nonunique = false;
+  if (method === "br") {
+    const residual = normalizedY.map((v, i) => v - dot(normalizedX[i]!, normalizedBeta));
+    nonunique = dualAtBound(parallel ? rotated.map((row, i) => row.map((v) => (weights[i]! / weightScale) * v)) : normalizedX, normalizedY, residual, tau);
+  }
+  return { beta, fitted, residuals, rho, converged: true, iterations, nonunique, uncertified };
 }
 
 /**
@@ -756,9 +785,8 @@ function fitCore(
  * below tau = 1/3); a solution with more than p zero residuals (ties, an exact fit) is not flagged, as R did not
  * there (1.34.0, experiments/check134-X3b-log.md)
  */
-function dualAtBound(x: readonly number[][], y: readonly number[], beta: readonly number[], tau: number): boolean {
-  const n = y.length, p = beta.length;
-  const residual = y.map((v, i) => v - dot(x[i]!, beta));
+function dualAtBound(x: readonly number[][], y: readonly number[], residual: readonly number[], tau: number): boolean {
+  const n = y.length, p = x[0]!.length;
   const scale = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
   const zero = residual.flatMap((r, i) => (Math.abs(r) <= 1e-10 * scale ? [i] : []));
   if (zero.length !== p) return false;
@@ -844,6 +872,7 @@ function rqFit(formula: string, data: DataFrame, options: RqOptions = {}, frame:
   const warnings = [...d.warnings, ...nameWarnings];
   if (fits.some((fit) => !fit.converged)) warnings.push("quantile regression did not converge within the iteration limit");
   if (fits.some((fit) => fit.nonunique)) warnings.push(NONUNIQUE);
+  if (fits.some((fit) => fit.uncertified)) warnings.push(UNCERTIFIED);
   // the fitted values and residuals of every row of the model frame, the rows of weight 0 included (as R's rq; before
   // 1.35.1 they were left out, BUG-reg-6, experiments/check1351-p3b-fixes6.json); the fit uses the rows of positive weight
   const allFitted = (fit: (typeof fits)[number]): number[] => (kept.length === d.y!.length ? fit.fitted : d.x.map((row) => dot(row, fit.beta)));
@@ -931,6 +960,7 @@ export interface RqCoefficientSummary {
   /**
    * The confidence limits of `se = "rank"` (R's `lower bd` and `upper bd`); an unbounded limit (few rows) is
    * `-Infinity`, where R reports `-.Machine$double.xmax`.
+   * With tied residuals the limit is that of the profile of the check loss, whatever the order of the rows.
    */
   lower?: number;
   /** Upper confidence limit of `se = "rank"`; an unbounded limit is `Infinity`, where R reports `.Machine$double.xmax`. */
@@ -1167,15 +1197,8 @@ function rqRankDual(xr: readonly number[][], basis: readonly number[], positive:
 function startFit(x: readonly number[][], basis: readonly number[], y: readonly number[]): number[] {
   return solveLinear(basis.map((i) => [...x[i]!]), basis.map((i) => y[i]!));
 }
-/** The path of T(b) as steps, for the tied data of {@link rqRankTiedEndpoint} */
-interface RqRankSteps {
-  /** The response without its perturbation: an event's b is computed from it, on the basis of the perturbed path. */
-  exactY: readonly number[];
-  /** The events passed: T is t from b (in the direction of the path) to the next event. */
-  steps: { b: number; t: number }[];
-}
 function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number, tau: number, start: number,
-  startBasis: readonly number[], direction: 1 | -1, critical: number, record?: RqRankSteps): number {
+  startBasis: readonly number[], direction: 1 | -1, critical: number): number {
   const n = y.length;
   const xj = x.map((row) => row[j]!);
   const xr = x.map((row) => row.filter((_, k) => k !== j));
@@ -1197,12 +1220,12 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
   }
   if ((direction < 0 ? up : down) / scale < critical * (1 - 1e-12)) return direction * Infinity;
   // residual of row i as c_i - b d_i under a basis
-  const lines = (basis: readonly number[], y1: readonly number[] = y) => {
-    if (q === 0) return { c: [...y1], d: [...xj] };
+  const lines = (basis: readonly number[]) => {
+    if (q === 0) return { c: [...y], d: [...xj] };
     const xb = basis.map((i) => xr[i]!);
-    const u = solveLinear(xb.map((r) => [...r]), basis.map((i) => y1[i]!));
+    const u = solveLinear(xb.map((r) => [...r]), basis.map((i) => y[i]!));
     const v = solveLinear(xb.map((r) => [...r]), basis.map((i) => xj[i]!));
-    return { c: y1.map((yi, i) => yi - dot(xr[i]!, u)), d: xj.map((xi, i) => xi - dot(xr[i]!, v)) };
+    return { c: y.map((yi, i) => yi - dot(xr[i]!, u)), d: xj.map((xi, i) => xi - dot(xr[i]!, v)) };
   };
   const statistic = (basis: readonly number[], positive: readonly boolean[], a: readonly number[]) => {
     const inBasis = new Map(basis.map((i, k) => [i, k]));
@@ -1223,6 +1246,7 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
   let a: number[] = [];
   let found = false;
   let best = -Infinity;
+  let shared = false;
   for (const leave of startBasis) {
     const candidate = startBasis.filter((i) => i !== leave).slice(0, q);
     if (candidate.length !== q) continue;
@@ -1230,6 +1254,7 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
     try { ln = lines(candidate); } catch { continue; }
     const sign = y.map((_, i) => {
       const r = ln.c[i]! - start * ln.d[i]!;
+      if (Math.abs(r) <= RANK_TOL * (1 + Math.abs(y[i]!)) && !startBasis.includes(i)) throw new RankPathError("rank inversion: tied residuals at the estimate");
       return Math.abs(r) > RANK_TOL * (1 + Math.abs(y[i]!)) ? r > 0 : -direction * ln.d[i]! > 0;
     });
     const dual = rqRankDual(xr, candidate, sign, tau);
@@ -1242,6 +1267,8 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
     }
     // ties (the same dual vector from several bases) go to the basis whose leaving row has a positive residual
     const score = -direction * value + (sign[leave] ? RANK_TOL / 2 : 0);
+    if (found && Math.abs(score - best) < RANK_TOL / 4) shared = true;
+    else if (!found || score > best) shared = false;
     if (!found || score > best) { basis = candidate; positive = sign; a = dual; best = score; found = true; }
   }
   if (!found) {
@@ -1253,19 +1280,14 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
     if (exact) return start;
     throw new RankPathError("rank inversion: no feasible restricted basis at the estimate");
   }
+  if (shared) throw new RankPathError("rank inversion: several bases at the estimate");
   let b = start;
   let t = statistic(basis, positive, a);
   const target = direction < 0 ? critical : -critical;
   // T is already past the critical value just beyond the estimate (its values are discrete; few rows, a low level):
   // the endpoint is the estimate, as R's. Before 1.35.1 it was interpolated towards the next event (1.35.1 P4,
   // experiments/fuzz1351-regression-rq.R)
-  // (with tied x a row's d_i is 0 but for its rounding)
-  const flat = record === undefined ? 0 : RANK_TOL * xj.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-  let crossed: number | undefined;
-  if (record !== undefined) {
-    record.steps.push({ b: start, t });
-    if (direction < 0 ? t >= target : t <= target) crossed = start;
-  } else if (direction < 0 ? t >= target : t <= target) return start;
+  if (direction < 0 ? t >= target : t <= target) return start;
   for (let iteration = 0; iteration < 50 * n; iteration++) {
     const { c, d } = lines(basis);
     const inBasis = new Set(basis);
@@ -1273,19 +1295,16 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
     let step = Infinity;
     let k = -1;
     for (let i = 0; i < n; i++) {
-      if (inBasis.has(i) || Math.abs(d[i]!) <= flat) continue;
+      if (inBasis.has(i) || d[i] === 0) continue;
       const root = c[i]! / d[i]!;
       const s = (root - b) * direction;
       if (s > RANK_TOL * (1 + Math.abs(b)) && s < step) { step = s; k = i; }
     }
-    if (k < 0) return crossed ?? direction * Infinity;
+    if (k < 0) return direction * Infinity;
     const next = b + direction * step;
-    let exactNext = next;
-    if (record !== undefined) {
-      const ln = lines(basis, record.exactY);
-      exactNext = ln.c[k]! / ln.d[k]!;
-      // T has crossed and the events of that b (one kink of the data without the perturbation) are all passed
-      if (crossed !== undefined && (exactNext - crossed) * direction > RANK_TIE_TOL * (1 + Math.abs(crossed))) return crossed;
+    // several residuals reach 0 together: the vertices that the path can pass, and its events, depend on their order
+    for (let i = 0; i < n; i++) {
+      if (i !== k && !inBasis.has(i) && Math.abs(c[i]! - next * d[i]!) <= RANK_TOL * (1 + Math.abs(y[i]!) + Math.abs(next * xj[i]!))) throw new RankPathError("rank inversion: tied residuals");
     }
     // every non-basic residual that reaches 0 at this b (ties are common) changes sign before T is recorded; each
     // change keeps the basis when the dual stays feasible and is a pivot otherwise
@@ -1314,77 +1333,35 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
       const kept = rqRankDual(xr, nextBasis, flipped, tau);
       if (kept) { nextPositive = flipped; dual = kept; continue; }
       // pivot: the row enters, and the leaving row is the one that keeps the dual feasible
-      let pivoted = false;
+      // (several can, with a covariate of few values: then the one whose residual changes least with b, that is the
+      // largest pivot, the choice nearest to R's intervals, experiments/fix1492/P5/03-rank-path-grouped.txt)
+      let entered: { basis: number[]; positive: boolean[]; dual: number[]; rate: number } | undefined;
+      let alike = false;
       for (const leave of nextBasis) {
         const candidate = nextBasis.map((i) => (i === leave ? flip : i));
         let lc;
         try { lc = lines(candidate); } catch { continue; }
         const sign = flipped.map((v, i) => (i === leave ? -direction * lc.d[i]! > 0 : v));
         const trial = rqRankDual(xr, candidate, sign, tau);
-        if (trial) { nextBasis = candidate; nextPositive = sign; dual = trial; pivoted = true; break; }
+        if (!trial) continue;
+        const rate = Math.abs(lc.d[leave]!);
+        if (entered !== undefined && Math.abs(rate - entered.rate) <= 1e-9 * Math.max(rate, entered.rate)) alike = true;
+        else if (entered === undefined || rate < entered.rate) {
+          entered = { basis: candidate, positive: sign, dual: trial, rate };
+          alike = false;
+        }
       }
-      if (!pivoted) throw new RankPathError("rank inversion: no feasible pivot");
+      // (two alike: the path would depend on the order of the rows)
+      if (alike) throw new RankPathError("rank inversion: several feasible pivots");
+      if (entered === undefined) throw new RankPathError("rank inversion: no feasible pivot");
+      ({ basis: nextBasis, positive: nextPositive, dual } = entered);
     }
     if (!dual) throw new RankPathError("rank inversion: no feasible pivot");
     const nextT = statistic(nextBasis, nextPositive, dual);
-    if (record !== undefined) {
-      record.steps.push({ b: exactNext, t: nextT });
-      if (direction < 0 ? nextT >= target : nextT <= target) crossed ??= exactNext;
-    } else if (direction < 0 ? nextT >= target : nextT <= target) {
-      return b + ((next - b) * (target - t)) / (nextT - t);
-    }
+    if (direction < 0 ? nextT >= target : nextT <= target) return b + ((next - b) * (target - t)) / (nextT - t);
     b = next; t = nextT; basis = nextBasis; positive = nextPositive; a = dual;
   }
   throw new RankPathError("rank inversion did not converge");
-}
-const RANK_TIE_TOL = 1e-9;
-/**
- * An endpoint where ties stop the path of {@link rqRankEndpoint}: several rows reach a residual of 0 together and no
- * single exchange keeps the basis dual feasible. T(b) is there defined as everywhere: with V(b) the minimum of the
- * check loss of y - x_j b on the other columns, a convex function made of straight pieces, T(b) is -V'(b) / scale. Its
- * steps are found by the same path on a response whose ties are broken by a millionth of its size; each event's b is
- * computed from the response as given (on the basis found), and the events that ties had split are put together again.
- * The endpoint is then the interpolation between the events around the crossing, as for data without ties.
- */
-function rqRankTiedEndpoint(x: readonly number[][], y: readonly number[], j: number, tau: number, start: number,
-  direction: 1 | -1, critical: number,
-  about?: { x: readonly number[][]; coefficient: (b: readonly number[]) => number }): number {
-  const size = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
-  // a fixed sequence over (-0.5, 0.5) without linear relations (a multiplicative congruential generator of its own),
-  // given in the order of the rows' values: the result does not use the random stream nor depend on the rows' order
-  const order = y.map((_, i) => i).sort((a, b) => {
-    if (y[a] !== y[b]) return y[a]! - y[b]!;
-    const k = x[a]!.findIndex((v, c) => v !== x[b]![c]);
-    return k < 0 ? 0 : x[a]![k]! - x[b]![k]!;
-  });
-  const perturbed = [...y];
-  let state = 20261223;
-  for (const i of order) {
-    state = (state * 48271) % 2147483647;
-    perturbed[i] = y[i]! + 1e-6 * size * (state / 2147483647 - 0.5);
-  }
-  const xf = about?.x ?? x;
-  const fit = fitOne(xf.map((r) => [...r]), perturbed, y.map(() => 1), tau, "br", 500, 1e-12);
-  const basis = rankStartBasis(xf, perturbed.map((v, i) => v - dot(xf[i]!, fit.beta)));
-  const record: RqRankSteps = { exactY: y, steps: [] };
-  const at = about === undefined ? fit.beta[j]! : about.coefficient(fit.beta);
-  const end = rqRankEndpoint(x, perturbed, j, tau, at, basis, direction, critical, record);
-  if (record.steps.length === 0) return end; // T cannot reach the critical value
-  record.steps[0]!.b = startFit(x, basis, y)[j]!;
-  // the steps beyond the estimate, those of one b put together. Between two minimisers T is 0
-  const same = (u: number, v: number) => Math.abs(u - v) <= RANK_TIE_TOL * (1 + Math.abs(v));
-  const steps = [{ b: start, t: 0 }];
-  for (const step of record.steps) {
-    const last = steps[steps.length - 1]!;
-    if (same(step.b, last.b) || (step.b - last.b) * direction < 0) last.t = step.t;
-    else steps.push({ ...step });
-  }
-  const target = direction < 0 ? critical : -critical;
-  const past = steps.findIndex(({ t }) => (direction < 0 ? t >= target : t <= target));
-  if (past < 0) return direction * Infinity;
-  if (past === 0) return start;
-  const inner = steps[past - 1]!, outer = steps[past]!;
-  return inner.b + ((outer.b - inner.b) * (target - inner.t)) / (outer.t - inner.t);
 }
 /** p of the rows of smallest residual that have full rank (several rows of zero residual may share their x) */
 function rankStartBasis(x: readonly number[][], residuals: readonly number[]): number[] {
@@ -1416,10 +1393,34 @@ function orthogonalOthers(x: readonly number[][], k: number): number[][] {
   }
   return out;
 }
+/**
+ * The limits where several residuals reach 0 together (tied data), or where the path of {@link rqRankEndpoint} finds no
+ * feasible exchange: by the definition of T (see {@link rankLimit}). With ties the events and the vertices of the path
+ * depend on the order of the rows; the definition does not
+ */
+function rankLimitByDefinition(model: RqModel, beta: readonly number[], tau: number, level: number): (j: number, direction: 1 | -1) => number {
+  let prepared: { program: CheckLoss; vertex: RqVertex | undefined; slopes: number[] } | undefined;
+  return (j, direction) => {
+    if (prepared === undefined) {
+      const { x, y, weights: w } = model;
+      const program = { ...rqCoordinates(x), y, w, tau };
+      // sum_i xt_i^2 = 1 / (Xw'Xw)^-1_jj, and (Xw'Xw)^-1 = T T' / n in the coordinates of the weighted rows
+      const t = w.every((v) => v === 1) ? program.t : rqCoordinates(x.map((row, i) => row.map((v) => v * w[i]!))).t;
+      const critical = qt((1 + level) / 2, y.length - beta.length) as number;
+      const slopes = t.map((row) => critical * Math.sqrt((tau * (1 - tau) * y.length) / row.reduce((s, v) => s + v * v, 0)));
+      prepared = { program, vertex: rqVertex(program, x, beta), slopes };
+    }
+    const { program, vertex, slopes } = prepared;
+    const limit = vertex === undefined ? undefined : rankLimit(program, vertex, beta[j]!, j, direction, slopes[j]!);
+    if (limit === undefined) throw new RangeError("rank inversion: the profile of the check loss could not be followed");
+    return limit;
+  };
+}
 function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, level: number): [number, number][] {
+  const byDefinition = rankLimitByDefinition(model, beta, tau, level);
   const cen = designCentering(model.x);
   if (cen === undefined) {
-    const own = rqRankOn(model, model.x, beta, tau, level);
+    const own = rqRankOn(model, model.x, beta, tau, level, byDefinition);
     return beta.map((_, j) => own(j));
   }
   // With a covariate far from 0 the restricted paths lose their vertices (no feasible basis on tied data, limits that
@@ -1429,10 +1430,10 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
   const centred = [...beta];
   for (let j = 0; j < beta.length; j++) if (j !== cen.k) centred[cen.k] = centred[cen.k]! + cen.ratio[j]! * beta[j]!;
   const design = centerRows(model.x, cen);
-  const about = rqRankOn(model, design, centred, tau, level);
+  const about = rqRankOn(model, design, centred, tau, level, byDefinition);
   // (the intercept's paths are walked on the design as it is, with the start and the fit of the tied case taken from
   // the centred one: the same rows, where their rank can be told)
-  const atZero = rqRankOn(model, model.x, beta, tau, level, { design, beta: centred, ...cen });
+  const atZero = rqRankOn(model, model.x, beta, tau, level, byDefinition, { design, beta: centred, ...cen });
   return beta.map((_, j) => (j === cen.k ? atZero(j) : about(j)));
 }
 /**
@@ -1440,7 +1441,7 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
  * design of the same column space, for the choice of rows where `design` has columns far from 0
  */
 function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly number[], tau: number, level: number,
-  about?: { design: readonly number[][]; beta: readonly number[]; k: number; ratio: number[] }): (j: number) => [number, number] {
+  byDefinition: (j: number, direction: 1 | -1) => number, about?: { design: readonly number[][]; beta: readonly number[]; k: number; ratio: number[] }): (j: number) => [number, number] {
   const w = model.weights;
   const xw = design.map((row, i) => row.map((v) => v * w[i]!));
   const yw = model.y.map((v, i) => v * w[i]!);
@@ -1480,12 +1481,6 @@ function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly nu
       response = y.map((v, i) => (Math.abs(v - fitted[i]!) <= 64 * Number.EPSILON * Math.abs(v) ? 0 : v - fitted[i]!));
       bj = 0;
     }
-    // the coefficient j of the design from those of the centred one
-    const other = xc === undefined ? undefined : {
-      x: xc,
-      coefficient: (b: readonly number[]): number =>
-        j !== about!.k ? b[j]! : b.reduce((s, v, m) => (m === j ? s : s - (about!.ratio[m]! * v * kx[j]!) / kx[m]!), b[j]!),
-    };
     const back = (v: number): number => (v / kx[j]!) * ky;
     // (the estimate itself where the path returns it: (b / ky) * kx and back need not round to b)
     const end = (direction: 1 | -1): number => {
@@ -1494,7 +1489,7 @@ function rqRankOn(model: RqModel, design: readonly number[][], beta: readonly nu
         v = rqRankEndpoint(onSpan, response, j, tau, bj, startBasis, direction, critical);
       } catch (error) {
         if (!(error instanceof RankPathError)) throw error;
-        v = rqRankTiedEndpoint(onSpan, response, j, tau, bj, direction, critical, other);
+        return byDefinition(j, direction);
       }
       return v === bj ? beta[j]! : moved ? beta[j]! + back(v) : back(v);
     };

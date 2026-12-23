@@ -1,0 +1,7 @@
+- `rq`: for squares or products of a covariate far from 0 (calendar years, epoch milliseconds) the default method, and "fn", could return coefficients whose check loss was not the minimum, without a warning (years 2010 to 2015 with x^2: 5.90 for 2.33), or stop ("could not construct a full-rank initial quantile-regression basis", "invalid interior point"). The minimum is returned.
+- `rq`: "singular design matrix" for a design of full rank whose columns are nearly parallel (x^2 of dates within a year). It is fitted.
+- `rq`, `method: "fn"`: on tied data the result could be above the minimum by up to about 1e-8 of it; it is the minimum.
+- `rqSummary` (`se: "rank"`): "rank inversion: no feasible pivot" on tied data with a covariate far from 0. The limits are given.
+- `rqSummary` (`se: "rank"`): with ties, or a covariate of few values, limits changed with the order of the rows (2.9795 or 2.9692 for one data set). They do not.
+- `nls` (`algorithm: "port"`): "number of iterations exceeded" where a bound keeps the curve away from the data. It converges.
+- `nlsConfint`: a profile limit could be too narrow where the other parameters have a second minimum (10.88 for 11.92). It lies on the lowest branch.
