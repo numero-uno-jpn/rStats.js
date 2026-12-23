@@ -47,7 +47,7 @@ describe('"" as a level of a fit without levels (D1488)', () => {
   it("predict and emmeans", () => {
     const fit = lm("y ~ g", d);
     const p = predict(fit, { g: ["a", ""] });
-    const values = "fit" in (p as object) ? (p as { fit: number[] }).fit : (p as number[]);
+    const values = (p as unknown as { fit: number[] }).fit;
     close(values[0]!, 3.5);
     close(values[1]!, 1.5);
     const em = emmSummary(emmeans(fit, "g")).data.emmean!;
