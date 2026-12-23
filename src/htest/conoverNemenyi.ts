@@ -18,7 +18,7 @@
 
 // generated: na-normalize.mjs (import)
 import { rankAndTies } from "../internal/sortNumbers.js";
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pt } from "../distributions/t.js";
@@ -157,6 +157,7 @@ export function kwAllPairsConoverTest(x: Sample, g: readonly GroupLabel[], optio
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwAllPairsConoverTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_ALL_PAIRS_CONOVER_TEST_KEYS, "kwAllPairsConoverTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const adjust = adjustMethod(options);
   const d = levelsLayout(x, g, options.levels, "kwAllPairsConoverTest");
   const { R, ssWithin, ties } = oneWayRanks(d);
@@ -196,6 +197,7 @@ export function kwManyOneConoverTest(x: Sample, g: readonly GroupLabel[], option
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwManyOneConoverTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_MANY_ONE_CONOVER_TEST_KEYS, "kwManyOneConoverTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const adjust = adjustMethod(options);
   const d = levelsLayout(x, g, options.levels, "kwManyOneConoverTest", true);
@@ -248,6 +250,7 @@ export function kwAllPairsNemenyiTest(x: Sample, g: readonly GroupLabel[], optio
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwAllPairsNemenyiTest", ["dist: ...","dist","dist: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_ALL_PAIRS_NEMENYI_TEST_KEYS, "kwAllPairsNemenyiTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const dist = matchChoice(options.dist, ["Tukey", "Chisquare"] as const);
   const d = levelsLayout(x, g, options.levels, "kwAllPairsNemenyiTest");
   const { R, ties, tieSum } = oneWayRanks(d);
@@ -383,6 +386,8 @@ export function frdAllPairsConoverTest(
   checkOptions(c, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   checkOptionChoice(c, "pAdjustMethod", FRD_ALL_PAIRS_CONOVER_TEST_P_ADJUST_METHOD_VALUES, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  a = naLabels(a); // generated: na-normalize.mjs
+  b = naLabels(b); // generated: na-normalize.mjs
   const long = Array.isArray(a) || ArrayBuffer.isView(a);
   const options = (long ? c : a) ?? {};
   const adjust = adjustMethod(options as ConoverTestOptions);
@@ -437,6 +442,8 @@ export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[]): PMCMR
 export function frdAllPairsNemenyiTest(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[]): PMCMRResult;
 export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[] | Sample, groups?: readonly GroupLabel[], blocks?: readonly GroupLabel[]): PMCMRResult {
   y = naNumbers(y); // generated: na-normalize.mjs
+  groups = naLabels(groups); // generated: na-normalize.mjs
+  blocks = naLabels(blocks); // generated: na-normalize.mjs
   const B = blocksOf(y, groups, blocks);
   const nb = B.y.length;
   const k = B.labels.length;
@@ -490,6 +497,8 @@ export function frdManyOneNemenyiTest(
   checkOptions(c, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   checkOptionChoice(c, "alternative", FRD_MANY_ONE_NEMENYI_TEST_ALTERNATIVE_VALUES, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  a = naLabels(a); // generated: na-normalize.mjs
+  b = naLabels(b); // generated: na-normalize.mjs
   const long = Array.isArray(a) || ArrayBuffer.isView(a);
   const options = ((long ? c : a) ?? {}) as FrdManyOneNemenyiTestOptions;
   const alternative = matchAlternative(options.alternative);

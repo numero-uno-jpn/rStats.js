@@ -23,6 +23,7 @@
 //   another term, while it is above alphaFixed; each term's test is its Type III F-test with Satterthwaite's df, or,
 //   once no random-effects term is left, the F-test of lm's drop1).
 
+import { nameSource } from "./formulaExpr.js";
 import { lmer, lmerInternals, type LmerOptions, type LmerResult } from "./lmer.js";
 import { lmerAnova, sameFrame } from "./lmerAnova.js";
 import { emmeans, emmSummary, contrast } from "./emmeans.js";
@@ -91,7 +92,7 @@ function piecesOf(fit: LmerResult): FormulaPieces {
 }
 
 /** The variable of a label factor(n) of a term, undefined for another call or a column */
-const factorOf = (label: string): string | undefined => /^(?:as\.)?factor\(([A-Za-z.][\w.]*)\)$/.exec(label)?.[1];
+const factorOf = (label: string): string | undefined => new RegExp(String.raw`^(?:as\.)?factor\((${nameSource})\)$`, "u").exec(label)?.[1];
 
 /** The formula of the pieces with the given random-effects terms and fixed terms (identical random terms once) */
 function formulaOf(p: FormulaPieces, random: readonly string[], fixedLabels: readonly string[] = p.fixedLabels): string {

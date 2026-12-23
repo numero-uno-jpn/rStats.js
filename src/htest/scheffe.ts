@@ -12,7 +12,7 @@
 
 // generated: na-normalize.mjs (import)
 import { rankAndTies } from "../internal/sortNumbers.js";
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf, qf } from "../distributions/f.js";
@@ -53,6 +53,7 @@ export function scheffeTest(x: Sample, g: readonly GroupLabel[], options: GroupL
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "scheffeTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, SCHEFFE_TEST_KEYS, "scheffeTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   if (Array.from(x).some((v) => v === Infinity || v === -Infinity)) throw new RangeError("infinite values are not allowed");
   const d = levelsLayout(x, g, options.levels, "scheffeTest");
   const { m, s2, df } = pooled(d);
@@ -125,6 +126,7 @@ export function scheffePostHoc(x: Sample, g: readonly GroupLabel[], options: Sch
   checkOptions(options, SCHEFFE_POST_HOC_KEYS, "scheffePostHoc"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["contrasts"]); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const confLevel = options.confLevel === undefined ? 0.95 : options.confLevel;
   if (confLevel !== null) {
     checkConfLevel(confLevel);

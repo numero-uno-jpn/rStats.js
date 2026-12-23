@@ -7,7 +7,8 @@
 // phi^|t - t'| / sqrt(w w'); and rvars, the correlation matrices given row by row. No R or package source was read.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { cellNumber } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabelOptions } from "../internal/missing.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
 import { maxOf } from "../internal/extremes.js";
@@ -89,6 +90,7 @@ export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult
   checkOptions(options, VCALC_KEYS, "vcalc"); // generated: option-keys.mjs
   vi = naNumbers(vi); // generated: na-normalize.mjs
   options = naOptions(options, ["time1", "time2", "w1", "w2", "rho"]); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["cluster", "subgroup", "obs", "type", "grp1", "grp2"]); // generated: na-normalize.mjs
   const k = vi.length;
   const txt = (x: readonly (number | string)[] | undefined, name: string): string[] | undefined => {
     if (x === undefined) return undefined;
@@ -194,7 +196,7 @@ function positiveDefinite(A: number[][]): boolean {
  * otherwise; Choice of 1.35.0). A missing value used: NaN in V and metafor's warning (its spelling "rvals").
  */
 function vcalcRvars(vi: readonly number[], cl: string[], sg: string[] | undefined, options: VcalcOptions): VcalcResult {
-  const k = vi.length, cols = options.rvars!.map((c) => Array.from(c, (z) => (z === null ? NaN : Number(z))));
+  const k = vi.length, cols = options.rvars!.map((c) => Array.from(c, cellNumber));
   for (const c of cols) if (c.length !== k) throw new RangeError(`Length of the variables of 'rvars' (${c.length}) does not match the length of 'vi' (${k}).`);
   for (const v of vi) if (!(v >= 0)) throw new RangeError("Sampling variances must be non-negative.");
   const warnings: string[] = [];

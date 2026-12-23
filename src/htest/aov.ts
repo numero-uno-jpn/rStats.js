@@ -13,7 +13,7 @@
 
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ptukey, qtukey } from "../distributions/tukey.js";
@@ -92,6 +92,7 @@ export function aov(
   checkOptions(options, AOV_KEYS, "aov"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   if (typeof x === "string") return reported("aov", aovFormula(x, g as DataFrame, options));
   return reported("aov", aovGroups(x, g as readonly GroupLabel[] | undefined));
 }
@@ -245,6 +246,7 @@ export function TukeyHSD(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   g = plainArrays(g);
   let labels: readonly GroupLabel[] | undefined;
   if (g !== undefined && !Array.isArray(g)) options = g as TukeyHSDOptions;

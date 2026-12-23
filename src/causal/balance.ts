@@ -5,7 +5,7 @@
 // the categorical SMD. Written for rStats.js (no ported code).
 import { plainArrays, plainColumns } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { naOptions } from "../internal/missing.js";
 import { ginv } from "../linalg/kappa.js";
 import type { MatchResult } from "./match.js";
@@ -171,6 +171,7 @@ export function balTab(tr: readonly (number | string | boolean | null)[],
     checkOptionChoice(options, "estimand", BAL_TAB_ESTIMAND_VALUES, "balTab", []); // generated: option-keys.mjs
     checkOptionChoice(options, "binary", BAL_TAB_BINARY_VALUES, "balTab", []); // generated: option-keys.mjs
     options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
+    tr = naLabels(tr); // generated: na-normalize.mjs
   const { match: m, weightit: wi, binary = "raw", levels = {} } = options;
   tr = plainArrays(tr);
   covariates = plainColumns(covariates);
@@ -339,6 +340,8 @@ export function tableOneSmd(x: readonly (number | string | null)[], group: reado
   options: TableOneSmdOptions = {}): number {
     if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tableOneSmd", ["factor: ...","factor: ...","factor"]); // generated: option-keys.mjs
     checkOptions(options, TABLE_ONE_SMD_KEYS, "tableOneSmd"); // generated: option-keys.mjs
+    x = naLabels(x); // generated: na-normalize.mjs
+    group = naLabels(group); // generated: na-normalize.mjs
   const { factor = false } = options;
   x = plainArrays(x);
   group = plainArrays(group);

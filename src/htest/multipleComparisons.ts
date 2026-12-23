@@ -17,7 +17,7 @@
 
 // generated: na-normalize.mjs (import)
 import { rankAndTies } from "../internal/sortNumbers.js";
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
 import { ptukey } from "../distributions/tukey.js";
@@ -263,6 +263,7 @@ export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options:
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwAllPairsDunnTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_ALL_PAIRS_DUNN_TEST_KEYS, "kwAllPairsDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
   rejectNullOptions(options, [], ["pAdjustMethod"]);
   const adjust = options.pAdjustMethod ?? "holm";
@@ -295,6 +296,7 @@ export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: 
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwManyOneDunnTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_MANY_ONE_DUNN_TEST_KEYS, "kwManyOneDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
   rejectNullOptions(options, [], ["pAdjustMethod"]);
@@ -350,6 +352,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dunnettTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, DUNNETT_TEST_KEYS, "dunnettTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const d = levelsLayout(x, g, options.levels, "dunnettTest", true);
   const { m, s2, df } = pooled(d);
@@ -391,6 +394,7 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "manyOneUTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, MANY_ONE_UTEST_KEYS, "manyOneUTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   // 1.44.3 (V6): a null pAdjustMethod is R's NA, an error (before: the default)
   rejectNullOptions(options, [], ["pAdjustMethod"]);
@@ -443,6 +447,7 @@ export function dscfAllPairsTest(x: Sample, g: readonly GroupLabel[], options: G
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dscfAllPairsTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, DSCF_ALL_PAIRS_TEST_KEYS, "dscfAllPairsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const d = levelsLayout(x, g, options.levels, "dscfAllPairsTest");
   const stat = lowerTable(d.k, (i, j) => {
     const ni = d.n[i]!;
@@ -492,6 +497,7 @@ export function tamhaneT2Test(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tamhaneT2Test", ["welch: ...","welch: ...","welch"]); // generated: option-keys.mjs
   checkOptions(options, TAMHANE_T2_TEST_KEYS, "tamhaneT2Test"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const d: Layout = (() => {
     if (g !== undefined) return levelsLayout(x as Sample, g, options.levels, "tamhaneT2Test");
     if (options.levels !== undefined) throw new RangeError("tamhaneT2Test: levels apply to the form (x, g)");
@@ -554,6 +560,7 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: Gr
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "gamesHowellTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, GAMES_HOWELL_TEST_KEYS, "gamesHowellTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const d = levelsLayout(x, g, options.levels, "gamesHowellTest");
   // moments of the data scaled by a power of 2 (exact), so that the variances stay in range; q and df have no units
   const gm = groupMoments(d.groups);
@@ -586,6 +593,7 @@ export function tukeyTest(x: Sample, g: readonly GroupLabel[], options: GroupLev
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tukeyTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_TEST_KEYS, "tukeyTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const d = levelsLayout(x, g, options.levels, "tukeyTest");
   const { m, s2, df } = pooled(d);
   // ptukey is defined from 2 df: with 1 the p-values were NaN (as TukeyHSD, #315)
@@ -664,6 +672,7 @@ export function dunnTest(x: Sample, g: readonly GroupLabel[], options: DunnTestO
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "dunnTest", ["method: ...","method","altp"]); // generated: option-keys.mjs
   checkOptions(options, DUNN_TEST_KEYS, "dunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null method or altp is R's NA, an error (R: "missing value where TRUE/FALSE needed" for both)
   rejectNullOptions(options, ["altp", "method"]);
   const method = options.method ?? "none";
@@ -796,6 +805,7 @@ export function glhtDunnett(x: Sample, g: readonly GroupLabel[], options: GlhtDu
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glhtDunnett", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, GLHT_DUNNETT_KEYS, "glhtDunnett"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
   const d = levelsLayout(x, g, options.levels, "glhtDunnett", true);
   const { m, s2, df, k } = pooled(d);

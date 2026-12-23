@@ -8,7 +8,7 @@
 
 import { checkSample, checkLabels } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { levelText } from "../internal/levels.js";
@@ -164,6 +164,7 @@ export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: Pair
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pairwiseTTest", ["poolSd: ...","alternative","poolSd"]); // generated: option-keys.mjs
   checkOptions(options, PAIRWISE_TTEST_KEYS, "pairwiseTTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null paired, poolSd or pAdjustMethod is R's NA, an error (before: the default)
   rejectNullOptions(options, ["paired", "poolSd"], ["pAdjustMethod"]);
   const paired = options.paired ?? false;
@@ -236,6 +237,7 @@ export function pairwiseWilcoxTest(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pairwiseWilcoxTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
   checkOptions(options, PAIRWISE_WILCOX_TEST_KEYS, "pairwiseWilcoxTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null paired or pAdjustMethod is R's NA, an error (before: the default)
   rejectNullOptions(options, ["paired"], ["pAdjustMethod"]);
   checkSample(x, "x", "pairwiseWilcoxTest takes the values and their group labels, pairwiseWilcoxTest(x, g)");

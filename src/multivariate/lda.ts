@@ -2,7 +2,7 @@
 
 // generated: na-normalize.mjs (import)
 import { levelsKeyWarnings } from "../internal/levels.js";
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { zeros, mul } from "../internal/denseHelpers.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr } from "../linalg/qr.js";
@@ -362,8 +362,11 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
   checkOptions(options, LDA_KEYS, "lda"); // generated: option-keys.mjs
   // (dataUsage, 1.46.0: the rows of the data or the matrix, also for the leave-one-out classes)
   let ldaUsage: Usage | DataUsage | undefined;
+  // (the grouping as given: naLabels makes "" among numbers NaN, which the matrix form refuses when the caller wrote it)
+  const groupingAsGiven = grouping as readonly unknown[];
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["prior"]); // generated: na-normalize.mjs
+  grouping = naLabels(grouping); // generated: na-normalize.mjs
   if (options.method !== undefined && options.method !== "moment") throw new RangeError("only method = 'moment' is supported");
   let values: number[][], groups: GroupLabel[], names: string[];
   let matrixRows: { na: NaAction; rows: number[]; nInput: number } | undefined;
@@ -439,10 +442,12 @@ export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] 
     // null one: dropped, or an error with naAction "fail" (1.45.1)
     checkLevelsKeys(options.levels, ["grouping"], "lda");
     if (options.levels?.grouping !== undefined && options.groupLevels !== undefined) throw new RangeError("lda: give levels.grouping or groupLevels, not both");
-    const og = orderedLevels(grouping as readonly GroupLabel[], options.levels, { fn: "lda", name: "grouping" });
+    // ("" among numbers is a missing label like null, its row left out, as in the formula form; 1.49.2)
+    const labelled = (grouping === groupingAsGiven ? grouping : Array.from(grouping as readonly GroupLabel[], (v, i) => (groupingAsGiven[i] === "" ? null : v))) as readonly GroupLabel[];
+    const og = orderedLevels(labelled, options.levels, { fn: "lda", name: "grouping" });
     matrixDeclared = og?.order ?? options.groupLevels;
     groups = og !== undefined ? og.labels.map((l) => (typeof l === "number" ? (null as unknown as GroupLabel) : l))
-      : unlistedAsMissing(Array.from(grouping as readonly GroupLabel[]), options.groupLevels);
+      : unlistedAsMissing(Array.from(labelled), options.groupLevels);
     names = options.xNames ? Array.from(options.xNames) : Array.from({ length: values[0]?.length ?? 0 }, (_, i) => `x${i + 1}`);
     // naAction given: as the formula form, the rows with a missing value in x or in the grouping ("fail": R's error;
     // 1.43.0 review: it was ignored). Without it, a missing value in x is R's error, as R's default. R's

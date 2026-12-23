@@ -8,7 +8,7 @@
 // stop at their tolerance (oracle/weightit-behaviour.md, Choices 2): the weights agree with R's to about 1e-8 relative.
 import { plainArrays, plainColumns } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels, naLabelOptions } from "../internal/missing.js";
 import { glm } from "../models/glm.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -332,6 +332,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
   options: WeightitOptions = {}): WeightitResult {
     if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "weightit", ["method: ...","method","stabilize"]); // generated: option-keys.mjs
     checkOptions(options, WEIGHTIT_KEYS, "weightit"); // generated: option-keys.mjs
+    tr = naLabels(tr); // generated: na-normalize.mjs
   const { method: given = "glm", estimand = "ATE", stabilize = false } = options;
   tr = plainArrays(tr);
   const method = given === "ps" ? "glm" : given;
@@ -503,6 +504,7 @@ export function trimWeights(w: WeightitResult | readonly number[], options: Trim
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "trimWeights", ["at","at: ...","lower"]); // generated: option-keys.mjs
   checkOptions(options, TRIM_WEIGHTS_KEYS, "trimWeights"); // generated: option-keys.mjs
   w = naNumbers(w); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["treat"]); // generated: na-normalize.mjs
   const { at, lower = false } = options;
   if (!(at > 0) || !Number.isFinite(at)) throw new RangeError("'at' must be a positive number");
   if (Array.isArray(w) || ArrayBuffer.isView(w)) {

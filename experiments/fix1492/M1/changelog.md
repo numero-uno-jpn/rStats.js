@@ -1,0 +1,9 @@
+- Group labels, states, clusters, strata, blocks given as arrays (kruskalTest, the post hoc and trend tests, aov, survfit, survdiff, cuminc, crr, coxph, survreg, lda, naiveBayes, split, tapply, aggregate, xtabs, table, vcovCL and others): "" among numbers was a group of its own (dunnettTest took it as the control, cuminc as a further event); split, tapply, aggregate and xtabs stopped ("mixes number and string labels"). It is a missing value now, as null.
+- coeftest, coefci: where a level of a factor and a variable had one name (G2), both rows got the standard error of the later column.
+- sobelTest, mediationMonteCarlo, mediate, moderatedMediation: with such a name, the coefficient of the factor's level could be taken for the variable.
+- loess, predictLoess: "" in a numeric column or point was read as 0; the row is left out (NaN for a point).
+- lmerPredict, glmerPredict: "" in a numeric column of newdata was an error; the row is NaN. "" in offset columns of newdata, nlsPredict, clmmPredict, naiveBayesPredict, survSplit, tmerge, bradleyTerry, vcalc was read as 0; missing now.
+- aggregate, manova, friedmanTest, quadeTest, pageTest (formula) and other formula patterns: Japanese and other non-ASCII column names were refused.
+- manova: "" in a response was an error; in as.numeric(y) the whole column was coded as a factor of its texts (wrong statistics). The row is left out.
+- coxph with frailty(): a weight of 0 was taken (n counted the row); refused now, as without frailty and as R.
+- match: distances of decimals equal up to rounding were not ties (1 match drawn where the integer data had 2 candidates).

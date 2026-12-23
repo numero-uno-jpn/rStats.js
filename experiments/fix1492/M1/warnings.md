@@ -1,0 +1,2 @@
+- coxph with a frailty() term, new error: "Invalid weights, must be >0" (a weight of 0); "'weights' must be finite" (an infinite weight).
+- Functions that refuse a missing label (rmst2, pageTest, the frd tests, vcovCL, metaSubgroup, robustRma, runsTest and others) now give that error for "" among numbers, which was a label of its own before.

@@ -9,7 +9,7 @@
 // generated: na-normalize.mjs (import)
 import { reportWarnings } from "../internal/warnings.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { levelText, numberLevels } from "../internal/levels.js";
 import { compareCodePoints, type DataFrame } from "../models/modelFrame.js";
 import type { Sample } from "../htest/types.js";
@@ -116,7 +116,8 @@ type Raw = DataFrame[string];
 
 /** A column as level labels (null for a missing value) and its levels */
 function factorOf(name: string, col: Raw, given: readonly string[] | undefined): { labels: (string | null)[]; levels: string[] } {
-  const vals = Array.from(col as ArrayLike<number | string | boolean | null>);
+  // ("" among numbers is a missing value, as in the formulas; among strings a level: naLabels, 1.49.2)
+  const vals = naLabels(Array.from(col as ArrayLike<number | string | boolean | null>));
   // (null, NaN or undefined is missing, as in the model frame: src/models/modelFrame.ts)
   const missing = (x: unknown): boolean => x === null || x === undefined || (typeof x === "number" && Number.isNaN(x));
   const kinds = new Set(vals.filter((x) => !missing(x)).map((x) => typeof x));

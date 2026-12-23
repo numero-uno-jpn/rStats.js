@@ -18,7 +18,7 @@
 // test).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
 
 export { cholSolve };
@@ -963,6 +963,9 @@ export function coxph(
   x = naOptions(x, ["init"]); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["start", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  x = naLabelOptions(x, ["id"]); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["id", "strata", "cluster"]); // generated: na-normalize.mjs
   if (typeof time === "string") return coxphFormula(time, status as DataFrame, (x ?? {}) as CoxphFormulaOptions);
   // Surv()'s codings 0/1, 1/2 and logical, also with start (counting process): 1/2 data took 1 as the event (1.45.1),
   // or the levels given (1.46.0)
@@ -1105,7 +1108,10 @@ function frailtyFormulaFit(formula: string, f: SurvFrame, options: Omit<CoxphFor
   if (f.cluster !== undefined) throw new RangeError("a frailty term implies a mixed effects model and cannot use the robust (cluster) variance");
   // (the penalised fit has its own iterations: not supported rather than ignored)
   for (const k of ["init", "control"] as const) if (options[k] !== undefined) throw new RangeError(`'${k}' is not supported with a frailty term`);
-  // the checks of the times that fitCoxph makes
+  // the checks of the weights and times that fitCoxph makes (R's coxph refuses a weight of 0 with a frailty term too:
+  // experiments/fix1492/M1/k12.R; before 1.49.2 it was taken as 0 here, its row counted in n)
+  if (f.weights?.some((v) => !(v > 0))) throw new RangeError("Invalid weights, must be >0");
+  if (f.weights?.some((v) => v === Infinity)) throw new RangeError("'weights' must be finite");
   for (let i = 0; i < f.time.length; i++) {
     if (f.start !== undefined && !(f.start[i]! < f.time[i]!)) throw new RangeError("stop time must be > start time");
     if (f.time[i] === -Infinity || (f.time[i] === Infinity && f.status[i] === 1)) throw new RangeError("event times must be finite");

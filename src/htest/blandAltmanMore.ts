@@ -18,7 +18,7 @@
 
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naLabels, naLabelOptions } from "../internal/missing.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
 import { reported } from "../internal/warnings.js";
 import { ldexp, ldexpWide, scaleToUnit } from "../internal/summary.js";
@@ -438,6 +438,8 @@ export function blandAltmanRepeated(
   checkOptions(options, BLAND_ALTMAN_REPEATED_KEYS, "blandAltmanRepeated"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  subject = naLabels(subject); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["ySubject"]); // generated: na-normalize.mjs
   const { two, mode } = twoMode(options);
   const trueValue = matchChoice(options.trueValue, ["varying", "constant"] as const);
   const method = matchChoice(options.method, ["anova", "zou"] as const);

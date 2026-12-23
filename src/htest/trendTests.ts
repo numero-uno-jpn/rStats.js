@@ -12,7 +12,7 @@
 
 import { checkSample, checkLabels } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm } from "../distributions/normal.js";
 import { dwilcox1 } from "../distributions/wilcox.js";
@@ -314,6 +314,7 @@ export function jonckheereTest(x: Sample, g: readonly GroupLabel[], options: Jon
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "jonckheereTest", ["alternative: ...","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, JONCKHEERE_TEST_KEYS, "jonckheereTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchChoice(options.alternative, ["two.sided", "increasing", "decreasing"] as const);
   const variant = options.variant ?? "DescTools";
   if (variant !== "DescTools" && variant !== "clinfun") throw new RangeError(`invalid variant "${String(variant)}"`);

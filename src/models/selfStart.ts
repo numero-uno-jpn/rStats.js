@@ -7,6 +7,7 @@
 // for these models (they fit the model in their own steps; experiments/optim131-log.md 5, Decisions 11 of
 // oracle/optim131-behaviour.md). Exact (noise-free) data are fitted, where R's starting routines fail (D0532).
 // generated: na-normalize.mjs (import)
+import { isName, nameSource } from "./formulaExpr.js";
 import { naNumber, naNumbers, naVectorized } from "../internal/missing.js";
 import { nls } from "./nls.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -374,7 +375,7 @@ export function getInitial(formula: string, data: DataFrame): Record<string, num
   if (!/\bSS[A-Za-z]+\s*\(/.test(formula)) throw new RangeError("getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)");
   // a constant response: the shape of the curve is not identified (R's SSlogis stops: "0 (non-NA) cases"; the fit
   // here returned an arbitrary midpoint, -674); an error (design rule 1; 1.34.0, experiments/check134-X3b-log.md)
-  const lhs = /^\s*([A-Za-z.][A-Za-z0-9._]*)\s*~/.exec(formula)?.[1];
+  const lhs = new RegExp(String.raw`^\s*(${nameSource})\s*~`, "u").exec(formula)?.[1];
   const yv = lhs === undefined ? undefined : (data[lhs] as readonly unknown[] | undefined);
   if (yv !== undefined && yv.length > 1 && yv.every((v) => v === yv[0])) throw new RangeError("getInitial: the response is constant: the parameters of the curve are not identified");
   const scaled = unitScale(formula, data);
@@ -393,15 +394,14 @@ export function getInitial(formula: string, data: DataFrame): Record<string, num
  * R's own starting routines handle such scales). undefined for any other formula (fitted as given).
  */
 function unitScale(formula: string, data: DataFrame): { data: DataFrame; back: (p: Record<string, number>) => Record<string, number> } | undefined {
-  const m = /^\s*([A-Za-z.][A-Za-z0-9._]*)\s*~\s*(SS[A-Za-z]+)\s*\(([^()]*)\)\s*$/.exec(formula);
+  const m = new RegExp(String.raw`^\s*(${nameSource})\s*~\s*(SS[A-Za-z]+)\s*\(([^()]*)\)\s*$`, "u").exec(formula);
   if (m === null) return undefined;
   const [, yName, model, argText] = m;
   const args = argText!.split(",").map((a) => a.trim());
   const nInputs = model === "SSfol" ? 2 : 1;
   const xName = args[nInputs - 1]!;
   const names = args.slice(nInputs);
-  const name = /^[A-Za-z.][A-Za-z0-9._]*$/;
-  if (!args.every((a) => name.test(a)) || !(yName! in data) || !(xName in data)) return undefined;
+    if (!args.every((a) => isName(a)) || !(yName! in data) || !(xName in data)) return undefined;
   // null is a missing value, as NaN (experiments/debug144-log.md null)
   const col = (c: string): number[] => Array.from(naNumbers(data[c]) as ArrayLike<number>, Number);
   const power = (v: number[]): number => {

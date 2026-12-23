@@ -7,6 +7,7 @@
 // (ref_grid, emmeans; R. V. Lenth, emmeans: Estimated Marginal Means, aka Least-Squares Means).
 
 // generated: na-normalize.mjs (import)
+import { nameSource } from "./formulaExpr.js";
 import { naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -1427,7 +1428,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   for (const v of gvars) {
     if (v.regressOn === undefined) continue;
     const rhs = v.regressOn.split("~")[1]!.trim();
-    const used = [...rhs.matchAll(/[A-Za-z_.][\w.]*/g)].map((m) => m[0]);
+    const used = [...rhs.matchAll(new RegExp(nameSource, "gu"))].map((m) => m[0]);
     for (const u of used) if (data[u] === undefined || newdata[u] === undefined) throw new RangeError(`${fn}: the variable '${u}' in the 'covReduce' formula of '${v.name}' is not a variable of the grid`);
     const fit = lm(`${v.name} ~ ${rhs}`, data);
     newdata[v.name] = lmPredict(fit as never, newdata).fit;

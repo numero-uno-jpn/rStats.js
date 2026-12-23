@@ -56,7 +56,7 @@ const LINE_MARK = " // generated: na-normalize.mjs";
 const IMPORT_MARK = "// generated: na-normalize.mjs (import)";
 /** The helpers' file, and a use of a helper (also by hand, outside the generated lines) */
 const HELPER_FILE = "src/internal/missing.ts";
-const HAND_USE = /\bna(Numbers?|Options|Vectorized)\(/;
+const HAND_USE = /\bna(Numbers?|Options|Vectorized|Labels|LabelOptions)\(/;
 const OPTION_KEYS_MARK = " // generated: option-keys.mjs";
 /** Statements that stay first in a body (see BEFORE_GENERATED in scripts/option-keys.mjs) */
 const STAYS_FIRST = /^checkLmerOptions\(.*\);$/;
@@ -151,6 +151,31 @@ function numericKind(t, top, depth = 0) {
   return out;
 }
 
+/** Arrays that name things or list levels, not data: "" there stays as it is given */
+const NOT_LABELS = /(names|levels|labels|margin)$|^(parm|which|include|exclude|covKeep|rowVars|colVars)$/i;
+
+/**
+ * Whether a type is (or has among its members) an array of labels: of numbers and strings, of values of any kind, or
+ * such arrays nested (factors, a matrix of ratings). There "" among numbers is a missing value too (naLabels)
+ */
+function holdsLabels(t, depth = 0) {
+  if (depth > 6) return false;
+  let number = false;
+  let string = false;
+  for (const m of t.isUnionType() ? t.getTypes() : [t]) {
+    if (!(checker.isArrayType(m) || checker.isTupleType(m) || m.getSymbol()?.name === "ArrayLike")) continue;
+    for (const e of checker.getTypeArguments(m)) {
+      for (const v of e.isUnionType() ? e.getTypes() : [e]) {
+        if (v.flags & (TypeFlags.Any | TypeFlags.Unknown)) return true;
+        if (v.flags & (TypeFlags.Number | TypeFlags.NumberLiteral)) number = true;
+        else if (v.flags & (TypeFlags.String | TypeFlags.StringLiteral)) string = true;
+      }
+      if (holdsLabels(e, depth + 1)) return true;
+    }
+  }
+  return number && string;
+}
+
 /**
  * The keys of an options object whose values are numeric arrays (weights, the columns of escalc): those of the
  * members of the type named ...Options (or of any object member at a parameter named options), each with a type that
@@ -167,24 +192,26 @@ function optionKeys(t, paramName, parameters) {
     if (m.isIntersectionType() && m.getTypes().some((x) => x.flags & TypeFlags.Primitive)) continue;
     if (checker.isArrayType(m) || checker.isTupleType(m) || checker.isArrayLikeType(m)) continue;
     if (checker.getSignaturesOfType(m, SignatureKind.Call).length > 0) continue;
-    if (checker.getIndexInfosOfType(m).length > 0) return { keys: [], numbers: [] };
+    if (checker.getIndexInfosOfType(m).length > 0) return { keys: [], numbers: [], labels: [] };
     const name = m.getAliasSymbol()?.name ?? m.getSymbol()?.name;
-    if (name && /(Result|Fit|Summary|Table|Grid)$|^QR$/.test(name)) return { keys: [], numbers: [] };
+    if (name && /(Result|Fit|Summary|Table|Grid)$|^QR$/.test(name)) return { keys: [], numbers: [], labels: [] };
     if ((name && /Options$/.test(name)) || paramName === "options") objects.push(m);
   }
   const keys = [];
   const numbers = [];
+  const labels = [];
   for (const o of objects) {
     for (const prop of checker.getPropertiesOfType(o)) {
       if (prop.name.startsWith("__")) continue;
       const pt = checker.getTypeOfSymbol(prop);
       const kind = pt ? numericKind(pt, true) : { skip: "no type" };
+      if (pt && (kind.skip || !kind.arrays) && !NOT_LABELS.test(prop.name) && holdsLabels(checker.getNonNullableType(pt)) && !labels.includes(prop.name)) labels.push(prop.name);
       if (kind.skip) continue;
       if (kind.arrays && !keys.includes(prop.name)) keys.push(prop.name);
       if (parameters && kind.number && !kind.other && !NOT_PARAMETERS.has(prop.name) && !numbers.includes(prop.name)) numbers.push(prop.name);
     }
   }
-  return { keys, numbers };
+  return { keys, numbers, labels };
 }
 
 /** The declaration with a body: an exported function, or a const set to a function expression or arrow with a block */
@@ -218,6 +245,8 @@ const restParams = [];
 const readsNullParams = [];
 const mixedParams = [];
 const optionParams = [];
+const labelParams = [];
+const optionLabels = [];
 const destructured = [];
 const seen = new Set();
 let functions = 0;
@@ -259,7 +288,17 @@ for (const entryFile of readdirSync(`${root}src/entries`).filter((f) => f.endsWi
       if (name === "this") return;
       if (sym && writesNullElements(checker.getTypeOfSymbol(sym))) keep.push(name);
       const parameters = PARAMETER_FILES.test(relPath(path)) && !NOT_DISTRIBUTIONS.has(exp.name);
-      const all = sym ? optionKeys(checker.getTypeOfSymbol(sym), name, parameters) : { keys: [], numbers: [] };
+      const all = sym ? optionKeys(checker.getTypeOfSymbol(sym), name, parameters) : { keys: [], numbers: [], labels: [] };
+      const labelKeys = all.labels ?? [];
+      if (labelKeys.length) {
+        optionLabels.push(`${exp.name}.${name} (${labelKeys.join(", ")})`);
+        lines.push(`${name} = naLabelOptions(${name}, [${labelKeys.map((k) => JSON.stringify(k)).join(", ")}]);`);
+      }
+      // labels (numbers and strings): "" among numbers is missing. A numeric array gets naNumbers below, which does it
+      if (sym && !NOT_LABELS.test(name) && (kind.skip || !kind.arrays) && holdsLabels(checker.getNonNullableType(checker.getTypeOfSymbol(sym)))) {
+        labelParams.push(`${exp.name}.${name}`);
+        lines.push(`${name} = naLabels(${name});`);
+      }
       // (a key the body puts through naNumbers itself where it reads it needs no line: kappa's invZ)
       const keys = all.keys.filter((k) => !new RegExp(`\\bnaNumbers\\(${name}\\.${k}\\b`).test(bodyText));
       const numbers = all.numbers;
@@ -307,7 +346,7 @@ for (const rel of spelled.values()) {
 }
 
 /** A marked line's parameter and kind of helper: the same key is the same line */
-const lineKey = (l) => `${/^\s*(\w+) = /.exec(l)?.[1]} ${l.includes("naOptions(") ? "options" : "numbers"}`;
+const lineKey = (l) => `${/^\s*(\w+) = /.exec(l)?.[1]} ${/ = (naOptions|naLabelOptions|naLabels)\(/.exec(l)?.[1] ?? "numbers"}`;
 
 /**
  * The text with the lines of each function's body as planned. A line that is there stays at its place (its text updated
@@ -373,7 +412,7 @@ function placeLines(file, text, fns) {
   return out;
 }
 
-const HELPERS = ["naNumber", "naNumbers", "naOptions", "naVectorized"];
+const HELPERS = ["naNumber", "naNumbers", "naOptions", "naVectorized", "naLabels", "naLabelOptions"];
 const MISSING_IMPORT = /^import \{([^}\n]*)\} from "[./]*internal\/missing\.js";\r?$/gm;
 
 /**
@@ -444,6 +483,8 @@ const report = [
 if (noBody.length) report.push(`no body (${noBody.length}): ${noBody.join(", ")}`);
 if (restParams.length) report.push(`numeric rest parameters, not touched (${restParams.length}): ${restParams.join(", ")}`);
 if (optionParams.length) report.push(`options objects with numeric arrays or numbers, naOptions (${optionParams.length})${verbose ? `: ${optionParams.join("; ")}` : ""}`);
+if (labelParams.length) report.push(`arrays of labels, naLabels (${labelParams.length})${verbose ? `: ${labelParams.join(", ")}` : ""}`);
+if (optionLabels.length) report.push(`options with arrays of labels, naLabelOptions (${optionLabels.length})${verbose ? `: ${optionLabels.join("; ")}` : ""}`);
 if (mixedParams.length) report.push(`numeric arrays in a union with other kinds, naNumbers only (${mixedParams.length})${verbose ? `: ${mixedParams.join(", ")}` : ""}`);
 if (readsNullParams.length) report.push(`numbers the body reads as null itself (?? or == null), no naNumber (${readsNullParams.length}): ${readsNullParams.join(", ")}`);
 if (destructured.length) report.push(`destructured numeric parameters, not touched: ${destructured.join(", ")}`);

@@ -14,6 +14,7 @@
 // mode, 1 for lmer), computed from the sparse factor L of Λ'Z'WZΛ + I, C_X = L⁻¹Λ'Z'WX and R_X:
 // v'Cv = σ² (‖c‖² + ‖R_X⁻ᵀ(x − C_X'c)‖²) with c = L⁻¹Λ'z.
 
+import { cellNumber } from "../internal/missing.js";
 import { float64Column } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
@@ -314,7 +315,8 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
     const col = fetch(name);
     if (fv.kind === "numeric") {
       const values = Array.from(col as ArrayLike<number | string | boolean | null>, (x) => {
-        if (x === null || x === undefined) return NaN;
+        // ("" is an empty cell, a missing number, as for the other fits' predict: 1.49.2)
+        if (x === null || x === undefined || x === "") return NaN;
         // (R's message of predict for lm, which checks the classes of newdata's variables)
         if (typeof x !== "number") throw new TypeError(`variable '${name}' was fitted with type "numeric" but type "${rType(x)}" was supplied`);
         return x;
@@ -323,7 +325,8 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
     }
     const index = new Map(fv.levels.map((l, k) => [l, k]));
     const codes = Array.from(col as ArrayLike<number | string | boolean | null>, (x) => {
-      const label = labelOf(x);
+      // ("" is missing where it is not a level of the fit)
+      const label = x === "" && !index.has("") ? null : labelOf(x);
       if (label === null) return -1;
       const k = index.get(label);
       // (R: lme4 adds the value as a level and fails with "non-conformable arguments"; here the message of R's
@@ -368,7 +371,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
   // offset() terms of the formula, evaluated on newdata (the fit's offset above already has them)
   if (newdata !== undefined) {
     for (const label of offsetVariables(fixed.parsed.rhs)) {
-      const col = Array.from(fetch(label) as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+      const col = Array.from(fetch(label) as ArrayLike<number | null>, cellNumber);
       offset = offset.map((o, i) => o + col[i]!);
     }
   }

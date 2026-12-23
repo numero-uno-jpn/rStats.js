@@ -232,7 +232,7 @@ function maximise(f: (lambda: number) => Point, spread: number, n: number): Poin
  * @example
  * ```ts
  * const x = [1.2, 3.4, 2.2, 8.9, 15.1];
- * powerTransform(x).lambda;                          // -0.099480
+ * powerTransform(x).lambda;                          // -0.099481
  * powerTransform(x, { family: "yjPower" }).lambda;   // -0.295240
  * ```
  *

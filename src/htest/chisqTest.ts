@@ -27,7 +27,7 @@
 //   Holland 1975, section 14.7; src/htest/tableTests.ts)
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { logFactorialTable, MAX_TABLE_TOTAL, rcont2 } from "../random/r2dtable.js";
 import { sampleIntReplaceDrawer } from "../random/sample.js";
@@ -205,6 +205,7 @@ export function chisqTest(
   checkOptions(maybeOptions, CHISQ_TEST_KEYS, "chisqTest"); // generated: option-keys.mjs
   yOrOptions = naOptions(yOrOptions, ["p"]); // generated: na-normalize.mjs
   maybeOptions = naOptions(maybeOptions, ["p"]); // generated: na-normalize.mjs
+  x = naLabels(x); // generated: na-normalize.mjs
   if (Array.isArray(yOrOptions)) return reported("chisqTest", attachUsage(chisqFactors(x as Factor, yOrOptions as Factor, maybeOptions ?? {}), labelPairUsage(x as Factor, yOrOptions as Factor)));
   // levels order the two factors' labels; the counts have none (it had been accepted and ignored, review L2 of 1.46.0)
   if ((yOrOptions as ChisqTestOptions | undefined)?.levels !== undefined) throw new RangeError("chisqTest: levels apply to the form (x, y) of two factors");

@@ -1,5 +1,6 @@
 // Nonlinear model formula parser, expression evaluator, and symbolic derivatives.
 // Independently derived from elementary calculus and the model equations in oracle/nls-behaviour.md.
+import { NAME } from "./formulaExpr.js";
 
 export type NlsExpr =
   | { type: "number"; value: number }
@@ -41,7 +42,7 @@ function tokenize(source: string): Token[] {
     if (/\s/.test(c)) { i++; continue; }
     const number = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(source.slice(i));
     if (number) { out.push({ kind: "number", text: number[0] }); i += number[0].length; continue; }
-    const name = /^[A-Za-z.][A-Za-z0-9._]*/.exec(source.slice(i));
+    const name = NAME.exec(source.slice(i));
     if (name) { out.push({ kind: "name", text: name[0] }); i += name[0].length; continue; }
     if ("+-*/^(),".includes(c)) { out.push({ kind: "operator", text: c }); i++; continue; }
     throw new SyntaxError("invalid nonlinear expression: unexpected character " + c);

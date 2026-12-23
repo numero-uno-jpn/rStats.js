@@ -4,7 +4,7 @@
 
 // generated: na-normalize.mjs (import)
 import { fittedLevels, levelsKeyWarnings } from "../internal/levels.js";
-import { naOptions } from "../internal/missing.js";
+import { naOptions, naLabelOptions } from "../internal/missing.js";
 import { zeros, dot } from "../internal/denseHelpers.js";
 import { pnorm } from "../distributions/normal.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -671,6 +671,7 @@ export function geeglm(formula: string, data: DataFrame, options: GeeOptions): G
   checkOptions(nestedOptions(options, "family.link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "family.link"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GEEGLM_FAMILY_LINK_KEYS, "geeglm", "link"); // generated: option-keys.mjs
   options = naOptions(options, ["waves", "zcor", "weights", "offset"]); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["id"]); // generated: na-normalize.mjs
   // the rows left out for a missing value are those not in the model frame (the rows of weight 0 are in it, but not in
   // the fit's rows, 1.43.0 review)
   const frame: { rows?: readonly number[] } = {};

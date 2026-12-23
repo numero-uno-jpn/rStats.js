@@ -63,4 +63,5 @@ The call followed is ReactiveStat's: `ps <- fitted(glm(tr ~ ..., family = binomi
    rule 2 when the set is larger than M (so a uniquely nearest control may be left out, as in R).
 4. **Ties are exact equality** of the distances (no tolerance); a known difference for distances that differ by less
    than R's `distance.tolerance`.
+   (Since 1.49.2 distances equal up to the rounding of the data are ties: src/internal/roundingTies.ts.)
 5. **clogit:** `method = "exact"` (default) and `"approximate"` (= `"breslow"`); `"efron"` is left out.

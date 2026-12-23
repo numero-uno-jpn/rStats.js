@@ -3,6 +3,8 @@
 // Written for rStats.js (no ported code) from oracle/formulatests-behaviour.md. A value is missing when it is `null`,
 // or `NaN` (in a numeric column); a row is complete when no column of any argument is missing there.
 
+// generated: na-normalize.mjs (import)
+import { naLabels } from "../internal/missing.js";
 import { naNumbers } from "../internal/missing.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { addColumn } from "./dataFrames.js";
@@ -77,6 +79,7 @@ export function naOmit<T extends string | boolean | number>(x: readonly (T | nul
  */
 export function naOmit<D extends DataFrame>(x: D): D;
 export function naOmit(x: MissingVector | DataFrame): (number | string | boolean)[] | DataFrame {
+  x = naLabels(x); // generated: na-normalize.mjs
   if (isVector(x)) {
     const read = naNumbers(x) as ArrayLike<number | string | boolean | null>;
     return Array.from(x as ArrayLike<number | string | boolean | null>).filter((_, i): boolean => !isMissing(read[i]!)) as (number | string | boolean)[];

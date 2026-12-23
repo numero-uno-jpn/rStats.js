@@ -2,7 +2,7 @@
 // Written for rStats.js (no ported code), from oracle/survreg-behaviour.md and
 // Kalbfleisch & Prentice (2002), chapters 2-3; Escobar & Meeker (1992).
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { dt, pt, qt } from "../distributions/t.js";
@@ -984,6 +984,8 @@ export function survreg(
   x = naOptions(x, ["init"]); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["time2", "weights", "offset", "init"]); // generated: na-normalize.mjs
+  event = naLabels(event); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["strata", "cluster"]); // generated: na-normalize.mjs
   if (typeof time === "string")
     return survregFormula(time, event as DataFrame, (Array.isArray(x) ? {} : x) as SurvregFormulaOptions);
   // the event coded by the levels given (1.46.0): right and left censoring only (the interval codes are fixed)
@@ -1695,6 +1697,7 @@ export function survregPredict(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "survregPredict", ["p","type","seFit"]); // generated: option-keys.mjs
   checkOptions(options, SURVREG_PREDICT_KEYS, "survregPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["p", "newX", "newOffset"]); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["newStrata"]); // generated: na-normalize.mjs
   if (options.newdata !== undefined) {
     // a fit from a formula: the model matrix and the strata of the new data (its calls reuse the fit's state)
     const { newdata, ...rest } = options;

@@ -265,7 +265,7 @@ export interface NaKalmanOptions {
  *
  * @example
  * ```ts
- * naKalman([NaN, 5, 7, 8, NaN, 12, 11, 13, 15, 14, NaN, 18, 17, 21]); // [5.828330, 5, 7, 8, 9.351931, 12, ...]
+ * naKalman([NaN, 5, 7, 8, NaN, 12, 11, 13]); // [5.163140, 5, 7, 8, 9.666277, 12, 11, 13]
  * ```
  *
  * @throws RangeError for infinite values, fewer than 3 observed values of a series with missing values, a frequency of

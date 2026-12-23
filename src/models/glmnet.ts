@@ -2,7 +2,7 @@
 // The path solver uses IRLS with coordinate descent; no glmnet or R implementation code is used.
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions, naVectorized } from "../internal/missing.js";
+import { naNumbers, naOptions, naVectorized, naLabels } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
 import { median } from "../internal/denseHelpers.js";
 import { maxOf } from "../internal/extremes.js";
@@ -1215,6 +1215,7 @@ export function glmnet(x: readonly (readonly number[])[], y: readonly (number | 
   checkOptionChoice(options, "typeMultinomial", GLMNET_TYPE_MULTINOMIAL_VALUES, "glmnet"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
+  y = naLabels(y); // generated: na-normalize.mjs
   const family = options.family ?? "gaussian";
   y = plainArrays(y);
   const coded = glmnetLevels(y, options, "glmnet");
@@ -1536,6 +1537,7 @@ export function cvGlmnet(
   checkOptionChoice(options, "typeMultinomial", CV_GLMNET_TYPE_MULTINOMIAL_VALUES, "cvGlmnet"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["foldid", "lambda", "weights", "offset", "penaltyFactor", "lowerLimits", "upperLimits"]); // generated: na-normalize.mjs
+  y = naLabels(y); // generated: na-normalize.mjs
   y = plainArrays(y);
   const coded = glmnetLevels(y, options, "cvGlmnet");
   if (coded !== undefined) {

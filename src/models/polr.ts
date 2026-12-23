@@ -3,6 +3,7 @@
 // oracle/polr-behaviour.md, and the public model-matrix and optimisation APIs.
 
 // generated: na-normalize.mjs (import)
+import { isName, nameSource } from "./formulaExpr.js";
 import { ldexp } from "../internal/summary.js";
 import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
@@ -852,7 +853,7 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
     if (variable?.kind === "factor") factorLevels[d.terms.variables[i]!] = variable.levels;
   }
   // (the column of a formula whose only offset is one column; the predictions evaluate the offset() terms themselves)
-  const offsetColumn = terms.length === 1 ? /^offset\(([A-Za-z.][\w.]*)\)$/.exec(terms[0]!)?.[1] : undefined;
+  const offsetColumn = terms.length === 1 ? new RegExp(String.raw`^offset\((${nameSource})\)$`, "u").exec(terms[0]!)?.[1] : undefined;
   const model: PolrModel = {
     formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))),
     predictorVariables: d.terms.variables.slice(1).filter((_, i) => !d.terms.offsets.includes(i + 1)), factorLevels,
@@ -946,7 +947,7 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
     for (const [name, levels] of Object.entries(model.factorLevels)) {
       const column = data[name];
       // a factor made in the formula (`factor(g)`) is not a column of newdata: the design evaluates it
-      if (column === undefined && !/^[A-Za-z.][A-Za-z0-9._]*$/.test(name)) continue;
+      if (column === undefined && !isName(name)) continue;
       if (column === undefined) throw new RangeError(`object '${name}' not found`);
       for (const raw of column) {
         if (raw === null || raw === undefined || (typeof raw === "number" && Number.isNaN(raw))) continue;

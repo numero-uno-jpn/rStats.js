@@ -3,7 +3,9 @@
 // Golub & Pereyra (1973), and oracle/nls-behaviour.md. No R or PORT source was used.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { isName } from "./formulaExpr.js";
+import { cellNumber } from "../internal/missing.js";
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { reported } from "../internal/warnings.js";
@@ -262,7 +264,7 @@ function selfStartCall(formula: string): { model: string; inputs: string[]; cano
   const spec = SELF_START_PARAMETERS[m[1]!];
   if (spec === undefined) return undefined;
   const args = m[2]!.split(",").map((a) => a.trim());
-  if (args.length !== spec.inputs + spec.parameters.length || !args.every((a) => /^[A-Za-z.][A-Za-z0-9._]*$/.test(a))) return undefined;
+  if (args.length !== spec.inputs + spec.parameters.length || !args.every(isName)) return undefined;
   const canonical = new Map(args.slice(spec.inputs).map((a, k) => [a, spec.parameters[k]!] as const));
   return { model: m[1]!, inputs: args.slice(0, spec.inputs), canonical };
 }
@@ -1077,8 +1079,8 @@ export function nlsPredict(fit: NlsResult, options: NlsPredictOptions): number[]
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
     const row: Record<string, number> = {};
-    // null is a missing value, as NaN (experiments/debug144-log.md null)
-    for (const [name, col] of Object.entries(data)) row[name] = Number(naNumber(col[i]));
+    // null and "" are missing values, as NaN (experiments/debug144-log.md null)
+    for (const [name, col] of Object.entries(data)) row[name] = cellNumber(col[i]);
     try {
       const value = evaluateNlsExpression(fit.expression, row, fit.coefficients);
       out.push(fit.algorithm === "plinear" ? fit.coefficients[".lin"]! * value : value);

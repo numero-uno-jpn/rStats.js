@@ -153,14 +153,24 @@ function checkResponse(modelM: MediationModel, names: readonly string[]): void {
   if (response === undefined || !names.includes(response)) throw new RangeError(`the mediator model's response must be '${names[0]!}'`);
 }
 
+/**
+ * The column of a coefficient given by name: of the term of that name where it has one column of it (a variable), else
+ * the first column of the name. A level of a factor and a variable may have one name, G2 (1.49.2: the first was taken)
+ */
+function variableColumn(fit: MediationModel, name: string): number {
+  const { coefNames, assign, termLabels } = fit as LmFormulaResult;
+  const j = coefNames.findIndex((nm, c) => nm === name && termLabels[assign[c]! - 1] === name);
+  return j >= 0 ? j : coefNames.indexOf(name);
+}
+
 /** A coefficient and its variance, by name */
-function coefficient(fit: MediationModel, name: string, role: string): { value: number; v: number; names: string[]; vcov: number[][] } {
+function coefficient(fit: MediationModel, name: string, role: string): { value: number; v: number; k: number; names: string[]; vcov: number[][] } {
   requireModel(fit, role);
   const cov = modelCovariance(fit);
-  const k = cov.names.indexOf(name);
+  const j = variableColumn(fit, name);
+  const k = cov.cols.indexOf(j);
   if (k < 0) throw new RangeError(`the ${role} model has no coefficient '${name}'`);
-  const names = "family" in fit ? (fit as GlmFormulaResult).model.columnNames : (fit as LmFormulaResult).coefNames;
-  return { value: fit.coefficients[names.indexOf(name)]!, v: cov.vcov[k]![k]!, names: cov.names, vcov: cov.vcov };
+  return { value: fit.coefficients[j]!, v: cov.vcov[k]![k]!, k, names: cov.names, vcov: cov.vcov };
 }
 
 /**
@@ -295,7 +305,7 @@ export function mediationMonteCarlo(modelM: MediationModel, modelY: MediationMod
   const ca = coefficient(modelM, options.treat, "mediator");
   const cb = coefficient(modelY, options.mediator, "outcome"), cc = coefficient(modelY, options.treat, "outcome");
   checkEffects(modelM, modelY, options, "mediationMonteCarlo", true);
-  const iM = cb.names.indexOf(options.mediator), iX = cb.names.indexOf(options.treat);
+  const iM = cb.k, iX = cc.k;
   checkRange([[ca.v]], "mediator");
   checkRange([[cb.vcov[iM]![iM]!, cb.vcov[iM]![iX]!], [cb.vcov[iX]![iM]!, cb.vcov[iX]![iX]!]], "outcome");
   const aDraws = rnorm(nmc, { mean: ca.value, sd: Math.sqrt(ca.v) });
@@ -522,10 +532,10 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
   if (!(nmc >= 2)) throw new RangeError("nmc must be at least 2");
   const covM = options.robustSE ? unreported(() => vcovHC(modelM, { type: "HC3" })) : { ...modelCovariance(modelM), warnings: [] };
   const covY = options.robustSE ? unreported(() => vcovHC(modelY, { type: "HC3" })) : { ...modelCovariance(modelY), warnings: [] };
-  const coefOf = (fit: MediationModel, names: string[]) => names.map((nm) => {
-    const all = "family" in fit ? (fit as GlmFormulaResult).model.columnNames : (fit as LmFormulaResult).coefNames;
-    return fit.coefficients[all.indexOf(nm)]!;
-  });
+  // by position (names may repeat): a covariance has a row for every coefficient, or for those that are not aliased
+  const coefOf = (fit: MediationModel, names: string[]) => names.length === fit.coefficients.length
+    ? Array.from(fit.coefficients)
+    : Array.from(fit.coefficients).filter((b) => !Number.isNaN(b));
   checkRange(covM.vcov, "mediator"); checkRange(covY.vcov, "outcome");
   const bm = mvrnorm(nmc, coefOf(modelM, covM.names), covM.vcov), bo = mvrnorm(nmc, coefOf(modelY, covY.names), covY.vcov);
   const cm = coefOf(modelM, covM.names), co = coefOf(modelY, covY.names);

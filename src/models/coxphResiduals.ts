@@ -5,6 +5,8 @@
 // vector are those of the robust variance (Lin and Wei 1989). Behaviour in oracle/coxph2-behaviour.md, section
 // "1.35.0". Written for rStats.js from the papers and the output of R's public functions (no ported code).
 
+// generated: na-normalize.mjs (import)
+import { naLabelOptions } from "../internal/missing.js";
 import type { GroupLabel } from "../htest/groups.js";
 import { numberLevels } from "../internal/levels.js";
 import { fitCoxph, type CoxphResult } from "./coxph.js";
@@ -94,6 +96,7 @@ const compareLabels = (a: GroupLabel, b: GroupLabel): number => {
 export function coxphResiduals(fit: CoxphResult, options: CoxphResidualsOptions): number[][] {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "coxphResiduals", ["type: ...","type","weighted"]); // generated: option-keys.mjs
   checkOptions(options, COXPH_RESIDUALS_KEYS, "coxphResiduals"); // generated: option-keys.mjs
+  options = naLabelOptions(options, ["collapse"]); // generated: na-normalize.mjs
   const rows = coxphResidualsRows(fit, options);
   // the one-row-per-event types (Schoenfeld) are not padded
   return options.type === "schoenfeld" || options.type === "scaledsch" ? rows : padOut(fit, rows);

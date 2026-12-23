@@ -5,7 +5,7 @@
 // pROC's public functions (oracle/roc-behaviour.md, section "1.35.0"; no ported code).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { reported, unreported, Warnings } from "../internal/warnings.js";
 import { labelOf, roc, sortedLevels, type RocDirection, type RocResponseValue, type RocResult } from "./roc.js";
@@ -106,6 +106,7 @@ export function multiclassRoc(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "multiclassRoc", ["levels: ...","direction","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, MULTICLASS_ROC_KEYS, "multiclassRoc"); // generated: option-keys.mjs
   predictor = naNumbers(predictor); // generated: na-normalize.mjs
+  response = naLabels(response); // generated: na-normalize.mjs
   const w = new Warnings();
   const resp = Array.from(response as ArrayLike<RocResponseValue>);
   const labels = resp.map(labelOf);
