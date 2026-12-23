@@ -412,6 +412,24 @@ export function exchangedTerms(s: MixedModelStructure, theta: readonly number[])
 }
 
 /**
+ * Further starts for a model with nearly as many parameters as rows, whose criterion has several minima: one term large
+ * (its columns correlated by 1 or -1, or alone), the others as in the usual start. For the orthogonal bases of the terms,
+ * where they are the same for every origin and unit of a covariate
+ */
+function startsOfTerms(s: MixedModelStructure): number[][] {
+  return s.terms.flatMap((_, large) =>
+    [[100, 1], [100, -1], [30, 0]].map(([size, r]) => {
+      const out = s.theta.slice();
+      s.terms.forEach((t, k) => {
+        const nc = t.columns.length, a = k === large ? size! : 1;
+        let i = t.thetaOffset;
+        for (let j = 0; j < nc; j++) for (let row = j; row < nc; row++) out[i++] = row > j ? a * r! : j === 0 || r === 0 ? a : a / 10;
+      });
+      return out;
+    }));
+}
+
+/**
  * The minimiser over θ, computed on Z with its columns divided by powers of 2 (thetaColumnExponents) and returned in
  * the units of the given Z (`theta`; `scaled` on the scaled columns): a column of x times 1e6 (or 1e-5) made θ of the slope 1e-6 (1e5) and the minimisation, whose
  * steps and tolerances do not tell the elements apart, failed (issue #11; lme4 stops elsewhere with a warning).
@@ -419,9 +437,9 @@ export function exchangedTerms(s: MixedModelStructure, theta: readonly number[])
  * The criterion may have more than one local minimum, so further starts are tried and their result is kept only where
  * it is clearly lower: with rescaled columns, θ = 1 in the units of the data (lme4's start) and {@link RESCALED_START};
  * on the boundary, {@link BOUNDARY_START} and the terms exchanged. A `start` of the user is taken as it is, with θ = 1
- * in the scaled units replaced by it.
+ * in the scaled units replaced by it. `moreStarts`: further ones, in the units of the scaled columns.
  */
-function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, extraStart?: readonly number[], userStart = false): { theta: number[]; scaled: number[] } {
+function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterion: MixedCriterion, extraStart?: readonly number[], userStart = false, moreStarts: readonly (readonly number[])[] = []): { theta: number[]; scaled: number[] } {
   const e = thetaColumnExponents(s);
   const rescaled = e.z.some((v) => v !== 0);
   const scaled = rescaled ? zColumnsScaled(s, e) : s;
@@ -430,18 +448,37 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
   const from = (start?: readonly number[]) => (): { theta: number[]; f: number } => minimiseCriterion(scaled, reml, criterion, start);
   const own = userStart ? toScaled(s.theta) : undefined;
   let best: { theta: number[]; f: number };
+  /** The first minimisation, by the gradient for large θ where the usual one fails */
+  const first = (): { theta: number[]; f: number } => {
+    try {
+      return from(own)();
+    } catch (err) {
+      // (a group standard deviation some hundred times the residual one: again with the gradient that keeps its digits
+      // there, see exactAtLargeTheta. The fits that converge without it are unchanged)
+      if (criterion !== sparseCriterion || (err as Error).message !== OPTIMISATION_FAILED) throw err;
+      const found = minimiseCriterion(scaled, reml, exactCriterion, own);
+      // (not where that gradient only leads further along a criterion that falls without bound or to a limit)
+      if (!(criterion(scaled, found.theta.map((v) => 8 * v), reml).f > found.f + PLATEAU_RISE)) throw err;
+      // (nor down to where the residuals are the rounding of an exact fit)
+      const size = scaled.y.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+      if (!(Math.sqrt(profiledDeviance(scaled, found.theta, reml).prss / scaled.y.length) > EXACT_RESIDUALS * size)) throw err;
+      return found;
+    }
+  };
   try {
-    best = from(own)();
+    best = first();
   } catch (err) {
-    // (a group standard deviation some hundred times the residual one: again with the gradient that keeps its digits
-    // there, see exactAtLargeTheta. The fits that converge without it are unchanged)
-    if (criterion !== sparseCriterion || (err as Error).message !== OPTIMISATION_FAILED) throw err;
-    best = minimiseCriterion(scaled, reml, exactCriterion, own);
-    // (not where that gradient only leads further along a criterion that falls without bound or to a limit)
-    if (!(criterion(scaled, best.theta.map((v) => 8 * v), reml).f > best.f + PLATEAU_RISE)) throw err;
-    // (nor down to where the residuals are the rounding of an exact fit)
-    const size = scaled.y.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-    if (!(Math.sqrt(profiledDeviance(scaled, best.theta, reml).prss / scaled.y.length) > EXACT_RESIDUALS * size)) throw err;
+    // (another start may reach a minimum: not one far along a criterion that falls to a limit)
+    const others = moreStarts.flatMap((start) => {
+      try {
+        const other = from(start)();
+        return other.theta.every((v) => Math.abs(v) <= FURTHER_LIMIT) || criterion(scaled, other.theta.map((v) => 8 * v), reml).f - other.f > PLATEAU_RISE ? [other] : [];
+      } catch {
+        return [];
+      }
+    });
+    if (others.length === 0) throw err;
+    best = others.reduce((a, b) => (b.f < a.f ? b : a));
   }
   /** A further start: its result kept where clearly lower and not on the plateau of a large θ (FURTHER_LIMIT, PLATEAU_RISE) */
   const further = (start: readonly number[]): void => {
@@ -461,6 +498,7 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
     const exchanged = exchangedTerms(s, best.theta);
     if (exchanged !== undefined) further(exchanged);
   }
+  for (const start of moreStarts) further(start);
   if (extraStart !== undefined) best = fromExtraStart(best, from(toScaled(extraStart)));
   return { theta: best.theta.map((v, k) => ldexp(v, -e.theta[k]!)), scaled: best.theta };
 }
@@ -864,12 +902,14 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   // small data the criterion has more than one minimum, and between a mean of 10 and of 500 standard deviations the
   // minimisation in the columns as given stopped at the higher one (REMLcrit 41.35 for 39.62), or missed that the
   // criterion falls without bound. The criterion is therefore minimised on the orthogonal bases of all terms with a slope too,
-  // which are the same for every origin and unit, and the lower minimum kept (in the columns as given where they agree)
+  // which are the same for every origin and unit, and the lower minimum kept (in the columns as given where they agree).
+  // With nearly as many parameters as rows the higher of two minima was found there too, and the lower one in some units
+  // only: more starts (startsOfTerms)
   const far = zExtreme || xScaled ? undefined : farOriginBases(sScaled);
   const minimiseOn = (on: ReturnType<typeof farOriginBases>, structure: MixedModelStructure): { theta: number[]; scaled: number[] } => {
     if (on === undefined) return minimiseCriterionScaled({ ...sStart, x: minimisationColumns(sScaled.x, p) }, reml, criterion, extraStart, start !== undefined);
     const to = (t: readonly number[]): number[] => thetaOnBases(structure, on, t, false);
-    return minimiseCriterionScaled(start === undefined ? structure : { ...structure, theta: to(start) }, reml, criterion, extraStart === undefined ? undefined : to(extraStart), start !== undefined);
+    return minimiseCriterionScaled(start === undefined ? structure : { ...structure, theta: to(start) }, reml, criterion, extraStart === undefined ? undefined : to(extraStart), start !== undefined, start === undefined && n < 2 * (p + s.theta.length) ? startsOfTerms(structure) : []);
   };
   const structureOn = (on: ReturnType<typeof farOriginBases>): MixedModelStructure => {
     if (on === undefined) return sScaled;

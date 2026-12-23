@@ -1,0 +1,3 @@
+- coxZph: no departure in substance. R stops with "system is computationally singular" (01-coxzph-km-truncation.txt); rStats.js stops with a message that names the reason.
+- emmeans with an aliased column that is an exact combination: judged in an orthogonal basis of the columns (R: the product with the null vector beside 1e-8 of the row). The answers differ only where rounding decides in R (not run in R).
+- coxph, coxme with x + I(x^2) far from 0: extends the entry of P8 (fits in an orthogonal basis) to coxme.

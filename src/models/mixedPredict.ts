@@ -23,6 +23,8 @@ import { checkDot, checkedDot } from "../linalg/dot.js";
 import { levelText } from "../internal/levels.js";
 import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, formulaCalls, formulaVariables, offsetVariables, parseFormula, splitBarTerms, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { rowOnBasis } from "./designBasis.js";
+import { columnBasis } from "./mixedBasis.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
 import { workingWeight, type GlmerFamily } from "./glmerFamily.js";
 import { checkLmerOptions, lmerInternals, logicalOption, type LmerResult } from "./lmer.js";
@@ -144,6 +146,8 @@ interface PredictionModel {
   fitted?: { eta: number[]; mu: number[] };
   /** The factors of the standard errors: the system, Λ's blocks, L, C_X (q × p, column-major), R_X (upper, column-major) */
   seFactors: () => { sys: SparseSystem; t: Float64Array[]; l: Float64Array; cx: Float64Array; rx: Float64Array };
+  /** R where `cx` and `rx` are those of an orthogonal basis Q of the columns of X = Q R */
+  fixedR?: number[][];
 }
 
 /** A random-effects term selected for the prediction: its left-hand side and, for each of its columns, the column of b */
@@ -477,9 +481,10 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
       solveL(sys, l, c);
       let ss = 0;
       for (let j = 0; j < q; j++) ss += c[j]! * c[j]!;
+      const fixedRow = m.fixedR === undefined ? row : rowOnBasis(m.fixedR, row);
       const d = new Float64Array(p);
       for (let k = 0; k < p; k++) {
-        let sum = randomOnly ? 0 : row[k]!;
+        let sum = randomOnly ? 0 : fixedRow[k]!;
         for (let j = 0; j < q; j++) sum -= cx[j + k * q]! * c[j]!;
         d[k] = sum;
       }
@@ -751,6 +756,7 @@ export function glmerPredictRows(fit: GlmerResult, options?: GlmerPredictOptions
       ...(typeof givenOffset === "string" ? { offsetColumn: givenOffset } : {}),
       fitOffset: s.offset,
       fitted: { eta: internals.eta, mu: internals.mu },
+      ...(internals.fixedBasis === undefined ? {} : { fixedR: internals.fixedBasis.r }),
       seFactors: () => {
         // L of Λ'Z'WZΛ + I and C_X = L⁻¹Λ'Z'WX with the Fisher weights at the mode, R_X from R_X'R_X (that of vcov
         // from RX)
@@ -766,13 +772,16 @@ export function glmerPredictRows(fit: GlmerResult, options?: GlmerPredictOptions
         }
         const l = factorise(sys, blocksOfA(sys, t, weightedCrossProduct(sys, s, ww)));
         const cx = new Float64Array(q * p);
+        const basis = internals.fixedBasis;
+        const x = basis === undefined ? s.x : columnBasis(s.x)!.q;
+        const { rxtrx } = basis ?? internals;
         for (let k = 0; k < p; k++) {
-          const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, Float64Array.from(s.x, (row, i) => ww[i]! * row[k]!)));
+          const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, Float64Array.from(x, (row, i) => ww[i]! * row[k]!)));
           solveL(sys, l, col);
           cx.set(col, k * q);
         }
         const rx = new Float64Array(p * p);
-        for (let j = 0; j < p; j++) for (let i = 0; i < p; i++) rx[i + j * p] = internals.rxtrx[i]![j]!;
+        for (let j = 0; j < p; j++) for (let i = 0; i < p; i++) rx[i + j * p] = rxtrx[i]![j]!;
         // (R_X'R_X not positive definite: the standard errors are NaN)
         if (p > 0 && potf2({ nrow: p, ncol: p, data: rx }) > 0) rx.fill(NaN);
         return { sys, t, l, cx, rx };

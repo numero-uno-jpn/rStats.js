@@ -619,17 +619,30 @@ function minimiseProfile(
   };
   // A profile point can be harder to minimise than the fitted model. If the trust-region
   // iteration stalls, restart from its best finite point; never treat an unconverged value as a profile.
+  let reached: { f: number; theta: number[] } | undefined;
   for (const start of starts) {
     let from = start;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const result = minimiseWithRestarts(problem, from, [], { bestOnFailure: true });
         if (result.converged) return { f: result.f, values: valuesAt(result.theta) };
+        if (reached === undefined || result.f < reached.f) reached = result;
         if (result.theta.every((v, i) => v === from[i])) break;
         from = result.theta;
       } catch {
         break;
       }
+    }
+  }
+  // A standard deviation whose minimum is at 0 goes down on the log scale without end. The minimum is then that of the
+  // others with it at 0, if that is not above the point reached (up to where the unconverged minimisations agree)
+  if (reached !== undefined) {
+    const values = valuesAt(reached.theta);
+    const vanishing = new Set(free.filter((i) => parameters[i]!.kind === "sd" && values[i]! < 1e-4 * scales[i]!));
+    if (vanishing.size > 0) {
+      const at0 = parameters.map((p, i) => (i === target ? p : { ...p, value: vanishing.has(i) ? 0 : values[i]! }));
+      const inner = minimiseProfile(kind, at0, evaluate, target, targetValue, scales, gradientOf, new Map());
+      if (inner.f <= reached.f + 1e-7 * Math.max(1, Math.abs(reached.f))) return inner;
     }
   }
   return { f: Infinity };

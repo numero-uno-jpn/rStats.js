@@ -1,4 +1,5 @@
 // generated: na-normalize.mjs (import)
+import { maxOf, minOf } from "../internal/extremes.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { levelText } from "../internal/levels.js";
@@ -173,7 +174,8 @@ function transformTimes(
  *
  * @param fit A result returned by `coxph`.
  * @param options See {@link CoxZphOptions}.
- * @throws Error for no events, fewer than two distinct event times, a constant transform, or singular information.
+ * @throws Error for no events, fewer than two distinct event times, a transform that is constant at the event times
+ *   (those with different covariates among the subjects at risk), or singular information.
  *
  * @category Survival analysis
  */
@@ -244,6 +246,8 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
   const thetaInfo = square(p);
   const U = zeros(p);
   const events: EventRecord[] = [];
+  /** The transform at the event times whose risk set has different covariates: the others say nothing about a slope */
+  const informative: number[] = [];
 
   for (let lo = 0; lo < data.sortedTime.length; ) {
     let hi = lo;
@@ -269,6 +273,8 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
         }
         if (risk.length === 0 || !Number.isFinite(shift)) throw new Error("empty Cox proportional-hazards risk set");
 
+        const firstRow = kept[risk[0]!]!;
+        if (risk.some((j) => kept[j]!.some((v, k) => v !== firstRow[k]))) informative.push(gCentered[data.sortedToInput[deaths[0]!]!]!);
         const S1 = zeros(p);
         const S2 = square(p);
         const E1 = zeros(p);
@@ -343,6 +349,12 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
       i = end + 1;
     }
     lo = hi + 1;
+  }
+
+  // With left truncation and one subject at risk at the first event the Kaplan-Meier curve is 0 from there on: the test
+  // is 0/0, which rounding made a statistic or not by the origin of a covariate (R: an error of the singular matrix)
+  if (informative.length > 0 && maxOf(informative) - minOf(informative) <= 1e-14 * maxOf(gCentered.filter(Number.isFinite).map(Math.abs))) {
+    throw new Error("the transform is constant at the event times with different covariates at risk");
   }
 
   let solved: number[][];

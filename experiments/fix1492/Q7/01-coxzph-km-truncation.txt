@@ -1,0 +1,27 @@
+x, km, origin 0 
+ERROR system is computationally singular: reciprocal condition number = 2.35817e-18 
+x + z, km, origin 0 
+ERROR system is computationally singular: reciprocal condition number = 1.99089e-18 
+x, km, origin 60 
+ERROR system is computationally singular: reciprocal condition number = 1.17909e-18 
+x + z, km, origin 60 
+ERROR system is computationally singular: reciprocal condition number = 9.95447e-19 
+x, km, origin 2000 
+ERROR system is computationally singular: reciprocal condition number = 2.35817e-18 
+x + z, km, origin 2000 
+ERROR Lapack routine dgesv: system is exactly singular: U[3,3] = 0 
+x, km, origin 45000 
+ERROR system is computationally singular: reciprocal condition number = 1.17909e-18 
+x + z, km, origin 45000 
+ERROR system is computationally singular: reciprocal condition number = 9.95447e-19 
+x + z, identity 
+               chisq df             p
+x      4.13780526887  1 0.04193550663
+z      0.09581830502  1 0.75690674350
+GLOBAL 5.98083999131  2 0.05026632065
+x: 0.3 2.1 2.7 3.5 3.9 4.2 4.8 5.1 5.6 7.2 
+var: 1.32353 1.45337 1.45337 7.15318 
+x + z, a constant transform 
+ERROR Lapack routine dgesv: system is exactly singular: U[3,3] = 0 
+x + z, constant but at the first 
+ERROR system is computationally singular: reciprocal condition number = 1.99089e-18 
