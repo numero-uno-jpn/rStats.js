@@ -33,3 +33,7 @@ n r T1 / (r T1 + T2). Checked with exact rational arithmetic (BigInt), also at t
 
 ## An accident
 A backup copy failed (a zsh glob error) and the uncommitted source of descriptive and htest4 was overwritten with HEAD's. All edits had been made by scripts and were replayed from the transcript, each applied once; then committed. Nothing outside those 12 files was touched.
+
+## Checks
+- Ordinary data (random, no ties; 1500 calls each, factanal and mcreg 150): the bits of quantile, boxplotStats, cut, mean, hist, lowess, grubbsTest, cohensD, qcc, cusum, ewma, icc, ICC, kappa2, factanal (varimax), epiSssupb, powerTTest and powerAnovaTest are those of the base commit. mcreg: only the cusum test of PaBa differs, in 103 of 18000 calls: with an odd n one point is on the line by construction, and rounding put it on one side (H5-3).
+- test/specLocales fails for wilcoxTest, wilcoxTOST and jointTests: texts of other blocks, not of J8.
