@@ -359,8 +359,8 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
   const inertiaT = lambda === "adjusted" ? adjustedTotal : lambda === "indicator" ? sum(eig) : burtInertia;
   const inertiaE = modeSv.map((v) => (inertiaT === 0 ? 0 : (v * v) / inertiaT));
   const axisCount = modeSv.length;
-  // Active category projections are standard coordinates; supplementary
-  // category projections are principal coordinates and must be standardized.
+  // Active category projections are standard coordinates; supplementary category projections are those of the Burt matrix
+  // (standard coordinates times the squared singular values) and must be standardized.
   const allColCoords = coords.map((row, i) =>
     row.slice(0, axisCount).map((v, j) => {
       if (activePosition.has(chosenCats[i]!.global)) return v;
@@ -368,10 +368,12 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
       return standardizer === 0 ? 0 : v / standardizer;
     }),
   );
+  // (principal coordinates of the indicator analysis are the standard ones times the singular values, for a supplementary
+  // category too, as ca's own for the indicator matrix; mjca of the ca package gives those of the Burt matrix; 1.49.2)
   const colPrincipal = coords.map((row, i) =>
     row
       .slice(0, axisCount)
-      .map((v, j) => (activePosition.has(chosenCats[i]!.global) ? allColCoords[i]![j]! * modeSv[j]! : v)),
+      .map((v, j) => (activePosition.has(chosenCats[i]!.global) || lambda === "indicator" ? allColCoords[i]![j]! * modeSv[j]! : v)),
   );
   // the squared distance behind colcor: under the adjusted lambda an active category's adjusted inertia over its mass,
   // the inertia being its share of the off-diagonal tables of the Burt matrix (its cross-tables with the other active

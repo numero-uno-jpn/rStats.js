@@ -70,6 +70,8 @@ function readD(input: DistResult | readonly (readonly number[])[]): { d: number[
     const n = input.length;
     if (n < 2 || input.some((r) => r.length !== n)) throw new RangeError("dissimilarity matrix must be square");
     const d = input.map((r) => Array.from(r, Number));
+    // (the start would be made from one triangle and the stress from the other; MASS does so without a word)
+    if (d.some((r, i) => r.some((v, j) => j < i && v !== d[j]![i]! && !(Number.isNaN(v) && Number.isNaN(d[j]![i]!))))) throw new RangeError("dissimilarity matrix must be symmetric");
     return { d, missing: d.some((r) => r.some((v) => !Number.isFinite(v))), labels: null };
   }
   if (typeof input !== "object" || input === null || !Array.isArray((input as DistResult).values)) {
