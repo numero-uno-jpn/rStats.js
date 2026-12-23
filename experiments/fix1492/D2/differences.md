@@ -15,3 +15,8 @@ contests without an outcome or without a win on either side, as its fit without 
 
 ## rq rank intervals at data near 1e+-300
 R stops (fuzz1351-regression-rq summary.rq#488, #489); rStats.js returns the intervals of the data in other units.
+
+## coxphResiduals, weighted deviance residuals
+residuals(fit, "deviance", weighted = TRUE) of R 4.6.2 puts w m in place of the martingale residual m in the deviance
+formula: the same as sqrt(w) d for a censored row, another number for an event, and NaN with a warning where w m > 1
+(01-dev.txt). rStats.js gives sqrt(w) d for every row (squares add up to the weighted deviance).

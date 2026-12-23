@@ -137,9 +137,11 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
   if (type === "martingale") return martingale.map((m, i) => [weighted ? m * weightOf(i) : m]);
   if (type === "deviance") {
     return martingale.map((m0, i) => {
-      const m = weighted ? m0 * weightOf(i) : m0;
+      // weighted: sqrt(w) d, whose squares add up to the weighted deviance (1.49.2). R puts w m into the formula in
+      // place of m, which is the same for a censored row but not for an event (NaN with a warning where w m > 1)
       const e = status[i]!;
-      return [Math.sign(m) * Math.sqrt(-2 * (m + (e === 0 ? 0 : e * Math.log(e - m))))];
+      const d = Math.sign(m0) * Math.sqrt(-2 * (m0 + (e === 0 ? 0 : e * Math.log(e - m0))));
+      return [weighted ? d * Math.sqrt(weightOf(i)) : d];
     });
   }
   // partial: the martingale residual plus the centred term of the linear predictor, one column per term

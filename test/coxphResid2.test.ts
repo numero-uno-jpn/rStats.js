@@ -27,6 +27,13 @@ describe("coxphResiduals (martingale, deviance, schoenfeld, scaledsch, partial) 
         return;
       }
       const actual = coxphResiduals(fit, options);
+      if (a.type === "deviance" && a.weighted === true && a.weights !== undefined) {
+        // not as R (1.49.2): sqrt(w) d. R puts w m into the deviance formula in place of m (NaN for an event with
+        // w m > 1). The unweighted residuals d are compared with R's in the other cases
+        const w = data[a.weights as string] as number[];
+        coxphResiduals(fit, { type: "deviance" }).forEach((row, i) => expect(actual[i]![0]).toBeCloseTo(Math.sqrt(w[i]!) * row[0]!, 12));
+        return;
+      }
       const expected = e.residuals!.map((row) => row.map(num));
       expect(actual.length).toBe(expected.length);
       const p = expected[0]?.length ?? 0; // (no events: no Schoenfeld rows)

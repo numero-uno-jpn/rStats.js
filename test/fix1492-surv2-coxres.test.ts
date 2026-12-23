@@ -22,3 +22,16 @@ describe("coxph residuals with covariates near 1e+-200", () => {
     }
   }
 });
+
+describe("weighted deviance residuals of coxph", () => {
+  it("are sqrt(w) d also where w times the martingale residual is above 1", () => {
+    const w = [3, 1, 2, 3, 1, 2, 1, 3, 1, 2];
+    const fit = coxph("Surv(time, status) ~ a", { time, status, a, w }, { weights: "w" });
+    const m = coxphResiduals(fit, { type: "martingale" }).map((r) => r[0]!), dev = coxphResiduals(fit, { type: "deviance", weighted: true }).map((r) => r[0]!);
+    expect(m.some((v, i) => status[i] === 1 && v * w[i]! > 1)).toBe(true);
+    m.forEach((v, i) => {
+      const d = Math.sign(v) * Math.sqrt(-2 * (v + (status[i] === 1 ? Math.log(1 - v) : 0)));
+      expect(dev[i]).toBeCloseTo(Math.sqrt(w[i]!) * d, 12);
+    });
+  });
+});

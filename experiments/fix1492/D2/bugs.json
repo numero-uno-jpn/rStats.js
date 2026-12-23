@@ -94,5 +94,11 @@
   "severity": "medium",
   "area": "regression",
   "en": "SSlogis had no start for decreasing data."
+ },
+ {
+  "item": "models-robust F12",
+  "severity": "medium",
+  "area": "regression",
+  "en": "coxphResiduals: weighted deviance residuals of events were not sqrt(w) d, and NaN where w m > 1 (as R)"
  }
 ]

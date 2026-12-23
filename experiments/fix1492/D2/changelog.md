@@ -15,3 +15,4 @@
 - survreg type interval2, gaussian/logistic/t/extreme: a row (0, u] was fitted as left censored (-Inf, u]; now the interval (0, u], as R.
 - rq method "fn": threw "normal equations are not positive definite" on some tied integer data; returns the optimum.
 - nls SSlogis without start on decreasing data: "step factor reduced below minFactor"; fits.
+- coxphResiduals: weighted deviance residuals are sqrt(w) times the unweighted ones (events were wrong, or NaN).

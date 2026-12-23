@@ -74,7 +74,8 @@ const compareLabels = (a: GroupLabel, b: GroupLabel): number => {
  * `"scaledsch"` is the Schoenfeld residual times the model-based variance times the number of events plus the
  * coefficients (Grambsch and Therneau 1994); `"partial"` is the martingale residual plus the centred part of the
  * linear predictor of each term, one column per term (per coefficient for a fit from arrays). `weighted` multiplies by
- * the case weights. These five are not collapsed.
+ * the case weights (the deviance residual by their square roots, so that the squares add up to the weighted deviance).
+ * These five are not collapsed.
  *
  * @param fit A fit of {@link coxph} (matrix or formula form; not one with a frailty or tt() term).
  * @param options See {@link CoxphResidualsOptions}.
