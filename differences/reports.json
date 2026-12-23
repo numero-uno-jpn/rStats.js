@@ -4547,7 +4547,12 @@
       "resolved": null
     },
     "drafts": [],
-    "reproductions": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
     "entries": [
       "D0387"
     ],
@@ -4555,7 +4560,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Found 2026-12-23 by the third review (experiments/review3/htest6.md, H7), from the binomial distribution. Reproduced on 4.6.2 and on R-devel 2026-12-19 r91121 (experiments/fix1492/R085). A web search for an earlier report found none, but its result page quoted two lines of R's source (the parameter and the binomial call), after the right formula had been derived; nothing was taken from them. rStats.js returns the right value from 1.49.2. Before sending: the outside reader's check (R085-chatgpt-precheck.ja.md); the user sends it. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found.",
+    "notes": "Found 2026-12-23 by the third review (experiments/review3/htest6.md, H7), from the binomial distribution. Reproduced on 4.6.2 and on R-devel 2026-12-19 r91121 (experiments/fix1492/R085). A web search for an earlier report found none, but its result page quoted two lines of R's source (the parameter and the binomial call), after the right formula had been derived; nothing was taken from them. rStats.js returns the right value from 1.49.2. Before sending: the outside reader's check (R085-chatgpt-precheck.ja.md); the user sends it. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R-devel r91121.",
     "bugReport": {
       "title": "poisson.test(): the \"expected count1\" of the two-sample test is wrong when r != 1",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
@@ -4604,14 +4609,18 @@
       "experiments/fix1492/J7/j7.txt",
       "experiments/fix1492/r-reports-check14.R",
       "experiments/fix1492/r-reports-check14-462.txt",
-      "experiments/fix1492/r-reports-check14-devel.txt"
+      "experiments/fix1492/r-reports-check14-devel.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
     ],
     "entries": [],
-    "summary": "an exactly dependent column can be kept: 32 of 100 random data sets with a date beside year, month and day have full rank and coefficients near 1e13.",
+    "summary": "glm judges the rank with a QR tolerance 10000 times smaller than lm (1e-11 for 1e-7): with date = 10000 year + 100 month + day beside year, month and day, an exact dependence of whole numbers, 32 of 100 random data sets have full rank and coefficients near 1e13 where lm drops the column.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): no judgement, asked again with the data. glm on R 4.6.2 x86_64 keeps rank 5 where lm has 4; R-devel r91121 aarch64 has 4 for both: version or processor, not known."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): no judgement, asked again with the data. glm on R 4.6.2 x86_64 keeps rank 5 where lm has 4; R-devel r91121 aarch64 has 4 for both: version or processor, not known. Second round: the default QR tolerance of glm is min(1e-7, epsilon / 1000) = 1e-11, that of lm 1e-7; with equal tolerances they agree, at 1e-11 the processor decides (x86_64 5, aarch64 4), not the version."
   },
   {
     "id": "R087",
@@ -4695,14 +4704,18 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J8/02-factanal.R",
-      "experiments/fix1492/J8/02-factanal.txt"
+      "experiments/fix1492/J8/02-factanal.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
     ],
     "entries": [],
     "summary": "the scores leave out the correlations of the rotated factors: mean squared error against simulated factors 0.437, with them 0.198.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
   },
   {
     "id": "R090",
@@ -4723,14 +4736,18 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/J6/01-ts.R",
-      "experiments/fix1492/J6/01-ts.txt"
+      "experiments/fix1492/J6/01-ts.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
     ],
     "entries": [],
     "summary": "the first psi weight is not 1: the interval one step ahead is narrower than the one-step errors (AirPassengers half-width 19.75 for 21.79).",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
   },
   {
     "id": "R091",
@@ -4820,7 +4837,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): our wording was wrong (S does use the weights); asked again. Reproduced on R 4.6.2 and R-devel r91121."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): our wording was wrong (S does use the weights); asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, the exact path has no such factors; the help calls the weights arbitrary and does not say what they mean for the variance."
   },
   {
     "id": "R094",
@@ -4844,14 +4861,18 @@
       "experiments/fix1492/J7/j7b.txt",
       "experiments/fix1492/r-reports-check14.R",
       "experiments/fix1492/r-reports-check14-462.txt",
-      "experiments/fix1492/r-reports-check14-devel.txt"
+      "experiments/fix1492/r-reports-check14-devel.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
     ],
     "entries": [],
     "summary": "a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): probably an error; asked again with a line of slope 2 and two outliers: fitted 0, 0, 0 for 2, 4, 6. Reproduced on R 4.6.2 and R-devel r91121."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): probably an error; asked again with a line of slope 2 and two outliers: fitted 0, 0, 0 for 2, 4, 6. Reproduced on R 4.6.2 and R-devel r91121. Second round: 0 is no documented rule; R warns (\"all data on boundary of neighborhood. make span bigger\"), so the report must not say silently."
   },
   {
     "id": "R095",
@@ -4946,7 +4967,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): said to be repaired in R 4.5.0 (PR#15811, PR#17683), but R 4.6.2 and R-devel r91121 still give 8; asked again."
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): said to be repaired in R 4.5.0 (PR#15811, PR#17683), but R 4.6.2 and R-devel r91121 still give 8; asked again. Second round: the reader withdrew \"repaired\": the fuzz does not enter the comparison that decides whether n p exceeds the whole number."
   },
   {
     "id": "R098",
@@ -4977,7 +4998,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): the check is relative to the norm of the row, not absolute; asked again. Reproduced on R 4.6.2 and R-devel r91121."
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): the check is relative to the norm of the row, not absolute; asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, not invariant to the unit of one column."
   },
   {
     "id": "R099",
@@ -5168,14 +5189,16 @@
     },
     "drafts": [],
     "reproductions": [
-      "experiments/fix1492/J4/06-venkatraman-size.txt"
+      "experiments/fix1492/J4/06-venkatraman-size.txt",
+      "experiments/fix1492/r-reports-check15b.R",
+      "experiments/fix1492/r-reports-check15b.txt"
     ],
     "entries": [],
-    "summary": "tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired).",
+    "summary": "with ties the test depends on whether the rows of the controls or of the cases come first (ties.method \"first\"): one paired data set gives p 0.122, 0.072 and 0.888; size at 5 % with the controls first 29 of 100 (paired) and 19 of 100 (unpaired).",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader (issue 15): first is the documented default for ties. Run on pROC 1.19.1: the order within a class does not matter, that of the classes does; asked for an option or a warning in the documentation."
   },
   {
     "id": "R106",
@@ -5788,14 +5811,16 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/r-reports-repro.R",
-      "experiments/fix1492/r-reports-repro.txt"
+      "experiments/fix1492/r-reports-repro.txt",
+      "experiments/fix1492/r-reports-check15a.R",
+      "experiments/fix1492/r-reports-check15a.txt"
     ],
     "entries": [],
     "summary": "power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader (issue 15): confirmed, the sign of the critical correlation is lost above 0.5. pwr 1.3.0: 0.6 gives the power of 0.4, 0.9 that of 0.1."
   },
   {
     "id": "R128",
@@ -5816,13 +5841,17 @@
     "drafts": [],
     "reproductions": [
       "experiments/fix1492/r-reports-repro2.R",
-      "experiments/fix1492/r-reports-repro2.txt"
+      "experiments/fix1492/r-reports-repro2.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
     ],
     "entries": [],
     "summary": "tol.root is absolute (1e-4): for two samples of 10 the interval is [-14, -1]; the same data times 1e-6 give the whole range, [-24, 12] in that unit, with the estimate 12 for -7.5, without a warning. The p-value is right.",
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel."
+    "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
   }
 ]

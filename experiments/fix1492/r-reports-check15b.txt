@@ -11,3 +11,7 @@ unpaired : one data set, marker 1 with 4 values, marker 2 continuous: statistic,
    shuffled 0.02421875 0.89 
    shuffled 0.02421875 0.89 
 paired controls first : rejections at 5 % under the null hypothesis, 29 of 100 
+paired shuffled : rejections at 5 % under the null hypothesis, 7 of 100 
+unpaired controls first : rejections at 5 % under the null hypothesis, 19 of 100 
+unpaired shuffled : rejections at 5 % under the null hypothesis, 6 of 100 
+seconds 305.969 
