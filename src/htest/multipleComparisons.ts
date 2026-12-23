@@ -487,6 +487,7 @@ export function tamhaneT2Test(
   x = naNumbers(x); // generated: na-normalize.mjs
   const d: Layout = (() => {
     if (g !== undefined) return levelsLayout(x as Sample, g, options.levels, "tamhaneT2Test");
+    if (options.levels !== undefined) throw new RangeError("tamhaneT2Test: levels apply to the form (x, g)");
     const grouped = labelledGroups(x);
     const k = grouped.groups.length;
     if (k < 2) throw new RangeError("there must be at least two groups");
