@@ -6,6 +6,8 @@
 //
 // An operand given as data counts one unit in its last place: half a unit for the decimal number read into binary, and
 // as much again for data scaled once before the call (363 * 0.1). Integers and short binary fractions (0.5) are exact.
+// Data rounded more often (v / 10 - 20) or to single precision (a Float32Array) can lie further from their decimals,
+// and their ties are then missed: the values are ranked as the doubles they are.
 // Subtractions add their exact rounding error. Two values then tie within about 2 to 5 units in the last place of the
 // largest operand, so that data with up to 15 significant digits, whose neighbours lie at least 4.5 units apart, mostly
 // stay distinct.
@@ -19,9 +21,12 @@ export function ulpOf(v: number): number {
   return e === 0 || e === 0x7ff ? 0 : 2 ** (e - 1075);
 }
 
-/** The error bound of a value given as data: 0 for a multiple of 1/1024 (0.5, 0.25, integers), else one unit in the last place */
+/**
+ * The error bound of a value given as data: 0 for integers and for multiples of 1/1024 (0.5, 0.25) below 2^32, else one
+ * unit in the last place. (From about 1e12 the doubles of decimals are multiples of 1/1024 too: 5000000000000.3)
+ */
 export function dataError(v: number): number {
-  return Number.isSafeInteger(v * 1024) || Number.isSafeInteger(v) ? 0 : ulpOf(v);
+  return Number.isSafeInteger(v) || (Math.abs(v) < 2 ** 32 && Number.isInteger(v * 1024)) ? 0 : ulpOf(v);
 }
 
 /** The rounding error of the computed a - b (0 where it is not finite) */
@@ -171,3 +176,9 @@ export function wholeFactor(value: readonly number[], error: readonly number[]):
   for (let k = 1; k <= 12; k++) if (whole(10 ** k, true)) return 10 ** k;
   return 1;
 }
+
+/**
+ * The value at an end of a root search: as computed (R's, which the steps of the search follow), unless its sign is not
+ * that with the ties up to rounding, which decides whether the root lies inside
+ */
+export const startValue = (computed: number, tied: number): number => (Math.sign(computed) === Math.sign(tied) ? computed : tied);

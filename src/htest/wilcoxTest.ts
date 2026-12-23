@@ -49,7 +49,7 @@ import type { DataFrame } from "../models/modelFrame.js";
 import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
-import { dataError, minus, minusPaired, type Rounded, subtractionError, tieMagnitudes, tieRounded, ulpOf, wholeFactor } from "../internal/roundingTies.js";
+import { dataError, minus, minusPaired, type Rounded, startValue, subtractionError, tieMagnitudes, tieRounded, ulpOf, wholeFactor } from "../internal/roundingTies.js";
 import {
   lowerTail,
   MAX_SCORE_TABLE,
@@ -626,12 +626,6 @@ function rootTolerance(tolRoot: number | undefined, lo: number, hi: number): num
   return tol;
 }
 
-/**
- * The value at an end of an interval's search: as computed (R's, which its steps follow), unless its sign is not that
- * with the ties up to rounding, which decides whether the root lies inside
- */
-const startValue = (computed: number, tied: number): number => (Math.sign(computed) === Math.sign(tied) ? computed : tied);
-
 /** Values in ascending order with the bounds of their rounding errors, without the NaN */
 function sortedRounded(v: Rounded): Rounded {
   const order = v.value.map((_, i) => i).filter((i) => !Number.isNaN(v.value[i]!)).sort((i, j) => v.value[i]! - v.value[j]! || i - j);
@@ -909,6 +903,9 @@ const inWholeUnit = (ctx: Context, s: number, nx: number, ny: number | undefined
   warnings: new Warnings(),
 });
 
+/** The estimate of the whole numbers, unless that of the data differs by rounding only: then this one, to the bit */
+const ofWholeNumbers = (estimate: number, whole: number): number => (Math.abs(whole - estimate) <= 1e-9 * Math.abs(estimate) ? estimate : whole);
+
 /**
  * Normal-approximation interval: the shifts d at which the standardised signed rank statistic of x - d crosses the
  * normal quantiles, and the estimate where it crosses 0 (found with uniroot, tolerance tolRoot)
@@ -974,7 +971,7 @@ function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
   // the search, so on the unit of the data (-17.1 for whole numbers, -12.9 for the same numbers over 10). Fractions are
   // then searched as the whole numbers they stand for, which gives R's value for those
   const s = errors === undefined || stat(estimate, false) !== 0 ? 1 : wholeFactor(x0, errors.x);
-  if (s !== 1) estimate = signedRankNormalCI(x0.map((v) => Math.round(v * s)), inWholeUnit(ctx, s, n, undefined)).estimate! / s;
+  if (s !== 1) estimate = ofWholeNumbers(estimate, signedRankNormalCI(x0.map((v) => Math.round(v * s)), inWholeUnit(ctx, s, n, undefined)).estimate! / s);
   return {
     confInt,
     confLevel: enlarged ? 1 - Math.min(1, a) : confLevel,
@@ -1253,7 +1250,7 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
   const s = errors === undefined || stat(estimate, false) !== 0 ? 1 : wholeFactor([...x, ...y], [...errors.x, ...errors.y!]);
   if (s !== 1) {
     const whole = (v: readonly number[]): number[] => v.map((u) => Math.round(u * s));
-    estimate = rankSumNormalCI(whole(x), whole(y), inWholeUnit(ctx, s, nx, y.length)).estimate! / s;
+    estimate = ofWholeNumbers(estimate, rankSumNormalCI(whole(x), whole(y), inWholeUnit(ctx, s, nx, y.length)).estimate! / s);
   }
   return {
     confInt,
