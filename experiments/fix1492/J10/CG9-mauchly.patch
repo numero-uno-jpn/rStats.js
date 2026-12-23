@@ -1,0 +1,13 @@
+diff --git a/src/models/mauchly.ts b/src/models/mauchly.ts
+index 572d79971..be660da89 100644
+--- a/src/models/mauchly.ts
++++ b/src/models/mauchly.ts
+@@ -79,7 +79,7 @@ export function sphericityW(U: DDMatrix): number {
+  */
+ export function mauchlyPValue(W: number, pp: number, n: number, k: number): number {
+   const rho = 1 - (2 * pp * pp + pp + 2) / (6 * pp * n);
+-  const w2 = ((pp + 2) * (pp - 1) * (pp - 2) * (2 * pp ** 3 + 6 * pp * pp + 3 * k + 2)) / (288 * (n * pp * rho) ** 2);
++  const w2 = ((pp + 2) * (pp - 1) * (pp - 2) * (2 * pp ** 3 + 6 * pp * pp + 3 * pp + 2)) / (288 * (n * pp * rho) ** 2);
+   const z = -n * rho * Math.log(W);
+   const f = (pp * (pp + 1)) / 2 - 1;
+   const p1 = upperChisq(z, f);

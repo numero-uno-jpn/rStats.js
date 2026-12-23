@@ -1,0 +1,3 @@
+// old.mjs, new.mjs: bundles of src before and after; u.mjs: rng, norm (scratch files, not kept)
+import * as O from './old.mjs'; import {rng,norm} from './u.mjs';
+const r=rng(1);for(const n of [6,8,20,100,1000]){const v=[];for(let k=0;k<300;k++){const p=1+k%3,X=Array.from({length:n},()=>Array.from({length:p},()=>norm(r)*10)),b=X[0].map(()=>norm(r)),y=X.map(x=>1+x.reduce((s,z,j)=>s+z*b[j],0));const i=Math.floor(n*r());y[i]+=10**(4*r()-1);const f=O.lm(X,y),h=O.lmInfluence(f).hat,d=f.dfResidual;if(d<2)continue;const u=f.residuals[i]/f.sigma;v.push(Math.abs(d-u*u/(1-h[i]))*(1-h[i])/d/2**-52)}v.sort((a,b)=>a-b);console.log(n,'median',v[v.length>>1],'99%',v[Math.floor(.99*v.length)],'max',v.at(-1))}

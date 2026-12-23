@@ -1,0 +1,16 @@
+- glmer (Gamma with the inverse link, inverse.gaussian): data for which the first penalised IRLS failed at the default start gave "PIRLS loop resulted in NaN value"; now tried from smaller theta, and fitted for most of them.
+- coxme: a random slope on a covariate in a large or small unit, or far from 0, could give a variance of 0, no convergence or an error; now the fit of the centred and scaled covariate.
+- coxme: nested groups whose joined labels agree were taken for one; a constant or dependent covariate is named in the error; `- 1` with a factor gives the model of all levels, as R.
+- coxmeAnova: the larger model first gave a negative chi-squared and NaN; now the same test.
+- glmnet: `nulldev` with limits, penalty factors or an offset is that of the model with the intercept; the multinomial path starts at the unpenalised fit; cvGlmnet's standard errors leave out folds of weight 0; a probability of 0.5 is the first class.
+- coxph, survreg, coxme: "" in the column of the weights is a missing value; it was the error "Invalid weights".
+- aov with Error(): a covariate far from 0 (seconds since 1970) was left out of its stratum, and the F of the others was wrong.
+- rma: moderators in large units (a population), or a year with its square, gave "Model matrix is not full rank"; now fitted.
+- rma (ML, REML), metagen: the larger of two maxima of the likelihood of tau2 is taken, not the one next to the start.
+- predictRma, predictRmaMv: newmods with a value for a moderator that the fit dropped gave wrong predictions; now an error.
+- rma, rmaMv, rmaGlmm: with `intercept: false`, an own column of 1 that is not the first was not taken for the intercept (QM, R2 wrong); now it is moved to the front, as metafor.
+- rma: equal estimates in a regression through the origin gave QE 0; now their residual sum.
+- predict of lm and glm: a predictor in a large unit hid that a prediction is not estimable.
+- vcovHC, vcovCL, regtest (model "lm"): wrong digits for a covariate far from 0; now those of the centred covariate.
+- lmRstudent, lmInfluence, lmDffits, lmCovratio and glm's: the one wrong point of an exact line gave NaN or a number of rounding noise; now Infinity (sigma 0).
+- lmerPredict, glmerPredict, simulateLmer and simulateGlmer (reForm), emmeans of lmer, glmer, clmm and polr: a factor level and a variable that give one column name (level "2" of G beside G2) were mixed up.
