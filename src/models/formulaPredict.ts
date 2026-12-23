@@ -10,7 +10,7 @@ import { dotColumns, expandDot, formulaCalls, parseFormula, termsOf, type Formul
 import { qr } from "../linalg/qr.js";
 import { exprVariables, type FormulaState } from "./formulaExpr.js";
 import type { DataFrame } from "./modelFrame.js";
-import { design, type Design, type DesignContrast } from "./modelMatrix.js";
+import { design, type ColumnPart, type Design, type DesignContrast } from "./modelMatrix.js";
 import { fittedLevels, levelText } from "../internal/levels.js";
 
 /** What a formula fit keeps to build its model matrix on new data. */
@@ -69,26 +69,8 @@ export function formulaInfoOf(fit: object): FormulaModelInfo | undefined {
 /** Whether a value is a data frame (an object of columns) rather than a matrix or a vector */
 export const isDataFrame = (v: unknown): v is DataFrame => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
 
-/**
- * The rows of the fit's model matrix for new data (one per row of `newdata`, NaN where a value is missing) and the
- * offset of each row (0 without offset() terms, NaN where missing).
- */
-export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { x: number[][]; offset: number[]; n: number; warnings: string[] } {
-  // a level not seen in the fit, in a plain column (calls check theirs)
-  for (const [name, levels] of Object.entries(info.xlevels)) {
-    if (!Object.hasOwn(newdata, name)) continue;
-    const col = Array.from(newdata[name] as ArrayLike<unknown>);
-    for (const v of col) {
-      // (a missing value is null, undefined or NaN, as in the model frame: 1.43.0)
-      if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
-      // labelled as the model frame labels them (levelText), so that a value is checked against the level it is matched
-      // to there: Inf and 0.1 + 0.2 are found, and 1 is new against "1.0" (experiments/debug144-log.md M4)
-      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : levelText(v);
-      if (!levels.includes(label)) {
-        throw new RangeError(`factor ${name} has new level ${label}`);
-      }
-    }
-  }
+/** The fit's right-hand side as a design on other data, with the fit's levels, contrasts and state of its calls */
+function designOn(info: FormulaModelInfo, newdata: DataFrame): Design {
   const parsed: ParsedFormula = { response: undefined, rhs: info.rhs };
   const levels: Record<string, string[]> = {};
   for (const [name, lv] of Object.entries(info.xlevels)) if (Object.hasOwn(newdata, name)) levels[name] = fittedLevels(lv);
@@ -115,6 +97,53 @@ export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { 
     });
     d = design(parsed, newdata, { levels: { ...levels, ...calls }, ...options });
   }
+  return d;
+}
+
+/**
+ * What each column of a fit's model matrix stands for (see {@link ColumnPart}) and which columns of the data each part
+ * reads, from the data and rows of the fit. The columns are those of `colNames`, aliased ones included.
+ */
+export function fitColumns(info: FormulaModelInfo, data: DataFrame, rows: readonly number[]): { parts: ColumnPart[][]; columnsOf: (variable: string) => readonly string[]; calls: ReturnType<typeof formulaCalls>; offsets: string[] } {
+  const parsed: ParsedFormula = { response: undefined, rhs: info.rhs };
+  const calls = formulaCalls(parsed);
+  const d = designOn(info, dataRows(data, rows));
+  if (d.colNames.length !== info.colNames.length || d.colNames.some((c, j) => c !== info.colNames[j])) {
+    throw new RangeError("the data do not give the model's columns (pass the data it was fitted on)");
+  }
+  return { parts: d.columnParts(), columnsOf: (variable) => (calls.has(variable) ? exprVariables(calls.get(variable)!) : [variable]), calls, offsets: d.terms.offsets.map((v) => d.terms.variables[v]!) };
+}
+
+/** The rows `rows` of a data frame (a column too short for them is left as it is) */
+export function dataRows(data: DataFrame, rows: readonly number[]): DataFrame {
+  const n = (rows.at(-1) ?? -1) + 1;
+  return Object.fromEntries(Object.entries(data).map(([k, col]) => {
+    const c = col as ArrayLike<unknown> | null | undefined;
+    return [k, typeof c === "object" && c !== null && c.length >= n ? rows.map((r) => c[r]) : col];
+  })) as DataFrame;
+}
+
+/**
+ * The rows of the fit's model matrix for new data (one per row of `newdata`, NaN where a value is missing) and the
+ * offset of each row (0 without offset() terms, NaN where missing).
+ */
+export function predictionMatrix(info: FormulaModelInfo, newdata: DataFrame): { x: number[][]; offset: number[]; n: number; warnings: string[] } {
+  // a level not seen in the fit, in a plain column (calls check theirs)
+  for (const [name, levels] of Object.entries(info.xlevels)) {
+    if (!Object.hasOwn(newdata, name)) continue;
+    const col = Array.from(newdata[name] as ArrayLike<unknown>);
+    for (const v of col) {
+      // (a missing value is null, undefined or NaN, as in the model frame: 1.43.0)
+      if (v === null || v === undefined || (typeof v === "number" && Number.isNaN(v))) continue;
+      // labelled as the model frame labels them (levelText), so that a value is checked against the level it is matched
+      // to there: Inf and 0.1 + 0.2 are found, and 1 is new against "1.0" (experiments/debug144-log.md M4)
+      const label = typeof v === "boolean" ? (v ? "TRUE" : "FALSE") : levelText(v);
+      if (!levels.includes(label)) {
+        throw new RangeError(`factor ${name} has new level ${label}`);
+      }
+    }
+  }
+  const d = designOn(info, newdata);
   // the rows of the variables the model uses, not of the first column (experiments/debug144-log.md M2)
   const n = d.rowCount;
   const pos = d.colNames.map((c) => info.colNames.indexOf(c));

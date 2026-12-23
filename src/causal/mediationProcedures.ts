@@ -13,7 +13,9 @@ import { fitKind, notKind } from "../models/fitKind.js";
 import type { LmFormulaResult } from "../models/lm.js";
 import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
-import { formulaInfoOf, termVariables } from "../models/formulaPredict.js";
+import { fitColumns, formulaInfoOf } from "../models/formulaPredict.js";
+import { parseFormula } from "../models/formula.js";
+import type { ColumnPart } from "../models/modelMatrix.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { quantile } from "../descriptive/quantile.js";
 import { mean as meanDD, standardDeviation } from "../internal/summary.js";
@@ -95,17 +97,60 @@ function checkRange(V: readonly (readonly number[])[], role: string): void {
     throw new RangeError(`the ${role} model's coefficient covariance is out of the double range (rescale the variables)`);
 }
 
+/** A column of a model whose coefficient is estimated: its place in the covariance and the parts of its term */
+interface ModelColumn {
+  k: number;
+  parts: ColumnPart[];
+  /** The columns of the data that the term reads */
+  reads: string[];
+}
+
+/** The columns of a model by the variables of their terms (the names also hold the levels of the factors) */
+function columnsOfFit(fit: MediationModel, fn: string): ModelColumn[] {
+  const info = formulaInfoOf(fit);
+  if (info?.data === undefined) throw new TypeError(`${fn}: pass the fits as returned by lm or glm`);
+  const { parts, columnsOf } = fitColumns(info, info.data, rowsOfFit(fit));
+  return parts.map((p, j) => ({ j, parts: p, reads: p.flatMap((q) => columnsOf(q.variable)) }))
+    .filter(({ j }) => !Number.isNaN(fit.coefficients[j]!))
+    .map(({ parts, reads }, k) => ({ k, parts, reads }));
+}
+
+const labelOf = (column: ModelColumn): string => column.parts.map((q) => q.variable).join(":");
+
+/** The variable whose coefficient has the given name (the name itself but for a level of a factor, `groupB`) */
+const variableOf = (columns: readonly ModelColumn[], name: string): string =>
+  columns.find((c) => c.parts.length === 1 && c.parts[0]!.name === name)?.parts[0]!.variable ?? name;
+
 /**
- * Throws when the outcome model has a term of both the treatment and the mediator (T:M, I(T * M)): the mediator's
- * coefficient is then its effect at treatment 0 only, and a b not the indirect effect
+ * Throws when the product of the two coefficients is not the indirect effect, or a coefficient taken as an effect is
+ * not one, because another term reads the same variable: T:M (or I(T * M)) in the outcome model, T:C in the mediator
+ * model, M:C in the outcome model; `direct`: T:C in the outcome model too. The coefficient is then the effect at 0 of
+ * the other variable, and changes with its origin. Also when the mediator model is a model of something else.
  */
-function checkNoInteraction(modelY: MediationModel, names: readonly string[], options: SobelTestOptions, fn: string): void {
-  const { terms, columnsOf } = termsOfFit(modelY, fn);
-  const both = (parts: readonly string[]): boolean => parts.includes(options.treat) && parts.includes(options.mediator);
-  // (by the coefficients, whose parts hold the levels of a factor, and by the columns that the calls of a term read)
-  if (names.some((c) => both(c.split(":"))) || terms.some((t) => both(t.flatMap(columnsOf)))) {
+function checkEffects(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions, fn: string, direct: boolean): void {
+  const inM = columnsOfFit(modelM, fn), inY = columnsOfFit(modelY, fn);
+  const mediator = variableOf(inY, options.mediator), treat = variableOf(inY, options.treat);
+  checkResponse(modelM, [options.mediator, mediator]);
+  if (inY.some((c) => c.reads.includes(treat) && c.reads.includes(mediator))) {
     throw new RangeError(`the outcome model has an interaction of '${options.treat}' and '${options.mediator}': the product of two coefficients, ${fn}'s indirect effect, is then the effect at '${options.treat}' 0 only; use mediate`);
   }
+  const alone = (columns: readonly ModelColumn[], name: string, model: string): void => {
+    const variable = variableOf(columns, name);
+    const other = columns.find((c) => c.reads.includes(variable) && c.reads.some((v) => v !== variable));
+    if (other === undefined) return;
+    throw new RangeError(`the ${model} model has the term '${labelOf(other)}' besides '${name}': the coefficient of '${name}', which ${fn} takes for its effect, is then the effect at 0 of the other variables only; use mediate`);
+  };
+  alone(inM, options.treat, "mediator");
+  alone(inY, options.mediator, "outcome");
+  if (direct) alone(inY, options.treat, "outcome");
+}
+
+/** Throws unless the response of the mediator model is the mediator (as mediate) */
+function checkResponse(modelM: MediationModel, names: readonly string[]): void {
+  const { formula } = modelM as { formula?: unknown };
+  if (typeof formula !== "string") return;
+  const { response } = parseFormula(formula, false, false, true);
+  if (response === undefined || !names.includes(response)) throw new RangeError(`the mediator model's response must be '${names[0]!}'`);
 }
 
 /** A coefficient and its variance, by name */
@@ -127,8 +172,9 @@ function coefficient(fit: MediationModel, name: string, role: string): { value: 
  * @param modelY The outcome model.
  * @param options See {@link SobelTestOptions}.
  * @returns See {@link SobelTestResult}.
- * @throws RangeError if a model lacks the coefficient, or the outcome model has an interaction of the treatment and the
- * mediator (use {@link mediate}).
+ * @throws RangeError if a model lacks the coefficient, the mediator is not the response of the mediator model, or a
+ * coefficient is not the effect because another term reads its variable: an interaction of the treatment and the
+ * mediator, or of the treatment (mediator model) or the mediator (outcome model) with a covariate (use {@link mediate}).
  *
  * @example
  * ```ts
@@ -149,7 +195,7 @@ export function sobelTest(modelM: MediationModel, modelY: MediationModel, option
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "sobelTest", ["treat: ...","treat","treat: ..."]); // generated: option-keys.mjs
   checkOptions(options, SOBEL_TEST_KEYS, "sobelTest"); // generated: option-keys.mjs
   const ca = coefficient(modelM, options.treat, "mediator"), cb = coefficient(modelY, options.mediator, "outcome");
-  checkNoInteraction(modelY, cb.names, options, "sobelTest");
+  checkEffects(modelM, modelY, options, "sobelTest", false);
   checkRange([[ca.v]], "mediator"); checkRange([[cb.v]], "outcome");
   const a = ca.value, b = cb.value, sa = Math.sqrt(ca.v), sb = Math.sqrt(cb.v);
   // hypot: b^2 sa^2 + a^2 sb^2 overflows or underflows for variables far from 1 in size
@@ -223,8 +269,9 @@ function checkLevel(level: number): void {
  * @param modelY The outcome model.
  * @param options See {@link MediationMonteCarloOptions}.
  * @returns See {@link MediationMonteCarloResult}.
- * @throws RangeError if a model lacks the coefficients, `confLevel` is outside (0, 1), or the outcome model has an
- * interaction of the treatment and the mediator (use {@link mediate}).
+ * @throws RangeError if a model lacks the coefficients, `confLevel` is outside (0, 1), the mediator is not the response of
+ * the mediator model, or a model has an interaction of the treatment, or the outcome model one of the mediator, with
+ * another variable (use {@link mediate}).
  *
  * @example
  * ```ts
@@ -247,7 +294,7 @@ export function mediationMonteCarlo(modelM: MediationModel, modelY: MediationMod
   if (!(nmc >= 2)) throw new RangeError("nmc must be at least 2");
   const ca = coefficient(modelM, options.treat, "mediator");
   const cb = coefficient(modelY, options.mediator, "outcome"), cc = coefficient(modelY, options.treat, "outcome");
-  checkNoInteraction(modelY, cb.names, options, "mediationMonteCarlo");
+  checkEffects(modelM, modelY, options, "mediationMonteCarlo", true);
   const iM = cb.names.indexOf(options.mediator), iX = cb.names.indexOf(options.treat);
   checkRange([[ca.v]], "mediator");
   checkRange([[cb.vcov[iM]![iM]!, cb.vcov[iM]![iX]!], [cb.vcov[iX]![iM]!, cb.vcov[iX]![iX]!]], "outcome");
@@ -356,37 +403,33 @@ const isLinearFit = (fit: MediationModel): boolean =>
   !("family" in fit) || ((fit as GlmFormulaResult).family === "gaussian" && (fit as GlmFormulaResult).link === "identity");
 
 /**
- * The coefficient name of a variable: its own, or, for a boolean or "0"/"1" string column (a factor in the models),
- * the column of its second level (`WTRUE`, `W1`), whose coefficient is that of the 0/1 number. A variable that is in
- * no model keeps its name (it has no coefficient)
+ * The column of a model for a variable, or for the interaction of two (-1 without one), and how it codes a boolean or
+ * a factor of the levels "0" and "1": the column is low + (high - low) v for the 0/1 number v, 0 + 1 v with the default
+ * contrasts, others with contr.sum, whose column is 1 for the first level
  */
-function indicatorName(data: DataFrame, name: string, names: readonly string[], models: readonly MediationModel[]): string {
-  const values = Array.from((data[name] ?? []) as ArrayLike<unknown>).filter((v) => v !== null && v !== undefined);
-  if (typeof values[0] !== "boolean" && typeof values[0] !== "string") return name;
-  if (!models.some((fit) => termsOfFit(fit).terms.some((t) => t.includes(name)))) return name;
-  const parts = new Set(names.flatMap((term) => term.split(":")));
-  const coded = `${name}${typeof values[0] === "boolean" ? "TRUE" : "1"}`;
-  if (!parts.has(coded) || values.some((v) => typeof v === "string" && v !== "0" && v !== "1" && parts.has(`${name}${v}`)))
-    throw new RangeError(`method "monteCarlo" needs '${name}' as numbers, booleans or "0"/"1" (no coefficient '${coded}')`);
-  return coded;
-}
+interface Coded { k: number; low: number; high: number }
 
-function termsOfFit(fit: MediationModel, fn = "moderatedMediation"): ReturnType<typeof termVariables> {
-  const info = formulaInfoOf(fit);
-  if (info === undefined) throw new TypeError(`${fn}: pass the fits as returned by lm or glm`);
-  return termVariables(info);
+function codedColumn(columns: readonly ModelColumn[], name: string): Coded {
+  const own = columns.filter((c) => c.parts.length === 1 && c.parts[0]!.variable === name);
+  const factor = columns.flatMap((c) => c.parts).find((q) => q.variable === name)?.factor;
+  if (factor === undefined) return { k: own[0]?.k ?? -1, low: 0, high: 1 };
+  const place = (level: string, logical: string): number => Math.max(factor.levels.indexOf(level), factor.levels.indexOf(logical));
+  const low = place("0", "FALSE"), high = place("1", "TRUE");
+  if (factor.levels.length !== 2 || low < 0 || high < 0 || factor.indicators || columns.some((c) => c.parts.some((q) => q.variable === name && q.factor!.indicators)))
+    throw new RangeError(`method "monteCarlo" needs '${name}' as numbers, booleans or "0"/"1" (no coefficient of '${name}' alone)`);
+  return { k: own[0]?.k ?? -1, low: factor.values[low]!, high: factor.values[high]! };
 }
 
 /**
- * Refuses a term that involves one of `variables` and is none of `allowed`: the formulas of the Monte Carlo form leave it
- * out. By the variables of the terms (the coefficients' names also hold the factors' levels)
+ * Refuses a term that involves one of `variables` and is none of `allowed`: the formulas of the Monte Carlo form leave
+ * it out
  */
-function checkTerms(fit: MediationModel, variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
-  const { terms, columnsOf } = termsOfFit(fit);
-  for (const term of terms) {
-    if (!term.some((part) => columnsOf(part).some((c) => variables.includes(c)))) continue;
+function checkTerms(columns: readonly ModelColumn[], variables: readonly string[], allowed: readonly (readonly string[])[], model: string): void {
+  for (const c of columns) {
+    if (!c.reads.some((v) => variables.includes(v))) continue;
+    const term = c.parts.map((q) => q.variable);
     if (allowed.some((a) => a.length === term.length && a.every((x) => term.includes(x)))) continue;
-    throw new RangeError(`method "monteCarlo" does not take the term '${term.join(":")}' of the ${model} model (its effects would be left out); use method "mediate"`);
+    throw new RangeError(`method "monteCarlo" does not take the term '${labelOf(c)}' of the ${model} model (its effects would be left out); use method "mediate"`);
   }
 }
 const rowsOfFit = (fit: MediationModel): number[] => ("family" in fit ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows);
@@ -400,7 +443,7 @@ const weightOf = (fit: MediationModel, i: number): number => ("family" in fit ? 
  *
  * `method: "monteCarlo"` refuses a model that is not linear and any other term with the treatment (mediator model) or
  * with the treatment or mediator (outcome model), a treatment × mediator interaction for example: use `"mediate"` then.
- * A boolean or "0"/"1" treatment or moderator is the 0/1 number.
+ * A boolean or "0"/"1" treatment or moderator is the 0/1 number, whatever its contrasts.
  *
  * With `method: "monteCarlo"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator
  * model's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are
@@ -486,23 +529,28 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
   checkRange(covM.vcov, "mediator"); checkRange(covY.vcov, "outcome");
   const bm = mvrnorm(nmc, coefOf(modelM, covM.names), covM.vcov), bo = mvrnorm(nmc, coefOf(modelY, covY.names), covY.vcov);
   const cm = coefOf(modelM, covM.names), co = coefOf(modelY, covY.names);
-  const find = (names: string[], a: string, b?: string): number => {
-    const k = b === undefined ? names.indexOf(a) : [`${a}:${b}`, `${b}:${a}`].map((x) => names.indexOf(x)).find((i) => i >= 0) ?? -1;
-    if (b === undefined && k < 0) throw new RangeError(`a model has no coefficient '${a}'`);
-    return k;
+  const columnsM = columnsOfFit(modelM, "moderatedMediation"), columnsY = columnsOfFit(modelY, "moderatedMediation");
+  checkResponse(modelM, [mediator]);
+  const coefficientOf = (columns: readonly ModelColumn[], name: string): Coded => {
+    const c = codedColumn(columns, name);
+    if (c.k < 0) throw new RangeError(`a model has no coefficient '${name}'`);
+    return c;
   };
-  const allNames = [...covM.names, ...covY.names];
-  const fits = [modelM, modelY];
-  const t = indicatorName(data, treat, allNames, fits), w = indicatorName(data, moderator, allNames, fits);
-  const a1 = find(covM.names, t), a3 = find(covM.names, t, w);
-  const b1 = find(covY.names, mediator), b3 = find(covY.names, mediator, w);
-  const c1 = find(covY.names, t), c3 = find(covY.names, t, w);
-  checkTerms(modelM, [treat], [[treat], [treat, moderator]], "mediator");
-  checkTerms(modelY, [treat, mediator], [[treat], [mediator], [mediator, moderator], [treat, moderator]], "outcome");
+  const between = (columns: readonly ModelColumn[], x: string, y: string): number =>
+    columns.find((c) => c.parts.length === 2 && [x, y].every((v) => c.parts.some((q) => q.variable === v)))?.k ?? -1;
+  checkTerms(columnsM, [treat], [[treat], [treat, moderator]], "mediator");
+  checkTerms(columnsY, [treat, mediator], [[treat], [mediator], [mediator, moderator], [treat, moderator]], "outcome");
+  const tM = coefficientOf(columnsM, treat), tY = coefficientOf(columnsY, treat);
+  const wM = codedColumn(columnsM, moderator), wY = codedColumn(columnsY, moderator);
+  const a1 = tM.k, a3 = between(columnsM, treat, moderator);
+  const b1 = coefficientOf(columnsY, mediator).k, b3 = between(columnsY, mediator, moderator);
+  const c1 = tY.k, c3 = between(columnsY, treat, moderator);
   const at = (v: readonly number[], k: number) => (k < 0 ? 0 : v[k]!);
-  const dx = t1 - t0;
-  const acme = (m: readonly number[], o: readonly number[], w: number) => dx * (at(m, a1) + at(m, a3) * w) * (at(o, b1) + at(o, b3) * w);
-  const ade = (o: readonly number[], w: number) => dx * (at(o, c1) + at(o, c3) * w);
+  // (in the coding of each model, whose columns are 0/1 but for other contrasts)
+  const dM = (t1 - t0) * (tM.high - tM.low), dY = (t1 - t0) * (tY.high - tY.low);
+  const code = (c: Coded, w: number): number => c.low + (c.high - c.low) * w;
+  const acme = (m: readonly number[], o: readonly number[], w: number) => dM * (at(m, a1) + at(m, a3) * code(wM, w)) * (at(o, b1) + at(o, b3) * code(wY, w));
+  const ade = (o: readonly number[], w: number) => dY * (at(o, c1) + at(o, c3) * code(wY, w));
   const series = (f: (j: number) => number) => Array.from({ length: nmc }, (_, j) => f(j));
   const aLo = series((j) => acme(bm[j]!, bo[j]!, wLow)), aHi = series((j) => acme(bm[j]!, bo[j]!, wHigh));
   const dLo = series((j) => ade(bo[j]!, wLow)), dHi = series((j) => ade(bo[j]!, wHigh));
