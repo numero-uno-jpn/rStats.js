@@ -703,6 +703,8 @@ export function crr(
       if (t[i] === uftime[j] && s[i] === failcodeValue) weights[j]![i] = 1;
     }
   }
+  // the failures at each failure time (tabled once: counted inside the loops over the subjects it made crr O(n^4))
+  const failures = uftime.map((u) => t.map((v, i) => (v === u && s[i] === failcodeValue ? i : -1)).filter((i) => i >= 0));
   const evaluate = (beta: readonly number[]): CrrState => {
     const scoreTerms = Array.from({ length: p }, () => [] as number[]);
     const infTerms = Array.from({ length: p }, () => Array.from({ length: p }, () => [] as number[]));
@@ -710,7 +712,7 @@ export function crr(
     const res = zeros(uftime.length, p), bfitj: number[] = [], means: number[][] = [], riskFactors: number[][] = [];
     for (let j = 0; j < uftime.length; j++) {
       const u = uftime[j]!;
-      const dIndices = t.map((v, i) => v === u && s[i] === failcodeValue ? i : -1).filter((i) => i >= 0);
+      const dIndices = failures[j]!;
       const d = dIndices.length;
       const zz = zByTime[j]!;
       const lp = zz.map((row) => dot(beta, row));
@@ -778,7 +780,7 @@ export function crr(
       const u = uftime[j]!;
       for (let i = 0; i < t.length; i++) {
         const isFail = t[i] === u && s[i] === failcodeValue ? 1 : 0;
-        const d = t.filter((v, k) => v === u && s[k] === failcodeValue).length;
+        const d = failures[j]!.length;
         const mult = isFail - rf[i]! * d;
         for (let a = 0; a < p; a++) eta[i]![a]! += (zz[i]![a]! - meanZ[a]!) * mult;
       }
@@ -801,9 +803,23 @@ export function crr(
     if (criterion(state, beta)) { converged = true; break; }
     if (iterations >= maxiter) break;
     const step = solve(state.inf, state.score, { tol: 0 });
-    beta = beta.map((v, j) => v + step[j]!);
     iterations++;
-    state = evaluate(beta);
+    // Newton's step, halved while it lowers the log likelihood (or leaves it undefined), as cmprsk's crr does with its
+    // backtracking: the full step alone diverged on data with one outlying covariate value
+    let next: { beta: number[]; state: CrrState } | undefined;
+    for (let half = 0, size = 1; half < 30 && next === undefined; half++, size /= 2) {
+      const candidate = beta.map((v, j) => v + size * step[j]!);
+      try {
+        const trial = evaluate(candidate);
+        if (trial.loglik >= state.loglik - 1e-10 * Math.abs(state.loglik)) next = { beta: candidate, state: trial };
+      } catch (error) {
+        // (the whole step only: the same error again for a step too short to matter would be a fault of the data)
+        if (half === 29) throw error;
+      }
+    }
+    if (next === undefined) break;
+    beta = next.beta;
+    state = next.state;
   }
   // The R algorithm tests once more at the final beta after maxiter steps; the loop above does so naturally.
   const invinf = solve(state.inf);
@@ -828,13 +844,15 @@ export function crr(
       const idx = members[g]!;
       for (let vi = 0; vi < times.length; vi++) {
         const v = times[vi]!;
-        let q = new Array<number>(p).fill(0);
+        const q = new Array<number>(p).fill(0);
+        // q_g(v) enters only through the group's censorings at v (dLambda 0 and no indicator otherwise)
+        if (dLambda[g]![vi] === 0) continue;
         for (const i of idx) {
           if (!(t[i]! < v) || s[i] === cencodeValue || s[i] === failcodeValue) continue;
           for (let j = 0; j < uftime.length; j++) {
             if (uftime[j]! < v) continue;
             const rf = state.riskFactors[j]![i]!;
-            const d = t.filter((v, k) => v === uftime[j] && s[k] === failcodeValue).length;
+            const d = failures[j]!.length;
             const zz = state.zByTime[j]![i]!;
             const meanZ = state.means[j]!;
             for (let a = 0; a < p; a++) q[a]! += (zz[a]! - meanZ[a]!) * rf * d;
