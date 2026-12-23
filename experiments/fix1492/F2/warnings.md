@@ -1,0 +1,4 @@
+- splinefunH: new error "zero non-NA points" for no points (as splinefun).
+- nlminb: the message "false convergence (8)" (convergence 1) now also after a failed line search, or a success that lowered nothing, from which a small coordinate step lowers the objective.
+- prcomp: a given scale with 0 or NaN: the existing error "the matrix contains NaN or infinite values" (RangeError).
+- No warning text changed.

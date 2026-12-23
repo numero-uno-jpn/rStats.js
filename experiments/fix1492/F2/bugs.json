@@ -1,0 +1,140 @@
+[
+ {
+  "item": "F2-1",
+  "severity": "high",
+  "area": "numerics",
+  "en": "nlminb: an objective much smaller than 1 (data of size 1e-7, 1e-14 * rosenbrock) stopped far from the minimum with convergence 0; it now reaches it (the decay fit: [2e-7, 0.3], was [1.17e-7, 0.1])."
+ },
+ {
+  "item": "F2-2",
+  "severity": "high",
+  "area": "numerics",
+  "en": "nlminb: a failed line search, or a step without progress, was convergence 0 away from a minimum (a gradient of the wrong sign); now \"false convergence (8)\"."
+ },
+ {
+  "item": "F2-3",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "nlminb: an objective Inf or NaN outside its domain stopped at the start; the search goes on (x/2 - log x from 20: 2, was 20)."
+ },
+ {
+  "item": "F2-4",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "nlminb: a non-negative objective with a parameter beyond 1e10 times its start stopped with \"singular convergence (7)\" (1.34e10 for 5e11); it goes on."
+ },
+ {
+  "item": "F2-5",
+  "severity": "high",
+  "area": "numerics",
+  "en": "nlm: parameters of very different curvature stopped with code 2 far from the minimum (an ordinary regression: SSE 2894 for 0.331); it goes on with the hessian by differences."
+ },
+ {
+  "item": "F2-6",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "nlm: an objective of size 1e200 or 1e-200 stopped near the start; minimised in scaled form."
+ },
+ {
+  "item": "F2-7",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "nlm: after a first trial value that was not finite, f was called with NaN for the rest of the line search."
+ },
+ {
+  "item": "F2-8",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "nlm, nlminb, constrOptim, ode: a function that writes to its argument changed the solver's state (wrong result); it is given copies."
+ },
+ {
+  "item": "F2-9",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "optim BFGS, CG: a failed line search where f is not finite returned a point outside the domain with value NaN; the start of that search and its value."
+ },
+ {
+  "item": "F2-10",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "optim CG: par and value could belong to different points (maxit, abstol): 55 of 1500 random problems; now value = fn(par)."
+ },
+ {
+  "item": "F2-11",
+  "severity": "low",
+  "area": "numerics",
+  "en": "splinefun monoH.FC: monotone data with a flat interval after a steep one gave a curve rising above the data (15.04 for a maximum of 15)."
+ },
+ {
+  "item": "F2-12",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "splinefun: the third derivative at NaN was a number; NaN. splinefunH with no points returned NaN values; an error."
+ },
+ {
+  "item": "F2-13",
+  "severity": "low",
+  "area": "numerics",
+  "en": "barylag: tiny values on large nodes gave 0 (2.375e-300 expected)."
+ },
+ {
+  "item": "F2-14",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "grad: with two or more coordinates a derivative below 1e-20 was a negative number of the wrong size."
+ },
+ {
+  "item": "F2-15",
+  "severity": "medium",
+  "area": "linalg",
+  "en": "polyroot: coefficients whose quotient leaves the double range gave 0 roots or an error."
+ },
+ {
+  "item": "F2-16",
+  "severity": "medium",
+  "area": "linalg",
+  "en": "eigen, schur: a strongly graded matrix did not converge; a 2 x 2 block below about 1e-162 of the rest had wrong eigenvalues (complex pairs real)."
+ },
+ {
+  "item": "F2-17",
+  "severity": "medium",
+  "area": "linalg",
+  "en": "prcomp: a given scale with 0 or NaN was dropped and the columns decomposed unscaled; an error."
+ },
+ {
+  "item": "F2-18",
+  "severity": "medium",
+  "area": "linalg",
+  "en": "kappa: with invZ and z beyond 2^\u00b1256 off by the power of 2."
+ },
+ {
+  "item": "F2-19",
+  "severity": "low",
+  "area": "linalg",
+  "en": "chol (pivot): the default tolerance was twice LAPACK's: diag(4, 1.2e-15) had rank 1, is 2."
+ },
+ {
+  "item": "F2-20",
+  "severity": "medium",
+  "area": "special",
+  "en": "svd: a matrix without columns gave u of zeros; the identity."
+ },
+ {
+  "item": "F2-21",
+  "severity": "medium",
+  "area": "internal",
+  "en": "digamma: just above a negative integer up to 38% off. besselY: tiny x with a tiny order 0 or wrong."
+ },
+ {
+  "item": "F2-22",
+  "severity": "low",
+  "area": "internal",
+  "en": "quantile search (qf and others): a slope lost to rounding was taken as convergence and the start returned (qf(6.7e-109, 1.6e15, 0.06) was 1)."
+ },
+ {
+  "item": "F2-23",
+  "severity": "medium",
+  "area": "numerics",
+  "en": "metagen dataUsage: a seTE of 0 was recorded as \"missing\"; \"invalidValue\"."
+ }
+]
