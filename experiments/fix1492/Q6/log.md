@@ -25,6 +25,10 @@ Scripts: 01-checks.R (R 4.6.2), arima-random.mjs, timing.mjs, bundle.sh. The rev
   filter was kept if the likelihood at the maximum found FROM it was high, not its own; (b) after a failure of R's filter it was
   tried again from the good estimates and could end at the edge. Both compare the fit's own likelihood now.
 - The same search for d = 0 was taken out again: it moved the lynx fixture ((3,0,3): -932.053 to -932.019, no longer Inf in autoArima) and the review found no fault there.
+- L6, the review's case 725: with the above it still ended at the saddle point (-27.554) at + 0 and at -27.084 at + 100. If the search ends where the
+  likelihood is not curved downwards, it is made again from points with one coefficient of 0.5, -0.5 or (AR) 0.9. An MA root on the unit
+  circle does not count as such an end: first it did, and the AirPassengers fixture ((2,1,2)(1,1,1)12: -505.402, R's; -503.024) moved. Now -27.084 at both levels.
+  Case 47 of fuzz1351-timeseries-fcarima (level 1e8, an outlier) showed the same: -305.585 (R's -305.585) at the saddle point, -302.387 now as before this block.
 - a5.mjs: below the maximum 0 of 1200 (before 3 to 6 of 60 in most cells). a1.mjs, seeds 11 and 12: 1028 models, nobs, log-likelihood, sigma2 and
   local maximum all right. arima-random.mjs, seeds 101, 202, 303, 1101, 1202, 1303: 790 models with d + D >= 1, half with an AR root of 0.9 to 0.999: nobs and
   log-likelihood (0.03) always right, y + 100 the same in all, none ended at a unit root below the maximum.

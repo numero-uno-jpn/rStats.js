@@ -1905,7 +1905,7 @@
     },
     {
       "file": "src/timeseries/arima.ts",
-      "line": 1112,
+      "line": 1320,
       "function": "arima",
       "kind": "template",
       "text": "the likelihood is not curved downwards at the estimates",
@@ -1989,7 +1989,7 @@
     },
     {
       "file": "src/timeseries/arima.ts",
-      "line": 1297,
+      "line": 1324,
       "function": "arima",
       "kind": "literal",
       "text": "the likelihood is highest beside a unit root of the AR part",

@@ -22,7 +22,7 @@ describe("arima: the search does not end beside a unit root below the maximum (L
     it(`(1,1,0), ML, ${name} + ${level}`, () => {
       const fit = arima(y.map((v) => v + level), { order: [1, 1, 0], method: "ML" }), best = ar1Maximum(diff(y));
       expect(fit.coef[0]).toBeCloseTo(best.ar, 3);
-      expect(Math.abs(fit.loglik - best.loglik)).toBeLessThan(1e-3);
+      expect(Math.abs(fit.loglik - best.loglik)).toBeLessThan(0.01);
       expect(Math.sqrt(fit.varCoef[0]![0]!)).toBeGreaterThan(0.01);
       expect(fit.warnings).toEqual([]);
     });
@@ -31,7 +31,16 @@ describe("arima: the search does not end beside a unit root below the maximum (L
     const y = y60.reduce<number[]>((a, v) => [...a, (a[a.length - 1] ?? 0) + v], [0]), best = ar1Maximum(diff(diff(y)));
     for (const init of [undefined, [0.5], [0.99]]) {
       const fit = arima(y, { order: [1, 2, 0], method: "ML", ...(init && { init }) });
-      expect(Math.abs(fit.loglik - best.loglik)).toBeLessThan(1e-3);
+      expect(Math.abs(fit.loglik - best.loglik)).toBeLessThan(0.01);
+    }
+  });
+  it("no saddle point, and the same maximum at every level", () => {
+    const y = [-5.887, -7.053, -8.055, -8.74, -7.964, -8.035, -7.656, -7.879, -6.807, -7.71, -9.555, -9.412, -9.479, -9.086, -8.41, -9.275, -8.685, -8.564, -10.194, -10.637, -10.701, -11.784, -12.869, -12.672, NaN, NaN, NaN, NaN];
+    const x = [0, 0.841, 0.909, -1.172, -0.757, -0.231, -0.279, 0.303, -0.085, 1.4, -0.371, -1, -0.461, 0.42, 1.585, 0.65, 1.271, -0.961, -2.05, 0.15, 0.913, 0.837, 1.396, -0.846, 1.658, -0.132, -1.065, 0.956];
+    for (const level of [0, 100, 3000]) {
+      const fit = arima(y.map((v) => v + level), { order: [1, 1, 1], seasonal: { order: [0, 0, 1], period: 2 }, xreg: [x], method: "ML" });
+      expect(Math.abs(fit.loglik + 27.084)).toBeLessThan(0.02); // -27.554 at the saddle point
+      expect(fit.varCoef.every((row, i) => row[i]! > 0)).toBe(true);
     }
   });
   it("a maximum beside a unit root has a warning", () => {

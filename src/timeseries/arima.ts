@@ -799,6 +799,9 @@ const LEVEL_RATIO = 1e4;
 /** The share of the sum of squared residuals up to which those of the past levels are reported as R's */
 const LEVEL_SHARE = 0.01;
 
+/** A maximum higher than a saddle point by this in the log-likelihood (ten times the error of a rough search) replaces it */
+const ABOVE_SADDLE = 1e-3;
+
 /** An AR root of a modulus below this is one that no series of ordinary length tells from a unit root: a warning */
 const UNIT_ROOT = 1 + 1e-4;
 
@@ -1015,10 +1018,10 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     return f.nu > 0 ? 0.5 * Math.log(f.ssq / f.nu) + (0.5 * f.sumlog) / f.nu : Infinity;
   };
 
-  const tightBfgs = (objective: (par: number[]) => number, start: number[]): { par: number[]; code: number } => {
+  const tightBfgs = (objective: (par: number[]) => number, start: number[]): { par: number[]; code: number; curved: boolean } => {
     const fn = memoizeVector(objective);
-    if (start.length === 0) return { par: [], code: 0 };
-    let cur = start.slice(); let code = 0; let last = fn(cur);
+    if (start.length === 0) return { par: [], code: 0, curved: true };
+    let curved = true, cur = start.slice(); let code = 0; let last = fn(cur);
     // BFGS to near the optimum (a stricter reltol runs to maxit on the objective's rounding noise), then Newton below
     for (let round = 0; round < 2; round++) {
       const r = unreported(() => optim(cur, (v) => { const f = fn(v); return Number.isFinite(f) ? f : 1e300; }, { method: "BFGS", control: { reltol: 1e-12, maxit: 500 } }));
@@ -1032,7 +1035,8 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
       const g = convergedGradient(fn, cur); const H = convergedHessian(fn, cur);
       // only where the Hessian is positive definite: on a ridge or towards a boundary the steps crawl (a seasonal
       // USAccDeaths model took 22 steps of 1e-7 each) and BFGS's point is kept
-      if (!positiveDefinite(H)) break;
+      curved = positiveDefinite(H);
+      if (!curved) break;
       const step = solveSymmetric(H.map((r) => r.slice()), g.map((v) => -v));
       if (step.some((v) => !Number.isFinite(v))) break;
       let t = 1, accepted = false;
@@ -1053,7 +1057,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
       damped = t < 1 ? damped + 1 : 0;
       if (damped >= 2 || slow >= 2) break;
     }
-    return { par: cur, code };
+    return { par: cur, code, curved };
   };
 
   let coefNat = init.slice(); let code = 0;
@@ -1066,11 +1070,15 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
         throw new Error("non-stationary AR part from CSS");
     }
   }
+  // Whether the last search ended at a saddle point. An MA root on the unit circle, a common maximum, is none though the
+  // likelihood is flat across it
+  const isSaddle = (): boolean => !curved && ((): boolean => { const { ma, sma } = split(coefNat); return Math.min(minRootModulus(ma), minRootModulus(sma)) > NEAR_UNIT_ROOT; })();
   // the maximum likelihood fit from `coefNat`
+  let curved = true; // whether the likelihood is curved downwards where the last search ended
   const maximise = (): void => {
     const startU = toTransformed(coefNat);
     const res = tightBfgs((u) => mlObjectiveNat(toNatural(full(u))), freeOf(startU));
-    coefNat = toNatural(full(res.par)); code = res.code;
+    coefNat = toNatural(full(res.par)); ({ code, curved } = res);
     if (transformPars) {
       const invertible = (c: readonly number[]): boolean => { const { ma, sma } = split(c);
         return (q === 0 || minRootModulus(ma) > 1) && (Q === 0 || minRootModulus(sma) > 1); };
@@ -1088,7 +1096,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
           const start = freeOf(toTransformed(coefNat));
           try {
             const res2 = tightBfgs(inside, start);
-            coefNat = toNatural(full(res2.par)); code = res2.code;
+            coefNat = toNatural(full(res2.par)); ({ code, curved } = res2);
           } catch (e) {
             // Next to the edge of the region (a seasonal MA near -1: monthly series at a level of some thousands) a
             // difference of the gradient crosses it, and the next step is not finite (1.49.2, K8). Then the fully free
@@ -1105,7 +1113,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
             const from = start.slice();
             for (const { at, size } of blocks) arToPacf(start.slice(at, at + size).map((m) => -m)).forEach((r, i) => { from[at + i] = Math.atanh(r); });
             const res2 = tightBfgs((v) => inside(natural(v)), from);
-            coefNat = toNatural(full(natural(res2.par))); code = res2.code;
+            coefNat = toNatural(full(natural(res2.par))); ({ code, curved } = res2);
           }
         }
       }
@@ -1163,11 +1171,11 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
   /** `maximise` from `best` if it is higher than the estimates; the estimates stay if that does not raise them */
   const improve = (best: Candidate | undefined): void => {
     const here = loglikAt(coefNat);
-    if (!best || here >= best.loglik - LEVEL_LOGLIK) return;
-    const kept = { coefNat, code };
+    if (!best || here >= best.loglik - (isSaddle() ? ABOVE_SADDLE : LEVEL_LOGLIK)) return;
+    const kept = { coefNat, code, curved };
     coefNat = best.coef.slice();
-    try { maximise(); } catch { ({ coefNat, code } = kept); return; }
-    if (!(loglikAt(coefNat) > here)) ({ coefNat, code } = kept);
+    try { maximise(); } catch { ({ coefNat, code, curved } = kept); return; }
+    if (!(loglikAt(coefNat) > here)) ({ coefNat, code, curved } = kept);
   };
   // Near 0 the results are R's, whose filter takes the series with its level. The two log-likelihoods are compared at the
   // estimates, and up to LEVEL_LOGLIK apart those are R's. (A limit there has to be: without one R's estimates of
@@ -1214,14 +1222,25 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
       if (best === null) best = highestOf([() => start, ...(method === "ML" && mask.slice(0, narma).some(Boolean) ? [() => cssStart(start)] : [])]);
       return best;
     };
+    // A search can also end at a saddle point (an AR and an MA root that nearly cancel): then from starting points with
+    // one coefficient of 0.5 or -0.5 as well, and an AR one of 0.9 (the ridge can rise again beside a unit root)
+    let besideSaddle: Candidate | null | undefined = null;
+    const fromSaddle = (): Candidate | undefined => {
+      if (besideSaddle === null) {
+        const firsts = [[0, p], [p, q], [p + q, P], [p + q + P, Q]].flatMap(([at, size]) => { const i = mask.slice(at, at! + size!).indexOf(true); return i < 0 ? [] : [at! + i]; });
+        besideSaddle = highestOf(firsts.flatMap((i) => (i < p || (i >= p + q && i < p + q + P) ? [0.5, -0.5, 0.9] : [0.5, -0.5]).map((v) => () => start.map((w, j) => (j === i ? v : w)))));
+      }
+      return besideSaddle;
+    };
     const found: Candidate[] = [];
     const isOwnFit = (): boolean => {
       ownLevels = true; maximise(); ownLevels = false;
       if (!closeToOwn()) return false;
-      const own = { coefNat, code }, atOwn = loglikAt(coefNat); found.push({ coef: coefNat, loglik: atOwn });
+      const own = { coefNat, code, curved }, atOwn = loglikAt(coefNat); found.push({ coef: coefNat, loglik: atOwn });
       if (mask.some(Boolean)) maximise();
       const close = closeToOwn(), here = loglikAt(coefNat);
-      ({ coefNat, code } = own);
+      ({ coefNat, code, curved } = own);
+      if (isSaddle() && mask.some(Boolean) && (fromSaddle()?.loglik ?? -Infinity) > atOwn + ABOVE_SADDLE) return false;
       return close && atOwn >= here - LEVEL_LOGLIK && !(mask.some(Boolean) && (highest()?.loglik ?? -Infinity) > atOwn + LEVEL_LOGLIK);
     };
     if (!work) {
@@ -1237,6 +1256,7 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
       if (!own) {
         coefNat = start.slice(); maximise();
         if (mask.some(Boolean)) for (const best of [highest(), ...found]) improve(best);
+        if (isSaddle() && mask.some(Boolean)) improve(fromSaddle());
         // (R's filter can fail to be maximised near 0 too: the fit is then R's from the estimates without the level)
         if (failed && closeToOwn()) {
           const free = { coefNat: coefNat.slice(), code }, there = loglikAt(coefNat); ownLevels = true;
