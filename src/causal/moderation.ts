@@ -185,11 +185,12 @@ function columnAsPredictor(columns: ReturnType<typeof fitColumns>, data: DataFra
  * The weights of the coefficients in the slope of the predictor's column j at a value of the moderator, by the definition
  * of effectOf.ts: undefined where they are 1 and, for the interaction jz, the moderator's value (and for other products of
  * the column what the caller holds their variables at). Others are those of a
- * model with another term that changes in proportion with the predictor (x beside I(x - c)), or in which the predictor or
- * the interaction is aliased (I(x - z) after x and z): the slope of the fitted function, whatever the order of the terms.
+ * model with another term that changes in proportion with the predictor (I(C - x) beside x), or in which the predictor or
+ * the interaction is aliased (I(x - z) after x and z, with the moderator z): the slope of the fitted function. At a value
+ * where the weights are not one number they are undefined.
  * An error where the slope is not one number at each value of the moderator, or an offset changes with the predictor
  */
-function slopeWeights(info: FormulaModelInfo, data: DataFrame, rows: readonly number[], coefficients: ArrayLike<number>, j: number, jz: number, pred: string, modx: string): ((w: number) => number[]) | undefined {
+function slopeWeights(info: FormulaModelInfo, data: DataFrame, rows: readonly number[], coefficients: ArrayLike<number>, j: number, jz: number, pred: string, modx: string): ((w: number) => number[] | undefined) | undefined {
   const model = effectModel(info, data, rows, coefficients);
   const aliased = [j, jz].filter((k) => !model.kept.includes(k));
   if (aliased.length > 0 && !isCombination(model, aliased)) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
@@ -199,21 +200,24 @@ function slopeWeights(info: FormulaModelInfo, data: DataFrame, rows: readonly nu
   const ofOwn = (q: ColumnPart): boolean => q.variable === own.variable && (q.index === own.index || q.factor !== undefined);
   const apart = model.columns.parts.map((_, k) => k).filter((k) => k !== j && model.columns.parts[k]!.some(ofOwn));
   const effect = effectOf(model, j, { apart, held: modx });
-  const refuse = (terms: readonly number[]): never => {
-    const label = terms.length === 0 ? "" : ` through the term '${model.columns.parts[terms[0]!]!.map((part) => part.name).join(":")}'`;
-    throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself${label}: the model has no single slope`);
-  };
-  if (!effect.ok) return refuse(effect.terms);
-  if (effect.curved.length > 0) return refuse(effect.curved);
-  const offsets = [...model.columns.offsets.flatMap(model.columns.columnsOf), info.offsetColumn];
-  const { carrier } = effect;
-  if (carrier === undefined ? reads.filter((c) => c !== modx).every((c) => offsets.includes(c)) : offsets.includes(carrier)) {
+  const label = (terms: readonly number[]): string => (terms.length === 0 ? "" : model.columns.parts[terms[0]!]!.map((part) => part.name).join(":"));
+  if ((effect.ok ? [...effect.curved, ...effect.proportions.keys()] : effect.terms).includes(model.offset)
+    || (reads.length === 1 && model.offset >= 0 && readsOf(model, model.offset).includes(reads[0]!))) {
     throw new RangeError(`the model has an offset of '${reads.join("', '")}': the coefficient of '${pred}' is not the slope`);
   }
+  if (!effect.ok && effect.open) {
+    throw new RangeError(`the model has no single slope of '${pred}': it cannot change with '${label(effect.terms)}' and the other covariates held (make '${pred}' a column of 'data' and refit for the slope with them held)`);
+  }
+  if (!effect.ok || effect.curved.length > 0) {
+    throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself through the term '${label(effect.ok ? effect.curved : effect.terms)}': the model has no single slope`);
+  }
   if (aliased.length === 0 && effect.proportions.size === 0) return undefined;
+  const { carrier } = effect;
+  if (carrier === undefined) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
+  const changing = [...apart, ...effect.proportions.keys()].filter((k) => model.kept.includes(k));
   return (w) => {
-    const weights = carrier === undefined ? undefined : effectWeights(model, j, carrier, { [modx]: w });
-    return weights === undefined ? refuse([...effect.proportions.keys()]) : model.kept.map((k) => weights[k]!);
+    const weights = effectWeights(model, j, carrier, changing, { [modx]: w });
+    return weights === undefined ? undefined : model.kept.map((k) => weights[k]!);
   };
 }
 
@@ -271,13 +275,23 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   // (the slope as a function of the moderator's value where it is no line in it)
   let curve: ((v: number) => number[]) | undefined;
   if (direct !== undefined) {
-    const [lo, hi] = [minOf(w), maxOf(w)], [zero, one] = [direct(0), direct(1)];
-    const isLine = [lo, hi].every((v) => direct(v).every((u, k) => {
-      const expected = zero[k]! + v * (one[k]! - zero[k]!);
-      return Math.abs(u - expected) <= 1e-8 * (Math.abs(zero[k]!) + Math.abs(v * one[k]!) + Math.abs(v * zero[k]!));
-    }));
-    if (isLine) kept.forEach((_, k) => { [a[k], b[k]] = [zero[k]!, one[k]! - zero[k]!]; });
-    else curve = direct;
+    const at = (v: number): number[] => {
+      const weights = direct(v);
+      if (weights === undefined) throw new RangeError(`the slope of '${pred}' is not one number at '${modx}' ${v}: the model has no single slope`);
+      return weights;
+    };
+    const [lo, hi] = [minOf(w), maxOf(w)], ends = [lo, hi].map(at), middle = at(lo + 0.375 * (hi - lo));
+    // (from 0 and 1 where the weights are the same line there: without the rounding of the differences)
+    const line = (from: readonly number[], to: readonly number[], start: number, step: number): { a: number; b: number }[] | undefined => {
+      const l = from.map((u, k) => { const slope = step === 0 ? 0 : (to[k]! - u) / step; return { a: u - slope * start, b: slope }; });
+      const fits = (v: number, weights: readonly number[]): boolean => weights.every((u, k) =>
+        Math.abs(u - (l[k]!.a + v * l[k]!.b)) <= 1e-8 * (Math.abs(l[k]!.a) + Math.abs(v * l[k]!.b)));
+      return fits(lo, ends[0]!) && fits(hi, ends[1]!) && fits(lo + 0.375 * (hi - lo), middle) ? l : undefined;
+    };
+    const [zero, one] = [direct(0), direct(1)];
+    const found = (zero === undefined || one === undefined ? undefined : line(zero, one, 0, 1)) ?? line(ends[0]!, ends[1]!, lo, hi - lo);
+    if (found === undefined) curve = at;
+    else kept.forEach((_, k) => { [a[k], b[k]] = [found[k]!.a, found[k]!.b]; });
   } else kept.forEach((j, k) => {
     const all = columns.parts[j]!;
     const reads = (part: ColumnPart, name: string): boolean => columns.columnsOf(part.variable).includes(name);
@@ -497,9 +511,10 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
  * reference level), as sim_slopes centres them; b_X and b_XW stand for these sums. A call that reads the predictor,
  * such as `I(X * Z)`, counts as such an interaction (sim_slopes leaves it out); where a call makes the slope a curve
  * in the moderator (`I(X * W^2)`), `johnsonNeyman: false` is needed, and one that makes it depend on the predictor
- * itself (`I(X^2)`) is an error. The slope is that of the fitted function, whatever the order of the terms: where another
- * term changes in proportion with the predictor (`I(X - C) * W + X`, or X first and the predictor's own coefficient
- * aliased), it is counted in, with the other columns of the data held. Rows of prior weight 0 do not count. With prior weights the means and
+ * itself (`I(X^2)`) is an error. Another term that changes in proportion with the predictor (`I(C - X)` beside `X`) is
+ * counted in. A predictor that is a call of several columns, `I(X - C)`, is a quantity of its own: its slope is the one
+ * of a column of the data with these numbers, with the other terms of the model (`X` or `C`) held; an error where they
+ * cannot be held. Rows of prior weight 0 do not count. With prior weights the means and
  * the SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).
  *
  * @param fit A formula fit of {@link lm} or {@link glm} (binomial or gaussian) with the interaction `pred:modx`.
