@@ -529,7 +529,9 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     expect(powerRocTest(pl, { ncontrols: 60, ncases: 50, sigLevel: sg.sigLevel }).power).toBeCloseTo(0.8, 12);
     const R5 = fx.roc5;
     chk(powerRocTest(r1, r2, { alternative: "one.sided" }), R5.pOneSided, 1e-12);
-    chk(powerRocTest(r1, r2, { power: 0.9, kappa: 2 }), R5.pKappa, 1e-12);
+    // recorded difference (1.49.2, review htest-3 S1): pROC takes the variances at the curves' own ratio whatever kappa
+    // is, so that its ncases is that without kappa; here they are at kappa controls per case
+    chk({ ...powerRocTest(r1, r2, { power: 0.9 }), ncontrols: 2 * powerRocTest(r1, r2, { power: 0.9 }).ncases }, R5.pKappa, 1e-12);
     chk(powerRocTest({ auc: 0.8, ncontrols: 30 }), R5.p1none);
     chk(powerRocTest({ auc: 0.4, ncontrols: 30, ncases: 25 }), R5.p1low);
     chk(powerRocTest({ auc: 0.5, ncontrols: 30, ncases: 25 }), R5.p1half);

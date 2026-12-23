@@ -31,6 +31,19 @@ const median = (x: readonly number[]): number => {
   return s.length % 2 ? s[h]! : (s[h - 1]! + s[h]!) / 2;
 };
 
+/**
+ * The observations less their median, in units of their interquartile range (of the mean distance from the median where
+ * that is 0): optim's finite-difference steps are absolute, so that a location-scale fit of the data as they are
+ * depended on their units (samples in units of 1e-9 returned the starting values). `unit` is 0 for equal observations.
+ */
+function standardised(x: readonly number[]): { z: number[]; centre: number; unit: number } {
+  const centre = median(x);
+  const q = [...x].sort((a, b) => a - b);
+  const n = x.length;
+  const unit = q[Math.ceil(0.75 * (n - 1))]! - q[Math.floor(0.25 * (n - 1))]! || mean(x.map((v) => Math.abs(v - centre)));
+  return { z: x.map((v) => (v - centre) / unit), centre, unit };
+}
+
 /** The negative log-likelihood minimised over log-parameters (positive ones) or plain ones */
 function fit(start: number[], nll: (p: number[]) => number): number[] {
   const r = unreported(() => optim(start, (p) => {
@@ -86,16 +99,20 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       return (g) => g.map((t) => dpois1(t, lambda, false));
     }
     case "logistic": {
-      const [loc, ls] = fit([mean(x), Math.log((Math.sqrt(3) * sdMle(x)) / Math.PI)], (p) => -x.reduce((s, v) => s + dlogis1(v, p[0]!, Math.exp(p[1]!), true), 0));
-      const scale = Math.exp(ls!);
-      return (g) => g.map((t) => dlogis1(t, loc!, scale, false));
+      const { z, centre, unit } = standardised(x);
+      need(unit > 0, "the observations are all equal");
+      const [loc, ls] = fit([mean(z), Math.log((Math.sqrt(3) * sdMle(z)) / Math.PI)], (p) => -z.reduce((s, v) => s + dlogis1(v, p[0]!, Math.exp(p[1]!), true), 0));
+      const location = centre + unit * loc!, scale = unit * Math.exp(ls!);
+      return (g) => g.map((t) => dlogis1(t, location, scale, false));
     }
     case "cauchy": {
-      const q = [...x].sort((a, b) => a - b);
+      const { z, centre, unit } = standardised(x);
+      need(unit > 0, "the observations are all equal");
+      const q = [...z].sort((a, b) => a - b);
       const iqr = q[Math.ceil(0.75 * (n - 1))]! - q[Math.floor(0.25 * (n - 1))]!;
-      const [loc, ls] = fit([median(x), Math.log(Math.max(iqr / 2, 1e-8))], (p) => -x.reduce((s, v) => s + dcauchy1(v, p[0]!, Math.exp(p[1]!), true), 0));
-      const scale = Math.exp(ls!);
-      return (g) => g.map((t) => dcauchy1(t, loc!, scale, false));
+      const [loc, ls] = fit([median(z), Math.log(Math.max(iqr / 2, 1e-8))], (p) => -z.reduce((s, v) => s + dcauchy1(v, p[0]!, Math.exp(p[1]!), true), 0));
+      const location = centre + unit * loc!, scale = unit * Math.exp(ls!);
+      return (g) => g.map((t) => dcauchy1(t, location, scale, false));
     }
     case "gamma": {
       need(x.every((v) => v > 0), "the observations must be positive");

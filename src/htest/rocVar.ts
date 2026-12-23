@@ -524,6 +524,9 @@ function checkProb(v: number, name: string): void {
  * powerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993
  * ```
  *
+ * With two curves and `power`, a `kappa` other than the curves' ratio of controls to cases enters DeLong's variance of
+ * full AUCs as S10 + S01 / kappa per case (pROC changes `ncontrols` only; so do the other methods here).
+ *
  * @category Hypothesis tests
  */
 export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
@@ -570,11 +573,18 @@ export function powerRocTest(
     // otherwise; 1.35.1 P3u, experiments/fuzz1351-tests-Croc.json)
     if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
     // a given power with the curve's sizes: the sample size is computed (with the curve's ratio), as pROC
-    const n = o.power != null && o.sigLevel !== null ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
+    // (sizes given replace the curve's; one of the two is completed from kappa)
+    const given = o.ncases != null || o.ncontrols != null;
+    const n = given || (o.power != null && o.sigLevel !== null) ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
     return reported("powerRocTest", oneCurve({ kappa: a.controls.length / a.cases.length, ...o, auc: a.auc, ...n }, w));
   }
   if (typeof a === "object" && a !== null && "A1" in a) return reported("powerRocTest", fromParameters(a, (b ?? {}) as PowerRocTestOptions, w));
   return reported("powerRocTest", oneCurve(a as PowerRocTestOptions, w));
+}
+
+/** `sigLevel: null` asks for the level, which needs `power` (it was taken as 0.05 without one) */
+function checkOneUnknownLevel(o: PowerRocTestOptions): void {
+  if (o.sigLevel === null && (o.power ?? null) === null) throw new RangeError("'sigLevel' is null (to be computed): 'power' must be given");
 }
 
 /** The target and the sizes of the one-curve and list forms (a missing size from kappa = controls / cases) */
@@ -588,6 +598,7 @@ function sizesOf(o: PowerRocTestOptions, kappa: number): { target: "power" | "n"
   if (o.sigLevel === null && !sizes) throw new RangeError("'sigLevel' or 'ncases' and 'ncontrols' must be provided");
   if (sizes && !(ncases > 0 && ncontrols > 0)) throw new RangeError("ncases and ncontrols must be positive");
   const power = o.power ?? null;
+  checkOneUnknownLevel(o);
   let target: "power" | "n" | "sig" | "auc";
   if (power === null) target = "power";
   else if (!sizes) target = "n";
@@ -699,13 +710,27 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   const kappa = naNumber(o.kappa) ?? ncontrols / ncases;
   if (Number.isNaN(kappa)) throw new RangeError("'kappa' must be positive");
   const power = o.power ?? null;
+  checkOneUnknownLevel(o);
   const target: "power" | "n" | "sig" = power === null ? "power" : o.sigLevel === null ? "sig" : "n";
   const sig = o.sigLevel ?? 0.05;
   const a1 = est(r1);
   const a2 = est(r2);
   // per case: the curves' variances times their number of cases
-  const V0 = (): number => ncases * (2 * v1.value - 2 * cv.value);
-  const VA = (): number => ncases * (v1.value + v2.value - 2 * cv.value);
+  let V0 = (): number => ncases * (2 * v1.value - 2 * cv.value);
+  let VA = (): number => ncases * (v1.value + v2.value - 2 * cv.value);
+  // a sample size with another allocation than the curves': per case the variance is S10 + S01 / kappa (DeLong's
+  // components of the cases and the controls); pROC keeps the curves' ratio, so that kappa changes ncontrols only
+  // (the bootstrap, Obuchowski's method and partial AUCs keep the curves' ratio, as pROC)
+  if (target === "n" && kappa !== ncontrols / ncases && v1.method === "delong" && spec === null && pairs !== undefined) {
+    const p1 = placements(r1);
+    const p2 = placements(r2);
+    const per = (a: number[], b: number[], other: number): number => covariance(a, b) / (4 * other * other);
+    const at = (a: { k10: number[]; k01: number[] }, b: { k10: number[]; k01: number[] }): number =>
+      per(a.k10, b.k10, ncontrols) + per(a.k01, b.k01, ncases) / kappa;
+    const s1 = at(p1, p1), s2 = at(p2, p2), s12 = at(p1, p2);
+    V0 = () => 2 * s1 - 2 * s12;
+    VA = () => s1 + s2 - 2 * s12;
+  }
   const r = solve(target, a1 - a2, V0, VA, ncases, sig, power ?? NaN, alternative === "two.sided");
   return {
     ncases: r.ncases, ncontrols: target === "n" ? kappa * r.ncases : ncontrols, auc: null, auc1: a1, auc2: a2, sigLevel: r.sig, power: r.power,

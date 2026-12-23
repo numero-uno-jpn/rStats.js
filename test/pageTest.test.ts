@@ -108,7 +108,7 @@ describe("pageTest", () => {
           if (actual.alternative !== fixture.alternative) mismatches.push(`${key + suffix}.alternative`);
           const statistic = typeof actual.statistic === "number" ? actual.statistic : actual.statistic[0]!;
           // recorded difference (1.49.2): PMCMRplus's two-sided z is (L - E - 0.5) / sd also for L <= E
-          let z = fixture.statistic, p = fixture["p.value"];
+          let z = Number(fixture.statistic), p = Number(fixture["p.value"]);
           if (suffix === "" && z < 0) {
             const sd = Math.sqrt((n * k ** 2 * (k - 1) * (k + 1) ** 2) / 144);
             z = Math.min(0, z + 1 / sd);

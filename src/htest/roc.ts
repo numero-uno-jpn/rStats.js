@@ -379,7 +379,13 @@ export function rocFromResponse(
 }
 
 /** The response and predictor of a formula `response ~ predictor` (rows with a missing value dropped) */
-function formulaData(formula: string, data: DataFrame): { response: RocResponseValue[]; predictor: number[]; rows: number[] } {
+function formulaData(formula: string, data: DataFrame): {
+  response: RocResponseValue[];
+  predictor: number[];
+  rows: number[];
+  /** The response and predictor over every row of the data (null and NaN where missing), for pairing curves */
+  all: { response: RocResponseValue[]; predictor: number[] };
+} {
   const terms = termsOf(parseFormula(formula), Object.keys(data));
   if (terms.response !== 0 || terms.variables.length !== 2 || terms.terms.length !== 1) {
     throw new TypeError("the formula must be of the form response ~ predictor");
@@ -389,7 +395,20 @@ function formulaData(formula: string, data: DataFrame): { response: RocResponseV
   if (pv.kind !== "numeric") throw new TypeError("Predictor must be numeric.");
   if (rv.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   const response = rv.kind === "numeric" ? rv.values : rv.codes.map((c) => rv.levels[c]!);
-  return { response, predictor: pv.values, rows: frame.rows };
+  // each variable on its own rows: two curves of a response are paired by the rows of the data, whichever predictor
+  // each of them misses
+  const n = frameRows(data) ?? 0;
+  const whole = <T>(variable: (typeof terms.variables)[0], missing: T, value: (v: typeof rv, i: number) => T): T[] => {
+    const one = modelFrame(data, [variable]);
+    const out = new Array<T>(Math.max(n, one.rows.length === 0 ? 0 : one.rows[one.rows.length - 1]! + 1)).fill(missing);
+    one.rows.forEach((row, i) => (out[row] = value(one.variables[0] as typeof rv, i)));
+    return out;
+  };
+  const all = {
+    response: whole<RocResponseValue>(terms.variables[0]!, null, (v, i) => (v.kind === "numeric" ? v.values[i]! : v.kind === "matrix" ? null : v.levels[v.codes[i]!]!)),
+    predictor: whole<number>(terms.variables[1]!, NaN, (v, i) => (v.kind === "numeric" ? v.values[i]! : NaN)),
+  };
+  return { response, predictor: pv.values, rows: frame.rows, all };
 }
 
 /** Whether a value is a plain object (not an array or a typed array) */
@@ -450,7 +469,13 @@ export function roc(
     const sink = new Usage("row", -1);
     const d = withUsage(sink, () => formulaData(f, y as DataFrame));
     if (sink.nInput < 0) sink.nInput = frameRows(y as DataFrame) ?? 0;
+    rejectNullOptions(options, ["naRm"]);
+    if (options.naRm === false && d.rows.length < d.all.response.length) {
+      throw new RangeError("missing values in the response or the predictor with naRm false");
+    }
     const r = rocFromResponse(d.response, d.predictor, options);
+    const own = rocData(r)!;
+    r.rocData = { ...own, labels: d.all.response.map(labelOf), predictor: d.all.predictor, kept: own.kept.map((i) => d.rows[i]!) };
     for (const drop of r.dataUsage?.dropped ?? []) for (const i of drop.rows) sink.drop(d.rows[i]!, drop.reason, drop.variable);
     return reported("roc", attachUsage(r, sink));
   }

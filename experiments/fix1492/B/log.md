@@ -25,3 +25,9 @@
 - F7 PI of NaN limits: fixed (NaN).
 - new, found while fixing F4: Monte Carlo p-value ignored the weights (weights all 3, B = 20000: p = 0; the expanded data: 0.069): fixed (hypergeometric counts of the copies; unit weights keep R's stream).
 - F2 mantelhaenTest exact underflow: fixed (convolution in logs when a density value is below 1e-280; same bits otherwise).
+
+## htest-3 (ROC)
+- F1, F2 fixed: rocData of a formula curve is now over the data's rows (kept = rows used); naRm false with missing values is an error.
+- F3 fixed: poisson/geometric on the integers min..max (AUC 0.80474 in the report's example whatever n). Mixed discrete/continuous and non-integer data are now errors. Fixtures rocCi #54, #55 (pROC on n points) are a recorded difference.
+- F4 fixed: adjusted p over the finite statistics only. F5 fixed (given sizes used). F6 fixed (error).
+- S1 fixed for DeLong's full AUC: S10 + S01/kappa. R (03-power.R) confirmed pROC gives the same ncases at kappa 1 and 4. Bootstrap, Obuchowski and partial AUC left as pROC (no decomposition by group at hand); TSDoc says so. fuzz Croc #714, #775 and tests128 pKappa recorded.

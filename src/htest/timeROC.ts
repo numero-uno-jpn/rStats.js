@@ -937,10 +937,13 @@ function comparison(x: { auc: number[]; iid: number[][] }, y: { auc: number[]; i
       return s / (n - 1) / (sdv[a]! * sdv[b]!);
     }),
   );
+  // over the times with a statistic: a time without one (NaN AUC) takes no part in the others' adjustment
+  const known = z.map((v, j) => (Number.isNaN(v) ? -1 : j)).filter((j) => j >= 0);
+  const sub = known.map((i) => known.map((j) => cor[i]![j]!));
   const adj = z.map((v) => {
     const b = Math.abs(v);
     if (Number.isNaN(b)) return NaN;
-    return pmaxAbsExceed(b, cor);
+    return pmaxAbsExceed(b, sub);
   });
   return { pValues, adjusted: adj, cor };
 }

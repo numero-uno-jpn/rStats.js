@@ -8,7 +8,7 @@ describe("mantelhaenTest(exact) without underflow", () => {
     for (const t of [[[900, 100], [100, 900]], [[1000, 10], [10, 1000]]] as const) {
       const m = mantelhaenTest([t as unknown as [[number, number], [number, number]], [[3, 0], [2, 0]]], { exact: true });
       const f = fisherTest(t as unknown as number[][]);
-      expect(m.estimate! / f.estimate!).toBeCloseTo(1, 8);
+      expect((m.estimate as number) / (f.estimate as number)).toBeCloseTo(1, 8);
       expect(m.confInt![0] / f.confInt![0]).toBeCloseTo(1, 8);
       expect(m.confInt![1] / f.confInt![1]).toBeCloseTo(1, 8);
     }
@@ -28,6 +28,6 @@ describe("mantelhaenTest(exact) without underflow", () => {
         const w = logs.map(([, v]) => Math.exp(v - top));
         return total + logs.reduce((s, [x], i) => s + x * w[i]!, 0) / w.reduce((s, v) => s + v, 0);
       }, 0);
-    expect(mean(m.estimate!)).toBeCloseTo(450 + 430, 6);
+    expect(mean(m.estimate as number)).toBeCloseTo(450 + 430, 6);
   });
 });
