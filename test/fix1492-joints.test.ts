@@ -57,8 +57,8 @@ describe("R2-2: predictions of survival fits do not depend on the contrasts", ()
       for (const k of Object.keys(a)) close((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]);
     } else expect(b).toEqual(a);
   };
-  const run = (contrasts?: M.ContrastName) => {
-    const o = contrasts === undefined ? {} : { contrasts: { g: contrasts } };
+  const run = (contrasts?: M.ContrastName | "contr.poly") => {
+    const o = contrasts === undefined ? {} : { contrasts: { g: contrasts as M.ContrastName } };
     const c = R.coxph("Surv(t, st) ~ x + g", data, o);
     const s = R.survreg("Surv(t, st) ~ x + g", data, o);
     const me = R.coxme("Surv(t, st) ~ x + g + (1 | cl)", data, o);
