@@ -6,6 +6,7 @@
 // generated: na-normalize.mjs (import)
 import { requireKind } from "./fitKind.js";
 import { columnBasis, covarianceFromBasis, solveUpper } from "./mixedBasis.js";
+import { designCoordinates, type DesignCoordinates } from "./designBasis.js";
 import { ownPeak, peaks, varianceGrid } from "../meta/maximaOfGrid.js";
 import { checkNewmods, givenModerators, rowsOfGiven, type GivenModerators } from "../internal/newmods.js";
 import { checkChoice } from "../internal/choice.js";
@@ -420,7 +421,26 @@ function withUnits<T>(fit: (every: boolean) => T): T {
  * a common value 1e8 made X'WX singular to the solver. Ordinary columns are left as they are (the same results).
  */
 function weightedFit(y: number[], v: number[], X: number[][], tau2: number) {
+  const nearly = coordinatesOf(X);
+  if (nearly !== undefined) return fitIn(nearly, y, v, tau2);
   return withUnits((every) => weightedFitIn(y, v, X, tau2, every));
+}
+/** The coordinates of a nearly collinear model matrix (a year, its square and its cube), kept by the matrix */
+const coordinatesByMatrix = new WeakMap<readonly (readonly number[])[], DesignCoordinates | null>();
+function coordinatesOf(X: readonly (readonly number[])[]): DesignCoordinates | undefined {
+  let c = coordinatesByMatrix.get(X);
+  if (c === undefined) coordinatesByMatrix.set(X, (c = designCoordinates(X) ?? null));
+  return c ?? undefined;
+}
+/** Standard errors and correlations of a covariance matrix */
+function correlations(cov: number[][]): { se: number[]; corr: number[][] } {
+  const se = cov.map((r, i) => Math.sqrt(Math.max(0, r[i]!)));
+  return { se, corr: cov.map((r, i) => r.map((z, j) => z / se[i]! / se[j]!)) };
+}
+/** The weighted fit in the coordinates of a nearly collinear model matrix, expressed on its columns */
+function fitIn(c: DesignCoordinates, y: number[], v: number[], tau2: number): ReturnType<typeof weightedFitCore> {
+  const f = weightedFitCore(y, v, c.q, tau2), cov = c.cov(f.cov);
+  return { ...f, beta: c.beta(f.beta), cov, ...correlations(cov), logLik: f.logLik - c.logDet };
 }
 function weightedFitIn(y: number[], v: number[], X: number[][], tau2: number, every: boolean) {
   const p = X[0]!.length;
@@ -483,6 +503,11 @@ function weightedFits(y: number[], v: number[], X: number[][]): FitAt {
  * (both cancel in b; the covariance is scaled back).
  */
 function userWeightedFit(y: number[], v: number[], X: number[][], tau2: number, a0: readonly number[]) {
+  const nearly = coordinatesOf(X);
+  if (nearly !== undefined) {
+    const f = userWeightedFitIn(y, v, nearly.q, tau2, a0, false), cov = nearly.cov(f.cov);
+    return { beta: nearly.beta(f.beta), cov, ...correlations(cov) };
+  }
   return withUnits((every) => userWeightedFitIn(y, v, X, tau2, a0, every));
 }
 function userWeightedFitIn(y: number[], v: number[], X: number[][], tau2: number, a0: readonly number[], every: boolean) {
@@ -1634,8 +1659,14 @@ export function rma(
     // z' R^-1 z with the correlations of the coefficients (the same as b' C^-1 b; in range where C is not; log 110)
     const z = stat.slice(start),
       c = est.corr.slice(start).map((row) => row.slice(start));
+    const nearly = coordinatesOf(X);
     try {
-      qm = dot(z, solve(c, z));
+      if (nearly !== undefined) {
+        // (all the coefficients, or all behind the intercept: the statistic of the coordinates' coefficients)
+        const g = userWeights === null ? weightedFit(y, v, nearly.q, tau2) : userWeightedFit(y, v, nearly.q, tau2, userWeights);
+        const b = g.beta.slice(start);
+        qm = dot(b, solve(g.cov.slice(start).map((row) => row.slice(start)), b)) / kh;
+      } else qm = dot(z, solve(c, z));
     } catch {
       qm = NaN;
     }
@@ -1947,8 +1978,9 @@ export function predictRma(
     if (rows.some((r) => r.length !== p)) throw new RangeError("newmods has the wrong number of columns");
   }
   const beta = object.beta.rows.map((r) => r[0]!);
-  const pred = rows.map((r) => dot(r, beta));
-  const se = predictionSe(object, rows);
+  const nearly = predictionIn(object, rows);
+  const pred = nearly?.pred ?? rows.map((r) => dot(r, beta));
+  const se = nearly?.se ?? predictionSe(object, rows);
   const crit = object.test === "z" ? qnorm(1 - alpha / 2) : qt(1 - alpha / 2, object.k - p);
   // Riley's t on k - p - 1 df, at least 1, as metafor (1.34.1, BUG-meta-12: NaN limits with k - p - 1 = 0)
   const piCrit = options.predtype === "riley" ? qt(1 - alpha / 2, Math.max(1, object.k - p - 1)) : crit;
@@ -1962,6 +1994,20 @@ export function predictRma(
     "pi.ub": scalar(pred.map((z, i) => z + piCrit * piScale[i]!)),
     warnings: object.warnings.slice(),
   }, [object]);
+}
+
+/**
+ * The predictions at the rows x and their standard errors in the coordinates of a nearly collinear model matrix (a year,
+ * its square and its cube), where the terms of the sums do not cancel; undefined for any other fit
+ */
+function predictionIn(object: RmaResult, rows: number[][]): { pred: number[]; se: number[] } | undefined {
+  const c = coordinatesOf(object.mods), k = object.yi.length, p = object.mods[0]!.length;
+  if (c === undefined || extremeEffectScale(object.yi, object.vi.map(Math.sqrt)) !== 1) return undefined;
+  const base = weightedFit(object.yi, object.vi, c.q, object.tau2);
+  const f = object.weights === null ? base : userWeightedFit(object.yi, object.vi, c.q, object.tau2, object.weights);
+  const kh = object.test === "knha" && k > p ? base.qe / (k - p) : 1;
+  const z = rows.map((r) => c.row(r));
+  return { pred: z.map((r) => dot(r, f.beta)), se: z.map((r) => Math.sqrt(Math.max(0, kh * dot(r, matVec(f.cov, r))))) };
 }
 
 /**

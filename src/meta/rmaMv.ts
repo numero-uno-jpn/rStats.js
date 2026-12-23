@@ -13,6 +13,7 @@ import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { pt1, qt1 } from "../distributions/t.js";
+import { designCoordinates } from "../models/designBasis.js";
 import { ownPeak, peaks, varianceGrid } from "./maximaOfGrid.js";
 import type { GivenModerators } from "../internal/newmods.js";
 import { buildDesign, metaforLevel, withFormula, type ModeratorMatrix } from "../models/metaAnalysis.js";
@@ -319,6 +320,12 @@ export interface RmaMvModel {
   xRef: number[]; xScale: number[]; icol: number;
   /** the common value subtracted from the estimates (added to the intercept) */
   yRef: number;
+  /**
+   * Nearly collinear moderators (a year, its square and its cube): the rows of the model matrix as given. X is then an
+   * orthogonal basis of its columns ({@link designCoordinates}), `beta` and `C` the coefficients and their covariance
+   * there (of y less yRef, divided by `scale`)
+   */
+  given?: { rows: number[][]; beta: number[]; C: number[][] };
 }
 /**
  * The data and model of an rma.mv fit as plain data (the result's field `mvModel`): its typed arrays as arrays, so that
@@ -1358,7 +1365,9 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const icol = Array.from({ length: p }, (_, j) => j).find((j) => Xraw.every((r) => r[j] === 1)) ?? -1;
   const xRef = Array.from({ length: p }, (_, j) => (j === icol || icol < 0 ? 0 : shiftReference(Xraw.map((r) => r[j]!))));
   const xScale = Array.from({ length: p }, (_, j) => (j === icol ? 1 : powerOfTwoScale(Xraw.map((r) => r[j]! - xRef[j]!))));
-  const X = Xraw.map((r) => r.map((v, j) => (v - xRef[j]!) / xScale[j]!));
+  // (nearly collinear moderators, a year and its square and cube: on an orthogonal basis of the columns)
+  const nearly = designCoordinates(Xraw);
+  const X = nearly?.q ?? Xraw.map((r) => r.map((v, j) => (v - xRef[j]!) / xScale[j]!));
   // the parameters (internal value = value on the data's scale / unit)
   const params: ParamSpec[] = [];
   const s2Fixed = toVec(options.sigma2, sigma2Terms.length, "sigma2");
@@ -1529,11 +1538,12 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const ps = ev.ps;
   // coefficients on the original scale: beta_j = beta'_j c / s_j, the intercept less sum r_j beta_j
   const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? (i === icol ? 1 : 1 / xScale[j]!) : i === icol ? -xRef[j]! / xScale[j]! : 0)));
-  const beta = A.map((row, i) => row.reduce((s, a, j) => s + a * ev.beta[j]!, 0) * c + (i === icol ? yRef : 0));
-  const vb = A.map((ra) => A.map((rb) => { let s = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) s += ra[a]! * ev.C[a]![b]! * rb[b]!; return s * c * c; }));
+  const beta = (nearly?.beta(ev.beta) ?? A.map((row) => row.reduce((s, a, j) => s + a * ev.beta[j]!, 0))).map((b, i) => b * c + (i === icol ? yRef : 0));
+  const vb = nearly?.cov(ev.C).map((r) => r.map((z) => z * c * c)) ?? A.map((ra) => A.map((rb) => { let s = 0; for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) s += ra[a]! * ev.C[a]![b]! * rb[b]!; return s * c * c; }));
   // the standard errors from the internal covariance with each row of A divided by its largest entry, so that they
   // stay in range where vb's entries do not (moderators near 1e-200: a slope's variance 1e394; experiment 6 / log 7)
-  const se = A.map((row) => {
+  const se = A.map((row, i) => {
+    if (nearly !== undefined) return Math.sqrt(Math.max(0, vb[i]![i]!));
     const mx = row.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
     const a = row.map((v) => v / mx);
     let q = 0; for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) q += a[i]! * ev.C[i]![j]! * a[j]!;
@@ -1578,7 +1588,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   if (m > 0 && !intOnly) {
     // without the intercept the tested coefficients are those of the internal fit divided by their columns' scales,
     // and the Wald statistic is the same in the internal coordinates (in range at any scale of the moderators)
-    const internal = !btt.includes(icol);
+    // (on a basis: where the coefficients tested are the last ones, with which its last ones span the same space)
+    const internal = nearly === undefined ? !btt.includes(icol) : btt.every((j) => j >= p - new Set(btt).size);
     const sub2 = internal ? btt.map((i) => btt.map((j) => ev.C[i]![j]!)) : btt.map((i) => btt.map((j) => vb[i]![j]! / (c * c)));
     const inv = smallInverse(sub2);
     if (inv !== null) {
@@ -1617,6 +1628,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   if (vvc !== undefined) { res.vvc = vvc; res.vvcNames = vvcNames!; }
   res.mvModel = modelData({
     yiInput: yi, VInput: V, y, V: Vk, X, names: built.names, k, p, sigma2Terms, innerTerms, options, slab: res.slab, M: ev.M, theta: opt.theta, params: ps, scale: c, ySd: c, xRef, xScale, icol, yRef,
+    ...(nearly === undefined ? {} : { given: { rows: Xraw, beta: ev.beta, C: ev.C } }),
   });
   // (dataUsage, 1.46.0: the rows (estimates) with a missing value left out, as metafor's "rows with NAs omitted")
   return withFormula(built, reported("rmaMv", attachUsage(res, studyUsage(kAll, keepIdx, "row"))));

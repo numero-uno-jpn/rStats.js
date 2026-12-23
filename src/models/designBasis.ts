@@ -104,3 +104,50 @@ export function covarianceOfDesign(r: readonly (readonly number[])[], v: readonl
   });
   return whole.map((column, j) => column.map((_, i) => (whole[i]![j]! + whole[j]![i]!) / 2));
 }
+
+/**
+ * Coordinates of a model matrix in which the products of its columns lose no digits: the columns less their means (those
+ * beside a column of 1), divided by their sizes, on an orthogonal basis
+ */
+export interface DesignCoordinates {
+  /** The rows in the coordinates */
+  q: number[][];
+  /** A row of the model matrix (of new data) in the coordinates */
+  row(x: readonly number[]): number[];
+  /** The coefficients of the columns given from those of the coordinates */
+  beta(g: readonly number[]): number[];
+  /** Their covariance matrix from that in the coordinates */
+  cov(v: readonly (readonly number[])[]): number[][];
+  /** The logarithm of the determinant that takes X'WX in the coordinates to that of the columns given, halved */
+  logDet: number;
+}
+
+/**
+ * A model matrix with a column that lies within this share of its size in the span of the columns before it (a year and
+ * its square) loses half of the digits or more in X'WX; a year alone does not reach it
+ */
+const COLLINEAR = 1e-4;
+
+/** {@link DesignCoordinates} of a model matrix whose columns are nearly collinear; undefined for any other */
+export function designCoordinates(X: readonly (readonly number[])[]): DesignCoordinates | undefined {
+  const n = X.length, p = X[0]?.length ?? 0;
+  if (p < 2 || n < p || !X.every((r) => r.every(Number.isFinite))) return undefined;
+  const size = X[0]!.map((_, j) => X.reduce((m, r) => Math.max(m, Math.abs(r[j]!)), 0) || 1);
+  if (!(designBasis(X.map((r) => r.map((v, j) => v / size[j]!))).smallest < COLLINEAR)) return undefined;
+  const icol = X[0]!.findIndex((_, j) => X.every((r) => r[j] === 1));
+  // (the mean from the first value, so that a common value is taken out exactly)
+  const mean = X[0]!.map((_, j) => (icol < 0 || j === icol ? 0 : X[0]![j]! + X.reduce((s, r) => s + (r[j]! - X[0]![j]!) / n, 0)));
+  const scale = X[0]!.map((_, j) => (j === icol ? 1 : X.reduce((m, r) => Math.max(m, Math.abs(r[j]! - mean[j]!)), 0) || 1));
+  const basis = designBasis(X.map((r) => r.map((v, j) => (v - mean[j]!) / scale[j]!)));
+  if (basis.aliased.size > 0) return undefined;
+  // b_j = c_j / s_j, the intercept c_0 - sum_j mean_j b_j
+  const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 / scale[j]! : i === icol ? -mean[j]! / scale[j]! : 0)));
+  const times = (r: readonly number[], v: readonly number[]): number => r.reduce((s, a, j) => (a === 0 ? s : s + a * v[j]!), 0);
+  return {
+    q: basis.q,
+    row: (x) => rowOnBasis(basis.r, x.map((v, j) => (v - (icol < 0 ? 0 : mean[j]! * x[icol]!)) / scale[j]!)),
+    beta: (g) => { const c = solveUpper(basis.r, g); return A.map((r) => times(r, c)); },
+    cov: (v) => { const C = covarianceOfDesign(basis.r, v); return A.map((ra) => A.map((rb) => times(ra, C.map((row) => times(rb, row))))); },
+    logDet: basis.r.reduce((s, r, j) => s + Math.log(r[j]! * scale[j]!), 0),
+  };
+}
