@@ -34,5 +34,8 @@ In order of work. Every fault was reproduced before the code was changed.
 - Test bounds I had wrong at first: ets against arima with half the values missing (1.26, not within 7 %: ets counts the
   larger errors after a gap in full); ar mle at order 13 (R's optimiser stops short, D1035: likelihoods compared).
 
+- T3: the first test passed on the old code as well; it now uses a series whose d the old code got wrong (0 for 1).
+- All 35 new tests fail on the source of f2690e2ce (34 in one run, T3 after this change).
+
 R experiments: r-experiment-check flagged 02-tools.R (dput, of my own simulated numbers) and 03-mv.R (require(p)); the loop ran
 them in spite of that, a mistake. No source of R or of a package was printed or read.

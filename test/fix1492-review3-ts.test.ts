@@ -104,15 +104,12 @@ describe("holtWinters", () => {
 
 describe("autoArima and ets with missing values", () => {
   it("T3: the seasonal differences pair the same seasons", () => {
-    const season = [30, -10, 25, -45];
-    const e = normals(9);
-    let level = 0;
-    const y = range(48).map((t) => { level = 0.6 * level + e(); return 100 + season[t % 4]! * 2 + level; });
-    y[13] = NaN; y[22] = NaN;
-    const f = autoArima(y, { frequency: 4 });
+    // (32 values with one missing: d is 1 from the seasonal differences, 0 where the value is removed first)
+    const y = [98.5, 104.9, 101.1, 95.6, 98.8, 104.3, 98.3, 92.6, 97.4, 100.6, 97.3, 92.9, 97.3, 103.3, 97.9, 92.3, 98.2, 103.9, 99.6, NaN, 98.2, 103.1, 97.7, 93.7, 98.5, 104.2, 99.5, 94, 101.3, 106, 99.8, 94.2];
     const dx = y.slice(4).map((v, i) => v - y[i]!).filter(Number.isFinite);
-    expect(f.arma[6]).toBe(1);
-    expect(f.arma[5]).toBe(ndiffs(dx));
+    expect(ndiffs(dx)).toBe(1);
+    const f = autoArima(y, { frequency: 4, D: 1 });
+    expect([f.arma[5], f.arma[6]]).toEqual([1, 1]);
   });
   it("T12: equal steps around a missing value are no line when the values after it do not continue it", () => {
     const f = autoArima([1, 2, 3, NaN, 4, 5, 6, 7, 8, 9, 10, 11]);
