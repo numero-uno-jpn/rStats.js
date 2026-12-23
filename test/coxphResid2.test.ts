@@ -30,8 +30,8 @@ describe("coxphResiduals (martingale, deviance, schoenfeld, scaledsch, partial) 
       if (a.type === "deviance" && a.weighted === true && a.weights !== undefined) {
         // not as R (1.49.2): sqrt(w) d. R puts w m into the deviance formula in place of m (NaN for an event with
         // w m > 1). The unweighted residuals d are compared with R's in the other cases
-        // (the weights of the rows used: those without a missing value)
-        const cols = Object.values(data) as ArrayLike<unknown>[];
+        // (the weights of the rows used: those without a missing value in a variable of the model)
+        const cols = ["time", "status", "age", "sex", "ph.ecog", a.weights as string].map((k) => data[k] as ArrayLike<unknown>);
         const w = Array.from(data[a.weights as string] as ArrayLike<number>).filter((_, i) => cols.every((c) => c[i] !== null && !Number.isNaN(c[i])));
         expect(w.length).toBe(actual.length);
         coxphResiduals(fit, { type: "deviance" }).forEach((row, i) => expect(actual[i]![0]).toBeCloseTo(Math.sqrt(w[i]!) * row[0]!, 12));
