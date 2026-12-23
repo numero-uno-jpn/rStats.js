@@ -433,6 +433,8 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.infinite-omitted": "la variable contient des valeurs infinies, ignorées pour déterminer les classes",
   "smoothing.loess.no-positive-weight": "aucune observation n’a un poids positif près de certains points : leurs valeurs ajustées sont NaN",
   "smoothing.loess.unstable-interpolation": "la surface interpolée est instable pour ces valeurs de x (valeurs presque égales ou grands intervalles vides) : l’ajustement local a été calculé en chaque point, comme avec surface \"direct\"",
+  "smoothing.loess.few-values": "la surface interpolée est instable : près de certains points, il y a trop peu de valeurs différentes de x pour le degré. L’ajustement local a été calculé en chaque point, comme avec surface \"direct\"",
+  "smoothing.loess.robustness-weights": "la surface interpolée est instable avec les poids de robustesse (0 pour certaines observations) : l’ajustement local a été calculé en chaque point, comme avec surface \"direct\"",
   "smoothing.loess.uncertain-between": "entre certaines valeurs de x, la courbe est bien plus incertaine qu’aux points observés (valeurs presque égales ou grand intervalle vide) : voir les erreurs standard des prédictions",
   "htest.free1way.monte-carlo-permutation-unavailable": "Impossible de calculer la distribution des permutations par Monte-Carlo dans free1way",
   "htest.bland-altman.negative-between-variance-zou": "la variance inter-sujets des différences est négative : 0 dans components ; l’écart type de la méthode \"zou\" la conserve",

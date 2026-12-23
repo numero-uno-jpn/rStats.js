@@ -433,6 +433,8 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.infinite-omitted": "変数に無限大の値があります。階級を決めるときは除外します",
   "smoothing.loess.no-positive-weight": "一部の点の近くに重みが正の観測値がありません: その点の当てはめ値は NaN です",
   "smoothing.loess.unstable-interpolation": "これらの x の値では補間した曲面が不安定です (ほとんど同じ値、または広い空白): surface \"direct\" と同じく、局所的な当てはめをすべての点で計算しました",
+  "smoothing.loess.few-values": "補間した曲面が不安定です: 一部の点の近くで、x の異なる値の数が次数に対して足りません。surface \"direct\" と同じく、局所的な当てはめをすべての点で計算しました",
+  "smoothing.loess.robustness-weights": "ロバスト化の重み (一部の観測値で 0) のもとで補間した曲面が不安定です: surface \"direct\" と同じく、局所的な当てはめをすべての点で計算しました",
   "smoothing.loess.uncertain-between": "x の値の間の一部で、曲線の不確かさがデータの位置よりはるかに大きくなっています (ほとんど同じ値、または広い空白): 予測値の標準誤差を確認してください",
   "htest.free1way.monte-carlo-permutation-unavailable": "free1way でモンテカルロ法による置換分布を計算できません",
   "htest.bland-altman.negative-between-variance-zou": "被験者間の差の分散が負です: components では 0 とし、\"zou\" 法の標準偏差では負の値のまま使います",

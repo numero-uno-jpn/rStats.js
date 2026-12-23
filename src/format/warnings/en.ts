@@ -433,6 +433,8 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "multivariate.class-intervals.infinite-omitted": "var has infinite values, omitted in finding classes",
   "smoothing.loess.no-positive-weight": "no observation has a positive weight near some points: their fitted values are NaN",
   "smoothing.loess.unstable-interpolation": "the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"",
+  "smoothing.loess.few-values": "the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface \"direct\"",
+  "smoothing.loess.robustness-weights": "the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface \"direct\"",
   "smoothing.loess.uncertain-between": "between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions",
   "htest.free1way.monte-carlo-permutation-unavailable": "cannot compute Monte Carlo permutation distribution in free1way",
   "htest.bland-altman.negative-between-variance-zou": "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it",

@@ -1,0 +1,4 @@
+[{"item":"F1","severity":"medium","area":"smoothing","en":"loess: s, standard errors and the p-value of anovaLoess of a saturated fit were random numbers of rounding (before release of 1.49.2 only; 1.49.1 has Infinity and NaN)"},
+{"item":"F2","severity":"medium","area":"smoothing","en":"loess, surface \"interpolate\": beside a value of x that many rows share the curve missed even a straight line (1.49.1), or had twice the noise (before release of 1.49.2 only)"},
+{"item":"F3","severity":"low","area":"smoothing","en":"loess: 3000 points with very skewed x and family \"symmetric\" took 35 s (before release of 1.49.2 only)"},
+{"item":"F5","severity":"low","area":"smoothing","en":"loess: with x near 1e160 or 1e-170 s and the standard errors were NaN or wrong"}]

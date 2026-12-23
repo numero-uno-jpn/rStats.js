@@ -1,0 +1,12 @@
+uniform gaussian {"fits":700,"before":0,"now":0,"nan":0} {}
+uniform symmetric {"fits":700,"before":0,"now":0,"nan":0} {}
+normal gaussian {"fits":700,"before":1,"now":1,"nan":0} {"unstable for these values of x (near-t":1}
+normal symmetric {"fits":700,"before":1,"now":2,"nan":0} {"unstable with the robustness weights (":2}
+ages gaussian {"fits":700,"before":0,"now":1,"nan":0} {"unstable: too few different values of ":1}
+ages symmetric {"fits":700,"before":1,"now":4,"nan":0} {"unstable with the robustness weights (":4}
+int10 gaussian {"fits":700,"before":0,"now":0,"nan":0} {}
+int10 symmetric {"fits":700,"before":2,"now":2,"nan":2} {"unstable with the robustness weights (":2}
+int5 gaussian {"fits":700,"before":0,"now":0,"nan":0} {}
+int5 symmetric {"fits":700,"before":0,"now":0,"nan":0} {}
+age 60% gaussian {"fits":700,"before":17,"now":68,"nan":0} {"unstable: too few different values of ":51,"unstable for these values of x (near-t":17}
+age 60% symmetric {"fits":700,"before":11,"now":48,"nan":1} {"unstable for these values of x (near-t":10,"unstable: too few different values of ":36,"unstable with the robustness weights (":2}
