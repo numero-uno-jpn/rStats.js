@@ -8,6 +8,7 @@
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
 // generated: na-normalize.mjs (import)
+import { cellNumber } from "../internal/missing.js";
 import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { attachState, stateOf } from "../internal/fitState.js";
@@ -1620,7 +1621,7 @@ export function glmPredict(
     if (info.offsetColumn !== undefined) {
       const c = options.newdata[info.offsetColumn];
       if (c === undefined) throw new RangeError(`object '${info.offsetColumn}' not found`);
-      col = Array.from(c as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+      col = Array.from(c as ArrayLike<number | null>, cellNumber);
       // one value per row of newdata, as R's model frame (a short column gave offsets of 0: experiments/debug144-log.md M2)
       if (col.length !== pm.n) throw new RangeError("variable lengths differ (found for '(offset)')");
     }

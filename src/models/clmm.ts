@@ -7,6 +7,7 @@
 // and Bates (1995) for adaptive Gauss-Hermite quadrature, and experiments/ordinal125-log.md.
 
 // generated: na-normalize.mjs (import)
+import { cellNumber } from "../internal/missing.js";
 import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
 import { pnorm } from "../distributions/normal.js";
@@ -1143,7 +1144,7 @@ export function clmmPredictRows(fit: ClmmResult, options: ClmmPredictOptions = {
           const g = t.levels.indexOf(label);
           if (g < 0) continue;
           t.columns.forEach((cn, c) => {
-            const z = cn === "(Intercept)" ? 1 : Number((nd[cn] as ArrayLike<unknown> | undefined)?.[i] ?? NaN);
+            const z = cn === "(Intercept)" ? 1 : cellNumber((nd[cn] as ArrayLike<unknown> | undefined)?.[i]);
             re[i] = re[i]! + z * t.values[g]![c]!;
           });
         }

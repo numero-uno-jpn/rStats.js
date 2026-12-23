@@ -7,6 +7,7 @@
 // phi^|t - t'| / sqrt(w w'); and rvars, the correlation matrices given row by row. No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { cellNumber } from "../internal/missing.js";
 import { naNumbers, naOptions, naLabelOptions } from "../internal/missing.js";
 import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
@@ -195,7 +196,7 @@ function positiveDefinite(A: number[][]): boolean {
  * otherwise; Choice of 1.35.0). A missing value used: NaN in V and metafor's warning (its spelling "rvals").
  */
 function vcalcRvars(vi: readonly number[], cl: string[], sg: string[] | undefined, options: VcalcOptions): VcalcResult {
-  const k = vi.length, cols = options.rvars!.map((c) => Array.from(c, (z) => (z === null ? NaN : Number(z))));
+  const k = vi.length, cols = options.rvars!.map((c) => Array.from(c, cellNumber));
   for (const c of cols) if (c.length !== k) throw new RangeError(`Length of the variables of 'rvars' (${c.length}) does not match the length of 'vi' (${k}).`);
   for (const v of vi) if (!(v >= 0)) throw new RangeError("Sampling variances must be non-negative.");
   const warnings: string[] = [];

@@ -5,6 +5,7 @@
 // experiment 6; the help pages of survSplit and tmerge read as documentation).
 
 // generated: na-normalize.mjs (import)
+import { cellNumber } from "../internal/missing.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { markData } from "../internal/dataMark.js";
@@ -366,7 +367,7 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
     // a start without a stop: R's error (1.35.1 P3u, experiments/fuzz1351-tests-Csurv.json)
     if (options.tstart !== undefined && options.tstop === undefined) throw new RangeError("argument \"tstop\" is missing, with no default");
     // a missing start or stop (null, undefined, NaN) is NaN, not 0 (experiments/debug144-log.md S2)
-    const asNumber = (v: Cell): number => (isMissing(v) ? NaN : Number(v));
+    const asNumber = (v: Cell): number => cellNumber(v);
     const starts = options.tstart === undefined ? new Array<number>(n1).fill(0) : colOf(data1, options.tstart).map(asNumber);
     let stops: number[];
     if (options.tstop !== undefined) stops = colOf(data1, options.tstop).map(asNumber);
@@ -395,7 +396,7 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   const textEvents = new Set<string>(prev?.textEvents ?? []);
   for (const [name, op] of Object.entries(ops)) {
     if (!["tdc", "cumtdc", "event", "cumevent"].includes(op.type)) throw new RangeError(`unknown tmerge operation '${String(op.type)}'`);
-    const times = colOf(data2, op.time).map((v) => (isMissing(v) ? NaN : Number(v)));
+    const times = colOf(data2, op.time).map(cellNumber);
     const raw = op.value === undefined ? undefined : colOf(data2, op.value);
     // a value column with text that is not a number is carried as text (R's character values); missing is then null
     const isText = raw !== undefined && raw.some((v) => typeof v === "string" && v !== "NaN" && Number.isNaN(Number(v)));

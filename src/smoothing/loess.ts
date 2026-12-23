@@ -21,6 +21,7 @@
 //   statistics are those of the first (Gaussian) operator, as R; s from Cleveland's pseudovalues (approximate:
 //   R's rule not found, Choice 10).
 // generated: na-normalize.mjs (import)
+import { cellNumber } from "../internal/missing.js";
 import { checkColumnLengths } from "../internal/frameLengths.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { reported } from "../internal/warnings.js";
@@ -428,7 +429,7 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
   const cols = [lhs, ...names].map((nm) => {
     const c = data[nm];
     if (c === undefined) throw new RangeError(`loess: object '${nm}' not found`);
-    return Array.from(c, (v) => (v === null ? NaN : Number(v)));
+    return Array.from(c, cellNumber);
   });
   const keep = cols[0]!.map((_, i) => cols.every((c) => !Number.isNaN(c[i]!)));
   const rows = keep.flatMap((k, i) => (k ? [i] : []));
@@ -721,9 +722,10 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   if (st === undefined) throw new RangeError("predictLoess: not a loess fit");
   const { y, robust, vertices, centre } = st;
   const model: Model = { ...st.model, dropSquare: new Set(st.model.dropSquare) };
-  const given = (newdata as readonly unknown[]).map((r) => (typeof r === "number" ? [r] : Array.from(r as readonly number[])));
+  const given = (newdata as readonly unknown[]).map((r) => (typeof r === "number" || r === "" ? [r as number] : Array.from(r as readonly number[])));
   if (given.some((r) => r.length !== model.p)) throw new RangeError(`predictLoess: each point of newdata must have the ${model.p} predictor(s) of the fit`);
-  const pts = given.map((r) => r.map((v, j) => v - centre[j]!));
+  // (a point of nothing but "" is left as it is by naNumbers, and "" - centre is a number)
+  const pts = given.map((r) => r.map((v, j) => ((v as unknown) === "" ? NaN : v - centre[j]!)));
   const lo = minOf(model.x.map((r) => r[0]!)), hi = maxOf(model.x.map((r) => r[0]!));
   const extra = model.w.map((v, i) => v * robust[i]!);
   const rows = pts.map((pt) => {

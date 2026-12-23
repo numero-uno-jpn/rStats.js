@@ -5,6 +5,7 @@
 // documentation, the papers they cite and the output of R; no source of R or of a package was read). Written for
 // rStats.js.
 // generated: na-normalize.mjs (import)
+import { cellNumber } from "../internal/missing.js";
 import { plainArrays } from "../internal/typed.js";
 import { naNumbers } from "../internal/missing.js";
 import { zeros, dot, cholSolve } from "../internal/denseHelpers.js";
@@ -176,7 +177,7 @@ const column = (d: DataFrame, name: string): unknown[] => {
   if (!Array.isArray(c)) throw new RangeError(`no column "${name}"`);
   return c;
 };
-const numberOf = (v: unknown): number => (v === null || v === undefined ? NaN : typeof v === "boolean" ? Number(v) : Number(v));
+const numberOf = cellNumber;
 
 /**
  * A Bradley-Terry model for paired comparisons: the probability that player1 beats player2 is

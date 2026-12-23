@@ -139,6 +139,14 @@ export function rejectNullOptions(options: unknown, logical: readonly string[], 
 }
 
 /**
+ * A value of a column of a data frame as a number: null, undefined and the empty string of an empty cell are missing
+ * (NaN). Number() reads null and "" as 0
+ */
+export function cellNumber(v: unknown): number {
+  return v === null || v === undefined || v === "" ? NaN : Number(v);
+}
+
+/**
  * The labels of an argument (groups, states, clusters, strata, blocks): "" among numbers (or booleans) is a missing
  * value, NaN, as in a column of a formula; an array with other strings keeps "" as a label of its own. Nothing else is
  * changed (null stays null), and `x` itself comes back when there is no such "". Nested arrays (several factors, a

@@ -340,7 +340,7 @@ export function naiveBayesPredict(fit: NaiveBayesFit, newdata: DataFrame | reado
       const t = fit.tables[v]!;
       const x = cols[v]![i];
       if (t.kind === "numeric") {
-        if (x === null || x === undefined || (typeof x === "number" && Number.isNaN(x))) continue;
+        if (x === null || x === undefined || x === "" || (typeof x === "number" && Number.isNaN(x))) continue;
         const xv = Number(x);
         for (let c = 0; c < k; c++) {
           if (fit.apriori[c] === 0) continue;

@@ -3,7 +3,8 @@
 // Golub & Pereyra (1973), and oracle/nls-behaviour.md. No R or PORT source was used.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { cellNumber } from "../internal/missing.js";
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { reported } from "../internal/warnings.js";
@@ -1077,8 +1078,8 @@ export function nlsPredict(fit: NlsResult, options: NlsPredictOptions): number[]
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
     const row: Record<string, number> = {};
-    // null is a missing value, as NaN (experiments/debug144-log.md null)
-    for (const [name, col] of Object.entries(data)) row[name] = Number(naNumber(col[i]));
+    // null and "" are missing values, as NaN (experiments/debug144-log.md null)
+    for (const [name, col] of Object.entries(data)) row[name] = cellNumber(col[i]);
     try {
       const value = evaluateNlsExpression(fit.expression, row, fit.coefficients);
       out.push(fit.algorithm === "plinear" ? fit.coefficients[".lin"]! * value : value);
