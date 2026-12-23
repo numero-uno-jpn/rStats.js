@@ -605,11 +605,11 @@ export function glmerVarianceProfile(fit: GlmerResult, target: Extract<ProfileTa
   const withoutOne = (): number => (without ??= target.kind === "sd" ? Infinity : Math.min(...[target.first, target.second].map((row) =>
     glmerVarianceProfile(fit, { kind: "sd", term: target.term, row })(NEAR_ZERO * sizeOf(s, target.term, row, 1), true))));
   const profile = (value: number, search: boolean): number => {
-    let found = last === undefined ? undefined : minimum(value, [last, ...others], false);
+    let found = minimum(value, [last ?? held.starts(value)[0]!, ...others], false);
     if (search || found === undefined) {
       const whole = minimum(value, held.starts(value), true);
       if (whole !== undefined && !(whole.f >= (found?.f ?? Infinity) - 1e-6)) {
-        if (found !== undefined) others.push(whole.theta);
+        if (last !== undefined) others.push(whole.theta);
         found = whole;
       }
     }
@@ -768,7 +768,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       },
       diagonal: [...diagonal, ...new Array<boolean>(m - nTheta).fill(false)],
       columns,
-      settings: GLMER_SETTINGS,
+      // (a point of a profile: only the deviance is wanted, whose error is the square of that of the point)
+      settings: minimum === undefined ? GLMER_SETTINGS : { ...GLMER_SETTINGS, stepTolerance: 1e-7, stepFloor: 1e-6, gradientTolerance: 1e-7 },
       rejectNonFinite: true,
       failure: OPTIMISATION_FAILED,
       robust: true,
