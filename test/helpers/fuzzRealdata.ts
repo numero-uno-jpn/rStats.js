@@ -73,6 +73,7 @@ import type { DataFrame } from "../../src/models/modelFrame.js";
 import { camelOptions, checkFuzzPart, nums, onceEach, rows, type FuzzCall, type FuzzCase, type FuzzPart, type KnownFuzz } from "./fuzz.js";
 import type { Fields } from "./degenerate.js";
 import { experimentR } from "./experimentFixture.js";
+import { FLIGNER_TIES, flignerSplitTies, groupsOf } from "./exactRanks.js";
 
 export const EXP = "fuzz135-realdata";
 
@@ -712,6 +713,7 @@ const tiedX = (c: FuzzCase): boolean => { const x = xyOf(c.input)[0]; return new
 const hasNA = (c: FuzzCase): boolean => strs(c.input.cols).some((k) => numCol(c.input.data, k).some(Number.isNaN));
 
 export const KNOWN: KnownFuzz[] = [
+  { fn: "fligner.test", when: (c) => { const [x, g] = kxg(c.input as Input); return flignerSplitTies(groupsOf(x, g), nums((c.r.value as { statistic?: unknown } | undefined)?.statistic)[0]!, flignerTest(x, g).statistic); }, reason: FLIGNER_TIES },
   // models
   { fn: "glm", when: (c) => c.input.data === "Titanic.df" && c.opts.family === "poisson", reason: "D0104: the log-linear model of Titanic with empty cells (no crew children): a fitted count goes to 0, rStats.js's own warning that the linear predictor was still changing (R none; the fit agrees)" },
   { fn: "anova.glm", when: (c) => c.input.data === "Titanic.df" && c.opts.family === "poisson", reason: "D0104: the same fit (the warning of the last refit)" },

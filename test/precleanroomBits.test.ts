@@ -30,6 +30,12 @@ const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
     // others the relative error is at most 3e-15 (5e-16 before; experiments/fix1492/F1/f-median.txt)
     [/^f \{"df1":1e\+300,"df2":[\d.e-]+\}$/, "1.49.2 F1: qf with large df1"],
     [/^f \{"df1":[\d.e+-]+,"df2":"Infinity"\}$/, "1.49.2 J7: distSummary of F with df2 = Infinity, the chi-square over df1 (NaN before)"]],
+  G3: [
+    // n p = 101 * (k / 101) a hair off a whole number: the value of type 1 and 2 there (review3 descriptive D7)
+    [/^quantileR n101 type[12]$/, "1.49.2 J8: quantile of types 1 to 3 at a whole n p"],
+    // a value on a made break up to rounding is on it (review3 descriptive D9)
+    [/^cut v25 2 \{("includeLowest":true)?\}$/, "1.49.2 J8: cut(number) with values on a break"],
+  ],
   G4: [
     // R: matrix(1:4, 2) + numeric(0) is numeric(0) (experiments/review1443-log.md 15, GLM linalg G3)
     [/^(add|subtract|multiply|divide) (\S+ v0|v0 \S+|\S+ m0|m0 \S+)$/, "1.44.3 GLM linalg G3: an operation with a zero-length vector is zero-length, as R"],

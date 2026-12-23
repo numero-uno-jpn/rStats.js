@@ -329,6 +329,8 @@ const KNOWN: KnownFuzz[] = [
   { fn: "glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "residuals.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   { fn: "predict.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
+  // (one row in group a: its slope cannot be estimated. R warns too when x1 is 1e9 times larger; the fits agree)
+  { fn: "predict.glm", when: (c) => c.input.formula === "y ~ x1 * g" && c.opts.family === "gaussian" && c.r.warnings.length === 0 && nums(c.input.data.x1).every((v) => Math.abs(v) < 1e-7) && (c.input.data.g as string[]).filter((l) => l === "a").length === 1, reason: "1.49.2: a prediction that is not estimable is told also when the covariate is about 1e-9: R's check of it is absolute" },
   { fn: "anova.glm", when: glmIs((g) => g.tinyUnits), reason: TINY_UNITS },
   // (influence.glm #1540, gaussian inverse link on y near 1e-8: was taken by SEP_REASON until 1.35.1 P3/p3l, when glm's
   // separation test took the inverse link's eta, near 1e8 here, as unitless (BUG-reg-14; R's glm gives no such warning:

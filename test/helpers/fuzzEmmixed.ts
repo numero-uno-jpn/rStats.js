@@ -363,12 +363,6 @@ const NEW_SCHEFFE = "D1032: the Scheffe adjustment of a family with non-estimabl
 const ONE_MEAN = "D0848 (extended): a contrast of a single mean (specs ~ 1): R gives a row \"(nothing)\" with NA (pairwise, trt.vs.ctrl, consec, mean_chg), or fails (poly: \"'degree' must be at least 1\"; eff of lmer fits: \"system is exactly singular\"), rStats.js gives no rows";
 const DUNNETTX = "D0836: dunnettx (given, or the default of trt.vs.ctrl, trt.vs.ctrlk, dunnett): rStats.js's critical values and p-values are Dunnett's exact ones, R's its own approximation";
 const NONEST = "D0839: estimability: R's check is in the units of the data, so with a covariate near 1e4 or 1e-4 it takes a mean or trend that depends on the aliased column as estimable (and gives a value); rStats.js checks with the columns scaled and gives NaN";
-const GLM_ITER = "D0087, D0471: rStats.js's glm halves a step that increases the deviance (here without convergence: \"cannot correct step size\", \"algorithm did not converge\"), R's iterations go elsewhere, so the coefficients and the means differ";
-/** rStats.js's glm fit warns that its iterations failed */
-const glmIter = (c: FuzzCase): boolean => {
-  if (!c.input.family) return false;
-  try { return fitGlm(c.input).warnings.some((w) => /step size|did not converge/.test(w)); } catch { return false; }
-};
 /** The case's covariate x on a scale far from 1 */
 const xScaled = (c: FuzzCase): boolean => { const x = nums(c.input.data.x).map(Math.abs).filter((v) => v > 0); return x.length > 0 && (Math.max(...x) > 1e3 || Math.max(...x) < 1e-2); };
 /** rStats.js gives NaN for an estimate where R gives a number */
@@ -417,7 +411,6 @@ export const KNOWN: KnownFuzz[] = [
   { fn: "confint.merMod", when: (c) => c.opts.method === "profile" && onlyIn("lower", "upper", "theta")(c), reason: PROFILE },
   { fn: "emmeans.lmer", when: (c) => /\(0 \+ x \| S\)/.test(c.input.formula) && Math.max(...nums(c.input.data.x).map(Math.abs)) < 1e-2 && thetaGap(c) < 1e-5, reason: KR_UNITS },
   { fn: "emmeans.lm", when: rWarns(/'mvt' adjustment not available|diag\(V\) had non-positive/), reason: NEW_MVT },
-  { fn: "emmeans.glm", when: glmIter, reason: GLM_ITER },
   ...["emmeans.lm", "emtrends"].map((fn) => ({ fn, when: (c: FuzzCase) => xScaled(c) && jsNaN(c), reason: NONEST })),
   ...["contrast.lm", "contrast.glm", "contrast.lmer"].map((fn) => ({ fn, when: (c: FuzzCase) => c.opts.specs === "~ 1", reason: ONE_MEAN })),
   { fn: "regrid", when: (c: FuzzCase) => c.opts.specs === "~ 1" && c.opts.pairs === true, reason: ONE_MEAN },

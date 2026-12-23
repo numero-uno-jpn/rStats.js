@@ -5,7 +5,7 @@
 // no source of R or of a package was read). Written for rStats.js.
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ptukey, qtukey } from "../distributions/tukey.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";

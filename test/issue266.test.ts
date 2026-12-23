@@ -33,15 +33,16 @@ describe("issue #266", () => {
     expect(big.n).toBe(Infinity);
   });
 
+  // (1.49.2: small cell probabilities in logarithms, 1a5e1bdca, moved rho by 7e-14; the search's tolerance is 4e-6)
   it("leaves the other cases as before", () => {
-    expect(polychor(T).rho).toBe(0.5646836056792304);
-    expect(polychor(T.map((r) => r.map((v) => v * 2 ** 990))).rho).toBe(0.5646836056792304);
-    expect(polychor(T.map((r) => r.map((v) => v * 2 ** 1015))).rho).toBe(0.5646836056792304);
+    expect(polychor(T).rho).toBe(0.5646836056792969);
+    expect(polychor(T.map((r) => r.map((v) => v * 2 ** 990))).rho).toBe(0.5646836056792969);
+    expect(polychor(T.map((r) => r.map((v) => v * 2 ** 1015))).rho).toBe(0.5646836056792969);
     expect(polychor([[3e307, 1e307], [1e307, 3e307]]).rho).toBe(0.7071100150710427);
     const se = polychor(T, { ML: true, stdErr: true });
     expect(se.rho).toBe(0.5652381231965001);
-    expect(se.var[0]![0]!).toBe(0.008534270644865937);
-    expect(se.chisq).toBe(0.5508583744892291);
+    expect(se.var[0]![0]!).toBe(0.008534270644865938);
+    expect(se.chisq).toBe(0.5508583744892295);
     expect(se.n).toBe(100);
   });
 });

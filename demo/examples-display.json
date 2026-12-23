@@ -780,7 +780,7 @@
   "values": "lmerPredict(fit, { newdata: { subj: [\"s1\", \"s3\", \"s6\"], day: [4, 4, 5] } }).fit"
  },
  "mauchly": {
-  "code": "const r = mauchlyTest([[5.1, 6.3, 7.2, 7.9], [4.8, 6.9, 6.5, 7.1], [5.6, 6.0, 8.1, 8.8], [6.2, 6.8, 9.4, 9.0], [5.9, 7.7, 8.8, 10.1], [6.6, 7.1, 10.2, 9.5], [5.0, 6.1, 7.0, 8.2]], { X: \"~1\" });\nr;",
+  "code": "const r = mauchlyTest([[5.1, 6.3, 7.2], [4.8, 6.9, 6.5], [5.6, 6.0, 8.1], [6.2, 6.8, 9.4], [5.9, 7.7, 8.8], [6.6, 7.1, 10.2], [5.0, 6.1, 7.0]], { X: \"~1\" });\nr;",
   "values": "[r.statistic, r.pValue]"
  },
  "effect-sizes": {
@@ -1217,7 +1217,7 @@
  },
  "capability-mqcc": {
   "code": "const q = qcc([[10.2, 9.8, 10.1, 10.4], [9.9, 10.3, 10, 9.7], [10.5, 10.6, 10.2, 10.4], [9.6, 9.9, 10.1, 9.8], [10, 10.2, 9.9, 10.1], [11.2, 11, 11.4, 10.9], [10.1, 9.7, 10, 10.2], [9.8, 10, 10.3, 9.9]], { type: \"xbar\" });\nconst pc = processCapability(q, [9, 12], { target: 10.2 });\nconst X = [[1.2, 3.1], [0.8, 2.7], [1.5, 3.6], [1.1, 2.9], [0.9, 3.3], [1.4, 3.0], [1.0, 2.6], [2.4, 3.2], [1.3, 3.4], [0.7, 2.8], [1.1, 3.1], [1.2, 2.9]];\nconst m = mqcc(X, { type: \"T2.single\" });\nm;",
-  "values": "[...pc.indices.value, ...pc.indices.lower, ...pc.indices.upper, ...pc.exp, ...m.statistics, m.limits.ucl]"
+  "values": "[...pc.indices.value, ...pc.indices.lower.slice(0, 4), ...pc.indices.upper.slice(0, 4), ...pc.exp, ...m.statistics, m.limits.ucl]"
  },
  "median-chart": {
   "code": "const m = medianChart([5.2, 4.9, 5.5, 5.1, 5.0, 4.7, 5.3, 5.8, 5.0, 4.9, 5.6, 5.4, 5.1, 6.0, 5.2], [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3]);\nm;",

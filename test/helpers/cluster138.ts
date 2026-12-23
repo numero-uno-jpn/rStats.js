@@ -146,6 +146,21 @@ export const fixedKept = (c: FuzzCase, input: In = c.input): boolean => {
   const mine = arr(classIntervalsCall(input, { ...c.opts }).brks).map(num), r = arr(rv(c).brks).map(num);
   return mine.length === b.length && mine.every((v, i) => v === b[i]) && (r.length !== b.length || r.some((v, i) => v !== b[i]));
 };
+/**
+ * Style quantile, type 1: the breaks that differ are at n i / k whole, where the type takes the value at that place
+ * (ours) and R's the next one, i / k being a hair above
+ */
+export const wholeNp = (c: FuzzCase, input: In = c.input): boolean => {
+  if (styleOf(c) !== "quantile" || Number(c.opts.type) !== 1) return false;
+  const x = arr(input.x).map(num).filter((v) => Number.isFinite(v)).sort((p, q) => p - q);
+  const mine = arr(classIntervalsCall(input, { ...c.opts }).brks).map(num), r = arr(rv(c).brks).map(num);
+  const k = mine.length - 1;
+  const at = mine.flatMap((v, i) => (v === r[i] ? [] : [i]));
+  const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-12 * Math.abs(b);
+  return r.length === mine.length && at.length > 0
+    && at.every((i) => (x.length * i) % k === 0 ? near(mine[i]!, x[(x.length * i) / k - 1]!) && near(r[i]!, x[(x.length * i) / k]!) : near(mine[i]!, r[i]!));
+};
+export const D_WHOLE = "1.49.2: quantile of type 1 at a probability whose n p is whole (10 values, 3 / 5): the 6th value; R's 3 * (1 / 5) is a hair above 0.6 and gives the 7th";
 /** Neither threshold nor eps given, and with e1071's threshold 0.001 given rStats.js predicts R's classes */
 export const byThreshold = (c: FuzzCase, input: In = c.input): boolean =>
   c.opts.threshold === undefined && c.opts.eps === undefined && c.opts.type !== "raw"
@@ -154,6 +169,7 @@ export const D_FIXED = "1.49.2: style fixed with fixedBreaks: classInt throws th
 export const D_UNDERFLOW = "1.49.2: a new value so far from a class that its normal density underflows to 0: e1071 replaces it by 0.001, more than the density in the nearer classes; rStats.js uses its logarithm (with threshold 0.001 given the classes are R's, checked here)";
 
 export const KNOWN: KnownFuzz[] = [
+  { fn: "classIntervals.quantile", when: (c) => wholeNp(c), reason: D_WHOLE },
   { fn: "classIntervals", when: (c) => fixedKept(c), reason: D_FIXED },
   { fn: "classIntervals.fixed", when: (c) => fixedKept(c), reason: D_FIXED },
   { fn: "predict.naiveBayes", when: (c) => byThreshold(c), reason: D_UNDERFLOW },
