@@ -43,8 +43,8 @@ function alphaOf(options: { alpha?: number }, name: string): number {
   return alpha;
 }
 
-/** Whether proportions sum to 1 within the rounding of each to two decimals (0.005 each, 0.01 at least) */
-const sumToOne = (v: readonly number[]): boolean => Math.abs(v.reduce((a, b) => a + b, 0) - 1) <= Math.max(0.01, 0.005 * v.length) + 1e-12;
+/** Whether proportions sum to 1 within the rounding of each to two decimals (0.005 each, 0.01 at least, 0.04 at most) */
+const sumToOne = (v: readonly number[]): boolean => Math.abs(v.reduce((a, b) => a + b, 0) - 1) <= Math.min(0.04, Math.max(0.01, 0.005 * v.length)) + 1e-12;
 
 // ---------------------------------------------------------------------------------------------------------------
 // powerSurvEpi: interaction

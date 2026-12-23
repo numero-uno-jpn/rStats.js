@@ -34,7 +34,7 @@ describe("proportions rounded to two decimals (A3)", () => {
     expect(powerEpiInt(1000, 2, 0.5, { p00: 0.38, p01: 0.38, p10: 0.13, p11: 0.13 }).power).toBeGreaterThan(0);
   });
   it("others are errors", () => {
-    for (const g of [[0.4, 0.4], [0.49, 0.49], Array<number>(6).fill(0.18)]) expect(() => power(g)).toThrow("must sum to 1");
+    for (const g of [[0.4, 0.4], [0.49, 0.49], Array<number>(6).fill(0.18), Array<number>(100).fill(0.0055)]) expect(() => power(g)).toThrow("must sum to 1");
     expect(() => powerEpiInt(1000, 2, 0.5, { p00: 0.4, p01: 0.4, p10: 0.13, p11: 0.13 })).toThrow("must sum to 1");
   });
 });
