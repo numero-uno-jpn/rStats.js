@@ -360,6 +360,13 @@ function zColumnsScaled(s: MixedModelStructure, e: { z: number[] }): MixedModelS
  */
 const BOUNDARY_START = 32;
 
+/**
+ * A further start is not taken where an element of θ (on the scaled columns) ends beyond this: there the residual
+ * variance goes to 0 on a plateau of the criterion (a nearly saturated fit: deviance 7.52 at any θ of some hundreds or
+ * more, sigma 0.0002, below the minimum 8.02 that lme4 reports), where no point is a useful estimate
+ */
+const FURTHER_LIMIT = 100;
+
 /** The further start where a column of Z is rescaled: within a factor of 2 of lme4's θ = 1 for a column up to 16 */
 const RESCALED_START = 8;
 
@@ -403,14 +410,21 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
   const toScaled = (theta: readonly number[]): number[] => theta.map((v, k) => ldexp(v, e.theta[k]!));
   const from = (start?: readonly number[]) => (): { theta: number[]; f: number } => minimiseCriterion(scaled, reml, criterion, start);
   let best = from(userStart ? toScaled(s.theta) : undefined)();
+  /** A further start: its result kept where clearly lower and not on the plateau of a large θ (FURTHER_LIMIT) */
+  const further = (start: readonly number[]): void => {
+    best = fromExtraStart(best, () => {
+      const other = from(start)();
+      return other.theta.some((v) => Math.abs(v) > FURTHER_LIMIT) ? best : other;
+    });
+  };
   if (rescaled) {
-    best = fromExtraStart(best, from(toScaled(s.theta)));
-    if (!userStart) best = fromExtraStart(best, from(s.theta.map((v) => v * RESCALED_START)));
+    further(toScaled(s.theta));
+    if (!userStart) further(s.theta.map((v) => v * RESCALED_START));
   }
   if (!userStart && onBoundary(s, best.theta)) {
-    best = fromExtraStart(best, from(s.theta.map((v) => v * BOUNDARY_START)));
+    further(s.theta.map((v) => v * BOUNDARY_START));
     const exchanged = exchangedTerms(s, best.theta);
-    if (exchanged !== undefined) best = fromExtraStart(best, from(exchanged));
+    if (exchanged !== undefined) further(exchanged);
   }
   if (extraStart !== undefined) best = fromExtraStart(best, from(toScaled(extraStart)));
   return best.theta.map((v, k) => ldexp(v, -e.theta[k]!));
@@ -502,8 +516,11 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  * checks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`
  * the starting θ.
  *
- * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate
- * is the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
+ * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms. The criterion
+ * can have several local minima: further starts are tried (other than with a `start` of the user), and the lowest
+ * point found is kept, so that the estimate does not depend on the units of the columns as lme4's single start does.
+ * The estimate
+ * is the minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
  * differ in the 5th to 9th significant digit). Elements on the boundary are exactly 0, and the fit is then singular.
  * Elements on which the criterion does not depend at the estimate (a random slope of a level that occurs in one group
  * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.

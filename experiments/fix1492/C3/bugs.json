@@ -1,0 +1,12 @@
+[
+ {"item":"mixed-1 M1, F2","severity":"high","area":"mixed","en":"lmer could return a local minimum (covariate units, boundary)"},
+ {"item":"mixed-1 F1","severity":"high","area":"mixed","en":"glmer's estimate depended on the unit of a random-slope covariate"},
+ {"item":"mixed-1 M2","severity":"medium","area":"mixed","en":"glmer returned a singular fit although a lower minimum lay inside"},
+ {"item":"mixed-1 F3","severity":"low","area":"mixed","en":"glmer failed on a weight-0 row outside the binomial identity link's range"},
+ {"item":"mixed-2 #1","severity":"high","area":"mixed","en":"simulateGlmer ignored prior weights for Gamma and gaussian"},
+ {"item":"mixed-2 F1","severity":"high","area":"mixed","en":"profile limits too narrow at a correlation of ±1"},
+ {"item":"mixed-2 F2, F4, #2, #3, #4, #6","severity":"medium","area":"mixed","en":"ML refit minimum, calls in random terms, df and LRT at small scales, lmerStep's model, bootstrap with a weight-0 row"},
+ {"item":"causal C4, C5, boolean moderator","severity":"high","area":"causal","en":"moderatedMediation monteCarlo silently wrong for boolean moderators, unused terms and logistic models"},
+ {"item":"causal simSlopes","severity":"medium","area":"causal","en":"simple slopes depended on the origin of interacting covariates"},
+ {"item":"causal C6-C9, tableOneSmd","severity":"medium","area":"causal","en":"weights of extreme unit, trimWeights with NaN, mediate without intercept, weight checks, missing group"}
+]
