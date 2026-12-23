@@ -1528,7 +1528,7 @@ export interface GlmPredictOptions {
    * offset column if the fit's offset named one, are evaluated on it).
    */
   newdata?: MatrixInput | Sample | DataFrame;
-  /** Offset for `newdata` (added to the formula's offsets for a data frame). Default 0. */
+  /** Offset for `newdata` (added to the formula's offsets for a data frame). Default 0. RangeError without `newdata`. */
   newoffset?: Sample;
   /** `"link"` (default; the linear predictor) or `"response"` (the mean). */
   type?: "link" | "response";

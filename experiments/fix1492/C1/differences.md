@@ -1,0 +1,4 @@
+- seContrast (matrix form) refuses a matrix whose rows are not the N observations.
+- periodicSpline refuses a system without a solution; polySpline refuses order above 4.
+- svyglm, geeQIC, emtrends: see warnings.md for the new errors.
+- rq "br" on tied data can return another vertex than R's simplex when both are not equally good: the loss of rStats.js is never larger.

@@ -413,7 +413,8 @@ export interface SeContrastOptions {
  * seContrast(lm("y ~ g", d), [d.g.map((v) => v === "a"), d.g.map((v) => v === "b")]); // 0.27080
  * ```
  *
- * @throws RangeError for coefficients or columns that do not sum to 0, or groups of the wrong length.
+ * @throws RangeError for coefficients or columns that do not sum to 0, groups of the wrong length, or a matrix
+ * without one row for each observation of the fit.
  * @param fit Linear-model or stratified-ANOVA fit whose coefficients are contrasted.
  * @param contrast One or more coefficient-contrast vectors or indicator rows.
  * @param options See {@link SeContrastOptions}; controls the contrast covariance and standard-error calculation.
