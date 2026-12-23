@@ -43,3 +43,17 @@ describe("BCa interval of mediate where all draws are equal", () => {
     }
   });
 });
+
+describe("the analytical intervals of PBequi and TS on whole numbers (O8)", () => {
+  // mcr: experiments/fix1492/Q13/mcr-whole.R (1.49.1 had 0.75 and 1.25 for PBequi)
+  const a = [55, 51, 55, 56, 50, 53, 57, 55, 57, 54, 56, 58, 52, 51, 52, 54, 52, 53, 53, 58, 52, 51, 54, 51, 57, 54, 52, 53, 55, 52];
+  const b = [59, 53, 59, 59, 54, 56, 62, 59, 60, 57, 60, 61, 55, 55, 57, 58, 56, 57, 56, 60, 56, 54, 56, 54, 62, 57, 54, 55, 57, 55];
+  it.each([["PBequi", 0.08136403319, 0.8333333333, 1.166666667], ["TS", 0.04881841991, 0.9, 1.1]] as const)("%s: the slope's limits are mcr's", (methodReg, se, lower, upper) => {
+    for (const u of [1, 0.1]) {
+      const { slope, intercept, warnings } = mcreg(a.map((v) => v * u), b.map((v) => v * u), { methodReg });
+      [slope.se, ...slope.confInt].forEach((v, i) => expect(v).toBeCloseTo([se, lower, upper][i]!, 8));
+      expect(intercept.confInt).toEqual([-Infinity, Infinity]); // (mcr: NaN)
+      expect(warnings.length).toBe(1);
+    }
+  });
+});

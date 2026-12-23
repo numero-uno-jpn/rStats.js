@@ -279,8 +279,8 @@ export function effectOf(model: EffectModel, j: number, options: { apart?: reado
 export function isCombination(model: EffectModel, js: readonly number[]): boolean {
   const read = [...new Set(model.columns.parts.flatMap((_, k) => readsOf(model, k)))].filter((v) => isNumeric(model, v));
   const moved = matrixAt(model, Object.fromEntries(read.map((v, c) => {
-    const raw = numbers(model, v), size = maxOf(raw) - minOf(raw) || Math.abs(raw[0]!) || 1;
-    // (other changes in each row and column, of the size of the data: multiples of the golden ratio modulo 1)
+    const raw = numbers(model, v), size = Math.max(maxOf(raw) - minOf(raw), Math.abs(raw[0]!)) || 1;
+    // (other changes in each row and column, of the size of the values, so that x:z with z near 1e8 is not 1e8 x: multiples of the golden ratio modulo 1)
     return [v, raw.map((u, i) => u + 0.5 * size * (((i + 1) * (c + 1) * 0.6180339887498949) % 1))];
   })));
   const both = (k: number): number[] => [...model.columns.x.map((r) => r[k]!), ...moved.map((r) => r[k]!)];

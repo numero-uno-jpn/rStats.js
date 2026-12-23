@@ -246,6 +246,11 @@ function coefficient(fit: MediationModel, name: string, role: string): Coefficie
  * at the mean, or use {@link mediate}, which averages over the values of M. The same holds for a second term of the
  * treatment in the mediator model, and for {@link mediationMonteCarlo}.
  *
+ * One unit more of a mediator that is a call of several columns, `I(M - pre)`, is one unit more of the column in which it
+ * increases (M), the other columns of the data held. The models are taken by the functions that their columns span:
+ * `pre * G` and `G + G:pre` beside it give the same result, and so do `C` and `I(C - M)` beside `M`, where b is the sum of
+ * two coefficients in the second.
+ *
  * @param modelM The mediator model (a formula fit of {@link lm} or {@link glm}).
  * @param modelY The outcome model.
  * @param options See {@link SobelTestOptions}.

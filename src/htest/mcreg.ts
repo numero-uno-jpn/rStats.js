@@ -785,7 +785,6 @@ const Z0 = 1.4;
  * is a tie in U with a = 1 (Theil-Sen: mcr's values follow this in most cases tried, not in all), a vertical pair of
  * equivariant Passing-Bablok has a = 1 (|dy/dx| infinite) and a repeated point a = 0 (for equivariant Passing-Bablok
  * an infinite slope in the positions of the slope's interval).
- * τ_b of a group whose pairs are all ties in U or in V is 0 (mcr: NaN).
  * Positions beyond the slopes are the first and the last (mcr). Undefined (NaN, defined false) where the slope's SE is
  * not a positive finite number (an end at a vertical pair, or both ends at one value) or n < 4
  */
@@ -912,9 +911,9 @@ function equiAnalytic(
   const scaled = (g: number): number => {
     const n0 = (size[g]! * (size[g]! - 1)) / 2;
     const d = (n0 - tiesU[g]!) * (n0 - tiesV[g]!);
-    // (a group of fewer than 2 points adds nothing, nor does one in which all pairs are ties: whole numbers whose points
-    // above the line lie on one line of its slope. mcr's τ_b is 0/0 there, and its standard error NaN)
-    return d > 0 ? (n0 * sum[g]!) / Math.sqrt(d) : 0;
+    // (a group of fewer than 2 points adds nothing; Kendall's τ_b of tied values only is NaN, and so then the
+    // intercept's SE, as mcr: whole numbers whose points above the line lie on one line of its slope, for example)
+    return n0 === 0 ? 0 : d > 0 ? (n0 * sum[g]!) / Math.sqrt(d) : NaN;
   };
   const cov = (2 * (scaled(0) - scaled(1))) / N;
   let rho = cov / Math.sqrt(n * vtau);
@@ -1126,7 +1125,8 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  *   residuals' signs with τ (Kendall's τ_b among the positive and among the negative residuals) and x_w (`xmean`) the
  *   point of least variance. As in mcr, the SEs do not depend on `confLevel` (a fixed 0.05 inside). Where the two ends
  *   of the slope's interval coincide or one is vertical (few points, as n = 4 or 5 often; mcr: SE 0) or Kendall's τ_b
- *   of a group of tied residuals is not defined (mcr: NaN), the interval is -Infinity to Infinity with a warning.
+ *   of a group of tied residuals is not defined (mcr: NaN), the interval is -Infinity to Infinity with a warning; so for
+ *   many data in whole numbers whose differences are only a few units (use a bootstrap or jackknife interval there).
  *   Ties are exact (slopes equal to 1e-12 where the estimate is a slope); a pair tied in x counts as concordant for
  *   Theil-Sen. mcr's values differ for Theil-Sen with ties in x and for data with many tied slopes in decimals (its
  *   rounding sees ties in part), and its quasilinear Theil-Sen can miss the median for slopes in the thousands
@@ -1145,7 +1145,9 @@ const sdNaRm = (v: readonly number[]): number => standardDeviation(v.filter((u) 
  *   The t statistic of a resample with standard error 0 is its limit, ±Infinity with the sign of the difference from the
  *   estimate; a resample with the estimate itself (0/0) is left out of the quantiles, and data whose own standard error
  *   is 0 have the estimate as both limits (mcr stops with an error at a NaN). Equality is judged up to the rounding of
- *   the data, so that every bootstrap interval is the same in every unit.
+ *   the data, so that every bootstrap interval is the same in every unit. For BCa the resamples below the estimate are
+ *   counted as mcr does; where several pairs of points have the estimated slope (whole numbers), so that many resamples
+ *   equal the estimate, half of these count as below it (mcr: none, and its interval may leave the estimate out).
  *
  * Unlike mcr, the default interval is `"analytical"` (`"jackknife"` for weighted Deming) rather than a random
  * bootstrap; `confLevel` replaces mcr's `alpha` (= 1 - confLevel); 2 or fewer points, constant x or y, infinite

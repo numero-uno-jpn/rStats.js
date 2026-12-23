@@ -497,7 +497,9 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
  * reference level), as sim_slopes centres them; b_X and b_XW stand for these sums. A call that reads the predictor,
  * such as `I(X * Z)`, counts as such an interaction (sim_slopes leaves it out); where a call makes the slope a curve
  * in the moderator (`I(X * W^2)`), `johnsonNeyman: false` is needed, and one that makes it depend on the predictor
- * itself (`I(X^2)`) is an error. Rows of prior weight 0 do not count. With prior weights the means and
+ * itself (`I(X^2)`) is an error. The slope is that of the fitted function, whatever the order of the terms: where another
+ * term changes in proportion with the predictor (`I(X - C) * W + X`, or X first and the predictor's own coefficient
+ * aliased), it is counted in, with the other columns of the data held. Rows of prior weight 0 do not count. With prior weights the means and
  * the SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).
  *
  * @param fit A formula fit of {@link lm} or {@link glm} (binomial or gaussian) with the interaction `pred:modx`.
