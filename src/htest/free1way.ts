@@ -753,9 +753,14 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   const pinf = profileInfo(blocks, K, L, full);
   const vcov = invert(pinf.info);
   if (full.delta.some((v) => Math.abs(v) > 30) || vcov.some((r, i) => !(r[i]! < 1e8))) warnings.push("the estimate is not finite (the groups are separated)");
-  // the permutation statistic from the null model's residuals
+  // the permutation statistic from the null model's residuals. The residuals are exchangeable between the groups only
+  // where every shift is 0: at any other mu the permutation variance is not that of T - E (1.49.2: the test at a true
+  // mu rejected 0.6 to 3 % at 5 %, the default interval was up to twice too wide or NaN). There the covariance is the
+  // profile information of the shifts at mu, block by block times N / (N - 1) (the factor the permutation variance has
+  // over the information at 0), so the statistic is Rao's times (N - 1) / N
   const permAt = (st: FitState, m: readonly number[]) => {
     const d = [0, ...m];
+    const exchangeable = m.every((v) => v === 0);
     const centred = new Array<number>(K - 1).fill(0);
     const V = Array.from({ length: K - 1 }, () => new Array<number>(K - 1).fill(0));
     const resid = obs.map(() => 0);
@@ -793,8 +798,13 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
       const Tk = new Array<number>(K).fill(0);
       for (const [o, q] of members) Tk[o.k]! += o.w * resid[q]!;
       for (let k = 1; k < K; k++) centred[k - 1]! += Tk[k]! - nk[k]! * mean;
-      const f = SS / (N * (N - 1));
-      for (let a = 1; a < K; a++) for (let c = 1; c < K; c++) V[a - 1]![c - 1]! += f * ((a === c ? N * nk[a]! : 0) - nk[a]! * nk[c]!);
+      if (exchangeable) {
+        const f = SS / (N * (N - 1));
+        for (let a = 1; a < K; a++) for (let c = 1; c < K; c++) V[a - 1]![c - 1]! += f * ((a === c ? N * nk[a]! : 0) - nk[a]! * nk[c]!);
+      } else {
+        const { info } = profileInfo([b], K, L, { delta: st.delta, thetas: [th], ll: st.ll });
+        for (let a = 0; a < K - 1; a++) for (let c = 0; c < K - 1; c++) V[a]![c]! += (info[a]![c]! * N) / (N - 1);
+      }
     });
     return { centred, covariance: V, resid };
   };
@@ -837,8 +847,11 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
     },
   };
   // exact (two groups, one block, no censoring) and Monte Carlo permutation p-values
+  const exchangeable = mu.every((v) => v === 0);
+  const notExchangeable = "the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given";
   if (options.exact === true) {
     if (K !== 2 || blocks.length !== 1 || cens) warnings.push("cannot compute exact permutation distribution in free1way");
+    else if (!exchangeable) warnings.push(`cannot compute exact permutation distribution in free1way: ${notExchangeable}`);
     else {
       // the observations of the informative block only: a block with one response value takes no part (its residuals
       // are 0 and its rows are permuted within it)
@@ -858,6 +871,7 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   if ((B ?? 0) > 0) {
     // an observation of weight w is w observations to permute (the statistic and its covariance count it so)
     if (obs.some((o) => !Number.isInteger(o.w))) warnings.push("cannot compute Monte Carlo permutation distribution in free1way");
+    else if (!exchangeable) warnings.push(`cannot compute Monte Carlo permutation distribution in free1way: ${notExchangeable}`);
     else {
       const mc = monteCarlo(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.b), obs.map((o) => o.w), K, B!, perm0.centred, perm0.covariance);
       result.perm.pValueMC = mc.p;
@@ -1054,10 +1068,13 @@ export interface Free1waySummary extends DataUsageResult {
  * The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to
  * R's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald and Rao statistics
  * z (Rao's: the signed root, the sign of the score at mu) for a one-sided alternative and chi-squared otherwise, the
- * likelihood ratio chi-squared (two-sided only, as R's). With mu other than 0 the
- * permutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found
- * from its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of
- * {@link free1wayConfint}.
+ * likelihood ratio chi-squared (two-sided only, as R's).
+ *
+ * With mu other than 0 the residuals of the null model are not exchangeable between the groups: the permutation
+ * statistic is then T - E over the standard deviation from the information at mu (Rao's statistic times (N - 1) / N,
+ * block by block), no exact or Monte Carlo p-value is computed (a warning), and the permutation interval of
+ * {@link free1wayConfint} uses it too. R's statistic differs (its rule was not found from its output:
+ * experiments/rest133-free1way-mu.json). The interval at the default mu = 0 inverts that statistic at every shift but 0.
  *
  * For a fit made with `exact` or `B`, the permutation p-value is that of those permutations, for the alternative asked
  * (`"greater"`: a positive shift). Exact p-values need integer weights and count the observations of the informative
@@ -1170,6 +1187,7 @@ export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOpt
   if (fit.jeffreys > 0 && test !== "Wald") throw new RangeError("only Wald intervals are available for a fit penalised by Jeffreys's prior");
   const K1 = fit.coefficients.length;
   if (test === "Permutation" && K1 > 1) throw new RangeError("permutation confidence intervals only available for 2-sample comparisons in confint.free1way");
+  if (!(level > 0 && level < 1)) throw new RangeError("'level' must be in (0, 1)");
   const q = qnorm(1 - (1 - level) / 2), q2 = q * q;
   const est = fit.coefficients.map((v, i) => v + fit.mu[i]!);
   let failed = false;
@@ -1238,7 +1256,8 @@ export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOpt
   const pi = (d: number): number => {
     if (Number.isNaN(d)) return NaN;
     if (fit.link === "logit") {
-      if (Math.abs(d) < 1e-8) return 0.5 + d / 6;
+      // the formula below cancels for a small shift (0.167 for 0.5 at d = 2e-8): its Taylor series there
+      if (Math.abs(d) < 1e-2) return 0.5 + d / 6 - d ** 3 / 180 + d ** 5 / 5040;
       // a large shift: the same expression divided by exp(2d), which overflowed (NaN at d > 355; 1.35.1 P3t, a separated fit of experiments/fuzz1351-tests-htestA2fw.json)
       if (Math.abs(d) > 300) { const t = Math.exp(-Math.abs(d)), v = (t * (Math.abs(d) - 1 + t)) / (1 - t) ** 2; return d > 0 ? 1 - v : v; }
       return 1 - ((d - 1) * Math.exp(d) + 1) / Math.expm1(d) ** 2;
@@ -1254,9 +1273,17 @@ export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOpt
   const ovl = (d: number): number => {
     if (Number.isNaN(d)) return NaN;
     if (fit.link === "logit" || fit.link === "probit") return 2 * L.cdf(-Math.abs(d) / 2);
+    // the integral misses the narrow overlap of a large shift: the two densities cross once, at c, so the overlap is
+    // F(c - a) + 1 - F(c) with a = |d| (c from f(c) = f(c - a) of the two Gumbels)
+    if (Math.abs(d) > 8) {
+      const a = Math.abs(d), c = fit.link === "cloglog" ? Math.log(a / -Math.expm1(-a)) : a + Math.log(-Math.expm1(-a)) - Math.log(a);
+      return L.cdf(c - a) + L.sf(c);
+    }
     return integrate((z) => Math.min(L.pdf(z), L.pdf(z - d)), -Infinity, Infinity).value;
   };
-  return shift.map(([a, b]) => {
+  // PI, AUC and OVL describe the two distributions: of the shift itself, not of the shift less mu
+  return shift.map((ci, i) => {
+    const [a, b] = ci.map((v) => v + fit.mu[i]!);
     if (what === "OVL") {
       const lo = a! <= 0 && b! >= 0 ? 1 : Math.max(ovl(a!), ovl(b!));
       return [Math.min(ovl(a!), ovl(b!)), lo];
@@ -1415,7 +1442,7 @@ export interface PowerFree1wayOptions extends Free1wayDesign {
  * computed exactly from the design's class probabilities (the steps of each block profiled out), where R approximates
  * that information by `nsim` simulated data sets: R's values vary with the seed by about 1 % and approach rStats.js's as
  * nsim grows. Two groups: the normal approximation with ncp (delta - mu) sqrt(I); more groups: the noncentral
- * chi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n reaching the power.
+ * chi-squared with ncp (delta - mu)' I (delta - mu). Solving for n gives the smallest integer n (with integer group sizes n * strataRatio * allocRatio) reaching the power.
  *
  * @example
  * ```ts
@@ -1472,15 +1499,21 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
     // the expected counts of every class and group, as the weights of a block's table
     const d = [0, ...delta];
     const blocks: Block[] = [], thetas: number[][] = [];
-    probs!.forEach((p, b) => {
+    probs!.forEach((p0, b) => {
+      // a class of probability 0 is never observed, whatever the shift: the design is that without it (its two equal
+      // steps were two free parameters, or an infinite one: the power too low, or NaN)
+      const p = p0.filter((v) => v > 0);
       const cum: number[] = [];
       p.reduce((a, v, j) => { if (j < p.length - 1) cum.push(a + v); return a + v; }, 0);
       const th = cum.map((c) => L.q(c));
-      const ev = p.map((_, j) => Array.from({ length: K }, (_, k) => {
+      // (a block of one class carries no information on the shifts)
+      if (th.length === 0) return;
+      const classes = Array.from({ length: th.length + 1 }, (_, j) => j);
+      const ev = classes.map((j) => Array.from({ length: K }, (_, k) => {
         const up = j < th.length ? L.cdf(th[j]! - d[k]!) : 1, lo = j > 0 ? L.cdf(th[j - 1]! - d[k]!) : 0;
         return sizes[b]![k]! * (up - lo);
       }));
-      blocks.push({ ev, ce: p.map(() => new Array<number>(K).fill(0)), nth: th.length });
+      blocks.push({ ev, ce: classes.map(() => new Array<number>(K).fill(0)), nth: th.length });
       thetas.push(th);
     });
     const I = profileInfo(blocks, K, L, { delta: [...delta], thetas, ll: 0 }).info;
@@ -1506,10 +1539,18 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
     const target = options.power;
     if (!(target > alpha && target < 1)) throw new RangeError("'power' must be in (sig.level, 1)");
     // the smallest integer n with power >= target: doubling, then bisection
+    // only the n whose group sizes n * strataRatio * allocRatio are integers: the multiples of the smallest such n
+    // (an allocRatio of 0.5 stopped the search at an odd n)
+    const ratios = [options.allocRatio ?? 1, options.strataRatio ?? 1].map((v) => (typeof v === "number" ? [v] : Array.from(v)));
+    const whole = (m: number): boolean => ratios[1]!.concat(1).every((s0) => ratios[0]!.concat(1).every((a) => Math.abs(m * s0 * a - Math.round(m * s0 * a)) < 1e-9));
+    let step = 1;
+    while (step < 1000 && !whole(step)) step++;
+    if (!whole(step)) step = 1;
+    const at = (m: number): number => powerAt(m * step, delta0);
     let lo = 1, hi = 2;
-    while (powerAt(hi, delta0) < target) { lo = hi; hi *= 2; if (hi > 1e7) throw new RangeError("the power cannot be reached"); }
-    while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (powerAt(mid, delta0) >= target) hi = mid; else lo = mid; }
-    const nn = powerAt(lo, delta0) >= target ? lo : hi;
+    while (at(hi) < target) { lo = hi; hi *= 2; if (hi > 1e7) throw new RangeError("the power cannot be reached"); }
+    while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (at(mid) >= target) hi = mid; else lo = mid; }
+    const nn = (at(lo) >= target ? lo : hi) * step;
     return { n: nn, delta: delta0, mu: muOf(options.mu, delta0.length), sigLevel: alpha, power: powerAt(nn, delta0), alternative: alt, link , warnings: [] };
   }
   if (delta0 === undefined) {

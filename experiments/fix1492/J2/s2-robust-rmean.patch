@@ -1,0 +1,185 @@
+diff --git a/src/models/survival.ts b/src/models/survival.ts
+index 4db13e8e8..180cafb17 100644
+--- a/src/models/survival.ts
++++ b/src/models/survival.ts
+@@ -204,7 +204,10 @@ export interface SurvfitResult extends NaActionResult {
+   events: number[];
+   /** Restricted mean survival time per stratum (NaN when rmean is "none"). */
+   rmean: number[];
+-  /** Standard error of `rmean` per stratum (NaN when rmean is "none"). */
++  /**
++   * Standard error of `rmean` per stratum (NaN when rmean is "none"): Greenwood's, or for a robust curve the
++   * infinitesimal jackknife with the same subjects as `stdErr`.
++   */
+   seRmean: number[];
+   /** Per stratum: median, lower median limit, upper median limit. */
+   median: number[][];
+@@ -917,13 +920,59 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
+         wideSumAdd(suf,scaleEndpoints?sAt[k]!*(pts[k+1]!-pts[k]!):sAt[k]!*((pts[k+1]!-pts[k]!)/timeScale),pts.length+1);
+         fromEnd[k]=wideSumValue(suf);
+       }
+-      for(let q=0,k=0;q<eventRows.length;q++){const ev=eventRows[q]!;if(ev.t>tau||ev.n<=ev.d)continue;
++      // (areaFrom[q]: the area from the q-th event time to tau, for the event times up to tau, divided by timeScale)
++      const areaFrom:number[]=[];
++      for(let q=0,k=0;q<eventRows.length&&eventRows[q]!.t<=tau;q++){
+         while(k+1<pts.length&&pts[k]!<keys[q]!) k++;
+-        const A=fromEnd[k]!;
++        areaFrom.push(fromEnd[k]!);
++      }
++      for(let q=0;!robust&&q<areaFrom.length;q++){const ev=eventRows[q]!;if(ev.n<=ev.d)continue;
++        const A=areaFrom[q]!;
+         // (one factor at a time where n(n - d) over- or underflows: case weights near 1e200 or 1e-200)
+         const den=ev.n*(ev.n-ev.d);
+         wideSumAdd(varianceSum,den>=2**-1022&&den<Infinity&&Number.isFinite(A*A*ev.d)?A*A*ev.d/den:(A/ev.n)*(ev.d/(ev.n-ev.d))*A,eventRows.length+1);
+       }
++      // A robust curve: the infinitesimal jackknife of the area, as its standard error at each time (1.49.2; the
++      // Greenwood sum above was kept, which is not robust and shrinks with a common factor of the weights). A subject's
++      // influence on the area is the sum over the event times up to tau of the step its influence on log S (stype 1) or
++      // on -H (stype 2) takes there, times the area from that time on
++      if(robust){
++        // the step at the q-th event time of a row or subject at risk there with `event` events (weighted for a subject
++        // of varying weights, whose `atRisk` is its weight at risk)
++        const stepOf=(q:number):((event:number,atRisk:number)=>number)=>{
++          const ev=eventRows[q]!, h=ev.d/ev.n, A=areaFrom[q]!;
++          if(stype===1) return h<1?(event,atRisk)=>-(event-atRisk*h)/((1-h)*ev.n)*A:()=>0;
++          if(ctype===1) return (event,atRisk)=>-(event-atRisk*h)/ev.n*A;
++          let fd=0,fn=0;
++          for(let k=0;k<ev.e;k++){const a=ev.d/ev.e,den=ev.n-k*a;fd+=(den+ k*a)/(ev.e*den*den);fn-=a/(den*den);}
++          return (event,atRisk)=>-(fd*event+fn*atRisk)*A;
++        };
++        const steps=areaFrom.map((_,q)=>stepOf(q));
++        const add=(influence:number)=>wideSumAdd(varianceSum,influence*influence,robustSubjects.length+1);
++        if(commonRisk){
++          // right-censored rows without id share the steps of the times before their own (O(n + m))
++          const before=[0];
++          for(const step of steps) before.push(before[before.length-1]!+step(0,1));
++          for(let r=0,q=0;r<rows.length;r++){
++            const row=rows[r]!;
++            while(q<steps.length&&eventRows[q]!.t<row.time) q++;
++            add(row.weight*(before[q]!+(q<steps.length&&eventRows[q]!.t===row.time?steps[q]!(row.event?1:0,1):0)));
++          }
++        } else for(const subject of robustSubjects){
++          const ownRows=subjectRows?.get(subject.id), own=ownRows??[subject], weighted=ownRows!==undefined&&varying!.has(subject.id);
++          let influence=0;
++          for(let q=0;q<steps.length;q++){
++            const t=eventRows[q]!.t;
++            let atRisk=0,event=0;
++            for(const row of own){
++              if(row.start<t&&row.time>=t) atRisk=weighted?atRisk+row.weight:1;
++              if(row.time===t&&row.event) event=weighted?event+row.weight:1;
++            }
++            influence+=steps[q]!(event,atRisk);
++          }
++          add(subject.weight*influence);
++        }
++      }
+     }
+     const varianceScaled=wideSumValue(varianceSum);
+     const meanValue=noMean?NaN:area, meanSe=noMean?NaN:Math.sqrt(varianceScaled)*timeScale;
+diff --git a/test/fix1492-review-surv-s2.test.ts b/test/fix1492-review-surv-s2.test.ts
+new file mode 100644
+index 000000000..39debe6c7
+--- /dev/null
++++ b/test/fix1492-review-surv-s2.test.ts
+@@ -0,0 +1,101 @@
++// 1.49.2, third reading: S2, seRmean of a robust curve (experiments/fix1492/J2).
++import { describe, expect, it } from "vitest";
++import { survfit, type SurvfitOptions } from "../src/models/survival.js";
++
++/** A small multiplicative generator: the data of a case is the same in every run. */
++const uniform = (seed: number): (() => number) => {
++  let s = seed;
++  return () => (s = (s * 48271) % 2147483647) / 2147483647;
++};
++
++describe("S2: seRmean of a robust curve", () => {
++  const time = [1, 2, 3, 4, 5, 6, 7, 8],
++    status = [1, 0, 1, 1, 0, 1, 1, 0],
++    w = [1.5, 0.7, 2.2, 1.1, 0.9, 1.3, 2.5, 0.8];
++
++  it("does not depend on a common factor of the weights", () => {
++    const at = (k: number) => survfit(time, status, { weights: w.map((v) => v * k), robust: true }).seRmean[0]!;
++    expect(at(10) / at(1)).toBeCloseTo(1, 12);
++    expect(at(100) / at(1)).toBeCloseTo(1, 12);
++  });
++
++  // the infinitesimal jackknife by numerical derivatives: the sum over the subjects of (d rmean / d their factor)^2,
++  // their factor multiplying the weights of all their rows
++  const jackknife = (options: SurvfitOptions, t: number[], s: number[], weights: number[], id: number[]) => {
++    const h = 1e-6;
++    let v = 0;
++    for (const who of new Set(id)) {
++      const at = (f: number) =>
++        survfit(t, s, { ...options, weights: weights.map((x, i) => (id[i] === who ? x * f : x)) }).rmean[0]!;
++      v += ((at(1 + h) - at(1 - h)) / (2 * h)) ** 2;
++    }
++    return Math.sqrt(v);
++  };
++  const u = uniform(3),
++    n = 24,
++    t = Array.from({ length: n }, () => 1 + Math.floor(8 * u())),
++    s = t.map(() => (u() < 0.7 ? 1 : 0)),
++    weights = t.map(() => 0.5 + 2 * u()),
++    each = t.map((_, i) => i);
++
++  it.each([
++    [1, 1, "common" as const],
++    [1, 1, 5.5],
++    [2, 1, "common" as const],
++  ])("is the jackknife (ctype %i, stype %i, rmean %s)", (ctype, stype, rmean) => {
++    const options = { robust: true, ctype: ctype as 1 | 2, stype: stype as 1 | 2, rmean };
++    const fit = survfit(t, s, { ...options, weights });
++    expect(fit.seRmean[0]! / jackknife(options, t, s, weights, each)).toBeCloseTo(1, 6);
++  });
++
++  it("is the jackknife with stype 2 and integer weights", () => {
++    for (const ctype of [1, 2] as const) {
++      const w2 = t.map((_, i) => 1 + (i % 3)),
++        fit = survfit(t, s, { robust: true, ctype, stype: 2, weights: w2 });
++      // the same subjects with their integer weights, the derivative taken without the option that refuses fractions
++      const at = (x: number[]) => {
++        let area = 0, last = 0, S = 1;
++        const times = [...new Set(t)].sort((a, b) => a - b);
++        for (const tk of times) {
++          area += S * (tk - last);
++          last = tk;
++          const nRisk = x.reduce((a, v, i) => a + (t[i]! >= tk ? v : 0), 0),
++            d = x.reduce((a, v, i) => a + (t[i]! === tk && s[i] ? v : 0), 0),
++            e = t.filter((v, i) => v === tk && s[i]).length;
++          let inc = 0;
++          if (d > 0) {
++            if (ctype === 1) inc = d / nRisk;
++            else for (let k = 0; k < e; k++) inc += d / e / (nRisk - (k * d) / e);
++          }
++          S *= Math.exp(-inc);
++        }
++        return area;
++      };
++      expect(at(w2) / fit.rmean[0]!).toBeCloseTo(1, 10);
++      let v = 0;
++      w2.forEach((x, i) => {
++        const h = 1e-6, plus = w2.slice(), minus = w2.slice();
++        plus[i] = x * (1 + h);
++        minus[i] = x * (1 - h);
++        v += ((at(plus) - at(minus)) / (2 * h)) ** 2;
++      });
++      expect(fit.seRmean[0]! / Math.sqrt(v)).toBeCloseTo(1, 6);
++    }
++  });
++
++  it("is the jackknife over ids with several rows and weights that change", () => {
++    const id: number[] = [], start: number[] = [], stop: number[] = [], event: number[] = [], wt: number[] = [];
++    const g = uniform(9);
++    for (let i = 0; i < 15; i++) {
++      const cut = 1 + Math.floor(4 * g()), end = cut + 1 + Math.floor(5 * g());
++      id.push(i, i);
++      start.push(0, cut);
++      stop.push(cut, end);
++      event.push(0, g() < 0.7 ? 1 : 0);
++      wt.push(0.5 + g(), 0.5 + g());
++    }
++    const options = { robust: true, start, id };
++    const fit = survfit(stop, event, { ...options, weights: wt });
++    expect(fit.seRmean[0]! / jackknife(options, stop, event, wt, id)).toBeCloseTo(1, 6);
++  });
++});

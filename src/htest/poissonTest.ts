@@ -43,7 +43,11 @@ export interface PoissonTestOptions {
  * @category Hypothesis tests
  */
 export interface PoissonTestResult extends HTest {
-  /** Time base (one sample) or expected first count under the null hypothesis (two samples). */
+  /**
+   * Time base (one sample); for two samples R's "expected count1", `n r T1 / (T1 + r T2)` with the total count n. It is the
+   * expected first count under the null hypothesis for `r` 1 only: for a rate ratio r that is `n r T1 / (r T1 + T2)`, whose
+   * probability the p-value uses.
+   */
   parameter: number;
   confInt: [number, number];
   confLevel: number;
@@ -210,7 +214,8 @@ export function poissonTest(x: number | readonly number[], options: PoissonTestO
       alternative,
       statistic: x1,
       statisticName: "count1",
-      // R reports sum(x) r T1 / (T1 + r T2) here (r on the other time base than in the binomial probability)
+      // R reports sum(x) r T1 / (T1 + r T2) here (r on the other time base than in the binomial probability; so in R 4.6.2,
+      // experiments/fix1492/J5/01-htest6.txt): not the expected count under a ratio r other than 1
       parameter: expectedCount1(n, r, T1, T2),
       parameterName: "expected count1",
       pValue: b.pValue,

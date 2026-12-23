@@ -573,6 +573,19 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   return withFormula(Pall.info, reported("rmaGlmm", attachUsage(res, studyUsage(Pall0.kInput, Pall0.idx, "study", () => "table", "invalidValue"))));
 }
 
+/** The root of a decreasing function, by doubling a bracket from [-1, 1] and bisection. */
+function rootOfDecreasing(f: (u: number) => number): number {
+  let lo = -1, hi = 1;
+  while (lo > -2000 && !(f(lo) > 0)) lo *= 2;
+  while (hi < 2000 && !(f(hi) < 0)) hi *= 2;
+  for (let it = 0; it < 100; it++) {
+    const mid = (lo + hi) / 2;
+    if (mid === lo || mid === hi) break;
+    if (f(mid) > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
 /** CM.EL for OR: the conditional likelihood (noncentral hypergeometric), with a normal random effect for ML. */
 function fitCmEl(P: Prepared, method: "ML" | "EE") {
   const { k, X } = P, p = X[0]!.length;
@@ -620,8 +633,11 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   for (let i = 0; i < k; i++) {
     const t = T[i]!;
     if (t.x === t.lo || t.x === t.hi) { th.push(0); wt.push(0); continue; }
-    let u = 0;
-    for (let it = 0; it < 200; it++) { const dd = logDensity(t, u); const step = dd.d1 / -dd.d2; u += step; if (Math.abs(step) <= 1e-15 * Math.max(1, Math.abs(u))) break; }
+    let u = 0, converged = false;
+    for (let it = 0; it < 200 && !converged; it++) { const dd = logDensity(t, u); const step = dd.d1 / -dd.d2; u += step; converged = Number.isFinite(u) && Math.abs(step) <= 1e-15 * Math.max(1, Math.abs(u)); }
+    // Newton's full step from 0 overshoots and overflows where the odds ratio is large and the events of one group
+    // rare: the root of the score (which decreases in u) is then bracketed and bisected
+    if (!converged) u = rootOfDecreasing((v) => logDensity(t, v).d1);
     const dd = logDensity(t, u);
     satLl += dd.ll; th.push(u); wt.push(-dd.d2);
   }
@@ -652,6 +668,25 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
   } else if (from !== undefined && Math.abs(par[p]!) > 8) {
     const again = bfgs(from).par.slice(), v = negll(again);
     if (v < best) par = again;
+  }
+  // with moderators far from 0 or of a large unit the coordinates of (beta, tau) are badly conditioned and BFGS stops
+  // short (the slope depended on the moderator's origin by 0.07 standard errors): the maximum is sought again for the
+  // columns centred and scaled, and taken where it is higher
+  const one = X[0]!.map((_, j) => X.every((r) => r[j] === 1)).indexOf(true);
+  if (one >= 0 && p > 1) {
+    const mean = X[0]!.map((_, j) => (j === one ? 0 : X.reduce((s, r) => s + r[j]!, 0) / k));
+    const sd = X[0]!.map((_, j) => (j === one ? 1 : Math.hypot(...X.map((r) => r[j]! - mean[j]!)) / Math.sqrt(k) || 1));
+    // gamma (the coefficients of the centred and scaled columns, then tau) to (beta, tau) and back
+    const toBeta = (g: number[]): number[] =>
+      g.map((v, j) => (j === p ? v : j === one ? v - g.reduce((s, x, q) => s + (q === one || q === p ? 0 : (mean[q]! / sd[q]!) * x), 0) : v / sd[j]!));
+    const toGamma = (b: number[]): number[] =>
+      b.map((v, j) => (j === p ? v : j === one ? v + b.reduce((s, x, q) => s + (q === one || q === p ? 0 : mean[q]! * x), 0) : v * sd[j]!));
+    let g = toGamma(par);
+    for (let round = 0; round < 3; round++) {
+      g = unreported(() => optim(g, (x) => negll(toBeta(x)), { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } })).par.slice();
+    }
+    const again = toBeta(g), before = negll(par);
+    if (negll(again) < before - 1e-8 * Math.max(1, Math.abs(before))) par = again;
   }
   // compare with tau = 0 (the boundary)
   const atZero = [...ee.beta, 0];

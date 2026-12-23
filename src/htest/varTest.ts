@@ -177,7 +177,8 @@ export interface BartlettTestResult extends Omit<HTest, "alternative"> {
 }
 
 /**
- * Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`.
+ * Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`. When every
+ * group is constant the statistic and the p-value are `NaN`, with a warning.
  * Takes a list of samples. `NaN` and infinite values are dropped, as in R.
  *
  * @param groups The samples (at least two), each with at least two finite values.
@@ -251,6 +252,9 @@ export function bartlettTest(x: readonly Sample[] | string, data?: DataFrame, op
     const logPooled = peak + Math.log(terms.reduce((a, t) => a + Math.exp(t - peak), 0)) - Math.log(N);
     logRatio = N * logPooled - logs.reduce((a, l, i) => a + n[i]! * l, 0);
   }
+  // (0/0: every variance is 0)
+  const constant = v.every((vi) => vi === 0) || samples.every((g) => g.every((u) => u === g[0]));
+  if (constant) logRatio = NaN;
   const statistic = logRatio / (1 + (sumInv - 1 / N) / (3 * (k - 1)));
   const df = k - 1;
   return attachUsage({
@@ -260,6 +264,6 @@ export function bartlettTest(x: readonly Sample[] | string, data?: DataFrame, op
     parameter: df,
     parameterName: "df",
     pValue: pgamma1(statistic, df / 2, 2, false, false),
-    warnings: [],
+    warnings: constant ? ["every group is constant: the variances are all 0 and their test is not defined"] : [],
   }, usage);
 }

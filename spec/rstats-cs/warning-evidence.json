@@ -2443,7 +2443,8 @@
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
         "models.lm.complete-loss-accuracy-modulus",
-        "models.splines.outside-boundary-knots"
+        "models.splines.outside-boundary-knots",
+        "models.warning.prefixed"
       ],
       "runtime": [],
       "noWarnings": false
@@ -7826,7 +7827,8 @@
     },
     "pairwisePropTest": {
       "static": [
-        "htest.chisq.approximation-may-be-incorrect"
+        "htest.chisq.approximation-may-be-incorrect",
+        "models.warning.prefixed"
       ],
       "runtime": [
         "htest.chisq.approximation-may-be-incorrect"
@@ -11335,9 +11337,11 @@
       "noWarnings": false
     },
     "TukeyHSD": {
-      "static": [],
+      "static": [
+        "models.warning.prefixed"
+      ],
       "runtime": [],
-      "noWarnings": true
+      "noWarnings": false
     },
     "tukeySmooth": {
       "static": [],

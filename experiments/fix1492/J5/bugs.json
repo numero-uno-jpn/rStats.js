@@ -1,0 +1,122 @@
+[
+ {
+  "item": "htest2.H2-1",
+  "severity": "high",
+  "area": "htest",
+  "en": "tTOST, tsumTOST: the interval of Glass's delta excluded its estimate for unequal SDs"
+ },
+ {
+  "item": "htest2.H2-2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "tTOST, tsumTOST: the paired Glass's delta interval ignored the correlation of the pairs"
+ },
+ {
+  "item": "htest2.H2-3",
+  "severity": "high",
+  "area": "htest",
+  "en": "wilcoxTest, pairwiseWilcoxTest, wilcoxTOST: differences equal up to rounding were not ties, so p depended on the unit of the data"
+ },
+ {
+  "item": "htest2.H2-4",
+  "severity": "medium",
+  "area": "htest",
+  "en": "tTest, tost, tTOST, logTOST, cohensD: paired differences constant up to rounding were not recognised"
+ },
+ {
+  "item": "htest2.H2-5",
+  "severity": "medium",
+  "area": "htest",
+  "en": "pearsonTest: values equal to the mean changed their class with the unit of the data"
+ },
+ {
+  "item": "htest2.H2-6",
+  "severity": "medium",
+  "area": "htest",
+  "en": "bootTTOST: resamples with the observed statistic were counted by rounding"
+ },
+ {
+  "item": "htest2.H2-7",
+  "severity": "low",
+  "area": "htest",
+  "en": "leveneTest: F from rounding noise where all deviations of a group are equal"
+ },
+ {
+  "item": "htest2.H2-8",
+  "severity": "low",
+  "area": "htest",
+  "en": "shapiroTest: W lost digits for data far from 0"
+ },
+ {
+  "item": "htest2.H2-9",
+  "severity": "low",
+  "area": "htest",
+  "en": "bartlettTest, TukeyHSD: no warning when every group is constant"
+ },
+ {
+  "item": "htest2.H2-10",
+  "severity": "low",
+  "area": "htest",
+  "en": "ansariTest: the exact interval depended on the unit where ratios are equal up to rounding"
+ },
+ {
+  "item": "htest6.H1",
+  "severity": "high",
+  "area": "htest",
+  "en": "flignerTest: p = 0 when all absolute deviations are equal; now NaN"
+ },
+ {
+  "item": "htest6.H2",
+  "severity": "high",
+  "area": "htest",
+  "en": "flignerTest: deviations equal up to rounding were not ties"
+ },
+ {
+  "item": "htest6.H3",
+  "severity": "high",
+  "area": "htest",
+  "en": "quadeTest: ranges equal up to rounding were not ties"
+ },
+ {
+  "item": "htest6.H4",
+  "severity": "medium",
+  "area": "htest",
+  "en": "shirleyWilliamsTest: permutations with the observed statistic were not all counted"
+ },
+ {
+  "item": "htest6.H6",
+  "severity": "medium",
+  "area": "htest",
+  "en": "dunnTest: chi2 counted rows with a missing label as a group"
+ },
+ {
+  "item": "htest6.H8",
+  "severity": "medium",
+  "area": "htest",
+  "en": "chisqTest: a simulated p-value for an undefined statistic"
+ },
+ {
+  "item": "htest6.H9",
+  "severity": "medium",
+  "area": "htest",
+  "en": "pairwisePropTest: one undefined pair stopped the whole table"
+ },
+ {
+  "item": "htest6.H10",
+  "severity": "low",
+  "area": "htest",
+  "en": "propTest: the continuity correction exceeded the distance for two groups with given p"
+ },
+ {
+  "item": "htest6.H11",
+  "severity": "low",
+  "area": "htest",
+  "en": "frdAllPairsConoverTest, frdManyOneNemenyiTest, pageTest: typed-array labels were refused"
+ },
+ {
+  "item": "htest6.H12",
+  "severity": "low",
+  "area": "htest",
+  "en": "jonckheereTest: the empty label was an error beside levels"
+ }
+]

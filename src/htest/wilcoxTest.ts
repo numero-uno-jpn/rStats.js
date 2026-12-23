@@ -22,6 +22,9 @@
 // - correct: 0..3 (0 as true) adds that many Edgeworth terms to the continuity-corrected normal approximation of the
 //   p-value, without ties and zeros only (Fellingham and Stoker 1964 for the signed rank, Fix and Hodges 1955 for the
 //   rank sum statistic)
+// - Values computed from the data (x - y, x - mu, x - shift) that differ only by the rounding of the subtraction are ties
+//   (1.49.2; src/internal/roundingTies.ts), so that the ranks do not depend on the unit of the data; R ranks the
+//   computed values as they are (digitsRank: Infinity)
 // - Only NaN is removed (R's documentation says non-finite values are removed, but in fact Inf is kept and ranked)
 // - For the one-sample normal-approximation interval, α is doubled repeatedly until the requested confidence level is reached
 //   (only for alternative = "less" is reachability judged with the α/2 quantile; R's behaviour kept as is).
@@ -46,6 +49,7 @@ import type { DataFrame } from "../models/modelFrame.js";
 import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, midpoint, minOf } from "../internal/extremes.js";
+import { dataError, minus, minusPaired, type Rounded, subtractionError, tieMagnitudes, tieRounded, ulpOf } from "../internal/roundingTies.js";
 import {
   lowerTail,
   MAX_SCORE_TABLE,
@@ -115,7 +119,12 @@ export interface WilcoxTestOptions extends TestNaActionOptions, FormulaGroupLeve
   /**
    * R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked
    * (the shifted differences, at every shift of the interval's search too), so that values equal to that precision tie.
-   * Default `Infinity` (no rounding). A number below 1 means 1; a non-integer is rounded; `NaN` means no rounding.
+   * A number below 1 means 1; a non-integer is rounded.
+   *
+   * Without it, differences (`x - y`, `x - mu`) that differ only by floating-point rounding are ties, and a difference
+   * that is 0 up to rounding is 0: the result does not depend on the unit of the data (36.5 − 36.3 ties with
+   * 36.8 − 36.6, as 365 − 363 with 368 − 366). `Infinity` ranks the computed differences as they are, as R does by
+   * default.
    */
   digitsRank?: number;
 }
@@ -143,7 +152,8 @@ export interface WilcoxTestResult extends HTest {
  * confidence level it achieves. Only `NaN` is dropped; infinite values are kept and ranked (as
  * R actually does). The conditional interval follows R-devel (r91087, PR#19404: the tails are those of the
  * original data's null distribution; R 4.6.2 differs). Where R 4.6.2 is wrong, see also small
- * two-sided normal p-values, docs/differences-from-r.md.
+ * two-sided normal p-values, docs/differences-from-r.md. Differences equal up to floating-point rounding are ties
+ * (R ranks them as computed: give `digitsRank: Infinity` for its values).
  *
  * @param x Sample.
  * @param y Second sample for a two-sample or paired test. May be omitted, and the options
@@ -233,6 +243,8 @@ export function wilcoxTest(
   // the observations used and left out (dataUsage, 1.46.0); the differences of 0 that the signed rank test leaves out
   // of its ranks are counted as used (they are part of the method, as in R's n of the statistic's range they are not)
   const usage = paired ? new Usage("pair", x.length) : ys === undefined ? new Usage("row", x.length) : Usage.ofSamples("row", { x: x.length, y: ys.length });
+  // the error bounds of xs and yv where they are not those of data as given (roundingTies.ts)
+  let differenceErrors: number[] | undefined;
   if (paired) {
     const xa = Array.from(x);
     const ya = Array.from(ys!);
@@ -241,7 +253,9 @@ export function wilcoxTest(
     xa.forEach((v, i) => {
       if (!usage.has(i) && Number.isNaN(v - ya[i]!)) { usage.drop(i, "nonFinite", "x"); usage.drop(i, "nonFinite", "y"); }
     });
-    xs = dropNaN(a.map((v, i) => v - b[i]!));
+    const d = minusPaired(a, b);
+    xs = dropNaN(d.value);
+    differenceErrors = d.error.filter((_, i) => !Number.isNaN(d.value[i]!));
   } else {
     xs = dropNaN(Array.from(x), ys === undefined ? usage : usage.sample("x"), "x");
     if (ys !== undefined) yv = dropNaN(Array.from(ys), usage.sample("y"), "y");
@@ -253,16 +267,21 @@ export function wilcoxTest(
   const ctx: Context = {
     alternative,
     mu,
+    // digitsRank given (Infinity too): the values are ranked as computed, or rounded to its digits
+    errors: options.digitsRank !== undefined ? undefined : {
+      x: differenceErrors ?? xs.map(dataError),
+      y: yv?.map(dataError),
+      mu: muError ?? dataError(mu),
+      computed: paired,
+    },
     correct,
     confInt,
     confLevel,
     tolRoot,
     warnings: new Warnings(),
   };
-  // R: signif(digits.rank) with digits below 1 taken as 1 and a fraction rounded; NA ranks the values as they are
-  const dg = naNumber(options.digitsRank) ?? Infinity;
   const savedDigits = digitsRank;
-  const digits = Number.isNaN(dg) ? Infinity : dg === Infinity ? dg : Math.max(1, Math.round(dg));
+  const digits = rankDigits(options.digitsRank);
   // (R's exact interval with ties under digits.rank picks its end points by a rule that experiments/w148/b2/08 did not
   // find: one-sample 1.7903 where the ranks of the rounded values and those of the data give 1.79005 and 1.79015)
   if (digits !== Infinity && confInt && (exact ?? (yv === undefined ? xs.length < 50 : xs.length < 50 && yv.length < 50)) !== false) {
@@ -276,19 +295,39 @@ export function wilcoxTest(
   }
 }
 
+/** R's signif(digits.rank): digits below 1 taken as 1 and a fraction rounded; NA (and undefined) do not round */
+export function rankDigits(digitsRank: number | undefined): number {
+  const dg = naNumber(digitsRank) ?? Infinity;
+  return Number.isNaN(dg) ? Infinity : dg === Infinity ? dg : Math.max(1, Math.round(dg));
+}
+
 /** digitsRank of the call being computed (set by wilcoxTest, reset after it) */
 let digitsRank = Infinity;
 
+/** The error bound of `mu` for the call being computed, where it is not a number as given ({@link withMuError}) */
+let muError: number | undefined;
+
+/** f(), with `error` as the bound of the rounding error of the `mu` of its wilcoxTest calls (a computed mu + bound) */
+export function withMuError<T>(error: number, f: () => T): T {
+  const saved = muError;
+  muError = error;
+  try {
+    return f();
+  } finally {
+    muError = saved;
+  }
+}
+
 /**
- * R's signif(v, digitsRank): the value scaled to digitsRank digits before the point is rounded half to even, as R's
+ * R's signif(v, digits): the value scaled to `digits` digits before the point is rounded half to even, as R's
  * outputs show (signif(c(0.5, 1.5, 2.5, 3.5, 0.15, 0.25, 0.35, -2.5), 1) is 0.5 2 2 4 0.2 0.2 0.4 -2, signif(0.125, 2)
  * 0.12, signif(1234568.5, 7) 1234568: experiments/w148/p9/01-review-s1-s3.txt). JavaScript's toPrecision rounds the
  * binary value's decimal expansion half away from zero ((2.5).toPrecision(1) "3", (0.15).toPrecision(1) "0.1"), which
  * changed ranks of such values (1.48.0's review S1)
  */
-function signifRank(v: number): number {
-  if (v === 0 || !Number.isFinite(v) || digitsRank > 21) return v;
-  const p = digitsRank - 1 - Math.floor(Math.log10(Math.abs(v)));
+export function signifRank(v: number, digits: number): number {
+  if (v === 0 || !Number.isFinite(v) || digits > 21) return v;
+  const p = digits - 1 - Math.floor(Math.log10(Math.abs(v)));
   const halfEven = (t: number): number => {
     const f = Math.floor(t);
     const d = t - f;
@@ -309,12 +348,23 @@ function rank(v: readonly number[]): number[] {
 
 /** {@link rank} with the sizes of the groups of ties, in ascending order */
 function ranked(v: readonly number[]): { ranks: number[]; ties: number[] } {
-  return rankAndTies(digitsRank === Infinity ? v : v.map(signifRank));
+  return rankAndTies(digitsRank === Infinity ? v : v.map((u) => signifRank(u, digitsRank)));
+}
+
+/** The rounding error bounds of the samples (roundingTies.ts) */
+interface Errors {
+  x: number[];
+  y: number[] | undefined;
+  mu: number;
+  /** x holds differences computed from paired data (else it is data as given) */
+  computed: boolean;
 }
 
 interface Context {
   alternative: Alternative;
   mu: number;
+  /** The error bounds by which computed values tie; undefined where they are ranked as computed (digitsRank given) */
+  errors: Errors | undefined;
   /** R 4.6's correct as a number: -1 none, 0 the continuity correction, 1..3 that plus as many Edgeworth terms */
   correct: number;
   confInt: boolean;
@@ -433,6 +483,23 @@ function checkedCost(cost: { steps: number; size: number }, what: string): numbe
 
 // ---- One-sample / paired (signed rank test) ----
 
+/**
+ * The signed rank test's values e = x - t (or their halves, scale 1/2) with the ties and zeros up to rounding made
+ * exact; tError is the error bound of t. Data as given and t = 0 are no computed values and stay as they are
+ */
+function resolved(e: number[], x: readonly number[], t: number, tError: number, ctx: Context, scale = 1): number[] {
+  const { errors } = ctx;
+  if (errors === undefined || (!errors.computed && t === 0 && tError === 0)) return e;
+  return tieMagnitudes({ value: e, error: e.map((_, i) => scale * (errors.x[i]! + tError + subtractionError(x[i]!, t))) });
+}
+
+/** The pooled values of the rank sum test, e = x - t before y, with the ties up to rounding made exact */
+function resolvedPooled(e: readonly number[], x: readonly number[], y: readonly number[], t: number, tError: number, errors: Errors | undefined): number[] {
+  const value = [...e, ...y];
+  if (errors === undefined || (t === 0 && tError === 0)) return value;
+  return tieRounded({ value, error: [...e.map((_, i) => errors.x[i]! + tError + subtractionError(x[i]!, t)), ...errors.y!] });
+}
+
 /** Signed rank statistic of x - d (zeros removed): [V, V - expectation, standard deviation, whether there are ties] */
 function signedRankStat(x: readonly number[]): [number, number, number, boolean] {
   const n = x.length;
@@ -452,12 +519,7 @@ function signedRank(
   ctx: Context,
 ): WilcoxTestResult {
   const { alternative, mu } = ctx;
-  let x = x0.map((v) => v - mu);
-  // A finite observation whose difference from mu overflows: the differences in half units (x / 2 - mu / 2). Then
-  // abs(mu) >= 2^970, so each half difference is exactly half the rounded difference (a subnormal x / 2 rounds far
-  // below the spacing of mu / 2) and the ranks, signs and zeros are those of the differences
-  const halved = x.some((v, i) => !Number.isFinite(v) && Number.isFinite(x0[i]!));
-  if (halved) x = x0.map((v) => v / 2 - mu / 2);
+  const x = shiftedValues(x0, mu, ctx.errors?.mu ?? 0, ctx);
   const zeroes = x.some((v) => v === 0);
   // R 4.6 counts the zeros in the switch to the normal approximation
   const exact = exactOpt ?? x.length < 50;
@@ -551,6 +613,31 @@ function checkTolRoot(tol: number): void {
   if (!(tol > 0 && tol < Infinity)) throw new RangeError("tolRoot must be a positive finite number");
 }
 
+/**
+ * The value at an end of an interval's search: as computed (R's, which its steps follow), unless its sign is not that
+ * with the ties up to rounding, which decides whether the root lies inside
+ */
+const startValue = (computed: number, tied: number): number => (Math.sign(computed) === Math.sign(tied) ? computed : tied);
+
+/** Values in ascending order with the bounds of their rounding errors, without the NaN */
+function sortedRounded(v: Rounded): Rounded {
+  const order = v.value.map((_, i) => i).filter((i) => !Number.isNaN(v.value[i]!)).sort((i, j) => v.value[i]! - v.value[j]! || i - j);
+  return { value: order.map((i) => v.value[i]!), error: order.map((i) => v.error[i]!) };
+}
+
+/** {@link walshAverages} with their error bounds, from those of x */
+function walshRounded(x: readonly number[], error: readonly number[]): Rounded {
+  const out: Rounded = { value: [], error: [] };
+  x.forEach((xi, i) => {
+    for (let j = i; j < x.length; j++) {
+      const w = midpoint(xi, x[j]!);
+      out.value.push(w);
+      out.error.push((error[i]! + error[j]!) / 2 + ulpOf(w) / 2);
+    }
+  });
+  return sortedRounded(out);
+}
+
 /** Sorted Walsh averages (x_i + x_j) / 2, i <= j (NaN, from -Inf and Inf, left out as R's sort does) */
 function walshAverages(x: readonly number[]): number[] {
   const n = x.length;
@@ -616,7 +703,7 @@ interface Shifted {
  * them). From a native sort and binary searches, as the interval's scan does this at every shift
  */
 function ranksAndKey(v: readonly number[]): { ranks: number[]; key: string; ties: number[] } {
-  if (digitsRank !== Infinity) v = v.map(signifRank);
+  if (digitsRank !== Infinity) v = v.map((u) => signifRank(u, digitsRank));
   const runs = runsOf(v);
   let key = "";
   for (let u = 0; u < runs.count; u++) {
@@ -634,11 +721,14 @@ function ranksAndKey(v: readonly number[]): { ranks: number[]; key: string; ties
  * likewise from the top with lowerP. The statistic is that of the shifted data and the tails come from the null
  * distribution of the original data's scores (built once), as R-devel r91087 (PR#19404; 126 designed cases of two and
  * one samples agree in ends and level, experiments/w148/b10a). An end at A_1 (A_K) is reported with tail 0 there.
- * R 4.6.2 uses the shifted data's own scores and, for one sample, a strict lower tail (D0078, D0079)
+ * R 4.6.2 uses the shifted data's own scores and, for one sample, a strict lower tail (D0078, D0079).
+ * A midpoint takes the larger error of its two neighbours: between two A_k that differ only by rounding the statistic
+ * is that at their common value, as where they are equal
  */
 function conditionalCI(
-  A: readonly number[],
-  at: (t: number) => Shifted,
+  { value: A, error: errorA }: Rounded,
+  at: (t: number, tError: number) => Shifted,
+  undefinedAt: (t: number) => boolean,
   nullScores: number[],
   distribution: (scores: number[]) => ScoreDistribution,
   cost: (scores: number[]) => number,
@@ -662,8 +752,11 @@ function conditionalCI(
   // null distribution (of the original data's scores) is built once
   const reach = Math.min(K - 1, Math.max(1, Math.ceil(scale.mean + qnorm(Math.min(a2, 1)) * scale.sd + 0.1 * scale.sd + 3)));
   // shifts: the outer point, then the midpoints from that end (index 0 .. reach)
-  const lowerShift = (i: number): number => (i === 0 ? A[0]! - 1 : mid(i));
-  const upperShift = (i: number): number => (i === 0 ? A[K - 1]! + 1 : mid(K - i));
+  // a step outside all averages: 1, or more where 1 is lost in their rounding
+  const beyond = (v: number): number => (Number.isFinite(v) ? Math.max(1, Math.abs(v) * 1e-6) : 1);
+  const midError = (k: number): number => Math.max(errorA[k - 1]!, errorA[k]!);
+  const lowerShift = (i: number): [number, number] => (i === 0 ? [A[0]! - beyond(A[0]!), errorA[0]!] : [mid(i), midError(i)]);
+  const upperShift = (i: number): [number, number] => (i === 0 ? [A[K - 1]! + beyond(A[K - 1]!), errorA[K - 1]!] : [mid(K - i), midError(K - i)]);
   let steps = cost(nullScores);
   if (steps > MAX_EXACT_STEPS) throw tooLarge("interval");
   const evalSteps = EVAL_STEPS * nScores;
@@ -672,19 +765,15 @@ function conditionalCI(
     for (let i = 0; i <= reach; i++) {
       steps += evalSteps;
       if (steps > MAX_EXACT_STEPS) throw tooLarge("interval");
-      try {
-        at(shift(i));
-      } catch {
-        // an undefined shift (infinite data): the scan may stop before it, as R's (which stops at it otherwise)
-        break;
-      }
+      // an undefined shift (infinite data): the scan may stop before it, as R's (which stops at it otherwise)
+      if (undefinedAt(shift(i)[0])) break;
     }
   }
 
   // The tail probabilities are those of the null distribution of the original data's scores (R-devel r91087,
   // PR#19404), the statistic that of the shifted data
   const nullDist = distribution(nullScores);
-  const evaluate = (side: 0 | 1, i: number): [number, ScoreDistribution] => [at(side === 0 ? lowerShift(i) : upperShift(i)).stat, nullDist];
+  const evaluate = (side: 0 | 1, i: number): [number, ScoreDistribution] => [at(...(side === 0 ? lowerShift(i) : upperShift(i))).stat, nullDist];
   const upperAt = (i: number): number => {
     const [stat, d] = evaluate(0, i);
     return upperP(d, stat);
@@ -737,15 +826,20 @@ function conditionalCI(
 
 /**
  * e = x - t, in half units where a finite difference overflows; an error where one is NaN (Inf - Inf at an infinite
- * shift: R's statistic is then NA and R stops with "missing value where TRUE/FALSE needed")
+ * shift: R's statistic is then NA and R stops with "missing value where TRUE/FALSE needed"). Half units: t is then at
+ * least 2^970 in size, so each half difference is exactly half the rounded difference (a subnormal x / 2 rounds far
+ * below the spacing of t / 2) and the ranks, signs and zeros are those of the differences. The ties and zeros up to
+ * rounding are made exact (tError: the error bound of t)
  */
-function shiftedValues(x: readonly number[], t: number): number[] {
-  let e = x.map((v) => v - t);
+function shiftedValues(x: readonly number[], t: number, tError: number, ctx: Context): number[] {
+  const e = x.map((v) => v - t);
   if (e.some((v) => Number.isNaN(v))) {
     throw new Error("cannot compute the exact confidence interval: the shifted data have undefined values (infinite observations)");
   }
-  if (Number.isFinite(t) && e.some((v, i) => !Number.isFinite(v) && Number.isFinite(x[i]!))) e = x.map((v) => v / 2 - t / 2);
-  return e;
+  if (Number.isFinite(t) && e.some((v, i) => !Number.isFinite(v) && Number.isFinite(x[i]!))) {
+    return resolved(x.map((v) => v / 2 - t / 2), x, t, tError, ctx, 0.5);
+  }
+  return resolved(e, x, t, tError, ctx);
 }
 
 /**
@@ -759,8 +853,8 @@ function shiftedValues(x: readonly number[], t: number): number[] {
  */
 function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
   const n = x.length;
-  const at = (t: number): Shifted => {
-    const e = shiftedValues(x, t);
+  const at = (t: number, tError: number): Shifted => {
+    const e = shiftedValues(x, t, tError, ctx);
     const { ranks, key } = ranksAndKey(e.map(Math.abs));
     let v = 0;
     for (let i = 0; i < n; i++) if (e[i]! > 0) v += ranks[i]!;
@@ -768,15 +862,17 @@ function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
   };
   const K = (n * (n + 1)) / 2;
   return conditionalCI(
-    walshAverages(x),
+    walshRounded(x, ctx.errors?.x ?? x.map(() => 0)),
     at,
+    (t) => !Number.isFinite(t) && x.some((v) => Number.isNaN(v - t)),
     (() => {
       // the scores of the data under the null, x - mu (as the test's): the ranks of |x - mu| over all n values, the
       // zeros keeping theirs but never flipping. R-devel r91121 builds them at mu: with x = -0.5, 1.5, 2, 3, 4, 6 and
       // mu = 0.5 (ties in |x - mu| that |x| has not) its interval is 0.5 .. 5, the ranks of |x| gave -0.5 .. 6
       // (1.48.0's review, experiments/w148/p9/02-review-s2-rdevel.txt)
-      const { ranks } = ranksAndKey(x.map((v) => Math.abs(v - ctx.mu)));
-      return ranks.filter((_, i) => x[i] !== ctx.mu);
+      const e = shiftedValues(x, ctx.mu, ctx.errors?.mu ?? 0, ctx);
+      const { ranks } = ranksAndKey(e.map(Math.abs));
+      return ranks.filter((_, i) => e[i] !== 0);
     })(),
     signedScoreDistribution,
     (s) => checkedCost(signedScoreCost(s), "interval"),
@@ -793,24 +889,36 @@ function signedRankConditionalCI(x: readonly number[], ctx: Context): CIPart {
  * Normal-approximation interval: the shifts d at which the standardised signed rank statistic of x - d crosses the
  * normal quantiles, and the estimate where it crosses 0 (found with uniroot, tolerance tolRoot)
  */
-function signedRankNormalCI(x: readonly number[], ctx: Context): CIPart {
+function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
   const { alternative, confLevel, tolRoot } = ctx;
   const correct = ctx.correct >= 0;
-  const n = x.length;
+  const n = x0.length;
   if (n === 0) return noInterval(alternative, NaN);
+  // differences equal up to rounding are one value at every shift
+  const { errors } = ctx;
+  const x = errors?.computed ? tieRounded({ value: [...x0], error: errors.x }) : x0;
   const lo = minOf(x);
   const hi = maxOf(x);
-  if (!Number.isFinite(lo) || !Number.isFinite(hi) || n === 1 || lo === hi) {
+  // The ends of the search are observations, where ties and zeros up to rounding are counted (`tied`). Between them the
+  // shifted values are taken as computed, as R's: a shift where two of them tie is a single point of the step function,
+  // and moves the root by less than the tolerance of the search
+  const shifted = (d: number, tied: boolean): number[] => {
+    const e = x.map((v) => v - d);
+    return (tied ? resolved(e, x, d, errors?.x[x.indexOf(d)] ?? 0, ctx) : e).filter((v) => v !== 0);
+  };
+  // the observations equal up to rounding (differences 36.5 - 36.3 and 36.8 - 36.6)
+  const constant = lo === hi || (Number.isFinite(lo) && Number.isFinite(hi) && shifted(lo, true).length === 0);
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || n === 1 || constant) {
     // R's statistic of x - lo has no non-zero values when all observations are equal (n = 1 included)
-    if (Number.isFinite(lo) && lo === hi) ctx.warnings.add("cannot compute confidence interval when all observations are zero or tied");
+    if (Number.isFinite(lo) && constant) ctx.warnings.add("cannot compute confidence interval when all observations are zero or tied");
     return noInterval(alternative, midpoint(lo, hi), "midrange");
   }
-  const stat = (d: number, corr: boolean): number => {
-    const [, centre, sigma] = signedRankStat(x.map((v) => v - d).filter((v) => v !== 0));
+  const stat = (d: number, corr: boolean, tied = false): number => {
+    const [, centre, sigma] = signedRankStat(shifted(d, tied));
     return (centre - correction(centre, alternative, corr)) / sigma;
   };
-  const sLo = stat(lo, correct);
-  const sHi = stat(hi, correct);
+  const sLo = stat(lo, correct, true);
+  const sHi = stat(hi, correct, true);
   const zUpper = (p: number): number => -qnorm(p);
   const reachable = (a: number): boolean => {
     if (alternative === "greater") return !(sLo < zUpper(a));
@@ -825,8 +933,10 @@ function signedRankNormalCI(x: readonly number[], ctx: Context): CIPart {
   }
   if (enlarged) ctx.warnings.add("requested conf.level not achievable");
   checkTolRoot(tolRoot);
-  const crossing = (z: number): number =>
-    uniroot((d) => stat(d, correct) - z, lo, hi, { tol: tolRoot, fLower: sLo - z, fUpper: sHi - z });
+  const crossing = (z: number, corr = correct, ends: [number, number] = [sLo, sHi]): number =>
+    uniroot((d) => stat(d, corr) - z, lo, hi, {
+      tol: tolRoot, fLower: startValue(stat(lo, corr) - z, ends[0] - z), fUpper: startValue(stat(hi, corr) - z, ends[1] - z),
+    });
   let confInt: [number, number];
   if (a >= 1) {
     const med = sortedMedian([...x].sort(ascending));
@@ -834,11 +944,7 @@ function signedRankNormalCI(x: readonly number[], ctx: Context): CIPart {
   } else if (alternative === "greater") confInt = [crossing(zUpper(a)), Infinity];
   else if (alternative === "less") confInt = [-Infinity, crossing(qnorm(a))];
   else confInt = [crossing(zUpper(a / 2)), crossing(qnorm(a / 2))];
-  const estimate = uniroot((d) => stat(d, false), lo, hi, {
-    tol: tolRoot,
-    fLower: stat(lo, false),
-    fUpper: stat(hi, false),
-  });
+  const estimate = crossing(0, false, [stat(lo, false, true), stat(hi, false, true)]);
   return {
     confInt,
     confLevel: enlarged ? 1 - Math.min(1, a) : confLevel,
@@ -860,15 +966,6 @@ function rankSumFromRanks({ ranks: r, ties: sizes = tieCounts(r) }: { ranks: rea
   for (const t of sizes) ties += t * t * t - t;
   const sigma = Math.sqrt(((nx * ny) / 12) * (N + 1 - ties / (N * (N - 1))));
   return [W, W - (nx * ny) / 2, sigma, ties > 0];
-}
-
-/** Rank sum statistic of x - d and y: [W, W - expectation, standard deviation] */
-function rankSumStat(
-  x: readonly number[],
-  y: readonly number[],
-): [number, number, number] {
-  const [W, dz, sigma] = rankSumFromRanks(ranked([...x, ...y]), x.length);
-  return [W, dz, sigma];
 }
 
 /**
@@ -910,11 +1007,12 @@ function pooledRanksHalf(h: readonly number[], y: readonly number[]): number[] {
  * there (na.last = TRUE)
  */
 /** with the key of their multiset (ranksAndKey's, or the sorted ranks on the rare paths, without the sizes of the ties) */
-function pooledRanksAndKey(x: readonly number[], y: readonly number[], d: number): { ranks: number[]; key: string; ties?: number[] } {
+function pooledRanksAndKey(x: readonly number[], y: readonly number[], d: number, dError: number, errors: Errors | undefined): { ranks: number[]; key: string; ties?: number[] } {
   const e = x.map((v) => v - d);
   if (e.some((v) => Number.isNaN(v))) {
     const keep = e.map((v, i) => [v, i] as const).filter(([v]) => !Number.isNaN(v));
-    const rk = rank([...keep.map(([v]) => v), ...y]);
+    const xk = keep.map(([, i]) => x[i]!);
+    const rk = rank(resolvedPooled(keep.map(([v]) => v), xk, y, d, dError, errors && { ...errors, x: keep.map(([, i]) => errors.x[i]!) }));
     const r = new Array<number>(x.length + y.length);
     keep.forEach(([, i], k) => (r[i] = rk[k]!));
     y.forEach((_, j) => (r[x.length + j] = rk[keep.length + j]!));
@@ -928,7 +1026,7 @@ function pooledRanksAndKey(x: readonly number[], y: readonly number[], d: number
     const r = pooledRanksHalf(x.map((v) => v / 2 - d / 2), y);
     return { ranks: r, key: scoreKey(r) };
   }
-  return ranksAndKey([...e, ...y]);
+  return ranksAndKey(resolvedPooled(e, x, y, d, dError, errors));
 }
 
 function rankSum(
@@ -941,7 +1039,7 @@ function rankSum(
   const nx = x.length;
   const ny = y.length;
   const exact = exactOpt ?? (nx < 50 && ny < 50);
-  const pooled = pooledRanksAndKey(x, y, mu);
+  const pooled = pooledRanksAndKey(x, y, mu, ctx.errors?.mu ?? 0, ctx.errors);
   const r = pooled.ranks;
   const [W, dz, sigma, ties] = rankSumFromRanks(pooled, nx);
 
@@ -1007,15 +1105,24 @@ function rankSumExact<T>(f: () => T): T {
 }
 
 /** Sorted differences x_i - y_j */
-function differences(x: readonly number[], y: readonly number[], dropNaN: boolean): number[] {
+function differences(x: readonly number[], y: readonly number[]): number[] {
   const diffs: number[] = [];
-  for (const xi of x) {
-    for (const yj of y) {
-      const d = xi - yj;
-      if (!(dropNaN && Number.isNaN(d))) diffs.push(d);
-    }
-  }
+  for (const xi of x) for (const yj of y) diffs.push(xi - yj);
   return diffs.sort(ascending);
+}
+
+/** {@link differences} without the NaN and with their error bounds */
+function differencesRounded(x: readonly number[], y: readonly number[], errors: Errors | undefined): Rounded {
+  const all: Rounded = { value: [], error: [] };
+  const xr: Rounded = { value: [...x], error: errors?.x ?? x.map(() => 0) };
+  y.forEach((yj, j) => {
+    const { value, error } = minus(xr, yj, errors?.y![j] ?? 0);
+    value.forEach((v, i) => {
+      all.value.push(v);
+      all.error.push(error[i]!);
+    });
+  });
+  return sortedRounded(all);
 }
 
 /** Classical exact interval from the order statistics of the differences x_i - y_j; the estimate their median */
@@ -1023,7 +1130,7 @@ function rankSumExactCI(x: readonly number[], y: readonly number[], ctx: Context
   const nx = x.length;
   const ny = y.length;
   return orderStatisticCI(
-    differences(x, y, false),
+    differences(x, y),
     (q) => pwilcox1(q, nx, ny, true, false),
     (p) => qwilcox1(p, nx, ny, true, false),
     ctx,
@@ -1039,17 +1146,18 @@ function rankSumExactCI(x: readonly number[], y: readonly number[], ctx: Context
 function rankSumConditionalCI(x: readonly number[], y: readonly number[], ctx: Context): CIPart {
   const nx = x.length;
   const ny = y.length;
-  const at = (t: number): Shifted => {
-    const { ranks, key } = pooledRanksAndKey(x, y, t);
+  const at = (t: number, tError: number): Shifted => {
+    const { ranks, key } = pooledRanksAndKey(x, y, t, tError, ctx.errors);
     let w = 0;
     for (let i = 0; i < nx; i++) w += ranks[i]!;
     return { stat: w - (nx * (nx + 1)) / 2, scores: ranks, key };
   };
   return conditionalCI(
-    differences(x, y, true),
+    differencesRounded(x, y, ctx.errors),
     at,
+    () => false,
     // (the pooled ranks of x - mu and y, the null's: R-devel r91121, as the one-sample scores above)
-    pooledRanksAndKey(x, y, ctx.mu).ranks,
+    pooledRanksAndKey(x, y, ctx.mu, ctx.errors?.mu ?? 0, ctx.errors).ranks,
     (s) => rankSumScoreDistribution(s, nx),
     (s) => checkedCost(rankSumScoreCost(s, nx), "interval"),
     (d, w) => upperTail(d, w - 0.25),
@@ -1068,6 +1176,7 @@ function rankSumConditionalCI(x: readonly number[], y: readonly number[], ctx: C
 function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Context): CIPart {
   const { alternative, confLevel, tolRoot } = ctx;
   const correct = ctx.correct >= 0;
+  const nx = x.length;
   const lo = minOf(x) - maxOf(y);
   const hi = maxOf(x) - minOf(y);
   if (!Number.isFinite(lo) || !Number.isFinite(hi)) {
@@ -1077,17 +1186,22 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
   // where the shift does not round back to the other sample (two constants times 1e-300 gave a degenerate interval
   // before 1.35.1; R: "lower < upper is not fulfilled")
   if (lo === hi) throw new Error("cannot compute the confidence interval because all observations are tied");
-  const stat = (d: number, corr: boolean): number => {
-    const [, centre, sigma] = rankSumStat(
-      x.map((v) => v - d),
-      y,
-    );
+  // The ends of the search are differences of two observations: whether a limit lies between them is decided with the
+  // ties up to rounding there, the search itself is on the values as computed (as signedRankNormalCI)
+  const { errors } = ctx;
+  const error = (v: readonly number[], e: readonly number[] | undefined, at: number): number => e?.[v.indexOf(at)] ?? 0;
+  const loError = error(x, errors?.x, minOf(x)) + error(y, errors?.y, maxOf(y)) + subtractionError(minOf(x), maxOf(y));
+  const hiError = error(x, errors?.x, maxOf(x)) + error(y, errors?.y, minOf(y)) + subtractionError(maxOf(x), minOf(y));
+  const stat = (d: number, corr: boolean, tied = false): number => {
+    const e = x.map((v) => v - d);
+    const pooled = tied ? resolvedPooled(e, x, y, d, d === lo ? loError : hiError, errors) : [...e, ...y];
+    const [, centre, sigma] = rankSumFromRanks(ranked(pooled), nx);
     return (centre - correction(centre, alternative, corr)) / sigma;
   };
   // the statistic at the two ends, once for each kind of correction
   const ends = new Map<boolean, [number, number]>();
   const crossing = (z: number, corr: boolean): number => {
-    const [sLo, sHi] = ends.get(corr) ?? [stat(lo, corr), stat(hi, corr)];
+    const [sLo, sHi] = ends.get(corr) ?? [stat(lo, corr, true), stat(hi, corr, true)];
     ends.set(corr, [sLo, sHi]);
     const fLo = sLo - z;
     const fHi = sHi - z;
@@ -1097,7 +1211,7 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
     if (fLo <= 0) return lo;
     if (fHi >= 0) return hi;
     checkTolRoot(tolRoot);
-    return uniroot((d) => stat(d, corr) - z, lo, hi, { tol: tolRoot, fLower: fLo, fUpper: fHi });
+    return uniroot((d) => stat(d, corr) - z, lo, hi, { tol: tolRoot, fLower: startValue(stat(lo, corr) - z, fLo), fUpper: startValue(stat(hi, corr) - z, fHi) });
   };
   const a = 1 - confLevel;
   let confInt: [number, number];

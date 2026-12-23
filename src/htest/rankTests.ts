@@ -30,6 +30,7 @@ import { completeRows, median, labelledGroups, factorLabels, compareLabels, grou
 import { blockData, kSampleData, twoGroupData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
 import { maxOf, minOf } from "../internal/extremes.js";
+import { dataError, medianDeviations, type Rounded, subtractionError, tieRounded } from "../internal/roundingTies.js";
 import { type TestNaActionOptions } from "../models/naAction.js";
 import { testFormulaData } from "../models/naFail.js";
 import { attachUsage, rowsWithInner, Usage } from "../internal/dataUsage.js";
@@ -276,7 +277,7 @@ export function pageTest(
     const { value, usage } = testFormulaData(f, groupsOrOptions as DataFrame, options.naAction, "pageTest", () => blockData(f, groupsOrOptions as DataFrame, true));
     matrix = value;
     dataRows = usage;
-  } else if (Array.isArray(blocks)) {
+  } else if (Array.isArray(blocks) || ArrayBuffer.isView(blocks)) {
     const x = Array.from(y as Sample);
     const groups = groupsOrOptions as readonly GroupLabel[];
     const blockLabelsInput = blocks as readonly GroupLabel[];
@@ -315,7 +316,7 @@ export function pageTest(
     matrix = (y as readonly (readonly number[])[]).map((row) => Array.from(row));
     options = groupsOrOptions as PageTestOptions;
   }
-  if (options?.levels !== undefined && !Array.isArray(blocks)) throw new RangeError("pageTest: levels apply to the form (x, groups, blocks)");
+  if (options?.levels !== undefined && !Array.isArray(blocks) && !ArrayBuffer.isView(blocks)) throw new RangeError("pageTest: levels apply to the form (x, groups, blocks)");
   const n = matrix.length;
   const k = matrix[0]?.length ?? 0;
   if (n < 1 || k < 2 || matrix.some((row) => row.length !== k)) {
@@ -425,6 +426,9 @@ export interface QuadeTestResult extends Omit<HTest, "alternative" | "parameter"
 /**
  * Quade test for an unreplicated complete block design. Equivalent to R's `quade.test()`. Takes a matrix.
  *
+ * Block ranges that differ only by floating-point rounding are ties, so that the result does not depend on the unit of
+ * the data (R ranks the ranges as computed).
+ *
  * When every block has all its values tied the statistic and the p-value are `NaN` (R: a p-value of (k!)^(1 - b),
  * which is meant for blocks that all rank the treatments in the same order).
  *
@@ -472,13 +476,19 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
   const b = rows.length;
   const k = y[0]?.length ?? 0;
   if (rows.length < 2 || k < 2) throw new RangeError("'y' must have at least two complete rows and two columns");
-  let ranges = rows.map((r) => maxOf(r) - minOf(r));
+  const rangesOf = (rs: readonly (readonly number[])[]): Rounded => {
+    const ends = rs.map((r) => [maxOf(r), minOf(r)] as const);
+    return { value: ends.map(([hi, lo]) => hi - lo), error: ends.map(([hi, lo]) => (hi === lo ? 0 : dataError(hi) + dataError(lo) + subtractionError(hi, lo))) };
+  };
+  let ranges = rangesOf(rows);
   // ranges of finite data that overflow (-1e308 to 1e308 and -9e307 to 9e307 both gave Infinity, tied; R too): the data
   // divided by a common power of 2 first, which keeps their order
-  if (ranges.some((v) => v === Infinity) && rows.every((r) => r.every(Number.isFinite))) {
-    ranges = scaleToUnit(rows).groups.map((r) => maxOf(r) - minOf(r));
+  if (ranges.value.some((v) => v === Infinity) && rows.every((r) => r.every(Number.isFinite))) {
+    ranges = rangesOf(scaleToUnit(rows).groups);
   }
-  const q = rank(ranges);
+  // ranges equal up to their rounding tie (0.3 - 0.1 and 1.1 - 0.9), so that the ranks do not depend on the unit (R ranks
+  // them as computed). An infinite range of infinite data (Inf - Inf) keeps the order of the plain ranks
+  const q = rank(ranges.value.some(Number.isNaN) ? ranges.value : tieRounded(ranges));
   const colS = new Array<number>(k).fill(0);
   let A = 0;
   rows.forEach((row, i) => {
@@ -522,7 +532,10 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
 }
 
 /**
- * Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`.
+ * Fligner-Killeen (median) test of homogeneity of variances. Equivalent to R's `fligner.test()`. Absolute deviations
+ * from the medians that differ only by floating-point rounding are ties, so that the result does not depend on the unit
+ * of the data (R ranks them as computed). When all the deviations are equal (constant groups, or 0/1 data
+ * with medians 0.5) the statistic is 0/0: it and the p-value are `NaN`.
  *
  * @param x An array of samples (each with at least one non-missing value, as R requires), or one sample with group
  *   labels `g`.
@@ -533,8 +546,8 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
  * @example
  * ```ts
  * const r = flignerTest([[2.9, 3.0, 2.5, 2.6, 3.2], [3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]);
- * r.statistic; // 5.209183208821734
- * r.pValue;    // 0.07393332507668932
+ * r.statistic; // 5.223344723047877
+ * r.pValue;    // 0.0734116701945392
  * ```
  *
  * @category Hypothesis tests
@@ -562,22 +575,21 @@ export function flignerTest(x: Sample | readonly Sample[] | string, g?: readonly
   const { groups, usage } = labelledGroups(x, g as readonly GroupLabel[] | undefined, "error");
   const k = groups.length;
   if (k < 2) throw new RangeError("all observations are in the same group");
-  const deviations = (gs: readonly (readonly number[])[]): number[] =>
-    gs.flatMap((grp) => {
-      const m = median(grp);
-      return grp.map((v) => Math.abs(v - m));
-    });
+  const deviations = (gs: readonly (readonly number[])[]): Rounded => {
+    const parts = gs.map((grp) => medianDeviations(grp, median(grp)));
+    return { value: parts.flatMap((d) => d.value), error: parts.flatMap((d) => d.error) };
+  };
   let centred = deviations(groups);
   // a group whose median is infinite (half its values infinite, or both infinities) has deviations Inf - Inf: no
   // order, so no ranks (#329). An infinite value about a finite median ranks last, as in R
-  if (centred.some(Number.isNaN)) throw new RangeError("a group has an infinite median: its deviations are undefined");
+  if (centred.value.some(Number.isNaN)) throw new RangeError("a group has an infinite median: its deviations are undefined");
   // deviations of finite data that overflow (1e308 from medians of -1e308 and -9e307 both gave Infinity, tied; R too):
   // all groups divided by one common power of 2 first, which keeps the order of the deviations across groups
-  if (centred.some((v) => v === Infinity) && groups.every((grp) => grp.every(Number.isFinite))) {
+  if (centred.value.some((v) => v === Infinity) && groups.every((grp) => grp.every(Number.isFinite))) {
     centred = deviations(scaleToUnit(groups).groups);
   }
-  const n = centred.length;
-  const r = rank(centred);
+  const n = centred.value.length;
+  const r = rank(tieRounded(centred));
   const a = r.map((v) => qnorm((1 + v / (n + 1)) / 2));
   let total = 0;
   for (const v of a) total += v;
@@ -591,7 +603,8 @@ export function flignerTest(x: Sample | readonly Sample[] | string, g?: readonly
     pos += grp.length;
     stat += grp.length * (s / grp.length - abar) ** 2;
   }
-  stat /= variance(a);
+  // all scores equal: 0 / 0 (the rounding of the mean score left a residue over a variance of 0: Infinity and p = 0)
+  stat = a.every((v) => v === a[0]) ? NaN : stat / variance(a);
   return attachUsage(chisqResult("Fligner-Killeen test of homogeneity of variances", "Fligner-Killeen:med chi-squared", stat, k - 1), usage);
 }
 

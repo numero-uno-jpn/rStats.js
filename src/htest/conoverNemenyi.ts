@@ -383,7 +383,7 @@ export function frdAllPairsConoverTest(
   checkOptions(c, FRD_ALL_PAIRS_CONOVER_TEST_KEYS, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   checkOptionChoice(c, "pAdjustMethod", FRD_ALL_PAIRS_CONOVER_TEST_P_ADJUST_METHOD_VALUES, "frdAllPairsConoverTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
-  const long = Array.isArray(a);
+  const long = Array.isArray(a) || ArrayBuffer.isView(a);
   const options = (long ? c : a) ?? {};
   const adjust = adjustMethod(options as ConoverTestOptions);
   // the long form's groups in the order of levels.groups (1.46.0; the option had been accepted and ignored)
@@ -490,7 +490,7 @@ export function frdManyOneNemenyiTest(
   checkOptions(c, FRD_MANY_ONE_NEMENYI_TEST_KEYS, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   checkOptionChoice(c, "alternative", FRD_MANY_ONE_NEMENYI_TEST_ALTERNATIVE_VALUES, "frdManyOneNemenyiTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
-  const long = Array.isArray(a);
+  const long = Array.isArray(a) || ArrayBuffer.isView(a);
   const options = ((long ? c : a) ?? {}) as FrdManyOneNemenyiTestOptions;
   const alternative = matchAlternative(options.alternative);
   const lv = long ? groupLevels(a as readonly GroupLabel[], options.levels, "frdManyOneNemenyiTest", "groups") : undefined;

@@ -27,6 +27,7 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+import { constantDifferences } from "./roundingTies.js";
 import { rankAndTies, sortNumbers, tieSizes } from "./sortNumbers.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
@@ -1144,6 +1145,8 @@ export function groupMoments(groups: readonly (readonly number[])[]): GroupMomen
 export function pairedDifferences(x: readonly number[], y: readonly number[]): { d: number[]; k: number } {
   const { groups, k } = scaleToUnit([x, y]);
   const [a, b] = groups as [number[], number[]];
+  // (differences equal up to the rounding of x and y are one value, so that they have no variance in any unit)
+  if (constantDifferences(x, y)) return { d: a.map(() => a[0]! - b[0]!), k };
   return { d: a.map((v, i) => v - b[i]!), k };
 }
 

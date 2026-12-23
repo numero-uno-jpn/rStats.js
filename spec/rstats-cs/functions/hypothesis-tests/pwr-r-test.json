@@ -641,6 +641,7 @@
       "test/check1351Fixes-p3t.test.ts",
       "test/degenerate134d-pwr.test.ts",
       "test/fix1492-htest-pwr.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-Bpwr.test.ts",
       "test/guide15.test.ts",
       "test/issue269.test.ts",

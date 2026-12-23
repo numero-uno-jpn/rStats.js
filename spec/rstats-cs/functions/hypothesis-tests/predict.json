@@ -853,6 +853,7 @@
       "test/fix135-models.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-rebuild.test.ts",
+      "test/fix1492-review-formula.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/formulasDoc.test.ts",
