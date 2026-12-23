@@ -482,6 +482,46 @@ export function determinant(x: MatrixInput, options: { /** Whether to return the
   const logarithm = options.logarithm ?? true;
   const A = toMat(x);
   requireSquare(A);
+  const range = magnitudes(A.data);
+  // (a copy only where the elimination may leave the range of the doubles: entries near the largest, or more than 2^1000
+  // times one another)
+  const original = range.finite && (range.max > 2 ** 1000 || range.max / range.min > 2 ** 1000) ? { ...A, data: A.data.slice() } : undefined;
+  const plain = luDeterminant(A, logarithm, 0);
+  if (original === undefined) return plain;
+  // Where the elimination overflowed, or a multiplier fell below the doubles and lost its digits, the determinant is that
+  // of the matrix with rows and columns divided by powers of 2 (exact). The two agree otherwise, and the first is kept
+  const { by, exponent } = equilibrated(original);
+  const scaled = luDeterminant(by, logarithm, exponent);
+  const same = plain.sign === scaled.sign && (plain.modulus === scaled.modulus
+    || Math.abs(plain.modulus - scaled.modulus) <= 1e-12 * (logarithm ? Math.max(1, Math.abs(scaled.modulus)) : scaled.modulus));
+  return same ? plain : scaled;
+}
+
+/** The largest and the smallest nonzero size among the elements, and whether all are finite */
+function magnitudes(d: Float64Array): { max: number; min: number; finite: boolean } {
+  let max = 0, min = Infinity, finite = true;
+  for (const v of d) {
+    const u = Math.abs(v);
+    if (!Number.isFinite(u)) finite = false;
+    if (u > max) max = u;
+    if (u !== 0 && u < min) min = u;
+  }
+  return { max, min, finite };
+}
+
+/** A with row i divided by 2^r[i] and column j by 2^c[j], so that the largest entry of each is about 1; and sum(r) + sum(c) */
+function equilibrated(A: Mat): { by: Mat; exponent: number } {
+  const n = A.nrow;
+  const e = Array.from(A.data, (v) => (v === 0 ? -Infinity : Math.floor(Math.log2(Math.abs(v)))));
+  const of = (v: number): number => (v === -Infinity ? 0 : v);
+  const r = Array.from({ length: n }, (_, i) => of(Array.from({ length: n }, (_, j) => e[i + j * n]!).reduce((a, b) => Math.max(a, b), -Infinity)));
+  const c = Array.from({ length: n }, (_, j) => of(r.reduce((a, ri, i) => Math.max(a, e[i + j * n]! - ri), -Infinity)));
+  const by = { ...A, data: A.data.map((v, q) => ldexp(v, -(r[q % n]! + c[Math.floor(q / n)]!))) };
+  return { by, exponent: [...r, ...c].reduce((a, b) => a + b, 0) };
+}
+
+/** The determinant times 2^exponent from the LU decomposition of A (overwritten) */
+function luDeterminant(A: Mat, logarithm: boolean, exponent: number): Determinant {
   const n = A.nrow;
   const { ipiv, info } = getrf(A);
   if (info > 0) return { modulus: logarithm ? -Infinity : 0, logarithm, sign: 1 };
@@ -489,7 +529,7 @@ export function determinant(x: MatrixInput, options: { /** Whether to return the
   let modulus = logarithm ? 0 : 1;
   // the product keeps a binary exponent apart (exact), so that it does not overflow or underflow on the way to a
   // result in range: diag(1e308, 1e308, 1e-308, 1e-308) gave Infinity (R too). Without that it is the plain product
-  let exp2 = 0;
+  let exp2 = exponent;
   for (let i = 0; i < n; i++) {
     if (ipiv[i] !== i) sign = -sign;
     const d = A.data[i + i * n]!;
@@ -510,6 +550,7 @@ export function determinant(x: MatrixInput, options: { /** Whether to return the
       }
     }
   }
+  if (logarithm && exponent !== 0) modulus += exponent * Math.LN2;
   if (!logarithm && exp2 !== 0) modulus = ldexp(modulus, exp2);
   return { modulus, logarithm, sign };
 }
