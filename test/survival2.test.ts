@@ -48,7 +48,7 @@ describe("survfit continued", () => {
     expect(() => survfit([1,2], [1,0], { weights: [0,0] })).toThrow("no positive weight");
   });
 
-  it("uses the standard error of survival for robust stype 2 limits", () => {
+  it("uses the standard error of survival for robust stype 2 limits, the curve's own for stype 1", () => {
     const time=[1,2,2,2,3,4,4,5,6,6,7,8], status=[1,1,1,0,1,1,0,1,1,1,0,1];
     const weights=[2,1,3,1,1,2,1,1,1,2,1,1];
     const na=survfit(time,status,{weights,stype:2,robust:true});
@@ -66,9 +66,13 @@ describe("survfit continued", () => {
     close(fh.upper[1]!,1);
     const fhRobust=survfit(time,status,{weights,ctype:2,robust:true});
     close(fhRobust.stdChaz[0]!,0.10942137232416538);
-    close(fhRobust.stdErr[0]!,0.09654826969779298);
-    close(fhRobust.lower[1]!,0.46960415767315605);
-    close(fhRobust.upper[1]!,0.89157030291599482);
+    // ctype does not change a stype 1 curve: the se and log limits are those of ctype 1's infinitesimal jackknife
+    // (R 4.6.2 multiplies by S twice here: 0.0965 and [0.4696, 0.8916]; test/fix1492-surv2-survfit.test.ts)
+    const kmRobust=survfit(time,status,{weights,ctype:1,robust:true});
+    close(fhRobust.stdErr[0]!,0.10942137232416538);
+    close(fhRobust.stdErr[1]!,kmRobust.stdErr[1]!);
+    close(fhRobust.lower[1]!,0.64705882352941180*Math.exp(-1.959963984540054*kmRobust.stdErr[1]!/0.64705882352941180));
+    close(fhRobust.upper[1]!,1);
     expect(fhRobust.logse).toBe(true);
   });
 

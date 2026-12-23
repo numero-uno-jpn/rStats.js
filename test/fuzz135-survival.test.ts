@@ -166,6 +166,7 @@ const KNOWN: KnownFuzz[] = [
   // survfit
   // (1.48.0: ties = "exact" is supported; R's own calls with weights, robust or cluster, or ones it fails on, differ: D1582)
   { fn: "coxph", when: (c) => c.opts.ties === "exact" && (c.input.weights === true || c.opts.robust !== undefined || c.input.cluster !== undefined || rError(/\$ operator is invalid/)(c)), reason: "D1582: ties = \"exact\" with case weights, robust or a cluster: rStats.js stops as R's coxexact.fit does for case weights and for the robust variance's dfbeta residuals; in the random cases R gave a value in some (not reproduced by hand: experiments/w148/b4/log.md)" },
+  { fn: "survfit", when: (c) => c.opts.ctype === 2 && c.opts.stype !== 2 && c.opts.robust !== false && (c.opts.robust === true || nonInteger(c) || c.input.id === true), reason: "D0633 (1.49.2): robust variance with ctype 2 and stype 1: R multiplies the survival-scale standard error by the survival once more; rStats.js gives the infinitesimal jackknife's (test/fix1492-surv2-survfit.test.ts)" },
   { fn: "survfit", when: (c) => nonInteger(c) && c.opts.stype === 2, reason: "D0628: non-integer weights with stype 2 (robust variance) are not supported (an error); R gives a value" },
   { fn: "survfit", when: rError(/Truncation point/), reason: "D0630: a numeric rmean before the first time: R stops, rStats.js gives the area (survival 1 there)" },
   // survdiff

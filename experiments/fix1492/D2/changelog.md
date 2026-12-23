@@ -1,0 +1,1 @@
+- survfit: robust variance with ctype 2 and stype 1 returned stdErr = S times the jackknife se and log limits from the survival-scale se; now the se of ctype 1 (the same curve) and its limits.

@@ -830,16 +830,11 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
         vS*=S*S;
         robustS=Math.sqrt(vS);robustH=Math.sqrt(vH);
       }
-      // Robust stype 1 uses the KM influence variance; stype 2 uses the cumulative-hazard influence variance.
-      // With ctype 2, log-scale limits use the IJ scale selected by logse:
-      // KM influence for stype 1, FH influence for stype 2. The public stdErr is
-      // always on the survival scale, so multiply by S when logse is true.
-      const seLog=robust
-        ? (ctype===2 ? (stype===1?robustS:robustH) : stype===1 ? (S===0?NaN:robustS/S) : robustH)
-        : sigma;
-      const seS=robust
-        ? (ctype===2 ? S*(stype===1?robustS:robustH) : stype===1 ? robustS : S*robustH)
-        : S*sigma;
+      // Robust: the infinitesimal jackknife se of S (KM influence for stype 1, whatever ctype; cumulative hazard
+      // influence times S for stype 2), the log-scale limits from that over S. R 4.6.2 (survival) with ctype 2 and
+      // stype 1 multiplies the survival-scale se by S once more (docs/differences-from-r.md)
+      const seLog=robust ? (stype===1 ? (S===0?NaN:robustS/S) : robustH) : sigma;
+      const seS=robust ? (stype===1 ? robustS : S*robustH) : S*sigma;
       let lo=NaN,up=NaN;
       if(confType!=="none"){
         if(confType==="log"){lo=S===0?(seS===0?0:NaN):S*Math.exp(-z*seLog);up=S===0?(seS===0?0:NaN):Math.min(1,S*Math.exp(z*seLog));}
@@ -851,9 +846,7 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
       const rowRisk=nRisk;
       out.strata.push(names[g]!);out.time.push(t);out.nRisk.push(rowRisk);out.nEvent.push(d);out.nCensor.push(c);
       out.surv.push(S);out.cumhaz.push(H);out.stdChaz.push(robust?robustH:Math.sqrt(varH));
-      out.stdErr.push(robust
-        ? (ctype===2 ? S*(stype===1?robustS:robustH) : stype===1 ? robustS : S*robustH)
-        : S*sigma);
+      out.stdErr.push(seS);
       out.lower.push(lo);out.upper.push(up);
       if(out.counts){out.counts.nRisk.push(uwRisk);out.counts.nEvent.push(unEvent);out.counts.nCensor.push(unCensor);}
       if (startTimes === undefined) {
