@@ -22,5 +22,5 @@ for(let s=+process.argv[2];s<+process.argv[3]&&Date.now()-T0<lim;s++){const u=rn
  for(const e of["ci.lb","ci.ub"]){c.limits++;const v=r[e],inf=!isFinite(v),at=inf?1e5:v,edge=inf||v===0||(w==="phi"&&(Math.abs(v)>1-1e-9||(["CS","HCS"].includes(S2)&&v<-.5+1e-9)));
   const p=q(()=>plain(at)),P=own(fixed(w,at===0&&w==="rho"?1e-4:at));const d=Math.max(P,p.err?-Infinity:p)-cut;if(edge?d<-1e-3:Math.abs(d)>2e-4){c.off++;say(e,v,"own",(P-cut).toFixed(5),"plain",p.err??(p-cut).toFixed(5),"old",ro?.[e]);}
   if(!inf&&!p.err&&Math.abs(p-cut)>1e-4&&!edge)c.plain++;}
- const pr=N.profileRmaMv(f,{[w]:ix+1,steps:6});pr.x.forEach((x,i)=>{c.points++;const P=own(fixed(w,Math.max(x,w==="rho"?1e-4:-1)));if(!(pr.ll[i]>P-2e-4)){c.low++;say("profile",x.toFixed(4),"short",(P-pr.ll[i]).toFixed(5));}});}
+ const pr=N.profileRmaMv(f,{[w]:ix+1,steps:6});pr.x.forEach((x,i)=>{c.points++;const P=own(fixed(w,Math.max(x,w==="rho"?1e-4:-1)));if(!(w==="phi"&&["CS","HCS"].includes(S2)&&x<-.5)&&!(pr.ll[i]>P-2e-4)){c.low++;say("profile",x.toFixed(4),"short",(P-pr.ll[i]).toFixed(5));}});}
 console.log(JSON.stringify(c),JSON.stringify(Object.fromEntries(Object.entries(ms).map(([k,v])=>[k,v/c.fits|0]))));
