@@ -82,7 +82,8 @@ export function pAdjust(
   if (typeof options === "number" || typeof options === "boolean" || arguments[2] instanceof Set) options = notOptions(options, arguments, "pAdjust", ["n","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, P_ADJUST_KEYS, "pAdjust"); // generated: option-keys.mjs
   p = naNumbers(p); // generated: na-normalize.mjs
-  const opts: PAdjustOptions = typeof options === "string" ? { method: options } : options;
+  // (null in the place of the options is no options)
+  const opts: PAdjustOptions = typeof options === "string" ? { method: options } : (options ?? {});
   // 1.44.3 (V6): a null method or n is R's NA (an error: "'arg' must be NULL or a character vector", "n >= lp is not
   // TRUE"), not the default; undefined is the default
   rejectNullOptions(opts, [], ["method"]);

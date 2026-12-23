@@ -23,7 +23,7 @@ import { pnorm } from "../distributions/normal.js";
 import { rnorm } from "../random/continuous.js";
 import { mvrnorm } from "../random/mvrnorm.js";
 import { getRandomSeed, setRandomSeed } from "../random/rng.js";
-import { effectModel, effectOf, effectWeights, isNumeric, readsOf, type Effect, type EffectModel } from "./effectOf.js";
+import { asColumns, effectModel, effectOf, effectWeights, isNumeric, labelOf, readsOf, type EffectModel } from "./effectOf.js";
 import { mediate, type MediateResult, type MediationModel } from "./mediate.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -124,54 +124,18 @@ function columnsOfFit(fit: MediationModel, fn: string): ModelColumn[] {
     .map(({ j, parts, reads }, k) => ({ k, j, parts, reads, readsOf: columnsOf }));
 }
 
-const labelOf = (column: ModelColumn): string => column.parts.map((q) => q.variable).join(":");
-
 /** The variable whose coefficient has the given name (the name itself but for a level of a factor, `groupB`) */
 const variableOf = (columns: readonly ModelColumn[], name: string): string =>
   columns.find((c) => c.parts.length === 1 && c.parts[0]!.name === name)?.parts[0]!.variable ?? name;
 
-/** The functions that the columns of a fit are, for {@link effectOf} */
-function effectModelOf(fit: MediationModel): EffectModel {
-  const info = formulaInfoOf(fit)!;
-  return effectModel(info, info.data!, rowsOfFit(fit), fit.coefficients);
-}
-
 /**
- * The outcome model, and where the mediator or the treatment is a call of several columns of the data the mediator model
- * too, both as functions of the outcome model's data on the rows that both can use (no second model where these data lack
- * a column of it)
+ * The functions that the columns of a fit are, for {@link effectOf}, with the mediator and the treatment as columns of the
+ * data where they are expressions
  */
-function effectModelsOf(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions): { y: EffectModel; second?: EffectModel } {
-  const y = effectModelOf(modelY);
-  const isCall = [options.mediator, options.treat].some((name) => {
-    const j = variableColumn(modelY, name);
-    return j >= 0 && readsOf(y, j).length > 1;
-  });
-  if (!isCall) return { y };
-  const info = formulaInfoOf(modelM)!;
-  const { columnsOf, parts, offsets } = fitColumns(info, info.data!, rowsOfFit(modelM));
-  const names = [...new Set([...parts.flatMap((p) => p.map((q) => q.variable)), ...offsets].flatMap(columnsOf))];
-  if (!names.every((v) => Object.hasOwn(y.data, v))) return { y };
-  const all = Array.from({ length: y.n }, (_, i) => i);
-  const isMissing = (v: unknown): boolean => v === null || v === undefined || v === "" || (typeof v === "number" && Number.isNaN(v));
-  const rows = all.filter((i) => names.every((v) => !isMissing((y.data[v] as ArrayLike<unknown>)[i])));
-  if (rows.length === 0) return { y };
-  return {
-    y: rows.length === y.n ? y : effectModel(y.info, y.data, rows, modelY.coefficients),
-    second: effectModel(info, y.data, rows, modelM.coefficients),
-  };
+function effectModelOf(fit: MediationModel, { treat, mediator }: SobelTestOptions): EffectModel {
+  const given = formulaInfoOf(fit)!, { info, data } = asColumns(given, given.data!, rowsOfFit(fit), [mediator, treat]);
+  return effectModel(info, data, rowsOfFit(fit), fit.coefficients);
 }
-
-/**
- * The columns that contain the mediator, where it is a call of several columns: held in the effect of the treatment, which
- * may be one of these. For a mediator that is a column of the data, none
- */
-const containing = (y: EffectModel, j: number, effect: Effect, apart: readonly number[]): number[] =>
-  (effect.ok && readsOf(y, j).length > 1 ? [j, ...apart, ...effect.proportions.keys(), ...effect.curved] : []);
-
-/** Why {@link effectOf} gives no effect: the text for an effect that is `open` */
-const cannotHold = (name: string, model: string, label: string): string =>
-  `'${name}' cannot change while '${label}' and the other terms of the ${model} model, or of both models, are held, so that its effect is not defined; use the same covariates in both models, or make '${name}' a column of the data`;
 
 /**
  * The effects of the treatment on the mediator (a), of the mediator on the outcome (b) and with `direct` of the treatment on
@@ -186,36 +150,25 @@ function checkEffects(modelM: MediationModel, modelY: MediationModel, options: S
   columnsOfFit(modelM, fn);
   const inY = columnsOfFit(modelY, fn);
   checkResponse(modelM, [options.mediator, variableOf(inY, options.mediator), ...sameAsLevel(inY, modelY, options.mediator)]);
-  const m = effectModelOf(modelM), { y, second } = effectModelsOf(modelM, modelY, options);
-  const alone = (fit: MediationModel, functions: EffectModel, name: string, model: string, effect: Effect, other?: string): Coefficient => {
-    const labelled = (k: number | undefined): string => (k === undefined ? "" : functions.columns.parts[k]!.map((q) => q.variable).join(":"));
+  const [m, y] = [modelM, modelY].map((fit) => effectModelOf(fit, options)) as [EffectModel, EffectModel];
+  const alone = (fit: MediationModel, functions: EffectModel, name: string, model: string, other?: string): Coefficient => {
+    const effect = effectOf(functions, variableColumn(fit, name));
     if (effect.ok) {
-      if (effect.curved.includes(functions.offset)) throw new RangeError(`the ${model} model has the term '${labelled(functions.offset)}', which is no line in '${name}': ${fn} has no single effect; use mediate`);
+      if (effect.curved.includes(functions.offset)) throw new RangeError(`the ${model} model has the term '${labelOf(functions, functions.offset)}', which is no line in '${name}': ${fn} has no single effect; use mediate`);
       return withProportions(fit, coefficient(fit, name, model), effect.proportions);
     }
-    if (effect.open) throw new RangeError(`${cannotHold(name, model, labelled(effect.terms[0]))}; or use mediate`);
     if (other !== undefined) {
       const reads = readsOf(functions, variableColumn(fit, other));
       if (effect.terms.some((k) => reads.length > 0 && reads.every((v) => readsOf(functions, k).includes(v)))) {
         throw new RangeError(`the outcome model has an interaction of '${options.treat}' and '${options.mediator}': the product of two coefficients, ${fn}'s indirect effect, is then the effect at '${options.treat}' 0 only; use mediate`);
       }
     }
-    throw new RangeError(`the ${model} model has the term '${labelled(effect.terms[0])}' besides '${name}': the coefficient of '${name}', which ${fn} takes for its effect, is then the effect at 0 of the other variables only; use mediate`);
+    throw new RangeError(`the ${model} model has the term '${labelOf(functions, effect.terms[0])}' besides '${name}': the coefficient of '${name}', which ${fn} takes for its effect, is then the effect at 0 of the other variables only; use mediate`);
   };
   const outcomeTreat = variableColumn(modelY, options.treat) >= 0 ? options.treat : undefined;
-  const mediatorColumn = variableColumn(modelY, options.mediator), onOutcome = effectOf(y, mediatorColumn, { second });
-  const b = alone(modelY, y, options.mediator, "outcome", onOutcome, outcomeTreat);
-  const a = alone(modelM, m, options.treat, "mediator", effectOf(m, variableColumn(modelM, options.treat)));
-  if (!direct) return { a, b };
-  const held = containing(y, mediatorColumn, onOutcome, []);
-  return { a, b, c: alone(modelY, y, options.treat, "outcome", effectOf(y, variableColumn(modelY, options.treat), { apart: held, second: withoutTreatment(second, modelM, options.treat) })) };
-}
-
-/** The mediator model without the treatment's own column: what is held in the effect of the treatment */
-function withoutTreatment(second: EffectModel | undefined, modelM: MediationModel, treat: string): EffectModel | undefined {
-  if (second === undefined) return undefined;
-  const j = variableColumn(modelM, treat);
-  return { ...second, kept: second.kept.filter((k) => k !== j) };
+  const b = alone(modelY, y, options.mediator, "outcome", outcomeTreat);
+  const a = alone(modelM, m, options.treat, "mediator");
+  return direct ? { a, b, c: alone(modelY, y, options.treat, "outcome") } : { a, b };
 }
 
 /**
@@ -296,12 +249,11 @@ function coefficient(fit: MediationModel, name: string, role: string): Coefficie
  * at the mean, or use {@link mediate}, which averages over the values of M. The same holds for a second term of the
  * treatment in the mediator model, and for {@link mediationMonteCarlo}.
  *
- * The effect of the mediator is that of one unit more of it with the treatment and the covariates of both models held. A
- * mediator that is a call of several columns, `I(M - pre)`, is a quantity of its own: the results are those of a column
- * of the data with its numbers, and the other terms (`pre`, `M`) are covariates. With the same covariates in two
+ * A mediator or treatment written as an expression, `I(M - pre)` or `log(M)`, is a column of the data with its numbers: the
+ * other terms are held, also those that read the same variables (`pre`, `M`, `M:G`). With the same covariates in two
  * least-squares models, a b and the treatment's coefficient in the outcome model add up to its coefficient without the
- * mediator. Another term that changes in proportion with a mediator (`I(C - M)` or `offset(0.3 * M)` beside `M`) is counted
- * in b.
+ * mediator. Another term that changes in proportion with a mediator that is a column (`I(C - M)` or `offset(0.3 * M)`
+ * beside `M`) is counted in b.
  *
  * @param modelM The mediator model (a formula fit of {@link lm} or {@link glm}).
  * @param modelY The outcome model.
@@ -309,9 +261,7 @@ function coefficient(fit: MediationModel, name: string, role: string): Coefficie
  * @returns See {@link SobelTestResult}.
  * @throws RangeError if a model lacks the coefficient, the mediator is not the response of the mediator model, or a
  * coefficient is not the effect because another term reads its variable: an interaction of the treatment and the
- * mediator, or of the treatment (mediator model) or the mediator (outcome model) with a covariate (use {@link mediate}); or the
- * covariates of the two models together leave a mediator that is a call no change of its own (`I(M - pre)` with `pre` in
- * the mediator model and `M` in the outcome model).
+ * mediator, or of the treatment (mediator model) or the mediator (outcome model) with a covariate (use {@link mediate}).
  *
  * @example
  * ```ts
@@ -571,34 +521,23 @@ interface Weights { coefficients: number[]; offset: number }
  * The weights of the coefficients in the effect of a variable at the values `at` of the moderator. The variable's
  * coefficient plus w times that of its interaction with the moderator (`weights` undefined: the formulas of the caller)
  * where no other column of the model changes with it; else the change of all the columns that do, for a model that has the
- * interaction as I(X * W), say. Throws for a term with which the effect is not one number at each value of the moderator.
- * `inside` are the columns that contain the variable, `held` those of the mediator, held for the treatment
+ * interaction as I(X * W), say. Throws for a term with which the effect is not one number at each value of the moderator
  */
-function effectAt(functions: EffectModel, columns: readonly ModelColumn[], variable: string, moderator: string, apart: readonly (readonly string[])[], model: string, at: readonly number[], options: { second?: EffectModel | undefined; held?: readonly number[] } = {}): { weights?: Map<number, Weights>; inside: number[] } {
+function effectAt(functions: EffectModel, columns: readonly ModelColumn[], variable: string, moderator: string, apart: readonly (readonly string[])[], model: string, at: readonly number[]): Map<number, Weights> | undefined {
   const j = columns.find((c) => c.parts.length === 1 && c.parts[0]!.variable === variable)?.j;
-  if (j === undefined) return { inside: [] };
-  const { second, held = [] } = options;
-  const products = termColumns(columns, apart).filter((k) => !held.includes(k));
-  const effect = effectOf(functions, j, { apart: [...products, ...held], held: moderator, second });
-  const own = termColumns(columns, [[variable, moderator]]);
-  const inside = containing(functions, j, effect, own);
-  if (effect.ok && effect.proportions.size === 0 && effect.curved.length === 0) return { inside };
-  const labelled = (k: number | undefined): string => (k === undefined ? "" : functions.columns.parts[k]!.map((q) => q.variable).join(":"));
-  if (!effect.ok && effect.open) throw new RangeError(`method "monteCarlo": ${cannotHold(variable, model, labelled(effect.terms[0]))}; or use method "mediate"`);
+  if (j === undefined) return undefined;
+  const products = termColumns(columns, apart), effect = effectOf(functions, j, { apart: products, held: moderator });
+  if (effect.ok && effect.proportions.size === 0 && effect.curved.length === 0) return undefined;
   const refuse = (): never => {
     const terms = effect.ok ? [...effect.curved, ...effect.proportions.keys()] : effect.terms;
-    throw new RangeError(`method "monteCarlo" does not take the term '${labelled(terms[0])}' of the ${model} model (its effects would be left out); use method "mediate"`);
+    throw new RangeError(`method "monteCarlo" does not take the term '${labelOf(functions, terms[0])}' of the ${model} model (its effects would be left out); use method "mediate"`);
   };
-  if (!effect.ok || effect.curved.length > 0 || effect.carrier === undefined || !isNumeric(functions, moderator)) return refuse();
-  const { carrier, proportions } = effect;
-  const changing = [...products, ...proportions.keys()].filter((k) => functions.kept.includes(k) || k === functions.offset);
-  return {
-    inside,
-    weights: new Map(at.map((w) => {
-      const weights = effectWeights(functions, j, carrier, changing, { [moderator]: w }) ?? refuse();
-      return [w, { coefficients: functions.kept.map((k) => weights[k]!), offset: functions.offset < 0 ? 0 : weights[functions.offset]! }];
-    })),
-  };
+  if (!effect.ok || effect.curved.length > 0 || !isNumeric(functions, moderator)) return refuse();
+  const changing = [...products, ...effect.proportions.keys()].filter((k) => functions.kept.includes(k) || k === functions.offset);
+  return new Map(at.map((w) => {
+    const weights = effectWeights(functions, j, changing, { [moderator]: w }) ?? refuse();
+    return [w, { coefficients: functions.kept.map((k) => weights[k]!), offset: functions.offset < 0 ? 0 : weights[functions.offset]! }];
+  }));
 }
 const rowsOfFit = (fit: MediationModel): number[] => ("family" in fit ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows);
 
@@ -707,10 +646,9 @@ export function moderatedMediation(modelM: MediationModel, modelY: MediationMode
   const between = (columns: readonly ModelColumn[], x: string, y: string): number =>
     columns.find((c) => c.parts.length === 2 && [x, y].every((v) => c.parts.some((q) => q.variable === v)))?.k ?? -1;
   const all = [[treat, moderator], [mediator, moderator]];
-  const values = [wLow, wHigh], { y: functionsY, second } = effectModelsOf(modelM, modelY, options);
-  const { weights: treatM } = effectAt(effectModelOf(modelM), columnsM, treat, moderator, all, "mediator", values);
-  const { weights: mediatorY, inside } = effectAt(functionsY, columnsY, mediator, moderator, all, "outcome", values, { second });
-  const { weights: treatY } = effectAt(functionsY, columnsY, treat, moderator, all, "outcome", values, { second: withoutTreatment(second, modelM, treat), held: inside });
+  const values = [wLow, wHigh], functionsY = effectModelOf(modelY, options);
+  const treatM = effectAt(effectModelOf(modelM, options), columnsM, treat, moderator, all, "mediator", values);
+  const [mediatorY, treatY] = [mediator, treat].map((v) => effectAt(functionsY, columnsY, v, moderator, all, "outcome", values));
   const tM = coefficientOf(columnsM, treat), tY = coefficientOf(columnsY, treat);
   const wM = codedColumn(columnsM, moderator), wY = codedColumn(columnsY, moderator);
   const a1 = tM.k, a3 = between(columnsM, treat, moderator);

@@ -43,16 +43,18 @@ describe("a mediator that is a call of several columns", () => {
     ["trt:I(w/h^2)", "I(w/h^2)"],
     ["trt:log(I(w/h^2))", "I(w/h^2)"],
     ["I(w/h^2):g", "I(w/h^2)"],
-    ["I(w/h):g", "I(w/h^2)"],
-    ["w0 + trt:w", "I(w - w0)"],
     ["trt:log(bmi)", "log(bmi)"],
     ["trt:scale(bmi)", "scale(bmi)"],
     ["trt:poly(bmi, 2)", "bmi"],
     ["trt:I(bmi * 2)", "I(bmi * 2)"],
-    ["bmi:g", "log(bmi)"],
   ];
   it.each(FAIL)("%s beside %s is a term of the mediator", (term, m) => {
     expect(() => sobelTest(lm(`${m} ~ trt`, data), lm(`Y ~ trt + ${m} + ${term}`, data), { ...t, mediator: m })).toThrow("use mediate");
+  });
+  // (other terms, also those that read the same variables, are held: 1.49.2, round 6)
+  it.each([["I(w/h):g", "I(w/h^2)", "bmi"], ["w0 + trt:w", "I(w - w0)", "ch"], ["bmi:g", "log(bmi)", "lbmi"]])("%s beside %s is a covariate", (term, call, column) => {
+    const run = (m: string): number => sobelTest(lm(`${m} ~ trt`, data), lm(`Y ~ trt + ${m} + ${term}`, data), { ...t, mediator: m }).ab;
+    near(run(call), run(column));
   });
   it("moderatedMediation takes a covariate that shares a column", () => {
     const run = (m: string): number => {
@@ -80,9 +82,10 @@ describe("a predictor that is a call of several columns", () => {
     a.se.forEach((v, i) => near(v, b.se[i]!));
     johnsonNeyman(lm(f, data), data, { pred, modx: "z" }).bounds.forEach((v, i) => near(v, b.jn!.bounds[i]!));
   });
-  it("an error where no column of the call can change alone", () => {
-    for (const [f, pred] of [["Y ~ I(w/h^2) * z + w + h", "I(w/h^2)"], ["Y ~ log(bmi) * z + bmi", "log(bmi)"]] as const) {
-      expect(() => simSlopes(lm(f, data), data, { pred, ...o }), f).toThrow("no single slope");
+  it("beside terms that read the same variables: the slopes of the column", () => {
+    for (const [f, pred, column] of [["w + h", "I(w/h^2)", "bmi"], ["bmi", "log(bmi)", "lbmi"]] as const) {
+      const [a, b] = [pred, column].map((p) => simSlopes(lm(`Y ~ ${p} * z + ${f}`, data), data, { pred: p, ...o }).estimate);
+      a!.forEach((v, i) => near(v, b![i]!));
     }
   });
 });

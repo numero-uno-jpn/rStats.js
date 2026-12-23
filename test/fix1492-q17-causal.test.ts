@@ -66,9 +66,10 @@ describe("a mediator that is a call is a quantity of its own (O1, O2)", () => {
     }
     expect(answered).toBeGreaterThan(100);
   });
-  it("M held in one model and pre in the other fix I(M - pre)", () => {
-    const m = "I(M - pre)";
-    expect(() => sobelTest(lm(`${m} ~ X + pre`, data), lm(`Y ~ X + ${m} + M`, data), { treat: "X", mediator: m })).toThrow("use the same covariates in both models");
+  it("M held in one model and pre in the other: the results of the column", () => {
+    const m = "I(M - pre)", more = { ...data, D: CALLS[m]! } as DataFrame;
+    const [one, two] = [m, "D"].map((v) => sobelTest(lm(`${v} ~ X + pre`, more), lm(`Y ~ X + ${v} + M`, more), { treat: "X", mediator: v }));
+    near([one!.a, one!.b, one!.sb], [two!.a, two!.b, two!.sb], m);
   });
   it("rows that only one model uses", () => {
     const z = col((i) => (i % 9 === 0 ? NaN : u()));

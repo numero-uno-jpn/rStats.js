@@ -1698,8 +1698,8 @@ function heldProblem(s: ClmState, r: number | undefined, t: number | undefined):
  * R interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.
  *
  * A profile limit is infinite where the profile levels off below the level (a warning says so), and `NaN` with a warning
- * where the maximum with the coefficient held could not be found. A scale coefficient whose profile jumps past the level at 0
- * (a covariate that has values of 0) has its limit at the jump, with a warning.
+ * where the coefficient has no finite estimate or the maximum with it held could not be found. Where the profile jumps past
+ * the level (with a scale model, for example at a slope of 0), the limit is the place of the jump, with a warning.
  *
  * @param fit A fit returned by {@link clm}.
  * @param options The method, level and coefficients.
@@ -1753,9 +1753,11 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
   const ordinary = own === s && s.centred === undefined && s.basis === undefined;
   const values = cand.map((c) => {
     const direct = ordinary ? profileLimits(s, c, z) : undefined;
-    // (without a scale part the likelihood is concave in the parameters: one maximum with the coefficient held)
-    if (direct !== undefined && s.problem.S[0]!.length === 0) { warnings.push(...direct.warnings); return direct.limits; }
-    const r = steadyLimits(own, c, z, direct?.limits);
+    // (without a scale part the likelihood is concave in the parameters: one maximum with the coefficient held. With one
+    // there can be others in small samples, where the limits are far from those of the normal distribution)
+    const regular = (v: number): boolean => { const by = Math.abs(v - est[c.k]!) / (z * se[c.k]!); return by > 0.6 && by < 1.7; };
+    if (direct !== undefined && (s.problem.S[0]!.length === 0 || (s.problem.S.length > 100 && direct.limits.every(regular)))) { warnings.push(...direct.warnings); return direct.limits; }
+    const r = steadyLimits(own, c, z, direct?.limits, s.problem.S[0]!.length === 0 || converged(fit));
     warnings.push(...r.warnings);
     return r.limits;
   });
@@ -1775,7 +1777,7 @@ function profileLimits(s: ClmState, c: { k: number; label: string }, z: number):
   const nll0 = clmEvaluate(s.problem, s.psi, false).value, wScale = 2 ** s.wExp;
   // in the fit's coordinates the location and scale parameters are R's times 2^e (M is the identity there)
   const k = c.k, hat = s.psi[k]!, seInt = Math.sqrt(s.vInternal[k]![k]!);
-  if (!Number.isFinite(seInt)) return { limits: [NaN, NaN], warnings };
+  if (!Number.isFinite(seInt)) return undefined;
   let warm = s.psi.slice();
   const evaluate = memoizeVector((p) => clmEvaluate(s.problem, p));
   // (beyond this a scale coefficient takes the digits of the thresholds away: a part of the scale of e^12)
@@ -1806,6 +1808,26 @@ function profileLimits(s: ClmState, c: { k: number; label: string }, z: number):
   }
 }
 
+/**
+ * The covariance of the parameters of a fit whose Hessian is singular because some of them run to infinity (the thresholds
+ * of a category that a group of the nominal effects lacks): that of the others, with these where they are. `isFree` tells
+ * whether a combination of the parameters is one of the others
+ */
+function finitePart(p: ClmProblem, psi: readonly number[], wScale: number): { V: number[][]; isFree: (m: readonly number[]) => boolean } | undefined {
+  const { nA, a, pX } = clmSizes(p), H = clmEvaluate(p, psi).hessian;
+  if (H.some((r) => r.some((v) => !Number.isFinite(v)))) return undefined;
+  const norm = (rows: readonly (readonly number[])[], j: number): number => Math.sqrt(rows.reduce((t, r) => t + r[j]! ** 2, 0)) || 1;
+  const unit = psi.map((_, j) => 1 / (j < nA ? norm(p.N, Math.floor(j / a)) : j < nA + pX ? norm(p.X, j - nA) : norm(p.S, j - nA - pX)));
+  const { values, vectors } = eigen(H.map((r, i) => r.map((v, j) => v * unit[i]! * unit[j]!)), { symmetric: true });
+  const top = maxOf(values.map(Math.abs)), kept = values.map((v) => v > 1e-10 * top);
+  const V = psi.map((_, i) => psi.map((__, j) => values.reduce((t, v, k) => (kept[k] ? t + (vectors![i]![k]! * vectors![j]![k]!) / v : t), 0) * unit[i]! * unit[j]! / wScale));
+  const isFree = (m: readonly number[]): boolean => {
+    const own = m.map((v, i) => v * unit[i]!), size = Math.hypot(...own);
+    return values.every((_, k) => kept[k] || Math.abs(own.reduce((t, v, i) => t + v * vectors![i]![k]!, 0)) < 1e-6 * size);
+  };
+  return { V, isFree };
+}
+
 /** The number b as a problem's offset x b (with o) in the units of its largest value, whose log goes to `offsetLog` */
 const offsetInUnits = (p: ClmProblem): ClmProblem => {
   const size = p.offset.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
@@ -1821,12 +1843,14 @@ const offsetInUnits = (p: ClmProblem): ClmProblem => {
  * has an infinite limit; one that jumps over z^2 (at a slope of 0, where the scale of a group can follow the slope to 0
  * on one side only) has its limit at the jump; both with a warning, as a limit of NaN where the search failed. With a scale part the
  * likelihood can have several maxima with the coefficient held: at each limit, those of the plain search (`direct`)
- * included, the maximum is looked for from more starts, and where one is higher the search for the limit goes on from there
+ * included, the maximum is looked for from more starts, and where one is higher the search for the limit goes on from there.
+ * `thorough`: a side that this does not settle is followed outwards point by point (not for a fit that has no maximum itself)
  */
-function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, direct?: readonly number[]): { limits: number[]; warnings: string[] } {
+function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, direct: readonly number[] | undefined, thorough: boolean): { limits: number[]; warnings: string[] } {
   const warnings: string[] = [];
-  const cs = s.centred, base = cs?.problem ?? s.problem, psi0 = cs?.psi ?? s.psi, V = cs?.vInternal ?? s.vInternal;
+  const cs = s.centred, base = cs?.problem ?? s.problem, psi0 = cs?.psi ?? s.psi, covariance = cs?.vInternal ?? s.vInternal;
   const nll0 = clmEvaluate(base, psi0, false).value, wScale = 2 ** s.wExp;
+  const part = covariance.every((v) => v.every(Number.isFinite)) ? undefined : finitePart(base, psi0, wScale), V = part?.V ?? covariance;
   const { nA, pX, pS } = clmSizes(base), at = nA + pX, k = c.k, ofScale = k >= at, t = k - at;
   // the coefficient as m'psi at the estimates (on a basis a combination; with centred scale covariates a location
   // coefficient is exp(kappa) times that of the fit's coordinates)
@@ -1849,7 +1873,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
   }
   const Vm = V.map((r) => dotOf(r, m)), size = dotOf(m, Vm), exp = ofScale && cs !== undefined ? cs.sExp[t]! : s.exps[k]!;
   const se = Math.sqrt(size) * (inLog ? Math.abs(hat) : 1);
-  if (!(se > 0) || !Number.isFinite(se) || !Number.isFinite(hat) || underflow || (inLog && !(Math.abs(hat) > 1e-290 && Math.abs(hat) < 1e290))) {
+  if (part?.isFree(m) === false || !(se > 0) || !Number.isFinite(se) || !Number.isFinite(hat) || underflow || (inLog && !(Math.abs(hat) > 1e-290 && Math.abs(hat) < 1e290))) {
     return { limits: [NaN, NaN], warnings: ["lower", "upper"].map((side) => `the profile of ${c.label} could not be followed to the ${side} limit`) };
   }
   // where the others go with the coefficient (or its log), by the covariance
@@ -1935,12 +1959,19 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
   };
   /** The parameters at b that keep each row as those at `was` do, as a change of b in a group of a small scale needs */
   const kept = (b: number, psi: readonly number[], was: number): number[] => withScale(problemAt(b), pin(psi.slice(), was), pin(psi.slice(), b).slice(scaleAt), problemAt(was));
+  // (`careful`: set once a lower maximum was taken for the highest; each point is then also reached in short steps from its neighbours)
+  let careful = false, searches = 0, evaluations = 0;
+  /** The likelihood of a problem, up to a number of evaluations for one limit: beyond it (about 2 s) the way is one that the search cannot follow */
+  const evaluatorOf = (problem: ClmProblem) => (v: readonly number[]): ClmEvaluation => {
+    if (++evaluations > 1e5) throw new NotOrdinary();
+    return clmEvaluate(problem, v);
+  };
   /** The parameters at b, followed in short steps from the point `from`: the maximum that belongs to that at the estimates */
   const followed = (from: Point, b: number): number[] | undefined => {
     const steps = 16;
     let last = from.psi, before: number[] | undefined;
     for (let i = 1; i <= steps; i++) {
-      const at = from.b + ((b - from.b) * i) / steps, problem = problemAt(at), evaluate = (v: readonly number[]): ClmEvaluation => clmEvaluate(problem, v);
+      const at = from.b + ((b - from.b) * i) / steps, problem = problemAt(at), evaluate = evaluatorOf(problem);
       const ahead = [last, kept(at, last, from.b + ((b - from.b) * (i - 1)) / steps), ...(before === undefined ? [] : [last.map((v, j) => 2 * v - before![j]!)])];
       const start = ahead.map((v) => pin(v.slice(), at)).filter((v) => v.every(Number.isFinite)).map((v) => ({ v, value: clmEvaluate(problem, v, false).value }))
         .reduce((x, y) => (y.value < x.value ? y : x), { v: last, value: Infinity });
@@ -1952,10 +1983,8 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
     }
     return last;
   };
-  /** Set once a lower maximum was taken for the highest: then each point is also reached in short steps from its neighbours */
-  let careful = false, searches = 0;
   const search = (b: number, thorough = false, more: readonly number[][] = []): Point | undefined => {
-    const problem = problemAt(b), evaluate = (v: readonly number[]): ClmEvaluation => clmEvaluate(problem, v);
+    const problem = problemAt(b), evaluate = evaluatorOf(problem);
     const above = seen.findIndex((q) => q.b >= b), beside = [seen[above < 0 ? seen.length - 1 : above], seen[above - 1]].filter((q) => q !== undefined);
     // (a limit that has not been found by then lies on a way that the search cannot follow)
     if (careful && ++searches > 80) throw new NotOrdinary();
@@ -2046,52 +2075,88 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
     }
     return Math.abs(root(b));
   };
+  /** What the profile does on one side: it has the level at b, jumps over it there, or stays below it for ever */
+  type Side = { b: number; kind: "reached" | "jumps" | "never" };
+  const isShort = (b: number): boolean => reach(b)?.short !== false;
+  /** The limit of the plain search where it has the statistic of the level from more starts too; else undefined */
+  const quick = (dir: 1 | -1, i: number): Side | undefined => {
+    let b = direct === undefined ? limit(dir) : ldexp(direct[i]!, exp);
+    for (let turn = 0, before = NaN; Number.isFinite(b); turn++) {
+      const found = surely(b);
+      if (Math.abs(found - z) <= 1e-5) return isShort(b) ? undefined : { b, kind: "reached" };
+      if (found > z) {
+        // a jump: with the same starts, below the level on this side of it and above on the other
+        const e = 1e-7 * Math.max(Math.abs(b), Math.abs(b - hat));
+        if (!(surely(b - dir * e) < z - 1e-3 && surely(b + dir * e) > z + 1e-3) || isShort(b)) return undefined;
+        return { b: !ofScale && Math.abs(b) < 1e-9 * Math.abs(hat) ? 0 : b, kind: "jumps" };
+      }
+      if (Math.abs(found - before) < 1e-5 * z || turn === 6) return undefined;
+      before = found;
+      // (the points found so far belong to a lower maximum: the search goes on from this one)
+      careful = true;
+      const at = reach(b)!;
+      seen.splice(0, seen.length, ...(dir > 0 ? [first, at] : [at, first]));
+      b = limit(dir, b);
+    }
+    return !ofScale && dir * hat < 0 && surely(0) > z ? undefined : { b, kind: "never" };
+  };
+  /**
+   * The same from points further and further out, each from all the starts. The statistic of a search that ended short is at
+   * most the one found, so that a point below the level is below it; one above it counts where the search reached its end
+   */
+  const settled = (dir: 1 | -1): Side | undefined => {
+    const statistic = (b: number): number => { careful = false; searches = 0; return surely(b); };
+    const toZero = !ofScale && dir * hat < 0, zero = toZero ? [0.5, 0.1, 1e-3, 1e-7].map((v) => v * hat).concat(0) : [];
+    // (the columns have values near 1 in these units: a fit that has separated its data, with a larger error, has no scale
+    // to go by; a part of the scale beyond about e^30 leaves the thresholds no digits)
+    if (!(se * z < 1e4)) return undefined;
+    const steps = Array.from({ length: 16 }, (_, i) => se * z * 2 ** (i - 1));
+    const points = [...zero, ...(ofScale ? [...steps.filter((v) => v < 6), 6, 10, 14, 18, 22, 26, 30] : steps).map((v) => hat + dir * v)].sort((x, y) => dir * (x - y));
+    let near = hat, vNear = 0, far = NaN, vFar = NaN, level = 0, lost = 0;
+    for (const b of points) {
+      const v = statistic(b);
+      if (v >= z) { far = b; vFar = v; break; }
+      level = (!toZero || dir * b > 0) && Math.abs(v - vNear) < 1e-4 * z ? level + 1 : 0;
+      near = b; vNear = v;
+      if (level === 2) return { b: dir * Infinity, kind: "never" };
+    }
+    if (Number.isNaN(far)) return undefined;
+    for (let i = 0; i < 60; i++) {
+      const width = Math.abs(far - near);
+      if (width <= 1e-9 * Math.max(Math.abs(near), Math.abs(far)) || (far === 0 && width <= 1e-7 * Math.abs(hat))) break;
+      const share = (z - vNear) / (vFar - vNear), byRatio = sameSide(near, far) && Math.abs(Math.log(far / near)) > 3;
+      const b = byRatio ? Math.sign(near) * Math.sqrt(Math.abs(near)) * Math.sqrt(Math.abs(far)) : near + (far - near) * (i % 3 === 2 || !(share > 0) ? 0.5 : Math.min(0.95, Math.max(0.05, share)));
+      const v = statistic(b);
+      if (Math.abs(v - z) <= 1e-9) return isShort(b) ? undefined : { b, kind: "reached" };
+      if (v < z) { near = b; vNear = v; } else { far = b; vFar = v; }
+      lost = v < z || !isShort(b) ? 0 : lost + 1;
+      if (lost === 5) return undefined;
+    }
+    if (!Number.isFinite(vFar) || isShort(far)) return undefined;
+    const isJump = vFar - vNear > 1e-3;
+    // (the scale of a group follows the slope to 0: a jump close to 0 is the one at 0, for want of digits)
+    return { b: isJump && toZero && Math.abs(far) <= 1e-3 * Math.abs(hat) ? 0 : far, kind: isJump ? "jumps" : "reached" };
+  };
   const limits = ([-1, 1] as const).map((dir, i) => {
-    const side = dir > 0 ? "upper" : "lower", failed = (): number => {
+    const attempt = (f: () => Side | undefined): Side | undefined => {
+      careful = false;
+      searches = 0;
+      evaluations = 0;
+      try {
+        return f();
+      } catch (e) {
+        if (!(e instanceof NotOrdinary)) throw e;
+        return undefined;
+      }
+    };
+    const side = dir > 0 ? "upper" : "lower", found = attempt(() => quick(dir, i)) ?? (thorough ? attempt(() => settled(dir)) : undefined);
+    if (found === undefined) {
       warnings.push(`the profile of ${c.label} could not be followed to the ${side} limit`);
       return NaN;
-    };
-    careful = false;
-    searches = 0;
-    let b: number, isJump = false;
-    try {
-      b = direct === undefined ? limit(dir) : ldexp(direct[i]!, exp);
-      for (let turn = 0, before = NaN; Number.isFinite(b); turn++) {
-        const found = surely(b);
-        if (Math.abs(found - z) <= 1e-5) break;
-        if (found > z) {
-          // a jump: with the same starts, below the level on this side of it and above on the other
-          const e = 1e-7 * Math.max(Math.abs(b), Math.abs(b - hat));
-          const [near, far] = [surely(b - dir * e), surely(b + dir * e)];
-          isJump = near < z - 1e-3 && far > z + 1e-3;
-          if (!isJump) return failed();
-          if (!ofScale && Math.abs(b) < 1e-9 * Math.abs(hat)) b = 0;
-          break;
-        }
-        // (the limit lies further out each time and the statistic stays: it has levelled off)
-        if (Math.abs(found - before) < 1e-5 * z) { b = dir * Infinity; break; }
-        if (turn === 6) return failed();
-        before = found;
-        // (the points found so far belong to a lower maximum: the search goes on from this one)
-        careful = true;
-        const at = reach(b)!;
-        seen.splice(0, seen.length, ...(dir > 0 ? [first, at] : [at, first]));
-        b = limit(dir, b);
-      }
-      if (Number.isFinite(b)) {
-        const at = reach(b);
-        if (at === undefined || at.short) return failed();
-      }
-    } catch (e) {
-      if (!(e instanceof NotOrdinary)) throw e;
-      return failed();
     }
-    if (!Number.isFinite(b)) {
-      warnings.push(`the profile of ${c.label} does not reach the ${side} limit`);
-      return b;
-    }
-    if (isJump) warnings.push(`the profile of ${c.label} jumps at the ${side} limit`);
-    return direct !== undefined && b === ldexp(direct[i]!, exp) ? direct[i]! : ldexp(b, -exp);
+    if (found.kind === "never") warnings.push(`the profile of ${c.label} does not reach the ${side} limit`);
+    if (found.kind === "jumps") warnings.push(`the profile of ${c.label} jumps at the ${side} limit`);
+    return direct !== undefined && found.b === ldexp(direct[i]!, exp) ? direct[i]! : ldexp(found.b, -exp);
   });
   return { limits, warnings };
 }

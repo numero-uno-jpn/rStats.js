@@ -13,21 +13,26 @@ const dose = col((i) => 5 + X[i]! + u()), wt = col(() => 50 + 10 * u());
 const Y = col((i) => X[i]! + 0.5 * M[i]! + 0.3 * w[i]! / h[i]! ** 2 + G[i]! + u());
 const data = { X, C, G, W, M, h, w, w0, dose, wt, Y };
 
-// [the mediator, the covariates of both models, further terms of the outcome model that are one case, an error or not]
-const TABLE: readonly (readonly [string, string, readonly string[], boolean])[] = [
+// [the mediator, the covariates of both models, further terms of the outcome model that are one case, an error or not (an
+// expression is a column of the data: other terms that read its variables are held; X:M leaves X no single effect)]
+const TABLE: readonly (readonly [string, string, readonly string[], boolean | "of X"])[] = [
   ["M", "C", ["X:M", "I(X * M)", "X:log(M)", "X:scale(M)"], true],
   ["M", "C + G", ["M:G", "I(M * G)", "log(M):G"], true],
   ["M", "C + G", ["C:G", "I(C * G)", "I(M^2)"], false],
-  ["I(M - C)", "C", ["X:M", "I(X * M)", "X:I(M - C)", "I(X * (M - C))", "X:log(M)"], true],
-  ["I(M - C)", "G", ["X:M", "I(X * M)", "X:I(M - C)", "I(X * (M - C))"], true],
-  ["I(M - C)", "C + G", ["M:G", "I(M * G)", "I(M - C):G"], true],
-  ["I(M - C)", "G", ["M:G", "I(M * G)", "I(M - C):G"], true],
+  ["I(M - C)", "C", ["X:I(M - C)", "I(X * (M - C))"], true],
+  ["I(M - C)", "C", ["X:M", "I(X * M)", "X:log(M)"], "of X"],
+  ["I(M - C)", "G", ["X:I(M - C)", "I(X * (M - C))"], true],
+  ["I(M - C)", "G", ["X:M", "I(X * M)"], "of X"],
+  ["I(M - C)", "C + G", ["I(M - C):G", "I((M - C) * G)"], true],
+  ["I(M - C)", "C + G", ["M:G", "I(M * G)"], false],
+  ["I(M - C)", "G", ["I(M - C):G"], true],
+  ["I(M - C)", "G", ["M:G", "I(M * G)"], false],
   ["I(M - C)", "C + G", ["C:G", "I(C * G)"], false],
   ["I(w/h^2)", "I(w0/h^2)", ["w"], false],
   ["I(w/h^2)", "h", ["w0:h", "I(w0 * h)"], false],
   ["I(w/h^2)", "I(w0/h^2) + G", ["G:I(w0/h^2)", "I(G * w0/h^2)"], false],
-  ["I(w/h^2)", "h", ["X:w", "I(X * w)"], true],
-  ["I(w/h^2)", "I(w0/h^2)", ["X:w", "I(X * w)"], true],
+  ["I(w/h^2)", "h", ["X:w", "I(X * w)"], "of X"],
+  ["I(w/h^2)", "I(w0/h^2)", ["X:w", "I(X * w)"], "of X"],
 ];
 
 describe("terms of the mediator and the treatment (O3)", () => {
@@ -42,7 +47,7 @@ describe("terms of the mediator and the treatment (O3)", () => {
           moderatedMediation: () => moderatedMediation(m, y, data, { treat: "X", mediator, moderator: "W", nmc: 20, method: "monteCarlo" }),
         };
         for (const [name, call] of Object.entries(calls)) {
-          if (error) expect(call, `${name}: ${term}`).toThrow(/use (method "mediate"|mediate)/);
+          if (error === true || (error && name !== "sobelTest")) expect(call, `${name}: ${term}`).toThrow(/use (method "mediate"|mediate)/);
           // (moderatedMediation takes no second term of the mediator at all)
           else if (term !== "I(M^2)" || name !== "moderatedMediation") expect(call, `${name}: ${term}`).not.toThrow();
         }
@@ -51,7 +56,7 @@ describe("terms of the mediator and the treatment (O3)", () => {
   }
   it("the treatment as a call of several columns", () => {
     const t = { treat: "I(dose/wt)", mediator: "M" };
-    for (const term of ["dose:G", "I(dose * G)"]) {
+    for (const term of ["I(dose/wt):G", "I((dose/wt) * G)"]) {
       for (const f of [sobelTest, mediationMonteCarlo]) expect(() => f(lm(`M ~ I(dose/wt) + wt + G + ${term}`, data), lm("Y ~ I(dose/wt) + wt + M", data), t)).toThrow("use mediate");
     }
   });

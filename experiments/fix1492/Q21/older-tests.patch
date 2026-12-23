@@ -1,0 +1,130 @@
+diff --git a/test/fix1492-p7-causal.test.ts b/test/fix1492-p7-causal.test.ts
+index 169afbe9d..356c257a5 100644
+--- a/test/fix1492-p7-causal.test.ts
++++ b/test/fix1492-p7-causal.test.ts
+@@ -55,11 +55,12 @@ describe("simSlopes and johnsonNeyman with the name of a coefficient (C1, C2)",
+   });
+   it("where the column cannot change alone, or is no difference of levels: an error", () => {
+     const run = (f: string, pred: string): unknown => simSlopes(lm(f, data), data, { pred, ...o });
+-    expect(() => run("Y ~ log(M) * W + M", "log(M)")).toThrow("no single slope");
++    // (an expression is a column of the data: M beside it is held)
++    expect(run("Y ~ log(M) * W + M", "log(M)")).toBeDefined();
+     expect(() => run("Y ~ poly(M, 2) * W", "poly(M, 2)1")).toThrow("no single slope");
+     expect(() => run("Y ~ Tr * W - 1", "Trtreated")).toThrow("a column for every level");
+     expect(() => run("Y ~ factor(X) * W + factor(X):C", "factor(X)1")).toThrow("a column for every level");
+-    expect(() => run("Y ~ log(M) * W + offset(M)", "log(M)")).toThrow("offset");
++    expect(() => run("Y ~ log(M) * W + offset(log(M))", "log(M)")).toThrow("offset");
+     expect(() => run("Y ~ Tr * W", "Tr")).toThrow("no coefficients 'Tr' and 'Tr:W'");
+   });
+ });
+@@ -73,10 +74,10 @@ describe("the interactions of sobelTest and mediationMonteCarlo (C3)", () => {
+       for (const [m, y, mediator] of [
+         ["log(M) ~ X", "Y ~ X * log(M)", "log(M)"], ["scale(M) ~ X", "Y ~ X * scale(M)", "scale(M)"], ["I(M * 2) ~ X", "Y ~ X * I(M * 2)", "I(M * 2)"],
+         ["M ~ X", "Y ~ X + M + X:log(M)", "M"], ["M ~ X", "Y ~ X + M + X:poly(M, 2)", "M"], ["M ~ X", "Y ~ X + M + factor(X):scale(M)", "M"],
+-        ["M ~ X", "Y ~ X + M + I(X * log(M))", "M"], ["log(M) ~ X", "Y ~ X + log(M) + X:M", "log(M)"],
++        ["M ~ X", "Y ~ X + M + I(X * log(M))", "M"], ["log(M) ~ X", "Y ~ X + log(M) + I(X * log(M))", "log(M)"],
+       ] as const) expect(call(f, m, y, mediator), y).toThrow("interaction");
+       for (const [m, y, mediator, treat] of [
+-        ["log(M) ~ X", "Y ~ X + log(M) * C", "log(M)", "X"], ["log(M) ~ X", "Y ~ X + log(M) + M:C", "log(M)", "X"], ["M ~ scale(X) * C", "Y ~ scale(X) + M", "M", "scale(X)"],
++        ["log(M) ~ X", "Y ~ X + log(M) * C", "log(M)", "X"], ["log(M) ~ X", "Y ~ X + log(M) + I(log(M) * C)", "log(M)", "X"], ["M ~ scale(X) * C", "Y ~ scale(X) + M", "M", "scale(X)"],
+       ] as const) expect(call(f, m, y, mediator, treat), `${m}; ${y}`).toThrow("use mediate");
+       expect(call(f, "scale(M) ~ scale(X)", "Y ~ scale(X) * scale(M)", "scale(M)", "scale(X)")).toThrow("interaction");
+       // no interaction: a covariate that the mediator's call reads too, and a second term of the mediator
+diff --git a/test/fix1492-q2-causal.test.ts b/test/fix1492-q2-causal.test.ts
+index cda4dc576..0315d9827 100644
+--- a/test/fix1492-q2-causal.test.ts
++++ b/test/fix1492-q2-causal.test.ts
+@@ -43,17 +43,19 @@ describe("a mediator that is a call of several columns", () => {
+     ["trt:I(w/h^2)", "I(w/h^2)"],
+     ["trt:log(I(w/h^2))", "I(w/h^2)"],
+     ["I(w/h^2):g", "I(w/h^2)"],
+-    ["I(w/h):g", "I(w/h^2)"],
+-    ["w0 + trt:w", "I(w - w0)"],
+     ["trt:log(bmi)", "log(bmi)"],
+     ["trt:scale(bmi)", "scale(bmi)"],
+     ["trt:poly(bmi, 2)", "bmi"],
+     ["trt:I(bmi * 2)", "I(bmi * 2)"],
+-    ["bmi:g", "log(bmi)"],
+   ];
+   it.each(FAIL)("%s beside %s is a term of the mediator", (term, m) => {
+     expect(() => sobelTest(lm(`${m} ~ trt`, data), lm(`Y ~ trt + ${m} + ${term}`, data), { ...t, mediator: m })).toThrow("use mediate");
+   });
++  // (other terms, also those that read the same variables, are held: 1.49.2, round 6)
++  it.each([["I(w/h):g", "I(w/h^2)", "bmi"], ["w0 + trt:w", "I(w - w0)", "ch"], ["bmi:g", "log(bmi)", "lbmi"]])("%s beside %s is a covariate", (term, call, column) => {
++    const run = (m: string): number => sobelTest(lm(`${m} ~ trt`, data), lm(`Y ~ trt + ${m} + ${term}`, data), { ...t, mediator: m }).ab;
++    near(run(call), run(column));
++  });
+   it("moderatedMediation takes a covariate that shares a column", () => {
+     const run = (m: string): number => {
+       setSeed(1);
+@@ -80,9 +82,10 @@ describe("a predictor that is a call of several columns", () => {
+     a.se.forEach((v, i) => near(v, b.se[i]!));
+     johnsonNeyman(lm(f, data), data, { pred, modx: "z" }).bounds.forEach((v, i) => near(v, b.jn!.bounds[i]!));
+   });
+-  it("an error where no column of the call can change alone", () => {
+-    for (const [f, pred] of [["Y ~ I(w/h^2) * z + w + h", "I(w/h^2)"], ["Y ~ log(bmi) * z + bmi", "log(bmi)"]] as const) {
+-      expect(() => simSlopes(lm(f, data), data, { pred, ...o }), f).toThrow("no single slope");
++  it("beside terms that read the same variables: the slopes of the column", () => {
++    for (const [f, pred, column] of [["w + h", "I(w/h^2)", "bmi"], ["bmi", "log(bmi)", "lbmi"]] as const) {
++      const [a, b] = [pred, column].map((p) => simSlopes(lm(`Y ~ ${p} * z + ${f}`, data), data, { pred: p, ...o }).estimate);
++      a!.forEach((v, i) => near(v, b![i]!));
+     }
+   });
+ });
+diff --git a/test/fix1492-q9-causal.test.ts b/test/fix1492-q9-causal.test.ts
+index 1b3b1ce1e..20ea90b74 100644
+--- a/test/fix1492-q9-causal.test.ts
++++ b/test/fix1492-q9-causal.test.ts
+@@ -13,21 +13,26 @@ const dose = col((i) => 5 + X[i]! + u()), wt = col(() => 50 + 10 * u());
+ const Y = col((i) => X[i]! + 0.5 * M[i]! + 0.3 * w[i]! / h[i]! ** 2 + G[i]! + u());
+ const data = { X, C, G, W, M, h, w, w0, dose, wt, Y };
+ 
+-// [the mediator, the covariates of both models, further terms of the outcome model that are one case, an error or not]
+-const TABLE: readonly (readonly [string, string, readonly string[], boolean])[] = [
++// [the mediator, the covariates of both models, further terms of the outcome model that are one case, an error or not (an
++// expression is a column of the data: other terms that read its variables are held; X:M leaves X no single effect)]
++const TABLE: readonly (readonly [string, string, readonly string[], boolean | "of X"])[] = [
+   ["M", "C", ["X:M", "I(X * M)", "X:log(M)", "X:scale(M)"], true],
+   ["M", "C + G", ["M:G", "I(M * G)", "log(M):G"], true],
+   ["M", "C + G", ["C:G", "I(C * G)", "I(M^2)"], false],
+-  ["I(M - C)", "C", ["X:M", "I(X * M)", "X:I(M - C)", "I(X * (M - C))", "X:log(M)"], true],
+-  ["I(M - C)", "G", ["X:M", "I(X * M)", "X:I(M - C)", "I(X * (M - C))"], true],
+-  ["I(M - C)", "C + G", ["M:G", "I(M * G)", "I(M - C):G"], true],
+-  ["I(M - C)", "G", ["M:G", "I(M * G)", "I(M - C):G"], true],
++  ["I(M - C)", "C", ["X:I(M - C)", "I(X * (M - C))"], true],
++  ["I(M - C)", "C", ["X:M", "I(X * M)", "X:log(M)"], "of X"],
++  ["I(M - C)", "G", ["X:I(M - C)", "I(X * (M - C))"], true],
++  ["I(M - C)", "G", ["X:M", "I(X * M)"], "of X"],
++  ["I(M - C)", "C + G", ["I(M - C):G", "I((M - C) * G)"], true],
++  ["I(M - C)", "C + G", ["M:G", "I(M * G)"], false],
++  ["I(M - C)", "G", ["I(M - C):G"], true],
++  ["I(M - C)", "G", ["M:G", "I(M * G)"], false],
+   ["I(M - C)", "C + G", ["C:G", "I(C * G)"], false],
+   ["I(w/h^2)", "I(w0/h^2)", ["w"], false],
+   ["I(w/h^2)", "h", ["w0:h", "I(w0 * h)"], false],
+   ["I(w/h^2)", "I(w0/h^2) + G", ["G:I(w0/h^2)", "I(G * w0/h^2)"], false],
+-  ["I(w/h^2)", "h", ["X:w", "I(X * w)"], true],
+-  ["I(w/h^2)", "I(w0/h^2)", ["X:w", "I(X * w)"], true],
++  ["I(w/h^2)", "h", ["X:w", "I(X * w)"], "of X"],
++  ["I(w/h^2)", "I(w0/h^2)", ["X:w", "I(X * w)"], "of X"],
+ ];
+ 
+ describe("terms of the mediator and the treatment (O3)", () => {
+@@ -42,7 +47,7 @@ describe("terms of the mediator and the treatment (O3)", () => {
+           moderatedMediation: () => moderatedMediation(m, y, data, { treat: "X", mediator, moderator: "W", nmc: 20, method: "monteCarlo" }),
+         };
+         for (const [name, call] of Object.entries(calls)) {
+-          if (error) expect(call, `${name}: ${term}`).toThrow(/use (method "mediate"|mediate)/);
++          if (error === true || (error && name !== "sobelTest")) expect(call, `${name}: ${term}`).toThrow(/use (method "mediate"|mediate)/);
+           // (moderatedMediation takes no second term of the mediator at all)
+           else if (term !== "I(M^2)" || name !== "moderatedMediation") expect(call, `${name}: ${term}`).not.toThrow();
+         }
+@@ -51,7 +56,7 @@ describe("terms of the mediator and the treatment (O3)", () => {
+   }
+   it("the treatment as a call of several columns", () => {
+     const t = { treat: "I(dose/wt)", mediator: "M" };
+-    for (const term of ["dose:G", "I(dose * G)"]) {
++    for (const term of ["I(dose/wt):G", "I((dose/wt) * G)"]) {
+       for (const f of [sobelTest, mediationMonteCarlo]) expect(() => f(lm(`M ~ I(dose/wt) + wt + G + ${term}`, data), lm("Y ~ I(dose/wt) + wt + M", data), t)).toThrow("use mediate");
+     }
+   });

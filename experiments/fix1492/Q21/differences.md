@@ -1,0 +1,2 @@
+- No comparison with R was changed or added. The mediation and slope functions with an expression as mediator or predictor: the model is that with the expression as a data column.
+- clmConfint with a scale model: at a jump of the profile the limit is the place of the jump, with a warning.

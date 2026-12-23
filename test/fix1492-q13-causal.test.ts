@@ -1,5 +1,6 @@
 // 1.49.2, round 4 O2, O6, O7: two spellings of one space of functions have the same answer or the same refusal. Expected
-// values: the change of the prediction for one unit, by predict on changed data
+// values: the change of the prediction for one unit, by predict on changed data. A mediator or predictor that is an
+// expression is a column of the data (round 6): the other terms are held, also those that read the same variables
 import { describe, expect, it } from "vitest";
 import { lm, predict, setSeed, type DataFrame } from "../src/index.js";
 import { mediationMonteCarlo, moderatedMediation, johnsonNeyman, simSlopes, sobelTest } from "../src/entries/causal.js";
@@ -41,8 +42,9 @@ const same = (a: number[] | string, b: number[] | string, at: string): void => {
 };
 
 const D = "I(M - pre)", B = "I(w/h^2)";
-// [the mediator, spellings of one space beside it (with X), an answer (true) or a refusal]
-const PAIRS: readonly (readonly [string, readonly string[], boolean])[] = [
+// [the mediator, spellings of one space beside it (with X), an answer (true), one of sobelTest alone (it does not take the
+// effect of X, which X:M makes none), or a refusal]
+const PAIRS: readonly (readonly [string, readonly string[], boolean | "sobelTest"])[] = [
   [D, ["pre * G", "G + G:pre", "pre + G + G:pre", "G + pre:G + pre", "G + I(pre * (G == \"b\")) + I(pre * (G == \"c\")) + pre"], true],
   [D, ["C + pre", "I(C - pre) + C", "I(C - pre) + pre", "C + I(2 * pre + C)", "pre + C + I(C - pre)", "I(C - pre) + C + pre"], true],
   // (with M held instead of pre it is another effect: test/fix1492-q17-causal.test.ts, item 1)
@@ -50,11 +52,11 @@ const PAIRS: readonly (readonly [string, readonly string[], boolean])[] = [
   [D, ["M", "scale(M)", "M + pre"], true],
   [D, ["C + I(pre * C)", "C + C:pre", "I(pre * C) + C + I(3 * C)"], true],
   [D, ["G", "I(M - pre) + G", "factor(G)"], true],
-  [D, ["M:G + G", "G + G:M", "G * M", "I(M * (G == \"b\")) + I(M * (G == \"c\")) + G + M"], false],
-  [D, ["M:G", "G:M"], false],
-  [D, ["C + I(M * C)", "C + C:M"], false],
-  [D, ["X:M", "I(X * M)"], false],
-  [D, ["pre + X:M", "M + X:M", "pre + I(X * M)"], false],
+  [D, ["M:G + G", "G + G:M", "G * M", "I(M * (G == \"b\")) + I(M * (G == \"c\")) + G + M"], true],
+  [D, ["M:G", "G:M"], true],
+  [D, ["C + I(M * C)", "C + C:M"], true],
+  [D, ["X:M", "I(X * M)"], "sobelTest"],
+  [D, ["pre + X:M", "pre + I(X * M)"], "sobelTest"],
   ["M", ["C", "I(C - M)", "I(M + C)", "I(C - M) + C", "C + I(C - M)"], true],
   ["M", ["C * pre", "C + pre + I(C * pre)", "I(C - M) + pre + C:pre"], true],
   ["M", ["C + M:C", "C + I(M * C)", "I(C - M) + I(M * C)"], false],
@@ -62,8 +64,8 @@ const PAIRS: readonly (readonly [string, readonly string[], boolean])[] = [
   [B, ["C + h:C", "I(h * C) + C"], true],
   [B, ["w0 + h:w0", "I(h * w0) + w0"], true],
   [B, ["h + I(w0/h^2)", "I(w0/h^2) + h"], true],
-  [B, ["X:w", "I(X * w)"], false],
-  [B, ["w + h", "h + w"], false],
+  [B, ["X:w", "I(X * w)"], "sobelTest"],
+  [B, ["w + h", "h + w"], true],
 ];
 
 describe("the mediator beside spellings of one space (O2, O6)", () => {
@@ -71,14 +73,15 @@ describe("the mediator beside spellings of one space (O2, O6)", () => {
     it(`${m}: ${spellings[0]!}`, () => {
       for (const [name, f] of [["sobelTest", sobel], ["mediationMonteCarlo", carlo], ["moderatedMediation", moderated]] as const) {
         const first = f(m, spellings[0]!);
-        expect(typeof first, `${name}: ${String(first)}`).toBe(answered ? "object" : "string");
+        expect(typeof first, `${name}: ${String(first)}`).toBe(answered === true || answered === name ? "object" : "string");
         for (const rest of spellings.slice(1)) same(f(m, rest), first, `${name} ${rest}`);
       }
     });
   }
   it("the effect is the change of the prediction with the other columns held", () => {
     for (const [m, spellings, answered] of PAIRS) {
-      if (!answered || m === B || spellings[0] === "M") continue;
+      // (with M held too the effect of I(M - pre) is no change of the prediction for a change of M)
+      if (answered !== true || m === B || (m === D && spellings[0]!.includes("M"))) continue;
       for (const rest of spellings) {
         const fit = lm(`Y ~ X + ${m} + ${rest}`, data);
         const [p, q] = [data, { ...data, M: M.map((v) => v + 1) } as DataFrame].map((d) => (predict(fit, d) as { fit: number[] }).fit);
@@ -104,8 +107,8 @@ describe("the slope of a predictor in any order of the terms (O7)", () => {
   // [the predictor, the terms, the column of the data changed by one unit]
   const SLOPES: readonly (readonly [string, readonly string[]])[] = [
     ["I(M - C)", ["I(M - C) * W + C", "I(M - C) * W + C + M", "C + I(M - C) * W"]],
-    ["I(M - W)", ["I(M - W) * W", "I(M - W) * W + M", "M + I(M - W) * W", "W + M + I(M - W):W + I(M - W)"]],
-    ["I(M - W)", ["I(M - W) * W + M:W", "I(M - W) * W + I(W^2)", "M:W + M + I(M - W) * W"]],
+    ["I(M - W)", ["I(M - W) * W", "I(M - W) * W + M"]],
+    ["I(M - W)", ["I(M - W) * W + I(W^2)", "I(W^2) + I(M - W) * W"]],
     ["M", ["M * W + C", "M * W + I(C - M)", "M * W + C + I(C - M)", "I(C - M) + C + M * W"]],
   ];
   for (const [pred, spellings] of SLOPES) {
@@ -126,7 +129,11 @@ describe("the slope of a predictor in any order of the terms (O7)", () => {
       }
     });
   }
-  it("no single slope: an error in any order", () => {
-    for (const f of ["log(M) * W + M", "M + log(M) * W"]) expect(() => simSlopes(lm(`Y ~ ${f}`, data), data, { pred: "log(M)", modx: "W" }), f).toThrow("no single slope");
+  it("beside another term that reads the predictor's variable, in any order: the slope of the column", () => {
+    const more = { ...data, L: M.map(Math.log) } as DataFrame;
+    for (const f of ["@ * W + M", "M + @ * W"]) {
+      const [a, b] = ["log(M)", "L"].map((pred) => simSlopes(lm(`Y ~ ${f.replace("@", pred)}`, more), more, { pred, modx: "W" }).estimate);
+      same(a!, b!, f);
+    }
   });
 });

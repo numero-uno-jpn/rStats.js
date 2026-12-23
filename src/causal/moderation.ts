@@ -17,7 +17,7 @@ import type { DataFrame } from "../models/modelFrame.js";
 import { fitColumns, formulaInfoOf, type FormulaModelInfo } from "../models/formulaPredict.js";
 import { evaluateCalls, type ColumnPart } from "../models/modelMatrix.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
-import { effectModel, effectOf, effectWeights, isCombination, readsOf } from "./effectOf.js";
+import { asColumns, effectModel, effectOf, effectWeights, isCombination, readsOf } from "./effectOf.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { mean as meanDD, standardDeviation } from "../internal/summary.js";
 import { qt, pt } from "../distributions/t.js";
@@ -154,10 +154,10 @@ type FitColumns = Pick<ReturnType<typeof fitColumns>, "parts" | "columnsOf" | "c
 const isPlain = (part: ColumnPart, name: string): boolean => part.factor === undefined && part.name === part.variable && part.variable === name;
 
 /**
- * The columns of a fit with one column of a call (`log(M)`, `scale(X)`) or of a factor (`Trtreated`, `factor(X)1`) in
- * the place of a predictor of that name, and the data with its values: the slope is then the one in that column (for
- * treatment contrasts the difference between its level and the reference level), the other columns of a factor at 0. The
- * columns and data as they are when no coefficient has the name
+ * The columns of a fit with one column of a factor (`Trtreated`, `factor(X)1`) or of a matrix (`poly(X, 2)1`) in the
+ * place of a predictor of that name, and the data with its values: the slope is then the one in that column (for treatment
+ * contrasts the difference between its level and the reference level), the other columns of a factor at 0. The columns and
+ * data as they are when no coefficient has the name
  */
 function columnAsPredictor(columns: ReturnType<typeof fitColumns>, data: DataFrame, rows: readonly number[], pred: string): { columns: FitColumns; data: DataFrame } {
   const j = columns.parts.findIndex((q) => q.length === 1 && q[0]!.name === pred);
@@ -196,27 +196,23 @@ function slopeWeights(info: FormulaModelInfo, data: DataFrame, rows: readonly nu
   if (aliased.length > 0 && !isCombination(model, aliased)) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
   const reads = readsOf(model, j);
   // (products of the column itself, factor(X)1:C, and of other levels of its factor: the caller holds C and those levels)
-  const own = model.columns.parts[j]![0]!;
+  const own = model.parts[j]![0]!;
   const ofOwn = (q: ColumnPart): boolean => q.variable === own.variable && (q.index === own.index || q.factor !== undefined);
-  const apart = model.columns.parts.map((_, k) => k).filter((k) => k !== j && model.columns.parts[k]!.some(ofOwn));
+  const apart = model.parts.map((_, k) => k).filter((k) => k !== j && model.parts[k]!.some(ofOwn));
   const effect = effectOf(model, j, { apart, held: modx });
-  const label = (terms: readonly number[]): string => (terms.length === 0 ? "" : model.columns.parts[terms[0]!]!.map((part) => part.name).join(":"));
+  const label = (terms: readonly number[]): string => (terms.length === 0 ? "" : model.parts[terms[0]!]!.map((part) => part.name).join(":"));
   if ((effect.ok ? [...effect.curved, ...effect.proportions.keys()] : effect.terms).includes(model.offset)
     || (reads.length === 1 && model.offset >= 0 && readsOf(model, model.offset).includes(reads[0]!))) {
     throw new RangeError(`the model has an offset of '${reads.join("', '")}': the coefficient of '${pred}' is not the slope`);
-  }
-  if (!effect.ok && effect.open) {
-    throw new RangeError(`the model has no single slope of '${pred}': it cannot change with '${label(effect.terms)}' and the other covariates held (make '${pred}' a column of 'data' and refit for the slope with them held)`);
   }
   if (!effect.ok || effect.curved.length > 0) {
     throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself through the term '${label(effect.ok ? effect.curved : effect.terms)}': the model has no single slope`);
   }
   if (aliased.length === 0 && effect.proportions.size === 0) return undefined;
-  const { carrier } = effect;
-  if (carrier === undefined) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
+  if (effect.proportions.size === 0) throw new RangeError("the predictor's or the interaction's coefficient is aliased");
   const changing = [...apart, ...effect.proportions.keys()].filter((k) => model.kept.includes(k));
   return (w) => {
-    const weights = effectWeights(model, j, carrier, changing, { [modx]: w });
+    const weights = effectWeights(model, j, changing, { [modx]: w });
     return weights === undefined ? undefined : model.kept.map((k) => weights[k]!);
   };
 }
@@ -233,18 +229,21 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   if (names === undefined) throw new TypeError("the model must be a formula fit of lm or glm");
   if (isGlm && (fit as GlmFormulaResult).family !== "binomial" && (fit as GlmFormulaResult).family !== "gaussian")
     throw new RangeError("the model's family is not supported (binomial or gaussian)");
-  const info = formulaInfoOf(fit);
-  if (info === undefined) throw new TypeError("the model must be a formula fit of lm or glm");
+  const given = formulaInfoOf(fit);
+  if (given === undefined) throw new TypeError("the model must be a formula fit of lm or glm");
   // (rows of prior weight 0 are not in the fit: they are neither in the means nor in the moderator's range)
   const allRows = isGlm ? (fit as GlmFormulaResult).model.rows : (fit as LmFormulaResult).rows;
   const prior = isGlm ? (fit as GlmFormulaResult).priorWeights : (fit as LmFormulaResult).weights;
   const positive = allRows.map((_, i) => prior === undefined || prior[i]! > 0);
   const rows = allRows.filter((_, i) => positive[i]);
   const weights = prior === undefined ? undefined : Array.from(prior).filter((_, i) => positive[i]);
+  // (a predictor that is an expression, log(M) or I(M - C), is a column of the data with its numbers from here on)
+  let info: FormulaModelInfo;
+  ({ info, data } = asColumns(given, data, allRows, [pred]));
   const fitted = fitColumns(info, data, allRows);
   let columns: FitColumns = fitted;
   const raw = data;
-  // (pred is a column of the data, or the name of a coefficient of a call or a factor)
+  // (pred is a column of the data, or the name of a coefficient of a factor, of I(M) or of a matrix as that of poly())
   const isCall = fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred));
   if (isCall) ({ columns, data } = columnAsPredictor(fitted, data, allRows, pred));
   // the columns by the variables of their parts (a name does not tell: "G2" is a column or a level of G)
@@ -512,9 +511,8 @@ export function johnsonNeyman(fit: ModerationModel, data: DataFrame, options: Jo
  * such as `I(X * Z)`, counts as such an interaction (sim_slopes leaves it out); where a call makes the slope a curve
  * in the moderator (`I(X * W^2)`), `johnsonNeyman: false` is needed, and one that makes it depend on the predictor
  * itself (`I(X^2)`) is an error. Another term that changes in proportion with the predictor (`I(C - X)` beside `X`) is
- * counted in. A predictor that is a call of several columns, `I(X - C)`, is a quantity of its own: its slope is the one
- * of a column of the data with these numbers, with the other terms of the model (`X` or `C`) held; an error where they
- * cannot be held. Rows of prior weight 0 do not count. With prior weights the means and
+ * counted in. A predictor written as an expression, `log(X)` or `I(X - C)`, is a column of the data with its numbers: the
+ * other terms are held, also those that read the same variables. Rows of prior weight 0 do not count. With prior weights the means and
  * the SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).
  *
  * @param fit A formula fit of {@link lm} or {@link glm} (binomial or gaussian) with the interaction `pred:modx`.
