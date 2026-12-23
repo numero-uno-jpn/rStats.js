@@ -66,3 +66,9 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
   - C2 (依頼済み): N2 survfit の ctype 2 の頑健 SE (重大、再現済み)、N5 crr の遅さ、N9 coxphResiduals の極端な尺度。
   - **D2 (塊 D の後に見つかった分、未着手)**: N1 rmaMv の UN・HCS・HAR が最大に届かず止まる (重大、再現済み: REML -55.548 対 -53.893)、N3 metainf・metacum・trimfill が nullEffect を落とす (重大、再現済み: p 0.377 が 0)、N4 知らない選択肢 (D で直した分を除いた残りを確かめる)、N10 baujat の studlab、N11 netconnection の長さ。
   - C3: N6 boxCoxLambda、N7 bizdays などの frequency、N8 findfrequency、疑い N12 (caCoord)・N13 (NYSE の休場日)。
+- **読み直し (切り口 4) は全 32 分野が済み (12-23)。** 確認済みの件数: 1 人目 239 (重大 69)、2 人目 257 (重大 81)。2 人目のうち新しいのは約 130、重なりは約 127。
+  - 残りの見積もり (n1*n2/重なり): 全体 約 480 で、見つかったのは約 370、残りは約 110。重大は、2 人目の 81 件のうち 51 件を 1 人目も見つけていた (約 63 %)。どちらかが重大とした約 105 件に対し、残りは 15〜20 件ほど。
+  - 2 人とも同じモデルで、見つけやすい誤りに偏るので、これは下限。実際、未確認の所の検証 (切り口 3) は、2 人とも見落とした重大を別に見つけた (rmaMv の UN、survfit の ctype 2 など)。
+  - 同じ読み方の 3 回目より、切り口 1・2 を先に行う。
+- D2 に足す分 (again/models-metaanalysis.md と stage2/models-metaanalysis.md): 収束しない rma の REML/ML に警告がない、escalc の負の度数、confintRma の EE/FE (重大)、分散 0 の EE/FE、escalc の ±Inf、regtest、mods の typed array、drop00 の文書。lm の dfbetas などの極小の応答 (influenceMeasures F3・F7) と M9・S1 も D2 で直す。
+- 塊 E (io・format・plot) は worktree fix1492e、ブランチ dev/fix-1.49.2-e (12-23 開始)。
