@@ -9,7 +9,7 @@ import { formulaInfoOf, predictionMatrix, predictionState } from "./formulaPredi
 import { ldexp } from "../internal/summary.js";
 import { termsOf, type FormulaNode } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
-import { clmFarScale, clmState, independentColumns, type ClmResult } from "./clm.js";
+import { clmFarLocation, clmFarScale, clmState, farScaleRow, independentColumns, newRows, type ClmResult } from "./clm.js";
 import { clmmState, type ClmmResult } from "./clmm.js";
 import { polrVcov, type PolrResult } from "./polr.js";
 import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js";
@@ -102,10 +102,11 @@ export function ordinalParts(fit: object): {
     const freeIdx = f.coefNames.map((_, i) => i).filter((i) => cs.free[i]);
     const pos = (full: number): number => freeIdx.indexOf(full);
     const a = cs.problem.tJac[0]!.length;
-    // a scale covariate far from 0: the model's grid is computed in the fit's centred coordinates, where exp(z zeta) and
-    // the thresholds stay in the range of a double
-    const far = cs.problem.offset.every((o) => o === 0) ? clmFarScale(cs) : undefined;
-    const centre = far === undefined ? [] : far.centre.map((v, t) => ldexp(v, far.sExp[t]!));
+    // a covariate far from 0: the model's grid is computed in the coordinates of the fit (centred columns, a basis of
+    // nearly collinear ones), where exp(z zeta) and the thresholds stay in the range of a double and the variance of a
+    // row is not the small difference of large terms
+    const far = cs.oCentre === undefined && cs.problem.offset.every((o) => o === 0) ? clmFarScale(cs) : undefined;
+    const inFit = far !== undefined || clmFarLocation(cs);
     const nAll = cs.nNames.length, xAll = cs.xNames.length;
     const info: OrdinalInfo = {
       kind: "clm", link: f.link, cuts: f.Theta.columns.slice(), response: cs.response, categories: f.yLevels.slice(),
@@ -115,6 +116,10 @@ export function ordinalParts(fit: object): {
       ...(cs.scaleInfo === undefined ? {} : { scaleRhs: cs.scaleInfo.rhs }),
       rows: (nd, scaleOnly = false) => {
         const nRows = Object.values(nd)[0]?.length ?? 0;
+        if (inFit && !scaleOnly) {
+          const r = newRows(cs, nd);
+          return { x: r.X, n: r.N, s: far === undefined ? r.S : r.S.map((v) => farScaleRow(far, v, cs.sExp)), offset: cs.oCentre === undefined ? r.offset : r.offset.map((v) => v + cs.oCentre!), sOffset: r.sOffset };
+        }
         const pm = scaleOnly ? { x: Array.from({ length: nRows }, () => cs.xNames.map(() => 0).concat(cs.hasIntercept ? [0] : [])), offset: new Array<number>(nRows).fill(0) } : predictionMatrix(cs.location, nd);
         const x = pm.x.map((r) => cs.xKeep.map((j) => r[(cs.hasIntercept ? 1 : 0) + j]!));
         let n: number[][] = x.map(() => [1]);
@@ -125,7 +130,12 @@ export function ordinalParts(fit: object): {
         let s: number[][] = x.map(() => []), sOffset = x.map(() => 0);
         if (cs.scaleInfo !== undefined) {
           const ps = predictionMatrix(cs.scaleInfo, nd);
-          s = ps.x.map((r) => cs.sKeep.map((j, t) => r[(cs.scaleInfo!.intercept ? 1 : 0) + j]! - (scaleOnly ? 0 : centre[t] ?? 0)));
+          s = ps.x.map((r) => cs.sKeep.map((j) => r[(cs.scaleInfo!.intercept ? 1 : 0) + j]!));
+          if (inFit) {
+            // (mode "scale": the coefficients are those of the fit's columns, and nothing is taken out of a row)
+            const exps = far?.sExp ?? cs.sExp;
+            s = s.map((r) => { const own = r.map((v, t) => ldexp(v, -exps[t]!)); return far?.T === undefined ? own : own.map((_, k) => own.reduce((acc, v, t) => acc + v * far.T![t]![k]!, 0)); });
+          }
           sOffset = ps.offset;
         }
         return { x, n, s, offset: pm.offset, sOffset };
@@ -149,13 +159,11 @@ export function ordinalParts(fit: object): {
     const rhs = parts.reduce((l, r) => ({ type: "binary", op: "+", left: l, right: r }));
     const data = atRows(cs.data, f.rows);
     let bhat = f.coefficients.filter((_, i) => cs.free[i]), cov = cs.cov, covExp = cs.exps.slice();
-    if (far !== undefined) {
-      // R's parameters of the centred model: theta = 2^-e M psi, with the exponents of the centred columns of S
-      const P = far.psi.length;
-      covExp = [...covExp.slice(0, P - far.sExp.length), ...far.sExp];
-      bhat = cs.M.map((row, i) => ldexp(row.reduce((acc, v, j) => acc + v * far.psi[j]!, 0), -covExp[i]!));
-      const MV = cs.M.map((row) => far.vInternal.map((_, j) => row.reduce((acc, v, k) => acc + v * far.vInternal[k]![j]!, 0)));
-      cov = MV.map((r) => cs.M.map((m) => m.reduce((acc, v, k) => acc + v * r[k]!, 0)));
+    if (inFit) {
+      // (the offsets of the rows are the data's: what the fit took out of them goes back into the thresholds)
+      bhat = (far ?? cs).psi.map((v, i) => v + (i < a ? (cs.shift?.[i] ?? 0) * (cs.oCentre ?? 0) : 0));
+      cov = (far ?? cs).vInternal;
+      covExp = bhat.map(() => 0);
     }
     return {
       info, bhat, coefNames: f.coefNames.filter((_, i) => cs.free[i]),
@@ -179,9 +187,12 @@ export function ordinalParts(fit: object): {
       },
     };
     {
-      const names = ms.location.colNames;
-      const train = predictionMatrix(ms.location, atRows(dataOfLocation(ms.location), f.rows)).x;
-      const ne = nonEstimableBy(train, names.map((nm, j) => nm !== "(Intercept)" && !ms.xKeep.includes(j)), (nd) => predictionMatrix(ms.location, nd).x);
+      // (the thresholds are the constant of a formula without one: a level's column dropped for it is a combination of
+      // the constant and the others)
+      const has = ms.location.intercept, first = has ? 0 : 1;
+      const full = (nd: DataFrame): number[][] => predictionMatrix(ms.location, nd).x.map((r) => (has ? r : [1, ...r]));
+      const train = full(atRows(dataOfLocation(ms.location), f.rows));
+      const ne = nonEstimableBy(train, train[0]!.map((_, j) => j > 0 && !ms.xKeep.includes(j - first)), full);
       if (ne !== undefined) info.nonEstimable = ne;
     }
     const k = ms.nFixed;

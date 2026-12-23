@@ -824,7 +824,8 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       coefNames: [...probe.fullNames],
       cov: widenCov(cov),
       covExp: fullExp,
-      nullBasis: nullBasisOf(probe.xFull, aliased),
+      // (the rows of positive weight, `data` being those of the fit: a column is dropped for them)
+      nullBasis: nullBasisOf(priorWeights?.length === probe.xFull.length ? weighted(probe.xFull, [...priorWeights]) : probe.xFull, aliased),
       rowsOf: (nd) => {
         const r = fixedRows(nd);
         return { x: r.xFull, offset: r.offset };
