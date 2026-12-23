@@ -271,6 +271,9 @@ function initialValue(name: string, x: number[], y: number[], model?: string): n
   const ymin = minOf(y), ymax = maxOf(y), xMin = minOf(x), xMax = maxOf(x);
   const range = xMax - xMin > 0 ? xMax - xMin : Math.max(Math.abs(xMax), Number.MIN_VALUE);
   const lower = name.toLowerCase();
+  const falls = (linearTrend(x, y)?.slope ?? 0) < 0;
+  // (SSfpl: A is the asymptote at small x, the larger one where the data fall)
+  if (model === "SSfpl" && (name === "A" || name === "B")) return (name === "A") === falls ? ymax : ymin;
   if (name === "Asym" || name === "Vm" || name === "B") return ymax;
   if (name === "R0" || name === "A") return ymin;
   if (name === "Drop") return ymax - ymin > 0 ? ymax - ymin : 1e-3 * Math.max(Math.abs(ymax), Number.MIN_VALUE);
@@ -283,7 +286,7 @@ function initialValue(name: string, x: number[], y: number[], model?: string): n
   if (name === "xmid" || name === "c0") return (xMin + xMax) / 2;
   // (an SSlogis that falls has a negative scal: with the sign of a rise the iterations failed, 1.49.2; SSfpl falls with
   // A > B and a positive scal, A being the asymptote at small x)
-  if (name === "scal") return model !== "SSfpl" && (linearTrend(x, y)?.slope ?? 0) < 0 ? -range / 4 : range / 4;
+  if (name === "scal") return model !== "SSfpl" && falls ? -range / 4 : range / 4;
   // the rates (as their logs) and b3 fit data whose x spans about 9.5 (11.75 for SSbiexp, 23.75 for SSfol's time):
   // they move with the scale of x, so that the start has the same shape whatever the unit of x (1.31.0)
   const logRate = (value: number, reference: number): number => value - Math.log(range / reference);

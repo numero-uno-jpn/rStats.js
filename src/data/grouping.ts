@@ -341,7 +341,7 @@ export type AggregateValue = number | readonly number[] | Readonly<Record<string
 /** A summarised column as numbers (null is NaN) */
 function numericColumn(name: string, col: DataFrame[string] | undefined): number[] {
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
-  if (!isLabelArray(col)) throw new TypeError(`column '${name}' must be an array`);
+  if (!isLabelArray(col) && !ArrayBuffer.isView(col)) throw new TypeError(`column '${name}' must be an array`);
   return Array.from(col as ArrayLike<Label>, (v) => {
     if (v === null) return NaN;
     if (typeof v !== "number") throw new TypeError(`column '${name}' to summarise must be numeric`);

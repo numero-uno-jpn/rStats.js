@@ -2,6 +2,7 @@
 // anova and residuals. Behaviour: oracle/tobit-betareg-loglin-behaviour.md (clean room: from the documentation and
 // the output of R; no source of R or of a package was read). Written for rStats.js.
 // generated: na-normalize.mjs (import)
+import { plainArrays } from "../internal/typed.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -44,6 +45,7 @@ export type NestedTable = readonly (number | NestedTable)[];
 interface Table { counts: number[]; dim: number[]; names: string[] | undefined; levels: string[][] | undefined }
 
 function toTable(t: ArrayTable | NestedTable): Table {
+  if (Array.isArray(t)) t = plainArrays(t);
   if (Array.isArray(t)) {
     const dim: number[] = [];
     let cur: unknown = t;

@@ -13,6 +13,7 @@
 // documented and observed behaviour; the p-values use the upper tail directly (lawstat's 1 - pt loses small ones).
 
 // generated: na-normalize.mjs (import)
+import { checkSample } from "../internal/sampleForm.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
 import { rank } from "../internal/summary.js";
@@ -66,6 +67,8 @@ export function brunnerMunzelTest(x: Sample, y: Sample, options: BrunnerMunzelTe
   checkOptions(options, BRUNNER_MUNZEL_TEST_KEYS, "brunnerMunzelTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  checkSample(x, "x", "brunnerMunzelTest(x, y) takes two samples");
+  checkSample(y, "y", "brunnerMunzelTest(x, y) takes two samples");
   const usage = sampleUsage(x, y);
   const xs = Array.from(x).filter((v) => !Number.isNaN(v));
   const ys = Array.from(y).filter((v) => !Number.isNaN(v));

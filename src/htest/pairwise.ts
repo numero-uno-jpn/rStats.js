@@ -236,6 +236,8 @@ export function pairwiseWilcoxTest(
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null paired or pAdjustMethod is R's NA, an error (before: the default)
   rejectNullOptions(options, ["paired"], ["pAdjustMethod"]);
+  checkSample(x, "x", "pairwiseWilcoxTest takes the values and their group labels, pairwiseWilcoxTest(x, g)");
+  checkLabels(g, "pairwiseWilcoxTest(x, g)");
   const { pAdjustMethod, alternative, levels: givenLevels, ...rest } = options;
   const adjust = pAdjustMethod ?? "holm";
   const lv = groupLevels(g, givenLevels, "pairwiseWilcoxTest");

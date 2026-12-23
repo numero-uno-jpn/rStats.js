@@ -19,6 +19,7 @@
 //
 // V is n × n (as in pbkrtest): the cost is about n² (q + p) for n rows and q random effects.
 
+import { plainArrays } from "../internal/typed.js";
 import { lmer, lmerInternals, withoutZeroWeightRows, type LmerResult } from "./lmer.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
 import { add, columnScale, crossMul, identity, mul, scale, symInverse, trace, transpose, zeros, type Mat } from "./emmLinalg.js";
@@ -277,7 +278,8 @@ export function kenwardRogerAt(
     }
     return { ell, A1, A2 };
   };
-  const ddf = (L0: readonly (readonly number[])[]): number => {
+  const ddf = (L1: readonly (readonly number[])[]): number => {
+    const L0 = plainArrays(L1);
     const m = moments(L0);
     return m === undefined ? NaN : krDf(m.ell, m.A1, m.A2);
   };

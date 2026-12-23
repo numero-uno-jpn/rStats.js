@@ -29,6 +29,7 @@
 // Hence R's t statistic and p-value deviate strongly when r is near ±1 (judged against the oracle reference values)
 
 // generated: na-normalize.mjs (import)
+import { checkSample } from "../internal/sampleForm.js";
 import { rankAndTies } from "../internal/sortNumbers.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
@@ -452,6 +453,8 @@ export function corTest(x: Sample | string, y: Sample | DataFrame, options: CorT
     const { value: d, usage } = testFormulaData(x, y as DataFrame, options.naAction, "corTest", () => correlationData(x as string, y as DataFrame));
     return attachUsage(corTest(d.x, d.y, options), usage);
   }
+  checkSample(x, "x", "corTest(x, y) takes two samples, or corTest(\"~ x + y\", data)");
+  checkSample(y, "y", "corTest(x, y) takes two samples, or corTest(\"~ x + y\", data)");
   return attachUsage(corTestSamples(x, y as Sample, options), pairUsage(x, y as Sample));
 }
 

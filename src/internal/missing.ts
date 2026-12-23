@@ -7,28 +7,59 @@
 //
 // Written for rStats.js, no ported code.
 
-/** Whether an array holds text: a string other than "", also in its rows when `deep` */
-const holdsText = (x: readonly unknown[], deep: boolean): boolean => x.some((v) => (typeof v === "string" ? v !== "" : deep && Array.isArray(v) && holdsText(v, true)));
+/** What the strings "" of a matrix stand for, decided once: missing numbers where no row holds text and some value is not "" */
+class Whole {
+  readonly #x: readonly unknown[];
+  #numeric: boolean | undefined;
+  constructor(x: readonly unknown[]) {
+    this.#x = x;
+  }
+  get numeric(): boolean {
+    if (this.#numeric === undefined) {
+      let text = false, value = false;
+      const look = (row: readonly unknown[]): void => {
+        for (const v of row) {
+          if (text) return;
+          if (Array.isArray(v)) look(v);
+          else if (v !== "") {
+            if (typeof v === "string") text = true;
+            else value = true;
+          }
+        }
+      };
+      look(this.#x);
+      this.#numeric = value && !text;
+    }
+    return this.#numeric;
+  }
+}
 
 /**
- * Whether "" is a missing number in this array (a row of `whole`, or `whole` itself): no other string or object beside it,
- * and where the row holds nothing but "", no text in the other rows either (a matrix of one column has rows of one "")
+ * Whether "" is a missing number in this array: a value beside it and no other string or object, or, for a row of nothing
+ * but "", a matrix of numbers around it (one column has rows of one ""). A vector of nothing but "" may be of labels: it
+ * stays
  */
-function isNumeric(x: readonly unknown[], whole: readonly unknown[]): boolean {
-  if (x.some((v) => (typeof v === "string" && v !== "") || (typeof v === "object" && v !== null))) return false;
-  return x.some((v) => v !== "") || !holdsText(whole, true);
+function isNumeric(x: readonly unknown[], whole: Whole): boolean {
+  let other = false;
+  for (const v of x) {
+    if (v === "") continue;
+    if (typeof v === "string" || (typeof v === "object" && v !== null)) return false;
+    other = true;
+  }
+  return other || whole.numeric;
 }
 
 /** A typed array of numbers (not a DataView, which has no elements) */
 const isTyped = (v: unknown): v is ArrayLike<number> => ArrayBuffer.isView(v) && !(v instanceof DataView);
 
 /** Whether an array (or a nested row) holds null, undefined, a typed array or (among numbers) "" somewhere */
-function needsCopy(x: readonly unknown[], whole: readonly unknown[] = x): boolean {
+function needsCopy(x: readonly unknown[], whole = new Whole(x)): boolean {
+  let numeric: boolean | undefined; // whether "" is a missing number here, decided once
   for (let i = 0; i < x.length; i++) {
     const v = x[i];
     // (nearly every value is a number: the first test, as this pass runs for every call of a public function)
     if (typeof v === "number") continue;
-    if (v === null || v === undefined || isTyped(v) || (v === "" && isNumeric(x, whole))) return true;
+    if (v === null || v === undefined || isTyped(v) || (v === "" && (numeric ??= isNumeric(x, whole)))) return true;
     if (Array.isArray(v) && needsCopy(v, whole)) return true;
   }
   return false;
@@ -38,7 +69,7 @@ function needsCopy(x: readonly unknown[], whole: readonly unknown[] = x): boolea
  * A copy of an array with null, undefined and (among numbers) "" as NaN and typed rows as plain arrays; nested arrays copied only where
  * they need it
  */
-function plainCopy(x: readonly unknown[], whole: readonly unknown[] = x): unknown[] {
+function plainCopy(x: readonly unknown[], whole = new Whole(x)): unknown[] {
   const out = new Array<unknown>(x.length);
   const empty = x.includes("") && isNumeric(x, whole);
   for (let i = 0; i < x.length; i++) {

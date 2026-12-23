@@ -23,6 +23,13 @@ describe("review of 1.49.2: models", () => {
     const y = x.map((v, i) => 12 + (2 - 12) / (1 + Math.exp((5 - v) / 1.2)) + (i % 2 ? 0.02 : -0.02));
     const c = Object.values(nls("y ~ SSfpl(x, A, B, xmid, scal)", { x, y }).coefficients);
     [12, 2, 5, 1.2].forEach((v, i) => expect(Math.abs(c[i]! - v)).toBeLessThan(0.1));
+    // (falling and rising data of any noise from the starting values alone; most falling ones failed)
+    for (const [A, B] of [[9, 1], [1, 9]] as const) for (let r = 0; r < 40; r++) {
+      const u = Array.from({ length: 13 }, (_, i) => 2 * i);
+      const w = u.map((v) => A + (B - A) / (1 + Math.exp((12.3 - v) / 2.2)) + 0.1 * normal());
+      const f = Object.values(nls("w ~ SSfpl(u, A, B, xmid, scal)", { u, w }).coefficients);
+      expect(Math.abs(f[0]! - A) + Math.abs(f[1]! - B)).toBeLessThan(1);
+    }
     const z = x.map((v, i) => 10 / (1 + Math.exp((v - 5) / 1.2)) + (i % 2 ? 0.02 : -0.02));
     expect(Object.values(nls("z ~ SSlogis(x, Asym, xmid, scal)", { x, z }).coefficients)[2]).toBeCloseTo(-1.2, 1);
   });
@@ -62,6 +69,8 @@ describe("review of 1.49.2: models", () => {
       const last = polyCoefficients(k).K[k - 2]!;
       last.forEach((v, i) => expect(Math.abs(v)).toBeCloseTo(binomial(k - 1, i), 6));
     }
+    // (the discrete Chebyshev polynomial of degree 4 on 30 points)
+    expect(polyCoefficients(30).K[3]!.every(Number.isInteger)).toBe(true);
     for (const k of [23, 26, 30, 40]) {
       const { K } = polyCoefficients(k);
       for (const r of K) expect(Math.abs(r.reduce((a, b) => a + b, 0))).toBeLessThan(1e-9 * Math.max(...r.map(Math.abs)) * k);

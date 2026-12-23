@@ -1,10 +1,16 @@
 // The findings of the independent review of 1.49.2 on the meta-analysis, series and display functions
 // (experiments/fix1492/R/log.md)
 import { describe, expect, it } from "vitest";
-import { mean } from "../src/descriptive/basic.js";
 import { scale } from "../src/descriptive/moments.js";
 import { metacum } from "../src/meta/metaextra.js";
 import { metagen } from "../src/meta/metagen.js";
+import { naNumbers } from "../src/internal/missing.js";
+import { aggregate } from "../src/data/grouping.js";
+import { loglm } from "../src/models/loglin.js";
+import { cohensD } from "../src/htest/effectSize.js";
+import { corTest } from "../src/htest/cor.js";
+import { brunnerMunzelTest } from "../src/htest/brunnerMunzelTest.js";
+import { pairwiseWilcoxTest } from "../src/htest/pairwise.js";
 import { rma } from "../src/models/metaAnalysis.js";
 import { hw } from "../src/timeseries/forecastSimple.js";
 
@@ -35,10 +41,29 @@ describe("review of 1.49.2: meta-analysis", () => {
     }
   });
 
-  it("D3: an empty cell is missing in a row or vector of nothing else", () => {
-    expect(mean(["", ""] as never)).toBeNaN();
+  it("D3: an empty cell is missing in a row of nothing else", () => {
     expect(() => rma([1, 2, 3, 4], [1, 1, 1, 1], { mods: [[1], [""], [3], [4]] as never })).toThrow();
     expect(scale([[1], [""], [3]] as never)).toEqual(scale([[1], [null], [3]] as never));
+  });
+
+  it("E4: the largest of two maxima where the scoring steps cycle", () => {
+    const y = [0.228, -4.606, 0.189, 0.699, 4.784], v = [5.163, 4.095, 0.402, 0.178, 6.86], t = rma(y, v).tau2;
+    for (const u of [0, 0.1, 0.5, 1, 1.8312, 3, 6, 12]) expect(reml(y, v, u)).toBeLessThan(reml(y, v, t) + 1e-9);
+  });
+
+  it("E2: a label column with many empty cells first is read in one pass", () => {
+    const x = [...new Array<string>(50000).fill(""), ...new Array<string>(50000).fill("b")], started = performance.now();
+    expect(naNumbers(x)).toBe(x);
+    const rows = [...Array.from({ length: 20000 }, () => [""]), ["a"]];
+    expect(naNumbers(rows)).toBe(rows);
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it("E5, E6, E10: typed columns, and labels in the place of a sample", () => {
+    expect(aggregate("y ~ g", { y: Int32Array.from([1, 2, 3, 4]), g: ["a", "a", "b", "b"] } as never, (u) => u.reduce((a, b) => a + b, 0) / u.length)["y"]).toEqual([1.5, 3.5]);
+    expect(loglm("~ 1 + 2", [Float64Array.of(10, 20), Float64Array.of(30, 45)] as never).lrt).toBe(loglm("~ 1 + 2", [[10, 20], [30, 45]]).lrt);
+    for (const f of [cohensD, corTest, brunnerMunzelTest]) expect(() => (f as (...a: unknown[]) => unknown)([1, 2, 3, 4], ["a", "a", "b", "b"])).toThrow("must be an array of numbers");
+    expect(() => (pairwiseWilcoxTest as (...a: unknown[]) => unknown)([1, 2, 3])).toThrow("'g' is required");
   });
 
   it("D5: an option given as undefined is the fit's own setting", () => {

@@ -31,3 +31,11 @@ Part d (d-meta-series-format.md); tests test/fix1492-review-meta.test.ts.
 - D5 (older): options given as undefined to metainf, metacum, trimfill and metaSubgroup.
 - D6 (new): hw without frequency.
 - D7: rmaMv's HCS, HAR and UN are slower for more starts (a correct fix); listed under Changed.
+
+Second review, of block I and of the corrections above (e-block-i-and-corrections.md).
+- E1 (from A1, not published): SSfpl on falling data also needs A = ymax, B = ymin as starts; without them half of the fits failed.
+- E2 (new in 1.49.2): the pass for "" was quadratic in columns with many empty cells before the first text; decided once per array and per matrix.
+- E3: a vector of nothing but "" stays as it is (labels); a row of it in a matrix of numbers is missing.
+- E4: where the scoring cycles, the largest of the likelihood's maxima on a grid.
+- E5, E6 (older): aggregate, loglin, loglm, Kenward-Roger ddf with typed arrays. E7 (new): simSlopes with scale() and a level of an unused row. E8 (older): poly contrasts from 21 levels in integers. E10 (older): labels in the place of a sample in brunnerMunzelTest, corTest, cohensD, hedgesG, pairwiseWilcoxTest.
+- E9 left: predictArima(fit, 0) stops, as R's; predictAr(fit, 0) stays empty (an existing test).

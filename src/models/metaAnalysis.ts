@@ -667,36 +667,36 @@ function sjCrudeStart(y: readonly number[]): number {
 export const LAST_ITERATE: unique symbol = Symbol("lastIterate");
 
 /**
- * The zero of the score next to t where it changes from positive to negative (a maximum of the likelihood), or 0 where
- * the score is negative all the way down: t moved uphill by steps that double, then bisection. undefined if none is found
+ * The maximum of the likelihood over tau2 >= 0 from its score: 0 and every change of the score's sign from positive to
+ * negative on a geometric grid from `low` to `high`, bisected; the one of the largest likelihood. undefined if none is
+ * found
  */
-function scoreRoot(score: (t: number) => number, t: number, step: number): number | undefined {
-  const s = score(t);
-  if (s === 0) return t;
-  let lo = t, hi = t;
-  let bracketed = false;
-  for (let h = step / 64; !bracketed && Number.isFinite(h) && h > 0; h *= 2) {
-    if (s > 0) {
-      hi = t + h;
-      if (!(hi < Infinity)) return undefined;
-      bracketed = score(hi) <= 0;
-      if (!bracketed) lo = hi;
-    } else if (s < 0) {
-      lo = Math.max(0, t - h);
-      bracketed = score(lo) > 0;
-      if (!bracketed) {
-        if (lo === 0) return 0;
-        hi = lo;
+function largestMaximum(score: (t: number) => number, logLik: (t: number) => number, low: number, high: number): number | undefined {
+  const found: number[] = score(0) <= 0 ? [0] : [];
+  const POINTS = 120;
+  let before = 0, positive = score(0) > 0;
+  for (let i = 0; i <= POINTS; i++) {
+    const t = low * (high / low) ** (i / POINTS);
+    const up = score(t) > 0;
+    if (positive && !up) {
+      let lo = before, hi = t;
+      for (let k = 0; k < 200; k++) {
+        const mid = lo + (hi - lo) / 2;
+        if (mid === lo || mid === hi) break;
+        if (score(mid) > 0) lo = mid;
+        else hi = mid;
       }
-    } else return undefined;
+      found.push(lo + (hi - lo) / 2);
+    }
+    before = t;
+    positive = up;
   }
-  for (let i = 0; bracketed && i < 200; i++) {
-    const mid = lo + (hi - lo) / 2;
-    if (mid === lo || mid === hi) break;
-    if (score(mid) > 0) lo = mid;
-    else hi = mid;
+  let best: number | undefined, top = -Infinity;
+  for (const t of found) {
+    const value = logLik(t);
+    if (value > top) [best, top] = [t, value];
   }
-  return bracketed ? lo + (hi - lo) / 2 : undefined;
+  return best;
 }
 
 function tauEstimate(
@@ -790,12 +790,13 @@ function tauEstimate(
     tau2 = next;
   }
   // out of iterations: the scoring steps can jump to and fro over the maximum for ever (0.3 % of small data sets; 1.49.2:
-  // the last iterate was taken for the estimate). The maximum is then found between two values where the score changes
-  // its sign, unless the caller limits the iterations; else metafor's error. (A change at the rounding level of tau2 is convergence too: a threshold below
+  // the last iterate was taken for the estimate). The largest maximum is then found from the changes of the
+  // sign of the score, unless the caller limits the iterations; else metafor's error. (A change at the rounding level of tau2 is convergence too: a threshold below
   // it can never be met. The meta functions' own fits keep the last iterate, LAST_ITERATE)
   if (change > 1e-10 * tau2 && (control.maxiter === undefined || (control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE])) {
-    const scoreAt = (t: number): number => (method === "REML" ? fitAt(t).score : fitAt(t).mlScore);
-    const found = scoreRoot(scoreAt, tau2, change);
+    const reml = method === "REML";
+    const found = largestMaximum((t) => (reml ? fitAt(t).score : fitAt(t).mlScore), (t) => (reml ? fitAt(t).logLik : fitAt(t).mlLogLik),
+      1e-6 * minOf(v), 100 * (raw / Math.max(1, df) + maxOf(v)));
     if (found !== undefined) return found;
   }
   if (change > 1e-10 * tau2 && !(control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) throw new Error("Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.");

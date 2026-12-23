@@ -727,7 +727,7 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
     const nz = u.map(Math.abs).filter((t) => t > 1e-9);
     const m = minOf(nz);
     const r = u.map((t) => (Math.abs(t) > 1e-9 ? t / m : 0));
-    let best = r;
+    let best: number[] | undefined;
     for (let f = 1; f <= 1000; f++) {
       const s = r.map((t) => t * f);
       if (s.every((t) => Math.abs(t - Math.round(t)) < 1e-6)) {
@@ -735,7 +735,7 @@ export function polyCoefficients(k: number): { K: number[][]; names: string[] } 
         break;
       }
     }
-    K.push(best);
+    K.push(best ?? exactPolynomial(k, d) ?? r);
   }
   return { K, names: K.map((_, d) => POLY_NAMES[d] ?? `degree ${d + 1}`) };
 }

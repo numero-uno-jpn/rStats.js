@@ -208,8 +208,9 @@ function heldAt(fit: LmFormulaResult | GlmFormulaResult, data: DataFrame, rows: 
     if (info.state[part]?.kind === "scale") {
       const j = info.colNames.indexOf(part);
       if (j >= 0) {
-        const { x } = predictionMatrix(info, data);
-        return weightedMeanSd(rows.map((r) => x[r]![j]!), weights).mean;
+        // (the rows used only: another may hold a level the fit has not)
+        const used = Object.fromEntries(Object.entries(data).map(([k, col]) => [k, rows.map((r) => (col as ArrayLike<unknown>)[r])])) as DataFrame;
+        return weightedMeanSd(predictionMatrix(info, used).x.map((row) => row[j]!), weights).mean;
       }
     }
   }

@@ -8,6 +8,7 @@
 // the exact roots (Brent's method run to the resolution of doubles).
 
 // generated: na-normalize.mjs (import)
+import { checkSample } from "../internal/sampleForm.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pf, qf } from "../distributions/f.js";
@@ -207,6 +208,8 @@ export function cohensD(x: Sample, y?: Sample, options: CohensDOptions = {}): Co
   checkOptions(options, COHENS_D_KEYS, "cohensD"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  checkSample(x, "x", "cohensD(x, y) takes two samples");
+  if (y !== undefined) checkSample(y, "y", "cohensD(x, y) takes two samples");
   return reported("cohensD", attachUsage(standardizedDifference(x, y, options, options.adjust ?? false), sampleUsage(x, y, options.paired ?? false)));
 }
 
@@ -230,6 +233,8 @@ export function hedgesG(x: Sample, y?: Sample, options: Omit<CohensDOptions, "ad
   checkOptions(options, HEDGES_G_KEYS, "hedgesG"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  checkSample(x, "x", "hedgesG(x, y) takes two samples");
+  if (y !== undefined) checkSample(y, "y", "hedgesG(x, y) takes two samples");
   return reported("hedgesG", attachUsage(standardizedDifference(x, y, options, true), sampleUsage(x, y, options.paired ?? false)));
 }
 
