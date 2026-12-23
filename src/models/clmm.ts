@@ -594,7 +594,8 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * The columns of a random slope that lie far from 0 for their spread (a year, a temperature in kelvin), or whose size is
  * far from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,
  * modes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the
- * unit of the covariate (R stops there with "optimizer nlminb failed to converge"). A `convergence` of 1 is also in
+ * unit of the covariate (R stops there with "optimizer nlminb failed to converge"). A product (`x:z`) or square of a covariate
+ * away from 0 is fitted on the residuals of the columns on each other, for the same reason. A `convergence` of 1 is also in
  * `warnings`.
  *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.

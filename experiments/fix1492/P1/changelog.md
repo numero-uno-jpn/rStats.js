@@ -1,0 +1,11 @@
+- `clm`: with a scale covariate far from 0 (a year, a date) and a location `offset()` whose mean is not near 0, the fit had code 1 ("Hessian is numerically singular") and NaN standard errors and limits; it is that of the offset less its mean (new in 1.49.2, not released).
+- `clm`: a product or square of a covariate far from 0 (`date*trt`, also in `scale` and `nominal`) gave code 1 and NaN standard errors for a date range of 30 days; the fit, its standard errors, profile limits, slices, predictions and emmeans are those of the covariate at the origin.
+- `clmConfint`: with a scale covariate far from 0 one coefficient whose profile cannot be followed no longer stops the others with an error; its limit is NaN, with a warning.
+- `clm`: with a scale covariate at 20000 or more and a numeric `nominal` variable a valid fit had code -3 ("fit is invalid").
+- `clmm`: with a product or square of a covariate 10 to 1000 half-ranges from 0 (a year: 7 %, up to 50 times) the standard errors were too small, or NaN, without a message.
+- `clmm`: the search could stop short of the maximum by about 1e-6 of log-likelihood, or beside a variance of 0.
+- `polr`: with a product or square of a far covariate the standard errors were off by up to 2e-4, some fits stopped with "score did not converge", and the profile limits were NaN from 45000 on.
+- `clmm`, `polr`: an offset with a large constant (1000) gave inaccurate results or the error "the Hessian is not positive definite"; a constant in the offset changes the thresholds only.
+- `emmeans`, `jointTests`: of a `clmm` without an intercept (`y ~ 0 + g + (1|s)`) estimable means were NaN and the joint tests had wrong p-values (new in 1.49.2, not released).
+- `emmeans`: of `lmer` and `glmer` fits with a cell that has rows of weight 0 only, the means of other cells were NaN.
+- `emmeans`: of a `clm` with a covariate near 1e6, standard errors were off by about 1e-4.
