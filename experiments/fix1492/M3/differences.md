@@ -1,0 +1,5 @@
+- K13 forecastArima, autoArima: R's residual variance counts the residuals of the past levels, whose prior (variance 1e6 about 0) is absolute, so it grows with the level of the series (review T8; findings.md: run in R). Where the level is above 1000 / sqrt(d + D s) times the root mean square of the differenced series, rStats.js runs the filter on the series less its first value; below that the results are R's. arima keeps its own threshold (1e4).
+- K8 arima: at y + 2000, 3000, 5000 the fit agrees with R's (k8.R): R -152.960982 for -152.960986 (log-likelihood). At + 45000 R's -152.9256 differs from the -152.9647 of rStats.js because of R's prior (D T8, unchanged).
+- K7 lmerAnova: rows left out for a missing weight or offset do not count (R drops them from the model frame too).
+- K9 nlsConfint: limits where a second search (starts moved along the covariance) succeeds; R's profile was not compared for these data beyond the Weibull case in findings.md (R -24.09 to -14.19 for lrc with x * 1000, the same here).
+- K15 glmer: no new departure.

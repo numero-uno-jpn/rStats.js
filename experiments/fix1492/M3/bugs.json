@@ -1,0 +1,7 @@
+[
+{"item": "K7", "severity": "medium", "area": "mixed", "en": "lmerAnova type I counted a row left out for a missing weight or offset."},
+{"item": "K8", "severity": "medium", "area": "timeseries", "en": "arima stopped with 'non-finite value supplied by optim' on seasonal series at a level of some thousands."},
+{"item": "K13", "severity": "medium", "area": "timeseries", "en": "forecastArima and autoArima gave a residual variance and intervals that grew with the level of a differenced series."},
+{"item": "K9", "severity": "medium", "area": "regression", "en": "nlsConfint gave NaN or too narrow profile limits for a predictor in another unit."},
+{"item": "K15", "severity": "high", "area": "mixed", "en": "glmer with a covariate far from 0 failed to converge or gave wrong standard errors."}
+]
