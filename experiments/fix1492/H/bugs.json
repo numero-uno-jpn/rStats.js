@@ -46,5 +46,11 @@
     "severity": "low",
     "area": "format",
     "en": "format() of multinom, multinomSummary and survfitCoxph results printed tables without the names of the classes, terms and columns."
+  },
+  {
+    "item": "R2-3",
+    "severity": "medium",
+    "area": "plot",
+    "en": "forestPlotData and funnelPlotData drew the study intervals at 95 % whatever confidence level the meta-analysis was fitted with, so the level option of metagen, metabin and the other meta functions had no effect."
   }
 ]

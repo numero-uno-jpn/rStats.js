@@ -159,3 +159,28 @@ describe("R2-7: format of multinom and survfitCoxph results", () => {
     expect(s).not.toContain("NaN  NaN");
   });
 });
+
+describe("R2-3: the study intervals of the plot data are at the fit's level", () => {
+  const e1 = [5, 8, 12, 7], n1 = [40, 50, 60, 45], e2 = [9, 12, 15, 11];
+  const half = (fit: unknown, o = {}) => {
+    const s = R.forestPlotData(fit as never, o).layers.studies[0]!;
+    return (s.upper - s.lower) / 2 / s.se;
+  };
+  const z90 = 1.6448536269514722, z95 = 1.959963984540054, z99 = 2.5758293035489004;
+  it("meta and metafor fits", () => {
+    const g = R.metagen([0.2, 0.5, -0.1], [0.1, 0.2, 0.15], { level: 0.9 });
+    for (const fit of [g, R.metabin(e1, n1, e2, n1, { level: 0.9 }), R.metaprop(e1, n1, { level: 0.9 }), R.metapropGlmm(e1, n1, { level: 0.9 }), R.trimfill(g).meta]) {
+      expect(half(fit)).toBeCloseTo(z90, 12);
+    }
+    expect(half(g, { level: 0.99 })).toBeCloseTo(z99, 12);
+    expect(half(R.metagen([0.2, 0.5, -0.1], [0.1, 0.2, 0.15]))).toBeCloseTo(z95, 12);
+    expect(half(R.rma([0.2, 0.5, -0.1], [0.01, 0.04, 0.02], { level: 99 }))).toBeCloseTo(z99, 12);
+    expect(half(R.rmaMv([0.2, 0.5, -0.1], [0.01, 0.04, 0.02], { level: 90 }))).toBeCloseTo(z90, 12);
+    expect(half(R.rmaMh({ ai: e1, n1i: n1, ci: e2, n2i: n1, level: 90 }))).toBeCloseTo(z90, 12);
+  });
+  it("funnelPlotData's region", () => {
+    const fit = R.metagen([0.2, 0.5, -0.1], [0.1, 0.2, 0.15], { level: 0.9 });
+    expect(R.funnelPlotData(fit)).toEqual(R.funnelPlotData(fit, { level: 0.9 }));
+    expect(R.funnelPlotData(fit)).not.toEqual(R.funnelPlotData(fit, { level: 0.95 }));
+  });
+});

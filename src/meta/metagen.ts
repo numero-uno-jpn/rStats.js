@@ -171,6 +171,8 @@ export interface MetaResult extends DataUsageResult {
   methodRandomCi: "classic" | "HK";
   /** The tau2 interval method used. */
   methodTauCi: "QP" | "J" | "BJ";
+  /** The level of the study intervals (the option `level`), present only where it is not 0.95. */
+  level?: number;
   /** The confidence level of the pooled intervals (meta's level.ma), which the refits (metainf, metacum, trimfill, metareg) use. */
   levelMa: number;
   /** The level of the prediction interval (`levelPredict`), which the refits of the fit use. */
@@ -278,7 +280,7 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
   if (TE.length === 0) {
     // no study to pool (metabin with every study double-zero): R's NA everywhere
     const r = metaCoreScaled([0], [1], options) as unknown as Record<string, unknown>;
-    for (const key of Object.keys(r)) if (typeof r[key] === "number" && key !== "levelMa") r[key] = NaN;
+    for (const key of Object.keys(r)) if (typeof r[key] === "number" && key !== "levelMa" && key !== "level") r[key] = NaN;
     return { ...(r as unknown as MetaResult), TE: [], seTE: [], k: 0, "w.common": [], "w.random": [], "df.Q": NaN, "df.predict": NaN };
   }
   const k = TE.length; const v = seTE.map((s) => s * s);
@@ -347,6 +349,8 @@ function metaCoreScaled(TE: readonly number[], seTE: readonly number[], options:
     H, "lower.H": lH, "upper.H": uH, I2, "lower.I2": lI2, "upper.I2": uI2,
     // 1.44.3 (K4): levelMa kept, for metainf, metacum and trimfill (meta's x$level.ma)
     "w.common": w, "w.random": wr, methodTau, methodRandomCi: ciMethod, methodTauCi, levelMa, levelPredict, levelHetstat: level, nullTE, warnings: [],
+    // meta's level, of the study intervals (forestPlotData, funnelPlotData): kept where it is not the default
+    ...(typeof options.level === "number" && options.level !== 0.95 ? { level: options.level } : {}),
   };
 }
 

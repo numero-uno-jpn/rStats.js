@@ -419,7 +419,7 @@ function settingsOf(m: MetaResult | MetapropGlmmResult, given: MetaCommonOptions
   const all = {
     methodTau: m.methodTau, methodRandomCi: m.methodRandomCi,
     methodTauCi: given.methodTau === undefined || given.methodTau === m.methodTau ? m.methodTauCi : undefined,
-    levelMa: m.levelMa, levelPredict: m.levelPredict, levelHetstat: m.levelHetstat, nullTE: m.nullTE,
+    level: (m as MetaResult).level, levelMa: m.levelMa, levelPredict: m.levelPredict, levelHetstat: m.levelHetstat, nullTE: m.nullTE,
   };
   return Object.fromEntries(Object.entries(all).filter(([, v]) => v !== undefined));
 }

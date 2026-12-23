@@ -31,7 +31,8 @@ const LABBE_PLOT_DATA_KEYS = ["flip", "plim"] as const;
 export interface ForestPlotDataOptions {
   /** The study labels. Default `"Study 1"`, `"Study 2"`, ... */
   labels?: readonly string[];
-  /** The level of the study intervals. Default `0.95` (the pooled intervals are the fit's). */
+  /** The level of the study intervals. Default the fit's `level` (0.95 unless the fit was given another); the pooled
+   * intervals are the fit's. */
   level?: number;
   /** A transformation of the estimates and limits, such as `Math.exp` for log odds ratios. Default none. */
   transform?: (x: number) => number;
@@ -44,6 +45,13 @@ export interface ForestPlotDataOptions {
 }
 
 const z = (level: number): number => qnorm((1 + levelCheck(level)) / 2);
+
+/** The level of the study intervals the fit was given: metafor's fits keep it in percent, meta's as a proportion */
+function studyLevel(fit: object): number {
+  const level = (fit as { level?: number }).level;
+  if (level === undefined) return 0.95;
+  return level > 1 ? level / 100 : level;
+}
 const isRma = (fit: MetaResult | RmaResult): fit is RmaResult => "yi" in fit && "vi" in fit;
 const scalar = (v: number | number[]): number => (Array.isArray(v) ? v[0]! : v);
 
@@ -140,7 +148,7 @@ export function forestPlotData(
 ) {
   checkOptions(options, FOREST_PLOT_DATA_KEYS, "forestPlotData"); // generated: option-keys.mjs
   if ("model" in fit) return forestMetafor(fit, options);
-  const zq = z(options.level ?? 0.95);
+  const zq = z(options.level ?? studyLevel(fit));
   const tf = options.transform ?? ((x: number) => x);
   const rma = isRma(fit);
   const te = rma ? fit.yi : fit.TE;
@@ -247,7 +255,7 @@ export function forestPlotData(
  * @category Plot data
  */
 export interface FunnelPlotDataOptions {
-  /** The level of the pseudo confidence region. Default `0.95`. */
+  /** The level of the pseudo confidence region. Default the fit's `level` (0.95 unless the fit was given another). */
   level?: number;
   /** The centre of the region: `"common"` (default, as meta's funnel), `"random"`, or a number. */
   reference?: "common" | "random" | number;
@@ -286,7 +294,7 @@ export function funnelPlotData(
 ) {
   checkOptions(options, FUNNEL_PLOT_DATA_KEYS, "funnelPlotData"); // generated: option-keys.mjs
   options = naOptions(options, ["contours"]); // generated: na-normalize.mjs
-  const zq = z(options.level ?? 0.95);
+  const zq = z(options.level ?? studyLevel(fit));
   const rma = isRma(fit);
   const te = rma ? fit.yi : fit.TE;
   const se = rma ? fit.vi.map(Math.sqrt) : fit.seTE;
@@ -686,7 +694,7 @@ function baujatRma(fit: RmaResult) {
  * Peto's variances; rma.mv the diagonal of M^-1; rma.glmm none), and the pooled estimate.
  */
 function forestMetafor(fit: RmaMhResult | RmaMvResult | RmaGlmmResult, options: ForestPlotDataOptions) {
-  const zq = z(options.level ?? 0.95);
+  const zq = z(options.level ?? fit.level / 100);
   const tf = options.transform ?? ((x: number) => x);
   let te: number[], se: number[], w: number[], est: number, lo: number, hi: number, label: string;
   if (fit.model === "rma.mh" || fit.model === "rma.peto") {

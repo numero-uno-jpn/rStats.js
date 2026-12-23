@@ -433,7 +433,7 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
     return reported("metapropGlmm", withStudies(attachStudyLabels({
       ...r, Q: [NaN, NaN], "df.Q": [NaN, NaN], "pval.Q": [NaN, NaN], "w.common": new Array<number>(k0).fill(NaN), "w.random": new Array<number>(k0).fill(NaN),
       methodTau: "ML", methodRandomCi: options.methodRandomCi ?? "classic", methodTauCi: "QP", levelMa: options.levelMa ?? 0.95,
-      levelPredict: options.levelPredict ?? 0.95, levelHetstat: options.levelHetstat ?? 0.95, nullTE: NaN, refitInputs, warnings: [],
+      levelPredict: options.levelPredict ?? 0.95, levelHetstat: options.levelHetstat ?? 0.95, nullTE: NaN, refitInputs, warnings: [], ...studyLevelOf(options),
     } as MetapropGlmmResult, labels, k0, "metapropGlmm"), { event, n }));
   }
   if (keep.length < k0) {
@@ -483,9 +483,12 @@ export function metapropGlmm(event: readonly number[], n: readonly number[], opt
     H: het.H, "lower.H": het.lH, "upper.H": het.uH, I2: het.I2, "lower.I2": het.lI2, "upper.I2": het.uI2,
     "w.common": new Array<number>(k).fill(NaN), "w.random": new Array<number>(k).fill(NaN),
     methodTau: "ML", methodRandomCi: options.methodRandomCi ?? "classic", methodTauCi: "QP", levelMa: level,
-    levelPredict, levelHetstat: options.levelHetstat ?? 0.95, nullTE: NaN, refitInputs, warnings: [],
+    levelPredict, levelHetstat: options.levelHetstat ?? 0.95, nullTE: NaN, refitInputs, warnings: [], ...studyLevelOf(options),
   }, labels, k, "metapropGlmm")));
 }
+
+/** The field `level` of a result: the study intervals' level, kept where it is not the default (as metaCore) */
+const studyLevelOf = (options: { level?: number }): { level?: number } => (typeof options.level === "number" && options.level !== 0.95 ? { level: options.level } : {});
 
 /** Solves A x = b for a symmetric positive definite A (Cholesky). */
 function solveSym(A: readonly (readonly number[])[], b: readonly number[]): number[] {
