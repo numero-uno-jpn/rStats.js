@@ -125,6 +125,7 @@ const KNOWN: Record<string, string> = {
   "misc.prop_two_all": "only successes: R NaN, rStats.js throws as propTrendTest (#319; design rule 1)",
   "misc.jt_ties": "all values tied: the permutation variance with ties is 0 (D0075), rStats.js's p NaN; DescTools's variance without ties gives p 1",
   "misc.pairwise_t_const": "groups constant within, pooled variance 0: R's p-values 0 (t infinite), rStats.js throws (as onewayTest; proposed entry, X3)",
+  "k.quade_ties": "every block with all values tied: R's quade.test gives (k!)^(1 - b) (Conover's limit for identical distinct rankings), rStats.js NaN (1.49.2)",
 };
 
 describe("hypothesis tests on degenerate data against R (experiments/degenerate134-htest.R)", () => {

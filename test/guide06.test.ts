@@ -9,6 +9,7 @@ import {
 } from "../src/entries/tests.js";
 import { ewma, qcc, qccGroups } from "../src/entries/descriptive.js";
 import { setSeed } from "../src/entries/distributions.js";
+import { pRocVar } from "./helpers/procObuchowski.js";
 
 const r = JSON.parse(readFileSync(new URL("./fixtures/guide06.json", import.meta.url), "utf8")) as Record<string, any>;
 const num = (v: unknown): number => (v === null || v === "NA" ? NaN : v === "Inf" ? Infinity : Number(v));
@@ -75,7 +76,8 @@ describe("analysis guide 6: post-hoc tests, agreement and diagnostic accuracy", 
     setSeed(2);
     const ts = rocTest(r1, r2, { method: "specificity", specificity: 0.9, bootN: 500 });
     close([ts.statistic, ts.pValue], r.spTest, 1e-11);
-    close([varRoc(r1).value, varRoc(r1, { method: "obuchowski" }).value, covRoc(r1, r2).value], r.var, 1e-12);
+    // recorded difference (1.49.2, U3): pROC's Obuchowski variance exchanges the standard deviations of its A and B
+    close([varRoc(r1).value, pRocVar(r1), covRoc(r1, r2).value], r.var, 1e-12);
     close([powerRocTest(r1, r2, { power: 0.8 }).ncases, powerRocTest({ auc: 0.75, power: 0.9 }).ncases, powerRocTest(r1).power], r.power, 1e-11);
   });
   it("7. control charts (pistonrings)", () => {

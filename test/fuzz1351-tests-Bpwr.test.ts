@@ -85,7 +85,21 @@ const SIZE_KEYS = ["n", "n1", "n2"];
 const sizeWithoutEffect = (c: FuzzCase): boolean =>
   ES_KEYS.some((e) => e in c.opts && nums(c.opts[e])[0] === 0) && SIZE_KEYS.some((k) => !(k in c.opts) && ((c.fn === "pwr.t2n.test" || c.fn === "pwr.2p2n.test") ? k !== "n" : k === "n"));
 
+/** One-sided pwr.r.test at a level above 0.5, given or solved for (rStats.js's answer) */
+const levelAboveHalf = (c: FuzzCase): boolean => {
+  if (c.opts.alternative !== "greater" && c.opts.alternative !== "less") return false;
+  const level = c.opts["sig.level"];
+  if (level !== null && level !== undefined) return nums(level)[0]! > 0.5;
+  try {
+    // (solved for: pwr's power falls again above 0.5, so that its uniroot has no change of sign for any answer)
+    return level === null && (c.r.error?.includes("not of opposite sign") === true || pwrRTest(options(c.opts)).sigLevel > 0.5);
+  } catch {
+    return false;
+  }
+};
+
 const KNOWN: KnownFuzz[] = [
+  { fn: "pwr.r.test", when: levelAboveHalf, reason: "pwr's critical correlation is a positive square root also where the critical t is negative (one-sided, sig.level > 0.5), so its power is that of the level 1 - sig.level (1.49.2)" },
   // the power does not depend on the sample size with no effect (as #311 in power.ts)
   ...["pwr.t.test", "pwr.t2n.test", "pwr.2p.test", "pwr.2p2n.test"].map((fn): KnownFuzz => ({ fn, when: (c) => c.r.error === undefined && sizeWithoutEffect(c), reason: "D0403 (to extend): solving for a sample size with an effect size of 0, where the power is the level at every size: rStats.js says the power does not depend on it; pwr's uniroot fails (\"f() values at end points not of opposite sign\") or, where the power is exactly the level, returns the lower end of its interval, as the rounding goes (check: the effect size is 0 and a sample size is solved for)" })),
   // R's warnings of the noncentral t's precision: not returned (D0435), the values agree

@@ -1,0 +1,11 @@
+suppressMessages(library(pROC))
+y <- c(0,0,0,0,0,0,1,1,1,1,1,1); p <- c(1,2,3,5,7,9,4,6,8,10,11,12); q <- c(2,1,5,3,9,6,7,4,10,8,12,11)
+A <- roc(y, p, quiet=TRUE); B <- roc(y, q, quiet=TRUE)
+f <- function(...) { r <- tryCatch(power.roc.test(...), error=function(e) conditionMessage(e)); if (is.character(r)) print(r) else print(unlist(r[c("ncases","ncontrols","power","sig.level")]), digits=15) }
+f(A, B)
+f(A, B, ncases=500)
+f(A, B, ncases=500, ncontrols=500)
+f(A, B, ncases=500, ncontrols=1000)
+f(A, B, ncases=500, ncontrols=500, method="obuchowski")
+f(A, B, method="obuchowski")
+f(A, ncases=500, ncontrols=500)

@@ -202,7 +202,9 @@ export interface PageTestOptions extends TestNaActionOptions {
 /**
  * Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`. A missing value (NaN) is ranked after
  * the observed values of its block, several in their order, as PMCMRplus (R's `rank(na.last = TRUE)`; 1.47.0, before an
- * error); an infinite value is an error. One block gives the test of its ranks, as R's.
+ * error); an infinite value is an error. One block gives the test of its ranks, as R's. The continuity correction moves
+ * L half a unit towards its expectation: -0.5 for `"greater"`, +0.5 for `"less"`, towards 0 (never past it) for the
+ * two-sided test. PMCMRplus subtracts 0.5 for every alternative.
  *
  * @param y A blocks-by-treatments matrix in the hypothesised treatment order.
  * @param options Alternative hypothesis.
@@ -316,7 +318,12 @@ export function pageTest(
   for (let j = 0; j < k; j++) estimate += (j + 1) * sums[j]!;
   const expected = n * k * (k + 1) ** 2 / 4;
   const v = n * k ** 2 * (k - 1) * (k + 1) ** 2 / 144;
-  const statistic = (estimate - expected - 0.5) / Math.sqrt(v);
+  // the continuity correction moves L half a unit towards its expectation, in the direction each alternative needs:
+  // reversing the order of the treatments mirrors L about E (PMCMRplus subtracts 0.5 for every alternative)
+  const diff = estimate - expected;
+  const corrected = alternative === "greater" ? diff - 0.5 : alternative === "less" ? diff + 0.5
+    : Math.sign(diff) * Math.max(0, Math.abs(diff) - 0.5);
+  const statistic = corrected / Math.sqrt(v);
   const pValue = alternative === "less"
     ? pnorm(statistic)
     : alternative === "greater"
@@ -395,6 +402,9 @@ export interface QuadeTestResult extends Omit<HTest, "alternative" | "parameter"
 /**
  * Quade test for an unreplicated complete block design. Equivalent to R's `quade.test()`. Takes a matrix.
  *
+ * When every block has all its values tied the statistic and the p-value are `NaN` (R: a p-value of (k!)^(1 - b),
+ * which is meant for blocks that all rank the treatments in the same order).
+ *
  * @param y Blocks as rows, treatments as columns. Rows with a missing value are dropped.
  *
  * There is also a formula form, `quadeTest("y ~ w | b", data)` (next overload).
@@ -464,10 +474,12 @@ export function quadeTest(y: readonly (readonly number[])[] | string, data?: Dat
   if (A === B) {
     statistic = NaN;
     parameter = [NaN, NaN];
+    // A = B = 0: every block has all its values tied, so nothing is known about the treatments (R: (k!)^(1 - b),
+    // Conover's limit for blocks that all rank the treatments in the same, distinct order)
     // log-gamma form of (k!)^(1 - b), which overflows directly for large b
     let lf = 0;
     for (let i = 2; i <= k; i++) lf += Math.log(i);
-    pValue = Math.exp((1 - b) * lf);
+    pValue = A === 0 ? NaN : Math.exp((1 - b) * lf);
   } else {
     statistic = ((b - 1) * B) / (A - B);
     pValue = pf1(statistic, df1, df2, false, false);

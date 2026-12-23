@@ -1,0 +1,38 @@
+- manyOneUTest: unequal group sizes: z had the wrong centre (sign/size) → n1*nj/2.
+- pageTest: continuity correction always subtracted toward one side → by alternative.
+- quadeTest: every block without ranks spread (A = 0) gave a p-value → NaN.
+- williamsTest: df < 5 (no critical value) reported "not rejected" → null.
+- wpCorrelation: negative r with rho0 != 0 used |r|, and r could not be solved → signed r.
+- powerPaired2x2: null odds ratio other than 1 took the wrong direction → direction from the null.
+- epiSssup*/epiSsequ*: true difference on the null side gave a finite n with power near 1 → error; superiority power corrected.
+- gsDesign: narrow conditional densities lost the type I error (9e-6) → refined panels.
+- powerEpiInt/ssizeEpiInt: probabilities not summing to 1 accepted → error.
+- pwrChisqTest: N for w = 0 → clear error.
+- free1way/free1waySummary: one-sided permutation p used the wrong tail; large exact cases, fractional and weighted Monte Carlo wrong → fixed; bad alternative/test/what → errors.
+- mantelhaenTest exact: underflow of the null density on large tables → log scale.
+- roc (formula): curves with missing markers paired different subjects in rocTest, covRoc, powerRocTest → rows of the data; naRm false now errors.
+- smoothRoc fitdistr: logistic/Cauchy depended on the units (Cauchy AUC 0.82 → 0.50) → standardised fit; constant data errors; Poisson/geometric depended on n → integer grid.
+- timeROCCompare adjusted: a NaN AUC not last changed the other p-values → finite statistics only.
+- powerRocTest: sizes given with a curve ignored; sigLevel null without power took 0.05; two curves' sample size ignored kappa → fixed.
+- ICC with missing ratings: a variance stuck at 0 (e.g. {67.1, 0, 2.36} for {65.98, 0.533, 1.864}) → restarts.
+- mcreg jackknife: NaN se with no warning → warning.
+- ksTest, tTest, wilcoxTest, ansariTest: a string y such as "pnorm" gave a result → error.
+- polyserial chisq: categories merged (1021.6 for 13.96 in the review's data) → categories.
+- varRoc/covRoc/rocTest-independent "obuchowski" and powerRocTest: A and B with the standard deviations exchanged; partial areas over the mirrored range → fixed.
+- powerFree1wayTest: delta for "less" or a large mu could not be solved → searched on the right side.
+- covRoc/powerRocTest "obuchowski": two curves of opposite directions gave the covariance with the wrong sign (-0.0081 for 0.0110) → the same as for the negated marker.
+- powerRocTest: auc with a curve, and ncases/ncontrols with two curves, were ignored → errors.
+- auc: partialAuc of a smoothRoc curve threw a TypeError → the area of its points (with correct, McClish's map).
+- timeROCConfint: no dataUsage without competing risks → the fit's.
+- polyserial ML/stdErr: rho 0.9999 with infinite variance where the two-step estimate was inadmissible and the maximum interior (0.9326) → the maximum.
+- polychor (near-perfect tables): cell probabilities below about 1e-15 were rounding noise: rho off by 2e-5 and more, negative variances → accurate (also in the chi-square).
+- tamhaneT2Test (list of samples): levels were ignored → error.
+- free1wayConfint: a finite limit (113.2 at cloglog) where the statistic never reaches the quantile, from rounding noise far out → NaN with the warning.
+- tTOST/bootTTOST, paired with pairs on a line or equal differences (also in resamples): standard errors and intervals of the standardised difference depended on the units (NaN, 1e-8, 7e13) → rounding noise taken as 0.
+- aov(x, g): a group label "" was an error → a group of its own, as aov("y ~ g").
+- blandAltmanRepeated: a missing subject label (NaN/null/undefined) was a subject of its own → left out (dataUsage).
+- blandAltmanRepeated "zou", negative between-subject variance: silent → warning.
+- blandAltmanRegression: means equal up to rounding gave a slope of 7e15 → the error for equal means.
+- aov with Error() and offset(): see block A (the offset is subtracted; the error of block B was taken out).
+- pwrRTest, one-sided, sigLevel > 0.5: gave the power of the level 1 - sigLevel; now the critical correlation has its sign.
+- pwrRTest, one-sided, solving for sigLevel: always stopped with an error (as pwr); now solved.

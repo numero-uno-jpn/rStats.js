@@ -379,7 +379,13 @@ export function rocFromResponse(
 }
 
 /** The response and predictor of a formula `response ~ predictor` (rows with a missing value dropped) */
-function formulaData(formula: string, data: DataFrame): { response: RocResponseValue[]; predictor: number[]; rows: number[] } {
+function formulaData(formula: string, data: DataFrame): {
+  response: RocResponseValue[];
+  predictor: number[];
+  rows: number[];
+  /** The response and predictor over every row of the data (null and NaN where missing), for pairing curves */
+  all: { response: RocResponseValue[]; predictor: number[] };
+} {
   const terms = termsOf(parseFormula(formula), Object.keys(data));
   if (terms.response !== 0 || terms.variables.length !== 2 || terms.terms.length !== 1) {
     throw new TypeError("the formula must be of the form response ~ predictor");
@@ -389,7 +395,20 @@ function formulaData(formula: string, data: DataFrame): { response: RocResponseV
   if (pv.kind !== "numeric") throw new TypeError("Predictor must be numeric.");
   if (rv.kind === "matrix") throw new TypeError("a variable of several columns (poly(), ns(), bs()) cannot be used here");
   const response = rv.kind === "numeric" ? rv.values : rv.codes.map((c) => rv.levels[c]!);
-  return { response, predictor: pv.values, rows: frame.rows };
+  // each variable on its own rows: two curves of a response are paired by the rows of the data, whichever predictor
+  // each of them misses
+  const n = frameRows(data) ?? 0;
+  const whole = <T>(variable: (typeof terms.variables)[0], missing: T, value: (v: typeof rv, i: number) => T): T[] => {
+    const one = modelFrame(data, [variable]);
+    const out = new Array<T>(Math.max(n, one.rows.length === 0 ? 0 : one.rows[one.rows.length - 1]! + 1)).fill(missing);
+    one.rows.forEach((row, i) => (out[row] = value(one.variables[0] as typeof rv, i)));
+    return out;
+  };
+  const all = {
+    response: whole<RocResponseValue>(terms.variables[0]!, null, (v, i) => (v.kind === "numeric" ? v.values[i]! : v.kind === "matrix" ? null : v.levels[v.codes[i]!]!)),
+    predictor: whole<number>(terms.variables[1]!, NaN, (v, i) => (v.kind === "numeric" ? v.values[i]! : NaN)),
+  };
+  return { response, predictor: pv.values, rows: frame.rows, all };
 }
 
 /** Whether a value is a plain object (not an array or a typed array) */
@@ -450,7 +469,13 @@ export function roc(
     const sink = new Usage("row", -1);
     const d = withUsage(sink, () => formulaData(f, y as DataFrame));
     if (sink.nInput < 0) sink.nInput = frameRows(y as DataFrame) ?? 0;
+    rejectNullOptions(options, ["naRm"]);
+    if (options.naRm === false && d.rows.length < d.all.response.length) {
+      throw new RangeError("missing values in the response or the predictor with naRm false");
+    }
     const r = rocFromResponse(d.response, d.predictor, options);
+    const own = rocData(r)!;
+    r.rocData = { ...own, labels: d.all.response.map(labelOf), predictor: d.all.predictor, kept: own.kept.map((i) => d.rows[i]!) };
     for (const drop of r.dataUsage?.dropped ?? []) for (const i of drop.rows) sink.drop(d.rows[i]!, drop.reason, drop.variable);
     return reported("roc", attachUsage(r, sink));
   }
@@ -667,8 +692,8 @@ function mcClishFromIntegers(X: readonly bigint[], Y: readonly bigint[], bdx: bi
  *
  * The partial area sums the trapezoids of the points within the limits and interpolates the curve linearly at the
  * limits. With `correct`, it is standardised as McClish (1989): (1 + (A − min)/(max − min))/2, with min the area under
- * the diagonal and max that of the perfect curve between the limits, computed exactly from the counts of the points and
- * rounded once (a curve on the diagonal gives 0.5); below the diagonal that is undefined, an error (pROC: NA with a
+ * the diagonal and max that of the perfect curve between the limits, computed exactly from the counts of the points (of
+ * a smoothed curve, which has no observations, in floating point) and rounded once (a curve on the diagonal gives 0.5); below the diagonal that is undefined, an error (pROC: NA with a
  * warning). Limits outside [0, 1] are an error (pROC: NA).
  *
  * @param curve A curve from {@link roc}.
@@ -706,10 +731,19 @@ export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
   const sp = curve.specificities;
   const [x, y] = focus === "specificity" ? [sp, se] : [[...se].reverse(), [...sp].reverse()];
   let area: number;
-  const n = curve.controls.length;
-  const m = curve.cases.length;
-  if (correct) area = focus === "specificity" ? mcClishExact(x, y, n, m, lo, hi) : mcClishExact(x, y, m, n, lo, hi);
-  else area = partialArea(x, y, lo, hi);
+  if (correct && curve.controls !== undefined) {
+    const n = curve.controls.length;
+    const m = curve.cases.length;
+    area = focus === "specificity" ? mcClishExact(x, y, n, m, lo, hi) : mcClishExact(x, y, m, n, lo, hi);
+  } else {
+    area = partialArea(x, y, lo, hi);
+    // a smoothed curve (smoothRoc) has no observations to count: McClish's map of the area of its points
+    if (correct) {
+      const min = ((hi - lo) * (2 - hi - lo)) / 2;
+      if (area < min) throw new Error("Partial AUC correction not defined for ROC curves below the diagonal.");
+      area = mcClishLinear(area, { lo, hi, focus, correct });
+    }
+  }
   return reported("auc", inheritUsage({ auc: area, partialAuc: [hi, lo], focus, correct, warnings: [] }, [curve]));
 }
 

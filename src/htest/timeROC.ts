@@ -873,7 +873,7 @@ export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOption
   const nSim = naNumber(options.nSim) ?? 2000;
   if (!Number.isInteger(nSim) || nSim < 1) throw new RangeError("'nSim' must be a positive integer");
   const a1 = iidOf(fit, 1);
-  if (!fit.competingRisks) return { times: fit.times, level, auc: intervals([a1], level, nSim)[0]!, warnings: [...fit.warnings] };
+  if (!fit.competingRisks) return inheritUsage({ times: fit.times, level, auc: intervals([a1], level, nSim)[0]!, warnings: [...fit.warnings] }, [fit]);
   const [auc1, auc2] = intervals([a1, iidOf(fit, 2)], level, nSim) as [TimeROCInterval, TimeROCInterval];
   return inheritUsage({ times: fit.times, level, auc1, auc2, warnings: [...fit.warnings] }, [fit]);
 }
@@ -937,10 +937,13 @@ function comparison(x: { auc: number[]; iid: number[][] }, y: { auc: number[]; i
       return s / (n - 1) / (sdv[a]! * sdv[b]!);
     }),
   );
+  // over the times with a statistic: a time without one (NaN AUC) takes no part in the others' adjustment
+  const known = z.map((v, j) => (Number.isNaN(v) ? -1 : j)).filter((j) => j >= 0);
+  const sub = known.map((i) => known.map((j) => cor[i]![j]!));
   const adj = z.map((v) => {
     const b = Math.abs(v);
     if (Number.isNaN(b)) return NaN;
-    return pmaxAbsExceed(b, cor);
+    return pmaxAbsExceed(b, sub);
   });
   return { pValues, adjusted: adj, cor };
 }

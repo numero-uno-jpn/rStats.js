@@ -1152,6 +1152,8 @@ export function geeAnova(fit: GeeResult, options: GeeAnovaOptions | GeeResult = 
 /**
  * Calculate quasi-likelihood information criteria for a GEE fit (Pan, 2001).
  * Equivalent to `geepack::QIC()` in R.
+ * Quasi families with constant variance, quasipoisson, quasibinomial and inverse.gaussian are handled; a RangeError
+ * says when there is no quasi-likelihood for the variance function.
  * @param fit Result returned by {@link geeglm}.
  * @category Regression
  */

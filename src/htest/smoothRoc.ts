@@ -11,7 +11,7 @@ import { density, bwNrd, bwNrd0 } from "../descriptive/density.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { matchChoice } from "./power.js";
-import { fittedDensity } from "./fitDensity.js";
+import { FIT_DENSITIES, fittedDensity } from "./fitDensity.js";
 import type { RocDirection, RocResult } from "./roc.js";
 import { inheritUsage } from "../internal/dataUsage.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";
@@ -188,12 +188,19 @@ export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): Smo
       lo = Math.min(lo, v);
       hi = Math.max(hi, v);
     }
-    const grid = Array.from({ length: n }, (_, i) => (i === n - 1 ? hi : lo + (i * (hi - lo)) / (n - 1)));
     const dcName = options.densityControls ?? options.density ?? "normal";
     const dkName = options.densityCases ?? options.density ?? "normal";
+    // a discrete density (poisson, geometric) lives on the integers: the grid is those from the smallest to the largest
+    // observation and `n` does not apply (pROC evaluates the probabilities on its n points, 0 between the integers, so
+    // that the curve depends on n)
+    const discrete = [dcName, dkName].map((v) => ["poisson", "geometric"].includes(matchChoice(v, FIT_DENSITIES, "density")));
+    if (discrete[0] !== discrete[1]) throw new RangeError("a discrete density (poisson, geometric) cannot be combined with a continuous one");
+    if (discrete[0] && !(all.every(Number.isInteger) && hi - lo < 2 ** 24)) throw new RangeError("a discrete density needs integer observations spanning fewer than 2^24 values");
+    const points = discrete[0] ? Math.max(2, hi - lo + 1) : n;
+    const grid = Array.from({ length: points }, (_, i) => (i === points - 1 ? hi : lo + (i * (hi - lo)) / (points - 1)));
     const dc = fittedDensity(dcName, curve.controls)(grid);
     const dk = fittedDensity(dkName, curve.cases)(grid);
-    return reported("smoothRoc", inheritUsage({ ...cumulate(dc, dk, n, direction), method, direction, warnings: [] }, [curve]));
+    return reported("smoothRoc", inheritUsage({ ...cumulate(dc, dk, points, direction), method, direction, warnings: [] }, [curve]));
   }
   const bwIn = naNumber(options.bw) ?? "nrd0";
   let bw: number;

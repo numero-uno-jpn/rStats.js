@@ -33,7 +33,7 @@ import { completePairs, dropNaN, ldexp, mean, scaleToUnit, variance } from "../i
 import { unifIndex } from "../random/rng.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { matchChoice } from "./power.js";
-import { settingsOf, standardised, tTOST, type TTOSTTest } from "./tTOST.js";
+import { settingsOf, pairSpread, standardised, tTOST, type TTOSTTest } from "./tTOST.js";
 import type { Sample } from "./types.js";
 import { wilcoxTest } from "./wilcoxTest.js";
 import { attachUsage, sampleUsage } from "../internal/dataUsage.js";
@@ -802,9 +802,8 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
         sums[r] = md;
         ss[r] = qd;
         ssC[r] = qc;
-        const [s1, s2, sdif] = [Math.sqrt(qa / (n - 1)), Math.sqrt(qb / (n - 1)), Math.sqrt(qd / (n - 1))];
-        // 1 - r from the SD of the differences, as tTOST
-        const oneMinusR = ((sdif - (s1 - s2)) * (sdif + (s1 - s2))) / (2 * s1 * s2);
+        // the SDs and 1 - r as tTOST's, without the rounding noise of a resample with few distinct pairs
+        const { s1, s2, sdif, oneMinusR } = pairSpread(Array.from(idx, (i) => a[i]!), Array.from(idx, (i) => b![i]!), Math.sqrt(qa / (n - 1)), Math.sqrt(qb / (n - 1)), Math.sqrt(qd / (n - 1)));
         const g = standardised({ design: "paired", n, delta: md - muS, s1, s2, sdif, oneMinusR }, s);
         [smdEst[r], smdSe[r]] = [g.estimate, g.se];
       }

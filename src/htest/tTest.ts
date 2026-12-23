@@ -124,6 +124,7 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   checkOptions(options, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  if (typeof y === "string") throw new TypeError("'y' must be a numeric sample, not a string");
   if (typeof x === "string") return tTestFormula(x, y as DataFrame, options);
   withoutLevels(isOptionsObject(y) ? (y as TTestOptions) : options, "tTest", false);
   // Also accept the form tTest(x, { mu: 1 })

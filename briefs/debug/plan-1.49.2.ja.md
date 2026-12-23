@@ -61,3 +61,21 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 乱数の関数 (`rgamma(2, { shape: 2, scale: 3 })`・`rnorm(2, { mean: "5" })`・`rbinom(2, "10", "0.5")` など約 14 関数): パラメータに物や文字列を渡すと recycleDraws が無限に再帰し「Maximum call stack size exceeded」で止まる。黙って誤ることはない (軽) が、文を分かりやすいエラーに。再現: experiments/review2/again/rg.mjs
 - 塊 B (12-23): 大半が済み (f946b9214 まで)。1.49.1 との比較 約 7,000 件で違いは 1 件だけ (epiSssupc の文書の例: 0.850 → 7.5e-6。平均が同じ 2 群で「5 以上優れる」と言える確率なので、直した後が正しい)。残りは B2 のエージェント。icc の平均の区間 (H5-6) は被覆率を比べ、今のまま (experiments/fix1492/checks/icc-average-coverage.mjs)。
 - 塊 D (12-23): 済み (dev/fix-1.49.2-d)。1.49.1 との比較 約 7,000 件で、変わった数値は trimfill の tau2 の上限だけ (0.005114 → 0.005130。元の当てはめの区間の方法 (J) を受け継ぐ直し)、ほかは足した欄。新しい試験 393 件のうち 141 件が直す前のコードで落ちることを確かめた (残りは、もとから正しい組み合わせ)。netmeta の欠けた比較はエラーに (D1346 は差異から消す)。残り: fuzzCoverage の因子の表を統合の後に作り直す。
+- C2 は fix1492d (dev/fix-1.49.2-d に dev/fix-1.49.2 を取り込んだもの、7309bf911) で始めた (12-23)。
+- 未確認の所の検証 2 (experiments/review2/unverified/models2.md、12-23)。行き先:
+  - C2 (依頼済み): N2 survfit の ctype 2 の頑健 SE (重大、再現済み)、N5 crr の遅さ、N9 coxphResiduals の極端な尺度。
+  - **D2 (塊 D の後に見つかった分、未着手)**: N1 rmaMv の UN・HCS・HAR が最大に届かず止まる (重大、再現済み: REML -55.548 対 -53.893)、N3 metainf・metacum・trimfill が nullEffect を落とす (重大、再現済み: p 0.377 が 0)、N4 知らない選択肢 (D で直した分を除いた残りを確かめる)、N10 baujat の studlab、N11 netconnection の長さ。
+  - C3: N6 boxCoxLambda、N7 bizdays などの frequency、N8 findfrequency、疑い N12 (caCoord)・N13 (NYSE の休場日)。
+- **読み直し (切り口 4) は全 32 分野が済み (12-23)。** 確認済みの件数: 1 人目 239 (重大 69)、2 人目 257 (重大 81)。2 人目のうち新しいのは約 130、重なりは約 127。
+  - 残りの見積もり (n1*n2/重なり): 全体 約 480 で、見つかったのは約 370、残りは約 110。重大は、2 人目の 81 件のうち 51 件を 1 人目も見つけていた (約 63 %)。どちらかが重大とした約 105 件に対し、残りは 15〜20 件ほど。
+  - 2 人とも同じモデルで、見つけやすい誤りに偏るので、これは下限。実際、未確認の所の検証 (切り口 3) は、2 人とも見落とした重大を別に見つけた (rmaMv の UN、survfit の ctype 2 など)。
+  - 同じ読み方の 3 回目より、切り口 1・2 を先に行う。
+- D2 に足す分 (again/models-metaanalysis.md と stage2/models-metaanalysis.md): 収束しない rma の REML/ML に警告がない、escalc の負の度数、confintRma の EE/FE (重大)、分散 0 の EE/FE、escalc の ±Inf、regtest、mods の typed array、drop00 の文書。lm の dfbetas などの極小の応答 (influenceMeasures F3・F7) と M9・S1 も D2 で直す。
+- 塊 E (io・format・plot) は worktree fix1492e、ブランチ dev/fix-1.49.2-e (12-23 開始)。
+- **塊 C1 (12-23): 済み** (dev/fix-1.49.2、f2e37df8d)。1.49.1 との比較 6,979 件で、違いは rlm の 1 例の丸め (0 に収束する係数 5.6e-14 → 1.5e-14) だけ。lm・glm・emm・robust の再現の例は、again 3 のほかは直った後の値が正しい。C1 の試験 9,327 件通過 (エージェントの報告)。
+  - 残り → D2 で直す: **again 3 (重大): rq の順位の区間の絶対許容値** (y を 1e-9 倍で失敗、1e-12 倍で幅 0)、F5 の残り (0..3 の例)、F6 (rq fn の Cholesky)、F12 (SSlogis の減少するデータ)、S2 (nlsConfint port の境界)、rnegbin(theta = Infinity)。
+  - R が要る疑い: S1・S3 (robust)、emmeans の S1・S2。G10 (glmNb の start) は R との照合に反したので今のまま。
+  - 混合モデルの M6 (極端な尺度) は C3 へ。
+- 塊 C3 を分ける: C3 = 混合モデルと因果推論 (fix1492、12-23 開始)、C4 = 時系列と多変量 (作業場所が空いたら)。
+- **切り口 3 は済み (12-23)**: 残りの分野の検証 (unverified/rest.md) は約 60 項目で、新しい誤りは中 2・軽 1、重大なし。F1 shewhartRules の配列の center と F2 barylag は再現済み → 塊 F。F3 (オプションの代わりの文字列) → 塊 G。疑い S1 (processCapability の Cpm の自由度) は F で R の出力と論文の式で決める。
+- 塊 F を分ける: F1 = 記述統計・分布・乱数・平滑化 (fix1492f、dev/fix-1.49.2-f、12-23 開始)、F2 = numeric・linalg・special (その後)。

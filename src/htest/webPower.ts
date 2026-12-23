@@ -295,11 +295,14 @@ function correlationPower(n: number, r: number, p: number, rho0: number, alpha: 
  * With m = n − 1 − p and d = n − 3 − p (p variables partialled out), the statistic is normal with mean
  * μ = √d [atanh(r) + (r/(2m)) {1 + (5 + r²)/(4m) + (11 + 2r² + 3r⁴)/(8m²)} − atanh(ρ0) − ρ0/(2m)] and standard
  * deviation s = √((d/m) [1 + (4 − r²)/(2m) + (22 − 6r² − 3r⁴)/(6m²)]); the power is Φ((μ − z_{1−α})/s) for
- * `"greater"`, Φ((−μ − z_{1−α})/s) for `"less"`, and the sum of both with z_{1−α/2} for `"two.sided"`, where the
- * absolute value of r is used. As in WebPower, the power under the null (r = ρ0) is not exactly alpha.
+ * `"greater"`, Φ((−μ − z_{1−α})/s) for `"less"`, and the sum of both with z_{1−α/2} for `"two.sided"`. With
+ * `rho0` 0 the two-sided case takes (and returns) the absolute value of r; with another `rho0` the sign of r counts
+ * (WebPower takes |r| there as well, so that r = −0.5 against rho0 = 0.3 gets the power of r = 0.5). As in WebPower, the power under the null (r = ρ0) is not exactly alpha.
  *
  * Exactly one of `n`, `r`, `power` and `alpha` is left out and solved for, to the precision of the doubles, on
- * WebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided, alpha in (0, 1) (WebPower's
+ * WebPower's ranges: n in (4 + p, 1e7), r in (0, 1) two-sided and (−1, 1) one-sided (two-sided with `rho0` ≠ 0, where
+ * (0, 1) has no single solution, the r beyond `rho0`, on the side away from 0; a second r on the other side of `rho0`
+ * can have the same power, as 0.143 beside the 0.742 returned for n 50, rho0 0.5 and power 0.8, and is not returned), alpha in (0, 1) (WebPower's
  * solved values carry uniroot's tolerance, about 1e-4). Scalars only. n below 4 is an error as in R; |r| = 1 gives the
  * limit of the power (1, or 0 on the other side), as R; unlike R, |r| > 1, |rho0| ≥ 1 and n ≤ 3 + p are errors naming
  * the cause.
@@ -329,8 +332,9 @@ export function wpCorrelation(options: WpCorrelationOptions = {}): WpCorrelation
   if (!isUnknown(n)) need(isNum(n) && n >= 4 && n > 3 + p && n < Infinity, fn, "'n' must be at least 4 and exceed 3 + p (and be finite)");
   // (|r| = 1: Fisher's z is infinite and the power its limit, 1 or 0, as R's; the owner's decision of 2026-12-11)
   if (!isUnknown(r)) need(isNum(r) && Math.abs(r) <= 1, fn, "'r' must be between -1 and 1");
-  // (two-sided: the absolute value of r, as WebPower)
-  if (alt === "two.sided" && !isUnknown(r)) r = Math.abs(r);
+  // two-sided with rho0 = 0 the power is that of |r| (WebPower reports |r|); with another rho0 the sign of r matters
+  // (WebPower takes |r| there too)
+  if (alt === "two.sided" && rho0 === 0 && !isUnknown(r)) r = Math.abs(r);
   const powerOf = (n: number, r: number, alpha: number): number => correlationPower(n, r, p, rho0, alpha, alt);
   if (isUnknown(power)) power = powerOf(n!, r!, alpha!);
   else {
@@ -341,7 +345,13 @@ export function wpCorrelation(options: WpCorrelationOptions = {}): WpCorrelation
       [root, what] = [rootIn((x) => powerOf(x, r!, alpha!) - target, 4 + p + 1e-10, 1e7), "sample size in (4 + p, 1e7)"];
     } else if (isUnknown(r)) {
       const [lo, hi] = alt === "two.sided" ? [1e-10, 1 - 1e-10] : [-1 + 1e-10, 1 - 1e-10];
-      [root, what] = [rootIn((x) => powerOf(n!, x, alpha!) - target, lo, hi), `correlation in (${alt === "two.sided" ? 0 : -1}, 1)`];
+      const g = (x: number): number => powerOf(n!, x, alpha!) - target;
+      [root, what] = [rootIn(g, lo, hi), `correlation in (${alt === "two.sided" ? 0 : -1}, 1)`];
+      // two-sided with rho0 != 0 the power falls to about alpha at r = rho0 and rises on both sides: where (0, 1) does
+      // not bracket one solution (WebPower's error), the one beyond rho0, away from 0
+      if (root === null && alt === "two.sided" && rho0 !== 0) {
+        [root, what] = [rootIn(g, rho0 > 0 ? rho0 : -1 + 1e-10, rho0 > 0 ? 1 - 1e-10 : rho0), "correlation beyond rho0"];
+      }
     } else {
       [root, what] = [rootIn((x) => powerOf(n!, r!, x) - target, 1e-10, 1 - 1e-10), "significance level in (0, 1)"];
     }

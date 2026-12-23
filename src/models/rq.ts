@@ -371,7 +371,10 @@ function directionalEdge(
       }
     }
   }
-  if (!(slope < 0) || slopeTerms.length === 0) return undefined;
+  // a slope of rounding size is 0 (an edge along which the loss does not change): taking it for a descent made the walk
+  // prefer it to real descents, go round and stop at a vertex that is not the minimum
+  const size = x.reduce((sum, row, i) => sum + weights[i]! * Math.abs(dot(row, direction)), 0);
+  if (!(slope < -64 * Number.EPSILON * size) || slopeTerms.length === 0) return undefined;
   slopeTerms.sort((a, b) => a.time - b.time || a.index - b.index);
   let accumulated = 0;
   const target = -slope;
@@ -395,10 +398,35 @@ function directionalEdge(
   return undefined;
 }
 
-/** Vertex-to-vertex edge descent for the weighted check-loss objective. */
+/**
+ * The vertex walk, and where it ends at a vertex with more zero residuals than coefficients (tied data: descents can be
+ * hidden there from the single exchanges it tries) a second walk on a slightly perturbed response, whose vertices are
+ * not degenerate: its basis, solved with the response itself, is taken when its loss is smaller
+ */
 function fitBr(
   x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number, maxit: number,
 ): { beta: number[]; iterations: number } {
+  const first = walkBr(x, y, weights, tau, maxit);
+  const fitted = x.map((row) => dot(row, first.beta));
+  const zeros = y.reduce((n, v, i) => (Math.abs(v - fitted[i]!) <= 64 * Number.EPSILON * Math.max(Math.abs(v), Math.abs(fitted[i]!)) ? n + 1 : n), 0);
+  if (zeros <= first.beta.length) return first;
+  const loss = (b: readonly number[]): number => x.reduce((sum, row, i) => {
+    const r = y[i]! - dot(row, b);
+    return sum + weights[i]! * r * (tau - (r < 0 ? 1 : 0));
+  }, 0);
+  const size = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  // (the fractional parts of the multiples of the golden ratio: fixed, and no two alike)
+  const perturbed = y.map((v, i) => v + 1e-7 * size * (((i + 1) * 0.6180339887498949) % 1));
+  const second = walkBr(x, perturbed, weights, tau, maxit);
+  const beta = solveLinear(second.basis.map((i) => Array.from(x[i]!)), second.basis.map((i) => y[i]!));
+  const current = loss(first.beta);
+  return loss(beta) < current - 1e-10 * current ? { beta, iterations: first.iterations + second.iterations } : first;
+}
+
+/** Vertex-to-vertex edge descent for the weighted check-loss objective. */
+function walkBr(
+  x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number, maxit: number,
+): { beta: number[]; iterations: number; basis: number[] } {
   const n = y.length;
   const p = x[0]!.length;
   const leastSquares = qrCoef(qr(x), y);
@@ -419,16 +447,17 @@ function fitBr(
     return sum + weights[i]! * r * (tau - (r < 0 ? 1 : 0));
   }, 0);
   let bestBeta = beta;
+  let bestBasis = basis.slice();
   let bestLoss = lossAt(beta);
   for (let iteration = 0; iteration < maxit; iteration++) {
     const key = basis.slice().sort((a, b) => a - b).join(",");
     // A basis met again: the walk went round vertices of one objective level (pivots that the rounding of tied data
     // showed as descents); the best vertex met is the solution. Before 1.35.1 this was the error "quantile regression
     // vertex walk cycled" (1.35.1 P4, experiments/fuzz1351-regression-rq.R: ties, an outlier, 6 rows)
-    if (seen.has(key)) return { beta: bestBeta, iterations: iteration };
+    if (seen.has(key)) return { beta: bestBeta, iterations: iteration, basis: bestBasis };
     seen.add(key);
     const loss = lossAt(beta);
-    if (loss < bestLoss) { bestLoss = loss; bestBeta = beta; }
+    if (loss < bestLoss) { bestLoss = loss; bestBeta = beta; bestBasis = basis.slice(); }
     let best: VertexDirection | undefined;
     for (let j = 0; j < p; j++) {
       for (const sign of [1, -1]) {
@@ -451,7 +480,7 @@ function fitBr(
       })).filter((item) => item.zero && !basis.includes(item.index)).map((item) => item.index);
       if (zeroRows.length === 0 || residual.every((value, i) =>
         Math.abs(value) <= 64 * Number.EPSILON * Math.max(1, Math.abs(y[i]!), Math.abs(fitted[i]!)))) {
-        return { beta, iterations: iteration + 1 };
+        return { beta, iterations: iteration + 1, basis };
       }
 
       // Degenerate pivot: exchange an additional exact-fit observation into the
@@ -480,7 +509,7 @@ function fitBr(
         }
         if (swap !== undefined) break;
       }
-      if (swap === undefined) return { beta, iterations: iteration + 1 };
+      if (swap === undefined) return { beta, iterations: iteration + 1, basis };
       basis.length = 0;
       for (const index of swap.basis) basis.push(index);
       beta = swap.beta;
@@ -1235,7 +1264,13 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
   const p = beta.length;
   const residuals = y.map((v, i) => v - dot(x[i]!, beta));
   const order = residuals.map((r, i) => [Math.abs(r), i] as const).sort((u, v) => u[0] - v[0]).map(([, i]) => i);
-  const startBasis = order.slice(0, p);
+  // p of the rows of smallest residual that have full rank (several rows of zero residual may share their x)
+  const startBasis: number[] = [];
+  for (const i of order) {
+    const trial = startBasis.concat(i);
+    if (qr(trial.map((row) => Array.from(x[row]!))).rank === trial.length) startBasis.push(i);
+    if (startBasis.length === p) break;
+  }
   const critical = qt((1 + level) / 2, y.length - p) as number;
   return beta.map((bj, j) => [
     rqRankEndpoint(x, y, j, tau, bj, startBasis, -1, critical),
@@ -1387,6 +1422,9 @@ export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqW
     const smallModel = reducedOrJoint.model;
     if (model.tau.length !== 1 || smallModel.tau.length !== 1 || model.tau[0] !== smallModel.tau[0]) {
       throw new RangeError("nested Wald comparison requires two fits at the same single tau");
+    }
+    if (model.y.length === smallModel.y.length && model.y.some((v, i) => v !== smallModel.y[i])) {
+      throw new RangeError("nested Wald comparison requires the same response");
     }
     if (model.y.length !== smallModel.y.length || model.weights.some((w, i) => w !== smallModel.weights[i])) {
       throw new RangeError("nested Wald comparison requires the same observations and weights");

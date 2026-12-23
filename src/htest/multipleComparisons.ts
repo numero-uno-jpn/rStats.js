@@ -365,7 +365,8 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
  * Steel's many-to-one rank test in its normal approximation: the Mann-Whitney statistic of each group against the
  * control (the first group), each pair ranked on its own (midranks), standardised with the tie-corrected variance.
  * Equivalent to `PMCMRplus::manyOneUTest()` in R. The statistic is positive when the group ranks higher than the
- * control. With `pAdjustMethod` `"single-step"` (the default; at least three groups) the p-values are the exact
+ * control (PMCMRplus takes the sign from the rank sums: with unequal group sizes a higher group can get a negative
+ * statistic, and the one-sided p-values are then those of the other direction). With `pAdjustMethod` `"single-step"` (the default; at least three groups) the p-values are the exact
  * simultaneous normal probabilities (R approximates them by randomised integration).
  *
  * @param x Response values.
@@ -402,14 +403,14 @@ export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyO
     let rankSumControl = 0;
     for (let a = 0; a < n1; a++) rankSumControl += r[a]!;
     const S = n1 + nj;
-    const rankSumGroup = (S * (S + 1)) / 2 - rankSumControl;
-    const uControl = n1 * nj + (n1 * (n1 + 1)) / 2 - rankSumControl;
-    const uGroup = n1 * nj + (nj * (nj + 1)) / 2 - rankSumGroup;
+    // the Mann-Whitney U of the group against the control, above n1 nj / 2 when the group ranks higher
+    const uGroup = n1 * nj + (n1 * (n1 + 1)) / 2 - rankSumControl;
     let t3 = 0;
     for (const t of ties) t3 += t * t * t - t;
     const v = ((n1 * nj) / (S * (S - 1))) * ((S * S * S - S) / 12 - t3 / 12);
-    const stat = (Math.min(uControl, uGroup) - (n1 * nj) / 2) / Math.sqrt(v);
-    return rankSumControl < rankSumGroup ? -stat : stat;
+    // the sign is that of U - n1 nj / 2: PMCMRplus takes it from the two rank sums, which with unequal group sizes
+    // gives a higher group a negative statistic
+    return (uGroup - (n1 * nj) / 2) / Math.sqrt(v);
   });
   const lambda = idx.map((j) => d.n[j]! / (d.n[j]! + n1));
   const p = manyOneNormalP(z, lambda, alternative, adjust);
@@ -486,6 +487,7 @@ export function tamhaneT2Test(
   x = naNumbers(x); // generated: na-normalize.mjs
   const d: Layout = (() => {
     if (g !== undefined) return levelsLayout(x as Sample, g, options.levels, "tamhaneT2Test");
+    if (options.levels !== undefined) throw new RangeError("tamhaneT2Test: levels apply to the form (x, g)");
     const grouped = labelledGroups(x);
     const k = grouped.groups.length;
     if (k < 2) throw new RangeError("there must be at least two groups");

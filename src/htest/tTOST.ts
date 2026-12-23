@@ -211,6 +211,32 @@ function ncpRoot(t: number, df: number, p: number, upperTail: boolean): number {
 }
 
 /** The standardised difference of section 4.3 of the behaviour file, from |delta|, with the sign restored at the end (internal; also bootTTOST's) */
+/**
+ * The standard deviations of paired values and of their differences with 1 - r, where rounding would leave noise in
+ * place of 0: a constant x or y has standard deviation 0, equal differences have 0, and pairs on a line have r = ±1. The
+ * noise (sdif about 1e-16, 1 - r about ±1e-16) depends on the units of the data, and was divided by and put under a
+ * square root: NaN in one unit, an interval 1e-8 wide or a standard error of 1e13 in another
+ */
+export function pairSpread(a: readonly number[], b: readonly number[], s1: number, s2: number, sdif: number): { s1: number; s2: number; sdif: number; oneMinusR: number } {
+  const E = 8 * Number.EPSILON;
+  const size = Math.max(...[a, b].map((v) => v.reduce((t, u) => Math.max(t, Math.abs(u)), 0)));
+  const flat = (v: readonly number[]): boolean => v.every((u) => Math.abs(u - v[0]!) <= E * size);
+  const near = E * size * 1e6;
+  if (s1 <= near && flat(a)) s1 = 0;
+  if (s2 <= near && flat(b)) s2 = 0;
+  if (sdif <= near && flat(a.map((u, i) => u - b[i]!))) sdif = 0;
+  // 1 - r = (sdif² - (s1 - s2)²) / (2 s1 s2)
+  let oneMinusR = ((sdif - (s1 - s2)) * (sdif + (s1 - s2))) / (2 * s1 * s2);
+  if (s1 > 0 && s2 > 0 && !(oneMinusR > 1e-6 && oneMinusR < 2 - 1e-6)) {
+    // on a line: every point's cross product with the point farthest from the first is 0 up to rounding
+    let j = 0;
+    for (let i = 1; i < a.length; i++) if (Math.abs(a[i]! - a[0]!) > Math.abs(a[j]! - a[0]!)) j = i;
+    const dx = a[j]! - a[0]!, dy = b[j]! - b[0]!;
+    if (a.every((u, i) => Math.abs((u - a[0]!) * dy - (b[i]! - b[0]!) * dx) <= E * size * (Math.abs(dx) + Math.abs(dy)))) oneMinusR = dx * dy > 0 ? 0 : 2;
+  }
+  return { s1, s2, sdif, oneMinusR };
+}
+
 export function standardised(m: Moments, o: Settings): { label: string; denom: number; estimate: number; se: number; confInt: [number, number]; df: number; J: number } {
   const { alpha, smdCi } = o;
   const ad = Math.abs(m.delta);
@@ -292,6 +318,8 @@ export function standardised(m: Moments, o: Settings): { label: string; denom: n
     dfNct = df;
     c = Math.sqrt((2 * oneMinusR) / n);
     seGoulet = (gg, JJ) => {
+      // at r = 1 the limit is 0 (the expression itself is 0 * Infinity)
+      if (oneMinusR === 0) return 0;
       const dfG = smdCi === "goulet" ? dfGoulet : df;
       const se = Math.sqrt((dfG / (dfG - 2)) * ((2 * oneMinusR) / n) * (1 + (gg * gg * n) / (2 * oneMinusR)) - (gg * gg) / (JJ * JJ));
       return o.rmCorrection ? se : se * Math.sqrt(2 * oneMinusR);
@@ -571,12 +599,9 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     tt = tTestMoments(d, undefined, true, false);
     const ma = meanVariance(a);
     const mb = meanVariance(b);
-    const s1 = Math.sqrt(ma.variance);
-    const s2 = Math.sqrt(mb.variance);
-    // the SD of the differences directly (s1² + s2² - 2 r s1 s2 cancels for r near 1), and 1 - r from it:
-    // 1 - r = (sdif² - (s1 - s2)²) / (2 s1 s2)
-    const sdif = Math.sqrt(tt.vx);
-    const oneMinusR = ((sdif - (s1 - s2)) * (sdif + (s1 - s2))) / (2 * s1 * s2);
+    const sd = pairSpread(a, b, Math.sqrt(ma.variance), Math.sqrt(mb.variance), Math.sqrt(tt.vx));
+    const { s1, s2, sdif, oneMinusR } = sd;
+    // (the SD of the differences directly: s1² + s2² - 2 r s1 s2 cancels for r near 1; 1 - r from it, in pairSpread)
     effect = tt.mx - ldexp(mu, -k);
     m = { design: "paired", n: d.length, delta: ma.mean - mb.mean - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
     // 1.44.3 (Y3): where x or y is constant, the correlation of the pairs (1 - r: 0/0) is undefined. TOSTER warns as

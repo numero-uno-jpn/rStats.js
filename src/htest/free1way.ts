@@ -24,12 +24,14 @@ import { uniroot } from "../internal/uniroot.js";
 import { integrate } from "../numerics/integrate.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import { sample } from "../random/sample.js";
+import { rhyper1 } from "../random/hyper.js";
 import { optim } from "../optim/optim.js";
 import { runif } from "../random/continuous.js";
 import { reported, reportWarnings, unreported } from "../internal/warnings.js";
 import { maxOf } from "../internal/extremes.js";
 import { checkArgNotNaN } from "../internal/optionalArgs.js";
 import { groupLevels } from "./groups.js";
+import { matchChoice } from "./power.js";
 import type { LevelsOption } from "../internal/levels.js";
 import { attachUsage, inheritUsage, Usage } from "../internal/dataUsage.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";
@@ -158,6 +160,10 @@ export interface Free1wayResult extends DataUsageResult {
     pValueMC?: number;
     /** The exact permutation p-value; present when `exact` was asked and is available. */
     pValueExact?: number;
+    /** With `pValueExact` (two groups): the exact one-sided p-values `[less, greater]`. */
+    pValueExactTails?: [number, number];
+    /** With `pValueMC` (two groups): the Monte Carlo one-sided p-values `[less, greater]`. */
+    pValueMCTails?: [number, number];
   };
   /** The Rao score statistic and the score at the null. */
   rao: number;
@@ -831,58 +837,164 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   if (options.exact === true) {
     if (K !== 2 || blocks.length !== 1 || cens) warnings.push("cannot compute exact permutation distribution in free1way");
     else {
-      // (also by the total of the weights, the size of the expanded sample: a weight of 1e8 ran out of memory; R warns so)
-      if (obs.length > 60 || obs.reduce((t, o) => t + Math.round(o.w), 0) > 60) warnings.push("cannot compute exact permutation distribution in free1way");
-      else result.perm.pValueExact = exactTwoSample(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.w), perm0.centred[0]!).p;
+      // the observations of the informative block only: a block with one response value takes no part (its residuals
+      // are 0 and its rows are permuted within it)
+      const ids = obs.map((_, q) => q).filter((q) => obs[q]!.b === blockMap[0]);
+      // each observation counted w times: integer weights only (also by their total, the size of the expanded sample:
+      // a weight of 1e8 ran out of memory; R warns so)
+      const n = ids.reduce((t, q) => t + obs[q]!.w, 0);
+      const exact = ids.length > 60 || n > 60 || ids.some((q) => !Number.isInteger(obs[q]!.w)) ? undefined
+        : exactTwoSample(ids.map((q) => perm0.resid[q]!), ids.map((q) => obs[q]!.k), ids.map((q) => obs[q]!.w), perm0.centred[0]!);
+      if (exact === undefined) warnings.push("cannot compute exact permutation distribution in free1way");
+      else {
+        result.perm.pValueExact = exact.p;
+        result.perm.pValueExactTails = [exact.less, exact.greater];
+      }
     }
   }
-  if ((B ?? 0) > 0) result.perm.pValueMC = monteCarlo(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.b), K, B!, perm0.centred, perm0.covariance);
+  if ((B ?? 0) > 0) {
+    // an observation of weight w is w observations to permute (the statistic and its covariance count it so)
+    if (obs.some((o) => !Number.isInteger(o.w))) warnings.push("cannot compute Monte Carlo permutation distribution in free1way");
+    else {
+      const mc = monteCarlo(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.b), obs.map((o) => o.w), K, B!, perm0.centred, perm0.covariance);
+      result.perm.pValueMC = mc.p;
+      if (mc.tails !== undefined) result.perm.pValueMCTails = mc.tails;
+    }
+  }
   return reported("free1way", attachUsage(result, usage));
 }
 
-/** The exact two-sided p-value of the sum of the residuals in the second group (integer weights), and the statistic */
-function exactTwoSample(r: readonly number[], g: readonly number[], w: readonly number[], centred: number): { p: number; stat: number } {
+/**
+ * Above this many partial sums held at once, the subsets are counted by halves (scores that are not equally spaced, as
+ * with the probit link, give C(N, m) distinct sums)
+ */
+const MAX_SUMS = 4e6;
+/** The largest N counted by halves (2^22 subsets of each half) */
+const MAX_HALVES = 44;
+
+/**
+ * The exact p-values of the sum of the residuals in the second group (integer weights): two-sided, and each tail.
+ * `undefined` when the distribution is too large to compute.
+ */
+function exactTwoSample(r: readonly number[], g: readonly number[], w: readonly number[], centred: number): { p: number; less: number; greater: number } | undefined {
   // expand integer weights; scores rounded to a grid fine enough for the distinct values
   const sc: number[] = [];
   let m = 0;
-  r.forEach((v, i) => { for (let c = 0; c < Math.round(w[i]!); c++) { sc.push(v); if (g[i] === 1) m++; } });
+  r.forEach((v, i) => { for (let c = 0; c < w[i]!; c++) { sc.push(v); if (g[i] === 1) m++; } });
   const N = sc.length;
   const scale = 1e9;
   const ints = sc.map((v) => Math.round(v * scale));
+  const mean = (m / N) * ints.reduce((a, b) => a + b, 0);
+  const obs = centred * scale;
+  const obsDev = Math.abs(obs);
+  const tol = 1e-7 * Math.max(1, obsDev);
   // the distribution of the sum of m of N scores: counts by value
-  let dist: Map<number, number>[] = Array.from({ length: m + 1 }, () => new Map());
+  let dist: Map<number, number>[] | undefined = Array.from({ length: m + 1 }, () => new Map());
   dist[0]!.set(0, 1);
   for (let i = 0; i < N; i++) {
     const next: Map<number, number>[] = dist.map((mp) => new Map(mp));
-    for (let k = Math.min(i, m - 1); k >= 0; k--) for (const [s, c] of dist[k]!) next[k + 1]!.set(s + ints[i]!, (next[k + 1]!.get(s + ints[i]!) ?? 0) + c);
+    let held = 0;
+    for (let k = Math.min(i, m - 1); k >= 0; k--) {
+      for (const [s, c] of dist[k]!) next[k + 1]!.set(s + ints[i]!, (next[k + 1]!.get(s + ints[i]!) ?? 0) + c);
+      held += next[k + 1]!.size;
+      if (held > MAX_SUMS) break;
+    }
+    if (held > MAX_SUMS) { dist = undefined; break; }
     dist = next;
   }
-  const total = [...dist[m]!.values()].reduce((a, b) => a + b, 0);
-  const mean = (m / N) * ints.reduce((a, b) => a + b, 0);
-  const obsDev = Math.abs(centred * scale);
-  let ge = 0;
-  for (const [s, c] of dist[m]!) if (Math.abs(s - mean) >= obsDev - 1e-7 * Math.max(1, obsDev)) ge += c;
-  const sd = Math.sqrt([...dist[m]!.entries()].reduce((a, [s, c]) => a + c * (s - mean) ** 2, 0) / total);
-  return { p: Math.min(1, ge / total), stat: (centred * scale) / sd };
+  let total = 0, two = 0, less = 0, greater = 0;
+  if (dist !== undefined) {
+    for (const [s, c] of dist[m]!) {
+      total += c;
+      if (Math.abs(s - mean) >= obsDev - tol) two += c;
+      if (s - mean <= obs + tol) less += c;
+      if (s - mean >= obs - tol) greater += c;
+    }
+  } else {
+    if (N > MAX_HALVES) return undefined;
+    // meet in the middle: for each subset of the first half, count the subsets of the second half that complete it
+    const bySize = (values: readonly number[]): number[][] => {
+      const sums: number[][] = [[0]];
+      for (const v of values) {
+        sums.push([]);
+        for (let k = sums.length - 2; k >= 0; k--) for (const s of sums[k]!) sums[k + 1]!.push(s + v);
+      }
+      return sums;
+    };
+    const first = bySize(ints.slice(0, N >> 1));
+    const second = bySize(ints.slice(N >> 1)).map((s) => Float64Array.from(s).sort());
+    /** The number of values of the ascending `v` below x (or at most x) */
+    const below = (v: Float64Array, x: number, orEqual: boolean): number => {
+      let lo = 0, hi = v.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (v[mid]! < x || (orEqual && v[mid] === x)) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    };
+    const d = obsDev - tol;
+    for (let k = 0; k < first.length && k <= m; k++) {
+      const rest = second[m - k];
+      if (rest === undefined) continue;
+      for (const a of first[k]!) {
+        total += rest.length;
+        two += d <= 0 ? rest.length : rest.length - below(rest, mean + d - a, false) + below(rest, mean - d - a, true);
+        less += below(rest, mean + obs + tol - a, true);
+        greater += rest.length - below(rest, mean + obs - tol - a, false);
+      }
+    }
+  }
+  return { p: Math.min(1, two / total), less: less / total, greater: greater / total };
 }
 
-/** The Monte Carlo permutation p-value (permutations within blocks) of the quadratic form */
-function monteCarlo(r: readonly number[], g: readonly number[], b: readonly number[], K: number, B: number, centred: readonly number[], V: readonly (readonly number[])[]): number {
+/**
+ * The Monte Carlo permutation p-value (permutations within blocks) of the quadratic form, and with two groups those of
+ * each tail of the statistic
+ */
+function monteCarlo(r: readonly number[], g: readonly number[], b: readonly number[], w: readonly number[], K: number, B: number, centred: readonly number[], V: readonly (readonly number[])[]): { p: number; tails?: [number, number] } {
   const quad = (c: readonly number[]): number => { const x = solveSym(V.map((row) => [...row]), [...c]); return c.reduce((s, v, i) => s + v * x[i]!, 0); };
   const obs = quad(centred);
   const byBlock = new Map<number, number[]>();
   b.forEach((v, i) => byBlock.set(v, [...(byBlock.get(v) ?? []), i]));
-  let ge = 0;
+  const weighted = w.some((v) => v !== 1);
+  let ge = 0, less = 0, greater = 0;
+  const tol = K === 2 ? 1e-10 * Math.max(1, Math.abs(centred[0]!)) : 0;
   for (let t = 0; t < B; t++) {
     const c = new Array<number>(K - 1).fill(0);
     for (const ids of byBlock.values()) {
-      const perm = sample(ids.map((_, q) => q));
-      const mean = ids.reduce((s, i) => s + r[i]!, 0) / ids.length;
-      ids.forEach((i, q) => { const k = g[ids[perm[q]!]!]!; if (k > 0) c[k - 1]! += r[i]! - mean; });
+      if (!weighted) {
+        const perm = sample(ids.map((_, q) => q));
+        const mean = ids.reduce((s, i) => s + r[i]!, 0) / ids.length;
+        ids.forEach((i, q) => { const k = g[ids[perm[q]!]!]!; if (k > 0) c[k - 1]! += r[i]! - mean; });
+        continue;
+      }
+      // with weights: the numbers of each observation's copies falling in each group, drawn as multivariate
+      // hypergeometric counts (the copies are not laid out, so that a weight of 1e8 needs no memory)
+      const size = new Array<number>(K).fill(0);
+      let total = 0, sum = 0;
+      for (const i of ids) { size[g[i]!]! += w[i]!; total += w[i]!; sum += w[i]! * r[i]!; }
+      const mean = sum / total;
+      const left = ids.map((i) => w[i]!);
+      for (let k = 1; k < K; k++) {
+        let need = size[k]!, rest = total;
+        ids.forEach((i, q) => {
+          const x = need === 0 || left[q] === 0 ? 0 : rhyper1(left[q]!, rest - left[q]!, need);
+          rest -= left[q]!;
+          left[q]! -= x;
+          need -= x;
+          c[k - 1]! += x * (r[i]! - mean);
+        });
+        total -= size[k]!;
+      }
     }
     if (quad(c) >= obs - 1e-10 * Math.max(1, obs)) ge++;
+    if (K === 2) {
+      if (c[0]! <= centred[0]! + tol) less++;
+      if (c[0]! >= centred[0]! - tol) greater++;
+    }
   }
-  return ge / B;
+  return { p: ge / B, ...(K === 2 ? { tails: [less / B, greater / B] } : {}) };
 }
 
 /**
@@ -942,6 +1054,11 @@ export interface Free1waySummary extends DataUsageResult {
  * from its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of
  * {@link free1wayConfint}.
  *
+ * For a fit made with `exact` or `B`, the permutation p-value is that of those permutations, for the alternative asked
+ * (`"greater"`: a positive shift). Exact p-values need integer weights and count the observations of the informative
+ * block only; with weights, the Monte Carlo test permutes each observation's w copies. Unknown `test`, `alternative`
+ * or `what` strings are errors.
+ *
  * @example
  * ```ts
  * const v = [1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5];
@@ -963,7 +1080,8 @@ export function free1waySummary(fit: Free1wayResult, options: { /** Test to incl
   inheritUsage(out, [fit]);
   if (options.test === undefined) return out;
   if (fit.jeffreys > 0 && options.test !== "Wald") throw new RangeError("only the Wald test is available for a fit penalised by Jeffreys's prior ('arg' should be \"Wald\")");
-  const alt = options.alternative ?? "two.sided";
+  matchChoice(options.test, ["Permutation", "Wald", "LRT", "Rao"] as const, "test");
+  const alt = matchChoice(options.alternative, ["two.sided", "less", "greater"] as const, "alternative");
   const K1 = fit.coefficients.length;
   if (alt !== "two.sided" && K1 > 1) throw new RangeError("one-sided alternatives are only available for one coefficient");
   let stat: number, df: number | undefined, p: number, name: string;
@@ -971,7 +1089,10 @@ export function free1waySummary(fit: Free1wayResult, options: { /** Test to incl
   if (options.test === "Permutation") {
     if (K1 === 1) {
       stat = fit.perm.centred[0]! / Math.sqrt(fit.perm.covariance[0]![0]!); name = "Perm Z";
-      p = fit.perm.pValueExact ?? fit.perm.pValueMC ?? zP(stat);
+      // the permutation p-value of the alternative asked for, where the fit has one
+      const tail = (two: number | undefined, tails: [number, number] | undefined): number | undefined =>
+        alt === "two.sided" ? two : tails?.[alt === "less" ? 0 : 1];
+      p = tail(fit.perm.pValueExact, fit.perm.pValueExactTails) ?? tail(fit.perm.pValueMC, fit.perm.pValueMCTails) ?? zP(stat);
     } else {
       const x = solveSym(fit.perm.covariance.map((r) => [...r]), [...fit.perm.centred]);
       stat = fit.perm.centred.reduce((s, v, i) => s + v * x[i]!, 0); df = K1; name = "Perm chi-squared";
@@ -1017,7 +1138,8 @@ export interface Free1wayConfintOptions {
 /**
  * Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on
  * the shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits. Where the test
- * cannot be inverted (its statistic never reaches the quantile, as for separated groups) the limits are NaN with R's
+ * cannot be inverted (its statistic never reaches the quantile, as for separated groups or a statistic that levels off
+ * below it) both limits are NaN with R's
  * warning "failed to compute confidence interval in confint.free1way" (passed to the warning handler, see
  * {@link setWarningHandler}). The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10;
  * R's stop earlier (differences of about 1e-6 from rStats.js's, which are closer to the roots).
@@ -1055,36 +1177,74 @@ export function free1wayConfint(fit: Free1wayResult, options: Free1wayConfintOpt
       const r = fit.fitAt(mu, K1 > 1 ? i : undefined);
       return test === "LRT" ? 2 * (fit.logLik - r.logLik) : r.rao;
     };
-    const f = (m: number): number => stat(m) - q2;
-    let lo = e - q * se, hi = e + q * se;
-    let step = se;
-    for (let t = 0; t < 60 && f(lo) < 0; t++) { lo -= step; step *= 1.5; }
-    step = se;
-    for (let t = 0; t < 60 && f(hi) < 0; t++) { hi += step; step *= 1.5; }
-    // no change of sign (a separated fit): NaN limits with R's warning, as R's NA (1.35.1 P3t: "ci2" of
-    // experiments/check1351-p3t-fixes1.txt and three cases of experiments/fuzz1351-tests-htestA2fw.json; 1.35.0 threw
-    // uniroot's error)
-    try {
-      return [uniroot(f, lo, e, { tol: 1e-10 }), uniroot(f, e, hi, { tol: 1e-10 })];
-    } catch {
-      failed = true;
-      return [NaN, NaN];
-    }
+    // a statistic that is NaN or negative is the fit broken down by rounding (shifts of 30 and more)
+    const f = (m: number): number => {
+      const s = stat(m);
+      // (0 at the estimate itself up to rounding)
+      return s >= -1e-6 ? s - q2 : NaN;
+    };
+    /** The limit on one side of the estimate, or NaN where the statistic does not reach the quantile there */
+    const limit = (side: -1 | 1): number => {
+      let far = e + side * q * se;
+      let near = e;
+      let step = se;
+      let value = f(far);
+      for (let t = 0; t < 60 && value < 0; t++) {
+        near = far;
+        far += side * step;
+        step *= 1.5;
+        value = f(far);
+      }
+      // the fit broke down before the statistic reached the quantile: does it reach it short of the breakdown?
+      for (let t = 0; t < 60 && Number.isNaN(value); t++) {
+        const mid = (near + far) / 2;
+        const atMid = f(mid);
+        if (atMid < 0) near = mid;
+        else {
+          far = mid;
+          value = atMid;
+        }
+      }
+      if (!(value >= 0)) return NaN;
+      try {
+        const root = side < 0 ? uniroot(f, far, e, { tol: 1e-10 }) : uniroot(f, e, far, { tol: 1e-10 });
+        // a change of sign at a jump of the rounding noise is not a root (a statistic that levels off below the
+        // quantile and jumps over it far out gave a finite limit where there is none)
+        return Math.abs(f(root)) <= 1e-3 * q2 ? root : NaN;
+      } catch {
+        return NaN;
+      }
+    };
+    // no change of sign (a separated fit, or a statistic that levels off): NaN with R's warning, as R's NA (1.35.1 P3t:
+    // "ci2" of experiments/check1351-p3t-fixes1.txt and three cases of experiments/fuzz1351-tests-htestA2fw.json)
+    const ends = [limit(-1), limit(1)];
+    if (!ends.some(Number.isNaN)) return ends;
+    // (both limits NaN where one does not exist, as since 1.35.1)
+    failed = true;
+    return [NaN, NaN];
   }).map((ci, i) => ci.map((v) => v - fit.mu[i]!));
   if (failed) reportWarnings("free1wayConfint", ["failed to compute confidence interval in confint.free1way"]);
-  const what = options.what ?? "shift";
+  const what = matchChoice(options.what, ["shift", "PI", "AUC", "OVL"] as const, "what");
   if (what === "shift") return shift;
   const L = LINKS[fit.link];
   const pi = (d: number): number => {
+    if (Number.isNaN(d)) return NaN;
     if (fit.link === "logit") {
       if (Math.abs(d) < 1e-8) return 0.5 + d / 6;
       // a large shift: the same expression divided by exp(2d), which overflowed (NaN at d > 355; 1.35.1 P3t, a separated fit of experiments/fuzz1351-tests-htestA2fw.json)
       if (Math.abs(d) > 300) { const t = Math.exp(-Math.abs(d)), v = (t * (Math.abs(d) - 1 + t)) / (1 - t) ** 2; return d > 0 ? 1 - v : v; }
       return 1 - ((d - 1) * Math.exp(d) + 1) / Math.expm1(d) ** 2;
     }
+    // P(Z1 < Z2 + d); for a large shift the integral misses the peak far from 0, and the closed forms are used (the
+    // difference of two normals; of two Gumbels, logistic)
+    if (Math.abs(d) > 8) {
+      if (fit.link === "probit") return pnorm(d / Math.SQRT2);
+      return d > 0 ? 1 / (1 + Math.exp(-d)) : Math.exp(d) / (1 + Math.exp(d));
+    }
     return integrate((z) => L.cdf(z) * L.pdf(z - d), -Infinity, Infinity).value;
   };
   const ovl = (d: number): number => {
+    if (Number.isNaN(d)) return NaN;
     if (fit.link === "logit" || fit.link === "probit") return 2 * L.cdf(-Math.abs(d) / 2);
     return integrate((z) => Math.min(L.pdf(z), L.pdf(z - d)), -Infinity, Infinity).value;
   };
@@ -1344,11 +1504,18 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
   if (delta0 === undefined) {
     if (options.power === undefined) throw new RangeError("give delta, or power");
     const target = options.power;
-    // one shift (two groups): the delta > 0 reaching the power
-    const f = (dv: number): number => powerAt(n, [dv]) - target;
-    let hi = 1;
-    while (f(hi) < 0) { hi *= 2; if (hi > 1e3) throw new RangeError("the power cannot be reached"); }
-    const dv = uniroot(f, 1e-8, hi, { tol: 1e-12 });
+    if (!(target > alpha && target < 1)) throw new RangeError("'power' must be in (sig.level, 1)");
+    // one shift (two groups): the delta reaching the power on the alternative's side of mu (below it for "less"; for
+    // "two.sided" above it, or else below: the information, and so the power, can fall off far from 0)
+    const mu0 = muOf(options.mu, 1)[0]!;
+    const solve = (sign: number): number | undefined => {
+      const f = (v: number): number => powerAt(n, [mu0 + sign * v]) - target;
+      let hi = 1;
+      while (f(hi) < 0) { hi *= 2; if (hi > 1e3) return undefined; }
+      return mu0 + sign * uniroot(f, 1e-8, hi, { tol: 1e-12 });
+    };
+    const dv = alt === "less" ? solve(-1) : (solve(1) ?? (alt === "two.sided" ? solve(-1) : undefined));
+    if (dv === undefined) throw new RangeError("the power cannot be reached");
     return { n, delta: [dv], mu: muOf(options.mu, 1), sigLevel: alpha, power: powerAt(n, [dv]), alternative: alt, link , warnings: [] };
   }
   return { n, delta: delta0, mu: muOf(options.mu, delta0.length), sigLevel: alpha, power: powerAt(n, delta0), alternative: alt, link , warnings: [] };

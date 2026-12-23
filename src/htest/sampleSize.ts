@@ -165,7 +165,9 @@ function epi(
   const E = kind === "noninferiority" ? D + margin! : kind === "superiority" ? D - margin! : equality ? D : margin! - Math.abs(D);
   // 1.44.3 (X3): only for the sample size; with n given the power is computed (epiR: 0.000906 for ninfb(0.3, 0.5, 0.1,
   // n = 200))
-  if (kind === "noninferiority" && E <= 0 && isUnknown(n)) throw new RangeError("Target power is not reachable under the specified hypotheses");
+  // likewise for superiority and equivalence with the true difference beyond the margin on the null side: no size
+  // reaches the power (epiR squares E and returns one). On the margin itself the size is infinite, as epiR's
+  if (!equality && E < 0 && isUnknown(n)) throw new RangeError("Target power is not reachable under the specified hypotheses");
   // Pass the upper-tail probability directly. Forming 1 - tail loses relative precision
   // when alpha is much smaller than machine epsilon near 1.
   const critical = kind === "superiority" ? qnorm(alpha / sides, { lowerTail: false }) as number :
@@ -221,7 +223,9 @@ function epi(
       actualPower = phi((D + delta!) / se - z(1 - alpha));
     } else {
       const e = Math.abs(D - delta!) / se;
-      actualPower = phi(e - critical) + phi(-e - critical);
+      // below the margin only a rejection in the direction of superiority counts (epiR's |D - delta| gives a power near
+      // 1 for a much worse treatment)
+      actualPower = D < delta! ? phi(-e - critical) : phi(e - critical) + phi(-e - critical);
     }
   }
   const result: EpiResult = {
@@ -243,10 +247,11 @@ function epi(
  * @param control Expected control-group proportion.
  * @param delta Equivalence margin; pass null for equality.
  * @param options Sample-size, power and allocation options.
+ * Solving for the size with |treat − control| beyond the margin is an error (epiR returns a finite size).
  * @returns The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation.
  * @example
  * ```ts
- * epiSsequb(0.5, 0.45, 0.1, { n: 120 }).power;
+ * epiSsequb(0.5, 0.45, 0.1, { n: 3000 }).power;
  * ```
  * @category Effect sizes and power
  */
@@ -262,6 +267,7 @@ export function epiSsequb(treat: number, control: number, delta: number | null, 
  * @param sigma Common standard deviation.
  * @param delta Equivalence margin; pass null for equality.
  * @param options Sample-size, power and allocation options.
+ * Solving for the size with |treat − control| beyond the margin is an error (epiR returns a finite size).
  * @returns The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation.
  * @example
  * ```ts
@@ -318,6 +324,10 @@ export function epiSsninfc(treat: number, control: number, sigma: number, delta:
   return reported("epiSsninfc", epi("noninferiority", "continuous", treat, control, sigma, delta, options));
 }
 /** Superiority sample size or power for two proportions. Equivalent to `epiR::epi.sssupb()` in R.
+ *
+ * With the true difference beyond the margin on the null side no size reaches the power: solving for it is an error, and
+ * the power at a given `n` is that of declaring superiority (epiR squares the distance: a finite size, and a power near 1
+ * for a much worse treatment).
  * @param treat Expected treatment-group proportion.
  * @param control Expected control-group proportion.
  * @param delta Superiority margin.
@@ -337,6 +347,10 @@ export function epiSssupb(treat: number, control: number, delta: number, options
   return reported("epiSssupb", epi("superiority", "binary", treat, control, undefined, delta, options));
 }
 /** Superiority sample size or power for two means. Equivalent to `epiR::epi.sssupc()` in R.
+ *
+ * With the true difference beyond the margin on the null side no size reaches the power: solving for it is an error, and
+ * the power at a given `n` is that of declaring superiority (epiR squares the distance: a finite size, and a power near 1
+ * for a much worse treatment).
  * @param treat Expected treatment-group mean.
  * @param control Expected control-group mean.
  * @param sigma Common standard deviation.
@@ -345,7 +359,7 @@ export function epiSssupb(treat: number, control: number, delta: number, options
  * @returns The fractional and requested group sizes, and power.
  * @example
  * ```ts
- * epiSssupc(20, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;
+ * epiSssupc(30, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;
  * ```
  * @category Effect sizes and power
  */
@@ -419,6 +433,7 @@ function binomialMasses(n: number, p: number): number[] {
  * @param pc Probability of a discordant pair with control 1 and treatment 0.
  * @param npairs Number of pairs.
  * @param options Test options. `errbound=0` evaluates the full sum; a positive value may omit extreme discordant-pair-count tails with total omitted probability no greater than `errbound`.
+ * The non-strict and one-sided tests reject on the side of the alternative against `nullOddsRatio` (exact2x2 takes the side from `pb >= pc` whatever the null).
  * @returns The power and test settings.
  * @example
  * ```ts
@@ -452,7 +467,9 @@ export function powerPaired2x2(pb: number, pc: number, npairs: number, options: 
   const q = pb + pc;
   const pAlt = q === 0 ? 0.5 : pb / q;
   const pNull = nullOddsRatio / (1 + nullOddsRatio);
-  const direction = pb >= pc ? 1 : -1;
+  // the side of the null on which the alternative lies: pb / (pb + pc) against nullOddsRatio / (1 + nullOddsRatio),
+  // that is pb against pc * nullOddsRatio (exact2x2 compares pb with pc whatever the null)
+  const direction = pb >= pc * nullOddsRatio ? 1 : -1;
   // strict two-sided: a rejection where the two-sided p-value of the tsmethod (exactci's binom.exact) is at most
   // sigLevel, in either direction (experiments/check1351-pilot-paired2.R: before 1.35.1 "minlike" took the central
   // p-value and "blaker" the non-strict rule, up to twice R's power)

@@ -294,6 +294,11 @@ htestSuite({
       reason: "R's quade.test counts the dropped incomplete blocks (compared with the complete rows alone)",
     };
   },
+  // 1.49.2 (review htest-6 F3): every block with all its values tied: nothing to test (R: (k!)^(1 - b))
+  knownDifference: (a, field, _r, actual) =>
+    field === "pValue" && Number.isNaN(actual) && arg.mat(a.y)!.every((r) => r.every((v) => v === r[0]))
+      ? "every block tied: R's quade.test gives (k!)^(1 - b), rStats.js NaN"
+      : undefined,
 });
 htestSuite({
   name: "shapiroTest",

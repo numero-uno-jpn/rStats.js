@@ -1,0 +1,6 @@
+suppressMessages(library(pROC))
+y <- c(0,0,0,0,0,0,1,1,1,1,1,1); p <- c(1,2,3,5,7,9,4,6,8,10,11,12); q <- c(2,1,5,3,9,6,7,4,10,8,12,11)
+A <- roc(y, p, quiet=TRUE); B <- roc(y, q, quiet=TRUE); N <- roc(y, -p, quiet=TRUE)
+print(c(A$direction, N$direction))
+print(c(cov(B, A, method="delong"), cov(B, N, method="delong")), digits=15)
+print(c(cov(B, A, method="obuchowski"), cov(B, N, method="obuchowski")), digits=15)

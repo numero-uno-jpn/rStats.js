@@ -37,6 +37,9 @@ const KNOWN: KnownDifference[] = [
   { case: 140, table: "sigLevel", row: "0", col: "", reason: PNF_ROOT },
 ];
 
+/** One-sided pwr.r.test solving for sig.level: R always stops, because its power falls again above 0.5 (1.49.2) */
+const LEVEL_SOLVED = [71, 107];
+
 const fixture = loadAnovaFixture("pwr");
 const nums = (v: unknown): number[] => (v as string[]).map(num);
 const FUNCTIONS: Record<string, (a: Record<string, unknown>) => object> = {
@@ -62,6 +65,13 @@ describe("pwr", () => {
     let errors = 0;
     fixture.cases.forEach((c, index) => {
       const fn = FUNCTIONS[c.args.fn as string]!;
+      if (LEVEL_SOLVED.includes(index)) {
+        // the level found has the power asked for
+        const r = fn(c.args) as { n: number; r: number; sigLevel: number; alternative: "less" | "greater" };
+        expect(r.sigLevel).toBeLessThan(0.5);
+        expect(pwrRTest({ n: r.n, r: r.r, sigLevel: r.sigLevel, alternative: r.alternative }).power).toBeCloseTo(num(c.args.power as string), 4);
+        return;
+      }
       if (comparePowerCase(cmp, index, c, () => fn(c.args) as Record<string, unknown>)) errors++;
     });
     console.log(cmp.summary("pwr", fixture.cases.length, errors));

@@ -170,6 +170,11 @@ export function ksTest(
     }, usage));
   }
 
+  // a string (R's "pnorm") or other text is not a sample; numeric strings are taken as their numbers
+  const isValue = (v: unknown): boolean => typeof v === "number" || (typeof v === "string" && v.trim() !== "" && !Number.isNaN(Number(v)));
+  if (typeof y === "string" || !keptValues(y as Sample, undefined).every(isValue)) {
+    throw new TypeError("'y' must be a numeric sample or a distribution function (give the function itself, as (q) => pnorm(q), not its name)");
+  }
   const given = keptValues(y as Sample, usage.sample("y"), "y");
   const ys = allNumbers(given) ? sortNumbers(given) : given;
   const m = ys.length;

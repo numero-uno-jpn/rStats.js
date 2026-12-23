@@ -803,7 +803,9 @@ export function pwrRTest(options: PwrRTestOptions = {}): PwrRTestResult {
     // pwrRTest({ n: 4, r: 0.5, sigLevel: 1e-320 }) with t = 7e159)
     const rc = den === Infinity && Number.isFinite(t) ? 1 / Math.sqrt(1 + (n - 2) / t / t) : Math.sqrt(t ** 2 / den);
     const zr = Math.atanh(r) + r / (2 * (n - 1));
-    const zrc = Math.atanh(rc);
+    // rc has the sign of t: t < 0 for a one-sided level above 0.5 (pwr takes the positive root there, and gives the
+    // power of the level 1 - sigLevel)
+    const zrc = t < 0 ? -Math.atanh(rc) : Math.atanh(rc);
     const p = pnorm((zr - zrc) * Math.sqrt(n - 3)) as number;
     return twoSided ? p + (pnorm((-zr - zrc) * Math.sqrt(n - 3)) as number) : p;
   };
@@ -904,7 +906,7 @@ export function pwrChisqTest(options: PwrChisqTestOptions): PwrChisqTestResult {
   else {
     const target = power;
     if (isUnknown(w)) w = solveEffect((x) => powerOf(x, N!, sigLevel!) - target, 1e-10, 1e9, target, sigLevel!, true);
-    else if (isUnknown(N)) N = solveFor((x) => powerOf(w!, x, sigLevel!) - target, 1 + 1e-10, 1e9);
+    else if (isUnknown(N)) N = solveSize(w!, "w", (x) => powerOf(w!, x, sigLevel!) - target, 1 + 1e-10, 1e9);
     else sigLevel = solveFor((x) => powerOf(w!, N!, x) - target, 1e-10, 1 - 1e-10);
   }
   return { w: w!, N: N!, df, sigLevel: sigLevel!, power, method: "Chi squared power calculation", note: "N is the number of observations", warnings: [] };

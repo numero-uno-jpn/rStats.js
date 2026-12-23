@@ -1,0 +1,17 @@
+- free1way: "cannot compute Monte Carlo permutation distribution in free1way" (fractional weights with B > 0); the exact warning "cannot compute exact permutation distribution in free1way" also for fractional weights or scores too large.
+- free1waySummary/free1wayConfint: "'arg' should be one of ..." errors.
+- epiSssup*/epiSsequ*: error "Target power is not reachable under the specified hypotheses".
+- powerEpiInt/ssizeEpiInt: "'p00', 'p01', 'p10' and 'p11' must sum to 1".
+- pwrChisqTest: "the sample size cannot be determined when 'w' is 0: the power does not depend on it".
+- roc (formula), naRm false with missing values: "missing values in the response or the predictor with naRm false".
+- smoothRoc: "the observations are all equal" (logistic, Cauchy); "a discrete density (poisson, geometric) cannot be combined with a continuous one"; "a discrete density needs integer observations spanning fewer than 2^24 values".
+- powerRocTest: "'sigLevel' is null (to be computed): 'power' must be given".
+- mcreg jackknife: warning "the jackknife standard errors and intervals are not defined: without one of the points the regression is not defined".
+- ksTest: "'y' must be a numeric sample or a distribution function (give the function itself, as (q) => pnorm(q), not its name)".
+- tTest, wilcoxTest, ansariTest: "'y' must be a numeric sample, not a string".
+- powerFree1wayTest solving delta: "'power' must be in (sig.level, 1)", "the power cannot be reached".
+- binormal fit (varRoc/covRoc "obuchowski"): "ROC curve not smoothable (not enough points)." also for a flat fit.
+- powerRocTest: "'auc' cannot be given with a curve: the AUC is the curve's"; "'ncases' and 'ncontrols' cannot be given with two curves: the sizes are the curves'".
+- auc (smoothRoc curve, correct): "Partial AUC correction not defined for ROC curves below the diagonal."
+- tamhaneT2Test: "tamhaneT2Test: levels apply to the form (x, g)".
+- blandAltmanRepeated (method "zou"): "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it".

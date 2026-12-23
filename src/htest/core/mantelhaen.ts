@@ -25,14 +25,14 @@ function sumRange(v: Float64Array, from: number, to: number): number {
 }
 
 /** Central hypergeometric density of the (1, 1) cell of one stratum, with its support start */
-function stratumDensity([[a, b], [c, d]]: Stratum): { lo: number; d: Float64Array } {
+function stratumDensity([[a, b], [c, d]]: Stratum, log = false): { lo: number; d: Float64Array } {
   const m = a + c; // first column
   const n = b + d; // second column
   const k = a + b; // first row
   const lo = Math.max(0, k - n);
   const hi = Math.min(k, m);
   const dens = new Float64Array(hi - lo + 1);
-  for (let x = lo; x <= hi; x++) dens[x - lo] = dhyper1(x, m, n, k, false);
+  for (let x = lo; x <= hi; x++) dens[x - lo] = dhyper1(x, m, n, k, log);
   return { lo, d: dens };
 }
 
@@ -47,6 +47,33 @@ function convolve(p: Float64Array, q: Float64Array): Float64Array {
   return out;
 }
 
+/** The convolution of two densities given as their logs, in logs */
+function convolveLog(p: Float64Array, q: Float64Array): Float64Array {
+  const out = new Float64Array(p.length + q.length - 1);
+  for (let s = 0; s < out.length; s++) {
+    const from = Math.max(0, s - q.length + 1), to = Math.min(s, p.length - 1);
+    let top = -Infinity;
+    for (let i = from; i <= to; i++) top = Math.max(top, p[i]! + q[s - i]!);
+    let sum = 0;
+    if (top > -Infinity) for (let i = from; i <= to; i++) sum += Math.exp(p[i]! + q[s - i]! - top);
+    out[s] = top + Math.log(sum);
+  }
+  return out;
+}
+
+/**
+ * log d0, the null density of S. Convolved as densities; where a value comes near the smallest doubles (large tables:
+ * under a large odds ratio the mass lies exactly there), convolved in logs instead
+ */
+function logNullDensity(strata: readonly Stratum[]): Float64Array {
+  let d0: Float64Array = new Float64Array([1]);
+  for (const t of strata) d0 = convolve(d0, stratumDensity(t).d);
+  if (d0.every((v) => v > 1e-280)) return d0.map(Math.log);
+  let logs: Float64Array = new Float64Array([0]);
+  for (const t of strata) logs = convolveLog(logs, stratumDensity(t, true).d);
+  return logs;
+}
+
 /**
  * The distribution of S = sum of the (1, 1) cells of K 2 x 2 tables with fixed margins, as a function of the common
  * odds ratio (noncentrality).
@@ -59,16 +86,14 @@ export class ConvolvedNoncentralHyper {
   private readonly logNull: Float64Array;
 
   constructor(strata: readonly Stratum[]) {
-    let lo = 0;
-    let d0: Float64Array = new Float64Array([1]);
-    for (const t of strata) {
-      const s = stratumDensity(t);
-      lo += s.lo;
-      d0 = convolve(d0, s.d);
+    let lo = 0, hi = 0;
+    for (const [[a, b], [c, d]] of strata) {
+      lo += Math.max(0, a + b - (b + d));
+      hi += Math.min(a + b, a + c);
     }
     this.lo = lo;
-    this.hi = lo + d0.length - 1;
-    this.logNull = d0.map(Math.log);
+    this.hi = hi;
+    this.logNull = logNullDensity(strata);
   }
 
   /** P(S = s; psi) for s = lo..hi, for 0 < psi < Infinity (psi = 0 and Infinity give the point masses at lo and hi) */

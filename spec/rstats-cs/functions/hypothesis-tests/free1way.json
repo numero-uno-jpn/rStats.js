@@ -510,7 +510,7 @@
       {
         "id": "perm",
         "type": "typescript-type",
-        "tsType": "{ centred: number[]; covariance: number[][]; pValueMC?: number; pValueExact?: number; }",
+        "tsType": "{ centred: number[]; covariance: number[][]; pValueMC?: number; pValueExact?: number; pValueExactTails?: [number, number]; pValueMCTails?: [number, number]; }",
         "description": "The permutation statistic: T - E, its covariance, and the Monte Carlo or exact p-value when asked.",
         "required": true,
         "provenance": {

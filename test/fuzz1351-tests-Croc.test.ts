@@ -144,6 +144,14 @@ function oneBootstrapDrawn(c: FuzzCase): boolean {
   return close(runif(1)[0]!, rv(c, "next"), 1e-15);
 }
 
+/** pROC's sample size is that at the curves' own ratio of controls to cases */
+function atCurveRatio(c: FuzzCase): boolean {
+  const { kappa: _, ...opts } = c.opts as Record<string, unknown>;
+  const mine = CALLS[c.fn]!.call(c.input, camelOptions(opts)) as Record<string, number>;
+  const r = n1((c.r.value as Record<string, unknown>).ncases);
+  return Math.abs(mine.ncases! - r) <= 1e-6 * r;
+}
+
 const KNOWN: KnownFuzz[] = [
   ...(["auc", "ci.auc", "var.roc", "cov.roc"] as const).map((fn) => ({
     fn,
@@ -165,15 +173,6 @@ const KNOWN: KnownFuzz[] = [
     when: (c: FuzzCase) => throwsWith(c, /needs at least 2 controls and 2 cases|Partial AUC correction not defined/),
     reason: "D0501: DeLong's variance and the stratified bootstrap need two controls and two cases (pROC resamples a single value x >= 1 from 1, ..., x, or gives NA); McClish's correction below the diagonal is an error",
   })),
-  {
-    fn: "var.roc",
-    when: (c) => {
-      if (c.opts.method !== "obuchowski" || c.opts["partial.auc.correct"] !== true || c.r.error !== undefined) return false;
-      const { spec } = aucOptions(camelOptions(c.opts) as Opts);
-      return close(rv(c, "value"), varRoc(curveOf(c.input), { ...spec, correct: false, method: "obuchowski" }).value, 1e-9);
-    },
-    reason: "D0890: Obuchowski's variance of a corrected partial AUC is scaled by the correction (pROC returns the uncorrected one; R's value is rStats.js's uncorrected)",
-  },
   {
     fn: "cov.roc",
     when: (c) => hasNa(c.input.predictor1) && !hasNa(c.input.predictor2),
@@ -212,6 +211,15 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => c.opts.method === "obuchowski" && (c.axes ?? []).includes("scaleHuge") && Number.isNaN(rv(c, "value")),
     reason: "D1521 (r-fails; was UNRESOLVED-Croc-3): pROC's Obuchowski covariance of predictors near 1e300 is NaN (the correlations of the predictors overflow; case 394); on the predictors times 2^-997 pROC's uncorrected covariance is rStats.js's to all digits, and with McClish's correction pROC returns the uncorrected one (D0890; experiments/w147/w3/23b-obu-partial-curve.R)",
   },
+  // (last, so that the entries above keep their cases)
+  {
+    fn: "power.roc.test",
+    when: (c) => powerForm(c) === "roc2" && c.opts.kappa !== undefined && c.r.value !== undefined && atCurveRatio(c),
+    reason: "1.49.2 (review htest-3 S1, r-bug): the sample size of two curves with a kappa other than their ratio: pROC takes the variances at the curves' ratio, so that kappa changes ncontrols only; rStats.js uses S10 + S01 / kappa (check: pROC's ncases is rStats.js's without kappa)",
+  },
+  { fn: "var.roc", when: (c) => c.opts.method === "obuchowski" && c.r.value !== undefined && !("A1" in c.opts), reason: "1.49.2 (U3, r-bug): Obuchowski and McClish's A and B are (difference of the means) / (sd of the cases) and (sd of the controls) / (sd of the cases); pROC exchanges the standard deviations and passes the specificity limits of a partial area as false positive fractions (check: the method)" },
+  { fn: "cov.roc", when: (c) => c.opts.method === "obuchowski" && c.r.value !== undefined && !("A1" in c.opts), reason: "1.49.2 (U3, r-bug): Obuchowski and McClish's A and B are (difference of the means) / (sd of the cases) and (sd of the controls) / (sd of the cases); pROC exchanges the standard deviations and passes the specificity limits of a partial area as false positive fractions (check: the method)" },
+  { fn: "power.roc.test", when: (c) => c.opts.method === "obuchowski" && c.r.value !== undefined && !("A1" in c.opts), reason: "1.49.2 (U3, r-bug): Obuchowski and McClish's A and B are (difference of the means) / (sd of the cases) and (sd of the controls) / (sd of the cases); pROC exchanges the standard deviations and passes the specificity limits of a partial area as false positive fractions (check: the method)" },
 ];
 
 describe("fuzz1351-tests-Croc: roc, auc, ci.auc, coords, var, cov and power.roc.test on covering arrays", () => {

@@ -123,7 +123,12 @@ function bootAucs(curve: RocResult, spec: AucSpec | null, bootN: number, stratif
   return out;
 }
 
-/** pROC's binormal fit of a curve: A the intercept and B minus the slope of lm(qnorm(sp) ~ qnorm(se)) */
+/**
+ * The binormal fit of a curve in Obuchowski and McClish's parameters, A = (difference of the means) / (sd of the cases)
+ * and B = (sd of the controls) / (sd of the cases), from lm(qnorm(sp) ~ qnorm(se)): its intercept is A / B and its
+ * slope -1 / B. pROC takes the intercept and minus the slope as A and B (the standard deviations exchanged), which
+ * gives the same area but another variance
+ */
 export function binormalFit(curve: RocResult): { A: number; B: number } {
   const xs: number[] = [];
   const ys: number[] = [];
@@ -151,7 +156,8 @@ export function binormalFit(curve: RocResult): { A: number; B: number } {
   }
   if (n < 2 || !(sxx > 0)) throw new Error("ROC curve not smoothable (not enough points).");
   const slope = sxy / sxx;
-  return { A: my - slope * mx, B: -slope };
+  if (!(slope < 0)) throw new Error("ROC curve not smoothable (not enough points).");
+  return { A: (my - slope * mx) / -slope, B: 1 / -slope };
 }
 
 /**
@@ -204,14 +210,14 @@ const mcClishScale = (spec: AucSpec): number => {
   return 1 / (2 * (span - (span * (2 - spec.hi - spec.lo)) / 2));
 };
 
-/** The limits on the axis of pROC's binormal parametrisation: the specificity limits themselves (experiment 11) */
+/** The limits of a partial area on the specificity axis, on McClish's axis of the false positive fraction */
 const fgOf = (p: { A: number; B: number }, spec: AucSpec | null): { f: number; g: number } =>
-  spec === null ? binormalFg(p.A, p.B) : binormalFg(p.A, p.B, spec.lo, spec.hi);
+  spec === null ? binormalFg(p.A, p.B) : binormalFg(p.A, p.B, 1 - spec.hi, 1 - spec.lo);
 
 /**
  * The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it
  * is DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with
- * `setSeed`) or Obuchowski's binormal variance (pROC's binormal fit and Obuchowski and McClish's equation 4, which
+ * `setSeed`) or Obuchowski's binormal variance (the binormal fit of the curve and Obuchowski and McClish's equation 4, which
  * leaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs
  * from {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;
  * meant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC
@@ -257,7 +263,8 @@ export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocRes
  * The covariance of the (partial) areas under two paired ROC curves (on the same observations). Equivalent to
  * `pROC::cov()` in R. For two `roc` objects it is DeLong's (the covariance of the placements), the bootstrap's (roc.test's
  * paired draws) or Obuchowski's (the binormal fits of both curves and Pearson's correlations of the two predictors
- * within the controls and the cases). Unpaired curves give 0 with pROC's message.
+ * within the controls and the cases, one predictor negated where the curves have opposite directions, so that the
+ * result does not depend on the sign of a marker; pROC's changes sign there). Unpaired curves give 0 with pROC's message.
  *
  * @param roc1 A curve from {@link roc}.
  * @param roc2 A curve from {@link roc} on the same observations.
@@ -332,8 +339,12 @@ export function covRoc(roc1: RocResult, roc2: RocResult, options: VarRocOptions 
   } else {
     const p1 = binormalFit(r1);
     const p2 = binormalFit(r2);
-    const rn = cor(r1.controls, r2.controls);
-    const ra = cor(r1.cases, r2.cases);
+    // the binormal fits are those of markers whose cases are higher: where the two curves have opposite directions, one
+    // marker is negated, and so are the correlations. pROC correlates the markers as given, so that its covariance
+    // changes sign (with a warning) when a marker is negated (experiments/fix1492/B/04-roc.R)
+    const sign = r1.direction === r2.direction ? 1 : -1;
+    const rn = sign * (cor(r1.controls, r2.controls) as number);
+    const ra = sign * (cor(r1.cases, r2.cases) as number);
     value = obuchowskiC(p1, p2, rn, ra, n / m, fgOf(p1, spec), fgOf(p2, spec)) / m;
     if (spec?.correct) value *= mcClishScale(spec) ** 2;
   }
@@ -511,7 +522,8 @@ function checkProb(v: number, name: string): void {
  * - two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).
  *
  * Exactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the
- * sizes is an error, as pROC's). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two
+ * sizes is an error, as pROC's). `auc` with a curve, and `ncases` or `ncontrols` with two curves, are errors (the
+ * curves give them; pROC ignores them). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two
  * curves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full
  * precision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance
  * of 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).
@@ -523,6 +535,9 @@ function checkProb(v: number, name: string): void {
  * powerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855
  * powerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993
  * ```
+ *
+ * With two curves and `power`, a `kappa` other than the curves' ratio of controls to cases enters DeLong's variance of
+ * full AUCs as S10 + S01 / kappa per case (pROC changes `ncontrols` only; so do the other methods here).
  *
  * @category Hypothesis tests
  */
@@ -563,6 +578,14 @@ export function powerRocTest(
   // is computed: power.roc.test(auc = 0.8, ..., focus = "bad"); experiments/cs145-lib/p3-tests-power.txt; D1477)
   const focus = (opts as PowerRocTestOptions | undefined)?.focus;
   if (focus !== undefined) matchChoice(focus, ["specificity", "sensitivity"] as const, "focus");
+  if (isCurve(a)) {
+    // the AUC of a curve is the curve's, and so are the sizes of two curves: given ones are not ignored (pROC ignores
+    // them; experiments/fix1492/B/05-power.R)
+    const two = isCurve(b);
+    const o = (two ? c : b) as PowerRocTestOptions | undefined;
+    if (o?.auc != null) throw new RangeError("'auc' cannot be given with a curve: the AUC is the curve's");
+    if (two && (o?.ncases != null || o?.ncontrols != null)) throw new RangeError("'ncases' and 'ncontrols' cannot be given with two curves: the sizes are the curves'");
+  }
   if (isCurve(a) && isCurve(b)) return reported("powerRocTest", twoCurves(a, b, c ?? {}, w));
   if (isCurve(a)) {
     const o = (b ?? {}) as PowerRocTestOptions;
@@ -570,11 +593,18 @@ export function powerRocTest(
     // otherwise; 1.35.1 P3u, experiments/fuzz1351-tests-Croc.json)
     if (o.correct === true && aucSpecOf(o) !== null) throw new Error("Cannot compute power with corrected partial AUCs");
     // a given power with the curve's sizes: the sample size is computed (with the curve's ratio), as pROC
-    const n = o.power != null && o.sigLevel !== null ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
+    // (sizes given replace the curve's; one of the two is completed from kappa)
+    const given = o.ncases != null || o.ncontrols != null;
+    const n = given || (o.power != null && o.sigLevel !== null) ? {} : { ncontrols: a.controls.length, ncases: a.cases.length };
     return reported("powerRocTest", oneCurve({ kappa: a.controls.length / a.cases.length, ...o, auc: a.auc, ...n }, w));
   }
   if (typeof a === "object" && a !== null && "A1" in a) return reported("powerRocTest", fromParameters(a, (b ?? {}) as PowerRocTestOptions, w));
   return reported("powerRocTest", oneCurve(a as PowerRocTestOptions, w));
+}
+
+/** `sigLevel: null` asks for the level, which needs `power` (it was taken as 0.05 without one) */
+function checkOneUnknownLevel(o: PowerRocTestOptions): void {
+  if (o.sigLevel === null && (o.power ?? null) === null) throw new RangeError("'sigLevel' is null (to be computed): 'power' must be given");
 }
 
 /** The target and the sizes of the one-curve and list forms (a missing size from kappa = controls / cases) */
@@ -588,6 +618,7 @@ function sizesOf(o: PowerRocTestOptions, kappa: number): { target: "power" | "n"
   if (o.sigLevel === null && !sizes) throw new RangeError("'sigLevel' or 'ncases' and 'ncontrols' must be provided");
   if (sizes && !(ncases > 0 && ncontrols > 0)) throw new RangeError("ncases and ncontrols must be positive");
   const power = o.power ?? null;
+  checkOneUnknownLevel(o);
   let target: "power" | "n" | "sig" | "auc";
   if (power === null) target = "power";
   else if (!sizes) target = "n";
@@ -699,13 +730,27 @@ function twoCurves(r1: RocResult, r2: RocResult, o: PowerRocTestOptions, w: Warn
   const kappa = naNumber(o.kappa) ?? ncontrols / ncases;
   if (Number.isNaN(kappa)) throw new RangeError("'kappa' must be positive");
   const power = o.power ?? null;
+  checkOneUnknownLevel(o);
   const target: "power" | "n" | "sig" = power === null ? "power" : o.sigLevel === null ? "sig" : "n";
   const sig = o.sigLevel ?? 0.05;
   const a1 = est(r1);
   const a2 = est(r2);
   // per case: the curves' variances times their number of cases
-  const V0 = (): number => ncases * (2 * v1.value - 2 * cv.value);
-  const VA = (): number => ncases * (v1.value + v2.value - 2 * cv.value);
+  let V0 = (): number => ncases * (2 * v1.value - 2 * cv.value);
+  let VA = (): number => ncases * (v1.value + v2.value - 2 * cv.value);
+  // a sample size with another allocation than the curves': per case the variance is S10 + S01 / kappa (DeLong's
+  // components of the cases and the controls); pROC keeps the curves' ratio, so that kappa changes ncontrols only
+  // (the bootstrap, Obuchowski's method and partial AUCs keep the curves' ratio, as pROC)
+  if (target === "n" && kappa !== ncontrols / ncases && v1.method === "delong" && spec === null && pairs !== undefined) {
+    const p1 = placements(r1);
+    const p2 = placements(r2);
+    const per = (a: number[], b: number[], other: number): number => covariance(a, b) / (4 * other * other);
+    const at = (a: { k10: number[]; k01: number[] }, b: { k10: number[]; k01: number[] }): number =>
+      per(a.k10, b.k10, ncontrols) + per(a.k01, b.k01, ncases) / kappa;
+    const s1 = at(p1, p1), s2 = at(p2, p2), s12 = at(p1, p2);
+    V0 = () => 2 * s1 - 2 * s12;
+    VA = () => s1 + s2 - 2 * s12;
+  }
   const r = solve(target, a1 - a2, V0, VA, ncases, sig, power ?? NaN, alternative === "two.sided");
   return {
     ncases: r.ncases, ncontrols: target === "n" ? kappa * r.ncases : ncontrols, auc: null, auc1: a1, auc2: a2, sigLevel: r.sig, power: r.power,

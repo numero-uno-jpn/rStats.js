@@ -1,0 +1,25 @@
+- lmerAnova: type III, covariate with a large mean: wrong F; now right.
+- simulateGlm: gaussian at extreme scales 0/Infinity spread, glm.nb theta Infinity NaN: now the residual scale, Poisson draws.
+- anova, step, seContrast: residual scale at extreme responses: now scaled.
+- formulas: columns T and F were TRUE/FALSE: now the columns.
+- dummyCoef, modelTables, proj: levels and intercept of the fit used.
+- seContrast: weights used in the matrix form; matrix of other than N rows is a RangeError.
+- drop1, add1, step: extreme scales; step counts the rows of the fit.
+- factor levels "" made by calls or kept by the fit no longer throw as missing.
+- geeglm: unstructured alpha by wave pairs; repeated wave is a RangeError.
+- geeAnova: levels of the fit kept; different responses are an error.
+- svyglm: complete rows only; aliased columns NaN; unequal lengths are an error.
+- geeQIC: quasi families; unknown variance functions are a RangeError.
+- glm: strings as y are a TypeError, booleans are 0/1; matrix form detected by its first element.
+- glmPredict: newoffset without newdata is a RangeError.
+- anova.glm, glm.nb anova, nlsAnova, rqAnova: different responses are an error.
+- emmeans: weight-0 rows, coxph without intercept, case weights of ordinal and Cox fits, high-degree poly, nested contrast labels, NaN response values for non-estimable rows.
+- emtrends: trends with g(x) terms and higher degree; a factor is an error.
+- nls "port": bound tolerance relative to the value; central difference where a symbolic derivative is not finite at a limit.
+- bs, ns: no x within the boundary knots is a RangeError (was NaN knots).
+- periodicSpline: a system without a solution is a RangeError (was coefficients of size 1e13).
+- polySpline: order above 4 is a RangeError (was a wrong curve).
+- mleProfile: parscale and ndeps subset with the parameters; tolerance by scale; warns when the profile finds a higher likelihood.
+- rq "br": on tied data a second walk on a perturbed response; its basis is taken when the loss is smaller. Edge tolerance by the scale of the direction.
+- rqSummary: rank intervals start from a full-rank basis (was an error for 0/1 and factor covariates); covariance: true without se gives "nid".
+- rlm: exact residuals judged row by row and by the spread; rounding floor of the criterion over rows within 10 scales.

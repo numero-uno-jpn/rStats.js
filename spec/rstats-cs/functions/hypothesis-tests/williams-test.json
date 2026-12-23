@@ -165,11 +165,11 @@
     ]
   },
   "semantics": {
-    "summary": "Williams's step-down trend test of increasing (or decreasing) dose levels against a zero-dose control, for normal\ndata with a common variance. Equivalent to `PMCMRplus::williamsTest()` in R. The isotonic means come from the pool\nadjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the\npooled s (for `\"less\"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05\none-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,\nas in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA)\nand up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the\none-sided t test.",
+    "summary": "Williams's step-down trend test of increasing (or decreasing) dose levels against a zero-dose control, for normal\ndata with a common variance. Equivalent to `PMCMRplus::williamsTest()` in R. The isotonic means come from the pool\nadjacent violators algorithm over the control and the doses (as R), t̄_i = (μ*_i − x̄₀)/(s √(1/n_i + 1/n₀)) with the\npooled s (for `\"less\"`, x̄₀ − μ*_i with the decreasing fit), compared with Williams's critical values for α = 0.05\none-sided (the first dose: Student's t), interpolated in df and corrected for n₀/n_i as R. There are no p-values,\nas in R. A warning (R's) for each dose with n₀/n_i outside [1, 6]. Critical values need df ≥ 5 (NaN below, as R's NA, and `reject` null)\nand up to 10 doses; above df 1e6 the infinite-df row is used (R: NA). With one dose (R: an error) the test is the\none-sided t test.",
     "details": [
       "The result has one statistic and one critical value per dose level; there are no p-values, as in R.",
       "A warning is issued for each dose whose ratio n0/ni lies outside [1, 6], and the critical value is corrected for that ratio.",
-      "Critical values require at least 5 degrees of freedom; below that they are NaN (R's NA). Above 1e6 degrees of freedom the infinite-df row is used (R gives NA).",
+      "Critical values require at least 5 degrees of freedom; below that they are NaN (R's NA) and `reject` is null. Above 1e6 degrees of freedom the infinite-df row is used (R gives NA).",
       "Critical values exist only for up to 10 dose levels. With a single dose the test reduces to a one-sided t test, whereas R signals an error."
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -240,8 +240,8 @@
       {
         "id": "reject",
         "type": "typescript-type",
-        "tsType": "boolean[] | null",
-        "description": "Whether each statistic exceeds its critical value (R's \"reject\"), or `null` for the permutation p-values.",
+        "tsType": "(boolean | null)[] | null",
+        "description": "Whether each statistic exceeds its critical value (R's \"reject\"; `null` for a dose without a critical value), or\n`null` for the permutation p-values.",
         "required": true,
         "provenance": {
           "description": "tsdoc",

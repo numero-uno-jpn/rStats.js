@@ -569,9 +569,16 @@ function effectiveAbsoluteResiduals(residuals: readonly number[], weights: reado
 
 function majorityExactResiduals(x: readonly (readonly number[])[], y: readonly number[], coefficients: readonly number[]): boolean[] {
  const fitted = x.map((row) => row.reduce((sum, value, j) => sum + value * coefficients[j]!, 0));
- const magnitude = [...y, ...fitted].reduce((m, v) => Math.max(m, Math.abs(v)), Number.MIN_VALUE);
- const tolerance = 64 * Number.EPSILON * magnitude;
- return y.map((value, i) => Math.abs(value - fitted[i]!) <= tolerance);
+ // each row against its own size (a huge value made every residual "exact"), and, far from 0, no more than 4 eps of it
+ // where 64 eps is large against the spread of the response (a response of 1e13 + values: residuals of 0.05 are data)
+ const median = (v: number[]): number => v.sort((a, b) => a - b)[Math.floor(v.length / 2)]!;
+ const centre = median([...y]);
+ const spread = median(y.map((v) => Math.abs(v - centre)));
+ return y.map((value, i) => {
+   const size = Math.max(Math.abs(value), Math.abs(fitted[i]!), Number.MIN_VALUE);
+   const tolerance = Math.min(64 * Number.EPSILON * size, Math.max(4 * Number.EPSILON * size, 1e-9 * spread));
+   return Math.abs(value - fitted[i]!) <= tolerance;
+ });
 }
 
 function ltsObjective(residuals: readonly number[], h: number, weights: readonly number[], wtMethod: "inv" | "case"): number {
@@ -913,7 +920,10 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    // resolved below that error carried through psi (its slope at most 1, Hampel's a / (c - b) where larger); a response
    // far from 0 (1e8 + y) would otherwise never reach a small acc and warn of non-convergence at the solution
    const slope = psi === "hampel" ? Math.max(1, a / (c - b)) : 1;
-   const rounding = nextResiduals.map((r, i) => 4 * Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - r)));
+   // (of the rows within 10 scales: psi is flat beyond its bend, so that the rounding of a rejected huge value does not
+   // reach the criterion; it made the floor of order 1 and stopped the iteration far from the solution)
+   const rounding = nextResiduals.map((r, i) => (Math.abs((wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * r) > 10 * nextScale ? 0
+     : 4 * Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - r))));
    let scoreNorm = 0, scoreFloor = 0;
    for (let j = 0; j < p; j++) {
      let score = 0, magnitude = 0, noise = 0;

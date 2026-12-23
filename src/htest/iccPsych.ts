@@ -296,8 +296,27 @@ function remlCrossed(
     return { crit: logA + logL + logRX + (N - 1) * (1 + Math.log((2 * Math.PI * r2) / (N - 1))), r2 };
   };
   const f = (t: number[]): number => crit(Math.max(t[0]!, 0), Math.max(t[1]!, 0)).crit;
-  const fit = nlminb([1, 1], f, { lower: [0, 0], control: { relTol: 1e-15, xTol: 1e-14, evalMax: 2000, iterMax: 1000 } });
-  let t = fit.par.map((v) => Math.max(v, 0));
+  const search = (start: number[]) => nlminb(start, f, { lower: [0, 0], control: { relTol: 1e-15, xTol: 1e-14, evalMax: 2000, iterMax: 1000 } });
+  let t = search([1, 1]).par.map((v) => Math.max(v, 0));
+  // the criterion depends on the squares of t, so that its derivative at 0 is 0 whether or not 0 is the minimum: a
+  // search that reaches the bound stays there. Where a coordinate is at (or next to) 0, look along it and search again
+  // from any lower point found
+  for (let again = 0; again < 4; again++) {
+    let low = f(t);
+    let from: number[] | undefined;
+    for (const d of [0, 1]) {
+      if (t[d]! > 1e-3) continue;
+      for (const v of [0.01, 0.1, 0.3, 1, 3, 10]) {
+        const p = [...t];
+        p[d] = v;
+        const c = f(p);
+        if (c < low - 1e-9 * Math.abs(low)) [low, from] = [c, p];
+      }
+    }
+    if (from === undefined) break;
+    const next = search(from).par.map((v) => Math.max(v, 0));
+    t = f(next) < low ? next : from;
+  }
   // Newton steps on the free coordinates (a coordinate at 0 whose derivative is not negative stays there)
   for (let it = 0; it < 6; it++) {
     // (steps of 1e-3 for the curvature, which is smooth; the gradient's error is that of the step squared)

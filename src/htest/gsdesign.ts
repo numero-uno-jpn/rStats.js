@@ -153,6 +153,33 @@ function nodes(a: number, b: number, panels: number): { z: number[]; w: number[]
   return { z, w };
 }
 
+/** A conditional law narrower than this (on the z scale) is not resolved by the panels of width 0.25 */
+const NARROW = 0.03;
+
+/**
+ * The nodes on [a, c]: panels of width at most 0.25, and, around each feature (a step or a smoothed edge of width w at
+ * u, when w < NARROW: information fractions close to each other), panels of width at most w over u ± 9 w. `maxWidth`
+ * limits the panels elsewhere too (for a density that is convolved again with a narrow law)
+ */
+function refinedNodes(a: number, c: number, features: readonly (readonly [number, number])[], maxWidth: number): { z: number[]; w: number[] } {
+  const near = features.filter(([u, w]) => w < NARROW && u + 9 * w > a && u - 9 * w < c);
+  if (near.length === 0 && maxWidth >= 0.25) return nodes(a, c, Math.max(4, Math.ceil((c - a) * 4)));
+  const cuts = [...new Set([a, c, ...near.flatMap(([u, w]) => [u - 9 * w, u + 9 * w])].filter((v) => v >= a && v <= c))].sort((x, y) => x - y);
+  const z: number[] = [];
+  const weights: number[] = [];
+  for (let s = 1; s < cuts.length; s++) {
+    const lo = cuts[s - 1]!, hi = cuts[s]!, mid = (lo + hi) / 2;
+    let width = Math.min(0.25, maxWidth);
+    for (const [u, w] of near) if (Math.abs(mid - u) < 9 * w) width = Math.min(width, w);
+    const nd = nodes(lo, hi, Math.max(1, Math.ceil((hi - lo) / width)));
+    for (let i = 0; i < nd.z.length; i++) {
+      z.push(nd.z[i]!);
+      weights.push(nd.w[i]!);
+    }
+  }
+  return { z, w: weights };
+}
+
 const phi = (x: number): number => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
 /** Upper tail of the normal, accurate far out */
 const upper = (x: number): number => pnorm1(x, 0, 1, false, false);
@@ -167,6 +194,25 @@ function upperCrossing(t: readonly number[], b: readonly number[], cont: readonl
   const K = t.length;
   let total = upper(b[0]! - theta * Math.sqrt(t[0]!));
   if (K === 1) return total;
+  /**
+   * The nodes of look k (0-based, not the last) on [a, c]: refined where the next look's crossing probability steps
+   * and where the narrow law of this look leaves the edges of the earlier region
+   */
+  const gridOf = (k: number, a: number, c: number): { z: number[]; w: number[] } => {
+    const s = Math.sqrt(t[k]!);
+    const dt = t[k + 1]! - t[k]!;
+    const next = Math.sqrt(dt) / s;
+    const features: [number, number][] = [[(b[k + 1]! * Math.sqrt(t[k + 1]!) - theta * dt) / s, next]];
+    if (k > 0) {
+      const before = t[k]! - t[k - 1]!;
+      for (const region of cont[k - 1]!) {
+        for (const edge of region) features.push([(edge * Math.sqrt(t[k - 1]!) + theta * before) / s, Math.sqrt(before) / s]);
+      }
+    }
+    // a density convolved again with a narrow law needs that resolution throughout (at most 2000 panels)
+    const maxWidth = k + 2 < K && next < NARROW ? Math.max(next, (c - a) / 2000) : 0.25;
+    return refinedNodes(a, c, features, maxWidth);
+  };
   // the density of Z_1 on its continuation region, as nodes and weights (truncated 12 SD from the mean)
   const m1 = theta * Math.sqrt(t[0]!);
   let z: number[] = [];
@@ -175,7 +221,7 @@ function upperCrossing(t: readonly number[], b: readonly number[], cont: readonl
     const a = Math.max(lo, m1 - 12);
     const c = Math.min(hi, m1 + 12);
     if (!(a < c)) continue;
-    const nd = nodes(a, c, Math.max(4, Math.ceil((c - a) * 4)));
+    const nd = gridOf(0, a, c);
     nd.z.forEach((v, i) => {
       z.push(v);
       g.push(nd.w[i]! * phi(v - m1));
@@ -201,10 +247,18 @@ function upperCrossing(t: readonly number[], b: readonly number[], cont: readonl
       const a = Math.max(lo, mk - 12);
       const c = Math.min(hi, mk + 12);
       if (!(a < c)) continue;
-      const nd = nodes(a, c, Math.max(4, Math.ceil((c - a) * 4)));
+      const nd = gridOf(k, a, c);
       nd.z.forEach((v, j) => {
         let d = 0;
-        for (let i = 0; i < z.length; i++) d += g[i]! * phi((v - (z[i]! * sprev + theta * dt) / sk) / csd);
+        // the nodes (ascending) within 40 conditional SD of v; the density is 0 beyond
+        const centre = (v * sk - theta * dt) / sprev, reach = (40 * csd * sk) / sprev;
+        let first = 0, last = z.length;
+        while (first < last) {
+          const mid = (first + last) >> 1;
+          if (z[mid]! < centre - reach) first = mid + 1;
+          else last = mid;
+        }
+        for (let i = first; i < z.length && z[i]! <= centre + reach; i++) d += g[i]! * phi((v - (z[i]! * sprev + theta * dt) / sk) / csd);
         nz.push(v);
         ng.push((nd.w[j]! * d) / csd);
       });
