@@ -1,0 +1,3 @@
+- new, rmaMv (metafor's text): `Some combinations of the levels of the inner factor never occurred. Corresponding rho value(s) fixed to 0.` (`phi` for the second term): UN, two levels that never occur together and no value given for them.
+- new, rmaMv (own): `No correlation matrix has the fixed value(s) of rho. They were multiplied by 0.9934.` (or `phi`; the factor): UN or GEN, fixed correlations possible only after a change beyond the 4th decimal, up to 0.005 (J - 1).
+- given less often, rmaMv: the error `No correlation matrix has the fixed value(s) of rho (struct UN).` (only beyond that, and not for correlations of levels that never occur together).

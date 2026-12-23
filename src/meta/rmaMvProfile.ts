@@ -8,7 +8,7 @@ import { requireKind } from "../models/fitKind.js";
 import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
-import { rmaMv, rmaMvBounds, rmaMvModel, rmaMvRange, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
+import { rmaMv, rmaMvBounds, rmaMvModel, rmaMvRange, FOLLOW, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
 import { unreported } from "../internal/warnings.js";
 import { metaforLevel } from "../models/metaAnalysis.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -49,17 +49,26 @@ function pick(fit: RmaMvResult, c: RmaMvComponent): [Group, number] {
   if (k < 1 || k > fit[g].length) throw new RangeError(`No such '${g}' component in the model.`);
   return [g, k - 1];
 }
-/** The refit with the component fixed at x (the other fixed ones kept). */
-function refitAt(fit: RmaMvResult, group: Group, index: number, x: number): RmaMvResult {
+/**
+ * The refit with the component fixed at x (the other fixed ones kept); `follow`: the free components of a refit nearby, to
+ * go to the maximum beside them without a search for higher ones
+ */
+function refitAt(fit: RmaMvResult, group: Group, index: number, x: number, follow?: readonly number[]): RmaMvResult {
   const m = rmaMvModel(fit);
   const o: RmaMvOptions = { ...m.options };
   const cur = fit[group];
   const fixedNow = fit.fixed[group];
   const vec = cur.map((v, i) => (i === index ? x : fixedNow[i] ? v : null));
   (o as Record<string, unknown>)[group] = vec;
+  // (the other fixed correlations as the fit has them: values rounded beyond a correlation matrix were moved)
+  for (const g of ["rho", "phi"] as const) if (g !== group && o[g] !== undefined && fit.fixed[g].some(Boolean)) {
+    const given = o[g];
+    o[g] = fit[g].map((v, i) => (fit.fixed[g][i] && (typeof given === "number" || given[i] !== null) ? v : null));
+  }
   // start from the fit's values of the others (the same maximum, found faster), and look for a higher one: with the
   // component fixed elsewhere the likelihood can have its maximum far from there (at a correlation of -1, say)
-  const ctl: NonNullable<RmaMvOptions["control"]> & { [SEARCH_ALL]?: boolean } = { ...(o.control ?? {}), [SEARCH_ALL]: true };
+  const ctl: NonNullable<RmaMvOptions["control"]> & { [SEARCH_ALL]?: boolean; [FOLLOW]?: readonly number[] } = { ...(o.control ?? {}), [SEARCH_ALL]: true };
+  if (follow !== undefined) ctl[FOLLOW] = follow;
   if (fit.sigma2.length > 0) ctl.sigma2Init = fit.sigma2.map((v) => (v > 0 ? v : 1e-4 * (fit.sigma2.reduce((a, b) => a + b, 0) || 1)));
   if (fit.tau2.length > 0) ctl.tau2Init = fit.tau2.map((v) => (v > 0 ? v : 1e-4));
   // the correlations inside their bounds (a factor's [-1, 1], CAR's [0, 1]; a spatial range > 0)
@@ -76,6 +85,53 @@ function refitAt(fit: RmaMvResult, group: Group, index: number, x: number): RmaM
   return unreported(() => rmaMv(m.yiInput, m.VInput, o));
 }
 const llOf = (f: RmaMvResult): number => f["fit.stats"][f.method].ll;
+
+/** The profile of a component over x: `full` by the search of rmaMv, `beside` from the nearest point known, by far cheaper */
+function curveOf(fit: RmaMvResult, group: Group, index: number) {
+  const freeOf = (f: RmaMvResult): number[] => f.mvModel!.params.filter((s) => !s.fixed && !(s.group === group && s.index === index)).map((s) => s.value);
+  type Point = { x: number; ll: number; free: readonly number[] };
+  const known: Point[] = [{ x: fit[group][index]!, ll: llOf(fit), free: freeOf(fit) }];
+  const at = (x: number, follow?: readonly number[]): Point => {
+    try {
+      const f = refitAt(fit, group, index, x, follow), point = { x, ll: llOf(f), free: freeOf(f) };
+      known.push(point);
+      return point;
+    } catch { return { x, ll: NaN, free: [] }; }
+  };
+  const nearest = (x: number): Point => known.reduce((a, b) => (Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a));
+  return { full: (x: number) => at(x), beside: (x: number, of: Point = nearest(x)) => at(x, of.free) };
+}
+/** A difference of the log-likelihood beyond the accuracy of a maximum */
+const DIFFERENT = 1e-7;
+/**
+ * Whether the points of a profile are followed from each other, with the full search at some of them only: with a matrix of
+ * 3 or more correlations, where the search has many starts
+ */
+const isCostly = (fit: RmaMvResult): boolean => (["rho", "phi"] as const).some((g) => fit[g].length > 2 && fit.fixed[g].some((v) => !v));
+
+/** The profile at the values xs: the full search at both ends and two or more between them, the others followed from both sides */
+function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly number[]): number[] {
+  const { full, beside } = curveOf(fit, group, index);
+  if (!isCostly(fit) || xs.length < 6 || !xs.every(Number.isFinite)) return xs.map((x) => full(x).ll);
+  const order = xs.map((_, i) => i).sort((a, b) => xs[a]! - xs[b]!), out = new Array<number>(xs.length).fill(NaN);
+  const anchors = order.map((_, i) => i).filter((i) => i % Math.min(7, Math.ceil(xs.length / 3)) === 0 || i === order.length - 1);
+  const ends = anchors.map((i) => full(xs[order[i]!]!));
+  anchors.forEach((i, a) => { out[order[i]!] = ends[a]!.ll; });
+  for (let a = 1; a < anchors.length; a++) {
+    const inner = order.slice(anchors[a - 1]! + 1, anchors[a]!), sides = [ends[a - 1]!, ends[a]!] as const;
+    const up: number[] = [], down: number[] = [];
+    let p = sides[0];
+    for (const i of inner) { p = beside(xs[i]!, p); up.push(p.ll); }
+    const top = beside(sides[1].x, p).ll;
+    p = sides[1];
+    for (const i of inner.slice().reverse()) { p = beside(xs[i]!, p); down.unshift(p.ll); }
+    const bottom = beside(sides[0].x, p).ll;
+    // (both ways the same curve, which goes from one end to the other: else the search at each)
+    const same = Math.abs(top - sides[1].ll) < DIFFERENT && Math.abs(bottom - sides[0].ll) < DIFFERENT && up.every((v, i) => Math.abs(v - down[i]!) < DIFFERENT);
+    inner.forEach((i, z) => { out[i] = same ? Math.max(up[z]!, down[z]!) : Math.max(full(xs[i]!).ll, ...[up[z]!, down[z]!].filter(Number.isFinite)); });
+  }
+  return out;
+}
 
 /** Options for {@link profileRmaMv}.
  * @category Meta-analysis
@@ -155,7 +211,7 @@ export function profileRmaMv(fit: RmaMvResult, options: ProfileRmaMvOptions): Pr
     }
     xs = Array.from({ length: n }, (_, i) => lo + ((hi - lo) * i) / (n - 1));
   }
-  const ll = xs.map((x) => { try { return llOf(refitAt(fit, group, index, x)); } catch { return NaN; } });
+  const ll = profileAt(fit, group, index, xs);
   return inheritUsage({ component: group, index: index + 1, x: xs, ll, estimate: est, llMax: llOf(fit), warnings: fit.warnings.slice() }, [fit]);
 }
 
@@ -217,7 +273,20 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
   const random = list.map(([group, index]) => {
     const est = fit[group][index]!;
     const isCor = group === "rho" || group === "phi";
-    const f = (x: number): number => { try { return llOf(refitAt(fit, group, index, x)) - (llMax - crit); } catch { return -Infinity; } };
+    const { full, beside } = curveOf(fit, group, index), above = (ll: number): number => (Number.isNaN(ll) ? -Infinity : ll - (llMax - crit));
+    const f = (x: number): number => above(full(x).ll);
+    // the root of f: found on the curve followed from the estimate, and kept if it is a root by the full search too
+    const cheap = isCostly(fit) ? (x: number): number => above(beside(x).ll) : f;
+    const root = (from: number, to: number, o: { tol: number; fLower?: number; fUpper?: number }): number => {
+      if (cheap === f) return uniroot(f, from, to, o);
+      const x = (() => { try { return uniroot(cheap, from, to, o); } catch { return NaN; } })();
+      // (not 0 there: the curve followed fell from one maximum to a lower one)
+      const there = f(x);
+      if (Math.abs(there) < 1e-5 && Math.abs(there - cheap(x)) < DIFFERENT) return x;
+      let end = to;
+      for (let i = 0; !bounded && to > est && i < 200 && f(end) > 0; i++) end *= 2;
+      return uniroot(f, from, end, { tol: o.tol });
+    };
     // the bounds of the component: a variance [0, Inf); a correlation [-1, 1] (CAR [0, 1]); a spatial range [0, Inf)
     // (narrower beside correlations that are fixed: the values with which a correlation matrix exists)
     const [lower, upper] = rmaMvRange(fit, group, index);
@@ -226,10 +295,10 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
     let lb: number, ub: number;
     const fl = est > lower ? f(lower) : 0;
     if (est <= lower || fl >= 0) lb = lower;
-    else lb = uniroot(f, lower, est, { tol: 1e-10 * Math.max(Math.abs(est), 1e-300), fLower: fl, fUpper: crit });
+    else lb = root( lower, est, { tol: 1e-10 * Math.max(Math.abs(est), 1e-300), fLower: fl, fUpper: crit });
     if (bounded) {
       const fu = est < upper ? f(upper) : 0;
-      ub = est >= upper || fu >= 0 ? upper : uniroot(f, est, upper, { tol: 1e-10, fLower: crit, fUpper: fu });
+      ub = est >= upper || fu >= 0 ? upper : root(est, upper, { tol: 1e-10, fLower: crit, fUpper: fu });
     } else {
       // above: widen by doubling until the profile drops below the cut
       // the first step above an estimate near 0 is on the scale of the sampling variances (an absolute 1e-6 was far
@@ -241,9 +310,9 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
         for (let i = 0; i < m.k; i++) vbar += (m.V[i * m.k + i]! * m.scale ** 2) / m.k;
       }
       const step = vbar > 0 && vbar < 1e-6 ? Math.max(vbar, Math.abs(est)) : Math.max(1, Math.abs(est));
-      let hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), fh = f(hi);
-      for (let i = 0; i < 200 && fh > 0; i++) { hi *= 2; fh = f(hi); }
-      ub = fh > 0 ? Infinity : uniroot(f, est, hi, { tol: 1e-10 * Math.max(Math.abs(est), Math.abs(hi) * 1e-6), fLower: crit, fUpper: fh });
+      let hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), fh = cheap(hi);
+      for (let i = 0; i < 200 && fh > 0; i++) { hi *= 2; fh = cheap(hi); }
+      ub = fh > 0 ? Infinity : root(est, hi, { tol: 1e-10 * Math.max(Math.abs(est), Math.abs(hi) * 1e-6), fLower: crit, fUpper: fh });
     }
     const name = `${group}${fit[group].length > 1 ? `.${index + 1}` : ""}`;
     const row: ConfintRmaMvResult["random"][number] = { component: name, estimate: est, "ci.lb": lb, "ci.ub": ub };

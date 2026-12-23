@@ -1529,7 +1529,7 @@
     },
     {
       "file": "src/meta/rmaMv.ts",
-      "line": 1531,
+      "line": 1806,
       "function": "rmaMv",
       "kind": "literal",
       "text": "Error when trying to invert the Hessian.",
