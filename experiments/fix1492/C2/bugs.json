@@ -124,5 +124,23 @@
   "severity": "high",
   "area": "ordinal",
   "en": "clmm: a single slope term (0 + x | s) with abs(nAGQ) > 1, returned a likelihood without the rows with x = 0 (wrong thresholds, coefficients, SD); now all rows."
+ },
+ {
+  "item": "cox-again C6",
+  "severity": "high",
+  "area": "cox",
+  "en": "coxph: tt() fit with the robust variance (non-integer weights) and no cluster(), returned a sandwich over the split rows as if independent; now summed over the subjects (differs from R)."
+ },
+ {
+  "item": "cox-again C7",
+  "severity": "medium",
+  "area": "cox",
+  "en": "coxph: tt() fit, returned rsq and maxrsq with the number of split rows; now with the number of subjects, as R."
+ },
+ {
+  "item": "cox-again C8",
+  "severity": "medium",
+  "area": "cox",
+  "en": "coxph: tt() fit with robust: true, returned an error asking for cluster or id; now the robust variance by subject."
  }
 ]

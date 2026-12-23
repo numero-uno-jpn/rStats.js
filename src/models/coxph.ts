@@ -1172,7 +1172,7 @@ export type TimeTransform = (x: readonly number[], t: readonly number[]) => read
  * transformed at t
  */
 function expandForTt(f: SurvFrame, ttCols: readonly { cols: number[]; fn: TimeTransform }[]): {
-  time: number[]; status: number[]; start: number[]; x: number[][]; strata?: number[]; weights?: number[]; cluster?: string[];
+  time: number[]; status: number[]; start: number[]; x: number[][]; strata?: number[]; weights?: number[]; cluster?: string[]; row: number[];
 } {
   const n = f.time.length;
   const strataOf = f.strata?.codes ?? new Array<number>(n).fill(0);
@@ -1220,7 +1220,7 @@ function expandForTt(f: SurvFrame, ttCols: readonly { cols: number[]; fn: TimeTr
     out.start = out.start.map((s, k) => (out.time[k] === first.get(out.strata[k]!) ? Math.min(s, out.time[k]! - Math.max(1, Math.abs(out.time[k]!))) : s));
   }
   return {
-    time: out.time, status: out.status, start: out.start, x: out.x,
+    time: out.time, status: out.status, start: out.start, x: out.x, row: out.row,
     ...(f.strata === undefined ? {} : { strata: out.strata }),
     ...(f.weights === undefined ? {} : { weights: out.weights }),
     ...(f.cluster === undefined ? {} : { cluster: out.cluster }),
@@ -1273,10 +1273,19 @@ function coxphFormulaFit(formula: string, data: DataFrame, options: CoxphFormula
     if (e.weights !== undefined) o.weights = e.weights;
     if (e.strata !== undefined) o.strata = e.strata;
     if (e.cluster !== undefined) o.cluster = e.cluster;
+    // the robust variance sums over subjects: without a cluster() term the rows of the input, not the split rows, which
+    // are not independent (also with `robust: true`, which the split data's start would otherwise refuse). R sums over
+    // the split rows
+    else if (restOptions.robust === true || (restOptions.robust === undefined && (e.weights ?? []).some((v) => !Number.isInteger(v)))) {
+      o.cluster = e.row;
+    }
     // (the split data with timefix off: the times are already merged)
     o.control = { ...(restOptions.control ?? {}), timefix: false };
     const fit = fitCoxph(e.time, e.status, e.x, o).result;
     fit.n = f.time.length;
+    fit.rsq = { rsq: 1 - Math.exp((-2 * (fit.loglik[1] - fit.loglik[0])) / fit.n), maxrsq: 1 - Math.exp((2 * fit.loglik[0]) / fit.n) };
+    // (the clusters added above are the subjects: no cluster() was given)
+    if (e.cluster === undefined) delete fit.nCluster;
     if (f.warnings.length > 0) fit.warnings = [...f.warnings, ...fit.warnings.filter((w) => !f.warnings.includes(w))];
     const out: CoxphFormulaResult = Object.assign(fit, { formula, coefNames: f.colNames, termLabels: f.termLabels, assign: f.assign, rows: f.rows });
     if (f.strata !== undefined) { out.strataNames = f.strata.names; if (f.strata.short !== undefined) out.strataShort = f.strata.short; }

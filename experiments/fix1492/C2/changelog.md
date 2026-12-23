@@ -19,3 +19,6 @@
 - `cvGlmnet`: typeMeasure "auc": returned 1 - AUC as cvm/cvup/cvlo; now the AUC (lambdaMin and lambda1se choose as before).
 - `cvGlmnet`: typeMeasure "auc" with weights or unequal folds: returned unweighted pairs and a plain mean of the folds; now weighted pairs, folds weighted by their weights (R's numbers).
 - `clmm`: a single slope term (0 + x | s) with abs(nAGQ) > 1: returned a likelihood without the rows with x = 0 (wrong thresholds, coefficients, SD); now all rows.
+- `coxph`: tt() fit with the robust variance (non-integer weights) and no cluster(): returned a sandwich over the split rows as if independent; now summed over the subjects (differs from R).
+- `coxph`: tt() fit: returned rsq and maxrsq with the number of split rows; now with the number of subjects, as R.
+- `coxph`: tt() fit with robust: true: returned an error asking for cluster or id; now the robust variance by subject.
