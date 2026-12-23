@@ -274,8 +274,8 @@ function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | u
 
 // ---------------------------------------------------------------- several variance parameters: a search
 
-/** Whether a model has nearly as many parameters as rows */
-const isSmall = (s: MixedModelStructure): boolean => s.y.length < 2 * (s.xColNames.length + s.theta.length);
+/** Whether a model has few rows for its parameters: its criterion has more minima */
+const isSmall = (s: MixedModelStructure): boolean => s.y.length < 4 * (s.xColNames.length + s.theta.length);
 
 /** Positions in the order of a covariate at which a random line is taken to be 0 */
 const ZERO_AT = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1];
