@@ -366,7 +366,10 @@ const q7 = (v: readonly number[], lo: number, hi: number): [number, number] => {
  * the bias measured against the draws' mean and the acceleration from their skewness, as R).
  *
  * The models must be formula fits of {@link lm} or {@link glm} (binomial with logit or probit, or gaussian) on `data`,
- * on the same rows, without weights or offsets; the treatment and the mediator are numeric variables.
+ * on the same rows, without weights or offsets (an offset() in a formula or the `offset` option is an error); the
+ * treatment and the mediator are numeric variables. A term computed from them, such as `I(M^2)` or `log(M)`, follows
+ * the values the treatment and the mediator are set to (`mediation::mediate()` leaves a term such as `I(M^2)` at its
+ * observed values, experiments/fix1492/A/04).
  *
  * @param modelM The mediator model (its response is the mediator).
  * @param modelY The outcome model (it includes the treatment and the mediator).

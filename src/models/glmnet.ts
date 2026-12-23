@@ -1281,6 +1281,8 @@ export function glmnetCoef(fit: GlmnetResult, s?: number | readonly number[]): n
  * @param fit Fitted penalized model returned by {@link glmnet}.
  * @param newx Predictor matrix for the new observations, with one row per observation.
  * @param options See {@link GlmnetPredictOptions}; selects the penalty value and prediction type.
+ * @throws RangeError when the fit used a nonzero offset and `offset` is not given for the rows of `newx` (R's
+ *   `newoffset`).
  * @category Regression
  */
 export function glmnetPredict(
