@@ -197,6 +197,8 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV279 | nls with SSfpl and no starting values stopped with an error for about half of falling data sets. | low | ? | 1.49.2 | independent review |
+| RV278 | Polynomial contrasts of 21 or more levels were not scaled to integers for many degrees (estimates and standard errors on another scale; t and p the same). | low | ? | 1.49.2 | independent review |
 | RV277 | metainf, metacum, trimfill, metaSubgroup: an option given as undefined replaced the fit's own setting by the library's default. | low | ? | 1.49.2 | independent review |
 | RV276 | btm: contestCovariates columns shorter than the contests dropped contests without a word. | low | ? | 1.49.2 | independent review |
 | RV275 | survregPredict of a tobit fit: a standard error of NaN or 0 for a response near 1e200 or 1e-200. | low | ? | 1.49.2 | independent review |

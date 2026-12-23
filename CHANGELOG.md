@@ -53,7 +53,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `powerEpiInt`, `ssizeEpiInt`: probabilities that do not sum to 1. `pwrChisqTest`: no sample size can be determined for `w` 0.
 - `free1way` and its summary and intervals: unknown `alternative`, `test` or `what`.
 - `tamhaneT2Test` (list of samples): `levels` were ignored. `powerRocTest`: `auc` with a curve, and `ncases`/`ncontrols` with two curves, were ignored; `sigLevel: null` without `power` took 0.05.
-- `tTest`, `wilcoxTest`: an array of groups or labels in the place of a sample gave NaN or another p-value. `varTest`, `ansariTest`, `moodTest`, `ksTest`, `bartlettTest`, `pairwiseTTest`, `jonckheereTest`, `friedmanTest`, `quadeTest` given data in another test's form, and `TukeyHSD`, `tukeyTest`, `dunnettTest`, `scheffeTest` and the other functions of (x, g) given a fitted model, now name the form to use (before: a cryptic error).
+- `tTest`, `wilcoxTest`, `corTest`, `brunnerMunzelTest`, `cohensD`, `hedgesG`: an array of groups or labels in the place of a sample gave NaN or another p-value. `varTest`, `ansariTest`, `moodTest`, `ksTest`, `bartlettTest`, `pairwiseTTest`, `pairwiseWilcoxTest`, `jonckheereTest`, `friedmanTest`, `quadeTest` given data in another test's form, and `TukeyHSD`, `tukeyTest`, `dunnettTest`, `scheffeTest` and the other functions of (x, g) given a fitted model, now name the form to use (before: a cryptic error).
 - `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`: looks closer than about 1e-6 of the information (the type I error was wrong).
 - `roc` (formula) with `naRm: false` and missing values. `smoothRoc`: constant observations, and a discrete density mixed with a continuous one or with observations that are not integers.
 
@@ -81,7 +81,7 @@ Wrong input that used to give a number (or an unclear failure).
 #### All functions
 
 - `""` among numbers was read as 0 (`mean`, `sum`, `lm` with a matrix, `tTest`, ...); it is now a missing value, as `null` and NaN. A numeric column of formula data with `""` was an error, as was `null` in the pilot data of `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi`; `nlminb` read a `null` start value as 0. `completeCases`, `naOmit`, `cov`, `cor` and `aovEz` of data frames, `tableOneSmd`, `qcc`, `ewma`, `classIntervals` and `btm` treat `""` in numbers as missing too.
-- A typed array (`Float64Array`, `Int32Array`, ...) as a numeric argument or as a row of a matrix gave NaN, another result or a cryptic error in several functions (`cusum`, `ewma`, `qcc`, `kappamFleiss`, `icc`, `specPgram`, `spectrum`, `balTab`, `weightit`, the Kalman filters, `glmnet`, `kmeans`, `mvfft`, the splines and others); an `Int32Array` column of formula data was refused.
+- A typed array (`Float64Array`, `Int32Array`, ...) as a numeric argument or as a row of a matrix gave NaN, another result or a cryptic error in several functions (`cusum`, `ewma`, `qcc`, `kappamFleiss`, `icc`, `specPgram`, `spectrum`, `balTab`, `weightit`, the Kalman filters, `glmnet`, `kmeans`, `mvfft`, the splines, the `ddf` of `kenwardRoger` and others); an `Int32Array` column of formula data or of `aggregate`, and typed rows in `loglin` and `loglm`, were refused.
 - `dunif`, `punif`, `dbinom`, `plogis` and the other vectorised distribution functions truncated the results to integers for an `Int32Array`.
 - `dist`, `isoMDS`, `cor`, `cov`, `prcomp`: the points of `cmdscale` (`{ rows, cols, values }`) were a TypeError.
 - Columns named `T` or `F` in a formula were read as TRUE and FALSE.
@@ -132,7 +132,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `rq`, `geeglm`: a level declared in `levels` without a row stopped with a singular matrix; it is left out, as in `lm`.
 - `rq`: method "br" could stop above the minimum on tied data; method "fn" failed on some tied integer data; rank intervals were wrong or an error for a response near 1e-8 or a covariate near 1e12, and an error for 0/1 and factor covariates; `covariance: true` without `se` gives "nid".
 - `rlm`: the tolerances were set by the largest value in the data.
-- `nls` (port): bounds relative to the value, and derivatives at a limit; `SSlogis` had no start for decreasing data.
+- `nls` (port): bounds relative to the value, and derivatives at a limit; `SSlogis` had no start for decreasing data, and `SSfpl` failed for about half of such data.
 - `mleProfile`, `mleConfint`: wrong subset of `parscale` and `ndeps`, tolerances not by scale; a warning when the profile finds a higher likelihood than the estimates.
 - `clm`: a call in `nominal` (`log(x)`, `factor(k)`, `I()`) was "object not found".
 - `multinom`: a stack overflow from about 130,000 rows. `tobitSummary`: an aliased column was counted in the degrees of freedom of the Wald test.
@@ -145,6 +145,7 @@ Wrong input that used to give a number (or an unclear failure).
 #### Estimated marginal means
 
 - Rows of weight 0 entered the estimability check; `coxph` grids without an intercept called estimable means non-estimable or the reverse; the case weights of `clm`, `clmm`, `polr` and `coxph` were not used for the grid.
+- Polynomial contrasts of 21 or more levels were not scaled to integers for many degrees (their t and p are the same).
 - `emtrends`: other terms in the variable, higher degrees; labels of nested contrasts; non-estimable rows on the response scale.
 - `dunnettx` adjustment: wrong at large residual degrees of freedom (p 0.268 for 0.254 at n = 1e6) and for |t| >= 13.
 - `format` of a grid: showed numbers for non-estimable means, link-scale values for type "response" and no warnings.

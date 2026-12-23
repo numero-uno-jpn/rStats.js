@@ -29,6 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.49.2: 誤りの直しだけ。全体の独立レビューと全関数の横断で見つかった約 280 件。黙って受け付けていた誤った入力はエラーにした
+(experiments/fix1492/、experiments/review2/)。
+
 1.49.1: 速さだけ (結果はビット単位で同じ)。1 回の呼び出しの中で 2 度計算していた平均・中心化・当てはめ・尤度と、長いデータの並べ替え
 (experiments/dup1491-log.md、数える道具は scripts/duplicate-work.mjs)。
 

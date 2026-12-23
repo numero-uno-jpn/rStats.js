@@ -5,11 +5,10 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 1.49.2 の再開点 (2026-12-23、利用上限で中断)
-- **正の木は `dev/fix-1.49.2` (worktree fix1492)**。塊 A〜I と、独立レビュー a・b・c の指摘の直しを統合済み (記録 `experiments/fix1492/R/`、報告 `experiments/review2/final/`)。push はしていない。
-- 残り: 1. 独立レビュー d (メタ・時系列・分布・表示・読み込み) の報告を受けて直す (作業は scratchpad の `rev/d/`。報告がなければやり直す)。塊 I の差分は未レビュー。2. 統合後の関係する試験の結果を確かめる (下の「確認」)。3. 塊 I と R の CHANGELOG・bugs.json・differences (dunnettTest の両側 p、D0127 も)・訳・日本語 API、differences の文書の作り直し (D1599 の文を直した)。4. 網羅の表 (fuzz-coverage の --write-factors・--write-todo)、spec:scaffold、spec:ui-metadata、版の表記。5. 全体の試験 (Node 24・22)、Linux、「数値が変わる直し」と「新しくエラーになる入力」の一覧をユーザーに見せる、公開。
-- 確認: A〜H の木の全体の試験は 15,941 通過・失敗 8 (網羅の表 3、precleanroomBits 4 と groupLabelsMissing 1 は直した)。ビット比較は意図した変化だけ (epiSssupb の検出力、varUnits.naive など)。
-- 未決 (ユーザーに聞く): `sobelTest`・`mediationMonteCarlo` が `T*M` のある模型も受ける (B11)。検出力の関数が解いた小さな有意水準は R の許容値のまま不正確 (1e-6 が 1.1e-4、パッチは `experiments/fix1492/I/power-*.patch`)。
+## 1.49.2 の公開の準備 (2026-12-23、セッション 95)
+- **正の木は `dev/fix-1.49.2-d` (worktree fix1492d)**。塊 A〜I、独立レビュー 5 体 (a〜e、`experiments/review2/final/`) の指摘の直し、文書・訳・網羅の表まで済み。push はしていない。
+- 残り: 全体の試験 (Node 24・22)、Linux、「数値が変わる直し」と「新しくエラーになる入力」の一覧をユーザーに見せる → 公開用の 1 コミット → main への push はユーザー。
+- 未決 (ユーザーに聞いてある): `sobelTest`・`mediationMonteCarlo` が `T*M` のある模型も受ける (B11)。検出力の関数が解いた小さな有意水準は R の許容値のまま不正確 (1e-6 が 1.1e-4、パッチは `experiments/fix1492/I/power-*.patch`)。返事がなければ今の動きのまま。
 
 ## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
 
