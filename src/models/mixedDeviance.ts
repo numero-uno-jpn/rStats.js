@@ -100,6 +100,11 @@ export interface ProfiledDevianceOptions {
    * the minimisation from converging (θ 400 and more).
    */
   exactAtLargeTheta?: boolean;
+  /**
+   * The gradient of log det + w prss in place of the criterion's, w this function of prss (the profile intervals of
+   * confintLmer, whose residual variance is not the one of the fit; default: df / prss)
+   */
+  prssWeight?: (prss: number) => number;
 }
 
 /** What does not depend on θ: the cross-products, Z by rows, the groups of columns and the pattern of the factor */
@@ -666,7 +671,7 @@ export function profiledDeviance(
     out.rxInverse = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => sInverse![i + j * p]!));
   }
   if (options.gradient === true) {
-    out.gradient = sparseGradient(structure, sys, t, l, theta, reml, { res, uv, prss, ws, xResiduals, sInverse: sInverse!, exact: options.exactAtLargeTheta === true });
+    out.gradient = sparseGradient(structure, sys, t, l, theta, reml, { res, uv, prss, ws, xResiduals, sInverse: sInverse!, exact: options.exactAtLargeTheta === true, prssWeight: options.prssWeight });
   }
   return out;
 }
@@ -825,6 +830,7 @@ interface GradientInputs {
   xResiduals: Float64Array[];
   sInverse: Float64Array;
   exact: boolean;
+  prssWeight: ((prss: number) => number) | undefined;
 }
 
 /**
@@ -1002,7 +1008,7 @@ function sparseGradient(
   l: Float64Array,
   theta: readonly number[],
   reml: boolean,
-  { res, uv, prss, ws, xResiduals, sInverse, exact }: GradientInputs,
+  { res, uv, prss, ws, xResiduals, sInverse, exact, prssWeight }: GradientInputs,
 ): number[] {
   const { n, p, q } = sys;
   const sums = levelTraceSums(sys, selectedInverse(sys, l), t);
@@ -1057,7 +1063,7 @@ function sparseGradient(
     }
   }
   const df = reml ? sys.nLik - p : sys.nLik;
-  const prssFactor = (2 * df) / prss;
+  const prssFactor = prssWeight === undefined ? (2 * df) / prss : 2 * prssWeight(prss);
   for (const { row: rr, col: c, theta: ti } of structure.lambda) {
     let tr = 0;
     if (v !== undefined && ez !== undefined) for (let m = 0; m < p; m++) tr += v[c + m * q]! * ez[m + rr * p]!;
