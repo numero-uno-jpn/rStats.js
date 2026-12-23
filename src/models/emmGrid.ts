@@ -799,7 +799,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
   const probe = s.messages.some((m) => m.includes("rank deficient")) ? fixedRows(data) : undefined;
   const pf = probe?.fullNames.length ?? p;
   if (probe !== undefined && pf > p) {
-    const keptIdx = fit.fixefNames.map((nm) => probe.fullNames.indexOf(nm));
+    const keptIdx = probe.kept;
     const aliased = probe.fullNames.map((_, j) => !keptIdx.includes(j));
     const widen = (v: readonly number[]): number[] => {
       const out = new Array<number>(pf).fill(0);

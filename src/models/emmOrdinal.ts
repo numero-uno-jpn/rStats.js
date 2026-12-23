@@ -154,15 +154,15 @@ export function ordinalParts(fit: object): {
       categories: f.yLevels.slice(), tJac: f.tJac, a, alphaAt: (_c, q) => q, betaAt: (r) => a + r, zetaAt: () => -1, nN: 1, pX, pS: 0,
       rows: (nd) => {
         const pm = predictionMatrix(ms.location, nd);
-        const idx = ms.xNames.map((nm) => ms.location.colNames.indexOf(nm));
-        const x = pm.x.map((r) => idx.map((j) => r[j]!));
+        // (by place: a level of a factor and a variable can give two columns of one name)
+        const x = pm.x.map((r) => ms.xKeep.map((j) => r[j]!));
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: pm.offset, sOffset: x.map(() => 0) };
       },
     };
     {
       const names = ms.location.colNames;
       const train = predictionMatrix(ms.location, atRows(dataOfLocation(ms.location), f.rows)).x;
-      const ne = nonEstimableBy(train, names.map((nm) => nm !== "(Intercept)" && !ms.xNames.includes(nm)), (nd) => predictionMatrix(ms.location, nd).x);
+      const ne = nonEstimableBy(train, names.map((nm, j) => nm !== "(Intercept)" && !ms.xKeep.includes(j)), (nd) => predictionMatrix(ms.location, nd).x);
       if (ne !== undefined) info.nonEstimable = ne;
     }
     const k = ms.nFixed;
@@ -192,7 +192,7 @@ export function ordinalParts(fit: object): {
         const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
         const first = d.terms.intercept ? 1 : 0;
         const names = d.colNames.slice(first);
-        const cols = m.columnNames.map((nm) => names.indexOf(nm));
+        const cols = m.columns ?? m.columnNames.map((nm) => names.indexOf(nm));
         const x = d.x.map((r) => cols.map((j) => r[first + j]!));
         const off = x.map((_, i) => (d.offset?.[i] ?? 0) + external);
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: off, sOffset: x.map(() => 0) };
@@ -204,7 +204,7 @@ export function ordinalParts(fit: object): {
         return { x: d.terms.intercept ? d.x : d.x.map((r) => [1, ...r]), names: d.terms.intercept ? d.colNames : ["(Intercept)", ...d.colNames] };
       };
       const tr = fullRows(atRows(polrData(pf), m.rows));
-      const ne = nonEstimableBy(tr.x, tr.names.map((nm) => nm !== "(Intercept)" && !m.columnNames.includes(nm)), (nd) => fullRows(nd).x);
+      const ne = nonEstimableBy(tr.x, tr.names.map((nm, j) => j > 0 && !(m.columns === undefined ? m.columnNames.includes(nm) : m.columns.includes(j - 1))), (nd) => fullRows(nd).x);
       if (ne !== undefined) info.nonEstimable = ne;
     }
     const v = unreported(() => polrVcov(pf));

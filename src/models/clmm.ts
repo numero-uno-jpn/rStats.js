@@ -17,7 +17,7 @@ import { optim } from "../optim/optim.js";
 import type { Sample } from "../htest/types.js";
 import { parseFormula, splitBarTerms } from "./formula.js";
 import { attachFormulaInfo, formulaModelInfo, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
-import { mixedModelStructure, fixedPartDesign, type MixedModelStructure } from "./mixedStructure.js";
+import { mixedModelStructure, fixedPartDesign, keptColumns, type MixedModelStructure } from "./mixedStructure.js";
 import { rowValues } from "./glmerStructure.js";
 import { gaussHermiteRule } from "./glmerDeviance.js";
 import { fromSearch, lowerFactor, slopeCoordinate, toSearch, type TermCoordinates } from "./mixedBasis.js";
@@ -921,7 +921,8 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const fd = fixedPartDesign(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }) }, true);
   // the positions of the fit's columns in the fixed design (whose aliased columns the structure has dropped): by term and
   // name, which together are of one column
-  const xKeep = xIdx.map((j) => fd.fixedDesign.colNames.findIndex((nm, c) => nm === s.xColNames[j] && fd.fixedDesign.assign[c] === s.xAssign[j]));
+  const places = keptColumns(s, fd.fixedDesign);
+  const xKeep = xIdx.map((j) => places[j]!);
   const location = formulaModelInfo(fd.parsed, fd.fixedDesign, frameData, contrasts, splitBarTerms(fd.parsed.rhs).fixed ?? { type: "num", value: 1, text: "1" });
   const result: ClmmResult = {
     formula, link, threshold, nAGQ, coefficients: [...alphaR, ...betaR], coefNames,
