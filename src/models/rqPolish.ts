@@ -48,6 +48,11 @@ export function rqCoordinates(x: readonly (readonly number[])[]): Pick<CheckLoss
   return { q, terms, t, smallest, dependent: aliased.size > 0 };
 }
 
+/** A row of the design (of new data) in the coordinates: x T, its large terms cancelled in double-double */
+export function coordinateRow({ T }: { T: readonly (readonly number[])[] }, row: readonly number[]): number[] {
+  return T.map((_, k) => row.reduce<DD>((s, v, j) => (T[j]![k] === 0 ? s : ddAdd(s, twoProd(v, T[j]![k]!))), ZERO)[0]);
+}
+
 /** The double-double value of a sum of products */
 function ddDot(row: readonly DD[], b: readonly DD[]): DD {
   let s = ZERO;

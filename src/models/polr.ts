@@ -3,7 +3,7 @@
 // oracle/polr-behaviour.md, and the public model-matrix and optimisation APIs.
 
 // generated: na-normalize.mjs (import)
-import { triangularBasis, type TriangularBasis } from "./ordinalBasis.js";
+import { basisRow, timesVector, triangularBasis, type TriangularBasis } from "./ordinalBasis.js";
 import { isName, nameSource } from "./formulaExpr.js";
 import { ldexp } from "../internal/summary.js";
 import { distinctNames } from "./coefficientNames.js";
@@ -919,6 +919,26 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   // (the data and rows for emmeans, 1.25.0)
   attachFormulaInfo(result, formulaModelInfo(parsed, d, data, options.contrasts));
   return setFormulaState(reported("polr", result), d.formulaState);
+}
+
+/**
+ * The fit in coordinates where its columns are orthogonal, when they are nearly collinear (a date and its square); undefined
+ * for other fits. `bhat` holds the slopes of those coordinates, then the cut-points, `cov` their covariance, and `row`
+ * takes a row of the columns of `x` to them
+ */
+export function polrCoordinates(fit: PolrResult): { bhat: number[]; cov: number[][]; row: (x: readonly number[]) => number[] } | undefined {
+  const { model } = fit, p = model.columnNames.length, k = model.responseLevels.length;
+  if (p < 2) return undefined;
+  const xc = centredModelX(model);
+  const scale = model.columnNames.map((_, j) => xc.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0) || 1);
+  const basis = triangularBasis(xc.map((row) => row.map((v, j) => v / scale[j]!)));
+  if (!(basis.share < POLR_BASIS_SHARE)) return undefined;
+  const beta = Object.values(fit.coefficients).map((v, j) => v * scale[j]!);
+  // (a constant in the offset stays with the rows: it moves the derivatives by nothing once it is in the cut-points)
+  const theta = [...timesVector(basis.U, beta), ...model.theta.slice(p)];
+  theta[p] = theta[p]! - basis.mean.reduce((s, m, j) => s + m * beta[j]!, 0);
+  const cov = covarianceFromHessian(polrDerivatives(basis.Q, model.y, model.weights, model.offset, k, model.method, theta).hessian, p, k, theta);
+  return { bhat: [...theta.slice(0, p), ...cutpointsFrom(theta, p, k)], cov, row: (x) => basisRow(basis, x.map((v, j) => (v - model.centre[j]!) / scale[j]!)) };
 }
 
 /** The covariance of a fit (its field `polrCovariance`), if it has one */

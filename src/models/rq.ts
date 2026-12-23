@@ -4,10 +4,13 @@
 
 // generated: na-normalize.mjs (import)
 import { distinctNames } from "./coefficientNames.js";
-import { type CheckLoss, rankLimit, rqCoordinates, rqImprove, rqMinimum, rqVertex, type RqVertex } from "./rqPolish.js";
+import { type CheckLoss, coordinateRow, rankLimit, rqCoordinates, rqImprove, rqMinimum, rqVertex, type RqVertex } from "./rqPolish.js";
+import { designBasis } from "./designBasis.js";
+import { solveUpperTransposed } from "./ordinalBasis.js";
 import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
+import { chol } from "../linalg/chol.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { powerOfTwoScale } from "../timeseries/scale.js";
 import { parseFormula } from "./formula.js";
@@ -1102,18 +1105,44 @@ function rqMeat(model: RqModel): number[][] {
   for (let j = 0; j < p; j++) for (let k = 0; k < j; k++) meat[k]![j] = meat[j]![k]!;
   return meat;
 }
+/**
+ * The model in the coordinates of its covariances. Where columns are nearly parallel (the square of a calendar year) the
+ * products X'WX lose the coefficients: the sandwich is then formed on Z = X T, whose columns are orthogonal, and the
+ * coefficients are T times those of Z. Undefined for other designs, computed on the columns as they are
+ */
+function rqFarModel(model: RqModel): { model: RqModel; T: number[][] } | undefined {
+  const { x } = model;
+  if (x[0]!.length < 2) return undefined;
+  const c = rqCoordinates(x);
+  if (c.dependent || !(c.smallest < NEARLY_PARALLEL)) return undefined;
+  return { model: { ...model, x: c.q.map((row) => row.map((v) => v[0])) }, T: c.t };
+}
+/** The covariance of the coefficients, from that in the coordinates of the fit, T V T' */
+function ofCoefficients(T: readonly number[][] | undefined, cov: number[][]): number[][] {
+  if (T === undefined) return cov;
+  const half = rqMul(T, cov);
+  return T.map((_, i) => T.map((b, j) => (i <= j ? dot(half[i]!, b) : dot(half[j]!, T[i]!))));
+}
 function rqNidCovariance(model: RqModel, tau: number, level: number, warnings?: string[]): number[][] {
-  // computed on the centred design where a column lies far from 0 (see designCentering), then taken back
-  const cen = designCentering(model.x);
-  if (cen !== undefined) {
-    const covC = rqNidCovarianceOf({ ...model, x: centerRows(model.x, cen) }, tau, level, warnings);
-    const p = covC.length;
-    // C: identity, with -ratio_j at (j, k)
-    const C = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : j === cen.k ? -cen.ratio[i]! : 0)));
-    const Ct = C[0]!.map((_, j) => C.map((row) => row[j]!));
-    return rqMul(rqMul(Ct, covC), C);
-  }
-  return rqNidCovarianceOf(model, tau, level, warnings);
+  const far = rqFarModel(model);
+  return ofCoefficients(far?.T, rqNidCovarianceOf(far?.model ?? model, tau, level, warnings));
+}
+/**
+ * The Wald statistic d' (H H')^-1 d by the QR decomposition of H', without the products H H' (the rows of the
+ * coefficients of a year and of its square are nearly parallel)
+ */
+function waldOfRoot(H: readonly number[][], d: readonly number[]): number {
+  const unit = H.map((row) => 2 ** -Math.round(Math.log2(row.reduce((m, v) => Math.max(m, Math.abs(v)), 0))));
+  if (unit.some((v) => !(v > 0) || !Number.isFinite(v))) throw new RangeError("singular covariance matrix");
+  const n = H[0]!.length;
+  const { r, aliased } = designBasis(Array.from({ length: n }, (_, i) => H.map((row, k) => row[i]! * unit[k]!)));
+  if (aliased.size > 0) throw new RangeError("singular covariance matrix");
+  return solveUpperTransposed(r, d.map((v, k) => v * unit[k]!)).reduce((s, v) => s + v * v, 0) / n;
+}
+/** The rows T_j H^-1 (W Z)' of the coefficients `tested`, H the bread: the covariance of the coefficients j and k is tau (1 - tau) times their product */
+function influenceRows(far: { model: RqModel; T: number[][] }, tested: readonly number[], tau: number, warnings: string[]): number[][] {
+  const half = rqMul(tested.map((j) => far.T[j]!), rqInverse(rqBread(far.model, tau, 0.95, warnings)));
+  return half.map((row) => far.model.x.map((z, i) => far.model.weights[i]! * dot(row, z)));
 }
 // Powell's kernel estimate (Powell 1991): a Gaussian kernel of bandwidth hk = min(sd, IQR / 1.34) of the residuals times
 // qnorm(tau + h) - qnorm(tau - h), h the Hall-Sheather bandwidth (level 0.95); the density at 0 of each row weights the
@@ -1122,6 +1151,7 @@ function rqKerCovariance(model: RqModel, tau: number, fit: RqResult, k: number):
   const n = model.y.length, p = model.columnNames.length;
   const beta = model.columnNames.map((term) => { const raw = fit.coefficients[term]!; return Array.isArray(raw) ? raw[k]! : raw; });
   const r = model.y.map((v, i) => v - dot(model.x[i]!, beta));
+  const far = rqFarModel(model), { x } = far?.model ?? model;
   let h = rqBandwidth(n, tau, 0.95);
   while (tau - h <= 0 || tau + h >= 1) h /= 2;
   const mean = r.reduce((s, v) => s + v, 0) / n;
@@ -1132,13 +1162,13 @@ function rqKerCovariance(model: RqModel, tau: number, fit: RqResult, k: number):
   const bread = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   for (let i = 0; i < n; i++) {
     const f = Math.exp(-0.5 * (r[i]! / hk) ** 2) / Math.sqrt(2 * Math.PI) / hk;
-    const row = model.x[i]!;
+    const row = x[i]!;
     for (let a = 0; a < p; a++) for (let b = 0; b <= a; b++) bread[a]![b]! += f * row[a]! * row[b]!;
   }
   for (let a = 0; a < p; a++) for (let b = 0; b < a; b++) bread[b]![a] = bread[a]![b]!;
   const inv = rqInverse(bread);
   const scale = tau * (1 - tau);
-  return rqMul(rqMul(inv, rqMeat(model)), inv).map((row) => row.map((v) => v * scale));
+  return ofCoefficients(far?.T, rqMul(rqMul(inv, rqMeat(far?.model ?? model)), inv).map((row) => row.map((v) => v * scale)));
 }
 // The pairs bootstrap (bsmethod "xy"): `draws` resamples of the n rows with replacement (unifIndex on the global
 // stream, as R's sample()), the coefficients refitted by the model's method; the covariance is the sample covariance
@@ -1596,14 +1626,16 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   } else if (type === "none") {
     // (the nid covariance of the summary, its bandwidth that of level 0.95: the level sets the t quantile only, as R's;
     // BUG-reg-7, experiments/check1351-p3b-rqprobe3.txt)
-    const cov = rqNidCovariance(model, tau, 0.95);
+    // (in the coordinates of the fit: the variance of a row far from 0 is the small difference of large terms)
+    const far = rqFarModel(model);
+    const cov = rqNidCovarianceOf(far?.model ?? model, tau, 0.95);
     const beta = model.columnNames.map((name) => fit.coefficients[name] as number);
     const critical = qt((1 + level) / 2, model.y.length - model.columnNames.length) as number;
     lower = [];
     upper = [];
     for (const row of matrix) {
-      const cv = cov.map((r) => dot(r, row));
-      const variance = dot(row, cv);
+      const z = far === undefined ? row : coordinateRow(far, row);
+      const variance = dot(z, cov.map((r) => dot(r, z)));
       const center = dot(row, beta);
       const half = critical * Math.sqrt(Math.max(0, variance));
       lower.push(center - half);
@@ -1666,13 +1698,16 @@ export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqW
     }
     // the fits' warnings, then anova.rq's own ("n non-positive fis" of its covariance, as summary.rq's)
     const warnings = [...new Set([...fit.warnings, ...reducedOrJoint.warnings])];
-    const covariance = rqNidCovariance(model, model.tau[0]!, 0.95, warnings);
     const indices = omitted.map((v) => v.i);
-    const small = indices.map((i) => indices.map((j) => covariance[i]![j]!));
-    const inv = rqInverse(small);
     const difference = omitted.map(({ name }) => fit.coefficients[name] as number);
-    const weighted = inv.map((row) => row.reduce((sum, value, i) => sum + value * difference[i]!, 0));
-    const statistic = difference.reduce((sum, value, i) => sum + value * weighted[i]!, 0);
+    const tau = model.tau[0]!, far = rqFarModel(model);
+    let statistic: number;
+    if (far === undefined) {
+      const covariance = rqNidCovarianceOf(model, tau, 0.95, warnings);
+      const inv = rqInverse(indices.map((i) => indices.map((j) => covariance[i]![j]!)));
+      const weighted = inv.map((row) => row.reduce((sum, value, i) => sum + value * difference[i]!, 0));
+      statistic = difference.reduce((sum, value, i) => sum + value * weighted[i]!, 0);
+    } else statistic = waldOfRoot(influenceRows(far, indices, tau, warnings), difference) / (tau * (1 - tau));
     const df = omitted.length;
     const dfResidual = model.y.length - model.columnNames.length;
     const fStatistic = statistic / df;
@@ -1737,6 +1772,19 @@ function rqMultiTauWald(fit: RqResult, tested: number[]): RqWaldResult {
   }
   const q = restrictions.length;
   const warnings = fit.warnings.slice();
+  // R: n m - (the number of restrictions); 148 for n = 50, three taus and one slope, 176 for n = 60 and two slopes
+  const dfResidual = model.y.length * m - q;
+  const result = (statistic: number): RqWaldResult => ({ statistic: statistic / q, df: q, dfResidual,
+    pValue: pf(statistic / q, q, dfResidual, { lowerTail: false }) as number, method: "Wald", warnings: [...new Set(warnings)] });
+  const far = rqFarModel(model);
+  if (far !== undefined) {
+    // the covariance is the influence rows' products times min(s, t) - s t = the product of the rows of a Cholesky factor
+    const root = chol(model.tau.map((a) => model.tau.map((b) => Math.min(a, b) - a * b)));
+    const rows = model.tau.map((tau) => influenceRows(far, tested, tau, warnings));
+    const H = tested.flatMap((_, t) => model.tau.slice(1).map((__, k) => model.tau.flatMap((___, c) =>
+      rows[0]![t]!.map((v, i) => root[c]![k + 1]! * rows[k + 1]![t]![i]! - root[c]![0]! * v))));
+    return result(waldOfRoot(H, difference));
+  }
   const bread = model.tau.map((tau) => rqInverse(rqBread(model, tau, 0.95, warnings)));
   const meat = rqMeat(model);
   const covariance = Array.from({ length: p * m }, () => new Array<number>(p * m).fill(0));
@@ -1753,9 +1801,5 @@ function rqMultiTauWald(fit: RqResult, tested: number[]): RqWaldResult {
   const inv = rqInverse(small);
   const weighted = inv.map((row) => row.reduce((sum, value, i) => sum + value * difference[i]!, 0));
   const statistic = difference.reduce((sum, value, i) => sum + value * weighted[i]!, 0);
-  // R: n m - (the number of restrictions); 148 for n = 50, three taus and one slope, 176 for n = 60 and two slopes
-  const dfResidual = model.y.length * m - q;
-  const fStatistic = statistic / q;
-  return { statistic: fStatistic, df: q, dfResidual, pValue: pf(fStatistic, q, dfResidual, { lowerTail: false }) as number, method: "Wald",
-    warnings: [...new Set(warnings)] };
+  return result(statistic);
 }
