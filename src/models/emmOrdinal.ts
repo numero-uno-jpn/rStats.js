@@ -14,10 +14,8 @@ import { clmmState, type ClmmResult } from "./clmm.js";
 import { polrCoordinates, polrVcov, type PolrResult } from "./polr.js";
 import { basisRow } from "./ordinalBasis.js";
 import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js";
-import { nullBasisOf } from "./emmGrid.js";
-import { dot } from "./emmLinalg.js";
+import { nullBasisOf, nullComponents } from "./emmEstimable.js";
 import { unreported } from "../internal/warnings.js";
-import { maxOf } from "../internal/extremes.js";
 import { fittedLevelsOf } from "../internal/levels.js";
 
 /**
@@ -27,13 +25,8 @@ import { fittedLevelsOf } from "../internal/levels.js";
  */
 function nonEstimableBy(train: readonly (readonly number[])[], aliased: readonly boolean[], rowsOf: (nd: DataFrame) => number[][]): ((nd: DataFrame) => boolean[]) | undefined {
   if (!aliased.some(Boolean)) return undefined;
-  const { basis, scales } = nullBasisOf(train, aliased);
-  return (nd) => rowsOf(nd).map((l) => {
-    if (l.some((v) => Number.isNaN(v))) return true;
-    const ls = l.map((v, j) => v / scales[j]!);
-    const size = maxOf(ls.map(Math.abs));
-    return size > 0 && basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
-  });
+  const basis = nullBasisOf(train, aliased);
+  return (nd) => rowsOf(nd).map((l) => l.some((v) => Number.isNaN(v)) || nullComponents(basis, l).some((v) => v !== 0));
 }
 
 /**

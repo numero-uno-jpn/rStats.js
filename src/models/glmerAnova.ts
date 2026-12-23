@@ -48,7 +48,10 @@ export interface GlmerAnovaTable extends DataUsageResult {
 
 /** The table of the fixed-effects terms of one fit */
 function anovaOfFit(fit: GlmerResult): GlmerAnovaTable {
-  const { structure: s, rxtrx, beta } = glmerInternals(fit);
+  const internals = glmerInternals(fit);
+  const { structure: s } = internals;
+  // (of a fit on an orthogonal basis X = Q R those of Q: with U the factor there, that of X is U R and U R β = U (R β))
+  const { rxtrx, beta } = internals.fixedBasis ?? internals;
   const p = beta.length;
   // R_X, the upper triangular Cholesky factor of R_X'R_X (column-major), and c = R_X β̂
   const data = new Float64Array(p * p);

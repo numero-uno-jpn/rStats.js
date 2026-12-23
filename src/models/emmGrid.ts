@@ -16,7 +16,7 @@ import { deparseFormula, parseFormula, splitBarTerms, type FormulaNode } from ".
 import { exprVariables, type Expr } from "./formulaExpr.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { familyOf, glmSummary, scaledView, type GlmResult } from "./glm.js";
-import { glmerInternals, type GlmerResult } from "./glmer.js";
+import { glmerInternals, type GlmerInternals, type GlmerResult } from "./glmer.js";
 import { rowValues, type GlmerStructure } from "./glmerStructure.js";
 import { fixedPartDesign } from "./mixedStructure.js";
 import { kenwardRoger } from "./kenwardRoger.js";
@@ -27,6 +27,8 @@ import { mixedFixedRows } from "./mixedPredict.js";
 import type { ManovaFit } from "../multivariate/manova.js";
 import { compareCodePoints, modelFrame, type DataFrame } from "./modelFrame.js";
 import { columnScale, dot, rowBasis } from "./emmLinalg.js";
+import { covarianceOfDesign, designBasis, ILL_CONDITIONED } from "./designBasis.js";
+import { NO_NULL, nullBasisOf, stackedNullBasis, symInv, type NullBasis } from "./emmEstimable.js";
 import { jacobianCovariance, ordinalLinkName, ordinalParts, ordinalRowsFor, ORDINAL_MODES, type OrdinalInfo, type OrdinalMode } from "./emmOrdinal.js";
 import { linkCdf, linkLogDensity } from "./clmCore.js";
 
@@ -84,7 +86,7 @@ export interface EmmModel {
   covExp: number[];
   sd: number;
   /** The null basis of the model matrix in scaled columns (estimability of a linear function; empty when of full rank) */
-  nullBasis: { basis: number[][]; scales: number[] };
+  nullBasis: NullBasis;
   /** The data at the rows the fit used */
   data: DataFrame;
   /** The prior weights of those rows (lm's weights, glm's prior weights), which the frequencies of the grid sum (log 7.12) */
@@ -131,9 +133,6 @@ export interface CovBasis {
   unit: number[][];
 }
 export const COV_BASIS = "covBasis";
-
-/** The null basis of a full-rank model */
-export const NO_NULL: { basis: number[][]; scales: number[] } = { basis: [], scales: [] };
 
 /** The model of a fit (cached with the fit) */
 export function emmModelOf(fn: string, fit: object): EmmModel {
@@ -330,56 +329,6 @@ function dataAtRows(data: DataFrame, rows: readonly number[]): DataFrame {
 }
 
 /**
- * The null basis of a model matrix of full column count p with aliased columns (those with NaN coefficients), in the
- * space of the columns divided by powers of two near their largest values (where the estimability of a linear function
- * does not depend on the columns' units): for each aliased column j the vector with 1 at j and −b at the kept columns, b
- * the least-squares coefficients of column j on the kept ones. A linear function l is estimable when (l / scale) · n = 0
- * for every such n (log 7.8: x + 1e15 aliased with the intercept makes its slope non-estimable).
- */
-export function nullBasisOf(x: readonly (readonly number[])[], aliased: readonly boolean[]): { basis: number[][]; scales: number[] } {
-  const p = aliased.length;
-  const kept = aliased.flatMap((a, j) => (a ? [] : [j]));
-  const out: number[][] = [];
-  const scales = Array.from({ length: p }, (_, j) => columnScale(x.map((r) => r[j]!)));
-  const xs = x.map((r) => r.map((v, j) => v / scales[j]!));
-  const XtX = kept.map((a) => kept.map((b) => xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
-  const inv = symInv(XtX);
-  aliased.forEach((a, j) => {
-    if (!a) return;
-    const rhs = kept.map((k) => xs.reduce((s, r) => s + r[k]! * r[j]!, 0));
-    const b = inv.map((row) => dot(row, rhs));
-    const v = new Array<number>(p).fill(0);
-    v[j] = 1;
-    kept.forEach((k, i) => {
-      v[k] = -b[i]!;
-    });
-    const norm = Math.hypot(...v);
-    out.push(v.map((t) => t / norm));
-  });
-  return { basis: out, scales };
-}
-
-function symInv(a: number[][]): number[][] {
-  const n = a.length;
-  // Gauss-Jordan with partial pivoting (small matrices)
-  const m = a.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
-  for (let c = 0; c < n; c++) {
-    let piv = c;
-    for (let r = c + 1; r < n; r++) if (Math.abs(m[r]![c]!) > Math.abs(m[piv]![c]!)) piv = r;
-    [m[c], m[piv]] = [m[piv]!, m[c]!];
-    const d = m[c]![c]!;
-    for (let j = 0; j < 2 * n; j++) m[c]![j]! /= d;
-    for (let r = 0; r < n; r++) {
-      if (r === c) continue;
-      const f = m[r]![c]!;
-      if (f === 0) continue;
-      for (let j = 0; j < 2 * n; j++) m[r]![j]! -= f * m[c]![j]!;
-    }
-  }
-  return m.map((r) => r.slice(n));
-}
-
-/**
  * The unscaled covariance (R'R)⁻¹ of a pivoted QR of rank r, in the original column order (aliased: 0), as the
  * matrix and the column exponents: (R'R)⁻¹_ab = cov_ab 2^(−e_a − e_b) (`shift`: the weights' exponent of lm, even)
  */
@@ -572,8 +521,11 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
   // their coefficients 0 and the estimability checked with the null basis, as for lm
   const aliased = Array.from({ length: p }, (_, a) => Number.isNaN(fit.coefficients[a]![0]!));
   const keep = aliased.map((al, a) => (al ? -1 : a)).filter((a) => a >= 0);
-  const XtX = keep.map((a) => keep.map((b) => Xs.reduce((s, r) => s + r[a]! * r[b]!, 0)));
-  const invK = symInv(XtX);
+  // (nearly collinear columns, a year and its square: from their orthogonal basis, as X'X has lost half of the digits)
+  const own = designBasis(Xs.map((r) => keep.map((a) => r[a]!)));
+  const invK = own.smallest < ILL_CONDITIONED && own.aliased.size === 0
+    ? covarianceOfDesign(own.r, keep.map((_, i) => keep.map((_b, j) => (i === j ? 1 / X.length : 0))))
+    : symInv(keep.map((a) => keep.map((b) => Xs.reduce((s, r) => s + r[a]! * r[b]!, 0))));
   // ((X'X)⁻¹ in the units of the scaled columns, the scales (powers of 2) as the grid's covExp: unscaled, a covariate
   // of 1e-300 overflowed the inverse; 1.35.1, fuzz1351-emmeans-new)
   const inv: number[][] = Array.from({ length: p }, () => new Array<number>(p).fill(0));
@@ -589,11 +541,7 @@ function manovaModel(fn: string, fit: ManovaFit, info: FormulaModelInfo): EmmMod
   let nullBasis = NO_NULL;
   if (aliased.some(Boolean)) {
     // (the null basis of each response's block)
-    const nb = nullBasisOf(X, aliased);
-    nullBasis = {
-      basis: Array.from({ length: k }, (_, j) => nb.basis.map((v) => Array.from({ length: k * p }, (_, i) => (Math.floor(i / p) === j ? v[i % p]! : 0)))).flat(),
-      scales: Array.from({ length: k * p }, (_, i) => nb.scales[i % p]!),
-    };
+    nullBasis = stackedNullBasis(nullBasisOf(X, aliased), k);
   }
   const coefNames = fit.responseNames.flatMap((r) => fit.coefficientNames.map((c) => `${r}:${c}`));
   return {
@@ -746,7 +694,10 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
   // the covariance as σ² × C (lmer) or 1 × vcov (glmer)
   const sigma = generalised ? 1 : fit.sigma;
   const sd = sigma;
+  // (a glmer fit on an orthogonal basis of nearly collinear columns: the covariance there, which rowsCovariance uses)
+  const onBasis = generalised ? (internals as GlmerInternals).fixedBasis : undefined;
   const cov = fit.vcov.map((r) => r.map((v) => v / (sd * sd)));
+  if (onBasis !== undefined) attachState(cov, COV_BASIS, { r: onBasis.r, unit: onBasis.vcov } satisfies CovBasis);
   const lfit = fit as LmerResult;
   let krCache: ReturnType<typeof kenwardRoger> | undefined;
   const kr = (): ReturnType<typeof kenwardRoger> => (krCache ??= unreported(() => kenwardRoger(lfit)));
@@ -830,13 +781,23 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       }));
       return out;
     };
+    const widenAll = (c: number[][]): number[][] => {
+      const out = widenCov(c);
+      const own = stateOf<CovBasis>(c, COV_BASIS);
+      if (own !== undefined) {
+        const r = widenCov(own.r);
+        aliased.forEach((a, j) => a && (r[j]![j] = 1));
+        attachState(out, COV_BASIS, { r, unit: widenCov(own.unit) } satisfies CovBasis);
+      }
+      return out;
+    };
     const narrow = (r: readonly number[]): number[] => keptIdx.map((j) => r[j]!);
     const fullExp = new Array<number>(pf).fill(0);
     return {
       ...mixedModelParts(),
       bhat: widen(fit.fixef),
       coefNames: [...probe.fullNames],
-      cov: widenCov(cov),
+      cov: widenAll(cov),
       covExp: fullExp,
       // (the rows of positive weight, `data` being those of the fit: a column is dropped for them)
       nullBasis: nullBasisOf(priorWeights?.length === probe.xFull.length ? weighted(probe.xFull, [...priorWeights]) : probe.xFull, aliased),
@@ -847,7 +808,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       df: (rows, method) => df(rows.map(narrow), method),
       covFor: (method) => {
         const c = covFor(method);
-        return { cov: widenCov(c.cov), sd: c.sd, covExp: fullExp };
+        return { cov: widenAll(c.cov), sd: c.sd, covExp: fullExp };
       },
     };
   }

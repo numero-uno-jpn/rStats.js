@@ -1942,6 +1942,21 @@ export function fitCoxph(
           : ldexp(f, expo[j]!) > tolerInf * (Math.abs(ldexp(coefUnit[j]!, expo[j]!)) + 1);
         if (!Number.isFinite(uUnit[j]!) || large) flagged.push(j + 1);
       }
+      // A fit in the orthogonal basis: a coefficient of the columns can be finite and as large as 1e11 (the one of a
+      // factor beside its products with a year is that at year 0), so that a step of 1 towards infinity is small beside
+      // it. The step is compared with the coefficients of the basis, and the variables named are those that move
+      if (inBasis !== undefined && flagged.length === 0) {
+        const { r, inverse: v, score, beta: own } = inBasis;
+        const moves = v.map((row) => Math.abs(row.reduce((sum, a, i) => sum + a * score[i]!, 0)));
+        if (maxOf(moves) > Math.max(eps, tolerInf * maxOf(own.map(Math.abs)))) {
+          const shares = basisMove!.map((d, j) => Math.abs(d) * r[j]![j]!),
+            least = 1e-3 * maxOf(shares);
+          shares.forEach((share, j) => share >= least && !Number.isNaN(coefficients[j]!) && flagged.push(j + 1));
+        } else {
+          // (or a column has no information left at the end, though it is no combination of the others)
+          inBasis.held.forEach((h, j) => h && !design!.basis.aliased.has(j) && flagged.push(j + 1));
+        }
+      }
       if (flagged.length > 0) {
         const what = start === undefined ? "coefficient" : "beta";
         warnings.add(`Loglik converged before variable  ${flagged.join(",")} ; ${what} may be infinite. `);

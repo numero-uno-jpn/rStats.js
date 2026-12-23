@@ -15,7 +15,8 @@ import { ptukey1, qtukey1 } from "../distributions/tukey.js";
 import { studentizedDf } from "../internal/roundingTies.js";
 import { stateOf } from "../internal/fitState.js";
 import { rowOnBasis } from "./designBasis.js";
-import { COV_BASIS, type CovBasis, gridVariables, NO_NULL, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { COV_BASIS, type CovBasis, gridVariables, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { NO_NULL, nullComponents } from "./emmEstimable.js";
 import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
 import { formatDigits } from "../htest/core/simulate.js";
@@ -1247,14 +1248,8 @@ export function rowInference(g: EmmGrid, dfFixed?: number): { est: number[]; se:
 
 /** Whether a linear function is not estimable (NaN, or not orthogonal to the null basis in the scaled columns) */
 function notEstimable(nullBasis: EmmGrid["nullBasis"], l: readonly number[]): boolean {
-  const { basis, scales } = nullBasis;
   if (l.some((v) => Number.isNaN(v))) return true;
-  if (basis.length === 0) return false;
-  // (in the scaled columns: l / scale)
-  const ls = l.map((v, j) => v / scales[j]!);
-  const size = maxOf(ls.map(Math.abs));
-  if (!(size > 0)) return false;
-  return basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
+  return nullBasis.basis.length > 0 && nullComponents(nullBasis, l).some((v) => v !== 0);
 }
 
 /** The two-sided p value of t with df, or one-sided by side */
@@ -1805,16 +1800,8 @@ export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?
  */
 function estimablePart(g: EmmGrid, rowsGiven: readonly number[]): { L: number[][]; off: number[] } {
   const rows = rowsGiven.filter((r) => g.linfct[r]!.every(Number.isFinite));
-  const { basis: nb, scales } = g.nullBasis;
   // M (rows × null vectors): the non-estimable components of each row; the c's are orthogonal to M's columns
-  const M = rows.map((r) => {
-    const ls = g.linfct[r]!.map((v, j) => v / scales[j]!);
-    const size = maxOf(ls.map(Math.abs));
-    return nb.map((n) => {
-      const v = dot(ls, n);
-      return Math.abs(v) > 1e-8 * size ? v : 0;
-    });
-  });
+  const M = rows.map((r) => nullComponents(g.nullBasis, g.linfct[r]!));
   // (the c's: the complement of M's columns from its Householder QR, as R: the basis decides the df of a joint test
   // of an lmer fit, R's "(confounded)" df2 6.52 where the projections of the unit vectors gave 6.29; 1.35.0,
   // NEW-emmeans-3, feat135-emmfix log 2.1. The QR's complement is exactly orthogonal to M's columns: no rounding

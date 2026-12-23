@@ -1,0 +1,8 @@
+- emmeans, contrast, jointTests (lm, aov, glm, manova, lmer, glmer, coxph, clm, clmm, polr): with an aliased column beside a calendar year or date and its square (age = year - birth), every mean was NaN; now those of the model without the aliased column. A grid that breaks the relation of the columns is NaN also where the covariate is a date in seconds.
+- manova with emmeans: the covariance of a design with a year and its square lost digits; now from an orthogonal basis.
+- coxme: (year + I(year^2)) * f did not end at calendar years, and standard errors of milder cases were up to 0.6 % off; now the fit of the centred covariate.
+- glmer: standard errors of emmeans and glmerPredict and the F of glmerAnova were up to 1.3 % off for x + I(x^2) with x far from 0; now those at the origin.
+- lmer: with nearly as many parameters as rows and several terms with slopes, the higher of two minima could be returned, by the unit of x (REMLcrit 27.43 for 15.95); more starts are tried.
+- confintLmer, confintGlmer (profile): a limit could be NaN, "NAs detected in profiling", where a standard deviation goes to 0 along the profile; now the limit.
+- coxph: separated data with a covariate far from 0, its square and a factor could come without the warning that a coefficient may be infinite; now with it.
+- coxZph: with left truncation and one subject at risk at the first event, transform "km" gave 0, rounding noise (p 0.57) or a "singular" error by the origin of x; now an error that the transform is constant.

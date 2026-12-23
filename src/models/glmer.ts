@@ -296,6 +296,11 @@ export interface GlmerInternals {
    * σ²; array of rows)
    */
   rxtrx: number[][];
+  /**
+   * A fit whose fixed effects are on an orthogonal basis (X = Q R, nearly collinear columns: x + I(x^2) far from 0): R,
+   * and β̂, R_X'R_X and `vcov` of the basis, which keep the digits that those of the columns given have lost
+   */
+  fixedBasis?: { r: number[][]; beta: number[]; rxtrx: number[][]; vcov: number[][] };
   /** The random effects b̂ = Λ_θ̂ û at the conditional mode, in the order of the columns of Z (a copy) */
   b: number[];
   /**
@@ -909,11 +914,13 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       vcovScaled = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => sigma * sigma * (inverse?.[a]![b]! ?? NaN)));
     }
     let vcov = vcovScaled.map((row, a) => row.map((v, b) => ldexp(v, -xExponents[a]! - xExponents[b]!)));
+    const vcovBasis = vcov;
     if (xBasis !== undefined) vcov = covarianceFromBasis(xBasis.r, vcov);
     const stdError = xBasis !== undefined ? vcov.map((row, i) => Math.sqrt(row[i]!)) : vcovScaled.map((row, i) => ldexp(Math.sqrt(row[i]!), -xExponents[i]!));
     // (a standard error of 0 gives ±Infinity or NaN, as R's division does: not guarded on purpose)
     const zValue = fixef.map((b, i) => b / stdError[i]!);
     let rxtrx = r.rxtrx!.map((row, a) => row.map((v, b) => ldexp(v, xExponents[a]! + xExponents[b]!)));
+    const rxtrxBasis = rxtrx;
     if (xBasis !== undefined) {
       const half = rxtrx.map((row) => row.map((_, j) => row.reduce((sum, v, k) => sum + v * xBasis.r[k]![j]!, 0)));
       rxtrx = half.map((_, i) => half[0]!.map((_v, j) => half.reduce((sum, row, k) => sum + xBasis.r[k]![i]! * row[j]!, 0)));
@@ -998,6 +1005,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     attachState<GlmerInternals>(result, INTERNALS, { structure: s, data, snapshot, options: given, theta: [...theta],
       beta: [...fixef],
       rxtrx,
+      ...(xBasis === undefined ? {} : { fixedBasis: { r: xBasis.r, beta: betaBasis, rxtrx: rxtrxBasis, vcov: vcovBasis } }),
       b: [...bFit],
       u: bases === undefined ? [...r.u] : sphericalEffects(s, theta, bFit),
       eta: [...eta],

@@ -30,13 +30,14 @@ import { maxOf, minOf } from "../internal/extremes.js";
 import { naOptions } from "../internal/missing.js";
 import { ldexp, mean as meanOf, norm2 } from "../internal/summary.js";
 import { pchisq } from "../distributions/chisq.js";
-import type { CoxphFormulaResult, CoxphVarUnits } from "./coxph.js";
+import { hasFarColumn, stratumBasis, type CoxphFormulaResult, type CoxphVarUnits } from "./coxph.js";
+import { covarianceOfDesign, ILL_CONDITIONED, rowOnBasis } from "./designBasis.js";
 import { formatR } from "../htest/core/simulate.js";
 import { Warnings, reported, unreported } from "../internal/warnings.js";
 import { deparseFormula, formulaVariables, parseFormula, splitBarTerms, type FormulaNode } from "./formula.js";
 import { deparseExpr, evalExpr, exprVariables, type Expr } from "./formulaExpr.js";
 import type { FormulaModelInfo } from "./formulaPredict.js";
-import { fromSearch, lowerFactor, slopeCoordinate, toSearch, type TermCoordinates } from "./mixedBasis.js";
+import { fromSearch, lowerFactor, slopeCoordinate, solveUpper, toSearch, type TermCoordinates } from "./mixedBasis.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { ContrastName } from "./modelMatrix.js";
 import { LMER_SETTINGS, localMinimum, minimiseWithRestarts, type MinimiserProblem } from "./mixedMinimiser.js";
@@ -282,6 +283,8 @@ const EXACT_NEWTON_LIMIT = 400;
 
 /** What joins the levels of a nesting inside the fit ("/" can be part of a level); "/" in the result, as R's */
 const NESTED = "\u0000";
+
+const SINGULAR = "coxme: the penalized information is numerically singular (case weights too large for the penalty?)";
 
 const SYNTAX = (why: string): SyntaxError => new SyntaxError(`invalid formula: ${why}`);
 
@@ -666,7 +669,7 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     });
   };
   const sortedZ: SparseRow[] = order.map((k) => zRows[k]!);
-  const data0: PenalizedCoxData = {
+  const given: PenalizedCoxData = {
     time: order.map((k) => mTime[k]!),
     ...(mStart === undefined ? {} : { start: order.map((k) => mStart![k]!) }),
     event: order.map((k) => f.status[k] === 1),
@@ -680,12 +683,30 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     efron: ties === "efron",
   };
   let nevent = 0;
-  for (const e of data0.event) if (e) nevent++;
+  for (const e of given.event) if (e) nevent++;
   if (nevent === 0) throw new RangeError("coxme: there are no events");
   for (const term of terms) {
     // (a single level's intercept is the baseline hazard's: its variance is not identified)
     if (term.grouped && term.intercept && term.levels.length < 2) throw new RangeError(`coxme: the grouping '${term.group}' has only one level`);
   }
+
+  const constantError = (j: number): RangeError => new RangeError(`coxme: one of the covariates is a constant ('${f.colNames[j]!}')`);
+  const dependentError = (j: number): RangeError => new RangeError(`coxme: the covariate '${f.colNames[j]!}' is a linear combination of the others: leave it out`);
+  const constantColumn = means.findIndex((_, j) => f.x.every((row) => row[j] === f.x[0]![j]));
+  // Nearly collinear covariates (x + I(x^2), x * z with x far from 0: a calendar year, a date) are fitted in the
+  // orthogonal basis of the covariates centred within the strata, as coxph's: the information squares what is left of a
+  // column outside the others, and the search for the variances did not end. The likelihood is the same
+  const design = p > 1 && hasFarColumn(f.x) ? stratumBasis(given, means.map((mu, j) => mu * scales[j]!)) : undefined;
+  // (a single covariate of 1e8 with a range of 1e-5 is near its rounding, but no combination of the others: fitted as given)
+  const aliased = design !== undefined && design.basis.aliased.size > 0;
+  if (aliased && firstDependent(design.centred) !== undefined) {
+    if (constantColumn >= 0) throw constantError(constantColumn);
+    const [first] = design.basis.aliased;
+    // (a covariate constant within the strata is no combination of the others, but as little estimable)
+    throw design.centred.every((row) => Math.abs(row[first!]!) <= 1e-12 * design.sizes[first!]!) ? new RangeError(SINGULAR) : dependentError(first!);
+  }
+  const inBasis = design !== undefined && !aliased && design.smallest < ILL_CONDITIONED ? design : undefined;
+  const data0: PenalizedCoxData = inBasis === undefined ? given : { ...given, x: inBasis.basis.q };
 
   const lambdaOf = (theta: readonly number[]): number[][][] =>
     terms.map((term, t) => {
@@ -1108,11 +1129,10 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   // intercepts, is lost to the rounding of an information of 1e16 times more, e.g. with weights of 1e200)
   if (fit.factor.singular) {
     // (R: "one of the covariates is a constant", "No starting estimate was successful")
-    const constant = means.findIndex((_, j) => f.x.every((row) => row[j] === f.x[0]![j]));
-    if (constant >= 0) throw new RangeError(`coxme: one of the covariates is a constant ('${f.colNames[constant]!}')`);
+    if (constantColumn >= 0) throw constantError(constantColumn);
     const dependent = firstDependent(data0.x);
-    if (dependent !== undefined) throw new RangeError(`coxme: the covariate '${f.colNames[dependent]!}' is a linear combination of the others: leave it out`);
-    throw new RangeError("coxme: the penalized information is numerically singular (case weights too large for the penalty?)");
+    if (dependent !== undefined) throw dependentError(dependent);
+    throw new RangeError(SINGULAR);
   }
   if (fit.diverging.length > 0) {
     // (R's wording, its two spaces and the trailing one included)
@@ -1140,21 +1160,33 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
       b[off + a * L + l] = v;
     }
   });
-  const coefficients = Array.from({ length: p }, (_, j) => uOf[q + j]! * scales[j]!);
+  // (the coefficients of the scaled covariates)
+  const ofBasis = Array.from(uOf.slice(q));
+  const scaledBeta = inBasis === undefined ? ofBasis : solveUpper(inBasis.basis.r, ofBasis);
+  const coefficients = scaledBeta.map((v, j) => v * scales[j]!);
   // the variance of (u, β̃) is H⁻¹; that of (b, β) maps by Λ and the scales
-  const Vfull = inverseBlock(fit.factor, Array.from({ length: m }, (_, j) => j));
+  const Vfit = inverseBlock(fit.factor, Array.from({ length: m }, (_, j) => j));
   // A coefficient running to infinity where the fit still converged (its last steps below the tolerance: case 111 of
   // experiments/fuzz1351-mixed-coxme.json, 8 rows, β̃ 17.8 with a standard error 4e7): R's warning too. The rule is on
   // the scaled β̃ (a covariate's mean absolute deviation 1): |β̃| above 5 (a hazard ratio of e^5 per deviation) with a
   // standard error above 100 |β̃|; in the experiment's fits the separated ones have 180 to 2e6 times, the others at
-  // most 2 times or a |β̃| below 2 (1.35.1 P4, NEW-mcoxme-3)
+  // most 2 times or a |β̃| below 2 (1.35.1 P4, NEW-mcoxme-3). In an orthogonal basis it is judged there: coordinate j
+  // is what covariate j adds to those before it
   if (fit.diverging.length === 0 && iterMax === undefined) {
     const flagged: number[] = [];
     for (let j = 0; j < p; j++) {
       const bj = Math.abs(fit.coef[q + j]!);
-      if (bj > 5 && Math.sqrt(Vfull[q + j]![q + j]!) > 100 * bj) flagged.push(j + 1);
+      if (bj > 5 && Math.sqrt(Vfit[q + j]![q + j]!) > 100 * bj) flagged.push(j + 1);
     }
     if (flagged.length > 0) warnings.add(`Loglik converged before variable  ${flagged.join(",")} ; coefficient may be infinite. `);
+  }
+  // the variance for the scaled covariates (that of the fit unless it was made in a basis)
+  let Vfull = Vfit;
+  if (inBasis !== undefined) {
+    const { r } = inBasis.basis;
+    const fixed = covarianceOfDesign(r, Vfit.slice(q).map((row) => row.slice(q)));
+    const cross = Vfit.slice(0, q).map((row) => solveUpper(r, row.slice(q)));
+    Vfull = Vfit.map((row, i) => (i < q ? [...row.slice(0, q), ...cross[i]!] : [...cross.map((c) => c[i - q]!), ...fixed[i - q]!]));
   }
   const map = (j: number): { idx: number[]; coef: number[] } => {
     if (j >= q) return { idx: [j], coef: [scales[j - q]!] };
@@ -1218,9 +1250,23 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   });
   // linear predictors in input order: offset + X β + Z b (not centred, as R's)
   const lp = new Array<number>(n).fill(0);
+  // (of a fit in a basis: the terms of X β are far larger than their sum; the constant of each block of rows apart)
+  const fixedPart = inBasis === undefined ? undefined : new Array<number>(n);
+  if (inBasis !== undefined) {
+    const raw = means.reduce((s, mu, j) => s + mu * coefficients[j]!, 0);
+    let of: number[] | undefined, constant = 0;
+    order.forEach((k, i) => {
+      if (inBasis.centre[i] !== of) {
+        of = inBasis.centre[i]!;
+        constant = raw + rowOnBasis(inBasis.basis.r, of).reduce((s, v, j) => s + v * ofBasis[j]!, 0);
+      }
+      fixedPart![k] = inBasis.basis.q[i]!.reduce((s, v, j) => s + v * ofBasis[j]!, constant);
+    });
+  }
   for (let r = 0; r < n; r++) {
     let e = f.design.offset?.[r] ?? 0;
-    for (let j = 0; j < p; j++) e += f.x[r]![j]! * coefficients[j]!;
+    if (fixedPart !== undefined) e += fixedPart[r]!;
+    else for (let j = 0; j < p; j++) e += f.x[r]![j]! * coefficients[j]!;
     terms.forEach((term, t) => {
       const off = termOffset[t]!;
       if (!term.grouped) {
@@ -1265,6 +1311,8 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
     const e = scales.map((sc) => Math.floor(Math.log2(sc)));
     const mant = scales.map((sc, j) => sc / 2 ** e[j]!);
     result.varUnits = { unit: Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => Vfull[q + a]![q + b]! * mant[a]! * mant[b]!)), exp: e.map((v) => -v) };
+    // (r for the coefficients in units of 2^e_j, as coxph's)
+    if (inBasis !== undefined) result.varUnits.basis = { r: inBasis.basis.r.map((row) => row.map((v, j) => v / mant[j]!)), unit: Vfit.slice(q).map((row) => row.slice(q)) };
   }
   // the pieces of the formula, for the refits of anova
   // (the strata() terms are not among the term labels: they are those the frame took out, crossed into one call)

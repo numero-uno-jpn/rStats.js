@@ -1,0 +1,9 @@
+[
+  {"item": "S1", "severity": "medium", "area": "emmeans", "en": "Estimated marginal means were NaN for a model with an aliased column beside a calendar year or date and its square, for every kind of fit."},
+  {"item": "S2", "severity": "medium", "area": "survival", "en": "coxme did not end for (x + x^2) by a factor with x far from 0, and gave standard errors up to 0.6 % off in milder cases."},
+  {"item": "S3", "severity": "low", "area": "mixed", "en": "The standard errors of emmeans and glmerPredict and the F statistics of glmerAnova were up to 1.3 % off for a glmer fit with x and x^2 far from 0."},
+  {"item": "S4", "severity": "low", "area": "mixed", "en": "lmer returned the higher of two minima, depending on the unit of x, for several random slopes on a dozen rows."},
+  {"item": "S5", "severity": "low", "area": "mixed", "en": "A profile limit was NaN where a standard deviation goes to 0 along the profile."},
+  {"item": "S6", "severity": "low", "area": "survival", "en": "coxph gave no warning for some separated data with a covariate far from 0, its square and a factor."},
+  {"item": "S7", "severity": "low", "area": "survival", "en": "coxZph with the km transform returned rounding noise where the transform is constant at every event that counts (left truncation, one subject at risk at the first event)."}
+]
