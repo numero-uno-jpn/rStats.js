@@ -20,6 +20,7 @@ import { buildDesign, escalc, metaforLevel, withFormula, type ModeratorMatrix } 
 import type { DataFrame } from "../models/modelFrame.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { optim } from "../optim/optim.js";
+import { checkChoice } from "../internal/choice.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { powerOfTwoScale, shiftReference } from "../timeseries/scale.js";
 import { logDensity, logIntegrated, tableMargins, type TableMargins } from "./noncentralHypergeometric.js";
@@ -132,6 +133,8 @@ export interface RmaGlmmResult extends DataUsageResult {
   model: "rma.glmm";
   /** The model type. */
   type: RmaGlmmModel;
+  /** The number in the input (from 1) of each study of yi and vi. */
+  slab: string[];
   /** The effect-size measure. */
   measure: RmaGlmmMeasure;
   /** "ML" (random effects) or "EE" (equal effects). */
@@ -200,7 +203,7 @@ interface Prepared {
   k: number; X: number[][]; names: string[];
   // two-group data: events and non-events (OR) or events and times (IRR), groups 1 and 2; single groups: x, m
   a: number[]; b: number[]; c: number[]; d: number[];
-  yi: number[]; vi: number[];
+  yi: number[]; vi: number[]; slab: string[];
 }
 
 const sumOf = (a: readonly number[]): number => a.reduce((s, x) => s + x, 0);
@@ -258,6 +261,7 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
   return {
     kInput: k, idx,
     k: idx.length, X: idx.map((i) => info.x[i]!), names: info.names, a: pick(a), b: pick(b), c: pick(c), d: pick(d),
+    slab: idx.filter((i) => Number.isFinite(esc.yi[i]!)).map((i) => String(i + 1)),
     yi: esc.yi.filter((_, i) => keep[i] && Number.isFinite(esc.yi[i]!)), vi: esc.vi.filter((_, i) => keep[i] && Number.isFinite(esc.yi[i]!)),
     warnings, info,
   };
@@ -358,6 +362,8 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   if ((measure === "RR" || measure === "RD") && (type === "CM.EL" || type === "CM.AL")) throw new RangeError("Cannot use this measure with model='CM.EL' or model='CM.AL'.");
   const method = options.method ?? "ML";
   if (method !== "ML" && method !== "EE") throw new RangeError("Unknown 'method' specified (ML or EE).");
+  checkChoice("rmaGlmm", "test", options.test, ["z", "t"]);
+  checkChoice("rmaGlmm", "to", options.to, ["only0", "all", "if0all", "none"]);
   const level = metaforLevel(options.level ?? 95), test = options.test ?? "z";
   const coding = options.coding ?? 0.5;
   // metafor's codings only (1.35.1: other numbers were taken)
@@ -558,7 +564,7 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   const AIC = -2 * ll + 2 * nPar;
   const fitStats: RmaGlmmFitStats = { ll, dev: devGiven ?? -2 * (ll - llSat), AIC, BIC: -2 * ll + nPar * Math.log(n), AICc: AIC + (2 * nPar * (nPar + 1)) / Math.max(n - nPar - 1, 1) };
   const res: RmaGlmmResult = {
-    model: "rma.glmm", type, measure, method, names, beta, se, zval, pval, "ci.lb": beta.map((b, i) => b - crit * se[i]!), "ci.ub": beta.map((b, i) => b + crit * se[i]!), vb,
+    model: "rma.glmm", type, measure, method, slab: P.slab, names, beta, se, zval, pval, "ci.lb": beta.map((b, i) => b - crit * se[i]!), "ci.ub": beta.map((b, i) => b + crit * se[i]!), vb,
     tau2, sigma2, "QE.Wld": QEW, "QEp.Wld": QEdf > 0 ? (pchisq(QEW, QEdf, { lowerTail: false }) as number) : NaN, "QE.LRT": QELRT, "QEp.LRT": QEdf > 0 ? (pchisq(QELRT, QEdf, { lowerTail: false }) as number) : NaN, QEdf,
     QM, QMp, QMdf: [m, test === "t" ? df : NaN], btt: btt.map((j) => j + 1), I2, H2, k: kAll, p, test, level, "fit.stats": fitStats, yi: P.yi, vi: P.vi, warnings,
   };
@@ -627,9 +633,25 @@ function fitCmEl(P: Prepared, method: "ML" | "EE") {
     for (let i = 0; i < k; i++) s += logIntegrated(T[i]!, eta(par, i), tau);
     return -s;
   };
-  const start = [...ee.beta, 0.3];
-  const o = unreported(() => optim(start, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } }));
-  let par = o.par.slice();
+  const bfgs = (from: number[]) => unreported(() => optim(from, negll, { method: "BFGS", control: { reltol: 1e-14, maxit: 1000 } }));
+  let par = bfgs([...ee.beta, 0.3]).par.slice();
+  // one run can leave the maximum far behind (a long first step to a huge tau, where the likelihood is flat: tau2 1681
+  // instead of 7 on sparse tables), so the likelihood is also maximised from the best beta at each tau of a grid, and
+  // the best point is kept
+  let best = negll(par), from: number[] | undefined, fromValue = Infinity;
+  for (const tau of [0.1, 0.5, 1, 2, 4, 8]) {
+    const at = unreported(() => optim(ee.beta, (bb) => negll([...bb, tau]), { method: "BFGS", control: { reltol: 1e-10, maxit: 200 } }));
+    if (at.value < fromValue) { fromValue = at.value; from = [...at.par, tau]; }
+  }
+  // (only when the grid does better than the first run, whose result is otherwise kept as it is)
+  if (from !== undefined && fromValue < best - 1e-8 * Math.max(1, Math.abs(best))) {
+    const again = bfgs(from).par.slice(), v = negll(again);
+    if (v < best) { par = again; best = v; }
+    if (fromValue < best) par = from;
+  } else if (from !== undefined && Math.abs(par[p]!) > 8) {
+    const again = bfgs(from).par.slice(), v = negll(again);
+    if (v < best) par = again;
+  }
   // compare with tau = 0 (the boundary)
   const atZero = [...ee.beta, 0];
   if (negll(atZero) <= negll(par)) par = atZero;

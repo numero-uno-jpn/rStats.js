@@ -19,8 +19,14 @@ const LM_RSTANDARD_KEYS = ["type"] as const;
 
 const EPS = 2 ** -52;
 
+/** A glm fit has its own measures: on the working scale the lm formulas gave NaN */
+export function checkLmFit(fit: LmResult): void {
+  if ((fit as { priorWeights?: unknown }).priorWeights !== undefined) throw new TypeError("This function is for an lm fit; for a glm fit use the glm functions (glmHatvalues, glmCooksDistance, ...)");
+}
+
 /** The leverages and the weighted residuals of the rows of non-zero weight, in order */
 function influenceRows(fit: LmResult): { h: number[]; r: number[]; e: number[] } {
+  checkLmFit(fit);
   const q = fit.qr;
   const m = q.qr.length;
   let hq: number[] = new Array<number>(m).fill(0);

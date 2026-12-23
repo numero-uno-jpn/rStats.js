@@ -5,6 +5,7 @@
 // experiments/meta127-log.md (experiment 1 onwards). No R or package source was read.
 
 // generated: na-normalize.mjs (import)
+import { checkChoice } from "../internal/choice.js";
 import { naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -198,6 +199,8 @@ const sum = (a: readonly number[]): number => { let s = 0; for (const x of a) s 
 
 /** The tables, the corrections in pairs, the study estimates (first values) and the kept tables (second values). */
 function prepare(measure: RmaMhMeasure | "PETO", options: RmaMhOptions) {
+  checkChoice("rmaMh", "measure", measure, ["OR", "RR", "RD", "IRR", "IRD", "PETO"]);
+  for (const t of Array.isArray(options.to) ? options.to : [options.to]) checkChoice("rmaMh", "to", t, ["only0", "all", "if0all", "none"]);
   const warnings: string[] = [];
   const add = pair(options.add as number | readonly number[] | undefined, 0.5, 0);
   const to = pair<RmaCorrectionTo>(options.to as RmaCorrectionTo | readonly RmaCorrectionTo[] | undefined, "only0", "none");
@@ -545,10 +548,17 @@ function stepFits(fit: RmaMhResult, subsets: number[][]): RmaMhResult[] {
     const sub: Record<string, unknown> = { ...o };
     for (const key of TABLE_KEYS) {
       const v = o[key];
-      if (Array.isArray(v)) sub[key] = rows.map((i) => (v as unknown[])[i]);
+      if (Array.isArray(v) || ArrayBuffer.isView(v)) sub[key] = rows.map((i) => (v as unknown as unknown[])[i]);
     }
     sub.slab = rows.map((i) => fit.slab[i]);
-    return fit.model === "rma.peto" ? rmaPeto(sub as RmaPetoOptions) : rmaMh(sub as RmaMhOptions);
+    // a step that the method cannot pool (no events in any of its tables): NaN, as the steps of rmaMh without events
+    try {
+      return fit.model === "rma.peto" ? rmaPeto(sub as RmaPetoOptions) : rmaMh(sub as RmaMhOptions);
+    } catch (e) {
+      if (!(e instanceof RangeError && /never occurred|k = 0/.test(e.message))) throw e;
+      const nan = Object.fromEntries(["beta", "se", "zval", "pval", "ci.lb", "ci.ub", "QE", "QEp", "I2", "H2"].map((key) => [key, NaN]));
+      return nan as unknown as RmaMhResult;
+    }
   });
 }
 

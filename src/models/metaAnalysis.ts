@@ -4,6 +4,7 @@
 // likelihood, and moment equations; no R or package implementation is used.
 
 // generated: na-normalize.mjs (import)
+import { checkChoice } from "../internal/choice.js";
 import { lm, type LmResult } from "./lm.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
@@ -656,6 +657,13 @@ function sjCrudeStart(y: readonly number[]): number {
     mean = y.reduce((s, z) => s + z, 0) / k;
   return y.reduce((s, z) => s + (z - mean) * (z - mean), 0) / k;
 }
+/**
+ * Internal: a key of rma's control under which a fit keeps the last iterate instead of the error of an iteration that
+ * did not converge (metagen's and metaSubgroup's fits to the maximum, whose threshold may be below the rounding of the
+ * score, as on effects near 1e15)
+ */
+export const LAST_ITERATE: unique symbol = Symbol("lastIterate");
+
 function tauEstimate(
   y: number[],
   v: number[],
@@ -720,6 +728,7 @@ function tauEstimate(
     return Math.max(0, root(qMedian, 0, hi, control.tol ?? 1e-14));
   }
   let tau2 = Math.max(0, control.tau2Init ?? he);
+  let change = 0;
   const maxiter = control.maxiter ?? 100,
     threshold = control.threshold ?? 1e-5,
     stepadj = control.stepadj ?? 1;
@@ -741,9 +750,13 @@ function tauEstimate(
     }
     const next = Math.max(0, tau2 + step);
     if (!Number.isFinite(next)) return tau2;
-    if (Math.abs(next - tau2) < threshold) return next;
+    change = Math.abs(next - tau2);
+    if (change < threshold) return next;
     tau2 = next;
   }
+  // out of iterations: metafor's error. (A change at the rounding level of tau2 is convergence too: a threshold below
+  // it can never be met. The meta functions' own fits keep the last iterate, LAST_ITERATE)
+  if (change > 1e-10 * tau2 && !(control as { [LAST_ITERATE]?: boolean })[LAST_ITERATE]) throw new Error("Fisher scoring algorithm did not converge. Increase control.maxiter or control.threshold, or use another method.");
   return tau2;
 }
 function independentColumnIndices(allRows: number[][]): number[] {
@@ -819,6 +832,8 @@ export function buildDesign(
       info: formulaModelInfo(parsed, d, data),
       dropped: keep.length < rows[0]!.length,
     };
+  } else if (ArrayBuffer.isView(mods)) {
+    return buildDesign(k, Array.from(mods as unknown as ArrayLike<number>), intercept, data, dropFirst);
   } else if (mods === undefined) {
     rows = Array.from({ length: k }, () => []);
   } else if (Array.isArray(mods)) {
@@ -983,6 +998,8 @@ function hedgesCorrection(df: number): number {
 export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcResult {
   checkOptions(options, ESCALC_KEYS, "escalc"); // generated: option-keys.mjs
   options = naOptions(options, ["ai", "bi", "ci", "di", "m1i", "sd1i", "n1i", "m2i", "sd2i", "n2i", "ri", "ni", "x1i", "t1i", "x2i", "t2i", "xi", "mi", "ti"]); // generated: na-normalize.mjs
+  checkChoice("escalc", "measure", measure, ["RR", "OR", "RD", "PETO", "MD", "SMD", "ZCOR", "IRR", "IRD", "PLO", "PLN", "PR", "IRLN"]);
+  checkChoice("escalc", "to", options.to, ["only0", "all", "if0all", "none"]);
   const warnings: string[] = [];
   const get = (key: keyof EscalcOptions): number[] | undefined =>
     options[key] === undefined ? undefined : Array.from(options[key] as readonly number[]);
@@ -1009,6 +1026,9 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
     // the tables given as ai, ci, n1i and n2i (bi = n1i - ai, di = n2i - ci)
     const ai = Array.from(options.ai, Number),
       ci = Array.from(options.ci, Number);
+    // metafor's message
+    if (ai.some((a, i) => a > Number(options.n1i![i])) || ci.some((c, i) => c > Number(options.n2i![i])))
+      throw new RangeError("One or more event counts are larger than the corresponding group sizes.");
     const { n1i: _n1, n2i: _n2, ...rest } = options;
     void _n1;
     void _n2;
@@ -1023,6 +1043,8 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
   if (data.some((x) => x === undefined)) throw new TypeError(`missing required arguments for measure ${measure}`);
   const n = data[0]!.length;
   if (data.some((x) => x!.length !== n)) throw new RangeError("variable lengths differ");
+  // a negative count gives a negative variance (metafor's message)
+  if (keys[measure][0] === "ai" && data.some((x) => x!.some((z) => z < 0))) throw new RangeError("One or more counts are negative.");
   const yi: number[] = [],
     vi: number[] = [];
   let infinite = false;
@@ -1133,6 +1155,12 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
         y = NaN;
         v = NaN;
       }
+    }
+    // MD, SMD and ZCOR: +-Inf recoded to NA too (an sd of 0, a correlation of +-1), as metafor
+    if (Math.abs(y) === Infinity || Math.abs(v) === Infinity) {
+      infinite = true;
+      y = NaN;
+      v = NaN;
     }
     yi.push(y);
     vi.push(v);
@@ -1585,8 +1613,9 @@ export function confintRma(
     alpha = 1 - level / 100;
   if (type !== "QP" && type !== "PL" && type !== "GENQ" && type !== "HT")
     throw new RangeError("type must be 'QP', 'GENQ', 'PL' or 'HT'");
+  // an equal-effects model has no tau^2 to give an interval of (metafor's error, whatever the type)
+  if (object.method === "EE" || object.method === "FE") throw new RangeError("Model does not contain a random-effects component.");
   if (type === "HT") {
-    if (object.method === "EE" || object.method === "FE") throw new RangeError("Model does not contain a random-effects component.");
     if (object.mods[0]!.length !== 1)
       throw new RangeError("Method only applicable to models without moderators.");
   }
@@ -1724,6 +1753,7 @@ export function predictRma(
 } {
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs
+  checkChoice("predictRma", "predtype", options.predtype, ["default", "riley"]);
   const level = metaforLevel(options.level ?? object.level),
     alpha = 1 - level / 100,
     p = object.mods[0]!.length;
@@ -1745,7 +1775,7 @@ export function predictRma(
   }
   const beta = object.beta.rows.map((r) => r[0]!);
   const pred = rows.map((r) => dot(r, beta));
-  const se = rows.map((r) => Math.sqrt(Math.max(0, dot(r, matVec(object.covariance, r)))));
+  const se = predictionSe(object, rows);
   const crit = object.test === "z" ? qnorm(1 - alpha / 2) : qt(1 - alpha / 2, object.k - p);
   // Riley's t on k - p - 1 df, at least 1, as metafor (1.34.1, BUG-meta-12: NaN limits with k - p - 1 = 0)
   const piCrit = options.predtype === "riley" ? qt(1 - alpha / 2, Math.max(1, object.k - p - 1)) : crit;
@@ -1759,6 +1789,29 @@ export function predictRma(
     "pi.ub": scalar(pred.map((z, i) => z + piCrit * piScale[i]!)),
     warnings: object.warnings.slice(),
   }, [object]);
+}
+
+/**
+ * The standard errors x' V x of predictions at the rows x. With a moderator whose values share a large common value
+ * (years, dates) the terms of the coefficients' covariance V cancel, so the model is refitted on the moderators less
+ * their means and x shifted alike, which leaves the prediction as it is.
+ */
+function predictionSe(object: RmaResult, rows: number[][]): number[] {
+  const X = object.mods, p = X[0]!.length, k = X.length;
+  const icol = Array.from({ length: p }, (_, j) => j).find((j) => X.every((r) => r[j] === 1));
+  const centre = Array.from({ length: p }, (_, j) => (j === icol ? 0 : X.reduce((s, r) => s + r[j]! / k, 0)));
+  const shifted = icol !== undefined && centre.some((m, j) => Math.abs(m) > 1000 * maxOf(X.map((r) => Math.abs(r[j]! - m))));
+  const scale = extremeEffectScale(object.yi, object.vi.map(Math.sqrt));
+  if (!shifted || scale !== 1) return rows.map((r) => Math.sqrt(Math.max(0, dot(r, matVec(object.covariance, r)))));
+  const Z = X.map((r) => r.map((v, j) => v - centre[j]!));
+  const base = weightedFit(object.yi, object.vi, Z, object.tau2);
+  const cov = object.weights === null ? base.cov : userWeightedFit(object.yi, object.vi, Z, object.tau2, object.weights).cov;
+  const kh = object.test === "knha" && k > p ? base.qe / (k - p) : 1;
+  // (x0 less the means times the intercept's entry of x0: a row of newmods has 1 there)
+  return rows.map((r) => {
+    const z = r.map((v, j) => v - centre[j]! * r[icol!]!);
+    return Math.sqrt(Math.max(0, kh * dot(z, matVec(cov, z))));
+  });
 }
 
 /** Tests for funnel-plot asymmetry using a regression model. Equivalent to `metafor::regtest()` in R.
@@ -1806,6 +1859,7 @@ export function regtest(
   maybeOptions = naOptions(maybeOptions, ["ni"]); // generated: na-normalize.mjs
   const isFit = typeof x === "object" && "beta" in x;
   const options = ((isFit ? viOrOptions : maybeOptions) as RegtestOptions | undefined) ?? {};
+  checkChoice("regtest", "model", options.model, ["rma", "lm"]);
   const model = options.model ?? "rma",
     predictor = options.predictor ?? "sei",
     level = metaforLevel(options.level ?? 95);
@@ -1867,6 +1921,9 @@ export function regtest(
     const weights = isFit ? ((x as RmaResult).weights ?? undefined) : undefined;
     const mods = fitMods.map((r, i) => [...r, z[i]!]);
     fitted = unreported(() => rma(y, v, { method, mods, intercept: fitIntercept, test, ...(weights ? { weights } : {}) }));
+    // a predictor that the model's columns already give is dropped, and there is no test of it (metafor's error)
+    if (fitted.beta.rows.length < (fitIntercept ? 1 : 0) + mods[0]!.length)
+      throw new RangeError("regtest: the model matrix is no longer of full rank after adding the predictor, which cannot be tested");
     est = fitted.beta.rows[0]![0]!;
     se = Array.isArray(fitted.se) ? fitted.se[0]! : fitted.se;
     // the predictor's coefficient: the last one

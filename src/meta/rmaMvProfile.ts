@@ -223,7 +223,16 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
       ub = est >= upper || fu >= 0 ? upper : uniroot(f, est, upper, { tol: 1e-10, fLower: crit, fUpper: fu });
     } else {
       // above: widen by doubling until the profile drops below the cut
-      let hi = Math.max(est * 2, est + 1e-6 * Math.max(1, Math.abs(est)), Number.MIN_VALUE), fh = f(hi);
+      // the first step above an estimate near 0 is on the scale of the sampling variances (an absolute 1e-6 was far
+      // above the bound for tiny variances, and the root's tolerance with it)
+      let vbar = 1;
+      if (group === "sigma2" || group === "tau2" || group === "gamma2") {
+        const m = rmaMvModel(fit);
+        vbar = 0;
+        for (let i = 0; i < m.k; i++) vbar += (m.V[i * m.k + i]! * m.scale ** 2) / m.k;
+      }
+      const step = vbar > 0 && vbar < 1e-6 ? Math.max(vbar, Math.abs(est)) : Math.max(1, Math.abs(est));
+      let hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), fh = f(hi);
       for (let i = 0; i < 200 && fh > 0; i++) { hi *= 2; fh = f(hi); }
       ub = fh > 0 ? Infinity : uniroot(f, est, hi, { tol: 1e-10 * Math.max(Math.abs(est), Math.abs(hi) * 1e-6), fLower: crit, fUpper: fh });
     }

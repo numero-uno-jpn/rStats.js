@@ -6,6 +6,7 @@
 // source was read. The components are maximised to the optimum (metafor's nlminb stops near it, 1e-5 relative).
 
 // generated: na-normalize.mjs (import)
+import { checkChoice } from "../internal/choice.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
@@ -1059,6 +1060,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const level = metaforLevel(options.level ?? 95);
   if (!(level > 0 && level < 100)) throw new RangeError("level must be between 0 and 100");
   const dfsOpt = options.dfs ?? "residual";
+  checkChoice("rmaMv", "test", options.test, ["z", "t"]);
+  checkChoice("rmaMv", "dfs", typeof dfsOpt === "string" ? dfsOpt : undefined, ["residual", "contain"]);
   const test = dfsOpt === "contain" || Array.isArray(dfsOpt) ? "t" : options.test ?? "z";
   const kAll = yi.length;
   const yAll = Array.from(yi, Number);

@@ -416,7 +416,9 @@ export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly 
   if (inputs !== undefined) for (const [name, v] of Object.entries(inputs)) for (let i = 0; i < te.length; i++) if (Number.isNaN(v[i]!)) u.drop(i, "missing", name);
   for (let i = 0; i < te.length; i++) {
     if (u.has(i)) continue;
-    if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
+    // a standard error given as 0 (metagen puts NaN in its place in the result) is a value, not a missing one
+    if (inputs?.seTE !== undefined && inputs.seTE[i] === 0) u.drop(i, "invalidValue", "seTE");
+    else if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
     else if (!Number.isFinite(te[i]!)) u.drop(i, "nonFinite", "TE");
     const s = se[i];
     if (s === undefined || Number.isNaN(s)) u.drop(i, "missing", "seTE");

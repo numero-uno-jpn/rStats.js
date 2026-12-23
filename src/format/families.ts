@@ -722,14 +722,16 @@ function metaSummary(x: Obj, ctx: Ctx): Block[] {
   const head: Block[] = [];
   if (num0(x.k)) head.push(line(msg("numberStudies", { k: ctx.num(x.k) })));
   const het = [x["tau2"],x["lower.tau2"],x["upper.tau2"],x["tau"],x["lower.tau"],x["upper.tau"],x["I2"],x["lower.I2"],x["upper.I2"],x["H"],x["lower.H"],x["upper.H"]];
-  if (het.every((v) => typeof v === "number" && Number.isFinite(v))) {
+  // the estimates are shown also when an interval is NaN (every meta-analysis of two studies)
+  if (["tau2", "tau", "I2", "H"].every((k) => typeof x[k] === "number" && Number.isFinite(x[k])) && het.every((v) => typeof v === "number")) {
+    const ci = (lo: number, hi: number, scale = 1, unit = ""): string => (Number.isNaN(lo) && Number.isNaN(hi) ? "" : `[${ctx.num(scale * lo)}${unit}; ${ctx.num(scale * hi)}${unit}]`);
     head.push({type:"table",title:msg("heterogeneity"),columns:[{label:"estimate"},{label:"confInt"}],
       rowNames:[{label:"tau2"},{label:"tau"},{label:"I2"},{label:"H"}],
       cells:[
-        [ctx.num(x.tau2 as number),`[${ctx.num(x["lower.tau2"] as number)}; ${ctx.num(x["upper.tau2"] as number)}]`],
-        [ctx.num(x.tau as number),`[${ctx.num(x["lower.tau"] as number)}; ${ctx.num(x["upper.tau"] as number)}]`],
-        [`${ctx.num(100*(x.I2 as number))}%`,`[${ctx.num(100*(x["lower.I2"] as number))}%; ${ctx.num(100*(x["upper.I2"] as number))}%]`],
-        [ctx.num(x.H as number),`[${ctx.num(x["lower.H"] as number)}; ${ctx.num(x["upper.H"] as number)}]`],
+        [ctx.num(x.tau2 as number),ci(x["lower.tau2"] as number, x["upper.tau2"] as number)],
+        [ctx.num(x.tau as number),ci(x["lower.tau"] as number, x["upper.tau"] as number)],
+        [`${ctx.num(100*(x.I2 as number))}%`,ci(x["lower.I2"] as number, x["upper.I2"] as number, 100, "%")],
+        [ctx.num(x.H as number),ci(x["lower.H"] as number, x["upper.H"] as number)],
       ]});
   }
   if ([x["Q"],x["df.Q"],x["pval.Q"]].every((v) => typeof v === "number" && Number.isFinite(v))) {

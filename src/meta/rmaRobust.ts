@@ -158,6 +158,8 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
   }
   if (cluster.length !== k) throw new RangeError(`Length of variable specified via 'cluster' (${cluster.length}) does not match length of data (${k}).`);
   const p = X[0]!.length;
+  // metafor's message: missing labels would form one cluster of their own
+  if (cluster.some((v) => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v)))) throw new RangeError("No missing values allowed in 'cluster' variable.");
   const ids = cluster.map((v) => (typeof v === "number" ? levelText(v) : String(v)));
   const groups = new Map<string, number[]>();
   ids.forEach((g, i) => { const l = groups.get(g); if (l) l.push(i); else groups.set(g, [i]); });

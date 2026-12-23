@@ -22,7 +22,7 @@ import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
 import { pf } from "../distributions/f.js";
 import type { LmResult } from "./lm.js";
-import { lmCooksDistanceRows } from "./lmInfluence.js";
+import { lmCooksDistanceRows, checkLmFit } from "./lmInfluence.js";
 import {
   familyOf,
   glmCooksDistanceRows,
@@ -68,6 +68,7 @@ function qRows(qr: QR | undefined, rank: number): number[][] {
 }
 
 function lmBase(fit: LmResult): InfluenceBase {
+  checkLmFit(fit);
   const w = fit.weights;
   const Q = qRows(fit.qr, fit.rank);
   const h: number[] = [], r: number[] = [], qrRow: number[] = [];
@@ -97,6 +98,7 @@ function zeroTiny(r: number[], rank: number): number[] {
 }
 
 function glmBase(given: GlmResult): InfluenceBase {
+  if ((given as { priorWeights?: unknown }).priorWeights === undefined) throw new TypeError("This function is for a glm fit; for an lm fit use the lm functions (lmInfluence, lmCooksDistance, ...)");
   // on the scaled fit (scaledView): every measure but dfbeta has no units; dfbeta is scaled back by 2^k
   const { fit, k } = scaledView(given);
   const Q = qRows(fit.qr, fit.rank);

@@ -4,6 +4,7 @@
 // intervals estimate +- z_{(1 + level) / 2} se, the weights in percent, the pooled estimates as diamonds, the pseudo
 // confidence region estimate +- z se of a funnel plot.
 // generated: na-normalize.mjs (import)
+import { usageOf } from "../internal/dataUsage.js";
 import { naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import type { MetaResult } from "../meta/metagen.js";
@@ -612,7 +613,14 @@ export function baujatPlotData(fit: RmaMhResult | RmaResult) {
     void [_a, _b, _c, _d, _n1, _n2, _x1, _t1, _x2, _t2, _s];
     const person = t.measure === "IRR" || t.measure === "IRD";
     const clean: RmaMhOptions = person ? { ...rest, x1i: drop(t.a), t1i: drop(t.b), x2i: drop(t.c), t2i: drop(t.d) } : { ...rest, ai: drop(t.a), bi: drop(t.b), ci: drop(t.c), di: drop(t.d) };
-    const g = unreported(() => (fit.model === "rma.mh" ? rmaMh(clean) : rmaPeto(clean)));
+    // a refit that the method cannot pool (no events in any of its tables) has no estimate
+    let g: { beta: number; se: number };
+    try {
+      g = unreported(() => (fit.model === "rma.mh" ? rmaMh(clean) : rmaPeto(clean)));
+    } catch (e) {
+      if (!(e instanceof RangeError && /never occurred|k = 0/.test(e.message))) throw e;
+      g = { beta: NaN, se: NaN };
+    }
     studies.push({ x: (yi[i]! - fit.beta) ** 2 / vi[i]!, y: (fit.beta - g.beta) ** 2 / g.se ** 2, id: i + 1, label: fit.slab[i] ?? String(i + 1) });
   }
   return {
@@ -712,7 +720,25 @@ function forestMetafor(fit: RmaMhResult | RmaMvResult | RmaGlmmResult, options: 
     }
     est = g.beta[0]!; lo = g["ci.lb"][0]!; hi = g["ci.ub"][0]!;
   }
-  const labels = options.labels ?? te.map((_, i) => `Study ${i + 1}`);
+  // the studies of te by their number in the input (from 0) and their labels: those of the fit (slab), else their
+  // numbers, so that a study left out does not renumber the others
+  const kAll = usageOf(fit)?.nInput ?? te.length;
+  let rows: number[], own: string[];
+  if (fit.model === "rma.mh" || fit.model === "rma.peto") {
+    rows = fit["yi.f"].map((y, i) => (Number.isFinite(y) ? i : -1)).filter((i) => i >= 0);
+    const given = rmaTablesOf(fit)!.options.slab !== undefined;
+    own = rows.map((i) => (given ? fit.slab[i]! : `Study ${i + 1}`));
+  } else if (fit.model === "rma.mv") {
+    const given = rmaMvModel(fit).options.slab !== undefined;
+    rows = given ? te.map((_, i) => i) : fit.slab.map((x) => Number(x) - 1);
+    own = fit.slab.map((x) => (given ? x : `Study ${x}`));
+  } else {
+    rows = (fit as RmaGlmmResult).slab.map((x) => Number(x) - 1);
+    own = rows.map((i) => `Study ${i + 1}`);
+  }
+  // (labels for every study of the input, or for those shown)
+  const all = options.labels !== undefined && options.labels.length !== te.length && options.labels.length === kAll && fit.model !== "rma.mv";
+  const labels = options.labels === undefined ? own : all ? rows.map((i) => options.labels![i]!) : options.labels;
   if (labels.length !== te.length) throw new RangeError("'labels' must have one label per study");
   const k = te.length;
   const total = w.reduce((s2, v) => s2 + v, 0);

@@ -92,6 +92,8 @@ export function vcalc(vi: readonly number[], options: VcalcOptions): VcalcResult
   const txt = (x: readonly (number | string)[] | undefined, name: string): string[] | undefined => {
     if (x === undefined) return undefined;
     if (x.length !== k) throw new RangeError(`Length of variable '${name}' (${x.length}) does not match the length of 'vi' (${k}).`);
+    // metafor's message: missing labels would be taken as one common label, their estimates as dependent
+    if (x.some((v) => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v)))) throw new RangeError(`No missing values allowed in '${name}' variable.`);
     return x.map((v) => (typeof v === "number" ? levelText(v) : String(v)));
   };
   const cl = txt(options.cluster, "cluster")!;

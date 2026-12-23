@@ -1,0 +1,110 @@
+8.5.0 5.2.1 3.7.0 
+
+==  incomplete 
+ERROR: Study 'm' has a wrong number of comparisons.
+  Please provide data for all treatment comparisons (two-arm: 1; three-arm: 3; four-arm: 6, ...). 
+
+==  dup 
+ERROR: Study 'm' has a wrong number of comparisons.
+  Please provide data for all treatment comparisons (two-arm: 1; three-arm: 3; four-arm: 6, ...). 
+
+==  nan third 
+ERROR: object 'allstudies' not found 
+
+==  seinf 
+ERROR: system is computationally singular: reciprocal condition number = 4.96292e-18 
+
+==  discomb multi 
+net 0.1001923 4.926966 2 0.03082013 0.2751402 
+WARNING: No treatment contains the component separator '+'. 
+disc 0.1001923 4.926966 2 
+[1] -0.03082013 -1.69596772
+[1] 0.2751402 0.3416782
+
+==  discomb multi 2 
+WARNING: No treatment contains the component separator '+'. 
+disc 0.4430393 27.78871 3 
+[1] 0.4415560 0.4520694
+
+==  netrank case 
+
+==  Desirable 
+          A           B           C 
+0.005342263 0.563900661 0.930757076 
+
+==  good 
+          A           B           C 
+0.005342263 0.563900661 0.930757076 
+
+==  des 
+          A           B           C 
+0.005342263 0.563900661 0.930757076 
+
+==  xyz 
+ERROR: error in evaluating the argument 'x' in selecting a method for function 'print': Argument 'res' must be "desirable" or "undesirable". 
+
+==  pairwise RD 
+  studlab treat1 treat2 TE seTE event1 n1 event2 n2 incr1 incr2
+1       1      A      B NA  NaN     12 10      3 10     0     0
+
+==  confint EE 
+ERROR: error in evaluating the argument 'x' in selecting a method for function 'print': Model does not contain a random-effects component. 
+
+==  confint FE PL 
+ERROR: error in evaluating the argument 'x' in selecting a method for function 'print': Model does not contain a random-effects component. 
+
+==  metareg level 
+level 0.01 -0.06815046 0.7614943 -0.06815046 
+
+==  glmm seq 
+-0.9091222 -1.365737 NA 
+     [,1]         [,2]                 [,3]                [,4]                  [,5] [,6]               [,7]               
+[1,] "Omitting 1" "-0.977559204559527" "-2.73835959323499" "0.783241184115941"   NA   "2.98615462644146" "0.931363196613473"
+[2,] "Omitting 2" "-1.22271762439077"  "-3.25035906505169" "0.804923816270145"   NA   "3.83674217288788" "0.918080121045665"
+[3,] "Omitting 3" "-1.85572844786006"  "-3.67561699330946" "-0.0358399024106488" NA   "2.9686651518769"  "0.91967771949338" 
+[4,] "Omitting 4" "-0.815739764441886" "-2.42178329018874" "0.79030376130497"    NA   "2.36242726106341" "0.903673494021116"
+[5,] "Omitting 5" "-1.94878248190088"  "-2.24335169401006" "-1.6542132697917"    NA   "2.26333195221052" "0.924965924209829"
+     [,1]             [,2]                [,3]                [,4]                 [,5] [,6]               [,7]               
+[1,] "Adding 1 (k=1)" "-2.94443897916609" "-4.95531879758058" "-0.933559160751595" NA   NA                 NA                 
+[2,] "Adding 2 (k=2)" "-2.19722457733622" "-3.04065878525732" "-1.35379036941511"  NA   "0"                "0"                
+[3,] "Adding 3 (k=3)" "-1.41389122348123" "-3.12008967687594" "0.29230722991349"   NA   "1.8812353407869"  "0.917957870271785"
+[4,] "Adding 4 (k=4)" "-1.94878248190088" "-2.24335169401006" "-1.6542132697917"   NA   "2.26333195221052" "0.924965924209829"
+[5,] "Adding 5 (k=5)" "-1.36573743743718" "-3.00034568871697" "0.2688708138426"    NA   "3.09220539631889" "0.920679866525683"
+     [,1]             [,2]                 [,3]                [,4]                
+[1,] "Adding 1 (k=1)" "-2.94443897916609"  "-4.95531879758058" "-0.933559160751595"
+[2,] "Adding 2 (k=2)" "-2.1972245773362"   "-3.04065870783802" "-1.35379044683438" 
+[3,] "Adding 3 (k=3)" "-0.720546154702192" "-1.11881478542852" "-0.322277523975866"
+[4,] "Adding 4 (k=4)" "-1.24521576285998"  "-1.60603840212548" "-0.884393123594491"
+[5,] "Adding 5 (k=5)" "-0.909122242395543" "-1.21933809142525" "-0.598906393365836"
+
+==  glmm single 
+-25.75176 -25.75176 52998.33 52998.33 GLMM 
+
+==  vcalc NA 
+ERROR: error in evaluating the argument 'x' in selecting a method for function 'print': No missing values allowed in 'cluster' variable. 
+
+==  robust NA 
+ERROR: No missing values allowed in 'cluster' variable. 
+
+==  rma maxiter 
+ERROR: Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies. 
+
+==  escalc neg 
+ERROR: error in evaluating the argument 'x' in selecting a method for function 'print': One or more event counts are larger than the corresponding group sizes. 
+
+==  escalc SMD0 
+WARNING: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+
+  yi vi 
+1 NA NA 
+
+
+==  escalc ZCOR1 
+WARNING: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+
+  yi vi 
+1 NA NA 
+
+
+==  regtest dup 
+ERROR: error in evaluating the argument 'x' in selecting a method for function 'print': Model matrix no longer of full rank after addition of predictor. Cannot fit model. 
