@@ -301,6 +301,17 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
     const f = (x: number): number => above(full(x).ll);
     // the curve followed from the points known is never above the profile: where it is above the cut, so is the profile
     const costly = isCostly(fit), cheap = costly ? (x: number): number => above(beside(x).ll) : f;
+    // the end `out` doubled until the profile is below the cut there; a profile that no longer changes has reached its value at
+    // infinity (a spatial range)
+    const widen = (inside: number, high: number, out: number, low: number): { inside: number; high: number; out: number; low: number } => {
+      for (let i = 0, level = 0; i < 200 && low > 0 && level < 6; i++) {
+        inside = out; high = low; out *= 2; low = cheap(out);
+        level = costly && low > 1e-3 && i > 10 && Math.abs(low - high) < 1e-8 ? level + 1 : 0;
+        // (nor does that of a range below the least distance: also far beyond)
+        if (level === 6 && !(Math.abs(cheap(out * 2 ** 40) - low) < 1e-6)) level = 0;
+      }
+      return { inside, high, out, low };
+    };
     // the root of f between `inside`, where the profile is `high` above the cut, and `out`, where it is `low` (below it): on the
     // curve followed, and kept if it is a root by the full search too. If the search finds a higher maximum there, the curve
     // goes on from that one
@@ -316,12 +327,15 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
         if (!(there > 0)) break;
         forget();
         a = x; fa = there; fb = cheap(b);
-        while (!bounded && b > est && fb > 0 && b < 1e300) { b *= 2; fb = cheap(b); }
-        if (fb >= 0) return b;
+        if (!bounded && b > est) {
+          const z = widen(a, fa, b, fb);
+          if (z.low > 0) return Infinity;
+          ({ inside: a, high: fa, out: b, low: fb } = z);
+        } else if (fb >= 0) return b;
       }
       let end = out, value = f(end);
       while (!bounded && end > est && value > 0 && end < 1e300) { end *= 2; value = f(end); }
-      return value >= 0 ? end : between(f, est, crit, end, value);
+      return value >= 0 ? (bounded || end < est ? end : Infinity) : between(f, est, crit, end, value);
     };
     // the bounds of the component: a variance [0, Inf); a correlation [-1, 1] (CAR [0, 1]); a spatial range [0, Inf)
     // (narrower beside correlations that are fixed: the values with which a correlation matrix exists)
@@ -346,13 +360,8 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
         for (let i = 0; i < m.k; i++) vbar += (m.V[i * m.k + i]! * m.scale ** 2) / m.k;
       }
       const step = vbar > 0 && vbar < 1e-6 ? Math.max(vbar, Math.abs(est)) : Math.max(1, Math.abs(est));
-      let from = est, before = crit, hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), fh = cheap(hi), level = 0;
-      // (a profile that no longer changes has reached its value at infinity: a spatial range)
-      for (let i = 0; i < 200 && fh > 0 && level < 6; i++) {
-        from = hi; before = fh; hi *= 2; fh = cheap(hi);
-        level = costly && fh > 1e-3 && hi > 1e3 * step && Math.abs(fh - before) < 1e-8 ? level + 1 : 0;
-      }
-      ub = fh > 0 ? Infinity : root(from, before, hi, fh, 1e-10 * Math.max(Math.abs(est), Math.abs(hi) * 1e-6));
+      const hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), z = widen(est, crit, hi, cheap(hi));
+      ub = z.low > 0 ? Infinity : root(z.inside, z.high, z.out, z.low, 1e-10 * Math.max(Math.abs(est), Math.abs(z.out) * 1e-6));
     }
     const name = `${group}${fit[group].length > 1 ? `.${index + 1}` : ""}`;
     const row: ConfintRmaMvResult["random"][number] = { component: name, estimate: est, "ci.lb": lb, "ci.ub": ub };
