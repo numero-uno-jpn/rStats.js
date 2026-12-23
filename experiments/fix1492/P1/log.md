@@ -40,6 +40,9 @@ Not changed, by the definition of the model or by R's rules:
 - z + I(z^2) with z at 45000: the square is dropped as aliased by R's rank rule (1e-7 of the column's norm, BUG-reg-8), as in lm
   (coefficient NaN, log-likelihood 5 lower). polr (R's rule 1e-11) keeps it at 45000 and drops it at 2.46e6.
 - polr's emmeans: standard errors to about 1e-5 at 2.46e6 (from the covariance in R's parameters; clm's is in the fit's).
-- clmm with a cell of weight 0 only: the column is kept and its mean has a huge standard error (seen, older, not in the items).
+- open (older, not in the items): clm, clmm and polr keep the column of a cell whose rows all have weight 0 (code 1 and NaN standard
+  errors for clm and clmm, a standard error of 1e8 for polr). R (weight0-cell.R, .txt): polr drops the column with its rank
+  message; clm and clmm keep it and stop with "Model failed to converge" (-1). Judging the columns on the rows of positive
+  weight was tried in the three and gave the fits without the rows; taken back, since no item asks for it.
 - Several local maxima with a scale model on 40 rows (seed 86): the origin found the lower one (-43.387), +2000 the higher (-42.516).
 - multinom (older remark): not looked at.
