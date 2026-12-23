@@ -5,8 +5,8 @@
 import { describe, expect, it } from "vitest";
 import { coxph, coxphResiduals, crr, survfit, survivalROC } from "../src/entries/tests.js";
 import type { DataFrame } from "../src/models/modelFrame.js";
-import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
-import type { Fields } from "./helpers/degenerate.js";
+import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { compareCall, type Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-tests-surv";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -76,7 +76,13 @@ const CALLS: Record<string, FuzzCall> = {
 
 const rv = (c: FuzzCase, k: string): number[] => nums((c.r.value as Record<string, unknown> | undefined)?.[k]);
 const at = (c: FuzzCase, f: string, l: string): boolean => c.factors?.[f] === l;
+/** R's record without the standard error of the restricted mean: everything else of the case agrees with R */
+const onlySeRmean = (c: FuzzCase): boolean => {
+  const { "se.rmean": _, ...value } = c.r.value as Record<string, unknown>;
+  return compareCall({ ...c.r, value }, () => CALLS.survfit!.call(c.input, camelOptions(c.opts))).length === 0;
+};
 const KNOWN: KnownFuzz[] = [
+  { fn: "survfit", when: (c) => c.r.error === undefined && c.opts.robust !== false && (c.opts.robust === true || nums(c.opts.weights ?? []).some((v) => !Number.isInteger(v))) && onlySeRmean(c), reason: "1.49.2: se(rmean) of a robust curve: R's stays Greenwood's with the case weights as counts, rStats.js gives the infinitesimal jackknife (test/helpers/survfitJackknife.ts)" },
   {
     fn: "survfit",
     when: (c) => c.r.error !== undefined && typeof c.opts.rmean === "number",

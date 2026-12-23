@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { rmst2, survfit } from "../src/index.js";
 import "./helpers/ignoreDataUsage.js";
+import { jackknifeSeRmean } from "./helpers/survfitJackknife.js";
 
 type AnyRecord = Record<string, any>;
 const readFixture = (name: string): AnyRecord =>
@@ -129,7 +130,20 @@ describe("survfit2 fixture", () => {
       if(expectedLower)vector(out.lower,expectedLower,"survfit2 #" + index + " lower");
       if(expectedUpper)vector(out.upper,expectedUpper,"survfit2 #" + index + " upper");
       const expectedTable=ref.table??e.table;
-      if(expectedTable)table(out.table,expectedTable,"survfit2 #" + index + " table");
+      // a robust curve (1.49.2): R's se(rmean) stays Greenwood's, rStats.js gives the jackknife (all else is R's)
+      const robustCurve=a.robust===true||(a.robust!==false&&fractional);
+      if(expectedTable&&robustCurve&&rmean!=="none"){
+        const w=weights??(a.time as string[]).map(()=>1), column=(expectedTable.colNames as string[]).indexOf("se(rmean)");
+        expect(column, `survfit2 #${index} se(rmean)`).toBeGreaterThanOrEqual(0);
+        const se=jackknifeSeRmean(v=>survfit((a.time as string[]).map(number),(a.status as string[]).map(number),
+          {...(a.group===undefined?{}:{group:a.group}),weights:v,robust:true,rmean,ctype:number(a.ctype??"1"),stype:number(a.stype??"1"),
+            ...(a.scale===undefined?{}:{scale:number(a.scale)})} as AnyRecord).rmean,w);
+        out.table.table.forEach((row:number[],g:number)=>{
+          if(!(Math.abs(row[column]!-se[g]!)<=1e-6*Math.max(1,se[g]!))) mismatches.push(`survfit2 #${index} se(rmean)[${g}]: jackknife ${se[g]}, received ${row[column]}`);
+        });
+        const replaced={...expectedTable,table:(expectedTable.table as string[][]).map((row,g)=>row.map((v,j)=>j===column?String(out.table.table[g]![column]):v))};
+        table(out.table,replaced,"survfit2 #" + index + " table");
+      } else if(expectedTable)table(out.table,expectedTable,"survfit2 #" + index + " table");
       } catch(error) {
         mismatches.push("survfit2 #" + index + ": " + (error instanceof Error ? error.message : String(error)));
       }
