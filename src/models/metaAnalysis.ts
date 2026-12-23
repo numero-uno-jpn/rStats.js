@@ -1385,6 +1385,8 @@ export function rma(
     if (!userWeights.some((z) => z > 0)) throw new RangeError("Model matrix is not full rank.");
   } else if (opts.method === "GENQ" || opts.method === "GENQM")
     throw new RangeError(`Must specify the 'weights' argument when method='${opts.method}'.`);
+  if (userWeights === null && (opts.method === "EE" || opts.method === "FE") && v.some((z) => z === 0))
+    throw new RangeError("rma: a sampling variance of 0 gives that study an infinite weight in an equal-effects model (give 'weights' or leave the study out)");
   const method = opts.method ?? "REML",
     test = opts.test ?? "z",
     level = metaforLevel(opts.level ?? 95),

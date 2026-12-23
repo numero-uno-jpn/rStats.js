@@ -6,3 +6,4 @@
 - 2 rmaMv N1: test/fix1492-meta2-mvsearch.test.ts, 3 of 3 failed before; smooth-coordinate BFGS starts, scoring again only from a higher point. ll -55.548 -> -53.314 (UN), -66.420 -> -65.762 (HCS), -65.866 -> -65.562 (HAR). UN 30x8 takes 9.3 s (6.4 s before).
 - N3 (null effect), confintRma of EE/FE, N4 (option strings): done by block D, re-run of the report's calls confirms. N10, N11: test/fix1492-meta2-labels.test.ts, 3 of 3 failed before; fixed.
 - F3 lm influence at tiny responses, F7 dfbetas flags: test/fix1492-surv2-influence.test.ts, 4 of 4 failed before; fixed.
+- F5 rma EE/FE with a zero variance: test/fix1492-meta2-zerov.test.ts, 2 failed before; an error.

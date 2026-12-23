@@ -6,3 +6,4 @@
 - netconnection, netposet: vectors / rows of unequal length gave numbers; now an error.
 - lmDffits, lmCovratio, lmDfbetas, lmRstudent, lmInfluence, lmInfluenceMeasures: a response near 1e-161 or below gave wrong digits, then NaN; now the values of the unscaled data.
 - lm/glmInfluenceMeasures: isInfluential.dfbetas was false where dfbetas is NaN; now null.
+- rma with method EE or FE and a zero sampling variance: all NaN, no warning; now a RangeError.
