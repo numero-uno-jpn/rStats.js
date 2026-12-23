@@ -52,6 +52,24 @@ describe("profiles and limits with a spatial range (F1)", () => {
   }, 60000);
 });
 
+describe("the two ends of a range, and a variance of 0", () => {
+  it("SPLIN beside DIAG: the largest range (equal effects), with the variances of the other term started away from 0", () => {
+    const y = [2.003, -0.662, 0.861, -1.016, -0.658, 0.072, 0.278, -0.867, -0.208, -0.324, 1.084], v = [0.101, 0.048, 0.099, 0.081, 0.064, 0.083, 0.104, 0.081, 0.115, 0.055, 0.117];
+    const x = [7.7, 5, 1, 5.4, 9.8, 9.2, 9.7, 4.8, 2.9, 9.9, 7.3], st = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4], lv = [0, 1, 0, 1, 2, 0, 2, 0, 1, 0, 1];
+    const o: RmaMvOptions = { random: ["~ x | reg", "~ lv | st"], struct: ["SPLIN", "DIAG"], tau2: 4.902666, data: { x, reg: st.map((i) => `r${i % 2}`), st: st.map((i) => `s${i}`), lv: lv.map((i) => `L${i}`) } };
+    const there = ll(rmaMv(y, v, { ...o, rho: 1e9, gamma2: [1.0576389, 0.4536665, 0] }));
+    // (it was -12.90817)
+    expect(there).toBeCloseTo(-12.879784, 5);
+    expect(ll(rmaMv(y, v, o))).toBeGreaterThan(there - 1e-6);
+  }, 60000);
+  it("SPEXP: a profile above the cut at infinity has the upper limit Infinity (not a number near 1e300)", () => {
+    const y = [0.704, 0.757, 0.045, -0.361, 0.181, 0.232, -0.483, -0.121, -0.833, -0.642], v = [0.03, 0.054, 0.07, 0.088, 0.058, 0.079, 0.027, 0.027, 0.058, 0.032];
+    const x = [7.9, 3.1, 9.6, 9.5, 2.9, 8.4, 5, 0.3, 4.7, 6.2], st = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4];
+    const o: RmaMvOptions = { random: ["~ x | reg", "~ 1 | st"], struct: "SPEXP", data: { x, reg: st.map((i) => `r${i % 2}`), st: st.map((i) => `s${i}`) } };
+    expect(confintRmaMv(rmaMv(y, v, o), { rho: 1 }).random[0]!["ci.ub"]).toBe(Infinity);
+  }, 60000);
+});
+
 describe("the maximum over a range beside another term (F5)", () => {
   const y = [-0.286, 0.284, -0.672, 0.465, 0.438, 0.815, 0.757, 0.492, 0.677, 0.066, -0.089, 0.68, 0.53, -0.389, 0.455, -0.419, 0.849, -0.865, 0.652, -0.042, 0.155, 0.669, 0.064, -0.035];
   const v = [0.034, 0.063, 0.033, 0.025, 0.073, 0.119, 0.083, 0.025, 0.063, 0.05, 0.04, 0.088, 0.114, 0.047, 0.087, 0.035, 0.056, 0.116, 0.11, 0.098, 0.06, 0.063, 0.061, 0.053];
