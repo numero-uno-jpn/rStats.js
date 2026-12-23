@@ -102,7 +102,7 @@ worth reporting; nothing drafted or decided yet
 | [R119](R119.md) | lmerTest | anova, contest (joint F of coefficients in very different units) |  |  |  |
 | [R120](R120.md) | geepack | anova.geeglm (std.err "jack", "j1s", "fij") |  |  |  |
 | [R121](R121.md) | MASS | rlm (wt.method = "inv", weights of 0) |  |  |  |
-| [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  |  |  |
+| [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  |  | D1518 |
 | [R124](R124.md) | interactions | sim_slopes (weighted fit) |  |  |  |
 | [R125](R125.md) | mcr | mcreg (Passing-Bablok, decimals) |  |  |  |
 | [R126](R126.md) | readxl | read_excel (escapes in formula text, quotes in a sheet name of range) |  |  |  |

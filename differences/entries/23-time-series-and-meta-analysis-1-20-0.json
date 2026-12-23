@@ -621,8 +621,8 @@
         "basis": "from the output: QE and tau2 without intercept unchanged by a shift of yi and equal to those of yi - mean(yi) (experiments/w147/w3/21-rema-shift.R)"
       },
       "reports": [
-          "R123"
-        ],
+        "R123"
+      ],
       "evidence": [
         "experiments/w147/w3/21-rema-shift.txt",
         "experiments/w147/w3/20-rema-outlier.txt",

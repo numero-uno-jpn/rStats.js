@@ -5718,7 +5718,9 @@
       "experiments/fix1492/r-reports-check15g.txt",
       "experiments/w147/w3/21-rema-shift.R"
     ],
-    "entries": [],
+    "entries": [
+      "D1518"
+    ],
     "summary": "without an intercept QE is not the weighted residual sum of squares: 5.1386 for 1.7376 with one moderator, 0 for 2.8286 with equal estimates; right only when the columns span a constant. tau2 (DL, REML, ML, PM, SJ) is affected as well: both are those of yi - mean(yi).",
     "response": "",
     "fixedIn": null,
