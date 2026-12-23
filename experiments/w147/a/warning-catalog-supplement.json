@@ -1359,7 +1359,7 @@
     },
     {
       "file": "src/models/lmer.ts",
-      "line": 945,
+      "line": 1154,
       "function": "lmerWithCriterion",
       "kind": "literal",
       "text": "REML with one residual degree of freedom",
@@ -1481,7 +1481,7 @@
     },
     {
       "file": "src/models/lmer.ts",
-      "line": 933,
+      "line": 1142,
       "function": "lmerWithCriterion",
       "kind": "literal",
       "text": "boundary (singular) fit: see help('isSingular')",

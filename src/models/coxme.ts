@@ -697,13 +697,15 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   // orthogonal basis of the covariates centred within the strata, as coxph's: the information squares what is left of a
   // column outside the others, and the search for the variances did not end. The likelihood is the same
   const design = p > 1 && hasFarColumn(f.x) ? stratumBasis(given, means.map((mu, j) => mu * scales[j]!)) : undefined;
-  if (design !== undefined && design.basis.aliased.size > 0) {
+  // (a single covariate of 1e8 with a range of 1e-5 is near its rounding, but no combination of the others: fitted as given)
+  const aliased = design !== undefined && design.basis.aliased.size > 0;
+  if (aliased && firstDependent(design.centred) !== undefined) {
     if (constantColumn >= 0) throw constantError(constantColumn);
     const [first] = design.basis.aliased;
     // (a covariate constant within the strata is no combination of the others, but as little estimable)
     throw design.centred.every((row) => Math.abs(row[first!]!) <= 1e-12 * design.sizes[first!]!) ? new RangeError(SINGULAR) : dependentError(first!);
   }
-  const inBasis = design !== undefined && design.smallest < ILL_CONDITIONED ? design : undefined;
+  const inBasis = design !== undefined && !aliased && design.smallest < ILL_CONDITIONED ? design : undefined;
   const data0: PenalizedCoxData = inBasis === undefined ? given : { ...given, x: inBasis.basis.q };
 
   const lambdaOf = (theta: readonly number[]): number[][][] =>

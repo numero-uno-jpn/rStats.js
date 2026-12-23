@@ -24,3 +24,6 @@ The scripts use the bundles of the source before (new.mjs) and after (cur.mjs) a
 | S4 | fixed for two finite minima; open where the criterion falls to a limit at an infinite theta |
 
 Ordinary results: bits.mjs, 18 data sets x 13 results (empty cells and aliased columns among them): same bits.
+
+- Tests: all 261 files that name the functions: 5523 passed, 2 failed at first. test/warningInventory.test.ts: the line hints of two warnings of lmer.ts (updated). test/fuzz1351-mixed-coxme.test.ts, case 153: x of 1e8 with a range of 1e-5 was taken for an alias by the new check of coxme, which R and the version before fit; an alias must now also be a combination of the other centred covariates.
+- Each new test was run on the source before (S2 left out, it does not end): 22 of 27 failed; the other 5 are cases that were right before.
