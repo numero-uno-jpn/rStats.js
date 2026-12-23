@@ -513,7 +513,63 @@ export function glmerFrom(formula: string, data: DataFrame, options: GlmerOption
   return fitGlmer(formula, data, { ...options, start: { theta: from.theta, ...(options.nAGQ === 0 ? {} : { fixef: from.fixef }) } }, true);
 }
 
-function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit = false): GlmerResult {
+/** A fit of a structure given, of which only the minimum is wanted: from `starts` (θ), and with `search` as glmer's own */
+interface GlmerMinimum {
+  structure: GlmerStructure;
+  search: boolean;
+  starts: readonly (readonly number[])[];
+  found?: { theta: number[]; f: number };
+}
+
+/**
+ * The deviance of a fit (Laplace, or the quadrature's for nAGQ > 1) profiled over everything but one fixed effect
+ * (internal: confintGlmer): at the value v of the effect the model without its column and with v times the column in the
+ * offset, fitted by glmer itself. Infinity where that fit fails. A point starts from the solutions of others; with
+ * `search` it is glmer's whole search for the lowest minimum, whose solution, where it is another, is a start of all later ones
+ */
+export function glmerFixedProfile(fit: GlmerResult, column: number): (value: number, search: boolean) => number {
+  const { structure: s, options, snapshot, theta } = glmerInternals(fit);
+  const { start: _start, naAction: _na, ...rest } = options as GlmerOptions & { naAction?: unknown };
+  const x = s.x.map((row) => row.filter((_, k) => k !== column));
+  // (the part of the column outside the others: the rest only moves their coefficients)
+  const own = s.x.map((row) => row[column]!);
+  const basis = x[0]!.length === 0 ? undefined : columnBasis(x);
+  for (let pass = 0; pass < 2; pass++) {
+    for (let j = 0; basis !== undefined && j < x[0]!.length; j++) {
+      const c = basis.q.reduce((sum, row, i) => sum + row[j]! * own[i]!, 0) / own.length;
+      basis.q.forEach((row, i) => (own[i]! -= c * row[j]!));
+    }
+  }
+  const without = { x, xColNames: s.xColNames.filter((_, k) => k !== column), xAssign: s.xAssign.filter((_, k) => k !== column) };
+  let last: readonly number[] = theta;
+  const others: number[][] = [];
+  const at = (value: number, search: boolean, starts: readonly (readonly number[])[]): { theta: number[]; f: number } | undefined => {
+    const point: GlmerMinimum = { structure: { ...s, ...without, offset: s.offset.map((o, i) => o + own[i]! * value) }, search, starts };
+    try {
+      fitGlmer(fit.formula, snapshot, rest, false, point);
+    } catch {
+      return undefined;
+    }
+    return point.found;
+  };
+  return (value, search) => {
+    let found = at(value, false, [last, ...others]);
+    if (search || found === undefined) {
+      const whole = at(value, true, [theta]);
+      if (whole !== undefined && !(whole.f >= (found?.f ?? Infinity) - 1e-6)) {
+        others.push(whole.theta);
+        found = whole;
+      }
+    }
+    if (found === undefined) return Infinity;
+    last = found.theta;
+    return found.f;
+  };
+}
+
+function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit?: boolean): GlmerResult;
+function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit: boolean, minimum: GlmerMinimum): undefined;
+function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit = false, minimum?: GlmerMinimum): GlmerResult | undefined {
   const { family, link, weights, offset, nAGQ: nAGQgiven, contrasts, levels, mustart, etastart } = options;
   const control = controlSettings(options.control, "glmer");
   const c = (options.control ?? {}) as MixedControl;
@@ -522,7 +578,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
   const maxN = typeof c["check.conv.nobsmax"] === "number" ? c["check.conv.nobsmax"] : HESSIAN_MAX_N;
   const maxParameters = typeof c["check.conv.nparmax"] === "number" ? c["check.conv.nparmax"] : HESSIAN_MAX_PARAMETERS;
   const calcDerivs = c["calc.derivs"];
-  const s = glmerStructure(formula, data, {
+  const s = minimum?.structure ?? glmerStructure(formula, data, {
     checks: control.checks,
     responseNotConst: control.responseNotConst,
     ...(mustart === undefined ? {} : { mustart }),
@@ -594,7 +650,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       `glmer: the scale of the response (or of the prior weights) is outside what the Laplace criterion can resolve: the information about the random effects at the start is ${information} (about 2^-40 to 2^40 is supported; lme4's Laplace criterion leaves out the dispersion, so for poisson, inverse.gaussian and gaussian it is not invariant to the scale of the response)`,
     );
   if (information > MAX_INFORMATION) throw scaleError();
-  const fit = (): GlmerResult => {
+  const fit = (): GlmerResult | undefined => {
 
     // lme4's initial PIRLS (nAGQ = 0 at the initial θ, from the starting means): its errors are glmer's. Where it fails
     // on columns of Z of extreme scale (θ = 1 for a column of 1e160 overflows), the minimisation starts from θ' = 1
@@ -680,7 +736,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     const fromGiven = nAGQ >= 1 && startFixef !== undefined && nonIntegerCount === undefined && safely(() => d0(thetaStart)) === undefined;
     /** The minimisation of d₀ from a start */
     const stageZero = (from: readonly number[]): MinimiserResult => minimiseWithRestarts(problemOf(d0, nTheta), from, blocks, { bestOnFailure: nAGQ >= 1 });
-    const zero = nonIntegerCount !== undefined || fromGiven ? undefined : stageZero(thetaStart);
+    const zero = minimum?.search === false || nonIntegerCount !== undefined || fromGiven ? undefined : stageZero(thetaStart);
 
     /** The estimate reached by the stage(s) after θ₀ */
     interface Estimate {
@@ -772,7 +828,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     let estimate: Estimate | undefined;
     let failure: unknown;
     try {
-      estimate = stageOne(zero?.theta ?? thetaStart, zero?.f ?? Infinity);
+      if (minimum?.search !== false) estimate = stageOne(zero?.theta ?? thetaStart, zero?.f ?? Infinity);
     } catch (e) {
       failure = e;
     }
@@ -781,7 +837,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     // clearly lower (also where the first start fails). Not for a start given by the user or for a refit
     // Nor where the criterion cannot resolve θ (the scale checks below), where another point is no estimate either
     const resolved = information >= MIN_INFORMATION && (estimate === undefined || !(information < FLAT_INFORMATION * Math.abs(estimate.f)));
-    const further = resolved && startTheta === undefined && startFixef === undefined && !refit && nonIntegerCount === undefined;
+    const further = minimum?.search !== false && resolved && startTheta === undefined && startFixef === undefined && !refit && nonIntegerCount === undefined;
     /** Whether an estimate lies where the means reach the boundary (separated data: its deviance falls without end) */
     const familyName = s.family.family;
     const separated = (e: Estimate): boolean => {
@@ -841,7 +897,13 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
         });
       }
     }
+    for (const from of minimum?.starts ?? []) tryFrom(() => stageOne(givenScaled(from), Infinity));
     if (estimate === undefined) throw failure;
+    if (minimum !== undefined) {
+      const reached = fromScaled(estimate.thetaScaled);
+      minimum.found = { theta: bases === undefined ? reached : thetaOnBases(s, bases, reached, true), f: estimate.f };
+      return undefined;
+    }
     const { thetaScaled, betaScaled, vcovHessian, uStart, separatedStart } = estimate;
 
     // the fit at the estimate (on the scaled structure; β, b and R_X'R_X back in the given units)
@@ -1014,7 +1076,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     });
     return result;
   };
-  let result: GlmerResult;
+  let result: GlmerResult | undefined;
   try {
     result = fit();
   } catch (e) {
@@ -1023,6 +1085,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     if (e instanceof Error && e.constructor === Error && !(information >= MIN_INFORMATION)) throw scaleError();
     throw e;
   }
+  if (result === undefined) return undefined;
   // A term at θ = 0 where the criterion is flat to rounding in θ (θ'² Σ W z² below 1e-10 of the deviance at θ' = 1:
   // inverse.gaussian with the log link and responses of 1e200, whose optimum is near θ = 1e100) is not an estimate
   const criterion = -2 * result.logLik;

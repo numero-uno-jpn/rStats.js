@@ -2,7 +2,7 @@
 import { qnorm } from "../distributions/normal.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
-import { glmerInternals, type GlmerResult } from "./glmer.js";
+import { glmerFixedProfile, glmerInternals, type GlmerResult } from "./glmer.js";
 import { glmerAgqDeviance, glmerDeviance } from "./glmerDeviance.js";
 import { lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
 import { lmerDeviance, lmerProfile, type ProfileTarget } from "./mixedProfile.js";
@@ -782,6 +782,9 @@ function profileLimit(
 }
 
 type IntervalCache = Map<number, [number, number]>;
+/** The searches again for a limit whose profile had a lower minimum */
+const LIMIT_ROUNDS = 4;
+
 function profileIntervals(
   parameters: readonly Parameter[],
   selected: readonly number[],
@@ -792,7 +795,7 @@ function profileIntervals(
   /** The deviance of the fit */
   minimum: number,
   /** The profiled deviance of a parameter as a function of its value */
-  profileOf: (index: number) => (value: number) => number,
+  profileOf: (index: number) => (value: number, search: boolean) => number,
 ): { lower: number[]; upper: number[] } {
   const z = qnorm((1 + level) / 2) as number;
   const lower = new Array<number>(parameters.length).fill(NaN);
@@ -812,10 +815,25 @@ function profileIntervals(
     const dHat = minimum;
     const pointCache = new Map<number, number>([[estimate, dHat]]);
     const at = profileOf(index);
+    // The points of glmer's profile start from each other's solutions, and the limit found is then checked by the whole
+    // search: where that finds a lower minimum the limit is looked for again, with that minimum among the starts
+    const limitOf = (direction: -1 | 1): number => {
+      for (let round = 0; ; round++) {
+        const limit = profileLimit(estimate, parameter, cutoff, z, direction, scale, profile);
+        if (round === LIMIT_ROUNDS || limit === estimate) return limit;
+        const place = Number.isNaN(limit) ? estimate + direction * scale : limit;
+        const f = profile(place);
+        const searched = at(place, true);
+        if (!(searched < f - 1e-6)) return limit;
+        pointCache.clear();
+        pointCache.set(estimate, dHat);
+        pointCache.set(place, searched);
+      }
+    };
     const profile = (value: number): number => {
       const cached = pointCache.get(value);
       if (cached !== undefined) return cached;
-      const result = at(value);
+      const result = at(value, false);
       pointCache.set(value, result);
       return result;
     };
@@ -826,8 +844,8 @@ function profileIntervals(
     }
     const cutoff = dHat + z * z;
     const scale = parameterScales[index]!;
-    const lo = profileLimit(estimate, parameter, cutoff, z, -1, scale, profile);
-    const hi = profileLimit(estimate, parameter, cutoff, z, 1, scale, profile);
+    const lo = limitOf(-1);
+    const hi = limitOf(1);
     lower[index] = lo;
     upper[index] = hi;
     cache.set(index, [lo, hi]);
@@ -1135,6 +1153,14 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
     const lower = new Array<number>(set.parameters.length).fill(NaN),
       upper = lower.slice();
     for (const index of selected) {
+      const { kind, beta: column } = set.parameters[index]!;
+      if (kind === "beta") {
+        const at = glmerFixedProfile(fit, column!);
+        const r = profileIntervals(set.parameters, [index], level, parameterScales, new Map(), warnings, at(set.parameters[index]!.value, false), () => at);
+        lower[index] = r.lower[index]!;
+        upper[index] = r.upper[index]!;
+        continue;
+      }
       const own = glmerCoordinates(s, internals.theta, uStart, set.parameters, parameterScales, fit.vcov, index, devianceAt);
       const main = own ?? { parameters: set.parameters, scales: parameterScales, evaluate, gradientOf };
       const hat = main.evaluate(main.parameters.map((p) => p.value), index, main.parameters[index]!.value);
