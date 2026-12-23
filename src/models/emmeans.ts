@@ -890,8 +890,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
         off += kv * grid.offset[rows[i]!]!;
         offSize += Math.abs(kv * grid.offset[rows[i]!]!);
       });
-      // offsets that cancel in a contrast (equal offsets of the means) leave a rounding residue, not an offset
-      if (Math.abs(off) <= 16 * Number.EPSILON * offSize) off = 0;
+      off = contrastOffset(off, offSize);
       out.push({ lin, off, labels: names[c]!, key: grp.key, fam });
     });
   }
@@ -1663,6 +1662,26 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   return inheritUsage({ columns, data, messages, warnings: grid.warnings.slice() }, [grid]);
 }
 
+/**
+ * The offset of a contrast of rows: offsets that cancel (equal offsets of averaged means) leave a rounding residue of
+ * the size of the terms' last bits, which is no offset (a joint test of dependent contrasts refused it: 1.49.2)
+ */
+function contrastOffset(off: number, size: number): number {
+  return Math.abs(off) <= 1e-12 * size ? 0 : off;
+}
+
+/** Whether the linear functions of a grid's rows depend on a variable (not so for a covariate of offset() alone) */
+function movesLinfct(g: EmmGrid, name: string): boolean {
+  const rest = g.variables.map((v) => v.name).filter((n) => n !== name);
+  const first = new Map<string, readonly number[]>();
+  return g.linfct.some((l, r) => {
+    const key = keyText(rest.map((n) => g.grid[n]![r]!));
+    const seen = first.get(key);
+    if (seen === undefined) first.set(key, l);
+    return seen !== undefined && seen.some((v, j) => !Object.is(v, l[j]));
+  });
+}
+
 /** The joint Wald test of some rows of a grid */
 export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
   // (only the estimability, not the inference of every row: experiments/debug144-log.md E9)
@@ -1884,7 +1903,9 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   // decimals), rStats.js from the unrounded ones (Choice 8)
   let confoundedSkipped = 0;
   if (options.showconf ?? true) {
-    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n));
+    // (a covariate only in offset() moves no coefficient: it is averaged over, or its two values would be a contrast
+    // of offsets alone, which is no test: 1.49.2)
+    const others = g.variables.map((v) => v.name).filter((n) => !by.includes(n) && movesLinfct(g, n));
     if (others.length > 0) {
       // (the consecutive differences of the means built row by row, as contrast "consec" computes them, without its
       // cells × cells coefficient matrix: experiments/debug144-log.md E9)
@@ -1902,7 +1923,10 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
           }
           return l;
         });
-        const off = rr.slice(1).map((r, i) => 0 + -1 * emmAll.offset[rr[i]!]! + 1 * emmAll.offset[r]!);
+        const off = rr.slice(1).map((r, i) => {
+          const a = emmAll.offset[rr[i]!]!, b = emmAll.offset[r]!;
+          return contrastOffset(0 + -1 * a + 1 * b, Math.abs(a) + Math.abs(b));
+        });
         // (with non-estimable means, the estimable part of the span of n contrasts costs n² p: beyond CONFOUNDED_MAX
         // means the row is left out with a note, experiments/debug144-log.md E9)
         if (lin.length >= CONFOUNDED_MAX && lin.some((l) => notEstimable(emmAll.nullBasis, l))) {

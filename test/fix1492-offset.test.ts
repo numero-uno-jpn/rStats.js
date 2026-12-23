@@ -38,7 +38,7 @@ import { lda } from "../src/multivariate/lda.js";
 import { ppr } from "../src/smoothing/ppr.js";
 import { loess } from "../src/smoothing/loess.js";
 import { rma } from "../src/models/metaAnalysis.js";
-import { emmeans, emmSummary, contrast, emmTest, emtrends } from "../src/models/emmeans.js";
+import { emmeans, emmSummary, contrast, emmTest, emtrends, jointTests } from "../src/models/emmeans.js";
 import { refGrid } from "../src/models/emmGrid.js";
 import { mediate } from "../src/causal/mediate.js";
 import { format } from "../src/format/index.js";
@@ -213,6 +213,14 @@ describe("functions on lm fits with offset() agree with the fit of y - o", () =>
   });
 });
 
+describe("modelTables of a fit with offset() (again/lm F11)", () => {
+  it("gives the cell means of y - offset, as R", () => {
+    const e = { y: [5.1, 4.8, 5.5, 6.2, 6.8, 6.1, 4.1, 3.9, 4.4], g: ["a", "a", "a", "b", "b", "b", "c", "c", "c"], o: [0, 0, 0, 10, 10, 10, 0, 0, 0] };
+    const t = modelTables(aov("y ~ g + offset(o)", e) as LmFormulaResult, e, { type: "means" });
+    close(t.tables.g!.values, [15.4 / 3, 19.1 / 3 - 10, 12.4 / 3]);
+  });
+});
+
 describe("functions on glm fits: the option and the formula term agree", () => {
   const a = glm("count ~ x + z + offset(o)", d, { family: "poisson" });
   const b = glm("count ~ x + z", d, { family: "poisson", offset: "o" });
@@ -312,6 +320,9 @@ describe("emmeans", () => {
     const e = emmeans(lm("y ~ g + offset(o)", d), "g");
     const a = emmTest(contrast(e, "del.eff"), { joint: true }), b = emmTest(contrast(e, "pairwise"), { joint: true });
     close(a.data, b.data);
+  });
+  it("jointTests of a two-factor fit with offset()", () => {
+    close(jointTests(lm("y ~ f * g + offset(o)", d)).data, jointTests(lm("yo ~ f * g", d)).data);
   });
   it("trends of a fit with offset()", () => {
     close(emmSummary(emtrends(lm("y ~ f * x + offset(o)", d), "f", { var: "x" })).data, emmSummary(emtrends(lm("yo ~ f * x", d), "f", { var: "x" })).data);
