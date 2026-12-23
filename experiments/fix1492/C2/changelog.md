@@ -22,7 +22,6 @@
 - `coxph`: tt() fit with the robust variance (non-integer weights) and no cluster(): returned a sandwich over the split rows as if independent; now summed over the subjects (differs from R).
 - `coxph`: tt() fit: returned rsq and maxrsq with the number of split rows; now with the number of subjects, as R.
 - `coxph`: tt() fit with robust: true: returned an error asking for cluster or id; now the robust variance by subject.
-- `btm`: random effects and a contest with a missing outcome or player, or 0-0: returned an error "separated outcomes"; now the contest adds nothing.
 - `multinom`: about 130000 rows or more: returned stack overflow; now fits.
 - `tobitSummary`: an aliased column: returned Wald df counting it; now df of the estimable coefficients.
 - `polrPredict`: newdata with factor(x) in the formula: returned "object 'factor(x)' not found"; now predictions.

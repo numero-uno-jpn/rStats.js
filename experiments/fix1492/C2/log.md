@@ -20,7 +20,7 @@
 - cvGlmnet auc: test/fix1492-surv-glmnet.test.ts failed before; matches R (04-auc) to 1e-8. glmnetPredict without offset: already an error (block A); the report's example is covered.
 - clmm (0+x|s): test/fix1492-cat-clmm.test.ts, 3 tests failed on the unfixed source (-99.6 vs -123.7). Fixed.
 - tt(): test/fix1492-surv-tt.test.ts (4 of 5 failed before). Fixed: clusters by subject (R sums over split rows, see differences.md; 02-tt.txt), rsq with n, robust: true. An existing full run including all fuzz1351 files was stopped after 12 minutes (workers idle); run without them: 278 passed.
-- cat misc: test/fix1492-cat-misc.test.ts, 5 tests failed before. btm missing/0-0 rows, multinom long data, tobitSummary df, polrPredict factor(): fixed.
+- cat misc: test/fix1492-cat-misc.test.ts, 5 tests failed before. multinom long data, tobitSummary df, polrPredict factor(): fixed.
 - clmmPredict: 2 tests failed before. Fixed (logical labels; factor slopes an error).
 - Block A examples from the four reports re-run: polr offset spellings, emmeans on polr with offset, coxme offset,
   glmnetPredict without offset: right.
@@ -39,3 +39,11 @@ labels with "/" (F8) and levels of a grouping column (F9); polrConfint profile a
 
 - emmOrdinal.ts: linear.predictor mode does not divide the location offset by sigma when the scale holds only an
   offset, and latent mode ignores a scale offset without scale coefficients (models-cat F10, again F7).
+
+- btm with random effects and contests without an outcome (cat F7, again F2): OPEN, needs a decision; reverted. The
+  change is btm-empty-contests.patch (the rows the glm drops or gives no weight are left out of PQL; its 2 tests passed,
+  they are in the history of test/fix1492-cat-misc.test.ts). It contradicts an existing test: test/qccbt118Edge.test.ts,
+  "PQL: counts times 1e6, ... separated outcomes", expects btm(D.cov3 with win2 all 0) to throw "separated". D.cov3 has 2
+  contests with win1 = 0, which become 0-0 rows there, and the throw came from those rows (the fault itself): without
+  them the data fit (sigma 4.349, beta 0.582). It also needed one KNOWN entry in fuzz1351-regression-btm (case 61: BTm
+  stops on a missing outcome with random effects).

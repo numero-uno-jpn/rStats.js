@@ -144,12 +144,6 @@
   "en": "coxph: tt() fit with robust: true, returned an error asking for cluster or id; now the robust variance by subject."
  },
  {
-  "item": "cat F7, again F2",
-  "severity": "medium",
-  "area": "categorical",
-  "en": "btm: random effects and a contest with a missing outcome or player, or 0-0, returned an error \"separated outcomes\"; now the contest adds nothing."
- },
- {
   "item": "cat F8",
   "severity": "medium",
   "area": "categorical",
