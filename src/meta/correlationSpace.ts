@@ -10,7 +10,6 @@
 // points have no matrix.
 
 import { symmetricEigen } from "../models/mixedMinimiser.js";
-import { variableMetric } from "../optim/optim.js";
 
 /** A pivot below this is that of a level determined by those before it */
 const SINGULAR = 1e-12;
@@ -22,6 +21,8 @@ type Matrix = number[][];
 export interface CorrelationSpace {
   /** The number of coordinates: the pairs that are not fixed */
   size: number;
+  /** The least eigenvalue of its matrices is above this (negated): rounding where the fixed entries leave next to no room */
+  slack: number;
   /** The levels in their order: the first of the coordinates of each, their number, whether it is fixed with one before it */
   rows: readonly { level: number; from: number; count: number; bound: boolean }[];
   /** The matrix at the coordinates w; the coordinates of a level of `direct` are the entries of its row of L themselves */
@@ -30,8 +31,9 @@ export interface CorrelationSpace {
   near(R: Matrix, direct?: ReadonlySet<number>): number[] | undefined;
 }
 
-/** The space of the q x q correlation matrices with the entries `fixed` (i, j); undefined if there is none */
-export function correlationSpace(q: number, fixed: (i: number, j: number) => number | undefined): CorrelationSpace | undefined {
+/** The space of the q x q correlation matrices with the entries `given` (i, j); undefined if there is none */
+export function correlationSpace(q: number, given: (i: number, j: number) => number | undefined): CorrelationSpace | undefined {
+  let fixed = given;
   let size = 0;
   const steps = levelOrder(q, (i, j) => fixed(i, j) !== undefined).map(({ level, known, rest }) => {
     // (`from`: the first coordinate of the level)
@@ -83,12 +85,16 @@ export function correlationSpace(q: number, fixed: (i: number, j: number) => num
   };
   const rows = steps.map(({ level, known, before, from }) => ({ level, from, count: before.length - known.length, bound: known.length > 0 }));
   const identity: Matrix = Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_v, j) => (i === j ? 1 : (fixed(i, j) ?? 0))));
-  if (isChordal(steps, fixed)) return near(identity) === undefined ? undefined : { size, rows, at, near };
-  const centre = withChords(q, fixed) === undefined ? inside(identity, fixed) : completed(q, fixed);
-  if (centre === undefined || near(centre) === undefined) return undefined;
+  if (isChordal(steps, fixed)) return near(identity) === undefined ? undefined : { size, slack: 1e-12, rows, at, near };
+  const { R: middle, least } = innermost(q, given);
+  if (least < -ROUNDING) return undefined;
+  // (where the entries leave next to no room the coordinates are those of entries smaller by 1e-8 or so, which leave some)
+  const room = Math.max(0, 1e-8 - least), centre = middle.map((r, i) => r.map((v, j) => (i === j ? 1 : v / (1 + room))));
+  if (room > 0) fixed = (i, j) => { const v = given(i, j); return v === undefined ? undefined : v / (1 + room); };
+  if (near(centre) === undefined) return undefined;
   // the matrices with these entries are a convex set: from the target towards one of them
   return {
-    size, rows, at,
+    size, slack: room > 0 ? 1e-7 : 1e-12, rows, at,
     near: (target, direct) => {
       for (let t = 1; t > 1e-3; t *= 0.8) {
         const w = near(centre.map((r, i) => r.map((v, j) => (Number.isNaN(target[i]![j]!) ? v : v + t * (target[i]![j]! - v)))), direct);
@@ -150,45 +156,83 @@ export function partialCorrelation(q: number, given: (i: number, j: number) => b
       }
       if (enough) return true;
       const filled = R.map((r, i) => r.map((v, j) => (i === j ? 1 : given(i, j) ? v : (last?.[i]![j] ?? 0))));
-      if (isPositive(filled, all, 1e-8)) return true;
+      if (isPositive(filled, all, 2 * ROUNDING)) return true;
       if (!thorough) return false;
       const found = completed(q, (i, j) => (given(i, j) ? R[i]![j]! : undefined));
       // (what is accepted here is accepted with these entries later)
-      if (found === undefined || !isPositive(found, all, 1e-8)) return false;
+      if (found === undefined || !isPositive(found, all, 2 * ROUNDING)) return false;
       last = found;
       return true;
     },
   };
 }
+/** The least eigenvalue, below 0, that is taken as 0: the accuracy of {@link innermost} */
+const ROUNDING = 2e-8;
 /**
- * {@link completed} where no simple condition decides: q unit vectors in q dimensions whose inner products are nearest to the
- * entries by least squares; undefined if they differ by more than 1e-9
+ * The matrix with the entries `fixed` and 1 on the diagonal whose least eigenvalue is the largest, and this eigenvalue: the
+ * entries are those of a correlation matrix if it is not below 0. If it is l < 0, those of (R - l I) / (1 - l) are. The
+ * problem is convex: the least s with R + s I positive semi-definite, by a barrier (the maximum of log det(R + s I) - t s for
+ * rising t, by Newton's method; Boyd and Vandenberghe 2004, Convex Optimization, chapter 11), accurate to about q / t
  */
-function completedByVectors(q: number, fixed: (i: number, j: number) => number | undefined): Matrix | undefined {
-  const pairs: [number, number, number][] = [];
-  for (let i = 0; i < q; i++) for (let j = 0; j < i; j++) { const r = fixed(i, j); if (r !== undefined) pairs.push([i, j, r]); }
-  const { values, vectors } = symmetricEigen(Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_v, j) => (i === j ? 1 : (fixed(i, j) ?? 0)))));
-  const start = Array.from({ length: q * q }, (_, a) => vectors[a % q]![Math.floor(a / q)]! * Math.sqrt(Math.max(values[a % q]!, 0.01)));
-  const products = (u: readonly number[]): { length: number[]; R: Matrix } => {
-    const rows = Array.from({ length: q }, (_, i) => u.slice(i * q, i * q + q)), length = rows.map((r) => Math.sqrt(inner(r, r)));
-    return { length, R: rows.map((a, i) => rows.map((b, j) => (i === j ? 1 : inner(a, b) / (length[i]! * length[j]!)))) };
-  };
-  const f = (u: readonly number[]): number => { const { R } = products(u); return pairs.reduce((s, [i, j, r]) => s + (R[i]![j]! - r) ** 2, 0); };
-  const g = (u: readonly number[]): number[] => {
-    const { length, R } = products(u), out = new Array<number>(q * q).fill(0);
-    for (const [i, j, r] of pairs) {
-      const e = 2 * (R[i]![j]! - r), c = R[i]![j]!, li = length[i]!, lj = length[j]!;
-      for (let a = 0; a < q; a++) {
-        const x = u[i * q + a]! / li, z = u[j * q + a]! / lj;
-        out[i * q + a]! += (e * (z - c * x)) / li;
-        out[j * q + a]! += (e * (x - c * z)) / lj;
-      }
+export function innermost(q: number, fixed: (i: number, j: number) => number | undefined): { R: Matrix; least: number } {
+  const pairs: [number, number][] = [];
+  const R: Matrix = Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_v, j) => (i === j ? 1 : (fixed(i, j) ?? 0))));
+  for (let i = 0; i < q; i++) for (let j = 0; j < i; j++) if (fixed(i, j) === undefined) pairs.push([i, j]);
+  const m = pairs.length, all = R.map((_, i) => i);
+  let s = q;
+  /** log det(A + by I) and the inverse */
+  const state = (A: Matrix, by: number): { logDet: number; W: Matrix } | undefined => {
+    const L = all.map(() => new Array<number>(q).fill(0));
+    let logDet = 0;
+    for (let j = 0; j < q; j++) {
+      const pivot = A[j]![j]! + by - inner(L[j]!, L[j]!, j);
+      if (!(pivot > 0)) return undefined;
+      logDet += Math.log(pivot);
+      L[j]![j] = Math.sqrt(pivot);
+      for (let i = j + 1; i < q; i++) L[i]![j] = (A[i]![j]! - inner(L[i]!, L[j]!, j)) / L[j]![j]!;
     }
-    return out;
+    // the inverse V of L, then V' V
+    const V = all.map(() => new Array<number>(q).fill(0));
+    for (let j = 0; j < q; j++) for (let i = j; i < q; i++) { let t = i === j ? 1 : 0; for (let a = j; a < i; a++) t -= L[i]![a]! * V[a]![j]!; V[i]![j] = t / L[i]![i]!; }
+    return { logDet, W: all.map((i) => all.map((j) => { let t = 0; for (let a = Math.max(i, j); a < q; a++) t += V[a]![i]! * V[a]![j]!; return t; })) };
   };
-  const { R } = products(variableMetric({ f, g }, start, 1e-22, 1e-16, 400).par);
-  if (pairs.some(([i, j, r]) => !(Math.abs(R[i]![j]! - r) <= 1e-9))) return undefined;
-  return R.map((row, i) => row.map((c, j) => (i === j ? 1 : (fixed(i, j) ?? c))));
+  const trace = (A: Matrix): number => A.reduce((z, r, i) => z + r[i]!, 0);
+  for (let t = 1; t < 1e9; t *= 6) for (let round = 0; round < 25; round++) {
+    const now = state(R, s);
+    if (now === undefined) break;
+    const { W, logDet } = now, W2 = W.map((a) => W.map((b) => inner(a, b)));
+    const g = [...pairs.map(([i, j]) => 2 * W[i]![j]!), trace(W) - t];
+    const H = [...pairs.map(([i, j]) => [...pairs.map(([k, l]) => 2 * (W[i]![k]! * W[j]![l]! + W[i]![l]! * W[j]![k]!)), 2 * W2[i]![j]!]), [...pairs.map(([i, j]) => 2 * W2[i]![j]!), trace(W2)]];
+    const d = solvePositive(H, g), slope = d === undefined ? 0 : inner(d, g);
+    if (!(slope > 1e-9)) break;
+    let moved = false;
+    for (let by = 1; by > 1e-8 && !moved; by /= 2) {
+      const A = R.map((r) => r.slice()), next = s + by * d![m]!;
+      pairs.forEach(([i, j], a) => { A[i]![j]! += by * d![a]!; A[j]![i] = A[i]![j]!; });
+      const there = state(A, next);
+      if (there === undefined || !(there.logDet - logDet - t * (next - s) >= 0.1 * by * slope)) continue;
+      A.forEach((r, i) => { R[i] = r; });
+      s = next;
+      moved = true;
+    }
+    if (!moved || slope < 1e-6) break;
+  }
+  return { R, least: Math.min(...symmetricEigen(R).values) };
+}
+/** The solution of H d = g for a positive definite H (scaled to a diagonal of 1); undefined if it is not */
+function solvePositive(H: Matrix, g: readonly number[]): number[] | undefined {
+  const n = g.length, c = H.map((r, i) => 1 / Math.sqrt(r[i]!)), L = H.map(() => new Array<number>(n).fill(0));
+  if (!c.every(Number.isFinite)) return undefined;
+  for (let j = 0; j < n; j++) {
+    const pivot = 1 - inner(L[j]!, L[j]!, j);
+    if (!(pivot > 1e-15)) return undefined;
+    L[j]![j] = Math.sqrt(pivot);
+    for (let i = j + 1; i < n; i++) L[i]![j] = (H[i]![j]! * c[i]! * c[j]! - inner(L[i]!, L[j]!, j)) / L[j]![j]!;
+  }
+  const z: number[] = [];
+  for (let i = 0; i < n; i++) z.push((g[i]! * c[i]! - inner(L[i]!, z, i)) / L[i]![i]!);
+  for (let i = n - 1; i >= 0; i--) { for (let a = i + 1; a < n; a++) z[i]! -= L[a]![i]! * z[a]!; z[i]! /= L[i]![i]!; }
+  return z.map((v, i) => v * c[i]!);
 }
 /** The least sum of the a, a number of them, odd (1) or even (0), taken as 1 - a */
 function ringSum(a: readonly number[], odd: 0 | 1): number {
@@ -255,7 +299,7 @@ function joinsFour(q: number, given: (i: number, j: number) => boolean): boolean
 /** A correlation matrix with the entries `fixed`, well inside where there is room; undefined if there is none */
 export function completed(q: number, fixed: (i: number, j: number) => number | undefined): Matrix | undefined {
   const chords = withChords(q, fixed);
-  if (chords === undefined) return completedByVectors(q, fixed);
+  if (chords === undefined) { const { R, least } = innermost(q, fixed); return least >= -ROUNDING ? R : undefined; }
   const space = correlationSpace(q, chords);
   const w = space?.near(Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_v, j) => (i === j ? 1 : NaN))));
   return w === undefined ? undefined : space!.at(w);
@@ -283,17 +327,3 @@ function knownPart(L: Matrix, r: readonly number[]): number[] {
 
 const isChordal = (steps: readonly { known: number[] }[], fixed: (i: number, j: number) => number | undefined): boolean =>
   steps.every(({ known }) => known.every((i, a) => known.slice(0, a).every((j) => fixed(i, j) !== undefined)));
-
-/** A matrix with the fixed entries whose least eigenvalue is not below 0, by projections in turn; undefined if none is found */
-function inside(start: Matrix, fixed: (i: number, j: number) => number | undefined): Matrix | undefined {
-  // (first one well inside, if there is one)
-  for (const least of [0.05, 1e-3, 1e-6]) {
-    let R = start;
-    for (let it = 0; it < 400; it++) {
-      const { values, vectors } = symmetricEigen(R);
-      if (Math.min(...values) >= least / 2) return R;
-      R = R.map((r, i) => r.map((_, j) => (i === j ? 1 : (fixed(i, j) ?? values.reduce((s, v, k) => s + Math.max(v, least) * vectors[k]![i]! * vectors[k]![j]!, 0)))));
-    }
-  }
-  return undefined;
-}
