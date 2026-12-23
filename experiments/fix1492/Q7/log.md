@@ -27,3 +27,6 @@ Ordinary results: bits.mjs, 18 data sets x 13 results (empty cells and aliased c
 
 - Tests: all 261 files that name the functions: 5523 passed, 2 failed at first. test/warningInventory.test.ts: the line hints of two warnings of lmer.ts (updated). test/fuzz1351-mixed-coxme.test.ts, case 153: x of 1e8 with a range of 1e-5 was taken for an alias by the new check of coxme, which R and the version before fit; an alias must now also be a combination of the other centred covariates.
 - Each new test was run on the source before (S2 left out, it does not end): 22 of 27 failed; the other 5 are cases that were right before.
+
+## S4, the rest (decided by the main session)
+Seeds 593, 850, 877, 1080: the criterion falls to a finite limit as theta goes to infinity and sigma to 0. No new error: the data are nearly saturated (n < 2(p + thetas)), and the behaviour is that of 1.49.1. A known limit.
