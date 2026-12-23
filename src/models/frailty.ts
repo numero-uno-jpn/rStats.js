@@ -13,6 +13,7 @@
 // default for more than 5 levels) the elements of the information between two frailty coefficients are taken as 0
 // (as coxme's sparse approximation).
 
+import { cholFactor } from "./coxph.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
 import { lgamma } from "../special/gamma.js";
@@ -242,6 +243,23 @@ export function fitFrailty(
   const flags = Array.from({ length: m }, (_, j) => sparse && j < q);
   const gamma = spec.distribution === "gamma";
   const nullEv = evaluatePenalizedCox(data, new Float64Array(m), false);
+  // a fixed column that is constant or a combination of the others (the pivots of its information below 2^-39 of the
+  // largest, coxph's rule) is left out of the fit and reported as coxph reports it: coefficient NaN, se and variance 0.
+  // Without this the structured factorisation gave it a pivot of 0 and the whole fit was lost
+  if (p > 0) {
+    const info = evaluatePenalizedCox(data, new Float64Array(m), true, flags).info!;
+    const nd = info.dense.length;
+    const at = Array.from({ length: p }, (_, j) => info.dense.indexOf(q + j));
+    const block = at.map((a) => at.map((b) => info.dd[a * nd + b]!));
+    cholFactor(block, 2 ** -39);
+    const kept = Array.from({ length: p }, (_, j) => j).filter((j) => block[j]![j]! > 0);
+    if (kept.length < p) {
+      const r = fitFrailty(time, status, x.map((row) => kept.map((j) => row[j]!)), codes, levels, spec, options);
+      const widen = <T,>(v: readonly T[], fill: T): T[] => Array.from({ length: p }, (_, j) => (kept.includes(j) ? v[kept.indexOf(j)]! : fill));
+      const square = (v: readonly number[][]): number[][] => widen(v.map((row) => widen(row, 0)), new Array<number>(p).fill(0));
+      return { ...r, coefficients: widen(r.coefficients, NaN), se: widen(r.se, 0), coefDf: widen(r.coefDf, 0), var: square(r.var), var2: square(r.var2), means };
+    }
+  }
 
   /** The penalty, its gradient and its Hessian's diagonal at b (θ > 0) */
   const penalty = (b: ArrayLike<number>, theta: number): { value: number; grad: Float64Array; hess: Float64Array } => {
@@ -298,6 +316,14 @@ export function fitFrailty(
       const nd = pinfo.dense.length;
       pinfo.sparse.forEach((j, k) => j < q && (pinfo.diag[k]! += cur.pn.hess[j]!));
       pinfo.dense.forEach((j, a) => j < q && (pinfo.dd[a * nd + a]! += cur.pn.hess[j]!));
+      // θ = 0: b is held at 0, so it is not a parameter. Its rows and columns leave the information (the diagonal
+      // stays): the fixed coefficients' variance is that of the model without the term, not the Schur complement
+      // over b
+      if (!active) {
+        const dense = pinfo.dense;
+        pinfo.sd.fill(0);
+        for (let a = 0; a < nd; a++) for (let b = 0; b < nd; b++) if (a !== b && (dense[a]! < q || dense[b]! < q)) pinfo.dd[a * nd + b] = 0;
+      }
       const g = cur.ev.grad.slice();
       if (active) for (let j = 0; j < q; j++) g[j]! -= cur.pn.grad[j]!;
       else for (let j = 0; j < q; j++) g[j] = 0;

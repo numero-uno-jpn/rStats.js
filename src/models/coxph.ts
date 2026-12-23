@@ -1094,6 +1094,15 @@ function frailtyFormulaFit(formula: string, f: SurvFrame, options: Omit<CoxphFor
   const { ties = "efron", confLevel = 0.95 } = options;
   if (ties === "exact") throw new RangeError("ties \"exact\" is not supported with a frailty term");
   if (options.robust === true) throw new RangeError("a frailty term implies a mixed effects model and cannot use the robust (cluster) variance");
+  if (!(confLevel > 0 && confLevel < 1)) throw new RangeError("'confLevel' must be between 0 and 1");
+  if (f.cluster !== undefined) throw new RangeError("a frailty term implies a mixed effects model and cannot use the robust (cluster) variance");
+  // (the penalised fit has its own iterations: not supported rather than ignored)
+  for (const k of ["init", "control"] as const) if (options[k] !== undefined) throw new RangeError(`'${k}' is not supported with a frailty term`);
+  // the checks of the times that fitCoxph makes
+  for (let i = 0; i < f.time.length; i++) {
+    if (f.start !== undefined && !(f.start[i]! < f.time[i]!)) throw new RangeError("stop time must be > start time");
+    if (f.time[i] === -Infinity || (f.time[i] === Infinity && f.status[i] === 1)) throw new RangeError("event times must be finite");
+  }
   const r = fitFrailty(f.time, f.status, f.x, fr.codes, fr.levels, spec, {
     ...(f.start === undefined ? {} : { start: f.start }),
     ...(f.strata === undefined ? {} : { strata: f.strata.codes }),

@@ -1,3 +1,4 @@
 - concordance: 'weights' must be finite and not negative (RangeError)
 - clogit (exact): 'confLevel' must be between 0 and 1 (RangeError)
 - tmerge: cumtdc/cumevent with a text value: RangeError 'invalid increment for cumtdc or cumevent'
+- coxph with a frailty term: RangeError for 'confLevel' outside (0, 1), 'init'/'control' "is not supported with a frailty term", a cluster() term, 'stop time must be > start time', 'event times must be finite'

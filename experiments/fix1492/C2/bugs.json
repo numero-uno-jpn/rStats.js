@@ -70,5 +70,23 @@
   "severity": "high",
   "area": "surv",
   "en": "tmerge: cumevent with `value` where an interval ends in a record of value 0, returned the running count; now 0, as R."
+ },
+ {
+  "item": "cox-again C4",
+  "severity": "high",
+  "area": "cox",
+  "en": "coxph: frailty fit with theta = 0 (also when REML finds no heterogeneity), returned standard errors, coefficient df and tests inflated by the frailty block; now those of the model without the term."
+ },
+ {
+  "item": "cox-again C5, cox C3",
+  "severity": "high",
+  "area": "cox",
+  "en": "coxph: frailty fit with a constant or collinear covariate, returned all coefficients 0, df -1.7e291, or se Infinity, without warning; now the aliased coefficient NaN, the rest as without it (as coxph)."
+ },
+ {
+  "item": "cox-again C9-C11, cox C6",
+  "severity": "medium",
+  "area": "cox",
+  "en": "coxph: frailty fit: confLevel outside (0,1), init, control, cluster(), start >= stop, event at Infinity, returned NaN limits, ignored options, or a fit; now errors."
  }
 ]
