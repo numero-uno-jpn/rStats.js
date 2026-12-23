@@ -427,4 +427,11 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "timeseries.stlm.ets-seasonal-ignored": "Das ETS-Modell muss nicht saisonal sein; die angegebene saisonale Komponente wird ignoriert.",
   "models.lmer.negative-eigenvalues": "Das Modell ist nicht konvergiert: {count} negative Eigenwerte: {message}",
   "models.lmer.negative-eigenvalue": "Das Modell ist nicht konvergiert: {count} negativer Eigenwert: {message}",
+  "models.survfit.offset-ignored": "Der Offset-Term wird ignoriert",
+  "htest.mcreg.jackknife-undefined": "Die Jackknife-Standardfehler und -Intervalle sind nicht definiert: Ohne einen der Punkte ist die Regression nicht definiert",
+  "models.mle.profile-higher-likelihood": "Das Profil hat eine höhere Likelihood als an den Schätzwerten gefunden: Die Anpassung war nicht konvergiert; dem Profil und seinen Intervallen ist nicht zu trauen",
+  "multivariate.class-intervals.infinite-omitted": "Die Variable enthält unendliche Werte; sie werden bei der Klassenbildung ausgelassen",
+  "smoothing.loess.no-positive-weight": "In der Nähe einiger Punkte hat keine Beobachtung ein positives Gewicht: Ihre angepassten Werte sind NaN",
+  "htest.free1way.monte-carlo-permutation-unavailable": "Die Monte-Carlo-Permutationsverteilung kann in free1way nicht berechnet werden",
+  "htest.bland-altman.negative-between-variance-zou": "Die Varianz der Differenzen zwischen Personen ist negativ: in components 0; die Standardabweichung der Methode \"zou\" behält sie bei",
 };

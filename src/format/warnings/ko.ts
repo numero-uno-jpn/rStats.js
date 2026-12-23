@@ -427,4 +427,11 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "timeseries.stlm.ets-seasonal-ignored": "ETS 모형은 비계절형이어야 합니다. 지정한 계절 성분은 무시합니다.",
   "models.lmer.negative-eigenvalues": "모형이 수렴하지 않았습니다. 음의 고유값이 {count}개 있습니다: {message}",
   "models.lmer.negative-eigenvalue": "모형이 수렴하지 않았습니다. 음의 고유값이 {count}개 있습니다: {message}",
+  "models.survfit.offset-ignored": "offset 항은 무시됩니다",
+  "htest.mcreg.jackknife-undefined": "한 점을 제외하면 회귀가 정의되지 않으므로 잭나이프 표준오차와 구간은 정의되지 않습니다",
+  "models.mle.profile-higher-likelihood": "프로파일에서 추정값보다 높은 가능도가 발견되었습니다: 적합이 수렴하지 않았으므로 프로파일과 그 구간을 신뢰할 수 없습니다",
+  "multivariate.class-intervals.infinite-omitted": "변수에 무한대 값이 있어 계급을 정할 때 제외했습니다",
+  "smoothing.loess.no-positive-weight": "일부 점 근처에 가중치가 양수인 관측값이 없습니다: 해당 점의 적합값은 NaN입니다",
+  "htest.free1way.monte-carlo-permutation-unavailable": "free1way에서 몬테카를로 순열 분포를 계산할 수 없습니다",
+  "htest.bland-altman.negative-between-variance-zou": "피험자 간 차이 분산이 음수입니다: components에서는 0으로 하고, \"zou\" 방법의 표준편차에는 그대로 사용합니다",
 };

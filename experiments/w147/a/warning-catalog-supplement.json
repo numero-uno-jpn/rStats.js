@@ -1,5 +1,5 @@
 {
-  "recordCount": 133,
+  "recordCount": 140,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1600,6 +1600,90 @@
         "models.lmer.negative-eigenvalues"
       ],
       "rationale": "The warning of the Hessian's negative eigenvalues (lmerSummary), found untranslated by the 1.48.0 runtime audit; the zero-eigenvalue warning beside it was catalogued in 1.47.0."
+    },
+    {
+      "file": "src/models/survival.ts",
+      "line": 555,
+      "function": "survfit",
+      "kind": "literal",
+      "text": "Offset term ignored",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.survfit.offset-ignored"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1279,
+      "function": "mcreg",
+      "kind": "literal",
+      "text": "the jackknife standard errors and intervals are not defined: without one of the points the regression is not defined",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.mcreg.jackknife-undefined"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/models/mle.ts",
+      "line": 257,
+      "function": "mleProfile",
+      "kind": "literal",
+      "text": "the profile found a higher likelihood than at the estimates: the fit had not converged, and the profile and its intervals are not to be relied on",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.mle.profile-higher-likelihood"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/multivariate/classIntervals.ts",
+      "line": 236,
+      "function": "classIntervals",
+      "kind": "literal",
+      "text": "var has infinite values, omitted in finding classes",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "multivariate.class-intervals.infinite-omitted"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/smoothing/loess.ts",
+      "line": 561,
+      "function": "loess",
+      "kind": "literal",
+      "text": "no observation has a positive weight near some points: their fitted values are NaN",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "smoothing.loess.no-positive-weight"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/free1way.ts",
+      "line": 860,
+      "function": "free1way",
+      "kind": "literal",
+      "text": "cannot compute Monte Carlo permutation distribution in free1way",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.free1way.monte-carlo-permutation-unavailable"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/htest/blandAltmanMore.ts",
+      "line": 493,
+      "function": "blandAltmanRepeated",
+      "kind": "literal",
+      "text": "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.bland-altman.negative-between-variance-zou"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
     }
   ]
 }

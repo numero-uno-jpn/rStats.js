@@ -427,4 +427,11 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "timeseries.stlm.ets-seasonal-ignored": "The ETS model must be non-seasonal, ignoring the specified seasonal component.",
   "models.lmer.negative-eigenvalues": "Model failed to converge with {count} negative eigenvalues: {message}",
   "models.lmer.negative-eigenvalue": "Model failed to converge with {count} negative eigenvalue: {message}",
+  "models.survfit.offset-ignored": "Offset term ignored",
+  "htest.mcreg.jackknife-undefined": "the jackknife standard errors and intervals are not defined: without one of the points the regression is not defined",
+  "models.mle.profile-higher-likelihood": "the profile found a higher likelihood than at the estimates: the fit had not converged, and the profile and its intervals are not to be relied on",
+  "multivariate.class-intervals.infinite-omitted": "var has infinite values, omitted in finding classes",
+  "smoothing.loess.no-positive-weight": "no observation has a positive weight near some points: their fitted values are NaN",
+  "htest.free1way.monte-carlo-permutation-unavailable": "cannot compute Monte Carlo permutation distribution in free1way",
+  "htest.bland-altman.negative-between-variance-zou": "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it",
 };

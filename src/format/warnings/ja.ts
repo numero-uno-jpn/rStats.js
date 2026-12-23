@@ -427,4 +427,11 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "timeseries.stlm.ets-seasonal-ignored": "ETS モデルは季節性のないものでなければなりません。指定された季節成分は無視します。",
   "models.lmer.negative-eigenvalues": "モデルが収束しませんでした。負の固有値が {count} 個あります: {message}",
   "models.lmer.negative-eigenvalue": "モデルが収束しませんでした。負の固有値が {count} 個あります: {message}",
+  "models.survfit.offset-ignored": "offset の項は無視されます",
+  "htest.mcreg.jackknife-undefined": "いずれかの点を除くと回帰が定義できないため、ジャックナイフの標準誤差と区間は定義されません",
+  "models.mle.profile-higher-likelihood": "プロファイルで推定値より高い尤度が見つかりました: 当てはめは収束していないので、プロファイルとその区間は信頼できません",
+  "multivariate.class-intervals.infinite-omitted": "変数に無限大の値があります。階級を決めるときは除外します",
+  "smoothing.loess.no-positive-weight": "一部の点の近くに重みが正の観測値がありません: その点の当てはめ値は NaN です",
+  "htest.free1way.monte-carlo-permutation-unavailable": "free1way でモンテカルロ法による置換分布を計算できません",
+  "htest.bland-altman.negative-between-variance-zou": "被験者間の差の分散が負です: components では 0 とし、\"zou\" 法の標準偏差では負の値のまま使います",
 };

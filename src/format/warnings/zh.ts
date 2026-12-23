@@ -427,4 +427,11 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "timeseries.stlm.ets-seasonal-ignored": "ETS 模型必须是非季节性的,已忽略指定的季节成分。",
   "models.lmer.negative-eigenvalues": "模型未能收敛:有 {count} 个负特征值:{message}",
   "models.lmer.negative-eigenvalue": "模型未能收敛:有 {count} 个负特征值:{message}",
+  "models.survfit.offset-ignored": "忽略 offset 项",
+  "htest.mcreg.jackknife-undefined": "刀切法 (jackknife) 的标准误和区间未定义：去掉某个点后无法定义回归",
+  "models.mle.profile-higher-likelihood": "剖面中发现了高于估计值处的似然：拟合尚未收敛，剖面及其区间不可信",
+  "multivariate.class-intervals.infinite-omitted": "变量含有无穷值，划分区间时已忽略",
+  "smoothing.loess.no-positive-weight": "某些点附近没有权重为正的观测值：这些点的拟合值为 NaN",
+  "htest.free1way.monte-carlo-permutation-unavailable": "无法在 free1way 中计算蒙特卡罗置换分布",
+  "htest.bland-altman.negative-between-variance-zou": "受试者间差值方差为负：components 中记为 0；\"zou\" 法的标准差保留该负值",
 };
