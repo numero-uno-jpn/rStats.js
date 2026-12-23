@@ -1,0 +1,3 @@
+- clm, clmm, polr: products and squares of a covariate far from 0 are fitted on residuals of the columns, so that the fit does not depend on the covariate's origin (extends the entries of blocks M2 on far covariates; R not run here).
+- clm, code -3 with a numeric `nominal` variable: rStats.js asks for thresholds out of order at the value 0 (R's test) and at a row of the data. A fit whose thresholds cross at a row still depends on the origin, as in R; the entry must not say that the origin never matters.
+- clm: with columns on a basis `condH` and the eigenvalues of clmConvergence come from a root of the Hessian in the fit's coordinates.

@@ -3,6 +3,7 @@
 // oracle/polr-behaviour.md, and the public model-matrix and optimisation APIs.
 
 // generated: na-normalize.mjs (import)
+import { triangularBasis, type TriangularBasis } from "./ordinalBasis.js";
 import { isName, nameSource } from "./formulaExpr.js";
 import { ldexp } from "../internal/summary.js";
 import { distinctNames } from "./coefficientNames.js";
@@ -26,7 +27,7 @@ import { rowValues, type Column } from "./glmerStructure.js";
 import type { Sample } from "../htest/types.js";
 import { type NaActionOptions, type NaActionResult, padFields, padOut, withNaAction } from "./naAction.js";
 import { withoutNaAction } from "./naAction.js";
-import { minOf } from "../internal/extremes.js";
+import { maxOf, minOf } from "../internal/extremes.js";
 import type { LevelsOption } from "../internal/levels.js";
 import { formulaMissing } from "./naFail.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -602,6 +603,12 @@ function estimableColumns(x: readonly (readonly number[])[]): number[] {
 }
 const POLR_RANK_TOLERANCE = 1e-11;
 
+/**
+ * Below this share of a column left after the constant and the columns before it, the fit and its profiles are made on a basis
+ * of the columns: both stop at a small score, which with nearly collinear columns is reached before the maximum is
+ */
+const POLR_BASIS_SHARE = 0.1;
+
 /** The columns of x less their centres (the internal parameters of the fit refer to these) */
 function centredColumns(x: readonly (readonly number[])[], centre: readonly number[]): number[][] {
   return x.map((row) => row.map((value, j) => value - centre[j]!));
@@ -777,10 +784,25 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   // (a start is given for the columns as they are: its first cut-point is moved to the centred columns)
   if (options.start !== undefined) rawTheta0[p] = rawTheta0[p]! - shiftOf(rawTheta0.slice(0, p));
   const theta0 = rawTheta0.map((value, i) => i < p ? value * columnScales[i]! : value);
+  // A product or square of a covariate away from 0 (x:z with x a year) stays nearly collinear with the other columns once
+  // each is centred: the fit is then made on the residuals of the columns on those before them, Q = (X - m) T, and its
+  // coefficients taken back, beta = T beta_Q, the first cut-point plus m . beta
+  const candidate = p > 1 ? triangularBasis(scaledX) : undefined;
+  const basis = candidate !== undefined && candidate.share < POLR_BASIS_SHARE ? candidate : undefined;
+  const fitX = basis?.Q ?? scaledX;
+  // (a constant in the offset belongs to the cut-points: beyond the latent scale the start has no likelihood)
+  const oMiddle = minOf(offset) / 2 + maxOf(offset) / 2, oCentre = Math.abs(oMiddle) > 8 ? oMiddle : 0;
+  const offsetFit = oCentre === 0 ? offset : offset.map((v) => v - oCentre);
+  if (options.start !== undefined) theta0[p] = theta0[p]! - oCentre;
+  if (basis !== undefined) {
+    const beta = theta0.slice(0, p);
+    theta0[p] = theta0[p]! - basis.mean.reduce((sum, m, j) => sum + m * beta[j]!, 0);
+    basis.U.forEach((row, i) => { theta0[i] = row.reduce((sum, v, j) => sum + v * beta[j]!, 0); });
+  }
   const objective = (theta: number[]): number => {
     const beta = theta.slice(0, p);
     const cuts = cutpointsFrom(theta, p, k);
-    const eta = rowPredictors(scaledX, beta, offset);
+    const eta = rowPredictors(fitX, beta, offsetFit);
     let logLikelihood = 0;
     for (let i = 0; i < y.length; i++) {
       if (weights[i] === 0) continue;
@@ -790,7 +812,7 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
     }
     return logLikelihood;
   };
-  const evaluate = (theta: number[]) => polrDerivatives(scaledX, y, weights, offset, k, method, theta);
+  const evaluate = (theta: number[]) => polrDerivatives(fitX, y, weights, offsetFit, k, method, theta);
   const fit = unreported(() => optim(theta0, objective, {
     method: "BFGS",
     gr: (theta) => evaluate(theta).gradient,
@@ -814,20 +836,33 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   if (maxAbs(polished.gradient) > scoreTolerance) {
     throw new Error(`ordinal regression score did not converge (max |score| = ${maxAbs(polished.gradient)})`);
   }
-  const thetaScaled = polished.theta;
+  /** Parameters (or a gradient row) on the basis to those of the scaled columns: the slopes T b, the entry p plus m . T b */
+  const fromBasis = (v: readonly number[], cutsFrom: number): number[] => {
+    if (basis === undefined) return v.slice();
+    const beta = basis.T.map((row) => row.reduce((sum, t, j) => sum + t * v[j]!, 0));
+    const more = basis.mean.reduce((sum, m, j) => sum + m * beta[j]!, 0);
+    return v.map((value, i) => (i < p ? beta[i]! : i < cutsFrom ? value + more : value));
+  };
+  const evaluateScaled = (theta: number[]): number[][] => polrDerivatives(scaledX, y, weights, offset, k, method, theta).hessian;
+  const thetaScaled = fromBasis(polished.theta, p + 1).map((v, i) => (i === p ? v + oCentre : v));
   // theta: the internal parameters of the centred columns (model.theta); the cut-points of x are those plus centre . beta
   const theta = thetaScaled.map((value, i) => i < p ? value / columnScales[i]! : value);
   const beta = theta.slice(0, p);
   const centredCuts = cutpointsFrom(theta, p, k);
   const shift = shiftOf(beta);
   const cuts = centredCuts.map((c) => c + shift);
-  const hessian = polished.hessian;
+  const hessian = basis === undefined ? polished.hessian : evaluateScaled(thetaScaled);
   // A Hessian that is not positive definite where the score is below its tolerance: a flat direction, the likelihood
   // without a finite maximum (separated data: a level of a factor whose rows are all in the lowest category, from a
   // given start where no starting glm warns; 1.35.1 BUG-reg-21, seed 1351010 #377), as D0104 an error of the fit
   let scaledCovariance: number[][];
   try {
-    scaledCovariance = covarianceFromHessian(hessian, p, k, thetaScaled);
+    scaledCovariance = covarianceFromHessian(polished.hessian, p, k, polished.theta);
+    if (basis !== undefined) {
+      const right = scaledCovariance.map((row) => fromBasis(row, p + k - 1));
+      const columns = right[0]!.map((_, j) => fromBasis(right.map((row) => row[j]!), p + k - 1));
+      scaledCovariance = right.map((_, i) => columns.map((column) => column[i]!));
+    }
   } catch {
     throw new Error("ordinal regression did not converge: the Hessian is not positive definite at the last point (separated data? the likelihood has no finite maximum)");
   }
@@ -847,7 +882,7 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   const nobs = weights.reduce((a, b) => a + b, 0);
   // (R gives the starting glm's warning before the rank deficiency's: 90 cases of fuzz1351-regression-ordinal, e.g.
   // #407 of seed 1351011)
-  const warnings = [...d.warnings, ...nameWarnings, ...startWarnings(x, y, weights, offset, k, options.start !== undefined), ...rankWarnings, ...fit.warnings];
+  const warnings = [...d.warnings, ...nameWarnings, ...startWarnings(x, y, weights, offsetFit, k, options.start !== undefined), ...rankWarnings, ...fit.warnings];
   const factorLevels: Record<string, readonly string[]> = {};
   for (let i = 1; i < d.terms.variables.length; i++) {
     const variable = d.frame.variables[i];
@@ -1070,7 +1105,9 @@ function profileUnits(fit: PolrResult): { fit: PolrResult; exps: number[] } {
     const e = top > 0 && Number.isFinite(top) ? Math.round(Math.log2(top)) : 0;
     return Math.abs(e) > 10 ? e : 0;
   });
-  if (exps.every((e) => e === 0)) return { fit, exps };
+  // (a constant in the offset in the cut-points, as in the fit: its rounding is above the tolerance of the limits)
+  const oMiddle = minOf(model.offset) / 2 + maxOf(model.offset) / 2, oCentre = Math.abs(oMiddle) > 8 ? oMiddle : 0;
+  if (exps.every((e) => e === 0) && oCentre === 0) return { fit, exps };
   return {
     exps,
     fit: {
@@ -1078,7 +1115,8 @@ function profileUnits(fit: PolrResult): { fit: PolrResult; exps: number[] } {
       coefficients: Object.fromEntries(Object.entries(fit.coefficients).map(([name, v], j) => [name, ldexp(v, exps[j]!)])),
       model: {
         ...model, x: model.x.map((row) => row.map((v, j) => ldexp(v, -exps[j]!))), centre: model.centre.map((v, j) => ldexp(v, -exps[j]!)),
-        theta: model.theta.map((v, j) => ldexp(v, exps[j] ?? 0)),
+        theta: model.theta.map((v, j) => ldexp(j === exps.length ? v - oCentre : v, exps[j] ?? 0)),
+        offset: model.offset.map((v) => v - oCentre),
       },
     },
   };
@@ -1086,10 +1124,54 @@ function profileUnits(fit: PolrResult): { fit: PolrResult; exps: number[] } {
 
 type ProfilePoint = { value: number; fixedScore: number; theta: number[] };
 
+/**
+ * {@link profileConstrainedFit} for nearly collinear columns: the other columns on their basis `others`, the fixed one times its
+ * value an offset
+ */
+function profileOnBasis(fit: PolrResult, fixedIndex: number, fixedValue: number, startTheta: readonly number[], others: TriangularBasis): ProfilePoint {
+  const model = fit.model, p = model.columnNames.length, levels = model.responseLevels.length;
+  const own = centredModelX(model).map((row) => row[fixedIndex]!);
+  // Only what the fixed column has beside the span of the others is in the offset, own = mean + Q along + rest: the others then
+  // hardly change with its value, where in their own terms there is no likelihood a standard error away
+  const mean = own.reduce((sum, v) => sum + v, 0) / own.length;
+  const along = others.U.map((_, k) => {
+    let sum = 0, size = 0;
+    others.Q.forEach((q, i) => { sum += q[k]! * (own[i]! - mean); size += q[k]! * q[k]!; });
+    return size > 0 ? sum / size : 0;
+  });
+  const rest = own.map((v, i) => others.Q[i]!.reduce((sum, q, k) => sum - q * along[k]!, v - mean));
+  const offset = model.offset.map((o, i) => o + rest[i]! * fixedValue);
+  const beta = startTheta.filter((_, i) => i < p && i !== fixedIndex), cuts = startTheta.slice(p), from = startTheta[fixedIndex]!;
+  const start = [
+    ...others.U.map((row, k) => row.reduce((sum, v, j) => sum + v * beta[j]!, 0) + along[k]! * from),
+    cuts[0]! - mean * from - others.mean.reduce((sum, m, j) => sum + m * beta[j]!, 0), ...cuts.slice(1),
+  ];
+  const evaluate = (theta: number[]): PolrDerivatives => polrDerivatives(others.Q, model.y, model.weights, offset, levels, model.method, theta);
+  const weight = model.weights.reduce((sum, w) => sum + w, 0), scoreTolerance = 2e-11 * Math.max(1, weight);
+  let par = start;
+  if (!(evaluate(start).value < Number.MAX_VALUE)) return { value: NaN, fixedScore: NaN, theta: Array.from(startTheta) };
+  let point = newtonPolish(par, evaluate, scoreTolerance, model.y.length);
+  if (!(maxAbs(point.gradient) <= scoreTolerance)) {
+    try {
+      par = unreported(() => optim(point.theta, (theta) => evaluate(theta).value, { method: "BFGS", gr: (theta) => evaluate(theta).gradient, control: { maxit: 1000, reltol: 1e-14 } })).par;
+      point = newtonPolish(par, evaluate, scoreTolerance, model.y.length);
+    } catch {
+      // (kept as it is: not converged)
+    }
+  }
+  const slopes = others.T.map((row) => row.reduce((sum, t, j) => sum + t * (point.theta[j]! - along[j]! * fixedValue), 0));
+  const first = point.theta[p - 1]! + mean * fixedValue + others.mean.reduce((sum, m, j) => sum + m * slopes[j]!, 0);
+  const theta = [...slopes.slice(0, fixedIndex), fixedValue, ...slopes.slice(fixedIndex), first, ...point.theta.slice(p)];
+  // the derivative in the fixed coefficient, the others at their optimum: by the rows' derivatives in the linear predictor
+  const wide = polrDerivatives(others.Q.map((row, i) => [...row, rest[i]!]), model.y, model.weights, offset, levels, model.method, [...point.theta.slice(0, p - 1), 0, ...point.theta.slice(p - 1)]);
+  return { value: maxAbs(point.gradient) <= scoreTolerance ? point.value : NaN, fixedScore: wide.gradient[p - 1]!, theta };
+}
+
 function profileConstrainedFit(
-  fit: PolrResult, fixedIndex: number, fixedValue: number, startTheta: readonly number[],
+  fit: PolrResult, fixedIndex: number, fixedValue: number, startTheta: readonly number[], others?: TriangularBasis,
 ): ProfilePoint {
   const model = fit.model;
+  if (others !== undefined) return profileOnBasis(fit, fixedIndex, fixedValue, startTheta, others);
   const theta = Array.from(startTheta);
   theta[fixedIndex] = fixedValue;
   const freeIndices = theta.map((_, i) => i).filter((i) => i !== fixedIndex);
@@ -1172,8 +1254,10 @@ function profileEndpoint(
   const estimate = Object.values(fit.coefficients)[parameterIndex]!;
   const centre = -fit.logLik;
   let warmTheta = Array.from(fit.model.theta);
+  const columns = centredModelX(fit.model), collinear = (columns[0]?.length ?? 0) > 1 && triangularBasis(columns).share < POLR_BASIS_SHARE;
+  const others = collinear ? triangularBasis(columns.map((row) => row.filter((_, j) => j !== parameterIndex))) : undefined;
   const evaluate = (value: number): { x: number; g: number; r: number; score: number } | null => {
-    const point = profileConstrainedFit(fit, parameterIndex, value, warmTheta);
+    const point = profileConstrainedFit(fit, parameterIndex, value, warmTheta, others);
     if (!Number.isFinite(point.value) || !Number.isFinite(point.fixedScore)) return null;
     warmTheta = point.theta;
     const r = Math.sign(value - estimate) * Math.sqrt(Math.max(0, 2 * (point.value - centre)));

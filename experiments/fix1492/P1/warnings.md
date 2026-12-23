@@ -1,0 +1,2 @@
+- clmConfint, new warning: "the profile of <name> could not be followed to the upper|lower limit" (limit NaN): a location coefficient of a fit whose scale covariate is far from 0, where a refit has no likelihood or the root is not bracketed. Before, an error of the whole call ("f() values at end points not of opposite sign", "the likelihood is 0 at the starting values").
+- Fewer: "Hessian is numerically singular", "Not all thresholds are increasing: fit is invalid" (clm), "ordinal regression score did not converge", "profile confidence limit could not be found" (polr).
