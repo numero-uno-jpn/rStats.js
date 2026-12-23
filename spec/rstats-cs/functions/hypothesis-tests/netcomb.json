@@ -508,6 +508,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-meta.test.ts",
       "test/fuzz1351-tests-Cnet.test.ts",
       "test/netmeta.test.ts",
       "test/resultWarnings134.test.ts"

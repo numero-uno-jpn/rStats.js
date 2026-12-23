@@ -1045,6 +1045,20 @@
         }
       },
       {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
@@ -1408,6 +1422,8 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fix1492-htest-confint.test.ts",
       "test/fix1492-htest-free1way.test.ts",
+      "test/fix1492-review-htest-h1.test.ts",
+      "test/fix1492-review-htest.test.ts",
       "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",

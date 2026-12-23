@@ -3873,7 +3873,8 @@
       "static": [
         "descriptive.qcc.default-chart-type",
         "descriptive.qcc.geometric-skew",
-        "meta.nan-produced"
+        "meta.nan-produced",
+        "models.warning.prefixed"
       ],
       "runtime": [],
       "noWarnings": false
@@ -4602,7 +4603,8 @@
       "static": [
         "descriptive.qcc.default-chart-type",
         "descriptive.qcc.geometric-skew",
-        "meta.nan-produced"
+        "meta.nan-produced",
+        "models.warning.prefixed"
       ],
       "runtime": [],
       "noWarnings": false
@@ -4853,6 +4855,7 @@
         "htest.free1way.mu-length",
         "htest.free1way.penalized-flat-unbounded",
         "htest.free1way.separated-groups",
+        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",

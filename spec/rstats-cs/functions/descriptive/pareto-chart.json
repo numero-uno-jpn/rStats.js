@@ -242,6 +242,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/qcc.test.ts",
       "test/qccbt118Edge.test.ts"

@@ -52,7 +52,7 @@
             "type": "number",
             "required": true,
             "tsType": "number",
-            "description": "the total study length T",
+            "description": "the total study length T in units of the entry period, at least 1",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -71,7 +71,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "the proportion of the sample size in each stratum",
+            "description": "the proportion of the sample size in each stratum, summing to 1",
             "constraints": [
               {
                 "kind": "range",
@@ -152,7 +152,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "the hazard of group 0 in each stratum",
+            "description": "the hazard of group 0 in each stratum, per entry period",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -218,7 +218,7 @@
     ]
   },
   "semantics": {
-    "summary": "Power of the stratified log-rank test with a binary predictor and exponential survival (Palta and Amini 1985,\nformula 1, as powerSurvEpi's help): n = (z_{1−α} + z_{power})² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s =\nP_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;\nthe power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).\n\nDifferences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power\nof a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and\nstops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of\noracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit` for\nwhich Σ g P (1 − P) V is not positive (below 1 the entry period T − 1 is negative) is an error, where R returns NaN\nwith a warning (a negative sample size before 1.35.1).\n\nEquivalent to `powerSurvEpi::power.stratify()` in R.",
+    "summary": "Power of the stratified log-rank test with a binary predictor and exponential survival (Palta and Amini 1985,\nformula 1, as powerSurvEpi's help): n = (z_{1−α} + z_{power})² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s =\nP_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;\nthe power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).\n\nV_s is the probability of an event with entry at a constant rate over the first unit of time and follow-up of every\nsubject until T. The unit is therefore the length of the entry period: `timeUnit` is the study length divided by it,\nand the hazards are per that unit. For entry over 4 years, 1 more year of follow-up and a hazard of 0.1 per year,\ngive the time unit 5 / 4 and the hazard 0.4.\n\nDifferences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power\nof a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and\nstops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of\noracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit`\nbelow 1 (the study would end before the entry) and proportions `gVec` that do not sum to 1 (to 0.01) are errors; R\nreturns a number, or NaN with a warning.\n\nEquivalent to `powerSurvEpi::power.stratify()` in R.",
     "details": [
       "The power is obtained by solving the Palta and Amini formula exactly, so the result is a continuous function of n and is not rounded up to an integer sample size.",
       "The default alpha is 0.05, and alpha is one-sided, as in Palta and Amini's formula and in R.",
@@ -491,6 +491,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fuzz1351-tests-power.test.ts",
       "test/power135Edge.test.ts",
       "test/powerSurvEpi2.test.ts"

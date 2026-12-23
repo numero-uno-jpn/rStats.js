@@ -1474,6 +1474,7 @@
       "test/debug144.test.ts",
       "test/degenerate134b-netmeta.test.ts",
       "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-Cnet.test.ts",
       "test/meta1443.test.ts",

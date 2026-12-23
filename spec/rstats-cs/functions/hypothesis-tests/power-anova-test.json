@@ -820,6 +820,7 @@
     "tests": [
       "test/check1351Fixes-p3t.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-Bpower.test.ts",
       "test/issue272.test.ts",

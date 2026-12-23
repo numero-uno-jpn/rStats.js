@@ -130,7 +130,7 @@
     ]
   },
   "semantics": {
-    "summary": "Cohen's kappa for two raters, unweighted or weighted, with the z test of kappa = 0. Equivalent to\n`irr::kappa2(ratings, weight)` in R. The ratings are numeric.\n\nThe levels are the distinct ratings of both raters sorted as R sorts their character forms (so 10 sorts before 2,\nwhich matters for the weighted kappas). Rows with a missing value (`NaN`) are dropped. The variance of the test is\nthe one under the null hypothesis; the p-value is computed as 2 Φ(−|z|), so small p-values are more accurate than\nirr's.",
+    "summary": "Cohen's kappa for two raters, unweighted or weighted, with the z test of kappa = 0. Equivalent to\n`irr::kappa2(ratings, weight)` in R. The ratings are numeric.\n\nThe levels are the distinct ratings of both raters sorted as R sorts their character forms (so 10 sorts before 2,\nwhich matters for the weighted kappas). Rows with a missing value (`NaN`) are dropped. The variance of the test is\nthe one under the null hypothesis; the p-value is computed as 2 Φ(−|z|), so small p-values are more accurate than\nirr's. Where one rater gives every subject the same rating, kappa is 0 and the test is not defined (`NaN`).",
     "details": [
       "The default weight is \"unweighted\", so only identical ratings count as agreement; \"equal\" and \"squared\" give partial agreement to nearby levels.",
       "The levels are the distinct ratings of both raters ordered as their character forms sort in R, so 10 precedes 2; this ordering determines the distances used by the weighted kappas.",
@@ -479,6 +479,7 @@
   "verification": {
     "tests": [
       "test/agreement.test.ts",
+      "test/fix1492-j8-agree.test.ts",
       "test/fuzz1351-tests-htestAagree.test.ts",
       "test/issue309.test.ts",
       "test/levels146Order.test.ts",

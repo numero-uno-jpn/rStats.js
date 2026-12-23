@@ -653,6 +653,7 @@
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
       "test/core129tables.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-descriptive-tables.test.ts",
       "test/guide07.test.ts",
