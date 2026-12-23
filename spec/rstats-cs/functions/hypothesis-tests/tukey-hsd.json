@@ -673,6 +673,7 @@
     "tests": [
       "test/anova.test.ts",
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-sample-forms.test.ts",
       "test/format.test.ts",
       "test/guide01.test.ts",
       "test/guide12.test.ts",

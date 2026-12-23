@@ -765,6 +765,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/tsEdge120.test.ts"

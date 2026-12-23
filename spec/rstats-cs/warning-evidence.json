@@ -5656,10 +5656,17 @@
     "johnsonNeyman": {
       "static": [
         "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
         "models.glm.zero-weight-dispersion",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
         "models.lm.perfect-fit",
         "models.sandwich.hc-singular-hat-values",
-        "models.sandwich.hc-unstable-hat-values"
+        "models.sandwich.hc-unstable-hat-values",
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [],
       "noWarnings": false
@@ -10197,10 +10204,17 @@
     "simSlopes": {
       "static": [
         "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
         "models.glm.zero-weight-dispersion",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
         "models.lm.perfect-fit",
         "models.sandwich.hc-singular-hat-values",
-        "models.sandwich.hc-unstable-hat-values"
+        "models.sandwich.hc-unstable-hat-values",
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [],
       "noWarnings": false

@@ -256,6 +256,7 @@
       "test/fix1492-htest-levels.test.ts",
       "test/fix1492-htest-tost.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/fuzz1351-descriptive-basic.test.ts",
       "test/fuzz1351-distributions-extra.test.ts",

@@ -3135,6 +3135,7 @@
       "test/fix1492-format-results.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-emm.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/fix1492-surv-cox.test.ts",
       "test/fix1492-surv-coxme.test.ts",
       "test/fix1492-surv-frailty.test.ts",

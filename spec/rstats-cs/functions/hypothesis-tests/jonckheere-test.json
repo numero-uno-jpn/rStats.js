@@ -804,6 +804,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-sample-forms.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-tests-htestAprop.test.ts",
       "test/issue142.test.ts",

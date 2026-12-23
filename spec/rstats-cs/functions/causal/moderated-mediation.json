@@ -1929,6 +1929,7 @@
     "tests": [
       "test/edge116117Third.test.ts",
       "test/fix1492-causal-review.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/mediationProcedures.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

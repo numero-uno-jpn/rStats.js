@@ -943,6 +943,7 @@
     "tests": [
       "test/check1351Fixes.test.ts",
       "test/fix1492-htest-power.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-power.test.ts",
       "test/gsdesign.test.ts",
       "test/tests1443e.test.ts"

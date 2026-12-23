@@ -1659,6 +1659,8 @@
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta-refits.test.ts",
       "test/fix1492-meta2-labels.test.ts",
+      "test/fix1492-metareg.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/fix1492-surv2-small.test.ts",
       "test/format-w147.test.ts",
       "test/format.test.ts",

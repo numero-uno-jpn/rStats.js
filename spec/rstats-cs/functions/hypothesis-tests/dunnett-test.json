@@ -167,7 +167,7 @@
     ]
   },
   "semantics": {
-    "summary": "Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to\n`PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by\nrandomised integration); two-sided, as in PMCMRplus, `min(1, 2 P(max T_i >= |t|))`.",
+    "summary": "Dunnett's many-to-one test of means against the control (the first group), with the pooled variance. Equivalent to\n`PMCMRplus::dunnettTest()` in R. The p-values are the exact multivariate t probabilities (R approximates them by\nrandomised integration); two-sided, `P(max |T_i| >= |t|)`, as `multcomp`'s Dunnett contrasts ({@link glhtDunnett}).\nPMCMRplus gives `min(1, 2 P(max T_i >= |t|))` there, which is larger (1.49.2).",
     "details": [
       "The first distinct group in g is the control; every other group is compared with it.",
       "The test uses the pooled variance estimated from all groups.",
@@ -585,6 +585,8 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-dunnett.test.ts",
+      "test/fix1492-sample-forms.test.ts",
       "test/guide16.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",

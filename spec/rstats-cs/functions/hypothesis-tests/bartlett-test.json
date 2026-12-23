@@ -752,6 +752,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-sample-forms.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/guide01.test.ts",

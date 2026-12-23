@@ -1471,6 +1471,7 @@
       "test/fix1492-htest-aov.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-proj-signs.test.ts",
+      "test/fix1492-sample-forms.test.ts",
       "test/formula122.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",

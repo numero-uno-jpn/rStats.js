@@ -1408,6 +1408,7 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fix1492-htest-confint.test.ts",
       "test/fix1492-htest-free1way.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
       "test/levels146Order.test.ts",

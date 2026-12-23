@@ -1467,6 +1467,7 @@
       "test/fitState.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta-refits.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/format-w147.test.ts",
       "test/formatB2146-stage3.test.ts",
       "test/formatB2146-stage4.test.ts",

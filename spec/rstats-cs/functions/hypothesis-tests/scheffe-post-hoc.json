@@ -656,6 +656,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-sample-forms.test.ts",
       "test/guide06.test.ts",
       "test/tests128.test.ts",
       "test/tests128edge.test.ts"

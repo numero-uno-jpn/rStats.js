@@ -2008,6 +2008,7 @@
       "test/edge116117Third.test.ts",
       "test/fix1492-cat-misc.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-regression-tobit.test.ts",

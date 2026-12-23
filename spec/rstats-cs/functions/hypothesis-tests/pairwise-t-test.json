@@ -873,6 +873,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-sample-forms.test.ts",
       "test/format.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/fuzz1351-gaps-htest.test.ts",

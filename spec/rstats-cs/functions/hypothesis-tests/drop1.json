@@ -1206,6 +1206,7 @@
       "test/fix1492-args-lengths.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-rebuild.test.ts",
+      "test/fix1492-review-models.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-tests-Bsel.test.ts",
       "test/glmnb142generics.test.ts",
