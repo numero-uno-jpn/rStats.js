@@ -74,6 +74,36 @@ export function solveFor(f: (x: number) => number, power: number, lower: number,
   return refined(g, root, lower, upper, options);
 }
 
+/**
+ * As {@link solveFor}, for an unknown proportion searched in [lower, upper], one end of which is the known proportion
+ * `known`. Where the power asked for is not between those of the two ends, the search leaves the interval, also [0, 1],
+ * although the power may pass it twice inside (3 per group: the power at p1 = 0 is lower than at 0.3): the root nearest to
+ * the known proportion is then taken, on the other side of it, with R's warning, if the interval has none. An error where no proportion in
+ * [0, 1] has the power (R returns one below 0 or above 1)
+ */
+function solveProportion(f: (x: number) => number, power: number, lower: number, upper: number, known: number, name: string, options: UnirootOptions, exact: boolean, warnings: string[]): number {
+  const found = solveFor(f, power, lower, upper, options, exact);
+  if (found >= 0 && found <= 1) return found;
+  const g = (x: number): number => f(x) - power;
+  const first = known === upper ? 0 : 1;
+  for (const end of [first, 1 - first]) {
+    // from the known proportion to the end, in steps that grow from 1e-9 of the way and shrink again to the other end
+    let before = NaN, at = known;
+    for (let i = 0; i <= 800; i++) {
+      const s = i / 400 - 1;
+      const x = known + (end - known) * (s < 0 ? 10 ** (9 * s) / 2 : 1 - (s === 1 ? 0 : 10 ** (-9 * s) / 2));
+      const now = g(x);
+      if (now === 0 || Math.sign(before) * Math.sign(now) < 0) {
+        if (end !== first) warnings.push(`No ${name} in ${name === "p1" ? "[0, p2]" : "[p1, 1]"} can be found to achieve the desired power`);
+        return now === 0 ? x : uniroot(g, Math.min(at, x), Math.max(at, x), { tol: 1e-15, maxiter: 200 }).root;
+      }
+      before = now;
+      at = x;
+    }
+  }
+  throw new RangeError(`No ${name} in [0, 1] can be found to achieve the desired power`);
+}
+
 /** As {@link solveFor}, for a significance level: a root below 2e-4 is refined whatever its power (1.49.2) */
 export function solveLevel(f: (x: number) => number, power: number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
   return solveSmall(f, power, lower, upper, options, exact, 2e-4);
@@ -337,6 +367,10 @@ export interface PowerPropTestResult {
  * power. Equivalent to R's `power.prop.test()`.
  *
  * @param options See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.
+ * @returns See {@link PowerPropTestResult}. An unknown proportion is the one between 0 and `p2` (for `p1`) or between
+ * `p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always.
+ * @throws RangeError if no proportion in [0, 1] has the power asked for (R returns one below 0 or above 1, for `p1`
+ * above 1 without a warning), or for an invalid option.
  *
  * @example
  * ```ts
@@ -394,13 +428,11 @@ export function powerPropTest(options: PowerPropTestOptions = {}): PowerPropTest
     } else if (isUnknown(p1)) {
       // p1 is searched in [0, p2]: with p2 = 0 that is a point (R and before #312: "lower < upper is not fulfilled")
       if (p2 === 0) throw new RangeError("'p1' cannot be determined when 'p2' is 0: no p1 in [0, p2] differs from p2");
-      p1 = solveFor((x) => powerOf(n!, x, p2!, sigLevel!), target, 0, p2!, { tol, extendInt: "yes" }, tolIn === undefined);
-      if (p1 < 0) warnings.push("No p1 in [0, p2] can be found to achieve the desired power");
+      p1 = solveProportion((x) => powerOf(n!, x, p2!, sigLevel!), target, 0, p2!, p2!, "p1", { tol, extendInt: "yes" }, tolIn === undefined, warnings);
     } else if (isUnknown(p2)) {
       // p2 is searched in [p1, 1]: with p1 = 1 that is a point (as for p1 above)
       if (p1 === 1) throw new RangeError("'p2' cannot be determined when 'p1' is 1: no p2 in [p1, 1] differs from p1");
-      p2 = solveFor((x) => powerOf(n!, p1!, x, sigLevel!), target, p1, 1, { tol, extendInt: "yes" }, tolIn === undefined);
-      if (p2 > 1) warnings.push("No p2 in [p1, 1] can be found to achieve the desired power");
+      p2 = solveProportion((x) => powerOf(n!, p1!, x, sigLevel!), target, p1, 1, p1, "p2", { tol, extendInt: "yes" }, tolIn === undefined, warnings);
     } else {
       sigLevel = solveLevel((x) => powerOf(n!, p1!, p2!, x), target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" }, tolIn === undefined);
       if (sigLevel < 0 || sigLevel > 1) warnings.push("No significance level [0, 1] can be found to achieve the desired power");
