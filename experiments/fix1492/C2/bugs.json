@@ -58,5 +58,17 @@
   "severity": "medium",
   "area": "surv",
   "en": "survfit: se(rmean) with case weights 1e200 or 1e-200, returned 0 or Infinity; now the value of weights 1 over sqrt(w)."
+ },
+ {
+  "item": "surv S2",
+  "severity": "high",
+  "area": "surv",
+  "en": "tmerge: text values of tdc or event, returned NaN, and no split; now the strings (empty string for no event, null before a tdc's first time), as R."
+ },
+ {
+  "item": "surv-again S3",
+  "severity": "high",
+  "area": "surv",
+  "en": "tmerge: cumevent with `value` where an interval ends in a record of value 0, returned the running count; now 0, as R."
  }
 ]

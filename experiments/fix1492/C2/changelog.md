@@ -8,3 +8,5 @@
 - `survregPredict`: seFit on a robust or cluster fit: returned the model-based standard errors; now those of `var`, the robust variance.
 - `survreg`: a location-scale response of extreme size (1e200, 1e-200): returned NaN or 0 for seFit, ld residuals, dfbeta, robust SE; now values that scale with the response.
 - `survfit`: se(rmean) with case weights 1e200 or 1e-200: returned 0 or Infinity; now the value of weights 1 over sqrt(w).
+- `tmerge`: text values of tdc or event: returned NaN, and no split; now the strings (empty string for no event, null before a tdc's first time), as R.
+- `tmerge`: cumevent with `value` where an interval ends in a record of value 0: returned the running count; now 0, as R.

@@ -284,6 +284,8 @@ export type TmergeMatchType = "early" | "late" | "gap" | "within" | "boundary" |
 interface TmergeState {
   /** The event variables (set to 0 on the pieces before a split's last) */
   eventVars: string[];
+  /** Those of them with text values (their no-event value is the empty string) */
+  textEvents?: string[];
   idname: string;
   tstartname: string;
   tstopname: string;
@@ -387,20 +389,26 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
   }
   const counts: TmergeState["counts"] = structuredClone(prev?.counts ?? {});
   const eventVars: string[] = [...(prev?.eventVars ?? [])];
+  const textEvents = new Set<string>(prev?.textEvents ?? []);
   for (const [name, op] of Object.entries(ops)) {
     if (!["tdc", "cumtdc", "event", "cumevent"].includes(op.type)) throw new RangeError(`unknown tmerge operation '${String(op.type)}'`);
     const times = colOf(data2, op.time).map((v) => (isMissing(v) ? NaN : Number(v)));
-    const vals = op.value === undefined ? undefined : colOf(data2, op.value).map((v) => (isMissing(v) ? NaN : typeof v === "boolean" ? (v ? 1 : 0) : Number(v)));
+    const raw = op.value === undefined ? undefined : colOf(data2, op.value);
+    // a value column with text that is not a number is carried as text (R's character values); missing is then null
+    const isText = raw !== undefined && raw.some((v) => typeof v === "string" && v !== "NaN" && Number.isNaN(Number(v)));
+    if (isText && (op.type === "cumtdc" || op.type === "cumevent")) throw new RangeError("invalid increment for cumtdc or cumevent");
+    const vals: (number | string | null)[] | undefined = raw?.map((v) => (isText ? (isMissing(v) ? null : String(v)) : isMissing(v) ? NaN : typeof v === "boolean" ? (v ? 1 : 0) : Number(v)));
+    const missingValue = (v: number | string | null): boolean => v === null || (typeof v === "number" && Number.isNaN(v));
     const cnt = Object.fromEntries(TMERGE_TYPES.map((t) => [t, 0])) as Record<TmergeMatchType, number>;
     // per subject: the occurrences (time, value), in data order
-    const bySubj = new Map<string, { t: number; v: number }[]>();
+    const bySubj = new Map<string, { t: number; v: number | string | null }[]>();
     const subjects = new Set(rows.map((r) => key(r[idname]!)));
     const seen = new Set<string>();
     times.forEach((t, k) => {
       if (isMissing(id2[k]!) || Number.isNaN(t)) return;
-      const v = vals === undefined ? 1 : vals[k]!;
+      const v = vals === undefined ? 1 : vals[k] as number | string | null;
       // (a missing value is dropped with na.rm: no split, no count, the last value carried forward)
-      if ((op.type === "tdc" || op.type === "cumtdc") && vals !== undefined && Number.isNaN(v) && naRm) return;
+      if ((op.type === "tdc" || op.type === "cumtdc") && vals !== undefined && missingValue(v) && naRm) return;
       const sk = key(id2[k]!);
       if (!subjects.has(sk)) {
         cnt.missid++;
@@ -457,7 +465,7 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
         bounds.forEach((hi, k) => {
           const piece = { ...r, [tstartname]: lo, [tstopname]: hi };
           // existing event variables stay on the last piece
-          if (k < bounds.length - 1) for (const ev of eventVars) if (ev in piece) piece[ev] = 0;
+          if (k < bounds.length - 1) for (const ev of eventVars) if (ev in piece) piece[ev] = textEvents.has(ev) ? "" : 0;
           pieces.push(piece);
           lo = hi;
         });
@@ -466,11 +474,11 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
       for (const pc of pieces) {
         const a = Number(pc[tstartname]);
         const b = Number(pc[tstopname]);
-        let v: number;
+        let v: number | string | null;
         if (op.type === "tdc") {
           const before = eff.filter((o) => o.t <= a);
           // (tdc(time) without values is an indicator: 0 before the first time)
-          if (before.length === 0) v = vals === undefined ? 0 : (op.init ?? tdcstart);
+          if (before.length === 0) v = vals === undefined ? 0 : (op.init ?? (isText && Number.isNaN(tdcstart) ? null : tdcstart));
           else if (vals === undefined) v = 1;
           else {
             const tmax = maxOf(before.map((o) => o.t));
@@ -487,7 +495,7 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
             let sum = vals === undefined ? 0 : (op.init ?? (Number.isNaN(tdcstart) ? 0 : tdcstart));
             let comp = 0;
             for (const o of before) {
-              const x = vals === undefined ? 1 : o.v;
+              const x = vals === undefined ? 1 : o.v as number;
               const t = sum + x;
               comp += Math.abs(sum) >= Math.abs(x) ? sum - t + x : x - t + sum;
               sum = t;
@@ -496,9 +504,13 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
           }
         } else {
           const here = eff.filter((o) => o.t === b && b > first);
-          if (here.length === 0) v = 0;
+          // (no event: 0, or the empty string for a text event, as R's)
+          if (here.length === 0) v = isText ? "" : 0;
           else if (op.type === "event") v = here.at(-1)!.v;
-          else v = eff.filter((o) => o.t <= b && o.t > first && pieces.some((q) => Number(q[tstopname]) === o.t)).reduce((s, o) => s + o.v, 0);
+          // an interval ending in records of value 0 (censoring) is 0, not the count so far, which goes on after it
+          // (R's, experiments/fix1492/C2/01-surv.txt)
+          else if (here.reduce((s, o) => s + (o.v as number), 0) === 0) v = 0;
+          else v = eff.filter((o) => o.t <= b && o.t > first && pieces.some((q) => Number(q[tstopname]) === o.t)).reduce((s, o) => s + (o.v as number), 0);
         }
         pc[name] = v;
       }
@@ -506,11 +518,15 @@ export function tmerge(data1: DataFrame, data2: DataFrame, options: TmergeOption
     }
     rows = next;
     counts[name] = cnt;
-    if (op.type === "event" || op.type === "cumevent") eventVars.push(name);
+    if (op.type === "event" || op.type === "cumevent") {
+      eventVars.push(name);
+      if (isText) textEvents.add(name);
+      else textEvents.delete(name);
+    }
   }
   const allCols: string[] = [];
   for (const r of rows) for (const c of Object.keys(r)) if (!allCols.includes(c)) allCols.push(c);
   const out: DataFrame = Object.fromEntries(allCols.map((c) => [c, rows.map((r) => (r[c] === undefined ? null : r[c]!))])) as DataFrame;
-  attachState<TmergeState>(out, TMERGE, { eventVars, idname, tstartname, tstopname, counts });
+  attachState<TmergeState>(out, TMERGE, { eventVars, textEvents: [...textEvents], idname, tstartname, tstopname, counts });
   return markData(out);
 }
