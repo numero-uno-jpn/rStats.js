@@ -1544,7 +1544,7 @@ export function rma(
   viOrOptions?: readonly number[] | RmaOptions,
   maybeOptions: RmaOptions = {},
 ): RmaResult {
-  if (typeof viOrOptions !== "object" && viOrOptions !== undefined) viOrOptions = notOptions(viOrOptions, maybeOptions, "rma", ["level","method","intercept"]); // generated: option-keys.mjs
+  if (typeof viOrOptions !== "object" && viOrOptions !== undefined) viOrOptions = notOptions(viOrOptions, arguments, "rma", ["level","method","intercept"]); // generated: option-keys.mjs
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, RMA_KEYS, "rma"); // generated: option-keys.mjs
   if (isOptionsObject(viOrOptions)) checkOptions(nestedOptions(viOrOptions, "control"), RMA_CONTROL_KEYS, "rma", "control"); // generated: option-keys.mjs
   if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "rma", ["level","method","intercept"]); // generated: option-keys.mjs
@@ -2072,7 +2072,7 @@ export function regtest(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof viOrOptions !== "object" && viOrOptions !== undefined) viOrOptions = notOptions(viOrOptions, maybeOptions, "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
+  if (typeof viOrOptions !== "object" && viOrOptions !== undefined) viOrOptions = notOptions(viOrOptions, arguments, "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
   if (isOptionsObject(viOrOptions)) checkOptions(viOrOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs
   if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "regtest", ["level","model","retFit"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, REGTEST_KEYS, "regtest"); // generated: option-keys.mjs

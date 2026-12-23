@@ -156,23 +156,33 @@ const isPlain = (part: ColumnPart, name: string): boolean => part.factor === und
  * The columns of a fit with one column of a call (`log(M)`, `scale(X)`) or of a factor (`Trtreated`, `factor(X)1`) in
  * the place of a predictor of that name, and the data with its values: the slope is then the one in that column (for
  * treatment contrasts the difference between its level and the reference level), the other columns of a factor at 0. An
- * error where another term reads the same data, so that the column cannot change alone. The columns and data as they
+ * error where the other terms and offsets read all the data that it reads, so that the column cannot change alone. The columns and data as they
  * are when no coefficient has the name
  */
-function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame, rows: readonly number[], pred: string): { columns: FitColumns; data: DataFrame } {
+function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame, rows: readonly number[], pred: string, modx: string): { columns: FitColumns; data: DataFrame } {
   const j = columns.parts.findIndex((q) => q.length === 1 && q[0]!.name === pred);
   if (j < 0) return { columns, data };
   const own = columns.parts[j]![0]!;
   const reads = columns.columnsOf(own.variable);
   const isOwn = (part: ColumnPart): boolean => part.variable === own.variable && part.index === own.index;
+  // The column can change alone, the moderator held, when some column of the data that it reads is read by nothing else:
+  // w for I(w / h^2) beside I(w0 / h^2), x for I(x - z) with the moderator z
+  let free = reads.filter((c) => c !== modx);
   for (const q of columns.parts) {
-    const other = q.find((part) => !isOwn(part) && !(part.variable === own.variable && part.factor !== undefined) && columns.columnsOf(part.variable).some((c) => reads.includes(c)));
-    if (other !== undefined) throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself through the term '${q.map((part) => part.name).join(":")}': the model has no single slope`);
+    for (const part of q) {
+      if (isOwn(part) || (part.variable === own.variable && part.factor !== undefined)) continue;
+      const of = columns.columnsOf(part.variable);
+      // (a term of the moderator does not change with it held)
+      if (!free.some((c) => c !== modx && of.includes(c))) continue;
+      free = free.filter((c) => !of.includes(c));
+      if (free.length === 0) throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself through the term '${q.map((part) => part.name).join(":")}': the model has no single slope`);
+    }
     if (q.some((part) => part.variable === own.variable && part.factor?.indicators === true)) {
       throw new RangeError(`the term '${q.map((part) => part.name).join(":")}' has a column for every level: the coefficient of '${pred}' is no difference between levels (fit the model with an intercept and the main effects)`);
     }
   }
-  if ([...columns.offsets.flatMap(columns.columnsOf), info.offsetColumn].some((c) => c !== undefined && reads.includes(c))) {
+  const offsets = [...columns.offsets.flatMap(columns.columnsOf), info.offsetColumn];
+  if (free.every((c) => offsets.includes(c))) {
     throw new RangeError(`the model has an offset of '${reads.join("', '")}': the coefficient of '${pred}' is not the slope`);
   }
   const values: number[] = [];
@@ -211,7 +221,7 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   const fitted = fitColumns(info, data, allRows);
   let columns: FitColumns = fitted;
   // (pred is a column of the data, or the name of a coefficient of a call or a factor)
-  if (fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred))) ({ columns, data } = columnAsPredictor(fitted, info, data, allRows, pred));
+  if (fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred))) ({ columns, data } = columnAsPredictor(fitted, info, data, allRows, pred, modx));
   // the columns by the variables of their parts (a name does not tell: "G2" is a column or a level of G)
   const find = (...variables: string[]): number =>
     columns.parts.findIndex((q) => q.length === variables.length && q.every((part) => variables.some((v) => isPlain(part, v))));

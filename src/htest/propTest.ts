@@ -87,7 +87,7 @@ export function propTest(
   n?: number | readonly number[] | PropTestOptions,
   options: PropTestOptions = {},
 ): PropTestResult {
-  if (typeof n === "string" || typeof n === "boolean") notOptions(n, options, "propTest", ["p","alternative","correct"], "n"); // generated: option-keys.mjs
+  if (typeof n === "string" || typeof n === "boolean") n = notOptions(n, arguments, "propTest", ["p","alternative","correct"], "n"); // generated: option-keys.mjs
   if (isOptionsObject(n)) checkOptions(n, PROP_TEST_KEYS, "propTest"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "propTest", ["p","alternative","correct"]); // generated: option-keys.mjs
   checkOptions(options, PROP_TEST_KEYS, "propTest"); // generated: option-keys.mjs

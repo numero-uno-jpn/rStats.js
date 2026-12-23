@@ -93,7 +93,7 @@ export function onewayTest(
   g?: readonly GroupLabel[] | OnewayTestOptions | DataFrame,
   options: OnewayTestOptions = {},
 ): OnewayTestResult {
-  if (typeof g !== "object" && g !== undefined) notOptions(g, options, "onewayTest", ["varEqual: ...","naAction","varEqual"], "g or data"); // generated: option-keys.mjs
+  if (typeof g !== "object" && g !== undefined) g = notOptions(g, arguments, "onewayTest", ["varEqual: ...","naAction","varEqual"], "g or data"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(g)) checkOptions(g, ONEWAY_TEST_KEYS, "onewayTest"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(g)) checkOptionChoice(g, "naAction", ONEWAY_TEST_NA_ACTION_VALUES, "onewayTest", []); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "onewayTest", ["varEqual: ...","naAction","varEqual"]); // generated: option-keys.mjs

@@ -1,0 +1,2 @@
+- pf, qf with df1 >= 1e19 and df2 >= 1e12: the uniform expansion of the incomplete beta function (Temme; Lugannani and Rice); R was not compared.
+- ckmeans: values of weight 0 sort after equal values of positive weight, and neither the unit of the computation nor any sum reads them (extends the P7 entry).

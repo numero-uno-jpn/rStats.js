@@ -44,35 +44,38 @@ export function checkOptions(
   }
 }
 
-/** Whether `object` is an object or a Map that holds `value` under `key` */
+/**
+ * Whether `object` holds `value` (NaN as itself) under `key`: an array or typed array at an index, a Map or an object
+ * under a key
+ */
 function holds(object: unknown, key: unknown, value: unknown): boolean {
   if (typeof object !== "object" || object === null) return false;
   if (object instanceof Map) return object.has(key) && Object.is(object.get(key), value);
-  return typeof key === "string" && Object.hasOwn(object, key) && Object.is((object as Record<string, unknown>)[key], value);
+  return (typeof key === "string" || typeof key === "number") && Object.hasOwn(object, key) && Object.is((object as Record<string, unknown>)[key], value);
 }
 
 /**
  * Throws a TypeError for a number, string or boolean given where the options object belongs (1.49.2): R's positional
- * arguments, pnorm(1, 5, 2) or tTest(x, y, "less"), would otherwise be ignored and the defaults used. A number followed
- * by an array is let through: Array.prototype.map, forEach, filter and the like call a function with the element, its
- * index and the array, so that xs.map(mean) keeps working. So is a key followed by the object or the Map that holds the
- * first argument under that key, as lodash's mapValues(groups, sd) and Map.prototype.forEach call it. `next` is the
- * argument after `value`, or all the arguments of the function where `value` is the second of them. `examples` are keys for the message, for a number, a string
- * and a boolean; one with a colon is written as it is. `argument` is the name of the argument where the position is not
- * only the options (data in another form of the call).
+ * arguments, pnorm(1, 5, 2) or tTest(x, y, "less"), would otherwise be ignored and the defaults used. Where `value` is
+ * the second argument of the function, `next` is all its arguments, and a callback is let through: (value, index, array)
+ * with array[index] the first argument, so that xs.map(mean) keeps working, and (value, key, object) or a Map's forEach
+ * with the first argument under that key, as lodash's mapValues(groups, sd) calls it. Else `next` is the argument after
+ * `value`, and everything is an error. `examples` are keys for the message, for a number, a string and a boolean; one
+ * with a colon is written as it is. `argument` is the name of the argument where the position is not only the options
+ * (data in another form of the call).
  *
- * A value that is let through comes back as {}, which the generated line assigns to the options: the function behaves
- * as with the value, which has no keys, and what it passes its options on to is not given the value.
+ * A value that is let through comes back as {}, or as undefined with `argument`, which the generated line assigns: the
+ * function behaves as without it, and what it passes its arguments on to is not given the value.
  */
 export function notOptions<T>(value: T, next: unknown, fnName: string, examples: readonly string[], argument?: string): T {
   const kinds = ["number", "string", "boolean"];
   const kind = typeof value;
   const at = kinds.indexOf(kind);
   if (at < 0) return value;
-  const all = Object.prototype.toString.call(next) === "[object Arguments]" ? (next as ArrayLike<unknown>) : undefined;
-  if (all !== undefined) next = all[2];
-  if (at === 0 && (Array.isArray(next) || ArrayBuffer.isView(next))) return {} as T;
-  if (all !== undefined && holds(next, value, all[0])) return {} as T;
+  if (Object.prototype.toString.call(next) === "[object Arguments]") {
+    const all = next as ArrayLike<unknown>;
+    if (holds(all[2], value, all[0])) return (argument === undefined ? {} : undefined) as T;
+  }
   const shown = kind === "string" ? JSON.stringify(value) : String(value);
   const key = examples[at]!;
   const example = key === "" ? "" : `, such as { ${key.includes(":") ? key : `${key}: ${shown}`} }`;

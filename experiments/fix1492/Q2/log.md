@@ -1,0 +1,13 @@
+# Q2: review4 round 2, causalpower C1 to C11 (2026-12-23)
+
+R was not run: the expected values are equivalent calls (a call against its column), brute force (rows of weight 0 removed or reversed), the library's own power, and Paulson's cube-root approximation of the F distribution, which the change does not use.
+
+- C1 fixed. A term carries the mediator or the treatment when it reads every column that the call reads, or when its parts read exactly the columns of the call that are no term of their own (X:M for I(M - C) with C a term, as before). Limit: without a term C of its own, X:M beside the mediator I(M - C) is now taken as a covariate interaction (it reads only one of the columns); so is X:w beside I(w/h^2). First draft of the test expected an error for `w + trt:w` beside I(w - w0); by this rule it is a covariate, and the case was removed.
+- C2 fixed. refined() keeps its bracket inside [lower, upper]. power.mjs: 4032 calls, every root that exists is inside. First draft also warned for p1 above p2 (and p2 below p1) where no root exists; R's recorded result (test/powerStats, #52) has no warning there, so the warnings are unchanged. Open: such an answer comes without a warning, as R.
+- C3, C8 fixed. First run of the test failed with a value of positive weight at 1e300: the BIC is NaN for k >= 3 with or without the values of weight 0 (the others' variances underflow in the unit of the far value). Open, older, not of weight 0.
+- C4 fixed: the table goes through the code of the array.
+- C5 fixed: an error only where the other terms and offsets read every column of the call (the moderator apart).
+- C6, C11 fixed in the generator: at the second position all arguments go to notOptions, which lets a callback through only when the third argument holds the first. frd*Test also needed the stray second argument set to undefined. An independent caveat: pnorm(1, 0, [1]) passes, as array[0] is 1.
+- C9, C10 fixed for df1 >= 1e19 with df2 >= 1e12 by the uniform expansion (f.mjs: at most 2e-11 from Paulson's approximation from 1e12 on, which is its own error there; before up to 1). Elsewhere the code is unchanged. Limits: qf is within a few ulps of 1 and the doubles near 1 are 2e-16 apart, so pf(qf(p)) differs from p by about 2e-16 / sqrt(2/df1 + 2/df2) relative; probabilities so small that the quantile is far from 1 come from bisection (not tested against a reference).
+- C11: test/fix1492-args-positional "lets a number followed by an array through" asserted the old rule for any number and array; it was rewritten to the rule of this item (in its own commit, to be looked at).
+- test/fuzzCoverage fails on the base commit too (see the report).

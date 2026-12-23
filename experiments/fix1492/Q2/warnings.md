@@ -1,0 +1,2 @@
+- No new or changed warning text.
+- functions with options as second argument: the existing TypeError "the options must be an object" / "... must be an array or an object" also for a number followed by an array that does not hold the first argument there.

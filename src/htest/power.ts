@@ -94,7 +94,9 @@ function solveSmall(f: (x: number) => number, power: number, lower: number, uppe
 
 /**
  * The root of f near x0: a bracket x0 / k to x0 k widened until f changes sign, then uniroot to the doubles; where
- * there is none, uniroot over the whole interval [lower, upper] with a tolerance of 0. x0 itself where that has no root
+ * there is none, uniroot over the whole interval [lower, upper] with a tolerance of 0. A root in [lower, upper] stays
+ * there: the bracket does not pass the ends where x0 lies inside (the power of p2 also rises below p1), and where x0
+ * lies outside and f changes sign over the interval, the root is that of the interval. x0 itself where that has no root
  * either (f NaN outside the quantity's range, or no sign change)
  */
 function refined(f: (x: number) => number, x0: number, lower: number, upper: number, options: UnirootOptions): number {
@@ -107,8 +109,11 @@ function refined(f: (x: number) => number, x0: number, lower: number, upper: num
   };
   const f0 = at(x0);
   if (f0 === 0 || Number.isNaN(f0)) return x0;
-  for (let h = 1e-4; h < 1e8 && x0 !== 0; h *= 8) {
-    for (const x of [x0 / (1 + h), x0 * (1 + h)]) {
+  const inside = x0 >= lower && x0 <= upper;
+  const acrossInterval = !inside && at(lower) * at(upper) < 0;
+  for (let h = 1e-4; h < 1e8 && x0 !== 0 && !acrossInterval; h *= 8) {
+    for (const y of [x0 / (1 + h), x0 * (1 + h)]) {
+      const x = inside ? Math.min(Math.max(y, lower), upper) : y;
       const fx = at(x);
       if (fx === 0) return x;
       if (Math.sign(fx) * Math.sign(f0) < 0) {

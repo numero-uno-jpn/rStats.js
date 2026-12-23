@@ -200,7 +200,7 @@ export function chisqTest(
   yOrOptions?: Factor | ChisqTestOptions,
   maybeOptions?: ChisqTestOptions,
 ): ChisqTestResult {
-  if (typeof yOrOptions !== "object" && yOrOptions !== undefined) notOptions(yOrOptions, maybeOptions, "chisqTest", ["B","correct: ...","correct"], "options or y"); // generated: option-keys.mjs
+  if (typeof yOrOptions !== "object" && yOrOptions !== undefined) yOrOptions = notOptions(yOrOptions, arguments, "chisqTest", ["B","correct: ...","correct"], "options or y"); // generated: option-keys.mjs
   if (isOptionsObject(yOrOptions)) checkOptions(yOrOptions, CHISQ_TEST_KEYS, "chisqTest"); // generated: option-keys.mjs
   if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "chisqTest", ["B","correct: ...","correct"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, CHISQ_TEST_KEYS, "chisqTest"); // generated: option-keys.mjs

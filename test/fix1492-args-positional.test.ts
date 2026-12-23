@@ -99,16 +99,15 @@ describe("a primitive where the options object belongs", () => {
     expect(count).toBeGreaterThan(1500);
   });
 
+  // 1.49.2 round 2, C11: the array holds the first argument at the index, as in a callback of Array.prototype.map (only
+  // the second position can be an index; another number followed by an array is refused, test/fix1492-q2-other)
   it("lets a number followed by an array through, as Array.prototype.map calls", () => {
     const wrong: string[] = [];
     for (const { name, p, refused } of positions()) {
-      // (a first argument is never the index of a callback)
-      if (p === 0 || !refused.includes("number")) continue;
-      const args: unknown[] = [...Array.from({ length: p }, () => undefined), 0, [1, 2]];
-      for (const next of [[1, 2], new Float64Array([1, 2])]) {
-        args[p + 1] = next;
+      if (p !== 1 || !refused.includes("number")) continue;
+      for (const array of [[1, 2], new Float64Array([1, 2])]) {
         try {
-          api[name]!(...args);
+          api[name]!(1, 0, array);
         } catch (e) {
           if ((e as Error).message.includes(`not the number 0`)) wrong.push(`${name} ${p}`);
         }

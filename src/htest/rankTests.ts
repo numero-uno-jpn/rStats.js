@@ -253,7 +253,7 @@ export function pageTest(
   blocks?: readonly GroupLabel[] | PageTestOptions,
   maybeOptions: PageTestOptions = {},
 ): HTest {
-  if (typeof groupsOrOptions !== "object" && groupsOrOptions !== undefined) notOptions(groupsOrOptions, blocks, "pageTest", ["alternative: ...","alternative","alternative: ..."], "options or groups or data"); // generated: option-keys.mjs
+  if (typeof groupsOrOptions !== "object" && groupsOrOptions !== undefined) groupsOrOptions = notOptions(groupsOrOptions, arguments, "pageTest", ["alternative: ...","alternative","alternative: ..."], "options or groups or data"); // generated: option-keys.mjs
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptions(groupsOrOptions, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptionChoice(groupsOrOptions, "alternative", PAGE_TEST_ALTERNATIVE_VALUES, "pageTest"); // generated: option-keys.mjs
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptionChoice(groupsOrOptions, "naAction", PAGE_TEST_NA_ACTION_VALUES, "pageTest", []); // generated: option-keys.mjs

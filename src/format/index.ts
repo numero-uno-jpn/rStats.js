@@ -40,7 +40,7 @@ export { report, type ReportOptions, type ReportStyle, type ReportEffectSize } f
  * @category Output
  */
 export function translateWarning(message: string, locale?: FormatLocale): string {
-  if (typeof locale !== "object" && locale !== undefined) notOptions(locale, arguments, "translateWarning", ["tag: ...","tag","tag: ..."], "locale"); // generated: option-keys.mjs
+  if (typeof locale !== "object" && locale !== undefined) locale = notOptions(locale, arguments, "translateWarning", ["tag: ...","tag","tag: ..."], "locale"); // generated: option-keys.mjs
   checkOptions(locale, TRANSLATE_WARNING_KEYS, "translateWarning"); // generated: option-keys.mjs
   return translateWarningFromCatalog(message, locale);
 }
