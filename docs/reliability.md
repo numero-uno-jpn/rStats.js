@@ -197,6 +197,267 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV261 | forestPlotData did not use the study labels kept with a meta-analysis fit. | low | ? | 1.49.2 | independent review |
+| RV260 | format() of an mle fit printed the covariance matrix without the parameter names. | low | ? | 1.49.2 | independent review |
+| RV259 | simSlopes, johnsonNeyman and the mediation functions given a mixed model failed with an internal TypeError. | low | ? | 1.49.2 | independent review |
+| RV258 | Functions of one kind of meta-analysis given another (rmaMh, rmaPeto, rmaGlmm, rmaMv) failed with internal TypeErrors, or funnelPlotData called the fit a meta-regression. | low | ? | 1.49.2 | independent review |
+| RV257 | metabin reported a study without events in either group as left out for missing values. | low | ? | 1.49.2 | independent review |
+| RV256 | aovEz reported a subject with one missing response as missing values in the response and in id. | low | ? | 1.49.2 | independent review |
+| RV255 | moderatedMediation computed its default moderator and treatment values from rows of weight 0 too. | low | ? | 1.49.2 | independent review |
+| RV254 | forestPlotData and funnelPlotData drew the study intervals at 95 % whatever confidence level the meta-analysis was fitted with, so the level option of metagen, metabin and the other meta functions had no effect. | medium | ? | 1.49.2 | independent review |
+| RV253 | format() of multinom, multinomSummary and survfitCoxph results printed tables without the names of the classes, terms and columns. | low | ? | 1.49.2 | independent review |
+| RV252 | predictRma returned empty results without a message when newmods was not an array (an object of columns or a single number). | low | ? | 1.49.2 | independent review |
+| RV251 | rq and geeglm stopped with a singular-matrix error when levels declared a level with no observations. | medium | ? | 1.49.2 | independent review |
+| RV250 | predict of a coxph fit in array form failed with an internal TypeError. | low | ? | 1.49.2 | independent review |
+| RV249 | drop1, step, add1, extractAIC and predict given a fit they do not support failed with an internal TypeError, extractAIC of mixed models returned NaN, and predictionBandData of a glm fit returned NaN limits. | low | ? | 1.49.2 | independent review |
+| RV248 | `coxph`, `survreg` and `coxme` fits with contrasts could not be used for predictions on new data: survfitCoxph(newdata), survregPredict(newdata), emmeans and jointTests stopped with an error. | medium | ? | 1.49.2 | independent review |
+| RV247 | aov results (without Error strata) were refused by predict on a data frame, emmeans and related functions, and (weighted fits) by drop1 and step, although the same lm fit is accepted; dummyCoef of an aov fit with contrasts returned wrong effects without a warning. | medium | ? | 1.49.2 | independent review |
+| RV246 | `modelTables` and `proj` (fits without Error strata): for some row orders the projections used effects whose signs belong to another decomposition, so a group's mean or effect was given under another group's name, without a warning (about 0 to 2 % of random row orders of one-way designs). | high | ? | 1.49.2 | independent review |
+| RV245 | null was not treated as NaN in the pilot data of ssizeCT, powerCT, ssizeEpi, powerEpi and numDEpi, nor in the start values of nlminb. | low | ? | 1.49.2 | independent review |
+| RV244 | An empty string among numbers was read as 0; it is now a missing value, as null and NaN. | high | ? | 1.49.2 | independent review |
+| RV243 | Vectors or formula columns of different lengths returned numbers in loessSmooth, genqInterval, btm, loess, survfit, pageTest, drop1, add1 and step; now a RangeError. | high | ? | 1.49.2 | independent review |
+| RV242 | An unknown string for an option of literal values silently selected another method; now a RangeError. | high | ? | 1.49.2 | independent review |
+| RV241 | A number, string or boolean given where the options object belongs was silently ignored (R positional calls such as pnorm(1, 5, 2) used the defaults); now a TypeError. | high | ? | 1.49.2 | independent review |
+| RV240 | `quantile` search (qf and others): a slope lost to rounding was taken as convergence and the start returned (qf(6.7e-109, 1.6e15, 0.06) was 1). | low | ? | 1.49.2 | independent review |
+| RV239 | `digamma`: just above a negative integer up to 38% off. besselY: tiny x with a tiny order 0 or wrong. | medium | ? | 1.49.2 | independent review |
+| RV238 | `svd`: a matrix without columns gave u of zeros; the identity. | medium | ? | 1.49.2 | independent review |
+| RV237 | `chol` (pivot): the default tolerance was twice LAPACK's: diag(4, 1.2e-15) had rank 1, is 2. | low | ? | 1.49.2 | independent review |
+| RV236 | `kappa`: with invZ and z beyond 2^±256 off by the power of 2. | medium | ? | 1.49.2 | independent review |
+| RV235 | `prcomp`: a given scale with 0 or NaN was dropped and the columns decomposed unscaled; an error. | medium | ? | 1.49.2 | independent review |
+| RV234 | `eigen`, `schur`: a strongly graded matrix did not converge; a 2 x 2 block below about 1e-162 of the rest had wrong eigenvalues (complex pairs real). | medium | ? | 1.49.2 | independent review |
+| RV233 | `polyroot`: coefficients whose quotient leaves the double range gave 0 roots or an error. | medium | ? | 1.49.2 | independent review |
+| RV232 | `grad`: with two or more coordinates a derivative below 1e-20 was a negative number of the wrong size. | medium | ? | 1.49.2 | independent review |
+| RV231 | `barylag`: tiny values on large nodes gave 0 (2.375e-300 expected). | low | ? | 1.49.2 | independent review |
+| RV230 | `splinefun`: the third derivative at NaN was a number; NaN. splinefunH with no points returned NaN values; an error. | medium | ? | 1.49.2 | independent review |
+| RV229 | `splinefun` monoH.FC: monotone data with a flat interval after a steep one gave a curve rising above the data (15.04 for a maximum of 15). | low | ? | 1.49.2 | independent review |
+| RV228 | `optim` CG: par and value could belong to different points (maxit, abstol): 55 of 1500 random problems; now value = fn(par). | medium | ? | 1.49.2 | independent review |
+| RV227 | `optim` BFGS, CG: a failed line search where f is not finite returned a point outside the domain with value NaN; the start of that search and its value. | medium | ? | 1.49.2 | independent review |
+| RV226 | `nlm`, `nlminb`, `constrOptim`, `ode`: a function that writes to its argument changed the solver's state (wrong result); it is given copies. | medium | ? | 1.49.2 | independent review |
+| RV225 | `nlm`: after a first trial value that was not finite, f was called with NaN for the rest of the line search. | medium | ? | 1.49.2 | independent review |
+| RV224 | `nlm`: an objective of size 1e200 or 1e-200 stopped near the start; minimised in scaled form. | medium | ? | 1.49.2 | independent review |
+| RV223 | `nlm`: parameters of very different curvature stopped with code 2 far from the minimum (an ordinary regression: SSE 2894 for 0.331); it goes on with the hessian by differences. | high | ? | 1.49.2 | independent review |
+| RV222 | `nlminb`: a non-negative objective with a parameter beyond 1e10 times its start stopped with "singular convergence (7)" (1.34e10 for 5e11); it goes on. | medium | ? | 1.49.2 | independent review |
+| RV221 | `nlminb`: an objective Inf or NaN outside its domain stopped at the start; the search goes on (x/2 - log x from 20: 2, was 20). | medium | ? | 1.49.2 | independent review |
+| RV220 | `nlminb`: a failed line search, or a step without progress, was convergence 0 away from a minimum (a gradient of the wrong sign); now "false convergence (8)". | high | ? | 1.49.2 | independent review |
+| RV219 | `nlminb`: an objective much smaller than 1 (data of size 1e-7, 1e-14 * rosenbrock) stopped far from the minimum with convergence 0; it now reaches it (the decay fit: [2e-7, 0.3], was [1.17e-7, 0.1]). | high | ? | 1.49.2 | independent review |
+| RV218 | pprPredict accepted rows of another width. | low | ? | 1.49.2 | independent review |
+| RV217 | r functions recursed without end on a non-number parameter. | high | ? | 1.49.2 | independent review |
+| RV216 | loess wrong for x near 1e+-80. | low | ? | 1.49.2 | independent review |
+| RV215 | loess weights not checked. | medium | ? | 1.49.2 | independent review |
+| RV214 | the descriptions of `a` and `b` of `rpareto` and its relatives were swapped in the documentation | medium | ? | 1.49.2 | independent review |
+| RV213 | loess direct far extrapolation. | medium | ? | 1.49.2 | independent review |
+| RV212 | Noncentral rt/rf/rbeta vector parameters. | medium | ? | 1.49.2 | independent review |
+| RV211 | runmed Infinity with NaN. | medium | ? | 1.49.2 | independent review |
+| RV210 | tukeySmooth underflow. | medium | ? | 1.49.2 | independent review |
+| RV209 | smoothSpline wrong for y near 1e+-160. | medium | ? | 1.49.2 | independent review |
+| RV208 | loess fit without observations was 0. | medium | ? | 1.49.2 | independent review |
+| RV207 | predictLoess returned 0 for too few columns. | medium | ? | 1.49.2 | independent review |
+| RV206 | loess symmetric returned a zero fit. | high | ? | 1.49.2 | independent review |
+| RV205 | qf returned 1 for tiny df1 and huge df2. | low | ? | 1.49.2 | independent review |
+| RV204 | the moments of the Kumaraswamy distribution (`distSummary`) were NaN or Infinity | medium | ? | 1.49.2 | independent review |
+| RV203 | pf/qf wrong for df1 >= 1e35. | medium | ? | 1.49.2 | independent review |
+| RV202 | small exact probabilities of `pbirthday` were noise | low | ? | 1.49.2 | independent review |
+| RV201 | Tiny Dunnett p values wrong. | low | ? | 1.49.2 | independent review |
+| RV200 | Noncentral pbeta/pf wrong for a shape near 1e15. | medium | ? | 1.49.2 | independent review |
+| RV199 | the symmetry test of the `mvt` functions was too strict beside 0 | low | ? | 1.49.2 | independent review |
+| RV198 | `pmvt` was wrong at df >= 1e16 | medium | ? | 1.49.2 | independent review |
+| RV197 | `pmvt` was wrong at small degrees of freedom in 3 or more dimensions | medium | ? | 1.49.2 | independent review |
+| RV196 | `qmvt` returned 7.25e21 for quantiles beyond 2^60 | medium | ? | 1.49.2 | independent review |
+| RV195 | `pmvnorm`, `pmvt`, `qmvnorm`, `qmvt` accepted indefinite matrices | medium | ? | 1.49.2 | independent review |
+| RV194 | Equicorrelated Dunnett integral wrong at large finite df (emmeans). | high | ? | 1.49.2 | independent review |
+| RV193 | pbirthday/qbirthday wrong with many classes. | high | ? | 1.49.2 | independent review |
+| RV192 | pmvt NaN or 0 at df < 1. | high | ? | 1.49.2 | independent review |
+| RV191 | qmvnorm/qmvt wrong for small variances. | high | ? | 1.49.2 | independent review |
+| RV190 | `ppoints` of a one-element array returned one point | low | ? | 1.49.2 | independent review |
+| RV189 | `lowess`: one infinite y made every value NaN. | medium | ? | 1.49.2 | independent review |
+| RV188 | medianChart made a group of null labels. | low | ? | 1.49.2 | independent review |
+| RV187 | qccOverdispersionTest accepted counts above size. | medium | ? | 1.49.2 | independent review |
+| RV186 | mqcc scored newdata of another group size with the data's. | medium | ? | 1.49.2 | independent review |
+| RV185 | shewhartRules ignored a one-element center. | medium | ? | 1.49.2 | independent review |
+| RV184 | ocCurves dropped a count on a limit. | high | ? | 1.49.2 | independent review |
+| RV183 | d2(25) and d3(50) were NaN: charts of groups of 25 had no limits. | high | ? | 1.49.2 | independent review |
+| RV182 | data-frame newdata, truncated prcomp, array of arrays | low | ? | 1.49.2 | independent review |
+| RV181 | emmipData type, funnel of meta-regression, rma.mh weights, np centre line | medium | ? | 1.49.2 | independent review |
+| RV180 | ordinalProbData held factor(x) at its mean | high | ? | 1.49.2 | independent review |
+| RV179 | emmeans comparison arrows on another scale than the means | high | ? | 1.49.2 | independent review |
+| RV178 | survPlotData/survTableData did not read survfitCoxph results | high | ? | 1.49.2 | independent review |
+| RV177 | date labels and missing values in file units, long-string label order, ISO 1000 ms, __proto__ columns, colNames with skip | low | ? | 1.49.2 | independent review |
+| RV176 | xlsx rows without r, _xHHHH_ escapes, duplicate colNames, CP932, non-ASCII set names, variable set names, sas7bdat names | medium | ? | 1.49.2 | independent review |
+| RV175 | string missing values and value labels of `readSav`/`readPor` lost leading blanks, so wrong cells were null | high | ? | 1.49.2 | independent review |
+| RV174 | readPor lost a missing range followed by a discrete value | high | ? | 1.49.2 | independent review |
+| RV173 | readXpt returned later members as rows of the first | high | ? | 1.49.2 | independent review |
+| RV172 | confidence level rounded with digits or printed with all decimals; a covariate pA shown as a p-value | low | ? | 1.49.2 | independent review |
+| RV171 | robust standard errors of `coxph`, headings with "knha", heterogeneity of two studies, `aovSummary` with strata and `report` of Fisher's test were missing or wrong | medium | ? | 1.49.2 | independent review |
+| RV170 | format() shifted ARIMA standard errors with fixed coefficients | high | ? | 1.49.2 | independent review |
+| RV169 | report() called a Wilcoxon location shift a CI for mean difference | high | ? | 1.49.2 | independent review |
+| RV168 | unrelated vectors of one length were tabled on coefficient or variable rows | high | ? | 1.49.2 | independent review |
+| RV167 | a count or proportion named p was labelled p-value | high | ? | 1.49.2 | independent review |
+| RV166 | format() of an emmeans grid ignored non-estimable rows, type "response" and warnings | high | ? | 1.49.2 | independent review |
+| RV165 | `coxphResiduals`: weighted deviance residuals of events were not sqrt(w) d, and NaN where w m > 1 (as R) | medium | ? | 1.49.2 | independent review |
+| RV164 | SSlogis had no start for decreasing data. | medium | ? | 1.49.2 | independent review |
+| RV163 | rq method fn failed on tied integer data. | medium | ? | 1.49.2 | independent review |
+| RV162 | survreg read interval2 (0, u] as left censored for location-scale distributions. | medium | ? | 1.49.2 | independent review |
+| RV161 | coxphResiduals was wrong for covariates near 1e+-200. | medium | ? | 1.49.2 | independent review |
+| RV160 | clm failed with a call in nominal. | medium | ? | 1.49.2 | independent review |
+| RV159 | crr could diverge, and its time grew as n^4. | medium | ? | 1.49.2 | independent review |
+| RV158 | rq rank intervals were wrong at small responses or large covariates. | high | ? | 1.49.2 | independent review |
+| RV157 | rma EE/FE with a zero variance returned NaN without a message. | medium | ? | 1.49.2 | independent review |
+| RV156 | isInfluential.dfbetas was false where dfbetas is NaN. | low | ? | 1.49.2 | independent review |
+| RV155 | lm influence measures were wrong or NaN for a tiny response. | medium | ? | 1.49.2 | independent review |
+| RV154 | netconnection and netposet accepted vectors or rows of unequal length. | low | ? | 1.49.2 | independent review |
+| RV153 | baujat ignored the study labels. | low | ? | 1.49.2 | independent review |
+| RV152 | rmaMv with UN, HCS or HAR could stop short of the maximum without a warning. | high | ? | 1.49.2 | independent review |
+| RV151 | The survdiff result did not record rho. | low | ? | 1.49.2 | independent review |
+| RV150 | btm with random effects failed on a contest without an outcome. | medium | ? | 1.49.2 | independent review |
+| RV149 | survfit with a robust variance, ctype 2 and stype 1 gave too narrow limits (S multiplied twice). | high | ? | 1.49.2 | independent review |
+| RV148 | `format` of a meta-analysis: heterogeneity dropped when an interval is NaN (k = 2); now shown. | medium | ? | 1.49.2 | independent review |
+| RV147 | `metagen` dataUsage: seTE 0 was "missing"; now "invalidValue". | low | ? | 1.49.2 | independent review |
+| RV146 | `forestPlotData` (`rma`.mh, `rma`.peto, `rma`.mv, `rma`.glmm): studies renumbered and slab ignored; now the fit's labels / input numbers; labels may be given for all studies. | medium | ? | 1.49.2 | independent review |
+| RV145 | the lm influence functions of a `glm` fit returned NaN, and the glm ones of an `lm` fit threw a TypeError from inside | low | ? | 1.49.2 | independent review |
+| RV144 | `rma` threw on `mods` given as a typed array | low | ? | 1.49.2 | independent review |
+| RV143 | `regtest`: a dropped predictor returned the moderator's test as the asymmetry test; now an error. | medium | ? | 1.49.2 | independent review |
+| RV142 | `predictRma`: se wrong for moderators with a large common value (1.8 % at 1e8); now stable. | medium | ? | 1.49.2 | independent review |
+| RV141 | `rma`: an iteration that ran out returned the unconverged tau^2 silently; now an error. | medium | ? | 1.49.2 | independent review |
+| RV140 | `escalc`: negative cells or ai > n1i gave negative variances; now an error. SMD/ZCOR +-Inf now NaN with the warning. | medium | ? | 1.49.2 | independent review |
+| RV139 | `confintRma`: I^2 0 and H^2 1 for EE/FE fits; now an error (metafor). | high | ? | 1.49.2 | independent review |
+| RV138 | `pairwise`: events > n gave an estimate; now an error. | medium | ? | 1.49.2 | independent review |
+| RV137 | `decompDesign`: a treatment name with ":" gave df -1; now right. | medium | ? | 1.49.2 | independent review |
+| RV136 | `confintRmaMv`: upper bound = estimate for tiny-scale data; now the bound. | medium | ? | 1.49.2 | independent review |
+| RV135 | `rmaGlmm` CM.EL: tau2 1681 on sparse tables (ll -30.1); now the maximum (about 6, ll -19.1). | high | ? | 1.49.2 | independent review |
+| RV134 | `vcalc`, `robustRma`: missing cluster labels formed one cluster; now an error. | medium | ? | 1.49.2 | independent review |
+| RV133 | `metareg`: 95 % intervals for a fit with another levelMa; now the fit's level. | medium | ? | 1.49.2 | independent review |
+| RV132 | `trimfill`: methodTauCi "BJ" became "QP"; now kept. | medium | ? | 1.49.2 | independent review |
+| RV131 | `cumulRmaMh`, `leave1outRmaMh`, `baujatPlotData`: threw when a step had no events (rmaPeto) or on typed arrays; now NaN for the step / works. | low | ? | 1.49.2 | independent review |
+| RV130 | `netmeta`, `discomb`: seTE Inf was accepted; now an error. | medium | ? | 1.49.2 | independent review |
+| RV129 | meta functions, rmaMh, rmaGlmm, rmaMv, escalc, regtest, predictRma, netrank, pairwise, metabias, trimfill, metainf/metacum pooled: unknown values gave another choice silently; now RangeError. levelMa 95 gave NaN limits; now RangeError. | medium | ? | 1.49.2 | independent review |
+| RV128 | `metainf`, `metacum` of `metapropGlmm`: inverse-variance pooling (-1.563); now GLMM refits (-1.634, R). | high | ? | 1.49.2 | independent review |
+| RV127 | `discomb`, `netcomb`: multi-arm studies had comparisons - rank df and the two-arm tau2; now sum(arms - 1) - rank and netmeta's tau2 (0.0599 -> 0.1002 in the report's data). | high | ? | 1.49.2 | independent review |
+| RV126 | `netmeta`, `discomb`, `netcomb`: a multi-arm study with a missing or repeated comparison gave wrong weights (se 0, negative weights); now an error. | high | ? | 1.49.2 | independent review |
+| RV125 | `metaSubgroup`(tauCommon): the random intervals were classic 95 %; now the refit's method and level. | high | ? | 1.49.2 | independent review |
+| RV124 | `metainf`, `metacum`, `trimfill` (`metaprop`, `metarate`, `metamean`, `metacor`): the fit's null effect was dropped: a test against 0 (p 9e-8) where the fit has none; now NaN, or the fit's null. They also take levelPredict and levelHetstat. | high | ? | 1.49.2 | independent review |
+| RV123 | `mjca`: rowdist and rowinertia were not the chi-square distances and inertias of the rows (as R's ca) | high | ? | 1.49.2 | independent review |
+| RV122 | ldaPredict named columns, isoMDS matrix, ckmeans zero weights, naiveBayesPredict, caCoord, dist | medium | ? | 1.49.2 | independent review |
+| RV121 | `classIntervals`: empty or NaN breaks | medium | ? | 1.49.2 | independent review |
+| RV120 | lda CV with an unused class mislabelled the posterior columns | high | ? | 1.49.2 | independent review |
+| RV119 | kmeans clustered null as 0 | high | ? | 1.49.2 | independent review |
+| RV118 | specPgram, cpgram, findfrequency, boxCoxLambda at extreme or particular values | medium | ? | 1.49.2 | independent review |
+| RV117 | bizdays/monthdays/easter frequencies and periods, two NYSE closings | medium | ? | 1.49.2 | independent review |
+| RV116 | ets damped, forecastEts and forecastStlm bias adjustment | medium | ? | 1.49.2 | independent review |
+| RV115 | unequal lengths, too many lags, too large qstar, short newxreg or sStart accepted | medium | ? | 1.49.2 | independent review |
+| RV114 | unknown option strings selected another method | medium | ? | 1.49.2 | independent review |
+| RV113 | `forecast` levels: fractions read as percentages and out-of-range levels silently accepted | medium | ? | 1.49.2 | independent review |
+| RV112 | autoArima with xreg or lambda chose d and D from the raw series | high | ? | 1.49.2 | independent review |
+| RV111 | cvLm wrong with collinear or constant columns and with large column offsets | high | ? | 1.49.2 | independent review |
+| RV110 | rwf with lag > 1 and drift left the drift out of the forecasts | high | ? | 1.49.2 | independent review |
+| RV109 | arima0 fits with differencing forecast the differenced series | high | ? | 1.49.2 | independent review |
+| RV108 | weights of an extreme unit, `trimWeights` with NaN, `mediate` without an intercept, checks of the weights, a missing group in `tableOneSmd` | medium | ? | 1.49.2 | independent review |
+| RV107 | simple slopes depended on the origin of interacting covariates | medium | ? | 1.49.2 | independent review |
+| RV106 | moderatedMediation monteCarlo silently wrong for boolean moderators, unused terms and logistic models | high | ? | 1.49.2 | independent review |
+| RV105 | the ML refit's minimum, calls in random-effects terms, degrees of freedom and likelihood ratio tests at small scales, the model returned by `lmerStep`, and the bootstrap with a weight-0 row | medium | ? | 1.49.2 | independent review |
+| RV104 | profile limits too narrow at a correlation of ±1 | high | ? | 1.49.2 | independent review |
+| RV103 | simulateGlmer ignored prior weights for Gamma and gaussian | high | ? | 1.49.2 | independent review |
+| RV102 | glmer failed on a weight-0 row outside the binomial identity link's range | low | ? | 1.49.2 | independent review |
+| RV101 | glmer returned a singular fit although a lower minimum lay inside | medium | ? | 1.49.2 | independent review |
+| RV100 | glmer's estimate depended on the unit of a random-slope covariate | high | ? | 1.49.2 | independent review |
+| RV99 | lmer could return a local minimum (covariate units, boundary) | high | ? | 1.49.2 | independent review |
+| RV98 | `polrSummary` / `polrConfint`: a covariate near 1e200 or 1e-200, returned SE Inf with t 0, or SE 0 with t Inf; now standard errors in the unit of the covariate. | medium | ? | 1.49.2 | independent review |
+| RV97 | `clmmPredict`: conditional newdata with a factor or log() slope, returned NaN, or "object not found"; now a clear error (not supported). | medium | ? | 1.49.2 | independent review |
+| RV96 | `clmmPredict`: conditional newdata with a logical grouping factor, returned population predictions; now the group's. | medium | ? | 1.49.2 | independent review |
+| RV95 | `polrPredict`: newdata with factor(x) in the formula, returned "object 'factor(x)' not found"; now predictions. | medium | ? | 1.49.2 | independent review |
+| RV94 | `tobitSummary`: an aliased column, returned Wald df counting it; now df of the estimable coefficients. | medium | ? | 1.49.2 | independent review |
+| RV93 | `multinom`: about 130000 rows or more, returned stack overflow; now fits. | medium | ? | 1.49.2 | independent review |
+| RV92 | `coxph`: tt() fit with robust: true, returned an error asking for cluster or id; now the robust variance by subject. | medium | ? | 1.49.2 | independent review |
+| RV91 | `coxph`: tt() fit, returned rsq and maxrsq with the number of split rows; now with the number of subjects, as R. | medium | ? | 1.49.2 | independent review |
+| RV90 | `coxph`: tt() fit with the robust variance (non-integer weights) and no cluster(), returned a sandwich over the split rows as if independent; now summed over the subjects (differs from R). | high | ? | 1.49.2 | independent review |
+| RV89 | `clmm`: a single slope term (0 + x | s) with abs(nAGQ) > 1, returned a likelihood without the rows with x = 0 (wrong thresholds, coefficients, SD); now all rows. | high | ? | 1.49.2 | independent review |
+| RV88 | `cvGlmnet`: typeMeasure "auc" with weights or unequal folds, returned unweighted pairs and a plain mean of the folds; now weighted pairs, folds weighted by their weights (R's numbers). | medium | ? | 1.49.2 | independent review |
+| RV87 | `cvGlmnet`: typeMeasure "auc", returned 1 - AUC as cvm/cvup/cvlo; now the AUC (lambdaMin and lambda1se choose as before). | high | ? | 1.49.2 | independent review |
+| RV86 | `coxmeAnova`: several fits on different rows, returned a p-value; now an error. | medium | ? | 1.49.2 | independent review |
+| RV85 | `coxmeAnova`: one fit, a later term with missing values, returned smaller models on more rows: negative chisq; now all on the rows of the fit. | high | ? | 1.49.2 | independent review |
+| RV84 | `coxmeAnova`: one fit with strata(), returned intermediate rows refitted without strata: wrong loglik, negative chisq; now refits stratified. | high | ? | 1.49.2 | independent review |
+| RV83 | `coxph`: frailty fit: confLevel outside (0,1), init, control, cluster(), start >= stop, event at Infinity, returned NaN limits, ignored options, or a fit; now errors. | medium | ? | 1.49.2 | independent review |
+| RV82 | `coxph`: frailty fit with a constant or collinear covariate, returned all coefficients 0, df -1.7e291, or se Infinity, without warning; now the aliased coefficient NaN, the rest as without it (as coxph). | high | ? | 1.49.2 | independent review |
+| RV81 | `coxph`: frailty fit with theta = 0 (also when REML finds no heterogeneity), returned standard errors, coefficient df and tests inflated by the frailty block; now those of the model without the term. | high | ? | 1.49.2 | independent review |
+| RV80 | `tmerge`: cumevent with `value` where an interval ends in a record of value 0, returned the running count; now 0, as R. | high | ? | 1.49.2 | independent review |
+| RV79 | `tmerge`: text values of tdc or event, returned NaN, and no split; now the strings (empty string for no event, null before a tdc's first time), as R. | high | ? | 1.49.2 | independent review |
+| RV78 | `survfit`: se(rmean) with case weights 1e200 or 1e-200, returned 0 or Infinity; now the value of weights 1 over sqrt(w). | medium | ? | 1.49.2 | independent review |
+| RV77 | `survreg`: a location-scale response of extreme size (1e200, 1e-200), returned NaN or 0 for seFit, ld residuals, dfbeta, robust SE; now values that scale with the response. | medium | ? | 1.49.2 | independent review |
+| RV76 | `survregPredict`: seFit on a robust or cluster fit, returned the model-based standard errors; now those of `var`, the robust variance. | high | ? | 1.49.2 | independent review |
+| RV75 | `survfit`: robust variance with `id` and case weights that change within a subject, returned standard errors using each subject's first weight; now each row's weight in its terms (infinitesimal jackknife by subject). | high | ? | 1.49.2 | independent review |
+| RV74 | `survfitCoxph`: a newdata profile with a very large risk score, returned NaN before the first event; now survival 1 there. | low | ? | 1.49.2 | independent review |
+| RV73 | `clogit`: confLevel outside (0, 1) with method "exact", returned NaN limits; now a RangeError. | medium | ? | 1.49.2 | independent review |
+| RV72 | `concordance`: a time censored at Infinity, a NaN stratum, negative or infinite weights, times equal up to rounding in the array form, returned a dropped or uncounted row, a number from negative weights, or a result unlike coxph; now the censoring is kept, the NaN stratum dropped, such weights an error, near-equal times merged. | medium | ? | 1.49.2 | independent review |
+| RV71 | `concordance`: a missing status, returned the row counted as censored; now the row is dropped. | high | ? | 1.49.2 | independent review |
+| RV70 | `survfitCoxph`: `init` with a column that is rescaled inside, returned wrong curves; now `init` is rescaled with the column. | high | ? | 1.49.2 | independent review |
+| RV69 | `clogit`: method "exact" with covariates in very different units, returned NaN for one coefficient and a wrong other one, without warning; now the same fit whatever the unit. | high | ? | 1.49.2 | independent review |
+| RV68 | rlm tolerances were set by the largest value in the data. | medium | ? | 1.49.2 | independent review |
+| RV67 | Method "br" stopped above the minimum on tied data. | high | ? | 1.49.2 | independent review |
+| RV66 | `nls` bounds and derivatives, the `mle` profile, `rq` covariance and rank intervals, splines: see CHANGELOG.md | medium | ? | 1.49.2 | independent review |
+| RV65 | emtrends of x with other terms in x, of a factor, of higher degree; nested contrast labels; response scale of non-estimable rows. | medium | ? | 1.49.2 | independent review |
+| RV64 | Case weights of clm, clmm, polr and coxph were not used for the weights of the grid. | high | ? | 1.49.2 | independent review |
+| RV63 | coxph grids without an intercept column called estimable cells non-estimable or the reverse. | high | ? | 1.49.2 | independent review |
+| RV62 | Rows of weight 0 entered the null basis of the estimability check. | high | ? | 1.49.2 | independent review |
+| RV61 | Response of strings or booleans; anova of fits of different responses; newoffset without newdata was ignored. | medium | ? | 1.49.2 | independent review |
+| RV60 | geeQIC for quasi families used the wrong quasi-likelihood. | medium | ? | 1.49.2 | independent review |
+| RV59 | Rows dropped for missing values were counted; aliased columns had standard errors. | high | ? | 1.49.2 | independent review |
+| RV58 | geeAnova lost the levels of the fit and compared fits of different responses. | medium | ? | 1.49.2 | independent review |
+| RV57 | Unstructured correlation ignored the waves. | high | ? | 1.49.2 | independent review |
+| RV56 | step/drop1/add1 at extreme scales; level "" of a factor made by a call. | medium | ? | 1.49.2 | independent review |
+| RV55 | seContrast with weights or a matrix of the wrong number of rows; aliased columns at extreme scales. | medium | ? | 1.49.2 | independent review |
+| RV54 | dummyCoef and modelTables ignored the levels and the intercept of the fit. | medium | ? | 1.49.2 | independent review |
+| RV53 | Columns named T or F were read as TRUE and FALSE. | high | ? | 1.49.2 | independent review |
+| RV52 | Residual standard deviation under- or overflowed at extreme scales of the response. | medium | ? | 1.49.2 | independent review |
+| RV51 | `simulateGlm`: gaussian residual scale at extreme scales; glm.nb with infinite theta draws Poisson. | medium | ? | 1.49.2 | independent review |
+| RV50 | lmerAnova type III wrong for a covariate with a large mean (rank tolerance of ginv); now a QR with tol 0. | high | ? | 1.49.2 | independent review |
+| RV49 | blandAltmanRepeated missing subject and zou warning; blandAltmanRegression equal means | medium | ? | 1.49.2 | independent review |
+| RV48 | aov(x, g) rejected the label empty string | medium | ? | 1.49.2 | independent review |
+| RV47 | `bootTTOST`/`tTOST` paired: results depended on the units | high | ? | 1.49.2 | independent review |
+| RV46 | `free1wayConfint`: finite limit from rounding noise | high | ? | 1.49.2 | independent review |
+| RV45 | tamhaneT2Test list form ignored levels | low | ? | 1.49.2 | independent review |
+| RV44 | `polychor`: negative variance and wrong estimate from inaccurate small cell probabilities | medium | ? | 1.49.2 | independent review |
+| RV43 | polyserial ML/stdErr returned the bound where the maximum is interior | high | ? | 1.49.2 | independent review |
+| RV42 | powerRocTest ignored options; auc of a smoothed curve with partialAuc threw; timeROCConfint dataUsage | low | ? | 1.49.2 | independent review |
+| RV41 | `covRoc`/`powerRocTest` obuchowski: sign of the covariance for curves of opposite directions | high | ? | 1.49.2 | independent review |
+| RV40 | powerFree1wayTest could not solve delta for less or mu != 0 | medium | ? | 1.49.2 | independent review |
+| RV39 | Obuchowski variance with unequal standard deviations and partial areas | high | ? | 1.49.2 | independent review |
+| RV38 | polyserial chisq over wrong classes | high | ? | 1.49.2 | independent review |
+| RV37 | `ksTest`, `tTest`, `wilcoxTest`, `ansariTest`: a function name given as `y` silently gave a two-sample result | high | ? | 1.49.2 | independent review |
+| RV36 | mcreg jackknife NaN without warning | low | ? | 1.49.2 | independent review |
+| RV35 | smoothRoc logistic/Cauchy fits depend on units | high | ? | 1.49.2 | independent review |
+| RV34 | ICC with missing ratings stuck at a zero variance | high | ? | 1.49.2 | independent review |
+| RV33 | smoothRoc discrete densities; timeROCCompare adjusted; powerRocTest options and kappa | medium | ? | 1.49.2 | independent review |
+| RV32 | formula ROC curves with missing markers mispaired | high | ? | 1.49.2 | independent review |
+| RV31 | mantelhaenTest exact underflow | medium | ? | 1.49.2 | independent review |
+| RV30 | free1way permutation tails, weights, large exact cases, matching of options | high | ? | 1.49.2 | independent review |
+| RV29 | epiSss*/epiSsequ* null side; gsDesign accuracy; epi interaction probabilities; pwrChisqTest w=0 | medium | ? | 1.49.2 | independent review |
+| RV28 | `powerPaired2x2`: direction with a null odds ratio other than 1 | medium | ? | 1.49.2 | independent review |
+| RV27 | `wpCorrelation`: negative r with rho0 != 0 | high | ? | 1.49.2 | independent review |
+| RV26 | `williamsTest`: no decision reported as not rejected for df < 5 | medium | ? | 1.49.2 | independent review |
+| RV25 | `quadeTest`: p-value where the statistic is not defined | medium | ? | 1.49.2 | independent review |
+| RV24 | `pageTest`: continuity correction ignored the alternative | medium | ? | 1.49.2 | independent review |
+| RV23 | `manyOneUTest`: wrong z with unequal group sizes | high | ? | 1.49.2 | independent review |
+| RV22 | `lda`, `ppr`, `loess` and the moderator formulas of meta-regression silently ignored `offset()` | medium | ? | 1.49.2 | independent review |
+| RV21 | `survfit` silently ignored `offset()` in the formula; it now warns | medium | ? | 1.49.2 | independent review |
+| RV20 | `jointTests` of a two-factor fit with `offset()` threw | medium | ? | 1.49.2 | independent review |
+| RV19 | `modelTables` means of a fit with `offset()` added the grand mean of y to projections of y minus the offset | medium | ? | 1.49.2 | independent review |
+| RV18 | `format` of an `emmGrid` showed estimates without the offset | high | ? | 1.49.2 | independent review |
+| RV17 | `lmerStep` returned a formula with nested `offset()` | low | ? | 1.49.2 | independent review |
+| RV16 | `aov` with `Error()` ignored `offset()` | medium | ? | 1.49.2 | independent review |
+| RV15 | `emmeans` joint tests threw on contrasts whose offsets cancel | medium | ? | 1.49.2 | independent review |
+| RV14 | `emmeans` counterfactual grids used the mean offset for every observation | high | ? | 1.49.2 | independent review |
+| RV13 | `glmnetPredict` of a fit with an offset predicted with offset 0 when none was given | high | ? | 1.49.2 | independent review |
+| RV12 | `coxme` ignored `offset()` in the formula | high | ? | 1.49.2 | independent review |
+| RV11 | `emmeans` linear predictor: a scale holding only an offset did not divide the location offset | low | ? | 1.49.2 | independent review |
+| RV10 | `emmeans` of a `polr` fit with `offset()` threw a TypeError | medium | ? | 1.49.2 | independent review |
+| RV9 | `polr` ignored an `offset()` not written as `+ offset(name)` | high | ? | 1.49.2 | independent review |
+| RV8 | `geeglm` silently dropped offsets other than `offset(v)` and `offset(log(v))` | high | ? | 1.49.2 | independent review |
+| RV7 | `add1`, `step`: a scope term that is a call new to the model (`log(w)`) was "object not found" | medium | ? | 1.49.2 | independent review |
+| RV6 | `Anova` type II/III of an `lm` fit with `offset()` used y, not y minus the offset, in the term sums of squares | high | ? | 1.49.2 | independent review |
+| RV5 | `drop1` of an `lm` fit with `offset()` computed deviances from y, not from y minus the offset | high | ? | 1.49.2 | independent review |
+| RV4 | `step`, `stepAIC`, `add1`: the refits dropped `offset()` and reported another model's deviance and coefficients | high | ? | 1.49.2 | independent review |
+| RV3 | the bootstrap of `mediate` threw a TypeError with a transformed term | medium | ? | 1.49.2 | independent review |
+| RV2 | `mediate` left `offset()` out of its predictions and gave wrong effects; `offset()` is now an error | high | ? | 1.49.2 | independent review |
+| RV1 | `mediate`: terms computed from the treatment or the mediator (`I(M^2)`, `I(X*M)`, `log(M)`, `poly()`) stayed at their observed values, giving wrong effects | high | ? | 1.49.2 | independent review |
 | CO1 | cumulRmaMh with a missing key in order gave a wrong cumulative analysis without an error: null was read as 0, and NaN left the studies in a wrong order. The study is now left out of the steps, as metafor's cumul(), and dataUsage records it | medium | 1.48.0 | 1.49.0 | machine check |
 | DU3 | qccGroups counted an observation whose sample id was NaN in a group of its own ("NaN"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494) | low | 1.44.1 | 1.46.0 | contract audit |
 | DU2 | coxph with id and right-censored data (no start) gave the model-based variance when an id had more than one event, and robust: true clustered by row, not by id; survival's coxph makes the variance robust and clusters it by id with or without start (rStats.js did so only with start). Found by the R probes of the formula form's new id (experiments/levels146/09-fixes/02-03); the rule now holds with or without start | medium | ? | 1.46.0 | tests |
