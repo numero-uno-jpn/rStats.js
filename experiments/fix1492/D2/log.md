@@ -4,3 +4,4 @@
 - 1b btm: test/fix1492-surv2-btm.test.ts 2 of 2 failed before; patch applied; the separated case of qccbt118Edge now uses data that are separated (glm warnings), one KNOWN entry.
 - coordinator items (for block E): survdiff rho added (test failed before); metagen seTE 0 already reported as invalidValue since block D (test passed unchanged); polrPredict newdata with factor(dose) works (C2).
 - 2 rmaMv N1: test/fix1492-meta2-mvsearch.test.ts, 3 of 3 failed before; smooth-coordinate BFGS starts, scoring again only from a higher point. ll -55.548 -> -53.314 (UN), -66.420 -> -65.762 (HCS), -65.866 -> -65.562 (HAR). UN 30x8 takes 9.3 s (6.4 s before).
+- N3 (null effect), confintRma of EE/FE, N4 (option strings): done by block D, re-run of the report's calls confirms. N10, N11: test/fix1492-meta2-labels.test.ts, 3 of 3 failed before; fixed.

@@ -555,8 +555,8 @@ export function baujat(m: MetaResult): {
   /** Each study's influence on the common estimate. */
   y: number[];
   /**
-   * The study of each value: its number in `m` (1-based, R's default labels), since the studies without weight (a
-   * seTE of 0 in metagen) have no value.
+   * The study of each value: its label in `m` (`studlab`; without one its number in `m`, 1-based, R's default
+   * labels), since the studies without weight (a seTE of 0 in metagen) have no value.
    */
   studlab: string[];
 } {
@@ -578,7 +578,7 @@ export function baujat(m: MetaResult): {
   }
   // 1.44.3 (K14): the studies of the values, which no longer lined up with m's by position after one without weight
   // (R's baujat stops there: experiments/review1443-meta-fix1.R)
-  return { x, y, studlab: idx.map((i) => String(i + 1)) };
+  return { x, y, studlab: idx.map((i) => m.studlab?.[i] ?? String(i + 1)) };
 }
 
 /**

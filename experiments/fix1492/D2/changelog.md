@@ -2,3 +2,5 @@
 - btm with random effects: a contest with a missing outcome or no win on either side made the fit NaN or throw "separated"; it is left out.
 - survdiff: the result had no rho; it has one now (the report can name the Peto-Peto test).
 - rmaMv with struct UN, HCS or HAR: the fit could stop well short of the (RE)ML maximum without a warning; it searches from more starts and keeps a higher point.
+- baujat: studlab was the study numbers whatever the fit's labels; now the fit's labels.
+- netconnection, netposet: vectors / rows of unequal length gave numbers; now an error.

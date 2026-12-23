@@ -532,6 +532,7 @@ export function netconnection(treat1: readonly string[], treat2: readonly string
   /** The subnet number (from 1) of each treatment. */
   subnet: Record<string, number>;
 } {
+  if (treat1.length !== treat2.length || (studlab !== undefined && studlab.length !== treat1.length)) throw new RangeError("netconnection: treat1, treat2 and studlab must have the same length");
   const trts = [...new Set([...treat1, ...treat2])].sort(); const n = trts.length;
   const D = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (__, j) => (i === j ? 0 : Infinity)));
   treat1.forEach((a, i) => { const x = trts.indexOf(a), y = trts.indexOf(treat2[i]!); D[x]![y] = 1; D[y]![x] = 1; });
@@ -985,6 +986,7 @@ export function netposet(P: readonly (readonly number[])[]): number[][] {
   // netmeta's check of the scores (R's message; 1.35.1 P3, experiments/fuzz1351-tests-Cnet.json). A treatment with a
   // missing score (NaN) is above or below no other, as in netmeta
   if (P.some((row) => row.some((x) => !Number.isNaN(x) && !(x >= 0 && x <= 1)))) throw new RangeError("All elements of ranking matrix must be between 0 and 1.");
+  if (P.some((row) => row.length !== P[0]!.length)) throw new RangeError("netposet: the rows of P must have the same length");
   const n = P.length; const dom = (i: number, j: number): boolean => i !== j && P[i]!.every((x, o) => x >= P[j]![o]!) && P[i]!.some((x, o) => x > P[j]![o]!);
   return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (__, j) => {
     if (!dom(i, j)) return 0;
