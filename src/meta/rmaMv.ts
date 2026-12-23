@@ -1942,6 +1942,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       if (points.length === 0 || !(opt!.cur.ll > before + 1e-7)) break;
     }
   };
+  const smoothly = innerTerms.some((t) => ["UN", "HCS", "HAR", "DIAG", "AR"].includes(t.struct) || (t.struct === "GEN" && t.innerNames.length > 2));
   if (follow) {
     // (a variance of 0 has no slope in its square root: from there also with it above 0)
     for (const z of nearby) {
@@ -1955,10 +1956,18 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     if (opt !== null && spatialAt.length > 0) overRanges([(opt as ReturnType<typeof maximise>).theta], false);
     combos = opt === null ? combos : [];
   } else combos = [...first, ...combos];
+  // (the refits by Newton steps where they can be, by far cheaper than the scoring near an edge)
+  const ascend = (from: number[], steps: number): ReturnType<typeof maximise> => {
+    if (wide && !matrices && (smoothly || spatialAt.length > 0)) {
+      const o = settle(model, innerTerms, free, from, lowerB, upperB, total, -1, 0, Infinity, steps), cur = o === undefined ? null : model.evaluate(o.theta, false);
+      if (cur !== null) return { theta: o!.theta, cur, iterations: 0 };
+    }
+    return maximise(model, from, lowerB, upperB, steps, validG);
+  };
   for (const st of combos) {
     try {
-      // (in a refit with a range a few steps are enough: the search over the range goes on from the best)
-      const o = maximise(model, possible(st), lowerB, upperB, wide && spatialAt.length > 0 ? Math.min(25, maxiter) : maxiter, validG);
+      // (in a refit a few steps are enough where the searches below go on from the best)
+      const o = ascend(possible(st), wide && (spatialAt.length > 0 || smoothly) ? Math.min(25, maxiter) : maxiter);
       if (rangeStarts.length > 0 && !wide) ranges.push(o.theta, st);
       if (wide && st === combos[first.length]) near.push(o.theta);
       // (in a refit those of every fit after the points nearby: only for a higher maximum)
@@ -1976,7 +1985,7 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     const st = opt.theta.slice();
     st[i] = v <= lo ? lo + 0.75 * (hi - lo) : lo + 0.25 * (hi - lo);
     try {
-      const o = maximise(model, possible(st), lowerB, upperB, maxiter, validG);
+      const o = ascend(possible(st), maxiter);
       if (o.cur.ll > opt.cur.ll) opt = o;
     } catch { /* (the first fit stands) */ }
   }
@@ -1985,14 +1994,14 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // tau^2 of 0 where a correlation's covariance has an infinite slope). More starts, in coordinates without those edges;
   // a fit is replaced only where the likelihood is higher, so that one at the maximum keeps its bits
   // (review 4, M5: DIAG and AR too)
-  if (!follow && innerTerms.some((t) => ["UN", "HCS", "HAR", "DIAG", "AR"].includes(t.struct) || (t.struct === "GEN" && t.innerNames.length > 2))) {
+  if (!follow && smoothly) {
     for (const st of smoothStarts(model, free, innerTerms, opt.theta, total, validG, undefined, near, ranges)) {
       const better = opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3);
       try {
         // (the scoring only from a point already higher: it costs far more than the search)
         const there = model.evaluate(st, false);
         if (!((there?.ll ?? -Infinity) > better)) continue;
-        let o = maximise(model, possible(st), lowerB, upperB, maxiter, validG);
+        let o = ascend(possible(st), maxiter);
         // (beside correlations that are not in the likelihood the start may have been moved from an edge)
         if (partial.some((z) => z !== undefined) && there!.ll > o.cur.ll) o = { theta: st, cur: there!, iterations: o.iterations };
         if (o.cur.ll > better) opt = o;
@@ -2011,12 +2020,12 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     const smooth = free.some((s) => (s.group === "rho" || s.group === "phi") && Number.isFinite(s.upper));
     // (and a few steps of the scoring, which moves along the bounds)
     if (smooth) {
-      const few = starts.slice(0, 5).flatMap((theta) => { try { return [maximise(model, theta, lowerB, upperB, Math.min(maxiter, 30), validG).theta]; } catch { return []; } });
+      const few = starts.slice(0, 5).flatMap((theta) => { try { return [ascend(theta, Math.min(maxiter, 30)).theta]; } catch { return []; } });
       starts = [...smoothStarts(model, free, innerTerms, opt.theta, total, validG, starts), ...few].filter((theta) => model.logLikelihood(theta) > better);
     }
     for (const theta of starts) {
       try {
-        const o = maximise(model, theta, lowerB, upperB, maxiter, validG);
+        const o = ascend(theta, maxiter);
         if (o.cur.ll > opt.cur.ll && o.cur.ll > better) opt = o;
       } catch { /* (the fit found stands) */ }
     }
