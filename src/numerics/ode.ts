@@ -65,7 +65,8 @@ export function ode(y: readonly number[], times: readonly number[], func: OdeFun
   const p = [...parms];
   const n = y.length;
   const deriv = (t: number, s: number[]): number[] => {
-    const d = Array.from(func(t, s, p));
+    // (copies: a func that writes to the state or the parameters changed the next stage)
+    const d = Array.from(func(t, s.slice(), p.slice()));
     if (d.length !== n) throw new RangeError(`The number of derivatives returned by func() (${d.length}) must equal the length of the initial conditions vector (${n})`);
     return d;
   };

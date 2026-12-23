@@ -137,6 +137,30 @@ const recycle = (v: number | readonly number[] | undefined, n: number, d: number
 export function nlminb(start: readonly number[], objective: (x: number[]) => number, options: NlminbOptions = {}): NlminbResult {
   checkOptions(options, NLMINB_KEYS, "nlminb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), NLMINB_CONTROL_KEYS, "nlminb", "control"); // generated: option-keys.mjs
+  const run = minimise(start, objective, options, false);
+  return reported("nlminb", "refused" in run ? run.result : improve(run, objective, options));
+}
+
+/** One minimisation, with the endings that {@link improve} looks into */
+interface Run {
+  result: NlminbResult;
+  /** the line search ended abnormally */
+  abnormal: boolean;
+  /** the objective was not finite somewhere */
+  nonFinite: boolean;
+  /** stopped because the parameters ran more than 1e10 times their start */
+  ranAway: boolean;
+  /** the objective at the start */
+  atStart: number;
+  /** a control value refused: nothing was minimised */
+  refused?: true;
+}
+
+/**
+ * The minimisation. `soft` (a second search after one that failed) gives the line search a penalty in proportion to the
+ * objective where the objective is not finite, and one-sided differences next to such a point.
+ */
+function minimise(start: readonly number[], objective: (x: number[]) => number, options: NlminbOptions, soft: boolean): Run {
   start = naNumbers(start); // generated: na-normalize.mjs
   options = naOptions(options, ["scale", "lower", "upper"]); // generated: na-normalize.mjs
   const n = start.length;
@@ -150,7 +174,7 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   const refused = outOfRange(options.control);
   if (refused !== undefined) {
     const warnings = Number.isNaN(objective(Array.from(start))) ? ["NA/NaN function evaluation"] : [];
-    return reported("nlminb", { par: Array.from(start), objective: 0, convergence: 1, iterations: 0, evaluations: [0, 0], message: refused, warnings });
+    return { result: { par: Array.from(start), objective: 0, convergence: 1, iterations: 0, evaluations: [0, 0], message: refused, warnings }, abnormal: false, nonFinite: false, ranAway: false, atStart: 0, refused: true };
   }
   if (start.some((v) => Number.isNaN(v))) throw new RangeError("missing value in 'start'");
   const lower = recycle(options.lower, n, -Infinity), upper = recycle(options.upper, n, Infinity);
@@ -172,9 +196,9 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
         const h = options.hessian;
         scaled.hessian = (u) => h(toX(u)).map((row, i) => row.map((v, j) => v / (d[i]! * d[j]!)));
       }
-      const r = nlminb(start.map((v, i) => v * d[i]!), (u) => objective(toX(u)), scaled);
+      const r = minimise(start.map((v, i) => v * d[i]!), (u) => objective(toX(u)), scaled, soft);
       // the solution in x, kept within the bounds that rounding of u / d could leave
-      return { ...r, par: toX(r.par).map((v, i) => Math.min(Math.max(v, lower[i]!), upper[i]!)) };
+      return { ...r, result: { ...r.result, par: toX(r.result.par).map((v, i) => Math.min(Math.max(v, lower[i]!), upper[i]!)) } };
     }
   }
   const c = options.control ?? {};
@@ -182,7 +206,8 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   // the start moved into the bounds, as R
   const x0 = start.map((v, i) => Math.min(Math.max(v, lower[i]!), upper[i]!));
   let nf = 0, ng = 0;
-  const f = (x: number[]): number => { nf++; return objective(x); };
+  // (the objective is given copies: one that writes to its argument changed the point of the search)
+  const f = (x: number[]): number => { nf++; return objective(x.slice()); };
   const f0 = f(x0);
   if (!Number.isFinite(f0)) throw new RangeError("the objective is not finite at the start");
   // an objective beyond 2^100 at the start is minimised divided by a power of 2 (exact), and its value multiplied back:
@@ -197,15 +222,16 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
     };
     if (options.gradient !== undefined) { const g = options.gradient; inner.gradient = (x) => g(x).map(down); }
     if (options.hessian !== undefined) { const h = options.hessian; inner.hessian = (x) => h(x).map((row) => row.map(down)); }
-    const r = nlminb(start, (x) => down(objective(x)), inner);
-    return { ...r, objective: r.objective * 2 ** Math.ceil(k / 2) * 2 ** (k - Math.ceil(k / 2)) };
+    const r = minimise(start, (x) => down(objective(x)), inner, soft);
+    const up = (v: number): number => v * 2 ** Math.ceil(k / 2) * 2 ** (k - Math.ceil(k / 2));
+    return { ...r, atStart: up(r.atStart), result: { ...r.result, objective: up(r.result.objective) } };
   }
   // the objective's calls for finite differences count as gradient evaluations (as R's counts)
   const fd = (x: number[]): number => { ng++; return objective(x); };
   const grad = (x: number[], fx: number): number[] => {
     if (options.gradient !== undefined) {
       ng++;
-      const g = options.gradient(x);
+      const g = options.gradient(x.slice());
       if (g.length !== n) throw new RangeError(`gradient function must return a numeric vector of length ${n}`);
       if (g.some((v) => Number.isNaN(v))) throw new RangeError("NA/NaN gradient evaluation");
       return Array.from(g);
@@ -218,6 +244,8 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
       const xp = x.slice(), xm = x.slice();
       xp[i] = up; xm[i] = dn;
       const fp = up === xi ? fx : fd(xp), fm = dn === xi ? fx : fd(xm);
+      if (soft && !Number.isFinite(fp) && Number.isFinite(fm) && dn !== xi) return (fx - fm) / (xi - dn);
+      if (soft && !Number.isFinite(fm) && Number.isFinite(fp) && up !== xi) return (fp - fx) / (up - xi);
       return (fp - fm) / (up - dn);
     });
   };
@@ -228,7 +256,7 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   let iterations = 0;
   let prevF = f0, lastRel = Infinity, lastX = x0.slice(), lastStep = Infinity;
   let current = x0.slice(), currentF = f0;
-  let unbounded = false;
+  let unbounded = false, ranAway = false;
   // (an objective that is not finite during the run: R's PORT warns "NA/NaN function evaluation" for NA and NaN, and a
   // run that cannot go on from there ends with "false convergence (8)"; this method's line search ended abnormally
   // and was reported as X-convergence with convergence 0: experiments/hold1444, optim G2)
@@ -239,6 +267,11 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
       nonFinite = true;
       if (Number.isNaN(fx)) sawNaN = true;
       if (fx === -Infinity) unbounded = true;
+      const dx = x.map((v, i) => v - current[i]!), s2 = dx.reduce((a, v) => a + v * v, 0);
+      if (soft && s2 > 0) {
+        const p = Math.max(Math.abs(currentF), 1);
+        return { f: currentF + p, g: dx.map((v) => (v * 2 * p) / s2) };
+      }
       return { f: Number.MAX_VALUE, g: new Array<number>(n).fill(0) };
     }
     current = x.slice();
@@ -251,7 +284,7 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
     prevF = currentF;
     lastX = current.slice();
     // an objective falling without bound (the parameters run away)
-    if (currentF < -1e300 || current.some((v, i) => Math.abs(v) > 1e10 * Math.max(1, Math.abs(x0[i]!)))) { unbounded = true; return true; }
+    if (currentF < -1e300 || current.some((v, i) => Math.abs(v) > 1e10 * Math.max(1, Math.abs(x0[i]!)))) { unbounded = true; ranAway = true; return true; }
     if (absTol > 0 && currentF <= absTol) return true;
     return iterations >= iterMax || nf >= evalMax;
   });
@@ -260,7 +293,7 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   if (options.hessian !== undefined && !unbounded) {
     for (let k = 0; k < 20; k++) {
       const g = grad(par, obj);
-      const H = options.hessian(par);
+      const H = options.hessian(par.slice());
       if (H.some((row) => row.some((v) => Number.isNaN(v)))) throw new RangeError("NA/NaN Hessian evaluation");
       const free = par.map((v, i) => !((v <= lower[i]! && g[i]! > 0) || (v >= upper[i]! && g[i]! < 0)));
       const idx = free.flatMap((fr, i) => (fr ? [i] : []));
@@ -293,7 +326,88 @@ export function nlminb(start: readonly number[], objective: (x: number[]) => num
   else if (iterations >= iterMax) { convergence = 1; message = "iteration limit reached without convergence (10)"; }
   else if (nonFinite) { convergence = 1; message = "false convergence (8)"; }
   else message = "X-convergence (3)";
-  return reported("nlminb", { par, objective: obj, convergence, iterations, evaluations: [nf, ng], message, warnings: sawNaN ? ["NA/NaN function evaluation"] : [] });
+  const result: NlminbResult = { par, objective: obj, convergence, iterations, evaluations: [nf, ng], message, warnings: sawNaN ? ["NA/NaN function evaluation"] : [] };
+  return { result, abnormal: r.task.startsWith("ERROR"), nonFinite, ranAway, atStart: f0 };
+}
+
+/**
+ * Searches again from the point found where the first search cannot be trusted, and keeps the second result only where
+ * it is better (so a first search that did its work is returned as it is):
+ * - an objective below 1 in size: the stopping test of the bounded quasi-Newton method is relative to max(|f|, 1), so
+ *   for a small objective it is absolute (nlminb of squared residuals of data of size 1e-7 returned its start). The
+ *   objective is then multiplied by the power of 2 that brings it to 1.
+ * - a line search that failed, and a value not finite on the way: the penalty of `soft`.
+ * - parameters 1e10 times their start with a non-negative objective: from there, kept if it converges.
+ * Then a failed line search, or a success that lowered nothing, at a point from which a small step along a coordinate
+ * still lowers the objective is "false convergence (8)".
+ */
+function improve(first: Run, objective: (x: number[]) => number, options: NlminbOptions): NlminbResult {
+  const c = options.control ?? {};
+  const evalMax = c.evalMax ?? 200, iterMax = c.iterMax ?? 150, absTol = c.absTol ?? 0, relTol = c.relTol ?? 1e-10;
+  let run = first, best = first.result;
+  for (let round = 0; round < 6; round++) {
+    const obj = best.objective;
+    if (!Number.isFinite(obj) || (absTol > 0 && obj <= absTol)) break;
+    const small = obj !== 0 && Math.abs(obj) < 1 && best.convergence === 0;
+    const failed = run.abnormal || (run.nonFinite && best.convergence === 1);
+    const ran = run.ranAway && obj >= 0;
+    if (!(small || (failed && !run.ranAway) || ran)) break;
+    const evalLeft = evalMax - best.evaluations[0], iterLeft = iterMax - best.iterations;
+    if (evalLeft < 1 || iterLeft < 1) break;
+    const k = obj !== 0 && Math.abs(obj) < 1 ? Math.min(-Math.floor(Math.log2(Math.abs(obj))), 1000) : 0;
+    const by = 2 ** k;
+    const again: NlminbOptions = {
+      // (parameters that ran away: the second search in units of where it got)
+      ...(ran ? { scale: best.par.map((v) => 1 / Math.max(1, Math.abs(v))) } : options.scale === undefined ? {} : { scale: options.scale }),
+      ...(options.lower === undefined ? {} : { lower: options.lower }),
+      ...(options.upper === undefined ? {} : { upper: options.upper }),
+      control: { ...c, evalMax: evalLeft, iterMax: iterLeft, ...(c.absTol === undefined ? {} : { absTol: c.absTol * by }) },
+    };
+    if (options.gradient !== undefined) { const g = options.gradient; again.gradient = (x) => g(x).map((v) => v * by); }
+    if (options.hessian !== undefined) { const h = options.hessian; again.hessian = (x) => h(x).map((row) => row.map((v) => v * by)); }
+    let next: Run;
+    try {
+      next = minimise(best.par, (x) => objective(x) * by, again, true);
+    } catch {
+      break; // the objective, its gradient or hessian cannot be used from there: the first result stands
+    }
+    const value = next.result.objective / by;
+    const better = ran
+      ? next.result.convergence === 0 && !next.ranAway && !next.abnormal && value >= 0 && value <= obj
+      : next.result.convergence <= best.convergence && value < obj - Math.max(relTol * Math.abs(obj), 1e-12 * Math.abs(first.atStart)); // (an exact fit at 1e-18 is left)
+    if (!better) break;
+    run = next;
+    best = {
+      ...next.result,
+      objective: value,
+      iterations: best.iterations + next.result.iterations,
+      evaluations: [best.evaluations[0] + next.result.evaluations[0], best.evaluations[1] + next.result.evaluations[1]],
+      warnings: [...new Set([...best.warnings, ...next.result.warnings])],
+    };
+  }
+  // (a wrong gradient can also end with an accepted step so small that f is unchanged: a success without progress)
+  const stuck = run.abnormal || best.objective >= first.atStart - relTol * Math.abs(first.atStart);
+  if (stuck && best.convergence === 0 && descends(best, objective, options, relTol, first.atStart)) {
+    best = { ...best, convergence: 1, message: "false convergence (8)" };
+  }
+  return best;
+}
+
+/** Whether a step of 1e-10 to 1e-4 (relative) along some coordinate lowers the objective by more than relTol */
+function descends(r: NlminbResult, objective: (x: number[]) => number, options: NlminbOptions, relTol: number, atStart: number): boolean {
+  const n = r.par.length;
+  const lower = recycle(options.lower, n, -Infinity), upper = recycle(options.upper, n, Infinity);
+  const least = r.objective - relTol * Math.max(Math.abs(r.objective), 1e-10 * Math.abs(atStart));
+  for (let i = 0; i < n; i++) {
+    for (const step of [1e-10, 1e-8, 1e-6, 1e-4]) {
+      for (const sign of [1, -1]) {
+        const x = r.par.slice();
+        x[i] = Math.min(Math.max(x[i]! + sign * step * Math.max(Math.abs(x[i]!), 1e-3), lower[i]!), upper[i]!);
+        if (objective(x) < least) return true;
+      }
+    }
+  }
+  return false;
 }
 
 /**
