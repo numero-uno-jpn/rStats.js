@@ -1,0 +1,13 @@
+h3548 -17.79335 theta 1.8274 | best of starts -17.456457 
+h3734 -10.436266 theta 0.26253 | best of starts -9.6097325 
+h4845 -14.987854 theta 0.21075 | best of starts -9.6782195 
+h7503 -15.975426 theta 1.8553 | best of starts -15.581103 
+h7540 -32.760557 theta 0.075937 | best of starts -31.95527 
+h11926 -14.351599 theta 0.78285 | best of starts -13.314362 
+h13651 -16.437616 theta 1.6399 | best of starts -16.160786 
+h15498 -16.26254 theta 0 | best of starts -16.197384 
+h18553 -22.062801 theta 0.82557 | best of starts -21.655497 
+s3848 -12.676985 theta 1.7794 | best of starts -12.49318 
+s4298 -9.0684979 theta 1.3002 | best of starts -8.7531163 
+s10464 -20.06566 theta 0.78198 | best of starts -18.771859 
+s11874 -17.511292 theta 3.4664 | best of starts -17.511292 

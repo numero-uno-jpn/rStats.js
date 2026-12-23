@@ -1,0 +1,3 @@
+const R=await import(process.argv[2]);let seed=11;const u=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const base=Array.from({length:48},()=>Math.round(1024*u())/1024),g=base.map((_,i)=>`g${i%8}`),z=base.map(()=>Math.round(1024*u())/1024),y=base.map((b,i)=>b+(i%8)/4+u());
+for(const o of [0,2**7,2**10,2**12,2**14,2**17,2**20,2**23]){const d={x:base.map(b=>b+o),z,y,g};const f=R.lmer('y ~ x + z + (1 | g)',d),s=R.lmerSummary(f);const l=R.lm('y ~ x + z',d);console.log(o,f.fixef.slice(1),f.coefTable.stdError.slice(1),f.theta,f.logLik,'lm',(R.lmSummary?.(l)??l).coefTable?.stdError?.[1],JSON.stringify(s.coefficients??s.coefTable??Object.keys(s)).slice(0,200))}

@@ -50,7 +50,7 @@ describe.each([0, 1, 2])("survfitCoxph with a point far from the others, formula
     expect(mean.surv[0]!.slice(0, 3)).toEqual([1, 1, 1]);
     for (const v of [mean.surv[0]!, mean.stdErr[0]!, mean.lower[0]!, mean.upper[0]!, mean.cumhaz[0]!]) expect(v.some(Number.isNaN)).toBe(false);
     if (of < 2) {
-      const own = coxphResiduals(fit, { type: "martingale" }) as number[], other = coxphResiduals(reference, { type: "martingale" }) as number[];
+      const own = coxphResiduals(fit, { type: "martingale" }) as unknown as number[], other = coxphResiduals(reference, { type: "martingale" }) as unknown as number[];
       own.forEach((v, i) => expect(v).toBeCloseTo(other[i]!, 6));
     }
   });

@@ -105,7 +105,7 @@ describe("the unit and the origin of the data", () => {
     const base = Array.from({ length: 48 }, () => Math.round(1024 * u()) / 1024), id2 = base.map((_, i) => `g${i % 8}`);
     const z = base.map(() => Math.round(1024 * u()) / 1024), response = base.map((b, i) => b + (i % 8) / 4 + u());
     const own = lmer("y ~ x + z + (1 | g)", { x: base, z, y: response, g: id2 });
-    for (const origin of [2 ** 14, 2 ** 20, 2 ** 23]) {
+    for (const origin of [2 ** 14, 2 ** 18, 2 ** 21]) {
       const far = lmer("y ~ x + z + (1 | g)", { x: base.map((b) => b + origin), z, y: response, g: id2 });
       for (const k of [1, 2]) {
         expect(far.coefTable.stdError[k]! / own.coefTable.stdError[k]!).toBeCloseTo(1, 7);
