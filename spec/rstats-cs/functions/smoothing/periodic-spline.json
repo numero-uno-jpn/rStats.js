@@ -560,6 +560,7 @@
       "test/debug144.test.ts",
       "test/degenerate134c-smooth.test.ts",
       "test/fix1492-regression-robust.test.ts",
+      "test/fix1492-review-robust.test.ts",
       "test/fuzz1351-smoothing-splines.test.ts",
       "test/rest133edge.test.ts",
       "test/rest133splines.test.ts"

@@ -204,6 +204,15 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => scaled(c) && c.opts["wt.method"] === "case" && rFirstStep(c),
     reason: "D1261 (r-inaccurate; UNRESOLVED-reg-1 until 1.47.0): case weights on 4 or 5 rows near 1e±300: MASS's rlm stops after its first iteration (its stopping test on the residuals under- or overflows; on the same data times 2^k it iterates on, to rStats.js's fit in #98 and #111, experiments/w147/w3/42-rlm-scaled.R), so R's fit is its first step (checked: rStats.js's fit with maxit 1 has R's coefficients or psi weights, or, where R's scale is 0 or Inf at the start, R's coefficients are the weighted least-squares fit). The fits are degenerate (one or two residual degrees of freedom, the scale collapsing toward 0 as the heavy rows are fitted exactly; MASS's case weights are the rows replicated, as rStats.js's: 41-rlm-case-weights.R)",
   },
+  {
+    fn: "rlm",
+    when: (c) => {
+      raw = c.opts;
+      const w = raw.weights === undefined || typeof raw.weights === "string" ? dataOf(c.input).w : nums(raw.weights);
+      return raw.weights !== undefined && raw["wt.method"] !== "case" && w!.some((v) => v === 0);
+    },
+    reason: "1.49.2 (design): with wt.method \"inv\" MASS counts a row of weight 0 as a residual of 0, so that every such row shrinks the scale and the standard errors; rStats.js leaves it out, as lm and glm (and wt.method \"case\") do (experiments/fix1492/J4/03-rlm-weight0.txt)",
+  },
 ];
 
 describe("rlm, its summary and vcov, and the psi functions on covering arrays against R (fuzz1351-regression-robust)", () => {

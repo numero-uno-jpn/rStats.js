@@ -430,7 +430,9 @@ export const KNOWN: KnownFuzz[] = [
   ...["emmeans.glm"].map((fn) => ({ fn, when: glmSep, reason: "D0104: separated data: glm's coefficients are where the iterations stopped (rStats.js warns), so the means and contrasts differ" })),
   // mixed models
   ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "predict.merMod", "joint_tests.lmer"].map((fn) => ({ fn, when: jsBetter, reason: MIXED_BETTER })),
-  ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "emmeans.lmer", "joint_tests.lmer"].map((fn) => ({ fn, when: boundary, reason: MIXED_BOUNDARY })),
+  ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "joint_tests.lmer"].map((fn) => ({ fn, when: boundary, reason: MIXED_BOUNDARY })),
+  // (1.49.2: case 841 alone, whose Kenward-Roger df are 9.7e-7 from R's, 1.0e-6 before: within the tolerance or not by a hair)
+  { fn: "emmeans.lmer", when: boundary, reason: MIXED_BOUNDARY, optional: true },
   ...["lmer", "summary.lmerModLmerTest", "anova.lmerModLmerTest", "anova.merMod", "confint.merMod", "emmeans.lmer", "contrast.lmer", "joint_tests.lmer"].map((fn) => ({ fn, when: (c: FuzzCase) => !jsWorse(c) && (c.fn === "anova.merMod" ? Math.max(thetaGap(c, "0"), thetaGap(c, "1")) : thetaGap(c)) > 1e-7, reason: MIXED_THETA })),
 ];
 

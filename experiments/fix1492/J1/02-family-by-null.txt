@@ -1,0 +1,126 @@
+B = u:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2    -0.487 0.265 42  -1.838  0.1696
+ a1 - a3    -0.756 0.265 42  -2.852  0.0181
+ a2 - a3    -0.269 0.265 42  -1.014  0.5726
+
+B = v:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2    -0.269 0.265 42  -1.014  0.5726
+ a1 - a3    -0.537 0.265 42  -2.027  0.1182
+ a2 - a3    -0.269 0.265 42  -1.014  0.5726
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+ contrast B estimate    SE df t.ratio p.value
+ a1 - a2  u   -0.487 0.265 42  -1.838  0.3657
+ a1 - a3  u   -0.756 0.265 42  -2.852  0.0396
+ a2 - a3  u   -0.269 0.265 42  -1.014  0.8981
+ a1 - a2  v   -0.269 0.265 42  -1.014  0.8981
+ a1 - a3  v   -0.537 0.265 42  -2.027  0.2604
+ a2 - a3  v   -0.269 0.265 42  -1.014  0.8981
+
+P value adjustment: sidak method for 6 tests 
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+ contrast B estimate    SE df t.ratio p.value
+ a1 - a2  u   -0.487 0.265 42  -1.838  0.3657
+ a1 - a3  u   -0.756 0.265 42  -2.852  0.0396
+ a2 - a3  u   -0.269 0.265 42  -1.014  0.8981
+ a1 - a2  v   -0.269 0.265 42  -1.014  0.8981
+ a1 - a3  v   -0.537 0.265 42  -2.027  0.2604
+ a2 - a3  v   -0.269 0.265 42  -1.014  0.8981
+
+P value adjustment: sidak method for 6 tests 
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+ contrast B estimate    SE df lower.CL upper.CL
+ a1 - a2  u   -0.487 0.265 42    -1.22   0.2446
+ a1 - a3  u   -0.756 0.265 42    -1.49  -0.0242
+ a2 - a3  u   -0.269 0.265 42    -1.00   0.4633
+ a1 - a2  v   -0.269 0.265 42    -1.00   0.4633
+ a1 - a3  v   -0.537 0.265 42    -1.27   0.1946
+ a2 - a3  v   -0.269 0.265 42    -1.00   0.4633
+
+Confidence level used: 0.95 
+Conf-level adjustment: sidak method for 6 estimates 
+=== by contrast
+contrast = a1 - a2:
+ B estimate    SE df t.ratio p.value
+ u   -0.487 0.265 42  -1.838  0.1408
+ v   -0.269 0.265 42  -1.014  0.5330
+
+contrast = a1 - a3:
+ B estimate    SE df t.ratio p.value
+ u   -0.756 0.265 42  -2.852  0.0134
+ v   -0.537 0.265 42  -2.027  0.0957
+
+contrast = a2 - a3:
+ B estimate    SE df t.ratio p.value
+ u   -0.269 0.265 42  -1.014  0.5330
+ v   -0.269 0.265 42  -1.014  0.5330
+
+P value adjustment: sidak method for 2 tests 
+=== means, tukey, by NULL
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+ A  B emmean    SE df lower.CL upper.CL t.ratio p.value
+ a1 u   5.66 0.188 42     5.14     6.17  30.167 <0.0001
+ a2 u   6.14 0.188 42     5.63     6.66  32.767 <0.0001
+ a3 u   6.41 0.188 42     5.89     6.93  34.200 <0.0001
+ a1 v   5.78 0.188 42     5.26     6.30  30.833 <0.0001
+ a2 v   6.05 0.188 42     5.53     6.57  32.267 <0.0001
+ a3 v   6.32 0.188 42     5.80     6.84  33.700 <0.0001
+
+Confidence level used: 0.95 
+Conf-level adjustment: sidak method for 6 estimates 
+P value adjustment: sidak method for 6 tests 
+=== one by group only
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+ contrast B estimate    SE df t.ratio p.value
+ a1 - a2  u   -0.487 0.265 42  -1.838  0.2036
+ a1 - a3  u   -0.756 0.265 42  -2.852  0.0200
+ a2 - a3  u   -0.269 0.265 42  -1.014  0.6808
+
+P value adjustment: sidak method for 3 tests 
+=== trt.vs.ctrl tukey
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+ contrast B estimate    SE df t.ratio p.value
+ a2 - a1  u    0.487 0.265 42   1.838  0.2618
+ a3 - a1  u    0.756 0.265 42   2.852  0.0266
+ a2 - a1  v    0.269 0.265 42   1.014  0.7819
+ a3 - a1  v    0.537 0.265 42   2.027  0.1822
+
+P value adjustment: sidak method for 4 tests 
+=== pairs without by, split by contrast
+NOTE: Results may be misleading due to involvement in interactions
+contrast = a1 - a2:
+ estimate    SE df t.ratio p.value
+   -0.378 0.188 42  -2.017  0.0502
+
+contrast = a1 - a3:
+ estimate    SE df t.ratio p.value
+   -0.647 0.188 42  -3.450  0.0013
+
+contrast = a2 - a3:
+ estimate    SE df t.ratio p.value
+   -0.269 0.188 42  -1.433  0.1592
+
+Results are averaged over the levels of: B 
+=== mvt by NULL
+ contrast B estimate    SE df t.ratio p.value
+ a1 - a2  u   -0.487 0.265 42  -1.838  0.3063
+ a1 - a3  u   -0.756 0.265 42  -2.852  0.0355
+ a2 - a3  u   -0.269 0.265 42  -1.014  0.8126
+ a1 - a2  v   -0.269 0.265 42  -1.014  0.8125
+ a1 - a3  v   -0.537 0.265 42  -2.027  0.2195
+ a2 - a3  v   -0.269 0.265 42  -1.014  0.8126
+
+P value adjustment: mvt method for 6 tests 

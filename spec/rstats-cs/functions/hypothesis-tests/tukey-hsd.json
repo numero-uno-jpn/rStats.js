@@ -566,7 +566,22 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
@@ -673,6 +688,7 @@
     "tests": [
       "test/anova.test.ts",
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fix1492-sample-forms.test.ts",
       "test/format.test.ts",
       "test/guide01.test.ts",

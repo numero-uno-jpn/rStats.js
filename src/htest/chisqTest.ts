@@ -272,8 +272,10 @@ function replicates(options: ChisqTestOptions): number {
   return B;
 }
 
-/** (1 + #{sims >= (1 - 64 eps) stat}) / (B + 1) */
+/** (1 + #{sims >= (1 - 64 eps) stat}) / (B + 1); NaN for a NaN statistic */
 function monteCarloP(sims: ArrayLike<number>, stat: number, B: number): number {
+  // an undefined statistic (a category with probability 0 and count 0: 0/0) has no p-value; no comparison with it is true
+  if (Number.isNaN(stat)) return NaN;
   const threshold = (1 - 64 * Number.EPSILON) * stat;
   let count = 0;
   for (let i = 0; i < sims.length; i++) if (sims[i]! >= threshold) count++;

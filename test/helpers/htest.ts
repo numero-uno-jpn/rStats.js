@@ -106,6 +106,11 @@ export interface HTestSpec {
    */
   knownDifference?: (args: HTestCase["args"], field: string, expected: number, actual: number) => string | undefined;
   /**
+   * Indices of cases whose computed differences tie up to rounding (1.49.2: ties by default, R ranks them as computed):
+   * called with digitsRank Infinity, R's ranks.
+   */
+  rankedAsComputed?: readonly number[];
+  /**
    * Replaces the expected values of cases on which rStats.js deliberately does not reproduce R's result (e.g. an R
    * error caused by a bug): returns the case to compare with instead, and a reason that is printed with the count. The
    * suite fails when it replaces no case.
@@ -151,7 +156,7 @@ export function htestSuite(spec: HTestSpec): void {
         }
         let actual: Record<string, unknown>;
         try {
-          actual = spec.call(c.args) as Record<string, unknown>;
+          actual = spec.call(spec.rankedAsComputed?.includes(index) ? { ...c.args, digitsRank: "Infinity" } : c.args) as Record<string, unknown>;
         } catch (e) {
           if (c.expected.error !== undefined) errors++;
           else mismatches.push({ index, field: "(exception)", expected: "result", actual: String(e) });

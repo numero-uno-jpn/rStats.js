@@ -239,7 +239,7 @@
         "id": "parameter",
         "type": "number",
         "tsType": "number",
-        "description": "Time base (one sample) or expected first count under the null hypothesis (two samples).",
+        "description": "Time base (one sample); for two samples R's \"expected count1\", `n r T1 / (T1 + r T2)` with the total count n. It is the\nexpected first count under the null hypothesis for `r` 1 only: for a rate ratio r that is `n r T1 / (r T1 + T2)`, whose\nprobability the p-value uses.",
         "required": true,
         "provenance": {
           "description": "tsdoc",

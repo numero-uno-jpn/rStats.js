@@ -104,3 +104,8 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 塊 J1 = emm・lm (dev/fix-1.49.2-d)、J2 = htest1・meta・surv (dev/fix-1.49.2-b)。L8〜L10・M6 は直し済み (8078f56de)。
 - H2 (wilcoxTest の差 0 のある正確な区間、D0079) はユーザーの判断待ち。直さない。
 - 公開の前に、数値が変わる直しと新しくエラーになる入力の一覧をもう一度見せる。
+- 塊 J1 は済み (5e734b5d0・393954905)。J3 = causal・mixed1・mixed2 (dev/fix-1.49.2-d)、J4 = robust・cat・htest3 (dev/fix-1.49.2-e)。残り: htest4・htest6・multivariate・tsmodels とこれから届く分野。
+- ユーザーの判断待ち (公開前の一覧と一緒に聞く): H2 (wilcoxTest)、切片のない式の Anova II (car と同じ表のままか、項の順によらない表にするか)、重み 0 の行を lm の AIC の n に数えること (D0750、R と同じ)。
+- 一巡した後に全関数で機械的に調べる型: 単位と原点、丸めで割れる同順位、欠測の行を残す/除く、名前の衝突 (因子 g の水準 "2" と列 g2)、重み 0 の行。
+- **決定 (ユーザー、2026-12-23): 順位の検定では、丸め誤差だけの違いは同じ値とみなすのを既定にする** (wilcoxTest・wilcoxTOST・flignerTest・quadeTest・ansariTest など)。`digitsRank: Infinity` を明示すれば R と同じ付け方。R との違いとして記録する。
+- 塊 J5 = htest2・htest6 とこの決定 (dev/fix-1.49.2)。

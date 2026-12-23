@@ -211,7 +211,8 @@
   },
   "verification": {
     "tests": [
-      "test/clmSliceConvergence.test.ts"
+      "test/clmSliceConvergence.test.ts",
+      "test/fix1492-review-cat.test.ts"
     ],
     "fixtures": [
       "test/fixtures/w148b5clm.json"

@@ -201,7 +201,8 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   const start = init.filter((_, i) => free[i]).map((v) => v / vx);
   const nf = start.length;
   const opt = unreported(() => optim(start, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) }));
-  const variances = full(opt.par);
+  // (the search may leave the bound 0 by its rounding)
+  const variances = full(opt.par.map((v) => Math.max(0, v)));
   const modelZ = modelOf(type, f, variances, a0, P0);
   const [S1, S2, N] = pieces(y, modelZ);
   const run = kalmanRun(y, modelZ, { nit: -1, update: true });

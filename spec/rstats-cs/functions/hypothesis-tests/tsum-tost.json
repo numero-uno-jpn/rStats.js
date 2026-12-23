@@ -1055,6 +1055,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3v.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-Btt.test.ts",
       "test/tTOST.test.ts",
       "test/tTOSTScale.test.ts"

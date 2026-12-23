@@ -203,8 +203,8 @@ interface PredictHoltWintersOptions {
 /**
  * Predictions from a {@link holtWinters} fit with intervals (stats' `predict.HoltWinters()`): additive and
  * non-seasonal models var(residuals) (1 + sum_{j<h} psi_j^2), psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f
- * = 0]; multiplicative models var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 with cyclic seasonal indices
- * (R reads the seasonal factors at fixed positions of its coefficient vector instead: R bug 19369; equal for h < f with
+ * = 0]; multiplicative models var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 with psi_0 = 1 (R takes
+ * alpha + gamma (1 - alpha) there, so its intervals are too narrow) and cyclic seasonal indices (R reads the seasonal factors at fixed positions of its coefficient vector instead: R bug 19369; equal for h < f with
  * a trend).
  * Equivalent to R's `predict()`.
  *
@@ -237,7 +237,9 @@ export function predictHoltWinters(fit: HoltWintersResult, options: PredictHoltW
   const res = fit.x.slice(fit.start).map((v, i) => v - fit.fitted[i]!);
   const mean = res.reduce((p, q) => p + q, 0) / res.length; const v = res.reduce((p, q) => p + (q - mean) ** 2, 0) / (res.length - 1);
   const al = fit.alpha, be = hasB ? (fit.beta as number) : 0, ga = hasS ? (fit.gamma as number) : 0;
-  const psi = (j: number): number => al * (1 + j * be) + (hasS && j % f === 0 ? ga * (1 - al) : 0);
+  // (psi_0 = 1: the error of the time predicted itself. The formula at j = 0 is alpha + gamma (1 - alpha), which R uses in
+  // its multiplicative intervals: their first step was narrower than the residuals by that factor; 1.49.2)
+  const psi = (j: number): number => j === 0 ? 1 : al * (1 + j * be) + (hasS && j % f === 0 ? ga * (1 - al) : 0);
   // a level outside [0, 1] gave NaN limits or a lower limit above the upper one
   const level = options.level ?? 0.95;
   if (options.predictionInterval && !(level >= 0 && level <= 1)) throw new RangeError("predictHoltWinters: 'level' must be between 0 and 1");

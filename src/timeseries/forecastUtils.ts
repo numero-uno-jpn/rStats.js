@@ -124,15 +124,19 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
   const scaleDiffs: number[] = []; for (let t = m; t < y.length; t++) if (Number.isFinite(y[t]!) && Number.isFinite(y[t - m]!)) scaleDiffs.push(Math.abs(y[t]! - y[t - m]!));
   const scale = meanOf(scaleDiffs);
   const row = (obs: readonly number[], pred: readonly number[], theil: boolean): AccuracyRow => {
-    const e: number[] = [], pe: number[] = [], ys: number[] = [];
-    obs.forEach((v, i) => { const f = pred[i]!; if (Number.isFinite(v) && Number.isFinite(f)) { e.push(v - f); pe.push((100 * (v - f)) / v); ys.push(v); } });
+    const e: number[] = [], pe: number[] = [], ys: number[] = [], at: number[] = [];
+    obs.forEach((v, i) => { const f = pred[i]!; if (Number.isFinite(v) && Number.isFinite(f)) { e.push(v - f); pe.push((100 * (v - f)) / v); ys.push(v); at.push(i); } });
     // (R stops, "missing value where TRUE/FALSE needed": snaive's fitted values of a series shorter than its season)
     if (e.length === 0) throw new RangeError("accuracy: no observed error (every fitted value or observation is missing)");
     // the squares of the errors divided by a power of two (exact), so that RMSE and ACF1 stay right at 1e+-300 (log 110)
     const c = powerOfTwoScale(e); const es = e.map((v) => v / c);
     const ME = meanOf(e), RMSE = c * Math.sqrt(meanOf(es.map((v) => v * v))), MAE = meanOf(e.map(Math.abs));
     const MPE = meanOf(pe), MAPE = meanOf(pe.map(Math.abs)), MASE = MAE / scale;
-    const em = meanOf(es); let c0 = 0, c1 = 0; for (let t = 0; t < es.length; t++) { c0 += (es[t]! - em) ** 2; if (t > 0) c1 += (es[t]! - em) * (es[t - 1]! - em); }
+    // (the products over neighbours both observed, as acf with na.pass: with the missing errors left out first, errors two
+    // or more steps apart were taken as neighbours; 1.49.2)
+    const em = meanOf(es); let c0 = 0, c1 = 0, pairs = 0;
+    for (let t = 0; t < es.length; t++) { c0 += (es[t]! - em) ** 2; if (t > 0 && at[t]! === at[t - 1]! + 1) { c1 += (es[t]! - em) * (es[t - 1]! - em); pairs++; } }
+    if (pairs + 1 !== es.length) c1 *= es.length / (pairs + 1);
     const out: AccuracyRow = { ME, RMSE, MAE, MPE, MAPE, MASE, ACF1: c1 / c0 };
     if (theil) {
       let num = 0, den = 0;
@@ -503,13 +507,16 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   if (d.some(Number.isNaN)) throw new RangeError("time series contains internal NAs");
   const n = d.length; const dm = meanOf(d);
   const gamma = (k: number): number => { let s = 0; for (let t = k; t < n; t++) s += (d[t]! - dm) * (d[t - k]! - dm); return s / n; };
-  let v = gamma(0); for (let k = 1; k < h; k++) v += 2 * gamma(k);
+  // (a constant difference has no variance; the rounding of its mean left one of 1e-34, and a p-value of 1e-143)
+  const losses = e1.concat(e2).map((e) => Math.abs(e / c) ** power).filter(Number.isFinite);
+  const constant = d.every(Number.isFinite) && maxOf(d) - minOf(d) <= 4 * Number.EPSILON * maxOf(losses);
+  let v = constant ? 0 : gamma(0); for (let k = 1; k < h && !constant; k++) v += 2 * gamma(k);
   // a negative long-run variance: forecast's warning, and horizon 1 from there on (experiments/fuzz1351-timeseries-urtest.json;
   // also at 0, which R's rounding makes negative: two errors with h = 2, whose autocovariances cancel exactly)
   const warnings: string[] = [];
   if (v <= 0 && h > 1) {
     warnings.push("Variance is negative, proceeding with horizon `h = 1`. Try `varestimator = \"bartlett\"`.");
-    h = 1; v = gamma(0);
+    h = 1; v = constant ? 0 : gamma(0);
   }
   // (forecast's error, as for power 0: experiments/fuzz1351-timeseries-urtest.json)
   if (v === 0) throw new RangeError("Variance of DM statistic is zero.");
@@ -777,7 +784,9 @@ export function specAr(x: readonly number[] | ArResult, options: SpecArOptions =
 /**
  * The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the
  * detrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at
- * the largest value after the spectrum first rises (1 if that is the last frequency).
+ * the largest value after the spectrum first rises (1 if that is the last frequency). As forecast's, the bound 10 is in the
+ * squared unit of the series: a series in small units (tenths of what gave 12) can give 1, so scale it to a standard
+ * deviation of 10 or more first.
  * Equivalent to `forecast::findfrequency()` in R.
  *
  * @param x Numeric time series, with missing observations allowed.

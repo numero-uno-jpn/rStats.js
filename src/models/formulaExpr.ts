@@ -347,6 +347,8 @@ function mathFn(name: string, f: (x: number) => number, arg: Value, ctx: EvalCon
 
 function arith(op: string, a: Value, b: Value, ctx: EvalContext): Value {
   if (["==", "!=", "<", ">", "<=", ">="].includes(op)) {
+    // (the levels of a factor have no order; R gives NA with a warning, which would leave no rows)
+    if (op !== "==" && op !== "!=" && (a.k === "fac" || b.k === "fac")) throw new RangeError(`'${op}' is not meaningful for factors`);
     const cmp = (x: number | string, y: number | string): boolean => {
       switch (op) {
         case "==": return x === y;
@@ -357,13 +359,16 @@ function arith(op: string, a: Value, b: Value, ctx: EvalContext): Value {
         default: return x >= y;
       }
     };
-    const asCmp = (v: Value): (number | string | null)[] => {
+    const textual = (v: Value): boolean => v.k === "str" || v.k === "fac";
+    const asCmp = (v: Value, other: Value): (number | string | null)[] => {
+      // (a logical against text is "TRUE" or "FALSE", as R)
+      if (v.k === "lgl" && textual(other)) return asNumbers(v, op).map((x) => (Number.isNaN(x) ? null : x !== 0 ? "TRUE" : "FALSE"));
       if (v.k === "str") return v.v;
       if (v.k === "fac") return v.codes.map((c) => (c < 0 ? null : v.levels[c]!));
       return asNumbers(v, op).map((x) => (Number.isNaN(x) ? null : x));
     };
-    let xa = asCmp(a);
-    let xb = asCmp(b);
+    let xa = asCmp(a, b);
+    let xb = asCmp(b, a);
     // a string against a number compares the number's text, as R
     if (xa.some((x) => typeof x === "string") !== xb.some((x) => typeof x === "string")) {
       const s = (x: number | string | null): string | null => (x === null ? null : typeof x === "number" ? formatR(x) : x);
@@ -736,6 +741,8 @@ function evalPoly(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalConte
   if (degree.length !== 1 || !(degree[0]! >= 1) || !Number.isInteger(degree[0]!)) throw new RangeError("'degree' must be at least 1");
   const D = degree[0]!;
   const xs = varExprs.map((v) => asNumbers(evalExpr(v, ctx), "poly()"));
+  // (poly(x, z, 2): the unnamed 2 is no variable; it was taken as one of length 1, and the other rows dropped)
+  if (xs.some((x) => x.length !== xs[0]!.length)) throw new RangeError("poly(): the variables' lengths differ (with several variables, give the degree by name: degree = 2)");
   const prior = ctx.state[label];
   const predicting = prior?.kind === "poly" && ctx.predicting;
   if (!predicting && xs.some((x) => x.some((t) => Number.isNaN(t)))) throw new RangeError("missing values are not allowed in 'poly'");

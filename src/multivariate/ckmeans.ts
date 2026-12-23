@@ -63,6 +63,33 @@ export interface CkmeansFit {
   readonly warnings: readonly string[];
 }
 
+/**
+ * Sums of the weights, the values and their squares, of which the sum over j..i is S[i + 1] - S[j]. Taken from the left;
+ * from the right (negative, 0 at the end) where values far below the others would come first and leave the sums of the
+ * others only a few digits (1.49.2: one value of -1e9 among values of 0 to 100 gave a partition that is not the best).
+ */
+export function prefixSums(z: readonly number[], w?: readonly number[]): { W: Float64Array; S1: Float64Array; S2: Float64Array } {
+  const n = z.length;
+  const W = new Float64Array(n + 1), S1 = new Float64Array(n + 1), S2 = new Float64Array(n + 1);
+  const weight = (i: number): number => (w === undefined ? 1 : w[i]!);
+  if (-z[0]! > 1e4 * Math.max(z[n - 1]!, -z[Math.floor(n / 4)]!)) {
+    for (let i = n - 1; i >= 0; i--) {
+      const v = z[i]!;
+      W[i] = W[i + 1]! - weight(i);
+      S1[i] = S1[i + 1]! - weight(i) * v;
+      S2[i] = S2[i + 1]! - weight(i) * v * v;
+    }
+    return { W, S1, S2 };
+  }
+  for (let i = 0; i < n; i++) {
+    const v = z[i]!;
+    W[i + 1] = W[i]! + weight(i);
+    S1[i + 1] = S1[i]! + weight(i) * v;
+    S2[i + 1] = S2[i]! + weight(i) * v * v;
+  }
+  return { W, S1, S2 };
+}
+
 /** The value of each cluster from the cut points: start[c] .. start[c + 1] - 1 in the sorted order */
 interface Split {
   start: number[];
@@ -143,15 +170,7 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
   // (big: diff is (v - shift) / 2, and the unit may pass 2^1024: half of it is used)
   const half = 2 ** (unitExp - 1);
   const sz = sx.map((v) => (big ? diff(v) / half : diff(v) / (2 * half)));
-  const W = new Float64Array(n + 1);
-  const S1 = new Float64Array(n + 1);
-  const S2 = new Float64Array(n + 1);
-  for (let i = 0; i < n; i++) {
-    const v = sz[i]!;
-    W[i + 1] = W[i]! + sw[i]!;
-    S1[i + 1] = S1[i]! + sw[i]! * v;
-    S2[i + 1] = S2[i]! + sw[i]! * v * v;
-  }
+  const { W, S1, S2 } = prefixSums(sz, sw);
   // the within sum of squares of the sorted values j..i (0-based, inclusive)
   const ssq = (j: number, i: number): number => {
     const ww = W[i + 1]! - W[j]!;
@@ -291,10 +310,12 @@ export function ckmeans(x: readonly number[], k: number | readonly [number, numb
  * Weights all equal are no weights.
  */
 function bic(sx: readonly number[], sw: readonly number[], split: Split, st: { centers: number[]; withinss: number[]; size: number[] }, est: string): number {
-  const n = sx.length;
+  // (a value of weight 0 is no observation: not in the counts nor at the ends of its cluster, so that the k chosen is that
+  // without it; Ckmeans.1d.dp counts it in both; 1.49.2)
+  const n = sw.filter((w) => w > 0).length;
   const kk = split.start.length - 1;
   const weighted = sw.some((v) => v !== sw[0]);
-  const counts = split.start.slice(1).map((e, c) => e - split.start[c]!);
+  const counts = split.start.slice(1).map((e, c) => sw.slice(split.start[c], e).filter((w) => w > 0).length);
   const Wc = weighted ? st.size : counts;
   const W = weighted ? st.size.reduce((a, b) => a + b, 0) : n;
   const share = Wc.map((v) => v / W);
@@ -310,8 +331,13 @@ function bic(sx: readonly number[], sw: readonly number[], split: Split, st: { c
     for (let i = split.start[c]!; i < split.start[c + 1]!; i++) ss += (sx[i]! - mu[c]!) ** 2;
     return ss / (nc - 1);
   });
-  const lo = (c: number) => sx[split.start[c]!]!;
-  const hi = (c: number) => sx[split.start[c + 1]! - 1]!;
+  const ends = counts.map((nc, c) => {
+    let a = split.start[c]!, b = split.start[c + 1]! - 1;
+    if (nc > 0) { while (!(sw[a]! > 0)) a++; while (!(sw[b]! > 0)) b--; }
+    return [sx[a]!, sx[b]!] as const;
+  });
+  const lo = (c: number) => ends[c]![0];
+  const hi = (c: number) => ends[c]![1];
   const normal = (x: number, m: number, v: number) => Math.exp(-((x - m) ** 2) / (2 * v)) / Math.sqrt(2 * Math.PI * v);
   const wt = (i: number) => (weighted ? sw[i]! : 1);
   let ll = 0;
@@ -324,7 +350,7 @@ function bic(sx: readonly number[], sw: readonly number[], split: Split, st: { c
       const d = minOf(gaps);
       return counts[c]! > 1 ? (d * d) / 36 : d * d;
     });
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < sx.length; i++) {
       let s = 0;
       for (let c = 0; c < kk; c++) s += share[c]! * normal(sx[i]!, mu[c]!, v[c]!);
       // (a value of weight 0 does not count, wherever it lies: 0 log 0 was NaN)

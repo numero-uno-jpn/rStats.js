@@ -234,6 +234,13 @@ export function stl(x: readonly number[], options: StlOptions): StlResult {
 // ---------------------------------------------------------------------------------------------------------------
 // supsmu
 
+/**
+ * The leave-one-out residual e / (1 - h). A point the line of its window passes through whatever its y (h = 1: a single
+ * last x beside tied ones) has none, 0 / 0, which was rounding noise that chose the span: the residual of the point
+ * before it is taken, as R's results show (experiments/fix1492/J6/02-tools.txt, M3).
+ */
+const leaveOneOut = (e: number, h: number, before: number | undefined): number => (1 - h > 1e-10 ? Math.abs(e) / (1 - h) : before ?? 0);
+
 function runLine(x: readonly number[], y: readonly number[], span: number, cv: boolean): { fit: number[]; res: number[] } {
   const n = x.length;
   const k = Math.max(2, Math.floor((span * n) / 2 + 0.5)); // rounded half up (log 49)
@@ -266,7 +273,7 @@ function runLine(x: readonly number[], y: readonly number[], span: number, cv: b
     const sxx = s2 - m * mu * mu, sxy = st - m * mu * mv;
     const slope = sxx > tiny; const b = slope ? sxy / sxx : 0;
     fit[i] = ym + b * (x[i]! - xm);
-    if (cv) { const hh = 1 / m + (slope ? (x[i]! - xm) ** 2 / sxx : 0); res[i] = Math.abs(y[i]! - fit[i]!) / (1 - hh); }
+    if (cv) { const hh = 1 / m + (slope ? (x[i]! - xm) ** 2 / sxx : 0); res[i] = leaveOneOut(y[i]! - fit[i]!, hh, res[i - 1]); }
   }
   return { fit, res };
 }
@@ -301,7 +308,7 @@ function runLineGeneral(x: readonly number[], y: readonly number[], w: readonly 
     fit[i] = blank && !(sw > 0) ? NaN : ym + b * (x[i]! - xm);
     if (cv) {
       const hh = sw > 0 ? w[i]! * (1 / sw + (slope ? (x[i]! - xm) ** 2 / sxx : 0)) : 0;
-      res[i] = Math.abs(y[i]! - fit[i]!) / (1 - hh);
+      res[i] = leaveOneOut(y[i]! - fit[i]!, hh, res[i - 1]);
     }
   }
   return { fit, res };

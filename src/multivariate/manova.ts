@@ -158,7 +158,8 @@ function responseColumns(data: DataFrame, names: readonly string[]): { data: Dat
       const v = data[numeric[1]!];
       if (v === undefined) throw new RangeError(`object '${numeric[1]}' not found`);
       const vals = Array.from(v);
-      if (vals.every((x) => typeof x === "number")) out[key] = vals as number[];
+      // (a missing value among numbers: before 1.49.2 the column was then coded as a factor of its values as text)
+      if (vals.every((x) => typeof x === "number" || x === null || x === undefined)) out[key] = vals.map((x) => (x ?? NaN) as number);
       else {
         const levels = [...new Set(vals.filter((x) => x !== null).map(String))].sort();
         const codes = new Map(levels.map((x, j) => [x, j + 1]));

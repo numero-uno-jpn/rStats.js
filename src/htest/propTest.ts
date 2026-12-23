@@ -41,7 +41,10 @@ export interface PropTestOptions {
   alternative?: Alternative | "two" | "l" | "g";
   /** Confidence level of the interval. Default `0.95`. */
   confLevel?: number;
-  /** Apply the continuity correction (one or two groups). Default `true`. */
+  /**
+   * Apply the continuity correction (one or two groups), at most the distance of a count from its expected value. Default
+   * `true`.
+   */
   correct?: boolean;
 }
 
@@ -149,12 +152,16 @@ export function propTest(
   // ---- continuity correction, reduced so as not to overshoot |O - E| ----
   let yates = (opts.correct ?? true) && k <= 2 ? 0.5 : 0;
   let capped = false;
+  // (with p given for two groups, each group has its own distance)
+  let ownYates: number[] | undefined;
   if (yates > 0 && k === 1) {
     const gap = Math.abs(xs[0]! - ns[0]! * p![0]!);
     if (gap <= yates) [yates, capped] = [gap, true];
   } else if (yates > 0 && k === 2 && !pGiven) {
     const gap = Math.abs(delta) / invSum;
     if (gap <= yates) [yates, capped] = [gap, true];
+  } else if (yates > 0 && k === 2) {
+    ownYates = xs.map((v, i) => Math.min(yates, Math.abs(v - ns[i]! * p![i]!)));
   }
 
   // ---- Pearson's chi-squared on the k x 2 table of successes and failures ----
@@ -175,8 +182,10 @@ export function propTest(
       const pi = p?.[i] ?? pooled;
       const e1 = ns[i]! * pi;
       const e2 = ns[i]! * (1 - pi);
-      statistic += squareOver(Math.abs(xs[i]! - e1) - yates, e1);
-      statistic += squareOver(Math.abs(ns[i]! - xs[i]! - e2) - yates, e2);
+      const c = ownYates?.[i] ?? yates;
+      if (c < yates) continue; // the correction takes up the whole distance
+      statistic += squareOver(Math.abs(xs[i]! - e1) - c, e1);
+      statistic += squareOver(Math.abs(ns[i]! - xs[i]! - e2) - c, e2);
     }
   }
   const df = p !== undefined ? k : k - 1;

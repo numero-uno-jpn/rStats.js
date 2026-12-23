@@ -136,7 +136,27 @@ export const rv = (c: FuzzCase): Record<string, unknown> => (c.r.value ?? {}) as
 export const xHasNa = (c: FuzzCase): boolean => arr(c.input.x).includes("NA");
 export const styleOf = (c: FuzzCase): string => String(c.opts.style ?? "quantile");
 
+/**
+ * fixedBreaks given: rStats.js's breaks are these, sorted; classInt throws them away where n (its default, Sturges' rule)
+ * reaches the number of distinct values
+ */
+export const fixedKept = (c: FuzzCase, input: In = c.input): boolean => {
+  if (styleOf(c) !== "fixed" || c.opts.fixedBreaks === undefined) return false;
+  const b = arr(c.opts.fixedBreaks).map(num).sort((p, q) => p - q);
+  const mine = arr(classIntervalsCall(input, { ...c.opts }).brks).map(num), r = arr(rv(c).brks).map(num);
+  return mine.length === b.length && mine.every((v, i) => v === b[i]) && (r.length !== b.length || r.some((v, i) => v !== b[i]));
+};
+/** Neither threshold nor eps given, and with e1071's threshold 0.001 given rStats.js predicts R's classes */
+export const byThreshold = (c: FuzzCase, input: In = c.input): boolean =>
+  c.opts.threshold === undefined && c.opts.eps === undefined && c.opts.type !== "raw"
+  && String(predictCall(input, { ...c.opts, threshold: "0.001" }).class) === String(arr(rv(c).class));
+export const D_FIXED = "1.49.2: style fixed with fixedBreaks: classInt throws the breaks away where the default number of classes reaches the number of distinct values (\"each different finite value is a separate class\"), although the style does not use n; rStats.js keeps them (checked here)";
+export const D_UNDERFLOW = "1.49.2: a new value so far from a class that its normal density underflows to 0: e1071 replaces it by 0.001, more than the density in the nearer classes; rStats.js uses its logarithm (with threshold 0.001 given the classes are R's, checked here)";
+
 export const KNOWN: KnownFuzz[] = [
+  { fn: "classIntervals", when: (c) => fixedKept(c), reason: D_FIXED },
+  { fn: "classIntervals.fixed", when: (c) => fixedKept(c), reason: D_FIXED },
+  { fn: "predict.naiveBayes", when: (c) => byThreshold(c), reason: D_UNDERFLOW },
   {
     fn: "Ckmeans.1d.dp",
     when: (c) => xHasNa(c) && c.r.error === undefined,

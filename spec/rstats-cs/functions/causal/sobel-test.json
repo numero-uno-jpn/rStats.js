@@ -482,6 +482,34 @@
         }
       },
       {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.glm.zero-weight-dispersion",
         "when": "some observations have zero weight while the dispersion is estimated from residuals",
         "message": "observations with zero weight not used for calculating dispersion",
@@ -598,7 +626,7 @@
         "See {@link SobelTestResult}."
       ],
       "throws": [
-        "RangeError if a model lacks the coefficient."
+        "RangeError if a model lacks the coefficient, or the outcome model has an interaction of the treatment and the\nmediator (use {@link mediate})."
       ]
     },
     "provenance": {
@@ -609,6 +637,7 @@
     "tests": [
       "test/degenerate134b-causal.test.ts",
       "test/edge116117Third.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/mediationProcedures.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

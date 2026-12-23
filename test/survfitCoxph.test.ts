@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { weightit } from "../src/entries/causal.js";
 import { survfitCoxph } from "../src/entries/tests.js";
+import { jackknifeSeRmean } from "./helpers/survfitJackknife.js";
 import { covariateColumns } from "../src/causal/weightit.js";
 
 const fixture = JSON.parse(readFileSync(new URL("./fixtures/weightit.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -109,7 +110,10 @@ describe("survfit with inverse probability weights against survfit(Surv ~ tr, we
       const tab = r.table.values.map(num);
       s.median.forEach((md, c) => md.forEach((v, q) => { if (!near(v, tab[(6 + q) * 2 + c]!, 1e-12)) bad.push(`${key}.median`); }));
       s.rmean.forEach((v, c) => { if (!near(v, tab[4 * 2 + c]!, 1e-10)) bad.push(`${key}.rmean ${v} ${tab[8 + c]}`); });
-      s.seRmean.forEach((v, c) => { if (!near(v, tab[5 * 2 + c]!, 1e-8)) bad.push(`${key}.seRmean ${v} ${tab[10 + c]}`); });
+      // (a robust curve: R's se(rmean) stays Greenwood's; rStats.js gives the jackknife, 1.49.2)
+      const se = rob === "FALSE" ? [tab[10]!, tab[11]!]
+        : jackknifeSeRmean((w) => survfit(d.time, d.status, { group: d.tr, weights: w, robust: true }).rmean, weights);
+      s.seRmean.forEach((v, c) => { if (!near(v, se[c]!, rob === "FALSE" ? 1e-8 : 1e-6)) bad.push(`${key}.seRmean ${v} ${se[c]}`); });
     }
     expect(bad.slice(0, 20)).toEqual([]);
     expect(keys.length).toBe(12);

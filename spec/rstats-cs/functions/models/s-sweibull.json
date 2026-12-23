@@ -305,6 +305,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134b-followups.test.ts",
+      "test/fix1492-review-robust.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/helpers134.test.ts",
       "test/optim131edge.test.ts",

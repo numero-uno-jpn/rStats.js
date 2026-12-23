@@ -703,6 +703,7 @@
       "test/degenerate134-followups.test.ts",
       "test/fix1492-cat-misc.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/fix1492-review-models.test.ts",
       "test/polr.test.ts"
     ],

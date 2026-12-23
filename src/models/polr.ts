@@ -3,6 +3,8 @@
 // oracle/polr-behaviour.md, and the public model-matrix and optimisation APIs.
 
 // generated: na-normalize.mjs (import)
+import { ldexp } from "../internal/summary.js";
+import { distinctNames } from "./coefficientNames.js";
 import { naOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { qlogis } from "../distributions/logistic.js";
@@ -105,6 +107,8 @@ export interface PolrModel {
   offset: number[];
   /** Original row indices retained after missing-value handling. */
   rows: number[];
+  /** The positions of the fitted columns among the design's columns without the intercept (aliased ones left out). */
+  columns?: number[];
   /** Cumulative-link distribution. */
   method: PolrMethod;
   /** Maximised log likelihood. */
@@ -745,7 +749,8 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
     throw new RangeError("start cannot be given for a rank-deficient design; remove the aliased columns");
   }
   const x = designX.map((row) => kept.map((j) => row[j]!));
-  const columnNames = kept.map((j) => d.colNames[j + (d.terms.intercept ? 1 : 0)]!);
+  const nameWarnings: string[] = [];
+  const columnNames = distinctNames(kept.map((j) => designNames[j]!), nameWarnings);
   const p = columnNames.length;
   // The fit is made on the columns centred at their means: the likelihood depends on the cut-points less x beta only,
   // so with xc = x - centre the cut-points are those of the centred columns plus centre . beta. A column far from 0
@@ -840,7 +845,7 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   const nobs = weights.reduce((a, b) => a + b, 0);
   // (R gives the starting glm's warning before the rank deficiency's: 90 cases of fuzz1351-regression-ordinal, e.g.
   // #407 of seed 1351011)
-  const warnings = [...d.warnings, ...startWarnings(x, y, weights, offset, k, options.start !== undefined), ...rankWarnings, ...fit.warnings];
+  const warnings = [...d.warnings, ...nameWarnings, ...startWarnings(x, y, weights, offset, k, options.start !== undefined), ...rankWarnings, ...fit.warnings];
   const factorLevels: Record<string, readonly string[]> = {};
   for (let i = 1; i < d.terms.variables.length; i++) {
     const variable = d.frame.variables[i];
@@ -854,7 +859,7 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
     contrasts: options.contrasts ?? {},
     ...(offsetColumn === undefined ? {} : { offsetColumn }),
     externalOffset: options.offset !== undefined,
-    response: parsed.response, x, columnNames, y, responseLevels, weights, offset,
+    response: parsed.response, x, columnNames, y, responseLevels, weights, offset, columns: kept,
     rows: d.frame.rows, method, logLikelihood: logLik, theta, rawHessian: hessian, centre,
   };
   const result: PolrResult = {
@@ -944,7 +949,7 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
       if (column === undefined && !/^[A-Za-z.][A-Za-z0-9._]*$/.test(name)) continue;
       if (column === undefined) throw new RangeError(`object '${name}' not found`);
       for (const raw of column) {
-        if (raw === null || (typeof raw === "number" && Number.isNaN(raw))) continue;
+        if (raw === null || raw === undefined || (typeof raw === "number" && Number.isNaN(raw))) continue;
         const value = typeof raw === "boolean" ? (raw ? "TRUE" : "FALSE") : String(raw);
         if (!levels.includes(value)) throw new RangeError(`factor ${name} has new level ${value}`);
       }
@@ -957,9 +962,10 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
     const d = design({ response: undefined, rhs: model.rhs }, data, { ...designOptions, ...predictionState(fit) });
     const first = d.terms.intercept ? 1 : 0;
     const names = d.colNames.slice(first);
-    // The fit may have dropped aliased columns, so take the fitted columns by name.
-    const columns = model.columnNames.map((name) => names.indexOf(name));
-    if (columns.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
+    // The fit may have dropped aliased columns: its columns by their positions in the design (a level of a factor and a
+    // variable can give two columns of one name). A model without the positions (made before 1.49.2) has names only.
+    const columns = model.columns ?? model.columnNames.map((name) => names.indexOf(name));
+    if (columns.some((j) => !(j >= 0 && j < names.length))) throw new RangeError("newdata does not produce the fitted model matrix columns");
     x = d.x.map((row) => columns.map((j) => row[first + j]!));
     rowIndices = d.frame.rows;
     offsets = d.offset ?? new Array<number>(rowIndices.length).fill(0);
@@ -1051,6 +1057,33 @@ function confintParameterIndices(names: readonly string[], parm: PolrConfintOpti
     if (index < 0) throw new RangeError(`unknown slope parameter '${value}'`);
     return index;
   });
+}
+
+/**
+ * The fit in the units in which its profiles are found: a covariate whose spread is outside 2^-10 to 2^10 is divided by a
+ * power of 2 near it (its slope multiplied). The score of a slope is in the units of its covariate, so for an income in
+ * yen no point met the tolerance and the limits of every other slope were NaN (1.49.2). Other fits are returned as they are
+ */
+function profileUnits(fit: PolrResult): { fit: PolrResult; exps: number[] } {
+  const model = fit.model;
+  const exps = model.columnNames.map((_, j) => {
+    let top = 0;
+    for (const row of model.x) top = Math.max(top, Math.abs(row[j]! - model.centre[j]!));
+    const e = top > 0 && Number.isFinite(top) ? Math.round(Math.log2(top)) : 0;
+    return Math.abs(e) > 10 ? e : 0;
+  });
+  if (exps.every((e) => e === 0)) return { fit, exps };
+  return {
+    exps,
+    fit: {
+      ...fit,
+      coefficients: Object.fromEntries(Object.entries(fit.coefficients).map(([name, v], j) => [name, ldexp(v, exps[j]!)])),
+      model: {
+        ...model, x: model.x.map((row) => row.map((v, j) => ldexp(v, -exps[j]!))), centre: model.centre.map((v, j) => ldexp(v, -exps[j]!)),
+        theta: model.theta.map((v, j) => ldexp(v, exps[j] ?? 0)),
+      },
+    },
+  };
 }
 
 type ProfilePoint = { value: number; fixedScore: number; theta: number[] };
@@ -1219,6 +1252,7 @@ export function polrConfint(fit: PolrResult, options: PolrConfintOptions = {}): 
   }
   const names = Object.keys(fit.coefficients);
   const indices = confintParameterIndices(names, options.parm);
+  const { fit: profiled, exps } = profileUnits(fit);
   const alpha = (1 - level) / 2;
   const lowerPercent = String(Number((100 * alpha).toPrecision(12)));
   const upperPercent = String(Number((100 * (1 - alpha)).toPrecision(12)));
@@ -1231,8 +1265,9 @@ export function polrConfint(fit: PolrResult, options: PolrConfintOptions = {}): 
     const estimate = Object.values(fit.coefficients)[index]!;
     const se = fit.model.stdError?.[index] ?? Math.sqrt(covariance[index]![index]!);
     if (method === "wald") return [estimate - z * se, estimate + z * se];
-    const lower = profileEndpoint(fit, index, -z, se);
-    const upper = profileEndpoint(fit, index, z, se);
+    const e = exps[index]!;
+    const lower = ldexp(profileEndpoint(profiled, index, -z, ldexp(se, e)), -e);
+    const upper = ldexp(profileEndpoint(profiled, index, z, ldexp(se, e)), -e);
     if (!Number.isFinite(lower) || !Number.isFinite(upper)) {
       warnings.push(`profile confidence limit could not be found for '${names[index]}'`);
     }

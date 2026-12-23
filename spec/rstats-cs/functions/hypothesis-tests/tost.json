@@ -890,6 +890,7 @@
   "verification": {
     "tests": [
       "test/equivalence.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-Bes.test.ts",
       "test/tests1443f.test.ts"
     ],

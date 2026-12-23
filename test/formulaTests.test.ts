@@ -1,4 +1,5 @@
 // Formula forms of the hypothesis tests, complete.cases and na.omit against R (oracle/formulatests.R)
+import { flignerSplitTies, groupsOf } from "./helpers/exactRanks.js";
 import { describe, expect, it } from "vitest";
 import {
   ansariTest, bartlettTest, completeCases, corTest, flignerTest, friedmanTest, kruskalTest, ksTest, moodTest, naOmit,
@@ -83,7 +84,12 @@ describe("formulaTests", () => {
         return;
       }
       if (e.error !== undefined) return cmp.fail(index, "(exception)", e.error, "no exception thrown");
+      // fligner.test ranks deviations split by rounding (1.49.2, J5; both statistics recomputed)
+      const cols = data as Record<string, unknown[]>;
+      const [resp, group] = String(a.formula).split(" ~ ");
+      const split = fn === "fligner.test" && flignerSplitTies(groupsOf(cols[resp!] as number[], cols[group!]!), num(e.statistic as string), r.statistic as number);
       for (const [field, exp] of Object.entries(e)) {
+        if (split && (field === "statistic" || field === "pValue")) continue;
         if (STRING_FIELDS.has(field)) cmp.strings(index, field, exp, r[field]);
         else cmp.numbers(index, field, exp, r[field]);
       }

@@ -1,0 +1,26 @@
+# Block J4 changelog lines
+
+- nlsConfint: for a response of small units (1e-6) the profile limits were wrong (0.189754 to 0.215554 instead of 0.193669 to 0.211978), near-exact fits had limits far too wide, and a parameter near 1e-10 gave NaN; the limits no longer depend on the units.
+- rqAnova: without an intercept the first column was left out of the test whatever it was (F 0.00196 or 13.08 for one model in two orders); now the constant column is.
+- rqSummary (rank, the default): stopped with "no feasible restricted basis" on most tied data; now gives the interval.
+- rq (method "fn"): stopped with "normal equations are not positive definite" on rare tied data; now the simplex solution.
+- glmPredict: new data for a fit with an offset array were predicted with offset 0 without a word; now an error unless newoffset is given.
+- rlm (wtMethod "inv"): rows of weight 0 shrank the scale and the standard errors (0.2114 and 0.0340 for 0.4118 and 0.0541); they no longer count.
+- geeAnova (jack, j1s, fij): every row but the last used the sandwich covariance; now the fit's covariance in all.
+- getInitial, nls (self-starting models): a falling SSweibull ended in a local minimum (sum of squares 1.852 instead of 0.625), negative curves stopped with an error; both are fitted.
+- glm (cloglog): no warning of separated data for a group that is all 1; now warned.
+- predictSpline (periodicSpline of order 2 or 3): derivatives of the order or more returned the last one that is not 0; now 0.
+- clmm: a random slope on a covariate far from 0 or of another unit gave a wrong maximum, slope and standard error (year 2015 on: logLik -121.70569 and SE 0.0847 instead of -118.64053 and 0.1394) or NaN; now the fit of any other origin and unit.
+- clmm: convergence code 1 was not in `warnings`; now it is.
+- clmm without an intercept: one parameter too many and standard errors above 1000; now the intercept is assumed and the superfluous column dropped, with warnings, as clm.
+- clm (scale): a covariate far from 0 stopped short of the maximum with NaN standard errors; now the fit of any other origin.
+- clm (nominal): a valid fit was called invalid (code -3) when a numeric covariate was far from 0.
+- polr, clm, clmm, multinom, betareg, rlm, rq: a factor level and a variable of one name (g with level 2, and g2) lost one coefficient or used one column twice; the later is now called g2.1, with a warning.
+- polrConfint: limits were NaN for the other coefficients when a covariate was about 1e6; now right in every unit.
+- multinom: an outlying row made it report separated data although the maximum exists.
+- polrPredict, multinomPredict: undefined in a factor of newdata was an error; now a missing value.
+- clmmPredict (conditional): without the grouping factor in newdata gave population predictions without a word; now an error.
+- rocTest (venkatraman): with tied values the statistic and p depended on the order of the rows, and with the controls first the test rejected far too often (up to 35 % at 5 %); now neither.
+- ciSe, ciSp: the default points 0.3, 0.6 and 0.7 were 0.30000000000000004 and so on and missed the curve's points there; now the decimals.
+- powerRocTest: kappa had no effect on the cases of two unpaired curves; kappa undefined meant 1; partialAuc with one curve was ignored without a word (now a warning); power, sigLevel and kappa of two curves were not checked.
+- smoothRoc: curves without a binormal line and densities infinite at a value of the data gave NaN; now errors.

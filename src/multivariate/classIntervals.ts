@@ -12,6 +12,7 @@ import { pretty } from "../descriptive/hist.js";
 import { quantile } from "../descriptive/quantile.js";
 import { mean as meanOf, standardDeviation } from "../internal/summary.js";
 import { reported, unreported } from "../internal/warnings.js";
+import { prefixSums } from "./ckmeans.js";
 import { dist } from "./dist.js";
 import { hclust, cutree } from "./hclust.js";
 import { kmeans } from "./kmeans.js";
@@ -152,13 +153,8 @@ function optimalRuns(x: readonly number[], k: number): number[] {
   const diff = (v: number): number => (big ? v / 2 - m0 / 2 : v - m0);
   const span = Math.max(Math.abs(diff(x[0]!)), Math.abs(diff(x[n - 1]!)));
   const unit = span > 0 ? 2 ** Math.ceil(Math.log2(span)) : 1;
-  const S1 = new Float64Array(n + 1);
-  const S2 = new Float64Array(n + 1);
-  for (let i = 0; i < n; i++) {
-    const v = diff(x[i]!) / unit;
-    S1[i + 1] = S1[i]! + v;
-    S2[i + 1] = S2[i]! + v * v;
-  }
+  const z = x.map((v) => diff(v) / unit);
+  const { S1, S2 } = prefixSums(z);
   const ssq = (j: number, i: number): number => {
     const c = i - j + 1;
     const s = S1[i + 1]! - S1[j]!;
@@ -201,7 +197,8 @@ function optimalRuns(x: readonly number[], k: number): number[] {
 /**
  * Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14
  * styles. The styles are "equal" (equal widths), "quantile" (equal counts), "pretty" (round numbers), "sd" (multiples of the standard
- * deviation about the mean), "fixed" (`fixedBreaks`), "maximum" (at the largest gaps), "headtails" (repeated means of
+ * deviation about the mean), "fixed" (`fixedBreaks`), "maximum" (at the n - 1 largest gaps and,
+ * as classInt, at every gap equal to the last of them: more than n classes on whole numbers), "headtails" (repeated means of
  * the head, for heavy tails), "box" (the quartiles and the box plot's fences), "fisher" and "jenks" (the natural
  * breaks: the partition with the least within sum of squares), "kmeans" and "hclust" (the clusters of {@link kmeans}
  * and {@link hclust}), "dpih" (the bin width of KernSmooth's dpih) and "bclust" (e1071's bagged clustering).
@@ -248,7 +245,9 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
   let parameters: { mean: number; sd: number } | undefined;
   // the styles that use n: n at most the number of distinct values; at it, each value its own class. (classInt's
   // messages have a backslash and "n" where a line break was meant: kept as R gives them)
-  if (style !== "headtails" && style !== "box" && style !== "dpih") {
+  // ("fixed" with breaks does not use n either: they were thrown away, as classInt does, when the default n reached the
+  // number of distinct values, as on any Likert item; 1.49.2)
+  if (style !== "headtails" && style !== "box" && style !== "dpih" && !(style === "fixed" && options.fixedBreaks !== undefined)) {
     const small = options.warnSmallN ?? true;
     if (nn > nobs) {
       if (small) warnings.push("n greater than number of different finite values\\nn reset to number of different finite values");
@@ -276,7 +275,7 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
         const m = meanOf(v);
         const s = standardDeviation(v);
         parameters = { mean: m, sd: s };
-        const mult = options.sdM ?? pretty(v.map((t) => (t - m) / s), { n: nn });
+        const mult = options.sdM !== undefined ? [...options.sdM].sort((a, b) => a - b) : pretty(v.map((t) => (t - m) / s), { n: nn });
         brks = mult.map((k) => m + k * s);
         break;
       }

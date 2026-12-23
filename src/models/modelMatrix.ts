@@ -170,6 +170,18 @@ export function contrastMatrix(levels: readonly string[], contrast: DesignContra
   return { m, names };
 }
 
+/** The part of a column of a model matrix that one variable of its term gives (see {@link Design.columnParts}) */
+export interface ColumnPart {
+  /** The variable: a column of the data or a call */
+  variable: string;
+  /** The part's name, as in the column's name (`x`, `gB`, `poly(x, 2)1`) */
+  name: string;
+  /** The place of the column among those of the variable */
+  index: number;
+  /** For a factor: its levels, the column's value for each, and whether the coding has one indicator per level */
+  factor?: { levels: string[]; values: number[]; indicators: boolean };
+}
+
 /** A model matrix with what the fits need. */
 export interface Design {
   terms: Terms;
@@ -188,6 +200,11 @@ export interface Design {
    * contrasts are this design's.
    */
   rowsOf: (variables: readonly (FrameVariable | undefined)[], nRows: number) => number[][];
+  /**
+   * The parts of each column, in the order of `colNames` (none for the intercept): what a column stands for, which its
+   * name does not tell (`G2` is a numeric column or the level "2" of `G`, and a level may hold ":")
+   */
+  columnParts: () => ColumnPart[][];
   /** What the calls of the formula learned from the data (poly, scale, ns, bs, factor): reused for predictions */
   formulaState: FormulaState;
   /** The sum of the `offset()` variables (rows kept), if the formula has any */
@@ -262,7 +279,7 @@ export function usedRowCount(names: readonly string[], calls: ReadonlyMap<string
  * its levels) or a matrix (poly, ns, bs), over all the rows of the data (R evaluates them before dropping the rows
  * with missing values). With `state`, the calls reuse it (prediction); otherwise they record what they learn.
  */
-export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState, names?: readonly string[]): EvaluatedCalls {
+export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame, state?: FormulaState, names?: readonly string[], columnLevels?: DesignOptions["levels"]): EvaluatedCalls {
   const out: DataFrame = { ...data };
   const matrices: Record<string, { cols: number[][]; names: string[] }> = {};
   const levels: Record<string, string[]> = {};
@@ -271,7 +288,7 @@ export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame,
   // the rows of the variables of the frame (`names`), not of an unrelated first column, as R's model.frame
   // (experiments/debug144-log.md M7)
   const n = (names === undefined ? undefined : usedRowCount(names, calls, data)) ?? Object.values(data)[0]?.length ?? 0;
-  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings };
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings, ...(columnLevels === undefined ? {} : { levels: columnLevels }) };
   for (const [label, expr] of calls) {
     const v = evalExpr(expr, ctx);
     const len = valueLength(v);
@@ -323,7 +340,9 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
     for (const [name, call] of formulaCalls({ ...parsed, rhs: options.extraCallsRhs }, options.extraCallsRhs)) if (!calls.has(name)) calls.set(name, call);
   }
   for (const name of [...calls.keys()]) if (!frameNames.includes(name)) calls.delete(name);
-  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState, frameNames);
+  // (in a fit, a column given `levels` is that factor inside the calls too, as in factor(g) and I(g == "a"): R's data
+  // hold the factor before the formula is evaluated)
+  const evaluated = calls.size === 0 ? undefined : evaluateCalls(calls, data, options.formulaState, frameNames, options.formulaState === undefined ? options.levels : undefined);
   const frameData = evaluated?.data ?? data;
   const frameOptions: Parameters<typeof modelFrame>[2] = {};
   const levelsGiven = evaluated === undefined || Object.keys(evaluated.levels).length === 0 ? options.levels : { ...evaluated.levels, ...options.levels };
@@ -385,6 +404,12 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
       }
     }
   }
+  /** The coding of a factor in a term */
+  const codingOf = (name: string, code: number): DesignContrast | "indicators" => {
+    // own properties only: a factor named toString has the default contrast unless one is given
+    const given = options.contrasts !== undefined && Object.hasOwn(options.contrasts, name) ? options.contrasts[name] : undefined;
+    return code === 2 ? "indicators" : (options.allContrasts ?? given ?? "contr.treatment");
+  };
   /** The columns, their names and terms, for the variables `vs` (the frame's or others, with this frame's levels) */
   const columnsOf = (vs: readonly (FrameVariable | undefined)[], rowCount: number): { columns: number[][]; colNames: string[]; assign: number[] } => {
     const columns: number[][] = [];
@@ -401,10 +426,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
       const name = terms.variables[v]!;
       if (fv.kind === "numeric") return [{ name, values: (values as { values: number[] }).values }];
       if (fv.kind === "matrix") return fv.colNames.map((cn, j) => ({ name: name + cn, values: (values as { columns: number[][] }).columns[j]! }));
-      // own properties only: a factor named toString has the default contrast unless one is given
-      const given = options.contrasts !== undefined && Object.hasOwn(options.contrasts, name) ? options.contrasts[name] : undefined;
-      const contrast = code === 2 ? "indicators" : (options.allContrasts ?? given ?? "contr.treatment");
-      const { m, names } = contrastMatrix(fv.levels, contrast);
+      const { m, names } = contrastMatrix(fv.levels, codingOf(name, code));
       const valueCodes = (values as { codes: number[] }).codes;
       // (a missing value, in prediction only: NaN in every column of the variable)
       return names.map((cn, j) => ({ name: name + cn, values: valueCodes.map((c) => m[c]?.[j] ?? NaN) }));
@@ -433,13 +455,29 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
     const cols = columnsOf(vs, rowCount).columns;
     return rowsFromColumns(cols, rowCount);
   };
+  const columnParts = (): ColumnPart[][] => {
+    const partsOf = (v: number, code: number): ColumnPart[] => {
+      const fv: FrameVariable = vars[v]!;
+      const variable = terms.variables[v]!;
+      if (fv.kind === "numeric") return [{ variable, name: variable, index: 0 }];
+      if (fv.kind === "matrix") return fv.colNames.map((cn, index) => ({ variable, name: variable + cn, index }));
+      const { m, names } = contrastMatrix(fv.levels, codingOf(variable, code));
+      return names.map((cn, index) => ({ variable, name: variable + cn, index, factor: { levels: [...fv.levels], values: m.map((row) => row[index]!), indicators: code === 2 } }));
+    };
+    const out: ColumnPart[][] = terms.intercept ? [[]] : [];
+    terms.terms.forEach((t, j) => {
+      if (!used[j]) return;
+      out.push(...t.reduce<ColumnPart[][]>((cur, v, k) => partsOf(v, codes[j]![k]!).flatMap((p) => cur.map((c) => [...c, p])), [[]]));
+    });
+    return out;
+  };
   // (the warnings of terms() come first, those of model.matrix() after: the absent contrasts, then the response's term)
   const fromTerms = terms.warnings.filter((w) => !w.startsWith("problem with term"));
   const warnings = [...fromTerms, ...contrastWarnings, ...terms.warnings.filter((w) => !fromTerms.includes(w))];
   if (evaluated !== undefined) for (const w of evaluated.warnings) if (!warnings.includes(w)) warnings.push(w);
   for (const w of keyWarnings) if (!warnings.includes(w)) warnings.push(w);
   const rowCount = usedRowCount(frameNames, calls, data) ?? Object.values(data)[0]?.length ?? 0;
-  const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf, formulaState: evaluated?.state ?? options.formulaState ?? {}, rowCount };
+  const out: Design = { terms, frame, x, colNames, assign, warnings, rowsOf, columnParts, formulaState: evaluated?.state ?? options.formulaState ?? {}, rowCount };
   if (terms.offsets.length > 0) {
     const off = new Array<number>(nr).fill(0);
     for (const v of terms.offsets) {

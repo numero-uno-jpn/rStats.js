@@ -269,7 +269,9 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
     }
     return Math.sqrt(within[j]![j]! / df) * scale[j]!;
   });
-  const constant = withinSd.map((sd, i) => sd === 0 ? i + 1 : 0).filter((i) => i > 0);
+  // (constant up to rounding: 0.3 and 0.1 + 0.2 in a group gave a scaling of 5e16)
+  const largest = Array.from({ length: p }, (_, j) => x.reduce((m, r) => Math.max(m, Math.abs(r[j]!)), 0));
+  const constant = withinSd.map((sd, i) => sd <= Number.EPSILON * largest[i]! ? i + 1 : 0).filter((i) => i > 0);
   const belowTolerance = options.tol === undefined ? [] : withinSd.map((sd, i) => sd < tol ? i + 1 : 0).filter((i) => i > 0);
   const rejected = Array.from(new Set([...constant, ...belowTolerance])).sort((a, b) => a - b);
   if (rejected.length) throw new RangeError(`variable${rejected.length > 1 ? "s" : ""} ${rejected.join(" ")} appear${rejected.length === 1 ? "s" : ""} to be constant within groups`);
@@ -515,7 +517,9 @@ export function ldaPredict(fit: LdaFit, options: LdaPredictionOptions = {}): Lda
   if (options.method !== undefined && options.method !== "plug-in") throw new RangeError("only method = 'plug-in' is supported");
   // newdata as columns by name (natural after a formula fit): the fitted predictors, in their order
   let given: unknown = options.newdata;
-  if (given !== undefined && typeof given === "object" && given !== null && !Array.isArray(given) && !("values" in given) && !ArrayBuffer.isView(given)) {
+  if (given !== undefined && typeof given === "object" && given !== null && !Array.isArray(given) && !ArrayBuffer.isView(given)
+    // (a matrix has its rows in `values`; a predictor of that name is a column of numbers)
+    && (!("values" in given) || (fit._xNames.includes("values") && !Array.isArray((given as { values: ArrayLike<unknown> }).values[0]) && fit._xNames.every((name) => name in (given as object))))) {
     const cols = given as Record<string, ArrayLike<number>>;
     const absent = fit._xNames.filter((name) => !(name in cols));
     if (absent.length > 0) throw new RangeError(`ldaPredict: newdata has no column ${JSON.stringify(absent[0])}`);

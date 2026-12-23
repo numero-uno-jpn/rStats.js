@@ -353,7 +353,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance).",
+    "summary": "Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs | group)` (intercepts and\nslopes, several terms crossed or nested), by the Laplace approximation (nAGQ = 1) or Gauss-Hermite quadrature\n(one scalar term: adaptive for nAGQ > 1, non-adaptive for nAGQ < −1, R's rule). Equivalent to R's `ordinal::clmm()`.\n\nThe conditional modes are found to |gradient| < 1e−13 (R's inner tolerance is 1e−4) and the parameters by L-BFGS-B\nand Newton steps on a numerical Hessian (R: nlminb, stopping near 1e−5 relative); the covariance comes from a\nRichardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard\nerrors move in the second digit with its tolerance).\n\nThe columns of a random slope that lie far from 0 for their spread (a year, a temperature in kelvin), or whose size is\nfar from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,\nmodes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the\nunit of the covariate (R stops there with \"optimizer nlminb failed to converge\"). A `convergence` of 1 is also in\n`warnings`.",
     "details": [
       "The result is the fitted model (R's clmm object); by default (nAGQ = 1) the estimates come from the Laplace approximation, and the covariance from a Richardson-extrapolated numerical Hessian at the optimum.",
       "Quadrature (|nAGQ| > 1) is available only with a single scalar random-effects term; nAGQ is rounded to an integer half to even first, and after rounding the value -1 is rejected.",
@@ -1251,6 +1251,20 @@
         }
       },
       {
+        "id": "models.clm.intercept-assumed",
+        "when": "the formula has no intercept, so one is assumed for the ordinal model",
+        "message": "an intercept is needed and assumed in 'formula'",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.clmm.variance-bound-zero",
         "when": "a random-effect variance estimate sits at its zero bound and is excluded from the covariance",
         "message": "a variance parameter is at its bound 0; it is left out of the covariance",
@@ -1510,6 +1524,20 @@
         "id": "models.splines.outside-boundary-knots",
         "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
         "evidence": [
           "static"
         ],
@@ -1917,6 +1945,7 @@
       "test/emtrendsOrdinalModes.test.ts",
       "test/fix1492-cat-clmm.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/guide03.test.ts",
       "test/levels146Same.test.ts",
       "test/levels146Widen.test.ts",

@@ -1,0 +1,58 @@
+mean off 0.4895833 
+==== clm linear.predictor 
+A = a1:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid -0.153 0.478 Inf    -1.090     0.783
+ mid|hi  1.324 0.516 Inf     0.313     2.335
+
+A = a2:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid -1.277 0.509 Inf    -2.274    -0.280
+ mid|hi  0.200 0.473 Inf    -0.727     1.126
+
+A = a3:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid -0.781 0.512 Inf    -1.784     0.222
+ mid|hi  0.696 0.513 Inf    -0.310     1.702
+
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+A = a1:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid   2.34 0.478 Inf     1.400      3.27
+ mid|hi   3.81 0.516 Inf     2.803      4.82
+
+A = a2:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid   1.21 0.509 Inf     0.215      2.21
+ mid|hi   2.69 0.473 Inf     1.763      3.62
+
+A = a3:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid   1.71 0.512 Inf     0.706      2.71
+ mid|hi   3.19 0.513 Inf     2.180      4.19
+
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+A = a1:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid -1.664 0.478 Inf     -2.60    -0.727
+ mid|hi -0.186 0.516 Inf     -1.20     0.824
+
+A = a2:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid -2.788 0.509 Inf     -3.78    -1.791
+ mid|hi -1.311 0.473 Inf     -2.24    -0.384
+
+A = a3:
+ cut    emmean    SE  df asymp.LCL asymp.UCL
+ lo|mid -2.291 0.512 Inf     -3.29    -1.288
+ mid|hi -0.814 0.513 Inf     -1.82     0.192
+
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+==== clm latent 
+Error in if (any(om != 0)) oval = om * (oval + .get.offset(trms, grid)) : 
+  missing value where TRUE/FALSE needed
+Calls: print -> summary -> emmeans -> do.call -> <Anonymous>
+Execution halted

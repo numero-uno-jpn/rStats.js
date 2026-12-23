@@ -337,7 +337,7 @@ export function kmeans(
     }
   } else {
     const initial = centersInput.length > 0 && typeof centersInput[0] === "number"
-      ? (centersInput as readonly number[]).map((v) => [Number(v)])
+      ? Array.from(centersInput as readonly number[], (v) => [Number(v)])
       : (centersInput as readonly (readonly number[])[]).map((r) => Array.from(r, Number));
     if (initial.length < 1 || initial.some((r) => r.length !== p)) throw new RangeError("must have same number of columns in 'x' and 'centers'");
     if (initial.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("initial centers must be finite");

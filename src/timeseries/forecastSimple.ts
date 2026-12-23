@@ -254,7 +254,14 @@ export function snaive(y: readonly number[], options: SnaiveOptions): SimpleFore
 function fromEts(fit: EtsResult, h: number, level: number[], method: string, simple = false): SimpleForecast {
   // initial = "simple": R's sigma2 is SSE / n (log 91). R's hw(initial = "simple") also puts its Holt-Winters beta*
   // (beta = alpha beta*) into the ets variance as if it were beta; rStats.js uses the model's beta (a departure)
-  if (simple) fit.sigma2 = fit.residuals.reduce((a, v) => a + v * v, 0) / fit.x.length;
+  if (simple) {
+    const observed = fit.x.filter((v) => !Number.isNaN(v)).length;
+    fit.sigma2 = fit.residuals.reduce((a, v) => (Number.isNaN(v) ? a : a + v * v), 0) / observed;
+    // (the limits come from the standardised fit: its variance must be the same one, as R's limits show,
+    // experiments/fix1492/J6/05-more.txt; before 1.49.2 they were those of SSE / (n - 1) and more)
+    const sc = fit.scaledFit;
+    if (sc !== undefined) sc.fit.sigma2 = fit.spec.error === "A" ? fit.sigma2 / sc.c / sc.c : fit.sigma2;
+  }
   const fc = forecastEts(fit, { h, level });
   // as R's: the model's innovations (relative for multiplicative errors) for an ets fit, y - fitted with
   // initial = "simple" (log 91)
@@ -281,9 +288,19 @@ export function ses(y: readonly number[], options: SesOptions = {}): SimpleForec
   const h = horizonOf(options.h ?? 10, "forecast"); const level = forecastLevels(options.level);
   const fixed = options.alpha !== undefined ? { alpha: options.alpha } : {};
   const fit = options.initial === "simple"
-    ? unreported(() => etsFixedInitial(y, { error: "A", trend: "N", damped: false, season: "N", m: 1 }, { l: y[0]! }, fixed, "mse", "simple"))
+    ? unreported(() => etsFixedInitial(y, { error: "A", trend: "N", damped: false, season: "N", m: 1 }, { l: y.find((v) => !Number.isNaN(v)) ?? NaN }, fixed, "mse", "simple"))
     : unreported(() => ets(y, { model: "ANN", ...fixed }));
   return reported("ses", fromEts(fit, h, level, "Simple exponential smoothing", options.initial === "simple"));
+}
+
+/** Holt's simple start: the first value and the step to the second; from the first two observed values where one is missing */
+function simpleTrend(y: readonly number[], expo: boolean): { l: number; b: number } {
+  const i = y.findIndex((v) => !Number.isNaN(v)), j = y.findIndex((v, t) => t > i && !Number.isNaN(v));
+  if (i < 0 || j < 0) throw new RangeError("At least two observations are required to estimate the trend.");
+  const u = y[i]!, v = y[j]!;
+  if (j === 1) return { l: u, b: expo ? v / u : v - u };
+  const b = expo ? (v / u) ** (1 / (j - i)) : (v - u) / (j - i);
+  return { l: expo ? u / b ** i : u - i * b, b };
 }
 
 /** Options for Holt's linear-trend forecasting method. */
@@ -302,7 +319,8 @@ interface HoltOptions {
 
 /**
  * Holt's linear trend method (forecast's `holt()`): ets AAN (AAdN damped, MMN exponential); `initial: "simple"`
- * starts at l = y_1, b = y_2 - y_1.
+ * starts at l = y_1, b = y_2 - y_1 (from the first two observed values where one of them is missing; not with `damped`,
+ * which takes the optimal start with a warning, as R).
  * Equivalent to `forecast::holt()` in R.
  *
  * @param y Time-series observations used to estimate the level and trend components.
@@ -321,11 +339,13 @@ export function holt(y: readonly number[], options: HoltOptions = {}): SimpleFor
   if (y.length < 2) throw new RangeError("At least two observations are required to estimate the trend.");
   const warnings = damped && options.initial === "simple" ? ["Damped Holt's method requires optimal initialization."] : [];
   const spec: EtsSpec = { error: expo ? "M" : "A", trend: expo ? "M" : "A", damped, season: "N", m: 1 };
-  const fit = options.initial === "simple"
-    ? unreported(() => etsFixedInitial(y, spec, expo ? { l: y[0]!, b: y[1]! / y[0]! } : { l: y[0]!, b: y[1]! - y[0]! }, {}, "mse", "simple"))
+  // (a damped trend has no simple start: the optimal one, as the warning says and as R)
+  const simple = options.initial === "simple" && !damped;
+  const fit = simple
+    ? unreported(() => etsFixedInitial(y, spec, simpleTrend(y, expo), {}, "mse", "simple"))
     : unreported(() => ets(y, { model: expo ? "MMN" : "AAN", damped }));
   const method = damped ? (expo ? "Damped Holt's method with exponential trend" : "Damped Holt's method") : expo ? "Holt's method with exponential trend" : "Holt's method";
-  const r = fromEts(fit, h, level, method, options.initial === "simple");
+  const r = fromEts(fit, h, level, method, simple);
   return reported("holt", { ...r, warnings: [...new Set([...r.warnings, ...warnings])] });
 }
 
@@ -371,7 +391,9 @@ export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
   if (y.length < m + 3) throw new RangeError(`hw: at least ${m + 3} observations are needed to estimate seasonality (got ${y.length})`);
   const spec: EtsSpec = { error: mult ? "M" : "A", trend: "A", damped, season: mult ? "M" : "A", m };
   let fit: EtsResult;
-  if (options.initial === "simple") {
+  // (a damped trend has no simple start: the optimal one with a warning, as R)
+  const simple = options.initial === "simple" && !damped;
+  if (simple) {
     // (the means of the observed values: a missing value in the first two periods had left the start values NaN)
     const obsMean = (v: readonly number[]): number => meanOf(v.filter((u) => !Number.isNaN(u)));
     const l = obsMean(y.slice(0, m)); const b = (obsMean(y.slice(m, 2 * m)) - l) / m;
@@ -381,7 +403,8 @@ export function hw(y: readonly number[], options: HwOptions): SimpleForecast {
     fit = unreported(() => etsFixedInitial(y, spec, { l, b, s }, {}, "mse", "simple"));
   } else fit = unreported(() => ets(y, { frequency: m, model: mult ? "MAM" : "AAA", damped }));
   const method = `${damped ? "Damped " : ""}Holt-Winters' ${mult ? "multiplicative" : "additive"} method`;
-  return reported("hw", fromEts(fit, h, level, method, options.initial === "simple"));
+  const r = fromEts(fit, h, level, method, simple);
+  return reported("hw", { ...r, warnings: [...new Set([...r.warnings, ...(damped && options.initial === "simple" ? ["Damped methods require optimal initialization."] : [])])] });
 }
 
 /** The lag-k autocorrelations (mean removed, over n). */
@@ -414,8 +437,8 @@ interface TslmOptions {
 
 /**
  * The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a
- * multiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)
- * with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised
+ * multiplicative decompose when seasonal (additive, with a warning, where a value is 0 or below: R divides by seasonal
+ * factors that mean nothing there), ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised
  * (R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the
  * adjusted scale); the user's decision, log 91-92. Missing values are accepted without a seasonal period (ets skips them,
  * the slope leaves them out, with R's warning "n missing values deleted"; 1.47.0), an error with one, as R's.
@@ -448,20 +471,23 @@ export function thetaf(y: readonly number[], options: ThetafOptions = {}): Simpl
     const stat = Math.abs(r[m - 1]!); const crit = qnorm(0.95) * Math.sqrt((1 + 2 * r.slice(0, m - 1).reduce((a, v) => a + v * v, 0)) / n);
     seasonal = stat > crit;
   }
+  // 1.49.2 (H1): the indices of a multiplicative adjustment have no meaning for a series with values at or below 0 (an
+  // index below 0 exchanged the limits; one near 0 gave forecasts of 1e14 for data within 13): an additive one there
+  const additive = seasonal && y.some((v) => v <= 0);
   let adj = y.slice(); let sidx: number[] = [];
-  if (seasonal) { const d = unreported(() => decompose(y, { frequency: m, type: "multiplicative" })); sidx = d.figure; adj = y.map((v, i) => v / sidx[i % m]!); }
+  if (seasonal) { const d = unreported(() => decompose(y, { frequency: m, type: additive ? "additive" : "multiplicative" })); sidx = d.figure; adj = y.map((v, i) => (additive ? v - sidx[i % m]! : v / sidx[i % m]!)); }
   const fit = unreported(() => ets(adj, { model: "ANN", optCrit: "mse" })); const alpha = fit.par.alpha;
   const fc = forecastEts(fit, { h, level });
   const seen = adj.map((v, t) => (Number.isNaN(v) ? -1 : t)).filter((t) => t >= 0);
   const b = unreported(() => lm(seen.map((t) => [t + 1]), seen.map((t) => adj[t]!), {})).coefficients[1]!;
   const add = Array.from({ length: h }, (_, i) => (b / 2) * (i + 1 - 1 + 1 / alpha - (1 - alpha) ** n / alpha));
-  const seasonOf = (k: number): number => (seasonal ? sidx[(n + k) % m]! : 1);
-  const mean = fc.mean.map((v, i) => (v + add[i]!) * seasonOf(i));
-  const lower = fc.lower.map((row, i) => row.map((v) => (v + add[i]!) * seasonOf(i)));
-  const upper = fc.upper.map((row, i) => row.map((v) => (v + add[i]!) * seasonOf(i)));
-  const fitted = fit.fitted.map((v, i) => v * (seasonal ? sidx[i % m]! : 1));
+  const season = (v: number, t: number): number => (!seasonal ? v : additive ? v + sidx[t % m]! : v * sidx[t % m]!);
+  const mean = fc.mean.map((v, i) => season(v + add[i]!, n + i));
+  const lower = fc.lower.map((row, i) => row.map((v) => season(v + add[i]!, n + i)));
+  const upper = fc.upper.map((row, i) => row.map((v) => season(v + add[i]!, n + i)));
+  const fitted = fit.fitted.map(season);
   const deleted = nMissing > 0 ? [`${nMissing} missing value${nMissing === 1 ? "" : "s"} deleted`] : [];
-  return reported("thetaf", { mean, lower, upper, level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: "Theta", warnings: [...deleted, ...fit.warnings] });
+  return reported("thetaf", { mean, lower, upper, level, fitted, residuals: y.map((v, i) => v - fitted[i]!), method: "Theta", warnings: [...deleted, ...(additive ? ["the series has values at or below 0: the seasonal adjustment is additive, not multiplicative"] : []), ...fit.warnings] });
 }
 
 /**

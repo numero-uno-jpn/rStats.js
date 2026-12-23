@@ -1,0 +1,35 @@
+- arima: standard errors (and a little the coefficients) depended on the origin of a regressor: with dates as x a slope's standard error was 6 times too large, NaN or 20 times too small, without a warning. They no longer do.
+- predictHoltWinters: the intervals of a multiplicative fit used alpha + gamma (1 - alpha) for the weight of the error of the step itself, which is 1: a 95 % interval could cover 33 % at one step (as in R). The weight is now 1.
+- autoArima removed missing values before the seasonal differencing, so other seasons were paired and d could be wrong. The differences now keep the missing values in place.
+- ets: sigma2 and all intervals shrank with the share of missing values (as in R). The sum of squares is now divided by the number of observed values less the parameters.
+- arima gave NaN or 0 standard errors for collinear regressors without an error. This is now an error.
+- arima and autoArima with a non-integer frequency: 'Invalid array length', or every seasonal model silently dropped. The period is truncated to an integer, as the documentation says.
+- boxCox with a negative lambda turned a negative value into a number above the bound of the transform. It is now NaN, as in R.
+- arima: the likelihood of a differenced model depended on the level of the series from a level of about 1e5 standard deviations. The series is fitted less its first value there.
+- ets, forecastArima, autoArima and stlm treated values without a Box-Cox transform as missing without a warning. They now warn.
+- structTS could return a variance below 0 (-1e-13). The bound 0 holds.
+- autoArima took a line with a missing value inside for an exact fit after leaving the value out. It is now fitted.
+- thetaf on a seasonal series with values at or below 0: lower limits above the upper ones or forecasts of 1e14, without a warning. The seasonal adjustment is additive there, with a warning.
+- ar with method 'mle' silently cut a given orderMax to 12. 12 limits only the default.
+- accuracy: ACF1 paired errors that are not neighbours when a value is missing. Only neighbours count.
+- supsmu with span 'cv' and a single x beside tied ones depended on the origin of y. The residual left out is now the one before it.
+- forecast of a series with a period above 12 and missing values differed from stlf, which it is defined by. They are the same now.
+- dmTest gave p = 1e-143 for a constant loss difference instead of the error. It is the error now.
+- ses and holt with a simple start failed when the first (holt: or second) value is missing. They now start from the first observed values.
+- cpgram of a constant series drew rounding noise. The periodogram is 0.
+- ses and holt with a simple start gave sigma2 NaN with a missing value; their limits were not those of the sigma2 reported (0.5 % too wide in lh). Both are now right.
+- terasvirtaTest and whiteTest type 'F' used too many residual degrees of freedom: 11 % rejected at 5 % for 20 values (as in R). They are those of the larger regression.
+- holt and hw with damped and a simple start used the simple start although the warning says that the optimal one is required. The optimal start is used, as in R.
+- manova: as.numeric(y) with a null replaced y by the codes of its values sorted as text. y is kept.
+- naiveBayes on a matrix ignored naAction, while dataUsage said that rows were dropped. The option works.
+- classIntervals style 'fixed' threw the fixedBreaks away when the default n reached the number of distinct values. They are kept: the style does not use n.
+- naiveBayesPredict replaced a density that underflows to 0 by 0.001, more than the densities of a variable in large units: an impossible class won and the answer depended on the unit (as in e1071). Log densities are used unless `threshold` or `eps` is given.
+- mjca with lambda 'indicator': principal coordinates and correlations of supplementary categories were too small (as in ca). They equal those of an active twin.
+- ldaPredict returned no prediction for column data with a predictor named values. It now predicts.
+- lda accepted a variable that is constant within groups up to rounding and gave scalings of 5e16. This is now the error for a constant variable.
+- naiveBayesPredict: a declared but empty class made every posterior NaN, and a class with one row did so without a warning. The empty class has posterior 0; the class with one row gives a warning (its posteriors stay NaN, as in R).
+- ckmeans and styles 'fisher' and 'jenks' missed the optimal partition with one value far below the others. They now find it.
+- ckmeans: values of weight 0 changed the number of clusters chosen (as in Ckmeans.1d.dp). They no longer count.
+- isoMDS accepted a square matrix that is not symmetric (as MASS). This is now an error.
+- kmeans refused centers given as a typed array. Accepted.
+- classIntervals style 'sd' with an unsorted sdM gave breaks that do not increase. They are sorted.

@@ -745,7 +745,14 @@ function contrastTransform(t: EmmTransform | undefined, sumsZero: boolean): { tr
   if (t === undefined) return {};
   if (!sumsZero) return { tran: t };
   if (t.ratio === "odds.ratio") return { tran: { name: "log odds ratio", linkinv: Math.exp, muEta: Math.exp, d2: Math.exp, d3: Math.exp, ratio: "odds.ratio" }, invLabel: "odds.ratio" };
-  if (t.ratio === "ratio") return { tran: { name: t.name, linkinv: Math.exp, muEta: Math.exp, d2: Math.exp, d3: Math.exp, ratio: "ratio" }, invLabel: "ratio" };
+  if (t.ratio === "ratio") {
+    // a difference d of logs of base b is the ratio b^d
+    const base = t.logBase ?? Math.E;
+    if (base === Math.E) return { tran: { name: t.name, linkinv: Math.exp, muEta: Math.exp, d2: Math.exp, d3: Math.exp, ratio: "ratio" }, invLabel: "ratio" };
+    const ln = base === 2 ? Math.LN2 : base === 10 ? Math.LN10 : Math.log(base);
+    const pow = (x: number): number => base ** x;
+    return { tran: { name: t.name, linkinv: pow, muEta: (x) => ln * pow(x), d2: (x) => ln ** 2 * pow(x), d3: (x) => ln ** 3 * pow(x), ratio: "ratio", logBase: base }, invLabel: "ratio" };
+  }
   return { stillOn: t.name };
 }
 
@@ -1069,7 +1076,7 @@ export interface EmmSummaryOptions {
   infer?: boolean | readonly [boolean, boolean];
   /** The confidence level. Default 0.95. */
   level?: number;
-  /** The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr. */
+  /** The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr. tukey is changed to sidak where a family joins several sets of pairwise comparisons (`by: null`). */
   adjust?: string;
   /** The `by` variables of the families (null: one family). Default: the grid's. */
   by?: string | readonly string[] | null;
@@ -1357,6 +1364,12 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const pv = new Array<number>(n).fill(NaN);
   // tukey's family of a row: its contrast group's (log124 2b.2)
   const famOfRow = (r: number): number => grid.rowFam?.[r] ?? grid.famSize;
+  // tukey holds for one set of pairwise comparisons (those of one combination of the grid's by variables): a summary
+  // whose families join several sets (by: null, or other by variables) takes sidak, as R's (with R's note)
+  const setOf = (r: number): string => grid.by.map((b) => String(grid.grid[b]?.[r])).join("\u0000");
+  const joined = adjustGiven === "tukey" && grid.estType === "pairs" && groups.some((g) => new Set(g.rows.map(setOf)).size > 1);
+  const adjustUsed = joined ? "sidak" : adjustGiven;
+  if (joined) messages.push('Note: adjust = "tukey" was changed to "sidak"\nbecause "tukey" is only appropriate for one set of pairwise comparisons');
   // each family's facts for the annotations of the adjustment (below)
   const famStats: FamilyFacts[] = [];
   const alpha = 1 - level;
@@ -1371,7 +1384,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
     st.rank = rank;
     // intervals
     if (infer[0]) {
-      const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, side, true);
+      const a = m === 1 && adjustUsed !== "scheffe" ? "none" : effectiveAdjust(adjustUsed, grid, side, true);
       let mvtCrit: number | undefined;
       if (a === "mvt") {
         const corr = familyCorrelation(grid, rows);
@@ -1416,7 +1429,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
     }
     // tests
     if (infer[1]) {
-      const a = m === 1 && adjustGiven !== "scheffe" ? "none" : effectiveAdjust(adjustGiven, grid, tSide, false);
+      const a = m === 1 && adjustUsed !== "scheffe" ? "none" : effectiveAdjust(adjustUsed, grid, tSide, false);
       const raw = rows.map((r) => pValue(tRatio[r]!, df[r]!, tSide));
       let adj: number[];
       switch (a) {
@@ -1536,8 +1549,8 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   }
   // (non-estimable rows: NaN, without a note column, as R's data frame; log 7.5)
   // the annotations (R's order)
-  const ciMethod = effectiveAdjust(adjustGiven, grid, side, true);
-  const pMethod = effectiveAdjust(adjustGiven, grid, tSide, false);
+  const ciMethod = effectiveAdjust(adjustUsed, grid, side, true);
+  const pMethod = effectiveAdjust(adjustUsed, grid, tSide, false);
   // The annotation of the adjustment (R's, 1.34.1, BUG-emmixed-4: experiments/check135-fixemmixed-log.md): given when a
   // family has more than one row (non-estimable rows included), scheffe's only when a family has a rank above 1. Its
   // count is the last family's estimable rows (at least 1; tukey: the means it compares, log124 2b.2), "varying" when
@@ -1841,7 +1854,7 @@ export interface JointTestsOptions extends RefGridOptions {
  *
  * @param fit A fitted model from a formula (lm, aov, glm, manova, lmer, glmer, clm, clmm, polr, coxph or coxme),
  *   the result of {@link emmprep}, or a grid.
- * @param options `by` and the options of {@link refGrid}.
+ * @param options `by` and the options of {@link refGrid}; with a grid only `by` and `showconf`, the others an error.
  * @returns The table: model term, df1, df2, F.ratio (Chisq), p.value.
  *
  * @category Estimated marginal means
@@ -1861,6 +1874,9 @@ export function jointTests(fit: object, options: JointTestsOptions = {}): EmmSum
   let g: EmmGrid;
   if (isEmmGrid(fit)) {
     if (options.nesting !== undefined) throw new RangeError(`${fn}: 'nesting' is given when the grid is built from the fit (refGrid or emmeans of the fit), not with a grid`);
+    // (the other options of the grid would be ignored too, as emmeans' refusal of them)
+    const gridKeys = Object.keys(options).filter((k) => !["by", "showconf"].includes(k) && (options as Record<string, unknown>)[k] !== undefined);
+    if (gridKeys.length > 0) throw new RangeError(`${fn}: ${gridKeys.map((k) => `'${k}'`).join(", ")} ${gridKeys.length === 1 ? "is an option" : "are options"} of the grid: give ${gridKeys.length === 1 ? "it" : "them"} to refGrid (or to jointTests of the fit), not with a grid`);
     g = fit;
   }
   else {

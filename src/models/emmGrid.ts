@@ -16,11 +16,11 @@ import { exprVariables, type Expr } from "./formulaExpr.js";
 import { formulaInfoOf, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
 import { familyOf, glmSummary, scaledView, type GlmResult } from "./glm.js";
 import { glmerInternals, type GlmerResult } from "./glmer.js";
-import { rowValues } from "./glmerStructure.js";
+import { rowValues, type GlmerStructure } from "./glmerStructure.js";
 import { fixedPartDesign } from "./mixedStructure.js";
 import { kenwardRoger } from "./kenwardRoger.js";
 import { lm, predict as lmPredict, qrWeightExponent, type LmFormulaResult } from "./lm.js";
-import { lmerInternals, type LmerResult } from "./lmer.js";
+import { lmerInternals, type LmerInternals, type LmerResult } from "./lmer.js";
 import { lmerSatterthwaite, tTestOf } from "./lmerTest.js";
 import { mixedFixedRows } from "./mixedPredict.js";
 import type { ManovaFit } from "../multivariate/manova.js";
@@ -52,6 +52,8 @@ export interface EmmTransform {
   decreasing?: boolean;
   /** The scale of contrasts on the response scale: "ratio" for log scales, "odds.ratio" for the logit */
   ratio?: "ratio" | "odds.ratio";
+  /** @internal the base of a log response transformation (contrasts back-transform with its powers); e when not given */
+  logBase?: number;
   /** @internal log μ in a stable form (regrid to the log scale: μ of 1e−348 underflows, its log is −800) */
   logInv?: (eta: number) => number;
   /** @internal d log μ / dη */
@@ -218,6 +220,20 @@ interface CoxFitLike {
   vcov?: number[][];
   means: number[];
   frailty?: unknown;
+  /** coxme: the indices of the rows used in the data given */
+  rows?: readonly number[];
+  /** coxme: the data and options of the fit */
+  formulaParts?: { data: DataFrame; options: { weights?: Parameters<typeof rowValues>[0] } };
+}
+
+/** The case weights of the rows a coxme fit used, if it has any */
+function coxmeWeights(fit: CoxFitLike): number[] | undefined {
+  const given = fit.formulaParts?.options.weights;
+  if (given === undefined || fit.rows === undefined) return undefined;
+  const data = fit.formulaParts!.data;
+  const n = typeof given === "string" ? (data[given]?.length ?? 0) : given.length;
+  const all = rowValues(given, data, n, "weights");
+  return fit.rows.map((i) => all[i]!);
 }
 
 /**
@@ -249,8 +265,9 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
   const pad = <T>(v: readonly T[], zero: T): T[] => [...constant.map(() => zero), ...v];
   const covAll = constant.length === 0 ? cov : [new Array<number>(p + 1).fill(0), ...cov.map((r) => [0, ...r])];
   const exps = pad(covExp, 0);
-  // the weights of the rows used (the grid's frequencies are of the cases)
-  const weights = (fit as { residualInputs?: { options?: { weights?: readonly number[] } } }).residualInputs?.options?.weights;
+  // the weights of the rows used (the grid's frequencies are of the cases): coxph keeps them with the rows used, coxme
+  // the data and the option as given (an array or a column name), its `rows` the rows of that data
+  const weights = (fit as { residualInputs?: { options?: { weights?: readonly number[] } } }).residualInputs?.options?.weights ?? coxmeWeights(fit as CoxFitLike);
   return {
     kind: "cox",
     fn,
@@ -382,6 +399,15 @@ function termsOf(rhs: FormulaNode, labels: readonly string[]): { label: string; 
   });
 }
 
+/** The base of log(y, base) written as a number or as exp(number); undefined for anything else */
+function constantBase(e: Expr): number | undefined {
+  let v: number | undefined;
+  if (e.t === "paren") return constantBase(e.arg);
+  if (e.t === "num") v = e.v;
+  else if (e.t === "call" && e.fn === "exp" && e.args.length === 1 && e.args[0]!.value.t === "num") v = Math.exp(e.args[0]!.value.v);
+  return v !== undefined && v > 0 && v !== 1 && Number.isFinite(v) ? v : undefined;
+}
+
 /** A response transformation of the formula's left-hand side (log(y), sqrt(y), log(y + c), ...), log 3.6 */
 function responseTransformOf(e: Expr | undefined): EmmTransform | undefined {
   if (e === undefined || e.t !== "call") return undefined;
@@ -401,14 +427,26 @@ function responseTransformOf(e: Expr | undefined): EmmTransform | undefined {
     } else if (name !== "I") return undefined;
   }
   const shifted = (base: string): string => (c === 0 ? base : `${base}(mu ${c > 0 ? "+" : "-"} ${Math.abs(c)})`);
+  // the back-transformation of a logarithm of base b: b^x - c, its derivatives (ln b)^k b^x
+  const logOf = (base: number): EmmTransform => {
+    const label = base === Math.E ? "log" : base === 2 ? "log2" : base === 10 ? "log10" : `log(base ${base})`;
+    const ln = base === Math.E ? 1 : base === 2 ? Math.LN2 : base === 10 ? Math.LN10 : Math.log(base);
+    const pow = base === Math.E ? Math.exp : (x: number): number => base ** x;
+    return {
+      name: c === 0 ? label : shifted(label), linkinv: (x) => pow(x) - c, muEta: (x) => ln * pow(x),
+      d2: (x) => ln ** 2 * pow(x), d3: (x) => ln ** 3 * pow(x), ...(c === 0 ? { ratio: "ratio" as const } : {}), logBase: base,
+    };
+  };
   switch (name) {
-    case "log":
-      if (args.length > 1) return undefined;
-      return { name: c === 0 ? "log" : shifted("log"), linkinv: (x) => Math.exp(x) - c, muEta: (x) => Math.exp(x), d2: Math.exp, d3: Math.exp, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+    case "log": {
+      if (args.length === 1) return logOf(Math.E);
+      const base = args.length === 2 ? constantBase(args[1]!) : undefined;
+      return base === undefined ? undefined : logOf(base);
+    }
     case "log2":
-      return { name: c === 0 ? "log2" : shifted("log2"), linkinv: (x) => 2 ** x - c, muEta: (x) => Math.LN2 * 2 ** x, d2: (x) => Math.LN2 ** 2 * 2 ** x, d3: (x) => Math.LN2 ** 3 * 2 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+      return logOf(2);
     case "log10":
-      return { name: c === 0 ? "log10" : shifted("log10"), linkinv: (x) => 10 ** x - c, muEta: (x) => Math.LN10 * 10 ** x, d2: (x) => Math.LN10 ** 2 * 10 ** x, d3: (x) => Math.LN10 ** 3 * 10 ** x, ...(c === 0 ? { ratio: "ratio" as const } : {}) };
+      return logOf(10);
     case "log1p":
       if (c !== 0) return undefined;
       return { name: "log1p", linkinv: (x) => Math.expm1(x), muEta: (x) => Math.exp(x), d2: Math.exp, d3: Math.exp };
@@ -717,6 +755,9 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     invLabel = labelOfFamily(g.family);
   }
   const rt = responseTransformOf(responseExpr);
+  // the prior weights of the rows used, which the grid's frequencies sum, as lm's and glm's (glmer: after the family
+  // has read the response, so that the trials of cbind() count)
+  const priorWeights = generalised ? (internals.structure as GlmerStructure).weights : (internals as LmerInternals).weights;
   // the fit's factor levels, from its fixed part's design with its `levels` option, as its predictions (experiments/debug144-log.md E1)
   const levelOpt = internals.options.levels;
   const fd = fixedPartDesign(fit.formula, data, levelOpt === undefined ? {} : { levels: levelOpt }, generalised).fixedDesign;
@@ -812,6 +853,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       fn,
       sd,
       data,
+      ...(priorWeights === undefined || priorWeights.length !== s.rows.length ? {} : { rowWeights: [...priorWeights] }),
       rhs,
       staticOffset,
       ...(rowOffsets === undefined ? {} : { rowOffsets }),
@@ -991,7 +1033,11 @@ export interface RefGridOptions {
   nuisance?: readonly string[];
   /** The weights of the nuisance factors ("equal" or "proportional"; R's `wt.nuis`). Default "equal". */
   wtNuis?: "equal" | "proportional";
-  /** An offset replacing the model's (R's `offset`, a number). */
+  /**
+   * An offset replacing the model's (R's `offset`, a number). Ordinal fits: in the modes latent and linear.predictor it
+   * takes the place of o in eta = theta - x beta - o (a larger offset raises the latent mean and lowers eta; R adds it
+   * to theta - x beta instead); the probability modes leave it out.
+   */
   offset?: number;
   /** The df method of lmer fits (R's `lmer.df`). Default "kenward-roger". */
   lmerDf?: LmerDfMethod;
@@ -1037,7 +1083,7 @@ export interface RefGridOptions {
    * Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their
    * levels and of the actual levels of the factors among them ("actual_A"), the mean response-scale prediction of
    * the observations with those actual levels, each observation's variables set to the combination; the other
-   * variables keep their observed values.
+   * variables keep their observed values, so `at` may name only counterfactual variables.
    */
   counterfactuals?: string | readonly string[];
 }
@@ -1295,6 +1341,9 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
       // observations out, as R: log135 4.5)
       return { name: nm, levels: v.levels, numeric: v.numeric, ...(v.counted ? { actual: v.levels } : {}) };
     });
+    // (the other variables keep their observed values in every row: values given for them would have no effect)
+    const unused = Object.keys(at).filter((nm) => !cfNames.includes(nm));
+    if (unused.length > 0) throw new RangeError(`${fn}: 'at' has no effect on ${unused.map((nm) => `'${nm}'`).join(", ")} with 'counterfactuals': variables that are not counterfactuals keep their observed values`);
     if (gridHooks.counterfactuals === undefined) throw new Error(`${fn}: 'counterfactuals' needs src/models/emmeans.ts`);
     const g = gridHooks.counterfactuals(fn, model, cfVars, gvars.map((v) => v.name), options, fitWarnings(fit));
     if (options.df !== undefined) g.df = options.df;
@@ -1384,6 +1433,9 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     newdata[v.name] = lmPredict(fit as never, newdata).fit;
   }
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };
+  // ordinal fits, modes latent and linear.predictor: `offset` takes the place of the model's offset in
+  // eta = (theta - x beta - o) / exp(log scale), before rescaling; the probability modes leave it out (D1549)
+  const replacesOrdinalOffset = ord !== undefined && options.offset !== undefined && (mode === "latent" || mode === "linear.predictor");
   if (multVars !== undefined) {
     // the row of response j: the model-matrix row in the j-th block of the stacked coefficients (j the combination of
     // the multivariate factors' levels, the first fastest)
@@ -1407,12 +1459,15 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   }
   let ordinalResult: ReturnType<typeof ordinalRowsFor> | undefined;
   if (ord !== undefined) {
-    ordinalResult = ordinalRowsFor(ord, mode, model.bhat, ord.rows(newdata, mode === "scale"), pseudoName === undefined ? [] : (grid[pseudoName]! as string[]), rescale);
+    const ordRows = ord.rows(newdata, mode === "scale");
+    if (replacesOrdinalOffset) ordRows.offset = ordRows.offset.map(() => options.offset!);
+    ordinalResult = ordinalRowsFor(ord, mode, model.bhat, ordRows, pseudoName === undefined ? [] : (grid[pseudoName]! as string[]), rescale);
     if (ordinalResult.linear) { x = ordinalResult.linfct; rowOffset = ordinalResult.offset; }
     else { x = ordinalResult.jac; rowOffset = rowOffset.map(() => 0); }
   }
   let offset = rowOffset.map((o) => o + model.staticOffset);
-  if (options.offset !== undefined) offset = offset.map(() => options.offset!);
+  // (a probability mode's grid gets its offsets from ordinalGrid: 0)
+  if (options.offset !== undefined && !replacesOrdinalOffset) offset = offset.map(() => options.offset!);
   let g: EmmGrid = {
     emmGrid: true,
     variables: gvars.map((v) => ({ name: v.name, levels: v.levels })),

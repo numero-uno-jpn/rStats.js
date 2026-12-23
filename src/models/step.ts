@@ -10,6 +10,7 @@ import { checkColumnLengths, formulaWords } from "../internal/frameLengths.js";
 import { pchisq } from "../distributions/chisq.js";
 import { design } from "./modelMatrix.js";
 import { offsetTerms } from "./offsets.js";
+import { marginalDesign } from "./formulaPredict.js";
 import { pf } from "../distributions/f.js";
 import { unreported, Warnings, reported } from "../internal/warnings.js";
 import { fitLm, lm, type LmFormulaResult } from "./lm.js";
@@ -493,14 +494,18 @@ function dropRows(fit: StepModel, drops: readonly Term[], k: number, scale: numb
   for (const t of drops) {
     const j = terms.findIndex((u) => u.key === t.key) + 1;
     const cols = fit.assign.flatMap((a, c) => (a === j ? [] : [c]));
+    // without an intercept the columns left may not be those of the formula without the term (marginalDesign)
+    const x = isGlmFit(fit) ? fit.model.x : fit.x;
+    const own = marginalDesign(fit, fit.termLabels.filter((l) => l !== t.label), x, cols, isGlmFit(fit) ? fit.priorWeights : fit.weights);
+    const all = own === undefined ? cols : own[0]!.map((_, c) => c);
     if (isGlmFit(fit)) {
       const w = new Warnings();
-      const r = refit(fit.model, cols, w);
+      const r = refit(own === undefined ? fit.model : { ...fit.model, x: own }, all, w);
       for (const m of w.list) warnings.add(m);
       out.push(candidateRow(none, t.label, r.fit.deviance, r.fit.rank, positiveRows(fit) - r.fit.rank, false, k, scale));
     } else {
       const response = fit.offset === undefined ? fit.y : fit.y.map((v, i) => v - fit.offset![i]!);
-      const core = fitLm(fit.x.map((row) => cols.map((c) => row[c]!)), response, fit.weights, fit.coefNames[0] === "(Intercept)" && cols[0] === 0, true);
+      const core = fitLm(own ?? fit.x.map((row) => cols.map((c) => row[c]!)), response, fit.weights, fit.coefNames[0] === "(Intercept)" && cols[0] === 0, true);
       out.push(candidateRow(none, t.label, core.rss, core.result.rank, core.result.dfResidual, false, k, scale, logRssCore(core)));
     }
   }
@@ -642,6 +647,10 @@ export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [nu
  * the deviance, the criterion of {@link extractAIC} (edf the rank) and optionally a test. As in R, each model is the
  * fit's model matrix without the columns of the term, on the rows of `fit` (not a refit of a formula). By default
  * only the terms not contained in another term of the model are dropped (marginality).
+ *
+ * Without an intercept, where the columns left after a term is taken out are not those of the formula without it (the
+ * first factor of such a formula holds the constant), the model compared is that formula's, as {@link add1}'s (R takes
+ * the columns).
  *
  * @param fit A fit of {@link lm} or {@link glm} with a formula.
  * @param data The data frame the fit was made from.
