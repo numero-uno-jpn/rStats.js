@@ -141,7 +141,9 @@ export function grad(func: (x: number[]) => number, x: readonly number[], option
       // (x^3 at 0: c h^2 at each step and the extrapolation's exact 0; a linear 1e-25 x: 1e-25), 1.35.1,
       // experiments/check1351-p2d-deriv-zero1.R to zero3.R. numDeriv's rule with two coordinates is not fully known
       // (zero4.R, zero5.R: a coordinate whose first difference is up to 1e-15 is 0 at every step there)
-      if (n > 1 && k > 0 && Math.abs(a[k - 1]!) < 1e-20) a.push(0);
+      // (not where the first difference itself is that small and not 0, a derivative of 1e-25: with the later ones
+      // taken as 0 the extrapolation gave -3.5e-29)
+      if (n > 1 && k > 0 && Math.abs(a[k - 1]!) < 1e-20 && !(a[0] !== 0 && Math.abs(a[0]!) < 1e-20)) a.push(0);
       else a.push((func(shifted(xs, i, h)) - func(shifted(xs, i, -h))) / (2 * h));
       if (Number.isNaN(a[k]!)) throw new RangeError(`func returned NaN at step ${h} from x`);
       h /= 2;

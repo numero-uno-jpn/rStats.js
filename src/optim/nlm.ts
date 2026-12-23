@@ -244,7 +244,8 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
   // curvatures that differ by orders of magnitude the secant approximation takes steps far too short in the flat
   // directions, and code 2 came far from the minimum (an ordinary regression on x of 1000 to 6000). Where the Newton
   // step of that hessian is large and lowers f, the search goes on from there
-  if ((code !== 2 && code !== 3) || again >= 5 || iterations >= iterlim) break;
+  // (a steptol above the default asks for the early stop, as in R: it is left)
+  if ((code !== 2 && code !== 3) || steptol > 1e-6 || again >= 5 || iterations >= iterlim) break;
   const B = fdHessian((v) => call(v).f, x, fx, typsize, eta);
   if (!B.every((row) => row.every((v) => Number.isFinite(v)))) break;
   const d = solvePD(B, g.map((v) => -v));
