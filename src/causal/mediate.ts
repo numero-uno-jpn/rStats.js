@@ -17,7 +17,10 @@ import { lm, type LmFormulaResult } from "../models/lm.js";
 import { glm, familyOf, type GlmFormulaResult } from "../models/glm.js";
 import { fitOptions } from "../models/fitOptions.js";
 import { design, type Design } from "../models/modelMatrix.js";
-import { parseFormula } from "../models/formula.js";
+import { formulaCalls, parseFormula } from "../models/formula.js";
+import { exprVariables } from "../models/formulaExpr.js";
+import { formulaInfoOf, predictionMatrix } from "../models/formulaPredict.js";
+import { rejectOffsets } from "../models/offsets.js";
 import type { DataFrame, FrameVariable } from "../models/modelFrame.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { quantile } from "../descriptive/quantile.js";
@@ -156,6 +159,9 @@ interface Prepared {
   /** The model's design on the data (the rows it used) */
   d: Design;
   rows: number[];
+  /** The columns each call of the formula (log(x), I(m^2), ...) reads */
+  calls: Map<string, readonly string[]>;
+  data: DataFrame;
 }
 
 function prepare(fit: MediationModel, data: DataFrame, role: "mediator" | "outcome"): Prepared {
@@ -172,6 +178,8 @@ function prepare(fit: MediationModel, data: DataFrame, role: "mediator" | "outco
   }
   if (fit.coefficients.some((c) => Number.isNaN(c))) throw new RangeError(`the ${role} model has aliased coefficients`);
   const formula = (fit as { formula: string }).formula;
+  // (an offset() term was left out of the predictions without a word: 1.49.2)
+  rejectOffsets(formula, `mediate (the ${role} model)`);
   const d = design(parseFormula(formula, false, false, true), data, {
     ...(options.contrasts === undefined ? {} : { contrasts: options.contrasts as never }),
     ...(options.levels === undefined ? {} : { levels: options.levels as never }),
@@ -182,12 +190,20 @@ function prepare(fit: MediationModel, data: DataFrame, role: "mediator" | "outco
   const names = isGlm ? (fit as GlmFormulaResult).model.columnNames : (fit as LmFormulaResult).coefNames;
   if (d.frame.rows.length !== rows.length || d.frame.rows.some((r, i) => r !== rows[i]) || d.colNames.join("\u0000") !== names.join("\u0000"))
     throw new RangeError(`the data do not give the ${role} model's rows and columns (pass the data it was fitted on)`);
-  return { fit, isGlm, formula, options, coef: fit.coefficients.slice(), names, linkinv, d, rows };
+  const parsed = parseFormula(formula, false, false, true);
+  const calls = new Map([...formulaCalls(parsed)].map(([name, call]) => [name, exprVariables(call)]));
+  return { fit, isGlm, formula, options, coef: fit.coefficients.slice(), names, linkinv, d, rows, calls, data };
 }
 
 /** Index of a variable among the design's variables, which must be numeric */
 function numericVariable(p: Prepared, name: string, role: string, required: boolean): number {
   const j = p.d.terms.variables.indexOf(name);
+  // (a column the model reads only through calls, e.g. I(x * m) or exp(c): numeric in the data)
+  if (j < 0 && [...p.calls.values()].some((used) => used.includes(name))) {
+    const col = p.data[name]!;
+    if (!Array.from(col as ArrayLike<unknown>).every((v) => v === null || v === undefined || typeof v === "number")) throw new RangeError(`'${name}' must be numeric in the ${role} model`);
+    return -1;
+  }
   if (j < 0) {
     if (required) throw new RangeError(`'${name}' is not a variable of the ${role} model`);
     return -1;
@@ -196,8 +212,25 @@ function numericVariable(p: Prepared, name: string, role: string, required: bool
   return j;
 }
 
-/** Design rows for set values of some variables (each an array over the observations, or a constant) */
-function rowsWith(p: Prepared, set: ReadonlyMap<number, number | readonly number[]>, n: number): number[][] {
+/**
+ * Design rows for set values of some variables (each an array over the observations, or a constant). A call of the
+ * formula that reads a set variable (I(m^2), log(m), I(x * m)) is evaluated again on the new values, with what the fit
+ * learned (the centre of scale(), the basis of poly()); R's mediate keeps it at the observed values, which leaves that
+ * part of the effect out (experiments/fix1492/A/04-mediate-derived.R)
+ */
+function rowsWith(p: Prepared, values: ReadonlyMap<string, number | readonly number[]>, n: number): number[][] {
+  const set = new Map<number, number | readonly number[]>();
+  for (const [name, v] of values) {
+    const j = p.d.terms.variables.indexOf(name);
+    if (j >= 0) set.set(j, v);
+  }
+  if ([...p.calls].some(([, used]) => used.some((u) => values.has(u)))) {
+    const info = formulaInfoOf(p.fit);
+    if (info === undefined) throw new TypeError("mediate: the model's formula calls cannot be evaluated (pass the fit as returned by lm or glm)");
+    const at: Record<string, unknown> = Object.fromEntries(Object.entries(p.data).map(([k, col]) => [k, col.length === p.d.rowCount ? p.rows.map((r) => (col as ArrayLike<unknown>)[r]) : col]));
+    for (const [name, v] of values) at[name] = typeof v === "number" ? new Array<number>(n).fill(v) : v.slice();
+    return predictionMatrix(info, at as DataFrame).x;
+  }
   const vars: FrameVariable[] = p.d.frame.variables.map((v, j) => {
     const s = set.get(j);
     if (s === undefined) return v;
@@ -240,27 +273,23 @@ interface Context {
   t0: number;
   n: number;
   /** Indices of the variables to set in each model */
-  mTreat: number;
-  yTreat: number;
-  yMed: number;
-  mCov: [number, number][];
-  yCov: [number, number][];
+  covariates: [string, number][];
 }
 
 type Effects = [d0: number, d1: number, z0: number, z1: number, tau: number];
 
 /** The mediator model's design rows with the treatment at t */
 function mediatorRows(ctx: Context, t: number): number[][] {
-  const set = new Map<number, number | readonly number[]>(ctx.mCov);
-  set.set(ctx.mTreat, t);
+  const set = new Map<string, number | readonly number[]>(ctx.covariates);
+  set.set(ctx.treat, t);
   return rowsWith(ctx.m, set, ctx.n);
 }
 
 /** The outcome model's design rows at treatment t and mediator values m */
 function outcomeRows(ctx: Context, t: number, m: readonly number[]): number[][] {
-  const set = new Map<number, number | readonly number[]>(ctx.yCov);
-  set.set(ctx.yTreat, t);
-  set.set(ctx.yMed, m);
+  const set = new Map<string, number | readonly number[]>(ctx.covariates);
+  set.set(ctx.treat, t);
+  set.set(ctx.mediator, m);
   return rowsWith(ctx.y, set, ctx.n);
 }
 
@@ -391,15 +420,16 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
   const n = m.rows.length;
   const covariates = Object.entries(options.covariates ?? {});
   for (const [, v] of covariates) if (!Number.isFinite(v)) throw new RangeError("covariate values must be finite");
-  const ctx: Context = {
-    m, y, treat, mediator, t1, t0, n,
-    mTreat: numericVariable(m, treat, "mediator", true),
-    yTreat: numericVariable(y, treat, "outcome", true),
-    yMed: numericVariable(y, mediator, "outcome", true),
-    mCov: covariates.map(([k, v]) => [numericVariable(m, k, "mediator", false), v] as [number, number]).filter(([j]) => j >= 0),
-    yCov: covariates.map(([k, v]) => [numericVariable(y, k, "outcome", false), v] as [number, number]).filter(([j]) => j >= 0),
-  };
-  if (covariates.some(([k]) => !m.d.terms.variables.includes(k) && !y.d.terms.variables.includes(k)))
+  numericVariable(m, treat, "mediator", true);
+  numericVariable(y, treat, "outcome", true);
+  numericVariable(y, mediator, "outcome", true);
+  for (const [k] of covariates) {
+    numericVariable(m, k, "mediator", false);
+    numericVariable(y, k, "outcome", false);
+  }
+  const ctx: Context = { m, y, treat, mediator, t1, t0, n, covariates };
+  const reads = (p: Prepared, k: string): boolean => p.d.terms.variables.includes(k) || [...p.calls.values()].some((used) => used.includes(k));
+  if (covariates.some(([k]) => !reads(m, k) && !reads(y, k)))
     throw new RangeError("covariates must be variables of the models");
   const linearM = isLinear(m);
 
@@ -432,7 +462,8 @@ export function mediate(modelM: MediationModel, modelY: MediationModel, data: Da
     draws = A.map((_, j) => effectsFrom(ctx, M1[j]!, M0[j]!, B[j]!));
   } else {
     const idx = sampleInt(n, { size: n * sims, replace: true });
-    const variables = [...new Set([...m.d.terms.variables, ...y.d.terms.variables])];
+    // every column of the data's length: a call of a formula (exp(c)) is no column itself (1.49.2: a TypeError)
+    const variables = Object.keys(data).filter((v) => data[v]!.length === data[mediator]!.length);
     const sigmaM = linearM ? sigmaOf(m) : NaN;
     // the original-data draw that R makes before the replicates (its value is not used)
     effectsOnce(ctx, m.coef, sigmaM, y.coef);

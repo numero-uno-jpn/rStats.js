@@ -1,0 +1,66 @@
+(Intercept)          gb          gc 
+       0.75       11.25        3.00 
+Tables of means
+Grand mean
+    
+5.5 
+
+ g 
+g
+    a     b     c 
+ 0.75 12.00  3.75 
+Tables of effects
+
+ g 
+g
+    a     b     c 
+-4.75  6.50 -1.75 
+Full coefficients are 
+                                 
+(Intercept):     0.75            
+g:                  a     b     c
+                 0.00 11.25  3.00
+   (Intercept)     g Residuals
+1          5.5 -4.75      2.25
+2          5.5 -4.75     -4.75
+3          5.5 -4.75      2.25
+4          5.5 -4.75      0.25
+5          5.5  6.50     -3.00
+6          5.5  6.50      1.00
+7          5.5  6.50     -3.00
+8          5.5  6.50      5.00
+9          5.5 -1.75     -4.75
+10         5.5 -1.75     -0.75
+11         5.5 -1.75      2.25
+12         5.5 -1.75      3.25
+attr(,"df")
+(Intercept)           g   Residuals 
+          1           2           9 
+attr(,"formula")
+y ~ g + offset(o)
+attr(,"onedf")
+[1] FALSE
+attr(,"factors")
+attr(,"factors")$`(Intercept)`
+[1] "(Intercept)"
+
+attr(,"factors")$g
+[1] "g"
+
+attr(,"factors")$Residuals
+[1] "g"      "Within"
+
+attr(,"call")
+aov(formula = y ~ g + offset(o))
+attr(,"t.factor")
+          g
+y         0
+g         1
+offset(o) 0
+attr(,"class")
+[1] "aovproj"
+            Df Sum Sq Mean Sq F value  Pr(>F)   
+g            2  271.5  135.75   10.58 0.00433 **
+Residuals    9  115.5   12.83                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

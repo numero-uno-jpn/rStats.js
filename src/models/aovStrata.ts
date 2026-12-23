@@ -169,8 +169,11 @@ export function aovStrataFit(
   // (a contrast is for a variable of the formula without the Error() term: one only inside Error() is absent)
   const contrastVariables = termsOf({ response: parsed.response, rhs: treatmentRhs }, Object.keys(data)).variables;
   const dt = design(parsed, data, { ...options, dropUnusedLevels: true, contrastVariables }, treatmentRhs);
-  const y = dt.y;
-  if (y === undefined) throw new TypeError("the formula has no response");
+  if (dt.y === undefined) throw new TypeError("the formula has no response");
+  // offset() terms: the strata of y - offset, as the fit without Error() (R's aov leaves the offset out here: D-offset,
+  // 1.49.2)
+  const offset = dt.offset;
+  const y = offset === undefined ? dt.y : dt.y.map((v, i) => v - offset[i]!);
   // as R and the fit without Error() (#299: an infinite response gave NaN tables)
   if (y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
   const de = design({ response: parsed.response, rhs: errorRhs }, data, {

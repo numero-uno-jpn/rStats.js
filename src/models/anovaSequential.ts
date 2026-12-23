@@ -66,7 +66,7 @@ const MIN_NORMAL = 2 ** -1022;
 
 /** The weights and responses scaled by 2^-k of the rows of positive weight (rows of weight 0 are not in the fit) */
 export function weightedResponse(fit: LmFormulaResult, k: number): (readonly [number, number])[] {
-  return fit.y.flatMap((v, i) => ((fit.weights?.[i] ?? 1) === 0 ? [] : [[fit.weights?.[i] ?? 1, ldexp(v, -k)] as const]));
+  return fit.y.flatMap((v, i) => ((fit.weights?.[i] ?? 1) === 0 ? [] : [[fit.weights?.[i] ?? 1, ldexp(v - (fit.offset?.[i] ?? 0), -k)] as const]));
 }
 
 /**

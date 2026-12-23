@@ -177,6 +177,12 @@ export function ordinalParts(fit: object): {
     const pX = m.columnNames.length, J = m.responseLevels.length;
     const link: ClmLink = m.method === "logistic" ? "logit" : (m.method as ClmLink);
     const tJac = Array.from({ length: J - 1 }, (_, j) => Array.from({ length: J - 1 }, (_, k) => (j === k ? 1 : 0)));
+    // the offset argument of polr (not an offset() term) enters the grid as its mean, as glm's does
+    let external = 0;
+    if (m.externalOffset) {
+      const train = design({ response: undefined, rhs: m.rhs }, atRows(polrData(pf), m.rows), { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) }).offset;
+      external = m.offset.reduce((s, v, i) => s + v - (train?.[i] ?? 0), 0) / m.offset.length;
+    }
     const info: OrdinalInfo = {
       kind: "polr", link, cuts: Object.keys(pf.zeta), response: m.response, categories: m.responseLevels.slice(), tJac, a: J - 1,
       alphaAt: (_c, q) => pX + q, betaAt: (r) => r, zetaAt: () => -1, nN: 1, pX, pS: 0,
@@ -186,7 +192,7 @@ export function ordinalParts(fit: object): {
         const names = d.colNames.slice(first);
         const cols = m.columnNames.map((nm) => names.indexOf(nm));
         const x = d.x.map((r) => cols.map((j) => r[first + j]!));
-        const off = m.offsetColumn === undefined ? x.map(() => 0) : Array.from(nd[m.offsetColumn] as ArrayLike<number>, Number);
+        const off = x.map((_, i) => (d.offset?.[i] ?? 0) + external);
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: off, sOffset: x.map(() => 0) };
       },
     };
@@ -280,7 +286,8 @@ export function ordinalRowsFor(
   rescale: readonly [number, number],
 ): { linear: true; linfct: number[][]; offset: number[] } | { linear: false; values: number[]; jac: number[][] } {
   const nRows = rows.x.length, P = b.length, m = info.tJac.length, J = m + 1;
-  const hasScale = info.pS > 0;
+  // (a scale model of offset() terms only has no coefficients, but its offset still divides eta)
+  const hasScale = info.pS > 0 || rows.sOffset.some((v) => v !== 0);
   // the grid average of the nominal rows (latent) and of the log scale (latent with scale)
   const nBar = Array.from({ length: info.nN }, (_, c) => rows.n.reduce((s, r) => s + r[c]!, 0) / nRows);
   if (mode === "scale") {

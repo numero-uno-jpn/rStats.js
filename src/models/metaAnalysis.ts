@@ -15,6 +15,7 @@ import { solve } from "../linalg/solve.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { parseFormula } from "./formula.js";
+import { rejectOffsets } from "./offsets.js";
 import { design } from "./modelMatrix.js";
 import { attachFormulaInfo, formulaModelInfo, type FormulaModelInfo } from "./formulaPredict.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -795,6 +796,7 @@ export function buildDesign(
     if (data === undefined) throw new TypeError("data is required when mods is a formula");
     const f = mods.includes("~") ? mods : `~ ${mods}`;
     const parsed = parseFormula(f);
+    rejectOffsets(parsed.rhs, "the moderator formula (mods)");
     const d = design(parsed, data); // the formula decides the intercept (metafor ignores `intercept` then; 1.27.0: before, an intercept was added to "~ x - 1")
     names = d.colNames.map((n) => (n === "(Intercept)" ? "intrcpt" : n));
     // 1.44.3 (K11): the rows the frame dropped for a missing value come back as rows of NaN, so that each caller applies

@@ -160,6 +160,8 @@ export interface LmFormulaResult extends LmResult {
   rows: number[];
   /** The model matrix (rows used). */
   x: number[][];
+  /** The sum of the formula's offset() terms (rows used), when it has any: the least squares are those of y - offset. */
+  offset?: number[];
   /** The response (rows used). */
   y: number[];
   /** The weights (rows used), if any. */
@@ -233,6 +235,7 @@ export function lmFormulaFit(formula: string, d: Design, aov: boolean): LmFormul
     warnings,
   };
   if (d.frame.weights !== undefined) out.weights = d.frame.weights;
+  if (off !== undefined) out.offset = off;
   return out;
 }
 

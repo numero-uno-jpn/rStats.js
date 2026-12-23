@@ -882,13 +882,16 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     const fam = famOf(grid, famRows ?? rows);
     K.forEach((row, c) => {
       const lin = new Array<number>(p).fill(0);
-      let off = 0;
+      let off = 0, offSize = 0;
       row.forEach((kv, i) => {
         if (kv === 0) return;
         const lr = grid.linfct[rows[i]!]!;
         for (let j = 0; j < p; j++) lin[j]! += kv * lr[j]!;
         off += kv * grid.offset[rows[i]!]!;
+        offSize += Math.abs(kv * grid.offset[rows[i]!]!);
       });
+      // offsets that cancel in a contrast (equal offsets of the means) leave a rounding residue, not an offset
+      if (Math.abs(off) <= 16 * Number.EPSILON * offSize) off = 0;
       out.push({ lin, off, labels: names[c]!, key: grp.key, fam });
     });
   }
@@ -2210,7 +2213,8 @@ function counterfactualGrid(fn: string, model: EmmModel, vars: CounterfactualVar
         nonEst[r] = true;
         continue;
       }
-      const eta = dot(xi, model.bhat) + (options.offset ?? offset[c * n + i]! + model.staticOffset);
+      // each observation's own offset (the mean of the offset argument only where the rows' values are not kept)
+      const eta = dot(xi, model.bhat) + (options.offset ?? offset[c * n + i]! + (model.rowOffsets?.[i] ?? model.staticOffset));
       const mu = tran === undefined ? eta : tran.linkinv(eta);
       const dmu = tran === undefined ? 1 : tran.muEta(eta);
       sum[a]! += mu;

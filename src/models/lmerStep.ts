@@ -85,7 +85,7 @@ function piecesOf(fit: LmerResult): FormulaPieces {
     lhs: fit.formula.slice(0, fit.formula.indexOf("~")).trim(),
     fixedLabels: [...fixedDesign.terms.termLabels],
     fixedIntercept: fixedDesign.terms.intercept,
-    offsets: offsetVariables(fixed).map((o) => `offset(${o})`),
+    offsets: offsetVariables(fixed),
     random,
   };
 }

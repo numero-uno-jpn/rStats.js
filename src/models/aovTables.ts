@@ -290,7 +290,8 @@ export function modelTables(fit: LmFormulaResult | AovStrataFit, data: DataFrame
     if (options.cterms.some((c) => !labs.includes(c))) throw new RangeError("'cterms' argument must match terms in model object");
     chosen = termIdx.filter((t) => options.cterms!.includes(fit.termLabels[t - 1]!));
   }
-  const grand = fit.y.reduce((a, b) => a + b, 0) / fit.y.length;
+  // the mean of y - offset, what proj() splits (R's model.tables of a fit with offset(): experiments/fix1492/A/03)
+  const grand = fit.y.reduce((a, b, i) => a + b - (fit.offset?.[i] ?? 0), 0) / fit.y.length;
   const tables: Record<string, FactorTable> = {}, n: Record<string, number | number[]> = {};
   let balanced = true;
   const reps: Record<string, number> = {};

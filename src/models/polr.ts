@@ -12,7 +12,8 @@ import { chol, chol2inv } from "../linalg/chol.js";
 import { optim } from "../optim/optim.js";
 import { glm } from "./glm.js";
 import { reported, unreported } from "../internal/warnings.js";
-import { dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
+import { formulaVariables, dotColumns, expandDot, parseFormula, type FormulaNode } from "./formula.js";
+import { addOffsets, offsetTerms } from "./offsets.js";
 import { attachFormulaInfo, formulaModelInfo, predictionState, setFormulaState, type FormulaModelInfo } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
@@ -638,12 +639,6 @@ function covarianceFromHessian(hessian: number[][], p: number, k: number, theta:
   );
 }
 
-function offsetFormula(formula: string): { formula: string; column?: string } {
-  const match = /\s*\+\s*offset\(\s*([A-Za-z.][\w.]*)\s*\)/.exec(formula);
-  if (match === null) return { formula };
-  return { formula: formula.replace(match[0], ""), column: match[1]! };
-}
-
 /**
  * The warning of R's starting values: without `start`, R's polr starts from a logistic regression (glm.fit) of the
  * response beyond its first floor(k / 2) levels against the columns (found from R's output: the data separated at that
@@ -699,18 +694,17 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   }
   // (R's optim takes maxit 0 or less and returns the start, which is not a fit: an error, as multinom's; 1.35.1, D0401's kind)
   if (options.maxit !== undefined && !(Number.isInteger(options.maxit) && options.maxit >= 1)) throw new RangeError("'maxit' must be a positive integer");
-  const extracted = offsetFormula(formula);
-  if (extracted.column !== undefined && options.offset !== undefined) throw new RangeError("specify the offset in the formula or options, not both");
-  const parsed = parseFormula(extracted.formula);
+  const parsed = parseFormula(formula);
+  // offset() terms are evaluated by the design, with a row that misses one dropped (1.49.2: only the first `+ offset(name)`
+  // was read, every other offset() was left out of the fit without a word)
+  const terms = offsetTerms(parsed.rhs);
+  if (terms.length > 0 && options.offset !== undefined) throw new RangeError("specify the offset in the formula or options, not both");
   if (parsed.response === undefined) throw new TypeError("the formula must have a response");
   const designOptions: Parameters<typeof design>[2] = {};
   if (options.weights !== undefined) designOptions.weights = options.weights;
   if (options.levels !== undefined) designOptions.levels = options.levels;
   if (options.contrasts !== undefined) designOptions.contrasts = options.contrasts;
   designOptions.anyResponse = true;
-  // the formula's offset column is in the frame, so that a row with a missing offset is dropped as a missing value
-  // (1.44.3: it was read with Number() after the frame, a null became 0 and its row was kept; R drops it)
-  if (extracted.column !== undefined) designOptions.extraVariables = [extracted.column];
   // the offset option is a variable of the frame too (R's "(offset)", as glm's): one value per row of the data, and a
   // row with a missing one dropped (1.44.3: a longer offset was cut short without an error, a shorter one gave the
   // misleading "offset must contain finite values")
@@ -762,10 +756,8 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   });
   const scaledX = xc.map(row => row.map((value, j) => value / columnScales[j]!));
   const shiftOf = (beta: readonly number[]): number => beta.reduce((sum, b, j) => sum + centre[j]! * b, 0);
-  const offsetSource = offsetAll ?? (extracted.column === undefined ? undefined : data[extracted.column]);
-  const offset = offsetSource === undefined
-    ? new Array<number>(d.frame.rows.length).fill(0)
-    : d.frame.rows.map((row) => Number(offsetSource[row]));
+  const offset = addOffsets(d.offset, offsetAll === undefined ? undefined : d.frame.rows.map((row) => Number(offsetAll[row])))
+    ?? new Array<number>(d.frame.rows.length).fill(0);
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("offset must contain finite values");
   const y = response.codes;
   const k = responseLevels.length;
@@ -851,10 +843,13 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
     const variable = d.frame.variables[i];
     if (variable?.kind === "factor") factorLevels[d.terms.variables[i]!] = variable.levels;
   }
+  // (the column of a formula whose only offset is one column; the predictions evaluate the offset() terms themselves)
+  const offsetColumn = terms.length === 1 ? /^offset\(([A-Za-z.][\w.]*)\)$/.exec(terms[0]!)?.[1] : undefined;
   const model: PolrModel = {
-    formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))), predictorVariables: d.terms.variables.slice(1), factorLevels,
+    formula, rhs: expandDot(parsed.rhs, dotColumns(parsed, Object.keys(data))),
+    predictorVariables: d.terms.variables.slice(1).filter((_, i) => !d.terms.offsets.includes(i + 1)), factorLevels,
     contrasts: options.contrasts ?? {},
-    ...(extracted.column === undefined ? {} : { offsetColumn: extracted.column }),
+    ...(offsetColumn === undefined ? {} : { offsetColumn }),
     externalOffset: options.offset !== undefined,
     response: parsed.response, x, columnNames, y, responseLevels, weights, offset,
     rows: d.frame.rows, method, logLikelihood: logLik, theta, rawHessian: hessian, centre,
@@ -922,7 +917,7 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
   } else {
     if (model.externalOffset) throw new TypeError("newdata prediction requires the offset in the formula");
     const data = options.newdata;
-    const n = dataRowCount(data, model.predictorVariables);
+    const n = dataRowCount(data, model.predictorVariables) ?? dataRowCount(data, formulaVariables(model.rhs, []));
     if (n === undefined) throw new TypeError("cannot determine the number of rows in newdata");
     rowNames = options.rowNames === undefined
       ? Array.from({ length: n }, (_, i) => String(i + 1))
@@ -943,7 +938,6 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
       levels: model.factorLevels,
       contrasts: model.contrasts,
     };
-    if (model.offsetColumn !== undefined) designOptions.extraVariables = [model.offsetColumn];
     const d = design({ response: undefined, rhs: model.rhs }, data, { ...designOptions, ...predictionState(fit) });
     const first = d.terms.intercept ? 1 : 0;
     const names = d.colNames.slice(first);
@@ -952,9 +946,7 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
     if (columns.some((j) => j < 0)) throw new RangeError("newdata does not produce the fitted model matrix columns");
     x = d.x.map((row) => columns.map((j) => row[first + j]!));
     rowIndices = d.frame.rows;
-    offsets = model.offsetColumn === undefined
-      ? new Array<number>(rowIndices.length).fill(0)
-      : rowIndices.map((i) => Number(data[model.offsetColumn!]![i]));
+    offsets = d.offset ?? new Array<number>(rowIndices.length).fill(0);
     if (offsets.some((value) => !Number.isFinite(value))) throw new RangeError("offset must contain finite values");
     warnings = [...fit.warnings, ...d.warnings];
   }

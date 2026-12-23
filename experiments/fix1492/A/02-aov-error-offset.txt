@@ -1,0 +1,20 @@
+
+Error: id
+          Df Sum Sq Mean Sq F value Pr(>F)
+Residuals  2    3.5    1.75               
+
+Error: Within
+          Df Sum Sq Mean Sq F value  Pr(>F)   
+B          3  62.92  20.972    12.8 0.00512 **
+Residuals  6   9.83   1.639                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Error: id
+          Df Sum Sq Mean Sq F value Pr(>F)
+Residuals  2  18.17   9.083               
+
+Error: Within
+          Df Sum Sq Mean Sq F value Pr(>F)
+B          3  41.67   13.89   1.129   0.41
+Residuals  6  73.83   12.31               

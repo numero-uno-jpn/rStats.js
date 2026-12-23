@@ -7,6 +7,8 @@
 // are compared by their sets of variables (x1:f is f:x1). Where R behaves oddly the code does the same and says why.
 
 import { pchisq } from "../distributions/chisq.js";
+import { design } from "./modelMatrix.js";
+import { offsetTerms } from "./offsets.js";
 import { pf } from "../distributions/f.js";
 import { unreported, Warnings, reported } from "../internal/warnings.js";
 import { fitLm, lm, type LmFormulaResult } from "./lm.js";
@@ -216,6 +218,8 @@ interface Context {
   /** The text of the response (left-hand side of the formula) */
   lhs: string;
   intercept: boolean;
+  /** The offset() terms of the start model's formula */
+  offsets: string[];
   options: Readonly<Record<string, unknown>>;
   /** The variables that the frame of the start model dropped rows for besides the formula's (none) */
   nAll: number;
@@ -239,13 +243,15 @@ function contextOf(fit: StepModel, data: DataFrame, caller: string): Context {
   const lhs = fit.formula.slice(0, tilde).trim();
   const intercept = g ? fit.model.intercept : fit.coefNames[0] === "(Intercept)";
   const nAll = Object.values(data)[0]?.length ?? 0;
-  return { data, glm: g, nb: g && isGlmNbFit(fit), lhs, intercept, options: options ?? {}, nAll };
+  return { data, glm: g, nb: g && isGlmNbFit(fit), lhs, intercept, offsets: offsetTerms(fit.formula), options: options ?? {}, nAll };
 }
 
 /** The formula of a model with these terms */
 function formulaOf(ctx: Context, labels: readonly string[]): string {
-  if (labels.length === 0) return `${ctx.lhs} ~ ${ctx.intercept ? "1" : "0"}`;
-  return `${ctx.lhs} ~ ${labels.join(" + ")}${ctx.intercept ? "" : " - 1"}`;
+  // the offset() terms are not terms of the model: they are written into every refit's formula
+  const parts = [...labels, ...ctx.offsets];
+  if (parts.length === 0) return `${ctx.lhs} ~ ${ctx.intercept ? "1" : "0"}`;
+  return `${ctx.lhs} ~ ${parts.join(" + ")}${ctx.intercept ? "" : " - 1"}`;
 }
 
 /** The data (and the options' arrays) restricted to some rows */
@@ -404,7 +410,7 @@ function perfectFitCheck(fit: StepModel, warnings: Warnings): void {
   if (isGlmFit(fit)) return;
   const w = fit.weights;
   let ssy = 0;
-  fit.y.forEach((y, i) => (ssy += (w?.[i] ?? 1) * y * y));
+  fit.y.forEach((y, i) => (ssy += (w?.[i] ?? 1) * (y - (fit.offset?.[i] ?? 0)) ** 2));
   if (fit.rss < 1e-10 * ssy) warnings.add("attempting model selection on an essentially perfect fit is nonsense");
 }
 
@@ -482,7 +488,8 @@ function dropRows(fit: StepModel, drops: readonly Term[], k: number, scale: numb
       for (const m of w.list) warnings.add(m);
       out.push(candidateRow(none, t.label, r.fit.deviance, r.fit.rank, positiveRows(fit) - r.fit.rank, false, k, scale));
     } else {
-      const core = fitLm(fit.x.map((row) => cols.map((c) => row[c]!)), fit.y, fit.weights, fit.coefNames[0] === "(Intercept)" && cols[0] === 0, true);
+      const response = fit.offset === undefined ? fit.y : fit.y.map((v, i) => v - fit.offset![i]!);
+      const core = fitLm(fit.x.map((row) => cols.map((c) => row[c]!)), response, fit.weights, fit.coefNames[0] === "(Intercept)" && cols[0] === 0, true);
       out.push(candidateRow(none, t.label, core.rss, core.result.rank, core.result.dfResidual, false, k, scale, logRssCore(core)));
     }
   }
@@ -500,7 +507,11 @@ function addRows(ctx: Context, fit: StepModel, adds: readonly Term[], k: number,
   if (extra.length > 0) {
     const levels = ctx.options.levels as Record<string, readonly string[]> | undefined;
     const sub = restrict(ctx, rows).data;
-    const complete = modelFrame(sub, extra, levels === undefined ? {} : { levels }).rows.map((i) => rows[i]!);
+    // a variable that is a call new to the model (log(z), I(z^2)) is evaluated by the design of those terms
+    const frame = extra.every((v) => Object.hasOwn(sub, v))
+      ? modelFrame(sub, extra, levels === undefined ? {} : { levels })
+      : design(parseFormula(`~ ${extra.join(" + ")}`), sub, levels === undefined ? {} : { levels }).frame;
+    const complete = frame.rows.map((i) => rows[i]!);
     if (complete.length < rows.length) {
       warnings.add(`using the ${complete.length}/${rows.length} rows from a combined fit`);
       rows = complete;

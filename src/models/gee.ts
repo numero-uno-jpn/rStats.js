@@ -15,6 +15,7 @@ import { predictionState, setFormulaState } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design } from "./modelMatrix.js";
 import { parseFormula } from "./formula.js";
+import { addOffsets, offsetTerms } from "./offsets.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
 import { type NaActionOptions, type NaActionResult, padOut, withNaAction } from "./naAction.js";
@@ -96,24 +97,6 @@ export interface GeeOptions extends NaActionOptions {
   maxit?: number;
 }
 
-interface GeeOffsetTerm { variable: string; log: boolean }
-
-function splitOffsets(formula: string): { meanFormula: string; terms: GeeOffsetTerm[] } {
-  const pattern = /offset\s*\(\s*(?:log\s*\(\s*([A-Za-z_.][A-Za-z0-9_.]*)\s*\)|([A-Za-z_.][A-Za-z0-9_.]*))\s*\)/g;
-  const terms: GeeOffsetTerm[] = [];
-  for (const match of formula.matchAll(pattern)) {
-    const logVariable = match[1];
-    const variable = logVariable ?? match[2];
-    if (variable === undefined) continue;
-    terms.push({ variable, log: logVariable !== undefined });
-  }
-  let meanFormula = formula.replace(pattern, "");
-  meanFormula = meanFormula.replace(/~\s*\+/g, "~ ").replace(/\+\s*\+/g, "+").replace(/\+\s*$/g, "").trim();
-  if (/~\s*$/.test(meanFormula)) meanFormula += " 1";
-  if (terms.length > 0 && meanFormula.endsWith("~")) meanFormula += " 1";
-  return { meanFormula, terms };
-}
-
 /** A fitted generalized estimating equation model.
  * @category Regression
  */
@@ -168,12 +151,10 @@ export interface GeeResult extends NaActionResult {
   model: {
     /** Original model formula. */
     formula: string;
-    /** Mean-model formula after offset terms are separated. */
+    /** The mean model's formula (the given one, offset() terms included). */
     meanFormula: string;
-    /** Offset terms extracted from the formula.
-     * @internal
-     */
-    offsetTerms: GeeOffsetTerm[];
+    /** The formula's offset() terms as written, e.g. "offset(log(t))". */
+    offsetTerms: string[];
     /** Name of the data column supplied through the offset option, if any. */
     offsetOptionColumn: string | undefined;
     /** Whether an offset was supplied outside the formula. */
@@ -694,10 +675,12 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   const stdErr = (requestedStdErr ?? "san.se") as GeeStdErr;
   const epsilon = options.epsilon ?? 1e-4, maxit = options.maxit ?? 25;
   if (!(epsilon > 0) || !Number.isFinite(epsilon) || !Number.isInteger(maxit) || maxit < 1) throw new RangeError("invalid convergence controls");
-  const split = splitOffsets(formula);
+  // offset() terms are evaluated by the design with the mean model (1.49.2: only offset(v) and offset(log(v)) were
+  // read, any other was left out of the fit, and a repeated term was added twice)
+  const parsedMean = parseFormula(formula);
   const inputN = Object.values(data)[0]?.length ?? 0;
   const frameData = { ...data } as unknown as Record<string, unknown>;
-  const extras = split.terms.map((t) => t.variable);
+  const extras: string[] = [];
   const addVectorColumn = (base: string, values: ArrayLike<unknown>) => {
     let name = "__gee_" + base;
     while (name in frameData) name += "_";
@@ -711,7 +694,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   if (typeof options.weights === "string") extras.push(options.weights);
   if (typeof options.offset === "string") extras.push(options.offset);
   else if (options.offset !== undefined) addVectorColumn("offset", options.offset);
-  const d = design(parseFormula(split.meanFormula), frameData as DataFrame, {
+  const d = design(parsedMean, frameData as DataFrame, {
     extraVariables: extras, ...(options.weights === undefined ? {} : { weights: options.weights }),
     ...(options.levels === undefined ? {} : { levels: options.levels, anyResponse: true }),
   });
@@ -739,11 +722,8 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
   const frameWeights = d.frame.weights ?? new Array<number>(frameN).fill(1);
   if (frameWeights.some((v) => v < 0)) throw new RangeError("weights must be nonnegative");
   if (frameWeights.some((v) => !Number.isFinite(v))) throw new RangeError("weights must be finite");
-  const frameOffset = vector(options.offset, data, frameRows, inputN, 0, "offset");
-  for (const term of split.terms) {
-    const values = vector(term.variable, data, frameRows, inputN, 0, "offset");
-    for (let i = 0; i < frameOffset.length; i++) frameOffset[i] = frameOffset[i]! + (term.log ? Math.log(values[i]!) : values[i]!);
-  }
+  const frameOffset = addOffsets(d.offset, options.offset === undefined ? undefined : vector(options.offset, data, frameRows, inputN, 0, "offset"))
+    ?? frameRows.map(() => 0);
   const active: number[] = [];
   for (let i = 0; i < frameN; i++) if (frameWeights[i]! > 0) active.push(i);
   if (active.length === 0) throw new RangeError("no observations with positive weight");
@@ -958,7 +938,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       covariance: covarianceGiven ?? backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
-      model: { formula, meanFormula: split.meanFormula, offsetTerms: split.terms,
+      model: { formula, meanFormula: formula, offsetTerms: offsetTerms(parsedMean.rhs),
         offsetOptionColumn: typeof options.offset === "string" ? options.offset : undefined,
         hasExternalOffset: options.offset !== undefined, termAssign: d.assign.slice(),
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
@@ -1038,18 +1018,16 @@ export function geePredictRows(fit: GeeResult, options: GeePredictOptions = {}):
   const d = design({ ...rhsOnly, response: undefined }, predictionData as DataFrame, {
     levels: levels as Record<string, string[]>,
     ...predictionState(fit),
-    extraVariables: [...fit.model.offsetTerms.map((t) => t.variable), ...(fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn])],
+    extraVariables: fit.model.offsetOptionColumn === undefined ? [] : [fit.model.offsetOptionColumn],
   });
   const family = makeFamily(fit.model.family, fit.model.link);
   const n = d.x.length;
   const offset = options.newoffset === undefined ? new Array<number>(n).fill(0) : Array.from(options.newoffset);
   if (offset.length !== n) throw new RangeError("newoffset must have one value per retained row");
-  for (const term of fit.model.offsetTerms) {
-    const raw = getColumn(predictionData as DataFrame, term.variable);
+  if (d.offset !== undefined) {
     for (let i = 0; i < n; i++) {
-      const v = raw[d.frame.rows[i]!];
-      if (typeof v !== "number" || !Number.isFinite(v)) throw new RangeError("offset variable must contain finite numbers");
-      offset[i] = offset[i]! + (term.log ? Math.log(v) : v);
+      if (!Number.isFinite(d.offset[i]!)) throw new RangeError("offset variable must contain finite numbers");
+      offset[i] = offset[i]! + d.offset[i]!;
     }
   }
   if (fit.model.offsetOptionColumn !== undefined) {

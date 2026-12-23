@@ -36,6 +36,7 @@ import { dataRowCount, setInputRowCount } from "./inputRows.js";
 import { frameUsage, naActionOption, naFail, padPrediction, recordNaAction, type NaActionOptions, type NaActionResult } from "./naAction.js";
 import { rowUsage, type Usage } from "../internal/dataUsage.js";
 import { setFitOptions } from "./fitOptions.js";
+import { addOffsets } from "./offsets.js";
 import { parseFormula } from "./formula.js";
 import { design, type ModelMatrixOptions } from "./modelMatrix.js";
 import { attachFormulaInfo, formulaInfoOf, formulaModelInfo, isDataFrame, predictionMatrix, type FormulaModelInfo } from "./formulaPredict.js";
@@ -918,8 +919,7 @@ function glmFormula(formula: string, data: DataFrame, options: GlmFormulaOptions
   if (offsetAll !== undefined) matrixOptions.offset = rows.map((i) => offsetAll[i]!);
   // offset() terms of the formula add to the offset argument (R)
   if (d.offset !== undefined) {
-    const off = d.offset;
-    matrixOptions.offset = matrixOptions.offset === undefined ? off.slice() : (matrixOptions.offset as number[]).map((o, i) => o + off[i]!);
+    matrixOptions.offset = addOffsets(d.offset, matrixOptions.offset as number[] | undefined)!;
   }
   const fit = glmMatrix(x, y, matrixOptions, { columnNames: d.colNames, rows, warnings: d.warnings });
   const out: GlmFormulaResult = {

@@ -92,6 +92,8 @@ export interface EmmModel {
   rowsOf: (newdata: DataFrame) => { x: number[][]; offset: number[] };
   /** The mean of the fit's offset that is not a formula term (glm's `offset` argument), or 0 */
   staticOffset: number;
+  /** That offset of each row of `data`, for the predictions of the observations themselves (counterfactuals) */
+  rowOffsets?: number[];
   /** The degrees of freedom of linear functions (rows), and the joint df of a set of rows */
   df: (rows: readonly (readonly number[])[], method?: LmerDfMethod) => number[];
   /** The covariance for a df method (Kenward-Roger's adjusted one), as sd² × cov */
@@ -604,11 +606,10 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
   const formulaOffset = predictionMatrix(info, data).offset;
   const total = fit.model.offset;
   let staticOffset = 0;
+  const rowOffsets = total.map((o, i) => o - (formulaOffset[i] ?? 0));
   if (total.length > 0) {
     let s = 0;
-    total.forEach((o, i) => {
-      s += o - (formulaOffset[i] ?? 0);
-    });
+    for (const v of rowOffsets) s += v;
     staticOffset = s / total.length;
   }
   const link = linkTransform(fit.link, (e) => fam.linkinv(e), (e) => fam.muEta(e));
@@ -627,6 +628,7 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
     rhs: info.rhs,
     rowsOf: (nd) => predictionMatrix(info, nd),
     staticOffset,
+    ...(fit.model.hasOffset ? { rowOffsets } : {}),
     df: (rows) => rows.map(() => df),
     covFor: () => ({ cov, sd, covExp }),
     ...(link === undefined ? {} : { link }),
@@ -710,6 +712,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
   // 1.48.0, as emmeans: experiments/w148/b3/02-lmer-weights-downstream.txt)
   const givenOffset = (internals.options as { offset?: Parameters<typeof rowValues>[0] }).offset;
   let staticOffset = 0;
+  let rowOffsets: number[] | undefined;
   let offsetColumn: string | undefined;
   let offsetMean = 0;
   if (givenOffset !== undefined) {
@@ -721,7 +724,10 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     if (typeof givenOffset === "string") {
       offsetColumn = givenOffset;
       offsetMean = mean;
-    } else staticOffset = mean;
+    } else {
+      staticOffset = mean;
+      rowOffsets = s.rows.map((i) => all[i]!);
+    }
   }
   const fixedRows = (nd: DataFrame): ReturnType<typeof mixedFixedRows> => {
     if (offsetColumn === undefined || Object.hasOwn(nd, offsetColumn)) return mixedFixedRows(fit, generalised, nd);
@@ -790,6 +796,7 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
       data,
       rhs,
       staticOffset,
+      ...(rowOffsets === undefined ? {} : { rowOffsets }),
       ...(link === undefined ? {} : { link }),
       ...(rt === undefined ? {} : { responseTransform: rt }),
       invLabel,

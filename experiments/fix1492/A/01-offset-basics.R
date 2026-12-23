@@ -1,0 +1,12 @@
+suppressMessages({library(MASS); library(survival)})
+n <- 12
+x <- 1:12; o <- c(.5,-.2,.9,.1,-.7,.3,.8,-.4,.2,.6,-.9,0); q <- c(0,1,0,0,1,1,0,1,1,0,0,1)
+y <- c(2.1,3.9,6.2,7.8,10.1,11.8,13,17,18.5,19,23,24)
+print(coef(lm(y ~ x + offset(o) + offset(o))))
+print(coef(lm(y ~ x + offset(o))))
+print(attr(terms(y ~ offset(o) + x + offset(o)), "offset"))
+cls <- factor(c("a","b","a","c","b","a","c","b","c","a","c","b"), levels=c("a","b","c"))
+for (f in list(cls ~ x + offset(o), cls ~ offset(o) + x, cls ~ x + offset(2*o), cls ~ x + offset(o) + offset(q))) print(coef(polr(f)), digits=8)
+time <- c(5,3,9,12,2,7,4,11,8,6,10,1); status <- c(1,1,0,1,1,0,1,1,0,1,1,1); g <- factor(rep(c("u","v","w"),4))
+s <- survfit(Surv(time,status) ~ g + offset(o)); print(s$strata)
+s <- survfit(Surv(time,status) ~ 1 + offset(o)); print(length(s$time))
