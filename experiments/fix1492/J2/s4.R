@@ -1,0 +1,6 @@
+library(survival)
+d <- data.frame(t=c(1,1,1,2,3), s=c(1,1,1,1,0), w=c(1,1,0,1,1))
+a <- survfit(Surv(t,s)~1, d, weights=w, ctype=2)
+print(a$cumhaz, digits=15)
+b <- survfit(Surv(t,s)~1, d[-3,], weights=w, ctype=2)
+print(b$cumhaz, digits=15)

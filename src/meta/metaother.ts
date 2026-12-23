@@ -11,6 +11,7 @@ import { qt1 } from "../distributions/t.js";
 import { glm, glmSummary } from "../models/glm.js";
 import { glmer } from "../models/glmer.js";
 import { lgamma } from "../special/gamma.js";
+import { hedgesJ } from "../htest/effectSize.js";
 import { heterogeneityIntervals, metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
 import { attachStudyLabels } from "./studlab.js";
 import { checkChoice } from "../internal/choice.js";
@@ -149,9 +150,13 @@ export function metacont(n1: readonly number[], m1: readonly number[], sd1: read
     else if (sm === "ROM") { const r = m1[i]! / m2[i]!; TE.push(Math.log(r)); seTE.push(r < 0 ? NaN : Math.hypot(s1 / (Math.sqrt(a) * m1[i]!), s2 / (Math.sqrt(b) * m2[i]!))); }
     else {
       const N = a + b; const sp = Math.hypot(s1 * Math.sqrt(a - 1), s2 * Math.sqrt(b - 1)) / Math.sqrt(N - 2); const df = N - 2;
-      const J = Math.exp(lgamma(df / 2) - 0.5 * Math.log(df / 2) - lgamma((df - 1) / 2));
+      // beyond 1000 degrees of freedom the two lgammas cancel (the standard error was 15 % off at 1e8 per group): J is
+      // then hedgesJ's, and 1 - (N - 4) / ((N - 2) J^2) is formed without the difference from 1
+      const large = df > 1000;
+      const J = large ? hedgesJ(df) : Math.exp(lgamma(df / 2) - 0.5 * Math.log(df / 2) - lgamma((df - 1) / 2));
       const g = (J * (m1[i]! - m2[i]!)) / sp;
-      TE.push(g); seTE.push(Math.sqrt(1 / a + 1 / b + (1 - (N - 4) / ((N - 2) * J * J)) * g * g));
+      const share = large ? (Math.expm1(2 * Math.log(J)) * df + 2) / (df * J * J) : 1 - (N - 4) / ((N - 2) * J * J);
+      TE.push(g); seTE.push(Math.sqrt(1 / a + 1 / b + share * g * g));
     }
   }
   // R's log of a negative ratio of means (experiments/check134-C-log.md, 2), then the note on an sd of 0

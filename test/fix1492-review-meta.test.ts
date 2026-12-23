@@ -5,7 +5,9 @@ import { predictRmaMv, robustRma } from "../src/meta/rmaRobust.js";
 import { rmaMv } from "../src/meta/rmaMv.js";
 import { rmaGlmm } from "../src/meta/rmaGlmm.js";
 import { metabin } from "../src/meta/metabin.js";
-import { metacum, metainf } from "../src/meta/metaextra.js";
+import { metacum, metainf, metaSubgroup } from "../src/meta/metaextra.js";
+import { discomb, netcomb, netmeta, pairwise } from "../src/meta/netmeta.js";
+import { metacont } from "../src/meta/metaother.js";
 import { metagen } from "../src/meta/metagen.js";
 
 describe("the third reading: a pooled fit without a usable study", () => {
@@ -108,5 +110,42 @@ describe("the third reading: rmaGlmm CM.EL with a large odds ratio and rare cont
     const fit = rmaGlmm({ measure: "OR", model: "CM.EL", method: "EE", ...t });
     expect(fit["QE.LRT"]).toBeCloseTo(lrt, 8);
     expect(fit["QE.Wld"]).toBeCloseTo(wald, 8);
+  });
+});
+
+describe("the third reading: labels and names that match nothing (M4, M5)", () => {
+  it("M4: metaSubgroup refuses a missing subgroup label", () => {
+    const m = metagen([0.1, 0.3, -0.2, 0.5], [0.1, 0.1, 0.1, 0.1]);
+    const refit = (r: number[]) => metagen(r.map((i) => m.TE[i]!), r.map((i) => m.seTE[i]!));
+    for (const missing of [null, NaN, undefined]) {
+      expect(() => metaSubgroup(m, ["a", "a", missing as never, "b"], refit)).toThrow(/missing values in 'subgroup'/);
+    }
+  });
+  it("M5: discomb and netcomb refuse an 'inactive' that names no component", () => {
+    const TE = [0.1, 0.2, 0.3, 0.25], se = [0.1, 0.1, 0.1, 0.1], t1 = ["A", "B", "A+B", "A+B"],
+      t2 = ["Placebo", "Placebo", "Placebo", "A"], s = ["1", "2", "3", "4"];
+    expect(() => discomb(TE, se, t1, t2, s, { inactive: "placebo" })).toThrow(/names no component/);
+    expect(() => netcomb(netmeta(TE, se, t1, t2, s), { inactive: "placebo" })).toThrow(/names no component/);
+    expect(() => discomb(TE, se, t1, t2, s, { inactive: "Placebo" })).not.toThrow();
+    // an inactive component whose only comparisons are left out
+    expect(() => discomb([0.1, 0.2, NaN], [0.1, 0.1, 0.1], ["A", "B", "C"], ["B", "D", "Placebo"], ["1", "2", "3"], { inactive: "Placebo" })).not.toThrow();
+  });
+});
+
+describe("the third reading: the SMD of very large groups (M7)", () => {
+  it.each([1e4, 1e6, 1e8, 1e9])("n = %s per group", (n) => {
+    const fit = metacont([n], [1], [1], [n], [0], [1], { sm: "SMD" });
+    // J = 1 - 3 / (8 n) to far within the tolerance, the variance 2 / n + g^2 / (4 n)
+    expect(fit.TE[0]).toBeCloseTo(1 - 3 / (8 * n), 7);
+    expect(fit.seTE[0]! / Math.sqrt(2 / n + 1 / (4 * n))).toBeCloseTo(1, 3);
+  });
+});
+
+describe("the third reading: pairwise with a standard deviation of 0 (M11)", () => {
+  it("has no standard error, as R's pairwise (experiments/fix1492/J2/m11.txt)", () => {
+    const p = pairwise({ treat: ["A", "B", "A", "C"], studlab: ["1", "1", "2", "2"], n: [10, 10, 12, 12], mean: [1, 2, 1.5, 2.5], sd: [0, 1, 1, 1] }, { sm: "MD" });
+    expect(p.TE).toEqual([-1, -1]);
+    expect(p.seTE[0]).toBeNaN();
+    expect(p.seTE[1]).toBeCloseTo(Math.sqrt(1 / 6), 12);
   });
 });

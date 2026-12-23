@@ -140,6 +140,8 @@ export interface MetaSubgroupResult extends DataUsageResult {
  * @param subgroup Subgroup label for each study in `overall`.
  * @param refit Callback that refits the same meta-analysis using the supplied zero-based study-row indices.
  * @param options Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.
+ * Without `tauCommon` the subgroup fits are those of `refit`: settings of their random effects (`methodTau`,
+ * `methodRandomCi`, levels) are given there.
  * @category Meta-analysis
  */
 export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Whether to estimate one common between-study variance across the subgroups; defaults to false. */ tauCommon?: boolean } = {}): MetaSubgroupResult {
@@ -149,6 +151,10 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
   checkOptionChoice(options, "methodRandomCi", META_SUBGROUP_METHOD_RANDOM_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   checkOptionChoice(options, "methodTauCi", META_SUBGROUP_METHOD_TAU_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   if (subgroup.length !== overall.TE.length) throw new RangeError("metaSubgroup: one subgroup per study");
+  // a missing label is no category of its own
+  if (subgroup.some((g) => g === null || g === undefined || (typeof g === "number" && Number.isNaN(g)))) {
+    throw new RangeError("metaSubgroup: missing values in 'subgroup' (leave those studies out of the meta-analysis)");
+  }
   const ok = new Set(finiteIdx(overall));
   // every subgroup, also one whose studies all have no weight (meta keeps it with k.w 0 and NA values:
   // experiments/check134-meta-log.md, 1 and 3); the between-subgroup statistics use those with studies
