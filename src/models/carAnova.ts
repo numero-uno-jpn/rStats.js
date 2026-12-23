@@ -90,7 +90,7 @@ function addedSS(fit: LmFormulaResult, base: number[], added: number[], k: numbe
  * @category Linear models and ANOVA
  */
 export function Anova(fit: LmFormulaResult, options: AnovaOptions = {}): AnovaTable {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "Anova", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "Anova", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, ANOVA_KEYS, "Anova"); // generated: option-keys.mjs
   if (typeof fit !== "object" || fit === null || !Array.isArray((fit as Partial<LmFormulaResult>).effects)) {
     throw new TypeError("Anova() needs a fit from lm() with a formula");

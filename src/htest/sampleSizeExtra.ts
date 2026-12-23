@@ -43,12 +43,15 @@ function alphaOf(options: { alpha?: number }, name: string): number {
   return alpha;
 }
 
+/** Whether proportions sum to 1 within the rounding of each to two decimals (0.005 each, 0.01 at least) */
+const sumToOne = (v: readonly number[]): boolean => Math.abs(v.reduce((a, b) => a + b, 0) - 1) <= Math.max(0.01, 0.005 * v.length) + 1e-12;
+
 // ---------------------------------------------------------------------------------------------------------------
 // powerSurvEpi: interaction
 
 /**
  * The two binary covariates of {@link powerEpiInt} and {@link ssizeEpiInt}, in one of R's three forms: `{ p, G, rho2 }`
- * (R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, to 0.01), or the cell counts of a pilot study
+ * (R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, within the rounding to two decimals), or the cell counts of a pilot study
  * `{ mya, myb, myc, myd }` (R's `powerEpiInt2` and `ssizeEpiInt2`: x1 = 0 and x2 = 0, x1 = 0 and x2 = 1, x1 = 1 and
  * x2 = 0, x1 = 1 and x2 = 1).
  *
@@ -158,9 +161,8 @@ function epiIntFactor(cov: EpiIntCovariates, name: string): { factor: number; pi
   if ("p00" in cov) {
     const { p00, p01, p10, p11 } = cov;
     for (const [v, k] of [[p00, "p00"], [p01, "p01"], [p10, "p10"], [p11, "p11"]] as const) need(isProb(v), `${name}: '${k}' must be a probability`);
-    // the four cells of one population (within the rounding of proportions given to two decimals); powerSurvEpi
-    // takes any four values
-    need(Math.abs(p00 + p01 + p10 + p11 - 1) <= 0.01 + 1e-12, `${name}: 'p00', 'p01', 'p10' and 'p11' must sum to 1`);
+    // the four cells of one population; powerSurvEpi takes any four values
+    need(sumToOne([p00, p01, p10, p11]), `${name}: 'p00', 'p01', 'p10' and 'p11' must sum to 1`);
     return { factor: 1 / p00 + 1 / p01 + 1 / p10 + 1 / p11 };
   }
   const { p, G, rho2 } = cov as { p: number; G: number; rho2: number };
@@ -280,8 +282,7 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
     const V = P * v(HR * l0) + (1 - P) * v(l0);
     sum += g * P * (1 - P) * V;
   }
-  const total = gVec.reduce((a, b) => a + b, 0);
-  need(Math.abs(total - 1) <= 0.01 + 1e-12, `${name}: 'gVec' must sum to 1`);
+  need(sumToOne(gVec), `${name}: 'gVec' must sum to 1`);
   need(sum > 0, `${name}: the formula's fraction of events is not positive`);
   return Math.log(HR) ** 2 * sum;
 }
@@ -301,8 +302,9 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
  * of a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and
  * stops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of
  * oracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit`
- * below 1 (the study would end before the entry) and proportions `gVec` that do not sum to 1 (to 0.01) are errors; R
- * returns a number, or NaN with a warning.
+ * below 1 (the study would end before the entry) and proportions `gVec` that do not sum to 1 are errors (up to
+ * the rounding of each to two decimals, 0.005 per stratum and at least 0.01 are let through: six times 0.17); R returns
+ * a number, or NaN with a warning.
  *
  * Equivalent to `powerSurvEpi::power.stratify()` in R.
  *

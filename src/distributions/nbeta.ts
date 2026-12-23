@@ -27,7 +27,7 @@ import { digamma } from "../special/psigamma.js";
 import { betaIncDD } from "../special/incbet.js";
 import { dbinomExponent, dbinomRawDD } from "../special/loader.js";
 import { dbeta1, pbeta1, qbeta1 } from "./beta.js";
-import { dfDensity1, pf1, qf1 } from "./f.js";
+import { dfDensity1, hugeDf1, pf1, qf1 } from "./f.js";
 import { confirmQuantile, dnchisq1, dnchisqLogNear, gammaTailNear, negligibleTail, pnchisq1, qnchisq1, type FarTail } from "./nchisq.js";
 import { dgamma1 } from "./gamma.js";
 
@@ -813,6 +813,8 @@ export function pnf1(q: number, m: number, n: number, ncp: number, lowerTail: bo
   if (n > 1e40 && hugeDf2(q, m, n, ncp)) return pnchisq1(q * m, m, ncp, lowerTail, logP);
   if (tinyFx(q, m, n)) return pnfTiny(q, m, n, ncp, lowerTail, logP);
   if (ncp === 0) return pf1(q, m, n, lowerTail, logP);
+  // (a df1 so large that χ²_m(ncp)/m is its mean 1 + ncp/m, as for the central distribution)
+  if (hugeDf1(m, n) && ncp <= m) return pf1(q / (1 + ncp / m), m, n, lowerTail, logP);
   const neg = negligibleTail(fTailBound(q, m, n, ncp), lowerTail, logP);
   if (neg !== undefined) return neg;
   return pnfRaw(q, m, n, ncp, lowerTail, logP);

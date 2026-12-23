@@ -81,7 +81,7 @@ export function mantelhaenTest(
   strata: readonly (readonly (readonly number[])[])[],
   options: MantelhaenTestOptions = {},
 ): MantelhaenTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "mantelhaenTest", ["confLevel","alternative","correct"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mantelhaenTest", ["confLevel","alternative","correct"]); // generated: option-keys.mjs
   checkOptions(options, MANTELHAEN_TEST_KEYS, "mantelhaenTest"); // generated: option-keys.mjs
   strata = naNumbers(strata); // generated: na-normalize.mjs
   const K = strata.length;

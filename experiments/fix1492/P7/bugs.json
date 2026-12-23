@@ -1,0 +1,122 @@
+[
+{
+"item": "A1",
+"severity": "high",
+"area": "tests",
+"en": "powerTTest (sd, delta), powerAnovaTest (withinVar, betweenVar), powerPropTest and the pwr functions gave a solved quantity whose power was not the one asked for (withinVar 4e-13 for 3.2e-5) for small or large units of the data."
+},
+{
+"item": "C3",
+"severity": "high",
+"area": "causal",
+"en": "sobelTest and mediationMonteCarlo did not see an interaction of treatment and mediator written with a call, such as X * log(M)."
+},
+{
+"item": "C1",
+"severity": "medium",
+"area": "causal",
+"en": "simSlopes and johnsonNeyman refused a factor level, string or boolean predictor (new in 1.49.2)."
+},
+{
+"item": "C2",
+"severity": "medium",
+"area": "causal",
+"en": "simSlopes and johnsonNeyman failed with an internal TypeError for a predictor written as a call, such as log(M) (new in 1.49.2)."
+},
+{
+"item": "C4",
+"severity": "medium",
+"area": "causal",
+"en": "sobelTest refused the mediator factor(M)1 with a mediator model for M (new in 1.49.2)."
+},
+{
+"item": "C5",
+"severity": "medium",
+"area": "multivariate",
+"en": "ckmeans with weights of 0 and a range of k chose too many clusters (BIC 3.4.12 was infinite)."
+},
+{
+"item": "C7",
+"severity": "low",
+"area": "multivariate",
+"en": "naiveBayesPredict gave posteriors up to 25% off, depending on the unit, about 38.5 standard deviations from every class."
+},
+{
+"item": "C8",
+"severity": "low",
+"area": "multivariate",
+"en": "isoMDS and sammon refused a distance matrix that is symmetric but for rounding."
+},
+{
+"item": "C9",
+"severity": "low",
+"area": "multivariate",
+"en": "ckmeans with equal weights beside weights of 0 chose another k than without the values of weight 0."
+},
+{
+"item": "C10",
+"severity": "low",
+"area": "multivariate",
+"en": "ckmeans and classIntervals (fisher, jenks) could miss the best partition where groups are far apart on both sides."
+},
+{
+"item": "C11",
+"severity": "low",
+"area": "numerics",
+"en": "nlminb and optim's L-BFGS-B could return or evaluate a parameter one unit in the last place outside its bounds."
+},
+{
+"item": "A2",
+"severity": "medium",
+"area": "tests",
+"en": "smoothRoc and varRoc gave a number from rounding noise for a curve with all inner points at one sensitivity or specificity."
+},
+{
+"item": "A3",
+"severity": "low",
+"area": "tests",
+"en": "powerStratify and ssizeStratify refused proportions rounded to two decimals, such as six times 0.17 (new in 1.49.2)."
+},
+{
+"item": "A5",
+"severity": "low",
+"area": "tests",
+"en": "pwrF2Test and others solved a small effect or level only to an absolute 1.2e-4."
+},
+{
+"item": "X1",
+"severity": "medium",
+"area": "descriptive",
+"en": "mqcc (T2.single) read newdata given as one-column matrices transposed when it had as many rows as variables."
+},
+{
+"item": "X2",
+"severity": "low",
+"area": "descriptive",
+"en": "rank took naLast \"k\" or \"f\" as \"last\"."
+},
+{
+"item": "X3",
+"severity": "low",
+"area": "distributions",
+"en": "pf, qf and the noncentral pf were wrong for df1 above about 1e28, even negative."
+},
+{
+"item": "X4",
+"severity": "low",
+"area": "core",
+"en": "Statistics given as callbacks of (value, key, object), as in lodash's mapValues or Map.forEach, threw (new in 1.49.2)."
+},
+{
+"item": "X5",
+"severity": "low",
+"area": "descriptive",
+"en": "lowess with a small f and few points jumped with the unit of x or y."
+},
+{
+"item": "X6",
+"severity": "low",
+"area": "descriptive",
+"en": "fromRows, pivotLonger and pivotWider refused \"\" among numbers, which other functions read as a missing value."
+}
+]

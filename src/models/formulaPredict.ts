@@ -106,16 +106,17 @@ function designOn(info: FormulaModelInfo, newdata: DataFrame): Design {
 
 /**
  * What each column of a fit's model matrix stands for (see {@link ColumnPart}) and which columns of the data each part
- * reads, from the data and rows of the fit. The columns are those of `colNames`, aliased ones included.
+ * reads, from the data and rows of the fit. The columns are those of `colNames`, aliased ones included; `x` holds their
+ * values, one array per row.
  */
-export function fitColumns(info: FormulaModelInfo, data: DataFrame, rows: readonly number[]): { parts: ColumnPart[][]; columnsOf: (variable: string) => readonly string[]; calls: ReturnType<typeof formulaCalls>; offsets: string[] } {
+export function fitColumns(info: FormulaModelInfo, data: DataFrame, rows: readonly number[]): { x: number[][]; parts: ColumnPart[][]; columnsOf: (variable: string) => readonly string[]; calls: ReturnType<typeof formulaCalls>; offsets: string[] } {
   const parsed: ParsedFormula = { response: undefined, rhs: info.rhs };
   const calls = formulaCalls(parsed);
   const d = designOn(info, dataRows(data, rows));
   if (d.colNames.length !== info.colNames.length || d.colNames.some((c, j) => c !== info.colNames[j])) {
     throw new RangeError("the data do not give the model's columns (pass the data it was fitted on)");
   }
-  return { parts: d.columnParts(), columnsOf: (variable) => (calls.has(variable) ? exprVariables(calls.get(variable)!) : [variable]), calls, offsets: d.terms.offsets.map((v) => d.terms.variables[v]!) };
+  return { x: d.x, parts: d.columnParts(), columnsOf: (variable) => (calls.has(variable) ? exprVariables(calls.get(variable)!) : [variable]), calls, offsets: d.terms.offsets.map((v) => d.terms.variables[v]!) };
 }
 
 /** The rows `rows` of a data frame (a column too short for them is left as it is) */

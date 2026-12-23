@@ -320,7 +320,7 @@ function oblimin(A: Matrix): { loadings: Matrix; phi: Matrix; converged: boolean
  * @category Agreement, reliability and factor analysis
  */
 export function omega(x: readonly (readonly number[])[] | null, options: OmegaOptions = {}): OmegaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "omega", ["nfactors","nfactors: ...","nfactors: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "omega", ["nfactors","nfactors: ...","nfactors: ..."]); // generated: option-keys.mjs
   checkOptions(options, OMEGA_KEYS, "omega"); // generated: option-keys.mjs
   options = naOptions(options, ["covmat"]); // generated: na-normalize.mjs
   const q = options.nfactors ?? 3;

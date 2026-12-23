@@ -79,7 +79,7 @@ const uniq = (xs: readonly number[]): number[] => xs.filter((v, i) => xs.indexOf
  * @param options Operating-characteristic curve settings, including the shift range and number of points.
  */
 export function ocCurves(chart: QccResult, options: OcCurvesOptions = {}): OcCurvesResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "ocCurves", ["nsigmas","n: ...","n: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ocCurves", ["nsigmas","n: ...","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, OC_CURVES_KEYS, "ocCurves"); // generated: option-keys.mjs
   options = naOptions(options, ["n", "c"]); // generated: na-normalize.mjs
   const type = chart.type;
@@ -372,7 +372,7 @@ function covOf(rows: readonly (readonly number[])[], about?: readonly number[]):
  */
 export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[],
   options: MqccOptions = {}): MqccResult {
-    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "mqcc", ["confidenceLevel","type","predLimits"]); // generated: option-keys.mjs
+    if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mqcc", ["confidenceLevel","type","predLimits"]); // generated: option-keys.mjs
     checkOptions(options, MQCC_KEYS, "mqcc"); // generated: option-keys.mjs
     data = naNumbers(data); // generated: na-normalize.mjs
     options = naOptions(options, ["center", "cov", "newdata"]); // generated: na-normalize.mjs
@@ -399,6 +399,10 @@ export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (
   const sOptions: MqccOptions = { ...options };
   if (options.center) sOptions.center = options.center.map((v, j) => v / sc[j]!);
   if (options.cov) sOptions.cov = options.cov.map((r, a) => r.map((v, b) => v / sc[a]! / sc[b]!));
+  // (newdata in the form of data: one-column matrices, one per variable, are put as rows)
+  if (options.newdata && type !== "T2" && Array.isArray((options.newdata as any)[0]?.[0])) {
+    options = { ...options, newdata: rowsOfVariables(options.newdata as V3) };
+  }
   if (options.newdata) {
     sOptions.newdata = type === "T2" ? scaleVars(options.newdata as V3) : scaleRows(options.newdata as V2);
   }
@@ -408,6 +412,14 @@ export function mqcc(data: readonly (readonly number[])[] | readonly (readonly (
     ...r, means: r.means.map((row) => row.map((v, j) => v * sc[j]!)), center: r.center.map((v, j) => v * sc[j]!),
     cov: r.cov.map((row, a) => row.map((v, b) => v * sc[a]! * sc[b]!)),
   });
+}
+
+/** The rows of a list of one-column matrices, one per variable */
+function rowsOfVariables(vars: readonly (readonly (readonly number[])[])[]): number[][] {
+  if (vars.some((M) => M.length !== vars[0]!.length || M.some((row) => row.length !== 1))) {
+    throw new RangeError("newdata as a list of matrices must have one column for each variable, all of one length");
+  }
+  return vars[0]!.map((_, i) => vars.map((M) => M[i]![0]!));
 }
 
 /**
@@ -530,7 +542,7 @@ export interface QccOverdispersionTestResult extends DataUsageResult {
  * @category Descriptive statistics
  */
 export function qccOverdispersionTest(x: readonly number[], options: QccOverdispersionTestOptions = {}): QccOverdispersionTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "qccOverdispersionTest", ["size","type","size: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qccOverdispersionTest", ["size","type","size: ..."]); // generated: option-keys.mjs
   checkOptions(options, QCC_OVERDISPERSION_TEST_KEYS, "qccOverdispersionTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", QCC_OVERDISPERSION_TEST_TYPE_VALUES, "qccOverdispersionTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

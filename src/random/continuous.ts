@@ -47,7 +47,7 @@ const RWEIBULL_KEYS = ["scale"] as const;
  * @category Random numbers
  */
 export function runif(n: number, options: { /** Lower limit. Default `0`. */ min?: Vectorizable; /** Upper limit. Default `1`. */ max?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "runif", ["min","min: ...","min: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "runif", ["min","min: ...","min: ..."]); // generated: option-keys.mjs
   checkOptions(options, RUNIF_KEYS, "runif"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["min", "max"], ["min", "max"]); // generated: na-normalize.mjs
@@ -95,7 +95,7 @@ export function rnorm1(mean: number, sd: number): number {
  * @category Random numbers
  */
 export function rnorm(n: number, options: { /** Mean. Default `0`. */ mean?: Vectorizable; /** Standard deviation. Default `1`. */ sd?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rnorm", ["mean","mean: ...","mean: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rnorm", ["mean","mean: ...","mean: ..."]); // generated: option-keys.mjs
   checkOptions(options, RNORM_KEYS, "rnorm"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["mean", "sd"], ["mean", "sd"]); // generated: na-normalize.mjs
@@ -123,7 +123,7 @@ export function rnorm(n: number, options: { /** Mean. Default `0`. */ mean?: Vec
  * @category Random numbers
  */
 export function rexp(n: number, options: { /** Rate parameter. Default `1`. */ rate?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rexp", ["rate","rate: ...","rate: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rexp", ["rate","rate: ...","rate: ..."]); // generated: option-keys.mjs
   checkOptions(options, REXP_KEYS, "rexp"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["rate"], ["rate"]); // generated: na-normalize.mjs
@@ -159,7 +159,7 @@ export function rexp(n: number, options: { /** Rate parameter. Default `1`. */ r
  * @category Random numbers
  */
 export function rlnorm(n: number, options: { /** Mean on the log scale. Default `0`. */ meanlog?: Vectorizable; /** Standard deviation on the log scale. Default `1`. */ sdlog?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rlnorm", ["meanlog","meanlog: ...","meanlog: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rlnorm", ["meanlog","meanlog: ...","meanlog: ..."]); // generated: option-keys.mjs
   checkOptions(options, RLNORM_KEYS, "rlnorm"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["meanlog", "sdlog"], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
@@ -191,7 +191,7 @@ export function rlnorm(n: number, options: { /** Mean on the log scale. Default 
  * @category Random numbers
  */
 export function rlogis(n: number, options: { /** Location parameter. Default `0`. */ location?: Vectorizable; /** Scale parameter. Default `1`. */ scale?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rlogis", ["location","location: ...","location: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rlogis", ["location","location: ...","location: ..."]); // generated: option-keys.mjs
   checkOptions(options, RLOGIS_KEYS, "rlogis"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["location", "scale"], ["location", "scale"]); // generated: na-normalize.mjs
@@ -231,7 +231,7 @@ export function rlogis(n: number, options: { /** Location parameter. Default `0`
  * @category Random numbers
  */
 export function rcauchy(n: number, options: { /** Location parameter. Default `0`. */ location?: Vectorizable; /** Scale parameter. Default `1`. */ scale?: Vectorizable } = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rcauchy", ["location","location: ...","location: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rcauchy", ["location","location: ...","location: ..."]); // generated: option-keys.mjs
   checkOptions(options, RCAUCHY_KEYS, "rcauchy"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["location", "scale"], ["location", "scale"]); // generated: na-normalize.mjs

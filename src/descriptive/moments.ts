@@ -97,7 +97,7 @@ function checkType(type: number): void
  */
 export function skewness(x: Sample, options: MomentOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "skewness", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "skewness", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
    checkOptions(options, SKEWNESS_KEYS, "skewness"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const type = options.type ?? 3;
@@ -132,7 +132,7 @@ export function skewness(x: Sample, options: MomentOptions = {}): number
  */
 export function kurtosis(x: Sample, options: MomentOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kurtosis", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kurtosis", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
    checkOptions(options, KURTOSIS_KEYS, "kurtosis"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const type = options.type ?? 3;
@@ -169,7 +169,7 @@ export function kurtosis(x: Sample, options: MomentOptions = {}): number
  */
 export function geometricMean(x: Sample, options: NaRmOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "geometricMean", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "geometricMean", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, GEOMETRIC_MEAN_KEYS, "geometricMean"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -247,7 +247,7 @@ export interface MeanADOptions {
  */
 export function meanAD(x: Sample, options: MeanADOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "meanAD", ["center","center","center: ..."]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "meanAD", ["center","center","center: ..."]); // generated: option-keys.mjs
    checkOptions(options, MEAN_AD_KEYS, "meanAD"); // generated: option-keys.mjs
    checkOptionChoice(options, "center", MEAN_AD_CENTER_VALUES, "meanAD", []); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
@@ -284,7 +284,7 @@ export interface CvOptions extends NaRmOptions {
  */
 export function cv(x: Sample, options: CvOptions = {}): number
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "cv", ["unbiased: ...","unbiased: ...","unbiased"]); // generated: option-keys.mjs
+   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "cv", ["unbiased: ...","unbiased: ...","unbiased"]); // generated: option-keys.mjs
    checkOptions(options, CV_KEYS, "cv"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const v = values(x, options.naRm);
@@ -354,7 +354,7 @@ export function scale(
   /** The values each column was divided by (R's `scaled:scale` attribute); absent with `scale: false`. */
   scale?: number[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "scale", ["center: ...","center: ...","center"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "scale", ["center: ...","center: ...","center"]); // generated: option-keys.mjs
   checkOptions(options, SCALE_KEYS, "scale"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["center", "scale"]); // generated: na-normalize.mjs

@@ -84,7 +84,7 @@ export interface MedpolishResult {
  * @category Descriptive statistics
  */
 export function medpolish(x: readonly (readonly number[])[], options: MedpolishOptions = {}): MedpolishResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "medpolish", ["eps","eps: ...","naRm"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "medpolish", ["eps","eps: ...","naRm"]); // generated: option-keys.mjs
   checkOptions(options, MEDPOLISH_KEYS, "medpolish"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const nr = x.length, nc = nr > 0 ? x[0]!.length : 0;

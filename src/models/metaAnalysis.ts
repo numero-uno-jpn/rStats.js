@@ -1181,7 +1181,7 @@ function hedgesCorrection(df: number): number {
  * @category Meta-analysis
  */
 export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "escalc", ["add","to","drop00"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "escalc", ["add","to","drop00"]); // generated: option-keys.mjs
   checkOptions(options, ESCALC_KEYS, "escalc"); // generated: option-keys.mjs
   options = naOptions(options, ["ai", "bi", "ci", "di", "m1i", "sd1i", "n1i", "m2i", "sd2i", "n2i", "ri", "ni", "x1i", "t1i", "x2i", "t2i", "xi", "mi", "ti"]); // generated: na-normalize.mjs
   checkChoice("escalc", "measure", measure, ["RR", "OR", "RD", "PETO", "MD", "SMD", "ZCOR", "IRR", "IRD", "PLO", "PLN", "PR", "IRLN"]);
@@ -1807,7 +1807,7 @@ export function confintRma(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "confintRma", ["level","type","type: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "confintRma", ["level","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_RMA_KEYS, "confintRma"); // generated: option-keys.mjs
   requireKind("confintRma", object, "rma");
   const type = options.type ?? (object.method === "GENQ" || object.method === "GENQM" ? "GENQ" : "QP"),
@@ -1953,7 +1953,7 @@ export function predictRma(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "predictRma", ["level","predtype","newmods: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "predictRma", ["level","predtype","newmods: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_RMA_KEYS, "predictRma"); // generated: option-keys.mjs
   requireKind("predictRma", object, "rma");
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs

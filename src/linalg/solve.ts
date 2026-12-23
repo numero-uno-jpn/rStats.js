@@ -476,7 +476,7 @@ export interface Determinant {
  * @category Linear algebra
  */
 export function determinant(x: MatrixInput, options: { /** Whether to return the natural logarithm of the absolute determinant. Default `true`. */ logarithm?: boolean } = {}): Determinant {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "determinant", ["logarithm: ...","logarithm: ...","logarithm"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "determinant", ["logarithm: ...","logarithm: ...","logarithm"]); // generated: option-keys.mjs
   checkOptions(options, DETERMINANT_KEYS, "determinant"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const logarithm = options.logarithm ?? true;
@@ -614,7 +614,7 @@ export interface RcondOptions {
  * @category Linear algebra
  */
 export function rcond(x: MatrixInput, options: RcondOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "rcond", ["norm: ...","norm","triangular"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "rcond", ["norm: ...","norm","triangular"]); // generated: option-keys.mjs
   checkOptions(options, RCOND_KEYS, "rcond"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const norm = options.norm ?? "O";

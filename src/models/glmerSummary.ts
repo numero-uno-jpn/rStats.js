@@ -130,7 +130,7 @@ function quantile7(sorted: readonly number[], prob: number): number {
  */
 export function glmerSummary(fit: GlmerResult, options?: GlmerSummaryOptions): GlmerSummary {
   checkLmerOptions("glmerSummary", options, ["correlation", "use.hessian", "useHessian"]);
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "glmerSummary", ["","",""]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmerSummary", ["","",""]); // generated: option-keys.mjs
   checkOptions(options, GLMER_SUMMARY_KEYS, "glmerSummary"); // generated: option-keys.mjs
   glmerInternals(fit);
   const { estimate, stdError, zValue } = fit.coefTable;

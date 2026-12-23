@@ -100,7 +100,7 @@ export function dunif<T extends Vectorizable>(x: T, options?: UniformParams & De
 /** @hidden */
 export function dunif<T extends Vectorizable>(x: T, options?: Recycled<UniformParams & DensityOptions>): RecycledOut<T>;
 export function dunif(x: Vectorizable, options: Recycled<UniformParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "dunif", ["min","min: ...","log"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dunif", ["min","min: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DUNIF_KEYS, "dunif"); // generated: option-keys.mjs
   return recycleDpq(dunifScalar, x, [], options);
 }
@@ -135,7 +135,7 @@ export function punif<T extends Vectorizable>(q: T, options?: UniformParams & Ta
 /** @hidden */
 export function punif<T extends Vectorizable>(q: T, options?: Recycled<UniformParams & TailOptions>): RecycledOut<T>;
 export function punif(q: Vectorizable, options: Recycled<UniformParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "punif", ["min","min: ...","lowerTail"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "punif", ["min","min: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PUNIF_KEYS, "punif"); // generated: option-keys.mjs
   return recycleDpq(punifScalar, q, [], options);
 }
@@ -170,7 +170,7 @@ export function qunif<T extends Vectorizable>(p: T, options?: UniformParams & Ta
 /** @hidden */
 export function qunif<T extends Vectorizable>(p: T, options?: Recycled<UniformParams & TailOptions>): RecycledOut<T>;
 export function qunif(p: Vectorizable, options: Recycled<UniformParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "qunif", ["min","min: ...","lowerTail"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qunif", ["min","min: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QUNIF_KEYS, "qunif"); // generated: option-keys.mjs
   return recycleDpq(qunifScalar, p, [], options);
 }

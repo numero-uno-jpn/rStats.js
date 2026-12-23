@@ -56,7 +56,7 @@ export interface RanktestResult extends DataUsageResult {
  * @category Meta-analysis
  */
 export function ranktest(x: readonly number[] | RmaResult, options: RanktestOptions = {}): RanktestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "ranktest", ["vi: ...","vi: ...","vi: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ranktest", ["vi: ...","vi: ...","vi: ..."]); // generated: option-keys.mjs
   checkOptions(options, RANKTEST_KEYS, "ranktest"); // generated: option-keys.mjs
   requireKind("ranktest", x, "rma");
   x = naNumbers(x); // generated: na-normalize.mjs

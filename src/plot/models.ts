@@ -85,7 +85,7 @@ export function lmDiagnosticsData(
   fit: LmResult,
   options: LmDiagnosticsDataOptions = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "lmDiagnosticsData", ["idN","idN: ...","idN: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "lmDiagnosticsData", ["idN","idN: ...","idN: ..."]); // generated: option-keys.mjs
   checkOptions(options, LM_DIAGNOSTICS_DATA_KEYS, "lmDiagnosticsData"); // generated: option-keys.mjs
   options = naOptions(options, ["cookLevels"]); // generated: na-normalize.mjs
   const span = options.span ?? 2 / 3;
@@ -220,7 +220,7 @@ export function coefPlotData(
   fit: LmResult & { coefNames?: readonly string[] },
   options: { /** Confidence level for the coefficient intervals. Default `0.95`. */ level?: number; /** Whether to include the intercept coefficient. Default `true`. */ intercept?: boolean } = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "coefPlotData", ["level","level: ...","intercept"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "coefPlotData", ["level","level: ...","intercept"]); // generated: option-keys.mjs
   checkOptions(options, COEF_PLOT_DATA_KEYS, "coefPlotData"); // generated: option-keys.mjs
   const kind = fitKind(fit);
   if (kind !== undefined) throw new TypeError(`coefPlotData needs a fit of lm or aov${notKind(kind)}`);

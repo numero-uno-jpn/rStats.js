@@ -631,7 +631,7 @@ function checkNumber(v: unknown, name: string, positive = false): number {
  * @category Model selection
  */
 export function extractAIC(fit: StepModel, options: ExtractAicOptions = {}): [number, number] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "extractAIC", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "extractAIC", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
   checkOptions(options, EXTRACT_AIC_KEYS, "extractAIC"); // generated: option-keys.mjs
   const k = checkNumber(options.k ?? 2, "k");
   const scale = checkNumber(options.scale ?? 0, "scale", true);

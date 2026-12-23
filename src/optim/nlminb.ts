@@ -189,7 +189,8 @@ function minimise(start: readonly number[], objective: (x: number[]) => number, 
   // the scaling: minimise over u = d x (R's PORT works on d x), then return x = u / d
   if (d !== undefined) {
     if (d.some((v) => v !== 1)) {
-      const toX = (u: readonly number[]): number[] => u.map((v, i) => v / d[i]!);
+      // (x kept within the bounds, which the rounding of u / d could leave)
+      const toX = (u: readonly number[]): number[] => u.map((v, i) => Math.min(Math.max(v / d[i]!, lower[i]!), upper[i]!));
       const scaled: NlminbOptions = {
         ...(options.control !== undefined ? { control: options.control } : {}),
         lower: lower.map((v, i) => v * d[i]!),
@@ -204,8 +205,7 @@ function minimise(start: readonly number[], objective: (x: number[]) => number, 
         scaled.hessian = (u) => h(toX(u)).map((row, i) => row.map((v, j) => v / (d[i]! * d[j]!)));
       }
       const r = minimise(start.map((v, i) => v * d[i]!), (u) => objective(toX(u)), scaled, soft, step);
-      // the solution in x, kept within the bounds that rounding of u / d could leave
-      return { ...r, result: { ...r.result, par: toX(r.result.par).map((v, i) => Math.min(Math.max(v, lower[i]!), upper[i]!)) } };
+      return { ...r, result: { ...r.result, par: toX(r.result.par) } };
     }
   }
   const c = options.control ?? {};

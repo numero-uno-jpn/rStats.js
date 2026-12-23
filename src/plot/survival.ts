@@ -100,7 +100,7 @@ export function survPlotData(
   fit: SurvfitResult | SurvfitCoxphResult,
   options: SurvPlotDataOptions = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "survPlotData", ["fun: ...","fun","fun: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "survPlotData", ["fun: ...","fun","fun: ..."]); // generated: option-keys.mjs
   checkOptions(options, SURV_PLOT_DATA_KEYS, "survPlotData"); // generated: option-keys.mjs
   options = naOptions(options, ["riskTimes"]); // generated: na-normalize.mjs
   const fun = options.fun ?? "surv";
@@ -316,7 +316,7 @@ export interface SurvTableDataOptions {
  * @category Plot data
  */
 export function survTableData(fit: SurvfitResult | SurvfitCoxphResult, options: SurvTableDataOptions = {}) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "survTableData", ["times: ...","times: ...","times: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "survTableData", ["times: ...","times: ...","times: ..."]); // generated: option-keys.mjs
   checkOptions(options, SURV_TABLE_DATA_KEYS, "survTableData"); // generated: option-keys.mjs
   options = naOptions(options, ["times"]); // generated: na-normalize.mjs
   if (typeof options !== "object" || options === null) throw new TypeError("options must be an object");

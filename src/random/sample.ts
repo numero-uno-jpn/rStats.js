@@ -54,7 +54,7 @@ export interface SampleOptions {
  * @category Random numbers
  */
 export function sampleInt(n: number, options: SampleOptions = {}): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "sampleInt", ["size","size: ...","replace"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "sampleInt", ["size","size: ...","replace"]); // generated: option-keys.mjs
   checkOptions(options, SAMPLE_INT_KEYS, "sampleInt"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, ["prob"]); // generated: na-normalize.mjs
@@ -167,7 +167,7 @@ function replaceDrawer(p: Float64Array): () => number {
  * @category Random numbers
  */
 export function sample<T>(x: readonly T[], options: SampleOptions = {}): T[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "sample", ["size","size: ...","replace"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "sample", ["size","size: ...","replace"]); // generated: option-keys.mjs
   checkOptions(options, SAMPLE_KEYS, "sample"); // generated: option-keys.mjs
   options = naOptions(options, ["prob"]); // generated: na-normalize.mjs
   return sampleInt1(x.length, options).map((i) => x[i - 1]!);

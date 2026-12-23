@@ -809,7 +809,7 @@ export function qmvt(p: number, df: number, options: QmvtOptions = {}): number {
  * @category Distributions
  */
 export function qmvnorm(p: number, options: QmvtOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "qmvnorm", ["abseps","tail","tail: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qmvnorm", ["abseps","tail","tail: ..."]); // generated: option-keys.mjs
   checkOptions(options, QMVNORM_KEYS, "qmvnorm"); // generated: option-keys.mjs
   checkOptionChoice(options, "tail", QMVNORM_TAIL_VALUES, "qmvnorm", []); // generated: option-keys.mjs
   p = naNumber(p); // generated: na-normalize.mjs

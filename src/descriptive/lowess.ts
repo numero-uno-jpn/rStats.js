@@ -94,6 +94,9 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
   const rw = new Array<number>(n).fill(1);
   const res = new Array<number>(n).fill(0);
   const w = new Array<number>(n).fill(0);
+  // the largest |y| that each fit was formed from (of both ends for an interpolated point)
+  const size = new Array<number>(n).fill(0);
+  let windowSize = 0;
 
   /** The local fit at xv from the window [nleft, nright]; undefined when every weight is 0 */
   const fitAt = (xv: number, nleft: number, nright: number, robust: boolean): number | undefined => {
@@ -111,6 +114,8 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
       } else if (xs[j]! > xv) break;
     }
     const nrt = j - 1;
+    windowSize = 0;
+    for (let k = nleft; k <= nrt; k++) if (w[k] !== 0) windowSize = Math.max(windowSize, Math.abs(ys[k]!));
     if (a <= 0) return undefined;
     for (let k = nleft; k <= nrt; k++) w[k] = w[k]! / a;
     if (h > 0) {
@@ -131,7 +136,6 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
     return s;
   };
 
-  const yScale = ys.reduce((m, v) => (Number.isFinite(v) ? Math.max(m, Math.abs(v)) : m), 0);
   for (let it = 0; it <= iter; it++) {
     let nleft = 0, nright = ns - 1, last = -1, i = 0;
     for (;;) {
@@ -141,6 +145,7 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
         nright++;
       }
       fit[i] = fitAt(xs[i]!, nleft, nright, it > 0) ?? ys[i]!;
+      size[i] = windowSize;
       // (the interpolation and the cut on the x given, not the centred ones: x - cx + delta rounds otherwise than x +
       // delta, which moved the next fit to another point of the grid: 0.1 + 0.1 holds 0.2, -4.9 + 0.1 does not hold
       // -4.8; 1.47.0, UNRESOLVED-smooth-2 of the 1.35.1 check, experiments/w147/w3/07-lowess-ties.R)
@@ -149,6 +154,7 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
         for (let j = last + 1; j < i; j++) {
           const alpha = (xSorted[j]! - xSorted[last]!) / den;
           fit[j] = alpha * fit[i]! + (1 - alpha) * fit[last]!;
+          size[j] = Math.max(size[i]!, size[last]!);
         }
       }
       last = i;
@@ -157,6 +163,7 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
         if (xSorted[i]! > cut) break;
         if (xs[i] === xs[last]) {
           fit[i] = fit[last]!;
+          size[i] = size[last]!;
           last = i;
         }
       }
@@ -171,10 +178,11 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
     const cmad = 6 * median(ar);
     const far = ar.filter(Number.isFinite);
     if (cmad < 1e-7 * (far.reduce((s, t) => s + t, 0) / n)) break;
-    // an exact fit: every residual is rounding residue of the scale of y, which would only decide the robustness
-    // weights by chance (three points with f = 1 lost the point at 4.807, 1.34.1's fuzz135-descdist; R loses it at
-    // iter 3, D1024). R's rule above is relative to the residuals themselves and does not stop there
-    if (far.length === n && maxOf(far) <= 1024 * Number.EPSILON * yScale) break;
+    // The fit goes through half of the points or more: their residuals are rounding residue of the y values that the
+    // fits were formed from, which would decide the robustness weights by chance (three points with f = 1 lost the
+    // point at 4.807, 1.34.1's fuzz135-descdist; R loses it at iter 3, D1024; with a small f the fit jumped with the
+    // unit of x, 1.49.2). The median is then 0, where R's rule above stops
+    if (median(ar.map((t, k) => (t <= 1024 * Number.EPSILON * size[k]! ? 0 : t))) === 0) break;
     const c9 = 0.999 * cmad, c1 = 0.001 * cmad;
     for (let k = 0; k < n; k++) {
       const r = ar[k]!;

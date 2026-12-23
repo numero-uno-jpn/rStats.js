@@ -93,7 +93,7 @@ export interface KappaOptions {
  * @category Linear algebra
  */
 export function kappa(z: MatrixInput, options: KappaOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kappa", ["exact: ...","method","exact"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kappa", ["exact: ...","method","exact"]); // generated: option-keys.mjs
   checkOptions(options, KAPPA_KEYS, "kappa"); // generated: option-keys.mjs
   checkOptionChoice(options, "norm", KAPPA_NORM_VALUES, "kappa"); // generated: option-keys.mjs
   checkOptionChoice(options, "method", KAPPA_METHOD_VALUES, "kappa", []); // generated: option-keys.mjs
@@ -291,7 +291,7 @@ function asum(z: Float64Array): number {
  * @category Linear algebra
  */
 export function ginv(x: MatrixInput, options: { /** Relative threshold below which singular values are treated as zero. Default `sqrt(Number.EPSILON)`. */ tol?: number } = {}): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "ginv", ["tol","tol: ...","tol: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ginv", ["tol","tol: ...","tol: ..."]); // generated: option-keys.mjs
   checkOptions(options, GINV_KEYS, "ginv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const tol = options.tol ?? Math.sqrt(Number.EPSILON);

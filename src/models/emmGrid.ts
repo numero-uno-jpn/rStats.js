@@ -1187,7 +1187,7 @@ const isNumericColumn = (col: DataFrame[string]): boolean => {
  * @category Estimated marginal means
  */
 export function refGrid(fit: object, options: RefGridOptions = {}): EmmGrid {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "refGrid", ["covKeep","covReduce","biasAdjust"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "refGrid", ["covKeep","covReduce","biasAdjust"]); // generated: option-keys.mjs
   checkOptions(options, REF_GRID_KEYS, "refGrid"); // generated: option-keys.mjs
   checkOptionChoice(options, "wtNuis", REF_GRID_WT_NUIS_VALUES, "refGrid"); // generated: option-keys.mjs
   checkOptionChoice(options, "lmerDf", REF_GRID_LMER_DF_VALUES, "refGrid", []); // generated: option-keys.mjs

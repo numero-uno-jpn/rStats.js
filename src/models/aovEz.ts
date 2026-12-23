@@ -225,7 +225,7 @@ function anovaTable(rows: Row[], errorSS: ReadonlyMap<number, number>, es: AovEz
  * @category Linear models and ANOVA
  */
 export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "aovEz", ["id: ...","id","id: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "aovEz", ["id: ...","id","id: ..."]); // generated: option-keys.mjs
   checkOptions(options, AOV_EZ_KEYS, "aovEz"); // generated: option-keys.mjs
   const between = list(options.between);
   const within = list(options.within);

@@ -42,7 +42,7 @@ export type ModerationModel = LmFormulaResult | GlmFormulaResult;
  * @category Causal inference
  */
 export interface JohnsonNeymanOptions {
-  /** The predictor whose slope is examined. */
+  /** The predictor whose slope is examined: a numeric column, or the name of a coefficient (`log(M)`, `Trtreated`). */
   pred: string;
   /** The moderator. */
   modx: string;
@@ -84,7 +84,7 @@ export interface JohnsonNeymanResult extends DataUsageResult {
  * @category Causal inference
  */
 export interface SimSlopesOptions {
-  /** The predictor whose slope is examined. */
+  /** The predictor whose slope is examined: a numeric column, or the name of a coefficient (`log(M)`, `Trtreated`). */
   pred: string;
   /** The moderator. */
   modx: string;
@@ -148,6 +148,46 @@ interface Parts {
   warnings: string[];
 }
 
+type FitColumns = Pick<ReturnType<typeof fitColumns>, "parts" | "columnsOf" | "calls" | "offsets">;
+
+const isPlain = (part: ColumnPart, name: string): boolean => part.factor === undefined && part.name === part.variable && part.variable === name;
+
+/**
+ * The columns of a fit with one column of a call (`log(M)`, `scale(X)`) or of a factor (`Trtreated`, `factor(X)1`) in
+ * the place of a predictor of that name, and the data with its values: the slope is then the one in that column (for
+ * treatment contrasts the difference between its level and the reference level), the other columns of a factor at 0. An
+ * error where another term reads the same data, so that the column cannot change alone. The columns and data as they
+ * are when no coefficient has the name
+ */
+function columnAsPredictor(columns: ReturnType<typeof fitColumns>, info: FormulaModelInfo, data: DataFrame, rows: readonly number[], pred: string): { columns: FitColumns; data: DataFrame } {
+  const j = columns.parts.findIndex((q) => q.length === 1 && q[0]!.name === pred);
+  if (j < 0) return { columns, data };
+  const own = columns.parts[j]![0]!;
+  const reads = columns.columnsOf(own.variable);
+  const isOwn = (part: ColumnPart): boolean => part.variable === own.variable && part.index === own.index;
+  for (const q of columns.parts) {
+    const other = q.find((part) => !isOwn(part) && !(part.variable === own.variable && part.factor !== undefined) && columns.columnsOf(part.variable).some((c) => reads.includes(c)));
+    if (other !== undefined) throw new RangeError(`the slope of '${pred}' depends on '${reads.join("', '")}' itself through the term '${q.map((part) => part.name).join(":")}': the model has no single slope`);
+    if (q.some((part) => part.variable === own.variable && part.factor?.indicators === true)) {
+      throw new RangeError(`the term '${q.map((part) => part.name).join(":")}' has a column for every level: the coefficient of '${pred}' is no difference between levels (fit the model with an intercept and the main effects)`);
+    }
+  }
+  if ([...columns.offsets.flatMap(columns.columnsOf), info.offsetColumn].some((c) => c !== undefined && reads.includes(c))) {
+    throw new RangeError(`the model has an offset of '${reads.join("', '")}': the coefficient of '${pred}' is not the slope`);
+  }
+  const values: number[] = [];
+  rows.forEach((r, i) => { values[r] = columns.x[i]![j]!; });
+  return {
+    data: { ...data, [pred]: values },
+    columns: {
+      parts: columns.parts.map((q) => q.map((part) => (isOwn(part) ? { variable: pred, name: pred, index: 0 } : part))),
+      columnsOf: (variable) => (variable === pred ? [pred] : columns.columnsOf(variable)),
+      calls: new Map([...columns.calls].filter(([name]) => name !== own.variable)),
+      offsets: columns.offsets,
+    },
+  };
+}
+
 /** The coefficients and covariances of the predictor and the interaction, and the moderator's values on the model's rows */
 function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, modx: string, robust: false | "HC3"): Parts {
   if (typeof pred !== "string" || typeof modx !== "string") throw new TypeError("'pred' and 'modx' are required");
@@ -168,10 +208,13 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
   const positive = allRows.map((_, i) => prior === undefined || prior[i]! > 0);
   const rows = allRows.filter((_, i) => positive[i]);
   const weights = prior === undefined ? undefined : Array.from(prior).filter((_, i) => positive[i]);
-  const columns = fitColumns(info, data, allRows);
+  const fitted = fitColumns(info, data, allRows);
+  let columns: FitColumns = fitted;
+  // (pred is a column of the data, or the name of a coefficient of a call or a factor)
+  if (fitted.calls.has(pred) || !fitted.parts.some((q) => q.length === 1 && isPlain(q[0]!, pred))) ({ columns, data } = columnAsPredictor(fitted, info, data, allRows, pred));
   // the columns by the variables of their parts (a name does not tell: "G2" is a column or a level of G)
   const find = (...variables: string[]): number =>
-    columns.parts.findIndex((q) => q.length === variables.length && q.every((part) => part.factor === undefined && part.name === part.variable && variables.includes(part.variable)));
+    columns.parts.findIndex((q) => q.length === variables.length && q.every((part) => variables.some((v) => isPlain(part, v))));
   const j1 = find(pred), j3 = find(pred, modx);
   if (j1 < 0 || j3 < 0) throw new RangeError(`the model has no coefficients '${pred}' and '${pred}:${modx}'`);
   const hc = robust === "HC3" ? unreported(() => vcovHC(fit, { type: "HC3" })) : undefined;
@@ -236,7 +279,7 @@ function parts(fn: string, fit: ModerationModel, data: DataFrame, pred: string, 
  * that its calls read held as {@link heldAt} holds them. An error when the column is no line in pred: the predictor
  * then has no single slope
  */
-function slopeOfColumn(info: FormulaModelInfo, columns: ReturnType<typeof fitColumns>, data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, parts: readonly ColumnPart[], pred: string, modx: string, x: readonly number[]): (w: number) => number {
+function slopeOfColumn(info: FormulaModelInfo, columns: FitColumns, data: DataFrame, rows: readonly number[], weights: readonly number[] | undefined, parts: readonly ColumnPart[], pred: string, modx: string, x: readonly number[]): (w: number) => number {
   const label = parts.map((part) => part.name).join(":");
   const held: Record<string, unknown> = {};
   for (const name of new Set(parts.flatMap((part) => columns.columnsOf(part.variable)))) {

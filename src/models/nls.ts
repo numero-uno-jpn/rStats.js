@@ -1169,7 +1169,7 @@ export function nlsVcov(fit: NlsResult): number[][] {
  * @category Regression
  */
 export function nlsPredict(fit: NlsResult, options: NlsPredictOptions): number[] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "nlsPredict", ["newdata: ...","newdata: ...","newdata: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "nlsPredict", ["newdata: ...","newdata: ...","newdata: ..."]); // generated: option-keys.mjs
   checkOptions(options, NLS_PREDICT_KEYS, "nlsPredict"); // generated: option-keys.mjs
   const data = options.newdata;
   const lengths = Object.values(data).map(col => col.length);
@@ -1463,7 +1463,7 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
  * @category Regression
  */
 export function nlsConfint(fit: NlsResult, options: NlsConfintOptions = {}): NlsConfintResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "nlsConfint", ["level","method","method: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "nlsConfint", ["level","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, NLS_CONFINT_KEYS, "nlsConfint"); // generated: option-keys.mjs
   const method = options.method ?? "profile", level = options.level ?? 0.95;
   if (!(level > 0 && level < 1) || !Number.isFinite(level)) throw new RangeError("level must be between 0 and 1");

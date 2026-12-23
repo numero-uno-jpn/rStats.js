@@ -64,7 +64,7 @@ export interface NormOptions {
  * @category Linear algebra
  */
 export function norm(x: MatrixInput, options: NormOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "norm", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "norm", ["type: ...","type","type: ..."]); // generated: option-keys.mjs
   checkOptions(options, NORM_KEYS, "norm"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const m = toMat(x);

@@ -307,7 +307,7 @@ export function emmPlotData(grid: EmmGrid, options: EmmPlotDataOptions = {}): {
     warnings: string[];
   };
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "emmPlotData", ["level","type","comparisons"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "emmPlotData", ["level","type","comparisons"]); // generated: option-keys.mjs
   checkOptions(options, EMM_PLOT_DATA_KEYS, "emmPlotData"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", EMM_PLOT_DATA_TYPE_VALUES, "emmPlotData", []); // generated: option-keys.mjs
   if (!isEmmGrid(grid)) throw new TypeError("emmPlotData: the first argument must be a grid from emmeans");

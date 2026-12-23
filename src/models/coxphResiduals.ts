@@ -94,7 +94,7 @@ const compareLabels = (a: GroupLabel, b: GroupLabel): number => {
  * @category Survival analysis
  */
 export function coxphResiduals(fit: CoxphResult, options: CoxphResidualsOptions): number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "coxphResiduals", ["type: ...","type","weighted"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "coxphResiduals", ["type: ...","type","weighted"]); // generated: option-keys.mjs
   checkOptions(options, COXPH_RESIDUALS_KEYS, "coxphResiduals"); // generated: option-keys.mjs
   options = naLabelOptions(options, ["collapse"]); // generated: na-normalize.mjs
   const rows = coxphResidualsRows(fit, options);

@@ -202,7 +202,7 @@ export function dist(
   x: readonly unknown[] | readonly (readonly unknown[])[] | Record<string, ArrayLike<unknown>>,
   options: DistOptions = {},
 ): DistResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "dist", ["p","method","diag"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dist", ["p","method","diag"]); // generated: option-keys.mjs
   checkOptions(options, DIST_KEYS, "dist"); // generated: option-keys.mjs
   x = naLabels(x); // generated: na-normalize.mjs
   const method = methodName(options.method ?? "euclidean");
@@ -239,7 +239,7 @@ export function asDist(
   x: DistResult | readonly (readonly number[])[],
   options: AsDistOptions = {},
 ): DistResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "asDist", ["labels: ...","labels: ...","diag"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "asDist", ["labels: ...","labels: ...","diag"]); // generated: option-keys.mjs
   checkOptions(options, AS_DIST_KEYS, "asDist"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   if (isDistObject(x)) return x;

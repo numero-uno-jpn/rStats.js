@@ -1,0 +1,6 @@
+- Solved quantities of power.*.test and pwr.* (adds to D0125, D1631): where the power at R's root misses the one asked for by more than 0.5% of min(power, 1 - power), rStats.js goes on to the root; else R's root to the bit. R stops at the absolute tolerance of uniroot. A `tol` given is kept.
+- ckmeans over a range of k: values of weight 0 are left out; Ckmeans.1d.dp counts them in the BIC and in the number of distinct values (R not run in this block). One k given: unchanged.
+- lowess: where the median residual is rounding of the y values, the robustness iterations stop; R's rule is relative to the residuals (extends D1024).
+- smooth.roc, var(roc): an error for inner points on one line; pROC compares rounded sums (R not run).
+- pf with df1 above 1e20 and df2 much smaller: the chi-squared limit (R not run).
+- powerStratify (powerSurvEpi's powerStratify): the tolerance of the sum of the proportions is max(0.01, 0.005 S).

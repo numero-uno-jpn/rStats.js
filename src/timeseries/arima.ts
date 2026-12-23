@@ -653,7 +653,7 @@ function regressorsIdentified(xreg: readonly (readonly number[])[], observed: re
  * @category Time series
  */
 export function arima(xIn: readonly number[], options: ArimaOptions = {}): ArimaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "arima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "arima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
   checkOptions(options, ARIMA_KEYS, "arima"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "seasonal"), ARIMA_SEASONAL_KEYS, "arima", "seasonal"); // generated: option-keys.mjs
   checkOptionChoice(options, "hessian", ARIMA_HESSIAN_VALUES, "arima"); // generated: option-keys.mjs

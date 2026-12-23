@@ -399,7 +399,7 @@ export interface CochranQTestOptions {
  * @category Hypothesis tests
  */
 export function cochranQTest(y: readonly (readonly (number | string | boolean | null)[])[], options: CochranQTestOptions = {}): ChisqStatTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, COCHRAN_QTEST_KEYS, "cochranQTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   y = naLabels(y); // generated: na-normalize.mjs
