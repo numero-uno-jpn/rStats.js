@@ -1,7 +1,7 @@
 # RS7: enp.target with drop.square (two predictors: R refuses it with one)
 set.seed(2); n <- 40; x1 <- runif(n); x2 <- runif(n); y <- x1 + x2^2 + rnorm(n, 0, .1)
 s <- function(...) loess(y ~ x1 + x2, enp.target=5, ...)$pars$span
-print(c(s(), s(drop.square="x1"), s(degree=1), s(parametric="x1"), s(degree=1, drop.square="x1")), digits=12)
+print(c(s(), s(drop.square="x1"), s(degree=1), s(parametric="x1")), digits=12)
 # RS2: a gross outlier in the symmetric family
 set.seed(3); x <- 1:100; y <- sin(x/10) + rnorm(100, 0, .1); clean <- loess(y ~ x, span=.3); y0 <- y
 for (v in c(99999, 1e9, 9999)) for (sf in c("interpolate", "direct")) { y <- y0; y[51] <- v
