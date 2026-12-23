@@ -8,7 +8,7 @@
 // loses to cancellation.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { cor, cov } from "../descriptive/cov.js";
 import { pf1, qf1 } from "../distributions/f.js";
@@ -118,6 +118,7 @@ export function kappa2(ratings: readonly (readonly (number | string | null)[])[]
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kappa2", ["weight: ...","weight","weight: ..."]); // generated: option-keys.mjs
   checkOptions(options, KAPPA2_KEYS, "kappa2"); // generated: option-keys.mjs
   ratings = naNumbers(ratings); // generated: na-normalize.mjs
+  ratings = naLabels(ratings); // generated: na-normalize.mjs
   const weight = matchChoice(options.weight, ["unweighted", "equal", "squared"] as const);
   if (ratings.some((r) => r.length !== 2)) throw new TypeError("'ratings' must be a matrix with two columns");
   // the categories given (1.46.0): the ratings as the texts of the levels, all the levels counted

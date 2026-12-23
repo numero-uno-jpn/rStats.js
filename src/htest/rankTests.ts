@@ -20,7 +20,7 @@
 import { checkSample, checkBlocks } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { rankAndTies } from "../internal/sortNumbers.js";
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -117,6 +117,7 @@ export function kruskalTest(x: Sample | readonly Sample[] | string, g?: readonly
   checkOptions(options, KRUSKAL_TEST_KEYS, "kruskalTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", KRUSKAL_TEST_NA_ACTION_VALUES, "kruskalTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   if (typeof x === "string") {
     const { value: d, usage } = testFormulaData(x, g as DataFrame, options.naAction, "kruskalTest", () => kSampleData(x as string, g as DataFrame));
     return attachUsage(kruskalTest(d.values, d.group.codes), usage);
@@ -265,6 +266,8 @@ export function pageTest(
   checkOptionChoice(maybeOptions, "alternative", PAGE_TEST_ALTERNATIVE_VALUES, "pageTest"); // generated: option-keys.mjs
   checkOptionChoice(maybeOptions, "naAction", PAGE_TEST_NA_ACTION_VALUES, "pageTest", []); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  groupsOrOptions = naLabels(groupsOrOptions); // generated: na-normalize.mjs
+  blocks = naLabels(blocks); // generated: na-normalize.mjs
   let matrix: number[][];
   let options: PageTestOptions;
   // (dataUsage, 1.46.0: the blocks, and for the formula form the rows of the data)
@@ -399,6 +402,7 @@ export function cochranQTest(y: readonly (readonly (number | string | boolean | 
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, COCHRAN_QTEST_KEYS, "cochranQTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  y = naLabels(y); // generated: na-normalize.mjs
   // the responses coded 0/1 by the levels given (1.46.0), on all the cells together
   checkLevelsKeys(options.levels, ["y"], "cochranQTest");
   if (options.levels?.y !== undefined) {
@@ -568,6 +572,7 @@ export function flignerTest(x: Sample | readonly Sample[] | string, g?: readonly
   checkOptions(options, FLIGNER_TEST_KEYS, "flignerTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", FLIGNER_TEST_NA_ACTION_VALUES, "flignerTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   if (typeof x === "string") {
     const { value: d, usage } = testFormulaData(x, g as DataFrame, options.naAction, "flignerTest", () => kSampleData(x as string, g as DataFrame));
     return attachUsage(flignerTest(d.values, d.group.codes), usage);

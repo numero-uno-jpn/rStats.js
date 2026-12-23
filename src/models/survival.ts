@@ -9,7 +9,7 @@
 
 // generated: na-normalize.mjs (import)
 import { checkColumnLengths, formulaWords } from "../internal/frameLengths.js";
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
 import type { GroupLabel } from "../htest/groups.js";
@@ -325,6 +325,8 @@ export function survdiff(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "survdiff", ["rho","rho: ...","rho: ..."]); // generated: option-keys.mjs
   checkOptions(options, SURVDIFF_KEYS, "survdiff"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  group = naLabels(group); // generated: na-normalize.mjs
   const { rho = 0 } = options;
   if (!Number.isFinite(rho)) throw new RangeError("'rho' must be a finite number");
   const { obs, labels, keep } = prepare(time, status, group, options.levels);
@@ -496,6 +498,8 @@ export function survfit(time: readonly number[] | string | CoxphFormulaResult, s
   checkOptionChoice(options, "naAction", SURVFIT_NA_ACTION_VALUES, "survfit", []); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
   options = naOptions(options, ["start", "weights"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["id", "group"]); // generated: na-normalize.mjs
   if (typeof time === "object" && !Array.isArray(time)) {
     return reported("survfit", unreported(() => survfitCoxph(time as CoxphFormulaResult, (status ?? {}) as SurvfitCoxphFitOptions)), time);
   }

@@ -19,7 +19,7 @@
 
 // generated: na-normalize.mjs (import)
 import { rankAndTies } from "../internal/sortNumbers.js";
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naLabels } from "../internal/missing.js";
 import { qnorm, pnorm } from "../distributions/normal.js";
 import { qt } from "../distributions/t.js";
 import { rank } from "../internal/summary.js";
@@ -232,6 +232,7 @@ export function williamsTest(x: Sample, g: readonly GroupLabel[], options: Willi
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "williamsTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, WILLIAMS_TEST_KEYS, "williamsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const alternative = matchChoice(options.alternative, ["greater", "less"] as const);
   if (Array.from(x).some((v) => v === Infinity || v === -Infinity)) throw new RangeError("infinite values are not allowed");
   // (the doses in the order of levels.g, the first the control, 1.46.0)
@@ -340,6 +341,7 @@ export function shirleyWilliamsTest(x: Sample, g: readonly GroupLabel[], options
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "shirleyWilliamsTest", ["nperm","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, SHIRLEY_WILLIAMS_TEST_KEYS, "shirleyWilliamsTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   let alternative = matchAlternative(options.alternative);
   let method = matchChoice(options.method, ["look-up", "boot"] as const);
   // 1.44.3 (V6): null is R's NA (NaN, rejected below), not the default; undefined is the default

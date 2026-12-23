@@ -7,7 +7,7 @@
 // Kaplan-Meier censoring estimates are delegated to the verified survfit implementation.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import { zeros } from "../internal/denseHelpers.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -186,6 +186,8 @@ export function cuminc(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "cuminc", ["rho","cencode","group: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUMINC_KEYS, "cuminc"); // generated: option-keys.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["group", "strata"]); // generated: na-normalize.mjs
   validateVectorLengths(time, status, options);
   const { strata, rho = 0, cencode = 0 } = options;
   // the groups and the status values in the order of the levels given (1.46.0): their texts, NaN missing
@@ -593,6 +595,8 @@ export function crr(
   time = naNumbers(time); // generated: na-normalize.mjs
   cov1 = naNumbers(cov1); // generated: na-normalize.mjs
   options = naOptions(options, ["cov2", "init"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["cengroup"]); // generated: na-normalize.mjs
   const { cov2, tf, failcode = 1, cencode = 0, gtol = 1e-6, maxiter = 10, init, variance = true,
     confLevel = 0.95, names, cengroup } = options;
   if (cengroup !== undefined && (!Array.isArray(cengroup) || cengroup.length !== time.length)) {

@@ -18,7 +18,7 @@
 // test).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import { cholSolveLdl as cholSolve } from "../internal/denseHelpers.js";
 
 export { cholSolve };
@@ -963,6 +963,9 @@ export function coxph(
   x = naOptions(x, ["init"]); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["start", "weights", "init", "nocenter"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  x = naLabelOptions(x, ["id"]); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["id", "strata", "cluster"]); // generated: na-normalize.mjs
   if (typeof time === "string") return coxphFormula(time, status as DataFrame, (x ?? {}) as CoxphFormulaOptions);
   // Surv()'s codings 0/1, 1/2 and logical, also with start (counting process): 1/2 data took 1 as the event (1.45.1),
   // or the levels given (1.46.0)

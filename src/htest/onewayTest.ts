@@ -8,7 +8,7 @@
 
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { pf1 } from "../distributions/f.js";
 import { groupMoments, ldexpWide } from "../internal/summary.js";
 import { swilkOneMinusW, swilkPValueFromOneMinusW } from "./core/shapiro.js";
@@ -100,6 +100,7 @@ export function onewayTest(
   checkOptions(options, ONEWAY_TEST_KEYS, "onewayTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", ONEWAY_TEST_NA_ACTION_VALUES, "onewayTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   g = plainArrays(g);
   if (typeof x === "string") {
     const { value: d, usage } = testFormulaData(x, g as DataFrame, options.naAction, "onewayTest", () => onewayData(x as string, g as DataFrame));

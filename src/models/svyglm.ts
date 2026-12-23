@@ -4,7 +4,7 @@
 // "Complex Surveys: A Guide to Analysis Using R", chapter 5. Written for rStats.js (no ported code).
 // generated: na-normalize.mjs (import)
 import { makeFamily } from "./glmFamily.js";
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { binomialLevels, glm, type GlmOptions, type GlmResult } from "./glm.js";
 import { vcovHC } from "./sandwich.js";
 import { pt } from "../distributions/t.js";
@@ -121,6 +121,7 @@ export function svyglm(x: MatrixInput | Sample, y: Sample | readonly (number | s
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
+  y = naLabels(y); // generated: na-normalize.mjs
   const coded = binomialLevels(y, options, "svyglm");
   options = coded.options;
   const { weights, family, link, epsilon, maxit } = options;

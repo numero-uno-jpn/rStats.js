@@ -2,7 +2,7 @@
 // estimand, M, caliper, ties = FALSE, replace = FALSE): the behaviour and the choices are in oracle/match-behaviour.md.
 // Written for rStats.js from the package's documentation and its published output (no ported code).
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { unifRand } from "../random/rng.js";
 import { ldexp, ldexpAll } from "../internal/summary.js";
 import { rescaled } from "./scale.js";
@@ -123,6 +123,7 @@ export function match(tr: readonly (number | string | boolean | null)[], x: read
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "match", ["M","estimand","estimand: ..."]); // generated: option-keys.mjs
   checkOptions(options, MATCH_KEYS, "match"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
+  tr = naLabels(tr); // generated: na-normalize.mjs
   // the treatment coded 0/1 by the levels given (1.46.0; a missing value is then NaN, R's NA)
   checkLevelsKeys(options.levels, ["tr"], "match");
   tr = binaryLevels(tr, options.levels, { fn: "match", name: "tr" }) ?? tr;

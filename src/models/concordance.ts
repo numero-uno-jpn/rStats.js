@@ -9,7 +9,7 @@
 
 // generated: na-normalize.mjs (import)
 import { mergeTiedTimes } from "./tiedTimes.js";
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import type { GroupLabel } from "../htest/groups.js";
 import { eventStatus } from "../internal/eventCode.js";
 import type { CoxphResult } from "./coxph.js";
@@ -104,6 +104,9 @@ export function concordance(
   status = naOptions(status, ["weights"]); // generated: na-normalize.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
+  status = naLabelOptions(status, ["strata"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["strata"]); // generated: na-normalize.mjs
   let t: readonly number[];
   let s: number[];
   let score: readonly number[];

@@ -16,7 +16,7 @@
 // (found from R's output at implementation time: all four statistics agree, the "censored after events" convention
 // of Decisions 23 did not).
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naLabels, naLabelOptions } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm, dnorm } from "../distributions/normal.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";
@@ -613,6 +613,8 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
   checkOptions(options, FREE1WAY_KEYS, "free1way"); // generated: option-keys.mjs
   yIn = naNumbers(yIn); // generated: na-normalize.mjs
   options = naOptions(options, ["weights", "mu"]); // generated: na-normalize.mjs
+  groups = naLabels(groups); // generated: na-normalize.mjs
+  options = naLabelOptions(options, ["blocks"]); // generated: na-normalize.mjs
   let y: readonly number[] = yIn;
   const n = y.length;
   if (groups.length !== n) throw new RangeError("'y' and 'groups' must have the same length");

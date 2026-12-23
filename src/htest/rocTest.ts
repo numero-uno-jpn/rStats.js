@@ -14,7 +14,7 @@
 //   (ciAuc) or the standard deviation of the differences (rocTest).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { quantile } from "../descriptive/quantile.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -472,6 +472,7 @@ export function rocTest(
   b = naNumbers(b); // generated: na-normalize.mjs
   c = naNumbers(c); // generated: na-normalize.mjs
   d = naOptions(d, ["partialAuc"]); // generated: na-normalize.mjs
+  a = naLabels(a); // generated: na-normalize.mjs
   let options: RocTestOptions;
   const w = new Warnings();
   let r1: RocResult;

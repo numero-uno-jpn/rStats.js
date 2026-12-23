@@ -5,7 +5,7 @@
 // read.
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf } from "../distributions/f.js";
 import { pnorm } from "../distributions/normal.js";
@@ -339,6 +339,7 @@ export function jarqueBeraTest(x: readonly number[]): TseriesTest {
 export function runsTest(x: readonly (boolean | number | string)[], options: { /** Alternative hypothesis: `"two.sided"` (default), `"less"`, or `"greater"`. */ alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "runsTest", ["alternative: ...","alternative","alternative: ..."]); // generated: option-keys.mjs
   checkOptions(options, RUNS_TEST_KEYS, "runsTest"); // generated: option-keys.mjs
+  x = naLabels(x); // generated: na-normalize.mjs
   // (tseries' error for missing values; experiments/fuzz1351-timeseries-urtest.json)
   if (x.some((v) => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v)))) throw new RangeError("NAs in x");
   const levels = [...new Set(x)];

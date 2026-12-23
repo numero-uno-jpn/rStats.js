@@ -15,7 +15,7 @@
 //   (1 - prevalence)/(cost prevalence) as Zweig and Campbell, Clin Chem 39, 1993).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { parseFormula, termsOf } from "../models/formula.js";
 import { modelFrame, type DataFrame } from "../models/modelFrame.js";
@@ -465,6 +465,7 @@ export function roc(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "roc", ["levels: ...","direction","naRm"]); // generated: option-keys.mjs
   checkOptions(options, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  x = naLabels(x); // generated: na-normalize.mjs
   if (typeof x === "string") {
     const f = x;
     // (dataUsage, 1.46.0: the rows of the data; those the curve leaves out of the frame's rows, mapped back)

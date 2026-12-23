@@ -8,7 +8,7 @@
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { pt1 } from "../distributions/t.js";
@@ -756,6 +756,7 @@ export function glm(x: string | MatrixInput | Sample, y: DataFrame | Sample | Ma
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["start", "weights", "offset"]); // generated: na-normalize.mjs
+  y = naLabels(y); // generated: na-normalize.mjs
   if (typeof x === "string") return glmFormula(x, y as DataFrame, options as GlmFormulaOptions);
   ({ y, options } = binomialLevels(y as Sample, options as GlmOptions, "glm"));
   // naAction as the formula form (R's glm(y ~ X) with a matrix X takes na.action; 1.43.0 review: it was ignored):

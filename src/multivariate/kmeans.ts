@@ -1,7 +1,7 @@
 // K-means clustering: batch Lloyd/Forgy, online MacQueen, and point-transfer Hartigan-Wong.
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naVectorized } from "../internal/missing.js";
+import { naVectorized, naLabels } from "../internal/missing.js";
 import { sampleInt } from "../random/sample.js";
 import { reported } from "../internal/warnings.js";
 import { checkArgNotNaN } from "../internal/optionalArgs.js";
@@ -290,6 +290,7 @@ export function kmeans(
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kmeans", ["iterMax","algorithm","algorithm: ..."]); // generated: option-keys.mjs
   checkOptions(options, KMEANS_KEYS, "kmeans"); // generated: option-keys.mjs
   centersInput = naVectorized(centersInput); // generated: na-normalize.mjs
+  x = naLabels(x); // generated: na-normalize.mjs
   const data = readData(plainArrays(x));
   const rows = data.rows, n = rows.length, p = rows[0]?.length ?? 0;
   if (n < 1 || p < 1 || rows.some((r) => r.length !== p)) throw new RangeError("x must be a non-empty matrix");

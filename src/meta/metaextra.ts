@@ -5,7 +5,7 @@
 
 // generated: na-normalize.mjs (import)
 import { requireKind } from "../models/fitKind.js";
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
@@ -148,6 +148,7 @@ export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | n
   checkOptionChoice(options, "methodTau", META_SUBGROUP_METHOD_TAU_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   checkOptionChoice(options, "methodRandomCi", META_SUBGROUP_METHOD_RANDOM_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
   checkOptionChoice(options, "methodTauCi", META_SUBGROUP_METHOD_TAU_CI_VALUES, "metaSubgroup"); // generated: option-keys.mjs
+  subgroup = naLabels(subgroup); // generated: na-normalize.mjs
   if (subgroup.length !== overall.TE.length) throw new RangeError("metaSubgroup: one subgroup per study");
   // a missing label is no category of its own
   if (subgroup.some((g) => g === null || g === undefined || (typeof g === "number" && Number.isNaN(g)))) {

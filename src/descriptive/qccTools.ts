@@ -5,7 +5,7 @@
 // no source of R or of a package was read). Written for rStats.js.
 import { plainArrays } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ptukey, qtukey } from "../distributions/tukey.js";
 import { pchisq, qchisq } from "../distributions/chisq.js";
@@ -638,6 +638,7 @@ export interface QccGroupsResult {
  */
 export function qccGroups(data: readonly number[], sample: readonly (number | string)[]): QccGroupsResult {
   data = naNumbers(data); // generated: na-normalize.mjs
+  sample = naLabels(sample); // generated: na-normalize.mjs
   sample = plainArrays(sample);
   if (data.length !== sample.length) throw new RangeError("data and sample must have the same length");
   // a missing label (null, undefined or NaN) leaves its row out, as R's NA label (experiments/levels146/09-fixes/
@@ -711,6 +712,7 @@ const D4 = [3.267, 2.574, 2.282, 2.114, 2.004, 1.924, 1.864, 1.816, 1.777];
  */
 export function medianChart(values: readonly number[], groups: readonly (string | number)[]): MedianChartResult {
   values = naNumbers(values); // generated: na-normalize.mjs
+  groups = naLabels(groups); // generated: na-normalize.mjs
   if (values.length !== groups.length) throw new RangeError("values and groups must have the same length");
   // a row without a group label (null, undefined, NaN) is left out, as qccGroups does (D1494)
   const labels = Array.from(groups as readonly (string | number | null | undefined)[],

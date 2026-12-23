@@ -8,6 +8,8 @@
 // aggregate's grouping columns hold the labels of each group's first row, which for numbers may differ from the
 // level's value.
 
+// generated: na-normalize.mjs (import)
+import { naLabels } from "../internal/missing.js";
 import { float64Column, plainArrays } from "../internal/typed.js";
 import { reportWarnings } from "../internal/warnings.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
@@ -82,7 +84,8 @@ function factorOf(name: string, labels: GroupingLabels, given?: unknown, fn = ""
     // (no dataUsage here: aggregate's result is a data frame, which has none; the row is left out of every cell, as R)
     return { levels: [...(given as GroupingLevel[])], codes: Array.from(labels as ArrayLike<unknown>, (v) => { const t = levelKey(v); return t == null ? -1 : (pos.get(t) ?? -1); }) };
   }
-  const vals = numberLevels(labels as ArrayLike<Label>); // numbers by their text; -0 is the label 0
+  // numbers by their text, -0 the label 0; "" among numbers missing (naLabels, 1.49.2)
+  const vals = numberLevels(naLabels(labels) as ArrayLike<Label>);
   const kinds = new Set(vals.filter((v) => !isMissing(v)).map((v) => typeof v));
   if (kinds.size > 1) throw new TypeError(`${name} mixes ${[...kinds].join(" and ")} labels`);
   const kind = [...kinds][0];
@@ -211,6 +214,7 @@ export interface TapplyResult<R> {
 export function tapply<T, R>(x: readonly T[] | Float64Array, index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options: TapplyOptions = {}): TapplyResult<R> {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "tapply", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, TAPPLY_KEYS, "tapply"); // generated: option-keys.mjs
+  index = naLabels(index); // generated: na-normalize.mjs
   const xs = Array.from(x as ArrayLike<T>);
   const lists = labelLists(index);
   const g = groupingOf(lists, factorNames(lists.length, "index"), xs.length, options.levels, "tapply");
@@ -294,6 +298,7 @@ export function split<T>(
 ): Map<string, T[] | number[] | DataFrame> {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "split", ["drop: ...","sep","drop"]); // generated: option-keys.mjs
   checkOptions(options, SPLIT_KEYS, "split"); // generated: option-keys.mjs
+  f = naLabels(f); // generated: na-normalize.mjs
   const sep = options.sep ?? ".";
   x = float64Column(x);
   f = plainArrays(f);
@@ -356,7 +361,7 @@ function labelColumn(data: DataFrame, name: string): GroupingLabels {
   const col = float64Column(Object.prototype.hasOwnProperty.call(data, name) ? data[name] : undefined);
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
   if (!isLabelArray(col)) throw new TypeError(`column '${name}' must be an array`);
-  return col;
+  return naLabels(col);
 }
 
 /**

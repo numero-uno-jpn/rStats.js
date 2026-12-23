@@ -5,7 +5,7 @@
 // Written for rStats.js from oracle/rm-tests-behaviour.md (no ported code; car's source was not read).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { ldexpAll, mean, scaleToUnit } from "../internal/summary.js";
 import { onewayTable } from "./aov.js";
 import { labelledGroups, median, toGroups, type GroupLabel } from "./groups.js";
@@ -69,6 +69,7 @@ export function leveneTest(y: Sample, g: readonly GroupLabel[], options: LeveneT
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "leveneTest", ["center: ...","center","center: ..."]); // generated: option-keys.mjs
   checkOptions(options, LEVENE_TEST_KEYS, "leveneTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  g = naLabels(g); // generated: na-normalize.mjs
   const center = matchChoice(options.center ?? "median", ["median", "mean"] as const);
   const { groups, usage } = labelledGroups(y, g);
   if (groups.length < 2) throw new RangeError("contrasts can be applied only to factors with 2 or more levels");

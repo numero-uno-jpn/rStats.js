@@ -12,7 +12,7 @@
 // tied times it equals R's iid; with ties R mixes a by-time jump with a positional compensator and depends on the
 // data order within ties, which is not followed here.
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { pnorm, qnorm, pnorm1, qnorm1 } from "../distributions/normal.js";
 import { pbvnorm } from "../distributions/bvnorm.js";
@@ -1661,6 +1661,7 @@ export function survivalROC(time: readonly number[], status: readonly (number | 
   status = naNumbers(status); // generated: na-normalize.mjs
   marker = naNumbers(marker); // generated: na-normalize.mjs
   options = naOptions(options, ["cutValues"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
   if (options === null || typeof options !== "object") throw new TypeError("survivalROC: 'options' with 'predictTime' is required");
   // 1.44.3 (W5): a null method is an error (before: the default)
   rejectNullOptions(options, [], ["method"]);

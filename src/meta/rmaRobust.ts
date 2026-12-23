@@ -12,7 +12,7 @@ import { attachState, stateOf } from "../internal/fitState.js";
 // generated: na-normalize.mjs (import)
 import { requireKind } from "../models/fitKind.js";
 import { checkDroppedColumns, checkNewmods } from "../internal/newmods.js";
-import { naOptions } from "../internal/missing.js";
+import { naOptions, naLabels } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -118,6 +118,7 @@ function inv(A: number[][]): number[][] {
 export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (number | string)[], options: RobustRmaOptions = {}): RobustRmaResult {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "robustRma", ["adjust: ...","adjust: ...","adjust"]); // generated: option-keys.mjs
   checkOptions(options, ROBUST_RMA_KEYS, "robustRma"); // generated: option-keys.mjs
+  cluster = naLabels(cluster); // generated: na-normalize.mjs
   requireKind("robustRma", fit, "rma", "rma.mv");
   const cr2 = options.clubSandwich ?? false;
   const adjust = cr2 ? false : (options.adjust ?? true);

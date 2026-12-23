@@ -5,7 +5,7 @@
 // 2000, chapter 3). Written for rStats.js from the documentation and the published output (no ported code).
 // generated: na-normalize.mjs (import)
 import { ldexp } from "../internal/summary.js";
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import { eventStatusLevels } from "../internal/eventCode.js";
 import { checkLevelsKeys, type LevelsOption } from "../internal/levels.js";
 import { pchisq } from "../distributions/chisq.js";
@@ -192,6 +192,8 @@ export function clogit(y: readonly (number | string | boolean | null)[], x: read
     checkOptions(nestedOptions(options, "control"), CLOGIT_CONTROL_KEYS, "clogit", "control"); // generated: option-keys.mjs
     y = naNumbers(y); // generated: na-normalize.mjs
     x = naNumbers(x); // generated: na-normalize.mjs
+    y = naLabels(y); // generated: na-normalize.mjs
+    strata = naLabels(strata); // generated: na-normalize.mjs
   const { method = "exact", confLevel = 0.95, control = {} } = options;
   const { eps = 1e-9, iterMax = 20 } = control;
   if (y.length !== x.length || strata.length !== y.length) throw new RangeError("'y', 'x' and 'strata' must have the same length");

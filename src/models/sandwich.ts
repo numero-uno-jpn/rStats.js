@@ -28,7 +28,7 @@
 // (HC) or the cluster sums, and the sandwich V = n phi_s^2 A M A.
 
 // generated: na-normalize.mjs (import)
-import { naOptions } from "../internal/missing.js";
+import { naOptions, naLabelOptions } from "../internal/missing.js";
 import { eigen } from "../linalg/eigen.js";
 import { qrQty, qrQy, type QR } from "../linalg/qr.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
@@ -1067,6 +1067,7 @@ function scaledMeat(S: ScaledParts, Ms: number[][]): { mant: number[][]; exp: nu
 export function vcovCL(fit: RobustFit, options: VcovCLOptions = {}): VcovResult {
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "vcovCL", ["cluster: ...","type","cadjust"]); // generated: option-keys.mjs
   checkOptions(options, VCOV_CL_KEYS, "vcovCL"); // generated: option-keys.mjs
+  options = naLabelOptions(options, ["cluster"]); // generated: na-normalize.mjs
   checkFit(fit);
   const P = partsOf(fit, true);
   const n = P.X.length;

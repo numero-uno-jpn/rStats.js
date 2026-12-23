@@ -3,7 +3,7 @@
 // Klein & Moeschberger (2003) §4.5, Uno et al. (2014), and Tian, Zhao & Wei (2014).
 
 // generated: na-normalize.mjs (import)
-import { naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { crossprod } from "../linalg/basic.js";
 import { matMul } from "../linalg/ops.js";
@@ -371,6 +371,8 @@ export function rmst2(
   time = naNumbers(time); // generated: na-normalize.mjs
   status = naNumbers(status); // generated: na-normalize.mjs
   options = naOptions(options, ["covariates"]); // generated: na-normalize.mjs
+  status = naLabels(status); // generated: na-normalize.mjs
+  arm = naLabels(arm); // generated: na-normalize.mjs
   if (time.length !== status.length || time.length !== arm.length)
     throw new RangeError("'time', 'status' and 'arm' must have the same length");
   // the status and the arm coded 0/1 by the levels given (1.46.0)

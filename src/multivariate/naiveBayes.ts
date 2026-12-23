@@ -6,7 +6,7 @@
 // a level unseen in training, leaves its predictor out. These rules come from experiments (experiments/cluster138-log.md,
 // probe 4) and the package's documentation. Written for rStats.js (no ported code).
 // generated: na-normalize.mjs (import)
-import { naNumbers } from "../internal/missing.js";
+import { naNumbers, naLabels } from "../internal/missing.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { dnorm } from "../distributions/normal.js";
 import { mean as meanOf, standardDeviation } from "../internal/summary.js";
@@ -143,6 +143,7 @@ export function naiveBayes(a: string | DataFrame | readonly (readonly number[])[
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "naiveBayes", ["laplace","naAction","naAction: ..."]); // generated: option-keys.mjs
   checkOptions(options, NAIVE_BAYES_KEYS, "naiveBayes"); // generated: option-keys.mjs
   a = naNumbers(a); // generated: na-normalize.mjs
+  b = naLabels(b); // generated: na-normalize.mjs
   const { names, ...rest } = options;
   let cols: Record<string, ArrayLike<Cell>>;
   let yCol: ArrayLike<Cell>;
