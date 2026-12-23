@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { btm } from "../src/models/bradleyterry.js";
 import { multinom, tobit, tobitSummary } from "../src/entries/regression.js";
-import { polr, polrPredict } from "../src/models/polr.js";
+import { polr, polrConfint, polrPredict, polrSummary } from "../src/models/polr.js";
 
 describe("btm with random effects: contests without an outcome", () => {
   const players = ["a", "b", "c", "d", "e", "f"];
@@ -59,4 +59,22 @@ describe("polrPredict with factor() in the formula", () => {
     const got = polrPredict(fit, { newdata: { q: [0, 1] }, type: "probs" });
     expect(got).toEqual(polrPredict(f, { newdata: { g: ["0", "1"] }, type: "probs" }));
   });
+});
+
+describe("polr standard errors with a covariate of extreme size", () => {
+  const y = ["a", "a", "b", "b", "c", "a", "c", "c"];
+  const x = [0, 1, 2, 3, 4, 5, 6, 7];
+  const one = polr("y ~ x", { y, x });
+  const base = polrSummary(one).values;
+  for (const k of [1e-200, 1e200]) {
+    it(`scale with the unit of x (${k})`, () => {
+      const fit = polr("y ~ x", { y, x: x.map((v) => v * k) });
+      const got = polrSummary(fit).values;
+      expect((got[0]![1]! * k) / base[0]![1]!).toBeCloseTo(1, 5);
+      got.forEach((row, i) => expect(row[2]!).toBeCloseTo(base[i]![2]!, 5));
+      const wald = polrConfint(fit, { method: "wald" }).values[0]!;
+      const w1 = polrConfint(one, { method: "wald" }).values[0]!;
+      wald.forEach((v, i) => expect((v * k) / w1[i]!).toBeCloseTo(1, 5));
+    });
+  }
 });

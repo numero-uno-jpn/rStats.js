@@ -87,6 +87,8 @@ export interface PolrModel {
   offsetColumn?: string;
   /** Whether the offset was supplied separately from the formula. */
   externalOffset: boolean;
+  /** The standard errors (slopes then cut-points), kept where a variance over- or underflows. @internal */
+  stdError?: number[];
   /** Response column name. */
   response: string;
   /** Retained design matrix. */
@@ -861,6 +863,16 @@ function polrFit(formula: string, data: DataFrame, options: PolrOptions = {}): P
   };
   // Keep the covariance on the public result without exposing optimisation coordinates.
   result.polrCovariance = cov;
+  // a covariate near 1e200 or 1e-200: its variance (1e-400, 1e400) is not a double, the standard error is. It is then
+  // taken from the covariance in the scaled coordinates: of beta_j, sqrt(S_jj) / scale_j; of a cut-point, a' S a with
+  // a = (centre / scale, e_cut), both unit-free
+  if (cov.some((row, i) => !(row[i]! > 0 && row[i]! < Infinity))) {
+    result.model.stdError = cov.map((_, i) => {
+      if (i < p) return Math.sqrt(scaledCovariance[i]![i]!) / columnScales[i]!;
+      const a = scaledCovariance.map((_, l) => (l < p ? centre[l]! / columnScales[l]! : l === i ? 1 : 0));
+      return Math.sqrt(a.reduce((s, v, l) => s + v * a.reduce((t, u, m) => t + u * scaledCovariance[l]![m]!, 0), 0));
+    });
+  }
   // (the data and rows for emmeans, 1.25.0)
   attachFormulaInfo(result, formulaModelInfo(parsed, d, data, options.contrasts));
   return setFormulaState(reported("polr", result), d.formulaState);
@@ -999,7 +1011,7 @@ export function polrSummary(fit: PolrResult): PolrSummaryResult {
   const covariance = covarianceOf(fit);
   if (covariance === undefined) throw new TypeError("fit was not created by polr");
   const values = estimates.map((estimate, i) => {
-    const se = Math.sqrt(covariance[i]![i]!);
+    const se = fit.model.stdError?.[i] ?? Math.sqrt(covariance[i]![i]!);
     return [estimate, se, estimate / se];
   });
   return reported("polrSummary", { rows: names, columns: ["Value", "Std. Error", "t value"], values, warnings: fit.warnings }, fit);
@@ -1213,7 +1225,7 @@ export function polrConfint(fit: PolrResult, options: PolrConfintOptions = {}): 
   const warnings: string[] = [];
   const values = indices.map((index) => {
     const estimate = Object.values(fit.coefficients)[index]!;
-    const se = Math.sqrt(covariance[index]![index]!);
+    const se = fit.model.stdError?.[index] ?? Math.sqrt(covariance[index]![index]!);
     if (method === "wald") return [estimate - z * se, estimate + z * se];
     const lower = profileEndpoint(fit, index, -z, se);
     const upper = profileEndpoint(fit, index, z, se);

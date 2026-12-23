@@ -178,5 +178,11 @@
   "severity": "medium",
   "area": "categorical",
   "en": "clmmPredict: conditional newdata with a factor or log() slope, returned NaN, or \"object not found\"; now a clear error (not supported)."
+ },
+ {
+  "item": "cat-again F4",
+  "severity": "medium",
+  "area": "ordinal",
+  "en": "polrSummary / polrConfint: a covariate near 1e200 or 1e-200, returned SE Inf with t 0, or SE 0 with t Inf; now standard errors in the unit of the covariate."
  }
 ]
