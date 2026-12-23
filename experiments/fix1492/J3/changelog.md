@@ -9,7 +9,7 @@
 - lmerContest, lmerSummary, lmerAnova: with such a covariate Kenward-Roger's and Satterthwaite's df and F were wrong; now those of the centred covariate.
 - lmer: a group standard deviation 1000 times the residual one or more could end in "the criterion decreases without bound"; now the fit.
 - lmer, glmer: the unit of a random slope's covariate changed `singular` and, in glmer, the standard errors; now neither.
-- glmer: Gamma fits with the inverse link could fail with "PIRLS loop resulted in NaN value"; now retried from smaller theta.
+- glmer: a start was not used where the first penalised IRLS fails at theta 1 ("PIRLS loop resulted in NaN value"); now the fit starts from it.
 - glmer: rows of prior weight 0 counted in sigma, BIC and the RX standard errors; now left out.
 - lmer, glmer: a factor level that occurs only in rows of weight 0 was an internal error; now its column is dropped.
 - lmerAnova: failed for (log(x) | g) and other calls in the random terms (object not found); now works. lmerPredict and glmerPredict with newdata likewise for (log(x) || g).

@@ -586,12 +586,12 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     if (!refit) try {
       glmerDeviance(sc, initialTheta, undefined, 0);
     } catch (e) {
-      // (a failure of the family's means at the start, as the inverse link's negative ones, is one of the start too:
-      // lme4 ends there with "PIRLS loop resulted in NaN value")
       // (then from θ' = 1, 1/8 and 1/64 on the diagonals: far from the unit of a covariate, θ = 1 in the units of the
       // data can be a start where the PIRLS fails)
       const given = options.start?.theta;
       const own = isThetaOf(given, s) ? [givenScaled(Array.from(given))] : [];
+      // (without a column rescaled and without a start of the user, lme4's error: test/glmer.test.ts, case 27)
+      if (own.length === 0 && exponents.theta.every((v) => v === 0)) throw e;
       const smaller = [...own, ...[1, 1 / 8, 1 / 64].map((c) => s.theta.map((v) => v * c))].find((from) => {
         try {
           glmerDeviance(sc, from, undefined, 0);

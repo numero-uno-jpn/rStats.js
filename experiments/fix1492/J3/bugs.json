@@ -10,7 +10,7 @@
 {"item":"M3","severity":"high","area":"mixed models","en":"Random slopes on a covariate far from 0 gave errors, wrong fits, wrong standard errors and wrong degrees of freedom."},
 {"item":"M4","severity":"medium","area":"lmer","en":"Large group variances ended in a false error of an unbounded criterion."},
 {"item":"M5","severity":"high","area":"glmer","en":"The unit of a covariate changed the standard errors and the singular flag."},
-{"item":"M6","severity":"medium","area":"glmer","en":"Ordinary Gamma fits with the inverse link failed at the first PIRLS."},
+{"item":"M6","severity":"medium","area":"glmer","en":"A start was ignored where the first PIRLS fails at theta 1."},
 {"item":"M7","severity":"medium","area":"glmer","en":"Rows of weight 0 counted in sigma, BIC and standard errors."},
 {"item":"M8","severity":"low","area":"mixed models","en":"A factor level only in rows of weight 0 was an internal error."},
 {"item":"X1","severity":"high","area":"lmerAnova","en":"Type I and II tests of a covariate with a large mean tested another hypothesis."},

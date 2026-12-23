@@ -160,14 +160,14 @@ describe("third reading of 1.49.2: calls in the random terms, weights, units", (
     expect(l.singular).toBe(lmer("y ~ x + (x || g)", d).singular);
   });
 
-  it("M6: Gamma with its default link, where the penalised IRLS fails at theta 1, is the fit of (0 + two | g)", () => {
+  it("M6: a start is used where the penalised IRLS of a Gamma fit fails at theta 1: the fit of (0 + two | g)", () => {
     for (let seed = 1; seed <= 20; seed++) {
       const r = stream(seed);
       const b = Array.from({ length: 6 }, () => 0.15 * r.n());
       const x = Array.from({ length: 36 }, () => 3 * r.u());
       const y = x.map((v, i) => Math.max(0.05, (1 + 0.25 * r.n()) / Math.max(0.12, 0.4 + 0.3 * v + b[i % 6]!)));
       const d = { y, x, g: x.map((_, i) => `g${i % 6}`), two: x.map(() => 2) };
-      const fit = glmer("y ~ x + (1 | g)", d, { family: "Gamma" });
+      const fit = glmer("y ~ x + (1 | g)", d, { family: "Gamma", start: { theta: [0.1] } });
       const other = glmer("y ~ x + (0 + two | g)", d, { family: "Gamma" });
       expect(Math.abs(fit.logLik - other.logLik)).toBeLessThan(1e-6);
     }
