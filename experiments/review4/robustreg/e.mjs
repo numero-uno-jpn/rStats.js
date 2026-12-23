@@ -1,0 +1,5 @@
+import * as N from '../lib/new.mjs';import * as O from '../lib/old.mjs';
+const cs=[{"f":"y~x","x":[1,3,0,0,2,3,2,1],"y":[1,5,1,3,2,6,3,1],"tau":0.75,"level":0.95},{"f":"y~x+z","x":[0,3,1,0,2,1],"y":[2,3,2,0,5,2],"z":[3,0,2,0,2,1],"w":null,"tau":0.25,"level":0.8},{"f":"y~x","x":[1,1,0,2,3,2],"y":[1,1,1,5,3,2],"w":[2,2,1,2,2,1],"tau":0.75,"level":0.9}];
+for(const g of cs)for(const [l,L] of [['new',N],['old',O]]){const f=L.rq(g.f,g,{tau:g.tau,...(g.w?{weights:g.w}:{})});console.log(l,f.rho,Object.values(f.coefficients),L.rqSummary(f,{level:g.level}).coefficients.map(c=>[c.lower,c.upper]))
+// permutations of rows
+const S=new Map();for(let k=0;k<200;k++){const p=g.x.map((_,i)=>i).sort(()=>Math.random()-.5);const q=a=>p.map(i=>a[i]);const d={x:q(g.x),y:q(g.y),z:g.z?q(g.z):undefined};if(!g.z)delete d.z;try{const f=L.rq(g.f,d,{tau:g.tau,...(g.w?{weights:q(g.w)}:{})});const key=Object.values(f.coefficients).map(v=>v.toFixed(3)).join()+' | '+L.rqSummary(f,{level:g.level}).coefficients.map(c=>c.lower.toFixed(3)+','+c.upper.toFixed(3)).join(' ; ');S.set(key,(S.get(key)??0)+1)}catch(e){S.set(e.message,(S.get(e.message)??0)+1)}}console.log(S)}

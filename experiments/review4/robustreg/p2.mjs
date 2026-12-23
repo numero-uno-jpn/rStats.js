@@ -1,0 +1,12 @@
+import * as N from '../lib/new.mjs';import * as O from '../lib/old.mjs';import{rng,norm}from'./lib.mjs';
+
+// nls port vs bounded LM
+{const T0=Date.now(),c={};let sh=0;for(let s=1;s<1500;s++){const r=rng(s*7907);const n=10+Math.floor(r()*10);const sc=[1,1e-9,1e6][s%3],sy=[1,1e-9,1e6][Math.floor(r()*3)];const x=Array.from({length:n},(_,i)=>.2+i*.6);const t=[2,5,.6];const y=x.map(a=>t[0]+t[1]*Math.exp(-t[2]*a)+.4*norm(r));const lo=[r()<.5?-Infinity:[0,2.2,-1][Math.floor(r()*3)],r()<.5?0:5.5,0],up=[Infinity,r()<.5?Infinity:lo[1]+.2+r(),r()<.5?Infinity:.5];
+const st=[Math.max(lo[0],3)+0,Math.min(up[1],Math.max(lo[1]+.1,4)),Math.min(up[2],.45)];
+const k=[sy,sy,1/sc];let f;const D=(L)=>L.nls('y~a+b*exp(-k*x)',{x:x.map(a=>a*sc),y:y.map(a=>a*sy)},{algorithm:'port',start:{a:st[0]*k[0],b:st[1]*k[1],k:st[2]*k[2]},lower:lo.map((v,i)=>v*k[i]),upper:up.map((v,i)=>v*k[i])});
+// brute: profile over k grid with bounded LS over (a,b) : golden on k
+const inner=kk=>{const e=x.map(a=>Math.exp(-kk*a));const ls=(fa,fb)=>{ // fixed values or free
+ const ss=(a,b)=>y.reduce((q,v,i)=>q+(v-a-b*e[i])**2,0);const mb=e.reduce((q,v)=>q+v,0)/n,my=y.reduce((q,v)=>q+v,0)/n;let a,b;if(fa===undefined&&fb===undefined){b=e.reduce((q,v,i)=>q+(v-mb)*(y[i]-my),0)/e.reduce((q,v)=>q+(v-mb)**2,0);a=my-b*mb}else if(fa===undefined){b=fb;a=my-b*mb}else if(fb===undefined){a=fa;b=e.reduce((q,v,i)=>q+v*(y[i]-a),0)/e.reduce((q,v)=>q+v*v,0)}else{a=fa;b=fb}
+ return a<lo[0]-1e-12||b<lo[1]-1e-12||b>up[1]+1e-12?Infinity:ss(a,b)};let m=ls();for(const A of[undefined,lo[0]])for(const B of[undefined,lo[1],up[1]]){if((A!==undefined&&!isFinite(A))||(B!==undefined&&!isFinite(B)))continue;m=Math.min(m,ls(A,B))}return m};
+let best=Infinity,bk;const K=Math.min(up[2],6);for(let i=0;i<=400;i++){const v=inner(K*i/400);if(v<best){best=v;bk=K*i/400}}let a=Math.max(0,bk-K/400),b=Math.min(K,bk+K/400);for(let i=0;i<100;i++){const m1=a+(b-a)/3,m2=b-(b-a)/3;inner(m1)<inner(m2)?b=m2:a=m1}best=Math.min(best,inner(a),inner(up[2]<6?up[2]:a));
+const Q=[];for(const[l,L]of[['new',N],['old',O]]){let q;try{const g=D(L);const S=g.deviance/sy/sy;q=S>best*(1+1e-5)?'WORSE'+(g.warnings.length?' warn':''):S<best*(1-1e-5)?'below':'ok';if(q!=='ok'&&l==='new'&&sh++<0)console.log(s,q,S,best,{sc,sy,lo,up,st},g.coefficients,g.warnings)}catch(e){q='ERR '+e.message.slice(0,50)}Q.push(q.slice(0,20))}const key='sc'+sc+' '+Q.join(' | ');c[key]=(c[key]??0)+1;if(/ERR/.test(Q[0])&&Q[1]==='ok'&&sh++<8)console.log('NEWERR',s,best,{sc,sy,lo,up,st})}console.log(c)}

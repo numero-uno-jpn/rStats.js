@@ -1,0 +1,11 @@
+import * as N from '../lib/new.mjs';import * as O from '../lib/old.mjs';import{rng,norm,brute}from'./lib.mjs';import{lmfit}from'./lm.mjs';
+const r=rng(77);
+// timing + correctness vs fn on large
+for(const[n,p,tie]of[[1000,4,0],[3000,8,0],[2000,5,1],[5000,3,1]]){const d={y:[]};for(let j=1;j<p;j++)d['x'+j]=Array.from({length:n},()=>tie?Math.floor(r()*6):norm(r));for(let i=0;i<n;i++)d.y.push(d.x1[i]+(tie?Math.floor(r()*6):norm(r)));const f='y~'+Object.keys(d).filter(k=>k!=='y').join('+');for(const[l,L]of[['new',N],['old',O]]){const o=[];for(const m of['br','fn']){const t=Date.now();try{const g=L.rq(f,d,{tau:.5,method:m});o.push(m,g.rho,Date.now()-t+'ms')}catch(e){o.push(m,e.message,Date.now()-t+'ms')}}console.log(n,p,tie,l,...o)}}
+// auc with one-class fold
+{const n=24,X=Array.from({length:n},()=>[norm(r),norm(r)]);const y=X.map((q,i)=>i%6===0?0:+(r()<.6));y[1]=1;y[2]=0;const foldid=X.map((_,i)=>i%6+1);for(const[l,L]of[['new',N],['old',O]]){try{const g=L.cvGlmnet(X,y,{family:'binomial',typeMeasure:'auc',foldid,nlambda:5});console.log(l,'auc one-class fold',g.cvm,g.lambdaMin,g.warnings)}catch(e){console.log(l,e.message)}}}
+// gee anova with stdErr, log response, QIC
+{const n=80,id=Array.from({length:n},(_,i)=>i>>2),x=id.map(()=>norm(r)),g=id.map((v)=>v%3+1),u=id.map(()=>norm(r)),y=x.map((a,i)=>Math.exp(.3*a+.2*g[i]+.5*u[i>>2]+.4*norm(r)));
+for(const se of['san.se','jack','j1s','fij']){const d={id,x,g,y};const o={id:'id',corstr:'exchangeable','std.err':se,levels:{g:[1,2,3]}};const f=N.geeglm('log(y)~g+x',d,o);const a=N.geeAnova(f);const f1=N.geeglm('log(y)~g',d,o);const v=f1.covariance,b=f1.coefficients;const i=1,k=2;const D=v[i][i]*v[k][k]-v[i][k]**2;const W=(b[i]**2*v[k][k]-2*b[i]*b[k]*v[i][k]+b[k]**2*v[i][i])/D;console.log(se,a.values.map(q=>q.map(z=>+z.toPrecision(6))),'direct row1',W)}
+const c=x.map(a=>N.qpois(r(),Math.exp(.3*a)));for(const [a,b] of[['poisson','quasipoisson']]){const q=[a,b].map(fam=>{const z=N.geeQIC(N.geeglm('y~x',{id,x,y:c},{id:'id',family:fam,corstr:'exchangeable'}));return JSON.stringify(z.values??z)});console.log(q)}
+const q=[['gaussian'],[{family:'quasi',link:'identity',variance:'constant'}]].map(([fam])=>{try{return JSON.stringify(N.geeQIC(N.geeglm('y~x',{id,x,y},{id:'id',family:fam})))}catch(e){return e.message}});console.log(q)}
