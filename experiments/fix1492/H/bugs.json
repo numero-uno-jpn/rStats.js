@@ -40,5 +40,11 @@
     "severity": "low",
     "area": "meta",
     "en": "predictRma returned empty results without a message when newmods was not an array (an object of columns or a single number)."
+  },
+  {
+    "item": "R2-7",
+    "severity": "low",
+    "area": "format",
+    "en": "format() of multinom, multinomSummary and survfitCoxph results printed tables without the names of the classes, terms and columns."
   }
 ]

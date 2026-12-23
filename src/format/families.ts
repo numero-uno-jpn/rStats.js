@@ -267,6 +267,51 @@ const coxph: Family = {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
+// Multinomial logistic regression (the fit, its summary and intervals): matrices by class and term
+
+const MULTINOM_MATRICES = ["coefficients", "se", "zValue", "pValue", "oddsRatios", "lower", "upper"] as const;
+
+const multinom: Family = {
+  name: "multinom",
+  test: (x) => isStrArray(x.levels) && isStrArray(x.columnNames) && (isMatrix(x.coefficients) || isMatrix(x.lower)),
+  layout(x, ctx) {
+    const terms = x.columnNames as string[];
+    const classes = (x.levels as string[]).slice(1);
+    const head: Block[] = [];
+    const used = new Set(["levels", "columnNames", "parameterNames"]);
+    for (const k of MULTINOM_MATRICES) {
+      const v = x[k];
+      if (!isMatrix(v) || v.length !== classes.length || v[0]!.length !== terms.length) continue;
+      head.push(matrixBlock(v, classes, terms, ctx, k));
+      used.add(k);
+    }
+    return { head, used };
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Predicted survival curves of a Cox model: the table of medians, as R's print of survfit
+
+const survfitCoxph: Family = {
+  name: "survfitCoxph",
+  test: (x) => isObj(x.fit) && isMatrix(x.surv) && isMatrix(x.median) && (x.median as ArrayLike<number>[])[0]!.length === 3,
+  layout(x, ctx) {
+    const median = x.median as ArrayLike<number>[];
+    // one row per curve, with strata per curve and stratum (the strata of the first curve first)
+    const strata = isStrArray(x.strataNames) ? x.strataNames : undefined;
+    const curves = strata === undefined ? median.length : median.length / strata.length;
+    const rowNames = median.map((_, i) => {
+      if (strata === undefined) return String(i + 1);
+      const s = strata[i % strata.length]!;
+      return curves === 1 ? s : `${Math.floor(i / strata.length) + 1}, ${s}`;
+    });
+    // (a median or limit not reached is NA, as R prints it)
+    const cells = median.map((r) => Array.from(r, (v) => (Number.isNaN(v) ? "NA" : ctx.num(v))));
+    return { head: [{ type: "table", columns: [{ label: "median" }, { label: "lower" }, { label: "upper" }], rowNames, cells }], used: new Set(["median", "strataNames"]) };
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
 // Survival curves (the table of records, events and medians) and log-rank tests
 
 const survfit: Family = {
@@ -870,4 +915,4 @@ const trimfill: Family = {
   },
 };
 
-export const FAMILIES: readonly Family[] = [power, htest, aovStrata, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, coxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];
+export const FAMILIES: readonly Family[] = [power, htest, aovStrata, glmSummary, forecast, timepoints, cuminc, metaSubgroup, trimfill, metaInfluence, meta, mixed, multinom, coxph, survfitCoxph, survfit, survdiff, rma, emmGrid, emmSummary, arima, prcomp, rArray, medpolish, model];

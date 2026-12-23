@@ -440,6 +440,10 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
  * @category Regression
  */
 export interface MultinomSummaryResult extends DataUsageResult {
+  /** The levels of the response: the matrices have one row per level after the first (the reference). */
+  levels: string[];
+  /** The names of the matrices' columns (the model matrix's). */
+  columnNames: string[];
   /** Coefficients (rows the non-reference levels). */
   coefficients: number[][];
   /** Standard errors. */
@@ -485,6 +489,7 @@ export function multinomSummary(fit: MultinomResult): MultinomSummaryResult {
   // -expm1: 1 - exp(x) loses every digit when x is tiny (weights near 1e-200 give a log-likelihood near 1e-198)
   const coxSnell = -Math.expm1((2 / n) * (l0 - ll));
   return reported("multinomSummary", {
+    levels: fit.levels.slice(), columnNames: fit.columnNames.slice(),
     coefficients: coefficients.map((r) => r.slice()), se: se.map((r) => r.slice()), zValue,
     pValue: zValue.map((row) => row.map((z) => 2 * pnorm(-Math.abs(z)))),
     oddsRatios: coefficients.map((row) => row.map(Math.exp)),
@@ -541,6 +546,10 @@ export interface MultinomConfintOptions {
  * @category Regression
  */
 export interface MultinomConfintResult extends DataUsageResult {
+  /** The levels of the response: the limits have one row per level after the first (the reference). */
+  levels: string[];
+  /** The names of the limits' columns (the model matrix's). */
+  columnNames: string[];
   /** Lower limits (rows the non-reference levels). */
   lower: number[][];
   /** Upper limits. */
@@ -564,6 +573,7 @@ export function multinomConfint(fit: MultinomResult, options: MultinomConfintOpt
   if (!(level > 0 && level < 1)) throw new RangeError("'level' must be between 0 and 1");
   const z = qnorm((1 + level) / 2);
   return reported("multinomConfint", {
+    levels: fit.levels.slice(), columnNames: fit.columnNames.slice(),
     lower: fit.coefficients.map((row, k) => row.map((c, j) => c - z * fit.se[k]![j]!)),
     upper: fit.coefficients.map((row, k) => row.map((c, j) => c + z * fit.se[k]![j]!)),
     level, warnings: fit.warnings.slice(),

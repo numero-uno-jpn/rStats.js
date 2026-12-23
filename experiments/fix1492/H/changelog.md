@@ -5,3 +5,4 @@
 - `survfit` with a `cluster()` term: the error named survfit among the functions that take it.
 - `rq`, `geeglm` with `levels` declaring a level that has no row: stopped with "singular design matrix" / "singular working information matrix"; the level is now left out, as in `lm`.
 - `predictRma` with `newmods` as an object of columns, a single number or an empty array returned empty results; `predictRmaMv` failed internally. Both now stop with a message.
+- `format()` of `multinom`, `multinomSummary`, `multinomConfint`: the matrices had no class or term names (`multinomSummary` and `multinomConfint` results now have `levels` and `columnNames`). `format()` of `survfitCoxph`: the medians' columns were unnamed and a limit not reached was shown as NaN.

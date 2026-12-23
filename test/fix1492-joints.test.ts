@@ -6,8 +6,9 @@ import * as G from "../src/entries/regression.js";
 import * as X from "../src/entries/mixed.js";
 import * as P from "../src/entries/plot.js";
 import * as T from "../src/entries/tests.js";
+import * as F from "../src/entries/format.js";
 
-const R = { ...M, ...G, ...X, ...E, ...P, ...T };
+const R = { ...M, ...G, ...X, ...E, ...P, ...T, ...F };
 
 const n = 24;
 const idx = Array.from({ length: n }, (_, i) => i);
@@ -137,5 +138,24 @@ describe("R2-5: newmods in a wrong form", () => {
     expect(() => R.predictRmaMv(mv, { newmods: { x: [1] } as never })).toThrow("predictRmaMv: 'newmods' must be");
     expect((R.predictRma(f(), { newmods: [1, 2] }).pred as number[]).length).toBe(2);
     expect((R.predictRma(f(), { newmods: [[1], [2], [3]] }).pred as number[]).length).toBe(3);
+  });
+});
+
+describe("R2-7: format of multinom and survfitCoxph results", () => {
+  const data = { x: d.x, g: d.g, o: idx.map((i) => ["lo", "mid", "hi"][Math.floor(((i * 11) % 17) / 6)]!), t: [1, 2, 3, 4], st: [1, 0, 0, 0] };
+  it("names the classes and terms", () => {
+    const fit = R.multinom("o ~ x + g", { x: data.x, g: data.g, o: data.o });
+    for (const r of [fit, R.multinomSummary(fit), R.multinomConfint(fit)]) {
+      const s = R.format(r as never);
+      expect(s).toMatch(/\(Intercept\) +x +gb +gc/);
+      expect(s).toMatch(/\nmid /);
+      expect(s).not.toContain("[,1]  [,2]  [,3]  [,4]");
+    }
+  });
+  it("shows the medians of the curves with their names, NA where not reached", () => {
+    const cox = R.coxph("Surv(t, st) ~ x", { t: [1, 2, 3, 4, 5, 6], st: [1, 0, 0, 0, 0, 0], x: [1, 0, 1, 0, 1, 0] });
+    const s = R.format(R.survfitCoxph(cox) as never);
+    expect(s).toMatch(/median +lower +upper\n1 +NA +NA +NA/);
+    expect(s).not.toContain("NaN  NaN");
   });
 });
