@@ -18,3 +18,4 @@
 - R4-4, fixed. simSlopes, johnsonNeyman, sobelTest, mediationMonteCarlo, moderatedMediation on glmer/lmer (and coxph etc.) gave internal TypeErrors; mediate's refusal now names the kind.
 - R4-5, fixed. format(mle) names the parameters on the covariance matrix.
 - R4-6, fixed (as asked by the coordinator). forestPlotData takes the meta fit's studlab by default; `labels` still wins.
+- predict of a glm (or glmNb) fit: it gave the linear predictor with standard errors NaN; now the error that names glmPredict, as for the other fits. predict without newdata: a clear error. Tests in fix1492-joints.

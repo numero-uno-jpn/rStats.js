@@ -206,7 +206,7 @@ function isPerfectFit(core: LmCore): boolean {
 
 /** The function that predicts from each other kind of fit, for predict's error */
 const OWN_PREDICT: Readonly<Record<string, string>> = {
-  coxph: "survfitCoxph", coxme: "coxmePredict", survreg: "survregPredict", tobit: "survregPredict", lmer: "lmerPredict", glmer: "glmerPredict",
+  glm: "glmPredict", coxph: "survfitCoxph", coxme: "coxmePredict", survreg: "survregPredict", tobit: "survregPredict", lmer: "lmerPredict", glmer: "glmerPredict",
   clm: "clmPredict", clmm: "clmmPredict", polr: "polrPredict", multinom: "multinomPredict", nls: "nlsPredict", rq: "rqPredict",
   betareg: "betaregPredict", geeglm: "geePredict", loess: "predictLoess", rma: "predictRma", "rma.mv": "predictRmaMv",
 };
@@ -737,11 +737,13 @@ export function predict(
   checkOptions(options, PREDICT_KEYS, "predict"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   // the other fits have functions of their own (and no QR decomposition of this form)
-  if (fit?.qr?.pivot === undefined) {
-    const kind = fitKind(fit);
+  // a glm's working decomposition would give the linear predictor with standard errors of NaN
+  const kind = fitKind(fit);
+  if (fit?.qr?.pivot === undefined || kind === "glm") {
     const own = kind === undefined ? undefined : OWN_PREDICT[kind];
     throw new TypeError(`predict needs a fit of lm or aov${notKind(kind)}${own === undefined ? "" : ` (use ${own})`}`);
   }
+  if (newdata === undefined || newdata === null) throw new TypeError("predict needs newdata (the fitted values of the fit are its fittedValues)");
   let X: number[][];
   let offset: number[] | undefined;
   let frameWarnings: string[] = [];

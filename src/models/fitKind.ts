@@ -40,7 +40,7 @@ export function fitKind(fit: unknown): string | undefined {
 }
 
 /** ", not a coxph fit" (empty where the kind is not known) */
-export const notKind = (kind: string | undefined): string => (kind === undefined ? "" : `, not ${/^([aeiou]|rma|lm)/.test(kind) ? "an" : "a"} ${kind} fit`);
+export const notKind = (kind: string | undefined): string => (kind === undefined ? "" : `, not ${/^([aeiou]|r(ma|lm|q)|lm|nls)/.test(kind) ? "an" : "a"} ${kind} fit`);
 
 /** The names of the kinds of meta-analysis for requireKind's message */
 const WANTED: Readonly<Record<string, string>> = { rma: "rma", "rma.mv": "rmaMv", "rma.glmm": "rmaGlmm", "rma.mh": "rmaMh", "rma.peto": "rmaPeto", meta: "a meta function (metagen, metabin, ...)" };

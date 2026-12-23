@@ -13,3 +13,4 @@
 - The functions of `rma` and of the meta functions given another kind of meta-analysis, and `simSlopes`, `johnsonNeyman`, `sobelTest`, `mediationMonteCarlo`, `moderatedMediation` given a mixed model: internal TypeErrors (or "a meta-regression" for rmaMh fits in `funnelPlotData`); now an error naming the function and the kind of fit.
 - `format()` of `mle`: the covariance matrix had no parameter names.
 - `forestPlotData` of a meta fit with `studlab`: the labels were "Study 1", "Study 2", ...; now the fit's.
+- `predict` with a `glm` or `glmNb` fit is an error that names `glmPredict` (it returned the linear predictor with standard errors and limits of NaN); `predict` without `newdata` has a clear error.

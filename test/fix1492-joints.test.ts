@@ -273,3 +273,14 @@ describe("R4-4: the mediation functions on a mixed model", () => {
     expect(() => R.mediate(mm, y, data, o)).toThrow(msg);
   });
 });
+
+const L = { ...M, ...G };
+describe("predict refuses what it cannot predict", () => {
+  const d = { x: [1, 2, 3, 4, 5, 6, 7, 8], b: [0, 0, 1, 0, 1, 0, 1, 1], n: [1, 3, 2, 8, 4, 9, 20, 11] };
+  it("a glm or glmNb fit, whose standard errors would be NaN: glmPredict named", () => {
+    for (const f of [L.glm("b ~ x", d, { family: "binomial" }), L.glmNb("n ~ x", d)]) {
+      expect(() => L.predict(f as never, { x: [2.5] })).toThrow("predict needs a fit of lm or aov, not a glm fit (use glmPredict)");
+    }
+  });
+  it("no newdata", () => expect(() => L.predict(L.lm("n ~ x", d), undefined as never)).toThrow("predict needs newdata"));
+});
