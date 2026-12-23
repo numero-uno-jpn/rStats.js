@@ -366,6 +366,13 @@ const BOUNDARY_START = 32;
  * more, sigma 0.0002, below the minimum 8.02 that lme4 reports), where no point is a useful estimate
  */
 const FURTHER_LIMIT = 100;
+/**
+ * ... unless the criterion rises by more than this from there to θ times 8, a residual standard deviation 8 times
+ * smaller: a minimum with a residual variance, whose θ is large by the data (y ~ x + (x | g) with x up to 1000 and
+ * slopes that vary by 0.3 has θ 366 on the scaled column). On the plateau the criterion changes by 1e-4 or less, at
+ * such a minimum by 5 or more (9000 random small fits, experiments/fix1492/J3/log.md)
+ */
+const PLATEAU_RISE = 1;
 
 /** The further start where a column of Z is rescaled: within a factor of 2 of lme4's θ = 1 for a column up to 16 */
 const RESCALED_START = 8;
@@ -410,11 +417,13 @@ function minimiseCriterionScaled(s: MixedModelStructure, reml: boolean, criterio
   const toScaled = (theta: readonly number[]): number[] => theta.map((v, k) => ldexp(v, e.theta[k]!));
   const from = (start?: readonly number[]) => (): { theta: number[]; f: number } => minimiseCriterion(scaled, reml, criterion, start);
   let best = from(userStart ? toScaled(s.theta) : undefined)();
-  /** A further start: its result kept where clearly lower and not on the plateau of a large θ (FURTHER_LIMIT) */
+  /** A further start: its result kept where clearly lower and not on the plateau of a large θ (FURTHER_LIMIT, PLATEAU_RISE) */
   const further = (start: readonly number[]): void => {
     best = fromExtraStart(best, () => {
       const other = from(start)();
-      return other.theta.some((v) => Math.abs(v) > FURTHER_LIMIT) ? best : other;
+      if (other.f >= best.f || other.theta.every((v) => Math.abs(v) <= FURTHER_LIMIT)) return other;
+      const beyond = criterion(scaled, other.theta.map((v) => 8 * v), reml).f;
+      return beyond - other.f > PLATEAU_RISE ? other : best;
     });
   };
   if (rescaled) {
