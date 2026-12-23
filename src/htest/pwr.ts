@@ -443,6 +443,8 @@ export function pwrT2nTest(options: PwrT2nTestOptions = {}): PwrT2nTestResult {
   let sigLevel = options.sigLevel === undefined ? 0.05 : options.sigLevel;
   checkExactlyOne([n1, n2, d, power, sigLevel], "exactly one of n1, n2, d, power, and sig.level must be NULL");
   checkProbabilities(sigLevel, power);
+  // (the sizes are added: two strings would be joined, "20" and "30" to 2030; 1.49.2, review htest4 H9)
+  if ((!isUnknown(n1) && typeof n1 !== "number") || (!isUnknown(n2) && typeof n2 !== "number")) throw new TypeError("'n1' and 'n2' must be numbers");
   if (!isUnknown(n1) && !(n1 >= 2)) throw new RangeError("number of observations in the first group must be at least 2");
   if (!isUnknown(n2) && !(n2 >= 2)) throw new RangeError("number of observations in the second group must be at least 2");
   const alt = matchChoice(options.alternative, ALTERNATIVES);
@@ -708,6 +710,8 @@ export function pwr2p2nTest(options: Pwr2p2nTestOptions = {}): Pwr2p2nTestResult
   let sigLevel = options.sigLevel === undefined ? 0.05 : options.sigLevel;
   checkExactlyOne([h, n1, n2, power, sigLevel], "exactly one of h, n1, n2, power, and sig.level must be NULL");
   checkProbabilities(sigLevel, power);
+  // (the sizes are added: two strings would be joined, "20" and "30" to 2030; 1.49.2, review htest4 H9)
+  if ((!isUnknown(n1) && typeof n1 !== "number") || (!isUnknown(n2) && typeof n2 !== "number")) throw new TypeError("'n1' and 'n2' must be numbers");
   if (!isUnknown(n1) && !(n1 >= 2)) throw new RangeError("number of observations in the first group must be at least 2");
   if (!isUnknown(n2) && !(n2 >= 2)) throw new RangeError("number of observations in the second group must be at least 2");
   const alt = matchChoice(options.alternative, ALTERNATIVES);

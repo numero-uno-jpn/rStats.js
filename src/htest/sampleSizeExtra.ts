@@ -263,9 +263,13 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
   need(Array.isArray(gVec) && Array.isArray(PVec) && Array.isArray(lambda0Vec), `${name}: 'gVec', 'PVec' and 'lambda0Vec' must be arrays`, true);
   need(gVec.length > 0 && gVec.length === PVec.length && gVec.length === lambda0Vec.length, `${name}: 'gVec', 'PVec' and 'lambda0Vec' must have the same, positive length`);
   need(isPositive(HR), `${name}: 'HR' must be positive and finite`);
+  // (entry lasts one unit: a study that ends before it has no such formula; R returns a number or NaN)
+  need(timeUnit >= 1, `${name}: 'timeUnit' must be at least 1 (the study length in units of the entry period)`);
   const T = timeUnit;
-  // V for one group: 1 − (exp(−λ (T − 1)) − exp(−λ T)) / λ (the help's formula; uniform entry over the first T − 1 and
-  // one unit of follow-up after it)
+  // V for one group: 1 − (exp(−λ (T − 1)) − exp(−λ T)) / λ, the mean over u in [0, 1] of 1 − exp(−λ (T − u)): uniform
+  // entry over the first unit of time, follow-up of everyone to T (the event probability of Lachin and Foulkes 1986 and
+  // Kim and Tsiatis 1990 with the entry period as the unit). The text said entry over T − 1 until 1.49.2 (review htest4
+  // H5)
   const v = (lambda: number) => 1 - (Math.exp(-lambda * (T - 1)) - Math.exp(-lambda * T)) / lambda;
   let sum = 0;
   for (let s = 0; s < gVec.length; s++) {
@@ -276,8 +280,9 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
     const V = P * v(HR * l0) + (1 - P) * v(l0);
     sum += g * P * (1 - P) * V;
   }
-  // T below 1 makes the entry period T − 1 negative and V can be negative: R's NaN ("NaNs produced"), an error here
-  need(sum > 0, `${name}: the formula's fraction of events is not positive (timeUnit too short: entry over timeUnit − 1)`);
+  const total = gVec.reduce((a, b) => a + b, 0);
+  need(Math.abs(total - 1) <= 0.01 + 1e-12, `${name}: 'gVec' must sum to 1`);
+  need(sum > 0, `${name}: the formula's fraction of events is not positive`);
   return Math.log(HR) ** 2 * sum;
 }
 
@@ -287,12 +292,17 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
  * P_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;
  * the power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).
  *
+ * V_s is the probability of an event with entry at a constant rate over the first unit of time and follow-up of every
+ * subject until T. The unit is therefore the length of the entry period: `timeUnit` is the study length divided by it,
+ * and the hazards are per that unit. For entry over 4 years, 1 more year of follow-up and a hazard of 0.1 per year,
+ * give the time unit 5 / 4 and the hazard 0.4.
+ *
  * Differences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power
  * of a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and
  * stops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of
- * oracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit` for
- * which Σ g P (1 − P) V is not positive (below 1 the entry period T − 1 is negative) is an error, where R returns NaN
- * with a warning (a negative sample size before 1.35.1).
+ * oracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit`
+ * below 1 (the study would end before the entry) and proportions `gVec` that do not sum to 1 (to 0.01) are errors; R
+ * returns a number, or NaN with a warning.
  *
  * Equivalent to `powerSurvEpi::power.stratify()` in R.
  *
@@ -302,11 +312,11 @@ function stratifyMu2(timeUnit: number, gVec: readonly number[], PVec: readonly n
  * ```
  *
  * @param n the total sample size
- * @param timeUnit the total study length T
- * @param gVec the proportion of the sample size in each stratum
+ * @param timeUnit the total study length T in units of the entry period, at least 1
+ * @param gVec the proportion of the sample size in each stratum, summing to 1
  * @param PVec the proportion of each stratum in treatment group 1
  * @param HR the hazard ratio of group 1 to group 0
- * @param lambda0Vec the hazard of group 0 in each stratum
+ * @param lambda0Vec the hazard of group 0 in each stratum, per entry period
  * @param options `alpha`
  * @category Effect sizes and power
  */
@@ -337,11 +347,11 @@ export function powerStratify(n: number, timeUnit: number, gVec: readonly number
  * ```
  *
  * @param power the power
- * @param timeUnit the total study length T
- * @param gVec the proportion of the sample size in each stratum
+ * @param timeUnit the total study length T in units of the entry period, at least 1
+ * @param gVec the proportion of the sample size in each stratum, summing to 1
  * @param PVec the proportion of each stratum in treatment group 1
  * @param HR the hazard ratio of group 1 to group 0
- * @param lambda0Vec the hazard of group 0 in each stratum
+ * @param lambda0Vec the hazard of group 0 in each stratum, per entry period
  * @param options `alpha`
  * @category Effect sizes and power
  */
