@@ -232,7 +232,8 @@ describe("glmer", () => {
     const unknown = (key: string): RegExp => new RegExp(`^unknown option '${key.replace(/\./g, "\\.")}' for glmer \\(known: `);
 
     it("are checked: an object, R's arguments not supported, unknown keys (also in start)", () => {
-      expect(() => glmer(formula, data, null as never)).toThrow(TypeError);
+      // (1.49.2: null is no options, as undefined: the family is then gaussian)
+      expect(() => glmer(formula, data, null as never)).toThrow(/use lmer/);
       expect(() => fit({ verbose: 1 })).toThrow(new Error("glmer: argument 'verbose' is not supported"));
       // (1.48.0: mustart, etastart, control and subset are supported, test/mixedControl148.test.ts)
       expect(() => fit({ mustart: [0.5] })).toThrow("variable lengths differ (found for '(mustart)')");

@@ -88,21 +88,7 @@ interface Row {
  * (#178)
  */
 function rowOf(model: GlmModel, cols: number[], warnings: Warnings): Row {
-  let refitted: ReturnType<typeof refit>;
-  const own = new Warnings();
-  try {
-    refitted = refit(model, cols, own, { start: undefined });
-    own.list.forEach((m) => warnings.add(m));
-  } catch (e) {
-    // The first step from the family's start gave no valid linear predictor for the smaller model (BUG-models-7 of
-    // 1.34.1: Gamma's inverse link, x1 near 1e8 alone). Started instead from the intercept-only fit, a valid point of
-    // the smaller model (the other coefficients 0), from which an invalid step is halved back
-    const intercept = model.intercept ? cols.indexOf(0) : -1;
-    if (!(e instanceof Error) || !/no valid set of coefficients/.test(e.message) || intercept < 0) throw e;
-    const b0 = refit(model, [0], new Warnings(), { start: undefined }).fit.coefficients[0]!;
-    refitted = refit(model, cols, warnings, { start: cols.map((_, j) => (j === intercept ? b0 : 0)) });
-  }
-  const { fit, w } = refitted;
+  const { fit, w } = refit(model, cols, warnings, { start: undefined });
   const nOk = w.filter((v) => v > 0).length;
   return { dfRes: nOk - fit.rank, dev: fit.deviance, fit, x: model.x.map((r) => cols.map((j) => r[j]!)), intercept: model.intercept };
 }

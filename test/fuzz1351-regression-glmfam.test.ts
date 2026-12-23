@@ -185,6 +185,7 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => fitBetter(c) && (!coefficientsAgree(c) || oursWarns(c, HALVED) || rv(c).converged === false),
     reason: "D0087's kind (r-inaccurate): R stops elsewhere (\"algorithm did not converge\" at maxit 2 or 25, its step accepted where the deviance increases or diverges, \"NaNs produced\" on a power link) or rStats.js halves a step R accepts; rStats.js's fit is at least as good on the deviance (not above R's, nor above the deviance at R's fitted values)",
   },
+  ...["glm"].map((fn): KnownFuzz => ({ fn, when: (c) => /no valid set of coefficients|^NA\/NaN\/Inf in 'x'/.test(c.r.error ?? ""), reason: "D1013: R's glm stops (\"no valid set of coefficients has been found\", or \"NA/NaN/Inf in 'x'\" after an infinite working response) where the first step from the family's start leaves the range of the link; rStats.js starts again from the constant linear predictor and returns the fit (1.49.2)" })),
 ];
 
 describe("glm with the negative binomial family and glm's options on covering arrays against R (fuzz1351-regression-glmfam)", () => {

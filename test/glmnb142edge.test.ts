@@ -264,10 +264,17 @@ describe("fits of degenerate and extreme data against R", () => {
     check("sqrt", glmNb("Days ~ Age + z", d, { link: "sqrt" }), R.sqrt_tight!, 1e-7);
     check("identity", glmNb("Days ~ Age", d, { link: "identity" }), R.identity_age!, 1e-7);
     const steep = { y: [0, 0, 0, 1, 0, 2, 9, 14, 30, 55], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
-    for (const [e, f] of [[R.identity!, () => glmNb("Days ~ Age + z", d, { link: "identity" })], [R.identity_steep!, () => glmNb("y ~ x", steep, { link: "identity" })], [R.sqrt_steep!, () => glmNb("y ~ x", steep, { link: "sqrt" })]] as const) {
-      expect(e.error).toMatch(/no valid set of coefficients/);
-      expect(f).toThrow(/no valid set of coefficients/);
-    }
+    // (sqrt: the restarted fit stops at a mean of 0 short of the maximum, so the error stays)
+    expect(R.sqrt_steep!.error).toMatch(/no valid set of coefficients/);
+    expect(() => glmNb("y ~ x", steep, { link: "sqrt" })).toThrow(/no valid set of coefficients/);
+    // identity: R stops there too; 1.49.2 starts the first fit again (D1013). The mean of x = 1 is 0 at the maximum:
+    // 2 log L from a random search over the three parameters, experiments/review4/fuzz5k/glm-restart-nb.mjs
+    expect(R.identity_steep!.error).toMatch(/no valid set of coefficients/);
+    const id = glmNb("y ~ x", steep, { link: "identity" });
+    expect(id.twoLogLik).toBeCloseTo(-52.928288, 5);
+    expect(id.warnings).toContain("glm.fit: algorithm stopped at boundary value");
+    expect(R.identity!.error).toMatch(/no valid set of coefficients/);
+    expect(glmNb("Days ~ Age + z", d, { link: "identity" }).twoLogLik).toBeGreaterThan(glmNb("Days ~ Age", d, { link: "identity" }).twoLogLik - 1e-6);
   });
 
   it("a covariate plus 1e8 and 1e12: R's fit, and the aliased column as R", () => {

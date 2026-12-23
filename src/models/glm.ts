@@ -95,7 +95,11 @@ export interface GlmOptions extends NaActionOptions {
   weights?: Sample;
   /** Offset added to the linear predictor. */
   offset?: Sample;
-  /** Starting coefficients (intercept first). */
+  /**
+   * Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step
+   * from them leaves the range of the link (R's error "no valid set of coefficients has been found"), it starts again
+   * from the constant linear predictor of the intercept-only fit.
+   */
   start?: Sample;
   /** Convergence tolerance on the relative change of the deviance (R's `glm.control(epsilon)`). Default `1e-8`. */
   epsilon?: number;
@@ -656,6 +660,36 @@ function finalWarnings(fit: IrlsFit, fam: Family, warnings: Warnings, empty: boo
   if (fam.family === "poisson" && fit.mu.some((m) => m < 10 * EPS)) warnings.add("glm.fit: fitted rates numerically 0 occurred");
 }
 
+/**
+ * Coefficients to start from again when the first step from the family's own start (the responses) leaves the range of
+ * the link, as with Gamma's inverse link and a response near 0: R stops there and asks for starting values, although
+ * the maximum exists. They are those of the constant linear predictor of the intercept-only fit, projected on the
+ * columns (so that `x + g` and `0 + g + x` start at the same point): a valid point, from which an invalid step is
+ * halved back. Undefined where the columns hold no valid point near it (D1013)
+ */
+function constantStart(input: IrlsInput): number[] | undefined {
+  const { x, w, offset, fam } = input;
+  try {
+    const constant = irls({ ...input, etastart: undefined, x: x.map(() => [1]), p: 1, columnNames: ["(Intercept)"], untilCoefficients: undefined }, new Warnings());
+    const b0 = constant.coefficients[0]!;
+    const rows = x.filter((_, i) => w[i]! > 0);
+    const start = qrCoef(qr(rows, { tol: 1e-7 }), rows.map(() => b0)).map((v) => (Number.isNaN(v) ? 0 : v));
+    const eta = linearPredictor(x, start, offset);
+    return eta.every((e) => fam.etaOk(e) && fam.muOk(fam.linkinv(e))) ? start : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Whether halved steps stop short of the maximum at a mean of 0: under the links mu^p, p > 0, whose working weights
+ * (mu^(2 a - v), with d mu/d eta = c mu^a and the variance mu^v) stay finite there, as the sqrt link of the poisson.
+ * Where they grow without bound the next step keeps the row at 0 and moves along the boundary to the maximum
+ * (checked against a search, experiments/review4/fuzz5k/glm-restart.mjs: with sqrt 73 of 94 fits at the boundary were
+ * short of it, by up to 15 % of the deviance; none of 311 with the other links)
+ */
+const stalls = (fam: Family): boolean => fam.muPower !== undefined && fam.muPower.a < 1 && 2 * fam.muPower.a - (fam.varPower ?? 1) >= 0;
+
 /** Fits a model from its stored data, with the columns `cols` of the model matrix (all by default) */
 export function refit(
   model: GlmModel,
@@ -679,25 +713,40 @@ export function refit(
   if (!prep.weights.some((w) => w > 0)) throw new RangeError("all weights are zero");
   const offset = control.extraOffset === undefined ? model.offset : model.offset.map((o, i) => o + control.extraOffset![i]!);
   const x = model.x.map((r) => cols.map((j) => r[j]!));
-  const fit = irls(
-    {
-      x,
-      p: cols.length,
-      y: prep.y,
-      w: prep.weights,
-      offset,
-      fam,
-      epsilon: control.epsilon ?? model.epsilon,
-      maxit: control.maxit ?? model.maxit,
-      columnNames: cols.map((j) => model.columnNames[j]!),
-      start,
-      etastart: control.etastart,
-      mustart: prep.mustart,
-      untilCoefficients: control.untilCoefficients,
-      qrTol: control.qrTol,
-    },
-    warnings,
-  );
+  const input: IrlsInput = {
+    x,
+    p: cols.length,
+    y: prep.y,
+    w: prep.weights,
+    offset,
+    fam,
+    epsilon: control.epsilon ?? model.epsilon,
+    maxit: control.maxit ?? model.maxit,
+    columnNames: cols.map((j) => model.columnNames[j]!),
+    start,
+    etastart: control.etastart,
+    mustart: prep.mustart,
+    untilCoefficients: control.untilCoefficients,
+    qrTol: control.qrTol,
+  };
+  const own = new Warnings();
+  let fit: IrlsFit;
+  try {
+    fit = irls(input, own);
+    own.list.forEach((m) => warnings.add(m));
+  } catch (e) {
+    const from = start === undefined && e instanceof Error && /no valid set of coefficients/.test(e.message)
+      ? constantStart(input) : undefined;
+    if (from === undefined) throw e;
+    const again = new Warnings();
+    try {
+      fit = irls({ ...input, start: from, etastart: undefined }, again);
+    } catch {
+      throw e;
+    }
+    if (fit.boundary && stalls(fam)) throw e;
+    again.list.forEach((m) => warnings.add(m));
+  }
   finalWarnings(fit, fam, warnings, cols.length === 0);
   return { fit, fam, y: prep.y, w: prep.weights, size: prep.size, offset };
 }

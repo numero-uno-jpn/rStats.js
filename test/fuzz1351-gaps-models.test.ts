@@ -230,6 +230,7 @@ const KNOWN: KnownFuzz[] = [
   { fn: "predict.glm.w4", when: negDispersion, reason: D0330 },
   { fn: "confint.glm.w4", when: rWarns(UNCONVERGED), reason: "D0104, D1500: separated or quasi-separated binomial data: the profile is flat, rStats.js's limits infinite (or NaN where its restricted fits fail), R's where its grid or refits end" },
   { fn: "confint.glm.w4", when: (c) => c.r.warnings.length === 0, reason: "D0514: R's spline through its profile is off by more than 1e-3 standard errors (up to 0.26 seen in fuzz135-models); rStats.js's limits give the likelihood ratio statistic of the cutoff exactly" },
+  ...["glm.str", "svyglm.w4"].map((fn): KnownFuzz => ({ fn, when: (c) => /no valid set of coefficients|^NA\/NaN\/Inf in 'x'/.test(c.r.error ?? ""), reason: "D1013: R's glm stops (\"no valid set of coefficients has been found\", or \"NA/NaN/Inf in 'x'\" after an infinite working response) where the first step from the family's start leaves the range of the link; rStats.js starts again from the constant linear predictor and returns the fit (1.49.2)" })),
 ];
 
 describe("fuzz1351-gaps-models: the options of the models left unreached", () => {

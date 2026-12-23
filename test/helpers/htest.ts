@@ -105,6 +105,8 @@ export interface HTestSpec {
    * are printed (also documented in docs/differences-from-r.md). The suite fails when it excludes no case.
    */
   knownDifference?: (args: HTestCase["args"], field: string, expected: number, actual: number) => string | undefined;
+  /** A case where R stops and rStats.js returns a result: the reason, when it is a known difference (counted and printed). */
+  returnsWhereRFails?: (c: HTestCase, actual: Record<string, unknown>) => string | undefined;
   /**
    * Indices of cases whose computed differences tie up to rounding (1.49.2: ties by default, R ranks them as computed):
    * called with digitsRank Infinity, R's ranks.
@@ -163,6 +165,11 @@ export function htestSuite(spec: HTestSpec): void {
           return;
         }
         if (c.expected.error !== undefined) {
+          const r = spec.returnsWhereRFails?.(c, actual);
+          if (r !== undefined) {
+            reasons.set(r, (reasons.get(r) ?? 0) + 1);
+            return;
+          }
           mismatches.push({ index, field: "(exception)", expected: c.expected.error, actual: "no exception thrown" });
           return;
         }

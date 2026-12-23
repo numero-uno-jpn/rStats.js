@@ -834,6 +834,11 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
  * the robustness weights). Below these limits the result is R's: between groups of points that lie close together the
  * curve can leave the range of y, with standard errors as large, and from 30 times on a warning says so.
  *
+ * Two limits remain. Under these bounds an outlier beside a value of x that about half of the rows share can still move
+ * the curve at the neighbouring values. And where the direct surface is taken with family `"symmetric"` (the warning
+ * names the robustness weights), an observation with few neighbours of any weight can get its own value back, outlier or
+ * not. Surface `"direct"` avoids the first; a larger `span` helps with both.
+ *
  * @param x Predictor vector or matrix, with one row per observation.
  * @param y Numeric response for each observation.
  * @param options See {@link LoessOptions}.
