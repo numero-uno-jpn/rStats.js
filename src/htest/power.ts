@@ -141,7 +141,7 @@ const SIG_MESSAGE = "'sig.level' must be numeric in [0, 1]";
  * @category Effect sizes and power
  */
 export function powerTTest(options: PowerTTestOptions = {}): PowerTTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "powerTTest", ["n","type","strict"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "powerTTest", ["n","alternative","strict"]); // generated: option-keys.mjs
   checkOptions(options, POWER_TTEST_KEYS, "powerTTest"); // generated: option-keys.mjs
   let { n, delta, power } = options;
   let sd = options.sd === undefined ? 1 : options.sd;

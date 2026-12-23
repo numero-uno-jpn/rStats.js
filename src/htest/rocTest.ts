@@ -462,9 +462,9 @@ export function rocTest(
   c?: Sample | RocTestOptions,
   d?: RocTestOptions,
 ): RocTestResult {
-  if (typeof c !== "object" && c !== undefined) notOptions(c, d, "rocTest", ["specificity","method","correct"], "options or predictor2"); // generated: option-keys.mjs
+  if (typeof c !== "object" && c !== undefined) notOptions(c, d, "rocTest", ["specificity","alternative","correct"], "options or predictor2"); // generated: option-keys.mjs
   if (isOptionsObject(c)) checkOptions(c, ROC_TEST_KEYS, "rocTest"); // generated: option-keys.mjs
-  if (typeof d !== "object" && d !== undefined) d = notOptions(d, arguments[4], "rocTest", ["specificity","method","correct"]); // generated: option-keys.mjs
+  if (typeof d !== "object" && d !== undefined) d = notOptions(d, arguments[4], "rocTest", ["specificity","alternative","correct"]); // generated: option-keys.mjs
   checkOptions(d, ROC_TEST_KEYS, "rocTest"); // generated: option-keys.mjs
   b = naNumbers(b); // generated: na-normalize.mjs
   c = naNumbers(c); // generated: na-normalize.mjs

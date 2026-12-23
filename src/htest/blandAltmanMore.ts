@@ -433,7 +433,7 @@ export function blandAltmanRepeated(
   subject: readonly (string | number)[],
   options: BlandAltmanRepeatedOptions = {},
 ): BlandAltmanRepeatedResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "blandAltmanRepeated", ["two","trueValue","trueValue: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "blandAltmanRepeated", ["two","method","trueValue: ..."]); // generated: option-keys.mjs
   checkOptions(options, BLAND_ALTMAN_REPEATED_KEYS, "blandAltmanRepeated"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

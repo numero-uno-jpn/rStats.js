@@ -158,7 +158,7 @@ export interface PairwiseTTestOptions extends PairwiseOptions {
  * @category Multiple comparisons
  */
 export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: PairwiseTTestOptions = {}): PairwiseResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pairwiseTTest", ["poolSd: ...","pAdjustMethod","poolSd"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pairwiseTTest", ["poolSd: ...","alternative","poolSd"]); // generated: option-keys.mjs
   checkOptions(options, PAIRWISE_TTEST_KEYS, "pairwiseTTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null paired, poolSd or pAdjustMethod is R's NA, an error (before: the default)
@@ -228,7 +228,7 @@ export function pairwiseWilcoxTest(
   g: readonly GroupLabel[],
   options: PairwiseWilcoxTestOptions = {},
 ): PairwiseResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pairwiseWilcoxTest", ["mu","correct","paired"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "pairwiseWilcoxTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
   checkOptions(options, PAIRWISE_WILCOX_TEST_KEYS, "pairwiseWilcoxTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   // 1.44.3 (V6): a null paired or pAdjustMethod is R's NA, an error (before: the default)

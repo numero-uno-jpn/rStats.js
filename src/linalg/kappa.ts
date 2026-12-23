@@ -93,7 +93,7 @@ export interface KappaOptions {
  * @category Linear algebra
  */
 export function kappa(z: MatrixInput, options: KappaOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kappa", ["exact: ...","norm","exact"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "kappa", ["exact: ...","method","exact"]); // generated: option-keys.mjs
   checkOptions(options, KAPPA_KEYS, "kappa"); // generated: option-keys.mjs
   checkOptionChoice(options, "norm", KAPPA_NORM_VALUES, "kappa"); // generated: option-keys.mjs
   checkOptionChoice(options, "method", KAPPA_METHOD_VALUES, "kappa", []); // generated: option-keys.mjs

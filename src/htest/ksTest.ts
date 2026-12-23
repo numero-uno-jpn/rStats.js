@@ -111,7 +111,7 @@ export function ksTest(
   y: Sample | ((q: number) => number) | DataFrame,
   options: KsTestOptions = {},
 ): KsTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ksTest", ["naAction: ...","naAction","exact"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "ksTest", ["naAction: ...","alternative","exact"]); // generated: option-keys.mjs
   checkOptions(options, KS_TEST_KEYS, "ksTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", KS_TEST_NA_ACTION_VALUES, "ksTest", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

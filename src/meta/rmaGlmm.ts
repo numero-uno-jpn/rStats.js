@@ -349,7 +349,7 @@ function linkStart(X: number[][], y: number[], w: number[], link: "log" | "ident
  * @category Meta-analysis
  */
 export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "rmaGlmm", ["coding","measure","intercept"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "rmaGlmm", ["coding","method","intercept"]); // generated: option-keys.mjs
   checkOptions(options, RMA_GLMM_KEYS, "rmaGlmm"); // generated: option-keys.mjs
   options = naOptions(options, ["ai", "bi", "ci", "di", "n1i", "n2i", "x1i", "t1i", "x2i", "t2i", "xi", "mi", "ni", "ti", "mods", "btt"]); // generated: na-normalize.mjs
   const measure = options.measure;

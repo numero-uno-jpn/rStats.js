@@ -64,13 +64,12 @@ export function notOptions<T>(value: T, next: unknown, fnName: string, examples:
   const shown = kind === "string" ? JSON.stringify(value) : String(value);
   const key = examples[at]!;
   const example = key === "" ? "" : `, such as { ${key.includes(":") ? key : `${key}: ${shown}`} }`;
-  if (argument !== undefined) {
-    throw new TypeError(
-      `${fnName}: ${argument} must be an array or an object, not the ${kind} ${shown}. In a callback write (x) => ${fnName}(x)`,
-    );
-  }
+  // (only an index comes from a callback: Array.from(xs, mean))
+  const callback = at === 0 ? `. In a callback write (x) => ${fnName}(x)` : "";
   throw new TypeError(
-    `${fnName}: the options must be an object${example}, not the ${kind} ${shown}. In a callback write (x) => ${fnName}(x)`,
+    argument !== undefined
+      ? `${fnName}: ${argument} must be an array or an object, not the ${kind} ${shown}${callback}`
+      : `${fnName}: the options must be an object${example}, not the ${kind} ${shown}${callback}`,
   );
 }
 

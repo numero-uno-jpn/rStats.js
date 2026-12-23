@@ -122,11 +122,11 @@ export function tTest(x: Sample, y?: Sample | TTestOptions, options?: TTestOptio
  */
 export function tTest(formula: string, data: DataFrame, options?: TTestOptions): TTestResult;
 export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame, options: TTestOptions = {}): TTestResult {
-  if (typeof y === "number" || typeof y === "boolean") notOptions(y, options, "tTest", ["mu","naAction","paired"], "y or data"); // generated: option-keys.mjs
+  if (typeof y === "number" || typeof y === "boolean") notOptions(y, options, "tTest", ["mu","alternative","paired"], "y or data"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptionChoice(y, "naAction", T_TEST_NA_ACTION_VALUES, "tTest", []); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptionChoice(y, "alternative", T_TEST_ALTERNATIVE_VALUES, "tTest"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tTest", ["mu","naAction","paired"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "tTest", ["mu","alternative","paired"]); // generated: option-keys.mjs
   checkOptions(options, T_TEST_KEYS, "tTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "naAction", T_TEST_NA_ACTION_VALUES, "tTest", []); // generated: option-keys.mjs
   checkOptionChoice(options, "alternative", T_TEST_ALTERNATIVE_VALUES, "tTest"); // generated: option-keys.mjs

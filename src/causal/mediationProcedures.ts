@@ -406,7 +406,7 @@ const weightOf = (fit: MediationModel, i: number): number => ("family" in fit ? 
  * @category Causal inference
  */
 export function moderatedMediation(modelM: MediationModel, modelY: MediationModel, data: DataFrame, options: ModeratedMediationOptions): ModeratedMediationResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "moderatedMediation", ["treatValue","moderator","robustSE"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "moderatedMediation", ["treatValue","method","robustSE"]); // generated: option-keys.mjs
   checkOptions(options, MODERATED_MEDIATION_KEYS, "moderatedMediation"); // generated: option-keys.mjs
   const { treat, mediator, moderator } = options;
   if (typeof treat !== "string" || typeof mediator !== "string" || typeof moderator !== "string")

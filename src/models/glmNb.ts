@@ -684,7 +684,7 @@ export function glmNb(formula: string, data: DataFrame, options?: GlmNbFormulaOp
  */
 export function glmNb(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions): GlmNbResult;
 export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, options: GlmNbOptions | GlmNbFormulaOptions = {}): GlmNbResult | GlmNbFormulaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glmNb", ["initTheta","naAction","intercept"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "glmNb", ["initTheta","link","intercept"]); // generated: option-keys.mjs
   checkOptions(options, GLM_NB_KEYS, "glmNb"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "link"), GLM_NB_LINK_KEYS, "glmNb", "link"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

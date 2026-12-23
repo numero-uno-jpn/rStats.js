@@ -122,6 +122,9 @@ describe("a primitive where the options object belongs", () => {
     expect(call("rnorm", 3, 100, 1)).toThrow(
       new TypeError("rnorm: the options must be an object, such as { mean: 100 }, not the number 100. In a callback write (x) => rnorm(x)"),
     );
+    expect(call("tTest", [1, 2, 3], [2, 4, 7], "less")).toThrow(
+      new TypeError('tTest: the options must be an object, such as { alternative: "less" }, not the string "less"'),
+    );
     expect(call("pAdjust", [0.1, 0.2], "BH")).not.toThrow();
     expect(call("cor", [1, 2, 3], [1, 3, 2], "spearman")).toThrow('such as { method: "spearman" }');
     expect(call("tTest", [1, 2, 4], [2, 1, 3], "less")).toThrow('not the string "less"');

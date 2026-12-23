@@ -192,7 +192,7 @@ interface MetaincOptions extends MetaCommonOptions {
  * @category Meta-analysis
  */
 export function metainc(e1: readonly number[], t1: readonly number[], e2: readonly number[], t2: readonly number[], options: MetaincOptions = {}): MetaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "metainc", ["incr","sm","sm: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[5], "metainc", ["incr","method","sm: ..."]); // generated: option-keys.mjs
   checkOptions(options, METAINC_KEYS, "metainc"); // generated: option-keys.mjs
   e1 = naNumbers(e1); // generated: na-normalize.mjs
   t1 = naNumbers(t1); // generated: na-normalize.mjs

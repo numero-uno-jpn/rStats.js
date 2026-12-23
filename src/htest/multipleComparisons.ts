@@ -292,7 +292,7 @@ export function kwAllPairsDunnTest(x: Sample, g: readonly GroupLabel[], options:
  * @category Multiple comparisons
  */
 export function kwManyOneDunnTest(x: Sample, g: readonly GroupLabel[], options: KwManyOneDunnTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwManyOneDunnTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kwManyOneDunnTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, KW_MANY_ONE_DUNN_TEST_KEYS, "kwManyOneDunnTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);
@@ -387,7 +387,7 @@ export function dunnettTest(x: Sample, g: readonly GroupLabel[], options: ManyOn
  * @category Multiple comparisons
  */
 export function manyOneUTest(x: Sample, g: readonly GroupLabel[], options: ManyOneUTestOptions = {}): PMCMRResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "manyOneUTest", ["pAdjustMethod: ...","pAdjustMethod","pAdjustMethod: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "manyOneUTest", ["pAdjustMethod: ...","alternative","pAdjustMethod: ..."]); // generated: option-keys.mjs
   checkOptions(options, MANY_ONE_UTEST_KEYS, "manyOneUTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const alternative = matchAlternative(options.alternative);

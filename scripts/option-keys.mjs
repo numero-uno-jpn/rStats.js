@@ -580,7 +580,11 @@ function primitiveCheck(fn, p, expr, params, restIndex) {
   const next = p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;
   const pos = fn.byPosition[p] ?? { keys: [], kinds: {} };
   const keyOf = (...kinds) => pos.keys.find((k) => kinds.some((kind) => pos.kinds?.[k]?.includes(kind))) ?? (pos.keys[0] ? `${pos.keys[0]}: ...` : "");
-  const examples = [keyOf("number"), keyOf("literal", "string"), keyOf("boolean")];
+  // For a string the option that R users give by position most often, and never the handling of missing values
+  // (tTest(x, y, "less") is { alternative: "less" }) where the function has another option
+  const strings = pos.keys.filter((k) => ["literal", "string"].some((kind) => pos.kinds?.[k]?.includes(kind)));
+  const text = ["alternative", "method"].find((k) => strings.includes(k)) ?? strings.find((k) => k !== "naAction") ?? keyOf("literal", "string");
+  const examples = [keyOf("number"), text, keyOf("boolean")];
   // A position that also takes data in some signature (tTest(x, y) and tTest(x, options)), or an object that is not
   // named as options (kernelValue's kernel): the message names the argument instead
   const names = [...new Set(fn.signatures.map((s) => s.params[p]).filter(Boolean))];

@@ -239,7 +239,7 @@ export interface ForecastArimaResult extends ArimaResult {
  * @category Time series
  */
 export function forecastArima(y: readonly number[], options: ForecastArimaOptions = {}): ForecastArimaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "forecastArima", ["frequency","lambda","includeMean"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[2], "forecastArima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_ARIMA_KEYS, "forecastArima"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["order", "seasonal", "xreg"]); // generated: na-normalize.mjs

@@ -1163,7 +1163,7 @@ function maximise(model: MvModel, start: number[], lower: number[], upper: numbe
  * @category Meta-analysis
  */
 export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (readonly number[])[], options: RmaMvOptions = {}): RmaMvResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rmaMv", ["level","mods","intercept"]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "rmaMv", ["level","method","intercept"]); // generated: option-keys.mjs
   checkOptions(options, RMA_MV_KEYS, "rmaMv"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "dist"), RMA_MV_DIST_KEYS, "rmaMv", "dist"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "control"), RMA_MV_CONTROL_KEYS, "rmaMv", "control"); // generated: option-keys.mjs

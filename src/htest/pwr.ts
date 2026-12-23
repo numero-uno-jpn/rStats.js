@@ -357,7 +357,7 @@ export interface PwrTTestResult {
  * @category Effect sizes and power
  */
 export function pwrTTest(options: PwrTTestOptions = {}): PwrTTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrTTest", ["n","d","n: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrTTest", ["n","alternative","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR_TTEST_KEYS, "pwrTTest"); // generated: option-keys.mjs
   let { n, power } = options;
   let d = effect(options.d, "t");
@@ -435,7 +435,7 @@ export interface PwrT2nTestResult {
  * @category Effect sizes and power
  */
 export function pwrT2nTest(options: PwrT2nTestOptions = {}): PwrT2nTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrT2nTest", ["n1","d","n1: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrT2nTest", ["n1","alternative","n1: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR_T2N_TEST_KEYS, "pwrT2nTest"); // generated: option-keys.mjs
   let { n1, n2, power } = options;
   let d = effect(options.d, "t");
@@ -538,7 +538,7 @@ function normalTest(
  * @category Effect sizes and power
  */
 export function pwr2pTest(options: Pwr2pTestOptions = {}): Pwr2pTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwr2pTest", ["h","h","h: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwr2pTest", ["h","alternative","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR2P_TEST_KEYS, "pwr2pTest"); // generated: option-keys.mjs
   const r = normalTest(options.h, options, "h", (n) => Math.sqrt(n / 2), 2 + 1e-10, 1e-10);
   return {
@@ -568,7 +568,7 @@ export function pwr2pTest(options: Pwr2pTestOptions = {}): Pwr2pTestResult {
  * @category Effect sizes and power
  */
 export function pwrPTest(options: Pwr2pTestOptions = {}): Pwr2pTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrPTest", ["h","h","h: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrPTest", ["h","alternative","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR_PTEST_KEYS, "pwrPTest"); // generated: option-keys.mjs
   const r = normalTest(options.h, options, "h", (n) => Math.sqrt(n), 2 + 1e-10, 1e-10);
   return {
@@ -631,7 +631,7 @@ export interface PwrNormTestResult {
  * @category Effect sizes and power
  */
 export function pwrNormTest(options: PwrNormTestOptions = {}): PwrNormTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrNormTest", ["d","d","d: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrNormTest", ["d","alternative","d: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR_NORM_TEST_KEYS, "pwrNormTest"); // generated: option-keys.mjs
   const r = normalTest(options.d, options, "d", (n) => Math.sqrt(n), 1 + 1e-10, 1e-10);
   return {
@@ -700,7 +700,7 @@ export interface Pwr2p2nTestResult {
  * @category Effect sizes and power
  */
 export function pwr2p2nTest(options: Pwr2p2nTestOptions = {}): Pwr2p2nTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwr2p2nTest", ["h","h","h: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwr2p2nTest", ["h","alternative","h: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR2P2N_TEST_KEYS, "pwr2p2nTest"); // generated: option-keys.mjs
   let { n1, n2, power } = options;
   let h = effect(options.h, "p");
@@ -791,7 +791,7 @@ export interface PwrRTestResult {
  * @category Effect sizes and power
  */
 export function pwrRTest(options: PwrRTestOptions = {}): PwrRTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrRTest", ["n","r","n: ..."]); // generated: option-keys.mjs
+  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[1], "pwrRTest", ["n","alternative","n: ..."]); // generated: option-keys.mjs
   checkOptions(options, PWR_RTEST_KEYS, "pwrRTest"); // generated: option-keys.mjs
   let { n, power } = options;
   let r = effect(options.r, "r");
