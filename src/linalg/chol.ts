@@ -35,7 +35,7 @@ const CHOL2INV_KEYS = ["size"] as const;
 export interface CholOptions {
   /** Use diagonal pivoting (largest remaining diagonal first), which also works for positive semi-definite matrices. Default: `false`. */
   pivot?: boolean;
-  /** Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))`. Default: `-1`. Used only with `pivot: true`. */
+  /** Stopping tolerance for the pivoted decomposition. A negative value means `n * eps * max(diag(x))` with eps = 2^-53, as LAPACK. Default: `-1`. Used only with `pivot: true`. */
   tol?: number;
 }
 
@@ -181,7 +181,8 @@ function pstf2(A: Mat, tol: number): { pivot: number[]; rank: number } {
   for (let i = 1; i < n; i++) if (a[at(i, i)]! > a[at(pvt, pvt)]!) pvt = i;
   let ajj = a[at(pvt, pvt)]!;
   if (ajj <= 0 || Number.isNaN(ajj)) return { pivot: piv, rank: 0 };
-  const dstop = tol < 0 ? n * Number.EPSILON * ajj : tol;
+  // (dlamch's eps is half the machine epsilon: a pivot of 1.2e-15 beside 4 is of rank 2, as R)
+  const dstop = tol < 0 ? n * (Number.EPSILON / 2) * ajj : tol;
   const work = new Float64Array(2 * n);
   for (let j = 0; j < n; j++) {
     for (let i = j; i < n; i++) {

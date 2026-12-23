@@ -85,7 +85,9 @@ export type FnValue =
 /**
  * Minimises a function by a quasi-Newton method with a line search. Equivalent to R's `nlm()`. f returns a number, or
  * an object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the
- * same tolerance); the iteration counts are rStats.js's own.
+ * same tolerance); the iteration counts are rStats.js's own. Where the search stops with code 2 or 3 (and `steptol` is
+ * not above its default) but the Newton step of the hessian by differences is large and lowers f, it goes on from
+ * there, so f is called for that hessian at such a stop.
  *
  * @param f The objective function; it returns a value or a value with its analytic gradient.
  * @param p The initial parameter vector.
@@ -124,7 +126,8 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
   const stepmax = options.stepmax ?? Math.max(1000 * Math.sqrt(p.reduce((a, v, i) => a + (v / typsize[i]!) ** 2, 0)), 1000);
   const warnings: string[] = [];
   const call = (x: number[]): { f: number; g?: number[] } => {
-    const r = f(x);
+    // (a copy: a function that writes to its argument changed the point of the search)
+    const r = f(x.slice());
     if (typeof r === "number") return { f: r };
     if (r.gradient !== undefined && r.gradient.length !== n) {
       if (!warnings.includes("gradient supplied is of the wrong length or mode, so ignored")) warnings.push("gradient supplied is of the wrong length or mode, so ignored");
@@ -147,6 +150,11 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
   let x = Array.from(p);
   let c0 = call(x);
   if (!Number.isFinite(c0.f)) throw new RangeError("function value is not finite at the starting point");
+  // an objective beyond 2^400 or below 2^-400 at the start is minimised divided by a power of 2 (exact) and its values
+  // multiplied back: the products of gradients overflowed (or underflowed) and the search stopped far from the minimum
+  // with code 2 (a quadratic times 1e200). Within that range nothing changes
+  const size = Math.abs(c0.f);
+  if (size > 2 ** 400 || (size > 0 && size < 2 ** -400)) return scaledNlm(f, p, options, Math.floor(Math.log2(size)), fscaleGiven ?? Math.min(1, size));
   let fx = c0.f;
   // the scale of f in the gradient test: R's 1, or |f(x0)| when f is smaller (R stops far from the minimum of a
   // function scaled by 1e-8: Decisions 6)
@@ -158,6 +166,7 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
   let H: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? Math.max(Math.abs(fx), fscale) / typsize[i]! ** 2 : 0)));
   let code = 0, iterations = 0, maxSteps = 0;
   if (scaledGrad(g, x, fx) <= gradtol * 1e-3) code = 1;
+  for (let again = 0; ; again++) {
   while (code === 0) {
     if (iterations >= iterlim) { code = 4; break; }
     iterations++;
@@ -179,7 +188,9 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
       if (fNew <= fx + 1e-4 * lambda * slope) { found = true; break; }
       if (lambda < minLambda) break;
       let next: number;
-      if (k === 0 || !Number.isFinite(fNew)) next = Number.isFinite(fNew) ? -slope / (2 * (fNew - fx - slope)) : lambda * 0.1;
+      // (the cubic needs two finite trial values: after one that was not, the quadratic at this step; the cubic gave NaN
+      // and f was called with NaN for the rest of the search)
+      if (k === 0 || !Number.isFinite(fNew) || !Number.isFinite(prevF)) next = Number.isFinite(fNew) ? (-slope * lambda * lambda) / (2 * (fNew - fx - lambda * slope)) : lambda * 0.1;
       else {
         const r1 = fNew - fx - lambda * slope, r2 = prevF - fx - prevLambda * slope;
         const a = (r1 / lambda ** 2 - r2 / prevLambda ** 2) / (lambda - prevLambda);
@@ -231,9 +242,51 @@ export function nlm(f: (x: number[]) => FnValue, p: readonly number[], options: 
     else if (iterations > 1 && relStep <= steptol) code = 2;
     else if (maxSteps >= 5) code = 5;
   }
+  // A stop because the steps became small (2) or the search failed (3) is checked with the hessian by differences: with
+  // curvatures that differ by orders of magnitude the secant approximation takes steps far too short in the flat
+  // directions, and code 2 came far from the minimum (an ordinary regression on x of 1000 to 6000). Where the Newton
+  // step of that hessian is large and lowers f, the search goes on from there
+  // (a steptol above the default asks for the early stop, as in R: it is left)
+  if ((code !== 2 && code !== 3) || steptol > 1e-6 || again >= 5 || iterations >= iterlim) break;
+  const B = fdHessian((v) => call(v).f, x, fx, typsize, eta);
+  if (!B.every((row) => row.every((v) => Number.isFinite(v)))) break;
+  const d = solvePD(B, g.map((v) => -v));
+  if (!(maxOf(d.map((v, i) => Math.abs(v) / Math.max(Math.abs(x[i]!), typsize[i]!))) > Math.max(1e-4, 100 * steptol))) break;
+  let xNew = x, cNew = c0, lower = false;
+  for (let lambda = 1; lambda > 1e-3 && !lower; lambda /= 4) {
+    xNew = x.map((v, i) => v + lambda * d[i]!);
+    cNew = call(xNew);
+    lower = cNew.f < fx - 1e-7 * Math.abs(fx);
+  }
+  if (!lower) break;
+  iterations++;
+  x = xNew; fx = cNew.f; c0 = cNew;
+  if (!analytic) central = true;
+  g = cNew.g ?? fdGrad(x, fx);
+  H = B;
+  code = scaledGrad(g, x, fx) <= gradtol ? 1 : 0;
+  }
   const out: NlmResult = { minimum: fx, estimate: x, gradient: g, code, iterations, warnings };
   if (options.hessian === true) out.hessian = fdHessian((v) => call(v).f, x, fx, typsize, eta);
   return reported("nlm", out);
+}
+
+/** nlm of f / 2^k, its values given back multiplied by 2^k */
+function scaledNlm(f: (x: number[]) => FnValue, p: readonly number[], options: NlmOptions, k: number, fscale: number): NlmResult {
+  const half = Math.trunc(k / 2);
+  const down = (v: number): number => v * 2 ** -half * 2 ** -(k - half);
+  const up = (v: number): number => v * 2 ** half * 2 ** (k - half);
+  const r = nlm((x) => {
+    const v = f(x);
+    if (typeof v === "number") return down(v);
+    return v.gradient === undefined ? down(v.value) : { value: down(v.value), gradient: Array.from(v.gradient, down) };
+  }, p, { ...options, fscale: down(fscale) });
+  return {
+    ...r,
+    minimum: up(r.minimum),
+    gradient: r.gradient.map(up),
+    ...(r.hessian === undefined ? {} : { hessian: r.hessian.map((row) => row.map(up)) }),
+  };
 }
 
 /** Forward second differences of f with step (10^-ndigit)^(1/3) max(|x_i|, typsize_i) */

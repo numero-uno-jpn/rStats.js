@@ -113,10 +113,10 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
   };
   const R = (t: number[], sOld: readonly number[]): number => {
     const b = barrier(t, sOld);
-    return Number.isNaN(b) ? NaN : f(t) - bsign * mu * b;
+    return Number.isNaN(b) ? NaN : f(t.slice()) - bsign * mu * b;
   };
   const dR = (t: number[], sOld: readonly number[]): number[] => {
-    const g = grad!(t), s = slack(t);
+    const g = grad!(t.slice()), s = slack(t);
     const out = g.slice();
     for (let i = 0; i < m; i++) {
       const c = sOld[i]! / s[i]! - 1;
@@ -139,7 +139,7 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
   // "decreased" where it fell.
   const wrongWay = Math.sign(mu) * bsign;
   let increase = false;
-  let fOld = wrongWay === 0 ? NaN : f(th);
+  let fOld = wrongWay === 0 ? NaN : f(th.slice());
   const warnings: string[] = [];
   // (the slacks the last inner minimisation was run with: R's barrier.value is the barrier of that run at its
   // optimum, so that value = res.value - barrierValue is f at par; experiments/hold1444, optim H1)
@@ -162,7 +162,7 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
     }
     objOld = obj;
     if (wrongWay !== 0) {
-      const fv = f(th);
+      const fv = f(th.slice());
       if (wrongWay * fv > wrongWay * fOld) {
         increase = true;
         break;
@@ -178,7 +178,7 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
     ...res!,
     // f at the solution evaluated directly, as R (1.47.0): res.value - barrierValue lost f where it is far below the
     // barrier (f of 1e-300 next to a barrier of 1e-3 gave 0; experiments/w147/w3/03b-constroptim-value.R)
-    value: f(th),
+    value: f(th.slice()),
     counts,
     convergence: increase ? 11 : converged ? res!.convergence : 7,
     message: increase

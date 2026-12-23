@@ -620,7 +620,7 @@ function evalCubic(sp: Cubic, xq: Sample, deriv0: number): number[] {
       case 0: return y[i]! + h * (b[i]! + h * (c[i]! + h * di));
       case 1: return b[i]! + h * (2 * c[i]! + h * (3 * di));
       case 2: return 2 * c[i]! + h * (6 * di);
-      default: return 6 * di;
+      default: return Number.isNaN(h) ? NaN : 6 * di;
     }
   });
 }
@@ -851,6 +851,16 @@ function fritschCarlsonSlopes(x: readonly number[], y: readonly number[]): numbe
       m[k + 1] = tau * beta;
     }
   }
+  // A flat interval sets the slopes at both its ends to 0 after the interval on its left was tested with the slope it
+  // had: what was inside the monotone region can be left outside it, with one slope 0 and the other above 3 secants
+  // (the data 0, 13, 15, 15 rose above 15 and fell again; Fritsch and Carlson set these slopes to 0 first). Such a
+  // slope is brought to 3 secants, the edge of the region; no other slope changes
+  for (let k = n - 2; k >= 0; k--) {
+    const Sk = S[k]!;
+    if (Sk === 0) continue;
+    if (m[k + 1] === 0 && m[k]! / Sk > 3) m[k] = 3 * Sk;
+    if (m[k] === 0 && m[k + 1]! / Sk > 3) m[k + 1] = 3 * Sk;
+  }
   return m;
 }
 
@@ -964,6 +974,7 @@ export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
   m = naNumbers(m); // generated: na-normalize.mjs
   const n = x.length;
   if (y.length !== n || m.length !== n) throw new RangeError("'x', 'y' and 'm' must have the same length");
+  if (n === 0) throw new RangeError("zero non-NA points");
   const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => x[a]! - x[b]!);
   const X = order.map((i) => x[i]!);
   const Y = order.map((i) => y[i]!);
@@ -1086,7 +1097,14 @@ export function barylag(xi: Sample, yi: Sample, x: Sample): number[] {
       sumAbs += Math.abs(t);
       sumAbsNum += Math.abs(t * Y[j]!);
     }
-    const r = num / den;
+    let r = num / den;
+    // where the terms t_j y_j fall below the normal range (large nodes, values of 1e-300: the sum was 0), again with
+    // the y_j divided by the power of 2 of the largest
+    if (finiteData && yTop !== -Infinity && sumAbsNum < 2 ** -970) {
+      let scaled = 0;
+      for (let j = 0; j < n; j++) scaled += (w[j]! / ((half ? v / 2 : v) - Xc[j]!)) * ldexp(Y[j]!, -yTop);
+      r = ldexpWide(scaled / den, yTop);
+    }
     // The denominator lost to cancellation while the numerator did not: a rounded sum of the t_j is not below 2^-53
     // of the largest |t_j| unless large terms cancelled exactly, leaving only terms below their rounding error. The
     // nodes 0, 2^-250, 2^-249, 2^-600 at 2^-300 have t_0 = -2^300 and t_3 = 2^300 cancelling to den = 0, so y = x gave

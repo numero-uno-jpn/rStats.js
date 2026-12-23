@@ -58,7 +58,13 @@ export function polyroot(z: readonly number[]): {
   // the scale sigma = 2^e of the roots: |a0 / an|^(1/n), in exponents (no overflow)
   const e = Math.round((Math.log2(Math.abs(a[0]!)) - Math.log2(Math.abs(a[n]!))) / n);
   // q(w) = p(2^e w) / (an 2^(e n)): monic, coefficients c_i = a_i 2^(e i) / (an 2^(e n))
-  const c = a.map((v, i) => scale2(v / a[n]!, e * (i - n)));
+  const c = a.map((v, i) => {
+    const q = v / a[n]!;
+    if (v === 0 || (Math.abs(q) >= 2 ** -1022 && Math.abs(q) < Infinity)) return scale2(q, e * (i - n));
+    // the quotient itself leaves the normal range (1e-200 / 1e200): mantissas and exponents apart
+    const ev = Math.floor(Math.log2(Math.abs(v))), ea = Math.floor(Math.log2(Math.abs(a[n]!)));
+    return scale2(scale2(v, -ev) / scale2(a[n]!, -ea), ev - ea + e * (i - n));
+  });
   // the companion matrix of q (rows): ones on the subdiagonal, -c in the last column
   const C = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (j === n - 1 ? -c[i]! : i === j + 1 ? 1 : 0)));
   const ev = eigen(C, { symmetric: false, onlyValues: true });

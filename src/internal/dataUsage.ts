@@ -421,7 +421,9 @@ export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly 
     else if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
     else if (!Number.isFinite(te[i]!)) u.drop(i, "nonFinite", "TE");
     const s = se[i];
-    if (s === undefined || Number.isNaN(s)) u.drop(i, "missing", "seTE");
+    // (a given standard error of 0 is in the result as NaN: it was counted as missing)
+    if (inputs?.["seTE"]?.[i] === 0) u.drop(i, "invalidValue", "seTE");
+    else if (s === undefined || Number.isNaN(s)) u.drop(i, "missing", "seTE");
     else if (!Number.isFinite(s)) u.drop(i, "nonFinite", "seTE");
     else if (!(s > 0)) u.drop(i, "invalidValue", "seTE");
   }

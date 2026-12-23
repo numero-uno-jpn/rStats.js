@@ -432,6 +432,12 @@ export function variableMetric(s: Pick<Scaled, "f" | "g">, start: readonly numbe
       fnEvals += search.evals;
       value = search.value;
       let progressed = search.accepted;
+      // a search that failed where f is not finite: back to the point it started from (the result was a rejected trial
+      // point, outside the domain of f, with its value NaN)
+      if (!progressed && !Number.isFinite(value)) {
+        for (let i = 0; i < n; i++) point[i] = from[i]!;
+        value = best;
+      }
       // too small a change counts as none, with the value taken as the best
       if (!(value > abstol && Math.abs(value - best) > reltol * (Math.abs(best) + reltol))) {
         progressed = false;
@@ -498,6 +504,14 @@ function conjugateGradients(s: Scaled, start: readonly number[], type: number, a
   const dir = new Array<number>(n);
   const prevGrad = new Array<number>(n);
   const from = new Array<number>(n).fill(0);
+  // the point of the best value: the result (`from`, the point of the last gradient, with that value gave a par whose
+  // f was not `value` where maxit or abstol ended the search)
+  const bestPoint = start.slice();
+  const keep = (): void => {
+    for (let i = 0; i < n; i++) bestPoint[i] = point[i]!;
+  };
+  // (`from` where it is the best point but for the last bits)
+  const result = (): number[] => (from.every((v, i) => Math.abs(v - bestPoint[i]!) <= 1e-12 * Math.max(1, Math.abs(v))) ? from.slice() : bestPoint);
   let moved = true;
   let inner = 0;
   let numer = 0;
@@ -512,7 +526,7 @@ function conjugateGradients(s: Scaled, start: readonly number[], type: number, a
       inner++;
       gradEvals++;
       // the result is the point of the last gradient, with the best value
-      if (gradEvals > maxit) return { par: from.slice(), value: best, fnEvals, gradEvals, code: 1 };
+      if (gradEvals > maxit) return { par: result(), value: best, fnEvals, gradEvals, code: 1 };
       const grad = s.g(point);
       numer = 0;
       let denom = 0;
@@ -545,8 +559,14 @@ function conjugateGradients(s: Scaled, start: readonly number[], type: number, a
       value = search.value;
       moved = search.accepted;
       const step = search.step;
+      // as BFGS: after a search that failed where f is not finite, back to its start
+      if (!moved && !Number.isFinite(value)) {
+        for (let i = 0; i < n; i++) point[i] = from[i]!;
+        value = best;
+      }
       if (moved) {
         best = value;
+        keep();
         // minimum of the parabola through the start (value and slope) and the accepted point. (R's cgmin forms it after
         // setting the start's value to the accepted one, so the curvature is -2 slope step and the trial point always
         // the midpoint; issue #15)
@@ -557,15 +577,17 @@ function conjugateGradients(s: Scaled, start: readonly number[], type: number, a
           best = value;
           value = s.f(point);
           fnEvals++;
-          if (value < best) best = value;
-          else for (let i = 0; i < n; i++) point[i] = from[i]! + step * dir[i]!;
+          if (value < best) {
+            best = value;
+            keep();
+          } else for (let i = 0; i < n; i++) point[i] = from[i]! + step * dir[i]!;
         }
       }
       firstStep = Math.min(1, GROWTH * step);
     } while (moved && inner !== n);
     if (inner === 1 && (!moved || !(numer > threshold) || best <= abstol)) break;
   }
-  return { par: from.slice(), value: best, fnEvals, gradEvals, code: 0 };
+  return { par: result(), value: best, fnEvals, gradEvals, code: 0 };
 }
 
 /**
