@@ -269,8 +269,6 @@ export interface LmerResult extends NaActionResult {
  * residuals of about 90 are 40 ulps; issue #12)
  */
 const EXACT_FIT = 16 * Number.EPSILON;
-/** Below this × max |y − Xβ₀|, a residual standard deviation is the rounding of the residuals of an exact fit */
-const EXACT_RESIDUALS = 1e-10;
 const EXACT_FIT_ERROR =
   "lmer: the response is fitted exactly by the fixed effects (a constant response, for example), so the residual variance is 0";
 
