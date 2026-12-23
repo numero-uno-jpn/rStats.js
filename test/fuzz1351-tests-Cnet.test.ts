@@ -148,11 +148,6 @@ const NET_FNS = ["netmeta", "netcomb", "discomb", "netleague", "netmeasures", "n
 /** The data far from 1: a standard error outside [1e-5, 1e5] (the axes pow2, scaleTiny, scaleHuge) or an effect beyond 1e6 (offset) */
 const farFromOne = (c: FuzzCase): boolean =>
   nums(c.input.seTE).some((t) => Number.isFinite(t) && (t < 1e-5 || t > 1e5)) || nums(c.input.TE).some((t) => Number.isFinite(t) && Math.abs(t) > 1e6);
-/** A missing contrast in a study with several rows */
-const missingInMultiarm = (c: FuzzCase): boolean => {
-  const te = nums(c.input.TE), se = nums(c.input.seTE), st = strs(c.input.studlab);
-  return st.some((s, i) => (Number.isNaN(te[i]!) || Number.isNaN(se[i]!)) && st.filter((x) => x === s).length > 1);
-};
 /** A three-arm study whose contrasts are inconsistent within netmeta's tol.multiarm (the experiment's study "multi": A:B, A:C, B:C) */
 const inconsistentWithinTol = (c: FuzzCase): boolean => {
   const te = nums(c.input.TE), st = strs(c.input.studlab);
@@ -196,11 +191,6 @@ const KNOWN: KnownFuzz[] = [
     fn,
     when: (c) => c.r.error === undefined && farFromOne(c) && thrown(c) === "",
     reason: "D0809 (NEW-Cnet-6, R's inaccuracy): data far from 1: R's fit depends on the scale (the pow2 cases times 2^20 in R agree with rStats.js, experiments/check1351-cnet-probe3.json; a tree of two comparisons gets R's Q 88 for 0); rStats.js's is scale-free (check: the data far from 1)",
-  })),
-  ...["netmeta", "netsplit", "decomp.design"].map((fn): KnownFuzz => ({
-    fn,
-    when: (c) => /object 'allstudies' not found/.test(c.r.error ?? "") && missingInMultiarm(c),
-    reason: "D1346 (NEW-Cnet-7, R's failure): a missing contrast of a multi-arm study: R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study (check: R's error and a missing contrast in a study with several rows)",
   })),
   ...["netmeta"].map((fn): KnownFuzz => ({
     fn,

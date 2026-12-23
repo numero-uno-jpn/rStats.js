@@ -89,7 +89,19 @@ describe("netmeta", () => {
     const msg = /wrong number of comparisons/;
     expect(() => netmeta([0.5, 0.9], [0.3, 0.3], ["A", "A"], ["B", "C"], ["m", "m"])).toThrow(msg);
     expect(() => netmeta([0.5, 0.5], [0.3, 0.3], ["A", "A"], ["B", "B"], ["m", "m"])).toThrow(msg);
-    // (a contrast given as NaN is left out as before, D1346: not changed here)
+    // a contrast that is missing, or has a seTE of 0, leaves the set incomplete in the same way
+    const [t1, t2, st] = [["A", "A", "B", "A"], ["B", "C", "C", "B"], ["m", "m", "m", "s"]];
+    const inactiveA = (te: number[], se: number[], a: string[], b: string[], s: string[]) => discomb(te, se, a, b, s, { inactive: "A" });
+    for (const f of [netmeta, inactiveA]) {
+      expect(() => f([0.2, 0.5, NaN, 0.3], [0.2, 0.25, 0.3, 0.2], t1, t2, st)).toThrow(msg);
+      expect(() => f([0.2, 0.5, 0.3, 0.3], [0.2, 0.25, 0, 0.2], t1, t2, st)).toThrow(msg);
+      // an arm missing as a whole leaves a complete two-arm study: fitted, with the warning
+      const r = f([0.2, NaN, NaN, 0.3], [0.2, 0.25, 0.3, 0.2], t1, t2, st);
+      expect(r.warnings.join()).toMatch(/not considered/);
+      const est = (x: typeof r) => ("TE.common" in x ? x["TE.common"] : x["Comp.common"]);
+      expect(JSON.stringify(est(r))).toMatch(/\d\.\d/);
+      expect(est(r)).toEqual(est(f([0.2, 0.3], [0.2, 0.2], ["A", "A"], ["B", "B"], ["m", "s"])));
+    }
     expect(() => discomb([0.5, 0.9], [0.3, 0.3], ["A", "A"], ["B", "C"], ["m", "m"])).toThrow(msg);
     expect(() => netmeta([0.5, 0.9], [0.2, Infinity], ["A", "A"], ["B", "C"], ["1", "2"])).toThrow(RangeError);
   });

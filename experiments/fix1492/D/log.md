@@ -44,3 +44,4 @@
 - rma's result does not keep `control`: the refits of regtest and baujatPlotData use the default iteration.
 - emmeans on an emmprep fit reads the same covariance as predictRma did (a large common value of a moderator), not run.
 - metaSubgroup takes no metapropGlmm refit (its Q is a pair; it threw before and still does).
+- again M3 / stage2 M3, the open part (coordinator, 12-23): a contrast of a multi-arm study given as NaN or with seTE 0 is an error unless every pair of the remaining arms stays (it was left out and its variance counted as 0: wrong weights). R fails there too, so D1346 is no longer a difference: remove the entry from differences/. netmeta, discomb, and what is built on them.

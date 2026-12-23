@@ -23,3 +23,4 @@
 - forestPlotData (rma.mh, rma.peto, rma.mv, rma.glmm): studies renumbered and slab ignored; now the fit's labels / input numbers; labels may be given for all studies.
 - metagen dataUsage: seTE 0 was "missing"; now "invalidValue".
 - format of a meta-analysis: heterogeneity dropped when an interval is NaN (k = 2); now shown.
+- netmeta, discomb: a multi-arm study with one contrast missing (NaN) or of seTE 0 was fitted with wrong weights and a warning; now an error, unless a whole arm is missing.
