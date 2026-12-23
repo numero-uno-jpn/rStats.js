@@ -436,6 +436,9 @@ htestSuite({
   },
 });
 /** Arguments without the empty lists that R's NULL becomes in the repeated cases of oracle/ansariconf.R */
+/** Whether R's estimate of ansari.test is an end of the range of its search (positive data) */
+const ansariAtEnd = (x: number[], y: number[], estimate: number): boolean =>
+  [Math.min(...x) / Math.max(...y), Math.max(...x) / Math.min(...y)].some((end) => Math.abs(estimate - end) <= 1e-12 * end);
 const present = (args: Record<string, HTestArg>): Record<string, HTestArg> =>
   Object.fromEntries(Object.entries(args).filter(([, v]) => !(Array.isArray(v) && v.length === 0)));
 htestSuite({
@@ -458,6 +461,9 @@ htestSuite({
   fieldTolerance: { estimate: 1e-4, confInt: 1e-4 },
   knownDifference: (a, field, expected, actual) => {
     const r = oneMinusP(a, field, expected, actual);
+    if (r === undefined && field === "estimate" && ansariAtEnd(arg.vec(a.x) ?? [], arg.vec(a.y)!, expected)) {
+      return "1.49.2 (review4 R4): R's estimate is an end of its search range; rStats.js gives the crossing of the mean inside it";
+    }
     if (r !== undefined || field !== "pValue") return r;
     const x = arg.vec(a.x) ?? [];
     const y = arg.vec(a.y)!;
