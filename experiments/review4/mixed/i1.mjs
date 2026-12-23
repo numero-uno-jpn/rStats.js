@@ -1,0 +1,10 @@
+import {N,O,rng,T,rel} from "./h.mjs";
+const agg={};for(const [n,L] of [["N",N],["O",O]])for(let e=0;e<=7;e+=.5)for(let s=1;s<=25;s++){const R=rng(s*41);const sb=10**e;const y=[],g=[],G=4+R.i(6),m=2+R.i(5);for(let k=0;k<G;k++){const a=R.n()*sb;for(let j=0;j<m;j++){y.push(a+R.n());g.push("g"+k)}}
+ const mu=y.reduce((a,b)=>a+b)/y.length;let ssb=0,ssw=0;for(let k=0;k<G;k++){const v=y.slice(k*m,k*m+m);const q=v.reduce((a,b)=>a+b)/m;ssb+=m*(q-mu)**2;v.forEach(z=>ssw+=(z-q)**2)}const msw=ssw/(G*(m-1)),msb=ssb/(G-1);
+ const r=T(()=>L.lmer("y~1+(1|g)",{y,g}));const k=n+" sd ratio 1e"+e;agg[k]??={err:0,bad:0,ex:""};if(r.err){agg[k].err++;agg[k].ex=r.err.slice(0,70)+" s"+s}else if(msb>msw&&(rel(r.sigma**2,msw)>1e-4||rel(r.varCorr[0].sd[0]**2,(msb-msw)/m)>1e-4)){agg[k].bad++;agg[k].ex=[s,r.sigma,Math.sqrt(msw),r.varCorr[0].sd[0],Math.sqrt((msb-msw)/m)].join()}}
+for(const k in agg)if(agg[k].err||agg[k].bad)console.log(k,JSON.stringify(agg[k]));
+// slopes with large variance, x unit & y unit & y origin
+const b={};let n=0;const t0=Date.now();for(let s=1;Date.now()-t0<25000;s++){const R=rng(s*43);const sc=10**(R.u()*4);const d={y:[],x:[],g:[]};for(let k=0;k<7;k++){const a=R.n()*sc,q=R.n()*sc;for(let j=0;j<6;j++){const x=R.n();d.x.push(x);d.g.push("g"+k);d.y.push(a+q*x+R.n())}}
+ const f=(D,ys)=>T(()=>{const r=N.lmer("y~x+(x|g)",D);return [r.sigma/ys,r.varCorr[0].sd[0]/ys,r.coefTable.stdError[1]/ys]});const A=f(d,1);n++;for(const [t,D,ys] of [["y*1e-6",{...d,y:d.y.map(v=>v*1e-6)},1e-6],["y*1e6",{...d,y:d.y.map(v=>v*1e6)},1e6],["y+45000",{...d,y:d.y.map(v=>v+45000)},1],["rev",Object.fromEntries(Object.entries(d).map(([k,v])=>[k,v.slice().reverse()])),1],["x*100",{...d,x:d.x.map(v=>v*100)},1]]){const B=f(D,ys);b[t]??=[];if(A.err||B.err){if(A.err!==B.err)b[t].push([s,sc,A.err??"ok",B.err??"ok"])}else{if(t==="x*100")B[2]*=100;const m=Math.max(...A.map((v,i)=>rel(v,B[i])));if(m>1e-4)b[t].push([s,sc,m,A,B])}}
+ if(A.err)(b.E??=[]).push([s,sc,A.err])}
+console.log(n);for(const k in b)console.log(k,b[k].length,JSON.stringify(b[k].slice(0,2)));

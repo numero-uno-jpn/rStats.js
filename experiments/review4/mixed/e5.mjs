@@ -1,0 +1,12 @@
+import {N,O,rng} from "./h.mjs";const gen=s=>{const R=rng(s*13);const d={y:[],x:[],g:[]};const G=6+R.i(4);for(let k=0;k<G;k++){const a=R.n(),b=a*.4+R.n()*.05;for(let j=0;j<6;j++){const x=R.i(5);d.x.push(x);d.g.push("g"+k);d.y.push(a+.5*x+b*x+R.n()*1.2)}}return d};
+const d=gen(5);const n=d.y.length;
+// own ML deviance by group blocks, beta profiled by GLS (or slope fixed)
+function dev(s1,s2,c,sg,fixB){let XX=[[0,0],[0,0]],Xy=[0,0],yy=0,ld=0;for(let k=0;k*6<n;k++){const id=[...Array(6)].map((_,j)=>k*6+j);const V=id.map(i=>id.map(j=>s1*s1+c*s1*s2*(d.x[i]+d.x[j])+s2*s2*d.x[i]*d.x[j]+(i===j?sg*sg:0)));
+ const L=V.map(r=>r.slice());for(let i=0;i<6;i++){for(let j=0;j<=i;j++){let v=V[i][j];for(let m=0;m<j;m++)v-=L[i][m]*L[j][m];L[i][j]=i===j?Math.sqrt(v):v/L[j][j]}ld+=2*Math.log(L[i][i])}
+ const sol=v=>{const o=[];for(let i=0;i<6;i++){let q=v[i];for(let m=0;m<i;m++)q-=L[i][m]*o[m];o.push(q/L[i][i])}return o};const a=sol(id.map(()=>1)),b=sol(id.map(i=>d.x[i])),y=sol(id.map(i=>d.y[i]));for(let i=0;i<6;i++){XX[0][0]+=a[i]*a[i];XX[0][1]+=a[i]*b[i];XX[1][1]+=b[i]*b[i];Xy[0]+=a[i]*y[i];Xy[1]+=b[i]*y[i];yy+=y[i]*y[i]}}
+ const D=XX[0][0]*XX[1][1]-XX[0][1]**2;const b0=(Xy[0]*XX[1][1]-XX[0][1]*Xy[1])/D,b1=(XX[0][0]*Xy[1]-XX[0][1]*Xy[0])/D;return n*Math.log(2*Math.PI)+ld+yy-b0*Xy[0]-b1*Xy[1]}
+function nm(f,x0){let S=[x0,...x0.map((_,i)=>x0.map((v,j)=>v+(i===j?.3:0)))].map(x=>[f(x),x]);for(let it=0;it<1500;it++){S.sort((a,b)=>a[0]-b[0]);const w=S.at(-1)[1],c=x0.map((_,j)=>S.slice(0,-1).reduce((s,v)=>s+v[1][j],0)/x0.length);const at=t=>{const x=c.map((v,j)=>v+t*(w[j]-v));return [f(x),x]};const r=at(-1);if(r[0]<S[0][0]){const e=at(-2);S[S.length-1]=e[0]<r[0]?e:r}else if(r[0]<S.at(-2)[0])S[S.length-1]=r;else{const q=at(.5);if(q[0]<S.at(-1)[0])S[S.length-1]=q;else S=S.map(v=>{const x=v[1].map((u,j)=>(u+S[0][1][j])/2);return [f(x),x]})}}return Math.min(...S.map(v=>v[0]))}
+const best=(f,k)=>Math.min(...[-1,0,1].flatMap(a=>[2,-2,0].map(c=>nm(f,[a,c,.1].slice(0,k)))));
+const m0=Math.min(...[-1,0].map(a=>nm(x=>dev(Math.exp(x[0]),Math.exp(x[1]),Math.tanh(x[2]),Math.exp(x[3])),[a,-1,2,.1])));console.log("ML dev",m0,N.lmer("y~x+(x|g)",d,{REML:false}).deviance);
+const p1=s1=>best(x=>dev(s1,Math.exp(x[0]),Math.tanh(x[1]),Math.exp(x[2])),3)-m0;console.log("sig01 2.1579",p1(2.1579),"2.1017",p1(2.1017));
+const ps=s=>best(x=>dev(Math.exp(x[0]),Math.exp(x[2]-1),Math.tanh(x[1]),s),3)-m0;console.log("sigma .91656",ps(.91656),".92337",ps(.92337),"target 3.841459");

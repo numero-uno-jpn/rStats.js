@@ -1,0 +1,4 @@
+import {N,O,rng,T} from "./h.mjs";
+const [,,L,s,sh,u,find]=process.argv;const gen=s=>{const R=rng(s*13);const d={y:[],x:[],g:[]};const G=6+R.i(4);for(let k=0;k<G;k++){const a=R.n(),b=a*.4+R.n()*.05;for(let j=0;j<6;j++){const x=R.i(5);d.x.push(x);d.g.push("g"+k);d.y.push(a+.5*x+b*x+R.n()*1.2)}}return d};
+if(L==="find"){const o=[];for(let q=1;q<60;q++){const f=N.lmer("y~x+(x|g)",gen(q),{REML:q%2===0});o.push([q,f.varCorr[0].corr[0][1].toFixed(7),f.varCorr[0].sd.map(v=>v.toFixed(2))].join())}console.log(o.join("\n"))}
+else{const d=gen(+s);const t=performance.now();const q=T(()=>({N,O})[L].confintLmer(({N,O})[L].lmer("y~x+(x|g)",{...d,x:d.x.map(v=>(v+ +sh)*u)},{REML:s%2===0})));console.log(L,s,sh,u,q.err??JSON.stringify([q.names??q.parm,q.lower.map(v=>+v.toPrecision(5)),q.upper.map(v=>+v.toPrecision(5)),q.warnings]).slice(0,600),(performance.now()-t).toFixed(0)+"ms")}

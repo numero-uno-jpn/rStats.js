@@ -1,0 +1,9 @@
+import {N,O,rng,T,maxrel} from "./h.mjs";
+// type I/II/III invariance to units, covariate constant in one level, interactions, contrasts
+const bad={};let cnt=0;const t0=Date.now();
+for(let s=1;Date.now()-t0<45000;s++){const R=rng(s*17);const d={y:[],x:[],z:[],g:[],f:[],h:[],w:[]};for(let k=0;k<8;k++){const a=R.n();for(let j=0;j<7;j++){const f="abc"[R.i(3)];const x=(s%3===0&&f==="b")?1.5:R.n()+(s%2?0:3);d.f.push(f);d.h.push("pq"[R.i(2)]);d.x.push(x);d.z.push(R.n());d.g.push("g"+k);d.w.push([0,1,2][R.i(3)]);d.y.push(a+.5*x+R.n())}}
+ const form=["y~x*f+z+(1|g)","y~x*f*h+(1|g)","y~x*z+f+(1|g)","y~f*h+x+(1|g)","y~x+f:x+(1|g)","y~h+f/x+(1|g)"][R.i(6)];const con=[undefined,{f:"contr.sum"},{f:"contr.helmert"}][R.i(3)];const opt={REML:false};if(con)opt.contrasts=con;if(R.u()<.4)opt.weights="w";
+ const q=(u,uz,L=N)=>{const f=L.lmer(form,{...d,x:d.x.map(v=>v*u),z:d.z.map(v=>v*uz)},opt);const o={};for(const type of ["I","II","III"]){const a=L.lmerAnova(f,{type});o[type]=[a.F,a.numDF,a.denDF].flat()}return o};
+ const b=T(()=>q(1,1));if(b.err){(bad["BERR "+b.err]??=[]).push(s);continue}cnt++;
+ for(const [u,uz] of [[1e6,1],[1e-6,1],[1e-3,1e4],[1e9,1e-4]]){const o=T(()=>q(u,uz));const ob=T(()=>q(1,1,O));if(o.err){(bad["ERR"]??=[]).push([s,form,con,u,uz,o.err]);continue}for(const t in b){const v=maxrel(b[t],o[t],.01);if(!(v<1e-4))(bad[t]??=[]).push([v,s,form,JSON.stringify(opt),u,uz,b[t].map(v=>+v.toPrecision(5)).join(),o[t].map(v=>+v.toPrecision(5)).join(),"old",ob.err??ob[t].map(v=>+v.toPrecision(5)).join()])}}}
+console.log(cnt);for(const k in bad){console.log(k,bad[k].length);console.log("not const level:",bad[k].filter(v=>v[1]%3).length);const fm={};bad[k].forEach(v=>fm[v[2]]=(fm[v[2]]??0)+1);console.log(fm);bad[k].filter(v=>v[1]%3).slice(0,3).forEach(v=>console.log("   ",JSON.stringify(v)))}
