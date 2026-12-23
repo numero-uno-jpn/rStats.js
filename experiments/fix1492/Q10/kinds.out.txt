@@ -1,0 +1,59 @@
+surface interpolate
+ordinary, uniform    data 3780: worse 0 (Q6 0), off 103 / 103; between 5124: worse 0 (Q6 0), off 175 / 175; beyond 0.212 / 0.212 / 0.212; same bits 60 of 60
+ordinary, normal     data 3780: worse 0 (Q6 0), off 104 / 104; between 5124: worse 0 (Q6 0), off 179 / 179; beyond 0.298 / 0.298 / 0.298; same bits 60 of 60
+even steps           data 3780: worse 0 (Q6 0), off 84 / 84; between 5124: worse 0 (Q6 0), off 133 / 133; beyond 0.187 / 0.187 / 0.187; same bits 60 of 60
+ties, 6 doses        data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 56 / 56; beyond 0.0460 / 0.0460 / 4.41; same bits 40 of 60
+dose ladder          data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 53 / 53; beyond 2.73 / 2.73 / 21.5; same bits 40 of 60
+near-ties 1e-9       data 3780: worse 0 (Q6 439), off 2 / 38; between 5124: worse 0 (Q6 491), off 65 / 135; beyond 0.0175 / 0.0175 / 1e+8; same bits 25 of 60
+near-ties 0.000001   data 3780: worse 0 (Q6 439), off 2 / 63; between 5124: worse 0 (Q6 491), off 65 / 174; beyond 0.0175 / 0.0175 / 1e+5; same bits 34 of 60
+near-ties 0.0001     data 3780: worse 0 (Q6 380), off 4 / 4; between 5124: worse 0 (Q6 459), off 66 / 88; beyond 0.0175 / 0.0175 / 1.12e+3; same bits 54 of 60
+near-ties 0.001      data 3780: worse 0 (Q6 352), off 22 / 22; between 5124: worse 0 (Q6 420), off 94 / 113; beyond 4.25 / 0.0175 / 111; same bits 60 of 60
+near-ties 0.01       data 3780: worse 0 (Q6 16), off 31 / 31; between 5124: worse 0 (Q6 23), off 150 / 153; beyond 6.92 / 7.89 / 10.9; same bits 60 of 60
+two groups, gap 5    data 3780: worse 0 (Q6 0), off 26 / 26; between 5124: worse 0 (Q6 0), off 98 / 98; beyond 0.551 / 0.551 / 0.551; same bits 60 of 60
+two groups, gap 30   data 3780: worse 0 (Q6 6), off 26 / 26; between 5124: worse 0 (Q6 5), off 92 / 93; beyond 4.65 / 4.75 / 4.65; same bits 60 of 60
+two groups, gap 100  data 3780: worse 0 (Q6 49), off 30 / 30; between 5124: worse 0 (Q6 48), off 85 / 88; beyond 14.4 / 16.2 / 16.2; same bits 60 of 60
+two groups, gap 300  data 3780: worse 0 (Q6 181), off 33 / 33; between 5124: worse 0 (Q6 252), off 79 / 84; beyond 21.7 / 0.139 / 49.1; same bits 60 of 60
+two groups, gap 1000 data 3780: worse 0 (Q6 181), off 33 / 34; between 5124: worse 0 (Q6 248), off 73 / 79; beyond 0.139 / 0.139 / 164; same bits 52 of 60
+two groups, gap 1000000 data 3780: worse 0 (Q6 353), off 32 / 134; between 5124: worse 0 (Q6 447), off 73 / 251; beyond 0.139 / 0.0160 / 2e+5; same bits 34 of 60
+small group          data 3780: worse 0 (Q6 98), off 83 / 83; between 5124: worse 0 (Q6 119), off 151 / 158; beyond 16.6 / 3.35e-13 / 171; same bits 60 of 60
+three groups         data 3780: worse 0 (Q6 137), off 17 / 20; between 5124: worse 0 (Q6 153), off 72 / 80; beyond 13.7 / 13.7 / 622; same bits 52 of 60
+exponential          data 3780: worse 0 (Q6 0), off 158 / 158; between 5124: worse 0 (Q6 0), off 298 / 298; beyond 0.351 / 0.351 / 0.351; same bits 60 of 60
+lognormal 1.5        data 3780: worse 0 (Q6 0), off 175 / 175; between 5124: worse 0 (Q6 0), off 299 / 299; beyond 0.936 / 0.936 / 0.936; same bits 60 of 60
+lognormal 2.5        data 3780: worse 0 (Q6 5), off 198 / 199; between 5124: worse 0 (Q6 6), off 325 / 326; beyond 4.19 / 4.36 / 4.36; same bits 56 of 60
+1/u                  data 3780: worse 0 (Q6 1), off 182 / 182; between 5124: worse 0 (Q6 2), off 319 / 319; beyond 6.67 / 6.67 / 6.67; same bits 60 of 60
+one far outlier      data 3780: worse 0 (Q6 114), off 82 / 86; between 5124: worse 0 (Q6 169), off 133 / 141; beyond 11.2 / 0.00993 / 229; same bits 44 of 60
+outlier between      data 3780: worse 0 (Q6 124), off 35 / 47; between 5124: worse 0 (Q6 139), off 94 / 105; beyond 10.3 / 0.131 / 244; same bits 34 of 60
+surface direct
+ordinary, uniform    data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.213 / 0.213 / 0.213; same bits 60 of 60
+ordinary, normal     data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.299 / 0.299 / 0.299; same bits 60 of 60
+even steps           data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.187 / 0.187 / 0.187; same bits 60 of 60
+ties, 6 doses        data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.0461 / 0.0461 / 1.00; same bits 56 of 60
+dose ladder          data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 5.70 / 5.70 / 5.70; same bits 56 of 60
+near-ties 1e-9       data 3780: worse 0 (Q6 0), off 0 / 36; between 5124: worse 0 (Q6 0), off 0 / 48; beyond 0.0678 / 0.0678 / 0.667; same bits 36 of 60
+near-ties 0.000001   data 3780: worse 0 (Q6 0), off 0 / 61; between 5124: worse 0 (Q6 0), off 0 / 87; beyond 0.0678 / 0.0678 / 0.667; same bits 54 of 60
+near-ties 0.0001     data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.0678 / 0.0678 / 1.12e+3; same bits 60 of 60
+near-ties 0.001      data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.0678 / 0.0678 / 215; same bits 60 of 60
+near-ties 0.01       data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 8.06 / 8.06 / 235; same bits 60 of 60
+two groups, gap 5    data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.895 / 0.895 / 0.895; same bits 60 of 60
+two groups, gap 30   data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 5.38 / 5.38 / 25.2; same bits 60 of 60
+two groups, gap 100  data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 14.3 / 14.3 / 263; same bits 60 of 60
+two groups, gap 300  data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 22.2 / 22.2 / 57.7; same bits 60 of 60
+two groups, gap 1000 data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.139 / 0.139 / 194; same bits 60 of 60
+two groups, gap 1000000 data 3780: worse 0 (Q6 0), off 0 / 97; between 5124: worse 0 (Q6 0), off 0 / 169; beyond 0.139 / 0.128 / 0.667; same bits 56 of 60
+small group          data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 16.5 / 1.19 / 220; same bits 60 of 60
+three groups         data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 13.7 / 13.7 / 1.60e+3; same bits 60 of 60
+exponential          data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.352 / 0.352 / 0.352; same bits 60 of 60
+lognormal 1.5        data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.277 / 0.277 / 0.277; same bits 60 of 60
+lognormal 2.5        data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.492 / 0.492 / 0.492; same bits 60 of 60
+1/u                  data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.887 / 0.887 / 0.887; same bits 60 of 60
+one far outlier      data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 0.0668 / 0.0668 / 469; same bits 58 of 60
+outlier between      data 3780: worse 0 (Q6 0), off 0 / 0; between 5124: worse 0 (Q6 0), off 0 / 0; beyond 10.3 / 9.86 / 150; same bits 60 of 60
+several predictors
+2, continuous        data 3780: worse 0 (Q6 0), off 0 / 0; between 2400: worse 0 (Q6 0), off 0 / 0; beyond 0.171 / 0.171 / 0.171; same bits 60 of 60
+2, doses             data 3780: worse 0 (Q6 0), off 0 / 0; between 2400: worse 0 (Q6 0), off 0 / 0; beyond 0.635 / 0.635 / 0.635; same bits 51 of 60
+2, near-ties         data 3780: worse 0 (Q6 0), off 0 / 2; between 2400: worse 0 (Q6 0), off 0 / 6; beyond 0.271 / 0.271 / 391; same bits 56 of 60
+2, r 0.9999          data 3780: worse 0 (Q6 0), off 0 / 8; between 2400: worse 0 (Q6 0), off 0 / 3; beyond 0.480 / 0.480 / 0.423; same bits 56 of 60
+2, r 0.999999        data 3780: worse 0 (Q6 0), off 0 / 56; between 2400: worse 0 (Q6 0), off 0 / 39; beyond 0.143 / 0.140 / 0.140; same bits 40 of 60
+3, continuous        data 3780: worse 0 (Q6 0), off 0 / 0; between 2400: worse 0 (Q6 0), off 0 / 0; beyond 0.388 / 0.388 / 0.583; same bits 58 of 60
+3, collinear         data 3780: worse 0 (Q6 1), off 0 / 129; between 2400: worse 0 (Q6 1), off 0 / 114; beyond 0.126 / 0.126 / 0.126; same bits 40 of 60
+2, lognormal         data 3780: worse 0 (Q6 0), off 0 / 0; between 2400: worse 0 (Q6 0), off 0 / 0; beyond 5.07 / 5.07 / 6.04; same bits 60 of 60
