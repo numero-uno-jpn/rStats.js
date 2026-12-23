@@ -48,7 +48,7 @@ function alphaOf(options: { alpha?: number }, name: string): number {
 
 /**
  * The two binary covariates of {@link powerEpiInt} and {@link ssizeEpiInt}, in one of R's three forms: `{ p, G, rho2 }`
- * (R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`), or the cell counts of a pilot study
+ * (R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, to 0.01), or the cell counts of a pilot study
  * `{ mya, myb, myc, myd }` (R's `powerEpiInt2` and `ssizeEpiInt2`: x1 = 0 and x2 = 0, x1 = 0 and x2 = 1, x1 = 1 and
  * x2 = 0, x1 = 1 and x2 = 1).
  *
@@ -158,6 +158,9 @@ function epiIntFactor(cov: EpiIntCovariates, name: string): { factor: number; pi
   if ("p00" in cov) {
     const { p00, p01, p10, p11 } = cov;
     for (const [v, k] of [[p00, "p00"], [p01, "p01"], [p10, "p10"], [p11, "p11"]] as const) need(isProb(v), `${name}: '${k}' must be a probability`);
+    // the four cells of one population (within the rounding of proportions given to two decimals); powerSurvEpi
+    // takes any four values
+    need(Math.abs(p00 + p01 + p10 + p11 - 1) <= 0.01 + 1e-12, `${name}: 'p00', 'p01', 'p10' and 'p11' must sum to 1`);
     return { factor: 1 / p00 + 1 / p01 + 1 / p10 + 1 / p11 };
   }
   const { p, G, rho2 } = cov as { p: number; G: number; rho2: number };

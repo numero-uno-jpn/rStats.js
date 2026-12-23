@@ -904,7 +904,7 @@ export function pwrChisqTest(options: PwrChisqTestOptions): PwrChisqTestResult {
   else {
     const target = power;
     if (isUnknown(w)) w = solveEffect((x) => powerOf(x, N!, sigLevel!) - target, 1e-10, 1e9, target, sigLevel!, true);
-    else if (isUnknown(N)) N = solveFor((x) => powerOf(w!, x, sigLevel!) - target, 1 + 1e-10, 1e9);
+    else if (isUnknown(N)) N = solveSize(w!, "w", (x) => powerOf(w!, x, sigLevel!) - target, 1 + 1e-10, 1e9);
     else sigLevel = solveFor((x) => powerOf(w!, N!, x) - target, 1e-10, 1 - 1e-10);
   }
   return { w: w!, N: N!, df, sigLevel: sigLevel!, power, method: "Chi squared power calculation", note: "N is the number of observations", warnings: [] };

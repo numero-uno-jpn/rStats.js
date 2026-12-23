@@ -158,6 +158,18 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1453 (the range searched): WebPower stops (\"f() values at end points not of opposite sign\", or its power NA at an end) where the solved n lies below its search interval (n = 1.25, 3.56 and 6.38 found here with ng = 1, 3, 3) or the power at the end of its interval for f is not a number (n = 1e7); rStats.js searches n above ng and f above 0, widening the interval (check: the power at rStats.js's value is the one asked for)",
   },
+  // (last, so that the entries above keep their cases)
+  {
+    fn: "wp.correlation",
+    when: (c) => {
+      const o = c.opts as Any;
+      if (c.r.value === undefined || (o.alternative ?? "two.sided") !== "two.sided" || !o.rho0 || !(o.r < 0)) return false;
+      const t = { ...c, opts: { ...o, r: -o.r } } as FuzzCase;
+      const js = jsOf(t).value;
+      return js !== undefined && differing(c, { ...js, r: (c.r.value as Any).r === undefined ? js.r : num1((c.r.value as Any).r) }).every((k) => k === solvedOf(c));
+    },
+    reason: "1.49.2 (review htest-4 P1, r-bug): two-sided with rho0 != 0 WebPower takes |r|, as is right for rho0 = 0 only; rStats.js keeps the sign (check: R's value is rStats.js's at |r|)",
+  },
 ];
 
 describe("fuzz1351-ssize-wp: WebPower's wp.rmanova and wp.correlation on covering arrays", () => {

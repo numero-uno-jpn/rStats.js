@@ -4,6 +4,7 @@
 // case is R's n = NA (solved for), power left out R's power = NA. See test/helpers/fuzz.ts.
 import { describe, expect, it } from "vitest";
 import { epiSsequb, epiSsequc, epiSsninfb, epiSsninfc, epiSssupb, epiSssupc, ph2simon, type EpiResult } from "../src/entries/tests.js";
+import { pnorm, qnorm } from "../src/entries/distributions.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-tests-Bss";
@@ -58,6 +59,34 @@ const r1 = (c: FuzzCase): number => (c.opts.r === undefined ? 1 : num1(c.opts.r)
 const equality = (c: FuzzCase): boolean => c.opts.type === "equality";
 const nGiven = (c: FuzzCase): boolean => c.opts.n !== undefined;
 
+/** The distance of the true difference from the margin, negative on the null side (superiority and equivalence) */
+function margin(c: FuzzCase): number {
+  const D = num1(c.input.treat) - num1(c.input.control);
+  return c.fn.startsWith("epi.sssup") ? D - num1(c.input.delta) : c.fn.startsWith("epi.ssequ") && !equality(c) ? num1(c.input.delta) - Math.abs(D) : NaN;
+}
+/** The call's error message, or "" */
+function thrown(c: FuzzCase): string {
+  try {
+    CALLS[c.fn]!.call(c.input, camelOptions(c.opts, true));
+    return "";
+  } catch (e) {
+    return (e as Error).message;
+  }
+}
+/** Superiority power below the margin: epiR's less the rejection in the other direction, Phi(|D - delta| / se - z) */
+function otherDirection(c: FuzzCase): boolean {
+  if (!nGiven(c) || !(margin(c) < 0) || !only(c, ["power"])) return false;
+  const js = CALLS[c.fn]!.call(c.input, camelOptions(c.opts, true)) as Any;
+  const r = r1(c), t = num1(c.input.treat), k = num1(c.input.control);
+  const vt = c.fn === "epi.sssupb" ? t * (1 - t) : num1(c.input.sigma) ** 2;
+  const vc = c.fn === "epi.sssupb" ? k * (1 - k) : num1(c.input.sigma) ** 2;
+  const se = Math.sqrt(vt / (c.opts.nfractional === true ? js.nTreat : r * js.nControl) + vc / js.nControl);
+  const alpha = c.opts.alpha === undefined ? 0.05 : num1(c.opts.alpha);
+  const sides = c.opts["sided.test"] === undefined ? 1 : num1(c.opts["sided.test"]);
+  const z = qnorm(alpha / sides, { lowerTail: false }) as number;
+  return Math.abs(js.power + pnorm(-margin(c) / se - z) - num1((c.r.value as Any).power)) <= 1e-9;
+}
+
 const KNOWN: KnownFuzz[] = EPI.flatMap((fn): KnownFuzz[] => [
   {
     fn,
@@ -85,6 +114,13 @@ const KNOWN: KnownFuzz[] = EPI.flatMap((fn): KnownFuzz[] => [
         reason: "D1314 (NEW-Bss-3, deliberate, the comment in src/htest/sampleSize.ts): solving for n without nfractional, rStats.js rounds each group up to an integer; epiR's sizes are inconsistent (halves such as 454.5, or the control group rounded after r) (check: n solved, only the sizes differ, by at most 1.5)",
       } as KnownFuzz,
       ]
+    : []),
+  // (last, so that the entries above keep their cases)
+  ...(fn === "epi.ssequb" || fn === "epi.ssequc" || fn === "epi.sssupb" || fn === "epi.sssupc"
+    ? [{ fn, when: (c: FuzzCase) => !nGiven(c) && margin(c) < 0 && c.r.error === undefined && /Target power is not reachable/.test(thrown(c)), reason: "1.49.2 (review htest-4 P3, r-bug): the true difference beyond the margin on the null side: no size reaches the power; epiR squares the distance and returns one (check: the sign of the distance, rStats.js's error)" }]
+    : []),
+  ...(fn === "epi.sssupb" || fn === "epi.sssupc"
+    ? [{ fn, when: otherDirection, reason: "1.49.2 (review htest-4 P3, r-bug): superiority power with the difference below the margin: epiR adds the rejection in the direction of inferiority, giving a power near 1 for a much worse treatment (check: n given, epiR's value less Phi(|D - delta| / se - z))" }]
     : []),
 ]);
 

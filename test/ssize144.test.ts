@@ -185,6 +185,9 @@ describe("wp.correlation (oracle/ssize144.R)", () => {
         alternative: str(a.alternative),
       };
       const e = c.expected;
+      // recorded difference (1.49.2, review htest-4 P1): two-sided with rho0 != 0 WebPower takes |r| as with rho0 = 0;
+      // its value is that of the positive r here
+      if (options.alternative === "two.sided" && options.rho0 !== 0 && options.r !== null && options.r < 0) options.r = -options.r;
       // R's error (n < 4), and n ≤ 3 + p (R's 0 or NaN): an error here (Choice 6); |r| = 1 is compared with R's limit
       // (the owner's decision of 2026-12-11)
       if (e.error !== undefined || Math.abs(options.r ?? 0) > 1 || (options.n !== null && options.n <= 3 + options.p)) {
