@@ -114,7 +114,12 @@ export interface WilcoxTestOptions extends TestNaActionOptions, FormulaGroupLeve
   confInt?: boolean;
   /** Confidence level of the interval. Default `0.95`. */
   confLevel?: number;
-  /** Tolerance of the root search for the interval and estimate in the normal approximation (R's `tol.root`). Default `1e-4`. */
+  /**
+   * Tolerance of the root search for the interval and estimate in the normal approximation (R's `tol.root`), in the units
+   * of the data. Default `1e-4` (R's); where the range searched (of the observations less `mu`, or of the differences
+   * between the samples) is narrower than 0.1, a millionth of that range, so that data in small units (mol/L) give the
+   * interval of the same data in large ones (R keeps 1e-4, and returns the whole range there).
+   */
   tolRoot?: number;
   /**
    * R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked
@@ -227,7 +232,7 @@ export function wilcoxTest(
   const correct = correctionTerms(options.correct ?? true);
   const confInt = options.confInt ?? false;
   const confLevel = naNumber(options.confLevel) ?? 0.95;
-  const tolRoot = naNumber(options.tolRoot) ?? 1e-4;
+  const tolRoot = naNumber(options.tolRoot) ?? undefined;
   if (!Number.isFinite(mu))
     throw new RangeError("mu must be a single finite number");
   if (confInt && !(confLevel > 0 && confLevel < 1)) {
@@ -369,7 +374,8 @@ interface Context {
   correct: number;
   confInt: boolean;
   confLevel: number;
-  tolRoot: number;
+  /** The caller's tolRoot (undefined: see rootTolerance) */
+  tolRoot: number | undefined;
   /** R's warnings of the call, in R's order */
   warnings: Warnings;
 }
@@ -611,6 +617,13 @@ function noInterval(alternative: Alternative, estimate: number, estimateNames?: 
 
 function checkTolRoot(tol: number): void {
   if (!(tol > 0 && tol < Infinity)) throw new RangeError("tolRoot must be a positive finite number");
+}
+
+/** The tolerance of a root search in [lo, hi]: the caller's, else R's 1e-4, or a millionth of a range below 0.1 */
+function rootTolerance(tolRoot: number | undefined, lo: number, hi: number): number {
+  const tol = tolRoot ?? (hi - lo < 0.1 && hi > lo ? Math.max(1e-6 * (hi - lo), Number.MIN_VALUE) : 1e-4);
+  checkTolRoot(tol);
+  return tol;
 }
 
 /**
@@ -932,10 +945,10 @@ function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
     enlarged = true;
   }
   if (enlarged) ctx.warnings.add("requested conf.level not achievable");
-  checkTolRoot(tolRoot);
+  const tol = rootTolerance(tolRoot, lo, hi);
   const crossing = (z: number, corr = correct, ends: [number, number] = [sLo, sHi]): number =>
     uniroot((d) => stat(d, corr) - z, lo, hi, {
-      tol: tolRoot, fLower: startValue(stat(lo, corr) - z, ends[0] - z), fUpper: startValue(stat(hi, corr) - z, ends[1] - z),
+      tol, fLower: startValue(stat(lo, corr) - z, ends[0] - z), fUpper: startValue(stat(hi, corr) - z, ends[1] - z),
     });
   let confInt: [number, number];
   if (a >= 1) {
@@ -1210,8 +1223,8 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
     }
     if (fLo <= 0) return lo;
     if (fHi >= 0) return hi;
-    checkTolRoot(tolRoot);
-    return uniroot((d) => stat(d, corr) - z, lo, hi, { tol: tolRoot, fLower: startValue(stat(lo, corr) - z, fLo), fUpper: startValue(stat(hi, corr) - z, fHi) });
+    const tol = rootTolerance(tolRoot, lo, hi);
+    return uniroot((d) => stat(d, corr) - z, lo, hi, { tol, fLower: startValue(stat(lo, corr) - z, fLo), fUpper: startValue(stat(hi, corr) - z, fHi) });
   };
   const a = 1 - confLevel;
   let confInt: [number, number];

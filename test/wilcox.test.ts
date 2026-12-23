@@ -196,7 +196,8 @@ htestSuite({
         correct: typeof a.correct === "string" ? (arg.num(a.correct) as 0 | 1 | 2 | 3) : arg.bool(a.correct),
         confInt: arg.bool(a.confInt),
         confLevel: arg.num(a.confLevel),
-        tolRoot: arg.num(a.tolRoot),
+        // R's default said aloud: ours is finer for data whose range is below 0.1 (test/fix1492-m2-rootTolerance.test.ts)
+        tolRoot: arg.num(a.tolRoot) ?? 1e-4,
         digitsRank: arg.num(a.digitsRank),
       }),
     ),

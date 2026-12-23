@@ -417,7 +417,11 @@ function normalInterval(
   }
   const lo = minOf(ends);
   const hi = maxOf(ends);
-  const root = (zq: number): number => uniroot((s) => z(s, zq), lo, hi, { tol: 1e-4 });
+  const root = (zq: number): number => uniroot((s) => z(s, zq), lo, hi, {
+    // R's 1e-4; a millionth of the range where every ratio is small (samples in different units), which 1e-4 would leave
+    // at the ends of the range
+    tol: hi < 0.1 && hi > lo ? 1e-6 * (hi - lo) : 1e-4,
+  });
   const limits = (alpha: number): [number, number] => {
     const zLow = qnorm(alpha / 2);
     const zHigh = qnorm(alpha / 2, { lowerTail: false });

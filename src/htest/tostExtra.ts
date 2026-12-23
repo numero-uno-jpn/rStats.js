@@ -426,8 +426,8 @@ function effectRanks(xs: readonly number[], ys: readonly number[] | undefined, p
  * The three tests are wilcoxTest's normal approximation with continuity correction (as TOSTER, also without ties): the
  * two-sided test of `mu`, the test of `mu` + low with alternative "greater" and that of `mu` + high with "less" (EQU;
  * reversed for MET). The p-value is the larger (EQU) or smaller (MET) of the two one-sided ones. The location estimate
- * and its 1 − 2 alpha interval are wilcoxTest's Hodges-Lehmann ones, minus `mu` (their roots are found to R's
- * absolute tolerance 1e-4, as wilcox.test's: rescale data of magnitude near or below 1e-4 first). The effect size is
+ * and its 1 − 2 alpha interval are wilcoxTest's Hodges-Lehmann ones, minus `mu` (their roots are found with
+ * wilcoxTest's default tolerance: R's 1e-4, finer for data whose range is below 0.1). The effect size is
  * the rank-biserial correlation of x - `mu` against y (two samples) or of the signed ranks of x - y - `mu` (or x -
  * `mu`), with its interval by Fisher's z (normal quantile of 1 - alpha), or the concordance probability (rb + 1)/2,
  * the WMW odds c/(1 - c) or their log, with the interval transformed the same way.

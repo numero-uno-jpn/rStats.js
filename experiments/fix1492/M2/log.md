@@ -36,3 +36,6 @@
   Contradicted (K6.patch applied): test/wilcox.test.ts "matches R" (data 1e-200; two values 1.07, 1.01 with range 0.06),
   test/fuzz1351-tests-toster.test.ts (10 cases of wilcox_TOST whose limits or estimate differ from R's by about 1e-5).
   A change-over below 0.01 would keep the 0.06 cases; the 1e-200 cases contradict any fix.
+
+## Afterwards (main session)
+K6 applied: the owner had agreed to the repair with values that differ from R. With `tolRoot: 1e-4` said aloud all cases of test/wilcox.test.ts match R as before, and the 10 cases of wilcox_TOST too, so the finer default is the only difference.
