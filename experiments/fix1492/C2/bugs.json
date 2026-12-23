@@ -142,5 +142,29 @@
   "severity": "medium",
   "area": "cox",
   "en": "coxph: tt() fit with robust: true, returned an error asking for cluster or id; now the robust variance by subject."
+ },
+ {
+  "item": "cat F7, again F2",
+  "severity": "medium",
+  "area": "categorical",
+  "en": "btm: random effects and a contest with a missing outcome or player, or 0-0, returned an error \"separated outcomes\"; now the contest adds nothing."
+ },
+ {
+  "item": "cat F8",
+  "severity": "medium",
+  "area": "categorical",
+  "en": "multinom: about 130000 rows or more, returned stack overflow; now fits."
+ },
+ {
+  "item": "cat F9, again F6",
+  "severity": "medium",
+  "area": "categorical",
+  "en": "tobitSummary: an aliased column, returned Wald df counting it; now df of the estimable coefficients."
+ },
+ {
+  "item": "cat F5",
+  "severity": "medium",
+  "area": "categorical",
+  "en": "polrPredict: newdata with factor(x) in the formula, returned \"object 'factor(x)' not found\"; now predictions."
  }
 ]

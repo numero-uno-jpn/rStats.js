@@ -926,6 +926,8 @@ export function polrPredictRows(fit: PolrResult, options: PolrPredictOptions = {
 
     for (const [name, levels] of Object.entries(model.factorLevels)) {
       const column = data[name];
+      // a factor made in the formula (`factor(g)`) is not a column of newdata: the design evaluates it
+      if (column === undefined && !/^[A-Za-z.][A-Za-z0-9._]*$/.test(name)) continue;
       if (column === undefined) throw new RangeError(`object '${name}' not found`);
       for (const raw of column) {
         if (raw === null || (typeof raw === "number" && Number.isNaN(raw))) continue;

@@ -212,6 +212,13 @@ function spdInverse(A: number[][]): number[][] | null {
   return V;
 }
 
+/** The Euclidean length of a column, without overflow. A loop: spreading a long column overflows the call stack */
+function norm2(v: readonly number[]): number {
+  let h = 0;
+  for (const e of v) h = Math.hypot(h, e);
+  return h;
+}
+
 /** Indices of the columns that are neither constant nor in the span of the intercept and the earlier ones */
 function estimable(x: readonly (readonly number[])[], intercept: number): number[] {
   const n = x.length, p = x[0]?.length ?? 0;
@@ -220,13 +227,13 @@ function estimable(x: readonly (readonly number[])[], intercept: number): number
   for (let j = 0; j < p; j++) {
     if (j === intercept) continue;
     const v = x.map((row) => row[j]!);
-    const norm0 = Math.hypot(...v);
+    const norm0 = norm2(v);
     for (let pass = 0; pass < 2; pass++) for (const e of basis) {
       let dot = 0;
       for (let i = 0; i < n; i++) dot += e[i]! * v[i]!;
       for (let i = 0; i < n; i++) v[i]! -= dot * e[i]!;
     }
-    const norm = Math.hypot(...v);
+    const norm = norm2(v);
     if (!(norm0 > 0) || !(norm > 1e-7 * norm0)) continue;
     basis.push(v.map((e) => e / norm));
     kept.push(j);

@@ -20,3 +20,4 @@
 - cvGlmnet auc: test/fix1492-surv-glmnet.test.ts failed before; matches R (04-auc) to 1e-8. glmnetPredict without offset: already an error (block A); the report's example is covered.
 - clmm (0+x|s): test/fix1492-cat-clmm.test.ts, 3 tests failed on the unfixed source (-99.6 vs -123.7). Fixed.
 - tt(): test/fix1492-surv-tt.test.ts (4 of 5 failed before). Fixed: clusters by subject (R sums over split rows, see differences.md; 02-tt.txt), rsq with n, robust: true. An existing full run including all fuzz1351 files was stopped after 12 minutes (workers idle); run without them: 278 passed.
+- cat misc: test/fix1492-cat-misc.test.ts, 5 tests failed before. btm missing/0-0 rows, multinom long data, tobitSummary df, polrPredict factor(): fixed.

@@ -254,7 +254,8 @@ export function tobitSummary(fit: TobitResult): TobitSummaryResult {
     const b = st ? keep.map((j) => ldexpWide(st.b[j]!, st.exponent[j]!)) : keep.map((j) => fit.coefficients[j]!);
     const sol = solveSymmetric(V, b);
     const statistic = b.reduce((s, v, i) => s + v * sol[i]!, 0);
-    const df = p - 1;
+    // the coefficients tested: an aliased one (NaN) is not (without an intercept, p - 1 as before: D0762)
+    const df = Math.min(p - 1, keep.length);
     wald = { statistic, df, p: pchisq(statistic, df, { lowerTail: false }) };
   }
   return reported("tobitSummary", {
