@@ -1,0 +1,11 @@
+import {tableMargins,logDensity,logIntegrated} from './nch.mts';
+const ref=(m,eta,tau)=>{// fine trapezoid
+ const n=20000,L=12;let mx=-1e300;const e=[];for(let i=0;i<=n;i++){const z=-L+2*L*i/n;const l=logDensity(m,eta+tau*z).ll-z*z/2;e.push(l);if(l>mx)mx=l}let s=0;for(const q of e)s+=Math.exp(q-mx);return mx+Math.log(s*2*L/n/Math.sqrt(2*Math.PI))};
+const newton=(m,eta,tau)=>{let b=0,it=0;const t2=tau*tau;for(;it<100;it++){const d=logDensity(m,eta+b);const st=(d.d1-b/t2)/(d.d2-1/t2);b-=st;if(Math.abs(st)<=1e-14*Math.max(1,Math.abs(b)))break}return[it,b]};
+const D={ai:[2,9,0,5,8,6,1,5,1],bi:[34,53,44,66,10,41,46,69,19],ci:[1,0,2,2,0,0,0,0,0],di:[40,65,75,32,63,22,69,11,12]},dx=[1.2852421629741024,-0.18248339722155527,-1.4130378226732396,0.81865653083956,2.0057460244359273,0.522060666304543,0.47139629819852247,1.213412349150556,-2.257519999272358];
+let S=0,SR=0;D.ai.forEach((a,i)=>{const m=tableMargins(a,D.bi[i],D.ci[i],D.di[i]);const eta=2.427686+.9819633*dx[i],tau=2.4776;const l=logIntegrated(m,eta,tau),r=ref(m,eta,tau);S+=l;SR+=r;console.log(i,a,D.ci[i],'lib',l,'ref',r,'diff',l-r,'newton it,b',newton(m,eta,tau))});console.log(S,SR);
+console.log('--- D at other optimum');
+for(const [b0,b1,t2] of [[-6.561674+9.097011,.9097011,5.981293815414048],[-1771.205+2000*.8868756,.8868756,6.003855886]]){let S=0,SR=0;D.ai.forEach((a,i)=>{const m=tableMargins(a,D.bi[i],D.ci[i],D.di[i]);const eta=b0+b1*dx[i],tau=Math.sqrt(t2);const l=logIntegrated(m,eta,tau),r=ref(m,eta,tau);S+=l;SR+=r;if(Math.abs(l-r)>1e-6)console.log(i,a,D.ci[i],'lib',l,'ref',r,'newton it,b',newton(m,eta,tau),newton(m,eta+1e-4,tau))});console.log(S,SR)}
+// how often does Newton not converge / integral wrong, over single tables
+let u=1;const rnd=()=>{u=(u*48271)%2147483647;return u/2147483647};let bad=0,N0=0,ex=[];for(let q=0;q<1500;q++){const n1=10+Math.floor(rnd()*70),n2=10+Math.floor(rnd()*70),a=Math.floor(rnd()*rnd()*n1),c=Math.floor(rnd()*rnd()*rnd()*n2);if(a+c===0)continue;const m=tableMargins(a,n1-a,c,n2-c);const eta=rnd()*6-3,tau=.3+rnd()*2.7;N0++;const l=logIntegrated(m,eta,tau);const it=newton(m,eta,tau);const r=ref(m,eta,tau);if(!(Math.abs(l-r)<1e-4)){bad++;if(ex.length<8)ex.push([a,n1,c,n2,eta,tau,l,r,...it])}}
+console.log(N0,'bad',bad);ex.forEach(e=>console.log(e.join(' ')));
