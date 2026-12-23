@@ -1,0 +1,11 @@
+import {load,rng,norm} from "./common.mjs";import {setup,deltaOf} from "./dense.mjs";const M={};for(const f of ["old","mid","new"])M[f]=await load(f);
+console.log("-- (1,1,0) with one missing value, default method");
+const y60=[49.198,48.379,46.591,44.355,42.462,40.173,36.232,30.835,25.336,20.081,16.845,13.607,10.686,10.506,8.966,6.916,6.249,5.802,5.555,3.546,0.981,-2.6,-7.339,-8.968,-8.867,-8.047,-7.173,-6.951,-6.75,-6.498,-5.671,-5.455,-5.391,-6.561,-7.155,-7.677,-8.251,-7.608,-5.909,-2.786,0.226,1.936,5.202,9.238,13.588,18.295,24.832,32.057,40.045,48.54,57.213,65.386,74.907,85.336,96.636,106.17,114.745,121.395,129.068,136.416];
+for(const gap of [null,30]){const y=y60.map((v,i)=>i===gap?NaN:v);for(const f in M){const g=M[f].arima(y,{order:[1,1,0]}),h=M[f].arima(y,{order:[1,1,0],method:"ML"});const a=M[f].autoArima(y,{d:1});console.log("missing",gap,f,"default",g.coef[0],g.loglik.toFixed(3),"ML",h.coef[0],h.loglik.toFixed(3),Math.sqrt(h.varCoef[0][0]),JSON.stringify(h.warnings),"auto",JSON.stringify(a.arma),a.coef.map(v=>+v.toFixed(3)).join(" "),a.aicc.toFixed(2))}
+const S=setup(y,{p:1,d:1,q:0});let b=[-1e9];for(let k=.8;k<.9999;k+=.001){const l=S.eval([k],[],[],[],[]).ll;if(l>b[0])b=[l,k]}console.log("dense max",b)}
+console.log("-- finite kappa");const u=rng(5),z=norm(u);
+for(const [d,D,s,ph] of [[2,1,12,.95],[2,2,12,.7],[2,2,12,.95]]){const nd=d+D*s,n=nd+40,del=deltaOf(d,D,s);const w=[],y=[];for(let t=0;t<n;t++){w.push((w[t-1]??0)*ph+z());let v=w[t];if(t>=nd)for(let k=0;k<nd;k++)v+=del[k]*y[t-k-1];else v=z()*3;y.push(v)}
+const S=setup(y,{p:1,d,q:0,D,s});const o={order:[1,d,0],seasonal:{order:[0,D,0],period:s},method:"ML"};console.log(d,D,s,ph,"dense at ar",S.eval([ph],[],[],[],[]));
+const w0=y.slice(nd).map((_,i)=>{let v=y[i+nd];for(let k=0;k<nd;k++)v-=del[k]*y[i+nd-k-1];return v});
+for(const f of ["old","mid","new"]){const g=M[f].arima(y,{...o,fixed:[ph],transformPars:false});const e=M[f].arima(y,o);const i=M[f].arima(w0,{order:[1,0,0],includeMean:false,method:"ML"});console.log(f,"ll",g.loglik,"s2",g.sigma2,g.nobs,"| est",e.coef[0],e.sigma2,e.loglik,"| arima of the differences by hand",i.coef[0],i.sigma2,i.loglik)}
+for(const kappa of [1e6,1e7,1e8,1e9])try{const g=M.new.arima(y,{...o,fixed:[ph],transformPars:false,kappa});console.log("  new kappa",kappa,g.loglik,g.sigma2,g.nobs)}catch(e){console.log(e.message)}}

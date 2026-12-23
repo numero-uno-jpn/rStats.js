@@ -1,0 +1,5 @@
+import {load} from "./common.mjs";import {setup} from "./dense.mjs";import {readFileSync} from "node:fs";
+const D=JSON.parse(readFileSync(process.argv[2]));const M={};for(const f of ["old","mid","new"])M[f]=await load(f);
+for(const k in D){const {y,o}=D[k];const yy=y.map(v=>v===null?NaN:v);const [p,d,q]=o.order,[P,DD,Q]=o.seasonal.order;console.log("##",k,JSON.stringify(o).slice(0,120),"n",y.length);
+const S=setup(yy,{p,d,q,P,D:DD,Q,s:o.seasonal.period,X:[...(d+DD?[]:[yy.map(()=>1)]),...(o.xreg??[])]});const sp=c=>[c.slice(0,p),c.slice(p,p+q),c.slice(p+q,p+q+P),c.slice(p+q+P,p+q+P+Q),c.slice(p+q+P+Q)];
+for(const f in M)for(const add of [0,...(process.argv[3]?[+process.argv[3]]:[])]){let g;try{g=M[f].arima(yy.map(v=>v+add),o)}catch(e){console.log(f,add,e.message);continue}const e=S.eval(...sp(g.coef));console.log(f,"+"+add,"coef",g.coef.map(v=>+v.toFixed(5)).join(" "),"nobs",g.nobs,S.nobs,"s2",g.sigma2.toPrecision(5),e.sigma2?.toPrecision(5),"ll",g.loglik.toFixed(3),"dense",e.ll.toFixed(3),"var",g.varCoef.map((v,i)=>v[i].toPrecision(3)).join(" "),"code",g.code,JSON.stringify(g.warnings))}}
