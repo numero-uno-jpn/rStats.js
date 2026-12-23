@@ -33,4 +33,6 @@
 - blandAltmanRepeated: a missing subject label (NaN/null/undefined) was a subject of its own → left out (dataUsage).
 - blandAltmanRepeated "zou", negative between-subject variance: silent → warning.
 - blandAltmanRegression: means equal up to rounding gave a slope of 7e15 → the error for equal means.
-- aov with Error() and offset(): the offset was ignored → error.
+- aov with Error() and offset(): see block A (the offset is subtracted; the error of block B was taken out).
+- pwrRTest, one-sided, sigLevel > 0.5: gave the power of the level 1 - sigLevel; now the critical correlation has its sign.
+- pwrRTest, one-sided, solving for sigLevel: always stopped with an error (as pwr); now solved.

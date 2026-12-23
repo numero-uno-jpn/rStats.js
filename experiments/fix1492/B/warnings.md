@@ -15,4 +15,3 @@
 - auc (smoothRoc curve, correct): "Partial AUC correction not defined for ROC curves below the diagonal."
 - tamhaneT2Test: "tamhaneT2Test: levels apply to the form (x, g)".
 - blandAltmanRepeated (method "zou"): "the between-subject variance of the differences is negative: 0 in components; the sd of method \"zou\" keeps it".
-- aov: "offset() is not supported in a fit with Error() strata: subtract it from the response".

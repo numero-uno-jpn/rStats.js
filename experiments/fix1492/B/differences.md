@@ -8,3 +8,4 @@
 - polycor polyserial chisq: bins standardised codes (not checked in R).
 - covRoc and powerRocTest, method "obuchowski", curves of opposite directions: pROC correlates the markers as given, so negating one marker changes the sign of the covariance (0.010954 / -0.008094), with a warning; rStats.js negates one of the two (04-roc.out).
 - powerRocTest: `auc` with a curve and `ncases`/`ncontrols` with two curves are errors; pROC ignores them (05-power.out).
+- pwr pwr.r.test, one-sided, sig.level > 0.5: the critical r is a positive square root, so the power is that of 1 - sig.level (0.1004 at r = 0, sig.level 0.9); rStats.js gives 0.9 (test/fixtures/fuzz1351/tests.json; the power at r = 0 must be the level).

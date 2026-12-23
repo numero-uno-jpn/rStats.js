@@ -17,7 +17,7 @@ import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ptukey, qtukey } from "../distributions/tukey.js";
 import { groupMoments, ldexp, meanDD, scaleToUnit } from "../internal/summary.js";
-import { offsetVariables, parseFormula, splitErrorTerms, termsOf } from "../models/formula.js";
+import { parseFormula, splitErrorTerms, termsOf } from "../models/formula.js";
 import { aovStrataFit, type AovStrataFit } from "../models/aovStrata.js";
 import { lmFormulaFit, type LmFormulaOptions, type LmFormulaResult } from "../models/lm.js";
 import type { DataFrame } from "../models/modelFrame.js";
@@ -98,8 +98,6 @@ function aovFormula(formula: string, data: DataFrame, options: LmFormulaOptions)
   const na = naActionOption(options.naAction, "aov");
   // with Error() strata the rows with a missing value are left out (as "omit"; the strata fit has no per-row output)
   if (errors.length === 1) {
-    // the strata fit does not subtract an offset: an error, not the table of the response without it
-    if (offsetVariables(parsed.rhs).length > 0) throw new Error("offset() is not supported in a fit with Error() strata: subtract it from the response");
     const { value: fit, sink } = frameUsage(() => aovStrataFit(formula, parsed, treatment, errors[0]!, data, options));
     // 1.44.3 (T2): "fail" stops as without Error() and as R's na.fail (the rows were left out silently)
     const variables = termsOf(parsed, Object.keys(data), treatment ?? { type: "num", value: 1, text: "1" }).variables;
