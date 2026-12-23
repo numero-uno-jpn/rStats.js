@@ -125,6 +125,13 @@ export interface EmmModel {
  */
 const MODEL = "emmModel";
 
+/** A covariance cov = r^-1 unit r^-T (r upper triangular) with the digits cov itself has lost, kept with `cov` */
+export interface CovBasis {
+  r: number[][];
+  unit: number[][];
+}
+export const COV_BASIS = "covBasis";
+
 /** The null basis of a full-rank model */
 export const NO_NULL: { basis: number[][]; scales: number[] } = { basis: [], scales: [] };
 
@@ -246,7 +253,7 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
   if (fit.frailty !== undefined) throw new TypeError(`${fn}: a coxph fit with a frailty term is not supported (use coxme)`);
   const p = fit.coefficients.length;
   // (the variance in units when the fit has it: covariates of 1e±300 give variances outside the doubles)
-  const units = (fit as { varUnits?: { unit: number[][]; exp: number[] } }).varUnits;
+  const units = (fit as { varUnits?: CoxphVarUnits }).varUnits;
   const cov = units?.unit ?? (centred ? fit.vcov : fit.var)!.map((r) => r.map((v) => (Number.isFinite(v) ? v : 0)));
   const covExp = units?.exp ?? new Array<number>(p).fill(0);
   const ic = info.colNames.indexOf("(Intercept)");
@@ -265,6 +272,12 @@ function coxModel(fn: string, fit: CoxFitLike, info: FormulaModelInfo, centred: 
   const link = linkTransform("log", Math.exp, Math.exp);
   const pad = <T>(v: readonly T[], zero: T): T[] => [...constant.map(() => zero), ...v];
   const covAll = constant.length === 0 ? cov : [new Array<number>(p + 1).fill(0), ...cov.map((r) => [0, ...r])];
+  // (nearly collinear covariates: the covariance in the orthogonal basis of the fit, which rowsCovariance uses)
+  if (units?.basis !== undefined) {
+    const wide = (m: readonly (readonly number[])[], corner: number): number[][] =>
+      constant.length === 0 ? m.map((r) => r.slice()) : [[corner, ...new Array<number>(p).fill(0)], ...m.map((r) => [0, ...r])];
+    attachState(covAll, COV_BASIS, { r: wide(units.basis.r, 1), unit: wide(units.basis.unit, 0) } satisfies CovBasis);
+  }
   const exps = pad(covExp, 0);
   // the weights of the rows used (the grid's frequencies are of the cases): coxph keeps them with the rows used, coxme
   // the data and the option as given (an array or a column name), its `rows` the rows of that data
@@ -704,6 +717,7 @@ function termLabelsOf(rhs: FormulaNode, data: DataFrame): string[] {
 import { termsOf as formulaTerms } from "./formula.js";
 import { unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
+import type { CoxphVarUnits } from "./coxph.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { inheritUsage } from "../internal/dataUsage.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";

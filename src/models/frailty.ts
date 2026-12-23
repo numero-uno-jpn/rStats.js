@@ -13,7 +13,10 @@
 // default for more than 5 levels) the elements of the information between two frailty coefficients are taken as 0
 // (as coxme's sparse approximation).
 
-import { cholFactor } from "./coxph.js";
+import { dot } from "../internal/denseHelpers.js";
+import { cholFactor, stratumBasis } from "./coxph.js";
+import { covarianceOfDesign, ILL_CONDITIONED, rowOnBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import { pchisq } from "../distributions/chisq.js";
 import { qnorm } from "../distributions/normal.js";
 import { lgamma } from "../special/gamma.js";
@@ -243,6 +246,39 @@ export function fitFrailty(
   const flags = Array.from({ length: m }, (_, j) => sparse && j < q);
   const gamma = spec.distribution === "gamma";
   const nullEv = evaluatePenalizedCox(data, new Float64Array(m), false);
+  // nearly collinear covariates (x + I(x^2) of a calendar year) are fitted in their orthogonal basis, as coxph's
+  const design = p > 1 ? stratumBasis(data, means.map((m, j) => m * scales[j]!)) : undefined;
+  if (design !== undefined && design.smallest < ILL_CONDITIONED) {
+    const { basis, centre } = design;
+    const kept = Array.from({ length: p }, (_, j) => j).filter((j) => !basis.aliased.has(j));
+    const q = new Array<number[]>(n);
+    order.forEach((k, r) => (q[k] = kept.map((j) => basis.q[r]![j]!)));
+    const fit = fitFrailty(time, status, q, codes, levels, spec, options);
+    const at = (j: number): number => kept.indexOf(j);
+    // a coefficient or a covariance of the basis's columns as one of all the columns (0 for the aliased ones)
+    const widen = (v: readonly number[]): number[] => means.map((_, j) => (at(j) < 0 || Number.isNaN(v[at(j)]!) ? 0 : v[at(j)]!));
+    const square = (v: readonly number[][]): number[][] =>
+      covarianceOfDesign(basis.r, means.map((_, j) => (at(j) < 0 ? means.map(() => 0) : widen(v[at(j)]!)))).map((row, i) => row.map((e, j) => e * scales[i]! * scales[j]!));
+    const g = widen(fit.coefficients),
+      var_ = square(fit.var),
+      var2 = square(fit.var2),
+      coefDf = var_.map((row, j) => (row[j]! > 0 ? var2[j]![j]! / row[j]! : 0)),
+      df = coefDf.reduce((a, b) => a + b, 0) + fit.frailty.df,
+      constant = fit.means.reduce((sum, m, j) => sum + m * (Number.isNaN(fit.coefficients[j]!) ? 0 : fit.coefficients[j]!), 0);
+    const lp = fit.linearPredictors.slice();
+    order.forEach((k, r) => (lp[k]! += constant + dot(rowOnBasis(basis.r, centre[r]!), g)));
+    return {
+      ...fit,
+      coefficients: solveUpper(basis.r, g).map((b, j) => (var_[j]![j]! > 0 ? b * scales[j]! : NaN)),
+      var: var_,
+      var2,
+      coefDf,
+      se: var_.map((row, j) => Math.sqrt(row[j]!)),
+      means,
+      linearPredictors: lp,
+      logtest: { statistic: fit.logtest.statistic, df, pValue: pchisq(fit.logtest.statistic, df, { lowerTail: false }) },
+    };
+  }
   // a fixed column that is constant or a combination of the others (the pivots of its information below 2^-39 of the
   // largest, coxph's rule) is left out of the fit and reported as coxph reports it: coefficient NaN, se and variance 0.
   // Without this the structured factorisation gave it a pivot of 0 and the whole fit was lost
