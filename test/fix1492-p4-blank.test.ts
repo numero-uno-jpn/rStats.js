@@ -44,7 +44,7 @@ const calls: [string, readonly string[], (d: Data) => unknown][] = [
   ["survfit formula, weights array", ["w"], (d) => survfit("Surv(time, status) ~ g", F(d), { weights: d.w! })],
   ["survfit formula, id column", ["id", "start", "w"], (d) => survfit("Surv(start, time, status) ~ 1", F(d), { id: "id", weights: "w", robust: true })],
   ["survfit formula, id array", ["id"], (d) => survfit("Surv(start, time, status) ~ 1", F(d), { id: d.id! })],
-  ["survfit arrays", ["time", "status", "w", "g", "id"], (d) => survfit(d.time!, d.status!, { weights: d.w!, group: d.g!, id: d.id! })],
+  ["survfit arrays", ["time", "status", "w", "g", "id"], (d) => survfit(d.time!, d.status!, { start: d.start!, weights: d.w!, group: d.g!, id: d.id! })],
   ["survdiff", ["time", "status", "g"], (d) => survdiff(d.time!, d.status!, d.g!)],
   ["concordance", ["time", "status", "x", "w", "g"], (d) => concordance(d.time!, d.status!, d.x!, { weights: d.w!, strata: d.g! })],
   ["tobit", ["y", "x", "w"], (d) => tobit("y ~ x + z", F(d), { weights: "w" })],
@@ -53,8 +53,8 @@ const calls: [string, readonly string[], (d: Data) => unknown][] = [
   ["crr", ["time", "cause", "x", "g"], (d) => crr(d.time!, d.cause!, X(d), { cengroup: d.g! })],
   ["cuminc", ["time", "cause", "g", "z"], (d) => cuminc(d.time!, d.cause!, { group: d.g!, strata: d.z! })],
 ];
-/** The numbers of a result, without what refers to the rows of the input */
-const skip = /^(rows|dataUsage|naAction|naActionInfo|formulaInfo|survInfo|residualInputs|coxFrame|formulaParts|nMissing|nInput|dropped|coxZphData)$/;
+/** The numbers of a result, without what refers to the rows of the input (cuminc warns that a case was left out) */
+const skip = /^(rows|dataUsage|naAction|naActionInfo|formulaInfo|survInfo|residualInputs|coxFrame|formulaParts|nMissing|nInput|dropped|coxZphData|warnings)$/;
 const numbers = (v: unknown, out: unknown[] = []): unknown[] => {
   if (Array.isArray(v)) v.forEach((u) => numbers(u, out));
   else if (typeof v === "object" && v !== null) for (const [k, u] of Object.entries(v)) if (!skip.test(k)) numbers(u, out);
@@ -81,7 +81,9 @@ describe("survSplit: blank cells", () => {
       const got = split(withBlank(base, c, v));
       expect(got.status).toEqual(want.status);
       expect(got.e).toEqual(want.e);
-      expect(numbers(got.time).map(Number)).toEqual(numbers(want.time).map(Number));
+      // (a missing time is copied as it was given)
+      const cells = (d: DataFrame): unknown[] => Array.from(d.time as ArrayLike<unknown>, (t) => (typeof t === "number" && !Number.isNaN(t) ? t : null));
+      expect(cells(got)).toEqual(cells(want));
     }
   });
 });

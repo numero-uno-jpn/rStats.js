@@ -21,7 +21,9 @@
   x * z at 2.46e6 +-3. It is the fault of S2 in coxph.
 - S9 crr: the same basis on the columns centred at each failure time (the likelihood does not change); coefficients,
   variance, information, score, residuals and baseline taken back. First version used the tolerance gtol in the basis:
-  it stopped one step earlier than the fit at the origin (z off by 3e-5); now gtol * 1e-4 there. fixed.
+  it stopped one step earlier than the fit at the origin (z off by 3e-5); then gtol * 1e-4 there: one step later than
+  the origin for a single covariate, and test/fix1492-m2-predict.test.ts missed by 5.05e-8 against 5e-8 (the error of
+  the fit at the origin). Now the test of the columns as given, or the stricter one of the basis. fixed.
 - S10 clogit (exact): the same basis on the columns centred within the sets. Warning for a coefficient that the next
   Newton step would still move, or without information though not an alias; R warns there too
   (01-clogit-separated.R, .txt: same coefficients, iterations and text). fixed.
@@ -31,6 +33,10 @@
 - S8: the order of the ids goes with the fit (survFrame's idLevels). fixed.
 - Bits: 1350 calls on ordinary data (bits.mjs): the same but for 8 of 150 fits with x + I(x^2) where x is 1 +- 0.1 (now
   in the basis, agreement to 1e-9 or better) and one clogit that gained the warning (coefficient -41.6, se 19842).
+
+- test/fuzz1351-regression-tobit.test.ts, case 801 (x2 = 2 x, toler.chol 0, R: NA): the old centred refit kept x2 at 0 with
+  a standard error of 8.8e12; now NaN, as R. The entry of known differences asked for exactly 0; it now takes NaN too
+  (its checks of the log-likelihood and scale unchanged). R's values were not touched. TO CONFIRM by the main session.
 
 | item | outcome |
 |---|---|
