@@ -519,16 +519,49 @@ export function thresholdsInScale(p: ClmProblem, psi: readonly number[]): number
 }
 
 /**
+ * The parameters with other coefficients `zeta` of the scale, and the slopes and the place of the thresholds that go with
+ * them: those with which the middle of the thresholds keeps its distance from each row's location in units of the row's
+ * scale, by least squares. `of` is the problem that `psi` belongs to, where its offsets are others (a coefficient held)
+ */
+export function withScale(p: ClmProblem, psi: readonly number[], zeta: readonly number[], of: ClmProblem = p): number[] {
+  const { nA, a, nN, pX } = clmSizes(p), at = nA + pX, out = [...psi.slice(0, at), ...zeta], m = p.tJac.length;
+  const logs = (q: ClmProblem, v: readonly number[], thresholds: boolean): number[] =>
+    q.S.map((r, i) => r.reduce((acc, x, t) => (thresholds && q.inThresholds?.[t] === true ? acc : acc + x * v[at + t]!), q.scaleOffset[i]!));
+  const gamma = (q: ClmProblem, v: readonly number[]): number => (q.sCentre === undefined ? 1 : Math.exp((q.offsetLog ?? 0) - q.sCentre.reduce((acc, x, t) => acc + x * v[at + t]!, 0)));
+  const jac = Array.from({ length: a }, (_, q) => p.tJac.reduce((acc, r) => acc + r[q]!, 0) / m);
+  const middle = p.N.map((r) => { let v = 0; for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) v += r[c]! * jac[q]! * psi[c * a + q]!; return v; });
+  const [before, after, beforeT, afterT] = [logs(of, psi, false), logs(p, out, false), logs(of, psi, true), logs(p, out, true)];
+  const [g0, g1] = [gamma(of, psi), gamma(p, out)];
+  // (a change of alpha that moves all thresholds by 1, where their structure has one)
+  const jacQr = qr(p.tJac as number[][]), ones = p.tJac.map(() => 1), shift = maxAbs(qrResid(jacQr, ones)) < 1e-9 ? qrCoef(jacQr, ones) : undefined;
+  const shifts = shift === undefined ? 0 : nN;
+  // (each row in units of its new scale)
+  const A = p.X.map((r, i) => [...r.map((v) => -v * Math.exp(-after[i]!)), ...p.N[i]!.slice(0, shifts).map((v) => v * Math.exp(-afterT[i]!))]);
+  const y = p.X.map((r, i) => {
+    const location = r.reduce((acc, v, j) => acc + v * psi[nA + j]!, of.offset[i]! * g0);
+    const distance = middle[i]! * Math.exp(-beforeT[i]!) - location * Math.exp(-before[i]!);
+    return distance - middle[i]! * Math.exp(-afterT[i]!) + p.offset[i]! * g1 * Math.exp(-after[i]!);
+  });
+  if (pX + shifts === 0 || !A.every((r) => r.every(Number.isFinite)) || !y.every(Number.isFinite)) return out;
+  const fit = qr(A, { tol: 1e-14 });
+  if (fit.rank < pX + shifts) return out;
+  const found = qrCoef(fit, y);
+  for (let j = 0; j < pX; j++) out[nA + j] = found[j]!;
+  for (let c = 0; c < shifts; c++) for (let q = 0; q < a; q++) out[c * a + q] = psi[c * a + q]! + found[pX + c]! * shift![q]!;
+  return out;
+}
+
+/**
  * The minimum of the negative log-likelihood where a parameter may run to infinity on the way (the scale of a group whose
  * slope is held at the wrong sign) or the start lies in a region of negative curvature: Newton steps on the absolute
  * eigenvalues of the Hessian, halved until the likelihood rises, until a step can no longer change the likelihood in its
  * doubles. `status` 0 there, 2 where no step goes up before that, 1 after the last iteration
  */
-export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation, start: readonly number[], held?: number): NewtonResult {
+export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation, start: readonly number[], held?: number, maxIter = 300): NewtonResult {
   const idx = start.flatMap((_, j) => (j === held ? [] : [j]));
   let psi = start.slice(), ev = evaluate(psi), halvings = 0, iter = 0, status = 1;
   if (!Number.isFinite(ev.value)) throw new RangeError("the likelihood is 0 at the starting values");
-  for (; iter < 300; iter++) {
+  for (; iter < maxIter; iter++) {
     const g = idx.map((j) => ev.gradient[j]!), H = idx.map((i) => idx.map((j) => ev.hessian[i]![j]!));
     if (g.some((v) => !Number.isFinite(v)) || H.some((r) => r.some((v) => !Number.isFinite(v)))) { status = 2; break; }
     if (g.every((v) => v === 0)) { status = 0; break; }
