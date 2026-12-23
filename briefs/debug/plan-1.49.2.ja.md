@@ -79,3 +79,6 @@ mjca の rowdist・rowinertia、autoArima の差分の次数、mediate の I()�
 - 塊 C3 を分ける: C3 = 混合モデルと因果推論 (fix1492、12-23 開始)、C4 = 時系列と多変量 (作業場所が空いたら)。
 - **切り口 3 は済み (12-23)**: 残りの分野の検証 (unverified/rest.md) は約 60 項目で、新しい誤りは中 2・軽 1、重大なし。F1 shewhartRules の配列の center と F2 barylag は再現済み → 塊 F。F3 (オプションの代わりの文字列) → 塊 G。疑い S1 (processCapability の Cpm の自由度) は F で R の出力と論文の式で決める。
 - 塊 F を分ける: F1 = 記述統計・分布・乱数・平滑化 (fix1492f、dev/fix-1.49.2-f、12-23 開始)、F2 = numeric・linalg・special (その後)。
+- **塊 B2 (12-23): 済み** (dev/fix-1.49.2-b。A と C1 を取り込み済み)。1.49.1 との比較 6,979 件で、違いは epiSssupc の例だけ (0.850 → 7.5e-6、直した後が正しい)。新しい試験のうち先に落としていなかった 21 件は、直す前のコードで 16 件落ちることを確かめた。私の判断: aov の Error() + offset() は A の計算を残し、B2 のエラーを外した。pwrRTest の片側で水準 0.5 超は pwr を模倣せず直した (照合の既知の違い 95 件を 1 つの条件で登録。片側の水準の逆算は R では必ずエラーだったが解けるようになった)。
+  - 統合の後: spec:ui-metadata・locales の --sync と訳 (epiSsequb・epiSsequc・powerPaired2x2 の説明 3 件)、spec:scaffold。
+- 塊 C4 (時系列・多変量) は fix1492b で 12-23 開始。
