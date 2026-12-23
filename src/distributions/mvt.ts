@@ -107,17 +107,44 @@ function standardise(fn: string, lower: readonly number[], upper: readonly numbe
     for (let j = 0; j < k; j++) {
       const v = m[i]![j]!;
       if (!Number.isFinite(v)) throw new RangeError(`${fn}: the matrix must be finite`);
-      if (Math.abs(v - m[j]![i]!) > 1e-10 * Math.max(Math.abs(v), 1e-300)) throw new RangeError(`${fn}: the matrix must be symmetric`);
+      // (relative to the element or, beside a 0 entry, to the scale of its two variables: a computed matrix has noise there)
+      const scale = Math.max(Math.abs(v), Math.sqrt(Math.abs(m[i]![i]!)) * Math.sqrt(Math.abs(m[j]![j]!)));
+      if (Math.abs(v - m[j]![i]!) > 1e-10 * scale) throw new RangeError(`${fn}: the matrix must be symmetric`);
     }
   }
   const sd = m.map((row, i) => Math.sqrt(row[i]!));
   if (sd.some((s) => !(s > 0))) throw new RangeError(`${fn}: the diagonal of the matrix must be positive`);
   const corr = m.map((row, i) => row.map((v, j) => (i === j ? 1 : v / sd[i]! / sd[j]!)));
+  if (!positiveSemidefinite(corr)) throw new RangeError(`${fn}: the matrix must be positive semidefinite`);
   for (const [i, v] of [...lower.entries(), ...upper.entries()]) {
     if (Number.isNaN(v)) throw new RangeError(`${fn}: the limits must not be NaN (element ${i + 1})`);
   }
   return { lower: lower.map((v, i) => v / sd[i]!), upper: upper.map((v, i) => v / sd[i]!), corr };
 }
+
+/**
+ * Whether a matrix with a unit diagonal is a correlation matrix (up to rounding): a Cholesky factorisation that takes
+ * the largest remaining pivot first; once none is above 1e-8, everything that remains must be about 0. Without this an
+ * indefinite matrix would be read as a singular one and give a number
+ */
+function positiveSemidefinite(corr: readonly (readonly number[])[]): boolean {
+  const tol = 1e-8;
+  const s = corr.map((r) => [...r]);
+  const rest = s.map((_, i) => i);
+  while (rest.length > 0) {
+    let best = 0;
+    for (let i = 1; i < rest.length; i++) if (s[rest[i]!]![rest[i]!]! > s[rest[best]!]![rest[best]!]!) best = i;
+    const p = rest[best]!;
+    const d = s[p]![p]!;
+    if (!(d > tol)) return rest.every((i) => rest.every((j) => (i === j ? s[i]![i]! >= -tol : Math.abs(s[i]![j]!) <= 2 * tol)));
+    rest.splice(best, 1);
+    for (const i of rest) for (const j of rest) s[i]![j]! -= (s[i]![p]! * s[j]![p]!) / d;
+  }
+  return true;
+}
+
+/** A limit times the χ factor s; an infinite limit stays itself (s underflows to 0 at small df, and -Infinity * 0 is NaN) */
+const scaledLimit = (limit: number, s: number): number => (limit === Infinity || limit === -Infinity ? limit : limit * s);
 
 /** The Cholesky factor with Genz's ordering: rows of c (lower), the limits in the new order, the zero pivots */
 function orderedCholesky(p: Problem): { c: number[][]; a: number[]; b: number[]; zero: boolean[] } {
@@ -240,7 +267,7 @@ function indicatorsHold(c: number[][], a: number[], b: number[], free: number[],
     let mu = 0;
     for (let l = 0; l <= jj; l++) mu += c[r]![free[l]!]! * z[l]!;
     const tol = 1e-12 * (1 + Math.abs(mu));
-    if (a[r]! * scaleS - mu > tol || b[r]! * scaleS - mu < -tol) return false;
+    if (scaledLimit(a[r]!, scaleS) - mu > tol || scaledLimit(b[r]!, scaleS) - mu < -tol) return false;
   }
   return true;
 }
@@ -262,14 +289,14 @@ function intervalOf(c: number[][], a: number[], b: number[], plan: Plan, jj: num
   let mu = 0;
   for (let l = 0; l < jj; l++) mu += c[i]![free[l]!]! * z[l]!;
   const cii = c[i]![i]!;
-  let lo = (a[i]! * scaleS - mu) / cii;
-  let hi = (b[i]! * scaleS - mu) / cii;
+  let lo = (scaledLimit(a[i]!, scaleS) - mu) / cii;
+  let hi = (scaledLimit(b[i]!, scaleS) - mu) / cii;
   for (const r of attached[jj]!) {
     let m = 0;
     for (let l = 0; l < jj; l++) m += c[r]![free[l]!]! * z[l]!;
     const cr = c[r]![i]!;
-    let l1 = (a[r]! * scaleS - m) / cr;
-    let h1 = (b[r]! * scaleS - m) / cr;
+    let l1 = (scaledLimit(a[r]!, scaleS) - m) / cr;
+    let h1 = (scaledLimit(b[r]!, scaleS) - m) / cr;
     if (cr < 0) [l1, h1] = [h1, l1];
     if (l1 > lo) lo = l1;
     if (h1 < hi) hi = h1;
@@ -334,6 +361,8 @@ function integrand(c: number[][], a: number[], b: number[], plan: Plan, w: Float
  */
 const CHI_TABLES = new Map<number, (u: number) => number>();
 const TABLE_SIZE = 4096;
+/** Above this many degrees of freedom the t is computed as the normal */
+const MAX_T_DF = 1e15;
 
 function chiFactor(df: number): (u: number) => number {
   const cached = CHI_TABLES.get(df);
@@ -397,11 +426,38 @@ function bivariateT(a: readonly number[], b: readonly number[], rho: number, df:
   };
   const tL = edge(-1);
   const tU = edge(1);
-  const rect = (s: number): number => pbvnorm([a[0]! * s, a[1]! * s], [b[0]! * s, b[1]! * s], rho);
-  const density = dqagse((t) => Math.exp(logDensity(t)), tL, tU, 0, 1e-13, 500);
-  const mass = dqagse((t) => Math.exp(logDensity(t)) * rect(Math.exp(t)), tL, tU, 0, 1e-13, 500);
-  const value = mass.result / density.result;
-  const error = mass.abserr / density.result + value * (density.abserr / density.result);
+  const rect = (s: number): number =>
+    pbvnorm([scaledLimit(a[0]!, s), scaledLimit(a[1]!, s)], [scaledLimit(b[0]!, s), scaledLimit(b[1]!, s)], rho);
+  const integrals = (lo: number, hi: number) => ({
+    density: dqagse((t) => Math.exp(logDensity(t)), lo, hi, 0, 1e-13, 500),
+    mass: dqagse((t) => Math.exp(logDensity(t)) * rect(Math.exp(t)), lo, hi, 0, 1e-13, 500),
+  });
+  let total: number, sum: number, errTotal: number, errSum: number;
+  if (df >= 1) {
+    const { density, mass } = integrals(tL, tU);
+    [total, sum, errTotal, errSum] = [density.result, mass.result, density.abserr, mass.abserr];
+  } else {
+    // below 1 df the range reaches to about -745 / df, where s underflows, and the adaptive rule misses the narrow
+    // part where the rectangle varies. Below tc every finite limit times s is under 1e-16, so the rectangle is its
+    // value at s = 0, and the mass of the density there is exp(df tc + df / 2) / df (e^{2 tc} negligible)
+    const large = Math.max(1, ...[...a, ...b].filter(Number.isFinite).map(Math.abs));
+    const knee = -Math.log(large);
+    const tc = knee - 37;
+    const below = Math.exp(df * tc + df / 2) / df;
+    total = below;
+    sum = below * rect(0);
+    errTotal = errSum = 0;
+    for (const [lo, hi] of [[tc, knee - 5], [knee - 5, Math.min(1, tU)], [Math.min(1, tU), tU]] as const) {
+      if (!(hi > lo)) continue;
+      const { density, mass } = integrals(lo, hi);
+      total += density.result;
+      sum += mass.result;
+      errTotal += density.abserr;
+      errSum += mass.abserr;
+    }
+  }
+  const value = sum / total;
+  const error = errSum / total + value * (errTotal / total);
   return { value: Math.min(1, Math.max(0, value)), error };
 }
 
@@ -418,7 +474,8 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
   // lattice rule (whatever abseps and maxpts)
   if (Number.isFinite(df) && k === 2 && Math.abs(p.corr[0]![1]!) < 1) return { ...bivariateT(p.lower, p.upper, p.corr[0]![1]!, df), n: 0 };
   const { c, a, b, zero } = orderedCholesky(p);
-  const t = Number.isFinite(df);
+  // above 1e15 the χ factor is 1 to the last digit, and its table (terms of size df log df that cancel) is wrong
+  const t = df <= MAX_T_DF;
   const plan = planOf(c, zero);
   const dims = (t ? 1 : 0) + plan.free.length;
   if (plan.free.length === 0) return { value: 1, error: 0, n: 0 };
@@ -482,8 +539,8 @@ function mvtProbabilityN(p: Problem, df: number, abseps = 1e-6, maxpts0 = Math.f
  * correlation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no
  * `delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised
  * lattice rule with fixed shifts) and has an absolute error below `abseps` (estimated); in two dimensions (a
- * correlation inside (−1, 1)) it is a one-dimensional quadrature accurate to about 1e-13 relative, whatever `abseps`
- * and `maxpts`. Equivalent to `mvtnorm::pmvt()` in R.
+ * correlation inside (−1, 1)) it is a one-dimensional quadrature accurate to about 1e-13 relative (a probability far
+ * below 1, such as that of a very small rectangle, to about 1e-15 absolute), whatever `abseps` and `maxpts`. Equivalent to `mvtnorm::pmvt()` in R.
  *
  * @param lower The lower limits (−Infinity allowed).
  * @param upper The upper limits (Infinity allowed).
@@ -559,6 +616,14 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
   // the ends of the support at p = 0 and 1 (mvtnorm's in one dimension, where it is qnorm; 1.35.1 P3e)
   if (prob === 0) return mode === "lower.tail" ? -Infinity : mode === "upper.tail" ? Infinity : 0;
   if (prob === 1) return mode === "upper.tail" ? -Infinity : Infinity;
+  // the quantile is proportional to the standard deviations, and the root's tolerances are absolute below 1: far from 1
+  // the problem is solved for c / m, m a power of 2 (the division is exact)
+  const largest = sd === undefined ? 1 : maxOf(sd);
+  if (largest < 1 / 64 || (largest > 2 ** 20 && largest < Infinity)) {
+    const m = 2 ** Math.round(Math.log2(largest));
+    const inner = mvtQuantile(fn, prob, df, corr, tail, abseps, maxpts, bracket === undefined ? undefined : [bracket[0] / m, bracket[1] / m], sd!.map((s) => s / m));
+    return inner * m;
+  }
   const R = corr.map((row) => [...row]);
   // (with a correlation, sd is absent and the limits are ±c itself: the same bits as before 1.34.0)
   const scaled = (v: number): number[] => (sd === undefined ? new Array<number>(k).fill(v) : sd.map((s) => v / s));
@@ -575,10 +640,11 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
     let hi = hi0;
     let glo = g(lo);
     let ghi = g(hi);
-    for (let i = 0; i < 60 && ghi < 0; i++) {
+    // (doubled up to the largest double: at small df the quantile passes 2^60, qt(0.9995, 0.1) = 1.6e29)
+    for (let i = 0; i < 1100 && ghi < 0 && hi < Number.MAX_VALUE; i++) {
       lo = hi;
       glo = ghi;
-      hi = hi > 0 ? hi * 2 : hi < -1 ? hi / 2 : 1;
+      hi = hi > 0 ? Math.min(hi * 2, Number.MAX_VALUE) : hi < -1 ? hi / 2 : 1;
       ghi = g(hi);
     }
     for (let i = 0; i < 60 && glo > 0; i++) {
@@ -588,6 +654,8 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
       glo = g(lo);
       if (mode === "both.tails" && lo === 0) break;
     }
+    // beyond the largest double
+    if (ghi < 0 && hi === Number.MAX_VALUE) return Infinity;
     if (glo > 0) return lo;
     for (let it = 0; it < 100 && hi - lo > tol * Math.max(1, Math.abs(hi)); it++) {
       let m = hi - (ghi * (hi - lo)) / (ghi - glo);
@@ -609,6 +677,7 @@ export function mvtQuantile(fn: string, prob: number, df: number, corr: readonly
   // 1. a rough root with few points (each probability to 1e-3)
   const [lo0, hi0] = bracket ?? (mode === "both.tails" ? [0, 1] : [-1, 1]);
   const rough = solve((q) => sign * (P(q, 1e-3).value - prob), lo0, hi0, 1e-3);
+  if (!Number.isFinite(rough)) return rough;
   // 2. the number of points that gives abseps there, then the root of that smooth deterministic function
   const n = P(rough, abseps).n;
   const g = (q: number): number => sign * (P(q, 0, n).value - prob);
@@ -766,14 +835,18 @@ function integrate(f: (x: number) => number, a: number, b: number, panels: numbe
  * P(max_i |T_i| > q) for k t variables with ν df and all correlations ρ (Dunnett's comparisons with a control when the
  * groups are of equal size: ρ = 1/2): T_i = (√ρ X + √(1 − ρ) Z_i)/s with X, Z_i standard normal and s = √(χ²_ν/ν).
  * For a given s and X the inner probability is 1 − g^k, g = P(|√ρ x + √(1 − ρ) Z| ≤ q s), formed as (1 − g)(1 + g +
- * … + g^(k−1)) with 1 − g from the two upper tails (no cancellation); X by Gauss-Legendre on [−12, 12], s on log s.
+ * … + g^(k−1)) with 1 − g from the two upper tails (no cancellation); X by Gauss-Legendre on [−12, 12] (wider for a
+ * large q s, where the exceedance comes from x near √ρ q s), s on log s.
  */
 export function equicorrelatedExceedance(k: number, df: number, q: number, rho = 0.5, panels: [number, number] = [12, 32]): number {
   if (!(q > 0)) return 1;
   const a = Math.sqrt(rho);
   const b = Math.sqrt(1 - rho);
-  const inner = (c: number): number =>
-    integrate((x) => {
+  const inner = (c: number): number => {
+    // given an exceedance, X is about N(a c, b^2): for large c that lies beyond 12
+    const reach = a * c + 9 * b;
+    const end = reach > 12 + 2 * b ? Math.min(reach, 60) : 12;
+    return integrate((x) => {
       const r = a * x;
       const up = pnorm1((c - r) / b, 0, 1, false, false);
       const lo = pnorm1((-c - r) / b, 0, 1, true, false);
@@ -786,19 +859,27 @@ export function equicorrelatedExceedance(k: number, df: number, q: number, rho =
         gp *= g;
       }
       return (Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI)) * out * sum;
-    }, -12, 12, panels[0]);
-  if (!Number.isFinite(df)) return inner(q);
+    }, -end, end, end === 12 ? panels[0] : Math.ceil((panels[0] * end) / 12));
+  };
+  if (!(df <= MAX_T_DF)) return inner(q);
   // the density of v = log s: f_s(e^v) e^v, f_s(s) = 2ν s f_χ²(ν s²)
   const logC = (df / 2) * Math.log(df / 2) - lgamma(df / 2) + Math.log(2);
-  const dens = (v: number): number => {
-    const s = Math.exp(v);
-    return Math.exp(logC + df * v - (df * s * s) / 2);
-  };
+  // above 1e4 df the terms of size df log df of that form cancel: the same density written about its peak, with
+  // Stirling's series for the constant
+  const large = df > 1e4;
+  const logPeak = Math.LN2 + 0.5 * Math.log(df / (4 * Math.PI)) - 1 / (6 * df);
+  const dens = large
+    ? (v: number): number => Math.exp(logPeak - (df / 2) * (Math.expm1(2 * v) - 2 * v))
+    : (v: number): number => {
+      const s = Math.exp(v);
+      return Math.exp(logC + df * v - (df * s * s) / 2);
+    };
   // v from the log of a small quantile of s to 12 / √(2ν) + 1 above 0: below the quantile s's mass times the inner
   // probability (at most 1) is negligible; the quantile is chosen from a first rough value so that a tiny exceedance
   // (where small s dominates) keeps its relative accuracy
   const sd = 1 / Math.sqrt(2 * df);
-  const hi = 12 * sd + 1;
+  // (for a large df the density is as narrow as sd: a range of width 1 would leave it between the nodes)
+  const hi = large ? 14 * sd : 12 * sd + 1;
   const logQuantile = (p: number): number => 0.5 * Math.log(qgamma1(p, df / 2, 2, true, false) / df);
   const rough = integrate((v) => dens(v) * inner(q * Math.exp(v)), Math.max(logQuantile(1e-8), -700), hi, panels[1] / 4);
   const lo = Math.max(logQuantile(Math.max(1e-300, 1e-14 * Math.min(rough, 1))), -700);

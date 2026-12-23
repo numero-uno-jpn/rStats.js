@@ -113,7 +113,9 @@ function splitS(x: readonly number[], doEnds: boolean): { y: number[]; changed: 
   if (n <= 4) return { y, changed: false };
   for (let i = 1; i + 2 < n; i++) {
     if (x[i] !== x[i + 1] || x[i - 1] === x[i] || x[i + 2] === x[i + 1]) continue;
-    if (!((x[i - 1]! - x[i]!) * (x[i + 2]! - x[i + 1]!) > 0)) continue;
+    // (the signs compared: the product of two tiny differences underflows to 0)
+    const before = x[i - 1]! - x[i]!, after = x[i + 2]! - x[i + 1]!;
+    if (!((before > 0 && after > 0) || (before < 0 && after < 0))) continue;
     const hasLeft = i - 2 >= 0, hasRight = i + 3 < n;
     if (!(hasLeft && hasRight) && !doEnds) continue;
     const l2 = hasLeft ? x[i - 2]! : x[i - 1]!;

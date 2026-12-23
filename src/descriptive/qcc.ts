@@ -174,11 +174,11 @@ const D3 = [NaN, 0.8525033, 0.8883697, 0.8798108, 0.8640855, 0.8480442, 0.833210
 
 /** d2(n), NaN outside the table (n above 25, as qcc) */
 export function d2(n: number): number {
-  return Number.isInteger(n) && n >= 1 && n < D2.length ? D2[n - 1]! : NaN;
+  return Number.isInteger(n) && n >= 1 && n <= D2.length ? D2[n - 1]! : NaN;
 }
 /** d3(n), NaN outside the table (n above 50) */
 export function d3(n: number): number {
-  return Number.isInteger(n) && n >= 1 && n < D3.length ? D3[n - 1]! : NaN;
+  return Number.isInteger(n) && n >= 1 && n <= D3.length ? D3[n - 1]! : NaN;
 }
 /** c4(n) = sqrt(2 / (n - 1)) Gamma(n / 2) / Gamma((n - 1) / 2) */
 export function c4(n: number): number {
@@ -470,19 +470,23 @@ export function shewhartRules(
   center = naNumbers(naNumber(center)); // generated: na-normalize.mjs
   // null in the limits is a missing value, as NaN (experiments/debug144-log.md null)
   limits = { lcl: naNumbers(limits.lcl), ucl: naNumbers(limits.ucl) };
+  // one value for all points or one per point; another length would compare points with undefined and find nothing
+  const fits = (length: number): boolean => length === 1 || length === statistics.length;
+  if (typeof center !== "number" && !fits(center.length)) throw new RangeError("center must be one value or one value per statistic");
+  if (!fits(limits.lcl.length) || !fits(limits.ucl.length)) throw new RangeError("the limits must be one value or one value per statistic");
   const runLength = options.runLength ?? 7;
   // qcc takes any number and reports the run's points shifted by a fraction of it (run.length 2.5 gives the point
   // 4.5), and none for 0 (1.35.1 P3e): an error here
   if (!(Number.isInteger(runLength) && runLength >= 1)) throw new RangeError("runLength must be a positive integer");
-  const lim = (i: number): [number, number] =>
-    limits.lcl.length === 1 ? [limits.lcl[0]!, limits.ucl[0]!] : [limits.lcl[i]!, limits.ucl[i]!];
+  const at = (v: readonly number[], i: number): number => v[v.length === 1 ? 0 : i]!;
+  const lim = (i: number): [number, number] => [at(limits.lcl, i), at(limits.ucl, i)];
   const above: number[] = [], below: number[] = [], runsAbove: number[] = [], runsBelow: number[] = [];
   let side = 0, length = 0;
   statistics.forEach((v, i) => {
     const [l, u] = lim(i);
     if (v > u) above.push(i + 1);
     if (v < l) below.push(i + 1);
-    const c = typeof center === "number" ? center : center[i]!;
+    const c = typeof center === "number" ? center : at(center, i);
     const s = Number.isNaN(v) ? 0 : Math.sign(v - c);
     if (s !== 0 && s === side) length++;
     else { side = s; length = s === 0 ? 0 : 1; }

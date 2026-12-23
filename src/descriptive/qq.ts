@@ -27,7 +27,8 @@ export interface PpointsOptions {
 
 /**
  * The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is
- * the count, or an array whose length is the count (R's vector argument).
+ * the count, or an array of two or more values whose length is the count (R's vector argument; an array of one value
+ * is the count itself, as in R).
  *
  * @example
  * ```ts
@@ -42,7 +43,8 @@ export interface PpointsOptions {
 export function ppoints(n: number | Sample, options: PpointsOptions = {}): number[] {
   checkOptions(options, PPOINTS_KEYS, "ppoints"); // generated: option-keys.mjs
   n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
-  const count = typeof n === "number" ? n : n.length;
+  // as R: an array of one value is the count itself (length(n) > 1 decides)
+  const count = typeof n === "number" ? n : n.length === 1 ? n[0]! : n.length;
   if (!Number.isFinite(count) || count < 0) throw new RangeError("'n' must be a non-negative number");
   const a = options.a ?? (count <= 10 ? 3 / 8 : 1 / 2);
   // as R: the points are i = 1, 2, ... up to n (a fractional n gives floor(n) of them) but the denominator uses n

@@ -1,0 +1,22 @@
+- d2/d3 (qcc, cusum, ewma, ocCurves): groups of exactly 25 (R charts: 50) gave NaN limits and no violations; now the table value.
+- ocCurves: a count on a limit that is an integer only up to rounding was left out of "in control" (beta 0.462 for 0.550).
+- shewhartRules: a one-element center array found no runs; now recycled; other lengths are errors.
+- mqcc: newdata of another group size or number of variables gave a number (126.69 for one observation); now an error.
+- qccOverdispersionTest: counts above size gave a negative statistic and p = 1; now an error.
+- medianChart: rows with a null group label became a group "null"; now left out.
+- lowess: one infinite y made every value NaN; now only the windows that hold it.
+- ppoints: an array of one value gave one point; now that many points, as R.
+- qmvnorm/qmvt: sigma of small variance gave a wrong or negative quantile; quantiles beyond 2^60 came back as 7.25e21.
+- pmvt: NaN or 0 at df < 1 in two dimensions; wrong at small df in 3+ (0.244 for 0.25) and at df >= 1e16.
+- pmvnorm/pmvt/qmv*: an indefinite matrix gave a number; rounding noise beside a 0 was "not symmetric".
+- emmeans dunnettx (equicorrelated integral): wrong at large residual df (p 0.268 for 0.254 at n = 1e6) and for |t| >= 13.
+- pbirthday/qbirthday: many classes gave negative or wrong probabilities (0.52 for 2e-5); small exact probabilities noise.
+- pf/pbeta (ncp): up to 5 % wrong for df2 near 2e15..3e16. pf/qf: wrong for df1 >= 1e35 (0.886 for 0.092).
+- qf: returned 1 for tiny df1 with df2 1e16..1e25.
+- distSummary("kumar"): NaN or Infinity moments for a in [1e-3, 0.02].
+- r functions: a parameter that is not a number recursed without end; now a TypeError.
+- rt/rf/rbeta (ncp) with vector parameters: NaN where the scalar call gives a value.
+- loess (symmetric): the fit was 0 where half the residuals were 0; a fit with no observation was 0, now NaN; wrong far
+  from the data (direct) and for x near 1e+-80; bad weights and newdata widths are now errors.
+- smoothSpline: y near 1e+-160 gave a near-straight line. tukeySmooth: tiny data split differently.
+- runmed: NaN medians with Infinity and NaN together. pprPredict: rows of another width gave a number.
