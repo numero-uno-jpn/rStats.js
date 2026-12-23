@@ -167,7 +167,7 @@ function pOne(n: number, c: number, k: number, exact: boolean): number {
  * @category Distributions
  */
 export function pbirthday(n: number, options: BirthdayOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "pbirthday", ["classes","classes: ...","exact"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "pbirthday", ["classes","classes: ...","exact"]); // generated: option-keys.mjs
   checkOptions(options, PBIRTHDAY_KEYS, "pbirthday"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["classes", "coincident"]); // generated: na-normalize.mjs
@@ -191,7 +191,7 @@ export function pbirthday(n: number, options: BirthdayOptions = {}): number {
  * @category Distributions
  */
 export function qbirthday(prob = 0.5, options: BirthdayOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qbirthday", ["classes","classes: ...","exact"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qbirthday", ["classes","classes: ...","exact"]); // generated: option-keys.mjs
   checkOptions(options, QBIRTHDAY_KEYS, "qbirthday"); // generated: option-keys.mjs
   prob = naNumber(prob); // generated: na-normalize.mjs
   options = naOptions(options, [], ["classes", "coincident"]); // generated: na-normalize.mjs

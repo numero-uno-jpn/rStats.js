@@ -93,7 +93,7 @@ export interface EigenResult {
  * @category Linear algebra
  */
 export function eigen(x: MatrixInput, options: EigenOptions = {}): EigenResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "eigen", ["symmetric: ...","symmetric: ...","symmetric"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "eigen", ["symmetric: ...","symmetric: ...","symmetric"]); // generated: option-keys.mjs
   checkOptions(options, EIGEN_KEYS, "eigen"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const a = toMat(x);

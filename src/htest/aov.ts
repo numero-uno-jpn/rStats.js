@@ -241,7 +241,7 @@ export function TukeyHSD(
   g?: readonly GroupLabel[] | TukeyHSDOptions,
   options: TukeyHSDOptions = {},
 ): TukeyHSDResult {
-  if (typeof g !== "object" && g !== undefined) g = notOptions(g, arguments, "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."], "g"); // generated: option-keys.mjs
+  if ((typeof g !== "object" && g !== undefined) || arguments[2] instanceof Set) g = notOptions(g, arguments, "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."], "g"); // generated: option-keys.mjs
   if (isOptionsObject(g)) checkOptions(g, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "TukeyHSD", ["confLevel","confLevel: ...","confLevel: ..."]); // generated: option-keys.mjs
   checkOptions(options, TUKEY_HSD_KEYS, "TukeyHSD"); // generated: option-keys.mjs
@@ -328,7 +328,7 @@ export interface ZTestOptions {
  * @category Hypothesis tests
  */
 export function zTest(x: Sample, y?: Sample | ZTestOptions, options: ZTestOptions = {}): HTest {
-  if (typeof y !== "object" && y !== undefined) y = notOptions(y, arguments, "zTest", ["sigmaX","alternative","sigmaX: ..."], "y"); // generated: option-keys.mjs
+  if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "zTest", ["sigmaX","alternative","sigmaX: ..."], "y"); // generated: option-keys.mjs
   if (isOptionsObject(y)) checkOptions(y, Z_TEST_KEYS, "zTest"); // generated: option-keys.mjs
   if (isOptionsObject(y)) checkOptionChoice(y, "alternative", Z_TEST_ALTERNATIVE_VALUES, "zTest"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "zTest", ["sigmaX","alternative","sigmaX: ..."]); // generated: option-keys.mjs

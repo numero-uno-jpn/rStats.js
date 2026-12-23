@@ -299,7 +299,7 @@ export function digamma(x: number): number {
  * @category Special functions
  */
 export function trigamma(x: number, options?: RCompatibleOptions): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "trigamma", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "trigamma", ["rCompatible: ...","rCompatible: ...","rCompatible"]); // generated: option-keys.mjs
   checkOptions(options, TRIGAMMA_KEYS, "trigamma"); // generated: option-keys.mjs
   x = naNumber(x); // generated: na-normalize.mjs
   return polygamma(1, x, options?.rCompatible ?? true);

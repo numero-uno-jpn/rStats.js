@@ -475,7 +475,7 @@ export interface FromRowsOptions {
  * @category Data frames
  */
 export function fromRows(rows: readonly Readonly<Record<string, unknown>>[], options: FromRowsOptions = {}): DataFrame {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "fromRows", ["columns: ...","columns: ...","columns: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "fromRows", ["columns: ...","columns: ...","columns: ..."]); // generated: option-keys.mjs
   checkOptions(options, FROM_ROWS_KEYS, "fromRows"); // generated: option-keys.mjs
   let names = options.columns;
   if (names === undefined) {

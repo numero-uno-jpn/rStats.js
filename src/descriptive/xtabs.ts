@@ -285,7 +285,7 @@ export interface FlatTable {
 export function ftable(table: TableInput, options: FtableOptions = {}): FlatTable {
   if (typeof table !== "object" && table !== undefined) notOptions(table, options, "ftable", ["counts: ...","counts: ...","counts: ..."], "table"); // generated: option-keys.mjs
   checkOptions(table, FTABLE_KEYS_0, "ftable"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ftable", ["rowVars: ...","rowVars: ...","rowVars: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ftable", ["rowVars: ...","rowVars: ...","rowVars: ..."]); // generated: option-keys.mjs
   checkOptions(options, FTABLE_KEYS_1, "ftable"); // generated: option-keys.mjs
   const t = asTable(table, "ftable");
   const k = t.dim.length;
@@ -340,7 +340,7 @@ export interface AddmarginsOptions {
 export function addmargins(table: TableInput, options: AddmarginsOptions = {}): ContingencyTable {
   if (typeof table !== "object" && table !== undefined) notOptions(table, options, "addmargins", ["counts: ...","counts: ...","counts: ..."], "table"); // generated: option-keys.mjs
   checkOptions(table, ADDMARGINS_KEYS_0, "addmargins"); // generated: option-keys.mjs
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "addmargins", ["margin","margin","margin: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "addmargins", ["margin","margin","margin: ..."]); // generated: option-keys.mjs
   checkOptions(options, ADDMARGINS_KEYS_1, "addmargins"); // generated: option-keys.mjs
   let t = asTable(table, "addmargins");
   const given = options.margin === undefined ? undefined : Array.isArray(options.margin) ? options.margin : [options.margin as string | number];

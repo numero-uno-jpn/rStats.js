@@ -205,7 +205,7 @@ function coordinateStats(
  * @category Multivariate analysis
  */
 export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mjca", ["nd","lambda","reti"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mjca", ["nd","lambda","reti"]); // generated: option-keys.mjs
   checkOptions(options, MJCA_KEYS, "mjca"); // generated: option-keys.mjs
   checkOptionChoice(options, "lambda", MJCA_LAMBDA_VALUES, "mjca", []); // generated: option-keys.mjs
   options = naOptions(options, ["supcol", "subsetcat"]); // generated: na-normalize.mjs

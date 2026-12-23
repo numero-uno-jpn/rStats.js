@@ -169,7 +169,7 @@ export function survfitCoxph(time: readonly number[], status: readonly (number |
 export function survfitCoxph(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult;
 export function survfitCoxph(time: readonly number[] | CoxphFormulaResult, status?: readonly (number | string | boolean | null)[] | SurvfitCoxphFitOptions, x?: readonly (readonly number[])[],
   options: SurvfitCoxphOptions = {}): SurvfitCoxphResult {
-    if (typeof status !== "object" && status !== undefined) status = notOptions(status, arguments, "survfitCoxph", ["confInt","confType","newdata: ..."], "status or options"); // generated: option-keys.mjs
+    if ((typeof status !== "object" && status !== undefined) || arguments[2] instanceof Set) status = notOptions(status, arguments, "survfitCoxph", ["confInt","confType","newdata: ..."], "status or options"); // generated: option-keys.mjs
     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptions(status, SURVFIT_COXPH_KEYS_1, "survfitCoxph"); // generated: option-keys.mjs
     if (typeof time === "object" && !Array.isArray(time) && isOptionsObject(status)) checkOptionChoice(status, "confType", SURVFIT_COXPH_CONF_TYPE_VALUES, "survfitCoxph"); // generated: option-keys.mjs
     if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[4], "survfitCoxph", ["confInt","confType","robust"]); // generated: option-keys.mjs

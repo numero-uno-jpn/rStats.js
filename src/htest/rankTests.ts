@@ -254,7 +254,7 @@ export function pageTest(
   blocks?: readonly GroupLabel[] | PageTestOptions,
   maybeOptions: PageTestOptions = {},
 ): HTest {
-  if (typeof groupsOrOptions !== "object" && groupsOrOptions !== undefined) groupsOrOptions = notOptions(groupsOrOptions, arguments, "pageTest", ["alternative: ...","alternative","alternative: ..."], "options or groups or data"); // generated: option-keys.mjs
+  if ((typeof groupsOrOptions !== "object" && groupsOrOptions !== undefined) || arguments[2] instanceof Set) groupsOrOptions = notOptions(groupsOrOptions, arguments, "pageTest", ["alternative: ...","alternative","alternative: ..."], "options or groups or data"); // generated: option-keys.mjs
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptions(groupsOrOptions, PAGE_TEST_KEYS, "pageTest"); // generated: option-keys.mjs
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptionChoice(groupsOrOptions, "alternative", PAGE_TEST_ALTERNATIVE_VALUES, "pageTest"); // generated: option-keys.mjs
   if (typeof y !== "string" && isOptionsObject(groupsOrOptions)) checkOptionChoice(groupsOrOptions, "naAction", PAGE_TEST_NA_ACTION_VALUES, "pageTest", []); // generated: option-keys.mjs
@@ -402,7 +402,7 @@ export interface CochranQTestOptions {
  * @category Hypothesis tests
  */
 export function cochranQTest(y: readonly (readonly (number | string | boolean | null)[])[], options: CochranQTestOptions = {}): ChisqStatTestResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cochranQTest", ["levels: ...","levels: ...","levels: ..."]); // generated: option-keys.mjs
   checkOptions(options, COCHRAN_QTEST_KEYS, "cochranQTest"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   y = naLabels(y); // generated: na-normalize.mjs

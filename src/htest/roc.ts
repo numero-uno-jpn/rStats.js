@@ -460,7 +460,7 @@ export function roc(
   options: RocOptions = {},
 ): RocResult {
   if (isOptionsObject(x)) checkOptions(x, ROC_KEYS_0, "roc"); // generated: option-keys.mjs
-  if (typeof y !== "object" && y !== undefined) y = notOptions(y, arguments, "roc", ["levels: ...","direction","naRm"], "predictor or data or options"); // generated: option-keys.mjs
+  if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "roc", ["levels: ...","direction","naRm"], "predictor or data or options"); // generated: option-keys.mjs
   if (typeof x !== "string" && isOptionsObject(y)) checkOptions(y, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "roc", ["levels: ...","direction","naRm"]); // generated: option-keys.mjs
   checkOptions(options, ROC_KEYS_1, "roc"); // generated: option-keys.mjs
@@ -713,7 +713,7 @@ function mcClishFromIntegers(X: readonly bigint[], Y: readonly bigint[], bdx: bi
  * @category Hypothesis tests
  */
 export function auc(curve: RocResult, options: AucOptions = {}): AucResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "auc", ["partialAuc: ...","focus","correct"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "auc", ["partialAuc: ...","focus","correct"]); // generated: option-keys.mjs
   checkOptions(options, AUC_KEYS, "auc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   // 1.44.3 (W5, W6): a null focus or correct is an error, not the default

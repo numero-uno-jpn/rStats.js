@@ -85,7 +85,7 @@ const checkSum = (coef: readonly number[]): void => {
  * @category Time series
  */
 export function kernel(coef: string | readonly number[], options: KernelOptions = {}): Kernel {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "kernel", ["m","name","m: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "kernel", ["m","name","m: ..."]); // generated: option-keys.mjs
   checkOptions(options, KERNEL_KEYS, "kernel"); // generated: option-keys.mjs
   coef = naNumbers(coef); // generated: na-normalize.mjs
   options = naOptions(options, ["m"]); // generated: na-normalize.mjs
@@ -238,7 +238,7 @@ export function kernapply(x: readonly (readonly number[])[], k: Kernel, options?
 export function kernapply(x: Kernel, k: Kernel): Kernel;
 export function kernapply(x: readonly number[] | readonly (readonly number[])[] | Kernel, k: Kernel, options: KernapplyOptions = {}): number[] | number[][] | Kernel {
   if (isOptionsObject(x)) checkOptions(x, KERNAPPLY_KEYS_0, "kernapply"); // generated: option-keys.mjs
-  if (typeof k !== "object" && k !== undefined) k = notOptions(k, arguments, "kernapply", ["m","name","coef: ..."], "k"); // generated: option-keys.mjs
+  if ((typeof k !== "object" && k !== undefined) || arguments[2] instanceof Set) k = notOptions(k, arguments, "kernapply", ["m","name","coef: ..."], "k"); // generated: option-keys.mjs
   checkOptions(k, KERNAPPLY_KEYS_0, "kernapply"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "kernapply", ["circular: ...","circular: ...","circular"]); // generated: option-keys.mjs
   checkOptions(options, KERNAPPLY_KEYS_2, "kernapply"); // generated: option-keys.mjs

@@ -576,7 +576,9 @@ function primitiveCheck(fn, p, expr, params, restIndex) {
   const taken = new Set(fn.signatures.flatMap((s) => s.prims[p] ?? []));
   const refused = ["number", "string", "boolean"].filter((k) => !taken.has(k) && !REFUSED_BY_ITSELF[fn.name]?.[p]?.includes(k));
   if (!refused.length) return undefined;
-  const condition = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
+  const primitive = refused.length === 3 ? `typeof ${expr} !== "object" && ${expr} !== undefined` : refused.map((k) => `typeof ${expr} === "${k}"`).join(" || ");
+  // (a Set's forEach passes the value twice, which may be an array: new Set([a, b]).forEach(median))
+  const condition = p === 1 ? `${refused.length === 3 ? `(${primitive})` : primitive} || arguments[2] instanceof Set` : primitive;
   // (at the second position all the arguments go: a callback of (value, index, array) or (value, key, object) is known
   // by its third argument holding its first)
   const next = p === 1 ? "arguments" : p + 1 < params.length && !(restIndex >= 0 && p + 1 >= restIndex) && params[p + 1] ? params[p + 1] : `arguments[${p + 1}]`;

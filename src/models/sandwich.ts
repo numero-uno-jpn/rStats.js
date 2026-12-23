@@ -660,7 +660,7 @@ export function breadWarnings(fit: RobustFit): string[] {
  * @category Linear models and ANOVA
  */
 export function vcovHC(fit: RobustFit, options: VcovHCOptions = {}): VcovResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "vcovHC", ["type: ...","type","sandwich"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "vcovHC", ["type: ...","type","sandwich"]); // generated: option-keys.mjs
   checkOptions(options, VCOV_HC_KEYS, "vcovHC"); // generated: option-keys.mjs
   options = naOptions(options, ["omega"]); // generated: na-normalize.mjs
   checkFit(fit);
@@ -1066,7 +1066,7 @@ function scaledMeat(S: ScaledParts, Ms: number[][]): { mant: number[][]; exp: nu
  * @category Linear models and ANOVA
  */
 export function vcovCL(fit: RobustFit, options: VcovCLOptions = {}): VcovResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "vcovCL", ["cluster: ...","type","cadjust"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "vcovCL", ["cluster: ...","type","cadjust"]); // generated: option-keys.mjs
   checkOptions(options, VCOV_CL_KEYS, "vcovCL"); // generated: option-keys.mjs
   options = naLabelOptions(options, ["cluster"]); // generated: na-normalize.mjs
   checkFit(fit);

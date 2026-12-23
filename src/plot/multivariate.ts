@@ -47,7 +47,7 @@ export interface DendrogramDataOptions {
  * @category Plot data
  */
 export function dendrogramData(fit: HclustFit, options: DendrogramDataOptions = {}) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dendrogramData", ["hang","hang: ...","hang: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dendrogramData", ["hang","hang: ...","hang: ..."]); // generated: option-keys.mjs
   checkOptions(options, DENDROGRAM_DATA_KEYS, "dendrogramData"); // generated: option-keys.mjs
   const n = fit.order.length;
   const hang = options.hang ?? 0.1;
@@ -161,7 +161,7 @@ export function biplotData(
   fit: PrcompResult,
   options: BiplotDataOptions & { /** Names to use for the variables in the biplot. */ variableNames?: readonly string[] } = {},
 ) {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "biplotData", ["scale","choices: ...","pcBiplot"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "biplotData", ["scale","choices: ...","pcBiplot"]); // generated: option-keys.mjs
   checkOptions(options, BIPLOT_DATA_KEYS, "biplotData"); // generated: option-keys.mjs
   options = naOptions(options, ["choices"]); // generated: na-normalize.mjs
   const [c1, c2] = options.choices ?? [1, 2];

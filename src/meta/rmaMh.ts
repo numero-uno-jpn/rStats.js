@@ -618,7 +618,7 @@ export function leave1outRmaMh(fit: RmaMhResult): RmaMhStepsResult {
  * @category Meta-analysis
  */
 export function cumulRmaMh(fit: RmaMhResult, options: CumulRmaMhOptions = {}): RmaMhStepsResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "cumulRmaMh", ["order: ...","order: ...","order: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "cumulRmaMh", ["order: ...","order: ...","order: ..."]); // generated: option-keys.mjs
   checkOptions(options, CUMUL_RMA_MH_KEYS, "cumulRmaMh"); // generated: option-keys.mjs
   options = naOptions(options, ["order"]); // generated: na-normalize.mjs
   checkOptions(options, ["order"] as const, "cumulRmaMh");

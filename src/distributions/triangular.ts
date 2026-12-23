@@ -185,7 +185,7 @@ export function dtriang<T extends Vectorizable>(x: T, options?: TriangParams & D
 /** @hidden */
 export function dtriang<T extends Vectorizable>(x: T, options?: Recycled<TriangParams & DensityOptions>): RecycledOut<T>;
 export function dtriang(x: Vectorizable, options: Recycled<TriangParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dtriang", ["a","a: ...","log"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dtriang", ["a","a: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DTRIANG_KEYS, "dtriang"); // generated: option-keys.mjs
   return recycleDpq(dtriangScalar, x, [], options);
 }
@@ -217,7 +217,7 @@ export function ptriang<T extends Vectorizable>(q: T, options?: TriangParams & T
 /** @hidden */
 export function ptriang<T extends Vectorizable>(q: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
 export function ptriang(q: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ptriang", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ptriang", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PTRIANG_KEYS, "ptriang"); // generated: option-keys.mjs
   return recycleDpq(ptriangScalar, q, [], options);
 }
@@ -249,7 +249,7 @@ export function qtriang<T extends Vectorizable>(p: T, options?: TriangParams & T
 /** @hidden */
 export function qtriang<T extends Vectorizable>(p: T, options?: Recycled<TriangParams & TailOptions>): RecycledOut<T>;
 export function qtriang(p: Vectorizable, options: Recycled<TriangParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qtriang", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qtriang", ["a","a: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QTRIANG_KEYS, "qtriang"); // generated: option-keys.mjs
   return recycleDpq(qtriangScalar, p, [], options);
 }

@@ -516,7 +516,7 @@ function checkBytes(bytes: unknown, fn: string): asserts bytes is FileBytes {
  * @param options SAS data-set settings, including character encoding and date-time conversion.
  */
 export function readSas(bytes: FileBytes, options: ReadSasOptions = {}): DataFileResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "readSas", ["skip","encoding","encoding: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "readSas", ["skip","encoding","encoding: ..."]); // generated: option-keys.mjs
   checkOptions(options, READ_SAS_KEYS, "readSas"); // generated: option-keys.mjs
   checkOptionChoice(options, "dates", READ_SAS_DATES_VALUES, "readSas", []); // generated: option-keys.mjs
   checkBytes(bytes, "readSas");
@@ -566,7 +566,7 @@ function sasColumns(r: ReturnType<typeof readSas7bdat>): RawColumn[] {
  * @param options SAS transport-file reading settings, including encoding and variable-label handling.
  */
 export function readXpt(bytes: FileBytes, options: ReadSasOptions = {}): DataFileResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "readXpt", ["skip","encoding","encoding: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "readXpt", ["skip","encoding","encoding: ..."]); // generated: option-keys.mjs
   checkOptions(options, READ_XPT_KEYS, "readXpt"); // generated: option-keys.mjs
   checkOptionChoice(options, "dates", READ_XPT_DATES_VALUES, "readXpt", []); // generated: option-keys.mjs
   checkBytes(bytes, "readXpt");
@@ -651,7 +651,7 @@ function spssColumns(variables: readonly {
  * @param options SPSS data-file settings, including user-defined missing-value handling.
  */
 export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFileResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "readSav", ["skip","encoding","userNa"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "readSav", ["skip","encoding","userNa"]); // generated: option-keys.mjs
   checkOptions(options, READ_SAV_KEYS, "readSav"); // generated: option-keys.mjs
   checkOptionChoice(options, "dates", READ_SAV_DATES_VALUES, "readSav", []); // generated: option-keys.mjs
   checkBytes(bytes, "readSav");
@@ -697,7 +697,7 @@ export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFil
  * @param options SPSS portable-file settings, including user-defined missing-value handling.
  */
 export function readPor(bytes: FileBytes, options: ReadSpssOptions = {}): DataFileResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "readPor", ["skip","dates","userNa"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "readPor", ["skip","dates","userNa"]); // generated: option-keys.mjs
   checkOptions(options, READ_POR_KEYS, "readPor"); // generated: option-keys.mjs
   checkOptionChoice(options, "dates", READ_POR_DATES_VALUES, "readPor", []); // generated: option-keys.mjs
   checkBytes(bytes, "readPor");
@@ -795,7 +795,7 @@ function dtaColumns(r: DtaFile): RawColumn[] {
  * @param options Stata file-reading settings, including character encoding and handling of extended missing values.
  */
 export function readDta(bytes: FileBytes, options: ReadDtaOptions = {}): DataFileResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "readDta", ["skip","encoding","encoding: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "readDta", ["skip","encoding","encoding: ..."]); // generated: option-keys.mjs
   checkOptions(options, READ_DTA_KEYS, "readDta"); // generated: option-keys.mjs
   checkOptionChoice(options, "dates", READ_DTA_DATES_VALUES, "readDta", []); // generated: option-keys.mjs
   checkBytes(bytes, "readDta");
@@ -880,7 +880,7 @@ function compareValues(a: number | string, b: number | string): number {
  * @param options Settings for converting labelled values to factor levels.
  */
 export function asFactor(file: DataFileResult, options: AsFactorOptions = {}): AsFactorResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "asFactor", ["columns: ...","levels","columns: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "asFactor", ["columns: ...","levels","columns: ..."]); // generated: option-keys.mjs
   checkOptions(options, AS_FACTOR_KEYS, "asFactor"); // generated: option-keys.mjs
   const mode = options.levels ?? "default";
   if (!["default", "labels", "values", "both"].includes(mode)) {

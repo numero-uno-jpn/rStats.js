@@ -133,7 +133,7 @@ const rao = (small: Row, large: Row) => scoreStatistic(large.x, small.fit.workin
  * @category Generalized linear models
  */
 export function glmAnova(fits: GlmResult | readonly GlmResult[], options: GlmAnovaOptions = {}): GlmAnovaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "glmAnova", ["dispersion","test","test"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "glmAnova", ["dispersion","test","test"]); // generated: option-keys.mjs
   checkOptions(options, GLM_ANOVA_KEYS, "glmAnova"); // generated: option-keys.mjs
   const given = Array.isArray(fits) ? (fits as readonly GlmResult[]) : [fits as GlmResult];
   if (given.length === 0) throw new RangeError("no fits to compare");

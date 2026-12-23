@@ -238,7 +238,7 @@ const fgOf = (p: { A: number; B: number }, spec: AucSpec | null): { f: number; g
  * @category Hypothesis tests
  */
 export function varRoc(curve: RocResult, options: VarRocOptions = {}): VarRocResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "varRoc", ["bootN","method","correct"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "varRoc", ["bootN","method","correct"]); // generated: option-keys.mjs
   checkOptions(options, VAR_ROC_KEYS, "varRoc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   const spec = aucSpecOf(options);

@@ -67,7 +67,7 @@ export function mcnemarTest(
   y?: readonly (number | string)[] | McnemarTestOptions,
   options: McnemarTestOptions = {},
 ): McnemarTestResult {
-  if (typeof y !== "object" && y !== undefined) y = notOptions(y, arguments, "mcnemarTest", ["correct: ...","correct: ...","correct"], "y"); // generated: option-keys.mjs
+  if ((typeof y !== "object" && y !== undefined) || arguments[2] instanceof Set) y = notOptions(y, arguments, "mcnemarTest", ["correct: ...","correct: ...","correct"], "y"); // generated: option-keys.mjs
   if (isOptionsObject(y)) checkOptions(y, MCNEMAR_TEST_KEYS, "mcnemarTest"); // generated: option-keys.mjs
   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments[3], "mcnemarTest", ["correct: ...","correct: ...","correct"]); // generated: option-keys.mjs
   checkOptions(options, MCNEMAR_TEST_KEYS, "mcnemarTest"); // generated: option-keys.mjs

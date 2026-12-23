@@ -165,7 +165,7 @@ export interface StlResult {
  * @category Time series
  */
 export function stl(x: readonly number[], options: StlOptions): StlResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "stl", ["frequency","sWindow","robust"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "stl", ["frequency","sWindow","robust"]); // generated: option-keys.mjs
   checkOptions(options, STL_KEYS, "stl"); // generated: option-keys.mjs
   checkOptionChoice(options, "sWindow", STL_S_WINDOW_VALUES, "stl", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -518,7 +518,7 @@ interface OcsbTestOptions {
  * @category Time series
  */
 export function mstl(x: readonly number[], options: MstlOptions = {}): MstlResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "mstl", ["frequency","sWindow","robust"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "mstl", ["frequency","sWindow","robust"]); // generated: option-keys.mjs
   checkOptions(options, MSTL_KEYS, "mstl"); // generated: option-keys.mjs
   checkOptionChoice(options, "sWindow", MSTL_S_WINDOW_VALUES, "mstl", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -592,7 +592,7 @@ function nearlyConstant(x: readonly number[]): boolean {
  * @category Time series
  */
 export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "nsdiffs", ["frequency","test","frequency: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "nsdiffs", ["frequency","test","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, NSDIFFS_KEYS, "nsdiffs"); // generated: option-keys.mjs
   checkOptionChoice(options, "test", NSDIFFS_TEST_VALUES, "nsdiffs"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -736,7 +736,7 @@ export function ocsbTest(
   /** R's warnings, each once, in R's order (an empty array when there are none). */
   warnings: string[];
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ocsbTest", ["frequency","lagMethod","frequency: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ocsbTest", ["frequency","lagMethod","frequency: ..."]); // generated: option-keys.mjs
   checkOptions(options, OCSB_TEST_KEYS, "ocsbTest"); // generated: option-keys.mjs
   checkOptionChoice(options, "lagMethod", OCSB_TEST_LAG_METHOD_VALUES, "ocsbTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

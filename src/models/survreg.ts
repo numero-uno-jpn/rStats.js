@@ -1752,7 +1752,7 @@ export function survregPredict(
   fit: SurvregResult,
   options: SurvregPredictOptions = {},
 ): number[] | number[][] | SurvregPredictionResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "survregPredict", ["p","type","seFit"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "survregPredict", ["p","type","seFit"]); // generated: option-keys.mjs
   checkOptions(options, SURVREG_PREDICT_KEYS, "survregPredict"); // generated: option-keys.mjs
   options = naOptions(options, ["p", "newX", "newOffset"]); // generated: na-normalize.mjs
   options = naLabelOptions(options, ["newStrata"]); // generated: na-normalize.mjs
@@ -1869,7 +1869,7 @@ export function survregPredict(
  * @category Survival analysis
  */
 export function survregResiduals(fit: SurvregResult, options: SurvregResidualsOptions = {}): number[] | number[][] {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "survregResiduals", ["type: ...","type","weighted"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "survregResiduals", ["type: ...","type","weighted"]); // generated: option-keys.mjs
   checkOptions(options, SURVREG_RESIDUALS_KEYS, "survregResiduals"); // generated: option-keys.mjs
   return padOut(fit, survregResidualsRows(fit, options));
 }

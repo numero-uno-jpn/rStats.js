@@ -158,7 +158,7 @@ export interface PrcompResult {
  */
 export function prcomp(x: MatrixInput, options: PrcompOptions = {}): PrcompResult
  {
-   if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "prcomp", ["rank","center: ...","center"]); // generated: option-keys.mjs
+   if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "prcomp", ["rank","center: ...","center"]); // generated: option-keys.mjs
    checkOptions(options, PRCOMP_KEYS, "prcomp"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   x = matrixValues(x);

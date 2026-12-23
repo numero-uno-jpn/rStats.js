@@ -112,7 +112,7 @@ export interface SmoothRocResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function smoothRoc(curve: RocResult, options: SmoothRocOptions = {}): SmoothRocResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "smoothRoc", ["n","method","method: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "smoothRoc", ["n","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, SMOOTH_ROC_KEYS, "smoothRoc"); // generated: option-keys.mjs
   // 1.44.3 (W5, W6): a null method is an error, a null n, bw or adjust a missing value (an error in the checks), not
   // the default

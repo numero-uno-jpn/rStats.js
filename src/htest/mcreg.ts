@@ -457,6 +457,34 @@ function slopeError(xj: number, xk: number, yj: number, yk: number, s: number): 
 }
 
 /**
+ * Whether the data have ties at the slope b1: whether the slopes of two or more pairs of points are, up to rounding, the
+ * next one to it, on either side (`absolute`: of the slopes without sign). In continuous data every pair has a slope of
+ * its own; on whole numbers many pairs share one, so that an estimate made of the pairwise slopes is the same in many
+ * resamples
+ */
+function estimateIsTied(x: readonly number[], y: readonly number[], b1: number, absolute: boolean): boolean {
+  const target = absolute ? Math.abs(b1) : b1;
+  // the slopes next to the estimate below (0) and above it (1), the bounds of their rounding, and how many there are
+  const next = [-Infinity, Infinity], error = [0, 0], count = [0, 0];
+  for (let i = 0; i < x.length; i++) {
+    for (let j = i + 1; j < x.length; j++) {
+      const dx = x[j]! - x[i]!, dy = y[j]! - y[i]!;
+      if (dx === 0) continue;
+      const s = absolute ? Math.abs(dy / dx) : dy / dx;
+      const side = s < target ? 0 : 1;
+      const e = slopeError(x[i]!, x[j]!, y[i]!, y[j]!, s);
+      if (Math.abs(s - next[side]!) <= e + error[side]!) count[side]!++;
+      else if (side === 0 ? s > next[0]! : s < next[1]!) {
+        next[side] = s;
+        error[side] = e;
+        count[side] = 1;
+      }
+    }
+  }
+  return count[0]! > 1 || count[1]! > 1 || next[1]! - next[0]! <= error[0]! + error[1]!;
+}
+
+/**
  * The bounds of the rounding errors of the slopes `values` (entries of the sorted slopes): the smallest among the pairs
  * with that slope (|dy/dx| with absolute true), 0 for an infinite one
  */
@@ -1496,7 +1524,7 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
     const boots: [number[], number[]] = [b0, b1];
     const sigmas: [number[], number[]] = [s0, s1];
     for (const c of [0, 1] as const) {
-      const B = boots[c];
+      let B = boots[c];
       const th = est[c];
       if (methodBootstrapCi === "quantile") {
         ci[c] = [q7(B, alpha / 2), q7(B, 1 - alpha / 2)];
@@ -1504,11 +1532,17 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
         se[c] = standardDeviation(B);
         ci[c] = [th - tq * se[c], th + tq * se[c]];
       } else if (methodBootstrapCi === "BCa") {
-        // (replicates equal to the estimate up to rounding are not below it, nor is the jackknife's spread within
-        // rounding one: the interval is the same in every unit)
+        // (replicates equal to the estimate up to rounding are not below it, as mcr counts them; where several pairs of
+        // points have the estimated slope (whole numbers) they may be nearly all replicates, and half of them counts as
+        // below. The jackknife's spread within rounding is none: the interval is the same in every unit)
         let p = B.filter((v) => settle(v - th, c) < 0).length;
-        if (B.every((v) => settle(v - th, c) === 0)) p = kept / 2;
-        else if (p === 0) p = 0.5;
+        const ties = B.filter((v) => settle(v - th, c) === 0).length;
+        if (ties === kept) p = kept / 2;
+        else if (ties > 0 && estimateIsTied(xs, ys, est[1], methodReg === "PBequi")) {
+          p += ties / 2;
+          B = B.map((v) => (settle(v - th, c) === 0 ? th : v));
+        }
+        if (p === 0) p = 0.5;
         else if (p === kept) p = kept - 0.5;
         const z0 = qnorm(p / kept);
         const jk = jack![c];

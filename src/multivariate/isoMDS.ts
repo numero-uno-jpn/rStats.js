@@ -214,7 +214,7 @@ export function isoMDS(
   input: DistResult | readonly (readonly number[])[],
   options: IsoMDSOptions = {},
 ): IsoMDSResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "isoMDS", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "isoMDS", ["k","k: ...","k: ..."]); // generated: option-keys.mjs
   checkOptions(options, ISO_MDS_KEYS, "isoMDS"); // generated: option-keys.mjs
   input = naNumbers(input); // generated: na-normalize.mjs
   options = naOptions(options, ["y"]); // generated: na-normalize.mjs

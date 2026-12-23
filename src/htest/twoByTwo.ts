@@ -387,7 +387,7 @@ function sumRange(v: Float64Array, from: number, to: number): number {
  * @category Hypothesis tests
  */
 export function oddsRatio(table: readonly Counts[], options: OddsRatioOptions = {}): OddsRatioResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "oddsRatio", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "oddsRatio", ["confLevel","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, ODDS_RATIO_KEYS, "oddsRatio"); // generated: option-keys.mjs
   table = naNumbers(table); // generated: na-normalize.mjs
   const method = matchChoice(options.method, OR_METHODS);

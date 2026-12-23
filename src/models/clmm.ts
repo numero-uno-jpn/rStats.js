@@ -1237,7 +1237,7 @@ export interface ClmmPredictResult extends DataUsageResult {
  * @category Mixed models
  */
 export function clmmPredict(fit: ClmmResult, options: ClmmPredictOptions = {}): ClmmPredictResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "clmmPredict", ["newdata: ...","type","conditional"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "clmmPredict", ["newdata: ...","type","conditional"]); // generated: option-keys.mjs
   checkOptions(options, CLMM_PREDICT_KEYS, "clmmPredict"); // generated: option-keys.mjs
   const out = clmmPredictRows(fit, options);
   if ((options as { newdata?: unknown } | undefined)?.newdata !== undefined) return inheritUsage(out, [fit]);

@@ -868,7 +868,7 @@ function intervals(list: readonly { auc: number[]; iid: number[][]; sd: number[]
  * @category Survival analysis
  */
 export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOptions = {}): TimeROCConfintResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "timeROCConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "timeROCConfint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROCCONFINT_KEYS, "timeROCConfint"); // generated: option-keys.mjs
   // 1.44.3 (W5): a null level or nSim is a missing value, an error below (before: the default)
   const level = naNumber(options.level) ?? 0.95;
@@ -1402,7 +1402,7 @@ export interface TimeROCAucCurveResult extends DataUsageResult {
  * @category Survival analysis
  */
 export function timeROCAucCurve(fit: TimeROCResult, options: TimeROCAucCurveOptions = {}): TimeROCAucCurveResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "timeROCAucCurve", ["level","fp","fp: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "timeROCAucCurve", ["level","fp","fp: ..."]); // generated: option-keys.mjs
   checkOptions(options, TIME_ROCAUC_CURVE_KEYS, "timeROCAucCurve"); // generated: option-keys.mjs
   // 1.44.3 (W5): a null fp, level or nSim is a missing value, an error below (before: the default)
   const which = naNumber(options.fp) ?? 2;

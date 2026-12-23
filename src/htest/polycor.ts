@@ -580,7 +580,7 @@ export function polychor(
   yOrOptions?: readonly number[] | PolycorOptions,
   maybeOptions?: PolycorOptions,
 ): PolycorResult | PolychorStdErrResult {
-  if (typeof yOrOptions !== "object" && yOrOptions !== undefined) yOrOptions = notOptions(yOrOptions, arguments, "polychor", ["ML: ...","ML: ...","ML"], "options or y"); // generated: option-keys.mjs
+  if ((typeof yOrOptions !== "object" && yOrOptions !== undefined) || arguments[2] instanceof Set) yOrOptions = notOptions(yOrOptions, arguments, "polychor", ["ML: ...","ML: ...","ML"], "options or y"); // generated: option-keys.mjs
   if (isOptionsObject(yOrOptions)) checkOptions(yOrOptions, POLYCHOR_KEYS, "polychor"); // generated: option-keys.mjs
   if (typeof maybeOptions !== "object" && maybeOptions !== undefined) maybeOptions = notOptions(maybeOptions, arguments[3], "polychor", ["ML: ...","ML: ...","ML"]); // generated: option-keys.mjs
   checkOptions(maybeOptions, POLYCHOR_KEYS, "polychor"); // generated: option-keys.mjs

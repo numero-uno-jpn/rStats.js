@@ -408,7 +408,7 @@ export function predictRmaMv(fit: RmaMvResult, options: PredictRmaMvOptions = {}
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "predictRmaMv", ["level","newmods: ...","newmods: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "predictRmaMv", ["level","newmods: ...","newmods: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICT_RMA_MV_KEYS, "predictRmaMv"); // generated: option-keys.mjs
   requireKind("predictRmaMv", fit, "rma.mv");
   options = naOptions(options, ["newmods"]); // generated: na-normalize.mjs

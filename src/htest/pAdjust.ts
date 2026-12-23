@@ -79,7 +79,7 @@ export function pAdjust(
   p: readonly number[] | Float64Array,
   options: PAdjustOptions | PAdjustMethod | (string & {}) = {},
 ): number[] {
-  if (typeof options === "number" || typeof options === "boolean") options = notOptions(options, arguments, "pAdjust", ["n","method","method: ..."]); // generated: option-keys.mjs
+  if (typeof options === "number" || typeof options === "boolean" || arguments[2] instanceof Set) options = notOptions(options, arguments, "pAdjust", ["n","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, P_ADJUST_KEYS, "pAdjust"); // generated: option-keys.mjs
   p = naNumbers(p); // generated: na-normalize.mjs
   const opts: PAdjustOptions = typeof options === "string" ? { method: options } : options;

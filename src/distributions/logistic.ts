@@ -107,7 +107,7 @@ export function dlogis<T extends Vectorizable>(x: T, options?: LocationScalePara
 /** @hidden */
 export function dlogis<T extends Vectorizable>(x: T, options?: Recycled<LocationScaleParams & DensityOptions>): RecycledOut<T>;
 export function dlogis(x: Vectorizable, options: Recycled<LocationScaleParams & DensityOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "dlogis", ["location","location: ...","log"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "dlogis", ["location","location: ...","log"]); // generated: option-keys.mjs
   checkOptions(options, DLOGIS_KEYS, "dlogis"); // generated: option-keys.mjs
   return recycleDpq(dlogisScalar, x, [], options);
 }
@@ -140,7 +140,7 @@ export function plogis<T extends Vectorizable>(q: T, options?: LocationScalePara
 /** @hidden */
 export function plogis<T extends Vectorizable>(q: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
 export function plogis(q: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "plogis", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "plogis", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, PLOGIS_KEYS, "plogis"); // generated: option-keys.mjs
   return recycleDpq(plogisScalar, q, [], options);
 }
@@ -173,7 +173,7 @@ export function qlogis<T extends Vectorizable>(p: T, options?: LocationScalePara
 /** @hidden */
 export function qlogis<T extends Vectorizable>(p: T, options?: Recycled<LocationScaleParams & TailOptions>): RecycledOut<T>;
 export function qlogis(p: Vectorizable, options: Recycled<LocationScaleParams & TailOptions> = {}): number | number[] | Float64Array {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "qlogis", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "qlogis", ["location","location: ...","lowerTail"]); // generated: option-keys.mjs
   checkOptions(options, QLOGIS_KEYS, "qlogis"); // generated: option-keys.mjs
   return recycleDpq(qlogisScalar, p, [], options);
 }

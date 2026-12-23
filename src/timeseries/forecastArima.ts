@@ -116,7 +116,7 @@ interface BoxCoxLambdaOptions {
  * @category Time series
  */
 export function boxCoxLambda(x: readonly number[], options: BoxCoxLambdaOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "boxCoxLambda", ["lower","method","method: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "boxCoxLambda", ["lower","method","method: ..."]); // generated: option-keys.mjs
   checkOptions(options, BOX_COX_LAMBDA_KEYS, "boxCoxLambda"); // generated: option-keys.mjs
   checkOptionChoice(options, "method", BOX_COX_LAMBDA_METHOD_VALUES, "boxCoxLambda", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
@@ -258,7 +258,7 @@ export interface ForecastArimaResult extends ArimaResult {
  * @category Time series
  */
 export function forecastArima(y: readonly number[], options: ForecastArimaOptions = {}): ForecastArimaResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "forecastArima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "forecastArima", ["frequency","method","includeMean"]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_ARIMA_KEYS, "forecastArima"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   options = naOptions(options, ["order", "seasonal", "xreg"]); // generated: na-normalize.mjs
@@ -403,7 +403,7 @@ interface ForecastFromArimaOptions {
  * @category Time series
  */
 export function forecastFromArima(fit: ForecastArimaResult | ArimaResult, options: ForecastFromArimaOptions = {}): ForecastResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "forecastFromArima", ["h","h: ...","biasadj"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "forecastFromArima", ["h","h: ...","biasadj"]); // generated: option-keys.mjs
   checkOptions(options, FORECAST_FROM_ARIMA_KEYS, "forecastFromArima"); // generated: option-keys.mjs
   options = naOptions(options, ["level", "xreg"]); // generated: na-normalize.mjs
   const input = asForecastInput(fit);
@@ -599,7 +599,7 @@ interface InvBoxCoxOptions {
  * @category Time series
  */
 export function ndiffs(x: readonly number[], options: NdiffsOptions = {}): number {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ndiffs", ["alpha","test","alpha: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ndiffs", ["alpha","test","alpha: ..."]); // generated: option-keys.mjs
   checkOptions(options, NDIFFS_KEYS, "ndiffs"); // generated: option-keys.mjs
   checkOptionChoice(options, "type", NDIFFS_TYPE_VALUES, "ndiffs", []); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

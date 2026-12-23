@@ -376,7 +376,7 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
  * @param options Reporting style, locale, numeric precision, pooled model, and effect-scale settings.
  */
 export function report(result: unknown, options: ReportOptions = {}): string {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "report", ["digits","style","style: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "report", ["digits","style","style: ..."]); // generated: option-keys.mjs
   checkOptions(options, REPORT_KEYS, "report"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), REPORT_LOCALE_KEYS, "report", "locale"); // generated: option-keys.mjs
   validate(options);

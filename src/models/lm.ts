@@ -653,7 +653,7 @@ export function confint(
   /** The observations used and left out (1.46.0). */
   dataUsage?: DataUsage;
 } {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "confint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "confint", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, CONFINT_KEYS, "confint"); // generated: option-keys.mjs
   const level = options.level ?? 0.95;
   // R's confint gives NaN limits for a level outside (0, 1) and predict an interval of some other coverage; an error

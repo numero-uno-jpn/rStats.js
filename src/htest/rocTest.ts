@@ -242,7 +242,7 @@ export interface CiAucResult extends DataUsageResult {
  * @category Hypothesis tests
  */
 export function ciAuc(curve: RocResult, options: CiAucOptions = {}): CiAucResult {
-  if (typeof options !== "object" && options !== undefined) options = notOptions(options, arguments, "ciAuc", ["confLevel","method","bootStratified"]); // generated: option-keys.mjs
+  if ((typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "ciAuc", ["confLevel","method","bootStratified"]); // generated: option-keys.mjs
   checkOptions(options, CI_AUC_KEYS, "ciAuc"); // generated: option-keys.mjs
   options = naOptions(options, ["partialAuc"]); // generated: na-normalize.mjs
   // 1.44.3 (W5, W6): a null confLevel or bootN is a missing value (an error in the checks), a null method or
