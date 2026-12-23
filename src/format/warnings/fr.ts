@@ -455,6 +455,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "la solution n’a pas pu être vérifiée comme un minimum de la perte « check »",
   "multivariate.naive-bayes.no-standard-deviation": "la classe {classes} a moins de deux valeurs de '{variable}', donc pas d’écart type : sa densité est inconnue et elle n’est pas prédite",
   "timeseries.arima.no-standard-error": "pas d’erreur type pour {names} : la vraisemblance n’est pas courbée vers le bas aux estimations",
+  "timeseries.arima.unit-root-edge": "la vraisemblance est maximale tout près d’une racine unitaire de la partie AR (la limite de la stationnarité) : les estimations et les erreurs types n’y sont pas fiables",
   "timeseries.box-cox.negative-value-missing": "1 valeur négative n’a pas de transformation de Box-Cox avec ce 'lambda' et est traitée comme manquante",
   "timeseries.box-cox.negative-values-missing": "{count} valeurs négatives n’ont pas de transformation de Box-Cox avec ce 'lambda' et sont traitées comme manquantes",
   "timeseries.hw.damped-requires-optimal-init": "Les méthodes amorties exigent une initialisation optimale.",

@@ -171,9 +171,10 @@ const RANK_TOL = 1e-10;
 /**
  * The inverse (or pseudoinverse) of a small symmetric positive semi-definite matrix by Jacobi rotations, after scaling
  * it to a unit diagonal (the columns of a local polynomial differ in scale by powers of the radius). With `size` it is
- * not scaled, and `size` instead of the largest eigenvalue is what an eigenvalue is compared with
+ * not scaled, and `size` instead of the largest eigenvalue is what an eigenvalue is compared with. A direction (an
+ * eigenvector and its eigenvalue) that `isUsed` refuses is left out as well
  */
-function pseudoSolve(A0: number[][], dropped?: { any: boolean }, size?: number): number[][] {
+function pseudoSolve(A0: number[][], dropped?: { any: boolean }, size?: number, isUsed?: (direction: readonly number[], eigenvalue: number) => boolean): number[][] {
   const k = A0.length;
   const dsc = A0.map((r, i) => (size === undefined && r[i]! > 0 ? 1 / Math.sqrt(r[i]!) : 1));
   const A = A0.map((r, i) => r.map((v, j) => v * dsc[i]! * dsc[j]!));
@@ -209,7 +210,7 @@ function pseudoSolve(A0: number[][], dropped?: { any: boolean }, size?: number):
   }
   const ev = a.map((r, i) => r[i]!);
   const top = size ?? maxOf(ev.map(Math.abs));
-  const inv = ev.map((e) => (Math.abs(e) > RANK_TOL * top ? 1 / e : 0));
+  const inv = ev.map((e, l) => (Math.abs(e) > RANK_TOL * top && (isUsed === undefined || isUsed(V.map((r) => r[l]!), e)) ? 1 / e : 0));
   if (dropped !== undefined) dropped.any = inv.includes(0);
   return Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => {
     let s = 0;
@@ -242,7 +243,6 @@ function normalInverse(Z: readonly (readonly number[])[], w: readonly number[]):
  */
 function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): { v: number[]; s: number[] } | undefined {
   const p = x0.length;
-  if (p > 1 && x0.some((_, j) => isConstant(x, x0, j))) return undefined;
   const total = w.reduce((a, b) => a + b, 0);
   const mid = x0.map((_, j) => x.reduce((a, r, i) => a + w[i]! * r[j]!, 0) / total);
   const spread = mid.map((m, j) => maxOf(x.map((r) => Math.abs(r[j]! - m))) || 1);
@@ -276,13 +276,14 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
 }
 
 /**
- * Whether predictor j is the same at all the observations beside their distance from x0. Decided on the values as given:
- * after centring, the rounding of the mean is all that is left of a constant, and its scale would be 1e-16
+ * The limit on the sum of the absolute weights of the observations in a fitted value. Where the neighbours determine the
+ * polynomial at x0 it is 1 to 10 (a few tens at the edge of a sparse design). Beyond it the value is made of differences
+ * between neighbours that hardly differ in a predictor, carried over a distance many times these differences, and a small
+ * error of y becomes one of any size
  */
-function isConstant(x: readonly (readonly number[])[], x0: readonly number[], j: number): boolean {
-  const v = x.map((r) => r[j]!);
-  return !(maxOf(v) - minOf(v) > Math.sqrt(RANK_TOL) * maxOf(v.map((u) => Math.abs(u - x0[j]!))));
-}
+const MAX_GROWTH = 100;
+
+const growth = (row: readonly number[]): number => row.reduce((a, v) => a + Math.abs(v), 0);
 
 /**
  * The value at x0 of the local polynomial in two or more predictors that the observations do not determine: of all the
@@ -291,43 +292,67 @@ function isConstant(x: readonly (readonly number[])[], x0: readonly number[], j:
  * the mean, and a predictor that hardly varies beside its distance from x0 takes hardly any of a slope). So two points
  * have the line through them, points that share the value of a predictor do not depend on it, and the value follows a
  * shift and a change of units of the response and of every predictor. (R's pseudoinverse has the constant among the coefficients it makes small, and is drawn towards
- * 0: experiments/fix1492/Q1/01-loess.txt.) The weights of the observations add up to 1
+ * 0: experiments/fix1492/Q1/01-loess.txt.) The weights of the observations add up to 1. A direction in which the
+ * observations of any weight differ so little that its part of the value at `judged` (x0, or the point of the range of
+ * the data nearest to it) would have weights of more than MAX_GROWTH counts as not determined
  */
-function shortestFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], degree: number, drop: Set<number>): number[] {
+function shortestFit(x: readonly (readonly number[])[], w: readonly number[], x0: readonly number[], judged: readonly number[], degree: number, drop: Set<number>): number[] {
   const total = w.reduce((a, b) => a + b, 0), share = w.map((v) => v / total);
   const mean = (c: readonly number[]): number => c.reduce((a, v, i) => a + share[i]! * v, 0);
-  /** A column of the design and its value at x0, both less the weighted mean of the column */
-  interface Term { at: number; column: number[] }
-  const centred = (at: number, column: readonly number[]): Term => { const m = mean(column); return { at: at - m, column: column.map((v) => v - m) }; };
+  /** A column of the design and its values at x0 and at `judged`, all less the weighted mean of the column */
+  interface Term { at: number; judged: number; column: number[] }
+  const centred = (at: number, there: number, column: readonly number[]): Term => { const m = mean(column); return { at: at - m, judged: there - m, column: column.map((v) => v - m) }; };
   const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, v, i) => s + share[i]! * v * b[i]!, 0);
   const sizeOf = (columns: readonly (readonly number[])[]): number => columns.reduce((s, c) => s + dot(c, c), 0);
   // the rows of the pseudoinverse of the terms; `size` is the sum of squares of their columns taken from x0, beside
   // which what is left of a column that the ones before it determine is rounding
   const inverseRows = (terms: readonly Term[], size: number): number[][] => {
-    const G = pseudoSolve(terms.map((a) => terms.map((b) => dot(a.column, b.column))), undefined, size);
+    const isUsed = (direction: readonly number[], eigenvalue: number): boolean => {
+      const by = direction.reduce((s, v, j) => s + v * terms[j]!.judged, 0) / eigenvalue;
+      return growth(share.map((v, i) => by * v * direction.reduce((s, c, j) => s + c * terms[j]!.column[i]!, 0))) <= MAX_GROWTH;
+    };
+    const G = pseudoSolve(terms.map((a) => terms.map((b) => dot(a.column, b.column))), undefined, size, isUsed);
     return G.map((g) => share.map((v, i) => v * g.reduce((s, c, j) => s + c * terms[j]!.column[i]!, 0)));
   };
-  const fromX0 = degree >= 1 ? x0.map((v, j) => {
-    const column = x.map((r) => r[j]! - v), reach = maxOf(column.map(Math.abs));
-    return reach > 0 ? column.map((u) => u / reach) : column;
-  }) : [];
-  const slopes = fromX0.map((column) => centred(0, column));
+  const reach = x0.map((v, j) => maxOf(x.map((r) => Math.abs(r[j]! - v))) || 1);
+  const fromX0 = degree >= 1 ? x0.map((v, j) => x.map((r) => (r[j]! - v) / reach[j]!)) : [];
+  const slopes = fromX0.map((column, j) => centred(0, (judged[j]! - x0[j]!) / reach[j]!, column));
   const slopeRows = inverseRows(slopes, sizeOf(fromX0));
   const out = share.slice();
   const add = (at: number, row: readonly number[]): void => row.forEach((v, i) => { out[i]! += at * v; });
   slopes.forEach((t, j) => add(t.at, slopeRows[j]!));
   if (degree >= 2) {
     const pairs = slopes.flatMap((_, j) => slopes.flatMap((_, k) => (k < j || (k === j && drop.has(j)) ? [] : [[j, k] as const])));
-    const products = pairs.map(([j, k]) => centred(slopes[j]!.at * slopes[k]!.at, slopes[j]!.column.map((v, i) => v * slopes[k]!.column[i]!)));
+    const products = pairs.map(([j, k]) => centred(slopes[j]!.at * slopes[k]!.at, slopes[j]!.judged * slopes[k]!.judged, slopes[j]!.column.map((v, i) => v * slopes[k]!.column[i]!)));
     // less their regression on the slopes, which take all they can
     const rest = products.map((q) => {
       const c = slopeRows.map((row) => row.reduce((s, v, i) => s + v * q.column[i]!, 0));
-      return { at: c.reduce((s, v, j) => s - v * slopes[j]!.at, q.at), column: q.column.map((u, i) => c.reduce((s, v, j) => s - v * slopes[j]!.column[i]!, u)) };
+      return { at: c.reduce((s, v, j) => s - v * slopes[j]!.at, q.at), judged: c.reduce((s, v, j) => s - v * slopes[j]!.judged, q.judged), column: q.column.map((u, i) => c.reduce((s, v, j) => s - v * slopes[j]!.column[i]!, u)) };
     });
     const productRows = inverseRows(rest, sizeOf(pairs.map(([j, k]) => fromX0[j]!.map((v, i) => v * fromX0[k]![i]!))));
     rest.forEach((t, j) => add(t.at, productRows[j]!));
   }
   return out;
+}
+
+/**
+ * The predictors with values that differ by no more than rounding (0.3 and 0.1 + 0.2) made equal: as two values they
+ * would determine a slope. Rounding is up to 1e-13 of the largest value and 1e-9 of the range. Each group takes its
+ * smallest value, the one at the top its largest, so that the range of the data stays
+ */
+function withoutRounding(X: readonly number[][]): number[][] {
+  const columns = X[0]!.map((_, j) => {
+    const v = X.map((r) => r[j]!), order = v.map((_, i) => i).sort((a, b) => v[a]! - v[b]!);
+    const lo = v[order[0]!]!, hi = v[order[order.length - 1]!]!;
+    const tol = Math.min(1e-13 * Math.max(Math.abs(lo), Math.abs(hi)), 1e-9 * (hi - lo));
+    let first = lo;
+    for (const i of order) {
+      if (v[i]! - first > tol) first = v[i]!;
+      v[i] = hi - first <= tol ? hi : first;
+    }
+    return v;
+  });
+  return X.map((_, i) => columns.map((c) => c[i]!));
 }
 
 /** The tricube weights of the observations in the neighbourhood of x0 times `extra` */
@@ -373,8 +398,11 @@ function localMedian(m: Model, x0: readonly number[], y: readonly number[]): num
   return NaN;
 }
 
-/** The local fit at x0 (original units) with the weights `extra` (prior times robustness): value and slope operators */
-function localFit(m: Model, x0: readonly number[], extra: readonly number[]): LocalOps {
+/**
+ * The local fit at x0 (original units) with the weights `extra` (prior times robustness): value and slope operators.
+ * `cell` is the width of the larger cell beside a vertex of the interpolated surface, over which its slope is used
+ */
+function localFit(m: Model, x0: readonly number[], extra: readonly number[], cell = 0): LocalOps {
   const { n, x, degree } = m;
   const wts = kernelWeights(m, x0, extra);
   const rows: number[] = [];
@@ -390,27 +418,46 @@ function localFit(m: Model, x0: readonly number[], extra: readonly number[]): Lo
   const Z = xu.map((r) => design(r, x0u, degree, m.dropSquare));
   const k = Z[0]!.length;
   const { inv, dropped } = normalInverse(Z, w);
-  let centred: { v: number[]; s: number[] } | undefined;
-  // Data that do not determine the polynomial: the pseudoinverse draws its value towards 0, so that a constant added to y
-  // was not added to the fit (1.49.2, TS8). One predictor with fewer different values than coefficients gets the highest
-  // degree they determine; several predictors (collinear ones too) the least squares fit that is nearest to a constant
-  // (only one predictor has an interpolated surface, which needs the slope)
-  if (dropped && x0.length > 1) {
-    centred = centredFit(xu, w, x0u, degree, m.dropSquare) ?? { v: shortestFit(xu, w, x0u, degree, m.dropSquare), s: slope };
-  } else for (let deg = degree; dropped && centred === undefined && deg >= 0; deg--) {
-    centred = centredFit(xu, w, x0u, deg, m.dropSquare);
+  interface Rows { v: number[]; s: number[] }
+  // (a slope s contributes at most s h 4 / 27 to the Hermite interpolant in a cell of width h)
+  const reach = (4 / 27) * (cell / unit[0]!);
+  const isSteady = (f: Rows): boolean => growth(f.v) <= MAX_GROWTH && !(reach * growth(f.s) > MAX_GROWTH);
+  // A point outside the range of the data is far from its neighbours however well they determine the polynomial: the
+  // extrapolation asked for. Whether they do is judged at the nearest point of the range
+  const nearest = (): number[] => x0.map((v, j) => {
+    const all = x.map((r) => r[j]!);
+    return Math.min(Math.max(v, minOf(all)), maxOf(all)) / unit[j]!;
+  });
+  const isDetermined = (f: Rows, deg: number): boolean => {
+    if (isSteady(f)) return true;
+    const near = nearest();
+    if (near.every((v, j) => v === x0u[j])) return false;
+    const there = centredFit(xu, w, near, deg, m.dropSquare);
+    return there !== undefined && isSteady(there);
+  };
+  let found: Rows | undefined;
+  if (!dropped) {
+    const direct: Rows = { v: [], s: [] };
+    Z.forEach((z, r) => {
+      let v = 0, s = 0;
+      for (let b = 0; b < k; b++) { v += inv[0]![b]! * z[b]!; if (k > 1) s += inv[1]![b]! * z[b]!; }
+      direct.v.push(v * w[r]!); direct.s.push(s * w[r]!);
+    });
+    if (isDetermined(direct, degree)) found = direct;
+  }
+  // Data that do not determine the polynomial, or only by differences that are nothing beside the distance to x0: the
+  // pseudoinverse draws the value towards 0, so that a constant added to y was not added to the fit (1.49.2, TS8), and
+  // the exact least squares fit runs off to any size. One predictor gets the highest degree the neighbours determine;
+  // several predictors (collinear ones too) the least squares fit that is nearest to a constant (only one predictor has
+  // an interpolated surface, which needs the slope)
+  for (let deg = degree; found === undefined && deg >= 0; deg--) {
+    const f = deg < degree || dropped ? centredFit(xu, w, x0u, deg, m.dropSquare) : undefined;
+    if (f !== undefined && isDetermined(f, deg)) found = f;
+    else if (x0.length > 1) found = { v: shortestFit(xu, w, x0u, nearest(), degree, m.dropSquare), s: [] };
   }
   rows.forEach((i, r) => {
-    const z = Z[r]!, wi = w[r]!;
-    let v = 0, s = 0;
-    if (centred === undefined) {
-      for (let b = 0; b < k; b++) { v += inv[0]![b]! * z[b]!; if (k > 1) s += inv[1]![b]! * z[b]!; }
-      value[i] = v * wi;
-      slope[i] = (s * wi) / unit[0]!;
-    } else {
-      value[i] = centred.v[r]!;
-      slope[i] = centred.s[r]! / unit[0]!;
-    }
+    value[i] = found!.v[r]!;
+    slope[i] = (found!.s[r] ?? 0) / unit[0]!;
   });
   return { value, slope };
 }
@@ -519,6 +566,10 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
  * one.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,
  * rows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.
  *
+ * Values of a predictor that differ by rounding only (0.3 and 0.1 + 0.2) are one value. Where the neighbours of a point
+ * hardly differ in a direction and the point is far from them beside that difference, the direction is left out of the
+ * local polynomial (R uses it, and the value can then be of any size).
+ *
  * @param x Predictor vector or matrix, with one row per observation.
  * @param y Numeric response for each observation.
  * @param options See {@link LoessOptions}.
@@ -606,6 +657,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   if (!(span > 0)) throw new RangeError("span is too small");
   // 1.44.3 (GLM smoothing H3): a span with no points in the local fit is R's "span is too small" error
   if (span <= 1 && Math.floor(n * span + 1e-5) < 1) throw new RangeError("span is too small");
+  X = withoutRounding(X);
   // x centred (each predictor less its mean: the local fits do not change, rounding at large offsets does; Choice 12)
   const centre = X[0]!.map((_, j) => X.reduce((a, r) => a + r[j]!, 0) / n);
   X = X.map((r) => r.map((v, j) => v - centre[j]!));
@@ -643,8 +695,8 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
     const xsorted = X.map((r) => r[0]!).sort((a, b) => a - b);
     const fc = Math.floor(n * span * cell);
     const v = kdVertices(xsorted, fc);
-    const ops = v.map((vv) => {
-      const o = localFit(model, [vv], extra);
+    const ops = v.map((vv, c) => {
+      const o = localFit(model, [vv], extra, Math.max(vv - (v[c - 1] ?? vv), (v[c + 1] ?? vv) - vv));
       return degree === 0 ? { ...o, slope: new Array<number>(n).fill(0) } : o;
     });
     const vertices = { v, ops };

@@ -1,0 +1,9 @@
+[
+{"item": "L1", "severity": "high", "area": "timeseries", "en": "arima with d + D of 1 or more and method ML could end beside a unit root, 3 to 7 log-likelihood units below the maximum, with a standard error of about 0."},
+{"item": "L2", "severity": "high", "area": "smoothing", "en": "loess took values of a predictor that differ by rounding (0.3 and 0.1 + 0.2) for two values: predictions of 1e14."},
+{"item": "L3", "severity": "medium", "area": "timeseries", "en": "arima with method CSS left out seasonal differences whose values are both observed when a value between them is missing: sigma2 wrong, slopes undetermined."},
+{"item": "L4", "severity": "medium", "area": "smoothing", "en": "loess with neighbours at nearly one value of a predictor and one of tiny weight at another gave values of 1e5 to 1e8."},
+{"item": "L5", "severity": "low", "area": "timeseries", "en": "arima with d = 2 and D = 1 or with D = 2 and an AR root near 1: the log-likelihood and sigma2 were not those of the differences."},
+{"item": "L6", "severity": "low", "area": "timeseries", "en": "arima returned one or the other of two stationary points depending on the level of the series."},
+{"item": "L7", "severity": "low", "area": "smoothing", "en": "loess of degree 2 with a predictor that varies by 1e-6 to 1e-3 around a few values gave values of 1e2 to 1e11."}
+]

@@ -1,5 +1,5 @@
 {
-  "recordCount": 165,
+  "recordCount": 166,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1905,7 +1905,7 @@
     },
     {
       "file": "src/timeseries/arima.ts",
-      "line": 1112,
+      "line": 1320,
       "function": "arima",
       "kind": "template",
       "text": "the likelihood is not curved downwards at the estimates",
@@ -1984,6 +1984,18 @@
       "classification": "typed-template",
       "targetWarningIds": [
         "io.haven.ascii-read-as-utf8"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/timeseries/arima.ts",
+      "line": 1324,
+      "function": "arima",
+      "kind": "literal",
+      "text": "the likelihood is highest beside a unit root of the AR part",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.arima.unit-root-edge"
       ],
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
     }

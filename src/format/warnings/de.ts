@@ -455,6 +455,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.rq.solution-not-verified": "Die Lösung konnte nicht als Minimum der Check-Verlustfunktion bestätigt werden",
   "multivariate.naive-bayes.no-standard-deviation": "Klasse {classes} hat weniger als zwei Werte von '{variable}', also keine Standardabweichung: Ihre Dichte ist unbekannt, und sie wird nicht vorhergesagt",
   "timeseries.arima.no-standard-error": "Kein Standardfehler für {names}: Die Likelihood ist an den Schätzwerten nicht nach unten gekrümmt",
+  "timeseries.arima.unit-root-edge": "die Likelihood ist unmittelbar neben einer Einheitswurzel des AR-Teils am größten (am Rand der Stationarität): die Schätzwerte und Standardfehler dort sind nicht zuverlässig",
   "timeseries.box-cox.negative-value-missing": "1 negativer Wert hat mit diesem 'lambda' keine Box-Cox-Transformation und wird als fehlend behandelt",
   "timeseries.box-cox.negative-values-missing": "{count} negative Werte haben mit diesem 'lambda' keine Box-Cox-Transformation und werden als fehlend behandelt",
   "timeseries.hw.damped-requires-optimal-init": "Gedämpfte Verfahren erfordern eine optimale Initialisierung.",

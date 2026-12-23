@@ -1,0 +1,3 @@
+- arima (forecastArima, autoArima and forecasts pass it on), new warning: "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable", d + D of 1 or more, method "ML" or "CSS-ML", a free AR coefficient, a root of the AR part of modulus below 1.0001. In the catalogue in eight languages (timeseries.arima.unit-root-edge).
+- arima, "no standard error for ...": rarer, as fewer searches end beside a unit root.
+- arima, method "CSS", "the regressors are collinear in the differences ...": no longer where a difference that has them was wrongly left out.
