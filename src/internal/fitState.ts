@@ -18,7 +18,7 @@ const keyOf = (name: string): symbol => Symbol.for(`rstats.js:${name}`);
 export const STATE_FIELDS: ReadonlySet<string> = new Set([
   "formulaInfo", "formulaState", "fitOptions", "inputRowCount", "usedRows", "weightExponent",
   // survival
-  "survInfo", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
+  "survInfo", "logBfitj", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
   // ordinal, likelihood and smoothing
   "clmState", "clmmState", "polrCovariance", "standardErrors", "loessState",
   // analysis-of-variance tables and sandwich covariances

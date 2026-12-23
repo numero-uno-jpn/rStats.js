@@ -1,0 +1,149 @@
+diff --git a/src/htest/ansariTest.ts b/src/htest/ansariTest.ts
+index 3e51106c0..175c49b87 100644
+--- a/src/htest/ansariTest.ts
++++ b/src/htest/ansariTest.ts
+@@ -417,7 +417,11 @@ function normalInterval(
+   }
+   const lo = minOf(ends);
+   const hi = maxOf(ends);
+-  const root = (zq: number): number => uniroot((s) => z(s, zq), lo, hi, { tol: 1e-4 });
++  const root = (zq: number): number => uniroot((s) => z(s, zq), lo, hi, {
++    // R's 1e-4; a millionth of the range where every ratio is small (samples in different units), which 1e-4 would leave
++    // at the ends of the range
++    tol: hi < 0.1 && hi > lo ? 1e-6 * (hi - lo) : 1e-4,
++  });
+   const limits = (alpha: number): [number, number] => {
+     const zLow = qnorm(alpha / 2);
+     const zHigh = qnorm(alpha / 2, { lowerTail: false });
+diff --git a/src/htest/tostExtra.ts b/src/htest/tostExtra.ts
+index c15abeb7b..0df388cb8 100644
+--- a/src/htest/tostExtra.ts
++++ b/src/htest/tostExtra.ts
+@@ -426,8 +426,8 @@ function effectRanks(xs: readonly number[], ys: readonly number[] | undefined, p
+  * The three tests are wilcoxTest's normal approximation with continuity correction (as TOSTER, also without ties): the
+  * two-sided test of `mu`, the test of `mu` + low with alternative "greater" and that of `mu` + high with "less" (EQU;
+  * reversed for MET). The p-value is the larger (EQU) or smaller (MET) of the two one-sided ones. The location estimate
+- * and its 1 − 2 alpha interval are wilcoxTest's Hodges-Lehmann ones, minus `mu` (their roots are found to R's
+- * absolute tolerance 1e-4, as wilcox.test's: rescale data of magnitude near or below 1e-4 first). The effect size is
++ * and its 1 − 2 alpha interval are wilcoxTest's Hodges-Lehmann ones, minus `mu` (their roots are found with
++ * wilcoxTest's default tolerance: R's 1e-4, finer for data whose range is below 0.1). The effect size is
+  * the rank-biserial correlation of x - `mu` against y (two samples) or of the signed ranks of x - y - `mu` (or x -
+  * `mu`), with its interval by Fisher's z (normal quantile of 1 - alpha), or the concordance probability (rb + 1)/2,
+  * the WMW odds c/(1 - c) or their log, with the interval transformed the same way.
+diff --git a/src/htest/wilcoxTest.ts b/src/htest/wilcoxTest.ts
+index 2038756ea..0622c264d 100644
+--- a/src/htest/wilcoxTest.ts
++++ b/src/htest/wilcoxTest.ts
+@@ -114,7 +114,12 @@ export interface WilcoxTestOptions extends TestNaActionOptions, FormulaGroupLeve
+   confInt?: boolean;
+   /** Confidence level of the interval. Default `0.95`. */
+   confLevel?: number;
+-  /** Tolerance of the root search for the interval and estimate in the normal approximation (R's `tol.root`). Default `1e-4`. */
++  /**
++   * Tolerance of the root search for the interval and estimate in the normal approximation (R's `tol.root`), in the units
++   * of the data. Default `1e-4` (R's); where the range searched (of the observations less `mu`, or of the differences
++   * between the samples) is narrower than 0.1, a millionth of that range, so that data in small units (mol/L) give the
++   * interval of the same data in large ones (R keeps 1e-4, and returns the whole range there).
++   */
+   tolRoot?: number;
+   /**
+    * R's `digits.rank`: the values are rounded to this many significant digits (R's `signif`) before they are ranked
+@@ -227,7 +232,7 @@ export function wilcoxTest(
+   const correct = correctionTerms(options.correct ?? true);
+   const confInt = options.confInt ?? false;
+   const confLevel = naNumber(options.confLevel) ?? 0.95;
+-  const tolRoot = naNumber(options.tolRoot) ?? 1e-4;
++  const tolRoot = naNumber(options.tolRoot) ?? undefined;
+   if (!Number.isFinite(mu))
+     throw new RangeError("mu must be a single finite number");
+   if (confInt && !(confLevel > 0 && confLevel < 1)) {
+@@ -369,7 +374,8 @@ interface Context {
+   correct: number;
+   confInt: boolean;
+   confLevel: number;
+-  tolRoot: number;
++  /** The caller's tolRoot (undefined: see rootTolerance) */
++  tolRoot: number | undefined;
+   /** R's warnings of the call, in R's order */
+   warnings: Warnings;
+ }
+@@ -613,6 +619,13 @@ function checkTolRoot(tol: number): void {
+   if (!(tol > 0 && tol < Infinity)) throw new RangeError("tolRoot must be a positive finite number");
+ }
+ 
++/** The tolerance of a root search in [lo, hi]: the caller's, else R's 1e-4, or a millionth of a range below 0.1 */
++function rootTolerance(tolRoot: number | undefined, lo: number, hi: number): number {
++  const tol = tolRoot ?? (hi - lo < 0.1 && hi > lo ? Math.max(1e-6 * (hi - lo), Number.MIN_VALUE) : 1e-4);
++  checkTolRoot(tol);
++  return tol;
++}
++
+ /**
+  * The value at an end of an interval's search: as computed (R's, which its steps follow), unless its sign is not that
+  * with the ties up to rounding, which decides whether the root lies inside
+@@ -932,10 +945,10 @@ function signedRankNormalCI(x0: readonly number[], ctx: Context): CIPart {
+     enlarged = true;
+   }
+   if (enlarged) ctx.warnings.add("requested conf.level not achievable");
+-  checkTolRoot(tolRoot);
++  const tol = rootTolerance(tolRoot, lo, hi);
+   const crossing = (z: number, corr = correct, ends: [number, number] = [sLo, sHi]): number =>
+     uniroot((d) => stat(d, corr) - z, lo, hi, {
+-      tol: tolRoot, fLower: startValue(stat(lo, corr) - z, ends[0] - z), fUpper: startValue(stat(hi, corr) - z, ends[1] - z),
++      tol, fLower: startValue(stat(lo, corr) - z, ends[0] - z), fUpper: startValue(stat(hi, corr) - z, ends[1] - z),
+     });
+   let confInt: [number, number];
+   if (a >= 1) {
+@@ -1210,8 +1223,8 @@ function rankSumNormalCI(x: readonly number[], y: readonly number[], ctx: Contex
+     }
+     if (fLo <= 0) return lo;
+     if (fHi >= 0) return hi;
+-    checkTolRoot(tolRoot);
+-    return uniroot((d) => stat(d, corr) - z, lo, hi, { tol: tolRoot, fLower: startValue(stat(lo, corr) - z, fLo), fUpper: startValue(stat(hi, corr) - z, fHi) });
++    const tol = rootTolerance(tolRoot, lo, hi);
++    return uniroot((d) => stat(d, corr) - z, lo, hi, { tol, fLower: startValue(stat(lo, corr) - z, fLo), fUpper: startValue(stat(hi, corr) - z, fHi) });
+   };
+   const a = 1 - confLevel;
+   let confInt: [number, number];
+diff --git a/test/fix1492-m2-rootTolerance.test.ts b/test/fix1492-m2-rootTolerance.test.ts
+new file mode 100644
+index 000000000..96e3e312e
+--- /dev/null
++++ b/test/fix1492-m2-rootTolerance.test.ts
+@@ -0,0 +1,36 @@
++// K6 (experiments/fix1492/K/findings.md): the interval and estimate of the rank tests scale with the data.
++import { describe, expect, it } from "vitest";
++import { ansariTest } from "../src/htest/ansariTest.js";
++import { wilcoxTest } from "../src/htest/wilcoxTest.js";
++import { wilcoxTOST } from "../src/htest/tostExtra.js";
++
++const x = [14, 17, 12, 19, 25, 21, 15, 30, 28, 11], y = [18, 24, 22, 31, 27, 29, 35, 20, 33, 26];
++const times = (v: number[], k: number) => v.map((t) => t * k);
++const close = (got: readonly number[], want: readonly number[], tolerance: number) =>
++  got.forEach((v, i) => expect(Math.abs(v - want[i]!), `${v} for ${want[i]}`).toBeLessThanOrEqual(tolerance * (Math.abs(want[i]!) + 0.1)));
++
++describe("limits and estimate in other units", () => {
++  const fine = { confInt: true, exact: false, tolRoot: 1e-10 } as const;
++  const two = wilcoxTest(x, y, fine), one = wilcoxTest(x, fine);
++  for (const k of [1e-3, 1e-6, 1e-9, 1e-200]) {
++    it(`wilcoxTest and wilcoxTOST, x ${k}`, () => {
++      for (const [got, want] of [[wilcoxTest(times(x, k), times(y, k), { confInt: true, exact: false }), two],
++        [wilcoxTest(times(x, k), { confInt: true, exact: false }), one]] as const) {
++        close(times([...got.confInt!], 1 / k), want.confInt!, 2e-3);
++        // (integer data: the statistic is 0 on a whole interval between two differences, any point of which is a root)
++        expect(Math.abs(got.estimate! / k - want.estimate!)).toBeLessThan(1);
++      }
++      const tost = wilcoxTOST(times(x, k), times(y, k), { eqb: 5 * k }).location;
++      close(times([...tost.confInt], 1 / k), wilcoxTOST(x, y, { eqb: 5 }).location.confInt, 1e-2);
++    });
++  }
++  it("a tolRoot of the caller is used as it is", () => {
++    const r = wilcoxTest(times(x, 1e-6), times(y, 1e-6), { confInt: true, exact: false, tolRoot: 1e-4 });
++    close(times([...r.confInt!], 1e6), [-24, 12], 1e-9);
++  });
++  it("ansariTest with samples in different units", () => {
++    const a = x.map((v) => v - 19), b = y.map((v) => v - 26.5);
++    const base = ansariTest(a, b, { confInt: true, exact: false }), small = ansariTest(times(a, 1e-6), b, { confInt: true, exact: false });
++    close(times([...small.confInt!, small.estimate!], 1e6), [...base.confInt!, base.estimate!], 2e-3);
++  });
++});

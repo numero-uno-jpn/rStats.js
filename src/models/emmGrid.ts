@@ -1461,6 +1461,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   let ordinalResult: ReturnType<typeof ordinalRowsFor> | undefined;
   if (ord !== undefined) {
     const ordRows = ord.rows(newdata, mode === "scale");
+    if (replacesOrdinalOffset && ord.centredScale === true && options.offset !== 0) throw new RangeError("emmeans: 'offset' is not supported for a clm fit whose scale covariate lies far from 0; subtract its origin in the data");
     if (replacesOrdinalOffset) ordRows.offset = ordRows.offset.map(() => options.offset!);
     ordinalResult = ordinalRowsFor(ord, mode, model.bhat, ordRows, pseudoName === undefined ? [] : (grid[pseudoName]! as string[]), rescale);
     if (ordinalResult.linear) { x = ordinalResult.linfct; rowOffset = ordinalResult.offset; }

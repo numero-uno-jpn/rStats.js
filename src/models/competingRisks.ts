@@ -532,6 +532,11 @@ export interface CrrResult extends DataUsageResult {
   uftime: number[];
   /** The baseline subdistribution hazard increment at each time in `uftime`. */
   bfitj: number[];
+  /**
+   * The logarithms of `bfitj`, kept only where an increment leaves the range of a double (a covariate far from 0, such
+   * as a date): `predictCrr` then works from these. Not in R's `crr`.
+   */
+  logBfitj?: number[];
   /** The score contribution at each time in `uftime` (one row per time, one column per coefficient); `null` when `variance` is false. */
   res: number[][] | null;
   /** The time functions of `cov2` evaluated at `uftime`, one row per time (`[[0]]` without `cov2`). */
@@ -548,6 +553,7 @@ interface CrrState {
   score: number[];
   inf: number[][];
   bfitj: number[];
+  logBfitj: number[];
   res: number[][];
   eta: number[][];
   means: number[][];
@@ -715,7 +721,7 @@ export function crr(
     const scoreTerms = Array.from({ length: p }, () => [] as number[]);
     const infTerms = Array.from({ length: p }, () => Array.from({ length: p }, () => [] as number[]));
     const loglikTerms: number[] = [];
-    const res = zeros(uftime.length, p), bfitj: number[] = [], means: number[][] = [], riskFactors: number[][] = [];
+    const res = zeros(uftime.length, p), bfitj: number[] = [], logBfitj: number[] = [], means: number[][] = [], riskFactors: number[][] = [];
     for (let j = 0; j < uftime.length; j++) {
       const u = uftime[j]!;
       const dIndices = failures[j]!;
@@ -763,6 +769,7 @@ export function crr(
       means.push(meanZ); riskFactors.push(rf.map((v) => v / s0));
       const b = direct ? d / s0 : (d * Math.exp(-maxLp)) / s0;
       bfitj.push(b);
+      logBfitj.push(direct ? Math.log(b) : Math.log(d) - Math.log(s0) - maxLp);
       loglikTerms.push(sum(dIndices.map((i) => dot(beta, zz[i]!))) - d * (direct ? Math.log(s0) : maxLp + Math.log(s0)));
       for (let a = 0; a < p; a++) {
         // Sum the failures first, then subtract d times the risk-set mean. This avoids
@@ -794,7 +801,7 @@ export function crr(
     const score = scoreTerms.map(sum);
     const inf = infTerms.map((row) => row.map(sum));
     const loglik = sum(loglikTerms);
-    return { loglik, score, inf, bfitj, res, eta, means, riskFactors, zByTime };
+    return { loglik, score, inf, bfitj, logBfitj, res, eta, means, riskFactors, zByTime };
   };
   const initial = init === undefined ? new Array<number>(p).fill(0) : Array.from(init);
   if (!initial.every(Number.isFinite)) throw new RangeError("'init' must contain finite values");
@@ -906,6 +913,7 @@ export function crr(
     score: scaledState.score.map((v, a) => ldexp(v, colExp[a]!)), inf: variance ? back(scaledState.inf, 1) : zeros(p).map((r) => r.map(() => NaN)),
     invinf: variance ? back(invinf, -1) : zeros(p).map((r) => r.map(() => NaN)),
     converged, iterations, n: keep.length, nMissing, uftime, bfitj: scaledState.bfitj,
+    ...(scaledState.bfitj.every((v) => v > 1e-290 && v < 1e290) ? {} : { logBfitj: scaledState.logBfitj }),
     res: variance ? scaledState.res.map((r) => r.map((v, a) => ldexp(v, colExp[a]!))) : null,
     tfs, warnings: [], covariateDimensions: [p1, p2] as [number, number],
   }, keptUsage(time.length, keep, [{ name: "time", values: time }, { name: "status", values: status, reason: "missingLabel" }, { name: "cov1", values: cov1 }, { name: "cov2", values: cov2 }, { name: "cengroup", values: cengroup, reason: "missingLabel" }])));
@@ -960,7 +968,7 @@ export function predictCrr(
         const baseline = fit.bfitj[k]!;
         const eta = dot(fit.coefficients, z);
         const direct = baseline * Math.exp(eta);
-        const increment = Number.isFinite(direct) && (direct !== 0 || baseline === 0)
+        const increment = fit.logBfitj !== undefined ? Math.exp(fit.logBfitj[k]! + eta) : Number.isFinite(direct) && (direct !== 0 || baseline === 0)
           ? direct
           : baseline === 0 ? 0 : Math.exp(Math.log(baseline) + eta);
         cumulative += increment;

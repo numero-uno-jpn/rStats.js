@@ -1,0 +1,6 @@
+[
+  {"item":"K2","severity":"high","area":"regression","en":"rq (method br) could stop at a vertex that is not the minimum, without a warning, when a covariate lies far from 0 (calendar years)"},
+  {"item":"K5","severity":"high","area":"survival","en":"survfit of a Cox model with newdata and predictCrr returned 0, 1 or NaN after a fit on a covariate far from 0"},
+  {"item":"K5","severity":"high","area":"regression","en":"clmPredict and emmeans of a clm with a scale model returned 0 or NaN for a scale covariate far from 0"},
+  {"item":"K14","severity":"low","area":"regression","en":"clmConvergence stopped with a singular matrix, and clmScaleTest gave NaN, for covariates far from 0 or in large or small units"}
+]

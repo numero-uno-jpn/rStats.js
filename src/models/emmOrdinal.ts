@@ -9,7 +9,7 @@ import { formulaInfoOf, predictionMatrix, predictionState } from "./formulaPredi
 import { ldexp } from "../internal/summary.js";
 import { termsOf, type FormulaNode } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
-import { clmState, independentColumns, type ClmResult } from "./clm.js";
+import { clmFarScale, clmState, independentColumns, type ClmResult } from "./clm.js";
 import { clmmState, type ClmmResult } from "./clmm.js";
 import { polrVcov, type PolrResult } from "./polr.js";
 import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js";
@@ -70,6 +70,11 @@ export interface OrdinalInfo {
   nN: number;
   pX: number;
   pS: number;
+  /**
+   * The coefficients are those of the fit's centred scale covariates (a scale covariate far from 0, see clmFarScale):
+   * the rows' S is centred, and a location offset would have to be divided by exp(kappa)
+   */
+  centredScale?: boolean;
   /** The variables of the scale formula (the grid of mode "scale") */
   scaleRhs?: FormulaNode;
   /** Which rows of new data are not estimable from the location design (columns aliased within it) */
@@ -97,6 +102,10 @@ export function ordinalParts(fit: object): {
     const freeIdx = f.coefNames.map((_, i) => i).filter((i) => cs.free[i]);
     const pos = (full: number): number => freeIdx.indexOf(full);
     const a = cs.problem.tJac[0]!.length;
+    // a scale covariate far from 0: the model's grid is computed in the fit's centred coordinates, where exp(z zeta) and
+    // the thresholds stay in the range of a double
+    const far = cs.problem.offset.every((o) => o === 0) ? clmFarScale(cs) : undefined;
+    const centre = far === undefined ? [] : far.centre.map((v, t) => ldexp(v, far.sExp[t]!));
     const nAll = cs.nNames.length, xAll = cs.xNames.length;
     const info: OrdinalInfo = {
       kind: "clm", link: f.link, cuts: f.Theta.columns.slice(), response: cs.response, categories: f.yLevels.slice(),
@@ -116,12 +125,13 @@ export function ordinalParts(fit: object): {
         let s: number[][] = x.map(() => []), sOffset = x.map(() => 0);
         if (cs.scaleInfo !== undefined) {
           const ps = predictionMatrix(cs.scaleInfo, nd);
-          s = ps.x.map((r) => cs.sKeep.map((j) => r[(cs.scaleInfo!.intercept ? 1 : 0) + j]!));
+          s = ps.x.map((r) => cs.sKeep.map((j, t) => r[(cs.scaleInfo!.intercept ? 1 : 0) + j]! - (scaleOnly ? 0 : centre[t] ?? 0)));
           sOffset = ps.offset;
         }
         return { x, n, s, offset: pm.offset, sOffset };
       },
     };
+    if (far !== undefined) info.centredScale = true;
     void nAll;
     {
       // estimability within the location design (columns aliased by the nominal part are estimable through it)
@@ -138,9 +148,18 @@ export function ordinalParts(fit: object): {
     if (cs.nominalInfo !== undefined) parts.push(cs.nominalInfo.rhs);
     const rhs = parts.reduce((l, r) => ({ type: "binary", op: "+", left: l, right: r }));
     const data = atRows(cs.data, f.rows);
+    let bhat = f.coefficients.filter((_, i) => cs.free[i]), cov = cs.cov, covExp = cs.exps.slice();
+    if (far !== undefined) {
+      // R's parameters of the centred model: theta = 2^-e M psi, with the exponents of the centred columns of S
+      const P = far.psi.length;
+      covExp = [...covExp.slice(0, P - far.sExp.length), ...far.sExp];
+      bhat = cs.M.map((row, i) => ldexp(row.reduce((acc, v, j) => acc + v * far.psi[j]!, 0), -covExp[i]!));
+      const MV = cs.M.map((row) => far.vInternal.map((_, j) => row.reduce((acc, v, k) => acc + v * far.vInternal[k]![j]!, 0)));
+      cov = MV.map((r) => cs.M.map((m) => m.reduce((acc, v, k) => acc + v * r[k]!, 0)));
+    }
     return {
-      info, bhat: f.coefficients.filter((_, i) => cs.free[i]), coefNames: f.coefNames.filter((_, i) => cs.free[i]),
-      cov: cs.cov, covExp: cs.exps.slice(), data, rows: f.rows, weights: cs.problem.weights.map((w) => w * 2 ** cs.wExp), rhs,
+      info, bhat, coefNames: f.coefNames.filter((_, i) => cs.free[i]),
+      cov, covExp, data, rows: f.rows, weights: cs.problem.weights.map((w) => w * 2 ** cs.wExp), rhs,
       terms: cs.description.terms,
       xlevels: { ...cs.nominalInfo?.xlevels, ...cs.scaleInfo?.xlevels, ...cs.location.xlevels },
     };

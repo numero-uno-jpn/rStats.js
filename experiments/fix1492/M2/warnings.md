@@ -1,0 +1,1 @@
+- emmeans, RangeError: "emmeans: 'offset' is not supported for a clm fit whose scale covariate lies far from 0; subtract its origin in the data" (a clm fit with a far scale covariate and a nonzero offset option).
