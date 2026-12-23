@@ -4,3 +4,5 @@
 - rmaMv with struct UN, HCS or HAR: the fit could stop well short of the (RE)ML maximum without a warning; it searches from more starts and keeps a higher point.
 - baujat: studlab was the study numbers whatever the fit's labels; now the fit's labels.
 - netconnection, netposet: vectors / rows of unequal length gave numbers; now an error.
+- lmDffits, lmCovratio, lmDfbetas, lmRstudent, lmInfluence, lmInfluenceMeasures: a response near 1e-161 or below gave wrong digits, then NaN; now the values of the unscaled data.
+- lm/glmInfluenceMeasures: isInfluential.dfbetas was false where dfbetas is NaN; now null.
