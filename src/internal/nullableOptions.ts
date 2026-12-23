@@ -185,7 +185,7 @@ export const NULLABLE_OPTIONS: Readonly<Record<string, readonly string[]>> = {
   "rlaplace": ["mu","sigma"],
   "rlnorm": ["meanlog","sdlog"],
   "rlogis": ["location","scale"],
-  "rmaMvBounds": ["R"],
+  "rmaMvRange": ["R"],
   "rnbinom": ["mu","prob"],
   "rnorm": ["mean","sd"],
   "roc": ["naRm"],

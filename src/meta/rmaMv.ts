@@ -131,7 +131,8 @@ export interface RmaMvOptions {
    * column of the inner formula for GEN). */
   tau2?: number | readonly (number | null)[];
   /** Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J
-   * columns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances). */
+   * columns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances). Values that no
+   * correlation matrix of the structure has, whatever the ones not fixed are, are an error. */
   rho?: number | readonly (number | null)[];
   /** As tau2 and rho, for the second inner | outer term. */
   gamma2?: number | readonly (number | null)[];

@@ -1,0 +1,4 @@
+- new, rmaMv (RangeError): `No correlation matrix has the fixed value(s) of rho (struct UN).` (or `phi`; the struct of the term): the values fixed by `rho` or `phi` have no correlation matrix, whatever the free ones are.
+- given less often, rmaMv: `Final variance-covariance matrix not positive definite.`
+- gone, predictRmaMv: `Need to specify 'newmods' argument for a model with moderators.` (it was given only for a missing value in newmods; without newmods the fitted values are returned)
+- given in more cases, rmaGlmm CM.EL (a study with an empty group beside the others): the errors of Q4 on no finite maximum, separation and coefficients not determined.

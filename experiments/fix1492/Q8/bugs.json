@@ -1,0 +1,9 @@
+[
+  {"item":"Q8-T1","severity":"high","area":"meta","en":"rmaMv with struct UN of 3 or more levels or GEN of 3 or more columns could return correlations that are no correlation matrix where some were fixed or a start was given; profileRmaMv was above the maximum or NaN and limits of confintRmaMv were wrong."},
+  {"item":"Q8-T2","severity":"medium","area":"meta","en":"profileRmaMv and confintRmaMv with struct UN or GEN: the profile was not the highest likelihood over the other components, so that limits were too near."},
+  {"item":"Q8-T1b","severity":"high","area":"meta","en":"rmaMv with struct GEN of 3 or more columns stopped short of the maximum of the likelihood in most fits, by up to 6.5."},
+  {"item":"Q8-T3","severity":"medium","area":"meta","en":"rmaGlmm (CM.EL) took a study with an empty group for a table at an end of its range: tau2 of 1e12, or a wrong or missing message on separation."},
+  {"item":"Q8-T4","severity":"low","area":"meta","en":"rmaGlmm (CM.EL): with a calendar year as moderator the slope was up to 0.4 % off and the fit 5 to 25 times slower than with the year centred."},
+  {"item":"Q8-T5","severity":"low","area":"meta","en":"predictRma returned one missing prediction for a vector newmods with a missing value; predictRmaMv stopped with a wrong message."},
+  {"item":"Q8-T6","severity":"low","area":"meta","en":"rma stopped and rmaMv kept an extra coefficient or stopped where a rounded power of x - c stood beside the powers of x."}
+]

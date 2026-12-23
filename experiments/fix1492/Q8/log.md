@@ -1,0 +1,16 @@
+# Q8: meta-analysis, round 3 (T1 to T6), time order
+
+Node 24. `prof.mjs` compares profiles (all components in turn) and limits with a multi-start of an own dense likelihood; `bits.mjs` compares ordinary fits of two bundles.
+
+- T1, T2: the cause: UN and GEN had good coordinates (G = L L') only with every component free. In any refit of a profile the correlations were searched one by one in [-1, 1], where most points of 3 or more are no matrix, and `maximise` never looked at its start. New: correlationSpace.ts, coordinates in which every point has the fixed values and is a correlation matrix (rows of the triangular factor; levels in the order of a maximum cardinality search, so that this holds for every chordal pattern of fixed pairs, always with 3 levels. For a ring of 4 fixed pairs some points have none; a first matrix is found by alternating projections, and the convexity of the set gives the others). Start, step and end are all inside.
+  - A first version of prof.mjs let the sign of a standard deviation turn a fixed correlation x into -x, and showed dozens of false faults.
+  - Coordinates (variance as w^2, correlations): 0 above, 4 of 460 points short by up to 0.07. More starts (signs of the levels changed, one level without variance, the start of a fit without control): 2 points left in 200 fits. The cause was that w^2 cannot carry a covariance through 0: a level with nothing fixed now has its whole row of L (`joint`): none left, and GEN 3 times faster.
+  - Tried and rejected: only the best 5 or 8 starts after a short search, or no starts with changed signs: 1 or 2 limits off again in 100 fits.
+  - Now, seeds 1.. and 500..: 252 fits, 1006 points, 504 limits (UN 3, UN 4, GEN 3, UN as second term; ML and REML; all components): 0 above the maximum, 0 short, 0 NaN, 0 limits off (2e-3 of the cut). Before (seeds 500.., 106 fits): of 420 points 36 above, 173 short, 45 NaN; of 212 limits 76 off.
+  - Time of a profile of 3 to 5 points with the interval, on a loaded machine: UN 3 1.3 -> 1.4 s, UN 4 3.7 -> 9 s, GEN 3 5.7 -> 5.9 s, UN second 2.0 -> 1.4 s.
+  - Ordinary fits (bits.mjs, 633 of 13 structures): the same to the bit and in time, except GEN with 3 columns (32 of 48 higher by up to 6.5, 184 v 78 ms) and 4 of 48 fits with UN as second term (7e-15).
+  - CS and HCS with a fixed correlation below -1 / (J - 1): the same rule, an error (NaN in a profile).
+- T3: tableEnd is undefined for a table with one possible value, and each caller has to deal with it.
+- T4: where a column lies within 1 % of its size of the span of the others, fitCmEl works on the orthogonal basis and changes back. c3.mjs of the review, seed 8: slope 0.0836450 -> 0.0835621 (ll -44.3140166168 -> -44.3140163841, own maximiser 0.0835621), 3.8 -> 0.6 s; seed 16: 3.2 -> 0.14 s. Other designs keep their bits.
+- T5: as asked. predictRmaMv refused every missing value with a message on another matter; now as predictRma.
+- T6: a redundant column seemed to have 1e-10 or more left, because the direction of a nearly redundant column before it is known to rounding / its share only. Beside such a column (share below 1e-4) the criterion of designBasis decides. r5.mjs (700 sets): the right number of columns in all, rma and rmaMv (before, 53 of the 114 sets of style 1 with an error in rma); r4.mjs (300 sets x 12 kinds): as before.
