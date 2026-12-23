@@ -256,6 +256,9 @@ export interface GlmerResult extends NaActionResult {
 
 const GLMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
 
+/** A column of X whose part outside the columns before it is below this times its norm is fitted on a basis */
+const FIXED_FAR_ORIGIN = 1e-4;
+
 const OPTIMISATION_FAILED = "glmer: the minimisation of the deviance did not converge";
 
 const SINGULAR_MESSAGE = "boundary (singular) fit: see help('isSingular')";
@@ -548,8 +551,12 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
   // (a random slope on a covariate far from 0 next to an intercept: on orthogonal bases of the columns, as lmer's)
   const extreme = thetaColumnExponents(s).z.some((v) => Math.abs(v) > 500) || columnExponents(s.x, p).some((v) => Math.abs(v) > 500);
   const bases = extreme ? undefined : farOriginBases(s);
-  const xBasis = bases === undefined || p === 0 ? undefined : columnBasis(s.x);
-  const sBasis: GlmerStructure = bases === undefined ? s : { ...s, ...onBases(s, bases), ...(xBasis === undefined ? {} : { x: xBasis.q }) };
+  // Without such a slope too where a column of X lies almost in the span of those before it (x + 2.46e6, a Julian day,
+  // beside the intercept: the minimisation failed, and at x + 1e5 the standard errors were 20 % off; 1.49.2, K15)
+  const fixedBasis = extreme || p === 0 ? undefined : columnBasis(s.x);
+  const xBasis = fixedBasis !== undefined && (bases !== undefined || fixedBasis.smallest < FIXED_FAR_ORIGIN) ? fixedBasis : undefined;
+  const onZ: GlmerStructure = bases === undefined ? s : { ...s, ...onBases(s, bases) };
+  const sBasis: GlmerStructure = xBasis === undefined ? onZ : { ...onZ, x: xBasis.q };
   const exponents = thetaColumnExponents(sBasis);
   const xExponents = columnExponents(sBasis.x, p);
   // a Gamma response with the log link below 2^-40 is fitted divided by 2^ky (see responseExponent): the same model
