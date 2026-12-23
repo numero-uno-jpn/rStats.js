@@ -16,3 +16,5 @@ Node 24. `mid` is the code before this block, `old` 1.49.1 (the review's bundles
 Items: F1 fixed; F2 fixed; F3 fixed; F4 fixed; F5 fixed; time fixed (see below).
 
 Open: test/rmamv135.test.ts, "SPEXP: the profile's default range ...": 2 of its 20 values of metafor's profile of tau2 (0.0825, 0.0956) are not the maximum: -18.3196, -17.4320 against -18.2749, -17.4065 at the range 0. rmaMv with tau2 fixed gave the higher values before this block too, so the profile and the fit disagreed. The test is left as it is and fails; the other 18 values agree to 2e-12.
+
+Open: lim.mjs, seed 9504 with the list SPLIN+HCS,SPSPH+UN,SPGAU+GEN,SPLIN+AR,SPSPH+DIAG,SPLIN+HAR (SPLIN beside HCS, 16 estimates, 8 components, ML): the fit is at the range 0.4, -15.1898; the maximum is a kink at 5.2, -15.1301 (0.060 below; 1.49.1 is 0.17 lower still). The variances of HCS there are another branch, which the scan over the range does not carry. Sweeping the range also from the next best starts did not find it and took 1.5 to 2 times as long: taken out again. rmaMv with the range fixed at 5.2 finds it.
