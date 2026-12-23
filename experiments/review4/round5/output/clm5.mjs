@@ -1,0 +1,8 @@
+import fs from "fs";const dd=JSON.parse(fs.readFileSync(new URL("./clmcase2.json",import.meta.url)));
+const N=await import("../lib/new.mjs");const y=dd.y.map(v=>+v[1]),n=y.length,Phi=v=>N.pnorm(v);N.setWarningHandler(()=>{});
+const nll=p=>{let v=0;for(let i=0;i<n;i++){const sg=Math.exp(p[4]*dd.g[i]),e=p[2]*dd.x[i]+p[3]*dd.g[i],t1=p[0],t2=p[0]+Math.exp(p[1]);const up=y[i]===1?(t1-e)/sg:y[i]===2?(t2-e)/sg:Infinity,lo=y[i]===1?-Infinity:y[i]===2?(t1-e)/sg:(t2-e)/sg;const q=lo>0?Phi(-lo)-Phi(-up):Phi(up)-Phi(lo);v-=q>0?Math.log(q):-1e4}return v};
+let start;
+for(const k of ["old","mid","new"]){const M=await import("../lib/"+k+".mjs");const w=[];M.setWarningHandler?.(q=>w.push(q.message??q));try{const f=M.clm("y ~ x + g",dd,{scale:"~ g",link:"probit"});const c=Object.values(f.coefficients).map(Number);start=[c[0],Math.log(c[1]-c[0]),c[2],c[3],c[4]];console.log(k,JSON.stringify(c),"logLik",f.logLik?.value??f.logLik,"\n  ",JSON.stringify(M.clmConfint(f)).slice(0,300),JSON.stringify(w))}catch(e){console.log(k,e.message)}}
+const n0=nll(start);console.log("own logLik at fit",-n0,"start",start);
+const prof=v=>{let b=Infinity,at;for(const st of [start,[0,0,0,0,0],[0,0,0,0,-3],[0,0,0,0,3],[1,1,0,1,-1],[-1,0,0,-1,1],[0,-2,0,0,-6]]){let q=[0,1,3,4].map(j=>st[j]);for(let m=0;m<6;m++){const o=N.optim(q,r=>nll([r[0],r[1],v,r[2],r[3]]),{method:"Nelder-Mead",control:{maxit:2000,reltol:1e-13}});q=Array.from(o.par);if(o.value<b){b=o.value;at=q}}}return [(2*(b-n0)).toFixed(4),at.map(x=>+x.toFixed(4)).join()]};
+for(const v of [-1,-.7,-.587947,-.5,-.3,-.1,-.01,0,.01,.05,.0746,.1,.2,.4,.8])console.log(v,...prof(v));
