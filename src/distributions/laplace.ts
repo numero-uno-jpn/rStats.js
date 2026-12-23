@@ -10,7 +10,7 @@
 // defined (NaN).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -131,7 +131,7 @@ export function dlaplace(x: Vectorizable, options: Recycled<LaplaceParams & Dens
 }
 
 function dlaplaceScalar<T extends Vectorizable>(x: T, options: LaplaceParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1, log = false } = options;
   return vectorize(x, (v) => dlaplace1(v, mu, sigma, log));
@@ -161,7 +161,7 @@ export function plaplace(q: Vectorizable, options: Recycled<LaplaceParams & Tail
 }
 
 function plaplaceScalar<T extends Vectorizable>(q: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => plaplace1(v, mu, sigma, lowerTail, logP));
@@ -191,7 +191,7 @@ export function qlaplace(p: Vectorizable, options: Recycled<LaplaceParams & Tail
 }
 
 function qlaplaceScalar<T extends Vectorizable>(p: T, options: LaplaceParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
   const { mu = 0, sigma = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qlaplace1(v, mu, sigma, lowerTail, logP));

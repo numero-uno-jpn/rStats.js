@@ -6,7 +6,7 @@
 // The order in which uniforms are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 import { defined, generate, recycleDraws } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
@@ -241,9 +241,9 @@ function accept(ix: number, v: number): boolean {
  */
 export function rhyper(nn: number, m: Vectorizable, n: Vectorizable, k: Vectorizable): number[] {
   nn = naNumber(nn); // generated: na-normalize.mjs
-  m = naNumbers(naNumber(m)); // generated: na-normalize.mjs
-  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
-  k = naNumbers(naNumber(k)); // generated: na-normalize.mjs
+  m = naVectorized(m); // generated: na-normalize.mjs
+  n = naVectorized(n); // generated: na-normalize.mjs
+  k = naVectorized(k); // generated: na-normalize.mjs
   if (typeof m !== "number" || typeof n !== "number" || typeof k !== "number") return recycleDraws(nn, [m, n, k], (a, b, c) => rhyper(1, a!, b!, c!)[0]!);
   return generate(nn, () => rhyper1(m, n, k));
 }

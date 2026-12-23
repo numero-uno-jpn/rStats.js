@@ -6,6 +6,7 @@
 //
 // The balance conditions of cbps, ipt and ebal are solved by Newton's method to machine precision, where R's optimisers
 // stop at their tolerance (oracle/weightit-behaviour.md, Choices 2): the weights agree with R's to about 1e-8 relative.
+import { plainArrays, plainColumns } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { glm } from "../models/glm.js";
@@ -107,7 +108,7 @@ function treatment(tr: readonly (number | string | boolean | null)[], name = "tr
 export function covariateColumns(covariates: Readonly<Record<string, CovariateColumn>>, n: number):
   { names: string[]; columns: number[][]; factors: Record<string, string[]> } {
   const names: string[] = [], columns: number[][] = [], factors: Record<string, string[]> = {};
-  for (const [name, col] of Object.entries(covariates)) {
+  for (const [name, col] of Object.entries(plainColumns(covariates))) {
     if (col.length !== n) throw new RangeError(`covariate '${name}' must have the length of 'tr'`);
     if (col.every((v) => typeof v === "number")) {
       const v = col as readonly number[];
@@ -331,6 +332,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
   options: WeightitOptions = {}): WeightitResult {
     checkOptions(options, WEIGHTIT_KEYS, "weightit"); // generated: option-keys.mjs
   const { method: given = "glm", estimand = "ATE", stabilize = false } = options;
+  tr = plainArrays(tr);
   const method = given === "ps" ? "glm" : given;
   if (!["glm", "cbps", "ipt", "ebal"].includes(method)) throw new RangeError(`unknown method '${String(given)}'`);
   if (!["ATE", "ATT", "ATC", "ATO"].includes(estimand)) throw new RangeError(`unknown estimand '${String(estimand)}'`);

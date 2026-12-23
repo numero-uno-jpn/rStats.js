@@ -9,7 +9,7 @@
 // of the exact probability (R falls back to a Monte Carlo approximation of the whole vector when one probability is 0;
 // Choice 7, log 10).
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naVectorized } from "../internal/missing.js";
 import { pkolmogorovLimit } from "../htest/core/kolmogorov.js";
 import { psmirnovTails, type SmirnovAlternative } from "../htest/core/smirnov.js";
 import { r2dtable } from "../random/r2dtable.js";
@@ -115,7 +115,7 @@ export function psmirnov(q: number, sizes: readonly number[], options?: Psmirnov
 export function psmirnov(q: readonly number[], sizes: readonly number[], options?: PsmirnovOptions): number[];
 export function psmirnov(q: number | readonly number[], sizes: readonly number[], options: PsmirnovOptions = {}): number | number[] {
   checkOptions(options, PSMIRNOV_KEYS, "psmirnov"); // generated: option-keys.mjs
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs
   options = naOptions(options, ["z"], ["B"]); // generated: na-normalize.mjs
   const [m, n] = checkSizes(sizes, "psmirnov");
@@ -210,7 +210,7 @@ export function qsmirnov(p: number, sizes: readonly number[], options?: Qsmirnov
 export function qsmirnov(p: readonly number[], sizes: readonly number[], options?: QsmirnovOptions): number[];
 export function qsmirnov(p: number | readonly number[], sizes: readonly number[], options: QsmirnovOptions = {}): number | number[] {
   checkOptions(options, QSMIRNOV_KEYS, "qsmirnov"); // generated: option-keys.mjs
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   sizes = naNumbers(sizes); // generated: na-normalize.mjs
   options = naOptions(options, ["z"], ["B"]); // generated: na-normalize.mjs
   const [m, n] = checkSizes(sizes, "qsmirnov");

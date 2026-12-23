@@ -6,7 +6,7 @@
 // are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naNumbers, naVectorized } from "../internal/missing.js";
 import { unifRand } from "./rng.js";
 import { defined, generate, powInt, recycleDraws } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
@@ -189,8 +189,8 @@ export function rbinom1(nin: number, pp: number): number {
  */
 export function rbinom(n: number, size: Vectorizable, prob: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  size = naNumbers(naNumber(size)); // generated: na-normalize.mjs
-  prob = naNumbers(naNumber(prob)); // generated: na-normalize.mjs
+  size = naVectorized(size); // generated: na-normalize.mjs
+  prob = naVectorized(prob); // generated: na-normalize.mjs
   if (typeof size !== "number" || typeof prob !== "number") return recycleDraws(n, [size, prob], (a, b) => rbinom(1, a!, b!)[0]!);
   return generate(n, () => rbinom1(size, prob));
 }

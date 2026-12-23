@@ -5,7 +5,7 @@
 // and 2): ppoints(n, a) = (i - a) / (n + 1 - 2a), a = 3/8 for n <= 10 else 1/2; qqnorm puts qnorm(ppoints(n)) at the
 // ranks of the values (ties in order of appearance); qqline passes through the quartiles.
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumbers, naOptions, naVectorized } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { quantile } from "./quantile.js";
 import type { Sample } from "../htest/types.js";
@@ -42,7 +42,7 @@ export interface PpointsOptions {
  */
 export function ppoints(n: number | Sample, options: PpointsOptions = {}): number[] {
   checkOptions(options, PPOINTS_KEYS, "ppoints"); // generated: option-keys.mjs
-  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
+  n = naVectorized(n); // generated: na-normalize.mjs
   // as R: an array of one value is the count itself (length(n) > 1 decides)
   const count = typeof n === "number" ? n : n.length === 1 ? n[0]! : n.length;
   if (!Number.isFinite(count) || count < 0) throw new RangeError("'n' must be a non-negative number");

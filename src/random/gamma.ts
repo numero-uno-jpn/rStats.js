@@ -7,7 +7,7 @@
 // The order in which uniforms are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { gammaScale } from "../distributions/gamma.js";
 import { defined, generate, recycleDraws, recycledAt, type RecycledParam, checkParams } from "./common.js";
@@ -158,7 +158,7 @@ export function rgamma1(a: number, scale: number): number {
 export function rgamma(n: number, shape: Vectorizable, options: { /** Rate parameter. Default `1`. Give either `rate` or `scale`. */ rate?: Vectorizable; /** Scale parameter (`1 / rate`). Default `1`. Giving both is an error unless `scale = 1 / rate`. */ scale?: Vectorizable } = {}): number[] {
   checkOptions(options, RGAMMA_KEYS, "rgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  shape = naNumbers(naNumber(shape)); // generated: na-normalize.mjs
+  shape = naVectorized(shape); // generated: na-normalize.mjs
   options = naOptions(options, ["rate", "scale"], ["rate", "scale"]); // generated: na-normalize.mjs
   if (typeof shape !== "number" || typeof options.rate === "object" || typeof options.scale === "object") {
     return recycleDraws(n, [shape, options.rate, options.scale], (a, b, c) => rgamma(1, a!, defined({ rate: b, scale: c }))[0]!);
@@ -208,7 +208,7 @@ export function rnchisq1(df: number, ncp: number): number {
 export function rchisq(n: number, df: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
   checkOptions(options, RCHISQ_KEYS, "rchisq"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  df = naNumbers(naNumber(df)); // generated: na-normalize.mjs
+  df = naVectorized(df); // generated: na-normalize.mjs
   options = naOptions(options, ["ncp"], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (typeof df !== "number" || typeof ncp === "object") return recycleDraws(n, [df, ncp], (a, c) => rchisq(1, a!, defined({ ncp: c }))[0]!);
@@ -238,7 +238,7 @@ export function rchisq(n: number, df: Vectorizable, options: { /** Non-centralit
 export function rt(n: number, df: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
   checkOptions(options, RT_KEYS, "rt"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  df = naNumbers(naNumber(df)); // generated: na-normalize.mjs
+  df = naVectorized(df); // generated: na-normalize.mjs
   options = naOptions(options, ["ncp"], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (typeof df !== "number" || typeof ncp === "object") return rtRecycled(n, df, ncp);
@@ -283,8 +283,8 @@ export function rt(n: number, df: Vectorizable, options: { /** Non-centrality pa
 export function rf(n: number, df1: Vectorizable, df2: Vectorizable, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: Vectorizable } = {}): number[] {
   checkOptions(options, RF_KEYS, "rf"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  df1 = naNumbers(naNumber(df1)); // generated: na-normalize.mjs
-  df2 = naNumbers(naNumber(df2)); // generated: na-normalize.mjs
+  df1 = naVectorized(df1); // generated: na-normalize.mjs
+  df2 = naVectorized(df2); // generated: na-normalize.mjs
   options = naOptions(options, ["ncp"], ["ncp"]); // generated: na-normalize.mjs
   const { ncp } = options;
   if (typeof df1 !== "number" || typeof df2 !== "number" || typeof ncp === "object") return rfRecycled(n, df1, df2, ncp);

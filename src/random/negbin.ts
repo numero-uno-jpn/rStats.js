@@ -5,7 +5,7 @@
 // Poisson ones) was checked against R's output (experiments/w148/b1/04-simulate.txt). No R source was read.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { rgamma } from "./gamma.js";
 import { rpois } from "./poisson.js";
 import { generate, recycledAt, type RecycledParam } from "./common.js";
@@ -36,8 +36,8 @@ import type { Vectorizable } from "../internal/vectorize.js";
  */
 export function rnegbin(n: number, mu: Vectorizable, theta: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  mu = naNumbers(naNumber(mu)); // generated: na-normalize.mjs
-  theta = naNumbers(naNumber(theta)); // generated: na-normalize.mjs
+  mu = naVectorized(mu); // generated: na-normalize.mjs
+  theta = naVectorized(theta); // generated: na-normalize.mjs
   const empty = (p: RecycledParam): boolean => typeof p !== "number" && p.length === 0;
   if (empty(mu) || empty(theta)) return generate(n, () => NaN);
   const g = rgamma(n, theta);

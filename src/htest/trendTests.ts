@@ -10,6 +10,7 @@
 //   groups; the normal approximation uses mean sum n_i m_i / 2 and variance sum n_i m_i (n_i + m_i + 1) / 12 (m_i the
 //   number of observations after group i; no tie correction).
 
+import { checkSample, checkLabels } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
@@ -312,6 +313,8 @@ export function jonckheereTest(x: Sample, g: readonly GroupLabel[], options: Jon
   const variant = options.variant ?? "DescTools";
   if (variant !== "DescTools" && variant !== "clinfun") throw new RangeError(`invalid variant "${String(variant)}"`);
   if (variant === "clinfun" && options.exact !== undefined) throw new TypeError("clinfun's jonckheere.test has no option 'exact'");
+  checkLabels(g, "jonckheereTest(x, g)");
+  checkSample(x, "x", "jonckheereTest(x, g) takes the values and their group labels");
   // clinfun keeps only the pairs where both values are finite
   const groups = orderedGroups(x, g, options.levels, variant === "clinfun");
   // (dataUsage, 1.46.0: a missing value or label left out, and with clinfun an infinite value)

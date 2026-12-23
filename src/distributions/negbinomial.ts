@@ -14,7 +14,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { logAddExp, logSubExp } from "../internal/ddexp.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
@@ -453,7 +453,7 @@ function dnbinomScalar<T extends Vectorizable>(
   size: number,
   options: NegBinomialParams & DensityOptions,
 ): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const log = options.log ?? false;
@@ -498,7 +498,7 @@ function pnbinomScalar<T extends Vectorizable>(
   size: number,
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
@@ -543,7 +543,7 @@ function qnbinomScalar<T extends Vectorizable>(
   size: number,
   options: NegBinomialParams & TailOptions,
 ): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs
   options = naOptions(options, [], ["prob", "mu"]); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;

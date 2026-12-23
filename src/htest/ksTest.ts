@@ -9,6 +9,7 @@
 // R's warnings: "ties should not be present for the one-sample Kolmogorov-Smirnov test" for one sample with ties, and
 // "p-value will be approximate in the presence of ties" for two samples with ties and the asymptotic p-value.
 
+import { checkSample } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { allNumbers, sortNumbers } from "../internal/sortNumbers.js";
 import { naNumbers } from "../internal/missing.js";
@@ -117,6 +118,8 @@ export function ksTest(
     const { value: d, usage } = testFormulaData(x, y as DataFrame, options.naAction, "ksTest", () => twoGroupData(x as string, y as DataFrame, options.levels));
     return withLevelsKeyWarnings("ksTest", attachUsage(ksTest(d.x, d.y, withoutLevels(options, "ksTest", true)), usage), options.levels, y as DataFrame);
   }
+  checkSample(x, "x", 'ksTest(x, y) takes two samples or a sample and a distribution function, or ksTest("y ~ g", data)');
+  if (typeof y !== "function") checkSample(y, "y", "ksTest(x, y) takes two samples or a sample and a distribution function");
   withoutLevels(options, "ksTest", false);
   const usage = typeof y === "function" ? new Usage("row", x.length) : Usage.ofSamples("row", { x: x.length, y: (y as Sample).length });
   const xs = sortNumbers(keptValues(x, typeof y === "function" ? usage : usage.sample("x"), "x"));

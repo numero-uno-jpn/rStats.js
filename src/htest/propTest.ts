@@ -12,7 +12,7 @@
 // is below 5 (p the given or the pooled proportion).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naNumbers, naOptions, naVectorized } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ldexp, squareOver } from "../internal/summary.js";
@@ -86,7 +86,7 @@ export function propTest(
 ): PropTestResult {
   if (isOptionsObject(n)) checkOptions(n, PROP_TEST_KEYS, "propTest"); // generated: option-keys.mjs
   checkOptions(options, PROP_TEST_KEYS, "propTest"); // generated: option-keys.mjs
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   n = naOptions(n, ["p"]); // generated: na-normalize.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
   options = naOptions(options, ["p"]); // generated: na-normalize.mjs

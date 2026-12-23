@@ -9,7 +9,7 @@
 // double-double numbers (no overflow of b - a = 2e308 or of a product on the way).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -151,7 +151,7 @@ export function darcsine(x: Vectorizable, options: Recycled<ArcsineParams & Dens
 }
 
 function darcsineScalar<T extends Vectorizable>(x: T, options: ArcsineParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1, log = false } = options;
   return vectorize(x, (v) => darcsine1(v, a, b, log));
@@ -182,7 +182,7 @@ export function parcsine(q: Vectorizable, options: Recycled<ArcsineParams & Tail
 }
 
 function parcsineScalar<T extends Vectorizable>(q: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => parcsine1(v, a, b, lowerTail, logP));
@@ -213,7 +213,7 @@ export function qarcsine(p: Vectorizable, options: Recycled<ArcsineParams & Tail
 }
 
 function qarcsineScalar<T extends Vectorizable>(p: T, options: ArcsineParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 0, b = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qarcsine1(v, a, b, lowerTail, logP));

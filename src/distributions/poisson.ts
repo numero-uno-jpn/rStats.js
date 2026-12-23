@@ -4,7 +4,7 @@
 // (regularized upper incomplete gamma function); quantiles use an integer search from a Cornish-Fisher starting value.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -110,7 +110,7 @@ export function dpois(x: Vectorizable, lambda: RecycledParam, options: Recycled<
 }
 
 function dpoisScalar<T extends Vectorizable>(x: T, lambda: number, options: DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dpois1(v, lambda, log));
@@ -143,7 +143,7 @@ export function ppois(q: Vectorizable, lambda: RecycledParam, options: Recycled<
 }
 
 function ppoisScalar<T extends Vectorizable>(q: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => ppois1(v, lambda, lowerTail, logP));
@@ -176,7 +176,7 @@ export function qpois(p: Vectorizable, lambda: RecycledParam, options: Recycled<
 }
 
 function qpoisScalar<T extends Vectorizable>(p: T, lambda: number, options: TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qpois1(v, lambda, lowerTail, logP));

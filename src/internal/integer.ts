@@ -34,3 +34,14 @@ export function roundHalfEven(x: number): number {
   // Math.round rounds 0.5 towards +∞. Only for exact halves, move back to the even side
   return r - x === 0.5 && r % 2 !== 0 ? r - 1 : r;
 }
+
+/**
+ * A number of steps or horizons: a whole number of at least `least`. R reads a fraction, a negative number or a string
+ * here in ways that give an empty or another result (predict.Arima(n.ahead = -1), rStats.js before 1.49.2); an error.
+ */
+export function checkSteps(v: unknown, name: string, least = 1): number {
+  if (typeof v !== "number" || !Number.isInteger(v) || v < least) {
+    throw new RangeError(`'${name}' must be a whole number of at least ${least}, not ${typeof v === "number" ? v : v === null ? "null" : `a ${typeof v}`}`);
+  }
+  return v;
+}

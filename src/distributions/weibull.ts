@@ -12,7 +12,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { rejectNullOptions } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
@@ -191,7 +191,7 @@ function dweibullScalar<T extends Vectorizable>(
   shape: number,
   options: WeibullParams & DensityOptions = {},
 ): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G3): a null `log` is R's NA, not the default false
@@ -231,7 +231,7 @@ function pweibullScalar<T extends Vectorizable>(
   shape: number,
   options: WeibullParams & TailOptions = {},
 ): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G3): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)
@@ -271,7 +271,7 @@ function qweibullScalar<T extends Vectorizable>(
   shape: number,
   options: WeibullParams & TailOptions = {},
 ): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
   options = naOptions(options, [], ["scale"]); // generated: na-normalize.mjs
   // 1.44.3 (GLM distributions3 G3): a null `lowerTail`/`logP` is R's NA, not the default (a NA logical is never the upper tail)

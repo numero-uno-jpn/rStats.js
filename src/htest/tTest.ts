@@ -12,6 +12,7 @@
 // 2026-10-24 to 11-09 are fixes from the external reviews and issues (docs/review-logs) and API documentation,
 // made from R's output and the reports, not from R's source.
 
+import { checkSample } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
@@ -131,6 +132,8 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   let ys: Sample | undefined;
   if (y !== undefined && !ArrayBuffer.isView(y) && !Array.isArray(y)) options = y as TTestOptions;
   else ys = y as Sample | undefined;
+  checkSample(x, "x", 'tTest(x) or tTest(x, y) take samples, or tTest("y ~ g", data)');
+  if (ys !== undefined) checkSample(ys, "y", 'tTest(x) or tTest(x, y) take samples, or tTest("y ~ g", data)');
   const alternative = matchAlternative(options.alternative);
   // 1.44.3 (T4): null is R's NA (NaN, rejected below), not the default; undefined is the default
   const mu = naNumber(options.mu) ?? 0;

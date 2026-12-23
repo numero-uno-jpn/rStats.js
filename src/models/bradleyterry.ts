@@ -5,6 +5,7 @@
 // documentation, the papers they cite and the output of R; no source of R or of a package was read). Written for
 // rStats.js.
 // generated: na-normalize.mjs (import)
+import { plainArrays } from "../internal/typed.js";
 import { naNumbers } from "../internal/missing.js";
 import { zeros, dot, cholSolve } from "../internal/denseHelpers.js";
 import { pnorm, dnorm } from "../distributions/normal.js";
@@ -171,7 +172,7 @@ function parseBtFormula(formula: string): Terms {
 }
 
 const column = (d: DataFrame, name: string): unknown[] => {
-  const c = (d as Record<string, unknown>)[name];
+  const c = plainArrays((d as Record<string, unknown>)[name]);
   if (!Array.isArray(c)) throw new RangeError(`no column "${name}"`);
   return c;
 };

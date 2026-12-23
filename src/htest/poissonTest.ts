@@ -8,7 +8,7 @@
 // p / (1 - p) T2 / T1.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { dpois1, ppois1 } from "../distributions/poisson.js";
 import { qgamma1 } from "../distributions/gamma.js";
 import { firstTrue, lastTrue } from "../internal/discrete.js";
@@ -153,7 +153,7 @@ function rateRatio(x1: number, x2: number, T1: number, T2: number): number {
  */
 export function poissonTest(x: number | readonly number[], options: PoissonTestOptions = {}): PoissonTestResult {
   checkOptions(options, POISSON_TEST_KEYS, "poissonTest"); // generated: option-keys.mjs
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, ["T"]); // generated: na-normalize.mjs
   const xs = typeof x === "number" ? [x] : Array.from(x);
   if (xs.length < 1 || xs.length > 2) throw new RangeError("incorrect length of 'x'");

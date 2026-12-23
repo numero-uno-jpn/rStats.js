@@ -14,6 +14,7 @@
 // mode, 1 for lmer), computed from the sparse factor L of Λ'Z'WZΛ + I, C_X = L⁻¹Λ'Z'WX and R_X:
 // v'Cv = σ² (‖c‖² + ‖R_X⁻ᵀ(x − C_X'c)‖²) with c = L⁻¹Λ'z.
 
+import { float64Column } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
 import { potf2 } from "../linalg/chol.js";
@@ -297,7 +298,7 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
   if (newoffset !== undefined && newoffset.length !== nRows) throw new RangeError("newoffset must have one value per row of newdata");
   const fetch = (name: string): readonly (number | string | boolean | null)[] | Float64Array => {
     // (a variable of several columns: its first column, for the checks of length)
-    const col = columnOf(data, name) ?? evaluated?.matrices[name]?.cols[0];
+    const col = float64Column(columnOf(data, name) ?? evaluated?.matrices[name]?.cols[0]);
     if (col === undefined) throw new RangeError(`object '${name}' not found`);
     if (!Array.isArray(col) && !(col instanceof Float64Array)) throw new TypeError(`column '${name}' must be an array`);
     if (col.length !== nRows) throw new RangeError(`variable lengths differ (found for '${name}')`);

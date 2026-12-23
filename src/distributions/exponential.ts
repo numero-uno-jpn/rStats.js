@@ -10,7 +10,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -116,7 +116,7 @@ export function dexp(x: Vectorizable, options: Recycled<ExponentialParams & Dens
 }
 
 function dexpScalar<T extends Vectorizable>(x: T, options: ExponentialParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, log = false } = options;
   return vectorize(x, (v) => dexp1(v, rate, log));
@@ -148,7 +148,7 @@ export function pexp(q: Vectorizable, options: Recycled<ExponentialParams & Tail
 }
 
 function pexpScalar<T extends Vectorizable>(q: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => pexp1(v, rate, lowerTail, logP));
@@ -180,7 +180,7 @@ export function qexp(p: Vectorizable, options: Recycled<ExponentialParams & Tail
 }
 
 function qexpScalar<T extends Vectorizable>(p: T, options: ExponentialParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
   const { rate = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qexp1(v, rate, lowerTail, logP));

@@ -3,6 +3,7 @@
 // definitions are in oracle/match-behaviour.md, from the packages' documentation and published output; Yang & Dalton
 // (2012), "A unified approach to measuring the effect size between two groups using SAS", SAS Global Forum 335, for
 // the categorical SMD. Written for rStats.js (no ported code).
+import { plainArrays, plainColumns } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
 import { ginv } from "../linalg/kappa.js";
@@ -165,6 +166,8 @@ export function balTab(tr: readonly (number | string | boolean | null)[],
     checkOptions(options, BAL_TAB_KEYS, "balTab"); // generated: option-keys.mjs
     options = naOptions(options, ["weights"]); // generated: na-normalize.mjs
   const { match: m, weightit: wi, binary = "raw", levels = {} } = options;
+  tr = plainArrays(tr);
+  covariates = plainColumns(covariates);
   if (m !== undefined && wi !== undefined) throw new RangeError("give 'match' or 'weightit', not both");
   let weights = m !== undefined ? matchWeights(m) : wi !== undefined ? wi.weights : options.weights;
   // without a Match or weightit object and without an estimand cobalt uses the pooled SD ("Note: `s.d.denom` not
@@ -330,6 +333,8 @@ export function tableOneSmd(x: readonly (number | string | null)[], group: reado
   options: TableOneSmdOptions = {}): number {
     checkOptions(options, TABLE_ONE_SMD_KEYS, "tableOneSmd"); // generated: option-keys.mjs
   const { factor = false } = options;
+  x = plainArrays(x);
+  group = plainArrays(group);
   if (x.length !== group.length) throw new RangeError("'x' and 'group' must have the same length");
   // the groups coded 0/1 by the levels given (1.46.0; a missing one NaN, in no group)
   checkLevelsKeys(options.levels, ["group"], "tableOneSmd");

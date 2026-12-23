@@ -6,7 +6,7 @@
 // with the constants from the paper. The order in which uniforms are consumed and the parameter handling follow observed R output.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { defined, generate, recycleDraws } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
@@ -170,7 +170,7 @@ export function rpois1(mu: number): number {
  */
 export function rpois(n: number, lambda: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  lambda = naNumbers(naNumber(lambda)); // generated: na-normalize.mjs
+  lambda = naVectorized(lambda); // generated: na-normalize.mjs
   if (typeof lambda !== "number") return recycleDraws(n, [lambda], (a) => rpois(1, a!)[0]!);
   return generate(n, () => rpois1(lambda));
 }
@@ -195,7 +195,7 @@ export function rpois(n: number, lambda: Vectorizable): number[] {
  */
 export function rgeom(n: number, prob: Vectorizable): number[] {
   n = naNumber(n); // generated: na-normalize.mjs
-  prob = naNumbers(naNumber(prob)); // generated: na-normalize.mjs
+  prob = naVectorized(prob); // generated: na-normalize.mjs
   if (typeof prob !== "number") return recycleDraws(n, [prob], (a) => rgeom(1, a!)[0]!);
   return generate(n, () => {
     if (!Number.isFinite(prob) || prob <= 0 || prob > 1) return NaN;
@@ -246,7 +246,7 @@ function poissonOfGamma(sz: number, num: number, den: number): number {
 export function rnbinom(n: number, size: Vectorizable, options: { /** Probability of success in each trial. Give exactly one of `prob` and `mu`. */ prob?: Vectorizable; /** Mean (alternative parameterization). Give exactly one of `prob` and `mu`. */ mu?: Vectorizable }): number[] {
   checkOptions(options, RNBINOM_KEYS, "rnbinom"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  size = naNumbers(naNumber(size)); // generated: na-normalize.mjs
+  size = naVectorized(size); // generated: na-normalize.mjs
   options = naOptions(options, ["prob", "mu"], ["prob", "mu"]); // generated: na-normalize.mjs
   const { prob, mu } = options;
   if ((prob === undefined) === (mu === undefined)) throw new TypeError("specify exactly one of prob and mu");

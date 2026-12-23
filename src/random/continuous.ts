@@ -9,7 +9,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { expRand, normRand, unifRand } from "./rng.js";
 import { defined, generate, recycleDraws } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
@@ -260,7 +260,7 @@ export function rcauchy(n: number, options: { /** Location parameter. Default `0
 export function rweibull(n: number, shape: Vectorizable, options: { /** Scale parameter. Default `1`. */ scale?: Vectorizable } = {}): number[] {
   checkOptions(options, RWEIBULL_KEYS, "rweibull"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
-  shape = naNumbers(naNumber(shape)); // generated: na-normalize.mjs
+  shape = naVectorized(shape); // generated: na-normalize.mjs
   options = naOptions(options, ["scale"], ["scale"]); // generated: na-normalize.mjs
   const { scale = 1 } = options;
   if (typeof shape !== "number" || typeof scale !== "number") return recycleDraws(n, [shape, scale], (a, b) => rweibull(1, a!, { scale: b! })[0]!);

@@ -12,7 +12,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -285,7 +285,7 @@ export function dsignrank(x: Vectorizable, n: RecycledParam, options: Recycled<D
 }
 
 function dsignrankScalar<T extends Vectorizable>(x: T, n: number, options: DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   const log = options.log ?? false;
   return vectorize(x, (v) => dsignrank1(v, n, log));
@@ -320,7 +320,7 @@ export function psignrank(q: Vectorizable, n: RecycledParam, options: Recycled<T
 }
 
 function psignrankScalar<T extends Vectorizable>(q: T, n: number, options: TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => psignrank1(v, n, lowerTail, logP));
@@ -355,7 +355,7 @@ export function qsignrank(p: Vectorizable, n: RecycledParam, options: Recycled<T
 }
 
 function qsignrankScalar<T extends Vectorizable>(p: T, n: number, options: TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   const { lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qsignrank1(v, n, lowerTail, logP));

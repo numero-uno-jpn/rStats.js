@@ -9,7 +9,7 @@
 // distribution concentrates at b).
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
+import { naOptions, naVectorized } from "../internal/missing.js";
 import { vectorize, type Vectorizable, type VectorResult } from "../internal/vectorize.js";
 import { recycleDpq, type Recycled, type RecycledOut, type RecycledParam } from "../internal/recycle.js";
 import { d0, dt0, dt1, quantileBoundaries, type DensityOptions, type TailOptions } from "../internal/dpq.js";
@@ -107,7 +107,7 @@ export function dpareto(x: Vectorizable, options: Recycled<ParetoParams & Densit
 }
 
 function dparetoScalar<T extends Vectorizable>(x: T, options: ParetoParams & DensityOptions = {}): VectorResult<T> {
-  x = naNumbers(naNumber(x)); // generated: na-normalize.mjs
+  x = naVectorized(x); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1, log = false } = options;
   return vectorize(x, (v) => dpareto1(v, a, b, log));
@@ -137,7 +137,7 @@ export function ppareto(q: Vectorizable, options: Recycled<ParetoParams & TailOp
 }
 
 function pparetoScalar<T extends Vectorizable>(q: T, options: ParetoParams & TailOptions = {}): VectorResult<T> {
-  q = naNumbers(naNumber(q)); // generated: na-normalize.mjs
+  q = naVectorized(q); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1, lowerTail = true, logP = false } = options;
   return vectorize(q, (v) => ppareto1(v, a, b, lowerTail, logP));
@@ -167,7 +167,7 @@ export function qpareto(p: Vectorizable, options: Recycled<ParetoParams & TailOp
 }
 
 function qparetoScalar<T extends Vectorizable>(p: T, options: ParetoParams & TailOptions = {}): VectorResult<T> {
-  p = naNumbers(naNumber(p)); // generated: na-normalize.mjs
+  p = naVectorized(p); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
   const { a = 1, b = 1, lowerTail = true, logP = false } = options;
   return vectorize(p, (v) => qpareto1(v, a, b, lowerTail, logP));

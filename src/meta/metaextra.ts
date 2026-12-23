@@ -323,16 +323,19 @@ function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & o
  * Equivalent to `meta::metareg()` in R.
  *
  * @param m Meta-analysis result whose study effects are regressed on moderators.
- * @param mods Moderator matrix with one row per study in `m`.
+ * @param mods Moderator matrix with one row per study in `m`, or one moderator as a vector.
  * @category Meta-analysis
  */
-export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): RmaResult {
+export function metareg(m: MetaResult, mods: readonly number[] | readonly (readonly number[])[]): RmaResult {
   mods = naNumbers(mods); // generated: na-normalize.mjs
+  // one moderator may be given as a vector, as rma's and rmaMv's mods (1.49.2; the coefficient is then named "mods")
+  const vector = mods.length > 0 && typeof mods[0] === "number";
+  const rows = vector ? (mods as readonly number[]).map((v) => [v]) : (mods as readonly (readonly number[])[]);
   // 1.44.3 (K10): one row per study (extra rows were ignored, too few gave a TypeError)
   if (mods.length !== m.TE.length) throw new RangeError(`metareg: mods must have one row per study (${m.TE.length}), not ${mods.length}`);
   // 1.44.3 (K2): a study with a missing moderator is left out too and counted in the note, as meta's metareg (the
   // column was dropped before); an infinite one stops in rma with metafor's message
-  const idx = finiteIdx(m).filter((i) => !mods[i]!.some(Number.isNaN));
+  const idx = finiteIdx(m).filter((i) => !rows[i]!.some(Number.isNaN));
   // TE and seTE divided by a power of two beyond 2^+-200 before squaring, the fit mapped back (log 110)
   const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!);
   // 1.47.0 (W3, UNRESOLVED-Cmeta-1): effects near 1e294 beside standard errors near 1e-7 gave one scale from both
@@ -348,7 +351,7 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
   // "singular matrix 'a' in solve"): a plain error instead of rma's about the variances that fell to 0 here
   if (c !== 1 && se.some((s) => s > 0 && (s / c) ** 2 === 0))
     throw new RangeError("metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented");
-  const r0 = unreported(() => rma(ted.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: idx.map((i) => [...mods[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}),
+  const r0 = unreported(() => rma(ted.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: vector ? idx.map((i) => rows[i]![0]!) : idx.map((i) => [...rows[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}),
     // meta's level.ma (experiments/fix1492/D/01-r.R)
     ...(m.levelMa !== undefined && m.levelMa !== 0.95 ? { level: 100 * m.levelMa } : {}) }));
   const scaled = rescaleRma(r0, c, te, se.map((s) => s * s));
@@ -358,7 +361,7 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
   // (dataUsage, 1.46.0: the studies without weight in m, and those with a missing moderator)
   const usage = new Usage("study", m.TE.length);
   for (const d of usageOf(withStudies({ TE: m.TE, seTE: m.seTE }))!.dropped) for (const i of d.rows) usage.drop(i, d.reason, d.variable);
-  mods.forEach((row, i) => { if (row.some(Number.isNaN)) usage.drop(i, "missing", "mods"); });
+  rows.forEach((row, i) => { if (row.some(Number.isNaN)) usage.drop(i, "missing", "mods"); });
   return reported("metareg", attachUsage(res, usage));
 }
 

@@ -2,6 +2,7 @@
 // rStats.js from the behaviour specification oracle/tsmeta-behaviour.md with the details found in
 // experiments/tsmeta120-log.md (items 10-12). No R or package source was read.
 
+import { checkSteps } from "../internal/integer.js";
 import type { DataUsage } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
@@ -468,6 +469,7 @@ export function predictAr(fit: ArResult, nAhead = 1): {
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   // 1.44.4: an NA horizon (null or NaN) gave no predictions but one standard error; experiments/review1444-log.md 3
   if (Number.isNaN(nAhead)) throw new RangeError("'n.ahead' is NA");
+  checkSteps(nAhead, "nAhead");
   const p = fit.order; const x = fit.x; const mu = fit.xMean; const c = fit.xIntercept ?? 0;
   const hist = x.map((v) => v - mu); const pred: number[] = [];
   for (let h = 0; h < nAhead; h++) {

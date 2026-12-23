@@ -8,7 +8,7 @@
 // made from R's output and the reports, not from R's source.
 
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { naNumber, naVectorized } from "../internal/missing.js";
 import { unifIndex, unifRand } from "./rng.js";
 import { defined, generate, recycleDraws } from "./common.js";
 import type { Vectorizable } from "../internal/vectorize.js";
@@ -34,7 +34,7 @@ import { roundHalfEven } from "../internal/integer.js";
  */
 export function rsignrank(nn: number, n: Vectorizable): number[] {
   nn = naNumber(nn); // generated: na-normalize.mjs
-  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
+  n = naVectorized(n); // generated: na-normalize.mjs
   if (typeof n !== "number") return recycleDraws(nn, [n], (a) => rsignrank(1, a!)[0]!);
   return generate(nn, () => {
     // an infinite n would never end the loop below (R's (int) cast of it is undefined)
@@ -98,8 +98,8 @@ function sparseRankSum(k: number, n: number): number {
  */
 export function rwilcox(nn: number, m: Vectorizable, n: Vectorizable): number[] {
   nn = naNumber(nn); // generated: na-normalize.mjs
-  m = naNumbers(naNumber(m)); // generated: na-normalize.mjs
-  n = naNumbers(naNumber(n)); // generated: na-normalize.mjs
+  m = naVectorized(m); // generated: na-normalize.mjs
+  n = naVectorized(n); // generated: na-normalize.mjs
   if (typeof m !== "number" || typeof n !== "number") return recycleDraws(nn, [m, n], (a, b) => rwilcox(1, a!, b!)[0]!);
   return generate(nn, () => {
     if (Number.isNaN(m) || Number.isNaN(n)) return NaN;

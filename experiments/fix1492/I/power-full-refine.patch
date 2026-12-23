@@ -1,0 +1,96 @@
+diff --git a/src/htest/power.ts b/src/htest/power.ts
+index fc8a86bf2..c82db41e9 100644
+--- a/src/htest/power.ts
++++ b/src/htest/power.ts
+@@ -59,9 +59,42 @@ export function checkExactlyOne(values: readonly unknown[], message: string): vo
+   if (values.filter(isUnknown).length !== 1) throw new RangeError(message);
+ }
+ 
+-/** The root of f(x) = 0 by uniroot, as the power functions call it */
+-export function solveFor(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}): number {
+-  return uniroot(f, lower, upper, options).root;
++/**
++ * The root of f(x) = 0 as the power functions solve it: uniroot on R's interval, then, unless `exact` is false (a
++ * tolerance given by the user), the root refined to a relative error of about 1e-12. R stops at an absolute tolerance
++ * of eps^0.25 = 1.2e-4, which leaves a significance level of 1e-6 a hundred times too large (1.49.2)
++ */
++export function solveFor(f: (x: number) => number, lower: number, upper: number, options: UnirootOptions = {}, exact = true): number {
++  const root = uniroot(f, lower, upper, options).root;
++  return exact ? refined(f, root) : root;
++}
++
++/**
++ * The root of f next to x0: a bracket x0 / k to x0 k widened until f changes sign, then uniroot to the doubles. x0
++ * itself where there is none (f NaN outside the quantity's range, or no sign change)
++ */
++function refined(f: (x: number) => number, x0: number): number {
++  if (!Number.isFinite(x0) || x0 === 0) return x0;
++  const at = (x: number): number => {
++    try {
++      return f(x);
++    } catch {
++      return NaN;
++    }
++  };
++  const f0 = at(x0);
++  if (f0 === 0 || Number.isNaN(f0)) return x0;
++  for (let h = 1e-4; h < 1e8; h *= 8) {
++    for (const x of [x0 / (1 + h), x0 * (1 + h)]) {
++      const fx = at(x);
++      if (fx === 0) return x;
++      if (Math.sign(fx) * Math.sign(f0) < 0) {
++        const [a, b, fa, fb] = x < x0 ? [x, x0, fx, f0] : [x0, x, f0, fx];
++        return uniroot(at, a, b, { tol: Math.abs(x0) * 1e-14, maxiter: 200, fLower: fa, fUpper: fb }).root;
++      }
++    }
++  }
++  return x0;
+ }
+ 
+ /** pt(q, df, ncp) in one tail */
+@@ -180,17 +213,17 @@ export function powerTTest(options: PowerTTestOptions = {}): PowerTTestResult {
+     if (isUnknown(n)) {
+       // with delta = 0 the power does not depend on n (R and before #311: the search failed with "no sign change")
+       if (delta === 0) throw new RangeError("'n' cannot be determined when 'delta' is 0: the power does not depend on it");
+-      n = solveFor((x) => powerOf(x, delta!, sd!, sigLevel!) - target, 2, 1e7, { tol, extendInt: "upX" });
++      n = solveFor((x) => powerOf(x, delta!, sd!, sigLevel!) - target, 2, 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
+     } else if (isUnknown(sd)) {
+       // with delta = 0 the power does not depend on sd (R: "lower < upper is not fulfilled"); with a negative delta (one
+       // sided) the power rises towards sigLevel as sd grows, so the search runs over |delta| the other way
+       if (delta === 0) throw new RangeError("'sd' cannot be determined when 'delta' is 0: the power does not depend on it");
+       const ad = Math.abs(delta!);
+-      sd = solveFor((x) => powerOf(n!, delta!, x, sigLevel!) - target, ad * 1e-7, ad * 1e7, { tol, extendInt: delta! > 0 ? "downX" : "upX" });
++      sd = solveFor((x) => powerOf(n!, delta!, x, sigLevel!) - target, ad * 1e-7, ad * 1e7, { tol, extendInt: delta! > 0 ? "downX" : "upX" }, tolIn === undefined);
+     } else if (isUnknown(delta)) {
+-      delta = solveFor((x) => powerOf(n!, x, sd!, sigLevel!) - target, sd * 1e-7, sd * 1e7, { tol, extendInt: "upX" });
++      delta = solveFor((x) => powerOf(n!, x, sd!, sigLevel!) - target, sd * 1e-7, sd * 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
+     } else {
+-      sigLevel = solveFor((x) => powerOf(n!, delta!, sd!, x) - target, 1e-10, 1 - 1e-10, { tol, extendInt: "yes" });
++      sigLevel = solveFor((x) => powerOf(n!, delta!, sd!, x) - target, 1e-10, 1 - 1e-10, { tol, extendInt: "yes" }, tolIn === undefined);
+       // 1.44.3 (X4): R returns the same value outside [0, 1] with only "NaNs produced" (from the extended search);
+       // powerPropTest's (R's power.prop.test's) warning says what it means (D1467)
+       if (sigLevel < 0 || sigLevel > 1) warnings.push("No significance level [0, 1] can be found to achieve the desired power");
+@@ -323,19 +356,19 @@ export function powerPropTest(options: PowerPropTestOptions = {}): PowerPropTest
+     if (isUnknown(n)) {
+       // with p1 = p2 the power does not depend on n (R and before #311: the search failed with "no sign change")
+       if (p1 === p2) throw new RangeError("'n' cannot be determined when 'p1' equals 'p2': the power does not depend on it");
+-      n = solveFor((x) => powerOf(x, p1!, p2!, sigLevel!) - target, 1, 1e7, { tol, extendInt: "upX" });
++      n = solveFor((x) => powerOf(x, p1!, p2!, sigLevel!) - target, 1, 1e7, { tol, extendInt: "upX" }, tolIn === undefined);
+     } else if (isUnknown(p1)) {
+       // p1 is searched in [0, p2]: with p2 = 0 that is a point (R and before #312: "lower < upper is not fulfilled")
+       if (p2 === 0) throw new RangeError("'p1' cannot be determined when 'p2' is 0: no p1 in [0, p2] differs from p2");
+-      p1 = solveFor((x) => powerOf(n!, x, p2!, sigLevel!) - target, 0, p2!, { tol, extendInt: "yes" });
++      p1 = solveFor((x) => powerOf(n!, x, p2!, sigLevel!) - target, 0, p2!, { tol, extendInt: "yes" }, tolIn === undefined);
+       if (p1 < 0) warnings.push("No p1 in [0, p2] can be found to achieve the desired power");
+     } else if (isUnknown(p2)) {
+       // p2 is searched in [p1, 1]: with p1 = 1 that is a point (as for p1 above)
+       if (p1 === 1) throw new RangeError("'p2' cannot be determined when 'p1' is 1: no p2 in [p1, 1] differs from p1");
+-      p2 = solveFor((x) => powerOf(n!, p1!, x, sigLevel!) - target, p1, 1, { tol, extendInt: "yes" });
++      p2 = solveFor((x) => powerOf(n!, p1!, x, sigLevel!) - target, p1, 1, { tol, extendInt: "yes" }, tolIn === undefined);
+       if (p2 > 1) warnings.push("No p2 in [p1, 1] can be found to achieve the desired power");
+     } else {
+-      sigLevel = solveFor((x) => powerOf(n!, p1!, p2!, x) - target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" });
++      sigLevel = solveFor((x) => powerOf(n!, p1!, p2!, x) - target, 1e-10, 1 - 1e-10, { tol, extendInt: "upX" }, tolIn === undefined);
+       if (sigLevel < 0 || sigLevel > 1) warnings.push("No significance level [0, 1] can be found to achieve the desired power");
+     }
+   }
