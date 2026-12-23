@@ -1,3 +1,14 @@
 [
-  {"item": "K1", "severity": "high", "area": "models", "en": "modelTables and proj (fits without Error strata): for some row orders the projections used effects whose signs belong to another decomposition, so a group's mean or effect was given under another group's name, without a warning (about 0 to 2 % of random row orders of one-way designs)."}
+  {
+    "item": "K1",
+    "severity": "high",
+    "area": "models",
+    "en": "modelTables and proj (fits without Error strata): for some row orders the projections used effects whose signs belong to another decomposition, so a group's mean or effect was given under another group's name, without a warning (about 0 to 2 % of random row orders of one-way designs)."
+  },
+  {
+    "item": "R2-1",
+    "severity": "medium",
+    "area": "models",
+    "en": "aov results (without Error strata) were refused by predict on a data frame, emmeans and related functions, and (weighted fits) by drop1 and step, although the same lm fit is accepted; dummyCoef of an aov fit with contrasts returned wrong effects without a warning."
+  }
 ]

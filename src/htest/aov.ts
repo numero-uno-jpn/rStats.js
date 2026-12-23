@@ -19,6 +19,8 @@ import { ptukey, qtukey } from "../distributions/tukey.js";
 import { groupMoments, ldexp, meanDD, scaleToUnit } from "../internal/summary.js";
 import { parseFormula, splitErrorTerms, termsOf } from "../models/formula.js";
 import { aovStrataFit, type AovStrataFit } from "../models/aovStrata.js";
+import { attachFormulaInfo, formulaModelInfo } from "../models/formulaPredict.js";
+import { setFitOptions } from "../models/fitOptions.js";
 import { lmFormulaFit, type LmFormulaOptions, type LmFormulaResult } from "../models/lm.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { design } from "../models/modelMatrix.js";
@@ -62,7 +64,8 @@ const Z_TEST_KEYS = ["sigmaX", "sigmaY", "mu", "alternative", "confLevel"] as co
 export function aov(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): LmFormulaResult;
 /**
  * Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and
- * `contrasts`): the same fit as {@link lm} with a formula; {@link aovSummary} gives the table of R's
+ * `contrasts`): the same fit as {@link lm} with a formula, accepted wherever that fit is (predict, emmeans, step, ...;
+ * a model chosen by {@link step} is an lm fit); {@link aovSummary} gives the table of R's
  * `summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an
  * {@link AovStrataFit} whose tables {@link aovSummary} returns, one per stratum. An `offset()` term is subtracted from
  * the response, with `Error()` too (R's aov with `Error()` ignores it).
@@ -108,7 +111,11 @@ function aovFormula(formula: string, data: DataFrame, options: LmFormulaOptions)
   const { value: d, sink } = frameUsage(() => design(parsed, data, { ...options, dropUnusedLevels: true }, treatment));
   const nInput = dataRowCount(data, d.terms.variables);
   naFail(na, d.frame.rows.length, nInput);
-  return recordNaAction(setInputRowCount(lmFormulaFit(formula, d, true), nInput), na, d.frame.rows, nInput, sink);
+  // what lm keeps with its fit (the options for refits, the formula's information for predictions and reference grids):
+  // an aov fit is accepted wherever the lm fit of the same call is
+  const fit = setFitOptions(lmFormulaFit(formula, d, true), options);
+  const out = recordNaAction(setInputRowCount(fit, nInput), na, d.frame.rows, nInput, sink);
+  return attachFormulaInfo(out, formulaModelInfo(parsed, d, data, options.contrasts));
 }
 
 /** aov(x, g): the fit of y ~ g, with the groups as a factor whose levels are the group labels in order */
