@@ -21,7 +21,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "readonly number[]",
-            "description": "Positive time-series observations to transform or use for lambda selection.",
+            "description": "Positive observations of a time series, in order of time.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "dataRole": "response",
@@ -176,7 +176,7 @@
     ]
   },
   "semantics": {
-    "summary": "Chooses the Box-Cox lambda by Guerrero's method (default) or the profile log-likelihood. Guerrero's search of data\nthat are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two\nperiods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns\na value there), as is a frequency of 0 or below.\nEquivalent to `forecast::BoxCox.lambda()` in R.",
+    "summary": "Chooses the Box-Cox lambda of a time series by Guerrero's method (default) or the profile log-likelihood. `x` is\nalways treated as a time series: both methods depend on the order of its values (Guerrero's groups consecutive values;\n\"loglik\" is the likelihood of a regression on a linear trend, with seasonal dummies for a frequency above 1), and\n\"loglik\" lies on a grid of 0.05. For the maximum likelihood lambda of an ordinary sample, which is continuous and does\nnot depend on the order, use {@link powerTransform }. Guerrero's search of data\nthat are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two\nperiods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns\na value there), as is a frequency of 0 or below.\nEquivalent to `forecast::BoxCox.lambda()` in R.",
     "details": [
       "Missing values in x are accepted; they are counted in the length used for the two-period check.",
       "A series of at most two periods (length at most 2 × frequency) returns 1.",

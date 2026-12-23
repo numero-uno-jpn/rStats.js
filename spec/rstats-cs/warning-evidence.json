@@ -7426,6 +7426,21 @@
       ],
       "noWarnings": false
     },
+    "naKalman": {
+      "static": [
+        "models.warning.prefixed",
+        "numerics.integrate.inf-replaced-positive",
+        "numerics.integrate.nan-replaced-positive",
+        "numerics.integrate.neg-inf-replaced-negative",
+        "optim.optim.bounds-method",
+        "optim.optim.integer-range-na",
+        "optim.optim.lbfgsb-control-ignored",
+        "optim.optim.nelder-mead-1d",
+        "timeseries.structts.optim-convergence-problem"
+      ],
+      "runtime": [],
+      "noWarnings": false
+    },
     "naOmit": {
       "static": [],
       "runtime": [],
@@ -8298,6 +8313,13 @@
       "noWarnings": false
     },
     "powerStratify": {
+      "static": [
+        "models.warning.prefixed"
+      ],
+      "runtime": [],
+      "noWarnings": false
+    },
+    "powerTransform": {
       "static": [
         "models.warning.prefixed"
       ],
@@ -11696,6 +11718,11 @@
         "models.levels.unknown-key"
       ],
       "noWarnings": false
+    },
+    "yjPower": {
+      "static": [],
+      "runtime": [],
+      "noWarnings": true
     },
     "zTest": {
       "static": [],

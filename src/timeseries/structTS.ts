@@ -248,8 +248,8 @@ export interface NaKalmanOptions {
 /**
  * Fills the missing values of a time series by Kalman smoothing on a structural model fitted by maximum likelihood
  * ({@link structTS}): each missing value becomes the smoothed level, plus the smoothed season for "BSM". The observed
- * values are returned as given. Equivalent to `imputeTS::na_kalman()` in R with its defaults (`model = "StructTS"`,
- * `smooth = TRUE`).
+ * values are returned as given. Equivalent to `imputeTS::na_kalman()` in R. It does what `na_kalman` does with its
+ * defaults (`model = "StructTS"`, `smooth = TRUE`).
  *
  * Missing values may be at the start, inside and at the end. A missing first value, which {@link structTS} (like R's
  * `StructTS`) refuses, is given the first observed value for the fit and the smoothing, and then replaced by the

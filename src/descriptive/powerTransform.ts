@@ -218,7 +218,7 @@ function maximise(f: (lambda: number) => Point, spread: number, n: number): Poin
 /**
  * The maximum likelihood estimate of the parameter of a Box-Cox or Yeo-Johnson transformation of one sample towards
  * normality, with its standard error, Wald interval and likelihood ratio tests of lambda = 0 and 1. Equivalent to
- * `car::powerTransform()` in R (of a single variable; its `summary` in the same result).
+ * `car::powerTransform()` in R. It takes a single variable, and its result also holds what car's `summary` prints.
  *
  * The values are a sample: their order plays no part, and lambda is continuous. For Box-Cox the estimate does not
  * depend on the unit of `x`; a Yeo-Johnson estimate does (it transforms 1 + |x|). The estimate is the maximum of the
