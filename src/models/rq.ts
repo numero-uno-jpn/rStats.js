@@ -4,6 +4,7 @@
 
 // generated: na-normalize.mjs (import)
 import { distinctNames } from "./coefficientNames.js";
+import { rqImprove, rqMinimum } from "./rqPolish.js";
 import { naOptions } from "../internal/missing.js";
 import { dot } from "../internal/denseHelpers.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
@@ -667,7 +668,16 @@ function fitCore(
     normalizedBeta = [estimate * columnScale[0]! / yScale];
     iterations = ordered.length;
   } else if (method === "br" || (interior = tryFitFn(normalizedX, normalizedY, tau, maxit, eps)) === undefined) {
-    const fit = fitBr(normalizedX, normalizedY, new Array<number>(n).fill(1), tau, maxit);
+    let fit: { beta: number[]; iterations: number };
+    try {
+      fit = fitBr(normalizedX, normalizedY, new Array<number>(n).fill(1), tau, maxit);
+    } catch (error) {
+      // columns too near to parallel for the walk's tolerances (a product with a covariate at 2.46e6): the search in
+      // double-double alone, from the least-squares fit
+      const found = error instanceof RangeError ? rqMinimum(x, y, weights, tau, shift) : undefined;
+      if (found === undefined) throw error;
+      fit = { beta: found.map((v, j) => (v - shift[j]!) * columnScale[j]! / yScale), iterations: 0 };
+    }
     normalizedBeta = fit.beta;
     iterations = fit.iterations;
   } else {
@@ -720,7 +730,15 @@ function fitCore(
     }
   }
 
-  const beta = normalizedBeta.map((v, j) => v * yScale / columnScale[j]! + shift[j]!);
+  let beta = normalizedBeta.map((v, j) => v * yScale / columnScale[j]! + shift[j]!);
+  // the simplex's vertex is checked for optimality and the search goes on where it fails (rqPolish.ts)
+  if (method === "br" || interior === undefined) {
+    const better = p === 1 && x.every((row) => row[0] === x[0]![0]) ? undefined : rqImprove(x, y, weights, tau, beta);
+    if (better !== undefined) {
+      beta = better;
+      normalizedBeta = better.map((v, j) => (v - shift[j]!) * columnScale[j]! / yScale);
+    }
+  }
   const fitted = x.map((row) => dot(row, beta));
   const residuals = y.map((v, i) => v - fitted[i]!);
   let rho = 0;
