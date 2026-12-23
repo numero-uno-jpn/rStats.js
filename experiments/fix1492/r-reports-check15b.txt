@@ -1,0 +1,13 @@
+paired : one data set, marker 1 with 4 values, marker 2 continuous: statistic, p
+   controls first 340 0.122 
+   cases first 466 0.072 
+   shuffled 142 0.888 
+   shuffled 142 0.888 
+   shuffled 142 0.888 
+unpaired : one data set, marker 1 with 4 values, marker 2 continuous: statistic, p
+   controls first 0.0584375 0.132 
+   cases first 0.05890625 0.248 
+   shuffled 0.02421875 0.89 
+   shuffled 0.02421875 0.89 
+   shuffled 0.02421875 0.89 
+paired controls first : rejections at 5 % under the null hypothesis, 29 of 100 

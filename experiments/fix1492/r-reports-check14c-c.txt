@@ -1,0 +1,29 @@
+R Under development (unstable) (2026-12-19 r91121) aarch64 
+lm tol 1e-7 (default) rank 4 : -1758.2636     0.8735     0.2224    -0.1069         NA 
+lm tol 1e-11 rank 4 : -1758.2636     0.8735     0.2224    -0.1069         NA 
+glm epsilon 1e-8 (default) rank 4 : -1758.2636     0.8735     0.2224    -0.1069         NA 
+glm epsilon 1e-4: tol 1e-7 rank 4 : -1758.2636     0.8735     0.2224    -0.1069         NA 
+Warning: glm.fit: algorithm did not converge
+Warning: glm.fit: algorithm did not converge
+rank not 4 in 100 data sets: glm  lm7 lm11 
+  32    0   32 
+## R094
+[1]  0  0  0  6 10 12 14 16
+w
+all data on boundary of neighborhood. make span bigger 
+                                                    16 
+                                             at  0.855 
+                                                     3 
+                                                 at  1 
+                                                     3 
+## R085
+[1] 7.974201
+## R089
+ as.given  with.Phi     phi12 
+0.0000000 2.3280050 0.6478158 
+## R090
+    half   errors 
+19.74980 21.79035 
+## R128
+[1] -13.999978  -1.000028
+[1] -24  12
