@@ -115,11 +115,12 @@ describe("C1, C6: random slopes of clmm in any unit and from any origin", () => 
     close(at.logLik, g.logLik, 1e-9);
   });
   it("a fit whose Hessian is singular says so in `warnings`", () => {
-    // one row per subject: the variance is not identified beside the thresholds of two categories
-    const y = ["1", "2", "1", "2", "2", "1", "2", "1", "1", "2", "2", "2"];
-    const f = clmm("y ~ 1 + (1 | s)", { y, s: y.map((_, i) => `s${i}`) });
-    if (f.convergence.code === 1) expect(f.warnings.join()).toMatch(/standard errors cannot be relied on \(convergence code 1/);
-    else expect(f.warnings.join()).toMatch(/variance parameter is at its bound 0/);
+    // cauchit, two random terms and a weight of 1e8 (case 60 of the fuzz data): the Hessian is not positive definite there
+    const c = (JSON.parse(readFileSync("experiments/fuzz1351-mixed-clmm.json", "utf8")) as { cases: any[] }).cases[60];
+    const data = Object.fromEntries(Object.entries(c.input.data as Record<string, unknown[]>).map(([k, v]) => [k, v.map((x) => (typeof x === "string" && x.trim() !== "" && !Number.isNaN(Number(x)) ? Number(x) : x))]));
+    const f = clmm(c.input.formula, data as never, { link: "cauchit", threshold: "symmetric", weights: "w", contrasts: { A: "contr.sum" }, levels: { r: ["c3", "c2", "c1"], A: ["a2", "a1"] } });
+    expect(f.convergence.code).toBe(1);
+    expect(f.warnings.join()).toMatch(/standard errors cannot be relied on \(convergence code 1/);
   });
 });
 

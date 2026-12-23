@@ -646,6 +646,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-robust.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/naaction143review.test.ts",
       "test/nls.test.ts"

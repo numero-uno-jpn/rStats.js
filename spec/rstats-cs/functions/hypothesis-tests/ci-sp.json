@@ -568,6 +568,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-roc.test.ts",
       "test/missingKeys149.test.ts",
       "test/rocCi.test.ts"
     ],

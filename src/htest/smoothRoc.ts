@@ -95,7 +95,9 @@ export interface SmoothRocResult extends DataUsageResult {
  * @param curve A curve from {@link roc}.
  * @param options See {@link SmoothRocOptions}.
  * @throws Error `ROC curve not smoothable (not enough points).` (pROC's) for a binormal fit with fewer than two
- * points inside the unit square; RangeError for an `n` below 2 or not an integer, or an invalid bandwidth.
+ * points inside the unit square, or whose points have no line of positive slope; RangeError for an `n` below 2 or not an
+ * integer, an invalid bandwidth, or a fitted density that is infinite at a value of the data (a gamma density of shape
+ * below 1 at 0).
  *
  * @example
  * ```ts

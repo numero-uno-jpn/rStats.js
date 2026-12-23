@@ -422,7 +422,10 @@ const newtonSteps = (maxIter: number | undefined): number => (maxIter === undefi
  *
  * The estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),
  * on model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common
- * shift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit.
+ * shift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit. Covariates of
+ * `scale` and `nominal` far from 0 for their spread are centred likewise. With a numeric `nominal` variable the fit is
+ * invalid (`convergence` −3) when the thresholds are out of order both at the value 0 of the variable, R's test, and at a
+ * row of the data: a change of the variable's origin alone does not make a fit invalid (in R it does).
  *
  * @param formula A formula such as `"rating ~ temp + contact"`; the response a factor (its levels in order).
  * @param data The data frame: an object of columns.

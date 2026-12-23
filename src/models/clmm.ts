@@ -635,6 +635,12 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * Richardson-extrapolated numerical Hessian at the optimum (R's from a cruder one at its stopping point: its standard
  * errors move in the second digit with its tolerance).
  *
+ * The columns of a random slope that lie far from 0 for their spread (a year, a temperature in kelvin), or whose size is
+ * far from 1, are centred (where the term has an intercept) and scaled for the search, and the variances, correlations,
+ * modes and covariance are given for the columns as they are in the formula: the fit does not depend on the origin or the
+ * unit of the covariate (R stops there with "optimizer nlminb failed to converge"). A `convergence` of 1 is also in
+ * `warnings`.
+ *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
  * @param data The data frame: an object of columns.
  * @param options The link, threshold structure, weights, quadrature, start, contrasts and levels.
@@ -1091,7 +1097,7 @@ export interface ClmmPredictOptions {
   newdata?: DataFrame;
   /** `"prob"` (default), `"class"`, `"cum.prob"` or `"linear.predictor"`. */
   type?: "prob" | "class" | "cum.prob" | "linear.predictor";
-  /** Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0). */
+  /** Include the conditional modes of the random effects (levels not in the fit get 0; the grouping factors must be in `newdata`). Default false: the population predictions (random effects 0). */
   conditional?: boolean;
 }
 

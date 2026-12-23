@@ -287,6 +287,8 @@
   "verification": {
     "tests": [
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-review-cat.test.ts",
+      "test/fix1492-review-robust.test.ts",
       "test/fuzz1351-regression-robust.test.ts",
       "test/rlm.test.ts",
       "test/unknownOptions.test.ts"

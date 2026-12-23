@@ -418,6 +418,9 @@ function normalP(z: number, alternative: Alternative): number {
  * cut; Venkatraman 2000 for unpaired ones: the area between the curves of misclassification rates), with `bootN`
  * permutations drawn as pROC draws them (statistic E, p-value the share of permutations with E* ≥ E; the estimate
  * stays the AUCs). The unpaired test pools the proportion of cases as (m₁ + m₂)/(N₁ + N₂) (pROC: (m₁ + m₂)/(2 N₁)).
+ * With tied values the cuts are those between the distinct values of each predictor, with straight lines between them,
+ * so that the result does not depend on the order of the rows (pROC ranks tied values in the order of the rows: with
+ * the controls listed before the cases its E and p-value then differ from those of the same rows in another order).
  * DeLong's method needs at least two controls and two
  * cases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the
  * bootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).

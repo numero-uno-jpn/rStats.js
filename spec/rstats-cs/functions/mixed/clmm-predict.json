@@ -96,7 +96,7 @@
                 "required": false,
                 "tsType": "boolean",
                 "default": false,
-                "description": "Include the conditional modes of the random effects (levels not in the fit get 0). Default false: the population predictions (random effects 0).",
+                "description": "Include the conditional modes of the random effects (levels not in the fit get 0; the grouping factors must be in `newdata`). Default false: the population predictions (random effects 0).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -699,6 +699,7 @@
   "verification": {
     "tests": [
       "test/fix1492-cat-clmm.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/options134.test.ts",
       "test/ordinal125edge.test.ts"
     ],
