@@ -594,13 +594,17 @@ export function polychor(
   }, usage));
 }
 
-/** polycor's chi-square for the polyserial model: the standardised codes and z binned, against the bivariate normal */
+/**
+ * The chi-square of the polyserial model: the categories (codes 1, 2, ...) by the quartile classes of the standardised
+ * variable, against the bivariate normal. (polycor bins the standardised codes against the thresholds, which merges
+ * categories when their frequencies are unequal.)
+ */
 function polyserialChisq(codes: readonly number[], z: readonly number[], cuts: readonly number[], rho: number): number {
   const n = codes.length;
   const quartiles = [qnorm(0.25), qnorm(0.5), qnorm(0.75)];
   // classes of intervals closed on the right
   const classOf = (v: number, bounds: readonly number[]): number => bounds.filter((b) => b < v).length;
-  const rowsBinned = standardise(codes).map((v) => classOf(v, cuts));
+  const rowsBinned = codes.map((v) => v - 1);
   const colsBinned = standardise(z).map((v) => classOf(v, quartiles));
   const counts = Array.from({ length: cuts.length + 1 }, () => new Array<number>(4).fill(0));
   rowsBinned.forEach((a, i) => counts[a]![colsBinned[i]!]!++);

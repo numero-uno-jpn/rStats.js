@@ -1473,11 +1473,18 @@ export function powerFree1wayTest(n: number | null, options: PowerFree1wayOption
   if (delta0 === undefined) {
     if (options.power === undefined) throw new RangeError("give delta, or power");
     const target = options.power;
-    // one shift (two groups): the delta > 0 reaching the power
-    const f = (dv: number): number => powerAt(n, [dv]) - target;
-    let hi = 1;
-    while (f(hi) < 0) { hi *= 2; if (hi > 1e3) throw new RangeError("the power cannot be reached"); }
-    const dv = uniroot(f, 1e-8, hi, { tol: 1e-12 });
+    if (!(target > alpha && target < 1)) throw new RangeError("'power' must be in (sig.level, 1)");
+    // one shift (two groups): the delta reaching the power on the alternative's side of mu (below it for "less"; for
+    // "two.sided" above it, or else below: the information, and so the power, can fall off far from 0)
+    const mu0 = muOf(options.mu, 1)[0]!;
+    const solve = (sign: number): number | undefined => {
+      const f = (v: number): number => powerAt(n, [mu0 + sign * v]) - target;
+      let hi = 1;
+      while (f(hi) < 0) { hi *= 2; if (hi > 1e3) return undefined; }
+      return mu0 + sign * uniroot(f, 1e-8, hi, { tol: 1e-12 });
+    };
+    const dv = alt === "less" ? solve(-1) : (solve(1) ?? (alt === "two.sided" ? solve(-1) : undefined));
+    if (dv === undefined) throw new RangeError("the power cannot be reached");
     return { n, delta: [dv], mu: muOf(options.mu, 1), sigLevel: alpha, power: powerAt(n, [dv]), alternative: alt, link , warnings: [] };
   }
   return { n, delta: delta0, mu: muOf(options.mu, delta0.length), sigLevel: alpha, power: powerAt(n, delta0), alternative: alt, link , warnings: [] };

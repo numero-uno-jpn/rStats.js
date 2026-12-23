@@ -46,6 +46,8 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => c.opts.power !== undefined && c.opts.delta === undefined && num(c.opts.power) < num(c.opts["sig.level"] ?? 0.05) && c.r.error === undefined,
     reason: "D1310 (NEW-Bpf-3, to look at): solving for the shift where the power asked for is below the significance level (a one-sided test at sig.level 0.99, power 0.5): only a negative shift reaches it; rStats.js searches positive shifts and fails with uniroot's \"f() values at end points not of opposite sign\", R returns a shift (check: power below sig.level, shift solved for)",
   },
+  // (last, so that the entries above keep their cases)
+  { fn: FN, when: (c) => c.opts.alternative === "less" && c.opts.power !== undefined && c.opts.delta === undefined && /f\.upper = f\(upper\) is NA/.test(c.r.error ?? ""), reason: "1.49.2 (U4, r-fails): R searches delta above 0 whatever the alternative and fails; for \"less\" the shift is below mu (check: R's error, alternative less, a power given)" },
 ];
 
 describe("fuzz1351-tests-Bpf: power.free1way.test's errors and deterministic fields on covering arrays", () => {

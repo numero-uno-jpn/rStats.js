@@ -174,15 +174,6 @@ const KNOWN: KnownFuzz[] = [
     reason: "D0501: DeLong's variance and the stratified bootstrap need two controls and two cases (pROC resamples a single value x >= 1 from 1, ..., x, or gives NA); McClish's correction below the diagonal is an error",
   })),
   {
-    fn: "var.roc",
-    when: (c) => {
-      if (c.opts.method !== "obuchowski" || c.opts["partial.auc.correct"] !== true || c.r.error !== undefined) return false;
-      const { spec } = aucOptions(camelOptions(c.opts) as Opts);
-      return close(rv(c, "value"), varRoc(curveOf(c.input), { ...spec, correct: false, method: "obuchowski" }).value, 1e-9);
-    },
-    reason: "D0890: Obuchowski's variance of a corrected partial AUC is scaled by the correction (pROC returns the uncorrected one; R's value is rStats.js's uncorrected)",
-  },
-  {
     fn: "cov.roc",
     when: (c) => hasNa(c.input.predictor1) && !hasNa(c.input.predictor2),
     reason: "D1352 (NEW-Croc-2, r-fails): two curves of one response where one predictor has a missing value: rStats.js pairs them on the complete observations (as rocTest and pROC's roc.test); pROC's cov stops (\"incompatible dimensions\", \"subscript out of bounds\") or takes the curves as they are (case 413: R 1.6835e-4, R on the complete cases 1.1185e-4 = rStats.js, experiments/check1351-p3u-covna1.txt)",
@@ -226,6 +217,9 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => powerForm(c) === "roc2" && c.opts.kappa !== undefined && c.r.value !== undefined && atCurveRatio(c),
     reason: "1.49.2 (review htest-3 S1, r-bug): the sample size of two curves with a kappa other than their ratio: pROC takes the variances at the curves' ratio, so that kappa changes ncontrols only; rStats.js uses S10 + S01 / kappa (check: pROC's ncases is rStats.js's without kappa)",
   },
+  { fn: "var.roc", when: (c) => c.opts.method === "obuchowski" && c.r.value !== undefined && !("A1" in c.opts), reason: "1.49.2 (U3, r-bug): Obuchowski and McClish's A and B are (difference of the means) / (sd of the cases) and (sd of the controls) / (sd of the cases); pROC exchanges the standard deviations and passes the specificity limits of a partial area as false positive fractions (check: the method)" },
+  { fn: "cov.roc", when: (c) => c.opts.method === "obuchowski" && c.r.value !== undefined && !("A1" in c.opts), reason: "1.49.2 (U3, r-bug): Obuchowski and McClish's A and B are (difference of the means) / (sd of the cases) and (sd of the controls) / (sd of the cases); pROC exchanges the standard deviations and passes the specificity limits of a partial area as false positive fractions (check: the method)" },
+  { fn: "power.roc.test", when: (c) => c.opts.method === "obuchowski" && c.r.value !== undefined && !("A1" in c.opts), reason: "1.49.2 (U3, r-bug): Obuchowski and McClish's A and B are (difference of the means) / (sd of the cases) and (sd of the controls) / (sd of the cases); pROC exchanges the standard deviations and passes the specificity limits of a partial area as false positive fractions (check: the method)" },
 ];
 
 describe("fuzz1351-tests-Croc: roc, auc, ci.auc, coords, var, cov and power.roc.test on covering arrays", () => {

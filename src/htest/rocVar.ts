@@ -123,7 +123,12 @@ function bootAucs(curve: RocResult, spec: AucSpec | null, bootN: number, stratif
   return out;
 }
 
-/** pROC's binormal fit of a curve: A the intercept and B minus the slope of lm(qnorm(sp) ~ qnorm(se)) */
+/**
+ * The binormal fit of a curve in Obuchowski and McClish's parameters, A = (difference of the means) / (sd of the cases)
+ * and B = (sd of the controls) / (sd of the cases), from lm(qnorm(sp) ~ qnorm(se)): its intercept is A / B and its
+ * slope -1 / B. pROC takes the intercept and minus the slope as A and B (the standard deviations exchanged), which
+ * gives the same area but another variance
+ */
 export function binormalFit(curve: RocResult): { A: number; B: number } {
   const xs: number[] = [];
   const ys: number[] = [];
@@ -151,7 +156,8 @@ export function binormalFit(curve: RocResult): { A: number; B: number } {
   }
   if (n < 2 || !(sxx > 0)) throw new Error("ROC curve not smoothable (not enough points).");
   const slope = sxy / sxx;
-  return { A: my - slope * mx, B: -slope };
+  if (!(slope < 0)) throw new Error("ROC curve not smoothable (not enough points).");
+  return { A: (my - slope * mx) / -slope, B: 1 / -slope };
 }
 
 /**
@@ -204,14 +210,14 @@ const mcClishScale = (spec: AucSpec): number => {
   return 1 / (2 * (span - (span * (2 - spec.hi - spec.lo)) / 2));
 };
 
-/** The limits on the axis of pROC's binormal parametrisation: the specificity limits themselves (experiment 11) */
+/** The limits of a partial area on the specificity axis, on McClish's axis of the false positive fraction */
 const fgOf = (p: { A: number; B: number }, spec: AucSpec | null): { f: number; g: number } =>
-  spec === null ? binormalFg(p.A, p.B) : binormalFg(p.A, p.B, spec.lo, spec.hi);
+  spec === null ? binormalFg(p.A, p.B) : binormalFg(p.A, p.B, 1 - spec.hi, 1 - spec.lo);
 
 /**
  * The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it
  * is DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with
- * `setSeed`) or Obuchowski's binormal variance (pROC's binormal fit and Obuchowski and McClish's equation 4, which
+ * `setSeed`) or Obuchowski's binormal variance (the binormal fit of the curve and Obuchowski and McClish's equation 4, which
  * leaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs
  * from {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;
  * meant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC

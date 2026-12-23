@@ -1,0 +1,8 @@
+- PMCMRplus (manyOneUTest, pageTest, quadeTest): same faults as rStats.js had; now differ (R output in 01-ranks.out).
+- WebPower wp.correlation: takes |r|; solving r fails for rho0 != 0 (03-power.out).
+- exact2x2 powerPaired2x2 direction; epiR epi.sssup*/epi.ssequ* (finite n on the null side) (03-power.out).
+- pROC power.roc.test: kappa changes ncontrols only (03-power.out); DeLong full AUC here uses it.
+- pROC smooth(method = "fitdistr") with poisson/geometric: evaluated between the integers; here on the integers (rocCi fixtures #54, #55). R not rerun.
+- pROC Obuchowski var/cov/power: A, B with the standard deviations exchanged and specificity limits as FPR limits (fixtures tests128, fuzz1351 Croc, guide06; reproduced to 1e-12 by test/helpers/procObuchowski.ts, so R's numbers are explained; no new R run).
+- R power.free1way.test: alternative "less" cannot solve delta (fuzz Bpf #73).
+- polycor polyserial chisq: bins standardised codes (not checked in R).

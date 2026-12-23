@@ -183,6 +183,7 @@ export function wilcoxTest(
   checkOptions(options, WILCOX_TEST_KEYS, "wilcoxTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  if (typeof y === "string") throw new TypeError("'y' must be a numeric sample, not a string");
   if (typeof x === "string") {
     if (options.paired !== undefined) throw new Error("cannot use 'paired' in formula method");
     const f = x;

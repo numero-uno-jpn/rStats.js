@@ -98,6 +98,7 @@ export function ansariTest(x: Sample | string, y: Sample | DataFrame, options: A
   checkOptions(options, ANSARI_TEST_KEYS, "ansariTest"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
+  if (typeof y === "string") throw new TypeError("'y' must be a numeric sample, not a string");
   if (typeof x === "string") {
     const { value: d, usage } = testFormulaData(x, y as DataFrame, options.naAction, "ansariTest", () => twoGroupData(x as string, y as DataFrame, options.levels));
     return withLevelsKeyWarnings("ansariTest", attachUsage(ansariTest(d.x, d.y, withoutLevels(options, "ansariTest", true)), usage), options.levels, y as DataFrame);

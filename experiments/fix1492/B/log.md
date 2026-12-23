@@ -31,3 +31,12 @@
 - F3 fixed: poisson/geometric on the integers min..max (AUC 0.80474 in the report's example whatever n). Mixed discrete/continuous and non-integer data are now errors. Fixtures rocCi #54, #55 (pROC on n points) are a recorded difference.
 - F4 fixed: adjusted p over the finite statistics only. F5 fixed (given sizes used). F6 fixed (error).
 - S1 fixed for DeLong's full AUC: S10 + S01/kappa. R (03-power.R) confirmed pROC gives the same ncases at kappa 1 and 4. Bootstrap, Obuchowski and partial AUC left as pROC (no decomposition by group at hand); TSDoc says so. fuzz Croc #714, #775 and tests128 pKappa recorded.
+
+## Unverified-parts check (coordinator addition) and second ROC reading
+- H5-1 fixed (search again off the bound). H5-4 fixed (warning). H5-6 left: irr's bounds, mentioned in ICC's TSDoc and pinned by four tests; the argument (the average is a monotone transform of the single coefficient, so its bounds should be too) holds, a decision for the user. A trial change failed agreement #12, fuzz Aagree, iccPsych, options134 and was reverted. H5-5 left: not shown (mcr's rule for the lower rank; mcr not run).
+- U1 fixed; same fault (a string y silently used) also in tTest, wilcoxTest, ansariTest: fixed.
+- U2 fixed (rows of the table = categories). polycor not run.
+- U3 and second reading F2, F4 fixed (A, B exchanged; specificity limits as FPR 1-hi, 1-lo), checked against a numerical delta method of the population's A and B on both ends. D0890's no-covariance-term stays. The list form of powerRocTest takes the user's A and B: unchanged. pROC's numbers are reproduced by test/helpers/procObuchowski.ts. The stale D0890 entry of fuzz Croc (corrected partial AUC) removed: its case is now under the new entry.
+- U4 fixed; also "two.sided" searches below mu when the power is not reached above it.
+- Second reading: F1, F9, F6 (sizes) = first reader's, fixed; F5 = S1, fixed for DeLong full AUC.
+- Not done (length limit of the rules): second reading F3, F6 (auc ignored with a curve), F7, F8; htest-2 F1, F2; tamhaneT2Test levels.

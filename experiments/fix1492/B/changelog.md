@@ -1,0 +1,22 @@
+- manyOneUTest: unequal group sizes: z had the wrong centre (sign/size) → n1*nj/2.
+- pageTest: continuity correction always subtracted toward one side → by alternative.
+- quadeTest: every block without ranks spread (A = 0) gave a p-value → NaN.
+- williamsTest: df < 5 (no critical value) reported "not rejected" → null.
+- wpCorrelation: negative r with rho0 != 0 used |r|, and r could not be solved → signed r.
+- powerPaired2x2: null odds ratio other than 1 took the wrong direction → direction from the null.
+- epiSssup*/epiSsequ*: true difference on the null side gave a finite n with power near 1 → error; superiority power corrected.
+- gsDesign: narrow conditional densities lost the type I error (9e-6) → refined panels.
+- powerEpiInt/ssizeEpiInt: probabilities not summing to 1 accepted → error.
+- pwrChisqTest: N for w = 0 → clear error.
+- free1way/free1waySummary: one-sided permutation p used the wrong tail; large exact cases, fractional and weighted Monte Carlo wrong → fixed; bad alternative/test/what → errors.
+- mantelhaenTest exact: underflow of the null density on large tables → log scale.
+- roc (formula): curves with missing markers paired different subjects in rocTest, covRoc, powerRocTest → rows of the data; naRm false now errors.
+- smoothRoc fitdistr: logistic/Cauchy depended on the units (Cauchy AUC 0.82 → 0.50) → standardised fit; constant data errors; Poisson/geometric depended on n → integer grid.
+- timeROCCompare adjusted: a NaN AUC not last changed the other p-values → finite statistics only.
+- powerRocTest: sizes given with a curve ignored; sigLevel null without power took 0.05; two curves' sample size ignored kappa → fixed.
+- ICC with missing ratings: a variance stuck at 0 (e.g. {67.1, 0, 2.36} for {65.98, 0.533, 1.864}) → restarts.
+- mcreg jackknife: NaN se with no warning → warning.
+- ksTest, tTest, wilcoxTest, ansariTest: a string y such as "pnorm" gave a result → error.
+- polyserial chisq: categories merged (1021.6 for 13.96 in the review's data) → categories.
+- varRoc/covRoc/rocTest-independent "obuchowski" and powerRocTest: A and B with the standard deviations exchanged; partial areas over the mirrored range → fixed.
+- powerFree1wayTest: delta for "less" or a large mu could not be solved → searched on the right side.
