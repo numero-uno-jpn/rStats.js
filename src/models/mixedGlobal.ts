@@ -279,6 +279,9 @@ function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | u
 // deviations that data have, seldom pass over a valley of the ray. What is left to choose are the rays: those of each term alone
 // (directionsOf), the others being as at the minimum known, and each term beside all the others, at two sizes. A descent is
 // started from the points that are lower than all their neighbours in size.
+//
+// With few rows for the random effects and several terms, a minimum can lie where the variances of all terms are large, each term near
+// a line of its own (largePoints): the criterion along the rays above is then lower at other places, and descents also start there.
 
 /** The sizes of a ray: 0 and 1/4 to 4096 */
 const RAY = [0, ...Array.from({ length: 8 }, (_, k) => 4 ** (k - 1))];
@@ -355,6 +358,30 @@ function searchPoints(s: MixedModelStructure, base: readonly number[], value: (t
       return lowest ? [{ theta: at(RAY[i]!, second[j]!), f: own }] : [];
     }));
   }).sort((a, b) => a.f - b.f);
+}
+
+/** The rows per random effect up to which minima with large variances of all terms are looked for (all those seen had 1 or fewer) */
+const ROWS_PER_EFFECT = 1.5;
+/** The size of the standard deviations from which they are, and the descents; where one of these goes to infinity, the next */
+const FROM_LARGE = [[24, 4], [6, 8]] as const;
+/** The size beside the line, relative to that along it */
+const BESIDE_LINE = 0.1;
+
+/**
+ * Points with large variances of all of several terms, the lowest first: a term's effects near a line, on which the effects after the
+ * first go with it or against it. A descent finds the line itself where it starts from a wide valley; from one exactly on a line it
+ * would stay there
+ */
+function largePoints(s: MixedModelStructure, value: (theta: readonly number[]) => number, size: number, descents: number): { theta: number[]; f: number }[] {
+  if (s.terms.length < 2 || s.y.length > ROWS_PER_EFFECT * s.z.length) return [];
+  let points: number[][] = [[]];
+  for (const { columns } of s.terms) {
+    // (the signs of the second and the third effect; those after them in turn)
+    const signs = [[1, 1], [-1, -1], [1, -1], [-1, 1]].slice(0, 2 ** Math.min(2, columns.length - 1));
+    const block = (sign: readonly number[]): number[] => columns.flatMap((_, c) => columns.slice(c).map((__, i) => size * (c > 0 ? (i === 0 ? BESIDE_LINE : 0) : i === 0 ? 1 : sign[(i - 1) % 2]!)));
+    points = points.flatMap((head) => signs.map((sign) => [...head, ...block(sign)]));
+  }
+  return points.map((theta) => ({ theta, f: value(theta) })).filter((e) => Number.isFinite(e.f)).sort((a, b) => a.f - b.f).slice(0, descents);
 }
 
 /** With several grouping factors and more rows than LARGE, where an evaluation costs as much as the fit's, only this many descents */
@@ -471,13 +498,23 @@ export function lowerMinimum(
   const given = starts.map((theta) => ({ theta: [...theta], f: value(theta) })).filter((e) => Number.isFinite(e.f)).sort((a, b) => a.f - b.f);
   const points = [...given, ...searchPoints(s, known?.theta ?? given[0]?.theta ?? s.theta.map(() => 0), value).slice(0, descents)];
   let best = known === undefined ? undefined : { theta: [...known.theta], f: known.f };
-  for (const p of points) {
-    const e = descend(criterion, p.theta, seen, sameSign);
-    // (a point on the way to infinity is no minimum)
-    if (e === undefined || (!bounded && (e.theta.some((v) => Math.abs(v) > LARGEST) || !((criterion(e.theta.map((v) => 30 * v), false)?.f ?? Infinity) > e.f + clearly(e.f))))) continue;
-    see(e);
-    if (best === undefined || e.f < best.f - clearly(best.f)) best = e;
-  }
+  /** The minima below the points; whether a descent went to infinity, which is no minimum */
+  const follow = (from: readonly { theta: number[]; f: number }[]): boolean => {
+    let escaped = false;
+    for (const p of from) {
+      const e = descend(criterion, p.theta, seen, sameSign);
+      if (e === undefined) continue;
+      if (!bounded && (e.theta.some((v) => Math.abs(v) > LARGEST) || !((criterion(e.theta.map((v) => 30 * v), false)?.f ?? Infinity) > e.f + clearly(e.f)))) {
+        escaped = true;
+        continue;
+      }
+      see(e);
+      if (best === undefined || e.f < best.f - clearly(best.f)) best = e;
+    }
+    return escaped;
+  };
+  follow(points);
+  for (const [size, count] of FROM_LARGE) if (!follow(largePoints(s, value, size, count))) break;
   return best === undefined || (known !== undefined && best.f === known.f) ? undefined : best.theta;
 }
 
