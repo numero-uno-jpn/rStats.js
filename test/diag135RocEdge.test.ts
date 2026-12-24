@@ -2,6 +2,7 @@
 // monotone transformations of the predictors, constant predictors, ties, small and large samples, errors.
 import { describe, expect, it } from "vitest";
 import { ciCoords, multiclassRoc, roc, rocTest, setSeed, smoothRoc } from "../src/index.js";
+import { noteTime } from "./helpers/timing.js";
 
 const y = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1];
 const x1 = [0.1, 0.4, 0.35, 0.8, 0.2, 0.5, 0.9, 0.6, 0.7, 1.2, 0.3, 0.45, 0.95, 0.15, 1.1, 0.65];
@@ -54,7 +55,7 @@ describe("Venkatraman's tests: edge cases", () => {
     const t0 = performance.now();
     setSeed(1);
     const t = rocTest(yy, a, b, { method: "venkatraman", bootN: 500 });
-    expect(performance.now() - t0).toBeLessThan(3000);
+    noteTime(performance.now() - t0, 3000);
     expect(t.pValue).toBeLessThan(0.05);
   });
 });
@@ -86,7 +87,7 @@ describe("multiclassRoc: edge cases", () => {
     const v = y.map((_, i) => (i % 20) / 10 + u());
     const t0 = performance.now();
     const r = multiclassRoc(y, v);
-    expect(performance.now() - t0).toBeLessThan(2000);
+    noteTime(performance.now() - t0, 2000);
     expect(r.pairs.length).toBe(190);
   });
 });
@@ -123,7 +124,7 @@ describe("smoothRoc: edge cases", () => {
     const t0 = performance.now();
     smoothRoc(big, { n: 4096 });
     smoothRoc(big, { method: "density", n: 4096 });
-    expect(performance.now() - t0).toBeLessThan(2000);
+    noteTime(performance.now() - t0, 2000);
   });
 });
 
@@ -153,6 +154,6 @@ describe("ciCoords: edge cases", () => {
     const t0 = performance.now();
     setSeed(1);
     ciCoords(big, "best", { bestPolicy: "random" });
-    expect(performance.now() - t0).toBeLessThan(4000);
+    noteTime(performance.now() - t0, 4000);
   });
 });

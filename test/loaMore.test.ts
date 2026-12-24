@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { blandAltman, blandAltmanRegression, blandAltmanRepeated } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { arg, loadHTestFixture } from "./helpers/htest.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fixture = loadHTestFixture("loaMore");
 const rel = (a: number, b: number, floor = 0): number => (a === b ? 0 : Math.abs(a - b) / Math.max(Math.abs(b), floor));
@@ -167,6 +168,6 @@ describe("blandAltmanRegression and blandAltmanRepeated", () => {
     const t = performance.now();
     expect(blandAltmanRepeated(xx, yy, sub).subjects).toBe(500);
     expect(blandAltmanRepeated(xx, yy, sub, { trueValue: "constant" }).subjects).toBe(500);
-    expect(performance.now() - t).toBeLessThan(3000);
+    noteTime(performance.now() - t, 3000);
   });
 });

@@ -9,6 +9,7 @@ import { glm } from "../src/models/glm.js";
 import { cvGlmnet, glmnet, glmnetPredict } from "../src/models/glmnet.js";
 import { survreg } from "../src/models/survreg.js";
 import { multinomialObjective } from "./fuzz1351-regression-glmnet.shared.js";
+import { noteTime } from "./helpers/timing.js";
 
 const json = (name: string): Record<string, unknown> => JSON.parse(readFileSync(new URL(`../experiments/${name}`, import.meta.url), "utf8"));
 const num = (v: unknown): number[] => [v].flat().map((x) => (x === "NA" ? Number.NaN : Number(x)));
@@ -618,7 +619,7 @@ describe("glmnet on columns of extreme units, at limits of tiny width, and its p
   it("fits x near 1e300 with coefficient limits (BUG-reg-22: the scale overflowed, NaN coefficients ran to maxit for minutes)", () => {
     const t0 = performance.now();
     const f = glmnet(xOf(35), yOf(35), { alpha: 0, lambda: [0.5, 0.1, 0.01], lowerLimits: 0, upperLimits: 2, thresh: 1e-4 });
-    expect(performance.now() - t0).toBeLessThan(5000);
+    noteTime(performance.now() - t0, 5000);
     expect(f.converged.every(Boolean)).toBe(true);
     // finite and within the limits (R's coefficient of x1 is 0 at every lambda, rStats.js's near 4e-301: an effect of
     // 0.4 on x1's scale, not compared here)
@@ -627,7 +628,7 @@ describe("glmnet on columns of extreme units, at limits of tiny width, and its p
   it("fits x near 1e308 unstandardized (the weighted mean overflowed: NaN coefficients and a fit that did not return)", () => {
     const t0 = performance.now();
     const f = glmnet(xOf(7), yOf(7), { family: "binomial", nlambda: 2, lambdaMinRatio: 0.5, standardize: false, lowerLimits: 0, upperLimits: 2, offset: num(cases[7]!.opts.offset) });
-    expect(performance.now() - t0).toBeLessThan(5000);
+    noteTime(performance.now() - t0, 5000);
     expect(f.a0.every(Number.isFinite) && f.beta.flat().every(Number.isFinite)).toBe(true);
   });
   it("converges at limits whose width on the standardized scale is near 1e-307 (0 was at the lower limit only: no lambda converged)", () => {
@@ -758,7 +759,7 @@ describe("glmnet and cv.glmnet: the fixes of 1.35.1 P3 p3p (R's values: experime
   it("finishes a multinomial cross-validation with limits that bind (the KKT residual ignored the limits: maxit passes per lambda)", () => {
     const t0 = performance.now();
     const cv = cvGlmnet(x, p6.ym, { family: "multinomial", foldid: fold, lowerLimits: 0, upperLimits: 0, lambda, typeMeasure: "mae" });
-    expect(performance.now() - t0).toBeLessThan(5000);
+    noteTime(performance.now() - t0, 5000);
     expect(cv.cvm.every(Number.isFinite)).toBe(true);
   });
   it("gives R's errors for limits of the wrong sign (an upper limit below 0 was taken)", () => {

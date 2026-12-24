@@ -4,6 +4,7 @@
 // errors and speed. R's own values are in test/survivalRocNne.test.ts.
 import { describe, expect, it } from "vitest";
 import { survivalROC, type SurvivalROCOptions } from "../src/index.js";
+import { noteTime } from "./helpers/timing.js";
 
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -129,7 +130,7 @@ describe("survivalROC (NNE): equivalences and degenerate inputs", () => {
     const t = Array.from({ length: N }, () => -Math.log(rnd()) * 10), d = t.map(() => (rnd() < 0.7 ? 1 : 0)), m = t.map(() => rnd());
     const t0 = performance.now();
     const r = survivalROC(t, d, m, { predictTime: 5, span: 0.05 });
-    expect(performance.now() - t0).toBeLessThan(8000);
+    noteTime(performance.now() - t0, 8000);
     expect(Math.abs(r.auc - 0.5)).toBeLessThan(0.05);
   }, 20000);
 });

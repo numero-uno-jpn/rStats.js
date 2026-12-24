@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { confintGlmer, confintLmer, glmer, lmer } from "../src/entries/mixed.js";
 import cases from "./fixtures/fix1492-r3-mixed.json" with { type: "json" };
+import { noteTime } from "./helpers/timing.js";
 
 type Data = Record<string, (number | string)[]>;
 
@@ -55,7 +56,7 @@ it("confintGlmer: a slope on x + 2000 has the limits of x, in as short a time (M
   expect(limits[0]!.upper).toBeCloseTo(0.517117, 5);
   expect(limits[1]!.upper).toBeCloseTo(0.517117, 5);
   // (39 s before, 1 s now)
-  expect(limits[0]!.time).toBeLessThan(12000);
+  noteTime(limits[0]!.time, 12000);
 }, 60000);
 
 it("lmer: the error of an ML criterion without a minimum names REML where that has one", () => {

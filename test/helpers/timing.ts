@@ -12,7 +12,11 @@
 //   `RSTATS_TIME_FACTOR` multiplies them further (for a runner that is slower still).
 // - A run over its limit is timed again (limits below 10 s; two more tries), and the check fails only when every try is
 //   over the limit, so that a pause of the machine (garbage collection, other test workers, another process) does not
-//   fail it.
+//   count.
+// - A time over its limit is reported and does not fail the test (since 1.49.2: the release waited for the tests to run
+//   again because a slow CI runner took 5.6 s where 5 s were allowed). On GitHub Actions the report is a warning on the
+//   run's page. `RSTATS_TIME_STRICT=1` makes it a failure. A computation that does not end still fails the test, by
+//   vitest's testTimeout.
 // With `RSTATS_TIME_LOG` set, every timed computation prints its time (to see how far the limits are from the times).
 
 import { expect } from "vitest";
@@ -48,6 +52,17 @@ export function speedFactor(): number {
   return factor;
 }
 
+/** Reports a time (ms) at or over its limit as a warning, without failing the test; with RSTATS_TIME_STRICT=1 it fails */
+export function noteTime(ms: number, limitMs: number, label = ""): void {
+  if (ms < limitMs) return;
+  const { currentTestName, testPath } = expect.getState();
+  const file = testPath?.replace(/^.*[\\/](?=test[\\/])/, "") ?? "";
+  const text = `${[file, currentTestName, label].filter(Boolean).join(" > ")}: ${ms.toFixed(0)} ms, over the limit of ${limitMs.toFixed(0)} ms`;
+  if (process.env.RSTATS_TIME_STRICT === "1") throw new Error(text);
+  // (vitest puts colour codes before the first line, and GitHub reads "::warning" only at the start of a line)
+  console.warn(process.env.GITHUB_ACTIONS ? `\n::warning title=Slow::${text.replace(/[\r\n]+/g, " ")}` : `[slow] ${text}`);
+}
+
 /** Runs f and returns its value and its time in ms */
 export function measure<T>(f: () => T): { value: T; ms: number } {
   const t0 = performance.now();
@@ -56,14 +71,15 @@ export function measure<T>(f: () => T): { value: T; ms: number } {
 }
 
 export interface WithinOptions {
-  /** How often f is run before the check fails (default 3 below a limit of 10 s, else 1: one more run of a long
+  /** How often f is run before its time is reported (default 3 below a limit of 10 s, else 1: one more run of a long
    *  computation could take the test past its timeout). f must give the same result each time (set a seed in f). */
   tries?: number;
 }
 
 /**
- * Runs f, checks that it takes less than `limitMs` (scaled by {@link speedFactor}) and returns the value of its first
- * run. A run over the limit is repeated (see {@link WithinOptions.tries}); the check fails when every run is over it.
+ * Runs f, reports it when it does not take less than `limitMs` (scaled by {@link speedFactor}) and returns the value of its first
+ * run. A run over the limit is repeated (see {@link WithinOptions.tries}); it is reported ({@link noteTime}) when every
+ * run is over it.
  */
 export function expectWithin<T>(limitMs: number, f: () => T, label = "", options: WithinOptions = {}): T {
   const limit = limitMs * speedFactor();
@@ -78,6 +94,6 @@ export function expectWithin<T>(limitMs: number, f: () => T, label = "", options
   }
   const best = Math.min(...times);
   if (process.env.RSTATS_TIME_LOG) console.info(`[time] ${label || "(unnamed)"}: ${times.map((t) => t.toFixed(1)).join(", ")} ms (limit ${limit.toFixed(0)} ms)`);
-  expect(best, `${label} took ${times.map((t) => t.toFixed(0)).join(", ")} ms, over the limit of ${limit.toFixed(0)} ms each time`).toBeLessThan(limit);
+  noteTime(best, limit, label);
   return first!.value;
 }

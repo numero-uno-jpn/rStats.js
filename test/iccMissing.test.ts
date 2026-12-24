@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { ICC, type ICCResult } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { arg, loadHTestFixture } from "./helpers/htest.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fixture = loadHTestFixture("iccMissing");
 
@@ -138,6 +139,6 @@ describe("ICC with missing ratings (psych's lmer path)", () => {
     const t = performance.now();
     const r = ICC(big);
     expect(r.results[1]!.ICC).toBeGreaterThan(0);
-    expect(performance.now() - t).toBeLessThan(5000);
+    noteTime(performance.now() - t, 5000);
   });
 });

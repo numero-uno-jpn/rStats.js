@@ -11,6 +11,7 @@ import {
   contrast, emmConfint, emmeans, emmSummary, emmTest, emtrends, jointTests, pairs, regrid, refGrid, type EmmSummary,
   type JointTestsOptions,
 } from "../src/entries/emmeans.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/emmeans135.json", import.meta.url), "utf8")) as Record<string, any>;
 const num = (v: unknown): number => (v === null || v === "NA" ? NaN : v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : Number(v));
@@ -488,7 +489,7 @@ describe("the edges (log135 4)", () => {
     const t0 = performance.now();
     const e = emmeans(glm("yy ~ Gb + xb", b, { family: "binomial" }), "Gb", { counterfactuals: "Gb" });
     const s = emmSummary(e);
-    expect(performance.now() - t0).toBeLessThan(10000);
+    noteTime(performance.now() - t0, 10000);
     expectTable(s, o.cf_big, 1e-7, { messages: true });
   });
   it("(confounded): lmer (R's df2 of the rest), scales (R's NaN and error), three factors (R's error)", () => {

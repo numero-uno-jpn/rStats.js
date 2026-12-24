@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { constants, deflateRawSync, deflateSync } from "node:zlib";
 import { inflateRaw, inflateZlib } from "../../src/io/inflate.js";
+import { noteTime } from "../helpers/timing.js";
 
 const ctx = { format: "TEST", section: "test" };
 
@@ -88,6 +89,6 @@ describe("inflate", () => {
     const ms = performance.now() - t;
     expect(same(out, data)).toBe(true);
     // a generous bound for slow machines
-    expect(ms).toBeLessThan(20_000);
+    noteTime(ms, 20_000);
   });
 });

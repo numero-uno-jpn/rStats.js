@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { gsdesignBinomial, gsdesignNormal, gsdesignSurvival, pmvnorm, pnorm, type GsdesignResult } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { arg, loadHTestFixture } from "./helpers/htest.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fixture = loadHTestFixture("gsdesign");
 const rel = (a: number, b: number): number => (a === b ? 0 : Math.abs(a - b) / Math.abs(b));
@@ -125,6 +126,6 @@ describe("gsdesignNormal, gsdesignBinomial, gsdesignSurvival (clinfun)", () => {
     const t0 = performance.now();
     const d = gsdesignNormal(Array.from({ length: 10 }, (_, i) => (i + 1) / 10), 0.3, { deltaFb: 0.5, deltaEb: 0.25 });
     expect(d.efficacyBoundary).toHaveLength(10);
-    expect(performance.now() - t0).toBeLessThan(10000);
+    noteTime(performance.now() - t0, 10000);
   });
 });
