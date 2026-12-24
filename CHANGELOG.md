@@ -60,6 +60,7 @@ Wrong input that used to give a number (or an unclear failure).
 
 #### Tests, power and ROC
 
+- `mauchlyTest`: contrasts that are the same for every subject of a group, up to rounding.
 - `ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too).
 - `ksTest`, `tTest`, `wilcoxTest`, `ansariTest`: a string `y` such as `"pnorm"` gave a result.
 - `epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`: a true difference on the side of the null gave a finite sample size (power near 1).

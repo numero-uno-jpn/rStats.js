@@ -15,12 +15,12 @@ is in [differences from R](differences-from-r.md).
 | Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
 | Functions compared with R | 848 (0 not on the covering arrays) |
 | Cases of the covering arrays (compared with R) | 153,332 (126 experiments) |
-| Tests | 12,302 |
-| Line coverage of src/ | 98.1 % (105,579 lines) |
+| Tests | 18,673 |
+| Line coverage of src/ | 98.6 % (136,637 lines) |
 <!-- /reliability:summary -->
 
-The tests and the line coverage are those of the last run of the whole suite with coverage (the number of tests grows
-between runs).
+The tests are those of the CI run in which all passed (Linux, Node 22 and 24); the line coverage is that of the last run of
+the whole suite with coverage (both 2026-12-24).
 
 ## How the results are checked
 
@@ -89,25 +89,25 @@ Found and not repaired as of 1.49.2. The limits on size and time are in [perform
 <!-- reliability:coverage -->
 | Area | Lines | Covered | Functions never called |
 |---|---:|---:|---:|
-| causal | 1,148 | 98.7 % | 2 / 84 |
-| descriptive | 3,202 | 99.4 % | 2 / 231 |
-| distributions | 11,741 | 96.6 % | 16 / 954 |
-| emmeans | 2,775 | 98.3 % | 19 / 240 |
-| format | 1,849 | 98.9 % | 0 / 86 |
-| internal | 1,530 | 98.5 % | 0 / 97 |
-| io | 5,842 | 94.6 % | 7 / 340 |
-| linalg | 3,493 | 98.3 % | 2 / 193 |
-| locales | 3,684 | 100.0 % | 0 / 6 |
-| mixed | 4,414 | 95.9 % | 7 / 265 |
-| multivariate | 3,646 | 97.8 % | 0 / 161 |
-| numerics | 3,470 | 99.2 % | 0 / 169 |
-| plot | 1,526 | 99.0 % | 1 / 69 |
-| regression | 16,265 | 97.9 % | 10 / 1034 |
-| smoothing | 1,890 | 99.9 % | 0 / 108 |
-| special | 4,905 | 97.0 % | 5 / 225 |
-| tests | 30,126 | 99.1 % | 9 / 1871 |
-| timeseries | 4,073 | 99.5 % | 1 / 342 |
-| **total** | 105,579 | 98.1 % | 81 / 6475 |
+| causal | 1,787 | 98.5 % | 2 / 155 |
+| descriptive | 3,829 | 99.5 % | 2 / 272 |
+| distributions | 14,799 | 97.0 % | 18 / 1260 |
+| emmeans | 3,214 | 98.6 % | 20 / 273 |
+| format | 5,281 | 99.3 % | 0 / 232 |
+| internal | 5,392 | 99.6 % | 0 / 99 |
+| io | 6,180 | 95.3 % | 7 / 369 |
+| linalg | 3,664 | 98.3 % | 2 / 199 |
+| locales | 6,804 | 100.0 % | 0 / 6 |
+| mixed | 5,720 | 98.8 % | 4 / 350 |
+| multivariate | 3,894 | 99.0 % | 0 / 182 |
+| numerics | 3,842 | 99.2 % | 0 / 187 |
+| plot | 1,687 | 99.6 % | 1 / 77 |
+| regression | 21,119 | 98.5 % | 12 / 1417 |
+| smoothing | 2,435 | 99.9 % | 0 / 162 |
+| special | 4,991 | 97.0 % | 4 / 227 |
+| tests | 36,989 | 99.3 % | 9 / 2318 |
+| timeseries | 5,010 | 99.3 % | 2 / 404 |
+| **total** | 136,637 | 98.6 % | 83 / 8189 |
 <!-- /reliability:coverage -->
 
 ## NIST Statistical Reference Datasets

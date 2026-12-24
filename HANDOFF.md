@@ -7,8 +7,9 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 今の状態: 1.49.2 は公開の準備 (2026-12-24)
 - **先に読む: [briefs/debug/release-1.49.2.ja.md](briefs/debug/release-1.49.2.ja.md)** (決定、伝えること、残り)。
-- 直しと最後の独立レビュー (重大 0)、決定 10 件、記録の集約 (CHANGELOG・差異 D1632〜D1701・RV282〜RV450)、7 言語の訳は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、push はしていない。
-- 残り: 全体の試験 (Node 24・22・Linux)、公開 (push・タグ・npm は毎回ユーザーに確認)。
+- 直し・独立レビュー (重大 0)・決定 10 件・記録 (差異 D1632〜D1702、RV282〜RV454)・7 言語の訳・信頼性のページの作り直し・ICC と confintGlmer の後の 3 つの点検 (experiments/fix1492/R12/log.md の末尾) は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、GitHub にも push 済み (04739f776 まで。その後は文書だけ)。
+- **CI は 04739f776 で全部緑** (run 51542647158: Node 22・24 とも 18,673 件、browser)。`gh workflow run ci.yml --ref <ブランチ> -f full=true` で流す (`full` を付けないと軽い試験だけ)。
+- 残り: ユーザーの公開の了承 → 公開用の 1 コミット (親 = origin/main 2e4a0c71e、CHANGELOG の日付を入れる) → main の CI → タグ → npm の承認 (ユーザー) → 公開後の確認。push・タグ・npm は毎回ユーザーに確認。
 - worktree fix1492・fix1492b・fix1492d・fix1492f と手元のブランチは公開の後に片づける (ユーザーに聞いてから)。
 
 ## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)

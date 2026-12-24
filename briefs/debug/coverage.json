@@ -1,197 +1,197 @@
 {
  "generatedBy": "scripts/fuzz-branches.mjs",
  "tests": "all",
- "run": "Test Files  6 failed | 1072 passed (1078);       Tests  7 failed | 12302 passed | 34 skipped (12343)",
+ "run": "Test Files  1453 passed | 2 skipped (1455);       Tests  18673 passed | 51 skipped (18724)",
  "total": {
-  "filesLoaded": 420,
+  "filesLoaded": 484,
   "filesNotLoaded": 5,
-  "linesMapped": 105579,
-  "linesCovered": 103608,
-  "lineCoverage": 98.1,
-  "functions": 6475,
-  "functionsNeverCalled": 81,
-  "blocksNeverRun": 620
+  "linesMapped": 136637,
+  "linesCovered": 134784,
+  "lineCoverage": 98.6,
+  "functions": 8189,
+  "functionsNeverCalled": 83,
+  "blocksNeverRun": 623
  },
  "areas": {
   "internal": {
-   "filesLoaded": 11,
+   "filesLoaded": 27,
    "filesNotLoaded": 0,
-   "linesMapped": 1530,
-   "linesCovered": 1507,
-   "lineCoverage": 98.5,
-   "functions": 97,
+   "linesMapped": 5392,
+   "linesCovered": 5369,
+   "lineCoverage": 99.6,
+   "functions": 99,
    "functionsNeverCalled": 0,
    "blocksNeverRun": 9
   },
   "causal": {
-   "filesLoaded": 7,
+   "filesLoaded": 8,
    "filesNotLoaded": 0,
-   "linesMapped": 1148,
-   "linesCovered": 1133,
-   "lineCoverage": 98.7,
-   "functions": 84,
+   "linesMapped": 1787,
+   "linesCovered": 1761,
+   "lineCoverage": 98.5,
+   "functions": 155,
    "functionsNeverCalled": 2,
-   "blocksNeverRun": 10
+   "blocksNeverRun": 13
   },
   "descriptive": {
-   "filesLoaded": 17,
+   "filesLoaded": 18,
    "filesNotLoaded": 0,
-   "linesMapped": 3202,
-   "linesCovered": 3184,
-   "lineCoverage": 99.4,
-   "functions": 231,
+   "linesMapped": 3829,
+   "linesCovered": 3811,
+   "lineCoverage": 99.5,
+   "functions": 272,
    "functionsNeverCalled": 2,
    "blocksNeverRun": 8
   },
   "tests": {
-   "filesLoaded": 106,
+   "filesLoaded": 113,
    "filesNotLoaded": 0,
-   "linesMapped": 30126,
-   "linesCovered": 29867,
-   "lineCoverage": 99.1,
-   "functions": 1871,
+   "linesMapped": 36989,
+   "linesCovered": 36720,
+   "lineCoverage": 99.3,
+   "functions": 2318,
    "functionsNeverCalled": 9,
-   "blocksNeverRun": 123
+   "blocksNeverRun": 126
   },
   "smoothing": {
    "filesLoaded": 9,
    "filesNotLoaded": 0,
-   "linesMapped": 1890,
-   "linesCovered": 1889,
+   "linesMapped": 2435,
+   "linesCovered": 2432,
    "lineCoverage": 99.9,
-   "functions": 108,
+   "functions": 162,
    "functionsNeverCalled": 0,
-   "blocksNeverRun": 1
+   "blocksNeverRun": 3
   },
   "distributions": {
-   "filesLoaded": 77,
+   "filesLoaded": 94,
    "filesNotLoaded": 2,
-   "linesMapped": 11741,
-   "linesCovered": 11338,
-   "lineCoverage": 96.6,
-   "functions": 954,
-   "functionsNeverCalled": 16,
-   "blocksNeverRun": 70
+   "linesMapped": 14799,
+   "linesCovered": 14362,
+   "lineCoverage": 97,
+   "functions": 1260,
+   "functionsNeverCalled": 18,
+   "blocksNeverRun": 76
   },
   "locales": {
    "filesLoaded": 6,
    "filesNotLoaded": 0,
-   "linesMapped": 3684,
-   "linesCovered": 3684,
+   "linesMapped": 6804,
+   "linesCovered": 6804,
    "lineCoverage": 100,
    "functions": 6,
    "functionsNeverCalled": 0,
    "blocksNeverRun": 0
   },
   "format": {
-   "filesLoaded": 9,
+   "filesLoaded": 14,
    "filesNotLoaded": 1,
-   "linesMapped": 1849,
-   "linesCovered": 1829,
-   "lineCoverage": 98.9,
-   "functions": 86,
+   "linesMapped": 5281,
+   "linesCovered": 5245,
+   "lineCoverage": 99.3,
+   "functions": 232,
    "functionsNeverCalled": 0,
-   "blocksNeverRun": 10
+   "blocksNeverRun": 17
   },
   "io": {
-   "filesLoaded": 17,
+   "filesLoaded": 18,
    "filesNotLoaded": 1,
-   "linesMapped": 5842,
-   "linesCovered": 5527,
-   "lineCoverage": 94.6,
-   "functions": 340,
+   "linesMapped": 6180,
+   "linesCovered": 5887,
+   "lineCoverage": 95.3,
+   "functions": 369,
    "functionsNeverCalled": 7,
-   "blocksNeverRun": 125
+   "blocksNeverRun": 119
   },
   "linalg": {
    "filesLoaded": 16,
    "filesNotLoaded": 0,
-   "linesMapped": 3493,
-   "linesCovered": 3432,
+   "linesMapped": 3664,
+   "linesCovered": 3603,
    "lineCoverage": 98.3,
-   "functions": 193,
+   "functions": 199,
    "functionsNeverCalled": 2,
    "blocksNeverRun": 11
   },
   "regression": {
-   "filesLoaded": 49,
+   "filesLoaded": 64,
    "filesNotLoaded": 0,
-   "linesMapped": 16265,
-   "linesCovered": 15924,
-   "lineCoverage": 97.9,
-   "functions": 1034,
-   "functionsNeverCalled": 10,
-   "blocksNeverRun": 127
+   "linesMapped": 21119,
+   "linesCovered": 20801,
+   "lineCoverage": 98.5,
+   "functions": 1417,
+   "functionsNeverCalled": 12,
+   "blocksNeverRun": 136
   },
   "mixed": {
-   "filesLoaded": 12,
+   "filesLoaded": 13,
    "filesNotLoaded": 0,
-   "linesMapped": 4414,
-   "linesCovered": 4234,
-   "lineCoverage": 95.9,
-   "functions": 265,
-   "functionsNeverCalled": 7,
-   "blocksNeverRun": 41
+   "linesMapped": 5720,
+   "linesCovered": 5654,
+   "lineCoverage": 98.8,
+   "functions": 350,
+   "functionsNeverCalled": 4,
+   "blocksNeverRun": 28
   },
   "emmeans": {
    "filesLoaded": 4,
    "filesNotLoaded": 0,
-   "linesMapped": 2775,
-   "linesCovered": 2727,
-   "lineCoverage": 98.3,
-   "functions": 240,
-   "functionsNeverCalled": 19,
-   "blocksNeverRun": 13
+   "linesMapped": 3214,
+   "linesCovered": 3169,
+   "lineCoverage": 98.6,
+   "functions": 273,
+   "functionsNeverCalled": 20,
+   "blocksNeverRun": 11
   },
   "multivariate": {
    "filesLoaded": 16,
    "filesNotLoaded": 0,
-   "linesMapped": 3646,
-   "linesCovered": 3567,
-   "lineCoverage": 97.8,
-   "functions": 161,
+   "linesMapped": 3894,
+   "linesCovered": 3856,
+   "lineCoverage": 99,
+   "functions": 182,
    "functionsNeverCalled": 0,
-   "blocksNeverRun": 25
+   "blocksNeverRun": 15
   },
   "numerics": {
    "filesLoaded": 11,
    "filesNotLoaded": 0,
-   "linesMapped": 3470,
-   "linesCovered": 3443,
+   "linesMapped": 3842,
+   "linesCovered": 3812,
    "lineCoverage": 99.2,
-   "functions": 169,
+   "functions": 187,
    "functionsNeverCalled": 0,
-   "blocksNeverRun": 8
+   "blocksNeverRun": 10
   },
   "plot": {
    "filesLoaded": 9,
    "filesNotLoaded": 0,
-   "linesMapped": 1526,
-   "linesCovered": 1511,
-   "lineCoverage": 99,
-   "functions": 69,
+   "linesMapped": 1687,
+   "linesCovered": 1681,
+   "lineCoverage": 99.6,
+   "functions": 77,
    "functionsNeverCalled": 1,
-   "blocksNeverRun": 6
+   "blocksNeverRun": 3
   },
   "special": {
    "filesLoaded": 24,
    "filesNotLoaded": 1,
-   "linesMapped": 4905,
-   "linesCovered": 4758,
+   "linesMapped": 4991,
+   "linesCovered": 4840,
    "lineCoverage": 97,
-   "functions": 225,
-   "functionsNeverCalled": 5,
+   "functions": 227,
+   "functionsNeverCalled": 4,
    "blocksNeverRun": 23
   },
   "timeseries": {
    "filesLoaded": 20,
    "filesNotLoaded": 0,
-   "linesMapped": 4073,
-   "linesCovered": 4054,
-   "lineCoverage": 99.5,
-   "functions": 342,
-   "functionsNeverCalled": 1,
-   "blocksNeverRun": 10
+   "linesMapped": 5010,
+   "linesCovered": 4977,
+   "lineCoverage": 99.3,
+   "functions": 404,
+   "functionsNeverCalled": 2,
+   "blocksNeverRun": 15
   }
  },
  "notLoaded": [
@@ -203,164 +203,168 @@
  ],
  "files": {
   "src/causal/balance.ts": {
-   "lines": "167/168",
+   "lines": "202/203",
    "blocks": [
-    "104"
+    "119"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/causal/effectOf.ts": {
+   "lines": "161/164",
+   "blocks": [
+    "185-187"
    ],
    "functionsNeverCalled": []
   },
   "src/causal/mediate.ts": {
-   "lines": "264/272",
+   "lines": "315/323",
    "blocks": [
-    "162",
-    "169",
+    "175",
     "182",
-    "308-313"
+    "199",
+    "353-358"
    ],
    "functionsNeverCalled": [
-    "165 linkinv",
-    "308 dispersion"
+    "178 linkinv",
+    "353 dispersion"
    ]
   },
   "src/causal/mediationProcedures.ts": {
-   "lines": "150/151",
+   "lines": "291/293",
    "blocks": [
-    "364"
+    "508",
+    "592"
    ],
    "functionsNeverCalled": []
   },
   "src/causal/moderation.ts": {
-   "lines": "87/89",
+   "lines": "286/296",
    "blocks": [
-    "148",
-    "273"
+    "206-207",
+    "231",
+    "344-349",
+    "392"
    ],
    "functionsNeverCalled": []
   },
   "src/causal/weightit.ts": {
-   "lines": "338/341",
+   "lines": "360/362",
    "blocks": [
-    "90",
-    "497-498"
+    "539-540"
    ],
    "functionsNeverCalled": []
   },
   "src/data/grouping.ts": {
-   "lines": "231/237",
+   "lines": "264/270",
    "blocks": [
-    "71-72",
-    "306-307",
-    "309-310"
+    "94-95",
+    "385-386",
+    "388-389"
    ],
    "functionsNeverCalled": []
   },
   "src/descriptive/basic.ts": {
-   "lines": "278/282",
+   "lines": "304/308",
    "blocks": [
-    "152-155"
+    "163-166"
    ],
    "functionsNeverCalled": [
-    "152 prodSign"
+    "163 prodSign"
    ]
   },
   "src/descriptive/dataFrames.ts": {
-   "lines": "297/297",
+   "lines": "306/306",
    "blocks": [],
    "functionsNeverCalled": [
-    "109 typeRank"
+    "117 typeRank"
    ]
   },
   "src/descriptive/moments.ts": {
-   "lines": "193/196",
+   "lines": "211/214",
    "blocks": [
-    "54-56"
+    "57-59"
    ],
    "functionsNeverCalled": []
   },
   "src/descriptive/omega.ts": {
-   "lines": "311/313",
+   "lines": "314/316",
    "blocks": [
-    "200-201"
+    "202-203"
    ],
    "functionsNeverCalled": [
-    "89 f"
+    "91 f"
    ]
   },
   "src/descriptive/pivot.ts": {
-   "lines": "367/368",
+   "lines": "378/379",
    "blocks": [
-    "492"
+    "509"
    ],
    "functionsNeverCalled": []
   },
   "src/descriptive/qcc.ts": {
-   "lines": "436/437",
+   "lines": "497/498",
    "blocks": [
-    "257"
+    "266"
    ],
    "functionsNeverCalled": []
   },
   "src/descriptive/qccTools.ts": {
-   "lines": "280/283",
+   "lines": "355/358",
    "blocks": [
-    "98-100"
+    "109-111"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/beta.ts": {
-   "lines": "236/236",
+   "lines": "262/262",
    "blocks": [],
    "functionsNeverCalled": [
-    "246 cdf",
-    "247 cdfLog"
+    "249 cdf",
+    "250 cdfLog"
    ]
   },
-  "src/distributions/birthday.ts": {
-   "lines": "84/85",
-   "blocks": [
-    "89"
-   ],
-   "functionsNeverCalled": []
-  },
   "src/distributions/f.ts": {
-   "lines": "209/213",
+   "lines": "293/297",
    "blocks": [
-    "176-177",
-    "197-198"
+    "181-182",
+    "202-203"
    ],
    "functionsNeverCalled": [
-    "273 cdf",
-    "274 cdfLog"
+    "372 cdf",
+    "373 cdfLog"
    ]
   },
   "src/distributions/gamma.ts": {
-   "lines": "207/207",
+   "lines": "230/230",
    "blocks": [],
    "functionsNeverCalled": [
-    "253 cdf",
-    "254 cdfLog"
+    "257 cdf",
+    "258 cdfLog"
    ]
   },
   "src/distributions/mvt.ts": {
-   "lines": "513/522",
+   "lines": "630/647",
    "blocks": [
-    "220-222",
-    "225",
-    "235-239"
+    "268-270",
+    "273",
+    "283-287",
+    "557-559",
+    "731-735"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/nbeta.ts": {
-   "lines": "618/619",
+   "lines": "619/620",
    "blocks": [
     "55"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/negbinomial.ts": {
-   "lines": "287/288",
+   "lines": "318/319",
    "blocks": [
-    "195"
+    "198"
    ],
    "functionsNeverCalled": []
   },
@@ -379,131 +383,162 @@
    "functionsNeverCalled": []
   },
   "src/distributions/signrank.ts": {
-   "lines": "170/178",
+   "lines": "190/198",
    "blocks": [
-    "72-73",
-    "155",
-    "173-174",
-    "176-178"
+    "75-76",
+    "158",
+    "176-177",
+    "179-181"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/summary.ts": {
-   "lines": "426/428",
+   "lines": "436/438",
    "blocks": [
     "145-146"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/t.ts": {
-   "lines": "209/212",
+   "lines": "232/235",
    "blocks": [
-    "33-35"
+    "36-38"
    ],
    "functionsNeverCalled": [
-    "33 dtLog",
-    "253 cdf",
-    "254 cdfLog"
+    "36 dtLog",
+    "256 cdf",
+    "257 cdfLog"
    ]
   },
   "src/distributions/tukey.ts": {
-   "lines": "724/731",
+   "lines": "742/749",
    "blocks": [
-    "175",
-    "409-411",
-    "503-504",
-    "1029"
+    "178",
+    "412-414",
+    "506-507",
+    "1032"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/weibull.ts": {
-   "lines": "122/124",
+   "lines": "149/151",
    "blocks": [
-    "148-149"
+    "152-153"
    ],
    "functionsNeverCalled": []
   },
   "src/distributions/wilcox.ts": {
-   "lines": "243/263",
+   "lines": "270/290",
    "blocks": [
-    "90-91",
-    "171-173",
-    "186",
-    "230-232",
-    "257-262",
-    "282-283",
-    "285-287"
+    "94-95",
+    "175-177",
+    "190",
+    "234-236",
+    "261-266",
+    "286-287",
+    "289-291"
    ],
    "functionsNeverCalled": []
   },
   "src/format/families.ts": {
-   "lines": "317/320",
+   "lines": "775/784",
    "blocks": [
-    "122",
-    "320-321"
+    "162",
+    "321-322",
+    "575-580"
    ],
    "functionsNeverCalled": []
   },
   "src/format/generic.ts": {
-   "lines": "253/263",
+   "lines": "377/385",
    "blocks": [
-    "96-98",
-    "100-102",
-    "146",
-    "152",
-    "182-183"
+    "183",
+    "189",
+    "222-223",
+    "501-504"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/format/number.ts": {
+   "lines": "28/29",
+   "blocks": [
+    "39"
    ],
    "functionsNeverCalled": []
   },
   "src/format/render.ts": {
-   "lines": "147/150",
+   "lines": "161/164",
    "blocks": [
-    "165-167"
+    "188-190"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/format/report.ts": {
+   "lines": "306/307",
+   "blocks": [
+    "140"
    ],
    "functionsNeverCalled": []
   },
   "src/format/walk.ts": {
-   "lines": "50/54",
+   "lines": "106/112",
    "blocks": [
-    "41-42",
-    "50-51"
+    "86-87",
+    "96-97",
+    "133-134"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/format/warningCatalog.ts": {
+   "lines": "1192/1200",
+   "blocks": [
+    "510-511",
+    "515-516",
+    "526-527",
+    "531-532"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/ansariTest.ts": {
-   "lines": "266/271",
+   "lines": "423/428",
    "blocks": [
-    "237-238",
-    "240-242"
+    "269-270",
+    "272-274"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/boschlooTest.ts": {
-   "lines": "248/249",
+   "lines": "252/253",
    "blocks": [
-    "344"
+    "349"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/chisqTest.ts": {
-   "lines": "295/301",
+   "lines": "319/321",
    "blocks": [
-    "468-469",
-    "487-490"
+    "500-501"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/ciCoords.ts": {
-   "lines": "90/92",
+   "lines": "104/106",
    "blocks": [
-    "127-128"
+    "146-147"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/htest/conoverNemenyi.ts": {
+   "lines": "273/275",
+   "blocks": [
+    "509-510"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/cor.ts": {
-   "lines": "310/312",
+   "lines": "367/369",
    "blocks": [
-    "135-136"
+    "141-142"
    ],
    "functionsNeverCalled": []
   },
@@ -526,147 +561,148 @@
    "functionsNeverCalled": []
   },
   "src/htest/core/mantelhaen.ts": {
-   "lines": "96/99",
+   "lines": "114/117",
    "blocks": [
-    "79-81"
+    "104-106"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/effectSize.ts": {
-   "lines": "327/337",
+   "lines": "349/359",
    "blocks": [
-    "353-362"
+    "387-396"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/fisherTest.ts": {
-   "lines": "475/478",
+   "lines": "490/493",
    "blocks": [
-    "197-199"
+    "209-211"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/free1way.ts": {
-   "lines": "831/834",
+   "lines": "1026/1030",
    "blocks": [
-    "481",
-    "1029",
-    "1033"
+    "504",
+    "1243-1244",
+    "1284"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/gsdesign.ts": {
-   "lines": "211/213",
+   "lines": "270/272",
    "blocks": [
-    "249-250"
+    "314-315"
    ],
    "functionsNeverCalled": []
   },
-  "src/htest/iccPsych.ts": {
-   "lines": "389/391",
+  "src/htest/ksTest.ts": {
+   "lines": "138/140",
    "blocks": [
-    "395-396"
+    "182-183"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/mcreg.ts": {
-   "lines": "860/861",
+   "lines": "983/984",
    "blocks": [
-    "1200"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/htest/multipleComparisons.ts": {
-   "lines": "336/338",
-   "blocks": [
-    "644-645"
+    "1360"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/normalityTests.ts": {
-   "lines": "134/136",
+   "lines": "151/153",
    "blocks": [
-    "158-159"
+    "168-169"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/onewayTest.ts": {
-   "lines": "151/156",
+   "lines": "162/167",
    "blocks": [
-    "254-255",
-    "257-259"
+    "268-269",
+    "271-273"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/polycor.ts": {
-   "lines": "413/415",
+   "lines": "518/520",
    "blocks": [
-    "406-407"
+    "522-523"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/htest/power.ts": {
+   "lines": "318/322",
+   "blocks": [
+    "147-148",
+    "168-169"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/rankTests.ts": {
-   "lines": "294/302",
+   "lines": "380/386",
    "blocks": [
-    "225-226",
-    "232-233",
-    "254-255",
-    "264-265"
+    "291-292",
+    "318-319",
+    "329-330"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/roc.ts": {
-   "lines": "514/521",
+   "lines": "602/609",
    "blocks": [
-    "145",
-    "226-228",
-    "701-702",
-    "750"
+    "151",
+    "232-234",
+    "771-772",
+    "820"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/rocTest.ts": {
-   "lines": "416/418",
+   "lines": "441/443",
    "blocks": [
-    "140-141"
+    "145-146"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/sampleSize.ts": {
-   "lines": "549/551",
+   "lines": "649/651",
    "blocks": [
-    "114-115"
+    "146-147"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/tableTests.ts": {
-   "lines": "410/414",
+   "lines": "422/426",
    "blocks": [
-    "54-55",
-    "369-370"
+    "59-60",
+    "377-378"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/timeROC.ts": {
-   "lines": "878/881",
+   "lines": "917/920",
    "blocks": [
-    "1085-1087"
+    "1120-1122"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/twoByTwo.ts": {
-   "lines": "219/221",
+   "lines": "233/235",
    "blocks": [
-    "419-420"
+    "436-437"
    ],
    "functionsNeverCalled": []
   },
   "src/htest/wilcoxTest.ts": {
-   "lines": "716/721",
+   "lines": "813/820",
    "blocks": [
-    "200",
-    "968-969",
-    "1052-1053"
+    "249",
+    "350-351",
+    "1144-1145",
+    "1245-1246"
    ],
    "functionsNeverCalled": []
   },
@@ -678,46 +714,76 @@
    ],
    "functionsNeverCalled": []
   },
-  "src/internal/invert.ts": {
-   "lines": "125/125",
-   "blocks": [],
+  "src/internal/dataUsage.ts": {
+   "lines": "321/327",
+   "blocks": [
+    "315",
+    "505-509"
+   ],
    "functionsNeverCalled": [
-    "78 toX"
+    "505 setUsageHook"
+   ]
+  },
+  "src/internal/levels.ts": {
+   "lines": "185/195",
+   "blocks": [
+    "184-185",
+    "233-235",
+    "368-372"
+   ],
+   "functionsNeverCalled": [
+    "368 givenLevelsTexts"
+   ]
+  },
+  "src/internal/newmods.ts": {
+   "lines": "58/59",
+   "blocks": [
+    "102"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/internal/sortNumbers.ts": {
+   "lines": "117/132",
+   "blocks": [
+    "139-153"
+   ],
+   "functionsNeverCalled": [
+    "139 rankByComparison"
    ]
   },
   "src/internal/summary.ts": {
-   "lines": "815/1101",
+   "lines": "843/1129",
    "blocks": [
-    "45-125",
-    "135-138",
-    "179-186",
-    "198-199",
-    "215-216",
-    "316-319",
-    "437-443",
-    "544",
-    "558-560",
-    "632-633",
-    "650-651",
-    "667-668",
-    "689-699",
-    "718-719",
-    "736-737",
-    "754-755",
-    "771-772",
-    "792-793",
-    "809-810",
-    "830-831",
-    "847-848",
-    "868-1009",
-    "1166-1169"
+    "48-128",
+    "138-141",
+    "182-189",
+    "201-202",
+    "218-219",
+    "338-341",
+    "462-468",
+    "605",
+    "619-621",
+    "693-694",
+    "711-712",
+    "728-729",
+    "750-760",
+    "779-780",
+    "797-798",
+    "815-816",
+    "832-833",
+    "853-854",
+    "870-871",
+    "891-892",
+    "908-909",
+    "929-1070",
+    "1229-1232"
    ],
    "functionsNeverCalled": [
-    "45 addS",
-    "72 subS",
-    "101 mulS",
-    "689 centeredOf",
-    "868 crossSums3"
+    "48 addS",
+    "75 subS",
+    "104 mulS",
+    "750 centeredOf",
+    "929 crossSums3"
    ]
   },
   "src/io/binary.ts": {
@@ -731,26 +797,11 @@
     "84 readI32"
    ]
   },
-  "src/io/delim.ts": {
-   "lines": "591/598",
-   "blocks": [
-    "193-194",
-    "332-336"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/io/encoding.ts": {
-   "lines": "86/89",
-   "blocks": [
-    "145-147"
-   ],
-   "functionsNeverCalled": []
-  },
   "src/io/haven.ts": {
-   "lines": "446/453",
+   "lines": "500/505",
    "blocks": [
-    "422-423",
-    "484-488"
+    "295-297",
+    "449-450"
    ],
    "functionsNeverCalled": []
   },
@@ -763,10 +814,9 @@
    "functionsNeverCalled": []
   },
   "src/io/readxl.ts": {
-   "lines": "292/295",
+   "lines": "320/321",
    "blocks": [
-    "95-96",
-    "298"
+    "320"
    ],
    "functionsNeverCalled": []
   },
@@ -786,55 +836,54 @@
    "functionsNeverCalled": []
   },
   "src/io/sas-xpt-v5.ts": {
-   "lines": "215/228",
+   "lines": "222/235",
    "blocks": [
     "63",
     "80-81",
-    "154-155",
-    "166-167",
-    "178-179",
-    "200-201",
-    "246-247"
+    "164-165",
+    "176-177",
+    "188-189",
+    "210-211",
+    "256-257"
    ],
    "functionsNeverCalled": []
   },
   "src/io/sas-xpt-v8.ts": {
-   "lines": "245/255",
+   "lines": "262/270",
    "blocks": [
-    "66",
-    "122-123",
-    "142-143",
-    "154-155",
-    "225",
-    "272-273"
+    "67",
+    "160-161",
+    "172-173",
+    "243",
+    "290-291"
    ],
    "functionsNeverCalled": []
   },
   "src/io/sas7bdat.ts": {
-   "lines": "380/416",
+   "lines": "382/418",
    "blocks": [
-    "77-81",
-    "90-91",
-    "115",
-    "139-142",
-    "153",
-    "165",
-    "172-174",
-    "200",
-    "251-254",
-    "342-346",
-    "445",
-    "451-452",
-    "473-478"
+    "79-83",
+    "92-93",
+    "119",
+    "143-146",
+    "157",
+    "169",
+    "176-178",
+    "204",
+    "255-258",
+    "346-350",
+    "452",
+    "458-459",
+    "480-485"
    ],
    "functionsNeverCalled": [
-    "90 ascii",
-    "91 trim",
-    "172 validatePointer"
+    "92 ascii",
+    "93 trim",
+    "176 validatePointer"
    ]
   },
   "src/io/spss-compression.ts": {
-   "lines": "174/197",
+   "lines": "175/198",
    "blocks": [
     "32",
     "69-70",
@@ -845,7 +894,7 @@
     "217-218",
     "220-221",
     "252-253",
-    "258-259"
+    "260-261"
    ],
    "functionsNeverCalled": [
     "73 get bytesConsumed",
@@ -853,65 +902,64 @@
    ]
   },
   "src/io/spss-por.ts": {
-   "lines": "344/364",
+   "lines": "361/380",
    "blocks": [
-    "82",
-    "110-112",
-    "115-117",
-    "175-178",
-    "211",
-    "224",
-    "256",
-    "321",
-    "385-389"
+    "85",
+    "113-115",
+    "118-120",
+    "178-181",
+    "214",
+    "227",
+    "327",
+    "405-409"
    ],
    "functionsNeverCalled": []
   },
   "src/io/spss-sav.ts": {
-   "lines": "926/989",
+   "lines": "948/1011",
    "blocks": [
-    "271",
-    "288-296",
-    "320-322",
-    "335-336",
-    "422-423",
-    "435-437",
-    "468-470",
-    "473-474",
-    "518-519",
-    "591-593",
-    "621-622",
-    "654-655",
-    "670-671",
-    "698-700",
-    "714-715",
-    "884-886",
-    "911-912",
-    "939-940",
-    "946-947",
-    "1020-1021",
-    "1025-1027",
-    "1069-1070",
-    "1072-1073",
-    "1119-1120",
-    "1144-1145"
+    "279",
+    "296-304",
+    "328-330",
+    "343-344",
+    "430-431",
+    "443-445",
+    "476-478",
+    "481-482",
+    "535-536",
+    "609-611",
+    "639-640",
+    "672-673",
+    "688-689",
+    "716-718",
+    "732-733",
+    "902-904",
+    "929-930",
+    "968-969",
+    "975-976",
+    "1054-1055",
+    "1059-1061",
+    "1105-1106",
+    "1108-1109",
+    "1155-1156",
+    "1180-1181"
    ],
    "functionsNeverCalled": []
   },
   "src/io/stata-dta.ts": {
-   "lines": "520/529",
+   "lines": "524/533",
    "blocks": [
     "155",
     "387-388",
     "444-445",
     "449-450",
     "477",
-    "609"
+    "614"
    ],
    "functionsNeverCalled": []
   },
   "src/io/xlsx.ts": {
-   "lines": "729/809",
+   "lines": "777/852",
    "blocks": [
     "107-110",
     "154-157",
@@ -924,24 +972,24 @@
     "255-256",
     "276-277",
     "373-374",
-    "412-420",
-    "447",
-    "465-466",
-    "479-480",
-    "487-488",
-    "496-497",
-    "499-500",
-    "507-508",
-    "560-563",
-    "616-622",
-    "625-627",
-    "691-692",
-    "758-760",
-    "778-779",
-    "790-791",
-    "798-799",
-    "815-816",
-    "918-922"
+    "416-419",
+    "493",
+    "511-512",
+    "525-526",
+    "533-534",
+    "542-543",
+    "545-546",
+    "553-554",
+    "606-609",
+    "669-675",
+    "678-680",
+    "747-748",
+    "814-816",
+    "835-836",
+    "847-848",
+    "855-856",
+    "876-877",
+    "982-986"
    ],
    "functionsNeverCalled": []
   },
@@ -953,9 +1001,9 @@
    "functionsNeverCalled": []
   },
   "src/linalg/kappa.ts": {
-   "lines": "175/176",
+   "lines": "193/194",
    "blocks": [
-    "158"
+    "183"
    ],
    "functionsNeverCalled": []
   },
@@ -971,205 +1019,231 @@
    ]
   },
   "src/linalg/schur.ts": {
-   "lines": "122/167",
+   "lines": "124/169",
    "blocks": [
-    "140-141",
-    "144-150",
-    "164-172",
-    "181-184",
-    "186-189",
-    "213-226",
-    "228-233"
+    "143-144",
+    "147-153",
+    "167-175",
+    "184-187",
+    "189-192",
+    "216-229",
+    "231-236"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/meta/correlationSpace.ts": {
+   "lines": "245/252",
+   "blocks": [
+    "159-166"
    ],
    "functionsNeverCalled": []
   },
   "src/meta/genq.ts": {
-   "lines": "130/132",
+   "lines": "162/164",
    "blocks": [
-    "141-142"
+    "196-197"
    ],
    "functionsNeverCalled": []
   },
-  "src/meta/ranktest.ts": {
-   "lines": "30/31",
+  "src/meta/metaextra.ts": {
+   "lines": "329/332",
    "blocks": [
-    "57"
+    "468-470"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/meta/noncentralHypergeometric.ts": {
+   "lines": "148/148",
+   "blocks": [],
+   "functionsNeverCalled": [
+    "156 logLik"
+   ]
+  },
+  "src/meta/ranktest.ts": {
+   "lines": "39/40",
+   "blocks": [
+    "69"
    ],
    "functionsNeverCalled": []
   },
   "src/meta/rmaGlmm.ts": {
-   "lines": "378/381",
+   "lines": "485/486",
    "blocks": [
-    "567",
-    "625-626"
-   ],
-   "functionsNeverCalled": [
-    "625 fb"
-   ]
-  },
-  "src/meta/rmaMh.ts": {
-   "lines": "233/235",
-   "blocks": [
-    "213-214"
+    "648"
    ],
    "functionsNeverCalled": []
   },
-  "src/meta/rmaRobust.ts": {
-   "lines": "250/253",
+  "src/meta/rmaMh.ts": {
+   "lines": "299/301",
    "blocks": [
-    "193",
-    "406-407"
+    "224",
+    "227"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/meta/rmaMv.ts": {
+   "lines": "1861/1868",
+   "blocks": [
+    "760",
+    "2418-2421",
+    "2469-2470"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/meta/rmaMvProfile.ts": {
+   "lines": "209/212",
+   "blocks": [
+    "347-349"
    ],
    "functionsNeverCalled": []
   },
   "src/models/anovaSequential.ts": {
-   "lines": "206/213",
+   "lines": "208/215",
    "blocks": [
-    "92-94",
-    "277-278",
-    "355-356"
+    "95-97",
+    "284-285",
+    "372-373"
    ],
    "functionsNeverCalled": []
   },
   "src/models/aovEz.ts": {
-   "lines": "333/334",
+   "lines": "371/372",
    "blocks": [
-    "492"
+    "553"
    ],
    "functionsNeverCalled": []
   },
   "src/models/aovStrataTables.ts": {
-   "lines": "76/77",
+   "lines": "77/78",
    "blocks": [
-    "139"
+    "140"
    ],
    "functionsNeverCalled": []
   },
   "src/models/aovTables.ts": {
-   "lines": "360/367",
+   "lines": "385/391",
    "blocks": [
-    "335",
-    "341-344",
-    "492",
-    "668"
+    "358",
+    "364-367",
+    "726"
    ],
    "functionsNeverCalled": []
   },
   "src/models/bradleyterry.ts": {
-   "lines": "383/388",
+   "lines": "425/430",
    "blocks": [
-    "211-212",
-    "296-297",
-    "624"
+    "269-270",
+    "358-359",
+    "691"
    ],
    "functionsNeverCalled": []
   },
   "src/models/carAnova.ts": {
-   "lines": "104/110",
+   "lines": "108/111",
    "blocks": [
-    "92-93",
-    "98",
-    "166-168"
+    "171-173"
    ],
    "functionsNeverCalled": []
   },
   "src/models/clm.ts": {
-   "lines": "802/819",
+   "lines": "1505/1533",
    "blocks": [
-    "246-250",
-    "255-261",
-    "464",
-    "466-467",
-    "1164-1165"
+    "284-288",
+    "293-299",
+    "623",
+    "625-626",
+    "676",
+    "838-839",
+    "1014-1016",
+    "1065-1066",
+    "1550-1551",
+    "2071-2073"
    ],
-   "functionsNeverCalled": []
+   "functionsNeverCalled": [
+    "1014 blockBasis"
+   ]
   },
   "src/models/clmCore.ts": {
-   "lines": "308/310",
+   "lines": "426/428",
    "blocks": [
-    "121-122"
+    "123-124"
    ],
    "functionsNeverCalled": []
   },
   "src/models/clmm.ts": {
-   "lines": "572/584",
+   "lines": "831/839",
    "blocks": [
-    "508-511",
-    "590-591",
-    "919-920",
-    "934-935",
-    "1006",
-    "1010"
+    "807-808",
+    "895",
+    "902",
+    "1011-1012",
+    "1342",
+    "1346"
    ],
    "functionsNeverCalled": []
   },
   "src/models/clogit.ts": {
-   "lines": "163/168",
+   "lines": "210/215",
    "blocks": [
-    "186-187",
-    "249-251"
+    "220-221",
+    "307-309"
    ],
    "functionsNeverCalled": []
   },
   "src/models/competingRisks.ts": {
-   "lines": "555/560",
+   "lines": "636/643",
    "blocks": [
-    "588-589",
-    "605-606",
-    "694"
+    "637-638",
+    "654-655",
+    "763",
+    "863-864"
    ],
    "functionsNeverCalled": []
   },
   "src/models/coxme.ts": {
-   "lines": "717/823",
+   "lines": "931/959",
    "blocks": [
-    "273-276",
-    "280-281",
-    "288",
-    "300",
-    "316-323",
-    "331-332",
-    "405-406",
-    "472",
-    "630-654",
-    "657-674",
-    "676-696",
-    "796-807",
-    "817-820",
-    "975-979"
+    "326-327",
+    "334",
+    "346",
+    "362-369",
+    "377-378",
+    "455-456",
+    "534",
+    "758-763",
+    "1109-1113"
    ],
    "functionsNeverCalled": [
-    "243 SYNTAX",
-    "317 key",
-    "320 key",
-    "656 uToB",
-    "675 sparseSlopeFactor"
+    "289 SYNTAX",
+    "363 key",
+    "366 key"
    ]
   },
   "src/models/coxph.ts": {
-   "lines": "1116/1121",
+   "lines": "1426/1441",
    "blocks": [
-    "1086-1087",
-    "1231-1233"
+    "561-562",
+    "1423-1424",
+    "1878-1885",
+    "1952-1954"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/models/coxphResidualsMore.ts": {
+   "lines": "162/165",
+   "blocks": [
+    "35-37"
    ],
    "functionsNeverCalled": []
   },
   "src/models/coxZph.ts": {
-   "lines": "393/406",
+   "lines": "436/447",
    "blocks": [
-    "154-155",
-    "182-183",
-    "336-337",
+    "193-194",
     "364-365",
-    "377-379",
-    "440-441"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/models/ddLeastSquares.ts": {
-   "lines": "59/62",
-   "blocks": [
-    "67-69"
+    "392-393",
+    "405-407",
+    "488-489"
    ],
    "functionsNeverCalled": []
   },
@@ -1183,48 +1257,46 @@
    ]
   },
   "src/models/emmeans.ts": {
-   "lines": "1553/1562",
+   "lines": "1841/1847",
    "blocks": [
-    "922",
-    "1533-1534",
-    "1702-1704",
-    "1711",
-    "1876",
-    "2264"
+    "2077-2079",
+    "2086",
+    "2267",
+    "2732"
    ],
    "functionsNeverCalled": [
-    "1753 d2",
-    "1753 d3"
+    "758 d2",
+    "758 d3"
    ]
   },
   "src/models/emmGrid.ts": {
-   "lines": "971/1001",
+   "lines": "1077/1107",
    "blocks": [
-    "152",
-    "375-376",
-    "388-390",
-    "404-405",
-    "1002",
-    "1427-1448"
+    "169",
+    "370",
+    "388-389",
+    "413-415",
+    "429-430",
+    "1621-1642"
    ],
    "functionsNeverCalled": [
-    "264 rowsOf",
-    "390 linkinv",
-    "390 muEta",
-    "401 d2",
-    "401 d3",
-    "403 d2",
-    "403 d3",
-    "462 LINK_DERIVATIVES.cauchit",
-    "462 LINK_DERIVATIVES.cauchit",
-    "468 LINK_DERIVATIVES.1/mu^2",
-    "468 LINK_DERIVATIVES.1/mu^2",
-    "469 LINK_DERIVATIVES.sqrt",
-    "469 LINK_DERIVATIVES.sqrt",
-    "1433 linkinv",
-    "1434 muEta",
-    "1436 d2",
-    "1441 d3"
+    "314 rowsOf",
+    "415 linkinv",
+    "415 muEta",
+    "426 d2",
+    "426 d3",
+    "428 d2",
+    "428 d3",
+    "487 LINK_DERIVATIVES.cauchit",
+    "487 LINK_DERIVATIVES.cauchit",
+    "493 LINK_DERIVATIVES.1/mu^2",
+    "493 LINK_DERIVATIVES.1/mu^2",
+    "494 LINK_DERIVATIVES.sqrt",
+    "494 LINK_DERIVATIVES.sqrt",
+    "1627 linkinv",
+    "1628 muEta",
+    "1630 d2",
+    "1635 d3"
    ]
   },
   "src/models/emmLinalg.ts": {
@@ -1238,27 +1310,27 @@
    ]
   },
   "src/models/emmOrdinal.ts": {
-   "lines": "291/291",
+   "lines": "315/315",
    "blocks": [],
    "functionsNeverCalled": [
-    "148 zetaAt",
-    "178 zetaAt"
+    "179 zetaAt",
+    "226 zetaAt"
    ]
   },
   "src/models/emmRma.ts": {
-   "lines": "21/30",
+   "lines": "26/35",
    "blocks": [
-    "47-55"
+    "54-62"
    ],
    "functionsNeverCalled": []
   },
   "src/models/formula.ts": {
-   "lines": "502/518",
+   "lines": "504/518",
    "blocks": [
     "82",
     "100",
     "358-359",
-    "369-372",
+    "371-372",
     "480-483",
     "543",
     "570",
@@ -1267,97 +1339,98 @@
    "functionsNeverCalled": []
   },
   "src/models/formulaExpr.ts": {
-   "lines": "712/757",
+   "lines": "770/798",
    "blocks": [
-    "59-61",
-    "135",
-    "269",
-    "280-284",
-    "292-293",
-    "308",
-    "311",
-    "324-327",
-    "345",
-    "362-364",
-    "393",
-    "520-521",
-    "710-728",
-    "802-804"
+    "67-69",
+    "144",
+    "289",
+    "332-334",
+    "342-343",
+    "363",
+    "379-382",
+    "400",
+    "417-419",
+    "448",
+    "571-572",
+    "576-577",
+    "784",
+    "861-863"
    ],
    "functionsNeverCalled": [
-    "324 s",
-    "361 f",
-    "713 rec"
+    "379 s",
+    "416 f"
    ]
   },
   "src/models/formulaPredict.ts": {
-   "lines": "72/74",
+   "lines": "154/168",
    "blocks": [
-    "101-102"
+    "117-118",
+    "194-195",
+    "238-247"
    ],
-   "functionsNeverCalled": []
+   "functionsNeverCalled": [
+    "238 termVariables"
+   ]
   },
   "src/models/frailty.ts": {
-   "lines": "399/416",
+   "lines": "453/470",
    "blocks": [
-    "67-70",
-    "77-78",
-    "99-101",
-    "200-204",
-    "549-551"
+    "71-74",
+    "81-82",
+    "103-105",
+    "204-208",
+    "611-613"
    ],
    "functionsNeverCalled": []
   },
   "src/models/gee.ts": {
-   "lines": "653/675",
+   "lines": "725/742",
    "blocks": [
-    "497",
-    "796-797",
-    "843-844",
-    "956-961",
-    "963-964",
-    "1013-1014",
-    "1018-1019",
-    "1028-1031",
-    "1062"
+    "511",
+    "835-836",
+    "884-885",
+    "1063-1064",
+    "1122-1123",
+    "1130-1131",
+    "1140-1143",
+    "1187-1188"
    ],
    "functionsNeverCalled": []
   },
   "src/models/glm.ts": {
-   "lines": "852/858",
+   "lines": "939/943",
    "blocks": [
-    "468-471",
-    "1271-1272"
+    "504-507"
    ],
    "functionsNeverCalled": []
   },
   "src/models/glmConfint.ts": {
-   "lines": "204/207",
+   "lines": "256/259",
    "blocks": [
-    "275-277"
+    "364-366"
    ],
    "functionsNeverCalled": []
   },
   "src/models/glmer.ts": {
-   "lines": "431/441",
+   "lines": "723/733",
    "blocks": [
-    "355-360",
-    "514-515",
-    "547-548"
+    "414-419",
+    "614-615",
+    "782-783"
    ],
    "functionsNeverCalled": []
   },
   "src/models/glmerAnova.ts": {
-   "lines": "112/114",
+   "lines": "114/116",
    "blocks": [
-    "207-208"
+    "216-217"
    ],
    "functionsNeverCalled": []
   },
   "src/models/glmerFamily.ts": {
    "lines": "183/185",
    "blocks": [
-    "284-285"
+    "286-287"
    ],
    "functionsNeverCalled": []
   },
@@ -1371,229 +1444,231 @@
    "functionsNeverCalled": []
   },
   "src/models/glmNb.ts": {
-   "lines": "439/444",
+   "lines": "463/470",
    "blocks": [
-    "351-353",
-    "753-754"
+    "357-359",
+    "799-800",
+    "807-808"
    ],
    "functionsNeverCalled": []
   },
   "src/models/glmnet.ts": {
-   "lines": "1019/1044",
+   "lines": "1109/1126",
    "blocks": [
-    "938-944",
-    "1116-1120",
-    "1207-1209",
-    "1295-1297",
-    "1376-1380",
-    "1430-1431"
+    "999-1005",
+    "1352-1354",
+    "1448-1450",
+    "1547-1548",
+    "1609-1610"
    ],
    "functionsNeverCalled": []
   },
   "src/models/influenceMeasures.ts": {
-   "lines": "258/264",
+   "lines": "261/267",
    "blocks": [
-    "279-281",
-    "488-490"
+    "287-289",
+    "502-504"
    ],
    "functionsNeverCalled": [
-    "279 lmInfluenceRows",
-    "488 glmInfluenceRows"
+    "287 lmInfluenceRows",
+    "502 glmInfluenceRows"
+   ]
+  },
+  "src/models/kenwardRoger.ts": {
+   "lines": "225/225",
+   "blocks": [],
+   "functionsNeverCalled": [
+    "136 fScaling"
    ]
   },
   "src/models/lm.ts": {
-   "lines": "405/406",
+   "lines": "413/414",
    "blocks": [
-    "772"
+    "806"
    ],
    "functionsNeverCalled": []
   },
   "src/models/lmer.ts": {
-   "lines": "280/284",
+   "lines": "537/539",
    "blocks": [
-    "337-338",
-    "587-588"
+    "742-743"
    ],
    "functionsNeverCalled": []
   },
   "src/models/lmerAnova.ts": {
-   "lines": "177/182",
+   "lines": "198/200",
    "blocks": [
-    "122-123",
-    "146-148"
+    "132-133"
    ],
    "functionsNeverCalled": []
   },
-  "src/models/loglin.ts": {
-   "lines": "219/232",
+  "src/models/metaAnalysis.ts": {
+   "lines": "1521/1562",
    "blocks": [
-    "41-53"
+    "366-368",
+    "378",
+    "462-469",
+    "530-531",
+    "722-723",
+    "930",
+    "979",
+    "1024",
+    "1039",
+    "1058-1060",
+    "1069",
+    "1071",
+    "1094",
+    "1119",
+    "1406",
+    "1429",
+    "1510-1512",
+    "1707-1708",
+    "1751",
+    "2062-2064",
+    "2068-2069",
+    "2128"
    ],
    "functionsNeverCalled": [
-    "46 walk"
+    "461 tA"
    ]
   },
-  "src/models/metaAnalysis.ts": {
-   "lines": "1213/1247",
+  "src/models/mixedBasis.ts": {
+   "lines": "191/195",
    "blocks": [
-    "322-324",
-    "334",
-    "371-378",
-    "426-427",
-    "615-616",
-    "767",
-    "792-794",
-    "803",
-    "805",
-    "816-818",
-    "828",
-    "839",
-    "1103",
-    "1126",
-    "1306",
-    "1369-1370",
-    "1413",
-    "1698"
+    "191-194"
    ],
    "functionsNeverCalled": [
-    "370 tA"
+    "190 fixedCovarianceOnBasis"
    ]
   },
   "src/models/mixedBoot.ts": {
-   "lines": "172/182",
+   "lines": "205/215",
    "blocks": [
-    "113-116",
-    "125",
-    "132-133",
-    "321-323"
+    "125-128",
+    "137",
+    "152-153",
+    "380-382"
    ],
    "functionsNeverCalled": [
-    "112 fresh"
+    "124 fresh"
    ]
   },
   "src/models/mixedConfint.ts": {
-   "lines": "642/669",
+   "lines": "469/471",
    "blocks": [
-    "151-152",
-    "318-319",
-    "322",
-    "395-396",
-    "445-448",
-    "802-817"
+    "197-198"
    ],
-   "functionsNeverCalled": [
-    "803 at"
-   ]
+   "functionsNeverCalled": []
   },
   "src/models/mixedDeviance.ts": {
-   "lines": "798/803",
+   "lines": "813/818",
    "blocks": [
-    "688-689",
-    "1073-1075"
+    "705-706",
+    "1107-1109"
    ],
    "functionsNeverCalled": []
   },
-  "src/models/mixedMinimiser.ts": {
-   "lines": "343/347",
+  "src/models/mixedGlobal.ts": {
+   "lines": "375/381",
    "blocks": [
-    "475-478"
+    "411-414",
+    "545-546"
    ],
    "functionsNeverCalled": []
   },
-  "src/models/mixedPredict.ts": {
-   "lines": "440/442",
+  "src/models/mixedProfile.ts": {
+   "lines": "266/267",
    "blocks": [
-    "566-567"
+    "356"
    ],
-   "functionsNeverCalled": []
+   "functionsNeverCalled": [
+    "52 beside"
+   ]
   },
   "src/models/mixedSimulate.ts": {
-   "lines": "363/365",
+   "lines": "381/383",
    "blocks": [
-    "279",
-    "495"
+    "270",
+    "526"
    ],
    "functionsNeverCalled": []
   },
   "src/models/mixedStructure.ts": {
-   "lines": "291/292",
+   "lines": "340/341",
    "blocks": [
-    "300"
+    "400"
    ],
    "functionsNeverCalled": []
   },
   "src/models/mle.ts": {
-   "lines": "181/183",
+   "lines": "200/202",
    "blocks": [
-    "134-135"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/models/modelFrame.ts": {
-   "lines": "117/120",
-   "blocks": [
-    "77-79"
+    "138-139"
    ],
    "functionsNeverCalled": []
   },
   "src/models/modelMatrix.ts": {
-   "lines": "236/241",
+   "lines": "285/290",
    "blocks": [
-    "148-149",
-    "245-247"
+    "167-168",
+    "304-306"
    ],
    "functionsNeverCalled": []
   },
   "src/models/naAction.ts": {
-   "lines": "95/105",
+   "lines": "119/133",
    "blocks": [
-    "120",
-    "146-149",
-    "215",
-    "247-250"
+    "138",
+    "148-150",
+    "196-199",
+    "239",
+    "267",
+    "299-302"
    ],
    "functionsNeverCalled": [
-    "146 recordNaActionMask",
-    "226 padRows",
-    "229 padRowArrays",
-    "247 naPrintCount"
+    "196 recordNaActionMask",
+    "278 padRows",
+    "281 padRowArrays",
+    "299 naPrintCount"
    ]
   },
   "src/models/naFail.ts": {
-   "lines": "43/45",
+   "lines": "81/83",
    "blocks": [
-    "42-43"
+    "43-44"
    ],
    "functionsNeverCalled": []
   },
   "src/models/nls.ts": {
-   "lines": "799/818",
+   "lines": "1073/1092",
    "blocks": [
-    "263",
-    "435",
-    "651-652",
-    "671-672",
-    "758-759",
-    "968-969",
-    "1067-1068",
-    "1093-1095",
-    "1142-1143",
-    "1185-1186"
+    "310",
+    "482",
+    "622-623",
+    "825-826",
+    "845-846",
+    "934-935",
+    "1118-1119",
+    "1217-1218",
+    "1396",
+    "1519-1520",
+    "1563-1564"
    ],
    "functionsNeverCalled": []
   },
   "src/models/nlsFormula.ts": {
-   "lines": "221/246",
+   "lines": "236/255",
    "blocks": [
-    "95",
-    "167",
-    "193-194",
-    "196-202",
-    "209",
-    "225-226",
-    "246-247",
-    "249-256",
-    "263"
+    "96",
+    "168",
+    "194-195",
+    "197",
+    "200-203",
+    "210",
+    "247-248",
+    "250-251",
+    "254-257",
+    "264"
    ],
    "functionsNeverCalled": []
   },
@@ -1607,297 +1682,268 @@
    ]
   },
   "src/models/polr.ts": {
-   "lines": "845/858",
+   "lines": "963/976",
    "blocks": [
-    "689-690",
-    "899",
-    "941-942",
-    "1063-1064",
-    "1097-1098",
-    "1306-1307",
-    "1318-1319"
+    "992",
+    "1030-1031",
+    "1180",
+    "1226-1227",
+    "1260-1261",
+    "1328",
+    "1475-1476",
+    "1487-1488"
    ],
    "functionsNeverCalled": []
   },
   "src/models/rlm.ts": {
-   "lines": "616/627",
+   "lines": "656/666",
    "blocks": [
-    "344",
-    "617-618",
-    "634-635",
-    "678-679",
-    "716-717",
-    "837",
-    "941"
+    "358",
+    "650-651",
+    "667-668",
+    "711-712",
+    "749-750",
+    "1001"
    ],
    "functionsNeverCalled": []
   },
   "src/models/rmst2.ts": {
-   "lines": "375/382",
+   "lines": "395/398",
    "blocks": [
-    "387-389",
-    "447-450"
+    "419-421"
    ],
    "functionsNeverCalled": []
   },
   "src/models/rq.ts": {
-   "lines": "976/996",
+   "lines": "1334/1348",
    "blocks": [
-    "192-193",
-    "651",
-    "689-690",
-    "778-779",
-    "936",
-    "977-983",
-    "1291-1292",
-    "1294-1295",
-    "1298-1299"
+    "337-339",
+    "751",
+    "904-905",
+    "1078",
+    "1646",
+    "1756-1757",
+    "1762-1763",
+    "1775-1776"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/models/rqPolish.ts": {
+   "lines": "340/351",
+   "blocks": [
+    "148",
+    "201",
+    "246-255"
    ],
    "functionsNeverCalled": []
   },
   "src/models/selfStart.ts": {
-   "lines": "160/162",
+   "lines": "203/205",
    "blocks": [
-    "289-290"
+    "386-387"
    ],
    "functionsNeverCalled": []
   },
   "src/models/splines.ts": {
-   "lines": "336/337",
+   "lines": "391/392",
    "blocks": [
-    "44"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/models/step.ts": {
-   "lines": "399/400",
-   "blocks": [
-    "253"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/models/survfitCoxph.ts": {
-   "lines": "178/180",
-   "blocks": [
-    "166-167"
+    "48"
    ],
    "functionsNeverCalled": []
   },
   "src/models/survival.ts": {
-   "lines": "454/460",
+   "lines": "604/610",
    "blocks": [
-    "361-363",
-    "499",
-    "542-543"
+    "417-419",
+    "592",
+    "641-642"
    ],
    "functionsNeverCalled": []
   },
   "src/models/survivalFormula.ts": {
-   "lines": "311/338",
+   "lines": "366/389",
    "blocks": [
-    "32-35",
-    "42-43",
-    "63",
-    "90-94",
-    "107-111",
-    "115-116",
-    "162-165",
-    "185-186",
-    "324-325"
+    "36-39",
+    "46-47",
+    "67",
+    "100-104",
+    "117-121",
+    "125-126",
+    "204-205",
+    "375-376"
    ],
    "functionsNeverCalled": []
   },
   "src/models/survreg.ts": {
-   "lines": "1218/1254",
+   "lines": "1427/1447",
    "blocks": [
-    "306-308",
-    "927",
-    "1083",
-    "1085",
-    "1160-1162",
-    "1168-1173",
-    "1176-1178",
-    "1193-1195",
-    "1206-1208",
-    "1224-1227",
-    "1250",
-    "1509",
-    "1533",
-    "1535",
-    "1538",
-    "1620",
-    "1665-1666"
+    "359-361",
+    "1061",
+    "1267",
+    "1285",
+    "1338",
+    "1340",
+    "1415-1417",
+    "1428-1430",
+    "1475",
+    "1799",
+    "1824",
+    "1826",
+    "1984-1985"
    ],
    "functionsNeverCalled": []
   },
   "src/models/survSplit.ts": {
-   "lines": "261/266",
+   "lines": "297/304",
    "blocks": [
-    "109",
-    "133-135",
-    "396"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/models/svyglm.ts": {
-   "lines": "71/72",
-   "blocks": [
-    "128"
+    "133",
+    "157-159",
+    "180-181",
+    "460"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/ca.ts": {
-   "lines": "355/358",
+   "lines": "368/369",
    "blocks": [
-    "136",
-    "145",
-    "463"
+    "139"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/cancor.ts": {
-   "lines": "112/119",
+   "lines": "117/124",
    "blocks": [
-    "168-174"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/multivariate/cmdscale.ts": {
-   "lines": "139/141",
-   "blocks": [
-    "56-57"
+    "174-180"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/dist.ts": {
-   "lines": "159/166",
+   "lines": "168/174",
    "blocks": [
-    "92",
-    "100",
-    "167-171"
+    "110",
+    "177-181"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/hclust.ts": {
-   "lines": "187/188",
+   "lines": "192/193",
    "blocks": [
-    "67"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/multivariate/isoMDS.ts": {
-   "lines": "284/292",
-   "blocks": [
-    "66-70",
-    "72-73",
-    "319"
+    "69"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/kmeans.ts": {
-   "lines": "269/277",
+   "lines": "284/285",
    "blocks": [
-    "84-91"
+    "98"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/lda.ts": {
-   "lines": "296/300",
+   "lines": "374/384",
    "blocks": [
-    "245-248"
+    "286-289",
+    "394-395",
+    "427-430"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/manova.ts": {
-   "lines": "234/244",
+   "lines": "247/252",
    "blocks": [
-    "150-159"
+    "165-169"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/multivariate/mjca.ts": {
+   "lines": "318/319",
+   "blocks": [
+    "260"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/naiveBayes.ts": {
-   "lines": "167/176",
+   "lines": "230/232",
    "blocks": [
-    "160-164",
-    "240-241",
-    "271-272"
+    "366-367"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/sammon.ts": {
-   "lines": "231/249",
+   "lines": "241/243",
    "blocks": [
-    "96-108",
-    "111",
-    "132",
-    "140",
-    "252",
-    "291"
+    "251",
+    "290"
    ],
    "functionsNeverCalled": []
   },
   "src/multivariate/silhouette.ts": {
-   "lines": "61/63",
+   "lines": "63/65",
    "blocks": [
-    "61-62"
+    "64-65"
    ],
    "functionsNeverCalled": []
   },
   "src/numerics/interp.ts": {
-   "lines": "723/725",
+   "lines": "793/794",
    "blocks": [
-    "51-52"
+    "558"
    ],
    "functionsNeverCalled": []
   },
   "src/optim/lbfgsb.ts": {
-   "lines": "1018/1037",
+   "lines": "1022/1041",
    "blocks": [
     "77-82",
     "94-99",
     "190",
-    "1067-1069",
-    "1082-1084"
+    "1072-1074",
+    "1087-1089"
    ],
    "functionsNeverCalled": []
   },
   "src/optim/nlm.ts": {
-   "lines": "154/157",
+   "lines": "199/202",
    "blocks": [
-    "113-115"
+    "134-136"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/optim/nlminb.ts": {
+   "lines": "372/376",
+   "blocks": [
+    "390-391",
+    "473-474"
    ],
    "functionsNeverCalled": []
   },
   "src/optim/optim.ts": {
-   "lines": "559/562",
+   "lines": "582/585",
    "blocks": [
-    "301-303"
+    "303-305"
    ],
    "functionsNeverCalled": []
   },
   "src/plot/emmeans.ts": {
-   "lines": "192/194",
+   "lines": "220/222",
    "blocks": [
-    "361-362"
+    "390-391"
    ],
    "functionsNeverCalled": [
-    "359 round4"
+    "388 round4"
    ]
   },
   "src/plot/meta.ts": {
-   "lines": "434/446",
+   "lines": "488/491",
    "blocks": [
-    "674",
-    "676-677",
-    "694-695",
-    "747-758"
+    "640-642"
    ],
    "functionsNeverCalled": []
   },
   "src/plot/ordinal.ts": {
-   "lines": "82/83",
+   "lines": "88/89",
    "blocks": [
-    "134"
+    "142"
    ],
    "functionsNeverCalled": []
   },
@@ -1908,31 +1954,17 @@
    ],
    "functionsNeverCalled": []
   },
-  "src/random/beta.ts": {
-   "lines": "114/118",
-   "blocks": [
-    "122-125"
-   ],
-   "functionsNeverCalled": []
-  },
   "src/random/binomial.ts": {
-   "lines": "173/177",
+   "lines": "181/185",
    "blocks": [
-    "225-228"
+    "237-240"
    ],
    "functionsNeverCalled": []
   },
   "src/random/common.ts": {
-   "lines": "23/26",
+   "lines": "52/55",
    "blocks": [
     "19-21"
-   ],
-   "functionsNeverCalled": []
-  },
-  "src/random/hyper.ts": {
-   "lines": "185/186",
-   "blocks": [
-    "106"
    ],
    "functionsNeverCalled": []
   },
@@ -1946,64 +1978,76 @@
    ]
   },
   "src/random/mvrnorm.ts": {
-   "lines": "126/130",
+   "lines": "132/136",
    "blocks": [
-    "44",
-    "48-49",
-    "129"
+    "46",
+    "50-51",
+    "131"
    ],
    "functionsNeverCalled": []
   },
   "src/random/poisson.ts": {
-   "lines": "154/156",
+   "lines": "168/170",
    "blocks": [
-    "74-75"
+    "77-78"
    ],
    "functionsNeverCalled": []
   },
   "src/random/r2dtable.ts": {
-   "lines": "105/107",
+   "lines": "109/111",
    "blocks": [
-    "100-101"
+    "102-103"
    ],
    "functionsNeverCalled": []
   },
   "src/random/sample.ts": {
-   "lines": "210/217",
+   "lines": "223/230",
    "blocks": [
-    "179-183",
-    "307-308"
+    "191-195",
+    "326-327"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/smoothing/loess.ts": {
+   "lines": "726/728",
+   "blocks": [
+    "256",
+    "491"
    ],
    "functionsNeverCalled": []
   },
   "src/special/besselIK.ts": {
-   "lines": "307/309",
+   "lines": "319/321",
    "blocks": [
-    "164-165"
+    "167-168"
+   ],
+   "functionsNeverCalled": []
+  },
+  "src/special/besselJY.ts": {
+   "lines": "471/478",
+   "blocks": [
+    "432-438"
    ],
    "functionsNeverCalled": []
   },
   "src/special/beta.ts": {
-   "lines": "80/103",
+   "lines": "85/108",
    "blocks": [
-    "14-22",
-    "63-65",
-    "68-76",
-    "125-126"
+    "16-24",
+    "67-69",
+    "72-80",
+    "131-132"
    ],
    "functionsNeverCalled": [
-    "14 lbetaAsymp"
+    "16 lbetaAsymp"
    ]
   },
   "src/special/dd.ts": {
-   "lines": "694/701",
+   "lines": "697/701",
    "blocks": [
-    "19-21",
     "487-490"
    ],
-   "functionsNeverCalled": [
-    "19 setDoubleDouble"
-   ]
+   "functionsNeverCalled": []
   },
   "src/special/igam.ts": {
    "lines": "398/411",
@@ -2044,45 +2088,58 @@
    ]
   },
   "src/timeseries/acf.ts": {
-   "lines": "252/259",
+   "lines": "260/267",
    "blocks": [
-    "146-148",
-    "257-260"
+    "148-150",
+    "259-262"
    ],
    "functionsNeverCalled": []
   },
-  "src/timeseries/ets.ts": {
-   "lines": "535/540",
+  "src/timeseries/arima.ts": {
+   "lines": "995/1006",
    "blocks": [
-    "294",
-    "787-790"
+    "1303-1308",
+    "1400-1404"
+   ],
+   "functionsNeverCalled": [
+    "1400 mapForward"
+   ]
+  },
+  "src/timeseries/ets.ts": {
+   "lines": "566/567",
+   "blocks": [
+    "306"
    ],
    "functionsNeverCalled": []
   },
   "src/timeseries/forecastArima.ts": {
-   "lines": "233/236",
+   "lines": "301/310",
    "blocks": [
-    "362",
-    "376",
-    "392"
+    "330-331",
+    "333-334",
+    "341-342",
+    "506",
+    "520",
+    "536"
    ],
    "functionsNeverCalled": []
   },
   "src/timeseries/forecastDispatch.ts": {
-   "lines": "93/94",
+   "lines": "112/114",
    "blocks": [
-    "197"
+    "192",
+    "271"
    ],
    "functionsNeverCalled": []
   },
   "src/timeseries/forecastUtils.ts": {
-   "lines": "400/403",
+   "lines": "459/462",
    "blocks": [
-    "468",
-    "616-617"
+    "658",
+    "824-825"
    ],
    "functionsNeverCalled": [
-    "468 armaCoefficients"
+    "658 armaCoefficients"
    ]
   }
  }
