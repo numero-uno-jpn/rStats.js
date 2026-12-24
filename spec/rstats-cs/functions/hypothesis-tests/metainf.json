@@ -1133,7 +1133,7 @@
     "controls": [
       {
         "argument": "m",
-        "widget": "object-editor",
+        "widget": "model-result-picker",
         "order": 1,
         "label": "Meta-analysis result",
         "help": "Meta-analysis result to analyze by leaving out one study at a time.",
@@ -1142,7 +1142,7 @@
           "help": "tsdoc",
           "label": "llm",
           "order": "scaffold",
-          "widget": "scaffold"
+          "widget": "human"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
       },
