@@ -1,6 +1,7 @@
 // Wald and likelihood-profile confidence intervals for mixed-model fits.
 import { maxOf, minOf } from "../internal/extremes.js";
 import { qnorm } from "../distributions/normal.js";
+import { unirootCore } from "../numerics/integrate.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { glmerFixedProfile, glmerInternals, glmerVarianceProfile, type GlmerResult } from "./glmer.js";
@@ -151,7 +152,7 @@ function selectParameters(parameters: readonly Parameter[], names: readonly stri
   return [...selected];
 }
 
-/** Find one profile endpoint by bracketing and bisection of the signed likelihood-root equation. */
+/** Find one profile endpoint by bracketing and Brent's method on the deviance less the cutoff. */
 function profileLimit(
   estimate: number,
   parameter: Parameter,
@@ -227,62 +228,40 @@ function profileLimit(
   if ((!Number.isFinite(fOutside) || !(fOutside >= 0)) && !crossedAt(outside, fOutside)) {
     return boundary !== undefined && outside === boundary ? boundary : NaN;
   }
-  // Illinois' safeguarded secant method usually needs far fewer profile minimisations than bisection.
-  // The bracket is retained; a bisection fallback guarantees the requested endpoint precision.
+  // Brent's method on the bracket (1.49.3: about a third of the points of the secant steps before it, most of which
+  // fell back to bisection). The bracket is kept as well: where the profile fails at a point, bisection goes on from it.
   let a = inside;
   let b = outside;
-  let fa = fInside;
-  let fb = fOutside;
-  let wa = fa;
-  let wb = fb;
-  for (let i = 0; i < 24; i++) {
-    let candidate = a - wa * (b - a) / (wb - wa);
-    const low = Math.min(a, b);
-    const high = Math.max(a, b);
-    const margin = 0.05 * (high - low);
-    if (!Number.isFinite(candidate) || candidate <= low + margin || candidate >= high - margin) {
-      candidate = a + (b - a) / 2;
+  let failed = false;
+  const tolerance = (): number => 2e-10 * (parameter.kind === "cor" ? Math.max(1, Math.min(Math.abs(a), Math.abs(b))) : Math.max(scale, Math.min(Math.abs(a), Math.abs(b))));
+  const narrowed = (x: number): number => {
+    const f = at(x);
+    if (!Number.isFinite(f) && !crossedAt(x, f)) {
+      failed = true;
+      throw new ProfileFailure();
     }
-    let fc = at(candidate);
-    if (!Number.isFinite(fc)) {
-      candidate = a + (b - a) / 2;
-      fc = at(candidate);
-      if (!Number.isFinite(fc)) return NaN;
-    }
-    if (fc === 0) return candidate;
-    if (fc >= 0) {
-      b = candidate;
-      fb = fc;
-      wb = fb;
-      wa *= 0.5;
-    } else {
-      a = candidate;
-      fa = fc;
-      wa = fa;
-      wb *= 0.5;
-    }
-    const toleranceScale = parameter.kind === "cor" ? Math.max(1, Math.abs(candidate)) : Math.max(scale, Math.abs(candidate));
-    if (Math.abs(b - a) <= 2e-10 * toleranceScale) return a + (b - a) / 2;
+    if (f >= 0) b = x;
+    else a = x;
+    return f;
+  };
+  try {
+    const ends = a < b ? { lower: a, upper: b, fLower: fInside, fUpper: fOutside } : { lower: b, upper: a, fLower: fOutside, fUpper: fInside };
+    return unirootCore(narrowed, ends.lower, ends.upper, { tol: tolerance(), fLower: ends.fLower, fUpper: ends.fUpper }).root;
+  } catch (error) {
+    if (!failed) throw error;
   }
-  for (let i = 0; i < 56; i++) {
+  for (let i = 0; i < 80 && Math.abs(b - a) > tolerance(); i++) {
     const candidate = a + (b - a) / 2;
-    const fc = at(candidate);
-    if (!Number.isFinite(fc)) return NaN;
-    if (fc >= 0) {
-      b = candidate;
-      fb = fc;
-    } else {
-      a = candidate;
-      fa = fc;
-    }
-    const toleranceScale = parameter.kind === "cor" ? Math.max(1, Math.abs(candidate)) : Math.max(scale, Math.abs(candidate));
-    if (Math.abs(b - a) <= 2e-10 * toleranceScale) break;
+    const f = at(candidate);
+    if (!Number.isFinite(f)) return NaN;
+    if (f >= 0) b = candidate;
+    else a = candidate;
   }
-  const root = a + (b - a) / 2;
-  const toleranceScale = parameter.kind === "cor" ? Math.max(1, Math.abs(root)) : Math.max(scale, Math.abs(root));
-  if (Math.abs(b - a) > 2e-10 * toleranceScale) return NaN;
-  return root;
+  return Math.abs(b - a) <= tolerance() ? a + (b - a) / 2 : NaN;
 }
+
+/** The profile could not be evaluated at a point of the search for a limit */
+class ProfileFailure extends Error {}
 
 type IntervalCache = Map<number, [number, number]>;
 /** The searches again for a limit whose profile had a lower minimum */

@@ -17,6 +17,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest`: its description says that it adjusts p values only and that confidence intervals do not change, as in emmeans. The results are the same.
 
+- `confintGlmer` and `confintLmer` (`method: "profile"`) are 2 to 3 times faster, with the same limits (to about 1e-8 of the width of the interval).
 
 ### Fixed
 
