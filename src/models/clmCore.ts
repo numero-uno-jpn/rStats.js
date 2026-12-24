@@ -587,7 +587,8 @@ export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation
       rise += (along * along) / size;
       step.forEach((_, i) => { step[i] = step[i]! + (along / size) * e.vectors![i]![k]! * unit[i]!; });
     });
-    if (rise < 2 * Number.EPSILON * Math.max(1, Math.abs(ev.value))) { status = 0; break; }
+    // (at a value of 1e30 no step changes the likelihood in its doubles, and the maximum is elsewhere)
+    if (rise < 2 * Number.EPSILON * Math.max(1, Math.abs(ev.value))) { status = rise < 1e-3 ? 0 : 2; break; }
     let size = 1, next: ClmEvaluation | undefined, at = psi;
     for (let b = 0; b < 50; b++, size /= 2) {
       at = psi.slice();
@@ -599,7 +600,7 @@ export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation
       halvings++;
     }
     // (near the end the rounding of the likelihood hides the rise)
-    if (next === undefined) { status = rise < 1e-10 * Math.max(1, Math.abs(ev.value)) ? 0 : 2; break; }
+    if (next === undefined) { status = rise < Math.min(1e-3, 1e-10 * Math.max(1, Math.abs(ev.value))) ? 0 : 2; break; }
     psi = at;
     ev = next;
   }
