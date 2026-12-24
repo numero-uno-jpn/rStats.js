@@ -8,6 +8,7 @@ import { glm, lm } from "../src/index.js";
 import { emmeans } from "../src/entries/emmeans.js";
 import { emmPlotData } from "../src/entries/plot.js";
 import { comparisonArrows } from "../src/plot/emmeans.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fx3 = JSON.parse(readFileSync(new URL("./fixtures/emmeans135.json", import.meta.url), "utf8")).cf as Record<string, any>;
 const base = fx3.arr5.value;
@@ -117,7 +118,7 @@ describe("comparison arrows: edge cases", () => {
     for (let i = 0; i < k; i++) for (let j = 0; j < 3; j++) { y.push(Math.sin(i * 1.3) + 0.1 * j + 0.01 * i); g.push(`l${String(i).padStart(2, "0")}`); }
     const t0 = performance.now();
     const out = lengths(y, g, { comparisonAdjust: "bonferroni" });
-    expect(performance.now() - t0).toBeLessThan(5000);
+    noteTime(performance.now() - t0, 5000);
     expect(out.left.filter(Number.isFinite).length).toBe(k - 1);
   });
 });

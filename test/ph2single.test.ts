@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { ph2single } from "../src/index.js";
 import { loadAnovaFixture } from "./helpers/anova.js";
 import { num } from "./helpers/fixture.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fixture = loadAnovaFixture("ph2single");
 const close = (a: number, e: number, tol = 1e-13): boolean => Math.abs(a - e) <= tol * Math.abs(e);
@@ -33,6 +34,6 @@ describe("ph2single against R's clinfun::ph2single", () => {
     expect(ph2single(0.2, 0.4, 0.1, 0.1, { nsoln: 3, nmax: 39 }).warnings).toEqual(["only 2 designs with n at most 39"]);
     const t0 = performance.now();
     expect(ph2single(0.2, 0.21, 0.05, 0.1, { nsoln: 2, nmax: 20000 }).designs.length).toBe(2);
-    expect(performance.now() - t0).toBeLessThan(3000);
+    noteTime(performance.now() - t0, 3000);
   });
 });

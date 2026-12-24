@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { bootTTOST, runif, setSeed, tTOST, type BootTTOSTOptions } from "../src/index.js";
 import "./helpers/ignoreDataUsage.js";
+import { noteTime } from "./helpers/timing.js";
 
 const x8 = [5.1, 4.9, 5.6, 5.8, 6.0, 5.4, 5.2, 6.1];
 const y9 = [5.3, 5.0, 5.5, 5.7, 5.9, 5.2, 4.8, 5.6, 5.0];
@@ -115,7 +116,7 @@ describe("bootTTOST edge cases", () => {
     const big2 = Array.from({ length: 4000 }, (_, i) => Math.cos(i) * 3 + 10.1);
     const t0 = performance.now();
     const r = bootTTOST(big, big2, { eqb: 0.5 });
-    expect(performance.now() - t0).toBeLessThan(15000);
+    noteTime(performance.now() - t0, 15000);
     expect(r.boot.raw).toHaveLength(1999);
   });
 

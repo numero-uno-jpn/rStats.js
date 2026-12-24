@@ -10,6 +10,7 @@ import { inflateRaw } from "../../src/io/inflate.js";
 import { readXptV8 } from "../../src/io/sas-xpt-v8.js";
 import { decompressSpssZsavData } from "../../src/io/spss-compression.js";
 import { readStataDta } from "../../src/io/stata-dta.js";
+import { noteTime } from "../helpers/timing.js";
 
 const fixture = (path: string): Uint8Array => new Uint8Array(readFileSync(new URL(`../fixtures/io/${path}`, import.meta.url)));
 
@@ -176,7 +177,7 @@ describe("debug 1.44.x: the data-file readers (experiments/debug144-log.md I1-I1
     const t0 = performance.now();
     const big = readDta(format114(2 ** 32 - 1));
     expect(big.nrow).toBe(4294967295);
-    expect(performance.now() - t0).toBeLessThan(2000);
+    noteTime(performance.now() - t0, 2000);
 
     // alias variables only (format 120): columns of nobs missing values
     const alias = readStataDta(dta120Aliases(2, 3));
@@ -223,7 +224,7 @@ describe("debug 1.44.x: the data-file readers (experiments/debug144-log.md I1-I1
     for (const [tag, b] of cases) {
       const t0 = performance.now();
       const e = thrown(() => readXlsx(b));
-      expect(performance.now() - t0).toBeLessThan(1000);
+      noteTime(performance.now() - t0, 1000);
       expect(e).toBeInstanceOf(BinaryFormatSyntaxError);
       expect((e as BinaryFormatSyntaxError).code).toBe("MALFORMED_XML");
       expect((e as Error).message).toContain(`<${tag}>`);
@@ -282,7 +283,7 @@ describe("debug 1.44.x: the data-file readers (experiments/debug144-log.md I1-I1
     rec.writeInt32LE(4, p); rec.writeUInt32LE(1, p + 4); rec.writeUInt32LE(1, p + 8);
     const t0 = performance.now();
     const r = readSav(new Uint8Array(Buffer.concat([b.subarray(0, o), rec, b.subarray(o)])));
-    expect(performance.now() - t0).toBeLessThan(1200); // 1.3 s before here, several on a CI runner
+    noteTime(performance.now() - t0, 1200); // 1.3 s before here, several on a CI runner
     const labels = r.variables[0]!.valueLabels!;
     expect(labels.length).toBe(n / 2);
     expect(labels.every((l, i) => l.value === i && l.label === "B")).toBe(true);
@@ -302,7 +303,7 @@ describe("debug 1.44.x: the data-file readers (experiments/debug144-log.md I1-I1
     while (out.length % 80) out.push(enc("Z")[0]!);
     const t1 = performance.now();
     const por = readPor(new Uint8Array(out));
-    expect(performance.now() - t1).toBeLessThan(600); // 1.8 s before
+    noteTime(performance.now() - t1, 600); // 1.8 s before
     const porLabels = por.variables[0]!.valueLabels!;
     expect(porLabels.length).toBe(n / 2);
     expect(porLabels.every((l, i) => l.value === i && l.label === "B")).toBe(true);

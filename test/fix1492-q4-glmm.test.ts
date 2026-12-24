@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rmaGlmm } from "../src/meta/rmaGlmm.js";
 import { coordinatesOf, direction } from "../src/meta/conditionalMaximum.js";
 import { logDensity, logIntegrated, tableMargins, wideIntegral, type TableMargins } from "../src/meta/noncentralHypergeometric.js";
+import { noteTime } from "./helpers/timing.js";
 
 // 1.49.2, findings M1, M2, M4 and M7 of experiments/review4/round2/meta.md
 
@@ -34,7 +35,7 @@ describe("rmaGlmm CM.EL without a finite maximum", () => {
   it("is an error where the likelihood rises to its supremum at tau = Inf (M1)", () => {
     const from = performance.now();
     expect(() => rmaGlmm(rare)).toThrow(/no finite maximum/);
-    expect(performance.now() - from).toBeLessThan(3000);
+    noteTime(performance.now() - from, 3000);
     // the reason: with tau large and mu / tau = qnorm(0.6), the log-likelihood tends to 3 log 0.6 + 2 log 0.4 from below
     const T = rare.ai.map((a, i) => tableMargins(a, rare.n1i[i]! - a, rare.ci[i]!, rare.n2i[i]! - rare.ci[i]!));
     const at = (tau: number): number => T.reduce((s, t) => s + wideIntegral(t).logLik(0.2533471031357997 * tau, tau), 0);

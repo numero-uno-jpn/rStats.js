@@ -27,6 +27,7 @@ import {
 } from "../src/entries/tests.js";
 import { qchisq } from "../src/distributions/chisq.js";
 import { compareCall, type CompareOptions, type Fields, type RCall } from "./helpers/degenerate.js";
+import { noteTime } from "./helpers/timing.js";
 
 const R = JSON.parse(readFileSync(new URL("../experiments/check135-fixmeta-oracle.json", import.meta.url), "utf8")) as Record<string, RCall>;
 
@@ -229,13 +230,13 @@ describe("meta's functions (BUG-meta-9, 16 to 18, 20 to 22, 25)", () => {
     const c = CASES[1564]!;
     let t = performance.now();
     const m = metagen(c.input.TE, c.input.seTE, metaOpts(c.opts));
-    expect(performance.now() - t).toBeLessThan(1000);
+    noteTime(performance.now() - t, 1000);
     // (R's root search stops at uniroot's eps^0.25, absolute: D0668)
     expectR("metagen1564", () => metaFields(m), { tol: 1e-6, fieldTol: { "lower.tau2": 1.3e-4, "upper.tau2": 1.3e-4, "lower.tau": 1e-3, "upper.tau": 1e-3 } });
     const d = CASES[2755]!;
     t = performance.now();
     const inf = metainf(metagen(d.input.TE, d.input.seTE, { methodTau: d.input.methodTau }), camel(d.opts));
-    expect(performance.now() - t).toBeLessThan(1000);
+    noteTime(performance.now() - t, 1000);
     expectR("metainf2755", () => ({ TE: inf.TE, seTE: inf.seTE, tau2: inf.tau2, I2: inf.I2, warnings: inf.warnings }), { tol: 1e-6 });
   });
   it("the generalised Q interval of two studies is the closed form (the smallest eigenvalue, 0, left out; BUG-meta-25)", () => {

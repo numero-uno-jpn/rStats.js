@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { clm, clmConfint, type ClmOptions } from "../src/entries/regression.js";
+import { noteTime } from "./helpers/timing.js";
 
 // Review 4, round 3, robustord R1, R2, R4, R5. The model y ~ x with the same two-level h in scale and nominal: each group has
 // thresholds and a scale of its own, so as x's coefficient b goes to 0 from above the scale of a group can go to 0 with it
@@ -70,7 +71,7 @@ describe("clmConfint, the same factor in scale and nominal (R1, R4, R5)", () => 
     expect(jumps).toBeGreaterThan(2);
     expect(levels).toBeGreaterThan(4);
     expect(plain).toBeGreaterThan(20);
-    expect(own).toBeLessThan(5000);
+    noteTime(own, 5000);
     void started;
   }, 60000);
 });
@@ -83,7 +84,7 @@ describe("clmConfint, a scale covariate far from 0 (R2)", () => {
     const near = clmConfint(fitted("y ~ x", { ...d, t: year }, o));
     const t = performance.now();
     const far = clmConfint(fitted("y ~ x", { ...d, t: year.map((v) => v + 1990) }, o));
-    expect(performance.now() - t).toBeLessThan(5000);
+    noteTime(performance.now() - t, 5000);
     far.values[1]!.forEach((v, i) => expect(Math.abs(v / near.values[1]![i]! - 1)).toBeLessThan(1e-6));
     // each limit of x lies beyond that with the scale's coefficient at its own limits: exp(1990 zeta) apart
     const [lo, hi] = far.values[0]!;
