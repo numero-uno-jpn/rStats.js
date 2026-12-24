@@ -796,13 +796,13 @@ const nRho = (t: InnerTerm): number => {
   return t.struct === "ID" || t.struct === "DIAG" ? 0 : t.struct === "UN" ? (t.J * (t.J - 1)) / 2 : 1;
 };
 
-/** Dense symmetric helpers on row-major Float64Array k x k. */
-function cholesky(A: Float64Array, n: number): Float64Array | null {
+/** Dense symmetric helpers on row-major Float64Array k x k. `least`: the least pivot allowed, as a part of the diagonal element */
+function cholesky(A: Float64Array, n: number, least = 0): Float64Array | null {
   const L = new Float64Array(n * n);
   for (let j = 0; j < n; j++) {
     let s = A[j * n + j]!;
     for (let q = 0; q < j; q++) s -= L[j * n + q]! * L[j * n + q]!;
-    if (!(s > 0)) return null;
+    if (!(s > least * A[j * n + j]!)) return null;
     const d = Math.sqrt(s); L[j * n + j] = d;
     for (let i = j + 1; i < n; i++) {
       let t = A[i * n + j]!;
@@ -938,9 +938,16 @@ class MvModel {
     this.blocks = [...byRoot.values()];
     const spatial = innerTerms.flatMap((t, ti) => (SPATIAL.has(t.struct) ? [ti] : []));
     this.views = (spatial.length < 2 ? [spatial] : [spatial, spatial.slice().reverse()]).map((terms) => separate(this.blocks, y, X, V, innerTerms, terms));
+    const v = y.map((_, i) => V[i * k + i]!), mean = y.reduce((s, z) => s + z, 0) / k, spread = y.reduce((s, z) => s + (z - mean) ** 2, 0) / k;
+    this.least = spatial.length === 0 || params.every((s) => s.fixed) ? 0 : Math.min(1e-13, (1e-3 * minOf(v)) / (spread + maxOf(v))) || 0;
   }
   readonly blocks: number[][];
   private readonly views: View[];
+  /**
+   * With a spatial term: the least pivot of M as a part of its diagonal element. Where a large tau2 has a range of the size of the distances, M is
+   * singular but for the sampling variances, and with them lost the likelihood can be any number, also a very high one
+   */
+  private readonly least: number;
   /** The coordinates for the components `inner`: with two spatial terms those that take the larger variance apart first */
   private view(inner: readonly { t: number[] }[]): View {
     return this.views.length > 1 && inner[1]!.t[0]! > inner[0]!.t[0]! ? this.views[1]! : this.views[0]!;
@@ -949,7 +956,7 @@ class MvModel {
   private invert(M: Float64Array, { blocks, steps }: View): { W: Float64Array; logDet: number } | null {
     const k = this.k;
     if (blocks.length === 1 && steps.length === 0) {
-      const L = cholesky(M, k);
+      const L = cholesky(M, k, this.least);
       return L === null ? null : { W: cholInverse(L, k), logDet: logDetChol(L, k) };
     }
     const W = new Float64Array(k * k);
@@ -957,7 +964,7 @@ class MvModel {
     for (const rows of blocks) {
       const n = rows.length, B = new Float64Array(n * n);
       for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) B[a * n + b] = M[rows[a]! * k + rows[b]!]!;
-      const L = cholesky(B, n);
+      const L = cholesky(B, n, this.least);
       if (L === null) return null;
       const Wi = cholInverse(L, n);
       logDet += logDetChol(L, n);
@@ -1070,7 +1077,7 @@ class MvModel {
     const XWX = Array.from({ length: p }, () => new Array<number>(p).fill(0)), XWy = new Array<number>(p).fill(0);
     const parts: { W: Float64Array; WX: Float64Array }[] = [];
     for (let q = 0; q < blocks.length; q++) {
-      const rows = blocks[q]!, n = rows.length, L = cholesky(this.blockOf(q, c.s2, c.inner, G, view), n);
+      const rows = blocks[q]!, n = rows.length, L = cholesky(this.blockOf(q, c.s2, c.inner, G, view), n, this.least);
       if (L === null) return null;
       logDet += logDetChol(L, n);
       const W = cholInverse(L, n), WX = new Float64Array(n * p);
@@ -1144,7 +1151,7 @@ class MvModel {
     const S = new Float64Array((p + 1) * (p + 1));
     for (let q = 0; q < blocks.length; q++) {
       const rows = blocks[q]!, n = rows.length, B = this.blockOf(q, c.s2, c.inner, G, view);
-      const L = cholesky(B, n);
+      const L = cholesky(B, n, this.least);
       if (L === null) return -Infinity;
       logDet += logDetChol(L, n);
       const Z = rows.map((r) => Float64Array.from([...X[r]!, y[r]!]));
@@ -1359,6 +1366,10 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
     for (const i of peaks(values)) if ((i !== mine || values[i]! > here + 1e-5) && values[i]! > here - margin) found.push({ theta: put(points[i]!), value: values[i]! });
   };
   for (const i of variances) {
+    // (beside a long range the variance of a spatial term is larger: setLargest)
+    const { term, most } = free[i]!, range = most === undefined ? undefined : model.full(at).find((s) => s.term === term && (s.group === "rho" || s.group === "phi"))!.value;
+    const by = range === undefined ? 1 : (range / largestDistance(model.innerTerms[term]!)) ** growth(model.innerTerms[term]!);
+    if (by > 2 && by < Infinity) line(grid.map((t) => t * by), (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);
     line(grid, (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);
     if (variances.length > 1) line(grid, (t) => at.map((z, j) => (j === i ? t : variances.includes(j) ? 0 : z)));
   }
@@ -1772,9 +1783,10 @@ function scatteredStarts(model: MvModel, free: readonly ParamSpec[], innerTerms:
     const theta = free.map((s, i) => {
       const q = s.term < 0 ? 0 : freeLevels(innerTerms[s.term]!), rho = s.group === "rho" || s.group === "phi";
       if (s.term >= 0 && isPair(innerTerms[s.term]!)) {
-        // (some at the edges, where the maximum often is: a correlation at a bound, one variance of 0)
+        // (some at the edges, where the maximum often is: a correlation at a bound, one variance of 0; every third one with variances up
+        // to 150 times the spread, which a slope and an intercept that cancel can have with few estimates)
         if (rho) return s.lower + (s.upper - s.lower) * Math.min(1, Math.max(0, 1.5 * uniform() - 0.25));
-        return s.index === n % (2 * nTau(innerTerms[s.term]!)) ? 0 : total * Math.exp(4 * uniform() - 3);
+        return s.index === n % (2 * nTau(innerTerms[s.term]!)) ? 0 : total * Math.exp((n % 3 === 0 ? 8 : 4) * uniform() - 3);
       }
       if (q < 3) return rho ? from[i]! : Math.max(from[i]!, 0.1 * total) * Math.exp(4 * uniform() - 3);
       if (!rho) return total * Math.exp(4 * uniform() - 3);
@@ -2304,7 +2316,15 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   // (`same`: the accuracy of a maximum, or the rounding error of the log-likelihood where the sampling variances are tiny)
   const same = Math.max(1e-6, 1e-14 * y.reduce((s, _, i) => s + (total + vbar) / (Vk[i * k + i]! || Infinity), 0));
   if (!follow) for (const at of spatialAt) {
-    const { term } = free[at]!, t = innerTerms[term]!, tau = free.findIndex((s) => s.term === term && !isRho(s)), longest = largestDistance(t);
+    const { term } = free[at]!, t = innerTerms[term]!;
+    // (a range with which all correlations are 0, as those of SPLIN and SPSPH below the least distance: 0)
+    const r = opt.theta[at]!;
+    if (r > 0 && Array.from({ length: t.pairs.length / 4 }, (_, z) => t.dist![t.pairs[4 * z + 2]! * t.J + t.pairs[4 * z + 3]!]!).every((d) => d === 0 || spatialCorr(t.struct, d, r)[0] === -1)) {
+      const theta: number[] = opt.theta.map((z, i) => (i === at ? 0 : z)), cur = model.evaluate(theta, false);
+      if (cur !== null) opt = { ...opt, theta, cur };
+      continue;
+    }
+    const tau = free.findIndex((s) => s.term === term && !isRho(s)), longest = largestDistance(t);
     /** The fit with the range r, tau2 grown or shrunk with it, if it is as good */
     const moveTo = (r: number): boolean => {
       const by = (r / opt!.theta[at]!) ** growth(t), start = opt!.theta.map((z, j) => (j === at ? r : j === tau ? z * by : z));

@@ -354,9 +354,9 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
     // below the estimate: the bound when the profile there is still above the cut
     const end = (x: number): number => { const v = costly ? cheap(x) : -1; return v >= 0 ? v : f(x); };
     const fl = est > lower ? end(lower) : 0;
-    // (an estimate at the largest value sought is far from its limit: first down by tens to the scale of the limit)
+    // (of a spatial term the estimate can be far above its limit: first down by tens to the scale of the limit)
     let from = est, high = crit, to = lower, low = fl;
-    while (fl < 0 && est > 1e-3 * largest && to === lower && from > 1e-12 * est) {
+    while (fl < 0 && largest < Infinity && to === lower && from > 1e-24 * est) {
       const v = end(from / 10);
       if (v > 0) { from /= 10; high = v; } else { to = from / 10; low = v; }
     }
