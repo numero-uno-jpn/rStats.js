@@ -499,6 +499,40 @@
               }
             }
           }
+        },
+        "solvedFor": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "paths",
+                "emptyAs"
+              ],
+              "properties": {
+                "paths": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "emptyAs": {
+                  "enum": [
+                    "omit",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "description": "Groups of which exactly one entry is left empty and computed. An entry is one control or several left empty together; emptyAs: how it is passed (left out, or null where leaving it out means its default)."
         }
       }
     },
@@ -709,6 +743,15 @@
         },
         "arrayLike": {
           "type": "boolean"
+        },
+        "namedValues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "The string values named in a declared type that TypeScript reduces to string."
         }
       }
     },
@@ -977,6 +1020,50 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "choicesOpen": {
+          "const": true,
+          "description": "The function also takes values that are not in choices (abbreviations, numbers, objects: see the type)."
+        },
+        "valueKind": {
+          "enum": [
+            "numbers",
+            "number-or-numbers"
+          ],
+          "description": "The control holds a list of numbers, or one number or a list."
+        },
+        "indexOf": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "argument",
+            "axis",
+            "base"
+          ],
+          "properties": {
+            "argument": {
+              "type": "string",
+              "minLength": 1
+            },
+            "axis": {
+              "enum": [
+                "row",
+                "column"
+              ]
+            },
+            "base": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          "description": "The numbers are positions in another argument of the same overload: its rows or columns, counted from base."
+        },
+        "shorthand": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A string given in place of the object is the value of this control."
         }
       }
     },

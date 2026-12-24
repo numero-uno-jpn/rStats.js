@@ -827,12 +827,12 @@
         "argument": "x",
         "widget": "union-input",
         "order": 1,
-        "label": "Successes or table",
+        "label": "Successes, or table of successes and failures",
         "help": "Numbers of successes, or a table of rows `[successes, failures]`.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
-          "label": "llm",
+          "label": "human",
           "order": "scaffold",
           "widget": "scaffold"
         },

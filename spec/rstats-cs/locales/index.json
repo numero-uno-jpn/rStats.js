@@ -63,16 +63,16 @@
    "messages": 538
   },
   "multivariate": {
-   "messages": 395
+   "messages": 416
   },
   "numerics": {
    "messages": 387
   },
   "plot": {
-   "messages": 277
+   "messages": 285
   },
   "regression": {
-   "messages": 1109
+   "messages": 1154
   },
   "smoothing": {
    "messages": 314
@@ -81,7 +81,7 @@
    "messages": 96
   },
   "tests": {
-   "messages": 4556
+   "messages": 4831
   },
   "timeseries": {
    "messages": 1224

@@ -631,7 +631,7 @@
       {
         "argument": "y",
         "widget": "numeric-vector-or-options-input",
-        "label": "Second sample or options",
+        "label": "Second sample",
         "order": 2
       },
       {

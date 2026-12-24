@@ -125,6 +125,66 @@ function unionPresetWidget(shape) {
       unique.includes("numeric-vector-input")) return "vector-or-matrix-picker";
   return null;
 }
+/**
+ * The object type of an options argument: an object, an intersection of objects as one object (`ExponentialParams &
+ * DensityOptions`), or the object of a union of it and strings (pAdjust's options or method name). Otherwise the shape.
+ */
+function optionsObjectShape(shape) {
+  if (shape?.kind === "intersection") {
+    const members = (shape.members ?? []).map(optionsObjectShape);
+    if (members.length === 0 || !members.every((member) => member.kind === "object" && Array.isArray(member.properties))) return shape;
+    const properties = new Map();
+    for (const property of members.flatMap((member) => member.properties)) {
+      const known = properties.get(property.name);
+      properties.set(property.name, known ? { ...known, optional: known.optional && property.optional } : property);
+    }
+    const { members: _members, ...rest } = shape;
+    return { ...rest, kind: "object", properties: [...properties.values()] };
+  }
+  if (shape?.kind === "union") {
+    const concrete = (shape.variants ?? []).filter((variant) => !["null", "undefined", "void"].includes(variant.kind));
+    const objects = concrete.filter((variant) => variant.kind === "object" && variant.properties?.length > 0);
+    if (objects.length === 1 && concrete.length > 1 &&
+        concrete.every((variant) => variant === objects[0] || isStringShape(variant))) return objects[0];
+  }
+  return shape;
+}
+/** string, a string literal, or `string & {}` (any string, written so that the literals beside it are kept). */
+function isStringShape(shape) {
+  return shape?.kind === "string" || (shape?.kind === "intersection" &&
+    shape.members?.length === 2 && shape.members.some((member) => member.kind === "string") &&
+    shape.members.some((member) => member.kind !== "string" && !(member.properties?.length > 0)));
+}
+/**
+ * The values named in a type that also takes others (`"wilson" | "wald" | (string & {})`, `"xbar" | number`), in the
+ * order of the declaration: { values, open: true }, or null when the type names none or only them (acceptedValues).
+ */
+function namedChoices(shape) {
+  if (!shape || Array.isArray(shape.acceptedValues)) return null;
+  const literals = shape.kind === "union"
+    ? (shape.variants ?? []).filter((variant) => Object.hasOwn(variant, "literalValue")).map((variant) => variant.literalValue) : [];
+  const values = [...new Set([...(shape.namedValues ?? []), ...literals])];
+  if (!values.some((value) => typeof value === "string")) return null;
+  const others = shape.kind === "union"
+    ? shape.variants.filter((variant) => !Object.hasOwn(variant, "literalValue") && !["undefined", "void"].includes(variant.kind)) : [];
+  return { values, open: shape.kind !== "union" || others.length > 0 };
+}
+/**
+ * What a control holds when it holds numbers: "numbers" (a list of numbers) or "number-or-numbers" (one number or a
+ * list; the two can differ in meaning, as cut's breaks), else null. A matrix, or a type that also takes something
+ * else (strings, a fit), is neither.
+ */
+function numericValueKind(shape) {
+  const isNumberList = (item) => (item.kind === "array" && item.element?.kind === "number") ||
+    (item.kind === "tuple" && item.elements?.length > 0 && item.elements.every((element) => element.kind === "number"));
+  const concrete = (shape?.kind === "union" ? shape.variants ?? [] : shape ? [shape] : [])
+    .filter((variant) => !["null", "undefined", "void"].includes(variant.kind));
+  const lists = concrete.filter(isNumberList);
+  if (!lists.some((item) => item.kind === "array")) return null;
+  const numbers = concrete.filter((item) => item.kind === "number");
+  if (lists.length + numbers.length !== concrete.length) return null;
+  return numbers.length > 0 ? "number-or-numbers" : "numbers";
+}
 function suggestedWidget(shape, path = "") {
   if (!shape) return "unknown";
   const preset = shape.alias ? presetByAlias[shape.alias] : null;
@@ -140,6 +200,10 @@ function suggestedWidget(shape, path = "") {
   }
   if (shape.kind === "other" && /(^|\.)(fit|object)$/.test(path)) return "model-result-picker";
   if (Array.isArray(shape.acceptedValues) && shape.acceptedValues.length > 0) return "select";
+  // a list of numbers; one number or a list in the same place is the same thing where the result has the shape of the
+  // argument (dgeom's x), and stays a union where it is not (cut's breaks: a number of bins or the break points)
+  const valueKind = numericValueKind(shape);
+  if (valueKind === "numbers" || (valueKind === "number-or-numbers" && shape.typeParameter)) return "numeric-vector-input";
   switch (shape.kind) {
     case "number": return "number-input";
     case "boolean": return "checkbox";
@@ -538,7 +602,9 @@ function flattenControls(parameters, contractArguments, hints, context) {
   const controls = [];
   const diagnostics = [];
   const pending = new Map(); // control path -> its applicability condition, converted once every control is known
-  const visit = (path, shape, required, description, staticDefault, documentedDefault, defaultExpression, position, expandObject = false) => {
+  const visit = (path, declaredShape, required, description, staticDefault, documentedDefault, defaultExpression, position, expandObject = false) => {
+    const shape = expandObject && (declaredShape?.kind === "intersection" || !path.includes("."))
+      ? optionsObjectShape(declaredShape) : declaredShape;
     const descriptor = descriptors.get(path);
     const hint = hints.find((item) => item.argument === path) ?? null;
     const properties = Array.isArray(shape?.properties) ? shape.properties : [];
@@ -546,7 +612,10 @@ function flattenControls(parameters, contractArguments, hints, context) {
     const expandable = expandObject && shape?.kind === "object" && properties.length > 0 && !resultObject;
     const segment = path.split(".").at(-1) ?? path;
     // a contract hint is for the function (all overloads): its widget is used where it can hold the overload's type
-    const hintWidget = hint?.widget && hint.widget !== "group" ? hint.widget : undefined;
+    // (a list of numbers that the scaffold recorded with the general widget of an array or a union gets the numeric one)
+    const recorded = hint?.provenance?.widget === "scaffold" && ["array-input", "union-input"].includes(hint.widget) &&
+      suggestedWidget(shape, path) === "numeric-vector-input";
+    const hintWidget = hint?.widget && hint.widget !== "group" && !recorded ? hint.widget : undefined;
     if (hintWidget && !widgetFitsShape(hintWidget, shape)) {
       diagnostics.push({ path, code: "hint-widget-not-in-type", widget: hintWidget });
     }
@@ -610,6 +679,13 @@ function flattenControls(parameters, contractArguments, hints, context) {
         choices = hint.choices.map(describe);
       }
     }
+    // the values the presets list for a control whose type is a plain string, else those the type names among others
+    const preset = context.presets[path];
+    const named = acceptedValues ? null : namedChoices(shape);
+    if (preset?.choices && !acceptedValues) choices = preset.choices.map((value) => ({ value }));
+    else if (!choices && named) choices = named.values.map((value) => ({ value }));
+    const choicesOpen = Boolean(choices) && !acceptedValues && (named?.open ?? true);
+    const valueKind = numericValueKind(shape);
 
     // visibleWhen: the hint's interface condition and the contract's applicability condition
     const conditional = typeof descriptor?.conditional === "string" && descriptor.conditional !== ALWAYS
@@ -634,6 +710,11 @@ function flattenControls(parameters, contractArguments, hints, context) {
       ...(hint?.labelMessageId ? { labelMessageId: hint.labelMessageId } : {}),
       ...(hint?.helpMessageId ? { helpMessageId: hint.helpMessageId } : {}),
       ...(choices ? { choices } : {}),
+      ...(choicesOpen ? { choicesOpen: true } : {}),
+      ...(valueKind ? { valueKind } : {}),
+      ...(preset?.indexOf && context.parameterNames.has(preset.indexOf.argument) ? { indexOf: preset.indexOf } : {}),
+      // a name given in place of the options object is the value of this field (pAdjust(p, "BH"))
+      ...(expandable && declaredShape?.kind === "union" && preset?.shorthand ? { shorthand: preset.shorthand } : {}),
       required: descriptor?.required ?? required,
       ...(defaultSource ? { defaultValue: effectiveDefault, defaultSource } : {}),
       ...(hasDocumentedDefault ? { documentedDefaultValue: documentedDefault } : {}),
@@ -776,6 +857,25 @@ for (const [functionId, overloadMap] of Object.entries(controlExclusions)) {
   }
 }
 
+for (const section of ["controls", "solvedFor"]) {
+  for (const functionId of Object.keys(uiPresets[section] ?? {})) {
+    if (!knownFunctionIds.has(functionId)) throw new Error("UI preset (" + section + ") of an unknown function ID: " + functionId);
+  }
+}
+/**
+ * The groups of entries of which exactly one is left empty and computed (powerTTest's n, delta, sd, power and
+ * sigLevel). An entry is one control, or several that are left empty together (powerRocTest's two sizes). `emptyAs` is
+ * how an empty one is passed: left out ("omit"), or null where leaving it out means its default ("null").
+ */
+function solvedGroups(item, overloadId, controls) {
+  const known = new Set(controls.map((control) => control.path));
+  const groups = uiPresets.solvedFor?.[item.id]?.[overloadId] ?? [];
+  for (const path of groups.flat().flatMap((entry) => entry.paths)) {
+    if (!known.has(path)) throw new Error("solvedFor path not found in " + item.name + "/" + overloadId + ": " + path);
+  }
+  return groups;
+}
+
 // The contract overload of a TypeScript signature: the contract overloads with the same argument names at the same
 // positions; when several have them (overloads that differ only in types), the one with the same signature text
 // (union members in any order), else the same ID, else the one at the same index. Returns the overload and how it
@@ -835,7 +935,8 @@ const functions = [...unique.values()].sort((a, b) =>
       hints,
       { functionName: item.name, overloadId: signature.id, contractOverloadId: contractOverload?.id ?? null,
         contractOverloadIds: (contract?.overloads ?? []).map((overload) => overload.id), overloadIdMap,
-        contractNames: contractNames(contract) },
+        contractNames: contractNames(contract), presets: uiPresets.controls?.[item.id] ?? {},
+        parameterNames: new Set(signature.parameters.map((parameter) => parameter.name)) },
     );
     const excludedPaths = controlExclusions[item.id]?.[signature.id] ?? [];
     const unknownExclusions = excludedPaths.filter((path) =>
@@ -857,6 +958,10 @@ const functions = [...unique.values()].sort((a, b) =>
       ...(contractOverload?.columnRoles ? { columnRoles: contractOverload.columnRoles } : {}),
       ...(contractOverload ? { preflightConditions: (contract?.errors?.conditions ?? []).filter((condition) => condition.preflight?.overloads?.includes(contractOverload.id)).map((condition) => ({ when: condition.when, overloads: condition.preflight.overloads, expression: condition.preflight.expression, requires: condition.preflight.requires, status: condition.preflight.status, certainty: condition.preflight.certainty })) } : {}),
       controls,
+      ...(() => {
+        const groups = solvedGroups(item, signature.id, controls);
+        return groups.length > 0 ? { solvedFor: groups } : {};
+      })(),
       controlExclusions: excludedPaths,
       contractOverloadId: contractOverload?.id ?? null,
       contractMatch,

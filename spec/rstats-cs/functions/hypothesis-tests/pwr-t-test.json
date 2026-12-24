@@ -606,12 +606,12 @@
         "argument": "options.n",
         "widget": "union-input",
         "order": 1,
-        "label": "Observations",
+        "label": "Observations (per group, or pairs)",
         "help": "Number of observations (per group, or of pairs).",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
-          "label": "llm",
+          "label": "human",
           "order": "scaffold",
           "widget": "scaffold"
         },

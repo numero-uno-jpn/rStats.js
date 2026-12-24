@@ -570,12 +570,12 @@
         "argument": "rest",
         "widget": "array-input",
         "order": 2,
-        "label": "Additional fits or options",
+        "label": "Additional fits",
         "help": "More fits (likelihood-ratio tests), or the options of the one-fit table.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
-          "label": "llm",
+          "label": "human",
           "order": "scaffold",
           "widget": "scaffold"
         },

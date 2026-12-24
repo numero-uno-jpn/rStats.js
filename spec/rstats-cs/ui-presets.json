@@ -4,7 +4,9 @@
   "functionRoles": {},
   "controlExclusions": {
     "src/htest/tTest.ts#tTest::tTest": {
-      "sig-02": ["options.paired"]
+      "sig-02": [
+        "options.paired"
+      ]
     }
   },
   "typeAliases": {
@@ -23,6 +25,791 @@
     "VectorOrMatrix": {
       "commonType": "matrix",
       "widget": "vector-or-matrix-input"
+    }
+  },
+  "controls": {
+    "src/htest/agreement.ts#partialR::partialR": {
+      "i": {
+        "indexOf": {
+          "argument": "x",
+          "axis": "column",
+          "base": 0
+        }
+      },
+      "j": {
+        "indexOf": {
+          "argument": "x",
+          "axis": "column",
+          "base": 0
+        }
+      }
+    },
+    "src/smoothing/loess.ts#loess::loess": {
+      "options.parametric": {
+        "indexOf": {
+          "argument": "x",
+          "axis": "column",
+          "base": 0
+        }
+      },
+      "options.dropSquare": {
+        "indexOf": {
+          "argument": "x",
+          "axis": "column",
+          "base": 0
+        }
+      }
+    },
+    "src/multivariate/ca.ts#ca::ca": {
+      "options.suprow": {
+        "indexOf": {
+          "argument": "input",
+          "axis": "row",
+          "base": 1
+        }
+      },
+      "options.supcol": {
+        "indexOf": {
+          "argument": "input",
+          "axis": "column",
+          "base": 1
+        }
+      }
+    },
+    "src/multivariate/mjca.ts#mjca::mjca": {
+      "options.supcol": {
+        "indexOf": {
+          "argument": "input",
+          "axis": "column",
+          "base": 1
+        }
+      }
+    },
+    "src/htest/pAdjust.ts#pAdjust::pAdjust": {
+      "options": {
+        "shorthand": "options.method"
+      }
+    },
+    "src/models/glmNb.ts#glmNb::glmNb": {
+      "options.link": {
+        "choices": [
+          "log",
+          "sqrt",
+          "identity"
+        ]
+      }
+    },
+    "src/models/gee.ts#geeglm::geeglm": {
+      "options.family": {
+        "choices": [
+          "gaussian",
+          "binomial",
+          "poisson",
+          "Gamma",
+          "inverse.gaussian",
+          "quasi",
+          "quasibinomial",
+          "quasipoisson"
+        ]
+      },
+      "options.link": {
+        "choices": [
+          "identity",
+          "log",
+          "logit",
+          "probit",
+          "cloglog",
+          "cauchit",
+          "inverse",
+          "1/mu^2",
+          "sqrt"
+        ]
+      }
+    },
+    "src/models/emmeans.ts#emmeans::emmeans": {
+      "options.weights": {
+        "choices": [
+          "equal",
+          "proportional",
+          "outer",
+          "cells",
+          "flat"
+        ]
+      }
+    },
+    "src/models/emmeans.ts#emtrends::emtrends": {
+      "options.weights": {
+        "choices": [
+          "equal",
+          "proportional",
+          "outer",
+          "cells",
+          "flat"
+        ]
+      }
+    },
+    "src/models/emmeans.ts#emmTest::emmTest": {
+      "options.crossAdjust": {
+        "choices": [
+          "none",
+          "sidak",
+          "bonferroni",
+          "holm",
+          "hochberg",
+          "hommel",
+          "BH",
+          "BY",
+          "fdr"
+        ]
+      }
+    },
+    "src/models/emmeans.ts#emmSummary::emmSummary": {
+      "options.crossAdjust": {
+        "choices": [
+          "none",
+          "sidak",
+          "bonferroni",
+          "holm",
+          "hochberg",
+          "hommel",
+          "BH",
+          "BY",
+          "fdr"
+        ]
+      }
+    }
+  },
+  "solvedFor": {
+    "src/htest/power.ts#powerTTest::powerTTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.delta"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sd"
+            ],
+            "emptyAs": "null"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/power.ts#powerPropTest::powerPropTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.p1"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.p2"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/power.ts#powerAnovaTest::powerAnovaTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.groups"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.betweenVar"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.withinVar"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrTTest::pwrTTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.d"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrT2nTest::pwrT2nTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n1"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n2"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.d"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrPTest::pwrPTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.h"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwr2pTest::pwr2pTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.h"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrNormTest::pwrNormTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.d"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwr2p2nTest::pwr2p2nTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.h"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n1"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n2"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrRTest::pwrRTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.r"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrChisqTest::pwrChisqTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.w"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.N"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrAnovaTest::pwrAnovaTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.k"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.f"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/pwr.ts#pwrF2Test::pwrF2Test": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.u"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.v"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.f2"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/webPower.ts#wpCorrelation::wpCorrelation": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.r"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.alpha"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
+    },
+    "src/htest/webPower.ts#wpRmanova::wpRmanova": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.f"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/sampleSize.ts#epiSsequb::epiSsequb": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/sampleSize.ts#epiSsequc::epiSsequc": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/sampleSize.ts#epiSsninfb::epiSsninfb": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/sampleSize.ts#epiSsninfc::epiSsninfc": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/sampleSize.ts#epiSssupb::epiSssupb": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/sampleSize.ts#epiSssupc::epiSssupc": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.n"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          }
+        ]
+      ]
+    },
+    "src/htest/rocVar.ts#powerRocTest::powerRocTest": {
+      "sig-01": [
+        [
+          {
+            "paths": [
+              "options.auc"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.ncases",
+              "options.ncontrols"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.power"
+            ],
+            "emptyAs": "omit"
+          },
+          {
+            "paths": [
+              "options.sigLevel"
+            ],
+            "emptyAs": "null"
+          }
+        ]
+      ]
     }
   }
 }

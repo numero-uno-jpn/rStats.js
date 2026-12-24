@@ -366,6 +366,36 @@ function documentedDefault(rawDescription, type) {
 }
 
 /**
+ * The string values named in a declared type that also takes other values, in the order they are written: the literals
+ * of the type node and of the aliases it refers to. TypeScript itself reduces `DistMethod | string` to string, and
+ * orders the members of a union by its own IDs. Undefined when the type takes the named values only, or names none.
+ */
+function namedStringValues(typeNode, type) {
+  if (!typeNode || !type) return undefined;
+  const active = (type.flags & ts.TypeFlags.Union) !== 0
+    ? type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null)) === 0) : [type];
+  if (active.every((member) => (member.flags & ts.TypeFlags.Literal) !== 0)) return undefined;
+  const values = new Set();
+  const seen = new Set();
+  const visit = (node) => {
+    if (ts.isParenthesizedTypeNode(node)) return visit(node.type);
+    if (ts.isUnionTypeNode(node)) return node.types.forEach(visit);
+    const own = checker.getTypeFromTypeNode(node);
+    if (ts.isTypeReferenceNode(node)) {
+      for (const declaration of own.aliasSymbol?.declarations ?? checker.getSymbolAtLocation(node.typeName)?.declarations ?? []) {
+        if (!ts.isTypeAliasDeclaration(declaration) || seen.has(declaration)) continue;
+        seen.add(declaration);
+        visit(declaration.type);
+      }
+    }
+    const members = (own.flags & ts.TypeFlags.Union) !== 0 ? own.types : [own];
+    for (const member of members) if ((member.flags & ts.TypeFlags.StringLiteral) !== 0) values.add(member.value);
+  };
+  visit(typeNode);
+  return values.size > 0 ? [...values] : undefined;
+}
+
+/**
  * `memberDocs` (member name -> { text, defaults }, from the parameter's dotted @param tags and "\`member\`: text"
  * prose) documents the members of this type's own object without TSDoc of their own (through unions and
  * intersections), never those of nested objects; `defaults` false: no default is read from the text.
@@ -488,6 +518,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set(), memberDoc
       if (!declaration || !relativePath(declaration.getSourceFile().fileName).startsWith("src/") ||
           (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
+      const namedValues = namedStringValues(declaration.type, propertyType);
       const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
       const own = propertyDocumentation(property, declaration);
       const fromParameter = own ? undefined : memberDocs?.get(property.getName());
@@ -497,7 +528,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set(), memberDoc
         name: property.getName(),
         optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
         readonly: declarations.some((item) => item.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ReadonlyKeyword)),
-        type: uiTypeShape(propertyType, declaration, depth + 1, next),
+        type: { ...uiTypeShape(propertyType, declaration, depth + 1, next), ...(namedValues ? { namedValues } : {}) },
         description,
         ...(initializer.known ? { defaultValue: initializer.value } : {}),
         ...(!initializer.known && docDefault.known ? { documentedDefaultValue: docDefault.value } : {}),
@@ -569,8 +600,15 @@ for (const entry of entryPoints) {
                 })()
               : {}),
             uiType: parameterDeclaration
-              ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration,
-                0, new Set(), new Map([...proseMemberDocs(documentationFor(parameter)), ...(memberDocs.get(parameter.getName()) ?? [])]))
+              ? (() => {
+                  const parameterType = checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration);
+                  const namedValues = namedStringValues(parameterDeclaration.type, parameterType);
+                  return {
+                    ...uiTypeShape(parameterType, parameterDeclaration, 0, new Set(),
+                      new Map([...proseMemberDocs(documentationFor(parameter)), ...(memberDocs.get(parameter.getName()) ?? [])])),
+                    ...(namedValues ? { namedValues } : {}),
+                  };
+                })()
               : { kind: "unknown", text: "unknown" },
           };
         }),
