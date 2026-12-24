@@ -115,9 +115,16 @@ The [StRD](https://www.itl.nist.gov/div898/strd/) are datasets with certified re
 statistical software. The table gives the smallest log relative error (LRE: about the number of correct digits, at most
 the digits NIST certifies) over each dataset's certified values: means, standard deviations and lag-1
 autocorrelations (univariate), sums of squares, mean squares, F and R² (ANOVA), coefficients and their standard errors
-(linear and nonlinear regression). The nonlinear problems are run from NIST's first and second starting values. "0"
-means no correct digit: for a nonlinear problem, the fit did not converge from that start; for Filip, the polynomial
-of degree 10 loses a column to the rank check of the least-squares fit, in rStats.js as in R.
+(linear and nonlinear regression). The nonlinear problems are run from NIST's first
+(farther) and second (nearer) starting values. Two cells hold a word in place of a number:
+
+- **stopped**: the fit ended with an error and gave no result (not a wrong one). In R's column the reasons are: the start
+  is too far, so that the search loses its direction ("singular gradient": Nelson and Rat42 from the first start, both
+  solved from the second) or the model is not finite there; or the curve fits the data almost exactly, and R's default
+  test of convergence cannot be met ("step factor reduced below minFactor": Lanczos1 to 3). For such data R's help
+  advises `nls.control(scaleOffset = 1)`, with which R finishes the five Lanczos fits.
+- **column dropped**: Filip, a polynomial of degree 10, loses a column to the rank check of the least-squares fit, in
+  rStats.js as in R.
 
 R's column is R 4.6.2 **with its default settings** (`nls`'s relative-offset tolerance 1e-5), the way most users run
 it; R gets more digits on the nonlinear problems with a tighter tolerance. rStats.js iterates its fits to the
@@ -150,7 +157,7 @@ optimum, so it is not limited by such a tolerance.
 | linear regression | Pontius | 13.5 | 11.9 |
 | linear regression | NoInt1 | 14.7 | 14.4 |
 | linear regression | NoInt2 | 14.9 | 15.0 |
-| linear regression | Filip | 0.0 | 0.0 |
+| linear regression | Filip | column dropped | column dropped |
 | linear regression | Longley | 14.5 | 12.8 |
 | linear regression | Wampler1 | 15.0 | 9.1 |
 | linear regression | Wampler2 | 13.2 | 12.9 |
@@ -164,7 +171,7 @@ optimum, so it is not limited by such a tolerance.
 | nonlinear regression | Chwirut1 start1 | 8.6 | 5.9 |
 | nonlinear regression | Chwirut1 start2 | 10.0 | 5.9 |
 | nonlinear regression | Lanczos3 start1 | 8.6 | 5.1 |
-| nonlinear regression | Lanczos3 start2 | 8.7 | 0.0 |
+| nonlinear regression | Lanczos3 start2 | 8.7 | stopped |
 | nonlinear regression | Gauss1 start1 | 10.6 | 6.8 |
 | nonlinear regression | Gauss1 start2 | 10.6 | 6.6 |
 | nonlinear regression | Gauss2 start1 | 9.9 | 6.2 |
@@ -177,14 +184,14 @@ optimum, so it is not limited by such a tolerance.
 | nonlinear regression | Kirby2 start2 | 9.0 | 5.8 |
 | nonlinear regression | Hahn1 start1 | 10.2 | 6.1 |
 | nonlinear regression | Hahn1 start2 | 9.8 | 5.2 |
-| nonlinear regression | Nelson start1 | 8.8 | 0.0 |
+| nonlinear regression | Nelson start1 | 8.8 | stopped |
 | nonlinear regression | Nelson start2 | 8.9 | 5.3 |
-| nonlinear regression | MGH17 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH17 start1 | stopped | stopped |
 | nonlinear regression | MGH17 start2 | 9.9 | 5.2 |
-| nonlinear regression | Lanczos1 start1 | 2.9 | 0.0 |
-| nonlinear regression | Lanczos1 start2 | 2.8 | 0.0 |
-| nonlinear regression | Lanczos2 start1 | 9.0 | 0.0 |
-| nonlinear regression | Lanczos2 start2 | 8.5 | 0.0 |
+| nonlinear regression | Lanczos1 start1 | 2.9 | stopped |
+| nonlinear regression | Lanczos1 start2 | 2.8 | stopped |
+| nonlinear regression | Lanczos2 start1 | 9.0 | stopped |
+| nonlinear regression | Lanczos2 start2 | 8.5 | stopped |
 | nonlinear regression | Gauss3 start1 | 10.3 | 5.9 |
 | nonlinear regression | Gauss3 start2 | 10.5 | 5.9 |
 | nonlinear regression | Misra1c start1 | 10.5 | 6.7 |
@@ -195,19 +202,19 @@ optimum, so it is not limited by such a tolerance.
 | nonlinear regression | Roszman1 start2 | 8.7 | 5.4 |
 | nonlinear regression | ENSO start1 | 8.7 | 4.1 |
 | nonlinear regression | ENSO start2 | 8.6 | 4.0 |
-| nonlinear regression | MGH09 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH09 start1 | stopped | stopped |
 | nonlinear regression | MGH09 start2 | 8.7 | 4.9 |
 | nonlinear regression | Thurber start1 | 8.4 | 4.8 |
 | nonlinear regression | Thurber start2 | 8.3 | 4.9 |
-| nonlinear regression | BoxBOD start1 | 0.0 | 0.0 |
+| nonlinear regression | BoxBOD start1 | stopped | stopped |
 | nonlinear regression | BoxBOD start2 | 9.1 | 5.7 |
-| nonlinear regression | Rat42 start1 | 9.2 | 0.0 |
+| nonlinear regression | Rat42 start1 | 9.2 | stopped |
 | nonlinear regression | Rat42 start2 | 9.2 | 6.8 |
-| nonlinear regression | MGH10 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH10 start1 | stopped | stopped |
 | nonlinear regression | MGH10 start2 | 8.6 | 5.5 |
-| nonlinear regression | Eckerle4 start1 | 0.0 | 0.0 |
+| nonlinear regression | Eckerle4 start1 | stopped | stopped |
 | nonlinear regression | Eckerle4 start2 | 10.4 | 7.0 |
-| nonlinear regression | Rat43 start1 | 0.0 | 0.0 |
+| nonlinear regression | Rat43 start1 | stopped | stopped |
 | nonlinear regression | Rat43 start2 | 9.0 | 5.7 |
 | nonlinear regression | Bennett5 start1 | 6.8 | 4.3 |
 | nonlinear regression | Bennett5 start2 | 6.4 | 5.1 |

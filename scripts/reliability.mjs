@@ -63,7 +63,10 @@ function nistRows() {
       const d = readNist(row.group, name);
       const est = r[row.group]?.[row.name] ?? {};
       const rl = Object.keys(d.certified).map((k) => lre(est[k] ?? undefined, d.certified[k], d.digits[k]));
-      return { ...row, rMin: Math.round(10 * Math.min(...rl)) / 10 };
+      // no digit for want of a value: the fit stopped with an error, or a coefficient is not estimated (Filip)
+      const rMin = Math.round(10 * Math.min(...rl)) / 10;
+      const none = (stopped, digits) => (stopped ? "stopped" : row.group === "lls" && digits === 0 ? "dropped" : undefined);
+      return { ...row, rMin, noValue: none(row.note !== undefined, row.min), rNoValue: none("error" in est, rMin) };
     });
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -105,7 +108,9 @@ const blocks = {
   nist: (lang, rows) => {
     const head = ja(lang) ? "| 群 | データ | rStats.js | R |" : "| Group | Dataset | rStats.js | R |";
     const name = { univ: ja(lang) ? "1 変量" : "univariate", anova: ja(lang) ? "分散分析" : "ANOVA", lls: ja(lang) ? "線形回帰" : "linear regression", nls: ja(lang) ? "非線形回帰" : "nonlinear regression" };
-    return [head, "|---|---|---:|---:|", ...rows.map((r) => `| ${name[r.group]} | ${r.name} | ${r.min.toFixed(1)} | ${r.rMin.toFixed(1)} |`)].join("\n");
+    const words = ja(lang) ? { stopped: "停止", dropped: "列が落ちる" } : { stopped: "stopped", dropped: "column dropped" };
+    const cell = (digits, noValue) => words[noValue] ?? digits.toFixed(1);
+    return [head, "|---|---|---:|---:|", ...rows.map((r) => `| ${name[r.group]} | ${r.name} | ${cell(r.min, r.noValue)} | ${cell(r.rMin, r.rNoValue)} |`)].join("\n");
   },
   differences: (lang) => {
     const label = ja(lang)
