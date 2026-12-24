@@ -13,6 +13,7 @@ import { pnorm, qnorm } from "../distributions/normal.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { ldexp, ldexpAll } from "../internal/summary.js";
 import { eigen } from "../linalg/eigen.js";
+import { qr, qrResid } from "../linalg/qr.js";
 import { solve } from "../linalg/solve.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { memoizeVector } from "../internal/memoize.js";
@@ -1965,6 +1966,9 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
   const elsewhere = (problem: ClmProblem, b: number, from: readonly (readonly number[])[]): (readonly number[])[] => {
     const logistic = problem.link === "cauchit" ? aroundLogit(problem, from.map((v) => pin(v.slice(), b))) : [];
     const [first, ...others] = logistic, start = first === undefined ? [] : [first, ...likely(problem, others).slice(0, 8).map((v) => v.v)];
+    // (and maxima with most rows far out, where the thresholds and the other slopes grow with the coefficient, more or less than it)
+    const ratio = b / hat;
+    if (logistic.length > 0 && !ofScale && ratio > 1) start.push(...[1, Math.sqrt(ratio), ratio, 2 * ratio].map((c) => start0.map((v, j) => (j < scaleAt ? v * c : v))));
     if (sizesOf.pS === 0) return start;
     return start.concat(from.flatMap((psi) => {
       const zeta = psi.slice(scaleAt), without = withScale(problem, psi, zeta.map(() => 0));
@@ -2071,18 +2075,35 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
     if (!Number.isFinite(fb) || fa * fb > 0) return a;
     return a < b ? uniroot(f, a, b, { tol, fLower: fa, fUpper: fb }) : uniroot(f, b, a, { tol, fLower: fb, fUpper: fa });
   };
+  /**
+   * How far a scale coefficient is followed: until the scales of two rows are a factor of e^30 apart, by what the other
+   * scale coefficients cannot take back. The likelihood has its limit there to all its digits, and further out the thresholds have none
+   */
+  const farthest = ((): number => {
+    if (!ofScale) return Infinity;
+    const p = problemAt(hat), others = p.S.map((r) => [1, ...r.filter((_, j) => fixed === undefined || j !== t)]);
+    const own = fixed === undefined ? problemAt(hat + 1).scaleOffset.map((v, i) => v - p.scaleOffset[i]!) : p.S.map((r) => r[t]!);
+    const alone = qrResid(qr(others), own);
+    return 30 / (maxOf(alone) - minOf(alone));
+  })();
   const limit = (dir: 1 | -1, inside = hat): number => {
     const f = (b: number): number => root(b) - dir * z, beyond = (v: number): boolean => dir * v >= 0;
-    let step = Math.max(se * z, 1.25 * Math.abs(inside - hat)), lo = inside, flo = inside === hat ? -dir * z : f(inside);
-    let hi = hat + dir * step, fhi = f(hi), before = NaN, level = 0;
+    if (Math.abs(inside - hat) >= farthest) return dir * Infinity;
+    let step = Math.min(farthest, Math.max(se * z, 1.25 * Math.abs(inside - hat))), lo = inside, flo = inside === hat ? -dir * z : f(inside);
+    let hi = hat + dir * step, fhi = f(hi), before = NaN, risen = NaN, level = 0;
     for (let i = 0; i < 80 && !beyond(fhi); i++) {
-      // (a statistic that no longer changes over a wide range has levelled off; a scale of e^300 has no digits to go on with)
-      level = i > 3 && Math.abs(fhi - before) < 1e-9 * z ? level + 1 : 0;
+      // (the statistic found is at most too large: one below the level this far out is below it for ever)
+      if (step === farthest) break;
+      // (one that no longer changes over a wide range has levelled off, as has one whose rise halves each time the way doubles,
+      // what a slope adds that runs to infinity: far out, about 1e15, the rounding makes a limit of it)
+      const rise = Math.abs(fhi - before);
+      level = i > 3 && (rise < 1e-9 * z || (rise < 1e-4 * z && rise < 0.6 * risen)) ? level + 1 : 0;
       before = fhi;
-      if (level === (ofScale && step > 30 ? 1 : 3)) break;
+      risen = rise;
+      if (level === 3) break;
       const next = hat + dir * step * (i > 30 && centre !== undefined && !ofScale ? 2 ** (i - 30) : 2);
       if (!Number.isFinite(next)) break;
-      step = Math.abs(next - hat); lo = hi; flo = fhi; hi = next;
+      step = Math.min(farthest, Math.abs(next - hat)); lo = hi; flo = fhi; hi = step === farthest ? hat + dir * farthest : next;
       fhi = f(hi);
     }
     if (!beyond(fhi)) return dir * Infinity;
