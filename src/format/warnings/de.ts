@@ -59,6 +59,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.r-not-in-random": "'R' wurde angegeben, aber die Listennamen sind nicht in 'random' enthalten.",
   "meta.rma-mv.nonpositive-sampling-variance": "Es gibt Ergebnisse mit nicht positiven Stichprobenvarianzen.",
   "meta.rma-mv.inner-factor-single-level": "Der innere Faktor hat nur eine Stufe; daher wurde rho auf 0 fixiert.",
+  "meta.rma-mv.spatial-likelihood-flat": "Die Likelihood ist zu großen Werten der Varianz und der Reichweite der Struktur {type} hin flach oder steigt weiter an. Diese haben keine eindeutigen Schätzwerte: Die angegebenen sind Werte, bei denen die Likelihood nahe an ihrem Grenzwert liegt.",
   "meta.rma-robust.levels-ignored": "Die Argumente 'tau2.levels' und 'gamma2.levels' werden beim Abrufen der angepassten Werte ignoriert.",
   "optim.glm.irls-step-divergence": "Die Schrittweite wurde wegen Divergenz verkleinert",
   "optim.glm.irls-step-out-of-bounds": "Die Schrittweite wurde verkleinert: außerhalb des zulässigen Bereichs",

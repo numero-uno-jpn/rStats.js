@@ -59,6 +59,7 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.r-not-in-random": "Argument 'R' specified, but list name(s) not in 'random'.",
   "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
   "meta.rma-mv.inner-factor-single-level": "Inner factor has only a single level, so fixed value of rho to 0.",
+  "meta.rma-mv.spatial-likelihood-flat": "The likelihood is flat or still rising towards large values of the variance and range of the {type} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
   "meta.rma-robust.levels-ignored": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
   "optim.glm.irls-step-divergence": "step size truncated due to divergence",
   "optim.glm.irls-step-out-of-bounds": "step size truncated: out of bounds",

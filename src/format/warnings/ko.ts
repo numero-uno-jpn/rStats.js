@@ -59,6 +59,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.r-not-in-random": "'R' 인수가 지정되었지만 목록 이름이 'random'에 없습니다.",
   "meta.rma-mv.nonpositive-sampling-variance": "표본 분산이 0 이하인 결과가 있습니다.",
   "meta.rma-mv.inner-factor-single-level": "내부 요인의 수준이 하나뿐이므로 rho를 0으로 고정했습니다.",
+  "meta.rma-mv.spatial-likelihood-flat": "{type} 구조의 분산과 범위(range)가 커지는 방향으로 우도가 평평하거나 계속 증가합니다. 이들의 추정값은 하나로 정해지지 않으며, 제시된 값은 우도가 극한에 가까운 값입니다.",
   "meta.rma-robust.levels-ignored": "적합값을 구할 때 'tau2.levels' 및 'gamma2.levels' 인수는 무시됩니다.",
   "optim.glm.irls-step-divergence": "발산으로 인해 단계 크기를 줄였습니다",
   "optim.glm.irls-step-out-of-bounds": "범위를 벗어나 단계 크기를 줄였습니다",

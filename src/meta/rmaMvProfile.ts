@@ -8,7 +8,7 @@ import { requireKind } from "../models/fitKind.js";
 import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
-import { rmaMv, rmaMvBounds, rmaMvModel, rmaMvRange, FOLLOW, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
+import { rmaMv, rmaMvBounds, rmaMvLargest, rmaMvModel, rmaMvRange, FOLLOW, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
 import { unreported } from "../internal/warnings.js";
 import { metaforLevel } from "../models/metaAnalysis.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -83,6 +83,7 @@ function refitAt(fit: RmaMvResult, group: Group, index: number, x: number, near:
   o.control = ctl;
   return unreported(() => rmaMv(m.yiInput, m.VInput, o));
 }
+const isCorrelation = (g: Group): boolean => g === "rho" || g === "phi";
 const llOf = (f: RmaMvResult): number => f["fit.stats"][f.method].ll;
 
 /** The profile of a component over x: `full` by the search of rmaMv, `beside` from the nearest points known, by far cheaper */
@@ -116,15 +117,19 @@ const DIFFERENT = 1e-7;
 const isCostly = (fit: RmaMvResult): boolean => {
   const { innerTerms, params } = rmaMvModel(fit);
   const free = params.filter((s) => !s.fixed);
-  return free.some((s) => (s.group === "rho" || s.group === "phi") && !Number.isFinite(s.upper)) || (free.length > 2 && innerTerms.some((t) => !["CS", "ID", "CAR"].includes(t.struct)));
+  return free.some((s) => isCorrelation(s.group) && !Number.isFinite(s.upper)) || (free.length > 2 && innerTerms.some((t) => !["CS", "ID", "CAR"].includes(t.struct)));
 };
 
 /** The profile at the values xs: the full search at both ends and two or more between them, the others followed from both sides */
 function profileAt(fit: RmaMvResult, group: Group, index: number, xs: readonly number[]): number[] {
   const { full, beside, estimate } = curveOf(fit, group, index);
-  if (!isCostly(fit) || xs.length < 6 || !xs.every(Number.isFinite)) return xs.map((x) => full(x).ll);
+  // (with one other component the search is short, and sees also a maximum that the curves from both sides pass by)
+  if (!isCostly(fit) || estimate.free.length < 2 || xs.length < 6 || !xs.every(Number.isFinite)) return xs.map((x) => full(x).ll);
   const order = xs.map((_, i) => i).sort((a, b) => xs[a]! - xs[b]!), out = new Array<number>(xs.length).fill(NaN);
-  const anchors = order.map((_, i) => i).filter((i) => i % Math.min(7, Math.ceil(xs.length / 3)) === 0 || i === order.length - 1);
+  // (and at the first value above 0: at a variance of 0 the likelihood does not contain its correlation or range, so that the point
+  // there says nothing of theirs)
+  const above = isCorrelation(group) ? -1 : order.findIndex((i, a) => a > 0 && xs[i]! > 0 && !(xs[order[a - 1]!]! > 0));
+  const anchors = order.map((_, i) => i).filter((i) => i % Math.min(7, Math.ceil(xs.length / 3)) === 0 || i === order.length - 1 || i === above);
   const ends = anchors.map((i) => full(xs[order[i]!]!));
   anchors.forEach((i, a) => { out[order[i]!] = ends[a]!.ll; });
   type Point = (typeof ends)[number];
@@ -200,6 +205,10 @@ export interface ProfileRmaMvResult extends DataUsageResult {
  * (the other components and the coefficients maximised at each value). Equivalent to `metafor::profile.rma.mv()` in R.
  * One component at a time.
  *
+ * With several other components the likelihood is maximised by a full search at every 7th value or so and followed from both sides at the
+ * others: where the curve of a second maximum rises above the first one between two such values only, points there are too low
+ * (in random comparisons 2 of about 1600 points). The fit of rmaMv with the component fixed is the full search.
+ *
  * @param fit A fit of {@link rmaMv}.
  * @param options The component (`sigma2: 1`, `tau2: 2`, `rho: 1`, ...), the range and the steps.
  * @returns The values of the component and the maximised log-likelihoods.
@@ -223,7 +232,7 @@ export function profileRmaMv(fit: RmaMvResult, options: ProfileRmaMvOptions): Pr
     if (options.xlim !== undefined) [lo, hi] = options.xlim;
     else {
       // metafor's default range (log 3, 6): a variance from est / 4 to 4 est, a correlation est +- 0.5 within +-0.99999
-      const isCor = group === "rho" || group === "phi";
+      const isCor = isCorrelation(group);
       const [bLo, bHi] = rmaMvBounds(fit, group, index);
       // a spatial range (rmaMv 1.35.0, experiment 3 of feat135-rmamv): est / 2 to 2 est; CAR's rho within [0, 0.99999]
       if (isCor && !Number.isFinite(bHi)) { lo = est / 2; hi = est * 2; }
@@ -278,7 +287,7 @@ export interface ConfintRmaMvResult extends DataUsageResult {
  * parameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1, narrower beside
  * fixed correlations with which not every value gives a correlation matrix). Equivalent to
  * `metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search
- * stops.
+ * stops. Of a spatial term, an upper limit is Inf where the profile is still above the cut at the largest value that rmaMv uses.
  *
  * @param fit A fit of {@link rmaMv}.
  * @param options One component (`sigma2: 1`, ...; default all estimated ones) and the level.
@@ -296,19 +305,20 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
   const llMax = llOf(fit);
   const random = list.map(([group, index]) => {
     const est = fit[group][index]!;
-    const isCor = group === "rho" || group === "phi";
+    const isCor = isCorrelation(group);
     const { full, beside, forget } = curveOf(fit, group, index), above = (ll: number): number => (Number.isNaN(ll) ? -Infinity : ll - (llMax - crit));
     const f = (x: number): number => above(full(x).ll);
     // the curve followed from the points known is never above the profile: where it is above the cut, so is the profile
     const costly = isCostly(fit), cheap = costly ? (x: number): number => above(beside(x).ll) : f;
-    // the end `out` doubled until the profile is below the cut there; a profile that no longer changes has reached its value at
-    // infinity (a spatial range)
+    // the end `out` doubled until the profile is below the cut there, for a spatial term to the largest value sought by rmaMv at
+    // most, where the profile has reached its value at infinity (at once where it no longer changes)
+    const largest = rmaMvLargest(fit, group, index);
     const widen = (inside: number, high: number, out: number, low: number): { inside: number; high: number; out: number; low: number } => {
-      for (let i = 0, level = 0; i < 200 && low > 0 && level < 6; i++) {
-        inside = out; high = low; out *= 2; low = cheap(out);
+      for (let i = 0, level = 0; i < 200 && low > 0 && level < 6 && out < largest; i++) {
+        inside = out; high = low; out = Math.min(largest, 2 * out); low = cheap(out);
         level = costly && low > 1e-3 && i > 10 && Math.abs(low - high) < 1e-8 ? level + 1 : 0;
         // (nor does that of a range below the least distance: also far beyond)
-        if (level === 6 && !(Math.abs(cheap(out * 2 ** 40) - low) < 1e-6)) level = 0;
+        if (level === 6 && !(Math.abs(cheap(Math.min(largest, out * 2 ** 40)) - low) < 1e-6)) level = 0;
       }
       return { inside, high, out, low };
     };
@@ -334,7 +344,7 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
         } else if (fb >= 0) return b;
       }
       let end = out, value = f(end);
-      while (!bounded && end > est && value > 0 && end < 1e300) { end *= 2; value = f(end); }
+      while (!bounded && end > est && value > 0 && end < Math.min(largest, 1e300)) { end = Math.min(largest, 2 * end); value = f(end); }
       return value >= 0 ? (bounded || end < est ? end : Infinity) : between(f, est, crit, end, value);
     };
     // the bounds of the component: a variance [0, Inf); a correlation [-1, 1] (CAR [0, 1]); a spatial range [0, Inf)
@@ -344,7 +354,13 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
     // below the estimate: the bound when the profile there is still above the cut
     const end = (x: number): number => { const v = costly ? cheap(x) : -1; return v >= 0 ? v : f(x); };
     const fl = est > lower ? end(lower) : 0;
-    const lb = est <= lower || fl >= 0 ? lower : root(est, crit, lower, fl, 1e-10 * Math.max(Math.abs(est), 1e-300));
+    // (an estimate at the largest value sought is far from its limit: first down by tens to the scale of the limit)
+    let from = est, high = crit, to = lower, low = fl;
+    while (fl < 0 && est > 1e-3 * largest && to === lower && from > 1e-12 * est) {
+      const v = end(from / 10);
+      if (v > 0) { from /= 10; high = v; } else { to = from / 10; low = v; }
+    }
+    const lb = est <= lower || fl >= 0 ? lower : root(from, high, to, low, 1e-10 * Math.max(Math.abs(from), 1e-300));
     let ub: number;
     if (bounded) {
       const fu = est < upper ? end(upper) : 0;
@@ -360,7 +376,7 @@ export function confintRmaMv(fit: RmaMvResult, options: ConfintRmaMvOptions = {}
         for (let i = 0; i < m.k; i++) vbar += (m.V[i * m.k + i]! * m.scale ** 2) / m.k;
       }
       const step = vbar > 0 && vbar < 1e-6 ? Math.max(vbar, Math.abs(est)) : Math.max(1, Math.abs(est));
-      const hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), z = widen(est, crit, hi, cheap(hi));
+      const hi = Math.max(est * 2, est + 1e-6 * step, Number.MIN_VALUE), z = est >= largest * (1 - 1e-9) ? { inside: est, high: crit, out: est, low: crit } : widen(est, crit, hi, cheap(hi));
       ub = z.low > 0 ? Infinity : root(z.inside, z.high, z.out, z.low, 1e-10 * Math.max(Math.abs(est), Math.abs(z.out) * 1e-6));
     }
     const name = `${group}${fit[group].length > 1 ? `.${index + 1}` : ""}`;

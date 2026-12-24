@@ -59,6 +59,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.r-not-in-random": "'R' est spécifié, mais les noms de liste ne figurent pas dans 'random'.",
   "meta.rma-mv.nonpositive-sampling-variance": "Certains résultats ont des variances d’échantillonnage non positives.",
   "meta.rma-mv.inner-factor-single-level": "Le facteur interne ne comporte qu’un seul niveau ; rho a donc été fixé à 0.",
+  "meta.rma-mv.spatial-likelihood-flat": "La vraisemblance est plate ou continue d’augmenter vers les grandes valeurs de la variance et de la portée de la structure {type}. Celles-ci n’ont pas d’estimation déterminée : les valeurs données sont des valeurs pour lesquelles la vraisemblance est proche de sa limite.",
   "meta.rma-robust.levels-ignored": "Les arguments 'tau2.levels' et 'gamma2.levels' sont ignorés lors de l’obtention des valeurs ajustées.",
   "optim.glm.irls-step-divergence": "La taille du pas a été réduite en raison d’une divergence",
   "optim.glm.irls-step-out-of-bounds": "La taille du pas a été réduite : hors limites",

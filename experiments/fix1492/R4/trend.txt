@@ -1,0 +1,15 @@
+Loading the 'metafor' package (version 5.2-1). For an
+introduction to the package please type: help(metafor)
+
+SPEXP | Optimizer (nlminb) did not achieve convergence (convergence = 1). 
+SPEXP | Optimizer (nlminb) did not achieve convergence (convergence = 1). 
+SPEXP ll 2.667070264 tau2 6471795 rho 614535272 b 0.6508159 se 2543.972 
+SPGAU ll 5.459288148 tau2 53944.2 rho 3417.433 b 0.6807914 se 232.2566 
+SPGAU ll 5.459285669 tau2 49186.24 rho 3263.259 b 0.6807909 se 221.7773 
+SPGAU ll 5.459314162 tau2 14109453 rho 55270.35 b 0.6807919 se 3756.256 
+SPLIN ll 2.667070115 tau2 0.1333855 rho 12.6668 b 0.6508159 se 0.2895366 
+SPLIN ll 2.667070115 tau2 0.1333855 rho 12.66681 b 0.6508159 se 0.2895366 
+SPLIN ll 2.667070113 tau2 0.1966718 rho 18.67592 b 0.6508159 se 0.3835562 
+SPSPH | Optimizer (nlminb) did not achieve convergence (convergence = 1). 
+SPSPH | Optimizer (nlminb) did not achieve convergence (convergence = 1). 
+SPSPH ll 2.667070086 tau2 527.317 rho 75104.51 b 0.6508159 se 22.9623 

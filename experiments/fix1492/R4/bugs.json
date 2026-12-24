@@ -1,0 +1,6 @@
+[{"item":"M1","severity":"high","area":"meta","en":"rmaMv: with a spatial structure and estimates with a trend along the coordinates tau2 and the range ran to 1e14, where the log-likelihood, the coefficients and their standard errors were rounding error"},
+{"item":"M2","severity":"medium","area":"meta","en":"confintRmaMv: upper limits of tau2 or the range of a spatial structure near 1e15 instead of Infinity"},
+{"item":"M3","severity":"medium","area":"meta","en":"profileRmaMv: points of a spatial structure next to a tau2 of 0 up to 0.78 too low"},
+{"item":"M4","severity":"medium","area":"meta","en":"rmaMv: HCS, HAR, UN with 2 levels and GEN with 2 columns could end at a lower maximum (up to 0.85) with few estimates"},
+{"item":"M5","severity":"low","area":"meta","en":"rmaMv: a narrow maximum in the range of a spatial structure could be missed (up to 0.02)"},
+{"item":"M6","severity":"low","area":"meta","en":"confintRmaMv: limits of tau2 of a spatial structure beside another term took up to 50 s (before release of 1.49.2 only)"}]

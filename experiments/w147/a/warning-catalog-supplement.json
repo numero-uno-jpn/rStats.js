@@ -1698,6 +1698,18 @@
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
     },
     {
+      "file": "src/meta/rmaMv.ts",
+      "line": 2221,
+      "function": "rmaMv",
+      "kind": "template",
+      "text": "The likelihood is flat or still rising towards large values of the variance and range of the ${t.struct} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.spatial-likelihood-flat"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
       "file": "src/smoothing/loess.ts",
       "line": 896,
       "function": "loess",

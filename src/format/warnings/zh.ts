@@ -59,6 +59,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.r-not-in-random": "已指定参数 'R'，但列表名称不在 'random' 中。",
   "meta.rma-mv.nonpositive-sampling-variance": "存在抽样方差非正的结局。",
   "meta.rma-mv.inner-factor-single-level": "内层因子只有一个水平，因此将 rho 固定为 0。",
+  "meta.rma-mv.spatial-likelihood-flat": "{type} 结构的方差和变程 (range) 增大时，似然趋于平坦或仍在上升。它们没有确定的估计值：给出的是似然接近其极限时的取值。",
   "meta.rma-robust.levels-ignored": "获取拟合值时忽略参数 'tau2.levels' 和 'gamma2.levels'。",
   "optim.glm.irls-step-divergence": "由于发散，步长已缩短",
   "optim.glm.irls-step-out-of-bounds": "步长超出范围，已缩短",

@@ -59,6 +59,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "meta.rma-mv.r-not-in-random": "'R' が指定されましたが、リスト名が 'random' に含まれていません。",
   "meta.rma-mv.nonpositive-sampling-variance": "標本分散が 0 以下のアウトカムがあります。",
   "meta.rma-mv.inner-factor-single-level": "内側因子の水準が 1 つだけのため、rho を 0 に固定しました。",
+  "meta.rma-mv.spatial-likelihood-flat": "{type} 構造の分散と範囲 (range) が大きくなる方向で、尤度が平坦か、上がり続けています。これらの推定値は一つに定まりません。示した値は、尤度が極限に近い値の一つです。",
   "meta.rma-robust.levels-ignored": "当てはめ値の取得時には 'tau2.levels' と 'gamma2.levels' の指定を無視します。",
   "optim.glm.irls-step-divergence": "発散したため、ステップ幅を縮小しました",
   "optim.glm.irls-step-out-of-bounds": "範囲外になったため、ステップ幅を縮小しました",
