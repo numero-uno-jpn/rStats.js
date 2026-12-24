@@ -141,7 +141,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.\n\n *",
+    "summary": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.",
     "details": [
       "histPlotData is not an R function; it returns the bars that a histogram plot would draw, without drawing them.",
       "The result has layers.bars, where each bar gives x0 and x1 (the ends of the cell), mid (its midpoint), count and density, plus meta.yLabel.",

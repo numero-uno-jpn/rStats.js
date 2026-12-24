@@ -45,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for an EWMA chart from {@link ewma } (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).\n\n *",
+    "summary": "Plot data for an EWMA chart from {@link ewma } (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).",
     "details": [
       "The function is not an R function. R's plots draw these values without returning them, so this function exposes the plotted data as a result object.",
       "The points layer holds the group statistics, each tagged with its phase.",

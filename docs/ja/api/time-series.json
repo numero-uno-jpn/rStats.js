@@ -3085,9 +3085,9 @@
     "ja": "当てはめる数値の時系列。"
   },
   "forecastArima#summary": {
-    "hash": "02a5cec1eb07",
-    "en": "Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and\nforecast's innovations variance, AICc and BIC.\nEquivalent to `forecast::Arima()` in R. It differs for a differenced model of a series far from 0: R's variance then\ngrows with the level, through the residuals of the first d + D period values, and here it does not depend on it. Those\nresiduals are R's while they are at most 1% of the sum of squares, and those of the series without its level beyond\nthat; for the estimates see {@link arima}.",
-    "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。0 から遠い系列の差分を取るモデルでは異なります: このとき R の分散は、最初の d + D period 個の値の残差を通じて水準とともに大きくなりますが、ここでは水準に依存しません。これらの残差は、平方和の 1% 以下である間は R のもので、それを超える場合は水準を除いた系列のものです。推定値については {@link arima} を参照してください。"
+    "hash": "03a800dd3256",
+    "en": "Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and\nforecast's innovations variance, AICc and BIC.\nEquivalent to `forecast::Arima()` in R. It differs for a differenced model of a series far from 0: R's variance then\ngrows with the level, through the residuals of the first d + D * period values, and here it does not depend on it. Those\nresiduals are R's while they are at most 1% of the sum of squares, and those of the series without its level beyond\nthat; for the estimates see {@link arima}.",
+    "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。0 から遠い系列の差分を取るモデルでは異なります: このとき R の分散は、最初の d + D * period 個の値の残差を通じて水準とともに大きくなりますが、ここでは水準に依存しません。これらの残差は、平方和の 1% 以下である間は R のもので、それを超える場合は水準を除いた系列のものです。推定値については {@link arima} を参照してください。"
   },
   "forecastEts#@param fit": {
     "hash": "c8b07bf0f3db",

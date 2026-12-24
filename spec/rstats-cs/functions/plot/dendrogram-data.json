@@ -87,7 +87,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust }): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).\n\n *",
+    "summary": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust }): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).",
     "details": [
       "The leaves are placed at x = 1, ..., n in the order of the clustering, and each merge is placed at its height, centred over the two clusters it joins.",
       "The result is plot data only: it describes the lines and points that R's plot.hclust would draw and is not itself a plot.",

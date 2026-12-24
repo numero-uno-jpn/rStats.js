@@ -441,6 +441,7 @@ Wrong input that used to give a number (or an unclear failure).
 
 #### format(), print(), report() and plot data
 
+- The API reference of 27 plot data functions lacked the description of the first argument, and their examples ran into it.
 - `format` of a `tost` called its 90 % interval a 95 % one.
 - `format` put variance components of `rmaMv`, scales of `survreg`, residual quantiles of `glmer` and cluster sizes on the rows of coefficients.
 - `coxphForestData` took every contrast for a treatment contrast: reference rows in the place of coefficients.

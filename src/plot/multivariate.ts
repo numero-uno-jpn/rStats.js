@@ -36,9 +36,9 @@ export interface DendrogramDataOptions {
  * row, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);
  * `nodes` (`x`, `y`, `merge`).
  *
- *  * @param fit The hierarchical clustering result represented by the dendrogram.
+ * @param fit The hierarchical clustering result represented by the dendrogram.
  * @param options The fraction of the height range by which each leaf hangs below its merge.
-@example
+ * @example
  * ```ts
  * const hc = hclust(dist([[1], [2], [6], [7], [15]]));
  * dendrogramData(hc).layers.leaves.map((l) => l.x); // [1, 2, 3, 4, 5]
@@ -147,9 +147,9 @@ export interface BiplotDataOptions {
  *
  * Layers: `observations` (`x`, `y`, `index`, 1-based); `variables` (`x`, `y`, `variable`: 1-based or the name given).
  *
- *  * @param fit The principal component analysis result whose observation scores and variable loadings are plotted.
+ * @param fit The principal component analysis result whose observation scores and variable loadings are plotted.
  * @param options The selected components and scaling of the observation scores and variable loadings.
-@example
+ * @example
  * ```ts
  * biplotData(prcomp([[1, 2], [2, 3.5], [3, 3], [4, 6]])).layers.variables.length; // 2
  * ```

@@ -827,8 +827,8 @@ function parseFormula(formula: string, data: Record<string, readonly (number | n
  *
  * The interpolated surface can be far more uncertain than the local fits it stands for: beside near-ties (doses with a
  * small jitter), very skewed x, or a group of points and a gap a thousand times as wide. Where the sum of the absolute
- * weights of the observations in it is more than 5 times that of the local fit at an observation, or 1000 times between
- * them, the whole fit (values, statistics, standard errors and predictions) uses the direct surface instead, and a
+ * weights of the observations in it is more than 5 times that of the local fit at an observation, or 1000 times at a point between
+ * the observations, the whole fit (values, statistics, standard errors and predictions) uses the direct surface instead, and a
  * warning says so. Where a value of x is so frequent that the observations near a vertex of the surface have too few
  * different values for the degree (R warns "pseudoinverse used"), 2 times is enough. This depends on x, the weights, `span`, `degree` and `cell`, not on y (with family `"symmetric"` also on
  * the robustness weights). Below these limits the result is R's: between groups of points that lie close together the

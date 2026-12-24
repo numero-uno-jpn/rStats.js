@@ -139,7 +139,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a forecast fan, as forecast's `plot.forecast`: the observed series, the point forecasts and their\nprediction intervals (one band per level, widest first), from a forecast of rStats.js ({@link forecast },\n{@link forecastArima }, {@link forecastEts }, ...).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `history` (`x` = time, `y`); `mean` (`x`, `y`); `intervals` (`x`, `level`, `lower`, `upper`).\n\n *",
+    "summary": "Plot data for a forecast fan, as forecast's `plot.forecast`: the observed series, the point forecasts and their\nprediction intervals (one band per level, widest first), from a forecast of rStats.js ({@link forecast },\n{@link forecastArima }, {@link forecastEts }, ...).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `history` (`x` = time, `y`); `mean` (`x`, `y`); `intervals` (`x`, `level`, `lower`, `upper`).",
     "details": [
       "Observation times run from `start` in steps of 1/`frequency`; the mean and interval times continue this series past the last observation.",
       "`layers.intervals` holds one row per level and per forecast step, with bands ordered from the widest level to the narrowest; `meta.levels` lists the levels in the same order.",

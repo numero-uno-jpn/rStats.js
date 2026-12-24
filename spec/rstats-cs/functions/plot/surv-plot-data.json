@@ -113,7 +113,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit } or {@link survfitCoxph }: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`). Of a `survfitCoxph` result: one curve per `newdata` row (and stratum), the\ngroups named \"curve 2\" or \"stratum, 2\" where there is more than one.\n\n *",
+    "summary": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit } or {@link survfitCoxph }: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`). Of a `survfitCoxph` result: one curve per `newdata` row (and stratum), the\ngroups named \"curve 2\" or \"stratum, 2\" where there is more than one.",
     "details": [
       "Each stratum's steps start at time 0 with S = 1, or at its first time when that time is negative.",
       "The default riskTimes is R's pretty() of 0 and the last observed time.",

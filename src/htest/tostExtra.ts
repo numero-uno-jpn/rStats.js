@@ -433,7 +433,7 @@ function effectRanks(xs: readonly number[], ys: readonly number[] | undefined, p
  * `mu`), with its interval by Fisher's z (normal quantile of 1 - alpha), or the concordance probability (rb + 1)/2,
  * the WMW odds c/(1 - c) or their log, with the interval transformed the same way.
  *
- * Differences from TOSTER, which agree with it for `mu` 0 and two samples: `mu` is applied as in {@link tTOST} (the
+ * The two agree for two samples and `mu` 0. Otherwise they differ: `mu` is applied as in {@link tTOST} (the
  * bound tests are of `mu` + low and `mu` + high, the estimate and interval minus `mu`; TOSTER tests low and high
  * themselves and reports the location itself); the signed-rank effect sizes are positive where x exceeds y (or `mu`),
  * as for two samples (TOSTER takes y - x - mu for paired samples and -x for one sample: the opposite sign, and `mu`

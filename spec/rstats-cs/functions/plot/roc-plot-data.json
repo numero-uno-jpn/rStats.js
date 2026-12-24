@@ -45,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for an ROC curve from {@link roc }: the curve with false positive rate (1 - specificity) and sensitivity,\nordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index\n(sensitivity + specificity - 1; the first such point).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.\n`meta.auc` is the area under the curve.\n\n *",
+    "summary": "Plot data for an ROC curve from {@link roc }: the curve with false positive rate (1 - specificity) and sensitivity,\nordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index\n(sensitivity + specificity - 1; the first such point).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.\n`meta.auc` is the area under the curve.",
     "details": [
       "The curve layer runs from (0, 0) to (1, 1), with x = 1 - specificity and y = sensitivity, and is ordered for drawing as a connected line.",
       "The diagonal layer is the chance line used as a reference for the ROC curve.",

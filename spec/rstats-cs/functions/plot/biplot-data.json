@@ -174,7 +174,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a biplot of principal components ({@link prcomp }), as R's `biplot.prcomp`: the observations' scores and\nthe variables' loadings (draw these as arrows from the origin, usually on axes of their own), with lambda the\ncomponents' singular values sdev * sqrt(n).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `observations` (`x`, `y`, `index`, 1-based); `variables` (`x`, `y`, `variable`: 1-based or the name given).\n\n *",
+    "summary": "Plot data for a biplot of principal components ({@link prcomp }), as R's `biplot.prcomp`: the observations' scores and\nthe variables' loadings (draw these as arrows from the origin, usually on axes of their own), with lambda the\ncomponents' singular values sdev * sqrt(n).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `observations` (`x`, `y`, `index`, 1-based); `variables` (`x`, `y`, `variable`: 1-based or the name given).",
     "details": [
       "The observations' scores and the variables' loadings are returned as layers, so the plot can be drawn with its own axes; the variables are usually drawn as arrows from the origin.",
       "lambda is the singular value sdev * sqrt(n) of each chosen component; scale sets the variables' factor to lambda^scale and the observations' factor to lambda^(1 - scale).",
