@@ -1,0 +1,2 @@
+- rma.mv with a spatial structure where the restricted likelihood has no maximum (R4's entry): the range given is 1e7 times the largest distance (3000 times for SPGAU and SPRAT), farther by up to 1e7 (3000) times where the sampling standard errors are below 1/3 of the spread; tau2 has no bound of its own. The rest of the entry holds.
+- SPLIN and SPSPH: a range below the least distance, with which every correlation is 0, is given as 0 (metafor: where its search ends).

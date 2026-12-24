@@ -1,0 +1,8 @@
+// two spatial terms (other outer levels), and k = 60: time and likelihood
+import * as N from './now.mjs';import * as W from '../r26/lib/new.mjs';import * as M from '../r26/lib/mid.mjs';import {rng,rn,llAt} from './own.mjs';for(const L of [N,W,M])L.setWarningHandler?.(()=>{});
+const T0=Date.now(),T={},c={n:0,prev:0,mid:0};let mx=0;const ST=['SPEXP','SPLIN','SPSPH','SPGAU','SPRAT'];
+for(let s=+process.argv[2];Date.now()-T0<70000;s++){const u=rng(s*43+3),k=9+Math.floor(u()*5),sv=[.2,.03,.003][s%3],a=ST[Math.floor(u()*5)],b=ST[Math.floor(u()*5)],x=Array.from({length:k},()=>Math.round(u()*100)/10),z=x.map(()=>Math.round(u()*100)/10),g=x.map((_,i)=>i%2),h=x.map((_,i)=>u()<2&&i%3),same=u()<.4;
+ const y=x.map((q,i)=>.3*q+(u()<2?.2*z[i]*(s%2):0)+sv*rn(u)),v=x.map(()=>sv*sv),H=same?g:h;const o={data:{x,z,g,h:H},random:['~ x | g','~ z | h'],struct:[a,b],method:u()<.8?'REML':'ML'};const D=q=>q.map(i=>q.map(j=>Math.abs(i-j)));const sp={y,v,X:x.map(()=>[1]),reml:o.method==='REML',terms:[{struct:a,D:D(x),outer:g},{struct:b,D:D(z),outer:H}]};
+ const r={};for(const [n,L] of [['now',N],['prev',W],['mid',M]]){const t=performance.now();const f=L.rmaMv(y,v,o);T[n]=(T[n]??0)+performance.now()-t;r[n]=[llAt(sp,{t:[[f.tau2[0],f.rho[0]],[f.gamma2[0],f.phi[0]]]}).ll,f];}
+ c.n++;const rep=r.now[1]['fit.stats'][o.method].ll;mx=Math.max(mx,Math.abs(rep-r.now[0]));for(const n of ['prev','mid'])if(r[n][0]>r.now[0]+1e-5){c[n]++;console.log(s,a,b,sv,same,o.method,n,'better by',(r[n][0]-r.now[0]).toExponential(1),'now',JSON.stringify([r.now[1].tau2,r.now[1].rho,r.now[1].gamma2,r.now[1].phi]),n,JSON.stringify([r[n][1].tau2,r[n][1].rho,r[n][1].gamma2,r[n][1].phi]))}}
+console.log(c,'rep-exact',mx.toExponential(1),Object.entries(T).map(([n,t])=>n+' '+(t/c.n).toFixed(0)).join());
