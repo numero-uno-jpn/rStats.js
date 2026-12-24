@@ -1114,11 +1114,11 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   if (st === undefined) throw new RangeError("predictLoess: not a loess fit");
   const { y, robust, vertices, centre } = st;
   const model: Model = { ...st.model, dropSquare: new Set(st.model.dropSquare) };
-  const given = (newdata as readonly unknown[]).map((r) => (typeof r === "number" || r === "" ? [r as number] : Array.from(r as readonly number[])));
+  const given = (newdata as readonly unknown[]).map((r) => (typeof r === "number" || typeof r === "string" ? [r as number] : Array.from(r as readonly number[])));
   if (given.some((r) => r.length !== model.p)) throw new RangeError(`predictLoess: each point of newdata must have the ${model.p} predictor(s) of the fit`);
   // (a point of nothing but "" is left as it is by naNumbers, and "" - centre is a number)
   const snap = centre.map((c, j) => snapper(model.x.map((r) => r[j]!), c));
-  const pts = given.map((r) => r.map((v, j) => ((v as unknown) === "" ? NaN : snap[j]!(v - centre[j]!))));
+  const pts = given.map((r) => r.map((v, j) => ((v as unknown) === "" ? NaN : snap[j]!(Number(v) - centre[j]!))));
   const lo = minOf(model.x.map((r) => r[0]!)), hi = maxOf(model.x.map((r) => r[0]!));
   const extra = model.w.map((v, i) => v * robust[i]!);
   const rows = pts.map((pt) => {

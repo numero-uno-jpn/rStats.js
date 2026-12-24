@@ -1,0 +1,4 @@
+- classIntervals, style "maximum": gaps equal in the data's decimals but not in binary were not ties: the number of classes changed with the unit.
+- the d, p and q functions: an object in the place of a parameter, `pt(-1, { df: 5 })`, silently gave the value of another distribution; a TypeError.
+- predictLoess: numeric strings in newdata are numbers, as in the fit (1.49.1 gave NaN for some).
+- cor, cov: a vector of booleans gave [[]]; it counts 1 and 0, as in a data frame. Strings and dates are an error.

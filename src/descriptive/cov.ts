@@ -211,7 +211,16 @@ function dispatch(x: Input | DataFrame, y: Input | DataFrame | CovOptions | unde
     if (!isFrameX(x) || (second !== undefined && !yFrame)) throw new TypeError("give 'x' and 'y' both as data frames, or neither: a data frame with a vector or a matrix is not supported");
     return computeFrames(x, second as DataFrame | undefined, opts, correlation);
   }
-  return compute(x, second as Input | undefined, opts, correlation);
+  return compute(numericVector(x, "x"), second === undefined ? undefined : numericVector(second as Input, "y"), opts, correlation);
+}
+
+/** A vector of booleans as 1 and 0 (as in a data frame), one of strings or dates an error; a matrix and numbers as they are */
+function numericVector(x: Input, name: string): Input {
+  if (!Array.isArray(x)) return x;
+  const values = x as readonly unknown[], other = values.find((v) => typeof v !== "number" && !Array.isArray(v) && !ArrayBuffer.isView(v) && v !== null && v !== undefined);
+  if (other === undefined) return x;
+  if (typeof other === "boolean" && values.every((v) => typeof v === "boolean" || typeof v === "number")) return values.map(Number);
+  throw new TypeError(`'${name}' must be numeric`);
 }
 
 /**
