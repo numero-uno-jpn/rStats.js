@@ -332,7 +332,7 @@
 "jointTests:options.wtNuis:label":{"text":"干扰因子权重","en":"178eea260235","source":"machine"},
 "jointTests:options.wtNuis=\"equal\":help":{"text":"对干扰因子水平使用等权","en":"8a1cd48fabc4","source":"machine"},
 "jointTests:options.wtNuis=\"proportional\":help":{"text":"按观测计数比例加权干扰因子水平","en":"e76fc7569073","source":"machine"},
-"jointTests:options:help":{"text":"`by` 以及 `refGrid` 的选项。","en":"dbd2be5138db","source":"machine"},
+"jointTests:options:help":{"text":"`by` 以及 `refGrid` 的选项。传入网格时只能使用 `by` 和 `showconf`，使用其他选项会报错。","en":"5aac7e718a99","source":"machine"},
 "jointTests:options:label":{"text":"选项","en":"d0db8b5e364b","source":"machine"},
 "kenwardRoger:fit:help":{"text":"lmer 返回的对象（非副本）。","en":"0e1ef9738717","source":"machine"},
 "kenwardRoger:fit:label":{"text":"拟合的 lmer 模型","en":"a2f1133664cd","source":"machine"},

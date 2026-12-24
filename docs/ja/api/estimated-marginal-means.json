@@ -237,8 +237,7 @@
   "EmmSummaryOptions.adjust#summary": {
     "hash": "fc47ef55d14c",
     "en": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr. tukey is changed to sidak where a family joins several sets of pairwise comparisons (`by: null`).",
-    "ja": "多重性の調整です: tukey、scheffe、sidak、bonferroni、dunnettx、mvt、none、holm、hochberg、hommel、BH、BY、fdr。",
-    "stale": true
+    "ja": "多重性の調整です: tukey、scheffe、sidak、bonferroni、dunnettx、mvt、none、holm、hochberg、hommel、BH、BY、fdr。族が複数組のペアごとの比較をまとめる場合 (`by: null`)、tukey は sidak に変更されます。"
   },
   "EmmSummaryOptions.biasAdjust#summary": {
     "hash": "5721ce2017bd",
@@ -543,8 +542,7 @@
   "RefGridOptions.counterfactuals#summary": {
     "hash": "8f2ae6fb3fa3",
     "en": "Counterfactual variables (R's `counterfactuals`, G-computation): the grid holds, for each combination of their\nlevels and of the actual levels of the factors among them (\"actual_A\"), the mean response-scale prediction of\nthe observations with those actual levels, each observation's variables set to the combination; the other\nvariables keep their observed values, so `at` may name only counterfactual variables.",
-    "ja": "反事実の変数です (R の `counterfactuals`、G 計算): グリッドは、その水準の組み合わせと、そのうち因子であるものの実際の水準\n(\"actual_A\") の組み合わせごとに、その実際の水準をもつ観測値の、応答の尺度での予測値の平均をもちます。各観測値の変数は\nその組み合わせに置き換え、他の変数は観測された値のままです。",
-    "stale": true
+    "ja": "反事実の変数です (R の `counterfactuals`、G 計算): グリッドは、その水準の組み合わせと、そのうち因子であるものの実際の水準\n(\"actual_A\") の組み合わせごとに、その実際の水準をもつ観測値の、応答の尺度での予測値の平均をもちます。各観測値の変数は\nその組み合わせに置き換え、他の変数は観測された値のままです。そのため、`at` に指定できるのは反事実の変数だけです。"
   },
   "RefGridOptions.covKeep#summary": {
     "hash": "6b82a29798b2",
@@ -594,8 +592,7 @@
   "RefGridOptions.offset#summary": {
     "hash": "ed65ef3865d3",
     "en": "An offset replacing the model's (R's `offset`, a number). Ordinal fits: in the modes latent and linear.predictor it\ntakes the place of o in eta = theta - x beta - o (a larger offset raises the latent mean and lowers eta; R adds it\nto theta - x beta instead); the probability modes leave it out.",
-    "ja": "モデルのオフセットを置き換えるオフセットです (R の `offset`、数値)。",
-    "stale": true
+    "ja": "モデルのオフセットを置き換えるオフセットです (R の `offset`、数値)。順序のある当てはめ: latent と linear.predictor のモードでは eta = theta - x beta - o の o に代わります (オフセットが大きいほど潜在平均は上がり、eta は下がります。R は代わりに theta - x beta に足します)。確率のモードでは使いません。"
   },
   "RefGridOptions.regrid#summary": {
     "hash": "94d075a2b116",
@@ -920,8 +917,7 @@
   "jointTests#@param options": {
     "hash": "605f2ca24851",
     "en": "`by` and the options of {@link refGrid}; with a grid only `by` and `showconf`, the others an error.",
-    "ja": "`by` と {@link refGrid} のオプション。",
-    "stale": true
+    "ja": "`by` と {@link refGrid} のオプション。グリッドを渡す場合は `by` と `showconf` だけで、ほかはエラーです。"
   },
   "jointTests#@returns": {
     "hash": "765062fbecf0",
@@ -996,8 +992,7 @@
   "refGrid#summary": {
     "hash": "e5a12813ffa9",
     "en": "The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced\n(by default to their means over the rows of positive weight; a covariate with at most two distinct values is kept as a factor), as R's\n`ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the\nrows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}). Equivalent to `emmeans::ref_grid()` in R.",
-    "ja": "当てはめたモデルの参照グリッドです。因子の水準のすべての組み合わせを並べ、共変量は縮約します (既定では平均に縮約し、相異なる値が高々 2 つの共変量は因子として残します)。R の `ref_grid(fit)` と同じです。行は最初の変数が最も速く変わる順に並び、`weights` はデータにおける行の因子の組み合わせの度数です。要約は R の `prediction` を与えます ({@link emmSummary} を参照)。R の `emmeans::ref_grid()` と同等です。",
-    "stale": true
+    "ja": "当てはめたモデルの参照グリッドです。因子の水準のすべての組み合わせを並べ、共変量は縮約します (既定では重みが正の行の平均に縮約し、相異なる値が高々 2 つの共変量は因子として残します)。R の `ref_grid(fit)` と同じです。行は最初の変数が最も速く変わる順に並び、`weights` はデータにおける行の因子の組み合わせの度数です。要約は R の `prediction` を与えます ({@link emmSummary} を参照)。R の `emmeans::ref_grid()` と同等です。"
   },
   "regrid#@param grid": {
     "hash": "f1a451293100",

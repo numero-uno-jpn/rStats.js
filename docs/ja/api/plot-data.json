@@ -677,8 +677,7 @@
   "coxphForestData#summary": {
     "hash": "b77253e6a5f0",
     "en": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph}), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used). A factor\nwith other contrasts than treatment contrasts has no reference level: one row per coefficient.\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.\n\n *",
-    "ja": "式 ({@link coxph}) で当てはめた Cox モデルのハザード比のフォレストプロットのためのプロットデータです。survminer の `ggforest` と同じです。係数ごとに 1 行で、そのハザード比、信頼限界、p 値があります。因子の場合は、その参照水準の行もあります (ハザード比 1、限界なし)。また、水準ごとの行数 (使った行のうち) もあります。R の関数ではありません。ggforest はこれらの値を描画しますが、返しはしません。\n\nレイヤー `rows`: `term`、`level` (数値の共変量では `\"\"`)、`coef` (係数の名前。参照では `\"\"`)、`n`、`estimate` (ハザード比)、`lower`、`upper`、`pValue`、`reference`。",
-    "stale": true
+    "ja": "式 ({@link coxph}) で当てはめた Cox モデルのハザード比のフォレストプロットのためのプロットデータです。survminer の `ggforest` と同じです。係数ごとに 1 行で、そのハザード比、信頼限界、p 値があります。因子の場合は、その参照水準の行もあります (ハザード比 1、限界なし)。また、水準ごとの行数 (使った行のうち) もあります。処理対比以外の対比を持つ因子には参照水準がなく、係数ごとに 1 行になります。R の関数ではありません。ggforest はこれらの値を描画しますが、返しはしません。\n\nレイヤー `rows`: `term`、`level` (数値の共変量では `\"\"`)、`coef` (係数の名前。参照では `\"\"`)、`n`、`estimate` (ハザード比)、`lower`、`upper`、`pValue`、`reference`。"
   },
   "coxphForestData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1663,8 +1662,7 @@
   "predictionBandData#summary": {
     "hash": "3785e8b1d6b2",
     "en": "Plot data for the fitted line of a linear model with its confidence band (for the mean) and prediction band (for a\nnew observation), from {@link predict}, over the given new predictor values.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `band`: `x` (the first predictor's value; the level of a factor), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.\n\n *",
-    "ja": "{@link predict} から、指定した新しい説明変数の値に対する線形モデルの当てはめ直線、平均の信頼帯、および新しい観測値の予測帯を描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `band`: `x` (最初の説明変数の値)、`fit`、`confLower`、`confUpper`、`predLower`、`predUpper`。",
-    "stale": true
+    "ja": "{@link predict} から、指定した新しい説明変数の値に対する線形モデルの当てはめ直線、平均の信頼帯、および新しい観測値の予測帯を描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `band`: `x` (最初の説明変数の値。因子の場合は水準)、`fit`、`confLower`、`confUpper`、`predLower`、`predUpper`。"
   },
   "predictionBandData.layers#summary": {
     "hash": "fa52cf89fb10",

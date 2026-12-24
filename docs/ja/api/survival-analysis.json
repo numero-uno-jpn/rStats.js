@@ -872,7 +872,7 @@
   "CrrResult.logBfitj#summary": {
     "hash": "d8cb6590ff47",
     "en": "The logarithms of `bfitj`, kept only where an increment leaves the range of a double (a covariate far from 0, such\nas a date): `predictCrr` then works from these. Not in R's `crr`.",
-    "ja": ""
+    "ja": "`bfitj` の対数で、増分が倍精度の範囲を外れる場合 (日付のように 0 から遠い共変量) にだけ保持します: このとき `predictCrr` はこれを使って計算します。R の `crr` にはありません。"
   },
   "CrrResult.loglik#summary": {
     "hash": "b543fc3842c1",
@@ -1982,8 +1982,7 @@
   "SurvfitResult.seRmean#summary": {
     "hash": "a5d88936d4d5",
     "en": "Standard error of `rmean` per stratum (NaN when rmean is \"none\"): Greenwood's, or for a robust curve the\ninfinitesimal jackknife with the same subjects as `stdErr`.",
-    "ja": "層ごとの `rmean` の標準誤差です (rmean が \"none\" の場合は NaN)。",
-    "stale": true
+    "ja": "層ごとの `rmean` の標準誤差です (rmean が \"none\" の場合は NaN): Greenwood のもの、ロバストな曲線の場合は `stdErr` と同じ被験者による無限小ジャックナイフです。"
   },
   "SurvfitResult.stdChaz#summary": {
     "hash": "cef66e62fbb5",
@@ -2173,8 +2172,7 @@
   "SurvregOptions.cluster#summary": {
     "hash": "f01797e0afef",
     "en": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term. A row whose label is missing (null or NaN) is left out.",
-    "ja": "各観測値のクラスターです (R の `cluster()`)。指定すると、分散はクラスターごとに合計したロバスト分散になります。\n式の形では `cluster(id)` の項です。",
-    "stale": true
+    "ja": "各観測値のクラスターです (R の `cluster()`)。指定すると、分散はクラスターごとに合計したロバスト分散になります。\n式の形では `cluster(id)` の項です。ラベルが欠測 (null または NaN) の行は除きます。"
   },
   "SurvregOptions.confLevel#summary": {
     "hash": "d481a450c564",
@@ -3274,8 +3272,7 @@
   "coxZph#@throws": {
     "hash": "8232d75010c9",
     "en": "Error for no events, fewer than two distinct event times, a transform that is constant at the event times\n  (those with different covariates among the subjects at risk), or singular information.",
-    "ja": "イベントがない場合、相異なるイベント時刻が 2 つ未満の場合、変換が定数になる場合、または情報行列が特異な場合はエラーになります。",
-    "stale": true
+    "ja": "イベントがない場合、相異なるイベント時刻が 2 つ未満の場合、変換がイベント時刻 (リスク集合の被験者の共変量が異なる時刻) で定数になる場合、または情報行列が特異な場合はエラーになります。"
   },
   "coxZph#summary": {
     "hash": "12b207d5d944",

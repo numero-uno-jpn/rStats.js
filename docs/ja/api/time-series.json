@@ -1037,8 +1037,7 @@
   "EtsResult.sigma2#summary": {
     "hash": "731ace9a74cf",
     "en": "The variance of the errors: the sum of squared errors over (the observed values less `nParams`).",
-    "ja": "誤差の分散です: 誤差の二乗和を (n - nParams) で割った値です。",
-    "stale": true
+    "ja": "誤差の分散です: 誤差の二乗和を (観測された値の数から `nParams` を引いた値) で割った値です。"
   },
   "EtsResult.spec#summary": {
     "hash": "1e6ebb1f7517",
@@ -1198,8 +1197,7 @@
   "ForecastArimaResult.fitted#summary": {
     "hash": "899e7dfc36fd",
     "en": "Fitted values on the original scale: the series less `residuals`, as R's. The residuals are divided by the square\nroot of their variance factor, so after a missing value (and at the start of a series) these are not quite the\none-step predictions.",
-    "ja": "元の尺度での当てはめ値です。",
-    "stale": true
+    "ja": "元の尺度での当てはめ値です: R と同じく、系列から `residuals` を引いたものです。残差はその分散係数の平方根で割るため、欠測値の後 (と系列の始め) では、厳密には 1 期先予測ではありません。"
   },
   "ForecastArimaResult.lambda#summary": {
     "hash": "3d7376114c71",
@@ -1609,17 +1607,17 @@
   "NaKalmanOptions#summary": {
     "hash": "a4ee19aa3d84",
     "en": "Options of {@link naKalman}.",
-    "ja": ""
+    "ja": "{@link naKalman} のオプションです。"
   },
   "NaKalmanOptions.frequency#summary": {
     "hash": "4b0f11d8db84",
     "en": "The number of observations per unit of time (the seasonal period of \"BSM\"). Default `1`.",
-    "ja": ""
+    "ja": "単位時間あたりの観測数 (\"BSM\" の季節周期) です。既定は `1`。"
   },
   "NaKalmanOptions.type#summary": {
     "hash": "398cee5eba2d",
     "en": "The structural model, as {@link structTS}'s: \"level\", \"trend\" or \"BSM\". Default: \"BSM\" when the frequency is above 1, else \"trend\".",
-    "ja": ""
+    "ja": "構造モデルで、{@link structTS} のものと同じです: \"level\"、\"trend\"、\"BSM\" のいずれかです。既定: 頻度が 1 より大きい場合は \"BSM\"、それ以外は \"trend\"。"
   },
   "PacfOptions#summary": {
     "hash": "d6327edae629",
@@ -2284,7 +2282,7 @@
   "TseriesTest.alternative#summary": {
     "hash": "6eea8e3b55ba",
     "en": "The alternative, when one other than the default was asked (\"explosive\"; \"less\" or \"greater\" of runsTest).",
-    "ja": ""
+    "ja": "既定以外の対立仮説を指定した場合の、対立仮説です (\"explosive\"。runsTest の \"less\" または \"greater\")。"
   },
   "TseriesTest.method#summary": {
     "hash": "ed62e6826bbb",
@@ -2474,8 +2472,7 @@
   "arima#summary": {
     "hash": "b0943a294ada",
     "en": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.\n\nA differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,\nthrough the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the\nlog-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level\notherwise; with `kappa` given the level always stays in. The likelihood is that of the differences: the d + D s\nobservations that determine the past levels are not counted, where R leaves out those whose prediction variance is\n10000 or more, one too few for some models with d + D of 3 or more, and one too many after a long gap with d = 2.\n\nThe likelihood of a differenced model is searched from the starting values and, for method \"ML\", from the estimates by\nthe conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,\nwhere R's can stop some units below the maximum. A maximum there has a warning. Method \"CSS\" uses every difference\nwhose values are observed.",
-    "ja": "正確な最尤法 (Kalman フィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。",
-    "stale": true
+    "ja": "正確な最尤法 (Kalman フィルタ) または条件付き平方和によって ARIMA モデルを当てはめます。R の `arima()` と同等です。推定値は最適点まで求めますが、R の最適化アルゴリズムではわずかに手前で停止する場合があります。\n\n差分を取るモデルは、系列の水準にも回帰変数の原点にも依存しません。R の尤度は、過去の水準の事前分布 (0 のまわりの分散 `kappa`) を通じて依存します。ここでの結果は、それによる対数尤度の変化が 0.01 以下である限り (かつ水準が階差の 10000 倍未満である限り) R と同じで、それ以外は水準を除いた系列の結果です。`kappa` を指定すると、水準は常に残ります。尤度は差分のものです: 過去の水準を定める d + D s 個の観測値は数えません。R は予測分散が 10000 以上のものを除くため、d + D が 3 以上の一部のモデルでは 1 個少なく、d = 2 で長い欠測の後では 1 個多くなります。\n\n差分を取るモデルの尤度は、初期値から、また method \"ML\" では条件付き平方和の推定値からも探索し、探索が AR 部分の単位根のそばで終わる場合は、十分内側の点からもう一度探索します。そのような場合、R は最大値より数単位低いところで止まることがあります。そこに最大値がある場合は警告を出します。method \"CSS\" は、値が観測されたすべての差分を使います。"
   },
   "arima0#@param options": {
     "hash": "70848546ec3e",
@@ -2655,14 +2652,12 @@
   "boxCoxLambda#@param x": {
     "hash": "06191ed648a6",
     "en": "Positive observations of a time series, in order of time.",
-    "ja": "変換、または lambda の選択に使う正の時系列の観測値。",
-    "stale": true
+    "ja": "時系列の正の観測値を、時間の順に並べたものです。"
   },
   "boxCoxLambda#summary": {
     "hash": "9502adce527b",
     "en": "Chooses the Box-Cox lambda of a time series by Guerrero's method (default) or the profile log-likelihood. `x` is\nalways treated as a time series: both methods depend on the order of its values (Guerrero's groups consecutive values;\n\"loglik\" is the likelihood of a regression on a linear trend, with seasonal dummies for a frequency above 1), and\n\"loglik\" lies on a grid of 0.05. For the maximum likelihood lambda of an ordinary sample, which is continuous and does\nnot depend on the order, use {@link powerTransform}. Guerrero's search of data\nthat are not strictly positive (R's warning) starts at 0 at the lowest, as R's. A series of at most two\nperiods (missing values included) gives 1, as R's; `lower` above `upper` is an error (R's Guerrero search returns\na value there), as is a frequency of 0 or below.\nEquivalent to `forecast::BoxCox.lambda()` in R.",
-    "ja": "Guerrero の方法 (既定) またはプロファイル対数尤度によって Box-Cox の lambda を選択します。厳密に正でないデータでの Guerrero の探索 (R の警告) は、R と同じく最も低くて 0 から始まります。2 周期以下の系列 (欠測値を含む) は、R と同じく 1 を返します。`lower` が `upper` より大きいときはエラーです (R の Guerrero の探索はそこで値を返します)。0 以下の frequency もエラーです。\nR の `forecast::BoxCox.lambda()` と同等です。",
-    "stale": true
+    "ja": "Guerrero の方法 (既定) またはプロファイル対数尤度によって 時系列の Box-Cox の lambda を選択します。`x` は常に時系列として扱います: どちらの方法も値の順序に依存し (Guerrero の方法は連続する値をまとめます。\"loglik\" は線形トレンドへの回帰の尤度で、頻度が 1 より大きい場合は季節ダミーを含みます)、\"loglik\" は 0.05 刻みの格子上にあります。順序に依存しない、連続な通常の標本の最尤の lambda には {@link powerTransform} を使ってください。厳密に正でないデータでの Guerrero の探索 (R の警告) は、R と同じく最も低くて 0 から始まります。2 周期以下の系列 (欠測値を含む) は、R と同じく 1 を返します。`lower` が `upper` より大きいときはエラーです (R の Guerrero の探索はそこで値を返します)。0 以下の frequency もエラーです。\nR の `forecast::BoxCox.lambda()` と同等です。"
   },
   "boxTest#@param options": {
     "hash": "88a1259239e4",
@@ -2677,8 +2672,7 @@
   "boxTest#summary": {
     "hash": "94d6ae1f5095",
     "en": "Box-Pierce or Ljung-Box test of white noise (stats' `Box.test()`): r_k the autocorrelations (mean removed, divided by\nn), Q = n sum r_k^2 or n (n + 2) sum r_k^2 / (n - k), chi-squared on lag - fitdf degrees of freedom.\nEquivalent to R's `Box.test()`. As R, `lag` is truncated toward zero, a negative lag is an error, and lag 0 or a lag of\nn or more (one observation, too) gives a statistic and p-value of NaN (R's NA). With `fitdf` equal to `lag` no degrees\nof freedom are left and the p-value is 0 whatever the series, as R's: take a larger lag.",
-    "ja": "白色雑音に対する Box-Pierce 検定または Ljung-Box 検定です (stats の `Box.test()`): r_k は自己相関 (平均を除き、n で除算)、Q = n sum r_k^2 または n (n + 2) sum r_k^2 / (n - k) です。自由度 lag - fitdf のカイ二乗分布を使用します。\nR の `Box.test()` と同等です。R と同じく、`lag` は 0 に向かって切り捨てられ、負の lag はエラーで、lag が 0 の場合や n 以上の場合 (観測 1 つも) は、統計量と p 値が NaN (R の NA) になります。",
-    "stale": true
+    "ja": "白色雑音に対する Box-Pierce 検定または Ljung-Box 検定です (stats の `Box.test()`): r_k は自己相関 (平均を除き、n で除算)、Q = n sum r_k^2 または n (n + 2) sum r_k^2 / (n - k) です。自由度 lag - fitdf のカイ二乗分布を使用します。\nR の `Box.test()` と同等です。R と同じく、`lag` は 0 に向かって切り捨てられ、負の lag はエラーで、lag が 0 の場合や n 以上の場合 (観測 1 つも) は、統計量と p 値が NaN (R の NA) になります。`fitdf` が `lag` と等しい場合は自由度が残らないため、R と同じく、系列が何であっても p 値は 0 です: より大きいラグを指定してください。"
   },
   "boxTest.dataUsage#summary": {
     "hash": "3c90ef77142d",
@@ -2973,7 +2967,7 @@
   "dmTest.alternative#summary": {
     "hash": "43dbbd9daf21",
     "en": "The alternative, when a one-sided one was asked.",
-    "ja": ""
+    "ja": "片側の対立仮説を指定した場合の、対立仮説です。"
   },
   "dmTest.dataUsage#summary": {
     "hash": "3c90ef77142d",
@@ -3063,8 +3057,7 @@
   "findfrequency#summary": {
     "hash": "88efef7fca38",
     "en": "The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the\ndetrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at\nthe largest value after the spectrum first rises (1 if that is the last frequency). As forecast's, the bound 10 is in the\nsquared unit of the series: a series in small units (tenths of what gave 12) can give 1, so scale it to a standard\ndeviation of 10 or more first.\nEquivalent to `forecast::findfrequency()` in R.",
-    "ja": "系列の卓越周期です (forecast の `findfrequency()`): トレンド除去後の系列の AR スペクトルの最大値が 10 を超えなければ 1 です。超える場合は、その最大位置の f に対して round(1 / f) とします。最大値が最低周波数にある場合は、スペクトルが最初に上昇した後の最大値の位置を使います (それが最後の周波数なら 1)。\nR の `forecast::findfrequency()` と同等です。",
-    "stale": true
+    "ja": "系列の卓越周期です (forecast の `findfrequency()`): トレンド除去後の系列の AR スペクトルの最大値が 10 を超えなければ 1 です。超える場合は、その最大位置の f に対して round(1 / f) とします。最大値が最低周波数にある場合は、スペクトルが最初に上昇した後の最大値の位置を使います (それが最後の周波数なら 1)。forecast と同じく、上限の 10 は系列の 2 乗の単位で表されます: 小さい単位の系列 (12 となった系列の 10 分の 1) は 1 になることがあるため、まず標準偏差が 10 以上になるように尺度を変えてください。\nR の `forecast::findfrequency()` と同等です。"
   },
   "forecast#@param object": {
     "hash": "cf1a24e4bd1c",
@@ -3094,8 +3087,7 @@
   "forecastArima#summary": {
     "hash": "02a5cec1eb07",
     "en": "Fits an ARIMA model as forecast's `Arima()`: stats' arima on the Box-Cox transformed series, with a drift, and\nforecast's innovations variance, AICc and BIC.\nEquivalent to `forecast::Arima()` in R. It differs for a differenced model of a series far from 0: R's variance then\ngrows with the level, through the residuals of the first d + D period values, and here it does not depend on it. Those\nresiduals are R's while they are at most 1% of the sum of squares, and those of the series without its level beyond\nthat; for the estimates see {@link arima}.",
-    "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。",
-    "stale": true
+    "ja": "forecast の `Arima()` と同様に ARIMA モデルを当てはめます。Box-Cox 変換した系列に stats の arima を適用し、ドリフト、forecast のイノベーション分散、AICc、BIC を含みます。\nR の `forecast::Arima()` と同等です。0 から遠い系列の差分を取るモデルでは異なります: このとき R の分散は、最初の d + D period 個の値の残差を通じて水準とともに大きくなりますが、ここでは水準に依存しません。これらの残差は、平方和の 1% 以下である間は R のもので、それを超える場合は水準を除いた系列のものです。推定値については {@link arima} を参照してください。"
   },
   "forecastEts#@param fit": {
     "hash": "c8b07bf0f3db",
@@ -3175,8 +3167,7 @@
   "holt#summary": {
     "hash": "980d94931eda",
     "en": "Holt's linear trend method (forecast's `holt()`): ets AAN (AAdN damped, MMN exponential); `initial: \"simple\"`\nstarts at l = y_1, b = y_2 - y_1 (from the first two observed values where one of them is missing; not with `damped`,\nwhich takes the optimal start with a warning, as R).\nEquivalent to `forecast::holt()` in R.",
-    "ja": "Holt の線形トレンド法です (forecast の `holt()`): ets AAN (減衰の場合は AAdN、指数トレンドの場合は MMN) です。`initial: \"simple\"` の場合は l = y_1、b = y_2 - y_1 から開始します。\nR の `forecast::holt()` と同等です。",
-    "stale": true
+    "ja": "Holt の線形トレンド法です (forecast の `holt()`): ets AAN (減衰の場合は AAdN、指数トレンドの場合は MMN) です。`initial: \"simple\"` の場合は l = y_1、b = y_2 - y_1 から開始します (どちらかが欠測の場合は、最初の 2 つの観測値から開始します。`damped` とは併用できず、R と同じく警告を出して最適な初期値を使います)。\nR の `forecast::holt()` と同等です。"
   },
   "holtWinters#@param options": {
     "hash": "e6e649adb0c8",
@@ -3701,27 +3692,27 @@
   "naKalman#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": ""
+    "ja": "⟦code1⟧"
   },
   "naKalman#@param options": {
     "hash": "40b2aafc9149",
     "en": "See {@link NaKalmanOptions}.",
-    "ja": ""
+    "ja": "{@link NaKalmanOptions} を参照してください。"
   },
   "naKalman#@param x": {
     "hash": "3f6dca921a4b",
     "en": "The time series; NaN (or null) where a value is missing.",
-    "ja": ""
+    "ja": "時系列です。値が欠測の箇所は NaN (または null) にします。"
   },
   "naKalman#@throws": {
     "hash": "461d7df846ab",
     "en": "RangeError for infinite values, fewer than 3 observed values of a series with missing values, a frequency of\n  0 or below, an unknown type and a \"BSM\" frequency that is not an integer of at least 2.",
-    "ja": ""
+    "ja": "無限大の値、欠測値を含む系列で観測値が 3 個未満、0 以下の頻度、未知の種類、\"BSM\" で 2 以上の整数でない頻度の場合に RangeError を投げます。"
   },
   "naKalman#summary": {
     "hash": "931fcc457aa4",
     "en": "Fills the missing values of a time series by Kalman smoothing on a structural model fitted by maximum likelihood\n({@link structTS}): each missing value becomes the smoothed level, plus the smoothed season for \"BSM\". The observed\nvalues are returned as given. Equivalent to `imputeTS::na_kalman()` in R. It does what `na_kalman` does with its\ndefaults (`model = \"StructTS\"`, `smooth = TRUE`).\n\nMissing values may be at the start, inside and at the end. A missing first value, which {@link structTS} (like R's\n`StructTS`) refuses, is given the first observed value for the fit and the smoothing, and then replaced by the\nsmoothed value there like any other: this reproduces `na_kalman`'s values (only that one value is added; further\nleading missing values stay missing for the model). It counts as an observation of the model, so the values filled\nbefore the first observation lean towards it; a smoother that only extrapolates backwards would give others.\nThe results agree with `na_kalman`'s to about 1e-6 relative (the optimiser's tolerance); seasonal series were not\ncompared with it.\n\nA series without missing values is returned unchanged (no model is fitted); when all observed values are equal, the\nmissing ones get that value, with a warning. The fit's warnings (a convergence problem of the optimiser) go to\n{@link setWarningHandler}.",
-    "ja": ""
+    "ja": "最尤法で当てはめた構造モデル ({@link structTS}) 上の Kalman 平滑化によって、時系列の欠測値を補います: 各欠測値は平滑化した水準 (\"BSM\" では平滑化した季節成分を加えたもの) になります。観測値は与えられたまま返します。R の `imputeTS::na_kalman()` と同等です。`na_kalman` の既定 (`model = \"StructTS\"`、`smooth = TRUE`) と同じ処理をします。\n\n欠測値は、先頭、内部、末尾のいずれにあってもかまいません。最初の値が欠測の場合、{@link structTS} (R の `StructTS` と同じく) はこれを受け付けないため、当てはめと平滑化には最初の観測値を与え、その後ほかの値と同じく、その位置の平滑化した値に置き換えます: これで `na_kalman` の値が再現されます (追加するのはその 1 つの値だけで、先頭の残りの欠測値はモデルにとって欠測のままです)。これはモデルの観測値の 1 つとして数えられるため、最初の観測値より前に補う値はそちらに寄ります。後ろ向きに外挿するだけの平滑化では別の値になります。結果は `na_kalman` と相対で約 1e-6 (最適化の許容誤差) まで一致します。季節性のある系列は比較していません。\n\n欠測値のない系列はそのまま返します (モデルは当てはめません)。観測値がすべて等しい場合、欠測値はその値になり、警告を出します。当てはめの警告 (最適化の収束の問題) は {@link setWarningHandler} に渡します。"
   },
   "naive#@param options": {
     "hash": "1dba8ba21ae9",
@@ -3941,8 +3932,7 @@
   "predictHoltWinters#summary": {
     "hash": "0070a6ef3d96",
     "en": "Predictions from a {@link holtWinters} fit with intervals (stats' `predict.HoltWinters()`): additive and\nnon-seasonal models var(residuals) (1 + sum_{j<h} psi_j^2), psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f\n= 0]; multiplicative models var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 with psi_0 = 1 (R takes\nalpha + gamma (1 - alpha) there, so its intervals are too narrow) and cyclic seasonal indices (R reads the seasonal factors at fixed positions of its coefficient vector instead: R bug 19369; equal for h < f with\na trend).\nEquivalent to R's `predict()`.",
-    "ja": "{@link holtWinters} の当てはめから区間を伴う予測値を求めます (stats の `predict.HoltWinters()`): 加法モデルと非季節モデルでは var(residuals) (1 + sum_{j<h} psi_j^2)、psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f = 0] です。乗法モデルでは var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 とし、季節インデックスは循環します (R は代わりに係数ベクトル内の固定位置から季節因子を読み取ります。R bug 19369。トレンドがある場合、h < f では一致します)。\nR の `predict()` と同等です。",
-    "stale": true
+    "ja": "{@link holtWinters} の当てはめから区間を伴う予測値を求めます (stats の `predict.HoltWinters()`): 加法モデルと非季節モデルでは var(residuals) (1 + sum_{j<h} psi_j^2)、psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f = 0] です。乗法モデルでは var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 とし、psi_0 = 1 (R はそこで alpha + gamma (1 - alpha) を取るため、区間が狭くなりすぎます) で、季節インデックスは循環します (R は代わりに係数ベクトル内の固定位置から季節因子を読み取ります。R bug 19369。トレンドがある場合、h < f では一致します)。\nR の `predict()` と同等です。"
   },
   "predictHoltWinters.fit#summary": {
     "hash": "c12753f91a02",
@@ -4237,8 +4227,7 @@
   "terasvirtaTest#summary": {
     "hash": "15fa2bacff24",
     "en": "Teraesvirta's neural network test for neglected nonlinearity (tseries' `terasvirta.test()`): y_t on 1 and its lags,\nthen also on the second and third order products of the lags; Chisq = n log(SSR0 / SSR1) (n the series length) or\nF on (df, n - 2 lag - 1 - df), the residual degrees of freedom of the larger regression (tseries takes n - lag - df).\nThe series is standardised when `scale` (default).\nEquivalent to `tseries::terasvirta.test()` in R. A lag below 1 is an error and a constant series gives NaN, as R.",
-    "ja": "非線形性の見落としに対する Teraesvirta のニューラルネットワーク検定です (tseries の `terasvirta.test()`): y_t を 1 とそのラグに回帰し、さらにラグの 2 次および 3 次の積にも回帰します。Chisq = n log(SSR0 / SSR1) (n は系列長)、または F (df, n - lag - df) です (log 14)。`scale` が true (既定) の場合は系列を標準化します。\nR の `tseries::terasvirta.test()` と同等です。R と同じく、1 未満のラグはエラーで、定数の系列は NaN を返します。",
-    "stale": true
+    "ja": "非線形性の見落としに対する Teraesvirta のニューラルネットワーク検定です (tseries の `terasvirta.test()`): y_t を 1 とそのラグに回帰し、さらにラグの 2 次および 3 次の積にも回帰します。Chisq = n log(SSR0 / SSR1) (n は系列長)、または F (df, n - 2 lag - 1 - df) です (大きい方の回帰の残差の自由度。tseries は n - lag - df を取ります)。`scale` が true (既定) の場合は系列を標準化します。\nR の `tseries::terasvirta.test()` と同等です。R と同じく、1 未満のラグはエラーで、定数の系列は NaN を返します。"
   },
   "thetaf#@param options": {
     "hash": "1c4f1905612a",
@@ -4253,8 +4242,7 @@
   "thetaf#summary": {
     "hash": "cf4e1a443c77",
     "en": "The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a\nmultiplicative decompose when seasonal (additive, with a warning, where a value is 0 or below: R divides by seasonal\nfactors that mean nothing there), ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised\n(R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the\nadjusted scale); the user's decision, log 91-92. Missing values are accepted without a seasonal period (ets skips them,\nthe slope leaves them out, with R's warning \"n missing values deleted\"; 1.47.0), an error with one, as R's.\nEquivalent to `forecast::thetaf()` in R.",
-    "ja": "theta 法です (forecast の `thetaf()`): 季節性検定 |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n)、季節性がある場合は乗法分解、MSE による ses を行います。平均は ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) で、b は lm(y ~ t) の傾きです。季節成分を再適用します。季節性がある場合は R と異なります。区間の上下限も季節成分を再適用します (R は調整済み尺度の幅を季節成分を再適用した平均に加えます)。残差は y - fitted です (R の残差は調整済み尺度)。ユーザーの決定については log 91-92 を参照してください。季節の周期がなければ欠測値を受け付け (ets はそれを飛ばし、傾きはそれを除き、R の警告 \"n missing values deleted\" が付きます。1.47.0)、季節の周期があると R と同じくエラーです。\nR の `forecast::thetaf()` と同等です。",
-    "stale": true
+    "ja": "theta 法です (forecast の `thetaf()`): 季節性検定 |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n)、季節性がある場合は乗法分解 (値に 0 以下がある場合は、警告を出して加法分解。R は、そこでは意味を持たない季節因子で割ります)、MSE による ses を行います。平均は ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) で、b は lm(y ~ t) の傾きです。季節成分を再適用します。季節性がある場合は R と異なります。区間の上下限も季節成分を再適用します (R は調整済み尺度の幅を季節成分を再適用した平均に加えます)。残差は y - fitted です (R の残差は調整済み尺度)。ユーザーの決定については log 91-92 を参照してください。季節の周期がなければ欠測値を受け付け (ets はそれを飛ばし、傾きはそれを除き、R の警告 \"n missing values deleted\" が付きます。1.47.0)、季節の周期があると R と同じくエラーです。\nR の `forecast::thetaf()` と同等です。"
   },
   "trendcycle#@param dec": {
     "hash": "c81719aa4bf1",

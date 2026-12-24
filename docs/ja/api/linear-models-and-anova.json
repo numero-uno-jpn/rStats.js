@@ -37,8 +37,7 @@
   "Anova#summary": {
     "hash": "23acb861fad9",
     "en": "Type II or type III tests of the terms of a linear model. Equivalent to `car::Anova()` in R. As\n`car::Anova(fit, type = 2)` or `type = 3` for an `lm` fit: columns `Sum Sq`, `Df`, `F value`, `Pr(>F)`; rows the terms (type III: `(Intercept)` first when the\nmodel has one) and `Residuals`.\n\nType II tests each term after all the others except the terms that contain it (car's marginality; it does not\ndepend on the contrasts). In a formula without an intercept (`y ~ 0 + A + B`) only the first factor has a column for each of\nits levels, so that the type II table depends on the order of the terms, as car's. Type III tests each column set of the model's own matrix after all the other columns, so\nit depends on the contrasts (`contr.sum` is the usual choice).\n\nErrors as car: `residual df = 0`, `residual sum of squares is 0 (within rounding error)`, and for type III `there\nare aliased coefficients in the model`. Type II of a model with only an intercept gives the type III table with a\nwarning.",
-    "ja": "Type II または Type III の、線形モデルの項の検定です。R の `car::Anova()` と同等です。\n`lm` の当てはめに `car::Anova(fit, type = 2)` または `type = 3` を使ったときと同じく、列は `Sum Sq`、`Df`、`F value`、`Pr(>F)` で、\n行は項 (Type III では、モデルに切片があるときは先頭が `(Intercept)`) と `Residuals` です。\n\nType II は、各項を、その項を含む項を除いた他のすべての項の後で検定します (car の周辺性。対比には依存しません)。\nType III は、モデル自身の行列の各列の組を、他のすべての列の後で検定します。\nそのため対比に依存します (`contr.sum` が通常の選択です)。\n\nエラーは car と同じです: `residual df = 0`、`residual sum of squares is 0 (within rounding error)`、および Type III の場合のみ `there\nare aliased coefficients in the model`。切片だけのモデルの Type II は、\n警告つきで Type III の表になります。",
-    "stale": true
+    "ja": "Type II または Type III の、線形モデルの項の検定です。R の `car::Anova()` と同等です。\n`lm` の当てはめに `car::Anova(fit, type = 2)` または `type = 3` を使ったときと同じく、列は `Sum Sq`、`Df`、`F value`、`Pr(>F)` で、\n行は項 (Type III では、モデルに切片があるときは先頭が `(Intercept)`) と `Residuals` です。\n\nType II は、各項を、その項を含む項を除いた他のすべての項の後で検定します (car の周辺性。対比には依存しません)。切片のない式 (`y ~ 0 + A + B`) では、水準ごとの列を持つのは最初の因子だけです。そのため car と同じく、Type II の表は項の順序によります。\nType III は、モデル自身の行列の各列の組を、他のすべての列の後で検定します。\nそのため対比に依存します (`contr.sum` が通常の選択です)。\n\nエラーは car と同じです: `residual df = 0`、`residual sum of squares is 0 (within rounding error)`、および Type III の場合のみ `there\nare aliased coefficients in the model`。切片だけのモデルの Type II は、\n警告つきで Type III の表になります。"
   },
   "AnovaOptions#summary": {
     "hash": "f7e3482c3c4f",
@@ -2353,8 +2352,7 @@
   "predict#@param newdata": {
     "hash": "e78b8bdaf471",
     "en": "New predictor values, with the columns of `x` (no column of ones); for a fit from a formula, a data\n  frame with the columns of the formula's variables, whose calls (`log(x)`, `poly(x, 2)`, `scale(x)`, `ns(x)`,\n  `factor(g)`, ...) reuse what they learned in the fit (R's safe prediction) and whose `offset()` terms are added;\n  rows with a missing value give NaN. The empty string \"\" of an empty cell is a missing value here, and in the new\n  data of the other predictions, unless it is a level of the factor in the fit.",
-    "ja": "新しい説明変数の値です。`x` と同じ列を持ちます (1 の列は含みません)。式で当てはめた fit のときは、式の\n  変数の列を持つデータフレームで、その呼び出し (`log(x)`、`poly(x, 2)`、`scale(x)`、`ns(x)`、\n  `factor(g)` など) は当てはめで学んだ値を使い回し (R の safe prediction)、`offset()` の項は足します。\n  欠測値のある行は NaN になります。",
-    "stale": true
+    "ja": "新しい説明変数の値です。`x` と同じ列を持ちます (1 の列は含みません)。式で当てはめた fit のときは、式の\n  変数の列を持つデータフレームで、その呼び出し (`log(x)`、`poly(x, 2)`、`scale(x)`、`ns(x)`、\n  `factor(g)` など) は当てはめで学んだ値を使い回し (R の safe prediction)、`offset()` の項は足します。\n  欠測値のある行は NaN になります。空のセルを表す空文字列 \"\" は、当てはめの因子の水準でない限り、ここでも、ほかの予測の新しいデータでも欠測値です。"
   },
   "predict#@param options": {
     "hash": "3af0bdf359cc",

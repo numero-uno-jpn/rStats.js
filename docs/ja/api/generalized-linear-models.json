@@ -432,8 +432,7 @@
   "GlmOptions.start#summary": {
     "hash": "c156d498b9ac",
     "en": "Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step\nfrom them leaves the range of the link (R's error \"no valid set of coefficients has been found\"), it starts again\nfrom the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum\ninside the range (often with binomial and the identity link).",
-    "ja": "初期係数です (切片が先頭)。",
-    "stale": true
+    "ja": "初期係数です (切片が先頭)。既定では R と同じく応答から当てはめを始めます。そこからの最初のステップがリンクの範囲を外れる場合 (R のエラー \"no valid set of coefficients has been found\") は、切片だけのモデルの当てはめの一定の線形予測子から始め直します。それでも範囲内の最大値に到達しない場合はエラーのままです (binomial と identity リンクの組み合わせでよくあります)。"
   },
   "GlmOptions.weights#summary": {
     "hash": "6f15ab4d432a",
@@ -458,8 +457,7 @@
   "GlmPredictOptions.newoffset#summary": {
     "hash": "c786e67dd1d6",
     "en": "Offset for `newdata` (added to the formula's offsets for a data frame). Default 0; required when the fit's offset was\ngiven as an array other than 0, or when a fit with an offset is given a matrix (a RangeError without it). RangeError without `newdata`.",
-    "ja": "`newdata` のオフセットです (データフレームのときは式のオフセットに足します)。既定は 0。`newdata` なしでは RangeError です。",
-    "stale": true
+    "ja": "`newdata` のオフセットです (データフレームの場合は式のオフセットに加えます)。既定は 0。当てはめのオフセットを 0 以外の配列で与えた場合、またはオフセットのある当てはめに行列を渡す場合は必須です (指定しないと RangeError)。`newdata` を指定せずにこのオプションを指定すると RangeError です。"
   },
   "GlmPredictOptions.type#summary": {
     "hash": "88b67fff2b1a",

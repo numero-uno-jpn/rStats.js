@@ -402,6 +402,14 @@
 "pivotWider:options.valuesFrom:label":{"text":"Werte aus","en":"c1391d421f4a","source":"machine"},
 "pivotWider:options:help":{"text":"Siehe `PivotWiderOptions`; wählt ID-, Namens- und Wertespalten aus.","en":"85895c1be35c","source":"machine"},
 "pivotWider:options:label":{"text":"Optionen","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:options.confLevel:help":{"text":"Das Konfidenzniveau des Wald-Intervalls von lambda. Standard: `0.95`.","en":"cdfc8beac1da","source":"machine"},
+"powerTransform:options.confLevel:label":{"text":"Konfidenzniveau","en":"679326f4a3dc","source":"machine"},
+"powerTransform:options.family:help":{"text":"Die Transformation: \"bcPower\" (Box-Cox, streng positive Werte; Standard) oder \"yjPower\" (Yeo-Johnson).","en":"40a592e509f1","source":"machine"},
+"powerTransform:options.family:label":{"text":"Modellfamilie","en":"f71fb8d32b38","source":"machine"},
+"powerTransform:options:help":{"text":"Siehe `PowerTransformOptions`.","en":"6271c704840a","source":"machine"},
+"powerTransform:options:label":{"text":"Optionen","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:x:help":{"text":"Die Stichprobe; fehlende Werte werden weggelassen.","en":"bf5cf23c56b4","source":"machine"},
+"powerTransform:x:label":{"text":"Eingabewerte","en":"2fa399492c4d","source":"machine"},
 "ppoints:n:help":{"text":"Anzahl der Positionen oder eine Stichprobe, deren Länge die Anzahl der Positionen bestimmt.","en":"62c72dec7c16","source":"machine"},
 "ppoints:n:label":{"text":"Anzahl der Punkte","en":"7f39c4cc9b2a","source":"machine"},
 "ppoints:options.a:help":{"text":"Der Offset, in der Praxis im Bereich [0, 1] (R prüft ihn nicht). Standard `3/8` für n <= 10, sonst `1/2`.","en":"ba3458c49d23","source":"machine"},
@@ -655,5 +663,9 @@
 "xtabs:options.weights:help":{"text":"Gewichte, die anstelle der Zeilenanzahl summiert werden (als linke Seite): ein Array parallel zu den Zeilen oder der Name einer Spalte.","en":"55b923c1b508","source":"machine"},
 "xtabs:options.weights:label":{"text":"Gewichte","en":"147ec1549866","source":"machine"},
 "xtabs:options:help":{"text":"Siehe `XtabsOptions`; steuert sparse Ausgabe, fehlende Werte und Gewichtung.","en":"b9e56742ad15","source":"machine"},
-"xtabs:options:label":{"text":"Optionen","en":"d0db8b5e364b","source":"machine"}
+"xtabs:options:label":{"text":"Optionen","en":"d0db8b5e364b","source":"machine"},
+"yjPower:lambda:help":{"text":"Der Potenzparameter; zu seiner Schätzung siehe `powerTransform`.","en":"9d00b7e35ff3","source":"machine"},
+"yjPower:lambda:label":{"text":"Parameter Lambda","en":"5af405e656e0","source":"machine"},
+"yjPower:x:help":{"text":"Numerische Werte, die transformiert werden; fehlende Werte bleiben fehlend.","en":"05cce22bf021","source":"machine"},
+"yjPower:x:label":{"text":"Eingabewerte","en":"2fa399492c4d","source":"machine"}
 }}

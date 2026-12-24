@@ -22,8 +22,7 @@
   "AnovaLoessResult.rss#summary": {
     "hash": "d5e37f4ef1b0",
     "en": "The residual sums of squares (weighted by the prior weights).",
-    "ja": "残差平方和です。",
-    "stale": true
+    "ja": "残差平方和です (事前の重みで重み付けします)。"
   },
   "AnovaLoessResult.warnings#summary": {
     "hash": "74977d8c54fd",
@@ -228,8 +227,7 @@
   "LoessResult.enp#summary": {
     "hash": "6aa61f818d46",
     "en": "The equivalent number of parameters, tr(L'L) (one.delta + 2 traceHat - n without weights).",
-    "ja": "等価パラメータ数です。one.delta + 2 traceHat - n です。",
-    "stale": true
+    "ja": "等価パラメータ数です。tr(L'L) です (重みがない場合は one.delta + 2 traceHat - n)。"
   },
   "LoessResult.fitted#summary": {
     "hash": "d51ceddfde28",
@@ -249,8 +247,7 @@
   "LoessResult.oneDelta#summary": {
     "hash": "3477bd60c5be",
     "en": "tr((I - L)'(I - L)) (exact); with unequal prior weights W of W^(1/2) L W^(-1/2).",
-    "ja": "tr((I - L)'(I - L)) (正確な値) です。",
-    "stale": true
+    "ja": "tr((I - L)'(I - L)) (正確な値) です。等しくない事前の重み W がある場合は W^(1/2) L W^(-1/2) についての値です。"
   },
   "LoessResult.residuals#summary": {
     "hash": "d5fd0cb691fa",
@@ -270,8 +267,7 @@
   "LoessResult.surface#summary": {
     "hash": "1a4026840e22",
     "en": "The surface used: `\"direct\"` with two or more predictors, and (with a warning) where the interpolated one is unstable.",
-    "ja": "使った曲面です (説明変数が 2 つ以上のときは `\"direct\"`)。",
-    "stale": true
+    "ja": "使った曲面です (説明変数が 2 つ以上の場合と、(警告とともに) 補間した曲面が不安定な場合は `\"direct\"`)。"
   },
   "LoessResult.traceHat#summary": {
     "hash": "dc61e4b3ceb8",
@@ -281,8 +277,7 @@
   "LoessResult.twoDelta#summary": {
     "hash": "92916c1992f4",
     "en": "tr(((I - L)'(I - L))^2) (exact), with weights as oneDelta.",
-    "ja": "tr(((I - L)'(I - L))^2) (正確な値) です。",
-    "stale": true
+    "ja": "tr(((I - L)'(I - L))^2) (正確な値) です。重みの扱いは oneDelta と同じです。"
   },
   "LoessResult.warnings#summary": {
     "hash": "3db2080f70ed",
@@ -1097,8 +1092,7 @@
   "loess(0)#summary": {
     "hash": "56085368b9dd",
     "en": "Local polynomial regression (LOESS). Equivalent to R's `loess()`. With one predictor the default surface interpolates\nthe local fits at the vertices of a k-d tree as R does; with two to four predictors the surface is computed directly\nat every point (R's two-dimensional interpolation is not reproduced). The statistics (trace of the hat matrix,\none.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,\nrows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.\n\nValues of a predictor that differ by rounding only (0.3 and 0.1 + 0.2) are one value. Where the neighbours of a point\nhardly differ in a direction and the point is far from them beside that difference, the direction is left out of the\nlocal polynomial (R uses it, and the value can then be of any size).\n\nThe interpolated surface can be far more uncertain than the local fits it stands for: beside near-ties (doses with a\nsmall jitter), very skewed x, or a group of points and a gap a thousand times as wide. Where the sum of the absolute\nweights of the observations in it is more than 5 times that of the local fit at an observation, or 1000 times between\nthem, the whole fit (values, statistics, standard errors and predictions) uses the direct surface instead, and a\nwarning says so. Where a value of x is so frequent that the observations near a vertex of the surface have too few\ndifferent values for the degree (R warns \"pseudoinverse used\"), 2 times is enough. This depends on x, the weights, `span`, `degree` and `cell`, not on y (with family `\"symmetric\"` also on\nthe robustness weights). Below these limits the result is R's: between groups of points that lie close together the\ncurve can leave the range of y, with standard errors as large, and from 30 times on a warning says so.\n\nTwo limits remain. Under these bounds an outlier beside a value of x that about half of the rows share can still move\nthe curve at the neighbouring values. And where the direct surface is taken with family `\"symmetric\"` (the warning\nnames the robustness weights), an observation with few neighbours of any weight can get its own value back, outlier or\nnot. Surface `\"direct\"` avoids the first; a larger `span` helps with both.",
-    "ja": "局所多項式回帰 (LOESS) です。R の `loess()` と同等です。説明変数が 1 つのときは、既定の曲面が R と同じく k-d 木の頂点での局所的な当てはめを補間します。説明変数が 2 つから 4 つのときは、すべての点で曲面を直接計算します (R の 2 次元の補間は再現しません)。統計量 (ハット行列のトレース、one.delta、two.delta、残差の標準誤差) は、R の既定が近似するのに対して正確な値です。式を使うと、欠測値のある行は重みとともに除かれます (R の na.omit)。観測が 1 つのときは R と同じくエラーです。",
-    "stale": true
+    "ja": "局所多項式回帰 (LOESS) です。R の `loess()` と同等です。説明変数が 1 つのときは、既定の曲面が R と同じく k-d 木の頂点での局所的な当てはめを補間します。説明変数が 2 つから 4 つのときは、すべての点で曲面を直接計算します (R の 2 次元の補間は再現しません)。統計量 (ハット行列のトレース、one.delta、two.delta、残差の標準誤差) は、R の既定が近似するのに対して正確な値です。式を使うと、欠測値のある行は重みとともに除かれます (R の na.omit)。観測が 1 つのときは R と同じくエラーです。\n\n丸め誤差だけが異なる説明変数の値 (0.3 と 0.1 + 0.2) は 1 つの値です。ある点の近傍がある方向にほとんど違いを持たず、その違いに比べて点が近傍から遠い場合、その方向は局所多項式から除きます (R はその方向を使うため、値がいくらでも大きくなることがあります)。\n\n補間した曲面は、それが代わりをする局所的な当てはめよりはるかに不確かになることがあります: ほぼ同順位の値の近く (小さな揺らぎのある用量)、非常に歪んだ x、点の群とその 1000 倍の幅の隙間がある場合などです。曲面に含まれる観測値の重みの絶対値の和が、ある観測値での局所的な当てはめの 5 倍を超える場合、または観測値の間で 1000 倍を超える場合は、当てはめ全体 (値、統計量、標準誤差、予測値) に直接の曲面を使い、警告を出します。x の値が非常に頻繁で、曲面の頂点の近くの観測値に次数に必要な相異なる値が少なすぎる場合 (R は \"pseudoinverse used\" と警告します) は、2 倍で十分です。これは x、重み、`span`、`degree`、`cell` に依存し、y には依存しません (分布族 `\"symmetric\"` ではロバスト性の重みにも依存します)。これらの限度より下では結果は R と同じです: 近くに集まった点の群の間では曲線が y の範囲を外れることがあり、標準誤差も同じだけ大きくなります。30 倍以上では警告を出します。\n\n2 つの限界が残ります。これらの限度内でも、行の約半数が共有する x の値の近くの外れ値は、隣の値での曲線を動かすことがあります。また、分布族 `\"symmetric\"` で直接の曲面を使う場合 (警告にはロバスト性の重みと出ます)、重みを持つ近傍が少ない観測値は、外れ値であってもなくても、自身の値がそのまま返ることがあります。曲面 `\"direct\"` は 1 つ目を避けられ、大きい `span` は両方に有効です。"
   },
   "loess(1)#@example": {
     "hash": "f2167be5edf2",
@@ -1358,8 +1352,7 @@
   "predictLoess#summary": {
     "hash": "f49ecb92b6f9",
     "en": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, or the direct one that {@link loess} took instead of it, NaN outside\nthe range of the data (as R). Where the neighbours of a point in a gap determine the direct fit only with a sum of\nabsolute weights over 100, a polynomial of a lower degree takes its place, and the standard error is that of the lower degree\nalone. With `se`, the standard\nerrors s sqrt(sum l_i^2 / w_i) (l the operator row of the prediction, w the prior weights: an observation has the\nvariance s^2 / w_i), the residual scale and the degrees of freedom one.delta^2 / two.delta.",
-    "ja": "新しい点での loess の当てはめの予測値です (説明変数が 1 つのときは点ごとの数値、複数のときは行)。R の `predict.loess()` と同等です。補間した曲面では、データの範囲の外は (R と同じく) NaN です。`se` を指定すると、標準誤差 s ||l|| (l は予測の作用素の行)、残差の尺度、および自由度 one.delta^2 / two.delta も返します。",
-    "stale": true
+    "ja": "新しい点での loess の当てはめの予測値です (説明変数が 1 つのときは点ごとの数値、複数のときは行)。R の `predict.loess()` と同等です。補間した曲面、または {@link loess} が代わりに使った直接の曲面では、データの範囲の外は (R と同じく) NaN です。隙間の中の点の近傍が、重みの絶対値の和が 100 を超える形でしか直接の当てはめを定めない場合は、より低い次数の多項式に替え、標準誤差もその低い次数だけのものです。`se` を指定すると、標準誤差 s sqrt(sum l_i^2 / w_i) (l は予測の作用素の行、w は事前の重み: 観測値の分散は s^2 / w_i です)、残差の尺度、および自由度 one.delta^2 / two.delta も返します。"
   },
   "predictLoess.dataUsage#summary": {
     "hash": "3c90ef77142d",
