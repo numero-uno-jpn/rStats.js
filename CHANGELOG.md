@@ -473,6 +473,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `lmer` takes 1.3 to 3 times as long and `glmer` with random slopes about 5 times (300 rows: `lmer` 5 to 60 ms, `glmer` 0.5 s), as they search from more starting points.
 - `rmaMv` with an inner factor takes 3 to 30 times as long (60 estimates: under 0.15 s), with a spatial structure about 4 times; its intervals and profiles 1.5 to 3 times. It finds higher maxima.
 - `arima` takes up to 1.3 times as long and `autoArima` of a monthly series 1.5 times. `clmConfint` with a scale model and some `nlsConfint` are slower too.
+- `mcreg` with "TS" and a bootstrap takes 1.6 times as long (3000 points: 0.7 s per fit), as ties up to rounding are looked for in every pair.
 - `loess` takes half the time; with `surface: "direct"` a fraction of it at 2000 points.
 
 #### Results that change

@@ -12,13 +12,18 @@
 // largest operand, so that data with up to 15 significant digits, whose neighbours lie at least 4.5 units apart, mostly
 // stay distinct.
 
-const bits = new DataView(new ArrayBuffer(8));
+const double = new Float64Array(1);
+const words = new Uint32Array(double.buffer);
+double[0] = -0;
+/** The word that holds the sign and the exponent (the byte order of the machine) */
+const HIGH = words[1] !== 0 ? 1 : 0;
+/** The unit in the last place for each exponent: a table, as some callers ask for every pair of the data */
+const ULPS = Float64Array.from({ length: 2048 }, (_, e) => (e === 0 || e === 0x7ff ? 0 : 2 ** (e - 1075)));
 
 /** The unit in the last place of v; 0 for 0, infinite, NaN and subnormal values (their sums and differences are exact) */
 export function ulpOf(v: number): number {
-  bits.setFloat64(0, v);
-  const e = (bits.getUint16(0) >> 4) & 0x7ff;
-  return e === 0 || e === 0x7ff ? 0 : 2 ** (e - 1075);
+  double[0] = v;
+  return ULPS[(words[HIGH]! >>> 20) & 0x7ff]!;
 }
 
 /**
