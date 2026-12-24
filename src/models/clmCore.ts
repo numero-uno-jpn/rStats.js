@@ -161,13 +161,14 @@ export function categoryTerms(u: number, l: number, link: ClmLink): CategoryTerm
   const logP = logCategoryProbability(u, l, link);
   if (!(logP > -Infinity) || Number.isNaN(logP)) return undefined;
   let ru = 0, gu = 0, rl = 0, gl = 0;
+  // (beyond +-709 f'/f of cloglog and loglog overflows, where f, and with it f', is 0)
   if (u < Infinity) {
     ru = Math.exp(linkLogDensity(u, link) - logP);
-    gu = ru * linkDlogDensity(u, link);
+    if (ru > 0) gu = ru * linkDlogDensity(u, link);
   }
   if (l > -Infinity) {
     rl = Math.exp(linkLogDensity(l, link) - logP);
-    gl = rl * linkDlogDensity(l, link);
+    if (rl > 0) gl = rl * linkDlogDensity(l, link);
   }
   return { logP, ru, rl, gu, gl };
 }
@@ -358,10 +359,15 @@ function evaluateProblem(p: ClmProblem, psi: readonly number[], derivatives: boo
     };
     const u = k === m ? Infinity : eta(k);
     const l = k === 0 ? -Infinity : eta(k - 1);
+    if (!derivatives) {
+      const logP = logCategoryProbability(u, l, p.link);
+      if (!(logP > -Infinity)) return { value: Infinity, gradient: g, hessian: H };
+      value -= w * logP;
+      continue;
+    }
     const ct = categoryTerms(u, l, p.link);
     if (ct === undefined) return { value: Infinity, gradient: g, hessian: H };
     value -= w * ct.logP;
-    if (!derivatives) continue;
     // dη/dψ at both ends (0 at an infinite end)
     const fill = (d: number[], j: number, eta: number, present: boolean): void => {
       if (!present) { d.fill(0); return; }
@@ -555,9 +561,10 @@ export function withScale(p: ClmProblem, psi: readonly number[], zeta: readonly 
  * The minimum of the negative log-likelihood where a parameter may run to infinity on the way (the scale of a group whose
  * slope is held at the wrong sign) or the start lies in a region of negative curvature: Newton steps on the absolute
  * eigenvalues of the Hessian, halved until the likelihood rises, until a step can no longer change the likelihood in its
- * doubles. `status` 0 there, 2 where no step goes up before that, 1 after the last iteration
+ * doubles. `status` 0 there, 2 where no step goes up before that, 1 after the last iteration. `valueAt` is the value alone,
+ * for the halved steps, of which most are not taken
  */
-export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation, start: readonly number[], held?: number, maxIter = 300): NewtonResult {
+export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation, valueAt: (psi: readonly number[]) => number, start: readonly number[], held?: number, maxIter = 300): NewtonResult {
   const all = start.flatMap((_, j) => (j === held ? [] : [j]));
   let psi = start.slice(), ev = evaluate(psi), halvings = 0, iter = 0, status = 1;
   if (!Number.isFinite(ev.value)) throw new RangeError("the likelihood is 0 at the starting values");
@@ -585,8 +592,10 @@ export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation
     for (let b = 0; b < 50; b++, size /= 2) {
       at = psi.slice();
       idx.forEach((j, i) => { at[j] = psi[j]! - size * step[i]!; });
-      const got = evaluate(at);
-      if (got.value < ev.value) { next = got; break; }
+      if (b === 0) {
+        const got = evaluate(at);
+        if (got.value < ev.value) { next = got; break; }
+      } else if (valueAt(at) < ev.value) { next = evaluate(at); break; }
       halvings++;
     }
     // (near the end the rounding of the likelihood hides the rise)

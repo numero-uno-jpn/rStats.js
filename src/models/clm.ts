@@ -1950,7 +1950,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
   const aroundLogit = (problem: ClmProblem, from: readonly (readonly number[])[]): number[][] => {
     const logit: ClmProblem = { ...problem, link: "logit" }, [start] = likely(logit, from);
     if (start === undefined) return [];
-    const { psi, evaluation } = steadyNewton(evaluatorOf(logit), start.v, fixed, 60);
+    const { psi, evaluation } = steadyNewton(evaluatorOf(logit), valueOf(logit), start.v, fixed, 60);
     const free = psi.flatMap((_, j) => (j === fixed ? [] : [j])), H = free.map((i) => free.map((j) => evaluation.hessian[i]![j]!));
     return [psi, ...free.flatMap((_, c) => {
       const row = cholSolve(H, free.map((__, i) => (i === c ? 1 : 0)));
@@ -1979,7 +1979,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
    * after some steps it is taken further along with its slopes at once, where the likelihood is higher there
    */
   const climb = (problem: ClmProblem, evaluate: (v: readonly number[]) => ClmEvaluation, start: readonly number[]): NewtonResult => {
-    let r = steadyNewton(evaluate, start, fixed, 60);
+    let r = steadyNewton(evaluate, valueOf(problem), start, fixed, 60);
     for (let turn = 0; r.status === 1 && turn < 4; turn++) {
       const from = r, zeta = from.psi.slice(scaleAt);
       const further = likely(problem, zeta.flatMap((u, l) => [-FAR, FAR].flatMap((d) => {
@@ -1987,7 +1987,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
         // (the slopes that keep each row in its place, or all as small as the smallest scale)
         return [withScale(problem, from.psi, there), from.psi.map((v, k) => (k >= scaleAt ? there[k - scaleAt]! : k >= sizesOf.nA ? v * least : v))];
       })).map((v) => pin(v, from.psi[fixed ?? 0]!))).filter((v) => v.value < from.evaluation.value);
-      r = steadyNewton(evaluate, further[0]?.v ?? from.psi, fixed, 60);
+      r = steadyNewton(evaluate, valueOf(problem), further[0]?.v ?? from.psi, fixed, 60);
       if (r.evaluation.value > from.evaluation.value) r = from;
       // (the likelihood is that of the end of the way)
       if (from.evaluation.value - r.evaluation.value < 1e-7 * Math.max(1, Math.abs(r.evaluation.value))) return { ...r, status: 0 };
@@ -2000,8 +2000,12 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
   let careful = false, searches = 0, evaluations = 0;
   /** The likelihood of a problem, up to a number of evaluations for one limit: beyond it (about 2 s) the way is one that the search cannot follow */
   const evaluatorOf = (problem: ClmProblem) => (v: readonly number[]): ClmEvaluation => {
-    if (++evaluations > 1e5) throw new NotOrdinary();
+    if (++evaluations > 1.2e5) throw new NotOrdinary();
     return clmEvaluate(problem, v);
+  };
+  const valueOf = (problem: ClmProblem) => (v: readonly number[]): number => {
+    if (++evaluations > 1.2e5) throw new NotOrdinary();
+    return clmEvaluate(problem, v, false).value;
   };
   /** The parameters at b, followed in short steps from the point `from`: the maximum that belongs to that at the estimates */
   const followed = (from: Point, b: number): number[] | undefined => {
@@ -2013,7 +2017,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
       const [start] = likely(problem, ahead.map((v) => pin(v.slice(), at)));
       if (start === undefined) return undefined;
       // (near the maximum is enough on the way)
-      const r = steadyNewton(evaluate, start.v, fixed, 20);
+      const r = steadyNewton(evaluate, valueOf(problem), start.v, fixed, 20);
       before = last;
       last = r.psi;
     }
