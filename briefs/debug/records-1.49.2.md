@@ -16,3 +16,11 @@ Rules:
 - About 2 hours, 150 tool calls. Write work left over at the end of this file.
 
 Report: the number of entries added and changed in each of the three, claims in the blocks' records that you found untrue, faults of the library you met by the way (do not repair them), what is left.
+
+## Left over (2026-12-24)
+
+- Not checked against 1.49.1, taken from the blocks' records: the results of rmaMv with UN, GEN and spatial terms beside other terms (blocks Q8, Q14, Q19) and of lmer in Q20 and R3 (their tests import modules that 1.49.1 does not have, or were stopped at 120 s).
+- Reports: R123 is linked to two entries (D1690 newmods, D1691 QE of equal estimates through the origin); its text may want two reports.
+- Differences without a run of R for the case: D1642 (clmConfint where the profile jumps or levels off), D1684 (powerCT with hazards above 1), D1692 (rmaGlmm without a finite maximum); the entries say so.
+- The locales of docs (translations of docs/differences-from-r.md and docs/reliability.md beyond ja) are not touched.
+- README and HANDOFF may name the counts of entries (1698 differences, 646 faults) and the three new functions.

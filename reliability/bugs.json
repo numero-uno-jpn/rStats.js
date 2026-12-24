@@ -5058,8 +5058,8 @@
    "severity": "high",
    "foundBy": "review",
    "area": "regression",
-   "en": "`clmConfint` (profile): limits where the likelihood ratio does not have the level: with a scale model (2.61 for 5.95), with cloglog and loglog and a covariate far from 0, with the cauchit link in small samples, and a finite limit where the profile levels off. With nominal effects and a category missing in one group the call failed or all limits were NaN.",
-   "ja": "`clmConfint` (プロファイル): 尤度比が水準にならない端点を返した: 尺度のモデル (5.95 のところ 2.61)、0 から遠い共変量の cloglog・loglog、小さな標本の cauchit、プロファイルが横ばいになるのに有限の端点。名義効果があり、ある群に 1 つのカテゴリがないと、失敗するかすべて NaN だった"
+   "en": "`clmConfint` (profile): an error of the root search, or limits where the likelihood ratio does not have the level: with a scale model (2.61 for 5.95), with cloglog and loglog and a covariate far from 0, with the cauchit link in small samples, and a finite limit where the profile levels off. With nominal effects and a category missing in one group the call failed or all limits were NaN.",
+   "ja": "`clmConfint` (プロファイル): 根の探索のエラーで止まるか、尤度比が水準にならない端点を返した: 尺度のモデル (5.95 のところ 2.61)、0 から遠い共変量の cloglog・loglog、小さな標本の cauchit、プロファイルが横ばいになるのに有限の端点。名義効果があり、ある群に 1 つのカテゴリがないと、失敗するかすべて NaN だった"
   },
   {
    "id": "RV311",
