@@ -17,6 +17,11 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest`: its description says that it adjusts p values only and that confidence intervals do not change, as in emmeans. The results are the same.
 
+
+### Fixed
+
+- `nlsConfint`: a profile limit was NaN, with a warning, where the response is large beside its residuals (an asymptote of 1e6 with a standard error of 0.1). The search is also up to hundreds of times faster there.
+
 ## 1.49.2 - 2026-12-24
 
 A release that fixes faults, found by independent reviews of the whole library and by searches across all functions: results that were wrong without an error or a warning, and wrong input that was accepted. It has three new functions. Calls that used to return a number may now stop with an error (below), and results change where the old ones were wrong.
