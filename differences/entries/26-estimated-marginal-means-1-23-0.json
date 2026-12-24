@@ -185,8 +185,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **A matrix that is not positive semidefinite** (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, 1.49.2): an error (what mvtnorm does was not checked).",
-        "ja": "- **半正定値でない行列** (`pmvnorm`、`pmvt`、`qmvnorm`、`qmvt`, 1.49.2): エラーです (mvtnorm の挙動は確かめていない)。"
+        "en": "- **A matrix that is not positive semidefinite** (`pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`, 1.49.2): an error where its smallest eigenvalue is below −0.005 (k − 1); above, it is taken for a singular matrix rounded to a few digits, and the probability is that of the matrix it stands for (0.94378 in an example where mvtnorm gives 0). A lower limit above the upper one gives 0; mvtnorm stops.",
+        "ja": "- **半正定値でない行列** (`pmvnorm`、`pmvt`、`qmvnorm`、`qmvt`, 1.49.2): 最小の固有値が −0.005 (k − 1) を下回ればエラーです。それ以上なら、特異な行列を数桁に丸めたものとみなし、元の行列の確率を返します (ある例で 0.94378。mvtnorm は 0)。下限が上限より大きいときは 0 です。mvtnorm は止まります。"
       },
       "functions": [
         "pmvnorm",
@@ -205,21 +205,24 @@
         "verdict": "n/a",
         "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R107"
+      ],
       "evidence": [
-        "experiments/fix1492/F1/differences.md"
+        "experiments/fix1492/F1/differences.md",
+        "experiments/fix1492/J7/j7c.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:distributions",
         "pkg:mvtnorm",
-        "topic:validation"
+        "topic:degenerate"
       ]
     },
     {

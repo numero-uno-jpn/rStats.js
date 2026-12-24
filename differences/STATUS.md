@@ -2,75 +2,75 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1629 entries (1187 list items, 442 table rows) and 128 reports.
+1698 entries (1255 list items, 443 table rows) and 128 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 241 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 413 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 160 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 675 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 67 | rStats.js deliberately matches R, including R's quirks |
+| `r-inaccurate` | 254 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-fails` | 417 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-bug` | 182 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 703 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
-| `note` | 38 | background or context, not a difference by itself |
+| `note` | 39 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1451 | not a question of a bug in R |
-| `suspected` | 111 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1498 | not a question of a bug in R |
+| `suspected` | 133 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 60 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1629 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1698 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Where R is inaccurate and rStats.js is closer to the truth | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
-| Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 331 | 14 | 33 | 24 | 241 | 6 | 2 | 11 |
+| Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 19 | 3 |  |  | 1 |
+| Where R fails and rStats.js returns a value | 263 | 9 | 232 | 13 | 9 |  |  |  |
+| Deliberate differences | 346 | 18 | 33 | 30 | 246 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
-| Sample size and power for trial designs | 33 | 6 | 5 | 9 | 13 |  |  |  |
+| Sample size and power for trial designs | 35 | 6 | 5 | 10 | 14 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
 | Mixed models: confint and simulate | 21 | 4 | 7 | 3 | 7 |  |  |  |
-| Small tests: Tamhane's T2, Page's test and Grubbs' test | 14 |  | 2 | 3 | 8 | 1 |  |  |
-| Multivariate analysis: manova, lda and cancor | 11 |  | 2 | 2 | 4 |  |  | 3 |
-| Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 29 | 4 | 7 | 6 | 11 | 1 |  |  |
-| Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 34 |  | 4 | 6 | 20 | 1 | 1 | 2 |
+| Small tests: Tamhane's T2, Page's test and Grubbs' test | 15 |  | 2 | 4 | 8 | 1 |  |  |
+| Multivariate analysis: manova, lda and cancor | 12 |  | 2 | 3 | 4 |  |  | 3 |
+| Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 33 | 4 | 7 | 9 | 12 | 1 |  |  |
+| Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 36 |  | 4 | 7 | 21 | 1 | 1 | 2 |
 | Propensity score matching and conditional logistic regression (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | Inverse probability of treatment weighting (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
 | Multinomial logistic regression (1.14.0) | 8 |  |  |  | 8 |  |  |  |
-| Stepwise model selection (1.15.0) | 7 |  |  |  | 6 | 1 |  |  |
+| Stepwise model selection (1.15.0) | 9 |  |  |  | 7 | 2 |  |  |
 | Mediation and moderation (1.16.0) | 14 |  | 2 | 1 | 11 |  |  |  |
-| Tobit, beta regression and log-linear models (1.17.0) | 42 | 4 | 9 | 4 | 21 | 4 |  |  |
-| Control charts and paired comparisons (1.18.0) | 36 | 1 | 9 | 2 | 20 | 2 |  | 2 |
+| Tobit, beta regression and log-linear models (1.17.0) | 45 | 6 | 9 | 4 | 22 | 4 |  |  |
+| Control charts and paired comparisons (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | Time-dependent ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| Time series and meta-analysis (1.20.0) | 68 | 6 | 7 | 12 | 33 | 3 | 1 | 6 |
+| Time series and meta-analysis (1.20.0) | 79 | 9 | 7 | 16 | 36 | 3 | 1 | 7 |
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
-| Model formulas (1.22.0) | 7 |  | 1 |  | 3 | 1 | 2 |  |
+| Model formulas (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 35 | 4 | 6 | 2 | 18 |  | 4 | 1 |
-| Estimated marginal means, continued (1.24.0) | 16 |  | 4 | 2 | 8 |  | 1 | 1 |
-| Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
+| Estimated marginal means, continued (1.24.0) | 19 |  | 4 | 2 | 11 |  | 1 | 1 |
+| Ordinal models (1.25.0) | 27 | 1 | 6 | 1 | 18 |  | 1 |  |
 | Survival, continued (1.26.0) | 33 | 2 | 7 | 5 | 17 |  | 1 | 1 |
-| Meta-analysis, continued (1.27.0) | 55 | 10 | 10 | 2 | 26 | 4 | 1 | 2 |
-| Tests, the rest (1.28.0) | 30 | 5 | 4 | 9 | 11 |  | 1 |  |
+| Meta-analysis, continued (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
+| Tests, the rest (1.28.0) | 33 | 5 | 5 | 10 | 12 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
-| Smoothing (1.30.0) | 23 |  | 2 | 7 | 12 |  | 1 | 1 |
+| Smoothing (1.30.0) | 27 | 1 | 2 | 8 | 14 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 35 | 4 | 5 | 9 | 12 | 2 | 1 | 2 |
 | Spectra, kernels and state-space models (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
 | Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | 29 | 2 | 7 | 4 | 14 |  | 1 | 1 |
-| Reading data files (1.36.0, 1.37.0) | 20 |  | 1 | 1 | 18 |  |  |  |
+| Reading data files (1.36.0, 1.37.0) | 22 |  | 1 | 1 | 20 |  |  |  |
 
 ## By area
 
@@ -78,33 +78,33 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 
 | Area | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Distributions (`distributions`) | 207 | 86 | 63 | 7 | 42 | 7 | 1 | 1 |
-| Random numbers (`random-numbers`) | 45 |  | 15 |  | 26 |  | 3 | 1 |
+| Distributions (`distributions`) | 209 | 87 | 63 | 7 | 43 | 7 | 1 | 1 |
+| Random numbers (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 67 | 8 | 21 | 3 | 28 | 5 | 1 | 1 |
+| Descriptive statistics (`descriptive-statistics`) | 70 | 8 | 21 | 5 | 29 | 5 | 1 | 1 |
 | Data frames (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
-| Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 198 | 41 | 48 | 26 | 69 | 10 | 2 | 2 |
-| Multiple comparisons (`multiple-comparisons`) | 32 | 4 | 7 | 3 | 16 | 1 | 1 |  |
-| Effect sizes, power and sample size (`effect-sizes-and-power`) | 59 | 10 | 21 | 9 | 19 |  |  |  |
-| Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
-| Linear models and ANOVA (`linear-models-and-anova`) | 72 | 6 | 24 | 2 | 37 |  | 2 | 1 |
-| Generalized linear models (`generalized-linear-models`) | 93 | 11 | 30 | 8 | 33 | 7 | 1 | 3 |
-| Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 146 | 16 | 32 | 4 | 78 | 7 | 1 | 8 |
-| Mixed models (`mixed-models`) | 95 | 8 | 23 | 12 | 46 |  | 3 | 3 |
-| Survival analysis (`survival-analysis`) | 123 | 5 | 28 | 12 | 71 | 1 | 4 | 2 |
-| Meta-analysis (`meta-analysis`) | 85 | 14 | 13 | 5 | 42 | 6 | 2 | 3 |
-| Estimated marginal means (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
+| Data files (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
+| Hypothesis tests (`hypothesis-tests`) | 208 | 43 | 48 | 30 | 73 | 10 | 2 | 2 |
+| Multiple comparisons (`multiple-comparisons`) | 35 | 4 | 7 | 4 | 18 | 1 | 1 |  |
+| Effect sizes, power and sample size (`effect-sizes-and-power`) | 63 | 10 | 21 | 10 | 22 |  |  |  |
+| Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 38 | 7 | 7 | 4 | 18 |  | 1 | 1 |
+| Linear models and ANOVA (`linear-models-and-anova`) | 78 | 8 | 24 | 5 | 37 | 1 | 2 | 1 |
+| Generalized linear models (`generalized-linear-models`) | 95 | 13 | 30 | 8 | 33 | 7 | 1 | 3 |
+| Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
+| Regression (`regression`) | 153 | 16 | 33 | 6 | 82 | 7 | 1 | 8 |
+| Mixed models (`mixed-models`) | 100 | 10 | 24 | 12 | 48 |  | 3 | 3 |
+| Survival analysis (`survival-analysis`) | 126 | 5 | 30 | 13 | 71 | 1 | 4 | 2 |
+| Meta-analysis (`meta-analysis`) | 92 | 15 | 14 | 6 | 46 | 6 | 2 | 3 |
+| Estimated marginal means (`estimated-marginal-means`) | 54 | 6 | 11 | 5 | 26 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 47 | 1 | 3 | 1 | 39 |  | 2 | 1 |
-| Multivariate analysis (`multivariate-analysis`) | 71 | 4 | 14 | 14 | 30 | 3 | 1 | 5 |
-| Time series (`time-series`) | 88 | 10 | 8 | 21 | 38 | 4 |  | 7 |
-| Smoothing (`smoothing`) | 42 | 1 | 5 | 12 | 21 |  | 1 | 2 |
-| Plot data (`plot-data`) | 21 |  | 2 | 1 | 16 |  | 2 |  |
-| Linear algebra (`linear-algebra`) | 60 | 3 | 22 | 2 | 21 | 8 | 2 | 2 |
+| Multivariate analysis (`multivariate-analysis`) | 77 | 4 | 14 | 18 | 32 | 3 | 1 | 5 |
+| Time series (`time-series`) | 97 | 13 | 8 | 24 | 40 | 4 |  | 8 |
+| Smoothing (`smoothing`) | 46 | 2 | 5 | 13 | 23 |  | 1 | 2 |
+| Plot data (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
+| Linear algebra (`linear-algebra`) | 63 | 5 | 22 | 2 | 22 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 78 | 4 | 34 | 15 | 14 | 8 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
-| General (the whole library) (`general`) | 10 |  |  |  | 6 |  | 4 |  |
+| General (the whole library) (`general`) | 11 |  |  |  | 7 |  | 4 |  |
 
 ## By R package
 
@@ -112,70 +112,72 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 469 | 62 | 113 | 41 | 223 | 13 | 8 | 9 |
-| `lme4` | 68 | 9 | 13 | 8 | 33 |  | 3 | 2 |
-| `emmeans` | 45 | 7 | 11 | 4 | 17 |  | 4 | 2 |
-| `metafor` | 45 | 11 | 9 | 2 | 17 | 6 |  |  |
-| `MASS` | 35 | 4 | 10 | 5 | 12 | 2 | 1 | 1 |
-| `meta` | 28 | 2 | 6 | 2 | 17 | 1 |  |  |
-| `survival` | 28 | 1 | 9 | 5 | 10 |  | 2 | 1 |
-| `forecast` | 26 | 3 | 1 | 7 | 10 | 3 |  | 2 |
-| `pROC` | 25 | 4 | 2 | 6 | 12 |  | 1 |  |
-| `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
+| `base-r` | 484 | 65 | 114 | 46 | 230 | 13 | 8 | 8 |
+| `lme4` | 69 | 10 | 13 | 8 | 33 |  | 3 | 2 |
+| `metafor` | 52 | 12 | 10 | 3 | 21 | 6 |  |  |
+| `emmeans` | 47 | 7 | 11 | 4 | 19 |  | 4 | 2 |
+| `MASS` | 37 | 4 | 10 | 6 | 13 | 2 | 1 | 1 |
+| `forecast` | 29 | 4 | 1 | 8 | 11 | 3 |  | 2 |
+| `meta` | 29 | 2 | 6 | 2 | 18 | 1 |  |  |
+| `survival` | 29 | 1 | 9 | 6 | 10 |  | 2 | 1 |
+| `pROC` | 26 | 4 | 2 | 7 | 12 |  | 1 |  |
+| `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
+| `PMCMRplus` | 20 | 1 | 5 | 5 | 7 | 1 | 1 |  |
 | `epiR` | 18 | 6 | 1 | 5 | 6 |  |  |  |
-| `PMCMRplus` | 18 | 1 | 5 | 4 | 6 | 1 | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
-| `lmerTest` | 15 |  | 5 | 3 | 6 |  | 1 |  |
-| `ordinal` | 15 | 1 | 4 | 3 | 5 |  | 1 | 1 |
+| `lmerTest` | 16 | 1 | 5 | 3 | 6 |  | 1 |  |
+| `ordinal` | 16 | 1 | 4 | 3 | 6 |  | 1 | 1 |
+| `geepack` | 15 | 1 | 3 | 2 | 6 | 3 |  |  |
 | `pwr` | 15 | 2 | 9 | 1 | 3 |  |  |  |
-| `geepack` | 14 | 1 | 3 | 1 | 6 | 3 |  |  |
+| `TOSTER` | 15 | 1 | 4 | 4 | 6 |  |  |  |
+| `haven` | 14 |  | 1 | 1 | 12 |  |  |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
-| `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
-| `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
-| `ca` | 12 |  | 3 | 5 | 2 |  | 1 | 1 |
+| `ca` | 13 |  | 3 | 6 | 2 |  | 1 | 1 |
+| `car` | 13 | 1 | 7 |  | 4 | 1 |  |  |
+| `sandwich` | 13 | 1 |  | 2 | 10 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `sandwich` | 12 | 1 |  | 1 | 10 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
+| `coxme` | 11 | 1 | 3 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 11 | 2 | 1 | 2 | 6 |  |  |  |
-| `car` | 10 |  | 7 |  | 3 |  |  |  |
-| `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
+| `classInt` | 10 | 2 | 3 | 3 | 1 | 1 |  |  |
+| `e1071` | 10 | 2 | 2 | 3 | 2 | 1 |  |  |
 | `netmeta` | 10 |  |  |  | 10 |  |  |  |
-| `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
+| `mcr` | 9 | 2 | 1 | 2 | 4 |  |  |  |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `splines` | 9 |  | 1 | 3 | 5 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
-| `classInt` | 8 | 2 | 3 | 2 |  | 1 |  |  |
-| `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
+| `irr` | 8 | 2 | 2 |  | 4 |  |  |  |
 | `numDeriv` | 8 |  | 3 |  | 4 |  | 1 |  |
+| `betareg` | 7 |  | 2 |  | 4 |  | 1 |  |
 | `clinfun` | 7 | 4 | 1 | 1 | 1 |  |  |  |
 | `Exact` | 7 | 2 |  | 1 | 1 | 3 |  |  |
-| `irr` | 7 | 2 | 1 |  | 4 |  |  |  |
 | `timeROC` | 7 |  | 1 |  | 6 |  |  |  |
-| `betareg` | 6 |  | 2 |  | 3 |  | 1 |  |
 | `expm` | 6 | 1 | 3 | 1 | 1 |  |  |  |
 | `survivalROC` | 6 |  | 1 | 1 | 4 |  |  |  |
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
+| `Ckmeans.1d.dp` | 5 | 1 | 2 | 2 |  |  |  |  |
 | `cmprsk` | 5 |  | 1 | 1 | 3 |  |  |  |
 | `nnet` | 5 |  | 1 |  | 4 |  |  |  |
-| `Ckmeans.1d.dp` | 4 | 1 | 2 | 1 |  |  |  |  |
+| `nortest` | 5 |  | 1 | 1 | 3 |  |  |  |
+| `quantreg` | 5 | 1 |  |  | 1 | 1 |  | 2 |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
-| `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `outliers` | 4 | 1 |  | 2 | 1 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
-| `quantreg` | 4 | 1 |  |  |  | 1 |  | 2 |
+| `powerSurvEpi` | 4 | 1 | 1 | 1 | 1 |  |  |  |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
 | `WebPower` | 4 | 1 | 1 | 1 | 1 |  |  |  |
 | `cobalt` | 3 |  |  |  | 3 |  |  |  |
 | `Matrix` | 3 |  |  |  | 3 |  |  |  |
 | `multcomp` | 3 | 1 |  | 1 | 1 |  |  |  |
-| `powerSurvEpi` | 3 | 1 | 1 | 1 |  |  |  |  |
+| `readxl` | 3 |  |  |  | 3 |  |  |  |
+| `tseries` | 3 |  |  | 1 | 1 | 1 |  |  |
 | `WeightIt` | 3 |  |  |  | 2 |  | 1 |  |
 | `AER` | 2 |  | 1 |  |  |  |  | 1 |
 | `BlandAltmanLeh` | 2 |  |  |  | 2 |  |  |  |
@@ -184,12 +186,12 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `interactions` | 2 |  |  |  | 2 |  |  |  |
 | `mediation` | 2 |  |  | 1 | 1 |  |  |  |
-| `readxl` | 2 |  |  |  | 2 |  |  |  |
 | `survey` | 2 |  |  |  | 1 | 1 |  |  |
 | `tidyr` | 2 |  |  |  | 2 |  |  |  |
-| `tseries` | 2 |  |  |  | 1 | 1 |  |  |
 | `free1way` | 1 |  |  |  |  |  |  | 1 |
+| `imputeTS` | 1 |  |  |  |  |  |  | 1 |
 | `lmtest` | 1 |  |  |  | 1 |  |  |  |
+| `parallel` | 1 |  |  |  |  |  |  | 1 |
 | `survRM2` | 1 |  |  | 1 |  |  |  |  |
 | `tableone` | 1 |  |  |  | 1 |  |  |  |
 
@@ -199,28 +201,28 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 
 | Topic | Entries | Meaning | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
-| `tail` | 108 | extreme tails and tiny probabilities | 55 | 26 | 7 | 19 |  | 1 |  |
-| `cancellation` | 91 | digits lost by subtraction or near-equal values | 39 | 17 | 5 | 20 | 3 |  | 7 |
-| `overflow` | 328 | overflow and underflow beyond the double range | 52 | 197 | 6 | 67 | 2 |  | 4 |
-| `scale` | 177 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 103 | 2 | 47 |  |  | 2 |
-| `ties` | 73 | ties and tied ranks | 5 | 12 | 9 | 34 | 6 | 3 | 4 |
-| `degenerate` | 258 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 21 | 64 | 23 | 121 | 13 | 1 | 15 |
-| `missing` | 168 | missing values (NA, NaN in data) | 2 | 58 | 17 | 78 | 11 |  | 2 |
+| `tail` | 108 | extreme tails and tiny probabilities | 56 | 25 | 7 | 19 |  | 1 |  |
+| `cancellation` | 95 | digits lost by subtraction or near-equal values | 40 | 17 | 7 | 21 | 3 |  | 7 |
+| `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 7 | 67 | 2 |  | 4 |
+| `scale` | 182 | invariance under the units: data scaled by powers of ten or two, a large common value | 27 | 103 | 2 | 48 |  |  | 2 |
+| `ties` | 80 | ties and tied ranks | 5 | 12 | 11 | 39 | 6 | 3 | 4 |
+| `degenerate` | 272 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 24 | 68 | 26 | 124 | 13 | 1 | 16 |
+| `missing` | 172 | missing values (NA, NaN in data) | 2 | 58 | 18 | 81 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
-| `validation` | 233 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 15 | 168 | 10 | 4 | 1 |
-| `convergence` | 253 | iterations and optimisers: where they stop, maxima, starting values | 51 | 52 | 17 | 103 | 11 | 4 | 15 |
-| `random` | 136 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 12 | 19 | 16 | 76 | 3 | 8 | 2 |
+| `validation` | 237 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 15 | 171 | 10 | 4 | 2 |
+| `convergence` | 260 | iterations and optimisers: where they stop, maxima, starting values | 55 | 54 | 17 | 103 | 11 | 4 | 16 |
+| `random` | 146 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 13 | 20 | 19 | 81 | 3 | 8 | 2 |
 | `exact` | 54 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
-| `large` | 74 | large sizes: performance, memory, limits on sizes | 8 | 13 | 11 | 40 | 1 |  | 1 |
-| `interface` | 126 | the interface: names, arguments, options, the shape of results | 1 | 22 | 8 | 81 | 5 | 9 |  |
-| `output` | 235 | messages, warnings, printing and labels | 7 | 43 | 21 | 139 | 10 | 5 | 10 |
-| `intervals` | 156 | confidence and prediction intervals | 18 | 38 | 21 | 62 | 9 | 6 | 2 |
-| `p-values` | 103 | p-values and test statistics | 20 | 15 | 15 | 47 | 6 |  |  |
-| `r-version` | 75 | depends on the version of R or of the package | 26 | 11 | 19 | 13 | 4 |  | 2 |
+| `large` | 76 | large sizes: performance, memory, limits on sizes | 9 | 13 | 11 | 41 | 1 |  | 1 |
+| `interface` | 127 | the interface: names, arguments, options, the shape of results | 1 | 22 | 8 | 82 | 5 | 9 |  |
+| `output` | 252 | messages, warnings, printing and labels | 9 | 45 | 24 | 149 | 10 | 5 | 10 |
+| `intervals` | 171 | confidence and prediction intervals | 19 | 39 | 27 | 69 | 9 | 6 | 2 |
+| `p-values` | 107 | p-values and test statistics | 20 | 15 | 17 | 49 | 6 |  |  |
+| `r-version` | 84 | depends on the version of R or of the package | 28 | 11 | 22 | 17 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 172 | weights (case, frequency, sampling) | 11 | 40 | 18 | 82 | 11 | 7 | 3 |
-| `dates-calendar` | 5 | dates and calendars | 1 | 1 | 1 | 2 |  |  |  |
+| `weights` | 180 | weights (case, frequency, sampling) | 13 | 40 | 22 | 84 | 11 | 7 | 3 |
+| `dates-calendar` | 7 | dates and calendars | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## By version
 
@@ -272,7 +274,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
-| 1.49.2 | 38 | 2 | 3 | 15 | 17 |  |  | 1 |
+| 1.49.2 | 107 | 15 | 7 | 37 | 45 | 1 |  | 2 |
 
 ## Reports to R and package authors
 
@@ -362,50 +364,50 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R082 | emmeans | ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable | candidate |  |  | D1554 |
 | R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | candidate |  |  | D1549 |
 | R084 | outliers | grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0 | draft |  |  | D1564 |
-| R085 | R (stats) | poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1 | draft |  | 2026-12-23 | D0387 |
-| R086 | R (stats) | glm, lm, qr (rank with several nearly equal columns): an exactly dependent column can be kept | candidate |  |  |  |
-| R087 | R (stats) | mauchly.test: the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p | candidate |  |  |  |
-| R088 | R (stats) | prop.test (two groups with p given): the continuity correction is used although it exceeds the difference | candidate |  |  |  |
-| R089 | R (stats) | factanal (promax, scores = "regression"): the scores leave out the correlations of the rotated factors | candidate |  |  |  |
-| R090 | R (stats) | predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1 | candidate |  |  |  |
-| [R091](https://bugs.r-project.org/show_bug.cgi?id=19344) | R (stats) | splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15 | withdrawn |  |  |  |
-| R092 | R (stats) | optim (method = "CG", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024 | candidate |  |  |  |
-| R093 | R (stats) | loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549) | candidate |  |  |  |
-| R094 | R (stats) | loess (family = "symmetric" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit | candidate |  |  |  |
-| R095 | R (stats) | fligner.test, quade.test (ties): ranks of computed deviations and ranges are split by rounding | candidate |  |  |  |
-| R096 | R (stats) | quade.test (all values tied): a table in which every block is tied gives p 9.9e-08 instead of no test | candidate |  |  |  |
-| R097 | R (stats) | quantile (types 1 to 3): the fuzz is absolute | candidate |  |  |  |
-| R098 | R (stats) | predict.lm, predict.glm (non-estimable predictions): the check is absolute | candidate |  |  |  |
-| R099 | R (stats) | psmirnov (missing z): a missing value gives a number (0.2) | candidate |  |  |  |
-| R100 | survival | summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust | candidate |  |  |  |
-| R101 | survival | survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE | withdrawn |  |  |  |
-| R102 | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest | candidate |  |  |  |
-| R103 | PMCMRplus | dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest \|T\| | candidate |  |  |  |
-| R104 | PMCMRplus | shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used | candidate |  |  |  |
-| R105 | pROC | roc.test (method = "venkatraman") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired) | candidate |  |  |  |
-| R106 | TOSTER | smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate | candidate |  |  |  |
-| R107 | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378 | withdrawn |  |  |  |
-| R108 | qcc | qcc (type "np", newdata of another size): the calibration centre 6 is used for groups whose centre is 12 | candidate |  |  |  |
-| R109 | qcc | process.capability (Cpm interval): the degrees of freedom lack a square | candidate |  |  |  |
-| R110 | tseries | terasvirta.test, white.test (type "F"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df | candidate |  |  |  |
-| R111 | ca | mjca (lambda = "indicator" with supcol): the coordinates of supplementary categories are multiplied by the singular value once too often | candidate |  |  |  |
-| R112 | e1071 | predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes | candidate |  |  |  |
-| R113 | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice | candidate |  |  |  |
-| R114 | classInt | classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values | candidate |  |  |  |
-| R115 | ordinal | clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000) | withdrawn |  |  |  |
-| R116 | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only ("fit is invalid" for z - 50); clmm fails to converge at t + 200 | candidate |  |  |  |
-| R117 | lme4 | isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data | candidate |  |  |  |
-| R118 | lme4 | glmer (rows of weight 0): sigma, BIC and nobs count them | candidate |  |  |  |
-| R119 | lmerTest | anova, contest (joint F of coefficients in very different units): a degree of freedom is lost | candidate |  |  |  |
-| R120 | geepack | anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own | candidate |  |  |  |
-| R121 | MASS | rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0 | candidate |  |  |  |
-| R122 | metafor | rma (ML, REML with two maxima): the maximum next to the start is returned | withdrawn |  |  |  |
-| R123 | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns | candidate |  |  | D1518 |
-| R124 | interactions | sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale | candidate |  |  |  |
-| R125 | mcr | mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit | candidate |  |  |  |
-| R126 | readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | candidate |  |  |  |
-| R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | candidate |  |  |  |
-| R128 | R (stats) | wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data | candidate |  |  |  |
+| R085 | R (stats) | poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1 | draft |  | 2026-12-23 | D0387, D1657 |
+| R086 | R (stats) | glm, lm, qr (rank with several nearly equal columns): an exactly dependent column can be kept | candidate |  |  | D1670 |
+| R087 | R (stats) | mauchly.test: the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p | candidate |  |  | D1697 |
+| R088 | R (stats) | prop.test (two groups with p given): the continuity correction is used although it exceeds the difference | candidate |  |  | D1656 |
+| R089 | R (stats) | factanal (promax, scores = "regression"): the scores leave out the correlations of the rotated factors | candidate |  |  | D1677 |
+| R090 | R (stats) | predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1 | candidate |  |  | D1659 |
+| [R091](https://bugs.r-project.org/show_bug.cgi?id=19344) | R (stats) | splinefun (method = "monoH.FC"): not monotone for the data 0, 13, 15, 15 | withdrawn |  |  | D1624 |
+| R092 | R (stats) | optim (method = "CG", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024 | candidate |  |  | D0106 |
+| R093 | R (stats) | loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549) | candidate |  |  | D1671 |
+| R094 | R (stats) | loess (family = "symmetric" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit | candidate |  |  | D1672 |
+| R095 | R (stats) | fligner.test, quade.test (ties): ranks of computed deviations and ranges are split by rounding | candidate |  |  | D1650 |
+| R096 | R (stats) | quade.test (all values tied): a table in which every block is tied gives p 9.9e-08 instead of no test | candidate |  |  | D1596 |
+| R097 | R (stats) | quantile (types 1 to 3): the fuzz is absolute | candidate |  |  | D1680 |
+| R098 | R (stats) | predict.lm, predict.glm (non-estimable predictions): the check is absolute | candidate |  |  | D1700 |
+| R099 | R (stats) | psmirnov (missing z): a missing value gives a number (0.2) | candidate |  |  | D1676 |
+| R100 | survival | summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust | candidate |  |  | D1696 |
+| R101 | survival | survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE | withdrawn |  |  | D0633 |
+| R102 | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest | candidate |  |  | D1596 |
+| R103 | PMCMRplus | dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest \|T\| | candidate |  |  | D1628 |
+| R104 | PMCMRplus | shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used | candidate |  |  | D1658 |
+| R105 | pROC | roc.test (method = "venkatraman") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired) | candidate |  |  | D1645 |
+| R106 | TOSTER | smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate | candidate |  |  | D1655 |
+| R107 | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378 | withdrawn |  |  | D1623 |
+| R108 | qcc | qcc (type "np", newdata of another size): the calibration centre 6 is used for groups whose centre is 12 | candidate |  |  | D1679 |
+| R109 | qcc | process.capability (Cpm interval): the degrees of freedom lack a square | candidate |  |  | D1678 |
+| R110 | tseries | terasvirta.test, white.test (type "F"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df | candidate |  |  | D1665 |
+| R111 | ca | mjca (lambda = "indicator" with supcol): the coordinates of supplementary categories are multiplied by the singular value once too often | candidate |  |  | D1668 |
+| R112 | e1071 | predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes | candidate |  |  | D1666 |
+| R113 | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice | candidate |  |  | D1667 |
+| R114 | classInt | classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values | candidate |  |  | D1636 |
+| R115 | ordinal | clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000) | withdrawn |  |  | D1640 |
+| R116 | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only ("fit is invalid" for z - 50); clmm fails to converge at t + 200 | candidate |  |  | D1641 |
+| R117 | lme4 | isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data | candidate |  |  | D0544 |
+| R118 | lme4 | glmer (rows of weight 0): sigma, BIC and nobs count them | candidate |  |  | D1643 |
+| R119 | lmerTest | anova, contest (joint F of coefficients in very different units): a degree of freedom is lost | candidate |  |  | D1644 |
+| R120 | geepack | anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own | candidate |  |  | D1648 |
+| R121 | MASS | rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0 | candidate |  |  | D1647 |
+| R122 | metafor | rma (ML, REML with two maxima): the maximum next to the start is returned | withdrawn |  |  | D1687 |
+| R123 | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns | candidate |  |  | D1518, D1690, D1691 |
+| R124 | interactions | sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale | candidate |  |  | D1612 |
+| R125 | mcr | mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit | candidate |  |  | D1681 |
+| R126 | readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | candidate |  |  | D1685 |
+| R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | candidate |  |  | D1606 |
+| R128 | R (stats) | wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data | candidate |  |  | D1651 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -426,7 +428,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0087 | confirmed |  | R021 | glm where an IRLS step increases the deviance (binomial y ~ x with all weights 1000) — glm.fit accepts the … |
 | D0101 | confirmed |  | R022 | AIC of a gaussian glm with rows of weight 0 — Inf: the family's aic takes log(0) of their weights and counts … |
 | D0102 | confirmed | base-r | R023 | residuals(glm, "deviance") without residual degrees of freedom — 0 for every row, also for a fit that has not … |
-| D0106 | confirmed | base-r | R024 | optim(method = "CG") — cgmin overwrites the start's value with the accepted one before fitting the parabola … |
+| D0106 | confirmed | base-r | R024, R092 | optim(method = "CG") — cgmin overwrites the start's value with the accepted one before fitting the parabola … |
 | D1025 | confirmed | base-r |  | rma(yi, vi, mods = x, intercept = FALSE) — QE is not the sum of the model's squared Pearson residuals: 0.2368 … |
 | D0134 | confirmed | nortest | R025 | nortest's pearson.test with a value whose pnorm rounds to 1 (an outlier about 8.3 sd or more above the mean) … |
 | D0135 | confirmed | psych | R026 | psych's omega (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) — fa passes L-BFGS-B the … |
@@ -449,11 +451,17 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1429 | suspected | base-r |  | ksmooth with a missing value (ksmooth; 1.43.0, revised in 1.47.0): R's ksmooth gives NA at the evaluation … |
 | D1479 | suspected | base-r |  | uniroot with a fractional maxiter (1.45.0 check): R's uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5) … |
+| D1656 | suspected | base-r | R088 | The continuity correction of propTest for two groups with given p (1.49.2): it does not exceed the distance … |
+| D1657 | suspected | base-r | R085 | The expected count of a comparison of two rates (poissonTest with two counts and r other than 1, 1.49.2) … |
+| D1697 | suspected |  | R087 | The p-value of Mauchly's test (mauchlyTest, aovEz, 1.49.2): the third term of the expansion has 3p, p the … |
 | D1082 | suspected | TOSTER | R067 | bootTTOST (TOSTER's boot_t_TOST, 1.35.0) studentizes each resample by its own standard error (Efron and … |
 | D1087 | confirmed | mcr |  | mcreg with "TS" and slopes in the thousands: mcr's default quasilinear algorithm (methodlarge = TRUE) can … |
 | D1069 | suspected | mcr |  | mcreg with "PaBaLarge" and too few points (1.35.0): where Passing-Bablok's rank interval is not defined … |
 | D1514 | suspected | TOSTER |  | boot_t_TOST's SMD bounds with glass (bootTTOST; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the … |
+| D1655 | suspected | TOSTER | R106 | Intervals of Glass's delta (tTOST, tsumTOST with smdCi "nct" or "goulet", 1.49.2): TOSTER scales the … |
 | D1317 | suspected | TOSTER |  | Paired summary statistics with n1 ≠ n2 (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n … |
+| D1647 | suspected | MASS | R121 | rlm with wtMethod: "inv" and rows of weight 0 (1.49.2): the rows are left out. MASS counts their residuals as … |
+| D1648 | suspected | geepack, sandwich | R120 | geeAnova of a fit with jackknife standard errors (stdErr "jack", "j1s", "fij", 1.49.2): every row uses the … |
 | D1263 | suspected | geepack |  | geeglm with scaleFix true (geeglm, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's … |
 | D1274 | suspected | glmnet |  | glmnet with coefficient limits of 0, and cv.glmnet on short fold paths (glmnet, cvGlmnet; 1.35.1): with a … |
 | D1296 | suspected |  |  | rq's rho with weights (rq, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the … |
@@ -466,11 +474,11 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1580 | suspected | lme4 |  | predict of the random part with se.fit, without newdata (lmerPredict with randomOnly: true and seFit: true of … |
 | D1093 | suspected | lmerTest |  | lmerTest's contest with a rank-deficient L and a right-hand side not 0 (lmerContest, 1.35.1): lmerTest … |
 | D0574 | suspected |  | R011 | Third derivative of a cubic Hermite spline (splinefunH, and splinefun with method: "monoH.FC", deriv = 3) … |
-| D1624 | suspected | splines |  | Monotone Hermite splines with a flat interval after a steep one (splinefun, method: "monoH.FC", 1.49.2): R … |
+| D1624 | suspected | splines | R091 | Monotone Hermite splines with a flat interval after a steep one (splinefun, method: "monoH.FC", 1.49.2): R … |
 | D1505 | suspected | base-r |  | integrate's message where QUADPACK stops early (integrate; 1.47.0): with the same subintervals, value, error … |
 | D1610 | suspected |  |  | Weighted deviance residuals of coxph (coxphResiduals, type: "deviance", weighted: true, 1.49.2): rStats.js … |
 | D0631 | confirmed | survival |  | Split points with id and survival before 3.8-12: with counting-process data and id, a row that ends where the … |
-| D0633 | suspected | survival |  | Robust Fleming–Harrington confidence limits: ctype does not change a stype: 1 curve, so with a robust … |
+| D0633 | suspected | survival | R101 | Robust Fleming–Harrington confidence limits: ctype does not change a stype: 1 curve, so with a robust … |
 | D0644 | suspected | cmprsk |  | crr with cengroup, the variance (1.35.0; before it cengroup was refused): cmprsk's censoring term of a … |
 | D0658 | confirmed | epiR | R038 | Equivalence power (epiSsequb, epiSsequc): epiR's power can be negative (epi.ssequc(0.3, 0.3, sigma = 0.25 … |
 | D0660 | confirmed | epiR | R038 | Equality power for means (epiSsequc, type: "equality"): epiR stops with an internal error (object 'n.treat' … |
@@ -480,22 +488,28 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1598 | suspected | exact2x2 |  | powerPaired2x2 with a null odds ratio other than 1 (1.49.2): exact2x2 takes the tail by the order of pb and … |
 | D1076 | suspected | powerSurvEpi |  | powerCT and ssizeCT with pilot data (1.35.0): powerSurvEpi's lambda at the control group's first time counts … |
 | D1597 | suspected | WebPower |  | WebPower's wp.correlation with a negative r (wpCorrelation, 1.49.2): it takes \|r\|, so with rho0 other than 0 … |
-| D1606 | suspected | pwr |  | pwr.r.test, one-sided, with sig.level above 0.5 (pwrRTest, 1.49.2): pwr takes the critical correlation as a … |
+| D1606 | suspected | pwr | R127 | pwr.r.test, one-sided, with sig.level above 0.5 (pwrRTest, 1.49.2): pwr takes the critical correlation as a … |
+| D1683 | suspected | base-r |  | An unknown proportion of powerPropTest (1.49.2): a root in [0, 1], on the usual side of the known proportion … |
 | D1590 | confirmed | base-r, lme4 |  | A profile endpoint of a random-effect sd near the boundary (confintLmer, sig01, 1.48.0): lme4 interpolates a … |
 | D1051 | suspected | lme4 |  | The bootstrap's standard deviations for families with a dispersion (confintGlmer with method: "boot" … |
 | D1053 | suspected | lme4 |  | simulate with newdata for a binomial cbind() response (simulateGlmer, 1.35.0): lme4 takes the numbers of … |
 | D1105 | suspected | lme4 |  | simulate and bootMer with re.form keeping the first of two random terms (simulateLmer, bootMerLmer; 1.35.1) … |
 | D1564 | confirmed | outliers | R084 | Grubbs' test: the two-sided p-value (grubbsTest, twoSided: true; 1.48.0, rStats Studio's feedback on 1.47.0) … |
 | D1328 | suspected | PMCMRplus |  | The permutation p-value of the first dose in the step-down trend tests (1.35.1): PMCMRplus takes min(1, 2 P(Z … |
-| D1596 | suspected | PMCMRplus |  | manyOneUTest, pageTest, quadeTest where PMCMRplus is wrong (1.49.2): with unequal group sizes PMCMRplus's … |
+| D1596 | suspected | PMCMRplus | R096, R102 | manyOneUTest, pageTest, quadeTest where PMCMRplus is wrong (1.49.2): with unequal group sizes PMCMRplus's … |
+| D1658 | suspected | PMCMRplus | R104 | The two-sided permutation test of shirleyWilliamsTest (method: "boot", 1.49.2): the larger of the statistics … |
+| D1677 | suspected |  | R089 | Regression scores of a promax rotation (factanal, 1.49.2): Thomson's scores with the correlations of the … |
 | D1208 | suspected | base-r |  | manova of a response constant within groups on an offset of 1e8 (manova, 1.35.1): R's decision of the … |
 | D1209 | suspected |  |  | lda with a declared level that is empty and a prior for every level (lda, 1.35.1): R keeps the other levels' … |
 | D1198 | suspected | base-r |  | cutree with several k and h also given (cutree, 1.35.1): R's help says k overrides h, but R names the columns … |
 | D1199 | suspected | base-r | R068 | kmeans with algorithm "MacQueen" where squared distances overflow (kmeans, 1.35.1): with ties, an outlier and … |
 | D1390 | confirmed | Ckmeans.1d.dp |  | Ckmeans.1d.dp on equal values with unequal weights (ckmeans, 1.38.0): when every value is the same, the size … |
+| D1667 | suspected | Ckmeans.1d.dp | R113 | Weights of 0 and ties in ckmeans (1.49.2): over a range of k, values of weight 0 have no influence … |
 | D1391 | confirmed | e1071 |  | naiveBayes with a character predictor and laplace (naiveBayes, 1.38.0): e1071 1.7.17 smooths a predictor's … |
+| D1666 | suspected | e1071 | R112 | Densities that underflow in naiveBayes's predict (naiveBayesPredict, 1.49.2): log densities are used where a … |
 | D1392 | confirmed | classInt |  | classInt's jenks on values with a large common part (classIntervals, 1.38.0): with values such as 95.3674404 … |
 | D1393 | confirmed | classInt |  | classInt's fisher with breaks outside the data (classIntervals, 1.38.0): on small values (near 1e-5, with … |
+| D1636 | suspected | classInt | R114 | fixedBreaks in classInt (classIntervals with style: "fixed", 1.49.2): the breaks given are used whatever n … |
 | D1400 | confirmed | classInt, e1071 | R070 | classInt's bclust near 1e300 and 1e-300 (classIntervals, 1.38.0): near 1e300 its hclust stops twice on … |
 | D1233 | suspected |  |  | The cross-correlation of one observation (ccf, acf; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term … |
 | D1211 | suspected | ca |  | ca with nd in [0, 1) and caCoord of one dimension (ca, caCoord; 1.35.1): R's ca keeps one dimension (its 1:nd … |
@@ -503,15 +517,20 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1558 | suspected | ca |  | mjca's indicator analysis of a subset of categories (mjca with lambda "indicator" and subsetcat; 1.48.0): the … |
 | D1559 | suspected | ca |  | mjca's Burt analysis of a subset of categories: the rows (mjca with lambda "Burt" and subsetcat; 1.48.0): the … |
 | D1529 | suspected | ca |  | mjca's supplementary variables before an active one (mjca with supcol and lambda "adjusted" or "Burt" … |
+| D1668 | suspected | ca | R111 | mjca's supplementary categories with lambda "indicator" (mjca, 1.49.2): their principal coordinates and … |
 | D1594 | suspected | mediation |  | Terms computed from the treatment or the mediator in mediate (mediate, 1.49.2): rStats.js recomputes I(M^2) … |
 | D1406 | suspected | MASS | R071, R074 | theta.ml's Newton steps leave the maximum of the likelihood (thetaMl, glmNb, 1.42.0): MASS's theta.ml starts … |
 | D1407 | suspected | MASS | R072 | theta.ml, theta.md and theta.mm of a weighted glm fit use weights 1 (thetaMl, thetaMd, thetaMm, 1.42.0) … |
 | D1408 | suspected | MASS | R073 | theta.md returns 0 where the deviance stays below dfr (thetaMd, 1.42.0): with no overdispersion (the deviance … |
 | D1409 | suspected | MASS | R075 | The negative binomial deviance of responses between 0 and 1 (negativeBinomial, glmNb, 1.42.0): MASS's … |
 | D1513 | suspected | qcc |  | qcc.options set inside a function (qcc with runLength; 1.47.0): qcc.options(run.length = 16) called inside a … |
+| D1678 | suspected | qcc | R109 | The interval of Cpm (processCapability, 1.49.2): its degrees of freedom are n (1 + d²)² / (1 + 2 d²), d the … |
+| D1679 | suspected | qcc | R108 | An np chart with new groups of another size (qcc, 1.49.2): each group is centred on its size times the … |
 | D1190 | suspected | qcc |  | OC curves of attribute charts with a lower limit that is not an integer (ocCurves, 1.35.1): qcc's beta is P(X … |
 | D1525 | suspected | survival, survivalROC |  | survivalROC with a prediction time before every observed time (survivalROC with method: "KM"; 1.47.0) … |
 | D0799 | confirmed |  | R001 | predictHoltWinters, multiplicative intervals: the seasonal factors are taken cyclically (R reads them at … |
+| D1659 | suspected | base-r | R090 | predictHoltWinters, multiplicative intervals (1.49.2): the error of the step itself has the weight 1. R gives … |
+| D1660 | suspected | forecast |  | ets with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters … |
 | D0800 | confirmed |  | R002 | stl with robustness weights: 6 times the true median of \|R\| (R takes a wrong order statistic for some even … |
 | D0801 | confirmed | forecast | R008, R044 | forecastEts: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval … |
 | D0803 | confirmed | forecast | R013 | autoArima's stepwise search continues from the best model's own neighbours (R skips the neighbours without … |
@@ -521,13 +540,16 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1555 | suspected | forecast |  | nsdiffs and ocsb.test lag selection on a short series (nsdiffs, ocsbTest; 1.48.0, forecast 9.1.0): resolved … |
 | D0805 | confirmed | forecast | R009, R040, R041, R042 | croston forecasts from the state after the last observation; easter(easterMon = true) on quarterly data gives … |
 | D1518 | suspected | metafor | R123 | rma without intercept: Q_E and τ² as if yi were centred (rma with intercept: false; 1.47.0): metafor's rma … |
+| D1691 | suspected | metafor | R123 | Equal estimates in a regression through the origin (rma with intercept: false, 1.49.2): Q_E is the residual … |
 | D0807 | confirmed | forecast | R014 | meanf with a missing value: the interval uses the number of observed values (R uses the length). forecast … |
 | D1248 | suspected | base-r |  | Calendars of the years before 1000 (easter, bizdays; 1.35.1): R's dates of those years do not parse … |
 | D1613 | suspected | forecast |  | New York closings of 2018-12-05 and 2025-01-09 (bizdays, 1.49.2): the exchange was closed on both days; R's … |
 | D1249 | suspected | base-r |  | cvLm on one observation or on a constant response (cvLm, 1.35.1): of one observation the adjusted R² is NaN … |
 | D1251 | suspected | base-r |  | fourier with h below 1 (fourier, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 … |
 | D1252 | suspected |  |  | invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) … |
+| D1665 | suspected | tseries | R110 | The residual degrees of freedom of terasvirtaTest and whiteTest with type "F" (1.49.2): n − 2 lag − 1 − df … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
+| D1696 | suspected | survival | R100 | se(rmean) of a robust curve (survfit, 1.49.2): the standard error of the restricted mean is that of the … |
 | D1538 | suspected | emmeans |  | emtrends with emmeans' offset argument (emtrends; 1.47.0): emmeans adds the value of offset to the trends … |
 | D1548 | suspected | emmeans, ordinal | R080, R081 | emtrends of a clm with a scale model (emtrends; 1.47.0): emmeans' trends in the latent, linear.predictor and … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
@@ -546,15 +568,17 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1601 | suspected | pROC |  | Obuchowski's variance with unequal standard deviations and partial areas (varRoc, covRoc, rocTest … |
 | D1595 | suspected | base-r |  | offset() in aov with Error() (aov, 1.49.2): rStats.js subtracts the offset from the response, as without … |
 | D1067 | suspected | pROC |  | roc.test's unpaired Venkatraman test (rocTest with method: "venkatraman", 1.35.0): pROC pools the proportion … |
+| D1645 | suspected | pROC | R105 | Venkatraman's tests with tied values (rocTest with method: "venkatraman", 1.49.2): pROC ranks tied values of … |
 | D1068 | suspected | pROC |  | ci.coords at the best threshold (ciCoords, 1.35.0): with best.policy = "omit" pROC misaligns the replicates … |
 | D0990 | confirmed | PMCMRplus | R063 | dunnettTest and williamsTest with two groups (one comparison): PMCMRplus fails with "subscript out of … |
 | D1602 | suspected | pROC |  | Covariance of two ROC curves of opposite directions (covRoc, powerRocTest with method: "obuchowski", 1.49.2) … |
-| D1628 | suspected | PMCMRplus, multcomp |  | Two-sided p-values of dunnettTest (1.49.2): PMCMRplus gives min(1, 2 P(max T ≥ \|t\|)). rStats.js gives P(max … |
+| D1628 | suspected | PMCMRplus, multcomp | R103 | Two-sided p-values of dunnettTest (1.49.2): PMCMRplus gives min(1, 2 P(max T ≥ \|t\|)). rStats.js gives P(max … |
 | D1353 | suspected | pROC |  | The power of two ROC curves with the bootstrap (powerRocTest, 1.35.1): pROC draws one bootstrap only (its … |
 | D0893 | suspected | base-r | R045 | A row with leverage 1 (a factor level with one observation): its sigma(i) is s in rStats.js. R gives sqrt(d / … |
 | D0898 | suspected |  | R046 | psmirnov with log.p: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the … |
 | D1003 | suspected | base-r |  | psmirnov(exact = FALSE, lower.tail = FALSE): R gives 0 from z = √(m n / (m + n)) q = 2.4 on (Kolmogorov's … |
 | D0904 | suspected | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
+| D1671 | suspected | base-r | R093 | loess with unequal prior weights (1.49.2): one.delta and two.delta, and with them s, the standard errors and … |
 | D0907 | suspected | base-r | R048 | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
 | D1511 | suspected | base-r |  | The periodic super smoother on fewer than 5 points (supsmu with periodic: true; 1.47.0): the running lines' … |
@@ -722,22 +746,19 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1576 r-bug (suspected) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
 - D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (suspected) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
-- D1624 r-bug (suspected) without a report: - **Monotone Hermite splines with a flat interval after a steep one** (`splinefu
 - D1505 r-bug (suspected) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
 - D1610 r-bug (suspected) without a report: - **Weighted deviance residuals of `coxph`** (`coxphResiduals`, `type: "deviance
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
-- D0633 r-bug (suspected) without a report: - **Robust Fleming–Harrington confidence limits:** `ctype` does not change a `st
 - D0644 r-bug (suspected) without a report: - **crr with cengroup, the variance** (1.35.0; before it `cengroup` was refused)
 - D1599 r-bug (suspected) without a report: - **Sample sizes for a true difference on the side of the null** (`epiSssupb`, `
 - D1598 r-bug (suspected) without a report: - **`powerPaired2x2` with a null odds ratio other than 1** (1.49.2): exact2x2 ta
 - D1076 r-bug (suspected) without a report: - **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the
 - D1597 r-bug (suspected) without a report: - **WebPower's `wp.correlation` with a negative r** (`wpCorrelation`, 1.49.2): i
-- D1606 r-bug (suspected) without a report: - **`pwr.r.test`, one-sided, with `sig.level` above 0.5** (`pwrRTest`, 1.49.2): 
+- D1683 r-bug (suspected) without a report: - **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on th
 - D1051 r-bug (suspected) without a report: - **The bootstrap's standard deviations for families with a dispersion** (`confi
 - D1053 r-bug (suspected) without a report: - **simulate with newdata for a binomial cbind() response** (`simulateGlmer`, 1.
 - D1105 r-bug (suspected) without a report: - **simulate and bootMer with re.form keeping the first of two random terms** (`
 - D1328 r-bug (suspected) without a report: - **The permutation p-value of the first dose in the step-down trend tests** (1.
-- D1596 r-bug (suspected) without a report: - **`manyOneUTest`, `pageTest`, `quadeTest` where PMCMRplus is wrong** (1.49.2):
 - D1208 r-bug (suspected) without a report: - **manova of a response constant within groups on an offset of 1e8** (`manova`,
 - D1209 r-bug (suspected) without a report: - **lda with a declared level that is empty and a prior for every level** (`lda`
 - D1198 r-bug (suspected) without a report: - **cutree with several k and h also given** (`cutree`, 1.35.1): R's help says k
@@ -754,6 +775,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1525 r-bug (suspected) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO
+- D1660 r-bug (suspected) without a report: - `ets` with missing values (1.49.2): sigma2 divides by the number of observed v
 - D1249 r-bug (suspected) without a report: - **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
@@ -772,7 +794,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1067 r-bug (suspected) without a report: - **roc.test's unpaired Venkatraman test** (`rocTest` with `method: "venkatraman
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1602 r-bug (suspected) without a report: - **Covariance of two ROC curves of opposite directions** (`covRoc`, `powerRocTe
-- D1628 r-bug (suspected) without a report: - **Two-sided p-values of `dunnettTest`** (1.49.2): PMCMRplus gives min(1, 2 P(m
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
 - D1511 r-bug (suspected) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi

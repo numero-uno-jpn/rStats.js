@@ -750,6 +750,57 @@
       ]
     },
     {
+      "id": "D1667",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Weights of 0 and ties in `ckmeans`** (1.49.2): over a range of k, values of weight 0 have no influence; Ckmeans.1d.dp counts them when it chooses k (5 clusters where the data without them give 1). Of partitions with equal sums of squares rStats.js takes the one with the shortest last cluster in every unit; Ckmeans.1d.dp takes one by the rounding of its sums, another in tenths than in whole numbers.",
+        "ja": "- **`ckmeans` の重み 0 と同点** (1.49.2): k の範囲を渡したとき、重み 0 の値は影響しません。Ckmeans.1d.dp は k を選ぶときに数えます (その値を除くと 1 になるデータで 5 クラスタ)。平方和の等しい分割の中では、rStats.js はどの単位でも最後のクラスタが最も短いものを取ります。Ckmeans.1d.dp は和の丸めで決まり、整数と 1/10 の値で違う分割になることがあります。"
+      },
+      "functions": [
+        "ckmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R113"
+      ],
+      "evidence": [
+        "experiments/fix1492/J6/05-more.txt",
+        "experiments/fix1492/Q9/ckmeans-ties.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:Ckmeans.1d.dp",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1391",
       "kind": "item",
       "section": {
@@ -795,6 +846,57 @@
       "tags": [
         "area:multivariate-analysis",
         "pkg:e1071"
+      ]
+    },
+    {
+      "id": "D1666",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Densities that underflow in naiveBayes's predict** (`naiveBayesPredict`, 1.49.2): log densities are used where a density underflows, unless `threshold` or `eps` is given. e1071 replaces it by 0.001, which can be more than the densities of the nearer classes, so that an impossible class wins and the answer depends on the unit. A class declared without rows has posterior 0; one with a single row gives NaN as in e1071, with a warning.",
+        "ja": "- **naiveBayes の predict で 0 にアンダーフローする密度** (`naiveBayesPredict`、1.49.2): `threshold` や `eps` を与えない限り、密度がアンダーフローする所では対数の密度を使います。e1071 は 0.001 に置き換えますが、これが近いクラスの密度より大きいことがあり、ありえないクラスが選ばれ、答えが単位で変わります。宣言しただけで行のないクラスの事後確率は 0 です。1 行だけのクラスは e1071 と同じ NaN で、警告を出します。"
+      },
+      "functions": [
+        "naiveBayesPredict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R112"
+      ],
+      "evidence": [
+        "experiments/fix1492/J6/03-mv.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:e1071",
+        "topic:degenerate",
+        "topic:output",
+        "topic:overflow"
       ]
     },
     {
@@ -1188,6 +1290,104 @@
         "topic:intervals",
         "topic:output",
         "topic:validation"
+      ]
+    },
+    {
+      "id": "D1635",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Ties of the gaps in `classIntervals` with `style: \"maximum\"`** (1.49.2): gaps that are equal in the data's decimals count as ties, so that the classes do not change with the unit of the data; classInt compares the computed gaps, which rounding makes unequal. As in classInt, ties can give more classes than asked for.",
+        "ja": "- **`style: \"maximum\"` の `classIntervals` での間隔の同点** (1.49.2): データの小数で等しい間隔は同点とするので、データの単位で階級は変わりません。classInt は計算した間隔をそのまま比べ、丸めで違う値になります。同点のとき指定より多い階級になりうるのは classInt と同じです。"
+      },
+      "functions": [
+        "classIntervals"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fix1492-r10-rest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:classInt",
+        "topic:intervals",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1636",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale"
+        ],
+        "ja": [
+          "クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`fixedBreaks` in classInt** (`classIntervals` with `style: \"fixed\"`, 1.49.2): the breaks given are used whatever `n` is; classInt drops them, with a warning, where the default number of classes reaches the number of distinct values.",
+        "ja": "- **classInt の `fixedBreaks`** (`style: \"fixed\"` の `classIntervals`、1.49.2): 与えた区切りを `n` によらず使います。classInt は、既定の階級の数が異なる値の数に達すると、警告を出して捨てます。"
+      },
+      "functions": [
+        "classIntervals"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R114"
+      ],
+      "evidence": [
+        "experiments/fix1492/J6/03-mv.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:classInt",
+        "topic:intervals",
+        "topic:output"
       ]
     },
     {

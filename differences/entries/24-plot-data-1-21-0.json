@@ -669,8 +669,8 @@
       },
       "version": "1.21.0",
       "text": {
-        "en": "- metafor stops its Fisher scoring when tau2 changes by less than an absolute 1e-5, which is short of the maximum of the\n  REML likelihood (0.0463221 instead of 0.0463207 for three studies) and gives different relative results at other\n  scales of the data. From 1.21.0 `metagen` and the functions built on it (`metabin`, `metacont`, ..., `trimfill`,\n  `metainf`, `metacum`, `metaSubgroup`) iterate to the maximum: they equal R's with `control = list(threshold = 1e-14)`\n  (R's `trimfill` refits without the control) and are the same at any scale. `rma` keeps metafor's default.",
-        "ja": "- metafor は tau2 の変化が絶対値 1e-5 未満になると Fisher scoring を停止しますが、これは REML 尤度の最大値に達する前です (3 研究の場合は 0.0463221 で停止し、最大値は 0.0463207)。データの尺度を変えると相対的な結果も異なります。1.21.0 からは `metagen` と、それを基にする関数 (`metabin`、`metacont`、...、`trimfill`、`metainf`、`metacum`、`metaSubgroup`) は最大値まで反復します。R の `control = list(threshold = 1e-14)` と一致し (R の `trimfill` は control なしで再当てはめします)、どの尺度でも同じ結果になります。`rma` は metafor の既定を維持します。"
+        "en": "- metafor stops its Fisher scoring when tau2 changes by less than an absolute 1e-5, which is short of the maximum of the\n  REML likelihood (0.0463221 instead of 0.0463207 for three studies) and gives different relative results at other\n  scales of the data. From 1.21.0 `metagen` and the functions built on it (`metabin`, `metacont`, ..., `trimfill`,\n  `metainf`, `metacum`, `metaSubgroup`) iterate to the maximum: they equal R's with `control = list(threshold = 1e-14)`\n  (R's `trimfill` refits without the control) and are the same at any scale. `rma` keeps metafor's stopping rule where it ends near the maximum (D0806).",
+        "ja": "- metafor は tau2 の変化が絶対値 1e-5 未満になると Fisher scoring を停止しますが、これは REML 尤度の最大値に達する前です (3 研究の場合は 0.0463221 で停止し、最大値は 0.0463207)。データの尺度を変えると相対的な結果も異なります。1.21.0 からは `metagen` と、それを基にする関数 (`metabin`、`metacont`、...、`trimfill`、`metainf`、`metacum`、`metaSubgroup`) は最大値まで反復します。R の `control = list(threshold = 1e-14)` と一致し (R の `trimfill` は control なしで再当てはめします)、どの尺度でも同じ結果になります。`rma` は、最大の近くで止まる限り metafor の止め方を保ちます (D0806)。"
       },
       "functions": [
         "metaSubgroup",
@@ -699,8 +699,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [

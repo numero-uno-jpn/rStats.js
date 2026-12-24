@@ -706,8 +706,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **Venkatraman's permutation tests and exact ties of E** (`rocTest` with `method: \"venkatraman\"`; 1.47.0): E is a sum of steps of the curves, so a permutation's E can equal the observed E exactly (heavily tied predictors). rStats.js counts every such tie as at least as extreme (a comparison up to 64 ulp); pROC's sums put the ties a bit either side, so that its p-value counts some and misses others (case 222 of the 1.35.1 arrays: two exact ties, one counted, p 0.50 for 0.52; a fixture case: p 0.60 for 0.61). Before 1.47.0 rStats.js's own rounding decided too (it missed one tie of case 185 where pROC counted it). experiments/w147/w3/c28-venk-mp.mts.",
-        "ja": "- **Venkatraman の並べ替え検定と E のちょうどの同順位** (`rocTest` の `method: \"venkatraman\"`; 1.47.0): E は曲線の段差の和なので、並べ替えの E が観測された E とちょうど等しくなることがあります (同順位の多い予測値)。rStats.js はそのような同順位をすべて「観測値以上」と数えます (64 ulp までの比較)。pROC の和は同順位をわずかにどちらかにずらすため、p 値はあるものを数え、あるものを数えません (1.35.1 の配列の例 222: ちょうどの同順位 2 つのうち 1 つだけを数え、p は 0.50、rStats.js は 0.52。fixture の例では 0.60 と 0.61)。1.47.0 より前は rStats.js でも自身の丸めが決めていました (例 185 の同順位を数えず、pROC は数えた)。experiments/w147/w3/c28-venk-mp.mts。"
+        "en": "- **Venkatraman's permutation tests and exact ties of E** (`rocTest` with `method: \"venkatraman\"`; 1.47.0): E is a sum of steps of the curves, so a permutation's E can equal the observed E exactly (heavily tied predictors). rStats.js counts every such tie as at least as extreme (a comparison up to 64 ulp); pROC's sums put the ties a bit either side, so that its p-value counts some and misses others (case 222 of the 1.35.1 arrays: two exact ties, one counted, p 0.50 for 0.52; a fixture case: p 0.60 for 0.61). Before 1.47.0 rStats.js's own rounding decided too (it missed one tie of case 185 where pROC counted it). Tied values of the predictor itself: D1645. experiments/w147/w3/c28-venk-mp.mts.",
+        "ja": "- **Venkatraman の並べ替え検定と E のちょうどの同順位** (`rocTest` の `method: \"venkatraman\"`; 1.47.0): E は曲線の段差の和なので、並べ替えの E が観測された E とちょうど等しくなることがあります (同順位の多い予測値)。rStats.js はそのような同順位をすべて「観測値以上」と数えます (64 ulp までの比較)。pROC の和は同順位をわずかにどちらかにずらすため、p 値はあるものを数え、あるものを数えません (1.35.1 の配列の例 222: ちょうどの同順位 2 つのうち 1 つだけを数え、p は 0.50、rStats.js は 0.52。fixture の例では 0.60 と 0.61)。1.47.0 より前は rStats.js でも自身の丸めが決めていました (例 185 の同順位を数えず、pROC は数えた)。experiments/w147/w3/c28-venk-mp.mts。 予測値そのものの同順位については D1645。"
       },
       "functions": [
         "rocTest"
@@ -733,7 +733,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-18"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -743,6 +743,107 @@
         "topic:r-version",
         "topic:random",
         "topic:ties"
+      ]
+    },
+    {
+      "id": "D1645",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Venkatraman's tests with tied values** (`rocTest` with `method: \"venkatraman\"`, 1.49.2): pROC ranks tied values of the predictor in the order of the rows, so that E and p depend on that order (p 0.156, 0.0135 or 0.669 for one data set), and with the controls first the test rejects far too often (up to 35.5 % paired and 24.5 % unpaired at 5 % in a simulation). rStats.js cuts between the distinct values only; its size there was 1.3 to 8.0 %. Without ties the values and the random stream are pROC's.",
+        "ja": "- **同順位のある Venkatraman の検定** (`method: \"venkatraman\"` の `rocTest`、1.49.2): pROC は予測値の同順位に行の順で順位をつけるので、E と p が行の順で変わり (あるデータで p が 0.156、0.0135、0.669)、対照が先に並ぶと検定が棄却しすぎます (模擬で 5 % の水準に対し、対応ありで最大 35.5 %、対応なしで 24.5 %)。rStats.js は異なる値の間だけで区切り、同じ模擬での棄却は 1.3〜8.0 % でした。同順位がなければ、値も乱数の列も pROC と同じです。"
+      },
+      "functions": [
+        "rocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R105"
+      ],
+      "evidence": [
+        "experiments/fix1492/J4/06-venkatraman-size.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:r-version",
+        "topic:random",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1646",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The default points of `ciSe` and `ciSp`** (1.49.2): 0, 0.1, ..., 1 as decimals. R's `seq(0, 1, 0.1)` contains 0.30000000000000004, 0.6000000000000001 and 0.7000000000000001, which miss a point of the curve at 0.3, 0.6 or 0.7.",
+        "ja": "- **`ciSe` と `ciSp` の既定の点** (1.49.2): 小数の 0、0.1、…、1 です。R の `seq(0, 1, 0.1)` は 0.30000000000000004、0.6000000000000001、0.7000000000000001 を含み、曲線の 0.3・0.6・0.7 の点を外します。"
+      },
+      "functions": [
+        "ciSe",
+        "ciSp",
+        "seq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J4/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:linear-algebra",
+        "pkg:base-r",
+        "topic:r-version"
       ]
     },
     {
@@ -1151,7 +1252,9 @@
         "verdict": "suspected",
         "basis": "outputs only: multcomp gives 0.777203 where PMCMRplus gives 0.838653, and PMCMRplus gives 1 where the probability is 0.99966"
       },
-      "reports": [],
+      "reports": [
+        "R103"
+      ],
       "evidence": [
         "experiments/fix1492/I/dunnett.R",
         "experiments/fix1492/I/dunnett.out"
@@ -1502,6 +1605,54 @@
       "tags": [
         "area:effect-sizes-and-power",
         "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1682",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Raters who agree everywhere, or one constant rater** (`icc`, `kappa2`, 1.49.2): `icc` gives the limits 1 and p 0 (irr NaN); `kappa2` with one constant rater kappa 0 and no test (irr a z of rounding noise or NaN).",
+        "ja": "- **完全に一致する評価者、値が一定の評価者** (`icc`・`kappa2`、1.49.2): `icc` は限界 1、p 0 です (irr は NaN)。片方の評価者が一定の `kappa2` は kappa 0 で、検定はしません (irr は丸めの z か NaN)。"
+      },
+      "functions": [
+        "icc",
+        "kappa2"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J8/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:irr",
+        "topic:degenerate"
       ]
     },
     {

@@ -449,8 +449,8 @@
       },
       "version": "1.33.0",
       "text": {
-        "en": "- **free1way with mu other than 0**: the permutation statistic is that of the null model's residuals with the offset\n  mu; R's differs (its rule was not found from its output; six candidates tried), and so does the permutation interval\n  of free1wayConfint. With mu = 0 (the default) the permutation test agrees with R's (the Wilcoxon, Kruskal-Wallis,\n  Friedman, McNemar and Mantel-Haenszel tests for the logit link).",
-        "ja": "- **mu が 0 でない free1way**: 並べ替えの統計量はオフセット mu つきの帰無モデルの残差のものです。R のものは違います (規則は R の出力\n  から見つからなかった: 候補 6 つ)。free1wayConfint の並べ替えの区間も同様に違います。mu = 0 (既定) の並べ替え検定は R と一致します\n  (logit リンクで Wilcoxon・Kruskal-Wallis・Friedman・McNemar・Mantel-Haenszel の検定)。"
+        "en": "- **free1way with mu other than 0**: under mu the residuals of the null model are not exchangeable, so rStats.js gives no exact or Monte Carlo permutation p-value there, only the asymptotic one, with a warning; its variance is that of the information at mu (1.49.2). R permutes the residuals; its rule was not found from its output (six candidates tried), and the permutation interval of free1wayConfint differs too. With mu = 0 (the default) the permutation test agrees with R's (the Wilcoxon, Kruskal-Wallis, Friedman, McNemar and Mantel-Haenszel tests for the logit link).",
+        "ja": "- **mu が 0 でない free1way**: mu のもとでは帰無モデルの残差は交換可能でないので、rStats.js は正確・モンテカルロの並べ替えの p 値を出さず、警告つきで漸近的な p 値だけを返します。分散は mu での情報量によります (1.49.2)。R は残差を並べ替えます。その規則は R の出力から見つからず (候補 6 つ)、free1wayConfint の並べ替えの区間も違います。mu = 0 (既定) の並べ替え検定は R と一致します (logit リンクで Wilcoxon・Kruskal-Wallis・Friedman・McNemar・Mantel-Haenszel の検定)。"
       },
       "functions": [
         "free1way",
@@ -471,19 +471,21 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/rest133-log.md"
+        "experiments/rest133-log.md",
+        "experiments/fix1492/J2/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:hypothesis-tests",
-        "pkg:base-r",
         "topic:intervals",
+        "topic:output",
+        "topic:p-values",
         "topic:random"
       ]
     },

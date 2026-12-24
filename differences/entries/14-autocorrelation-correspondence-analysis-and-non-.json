@@ -1258,8 +1258,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **mjca's supplementary variables before an active one** (`mjca` with `supcol` and `lambda` \"adjusted\" or \"Burt\"; 1.47.0): the ca package computes a supplementary category's coordinates from the first J columns of its row of the Burt matrix, taken as its cross-counts with the J active categories; where a supplementary variable comes before an active one, those columns hold supplementary categories (its own among them), so that its coordinates are wrong (case 522: v2:b1 (−0.211, 0.936) where the same data with v2 last give (−0.211, 0.120)); with the supplementary variables last, and with `lambda` \"indicator\" in any order, R's coordinates are rStats.js's. rStats.js uses the active categories' columns whatever the order. experiments/w147/w3/30-mjca-supcol.R.",
-        "ja": "- **能動変数より前にある mjca の補助変数** (`mjca` の `supcol` と `lambda` \"adjusted\" または \"Burt\"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt 行列のその行の最初の J 列を J 個の能動カテゴリとの交差度数とみなして計算します。補助変数が能動変数より前にあると、その列には補助カテゴリ (自分自身も含む) が入るため、座標が誤ります (case 522: v2:b1 が (−0.211, 0.936)。同じデータで v2 を最後に置くと (−0.211, 0.120))。補助変数が最後にある場合と、`lambda` \"indicator\" ではどの順序でも、R の座標は rStats.js と一致します。rStats.js は順序によらず能動カテゴリの列を使います。experiments/w147/w3/30-mjca-supcol.R。"
+        "en": "- **mjca's supplementary variables before an active one** (`mjca` with `supcol` and `lambda` \"adjusted\" or \"Burt\"; 1.47.0): the ca package computes a supplementary category's coordinates from the first J columns of its row of the Burt matrix, taken as its cross-counts with the J active categories; where a supplementary variable comes before an active one, those columns hold supplementary categories (its own among them), so that its coordinates are wrong (case 522: v2:b1 (−0.211, 0.936) where the same data with v2 last give (−0.211, 0.120)); with the supplementary variables last, R's coordinates are rStats.js's (`lambda` \"indicator\": D1668). rStats.js uses the active categories' columns whatever the order. experiments/w147/w3/30-mjca-supcol.R.",
+        "ja": "- **能動変数より前にある mjca の補助変数** (`mjca` の `supcol` と `lambda` \"adjusted\" または \"Burt\"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt 行列のその行の最初の J 列を J 個の能動カテゴリとの交差度数とみなして計算します。補助変数が能動変数より前にあると、その列には補助カテゴリ (自分自身も含む) が入るため、座標が誤ります (case 522: v2:b1 が (−0.211, 0.936)。同じデータで v2 を最後に置くと (−0.211, 0.120))。補助変数が最後にある場合、R の座標は rStats.js と一致します (`lambda` \"indicator\" については D1668)。rStats.js は順序によらず能動カテゴリの列を使います。experiments/w147/w3/30-mjca-supcol.R。"
       },
       "functions": [
         "mjca"
@@ -1284,7 +1284,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-18"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -1297,6 +1297,57 @@
           "topic:output"
         ]
       }
+    },
+    {
+      "id": "D1668",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **mjca's supplementary categories with `lambda` \"indicator\"** (`mjca`, 1.49.2): their principal coordinates and correlations are those of an active category with the same rows; the ca package multiplies them by the singular value once more, which makes them too small.",
+        "ja": "- **`lambda` \"indicator\" の mjca の補助カテゴリ** (`mjca`、1.49.2): 主座標と相関は、同じ行をもつ能動カテゴリのものと同じです。ca パッケージは特異値をもう 1 回掛けるので、小さすぎます。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R111"
+      ],
+      "evidence": [
+        "experiments/fix1492/J6/03-mv.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:degenerate"
+      ]
     },
     {
       "id": "D0705",
@@ -1609,6 +1660,55 @@
           "topic:random"
         ]
       }
+    },
+    {
+      "id": "D1669",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`sammon` and `isoMDS`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`sammon`、`isoMDS`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A square matrix that is not symmetric** (`isoMDS`, 1.49.2): an error, unless the two halves differ by rounding only (the lower triangle counts then); MASS accepts it.",
+        "ja": "- **対称でない正方行列** (`isoMDS`、1.49.2): 2 つの三角の違いが丸めだけのとき (下三角を使う) を除き、エラーです。MASS は受け付けます。"
+      },
+      "functions": [
+        "isoMDS",
+        "sammon"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J6/03-mv.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS"
+      ]
     },
     {
       "id": "D0710",

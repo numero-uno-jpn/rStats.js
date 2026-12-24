@@ -244,6 +244,103 @@
       ]
     },
     {
+      "id": "D1637",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Stepwise model selection (1.15.0)",
+          "`step`, `stepAIC`, `drop1`, `add1`, `extractAIC`"
+        ],
+        "ja": [
+          "変数選択 (1.15.0)",
+          "`step`・`stepAIC`・`drop1`・`add1`・`extractAIC`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`drop1`, `step`, `stepAIC` of a model without an intercept** (1.49.2): the model without a term is that of the formula without it. R takes the term's columns out of the fit's matrix, so that dropping the first factor leaves the contrast columns of the next one (for `y ~ h + g - 1` and h: RSS 64.393, F 4.595; the formula `y ~ g - 1` has RSS 25.953, F 0.1223).",
+        "ja": "- **切片のないモデルの `drop1`・`step`・`stepAIC`** (1.49.2): 項を除いたモデルは、その項のない式のモデルです。R は当てはめの行列からその項の列を抜くので、最初の因子を除くと次の因子の対比の列が残ります (`y ~ h + g - 1` の h で RSS 64.393、F 4.595。式 `y ~ g - 1` では RSS 25.953、F 0.1223)。"
+      },
+      "functions": [
+        "drop1",
+        "step",
+        "stepAIC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J1/03-lm-zero-intercept.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:model-selection"
+      ]
+    },
+    {
+      "id": "D1638",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Stepwise model selection (1.15.0)",
+          "`step`, `stepAIC`, `drop1`, `add1`, `extractAIC`"
+        ],
+        "ja": [
+          "変数選択 (1.15.0)",
+          "`step`・`stepAIC`・`drop1`・`add1`・`extractAIC`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`Anova` type II of a model without an intercept** (documented in 1.49.2): car's values, which depend on the order of the terms (a factor h: 2 df, F 4.595 as the first term, 1 df, F 0.1223 as the last).",
+        "ja": "- **切片のないモデルの `Anova` の type II** (1.49.2 で文書に記載): car と同じ値で、項の順によります (因子 h が最初の項なら自由度 2、F 4.595、最後なら自由度 1、F 0.1223)。"
+      },
+      "functions": [
+        "Anova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J1/03-lm-zero-intercept.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:car"
+      ]
+    },
+    {
       "id": "D0751",
       "kind": "item",
       "section": {

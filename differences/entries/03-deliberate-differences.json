@@ -186,8 +186,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Distribution parameters are scalars**; they are not recycled as vectors. The first argument\n  may be a number, an array or a `Float64Array`. Use `map` for vector parameters; random draws made\n  one at a time after `setSeed` consume R's stream in the same order as R's recycling, so the\n  results are R's (example: [B1](#example-b1)).",
-        "ja": "- **分布のパラメータはスカラーです。** ベクトルとしてリサイクルはしません。第 1 引数には数値、配列、\n  `Float64Array` を渡せます。ベクトルのパラメータには `map` を使います。`setSeed` の後に 1 つずつ引く\n  乱数は、R のリサイクルと同じ順で乱数列を消費するので、結果は R と同じです (例: [B1](#example-b1))。"
+        "en": "- **Parameters of the distributions** are recycled as in R (the `r` functions and the `d`, `p` and `q` functions, since 1.48.0; D0612), given after the first argument or in an options object, not both: an object in the place of one parameter, `pt(-1, { df: 5 })`, is a TypeError (1.49.2). Random draws made one at a time after `setSeed` consume R's stream in the same order as R's recycling, so the results are R's (example: [B1](#example-b1)).",
+        "ja": "- **分布のパラメータ** は R と同じくリサイクルします (`r` の関数と `d`・`p`・`q` の関数、1.48.0 から。D0612)。第 1 引数の後に並べるか、オプションのオブジェクトで渡します。1 つのパラメータの位置にオブジェクトを置く `pt(-1, { df: 5 })` は TypeError です (1.49.2)。`setSeed` の後に 1 つずつ引く乱数は、R のリサイクルと同じ順で乱数列を消費するので、結果は R と同じです (例: [B1](#example-b1))。"
       },
       "functions": [
         "setSeed"
@@ -209,15 +209,15 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:random-numbers",
         "pkg:base-r",
         "topic:interface",
-        "topic:random"
+        "topic:random",
+        "topic:validation"
       ]
     },
     {
@@ -954,8 +954,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Arguments in place of the options object, and unknown choices** (all functions, 1.49.2): R takes arguments by position, rStats.js in an options object, and a number, string or boolean where the object belongs is a TypeError (a number followed by an array is let through, for `Array.prototype.map`). A string outside the values of an option is a RangeError; R's partial matching is kept where it worked, and where a prefix gave another method without a message it is an error.",
-        "ja": "- **オプションの位置の引数と知らない選択肢** (すべての関数, 1.49.2): R は引数を位置で受け取りますが、rStats.js はオプションのオブジェクトで受け取り、そこに数・文字列・真偽値を置くと TypeError です (`Array.prototype.map` のため、次が配列の数は通します)。選択肢にない文字列は RangeError です。R の部分一致は効いていた所では残し、接頭辞がメッセージなしに別の方法になっていた所はエラーです。"
+        "en": "- **Arguments in place of the options object, and unknown choices** (all functions, 1.49.2): R takes arguments by position, rStats.js in an options object, and a number, string or boolean where the object belongs is a TypeError (let through only in the arguments of a callback, `xs.map(mean)` or lodash's `mapValues`; the forEach of a Set gives f(x) or an error, never a comparison of a sample with itself); null there is no options. A string outside the values of an option is a RangeError; R's partial matching is kept where it worked, and where a prefix gave another method without a message it is an error.",
+        "ja": "- **オプションの位置の引数と知らない選択肢** (すべての関数, 1.49.2): R は引数を位置で受け取りますが、rStats.js はオプションのオブジェクトで受け取り、そこに数・文字列・真偽値を置くと TypeError です (コールバックの引数、つまり `xs.map(mean)` や lodash の `mapValues` のときだけ通します。Set の forEach では f(x) かエラーになり、標本を自分自身と比べることはありません)。その位置の null は指定なしです。選択肢にない文字列は RangeError です。R の部分一致は効いていた所では残し、接頭辞がメッセージなしに別の方法になっていた所はエラーです。"
       },
       "functions": [],
       "rFunctions": [],
@@ -977,7 +977,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -985,6 +985,7 @@
         "pkg:base-r",
         "topic:interface",
         "topic:output",
+        "topic:p-values",
         "topic:validation"
       ]
     },
@@ -1003,8 +1004,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **`\"\"` among numbers and columns of different lengths** (1.49.2): an empty string among numbers is a missing value (in R `c(1, \"\")` is a character vector and the functions stop); among other strings it stays a label. Columns named by a formula that differ in length are an error (an R data frame cannot hold them); a column the formula does not name may have another length.",
-        "ja": "- **数の中の `\"\"` と長さの違う列** (1.49.2): 数の中の空文字は欠測です (R では `c(1, \"\")` は文字のベクトルになり、関数は停止します)。ほかの文字列の中ではラベルのままです。式が指す列の長さが違えばエラーです (R のデータフレームは持てません)。式が指さない列は長さが違っても構いません。"
+        "en": "- **`\"\"` among numbers and columns of different lengths** (1.49.2): an empty string among numbers is a missing value (in R `c(1, \"\")` is a character vector and the functions stop); among other strings it stays a label. The same in new data for predictions and in group labels, states, clusters, strata and blocks given as arrays. Columns named by a formula that differ in length are an error (an R data frame cannot hold them); a column the formula does not name may have another length.",
+        "ja": "- **数の中の `\"\"` と長さの違う列** (1.49.2): 数の中の空文字は欠測です (R では `c(1, \"\")` は文字のベクトルになり、関数は停止します)。ほかの文字列の中ではラベルのままです。予測の新しいデータ、配列で渡す群のラベル・状態・クラスタ・層・ブロックでも同じです。式が指す列の長さが違えばエラーです (R のデータフレームは持てません)。式が指さない列は長さが違っても構いません。"
       },
       "functions": [],
       "rFunctions": [
@@ -1028,7 +1029,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -1036,6 +1037,55 @@
         "topic:degenerate",
         "topic:interface",
         "topic:missing",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1639",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Order comparisons of a factor in a formula** (`factor(g) < \"b\"`, 1.49.2): an error; R gives NA with a warning.",
+        "ja": "- **式の中の因子の大小比較** (`factor(g) < \"b\"`、1.49.2): エラーです。R は警告を出して NA を返します。"
+      },
+      "functions": [],
+      "rFunctions": [
+        "factor"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J1/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:general",
+        "pkg:base-r",
         "topic:output"
       ]
     },
@@ -1344,6 +1394,117 @@
       }
     },
     {
+      "id": "D1653",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Data constant up to rounding** (`tTest`, `tost`, `tTOST`, `logTOST`, `cohensD`, paired; `leveneTest`, 1.49.2): paired differences equal in the data's decimals are the error \"data are essentially constant\" (`cohensD`: as in whole numbers); R's `t.test` gives t = 1.5e14 from the rounding. `leveneTest` of groups whose deviations are equal gives NaN or Infinity, where car gives an F of rounding noise.",
+        "ja": "- **丸めの範囲で一定のデータ** (対応のある `tTest`・`tost`・`tTOST`・`logTOST`・`cohensD`、`leveneTest`、1.49.2): データの小数で等しい対の差は \"data are essentially constant\" のエラーです (`cohensD` は整数のときと同じ)。R の `t.test` は丸めから t = 1.5e14 を出します。偏差がすべて等しい群の `leveneTest` は NaN か Infinity で、car は丸めの F を出します。"
+      },
+      "functions": [
+        "tTest",
+        "tost",
+        "tTOST",
+        "logTOST",
+        "cohensD",
+        "leveneTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J5/01-htest6.txt",
+        "experiments/fix1492/J5/02-packages.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "area:hypothesis-tests",
+        "pkg:car",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1654",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Values and resamples on a border up to rounding** (`pearsonTest`, `bootTTOST`, `shirleyWilliamsTest` with \"boot\", 1.49.2): a value equal to the mean in the data's decimals has the class of whole numbers, and a resample or permutation whose statistic equals the observed one counts as it; nortest, TOSTER and PMCMRplus let the rounding decide.",
+        "ja": "- **丸めの範囲で境目にある値と再標本** (`pearsonTest`・`bootTTOST`・\"boot\" の `shirleyWilliamsTest`、1.49.2): データの小数で平均に等しい値は整数のときと同じ級に入れ、統計量が観測値に等しい再標本や並べ替えは等しいものとして数えます。nortest・TOSTER・PMCMRplus では丸めで決まります。"
+      },
+      "functions": [
+        "pearsonTest",
+        "bootTTOST",
+        "shirleyWilliamsTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J5/02-packages.txt",
+        "experiments/fix1492/J5/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "pkg:TOSTER",
+        "pkg:nortest",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1308",
       "kind": "item",
       "section": {
@@ -1411,8 +1572,8 @@
       },
       "version": "1.41.1",
       "text": {
-        "en": "- **Data whose values reach about 1e±300** (`princomp`, `cancor`, `cmdscale`, `glmnet`, `polr`, `rlm`, `loess` with several predictors, `arima` and the others of class O in `experiments/scalesilent-classes.txt`, 50 functions when listed; 1.41.1): a sum of squares or a higher power of the data leaves the range of the doubles, and the result can be NaN, 0 or Infinity without an error. The same data scaled to 2^±250 (about 1e±75) give the right answer, and R mostly behaves the same (not checked function by function). For `naiveBayes`, `polySpline`, `predict.spline`, `convolve` and `rma.mv` the true answer itself leaves the range there. These are not fixed (only fixes that matter in practice are made): rescale such data, for example to units near 1, before the analysis. 43 other functions stop with an error there instead. Since 1.49.2 the lm influence functions and `loess` with one predictor are exact there.",
-        "ja": "- **値が約 1e±300 に達するデータ** (`princomp`、`cancor`、`cmdscale`、`glmnet`、`polr`、`rlm`、複数の予測変数の `loess`、`arima` など、`experiments/scalesilent-classes.txt` の O の関数 (一覧の時点で 50), 1.41.1): データの 2 乗和や高次の冪が倍精度の範囲を出て、エラーなしに NaN、0 または Infinity を返すことがあります。同じデータを 2^±250 (約 1e±75) に尺度を変えれば正しい値になり、R もおおむね同じ挙動です (関数ごとには確かめていません)。`naiveBayes`、`polySpline`、`predict.spline`、`convolve`、`rma.mv` では、そこでは真の値そのものが範囲を出ます。これらは直していません (実用で効く修正だけをしています): そのようなデータは、分析の前に 1 に近い単位などへ尺度を変えてください。ほかの 43 関数は、そこではエラーで止まります。 1.49.2 からは、lm の影響度の関数と予測変数 1 つの `loess` はそこでも正確です。"
+        "en": "- **Data whose values reach about 1e±300** (`princomp`, `cancor`, `cmdscale`, `glmnet`, `polr`, `rlm`, `loess` with several predictors, `arima` and the others of class O in `experiments/scalesilent-classes.txt`, 50 functions when listed; 1.41.1): a sum of squares or a higher power of the data leaves the range of the doubles, and the result can be NaN, 0 or Infinity without an error. The same data scaled to 2^±250 (about 1e±75) give the right answer, and R mostly behaves the same (not checked function by function). For `naiveBayes`, `polySpline`, `predict.spline`, `convolve` and `rma.mv` the true answer itself leaves the range there. These are not fixed (only fixes that matter in practice are made): rescale such data, for example to units near 1, before the analysis. 43 other functions stop with an error there instead. Since 1.49.2 the lm influence functions and `loess` with one predictor (in x; its `s` and standard errors overflow for y near 1e156) are exact there.",
+        "ja": "- **値が約 1e±300 に達するデータ** (`princomp`、`cancor`、`cmdscale`、`glmnet`、`polr`、`rlm`、複数の予測変数の `loess`、`arima` など、`experiments/scalesilent-classes.txt` の O の関数 (一覧の時点で 50), 1.41.1): データの 2 乗和や高次の冪が倍精度の範囲を出て、エラーなしに NaN、0 または Infinity を返すことがあります。同じデータを 2^±250 (約 1e±75) に尺度を変えれば正しい値になり、R もおおむね同じ挙動です (関数ごとには確かめていません)。`naiveBayes`、`polySpline`、`predict.spline`、`convolve`、`rma.mv` では、そこでは真の値そのものが範囲を出ます。これらは直していません (実用で効く修正だけをしています): そのようなデータは、分析の前に 1 に近い単位などへ尺度を変えてください。ほかの 43 関数は、そこではエラーで止まります。 1.49.2 からは、lm の影響度の関数と予測変数 1 つの `loess` (x について。y が 1e156 付近では `s` と標準誤差があふれます) はそこでも正確です。"
       },
       "functions": [
         "arima",
@@ -1447,7 +1608,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -4338,8 +4499,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Arguments of `powerRocTest` that the curves already fix** (1.49.2): `auc` with a curve, and `ncases`/`ncontrols` with two curves, are errors; pROC ignores them.",
-        "ja": "- **曲線で決まる値の `powerRocTest` の引数** (1.49.2): 曲線と一緒の `auc`、2 曲線と一緒の `ncases`・`ncontrols` はエラーです。pROC は無視します。"
+        "en": "- **Arguments of `powerRocTest` that the curves already fix** (1.49.2): `auc` with a curve, and `ncases`/`ncontrols` with two curves, are errors; pROC ignores them. `partialAuc` with one curve is a warning: the power is that of its full AUC, as pROC's.",
+        "ja": "- **曲線で決まる値の `powerRocTest` の引数** (1.49.2): 曲線と一緒の `auc`、2 曲線と一緒の `ncases`・`ncontrols` はエラーです。pROC は無視します。 曲線 1 つでの `partialAuc` は警告です。検出力は pROC と同じく AUC 全体のものです。"
       },
       "functions": [
         "auc",
@@ -4364,13 +4525,14 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:hypothesis-tests",
         "pkg:pROC",
         "topic:interface",
+        "topic:output",
         "topic:validation"
       ]
     },
@@ -7204,6 +7366,111 @@
       ]
     },
     {
+      "id": "D1656",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The continuity correction of `propTest` for two groups with given `p`** (1.49.2): it does not exceed the distance, as R's help page says; `prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` gives X-squared 0.15 for a perfect fit, rStats.js 0 and p 1.",
+        "ja": "- **`p` を与えた 2 群の `propTest` の連続修正** (1.49.2): R のヘルプの説明どおり、修正は隔たりを超えません。`prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` は完全に合うデータで X-squared 0.15 を出しますが、rStats.js は 0、p 1 です。"
+      },
+      "functions": [
+        "propTest"
+      ],
+      "rFunctions": [
+        "prop.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R088"
+      ],
+      "evidence": [
+        "experiments/fix1492/J5/01-htest6.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1657",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The expected count of a comparison of two rates** (`poissonTest` with two counts and `r` other than 1, 1.49.2): under a ratio r the first count is expected to be n r T1 / (r T1 + T2), the binomial that R's own p-value uses; R's \"expected count1\" is n r T1 / (T1 + r T2) (7.974 for 11.798 with counts 11 and 23, T 800 and 3011, r 2). The p-value, interval and estimate agree.",
+        "ja": "- **2 つの率の比較の期待度数** (2 つの度数と 1 以外の `r` の `poissonTest`、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p 値が使う二項分布もこれです。R の \"expected count1\" は n r T1 / (T1 + r T2) です (度数 11 と 23、T 800 と 3011、r 2 で、11.798 のところ 7.974)。p 値・区間・推定値は一致します。"
+      },
+      "functions": [
+        "poissonTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R085"
+      ],
+      "evidence": [
+        "experiments/fix1492/J8/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D0485",
       "kind": "item",
       "section": {
@@ -8089,6 +8356,57 @@
       ]
     },
     {
+      "id": "D1697",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The p-value of Mauchly's test** (`mauchlyTest`, `aovEz`, 1.49.2): the third term of the expansion has 3p, p the dimension tested; R has 3 times the number of measurements, so that the same hypothesis tested on the contrasts gives another p. The largest change of p seen is 1.7e-3; with two or three measurements there is none.",
+        "ja": "- **Mauchly の検定の p 値** (`mauchlyTest`・`aovEz`、1.49.2): 展開の第 3 項は 3p (p は検定する次元) です。R は測定の数の 3 倍を使うので、同じ仮説を対比で検定すると別の p になります。見つかった p の変化は最大 1.7e-3 で、測定が 2 つか 3 つなら変わりません。"
+      },
+      "functions": [
+        "mauchlyTest",
+        "aovEz"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R087"
+      ],
+      "evidence": [
+        "experiments/fix1492/CG9/01-reference-3p.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1072",
       "kind": "item",
       "section": {
@@ -8594,6 +8912,64 @@
       ]
     },
     {
+      "id": "D1681",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`mcreg` on decimal data** (1.49.2): slopes that equal −1 or each other in the data's decimals are taken as equal, so that slope, interval, cusum test and bootstrap limits are those of whole numbers in every unit; mcr compares the computed slopes. Resamples with an undefined statistic (0/0 of the bootstrap-t, a covariance of 0 in Deming regression) are left out, the latter with a warning; mcr stops at a NaN. In the BCa interval, resamples equal to the estimate count half as below it where the slopes tie; mcr counts none, and the interval can leave out the estimate.",
+        "ja": "- **小数のデータの `mcreg`** (1.49.2): データの小数で −1 に等しい傾きや互いに等しい傾きは等しいとみなすので、傾き・区間・cusum 検定・ブートストラップの限界は、どの単位でも整数のときと同じです。mcr は計算した傾きをそのまま比べます。統計量が定まらない再標本 (bootstrap-t の 0/0、Deming 回帰の共分散 0) は除き、後者は警告します。mcr は NaN で止まります。BCa の区間では、傾きに同点があるとき、推定値に等しい再標本の半分を下回るものと数えます。mcr は数えないので、区間が推定値を含まないことがあります。"
+      },
+      "functions": [
+        "mcreg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R125"
+      ],
+      "evidence": [
+        "experiments/fix1492/J8/01-mcr.txt",
+        "experiments/fix1492/Q9/log.md",
+        "experiments/fix1492/Q13/mcr-whole.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:mcr",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
+        "topic:random",
+        "topic:ties"
+      ]
+    },
+    {
       "id": "D1086",
       "kind": "item",
       "section": {
@@ -8867,6 +9243,60 @@
         "area:hypothesis-tests",
         "pkg:TOSTER",
         "topic:missing"
+      ]
+    },
+    {
+      "id": "D1655",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Intervals of Glass's delta** (`tTOST`, `tsumTOST` with `smdCi` \"nct\" or \"goulet\", 1.49.2): TOSTER scales the noncentrality as if the standard deviations were equal (paired: as if the correlation were 0.5), so that with unequal ones the interval can leave out the estimate: means 1 and 0, SDs 1 and 3, n 1000 each give 0.999 [0.372, 0.521]. rStats.js uses the right scale and the degrees of freedom of the SD used, n − 1: [0.831, 1.167], which a simulation confirms.",
+        "ja": "- **Glass のデルタの区間** (`smdCi` が \"nct\"・\"goulet\" の `tTOST`・`tsumTOST`、1.49.2): TOSTER は標準偏差が等しい (対応ありでは相関 0.5) とみなして非心度の尺度を決めるので、等しくないと区間が推定値を含まないことがあります。平均 1 と 0、標準偏差 1 と 3、各 1000 例で 0.999 [0.372, 0.521] です。rStats.js は正しい尺度と、使った標準偏差の自由度 n − 1 を使います: [0.831, 1.167]。模擬で確かめました。"
+      },
+      "functions": [
+        "tTOST",
+        "tsumTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R106"
+      ],
+      "evidence": [
+        "experiments/fix1492/J5/02-packages.txt",
+        "experiments/fix1492/J5/03-glass-coverage.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:intervals",
+        "topic:random"
       ]
     },
     {
@@ -10036,6 +10466,112 @@
         "topic:overflow",
         "topic:scale",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1694",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形モデル"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The one wrong point of an exact line** (`lmRstudent`, `lmInfluence`, `lmDffits`, `lmCovratio` and glm's, 1.49.2): without it sigma is 0, so the studentized residual is Infinity; R gives NaN or a number of rounding noise (1.7e8).",
+        "ja": "- **ちょうど直線に乗るデータの中の外れた 1 点** (`lmRstudent`・`lmInfluence`・`lmDffits`・`lmCovratio` と glm のもの、1.49.2): その点を除くと sigma は 0 なので、スチューデント化残差は Infinity です。R は NaN か丸めの数 (1.7e8) を返します。"
+      },
+      "functions": [
+        "lmRstudent",
+        "lmInfluence",
+        "lmDffits",
+        "lmCovratio"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J10/03-metafor.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1700",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形モデル"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The warning of a prediction that is not estimable** (`predict`, `glmPredict` of a rank-deficient fit, 1.49.2): it does not depend on the units of the covariates; R's check mixes them with the intercept, so that the same prediction has no warning where a covariate is near 1e-9.",
+        "ja": "- **推定できない予測の警告** (ランク落ちの当てはめの `predict`・`glmPredict`、1.49.2): 共変量の単位によりません。R の検査は共変量を切片と混ぜて比べるので、共変量が 1e-9 付近だと、同じ予測でも警告が出ません。"
+      },
+      "functions": [
+        "glmPredict",
+        "predict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R098"
+      ],
+      "evidence": [
+        "experiments/fix1492/r-reports-check14-462.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:output",
+        "topic:scale"
       ]
     },
     {
@@ -11961,6 +12497,167 @@
       ]
     },
     {
+      "id": "D1647",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`rlm` with `wtMethod: \"inv\"` and rows of weight 0** (1.49.2): the rows are left out. MASS counts their residuals as 0 in the scale, which shrinks it and the standard errors (s 0.2116 for 0.4116).",
+        "ja": "- **重み 0 の行のある `wtMethod: \"inv\"` の `rlm`** (1.49.2): その行を除きます。MASS はその残差を 0 として尺度に入れるので、尺度と標準誤差が小さくなります (s は 0.4116 のところ 0.2116)。"
+      },
+      "functions": [
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R121"
+      ],
+      "evidence": [
+        "experiments/fix1492/J4/03-rlm-weight0.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:r-version",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1648",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`geeAnova` of a fit with jackknife standard errors** (`stdErr` \"jack\", \"j1s\", \"fij\", 1.49.2): every row uses the fit's own covariance. geepack's `anova(fit)` uses the sandwich covariance, although its `anova(a, b)` uses the fit's own.",
+        "ja": "- **ジャックナイフの標準誤差の当てはめの `geeAnova`** (`stdErr` が \"jack\"・\"j1s\"・\"fij\"、1.49.2): どの行もその当てはめの共分散を使います。geepack の `anova(fit)` はサンドイッチの共分散を使いますが、`anova(a, b)` は当てはめの共分散を使います。"
+      },
+      "functions": [
+        "geeAnova",
+        "anova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R120"
+      ],
+      "evidence": [
+        "experiments/fix1492/J4/02-rlm-gee-glm.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:regression",
+        "pkg:geepack",
+        "pkg:sandwich"
+      ]
+    },
+    {
+      "id": "D1649",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A factor level and a variable that give one column name** (level 2 of g beside a variable g2; `polr`, `clm`, `clmm`, `multinom`, `betareg`, `rlm`, `rq`, 1.49.2): the later coefficient is called g2.1, with a warning, as the results are objects by name; R keeps both under the name g2.",
+        "ja": "- **因子の水準と変数が同じ列の名前になる場合** (g の水準 2 と変数 g2。`polr`・`clm`・`clmm`・`multinom`・`betareg`・`rlm`・`rq`、1.49.2): 結果は名前で引くオブジェクトなので、後の係数を警告つきで g2.1 と呼びます。R はどちらも g2 のままです。"
+      },
+      "functions": [
+        "polr",
+        "clm",
+        "clmm",
+        "multinom",
+        "betareg",
+        "rlm",
+        "rq"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J4/04-ordinal.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "area:regression",
+        "pkg:betareg",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1294",
       "kind": "item",
       "section": {
@@ -12024,8 +12721,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Rank intervals on tied data (known difference):** when observations tie, the dual problem can be degenerate and\n  the optimization path can pass through another optimal vertex. A confidence endpoint can therefore differ from R's.\n  This is a known difference in the selected solution, not a fault in R.",
-        "ja": "- **同点のあるデータでの rank 区間 (既知の違い):** 観測値が同点になると双対問題が退化し、最適化の経路が別の最適頂点を通ることがあります。そのため、信頼区間の端点が R と異なる場合があります。選択された解の違いであり、R の不具合ではありません。"
+        "en": "- **Rank intervals on tied data** (`rqSummary` with `se: \"rank\"`; rewritten in 1.49.2): where observations tie, several residuals reach 0 together, or two exchanges are alike, and the path of the rank inversion is not determined. rStats.js gives the limit of the same data with the ties taken apart by a very small noise (the middle one of several paths), whatever the order of the rows and the unit or sign of a covariate; quantreg takes one of the paths, and which one can depend on the order of the rows (one data set: −0.20035, −0.08924 or 0.29386). On tied data of a covariate with 2 to 4 values 736 of 780 limits agree. Where the solution itself is not unique, the estimate and the start of the path can depend on the order of the rows, as in R. The limits of −y at 1 − tau can differ from the mirrored ones, as quantreg's. It is a difference in the selected solution, not a fault in R.",
+        "ja": "- **同点のあるデータでの rank 区間** (`se: \"rank\"` の `rqSummary`。1.49.2 で書き直し): 観測値が同点だと、複数の残差が同時に 0 になるか、2 つの交換が同等になり、順位の反転の経路が決まりません。rStats.js は、同点をごく小さなノイズで離したデータの端点 (いくつかの経路の真ん中) を返します。行の順、共変量の単位や符号にはよりません。quantreg は経路の 1 つを取り、どれになるかは行の順で変わることがあります (あるデータでは −0.20035、−0.08924、0.29386)。共変量の値が 2〜4 種類の同点のあるデータでは、780 個の端点のうち 736 個が一致します。解そのものが一意でないときは、推定値と経路の始まりが R と同じく行の順によることがあります。−y の 1 − tau での端点は、quantreg と同じく、符号を変えたものと違うことがあります。選ばれた解の違いであり、R の不具合ではありません。"
       },
       "functions": [],
       "rFunctions": [],
@@ -12040,20 +12737,23 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/fix1492/P5/03-rank-path-grouped.txt",
+        "experiments/fix1492/Q3/01-rank-noise.R"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:regression",
-        "topic:convergence",
-        "topic:degenerate",
+        "pkg:quantreg",
+        "topic:cancellation",
         "topic:intervals",
+        "topic:r-version",
         "topic:ties"
       ]
     },
@@ -13675,8 +14375,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Local minima:** the criterion can have several local minima (for example crossed groups without a fixed\n  intercept, where one term can take the place of the intercept, or a covariate in a unit far from 1). rStats.js\n  therefore minimises from several starting points and keeps the lowest: for `lmer`, after the first start, theta = 1\n  of the data and 8 in rescaled columns, and on the boundary 32 and the terms exchanged; for `glmer`, theta = 1, 1/2\n  and 2, and on the boundary 1, 1/16 and the terms exchanged (1.49.2). This is still not a global optimiser. lme4 can\n  stop at a higher local minimum where rStats.js does not; rStats.js then reports a different (better) fit of the same\n  model, often singular. A further start of `lmer` that ends on a plateau (theta above 100, sigma near 0) is not\n  taken, although its criterion is lower than the local minimum reported (6 rows, `y ~ A + (1|S) + (1|I)`, ML: 7.52\n  against 8.02, which lme4 also gives).",
-        "ja": "- **局所解:** 基準には局所的な最小が複数あることがあります (たとえば固定効果の切片がない交差のモデルで、\n  ある項が切片の代わりをする場合や、共変量の単位が 1 から遠い場合)。そこで rStats.js はいくつかの出発点から最小化し、\n  最も低いものを採ります: `lmer` は最初の出発点の後、尺度を変えた列で theta = データの 1 と 8、境界では 32 と項の入れ替え、\n  `glmer` は theta = 1・1/2・2、境界では 1・1/16 と項の入れ替えです (1.49.2)。それでも大域的な最適化ではありません。\n  lme4 が高い方の局所解で止まり rStats.js は止まらない場合、rStats.js は同じモデルの別の (よりよい) 当てはめを\n  報告します (特異になることが多いです)。`lmer` の追加の出発点が平らな所 (theta が 100 超、sigma が 0 付近) で終わる\n  場合は、基準が報告する局所解より低くても採りません (6 行の `y ~ A + (1|S) + (1|I)`、ML: 8.02 に対して 7.52。\n  lme4 も 8.02)。"
+        "en": "- **Local minima:** the criterion can have several local minima (small data, crossed groups without a fixed intercept, an outlier in a covariate). With one scalar random effect (`(1 | g)`, `(0 + x | g)`) rStats.js's `lmer` fit is the global optimum, proved for each fit by a bound over all values of theta (1.49.2). With random slopes or several terms it searches from many starting points, along rays of every size and through the special cases with one scalar effect, on bases that do not depend on the origin or unit of the covariates; this is not proved to be global. `glmer` starts from theta = 1, 1/2 and 2, and on the boundary 1, 1/16 and the terms exchanged. lme4 can stop at a higher local minimum: on 12 of 13 small data sets with two minima it returned the lower likelihood, and from another `start` rStats.js's. rStats.js then reports a different (better) fit of the same model, often singular. The profiles of `confintLmer` and `confintGlmer` are those of the best fit at every point, so that their limits can be wider than those of a profile that follows one minimum. A minimum reported although the criterion falls below it for theta without bound: D0988.",
+        "ja": "- **局所解:** 基準には局所的な最小が複数あることがあります (小さなデータ、固定効果の切片がない交差のモデル、共変量の外れ値)。スカラーの変量効果が 1 つ (`(1 | g)`、`(0 + x | g)`) の `lmer` の当てはめは大域的な最適点で、theta のすべての値にわたる下界で毎回確かめます (1.49.2)。傾きがある場合や項が複数の場合は、多くの出発点、あらゆる大きさの半直線、スカラーの効果 1 つの特別な場合から探し、共変量の原点や単位によらない基底を使いますが、大域的であることの証明はありません。`glmer` は theta = 1・1/2・2、境界では 1・1/16 と項の入れ替えから始めます。lme4 は高い方の局所解で止まることがあります: 最小が 2 つある小さなデータ 13 組のうち 12 組で低い方の尤度を返し、別の `start` からは rStats.js の値になりました。そのとき rStats.js は同じモデルの別の (よりよい) 当てはめを報告します (特異になることが多いです)。`confintLmer` と `confintGlmer` のプロファイルは各点で最もよい当てはめのものなので、1 つの最小をたどるプロファイルより区間が広くなることがあります。theta を大きくすると基準が限りなく下がるのに報告される最小については D0988。"
       },
       "functions": [],
       "rFunctions": [],
@@ -13691,19 +14391,23 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/fix1492/Q15/01-lme4-two-minima.txt"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
         "topic:convergence",
-        "topic:degenerate"
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:random"
       ]
     },
     {
@@ -13721,8 +14425,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **A singular fit is judged at the exact optimum:** an element of θ whose optimum is on the boundary is exactly 0,\n  and `singular` and the message `boundary (singular) fit: see help('isSingular')` follow from it. Where lme4 stops\n  just inside the boundary (θ above its threshold of 1e-4) it reports a non-singular fit that rStats.js reports as\n  singular.",
-        "ja": "- **特異な当てはめは、厳密な最適点で判定します。** 最適点が境界上にある θ の要素はちょうど 0 になり、\n  `singular` と message `boundary (singular) fit: see help('isSingular')` はそれに従います。lme4 が境界の\n  すぐ内側 (θ が閾値 1e-4 より大きい所) で止まる場合、lme4 は特異でないと報告しますが、rStats.js は\n  特異と報告します。"
+        "en": "- **A singular fit is judged at the exact optimum:** an element of θ whose optimum is on the boundary is exactly 0,\n  and `singular` and the message `boundary (singular) fit: see help('isSingular')` follow from it. Where lme4 stops\n  just inside the boundary (θ above its threshold of 1e-4) it reports a non-singular fit that rStats.js reports as singular. theta is compared in columns scaled by powers of 2 (1.49.2), so that the unit of a random slope's covariate does not change `singular`; lme4 compares it in the units of the data (theta 5.35e-5 is singular, and the same fit with the covariate in another unit, theta 2.08, is not).",
+        "ja": "- **特異な当てはめは、厳密な最適点で判定します。** 最適点が境界上にある θ の要素はちょうど 0 になり、\n  `singular` と message `boundary (singular) fit: see help('isSingular')` はそれに従います。lme4 が境界の\n  すぐ内側 (θ が閾値 1e-4 より大きい所) で止まる場合、lme4 は特異でないと報告しますが、rStats.js は\n  特異と報告します。 theta は 2 の冪で尺度をそろえた列で比べるので (1.49.2)、傾きの共変量の単位で `singular` は変わりません。lme4 はデータの単位のまま比べます (theta 5.35e-5 は特異、同じ当てはめを別の単位にした theta 2.08 は特異でない)。"
       },
       "functions": [],
       "rFunctions": [
@@ -13738,21 +14442,132 @@
         "verdict": "n/a",
         "basis": ""
       },
-      "reports": [],
-      "evidence": [],
+      "reports": [
+        "R117"
+      ],
+      "evidence": [
+        "experiments/fix1492/J3/04-singular-units2.txt"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
         "topic:degenerate",
-        "topic:output"
+        "topic:output",
+        "topic:random",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1643",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`glmer` with rows of weight 0** (1.49.2): sigma, BIC and the number of observations are those of the data without the rows; lme4 counts them (sigma 0.30926 for 0.34757).",
+        "ja": "- **重み 0 の行のある `glmer`** (1.49.2): sigma・BIC・観測の数は、その行を除いたデータのものです。lme4 は数に入れます (sigma は 0.34757 のところ 0.30926)。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R118"
+      ],
+      "evidence": [
+        "experiments/fix1492/J3/02-glmer-weight0-gamma.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:r-version",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1644",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **F tests of coefficients in very different units** (`lmerAnova`, `lmerContest`, 1.49.2): the tests do not depend on the units. lmerTest loses a degree of freedom of a joint test (NumDF 1 with units of 1 and 50000, 2 after rescaling), and its type III F of some terms changes with the unit of a covariate that is constant in a level of a factor.",
+        "ja": "- **単位の大きく違う係数の F 検定** (`lmerAnova`・`lmerContest`、1.49.2): 検定は単位によりません。lmerTest は同時検定の自由度を 1 つ失い (単位が 1 と 50000 で NumDF 1、尺度を変えると 2)、因子のある水準で一定の共変量があると、いくつかの項の type III の F がその単位で変わります。"
+      },
+      "functions": [
+        "lmerAnova",
+        "lmerContest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R119"
+      ],
+      "evidence": [
+        "experiments/fix1492/J3/03-lmertest.txt",
+        "experiments/fix1492/P8/02-lmertest-type3-unit.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest",
+        "topic:degenerate",
+        "topic:scale"
       ]
     },
     {
@@ -14035,8 +14850,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **A response fitted exactly by the fixed and the random effects** (each group's points on lines of a common slope, or a response constant within groups) is an error: the criterion decreases without bound as theta grows (the residual variance tends to 0) and there is no estimate, as in D0548. lme4 stops with a convergence warning that depends on the case (nloptwrap's code −4 \"NLOPT_ROUNDOFF_LIMITED\", \"Model is nearly unidentifiable: very large eigenvalue\", \"unable to evaluate scaled gradient\" with a degenerate Hessian). Where the criterion has a local minimum at the boundary, lme4 may stop there without a warning (ML on 5 rows of y ~ x + A + (1 | S) with x constant: theta 1.8e-8, the deviance 15.77, which falls to −53 at theta 1e8; fuzz1351-mixed-w148). Since 1.48.0 this error also where the minimiser stopped on the way to theta = Infinity (before, \"the minimisation of the criterion over theta did not converge\"; experiments/w148/b3/13-ml-four-rows.R). The error needs the criterion at theta 1e4 and 1e8 (1e6 where 1e8 cannot be evaluated) below the one found: a criterion that does not depend on theta (D1551) had given it from its rounding at 1e8 before 1.48.0.",
-        "ja": "- **固定効果と変量効果で厳密に当てはまる応答** (各群の点が共通の傾きの直線上にある、または群内で定数) はエラーです。θ を大きくすると基準が限りなく下がり (残差分散が 0 に近づく)、推定値がありません (D0548 と同じ)。lme4 は場合によって違う収束の警告で止まります (nloptwrap の code −4 \"NLOPT_ROUNDOFF_LIMITED\"、\"Model is nearly unidentifiable: very large eigenvalue\"、\"unable to evaluate scaled gradient\" と退化した Hessian)。 基準が境界に局所最小をもつと、lme4 はそこで警告なしに止まることがあります (x が定数の y ~ x + A + (1 | S) の 5 行の ML: θ 1.8e-8、逸脱度 15.77。θ 1e8 では −53 まで下がる。fuzz1351-mixed-w148)。 1.48.0 からは、θ = ∞ に向かう途中で最小化が止まった場合もこのエラーです (以前は \"the minimisation of the criterion over theta did not converge\"。experiments/w148/b3/13-ml-four-rows.R)。 このエラーは θ 1e4 と 1e8 (1e8 で評価できなければ 1e6) の基準が見つけた点より低いことを条件にします。θ によらない基準 (D1551) では、1.48.0 より前は 1e8 での丸めからこのエラーになりました。"
+        "en": "- **A response fitted exactly by the fixed and the random effects** (each group's points on lines of a common slope, or a response constant within groups) is an error: the criterion decreases without bound as theta grows (the residual variance tends to 0) and there is no estimate, as in D0548. lme4 stops with a convergence warning that depends on the case (nloptwrap's code −4 \"NLOPT_ROUNDOFF_LIMITED\", \"Model is nearly unidentifiable: very large eigenvalue\", \"unable to evaluate scaled gradient\" with a degenerate Hessian). Where the criterion has a local minimum at the boundary, lme4 may stop there without a warning (ML on 5 rows of y ~ x + A + (1 | S) with x constant: theta 1.8e-8, the deviance 15.77, which falls to −53 at theta 1e8; fuzz1351-mixed-w148). Since 1.48.0 this error also where the minimiser stopped on the way to theta = Infinity (before, \"the minimisation of the criterion over theta did not converge\"; experiments/w148/b3/13-ml-four-rows.R). The error needs the criterion at theta 1e4 and 1e8 (1e6 where 1e8 cannot be evaluated) below the one found: a criterion that does not depend on theta (D1551) had given it from its rounding at 1e8 before 1.48.0. Since 1.49.2 this is decided once, on bases that are the same for every origin and unit of the covariates; a local minimum that lies below the criterion at random effects 1e4 times the residual standard deviation is returned, and `messages` says that the criterion falls without bound beyond it.",
+        "ja": "- **固定効果と変量効果で厳密に当てはまる応答** (各群の点が共通の傾きの直線上にある、または群内で定数) はエラーです。θ を大きくすると基準が限りなく下がり (残差分散が 0 に近づく)、推定値がありません (D0548 と同じ)。lme4 は場合によって違う収束の警告で止まります (nloptwrap の code −4 \"NLOPT_ROUNDOFF_LIMITED\"、\"Model is nearly unidentifiable: very large eigenvalue\"、\"unable to evaluate scaled gradient\" と退化した Hessian)。 基準が境界に局所最小をもつと、lme4 はそこで警告なしに止まることがあります (x が定数の y ~ x + A + (1 | S) の 5 行の ML: θ 1.8e-8、逸脱度 15.77。θ 1e8 では −53 まで下がる。fuzz1351-mixed-w148)。 1.48.0 からは、θ = ∞ に向かう途中で最小化が止まった場合もこのエラーです (以前は \"the minimisation of the criterion over theta did not converge\"。experiments/w148/b3/13-ml-four-rows.R)。 このエラーは θ 1e4 と 1e8 (1e8 で評価できなければ 1e6) の基準が見つけた点より低いことを条件にします。θ によらない基準 (D1551) では、1.48.0 より前は 1e8 での丸めからこのエラーになりました。 1.49.2 からは、共変量の原点や単位によらない基底で一度だけ判定します。残差の標準偏差の 1e4 倍の変量効果での基準より低い局所最小があれば、それを返し、その先で基準が限りなく下がることを `messages` に書きます。"
       },
       "functions": [
         "lmer"
@@ -14066,8 +14881,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-02",
-        "note": "from the 1.34.0 check"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -14208,8 +15022,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the residual of row i with standard deviation σ / √w_i, as the model says; a row of weight 0 gets NaN. lme4 2.0.6 draws σ for every row, as if the weights were 1 (the standard deviations of 4000 simulations of experiments/w148/b3/02-lmer-weights-downstream.R are those of unit weights). The draws use R's stream: with weights 1 the values are R's. The parametric bootstrap (`bootMerLmer`, `confintLmer` with method boot) follows from it. `simulateGlmer`, the parametric `bootMerGlmer` and the bootstrap of `confintGlmer` do the same for the Gamma and gaussian families (dispersion σ² / w_i; 1.49.2); R's behaviour for these was not checked.",
-        "ja": "- **重みつき lmer の simulate** (`simulateLmer`; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN です。lme4 2.0.6 は重みが 1 であるかのようにすべての行で σ を使います (experiments/w148/b3/02-lmer-weights-downstream.R の 4000 回の模擬の標準偏差は重み 1 のものです)。乱数は R の列を使うので、重みが 1 の行の値は R と同じです。パラメトリック・ブートストラップ (`bootMerLmer`、method boot の `confintLmer`) もこれに従います。 Gamma と gaussian の `simulateGlmer`、パラメトリックな `bootMerGlmer`、`confintGlmer` のブートストラップも同じです (分散パラメータ σ² / w_i、1.49.2)。これらでの R の挙動は確かめていません。"
+        "en": "- **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the residual of row i with standard deviation σ / √w_i, as the model says; a row of weight 0 gets NaN. lme4 2.0.6 draws σ for every row, as if the weights were 1 (the standard deviations of 4000 simulations of experiments/w148/b3/02-lmer-weights-downstream.R are those of unit weights). The draws use R's stream: with weights 1 the values are R's. The parametric bootstrap (`bootMerLmer`, `confintLmer` with method boot) follows from it. `simulateGlmer`, the parametric `bootMerGlmer` and the bootstrap of `confintGlmer` do the same for the Gamma and gaussian families (dispersion σ² / w_i; 1.49.2); R's behaviour for these was not checked. With `newdata` a fit with a column of weights needs that column in it (1.49.2); lme4 ignores the weights there too.",
+        "ja": "- **重みつき lmer の simulate** (`simulateLmer`; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN です。lme4 2.0.6 は重みが 1 であるかのようにすべての行で σ を使います (experiments/w148/b3/02-lmer-weights-downstream.R の 4000 回の模擬の標準偏差は重み 1 のものです)。乱数は R の列を使うので、重みが 1 の行の値は R と同じです。パラメトリック・ブートストラップ (`bootMerLmer`、method boot の `confintLmer`) もこれに従います。 Gamma と gaussian の `simulateGlmer`、パラメトリックな `bootMerGlmer`、`confintGlmer` のブートストラップも同じです (分散パラメータ σ² / w_i、1.49.2)。これらでの R の挙動は確かめていません。 `newdata` を渡すとき、重みの列のある当てはめでは `newdata` にもその列が要ります (1.49.2)。lme4 はここでも重みを無視します。"
       },
       "functions": [
         "bootMerLmer",
@@ -14230,13 +15044,14 @@
       "reports": [],
       "evidence": [
         "experiments/w148/b3/02-lmer-weights-downstream.txt",
-        "experiments/w148/b3/06-simulate-weights.txt"
+        "experiments/w148/b3/06-simulate-weights.txt",
+        "experiments/fix1492/P8/03-simulate-newdata-weights.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -15524,8 +16339,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **`glmer` where lme4's penalised IRLS ends in NaN** (`glmer`; 1.47.0): with links whose means can leave the family's range in a step (the identity link of Gamma and poisson, Gamma's inverse link, inverse.gaussian's `1/mu^2`, gaussian's inverse link with an offset), lme4 stops with \"PIRLS loop resulted in NaN value\" (or \"Downdated VtV is not positive definite\") where a step of its penalised IRLS takes a mean out of range; rStats.js halves such a step (as `glm` does) and fits. Where neither iteration finds a valid step both stop with an error (the messages may differ). experiments/fuzz1351-gaps-mixed.R (1.47.0 W4).",
-        "ja": "- **lme4 の penalised IRLS が NaN で止まる `glmer`** (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと \"PIRLS loop resulted in NaN value\" (または \"Downdated VtV is not positive definite\") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。"
+        "en": "- **`glmer` where lme4's penalised IRLS ends in NaN** (`glmer`; 1.47.0): with links whose means can leave the family's range in a step (the identity link of Gamma and poisson, Gamma's inverse link, inverse.gaussian's `1/mu^2`, gaussian's inverse link with an offset), lme4 stops with \"PIRLS loop resulted in NaN value\" (or \"Downdated VtV is not positive definite\") where a step of its penalised IRLS takes a mean out of range; rStats.js halves such a step (as `glm` does) and fits. Where neither iteration finds a valid step both stop with an error (the messages may differ). Since 1.49.2 rStats.js also tries smaller starting values of theta where the first iteration fails, and fits most of such data. experiments/fuzz1351-gaps-mixed.R (1.47.0 W4).",
+        "ja": "- **lme4 の penalised IRLS が NaN で止まる `glmer`** (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと \"PIRLS loop resulted in NaN value\" (または \"Downdated VtV is not positive definite\") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。 1.49.2 からは、最初の反復が失敗すると theta のより小さい初期値も試し、そのようなデータの多くを当てはめます。"
       },
       "functions": [
         "glmer"
@@ -15546,13 +16361,14 @@
       "reports": [],
       "evidence": [
         "experiments/fuzz1351-gaps-mixed.json",
-        "test/fuzz1351-gaps-mixed.test.ts"
+        "test/fuzz1351-gaps-mixed.test.ts",
+        "experiments/fix1492/J10/01-glmer-gamma-maximum.mjs"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-18"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -16953,7 +17769,9 @@
         "verdict": "suspected",
         "basis": "from the output of R and of the package (the experiment), not an outside reading"
       },
-      "reports": [],
+      "reports": [
+        "R091"
+      ],
       "evidence": [
         "experiments/fix1492/F2/r-diffs.R"
       ],

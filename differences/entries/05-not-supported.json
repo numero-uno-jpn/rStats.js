@@ -1300,7 +1300,9 @@
         "verdict": "suspected",
         "basis": "R gives another lower limit for the same curve with ctype 2 than with ctype 1 (experiments/fix1492/C2/03-ctype.R)"
       },
-      "reports": [],
+      "reports": [
+        "R101"
+      ],
       "evidence": [
         "experiments/fix1492/C2/03-ctype.R",
         "test/fix1492-surv2-survfit.test.ts"

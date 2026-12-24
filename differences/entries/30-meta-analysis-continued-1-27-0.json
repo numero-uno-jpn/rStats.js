@@ -49,6 +49,162 @@
       ]
     },
     {
+      "id": "D1687",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Two maxima of the likelihood of τ²** (`rma`, `metagen` and the functions on it, `rmaMv`, 1.49.2): the higher one is returned, unless a start (in `rma` also a `control.maxiter` below 100) is given; metafor returns the one next to its start (τ² 0 with a log-likelihood of −4.459, where τ² 0.0593 has −1.131).",
+        "ja": "- **τ² の尤度に極大が 2 つある場合** (`rma`、`metagen` とそれを使う関数、`rmaMv`、1.49.2): 初期値 (`rma` では 100 未満の `control.maxiter` も) を与えない限り、高い方を返します。metafor は出発点の近くのものを返します (τ² 0、対数尤度 −4.459。τ² 0.0593 では −1.131)。"
+      },
+      "functions": [
+        "rma",
+        "metagen",
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R122"
+      ],
+      "evidence": [
+        "experiments/fix1492/J10/03-metafor.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1688",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Fixed correlations, and levels that never occur together** (`rmaMv`, 1.49.2): values fixed by `rho` or `phi` that no correlation matrix of the structure has are an error; values impossible only by rounding (2 decimals) are multiplied by the largest possible factor, with a warning; metafor uses them as they are. The correlation of two levels that never occur together is not in the likelihood: for UN it is given as 0 with metafor's warning, for GEN as a value that completes a correlation matrix (metafor: where its search ends).",
+        "ja": "- **固定した相関と、同時に現れない水準** (`rmaMv`、1.49.2): `rho` や `phi` で固定した値がその構造の相関行列にならないときはエラーです。丸め (小数 2 桁) のせいでならないだけのときは、可能な最大の係数を掛けて警告します。metafor はそのまま使います。同時に現れない 2 つの水準の相関は尤度に入りません。UN では metafor の警告つきで 0、GEN では相関行列になる値を返します (metafor は探索の終わった所の値)。"
+      },
+      "functions": [
+        "rmaMv",
+        "profileRmaMv",
+        "confintRmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q14/r1.txt",
+        "experiments/fix1492/Q14/r2.txt",
+        "experiments/fix1492/Q8/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1689",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Spatial structures whose likelihood has no maximum** (`rmaMv` with SPEXP, SPGAU, SPLIN, SPRAT or SPSPH, 1.49.2): with a trend of the estimates along the coordinates the likelihood rises for ever larger variances and ranges; metafor does not converge or stops somewhere on the way. rStats.js returns the fit at a very large range (1e7 times the largest distance or more, 3000 times for SPGAU and SPRAT, the largest distance for SPLIN), within about 1e-6 of the limit, with a warning. A range below the least distance (SPLIN, SPSPH) or beside a variance of 0 is given as 0. The profiles of `profileRmaMv` and the limits of `confintRmaMv` are the maxima over the other components, where metafor's points can lie below them (−18.3196 for −18.2749); a limit that does not exist is Infinity. With SPLIN beside HCS the maximum has been missed by 0.06 on one data set.",
+        "ja": "- **尤度に最大のない空間の構造** (SPEXP・SPGAU・SPLIN・SPRAT・SPSPH の `rmaMv`、1.49.2): 推定値に座標に沿った傾向があると、分散と範囲を大きくするほど尤度が上がり続けます。metafor は収束しないか、途中のどこかで止まります。rStats.js はとても大きな範囲 (最大の距離の 1e7 倍以上、SPGAU と SPRAT は 3000 倍以上、SPLIN は最大の距離) での当てはめを、極限から 1e-6 ほどの所で警告つきで返します。最小の距離より小さい範囲 (SPLIN・SPSPH) と、分散 0 のときの範囲は 0 とします。`profileRmaMv` のプロファイルと `confintRmaMv` の限界は、ほかの成分について最大化したものです。metafor の点はそれより低いことがあります (−18.2749 のところ −18.3196)。存在しない限界は Infinity です。HCS と組み合わせた SPLIN で、最大に 0.06 届かないデータが 1 組見つかっています。"
+      },
+      "functions": [
+        "rmaMv",
+        "profileRmaMv",
+        "confintRmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/R4/trend.txt",
+        "experiments/fix1492/Q19/log.md",
+        "experiments/fix1492/R6/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1619",
       "kind": "item",
       "section": {
@@ -61,8 +217,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Convergence of the scoring iterations of `rma`** (1.49.2): a change of tau² below 1e-10 counts as converged even where the given threshold is smaller; where the iterations go to and fro over the maximum, metafor stops with an error; rStats.js finds the maximum by the sign of the score (with `control.maxiter` given, `rma` stops as metafor).",
-        "ja": "- **`rma` のスコア法の収束** (1.49.2): 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。反復が最大の両側を行き来するとき、metafor はエラーで止まりますが、rStats.js はスコアの符号から最大を求めます (`control.maxiter` を指定した `rma` は metafor と同じく止まります)。"
+        "en": "- **Convergence of the scoring iterations of `rma`** (1.49.2): a change of tau² below 1e-10 counts as converged even where the given threshold is smaller; where the iterations go to and fro over the maximum, metafor stops with an error; rStats.js finds the maximum by the sign of the score (with a `control.maxiter` below 100 given, `rma` stops as metafor).",
+        "ja": "- **`rma` のスコア法の収束** (1.49.2): 指定のしきい値がより小さくても、tau² の変化が 1e-10 未満なら収束とします。反復が最大の両側を行き来するとき、metafor はエラーで止まりますが、rStats.js はスコアの符号から最大を求めます (100 未満の `control.maxiter` を指定した `rma` は metafor と同じく止まります)。"
       },
       "functions": [
         "metaSubgroup",
@@ -88,7 +244,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -181,6 +337,54 @@
       "tags": [
         "area:meta-analysis",
         "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1692",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`rmaGlmm` with CM.EL where the likelihood has no finite maximum** (1.49.2): where every table lies at an end of its range, or the moderators separate such tables from the others, the fit is an error that says so; whether metafor stops there was not tried.",
+        "ja": "- **尤度に有限の最大がない CM.EL の `rmaGlmm`** (1.49.2): すべての表が取りうる範囲の端にあるとき、または調整変数がそのような表をほかから分離するときは、そう書いたエラーになります。metafor がそこで止まるかどうかは試していません。"
+      },
+      "functions": [
+        "rmaGlmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q4/log.md",
+        "experiments/fix1492/Q8/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:validation"
       ]
     },
     {
@@ -2245,6 +2449,56 @@
         "topic:missing",
         "topic:random",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1693",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`metapropGlmm` with equal proportions** (1.49.2): the maximum of the likelihood, the common-effect fit with τ² 0; metafor's ML fit fails and meta reports the common-effect fit. With the method HK rStats.js gives the t interval, meta keeps the normal one.",
+        "ja": "- **割合がすべて等しい `metapropGlmm`** (1.49.2): 尤度の最大である、τ² 0 の共通効果の当てはめを返します。metafor の ML は失敗し、meta は共通効果の当てはめを報告します。HK 法では rStats.js は t の区間、meta は正規の区間です。"
+      },
+      "functions": [
+        "metapropGlmm",
+        "metacum",
+        "metainf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/P6/01-metaprop-equal.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:intervals"
       ]
     },
     {

@@ -125,8 +125,8 @@
       },
       "version": "1.31.0",
       "text": {
-        "en": "- **nlm, nlminb, constrOptim on badly scaled problems**: R stops early far from the optimum for a function scaled by\n  1e-8 or parameters shifted by 1e8 (nlm: (9.99999, 9.99999) for the optimum (1, 2)); rStats.js converges (nlm takes the\n  scale of f from f(x0) when it is below 1, and scales its first secant step to the curvature).",
-        "ja": "- **尺度の悪い問題での nlm・nlminb・constrOptim**: 1e-8 倍した関数や 1e8 ずらした母数では、R は最適点から遠いところで早く止まります\n  (nlm: 最適点 (1, 2) に対して (9.99999, 9.99999))。rStats.js は収束します (nlm は f の尺度が 1 より小さければ f(x0) からとり、\n  最初の割線の段を曲率に合わせる)。"
+        "en": "- **nlm, nlminb, constrOptim on badly scaled problems**: R stops early far from the optimum for a function scaled by\n  1e-8 or parameters shifted by 1e8 (nlm: (9.99999, 9.99999) for the optimum (1, 2)); rStats.js converges (nlm takes the\n  scale of f from f(x0) when it is below 1, and scales its first secant step to the curvature). Since 1.49.2 `nlminb` also reaches the minimum for parameters of size 1e8 started from 0, where R returns the start with convergence 0; `nlm` stops there, as R.",
+        "ja": "- **尺度の悪い問題での nlm・nlminb・constrOptim**: 1e-8 倍した関数や 1e8 ずらした母数では、R は最適点から遠いところで早く止まります\n  (nlm: 最適点 (1, 2) に対して (9.99999, 9.99999))。rStats.js は収束します (nlm は f の尺度が 1 より小さければ f(x0) からとり、\n  最初の割線の段を曲率に合わせる)。 1.49.2 からは、大きさ 1e8 の母数を 0 から始めても `nlminb` は最小に届きます (R は出発点を convergence 0 で返す)。`nlm` は R と同じくそこで止まります。"
       },
       "functions": [
         "nlm",
@@ -152,7 +152,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -694,8 +694,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **`rq` \"br\" on tied data** (1.49.2): where several vertices are not equally good, rStats.js can return another vertex than R's simplex; its loss is never larger.",
-        "ja": "- **同順位のあるデータの `rq` の \"br\"** (1.49.2): 複数の頂点の良さが同じでないとき、rStats.js は R の単体法と違う頂点を返すことがあります。損失が R より大きくなることはありません。"
+        "en": "- **`rq` \"br\" on tied data** (1.49.2): where several vertices are not equally good, rStats.js can return another vertex than R's simplex; its loss is never larger (the vertex is checked for optimality, also with nearly parallel columns such as a calendar year and its square).",
+        "ja": "- **同順位のあるデータの `rq` の \"br\"** (1.49.2): 複数の頂点の良さが同じでないとき、rStats.js は R の単体法と違う頂点を返すことがあります。損失が R より大きくなることはありません。 頂点が最適かどうかは、年とその 2 乗のようにほとんど平行な列でも確かめます。"
       },
       "functions": [
         "rq"
@@ -719,13 +719,15 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:regression",
-        "pkg:base-r",
-        "topic:ties"
+        "pkg:parallel",
+        "topic:dates-calendar",
+        "topic:ties",
+        "topic:validation"
       ]
     },
     {

@@ -262,6 +262,102 @@
       ]
     },
     {
+      "id": "D1695",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Curves of a Cox model whose baseline hazard leaves the range of the doubles** (`survfit`, `survfitCoxph`, 1.49.2): with one row far from the others, or a covariate near 2e4 in an interaction, R gives curves of 1 or 0 and standard errors NaN; rStats.js forms the products on the log scale (0.9419, 0.8841, ... in an example).",
+        "ja": "- **基準ハザードが倍精度の範囲を出る Cox モデルの曲線** (`survfit`・`survfitCoxph`、1.49.2): 1 行だけ離れているときや、交互作用に 2e4 付近の共変量があるとき、R は 1 か 0 の曲線と NaN の標準誤差を返します。rStats.js は積を対数の尺度で作ります (ある例で 0.9419、0.8841、…)。"
+      },
+      "functions": [
+        "survfit",
+        "survfitCoxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q15/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1696",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Model formulas (1.22.0)"
+        ],
+        "ja": [
+          "モデル式 (1.22.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **se(rmean) of a robust curve** (`survfit`, 1.49.2): the standard error of the restricted mean is that of the (infinitesimal) jackknife, as those of the curve; survival gives one that is not robust.",
+        "ja": "- **頑健な分散の曲線の se(rmean)** (`survfit`、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R100"
+      ],
+      "evidence": [
+        "experiments/fix1492/J2/s2-robust-rmean.patch",
+        "test/helpers/survfitJackknife.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D1017",
       "kind": "item",
       "section": {

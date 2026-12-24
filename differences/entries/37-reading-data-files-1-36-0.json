@@ -365,6 +365,55 @@
       ]
     },
     {
+      "id": "D1685",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Escapes in the text of a formula, and quotes in a sheet name** (`readXlsx`, 1.49.2): `_x000D_` in the cached text of a formula is undone as in shared strings (readxl leaves \"a_x000D_b\"), and a range such as `'John''s'!A1:A3` is read as Excel writes it (readxl stops).",
+        "ja": "- **数式の文字列のエスケープと、シート名の引用符** (`readXlsx`、1.49.2): 数式の結果の文字列にある `_x000D_` も共有文字列と同じく元に戻します (readxl は \"a_x000D_b\" のまま)。`'John''s'!A1:A3` のような範囲は Excel の書き方どおりに読みます (readxl は止まります)。"
+      },
+      "functions": [
+        "readXlsx"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R126"
+      ],
+      "evidence": [
+        "experiments/fix1492/J9/03-readxl.txt",
+        "experiments/fix1492/J9/02-readxl.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:readxl"
+      ]
+    },
+    {
       "id": "D1378",
       "kind": "item",
       "section": {
@@ -409,6 +458,54 @@
         "status": "reviewed",
         "by": "claude",
         "date": "2026-12-07"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-files",
+        "pkg:haven",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1686",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Reading data files (1.36.0, 1.37.0)"
+        ],
+        "ja": [
+          "データファイルの読み込み (1.36.0、1.37.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A .sav file that only declares \"ASCII\"** (`readSav`, 1.49.2): strings that are not ASCII are read as UTF-8 or Japanese where they plainly are, with a warning; haven reads windows-1252.",
+        "ja": "- **\"ASCII\" とだけ宣言した .sav ファイル** (`readSav`、1.49.2): ASCII でない文字列は、UTF-8 や日本語と明らかに分かるときそれで読み、警告します。haven は windows-1252 として読みます。"
+      },
+      "functions": [
+        "readSav"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J9/log.md",
+        "experiments/fix1492/P9/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [

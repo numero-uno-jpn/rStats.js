@@ -124,8 +124,8 @@
       },
       "version": "1.12.0",
       "text": {
-        "en": "- Distances count as tied only when exactly equal. R also treats distances within `distance.tolerance` (1e-5) as ties.",
-        "ja": "- 距離はちょうど等しいときだけ同点とします。R は `distance.tolerance` (1e-5) 以内の距離も同点として扱います。"
+        "en": "- Distances count as tied when they are equal up to the rounding of `x` (1.49.2; before, only when exactly equal, so that the unit of decimals decided). R also treats distances within `distance.tolerance` (1e-5) as ties.",
+        "ja": "- 距離は `x` の丸めの範囲で等しいとき同点とします (1.49.2。それまではちょうど等しいときだけで、小数の単位で変わりました)。R は `distance.tolerance` (1e-5) 以内の距離も同点として扱います。"
       },
       "functions": [],
       "rFunctions": [],
@@ -145,8 +145,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [

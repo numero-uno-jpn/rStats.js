@@ -562,6 +562,57 @@
       }
     },
     {
+      "id": "D1684",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Input checks of `powerStratify` and `ssizeStratify`, and hazards above 1 in `powerCT` and `ssizeCT`** (1.49.2): `timeUnit` below 1 and proportions `gVec` whose sum misses 1 by more than rounding to two decimals (at most 0.04) are errors; powerSurvEpi returns a number or NaN. With a pilot data set the treated group's hazard is limited to 1 (powerSurvEpi was not run for this).",
+        "ja": "- **`powerStratify` と `ssizeStratify` の入力の検査、`powerCT` と `ssizeCT` の 1 を超えるハザード** (1.49.2): 1 未満の `timeUnit` と、合計が小数 2 桁への丸め (最大 0.04) を超えて 1 から外れる割合 `gVec` はエラーです。powerSurvEpi は数か NaN を返します。予備データを使うとき、処置群のハザードは 1 までとします (powerSurvEpi のこの場合は確かめていません)。"
+      },
+      "functions": [
+        "powerStratify",
+        "ssizeStratify",
+        "powerCT",
+        "ssizeCT"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J8/log.md",
+        "experiments/fix1492/Q5/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:powerSurvEpi",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1076",
       "kind": "item",
       "section": {
@@ -1516,7 +1567,9 @@
         "verdict": "suspected",
         "basis": "from the output of R and of the package (the experiment), not an outside reading"
       },
-      "reports": [],
+      "reports": [
+        "R127"
+      ],
       "evidence": [
         "experiments/fix1492/B/log.md"
       ],
@@ -1603,8 +1656,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **A small significance level solved for** (`powerTTest`, `powerPropTest`, `powerAnovaTest` and the `pwr*` functions, 1.49.2): a level below 2e-4 is refined to the doubles. R's functions stop at an absolute tolerance of about 1.2e-4, so a level of 1e-6 comes out as 1.1e-4. Larger levels, and the other quantities solved for, are R's roots at R's tolerance; a `tol` given to `powerTTest` or `powerPropTest` is used as it is.",
-        "ja": "- **逆算した小さな有意水準** (`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr*` の関数、1.49.2): 2e-4 より小さい水準は倍精度まで正確に求めます。R の関数は絶対値で約 1.2e-4 の許容で止まるので、1e-6 の水準が 1.1e-4 になります。それより大きい水準と、ほかの逆算する量は、R と同じ許容での R の根です。`powerTTest` と `powerPropTest` に `tol` を与えたときは、その値をそのまま使います。"
+        "en": "- **Solved quantities of the power functions** (`powerTTest`, `powerPropTest`, `powerAnovaTest` and the `pwr*` functions, 1.49.2): R's functions stop at an absolute tolerance of about 1.2e-4, so that a significance level of 1e-6 comes out as 1.1e-4, and a variance or difference in small units can have a power far from the one asked for. rStats.js returns R's root where its power is within 0.5 % (of min(power, 1 − power)) of the one asked for, and goes on to the exact root elsewhere; a `tol` given is used as it is.",
+        "ja": "- **検出力の関数で逆算した量** (`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr*` の関数、1.49.2): R の関数は絶対値で約 1.2e-4 の許容で止まるので、1e-6 の有意水準が 1.1e-4 になり、小さな単位の分散や差では、検出力が指定した値から大きく外れることがあります。rStats.js は、R の根での検出力が指定した値から 0.5 % 以内 (min(検出力, 1 − 検出力) に対して) なら R の根を返し、そうでなければ正確な根まで進みます。`tol` を与えたときは、その値をそのまま使います。"
       },
       "functions": [
         "powerAnovaTest",
@@ -1630,13 +1683,62 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-23"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:effect-sizes-and-power",
         "pkg:pwr",
-        "topic:convergence"
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1683",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on the usual side of the known proportion if there is one, else on the other side with R's warning, else an error. R can return p1 = 1.0154 without a warning, or p2 = 1.0937.",
+        "ja": "- **`powerPropTest` の未知の割合** (1.49.2): [0, 1] の中の根を返します。既知の割合の通常の側にあればそれを、なければ反対側のものを R の警告つきで、どちらにもなければエラーです。R は警告なしに p1 = 1.0154 を、また p2 = 1.0937 を返すことがあります。"
+      },
+      "functions": [
+        "powerPropTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q9/power-prop.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:base-r",
+        "topic:output"
       ]
     },
     {

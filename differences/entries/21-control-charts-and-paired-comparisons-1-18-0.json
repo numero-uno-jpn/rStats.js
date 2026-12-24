@@ -257,6 +257,168 @@
       }
     },
     {
+      "id": "D1678",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The interval of Cpm** (`processCapability`, 1.49.2): its degrees of freedom are n (1 + d²)² / (1 + 2 d²), d the distance of the centre from the target in standard deviations; qcc leaves out the square, and its 95 % interval covers nearly 100 % at d = 2.",
+        "ja": "- **Cpm の区間** (`processCapability`、1.49.2): 自由度は n (1 + d²)² / (1 + 2 d²) です (d は中心と目標の隔たりを標準偏差で割ったもの)。qcc には 2 乗がなく、d = 2 では 95 % の区間がほぼ 100 % 含みます。"
+      },
+      "functions": [
+        "processCapability"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R109"
+      ],
+      "evidence": [
+        "experiments/fix1492/J8/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1679",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **An np chart with new groups of another size** (`qcc`, 1.49.2): each group is centred on its size times the proportion of the calibration data; qcc keeps the calibration centre (6 for groups of 100 whose centre is 12), with false violating runs.",
+        "ja": "- **大きさの違う新しい群のある np 管理図** (`qcc`、1.49.2): 群ごとに、大きさと較正データの割合の積を中心にします。qcc は較正の中心のままで (中心が 12 の 100 個の群で 6)、偽の連の異常を出します。"
+      },
+      "functions": [
+        "qcc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R108"
+      ],
+      "evidence": [
+        "experiments/fix1492/J9/04-qcc-np.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:qcc"
+      ]
+    },
+    {
+      "id": "D1680",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Control charts and paired comparisons (1.18.0)",
+          "`qcc` and the other control charts"
+        ],
+        "ja": [
+          "管理図と一対比較 (1.18.0)",
+          "`qcc` とその他の管理図"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Values on a border up to rounding** (1.49.2): `quantile` types 1 to 3 (`quantile(1:100, 0.07, type = 1)`: R 8, rStats.js 7), `boxplotStats` (a value on the fence is no outlier), `cut` with a number of intervals, `mean` with `trim` (0.29 of 100 values trims 29 at each end, R 28), a chart's statistic on the centre (`qcc`, `shewhartRules`: it ends a run) and a whole group size of the epi functions (not rounded up) are decided as in exact arithmetic, whatever the unit of the data; R takes the computed doubles.",
+        "ja": "- **丸めの範囲で境目にある値** (1.49.2): `quantile` の type 1〜3 (`quantile(1:100, 0.07, type = 1)` は R で 8、rStats.js で 7)、`boxplotStats` (ひげの限界の上の値は外れ値でない)、階級の数を渡す `cut`、`mean` の `trim` (100 個の 0.29 は両端で 29 個ずつ。R は 28)、中心の上にある管理図の統計量 (`qcc`・`shewhartRules`。連はそこで切れる)、epi の関数のちょうど整数の群の大きさ (切り上げない) は、データの単位によらず厳密な計算と同じに決めます。R は計算した倍精度の値で決まります。"
+      },
+      "functions": [
+        "quantile",
+        "boxplotStats",
+        "cut",
+        "mean",
+        "qcc",
+        "shewhartRules",
+        "epiSsequb",
+        "epiSsequc",
+        "epiSssupb",
+        "epiSssupc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R097"
+      ],
+      "evidence": [
+        "experiments/fix1492/J8/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:effect-sizes-and-power",
+        "pkg:qcc",
+        "topic:intervals"
+      ]
+    },
+    {
       "id": "D0778",
       "kind": "item",
       "section": {

@@ -568,7 +568,10 @@
         "verdict": "suspected",
         "basis": "from the output of R and of the package (the experiment), not an outside reading"
       },
-      "reports": [],
+      "reports": [
+        "R096",
+        "R102"
+      ],
       "evidence": [
         "experiments/fix1492/B/01-ranks.R"
       ],
@@ -584,6 +587,55 @@
         "area:multiple-comparisons",
         "pkg:PMCMRplus",
         "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1658",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The two-sided permutation test of `shirleyWilliamsTest`** (`method: \"boot\"`, 1.49.2): the larger of the statistics in the two directions, so that x and −x have one p; PMCMRplus uses the upward one only (p 0.0705 for x and 0.7628 for −x).",
+        "ja": "- **`shirleyWilliamsTest` の両側の並べ替え検定** (`method: \"boot\"`、1.49.2): 2 つの向きの統計量の大きい方を使うので、x と −x の p は同じです。PMCMRplus は上向きだけを使います (x で p 0.0705、−x で 0.7628)。"
+      },
+      "functions": [
+        "shirleyWilliamsTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R104"
+      ],
+      "evidence": [
+        "experiments/fix1492/J5/02-packages.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:random"
       ]
     },
     {
