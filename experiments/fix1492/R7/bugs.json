@@ -1,0 +1,3 @@
+[{"item":"M2","severity":"medium","area":"regression","en":"clmConfint, cauchit with scale and nominal effects in small samples: a finite limit of the scale coefficient without a warning where the profile has levelled off and the limit is Infinity"},
+{"item":"M3","severity":"medium","area":"regression","en":"clmConfint, cloglog and loglog with a scale part where a group lacks a category: NaN where the limit exists; f'/f of the link overflowed where f is 0"},
+{"item":"M4","severity":"low","area":"regression","en":"clmConfint, cauchit without a scale part in very small samples: a limit too near to the estimate, the highest maximum with the coefficient held missed"}]

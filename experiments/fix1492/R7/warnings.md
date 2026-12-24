@@ -1,0 +1,2 @@
+No new text. "the profile of ... does not reach the ... limit" (with Infinity) now also where the statistic of a scale coefficient is below the level when the scales of two rows are a factor of e^18 apart; there a finite limit or "could not be followed" (NaN) was given before.
+The lines of three warnings of src/models/clm.ts in experiments/w147/a/warning-catalog-supplement.json moved: 886, 1894, 2217.
