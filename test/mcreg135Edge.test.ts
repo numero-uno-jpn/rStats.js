@@ -177,16 +177,17 @@ describe("mcreg 1.35.0: the edges", () => {
   });
 
   it("is fast for large data", () => {
+    // (wide limits: about 1 to 2 s here, up to 7 s on a slow CI runner; they catch a change of order only)
     const n = 3000;
     const xl = Array.from({ length: n }, (_, i) => 1 + ((i * 7919) % n) / 10);
     const yl = xl.map((v, i) => v * 1.02 + ((i * 104729) % 97) / 100);
     let t = performance.now();
     const r = mcreg(xl, yl, { methodReg: "PaBaLarge" });
     expect(r.slope.estimate).toBeGreaterThan(0.9);
-    expect(performance.now() - t).toBeLessThan(5000);
+    expect(performance.now() - t).toBeLessThan(20000);
     t = performance.now();
     mcreg(xl, yl, { methodReg: "TS", methodCi: "bootstrap", nsamples: 2, rngSeed: 1 });
-    expect(performance.now() - t).toBeLessThan(5000);
+    expect(performance.now() - t).toBeLessThan(20000);
     // PaBaLarge without storing the slopes beyond PaBa's limit of 5793 points
     const m = 6000;
     const xm = Array.from({ length: m }, (_, i) => 1 + i / 10);
@@ -194,6 +195,6 @@ describe("mcreg 1.35.0: the edges", () => {
     expect(() => mcreg(xm, ym, { methodReg: "PaBa" })).toThrow(RangeError);
     t = performance.now();
     expect(mcreg(xm, ym, { methodReg: "PaBaLarge", nBins: 1e5 }).n).toBe(m);
-    expect(performance.now() - t).toBeLessThan(8000);
+    expect(performance.now() - t).toBeLessThan(30000);
   });
 });
