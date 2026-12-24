@@ -333,7 +333,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 36.5 / 33.3 / 48.8 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 36.6 / 33.3 / 48.9 KB |
 | `qbeta` / `pt` と `qt` | 48.5 / 45.2 KB |
 | `glm` と `glmSummary` / `glm` とそのすべての関数 | 59.8 / 79.0 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 46.1 / 103.1 KB |
@@ -348,8 +348,8 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 31.4 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 19.9 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 8.0 / 81.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 637.6 KB |
-| `/emmeans` のすべて | 177.4 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 637.8 KB |
+| `/emmeans` のすべて | 177.5 KB |
 
 (`npm run size` で測れます。)
 

@@ -159,34 +159,34 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `pnorm` | 15.9 KB | 5.6 KB |
 | `setSeed`、`rnorm` | 17.3 KB | 6.2 KB |
 | `solve` / `svd` / `eigen` | 16.9 / 16.5 / 24.4 KB | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` | 99.1 KB | 36.5 KB |
+| `wilcoxTest` | 99.1 KB | 36.6 KB |
 | `fisherTest` | 78.6 KB | 33.3 KB |
-| `tTest` | 121.7 KB | 48.8 KB |
+| `tTest` | 121.8 KB | 48.9 KB |
 | `qbeta` | 112.1 KB | 48.5 KB |
 | `pt`、`qt` | 103.7 KB | 45.2 KB |
 | `glm`、`glmSummary` / `glm` とすべてのメソッド | 156.4 / 203.2 KB | 59.8 / 79.0 KB |
-| メインの入口のすべて | 1764.7 KB | 637.6 KB |
+| メインの入口のすべて | 1765.2 KB | 637.8 KB |
 | `@numero-uno-jpn/rstats/distributions` (全体) | 323.8 KB | 120.7 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 1498.7 KB | 551.6 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1499.2 KB | 551.9 KB |
 | `@numero-uno-jpn/rstats/linalg` (全体) | 88.1 KB | 30.4 KB |
-| `@numero-uno-jpn/rstats/descriptive` (全体) | 285.6 KB | 111.2 KB |
+| `@numero-uno-jpn/rstats/descriptive` (全体) | 285.7 KB | 111.2 KB |
 | `@numero-uno-jpn/rstats/numerics` (全体) | 120.5 KB | 46.2 KB |
 | `@numero-uno-jpn/rstats/special` (全体) | 82.8 KB | 35.5 KB |
 | `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 127.8 / 259.4 KB | 46.1 / 103.1 KB |
 | `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 187.4 / 254.8 KB | 70.9 / 98.6 KB |
-| `@numero-uno-jpn/rstats/mixed` (全体) | 682.3 KB | 262.8 KB |
+| `@numero-uno-jpn/rstats/mixed` (全体) | 682.5 KB | 262.9 KB |
 | `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 182.2 / 225.7 KB | 69.6 / 88.6 KB |
 | `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 87.2 / 87.9 KB | 30.9 / 31.1 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 53.3 / 145.4 KB | 18.7 / 59.9 KB |
 | `@numero-uno-jpn/rstats/regression` (全体) | 707.7 KB | 264.7 KB |
-| `@numero-uno-jpn/rstats/multivariate` (全体) | 284.1 KB | 108.5 KB |
+| `@numero-uno-jpn/rstats/multivariate` (全体) | 284.2 KB | 108.5 KB |
 | `@numero-uno-jpn/rstats/timeseries` (全体) | 450.6 KB | 175.4 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 213.6 KB | 86.5 KB |
-| `@numero-uno-jpn/rstats/causal` (全体) | 322.9 KB | 125.5 KB |
-| `@numero-uno-jpn/rstats/plot` (全体) | 625.2 KB | 238.8 KB |
-| `@numero-uno-jpn/rstats/emmeans` (全体) | 457.9 KB | 177.4 KB |
+| `@numero-uno-jpn/rstats/causal` (全体) | 323.0 KB | 125.5 KB |
+| `@numero-uno-jpn/rstats/plot` (全体) | 625.2 KB | 238.9 KB |
+| `@numero-uno-jpn/rstats/emmeans` (全体) | 458.1 KB | 177.5 KB |
 | `@numero-uno-jpn/rstats/io` (全体) | 198.9 KB | 61.4 KB |
-| `@numero-uno-jpn/rstats/format` (全体) | 951.7 KB | 277.4 KB |
+| `@numero-uno-jpn/rstats/format` (全体) | 951.8 KB | 277.5 KB |
 | `@numero-uno-jpn/rstats/locales` (全体) | 266.7 KB | 74.7 KB |
 
 サブパスの行は、その分野だけをバンドルした大きさです。CDN 向けの分野ごとのファイル (`dist/<area>.js`) は分野の間でコードを

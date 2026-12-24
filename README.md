@@ -338,7 +338,7 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 36.5 / 33.3 / 48.8 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 36.6 / 33.3 / 48.9 KB |
 | `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
 | `glm` and `glmSummary` / `glm` with all its methods | 59.8 / 79.0 KB |
 | `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.1 / 103.1 KB |
@@ -353,8 +353,8 @@ removed. Approximate sizes after minification and gzip:
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 31.4 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 637.6 KB |
-| everything in `/emmeans` | 177.4 KB |
+| everything in the main entry point (`dist/rstats.js`) | 637.8 KB |
+| everything in `/emmeans` | 177.5 KB |
 
 (`npm run size` measures these.)
 

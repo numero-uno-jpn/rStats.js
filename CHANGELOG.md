@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## 1.49.2 - unreleased
+## 1.49.2 - 2026-12-24
 
 A release that fixes faults, found by independent reviews of the whole library and by searches across all functions: results that were wrong without an error or a warning, and wrong input that was accepted. It has three new functions. Calls that used to return a number may now stop with an error (below), and results change where the old ones were wrong.
 
