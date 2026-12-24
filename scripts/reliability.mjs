@@ -1,4 +1,4 @@
-// Writes the numbers of the page on reliability (docs/reliability.md and docs/ja/reliability.md) into its marked
+// Writes the numbers of the pages on reliability and fixes (docs/reliability.md, docs/fixes.md, docs/ja/) into their marked
 // blocks, `<!-- reliability:<name> -->` ... `<!-- /reliability:<name> -->`, from the files that hold them, so that the
 // page is brought up to date at each release (1.44.x, the debugging stage: experiments/debug144-log.md):
 //
@@ -8,7 +8,8 @@
 //   nist         NIST's Statistical Reference Datasets: the smallest log relative error of each dataset, rStats.js's
 //                (test/nist.test.ts, run here) and R's (test/fixtures/nist/r-estimates.json; scripts/nist-r.mjs)
 //   differences  the entries of the differences database per classification (differences/entries/)
-//   bugs         the bugs found after a release (reliability/bugs.json), newest first
+//   wrong-*      the entries of reliability/bugs.json where a valid call returned a wrong number, by area
+//   bugs         every entry of reliability/bugs.json, newest first (docs/fixes.md)
 //   earlier      the fixes of the releases before the ledger: the items under "### Fixed" of CHANGELOG.md per release
 //                up to 1.44.0 (counted, not listed; the user's decision 2026-12-12)
 //
@@ -139,13 +140,67 @@ const blocks = {
   },
 };
 
+// ---- the wrong results: the entries of the ledger with `wrong` (a valid call returned a wrong number) ----
+const wrong = bugs.bugs.filter((b) => b.wrong !== undefined);
+const kindName = {
+  formula: { en: "formula or procedure", ja: "計算式・手順" },
+  argument: { en: "argument or setting lost or mixed up", ja: "引数・設定の無視や取り違え" },
+  missing: { en: "missing values, weight 0", ja: "欠測・重み 0 の扱い" },
+  rounding: { en: "lost digits, rounding", ja: "桁落ち・丸め" },
+  optimum: { en: "stopped at a worse solution", ja: "良くない解で停止" },
+  extreme: { en: "extreme or degenerate data", ja: "極端・退化したデータ" },
+};
+const areaName = {
+  general: ["Many areas", "全般"], descriptive: ["Descriptive statistics", "記述統計・管理図"], distributions: ["Distributions", "分布"], tests: ["Tests, agreement, power", "検定・一致度・検出力"],
+  regression: ["Regression", "回帰"], mixed: ["Mixed models", "混合モデル"], emmeans: ["Estimated marginal means", "推定周辺平均 (emmeans)"], survival: ["Survival", "生存時間"], meta: ["Meta-analysis", "メタ分析"],
+  causal: ["Causal inference", "因果推論"], multivariate: ["Multivariate", "多変量"], timeseries: ["Time series", "時系列"], smoothing: ["Smoothing", "平滑化"], numerics: ["Numerical methods", "数値計算"], linalg: ["Linear algebra", "線形代数"],
+};
+const cellText = (t) => t.replaceAll("|", "\\|");
+Object.assign(blocks, {
+  "wrong-summary": (lang) => {
+    const count = (kind, data) => wrong.filter((b) => (kind === undefined || b.wrong.kind === kind) && (data === undefined || b.wrong.data === data)).length;
+    const row = (name, kind) => `| ${name} | ${count(kind, "ordinary")} | ${count(kind, "special")} | ${count(kind)} |`;
+    return [
+      ja(lang) ? "| 種類 | ふつうのデータ・使い方 | 特別な条件だけ | 計 |" : "| Kind | Ordinary data and usage | Special conditions only | All |",
+      "|---|---:|---:|---:|",
+      ...Object.entries(kindName).map(([k, n]) => row(n[lang], k)),
+      row(ja(lang) ? "**計**" : "**all**"),
+    ].join("\n");
+  },
+  "wrong-ordinary": (lang) => wrongTables(lang, "ordinary"),
+  "wrong-special": (lang) => wrongTables(lang, "special"),
+});
+function wrongTables(lang, data) {
+  const same = ja(lang) ? " (R も同じ)" : " (R too)";
+  return Object.entries(areaName).flatMap(([area, names]) => {
+    const rows = wrong.filter((b) => b.area === area && b.wrong.data === data).reverse();
+    if (rows.length === 0) return [];
+    return [
+      `### ${names[ja(lang) ? 1 : 0]}\n`,
+      ja(lang) ? "| 関数 | 条件 | 種類 | 起きたこと | 直した版 | 番号 |" : "| Function | When | Kind | What happened | Fixed in | Id |",
+      "|---|---|---|---|---|---|",
+      ...rows.map(({ id, fixed, wrong: w }) => {
+        const fns = Array.isArray(w.functions) ? w.functions.map((f) => `\`${f}\``).join(ja(lang) ? "、" : ", ") : w.functions[lang];
+        return `| ${fns} | ${cellText(w[lang].when)} | ${kindName[w.kind][lang]} | ${cellText(w[lang].result)}${w.sameInR ? same : ""} | ${fixed ?? (ja(lang) ? "未" : "open")} | ${id} |`;
+      }),
+      "",
+    ];
+  }).join("\n").trimEnd();
+}
+// the blocks of each page
+const pages = {
+  "reliability.md": ["summary", "coverage", "nist", "differences", "wrong-summary", "wrong-ordinary", "wrong-special"],
+  "fixes.md": ["earlier", "bugs"],
+};
+
 const check = process.argv.includes("--check");
 const nist = nistRows();
 let changed = false;
-for (const [lang, file] of [["en", "docs/reliability.md"], ["ja", "docs/ja/reliability.md"]]) {
+for (const [lang, file, names] of Object.entries(pages).flatMap(([p, names]) => [["en", `docs/${p}`, names], ["ja", `docs/ja/${p}`, names]])) {
   const before = readFileSync(`${root}${file}`, "utf8");
   let text = before;
-  for (const [name, make] of Object.entries(blocks)) {
+  for (const name of names) {
+    const make = blocks[name];
     // (the block may be empty, as on a new page)
     const re = new RegExp(`(<!-- reliability:${name} -->\\n)[\\s\\S]*?(<!-- /reliability:${name} -->)`);
     if (!re.test(text)) throw new Error(`${file}: no block ${name}`);

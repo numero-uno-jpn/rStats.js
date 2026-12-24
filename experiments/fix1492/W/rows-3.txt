@@ -1,0 +1,175 @@
+F1|R|s||anova, aovSummary|1e12 付近で差の小さいデータ (NIST の SmLs07〜09)|平方和が 0、F が NaN になった|values near 1e12 with small differences (NIST SmLs07 to 09)|sums of squares of 0, F NaN
+M1|M|o||glm|重みか offset の欠測と `scale()`・`poly()`・`ns()`|`lm` より少ない行から計算した|missing weights or offset with `scale()`, `poly()`, `ns()`|computed from fewer rows than `lm`
+M2|A|s||predict, glmPredict|新しいデータに使わない列|正しい予測が NaN になった|unused columns in the new data|valid predictions were NaN
+M3|A|s||predict|`offset()` のあるモデルに行列の新しいデータ|offset を落とした|a matrix of new data for a model with `offset()`|the offset was dropped
+M5|A|o||glm|`intercept: false`|無視した|`intercept: false`|ignored
+RG6|M|o||polr|式の `offset()` の列に欠測|0 と読んだ|missing values in the `offset()` column|read as 0
+RG7|M|s||glmnet, cvGlmnet|範囲や分割の番号に欠測|係数がすべて 0 になった|missing limits or fold numbers|all coefficients were 0
+RG8|M|o||loglm|因子に欠測のあるデータ|欠測が水準になり、自由度が違った (7 のところ 6)|missing values in a factor|missing became a level: wrong degrees of freedom (6 for 7)
+RG9|A|o||dummyCoef|`contr.sum` などの対比|値が違った|contrasts such as `contr.sum`|wrong values
+RG10|M|s||clmPredict|`naAction: "exclude"` と重み 0 の行|後の行の予測がずれた|`naAction: "exclude"` with rows of weight 0|later predictions were shifted
+RG11|M|s||btm|選手の欠測|欠測が 1 人の選手になった|a missing player|missing became a player
+RV4|A|o||step, stepAIC, add1|式に `offset()`|当てはめ直しで offset が落ちた|`offset()` in the formula|the offset was lost in the refits
+RV5|A|o||drop1|`offset()` のある `lm`|offset を引かずに逸脱度を計算した|`lm` with `offset()`|the deviances ignored the offset
+RV6|A|o||Anova|`offset()` のある `lm`、Type II・III|平方和が違った|`lm` with `offset()`, types II and III|wrong sums of squares
+RV8|A|s||geeglm|式の中で計算した `offset()`|無視した|a computed `offset()`|ignored
+RV9|A|s||polr|式の中で計算した `offset()`|無視した|a computed `offset()`|ignored
+RV13|A|o||glmnetPredict|offset のある当てはめ|新しいデータの offset を 0 とした|fits with an offset|the offset of the new data was taken as 0
+RV16|A|s||aov|`Error()` と `offset()`|offset を無視した|`Error()` with `offset()`|the offset was ignored
+RV19|A|s||modelTables|`offset()` のある当てはめ|平均が違った|fits with `offset()`|wrong means
+RV22|A|s||lda, ppr, loess|式に `offset()`|無視した (今はエラー)|`offset()` in the formula|ignored (an error now)
+RV51|X|s||simulateGlm|gaussian、極端な尺度|残差のばらつきが違った|gaussian, extreme scales|wrong residual spread
+RV52|X|s||lm|応答の尺度が極端|残差の標準偏差が 0 か Infinity になった|a response of extreme scale|a residual standard deviation of 0 or Infinity
+RV53|A|o||式をとる関数|`T`・`F` という名前の列|TRUE・FALSE と読んだ|columns named `T` or `F`|read as TRUE and FALSE
+RV54|A|s||dummyCoef, modelTables|`levels` や切片なしの当てはめ|それらを無視した|fits with `levels` or without an intercept|these were ignored
+RV55|A|s||seContrast|重みのある当てはめなど|標準誤差が違った|such as weighted fits|wrong standard errors
+RV56|X|s||step, drop1, add1|極端な尺度|比較の値が違った|extreme scales|wrong comparisons
+RV57|A|o||geeglm|`"unstructured"` と `wave`|`wave` を無視した|`"unstructured"` with `wave`|`wave` was ignored
+RV58|A|s||geeAnova|`levels` を指定した当てはめ|水準の指定を失った|fits with `levels`|the levels were lost
+RV59|M|o||svyglm|欠測のある行|落とした行も数え、標準誤差が違った|rows with missing values|dropped rows were counted: wrong standard errors
+RV60|F|s||geeQIC|quasi 族|準尤度が違った|quasi families|wrong quasi-likelihood
+RV67|L|o||rq|`"br"`、同順位のあるデータ|最小の手前で止まった|`"br"`, data with ties|stopped above the minimum
+RV68|X|s||rlm|飛び抜けて大きな値|収束の判定が緩くなった|one very large value|the test of convergence became too loose
+RV87|F|o||cvGlmnet|`"auc"`|1 − AUC を返した|`"auc"`|returned 1 − AUC
+RV88|A|s||cvGlmnet|`"auc"` と重み、大きさの違う分割|それらを無視した|`"auc"` with weights or unequal folds|these were ignored
+RV89|F|s||clmm|傾きだけの項、`nAGQ` が 2 以上|x = 0 の行を尤度から落とした|a term with only a slope, `nAGQ` above 1|rows with x = 0 were left out of the likelihood
+RV94|F|s||tobitSummary|別名の (重複する) 列|Wald 検定の自由度が違った|aliased columns|wrong degrees of freedom of the Wald test
+RV96|A|s||clmmPredict|群が真偽値|母集団の予測を返した|a logical group|population predictions were returned
+RV98|X|s||polrSummary, polrConfint|共変量が 1e±200|標準誤差が 0 か Infinity になった|covariates of 1e±200|standard errors of 0 or Infinity
+RV155|X|s||lmInfluence|応答が非常に小さい|影響度の指標が違うか NaN になった|very small responses|wrong influence measures, or NaN
+RV158|X|s||rqSummary|小さい応答、大きい共変量|順位の区間が違った|small responses or large covariates|wrong rank intervals
+RV243|A|s||多くの関数|長さの違う列|エラーにせず数を返した|columns of different lengths|a number was returned, not an error
+RV246|A|o||modelTables, proj|`Error()` のない当てはめ|群の平均が、行の順により別の群の名前で出た|fits without `Error()`|means appeared under another group's name, by the order of the rows
+RV247|A|s||dummyCoef|contrasts のある `aov`|値が違った|`aov` with contrasts|wrong values
+RV269|R|s||geeSummary|z が 8 を超える|p 値が 0 になるか、桁が少なかった|z above 8|p-values of 0 or with few digits
+RV270|X|s||polrConfint|共変量が 1e20 を超える|区間が NaN になった|covariates above 1e20|NaN intervals
+RV275|X|s||survregPredict|`tobit`、応答が 1e±200 付近|標準誤差が NaN か 0 になった|`tobit`, responses near 1e±200|standard errors of NaN or 0
+RV288|A|s||coeftest, coefci, emmeans, lmer, polr, clm, multinom|因子の水準と変数が同じ名前になる (g の水準 2 と変数 g2)|別の係数を使った|a factor level and a variable of the same name (level 2 of g, variable g2)|another coefficient was used
+RV290|R|o|r|glm|厳密に従属する列 (年・月・日と日付)|1e10 以上の係数と、違う逸脱度を返した|exactly dependent columns (year, month, day and the date)|coefficients of 1e10 and a wrong deviance
+RV291|F|s||modelTables|切片のないモデル|全体平均を 2 回足した|models without an intercept|the grand mean was added twice
+RV292|R|o||aov|`Error()` と、西暦の年のような共変量|共変量が落ち、F 検定が違った|`Error()` with a covariate such as a year|the covariate was dropped: wrong F tests
+RV293|F|s|r|drop1, step, stepAIC|切片のないモデル|項を除いた式と違うモデルと比べた|models without an intercept|compared with another model than the formula without the term
+RV296|R|o||vcovHC|0 から遠い共変量|桁を失った|covariates far from 0|lost digits
+RV297|F|o|r|mauchlyTest, aovEz|測定が 4 つ以上|Mauchly の検定の p 値が最大 1.7e-3 ずれた|4 or more measurements|the p-value of Mauchly's test was off by up to 1.7e-3
+RV298|X|s||lmRstudent, lmInfluence|1 点を除いて直線に乗るデータ|その点の残差が NaN になった|data on a line but for one point|that point's residual was NaN
+RV299|L|o||rq, rqSummary, rqAnova, rqPredictInterval|西暦の年、その 2 乗や積|最小の手前で止まることがあった|a calendar year, its square and products|could stop short of the minimum
+RV300|R|o||rqSummary|`"rank"`、同点のあるデータ|区間が行の順や単位で変わった|`"rank"`, data with ties|the limits changed with the order of the rows and the unit
+RV301|F|s||rqAnova|最初の列が切片でない|その列を検定から外した|a first column that is no intercept|it was left out of the test
+RV302|R|o||nlsConfint|プロファイル区間|限界が単位で変わるか、狭すぎた|profile intervals|limits changed with the unit, or were too narrow
+RV305|A|o||glmPredict|offset を配列で渡した当てはめ|新しいデータの offset を 0 とした|fits with the offset as an array|the offset of the new data was taken as 0
+RV306|M|s|r|rlm|`wtMethod: "inv"`、重み 0 の行|標準誤差が小さくなった|`wtMethod: "inv"`, rows of weight 0|standard errors too small
+RV307|F|s|r|geeAnova|ジャックナイフの標準誤差|一部の行で別の共分散を使った|jackknife standard errors|another covariance for some rows
+RV308|F|s||glmnet, cvGlmnet|offset や重みのある当てはめ|帰無逸脱度と標準誤差が違った|such as fits with an offset or weights|wrong null deviance and standard errors
+RV310|L|o||clmConfint|尺度のモデル、0 から遠い共変量、小さな標本|限界が違った (5.95 のところ 2.61)|scale models, covariates far from 0, small samples|wrong limits (2.61 for 5.95)
+RV311|R|o||clmm|0 から遠い共変量の傾き・2 乗|標準誤差が NaN か、約 50 分の 1 になった|slopes or squares of a covariate far from 0|standard errors of NaN or about 1/50
+RV312|R|s||clm, polr, clmPredict|0 から遠い共変量と尺度のモデル|標準誤差が NaN か、最大に届かなかった|covariates far from 0 with a scale model|NaN standard errors, or short of the maximum
+RV313|R|s||clm, clmm|日付の 2 乗|警告なしに項を落とした|the square of a date|the term was dropped without a warning
+RV316|A|s||cvGlmnet, glmnetPredict|確率がちょうど 0.5|2 番目のクラスを選んだ|a probability of exactly 0.5|the second class was chosen
+RV445|M|o||multinomSummary|件数を重みで渡した|擬似 R² が違った|counts given as weights|wrong pseudo-R²
+RV165|F|s|r|coxphResiduals|重みのある偏差残差|値が違うか NaN になった|weighted deviance residuals|wrong values, or NaN
+S1|M|o||survdiff|時間が `null`|時間 0 として数えた|`null` times|counted as time 0
+S2|M|o||coxph, survfitCoxph|ベクトルの形で時間や共変量が `null`|0 として読んだ|vector form with `null` times or covariates|read as 0
+S3|M|o||survreg|ベクトルの形で状態が `null`|打ち切りとした|vector form with a `null` status|taken as censored
+S5|M|s||survregPredict|`naAction: "exclude"`|除いた行の分、位置がずれた|`naAction: "exclude"`|positions shifted by the excluded rows
+S6|M|s||survfitCoxph|除かれた行と同時刻|曲線の同時刻のまとめ方が違った|excluded rows with tied times|times were grouped wrongly
+S13|X|s||survfit|頑健な分散、300 人を超えるデータ|分散が NaN になった|robust variance, more than 300 subjects|NaN variances
+EV1|A|s||coxph|`start` のある配列の形で 1/2 の状態|イベントと打ち切りを取り違えた|vector form with `start` and a 1/2 status|events and censoring were mixed up
+EV5|A|s|r|rmst2|1/2 の状態、既定の tau|tau が片方の群の追跡を超えた|a 1/2 status, default tau|tau went beyond one group's follow-up
+EV6|A|s||survfit, coxph, survreg, coxme|状態が 0・1・2 の混在|R と違う符号で読んだ|a status of 0, 1 and 2|read with another coding than R's
+DU2|A|s||coxph|右側打ち切りと `id`|頑健でない分散を返した|right censoring with `id`|the variance was not robust
+RV69|R|s||clogit|`"exact"`、単位の大きく違う共変量|係数が違うか NaN になった|`"exact"`, covariates in very different units|wrong coefficients, or NaN
+RV70|R|s||survfitCoxph|`init` を指定|曲線が違った|`init` given|wrong curves
+RV71|M|o||concordance|状態の欠測|打ち切りとして数えた|a missing status|counted as censored
+RV72|R|s||concordance|丸めの範囲で等しい時刻など|`coxph` と違う扱いをした|such as times equal up to rounding|handled otherwise than in `coxph`
+RV75|A|s||survfit|`id` と、対象者内で変わる重み|最初の重みだけを使った|`id` with weights that change within a subject|only the first weight was used
+RV76|A|o||survregPredict|頑健・クラスターの当てはめ|標準誤差が頑健でなかった|robust or clustered fits|the standard errors were not robust
+RV77|X|s||survreg|応答の大きさが極端|標準誤差が NaN か 0 になった|responses of extreme size|standard errors of NaN or 0
+RV78|X|s||survfit|極端な重み|平均の標準誤差が 0 か Infinity になった|extreme weights|a standard error of the mean of 0 or Infinity
+RV79|A|s||tmerge|`tdc`・`event` に文字の値|NaN になった|character values in `tdc`, `event`|NaN
+RV80|F|s||tmerge|`cumevent` と値 0 の記録|累積数が違った|`cumevent` with records of value 0|wrong cumulative counts
+RV81|F|s||coxph|frailty の分散が 0|標準誤差と自由度が大きすぎた|a frailty variance of 0|standard errors and degrees of freedom too large
+RV82|X|s||coxph|frailty と、定数・共線の共変量|係数がすべて 0 になった|frailty with constant or collinear covariates|all coefficients were 0
+RV84|A|o||coxmeAnova|`strata()` のある当てはめ|層なしで当てはめ直した|fits with `strata()`|refitted without the strata
+RV85|M|o||coxmeAnova|後の項に欠測|違う行のモデルを比べ、カイ二乗が負になった|missing values in a later term|models of different rows were compared: negative chi-square
+RV90|F|o|r|coxph|`tt()` と頑健な分散|分割した行を独立とした|`tt()` with the robust variance|the split rows were taken as independent
+RV91|F|s||coxph|`tt()` の `rsq`|分割後の行数を使った|`rsq` with `tt()`|the number of split rows was used
+RV149|F|s|r|survfit|頑健な分散、`ctype` 2・`stype` 1|区間が狭すぎた|robust variance, `ctype` 2 with `stype` 1|intervals too narrow
+RV159|L|s||crr|一部のデータ|発散することがあった|some data|could diverge
+RV161|X|s||coxphResiduals|共変量が 1e±200 付近|残差が違った|covariates near 1e±200|wrong residuals
+RV162|A|s||survreg|区間打ち切り (0, u] で gaussian など|左打ち切りと読んだ|intervals (0, u] with gaussian etc.|read as left-censored
+RV337|R|o||survreg, tobit|共変量の単位|尺度・標準誤差・対数尤度が違うことがあった|the unit of a covariate|scale, standard errors and log-likelihood could be wrong
+RV338|L|s||survreg|イベントのない層|帰無モデルより悪い当てはめを返した|a stratum without events|a fit worse than the null model
+RV339|R|o||coxph, survreg, crr, clogit, survfitCoxph|西暦の年などの 2 乗や積|列を落とすか、標準誤差が違った|squares or products of such as a calendar year|a column was dropped, or the standard errors were wrong
+RV340|X|s||survfitCoxph|1 行だけ遠く離れた共変量|曲線が NaN になった|one row far from the others|NaN curves
+RV341|M|s||tmerge|数の列に `""`|0 と読んだ|`""` in a numeric column|read as 0
+RV342|F|s|r|survfit|頑健な分散の曲線の平均|標準誤差が頑健でなかった|the mean of a curve with the robust variance|its standard error was not robust
+RV449|R|s||clogit|`"exact"`、分離したデータと年の積|Wald 検定が NaN か違う値になった|`"exact"`, separated data with products of a year|Wald tests of NaN or wrong
+F2|M|s||regtest|`"lm"`、推定値の欠測|自由度が 1 多く、NaN になった|`"lm"`, a missing estimate|one degree of freedom too many, NaN
+TS1|A|o||aov|`aov(x, g)` の形|残差が群の順に並び、元の行と合わなかった|the form `aov(x, g)`|residuals were in the order of the groups, not of the rows
+TS5|A|o||chisqTest, propTest, propTrendTest|度数が文字列 (ファイルから読んだ値)|文字列としてつなぎ、328 を返した (正しくは 1.456)|counts as strings (read from a file)|concatenated as text: 328 for 1.456
+TS8|A|s||jonckheereTest|`levels` に重複|群の順が変わった|repeated `levels`|the order of the groups changed
+TS10|M|o||free1way|群・ブロック・イベントの欠測|1 つの水準や打ち切りとして使った|missing group, block or event|used as a level, or as censored
+TS12|M|s||rocTest, covRoc, powerRocTest|2 つのマーカーの欠測の行が違う|違う対象者どうしを組にした|markers missing in different rows|different subjects were paired
+TS13|M|o||multiclassRoc|スコアが `null`|0 として計算した|`null` scores|used as 0
+TS14|M|s||timeROCCompare, timeROCAucDiff|2 つのマーカーの欠測の行が違う|違う対象者の値を引き算した|markers missing in different rows|values of different subjects were subtracted
+TS21|X|s||cronbachAlpha|定数の項目|取り除かずに計算した (0.919 のところ 0.689)|a constant item|it was not removed (0.689 for 0.919)
+OB1|F|s||varRoc, powerRocTest|`"obuchowski"`|標本サイズが小さすぎた|`"obuchowski"`|sample sizes too small
+RV23|F|o||manyOneUTest|群の人数が違う|z の符号や大きさが違った|groups of unequal size|wrong sign or size of z
+RV24|F|s||pageTest|連続修正と片側の対立仮説|向きを見ていなかった|continuity correction with a one-sided alternative|the direction was ignored
+RV26|X|s||williamsTest|自由度が 5 未満|判定できないのに「棄却しない」とした|fewer than 5 degrees of freedom|"not rejected" where no decision is possible
+RV27|F|s||wpCorrelation|`rho0` が 0 でなく `r` が負|符号を無視した|`rho0` other than 0 with a negative `r`|the sign was ignored
+RV28|F|s||powerPaired2x2|帰無のオッズ比が 1 以外|向きが逆だった|a null odds ratio other than 1|the direction was reversed
+RV29|F|s||epiSss*, epiSsequ*, powerEpiInt, gsDesign|差が帰無の側にある、など|意味のない人数を返した|such as a difference on the side of the null|meaningless sample sizes
+RV30|F|o||free1way|並べ替え検定の片側、重み|p 値が違った|permutation tests, one-sided or weighted|wrong p-values
+RV31|X|s||mantelhaenTest|正確検定、大きな表|アンダーフローした|the exact test on large tables|underflow
+RV32|M|o||rocTest, covRoc, powerRocTest|式の形でマーカーに欠測|別の対象者を組にした|formula form with missing marker values|other subjects were paired
+RV33|F|s||smoothRoc, timeROCCompare, powerRocTest|離散の密度、補正、kappa|結果が違った|discrete densities; the adjustment; kappa|wrong results
+RV34|L|o||ICC|欠測のある評価|分散成分が 0 に張り付いた|missing ratings|a variance component stuck at 0
+RV35|R|o||smoothRoc|logistic・Cauchy の当てはめ|曲線がデータの単位で変わった|logistic and Cauchy fits|the curve changed with the data's unit
+RV36|X|s||mcreg|ジャックナイフ|NaN を返すことがあった|the jackknife|could return NaN
+RV37|A|o||tTest, ksTest|`y` に R の関数名の文字列|文字を標本とみなした結果を返した|the name of an R function as `y`|the text was taken as a sample
+RV38|F|s||polyserial|まとめられた階級|カイ二乗が違った|merged classes|wrong chi-square
+RV39|F|s||varRoc, covRoc|`"obuchowski"`、標準偏差が違う、部分面積|分散が違った|`"obuchowski"`, unequal SDs, partial areas|wrong variances
+RV41|F|s||covRoc, powerRocTest|向きが反対の 2 曲線|共分散の符号が逆だった|two curves of opposite direction|the covariance had the wrong sign
+RV43|L|s||polyserial|最尤法|境界の値を返すことがあった|maximum likelihood|could return the boundary
+RV44|R|s||polychor|確率の小さなセル|推定値が違い、分散が負になった|cells of small probability|wrong estimates and negative variances
+RV46|R|s||free1wayConfint|限界が無限大のデータ|丸めから有限の限界を返した|data whose limit is infinite|a finite limit from rounding
+RV47|R|o||tTOST, bootTTOST|対応のあるデータ|結果がデータの単位で変わった|paired data|the results changed with the unit
+RV264|F|o||dunnettTest|両側の検定|p 値が片側の 2 倍の近似だった|two-sided tests|the p-value was twice the one-sided one, not the exact
+RV266|A|s||tTest, wilcoxTest|標本の所に群のラベル|NaN や別の p 値を返した|group labels in the place of a sample|NaN or another p-value
+RV271|R|s||free1way|`exact: true`、統計量がほぼ 0|p 値が違った (1 のところ 0.8)|`exact: true`, a statistic near 0|wrong p-value (0.8 for 1)
+RV272|R|s||gsdesignNormal|ほとんど同じ時点の解析|境界が水準に合わなかった|analyses at nearly the same time|boundaries that miss the level
+RV273|F|s||epiSssupb, epiSssupc|差が限界値の近く|検出力が大きすぎた (最大で 2 倍)|a difference near the margin|power too large (up to twice)
+RV281|R|s|r|powerTTest, powerPropTest, powerAnovaTest|2e-4 より小さい有意水準など|求めた量の検出力が指定とずれた|such as significance levels below 2e-4|the solution did not have the power asked for
+RV345|R|o|r|wilcoxTest, pairwiseWilcoxTest, wilcoxTOST, flignerTest, quadeTest, ansariTest|小数のデータ (0.1 単位など)|同順位を見落とした (p 0.0313 のところ 0.0391)|decimal data (such as in steps of 0.1)|ties were missed (p 0.0391 for 0.0313)
+RV346|R|s||flignerTest|偏差の絶対値がすべて等しい|丸めによる p 値を返した|all absolute deviations equal|a p-value from rounding
+RV347|F|o|r|tTOST, tsumTOST|Glass のデルタ、標準偏差が違う|区間が推定値を含まなかった|Glass's delta, unequal standard deviations|the interval did not hold the estimate
+RV348|R|o||bootTTOST|小数のデータ|限界が 1e13 になることがあった|decimal data|limits of 1e13 could occur
+RV349|R|o||mcreg|Passing-Bablok、小数のデータ|傾きと区間が単位で変わった|Passing-Bablok, decimal data|slope and interval changed with the unit
+RV350|R|o||mcreg|ブートストラップ、整数のデータ|区間が推定値を含まないことがあった|bootstrap, integer data|the interval could miss the estimate
+RV351|R|s||tTest, tost, tTOST, logTOST, cohensD, leveneTest|差がすべて等しい小数|t が 1e14 以上になった|decimals whose differences are all equal|t of 1e14 or more
+RV352|F|o|r|poissonTest|1 以外の比 `r`|期待度数が違った (11.80 のところ 7.97)|a ratio `r` other than 1|wrong expected counts (7.97 for 11.80)
+RV353|F|s|r|propTest|2 群で `p` を指定|連続修正が大きすぎた|two groups with `p` given|the continuity correction was too large
+RV354|F|s|r|shirleyWilliamsTest|並べ替え、両側|p 値が x と −x で違った|permutation, two-sided|the p-value differed between x and −x
+RV355|R|s||ansariTest|信頼区間|推定値が探索の端か NaN になった|the confidence interval|the estimate was at the end of the search, or NaN
+RV356|R|s|r|wilcoxTest, wilcoxTOST, ansariTest|漸近的な区間、小さな単位|区間の精度がなかった|asymptotic intervals, small units|the interval had no precision
+RV357|X|s||wilcoxTest|無限大の値と同順位|区間の端が有限になった|infinite values with ties|a finite limit where it is infinite
+RV358|F|s||free1way|`mu` が 0 でない並べ替え検定|成り立たない p 値を返した|permutation tests with `mu` other than 0|a p-value that does not hold
+RV359|F|s||free1wayConfint|PI・AUC・OVL と `mu`|値が `mu` で変わった|PI, AUC, OVL with `mu`|the values changed with `mu`
+RV360|R|s||gamesHowellTest, emmeans, tTOST|自由度がちょうど 2|p が NaN になった|exactly 2 degrees of freedom|p was NaN
+RV361|M|s||dunnTest, chisqTest|群のラベルに欠測|カイ二乗が欠測を群として数えた|missing group labels|the chi-square counted them as a group
+RV362|R|s||pearsonTest, shapiroTest|平均に等しい値、0 から遠いデータ|結果が単位で変わるか、桁を失った|values equal to the mean; data far from 0|the result changed with the unit, or lost digits
+RV363|L|o||ICC, icc, kappa2|欠測のある評価、完全な一致|良くない解で止まるか、NaN になった|missing ratings; perfect agreement|stopped at a worse solution, or NaN
+RV364|R|s||grubbsTest|両端が同じだけ離れている|検定する端が単位で変わった|both ends equally far|the end tested changed with the unit
+RV365|F|s||powerPropTest|未知の割合を求める|1 を超える割合 (1.0226) を返した|solving for a proportion|a proportion above 1 (1.0226)
+RV366|X|s||powerCT, ssizeCT, powerStratify, ssizeStratify|リスク比が 1 を超える、短い時間の単位|ハザードが 1 を超えた|risk ratios above 1, short time units|hazards above 1
+RV367|X|s||powerFree1wayTest|確率 0 の級|検出力が違うか NaN になった|a class of probability 0|wrong power, or NaN
+RV368|R|s||epiSss*, epiSsequ*|答えがちょうど整数の人数|1 人多く返した|an answer that is exactly an integer|one subject too many
+RV369|F|o|r|rocTest|`"venkatraman"`、同順位のあるデータ|棄却しすぎた (5 % の水準で最大 35 %)|`"venkatraman"`, data with ties|rejected too often (up to 35 % at the 5 % level)
+RV370|R|o|r|ciSe, ciSp|既定の点 (0.3・0.6・0.7)|丸めで隣の点の値を返した|the default points (0.3, 0.6, 0.7)|rounding gave the value of the next point
+RV371|A|s||powerRocTest|対応のない 2 曲線の `kappa`|無視した|`kappa` with two unpaired curves|ignored
+RV372|X|s||smoothRoc, varRoc|曲線が決まらないデータ|丸めの数か NaN を返した|data that do not determine the curve|rounding noise or NaN
+RV443|F|o||wilcoxTest|同順位や 0 のあるデータの正確な区間|検定で棄却される値を含むことがあった|the exact interval with ties or zeros|could hold values that the test rejects
+RV447|R|s||smoothRoc|Weibull、0 から遠い値|曲線が違った|Weibull, values far from 0|wrong curves
+RV451|R|s||ICC|評価がぎりぎりの数しかない|5 桁目が単位や機械で変わった|barely enough ratings|the 5th digit changed with the unit and the processor
+RV452|X|s||ICC|どの対象者にも評価が 1 つ|決まらない値を返した (今はエラー)|one rating per subject|an undetermined value was returned (an error now)
