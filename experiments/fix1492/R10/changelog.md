@@ -2,3 +2,6 @@
 - the d, p and q functions: an object in the place of a parameter, `pt(-1, { df: 5 })`, silently gave the value of another distribution; a TypeError.
 - predictLoess: numeric strings in newdata are numbers, as in the fit (1.49.1 gave NaN for some).
 - cor, cov: a vector of booleans gave [[]]; it counts 1 and 0, as in a data frame. Strings and dates are an error.
+- robustRma with clubSandwich: a cluster that the fixed effects fit exactly (the only study of a level) added 1 over its own rounding: standard errors, degrees of freedom and QM changed with the unit of the data; and beside a variance between clusters of 1e6 and more times the sampling variance the directions within them were dropped (standard error near 0).
+- (only within 1.49.2, not in 1.49.1) lmer with a random slope on a covariate far from 0 and an estimate on the boundary: the solution was computed at the theta of another basis.
+- (only within 1.49.2) clmConfint with a scale model: infinite limits where the fit is at a lower maximum and the likelihood further out is above that of the fit.

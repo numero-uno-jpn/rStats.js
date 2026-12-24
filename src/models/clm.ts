@@ -2178,7 +2178,8 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
     for (const b of points) {
       const v = statistic(b);
       if (v >= z) { far = b; vFar = v; break; }
-      level = (!toZero || dir * b > 0) && Math.abs(v - vNear) < 1e-4 * z ? level + 1 : 0;
+      // (0 is no level: the likelihood there can be above that of a fit at a lower maximum, by any amount)
+      level = v > 0 && (!toZero || dir * b > 0) && Math.abs(v - vNear) < 1e-4 * z ? level + 1 : 0;
       near = b; vNear = v;
       if (level === 2) return { b: dir * Infinity, kind: "never" };
     }

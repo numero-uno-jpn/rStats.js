@@ -845,7 +845,8 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   const every = far ?? (zExtreme || xScaled ? undefined : slopeBases(sScaled));
   const minimiseFrom = (onNorm: readonly number[], reached: number): void => {
     const theta = fromNorm(onNorm);
-    const change = bases !== every;
+    // (also the second time: `bases` is then `every` already, but `sFirst` still has the columns as given)
+    const change = far !== every;
     const structure = change ? structureOn(every) : { ...sFirst, x: xFirst };
     try {
       const other = minimiseCriterionScaled(structure, reml, criterion, change ? thetaOnBases(sScaled, every!, theta, false) : theta);

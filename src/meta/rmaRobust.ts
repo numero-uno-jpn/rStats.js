@@ -271,6 +271,8 @@ function cr2Parts(X: number[][], XtW0: number[][], C0: number[][], Phi: (i: numb
   const IH = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => (i === j ? 1 : 0) - XC[i]!.reduce((s, z, a) => s + z * XtW[a]![j]!, 0)));
   const mm = (A: number[][], B: number[][]): number[][] => A.map((r) => B[0]!.map((_, j) => r.reduce((s, z, l) => s + z * B[l]![j]!, 0)));
   const tr = (A: number[][]): number[][] => A[0]!.map((_, j) => A.map((r) => r[j]!));
+  // (the lower factor of Phi = FullT FullT')
+  const FullT = tr(upperCholesky(PhiM));
   // per cluster: L_j = C (X'W)_j A_j (p x n_j) and R_j = L_j (I - H)_j (p x N): d'vb d = sum_j (d' L_j e_j)^2, g_j = R_j' d; vb = sum_j L_j e_j e_j' L_j'
   const R: number[][][] = [];
   const meat = Array.from({ length: p }, () => new Array<number>(p).fill(0));
@@ -279,14 +281,17 @@ function cr2Parts(X: number[][], XtW0: number[][], C0: number[][], Phi: (i: numb
     const Pj = rows.map((i) => rows.map((j) => PhiM[i]![j]!));
     const D = upperCholesky(Pj);
     const IHj = rows.map((i) => IH[i]!);
-    const S = mm(mm(IHj, PhiM), tr(IHj));
-    const Bm = mm(mm(D, S), tr(D));
-    const { values, vectors } = symmetricEigen(Bm);
-    const top = maxOf(values.map(Math.abs));
-    // B^(+1/2): 1/sqrt of the eigenvalues above the rounding level, 0 for the others (Moore-Penrose)
-    const inv = values.map((l) => (l > 1e-12 * top ? 1 / Math.sqrt(l) : 0));
-    // (the eigenvectors are the columns of vectors)
-    const Bh = Array.from({ length: nj }, (_, a) => Array.from({ length: nj }, (_, b) => inv.reduce((s, l, q) => s + vectors[a]![q]! * l * vectors[b]![q]!, 0)));
+    // B_j = F F', F = D D' K^(1/2), with K = D'^(-1) (I - H)_j Phi (I - H)_j' D^(-1), whose eigenvalues do not depend on
+    // the unit or the sizes of the variances: a direction that the fixed effects fit exactly (the only study of a level)
+    // has 0, and rounding there. Against the largest eigenvalue of B_j itself, a cluster of that study alone was 1 over
+    // its own rounding, and the directions within a cluster were lost beside a large variance between them
+    const T = lowerSolve(tr(D), mm(IHj, FullT));
+    const k = symmetricEigen(mm(T, tr(T)));
+    const kept = k.values.map((_, q) => q).filter((q) => k.values[q]! > FITTED_EXACTLY);
+    const F = mm(mm(D, tr(D)), k.vectors.map((r) => kept.map((q) => r[q]! * Math.sqrt(k.values[q]!))));
+    // B^(+1/2) = U diag(1 / d) U' for F = U diag(d) V'
+    const { u: U, d } = kept.length === 0 ? { u: F, d: [] } : columnsOrthogonal(F);
+    const Bh = Array.from({ length: nj }, (_, a) => Array.from({ length: nj }, (_, b) => d.reduce((s, l, q) => s + (U[a]![q]! / l) * U[b]![q]!, 0)));
     const A = mm(mm(tr(D), Bh), D);
     const XtWj = XtW.map((r) => rows.map((i) => r[i]!));
     const L = mm(mm(C, XtWj), A);
@@ -324,6 +329,42 @@ function cr2Parts(X: number[][], XtW0: number[][], C0: number[][], Phi: (i: numb
     return (q * (q + 1)) / total;
   };
   return { vb: meat.map((r) => r.map((v) => v * s0)), satterthwaite, htz };
+}
+
+/** The eigenvalue of K (cr2Parts) below which a direction of a cluster is one that the fixed effects fit exactly */
+const FITTED_EXACTLY = 1e-10;
+
+/** L^(-1) B for a lower triangular L (0 for a pivot of 0) */
+function lowerSolve(L: number[][], B: number[][]): number[][] {
+  const out: number[][] = [];
+  L.forEach((r, i) => out.push(B[i]!.map((v, c) => {
+    let s = v;
+    for (let q = 0; q < i; q++) s -= r[q]! * out[q]![c]!;
+    return r[i]! > 0 ? s / r[i]! : 0;
+  })));
+  return out;
+}
+
+/**
+ * F = U diag(d) V' by one-sided Jacobi rotations of the columns of F: the small singular values keep their digits beside
+ * large ones. U has orthonormal columns
+ */
+function columnsOrthogonal(F: number[][]): { u: number[][]; d: number[] } {
+  const c = F[0]!.map((_, j) => F.map((r) => r[j]!)), dot = (a: number[], b: number[]): number => a.reduce((s, v, i) => s + v * b[i]!, 0);
+  for (let sweep = 0, turned = true; turned && sweep < 60; sweep++) {
+    turned = false;
+    for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+      const a = dot(c[i]!, c[i]!), b = dot(c[j]!, c[j]!), g = dot(c[i]!, c[j]!);
+      if (!(Math.abs(g) > 1e-15 * Math.sqrt(a) * Math.sqrt(b))) continue;
+      turned = true;
+      const z = (b - a) / (2 * g), t = (z < 0 ? -1 : 1) / (Math.abs(z) + Math.hypot(1, z)), cs = 1 / Math.hypot(1, t), sn = cs * t;
+      const ci = c[i]!, cj = c[j]!;
+      c[i] = ci.map((v, r) => cs * v - sn * cj[r]!);
+      c[j] = ci.map((v, r) => sn * v + cs * cj[r]!);
+    }
+  }
+  const d = c.map((v) => Math.sqrt(dot(v, v)));
+  return { u: F.map((_, r) => c.map((v, j) => v[r]! / d[j]!)), d };
 }
 
 function upperCholesky(A: number[][]): number[][] {
