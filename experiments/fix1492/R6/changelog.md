@@ -3,4 +3,4 @@
 - confintRmaMv: an upper limit of a range that does not exist is Infinity also with small sampling variances (4e7 before release, 1e15 in 1.49.1).
 - rmaMv, spatial structures: the same estimates and warnings for another order of the rows or unit; a range of SPLIN or SPSPH below the least distance is 0.
 - rmaMv, GEN, HCS, HAR and UN of 2 levels, up to 30 estimates: a maximum at variances far above the spread is found (up to 0.73 short).
-- robustRma, forestPlotData: the coefficients and weights of a fit with a spatial structure and a large tau2 without rounding error (1.49.1: an intercept of 2.00 instead of 26.7).
+- robustRma, forestPlotData: the coefficients and weights of a fit with a spatial structure and a large tau2 without rounding error (1.49.1: an intercept of 2.00 where its own fit gave 26.7; both are 0.719 now).

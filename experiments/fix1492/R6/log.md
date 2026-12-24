@@ -29,13 +29,13 @@
 
 ## Open
 - A range fixed (or profiled) 15 to 30 times above the estimate, SPGAU and SPRAT, estimates that follow no smooth curve: M is singular in double precision, and where the log-likelihood is 20 to 1100 below its maximum it
-  can be short (5 of about 2860 profile points, by 0.02 to 1600; mid was farther off at the four compared where it did not report more than the exact value). Limits are not touched. In the TSDoc.
+  can be short (4 of 1848 profile points, and seed 2009, by 0.02 to 1600; mid is farther off at all five). Limits are not touched. In the TSDoc.
 - t1.mjs seed 2082 (review 26), SPLIN: a narrow maximum 2.0e-4 higher near the least distance, missed as before R4.
 - The generated files of spec/rstats-cs that hold the TSDoc are to be regenerated at the merge.
 
 ## Checks (own.mjs: the double-double likelihood of the review; NOW: now.mjs beside the scripts, BEFORE and ../r26/lib: bundles)
 - fits.mjs: 5 structures, SE .3 to .001 of a spread of about 1, 1 to 3 outer levels, unequal v, one study 100 times as precise, moderators, id beside it, 1 and 2 coordinates, REML and ML. With the last code 293 fits
-  (seeds 11000 to 15999), 639 before it since the guard: none below own, mid, old or the version before by more than 1e-5; reported less exact at most 6e-6.
+  (seeds 11000 to 15999), 341 before it, after the guard for a singular M: none below own, mid, old or the version before by more than 1e-5; reported less exact at most 6e-6.
 - lim.mjs: with the last code 243 data sets, 972 limits, 1848 points. 5 limits where the own profile (a simplex, SPLIN has kinks) is below the cut and the library's own refit is on it: the check, not the limit. 4 points: open above.
 - fixed.mjs: 1323 fits with a fixed range (2 to 1e4 times the distances) or tau2 (.1 to 1e6): none below mid or old.
 - two.mjs: two spatial terms, 50 fits: none lower. t8.mjs of the review: 228 fits, no wrong or missing warning (one flagged was the own search at tau2 = 1e25).
