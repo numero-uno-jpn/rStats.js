@@ -452,6 +452,7 @@ export const esWarnings: Readonly<Record<string, string>> = {
   "models.clm.profile-lower-limit-not-followed": "no se pudo seguir el perfil de {term} hasta el límite inferior",
   "models.clm.profile-upper-limit-jump": "el perfil de {term} da un salto en el límite superior",
   "models.clm.profile-lower-limit-jump": "el perfil de {term} da un salto en el límite inferior",
+  "models.clm.scale-origin-out-of-range": "los coeficientes que corresponden al valor 0 de las covariables de scale están fuera del rango de números representables: centre esas covariables (la verosimilitud y las predicciones son correctas)",
   "models.rq.columns-alike": "las columnas de la matriz de diseño no se pueden distinguir en doble precisión: sin errores estándar ni límites",
   "models.clmm.design-rank-deficient-one": "la matriz de diseño no es de rango completo por columnas, por lo que se elimina 1 coeficiente",
   "models.clmm.design-rank-deficient": "la matriz de diseño no es de rango completo por columnas, por lo que se eliminan {count} coeficientes",

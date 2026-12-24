@@ -1,0 +1,1 @@
+- clm: a warning where coefficients at a value of 0 of a scale covariate far from 0 (a date, 1e5 with a spread of 1) leave the range of numbers. They were Infinity or NaN without a word (the fit itself is the maximum; 1.49.1 stopped short of it with a warning of no convergence).

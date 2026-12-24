@@ -452,6 +452,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.clm.profile-lower-limit-not-followed": "{term}의 프로파일을 하한까지 추적할 수 없었습니다",
   "models.clm.profile-upper-limit-jump": "{term}의 프로파일이 상한에서 불연속적으로 변합니다",
   "models.clm.profile-lower-limit-jump": "{term}의 프로파일이 하한에서 불연속적으로 변합니다",
+  "models.clm.scale-origin-out-of-range": "scale 공변량이 0일 때의 계수가 수로 나타낼 수 있는 범위를 벗어났습니다: 해당 공변량을 중심화하십시오(가능도와 예측값은 올바릅니다)",
   "models.rq.columns-alike": "설계 행렬의 열을 배정밀도로 구별할 수 없습니다: 표준오차와 한계를 구하지 않습니다",
   "models.clmm.design-rank-deficient-one": "설계 행렬의 열 계수(rank)가 부족하여 계수 1개를 제외합니다",
   "models.clmm.design-rank-deficient": "설계 행렬의 열 계수(rank)가 부족하여 계수 {count}개를 제외합니다",

@@ -452,6 +452,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "models.clm.profile-lower-limit-not-followed": "não foi possível seguir o perfil de {term} até o limite inferior",
   "models.clm.profile-upper-limit-jump": "o perfil de {term} dá um salto no limite superior",
   "models.clm.profile-lower-limit-jump": "o perfil de {term} dá um salto no limite inferior",
+  "models.clm.scale-origin-out-of-range": "os coeficientes que correspondem ao valor 0 das covariáveis de scale estão fora da faixa de números representáveis: centralize essas covariáveis (a verossimilhança e as predições estão corretas)",
   "models.rq.columns-alike": "as colunas da matriz do modelo não podem ser distinguidas em precisão dupla: sem erros padrão nem limites",
   "models.clmm.design-rank-deficient-one": "a matriz do delineamento tem posto deficiente nas colunas, portanto 1 coeficiente é removido",
   "models.clmm.design-rank-deficient": "a matriz do delineamento tem posto deficiente nas colunas, portanto {count} coeficientes são removidos",

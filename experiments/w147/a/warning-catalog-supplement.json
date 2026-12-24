@@ -1,5 +1,5 @@
 {
-  "recordCount": 172,
+  "recordCount": 173,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1855,7 +1855,7 @@
     },
     {
       "file": "src/models/clm.ts",
-      "line": 1788,
+      "line": 1893,
       "function": "clmConfint",
       "kind": "template",
       "text": "could not be followed to the",
@@ -1868,7 +1868,7 @@
     },
     {
       "file": "src/models/clm.ts",
-      "line": 1979,
+      "line": 2190,
       "function": "clmConfint",
       "kind": "template",
       "text": "jumps at the",
@@ -1878,6 +1878,18 @@
         "models.clm.profile-lower-limit-jump"
       ],
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492/Q11)."
+    },
+    {
+      "file": "src/models/clm.ts",
+      "line": 885,
+      "function": "clm",
+      "kind": "literal",
+      "text": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.clm.scale-origin-out-of-range"
+      ],
+      "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
     },
     {
       "file": "src/models/rq.ts",

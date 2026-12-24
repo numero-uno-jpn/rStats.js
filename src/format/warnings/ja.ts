@@ -452,6 +452,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.clm.profile-lower-limit-not-followed": "{term} のプロファイルを下限まで追跡できませんでした",
   "models.clm.profile-upper-limit-jump": "{term} のプロファイルは上限で不連続に変わります",
   "models.clm.profile-lower-limit-jump": "{term} のプロファイルは下限で不連続に変わります",
+  "models.clm.scale-origin-out-of-range": "scale の共変量が 0 のときの係数が、数値で表せる範囲を超えています: その共変量を中心化してください (尤度と予測値は正しい値です)",
   "models.rq.columns-alike": "計画行列の列を倍精度では区別できません: 標準誤差と限界は求めません",
   "models.clmm.design-rank-deficient-one": "計画行列が列について階数不足のため、係数を 1 個除外します",
   "models.clmm.design-rank-deficient": "計画行列が列について階数不足のため、係数を {count} 個除外します",

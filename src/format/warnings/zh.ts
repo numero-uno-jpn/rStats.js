@@ -452,6 +452,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.clm.profile-lower-limit-not-followed": "无法将 {term} 的剖面追踪到下限",
   "models.clm.profile-upper-limit-jump": "{term} 的剖面在上限处发生跳跃",
   "models.clm.profile-lower-limit-jump": "{term} 的剖面在下限处发生跳跃",
+  "models.clm.scale-origin-out-of-range": "scale 协变量取 0 时对应的系数超出了数值可表示的范围：请对这些协变量做中心化（似然和预测值是正确的）",
   "models.rq.columns-alike": "设计矩阵的各列在双精度下无法区分：不给出标准误和置信限",
   "models.clmm.design-rank-deficient-one": "设计矩阵列秩亏，因此删除 1 个系数",
   "models.clmm.design-rank-deficient": "设计矩阵列秩亏，因此删除 {count} 个系数",

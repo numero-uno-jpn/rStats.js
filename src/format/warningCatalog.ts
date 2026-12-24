@@ -462,6 +462,7 @@ export const warningTemplates = {
   "models.clm.profile-lower-limit-not-followed": "the profile of {term} could not be followed to the lower limit",
   "models.clm.profile-upper-limit-jump": "the profile of {term} jumps at the upper limit",
   "models.clm.profile-lower-limit-jump": "the profile of {term} jumps at the lower limit",
+  "models.clm.scale-origin-out-of-range": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
   "models.rq.columns-alike": "the columns of the design cannot be told apart in double precision: no standard errors or limits",
   "models.clmm.design-rank-deficient-one": "design is column rank deficient so dropping 1 coef",
   "models.clmm.design-rank-deficient": "design is column rank deficient so dropping {count} coefs",

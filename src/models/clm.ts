@@ -880,6 +880,10 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
   freeAlphaIdx.forEach((i, k) => { alphaFull[i] = est[k]!; });
   xKeep.forEach((j, k) => { betaFull[j] = est[sizes.nA + k]!; });
   sKeep.forEach((j, k) => { zetaFull[j] = est[sizes.nA + sizes.pX + k]!; });
+  // (exp(c zeta) at a centre c far from 0 leaves the range of doubles: Infinity, 0 or, where thresholds are combined, NaN)
+  if (centring !== undefined && est.some((v) => !Number.isFinite(v))) {
+    warnings.push("coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)");
+  }
   const coefNames = [...alphaNamesAll, ...xNamesAll, ...sNamesAll];
   const coefficients = [...alphaFull, ...betaFull, ...zetaFull];
 
