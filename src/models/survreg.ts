@@ -1549,6 +1549,27 @@ function survregArraysAsIs(
     llShift,
   );
   const tolerChol = control.tolerChol ?? TOLER_CHOL;
+  // Strata of censored observations of one side only: their likelihood has no maximum but a limit, as their scale goes to 0 (every
+  // line on its side) or without end, and the search can stop at the wrong one
+  const oneSided = fixed !== undefined ? [] : Array.from({ length: k }, (_, s) => s).filter((s) => {
+    const kinds = new Set(st.filter((_, i) => sid[i] === s && ww[i]! > 0));
+    return kinds.size === 1 && (kinds.has(0) || kinds.has(2));
+  });
+  /** The higher of a fit and the one from the coefficients that the other strata have alone, the scales of these near 0 */
+  const besideOneSided = (D: number[][], fit: ReturnType<typeof fitCore>): ReturnType<typeof fitCore> => {
+    if (oneSided.length === 0 || oneSided.length === k) return fit;
+    const alone = ww.map((w, i) => (oneSided.includes(sid[i]!) ? 0 : w)), scales = nullFit.b.slice(1);
+    const least = Math.min(...scales.filter((v, s) => !oneSided.includes(s) && Number.isFinite(v)));
+    const rest = fitCore(D, yy, lo, hi, st, alone, oo, sid, k, d, nu, fixed, [...(intercept ? [nullFit.b[0]!, ...Array(p - 1).fill(0)] : Array(p).fill(0)), ...scales], maxiter, tol, tolerChol, llShift);
+    if (!Number.isFinite(rest.ll)) return fit;
+    let best = fit;
+    for (const step of [2, 6]) {
+      const start = rest.b.map((v, j) => (j >= p && oneSided.includes(j - p) ? least - step : v));
+      const next = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, tolerChol, llShift);
+      if (next.ll > best.ll + 1e-6 * (1 + Math.abs(best.ll))) best = next;
+    }
+    return best;
+  };
   /** The fit with the columns of D as the design; `init`: starting values of their coefficients */
   const fitDesign = (D: number[][], init: readonly number[] | undefined): ReturnType<typeof fitCore> => {
     const start = base.slice();
@@ -1587,13 +1608,13 @@ function survregArraysAsIs(
     if (intercept && init === undefined && maxiter >= 2 && fit.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
       const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
       const again = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, tolerChol, llShift);
-      if (!again.warn && again.ll > fit.ll) return again;
+      if (!again.warn && again.ll > fit.ll) return besideOneSided(D, again);
       // (a stratum without an event, say: the likelihood rises without end as its scale goes with the coefficients, and
       // both end nowhere. The higher, and with the warning: a fit below its own special case has not converged)
-      const higher = again.ll > fit.ll ? again : fit;
+      const higher = besideOneSided(D, again.ll > fit.ll ? again : fit);
       return higher.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll ? { ...higher, warn: true } : higher;
     }
-    return fit;
+    return p > 0 && init === undefined && maxiter >= 2 ? besideOneSided(D, fit) : fit;
   };
   let model = nullFit,
     basisState: SurvregNumericState["basis"],

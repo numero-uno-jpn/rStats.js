@@ -191,7 +191,7 @@ export function ordinalParts(fit: object): {
       // the constant and the others)
       const has = ms.location.intercept, first = has ? 0 : 1;
       const full = (nd: DataFrame): number[][] => predictionMatrix(ms.location, nd).x.map((r) => (has ? r : [1, ...r]));
-      const train = full(atRows(dataOfLocation(ms.location), f.rows));
+      const train = full(atRows(dataOfLocation(ms.location), ms.structure.rows));
       const ne = nonEstimableBy(train, train[0]!.map((_, j) => j > 0 && !ms.xKeep.includes(j - first)), full);
       if (ne !== undefined) info.nonEstimable = ne;
     }
@@ -199,7 +199,7 @@ export function ordinalParts(fit: object): {
     return {
       info, bhat: own?.psi ?? f.coefficients.slice(), coefNames: f.coefNames.slice(),
       cov: own?.cov ?? ms.cov.slice(0, k).map((r) => r.slice(0, k)), covExp: own?.cov.map(() => 0) ?? ms.exps.slice(0, k),
-      data: atRows(dataOfLocation(ms.location), f.rows), rows: f.rows, weights: ms.problem.weights, rhs: fixedRhs(ms.location.rhs),
+      data: atRows(dataOfLocation(ms.location), ms.structure.rows), rows: f.rows, weights: ms.problem.weights, rhs: fixedRhs(ms.location.rhs),
       terms: termList(ms.location.rhs), xlevels: ms.location.xlevels,
     };
   }

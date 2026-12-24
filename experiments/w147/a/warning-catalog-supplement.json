@@ -1335,7 +1335,7 @@
     },
     {
       "file": "src/models/survreg.ts",
-      "line": 1541,
+      "line": 1756,
       "function": "survreg",
       "kind": "template",
       "text": "has a fixed scale, user specified value ignored",

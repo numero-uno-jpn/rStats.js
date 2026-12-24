@@ -296,7 +296,7 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
         // rounding of the data is as large as the gaps, values of 1 beside 1e15: all of them would be)
         const [low, high] = [sorted.slice(0, -1), sorted.slice(1)];
         const raw = high.map((u, i) => u - low[i]!), tied = tieRounded(minusPaired(high, low));
-        const at = [...tied].sort((a, b) => b - a)[nn - 2]!, close = tied.every((g, i) => g !== at || Math.abs(g - raw[i]!) <= 1e-6 * at);
+        const at = [...tied].sort((a, b) => b - a)[nn - 2]!, close = tied.every((g, i) => g !== at || Math.abs(g - raw[i]!) <= 1e-3 * at);
         const gap = close ? tied : raw, gaps = high.map((u, i) => ({ gap: gap[i]!, mid: mid(low[i]!, u) }));
         const cut = [...gaps].map((g) => g.gap).sort((a, b) => b - a)[nn - 2]!;
         brks = [min, ...gaps.filter((g) => g.gap >= cut).map((g) => g.mid).sort((a, b) => a - b), max];

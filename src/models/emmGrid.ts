@@ -623,9 +623,10 @@ function glmModel(fn: string, fit: GlmResult, info: FormulaModelInfo): EmmModel 
   let staticOffset = 0;
   const rowOffsets = total.map((o, i) => o - (formulaOffset[i] ?? 0));
   if (total.length > 0) {
-    let s = 0;
-    for (const v of rowOffsets) s += v;
-    staticOffset = s / total.length;
+    // (over the rows of positive weight, as the covariates' means: 1.49.2)
+    let s = 0, count = 0;
+    rowOffsets.forEach((v, i) => { if (fit.priorWeights[i] !== 0) { s += v; count++; } });
+    staticOffset = count > 0 ? s / count : 0;
   }
   const link = linkTransform(fit.link, (e) => fam.linkinv(e), (e) => fam.muEta(e));
   const rt = responseTransformOf(responseExpr);
@@ -743,9 +744,10 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
   if (givenOffset !== undefined) {
     const nAll = Object.values(internals.snapshot)[0]?.length ?? 0;
     const all = rowValues(givenOffset, internals.snapshot, nAll, "offset");
-    let sum = 0;
-    for (const i of s.rows) sum += all[i]!;
-    const mean = s.rows.length > 0 ? sum / s.rows.length : 0;
+    // (over the rows of positive weight, as the covariates' means: 1.49.2)
+    let sum = 0, count = 0;
+    s.rows.forEach((row, i) => { if (priorWeights?.[i] !== 0) { sum += all[row]!; count++; } });
+    const mean = count > 0 ? sum / count : 0;
     if (typeof givenOffset === "string") {
       offsetColumn = givenOffset;
       offsetMean = mean;
@@ -1410,7 +1412,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const rhs = v.regressOn.split("~")[1]!.trim();
     const used = [...rhs.matchAll(new RegExp(nameSource, "gu"))].map((m) => m[0]);
     for (const u of used) if (data[u] === undefined || newdata[u] === undefined) throw new RangeError(`${fn}: the variable '${u}' in the 'covReduce' formula of '${v.name}' is not a variable of the grid`);
-    const fit = lm(`${v.name} ~ ${rhs}`, !zeroWeights ? data : Object.fromEntries(Object.entries(data).map(([name, col]) => [name, Array.from(col as readonly number[]).filter((_, i) => counts(i))])));
+    const fit = lm(`${v.name} ~ ${rhs}`, data, !zeroWeights ? {} : { weights: rowWeights!.map((w) => (w === 0 ? 0 : 1)) });
     newdata[v.name] = lmPredict(fit as never, newdata).fit;
   }
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };
