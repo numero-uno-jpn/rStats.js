@@ -1,2 +1,3 @@
 # R5: found by the random comparison of the 7 functions added (5000 cases each)
 - clm#233, #438 of rstats-fuzz: scale = "~ x" with x near 1e5: the estimates at x = 0 contain exp(1e5 zeta). New warning models.clm.scale-origin-out-of-range (8 languages); test/clmScaleOrigin.test.ts.
+- Review 8, models: M1 (the warning also for 0 and for variances out of range, |coefficient| < 1e-150 or > 1e150) and M5 fixed here. M2, M3, M4, M8 (clmConfint): block R7. Open, low: M6 (whether a maximum at the edge of the range is returned or refused depends on rounding; the values returned are right), M7 (inverse.gaussian with identity: the deviance has several minima, 4 of 720 second starts end at a higher one; 1.49.1 gave an error).

@@ -11,3 +11,17 @@ it("clm: coefficients at 0 of a scale covariate far from 0 that no double holds 
   expect(far.coefficients.some((v) => !Number.isFinite(v))).toBe(true);
   expect(far.warnings.join()).toMatch(/centre those covariates/);
 });
+
+it("clm: the same warning where they are too small for a number", () => {
+  const rows = Array.from({ length: 160 }, (_, i) => ({ z: i % 4, x: ((7 * i) % 40) / 10 - 2, u: ((61 * i) % 160 + 0.5) / 160 }));
+  const y = rows.map(({ z, x, u }) => { const v = 0.4 * x + Math.exp(-0.6 * z) * Math.log(u / (1 - u)); return v < -0.7 ? "a" : v < 0.7 ? "b" : "c"; });
+  const at = (c: number) => clm("y ~ x", { x: rows.map((r) => r.x), z: rows.map((r) => r.z + c), y }, { scale: "~ z" });
+  const near = at(0), year = at(2020);
+  expect(near.warnings).toEqual([]);
+  expect(year.logLik).toBeCloseTo(near.logLik, 6);
+  expect(year.coefficients.slice(0, 3)).toEqual([0, 0, 0]);
+  expect(year.warnings.join()).toMatch(/centre those covariates/);
+  // (coefficients near 1e-191, whose variances are 0; those near 1e-137 have their standard errors)
+  expect(at(700).warnings.join()).toMatch(/centre those covariates/);
+  expect(at(500).warnings).toEqual([]);
+});

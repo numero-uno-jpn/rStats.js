@@ -49,4 +49,12 @@ describe("glm starts again where the family's start gives no valid step", () => 
       if (deviance !== undefined) expect(deviance).toBeCloseTo(21.6236, 3);
     }
   });
+  it("a restarted fit that only ran out of iterations comes with the warning of any such fit", () => {
+    const d = { x: [3.1, 0.5, 2.6, 3.5, 2.6, 0.7, 3, 2.3, 2.1], g: ["b", "b", "b", "a", "a", "a", "a", "b", "a"], y: [2, 0, 1, 3, 0, 1, 2, 2, 2] };
+    const at = (maxit: number) => glm("y ~ x + g", d, { family: { family: "poisson", link: "identity" }, maxit });
+    expect(at(25).converged).toBe(false);
+    expect(at(25).warnings).toEqual(["glm.fit: algorithm did not converge"]);
+    expect(at(500).converged).toBe(true);
+    expect(at(500).deviance).toBeCloseTo(4.80593676, 7);
+  });
 });

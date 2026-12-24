@@ -747,7 +747,8 @@ export function refit(
     // only a maximum that a full scoring step confirmed. Where the steps are halved to stay in the range of the link the
     // fit can settle at the edge short of the maximum (binomial with identity: 25 % of the restarted fits, poisson with
     // sqrt: 78 % of those at the edge), and the answer would depend on the order of the rows (1.49.2, review 7)
-    if (!fit.converged || fit.halved) throw e;
+    // (a fit whose full steps only ran out of `maxit` is returned with the warning of any other such fit)
+    if (fit.halved) throw e;
     again.list.forEach((m) => warnings.add(m));
   }
   finalWarnings(fit, fam, warnings, cols.length === 0);

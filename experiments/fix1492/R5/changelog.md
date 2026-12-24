@@ -1,1 +1,3 @@
 - clm: a warning where coefficients at a value of 0 of a scale covariate far from 0 (a date, 1e5 with a spread of 1) leave the range of numbers. They were Infinity or NaN without a word (the fit itself is the maximum; 1.49.1 stopped short of it with a warning of no convergence).
+- clm: the same warning where they are too small for a number (a year as the scale covariate, the spread falling), or their variances are: the coefficients or the standard errors were 0 without a word (review 8, models M1).
+- glm: a second start whose full steps only ran out of `maxit` is returned with "algorithm did not converge", as any such fit, not refused with the request for starting values (review 8, models M5).
