@@ -1366,10 +1366,12 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
     for (const i of peaks(values)) if ((i !== mine || values[i]! > here + 1e-5) && values[i]! > here - margin) found.push({ theta: put(points[i]!), value: values[i]! });
   };
   for (const i of variances) {
-    // (beside a long range the variance of a spatial term is larger: setLargest)
-    const { term, most } = free[i]!, range = most === undefined ? undefined : model.full(at).find((s) => s.term === term && (s.group === "rho" || s.group === "phi"))!.value;
-    const by = range === undefined ? 1 : (range / largestDistance(model.innerTerms[term]!)) ** growth(model.innerTerms[term]!);
-    if (by > 2 && by < Infinity) line(grid.map((t) => t * by), (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);
+    const { term, most } = free[i]!;
+    if (most !== undefined) {
+      // (of a spatial term beside a long range it can be larger by any power of 10: until M is singular)
+      const t = model.innerTerms[term]!, range = model.full(at).find((s) => s.term === term && (s.group === "rho" || s.group === "phi"))!.value, by = Math.max(1, (range / largestDistance(t)) ** growth(t)), top = grid[grid.length - 1]!;
+      line([...(by > 2 ? grid.map((z) => z * by) : grid.slice(-2)), ...Array.from({ length: 30 }, (_, q) => top * by * 3 ** (q + 1))].filter((z) => z < most), (z) => at.map((v, j) => (j === i ? z : v)), at[i]!);
+    }
     line(grid, (t) => at.map((z, j) => (j === i ? t : z)), at[i]!);
     if (variances.length > 1) line(grid, (t) => at.map((z, j) => (j === i ? t : variances.includes(j) ? 0 : z)));
   }
@@ -1783,10 +1785,9 @@ function scatteredStarts(model: MvModel, free: readonly ParamSpec[], innerTerms:
     const theta = free.map((s, i) => {
       const q = s.term < 0 ? 0 : freeLevels(innerTerms[s.term]!), rho = s.group === "rho" || s.group === "phi";
       if (s.term >= 0 && isPair(innerTerms[s.term]!)) {
-        // (some at the edges, where the maximum often is: a correlation at a bound, one variance of 0; every third one with variances up
-        // to 150 times the spread, which a slope and an intercept that cancel can have with few estimates)
+        // (some at the edges, where the maximum often is: a correlation at a bound, one variance of 0)
         if (rho) return s.lower + (s.upper - s.lower) * Math.min(1, Math.max(0, 1.5 * uniform() - 0.25));
-        return s.index === n % (2 * nTau(innerTerms[s.term]!)) ? 0 : total * Math.exp((n % 3 === 0 ? 8 : 4) * uniform() - 3);
+        return s.index === n % (2 * nTau(innerTerms[s.term]!)) ? 0 : total * Math.exp(4 * uniform() - 3);
       }
       if (q < 3) return rho ? from[i]! : Math.max(from[i]!, 0.1 * total) * Math.exp(4 * uniform() - 3);
       if (!rho) return total * Math.exp(4 * uniform() - 3);
@@ -2283,7 +2284,12 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       .flatMap((theta) => settle(model, innerTerms, free, theta, lowerB, upperB, total, -1, 0, Infinity, steps) ?? []).sort((a, b) => b.ll - a.ll);
     // (a few steps from each, then the best of them to the end; fewer with many estimates, which rarely have another maximum)
     const few = reach(scatteredStarts(model, free, innerTerms, opt.theta, total, Math.min(50, Math.ceil(3000 / k))), 6).slice(0, 6);
-    for (const { theta, ll } of reach(few.map((z) => z.theta), 40).slice(0, 2)) {
+    // (and by the scoring from variances far above the spread, which effects that cancel each other can have with few estimates)
+    const large = (k > 30 ? [] : [-0.5, 0, 0.5]).flatMap((r) => {
+      const from = possible(free.map((s, i) => (s.term < 0 || !isPair(innerTerms[s.term]!) ? opt!.theta[i]! : isRho(s) ? r : 50 * total)));
+      try { const o = maximise(model, from, lowerB, upperB, Math.min(maxiter, 100), validG); return [{ theta: o.theta, ll: o.cur.ll }]; } catch { return []; }
+    });
+    for (const { theta, ll } of [...reach(few.map((z) => z.theta), 40), ...large].sort((a, b) => b.ll - a.ll).slice(0, 2)) {
       if (!(ll > opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3))) break;
       const o = ascend(theta, maxiter);
       if (o.cur.ll > opt.cur.ll) opt = o;
