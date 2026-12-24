@@ -174,7 +174,8 @@ describe("multinom: predictions and summaries at the extremes", () => {
     const s = multinomSummary(multinom("y ~ x1 + x2", { ...d2, ws: d2.w.map((v: number) => v * 1e-200) }, { weights: "ws" }));
     const s1 = multinomSummary(multinom("y ~ x1 + x2", { ...d2, ws: d2.w }, { weights: "ws" }));
     expect(rel(s.mcFadden, s1.mcFadden)).toBeLessThan(1e-12);
-    expect(s.coxSnell > 0 && Number.isFinite(s.nagelkerke)).toBe(true);
-    expect(rel(s.nagelkerke, s1.mcFadden)).toBeLessThan(1e-12); // its limit for vanishing weights
+    // n is the sum of the weights (1.49.2): the unit of the weights does not matter
+    expect(rel(s.coxSnell, s1.coxSnell)).toBeLessThan(1e-12);
+    expect(rel(s.nagelkerke, s1.nagelkerke)).toBeLessThan(1e-12);
   });
 });

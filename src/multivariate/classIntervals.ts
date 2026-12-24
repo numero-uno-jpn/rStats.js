@@ -292,9 +292,12 @@ export function classIntervals(x: readonly (number | null)[], n?: number, option
         brks = quantile(v, Array.from({ length: nn + 1 }, (_, i) => i * (1 / nn)), { type: options.type ?? 7 });
         break;
       case "maximum": {
-        // (gaps equal in the data's decimals, 0.3 between 1.1 and 1.4 and between 1.6 and 1.9, are equal)
+        // (gaps equal in the data's decimals, 0.3 between 1.1 and 1.4 and between 1.6 and 1.9, are equal; not where the
+        // rounding of the data is as large as the gaps, values of 1 beside 1e15: all of them would be)
         const [low, high] = [sorted.slice(0, -1), sorted.slice(1)];
-        const gap = tieRounded(minusPaired(high, low)), gaps = high.map((u, i) => ({ gap: gap[i]!, mid: mid(low[i]!, u) }));
+        const raw = high.map((u, i) => u - low[i]!), tied = tieRounded(minusPaired(high, low));
+        const at = [...tied].sort((a, b) => b - a)[nn - 2]!, close = tied.every((g, i) => g !== at || Math.abs(g - raw[i]!) <= 1e-6 * at);
+        const gap = close ? tied : raw, gaps = high.map((u, i) => ({ gap: gap[i]!, mid: mid(low[i]!, u) }));
         const cut = [...gaps].map((g) => g.gap).sort((a, b) => b - a)[nn - 2]!;
         brks = [min, ...gaps.filter((g) => g.gap >= cut).map((g) => g.mid).sort((a, b) => a - b), max];
         break;

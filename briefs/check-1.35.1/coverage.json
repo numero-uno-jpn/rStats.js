@@ -515,8 +515,8 @@
   "uncoveredValues": 0,
   "pairs": 512178,
   "uncoveredPairs": 89438,
-  "triples": 272521,
-  "uncoveredTriples": 74624,
+  "triples": 275291,
+  "uncoveredTriples": 74818,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -544,8 +544,8 @@
    "uncoveredValues": 0,
    "pairs": 33319,
    "uncoveredPairs": 1394,
-   "triples": 20069,
-   "uncoveredTriples": 1055,
+   "triples": 20279,
+   "uncoveredTriples": 1066,
    "axisGaps": 95,
    "functionsWithAxisGaps": 46
   },
@@ -670,8 +670,8 @@
    "uncoveredValues": 0,
    "pairs": 62664,
    "uncoveredPairs": 8074,
-   "triples": 30982,
-   "uncoveredTriples": 3576,
+   "triples": 31497,
+   "uncoveredTriples": 3648,
    "axisGaps": 57,
    "functionsWithAxisGaps": 45
   },
@@ -726,8 +726,8 @@
    "uncoveredValues": 0,
    "pairs": 59075,
    "uncoveredPairs": 296,
-   "triples": 17597,
-   "uncoveredTriples": 665,
+   "triples": 19642,
+   "uncoveredTriples": 776,
    "axisGaps": 204,
    "functionsWithAxisGaps": 27
   }
@@ -1026,23 +1026,7 @@
   "accuracy: fitted=undefined": 8
  },
  "exemptReached": [],
- "factorFiles": [
-  "briefs/check-1.35.1/factors/causal.json",
-  "briefs/check-1.35.1/factors/emmeans.json",
-  "briefs/check-1.35.1/factors/io.json",
-  "briefs/check-1.35.1/factors/multivariate.json",
-  "briefs/check-1.35.1/factors/plot.json",
-  "briefs/check-1.35.1/factors/regression.json",
-  "briefs/check-1.35.1/factors/smoothing.json",
-  "briefs/check-1.35.1/factors/timeseries.json",
-  "briefs/check-1.35.1/factors/special.json",
-  "briefs/check-1.35.1/factors/distributions.json",
-  "briefs/check-1.35.1/factors/tests.json",
-  "briefs/check-1.35.1/factors/linalg.json",
-  "briefs/check-1.35.1/factors/descriptive.json",
-  "briefs/check-1.35.1/factors/numerics.json",
-  "briefs/check-1.35.1/factors/mixed.json"
- ],
+ "factorFiles": [],
  "problems": [],
  "uncovered": {
   "functions": [],
@@ -2502,6 +2486,10 @@
     27,
     "8cca5458c9f6"
    ],
+   "mqcc": [
+    11,
+    "a288e395bd7b"
+   ],
    "pivotLonger": [
     18,
     "4d77cd4606ca"
@@ -2591,8 +2579,8 @@
     "ee09a2ff4f07"
    ],
    "clm": [
-    88,
-    "364751a6062e"
+    160,
+    "79d4cb89a922"
    ],
    "clmPredict": [
     41,
@@ -2861,6 +2849,10 @@
    "wilcoxTOST": [
     124,
     "952ae17fae28"
+   ],
+   "arima": [
+    111,
+    "b245d95ccd4a"
    ],
    "autoArima": [
     9,
@@ -4805,14 +4797,14 @@
     "largeN"
    ],
    "factors": 18,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 753,
     "uncovered": 47
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 210,
+    "uncovered": 11
    }
   },
   "naOmit": {
@@ -19224,14 +19216,14 @@
    },
    "axisGaps": [],
    "factors": 26,
-   "groups": 1,
+   "groups": 2,
    "pairs": {
     "total": 2004,
     "uncovered": 267
    },
    "triples": {
-    "total": 678,
-    "uncovered": 88
+    "total": 1193,
+    "uncovered": 160
    }
   },
   "clmAnova": {
@@ -35443,7 +35435,7 @@
     "outlier"
    ],
    "factors": 40,
-   "groups": 1,
+   "groups": 3,
    "pairs": {
     "total": 9003,
     "uncovered": 3989
@@ -38870,14 +38862,14 @@
    },
    "axisGaps": [],
    "factors": 24,
-   "groups": 0,
+   "groups": 1,
    "pairs": {
     "total": 1939,
     "uncovered": 0
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 2045,
+    "uncovered": 111
    }
   },
   "arima0": {

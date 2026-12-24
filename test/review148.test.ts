@@ -25,9 +25,12 @@ describe("1.48.0's review", () => {
     expect(w.statistic).toBe(21);
     expect(Math.abs(w.pValue - 0.31309275413298598)).toBeLessThan(1e-12);
   });
-  it("S2: the exact conditional interval's null distribution is that of x - mu (R-devel r91121: 02-review-s2-rdevel.txt)", () => {
+  it("S2: the exact interval is the inverse of the test, whatever mu (1.49.2; R-devel r91121: [0.5, 5], 0.9545)", () => {
     const x = [-0.5, 1.5, 2, 3, 4, 6];
-    expect(wilcoxTest(x, { mu: 0.5, confInt: true, exact: true }).confInt).toEqual([0.5, 5]);
-    expect(Math.abs(wilcoxTest(x, [0.5, 1, 1, 2.5, 3], { mu: 0.5, confInt: true, exact: true }).confLevel! - 0.95454545454545447)).toBeLessThan(1e-12);
+    for (const mu of [0, 0.5, 1]) expect(wilcoxTest(x, { mu, confInt: true, exact: true }).confInt).toEqual([-0.5, 6]);
+    // (6 has p = 0.0625: R-devel's upper end 5 leaves it out)
+    expect(wilcoxTest(x, { mu: 5.9, exact: true }).pValue).toBe(0.0625);
+    const y = [0.5, 1, 1, 2.5, 3], [a, b] = [0, 0.5].map((mu) => wilcoxTest(x, y, { mu, confInt: true, exact: true }));
+    expect([a!.confInt, a!.confLevel]).toEqual([b!.confInt, b!.confLevel]);
   });
 });

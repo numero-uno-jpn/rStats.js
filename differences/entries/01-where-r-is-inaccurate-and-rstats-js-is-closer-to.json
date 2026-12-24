@@ -6237,8 +6237,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or zeros (the conditional interval of R 4.6) | the lower end where P(V > v) <= alpha' (a strict tail; the two-sample interval uses P(W >= w)), so it is one Walsh average too high and never -Inf, and an end at the first or last Walsh average is reported with tail 0: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` with `mu = 0.5` (a zero) gives [1.19, 2.37] at 0.9609375, where the data have no ties and the classical interval is [1.165, 2.37]; `c(1, 2, 2, 3)` gives [1, Inf] at level 1 | the lower end from P(V >= v) and the tails rejected at the ends: the classical interval for data without ties ([1.165, 2.37] at 0.9609375), (-Inf, Inf) for `c(1, 2, 2, 3)`, and the level that is achieved (the test compares both rules with exact counts) |",
-        "ja": "| `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf] | 下端を P(V >= v) で決め、端の裾はそこで棄却した確率: 同順位のないデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) |"
+        "en": "| `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or zeros (the conditional interval of R 4.6) | the lower end where P(V > v) <= alpha' (a strict tail; the two-sample interval uses P(W >= w)), so it is one Walsh average too high and never -Inf, and an end at the first or last Walsh average is reported with tail 0: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` with `mu = 0.5` (a zero) gives [1.19, 2.37] at 0.9609375, where the data have no ties and the classical interval is [1.165, 2.37]; `c(1, 2, 2, 3)` gives [1, Inf] at level 1 | the inverse of the test (D0079): the classical interval for these data ([1.165, 2.37] at 0.9609375), (-Inf, Inf) for `c(1, 2, 2, 3)`, and the level that is achieved (the test compares both rules with exact counts) |",
+        "ja": "| `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf] | 検定の逆 (D0079): このデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) |"
       },
       "functions": [],
       "rFunctions": [
@@ -6275,8 +6275,7 @@
         "topic:intervals",
         "topic:r-version",
         "topic:tail",
-        "topic:ties",
-        "topic:validation"
+        "topic:ties"
       ]
     },
     {
@@ -6294,8 +6293,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `wilcox.test(x, y, conf.int = TRUE)` and the one-sample `wilcox.test(x, conf.int = TRUE)`, exact with ties or zeros (the conditional interval of R 4.6) | the level is measured under the wrong distribution and an end at the first or last difference (Walsh average) is reported with tail 0 even where the tail beyond it has a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1; the one-sample lower end is one Walsh average too high and never -Inf | the rule of R-devel (r91087, PR#19404; checked on r91121 in 126 designed cases of two and one samples, intervals and reported levels all equal): the tail probabilities are those of the null distribution of the scores of the data at `mu` (x - mu, and y; the zeros of x - mu keep their ranks and never flip; with `mu` other than 0 the scores of the data themselves gave other intervals: 1.48.0's review, experiments/w148/p9/02-review-s2-rdevel.txt, 03-review-s2-zero-rdevel.txt) at the statistic of each shifted data set, the ends are scanned over the midpoints of the sorted differences or Walsh averages, an end at the first or last of them is reported with tail 0. R 4.6.2 reports other ends and levels in many of these cases |",
-        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` および一標本の `wilcox.test(x, conf.int = TRUE)`、同順位またはゼロがあるときの正確法 (R 4.6 の条件付き区間) | 水準が誤った分布のもとで測られ、端が最初または最後の差 (Walsh 平均) にあるとき、その先の裾に正の確率があっても裾 0 として報告されます。`x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` で 0.95 のとき、[-4, 2] が水準 1 で得られます。一標本の下端は Walsh 平均 1 つ分高すぎ、決して -Inf になりません | R-devel の規則 (r91087、PR#19404。r91121 で、2 標本と 1 標本の設計された 126 の場合で確認。区間と報告される水準はすべて一致): 裾の確率は、`mu` のデータ (x - mu と y) の得点の帰無分布 (x - mu のゼロは順位を保ち、決して符号を反転しません。`mu` が 0 以外のとき、データそのものの得点では別の区間になりました: 1.48.0 のレビュー、experiments/w148/p9/02-review-s2-rdevel.txt・03-review-s2-zero-rdevel.txt) から、各シフトしたデータの統計量のところで求めます。端は、ソートされた差または Walsh 平均の中点の上を走査し、その最初または最後の端は裾 0 として報告します。R 4.6.2 は、これらの場合の多くで別の端と水準を報告します |"
+        "en": "| `wilcox.test(x, y, conf.int = TRUE)` and the one-sample `wilcox.test(x, conf.int = TRUE)`, exact with ties or zeros (the conditional interval of R 4.6) | the shifts are tested between the differences (Walsh averages) only, and an end at the first or last one is reported with tail 0 even where the tail beyond it has a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1; the one-sample lower end is one Walsh average too high and never -Inf. R-devel (r91087, PR#19404) takes the tails from the null distribution of the data at `mu` instead: [-4, 1], although the test of mu = 2 has p = 0.057, and an interval that does not mirror when the signs of the data are changed | (1.49.2) the inverse of the test: from the least to the greatest shift whose own exact test does not reject, at the differences and between them, so that every `mu` outside the interval is rejected and the interval mirrors; the level is 1 less the tails just outside the ends ([-4, 2] at 0.971). Until 1.49.1 R-devel's rule |",
+        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` および 1 標本の `wilcox.test(x, conf.int = TRUE)`、同順位またはゼロがあるときの正確法 (R 4.6 の条件付き区間) | ずれを差 (Walsh 平均) の間でだけ検定し、端が最初または最後の差にあるとき、その先の裾に正の確率があっても裾 0 として報告します。`x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` で 0.95 のとき、[-4, 2] が水準 1 で得られます。1 標本の下端は Walsh 平均 1 つ分高すぎ、決して -Inf になりません。R-devel (r91087、PR#19404) は裾を `mu` のデータの帰無分布から求めます。このため mu = 2 の検定の p 値は 0.057 なのに区間は [-4, 1] で、データの符号を変えても区間が対称に裏返りません | (1.49.2) 検定の逆です: そのずれでの正確な検定が棄却しない最小のずれから最大のずれまでを、差の所とその間の両方で調べます。区間の外の `mu` はすべて棄却され、区間は対称に裏返ります。水準は 1 から両端のすぐ外側の裾を引いた値です ([-4, 2]、0.971)。1.49.1 までは R-devel の規則でした |"
       },
       "functions": [],
       "rFunctions": [
@@ -6320,7 +6319,7 @@
         "experiments/r018-144/reply-check.txt"
       ],
       "followUp": [
-        "1.48.0 B10a (2026-12-22): rStats.js now follows R-devel r91121 (PR#19404 fix): its 126 cases are reproduced in intervals and reported levels (experiments/w148/b10a/c02-check.mts); R 4.6.2 differs until R releases the change (4.7.0)"
+        "1.49.2 (2026-12-24): the user's decision: the inverse of our own test, no longer R-devel's rule; checked on 19,435 random samples (every shift outside is rejected; mirrored) and against R 4.6.2's fixture"
       ],
       "review": {
         "status": "reviewed",
@@ -6332,7 +6331,6 @@
       "tags": [
         "area:hypothesis-tests",
         "pkg:base-r",
-        "topic:degenerate",
         "topic:intervals",
         "topic:r-version",
         "topic:tail",

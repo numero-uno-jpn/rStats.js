@@ -76,7 +76,7 @@ import { parseFormula } from "./formula.js";
 import { withSubset, type MixedSubset } from "./mixedSubset.js";
 import { controlSettings, type MixedControl } from "./mixedControl.js";
 import { rowValues } from "./glmerStructure.js";
-import { LARGEST, criterionOf, fromNormalised, growthOfCriterion, lowerMinimum, normalised, toNormalised } from "./mixedGlobal.js";
+import { LARGEST, criterionOf, fromNormalised, growthOfCriterion, isEndless, lowerMinimum, normalised, toNormalised } from "./mixedGlobal.js";
 import { criterionParts } from "./mixedCondensed.js";
 import { columnBasis, effectsFromBases, farOriginBases, onBases, slopeBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
 import { withGroups } from "../internal/dataUsage.js";
@@ -839,6 +839,16 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     return f === undefined ? undefined : { theta: on, f };
   };
   if (minimum !== undefined) at = look(minimum.theta);
+  // With several terms and few rows the criterion can fall for ever, or to a limit, in one direction though it rises in the others: the end
+  // of a minimisation that went there is no minimum (sigma 1e-4, theta 1e3), and whether it went there depends on the order
+  // of the rows and on the unit of x. A minimum is looked for then, and there is no estimate where none is found
+  const endless = (e: { theta: readonly number[]; f: number }): boolean =>
+    e.theta.length > 1 && isEndless((theta) => valueAt(theta, false)?.f ?? Infinity, e);
+  let escaped = false;
+  if (at !== undefined && endless(at)) {
+    escaped = true;
+    minimum = at = undefined;
+  }
   // The criterion can have several local minima (small data, a point far out), and which one is reached from lme4's start
   // depends on the origin and the unit of the covariates: a lower one is looked for, other than with a start of the user.
   // It is minimised in the columns as given, or for a term with a slope on the bases of the terms
@@ -851,13 +861,13 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     try {
       const other = minimiseCriterionScaled(structure, reml, criterion, change ? thetaOnBases(sScaled, every!, theta, false) : theta);
       const there = look(change ? thetaOnBases(sScaled, every!, other.theta, true) : other.theta);
-      if (there === undefined || there.f > reached) return;
+      if (there === undefined || there.f > reached || endless(there)) return;
       [minimum, at, bases] = [other, there, every];
     } catch {
       // (the first minimum, or its failure, stands)
     }
   };
-  if (start === undefined) {
+  if (start === undefined || escaped) {
     const lower = lowerMinimum(norm.structure, reml, at, { parts, bounded: growth === "rises", starts: extraStart === undefined ? s.theta.length === 1 ? [] : [1, 1 / 2, 2].map((c) => s.theta.map((v) => c * v)) : [toNorm(far === undefined ? extraStart : thetaOnBases(sScaled, far, extraStart, false))] });
     if (lower !== undefined) minimiseFrom(lower, (at?.f ?? Infinity) - 1e-8 * Math.max(1, Math.abs(at?.f ?? 0)));
     // (a minimum on the boundary that the columns as given only came near, a variance 1e-10 of the others: the one on
@@ -875,7 +885,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
       }
     }
   }
-  if (growth !== "rises") {
+  if (growth !== "rises" || (escaped && at === undefined)) {
     const far = valueAt(s.theta.map((v) => v * LARGEST), false)?.f ?? Infinity;
     if (at === undefined || far < at.f - 1e-6 * Math.max(1, Math.abs(at.f)) || at.theta.some((v) => Math.abs(v) > LARGEST)) {
       let hint = "";

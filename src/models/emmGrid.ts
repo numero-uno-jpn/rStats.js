@@ -1143,7 +1143,7 @@ const isNumericColumn = (col: DataFrame[string]): boolean => {
 
 /**
  * The reference grid of a fitted model: every combination of the levels of its factors with its covariates reduced
- * (by default to their means; a covariate with at most two distinct values is kept as a factor), as R's
+ * (by default to their means over the rows of positive weight; a covariate with at most two distinct values is kept as a factor), as R's
  * `ref_grid(fit)`. The rows are ordered with the first variable varying fastest; `weights` are the frequencies of the
  * rows' factor combinations in the data. Summaries give R's `prediction` (see {@link emmSummary}). Equivalent to `emmeans::ref_grid()` in R.
  *
@@ -1233,6 +1233,10 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   const keepThreshold = Array.isArray(options.covKeep) ? (keepNumbers.length > 0 ? maxOf(keepNumbers) : 0) : keepN;
   const nuisance = options.nuisance ?? [];
   const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean; factor?: boolean; regressOn?: string }[] = [];
+  // A row of weight 0 is not in the fit: nor are its covariates in their means (1.49.2; R's emmeans counts them)
+  const { rowWeights } = model;
+  const zeroWeights = rowWeights !== undefined && rowWeights.length === (Object.values(data)[0]?.length ?? 0) && rowWeights.some((w) => w === 0) && rowWeights.some((w) => w > 0);
+  const counts = (i: number): boolean => !zeroWeights || rowWeights![i] !== 0;
   for (const v of vars) {
     const col = data[v.name];
     if (col === undefined) throw new RangeError(`${fn}: variable '${v.name}' not found in the fit's data`);
@@ -1246,7 +1250,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
       gvars.push({ name: v.name, levels: isNumericColumn(col) && Object.hasOwn(at, v.name) ? lv.map(Number) : lv, counted: true, numeric: isNumericColumn(col), factor: true });
       continue;
     }
-    const values = Array.from(col as ArrayLike<number | null>).filter((x): x is number => x !== null && !Number.isNaN(x));
+    const values = Array.from(col as ArrayLike<number | null>).filter((x, i): x is number => x !== null && !Number.isNaN(x) && counts(i));
     if (extra.covAt !== undefined && Object.hasOwn(extra.covAt, v.name)) {
       gvars.push({ name: v.name, levels: extra.covAt[v.name]!, counted: false, numeric: true });
       continue;
@@ -1406,7 +1410,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const rhs = v.regressOn.split("~")[1]!.trim();
     const used = [...rhs.matchAll(new RegExp(nameSource, "gu"))].map((m) => m[0]);
     for (const u of used) if (data[u] === undefined || newdata[u] === undefined) throw new RangeError(`${fn}: the variable '${u}' in the 'covReduce' formula of '${v.name}' is not a variable of the grid`);
-    const fit = lm(`${v.name} ~ ${rhs}`, data);
+    const fit = lm(`${v.name} ~ ${rhs}`, !zeroWeights ? data : Object.fromEntries(Object.entries(data).map(([name, col]) => [name, Array.from(col as readonly number[]).filter((_, i) => counts(i))])));
     newdata[v.name] = lmPredict(fit as never, newdata).fit;
   }
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };

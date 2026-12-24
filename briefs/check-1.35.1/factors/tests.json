@@ -3022,7 +3022,7 @@
     },
     "rmaMv": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
-      "groups": [["gamma2","sigma2","tau2"]],
+      "groups": [["gamma2","tau2"],["gamma2","sigma2","tau2"],["dist","struct"]],
       "factors": {
         "mods": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "data": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},

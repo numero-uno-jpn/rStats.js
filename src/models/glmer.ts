@@ -36,6 +36,7 @@
 // logLik for nAGQ > 1 (G12): R's is −D_K / 2, relative to the saturated model; here the saturated model's constant
 // is added back so that it is the log-likelihood, comparable with nAGQ = 1 and with glm.
 
+import { qr, qrCoef } from "../linalg/qr.js";
 import { nonInteger } from "../distributions/poisson.js";
 import { potf2, potri } from "../linalg/chol.js";
 import { ldexp, ldexpAll } from "../internal/summary.js";
@@ -524,8 +525,16 @@ interface GlmerMinimum {
    * correlation has a given value): θ at them, and the derivatives in them from those in θ
    */
   held?: { at: (x: readonly number[]) => number[] | undefined; gradient: (x: readonly number[], g: readonly number[]) => number[] };
-  found?: { theta: number[]; f: number };
+  /**
+   * The fixed part of the linear predictor, X beta, of solutions near by: the start of the fixed effects where the joint
+   * mode from the starting means fails (Gamma with the inverse link: means that are not above 0)
+   */
+  fixed?: readonly (readonly number[])[];
+  found?: { theta: number[]; f: number; fixed: number[] };
 }
+
+/** X beta */
+const timesBeta = (x: readonly (readonly number[])[], beta: readonly number[]): number[] => x.map((row) => row.reduce((sum, v, k) => sum + v * beta[k]!, 0));
 
 /**
  * The deviance of a fit (Laplace, or the quadrature's for nAGQ > 1) profiled over everything but one fixed effect
@@ -549,8 +558,10 @@ export function glmerFixedProfile(fit: GlmerResult, column: number): Profile {
   const without = { x, xColNames: s.xColNames.filter((_, k) => k !== column), xAssign: s.xAssign.filter((_, k) => k !== column) };
   let last: readonly number[] = theta;
   const others: number[][] = [];
-  const at = (value: number, search: boolean, starts: readonly (readonly number[])[]): { theta: number[]; f: number } | undefined => {
-    const point: GlmerMinimum = { structure: { ...s, ...without, offset: s.offset.map((o, i) => o + own[i]! * value) }, search, starts };
+  const estimated = timesBeta(s.x, fit.fixef);
+  let lastFixed = estimated;
+  const at = (value: number, search: boolean, starts: readonly (readonly number[])[]): GlmerMinimum["found"] => {
+    const point: GlmerMinimum = { structure: { ...s, ...without, offset: s.offset.map((o, i) => o + own[i]! * value) }, search, starts, fixed: [lastFixed, estimated] };
     try {
       fitGlmer(fit.formula, snapshot, rest, false, point);
     } catch {
@@ -569,6 +580,7 @@ export function glmerFixedProfile(fit: GlmerResult, column: number): Profile {
     }
     if (found === undefined) return Infinity;
     last = found.theta;
+    lastFixed = found.fixed;
     return found.f;
   };
 }
@@ -589,9 +601,11 @@ export function glmerVarianceProfile(fit: GlmerResult, target: Extract<ProfileTa
   const { start: _start, naAction: _na, ...rest } = options as GlmerOptions & { naAction?: unknown };
   const held = heldCoordinates(s, theta, target);
   const structure: GlmerStructure = { ...s, terms: held.normal.structure.terms, z: held.normal.structure.z };
-  const minimum = (value: number, starts: readonly (readonly number[])[], search: boolean): { theta: number[]; f: number } | undefined => {
+  const estimated = timesBeta(s.x, fit.fixef);
+  let lastFixed = estimated;
+  const minimum = (value: number, starts: readonly (readonly number[])[], search: boolean): GlmerMinimum["found"] => {
     const point: GlmerMinimum = {
-      structure, search, starts,
+      structure, search, starts, fixed: [lastFixed, estimated],
       held: { at: (x) => held.at(x, value), gradient: (x, g) => held.gradient(x, value, g) },
     };
     try {
@@ -617,7 +631,10 @@ export function glmerVarianceProfile(fit: GlmerResult, target: Extract<ProfileTa
       // (kept: the points of the next search for the limit start from it too)
       if (search && found !== undefined) others.push(found.theta);
     }
-    if (found !== undefined) last = found.theta;
+    if (found !== undefined) {
+      last = found.theta;
+      lastFixed = found.fixed;
+    }
     return Math.min(withoutOne(), found?.f ?? Infinity);
   };
   return target.kind === "sd" ? profile : Object.assign(profile, { ceiling: withoutOne });
@@ -823,6 +840,22 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       if (theta === undefined) throw new RangeError("outside the model");
       return toScaled(theta);
     };
+    /** The joint mode at θ', and the fixed effects from which it was reached where those of the starting means fail */
+    const jointAt = (theta: readonly number[]): { r0: ReturnType<typeof glmerDeviance>; from?: number[] } => {
+      try {
+        return { r0: glmerDeviance(sc, theta, undefined, 0, { rx: true }) };
+      } catch (e) {
+        for (const fixed of p === 0 ? [] : (minimum?.fixed ?? []).filter((v) => v.length === n && v.every(Number.isFinite))) {
+          const from = qrCoef(qr(sc.x), Array.from(fixed)).map((v) => (Number.isNaN(v) ? 0 : v));
+          try {
+            return { r0: glmerDeviance(sc, theta, from, 1, { rx: true }), from };
+          } catch {
+            // (the next)
+          }
+        }
+        throw e;
+      }
+    };
     /** `from`: θ', or the coordinates of a held parameter */
     const stageOne = (from: readonly number[], f0: number): Estimate => {
       const theta0 = held === undefined ? from : thetaOf(from);
@@ -836,8 +869,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       // slope correlated by −1 and the minimisation crawl)
       // (fromGiven: the same metric from the Laplace mode at the given fixed effects)
       const givenBeta = (startFixef === undefined || xBasis === undefined ? startFixef : xBasis.r.map((row) => row.reduce((sum, v, k) => sum + v * startFixef[k]!, 0)))?.map((b, k) => ldexp(b, xExponents[k]!));
-      const r0 = fromGiven ? glmerDeviance(sc, theta0, givenBeta, 1, { rx: true }) : glmerDeviance(sc, theta0, undefined, 0, { rx: true });
-      const betaStart = givenBeta ?? r0.beta;
+      const { r0, from: nearBeta } = fromGiven ? { r0: glmerDeviance(sc, theta0, givenBeta, 1, { rx: true }) } : jointAt(theta0);
+      const betaStart = givenBeta ?? nearBeta ?? r0.beta;
       // the mode of d₀ at θ₀ is the start of the iterations to the mode of d₁ where u = 0 is outside the family's
       // range (the identity link of the binomial: rma.glmm's RD and PR; 1.35.0, BUG-metafor-1)
       /** The start of the conditional mode where u = 0 is outside the family's range (glmerDeviance's uStart) */
@@ -992,7 +1025,7 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       // (the starts by the deviance at the joint mode, the cheap approximation of the one that is minimised)
       const ranked = minimum.search
         ? minimum.starts
-            .map((from) => ({ from, f: safely(() => ({ deviance: glmerDeviance(sc, thetaOf(from), undefined, 0).deviance, gradient: [] }))?.deviance ?? Infinity }))
+            .map((from) => ({ from, f: safely(() => ({ deviance: jointAt(thetaOf(from)).r0.deviance, gradient: [] }))?.deviance ?? Infinity }))
             .filter((v) => v.f < Infinity)
             .sort((a, b) => a.f - b.f)
             .slice(0, VARIANCE_SEARCH)
@@ -1005,13 +1038,13 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
           // (the lowest so far stands)
         }
       }
-      if (estimate !== undefined) minimum.found = { theta: estimate.thetaScaled, f: estimate.f };
+      if (estimate !== undefined) minimum.found = { theta: estimate.thetaScaled, f: estimate.f, fixed: estimate.betaScaled === undefined ? [] : timesBeta(sc.x, estimate.betaScaled) };
       return undefined;
     }
     if (estimate === undefined) throw failure;
     if (minimum !== undefined) {
       const reached = fromScaled(estimate.thetaScaled);
-      minimum.found = { theta: bases === undefined ? reached : thetaOnBases(s, bases, reached, true), f: estimate.f };
+      minimum.found = { theta: bases === undefined ? reached : thetaOnBases(s, bases, reached, true), f: estimate.f, fixed: estimate.betaScaled === undefined ? [] : timesBeta(sc.x, estimate.betaScaled) };
       return undefined;
     }
     const { thetaScaled, betaScaled, vcovHessian, uStart, separatedStart } = estimate;

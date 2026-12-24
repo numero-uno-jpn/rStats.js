@@ -69,7 +69,8 @@ function addedSS(fit: LmFormulaResult, base: number[], added: number[], k: numbe
  * model has one) and `Residuals`.
  *
  * Type II tests each term after all the others except the terms that contain it (car's marginality; it does not
- * depend on the contrasts). Type III tests each column set of the model's own matrix after all the other columns, so
+ * depend on the contrasts). In a formula without an intercept (`y ~ 0 + A + B`) only the first factor has a column for each of
+ * its levels, so that the type II table depends on the order of the terms, as car's. Type III tests each column set of the model's own matrix after all the other columns, so
  * it depends on the contrasts (`contr.sum` is the usual choice).
  *
  * Errors as car: `residual df = 0`, `residual sum of squares is 0 (within rounding error)`, and for type III `there

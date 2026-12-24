@@ -80,9 +80,12 @@ describe("the interactions of sobelTest and mediationMonteCarlo (C3)", () => {
         ["log(M) ~ X", "Y ~ X + log(M) * C", "log(M)", "X"], ["log(M) ~ X", "Y ~ X + log(M) + I(log(M) * C)", "log(M)", "X"], ["M ~ scale(X) * C", "Y ~ scale(X) + M", "M", "scale(X)"],
       ] as const) expect(call(f, m, y, mediator, treat), `${m}; ${y}`).toThrow("use mediate");
       expect(call(f, "scale(M) ~ scale(X)", "Y ~ scale(X) * scale(M)", "scale(M)", "scale(X)")).toThrow("interaction");
-      // no interaction: a covariate that the mediator's call reads too, and a second term of the mediator
+      // a curved second term of the mediator: no single effect (1.49.2)
+      for (const [m, y, mediator] of [["M ~ X", "Y ~ X + M + I(M^2)", "M"]] as const) expect(call(f, m, y, mediator), y).toThrow("use mediate");
+      // no interaction: a covariate that the mediator's call reads too
       for (const [m, y, mediator] of [
-        ["log(M) ~ X", "Y ~ X + log(M) + C", "log(M)"], ["I(M - C) ~ X + C", "Y ~ X * C + I(M - C)", "I(M - C)"], ["M ~ X", "Y ~ X + M + I(M^2)", "M"], ["log(M) ~ X", "Y ~ X + log(M) + M", "log(M)"],
+        ["log(M) ~ X", "Y ~ X + log(M) + C", "log(M)"], ["I(M - C) ~ X + C", "Y ~ X * C + I(M - C)", "I(M - C)"],
+        ["log(M) ~ X", "Y ~ X + log(M) + M", "log(M)"], // (log(M) is a column of the data, M another variable, held)
       ] as const) if (f === sobelTest || !y.includes("X * C")) expect(call(f, m, y, mediator), y).not.toThrow();
     }
   });

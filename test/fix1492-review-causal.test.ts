@@ -109,9 +109,9 @@ describe("review of 1.49.2: survival and paired contests", () => {
     const d = { t, g, m, w, y };
     for (const f of [sobelTest, mediationMonteCarlo]) {
       const run = (rhs: string, treat = "t"): unknown => f(lm(`m ~ ${treat === "t" ? "t" : "g"}`, d), lm(`y ~ ${rhs}`, d), { treat, mediator: "m" });
-      for (const rhs of ["t * m", "t + m + I(t * m)", "t * m * w"]) expect(() => run(rhs)).toThrow("use mediate");
+      for (const rhs of ["t * m", "t + m + I(t * m)", "t * m * w", "t + m + I(m^2)"]) expect(() => run(rhs)).toThrow("use mediate");
       expect(() => run("g * m", "gb")).toThrow("use mediate");
-      for (const rhs of ["t + m", "t + m + w", "t + m + I(m^2)"]) expect(() => run(rhs)).not.toThrow();
+      for (const rhs of ["t + m", "t + m + w"]) expect(() => run(rhs)).not.toThrow();
     }
   });
 

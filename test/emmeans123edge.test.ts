@@ -133,7 +133,9 @@ describe("R's behaviour on the edges (experiment 7)", () => {
     const wt = [1, 2, 0, 1, 3, 1, 2, 1, 1, 0, 2, 1, 1, 1, 2, 3, 1, 1];
     const fw = lm("y ~ G + x", d, { weights: wt });
     expect(refGrid(fw).weights).toEqual(o.wt_rg.value.grid.map((r: any) => r[".wgt."]));
-    expectTable(emmSummary(emmeans(fw, "G", { weights: "proportional" })), o.wt_prop);
+    // the mean of x over the rows of positive weight, which R takes over all (1.49.2): its table at the mean of all
+    expect(refGrid(fw).grid.x![0]).toBeCloseTo(x.filter((_, i) => wt[i] !== 0).reduce((t, v) => t + v, 0) / wt.filter((w) => w !== 0).length, 13);
+    expectTable(emmSummary(emmeans(fw, "G", { weights: "proportional", at: { x: [x.reduce((t, v) => t + v, 0) / x.length] } })), o.wt_prop);
     expectTable(emmSummary(pairs(emmeans(fw, "G"))), o.wt_pairs, 1e-12, { pTol: 1e-9 });
     const d3 = { G: ["g1", "g2", "g3", "g1", "g2", "g3"], x: [1, 2, 3, 4, 5, 7], y: [2.1, 3.9, 6.2, 8.1, 9.8, 14.3] };
     expectTable(emmSummary(pairs(emmeans(lm("y ~ G + x", d3), "G"))), o.n_small, 1e-12, { pTol: 1e-9 });

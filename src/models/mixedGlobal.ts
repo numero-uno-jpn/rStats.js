@@ -464,6 +464,10 @@ export function problemOf(s: MixedModelStructure, criterion: Criterion, failure 
   };
 }
 
+/** Whether a point with large variances is no minimum but on a way on which the criterion falls, or stays, for ever */
+export const isEndless = (value: (theta: readonly number[]) => number, { theta, f }: { theta: readonly number[]; f: number }): boolean =>
+  theta.some((v) => Math.abs(v) > 10) && !(value(theta.map((v) => 2 * v)) > f + clearly(f));
+
 /**
  * A theta near a minimum of the criterion clearly below `known`, or undefined where none is found (internal). With one scalar
  * random effect that is a proof; with several variance parameters it is not: the criterion is compared along rays (searchPoints)
@@ -505,6 +509,12 @@ export function lowerMinimum(
       const e = descend(criterion, p.theta, seen, sameSign);
       if (e === undefined) continue;
       if (!bounded && (e.theta.some((v) => Math.abs(v) > LARGEST) || !((criterion(e.theta.map((v) => 30 * v), false)?.f ?? Infinity) > e.f + clearly(e.f)))) {
+        escaped = true;
+        continue;
+      }
+      // (the same on the way to a limit that is lower than every minimum though the criterion rises in other directions: where
+      // the descent stops there, or whether it gets there, depends on the order of the rows)
+      if (isEndless(value, e)) {
         escaped = true;
         continue;
       }

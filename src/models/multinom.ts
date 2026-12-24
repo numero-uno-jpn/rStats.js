@@ -488,8 +488,8 @@ export interface MultinomSummaryResult extends DataUsageResult {
 /**
  * Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent
  * to `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds
- * ratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number
- * of rows of positive weight).
+ * ratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the sum
+ * of the weights, the number of observations: a table of counts given by weights has the values of the same data row by row).
  * @param fit Result returned by {@link multinom}.
  * @category Regression
  */
@@ -497,8 +497,9 @@ export function multinomSummary(fit: MultinomResult): MultinomSummaryResult {
   const { coefficients, se } = fit;
   const zValue = coefficients.map((row, k) => row.map((c, j) => c / se[k]![j]!));
   const nullFit = unreported(() => multinomNull(fit));
-  // n: the rows the model uses, those of positive weight (1.44.3: the rows of weight 0 were counted, D0744)
-  const n = fit.model.weights.filter((w) => w > 0).length, ll = fit.logLik, l0 = nullFit;
+  // n: the observations, the sum of the weights as in the log-likelihood (1.49.2: the rows of positive weight, so that a table
+  // of counts had other values than the same data row by row, D0744)
+  const n = fit.model.weights.reduce((t, w) => t + w, 0), ll = fit.logLik, l0 = nullFit;
   // -expm1: 1 - exp(x) loses every digit when x is tiny (weights near 1e-200 give a log-likelihood near 1e-198)
   const coxSnell = -Math.expm1((2 / n) * (l0 - ll));
   return reported("multinomSummary", {

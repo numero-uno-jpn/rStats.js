@@ -204,10 +204,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 328 | overflow and underflow beyond the double range | 52 | 197 | 6 | 67 | 2 |  | 4 |
 | `scale` | 177 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 103 | 2 | 47 |  |  | 2 |
 | `ties` | 73 | ties and tied ranks | 5 | 12 | 9 | 34 | 6 | 3 | 4 |
-| `degenerate` | 259 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 21 | 64 | 24 | 121 | 13 | 1 | 15 |
+| `degenerate` | 258 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 21 | 64 | 23 | 121 | 13 | 1 | 15 |
 | `missing` | 168 | missing values (NA, NaN in data) | 2 | 58 | 17 | 78 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
-| `validation` | 234 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 16 | 168 | 10 | 4 | 1 |
+| `validation` | 233 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 15 | 168 | 10 | 4 | 1 |
 | `convergence` | 253 | iterations and optimisers: where they stop, maxima, starting values | 51 | 52 | 17 | 103 | 11 | 4 | 15 |
 | `random` | 136 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 12 | 19 | 16 | 76 | 3 | 8 | 2 |
 | `exact` | 54 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
@@ -219,7 +219,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 75 | depends on the version of R or of the package | 26 | 11 | 19 | 13 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 171 | weights (case, frequency, sampling) | 11 | 40 | 18 | 81 | 11 | 7 | 3 |
+| `weights` | 172 | weights (case, frequency, sampling) | 11 | 40 | 18 | 82 | 11 | 7 | 3 |
 | `dates-calendar` | 5 | dates and calendars | 1 | 1 | 1 | 2 |  |  |  |
 
 ## By version

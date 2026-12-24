@@ -210,6 +210,7 @@ function agreesAtRScale(c: FuzzCase): boolean {
 }
 
 const KNOWN: KnownFuzz[] = [
+  { fn: "geeglm", when: (c) => /^no valid set of coefficients/.test(c.r.error ?? "") && fitOrNone(c) !== undefined, reason: "(1.49.2) D1013: R's glm stops (\"no valid set of coefficients has been found\"); rStats.js's glm finds the maximum from another start, where geeglm starts" },
   {
     fn: "geeglm",
     when: (c) => c.r.warnings.length === 0 && (fitOrNone(c)?.warnings ?? []).some((w) => /^geeglm did not converge in /.test(w)) && onlyWarningsDiffer(c),

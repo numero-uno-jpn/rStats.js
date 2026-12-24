@@ -98,6 +98,7 @@ const safe = (g: (c: FuzzCase) => boolean) => (c: FuzzCase): boolean => {
 
 const LM = ["lm.influence", "dfbeta", "influence.measures"];
 const KNOWN: KnownFuzz[] = Object.keys(CALLS).flatMap((fn): KnownFuzz[] => [
+  ...(["glm.influence.measures", "glm.dfbeta"].includes(fn) ? [{ fn, when: (c: FuzzCase) => /^no valid set of coefficients/.test(c.r.error ?? ""), reason: "(1.49.2) D1013: R's glm stops (\"no valid set of coefficients has been found\"); rStats.js's glm finds the maximum from another start" }] : []),
   { fn, when: (c) => squaresOut(axisVar(c)), reason: "D0275: lm and glm on data around 1e±150 and beyond: R's squares overflow or underflow (coefficients' changes 0 or 1e285, NaN measures); rStats.js scales (check: the squares of the varied variable's deviations leave the doubles)" },
   ...(LM.includes(fn) ? [{ fn, when: (c: FuzzCase) => exactLm(c), reason: "D0975, D0892: an exact fit (a constant response, or the residual sum of squares at rounding level) or one residual degree of freedom: the measures are ratios of rounding residue in R; rStats.js's residue is 1e-32 (sigma(i) NaN or 0) (check: the fit's rss or residual df)" }] : []),
   ...(["glm.influence", "glm.dfbeta", "glm.dfbetas", "glm.influence.measures"].includes(fn) ? [{ fn, when: hatOneOrDf1, reason: "D0893, D0892: a row of leverage 1 (a factor level or covariate value met once): rStats.js's sigma(i) is s, R's sqrt(d / (d - 1)) s, and the measures that need it follow; with one residual degree of freedom rStats.js's are NaN (check: a leverage of 1 or one residual df)" }] : []),

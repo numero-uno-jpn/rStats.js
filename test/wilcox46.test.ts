@@ -101,13 +101,14 @@ describe("wilcoxTest, exact intervals (R 4.6)", () => {
     const y = [3, 3, 4, 6, 8, 9, 9];
     const r = wilcoxTest(x, y, { confInt: true });
     expect([...r.confInt!, r.estimate]).toEqual([-6, 1, -2]);
-    close(r.confLevel!, 0.9533799533799535);
+    // (the levels are 1 less the tails just outside the ends, under the scores of the data shifted there: 1.49.2, D0079)
+    close(r.confLevel!, 0.9679487179487177);
     const l = wilcoxTest(x, y, { confInt: true, alternative: "less", confLevel: 0.9 });
     expect(l.confInt).toEqual([-Infinity, -1]);
-    close(l.confLevel!, 0.9411421911421911);
+    close(l.confLevel!, 0.9347319347319347);
     const g = wilcoxTest(x, y, { confInt: true, alternative: "greater", confLevel: 0.9 });
     expect(g.confInt).toEqual([-5, Infinity]);
-    close(g.confLevel!, 0.9259906759906761);
+    close(g.confLevel!, 0.9562937062937061);
     const s = wilcoxTest(seq(1, 10), [2.5, 4.5, 6.5], { confInt: true });
     expect(s.confInt).toEqual([-3.5, 5.5]);
     close(s.confLevel!, 0.95104895104895104);
@@ -116,31 +117,30 @@ describe("wilcoxTest, exact intervals (R 4.6)", () => {
     expect(wilcoxTest([1, Infinity, Infinity], [2, 3], { confInt: true }).confInt).toEqual([-Infinity, Infinity]);
   });
 
-  it("two samples: an end at the first or last difference reports level 1 here (as R-devel r91087 and R 4.6.2)", () => {
-    // the tails are those of the original data's null distribution; at an end A_1 or A_K the tail is 0 (R-devel r91121, 126 cases in experiments/w148/b10a/c02-check.mts)
+  it("two samples: an end at the first or last difference reports the level of the tail beyond it (R: 1)", () => {
+    // beyond every difference the samples are apart: P = 1 / choose(6, 3) = 0.05, which the interval leaves out (1.49.2)
     const g = wilcoxTest([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "greater", confLevel: 0.92 });
     expect(g.confInt).toEqual([-4, Infinity]);
-    expect(g.confLevel).toBe(1);
+    close(g.confLevel!, 0.95);
     const l = wilcoxTest([1, 2, 3], [3, 4, 5], { confInt: true, alternative: "less", confLevel: 0.92 });
     expect(l.confInt).toEqual([-Infinity, 0]);
-    expect(l.confLevel).toBe(1);
+    close(l.confLevel!, 0.95);
   });
 
-  it("one sample with ties or zeros: the conditional interval of R-devel (the null distribution of x - mu)", () => {
-    // without ties, a zero (x9 - 0.5) takes the conditional path (R-devel r91121: [1.19, 2.37] at 0.953125, as R 4.6.2;
-    // experiments/w148/p9/03-review-s2-zero-rdevel.txt)
-    const z = wilcoxTest(x9, { mu: 0.5, confInt: true });
-    expect(z.confInt).toEqual([1.19, 2.37]);
-    expect(z.confLevel).toBe(0.953125);
+  it("one sample with ties or zeros: the inverse of the test", () => {
+    // without ties, a zero (x9 - 0.5) takes the conditional path: the classical interval, as without mu (R: [1.19, 2.37])
+    const z = wilcoxTest(x9, { mu: 0.5, confInt: true }), z0 = wilcoxTest(x9, { confInt: true });
+    expect(z0.confInt).toEqual([1.165, 2.37]);
+    expect(z.confInt).toEqual([1.165, 2.37]);
+    expect(z.confLevel).toBe(z0.confLevel);
     const g = wilcoxTest(x9, { mu: 0.5, confInt: true, alternative: "greater" });
     expect(g.confInt![0]).toBe(wilcoxTest(x9, { confInt: true, alternative: "greater" }).confInt![0]);
     // the lower end can be -Inf (R 4.6.2: [1, Inf] at level 1)
     const t = wilcoxTest([1, 2, 2, 3], { confInt: true });
     expect([...t.confInt!, t.confLevel]).toEqual([-Infinity, Infinity, 1]);
-    // the upper end as R-devel r91121's ((-Inf, Inf) at level 1, estimate 3: 03-review-s2-zero-rdevel.txt; R 4.6.2:
-    // (-Inf, 4] at 0.953125)
+    // as R 4.6.2 (R-devel r91121: (-Inf, Inf) at level 1)
     const l = wilcoxTest([1, 2, 2, 3, 4, 5], { mu: 2, confInt: true, alternative: "less" });
-    expect([...l.confInt!, l.confLevel, l.estimate]).toEqual([-Infinity, Infinity, 1, 3]);
+    expect([...l.confInt!, l.confLevel, l.estimate]).toEqual([-Infinity, 4, 0.953125, 3]);
   });
 
   it("infinite observations: an error where the shifted data are undefined (R stops too)", () => {

@@ -29,26 +29,20 @@
 - glm・clm・因果 (8 周目): 重大 0、中 3・軽 5。M1・M5 は済み (R5)、clmConfint の M2・M3・M4 は R7 で直して統合済み (M8 は警告つきの NaN のまま: 前の値も正しくなかった)。R7 の差分は R8 と一緒にレビューする。M6・M7 は軽く、残す (R5/log.md)。
 - 混合 (5 周目): 重大 0、中 3・軽 1 → R8 で直して統合済み。残る弱点: 9〜15 行の (x|g)+(x|h) で 5001 件中 8 件が低い山 (1 つ前の版 53 件)。
 - 4 節で要ること: test/fuzzCoverage (arima と rmaMv の factors の --write-factors、mqcc・clm・arima の triple が 1 つずつ) と test/specLocales (rmaMv・clm などの説明文が変わった 30 件の訳) が今は失敗する。
-- **今: 差分全体 (v1.49.1 → e67aeb611) の最後の独立レビュー 4 本** (混合と生存 / 順序・rq・nls・glm・emmeans / メタと検定 / 残り)。写しと報告は scratchpad の r29 (作り方は mk29.py)、最後の周 (R5〜R9) の差分は *-last.diff。同時に rstats-fuzz の out/n8 で lmer・glm・clm・rma を新しい束で流し直し。
-- その後: 重大・中を直す → 2 節をユーザーに聞く → 4 節。
+- 差分全体 (v1.49.1 → e67aeb611) の最後の独立レビュー 4 本 (写しと報告は scratchpad の r29): 重大・中は R10 で直した (experiments/fix1492/R10/{log,changelog}.md。残す弱点も log.md)。2 節の決定 4 件も R10 に入れた。
+- **今: R10 (e67aeb611 → 先頭) の差分だけの独立レビュー** (r33)。重大・中を直したら 4 節。
 
-## 2. 公開の前にユーザーに聞くこと (おすすめを添える。勝手に変えない)
+## 2. ユーザーの決定 (2026-12-24、「全部推奨どおりで進めて」)
 
-1. `wilcoxTest` の正確な信頼区間は、差 0 があると x と y の入れ替えで対称でない (400 組中 362。R 4.6.2・開発版も同じ、experiments/review4/h2/)。同順位のある 2 標本でも、区間が自分の検定の逆でない (experiments/review4/fuzz5k/ の A)。**「区間 = 自分の正確な検定の逆」にそろえるのがおすすめ** (D0079 を変える)。
-2. `wilcoxTest` の正規近似の推定値が小数のデータで単位により変わる (-17.14 と -12.86)。(a) R と同じ今のまま (b) 整数に直した値にそろえる (ff0549071 + 5ae975cde) (c) 平らな所の中央。
-3. 切片のない式の `Anova` Type II (car と同じ、項の順で変わる)。
-4. 重み 0 の行を `lm` の AIC の件数に数えること (D0750、R と同じ)。
-5. `classIntervals` "maximum" (experiments/fix1492/J6/mv9-maximum.patch)。
-6. `multinomSummary` の n (頻度の重み、D0744)。
-7. `I(M^2)` を `sobelTest` が受けること。
-8. emmeans の格子で重み 0 の行が共変量の平均に入る (R と同じ)。
-9. 重み 0 の行しかない群の `clm`・`clmm`・`polr` (今のまま)。
-10. `mcreg` の `PBequi`・`TS` の analytical の区間は R の mcr と同じだが、整数のデータで 1.49.1 より被覆が低い (TS .933→.890、PBequi .954→.930)。
+変える: 1. `wilcoxTest` の正確な信頼区間 = 自分の正確な検定の逆 (D0079 を変える)。6. `multinomSummary` の擬似 R² の n は重みの合計 (D0744)。7. `sobelTest` は媒介変数の曲線の項 (`I(M^2)`) をエラーにして `mediate` を案内。8. emmeans の格子の共変量の平均から重み 0 の行を除く (R と違う)。
+今のまま: 2. `wilcoxTest` の正規近似の推定値 (説明に書く)。3. 切片のない式の `Anova` Type II (説明に書く)。4. AIC の件数に重み 0 の行 (D0750)。5. `classIntervals` "maximum" が指定より多く分ける (丸めの同点だけは R10 で直した)。9. 重み 0 の行しかない群の `clm`・`clmm`・`polr` (次の版の候補)。10. `mcreg` の `PBequi`・`TS` の区間。
 
 ## 3. 一覧で伝えること (1.49.1 から変わること)
 
 - 遅くなる: `lmer`・`glmer` の傾きあり、`rmaMv` (構造により数倍、空間の項は 300 点で 14 秒)、`autoArima` 月次 約 40 %、`arima` 1.3〜2.9 倍、`clmConfint` の小さなデータの尺度モデル、`nlsConfint` の一部。速くなる: 大きな n の direct の `loess`。
 - 値が変わる: `lmer` (1|g) の全域最適、`rmaMv` の GEN 3 変数・UN、`rma` の τ² の高い極大、`trimfill` の `side` の意味 (指定したコードは反対の値)、`arima` の d=2+D=1 の nobs・sigma2・logLik・AIC、`forecastArima` の sigma2、`rqSummary` の順位区間、`ansariTest` の推定値、有意水準の逆算 (D1631)、`mauchlyTest`・`aovEz` の球面性、`naKalman` の先頭の欠損、`wilcoxTest` の区間 (値の範囲 < 0.1、`tolRoot: 1e-4` で R と一致)、`emmeans` の offset つき clm、`mcreg`・`mediate` の BCa、`predictRma` の `newmods`、Glass のデルタの自由度、`simulateLmer` の newdata、`coxme` の `sparse` の意味 (R と違う)。
+- 決定で変わる: `wilcoxTest` の同順位・差 0 のある正確な区間 (検定の逆。小さな整数のデータの約 3 割で端が変わる)、`multinomSummary` の擬似 R² (件数の重み)、`sobelTest`・`mediationMonteCarlo` に `I(M^2)` (エラー)、`emmeans` の共変量の平均 (重み 0 の行を除く)。
+- `rmaMv` の書き換え (最適化と警告)、`glm` は二項の identity・log などで最大と確かめられた当てはめだけを返す、`survreg` は帰無モデルより悪いとき高い方を警告つきで返す、`robustRma` の clubSandwich (ぴったり合う群)、`confintGlmer` の Gamma の NaN。
 - 因果: 式で書いた媒介変数・処置・予測変数は同じ数のデータ列と同じ答え。ほかの項は固定される。普通の列では、媒介変数を 1 つの量とみなす (offset も数える、交互作用はエラー)。
 - 新しいエラー: `pnorm(1,5,[1,2])` のような書き方、`frailty()` つき `coxph` の重み 0、`coxZph` "km" + 左切断、`chisqTest` に typed array、`rmaGlmm` CM.EL の 3 つ、`rmaMv` のありえない固定相関 (丸めた値は縮めて警告)、`ksTest` の g に文字列、`autoArima`・`arima` の共線、`lmer` "decreases without bound"、`sobelTest` などの交互作用、`new Set([a,b]).forEach(tTest)`。
 - 新しい警告: `loess` の direct への切り替え・不確かな曲線・飽和 (s = Infinity)、`arima` の単位根、`clmConfint`、`clogit` の分離、`powerPropTest` の端。

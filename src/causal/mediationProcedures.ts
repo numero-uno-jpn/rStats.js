@@ -143,7 +143,7 @@ function effectModelOf(fit: MediationModel, { treat, mediator }: SobelTestOption
  * proportion. Throws when the product of the two coefficients is not the indirect effect, or a coefficient taken as an
  * effect is not one: T:M (or I(T * M)) in the outcome model, T:C in the mediator model, M:C in the outcome model;
  * `direct`: T:C in the outcome model too. The coefficient is then the effect at 0 of the other variable, and changes with
- * its origin. A second term of the mediator alone (I(M^2)) is let through, see sobelTest. Also throws when the mediator
+ * its origin. Also where a second term of the variable alone is curved (I(M^2)): there is no single effect then (1.49.2). Also throws when the mediator
  * model is a model of something else.
  */
 function checkEffects(modelM: MediationModel, modelY: MediationModel, options: SobelTestOptions, fn: string, direct: boolean): { a: Coefficient; b: Coefficient; c?: Coefficient } {
@@ -154,7 +154,7 @@ function checkEffects(modelM: MediationModel, modelY: MediationModel, options: S
   const alone = (fit: MediationModel, functions: EffectModel, name: string, model: string, other?: string): Coefficient => {
     const effect = effectOf(functions, variableColumn(fit, name));
     if (effect.ok) {
-      if (effect.curved.includes(functions.offset)) throw new RangeError(`the ${model} model has the term '${labelOf(functions, functions.offset)}', which is no line in '${name}': ${fn} has no single effect; use mediate`);
+      if (effect.curved.length > 0) throw new RangeError(`the ${model} model has the term '${labelOf(functions, effect.curved[0])}', which is no line in '${name}': ${fn} has no single effect; use mediate`);
       return withProportions(fit, coefficient(fit, name, model), effect.proportions);
     }
     if (other !== undefined) {
@@ -243,11 +243,10 @@ function coefficient(fit: MediationModel, name: string, role: string): Coefficie
  * mediator's in the outcome model), as ReactiveStat computes it: SE = sqrt(b² sa² + a² sb²), z = a b / SE, p from the
  * normal distribution. Not an R function. ReactiveStat computes it from the two models' coefficients.
  *
- * An outcome model with a second term of the mediator alone, such as `Y ~ X + M + I(M^2)`, is accepted, but `ab` is then
- * not the indirect effect: b is the slope of the outcome in the mediator at M = 0 only, so that `ab` holds for a mediator
- * near 0 and changes when a constant is added to M. Subtract the mediator's mean from it in both models for the effect
- * at the mean, or use {@link mediate}, which averages over the values of M. The same holds for a second term of the
- * treatment in the mediator model, and for {@link mediationMonteCarlo}.
+ * An outcome model with a curved second term of the mediator, such as `Y ~ X + M + I(M^2)`, is an error: the slope of the
+ * outcome in the mediator is not one number then, and the product of the two coefficients, which 1.49.1 returned, is not the
+ * indirect effect. Use {@link mediate}, which averages over the values of M. The same holds for a curved second term of
+ * the treatment, and for {@link mediationMonteCarlo}.
  *
  * A mediator or treatment written as an expression, `I(M - pre)` or `log(M)`, is a column of the data with its numbers: the
  * other terms are held, also those that read the same variables (`pre`, `M`, `M:G`). With the same covariates in two

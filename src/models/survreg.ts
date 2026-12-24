@@ -1588,6 +1588,10 @@ function survregArraysAsIs(
       const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
       const again = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, tolerChol, llShift);
       if (!again.warn && again.ll > fit.ll) return again;
+      // (a stratum without an event, say: the likelihood rises without end as its scale goes with the coefficients, and
+      // both end nowhere. The higher, and with the warning: a fit below its own special case has not converged)
+      const higher = again.ll > fit.ll ? again : fit;
+      return higher.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll ? { ...higher, warn: true } : higher;
     }
     return fit;
   };

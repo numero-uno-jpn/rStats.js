@@ -18,7 +18,8 @@ const data = { X, C, G, W, M, h, w, w0, dose, wt, Y };
 const TABLE: readonly (readonly [string, string, readonly string[], boolean | "of X"])[] = [
   ["M", "C", ["X:M", "I(X * M)", "X:log(M)", "X:scale(M)"], true],
   ["M", "C + G", ["M:G", "I(M * G)", "log(M):G"], true],
-  ["M", "C + G", ["C:G", "I(C * G)", "I(M^2)"], false],
+  ["M", "C + G", ["C:G", "I(C * G)"], false],
+  ["M", "C + G", ["I(M^2)"], true],
   ["I(M - C)", "C", ["X:I(M - C)", "I(X * (M - C))"], true],
   ["I(M - C)", "C", ["X:M", "I(X * M)", "X:log(M)"], "of X"],
   ["I(M - C)", "G", ["X:I(M - C)", "I(X * (M - C))"], true],
@@ -48,8 +49,7 @@ describe("terms of the mediator and the treatment (O3)", () => {
         };
         for (const [name, call] of Object.entries(calls)) {
           if (error === true || (error && name !== "sobelTest")) expect(call, `${name}: ${term}`).toThrow(/use (method "mediate"|mediate)/);
-          // (moderatedMediation takes no second term of the mediator at all)
-          else if (term !== "I(M^2)" || name !== "moderatedMediation") expect(call, `${name}: ${term}`).not.toThrow();
+          else expect(call, `${name}: ${term}`).not.toThrow();
         }
       }
     });
