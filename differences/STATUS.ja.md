@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1699 件 (箇条書き 1255、表の行 444)、報告 128 件。
+項目 1700 件 (箇条書き 1255、表の行 445)、報告 128 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 255 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 417 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 182 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 183 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 703 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,21 +21,21 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1499 | 該当しない |
-| `suspected` | 133 | 疑い |
+| `suspected` | 134 | 疑い |
 | `confirmed` | 60 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1699 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1700 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
 | 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 19 | 3 |  |  | 1 |
-| R が失敗し、rStats.js が値を返す場合 | 264 | 10 | 232 | 13 | 9 |  |  |  |
+| R が失敗し、rStats.js が値を返す場合 | 265 | 10 | 232 | 14 | 9 |  |  |  |
 | 意図的な違い | 346 | 18 | 33 | 30 | 246 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 32 |  |  | 3 | 16 | 1 | 12 |  |
@@ -88,7 +88,7 @@
 | 多重比較 (`multiple-comparisons`) | 35 | 4 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 63 | 10 | 21 | 10 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 38 | 7 | 7 | 4 | 18 |  | 1 | 1 |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 79 | 9 | 24 | 5 | 37 | 1 | 2 | 1 |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 80 | 9 | 24 | 6 | 37 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 95 | 13 | 30 | 8 | 33 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 153 | 16 | 33 | 6 | 82 | 7 | 1 | 8 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 484 | 65 | 114 | 46 | 230 | 13 | 8 | 8 |
+| `base-r` | 485 | 65 | 114 | 47 | 230 | 13 | 8 | 8 |
 | `lme4` | 69 | 10 | 13 | 8 | 33 |  | 3 | 2 |
 | `metafor` | 52 | 12 | 10 | 3 | 21 | 6 |  |  |
 | `emmeans` | 47 | 7 | 11 | 4 | 19 |  | 4 | 2 |
@@ -206,7 +206,7 @@
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 7 | 67 | 2 |  | 4 |
 | `scale` | 182 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 27 | 103 | 2 | 48 |  |  | 2 |
 | `ties` | 80 | 同順位 | 5 | 12 | 11 | 39 | 6 | 3 | 4 |
-| `degenerate` | 272 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 24 | 68 | 26 | 124 | 13 | 1 | 16 |
+| `degenerate` | 273 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 24 | 68 | 27 | 124 | 13 | 1 | 16 |
 | `missing` | 172 | 欠測値 (データの NA・NaN) | 2 | 58 | 18 | 81 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 237 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 15 | 171 | 10 | 4 | 2 |
@@ -274,7 +274,7 @@
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
-| 1.49.2 | 108 | 16 | 7 | 37 | 45 | 1 |  | 2 |
+| 1.49.2 | 109 | 16 | 7 | 38 | 45 | 1 |  | 2 |
 
 ## R やパッケージの作者への報告
 
@@ -442,6 +442,7 @@
 | D0263 | 確定 | DescTools, clinfun | R015 | R 4.6 での JonckheereTerpstraTest (DescTools 0.99.60) の正確な p 値 — 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の x) で … |
 | D0280 | 確定 | base-r | R032 | 欠測値のあるブロック (行) を含む quade.test(y)。例: y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17), c(13,15,18) … |
 | D0286 | 確定 | expm | R033 | expm の expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0) ("Taylor"、"PadeO"、"TaylorO" も) — 単位行列 (正しくは … |
+| D1702 | 疑い | base-r |  | どの対象者でも同じ (丸めを除く) 対比の mauchly.test (m <- outer(c(5.1, 0.3, 7.7, 2.2, 9.4), c(0.3, 1.9, 2.4) … |
 | D0359 | 確定 |  | R036 | pbeta(-1, 0, 2)、pbeta(-1, 0, 0) (形状が無限大のときも) — 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる — 0 |
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
 | D1010 | 疑い | survival |  | x2 が定数 (またはリスク集合の中で情報がない) の coxph(Surv(t, s) ~ x1 + x2) で、fit が反復切れになるとき (x1 が事象を順に並べる) — x2 の係数を 0 … |
@@ -727,6 +728,7 @@
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
+- D1702 r-bug (suspected) without a report: | `mauchly.test` on contrasts that are the same for every subject up to rounding
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1429 r-bug (suspected) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `

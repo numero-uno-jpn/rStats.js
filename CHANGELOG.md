@@ -145,6 +145,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `simulateGlmer`, `bootMerGlmer`, `confintGlmer` (bootstrap): prior weights were ignored for Gamma and gaussian.
 - `bootMerLmer`, `bootMerGlmer`: a row of weight 0 failed per-row statistics in every replicate.
 - `confintLmer`, `confintGlmer` (profile): limits too narrow at a fitted correlation of ±1.
+- `mauchlyTest`: measurements whose differences are the same for every subject gave W and p from rounding noise (p = 0, NaN or 0.89 for the same data in other units; R does so too). Now an error, or W = 0 where only some contrasts are constant.
 - `confintGlmer` (profile, binomial and poisson): separated data, whose standard errors are about 1e7, gave NaN, or a limit with 3 correct digits.
 - `lmerSummary` and the other functions with Satterthwaite's degrees of freedom: wrong, NaN or an error for a response near 1e-80 and below.
 - `ranova`, `lmerStep`: p-values of 1 or 0 near 1e-170 and 1e155, the linear model's log-likelihood being NaN or -Inf.
@@ -475,7 +476,9 @@ Wrong input that used to give a number (or an unclear failure).
 
 - `lmer` takes 1.3 to 3 times as long and `glmer` with random slopes about 5 times (300 rows: `lmer` 5 to 60 ms, `glmer` 0.5 s), as they search from more starting points.
 - `rmaMv` with an inner factor takes 3 to 30 times as long (60 estimates: under 0.15 s), with a spatial structure about 4 times; its intervals and profiles 1.5 to 3 times. It finds higher maxima.
-- `arima` takes up to 1.3 times as long and `autoArima` of a monthly series 1.5 times. `clmConfint` with a scale model and some `nlsConfint` are slower too.
+- `arima` takes about twice as long over random data and models (mean 35 to 70 ms; one with 194 values 45 to 460 ms) and `autoArima` of a monthly series 1.5 times. `rq` takes 2 to 3 times as long (3 to 8 ms).
+- `wilcoxTest` with `confInt` and ties, two groups of 20 to 49 values: 0.02 to 1 s, at most 1.8 s, as the exact interval now agrees with the test.
+- `clmConfint` with a scale model (0.04 to 3 s, rarely up to 54 s) and some `nlsConfint` are slower too.
 - `mcreg` with "TS" and a bootstrap takes 1.6 times as long (3000 points: 0.7 s per fit), as ties up to rounding are looked for in every pair.
 - `loess` takes half the time; with `surface: "direct"` a fraction of it at 2000 points.
 

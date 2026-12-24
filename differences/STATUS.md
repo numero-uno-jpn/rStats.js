@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1699 entries (1255 list items, 444 table rows) and 128 reports.
+1700 entries (1255 list items, 445 table rows) and 128 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 255 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 417 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 182 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 183 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 703 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -21,21 +21,21 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1499 | not a question of a bug in R |
-| `suspected` | 133 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 134 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 60 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1699 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1700 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 19 | 3 |  |  | 1 |
-| Where R fails and rStats.js returns a value | 264 | 10 | 232 | 13 | 9 |  |  |  |
+| Where R fails and rStats.js returns a value | 265 | 10 | 232 | 14 | 9 |  |  |  |
 | Deliberate differences | 346 | 18 | 33 | 30 | 246 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
@@ -88,7 +88,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Multiple comparisons (`multiple-comparisons`) | 35 | 4 | 7 | 4 | 18 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 63 | 10 | 21 | 10 | 22 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 38 | 7 | 7 | 4 | 18 |  | 1 | 1 |
-| Linear models and ANOVA (`linear-models-and-anova`) | 79 | 9 | 24 | 5 | 37 | 1 | 2 | 1 |
+| Linear models and ANOVA (`linear-models-and-anova`) | 80 | 9 | 24 | 6 | 37 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 95 | 13 | 30 | 8 | 33 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 153 | 16 | 33 | 6 | 82 | 7 | 1 | 8 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 484 | 65 | 114 | 46 | 230 | 13 | 8 | 8 |
+| `base-r` | 485 | 65 | 114 | 47 | 230 | 13 | 8 | 8 |
 | `lme4` | 69 | 10 | 13 | 8 | 33 |  | 3 | 2 |
 | `metafor` | 52 | 12 | 10 | 3 | 21 | 6 |  |  |
 | `emmeans` | 47 | 7 | 11 | 4 | 19 |  | 4 | 2 |
@@ -206,7 +206,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 7 | 67 | 2 |  | 4 |
 | `scale` | 182 | invariance under the units: data scaled by powers of ten or two, a large common value | 27 | 103 | 2 | 48 |  |  | 2 |
 | `ties` | 80 | ties and tied ranks | 5 | 12 | 11 | 39 | 6 | 3 | 4 |
-| `degenerate` | 272 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 24 | 68 | 26 | 124 | 13 | 1 | 16 |
+| `degenerate` | 273 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 24 | 68 | 27 | 124 | 13 | 1 | 16 |
 | `missing` | 172 | missing values (NA, NaN in data) | 2 | 58 | 18 | 81 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 237 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 15 | 171 | 10 | 4 | 2 |
@@ -274,7 +274,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
-| 1.49.2 | 108 | 16 | 7 | 37 | 45 | 1 |  | 2 |
+| 1.49.2 | 109 | 16 | 7 | 38 | 45 | 1 |  | 2 |
 
 ## Reports to R and package authors
 
@@ -442,6 +442,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0263 | confirmed | DescTools, clinfun | R015 | JonckheereTerpstraTest (DescTools 0.99.60) exact p-value on R 4.6 — negative: -1.727 for three groups of six … |
 | D0280 | confirmed | base-r | R032 | quade.test(y) where a block (row) has a missing value, e.g. y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17) … |
 | D0286 | confirmed | expm | R033 | expm's expm(matrix(c(0, 0, 1, 0), 2), method = "Pade", order = 0) (also "Taylor", "PadeO", "TaylorO") — the … |
+| D1702 | suspected | base-r |  | mauchly.test on contrasts that are the same for every subject up to rounding (m <- outer(c(5.1, 0.3, 7.7 … |
 | D0359 | confirmed |  | R036 | pbeta(-1, 0, 2), pbeta(-1, 0, 0) (and an infinite shape) — 1, 0.5: the point masses are checked before q <= … |
 | D0374 | confirmed |  | R037 | integrate(f, 0, -Inf), integrate(f, Inf, 1), integrate(f, Inf, -Inf), integrate(f, Inf, Inf) — the integral … |
 | D1010 | suspected | survival |  | coxph(Surv(t, s) ~ x1 + x2) with x2 constant (or without information in the risk sets) when the fit runs out … |
@@ -727,6 +728,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1121 r-bug (suspected) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
+- D1702 r-bug (suspected) without a report: | `mauchly.test` on contrasts that are the same for every subject up to rounding
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1429 r-bug (suspected) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `

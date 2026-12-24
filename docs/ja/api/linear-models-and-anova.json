@@ -2254,6 +2254,11 @@
     "en": "One row per subject, one column per measurement.",
     "ja": "被験者ごとに 1 行、測定ごとに 1 列です。"
   },
+  "mauchlyTest#@throws": {
+    "hash": "63d8cb45d01c",
+    "en": "RangeError Where the contrasts are the same for every subject of a group, up to rounding.",
+    "ja": "グループ内のどの対象者でも対比が (丸めを除いて) 同じ場合。"
+  },
   "mauchlyTest#summary": {
     "hash": "d7346cb109e2",
     "en": "Mauchly's test of sphericity of the measurements of each subject (a row of `y`), on the contrasts spanned by `M`\nand orthogonal to `X` (both formulas over `idata`). Equivalent to R's `mauchly.test()`. As R's\n`mauchly.test(lm(y ~ 1), X = ~1)` and its variants (`group` for `lm(y ~ group)`, `M`, `X`, `idata`).",

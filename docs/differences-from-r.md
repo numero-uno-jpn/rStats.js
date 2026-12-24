@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (182)
+- [Where R is in error](#r-bug) (183)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
 - [Deliberate differences](#design-choice) (703)
@@ -162,6 +162,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1595 | 1.49.2 | `offset()` in `aov` with `Error()` | (`aov`, 1.49.2): rStats.js subtracts the offset from the response, as without `Error()`; R's `aov` ignores it without a warning. | R: base R; error of R: suspected |
 | D1671 | 1.49.2 | loess with unequal prior weights | : one.delta and two.delta, and with them s, the standard errors and the F of `anovaLoess`, belong to the weighted sum of squares, so that at a very large span s is `lm`'s sigma; R's are those of the unweighted operator (s 1.0447 for 1.0549). The fit and enp are R's. | Smoothing; R: base R; error of R: suspected; reports: R093 |
 | D1697 | 1.49.2 | The p-value of Mauchly's test | (`mauchlyTest`, `aovEz`, 1.49.2): the third term of the expansion has 3p, p the dimension tested; R has 3 times the number of measurements, so that the same hypothesis tested on the contrasts gives another p. The largest change of p seen is 1.7e-3; with two or three measurements there is none. | error of R: suspected; reports: R087 |
+| D1702 | 1.49.2 | `mauchly.test` on contrasts that are the same for every subject up to rounding (`m <- outer(c(5.1, 0.3, 7.7, 2.2, 9.4), c(0.3, 1.9, 2.4), "+")`, `mauchly.test(lm(m * u ~ 1), X = ~1)`) | **R:** rounding noise: W 1.9e-7 and p 8e-11 for u = 1, NaN for u = 0.1 and 3, W 0 for u = 1/3<br>**rStats.js:** an error: sphericity is undefined; W = 0 and p = 0 where only some of the contrasts are constant (1.49.2) | R: base R; error of R: suspected |
 
 <a id="r-bug-generalized-linear-models"></a>
 

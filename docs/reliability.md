@@ -232,11 +232,11 @@ where R is at fault, the report sent to R's maintainers.
 | design choice | 703 |
 | R fails | 417 |
 | R inaccurate | 255 |
-| R bug | 182 |
+| R bug | 183 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1699 |
+| **total** | 1700 |
 <!-- /reliability:differences -->
 
 ## Wrong results found in released versions
@@ -251,10 +251,10 @@ project's own reviews and checks for the most part, and all repaired in the vers
 | formula or procedure | 35 | 48 | 83 |
 | argument or setting lost or mixed up | 43 | 43 | 86 |
 | missing values, weight 0 | 27 | 20 | 47 |
-| lost digits, rounding | 31 | 37 | 68 |
+| lost digits, rounding | 31 | 38 | 69 |
 | stopped at a worse solution | 12 | 15 | 27 |
 | extreme or degenerate data | 2 | 64 | 66 |
-| **all** | 150 | 227 | 377 |
+| **all** | 150 | 228 | 378 |
 <!-- /reliability:wrong-summary -->
 
 The number shows how closely the versions were examined, not how often a user meets a fault: most were found by reviews
@@ -582,6 +582,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `mauchlyTest` | the differences are the same for every subject | lost digits, rounding | p was 0, NaN or 0.89, depending on the unit (R too) | 1.49.2 | RV454 |
 | `cvGlmnet`, `glmnetPredict` | a probability of exactly 0.5 | argument or setting lost or mixed up | the second class was chosen | 1.49.2 | RV316 |
 | `clm`, `clmm` | the square of a date | lost digits, rounding | the term was dropped without a warning | 1.49.2 | RV313 |
 | `clm`, `polr`, `clmPredict` | covariates far from 0 with a scale model | lost digits, rounding | NaN standard errors, or short of the maximum | 1.49.2 | RV312 |

@@ -14,6 +14,7 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV454 | `mauchlyTest`: measurements whose differences are the same for every subject gave W and p from rounding noise (p = 0, NaN or 0.89 for the same data in other units; R does so too). | medium | ? | 1.49.2 | independent review |
 | RV453 | `confintGlmer` (profile, binomial and poisson): separated data, whose standard errors are about 1e7, gave NaN or a limit with 3 correct digits. | low | ? | 1.49.2 | independent review |
 | RV452 | `ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too). | medium | ? | 1.49.2 | independent review |
 | RV451 | `ICC` with missing ratings and as many ratings as effects: a residual variance of about 1e-9 from rounding in the place of 0, which changed ICC1 and ICC2 in the 5th digit with the unit and between processors. | low | ? | 1.49.2 | independent review |

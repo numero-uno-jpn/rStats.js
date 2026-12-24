@@ -1,0 +1,25 @@
+// data whose residuals are 0 but for rounding: is a scale-free result the same in every unit and order of the rows?
+import * as L from "./new.mjs"; L.setWarningHandler?.(() => {});
+const rng = (s) => () => ((s = (s * 48271) % 2147483647) / 2147483647), r1 = (v) => Math.round(v * 10) / 10;
+const every = (v, p = "") => (/warnings|dataUsage|model$|data$|call|residuals|fitted/.test(p) ? [] : typeof v === "number" ? [[p, v]] : Array.isArray(v) ? v.flatMap((x, i) => every(x, p + "." + i)) : v && typeof v === "object" ? Object.entries(v).flatMap(([j, x]) => every(x, p + "." + j)) : []);
+const free = /p\.?val|pvalue|\bp\b|icc|alpha|omega|eta|statistic|\.f\b|\.t\b|fvalue|tvalue|rsq|\br2\b|i2|h2|\bdf/i;
+const wide = (d) => { const s = [...new Set(d.s)], g = [...new Set(d.g)]; return s.map((a) => g.map((b) => { const i = d.s.findIndex((v, k) => v === a && d.g[k] === b); return i < 0 ? null : d.y[i]; })); };
+const F = {
+  icc: (d) => L.icc(wide(d)), ICC: (d) => L.ICC(wide(d)), cronbachAlpha: (d) => L.cronbachAlpha(wide(d)), friedmanTest: (d) => L.friedmanTest(wide(d)),
+  aov: (d) => L.aovSummary(L.aov("y ~ g + s", d)), aov1: (d) => L.aovSummary(L.aov("y ~ g", d)), Anova: (d) => L.Anova(L.lm("y ~ g + s", d)), lm: (d) => L.summaryLm?.(L.lm("y ~ x", d)) ?? L.lmSummary?.(L.lm("y ~ x", d)) ?? L.summary(L.lm("y ~ x", d)),
+  onewayTest: (d) => L.onewayTest("y ~ g", d), onewayEq: (d) => L.onewayTest("y ~ g", d, { varEqual: true }), leveneTest: (d) => L.leveneTest("y ~ g", d), bartlettTest: (d) => L.bartlettTest("y ~ g", d), flignerTest: (d) => L.flignerTest("y ~ g", d),
+  kruskalTest: (d) => L.kruskalTest("y ~ g", d), TukeyHSD: (d) => L.TukeyHSD(L.aov("y ~ g", d)), etaSquared: (d) => L.etaSquared(L.aov("y ~ g + s", d)), lmer: (d) => { const f = L.lmer("y ~ g + (1 | s)", d); return { icc: f.theta[0] ** 2 / (1 + f.theta[0] ** 2) }; },
+  aovEz: (d) => L.aovEz("s", "y", d, { within: "g" }), tPaired: (d) => { const w = wide(d); return L.tTest(w.map((r) => r[0]), w.map((r) => r[1]), { paired: true }); }, tWelch: (d) => L.tTest(d.y.filter((_, i) => d.g[i] === "a"), d.y.filter((_, i) => d.g[i] === "b")),
+  varTest: (d) => { const w = wide(d); return L.varTest(w.map((r) => r[0]), w.map((r) => r[1])); }, corTest: (d) => L.corTest(d.x, d.y), corRow: (d) => { const w = wide(d); return L.corTest(w.map((r) => r[0]), w.map((r) => r[1])); }, wilcox: (d) => { const w = wide(d); return L.wilcoxTest(w.map((r) => r[0]), w.map((r) => r[1]), { paired: true }); },
+  cohensD: (d) => L.cohensD(d.y.filter((_, i) => d.g[i] === "a"), d.y.filter((_, i) => d.g[i] === "b")), rma: (d) => L.rma(d.y, d.y.map(() => 0.04 * d.u * d.u)), games: (d) => L.gamesHowellTest("y ~ g", d), manova: (d) => L.manovaSummary(L.manova("cbind(y, x) ~ g", d)), shapiro: (d) => L.shapiroTest(d.y), mauchly: (d) => L.mauchlyTest(wide(d)), mcreg: (d) => { const m = L.mcreg(d.x, d.y); return { statistic: every(m).slice(0, 0) }; },
+};
+const make = (k, kind) => { const u = rng(300 + 17 * k); u(); u(); const S = 4 + (k % 4), d = { y: [], g: [], s: [], x: [], u: 1 }, es = Array.from({ length: S }, () => r1(u() * 9)), eg = kind === "within" ? [r1(u() * 3), r1(u() * 3), r1(u() * 3)] : [0.1, 0.4, 1.3]; for (let i = 0; i < S; i++) for (let j = 0; j < 3; j++) { d.y.push(kind === "additive" ? es[i] + eg[j] : kind === "groups" ? eg[j] + 0.1 : kind === "subjects" ? es[i] : 0.1 * (3 * i + j) + 0.7); d.g.push("abc"[j]); d.s.push("s" + i); d.x.push(3 * i + j); } return d; };
+const alt = { "x0.1": [0.1, 0], "x3": [3, 0], "x1/3": [1 / 3, 0], "+0.7": [1, 0.7], "+1000.1": [1, 1000.1], rev: [1, 0, 1] };
+const change = (d, [m, a, rev]) => { let e = { ...d, y: d.y.map((v) => v * m + a), u: m }; if (rev) for (const c of ["y", "g", "s", "x"]) e[c] = [...e[c]].reverse(); return e; };
+const go = (f, d) => { try { return { v: new Map(every(f(d))) }; } catch (e) { return { e: e.message.slice(0, 70) }; } };
+const t0 = performance.now();
+for (const [nm, f] of Object.entries(F)) { let n = 0, bad = 0; const ex = new Map(), usage = new Set();
+  for (const kind of ["additive", "groups", "subjects", "line"]) for (let k = 0; k < 12 && performance.now() - t0 < 60000; k++) { const d = make(k, kind), a = go(f, d); n++; if (a.e) usage.add(a.e);
+    for (const [c, t] of Object.entries(alt)) { const b = go(f, change(d, t)); let why; if (!!a.e !== !!b.e) why = `${a.e ? "error" : "value"}/${b.e ? "error" : "value"}: ${a.e ?? b.e}`; else if (!a.e && c !== "rev") for (const [p, v] of a.v) { if (!free.test(p)) continue; const w = b.v.get(p); if (Number.isNaN(v) && Number.isNaN(w)) continue; if (v === w || (Math.abs(v) > 1e8 && Math.abs(w) > 1e8) || (Math.abs(v) < 1e-8 && Math.abs(w) < 1e-8)) continue; if (!(Math.abs(v - w) <= 1e-5 * Math.max(Math.abs(v), Math.abs(w)))) { why = `${p}: ${v} / ${w}`; break; } }
+      if (why) { bad++; const key = kind + " " + c; if (!ex.has(key)) ex.set(key, why); } } }
+  console.log(nm, n, "違い", bad, usage.size ? "err: " + [...usage].slice(0, 2).join("; ") : ""); for (const [k, v] of [...ex].slice(0, 4)) console.log("    ", k, v.slice(0, 170)); }

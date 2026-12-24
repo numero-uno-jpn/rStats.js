@@ -12378,6 +12378,32 @@
      "result": "NaN、または 3 桁しか正しくない限界"
     }
    }
+  },
+  {
+   "id": "RV454",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`mauchlyTest`: measurements whose differences are the same for every subject gave W and p from rounding noise (p = 0, NaN or 0.89 for the same data in other units; R does so too).",
+   "ja": "測定間の差がどの対象者でも同じデータの `mauchlyTest` で、W と p 値が丸め誤差から計算された (同じデータでも単位により p が 0・NaN・0.89。R も同じ)",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "sameInR": true,
+    "functions": [
+     "mauchlyTest"
+    ],
+    "en": {
+     "when": "the differences are the same for every subject",
+     "result": "p was 0, NaN or 0.89, depending on the unit"
+    },
+    "ja": {
+     "when": "測定間の差がどの対象者でも同じ",
+     "result": "p 値が単位により 0・NaN・0.89 になった"
+    }
+   }
   }
  ]
 }

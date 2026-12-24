@@ -13,10 +13,11 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { levelText } from "../internal/levels.js";
 import { scaleToUnit } from "../internal/summary.js";
 import type { MatrixInput } from "../linalg/matrix.js";
+import { eigen } from "../linalg/eigen.js";
 import { qr } from "../linalg/qr.js";
 import { ddAdd, ddDiv, ddDivNum, ddMul, ddSub, type DD } from "../special/dd.js";
 import { ddLeastSquaresMulti } from "./ddLeastSquares.js";
-import { ddDet, ddTrace, type DDMatrix } from "./ddMatrix.js";
+import { ddDet, ddHi, ddTrace, type DDMatrix } from "./ddMatrix.js";
 import { compareCodePoints, type DataFrame } from "./modelFrame.js";
 import { modelMatrix } from "./modelMatrix.js";
 import { unreported } from "../internal/warnings.js";
@@ -88,6 +89,9 @@ export function mauchlyPValue(W: number, pp: number, n: number): number {
   return p1 + w2 * (p2 - p1);
 }
 
+/** An eigenvalue of the cross-products as a part of the sum of squares of the data: below it, their rounding (1e-14 of a value) */
+const ROUNDING = 1e-28;
+
 /** Columns of a matrix given as rows */
 const columnsOf = (rows: readonly (readonly number[])[], nc: number): number[][] => Array.from({ length: nc }, (_, j) => rows.map((r) => r[j]!));
 
@@ -124,6 +128,8 @@ export function contrastCrossprod(S: DDMatrix, mcols: number[][], xcols: number[
  * @param y One row per subject, one column per measurement.
  *
  * @param options See {@link MauchlyTestOptions}.
+ *
+ * @throws RangeError Where the contrasts are the same for every subject of a group, up to rounding.
  *
  * @example
  * ```ts
@@ -193,7 +199,13 @@ export function mauchlyTest(y: MatrixInput, options: MauchlyTestOptions = {}): M
   // is not defined (W was rounding noise, even negative, and p NaN or 1, as R's); n >= pp also keeps the correction's
   // rho positive
   if (n < pp) throw new RangeError(`too few residual degrees of freedom for the test: ${n} for ${pp} dimension(s)`);
-  const W = sphericityW(U);
+  // Contrasts that are constant over the subjects but for the rounding of the data: W was noise (0, NaN or 0.93 for the
+  // same data in other units, as R's). An eigenvalue at that level is 0: with all of them there is nothing to test, with
+  // some W is 0
+  const noise = ROUNDING * rows.reduce((sum, r) => r.reduce((t, v) => t + v * v, sum), 0);
+  const variances = eigen(ddHi(U), { symmetric: true, onlyValues: true }).values as number[];
+  if (variances.every((v) => v <= noise)) throw new RangeError("the tested contrasts are constant within the groups (up to rounding): sphericity is undefined");
+  const W = variances.some((v) => v <= noise) ? 0 : sphericityW(U);
   // (dataUsage, 1.46.0: the rows with a missing value in y or a missing group are left out)
   const usage = columnsUsage(all.length, { y: all, ...(group === undefined ? {} : { group: group as ArrayLike<number> }) });
   return attachUsage({ statistic: W, statisticName: "W", pValue: mauchlyPValue(W, pp, n), method: "Mauchly's test of sphericity", warnings: [] }, usage);
