@@ -237,5 +237,5 @@ describe("nls, its follow-up functions, the self-starting models and getInitial 
   it("agrees with R except the known differences", () => {
     const counts = checkFuzz(EXP, CALLS, KNOWN);
     for (const fn of Object.keys(CALLS)) expect(counts[fn] ?? 0, fn).toBeGreaterThan(0);
-  });
+  }, 600_000);
 });

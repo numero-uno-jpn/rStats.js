@@ -12353,6 +12353,31 @@
      "result": "決まらない値を返した (今はエラー)"
     }
    }
+  },
+  {
+   "id": "RV453",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`confintGlmer` (profile, binomial and poisson): separated data, whose standard errors are about 1e7, gave NaN or a limit with 3 correct digits.",
+   "ja": "完全に分かれるデータ (標準誤差が 1e7 ほど) の `confintGlmer` (プロファイル、binomial と poisson) で、限界が NaN になるか、3 桁しか正しくなかった",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "confintGlmer"
+    ],
+    "en": {
+     "when": "profile limits, separated data (binomial, poisson)",
+     "result": "NaN, or a limit with 3 correct digits"
+    },
+    "ja": {
+     "when": "プロファイル区間、完全に分かれるデータ (binomial・poisson)",
+     "result": "NaN、または 3 桁しか正しくない限界"
+    }
+   }
   }
  ]
 }

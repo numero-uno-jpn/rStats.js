@@ -77,7 +77,8 @@ Found and not repaired as of 1.49.2. The limits on size and time are in [perform
   too near in 2 of 300 sets; for a few sets NaN with a warning where the limit is infinite.
 - **Fits that the data do not determine, without a warning.** `coxph` with a frailty term that diverges (1 of 2,000 small
   random sets); `rmaMv` with a variance component that the moderators already explain.
-- **Slow in some cases.** `confintGlmer` for poisson with the square-root link (2 minutes in one case), `nlsConfint` of a
+- **Slow in some cases.** `confintGlmer` for poisson with the square-root link (2 minutes in one case) and for data
+  that a predictor separates completely (up to a minute, and some limits are NaN with a warning), `nlsConfint` of a
   curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
   54 s), `rmaMv` with a spatial structure on 300 places (about 14 s).
 - **Numbers near the ends of the double range** (about 1e±300): some functions give NaN, 0 or Infinity
@@ -252,8 +253,8 @@ project's own reviews and checks for the most part, and all repaired in the vers
 | missing values, weight 0 | 27 | 20 | 47 |
 | lost digits, rounding | 31 | 37 | 68 |
 | stopped at a worse solution | 12 | 15 | 27 |
-| extreme or degenerate data | 2 | 63 | 65 |
-| **all** | 150 | 226 | 376 |
+| extreme or degenerate data | 2 | 64 | 66 |
+| **all** | 150 | 227 | 377 |
 <!-- /reliability:wrong-summary -->
 
 The number shows how closely the versions were examined, not how often a user meets a fault: most were found by reviews
@@ -629,6 +630,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `confintGlmer` | profile limits, separated data (binomial, poisson) | extreme or degenerate data | NaN, or a limit with 3 correct digits | 1.49.2 | RV453 |
 | `simulateLmer` | weights of new data | argument or setting lost or mixed up | ignored | 1.49.2 | RV335 |
 | `lmerContest`, `lmerAnova` | coefficients in very different units | lost digits, rounding | one degree of freedom too few (R too) | 1.49.2 | RV332 |
 | `ranova`, `lmerStep` | `scale()`, `poly()` with missing values | missing values, weight 0 | models computed from different rows were compared | 1.49.2 | RV331 |

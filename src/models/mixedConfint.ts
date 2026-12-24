@@ -1,4 +1,5 @@
 // Wald and likelihood-profile confidence intervals for mixed-model fits.
+import { maxOf, minOf } from "../internal/extremes.js";
 import { qnorm } from "../distributions/normal.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
@@ -595,7 +596,15 @@ export function confintGlmer(fit: GlmerResult, options: MixedConfintOptions = {}
     ? selectedFull
     : selectedFull.filter((i) => i !== sigmaAt).map((i) => (i > sigmaAt ? i - 1 : i));
   const parameterScales = set.parameters.map((p) => {
-    if (p.kind === "beta") return fit.coefTable.stdError[p.beta!]!;
+    if (p.kind === "beta") {
+      // (separated data: a standard error such as 2e7 is no unit of the search, whose first points were all far outside
+      // what can be fitted, 4 s each, and whose limit had only 2e-10 of it as precision: 0.9743 for 0.97473. A change of
+      // 100 in the linear predictor of these families is beyond every mean that data can tell from the boundary)
+      const se = fit.coefTable.stdError[p.beta!]!;
+      if (hasDispersion) return se;
+      const column = s.x.map((row) => row[p.beta!]!), low = minOf(column), high = maxOf(column);
+      return Math.min(se, 100 / (high > low ? high - low : Math.abs(high)));
+    }
     if (p.kind === "sd") return p.value > 1e-6 * sizeOf(s, p.term!, p.row!, 1) ? p.value : sizeOf(s, p.term!, p.row!, 1);
     return 1;
   });

@@ -145,6 +145,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `simulateGlmer`, `bootMerGlmer`, `confintGlmer` (bootstrap): prior weights were ignored for Gamma and gaussian.
 - `bootMerLmer`, `bootMerGlmer`: a row of weight 0 failed per-row statistics in every replicate.
 - `confintLmer`, `confintGlmer` (profile): limits too narrow at a fitted correlation of ±1.
+- `confintGlmer` (profile, binomial and poisson): separated data, whose standard errors are about 1e7, gave NaN, or a limit with 3 correct digits.
 - `lmerSummary` and the other functions with Satterthwaite's degrees of freedom: wrong, NaN or an error for a response near 1e-80 and below.
 - `ranova`, `lmerStep`: p-values of 1 or 0 near 1e-170 and 1e155, the linear model's log-likelihood being NaN or -Inf.
 - `lmerStep`: the returned model lost `naAction` and the data.
