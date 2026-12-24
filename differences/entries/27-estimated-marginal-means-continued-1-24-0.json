@@ -691,6 +691,57 @@
       ]
     },
     {
+      "id": "D1703",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.49.3",
+      "text": {
+        "en": "- **An unknown `crossAdjust`** (`emmSummary`, `emmConfint`, `emmTest`; 1.49.3) is a RangeError, also where it adjusts nothing (intervals only, one group, a joint test). emmeans 2.0.4 takes it as no adjustment: with a message where p values would be adjusted, elsewhere without one. As in emmeans, `crossAdjust` changes p values only, never the confidence intervals.",
+        "ja": "- **知らない `crossAdjust`** (`emmSummary`、`emmConfint`、`emmTest`、1.49.3) は RangeError です。何も調整しない場合 (区間だけ、群が 1 つ、同時検定) も同じです。emmeans 2.0.4 は調整なしとして扱い、p 値を調整するはずの場合はメッセージを出し、ほかの場合は何も出しません。`crossAdjust` が変えるのは emmeans と同じく p 値だけで、信頼区間は変わりません。"
+      },
+      "functions": [
+        "emmConfint",
+        "emmSummary",
+        "emmTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-25"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
+        "topic:p-values",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1560",
       "kind": "item",
       "section": {

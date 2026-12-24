@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (183)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (417)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (255)
-- [意図的な違い](#design-choice) (703)
+- [意図的な違い](#design-choice) (704)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (39)
@@ -2017,6 +2017,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1632 | 1.49.2 | 重み 0 の行と格子の平均 | (`emmeans`・`refGrid` とそれを使う関数、1.49.2): 格子が共変量を固定する平均、`offset` の引数の平均、`counterfactuals` (D1046) の平均には重み 0 の行を入れないので、その行を除いたデータと同じ結果になります。R の参照格子はこの行も数えます。 | R: emmeans |
 | D1633 | 1.49.2 | 順序モデルの `offset` | (`clm`・`clmm`・`polr` の `refGrid`・`emmeans`・`emmipData`、1.49.2): 確率のモード (D1549) 以外では、eta = theta − x beta − o のモデルの offset o を置き換えます。offset の変数を `at` で指定したときと同じです。"linear.predictor" のモードで emmeans は theta − x beta に足し (`at` では −1.66 になる所が 2.34)、"latent" のモードでは止まります。 | 混合モデル, 描画用のデータ, 回帰; R: emmeans, ordinal |
 | D1634 | 1.49.2 | 複数の組をまとめた Tukey の補正 | (`by: null` の `emmSummary`・`emmConfint`、1.49.2): 族が複数の対比較の組にまたがるとき、R と同じく注記つきで "sidak" に替えます。`by` を上書きしても各族が 1 つの組に収まるときは "tukey" のままです。R はそこでも替えます。 |  |
+| D1703 | 1.49.3 | 知らない `crossAdjust` | (`emmSummary`、`emmConfint`、`emmTest`、1.49.3) は RangeError です。何も調整しない場合 (区間だけ、群が 1 つ、同時検定) も同じです。emmeans 2.0.4 は調整なしとして扱い、p 値を調整するはずの場合はメッセージを出し、ほかの場合は何も出しません。`crossAdjust` が変えるのは emmeans と同じく p 値だけで、信頼区間は変わりません。 | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 

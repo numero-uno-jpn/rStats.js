@@ -46,7 +46,8 @@ export interface PAdjustOptions {
 
 const METHODS: PAdjustMethod[] = ["holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none"];
 
-function matchMethod(m: string): PAdjustMethod {
+/** The method a name or its unambiguous abbreviation stands for; an error for any other (also for emmeans' crossAdjust) */
+export function matchMethod(m: string): PAdjustMethod {
   if ((METHODS as string[]).includes(m)) return m as PAdjustMethod;
   const hit = METHODS.filter((v) => v.startsWith(m));
   if (m.length === 0 || hit.length !== 1) throw new RangeError(`invalid method "${m}"`);

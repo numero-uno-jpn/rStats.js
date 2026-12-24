@@ -6,7 +6,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
-import { pAdjust } from "../htest/pAdjust.js";
+import { matchMethod, pAdjust } from "../htest/pAdjust.js";
 import { pf1, qf1 } from "../distributions/f.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { equicorrelatedExceedance, equicorrelatedQuantile, mvtProbability, mvtQuantile } from "../distributions/mvt.js";
@@ -1100,7 +1100,10 @@ export interface EmmSummaryOptions {
   delta?: number;
   /** A fixed df for every row (Infinity for asymptotic results). */
   df?: number;
-  /** An adjustment across `by` groups of equal size: one of pAdjust's methods or "sidak". */
+  /**
+   * An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or "sidak". Confidence
+   * intervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.
+   */
   crossAdjust?: string;
   /**
    * Adjust back-transformed estimates (`type: "response"`) for bias (R's `bias.adjust`): h(η) + h''(η) σ²/2 with h
@@ -1140,6 +1143,20 @@ function sideOf(side: EmmSummaryOptions["side"]): -1 | 0 | 1 {
   if (side === -1 || side === "<" || side === "-" || side === "left" || side === "nonsuperiority") return -1;
   if (side === 1 || side === ">" || side === "+" || side === "right" || side === "noninferiority") return 1;
   throw new RangeError(`invalid 'side': ${String(side)}`);
+}
+
+/**
+ * An unknown crossAdjust is an error also where no p value is adjusted (intervals only, one group, a joint test): it was
+ * accepted there without a message (1.49.3)
+ */
+function checkCrossAdjust(fn: string, method: string | undefined): void {
+  if (method === undefined || method === "sidak") return;
+  if (typeof method !== "string") throw new TypeError(`${fn}: 'crossAdjust' must be a string`);
+  try {
+    matchMethod(method);
+  } catch {
+    throw new RangeError(`${fn}: unknown cross-group adjustment '${method}'`);
+  }
 }
 
 /**
@@ -1315,6 +1332,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const level = options.level ?? grid.level;
   if (!(level > 0 && level < 1)) throw new RangeError(`${fn}: 'level' must be between 0 and 1`);
   const side = sideOf(options.side);
+  checkCrossAdjust(fn, options.crossAdjust);
   if (options.delta !== undefined && (typeof options.delta !== "number" || Number.isNaN(options.delta) || options.delta === -Infinity)) throw new RangeError(`${fn}: 'delta' must be a single number`);
   // (R takes a negative delta as |delta|, log124 1.7)
   const delta = Math.abs(options.delta ?? 0);
@@ -1695,6 +1713,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   options = naOptions(options, ["null", "sigma"]); // generated: na-normalize.mjs
   const { joint, ...rest } = options;
   if (joint !== true) return inheritUsage(reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid), [grid]);
+  checkCrossAdjust("emmTest", options.crossAdjust);
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const groups = familyGroups(grid, by, options.by !== undefined);
   // (a group with non-estimable rows is tested on its estimable part, note "e", as emmeans' test(joint = TRUE) and
