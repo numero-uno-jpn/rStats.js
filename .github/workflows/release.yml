@@ -8,7 +8,8 @@ name: Release
 # very commit (Node 22 and 24). To save Actions minutes the "CI result" step looks that run up and skips the typecheck
 # and the tests when both Node jobs of the CI run for the tagged commit succeeded. If there is no such run (CI skipped
 # the commit through its paths-ignore, the tag points to a commit CI never saw) or one failed or is still running,
-# the tests run here as before. The tag-matches-package.json check and the build always run.
+# the tests run here as before, unless the commit's message names a commit with the same code whose full CI run
+# succeeded ("CI-Passed: <commit>", 1.49.2: no second wait for the same tests). The tag-matches-package.json check and the build always run.
 # It then stages the version on npm through npm's trusted publishing (OIDC, no token): the package's
 # settings on npmjs.com name this repository and this workflow file as its trusted publisher, allowed
 # only to stage. The version goes public when a maintainer approves it (with two-factor authentication).
@@ -41,6 +42,19 @@ jobs:
           ok=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
             --jq '[.check_runs[] | select(.name | test("^test \\(")) | select(.conclusion == "success")] | length' || echo 0)
           echo "Successful CI test jobs for $GITHUB_SHA: $ok"
+          # The same code already passed elsewhere: a line "CI-Passed: <commit>" in the message of the tagged commit names a
+          # commit whose full run ("Run workflow" with "full") succeeded. It counts only if nothing that makes the
+          # package differs between the two; otherwise the tests run here as before.
+          passed=$(git log -1 --format=%B | sed -n 's/^CI-Passed: *\([0-9a-f]\{40\}\)$/\1/p' | tail -1)
+          if [ "$ok" -lt 2 ] && [ -n "$passed" ] && git fetch -q --depth=1 origin "$passed"; then
+            if git diff --quiet "$passed" HEAD -- src spec scripts package.json package-lock.json 'tsconfig*.json'; then
+              ok=$(gh api "repos/$GITHUB_REPOSITORY/commits/$passed/check-runs?per_page=100" \
+                --jq '[.check_runs[] | select(.name | test("^test \\(")) | select(.conclusion == "success")] | length' || echo 0)
+              echo "The same code as $passed; its successful CI test jobs: $ok"
+            else
+              echo "The code differs from $passed: its CI result does not count"
+            fi
+          fi
           if [ "$ok" -ge 2 ]; then echo "skip_tests=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.ci.outputs.skip_tests != 'true'
         run: npm run typecheck
