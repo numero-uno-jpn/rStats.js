@@ -6460,6 +6460,26 @@
    "area": "general",
    "en": "A matrix whose first row is `null` was read as a vector, and `mean` was one last digit off where huge values cancel beside tiny ones.",
    "ja": "最初の行が `null` の行列がベクトルと読まれた。大きな値が打ち消し合い小さな値が残るとき、`mean` が最後の桁 1 つ分ずれた"
+  },
+  {
+   "id": "RV451",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`ICC` with missing ratings and as many ratings as effects: a residual variance of about 1e-9 from rounding in the place of 0, which changed ICC1 and ICC2 in the 5th digit with the unit and between processors.",
+   "ja": "欠測があり、評価の数が効果の数と同じ `ICC` で、0 であるべき残差の分散が丸めにより 1e-9 ほどになり、ICC1 と ICC2 の 5 桁目が単位や機械で変わった"
+  },
+  {
+   "id": "RV452",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too).",
+   "ja": "欠測があり、評価が 2 つ以上ある対象者がいない `ICC` で、答えが決まらないのに値を返した (単位により 0.65〜1。psych も止まる)"
   }
  ]
 }

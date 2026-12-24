@@ -197,6 +197,8 @@ when known.
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV452 | `ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too). | medium | ? | 1.49.2 | independent review |
+| RV451 | `ICC` with missing ratings and as many ratings as effects: a residual variance of about 1e-9 from rounding in the place of 0, which changed ICC1 and ICC2 in the 5th digit with the unit and between processors. | low | ? | 1.49.2 | independent review |
 | RV450 | A matrix whose first row is `null` was read as a vector, and `mean` was one last digit off where huge values cancel beside tiny ones. | low | ? | 1.49.2 | independent review |
 | RV449 | `clogit` (exact) gave NaN and a wrong Wald statistic without a warning for separated data with a product of a covariate far from 0. | low | ? | 1.49.2 | independent review |
 | RV448 | `frdAllPairsConoverTest`, `frdManyOneNemenyiTest`, `pageTest` refused labels in a typed array. | low | ? | 1.49.2 | independent review |

@@ -60,6 +60,7 @@ Wrong input that used to give a number (or an unclear failure).
 
 #### Tests, power and ROC
 
+- `ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too).
 - `ksTest`, `tTest`, `wilcoxTest`, `ansariTest`: a string `y` such as `"pnorm"` gave a result.
 - `epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`: a true difference on the side of the null gave a finite sample size (power near 1).
 - `powerEpiInt`, `ssizeEpiInt`: probabilities that do not sum to 1. `pwrChisqTest`: no sample size can be determined for `w` 0.
@@ -256,6 +257,7 @@ Wrong input that used to give a number (or an unclear failure).
 
 #### Hypothesis tests, agreement and effect sizes
 
+- `ICC` with missing ratings and as many ratings as effects: a residual variance of about 1e-9 from rounding in the place of 0, which changed ICC1 and ICC2 in the 5th digit with the unit and between processors.
 - `wilcoxTest`, `pairwiseWilcoxTest`, `wilcoxTOST`, `flignerTest`, `quadeTest`, `ansariTest`: differences, deviations and ranges of decimals that are equal up to rounding were not ties, so that p changed with the unit of the data (paired `wilcoxTest`: 0.0391 in tenths, 0.0313 in whole numbers; R does so).
 - `tTOST`, `tsumTOST`: the interval of Glass's delta left out its own estimate for unequal standard deviations, and the paired one ignored the correlation of the pairs (as TOSTER).
 - `bootTTOST`: studentized limits of 1e13 for data with decimals, and limits that depended on the unit where a resample is constant; resamples with the observed statistic were counted by rounding.

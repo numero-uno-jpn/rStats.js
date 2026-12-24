@@ -525,9 +525,9 @@
     "ja": "{@link ICCResult} を参照してください。"
   },
   "ICC#@throws": {
-    "hash": "2564f30b3fe1",
-    "en": "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\n  false`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\n  or a level out of range.",
-    "ja": "x が数値の行列でないときは TypeError、次の場合は RangeError です。無限大の評定、`lmer:\n  false` での欠測した評定、(評定のある) 被験者または評定者が 2 未満、評定がすべて等しい場合、または各被験者で同一の評定の場合、\n  または水準が範囲外の場合です。"
+    "hash": "42cee1c2be2f",
+    "en": "TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:\n  false`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,\n  no subject with two ratings, or a level out of range.",
+    "ja": "x が数値の行列でないときは TypeError、次の場合は RangeError です。無限大の評定、`lmer:\n  false` での欠測した評定、(評定のある) 被験者または評定者が 2 未満、評定がすべて等しい場合、または各被験者で同一の評定の場合、\n  評定が 2 つ以上ある被験者がいない場合、または水準が範囲外の場合です。"
   },
   "ICC#summary": {
     "hash": "492d1beeb1b0",

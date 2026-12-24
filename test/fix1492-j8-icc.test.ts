@@ -117,4 +117,18 @@ describe("ICC with missing ratings and a residual variance of 0 (H5-13)", () => 
     a.forEach((v, i) => expect(b[i]! * 100).toBeCloseTo(v, 6));
     expect(ICC(y).results[2]!.F).toBe(ICC(y.map((v) => v.map((u) => u / 10 + 7))).results[2]!.F);
   });
+  it("as many ratings as effects: no residual variance of 1e-9 from rounding (it differed between processors)", () => {
+    for (const y of [[[N, N, 29], [33, N, N], [39, 30, N], [72, N, 63]], [[42, N], [N, 45], [N, 49], [48, 58], [26, N]], [[56, N], [62, 62], [48, N], [N, 20], [12, N]]]) {
+      const a = ICC(y).results.map((v) => v.ICC);
+      for (const u of [(v: number) => v / 10 + 7, (v: number) => v * 3, (v: number) => v / 7]) {
+        const b = ICC(y.map((r) => r.map(u))).results;
+        b.forEach((v, i) => expect(v.ICC).toBeCloseTo(a[i]!, 6));
+        // (Infinity but where the raters agree: the least residual variance above the rounding)
+        expect(b[2]!.F).toBeGreaterThan(1e9);
+      }
+    }
+  });
+  it("no subject with two ratings is an error, as in psych: the value depended on the unit", () => {
+    expect(() => ICC([[24, N], [N, 30], [26, N], [58, N], [26, N]])).toThrow("no subject has two ratings");
+  });
 });

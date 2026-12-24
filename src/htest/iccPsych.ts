@@ -396,6 +396,9 @@ function remlCrossed(
     let cz = 0;
     for (let i = 0; i < m; i++) cz += w[i]! * w[i]!;
     const r2 = syy - bAb - cz;
+    // (all rounding: the limit of a residual variance of 0, {@link remlAdditive}; it can be 0 or negative on one
+    // processor and not on another)
+    if (!(r2 > 8 * N * Number.EPSILON * syy)) return { crit: Infinity, r2: NaN };
     const logRX = 2 * Math.log(M[k * m + k]!);
     return { crit: logA + logL + logRX + (N - 1) * (1 + Math.log((2 * Math.PI * r2) / (N - 1))), r2 };
   };
@@ -476,8 +479,11 @@ function remlCrossed(
   }
   const { crit: value, r2 } = crit(t[0]!, t[1]!);
   const residual = r2 / (N - 1);
-  // as many ratings as effects: the criterion is bounded, with its limit for a residual variance of 0
-  if (additive !== undefined && additive.crit <= value + 1e-7) return { ...additive, residual: 0 };
+  // as many ratings as effects: the criterion is bounded, with its limit for a residual variance of 0. Next to that
+  // limit r2 is a difference of sums near syy, whose rounding (it differs between processors) moves the criterion by
+  // about N eps syy / r2: a value below the limit by no more than that is the limit
+  const rounding = Number.isNaN(r2) ? Infinity : (8 * N * Number.EPSILON * syy) / r2;
+  if (additive !== undefined && additive.crit <= value + Math.max(1e-7, rounding)) return { ...additive, residual: 0 };
   return { subject: t[0]! * t[0]! * residual, rater: t[1]! * t[1]! * residual, residual, crit: value };
 }
 
@@ -512,7 +518,7 @@ function remlCrossed(
  * @returns See {@link ICCResult}.
  * @throws TypeError if x is not a matrix of numbers; RangeError for infinite ratings, missing ratings with `lmer:
  *   false`, fewer than 2 subjects or raters (with ratings), ratings that are all equal or identical for every subject,
- *   or a level out of range.
+ *   no subject with two ratings, or a level out of range.
  *
  * @example
  * ```ts
@@ -577,6 +583,8 @@ export function ICC(x: readonly (readonly number[])[], options: ICCOptions = {})
     const raters = new Set(cells.map((c) => c.j)).size;
     if (subjects < 2 || raters < 2 || cells.length < 3) throw new RangeError("at least 2 subjects and 2 raters with ratings are needed");
     if (cells.every((c) => c.y === cells[0]!.y)) throw new RangeError("all ratings are equal");
+    // (the variances of the subjects and of the residual are then one: any split of their sum has the same likelihood)
+    if (cells.length === subjects) throw new RangeError("no subject has two ratings: the coefficients are undefined");
     const v = remlCrossed(cells, n, k, sc.reduce((m, r) => r.reduce((u, w) => Math.max(u, Math.abs(w)), m), 0));
     if (v.subject === 0 && v.residual === 0) throw new RangeError("every subject has the same ratings: the coefficients are undefined");
     // the mean squares as psych forms them from the components, in units 2^(2 kx)
