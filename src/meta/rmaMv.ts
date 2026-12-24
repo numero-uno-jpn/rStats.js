@@ -2116,8 +2116,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   };
   for (const st of combos) {
     try {
-        // (in a refit a few steps are enough where the searches below go on from the best; beside a range that grows without end the
-      // scoring only creeps) where the searches below go on from the best)
+      // (in a refit a few steps are enough where the searches below go on from the best; beside a range that grows without end
+      // the scoring only creeps)
       const o = ascend(possible(st), wide && (spatialAt.length > 0 || smoothly) ? Math.min(25, maxiter) : Math.min(spatialAt.length > 0 ? 100 : Infinity, maxiter));
       if (wide && st === combos[first.length]) near.push(o.theta);
       // (in a refit those of every fit after the points nearby: only for a higher maximum)
