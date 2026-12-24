@@ -183,7 +183,7 @@
             }
           }
         ],
-        "tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): { statistic: number; parameter: number; pValue: number; warnings: string[]; alternative?: \"less\" | \"greater\"; dataUsage?: DataUsage; }",
+        "tsSignature": "(e1: readonly number[], e2: readonly number[], options?: DmTestOptions): { statistic: number; parameter: number; pValue: number; warnings: string[]; alternative?: \"greater\" | \"less\"; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -257,6 +257,20 @@
         "tsType": "string[]",
         "description": "R's warnings, each once, in R's order (an empty array when there are none).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "alternative",
+        "type": "string",
+        "tsType": "\"greater\" | \"less\"",
+        "description": "The alternative, when a one-sided one was asked.",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -702,6 +716,8 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/glm1443-timeseries2.test.ts",

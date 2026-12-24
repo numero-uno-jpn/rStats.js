@@ -1436,6 +1436,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-lmer-null-options.test.ts",
+      "test/fix1492-q7-estimable.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-mixed-post.test.ts",
       "test/glmerAnova.test.ts",

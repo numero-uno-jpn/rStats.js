@@ -376,6 +376,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
       "test/forecastSimple.test.ts",
       "test/options134.test.ts"
     ],

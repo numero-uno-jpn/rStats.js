@@ -455,6 +455,23 @@
         }
       },
       {
+        "id": "models.emmeans.tukey-changed-to-sidak",
+        "when": "(pending)",
+        "message": "Note: adjust = \"tukey\" was changed to \"sidak\"\nbecause \"tukey\" is only appropriate for one set of pairwise comparisons",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.warning.prefixed",
         "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",
@@ -677,6 +694,8 @@
       "test/fix1492-format-results.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/format-w147.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",

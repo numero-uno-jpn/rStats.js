@@ -484,6 +484,7 @@
       "test/cmdscale.test.ts",
       "test/dist.test.ts",
       "test/fix1492-mv-review.test.ts",
+      "test/fix1492-p7-multivariate.test.ts",
       "test/fuzz1351-multivariate-basic.test.ts",
       "test/hclust.test.ts",
       "test/isoMDS.test.ts"

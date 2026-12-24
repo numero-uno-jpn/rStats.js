@@ -167,7 +167,7 @@
     ]
   },
   "semantics": {
-    "summary": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.",
+    "summary": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.\n\nA profile limit is infinite where the profile levels off below the level (a warning says so), and `NaN` with a warning\nwhere the coefficient has no finite estimate or the maximum with it held could not be found. Where the profile jumps past\nthe level (with a scale model, for example at a slope of 0), the limit is the place of the jump, with a warning.\nWith the cauchit link or a scale model the likelihood can have several maxima with the coefficient held: the profile is\nthat of the highest one found from several starts. In very small samples with a scale model a higher one can be missed.",
     "details": [
       "With method \"profile\" (the default) the limits are the exact values of the signed root of the likelihood-ratio statistic for the location and scale coefficients; scale coefficients are named sca.<name> in the result.",
       "With method \"wald\" the intervals cover all coefficients.",
@@ -774,6 +774,104 @@
         }
       },
       {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.degenerate-hessian",
+        "when": "the Hessian has negative eigenvalues at the estimate, indicating non-convergence",
+        "message": "Model failed to converge: degenerate Hessian with negative eigenvalues",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.gradient-nonconvergence",
+        "when": "the optimizer stops with a gradient larger than the tolerance",
+        "message": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.intercept-assumed",
+        "when": "the formula has no intercept, so one is assumed for the ordinal model",
+        "message": "an intercept is needed and assumed in 'formula'",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.iteration-limit-warning",
+        "when": "the optimizer stops because the iteration limit is reached",
+        "message": "(-1) {message}\nIn addition: iteration limit reached",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.iteration-warning",
+        "when": "the optimizer reports a non-converged fit with an error code",
+        "message": "(-1) {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.non-increasing-thresholds",
+        "when": "the estimated thresholds are not strictly increasing so the fit is invalid",
+        "message": "Not all thresholds are increasing: fit is invalid",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.clm.profile-lower-limit",
         "when": "the profile likelihood does not reach the lower limit of a confidence interval",
         "message": "the profile of {term} does not reach the lower limit",
@@ -788,9 +886,302 @@
         }
       },
       {
+        "id": "models.clm.profile-lower-limit-jump",
+        "when": "(pending)",
+        "message": "the profile of {term} jumps at the lower limit",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clm.profile-lower-limit-not-followed",
+        "when": "(pending)",
+        "message": "the profile of {term} could not be followed to the lower limit",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.clm.profile-upper-limit",
         "when": "the profile likelihood does not reach the upper limit of a confidence interval",
         "message": "the profile of {term} does not reach the upper limit",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.profile-upper-limit-jump",
+        "when": "(pending)",
+        "message": "the profile of {term} jumps at the upper limit",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clm.profile-upper-limit-not-followed",
+        "when": "(pending)",
+        "message": "the profile of {term} could not be followed to the upper limit",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clm.scale-origin-out-of-range",
+        "when": "(pending)",
+        "message": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clm.singular-hessian",
+        "when": "the Hessian is numerically singular so parameters are not uniquely determined",
+        "message": "(1) Hessian is numerically singular: parameters are not uniquely determined",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.singular-hessian-relative-not-met",
+        "when": "the Hessian is singular and the absolute criterion holds but the relative criterion does not",
+        "message": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clmm.design-rank-deficient",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping {count} coefs",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clmm.design-rank-deficient-one",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping 1 coef",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.design.duplicate-column-name",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later one is called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.design.duplicate-column-names",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later ones are called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
         "evidence": [
           "static"
         ],
@@ -997,6 +1388,15 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-m2-clm-scale.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
+      "test/fix1492-q11-clm-profile.test.ts",
+      "test/fix1492-q17-clm.test.ts",
+      "test/fix1492-q21-clm.test.ts",
+      "test/fix1492-q3-profile.test.ts",
+      "test/fix1492-r10-clmconfint.test.ts",
+      "test/fix1492-r2-clm.test.ts",
+      "test/fix1492-r7-clmconfint.test.ts",
       "test/fix1492-review-cat.test.ts",
       "test/guide03.test.ts",
       "test/ordinal125.test.ts",

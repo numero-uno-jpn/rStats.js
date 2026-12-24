@@ -844,6 +844,7 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/debug144-survival.test.ts",
+      "test/fix1492-p4-blank.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/guide04.test.ts",
       "test/levels1451.test.ts",

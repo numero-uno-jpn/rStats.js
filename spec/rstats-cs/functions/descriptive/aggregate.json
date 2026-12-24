@@ -669,6 +669,8 @@
   "verification": {
     "tests": [
       "test/argumentErrorTypes.test.ts",
+      "test/fix1492-m1-formula.test.ts",
+      "test/fix1492-review-plot.test.ts",
       "test/formatData.test.ts",
       "test/fuzz1351-descriptive-tables.test.ts",
       "test/grouping.test.ts",

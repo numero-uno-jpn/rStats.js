@@ -952,6 +952,7 @@
     "tests": [
       "test/degenerate134c-htest2.test.ts",
       "test/fix1492-j8-power.test.ts",
+      "test/fix1492-p7-power.test.ts",
       "test/fix1492-review-tests.test.ts",
       "test/format.test.ts",
       "test/formatDataUsage146.test.ts",

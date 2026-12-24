@@ -109,6 +109,11 @@
     "en": "Result of {@link glhtDunnett}.",
     "ja": "{@link glhtDunnett} の結果。"
   },
+  "GlhtDunnettResult.alternative#summary": {
+    "hash": "43dbbd9daf21",
+    "en": "The alternative, when a one-sided one was asked.",
+    "ja": ""
+  },
   "GlhtDunnettResult.df#summary": {
     "hash": "55f87671ef3c",
     "en": "Residual degrees of freedom, N - k.",
@@ -240,9 +245,10 @@
     "ja": "PMCMRplus の検定の結果 (R の `PMCMR` オブジェクト)。"
   },
   "PMCMRResult.alternative#summary": {
-    "hash": "062abc0dd375",
-    "en": "The alternative of the many-to-one tests added in 1.28.0.",
-    "ja": "1.28.0 で追加された多対一の検定の対立仮説です。"
+    "hash": "6d3fc5e1de40",
+    "en": "The alternative of a many-to-one test; dunnettTest, kwManyOneDunnTest and manyOneUTest give it only for a one-sided one.",
+    "ja": "1.28.0 で追加された多対一の検定の対立仮説です。",
+    "stale": true
   },
   "PMCMRResult.colNames#summary": {
     "hash": "c06179ab4a9f",
@@ -323,6 +329,11 @@
     "hash": "40ceda3cb467",
     "en": "Result of the pairwise comparisons (R's `pairwise.htest`).",
     "ja": "ペアごとの比較の結果 (R の `pairwise.htest`)。"
+  },
+  "PairwiseResult.alternative#summary": {
+    "hash": "43dbbd9daf21",
+    "en": "The alternative, when a one-sided one was asked.",
+    "ja": ""
   },
   "PairwiseResult.colNames#summary": {
     "hash": "4ee703cfb4b0",
@@ -1060,9 +1071,10 @@
     "ja": "群ごとの成功数です。"
   },
   "pairwisePropTest#summary": {
-    "hash": "ff4c114b551c",
-    "en": "Pairwise two-group tests of equal proportions, with adjusted p-values. Equivalent to R's `pairwise.prop.test()`.",
-    "ja": "調整済みの p 値を用いた、比率が等しいかどうかのペアごとの 2 群比較です。R の `pairwise.prop.test()` と同等です。"
+    "hash": "30eb4e84d72a",
+    "en": "Pairwise two-group tests of equal proportions, with adjusted p-values. Equivalent to R's `pairwise.prop.test()`. A pair\nwith no success, or no failure, in either group has the p-value `NaN`, as in R, with a warning.",
+    "ja": "調整済みの p 値を用いた、比率が等しいかどうかのペアごとの 2 群比較です。R の `pairwise.prop.test()` と同等です。",
+    "stale": true
   },
   "pairwiseTTest#@example": {
     "hash": "f2167be5edf2",
@@ -1185,9 +1197,10 @@
     "ja": "反応値です (欠測値は除かれます)。"
   },
   "shirleyWilliamsTest#summary": {
-    "hash": "35651ae51021",
-    "en": "Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by\nWilliams (1986). Equivalent to `PMCMRplus::shirleyWilliamsTest()` in R. With `method` `\"look-up\"` (default) the\nstatistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose\nqnorm(0.95)); with `\"boot\"` (implied by the default two-sided alternative, with R's message) the p-values come from\n`nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being\nthe two-sided normal one.",
-    "ja": "Williams の傾向検定のノンパラメトリックな版である Shirley の検定です。Williams (1986) が勧める、用量ごとの順位の付け直しを行います。R の `PMCMRplus::shirleyWilliamsTest()` と同等です。`method` が `\"look-up\"` (既定) の場合、統計量は、自由度を無限大とした Williams の臨界値と比べます (n₀/n_i で補正し、最初の用量は qnorm(0.95))。`\"boot\"` の場合 (既定の両側の対立仮説から導かれ、R のメッセージが出ます) は、p 値を、R の乱数ストリームを用いたすべてのデータの `nperm` 回の順列から求めます (`setSeed` で R と同じ値になります)。最初の用量は両側の正規分布によります。"
+    "hash": "43e0d5f206c8",
+    "en": "Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by\nWilliams (1986). Equivalent to `PMCMRplus::shirleyWilliamsTest()` in R. With `method` `\"look-up\"` (default) the\nstatistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose\nqnorm(0.95)); with `\"boot\"` (implied by the default two-sided alternative, with R's message) the p-values come from\n`nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being\nthe two-sided normal one. Permutations whose statistic equals the observed one up to rounding count.\n\nThe two-sided statistic is the larger of the statistics of an increasing and of a decreasing trend, the latter with a\nminus sign, in the data and in every permutation, so that `x` and `-x` have the same p-values. PMCMRplus takes the\nstatistic of an increasing trend whatever the direction: its p-values change with the sign of the data, and its values\ndiffer from these where the trend decreases or is not monotone. All values equal: NaN.",
+    "ja": "Williams の傾向検定のノンパラメトリックな版である Shirley の検定です。Williams (1986) が勧める、用量ごとの順位の付け直しを行います。R の `PMCMRplus::shirleyWilliamsTest()` と同等です。`method` が `\"look-up\"` (既定) の場合、統計量は、自由度を無限大とした Williams の臨界値と比べます (n₀/n_i で補正し、最初の用量は qnorm(0.95))。`\"boot\"` の場合 (既定の両側の対立仮説から導かれ、R のメッセージが出ます) は、p 値を、R の乱数ストリームを用いたすべてのデータの `nperm` 回の順列から求めます (`setSeed` で R と同じ値になります)。最初の用量は両側の正規分布によります。",
+    "stale": true
   },
   "tamhaneT2Test#@param g": {
     "hash": "fc2672d87677",

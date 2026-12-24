@@ -566,6 +566,7 @@
       "test/degenerate134c-htest2.test.ts",
       "test/fix1492-htest-roc.test.ts",
       "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-p7-tests.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/guide06.test.ts",
       "test/tests128.test.ts",

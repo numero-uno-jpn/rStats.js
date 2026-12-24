@@ -267,6 +267,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-review-linalg.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/issue20.test.ts",
       "test/review49.test.ts",

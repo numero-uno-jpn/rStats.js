@@ -513,7 +513,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "number | readonly (null | number)[]",
-                "description": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances).",
+                "description": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances). Values that no\ncorrelation matrix of the structure has, whatever the ones not fixed are, are an error; those of a singular fit\nrounded to 2 decimals or more are accepted, multiplied by the largest factor below 1 with which they are possible (a\nwarning where that changes more than the 4th decimal). A correlation of two levels that never occur together\nmay have any value.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -662,7 +662,7 @@
     ]
   },
   "semantics": {
-    "summary": "Multilevel and multivariate meta-analysis (linear mixed models with known sampling covariances). Equivalent to\n`metafor::rma.mv()` in R. The random effects are `~ 1 | id` terms (also nested, `~ 1 | a/b`) with variances\nsigma^2, optionally with a known correlation matrix of the levels (`R`: a phylogeny), and up to two `~ inner | outer`\nterms with a structure of variances tau^2 (gamma^2) and correlations rho (phi): of a factor (CS, HCS, UN, ID, DIAG,\nAR, HAR), of continuous times (CAR), spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, with the range rho) or random\nslopes (GEN). The components are estimated by REML or ML to the optimum (a spatial range from several starts); any\ncan be fixed.",
+    "summary": "Multilevel and multivariate meta-analysis (linear mixed models with known sampling covariances). Equivalent to\n`metafor::rma.mv()` in R. The random effects are `~ 1 | id` terms (also nested, `~ 1 | a/b`) with variances\nsigma^2, optionally with a known correlation matrix of the levels (`R`: a phylogeny), and up to two `~ inner | outer`\nterms with a structure of variances tau^2 (gamma^2) and correlations rho (phi): of a factor (CS, HCS, UN, ID, DIAG,\nAR, HAR), of continuous times (CAR), spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, with the range rho) or random\nslopes (GEN). The components are estimated by REML or ML to the optimum (a spatial range from several starts); any\ncan be fixed.\n\nWith a spatial structure and REML the likelihood often has no maximum: where the estimates have a trend along the coordinates it\nrises towards a limit, or stays the same, as the variance and the range grow together without end (and where the true\neffects of an outer level are all equal, as the range alone grows). The largest range used is then 1e7 times the largest distance\n(3000 times for SPGAU and SPRAT), or farther by up to 1e7 (3000) times where the sampling standard errors are below 1/3 of the spread of the\nestimates, and the log-likelihood there is within about 1e-6 of the limit. A warning says so; the variance, the range and the standard error of\nthe intercept mean nothing by themselves then. For SPLIN the range given is the largest distance, if the likelihood is the same from there on.\nA range below the least distance, with which SPLIN and SPSPH have no correlation, is given as 0.\n\nThe likelihood of a spatial term is computed from differences of the estimates, so that a large tau^2 does not hide the sampling variances.\nWhat is left is a range fixed far above the one estimated, for estimates that do not follow so smooth a curve: M is then nearly singular, and\nwhere the log-likelihood is some 20 or more below its maximum the fit can be short of the highest value.\n\nThe likelihood can have many maxima, and the search, from many starts, can in rare cases still end at a lower one:\nwith a spatial term beside another one shortfalls of about 0.002 are known (none among the last 339 random comparisons).",
     "details": [
       "The estimates yi and sampling variances V must have the same length k, and k must be greater than 1; V is either the vector of sampling variances (a diagonal covariance) or a symmetric k x k covariance matrix.",
       "The intercept option only matters for numeric moderators: a formula decides its own intercept, and without moderators an intercept is always fitted.",
@@ -865,7 +865,7 @@
         "id": "rho",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "The correlations of the first inner | outer term (a spatial structure: its range; empty when the model has none).",
+        "description": "The correlations of the first inner | outer term (a spatial structure: its range; empty when the model has none).\nUN: 0, with a warning, for two levels that never occur together. The likelihood does not contain that correlation, so\nthe 0 is not an estimate and the matrix with it need not be a correlation matrix",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -907,7 +907,7 @@
         "id": "fixed",
         "type": "typescript-type",
         "tsType": "{ sigma2: boolean[]; tau2: boolean[]; rho: boolean[]; gamma2: boolean[]; phi: boolean[]; }",
-        "description": "Which components were fixed (given, or fixed to 0 for a single-level factor).",
+        "description": "Which components were fixed (given, or 0 for a single-level factor and for two levels that never occur together).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1743,6 +1743,23 @@
         }
       },
       {
+        "id": "meta.rma-mv.spatial-likelihood-flat",
+        "when": "(pending)",
+        "message": "The likelihood is flat or still rising towards large values of the variance and range of the {type} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "meta.rma.intercept-coerced",
         "when": "the model has no intercept and no moderators, so an intercept is added",
         "message": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
@@ -2319,6 +2336,17 @@
       "test/fix1492-format-results.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta2-mvsearch.test.ts",
+      "test/fix1492-q14-rmamv.test.ts",
+      "test/fix1492-q19-rmamv.test.ts",
+      "test/fix1492-q4-rma.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q8-meta.test.ts",
+      "test/fix1492-q8-rmamv.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-r10-robust-lmer.test.ts",
+      "test/fix1492-r4-rmamv.test.ts",
+      "test/fix1492-r6-rmamv.test.ts",
+      "test/fix1492-r9-rmamv.test.ts",
       "test/fix1492-review-format.test.ts",
       "test/fix1492-review-meta.test.ts",
       "test/fix1492-review3-meta.test.ts",

@@ -1977,6 +1977,8 @@
       "test/diag135RocEdge.test.ts",
       "test/fitState.test.ts",
       "test/fix1492-htest-roc.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
       "test/guide06.test.ts",

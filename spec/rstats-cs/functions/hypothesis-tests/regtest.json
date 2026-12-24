@@ -1069,6 +1069,8 @@
       "test/debug144.test.ts",
       "test/fix135-meta.test.ts",
       "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-gaps-meta.test.ts",
       "test/guide05.test.ts",

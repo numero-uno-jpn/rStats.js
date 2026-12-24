@@ -729,6 +729,23 @@
         }
       },
       {
+        "id": "timeseries.arima.no-standard-error",
+        "when": "(pending)",
+        "message": "no standard error for {names}: the likelihood is not curved downwards at the estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "timeseries.arima.optim-code",
         "when": "the optimiser returns a nonzero convergence code",
         "message": "possible convergence problem: optim gave code = {code}",
@@ -741,6 +758,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.arima.unit-root-edge",
+        "when": "(pending)",
+        "message": "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -877,6 +911,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
       "test/fuzz1351-timeseries-arima.test.ts",
       "test/resultWarnings134.test.ts",
       "test/scaleState148.test.ts",

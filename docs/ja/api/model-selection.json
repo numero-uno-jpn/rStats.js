@@ -285,9 +285,10 @@
     "ja": "{@link AddDropOptions} を参照してください。"
   },
   "drop1#summary": {
-    "hash": "28eba24a8fa0",
-    "en": "The models with one term dropped, for lm and glm. Equivalent to R's `drop1()`. With the change of the residual sum of squares or\nthe deviance, the criterion of {@link extractAIC} (edf the rank) and optionally a test. As in R, each model is the\nfit's model matrix without the columns of the term, on the rows of `fit` (not a refit of a formula). By default\nonly the terms not contained in another term of the model are dropped (marginality).",
-    "ja": "lm と glm で、項を 1 つずつ除いたモデルです。R の `drop1()` と同等です。残差平方和または逸脱度の変化、{@link extractAIC} の規準 (edf は階数)、指定すれば検定を返します。R と同じく、各モデルは当てはめのモデル行列からその項の列を除いたもので、`fit` の行で当てはめます (式から当てはめ直すのではありません)。既定では、モデルのほかの項に含まれない項だけを除きます (周辺性)。"
+    "hash": "bcb23565d795",
+    "en": "The models with one term dropped, for lm and glm. Equivalent to R's `drop1()`. With the change of the residual sum of squares or\nthe deviance, the criterion of {@link extractAIC} (edf the rank) and optionally a test. As in R, each model is the\nfit's model matrix without the columns of the term, on the rows of `fit` (not a refit of a formula). By default\nonly the terms not contained in another term of the model are dropped (marginality).\n\nWithout an intercept, where the columns left after a term is taken out are not those of the formula without it (the\nfirst factor of such a formula holds the constant), the model compared is that formula's, as {@link add1}'s (R takes\nthe columns).",
+    "ja": "lm と glm で、項を 1 つずつ除いたモデルです。R の `drop1()` と同等です。残差平方和または逸脱度の変化、{@link extractAIC} の規準 (edf は階数)、指定すれば検定を返します。R と同じく、各モデルは当てはめのモデル行列からその項の列を除いたもので、`fit` の行で当てはめます (式から当てはめ直すのではありません)。既定では、モデルのほかの項に含まれない項だけを除きます (周辺性)。",
+    "stale": true
   },
   "extractAIC#@example": {
     "hash": "f2167be5edf2",

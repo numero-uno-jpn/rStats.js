@@ -158,6 +158,7 @@
     "tests": [
       "test/compare134.test.ts",
       "test/fix1492-plot-data.test.ts",
+      "test/fix1492-review-plot.test.ts",
       "test/quality128.test.ts"
     ],
     "fixtures": [

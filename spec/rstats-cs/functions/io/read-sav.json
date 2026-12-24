@@ -47,7 +47,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "description": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
+                "description": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); one that only says \"ASCII\" (old SPSS wrote this for every\nencoding) is read as windows-1252 unless its strings are plainly UTF-8 or Japanese, with a warning; a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -336,6 +336,23 @@
         }
       },
       {
+        "id": "io.haven.ascii-read-as-utf8",
+        "when": "(pending)",
+        "message": "the file only declares \"ASCII\"; its strings were read as UTF-8",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "io.haven.declared-utf8-invalid",
         "when": "a file declaring UTF-8 has strings that are not valid UTF-8",
         "message": "the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: \"UTF-8\" reads them as declared)",
@@ -619,6 +636,9 @@
   "verification": {
     "tests": [
       "test/fix1492-io-files.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-q5-misc.test.ts",
+      "test/fix1492-review-io.test.ts",
       "test/fuzz1351-io-haven.test.ts",
       "test/io/debug144-io.test.ts",
       "test/io/demoSamples.test.ts",

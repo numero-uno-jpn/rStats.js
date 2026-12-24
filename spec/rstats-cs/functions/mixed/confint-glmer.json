@@ -219,7 +219,7 @@
     ]
   },
   "semantics": {
-    "summary": "Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.\n\nThe profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the\nadaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: \"boot\"` they are\nthose of the parametric bootstrap (as {@link bootMerGlmer}).",
+    "summary": "Confidence intervals for a generalized linear mixed-model fit. Equivalent to R's `lme4::confint.merMod()`.\n\nThe profile intervals are those of the deviance the fit minimised: the Laplace approximation (`nAGQ = 1`) or the\nadaptive Gauss-Hermite quadrature (`nAGQ > 1`); a fit with `nAGQ = 0` has none. With `method: \"boot\"` they are\nthose of the parametric bootstrap (as {@link bootMerGlmer}). A point of a profile is the fit with that parameter fixed\n(a fixed effect as an offset), looked for as {@link glmer } looks for the estimate.",
     "details": [
       "The profile intervals are those of the deviance the fit minimised: the Laplace approximation for nAGQ = 1 or adaptive Gauss-Hermite quadrature for nAGQ > 1.",
       "A fit made with nAGQ = 0 has no profile intervals, so method \"profile\" fails for it; use \"Wald\" or \"boot\" instead.",
@@ -1423,6 +1423,11 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-q20-confint.test.ts",
+      "test/fix1492-q4-confint.test.ts",
+      "test/fix1492-r10-mixed.test.ts",
+      "test/fix1492-r3-mixed.test.ts",
+      "test/fix1492-r8-mixed.test.ts",
       "test/mixed135Edge.test.ts",
       "test/mixedBoot.test.ts",
       "test/mixedConfint.test.ts",

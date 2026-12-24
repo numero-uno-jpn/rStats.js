@@ -738,6 +738,9 @@
   "verification": {
     "tests": [
       "test/fix1492-format-results.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-q5-misc.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/guide12.test.ts",
       "test/report-w147.test.ts",
       "test/reportStrata148.test.ts"

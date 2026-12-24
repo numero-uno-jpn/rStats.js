@@ -433,6 +433,7 @@
       "test/check1351Fixes-p2c.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
       "test/degenerate134c-smooth.test.ts",
+      "test/fix1492-q13-other.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/guide08.test.ts",
       "test/smooth130ksmooth.test.ts"

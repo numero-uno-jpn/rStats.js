@@ -656,6 +656,7 @@
   "verification": {
     "tests": [
       "test/argumentErrorTypes.test.ts",
+      "test/fix1492-p7-descriptive.test.ts",
       "test/fuzz1351-descriptive-pivot.test.ts",
       "test/guide.test.ts",
       "test/issue256.test.ts",

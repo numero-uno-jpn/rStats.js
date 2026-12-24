@@ -264,6 +264,7 @@
     "tests": [
       "test/check1351Fixes-p2.test.ts",
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/issue343.test.ts",
       "test/jstat-replacement.test.ts",

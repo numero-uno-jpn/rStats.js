@@ -869,6 +869,11 @@
     "en": "The number of Newton iterations used.",
     "ja": "使われた Newton 反復の回数です。"
   },
+  "CrrResult.logBfitj#summary": {
+    "hash": "d8cb6590ff47",
+    "en": "The logarithms of `bfitj`, kept only where an increment leaves the range of a double (a covariate far from 0, such\nas a date): `predictCrr` then works from these. Not in R's `crr`.",
+    "ja": ""
+  },
   "CrrResult.loglik#summary": {
     "hash": "b543fc3842c1",
     "en": "The log pseudo-likelihood at the estimate.",
@@ -1975,9 +1980,10 @@
     "ja": "層ごとの制限平均生存時間です (rmean が \"none\" の場合は NaN)。"
   },
   "SurvfitResult.seRmean#summary": {
-    "hash": "6292247d67dd",
-    "en": "Standard error of `rmean` per stratum (NaN when rmean is \"none\").",
-    "ja": "層ごとの `rmean` の標準誤差です (rmean が \"none\" の場合は NaN)。"
+    "hash": "a5d88936d4d5",
+    "en": "Standard error of `rmean` per stratum (NaN when rmean is \"none\"): Greenwood's, or for a robust curve the\ninfinitesimal jackknife with the same subjects as `stdErr`.",
+    "ja": "層ごとの `rmean` の標準誤差です (rmean が \"none\" の場合は NaN)。",
+    "stale": true
   },
   "SurvfitResult.stdChaz#summary": {
     "hash": "cef66e62fbb5",
@@ -2165,9 +2171,10 @@
     "ja": "{@link survreg} のオプションです。"
   },
   "SurvregOptions.cluster#summary": {
-    "hash": "bdd03d6d74a4",
-    "en": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term.",
-    "ja": "各観測値のクラスターです (R の `cluster()`)。指定すると、分散はクラスターごとに合計したロバスト分散になります。\n式の形では `cluster(id)` の項です。"
+    "hash": "f01797e0afef",
+    "en": "The cluster of each observation (R's `cluster()`); with it the variance is the robust one summed over the clusters.\nIn the formula form, a `cluster(id)` term. A row whose label is missing (null or NaN) is left out.",
+    "ja": "各観測値のクラスターです (R の `cluster()`)。指定すると、分散はクラスターごとに合計したロバスト分散になります。\n式の形では `cluster(id)` の項です。",
+    "stale": true
   },
   "SurvregOptions.confLevel#summary": {
     "hash": "d481a450c564",
@@ -3265,9 +3272,10 @@
     "ja": "{@link CoxZphOptions} を参照してください。"
   },
   "coxZph#@throws": {
-    "hash": "b2a4bef033af",
-    "en": "Error for no events, fewer than two distinct event times, a constant transform, or singular information.",
-    "ja": "イベントがない場合、相異なるイベント時刻が 2 つ未満の場合、変換が定数になる場合、または情報行列が特異な場合はエラーになります。"
+    "hash": "8232d75010c9",
+    "en": "Error for no events, fewer than two distinct event times, a transform that is constant at the event times\n  (those with different covariates among the subjects at risk), or singular information.",
+    "ja": "イベントがない場合、相異なるイベント時刻が 2 つ未満の場合、変換が定数になる場合、または情報行列が特異な場合はエラーになります。",
+    "stale": true
   },
   "coxZph#summary": {
     "hash": "12b207d5d944",

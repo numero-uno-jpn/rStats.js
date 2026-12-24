@@ -332,7 +332,7 @@
 "jointTests:options.wtNuis:label":"Nuisance weights",
 "jointTests:options.wtNuis=\"equal\":help":"Equal weights for nuisance factor levels",
 "jointTests:options.wtNuis=\"proportional\":help":"Weights proportional to observed counts",
-"jointTests:options:help":"`by` and the options of `refGrid`.",
+"jointTests:options:help":"`by` and the options of `refGrid`; with a grid only `by` and `showconf`, the others an error.",
 "jointTests:options:label":"Options",
 "kenwardRoger:fit:help":"The object returned by lmer (not a copy).",
 "kenwardRoger:fit:label":"Fitted lmer model",

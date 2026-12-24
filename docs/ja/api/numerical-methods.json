@@ -1045,9 +1045,10 @@
     "ja": "始点が空の場合、尺度が正で有限でない場合、lower > upper の場合、始点で目的関数が有限でない場合、または勾配の長さが違う場合や欠測値を含む場合は RangeError です (範囲外の制御の値はエラーではありません。R と同じく、収束 1 で始点が返ります。{@link NlminbControl} を参照)。"
   },
   "nlminb#summary": {
-    "hash": "1b1700b19b5d",
-    "en": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.\nWhere a first search cannot be trusted (an objective below 1 in size, where that method's stopping test is absolute;\na failed line search; a value not finite on the way; a non-negative objective with a parameter beyond 1e10 times its\nstart) it searches again from the point found, and keeps the second result only where it is better. The counts then\nadd up both searches.",
-    "ja": "パラメータの境界のもとで関数を最小化します。R の `nlminb()` と同等です。解は R の許容誤差 (relTol 1e-10、xTol 1.5e-8) の範囲で R と一致します。方法 (L-BFGS-B で、ヘッセ行列を与えた場合は射影ニュートンのステップを用います) とその回数は rStats.js 独自のもので、メッセージは R の PORT のメッセージと同じ種類の終了を示します。最初の探索が信用できないとき (停止の判定が絶対値になる、大きさが 1 未満の目的関数。直線探索の失敗。途中で有限でない値。非負の目的関数で母数が開始値の 1e10 倍を超える) は、見つけた点からもう一度探索し、良くなった場合にだけ 2 回目の結果を採ります。回数は両方の探索の合計です。"
+    "hash": "0dc1e63ab970",
+    "en": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.\nWhere a first search cannot be trusted (an objective below 1 in size, where that method's stopping test is absolute;\na failed line search; a value not finite on the way; a non-negative objective with a parameter beyond 1e10 times its\nstart; an objective beyond 2^100 at the start; a coordinate, or a valley of parameters nearly collinear in the data,\nthat still leads down) it searches again from the point found, and keeps the second result only where it is better.\nThe counts then add up both searches; the few calls that look whether a coordinate leads down are not counted.",
+    "ja": "パラメータの境界のもとで関数を最小化します。R の `nlminb()` と同等です。解は R の許容誤差 (relTol 1e-10、xTol 1.5e-8) の範囲で R と一致します。方法 (L-BFGS-B で、ヘッセ行列を与えた場合は射影ニュートンのステップを用います) とその回数は rStats.js 独自のもので、メッセージは R の PORT のメッセージと同じ種類の終了を示します。最初の探索が信用できないとき (停止の判定が絶対値になる、大きさが 1 未満の目的関数。直線探索の失敗。途中で有限でない値。非負の目的関数で母数が開始値の 1e10 倍を超える) は、見つけた点からもう一度探索し、良くなった場合にだけ 2 回目の結果を採ります。回数は両方の探索の合計です。",
+    "stale": true
   },
   "ode#@example": {
     "hash": "f2167be5edf2",

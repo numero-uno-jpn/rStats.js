@@ -126,7 +126,7 @@
                 "type": "data-frame",
                 "required": false,
                 "tsType": "DataFrame",
-                "description": "New rows to simulate (R's `newdata`): a data frame with the variables of the fixed and the random parts (as for\n{@link lmerPredict }). New effects are drawn for the levels present in it; a conditioned term uses the fitted\nconditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two\ncolumns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name\n(otherwise 1).",
+                "description": "New rows to simulate (R's `newdata`): a data frame with the variables of the fixed and the random parts (as for\n{@link lmerPredict }). New effects are drawn for the levels present in it; a conditioned term uses the fitted\nconditional modes of its levels. For a binomial fit, the numbers of trials are newdata's: the sum of the two\ncolumns of a `cbind()` response, or the column of the weights when the fit's weights were given as a column name\n(otherwise 1). The prior weights of other fits, lmer's too, are taken in the same way.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],

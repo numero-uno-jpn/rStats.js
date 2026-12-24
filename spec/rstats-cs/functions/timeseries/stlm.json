@@ -783,6 +783,23 @@
         }
       },
       {
+        "id": "timeseries.arima.no-standard-error",
+        "when": "(pending)",
+        "message": "no standard error for {names}: the likelihood is not curved downwards at the estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "timeseries.arima.optim-code",
         "when": "the optimiser returns a nonzero convergence code",
         "message": "possible convergence problem: optim gave code = {code}",
@@ -795,6 +812,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.arima.unit-root-edge",
+        "when": "(pending)",
+        "message": "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "timeseries.auto-arima.alpha-above-maximum",
@@ -865,6 +899,40 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.box-cox.negative-value-missing",
+        "when": "(pending)",
+        "message": "1 negative value has no Box-Cox transform with this 'lambda' and is treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "timeseries.box-cox.negative-values-missing",
+        "when": "(pending)",
+        "message": "{count} negative values have no Box-Cox transform with this 'lambda' and are treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "timeseries.ets.frequency-too-high",
@@ -1118,6 +1186,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
       "test/forecastSimple.test.ts",
       "test/options134.test.ts",
       "test/review148.test.ts",

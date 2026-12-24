@@ -175,9 +175,10 @@
     "ja": "{@link readSav} のオプションです。{@link readPor} のオプションと、文字コードです。"
   },
   "ReadSavOptions.encoding#summary": {
-    "hash": "3fa6b5dae18f",
-    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
-    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。文字の途中で切れた文字列のような少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) も `\"auto\"` で読み、警告します。R にはありません: 自動選択。"
+    "hash": "90ed43ce50a2",
+    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); one that only says \"ASCII\" (old SPSS wrote this for every\nencoding) is read as windows-1252 unless its strings are plainly UTF-8 or Japanese, with a warning; a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
+    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。文字の途中で切れた文字列のような少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) も `\"auto\"` で読み、警告します。R にはありません: 自動選択。",
+    "stale": true
   },
   "ReadSpssOptions#summary": {
     "hash": "37a96c408475",
@@ -495,9 +496,10 @@
     "ja": "ファイルのバイト列"
   },
   "excelSheets#summary": {
-    "hash": "0b3efc36e380",
-    "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
-    "ja": "Excel のブック (`.xlsx`) のシート名を、順に返します。readxl の `excel_sheets` と同じです。R の `readxl::excel_sheets()` と同等です。"
+    "hash": "9574e89ee772",
+    "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them (chart sheets\nincluded, which {@link readXlsx} cannot read: they have no cells).\nEquivalent to `readxl::excel_sheets()` in R.",
+    "ja": "Excel のブック (`.xlsx`) のシート名を、順に返します。readxl の `excel_sheets` と同じです。R の `readxl::excel_sheets()` と同等です。",
+    "stale": true
   },
   "readCsv#@example": {
     "hash": "f2167be5edf2",

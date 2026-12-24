@@ -699,6 +699,9 @@
   "verification": {
     "tests": [
       "test/fix1492-cat-clmm.test.ts",
+      "test/fix1492-m2-clmm.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
       "test/fix1492-review-cat.test.ts",
       "test/options134.test.ts",
       "test/ordinal125edge.test.ts"

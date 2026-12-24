@@ -1099,6 +1099,8 @@
     "tests": [
       "test/anova.test.ts",
       "test/check1351Fixes-p3s.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fuzz1351-tests-htestA2.test.ts",
       "test/issue192.test.ts",
       "test/jstat-replacement.test.ts",

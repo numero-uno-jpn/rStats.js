@@ -146,7 +146,7 @@
     ]
   },
   "semantics": {
-    "summary": "The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a\nmultiplicative decompose when seasonal, ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha)\nwith b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised\n(R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the\nadjusted scale); the user's decision, log 91-92. Missing values are accepted without a seasonal period (ets skips them,\nthe slope leaves them out, with R's warning \"n missing values deleted\"; 1.47.0), an error with one, as R's.\nEquivalent to `forecast::thetaf()` in R.",
+    "summary": "The theta method (forecast's `thetaf()`): a seasonality test |r_m| > qnorm(0.95) sqrt((1 + 2 sum_{i<m} r_i^2)/n), a\nmultiplicative decompose when seasonal (additive, with a warning, where a value is 0 or below: R divides by seasonal\nfactors that mean nothing there), ses by MSE, mean = ses mean + b/2 (h - 1 + 1/alpha - (1 - alpha)^n / alpha) with b the slope of lm(y ~ t), reseasonalised. Departs from R when seasonal: the interval bounds are reseasonalised\n(R adds the adjusted-scale width to the reseasonalised mean) and the residuals are y - fitted (R's are on the\nadjusted scale); the user's decision, log 91-92. Missing values are accepted without a seasonal period (ets skips them,\nthe slope leaves them out, with R's warning \"n missing values deleted\"; 1.47.0), an error with one, as R's.\nEquivalent to `forecast::thetaf()` in R.",
     "details": [
       "The seasonality test uses the autocorrelation at lag frequency: the series is treated as seasonal when |r_m| exceeds qnorm(0.95) times sqrt((1 + 2 * sum of r_i^2 for i < m) / n).",
       "When the series is seasonal, it is decomposed multiplicatively before simple exponential smoothing with alpha chosen by MSE; the seasonal component is reapplied to the mean and to the interval bounds.",
@@ -595,6 +595,40 @@
         }
       },
       {
+        "id": "timeseries.box-cox.negative-value-missing",
+        "when": "(pending)",
+        "message": "1 negative value has no Box-Cox transform with this 'lambda' and is treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "timeseries.box-cox.negative-values-missing",
+        "when": "(pending)",
+        "message": "{count} negative values have no Box-Cox transform with this 'lambda' and are treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "timeseries.ets.frequency-too-high",
         "when": "seasonal selection is requested for a frequency above 24",
         "message": "Seasonal models are not supported for data with frequency greater than {count}, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
@@ -636,6 +670,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.thetaf.nonpositive-additive",
+        "when": "(pending)",
+        "message": "the series has values at or below 0: the seasonal adjustment is additive, not multiplicative",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -743,6 +794,8 @@
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134-ts.test.ts",
       "test/endMissing147.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/tsEdge120.test.ts"

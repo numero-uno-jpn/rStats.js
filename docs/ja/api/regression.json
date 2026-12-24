@@ -114,6 +114,11 @@
     "en": "What predictions on new data need.",
     "ja": "新しいデータでの予測に必要なものです。"
   },
+  "BetaregModel.blankColumns#summary": {
+    "hash": "b1f4e0106380",
+    "en": "The columns of strings of the data that hold \"\" as a value (absent when there is none): \"\" in new data is that value",
+    "ja": ""
+  },
   "BetaregModel.contrasts#summary": {
     "hash": "e7ee3974ed8f",
     "en": "The contrasts given.",
@@ -2839,6 +2844,11 @@
     "en": "The data of a {@link multinom} fit kept for its methods.",
     "ja": "{@link multinom} の当てはめについて、その関数のために保つデータです。"
   },
+  "MultinomModel.blankColumns#summary": {
+    "hash": "b1f4e0106380",
+    "en": "The columns of strings of the data that hold \"\" as a value (absent when there is none): \"\" in new data is that value",
+    "ja": ""
+  },
   "MultinomModel.factorLevels#summary": {
     "hash": "f2a968847da8",
     "en": "Levels of the factor predictors.",
@@ -3614,6 +3624,11 @@
     "en": "Names of design-matrix columns.",
     "ja": "モデル行列の列名です。"
   },
+  "PolrModel.columns#summary": {
+    "hash": "4ad181d09e1e",
+    "en": "The positions of the fitted columns among the design's columns without the intercept (aliased ones left out).",
+    "ja": ""
+  },
   "PolrModel.externalOffset#summary": {
     "hash": "3c0c922d5596",
     "en": "Whether the offset was supplied separately from the formula.",
@@ -4130,9 +4145,10 @@
     "ja": "尺度推定量です。\"Huber\" と \"proposal 2\" は同等です。既定は \"MAD\" です。"
   },
   "RlmOptions.weights#summary": {
-    "hash": "ecc54dbabff6",
-    "en": "Non-negative observation weights, or a column name.",
-    "ja": "0 以上の観測値の重み、または列名です。"
+    "hash": "e8f2618129f0",
+    "en": "Non-negative observation weights, or a column name. A row of weight 0 is left out of the estimation (its fitted value\nand residual are given), with either `wtMethod`.",
+    "ja": "0 以上の観測値の重み、または列名です。",
+    "stale": true
   },
   "RlmOptions.wtMethod#summary": {
     "hash": "28437f423122",
@@ -4370,9 +4386,10 @@
     "ja": "係数の推定値です。"
   },
   "RqCoefficientSummary.lower#summary": {
-    "hash": "47718799f69d",
-    "en": "The confidence limits of `se = \"rank\"` (R's `lower bd` and `upper bd`); an unbounded limit (few rows) is\n`-Infinity`, where R reports `-.Machine$double.xmax`.",
-    "ja": "`se = \"rank\"` の信頼限界です (R の `lower bd` と `upper bd`)。限界が有界でない場合 (行が少ない) は `-Infinity` ですが、R は `-.Machine$double.xmax` を報告します。"
+    "hash": "2c75ca383a31",
+    "en": "The confidence limits of `se = \"rank\"` (R's `lower bd` and `upper bd`); an unbounded limit (few rows) is\n`-Infinity`, where R reports `-.Machine$double.xmax`.\nWith tied residuals the limit is the one the same path gives when the ties are taken apart by a very small noise (the\nmiddle one of nine such paths, always the same ones), where the solution is unique whatever the order of the rows.\nWith whole-number data the limits of y at tau and of -y at 1 - tau differ in 2 to 3 % of the data sets: the rule of\nquantreg that is followed takes the two directions of the test differently where its start is not unique.",
+    "ja": "`se = \"rank\"` の信頼限界です (R の `lower bd` と `upper bd`)。限界が有界でない場合 (行が少ない) は `-Infinity` ですが、R は `-.Machine$double.xmax` を報告します。",
+    "stale": true
   },
   "RqCoefficientSummary.pValue#summary": {
     "hash": "f71f87259103",
@@ -4385,9 +4402,10 @@
     "ja": "係数の Wald 検定統計量です。"
   },
   "RqCoefficientSummary.stdError#summary": {
-    "hash": "aae435e62b7e",
-    "en": "NaN for `se = \"rank\"`, which gives an interval (`lower`, `upper`) instead.",
-    "ja": "`se = \"rank\"` の場合は NaN です。この方法では代わりに区間 (`lower`, `upper`) が返されます。"
+    "hash": "a630948ab126",
+    "en": "NaN for `se = \"rank\"`, which gives an interval (`lower`, `upper`) instead. NaN, with a warning, also where double\nprecision cannot tell the columns of the design apart (x and x^2 with x = 1e9 + 0..20); the limits too",
+    "ja": "`se = \"rank\"` の場合は NaN です。この方法では代わりに区間 (`lower`, `upper`) が返されます。",
+    "stale": true
   },
   "RqCoefficientSummary.tau#summary": {
     "hash": "d919c08888f9",
@@ -5360,9 +5378,10 @@
     "ja": "当てはめの結果です (R の `clm` オブジェクト)。"
   },
   "clm#summary": {
-    "hash": "332988341e2e",
-    "en": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit.",
-    "ja": "累積リンクモデルを当てはめます: 比例オッズモデルとその拡張です。リンクは logit、probit、cloglog、\nloglog、cauchit を使えます。閾値は構造化でき、名義効果 (部分比例オッズ) と尺度効果を持てます。R の `ordinal::clm()` と同等です。\n\n推定値は最適値まで反復して求めます (Newton ステップが相対 1e−10 未満になるまで。R は |gradient| < 1e−6 で停止します)。モデル行列は 2 のべき乗で尺度化します (閾値の構造が共通のシフトを持つ場合は、位置の列も中心化します)。そのため、1e±300 の共変量、1e±200 の重み、大きな共通の値があっても、当てはめは変わりません。"
+    "hash": "8c5805370a32",
+    "en": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit. Covariates of\n`scale` and `nominal` far from 0 for their spread are centred likewise. With a numeric `nominal` variable the fit is\ninvalid (`convergence` −3) when the thresholds are out of order both at the value 0 of the variable, R's test, and at a\nrow of the data: a fit whose thresholds are in order at every row is valid whatever the variable's origin (in R it\ndepends on it). One whose thresholds cross at a row is invalid only if they also cross at the value 0, as in R, so that\nits code does depend on the origin. A product (`x:z`) or square of a covariate far from 0 is fitted on residuals of the\ncolumns on each other, and a constant in an offset is taken into the thresholds: neither changes the estimates.",
+    "ja": "累積リンクモデルを当てはめます: 比例オッズモデルとその拡張です。リンクは logit、probit、cloglog、\nloglog、cauchit を使えます。閾値は構造化でき、名義効果 (部分比例オッズ) と尺度効果を持てます。R の `ordinal::clm()` と同等です。\n\n推定値は最適値まで反復して求めます (Newton ステップが相対 1e−10 未満になるまで。R は |gradient| < 1e−6 で停止します)。モデル行列は 2 のべき乗で尺度化します (閾値の構造が共通のシフトを持つ場合は、位置の列も中心化します)。そのため、1e±300 の共変量、1e±200 の重み、大きな共通の値があっても、当てはめは変わりません。",
+    "stale": true
   },
   "clmAnova#@example": {
     "hash": "f2167be5edf2",
@@ -5410,9 +5429,10 @@
     "ja": "下限と上限です。係数ごとに 1 行あります (プロファイル区間では、尺度の係数は R と同じく `sca.<name>` という名前になります)。"
   },
   "clmConfint#summary": {
-    "hash": "7db9c5cd5cdd",
-    "en": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.",
-    "ja": "累積リンクモデルの信頼区間です: プロファイル尤度 (位置と尺度の係数について、尤度比統計量の符号付き平方根の正確な限界) または Wald です。R の `ordinal::confint.clm()` と同等です。\nR は約 8 点のプロファイルのステップを通るスプラインを補間し (約 1e−5 ずれます)、`parm` を無視します。"
+    "hash": "93f8f137321e",
+    "en": "Confidence intervals of a cumulative link model: profile likelihood (the exact limits of the signed root of the\nlikelihood-ratio statistic, for the location and scale coefficients) or Wald. Equivalent to R's `ordinal::confint.clm()`.\nR interpolates a spline through about 8 profile steps (off by about 1e−5) and ignores `parm`.\n\nA profile limit is infinite where the profile levels off below the level (a warning says so), and `NaN` with a warning\nwhere the coefficient has no finite estimate or the maximum with it held could not be found. Where the profile jumps past\nthe level (with a scale model, for example at a slope of 0), the limit is the place of the jump, with a warning.\nWith the cauchit link or a scale model the likelihood can have several maxima with the coefficient held: the profile is\nthat of the highest one found from several starts. In very small samples with a scale model a higher one can be missed.",
+    "ja": "累積リンクモデルの信頼区間です: プロファイル尤度 (位置と尺度の係数について、尤度比統計量の符号付き平方根の正確な限界) または Wald です。R の `ordinal::confint.clm()` と同等です。\nR は約 8 点のプロファイルのステップを通るスプラインを補間し (約 1e−5 ずれます)、`parm` を無視します。",
+    "stale": true
   },
   "clmConvergence#@example": {
     "hash": "f2167be5edf2",
@@ -6205,9 +6225,10 @@
     "ja": "{@link multinom} が返す結果です。"
   },
   "multinomSummary#summary": {
-    "hash": "97cc09c5eb08",
-    "en": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number\nof rows of positive weight).",
-    "ja": "多項ロジスティック回帰の要約です: 係数の Wald 検定、オッズ比、擬似 R² です。R の `nnet::summary.multinom()` と同等です。`summary(fit, Wald.ratios = TRUE)` の呼び方に従い、p 値・オッズ比・擬似 R² は ReactiveStat の計算と同じです (null モデル `multinom(y ~ 1)` は同じ行で当てはめ、n は重みが正の行の数です)。"
+    "hash": "7a41e4d79892",
+    "en": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the sum\nof the weights, the number of observations: a table of counts given by weights has the values of the same data row by row).",
+    "ja": "多項ロジスティック回帰の要約です: 係数の Wald 検定、オッズ比、擬似 R² です。R の `nnet::summary.multinom()` と同等です。`summary(fit, Wald.ratios = TRUE)` の呼び方に従い、p 値・オッズ比・擬似 R² は ReactiveStat の計算と同じです (null モデル `multinom(y ~ 1)` は同じ行で当てはめ、n は重みが正の行の数です)。",
+    "stale": true
   },
   "multinomVcov#@param fit": {
     "hash": "7fc1ecc14970",
@@ -6290,9 +6311,10 @@
     "ja": "2 列の信頼区間行列を返します。"
   },
   "nlsConfint#summary": {
-    "hash": "0b48d2e3dfbb",
-    "en": "Wald or profile confidence intervals for nonlinear parameters. Equivalent to R's `confint.nls()`.",
-    "ja": "非線形パラメータの Wald 信頼区間またはプロファイル信頼区間です。R の `confint.nls()` と同等です。"
+    "hash": "846a01f0c355",
+    "en": "Wald or profile confidence intervals for nonlinear parameters. Equivalent to R's `confint.nls()`.\n\nA profile limit holds for the solution that was fitted. Where the other parameters have another minimum far from\ntheir estimates (the frequency in `a*sin(b*x)`, whose multiples fit few points as well), the limit is not widened\nfor it.",
+    "ja": "非線形パラメータの Wald 信頼区間またはプロファイル信頼区間です。R の `confint.nls()` と同等です。",
+    "stale": true
   },
   "nlsPredict#@example": {
     "hash": "f2167be5edf2",

@@ -236,6 +236,7 @@
       "test/argumentErrorTypes.test.ts",
       "test/check1351Fixes-p2.test.ts",
       "test/dataFrames.test.ts",
+      "test/fix1492-review-linalg.test.ts",
       "test/formatData.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/issue55.test.ts",

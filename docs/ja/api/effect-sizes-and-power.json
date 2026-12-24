@@ -295,9 +295,10 @@
     "ja": "効果量: 数値、または Cohen の慣例的な `\"small\"`、`\"medium\"`、`\"large\"` のいずれか。"
   },
   "EpiIntCovariates#summary": {
-    "hash": "6f5e3fa0ff82",
-    "en": "The two binary covariates of {@link powerEpiInt} and {@link ssizeEpiInt}, in one of R's three forms: `{ p, G, rho2 }`\n(R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, to 0.01), or the cell counts of a pilot study\n`{ mya, myb, myc, myd }` (R's `powerEpiInt2` and `ssizeEpiInt2`: x1 = 0 and x2 = 0, x1 = 0 and x2 = 1, x1 = 1 and\nx2 = 0, x1 = 1 and x2 = 1).",
-    "ja": "{@link powerEpiInt} と {@link ssizeEpiInt} の 2 つの二値共変量を、R の 3 つの形のどれかで与えます。`{ p, G, rho2 }`\n(R の `.default0`)、セルの割合 `{ p00, p01, p10, p11 }` (`.default1`。和は 0.01 の範囲で 1 でなければなりません)、またはパイロット研究のセルの度数\n`{ mya, myb, myc, myd }` (R の `powerEpiInt2` と `ssizeEpiInt2`。x1 = 0 かつ x2 = 0、x1 = 0 かつ x2 = 1、x1 = 1 かつ\nx2 = 0、x1 = 1 かつ x2 = 1) です。"
+    "hash": "fd4aee95d5b6",
+    "en": "The two binary covariates of {@link powerEpiInt} and {@link ssizeEpiInt}, in one of R's three forms: `{ p, G, rho2 }`\n(R's `.default0`), the cell proportions `{ p00, p01, p10, p11 }` (`.default1`; they must sum to 1, within the rounding to two decimals), or the cell counts of a pilot study\n`{ mya, myb, myc, myd }` (R's `powerEpiInt2` and `ssizeEpiInt2`: x1 = 0 and x2 = 0, x1 = 0 and x2 = 1, x1 = 1 and\nx2 = 0, x1 = 1 and x2 = 1).",
+    "ja": "{@link powerEpiInt} と {@link ssizeEpiInt} の 2 つの二値共変量を、R の 3 つの形のどれかで与えます。`{ p, G, rho2 }`\n(R の `.default0`)、セルの割合 `{ p00, p01, p10, p11 }` (`.default1`。和は 0.01 の範囲で 1 でなければなりません)、またはパイロット研究のセルの度数\n`{ mya, myb, myc, myd }` (R の `powerEpiInt2` と `ssizeEpiInt2`。x1 = 0 かつ x2 = 0、x1 = 0 かつ x2 = 1、x1 = 1 かつ\nx2 = 0、x1 = 1 かつ x2 = 1) です。",
+    "stale": true
   },
   "EpiIntOptions#summary": {
     "hash": "15052f181fcc",
@@ -3375,9 +3376,10 @@
     "ja": "検出力、pC、pE と表。"
   },
   "powerCT(1)#summary": {
-    "hash": "f0d18b581de7",
-    "en": "Freedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times).\n\nDifferences from R: R's lambda at the first time counts the censorings at that time as failures ((d_1 + c_1) / n_1;\nat the later times d_i / n_i; experiments/feat135-diag3-pilotct1.R), so its pC and pE differ when a control is\ncensored at the first time; rStats.js uses d_1 / n_1, Rosner's definition.\n\nThe pilot-data form of powerSurvEpi's powerCT (R's counterparts are named on the other form).",
-    "ja": "pE と pC をパイロットデータから推定した Freedman の臨床試験の検出力です (Rosner 2006、14.12 節)。\n対照群の異なる時間での生命表で、lambda_i = d_i / n_i、delta_i = c_i / (n_i − d_i)、pC = Σ lambda_i\nA_i C_i、pE = Σ RR lambda_i B_i C_i です (A、B、C はそれより前の時間の (1 − lambda)、(1 − RR lambda)、(1 − delta) の\n積)。\n\nR との違い: R の最初の時間の lambda は、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / n_1。\nそれ以降の時間は d_i / n_i。experiments/feat135-diag3-pilotct1.R)。そのため、対照が最初の時間に打ち切られると\npC と pE が違います。rStats.js は Rosner の定義の d_1 / n_1 を使います。\n\npowerSurvEpi の powerCT のパイロットデータの形です (R の対応はもう一方の形に書いています)。"
+    "hash": "16be4a84eabb",
+    "en": "Freedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times). RR lambda_i is a probability and at most 1 (with RR > 1 the product can exceed it; R does not limit it).\n\nDifferences from R: R's lambda at the first time counts the censorings at that time as failures ((d_1 + c_1) / n_1;\nat the later times d_i / n_i; experiments/feat135-diag3-pilotct1.R), so its pC and pE differ when a control is\ncensored at the first time; rStats.js uses d_1 / n_1, Rosner's definition.\n\nThe pilot-data form of powerSurvEpi's powerCT (R's counterparts are named on the other form).",
+    "ja": "pE と pC をパイロットデータから推定した Freedman の臨床試験の検出力です (Rosner 2006、14.12 節)。\n対照群の異なる時間での生命表で、lambda_i = d_i / n_i、delta_i = c_i / (n_i − d_i)、pC = Σ lambda_i\nA_i C_i、pE = Σ RR lambda_i B_i C_i です (A、B、C はそれより前の時間の (1 − lambda)、(1 − RR lambda)、(1 − delta) の\n積)。\n\nR との違い: R の最初の時間の lambda は、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / n_1。\nそれ以降の時間は d_i / n_i。experiments/feat135-diag3-pilotct1.R)。そのため、対照が最初の時間に打ち切られると\npC と pE が違います。rStats.js は Rosner の定義の d_1 / n_1 を使います。\n\npowerSurvEpi の powerCT のパイロットデータの形です (R の対応はもう一方の形に書いています)。",
+    "stale": true
   },
   "powerEpi(0)#@example": {
     "hash": "f2167be5edf2",
@@ -3539,6 +3541,16 @@
     "en": "See {@link PowerPropTestOptions}; provide all but one quantity to solve for the remaining one.",
     "ja": "{@link PowerPropTestOptions} を参照してください。残りの 1 つを求めるため、それ以外の量をすべて指定します。"
   },
+  "powerPropTest#@returns": {
+    "hash": "f6cd42d9716a",
+    "en": "See {@link PowerPropTestResult}. An unknown proportion is the one between 0 and `p2` (for `p1`) or between\n`p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always; one on the other side of the known proportion\ncomes with R's warning (R gives it for `p2` above 1 only, and has an error for `p1` with `p2` = 0 and `p2` with `p1` = 1).",
+    "ja": ""
+  },
+  "powerPropTest#@throws": {
+    "hash": "014f20a5cc73",
+    "en": "RangeError if no proportion in [0, 1] has the power asked for (R returns one below 0 or above 1, for `p1`\nabove 1 without a warning), or for an invalid option.",
+    "ja": ""
+  },
   "powerPropTest#summary": {
     "hash": "9286026b71a2",
     "en": "Power of the test of two proportions, or the sample size, a probability or the significance level for a given\npower. Equivalent to R's `power.prop.test()`.",
@@ -3560,14 +3572,16 @@
     "ja": "各層で処置群 1 に属する割合"
   },
   "powerStratify#@param gVec": {
-    "hash": "b09a1f5140b0",
-    "en": "the proportion of the sample size in each stratum",
-    "ja": "各層の標本サイズの割合"
+    "hash": "9773ab7e20c0",
+    "en": "the proportion of the sample size in each stratum, summing to 1",
+    "ja": "各層の標本サイズの割合",
+    "stale": true
   },
   "powerStratify#@param lambda0Vec": {
-    "hash": "438d01f3a032",
-    "en": "the hazard of group 0 in each stratum",
-    "ja": "各層の群 0 のハザード"
+    "hash": "3c0da78a7e44",
+    "en": "the hazard of group 0 in each stratum, per entry period",
+    "ja": "各層の群 0 のハザード",
+    "stale": true
   },
   "powerStratify#@param n": {
     "hash": "7b26d1010599",
@@ -3580,14 +3594,16 @@
     "ja": "`alpha`"
   },
   "powerStratify#@param timeUnit": {
-    "hash": "c50ff17772f0",
-    "en": "the total study length T",
-    "ja": "試験の全期間 T"
+    "hash": "e146d422a27b",
+    "en": "the total study length T in units of the entry period, at least 1",
+    "ja": "試験の全期間 T",
+    "stale": true
   },
   "powerStratify#summary": {
-    "hash": "164578613379",
-    "en": "Power of the stratified log-rank test with a binary predictor and exponential survival (Palta and Amini 1985,\nformula 1, as powerSurvEpi's help): n = (z_{1−α} + z_{power})² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s =\nP_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;\nthe power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).\n\nDifferences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power\nof a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and\nstops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of\noracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit` for\nwhich Σ g P (1 − P) V is not positive (below 1 the entry period T − 1 is negative) is an error, where R returns NaN\nwith a warning (a negative sample size before 1.35.1).\n\nEquivalent to `powerSurvEpi::power.stratify()` in R.",
-    "ja": "二値の予測変数と指数生存での層別ログランク検定の検出力です (Palta と Amini 1985、式 1。powerSurvEpi のヘルプと同じ)。n = (z_{1−α} + z_{power})² / μ²、μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s)、V_s = P_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s]、λ1s = HR λ0s で、検出力はこの式を解いた Φ(√(n μ²) − z_{1−α}) です。\n\nR との違い: R は (ssize(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズのため、台地上のどの検出力も最小になります。R は台地の 1 点を返し (n = 146 で式が 0.901213 を与えるところで 0.900399)、開始点が台地から遠いと探索範囲の端 0.001 か 0.999 で止まります (oracle/powersurvepi2.R の n = 50 と n = 5000。そのときの目的関数は 0 でなく 23 と 4710)。rStats.js は式を厳密に解きます。Σ g P (1 − P) V が正でない `timeUnit` (1 未満では登録期間 T − 1 が負) はエラーですが、R は警告つきで NaN を返します (1.35.1 より前は負の標本サイズ)。\n\nR の `powerSurvEpi::power.stratify()` と同等です。"
+    "hash": "eb4a6a8803d0",
+    "en": "Power of the stratified log-rank test with a binary predictor and exponential survival (Palta and Amini 1985,\nformula 1, as powerSurvEpi's help): n = (z_{1−α} + z_{power})² / μ², μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s), V_s =\nP_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s], λ1s = HR λ0s;\nthe power is the formula solved for it, Φ(√(n μ²) − z_{1−α}).\n\nV_s is the probability of an event with entry at a constant rate over the first unit of time and follow-up of every\nsubject until T. The unit is therefore the length of the entry period: `timeUnit` is the study length divided by it,\nand the hazards are per that unit. For entry over 4 years, 1 more year of follow-up and a hazard of 0.1 per year,\ngive the time unit 5 / 4 and the hazard 0.4.\n\nDifferences from R: R finds the power by optim on (ssize(power) − n)², whose rounded-up sample size makes every power\nof a plateau a minimum: R returns a point of the plateau (0.900399 where the formula gives 0.901213 at n = 146), and\nstops at its bounds 0.001 or 0.999 where its start is far from the plateau (n = 50 and n = 5000 of\noracle/powersurvepi2.R, the objective then 23 and 4710, not 0). rStats.js solves the formula exactly. A `timeUnit`\nbelow 1 (the study would end before the entry) and proportions `gVec` that do not sum to 1 are errors (up to\nthe rounding of each to two decimals, 0.005 per stratum and at least 0.01 are let through: six times 0.17); R returns\na number, or NaN with a warning.\n\nEquivalent to `powerSurvEpi::power.stratify()` in R.",
+    "ja": "二値の予測変数と指数生存での層別ログランク検定の検出力です (Palta と Amini 1985、式 1。powerSurvEpi のヘルプと同じ)。n = (z_{1−α} + z_{power})² / μ²、μ = log(HR) √(Σ_s g_s P_s (1 − P_s) V_s)、V_s = P_s [1 − (e^{−λ1s (T − 1)} − e^{−λ1s T}) / λ1s] + (1 − P_s) [1 − (e^{−λ0s (T − 1)} − e^{−λ0s T}) / λ0s]、λ1s = HR λ0s で、検出力はこの式を解いた Φ(√(n μ²) − z_{1−α}) です。\n\nR との違い: R は (ssize(power) − n)² を optim で最小化して検出力を求めますが、切り上げた標本サイズのため、台地上のどの検出力も最小になります。R は台地の 1 点を返し (n = 146 で式が 0.901213 を与えるところで 0.900399)、開始点が台地から遠いと探索範囲の端 0.001 か 0.999 で止まります (oracle/powersurvepi2.R の n = 50 と n = 5000。そのときの目的関数は 0 でなく 23 と 4710)。rStats.js は式を厳密に解きます。Σ g P (1 − P) V が正でない `timeUnit` (1 未満では登録期間 T − 1 が負) はエラーですが、R は警告つきで NaN を返します (1.35.1 より前は負の標本サイズ)。\n\nR の `powerSurvEpi::power.stratify()` と同等です。",
+    "stale": true
   },
   "powerTTest#@example": {
     "hash": "f2167be5edf2",
@@ -4015,14 +4031,16 @@
     "ja": "各層で処置群 1 に属する割合"
   },
   "ssizeStratify#@param gVec": {
-    "hash": "b09a1f5140b0",
-    "en": "the proportion of the sample size in each stratum",
-    "ja": "各層の標本サイズの割合"
+    "hash": "9773ab7e20c0",
+    "en": "the proportion of the sample size in each stratum, summing to 1",
+    "ja": "各層の標本サイズの割合",
+    "stale": true
   },
   "ssizeStratify#@param lambda0Vec": {
-    "hash": "438d01f3a032",
-    "en": "the hazard of group 0 in each stratum",
-    "ja": "各層の群 0 のハザード"
+    "hash": "3c0da78a7e44",
+    "en": "the hazard of group 0 in each stratum, per entry period",
+    "ja": "各層の群 0 のハザード",
+    "stale": true
   },
   "ssizeStratify#@param options": {
     "hash": "b47e8a2f0bc8",
@@ -4035,9 +4053,10 @@
     "ja": "検出力"
   },
   "ssizeStratify#@param timeUnit": {
-    "hash": "c50ff17772f0",
-    "en": "the total study length T",
-    "ja": "試験の全期間 T"
+    "hash": "e146d422a27b",
+    "en": "the total study length T in units of the entry period, at least 1",
+    "ja": "試験の全期間 T",
+    "stale": true
   },
   "ssizeStratify#summary": {
     "hash": "815126b4b6c4",

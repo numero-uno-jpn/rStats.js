@@ -725,6 +725,7 @@
       "test/argumentErrorTypes.test.ts",
       "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-m1-formula.test.ts",
       "test/fix1492-sample-forms.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",

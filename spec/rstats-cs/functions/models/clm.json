@@ -404,7 +404,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit. Covariates of\n`scale` and `nominal` far from 0 for their spread are centred likewise. With a numeric `nominal` variable the fit is\ninvalid (`convergence` −3) when the thresholds are out of order both at the value 0 of the variable, R's test, and at a\nrow of the data: a change of the variable's origin alone does not make a fit invalid (in R it does).",
+    "summary": "Fit a cumulative link model: the proportional odds model and its extensions with the links logit, probit, cloglog,\nloglog and cauchit, structured thresholds, nominal effects (partial proportional odds) and scale effects.\nEquivalent to R's `ordinal::clm()`.\n\nThe estimates are iterated to the optimum (Newton steps below 1e−10 relative, where R stops at |gradient| < 1e−6),\non model matrices scaled by powers of 2 (and the location columns centred when the threshold structure has a common\nshift), so that covariates of 1e±300, weights of 1e±200 and large common values do not change the fit. Covariates of\n`scale` and `nominal` far from 0 for their spread are centred likewise. With a numeric `nominal` variable the fit is\ninvalid (`convergence` −3) when the thresholds are out of order both at the value 0 of the variable, R's test, and at a\nrow of the data: a fit whose thresholds are in order at every row is valid whatever the variable's origin (in R it\ndepends on it). One whose thresholds cross at a row is invalid only if they also cross at the value 0, as in R, so that\nits code does depend on the origin. A product (`x:z`) or square of a covariate far from 0 is fitted on residuals of the\ncolumns on each other, and a constant in an offset is taken into the thresholds: neither changes the estimates.",
     "details": [
       "Without options the link is logit (proportional odds model) and the thresholds are flexible; scale and nominal effects are absent unless given.",
       "The levels of the response factor, in order, give the category order; the levels option sets it explicitly.",
@@ -1361,6 +1361,23 @@
         }
       },
       {
+        "id": "models.clm.scale-origin-out-of-range",
+        "when": "(pending)",
+        "message": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.clm.singular-hessian",
         "when": "the Hessian is numerically singular so parameters are not uniquely determined",
         "message": "(1) Hessian is numerically singular: parameters are not uniquely determined",
@@ -1391,6 +1408,40 @@
         }
       },
       {
+        "id": "models.clmm.design-rank-deficient",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping {count} coefs",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clmm.design-rank-deficient-one",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping 1 coef",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.contrasts.variable-absent",
         "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
@@ -1403,6 +1454,40 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.design.duplicate-column-name",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later one is called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.design.duplicate-column-names",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later ones are called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "models.formula-expr.df-too-small",
@@ -1827,6 +1912,7 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/clmIterationLimit134.test.ts",
+      "test/clmScaleOrigin.test.ts",
       "test/clmSliceConvergence.test.ts",
       "test/dataUsage146.test.ts",
       "test/debug144-emmeans.test.ts",
@@ -1836,11 +1922,27 @@
       "test/emmRegridSigma.test.ts",
       "test/emtrendsOrdinalModes.test.ts",
       "test/fitState.test.ts",
+      "test/fix1492-m2-clm-scale.test.ts",
+      "test/fix1492-m2-clm.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-q11-clm-profile.test.ts",
+      "test/fix1492-q17-clm.test.ts",
+      "test/fix1492-q21-clm.test.ts",
+      "test/fix1492-q3-profile.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q7-estimable.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-r10-clmconfint.test.ts",
+      "test/fix1492-r2-clm.test.ts",
+      "test/fix1492-r7-clmconfint.test.ts",
       "test/fix1492-regression-emm.test.ts",
       "test/fix1492-review-cat.test.ts",
       "test/fix1492-review-emm.test.ts",
+      "test/fix1492-review-emmord.test.ts",
       "test/fix1492-review-formula.test.ts",
+      "test/fix1492-review3-names.test.ts",
       "test/fix1492-surv2-clm.test.ts",
       "test/fix1492-surv2-emmord.test.ts",
       "test/formatAnova1451.test.ts",

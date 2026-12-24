@@ -39,7 +39,7 @@
    "messages": 219
   },
   "descriptive": {
-   "messages": 657
+   "messages": 669
   },
   "distributions": {
    "messages": 1419
@@ -81,10 +81,10 @@
    "messages": 96
   },
   "tests": {
-   "messages": 4554
+   "messages": 4556
   },
   "timeseries": {
-   "messages": 1216
+   "messages": 1224
   }
  }
 }

@@ -365,6 +365,7 @@
   "verification": {
     "tests": [
       "test/distributionProperties.test.ts",
+      "test/fix1492-review-dist.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/issue119.test.ts",
       "test/issue23.test.ts",

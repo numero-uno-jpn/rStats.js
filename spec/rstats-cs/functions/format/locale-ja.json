@@ -164,6 +164,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-r4-rmamv.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/format-w147.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",

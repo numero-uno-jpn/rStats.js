@@ -508,7 +508,7 @@
     ]
   },
   "semantics": {
-    "summary": "Ansari-Bradley test that two samples differ in scale. Equivalent to R's `ansari.test()`.\n`NaN` values are dropped.\n\nWith `confInt: true`, `confInt` is the interval for the ratio of the scales of `x` and `y` (the exact one takes ratios\nthat differ only by floating-point rounding as ties) and `estimate` its\nestimate, both computed with the locations taken as 0 (exact without ties when both samples have fewer than 50\nvalues, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits\nthat cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails\n(\"object 'cint' not found\"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the\nwarnings R gives before it stops.\nAnsari-Bradley test from a formula and a data frame. As R's `ansari.test(formula, data)`: `\"y ~ g\"`\ncompares the two levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where\none of them is missing are dropped.",
+    "summary": "Ansari-Bradley test that two samples differ in scale. Equivalent to R's `ansari.test()`.\n`NaN` values are dropped.\n\nWith `confInt: true`, `confInt` is the interval for the ratio of the scales of `x` and `y` (the exact one takes ratios\nthat differ only by floating-point rounding as ties) and `estimate` its\nestimate, both computed with the locations taken as 0 (exact without ties when both samples have fewer than 50\nvalues, otherwise by the normal approximation, whose limits are roots found to a tolerance of 1e-4 as in R). Limits\nthat cannot be formed (the samples differ in location) are `NaN`. With ties and `exact` unset or `true`, R fails\n(\"object 'cint' not found\"); rStats.js returns the normal-approximation interval, as with `exact: false`, and the\nwarnings R gives before it stops. With the normal approximation, R can return an end of its search range as the\nestimate although the statistic crosses its mean inside the range: the estimate here is that crossing.\nAnsari-Bradley test from a formula and a data frame. As R's `ansari.test(formula, data)`: `\"y ~ g\"`\ncompares the two levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where\none of them is missing are dropped.",
     "details": [
       "NaN values are dropped from x and y before the test, so a sample left empty causes an error.",
       "With confInt true, the interval and estimate for the ratio of scales are computed with both locations taken as 0. The exact method is used without ties when both samples have fewer than 50 values; otherwise the normal approximation is used, with limits found to a tolerance of 1e-4.",
@@ -1454,6 +1454,10 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-m2-rootTolerance.test.ts",
+      "test/fix1492-p3-ansari.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-q5-ansari.test.ts",
       "test/fix1492-review-ranks.test.ts",
       "test/fix1492-sample-forms.test.ts",
       "test/formulaTests.test.ts",

@@ -554,6 +554,40 @@
         }
       },
       {
+        "id": "timeseries.box-cox.negative-value-missing",
+        "when": "(pending)",
+        "message": "1 negative value has no Box-Cox transform with this 'lambda' and is treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "timeseries.box-cox.negative-values-missing",
+        "when": "(pending)",
+        "message": "{count} negative values have no Box-Cox transform with this 'lambda' and are treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "timeseries.ets.frequency-too-high",
         "when": "seasonal selection is requested for a frequency above 24",
         "message": "Seasonal models are not supported for data with frequency greater than {count}, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
@@ -580,6 +614,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.hw.damped-requires-optimal-init",
+        "when": "(pending)",
+        "message": "Damped methods require optimal initialization.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -765,6 +816,8 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/tsEdge120.test.ts"

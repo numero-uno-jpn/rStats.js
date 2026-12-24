@@ -1362,6 +1362,7 @@
     "tests": [
       "test/bootTTOSTEdge.test.ts",
       "test/fix1492-htest-tost.test.ts",
+      "test/fix1492-p3-df.test.ts",
       "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-Btt.test.ts",
       "test/tTOST.test.ts",

@@ -1421,8 +1421,13 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-lmer-null-options.test.ts",
+      "test/fix1492-m3-anova.test.ts",
       "test/fix1492-mixed-follow.test.ts",
+      "test/fix1492-p8-mixed.test.ts",
+      "test/fix1492-r8-mixed.test.ts",
       "test/fix1492-regression-rebuild.test.ts",
+      "test/fix1492-review-mixed.test.ts",
       "test/formatAnova1451.test.ts",
       "test/fuzz1351-gaps-mixed.test.ts",
       "test/issue08.test.ts",

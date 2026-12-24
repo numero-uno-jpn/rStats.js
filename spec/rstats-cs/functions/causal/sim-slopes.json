@@ -66,7 +66,7 @@
                 "type": "string",
                 "required": true,
                 "tsType": "string",
-                "description": "The predictor whose slope is examined.",
+                "description": "The predictor whose slope is examined: a numeric column, or the name of a coefficient (`log(M)`, `Trtreated`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -268,7 +268,7 @@
     ]
   },
   "semantics": {
-    "summary": "Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. Equivalent to\n`interactions::sim_slopes()` in R. The slopes table (as with `confint = TRUE`) and the Johnson-Neyman results are\nreturned.\n\nThe slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or\nits HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution\nfor glm. `\"mean-plus-minus\"` takes the moderator's mean and mean ± SD on the model's rows.\nOther interactions of the predictor are included with their other variables held at their means (a factor at its\nreference level), as sim_slopes centres them; b_X and b_XW stand for these sums. With prior weights the means and\nthe SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).",
+    "summary": "Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. Equivalent to\n`interactions::sim_slopes()` in R. The slopes table (as with `confint = TRUE`) and the Johnson-Neyman results are\nreturned.\n\nThe slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or\nits HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution\nfor glm. `\"mean-plus-minus\"` takes the moderator's mean and mean ± SD on the model's rows.\nOther interactions of the predictor are included with their other variables held at their means (a factor at its\nreference level), as sim_slopes centres them; b_X and b_XW stand for these sums. A call that reads the predictor,\nsuch as `I(X * Z)`, counts as such an interaction (sim_slopes leaves it out); where a call makes the slope a curve\nin the moderator (`I(X * W^2)`), `johnsonNeyman: false` is needed, and one that makes it depend on the predictor\nitself (`I(X^2)`) is an error. Another term that changes in proportion with the predictor (`I(C - X)` beside `X`) is\ncounted in. A predictor written as an expression, `log(X)` or `I(X - C)`, is a column of the data with its numbers: the\nother terms are held, also those that read the same variables. Rows of prior weight 0 do not count. With prior weights the means and\nthe SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).",
     "details": [
       "The slope at moderator value w is b_X + b_XW·w, with standard error sqrt(V_XX + 2·w·V_XW + w²·V_WW) taken from the model covariance, or from the HC3 sandwich estimator when robust is \"HC3\".",
       "Intervals and p-values use the t distribution on the residual degrees of freedom for lm fits and the normal distribution for glm fits.",
@@ -898,6 +898,12 @@
     "tests": [
       "test/degenerate134b-causal.test.ts",
       "test/fix1492-causal-review.test.ts",
+      "test/fix1492-p7-causal.test.ts",
+      "test/fix1492-q13-causal.test.ts",
+      "test/fix1492-q17-causal.test.ts",
+      "test/fix1492-q2-causal.test.ts",
+      "test/fix1492-q21-causal.test.ts",
+      "test/fix1492-q9-causal.test.ts",
       "test/fix1492-review-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/mediationEdge.test.ts",

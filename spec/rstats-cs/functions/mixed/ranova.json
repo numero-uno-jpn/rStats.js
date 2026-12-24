@@ -635,6 +635,7 @@
   "verification": {
     "tests": [
       "test/fix1492-mixed-follow.test.ts",
+      "test/fix1492-review-mixed.test.ts",
       "test/lmerStep148.test.ts"
     ],
     "fixtures": [

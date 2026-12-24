@@ -216,6 +216,8 @@
     "tests": [
       "test/check1351Fixes-p3v.test.ts",
       "test/core129influence.test.ts",
+      "test/fix1492-review-format.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fix1492-surv2-influence.test.ts",
       "test/fuzz1351-tests-Binf.test.ts",
       "test/guide07.test.ts"

@@ -998,6 +998,8 @@
     "tests": [
       "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fix1492-review-htest2.test.ts",
       "test/format1442.test.ts",
       "test/formatDataUsage146.test.ts",

@@ -915,6 +915,7 @@
     "tests": [
       "test/boschloo.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fuzz1351-tests-htestAprop.test.ts"
     ],
     "fixtures": [
