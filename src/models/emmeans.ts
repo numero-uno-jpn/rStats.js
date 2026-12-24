@@ -2285,6 +2285,8 @@ function counterfactualGrid(fn: string, model: EmmModel, vars: CounterfactualVar
   const wsum = new Array<number>(nA).fill(0);
   const wt = (i: number): number => model.rowWeights?.[i] ?? 1;
   for (let i = 0; i < n; i++) {
+    // (a row of weight 0 is not in the fit: 1.49.2)
+    if (wt(i) === 0) actualOf[i] = -1;
     if (actualOf[i]! < 0) continue;
     counts[actualOf[i]!]! += 1;
     wsum[actualOf[i]!]! += wt(i);

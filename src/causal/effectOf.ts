@@ -188,10 +188,11 @@ export function effectOf(model: EffectModel, j: number, options: { apart?: reado
   const free = atCommonValues(model, j, s, {});
   const changing = others.filter((k) => free.x.some((m) => m.some((r, i) => !(Math.abs(r[k]! - model.x[i]![k]!) <= TOLERANCE * Math.max(Math.abs(r[k]!), Math.abs(model.x[i]![k]!))))));
   if (changing.length === 0) return { ok: true, proportions, curved };
-  let at = free;
+  let at = free, inData: readonly (readonly number[])[] = model.x;
   if (held !== undefined && Object.hasOwn(model.data, held)) {
     const raw = valuesOf(model, held), one = isNumeric(model, held) ? (raw as number[]).slice().sort((a, b) => a - b)[raw.length >> 1] : raw[0];
     at = atCommonValues(model, j, s, { [held]: raw.map(() => one) });
+    inData = matrixAt(model, { [held]: raw.map(() => one) });
   }
   const { x, value } = at, last = value.reduce((best, v, i) => (Math.abs(v - value[0]!) > Math.abs(value[best]! - value[0]!) ? i : best), 0);
   for (const k of changing) {
@@ -203,7 +204,9 @@ export function effectOf(model: EffectModel, j: number, options: { apart?: reado
       continue;
     }
     const slope = last === 0 ? 0 : steps[last]![0]! / (value[last]! - value[0]!);
-    if (steps.every((v, i) => Math.abs(v[0]! - slope * (value[i]! - value[0]!)) <= 100 * TOLERANCE * size)) proportions.set(k, slope);
+    // (and at the values of the rows, for a step between the common ones: I(M == 0))
+    const inRows = rows.every((i) => !Number.isFinite(inData[i]![k]!) || Math.abs(inData[i]![k]! - x[0]![i]![k]! - slope * (inData[i]![j]! - value[0]!)) <= 100 * TOLERANCE * Math.max(size, Math.abs(inData[i]![k]!)));
+    if (inRows && steps.every((v, i) => Math.abs(v[0]! - slope * (value[i]! - value[0]!)) <= 100 * TOLERANCE * size)) proportions.set(k, slope);
     else curved.push(k);
   }
   return terms.length > 0 ? { ok: false, terms } : { ok: true, proportions, curved };

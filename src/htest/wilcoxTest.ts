@@ -758,25 +758,33 @@ function conditionalCI(
     const run = runs[runs.length - 1];
     if (k > 0 && v === all[k - 1] && run !== undefined) { run.last = A[k]!; run.error = Math.max(run.error, errorA[k]!); } else runs.push({ first: A[k]!, last: A[k]!, error: errorA[k]! });
   });
-  const R = runs.length;
+  // (one sample: an infinite observation at the side of an end that is sought is an error, the data shifted there undefined)
+  for (const upper of alternative === "two.sided" ? [false, true] : [alternative === "less"]) {
+    const edge = runs[upper ? runs.length - 1 : 0]?.last;
+    if (edge === Infinity || edge === -Infinity) at(edge, 0);
+  }
+  // The shifts that are tested are finite: the averages with an infinite observation are none (their ends are infinite
+  // where the shifts outside the finite ones are not rejected)
+  const finite = runs.filter((r) => Number.isFinite(r.first));
+  runs.splice(0, runs.length, ...finite);
+  const R = runs.length, last = Math.max(0, 2 * R - 1);
   // a step outside all averages: 1, or more where 1 is lost in their rounding
   const beyond = (v: number): number => (Number.isFinite(v) ? Math.max(1, Math.abs(v) * 1e-6) : 1);
   /** The shifts from one end inwards: 0 outside all averages, 2 k + 1 at the run k, 2 k + 2 between it and the next */
   const shiftAt = (upper: boolean, i: number): [number, number] => {
     const run = (k: number): (typeof runs)[number] => runs[upper ? R - 1 - k : k]!;
+    if (R === 0) return [0, 0];
     if (i === 0) return upper ? [runs[R - 1]!.last + beyond(runs[R - 1]!.last), 0] : [runs[0]!.first - beyond(runs[0]!.first), 0];
     const k = (i - 1) >> 1, own = run(k);
     return i % 2 === 1 ? [own.first, own.error] : upper ? [midpoint(run(k + 1).last, own.first), 0] : [midpoint(own.last, run(k + 1).first), 0];
   };
-  /** (at an infinite observation there is no difference) */
-  const skipped = (i: number, t: number): boolean => i % 2 === 1 && !Number.isFinite(t);
   const far = (upper: boolean, { scores, stat }: Shifted): boolean => bound(scores, stat, !upper) <= a2;
   const sides = [...(alternative === "less" ? [] : [false]), ...(alternative === "greater" ? [] : [true])];
 
   // the time, before the start, as far as the scan is likely to go (near the a'-quantile of the statistic: a normal
   // estimate and a margin, in the share of all averages)
   const share = Math.min(1, (scale.mean + qnorm(Math.min(a2, 1)) * scale.sd + 0.1 * scale.sd + 3) / A.length);
-  const reach = Math.min(2 * R - 2, Math.max(2, 2 * Math.ceil(share * R)));
+  const reach = Math.max(0, Math.min(2 * R - 2, Math.max(2, 2 * Math.ceil(share * R))));
   const counted = new Set<string>();
   let steps = 0;
   const spend = (more: number): void => {
@@ -787,9 +795,6 @@ function conditionalCI(
     for (let i = 0; i <= reach; i++) {
       const [t, tError] = shiftAt(upper, i);
       spend(EVAL_STEPS * nScores);
-      if (skipped(i, t)) continue;
-      // (an undefined shift, infinite data: the scan may stop before it)
-      if (!Number.isFinite(t)) break;
       const shifted = at(t, tError);
       if (!counted.has(shifted.key) && !far(upper, shifted)) {
         counted.add(shifted.key);
@@ -813,9 +818,8 @@ function conditionalCI(
   /** The end on one side, and the tail just outside it */
   const end = (upper: boolean): [number, number] => {
     let outside: Shifted | undefined;
-    for (let i = 0; i <= 2 * R - 1; i++) {
+    for (let i = 0; i <= last; i++) {
       const [t, tError] = shiftAt(upper, i);
-      if (skipped(i, t)) continue;
       const shifted = at(t, tError);
       if (far(upper, shifted) || !(tail(upper, shifted) > a2)) {
         if (i % 2 === 0) outside = shifted;
