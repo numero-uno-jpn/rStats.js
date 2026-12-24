@@ -148,6 +148,19 @@
         ]
       }
     },
+    "src/htest/smoothRoc.ts#smoothRoc::smoothRoc": {
+      "options.kernel": {
+        "choices": [
+          "gaussian",
+          "epanechnikov",
+          "rectangular",
+          "triangular",
+          "biweight",
+          "cosine",
+          "optcosine"
+        ]
+      }
+    },
     "src/models/emmeans.ts#emmTest::emmTest": {
       "options.crossAdjust": {
         "choices": [
