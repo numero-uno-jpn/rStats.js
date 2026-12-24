@@ -261,7 +261,7 @@ Wrong input that used to give a number (or an unclear failure).
 - `bootTTOST`: studentized limits of 1e13 for data with decimals, and limits that depended on the unit where a resample is constant; resamples with the observed statistic were counted by rounding.
 - `mcreg` (Passing-Bablok and the others) on decimal data: slopes equal to −1 or to each other up to rounding changed the slope, the interval, the standard errors and the cusum test with the unit.
 - `mcreg` (bootstrap): the BCa interval could leave out the estimate on data in whole numbers (0.8452 to 0.8541 for the slope 1); "tBoot" gave limits of 1e14 or stopped where one resample has no standard error; a resample with covariance 0 had a Deming slope of 1e16.
-- `wilcoxTest`: the exact interval of data with ties or zeros was not the inverse of the test, so that it could hold rejected values and did not mirror (other ends in 29 % of small integer samples; R 4.6's rule differs too).
+- `wilcoxTest`: the exact interval of data with ties or zeros was not the inverse of the test, so that it could hold rejected values and did not mirror (R 4.6's rule differs too).
 - `manyOneUTest`: wrong z with unequal group sizes.
 - `dunnettTest`, two-sided: the p-value was min(1, 2 P(max T >= |t|)), too large (0.839 for 0.777; 1 for 0.928); now P(max |T| >= |t|).
 - `pageTest`: the continuity correction ignored the alternative.

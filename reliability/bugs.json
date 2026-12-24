@@ -6388,8 +6388,8 @@
    "severity": "high",
    "foundBy": "review",
    "area": "tests",
-   "en": "`wilcoxTest`: the exact interval of data with ties or zeros was not the inverse of the test, so that it could hold rejected values and did not mirror (other ends in 29 % of small integer samples; R 4.6's rule differs too).",
-   "ja": "`wilcoxTest`: 同順位や 0 のあるデータの正確な区間が検定の逆でなく、棄却される値を含むことがあり、符号を変えても対称でなかった (小さな整数の標本の 29 % で端が変わる。R 4.6 の規則とも違う)"
+   "en": "`wilcoxTest`: the exact interval of data with ties or zeros was not the inverse of the test, so that it could hold rejected values and did not mirror (R 4.6's rule differs too).",
+   "ja": "`wilcoxTest`: 同順位や 0 のあるデータの正確な区間が検定の逆でなく、棄却される値を含むことがあり、符号を変えても対称でなかった (R 4.6 の規則とも違う)"
   },
   {
    "id": "RV444",
