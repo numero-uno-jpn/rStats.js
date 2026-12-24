@@ -3478,8 +3478,8 @@
    "severity": "high",
    "foundBy": "review",
    "area": "meta",
-   "en": "rmaMv with UN, HCS or HAR could stop short of the maximum without a warning.",
-   "ja": "`rmaMv` の UN・HCS・HAR が最大に届かずに、警告なしで止まることがあった"
+   "en": "rmaMv with UN, HCS, HAR or DIAG could stop short of the maximum without a warning.",
+   "ja": "`rmaMv` (UN・HCS・HAR・DIAG) が、警告なしに最大の手前で止まることがあった"
   },
   {
    "id": "RV153",
@@ -4755,21 +4755,1711 @@
    "id": "RV280",
    "since": null,
    "fixed": "1.49.2",
-   "severity": "medium",
+   "severity": "high",
    "foundBy": "review",
    "area": "causal",
-   "en": "sobelTest and mediationMonteCarlo accepted an outcome model with an interaction of the treatment and the mediator and gave the effect at treatment 0 as the indirect effect.",
-   "ja": "`sobelTest` と `mediationMonteCarlo` が、処置と媒介変数の交互作用のある結果の模型を受け付け、処置が 0 のときの効果を間接効果として返した"
+   "en": "sobelTest, mediationMonteCarlo and moderatedMediation accepted a model with an interaction of the treatment and the mediator, however written, or a curved term of the mediator, and gave the effect at one point as the indirect effect.",
+   "ja": "`sobelTest`・`mediationMonteCarlo`・`moderatedMediation` が、処置と媒介変数の交互作用 (書き方によらず) や媒介変数の曲がった項のあるモデルを受け付け、1 点での効果を間接効果として返した"
   },
   {
    "id": "RV281",
    "since": null,
    "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "powerTTest, powerPropTest, powerAnovaTest and the pwr functions: a quantity solved for could have a power far from the one asked for: a significance level below 2e-4 up to 100 times too large, variances and differences in small units (as in R).",
+   "ja": "`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr` の関数で、逆算した量の検出力が指定した値から大きく外れることがあった: 2e-4 より小さい有意水準で最大約 100 倍、小さな単位の分散や差 (R も同じ)"
+  },
+  {
+   "id": "RV282",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "general",
+   "en": "`\"\"` among numbers used as group labels, clusters, strata, states or subject numbers (`survfit`, `coxph`, `survreg`, `concordance`, `robustRma`, `tapply`, `aggregate`, `aovEz`, `loglm`, `btm` and the tests by group) was a group of its own; it is a missing value.",
+   "ja": "群のラベル・クラスタ・層・状態・被験者番号に使う数の中の `\"\"` が、1 つの群になっていた (`survfit`・`coxph`・`survreg`・`concordance`・`robustRma`・`tapply`・`aggregate`・`aovEz`・`loglm`・`btm` と群で分ける検定)"
+  },
+  {
+   "id": "RV283",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "general",
+   "en": "`\"\"` in the new data of a prediction was read as 0, was an error or gave the prediction of the intercept (`ldaPredict`, `princompPredict`, `pprPredict`, `predictCrr`, `survregPredict`, `survfitCoxph`, `glmnetPredict`, `predictLoess`, `spline`, `approx`, `splinefun`, `ecdf`, `ksmooth`, offsets of new data, lm fits given a column of only `\"\"`); it is a missing value, or a level where the fit has one.",
+   "ja": "予測の新しいデータの `\"\"` が 0 と読まれる、エラーになる、切片だけの予測になることがあった (`ldaPredict`・`princompPredict`・`pprPredict`・`predictCrr`・`survregPredict`・`survfitCoxph`・`glmnetPredict`・`predictLoess`・`spline`・`approx`・`splinefun`・`ecdf`・`ksmooth`、新しいデータの offset、`\"\"` だけの列を渡した lm)"
+  },
+  {
+   "id": "RV284",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "general",
+   "en": "A level `\"\"` of a factor stopped the predictions of `polr`, `multinom`, `betareg` and `geeglm` and the `emmeans` of `polr`; `\"\"` among numbers in a factor column with `levels` was an error; labels of only `\"\"` and null were all taken as missing.",
+   "ja": "因子の水準 `\"\"` で `polr`・`multinom`・`betareg`・`geeglm` の予測と `polr` の `emmeans` が止まった。`levels` のある因子の列の数の中の `\"\"` がエラーになった。`\"\"` と null だけのラベルがすべて欠測とみなされた"
+  },
+  {
+   "id": "RV285",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "general",
+   "en": "`null` in the place of the options object gave \"Cannot read properties of null\" in many functions (`mean(x, null)`, `pAdjust(p, null)`); it means no options.",
+   "ja": "オプションのオブジェクトの位置の `null` が多くの関数で \"Cannot read properties of null\" になった (`mean(x, null)`・`pAdjust(p, null)`)"
+  },
+  {
+   "id": "RV286",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "general",
+   "en": "`new Set([a, b]).forEach(tTest)` tested a sample against itself. A callback of (value, key, object) is now answered as f(value), or refused where the function needs a second sample.",
+   "ja": "`new Set([a, b]).forEach(tTest)` が標本を自分自身と比べていた"
+  },
+  {
+   "id": "RV287",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "general",
+   "en": "A formula stopped, or was wrong, for: a logical column compared with a string (never equal), `levels` inside a call (ignored), column names that are not ASCII in `aggregate`, `manova` and the block tests, an empty string in a weights column, `poly()` of several variables with an unnamed degree.",
+   "ja": "式が次で止まるか間違った: 論理値の列と文字列の比較 (常に不一致)、関数呼び出しの中の `levels` (無視)、`aggregate`・`manova`・ブロックの検定での ASCII でない列名、重みの列の空文字、次数を名前なしで渡した複数の変数の `poly()`"
+  },
+  {
+   "id": "RV288",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "A level of a factor and a variable whose columns have one name (level 2 of g beside a variable g2) were mixed up: `coeftest`, `coefci`, `polr`, `clm`, `clmm`, `multinom`, `betareg`, `rlm`, `rq`, the predictions and `emmeans` of `lmer`, `polr` and `clmm`, `simSlopes` and the mediation functions could use the coefficient or standard error of the other, or lose one. The later one is now called g2.1, with a warning.",
+   "ja": "因子の水準と変数の列が同じ名前になるとき (g の水準 2 と変数 g2) 取り違えた: `coeftest`・`coefci`・`polr`・`clm`・`clmm`・`multinom`・`betareg`・`rlm`・`rq`、`lmer`・`polr`・`clmm` の予測と `emmeans`、`simSlopes` と媒介分析の関数が、もう一方の係数や標準誤差を使うか、片方を失うことがあった"
+  },
+  {
+   "id": "RV289",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "general",
+   "en": "Large data could overflow the call stack (`drop1` and `step` of a fit without an intercept, `survPlotData` with some 100,000 times).",
+   "ja": "大きなデータで呼び出しスタックがあふれることがあった (切片のない当てはめの `drop1`・`step`、時点が 10 万ほどの `survPlotData`)"
+  },
+  {
+   "id": "RV290",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm`, `qr` (small tolerance): an exactly dependent column (a date beside its year, month and day) could be kept, so that `glm` gave coefficients of 1e10 and more, a wrong deviance and wrong degrees of freedom without a warning (as in R).",
+   "ja": "`glm`・`qr` (小さい許容): 厳密に従属する列 (年・月・日の列と並べた日付) が残ることがあり、`glm` が 1e10 以上の係数、間違った逸脱度と自由度を警告なしに返した (R も同じ)"
+  },
+  {
+   "id": "RV291",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`modelTables` (means) of a model without an intercept added the grand mean twice.",
+   "ja": "切片のないモデルの `modelTables` (平均) が全体平均を 2 回足した"
+  },
+  {
+   "id": "RV292",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`aov` with `Error()`: a covariate far from 0 (a calendar year) was left out of its stratum, and the other F tests were wrong.",
+   "ja": "`Error()` のある `aov` で、0 から遠い共変量 (西暦の年) が層から落ち、ほかの F 検定も間違った"
+  },
+  {
+   "id": "RV293",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`drop1`, `step`, `stepAIC` of a model without an intercept dropped a term into a model that is not the formula without it (R does so too).",
+   "ja": "切片のないモデルの `drop1`・`step`・`stepAIC` が、項を除いた式とは違うモデルと比べた (R も同じ)"
+  },
+  {
+   "id": "RV294",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`anova` of `lm` fits gave an F test for models whose offsets differ.",
+   "ja": "offset の違う `lm` の当てはめの `anova` が F 検定を返した"
+  },
+  {
+   "id": "RV295",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`predict` (lm, glm): no warning of a prediction that is not estimable when a predictor has large values; a level only in left-out rows stopped it.",
+   "ja": "`predict` (lm・glm): 予測変数の値が大きいと、推定できない予測の警告が出なかった。除かれた行にしかない水準で止まった"
+  },
+  {
+   "id": "RV296",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`vcovHC` and the tests on it lost digits for a covariate far from 0.",
+   "ja": "`vcovHC` とそれを使う検定が、0 から遠い共変量で桁を失った"
+  },
+  {
+   "id": "RV297",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`mauchlyTest`, `aovEz`: the p-value of Mauchly's test used a wrong third term of its expansion for more than three measurements (by up to 1.7e-3 in the cases seen; R does so too).",
+   "ja": "`mauchlyTest`・`aovEz`: 測定が 4 つ以上のとき、Mauchly の検定の p 値の展開の第 3 項が違っていた (見つかった差は最大 1.7e-3。R も同じ)"
+  },
+  {
+   "id": "RV298",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "The studentized residual of the one wrong point of an exact line was NaN or rounding noise (`lmRstudent`, `lmInfluence` and others); it is Infinity.",
+   "ja": "ちょうど直線に乗るデータの中の外れた 1 点のスチューデント化残差が NaN か丸めの数だった (`lmRstudent`・`lmInfluence` など)"
+  },
+  {
+   "id": "RV299",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`rq` (\"br\") could stop above the minimum of the check loss, without a warning, for covariates far from 0 (calendar years), their squares and products; `rqPredictInterval`, `rqAnova` and `rqSummary` (\"nid\", \"ker\") were wrong on such data.",
+   "ja": "0 から遠い共変量 (西暦の年)、その 2 乗・積で、`rq` (\"br\") が警告なしに損失の最小の手前で止まることがあった。そのようなデータで `rqPredictInterval`・`rqAnova`・`rqSummary` (\"nid\"・\"ker\") が間違った"
+  },
+  {
+   "id": "RV300",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`rqSummary` (se \"rank\") on tied data stopped with an error, or its limits changed with the order of the rows, the unit or the sign of a covariate.",
+   "ja": "同点のあるデータの `rqSummary` (se が \"rank\") がエラーで止まるか、端点が行の順、共変量の単位や符号で変わった"
+  },
+  {
+   "id": "RV301",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`rqAnova` left the first column out of the test even where it was not the constant; bootstrap standard errors of `rqSummary` depended on rounding.",
+   "ja": "`rqAnova` が、定数でないときも最初の列を検定から外した。`rqSummary` のブートストラップの標準誤差が丸めで変わった"
+  },
+  {
+   "id": "RV302",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nlsConfint` (profile): the limits depended on the units of the response and of the predictor, or were NaN, or too narrow where the profile has another branch.",
+   "ja": "`nlsConfint` (プロファイル): 端点が応答と予測変数の単位で変わり、NaN になり、プロファイルに別の枝があると狭すぎた"
+  },
+  {
+   "id": "RV303",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`nls`: \"port\" stopped with \"step factor reduced below minFactor\" where the bounded minimum exists (7 % of random problems); self-starting models of falling or negative curves stopped or ended in a local minimum.",
+   "ja": "`nls`: \"port\" が、範囲内に最小があるのに \"step factor reduced below minFactor\" で止まった (乱数の問題の 7 %)。減少する・負の曲線の自己開始モデルが止まるか局所解になった"
+  },
+  {
+   "id": "RV304",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` (Gamma with the inverse link, poisson and binomial with identity or log) stopped with \"no valid set of coefficients\" although the maximum exists, as R does.",
+   "ja": "`glm` (inverse リンクの Gamma、identity・log リンクの poisson と binomial) が、最大があるのに \"no valid set of coefficients\" で止まった (R も同じ)"
+  },
+  {
+   "id": "RV305",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glmPredict` took the offset of new data as 0 without a word for a fit with an offset array; it is an error unless `newoffset` is given. An offset of zeros no longer needs one.",
+   "ja": "offset を配列で渡した当てはめの `glmPredict` が、新しいデータの offset を黙って 0 とした"
+  },
+  {
+   "id": "RV306",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`rlm` (`wtMethod` \"inv\") counted rows of weight 0 as residuals of 0, which shrank the scale and the standard errors (as in MASS).",
+   "ja": "`rlm` (`wtMethod` が \"inv\") が重み 0 の行を残差 0 として数え、尺度と標準誤差が小さくなった (MASS も同じ)"
+  },
+  {
+   "id": "RV307",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`geeAnova` used the sandwich covariance for some rows of the table of a fit with jackknife standard errors (as geepack).",
+   "ja": "ジャックナイフの標準誤差の当てはめの `geeAnova` が、表の一部の行でサンドイッチの共分散を使った (geepack も同じ)"
+  },
+  {
+   "id": "RV308",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glmnet`, `cvGlmnet`: the null deviance was not that of the intercept model with an offset or weights; the multinomial path did not start at the unpenalised fit; folds of weight 0 counted in the standard error.",
+   "ja": "`glmnet`・`cvGlmnet`: 帰無逸脱度が切片だけのモデルのものでなかった。multinomial の経路が罰則のない当てはめから始まらなかった。重み 0 の分割が標準誤差に入った"
+  },
+  {
+   "id": "RV309",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`glm` (cloglog) did not warn of a group that is all 1; `multinom` reported separated data for an outlying row.",
+   "ja": "`glm` (cloglog) が、すべて 1 の群を警告しなかった。`multinom` が、外れた行を分離と報告した"
+  },
+  {
+   "id": "RV310",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clmConfint` (profile): limits where the likelihood ratio does not have the level: with a scale model (2.61 for 5.95), with cloglog and loglog and a covariate far from 0, with the cauchit link in small samples, and a finite limit where the profile levels off. With nominal effects and a category missing in one group the call failed or all limits were NaN.",
+   "ja": "`clmConfint` (プロファイル): 尤度比が水準にならない端点を返した: 尺度のモデル (5.95 のところ 2.61)、0 から遠い共変量の cloglog・loglog、小さな標本の cauchit、プロファイルが横ばいになるのに有限の端点。名義効果があり、ある群に 1 つのカテゴリがないと、失敗するかすべて NaN だった"
+  },
+  {
+   "id": "RV311",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clmm`: a random slope on, or products and squares of, a covariate far from 0 stopped below the maximum, with NaN standard errors or standard errors up to 50 times too small without a message; a slope on a covariate of small values stopped at a local optimum.",
+   "ja": "`clmm`: 0 から遠い共変量の変量の傾き・積・2 乗で最大の手前に止まり、標準誤差が NaN か、メッセージなしに最大で約 50 分の 1 になった。値の小さい共変量の傾きで局所解に止まった"
+  },
+  {
+   "id": "RV312",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clm`, `polr` with a covariate far from 0 in the scale part or in products: NaN standard errors, short of the maximum, `polrConfint` NaN, and `clm` called a valid fit invalid (code −3); `clmPredict` and `emmeans` of a scale model gave 0 or NaN.",
+   "ja": "0 から遠い共変量が尺度の部分や積にある `clm`・`polr`: 標準誤差が NaN、最大に届かない、`polrConfint` が NaN になった。`clm` が有効な当てはめを無効 (コード −3) とした。尺度のモデルの `clmPredict` と `emmeans` が 0 か NaN になった"
+  },
+  {
+   "id": "RV313",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clm`, `clmm` dropped the square of a date without a warning; they keep it, or warn.",
+   "ja": "`clm`・`clmm` が、日付の 2 乗を警告なしに落とした"
+  },
+  {
+   "id": "RV314",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clmm` without an intercept fitted a parameter that the data do not identify; `clmmPredict` (conditional) without the grouping factor gave population predictions without a word.",
+   "ja": "切片のない `clmm` が、データで決まらない母数を当てはめた。群の列のない `clmmPredict` (条件つき) が、黙って母集団の予測を返した"
+  },
+  {
+   "id": "RV315",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`clmConvergence` stopped with a singular matrix and `clmScaleTest` gave NaN for covariates far from 0 or in large or small units.",
+   "ja": "0 から遠い、または単位の大きい・小さい共変量で、`clmConvergence` が特異行列で止まり、`clmScaleTest` が NaN になった"
+  },
+  {
+   "id": "RV316",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`cvGlmnet`, `glmnetPredict`: a probability of exactly 0.5 gave the second class.",
+   "ja": "`cvGlmnet`・`glmnetPredict`: 確率がちょうど 0.5 のとき 2 番目のクラスになった"
+  },
+  {
+   "id": "RV317",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "Contrasts of log2 and log10 responses were back-transformed with exp; `log(y, base)` was not back-transformed.",
+   "ja": "log2・log10 の応答の対比を exp で逆変換した。`log(y, base)` は逆変換しなかった"
+  },
+  {
+   "id": "RV318",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The weights of `lmer`, `glmer` and `coxme` fits were not used for the frequencies of the grid.",
+   "ja": "`lmer`・`glmer`・`coxme` の重みが格子の頻度に入っていなかった"
+  },
+  {
+   "id": "RV319",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The means of the grid (covariates, an `offset` argument, `counterfactuals`) counted rows of weight 0, so that a grid depended on rows that take no part in the fit (R counts them).",
+   "ja": "格子の平均 (共変量、`offset`、`counterfactuals`) が重み 0 の行を数え、当てはめに関わらない行で格子が変わった (R は数える)"
+  },
+  {
+   "id": "RV320",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "The `offset` option for `clm`, `clmm` and `polr` had the wrong sign, or was ignored.",
+   "ja": "`clm`・`clmm`・`polr` の `offset` の選択肢の符号が逆か、無視された"
+  },
+  {
+   "id": "RV321",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "Tukey's adjustment over several sets of comparisons (`by: null`) used the family size of one set; it is changed to \"sidak\" with a note, as in R.",
+   "ja": "複数の組の比較をまとめた Tukey の補正 (`by: null`) が、1 つの組の大きさを使った"
+  },
+  {
+   "id": "RV322",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmeans` with a covariate far from 0: NaN beside an aliased column, off by up to 25 % for a nominal interaction of `clm`, and with lost digits for x² (`polr`, `clmm`, `glmer`).",
+   "ja": "0 から遠い共変量の `emmeans`: エイリアスの列があると NaN、`clm` の名義の交互作用で最大 25 % の誤差、x² で桁落ち (`polr`・`clmm`・`glmer`)"
+  },
+  {
+   "id": "RV323",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmeans` of `lmer` and `glmer` with a cell of only weight 0: estimable means were NaN.",
+   "ja": "重み 0 の行しかないセルがある `lmer`・`glmer` の `emmeans` で、推定できる平均が NaN になった"
+  },
+  {
+   "id": "RV324",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`jointTests` ignored grid options given with a grid, and `at` was ignored for variables that a counterfactual grid keeps at their data; both are errors.",
+   "ja": "格子と一緒に渡した格子の選択肢を `jointTests` が無視し、反実仮想の格子でデータのまま残る変数の `at` が無視された"
+  },
+  {
+   "id": "RV325",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "emmeans",
+   "en": "`emmeans` of a `clmm` fit with a missing weight stopped with an unclear error or took other rows.",
+   "ja": "重みに欠測のある `clmm` の `emmeans` が、わかりにくいエラーで止まるか、別の行を使った"
+  },
+  {
+   "id": "RV326",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmer`: a random slope on a covariate far from 0 gave errors, wrong fits, wrong standard errors and wrong degrees of freedom; the fit could be a local minimum (with one scalar effect on small data, with several effects, slopes or an outlier). The search no longer depends on the origin and unit of the covariates, and is proved global for one scalar effect.",
+   "ja": "`lmer`: 0 から遠い共変量の変量の傾きで、エラー、間違った当てはめ・標準誤差・自由度になった。当てはめが局所的な最小のことがあった (小さなデータのスカラーの効果 1 つ、複数の効果、傾き、外れ値)"
+  },
+  {
+   "id": "RV327",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmer`: a response fitted exactly by the fixed and random effects gave a residual standard deviation of 1e-9 at one origin of the covariate and an error at another; the error \"decreases without bound\" came for fits that have a proper minimum.",
+   "ja": "`lmer`: 固定効果と変量効果がちょうど合う応答で、共変量の原点により残差の標準偏差 1e-9 かエラーになった。最小のある当てはめで \"decreases without bound\" のエラーが出た"
+  },
+  {
+   "id": "RV328",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`glmer` with a covariate far from 0 did not converge or gave wrong standard errors; the unit of a covariate changed the standard errors and the `singular` flag.",
+   "ja": "0 から遠い共変量の `glmer` が収束しないか、間違った標準誤差を返した。共変量の単位で標準誤差と `singular` が変わった"
+  },
+  {
+   "id": "RV329",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`confintLmer`, `confintGlmer` (profile): limits too narrow or NaN where the profile has two minima, the fit is singular or a covariate lies far from 0; the last could also take minutes.",
+   "ja": "`confintLmer`・`confintGlmer` (プロファイル): プロファイルに最小が 2 つあるとき、当てはめが特異なとき、共変量が 0 から遠いとき、端点が狭すぎるか NaN になった。最後の場合は数分かかることもあった"
+  },
+  {
+   "id": "RV330",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmerAnova` types I and II: a covariate with a large mean was tested by another hypothesis; type III was NaN or depended on the unit of a covariate that is constant in one level.",
+   "ja": "`lmerAnova` の type I・II: 平均の大きい共変量で別の仮説を検定した。type III は、ある水準で一定の共変量で NaN になるか、その単位で変わった"
+  },
+  {
+   "id": "RV331",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`ranova`, `lmerStep` compared REML fits whose `scale()` or `poly()` columns were computed on different rows.",
+   "ja": "`ranova`・`lmerStep` が、`scale()` や `poly()` の列を違う行から計算した REML の当てはめどうしを比べた"
+  },
+  {
+   "id": "RV332",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`lmerContest`, `lmerAnova`: a joint F test lost a degree of freedom to the units of the coefficients (as lmerTest).",
+   "ja": "`lmerContest`・`lmerAnova`: 係数の単位により、同時の F 検定の自由度が 1 つ減った (lmerTest も同じ)"
+  },
+  {
+   "id": "RV333",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "Rows of weight 0 counted in sigma, BIC and the standard errors of `glmer` and in the hypotheses of `lmerAnova`; a level only in such rows, or left out for a missing weight, was an error or was counted.",
+   "ja": "重み 0 の行が、`glmer` の sigma・BIC・標準誤差と `lmerAnova` の仮説に入った。その行か、重みの欠測で除かれた行にしかない水準がエラーになるか、数えられた"
+  },
+  {
+   "id": "RV334",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`glmer`: a Gamma model with the inverse link stopped where a smaller starting theta gives the fit, and a `start` was ignored where the first step fails.",
+   "ja": "`glmer`: inverse リンクの Gamma のモデルが、より小さい theta から始めれば当てはまるのに止まった。最初の一歩が失敗すると `start` が無視された"
+  },
+  {
+   "id": "RV335",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "A call in a random-effects term failed in `lmerAnova` and in predictions with new data; `simulateLmer` ignored the weights of new data; `lsMeans` refused a term `factor(n)`.",
+   "ja": "変量効果の項の中の関数呼び出しが、`lmerAnova` と新しいデータの予測で失敗した。`simulateLmer` が新しいデータの重みを無視した。`lsMeans` が `factor(n)` の項を拒んだ"
+  },
+  {
+   "id": "RV336",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "mixed",
+   "en": "`coxme`: the fit of a random slope depended on the unit and origin of its covariate (the variance could be 0) or did not end; nested groups whose joined labels agree were taken for one.",
+   "ja": "`coxme`: 変量の傾きの当てはめが共変量の単位と原点で変わり (分散が 0 になることもあった)、または終わらなかった。つないだラベルが同じになる入れ子の群を 1 つとみなした"
+  },
+  {
+   "id": "RV337",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg`, `tobit` dropped log(scale) or a covariate as aliased, depending on a covariate's unit: wrong scale, standard errors and log-likelihood without a warning.",
+   "ja": "`survreg`・`tobit` が、共変量の単位により log(scale) か共変量をエイリアスとして落とし、尺度・標準誤差・対数尤度が警告なしに間違った"
+  },
+  {
+   "id": "RV338",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survreg` with a stratum without an event gave a fit below the null model or below the attainable likelihood without a warning.",
+   "ja": "事象のない層のある `survreg` が、帰無モデルや届くはずの尤度より低い当てはめを警告なしに返した"
+  },
+  {
+   "id": "RV339",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`coxph`, `survreg`, `crr`, `clogit` with the square or products of a covariate far from 0 dropped columns (NaN), stopped below the maximum or gave wrong standard errors; the curves of `survfitCoxph` and `predictCrr` were 0, 1 or NaN.",
+   "ja": "0 から遠い共変量の 2 乗や積のある `coxph`・`survreg`・`crr`・`clogit` が、列を落とす (NaN)、最大の手前で止まる、間違った標準誤差を返すことがあった。`survfitCoxph` と `predictCrr` の曲線が 0・1・NaN になった"
+  },
+  {
+   "id": "RV340",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfitCoxph`: curves and standard errors were NaN where the baseline hazard underflows (one row far from the others).",
+   "ja": "`survfitCoxph`: 基準ハザードがアンダーフローするとき (1 行だけ離れている)、曲線と標準誤差が NaN になった"
+  },
+  {
+   "id": "RV341",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`tmerge` read `\"\"` in a numeric value column as 0.",
+   "ja": "`tmerge` が、数の値の列の `\"\"` を 0 と読んだ"
+  },
+  {
+   "id": "RV342",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`survfit`: se(rmean) of a curve with a robust variance was not robust (as in R); it is the jackknife's.",
+   "ja": "`survfit`: 頑健な分散の曲線の se(rmean) が頑健でなかった (R も同じ)"
+  },
+  {
+   "id": "RV343",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`coxphResiduals`: `collapse` ordered numeric ids as text and was refused for a right-censored fit with `id`. `coxph` with frailty accepted a weight of 0. `survreg` kept a missing cluster label.",
+   "ja": "`coxphResiduals`: `collapse` が数の id を文字として並べ、`id` のある右側打ち切りの当てはめで拒んだ。frailty のある `coxph` が重み 0 を受け付けた。`survreg` が欠測のクラスタのラベルを残した"
+  },
+  {
+   "id": "RV344",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`coxph` gave no warning for some separated data; `coxZph` (km) gave rounding noise where the transform is constant (now an error); `coxmeAnova` depended on the order of the models.",
+   "ja": "`coxph` が一部の分離したデータで警告しなかった。`coxZph` (km) が、変換が一定のとき丸めの数を返した。`coxmeAnova` がモデルの順で変わった"
+  },
+  {
+   "id": "RV345",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`wilcoxTest`, `pairwiseWilcoxTest`, `wilcoxTOST`, `flignerTest`, `quadeTest`, `ansariTest`: differences, deviations and ranges of decimals that are equal up to rounding were not ties, so that p changed with the unit of the data (paired `wilcoxTest`: 0.0391 in tenths, 0.0313 in whole numbers; R does so).",
+   "ja": "`wilcoxTest`・`pairwiseWilcoxTest`・`wilcoxTOST`・`flignerTest`・`quadeTest`・`ansariTest`: 小数の差・偏差・範囲が丸めの範囲で等しくても同順位にならず、p がデータの単位で変わった (対応のある `wilcoxTest` で、0.1 単位の値では 0.0391、整数では 0.0313。R も同じ)"
+  },
+  {
+   "id": "RV346",
+   "since": null,
+   "fixed": "1.49.2",
    "severity": "medium",
    "foundBy": "review",
    "area": "tests",
-   "en": "powerTTest, powerPropTest, powerAnovaTest and the pwr functions: a significance level below 2e-4 solved for was up to 100 times too large (as in R).",
-   "ja": "`powerTTest`・`powerPropTest`・`powerAnovaTest` と `pwr` の関数で、2e-4 より小さい有意水準を逆算すると、最大で約 100 倍大きい値になった (R も同じ)"
+   "en": "`flignerTest` gave a p-value of rounding noise where all absolute deviations are equal; it is NaN.",
+   "ja": "偏差の絶対値がすべて等しいとき `flignerTest` が丸めによる p 値を返した"
+  },
+  {
+   "id": "RV347",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`tTOST`, `tsumTOST`: the interval of Glass's delta left out its own estimate for unequal standard deviations, and the paired one ignored the correlation of the pairs (as TOSTER).",
+   "ja": "`tTOST`・`tsumTOST`: 標準偏差が等しくないと、Glass のデルタの区間が推定値を含まなかった。対応のある場合は対の相関を無視した (TOSTER も同じ)"
+  },
+  {
+   "id": "RV348",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`bootTTOST`: studentized limits of 1e13 for data with decimals, and limits that depended on the unit where a resample is constant; resamples with the observed statistic were counted by rounding.",
+   "ja": "`bootTTOST`: 小数のデータで studentized の限界が 1e13 になり、一定の再標本があると単位で変わった。観測値と同じ統計量の再標本が丸めで数えられた"
+  },
+  {
+   "id": "RV349",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`mcreg` (Passing-Bablok and the others) on decimal data: slopes equal to −1 or to each other up to rounding changed the slope, the interval, the standard errors and the cusum test with the unit.",
+   "ja": "小数のデータの `mcreg` (Passing-Bablok など): 丸めの範囲で −1 や互いに等しい傾きのため、傾き・区間・標準誤差・cusum 検定が単位で変わった"
+  },
+  {
+   "id": "RV350",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`mcreg` (bootstrap): the BCa interval could leave out the estimate on data in whole numbers (0.8452 to 0.8541 for the slope 1); \"tBoot\" gave limits of 1e14 or stopped where one resample has no standard error; a resample with covariance 0 had a Deming slope of 1e16.",
+   "ja": "`mcreg` (ブートストラップ): 整数のデータで BCa の区間が推定値を含まないことがあった (傾き 1 に対し 0.8452〜0.8541)。標準誤差のない再標本が 1 つあると \"tBoot\" の限界が 1e14 になるか止まった。共分散 0 の再標本の Deming の傾きが 1e16 になった"
+  },
+  {
+   "id": "RV351",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`tTest`, `tost`, `tTOST`, `logTOST`, `cohensD` (paired): differences constant up to rounding gave t of 1e14 and more; they are the error of constant data. `leveneTest`: F from rounding noise where all deviations are equal.",
+   "ja": "`tTest`・`tost`・`tTOST`・`logTOST`・`cohensD` (対応あり): 丸めの範囲で一定の差で t が 1e14 以上になった。`leveneTest`: 偏差がすべて等しいとき丸めの F を返した"
+  },
+  {
+   "id": "RV352",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`poissonTest`: the expected count of a comparison with a ratio `r` other than 1 was wrong (7.97 for 11.80 in one case; as R). The p-value was right.",
+   "ja": "`poissonTest`: 1 以外の比 `r` での期待度数が間違った (ある例で 11.80 のところ 7.97。R も同じ)。p 値は正しかった"
+  },
+  {
+   "id": "RV353",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`propTest` with two groups and given `p`: the continuity correction exceeded the distance (X² 0.15 for a perfect fit; as R).",
+   "ja": "`p` を与えた 2 群の `propTest`: 連続修正が隔たりを超えた (完全に合うデータで X² 0.15。R も同じ)"
+  },
+  {
+   "id": "RV354",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`shirleyWilliamsTest` (permutations): the two-sided p-value differed between x and −x (as PMCMRplus), and permutations equal to the observed statistic were not all counted.",
+   "ja": "`shirleyWilliamsTest` (並べ替え): 両側の p 値が x と −x で違った (PMCMRplus も同じ)。観測値と等しい並べ替えが一部数えられなかった"
+  },
+  {
+   "id": "RV355",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`ansariTest` (`confInt`): the estimate could be an end of the search range, NaN or depend on the unit; 8000 values per group took 100 s and 3 GB.",
+   "ja": "`ansariTest` (`confInt`): 推定値が探索の範囲の端か NaN になるか、単位で変わった。各群 8000 個で 100 秒と 3 GB かかった"
+  },
+  {
+   "id": "RV356",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "The asymptotic intervals of `wilcoxTest`, `wilcoxTOST` and `ansariTest` were useless for data in small units, their roots being found to an absolute 1e-4 (as in R); `tolRoot: 1e-4` gives R's.",
+   "ja": "`wilcoxTest`・`wilcoxTOST`・`ansariTest` の漸近的な区間は、根を絶対値で 1e-4 までしか求めないので、小さな単位のデータでは役に立たなかった (R も同じ)"
+  },
+  {
+   "id": "RV357",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`wilcoxTest` with infinite values and ties: an interval could have a finite end where no finite shift is rejected.",
+   "ja": "無限大の値と同順位のある `wilcoxTest`: 有限のずれがどれも棄却されないのに、区間の端が有限になることがあった"
+  },
+  {
+   "id": "RV358",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`free1way` with `mu` other than 0: exact and Monte Carlo permutation p-values were given for residuals that are not exchangeable; the asymptotic one is now given with a warning, and its variance has changed.",
+   "ja": "`mu` が 0 でない `free1way`: 交換可能でない残差に、正確・モンテカルロの並べ替えの p 値を返した"
+  },
+  {
+   "id": "RV359",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`free1wayConfint`: PI, AUC and OVL depended on `mu`, OVL was wrong for large loglog and cloglog shifts, and `level` was not checked.",
+   "ja": "`free1wayConfint`: PI・AUC・OVL が `mu` で変わり、大きな loglog・cloglog のずれで OVL が間違った。`level` を検査しなかった"
+  },
+  {
+   "id": "RV360",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`gamesHowellTest`, `emmeans`, `tTOST`: p was NaN where 2 degrees of freedom rounded to just below 2.",
+   "ja": "`gamesHowellTest`・`emmeans`・`tTOST`: 自由度 2 が丸めで 2 をわずかに下回ると p が NaN になった"
+  },
+  {
+   "id": "RV361",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`chisqTest`: a typed array `y` was taken for the options, and a simulated p-value was given for an undefined statistic. `pairwisePropTest`: one undefined pair stopped the whole table. `dunnTest`: chi² counted rows with a missing label as a group.",
+   "ja": "`chisqTest`: 型付き配列の `y` を選択肢とみなし、定まらない統計量に模擬の p 値を返した。`pairwisePropTest`: 定まらない対が 1 つあると表全体が止まった。`dunnTest`: カイ二乗が欠測のラベルの行を群として数えた"
+  },
+  {
+   "id": "RV362",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`pearsonTest` (normality): values equal to the mean changed their class with the unit of the data. `shapiroTest` lost digits for data far from 0.",
+   "ja": "`pearsonTest` (正規性): 平均に等しい値の級がデータの単位で変わった。`shapiroTest` が 0 から遠いデータで桁を失った"
+  },
+  {
+   "id": "RV363",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`ICC` with missing ratings could stop at a local minimum. `icc`: NaN bounds and p for perfect agreement. `kappa2`: a z of rounding noise with a constant rater.",
+   "ja": "欠測のある `ICC` が局所解で止まることがあった。`icc`: 完全な一致で限界と p が NaN。`kappa2`: 一定の評価者で丸めの z を返した"
+  },
+  {
+   "id": "RV364",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`grubbsTest`: the end tested at a tie depended on the unit. `jonckheereTest`: the label `\"\"` was an error. `bartlettTest`, `TukeyHSD`: no warning when every group is constant.",
+   "ja": "`grubbsTest`: 同点のとき検定する端が単位で変わった。`jonckheereTest`: ラベル `\"\"` がエラーになった。`bartlettTest`・`TukeyHSD`: どの群も一定のとき警告がなかった"
+  },
+  {
+   "id": "RV365",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`powerPropTest`: an unknown proportion could be below 0 or above 1 (p2 1.0226), or on the other side of the given one without a warning.",
+   "ja": "`powerPropTest`: 未知の割合が 0 未満や 1 超 (p2 1.0226) になるか、警告なしに既知の割合の反対側になった"
+  },
+  {
+   "id": "RV366",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`powerCT`, `ssizeCT`: an error when every control of the pilot data has the event, and hazards above 1 for a risk ratio above 1. `powerStratify`, `ssizeStratify`: `timeUnit` below 1 and `gVec` that does not sum to 1 gave numbers.",
+   "ja": "`powerCT`・`ssizeCT`: 予備データの対照がすべて事象を起こすとエラーになり、リスク比が 1 を超えるとハザードが 1 を超えた。`powerStratify`・`ssizeStratify`: 1 未満の `timeUnit` や合計が 1 でない `gVec` に数を返した"
+  },
+  {
+   "id": "RV367",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`powerFree1wayTest`: wrong or NaN with a class of probability 0, and no `n` for a fractional `allocRatio`.",
+   "ja": "`powerFree1wayTest`: 確率 0 の級があると間違うか NaN になり、整数でない `allocRatio` で `n` を求められなかった"
+  },
+  {
+   "id": "RV368",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "The `epi*` sample sizes: a whole group size was rounded up by one, and a true difference on the margin in decimals gave an error or 1e33.",
+   "ja": "`epi*` の標本サイズ: ちょうど整数の群の大きさを 1 つ切り上げ、小数で境界に等しい差でエラーか 1e33 になった"
+  },
+  {
+   "id": "RV369",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`rocTest` (\"venkatraman\") with tied values depended on the order of the rows and rejected far too often (up to 35 % at 5 %; as pROC).",
+   "ja": "同順位のある `rocTest` (\"venkatraman\") が行の順で変わり、棄却しすぎた (5 % の水準で最大 35 %。pROC も同じ)"
+  },
+  {
+   "id": "RV370",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "The default points of `ciSe` and `ciSp` missed the points of the curve at 0.3, 0.6 and 0.7 by rounding (as R's `seq`).",
+   "ja": "`ciSe` と `ciSp` の既定の点が、丸めで曲線の 0.3・0.6・0.7 の点を外した (R の `seq` も同じ)"
+  },
+  {
+   "id": "RV371",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`powerRocTest`: `kappa` had no effect on the number of cases of two unpaired curves, an undefined one counted as 1, and `power`, `sigLevel` and `kappa` were not checked for two curves.",
+   "ja": "`powerRocTest`: 対応のない 2 曲線の症例数に `kappa` が効かず、undefined を 1 とみなした。2 曲線では `power`・`sigLevel`・`kappa` を検査しなかった"
+  },
+  {
+   "id": "RV372",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`smoothRoc`, `varRoc`: numbers of rounding noise, NaN curves or a NaN AUC for points without a binormal line or a density that is infinite at a value of the data; now an error.",
+   "ja": "`smoothRoc`・`varRoc`: 二項正規の直線が決まらない点や、データの値で無限大になる密度で、丸めの数、NaN の曲線や AUC を返した"
+  },
+  {
+   "id": "RV373",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`predictRma`, `predictRmaMv`, `metareg`: a row of `newmods` in the order of the columns given was read in the order of the model when a constant or redundant column had been moved or dropped: wrong predictions without a message.",
+   "ja": "`predictRma`・`predictRmaMv`・`metareg`: 定数や冗長な列が移動・除去されると、渡した列の順の `newmods` をモデルの順で読み、黙って間違った予測を返した"
+  },
+  {
+   "id": "RV374",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rma`, `metagen` (ML, REML) could return the lower of two maxima of the likelihood of tau², and stopped far from the maximum for effects in small units; `rma` gave a rank error for moderators in large units.",
+   "ja": "`rma`・`metagen` (ML・REML) が、tau² の尤度の 2 つの極大のうち低い方を返すことがあり、小さな単位の効果では最大から遠い所で止まった。単位の大きい調整変数で `rma` がランクのエラーになった"
+  },
+  {
+   "id": "RV375",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`predictRma`, `predictRmaMv`, `robustRma` with the cube of a year: standard errors off by 20 %, predictions by 8 %; powers of a year were dropped as redundant although the data determine them.",
+   "ja": "年の 3 乗を使う `predictRma`・`predictRmaMv`・`robustRma`: 標準誤差が 20 %、予測が 8 % ずれた。データで決まる年の冪を冗長として落とした"
+  },
+  {
+   "id": "RV376",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`predictRmaMv` of a robust fit (CR2) used the degrees of freedom of the intercept for every prediction.",
+   "ja": "頑健な当てはめ (CR2) の `predictRmaMv` が、どの予測にも切片の自由度を使った"
+  },
+  {
+   "id": "RV377",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaMv` stopped below the maximum of the likelihood: struct GEN in most fits with 3 or more columns (by up to 6.5), pairs of levels that never occur together (UN, GEN), spatial structures with a second term, HCS and HAR with few estimates.",
+   "ja": "`rmaMv` が尤度の最大の手前で止まった: 3 列以上の GEN のほとんど (最大 6.5)、同時に現れない水準の対 (UN・GEN)、ほかの項のある空間の構造、推定値の少ない HCS・HAR"
+  },
+  {
+   "id": "RV378",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaMv` (UN, GEN) could return correlations that no correlation matrix has where some were fixed or a start was given.",
+   "ja": "`rmaMv` (UN・GEN) が、一部を固定したり初期値を渡したりすると、相関行列にならない相関を返すことがあった"
+  },
+  {
+   "id": "RV379",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaMv` with a spatial structure and estimates with a trend: tau² and the range ran to 1e14, where the coefficients and the likelihood were rounding error; the fit could depend on the order of the rows or the unit. `robustRma` of such a fit was rounding error too.",
+   "ja": "推定値に傾向のある空間の構造の `rmaMv`: tau² と範囲が 1e14 まで進み、係数と尤度が丸めの誤差になった。行の順や単位で変わることもあった。その `robustRma` も丸めの誤差だった"
+  },
+  {
+   "id": "RV380",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`confintRmaMv`, `profileRmaMv`: profiles that were not maximised over the other components (NaN, or limits too near the estimate: tau² 0.651 for 2.694), and limits near 1e15 for Infinity.",
+   "ja": "`confintRmaMv`・`profileRmaMv`: ほかの成分について最大化していないプロファイル (NaN、または推定値に近すぎる限界: tau² が 2.694 のところ 0.651) と、Infinity のところ 1e15 ほどの限界"
+  },
+  {
+   "id": "RV381",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaGlmm` (CM.EL): wrong likelihood, estimates and standard errors for some tables without a message, NaN heterogeneity tests with rare control events, and an arbitrary tau² or slope where the likelihood has no finite maximum (now an error).",
+   "ja": "`rmaGlmm` (CM.EL): 一部の表で尤度・推定値・標準誤差が黙って間違い、対照の事象がまれだと異質性の検定が NaN、尤度に有限の最大がないと任意の tau² や傾きを返した"
+  },
+  {
+   "id": "RV382",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`pWeightedChisq`, and with it the tau² intervals and the GENQ and GENQM estimates, was far too small with many unequal weights, and off by up to 1e-3 with a few very unequal ones.",
+   "ja": "`pWeightedChisq` と、それを使う tau² の区間・GENQ・GENQM の推定値が、等しくない重みが多いと小さすぎ、大きく違う重みが少数だと最大 1e-3 ずれた"
+  },
+  {
+   "id": "RV383",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`trimfill` named the side trimmed as the side filled, and an explicit `side` filled the opposite side.",
+   "ja": "`trimfill` が、除いた側を補った側として示し、`side` を指定すると反対側を補った"
+  },
+  {
+   "id": "RV384",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rmaGlmm`: the Wald test QE was rounding noise where the tables with positive weight do not identify every coefficient; a study with an empty group counted as a table at the end of its range.",
+   "ja": "`rmaGlmm`: 重みが正の表で係数が決まらないとき Wald の QE が丸めの数だった。空の群のある研究を範囲の端の表として数えた"
+  },
+  {
+   "id": "RV385",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`metapropGlmm`, `metacum`, `metainf` stopped or lost steps for equal proportions.",
+   "ja": "割合がすべて等しいとき `metapropGlmm`・`metacum`・`metainf` が止まるか、段階を失った"
+  },
+  {
+   "id": "RV386",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`metainc`, `metacont`, `metaprop`, `metacor`, `metamean`, `metarate` did not keep the effect measure, so that `format` showed ratios as logarithms.",
+   "ja": "`metainc`・`metacont`・`metaprop`・`metacor`・`metamean`・`metarate` が効果の尺度を結果に残さず、`format` が比を対数のまま示した"
+  },
+  {
+   "id": "RV387",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`rma`: an own column of 1 that is not first was not the intercept; with equal estimates through the origin QE was 0 (as metafor). `regtest` (\"lm\") lost digits for a moderator far from 0.",
+   "ja": "`rma`: 最初でない自前の 1 の列が切片にならなかった。原点を通り推定値がすべて等しいとき QE が 0 だった (metafor も同じ)。`regtest` (\"lm\") が 0 から遠い調整変数で桁を失った"
+  },
+  {
+   "id": "RV388",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`metaSubgroup` took a missing label for a subgroup, `discomb` and `netcomb` ignored an unknown `inactive` component: now errors. `metacont` (SMD) lost accuracy for groups of millions; `pairwise` gave a standard error with an sd of 0 in one arm.",
+   "ja": "`metaSubgroup` が欠測のラベルを部分群とし、`discomb`・`netcomb` が知らない `inactive` の成分を無視した。`metacont` (SMD) が数百万例の群で精度を失い、`pairwise` が片方の群の標準偏差 0 で標準誤差を返した"
+  },
+  {
+   "id": "RV389",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`predictRmaMv` stopped at a missing value in `newmods`; `rma` with `control.maxiter: 1000` was an error where the default gives an estimate.",
+   "ja": "`predictRmaMv` が `newmods` の欠測値で止まった。`rma` が、既定で推定できるデータで `control.maxiter: 1000` だとエラーになった"
+  },
+  {
+   "id": "RV390",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`arima` with regressors: standard errors (and a little the coefficients) depended on the origin of a regressor; with dates a standard error was 6 times too large, NaN or 20 times too small without a warning. With a seasonal difference and missing values, or a fixed coefficient, the fit could stop below the maximum.",
+   "ja": "説明変数のある `arima`: 標準誤差 (と係数もわずかに) が説明変数の原点で変わった。日付では、警告なしに 6 倍大きい、NaN、20 分の 1 になった。季節階差と欠測、または固定した係数があると、最大の手前で止まることがあった"
+  },
+  {
+   "id": "RV391",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`arima` (ML, d + D of 1 or more) could end beside a unit root, 3 to 7 log-likelihood units below the maximum, with a standard error near 0; or at the lower of two maxima.",
+   "ja": "`arima` (ML、d + D が 1 以上) が、最大より対数尤度で 3〜7 低い単位根のそばで、標準誤差ほぼ 0 で終わるか、2 つの極大の低い方で終わることがあった"
+  },
+  {
+   "id": "RV392",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`forecastArima`, `autoArima`: the residual variance, and so the intervals, grew with the level of a differenced series and depended on the origin of a regressor.",
+   "ja": "`forecastArima`・`autoArima`: 残差分散とそれによる区間が、階差をとった系列の水準とともに大きくなり、説明変数の原点で変わった"
+  },
+  {
+   "id": "RV393",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`autoArima` gave an exact seasonal pattern a drift of the step per season, not per observation, and removed missing values before the seasonal differencing, so that d could be wrong.",
+   "ja": "`autoArima` が、厳密な季節の並びに、観測ごとでなく季節ごとの変化を drift として与え、季節階差の前に欠測を除いたので d が違うことがあった"
+  },
+  {
+   "id": "RV394",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`predictHoltWinters`: the intervals of a multiplicative fit were too narrow (as in R).",
+   "ja": "`predictHoltWinters`: 乗法の当てはめの区間が狭すぎた (R も同じ)"
+  },
+  {
+   "id": "RV395",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`thetaf` of a seasonal series with values at or below 0: lower limits above the upper ones or forecasts of 1e14 without a warning.",
+   "ja": "0 以下の値のある季節の系列の `thetaf`: 下限が上限を超えるか、予測が 1e14 になり、警告もなかった"
+  },
+  {
+   "id": "RV396",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`arima` with d + D of 2 or more: the log-likelihood, sigma2 and standard errors depended on the level of the series, and counted a past level as an observation or left an observation out after a long gap. Seasonal series at a level of some thousands stopped with \"non-finite value supplied by optim\".",
+   "ja": "d + D が 2 以上の `arima`: 対数尤度・sigma2・標準誤差が系列の水準で変わり、過去の水準を観測に数えるか、長い欠測の後の観測を落とした。水準が数千の季節の系列が \"non-finite value supplied by optim\" で止まった"
+  },
+  {
+   "id": "RV397",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`arima` (CSS) with missing values left out seasonal differences whose two values are observed.",
+   "ja": "欠測のある `arima` (CSS) が、2 つの値がどちらも観測されている季節階差を除いた"
+  },
+  {
+   "id": "RV398",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`ets`, `ses`, `holt`: sigma2 and the intervals shrank with the share of missing values (as in forecast); `ses` and `holt` with a simple start failed on a missing first value; `holt` and `hw` with `damped` used the simple start.",
+   "ja": "`ets`・`ses`・`holt`: 欠測の割合だけ sigma2 と区間が小さくなった (forecast も同じ)。初期値が simple の `ses`・`holt` が最初の値の欠測で失敗した。`damped` の `holt`・`hw` が simple の初期値を使った"
+  },
+  {
+   "id": "RV399",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`arima`, `autoArima`, `arima0` with a frequency that is not an integer: \"Invalid array length\", or every seasonal model silently dropped. `ar` (mle) silently cut a given `orderMax` to 12.",
+   "ja": "整数でない frequency の `arima`・`autoArima`・`arima0`: \"Invalid array length\" になるか、季節のモデルがすべて黙って落ちた。`ar` (mle) が `orderMax` を黙って 12 に切った"
+  },
+  {
+   "id": "RV400",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`boxCox` with a negative `lambda` gave a number for a negative value; the forecast functions now warn of values without a transform.",
+   "ja": "負の `lambda` の `boxCox` が負の値に数を返した"
+  },
+  {
+   "id": "RV401",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`accuracy`: ACF1 paired errors that are not neighbours when a value is missing. `forecast` of a long-period series with missing values differed from `stlf`. `dmTest` gave p 1e-143 for a constant loss difference.",
+   "ja": "`accuracy`: 欠測があると、隣り合わない誤差を対にして ACF1 を計算した。周期の長い欠測のある系列の `forecast` が `stlf` と違った。`dmTest` が一定の損失の差で p 1e-143 を返した"
+  },
+  {
+   "id": "RV402",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "timeseries",
+   "en": "`terasvirtaTest`, `whiteTest` (type \"F\") rejected 11 % at 5 % for 20 values (as in tseries). `cpgram` of a constant series drew rounding noise. A forecast level of 0.005 gave the 50 % limits. `structTS` could return a variance of −1e-13.",
+   "ja": "`terasvirtaTest`・`whiteTest` (type が \"F\") が、20 個の値では 5 % の水準で 11 % 棄却した (tseries も同じ)。`cpgram` が一定の系列で丸めの数を描いた。予測の水準 0.005 が 50 % の限界になった。`structTS` が −1e-13 の分散を返すことがあった"
+  },
+  {
+   "id": "RV403",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`naiveBayesPredict` replaced a density that underflows by 0.001, more than the densities of a variable in large units: an impossible class won and the answer depended on the unit (as in e1071). A declared class without rows made every posterior NaN.",
+   "ja": "`naiveBayesPredict` が、アンダーフローした密度を 0.001 に置き換え、大きな単位の変数の密度より大きくなった。ありえないクラスが選ばれ、答えが単位で変わった (e1071 も同じ)。行のない宣言だけのクラスで事後確率がすべて NaN になった"
+  },
+  {
+   "id": "RV404",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`naiveBayes` of a matrix ignored `naAction`, while `dataUsage` said that rows were dropped.",
+   "ja": "行列の `naiveBayes` が `naAction` を無視したのに、`dataUsage` は行を除いたと示した"
+  },
+  {
+   "id": "RV405",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`manova`: `as.numeric(y)` with a null or `\"\"` replaced y by the codes of its values sorted as text.",
+   "ja": "`manova`: null や `\"\"` のある `as.numeric(y)` が、y を文字の順に並べた値の番号に置き換えた"
+  },
+  {
+   "id": "RV406",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`classIntervals` (\"fixed\") threw `fixedBreaks` away when the default number of classes reached the number of distinct values (as classInt).",
+   "ja": "`classIntervals` (\"fixed\") が、既定の階級の数が異なる値の数に達すると `fixedBreaks` を捨てた (classInt も同じ)"
+  },
+  {
+   "id": "RV407",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`ckmeans`: the variance of a cluster of equal decimals was 1e-33, not 0, and too many clusters were chosen (6 for 1); values of weight 0 changed the number chosen; the best partition could be missed where groups lie far apart (also `classIntervals` \"fisher\" and \"jenks\").",
+   "ja": "`ckmeans`: 等しい小数のクラスタの分散が 0 でなく 1e-33 になり、クラスタを選びすぎた (1 のところ 6)。重み 0 の値で選ばれる数が変わった。群が離れていると最適な分割を逃すことがあった (`classIntervals` の \"fisher\"・\"jenks\" も)"
+  },
+  {
+   "id": "RV408",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`factanal`: the regression scores of a promax rotation left out the correlations of the factors (as in R); scores of integer typed arrays were truncated.",
+   "ja": "`factanal`: promax 回転の回帰の得点が因子の相関を入れていなかった (R も同じ)。整数の型付き配列では得点が切り捨てられた"
+  },
+  {
+   "id": "RV409",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`mjca` (\"indicator\"): the principal coordinates and correlations of supplementary categories were too small (as in ca).",
+   "ja": "`mjca` (\"indicator\"): 補助カテゴリの主座標と相関が小さすぎた (ca も同じ)"
+  },
+  {
+   "id": "RV410",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`lda` accepted a variable that is constant within groups up to rounding (scalings of 5e16). `ldaPredict` returned nothing for data with a predictor named `values`.",
+   "ja": "`lda` が、丸めの範囲で群内一定の変数を受け付けた (係数が 5e16)。`values` という名前の予測変数のあるデータで `ldaPredict` が何も返さなかった"
+  },
+  {
+   "id": "RV411",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "multivariate",
+   "en": "`kmeans` refused centers in a typed array; `classIntervals` (\"sd\") with an unsorted `sdM` gave breaks that do not increase.",
+   "ja": "`kmeans` が型付き配列の中心を拒んだ。並べ替えていない `sdM` の `classIntervals` (\"sd\") が増加しない区切りを返した"
+  },
+  {
+   "id": "RV412",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "smoothing",
+   "en": "`loess` (default surface): fitted values far outside the data for near-ties of x (127.85 for y 33.1), values of x that differ by rounding (0.3 and 0.1 + 0.2: predictions of 1e14), a point at the bandwidth (125 for a constant series of 100), or a value of x that many rows share (even a straight line was missed); fits drawn towards 0 where the neighbours have too few distinct values. R's surface does the same in part.",
+   "ja": "`loess` (既定の面): ほとんど等しい x (y 33.1 のところ 127.85)、丸めだけ違う x (0.3 と 0.1 + 0.2 で 1e14)、帯域の端の点 (100 の一定の系列で 125)、多くの行が同じ値の x (直線さえ外した) で、当てはめがデータから大きく外れた。近くの点の異なる値が少ないと 0 に引き寄せられた。一部は R の面も同じ"
+  },
+  {
+   "id": "RV413",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "smoothing",
+   "en": "`loess` with prior weights: the residual scale, the standard errors of `predictLoess` and the F of `anovaLoess` ignored the weights or did not belong to the weighted fit (in part as in R).",
+   "ja": "重みのある `loess`: 残差の尺度、`predictLoess` の標準誤差、`anovaLoess` の F が、重みを無視するか重みつきの当てはめと合わなかった (一部は R も同じ)"
+  },
+  {
+   "id": "RV414",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "smoothing",
+   "en": "`loess` with several predictors: a rare 0/1 predictor gave another fit than the same one coded 1/2; `enpTarget` counted dropped squares; nearly collinear predictors gave a fit up to 1 off; `s` was NaN for x near 1e160. The last value of `loessSmooth` could be NaN.",
+   "ja": "複数の予測変数の `loess`: まれな 0/1 の予測変数で、1/2 と書いたときと違う当てはめになった。`enpTarget` が落とした 2 乗の項を数えた。ほとんど共線の予測変数で最大 1 ずれた。x が 1e160 付近で `s` が NaN。`loessSmooth` の最後の値が NaN になることがあった"
+  },
+  {
+   "id": "RV415",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "smoothing",
+   "en": "`ppr` lost the direction for predictors of very different units. `lowess` with a small `f`, and `supsmu` (\"cv\"), jumped with the unit or the origin of the data.",
+   "ja": "`ppr` が、単位の大きく違う予測変数で方向を失った。小さい `f` の `lowess` と `supsmu` (\"cv\") が、データの単位や原点で飛んだ"
+  },
+  {
+   "id": "RV416",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`qcc` (np) kept the centre of the calibration data for new groups of another size, with false violating runs (as qcc).",
+   "ja": "`qcc` (np) が、大きさの違う新しい群にも較正データの中心を使い、偽の連の異常を出した (qcc も同じ)"
+  },
+  {
+   "id": "RV417",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`processCapability`: the interval of Cpm was too wide away from the target (as qcc). `mqcc` read one-column matrices of `newdata` transposed. The charts counted `\"\"` in `newdata` as 0.",
+   "ja": "`processCapability`: 目標から離れると Cpm の区間が広すぎた (qcc も同じ)。`mqcc` が 1 列の行列の `newdata` を転置して読んだ。管理図が `newdata` の `\"\"` を 0 とした"
+  },
+  {
+   "id": "RV418",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "Values on a border were put on one side by rounding: `quantile` types 1 to 3 (`quantile(1:100, 0.07)` type 1: 8 for 7), `boxplotStats` (the fence), `cut`, `mean` (`trim`), `qcc` and `shewhartRules` (the centre). R does so.",
+   "ja": "境目にある値が丸めでどちらかに入った: `quantile` の type 1〜3 (1〜100 の 0.07 で 7 のところ 8)、`boxplotStats` (ひげの限界)、`cut`、`mean` (`trim`)、`qcc`・`shewhartRules` (中心)。R も同じ"
+  },
+  {
+   "id": "RV419",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`paretoChart` joined `\"\"` to the total as text; `xtabs` summed `\"\"` among the weights as 0. `rank` took `naLast` \"k\" or \"f\" as \"last\".",
+   "ja": "`paretoChart` が `\"\"` を文字として合計につないだ。`xtabs` が重みの `\"\"` を 0 として足した。`rank` が `naLast` の \"k\"・\"f\" を \"last\" とした"
+  },
+  {
+   "id": "RV420",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`cusum`, `ewma`: no warning where a missing value ends the chart. `fromRows`, `pivotLonger`, `pivotWider`, `tapply`, `aggregate`, `split` refused `\"\"` among numbers or some typed arrays.",
+   "ja": "`cusum`・`ewma`: 欠測値で図が終わるとき警告がなかった。`fromRows`・`pivotLonger`・`pivotWider`・`tapply`・`aggregate`・`split` が、数の中の `\"\"` や一部の型付き配列を拒んだ"
+  },
+  {
+   "id": "RV421",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "An integer or 32-bit typed array as a parameter of a distribution function gave a wrong number, NaN or no return; an object there, `pt(-1, { df: 5 })`, gave a number and is an error.",
+   "ja": "分布の関数のパラメータに整数や 32 ビットの型付き配列を渡すと、間違った数か NaN になるか、終わらなかった。オブジェクト (`pt(-1, { df: 5 })`) には数を返した"
+  },
+  {
+   "id": "RV422",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "`pmvt` with few degrees of freedom and limits far out missed the tail; `qmvt` stopped at −3.6e21 and was only as accurate as `abseps` in one dimension; `pbvnorm` lost a lower tail beside an unbounded coordinate.",
+   "ja": "自由度が小さく限界が遠い `pmvt` が裾を落とした。`qmvt` が −3.6e21 で止まり、1 次元では `abseps` の精度しかなかった。`pbvnorm` が、限界のない座標の隣で下側の裾を失った"
+  },
+  {
+   "id": "RV423",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "`pf`, `qf`: wrong for degrees of freedom above about 1e28. `pweibull`, `pexp`: a log probability of −Infinity for an ordinary value (as in R). `distSummary` of F: the mean for `df2` up to 2 is Infinity. `psmirnov`, `qsmirnov`, `rsmirnov`: a missing value in `z` counted as a value (now an error).",
+   "ja": "`pf`・`qf`: 自由度が約 1e28 を超えると間違った。`pweibull`・`pexp`: 普通の値の対数確率が −Infinity だった (R も同じ)。F の `distSummary`: `df2` が 2 以下の平均は Infinity。`psmirnov`・`qsmirnov`・`rsmirnov`: `z` の欠測値を値として数えた"
+  },
+  {
+   "id": "RV424",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "distributions",
+   "en": "`besselY`, and `besselJ` of a negative order, were up to 1.6e-3 off for an order next to an integer and x below 1; `besselY` was NaN and `besselI` Infinity for x below 1e-308. `sample` without replacement could draw an element of weight 0 beside tiny weights.",
+   "ja": "次数が整数の隣で x が 1 未満のとき、`besselY` と負の次数の `besselJ` が最大 1.6e-3 ずれた。x が 1e-308 未満で `besselY` が NaN、`besselI` が Infinity になった。非復元の `sample` が、ごく小さい重みの隣の重み 0 の要素を引くことがあった"
+  },
+  {
+   "id": "RV425",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "numerics",
+   "en": "`nlminb` stopped far from the minimum with convergence 0 for regressions on covariates of different units, for a parameter starting at 0 with a large objective and for objectives above 1e30; a parameter could lie one unit in the last place outside its bounds (also `optim` \"L-BFGS-B\").",
+   "ja": "`nlminb` が、単位の違う共変量の回帰、0 から始まる母数と大きな目的関数、1e30 を超える目的関数で、最小から遠い所で convergence 0 で止まった。母数が最後の桁 1 つ分だけ範囲を出ることがあった (`optim` の \"L-BFGS-B\" も)"
+  },
+  {
+   "id": "RV426",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "numerics",
+   "en": "`polyroot` merged distinct roots up to 6 % apart into double roots. `splinefun` (\"monoH.FC\") could still fall between increasing data.",
+   "ja": "`polyroot` が、最大 6 % 離れた別の根を重根にまとめた。`splinefun` (\"monoH.FC\") が増加するデータの間で下がることがあった"
+  },
+  {
+   "id": "RV427",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "linalg",
+   "en": "`det`, `determinant` overflowed or lost digits for entries near 1e308 or of very different size; `qr` with tolerance 0 and a zero column gave a Q that is not orthogonal; `rbind` kept null and `\"\"` in its result; the derivative of a `periodicSpline` was wrong where it is 0.",
+   "ja": "`det`・`determinant` が、1e308 付近や大きさの大きく違う要素であふれるか桁を失った。許容 0 で零の列がある `qr` の Q が直交しなかった。`rbind` が null と `\"\"` を結果に残した。`periodicSpline` の導関数が 0 になる所で間違った"
+  },
+  {
+   "id": "RV428",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "`readPor` read `? : # @ ' =` and the double quote as other characters.",
+   "ja": "`readPor` が `? : # @ ' =` と二重引用符を別の文字として読んだ"
+  },
+  {
+   "id": "RV429",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "io",
+   "en": "`readXlsx` took number formats with blanks such as `_D` for dates.",
+   "ja": "`readXlsx` が、`_D` のような空白のある数の書式を日付とみなした"
+  },
+  {
+   "id": "RV430",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "`readSav`, `readSas`: Shift_JIS files that declare \"UTF-8\" in capitals or only \"ASCII\", UTF-8 files that declare \"ASCII\", and files that declare CP936, CP949 or CP950 were read as windows-1252 or refused; Shift_JIS names that differ in one letter were refused.",
+   "ja": "`readSav`・`readSas`: 大文字で \"UTF-8\" と、または \"ASCII\" とだけ宣言した Shift_JIS のファイル、\"ASCII\" と宣言した UTF-8 のファイル、CP936・CP949・CP950 を宣言したファイルが、windows-1252 として読まれるか拒まれた。1 字だけ違う Shift_JIS の名前を拒んだ"
+  },
+  {
+   "id": "RV431",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "io",
+   "en": "`readXlsx`, `excelSheets` could not read a workbook with a chart sheet. `readSav`, `readPor`, `readXpt` refused files of more than 10 million cells.",
+   "ja": "`readXlsx`・`excelSheets` がグラフシートのあるブックを読めなかった。`readSav`・`readPor`・`readXpt` が 1000 万セルを超えるファイルを拒んだ"
+  },
+  {
+   "id": "RV432",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "io",
+   "en": "`readXlsx`: the doubled apostrophe of a sheet name in a range, and escapes in the text of a formula, were not undone. `allowEscapes` did not read octal and hexadecimal escapes.",
+   "ja": "`readXlsx`: 範囲の中のシート名の二重の引用符と、数式の文字列のエスケープを元に戻さなかった。`allowEscapes` が 8 進・16 進のエスケープを読まなかった"
+  },
+  {
+   "id": "RV433",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "format",
+   "en": "`format` of a `tost` called its 90 % interval a 95 % one.",
+   "ja": "`tost` の `format` が、90 % の区間を 95 % と示した"
+  },
+  {
+   "id": "RV434",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "format",
+   "en": "`format` put variance components of `rmaMv`, scales of `survreg`, residual quantiles of `glmer` and cluster sizes on the rows of coefficients.",
+   "ja": "`format` が、`rmaMv` の分散成分、`survreg` の尺度、`glmer` の残差の分位点、クラスタの大きさを、係数の行に並べた"
+  },
+  {
+   "id": "RV435",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "format",
+   "en": "`format`: log coefficients of `clogit` and `crr` beside exponentiated limits; t statistics of `rmaMv`, `rmaGlmm` and robust fits headed z; coefficients with the name of a result's property left out or renamed; unrelated vectors joined in one table (`crr`, `netmeta`, `cancor`, `princomp`).",
+   "ja": "`format`: `clogit`・`crr` の対数の係数を指数に直した限界と並べた。`rmaMv`・`rmaGlmm`・頑健な当てはめの t を z と示した。結果の項目と同じ名前の係数を落とすか改名した。関係のないベクトルを 1 つの表にした (`crr`・`netmeta`・`cancor`・`princomp`)"
+  },
+  {
+   "id": "RV436",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "format",
+   "en": "`report` called the odds ratio of `clogit` a hazard ratio, did not say that a test is one-sided for several tests, and wrote (NA) degrees of freedom.",
+   "ja": "`report` が、`clogit` のオッズ比をハザード比と呼び、いくつかの検定で片側であることを書かず、自由度を (NA) と書いた"
+  },
+  {
+   "id": "RV437",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "plot",
+   "en": "`coxphForestData` took every contrast for a treatment contrast: reference rows in the place of coefficients.",
+   "ja": "`coxphForestData` が、どの対比も treatment とみなし、係数の代わりに基準の行を示した"
+  },
+  {
+   "id": "RV438",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "plot",
+   "en": "`forestPlotData` of `rmaMh` rates gave wrong weights, and labelled fixed-effect models \"RE Model\". `predictionBandData` gave the first letter of a factor's level, an offset or the response as x. `coefPlotData` of a glm fit stopped with an unrelated error.",
+   "ja": "率の `rmaMh` の `forestPlotData` の重みが間違い、固定効果のモデルを \"RE Model\" と示した。`predictionBandData` が、因子の水準の最初の字、offset、応答を x とした。glm の `coefPlotData` が無関係なエラーで止まった"
+  },
+  {
+   "id": "RV439",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "causal",
+   "en": "`sobelTest`, `mediationMonteCarlo`, `moderatedMediation`, `simSlopes`, `johnsonNeyman`: the effect of M took the coefficient of M alone where another term reads M too, such as `I(C - M)` or an `offset()` (a slope of 0.739 for 0.951), and an interaction or a curved term written with a call, `X:log(M)`, passed without a word. Such terms count; where there is no single effect the call is an error.",
+   "ja": "`sobelTest`・`mediationMonteCarlo`・`moderatedMediation`・`simSlopes`・`johnsonNeyman`: `I(C - M)` や `offset()` のように M を読む項がほかにもあるとき、M の係数だけを効果とした (0.951 のところ傾き 0.739)。`X:log(M)` のように関数呼び出しで書いた交互作用や曲がった項が黙って通った"
+  },
+  {
+   "id": "RV440",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "causal",
+   "en": "`mediate`: the effect of a treatment with contrasts was in units of the contrast; an interaction inside a call was not recognised; `bootCiType: \"bca\"` gave NaN limits where all draws are equal.",
+   "ja": "`mediate`: 対比を指定した処置の効果が対比の単位だった。関数呼び出しの中の交互作用を認識しなかった。すべての値が等しいと `bootCiType: \"bca\"` の限界が NaN になった"
+  },
+  {
+   "id": "RV441",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "causal",
+   "en": "`simSlopes`, `johnsonNeyman`: rows of weight 0 counted in the means and standard deviations; an aliased term stopped them although the slope is defined.",
+   "ja": "`simSlopes`・`johnsonNeyman`: 重み 0 の行が平均と標準偏差に入った。傾きが決まるのに、エイリアスの項があると止まった"
+  },
+  {
+   "id": "RV442",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "causal",
+   "en": "`match`: distances of decimals that are equal up to rounding were not ties, so that the unit decided the matches.",
+   "ja": "`match`: 丸めの範囲で等しい小数の距離が同点にならず、組が単位で変わった"
+  },
+  {
+   "id": "RV443",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`wilcoxTest`: the exact interval of data with ties or zeros was not the inverse of the test, so that it could hold rejected values and did not mirror (other ends in 29 % of small integer samples; R 4.6's rule differs too).",
+   "ja": "`wilcoxTest`: 同順位や 0 のあるデータの正確な区間が検定の逆でなく、棄却される値を含むことがあり、符号を変えても対称でなかった (小さな整数の標本の 29 % で端が変わる。R 4.6 の規則とも違う)"
+  },
+  {
+   "id": "RV444",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "high",
+   "foundBy": "review",
+   "area": "meta",
+   "en": "`robustRma` (clubSandwich): a study that the fixed effects fit exactly (the only one of a level) added a rounding error to the standard errors, degrees of freedom and QM; beside a very large variance between clusters the standard error was near 0.",
+   "ja": "`robustRma` (clubSandwich): 固定効果がちょうど合う研究 (ある水準でただ 1 つのもの) が、標準誤差・自由度・QM に丸めの誤差を足した。クラスタ間の分散がとても大きいと標準誤差がほぼ 0 になった"
+  },
+  {
+   "id": "RV445",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "regression",
+   "en": "`multinomSummary`: the pseudo R² of weighted data took n as the number of rows; it is the sum of the weights.",
+   "ja": "`multinomSummary`: 重みのあるデータの擬似 R² が n を行の数とした。重みの和を使う"
+  },
+  {
+   "id": "RV446",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "descriptive",
+   "en": "`cor`, `cov` of a vector of booleans gave an empty matrix; booleans count 1 and 0. `predictLoess` gave NaN for some numbers written as strings. `classIntervals` (\"maximum\") gave another number of classes in another unit.",
+   "ja": "論理値のベクトルの `cor`・`cov` が空の行列を返した。`predictLoess` が文字列で書いた数の一部に NaN を返した。`classIntervals` (\"maximum\") の階級の数が単位で変わった"
+  },
+  {
+   "id": "RV447",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "medium",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`smoothRoc` with a fitted Weibull density was wrong for values far from 0 relative to their spread.",
+   "ja": "Weibull の密度を当てはめる `smoothRoc` が、ばらつきに比べて 0 から遠い値で間違った"
+  },
+  {
+   "id": "RV448",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "tests",
+   "en": "`frdAllPairsConoverTest`, `frdManyOneNemenyiTest`, `pageTest` refused labels in a typed array.",
+   "ja": "`frdAllPairsConoverTest`・`frdManyOneNemenyiTest`・`pageTest` が型付き配列のラベルを拒んだ"
+  },
+  {
+   "id": "RV449",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "survival",
+   "en": "`clogit` (exact) gave NaN and a wrong Wald statistic without a warning for separated data with a product of a covariate far from 0.",
+   "ja": "0 から遠い共変量の積のある分離したデータで、`clogit` (exact) が警告なしに NaN と間違った Wald の統計量を返した"
+  },
+  {
+   "id": "RV450",
+   "since": null,
+   "fixed": "1.49.2",
+   "severity": "low",
+   "foundBy": "review",
+   "area": "general",
+   "en": "A matrix whose first row is `null` was read as a vector, and `mean` was one last digit off where huge values cancel beside tiny ones.",
+   "ja": "最初の行が `null` の行列がベクトルと読まれた。大きな値が打ち消し合い小さな値が残るとき、`mean` が最後の桁 1 つ分ずれた"
   }
  ]
 }
