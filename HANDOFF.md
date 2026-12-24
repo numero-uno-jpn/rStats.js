@@ -5,12 +5,12 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.49.2 は公開の準備 (2026-12-24)
-- **先に読む: [briefs/debug/release-1.49.2.ja.md](briefs/debug/release-1.49.2.ja.md)** (決定、伝えること、残り)。
-- 直し・独立レビュー (重大 0)・決定 10 件・記録 (差異 D1632〜D1702、RV282〜RV454)・7 言語の訳・信頼性のページの作り直し・ICC と confintGlmer の後の 3 つの点検 (experiments/fix1492/R12/log.md の末尾) は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、GitHub にも push 済み (04739f776 まで。その後は文書だけ)。
-- **CI は 04739f776 で全部緑** (run 51542647158: Node 22・24 とも 18,673 件、browser)。`gh workflow run ci.yml --ref <ブランチ> -f full=true` で流す (`full` を付けないと軽い試験だけ)。
-- 残り: ユーザーの公開の了承 → 公開用の 1 コミット (親 = origin/main 2e4a0c71e、CHANGELOG の日付を入れる) → main の CI → タグ → npm の承認 (ユーザー) → 公開後の確認。push・タグ・npm は毎回ユーザーに確認。
-- worktree fix1492・fix1492b・fix1492d・fix1492f と手元のブランチは公開の後に片づける (ユーザーに聞いてから)。
+## 今の状態: 1.49.2 を公開 (2026-12-24)
+**1.49.2 を 2026-12-24 に公開** (main 4d8d3ea3f、タグ v1.49.2、Release run 51578692655、npm 承認済み (staged dcac4f02))。誤り 454 件の直し (briefs/debug/release-1.49.2.ja.md)。
+公開後の確認: npm の latest 1.49.2、jsDelivr の入口 19 と 430 ファイルすべて 200、API 英日 v1.49.2、公開中のデモはエラー 0、「R と比べる」534 例すべて pass、npm から入れて動くこと。
+- **全試験は 1 回だけ (ユーザーの決定):** ブランチの CI (full=true) が通ったら、公開の 1 コミットの文に `CI-Passed: <40 桁の sha>` を入れて main に push し、CI を待たずにタグ。release.yml が src・spec・scripts・package*.json・tsconfig の一致を確かめて試験を省く。落ちたら落ちた試験だけを流す。
+- CI の試験を分けて同時に流すのはやらない (ユーザーの決定)。速さの試験は合否から外す (公開の後に着手)。
+- 残り (それぞれユーザーに確認): 作業ブランチの archive タグ、claude-code-work の Issue #12・#13・#17、古い worktree の片づけ。
 
 ## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
 
