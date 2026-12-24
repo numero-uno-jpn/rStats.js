@@ -1563,10 +1563,18 @@ function survregArraysAsIs(
     const rest = fitCore(D, yy, lo, hi, st, alone, oo, sid, k, d, nu, fixed, [...(intercept ? [nullFit.b[0]!, ...Array(p - 1).fill(0)] : Array(p).fill(0)), ...scales], maxiter, tol, tolerChol, llShift);
     if (!Number.isFinite(rest.ll)) return fit;
     let best = fit;
-    for (const step of [2, 6]) {
-      const start = rest.b.map((v, j) => (j >= p && oneSided.includes(j - p) ? least - step : v));
-      const next = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, start, maxiter, tol, tolerChol, llShift);
-      if (next.ll > best.ll + 1e-6 * (1 + Math.abs(best.ll))) best = next;
+    const from = (b: readonly number[], shift: (v: number) => number): boolean => {
+      const next = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, b.map((v, j) => (j >= p && oneSided.includes(j - p) ? shift(v) : v)), maxiter, tol, tolerChol, llShift);
+      if (!(next.ll > best.ll + 1e-6 * (1 + Math.abs(best.ll)))) return false;
+      best = next;
+      return true;
+    };
+    for (const step of [-2, 0, 2, 6]) from(rest.b, () => least - step);
+    // Towards the limit by steps, as an interior point: where the line of the others crosses these observations, the
+    // coefficients move as the scale falls; from a wide scale again, where one near 0 has fixed the line at an observation
+    for (let round = 0; round < 12; round++) {
+      const lower = from(best.b, (v) => v - 1.5), wide = [0, 2, 4].map((step) => from(best.b, () => least - step));
+      if (!lower && !wide.includes(true)) break;
     }
     return best;
   };
