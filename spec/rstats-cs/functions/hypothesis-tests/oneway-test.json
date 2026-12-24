@@ -974,6 +974,7 @@
     "tests": [
       "test/argumentErrorTypes.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-p3-typed.test.ts",
       "test/formulaTests.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",

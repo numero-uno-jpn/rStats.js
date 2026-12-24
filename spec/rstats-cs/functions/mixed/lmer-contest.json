@@ -1688,6 +1688,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-lmer-null-options.test.ts",
+      "test/fix1492-review-mixed.test.ts",
       "test/fuzz1351-mixed-post.test.ts",
       "test/issue10.test.ts",
       "test/issue58.test.ts",

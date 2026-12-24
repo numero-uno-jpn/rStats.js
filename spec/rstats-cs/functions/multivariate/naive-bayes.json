@@ -1014,6 +1014,11 @@
     "tests": [
       "test/cluster138.test.ts",
       "test/fix1492-mv-review.test.ts",
+      "test/fix1492-p2-blank.test.ts",
+      "test/fix1492-p7-multivariate.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review3-mv.test.ts",
       "test/glm1443-deep-naivebayes.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",

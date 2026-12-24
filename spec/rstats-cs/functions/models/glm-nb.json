@@ -183,7 +183,7 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "Sample",
-                "description": "Starting coefficients (intercept first).",
+                "description": "Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step\nfrom them leaves the range of the link (R's error \"no valid set of coefficients has been found\"), it starts again\nfrom the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum\ninside the range (often with binomial and the identity link).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -519,7 +519,7 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "Sample",
-                "description": "Starting coefficients (intercept first).",
+                "description": "Starting coefficients (intercept first). By default the fit starts from the responses, as in R; where the first step\nfrom them leaves the range of the link (R's error \"no valid set of coefficients has been found\"), it starts again\nfrom the constant linear predictor of the intercept-only fit; the error stays where that does not reach a maximum\ninside the range (often with binomial and the identity link).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -2126,6 +2126,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-m1-names.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-glm.test.ts",
       "test/fix1492-regression-rebuild.test.ts",

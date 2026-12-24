@@ -603,6 +603,7 @@
     "tests": [
       "test/check1351Fixes-p2c.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/guide08.test.ts",
       "test/nan1445.test.ts",

@@ -847,6 +847,7 @@
       "test/check1351Fixes-bsw.test.ts",
       "test/coeftest.test.ts",
       "test/fitState.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fuzz1351-tests-Bsw.test.ts",
       "test/metafor135.test.ts",
       "test/sandwich.test.ts",

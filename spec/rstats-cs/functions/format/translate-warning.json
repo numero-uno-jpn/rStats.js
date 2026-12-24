@@ -185,6 +185,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-r4-rmamv.test.ts",
       "test/formatWarnings.test.ts",
       "test/guide12.test.ts",
       "test/review147.test.ts",

@@ -586,6 +586,8 @@
   "verification": {
     "tests": [
       "test/concordance.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-p4-blank.test.ts",
       "test/fix1492-surv-cox.test.ts"
     ],
     "fixtures": [

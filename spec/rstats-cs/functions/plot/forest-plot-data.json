@@ -529,6 +529,7 @@
     "tests": [
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-plot-data.test.ts",
+      "test/fix1492-review-plot.test.ts",
       "test/meta127.test.ts",
       "test/metafor135.test.ts",
       "test/plot.test.ts",

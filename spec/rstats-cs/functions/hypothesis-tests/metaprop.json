@@ -1106,7 +1106,7 @@
         "id": "sm",
         "type": "string",
         "tsType": "string",
-        "description": "The summary measure of {@link metabin } or, when supplied, {@link metagen}; used by {@link metabias } and formatting.",
+        "description": "The summary measure: the option `sm` or its default ({@link metabin }, {@link metacont }, {@link metainc }, {@link metacor },\n{@link metamean }, {@link metarate }, {@link metaprop }); of {@link metagen} only when given. {@link metabias } and\n{@link format } use it.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
@@ -1684,6 +1684,7 @@
       "test/fix135-meta.test.ts",
       "test/fix1492-meta-faults.test.ts",
       "test/fix1492-meta-refits.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-gaps-meta.test.ts",
       "test/meta.test.ts",

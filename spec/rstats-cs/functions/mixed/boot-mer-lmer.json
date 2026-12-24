@@ -907,6 +907,7 @@
     "tests": [
       "test/check1351Fixes-emmixed.test.ts",
       "test/fix1492-mixed-simulate.test.ts",
+      "test/fix1492-review-mixed.test.ts",
       "test/mixed135Edge.test.ts",
       "test/mixedBoot.test.ts",
       "test/mixedBootSemi148.test.ts",

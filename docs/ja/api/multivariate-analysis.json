@@ -1710,9 +1710,9 @@
     "ja": "確率や標準偏差をこれ以下なら `threshold` に置き換える境目です。既定は 0 です"
   },
   "NaiveBayesPredictOptions.threshold#summary": {
-    "hash": "aedf0fffc218",
-    "en": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
-    "ja": "`eps` 以下の確率 (と標準偏差) を置き換える値です。既定は 0.001 です"
+    "hash": "ac8cdbc8a488",
+    "en": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001. Without `threshold` and\n`eps` given, a normal density too small for a number is not replaced: its logarithm is used.",
+    "ja": "`eps` 以下の確率 (と標準偏差) を置き換える値です。既定は 0.001 です。`threshold` と `eps` を指定しない場合、数値として小さすぎる正規密度は置き換えず、その対数を使います。"
   },
   "NaiveBayesPredictOptions.type#summary": {
     "hash": "ba166af9baf9",
@@ -2050,9 +2050,9 @@
     "ja": "⟦code1⟧"
   },
   "ckmeans#@param k": {
-    "hash": "c861502f712f",
-    "en": "the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
-    "ja": "クラスタの数、または選ぶ範囲 `[kmin, kmax]` (既定 `[1, 9]`)"
+    "hash": "51cec78cfe24",
+    "en": "the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`); in a range, the k\nchosen is that without the values of weight 0",
+    "ja": "クラスタの数、または選ぶ範囲 `[kmin, kmax]` (既定 `[1, 9]`)。範囲を指定した場合、選ぶ k は重み 0 の値を除いたときのものです"
   },
   "ckmeans#@param options": {
     "hash": "6b09ebb40d7f",
@@ -2090,9 +2090,9 @@
     "ja": "値"
   },
   "classIntervals#summary": {
-    "hash": "df3f3f56ff7d",
-    "en": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the largest gaps), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
-    "ja": "階級区分図などのための、数値変数の階級区分です。classInt の 14 の style のいずれかで n 個の階級の区切りを\n求めます。style は \"equal\" (等幅)、\"quantile\" (等度数)、\"pretty\" (きりのよい数)、\"sd\" (平均のまわりの標準\n偏差の倍数)、\"fixed\" (`fixedBreaks`)、\"maximum\" (最も大きい隙間)、\"headtails\" (頭部の平均の繰り返し、裾の\n重い分布向け)、\"box\" (四分位数と箱ひげ図の柵)、\"fisher\" と \"jenks\" (自然な区切り: クラスタ内平方和が最小の\n分け方)、\"kmeans\" と \"hclust\" ({@link kmeans} と {@link hclust} のクラスタ)、\"dpih\" (KernSmooth の dpih のビン幅)、\n\"bclust\" (e1071 のバギングによるクラスタリング) です。\n欠測値は警告して除きます。n の既定は Sturges の階級数です。\nR の `classInt::classIntervals()` と同等です。"
+    "hash": "3d5b161c6e03",
+    "en": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the n - 1 largest gaps and,\nas classInt, at every gap equal to the last of them: more than n classes on whole numbers), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
+    "ja": "階級区分図などのための、数値変数の階級区分です。classInt の 14 の style のいずれかで n 個の階級の区切りを\n求めます。style は \"equal\" (等幅)、\"quantile\" (等度数)、\"pretty\" (きりのよい数)、\"sd\" (平均のまわりの標準\n偏差の倍数)、\"fixed\" (`fixedBreaks`)、\"maximum\" (最も大きい n - 1 個の隙間。classInt と同じく、その最後の隙間に等しい隙間すべてで区切るため、整数のデータでは階級が n 個より多くなります)、\"headtails\" (頭部の平均の繰り返し、裾の\n重い分布向け)、\"box\" (四分位数と箱ひげ図の柵)、\"fisher\" と \"jenks\" (自然な区切り: クラスタ内平方和が最小の\n分け方)、\"kmeans\" と \"hclust\" ({@link kmeans} と {@link hclust} のクラスタ)、\"dpih\" (KernSmooth の dpih のビン幅)、\n\"bclust\" (e1071 のバギングによるクラスタリング) です。\n欠測値は警告して除きます。n の既定は Sturges の階級数です。\nR の `classInt::classIntervals()` と同等です。"
   },
   "cmdscale#@param input": {
     "hash": "95495acfd14c",
@@ -2510,9 +2510,9 @@
     "ja": "予測の設定です。`type: \"raw\"` ではクラスラベルの代わりに事後確率を返します。"
   },
   "naiveBayesPredict(0)#summary": {
-    "hash": "607bbb7d6ef3",
-    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
-    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
+    "hash": "ec95b25ce572",
+    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold` (a normal density that underflows only\nwhere one of the two is given: e1071 always replaces it, which depends on the unit of the variable). Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます (アンダーフローする正規密度は、この 2 つのどちらかを指定した場合にだけ置き換えます: e1071 は常に置き換えるため、変数の単位によります)。\nR の `e1071::predict.naiveBayes()` と同等です。"
   },
   "naiveBayesPredict(1)#@param fit": {
     "hash": "e3e9b4aec3df",

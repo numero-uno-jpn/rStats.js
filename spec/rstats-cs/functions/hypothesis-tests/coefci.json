@@ -649,6 +649,7 @@
     "tests": [
       "test/check1351Fixes-bsw.test.ts",
       "test/coeftest.test.ts",
+      "test/fix1492-m1-names.test.ts",
       "test/fuzz1351-tests-Bsw.test.ts",
       "test/sandwichScale.test.ts"
     ],

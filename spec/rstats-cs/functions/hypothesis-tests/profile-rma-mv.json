@@ -326,7 +326,7 @@
     ]
   },
   "semantics": {
-    "summary": "The profile of the (restricted) log-likelihood of an {@link rmaMv} fit over one variance or correlation component\n(the other components and the coefficients maximised at each value). Equivalent to `metafor::profile.rma.mv()` in R.\nOne component at a time.",
+    "summary": "The profile of the (restricted) log-likelihood of an {@link rmaMv} fit over one variance or correlation component\n(the other components and the coefficients maximised at each value). Equivalent to `metafor::profile.rma.mv()` in R.\nOne component at a time.\n\nWith several other components the likelihood is maximised by a full search at every 7th value or so and followed from both sides at the\nothers: where the curve of a second maximum rises above the first one between two such values only, points there are too low\n(in random comparisons 2 of about 1600 points). The fit of rmaMv with the component fixed is the full search.",
     "details": [
       "Profiles one variance or correlation component at a time; the other components and the coefficients are re-maximised at each value of the profiled component.",
       "When xlim is omitted, the default range depends on the component type: a variance runs from est / 4 to max(4 est, 0.1), a correlation from est - 0.5 to est + 0.5 within [-0.99999, 0.99999] (within [0, 0.99999] for CAR), and a spatial range from est / 2 to 2 est.",
@@ -389,7 +389,7 @@
         "id": "ll",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed).",
+        "description": "The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed, or where no\ncorrelation matrix of the model has this value).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -742,6 +742,23 @@
         }
       },
       {
+        "id": "meta.rma-mv.spatial-likelihood-flat",
+        "when": "(pending)",
+        "message": "The likelihood is flat or still rising towards large values of the variance and range of the {type} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "meta.rma.intercept-coerced",
         "when": "the model has no intercept and no moderators, so an intercept is added",
         "message": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
@@ -1048,6 +1065,13 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-q14-rmamv.test.ts",
+      "test/fix1492-q19-rmamv.test.ts",
+      "test/fix1492-q4-rma.test.ts",
+      "test/fix1492-q8-rmamv.test.ts",
+      "test/fix1492-r4-rmamv.test.ts",
+      "test/fix1492-r6-rmamv.test.ts",
+      "test/fix1492-r9-rmamv.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/meta127.test.ts",
       "test/resultWarnings134b.test.ts",

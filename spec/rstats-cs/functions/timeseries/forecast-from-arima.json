@@ -557,6 +557,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
       "test/forecastArima.test.ts",
       "test/forecastFromArimaStats.test.ts",
       "test/tsEdge120.test.ts"

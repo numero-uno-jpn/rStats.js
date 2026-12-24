@@ -1211,6 +1211,7 @@
       "test/diag135RocEdge.test.ts",
       "test/fix1492-htest-roc.test.ts",
       "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-p7-tests.test.ts",
       "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
       "test/rocCi.test.ts",

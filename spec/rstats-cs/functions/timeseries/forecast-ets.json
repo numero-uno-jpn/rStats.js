@@ -525,6 +525,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/ets.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/options134.test.ts",

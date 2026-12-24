@@ -2503,6 +2503,20 @@
         }
       },
       {
+        "id": "linalg.chol.rank-deficient-not-positive",
+        "when": "pivoted Cholesky stops early because the matrix has rank below its dimension",
+        "message": "the matrix is either rank-deficient or not positive definite",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "meta.nan-produced",
         "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
@@ -2517,6 +2531,169 @@
         }
       },
       {
+        "id": "models.clm.degenerate-hessian",
+        "when": "the Hessian has negative eigenvalues at the estimate, indicating non-convergence",
+        "message": "Model failed to converge: degenerate Hessian with negative eigenvalues",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.gradient-nonconvergence",
+        "when": "the optimizer stops with a gradient larger than the tolerance",
+        "message": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.intercept-assumed",
+        "when": "the formula has no intercept, so one is assumed for the ordinal model",
+        "message": "an intercept is needed and assumed in 'formula'",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.iteration-limit-warning",
+        "when": "the optimizer stops because the iteration limit is reached",
+        "message": "(-1) {message}\nIn addition: iteration limit reached",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.iteration-warning",
+        "when": "the optimizer reports a non-converged fit with an error code",
+        "message": "(-1) {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.non-increasing-thresholds",
+        "when": "the estimated thresholds are not strictly increasing so the fit is invalid",
+        "message": "Not all thresholds are increasing: fit is invalid",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.scale-origin-out-of-range",
+        "when": "(pending)",
+        "message": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clm.singular-hessian",
+        "when": "the Hessian is numerically singular so parameters are not uniquely determined",
+        "message": "(1) Hessian is numerically singular: parameters are not uniquely determined",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clm.singular-hessian-relative-not-met",
+        "when": "the Hessian is singular and the absolute criterion holds but the relative criterion does not",
+        "message": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.clmm.design-rank-deficient",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping {count} coefs",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clmm.design-rank-deficient-one",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping 1 coef",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.contrasts.variable-absent",
         "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
@@ -2529,6 +2706,57 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.design.duplicate-column-name",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later one is called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.design.duplicate-column-names",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later ones are called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.emmeans.tukey-changed-to-sidak",
+        "when": "(pending)",
+        "message": "Note: adjust = \"tukey\" was changed to \"sidak\"\nbecause \"tukey\" is only appropriate for one set of pairwise comparisons",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "models.formula-expr.df-too-small",
@@ -3475,12 +3703,24 @@
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fix1492-format-results.test.ts",
+      "test/fix1492-m2-clm.test.ts",
       "test/fix1492-offset.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
+      "test/fix1492-p3-df.test.ts",
+      "test/fix1492-p8-coxph.test.ts",
+      "test/fix1492-p8-mixed.test.ts",
       "test/fix1492-plot-data.test.ts",
+      "test/fix1492-q7-estimable.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-r10-decisions.test.ts",
+      "test/fix1492-r11.test.ts",
       "test/fix1492-regression-emm.test.ts",
       "test/fix1492-regression-rebuild.test.ts",
       "test/fix1492-review-emm.test.ts",
+      "test/fix1492-review-emmord.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/fix1492-review-formula.test.ts",
+      "test/fix1492-review3-names.test.ts",
       "test/fix1492-surv2-emmord.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",

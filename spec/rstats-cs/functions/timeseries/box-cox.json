@@ -161,6 +161,8 @@
   "verification": {
     "tests": [
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-l-powerTransform.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/forecastArima.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/fuzz1351-timeseries-fcutil.test.ts"

@@ -402,6 +402,14 @@
 "pivotWider:options.valuesFrom:label":{"text":"Valeurs à partir de","en":"c1391d421f4a","source":"machine"},
 "pivotWider:options:help":{"text":"Voir `PivotWiderOptions` ; sélectionne les colonnes d'identifiant, de nom et de valeur.","en":"85895c1be35c","source":"machine"},
 "pivotWider:options:label":{"text":"Options","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:options.confLevel:help":{"text":"Le niveau de confiance de l'intervalle de Wald de lambda. Par défaut `0.95`.","en":"cdfc8beac1da","source":"machine"},
+"powerTransform:options.confLevel:label":{"text":"Niveau de confiance","en":"679326f4a3dc","source":"machine"},
+"powerTransform:options.family:help":{"text":"La transformation : \"bcPower\" (Box-Cox, valeurs strictement positives ; par défaut) ou \"yjPower\" (Yeo-Johnson).","en":"40a592e509f1","source":"machine"},
+"powerTransform:options.family:label":{"text":"Famille de modèles","en":"f71fb8d32b38","source":"machine"},
+"powerTransform:options:help":{"text":"Voir `PowerTransformOptions`.","en":"6271c704840a","source":"machine"},
+"powerTransform:options:label":{"text":"Options","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:x:help":{"text":"L'échantillon ; les valeurs manquantes sont exclues.","en":"bf5cf23c56b4","source":"machine"},
+"powerTransform:x:label":{"text":"Valeurs d'entrée","en":"2fa399492c4d","source":"machine"},
 "ppoints:n:help":{"text":"Nombre de positions de tracé, ou un échantillon dont la longueur détermine le nombre de positions.","en":"62c72dec7c16","source":"machine"},
 "ppoints:n:label":{"text":"Nombre de points","en":"7f39c4cc9b2a","source":"machine"},
 "ppoints:options.a:help":{"text":"Le décalage, dans [0, 1] en pratique (R ne le vérifie pas). Par défaut `3/8` pour n <= 10, sinon `1/2`.","en":"ba3458c49d23","source":"machine"},
@@ -655,5 +663,9 @@
 "xtabs:options.weights:help":{"text":"Poids à sommer au lieu de compter les lignes (en tant que membre de gauche) : un tableau parallèle aux lignes, ou le nom d'une colonne.","en":"55b923c1b508","source":"machine"},
 "xtabs:options.weights:label":{"text":"Poids","en":"147ec1549866","source":"machine"},
 "xtabs:options:help":{"text":"Voir `XtabsOptions` ; contrôle la sortie creuse, les valeurs manquantes et la pondération.","en":"b9e56742ad15","source":"machine"},
-"xtabs:options:label":{"text":"Options","en":"d0db8b5e364b","source":"machine"}
+"xtabs:options:label":{"text":"Options","en":"d0db8b5e364b","source":"machine"},
+"yjPower:lambda:help":{"text":"Le paramètre de puissance ; voir `powerTransform` pour son estimation.","en":"9d00b7e35ff3","source":"machine"},
+"yjPower:lambda:label":{"text":"Paramètre lambda","en":"5af405e656e0","source":"machine"},
+"yjPower:x:help":{"text":"Valeurs numériques à transformer ; les valeurs manquantes restent manquantes.","en":"05cce22bf021","source":"machine"},
+"yjPower:x:label":{"text":"Valeurs d'entrée","en":"2fa399492c4d","source":"machine"}
 }}

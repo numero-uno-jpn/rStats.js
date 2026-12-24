@@ -30,7 +30,8 @@
 - 混合 (5 周目): 重大 0、中 3・軽 1 → R8 で直して統合済み。残る弱点: 9〜15 行の (x|g)+(x|h) で 5001 件中 8 件が低い山 (1 つ前の版 53 件)。
 - 4 節で要ること: test/fuzzCoverage (arima と rmaMv の factors の --write-factors、mqcc・clm・arima の triple が 1 つずつ) と test/specLocales (rmaMv・clm などの説明文が変わった 30 件の訳) が今は失敗する。
 - 差分全体 (v1.49.1 → e67aeb611) の最後の独立レビュー 4 本 (写しと報告は scratchpad の r29): 重大・中は R10 で直した (experiments/fix1492/R10/{log,changelog}.md。残す弱点も log.md)。2 節の決定 4 件も R10 に入れた。
-- **今: R10 (e67aeb611 → 先頭) の差分だけの独立レビュー** (r33)。重大・中を直したら 4 節。
+- R10 の差分だけの独立レビュー (r33): 重大 0、中・軽 9 → R11 で 8 件を直した (experiments/fix1492/R11/log.md。残り F8 は軽)。
+- **今: 4 節**。記録の集約は worktree fix1492f (dev/records-1.49.2、指示書 briefs/debug/records-1.49.2.md) のエージェント。終わったら正の木に merge → spec の生成物と 7 言語の訳 → 全体の試験。
 
 ## 2. ユーザーの決定 (2026-12-24、「全部推奨どおりで進めて」)
 
@@ -41,7 +42,7 @@
 
 - 遅くなる: `lmer`・`glmer` の傾きあり、`rmaMv` (構造により数倍、空間の項は 300 点で 14 秒)、`autoArima` 月次 約 40 %、`arima` 1.3〜2.9 倍、`clmConfint` の小さなデータの尺度モデル、`nlsConfint` の一部。速くなる: 大きな n の direct の `loess`。
 - 値が変わる: `lmer` (1|g) の全域最適、`rmaMv` の GEN 3 変数・UN、`rma` の τ² の高い極大、`trimfill` の `side` の意味 (指定したコードは反対の値)、`arima` の d=2+D=1 の nobs・sigma2・logLik・AIC、`forecastArima` の sigma2、`rqSummary` の順位区間、`ansariTest` の推定値、有意水準の逆算 (D1631)、`mauchlyTest`・`aovEz` の球面性、`naKalman` の先頭の欠損、`wilcoxTest` の区間 (値の範囲 < 0.1、`tolRoot: 1e-4` で R と一致)、`emmeans` の offset つき clm、`mcreg`・`mediate` の BCa、`predictRma` の `newmods`、Glass のデルタの自由度、`simulateLmer` の newdata、`coxme` の `sparse` の意味 (R と違う)。
-- 決定で変わる: `wilcoxTest` の同順位・差 0 のある正確な区間 (検定の逆。小さな整数のデータの約 3 割で端が変わる)、`multinomSummary` の擬似 R² (件数の重み)、`sobelTest`・`mediationMonteCarlo` に `I(M^2)` (エラー)、`emmeans` の共変量の平均 (重み 0 の行を除く)。
+- 決定で変わる: `wilcoxTest` の同順位・差 0 のある正確な区間 (検定の逆。小さな整数のデータの約 3 割で端が変わる)、`multinomSummary` の擬似 R² (件数の重み)、`sobelTest`・`mediationMonteCarlo` に `I(M^2)` (エラー)、`emmeans` の共変量の平均 (重み 0 の行を除く。`offset` 引数の平均と `counterfactuals` も)。
 - `rmaMv` の書き換え (最適化と警告)、`glm` は二項の identity・log などで最大と確かめられた当てはめだけを返す、`survreg` は帰無モデルより悪いとき高い方を警告つきで返す、`robustRma` の clubSandwich (ぴったり合う群)、`confintGlmer` の Gamma の NaN。
 - 因果: 式で書いた媒介変数・処置・予測変数は同じ数のデータ列と同じ答え。ほかの項は固定される。普通の列では、媒介変数を 1 つの量とみなす (offset も数える、交互作用はエラー)。
 - 新しいエラー: `pnorm(1,5,[1,2])` のような書き方、`frailty()` つき `coxph` の重み 0、`coxZph` "km" + 左切断、`chisqTest` に typed array、`rmaGlmm` CM.EL の 3 つ、`rmaMv` のありえない固定相関 (丸めた値は縮めて警告)、`ksTest` の g に文字列、`autoArima`・`arima` の共線、`lmer` "decreases without bound"、`sobelTest` などの交互作用、`new Set([a,b]).forEach(tTest)`。

@@ -249,6 +249,7 @@
       "test/degenerate134b-models.test.ts",
       "test/fitState.test.ts",
       "test/fix1492-cat-misc.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
       "test/fix1492-review-cat.test.ts",
       "test/polr.test.ts"
     ],

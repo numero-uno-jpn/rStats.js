@@ -317,6 +317,20 @@
         }
       },
       {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "tsType": "Alternative",
+        "description": "The alternative, when a one-sided one was asked.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "warnings",
         "type": "string-vector",
         "tsType": "string[]",
@@ -873,6 +887,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fix1492-sample-forms.test.ts",
       "test/format.test.ts",
       "test/fuzz135-htest.test.ts",

@@ -144,7 +144,7 @@
     ]
   },
   "semantics": {
-    "summary": "Wald or profile confidence intervals for nonlinear parameters. Equivalent to R's `confint.nls()`.",
+    "summary": "Wald or profile confidence intervals for nonlinear parameters. Equivalent to R's `confint.nls()`.\n\nA profile limit holds for the solution that was fitted. Where the other parameters have another minimum far from\ntheir estimates (the frequency in `a*sin(b*x)`, whose multiples fit few points as well), the limit is not widened\nfor it.",
     "details": [
       "The default method is profile, the default level is 0.95, and omitting parm computes intervals for all estimable parameters.",
       "Each parameter name in parm must match a parameter of the fitted model; an unmatched name is rejected.",
@@ -646,6 +646,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-m3-nls.test.ts",
+      "test/fix1492-p5-nls.test.ts",
       "test/fix1492-review-robust.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/naaction143review.test.ts",

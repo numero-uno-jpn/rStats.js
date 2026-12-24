@@ -938,8 +938,10 @@
   "verification": {
     "tests": [
       "test/fitState.test.ts",
+      "test/fix1492-lmer-null-options.test.ts",
       "test/fix1492-mixed-follow.test.ts",
       "test/fix1492-regression-rebuild.test.ts",
+      "test/fix1492-review-mixed.test.ts",
       "test/glmerEdgeNumeric.test.ts",
       "test/issue10.test.ts",
       "test/lmerEdgeScale.test.ts",

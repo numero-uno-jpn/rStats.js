@@ -583,6 +583,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-q21-causal.test.ts",
       "test/fix1492-regression-rebuild.test.ts",
       "test/fuzz1351-tests-Banova.test.ts",
       "test/issue452.test.ts",

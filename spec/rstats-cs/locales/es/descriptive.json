@@ -402,6 +402,14 @@
 "pivotWider:options.valuesFrom:label":{"text":"Valores desde","en":"c1391d421f4a","source":"machine"},
 "pivotWider:options:help":{"text":"Ver `PivotWiderOptions`; selecciona las columnas identificadoras, de nombres y de valores.","en":"85895c1be35c","source":"machine"},
 "pivotWider:options:label":{"text":"Opciones","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:options.confLevel:help":{"text":"El nivel de confianza del intervalo de Wald de lambda. Por defecto `0.95`.","en":"cdfc8beac1da","source":"machine"},
+"powerTransform:options.confLevel:label":{"text":"Nivel de confianza","en":"679326f4a3dc","source":"machine"},
+"powerTransform:options.family:help":{"text":"La transformación: \"bcPower\" (Box-Cox, valores estrictamente positivos; por defecto) o \"yjPower\" (Yeo-Johnson).","en":"40a592e509f1","source":"machine"},
+"powerTransform:options.family:label":{"text":"Familia de modelos","en":"f71fb8d32b38","source":"machine"},
+"powerTransform:options:help":{"text":"Consulte `PowerTransformOptions`.","en":"6271c704840a","source":"machine"},
+"powerTransform:options:label":{"text":"Opciones","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:x:help":{"text":"La muestra; los valores faltantes se excluyen.","en":"bf5cf23c56b4","source":"machine"},
+"powerTransform:x:label":{"text":"Valores de entrada","en":"2fa399492c4d","source":"machine"},
 "ppoints:n:help":{"text":"Número de posiciones de representación, o una muestra cuya longitud determina el número de posiciones.","en":"62c72dec7c16","source":"machine"},
 "ppoints:n:label":{"text":"Número de puntos","en":"7f39c4cc9b2a","source":"machine"},
 "ppoints:options.a:help":{"text":"El desplazamiento, en [0, 1] en la práctica (R no lo comprueba). Por defecto `3/8` para n <= 10, en otro caso `1/2`.","en":"ba3458c49d23","source":"machine"},
@@ -655,5 +663,9 @@
 "xtabs:options.weights:help":{"text":"Pesos que se suman en lugar de contar filas (como lado izquierdo de la fórmula): un array paralelo a las filas, o el nombre de una columna.","en":"55b923c1b508","source":"machine"},
 "xtabs:options.weights:label":{"text":"Pesos","en":"147ec1549866","source":"machine"},
 "xtabs:options:help":{"text":"Véase `XtabsOptions`; controla la salida dispersa, los valores faltantes y la ponderación.","en":"b9e56742ad15","source":"machine"},
-"xtabs:options:label":{"text":"Opciones","en":"d0db8b5e364b","source":"machine"}
+"xtabs:options:label":{"text":"Opciones","en":"d0db8b5e364b","source":"machine"},
+"yjPower:lambda:help":{"text":"El parámetro de potencia; consulte `powerTransform` para su estimación.","en":"9d00b7e35ff3","source":"machine"},
+"yjPower:lambda:label":{"text":"Parámetro lambda","en":"5af405e656e0","source":"machine"},
+"yjPower:x:help":{"text":"Valores numéricos a transformar; los valores faltantes siguen siendo faltantes.","en":"05cce22bf021","source":"machine"},
+"yjPower:x:label":{"text":"Valores de entrada","en":"2fa399492c4d","source":"machine"}
 }}

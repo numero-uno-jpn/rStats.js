@@ -92,7 +92,7 @@
         "id": "rss",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "The residual sums of squares.",
+        "description": "The residual sums of squares (weighted by the prior weights).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -283,6 +283,9 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-q12-loess.test.ts",
+      "test/fix1492-q18-loess.test.ts",
+      "test/fix1492-review-smooth.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",
       "test/guide08.test.ts",
       "test/resultWarnings134b.test.ts",

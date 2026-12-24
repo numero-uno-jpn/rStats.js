@@ -232,7 +232,22 @@
   },
   "errors": {
     "conditions": [],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "linalg.chol.rank-deficient-not-positive",
+        "when": "pivoted Cholesky stops early because the matrix has rank below its dimension",
+        "message": "the matrix is either rank-deficient or not positive definite",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-sonnet-5.5",
     "provenance": {
       "conditions": "llm",
@@ -353,7 +368,9 @@
   },
   "verification": {
     "tests": [
-      "test/clmSliceConvergence.test.ts"
+      "test/clmSliceConvergence.test.ts",
+      "test/fix1492-m2-clm.test.ts",
+      "test/fix1492-p1-ordinal.test.ts"
     ],
     "fixtures": [
       "test/fixtures/w148b5clm.json"

@@ -22,15 +22,18 @@
     "causal.weightit.stabilize-unsupported-method": "`stabilize` cannot be used with {method} and will be ignored.",
     "causal.weightit.too-many-trim-focal-units": "`at` must be less than {count}, the number of units for which treat is not {focal}. Weights will not be trimmed.",
     "causal.weightit.too-many-trim-units": "`at` must be less than {count}, the number of units. Weights will not be trimmed.",
+    "descriptive.cusum.missing-statistic": "the statistic of point {count} is missing: the cumulative sums from that point on are NaN and cannot signal",
     "descriptive.density.bandwidth-ignores-weights": "Selecting bandwidth *not* using 'weights'",
     "descriptive.density.collapse-duplicate-grid": "collapsing to unique 'x' values",
     "descriptive.density.weights-not-normalized": "sum(weights) != 1  -- will not get true density",
+    "descriptive.ewma.missing-statistic": "the statistic of point {count} is missing: the smoothed values from that point on are NaN and cannot signal",
     "descriptive.medpolish.nonconvergence-iterations": "medpolish() did not converge in {count} iterations",
     "descriptive.medpolish.nonconvergence-one-iteration": "medpolish() did not converge in {count} iteration",
     "descriptive.omega.one-factor-not-meaningful": "Omega_h and Omega_asymptotic are not meaningful with one factor",
     "descriptive.omega.ultra-heywood": "An ultra-Heywood case was detected.  Examine the results carefully",
     "descriptive.pivot.extra-pieces-discarded": "Expected {count} pieces. Additional pieces discarded in {rows}.",
     "descriptive.pivot.missing-pieces-filled": "Expected {count} pieces. Missing pieces filled with `NA` in {rows}.",
+    "descriptive.power-transform.two-values": "only 2 different values: a power transformation cannot change the shape of the sample",
     "descriptive.qcc.binomial-rounded-arl": "Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.",
     "descriptive.qcc.default-chart-type": "chart 'type' not specified, assuming \"xbar\"",
     "descriptive.qcc.geometric-skew": "The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.",
@@ -60,8 +63,11 @@
     "htest.fisher.rounded-counts": "'x' has been rounded to integer: {rounding}",
     "htest.free1way.confidence-interval-failed": "failed to compute confidence interval in confint.free1way",
     "htest.free1way.exact-permutation-unavailable": "cannot compute exact permutation distribution in free1way",
+    "htest.free1way.exact-permutation-unavailable-reason": "cannot compute exact permutation distribution in free1way: the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
     "htest.free1way.monte-carlo-permutation-unavailable": "cannot compute Monte Carlo permutation distribution in free1way",
+    "htest.free1way.monte-carlo-permutation-unavailable-reason": "cannot compute Monte Carlo permutation distribution in free1way: the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
     "htest.free1way.mu-length": "incompatible length of argument 'mu' in free1way",
+    "htest.free1way.not-exchangeable": "the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
     "htest.free1way.penalized-flat-unbounded": "the penalised likelihood is flat or unbounded where two steps meet: the estimate depends on the optimiser (as R's)",
     "htest.free1way.separated-groups": "the estimate is not finite (the groups are separated)",
     "htest.icc.perfect-fit": "essentially perfect fit for ‘1’: summary may be unreliable",
@@ -76,12 +82,14 @@
     "htest.mcreg.passing-bablok-too-few-points": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
     "htest.mcreg.resampling-x-identical": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
     "htest.mcreg.resampling-x-or-y-identical": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+    "htest.means.constant-groups": "every group is constant: the residual variance is 0; equal means have the p-value NaN, other means 0",
     "htest.multiclass-roc.missing-decision-values": "You did not provide decision values for the following classes: {classes}.",
     "htest.multiclass-roc.unknown-response-classes": "The following classes were not found in 'response': {classes}.",
     "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
     "htest.nemenyi.ties-chisq-corrected": "Ties are present. Chi-sq was corrected for ties.",
     "htest.nemenyi.ties-pvalues-uncorrected": "Ties are present, p-values are not corrected.",
     "htest.normality.pvalue-floor": "p-value is smaller than 7.37e-10, cannot be computed more accurately",
+    "htest.pairwise-prop.degenerate-pair": "the comparison of two groups with all proportions 0, or all 1, is not defined: its p-value is NaN",
     "htest.polycor.columns-zero-marginals": "{count} columns with zero marginals removed",
     "htest.polycor.fewer-than-two-columns": "the table has fewer than 2 columns",
     "htest.polycor.fewer-than-two-rows": "the table has fewer than 2 rows",
@@ -92,6 +100,7 @@
     "htest.polycor.one-row-zero-marginal": "1 row with zero marginal removed",
     "htest.polycor.rows-zero-marginals": "{count} rows with zero marginals removed",
     "htest.polyserial.y-fewer-than-two-levels": "y has fewer than {count} levels",
+    "htest.power-roc.partial-auc-ignored": "'partialAuc' is ignored with one curve: the power is that of its full AUC",
     "htest.power.no-p1": "No p1 in [0, p2] can be found to achieve the desired power",
     "htest.power.no-p2": "No p2 in [p1, 1] can be found to achieve the desired power",
     "htest.power.no-significance-level": "No significance level [0, 1] can be found to achieve the desired power",
@@ -121,6 +130,7 @@
     "htest.trend.not-exact": "Sample size > 100 or data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value",
     "htest.trend.ties": "Sample data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value.",
     "htest.ttost.unequal-pairs": "Unequal number of pairs; using smallest n",
+    "htest.var-test.constant-groups": "every group is constant: the variances are all 0 and their test is not defined",
     "htest.wilcox.conf-level-unachievable": "requested conf.level not achievable",
     "htest.wilcox.zero-or-tied-ci-unavailable": "cannot compute confidence interval when all observations are zero or tied",
     "htest.williams.ratio-outside-range": "Ratio n0 / n{dose} is {ratio} and outside the range.\n\n                       Test results may not be accurate.",
@@ -156,6 +166,7 @@
     "io.delim.wide-record-one": "{lines} has more fields than the {columns} columns: the columns {added} were added",
     "io.delim.windows1252-fallback": "the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252",
     "io.haven.ambiguous-utf8-shift-jis": "the strings were read as UTF-8, but they have no Japanese as UTF-8 and are also valid Shift_JIS: give encoding: \"CP932\" if they look garbled",
+    "io.haven.ascii-read-as-utf8": "the file only declares \"ASCII\"; its strings were read as UTF-8",
     "io.haven.declared-utf8-invalid": "the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: \"UTF-8\" reads them as declared)",
     "io.haven.euc-jp-declared": "its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
     "io.haven.euc-jp-undeclared": "the file does not declare its character encoding; its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
@@ -215,6 +226,7 @@
     "meta.rma-mv.r-not-in-random": "Argument 'R' specified, but list name(s) not in 'random'.",
     "meta.rma-mv.rows-na-omitted": "{count} rows with NAs omitted from model fitting.",
     "meta.rma-mv.single-level-random-factor": "Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.",
+    "meta.rma-mv.spatial-likelihood-flat": "The likelihood is flat or still rising towards large values of the variance and range of the {type} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
     "meta.rma-robust.levels-ignored": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
     "meta.rma.intercept-coerced": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
     "meta.rma.mv.v-not-positive-definite": "'{matrix}' appears to be not positive definite.",
@@ -246,11 +258,19 @@
     "models.clm.iteration-warning": "(-1) {message}",
     "models.clm.non-increasing-thresholds": "Not all thresholds are increasing: fit is invalid",
     "models.clm.profile-lower-limit": "the profile of {term} does not reach the lower limit",
+    "models.clm.profile-lower-limit-jump": "the profile of {term} jumps at the lower limit",
+    "models.clm.profile-lower-limit-not-followed": "the profile of {term} could not be followed to the lower limit",
     "models.clm.profile-upper-limit": "the profile of {term} does not reach the upper limit",
+    "models.clm.profile-upper-limit-jump": "the profile of {term} jumps at the upper limit",
+    "models.clm.profile-upper-limit-not-followed": "the profile of {term} could not be followed to the upper limit",
     "models.clm.rank-deficient-prediction": "predictions from column rank-deficient fit may be misleading",
     "models.clm.scale-gradient-nonconvergence": "{term}: Model failed to converge with max|grad| = {value} (tol = {ratio})",
+    "models.clm.scale-origin-out-of-range": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
     "models.clm.singular-hessian": "(1) Hessian is numerically singular: parameters are not uniquely determined",
     "models.clm.singular-hessian-relative-not-met": "(1) Hessian is numerically singular: parameters are not uniquely determined \nIn addition: Absolute convergence criterion was met, but relative criterion was not met",
+    "models.clmm.design-rank-deficient": "design is column rank deficient so dropping {count} coefs",
+    "models.clmm.design-rank-deficient-one": "design is column rank deficient so dropping 1 coef",
+    "models.clmm.standard-errors-unreliable": "{message}: the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)",
     "models.clmm.variance-bound-zero": "a variance parameter is at its bound 0; it is left out of the covariance",
     "models.competing-risks.omitted-cases": "{count} cases omitted due to missing values",
     "models.contrasts.variable-absent": "variable '{parameter}' is absent, its contrast will be ignored",
@@ -260,8 +280,11 @@
     "models.coxph.infinite-coefficient-list": "Loglik converged before variable  {variables} ; coefficient may be infinite. ",
     "models.coxph.infinite-coefficients": "one or more coefficients may be infinite",
     "models.coxph.tolerance-eps": "For numerical accuracy, tolerance should be < eps",
+    "models.design.duplicate-column-name": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later one is called {values}",
+    "models.design.duplicate-column-names": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later ones are called {values}",
     "models.emmeans.no-valid-sigma": "Bias adjustment skipped: No valid 'sigma' provided\n(And perhaps bias.adjust should NOT be used; see ? summary.emmGrid)",
     "models.emmeans.recycle-length": "longer object length is not a multiple of shorter object length",
+    "models.emmeans.tukey-changed-to-sidak": "Note: adjust = \"tukey\" was changed to \"sidak\"\nbecause \"tukey\" is only appropriate for one set of pairwise comparisons",
     "models.fisher-scoring.non-convergence": "the Fisher scoring did not converge",
     "models.formula-expr.df-too-small": "'df' was too small; have used {df}",
     "models.formula.response-dropped": "the response appeared on the right-hand side and was dropped",
@@ -341,9 +364,11 @@
     "models.rlm.majority-exact-fit": "more than half of the observations lie exactly on the fitted line; scale and inference are undefined",
     "models.rlm.minimum-c": "'{argument}' must be at least {value} and has been ignored",
     "models.rlm.nonconvergence-steps": "'rlm' failed to converge in {iterations} steps",
+    "models.rq.columns-alike": "the columns of the design cannot be told apart in double precision: no standard errors or limits",
     "models.rq.non-positive-fis": "{count} non-positive fis",
     "models.rq.nonconvergence-limit": "quantile regression did not converge within the iteration limit",
     "models.rq.nonunique-solution": "Solution may be nonunique",
+    "models.rq.solution-not-verified": "the solution could not be verified as a minimum of the check loss",
     "models.sandwich.hc-singular-hat-values": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
     "models.sandwich.hc-unstable-hat-values": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
     "models.simulate.prior-weights-ignored": "ignoring prior weights",
@@ -384,6 +409,7 @@
     "multivariate.kmeans.quick-transfer-limit": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
     "multivariate.lda.collinear": "variables are collinear",
     "multivariate.lda.empty-group": "group {group} is empty",
+    "multivariate.naive-bayes.no-standard-deviation": "class {classes} has fewer than two values of '{variable}', so no standard deviation: its density is not known and it is not predicted",
     "multivariate.naive-bayes.type-mismatch": "Type mismatch between training and new data for variable '{variable}'. Did you use factors with numeric labels for training, and numeric values for new data?",
     "multivariate.princomp.x-and-covmat": "both '{first}' and '{second}' were supplied: '{ignored}' will be ignored",
     "numerics.integrate.inf-replaced-positive": "Inf replaced by maximum positive value",
@@ -409,8 +435,12 @@
     "optim.optim.lbfgsb-control-ignored": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
     "optim.optim.nelder-mead-1d": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
     "plot.emmeans.comparison-discrepancy": "Comparison discrepancy in group \"{group}\", {first} - {second}:\n    Target overlap = {target}, overlap on graph = {graph}",
+    "smoothing.loess.few-values": "the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface \"direct\"",
     "smoothing.loess.no-positive-weight": "no observation has a positive weight near some points: their fitted values are NaN",
+    "smoothing.loess.robustness-weights": "the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface \"direct\"",
     "smoothing.loess.span-and-enp-target": "both 'span' and 'enp.target' specified: 'span' will be used",
+    "smoothing.loess.uncertain-between": "between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions",
+    "smoothing.loess.unstable-interpolation": "the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"",
     "smoothing.runmed.k-larger-than-n": "'k' is bigger than 'n'!  Changing 'k' to {k}",
     "smoothing.runmed.k-made-odd": "'k' must be odd!  Changing 'k' to {k}",
     "smoothing.spline.cv-nonunique-x": "cross-validation with non-unique 'x' values seems doubtful",
@@ -421,24 +451,31 @@
     "statistics.zero-standard-deviation": "the standard deviation is zero",
     "timeseries.arima.fixed-parameters": "some AR parameters were fixed: setting transform.pars = FALSE",
     "timeseries.arima.na-delta-disabled": "NAs present: setting 'delta' to -1",
+    "timeseries.arima.no-standard-error": "no standard error for {names}: the likelihood is not curved downwards at the estimates",
     "timeseries.arima.optim-code": "possible convergence problem: optim gave code = {code}",
+    "timeseries.arima.unit-root-edge": "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable",
     "timeseries.auto-arima.alpha-above-maximum": "Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`.",
     "timeseries.auto-arima.alpha-below-minimum": "Specified `alpha` value is less than the minimum, setting `alpha = 0.01`.",
     "timeseries.auto-arima.excessive-differences": "Three or more differences are not recommended. Consider reducing the total number of differences.",
     "timeseries.auto-arima.guerrero-positive": "Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data.",
     "timeseries.auto-arima.multiple-seasonal-differences": "More than one seasonal difference is not recommended. Consider using only one seasonal difference.",
+    "timeseries.box-cox.negative-value-missing": "1 negative value has no Box-Cox transform with this 'lambda' and is treated as missing",
+    "timeseries.box-cox.negative-values-missing": "{count} negative values have no Box-Cox transform with this 'lambda' and are treated as missing",
     "timeseries.dm.negative-variance": "Variance is negative, proceeding with horizon `h = 1`. Try `varestimator = \"bartlett\"`.",
     "timeseries.essentially-perfect-fit": "essentially perfect fit: test may be unreliable",
     "timeseries.ets.frequency-too-high": "Seasonal models are not supported for data with frequency greater than {count}, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
     "timeseries.ets.not-enough-data-for-damping": "Not enough data to use damping.",
     "timeseries.holt.damped-requires-optimal-init": "Damped Holt's method requires optimal initialization.",
+    "timeseries.hw.damped-requires-optimal-init": "Damped methods require optimal initialization.",
+    "timeseries.na-kalman.all-equal": "the observed values are all equal: the missing values are filled with that value",
     "timeseries.nsdiffs.frequency-too-low": "Seasonality is not supported for data with frequency less than {count}, ignoring it.",
     "timeseries.nsdiffs.test-failed": "The chosen seasonal unit root test encountered an error when testing for the {nth} difference.\nFrom {function}(): {message}\n{count} seasonal differences will be used. Consider using a different unit root test.",
     "timeseries.pvalue-greater-than-printed": "p-value greater than printed p-value",
     "timeseries.pvalue-smaller-than-printed": "p-value smaller than printed p-value",
     "timeseries.stlm.ets-seasonal-ignored": "The ETS model must be non-seasonal, ignoring the specified seasonal component.",
     "timeseries.structts.optim-convergence-problem": "possible convergence problem: '{method}' gave code = {code} and message ‘{message}’",
-    "timeseries.thetaf.missing-values-deleted": "{count} missing values deleted"
+    "timeseries.thetaf.missing-values-deleted": "{count} missing values deleted",
+    "timeseries.thetaf.nonpositive-additive": "the series has values at or below 0: the seasonal adjustment is additive, not multiplicative"
   },
   "runtime": {
     "capture": {
@@ -2299,7 +2336,9 @@
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
         "timeseries.arima.na-delta-disabled",
-        "timeseries.arima.optim-code"
+        "timeseries.arima.no-standard-error",
+        "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge"
       ],
       "runtime": [
         "timeseries.arima.optim-code"
@@ -2316,7 +2355,9 @@
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
-        "timeseries.arima.optim-code"
+        "timeseries.arima.no-standard-error",
+        "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge"
       ],
       "runtime": [
         "timeseries.arima.fixed-parameters",
@@ -2335,7 +2376,9 @@
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
         "timeseries.arima.na-delta-disabled",
-        "timeseries.arima.optim-code"
+        "timeseries.arima.no-standard-error",
+        "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge"
       ],
       "runtime": [
         "timeseries.arima.na-delta-disabled"
@@ -2398,12 +2441,16 @@
         "smoothing.supsmu.nonfinite-observation-deleted",
         "smoothing.supsmu.nonfinite-observations-deleted",
         "timeseries.arima.fixed-parameters",
+        "timeseries.arima.no-standard-error",
         "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge",
         "timeseries.auto-arima.alpha-above-maximum",
         "timeseries.auto-arima.alpha-below-minimum",
         "timeseries.auto-arima.excessive-differences",
         "timeseries.auto-arima.guerrero-positive",
         "timeseries.auto-arima.multiple-seasonal-differences",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.nsdiffs.frequency-too-low",
         "timeseries.nsdiffs.test-failed"
       ],
@@ -2438,13 +2485,13 @@
     },
     "bartlettTest": {
       "static": [
+        "htest.var-test.constant-groups",
         "meta.nan-produced",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
         "models.lm.complete-loss-accuracy-modulus",
-        "models.splines.outside-boundary-knots",
-        "models.warning.prefixed"
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [],
       "noWarnings": false
@@ -3075,9 +3122,14 @@
         "models.clm.iteration-limit-warning",
         "models.clm.iteration-warning",
         "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
         "models.clm.singular-hessian",
         "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3115,8 +3167,34 @@
     "clmConfint": {
       "static": [
         "linalg.chol.rank-deficient-not-positive",
+        "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
         "models.clm.profile-lower-limit",
+        "models.clm.profile-lower-limit-jump",
+        "models.clm.profile-lower-limit-not-followed",
         "models.clm.profile-upper-limit",
+        "models.clm.profile-upper-limit-jump",
+        "models.clm.profile-upper-limit-not-followed",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
+        "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
+        "models.formula-expr.df-too-small",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
+        "models.splines.outside-boundary-knots",
+        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -3127,17 +3205,24 @@
       "noWarnings": false
     },
     "clmConvergence": {
-      "static": [],
+      "static": [
+        "linalg.chol.rank-deficient-not-positive"
+      ],
       "runtime": [],
-      "noWarnings": true
+      "noWarnings": false
     },
     "clmm": {
       "static": [
         "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
         "models.clm.intercept-assumed",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
+        "models.clmm.standard-errors-unreliable",
         "models.clmm.variance-bound-zero",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3155,7 +3240,6 @@
         "models.mixed.rank-deficient-one-column",
         "models.mixed.single-level-grouping",
         "models.splines.outside-boundary-knots",
-        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -3211,9 +3295,14 @@
         "models.clm.iteration-limit-warning",
         "models.clm.iteration-warning",
         "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
         "models.clm.singular-hessian",
         "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3254,9 +3343,14 @@
         "models.clm.iteration-limit-warning",
         "models.clm.iteration-warning",
         "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
         "models.clm.singular-hessian",
         "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3273,9 +3367,11 @@
       "noWarnings": false
     },
     "clmSlice": {
-      "static": [],
+      "static": [
+        "linalg.chol.rank-deficient-not-positive"
+      ],
       "runtime": [],
-      "noWarnings": true
+      "noWarnings": false
     },
     "clmSummary": {
       "static": [],
@@ -3498,6 +3594,7 @@
         "meta.rma-mv.r-not-in-random",
         "meta.rma-mv.rows-na-omitted",
         "meta.rma-mv.single-level-random-factor",
+        "meta.rma-mv.spatial-likelihood-flat",
         "meta.rma.intercept-coerced",
         "meta.rma.mv.v-not-positive-definite",
         "meta.rma.redundant-predictors-dropped",
@@ -3873,6 +3970,7 @@
     },
     "cusum": {
       "static": [
+        "descriptive.cusum.missing-statistic",
         "descriptive.qcc.default-chart-type",
         "descriptive.qcc.geometric-skew",
         "meta.nan-produced",
@@ -4308,6 +4406,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed"
       ],
       "runtime": [
@@ -4319,8 +4418,23 @@
     "emmeans": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
+        "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -4354,10 +4468,25 @@
     "emmipData": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
+        "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -4392,6 +4521,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed",
         "plot.emmeans.comparison-discrepancy"
       ],
@@ -4407,6 +4537,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed"
       ],
       "runtime": [
@@ -4419,6 +4550,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed"
       ],
       "runtime": [
@@ -4429,8 +4561,23 @@
     "emtrends": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
+        "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -4592,6 +4739,8 @@
         "optim.optim.integer-range-na",
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
         "timeseries.ets.not-enough-data-for-damping"
       ],
@@ -4603,6 +4752,7 @@
     },
     "ewma": {
       "static": [
+        "descriptive.ewma.missing-statistic",
         "descriptive.qcc.default-chart-type",
         "descriptive.qcc.geometric-skew",
         "meta.nan-produced",
@@ -4679,7 +4829,9 @@
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
         "timeseries.arima.na-delta-disabled",
-        "timeseries.arima.optim-code"
+        "timeseries.arima.no-standard-error",
+        "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge"
       ],
       "runtime": [],
       "noWarnings": false
@@ -4742,18 +4894,10 @@
         "optim.optim.nelder-mead-1d",
         "smoothing.supsmu.nonfinite-observation-deleted",
         "smoothing.supsmu.nonfinite-observations-deleted",
-        "timeseries.arima.fixed-parameters",
-        "timeseries.arima.optim-code",
-        "timeseries.auto-arima.alpha-above-maximum",
-        "timeseries.auto-arima.alpha-below-minimum",
-        "timeseries.auto-arima.excessive-differences",
-        "timeseries.auto-arima.guerrero-positive",
-        "timeseries.auto-arima.multiple-seasonal-differences",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
-        "timeseries.ets.not-enough-data-for-damping",
-        "timeseries.nsdiffs.frequency-too-low",
-        "timeseries.nsdiffs.test-failed",
-        "timeseries.stlm.ets-seasonal-ignored"
+        "timeseries.ets.not-enough-data-for-damping"
       ],
       "runtime": [
         "timeseries.ets.frequency-too-high"
@@ -4779,8 +4923,12 @@
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
+        "timeseries.arima.no-standard-error",
         "timeseries.arima.optim-code",
-        "timeseries.auto-arima.guerrero-positive"
+        "timeseries.arima.unit-root-edge",
+        "timeseries.auto-arima.guerrero-positive",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing"
       ],
       "runtime": [
         "timeseries.arima.optim-code"
@@ -4820,6 +4968,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed"
       ],
       "runtime": [],
@@ -4853,8 +5002,11 @@
     "free1way": {
       "static": [
         "htest.free1way.exact-permutation-unavailable",
+        "htest.free1way.exact-permutation-unavailable-reason",
         "htest.free1way.monte-carlo-permutation-unavailable",
+        "htest.free1way.monte-carlo-permutation-unavailable-reason",
         "htest.free1way.mu-length",
+        "htest.free1way.not-exchangeable",
         "htest.free1way.penalized-flat-unbounded",
         "htest.free1way.separated-groups",
         "models.warning.prefixed",
@@ -5569,6 +5721,8 @@
         "optim.optim.integer-range-na",
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
         "timeseries.ets.not-enough-data-for-damping",
         "timeseries.holt.damped-requires-optimal-init"
@@ -5601,8 +5755,11 @@
         "optim.optim.integer-range-na",
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
-        "timeseries.ets.not-enough-data-for-damping"
+        "timeseries.ets.not-enough-data-for-damping",
+        "timeseries.hw.damped-requires-optimal-init"
       ],
       "runtime": [],
       "noWarnings": false
@@ -5685,8 +5842,23 @@
     "jointTests": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
+        "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -6364,8 +6536,12 @@
     },
     "loess": {
       "static": [
+        "smoothing.loess.few-values",
         "smoothing.loess.no-positive-weight",
-        "smoothing.loess.span-and-enp-target"
+        "smoothing.loess.robustness-weights",
+        "smoothing.loess.span-and-enp-target",
+        "smoothing.loess.uncertain-between",
+        "smoothing.loess.unstable-interpolation"
       ],
       "runtime": [
         "smoothing.loess.span-and-enp-target"
@@ -6374,8 +6550,12 @@
     },
     "loessSmooth": {
       "static": [
+        "smoothing.loess.few-values",
         "smoothing.loess.no-positive-weight",
-        "smoothing.loess.span-and-enp-target"
+        "smoothing.loess.robustness-weights",
+        "smoothing.loess.span-and-enp-target",
+        "smoothing.loess.uncertain-between",
+        "smoothing.loess.unstable-interpolation"
       ],
       "runtime": [],
       "noWarnings": false
@@ -6457,10 +6637,25 @@
     "lsMeans": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
+        "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -6634,7 +6829,8 @@
         "htest.mcreg.nonconvergence-iterations",
         "htest.mcreg.passing-bablok-too-few-points",
         "htest.mcreg.resampling-x-identical",
-        "htest.mcreg.resampling-x-or-y-identical"
+        "htest.mcreg.resampling-x-or-y-identical",
+        "models.warning.prefixed"
       ],
       "runtime": [
         "htest.mcreg.analytical-intercept-undefined",
@@ -6711,9 +6907,14 @@
     "mediationMonteCarlo": {
       "static": [
         "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
-        "models.glm.zero-weight-dispersion"
+        "models.glm.zero-weight-dispersion",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [],
       "noWarnings": false
@@ -7419,6 +7620,7 @@
     },
     "naiveBayesPredict": {
       "static": [
+        "multivariate.naive-bayes.no-standard-deviation",
         "multivariate.naive-bayes.type-mismatch"
       ],
       "runtime": [
@@ -7428,7 +7630,6 @@
     },
     "naKalman": {
       "static": [
-        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -7436,6 +7637,7 @@
         "optim.optim.integer-range-na",
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
+        "timeseries.na-kalman.all-equal",
         "timeseries.structts.optim-convergence-problem"
       ],
       "runtime": [],
@@ -7846,7 +8048,7 @@
     "pairwisePropTest": {
       "static": [
         "htest.chisq.approximation-may-be-incorrect",
-        "models.warning.prefixed"
+        "htest.pairwise-prop.degenerate-pair"
       ],
       "runtime": [
         "htest.chisq.approximation-may-be-incorrect"
@@ -8073,6 +8275,8 @@
         "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -8085,7 +8289,6 @@
         "models.lm.complete-loss-accuracy-modulus",
         "models.polr.rank-deficient-design",
         "models.splines.outside-boundary-knots",
-        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -8293,6 +8496,7 @@
     },
     "powerRocTest": {
       "static": [
+        "htest.power-roc.partial-auc-ignored",
         "htest.roc-var.bootstrap-na-count",
         "htest.roc-var.ignored-arguments",
         "htest.roc.bootstrap-na-ignored",
@@ -8300,7 +8504,6 @@
         "htest.roc.response-more-than-two-levels",
         "htest.roc.unpaired-curves",
         "htest.roc.variance-perfect-auc",
-        "models.warning.prefixed",
         "numerics.integrate.inf-replaced-positive",
         "numerics.integrate.nan-replaced-positive",
         "numerics.integrate.neg-inf-replaced-negative",
@@ -8321,7 +8524,7 @@
     },
     "powerTransform": {
       "static": [
-        "models.warning.prefixed"
+        "descriptive.power-transform.two-values"
       ],
       "runtime": [],
       "noWarnings": false
@@ -8526,6 +8729,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed"
       ],
       "runtime": [],
@@ -8556,6 +8760,7 @@
         "meta.rma-mv.r-not-in-random",
         "meta.rma-mv.rows-na-omitted",
         "meta.rma-mv.single-level-random-factor",
+        "meta.rma-mv.spatial-likelihood-flat",
         "meta.rma.intercept-coerced",
         "meta.rma.mv.v-not-positive-definite",
         "meta.rma.redundant-predictors-dropped",
@@ -9371,6 +9576,7 @@
     "readSav": {
       "static": [
         "io.haven.ambiguous-utf8-shift-jis",
+        "io.haven.ascii-read-as-utf8",
         "io.haven.declared-utf8-invalid",
         "io.haven.euc-jp-declared",
         "io.haven.euc-jp-undeclared",
@@ -9474,8 +9680,22 @@
     "refGrid": {
       "static": [
         "causal.mediate.rank-deficient-prediction",
+        "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
+        "models.clm.degenerate-hessian",
+        "models.clm.gradient-nonconvergence",
+        "models.clm.intercept-assumed",
+        "models.clm.iteration-limit-warning",
+        "models.clm.iteration-warning",
+        "models.clm.non-increasing-thresholds",
+        "models.clm.scale-origin-out-of-range",
+        "models.clm.singular-hessian",
+        "models.clm.singular-hessian-relative-not-met",
+        "models.clmm.design-rank-deficient",
+        "models.clmm.design-rank-deficient-one",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -9617,6 +9837,8 @@
         "linalg.chol.rank-deficient-not-positive",
         "meta.nan-produced",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -9626,8 +9848,7 @@
         "models.rlm.majority-exact-fit",
         "models.rlm.minimum-c",
         "models.rlm.nonconvergence-steps",
-        "models.splines.outside-boundary-knots",
-        "models.warning.prefixed"
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [
         "models.rlm.deterministic-search-incomplete",
@@ -9780,6 +10001,7 @@
         "meta.rma-mv.r-not-in-random",
         "meta.rma-mv.rows-na-omitted",
         "meta.rma-mv.single-level-random-factor",
+        "meta.rma-mv.spatial-likelihood-flat",
         "meta.rma.intercept-coerced",
         "meta.rma.mv.v-not-positive-definite",
         "meta.rma.redundant-predictors-dropped",
@@ -9946,6 +10168,8 @@
       "static": [
         "meta.nan-produced",
         "models.contrasts.variable-absent",
+        "models.design.duplicate-column-name",
+        "models.design.duplicate-column-names",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -9953,8 +10177,8 @@
         "models.lm.complete-loss-accuracy-modulus",
         "models.rq.nonconvergence-limit",
         "models.rq.nonunique-solution",
-        "models.splines.outside-boundary-knots",
-        "models.warning.prefixed"
+        "models.rq.solution-not-verified",
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [
         "models.levels.unknown-key",
@@ -9964,6 +10188,8 @@
     },
     "rqAnova": {
       "static": [
+        "linalg.chol.rank-deficient-not-positive",
+        "models.rq.columns-alike",
         "models.rq.non-positive-fis",
         "models.rq.nonunique-solution"
       ],
@@ -9995,6 +10221,7 @@
         "models.formula.term-no-columns",
         "models.levels.unknown-key",
         "models.lm.complete-loss-accuracy-modulus",
+        "models.rq.columns-alike",
         "models.rq.non-positive-fis",
         "models.rq.nonunique-solution",
         "models.splines.outside-boundary-knots"
@@ -10004,6 +10231,7 @@
     },
     "rqSummary": {
       "static": [
+        "models.rq.columns-alike",
         "models.rq.non-positive-fis",
         "models.rq.nonunique-solution"
       ],
@@ -10157,6 +10385,8 @@
         "optim.optim.integer-range-na",
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
         "timeseries.ets.not-enough-data-for-damping"
       ],
@@ -10349,9 +10579,14 @@
     "sobelTest": {
       "static": [
         "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
-        "models.glm.zero-weight-dispersion"
+        "models.glm.zero-weight-dispersion",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
+        "models.splines.outside-boundary-knots"
       ],
       "runtime": [],
       "noWarnings": false
@@ -10381,7 +10616,9 @@
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
         "timeseries.arima.na-delta-disabled",
-        "timeseries.arima.optim-code"
+        "timeseries.arima.no-standard-error",
+        "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge"
       ],
       "runtime": [],
       "noWarnings": false
@@ -10416,7 +10653,9 @@
         "optim.optim.nelder-mead-1d",
         "timeseries.arima.fixed-parameters",
         "timeseries.arima.na-delta-disabled",
-        "timeseries.arima.optim-code"
+        "timeseries.arima.no-standard-error",
+        "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge"
       ],
       "runtime": [],
       "noWarnings": false
@@ -10664,6 +10903,8 @@
         "optim.optim.nelder-mead-1d",
         "smoothing.supsmu.nonfinite-observation-deleted",
         "smoothing.supsmu.nonfinite-observations-deleted",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
         "timeseries.ets.not-enough-data-for-damping"
       ],
@@ -10691,12 +10932,16 @@
         "smoothing.supsmu.nonfinite-observation-deleted",
         "smoothing.supsmu.nonfinite-observations-deleted",
         "timeseries.arima.fixed-parameters",
+        "timeseries.arima.no-standard-error",
         "timeseries.arima.optim-code",
+        "timeseries.arima.unit-root-edge",
         "timeseries.auto-arima.alpha-above-maximum",
         "timeseries.auto-arima.alpha-below-minimum",
         "timeseries.auto-arima.excessive-differences",
         "timeseries.auto-arima.guerrero-positive",
         "timeseries.auto-arima.multiple-seasonal-differences",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
         "timeseries.ets.not-enough-data-for-damping",
         "timeseries.nsdiffs.frequency-too-low",
@@ -11013,9 +11258,12 @@
         "optim.optim.integer-range-na",
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
+        "timeseries.box-cox.negative-value-missing",
+        "timeseries.box-cox.negative-values-missing",
         "timeseries.ets.frequency-too-high",
         "timeseries.ets.not-enough-data-for-damping",
-        "timeseries.thetaf.missing-values-deleted"
+        "timeseries.thetaf.missing-values-deleted",
+        "timeseries.thetaf.nonpositive-additive"
       ],
       "runtime": [
         "timeseries.thetaf.missing-values-deleted"
@@ -11162,6 +11410,7 @@
       "static": [
         "models.emmeans.no-valid-sigma",
         "models.emmeans.recycle-length",
+        "models.emmeans.tukey-changed-to-sidak",
         "models.warning.prefixed"
       ],
       "runtime": [],
@@ -11363,7 +11612,7 @@
     },
     "TukeyHSD": {
       "static": [
-        "models.warning.prefixed"
+        "htest.means.constant-groups"
       ],
       "runtime": [],
       "noWarnings": false

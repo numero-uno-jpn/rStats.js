@@ -984,9 +984,43 @@
         }
       },
       {
+        "id": "htest.free1way.exact-permutation-unavailable-reason",
+        "when": "(pending)",
+        "message": "cannot compute exact permutation distribution in free1way: the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "htest.free1way.monte-carlo-permutation-unavailable",
         "when": "(pending)",
         "message": "cannot compute Monte Carlo permutation distribution in free1way",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.free1way.monte-carlo-permutation-unavailable-reason",
+        "when": "(pending)",
+        "message": "cannot compute Monte Carlo permutation distribution in free1way: the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
         "evidence": [
           "static"
         ],
@@ -1013,6 +1047,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "htest.free1way.not-exchangeable",
+        "when": "(pending)",
+        "message": "the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "htest.free1way.penalized-flat-unbounded",

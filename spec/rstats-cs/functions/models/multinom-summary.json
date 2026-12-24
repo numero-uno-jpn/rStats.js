@@ -45,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the number\nof rows of positive weight).",
+    "summary": "Summary of a multinomial logistic regression: Wald tests of the coefficients, odds ratios and pseudo R². Equivalent\nto `nnet::summary.multinom()` in R. The call followed is `summary(fit, Wald.ratios = TRUE)`, with the p-values, odds\nratios and pseudo R² as ReactiveStat computes them (the null model `multinom(y ~ 1)` on the same rows, n the sum\nof the weights, the number of observations: a table of counts given by weights has the values of the same data row by row).",
     "details": [
       "The p-values are Wald tests of the coefficients, computed as in summary(fit, Wald.ratios = TRUE).",
       "The pseudo R² compares the fitted model with the null model multinom(y ~ 1) fitted on the same rows.",
@@ -355,6 +355,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-models2.test.ts",
+      "test/fix1492-r10-decisions.test.ts",
       "test/multinomreg.test.ts",
       "test/regression1443.test.ts",
       "test/resultWarnings134.test.ts"

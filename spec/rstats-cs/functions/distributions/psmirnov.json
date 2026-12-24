@@ -894,6 +894,7 @@
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
       "test/core129distributions.test.ts",
+      "test/fix1492-review-dist.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/guide07.test.ts",

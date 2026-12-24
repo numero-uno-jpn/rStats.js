@@ -688,6 +688,7 @@
   "verification": {
     "tests": [
       "test/ddSplit.test.ts",
+      "test/fix1492-review-plot.test.ts",
       "test/format1442.test.ts",
       "test/formatData.test.ts",
       "test/fuzz1351-descriptive-tables.test.ts",

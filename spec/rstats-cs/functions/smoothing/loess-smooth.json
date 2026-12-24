@@ -405,9 +405,43 @@
     ],
     "warnings": [
       {
+        "id": "smoothing.loess.few-values",
+        "when": "(pending)",
+        "message": "the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface \"direct\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "smoothing.loess.no-positive-weight",
         "when": "(pending)",
         "message": "no observation has a positive weight near some points: their fitted values are NaN",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "smoothing.loess.robustness-weights",
+        "when": "(pending)",
+        "message": "the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface \"direct\"",
         "evidence": [
           "static"
         ],
@@ -434,6 +468,40 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "smoothing.loess.uncertain-between",
+        "when": "(pending)",
+        "message": "between some of the values of x the curve is far more uncertain than at the data (near-ties or a wide gap): see the standard errors of the predictions",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "smoothing.loess.unstable-interpolation",
+        "when": "(pending)",
+        "message": "the interpolated surface is unstable for these values of x (near-ties or wide gaps): the local fit was computed at every point, as with surface \"direct\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -586,6 +654,9 @@
     "tests": [
       "test/check1351Fixes-p2c.test.ts",
       "test/fix1492-args-lengths.test.ts",
+      "test/fix1492-q12-loess.test.ts",
+      "test/fix1492-q16-loess.test.ts",
+      "test/fix1492-review-smooth.test.ts",
       "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/guide08.test.ts",

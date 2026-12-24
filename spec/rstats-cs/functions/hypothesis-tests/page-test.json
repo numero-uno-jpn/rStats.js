@@ -1399,6 +1399,10 @@
     "tests": [
       "test/fix1492-args-lengths.test.ts",
       "test/fix1492-htest-ranks.test.ts",
+      "test/fix1492-m1-formula.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-p9-output.test.ts",
+      "test/fix1492-q9-other.test.ts",
       "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-htestAfrd.test.ts",
       "test/levels146Order.test.ts",

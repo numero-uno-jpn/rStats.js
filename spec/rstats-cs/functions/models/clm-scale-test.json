@@ -380,6 +380,23 @@
         }
       },
       {
+        "id": "models.clm.scale-origin-out-of-range",
+        "when": "(pending)",
+        "message": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.clm.singular-hessian",
         "when": "the Hessian is numerically singular so parameters are not uniquely determined",
         "message": "(1) Hessian is numerically singular: parameters are not uniquely determined",
@@ -408,6 +425,40 @@
         }
       },
       {
+        "id": "models.clmm.design-rank-deficient",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping {count} coefs",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.clmm.design-rank-deficient-one",
+        "when": "(pending)",
+        "message": "design is column rank deficient so dropping 1 coef",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.contrasts.variable-absent",
         "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
@@ -420,6 +471,40 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.design.duplicate-column-name",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later one is called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.design.duplicate-column-names",
+        "when": "(pending)",
+        "message": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later ones are called {values}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "models.formula-expr.df-too-small",
@@ -600,6 +685,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
+      "test/fix1492-m2-clm.test.ts",
       "test/guide03.test.ts",
       "test/options134.test.ts",
       "test/ordinal125.test.ts"

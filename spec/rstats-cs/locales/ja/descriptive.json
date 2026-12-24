@@ -402,6 +402,14 @@
 "pivotWider:options.valuesFrom:label":{"text":"値の列","en":"c1391d421f4a","source":"machine"},
 "pivotWider:options:help":{"text":"`PivotWiderOptions` を参照してください。ID 列、名前の列、値の列を選びます。","en":"85895c1be35c","source":"machine"},
 "pivotWider:options:label":{"text":"オプション","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:options.confLevel:help":{"text":"lambda の Wald 区間の信頼水準です。既定は `0.95` です。","en":"cdfc8beac1da","source":"machine"},
+"powerTransform:options.confLevel:label":{"text":"信頼水準","en":"679326f4a3dc","source":"machine"},
+"powerTransform:options.family:help":{"text":"変換の種類です: \"bcPower\" (Box-Cox。値はすべて正である必要があります。既定) または \"yjPower\" (Yeo-Johnson)。","en":"40a592e509f1","source":"machine"},
+"powerTransform:options.family:label":{"text":"モデルの族","en":"f71fb8d32b38","source":"machine"},
+"powerTransform:options:help":{"text":"`PowerTransformOptions` を参照してください。","en":"6271c704840a","source":"machine"},
+"powerTransform:options:label":{"text":"オプション","en":"d0db8b5e364b","source":"machine"},
+"powerTransform:x:help":{"text":"標本です。欠測値は除外されます。","en":"bf5cf23c56b4","source":"machine"},
+"powerTransform:x:label":{"text":"入力値","en":"2fa399492c4d","source":"machine"},
 "ppoints:n:help":{"text":"プロット位置の数です。または、標本の長さによってプロット位置の数が決まる標本を指定します。","en":"62c72dec7c16","source":"machine"},
 "ppoints:n:label":{"text":"点の数","en":"7f39c4cc9b2a","source":"machine"},
 "ppoints:options.a:help":{"text":"オフセットです。実際には [0, 1] の範囲で使います (R は検査しません)。既定は n <= 10 なら `3/8`、それ以外なら `1/2` です。","en":"ba3458c49d23","source":"machine"},
@@ -655,5 +663,9 @@
 "xtabs:options.weights:help":{"text":"行を数える代わりに合計する重みです (左辺と同様)。行に対応する配列、または列の名前を指定します。","en":"55b923c1b508","source":"machine"},
 "xtabs:options.weights:label":{"text":"重み","en":"147ec1549866","source":"machine"},
 "xtabs:options:help":{"text":"詳細は `XtabsOptions` を参照してください。疎な出力、欠測値、重み付けを制御します。","en":"b9e56742ad15","source":"machine"},
-"xtabs:options:label":{"text":"オプション","en":"d0db8b5e364b","source":"machine"}
+"xtabs:options:label":{"text":"オプション","en":"d0db8b5e364b","source":"machine"},
+"yjPower:lambda:help":{"text":"べき乗パラメータです。その推定は `powerTransform` を参照してください。","en":"9d00b7e35ff3","source":"machine"},
+"yjPower:lambda:label":{"text":"ラムダパラメータ","en":"5af405e656e0","source":"machine"},
+"yjPower:x:help":{"text":"変換する数値です。欠測値は欠測のままです。","en":"05cce22bf021","source":"machine"},
+"yjPower:x:label":{"text":"入力値","en":"2fa399492c4d","source":"machine"}
 }}

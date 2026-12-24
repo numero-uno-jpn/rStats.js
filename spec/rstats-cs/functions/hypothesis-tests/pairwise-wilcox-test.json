@@ -223,7 +223,7 @@
                 "required": false,
                 "tsType": "boolean | null",
                 "default": null,
-                "description": "Compute an exact p-value (and interval). Default `null`: exact when the sample size is below 50 (both samples,\nfor two samples; zero differences count). With ties or zero differences the exact test is the conditional\n(permutation) test given the mid-ranks, as in R 4.6; the signed rank test then ranks the zeros with the other\ndifferences and leaves them out of the permutation distribution (Pratt).\n\nThe conditional distribution is built once for the p-value and again for each multiset of scores that the\ninterval's search meets. Where that would take more than about 8 seconds, a RangeError suggesting `exact: false`\nis thrown before the computation. Measured on a Mac mini (Apple M1, Node 24) with data rounded to one or two\ndecimals: the p-value up to about n = 2400 (one sample) and m = n = 320 (two samples); the interval up to about\nn = 150 to 300 (one sample; 4 s at n = 150 with 3 decimals, 4.6 s at n = 300 with 1) and m = n = 80 (two samples;\n49 x 49 takes 3 s). Ties in few places (or none) cost less.",
+                "description": "Compute an exact p-value (and interval). Default `null`: exact when the sample size is below 50 (both samples,\nfor two samples; zero differences count). With ties or zero differences the exact test is the conditional\n(permutation) test given the mid-ranks, as in R 4.6; the signed rank test then ranks the zeros with the other\ndifferences and leaves them out of the permutation distribution (Pratt).\n\nThe conditional distribution is built once for the p-value and again for each multiset of scores that the\ninterval's search meets. Where that would take more than about 8 seconds, a RangeError suggesting `exact: false`\nis thrown before the computation. Measured on a Mac mini (Apple M1, Node 24) with data rounded to one or two\ndecimals: the p-value up to about n = 2400 (one sample) and m = n = 320 (two samples); the interval up to about\nn = 150 to 300 (one sample; 1 s at n = 150 with 3 decimals, 0.2 s at n = 300 with 1) and m = n = 80 (two samples; 1 s with\n1 decimal, 8 s with 2; 49 x 49 takes 0.1 to 2 s). Ties in few places (or none) cost less.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -299,7 +299,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 0.0001,
-                "description": "Tolerance of the root search for the interval and estimate in the normal approximation (R's `tol.root`). Default `1e-4`.",
+                "description": "Tolerance of the root search for the interval and estimate in the normal approximation (R's `tol.root`), in the units\nof the data. Default `1e-4` (R's); where the range searched (of the observations less `mu`, or of the differences\nbetween the samples) is narrower than 0.1, a millionth of that range, so that data in small units (mol/L) give the\ninterval of the same data in large ones (R keeps 1e-4, and returns the whole range there).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -435,6 +435,20 @@
         "tsType": "string",
         "description": "Adjustment method.",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "tsType": "Alternative",
+        "description": "The alternative, when a one-sided one was asked.",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -1030,6 +1044,7 @@
   "verification": {
     "tests": [
       "test/dataUsage146.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fix1492-review-ranks.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/fuzz1351-gaps-htest.test.ts",

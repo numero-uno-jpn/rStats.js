@@ -402,6 +402,14 @@
 "pivotWider:options.valuesFrom:label":"Values from",
 "pivotWider:options:help":"See `PivotWiderOptions`; selects identifier, name, and value columns.",
 "pivotWider:options:label":"Options",
+"powerTransform:options.confLevel:help":"The confidence level of the Wald interval of lambda. Default `0.95`.",
+"powerTransform:options.confLevel:label":"Confidence level",
+"powerTransform:options.family:help":"The transformation: \"bcPower\" (Box-Cox, strictly positive values; default) or \"yjPower\" (Yeo-Johnson).",
+"powerTransform:options.family:label":"Model family",
+"powerTransform:options:help":"See `PowerTransformOptions`.",
+"powerTransform:options:label":"Options",
+"powerTransform:x:help":"The sample; missing values are left out.",
+"powerTransform:x:label":"Input values",
 "ppoints:n:help":"Number of plotting positions, or a sample whose length determines the number of positions.",
 "ppoints:n:label":"Number of points",
 "ppoints:options.a:help":"The offset, in [0, 1] in practice (R does not check it). Default `3/8` for n <= 10, else `1/2`.",
@@ -655,5 +663,9 @@
 "xtabs:options.weights:help":"Weights to sum instead of counting rows (as a left-hand side): an array parallel to the rows, or a column's name.",
 "xtabs:options.weights:label":"Weights",
 "xtabs:options:help":"See `XtabsOptions`; controls sparse output, missing values, and weighting.",
-"xtabs:options:label":"Options"
+"xtabs:options:label":"Options",
+"yjPower:lambda:help":"The power parameter; see `powerTransform` for its estimate.",
+"yjPower:lambda:label":"Lambda parameter",
+"yjPower:x:help":"Numeric values to transform; missing values stay missing.",
+"yjPower:x:label":"Input values"
 }}

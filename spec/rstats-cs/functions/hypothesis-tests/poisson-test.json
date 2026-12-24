@@ -822,6 +822,7 @@
       "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
       "test/fix1492-j8-poisson.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/issue223.test.ts",

@@ -550,9 +550,9 @@
     "ja": "変量効果推定値の標準誤差です (`methodRandomCi` が \"HK\" の場合は Hartung-Knapp のもの)。"
   },
   "MetaResult.sm#summary": {
-    "hash": "0f3eafcbecb5",
-    "en": "The summary measure of {@link metabin} or, when supplied, {@link metagen}; used by {@link metabias} and formatting.",
-    "ja": "{@link metabin} の要約尺度、または指定した場合の {@link metagen} の要約尺度です。{@link metabias} と表示に使います。"
+    "hash": "5db69f01ac45",
+    "en": "The summary measure: the option `sm` or its default ({@link metabin}, {@link metacont}, {@link metainc}, {@link metacor},\n{@link metamean}, {@link metarate}, {@link metaprop}); of {@link metagen} only when given. {@link metabias} and\n{@link format} use it.",
+    "ja": "要約尺度です: {@link metabin}、{@link metacont}、{@link metainc}、{@link metacor}、{@link metamean}、{@link metarate}、{@link metaprop} のオプション `sm` またはその既定値です。{@link metagen} では指定した場合にだけ持ちます。{@link metabias} と {@link format} が使います。"
   },
   "MetaResult.statistic.common#summary": {
     "hash": "5f5e82d50165",
@@ -1250,9 +1250,9 @@
     "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "PredictRmaMvOptions.newmods#summary": {
-    "hash": "84922d7fc69b",
-    "en": "The moderators of the predictions (one row per prediction, without the intercept column).",
-    "ja": "予測のモデレーターです (予測 1 件につき 1 行。切片の列は含みません)。"
+    "hash": "ba59e272b5c5",
+    "en": "The moderators of the predictions (one row per prediction, without the intercept column). Where the model moved a\nconstant column of the moderators to the front or dropped redundant ones, a row with a value for every column given\nis read in their order, one with a value for each moderator kept as those; any other is an error. A vector is one\nvalue per prediction for a model with one moderator, and one row for a model with two or more, or if it has a value\nfor every column given and agrees with their redundancy.",
+    "ja": "予測のモデレーターです (予測 1 件につき 1 行。切片の列は含みません)。モデルがモデレーターの定数列を先頭に移すか冗長な列を除いた場合、指定されたすべての列の値を持つ行はその列順で読み、残されたモデレーターそれぞれの値を持つ行はそれらの値として読みます。それ以外はエラーです。ベクトルは、モデレーターが 1 つのモデルでは予測ごとの値 1 つずつで、2 つ以上のモデルの場合、または指定されたすべての列の値を持ち、冗長性と整合する場合は 1 行です。"
   },
   "PredictRmaMvOptions.robust#summary": {
     "hash": "6ff0bc44c034",
@@ -1275,9 +1275,9 @@
     "ja": "百分率で表した信頼水準です (既定は当てはめのもの)。metafor と同じく、(0.5, 1) の値は割合、(0, 0.5] の値は alpha として扱います。"
   },
   "PredictRmaOptions.newmods#summary": {
-    "hash": "8176f85cf4fd",
-    "en": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor).",
-    "ja": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。ベクトルは、モデレーターが 1 つのモデルでは予測ごとの値、2 つ以上のモデルでは 1 行として扱います (metafor と同じ)。"
+    "hash": "247e987f9ae8",
+    "en": "The moderator values to predict at (one row per prediction, without the intercept column). A vector is one value\nper prediction for a model with one moderator, and one row for a model with two or more (as metafor). Where the\nmodel moved a constant column of the moderators to the front or dropped redundant ones, a row with a value for every\ncolumn given is read in their order, one with a value for each moderator kept as those; any other is an error. A\nvector is one row there if it has a value for every column given and agrees with their redundancy (`[1, 2]` for the\ncolumns x and 2 x), else one value per prediction where one moderator was kept; give rows to be independent of that.",
+    "ja": "予測するモデレーターの値です (予測ごとに 1 行。切片の列は含めません)。ベクトルは、モデレーターが 1 つのモデルでは予測ごとの値、2 つ以上のモデルでは 1 行として扱います (metafor と同じ)。モデルがモデレーターの定数列を先頭に移すか冗長な列を除いた場合、指定されたすべての列の値を持つ行はその列順で読み、残されたモデレーターそれぞれの値を持つ行はそれらの値として読みます。それ以外はエラーです。このとき、ベクトルは、指定されたすべての列の値を持ち、冗長性と整合する場合 (列 x と 2 x に対する `[1, 2]`) は 1 行で、そうでなく残されたモデレーターが 1 つの場合は予測ごとの値 1 つずつです。これに左右されないようにするには、行で指定してください。"
   },
   "PredictRmaOptions.predtype#summary": {
     "hash": "1a967330d311",
@@ -1320,9 +1320,9 @@
     "ja": "成分の番号です (1 始まり)。"
   },
   "ProfileRmaMvResult.ll#summary": {
-    "hash": "a433d7640e07",
-    "en": "The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed).",
-    "ja": "x の各値における最大化した (制限付き) 対数尤度です (再当てはめに失敗した場合は NaN)。"
+    "hash": "56b3ee146299",
+    "en": "The maximised (restricted) log-likelihood at each value of x (NaN where the refit failed, or where no\ncorrelation matrix of the model has this value).",
+    "ja": "x の各値における最大化した (制限付き) 対数尤度です (再当てはめに失敗した場合や、この値を持つモデルの相関行列がない場合は NaN)。"
   },
   "ProfileRmaMvResult.llMax#summary": {
     "hash": "bec12697d90c",
@@ -1430,9 +1430,9 @@
     "ja": "各 Fisher スコアリングのステップにかける倍率です (既定 1)。"
   },
   "RmaControl.tau2Init#summary": {
-    "hash": "35e3b566568c",
-    "en": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate).",
-    "ja": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。"
+    "hash": "b75fc87b2140",
+    "en": "The starting value of tau^2 for the iterative estimators (ML, REML; default: the Hedges estimate). Without it, the\nlarger maximum is taken where the likelihood has two (metafor gives the one near its start).",
+    "ja": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。指定しない場合、尤度に最大値が 2 つあるときは大きい方を取ります (metafor は開始点に近い方を返します)。"
   },
   "RmaControl.tau2Max#summary": {
     "hash": "0c710a8bfc25",
@@ -1440,9 +1440,9 @@
     "ja": "PM 推定量と PMM 推定量の τ² の根の探索における上端です (EB には使われません。metafor と同じです)。"
   },
   "RmaControl.threshold#summary": {
-    "hash": "e27fcfdd7f95",
-    "en": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5).",
-    "ja": "収束の閾値です: tau^2 の変化がこれより小さくなると反復を止めます (既定 1e-5)。"
+    "hash": "3e1a42120d9c",
+    "en": "The convergence threshold: the iteration stops when tau^2 changes by less than this (default 1e-5). Without it, a\nstop where the log-likelihood is more than 1e-5 below the maximum goes on to the maximum (with estimates in small\nunits a change of 1e-5 is a large one; metafor stops there).",
+    "ja": "収束の閾値です: tau^2 の変化がこれより小さくなると反復を止めます (既定 1e-5)。指定しない場合、対数尤度が最大値より 1e-5 を超えて低いところで止まると、最大値まで反復を続けます (推定値の単位が小さいと、1e-5 の変化は大きな変化です。metafor はそこで止まります)。"
   },
   "RmaControl.tol#summary": {
     "hash": "4336a78515cd",
@@ -2335,9 +2335,9 @@
     "ja": "変量効果: 1 つの式またはリスト。`\"~ 1 | id\"`、`\"~ 1 | a/b\"`、`\"~ inner | outer\"` (これらは最大 2 つまで)。"
   },
   "RmaMvOptions.rho#summary": {
-    "hash": "b047d336f2f2",
-    "en": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances).",
-    "ja": "1 つ目の内側 | 外側の項の固定相関です (1 つ、または UN と GEN の J 個の列では列ごとに J(J - 1)/2 個)。\nCAR では [0, 1] の値、空間構造では範囲 (range) です (0 以上、距離の単位)。"
+    "hash": "7949eb8987ce",
+    "en": "Fixed correlations of the first inner | outer term (one, or J(J - 1)/2 column-wise for UN and for GEN's J\ncolumns); for CAR in [0, 1], for a spatial structure the range (>= 0, in the units of the distances). Values that no\ncorrelation matrix of the structure has, whatever the ones not fixed are, are an error; those of a singular fit\nrounded to 2 decimals or more are accepted, multiplied by the largest factor below 1 with which they are possible (a\nwarning where that changes more than the 4th decimal). A correlation of two levels that never occur together\nmay have any value.",
+    "ja": "1 つ目の内側 | 外側の項の固定相関です (1 つ、または UN と GEN の J 個の列では列ごとに J(J - 1)/2 個)。\nCAR では [0, 1] の値、空間構造では範囲 (range) です (0 以上、距離の単位)。固定していない値が何であっても、その構造のどの相関行列も持たない値はエラーです。特異な当てはめの値を小数点以下 2 桁以上に丸めたものは受け付け、可能になる 1 未満の最大の係数を掛けます (小数点以下 4 桁目より大きく変わる場合は警告を出します)。同時に現れることのない 2 水準の相関は、どの値でもかまいません。"
   },
   "RmaMvOptions.sigma2#summary": {
     "hash": "240cb8798803",
@@ -2440,9 +2440,9 @@
     "ja": "REML 尤度の統計量です。"
   },
   "RmaMvResult.fixed#summary": {
-    "hash": "538399132ca7",
-    "en": "Which components were fixed (given, or fixed to 0 for a single-level factor).",
-    "ja": "固定された成分です (与えたもの、または水準が 1 つの因子で 0 に固定したもの)。"
+    "hash": "d52fa8fd4532",
+    "en": "Which components were fixed (given, or 0 for a single-level factor and for two levels that never occur together).",
+    "ja": "固定された成分です (与えたもの、または水準が 1 つの因子で 0 に固定したもの、同時に現れることのない 2 水準についても同じです)。"
   },
   "RmaMvResult.fixed.gamma2#summary": {
     "hash": "7b8cdd33c6be",
@@ -2529,6 +2529,11 @@
     "en": "The method that produced the fit.",
     "ja": "当てはめを行った手法です。"
   },
+  "RmaMvResult.modsGiven#summary": {
+    "hash": "36958520f204",
+    "en": "The moderators as given, where the model moved a constant column to the front or dropped redundant ones: `newmods`\nis matched to them. R has no such element.",
+    "ja": "モデルが定数列を先頭に移すか冗長な列を除いた場合の、指定されたとおりのモデレーターです: `newmods` はこれに照合します。R にはこの要素はありません。"
+  },
   "RmaMvResult.mvModel#summary": {
     "hash": "1dd826aaaec0",
     "en": "The data and the model of the fit as plain data (for `profile`, `confint`, `robust` and `predict`). R has no such element.",
@@ -2555,9 +2560,9 @@
     "ja": "係数の検定の両側 p 値です。"
   },
   "RmaMvResult.rho#summary": {
-    "hash": "1b4d2510b880",
-    "en": "The correlations of the first inner | outer term (a spatial structure: its range; empty when the model has none).",
-    "ja": "1 つ目の内側 | 外側の項の相関です (空間構造ではその範囲 (range)。モデルにない場合は空)。"
+    "hash": "113d2e81a36b",
+    "en": "The correlations of the first inner | outer term (a spatial structure: its range; empty when the model has none).\nUN: 0, with a warning, for two levels that never occur together. The likelihood does not contain that correlation, so\nthe 0 is not an estimate and the matrix with it need not be a correlation matrix",
+    "ja": "1 つ目の内側 | 外側の項の相関です (空間構造ではその範囲 (range)。モデルにない場合は空)。UN: 同時に現れることのない 2 水準には 0 を入れ、警告を出します。尤度はその相関を含まないため、0 は推定値ではなく、それを入れた行列が相関行列になるとは限りません。"
   },
   "RmaMvResult.s.names#summary": {
     "hash": "5c5922efcede",
@@ -2650,9 +2655,9 @@
     "ja": "`mods` の式が参照するデータフレームです。"
   },
   "RmaOptions.intercept#summary": {
-    "hash": "0f261038e2e9",
-    "en": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor).",
-    "ja": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。"
+    "hash": "6c4efdc0c443",
+    "en": "Whether the model has an intercept (default true; without moderators it has one whatever this says, as metafor). An\nown column of 1 among the moderators is the intercept and becomes the first coefficient, as in metafor.",
+    "ja": "モデルに切片を含めるかどうかです (既定 true。モデレーターがなければ、この指定にかかわらず切片があります。metafor と同じ)。モデレーターの中の、値がすべて 1 の独自の列は切片となり、metafor と同じく最初の係数になります。"
   },
   "RmaOptions.level#summary": {
     "hash": "904cb6df22e2",
@@ -2783,6 +2788,11 @@
     "hash": "59c2a6560ca3",
     "en": "The model matrix (one row per estimate, with the intercept column when there is one).",
     "ja": "モデル行列です (推定値ごとに 1 行。切片がある場合は切片の列を含みます)。"
+  },
+  "RmaResult.modsGiven#summary": {
+    "hash": "36958520f204",
+    "en": "The moderators as given, where the model moved a constant column to the front or dropped redundant ones: `newmods`\nis matched to them. R has no such element.",
+    "ja": "モデルが定数列を先頭に移すか冗長な列を除いた場合の、指定されたとおりのモデレーターです: `newmods` はこれに照合します。R にはこの要素はありません。"
   },
   "RmaResult.p#summary": {
     "hash": "4180207362a1",
@@ -3285,9 +3295,9 @@
     "ja": "各成分の推定値と区間 (分散の平方根の区間を含む) です。"
   },
   "confintRmaMv#summary": {
-    "hash": "8a3fc400b403",
-    "en": "Profile-likelihood confidence intervals of the variance and correlation components of an {@link rmaMv} fit: the\nvalues where the profiled (restricted) log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the\nparameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1). Equivalent to\n`metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search\nstops.",
-    "ja": "{@link rmaMv} の当てはめの分散成分と相関成分について、プロファイル尤度に基づく信頼区間を求めます。\n(制限付き) 対数尤度が最大値より qchisq(level, 1) / 2 低い値、またはパラメータ空間の境界 (分散と空間構造の\n範囲: 0 と Inf、相関: -1 と 1、CAR では 0 と 1) を返します。R の `metafor::confint.rma.mv()` と同等です。\nR の空間構造の範囲の区間は、探索が止まる est / 10 と 10 est で終わります。"
+    "hash": "c52d05da2c82",
+    "en": "Profile-likelihood confidence intervals of the variance and correlation components of an {@link rmaMv} fit: the\nvalues where the profiled (restricted) log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the\nparameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1, narrower beside\nfixed correlations with which not every value gives a correlation matrix). Equivalent to\n`metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search\nstops. Of a spatial term, an upper limit is Inf where the profile is still above the cut at the largest value that rmaMv uses.",
+    "ja": "{@link rmaMv} の当てはめの分散成分と相関成分について、プロファイル尤度に基づく信頼区間を求めます。\n(制限付き) 対数尤度が最大値より qchisq(level, 1) / 2 低い値、またはパラメータ空間の境界 (分散と空間構造の\n範囲: 0 と Inf、相関: -1 と 1、CAR では 0 と 1。どの値でも相関行列になるわけではない固定相関がある場合は、より狭くなります) を返します。R の `metafor::confint.rma.mv()` と同等です。\nR の空間構造の範囲の区間は、探索が止まる est / 10 と 10 est で終わります。空間の項では、rmaMv が使う最大の値でもプロファイルが切断値より上にある場合、上限は Inf です。"
   },
   "cumulRmaMh#@example": {
     "hash": "f2167be5edf2",
@@ -3750,9 +3760,9 @@
     "ja": "GLMM の推定と信頼区間の設定です。"
   },
   "metapropGlmm#summary": {
-    "hash": "fcd9787fb402",
-    "en": "Meta-analysis of single proportions by a random intercept logistic model (meta's `metaprop()` default, method\n\"GLMM\"; log 75-76): glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7) for the random effect and tau2,\nglm(x/n ~ 1) for the common effect; Q = [Wald, LRT]: the Wald test of equal study effects in glm(x/n ~ study) and the\ncommon glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones. A study with a missing count is\nleft out of the fits, with metafor's notes (meta stops on a missing n, D1425); with every study missing the pooled\nvalues are NaN and k is 0 (R's NA; before 1.47.0 an error).\nEquivalent to `meta::metaprop()` in R.",
-    "ja": "ランダム切片ロジスティックモデルによる単一割合のメタ分析です (meta の `metaprop()` の既定、method \"GLMM\"。log 75-76): 変量効果と tau2 には glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7)、共通効果には glm(x/n ~ 1) を使用します。Q = [Wald, LRT] は、glm(x/n ~ study) における研究効果の等しさの Wald 検定と、共通効果の glm の逸脱度です。H と I2 は Wald Q から求めます。研究ごとの値には PLOGIT を使用します。度数が欠測の研究は、metafor の注記つきで当てはめから除きます (meta は n が欠測だと止まります。D1425)。すべての研究が欠測なら、統合値は NaN、k は 0 です (R の NA。1.47.0 より前はエラー)。\nR の `meta::metaprop()` と同等です。"
+    "hash": "c8730b794642",
+    "en": "Meta-analysis of single proportions by a random intercept logistic model (meta's `metaprop()` default, method\n\"GLMM\"; log 75-76): glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7) for the random effect and tau2,\nglm(x/n ~ 1) for the common effect; Q = [Wald, LRT]: the Wald test of equal study effects in glm(x/n ~ study) and the\ncommon glm's deviance; H and I2 from the Wald Q. Study values are the PLOGIT ones. A study with a missing count is\nleft out of the fits, with metafor's notes (meta stops on a missing n, D1425); with every study missing the pooled\nvalues are NaN and k is 0 (R's NA; before 1.47.0 an error). With equal proportions in every study tau2 is 0 and the\nrandom effect is the common one, the maximum of the likelihood.\nEquivalent to `meta::metaprop()` in R.",
+    "ja": "ランダム切片ロジスティックモデルによる単一割合のメタ分析です (meta の `metaprop()` の既定、method \"GLMM\"。log 75-76): 変量効果と tau2 には glmer(x/n ~ 1 + (1 | study), binomial, weights n, nAGQ = 7)、共通効果には glm(x/n ~ 1) を使用します。Q = [Wald, LRT] は、glm(x/n ~ study) における研究効果の等しさの Wald 検定と、共通効果の glm の逸脱度です。H と I2 は Wald Q から求めます。研究ごとの値には PLOGIT を使用します。度数が欠測の研究は、metafor の注記つきで当てはめから除きます (meta は n が欠測だと止まります。D1425)。すべての研究が欠測なら、統合値は NaN、k は 0 です (R の NA。1.47.0 より前はエラー)。すべての研究で割合が等しい場合、tau2 は 0 で、変量効果は共通効果と同じもの、すなわち尤度の最大点です。\nR の `meta::metaprop()` と同等です。"
   },
   "metarate#@param event": {
     "hash": "6b4321dc9521",
@@ -3980,9 +3990,9 @@
     "ja": "重み付きカイ二乗和の閾値です。"
   },
   "pWeightedChisq#summary": {
-    "hash": "82feb07b4414",
-    "en": "P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0: Ruben's (1962) series sum_k c_k P(chi2_{r + 2k} <= q / beta) with\nbeta = 2 lmin lmax / (lmin + lmax), or Imhof's (1961) integral when the series would be long.\nNot an R function.",
-    "ja": "lambda_j >= 0 に対する P(sum_j lambda_j chi2_1 <= q) です。Ruben (1962) の級数 sum_k c_k P(chi2_{r + 2k} <= q / beta) を使用します。beta = 2 lmin lmax / (lmin + lmax) です。級数が長くなる場合は Imhof (1961) の積分を使用します。\nR の関数ではありません。"
+    "hash": "21cf4181a055",
+    "en": "P(sum_j lambda_j chi2_1 <= q) for lambda_j >= 0: Ruben's (1962) series sum_k c_k P(chi2_{r + 2k} <= q / beta) with\nbeta = 2 lmin lmax / (lmin + lmax), or, when the series would be long, Imhof's (1961) integral, with up to 8 weights\nthe numerical inversion of the Laplace transform.\nNot an R function.",
+    "ja": "lambda_j >= 0 に対する P(sum_j lambda_j chi2_1 <= q) です。Ruben (1962) の級数 sum_k c_k P(chi2_{r + 2k} <= q / beta) を使用します。beta = 2 lmin lmax / (lmin + lmax) です。級数が長くなる場合は、Imhof (1961) の積分を使い、重みが 8 個以下なら Laplace 変換の数値反転を使います。\nR の関数ではありません。"
   },
   "pairwise#@param data": {
     "hash": "c1e665841fa0",
@@ -4165,9 +4175,9 @@
     "ja": "成分の値と、最大化された対数尤度です。"
   },
   "profileRmaMv#summary": {
-    "hash": "79f41fae44e8",
-    "en": "The profile of the (restricted) log-likelihood of an {@link rmaMv} fit over one variance or correlation component\n(the other components and the coefficients maximised at each value). Equivalent to `metafor::profile.rma.mv()` in R.\nOne component at a time.",
-    "ja": "{@link rmaMv} の当てはめについて、1 つの分散または相関の成分に沿った (制限付き) 対数尤度のプロファイルを求めます (ほかの成分と係数は各値で最大化します)。R の `metafor::profile.rma.mv()` と同等です。一度に 1 つの成分を扱います。"
+    "hash": "c01266518e29",
+    "en": "The profile of the (restricted) log-likelihood of an {@link rmaMv} fit over one variance or correlation component\n(the other components and the coefficients maximised at each value). Equivalent to `metafor::profile.rma.mv()` in R.\nOne component at a time.\n\nWith several other components the likelihood is maximised by a full search at every 7th value or so and followed from both sides at the\nothers: where the curve of a second maximum rises above the first one between two such values only, points there are too low\n(in random comparisons 2 of about 1600 points). The fit of rmaMv with the component fixed is the full search.",
+    "ja": "{@link rmaMv} の当てはめについて、1 つの分散または相関の成分に沿った (制限付き) 対数尤度のプロファイルを求めます (ほかの成分と係数は各値で最大化します)。R の `metafor::profile.rma.mv()` と同等です。一度に 1 つの成分を扱います。\n\nほかの成分が複数ある場合、尤度は約 7 値おきに全探索で最大化し、ほかの値ではその両側からたどります: 2 つ目の最大の曲線がそのような 2 つの値の間だけで 1 つ目を上回る場合、そこの点は低くなりすぎます (無作為の比較では約 1600 点中 2 点)。成分を固定した rmaMv の当てはめは全探索です。"
   },
   "ranktest#@example": {
     "hash": "f2167be5edf2",
@@ -4360,9 +4370,9 @@
     "ja": "係数と検定および区間、成分、Q の検定、当てはめの統計量です。"
   },
   "rmaMv#summary": {
-    "hash": "237b30b39e28",
-    "en": "Multilevel and multivariate meta-analysis (linear mixed models with known sampling covariances). Equivalent to\n`metafor::rma.mv()` in R. The random effects are `~ 1 | id` terms (also nested, `~ 1 | a/b`) with variances\nsigma^2, optionally with a known correlation matrix of the levels (`R`: a phylogeny), and up to two `~ inner | outer`\nterms with a structure of variances tau^2 (gamma^2) and correlations rho (phi): of a factor (CS, HCS, UN, ID, DIAG,\nAR, HAR), of continuous times (CAR), spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, with the range rho) or random\nslopes (GEN). The components are estimated by REML or ML to the optimum (a spatial range from several starts); any\ncan be fixed.",
-    "ja": "多水準・多変量のメタ分析です (標本共分散が既知の線形混合モデル)。R の `metafor::rma.mv()` と同等です。\n変量効果は `~ 1 | id` の項 (入れ子の `~ 1 | a/b` を含む) で分散 sigma^2 を持ち、水準の既知の相関行列\n(`R`: 系統など) を与えることもできます。最大 2 つの `~ inner | outer` の項は、分散 tau^2 (gamma^2) と相関 rho (phi) の構造を持ちます:\n因子の構造 (CS、HCS、UN、ID、DIAG、AR、HAR)、連続時間 (CAR)、空間 (SPEXP、SPGAU、SPLIN、SPRAT、SPSPH。範囲 rho)、\n変量傾き (GEN)。成分は REML または ML で最適値まで推定します (空間構造の範囲は複数の初期値から)。任意の成分を\n固定できます。"
+    "hash": "9cf817e3131b",
+    "en": "Multilevel and multivariate meta-analysis (linear mixed models with known sampling covariances). Equivalent to\n`metafor::rma.mv()` in R. The random effects are `~ 1 | id` terms (also nested, `~ 1 | a/b`) with variances\nsigma^2, optionally with a known correlation matrix of the levels (`R`: a phylogeny), and up to two `~ inner | outer`\nterms with a structure of variances tau^2 (gamma^2) and correlations rho (phi): of a factor (CS, HCS, UN, ID, DIAG,\nAR, HAR), of continuous times (CAR), spatial (SPEXP, SPGAU, SPLIN, SPRAT, SPSPH, with the range rho) or random\nslopes (GEN). The components are estimated by REML or ML to the optimum (a spatial range from several starts); any\ncan be fixed.\n\nWith a spatial structure and REML the likelihood often has no maximum: where the estimates have a trend along the coordinates it\nrises towards a limit, or stays the same, as the variance and the range grow together without end (and where the true\neffects of an outer level are all equal, as the range alone grows). The largest range used is then 1e7 times the largest distance\n(3000 times for SPGAU and SPRAT), or farther by up to 1e7 (3000) times where the sampling standard errors are below 1/3 of the spread of the\nestimates, and the log-likelihood there is within about 1e-6 of the limit. A warning says so; the variance, the range and the standard error of\nthe intercept mean nothing by themselves then. For SPLIN the range given is the largest distance, if the likelihood is the same from there on.\nA range below the least distance, with which SPLIN and SPSPH have no correlation, is given as 0.\n\nThe likelihood of a spatial term is computed from differences of the estimates, so that a large tau^2 does not hide the sampling variances.\nWhat is left is a range fixed far above the one estimated, for estimates that do not follow so smooth a curve: M is then nearly singular, and\nwhere the log-likelihood is some 20 or more below its maximum the fit can be short of the highest value.\n\nThe likelihood can have many maxima, and the search, from many starts, can in rare cases still end at a lower one:\nwith a spatial term beside another one shortfalls of about 0.002 are known (none among the last 339 random comparisons).",
+    "ja": "多水準・多変量のメタ分析です (標本共分散が既知の線形混合モデル)。R の `metafor::rma.mv()` と同等です。\n変量効果は `~ 1 | id` の項 (入れ子の `~ 1 | a/b` を含む) で分散 sigma^2 を持ち、水準の既知の相関行列\n(`R`: 系統など) を与えることもできます。最大 2 つの `~ inner | outer` の項は、分散 tau^2 (gamma^2) と相関 rho (phi) の構造を持ちます:\n因子の構造 (CS、HCS、UN、ID、DIAG、AR、HAR)、連続時間 (CAR)、空間 (SPEXP、SPGAU、SPLIN、SPRAT、SPSPH。範囲 rho)、\n変量傾き (GEN)。成分は REML または ML で最適値まで推定します (空間構造の範囲は複数の初期値から)。任意の成分を固定できます。\n\n空間構造と REML の組み合わせでは、尤度に最大値がないことがよくあります: 推定値に座標に沿った傾向がある場合、分散と範囲がともに限りなく大きくなるにつれて、尤度は極限に向かって増え続けるか、同じ値のままになります (外側の水準の真の効果がすべて等しい場合は、範囲だけを大きくしても同様です)。このとき使う最大の範囲は最大距離の 1e7 倍 (SPGAU と SPRAT では 3000 倍) ですが、標本の標準誤差が推定値の広がりの 1/3 より小さい場合は、さらに 1e7 (3000) 倍まで遠くし、そこでの対数尤度は極限との差が約 1e-6 以内です。このことは警告で知らせます。この場合、分散、範囲、切片の標準誤差は、それ単独では意味を持ちません。SPLIN では、そこから先の尤度が同じであれば、範囲として最大距離を返します。SPLIN と SPSPH で相関がなくなる最小距離未満の範囲は 0 として返します。\n\n空間の項の尤度は推定値の差から計算するため、大きな tau^2 が標本分散を隠すことはありません。残るのは、推定値がそれほど滑らかな曲線に沿わないのに、推定されるよりもはるかに大きい範囲を固定する場合です: このとき M はほぼ特異になり、対数尤度が最大値より 20 程度以上低いところでは、当てはめが最も高い値に届かないことがあります。\n\n尤度には多くの最大点があることがあり、多数の初期値から探索しても、まれに低い方で終わることがあります: 空間の項がほかの項と並ぶ場合に、約 0.002 の不足が知られています (直近の無作為の比較 339 件では 1 件もありません)。"
   },
   "rmaPeto#@example": {
     "hash": "f2167be5edf2",

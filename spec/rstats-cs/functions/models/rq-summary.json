@@ -586,6 +586,23 @@
     ],
     "warnings": [
       {
+        "id": "models.rq.columns-alike",
+        "when": "(pending)",
+        "message": "the columns of the design cannot be told apart in double precision: no standard errors or limits",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.rq.non-positive-fis",
         "when": "some density estimates in the covariance computation are non-positive",
         "message": "{count} non-positive fis",
@@ -783,6 +800,13 @@
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/degenerate134b-models.test.ts",
+      "test/fix1492-m2-rq-rank.test.ts",
+      "test/fix1492-m2-rq.test.ts",
+      "test/fix1492-p5-rank.test.ts",
+      "test/fix1492-q11-rq.test.ts",
+      "test/fix1492-q3-rank.test.ts",
+      "test/fix1492-q5-boot.test.ts",
+      "test/fix1492-q9-other.test.ts",
       "test/fix1492-regression-robust.test.ts",
       "test/fix1492-review-robust.test.ts",
       "test/fix1492-robust2-rank.test.ts",

@@ -357,7 +357,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
+    "summary": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.\n\nA differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,\nthrough the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the\nlog-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level\notherwise; with `kappa` given the level always stays in. The likelihood is that of the differences: the d + D s\nobservations that determine the past levels are not counted, where R leaves out those whose prediction variance is\n10000 or more, one too few for some models with d + D of 3 or more, and one too many after a long gap with d = 2.\n\nThe likelihood of a differenced model is searched from the starting values and, for method \"ML\", from the estimates by\nthe conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,\nwhere R's can stop some units below the maximum. A maximum there has a warning. Method \"CSS\" uses every difference\nwhose values are observed.",
     "details": [
       "The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
       "Missing observations are passed as NaN; the count of non-missing values minus the number of differenced terms must be positive.",
@@ -995,6 +995,23 @@
         }
       },
       {
+        "id": "timeseries.arima.no-standard-error",
+        "when": "(pending)",
+        "message": "no standard error for {names}: the likelihood is not curved downwards at the estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "timeseries.arima.optim-code",
         "when": "the optimiser returns a nonzero convergence code",
         "message": "possible convergence problem: optim gave code = {code}",
@@ -1008,6 +1025,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.arima.unit-root-edge",
+        "when": "(pending)",
+        "message": "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -1314,6 +1348,14 @@
       "test/fitState.test.ts",
       "test/fix1492-counts.test.ts",
       "test/fix1492-format-results.test.ts",
+      "test/fix1492-m3-arima.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
+      "test/fix1492-q1-arima.test.ts",
+      "test/fix1492-q10-arima.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q6-arima.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/forecastFromArimaStats.test.ts",
       "test/forecastSimple.test.ts",
       "test/format.test.ts",

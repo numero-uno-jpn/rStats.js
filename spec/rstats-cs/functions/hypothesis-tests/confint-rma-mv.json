@@ -252,7 +252,7 @@
     ]
   },
   "semantics": {
-    "summary": "Profile-likelihood confidence intervals of the variance and correlation components of an {@link rmaMv} fit: the\nvalues where the profiled (restricted) log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the\nparameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1). Equivalent to\n`metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search\nstops.",
+    "summary": "Profile-likelihood confidence intervals of the variance and correlation components of an {@link rmaMv} fit: the\nvalues where the profiled (restricted) log-likelihood is qchisq(level, 1) / 2 below its maximum, or the bound of the\nparameter space (a variance or a spatial range: 0 and Inf; a correlation: -1 and 1, CAR's 0 and 1, narrower beside\nfixed correlations with which not every value gives a correlation matrix). Equivalent to\n`metafor::confint.rma.mv()` in R. R's interval of a spatial range ends at est / 10 and 10 est, where its search\nstops. Of a spatial term, an upper limit is Inf where the profile is still above the cut at the largest value that rmaMv uses.",
     "details": [
       "Each interval is the set of parameter values whose profiled (restricted) log-likelihood lies within qchisq(level, 1) / 2 of the maximum; where that boundary is not reached, the interval ends at the bound of the parameter space.",
       "Variance components (sigma^2, tau^2, gamma^2) and spatial ranges have bounds 0 and Inf; correlation components (rho) have bounds -1 and 1, and the CAR correlation has bounds 0 and 1.",
@@ -459,6 +459,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "meta.rma-mv.spatial-likelihood-flat",
+        "when": "(pending)",
+        "message": "The likelihood is flat or still rising towards large values of the variance and range of the {type} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "meta.rma.intercept-coerced",
@@ -823,6 +840,12 @@
   "verification": {
     "tests": [
       "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-q14-rmamv.test.ts",
+      "test/fix1492-q19-rmamv.test.ts",
+      "test/fix1492-q4-rma.test.ts",
+      "test/fix1492-q8-rmamv.test.ts",
+      "test/fix1492-r4-rmamv.test.ts",
+      "test/fix1492-r6-rmamv.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/guide05.test.ts",
       "test/meta127.test.ts",

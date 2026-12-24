@@ -66,7 +66,7 @@
                 "type": "string",
                 "required": true,
                 "tsType": "string",
-                "description": "The predictor whose slope is examined.",
+                "description": "The predictor whose slope is examined: a numeric column, or the name of a coefficient (`log(M)`, `Trtreated`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -799,6 +799,12 @@
   "verification": {
     "tests": [
       "test/edge116117Third.test.ts",
+      "test/fix1492-p7-causal.test.ts",
+      "test/fix1492-q17-causal.test.ts",
+      "test/fix1492-q2-causal.test.ts",
+      "test/fix1492-q21-causal.test.ts",
+      "test/fix1492-q9-causal.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/simSlopes.test.ts"

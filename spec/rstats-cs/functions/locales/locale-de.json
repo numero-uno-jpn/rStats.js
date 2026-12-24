@@ -164,6 +164,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-format.test.ts",
       "test/format1442.test.ts",
       "test/formatAll.test.ts",
       "test/formatAnova1451.test.ts",

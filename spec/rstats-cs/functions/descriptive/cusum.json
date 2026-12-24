@@ -558,6 +558,23 @@
     ],
     "warnings": [
       {
+        "id": "descriptive.cusum.missing-statistic",
+        "when": "(pending)",
+        "message": "the statistic of point {count} is missing: the cumulative sums from that point on are NaN and cannot signal",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "descriptive.qcc.default-chart-type",
         "when": "the chart type option is omitted so the default is assumed",
         "message": "chart 'type' not specified, assuming \"xbar\"",
@@ -798,6 +815,8 @@
       "test/degenerate134-descriptive.test.ts",
       "test/fix1492-desc-qcc.test.ts",
       "test/fix1492-j8-descriptive.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/qcc.test.ts",
       "test/qccbt118Edge.test.ts",

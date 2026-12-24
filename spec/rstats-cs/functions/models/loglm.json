@@ -918,6 +918,7 @@
       "test/dataUsage146.test.ts",
       "test/degenerate134-models2.test.ts",
       "test/edge116117Third.test.ts",
+      "test/fix1492-p2-blank.test.ts",
       "test/fuzz1351-regression-loglin.test.ts",
       "test/levels146Same.test.ts",
       "test/levels146Widen.test.ts",
