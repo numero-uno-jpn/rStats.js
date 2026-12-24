@@ -1928,11 +1928,14 @@ function maximise(model: MvModel, start: number[], lower: number[], upper: numbe
  * With a spatial structure and REML the likelihood often has no maximum: where the estimates have a trend along the coordinates it
  * rises towards a limit, or stays the same, as the variance and the range grow together without end (and where the true
  * effects of an outer level are all equal, as the range alone grows). The largest range used is then 1e7 times the largest distance
- * (3000 times for SPGAU and SPRAT), and tau^2 is kept where the rounding error of the log-likelihood is small. The
- * log-likelihood there is within about 1e-6 of the limit (only 1e-2 or worse where the sampling standard errors are below 1/100 of the spread
- * of the estimates). A warning says so; the variance, the range and the standard error of the intercept mean nothing by
- * themselves then. For SPLIN the range given is the largest distance, if the likelihood is the same from there on. A range that is fixed
- * at a value far larger leaves tau^2 too small for this limit (with the same warning).
+ * (3000 times for SPGAU and SPRAT), or farther by up to 1e7 (3000) times where the sampling standard errors are below 1/3 of the spread of the
+ * estimates, and the log-likelihood there is within about 1e-6 of the limit. A warning says so; the variance, the range and the standard error of
+ * the intercept mean nothing by themselves then. For SPLIN the range given is the largest distance, if the likelihood is the same from there on.
+ * A range below the least distance, with which SPLIN and SPSPH have no correlation, is given as 0.
+ *
+ * The likelihood of a spatial term is computed from differences of the estimates, so that a large tau^2 does not hide the sampling variances.
+ * What is left is a range fixed far above the one estimated, for estimates that do not follow so smooth a curve: M is then nearly singular, and
+ * where the log-likelihood is some 20 or more below its maximum the fit can be short of the highest value.
  *
  * The likelihood can have many maxima, and the search, from many starts, can in rare cases still end at a lower one:
  * with a spatial term beside another one shortfalls of about 0.002 are known (none among the last 339 random comparisons).
@@ -2333,7 +2336,8 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     if (!(opt.cur.ll > better)) break;
   }
   if (!follow && spatialAt.length > 0 && opt.cur.ll > found + 1e-6) overRanges([opt.theta], true);
-  // Where the likelihood is flat towards a long range, the estimates do not depend on where the search ended: the largest range; with SPLIN, whose likelihood can be the same at every range from the largest distance on, that distance
+  // Where the likelihood is flat towards a long range, the estimates do not depend on where the search ended: the largest range; with
+  // SPLIN, whose likelihood can be the same at every range from the largest distance on, that distance
   // (`same`: the accuracy of a maximum, or the rounding error of the log-likelihood where the sampling variances are tiny)
   const same = Math.max(1e-6, 1e-14 * y.reduce((s, _, i) => s + (total + vbar) / (Vk[i * k + i]! || Infinity), 0));
   if (!follow) for (const at of spatialAt) {

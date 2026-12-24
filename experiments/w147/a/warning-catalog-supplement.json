@@ -1529,7 +1529,7 @@
     },
     {
       "file": "src/meta/rmaMv.ts",
-      "line": 2155,
+      "line": 2401,
       "function": "rmaMv",
       "kind": "literal",
       "text": "Error when trying to invert the Hessian.",
@@ -1699,7 +1699,7 @@
     },
     {
       "file": "src/meta/rmaMv.ts",
-      "line": 2221,
+      "line": 2372,
       "function": "rmaMv",
       "kind": "template",
       "text": "The likelihood is flat or still rising towards large values of the variance and range of the ${t.struct} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
