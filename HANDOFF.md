@@ -10,7 +10,9 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 公開後の確認: npm の latest 1.49.2、jsDelivr の入口 19 と 430 ファイルすべて 200、API 英日 v1.49.2、公開中のデモはエラー 0、「R と比べる」534 例すべて pass、npm から入れて動くこと。
 - **全試験は 1 回だけ (ユーザーの決定):** ブランチの CI (full=true) が通ったら、公開の 1 コミットの文に `CI-Passed: <40 桁の sha>` を入れて main に push し、CI を待たずにタグ。release.yml が src・spec・scripts・package*.json・tsconfig の一致を確かめて試験を省く。落ちたら落ちた試験だけを流す。
 - CI の試験を分けて同時に流すのはやらない (ユーザーの決定)。速さの試験は合否から外す (公開の後に着手)。
-- 残り (それぞれユーザーに確認): 作業ブランチの archive タグ、claude-code-work の Issue #12・#13・#17、古い worktree の片づけ。
+- 後片づけ (2026-12-24): 作業の記録はタグ archive/fix-1.49.2、claude-code-work の Issue #12・#13・#17 は結果を書いて閉じた。worktree は fix1492e だけ残し、dup1491・fix1492・fix1492b・fix1492d・fix1492f は消した (ブランチは手元に残っている。消すときはユーザーに確認)。
+- 速さの試験は警告だけにした (test/helpers/timing.ts の noteTime、RSTATS_TIME_STRICT=1 で失敗にする)。この変更と HANDOFF は dev/fix-1.49.2-e にだけあり、**次の版と一緒に main へ**。
+- 次の候補: 決定 9 (重み 0 だけの群の clm など)、R への報告 (送るのはユーザー)、rstats-ui 0.5.1 (メタデータを 1.49.2 から)。
 
 ## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
 
