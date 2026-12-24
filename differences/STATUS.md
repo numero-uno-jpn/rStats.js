@@ -81,7 +81,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Distributions (`distributions`) | 209 | 87 | 63 | 7 | 43 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 70 | 8 | 21 | 5 | 29 | 5 | 1 | 1 |
+| Descriptive statistics (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
 | Data frames (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | Data files (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
 | Hypothesis tests (`hypothesis-tests`) | 208 | 43 | 48 | 30 | 73 | 10 | 2 | 2 |
@@ -98,7 +98,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Estimated marginal means (`estimated-marginal-means`) | 54 | 6 | 11 | 5 | 26 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 47 | 1 | 3 | 1 | 39 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 77 | 4 | 14 | 18 | 32 | 3 | 1 | 5 |
-| Time series (`time-series`) | 97 | 13 | 8 | 24 | 40 | 4 |  | 8 |
+| Time series (`time-series`) | 96 | 12 | 8 | 24 | 40 | 4 |  | 8 |
 | Smoothing (`smoothing`) | 46 | 2 | 5 | 13 | 23 |  | 1 | 2 |
 | Plot data (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 63 | 5 | 22 | 2 | 22 | 8 | 2 | 2 |

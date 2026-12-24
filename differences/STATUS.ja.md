@@ -81,7 +81,7 @@
 | 確率分布 (`distributions`) | 209 | 87 | 63 | 7 | 43 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | 特殊関数 (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 70 | 8 | 21 | 5 | 29 | 5 | 1 | 1 |
+| 記述統計 (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
 | データフレーム (`data-frames`) | 15 |  |  | 1 | 12 |  | 2 |  |
 | データファイル (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
 | 検定 (`hypothesis-tests`) | 208 | 43 | 48 | 30 | 73 | 10 | 2 | 2 |
@@ -98,7 +98,7 @@
 | 推定周辺平均 (`estimated-marginal-means`) | 54 | 6 | 11 | 5 | 26 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 47 | 1 | 3 | 1 | 39 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 77 | 4 | 14 | 18 | 32 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 97 | 13 | 8 | 24 | 40 | 4 |  | 8 |
+| 時系列 (`time-series`) | 96 | 12 | 8 | 24 | 40 | 4 |  | 8 |
 | 平滑化 (`smoothing`) | 46 | 2 | 5 | 13 | 23 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 63 | 5 | 22 | 2 | 22 | 8 | 2 | 2 |
