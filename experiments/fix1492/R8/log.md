@@ -13,7 +13,7 @@
   - year.mjs: sd_year|g 1.0124636 at 2004.5 and 0, 1.9 s each (165 s and 1.7 s).
   - sh3.mjs, all variance parameters of (x+z|g) and (f|g), 97 sets (68 before the last change of the starts), 1358 limits against new.mjs at x: none differs by 1e-4; at x + 2000 and + 45000 none of those without the intercept differs.
   - ic.mjs, the correlations with the intercept, against new.mjs and in the other order of the columns (at x + 2000 and z + 300 too). The first version missed 4 limits in about 3500 that new.mjs had: the other effects were started only as they are at the estimate. Now they start in four directions of the size they have there, in the place of the 9 sizes of the held effects. 917 sets, 3668 limits: 1 differs, where new.mjs is wrong (own profile 0.05 below the level).
-  - g3.mjs, glmer, 9 sets, binomial and poisson, x and x + 2000: the same limits as new.mjs at x.
+  - g3.mjs, glmer, 18 sets, binomial and poisson, x and x + 2000: the same limits as new.mjs at x.
   - same.mjs, terms of 1 and 2 columns: 363 of 364 limits the same bits, the other equal to 1e-5.
 - M4 confirmed and fixed (src/models/lmer.ts, mlRefit; used by confintLmer and lmerAnova, which glmerAnova shares). drop1 is for lm and glm, step of lmer does not refit by ML: nothing to change.
 
@@ -21,3 +21,4 @@
 - (x|g)+(x|h): 8 of 5001 sets still not at the lowest minimum known, most with 9 to 15 rows. It is a search, no proof.
 - confintGlmer of three-column terms against an independent profile: only against new.mjs.
 - The scripts import bundles (build.sh) and the reviewer's gen.mjs and ind.mjs by paths of that session.
+- Tests: 168 files, 4114 tests, of all that import the mixed models or take their results, and the 3 heavy files; typecheck and spec:validate.
