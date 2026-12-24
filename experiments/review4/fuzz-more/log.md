@@ -3,3 +3,11 @@
 - arima#6, ARIMA(1,1,2) near 100002: R 77.262 (logLik), ours 76.347. The series less 100000, and the ARMA of its differences, give 76.347 in R too. 1.49.1 gave R's. arima6.R
 - rma#12 (yi near 1e-6), limit of tau2: R's search has an absolute tolerance (1e-4) and ends at 100; in units 1e5 times smaller R gives ours. rma12.R
 - rq rank intervals: #42 the statistic, computed from its definition, crosses 1.65 at our limits and is 3.2 to 5.7 at R's (R gives ours with the ties broken by 1e-7); #2 R changes with the origin of y; #38, #47 the same two steps, another interpolation between them with tied y (the rule of the nine paths, rqPolish.ts). rq-rank.R, rq-interp.R
+
+## 5000 seeds of each (R's answers: run 51460306676 of rstats-fuzz)
+- arima without a mean beside a unit root: the log-likelihood of R (and of 1.49.1) is off by 10 and more. Ours is the likelihood written out for AR(1) (9 of 9 cases, arima-ar1-exact.mjs) and ARMA(1,1) (25 of 26 to 0.0005; #3136, 1 - phi = 8e-14, is 1.4 short, with a warning; arima-arma11-exact.mjs).
+- polr: our standard errors equal those of our clm in all 4958 cases with a result (polr-clm-se.mjs); R's are from differences. The errors of ours are separated data (D0104).
+- clm, profile limits: 7 cases refitted with the coefficient held: our limits lie on the level (3.8415), R's at 2.99 to 3.70 (its spline). clm-limits-held.mjs
+- clm#233, #438: NaN without a warning: repaired (R5).
+- fligner: equal distances from the medians, ranked by R as they are rounded. ansari: R's own error 'cint' not found.
+- rq se = "nid" with a group of one or two: no density: ours an error or NaN, R 1e30.
