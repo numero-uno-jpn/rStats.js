@@ -25,9 +25,10 @@
 5,000 件ずつの比較で直したもの: `clm` の scale の共変量が 0 から遠いとき、係数が NaN になっても警告がなかった (R5)。
 
 **次の順番 (2026-12-24、レビュー r26 の後)**: 写しは /private/tmp/claude-501/s/310543770775/scratchpad/r26、報告は各 report.md。
-- メタ (7 周目): 重大 2 件 (R4 の tau2 の上限が低すぎ、SPGAU・SPRAT の本当の最大と限界を切る。1.49.1 は正しかった) と中 3・軽 1 → R6 (worktree fix1492f、dev/fix-1.49.2-r6) で直す。
+- メタ (7 周目): 重大 2 件 (R4 の tau2 の上限が低すぎ、SPGAU・SPRAT の本当の最大と限界を切る。1.49.1 は正しかった) と中 3・軽 1 → R6 で直して統合済み。その差分のレビュー (8 周目、写しと報告は scratchpad の r27/meta) 実行中。
 - glm・clm・因果 (8 周目): 重大 0、中 3・軽 5。M1・M5 は済み (R5)、clmConfint の M2・M3・M4・M8 は R7 (worktree fix1492b、dev/fix-1.49.2-r7)。M6・M7 は軽く、残す (R5/log.md)。
-- 混合 (5 周目): 実行中。
+- 混合 (5 周目): 重大 0、中 3・軽 1 → R8 (worktree fix1492d、dev/fix-1.49.2-r8) で直す。
+- 4 節で要ること: test/fuzzCoverage (arima と rmaMv の factors の --write-factors、mqcc・clm・arima の triple が 1 つずつ) と test/specLocales (rmaMv・clm などの説明文が変わった 30 件の訳) が今は失敗する。
 - ① R6・R7 と混合の指摘を統合 → 差分だけのレビュー → ② 直した後の lmer・glm の新しい種 → ③ 差分全体の最後の独立レビュー → 2 節をユーザーに聞く → 4 節。7 関数の比較の仕分けは済み (experiments/review4/fuzz-more/log.md)。
 
 ## 2. 公開の前にユーザーに聞くこと (おすすめを添える。勝手に変えない)
