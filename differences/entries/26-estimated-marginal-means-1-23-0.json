@@ -1273,8 +1273,8 @@
       },
       "version": "1.35.0",
       "text": {
-        "en": "- **Counterfactuals** (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: \"argument \"options\" is missing\"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found. R's SEs were checked against a rule read from its source by an outside reader (the prior-weighted mean of the gradients): it gives R's SEs for the rows of the first counterfactual level of glm fits only.",
-        "ja": "- **反事実 (counterfactuals)** (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: \"argument \"options\" is missing\")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。 外部の読み手が R のソースから読んだ規則 (事前の重みで重み付けた勾配の平均) と照合しましたが、R の SE と一致するのは glm の最初の反事実の水準の行だけでした。"
+        "en": "- **Counterfactuals** (`refGrid`'s `counterfactuals`, 1.35.0): the grid is the G-computation of R's documentation. rStats.js computes it for lmer fits too (R fails: \"argument \"options\" is missing\"), and at scales where R's SEs are not finite (a response × 1e300: NaN; a glm covariate × 1e−300: R's SEs Inf, rStats.js's those of the covariate as given). With prior weights the means are R's (the unweighted means of each actual group, the groups weighted by their summed weights; rows of weight 0 are left out since 1.49.2, R counts them) and the SEs the delta-method SEs of those means; R's SEs differ (by 1 % in the example), and the reason was not found. R's SEs were checked against a rule read from its source by an outside reader (the prior-weighted mean of the gradients): it gives R's SEs for the rows of the first counterfactual level of glm fits only.",
+        "ja": "- **反事実 (counterfactuals)** (`refGrid` の `counterfactuals`、1.35.0): グリッドは R の文書の G 計算です。rStats.js は lmer の当てはめでも計算し (R は失敗: \"argument \"options\" is missing\")、R の SE が有限でない尺度でも計算します (応答 × 1e300 で NaN。glm の共変量 × 1e−300 で R の SE は Inf、rStats.js は元の共変量と同じ)。事前の重みがあるとき、平均は R と同じ (各実際の群の重みなしの平均を、群の重みの和で重み付け。1.49.2 からは重み 0 の行を除く。R は数える) で、SE はその平均のデルタ法の SE です。R の SE は違い (例で 1 %)、理由はわかっていません。 外部の読み手が R のソースから読んだ規則 (事前の重みで重み付けた勾配の平均) と照合しましたが、R の SE と一致するのは glm の最初の反事実の水準の行だけでした。"
       },
       "functions": [
         "refGrid"
@@ -1303,8 +1303,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-03",
-        "file": "differences/review/2026-12-03-claude-1.35.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [

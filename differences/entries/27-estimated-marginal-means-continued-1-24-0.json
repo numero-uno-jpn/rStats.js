@@ -551,8 +551,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Rows of weight 0 and the covariates' means of a grid** (`emmeans`, `refGrid` and the functions on them, 1.49.2): the means at which a grid holds the covariates leave out the rows of weight 0, so that the result is that of the data without them; R's reference grid counts these rows.",
-        "ja": "- **重み 0 の行と格子の共変量の平均** (`emmeans`・`refGrid` とそれを使う関数、1.49.2): 格子が共変量を固定する平均には重み 0 の行を入れないので、その行を除いたデータと同じ結果になります。R の参照格子はこの行も数えます。"
+        "en": "- **Rows of weight 0 and the means of a grid** (`emmeans`, `refGrid` and the functions on them, 1.49.2): the means at which a grid holds the covariates, the mean of an `offset` argument and the averages of `counterfactuals` (D1046) leave out the rows of weight 0, so that the result is that of the data without them; R's reference grid counts these rows.",
+        "ja": "- **重み 0 の行と格子の平均** (`emmeans`・`refGrid` とそれを使う関数、1.49.2): 格子が共変量を固定する平均、`offset` の引数の平均、`counterfactuals` (D1046) の平均には重み 0 の行を入れないので、その行を除いたデータと同じ結果になります。R の参照格子はこの行も数えます。"
       },
       "functions": [
         "emmeans",
@@ -571,7 +571,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fix1492/R10/log.md"
+        "experiments/fix1492/R10/log.md",
+        "experiments/fix1492/R11/log.md"
       ],
       "followUp": [],
       "review": {
