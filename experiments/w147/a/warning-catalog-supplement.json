@@ -1867,7 +1867,7 @@
     },
     {
       "file": "src/models/clm.ts",
-      "line": 1894,
+      "line": 1893,
       "function": "clmConfint",
       "kind": "template",
       "text": "could not be followed to the",
@@ -1880,7 +1880,7 @@
     },
     {
       "file": "src/models/clm.ts",
-      "line": 2217,
+      "line": 2218,
       "function": "clmConfint",
       "kind": "template",
       "text": "jumps at the",
@@ -1893,7 +1893,7 @@
     },
     {
       "file": "src/models/clm.ts",
-      "line": 886,
+      "line": 885,
       "function": "clm",
       "kind": "literal",
       "text": "coefficients that belong to a value of 0 of the covariates of scale are too large or too small for a number: centre those covariates (the likelihood and the predictions are right)",

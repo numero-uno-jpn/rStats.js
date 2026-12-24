@@ -106,3 +106,11 @@ describe("cauchit without a scale part: maxima with most rows far out (M4)", () 
     expect(b).toBeCloseTo(-5.21759, 4);
   });
 });
+
+describe("a scale covariate of many values", () => {
+  it("a limit where the scales of two rows are a factor of e^29 apart (cauchit)", () => {
+    const d = { x: [-1.9,-1.5,-1.2,-0.1,-1.1,0.5,-1.2,-1.8,-1.9,1,0.7,0.1,1.4,1.2,1,1.7,1.4,-0.5,1.9,-0.6], g: [..."aabbbabbabbabaababaa"], z: [0.4,0.4,0.2,2.5,2.1,0.8,0.4,2.8,1.7,2.4,2.5,1,1.7,2.5,1.1,2.5,0.2,1.9,2.1,0.9], y: [..."20022202110201122111"] };
+    // (the limit by another search with z held, followed from the estimate in 30 steps: experiments/fix1492/R7/judge.mjs)
+    expect(confint("y ~ x + g", d, { link: "cauchit", scale: "~ g + z" }).values[3]![0]).toBeCloseTo(-9.7807, 3);
+  });
+});
