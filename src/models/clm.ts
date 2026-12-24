@@ -2076,24 +2076,26 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
     return a < b ? uniroot(f, a, b, { tol, fLower: fa, fUpper: fb }) : uniroot(f, b, a, { tol, fLower: fb, fUpper: fa });
   };
   /**
-   * How far a scale coefficient is followed: until the scales of two rows are a factor of e^30 apart, by what the other
-   * scale coefficients cannot take back. The likelihood has its limit there to all its digits, and further out the thresholds have none
+   * How far a scale coefficient is followed from the estimate: until the scales of two rows are a factor of e^FAR apart, by
+   * what the other scale coefficients cannot take back. The statistic found there is at most too large, so that one below
+   * the level is below it for ever; further out the thresholds and the slopes lose their digits
    */
-  const farthest = ((): number => {
-    if (!ofScale) return Infinity;
+  const across = ((): number => {
+    if (!ofScale) return 0;
     const p = problemAt(hat), others = p.S.map((r) => [1, ...r.filter((_, j) => fixed === undefined || j !== t)]);
     const own = fixed === undefined ? problemAt(hat + 1).scaleOffset.map((v, i) => v - p.scaleOffset[i]!) : p.S.map((r) => r[t]!);
     const alone = qrResid(qr(others), own);
-    return 30 / (maxOf(alone) - minOf(alone));
+    return maxOf(alone) - minOf(alone);
   })();
+  const farthest = (dir: 1 | -1): number => (ofScale ? FAR / across + Math.max(0, -dir * hat) : Infinity);
   const limit = (dir: 1 | -1, inside = hat): number => {
     const f = (b: number): number => root(b) - dir * z, beyond = (v: number): boolean => dir * v >= 0;
-    if (Math.abs(inside - hat) >= farthest) return dir * Infinity;
-    let step = Math.min(farthest, Math.max(se * z, 1.25 * Math.abs(inside - hat))), lo = inside, flo = inside === hat ? -dir * z : f(inside);
+    const most = farthest(dir);
+    if (Math.abs(inside - hat) >= most) return dir * Infinity;
+    let step = Math.min(most, Math.max(se * z, 1.25 * Math.abs(inside - hat))), lo = inside, flo = inside === hat ? -dir * z : f(inside);
     let hi = hat + dir * step, fhi = f(hi), before = NaN, risen = NaN, level = 0;
     for (let i = 0; i < 80 && !beyond(fhi); i++) {
-      // (the statistic found is at most too large: one below the level this far out is below it for ever)
-      if (step === farthest) break;
+      if (step === most) break;
       // (one that no longer changes over a wide range has levelled off, as has one whose rise halves each time the way doubles,
       // what a slope adds that runs to infinity: far out, about 1e15, the rounding makes a limit of it)
       const rise = Math.abs(fhi - before);
@@ -2103,7 +2105,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
       if (level === 3) break;
       const next = hat + dir * step * (i > 30 && centre !== undefined && !ofScale ? 2 ** (i - 30) : 2);
       if (!Number.isFinite(next)) break;
-      step = Math.min(farthest, Math.abs(next - hat)); lo = hi; flo = fhi; hi = step === farthest ? hat + dir * farthest : next;
+      step = Math.min(most, Math.abs(next - hat)); lo = hi; flo = fhi; hi = step === most ? hat + dir * most : next;
       fhi = f(hi);
     }
     if (!beyond(fhi)) return dir * Infinity;
@@ -2167,10 +2169,10 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
     const statistic = (b: number): number => { careful = false; searches = 0; return surely(b); };
     const toZero = !ofScale && dir * hat < 0, zero = toZero ? [0.5, 0.1, 1e-3, 1e-7].map((v) => v * hat).concat(0) : [];
     // (the columns have values near 1 in these units: a fit that has separated its data, with a larger error, has no scale
-    // to go by; a part of the scale beyond about e^30 leaves the thresholds no digits)
+    // to go by)
     if (!(se * z < 1e4)) return undefined;
-    const steps = Array.from({ length: 16 }, (_, i) => se * z * 2 ** (i - 1));
-    const points = [...zero, ...(ofScale ? [...steps.filter((v) => v < 6), 6, 10, 14, 18, 22, 26, 30] : steps).map((v) => hat + dir * v)].sort((x, y) => dir * (x - y));
+    const most = farthest(dir), steps = Array.from({ length: 16 }, (_, i) => se * z * 2 ** (i - 1));
+    const points = [...zero, ...(ofScale ? [...steps.filter((v) => v < most / 3), most / 3, (5 * most) / 9, (7 * most) / 9, most] : steps).map((v) => hat + dir * v)].sort((x, y) => dir * (x - y));
     let near = hat, vNear = 0, far = NaN, vFar = NaN, level = 0, lost = 0;
     for (const b of points) {
       const v = statistic(b);
@@ -2179,7 +2181,7 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
       near = b; vNear = v;
       if (level === 2) return { b: dir * Infinity, kind: "never" };
     }
-    if (Number.isNaN(far)) return undefined;
+    if (Number.isNaN(far)) return ofScale ? { b: dir * Infinity, kind: "never" } : undefined;
     for (let i = 0; i < 60; i++) {
       const width = Math.abs(far - near);
       if (width <= 1e-9 * Math.max(Math.abs(near), Math.abs(far)) || (far === 0 && width <= 1e-7 * Math.abs(hat))) break;
