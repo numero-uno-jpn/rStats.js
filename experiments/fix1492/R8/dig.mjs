@@ -1,0 +1,6 @@
+import {rng,data} from "../r26/mixed/gen.mjs";console.warn=()=>{};const L=await import("./fin.mjs"),B=await import("./base.mjs");
+for(const [s,h,hz,second,c] of [[5259,5,0,1,-0.99],[5259,5,0,1,-0.99996],[5259,5,0,1,-1]]){const R=rng(s);const d=data(R,{mode:"unbal",m:5,G:R.int(6,10)});d.x=d.x.map(v=>v+h);d.z=d.z.map(v=>v+hz);const m=L.lmer("y ~ x + z + (x+z|g)",d,{REML:false});const st=B.S.mixedModelStructure("y ~ x + z + (x+z|g)",d);
+ for(const [k,X] of [["r8",L],["new",B]]){const H=X.P.heldCoordinates(st,m.theta,{kind:"cor",term:0,first:0,second});const cr=X.G.criterionOf(H.normal.structure,false);const f=(x,g)=>{const t=H.at(x,c);const e=t&&cr(t,g);return e?.g?{f:e.f,g:H.gradient(x,c,e.g)}:e};
+ const r=rng(3);const out=[];for(const x of H.starts(c)){const f0=f(x,false)?.f;const q=X.G.descend(f,x,[],v=>v.slice());out.push([f0?.toFixed(2),q?.f.toFixed(3),q?.theta.map(v=>+v.toPrecision(3)).join(" ")])}
+ let b={f:1e9},hits=0;for(let j=0;j<300;j++){const x=H.starts(c)[0].map(v=>2*r.n()*Math.exp(r.n()-1));const q=X.G.descend(f,x,[],v=>v.slice());if(q){if(q.f<b.f-1e-3){b=q;hits=0}if(q.f<b.f+1e-3)hits++}}
+ console.log(s,c,k,"dev",m.deviance.toFixed(3),"cut",(m.deviance+3.8415).toFixed(3),"random best",b.f.toFixed(3),"hits",hits,b.theta.map(v=>+v.toPrecision(3)).join(" "));for(const o of out)console.log("    ",o.join("  "))}}

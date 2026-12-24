@@ -1,0 +1,4 @@
+// bench.mjs lib K files: misses against the truth and time
+import {rng,data} from "../r26/mixed/gen.mjs";import {readFileSync} from "fs";console.warn=()=>{};const [lib,k,...files]=process.argv.slice(2);if(k)globalThis.K=JSON.parse(k);const L=await import(lib.includes("/")?lib:"./"+lib+".mjs");
+let t=0,n=0,miss=[],lower=0;for(const file of files)for(const c of JSON.parse(readFileSync(file))){if(process.env.ONLY&&!(c.new>1e-3||c.mid>1e-3))continue;const R=rng(c.s);if(c.pick)R.u();const d=data(R,c.extra);const REML=R.u()<.6,w=R.u()<.25,o=R.u()<.2;const t0=performance.now();let v;try{const m=L.lmer(c.f,d,{REML,...(w?{weights:d.w}:{}),...(o?{offset:d.o}:{})});v=REML?m.REMLcrit:m.deviance}catch(e){v=Infinity}t+=performance.now()-t0;n++;if(v>c.best+1e-2)miss.push(c.s+":"+(v-c.best).toFixed(2));if(v<c.best-1e-3)lower++}
+console.log(lib.split("/").pop(),k,"misses",miss.length,"/",n,"lower",lower,t.toFixed(0)+"ms",miss.length<25?miss.join(" "):"");

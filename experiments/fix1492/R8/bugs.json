@@ -1,0 +1,4 @@
+[{"item":"M1","severity":"medium","area":"mixed","en":"lmer: with (x | g) + (x | h) and few rows the estimate could be a local minimum, up to 20 above the lowest criterion"},
+{"item":"M2","severity":"medium","area":"mixed","en":"confintLmer: in a term of three or more columns with a covariate far from 0 the limits of a correlation were wrong in the third digit, without a warning, and took minutes"},
+{"item":"M3","severity":"medium","area":"mixed","en":"confintGlmer: in a term of three or more columns with a covariate far from 0 one limit took minutes"},
+{"item":"M4","severity":"low","area":"mixed","en":"confintLmer, lmerAnova: the error for a REML fit without an ML fit advised REML: true (before release of 1.49.2 only)"}]
