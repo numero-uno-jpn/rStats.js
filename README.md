@@ -330,26 +330,26 @@ removed. Approximate sizes after minification and gzip:
 
 | Import | gzip |
 |---|---|
-| `pnorm` | 5.2 KB |
-| `setSeed`, `rnorm` | 5.9 KB |
-| `solve` / `svd` / `eigen` | 5.4 / 5.4 / 8.3 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 34.1 / 33.0 / 47.7 KB |
-| `qbeta` / `pt` and `qt` | 48.1 / 44.8 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 58.3 / 76.7 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 38.2 / 93.0 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 67.3 / 88.3 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 67.4 / 29.6 / 17.1 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 36.9 / 73.5; 83.4 KB |
-| `coxme` with all its methods (from `/mixed`) | 65.1 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.1 / 87.3 / 124.3 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 60.0 / 23.6 KB |
-| the influence diagnostics of lm and glm (from `/tests`) | 53.5 KB |
-| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 54.4 / 8.3 KB |
-| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 22.7 / 30.8 KB |
-| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 7.8 / 19.6 KB |
-| `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 7.5 / 80.1 KB |
-| everything in the main entry point (`dist/rstats.js`) | 586.2 KB |
-| everything in `/emmeans` | 150.8 KB |
+| `pnorm` | 5.6 KB |
+| `setSeed`, `rnorm` | 6.2 KB |
+| `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 36.5 / 33.3 / 48.8 KB |
+| `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 59.8 / 79.0 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.1 / 103.1 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 70.9 / 98.6 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 69.6 / 30.9 / 18.7 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.3 / 86.5; 89.1 KB |
+| `coxme` with all its methods (from `/mixed`) | 70.2 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.1 / 132.9 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 60.7 / 24.2 KB |
+| the influence diagnostics of lm and glm (from `/tests`) | 54.3 KB |
+| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 58.8 / 8.7 KB |
+| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 31.4 KB |
+| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
+| `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
+| everything in the main entry point (`dist/rstats.js`) | 637.6 KB |
+| everything in `/emmeans` | 177.4 KB |
 
 (`npm run size` measures these.)
 
