@@ -1,0 +1,2 @@
+/*! rStats.js 1.49.2 | MIT License | includes code ported from SciPy, Boost.Math, statsmodels, LAPACK and others: see THIRD_PARTY_NOTICES.md at https://github.com/numero-uno-jpn/rStats.js */
+function r(e,f,t){for(let o of f){let n=Object.hasOwn(e,o)?e[o]:void 0;if(!(typeof n!="object"||n===null||typeof n.length!="number")&&(t??=n.length,n.length!==t))throw new RangeError(`variable lengths differ (found for '${o}')`)}}var c=e=>e.match(/[\p{L}_.][\p{L}\p{N}_.]*/gu)??[];export{r as a,c as b};
