@@ -1597,6 +1597,57 @@
       ]
     },
     {
+      "id": "D1701",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "| lmerTest's `summary` and `anova` of an `lmer` fit with a covariate far from 0, e.g. `y ~ x1 + x2 + x2:x1 + (1 \\| id)` with x2 from 1000028.1 to 1000505 (42 rows) | the Satterthwaite df of x2 is 7.58 and the type III F of x1:x2 1.866; for the same data with x2 - 1000000 they are 32.54 and 0.952, though neither depends on the origin of x2 (R 4.6.2). A plain `y ~ x + (1 \\| g)` is hardly affected (df 21.99976 for 22 at 1e6 + x) | the same df, F and p from either origin (32.54 and 0.952) |",
+        "ja": "| 共変量が 0 から遠い `lmer` の当てはめの、lmerTest の `summary` と `anova`。例: x2 が 1000028.1〜1000505 の `y ~ x1 + x2 + x2:x1 + (1 \\| id)` (42 行) | x2 の Satterthwaite の自由度が 7.58、x1:x2 の type III の F が 1.866。x2 から 1000000 を引いた同じデータでは 32.54 と 0.952 になる。どちらも本来 x2 の原点によらない (R 4.6.2)。単純な `y ~ x + (1 \\| g)` ではほとんど変わらない (1e6 + x で自由度 22 が 21.99976) | どちらの原点でも同じ自由度・F・p (32.54 と 0.952) |"
+      },
+      "functions": [
+        "anova",
+        "lmer",
+        "lmerSummary",
+        "lmerAnova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/R12/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:mixed-models",
+        "pkg:lmerTest",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D0183",
       "kind": "row",
       "section": {

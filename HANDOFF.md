@@ -7,7 +7,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 ## 今の状態: 1.49.2 は公開の準備 (2026-12-24)
 - **先に読む: [briefs/debug/release-1.49.2.ja.md](briefs/debug/release-1.49.2.ja.md)** (決定、伝えること、残り)。
-- 直しと最後の独立レビュー (重大 0)、決定 10 件、記録の集約 (CHANGELOG・差異 D1632〜D1700・RV282〜RV450)、7 言語の訳は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、push はしていない。
+- 直しと最後の独立レビュー (重大 0)、決定 10 件、記録の集約 (CHANGELOG・差異 D1632〜D1701・RV282〜RV450)、7 言語の訳は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、push はしていない。
 - 残り: 全体の試験 (Node 24・22・Linux)、公開 (push・タグ・npm は毎回ユーザーに確認)。
 - worktree fix1492・fix1492b・fix1492d・fix1492f と手元のブランチは公開の後に片づける (ユーザーに聞いてから)。
 

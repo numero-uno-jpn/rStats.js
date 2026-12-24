@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (182)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (417)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (254)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (255)
 - [意図的な違い](#design-choice) (703)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
@@ -1191,6 +1191,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1261 | 1.35.1 | ANOVA の補助関数、自己開始モデル、rlm での 1e300、1e308、1e-300 付近の応答と入力 | (`seContrast`、`modelTables`、`SSlogis` とそのほかの自己開始モデル、`rlm`; 1.35.1): R の QR、平方和、積はオーバーフローまたはアンダーフローし ("NA/NaN/Inf in foreign function call"、NaN、Inf。勾配で Vm·input / (K + input) が Inf、0·Inf が NaN)、MASS の rlm は精度を失うか停止します。rStats.js の結果は、データを 2 のべきでスケーリングして元に戻したものの結果か、自己開始モデルの極限 (Vm, 0) です (D0684 と同じ)。 1e±300 付近の少ない行にケースの重みを与えると、MASS の rlm は最初の反復の後で止まります(残差についての停止の判定がアンダーフロー・オーバーフローする。同じデータを 2^k 倍すると反復が続き、rStats.js の当てはめになる。1.47.0、experiments/w147/w3/42-rlm-scaled.R)。rStats.js は停止の判定と重みつき最小二乗を 2 のべきで割った列で計算します(1e300 付近の列にケースの重み 1e8 があると止まらず、"'x' is singular" になっていた)。 | 回帰; R: MASS |
 | D1694 | 1.49.2 | ちょうど直線に乗るデータの中の外れた 1 点 | (`lmRstudent`・`lmInfluence`・`lmDffits`・`lmCovratio` と glm のもの、1.49.2): その点を除くと sigma は 0 なので、スチューデント化残差は Infinity です。R は NaN か丸めの数 (1.7e8) を返します。 | R: R 本体 |
 | D1700 | 1.49.2 | 推定できない予測の警告 | (ランク落ちの当てはめの `predict`・`glmPredict`、1.49.2): 共変量の単位によりません。R の検査は共変量を切片と混ぜて比べるので、共変量が 1e-9 付近だと、同じ予測でも警告が出ません。 | 一般化線形モデル; R: R 本体; 報告: R098 |
+| D1701 | 1.49.2 | 共変量が 0 から遠い `lmer` の当てはめの、lmerTest の `summary` と `anova`。例: x2 が 1000028.1〜1000505 の <code>y ~ x1 + x2 + x2:x1 + (1 &#124; id)</code> (42 行) | **R:** x2 の Satterthwaite の自由度が 7.58、x1:x2 の type III の F が 1.866。x2 から 1000000 を引いた同じデータでは 32.54 と 0.952 になる。どちらも本来 x2 の原点によらない (R 4.6.2)。単純な <code>y ~ x + (1 &#124; g)</code> ではほとんど変わらない (1e6 + x で自由度 22 が 21.99976)<br>**rStats.js:** どちらの原点でも同じ自由度・F・p (32.54 と 0.952) | 混合モデル; R: lmerTest |
 
 <a id="r-inaccurate-generalized-linear-models"></a>
 

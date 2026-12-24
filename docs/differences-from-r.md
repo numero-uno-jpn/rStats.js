@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (182)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (254)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
 - [Deliberate differences](#design-choice) (703)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1190,6 +1190,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1261 | 1.35.1 | Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm | (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow ("NA/NaN/Inf in foreign function call", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model. With case weights on a few rows near 1e±300 MASS's rlm stops after its first iteration (its stopping test on the residuals under- or overflows; the same data times 2^k iterate on, to rStats.js's fit; 1.47.0, experiments/w147/w3/42-rlm-scaled.R), and rStats.js's criterion and its weighted least squares are taken over powers of 2 (a column near 1e300 with a case weight of 1e8 never stopped, then "'x' is singular"). | Regression; R: MASS |
 | D1694 | 1.49.2 | The one wrong point of an exact line | (`lmRstudent`, `lmInfluence`, `lmDffits`, `lmCovratio` and glm's, 1.49.2): without it sigma is 0, so the studentized residual is Infinity; R gives NaN or a number of rounding noise (1.7e8). | R: base R |
 | D1700 | 1.49.2 | The warning of a prediction that is not estimable | (`predict`, `glmPredict` of a rank-deficient fit, 1.49.2): it does not depend on the units of the covariates; R's check mixes them with the intercept, so that the same prediction has no warning where a covariate is near 1e-9. | Generalized linear models; R: base R; reports: R098 |
+| D1701 | 1.49.2 | lmerTest's `summary` and `anova` of an `lmer` fit with a covariate far from 0, e.g. <code>y ~ x1 + x2 + x2:x1 + (1 &#124; id)</code> with x2 from 1000028.1 to 1000505 (42 rows) | **R:** the Satterthwaite df of x2 is 7.58 and the type III F of x1:x2 1.866; for the same data with x2 - 1000000 they are 32.54 and 0.952, though neither depends on the origin of x2 (R 4.6.2). A plain <code>y ~ x + (1 &#124; g)</code> is hardly affected (df 21.99976 for 22 at 1e6 + x)<br>**rStats.js:** the same df, F and p from either origin (32.54 and 0.952) | Mixed models; R: lmerTest |
 
 <a id="r-inaccurate-generalized-linear-models"></a>
 
