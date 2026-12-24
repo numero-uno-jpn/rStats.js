@@ -19,9 +19,9 @@
   2 NaN and 1 limit (16200126, -3.1557 -> -3.2952) belong to a group whose scale runs to 0, where refits have no digits: the statistic of the limiting model (lim.mjs) is 3.84146 at all three;
   1 cauchit limit (16500954, -14.577 -> -36.561): a higher maximum exists at -36.5 with 3.837. None that was right became wrong. NaN 66 -> 21.
 - Code before the last two changes (the sets that differed give the same with the final code where the scale is that of groups): 9343 fits more, NaN 257 -> 57, none that was right became wrong with groups; with a scale covariate of many values see M2.
-- Final code, scale covariate of many values (gen2.mjs): 133 fits, 12 differ, 11 with 3.83 to 3.85 by judge.mjs, 1 infinite.
+- Final code, scale covariate of many values (gen2.mjs): 133 fits, 12 differ, 10 with 3.83 to 3.85 by judge.mjs, 1 a jump at 0, 1 infinite.
 - Refits by BFGS (stat of prof.mjs) lose their way where a scale is e^-9 and less; judge.mjs, which follows from the estimate, not before about e^-30.
-- Rows shuffled, x times 1e4 (inv.mjs): 490 sets, 4416 comparisons, 0 different, 2 NaN on one side (loglog and cloglog, n 23 and 33).
+- Rows shuffled, x times 1e4 (inv.mjs, code before the last change): 490 sets, 4416 comparisons, 0 different, 2 NaN on one side (loglog and cloglog, n 23 and 33).
 - Group that lacks a category, scale model, n 50 to 100: NaN 38 -> 0 loglog (50 fits), 32 -> 1 cloglog (50 fits; 0 with the final code in 57). ms per fit: cloglog 403 -> 399, loglog 331 -> 362, probit 817 -> 530.
 
 ## Left
