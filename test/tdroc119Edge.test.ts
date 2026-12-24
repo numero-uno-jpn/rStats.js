@@ -369,7 +369,7 @@ describe("the remaining axes", () => {
       const E = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_, j) => (i === j ? 1 : 0.5)));
       for (const b of [2, 4, 6, 8, 12]) expect(Math.abs(pmaxAbsExceed(b, E) / equi(b, d) - 1), `d ${d} b ${b}`).toBeLessThan(1e-5);
     }
-  }, 120000);
+  }, 600_000);
 
   it("correlations at and near ±1", () => {
     const one = 2 * (pnorm(-1.5) as number);

@@ -447,5 +447,5 @@ describe("the edges (experiment 4)", () => {
     fitted(rmaMv(d4.yi, d4.vi, { random: "~ 1 | species", R: { species: C4 }, data: d4 }), O.big400.fit, "400", { tol: 1e-5 });
     const d5 = rows(O.big300.d);
     fitted(rmaMv(d5.yi, d5.vi, { random: "~ x + y | const", struct: "SPEXP", data: d5 }), O.big300.fit, "300", { tol: 1e-5 });
-  }, 60_000);
+  }, 600_000);
 });

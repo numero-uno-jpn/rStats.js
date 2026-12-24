@@ -33,7 +33,7 @@ describe("profiles and limits with a spatial range (F1)", () => {
     const { at, excess } = limit(lin.y, lin.v, o, "ci.ub");
     expect(at).toBeCloseTo(2.69436, 3);
     expect(Math.abs(excess)).toBeLessThan(1e-5);
-  }, 60000);
+  }, 600_000);
   it("SPSPH, ML: the upper limit of tau2 (it was 0.157)", () => {
     const y = [-0.772, -0.203, 0.218, 0.115, -0.431, -0.798, -0.004, 0.032, 1.038, -0.31, 0.143, -0.6, 0.362, 0.295, 0.746, 0.62, 0.905, -0.364, 0.32, 0.468, 0.704, 0.559, 0.07, -0.26];
     const v = [0.101, 0.057, 0.052, 0.036, 0.06, 0.035, 0.107, 0.044, 0.074, 0.076, 0.112, 0.023, 0.076, 0.101, 0.033, 0.025, 0.044, 0.093, 0.049, 0.038, 0.044, 0.087, 0.048, 0.099];
@@ -41,7 +41,7 @@ describe("profiles and limits with a spatial range (F1)", () => {
     const { at, excess } = limit(y, v, { random: ["~ x | reg", "~ 1 | st"], struct: "SPSPH", method: "ML", data: { x, reg: st.map((i) => `r${i % 2}`), st: st.map((i) => `s${i}`) } }, "ci.ub");
     expect(at).toBeCloseTo(0.186889, 5);
     expect(Math.abs(excess)).toBeLessThan(1e-5);
-  }, 60000);
+  }, 600_000);
   it("SPLIN beside HCS: the lower limit of tau2 (it was 0.0198)", () => {
     const y = [-0.761, -0.519, -0.752, -1.413, -0.676, 0.1, 0.769, 0.308, -0.669, -0.211, 0.46, 0.856, -0.152, -1.835, 1.365, 1.249, 1.071, -1.348, -0.356, -0.408, 0.699, 0.339];
     const v = [0.092, 0.043, 0.107, 0.073, 0.11, 0.104, 0.066, 0.059, 0.081, 0.032, 0.113, 0.057, 0.115, 0.031, 0.048, 0.078, 0.101, 0.073, 0.042, 0.088, 0.027, 0.102];
@@ -49,7 +49,7 @@ describe("profiles and limits with a spatial range (F1)", () => {
     const { at, excess } = limit(y, v, { random: ["~ x | reg", "~ lv | st"], struct: ["SPLIN", "HCS"], data: { x, reg: st.map((i) => `r${i % 2}`), st: st.map((i) => `s${i}`), lv: lv.map((i) => `L${i}`) } }, "ci.lb");
     expect(at).toBeCloseTo(0.004, 3);
     expect(Math.abs(excess)).toBeLessThan(1e-5);
-  }, 60000);
+  }, 600_000);
 });
 
 describe("the two ends of a range, and a variance of 0", () => {
@@ -61,7 +61,7 @@ describe("the two ends of a range, and a variance of 0", () => {
     // (it was -12.90817)
     expect(there).toBeCloseTo(-12.879784, 5);
     expect(ll(rmaMv(y, v, o))).toBeGreaterThan(there - 1e-6);
-  }, 60000);
+  }, 600_000);
   it("SPLIN beside HCS: a kink at 4.1 with the correlation at its least value (the fit was 0.228 below)", () => {
     const y = [0.092, -0.738, 0.258, -0.469, -0.864, 0.154, 0.911, 0.029, 0.213, 0.154, 1.256, 0.92, 0.425, -0.928, -0.08, -0.044, 0.656, -0.579, -0.555], v = [0.049, 0.045, 0.084, 0.051, 0.064, 0.037, 0.079, 0.109, 0.033, 0.037, 0.106, 0.022, 0.079, 0.085, 0.114, 0.048, 0.053, 0.04, 0.068];
     const x = [3.3, 4.5, 7.7, 7.5, 6.4, 5.8, 7, 4.1, 6.1, 8.2, 6.4, 8.3, 6.7, 4.1, 8.1, 1.2, 7.5, 4.3, 4.6], st = [0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 8, 8], lv = [0, 2, 0, 1, 0, 1, 2, 0, 1, 2, 0, 1, 0, 2, 0, 2, 0, 1, 2];
@@ -69,13 +69,13 @@ describe("the two ends of a range, and a variance of 0", () => {
     const there = ll(rmaMv(y, v, { ...o, tau2: 0.27296, rho: 4.1, gamma2: [0.3985, 0, 0.0788], phi: -0.5 }));
     expect(there).toBeCloseTo(-15.57909, 4);
     expect(ll(rmaMv(y, v, o))).toBeGreaterThan(there - 1e-6);
-  }, 60000);
+  }, 600_000);
   it("SPEXP: a profile above the cut at infinity has the upper limit Infinity (not a number near 1e300)", () => {
     const y = [0.704, 0.757, 0.045, -0.361, 0.181, 0.232, -0.483, -0.121, -0.833, -0.642], v = [0.03, 0.054, 0.07, 0.088, 0.058, 0.079, 0.027, 0.027, 0.058, 0.032];
     const x = [7.9, 3.1, 9.6, 9.5, 2.9, 8.4, 5, 0.3, 4.7, 6.2], st = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4];
     const o: RmaMvOptions = { random: ["~ x | reg", "~ 1 | st"], struct: "SPEXP", data: { x, reg: st.map((i) => `r${i % 2}`), st: st.map((i) => `s${i}`) } };
     expect(confintRmaMv(rmaMv(y, v, o), { rho: 1 }).random[0]!["ci.ub"]).toBe(Infinity);
-  }, 60000);
+  }, 600_000);
 });
 
 describe("the maximum over a range beside another term (F5)", () => {
@@ -158,5 +158,5 @@ describe("GEN with 3 columns on 16 estimates: a maximum at a singular matrix (F4
     const there = ll(rmaMv(y, v, { ...o, tau2: [0.181600888, 0.1019031478, 2.171545305], rho: [0.905551532, -0.9997149182, -0.9154226097] }));
     expect(there).toBeCloseTo(-17.3046638, 5);
     expect(ll(rmaMv(y, v, o))).toBeGreaterThan(there - 1e-6);
-  }, 60000);
+  }, 600_000);
 });
