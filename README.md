@@ -8,6 +8,10 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Same numbers as R.** Function names, defaults and results follow R. Every function is
   tested against R 4.6.2 (relative error 1e-14 for distributions), and where R itself is
   inaccurate, against high-precision reference values.
+- **Checked, with the faults on view.** More than 840 functions are compared with R on some 150,000 designed cases, 20 of
+  the most used ones also on 100,000 random data sets, and with NIST's certified results. [Reliability](docs/reliability.md)
+  gives the numbers, what the checks cannot see, the known weak points and every fault found in a released version;
+  [Differences from R](docs/differences-from-r.md) lists where the results differ from R's, and why.
 - **JavaScript-style calls.** Required arguments are positional, optional ones go in an object
   with camelCase keys: `pt(q, df, { lowerTail: false })` is R's `pt(q, df, lower.tail = FALSE)`.
   Results are plain objects that `JSON.stringify` cleanly.
@@ -274,8 +278,8 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [Migrating from jStat](docs/migrating-from-jstat.md): the replacement for every jStat function.
 - [Differences from R](docs/differences-from-r.md), [accuracy](docs/accuracy.md) and
   [performance](docs/performance.md) (speed, bundle sizes, limits).
-- [Reliability](docs/reliability.md): the checks in numbers (comparisons with R, line coverage, NIST's reference
-  datasets) and every bug found in a released version.
+- [Reliability](docs/reliability.md): the checks in numbers (comparisons with R on designed and random data, line
+  coverage, NIST's reference datasets), the known weak points and every fault found in a released version.
 - [rStats-CS](spec/rstats-cs/README.md): a language-neutral, machine-readable specification of every public function
   (JSON contracts checked against the TypeScript declarations; labels, option applicability, ranges and error conditions
   for building user interfaces; each field marked with where it came from and whether it was checked by running the

@@ -39,6 +39,50 @@ between runs).
 - **On two platforms.** The tests run on macOS (arm64) and Linux (x86_64), where the last digits of the math library
   differ.
 
+## Random comparison with R
+
+[rstats-fuzz](https://github.com/numero-uno-jpn/rstats-fuzz) (public, with what it needs to be run again) gives the same
+random data and options to rStats.js and to R and compares the results (differential testing). It puts in more often than real data do what
+faults were found with: values far from 0, very large and small units, ties, outliers, missing values, small and unequal
+groups. For 1.49.2, 20 functions or sets of functions were run with 5,000 data sets each (2026-12-24).
+
+| | |
+|---|---|
+| Data sets | 100,000 |
+| With results of both to compare | about 97,000 (the others: no convergence on either side, an error on both, or R over its time limit) |
+| No difference without a known reason | `lm`, `aov`, `glm`, `tTest`, `corTest`, `chisqTest`, `fisherTest`, `quantile`, `survfit`, `polr` |
+| Differences that were judged | `lmer`, `coxph`, `clm`, `rq`, `rma`, `arima`, `wilcoxTest`, `loess`, a set of tests of several groups (`ansariTest` in 1 case) and one of time series tools (`holtWinters` in 1 case) |
+
+Where the two differ, R is asked again with the same data in other units, in another order or from another origin, which
+must not change the answer; what is left is judged by the likelihood at both answers, by the definition, or in
+high-precision arithmetic. Most differences are R's rounding on such data, or a lower maximum of the likelihood in R
+(for `wilcoxTest`, the exact interval with ties, where rStats.js inverts its own test and R does not always):
+in one `lmer` fit of 72 rows with a response near 1e-5, R gives 243.7 degrees of freedom, and 67.8, as rStats.js does,
+once the response is in larger units. The runs also found faults of rStats.js, which 1.49.2 repairs (`glm` with the
+Gamma family stopping where there is a solution, `clm` returning NaN without a warning, the exact interval of
+`wilcoxTest`); no silent wrong result of rStats.js alone is left among the differences judged. The fits where R's is the
+better one are under "Known weak points".
+
+What this does not show: a fault that rStats.js and R share is not seen; the share of differences is that of the
+generated data, not of real use; and the other functions are compared on designed cases only.
+
+## Known weak points
+
+Found and not repaired as of 1.49.2. The limits on size and time are in [performance](performance.md#limits).
+
+- **A lower maximum of the likelihood.** `arima` with several AR and MA terms: in about 20 of 3,800 random fits by maximum
+  likelihood R's log-likelihood is higher, by 0.005 to 1.8 (R's is the lower one in about 570). `lmer` with two
+  random-effect terms on 9 to 15 rows: 8 of 5,001 random sets.
+- **Profile intervals on very small samples.** `clmConfint` with 15 to 20 rows: with the cauchit link a limit 10 to 17 %
+  too near in 2 of 300 sets; for a few sets NaN with a warning where the limit is infinite.
+- **Fits that the data do not determine, without a warning.** `coxph` with a frailty term that diverges (1 of 2,000 small
+  random sets); `rmaMv` with a variance component that the moderators already explain.
+- **Slow in some cases.** `confintGlmer` for poisson with the square-root link (2 minutes in one case), `nlsConfint` of a
+  curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
+  54 s), `rmaMv` with a spatial structure on 300 places (about 14 s).
+- **Numbers near the ends of the double range** (about 1e±300): some functions give NaN, 0 or Infinity
+  ([D1405](differences-from-r.md)).
+
 ## Line coverage of the tests, by area
 
 <!-- reliability:coverage -->
@@ -193,6 +237,11 @@ From 1.44.1 on, every bug found in a released version is listed here, also the o
 what was wrong, how serious it was (high: a wrong number returned without warning; medium: a wrong error or a missing
 warning; low: the rest), the version that fixed it and how it was found. "Since" is the first version with the bug
 when known.
+
+How to read the list: its length shows how closely the versions were examined, not how often a user meets a fault. Most of
+the entries of 1.49.2 come from independent reviews that looked for faults on purpose, with data made to provoke them
+(very small groups, values far from 0, extreme units, all values equal); one entry may hold several related faults. Some
+are on ordinary data, so look for the functions you use, and use the newest version.
 
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
