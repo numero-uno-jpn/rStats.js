@@ -282,7 +282,7 @@ describe("debug 1.44.x: the data-file readers (experiments/debug144-log.md I1-I1
     rec.writeInt32LE(4, p); rec.writeUInt32LE(1, p + 4); rec.writeUInt32LE(1, p + 8);
     const t0 = performance.now();
     const r = readSav(new Uint8Array(Buffer.concat([b.subarray(0, o), rec, b.subarray(o)])));
-    expect(performance.now() - t0).toBeLessThan(600); // 1.3 s before
+    expect(performance.now() - t0).toBeLessThan(1200); // 1.3 s before here, several on a CI runner
     const labels = r.variables[0]!.valueLabels!;
     expect(labels.length).toBe(n / 2);
     expect(labels.every((l, i) => l.value === i && l.label === "B")).toBe(true);

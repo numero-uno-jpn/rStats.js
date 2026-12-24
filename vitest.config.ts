@@ -14,6 +14,7 @@ export default defineConfig({
     setupFiles: ["test/helpers/precision.ts", "test/helpers/warningAudit.ts"],
     // A single fixture runs thousands to 20,000 cases, so allow plenty of time for slow CI machines
     // (qbeta takes about 6 s on GitHub Actions; qnchisq, qnt and pnt about 10 s locally)
-    testTimeout: 120_000,
+    // The runners differ in speed by a third from one run to the next: confint.rma.mv took 95 to 139 s (1.49.2)
+    testTimeout: 400_000,
   },
 });
