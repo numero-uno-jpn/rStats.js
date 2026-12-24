@@ -179,12 +179,12 @@ where R is at fault, the report sent to R's maintainers.
 |---|---:|
 | design choice | 703 |
 | R fails | 417 |
-| R inaccurate | 254 |
+| R inaccurate | 255 |
 | R bug | 182 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1698 |
+| **total** | 1699 |
 <!-- /reliability:differences -->
 
 ## Bugs found in released versions
