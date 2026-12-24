@@ -11,3 +11,6 @@
 - clm#233, #438: NaN without a warning: repaired (R5).
 - fligner: equal distances from the medians, ranked by R as they are rounded. ansari: R's own error 'cint' not found.
 - rq se = "nid" with a group of one or two: no density: ours an error or NaN, R 1e30.
+- The rest (rma 15, arima 119, clm 40, rq 30, tsTools 1, groupTest 1 of 5000 each), the likelihoods compared at both answers: rma#852, 2621, 2853, 3051, 3151, 3649 (ML): R stays at tau2 = 0, a lower maximum (by 0.5 to 15); #1366, #1649: R's scoring does not converge, ours is the maximum. arima#64, #483, #586 (far origin), #88, #158 (CSS, missing values): ours is higher at the same data moved to 0.
+- Left, ours lower than R: ARMA(2,2) and similar, 0.005 to 1.8 (arima#63, #686, #1958, #2037, #2143): another maximum. Of about 3800 ML fits R is lower than ours in 570, ours lower than R in about 20.
+- Left, time: clmConfint with a scale factor whose groups lack a category, n = 60: 26 to 54 s (clm#372, #2280, #2324).
