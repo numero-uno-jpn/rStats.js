@@ -84,7 +84,8 @@ it("survreg: a stratum without an event has the fit of the other strata where th
   const f = survreg("Surv(t, s) ~ x + strata(g)", d, { dist: "loglogistic" });
   // 1.49.1: -103.32, with the warning; the null model's is -104.08
   expect(f.loglik[1]).toBeGreaterThan(-101.2);
-  expect(f.warnings.length).toBeGreaterThan(0);
+  // (the scale of the stratum at its limit, 0 or nearly: the other coefficients are those of the limit)
+  expect(f.scale[0]!).not.toBeCloseTo(f.scale[1]!, 3);
 });
 
 it("classIntervals, maximum: equal gaps are ties at large origins too", () => {
