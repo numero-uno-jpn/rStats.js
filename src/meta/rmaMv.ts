@@ -410,6 +410,13 @@ function largestDistance({ J, dist, pairs }: InnerTerm): number {
 }
 /** The power of a long range with which tau2 grows where the likelihood stays the same: that of the distance in 1 - the correlation */
 const growth = (term: InnerTerm): number => (term.struct === "SPGAU" || term.struct === "SPRAT" ? 2 : 1);
+/** The least distance above 0 between two estimates of one outer level of a spatial term. @internal */
+export function rmaMvNearest(fit: RmaMvResult, group: "rho" | "phi"): number {
+  const m = rmaMvModel(fit), { term, unit } = m.params.find((q) => q.group === group)!, { J, dist, pairs } = m.innerTerms[term]!;
+  let least = Infinity;
+  for (let z = 0; z < pairs.length; z += 4) { const d = dist?.[pairs[z + 2]! * J + pairs[z + 3]!] ?? 0; if (d > 0) least = Math.min(least, d); }
+  return least < Infinity ? least * unit : 0;
+}
 /** The bounds of a component on the data's scale (for profile and confint). @internal */
 export function rmaMvBounds(fit: RmaMvResult, group: ParamSpec["group"], index: number): [number, number] {
   const s = rmaMvModel(fit).params.find((q) => q.group === group && q.index === index);
@@ -914,6 +921,23 @@ function congruent(A: Float64Array, n: number, steps: Int32Array, transposed = f
 /** Sparse symmetric pattern: entries (a, b) of one triangle and their values. */
 interface Sparse { a: Int32Array; b: Int32Array; v: Float64Array }
 
+/**
+ * Where the columns of X hold a constant together but not one of them alone (`~ g - 1`): the place j of the one to be replaced by
+ * a constant and the change a of columns, X a = the new column, a_j = 1. The differences of {@link View} leave nothing of a constant,
+ * but for cell means they leave a part whose weight in X'WX is lost beside that of tau2
+ */
+function constantColumn(X: readonly (readonly number[])[]): { j: number; a: number[]; X: number[][] } | undefined {
+  const p = X[0]?.length ?? 0;
+  if (p < 2 || X[0]!.some((v, j) => v !== 0 && X.every((r) => r[j] === v))) return undefined;
+  const at = (a: number, b: number): number => X.reduce((s, r) => s + r[a]! * r[b]!, 0);
+  const inverse = smallInverse(Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => at(a, b))));
+  if (inverse === null) return undefined;
+  const sums = Array.from({ length: p }, (_, j) => X.reduce((s, r) => s + r[j]!, 0)), one = inverse.map((r) => r.reduce((s, v, j) => s + v * sums[j]!, 0));
+  if (X.some((r) => !(Math.abs(r.reduce((s, v, j) => s + v * one[j]!, 0) - 1) < 1e-10))) return undefined;
+  const j = one.reduce((m, v, i) => (Math.abs(v) > Math.abs(one[m]!) ? i : m), 0), a = one.map((v) => v / one[j]!);
+  return { j, a, X: X.map((r) => r.map((v, i) => (i === j ? 1 / one[j]! : v))) };
+}
+
 /** The model's pieces at the parameters theta (on the internal scale): M, its derivatives, and the likelihoods. */
 class MvModel {
   readonly k: number; readonly p: number;
@@ -937,17 +961,35 @@ class MvModel {
     for (let i = 0; i < k; i++) { const r = find(i); const l = byRoot.get(r); if (l) l.push(i); else byRoot.set(r, [i]); }
     this.blocks = [...byRoot.values()];
     const spatial = innerTerms.flatMap((t, ti) => (SPATIAL.has(t.struct) ? [ti] : []));
-    this.views = (spatial.length < 2 ? [spatial] : [spatial, spatial.slice().reverse()]).map((terms) => separate(this.blocks, y, X, V, innerTerms, terms));
+    this.swap = spatial.length === 0 ? undefined : constantColumn(X);
+    this.views = (spatial.length < 2 ? [spatial] : [spatial, spatial.slice().reverse()]).map((terms) => separate(this.blocks, y, this.swap?.X ?? X, V, innerTerms, terms));
     const v = y.map((_, i) => V[i * k + i]!), mean = y.reduce((s, z) => s + z, 0) / k, spread = y.reduce((s, z) => s + (z - mean) ** 2, 0) / k;
+    this.free = spatial.length > 0 && params.every((s) => !s.fixed || !spatial.includes(s.term));
     this.least = spatial.length === 0 || params.every((s) => s.fixed) ? 0 : Math.min(1e-13, (1e-3 * minOf(v)) / (spread + maxOf(v))) || 0;
   }
   readonly blocks: number[][];
   private readonly views: View[];
+  /** The columns that the likelihood is computed with, where they are not those of X (its determinant is the same) */
+  readonly swap: ReturnType<typeof constantColumn>;
+  /** The coefficients and their covariance for the columns of X */
+  private ofGiven(beta: number[], C: number[][]): { beta: number[]; C: number[][] } {
+    if (this.swap === undefined) return { beta, C };
+    const { j, a } = this.swap, to = (v: readonly number[]): number[] => v.map((z, i) => (i === j ? z : z + a[i]! * v[j]!));
+    const half = C.map(to);
+    return { beta: to(beta), C: C.map((_, c) => to(half.map((r) => r[c]!))) };
+  }
   /**
    * With a spatial term: the least pivot of M as a part of its diagonal element. Where a large tau2 has a range of the size of the distances, M is
    * singular but for the sampling variances, and with them lost the likelihood can be any number, also a very high one
    */
   private readonly least: number;
+  /**
+   * Whether rounding leaves nothing of a residual sum of squares r'M^-1 r: an error e in M changes it by u'e u, u = M^-1 r, `error` the
+   * sum of u_i^2 M_ii. Large for estimates of the same place that differ by hundreds of standard errors, where tau2 is large.
+   * (Not with a component of a spatial term fixed: the maximum itself can lie where some digits are lost)
+   */
+  private isLost(error: number, rss: number): boolean { return this.free && Number.EPSILON * error > Math.max(0.05, 1e-6 * rss); }
+  private readonly free: boolean;
   /** The coordinates for the components `inner`: with two spatial terms those that take the larger variance apart first */
   private view(inner: readonly { t: number[] }[]): View {
     return this.views.length > 1 && inner[1]!.t[0]! > inner[0]!.t[0]! ? this.views[1]! : this.views[0]!;
@@ -1075,9 +1117,9 @@ class MvModel {
     const G = this.innerTerms.map((t, ti) => innerG(t, c.inner[ti]!.t, c.inner[ti]!.r));
     let logDet = 0;
     const XWX = Array.from({ length: p }, () => new Array<number>(p).fill(0)), XWy = new Array<number>(p).fill(0);
-    const parts: { W: Float64Array; WX: Float64Array }[] = [];
+    const parts: { B: Float64Array; W: Float64Array; WX: Float64Array }[] = [];
     for (let q = 0; q < blocks.length; q++) {
-      const rows = blocks[q]!, n = rows.length, L = cholesky(this.blockOf(q, c.s2, c.inner, G, view), n, this.least);
+      const rows = blocks[q]!, n = rows.length, B = this.blockOf(q, c.s2, c.inner, G, view), L = cholesky(B, n, this.least);
       if (L === null) return null;
       logDet += logDetChol(L, n);
       const W = cholInverse(L, n), WX = new Float64Array(n * p);
@@ -1086,7 +1128,7 @@ class MvModel {
         const x = X[rows[i]!]!, yi = y[rows[i]!]!;
         for (let a = 0; a < p; a++) { const v = WX[i * p + a]!; XWy[a]! += v * yi; for (let b = 0; b < p; b++) XWX[a]![b]! += v * x[b]!; }
       }
-      parts.push({ W, WX });
+      parts.push({ B, W, WX });
     }
     let C: number[][] = [], logDetX = 0;
     if (p > 0) {
@@ -1098,12 +1140,12 @@ class MvModel {
       C = Array.from({ length: p }, (_, i) => Array.from(inv.subarray(i * p, i * p + p)));
     }
     const beta = C.map((r) => r.reduce((s, v, j) => s + v * XWy[j]!, 0)), r = y.map((v, i) => { const x = X[i]!; let s = v; for (let j = 0; j < p; j++) s -= x[j]! * beta[j]!; return s; });
-    let rss = 0;
+    let rss = 0, error = 0;
     // the derivatives of ll by the variances sigma^2, by the entries of each G and by the constant of each spatial term
     const dS = c.s2.map(() => 0), dConstant = G.map(() => 0), dG = G.map((g) => g.map((z) => new Array<number>(z.length).fill(0)));
     for (let q = 0; q < blocks.length; q++) {
-      const rows = blocks[q]!, n = rows.length, { W, WX } = parts[q]!, H = new Float64Array(n * n), Py = new Float64Array(n);
-      for (let i = 0; i < n; i++) { let s = 0; for (let a = 0; a < n; a++) s += W[i * n + a]! * r[rows[a]!]!; Py[i] = s; rss += s * r[rows[i]!]!; }
+      const rows = blocks[q]!, n = rows.length, { B, W, WX } = parts[q]!, H = new Float64Array(n * n), Py = new Float64Array(n);
+      for (let i = 0; i < n; i++) { let s = 0; for (let a = 0; a < n; a++) s += W[i * n + a]! * r[rows[a]!]!; Py[i] = s; rss += s * r[rows[i]!]!; error += s * s * B[i * n + i]!; }
       for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
         let t = W[i * n + j]!;
         if (this.reml) for (let a = 0; a < p; a++) { const ca = C[a]!; let s = 0; for (let b = 0; b < p; b++) s += ca[b]! * WX[j * p + b]!; t -= WX[i * p + a]! * s; }
@@ -1127,6 +1169,7 @@ class MvModel {
         for (let z = 0; z < P.length; z += 4) d[P[z + 2]!]![P[z + 3]!]! += H[Math.max(P[z]!, P[z + 1]!) * n + Math.min(P[z]!, P[z + 1]!)]!;
       });
     }
+    if (this.isLost(error, rss)) return null;
     const grad: number[] = [];
     for (const s of ps) {
       if (s.fixed) continue;
@@ -1148,7 +1191,7 @@ class MvModel {
     const G = this.innerTerms.map((t, ti) => innerG(t, c.inner[ti]!.t, c.inner[ti]!.r));
     let logDet = 0;
     // [X y]' M^-1 [X y], added up over the blocks
-    const S = new Float64Array((p + 1) * (p + 1));
+    const S = new Float64Array((p + 1) * (p + 1)), parts: { B: Float64Array; L: Float64Array; Z: Float64Array[] }[] = [];
     for (let q = 0; q < blocks.length; q++) {
       const rows = blocks[q]!, n = rows.length, B = this.blockOf(q, c.s2, c.inner, G, view);
       const L = cholesky(B, n, this.least);
@@ -1161,6 +1204,7 @@ class MvModel {
         for (let a = 0; a <= p; a++) zi[a]! /= L[i * n + i]!;
         for (let a = 0; a <= p; a++) for (let b = 0; b <= a; b++) S[a * (p + 1) + b]! += zi[a]! * zi[b]!;
       }
+      if (this.free) parts.push({ B, L, Z });
     }
     // the last pivot of its factor is the residual sum of squares
     let rss = 0, logDetX = 0;
@@ -1177,6 +1221,16 @@ class MvModel {
         }
       }
     }
+    if (parts.length > 0) {
+      const beta = new Array<number>(p).fill(0);
+      for (let a = p - 1; a >= 0; a--) { let v = S[p * (p + 1) + a]!; for (let b = a + 1; b < p; b++) v -= S[b * (p + 1) + a]! * beta[b]!; beta[a] = v / S[a * (p + 1) + a]!; }
+      let error = 0;
+      for (const { B, L, Z } of parts) {
+        const n = Z.length, u = Z.map((z) => beta.reduce((s, b, a) => s - b * z[a]!, z[p]!));
+        for (let i = n - 1; i >= 0; i--) { for (let a = i + 1; a < n; a++) u[i]! -= L[a * n + i]! * u[a]!; u[i]! /= L[i * n + i]!; error += u[i]! ** 2 * B[i * n + i]!; }
+      }
+      if (this.isLost(error, rss)) return -Infinity;
+    }
     return this.reml ? -0.5 * ((k - p) * Math.log(2 * Math.PI) + logDet + logDetX + rss) : -0.5 * (k * Math.log(2 * Math.PI) + logDet + rss);
   }
   /**
@@ -1185,7 +1239,7 @@ class MvModel {
    */
   evaluate(theta: readonly number[], withDerivatives: boolean, gradientOnly = false) {
     const { k, p } = this, ps = this.full(theta), view = this.view(this.components(ps).inner), { y, X } = view;
-    const inv = this.invert(this.marginal(ps, view), view);
+    const M = this.marginal(ps, view), inv = this.invert(M, view);
     if (inv === null) return null;
     const W = inv.W, logDetM = inv.logDet;
     // X'WX, its inverse C, beta, and P = W - WX C X'W
@@ -1198,7 +1252,8 @@ class MvModel {
     const r = y.map((v, i) => v - X[i]!.reduce((s, x, j) => s + x * beta[j]!, 0));
     const Py = new Float64Array(k);
     for (let i = 0; i < k; i++) { let s = 0; for (let q = 0; q < k; q++) s += W[i * k + q]! * r[q]!; Py[i] = s; }
-    let rPr = 0; for (let i = 0; i < k; i++) rPr += r[i]! * Py[i]!;
+    let rPr = 0, error = 0; for (let i = 0; i < k; i++) { rPr += r[i]! * Py[i]!; error += Py[i]! ** 2 * M[i * k + i]!; }
+    if (this.isLost(error, rPr)) return null;
     let logDetXWX = 0;
     if (p > 0) {
       const f = new Float64Array(p * p); XWX.forEach((row, i) => row.forEach((v, j) => { f[i * p + j] = v; }));
@@ -1209,7 +1264,7 @@ class MvModel {
       : -0.5 * (k * Math.log(2 * Math.PI) + logDetM + rPr);
     const llML = -0.5 * (k * Math.log(2 * Math.PI) + logDetM + rPr);
     const llREML = -0.5 * ((k - p) * Math.log(2 * Math.PI) + logDetM + logDetXWX + rPr);
-    if (!withDerivatives) return { ll, llML, llREML, beta, C, W, WX, view, ps, grad: [] as number[], info: [] as number[][] };
+    if (!withDerivatives) return { ll, llML, llREML, ...this.ofGiven(beta, C), W, WX, view, ps, grad: [] as number[], info: [] as number[][] };
     // P (or W for ML) for the traces
     let P: Float64Array;
     if (p > 0) {
@@ -1228,7 +1283,7 @@ class MvModel {
         for (let z = 0; z < d.a.length; z++) { const a = d.a[z]!, b = d.b[z]!, twice = a === b ? 1 : 2; tr += twice * d.v[z]! * T[a * k + b]!; q += twice * d.v[z]! * Py[a]! * Py[b]!; }
         return -0.5 * tr + 0.5 * q;
       });
-      return { ll, llML, llREML, beta, C, W, WX, view, ps, grad, info: [] as number[][] };
+      return { ll, llML, llREML, ...this.ofGiven(beta, C), W, WX, view, ps, grad, info: [] as number[][] };
     }
     // A_i = T D_i (dense k x k, from the sparse D_i: column b gets v T[:, a] and column a gets v T[:, b])
     const A = D.map((d) => {
@@ -1245,7 +1300,7 @@ class MvModel {
       return -0.5 * tr + 0.5 * q;
     });
     const info = A.map((Ai) => A.map((Aj) => { let s = 0; for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) s += Ai[a * k + b]! * Aj[b * k + a]!; return 0.5 * s; }));
-    return { ll, llML, llREML, beta, C, W, WX, view, ps, grad, info };
+    return { ll, llML, llREML, ...this.ofGiven(beta, C), W, WX, view, ps, grad, info };
   }
 }
 
@@ -1298,11 +1353,13 @@ function innerDerivative(term: InnerTerm, t: number[], r: number[], which: "t" |
  */
 export function rmaMvWeights(m: RmaMvModel): { W: Float64Array; XtW: number[][]; C: number[][]; beta: number[] } | undefined {
   if (!m.innerTerms.some((t) => SPATIAL.has(t.struct))) return undefined;
-  const e = new MvModel(m.y, m.V, m.X, m.sigma2Terms, m.innerTerms, m.params.map((s) => ({ ...s, fixed: true })), true).evaluate([], false);
+  const model = new MvModel(m.y, m.V, m.X, m.sigma2Terms, m.innerTerms, m.params.map((s) => ({ ...s, fixed: true })), true), e = model.evaluate([], false);
   if (e === null) return undefined;
   const { W, WX, C, beta, view: { steps } } = e;
   congruent(W, m.k, steps, true);
   for (let i = steps.length - 3; i >= 0; i -= 3) for (let j = 0; j < m.p; j++) WX[steps[i + 1]!]![j]! -= steps[i + 2]! * WX[steps[i]!]![j]!;
+  // (back to the columns of X)
+  if (model.swap !== undefined) { const { j, a } = model.swap; for (const r of WX) r[j] = r.reduce((s, v, i) => (i === j ? s : s - a[i]! * v), r[j]!); }
   return { W, XtW: Array.from({ length: m.p }, (_, j) => WX.map((r) => r[j]!)), C, beta };
 }
 
@@ -2356,10 +2413,21 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       const there = settle(model, innerTerms, free, start, lowerB.map((z, j) => (j === at ? r : z)), upperB.map((z, j) => (j === at ? r : z)), total, -1, 0, Infinity, 40);
       const cur = there === undefined || !validG(there.theta) ? null : model.evaluate(there.theta, false);
       if (cur === null || !(cur.ll > opt!.cur.ll - same)) return false;
+      // (as good without the term: its variance is 0, and not one that goes on with the range)
+      if (tau >= 0 && !(there!.theta[tau]! > 1e-8 * total)) {
+        const theta = there!.theta.map((z, j) => (j === at || j === tau ? 0 : z)), none = model.evaluate(theta, false);
+        if (none !== null && none.ll > opt!.cur.ll - same) opt = { ...opt!, theta, cur: none };
+        return false;
+      }
       opt = { ...opt!, theta: there!.theta, cur };
       return true;
     };
     const hasVariance = (tau < 0 ? params.find((s) => s.term === term)!.value : opt.theta[tau]!) > 1e-8 * total;
+    // (without the term's variance its range is not in the likelihood: 0)
+    if (!hasVariance && tau >= 0) {
+      const theta: number[] = opt.theta.map((z, i) => (i === at || i === tau ? 0 : z)), cur = model.evaluate(theta, false);
+      if (cur !== null && cur.ll > opt.cur.ll - same) opt = { ...opt, theta, cur };
+    }
     if (!hasVariance || !(opt.theta[at]! > (t.struct === "SPLIN" ? 1 - 1e-9 : 10) * longest)) continue;
     if (opt.theta[at]! >= upperB[at]! * (1 - 1e-9) || moveTo(upperB[at]!)) {
       if (t.struct === "SPLIN" && tau >= 0) moveTo(longest);

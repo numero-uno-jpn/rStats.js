@@ -25,7 +25,7 @@
 5,000 件ずつの比較で直したもの: `clm` の scale の共変量が 0 から遠いとき、係数が NaN になっても警告がなかった (R5)。
 
 **次の順番 (2026-12-24、レビュー r26 の後)**: 写しは /private/tmp/claude-501/s/310543770775/scratchpad/r26、報告は各 report.md。
-- メタ (7 周目): 重大 2 件 (R4 の tau2 の上限が低すぎ、SPGAU・SPRAT の本当の最大と限界を切る。1.49.1 は正しかった) と中 3・軽 1 → R6 で直して統合済み。その差分のレビュー (8 周目、写しと報告は scratchpad の r27/meta) 実行中。
+- メタ (7 周目): 重大 2 件 (R4 の tau2 の上限が低すぎ、SPGAU・SPRAT の本当の最大と限界を切る。1.49.1 は正しかった) と中 3・軽 1 → R6 で直して統合済み。その差分のレビュー (8 周目、r27/meta): 重大 0、中 1・軽 3 → R9 で私が直した (F4 の CR2 は定義どおりで残す)。R9 の差分は最後の独立レビューで読む。
 - glm・clm・因果 (8 周目): 重大 0、中 3・軽 5。M1・M5 は済み (R5)、clmConfint の M2・M3・M4 は R7 で直して統合済み (M8 は警告つきの NaN のまま: 前の値も正しくなかった)。R7 の差分は R8 と一緒にレビューする。M6・M7 は軽く、残す (R5/log.md)。
 - 混合 (5 周目): 重大 0、中 3・軽 1 → R8 (worktree fix1492d、dev/fix-1.49.2-r8) で直す。
 - 4 節で要ること: test/fuzzCoverage (arima と rmaMv の factors の --write-factors、mqcc・clm・arima の triple が 1 つずつ) と test/specLocales (rmaMv・clm などの説明文が変わった 30 件の訳) が今は失敗する。

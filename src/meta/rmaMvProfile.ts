@@ -8,7 +8,7 @@ import { requireKind } from "../models/fitKind.js";
 import { naOptions } from "../internal/missing.js";
 import { qchisq } from "../distributions/chisq.js";
 import { uniroot } from "../internal/uniroot.js";
-import { rmaMv, rmaMvBounds, rmaMvLargest, rmaMvModel, rmaMvRange, FOLLOW, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
+import { rmaMv, rmaMvBounds, rmaMvLargest, rmaMvModel, rmaMvNearest, rmaMvRange, FOLLOW, SEARCH_ALL, type RmaMvOptions, type RmaMvResult } from "./rmaMv.js";
 import { unreported } from "../internal/warnings.js";
 import { metaforLevel } from "../models/metaAnalysis.js";
 import { inheritUsage } from "../internal/dataUsage.js";
@@ -235,7 +235,8 @@ export function profileRmaMv(fit: RmaMvResult, options: ProfileRmaMvOptions): Pr
       const isCor = isCorrelation(group);
       const [bLo, bHi] = rmaMvBounds(fit, group, index);
       // a spatial range (rmaMv 1.35.0, experiment 3 of feat135-rmamv): est / 2 to 2 est; CAR's rho within [0, 0.99999]
-      if (isCor && !Number.isFinite(bHi)) { lo = est / 2; hi = est * 2; }
+      // (one of 0, with which nothing is correlated: 0 to twice the least distance)
+      if (isCor && !Number.isFinite(bHi)) { lo = est / 2; hi = 2 * (est || rmaMvNearest(fit, group as "rho" | "phi")); }
       else if (isCor) { lo = Math.max(bLo === 0 ? 0 : -0.99999, est - 0.5); hi = Math.min(0.99999, est + 0.5); }
       // (and at least 0.1: experiment 6, an upper end of 0.1 whenever 4 est is below it, at any scale of the data)
       // (an estimate of 0 the same, 0 to 0.1: experiments/fuzz1351-tests-Cmvpost.json cases 601 and 624, 1.35.1 P3; it

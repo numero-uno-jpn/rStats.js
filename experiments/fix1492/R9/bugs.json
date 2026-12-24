@@ -1,0 +1,4 @@
+[{"item":"R9-F1","severity":"medium","area":"rmaMv","en":"A spatial term beside cell means (~ g - 1) with tiny sampling variances: coefficients and log-likelihood lost digits."},
+{"item":"R9-F2","severity":"low","area":"rmaMv","en":"A spatial term with an estimated variance of 0 had an arbitrary range, sometimes with the warning of a flat likelihood."},
+{"item":"R9-F3","severity":"low","area":"profileRmaMv","en":"The default values of the profile of a range of 0 were all 0."},
+{"item":"R9-F5","severity":"medium","area":"rmaMv","en":"Estimates of one place that differ by hundreds of standard errors: a false maximum at a large variance of a spatial term, from rounding, in some orders of the rows."}]
