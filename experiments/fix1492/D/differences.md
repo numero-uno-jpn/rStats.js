@@ -1,0 +1,5 @@
+- D1346 kept (test/fuzz1351-tests-Cnet expects it): a multi-arm study with one contrast NaN or seTE 0 is still fitted from the others, but those weights are wrong (open, log.md). New: a multi-arm study whose comparisons as given are incomplete or repeated is netmeta's error.
+- netrank(smallValues): only "desirable" and "undesirable"; netmeta also takes abbreviations, other case and "good"/"bad" (01-r.out).
+- pairwise with events > n: an error; netmeta gives NA (01-r.out).
+- rma: a change below 1e-10 tau2 counts as converged even when the given threshold is smaller; metagen's and metaSubgroup's own fits never give the convergence error.
+- metainf/metacum of metapropGlmm: methodTau and methodTauCi are refused.

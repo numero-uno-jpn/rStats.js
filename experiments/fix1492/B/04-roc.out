@@ -1,0 +1,9 @@
+[1] "<" ">"
+[1] 0.00740740740740741 0.00740740740740741
+Warning message:
+In cov.roc(B, N, method = "delong") :
+  DeLong method should not be applied to ROC curves with a different direction.
+[1]  0.01095428189037992 -0.00809392393325198
+Warning message:
+In cov.roc(B, N, method = "obuchowski") :
+  Obuchowski method should not be applied to ROC curves with a different direction.

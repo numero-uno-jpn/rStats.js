@@ -744,6 +744,20 @@
         }
       },
       {
+        "id": "slab",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The number in the input (from 1) of each study of yi and vi.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "measure",
         "type": "string",
         "tsType": "RmaGlmmMeasure",
@@ -2919,6 +2933,12 @@
       "test/check1351Fixes.test.ts",
       "test/cs145Lib.test.ts",
       "test/debug144.test.ts",
+      "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-q4-glmm.test.ts",
+      "test/fix1492-q4-rma.test.ts",
+      "test/fix1492-q8-meta.test.ts",
+      "test/fix1492-review-format.test.ts",
+      "test/fix1492-review-meta.test.ts",
       "test/fixes135.test.ts",
       "test/fuzz1351-tests-meta.test.ts",
       "test/guide05.test.ts",

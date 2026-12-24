@@ -29,6 +29,9 @@ against R and are not a priority.
 
 ## Status
 
+1.49.2: faults only: about 450 found by an independent review of the whole library and by searches across all functions, and
+wrong input that was accepted without a word now stops (experiments/fix1492/, experiments/review2/).
+
 1.49.1: speed only, the same bits: means, centrings, fits and likelihoods that one call computed twice, and the sorts of long data
 (experiments/dup1491-log.md; scripts/duplicate-work.mjs counts such work).
 

@@ -73,6 +73,7 @@ import type { DataFrame } from "../../src/models/modelFrame.js";
 import { camelOptions, checkFuzzPart, nums, onceEach, rows, type FuzzCall, type FuzzCase, type FuzzPart, type KnownFuzz } from "./fuzz.js";
 import type { Fields } from "./degenerate.js";
 import { experimentR } from "./experimentFixture.js";
+import { FLIGNER_TIES, flignerSplitTies, groupsOf } from "./exactRanks.js";
 
 export const EXP = "fuzz135-realdata";
 
@@ -712,6 +713,7 @@ const tiedX = (c: FuzzCase): boolean => { const x = xyOf(c.input)[0]; return new
 const hasNA = (c: FuzzCase): boolean => strs(c.input.cols).some((k) => numCol(c.input.data, k).some(Number.isNaN));
 
 export const KNOWN: KnownFuzz[] = [
+  { fn: "fligner.test", when: (c) => { const [x, g] = kxg(c.input as Input); return flignerSplitTies(groupsOf(x, g), nums((c.r.value as { statistic?: unknown } | undefined)?.statistic)[0]!, flignerTest(x, g).statistic); }, reason: FLIGNER_TIES },
   // models
   { fn: "glm", when: (c) => c.input.data === "Titanic.df" && c.opts.family === "poisson", reason: "D0104: the log-linear model of Titanic with empty cells (no crew children): a fitted count goes to 0, rStats.js's own warning that the linear predictor was still changing (R none; the fit agrees)" },
   { fn: "anova.glm", when: (c) => c.input.data === "Titanic.df" && c.opts.family === "poisson", reason: "D0104: the same fit (the warning of the last refit)" },
@@ -734,6 +736,7 @@ export const KNOWN: KnownFuzz[] = [
   { fn: "HoltWinters", when: (c) => jsNum(c, "SSE") <= rNum(c, "SSE") * (1 + 1e-12), reason: "D1036: R's L-BFGS-B (factr 1e7) stops short of the minimum SSE: alpha, beta and gamma up to 1e-5 relative off (USAccDeaths, JohnsonJohnson multiplicative); with factr 10 R's SSE is rStats.js's (USAccDeaths, 2e-12), or still above it (JohnsonJohnson: 14.3531785277 against 14.3531784803; probe 1)" },
   { fn: "stl", when: (c) => c.opts.robust === true, reason: "D0800: stl's robustness weights (R's order statistic for 6 median |R| is wrong for some even lengths)" },
   // nonlinear least squares
+  { fn: "nls", when: (c) => c.r.error !== undefined && /minFactor/.test(String(c.r.error)) && c.input.data === "ChickWeight1" && /SSgompertz/.test(String(c.input.formula)), reason: "D1282 (D0532's kind): R's Gauss-Newton stops (\"step factor ... reduced below 'minFactor'\") on the Gompertz curve of a chick whose growth shows no asymptote (Asym 586507 with standard error 3.6e6); rStats.js's second start (1.49.2) reaches the least squares solution" },
   { fn: "nls", when: (c) => jsNum(c, "deviance") <= rNum(c, "deviance") * (1 + 1e-12), reason: "D1037: nls stops at R's relative-offset criterion (tol 1e-5): the estimates up to 1e-5 relative from the least squares solution; with tol 1e-8 R's equal rStats.js's to 1e-8 (probe 2: Puromycin, DNase, Orange, Loblolly, ChickWeight, cars), rStats.js's deviance the smaller" },
   // survival
   // meta-analysis

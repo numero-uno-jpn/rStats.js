@@ -1249,6 +1249,55 @@
       ]
     },
     {
+      "id": "D1675",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The log of small lower tails of `pweibull` and `pexp`** (1.49.2): `pweibull(1e-5, 1000, log.p = TRUE)` is −Inf in R; rStats.js gives −11512.9.",
+        "ja": "- **`pweibull` と `pexp` の小さな下側確率の対数** (1.49.2): `pweibull(1e-5, 1000, log.p = TRUE)` は R では −Inf、rStats.js では −11512.9 です。"
+      },
+      "functions": [
+        "pweibull",
+        "pexp"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J7/j7c.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "topic:tail"
+      ]
+    },
+    {
       "id": "D1422",
       "kind": "item",
       "section": {
@@ -1292,6 +1341,60 @@
       "notes": "",
       "tags": [
         "area:distributions",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1676",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Distributions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "分布"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A missing value in `z` of `psmirnov`, `qsmirnov` and `rsmirnov`** (1.49.2): an error; R's `psmirnov` takes it for a value and gives a number.",
+        "ja": "- **`psmirnov`・`qsmirnov`・`rsmirnov` の `z` の欠測値** (1.49.2): エラーです。R の `psmirnov` は値とみなして数を返します。"
+      },
+      "functions": [
+        "psmirnov",
+        "qsmirnov",
+        "rsmirnov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R099"
+      ],
+      "evidence": [
+        "experiments/fix1492/J7/j7c.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "area:random-numbers",
         "pkg:base-r",
         "topic:missing"
       ]
@@ -3199,8 +3302,8 @@
       },
       "version": "1.34.1",
       "text": {
-        "en": "| `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (three points that the local lines fit exactly; the default iter = 3) | 4.998, 2.548, 2.548 (the robustness weights come from rounding residues and drop the point at 4.807) | 4.998, 3.62, 2.548 (the data) | the data (1.34.1: the iterations stop when every residual is rounding residue of the scale of y) |",
-        "ja": "| `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (局所直線が厳密に通る 3 点。既定の iter = 3) | 4.998, 2.548, 2.548 (頑健化の重みが丸めの残りで決まり、4.807 の点を落とす) | 4.998, 3.62, 2.548 (データそのもの) | データそのもの (1.34.1: 残差がすべて y の尺度の丸めの残りなら反復を止める) |"
+        "en": "| `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (three points that the local lines fit exactly; the default iter = 3) | 4.998, 2.548, 2.548 (the robustness weights come from rounding residues and drop the point at 4.807) | 4.998, 3.62, 2.548 (the data) | the data (1.34.1: the iterations stop when every residual is rounding residue of the scale of y; 1.49.2: also when the median residual is, so that the unit does not decide) |",
+        "ja": "| `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (局所直線が厳密に通る 3 点。既定の iter = 3) | 4.998, 2.548, 2.548 (頑健化の重みが丸めの残りで決まり、4.807 の点を落とす) | 4.998, 3.62, 2.548 (データそのもの) | データそのもの (1.34.1: 残差がすべて y の尺度の丸めの残りなら反復を止める。1.49.2: 残差の中央値がそうであるときも止め、単位で変わらない) |"
       },
       "functions": [
         "lowess"
@@ -3227,8 +3330,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-03",
-        "file": "differences/review/2026-12-03-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -6237,8 +6339,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or zeros (the conditional interval of R 4.6) | the lower end where P(V > v) <= alpha' (a strict tail; the two-sample interval uses P(W >= w)), so it is one Walsh average too high and never -Inf, and an end at the first or last Walsh average is reported with tail 0: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` with `mu = 0.5` (a zero) gives [1.19, 2.37] at 0.9609375, where the data have no ties and the classical interval is [1.165, 2.37]; `c(1, 2, 2, 3)` gives [1, Inf] at level 1 | the lower end from P(V >= v) and the tails rejected at the ends: the classical interval for data without ties ([1.165, 2.37] at 0.9609375), (-Inf, Inf) for `c(1, 2, 2, 3)`, and the level that is achieved (the test compares both rules with exact counts) |",
-        "ja": "| `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf] | 下端を P(V >= v) で決め、端の裾はそこで棄却した確率: 同順位のないデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) |"
+        "en": "| `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or zeros (the conditional interval of R 4.6) | the lower end where P(V > v) <= alpha' (a strict tail; the two-sample interval uses P(W >= w)), so it is one Walsh average too high and never -Inf, and an end at the first or last Walsh average is reported with tail 0: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` with `mu = 0.5` (a zero) gives [1.19, 2.37] at 0.9609375, where the data have no ties and the classical interval is [1.165, 2.37]; `c(1, 2, 2, 3)` gives [1, Inf] at level 1 | the inverse of the test (D0079): the classical interval for these data ([1.165, 2.37] at 0.9609375), (-Inf, Inf) for `c(1, 2, 2, 3)`, and the level that is achieved (the test compares both rules with exact counts) |",
+        "ja": "| `wilcox.test(x, conf.int = TRUE)` (1 標本または対応あり) の正確法で、同順位かゼロがある場合 (R 4.6 の条件付き区間) | 下端を P(V > v) <= alpha' で棄却する (狭義の裾。2 標本の区間は P(W >= w))。そのため下端が Walsh 平均 1 つ分高く、-Inf にはならない。また最初や最後の Walsh 平均にある端の裾を 0 と報告する: `x = c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30)` で `mu = 0.5` (ゼロが 1 つ) は 0.9609375 の [1.19, 2.37]。データに同順位はなく、古典的な区間は [1.165, 2.37]。`c(1, 2, 2, 3)` は水準 1 の [1, Inf] | 検定の逆 (D0079): このデータでは古典的な区間 (0.9609375 の [1.165, 2.37])、`c(1, 2, 2, 3)` では (-Inf, Inf)。水準は達成された値 (テストで両方の規則を正確な数え上げと比べる) |"
       },
       "functions": [],
       "rFunctions": [
@@ -6275,8 +6377,7 @@
         "topic:intervals",
         "topic:r-version",
         "topic:tail",
-        "topic:ties",
-        "topic:validation"
+        "topic:ties"
       ]
     },
     {
@@ -6294,8 +6395,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `wilcox.test(x, y, conf.int = TRUE)` and the one-sample `wilcox.test(x, conf.int = TRUE)`, exact with ties or zeros (the conditional interval of R 4.6) | the level is measured under the wrong distribution and an end at the first or last difference (Walsh average) is reported with tail 0 even where the tail beyond it has a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1; the one-sample lower end is one Walsh average too high and never -Inf | the rule of R-devel (r91087, PR#19404; checked on r91121 in 126 designed cases of two and one samples, intervals and reported levels all equal): the tail probabilities are those of the null distribution of the scores of the data at `mu` (x - mu, and y; the zeros of x - mu keep their ranks and never flip; with `mu` other than 0 the scores of the data themselves gave other intervals: 1.48.0's review, experiments/w148/p9/02-review-s2-rdevel.txt, 03-review-s2-zero-rdevel.txt) at the statistic of each shifted data set, the ends are scanned over the midpoints of the sorted differences or Walsh averages, an end at the first or last of them is reported with tail 0. R 4.6.2 reports other ends and levels in many of these cases |",
-        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` および一標本の `wilcox.test(x, conf.int = TRUE)`、同順位またはゼロがあるときの正確法 (R 4.6 の条件付き区間) | 水準が誤った分布のもとで測られ、端が最初または最後の差 (Walsh 平均) にあるとき、その先の裾に正の確率があっても裾 0 として報告されます。`x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` で 0.95 のとき、[-4, 2] が水準 1 で得られます。一標本の下端は Walsh 平均 1 つ分高すぎ、決して -Inf になりません | R-devel の規則 (r91087、PR#19404。r91121 で、2 標本と 1 標本の設計された 126 の場合で確認。区間と報告される水準はすべて一致): 裾の確率は、`mu` のデータ (x - mu と y) の得点の帰無分布 (x - mu のゼロは順位を保ち、決して符号を反転しません。`mu` が 0 以外のとき、データそのものの得点では別の区間になりました: 1.48.0 のレビュー、experiments/w148/p9/02-review-s2-rdevel.txt・03-review-s2-zero-rdevel.txt) から、各シフトしたデータの統計量のところで求めます。端は、ソートされた差または Walsh 平均の中点の上を走査し、その最初または最後の端は裾 0 として報告します。R 4.6.2 は、これらの場合の多くで別の端と水準を報告します |"
+        "en": "| `wilcox.test(x, y, conf.int = TRUE)` and the one-sample `wilcox.test(x, conf.int = TRUE)`, exact with ties or zeros (the conditional interval of R 4.6) | the shifts are tested between the differences (Walsh averages) only, and an end at the first or last one is reported with tail 0 even where the tail beyond it has a positive probability: `x = c(1, 2, 2, 4)`, `y = c(2, 3, 5, 5)` at 0.95 gives [-4, 2] at level 1; the one-sample lower end is one Walsh average too high and never -Inf. R-devel (r91087, PR#19404) takes the tails from the null distribution of the data at `mu` instead: [-4, 1], although the test of mu = 2 has p = 0.057, and an interval that does not mirror when the signs of the data are changed | (1.49.2) the inverse of the test: from the least to the greatest shift whose own exact test does not reject, at the differences and between them, so that every `mu` outside the interval is rejected and the interval mirrors; the level is 1 less the tails just outside the ends ([-4, 2] at 0.971). Until 1.49.1 R-devel's rule |",
+        "ja": "| `wilcox.test(x, y, conf.int = TRUE)` および 1 標本の `wilcox.test(x, conf.int = TRUE)`、同順位またはゼロがあるときの正確法 (R 4.6 の条件付き区間) | ずれを差 (Walsh 平均) の間でだけ検定し、端が最初または最後の差にあるとき、その先の裾に正の確率があっても裾 0 として報告します。`x = c(1, 2, 2, 4)`、`y = c(2, 3, 5, 5)` で 0.95 のとき、[-4, 2] が水準 1 で得られます。1 標本の下端は Walsh 平均 1 つ分高すぎ、決して -Inf になりません。R-devel (r91087、PR#19404) は裾を `mu` のデータの帰無分布から求めます。このため mu = 2 の検定の p 値は 0.057 なのに区間は [-4, 1] で、データの符号を変えても区間が対称に裏返りません | (1.49.2) 検定の逆です: そのずれでの正確な検定が棄却しない最小のずれから最大のずれまでを、差の所とその間の両方で調べます。区間の外の `mu` はすべて棄却され、区間は対称に裏返ります。水準は 1 から両端のすぐ外側の裾を引いた値です ([-4, 2]、0.971)。1.49.1 までは R-devel の規則でした |"
       },
       "functions": [],
       "rFunctions": [
@@ -6320,7 +6421,7 @@
         "experiments/r018-144/reply-check.txt"
       ],
       "followUp": [
-        "1.48.0 B10a (2026-12-22): rStats.js now follows R-devel r91121 (PR#19404 fix): its 126 cases are reproduced in intervals and reported levels (experiments/w148/b10a/c02-check.mts); R 4.6.2 differs until R releases the change (4.7.0)"
+        "1.49.2 (2026-12-24): the user's decision: the inverse of our own test, no longer R-devel's rule; checked on 19,435 random samples (every shift outside is rejected; mirrored) and against R 4.6.2's fixture"
       ],
       "review": {
         "status": "reviewed",
@@ -6332,7 +6433,6 @@
       "tags": [
         "area:hypothesis-tests",
         "pkg:base-r",
-        "topic:degenerate",
         "topic:intervals",
         "topic:r-version",
         "topic:tail",
@@ -7895,8 +7995,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `optim(method = \"CG\")` | cgmin overwrites the start's value with the accepted one before fitting the parabola, so its trial point is always the midpoint of the accepted step (quadratic of 3 variables: 46 function evaluations, value 5.6e-14; Rosenbrock from (-1.2, 1): value 3.1 at maxit 100) | the minimum of the parabola through the start and the accepted point (8 evaluations, value 1.8e-25; Rosenbrock 5.3e-8); the path differs from R's |",
-        "ja": "| `optim(method = \"CG\")` | cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1) | 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う |"
+        "en": "| `optim(method = \"CG\")` | cgmin overwrites the start's value with the accepted one before fitting the parabola, so its trial point is always the midpoint of the accepted step (quadratic of 3 variables: 46 function evaluations, value 5.6e-14; Rosenbrock from (-1.2, 1): value 3.1 at maxit 100) | the minimum of the parabola through the start and the accepted point (8 evaluations, value 1.8e-25; Rosenbrock 5.3e-8); the path differs from R's Also where R's `value` and `par` disagree (with `abstol` = 5 on (x − 3)² from 0: par 0 and value 3.24, though f(0) = 9; `maxit` = 5 on Rosenbrock: value 4.1010, f(par) 4.1065), rStats.js returns the point of the best value and `value` = f(`par`) (1.49.2). |",
+        "ja": "| `optim(method = \"CG\")` | cgmin は放物線を作る前に始点の値を受け入れた値で上書きするので、試す点がいつも受け入れたステップの中点になる (3 変数の二次関数で関数の評価 46 回、値 5.6e-14。(-1.2, 1) からの Rosenbrock は maxit 100 で値 3.1) | 始点と受け入れた点を通る放物線の最小点を試す (評価 8 回、値 1.8e-25。Rosenbrock は 5.3e-8)。経路は R と違う R の `value` と `par` が合わない場合 (0 から (x − 3)² を `abstol` = 5 で: par 0、値 3.24。f(0) = 9 なのに。Rosenbrock を `maxit` = 5: 値 4.1010、f(par) 4.1065) も、rStats.js は最良の値の点を返し、`value` = f(`par`) です (1.49.2)。 |"
       },
       "functions": [
         "optim"
@@ -7913,7 +8013,8 @@
         "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R024)"
       },
       "reports": [
-        "R024"
+        "R024",
+        "R092"
       ],
       "evidence": [
         "experiments/issue579-log.md"
@@ -7922,12 +8023,12 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-23"
       },
       "notes": "",
       "tags": [
         "area:numerical-methods",
+        "pkg:base-r",
         "topic:convergence"
       ]
     },
@@ -9481,8 +9582,8 @@
       },
       "version": null,
       "text": {
-        "en": "| Power calculations with noncentral distributions (`power.t.test`, `power.anova.test`, `pwr.*`) | R's noncentral t is accurate to about 1e-12 and its noncentral F to about 1e-9 (and t with more than 4e5 degrees of freedom uses an approximation), so computed powers and the sample sizes solved from them are off by up to 3e-8 | accurate noncentral distributions; the solved quantities follow R's `uniroot` calls (same interval and tolerance), so they keep R's tolerance |",
-        "ja": "| 非心分布を使う検出力の計算 (`power.t.test`、`power.anova.test`、`pwr.*`) | R の非心 t は 1e-12 程度、非心 F は 1e-9 程度の精度 (自由度 4e5 を超える t は近似式) なので、検出力とそこから解いた標本サイズが最大 3e-8 ずれる | 正確な非心分布。解く量は R と同じ `uniroot` の呼び出し (同じ区間と許容) なので、R の許容の精度のまま |"
+        "en": "| Power calculations with noncentral distributions (`power.t.test`, `power.anova.test`, `pwr.*`) | R's noncentral t is accurate to about 1e-12 and its noncentral F to about 1e-9 (and t with more than 4e5 degrees of freedom uses an approximation), so computed powers and the sample sizes solved from them are off by up to 3e-8 | accurate noncentral distributions; the solved quantities follow R's `uniroot` calls (same interval and tolerance), so they keep R's tolerance, except where the power at R's root misses the one asked for (D1631) |",
+        "ja": "| 非心分布を使う検出力の計算 (`power.t.test`、`power.anova.test`、`pwr.*`) | R の非心 t は 1e-12 程度、非心 F は 1e-9 程度の精度 (自由度 4e5 を超える t は近似式) なので、検出力とそこから解いた標本サイズが最大 3e-8 ずれる | 正確な非心分布。解く量は R と同じ `uniroot` の呼び出し (同じ区間と許容) なので、R の許容の精度のまま。R の根での検出力が指定した値から外れるときだけは正確に求める (D1631) |"
       },
       "functions": [
         "uniroot"
@@ -9504,8 +9605,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tagEdits": {
@@ -9595,8 +9695,8 @@
       },
       "version": null,
       "text": {
-        "en": "| Dunnett-type p-values (multcomp's Dunnett, PMCMRplus's `dunnettTest` and single-step `kwManyOneDunnTest` and `manyOneUTest`) | mvtnorm's randomised integration: about 1e-3 absolute, different from run to run (seeded) | exact one-dimensional integral |",
-        "ja": "| Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定) | 1 次元積分で厳密に |"
+        "en": "| Dunnett-type p-values (multcomp's Dunnett, PMCMRplus's `dunnettTest` and single-step `kwManyOneDunnTest` and `manyOneUTest`) | mvtnorm's randomised integration: about 1e-3 absolute, different from run to run (seeded) | exact one-dimensional integral; two-sided `dunnettTest`: P(max \\|T\\| ≥ \\|t\\|), PMCMRplus min(1, 2 P(max T ≥ \\|t\\|)) |",
+        "ja": "| Dunnett 型の p 値 (multcomp の Dunnett、PMCMRplus の `dunnettTest` と single-step の `kwManyOneDunnTest`・`manyOneUTest`) | mvtnorm の乱数を使う積分で、絶対 1e-3 程度。実行ごとに変わる (種で固定) | 1 次元積分で厳密に。両側の `dunnettTest` は P(max \\|T\\| ≥ \\|t\\|) (PMCMRplus は min(1, 2 P(max T ≥ \\|t\\|))) |"
       },
       "functions": [
         "dunnettTest",

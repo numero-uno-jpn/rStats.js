@@ -28,7 +28,9 @@ export type Recycled<O> = { [K in keyof O]: O[K] extends number | undefined ? O[
  */
 export type RecycledOut<T> = T extends Float64Array ? Float64Array : number[];
 
-const isVec = (v: unknown): v is readonly number[] | Float64Array => Array.isArray(v) || v instanceof Float64Array;
+// (any typed array: an Int32Array was taken as one number and gave a wrong one, or a quantile search without an end)
+const isVec = (v: unknown): v is readonly number[] | Float64Array =>
+  typeof v === "object" && (Array.isArray(v) || v instanceof Float64Array || (ArrayBuffer.isView(v) && !(v instanceof DataView)));
 
 // logical options are never recycled (a vector there is left to the function's own check)
 const NOT_RECYCLED = new Set(["log", "lowerTail", "logP"]);
@@ -49,7 +51,13 @@ export function recycleDpq(
   // the fast path of the calls without a vector parameter (every call before 1.48.0): no array is made, so that a
   // scalar pnorm costs about what it did (the filter and the spread made pnorm, dnorm and qnorm about 1.5 times slower)
   let vector = false;
-  for (let i = 0; i < params.length && !vector; i++) vector = isVec(params[i]);
+  for (let i = 0; i < params.length; i++) {
+    const v = params[i];
+    if (typeof v !== "object" || v === null) continue;
+    if (isVec(v)) vector = true;
+    // (pt(-1, { df: 5 }) gave the value of another distribution)
+    else throw new TypeError("a parameter of the distribution must be a number or a vector, not an object: pt(q, df), not pt(q, { df }); only the options after the parameters are an object");
+  }
   if (!vector && opts !== undefined) {
     for (const k in opts) {
       if (Object.hasOwn(opts, k) && !NOT_RECYCLED.has(k) && isVec(opts[k])) {
@@ -79,5 +87,5 @@ export function recycleDpq(
     }
     out[i] = call(at(x, i), ...params.map((p) => at(p, i)), o) as number;
   }
-  return x instanceof Float64Array ? Float64Array.from(out) : out;
+  return ArrayBuffer.isView(x) ? Float64Array.from(out) : out;
 }

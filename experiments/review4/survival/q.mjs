@@ -1,0 +1,8 @@
+import {N,O,rng,norm,diff,T,data} from './h.mjs';
+for(const seed of [233,165]){const r=rng(seed+9000);const n=25+Math.floor(r()*60);const d=data(r,n,{ties:seed%2===0});d.x=d.x.map(v=>Math.round(v*300)/10);const f='Surv(time,status)~x*z*g+strata(s)';const dist=['weibull','lognormal','loglogistic'][seed%3];
+const show=(l,m)=>console.log(l,m.loglik,m.scale,m.iter,m.coefNames?.join()??'',m.coefficients.map(v=>+v.toPrecision(4)).join(' '),m.warnings,'\n   se',m.se.map(v=>+v.toPrecision(3)).join(' '));
+for(const far of [0,2000,20000,45000]){const e={...d,x:d.x.map(v=>v+far)};show('new '+far,N.survreg(f,e,{dist}));}
+const e={...d,x:d.x.map(v=>v+45000)};show('old 45000',O.survreg(f,e,{dist}));if(seed===233)show('far, init at the truth',T(()=>N.survreg(f,e,{dist,control:{maxiter:200}})));
+const cell={};d.g.forEach((g,i)=>cell[g+d.z[i]]=(cell[g+d.z[i]]??0)+1);console.log(cell)}
+// silent rate for moderately sized models, coefficients finite near
+const out={};for(const f of ['x*z','x*g','x*z*g','x*z+x*g','(x+I(x^2))*z'])for(const st of ['','+strata(s)']){const o=out[f+st]={n:0,silentLow:0,warn:0,nanExtra:0};for(let seed=1;seed<=150;seed++){const r=rng(seed+20000);const n=30+Math.floor(r()*60);const d=data(r,n,{ties:seed%2===0});d.x=d.x.map(v=>Math.round(v*300)/10);const dist=['weibull','lognormal','loglogistic'][seed%3];const a=N.survreg('Surv(time,status)~'+f+st,d,{dist}),b=N.survreg('Surv(time,status)~'+f+st,{...d,x:d.x.map(v=>v+45000)},{dist});if(a.warnings.length||Math.max(...a.se.filter(v=>v))>20)continue;o.n++;if(b.warnings.length){o.warn++;o.w??=[seed,a.loglik[1],b.loglik[1]]}else if(b.loglik[1]<a.loglik[1]-1e-3){o.silentLow++;o.s??=[seed,n,dist,a.loglik[1],b.loglik[1]]}}}console.log(JSON.stringify(out,null,0).replaceAll('},','},\n'));

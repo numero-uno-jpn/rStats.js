@@ -1,0 +1,8 @@
+import * as N from '../lib/new.mjs';import * as O from '../lib/old.mjs';import{gen}from'./gen.mjs';import{rng,norm,brute}from'./lib.mjs';
+const T0=Date.now();const cat={};let worse=0;const run=(L,f,d,o,best,sz)=>{try{const r=L.rq(f,d,o).rho;return r>best+1e-7*Math.max(best,1e-3*sz)?'NOTMIN':'ok'}catch(e){return 'ERR'}};
+for(let s=1;Date.now()-T0<30000;s++){const g=gen(s);if(g.kind===4&&g.sh>2000)continue;const{best}=brute(g.X,g.y,g.w??g.y.map(()=>1),g.tau);if(!isFinite(best))continue;const sz=g.y.reduce((a,b)=>a+Math.abs(b),0);
+for(const m of['br','fn']){const o={tau:g.tau,method:m,...(g.w?{weights:g.w}:{})};const d={x:g.x,y:g.y,z:g.z};const a=run(N,g.f,d,o,best,sz),b=run(O,g.f,d,o,best,sz);
+const k=[m,g.f,'sh'+g.sh,'sc'+g.sc].join(' ');const c=cat[k]??={n:0,newNOT:0,newERR:0,oldNOT:0,oldERR:0,newWorse:0};c.n++;if(a!=='ok')c['new'+a.slice(0,3)]++;if(b!=='ok')c['old'+b.slice(0,3)]++;if(a!=='ok'&&b==='ok'){c.newWorse++;if(worse++<8)console.log('worse',s,m,k,a,'n',g.n,'tau',g.tau,'w',!!g.w,'ys',g.ys,'y0',g.y0,'tied',g.tied)}}}
+for(const k in cat)if(cat[k].newNOT+cat[k].newERR+cat[k].newWorse)console.log(k,JSON.stringify(cat[k]));
+console.log('quadratic in years');
+for(const [a,b] of [[2000,2020],[1990,2020],[2015,2024],[2010,2015]]){const c={};let eg;for(let s=0;s<200;s++){const r=rng(s+99);const x=[],y=[];for(let i=a;i<=b;i++)for(let k=0;k<1+(s%2);k++){x.push(i);y.push(Math.round(10*(3+.2*(i-a)-.01*(i-a)**2+norm(r)))/10)}const tau=[.1,.5,.75][s%3];const{best}=brute(x.map(v=>[1,v-a,(v-a)**2]),y,y.map(()=>1),tau);for(const[l,L]of[['new',N],['old',O]])for(const m of['br','fn']){let k=run(L,'y~x+I(x^2)',{x,y},{tau,method:m},best,1);c[l+m+k]=(c[l+m+k]??0)+1;if(k!='ok'&&l=='new')eg??={x,y,tau,m,k}}}console.log(a,b,c,JSON.stringify(eg))}

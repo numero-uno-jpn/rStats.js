@@ -4529,5 +4529,1439 @@
         "outliers": "0.15"
       }
     }
+  },
+  {
+    "id": "R085",
+    "title": "poisson.test(): the \"expected count1\" of the two-sample test is wrong when r != 1",
+    "package": "R (stats)",
+    "component": "poisson.test() with two counts and r other than 1",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": "2026-12-23",
+      "sent": null,
+      "lastChecked": "2026-12-23",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
+    "entries": [
+      "D0387",
+      "D1657"
+    ],
+    "summary": "poisson.test(x, T, r) with two counts returns n r T1 / (T1 + r T2) as the expected count of the first sample; under the null hypothesis it is n r T1 / (r T1 + T2). They agree only for r = 1 or T1 = T2. The p-value, interval and estimate are right.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-23 by the third review (experiments/review3/htest6.md, H7), from the binomial distribution. Reproduced on 4.6.2 and on R-devel 2026-12-19 r91121 (experiments/fix1492/R085). A web search for an earlier report found none, but its result page quoted two lines of R's source (the parameter and the binomial call), after the right formula had been derived; nothing was taken from them. rStats.js returns the right value from 1.49.2. Before sending: the outside reader's check (R085-chatgpt-precheck.ja.md); the user sends it. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R-devel r91121.",
+    "bugReport": {
+      "title": "poisson.test(): the \"expected count1\" of the two-sample test is wrong when r != 1",
+      "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
+      "body": "For two counts, poisson.test(x, T, r) returns in `parameter` the expected count of the first sample under the null hypothesis. When `r` is not 1 and the two time bases differ, this number is not that expectation. The p-value, the confidence interval and the estimate are right.",
+      "reproduction": {
+        "code": "x <- c(11, 23); T <- c(800, 3011); r <- 2\nt <- poisson.test(x, T, r = r)\nt$parameter\nb <- binom.test(x[1], sum(x), p = r * T[1] / (r * T[1] + T[2]))\nc(poisson.test = t$p.value, binom.test = b$p.value)\nsum(x) * b$null.value\ns <- poisson.test(rev(x), rev(T), r = 1 / r)\nc(p1 = t$p.value, p2 = s$p.value)\nc(t$parameter, s$parameter, sum = unname(t$parameter + s$parameter), total = sum(x))\nR.version.string",
+        "expected": "parameter 11.79787",
+        "script": "experiments/repro/R085.R",
+        "observed": "> x <- c(11, 23); T <- c(800, 3011); r <- 2\n> t <- poisson.test(x, T, r = r)\n> t$parameter\nexpected count1 \n       7.974201 \n> b <- binom.test(x[1], sum(x), p = r * T[1] / (r * T[1] + T[2]))\n> c(poisson.test = t$p.value, binom.test = b$p.value)\npoisson.test   binom.test \n   0.8583869    0.8583869 \n> sum(x) * b$null.value\nprobability of success \n              11.79787 \n> s <- poisson.test(rev(x), rev(T), r = 1 / r)\n> c(p1 = t$p.value, p2 = s$p.value)\n       p1        p2 \n0.8583869 0.8583869 \n> c(t$parameter, s$parameter, sum = unname(t$parameter + s$parameter), total = sum(x))\nexpected count1 expected count1             sum           total \n       7.974201       15.006450       22.980651       34.000000 \n> R.version.string\n[1] \"R version 4.6.2 (2026-10-29)\"",
+        "observedOn": "R version 4.6.2 (2026-10-29); the same numbers in R Under development (unstable) (2026-12-19 r91121)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2), R 4.6.2",
+        "aarch64 Linux, R-devel 2026-12-19 r91121"
+      ],
+      "analysis": "Given the total n = x1 + x2, under the null hypothesis rate1 / rate2 = r the first count is binomial with p = r T1 / (r T1 + T2), so its expectation is n p = 34 * 1600 / 4611 = 11.79787. The p-value uses this p: it equals that of binom.test() above. The returned `parameter` is 7.974201 = n r T1 / (T1 + r T2): r multiplies the other time base in the denominator. A second sign: with the samples exchanged and r replaced by 1/r the test is the same, and the two expected counts must add up to the total; they give 22.98 instead of 34.",
+      "suggestion": "Compute the expected count as n r T1 / (r T1 + T2), the total times the probability already used for the p-value.",
+      "severity": "low",
+      "evidence": [
+        "experiments/repro/R085.R",
+        "experiments/fix1492/R085/out-462.txt",
+        "experiments/fix1492/R085/out-devel.txt"
+      ],
+      "versions": {}
+    }
+  },
+  {
+    "id": "R086",
+    "title": "glm, lm, qr (rank with several nearly equal columns): an exactly dependent column can be kept",
+    "package": "R (stats)",
+    "component": "glm, lm, qr (rank with several nearly equal columns)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J7/j7.R",
+      "experiments/fix1492/J7/j7.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
+    "entries": [
+      "D1670"
+    ],
+    "summary": "glm judges the rank with a QR tolerance 10000 times smaller than lm (1e-11 for 1e-7): with date = 10000 year + 100 month + day beside year, month and day, an exact dependence of whole numbers, 32 of 100 random data sets have full rank and coefficients near 1e13 where lm drops the column.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): no judgement, asked again with the data. glm on R 4.6.2 x86_64 keeps rank 5 where lm has 4; R-devel r91121 aarch64 has 4 for both: version or processor, not known. Second round: the default QR tolerance of glm is min(1e-7, epsilon / 1000) = 1e-11, that of lm 1e-7; with equal tolerances they agree, at 1e-11 the processor decides (x86_64 5, aarch64 4), not the version."
+  },
+  {
+    "id": "R087",
+    "title": "mauchly.test: the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p",
+    "package": "R (stats)",
+    "component": "mauchly.test",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J10/05-mauchly-expansion.txt",
+      "experiments/fix1492/CG9/01-reference-3p.txt",
+      "experiments/fix1492/J10/02-coxme-glmnet.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1697"
+    ],
+    "summary": "the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
+  },
+  {
+    "id": "R088",
+    "title": "prop.test (two groups with p given): the continuity correction is used although it exceeds the difference",
+    "package": "R (stats)",
+    "component": "prop.test (two groups with p given)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J5/01-htest6.R",
+      "experiments/fix1492/J5/01-htest6.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1656"
+    ],
+    "summary": "the continuity correction is used although it exceeds the difference: prop.test(c(5, 10), c(10, 20), p = c(.5, .5)) gives X-squared 0.15 where the help page asks for 0.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
+  },
+  {
+    "id": "R089",
+    "title": "factanal (promax, scores = \"regression\"): the scores leave out the correlations of the rotated factors",
+    "package": "R (stats)",
+    "component": "factanal (promax, scores = \"regression\")",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J8/02-factanal.R",
+      "experiments/fix1492/J8/02-factanal.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
+    "entries": [
+      "D1677"
+    ],
+    "summary": "the scores leave out the correlations of the rotated factors: mean squared error against simulated factors 0.437, with them 0.198.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
+  },
+  {
+    "id": "R090",
+    "title": "predict.HoltWinters (multiplicative, prediction interval): the first psi weight is not 1",
+    "package": "R (stats)",
+    "component": "predict.HoltWinters (multiplicative, prediction interval)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J6/01-ts.R",
+      "experiments/fix1492/J6/01-ts.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
+    "entries": [
+      "D1659"
+    ],
+    "summary": "the first psi weight is not 1: the interval one step ahead is narrower than the one-step errors (AirPassengers half-width 19.75 for 21.79).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
+  },
+  {
+    "id": "R091",
+    "title": "splinefun (method = \"monoH.FC\"): not monotone for the data 0, 13, 15, 15",
+    "package": "R (stats)",
+    "component": "splinefun (method = \"monoH.FC\")",
+    "channel": "r-bugzilla",
+    "url": "https://bugs.r-project.org/show_bug.cgi?id=19344",
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/F2/r-diffs.R",
+      "experiments/fix1492/F2/r-diffs.out"
+    ],
+    "entries": [
+      "D1624"
+    ],
+    "summary": "not monotone for the data 0, 13, 15, 15: 15.032 between the last points.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): known, PR#19344; a new method monoH.FCv2 is in R-devel since 2026-12-14. NOT to be reported again."
+  },
+  {
+    "id": "R092",
+    "title": "optim (method = \"CG\", value and par): the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024",
+    "package": "R (stats)",
+    "component": "optim (method = \"CG\", value and par)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/F2/r-diffs.R",
+      "experiments/fix1492/F2/r-diffs.out",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D0106"
+    ],
+    "summary": "the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
+  },
+  {
+    "id": "R093",
+    "title": "loess (weights, one.delta and two.delta): with unequal weights the deltas are those of the unweighted residual operator, so s and the standard errors are off (1.0447 for 1.0549)",
+    "package": "R (stats)",
+    "component": "loess (weights, one.delta and two.delta)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J7/j7.R",
+      "experiments/fix1492/J7/j7.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1671"
+    ],
+    "summary": "with unequal weights one.delta and two.delta are tr((I-S)(I-S)') and the trace of its square, without the factors W^(1/2) and W^(-1/2) that the residual scale sum(w e^2) needs: 33.878 for 32.549, so s^2 is biased (mean 0.964 for 1 in 400 simulations, expected 0.961).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): our wording was wrong (S does use the weights); asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, the exact path has no such factors; the help calls the weights arbitrary and does not say what they mean for the variance."
+  },
+  {
+    "id": "R094",
+    "title": "loess (family = \"symmetric\" with a gross outlier): a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit",
+    "package": "R (stats)",
+    "component": "loess (family = \"symmetric\" with a gross outlier)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J7/j7b.R",
+      "experiments/fix1492/J7/j7b.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
+    "entries": [
+      "D1672"
+    ],
+    "summary": "a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): probably an error; asked again with a line of slope 2 and two outliers: fitted 0, 0, 0 for 2, 4, 6. Reproduced on R 4.6.2 and R-devel r91121. Second round: 0 is no documented rule; R warns (\"all data on boundary of neighborhood. make span bigger\"), so the report must not say silently."
+  },
+  {
+    "id": "R095",
+    "title": "fligner.test, quade.test (ties): ranks of computed deviations and ranges are split by rounding",
+    "package": "R (stats)",
+    "component": "fligner.test, quade.test (ties)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J5/01-htest6.R",
+      "experiments/fix1492/J5/01-htest6.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1650"
+    ],
+    "summary": "ranks of computed deviations and ranges are split by rounding: 3.31562 for whole numbers, 3.50597 for the same data / 10; there is no digits.rank as in wilcox.test.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
+  },
+  {
+    "id": "R096",
+    "title": "quade.test (all values tied): a table in which every block is tied gives p 9.9e-08 instead of no test",
+    "package": "R (stats)",
+    "component": "quade.test (all values tied)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/B/01-ranks.R",
+      "experiments/fix1492/B/01-ranks.out",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1596"
+    ],
+    "summary": "a table in which every block is tied gives p 9.9e-08 instead of no test.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
+  },
+  {
+    "id": "R097",
+    "title": "quantile (types 1 to 3): the fuzz is absolute",
+    "package": "R (stats)",
+    "component": "quantile (types 1 to 3)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro.R",
+      "experiments/fix1492/r-reports-repro.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt",
+      "experiments/fix1492/r-reports-check14b.R",
+      "experiments/fix1492/r-reports-check14b.txt"
+    ],
+    "entries": [
+      "D1680"
+    ],
+    "summary": "types 1 and 2: an n p that exceeds a whole number by one unit in the last place counts as beyond it: quantile(1:100, 0.07, type = 1) is 8 for 7, also with fuzz = 1e-12; wrong at k = 7, 14, 28, 55, 56 of k/100, type 3 right.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): said to be repaired in R 4.5.0 (PR#15811, PR#17683), but R 4.6.2 and R-devel r91121 still give 8; asked again. Second round: the reader withdrew \"repaired\": the fuzz does not enter the comparison that decides whether n p exceeds the whole number."
+  },
+  {
+    "id": "R098",
+    "title": "predict.lm, predict.glm (non-estimable predictions): the check is absolute",
+    "package": "R (stats)",
+    "component": "predict.lm, predict.glm (non-estimable predictions)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro.R",
+      "experiments/fix1492/r-reports-repro.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1700"
+    ],
+    "summary": "the check is relative to the norm of the row of the design, which mixes the intercept with covariates in their units: no warning for a covariate near 1e-9, a warning for the same data in units up to 1e-6; the same prediction.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): the check is relative to the norm of the row, not absolute; asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, not invariant to the unit of one column."
+  },
+  {
+    "id": "R099",
+    "title": "psmirnov (missing z): a missing value gives a number (0.2)",
+    "package": "R (stats)",
+    "component": "psmirnov (missing z)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J7/j7c.R",
+      "experiments/fix1492/J7/j7c.txt",
+      "experiments/fix1492/r-reports-check14.R",
+      "experiments/fix1492/r-reports-check14-462.txt",
+      "experiments/fix1492/r-reports-check14-devel.txt"
+    ],
+    "entries": [
+      "D1676"
+    ],
+    "summary": "a missing value gives a number (0.2).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
+  },
+  {
+    "id": "R100",
+    "title": "summary.survfit (se(rmean) of a robust curve): the standard error of the restricted mean is not robust",
+    "package": "survival",
+    "component": "summary.survfit (se(rmean) of a robust curve)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro.R",
+      "experiments/fix1492/r-reports-repro.txt"
+    ],
+    "entries": [
+      "D1696"
+    ],
+    "summary": "the standard error of the restricted mean is not robust: weights times 100 make it 10 times smaller (2.0778, 0.2078) while std.err of the curve is unchanged.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed; no repair in the news up to 3.8-15."
+  },
+  {
+    "id": "R101",
+    "title": "survfit (stype 1 with ctype 2, robust: std.err and logse): std.err is on the survival scale while logse is TRUE",
+    "package": "survival",
+    "component": "survfit (stype 1 with ctype 2, robust: std.err and logse)",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-check15d.R",
+      "experiments/fix1492/r-reports-check15d.txt"
+    ],
+    "entries": [
+      "D0633"
+    ],
+    "summary": "std.err is on the survival scale while logse is TRUE.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the file registered before was of another matter; run again: robust, stype 1, ctype 2 returns the standard error on the scale of S with logse TRUE, and summary multiplies by S again (0.0331 for 0.1641 at the last time, lower limit 0.146 for 0.041). Fourth round (issue 15, the reader read the source): repaired in survival 3.8-14 according to its news."
+  },
+  {
+    "id": "R102",
+    "title": "manyOneUTest (sign of the statistic), pageTest (continuity correction): manyOneUTest",
+    "package": "PMCMRplus",
+    "component": "manyOneUTest (sign of the statistic), pageTest (continuity correction)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/B/01-ranks.R",
+      "experiments/fix1492/B/01-ranks.out"
+    ],
+    "entries": [
+      "D1596"
+    ],
+    "summary": "manyOneUTest: groups larger than the control get a negative z, so \"greater\" gives p 0.999; pageTest: the correction goes the same way for both directions (z 1.423 for L = 65 and -1.739 for its mirror image L = 55).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): both confirmed; no repair found."
+  },
+  {
+    "id": "R103",
+    "title": "dunnettTest (two-sided p): p is twice the one-sided probability, not that of the largest |T|",
+    "package": "PMCMRplus",
+    "component": "dunnettTest (two-sided p)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/I/dunnett.R",
+      "experiments/fix1492/I/dunnett.out"
+    ],
+    "entries": [
+      "D1628"
+    ],
+    "summary": "p is twice the one-sided probability, not that of the largest |T|: 0.8387 for 0.7772 (multcomp).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed, still so in 1.9.13: twice the one-sided probability of the largest t."
+  },
+  {
+    "id": "R104",
+    "title": "shirleyWilliamsTest (two-sided permutation test): only the upward statistic is used",
+    "package": "PMCMRplus",
+    "component": "shirleyWilliamsTest (two-sided permutation test)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J5/02-packages.R",
+      "experiments/fix1492/J5/02-packages.txt",
+      "experiments/fix1492/r-reports-check15c.R",
+      "experiments/fix1492/r-reports-check15c.txt"
+    ],
+    "entries": [
+      "D1658"
+    ],
+    "summary": "only the upward statistic is used: p 0.0705 for x and 0.7628 for -x.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the result says two.sided and changes a one-sided request to it, yet p of the highest dose is 0.001 for x and 0.0995 for -x."
+  },
+  {
+    "id": "R105",
+    "title": "roc.test (method = \"venkatraman\") with ties: tied values are ranked in the order of the rows, so the test depends on that order; size at 5 % up to 35.5 % (paired) and 24.5 % (unpaired)",
+    "package": "pROC",
+    "component": "roc.test (method = \"venkatraman\") with ties",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J4/06-venkatraman-size.txt",
+      "experiments/fix1492/r-reports-check15b.R",
+      "experiments/fix1492/r-reports-check15b.txt"
+    ],
+    "entries": [
+      "D1645"
+    ],
+    "summary": "with ties the test depends on whether the rows of the controls or of the cases come first (ties.method \"first\"): one paired data set gives p 0.122, 0.072 and 0.888; size at 5 % with the controls first 29 of 100 (paired) and 19 of 100 (unpaired).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader (issue 15): first is the documented default for ties. Run on pROC 1.19.1: the order within a class does not matter, that of the classes does; asked for an option or a warning in the documentation."
+  },
+  {
+    "id": "R106",
+    "title": "smd intervals of Glass's delta (nct, goulet): the interval can miss the estimate",
+    "package": "TOSTER",
+    "component": "smd intervals of Glass's delta (nct, goulet)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J5/02-packages.R",
+      "experiments/fix1492/J5/02-packages.txt",
+      "experiments/fix1492/J5/03-glass-coverage.txt"
+    ],
+    "entries": [
+      "D1655"
+    ],
+    "summary": "the interval can miss the estimate: 0.99925 with [0.3724, 0.5212]; coverage 74 % for 90 %.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: the factor from the noncentral t back to the effect lacks the ratio of the standard deviations."
+  },
+  {
+    "id": "R107",
+    "title": "pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits): gives 0 where the probability is 0.94378",
+    "package": "mvtnorm",
+    "component": "pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits)",
+    "channel": "email",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J7/j7c.R",
+      "experiments/fix1492/J7/j7c.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
+    ],
+    "entries": [
+      "D1623"
+    ],
+    "summary": "gives 0 where the probability is 0.94378.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): not a fault as described: the rounded matrix is indefinite and the result carries error 1 and \"Covariance matrix not positive semidefinite\"."
+  },
+  {
+    "id": "R108",
+    "title": "qcc (type \"np\", newdata of another size): the calibration centre 6 is used for groups whose centre is 12",
+    "package": "qcc",
+    "component": "qcc (type \"np\", newdata of another size)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J9/04-qcc-np.R",
+      "experiments/fix1492/J9/04-qcc-np.txt"
+    ],
+    "entries": [
+      "D1679"
+    ],
+    "summary": "the calibration centre 6 is used for groups whose centre is 12: false violating runs.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: the centre of the calibration is kept and p is estimated again from old and new groups together."
+  },
+  {
+    "id": "R109",
+    "title": "process.capability (Cpm interval): the degrees of freedom lack a square",
+    "package": "qcc",
+    "component": "process.capability (Cpm interval)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro.R",
+      "experiments/fix1492/r-reports-repro.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
+    ],
+    "entries": [
+      "D1678"
+    ],
+    "summary": "the degrees of freedom lack a square: a 95 % interval covers 100 % at a distance of 2 sd from the target.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): the interval is reproduced exactly with 55.56 degrees of freedom, n (1 + d^2) / (1 + 2 d^2); with the square it is 277.8. The reader confirms the missing square. Fourth round (issue 15, the reader read the source): confirmed."
+  },
+  {
+    "id": "R110",
+    "title": "terasvirta.test, white.test (type \"F\"): the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df",
+    "package": "tseries",
+    "component": "terasvirta.test, white.test (type \"F\")",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J6/02-tools.R",
+      "experiments/fix1492/J6/02-tools.txt"
+    ],
+    "entries": [
+      "D1665"
+    ],
+    "summary": "the residual degrees of freedom are n - lag - df instead of n - 2 lag - 1 - df.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): only terasvirta.test was run: df2 11 for 8 at n 20, lag 2. Fourth round (issue 15, the reader read the source): confirmed: only the nonlinear terms are taken off the rows left after the lag."
+  },
+  {
+    "id": "R111",
+    "title": "mjca (lambda = \"indicator\" with supcol): the coordinates of supplementary categories are multiplied by the singular value once too often",
+    "package": "ca",
+    "component": "mjca (lambda = \"indicator\" with supcol)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J6/03-mv.R",
+      "experiments/fix1492/J6/03-mv.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
+    ],
+    "entries": [
+      "D1668"
+    ],
+    "summary": "the coordinates of supplementary categories are multiplied by the singular value once too often: a supplementary twin of an active category is elsewhere.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): a supplementary copy of an active column has the same standard coordinates and principal coordinates times the singular value once more. Fourth round (issue 15, the reader read the source): confirmed: the squared singular value takes the place of the singular value."
+  },
+  {
+    "id": "R112",
+    "title": "predict.naiveBayes (densities that underflow): an underflowing density is replaced by 0.001, more than the density in nearer classes",
+    "package": "e1071",
+    "component": "predict.naiveBayes (densities that underflow)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J6/03-mv.R",
+      "experiments/fix1492/J6/03-mv.txt",
+      "experiments/fix1492/r-reports-check15c.R",
+      "experiments/fix1492/r-reports-check15c.txt",
+      "experiments/fix1492/r-reports-check15f.R",
+      "experiments/fix1492/r-reports-check15f.txt"
+    ],
+    "entries": [
+      "D1666"
+    ],
+    "summary": "an underflowing density is replaced by 0.001, more than the density in nearer classes: the class farther away is predicted.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): at x = 5 the log densities are -14.7 (a) and -1644 (b), b is predicted with 0.9996; whether the manual describes the replacement is asked. Fourth round (issue 15, the reader read the source): the manual describes the replacement of probabilities within eps by threshold: a suggestion, not a fault."
+  },
+  {
+    "id": "R113",
+    "title": "Ckmeans.1d.dp (weights of 0 and the choice of k): values of weight 0 count in the choice",
+    "package": "Ckmeans.1d.dp",
+    "component": "Ckmeans.1d.dp (weights of 0 and the choice of k)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J6/05-more.R",
+      "experiments/fix1492/J6/05-more.txt"
+    ],
+    "entries": [
+      "D1667"
+    ],
+    "summary": "values of weight 0 count in the choice: 5 clusters where the data without them give 1.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): supported: points of weight 0 stay candidates."
+  },
+  {
+    "id": "R114",
+    "title": "classIntervals (style \"fixed\"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values",
+    "package": "classInt",
+    "component": "classIntervals (style \"fixed\")",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J6/03-mv.R",
+      "experiments/fix1492/J6/03-mv.txt"
+    ],
+    "entries": [
+      "D1636"
+    ],
+    "summary": "fixedBreaks are thrown away when the default number of classes reaches the number of distinct values.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): R warns that n equals the number of different values, but the given breaks are lost."
+  },
+  {
+    "id": "R115",
+    "title": "clm (scale covariate far from 0): stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000)",
+    "package": "ordinal",
+    "component": "clm (scale covariate far from 0)",
+    "channel": "email",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J4/05-ordinal2.R",
+      "experiments/fix1492/J4/05-ordinal2.txt",
+      "experiments/fix1492/J4/04-ordinal.R",
+      "experiments/fix1492/J4/04-ordinal.txt"
+    ],
+    "entries": [
+      "D1640"
+    ],
+    "summary": "stops at log-likelihood -320.875 where the maximum is -318.613 (z + 2000).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): R warns that the fit did not converge (gradient 969, iteration limit), so it does not fail silently."
+  },
+  {
+    "id": "R116",
+    "title": "clm (nominal covariate) and clmm (random slope), origin of a covariate: the thresholds are judged at the value 0 only (\"fit is invalid\" for z - 50); clmm fails to converge at t + 200",
+    "package": "ordinal",
+    "component": "clm (nominal covariate) and clmm (random slope), origin of a covariate",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J4/05-ordinal2.R",
+      "experiments/fix1492/J4/05-ordinal2.txt",
+      "experiments/fix1492/r-reports-check15f.R",
+      "experiments/fix1492/r-reports-check15f.txt"
+    ],
+    "entries": [
+      "D1641"
+    ],
+    "summary": "the thresholds are judged at the value 0 only (\"fit is invalid\" for z - 50); clmm fails to converge at t + 200.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the thresholds are judged where the covariate is 0, outside the data after a shift; over the data the smallest step is 0.926 as before (own run)."
+  },
+  {
+    "id": "R117",
+    "title": "isSingular (units of a random slope): theta is compared with 1e-4 in the units of the data",
+    "package": "lme4",
+    "component": "isSingular (units of a random slope)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J3/04-singular-units2.R",
+      "experiments/fix1492/J3/04-singular-units2.txt"
+    ],
+    "entries": [
+      "D0544"
+    ],
+    "summary": "theta is compared with 1e-4 in the units of the data: TRUE for x in a unit 1e5 times larger, FALSE for the same fit.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: an absolute tolerance on parameters with units; the tolerance is documented, the dependence on units is not."
+  },
+  {
+    "id": "R118",
+    "title": "glmer (rows of weight 0): sigma, BIC and nobs count them",
+    "package": "lme4",
+    "component": "glmer (rows of weight 0)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J3/02-glmer-weight0-gamma.R",
+      "experiments/fix1492/J3/02-glmer-weight0-gamma.txt"
+    ],
+    "entries": [
+      "D1643"
+    ],
+    "summary": "sigma, BIC and nobs count them: sigma 0.30926, without the rows 0.34757.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the count of rows of weight 0 is confirmed; whether it is wrong depends on the meaning of the weights."
+  },
+  {
+    "id": "R119",
+    "title": "anova, contest (joint F of coefficients in very different units): a degree of freedom is lost",
+    "package": "lmerTest",
+    "component": "anova, contest (joint F of coefficients in very different units)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J3/03-lmertest.R",
+      "experiments/fix1492/J3/03-lmertest.txt"
+    ],
+    "entries": [
+      "D1644"
+    ],
+    "summary": "a degree of freedom is lost: NumDF 1 for units of 1 and 50000, 2 (F 54.497) when rescaled.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: a relative tolerance on eigenvalues that change with the units."
+  },
+  {
+    "id": "R120",
+    "title": "anova.geeglm (std.err \"jack\", \"j1s\", \"fij\"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own",
+    "package": "geepack",
+    "component": "anova.geeglm (std.err \"jack\", \"j1s\", \"fij\")",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J4/02-rlm-gee-glm.R",
+      "experiments/fix1492/J4/02-rlm-gee-glm.txt"
+    ],
+    "entries": [
+      "D1648"
+    ],
+    "summary": "anova(fit) uses the san.se covariance, anova(a, b) the fit's own: two answers for one test.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: the sequential test always uses the robust covariance."
+  },
+  {
+    "id": "R121",
+    "title": "rlm (wt.method = \"inv\", weights of 0): residuals of rows of weight 0 enter the scale as 0",
+    "package": "MASS",
+    "component": "rlm (wt.method = \"inv\", weights of 0)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J4/02-rlm-gee-glm.R",
+      "experiments/fix1492/J4/03-rlm-weight0.R",
+      "experiments/fix1492/J4/03-rlm-weight0.txt"
+    ],
+    "entries": [
+      "D1647"
+    ],
+    "summary": "residuals of rows of weight 0 enter the scale as 0: s 0.2116 for 0.4116.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): confirmed: rows of weight 0 enter the median absolute deviation as residuals 0."
+  },
+  {
+    "id": "R122",
+    "title": "rma (ML, REML with two maxima): the maximum next to the start is returned",
+    "package": "metafor",
+    "component": "rma (ML, REML with two maxima)",
+    "channel": "github",
+    "url": null,
+    "status": "withdrawn",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J10/03-metafor.R",
+      "experiments/fix1492/J10/03-metafor.txt"
+    ],
+    "entries": [
+      "D1687"
+    ],
+    "summary": "the maximum next to the start is returned: tau2 0 with log-likelihood -4.459 where 0.0593 has -1.131.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): a documented limit of the starting value (tau2.init)."
+  },
+  {
+    "id": "R123",
+    "title": "rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns",
+    "package": "metafor",
+    "component": "rma (intercept = FALSE, equal estimates); predict (dropped moderators)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J10/03-metafor.R",
+      "experiments/fix1492/J10/03-metafor.txt",
+      "experiments/fix1492/r-reports-check15g.R",
+      "experiments/fix1492/r-reports-check15g.txt",
+      "experiments/w147/w3/21-rema-shift.R"
+    ],
+    "entries": [
+      "D1518",
+      "D1690",
+      "D1691"
+    ],
+    "summary": "without an intercept QE is not the weighted residual sum of squares: 5.1386 for 1.7376 with one moderator, 0 for 2.8286 with equal estimates; right only when the columns span a constant. tau2 (DL, REML, ML, PM, SJ) is affected as well: both are those of yi - mean(yi).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the reader called QE 0 right; own run: without an intercept QE is not the weighted residual sum of squares on ordinary data either, unless the columns span a constant. The newmods part is documented and dropped. The same fault was recorded for rStats.js 1.47.0 (experiments/w147/w3/21-rema-shift): QE and tau2 do not change when a constant is added to yi."
+  },
+  {
+    "id": "R124",
+    "title": "sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale",
+    "package": "interactions",
+    "component": "sim_slopes (weighted fit)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/C3/02-simslopes-weighted.R",
+      "experiments/fix1492/C3/02-simslopes-weighted.txt",
+      "experiments/fix1492/r-reports-check15e.R",
+      "experiments/fix1492/r-reports-check15e.txt"
+    ],
+    "entries": [
+      "D1612"
+    ],
+    "summary": "the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Third round (issue 15): weights times 0.05, 1 and 10 give 0.7755, 0.7110 and 0.7083 for the mean + 1 sd. Fourth round (issue 15, the reader read the source): confirmed; related, not the same: issue 74 of interactions."
+  },
+  {
+    "id": "R125",
+    "title": "mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit",
+    "package": "mcr",
+    "component": "mcreg (Passing-Bablok, decimals)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J8/01-mcr.R",
+      "experiments/fix1492/J8/01-mcr.txt"
+    ],
+    "entries": [
+      "D1681"
+    ],
+    "summary": "slopes are compared exactly, so the slope and its interval change with the unit.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written."
+  },
+  {
+    "id": "R126",
+    "title": "read_excel (escapes in formula text, quotes in a sheet name of range): \"a_x000D_b\" is left in the text of a formula; the range \"'John''s'!A1",
+    "package": "readxl",
+    "component": "read_excel (escapes in formula text, quotes in a sheet name of range)",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/J9/02-readxl.R",
+      "experiments/fix1492/J9/02-readxl.txt",
+      "experiments/fix1492/J9/03-readxl.R",
+      "experiments/fix1492/J9/03-readxl.txt"
+    ],
+    "entries": [
+      "D1685"
+    ],
+    "summary": "the range \"'John''s'!A1:A3\" is an error for a sheet called John's.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Fourth round (issue 15, the reader read the source): the escapes are repaired in the development version; the quoted sheet name remains."
+  },
+  {
+    "id": "R127",
+    "title": "pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level",
+    "package": "pwr",
+    "component": "pwr.r.test (one-sided, sig.level above 0.5)",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro.R",
+      "experiments/fix1492/r-reports-repro.txt",
+      "experiments/fix1492/r-reports-check15a.R",
+      "experiments/fix1492/r-reports-check15a.txt"
+    ],
+    "entries": [
+      "D1606"
+    ],
+    "summary": "power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader (issue 15): confirmed, the sign of the critical correlation is lost above 0.5. pwr 1.3.0: 0.6 gives the power of 0.4, 0.9 that of 0.1."
+  },
+  {
+    "id": "R128",
+    "title": "wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data",
+    "package": "R (stats)",
+    "component": "wilcox.test (conf.int = TRUE, normal approximation)",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-23",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/fix1492/r-reports-repro2.R",
+      "experiments/fix1492/r-reports-repro2.txt",
+      "experiments/fix1492/r-reports-check14c.R",
+      "experiments/fix1492/r-reports-check14c-a.txt",
+      "experiments/fix1492/r-reports-check14c-b.txt",
+      "experiments/fix1492/r-reports-check14c-c.txt"
+    ],
+    "entries": [
+      "D1651"
+    ],
+    "summary": "tol.root is absolute (1e-4): for two samples of 10 the interval is [-14, -1]; the same data times 1e-6 give the whole range, [-24, 12] in that unit, with the estimate 12 for -7.5, without a warning. The p-value is right.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
   }
 ]

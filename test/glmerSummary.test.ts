@@ -144,7 +144,7 @@ describe("glmerSummary", () => {
       expect(() => glmerSummary(fit, { "use.hessian": false } as never)).toThrow(new Error("glmerSummary: argument 'use.hessian' is not supported"));
       expect(() => glmerSummary(fit, { useHessian: false } as never)).toThrow(new Error("glmerSummary: argument 'useHessian' is not supported"));
       expect(() => glmerSummary(fit, { digits: 3 } as never)).toThrow(RangeError);
-      expect(() => glmerSummary(fit, null as never)).toThrow(TypeError);
+      expect(glmerSummary(fit, null as never)).toEqual(glmerSummary(fit)); // 1.49.2: null is no options
       expect(glmerSummary(fit, {}).names).toEqual(fit.fixefNames);
     });
 

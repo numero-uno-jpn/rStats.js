@@ -1750,7 +1750,7 @@ const BETA_T_F: Entry[] = [
     },
   },
   {
-    where: "distributions/f.ts:237, :245, :246",
+    where: "distributions/f.ts:238, :246, :247",
     fns: "qf",
     condition:
       "upper tail whose leading term overflows, confirmed by pf at the largest double; lower tail and n < 1 with pf(largest " +
@@ -2024,7 +2024,7 @@ const NBETA: Entry[] = [
     point: "-",
   },
   {
-    where: "distributions/nbeta.ts:682, :917",
+    where: "distributions/nbeta.ts:682, :919",
     anchors: ["relativeSpread(a, b, ncp) < 1e-10", "relativeSpread(m / 2, n / 2, ncp) < 1e-10"],
     fns: "qbeta, qf with ncp",
     skip: "as distributions/nchisq.ts:677 (the quantile of a spread below 1e-10, by a search over the doubles)",
@@ -2358,7 +2358,7 @@ const INTERNAL: Entry[] = [
     point: "-",
   },
   {
-    where: "internal/invert.ts:134",
+    where: "internal/invert.ts:146",
     fns: "every continuous q* on a positive support",
     condition: "|log x| <= 2",
     methods: "Newton polish in x | none",
@@ -3511,7 +3511,7 @@ const BETA_F_ENDS: Entry[] = [
     cases: () => [pair("qbeta(p, 3, 0.5, upper)", (p) => qbeta(p, 3, 0.5, { lowerTail: false }), around(pbeta(2 ** -55, 0.5, 3)))],
   },
   {
-    where: "distributions/f.ts:229",
+    where: "distributions/f.ts:230",
     fns: "qf",
     condition: "n > 1e20 (m + 2 |log p| + 1e3)² (p the smaller tail)",
     methods: "the search on pf | the quantile of χ²_m / m",
@@ -3531,7 +3531,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/nbeta.ts:837, :838",
+    where: "distributions/nbeta.ts:839, :840",
     fns: "qf (with ncp)",
     condition: "the Chernoff bound on log P[F <= MAX] (log P[F >= 2^-1074]) below the target, or below -log 2 for the other tail",
     methods: "the distribution function at the ends, and the search | Infinity (0)",
@@ -3558,7 +3558,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/nbeta.ts:846",
+    where: "distributions/nbeta.ts:848",
     fns: "qf (with ncp)",
     condition: "n > 1e40 (|log p| + 1) and n > 1e20 (m + 2 |log p| + 1e3 + 4 sqrt((m + λ)(|log p| + 1)))",
     methods: "the search on pf | the quantile of the noncentral χ² limit, divided by m",
@@ -3572,7 +3572,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "distributions/nbeta.ts:864, :884; internal/invert.ts:93",
+    where: "distributions/nbeta.ts:866, :886; internal/invert.ts:93",
     fns: "qf (with ncp)",
     condition: "n > 1e15 with m in [1e-10, 1e15]",
     methods:
@@ -3641,7 +3641,7 @@ const BETA_F_ENDS: Entry[] = [
     ],
   },
   {
-    where: "internal/invert.ts:142",
+    where: "internal/invert.ts:154",
     fns: "every continuous quantile (the polishing in x)",
     condition: "f/F finite",
     methods: "r F/f | the step relative to x, x r F/(x f)",
@@ -4077,7 +4077,7 @@ const EXTREME: Entry[] = [
       "q above about 1e8",
   },
   {
-    where: "distributions/tukey.ts:169, :177, :954; internal/discrete.ts:70, :97; internal/invert.ts:150",
+    where: "distributions/tukey.ts:169, :177, :954; internal/discrete.ts:70, :97; internal/invert.ts:162",
     anchors: ["p.error <= noise", "count >= MAX_PIECES", "i < 200", "Number.EPSILON", "good === Infinity", "Math.abs(r) > 1e-9"],
     fns: "ptukey, qtukey, qpois, qbinom, qnbinom, every continuous quantile",
     condition:
@@ -4728,7 +4728,7 @@ const SUBNORMAL_PARTS: Entry[] = [
     },
   },
   {
-    where: "distributions/nbeta.ts:909",
+    where: "distributions/nbeta.ts:911",
     anchors: ["!central && inCentralRange(n)"],
     fns: "qf with ncp",
     skip: "the starting value of the search (the df1 = Inf limit out of the mixture's range), not the answer",

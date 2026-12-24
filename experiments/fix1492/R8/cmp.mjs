@@ -1,0 +1,11 @@
+// cmp.mjs s0 s1 extra formulas: new, mid and the bundle, each judged by the review's own dense criterion at the variances of the fit
+import {rng,data} from "../r26/mixed/gen.mjs";import {model} from "../r26/mixed/ind.mjs";import {prep} from "./struct.mjs";console.warn=()=>{};
+const [s0,s1,ex,F]=process.argv.slice(2);const L={new:await import("../r26/lib/new.mjs"),mid:await import("../r26/lib/mid.mjs"),r8:await import("./"+(process.env.LIB||"fin")+".mjs")};const extra=JSON.parse(ex),FF=F.split(";");const t0=Date.now();let n=0,s,gap=0;const by={},T={new:0,mid:0,r8:0};const cnt={new:0,mid:0,r8:0};
+for(s=+s0;s<+s1&&Date.now()-t0<110000;s++){const f=FF[s%FF.length];const R=rng(s);const d=data(R,extra);const REML=R.u()<.6,w=R.u()<.25?d.w:undefined,off=R.u()<.2?d.o:undefined;if(d.y.length>90)continue;
+ const y=off?d.y.map((v,i)=>v-off[i]):d.y;const fix=f.split("~")[1].split("(")[0];const col={x:d.x,z:d.z,fb:d.f.map(v=>+(v==="b")),fc:d.f.map(v=>+(v==="c"))};const names=/\bf\b/.test(fix)?["fb","fc"]:/z/.test(fix)?["x","z"]:/x/.test(fix)?["x"]:[];const X=y.map((_,i)=>[1,...names.map(k=>col[k][i])]);
+ const o={REML,...(w?{weights:w}:{}),...(off?{offset:off}:{})};const v={},lib={};for(const k in L){const t=performance.now();try{const m=L[k].lmer(f,d,o);T[k]+=performance.now()-t;lib[k]=REML?m.REMLcrit:m.deviance;
+  const terms=m.varCorr.map(c=>({codes:c.group.split(":").reduce((a,g)=>a.map((q,i)=>q+"|"+d[g][i]),y.map(()=>"")),M:y.map((_,i)=>c.columns.map(q=>q==="(Intercept)"?1:col[q][i]))}));
+  const S=m.varCorr.map(c=>c.sd.map((a,i)=>c.sd.map((b,j)=>a*b===0?0:a*b*(i===j?1:c.corr[i][j]))));v[k]=model(X,y,terms,w,REML)(S,m.sigma**2);if(Number.isFinite(v[k]))gap=Math.max(gap,Math.abs(v[k]-lib[k]));else v[k]=lib[k]}catch(e){T[k]+=performance.now()-t;v[k]=Infinity}}
+ if(Math.min(v.new,v.mid,v.r8)===Infinity)continue;n++;const b=Math.min(v.new,v.mid,v.r8);let bad=0;for(const k in v)if(v[k]>b+1e-3){cnt[k]++;bad=1;(by[f]??={new:0,mid:0,r8:0})[k]++}
+ if(v.r8>b+1e-3||Number.isFinite(v.r8)!==Number.isFinite(v.new))console.log("WORSE",s,f,d.y.length,JSON.stringify(v))}
+console.log(n,"last",s,"above the lowest",JSON.stringify(cnt),"own - lib at most",gap.toExponential(1),"ms",JSON.stringify(T),JSON.stringify(by));

@@ -918,6 +918,12 @@
       ],
       "examples": [
         "```ts\npowerPropTest({ n: 50, p1: 0.5, p2: 0.75 }).power;   // 0.7401659013313878\n```"
+      ],
+      "returns": [
+        "See {@link PowerPropTestResult}. An unknown proportion is the one between 0 and `p2` (for `p1`) or between\n`p1` and 1 (for `p2`) where there is one, and lies in [0, 1] always; one on the other side of the known proportion\ncomes with R's warning (R gives it for `p2` above 1 only, and has an error for `p1` with `p2` = 0 and `p2` with `p1` = 1)."
+      ],
+      "throws": [
+        "RangeError if no proportion in [0, 1] has the power asked for (R returns one below 0 or above 1, for `p1`\nabove 1 without a warning), or for an invalid option."
       ]
     },
     "provenance": {
@@ -927,6 +933,11 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-q13-other.test.ts",
+      "test/fix1492-q17-power.test.ts",
+      "test/fix1492-q2-numeric.test.ts",
+      "test/fix1492-q9-other.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-Bpower.test.ts",
       "test/guide15.test.ts",
       "test/issue311.test.ts",

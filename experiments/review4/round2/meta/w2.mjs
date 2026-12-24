@@ -1,0 +1,6 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';import{gls}from'./util.mjs';
+const LF=[0];for(let i=1;i<200;i++)LF.push(LF[i-1]+Math.log(i));const ch=(n,k)=>LF[n]-LF[k]-LF[n-k];
+const mle=(a,c,n)=>{const t=a+c,lo=Math.max(0,t-n),hi=Math.min(n,t);const mo=th=>{let s=0,m=0,q=0;for(let j=lo;j<=hi;j++){const w=Math.exp(ch(n,j)+ch(n,t-j)+(j-a)*th);s+=w;m+=w*j;q+=w*j*j}m/=s;return[m,q/s-m*m]};let l=-20,h=20;for(let i=0;i<200;i++){const x=(l+h)/2;mo(x)[0]<a?l=x:h=x}return[l,mo(l)[1]]};
+for(const[ai,ci,yr,ni]of[[[10,8,7,2,0],[9,11,11,0,2],[1998,1998,1998,2000,2016],3],[[12,7,8,2,2],[6,5,5,0,0],[2019,2019,2019,2008,2005],3]]){const nn=ai.map(()=>20);
+const e=ai.slice(0,ni).map((a,i)=>mle(a,ci[i],20)),W=e.reduce((s,x)=>s+x[1],0),mu=e.reduce((s,x)=>s+x[0]*x[1],0)/W;console.log('own weighted residual SS',e.reduce((s,x)=>s+x[1]*(x[0]-mu)**2,0));
+for(const method of['EE','ML'])for(const[nm,L]of[['new',N],['mid',M],['old',O]])for(const s of[0,1990,2000,yr[0]])try{const f=L.rmaGlmm({measure:'OR',model:'CM.EL',method,ai,n1i:nn,ci,n2i:nn,mods:yr.map(a=>a-s)});console.log(method,nm,'year -',s,f['QE.Wld'],f['QEp.Wld'],'beta',f.beta,'df',f['QE.df']??f.QEdf)}catch(e){console.log(method,nm,s,e.message)}}

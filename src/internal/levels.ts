@@ -119,6 +119,25 @@ export class LevelsError extends RangeError {
 
 const isMissingValue = (v: unknown): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
 
+const FITTED = new WeakSet<object>();
+
+/**
+ * Marks a list of levels that a fit made from the values of a column, to be passed back as the `levels` of its
+ * prediction: `""` is then the level it was at the fit, not a missing value (which it is in levels given by a caller)
+ */
+export function fittedLevels(levels: readonly string[]): string[] {
+  const out = [...levels];
+  FITTED.add(out);
+  return out;
+}
+
+/** fittedLevels for each factor of a fit */
+export const fittedLevelsOf = (levels: Readonly<Record<string, readonly string[]>>): Record<string, string[]> =>
+  Object.fromEntries(Object.entries(levels).map(([name, lv]) => [name, fittedLevels(lv)]));
+
+/** Whether `""` is a missing value beside these levels: beside levels a caller gave */
+export const emptyIsMissingIn = (levels: object | undefined): boolean => levels !== undefined && !FITTED.has(levels);
+
 /**
  * The text by which a value is matched against the levels (R's as.character): a boolean "TRUE" / "FALSE", a number
  * as R writes it (levelText), a string as it is; `null` for a missing value (null, undefined, NaN, and "" when

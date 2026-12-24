@@ -88,7 +88,7 @@
                 "type": "numeric-vector",
                 "required": false,
                 "tsType": "readonly number[]",
-                "description": "Prediction-interval confidence levels, expressed as percentages. Default [80, 95].",
+                "description": "Prediction-interval confidence levels in percent (levels all inside (0, 1) are read as fractions, as forecast does; below 0 or above 99.99 is an error). Default [80, 95].",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -910,6 +910,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
+      "test/fix1492-counts.test.ts",
       "test/forecastFromArimaStats.test.ts",
       "test/forecastSimple.test.ts",
       "test/formatB2146-stage1.test.ts",

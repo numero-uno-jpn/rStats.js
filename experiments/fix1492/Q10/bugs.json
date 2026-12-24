@@ -1,0 +1,6 @@
+[
+{"item": "LA1", "severity": "high", "area": "smoothing", "en": "loess (1.49.2 before release): fitted values at the end of a group of points before a wide gap were those of a lower degree (29.46 for 31.4 on an exact line), and jumped with the width of the gap."},
+{"item": "LA2", "severity": "medium", "area": "smoothing", "en": "predictLoess at an observed x that differs from the others by rounding (0.1 + 0.2 and 0.3) gave NaN."},
+{"item": "LA3", "severity": "medium", "area": "timeseries", "en": "arima's residuals and forecastArima's sigma2 with d + D of 3 or more and an AR root near 1 held the prior of the past levels: sigma2 up to 6.8 times too large."},
+{"item": "LA5", "severity": "low", "area": "smoothing", "en": "loess of degree 2 with nearly collinear predictors was up to 1 from the least squares fit."}
+]

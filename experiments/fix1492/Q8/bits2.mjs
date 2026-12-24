@@ -1,0 +1,7 @@
+// rmaGlmm (CM.EL) and rma, rmaMv with moderators: two builds to the bit. node bits2.mjs new before seconds
+import*as R from"./ref.mjs";const L=[];for(const p of process.argv.slice(2,4)){const m=await import(p);m.setWarningHandler?.(()=>{});L.push(m)}
+const T0=Date.now(),c={},run=(k,f)=>{const r=L.map(m=>{try{const z=f(m);return JSON.stringify([z.beta,z.se,z.tau2,z["fit.stats"],z["QE.Wld"],z.QE,z.QM])}catch(e){return e.message}});const q=c[k]??={n:0,same:0};q.n++;if(r[0]===r[1])q.same++};
+for(let s=1;Date.now()-T0<+process.argv[4]*1000;s++){const r=R.rng(s*4409),k=6+Math.floor(r()*8),ai=[],n1i=[],ci=[],n2i=[],x=[],g=[];for(let i=0;i<k;i++){n1i.push(20+Math.floor(r()*60));n2i.push(i===2&&s%3===0?0:20+Math.floor(r()*60));ai.push(R.binom(r,n1i[i],.1+.3*r()));ci.push(R.binom(r,n2i[i],.2));x.push(Math.floor(r()*20));g.push("g"+i%2)}
+ const o={measure:"OR",model:"CM.EL",ai,n1i,ci,n2i};run("CM.EL",m=>m.rmaGlmm(o));run("CM.EL x + g, x 0 to 19",m=>m.rmaGlmm({...o,mods:"~ x + g",data:{x,g}}));run("CM.EL age 50 to 69",m=>m.rmaGlmm({...o,mods:x.map(z=>[z+50])}));run("CM.EL year",m=>m.rmaGlmm({...o,mods:x.map(z=>[z+2000])}));
+ const y=x.map(()=>R.norm(r)),v=x.map(()=>.05+.2*r()),w=x.map(()=>R.norm(r));for(const[n,f]of[["x",z=>[z]],["x, x^2",z=>[z,z*z]],["year, ^2, ^3",z=>[z+2000,(z+2000)**2,(z+2000)**3]],["x, w, x + w",(z,i)=>[z,w[i],z+w[i]]]]){const mods=x.map(f);run("rma "+n,m=>m.rma(y,v,{mods}));run("rmaMv "+n,m=>m.rmaMv(y,v,{mods,random:"~ 1 | g",data:{g}}))}}
+console.log(c);process.exit(0)

@@ -214,7 +214,7 @@
     ]
   },
   "semantics": {
-    "summary": "The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it\nis DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with\n`setSeed`) or Obuchowski's binormal variance (pROC's binormal fit and Obuchowski and McClish's equation 4, which\nleaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs\nfrom {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;\nmeant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC\nObuchowski's variance is\nscaled by the correction (pROC returns the uncorrected one).",
+    "summary": "The variance of the (partial) area under a ROC curve. Equivalent to `pROC::var()` in R. For a `roc` object it\nis DeLong's (the default for a full AUC), the bootstrap's (the default for a partial AUC; R's random stream with\n`setSeed`) or Obuchowski's binormal variance (the binormal fit of the curve and Obuchowski and McClish's equation 4, which\nleaves out the covariance of A and B to make planned sample sizes conservative, as pROC does; so it differs\nfrom {@link covRoc} of the curve with itself, larger for a full AUC, and for a partial AUC sometimes smaller;\nmeant for sample size and power; partial areas on the specificity axis only). For a corrected partial AUC\nObuchowski's variance is\nscaled by the correction (pROC returns the uncorrected one).",
     "details": [
       "Without a partial AUC, the default method is DeLong; with options.partialAuc, the default is the bootstrap.",
       "The Obuchowski method uses the binormal variance and omits the covariance of A and B, as pROC does; for a full AUC it is larger than the covariance of the curve with itself.",
@@ -564,6 +564,9 @@
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-roc.test.ts",
+      "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-p7-tests.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/guide06.test.ts",
       "test/tests128.test.ts",

@@ -1,0 +1,218 @@
+[
+ {
+  "item": "stage2.descriptive.F1",
+  "severity": "high",
+  "area": "qcc",
+  "en": "d2(25) and d3(50) were NaN: charts of groups of 25 had no limits."
+ },
+ {
+  "item": "stage2.descriptive.F2",
+  "severity": "high",
+  "area": "qcc",
+  "en": "ocCurves dropped a count on a limit."
+ },
+ {
+  "item": "unverified.F1",
+  "severity": "medium",
+  "area": "qcc",
+  "en": "shewhartRules ignored a one-element center."
+ },
+ {
+  "item": "stage2.descriptive.F3",
+  "severity": "medium",
+  "area": "qcc",
+  "en": "mqcc scored newdata of another group size with the data's."
+ },
+ {
+  "item": "stage2.descriptive.F4",
+  "severity": "medium",
+  "area": "qcc",
+  "en": "qccOverdispersionTest accepted counts above size."
+ },
+ {
+  "item": "stage2.descriptive.F6",
+  "severity": "low",
+  "area": "qcc",
+  "en": "medianChart made a group of null labels."
+ },
+ {
+  "item": "review2.descriptive.D3",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "lowess: one infinite y made every value NaN."
+ },
+ {
+  "item": "review2.descriptive.S2",
+  "severity": "low",
+  "area": "descriptive",
+  "en": "ppoints of a one-element array."
+ },
+ {
+  "item": "review2.dist-1.1",
+  "severity": "high",
+  "area": "mvt",
+  "en": "qmvnorm/qmvt wrong for small variances."
+ },
+ {
+  "item": "review2.dist-1.2",
+  "severity": "high",
+  "area": "mvt",
+  "en": "pmvt NaN or 0 at df < 1."
+ },
+ {
+  "item": "review2.dist-1.3",
+  "severity": "high",
+  "area": "birthday",
+  "en": "pbirthday/qbirthday wrong with many classes."
+ },
+ {
+  "item": "stage2.dist-1.F2",
+  "severity": "high",
+  "area": "mvt",
+  "en": "Equicorrelated Dunnett integral wrong at large finite df (emmeans)."
+ },
+ {
+  "item": "review2.dist-1.4",
+  "severity": "medium",
+  "area": "mvt",
+  "en": "Indefinite matrices accepted."
+ },
+ {
+  "item": "review2.dist-1.5",
+  "severity": "medium",
+  "area": "mvt",
+  "en": "qmvt beyond 2^60."
+ },
+ {
+  "item": "review2.dist-1.6",
+  "severity": "medium",
+  "area": "mvt",
+  "en": "pmvt lattice wrong at small df."
+ },
+ {
+  "item": "review2.dist-1.7",
+  "severity": "medium",
+  "area": "mvt",
+  "en": "pmvt wrong at df >= 1e16."
+ },
+ {
+  "item": "review2.dist-1.8",
+  "severity": "low",
+  "area": "mvt",
+  "en": "Symmetry test too strict beside 0."
+ },
+ {
+  "item": "stage2.dist-1.F6",
+  "severity": "medium",
+  "area": "nbeta",
+  "en": "Noncentral pbeta/pf wrong for a shape near 1e15."
+ },
+ {
+  "item": "stage2.dist-1.F7",
+  "severity": "low",
+  "area": "mvt",
+  "en": "Tiny Dunnett p values wrong."
+ },
+ {
+  "item": "stage2.dist-1.F8",
+  "severity": "low",
+  "area": "birthday",
+  "en": "Small exact probabilities were noise."
+ },
+ {
+  "item": "review2.dist-2.F1",
+  "severity": "medium",
+  "area": "f",
+  "en": "pf/qf wrong for df1 >= 1e35."
+ },
+ {
+  "item": "review2.dist-2.F2",
+  "severity": "medium",
+  "area": "summary",
+  "en": "kumar moments NaN/Infinity."
+ },
+ {
+  "item": "review2.dist-2.F3",
+  "severity": "low",
+  "area": "f",
+  "en": "qf returned 1 for tiny df1 and huge df2."
+ },
+ {
+  "item": "stage2.random-smoothing.S1",
+  "severity": "high",
+  "area": "smoothing",
+  "en": "loess symmetric returned a zero fit."
+ },
+ {
+  "item": "stage2.random-smoothing.S2",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "predictLoess returned 0 for too few columns."
+ },
+ {
+  "item": "stage2.random-smoothing.S3",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "loess fit without observations was 0."
+ },
+ {
+  "item": "stage2.random-smoothing.S4",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "smoothSpline wrong for y near 1e+-160."
+ },
+ {
+  "item": "stage2.random-smoothing.S5",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "tukeySmooth underflow."
+ },
+ {
+  "item": "stage2.random-smoothing.S6",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "runmed Infinity with NaN."
+ },
+ {
+  "item": "stage2.random-smoothing.S7",
+  "severity": "medium",
+  "area": "random",
+  "en": "Noncentral rt/rf/rbeta vector parameters."
+ },
+ {
+  "item": "review2.random-smoothing.F3",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "loess direct far extrapolation."
+ },
+ {
+  "item": "review2.random-smoothing.F4",
+  "severity": "medium",
+  "area": "random",
+  "en": "rpareto a/b documentation swapped."
+ },
+ {
+  "item": "review2.random-smoothing.F5",
+  "severity": "medium",
+  "area": "smoothing",
+  "en": "loess weights not checked."
+ },
+ {
+  "item": "review2.random-smoothing.F6",
+  "severity": "low",
+  "area": "smoothing",
+  "en": "loess wrong for x near 1e+-80."
+ },
+ {
+  "item": "review2.random.recursion",
+  "severity": "high",
+  "area": "random",
+  "en": "r functions recursed without end on a non-number parameter."
+ },
+ {
+  "item": "review2.random-smoothing.P",
+  "severity": "low",
+  "area": "smoothing",
+  "en": "pprPredict accepted rows of another width."
+ }
+]

@@ -7,7 +7,8 @@
 // for these models (they fit the model in their own steps; experiments/optim131-log.md 5, Decisions 11 of
 // oracle/optim131-behaviour.md). Exact (noise-free) data are fitted, where R's starting routines fail (D0532).
 // generated: na-normalize.mjs (import)
-import { naNumber, naNumbers } from "../internal/missing.js";
+import { isName, nameSource } from "./formulaExpr.js";
+import { naNumber, naNumbers, naVectorized } from "../internal/missing.js";
 import { nls } from "./nls.js";
 import type { DataFrame } from "./modelFrame.js";
 
@@ -52,7 +53,7 @@ function logisticParts(t: number): { s: number; s1s: number } {
  * @category Regression
  */
 export function SSlogis(input: number | readonly number[], Asym: number, xmid: number, scal: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Asym = naNumber(Asym); // generated: na-normalize.mjs
   xmid = naNumber(xmid); // generated: na-normalize.mjs
   scal = naNumber(scal); // generated: na-normalize.mjs
@@ -84,7 +85,7 @@ export function SSlogis(input: number | readonly number[], Asym: number, xmid: n
  * @category Regression
  */
 export function SSfpl(input: number | readonly number[], A: number, B: number, xmid: number, scal: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   A = naNumber(A); // generated: na-normalize.mjs
   B = naNumber(B); // generated: na-normalize.mjs
   xmid = naNumber(xmid); // generated: na-normalize.mjs
@@ -113,7 +114,7 @@ export function SSfpl(input: number | readonly number[], A: number, B: number, x
  * @category Regression
  */
 export function SSmicmen(input: number | readonly number[], Vm: number, K: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Vm = naNumber(Vm); // generated: na-normalize.mjs
   K = naNumber(K); // generated: na-normalize.mjs
   const x = vec(input);
@@ -141,7 +142,7 @@ export function SSmicmen(input: number | readonly number[], Vm: number, K: numbe
  * @category Regression
  */
 export function SSasymp(input: number | readonly number[], Asym: number, R0: number, lrc: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Asym = naNumber(Asym); // generated: na-normalize.mjs
   R0 = naNumber(R0); // generated: na-normalize.mjs
   lrc = naNumber(lrc); // generated: na-normalize.mjs
@@ -172,7 +173,7 @@ export function SSasymp(input: number | readonly number[], Asym: number, R0: num
  * @category Regression
  */
 export function SSasympOff(input: number | readonly number[], Asym: number, lrc: number, c0: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Asym = naNumber(Asym); // generated: na-normalize.mjs
   lrc = naNumber(lrc); // generated: na-normalize.mjs
   c0 = naNumber(c0); // generated: na-normalize.mjs
@@ -201,7 +202,7 @@ export function SSasympOff(input: number | readonly number[], Asym: number, lrc:
  * @category Regression
  */
 export function SSasympOrig(input: number | readonly number[], Asym: number, lrc: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Asym = naNumber(Asym); // generated: na-normalize.mjs
   lrc = naNumber(lrc); // generated: na-normalize.mjs
   const x = vec(input), k = Math.exp(lrc);
@@ -232,7 +233,7 @@ export function SSasympOrig(input: number | readonly number[], Asym: number, lrc
  * @category Regression
  */
 export function SSbiexp(input: number | readonly number[], A1: number, lrc1: number, A2: number, lrc2: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   A1 = naNumber(A1); // generated: na-normalize.mjs
   lrc1 = naNumber(lrc1); // generated: na-normalize.mjs
   A2 = naNumber(A2); // generated: na-normalize.mjs
@@ -265,8 +266,8 @@ export function SSbiexp(input: number | readonly number[], A1: number, lrc1: num
  * @category Regression
  */
 export function SSfol(Dose: number | readonly number[], input: number | readonly number[], lKe: number, lKa: number, lCl: number): SelfStartValue {
-  Dose = naNumbers(naNumber(Dose)); // generated: na-normalize.mjs
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  Dose = naVectorized(Dose); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   lKe = naNumber(lKe); // generated: na-normalize.mjs
   lKa = naNumber(lKa); // generated: na-normalize.mjs
   lCl = naNumber(lCl); // generated: na-normalize.mjs
@@ -301,7 +302,7 @@ export function SSfol(Dose: number | readonly number[], input: number | readonly
  * @category Regression
  */
 export function SSgompertz(input: number | readonly number[], Asym: number, b2: number, b3: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Asym = naNumber(Asym); // generated: na-normalize.mjs
   b2 = naNumber(b2); // generated: na-normalize.mjs
   b3 = naNumber(b3); // generated: na-normalize.mjs
@@ -334,7 +335,7 @@ export function SSgompertz(input: number | readonly number[], Asym: number, b2: 
  * @category Regression
  */
 export function SSweibull(input: number | readonly number[], Asym: number, Drop: number, lrc: number, pwr: number): SelfStartValue {
-  input = naNumbers(naNumber(input)); // generated: na-normalize.mjs
+  input = naVectorized(input); // generated: na-normalize.mjs
   Asym = naNumber(Asym); // generated: na-normalize.mjs
   Drop = naNumber(Drop); // generated: na-normalize.mjs
   lrc = naNumber(lrc); // generated: na-normalize.mjs
@@ -374,7 +375,7 @@ export function getInitial(formula: string, data: DataFrame): Record<string, num
   if (!/\bSS[A-Za-z]+\s*\(/.test(formula)) throw new RangeError("getInitial: the formula needs a self-starting model (SSlogis, SSmicmen, ...)");
   // a constant response: the shape of the curve is not identified (R's SSlogis stops: "0 (non-NA) cases"; the fit
   // here returned an arbitrary midpoint, -674); an error (design rule 1; 1.34.0, experiments/check134-X3b-log.md)
-  const lhs = /^\s*([A-Za-z.][A-Za-z0-9._]*)\s*~/.exec(formula)?.[1];
+  const lhs = new RegExp(String.raw`^\s*(${nameSource})\s*~`, "u").exec(formula)?.[1];
   const yv = lhs === undefined ? undefined : (data[lhs] as readonly unknown[] | undefined);
   if (yv !== undefined && yv.length > 1 && yv.every((v) => v === yv[0])) throw new RangeError("getInitial: the response is constant: the parameters of the curve are not identified");
   const scaled = unitScale(formula, data);
@@ -393,15 +394,14 @@ export function getInitial(formula: string, data: DataFrame): Record<string, num
  * R's own starting routines handle such scales). undefined for any other formula (fitted as given).
  */
 function unitScale(formula: string, data: DataFrame): { data: DataFrame; back: (p: Record<string, number>) => Record<string, number> } | undefined {
-  const m = /^\s*([A-Za-z.][A-Za-z0-9._]*)\s*~\s*(SS[A-Za-z]+)\s*\(([^()]*)\)\s*$/.exec(formula);
+  const m = new RegExp(String.raw`^\s*(${nameSource})\s*~\s*(SS[A-Za-z]+)\s*\(([^()]*)\)\s*$`, "u").exec(formula);
   if (m === null) return undefined;
   const [, yName, model, argText] = m;
   const args = argText!.split(",").map((a) => a.trim());
   const nInputs = model === "SSfol" ? 2 : 1;
   const xName = args[nInputs - 1]!;
   const names = args.slice(nInputs);
-  const name = /^[A-Za-z.][A-Za-z0-9._]*$/;
-  if (!args.every((a) => name.test(a)) || !(yName! in data) || !(xName in data)) return undefined;
+    if (!args.every((a) => isName(a)) || !(yName! in data) || !(xName in data)) return undefined;
   // null is a missing value, as NaN (experiments/debug144-log.md null)
   const col = (c: string): number[] => Array.from(naNumbers(data[c]) as ArrayLike<number>, Number);
   const power = (v: number[]): number => {

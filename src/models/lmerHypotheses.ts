@@ -17,12 +17,13 @@
 // contrasts and levels) as lmer does (src/models/mixedStructure.ts), aliased columns of X dropped.
 
 import { zapsmall } from "../internal/fround.js";
-import { ginv } from "../linalg/kappa.js";
-import { qr, qrResid } from "../linalg/qr.js";
+import { columnBasis } from "./mixedBasis.js";
+import { qr, qrCoef, qrResid } from "../linalg/qr.js";
 import { parseFormula, splitBarTerms, termsOf, type FormulaNode } from "./formula.js";
-import type { DataFrame, FrameVariable } from "./modelFrame.js";
+import { presentLevels, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import { design, type DesignContrast } from "./modelMatrix.js";
 import type { LevelsOption } from "../internal/levels.js";
+import { fittedLevels } from "../internal/levels.js";
 
 /** A term of the fixed-effects formula. */
 export interface FixedEffectsTerm {
@@ -66,6 +67,8 @@ export interface FixedEffectsDescriptionOptions {
   contrasts?: Record<string, DesignContrast>;
   /** The order of the levels of a factor. */
   levels?: LevelsOption;
+  /** The rows of the data (0-based) that count: those in the fit with a positive weight (default: all) */
+  counted?: ReadonlySet<number>;
 }
 
 /** The hypothesis matrix of one term. */
@@ -103,23 +106,35 @@ export function fixedEffectsDescription(formula: string, data: DataFrame, option
   const parsed = parseFormula(formula, false, true);
   if (parsed.response === undefined) throw new TypeError("the formula has no response");
   if (typeof data !== "object" || data === null) throw new TypeError("data must be an object of columns");
-  const { fixed } = splitBarTerms(parsed.rhs);
+  const { fixed, bars } = splitBarTerms(parsed.rhs);
   const fixedRhs = fixed ?? ONE;
   // as lmer (src/models/mixedStructure.ts): the formula without the random-effects terms, on the model frame of the
   // whole formula
   const extraVariables = termsOf(parsed, Object.keys(data), fixedRhs).variables;
   const contrastOptions = options.contrasts === undefined ? {} : { contrasts: options.contrasts };
+  // (and the calls of the random-effects terms, (log(x) | g))
+  const extraCallsRhs = bars.flatMap((bar) => [bar.lhs, bar.group]).reduce<FormulaNode | undefined>((l, r) => (l === undefined ? r : { type: "binary", op: "+", left: l, right: r }), undefined);
   const d = design(
     { response: parsed.response, rhs: fixedRhs },
     data,
-    { ...(options.levels === undefined ? {} : { levels: options.levels }), dropUnusedLevels: true, ...contrastOptions, extraVariables },
+    { ...(extraCallsRhs === undefined ? {} : { extraCallsRhs }), ...(options.levels === undefined ? {} : { levels: options.levels }), dropUnusedLevels: true, ...contrastOptions, extraVariables },
     fixedRhs,
   );
   const { terms, frame } = d;
+  const { counted } = options;
+  const chosen = counted === undefined ? undefined : frame.rows.flatMap((row, i) => (counted.has(row) ? [i] : []));
+  const at = chosen?.length === frame.rows.length ? undefined : chosen;
+  const x = at === undefined ? d.x : at.map((i) => d.x[i]!);
+  const frameOf = (v: FrameVariable): FrameVariable => {
+    if (at === undefined) return v;
+    if (v.kind === "numeric") return { ...v, values: at.map((i) => v.values[i]!) };
+    if (v.kind === "matrix") return { ...v, columns: v.columns.map((c) => at.map((i) => c[i]!)) };
+    return { kind: "factor", ...presentLevels({ levels: v.levels, codes: at.map((i) => v.codes[i]!) }) };
+  };
 
   let keep = d.colNames.map((_, j) => j);
   if (keep.length > 0) {
-    const decomposition = qr(d.x);
+    const decomposition = qr(x);
     const aliased = new Set(decomposition.pivot.slice(decomposition.rank));
     keep = keep.filter((j) => !aliased.has(j));
   }
@@ -130,12 +145,12 @@ export function fixedEffectsDescription(formula: string, data: DataFrame, option
     if (frame.variables[v]!.kind === "factor") contrasts[name] = options.contrasts?.[name] ?? "contr.treatment";
   }
   return {
-    x: d.x.map((row) => keep.map((j) => row[j]!)),
+    x: x.map((row) => keep.map((j) => row[j]!)),
     colNames: keep.map((j) => d.colNames[j]!),
     assign: keep.map((j) => d.assign[j]!),
     intercept: terms.intercept,
     terms: terms.terms.map((t, k) => ({ label: terms.termLabels[k]!, variables: t.map((v) => terms.variables[v]!), codes: t.map((v) => terms.factors[v]![k]!) })),
-    variables: variables.map(({ name, v }) => ({ name, frame: frame.variables[v]! })),
+    variables: variables.map(({ name, v }) => ({ name, frame: frameOf(frame.variables[v]!) })),
     contrasts,
   };
 }
@@ -252,11 +267,30 @@ function hypothesis(term: string, m: readonly (readonly number[])[], rows: reado
   return { term, rows: rows.map((i) => rowNames[i]!), columns: [...columns], values: rows.map((i) => [...m[i]!]) };
 }
 
+/** A pivot of the Doolittle factorisation below this: the factor is taken from the columns themselves */
+const SMALL_PIVOT = 1e-4;
+
+/**
+ * The transposed Doolittle factor of X'X. The columns of X are linearly independent (aliased ones are dropped), so no
+ * pivot is truly 0, but that of a covariate after the intercept is (sd / mean)^2 on the scaled matrix, 5e-7 for a year:
+ * it was taken for 0, and the type I test of the year became its test adjusted for the later terms. With such pivots the
+ * factor is R of X = Q R with its rows divided by the diagonal, whose condition is not squared.
+ */
+function transposedFactor(x: readonly (readonly number[])[], p: number): number[][] {
+  const { L, U } = doolittle(crossprod(x, p));
+  const s = Array.from({ length: p }, (_, j) => x.reduce((sum, row) => sum + row[j]! ** 2, 0));
+  if (U.every((row, j) => row[j]! >= SMALL_PIVOT * s[j]!)) return transpose(L, p);
+  const basis = columnBasis(x);
+  if (basis === undefined) return transpose(L, p);
+  const norms = Array.from({ length: p }, (_, j) => Math.sqrt(basis.r.reduce((sum, row) => sum + row[j]! ** 2, 0)));
+  return basis.r.map((row, i) => row.map((v, j) => (Math.abs(v) < 1e-10 * norms[j]! ? 0 : v / basis.r[i]![i]!)));
+}
+
 /** Type I: the rows of the transposed Doolittle factor of X'X, by term */
 function typeI(desc: FixedEffectsDescription): TermHypothesis[] {
   const p = desc.colNames.length;
   if (p === 0 || (p === 1 && desc.intercept)) return [];
-  const Lt = p === 1 ? [[1]] : transpose(doolittle(crossprod(desc.x, p)).L, p);
+  const Lt = p === 1 ? [[1]] : transposedFactor(desc.x, p);
   return desc.terms.map((t, k) => hypothesis(t.label, Lt, termColumns(desc.assign, k), desc.colNames, desc.colNames));
 }
 
@@ -273,7 +307,7 @@ function typeII(desc: FixedEffectsDescription): TermHypothesis[] {
     const related = [k, ...containing[k]!].flatMap((term) => termColumns(desc.assign, term));
     const relatedSet = new Set(related);
     const order = [...desc.colNames.map((_, j) => j).filter((j) => !relatedSet.has(j)), ...related];
-    const Lt = transpose(doolittle(crossprod(columnsOf(desc.x, order), p)).L, p);
+    const Lt = transposedFactor(columnsOf(desc.x, order), p);
     const mine = new Set(cols);
     const positions = order.flatMap((j, pos) => (mine.has(j) ? [pos] : []));
     const values = positions.map((pos) => {
@@ -290,14 +324,16 @@ function typeII(desc: FixedEffectsDescription): TermHypothesis[] {
  * matrix with every level of each factor (the first variable varying fastest, numeric variables multiplying), and
  * the "Missing cells" message for its columns that are all 0.
  */
-export function fullDummyMatrix(desc: FixedEffectsDescription): { x: number[][]; colNames: string[]; messages: string[] } {
+export function fullDummyMatrix(desc: FixedEffectsDescription): { x: number[][]; colNames: string[]; assign: number[]; messages: string[] } {
   const n = desc.x.length;
   const frameOf = new Map(desc.variables.map((v) => [v.name, v.frame]));
   const columns: number[][] = [];
   const colNames: string[] = [];
+  const assign: number[] = [];
   if (desc.intercept) {
     columns.push(new Array<number>(n).fill(1));
     colNames.push("(Intercept)");
+    assign.push(0);
   }
   const partsOf = (name: string): { name: string; values: number[] }[] => {
     const fv = frameOf.get(name)!;
@@ -305,7 +341,7 @@ export function fullDummyMatrix(desc: FixedEffectsDescription): { x: number[][];
     if (fv.kind === "matrix") return fv.colNames.map((cn, j) => ({ name: name + cn, values: fv.columns[j]! }));
     return fv.levels.map((level, l) => ({ name: name + level, values: fv.codes.map((c) => (c === l ? 1 : 0)) }));
   };
-  for (const t of desc.terms) {
+  desc.terms.forEach((t, k) => {
     let cur = partsOf(t.variables[0]!);
     for (const v of t.variables.slice(1)) {
       const next: typeof cur = [];
@@ -315,11 +351,12 @@ export function fullDummyMatrix(desc: FixedEffectsDescription): { x: number[][];
     for (const c of cur) {
       columns.push(c.values);
       colNames.push(c.name);
+      assign.push(k + 1);
     }
-  }
+  });
   const empty = colNames.filter((_, j) => columns[j]!.every((v) => v === 0));
   const messages = empty.length > 0 ? [`Missing cells for: ${empty.join(", ")}.  \nInterpret type III hypotheses with care.`] : [];
-  return { x: Array.from({ length: n }, (_, i) => columns.map((c) => c[i]!)), colNames, messages };
+  return { x: Array.from({ length: n }, (_, i) => columns.map((c) => c[i]!)), colNames, assign, messages };
 }
 
 /**
@@ -335,7 +372,7 @@ export function treatmentModelMatrix(desc: FixedEffectsDescription): { x: number
     else if (frame.kind === "matrix") matrices[name] = { cols: frame.columns, names: frame.colNames };
     else {
       data[name] = frame.codes.map((c) => frame.levels[c]!);
-      levels[name] = frame.levels;
+      levels[name] = fittedLevels(frame.levels);
     }
   }
   const sum = (nodes: FormulaNode[]): FormulaNode | undefined => nodes.reduce<FormulaNode | undefined>((l, r) => (l === undefined ? r : { type: "binary", op: "+", left: l, right: r }), undefined);
@@ -353,16 +390,41 @@ export function treatmentModelMatrix(desc: FixedEffectsDescription): { x: number
 }
 
 const ROW_ZERO = 1e-8;
+/** The largest entry up to which the coefficients of the full-dummy matrix are rounded as lmerTest rounds them */
+const ROUNDED_UP_TO = 10;
+
+/**
+ * zapsmall() of a matrix of coefficients (rows: columns of rdX, columns: columns of X_t). zapsmall rounds to 7 digits of
+ * the largest entry, which is of the size of a covariate where that is constant in one level of a factor (its interaction
+ * column is then a multiple of the level's): with a time in seconds the entries of 1 became 0 and the rows of the table
+ * NaN. Beyond {@link ROUNDED_UP_TO} the entries that are small in units of their columns are set to 0 and the others kept
+ */
+function zapCoefficients(m: readonly (readonly number[])[], rowSizes: readonly number[], columnSizes: readonly number[]): number[][] {
+  if (m.every((row) => row.every((v) => !(Math.abs(v) > ROUNDED_UP_TO)))) return zapsmall(m);
+  return m.map((row, i) => row.map((v, j) => (Math.abs(v) * columnSizes[j]! <= 1e-7 * rowSizes[i]! ? 0 : v)));
+}
+
+/** The largest absolute value of each column (1 for a column of zeros) */
+const columnSizes = (x: readonly (readonly number[])[], p: number): number[] =>
+  Array.from({ length: p }, (_, j) => x.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0) || 1);
 
 /** Type III (and its messages) */
 function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
   const treatment = Object.values(desc.contrasts).every((c) => c === "contr.treatment");
   const xt = treatment ? { x: desc.x, colNames: desc.colNames, assign: desc.assign } : treatmentModelMatrix(desc);
   const rd = fullDummyMatrix(desc);
-  const gInverse = ginv(xt.x);
+  // X_t has full column rank, so its generalised inverse times B is the least-squares solution of X_t C = B. It is
+  // taken from the QR decomposition: ginv()'s cut-off of the small singular values dropped a column of X_t for a
+  // covariate whose mean is large for its spread (dates as serial numbers), and the F of the table was wrong
+  const decomposed = qr(xt.x, { tol: 0 });
+  const solve = (b: number[][]): number[][] => qrCoef(decomposed, b);
   // rows: the columns of rdX; columns: the columns of X_t
-  const L0 = zapsmall(transpose(multiply(gInverse, rd.x, rd.colNames.length), rd.colNames.length));
+  const rowSizes = columnSizes(rd.x, rd.colNames.length), sizes = columnSizes(xt.x, xt.colNames.length);
+  const L0 = zapCoefficients(transpose(solve(rd.x), rd.colNames.length), rowSizes, sizes);
   const containing = containingTerms(desc);
+  const numeric = new Set(desc.variables.filter((v) => v.frame.kind !== "factor").map((v) => v.name));
+  /** The covariates of each term */
+  const signature = desc.terms.map((t) => t.variables.filter((v) => numeric.has(v)).sort().join("\u0000"));
   const byOrder = desc.terms.map((t, k) => ({ k, order: t.variables.length })).sort((a, b) => b.order - a.order || a.k - b.k);
   for (const { k } of byOrder) {
     if (containing[k]!.length === 0) continue;
@@ -370,17 +432,34 @@ function typeIII(desc: FixedEffectsDescription): LmerHypotheses {
     if (cols.length === 0) continue;
     const others = containing[k]!.flatMap((term) => termColumns(xt.assign, term));
     let block = columnsOf(L0, cols);
-    if (others.length > 0) block = qrResid(qr(columnsOf(L0, others)), block);
-    const zapped = zapsmall(block);
+    if (others.length > 0) {
+      const beside = columnsOf(L0, others);
+      // A covariate that is constant in a level of a factor makes rows of its own terms (x:fb = 1.5 fb) enter columns
+      // of factors only. Their entries are of the size of x, so that the projection over all the rows, as lmerTest's,
+      // depends on its unit (the F of h in y ~ x * f * h: 0.099 for x / 1000, 0.00005 for x, 0.0061 for 8 x;
+      // experiments/fix1492/P8/02-lmertest-type3-unit.txt). The coefficients of the projection are then taken from the rows of
+      // terms with the covariates of the term itself, which is lmerTest's result in the limit of a small unit
+      const own = signature[k]!;
+      const mine = rd.assign.map((a) => (a === 0 ? "" : signature[a - 1]!) === own);
+      const mixed = mine.some((is, i) => !is && [...block[i]!, ...beside[i]!].some((v) => v !== 0));
+      if (!mixed) block = qrResid(qr(beside), block);
+      else {
+        const pick = (m: readonly number[][]): number[][] => m.map((row, i) => (mine[i] ? row : row.map(() => 0)));
+        const b = qrCoef(qr(pick(beside)), pick(block));
+        block = block.map((row, i) => row.map((v, c) => beside[i]!.reduce((sum, e, j) => (Number.isNaN(b[j]![c]!) ? sum : sum - e * b[j]![c]!), v)));
+      }
+    }
+    const zapped = zapCoefficients(block, rowSizes, cols.map((j) => sizes[j]!));
     L0.forEach((row, i) => cols.forEach((j, c) => (row[j] = zapped[i]![c]!)));
   }
-  const rowOf = new Map(rd.colNames.map((name, i) => [name, i]));
-  const L1 = xt.colNames.map((name) => {
-    const i = rowOf.get(name);
+  // (by the term too: the level "2" of a factor G and a covariate G2 have the same name)
+  const rowOf = new Map(rd.colNames.map((name, i) => [`${rd.assign[i]!} ${name}`, i]));
+  const L1 = xt.colNames.map((name, j) => {
+    const i = rowOf.get(`${xt.assign[j]!} ${name}`);
     if (i === undefined) throw new Error(`lmerHypotheses: the column '${name}' of the model matrix is not a column of the full-dummy matrix`);
     return L0[i]!;
   });
-  const mapping = treatment ? undefined : zapsmall(multiply(gInverse, desc.x, desc.colNames.length));
+  const mapping = treatment ? undefined : zapsmall(solve(desc.x));
   const hypotheses = desc.terms.map((t, k): TermHypothesis => {
     const cols = termColumns(xt.assign, k).filter((j) => L1.reduce((s, row) => s + Math.abs(row[j]!), 0) > ROW_ZERO);
     const values = cols.map((j) => L1.map((row) => row[j]!));

@@ -35,8 +35,10 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
           });
         }
         if (a.kind !== "coords") setSeed(num(a.seed as string));
-        if (a.kind === "se") return ciSe(r, x as number[] | undefined, common);
-        if (a.kind === "sp") return ciSp(r, x as number[] | undefined, common);
+        // (R's default is seq(0, 1, 0.1), i * 0.1: given here. rStats.js's default is the decimals 0, 0.1, ..., 1 since 1.49.2)
+        const seq = Array.from({ length: 11 }, (_, i) => i * 0.1);
+        if (a.kind === "se") return ciSe(r, (x as number[] | undefined) ?? seq, common);
+        if (a.kind === "sp") return ciSp(r, (x as number[] | undefined) ?? seq, common);
         if (a.kind === "th") {
           return ciThresholds(r, x as string | number[] | undefined, {
             ...common,
@@ -58,6 +60,16 @@ describe("ci.se, ci.sp, ci.thresholds and coords' input against pROC", () => {
       if (e.error !== undefined) {
         expect(run).toThrow();
         return;
+      }
+      // recorded difference (1.49.2, review htest-3 F3): a Poisson or geometric density on pROC's n points, between the
+      // integers, where its probabilities are 0; here the points are the integers
+      if (a.kind === "smooth" && (a.density === "poisson" || a.density === "geometric")) {
+        const n = num(a.n as string), data = [...r.controls, ...r.cases];
+        if (n !== Math.max(...data) - Math.min(...data) + 1) {
+          const t = run() as { auc: number };
+          expect(Math.abs(t.auc - num(e.auc as string))).toBeGreaterThan(1e-3);
+          return;
+        }
       }
       // (R's fit of a constant sample gives NaN, rStats.js stops)
       if (a.kind === "smooth" && nums(e.se).some(Number.isNaN)) {

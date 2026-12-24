@@ -1,0 +1,9 @@
+import{N,O,U,G,T,f6,seed}from'./h.mjs';
+seed(71);let W={},n=40;
+for(let i=0;i<120;i++){const d=Array.from({length:n},(_,t)=>7*t+Math.floor(3*U())),z=d.map(()=>G()),x2=d.map((v,t)=>1000+t+.001*G());let l=0;const y=d.map((v,t)=>{l=.5*l+G();return 10+.02*v+.8*z[t]+l}).map(v=>U()<.05?NaN:v);const c=[1,1e-6,1e6,2**300][i%4];
+ for(const method of['ML','CSS','CSS-ML'])for(const fx of[0,1,2]){const F=fx==0?undefined:fx==1?[NaN,NaN,NaN,.8*c]:[NaN,NaN,.02*c,NaN];const o={order:[1,0,0],method,...(F?{fixed:F}:{})};const run=(o2,off)=>T(()=>N.arima(y.map(v=>v*c),{...o,...o2,xreg:[d.map(v=>v+off),z]}));const a=run({},0),b=run({},45000),e=run({init:[.3,-890*c,.02*c,.8*c]},45000);const k=method+fx;W[k]??=[0,0,0];const S=f=>f.err?[f.err]:f.varCoef.map((r,i)=>Math.sqrt(r[i]));const idx=f=>{const free=[0,1,2,3].filter(j=>!F||Number.isNaN(F[j]));return free.map((j,q)=>j==1?null:[f.coef?.[j],S(f)[q]]).filter(Boolean)};
+ W[k][0]++;for(const[j,g]of[[1,b],[2,e]]){if(a.err||g.err){W[k][j]++;console.log(k,a.err,g.err);continue}const p=idx(a),q=idx(g);const m=Math.max(...p.map((v,w)=>Math.max(Math.abs(v[0]-q[w][0])/v[1],Math.abs(q[w][1]/v[1]-1))));if(!(m<.02)){W[k][j]++;if(W[k][j]<2)console.log(k,j,c,m,f6(p),f6(q))}}}}
+console.log(W);
+// autoArima with dates: intervals
+const q=JSON.parse((await import('node:child_process')).execSync('fnm exec --using=v24.19.0 -- node -e 0').toString()||'1');
+let t=0,b=0,ma=0;const lim=Date.now()+25000;while(Date.now()<lim){const m=40;let l=50,e=0;const y=Array.from({length:m},(_,t)=>{const u=G();l+=u-.6*e;e=u;return +(l+4*Math.sin(t*Math.PI/2)).toFixed(2)}),x=y.map((_,t)=>30*t+Math.floor(U()*7));const o={frequency:4,d:1,D:1,maxP:1,maxQ:1};const A=T(()=>N.autoArima(y,{...o,xreg:[x]})),B=T(()=>N.autoArima(y,{...o,xreg:[x.map(v=>v+45000)]}));if(A.err||B.err)continue;t++;const r=B.sigma2/A.sigma2;ma=Math.max(ma,r);if(Math.abs(r-1)>.2)b++}console.log('auto dates',t,b,ma)

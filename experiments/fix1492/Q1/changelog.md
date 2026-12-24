@@ -1,0 +1,7 @@
+- loess, predictLoess (two or more predictors): where all neighbours share a value of a predictor, or are too few for the polynomial, values of 1e13 to 1e15 (1.49.1: drawn towards 0, 8.4 for 25) for data at 20 to 40; now the least squares fit nearest to a constant (25.2), which follows a shift and the units.
+- arima, forecastArima, autoArima, (d = 2 with D = 1 and a period of 4 or more, D = 2 with d = 2, D = 2 with d = 1 and a period of 7 or more): one past level counted as an observation: nobs one too many, sigma2 1.5 to 4 % too small, logLik 3 to 6 too low ((0,2,0)(0,1,0)4: 65, 1.26925, -104.454; now 64, 1.28907, -98.938).
+- arima (d = 2, a gap of 20 or more): an ordinary observation left the likelihood from some AR coefficient on: logLik 6 too high, NaN standard errors (now 0.103), nobs one too few.
+- arima, forecastArima: with two maxima the lower one was kept at some levels of the series (logLik -138.483 for -138.352, sigma2 8 % too large).
+- arima, method "CSS": a slope that no difference used contains was returned as its starting value (1.40664) with the standard error Infinity; now an error.
+- arima, predictArima, forecastArima: the forecast of a season never observed was near 0 for a series at 3000; now it is at the level of the series at every level.
+- arima, a stationary AR next to a unit root (a trend fitted by an AR(1)): the first value left the likelihood from ar1 = 0.99995 on, and the search ended there (1:20: ar1 0.99995, nobs 19, logLik -26.859); now 0.9940, 20, -30.585 (R agrees for 1.5 to 24.5, the case in the tests).

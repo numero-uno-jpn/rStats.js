@@ -331,8 +331,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **survreg's toler.chol and responses near 1e8 on a log scale** (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times the largest diagonal entry of the information; R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points. Where the controls also stop the iterations early (maxiter 2, rel.tolerance\n  0.5 or 2) another set of aliased columns, or the contr.sum that R's tobit ignores (D1299), gives another start and other\n  steps, so the stopped fits differ (1.47.0, experiments/w147/w3/c63-tobit-left.mts); with R's settings the paths are R's.",
-        "ja": "- **survreg の toler.chol と、対数尺度で 1e8 付近の応答** (`survreg`、`tobit`; 1.35.1; D0987 と同じ): toler.chol はどちらでも別名の列を決めますが、尺度が異なります (rStats.js: 情報行列の最大の対角成分の toler.chol 倍を下回る Cholesky のピボット。R: 前の列に対する列の平方残差が、その平方和に対して、重みの和で割った toler.chol の約 1.2 倍を下回ること)。1e8 付近の応答の対数尺度の分布は尺度が 1e-8 付近で約 1e-7 の条件になり、応答に同順位があると尺度が下がるにつれて尤度が際限なく上がるので、両者は別の点で止まります。 制御がさらに反復を早く止める (maxiter 2、rel.tolerance 0.5 や 2) ときは、別の別名の列や\n  R の tobit が無視する contr.sum (D1299) で初期値と歩みが変わり、止まった当てはめが違います (1.47.0、\n  experiments/w147/w3/c63-tobit-left.mts)。R の設定では経路は R のものです。"
+        "en": "- **survreg's toler.chol and responses near 1e8 on a log scale** (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times that column's own diagonal entry of the information, so that a covariate's unit does not decide (1.49.2; the largest diagonal entry with a looser toler.chol or no more rows than columns); R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points. Where the controls also stop the iterations early (maxiter 2, rel.tolerance\n  0.5 or 2) another set of aliased columns, or the contr.sum that R's tobit ignores (D1299), gives another start and other\n  steps, so the stopped fits differ (1.47.0, experiments/w147/w3/c63-tobit-left.mts); with R's settings the paths are R's.",
+        "ja": "- **survreg の toler.chol と、対数尺度で 1e8 付近の応答** (`survreg`、`tobit`; 1.35.1; D0987 と同じ): toler.chol はどちらでも別名の列を決めますが、尺度が異なります (rStats.js: 情報行列のその列自身の対角成分の toler.chol 倍を下回る Cholesky のピボットで、共変量の単位によらない (1.49.2。toler.chol が緩いとき、または行が列より多くないときは最大の対角成分)。R: 前の列に対する列の平方残差が、その平方和に対して、重みの和で割った toler.chol の約 1.2 倍を下回ること)。1e8 付近の応答の対数尺度の分布は尺度が 1e-8 付近で約 1e-7 の条件になり、応答に同順位があると尺度が下がるにつれて尤度が際限なく上がるので、両者は別の点で止まります。 制御がさらに反復を早く止める (maxiter 2、rel.tolerance 0.5 や 2) ときは、別の別名の列や\n  R の tobit が無視する contr.sum (D1299) で初期値と歩みが変わり、止まった当てはめが違います (1.47.0、\n  experiments/w147/w3/c63-tobit-left.mts)。R の設定では経路は R のものです。"
       },
       "functions": [
         "survreg",
@@ -360,7 +360,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-21"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -1643,8 +1643,8 @@
       },
       "version": "1.42.0",
       "text": {
-        "en": "- **Refits inside glm.nb** (`glmNb`, 1.42.0): with the identity, sqrt or power links, a start given, or x in extreme\n  units, a refit at a new theta can have no valid first step from where the previous fit stopped (\"no valid set of\n  coefficients has been found: please supply starting values\"; D1013's kind), and on some extreme data R does not\n  return within 30 s. rStats.js halves an invalid step, starts a failed refit again from the family's start, and\n  returns its fit (with glm's warnings, or \"alternation limit reached\", where it does not converge).",
-        "ja": "- **glm.nb の中の当てはめ直し** (`glmNb`、1.42.0): identity・sqrt・power の link、start を渡したとき、x が極端な単位のとき、新しい\n  theta での当てはめ直しが、前の当てはめの止まった所から有効な最初の一歩を持たないことがあり (\"no valid set of coefficients has been\n  found: please supply starting values\"。D1013 の型)、極端なデータでは R が 30 秒以内に返らないこともあります。rStats.js は無効な一歩を\n  半分にし、失敗した当てはめ直しを family の初期値からやり直して、当てはめを返します (収束しないときは glm の警告か\n  \"alternation limit reached\" つき)。"
+        "en": "- **Refits inside glm.nb** (`glmNb`, 1.42.0): with the identity, sqrt or power links, a start given, or x in extreme\n  units, a refit at a new theta can have no valid first step from where the previous fit stopped (\"no valid set of\n  coefficients has been found: please supply starting values\"; D1013's kind; since 1.49.2 also the first fit), and on some extreme data R does not\n  return within 30 s. rStats.js halves an invalid step, starts a failed refit again from the family's start, and\n  returns its fit (with glm's warnings, or \"alternation limit reached\", where it does not converge).",
+        "ja": "- **glm.nb の中の当てはめ直し** (`glmNb`、1.42.0): identity・sqrt・power の link、start を渡したとき、x が極端な単位のとき、新しい\n  theta での当てはめ直しが、前の当てはめの止まった所から有効な最初の一歩を持たないことがあり (\"no valid set of coefficients has been\n  found: please supply starting values\"。D1013 の型。1.49.2 からは最初の当てはめでも)、極端なデータでは R が 30 秒以内に返らないこともあります。rStats.js は無効な一歩を\n  半分にし、失敗した当てはめ直しを family の初期値からやり直して、当てはめを返します (収束しないときは glm の警告か\n  \"alternation limit reached\" つき)。"
       },
       "functions": [
         "glmNb"
@@ -1669,7 +1669,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-10"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -1933,6 +1933,55 @@
       ]
     },
     {
+      "id": "D1604",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Discrete densities of `smoothRoc`** (`method: \"fitdistr\"` with poisson or geometric, 1.49.2): pROC evaluates the fitted probabilities at n points between the smallest and the largest value, rStats.js on the integers there, so the result does not depend on n. Observations that are not integers, and a discrete density with a continuous one, are errors.",
+        "ja": "- **`smoothRoc` の離散の分布** (poisson・geometric の `method: \"fitdistr\"`, 1.49.2): pROC は当てはめた確率を最小値と最大値の間の n 点で評価します。rStats.js はその間の整数で評価するので、結果は n によりません。整数でない観測値と、離散と連続の分布の組はエラーです。"
+      },
+      "functions": [
+        "smoothRoc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/B/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1585",
       "kind": "item",
       "section": {
@@ -1989,6 +2038,166 @@
         "topic:output",
         "topic:random",
         "topic:validation"
+      ]
+    },
+    {
+      "id": "D1650",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Values equal up to rounding are ties in the rank tests** (`wilcoxTest`, `pairwiseWilcoxTest`, `wilcoxTOST`, `flignerTest`, `quadeTest`, `ansariTest`, 1.49.2): differences, deviations, ranges and ratios that are equal in the data's decimals are ties, so that p does not depend on the unit. R ranks the computed doubles: a paired `wilcox.test` gives p 0.0332 for integers and 0.0410 for the same data over 10, `fligner.test` 3.316 and 3.506, `quade.test` 0.775 and 0.537. `digitsRank: Infinity` gives R's ranks in the three Wilcoxon functions. Data already rounded twice (or in a Float32Array) can lie outside the bound and are ranked as they are.",
+        "ja": "- **丸めの範囲で等しい値は順位の検定で同順位** (`wilcoxTest`・`pairwiseWilcoxTest`・`wilcoxTOST`・`flignerTest`・`quadeTest`・`ansariTest`、1.49.2): データの小数で等しい差・偏差・範囲・比は同順位とするので、p は単位によりません。R は計算した倍精度の値に順位をつけます。対応のある `wilcox.test` の p は整数で 0.0332、同じデータの 1/10 で 0.0410、`fligner.test` の統計量は 3.316 と 3.506、`quade.test` は 0.775 と 0.537 です。`digitsRank: Infinity` で Wilcoxon の 3 つの関数は R の順位になります。すでに 2 回丸めたデータ (または Float32Array) は範囲を外れることがあり、そのままの値で順位をつけます。"
+      },
+      "functions": [
+        "wilcoxTest",
+        "pairwiseWilcoxTest",
+        "wilcoxTOST",
+        "flignerTest",
+        "quadeTest",
+        "ansariTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R095"
+      ],
+      "evidence": [
+        "experiments/fix1492/J5/01-htest6.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:multiple-comparisons",
+        "pkg:base-r",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1651",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The tolerance of the asymptotic intervals** (`wilcoxTest`, `wilcoxTOST`, `ansariTest`, 1.49.2): where the range of the data is below 0.1 the roots are found to a millionth of it. R's `tol.root` is 1e-4 whatever the unit, so that for values near 1e-6 the interval is the whole range. `tolRoot: 1e-4` gives R's.",
+        "ja": "- **漸近的な区間の許容** (`wilcoxTest`・`wilcoxTOST`・`ansariTest`、1.49.2): データの範囲が 0.1 未満なら、根をその 100 万分の 1 まで求めます。R の `tol.root` は単位によらず 1e-4 なので、1e-6 ほどの値では区間が範囲全体になります。`tolRoot: 1e-4` で R の値になります。"
+      },
+      "functions": [
+        "wilcoxTest",
+        "wilcoxTOST",
+        "ansariTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R128"
+      ],
+      "evidence": [
+        "experiments/fix1492/r-reports-repro2.txt",
+        "experiments/fix1492/M2/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1652",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The estimate of `ansariTest` at an end of the range** (normal approximation, 1.49.2): where the statistic crosses its mean inside the range of the ratios, that crossing is the estimate; R can return the end of the range, where the statistic is at its mean too (13 for a crossing near 1.03).",
+        "ja": "- **範囲の端での `ansariTest` の推定値** (正規近似、1.49.2): 統計量が比の範囲の内側で平均を横切るなら、その点が推定値です。R は、統計量が同じく平均になる範囲の端を返すことがあります (1.03 付近で横切るデータで 13)。"
+      },
+      "functions": [
+        "ansariTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/P3/01-ansari.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "topic:r-version"
       ]
     },
     {

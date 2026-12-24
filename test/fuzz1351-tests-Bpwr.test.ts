@@ -85,7 +85,40 @@ const SIZE_KEYS = ["n", "n1", "n2"];
 const sizeWithoutEffect = (c: FuzzCase): boolean =>
   ES_KEYS.some((e) => e in c.opts && nums(c.opts[e])[0] === 0) && SIZE_KEYS.some((k) => !(k in c.opts) && ((c.fn === "pwr.t2n.test" || c.fn === "pwr.2p2n.test") ? k !== "n" : k === "n"));
 
+/** One-sided pwr.r.test at a level above 0.5, given or solved for (rStats.js's answer) */
+const levelAboveHalf = (c: FuzzCase): boolean => {
+  if (c.opts.alternative !== "greater" && c.opts.alternative !== "less") return false;
+  const level = c.opts["sig.level"];
+  if (level !== null && level !== undefined) return nums(level)[0]! > 0.5;
+  try {
+    // (solved for: pwr's power falls again above 0.5, so that its uniroot has no change of sign for any answer)
+    return level === null && (c.r.error?.includes("not of opposite sign") === true || pwrRTest(options(c.opts)).sigLevel > 0.5);
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * A sig.level solved for: rStats.js's has the power asked for (a relative 1e-8), everything else agrees, and R's is off
+ * (its uniroot stops at an absolute 1.2e-4): a level below 2e-4, or one whose power misses the power asked for by more
+ * than 0.5 % of the smaller of it and 1 minus it
+ */
+const smallLevel = (c: FuzzCase): boolean => {
+  if (c.opts["sig.level"] !== null || c.r.error !== undefined) return false;
+  const ours = CALLS[c.fn]!.call(c.input, c.opts) as Record<string, unknown>;
+  const level = ours["sig.level"] as number;
+  const powerAt = (sig: unknown): number => (CALLS[c.fn]!.call(c.input, { ...Object.fromEntries(Object.entries(c.opts).filter(([k]) => k !== "power")), "sig.level": sig, power: null }) as { power: number }).power;
+  const power = ours.power as number;
+  if (!(level > 0 && level < 1)) return false;
+  if (level >= 2e-4 && !(Math.abs(powerAt((c.r.value as Record<string, unknown>)["sig.level"]) - power) > 0.005 * Math.min(power, 1 - power))) return false;
+  const theirs = { ...(c.r.value as Record<string, unknown>), "sig.level": level };
+  return Math.abs(powerAt(level) / power - 1) < 1e-8 &&
+    compareCall({ ...c.r, value: theirs, warnings: c.r.warnings.filter((w) => !PRECISION.test(w)) }, () => ours).length === 0;
+};
+
 const KNOWN: KnownFuzz[] = [
+  ...["pwr.t.test", "pwr.t2n.test", "pwr.2p.test", "pwr.2p2n.test", "pwr.p.test", "pwr.norm.test", "pwr.chisq.test", "pwr.anova.test", "pwr.f2.test"].map((fn): KnownFuzz => ({ fn, when: smallLevel, reason: "D1631: a significance level solved for that is below 2e-4 or misses the power by more than 0.5 % is refined to the doubles; R's uniroot stops at an absolute tolerance of 1.2e-4 (check: the level gives back the power, and the other values agree)" })),
+  { fn: "pwr.r.test", when: levelAboveHalf, reason: "pwr's critical correlation is a positive square root also where the critical t is negative (one-sided, sig.level > 0.5), so its power is that of the level 1 - sig.level (1.49.2)" },
   // the power does not depend on the sample size with no effect (as #311 in power.ts)
   ...["pwr.t.test", "pwr.t2n.test", "pwr.2p.test", "pwr.2p2n.test"].map((fn): KnownFuzz => ({ fn, when: (c) => c.r.error === undefined && sizeWithoutEffect(c), reason: "D0403 (to extend): solving for a sample size with an effect size of 0, where the power is the level at every size: rStats.js says the power does not depend on it; pwr's uniroot fails (\"f() values at end points not of opposite sign\") or, where the power is exactly the level, returns the lower end of its interval, as the rounding goes (check: the effect size is 0 and a sample size is solved for)" })),
   // R's warnings of the noncentral t's precision: not returned (D0435), the values agree

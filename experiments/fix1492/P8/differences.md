@@ -1,0 +1,4 @@
+- coxph: a narrow covariate far from 0 with its square or products: R gives NA for the columns it takes as singular; rStats.js fits them in an orthogonal basis. Linear combinations to rounding, and near copies near 0, stay NaN.
+- coxme's sparse approximation (extends D0866): the intercepts of the sparse levels are taken at the mean of the covariate of a random slope. R takes them at 0, and its fit depends on the origin (01-coxme-sparse-origin.txt: slope SD 0.2258, 0.3812, 0.2038 for x, x + 3, x + 6; exact 0.225).
+- lmerAnova type III: with a covariate constant in a level of a factor, lmerTest's F of some terms depends on the covariate's unit (02-lmertest-type3-unit.txt); rStats.js gives in every unit lmerTest's value for a small unit.
+- simulateLmer with newdata (extends D1568): a fit with a weights column needs that column in newdata; lme4 ignores the weights (03-simulate-newdata-weights.txt).

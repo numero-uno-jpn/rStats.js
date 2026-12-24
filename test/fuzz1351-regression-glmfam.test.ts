@@ -163,6 +163,19 @@ function tableAgreesButOverflow(c: FuzzCase): boolean {
 }
 const HALVED = /step size truncated due to increasing deviance/;
 
+/**
+ * Whether the likelihood is at a stationary point at rStats.js's fitted values in the directions of the intercept and of
+ * x (the identity link: the mean is linear in both; relative to the sum of the absolute terms)
+ */
+function atMaximum(c: FuzzCase): boolean {
+  const d = c.input.data as In, y = nums(d.y), x = nums(d.x), mu = nums(ours(c).fitted), theta = nums((c.opts.family as In).theta)[0]!;
+  const o = c.opts, w = o.weights === undefined ? y.map(() => 1) : typeof o.weights === "string" ? nums(d.w) : nums(o.weights);
+  const rows = y.flatMap((v, i) => (Number.isFinite(v) ? [i] : []));
+  if (mu.length !== rows.length || mu.some((m) => !(m > 0))) return false;
+  const terms = rows.map((i, k) => (w[i]! * (y[i]! - mu[k]!)) / (mu[k]! + mu[k]! ** 2 / theta));
+  return [terms, terms.map((t, k) => t * x[rows[k]!]!)].every((g) => Math.abs(g.reduce((t, v) => t + v, 0)) <= 1e-5 * g.reduce((t, v) => t + Math.abs(v), 0));
+}
+
 // ---- the known differences ----
 const KNOWN: KnownFuzz[] = [
   {
@@ -184,6 +197,11 @@ const KNOWN: KnownFuzz[] = [
     fn: "glm",
     when: (c) => fitBetter(c) && (!coefficientsAgree(c) || oursWarns(c, HALVED) || rv(c).converged === false),
     reason: "D0087's kind (r-inaccurate): R stops elsewhere (\"algorithm did not converge\" at maxit 2 or 25, its step accepted where the deviance increases or diverges, \"NaNs produced\" on a power link) or rStats.js halves a step R accepts; rStats.js's fit is at least as good on the deviance (not above R's, nor above the deviance at R's fitted values)",
+  },
+  {
+    fn: "glm",
+    when: (c) => /no valid set of coefficients has been found/.test(c.r.error ?? "") && !("error" in ours(c)) && (atMaximum(c) || oursWarns(c, /did not converge/)),
+    reason: "1.49.2 (r-fails): the first step from the family's start has means that are not above 0 (identity link) and R asks for starting values; rStats.js starts again from other values, and returns the fit where it is at the maximum (checked: the score in the directions of the intercept and of x is 0), or with \"algorithm did not converge\" where maxit ran out",
   },
 ];
 

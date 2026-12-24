@@ -702,7 +702,7 @@
     ]
   },
   "semantics": {
-    "summary": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the largest gaps), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
+    "summary": "Class intervals of a numeric variable, as for a choropleth map: the breaks of n classes by one of classInt's 14\nstyles. The styles are \"equal\" (equal widths), \"quantile\" (equal counts), \"pretty\" (round numbers), \"sd\" (multiples of the standard\ndeviation about the mean), \"fixed\" (`fixedBreaks`), \"maximum\" (at the n - 1 largest gaps and,\nas classInt, at every gap equal to the last of them: more than n classes on whole numbers), \"headtails\" (repeated means of\nthe head, for heavy tails), \"box\" (the quartiles and the box plot's fences), \"fisher\" and \"jenks\" (the natural\nbreaks: the partition with the least within sum of squares), \"kmeans\" and \"hclust\" (the clusters of {@link kmeans}\nand {@link hclust}), \"dpih\" (the bin width of KernSmooth's dpih) and \"bclust\" (e1071's bagged clustering).\nMissing values are dropped with a warning; n defaults to Sturges' number of classes. Equivalent to\n`classInt::classIntervals()` in R.",
     "details": [
       "Missing values (null) are dropped with a warning before the breaks are computed; at least one finite value is required.",
       "When n is omitted, the number of classes follows Sturges' rule; the style defaults to \"quantile\".",
@@ -1080,6 +1080,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "multivariate.class-intervals.infinite-omitted",
+        "when": "(pending)",
+        "message": "var has infinite values, omitted in finding classes",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "multivariate.class-intervals.jittering",
@@ -1851,7 +1868,12 @@
   },
   "verification": {
     "tests": [
-      "test/cluster138.test.ts"
+      "test/cluster138.test.ts",
+      "test/fix1492-mv-review.test.ts",
+      "test/fix1492-p7-multivariate.test.ts",
+      "test/fix1492-r10-rest.test.ts",
+      "test/fix1492-r11.test.ts",
+      "test/fix1492-review3-mv.test.ts"
     ],
     "fixtures": [
       "test/fixtures/cluster138.json",

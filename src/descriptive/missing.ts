@@ -3,6 +3,9 @@
 // Written for rStats.js (no ported code) from oracle/formulatests-behaviour.md. A value is missing when it is `null`,
 // or `NaN` (in a numeric column); a row is complete when no column of any argument is missing there.
 
+// generated: na-normalize.mjs (import)
+import { naLabels } from "../internal/missing.js";
+import { naNumbers } from "../internal/missing.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { addColumn } from "./dataFrames.js";
 import { markData } from "../internal/dataMark.js";
@@ -21,9 +24,10 @@ const isVector = (x: MissingVector | DataFrame): x is MissingVector => Array.isA
 
 /** The columns of an argument (a vector is one column) and its number of rows */
 function columnsOf(x: MissingVector | DataFrame): { columns: MissingVector[]; rows: number } {
-  if (isVector(x)) return { columns: [x], rows: x.length };
+  // (naNumbers: "" among numbers is a missing value)
+  if (isVector(x)) return { columns: [naNumbers(x)], rows: x.length };
   if (typeof x !== "object" || x === null) throw new TypeError("the arguments must be arrays or data frames");
-  const columns = Object.values(x);
+  const columns = Object.values(x).map((c) => naNumbers(c));
   const rows = columns[0]?.length ?? 0;
   if (columns.some((c) => c.length !== rows)) throw new RangeError("not all arguments have the same length");
   return { columns, rows };
@@ -75,7 +79,11 @@ export function naOmit<T extends string | boolean | number>(x: readonly (T | nul
  */
 export function naOmit<D extends DataFrame>(x: D): D;
 export function naOmit(x: MissingVector | DataFrame): (number | string | boolean)[] | DataFrame {
-  if (isVector(x)) return Array.from(x as ArrayLike<number | string | boolean | null>).filter((v): v is number | string | boolean => !isMissing(v));
+  x = naLabels(x); // generated: na-normalize.mjs
+  if (isVector(x)) {
+    const read = naNumbers(x) as ArrayLike<number | string | boolean | null>;
+    return Array.from(x as ArrayLike<number | string | boolean | null>).filter((_, i): boolean => !isMissing(read[i]!)) as (number | string | boolean)[];
+  }
   const keep = completeCases(x);
   const out: Record<string, readonly (number | string | boolean | null)[] | Float64Array> = {};
   for (const [name, column] of Object.entries(x)) {

@@ -415,6 +415,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/fuzz1351-timeseries-spec.test.ts",
       "test/guide10.test.ts",
       "test/review1444.test.ts",

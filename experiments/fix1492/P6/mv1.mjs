@@ -1,0 +1,5 @@
+import {N,O,rng,tr} from './h5.mjs';const r=rng(+(process.argv[2]??9));let n=0,bits=0,apart=0,apartO=0,tn=0,to=0,tr_=0;const ex=[];
+for(let q=0;q<1500;q++){const k=r.i(3,12);const wild=q%3===0;const s=Array.from({length:k},()=>wild?Math.exp(-3+3.2*r.u()):.1+.3*r.u());const t0=[0,.05,.3][r.i(0,2)];const y=s.map(z=>+(r.n()*Math.hypot(z,t0)+.3).toFixed(3)),v=s.map(z=>+(z*z).toFixed(6)),x=s.map(()=>+r.n().toFixed(2));const o={method:q%2?'ML':'REML',...(q%5===0&&k>4?{mods:x}:{})};
+ const a=tr(()=>N.rma(y,v,o));let t=performance.now();const g=tr(()=>N.rmaMv(y,v,{...o,random:'~1|id',data:{id:y.map((_,i)=>i)}}));tn+=performance.now()-t;t=performance.now();const h=tr(()=>O.rmaMv(y,v,{...o,random:'~1|id',data:{id:y.map((_,i)=>i)}}));to+=performance.now()-t;n++;
+ if(JSON.stringify(g)===JSON.stringify(h))bits++;const far=(u)=>typeof u==='string'||Math.abs(u.sigma2[0]-a.tau2)>1e-3*(1e-2+a.tau2);if(far(g)){apart++;if(ex.length<5)ex.push([q,o.method,a.tau2,g.sigma2??g,h.sigma2??h,JSON.stringify([y,s])])}if(far(h))apartO++}
+console.log({n,bits,apart,apartO,tn,to});ex.forEach(e=>console.log(e.join(' | ')));

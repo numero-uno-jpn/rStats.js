@@ -131,6 +131,8 @@
     "tests": [
       "test/core129influence.test.ts",
       "test/degenerate134-models.test.ts",
+      "test/fix1492-review3-meta.test.ts",
+      "test/fix1492-surv2-influence.test.ts",
       "test/fuzz135-models.test.ts",
       "test/naaction143review.test.ts"
     ],

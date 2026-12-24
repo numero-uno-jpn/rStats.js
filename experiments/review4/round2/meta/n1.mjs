@@ -1,0 +1,36 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';
+const y=[.1,.5,-.3,.8,.4,1.1,.2],v=[.1,.05,.08,.12,.2,.07,.09],a=[1,2,3,5,7,8,9],c=[0,1,0,1,1,0,1];
+const rnd=x=>Array.isArray(x)?x.map(rnd):typeof x==='number'?+x.toFixed(5):x;
+const t=(lab,mods,nm,opt={})=>{const r=[];for(const L of[N,M,O]){try{const f=L.rma(y,v,{mods,...opt});const p=L.predictRma(f,{newmods:nm});r.push(JSON.stringify(rnd(p.pred.pred??p.pred))) }catch(e){r.push('E:'+e.message.slice(0,170))}
+ try{const g=L.rmaMv(y,v,{mods,...opt,random:'~ 1 | id',data:{id:a,...(opt.data||{})}});const q=L.predictRmaMv(g,{newmods:nm});r.push('mv'+JSON.stringify(rnd(q.pred)));if(L===N){const h=L.robustRma(g,a);const s=L.predictRmaMv(g,{newmods:nm,robust:h});r.push('rob'+JSON.stringify(rnd(s.pred)))}}catch(e){r.push('mvE:'+e.message.slice(0,170))}}
+ console.log('##',lab,JSON.stringify(nm));r.forEach(x=>console.log('   ',x))};
+const f1=N.rma(y,v,{mods:a.map(x=>[x])});console.log('truth a:',rnd(N.predictRma(f1,{newmods:[1,2,5]}).pred));
+const f2=N.rma(y,v,{mods:a.map((x,i)=>[x,c[i]])});console.log('truth a,c (5,1),(2,0):',rnd(N.predictRma(f2,{newmods:[[5,1],[2,0]]}).pred), f1.modsGiven);
+const no={intercept:false};
+t('[a,1] noint 2x2',a.map(x=>[x,1]),[[5,1],[2,1]],no);
+t('[a,1] noint kept rows',a.map(x=>[x,1]),[[5],[2]],no);
+t('[a,1] noint vec',a.map(x=>[x,1]),[5,2],no);
+t('[a,1] noint vec ending 1',a.map(x=>[x,1]),[5,1],no);
+t('[a,1] noint typed',a.map(x=>[x,1]),new Float64Array([5,2,8]),no);
+t('[a,2a] typed',a.map(x=>[x,2*x]),new Float64Array([5,2,8]));
+t('[a,2a] arr3',a.map(x=>[x,2*x]),[5,2,8]);
+t('[a,2a] arr2',a.map(x=>[x,2*x]),[5,2]);
+t('[a,2a] arr2 amb',a.map(x=>[x,2*x]),[1,2]);
+t('[a,2a] arr2 rowsgiven',a.map(x=>[x,2*x]),[[1,2],[5,10]]);
+t('[a,2a] arr2 1,kept',a.map(x=>[x,2*x]),[[1,5],[1,2]]);
+t('[a,2a] one',a.map(x=>[x,2*x]),[5]);
+t('[a,2a] typed rows',a.map(x=>[x,2*x]),[new Float64Array([5,10])]);
+t('[a,c,1] 3x3',a.map((x,i)=>[x,c[i],1]),[[5,1,1],[2,0,1],[2,0,1]],no);
+t('[c,1,a] kept order',a.map((x,i)=>[c[i],1,x]),[[1,5],[0,2]],no);
+t('[c,1,a] row vec',a.map((x,i)=>[c[i],1,x]),[1,1,5],no);
+t('[c,1,a] ',a.map((x,i)=>[c[i],1,x]),[[1,1,5],[1,0,2]],no);
+t('[a,const7]',a.map((x,i)=>[x,7]),[[5,7],[2,7]]);
+t('[a,const7] kept',a.map((x,i)=>[x,7]),[[5],[2]]);
+t('[a,1] with int',a.map((x,i)=>[x,1]),[[5,1],[2,1]]);
+t('[1,a] with int',a.map((x,i)=>[1,x]),[[1,5],[1,2]]);
+t('[1,a] with int vec',a.map((x,i)=>[1,x]),[5,2]);
+t('[1,a] with int vec 1st 1',a.map((x,i)=>[1,x]),[1,2]);
+t('[1,a] noint vec 1st 1',a.map((x,i)=>[1,x]),[1,2],no);
+t('formula ~a+I(2*a)','~ a + b2',[[5,10],[2,4]],{data:{a,b2:a.map(x=>2*x),c}});
+t('formula ~a+b2+c','~ a + b2 + c',[[5,10,1],[2,4,0]],{data:{a,b2:a.map(x=>2*x),c}});
+t('NaN',a.map(x=>[x,2*x]),[[5,NaN],[2,4]]);

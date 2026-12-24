@@ -856,7 +856,7 @@
         "id": "fitted",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "Fitted values on the original scale.",
+        "description": "Fitted values on the original scale: the series less `residuals`, as R's. The residuals are divided by the square\nroot of their variance factor, so after a missing value (and at the start of a series) these are not quite the\none-step predictions.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1581,6 +1581,23 @@
         }
       },
       {
+        "id": "timeseries.arima.no-standard-error",
+        "when": "(pending)",
+        "message": "no standard error for {names}: the likelihood is not curved downwards at the estimates",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "timeseries.arima.optim-code",
         "when": "the optimiser returns a nonzero convergence code",
         "message": "possible convergence problem: optim gave code = {code}",
@@ -1593,6 +1610,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.arima.unit-root-edge",
+        "when": "(pending)",
+        "message": "the likelihood is highest beside a unit root of the AR part (the edge of stationarity): the estimates and standard errors there are not reliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "timeseries.auto-arima.alpha-above-maximum",
@@ -1668,6 +1702,40 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "timeseries.box-cox.negative-value-missing",
+        "when": "(pending)",
+        "message": "1 negative value has no Box-Cox transform with this 'lambda' and is treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "timeseries.box-cox.negative-values-missing",
+        "when": "(pending)",
+        "message": "{count} negative values have no Box-Cox transform with this 'lambda' and are treated as missing",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "timeseries.nsdiffs.frequency-too-low",
@@ -2257,6 +2325,9 @@
     "tests": [
       "test/autoArima.test.ts",
       "test/check1351Fixes-p2f.test.ts",
+      "test/fix1492-m3-arima.test.ts",
+      "test/fix1492-p10-timeseries.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/scaleState148.test.ts",
       "test/sizeedge.test.ts",
       "test/tsEdge120.test.ts"

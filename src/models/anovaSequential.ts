@@ -66,7 +66,7 @@ const MIN_NORMAL = 2 ** -1022;
 
 /** The weights and responses scaled by 2^-k of the rows of positive weight (rows of weight 0 are not in the fit) */
 export function weightedResponse(fit: LmFormulaResult, k: number): (readonly [number, number])[] {
-  return fit.y.flatMap((v, i) => ((fit.weights?.[i] ?? 1) === 0 ? [] : [[fit.weights?.[i] ?? 1, ldexp(v, -k)] as const]));
+  return fit.y.flatMap((v, i) => ((fit.weights?.[i] ?? 1) === 0 ? [] : [[fit.weights?.[i] ?? 1, ldexp(v - (fit.offset?.[i] ?? 0), -k)] as const]));
 }
 
 /**
@@ -235,7 +235,11 @@ function comparisonTable(fits: readonly LmFormulaResult[]): AnovaTable {
     // on the rows of positive weight only (the fits share their weights): rows of weight 0 are not in the residual sums
     // of squares, and one of them made nested columns look otherwise, as in glmAnova (#509)
     const active = (x: readonly (readonly number[])[]) => x.filter((_, r) => (small.weights?.[r] ?? 1) !== 0);
-    let f = df === 0 || noScale || !nestedColumns(active(small.x), active(large.x)) ? NaN : ss / df / scale;
+    // with other offset() terms the difference of the offsets must lie in the column space of the larger model too
+    // (as for glm; R gives the F test whatever the offsets)
+    const d = small.y.map((_, r) => (small.offset?.[r] ?? 0) - (large.offset?.[r] ?? 0));
+    const smallX = d.some((v, r) => v !== 0 && (small.weights?.[r] ?? 1) !== 0) ? small.x.map((row, r) => [...row, d[r]!]) : small.x;
+    let f = df === 0 || noScale || !nestedColumns(active(smallX), active(large.x)) ? NaN : ss / df / scale;
     if (f < 0) f = NaN;
     return [rdf[i]!, back(rss[i]!), df, back(ss), f, Number.isNaN(f) ? NaN : upperF(f, Math.abs(df), rdf[big]!)];
   });

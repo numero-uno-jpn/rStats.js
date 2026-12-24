@@ -919,6 +919,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-plot-data.test.ts",
       "test/guide03.test.ts",
       "test/ordinal125edge.test.ts"
     ],

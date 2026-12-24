@@ -1,0 +1,19 @@
+readxl 1.6.0 
+-- formats 
+f1 numeric 1234.5 
+f2 numeric 1234.5 
+f3 numeric 1234.5 
+f4 numeric 1234.5 
+f5 numeric 1234.5 
+f6 numeric 1234.5 
+f7 numeric 1234.5 
+f8 numeric 1234.5 
+f9 numeric 1234.5 
+f10 POSIXct 1903-05-18 12:00:00 
+f11 numeric 1234.5 
+f12 numeric 1234.5 
+-- escape 
+a_x000D_b
+a\\rb
+-- sheets 
+John's

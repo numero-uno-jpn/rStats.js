@@ -196,7 +196,12 @@ describe("third pass: overflow, underflow and size", () => {
     const f = btm({ ...D.cov3, win1: D.cov3.win1.map((v: number) => v * 1e6), win2: D.cov3.win2.map((v: number) => v * 1e6) }, opts);
     expect(Number.isFinite(f.sigma!) && Number.isFinite(f.coefficients[0]!)).toBe(true);
     expect(g.sigma).toBeGreaterThan(0);
-    expect(() => btm({ ...D.cov3, win2: D.cov3.win2.map(() => 0) }, opts)).toThrow("separated");
+    // the player with the larger covariate wins every contest (1.49.2: a contest without a win is left out, so data with
+    // win2 all 0 are no longer separated: the error came from the empty rows)
+    const x = (name: string): number => D.preds.x[D.levels3.indexOf(name)];
+    const larger = D.cov3.player1.map((a: string, i: number) => x(a) > x(D.cov3.player2[i]));
+    const separated = { ...D.cov3, win1: larger.map((v: boolean) => (v ? 5 : 0)), win2: larger.map((v: boolean) => (v ? 0 : 5)) };
+    expect(btm(separated, opts).warnings.join()).toContain("fitted probabilities numerically 0 or 1");
     const L = Array.from({ length: 200 }, (_, i) => `p${i}`);
     const c = { p1: [] as string[], p2: [] as string[], w1: [] as number[], w2: [] as number[] };
     for (let k = 0; k < 4000; k++) {

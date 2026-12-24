@@ -1,0 +1,11 @@
+import {N,M,O} from "./common.mjs";
+let w=0,out=[];
+for(const n of [1e12,1.0001e12,1e14,1e16,1e18,9.9e18,1e20,1e25])for(const zz of [-35,-20,-8,-3,-1,-1e-3,0,1e-3,1,3,8,20,35])for(const lt of [true,false]){const f=(m,q)=>N.pf(q,m,n,{lowerTail:lt,logP:true});const m1=9.999e18,m2=1.0001e19;const q=1+zz*Math.sqrt(2/m1+2/n);const a=f(m1,q),b=f(m2,q);const zt=(q-1)/Math.sqrt(2/m1+2/n),z2=(q-1)/Math.sqrt(2/m2+2/n);const exp=N.pnorm(z2,{lowerTail:lt,logP:true})-N.pnorm(zt,{lowerTail:lt,logP:true});const err=(b-a-exp);if(Math.abs(err)>1e-9)out.push([n,zz,lt,"log jump",err,a,b])}
+console.log("m threshold",out.length,out.slice(0,12));out=[];
+for(const m of [1e19,1e20,1e25,1e100,Infinity])for(const zz of [-35,-20,-8,-3,-1,-1e-3,0,1e-3,1,3,8,20,35])for(const lt of [true,false]){const n1=0.9999e12,n2=1.0001e12;const f=(n)=>N.pf(1+zz*Math.sqrt(2/m+2/n),m,n,{lowerTail:lt,logP:true});const a=f(n1),b=f(n2),c=f(0.9998e12);const err=(b-a)-(a-c)*2;if(Math.abs(err)>1e-9)out.push([m,zz,lt,"n jump",err,a,b,c])}
+console.log("n threshold",out.length,out.slice(0,14));out=[];
+for(const [m1,m2,n1,n2] of [[9.999e18,1.0001e19,1e15,1e15],[9.999e18,1.0001e19,1e19,1e19],[1e19,1e19,.9999e12,1.0001e12],[Infinity,Infinity,.9999e12,1.0001e12],[1e30,1e30,.9999e12,1.0001e12]])for(const p of [1e-300,1e-10,.01,.5,.9])for(const lt of [true,false]){const d=(m,n)=>(N.qf(p,m,n,{lowerTail:lt})-1)/Math.sqrt(2/m+2/n);const a=d(m1,n1),b=d(m2,n2);if(Math.abs(a-b)>1e-6+3e-16/Math.sqrt(2/m1+2/n1))out.push([m1,n1,p,lt,a,b])}
+console.log("qf",out.length,out.slice(0,10));
+// extreme q
+for(const [q,m,n] of [[0,1e19,1e12],[Infinity,1e19,1e12],[1e-300,1e19,1e12],[1e300,1e19,1e12],[1e300,1e300,1e300],[.5,1e300,1e12],[2,1e300,1e12],[5e-324,Infinity,1e12],[1.0001,1e19,1e12],[1.001,1e19,1e12],[.9,1e19,1e12]])console.log(q,m,n,N.pf(q,m,n),N.pf(q,m,n,{logP:true}),N.pf(q,m,n,{lowerTail:false,logP:true}),"mid",M.pf(q,m,n,{logP:true}),M.pf(q,m,n,{lowerTail:false,logP:true}));
+for(const [p,m,n,lt] of [[-1e6,1e19,1e12,true],[-1e10,1e19,1e12,true],[-1e13,1e19,1e12,true],[-1e13,1e19,1e12,false],[-1e10,1e19,1e12,false]]){const q=N.qf(p,m,n,{logP:true,lowerTail:lt});console.log("qf log",p,lt,q,N.pf(q,m,n,{logP:true,lowerTail:lt}),"mid",M.qf(p,m,n,{logP:true,lowerTail:lt}))}

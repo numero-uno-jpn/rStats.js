@@ -1,0 +1,7 @@
+import {rng,attempt} from "./h.mjs";import {writeSync} from "node:fs";
+const S0=+process.argv[2],N=+process.argv[3],TL=+process.argv[4];const L=process.env.LIB||"new";const m=await import("../lib/"+L+".mjs");m.setWarningHandler?.(()=>{});const T0=Date.now();let c=0,bad=0;
+for(let s=S0;s<S0+N&&Date.now()-T0<TL;s++){c++;const r=rng(s+999);const G=r.pick([6,8]),n=G*r.pick([4,5,6]);const g=[],x=[];for(let i=0;i<n;i++){g.push("g"+i%G);x.push(Math.round(r.u()*160)/16)}const b=Array.from({length:G},()=>[r.z()*.12,r.z()*.02]);const link=process.env.LINK||r.pick(["inverse","inverse","log"]);const fam=process.env.FAM||"Gamma";
+const y=x.map((v,i)=>{const e=.6+.05*v+b[i%G][0]+b[i%G][1]*v;const mu=link==="inverse"?1/Math.max(e,.05):Math.exp(e);const k=8;if(fam==="Gamma"){let q=0;for(let j=0;j<k;j++)q-=Math.log(r.u());return mu*q/k}return r.u()<1/(1+Math.exp(1.5-3*e))?1:0});
+const out=[];for(const [A,B] of [[0,1],[0,12],[0,1000],[0,1e-3],[30,1],[300,1],[2000,1]]){const F=attempt(()=>m.glmer("y~x+(x|g)",{y,x:x.map(v=>v*B+A),g},{family:fam,...(fam==="Gamma"?{link}:{})}));out.push(typeof F==="string"?F.slice(0,50):F.logLik)}
+const v=out.filter(q=>typeof q==="number"),mx=Math.max(...v);if(v.length<out.length||v.some(q=>mx-q>1e-3)){bad++;writeSync(1,[s,fam,link,"n"+n,"G"+G,JSON.stringify(out.map(q=>typeof q==="number"?+q.toFixed(4):q))].join(" ")+"\n")}}
+writeSync(1,L+" done "+c+" bad "+bad+"\n");

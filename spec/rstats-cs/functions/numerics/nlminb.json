@@ -566,7 +566,7 @@
     ]
   },
   "semantics": {
-    "summary": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.",
+    "summary": "Minimises a function subject to bounds on its parameters. Equivalent to R's `nlminb()`. The solution agrees with\nR's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian\nis given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.\nWhere a first search cannot be trusted (an objective below 1 in size, where that method's stopping test is absolute;\na failed line search; a value not finite on the way; a non-negative objective with a parameter beyond 1e10 times its\nstart; an objective beyond 2^100 at the start; a coordinate, or a valley of parameters nearly collinear in the data,\nthat still leads down) it searches again from the point found, and keeps the second result only where it is better.\nThe counts then add up both searches; the few calls that look whether a coordinate leads down are not counted.",
     "details": [
       "The minimisation works on scale * x, so the scale option sets the size of the steps taken for each parameter.",
       "When a control value is out of its range, no error is thrown; the start is returned with convergence 1.",
@@ -1278,6 +1278,9 @@
     "tests": [
       "test/check1351Fixes-p2.test.ts",
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-num-optim.test.ts",
+      "test/fix1492-p7-multivariate.test.ts",
+      "test/fix1492-review-numeric.test.ts",
       "test/fuzz1351-numerics-nlm.test.ts",
       "test/guide09.test.ts",
       "test/optim131edge.test.ts",

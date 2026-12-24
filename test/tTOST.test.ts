@@ -5,6 +5,7 @@
 // bound tests, the raw interval and the SMD are those of the difference minus mu; the expected values of the cases
 // with mu are recomputed from R's numbers), the one-sample "t" and "z" limits of the standardised difference are
 // 1 - 2 alpha limits (decision 20), and alpha = 0.5 is an error (decision 23).
+import { tosterGlassHolds } from "./helpers/tosterGlass.js";
 import { describe, expect, it } from "vitest";
 import { tsumTOST, tTOST, type TTOSTOptions, type TTOSTResult } from "../src/index.js";
 import { pt, qnorm, qt } from "../src/index.js";
@@ -97,6 +98,21 @@ describe("tTOST (TOSTER t_TOST)", () => {
       expect(err(r.smd.se, smdE[1]!), what("smd se")).toBeLessThanOrEqual(1e-13);
       // (TOSTER forms J as exp of a difference of lgammas, which loses a few digits; hedgesJ forms the difference directly)
       expect(err(r.smd.J, num(smd.J!)), what("J")).toBeLessThanOrEqual(1e-13);
+      if (a.glass !== undefined && (a.smdCi === undefined || a.smdCi === "nct")) {
+        // known difference (1.49.2, tosterGlass.ts): the interval of Glass's delta and its df
+        const [x, y] = [arg.vec(a.x)!, arg.vec(a.y)!];
+        const paired = arg.bool(a.paired) === true;
+        const sample = (v: readonly number[]): number => {
+          const m = v.reduce((s, u) => s + u, 0) / v.length;
+          return Math.sqrt(v.reduce((s, u) => s + (u - m) ** 2, 0) / (v.length - 1));
+        };
+        const [f, o] = arg.str(a.glass) === "glass1" ? [x, y] : [y, x];
+        const s = { sG: sample(f), nG: f.length, sO: sample(o), nO: o.length, ...(paired ? { sdif: sample(x.map((v, i) => v - y[i]!)) } : {}) };
+        expect(tosterGlassHolds(s, "nct", true, alpha, num(smd.d!), num(smd.dlow!), num(smd.dhigh!)), what("R's limits by TOSTER's formula")).toBe(true);
+        expect(r.smd.df, what("smd df")).toBe(f.length - 1);
+        compared++;
+        return;
+      }
       expect(err(r.smd.df, num(smd.d_df!)), what("smd df")).toBeLessThanOrEqual(1e-13);
       let [lo, hi] = [smdE[2]!, smdE[3]!];
       if (mu !== 0 && !oneSample) [lo, hi] = [smdE[2]!, smdE[3]!];

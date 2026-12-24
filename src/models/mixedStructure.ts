@@ -22,7 +22,7 @@
 
 import { formatR } from "../htest/core/simulate.js";
 import { qr } from "../linalg/qr.js";
-import { deparseFormula, expandRhs, parseFormula, splitBarTerms, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
+import { deparseFormula, expandRhs, formulaCalls, parseFormula, splitBarTerms, termsOf, type FormulaNode, type ParsedFormula } from "./formula.js";
 import { presentLevels, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import { design, type Design, type DesignContrast, type ModelMatrixOptions } from "./modelMatrix.js";
 import type { LevelsOption } from "../internal/levels.js";
@@ -117,10 +117,21 @@ export interface MixedModelStructure {
   response?: FrameVariable[];
 }
 
+/**
+ * The place of each column of a fit's X (aliased columns dropped) in the full design of its fixed part: by term and name,
+ * as a level of a factor and a variable can give two columns of one name (a level "2" of G beside a variable G2)
+ */
+export function keptColumns(s: MixedModelStructure, design: { colNames: readonly string[]; assign: readonly number[] }): number[] {
+  return s.xColNames.map((name, j) => design.colNames.findIndex((nm, c) => nm === name && design.assign[c] === s.xAssign[j]));
+}
+
 /** Options of {@link mixedModelStructure}: those of the fixed-effects model matrix (contr.poly accepted too). */
 export type MixedModelStructureOptions = Omit<ModelMatrixOptions, "contrasts"> & {
   contrasts?: Record<string, DesignContrast>;
-  /** The model frame's weights: NaN marks a row to drop after the formula's calls are evaluated (a missing weight) */
+  /**
+   * The model frame's weights: NaN marks a row to drop after the formula's calls are evaluated (a missing weight), 0 a
+   * row that the rank of X does not count
+   */
   dropMask?: readonly number[];
   /** The other arguments that drop a row where NaN (offset, mustart, etastart; the model frame's option missingIn) */
   missingIn?: Readonly<Record<string, readonly number[]>>;
@@ -223,10 +234,15 @@ export function fixedPartDesign(formula: string, data: DataFrame, options: Mixed
   const contrastOptions = options.contrasts === undefined ? {} : { contrasts: options.contrasts };
   // (a generalised model's response may be of any type: the family reads it)
   const responseOptions = generalised ? { anyResponse: true as const } : {};
-  const fixedDesign = design(fixedFormula, data, { ...frameOptions, ...contrastOptions, ...responseOptions, extraVariables: allVariables }, fixedRhs);
+  // (the calls of the random-effects terms and grouping factors, (I(x^2) | g) or (1 | factor(g)), are evaluated too:
+  // without them their columns were "not found" unless the fixed part had the same call)
+  const extraCalls = bars.flatMap((bar) => [bar.lhs, bar.group]).reduce<FormulaNode | undefined>((l, r) => (l === undefined ? r : { type: "binary", op: "+", left: l, right: r }), undefined);
+  const fixedDesign = design(fixedFormula, data, { ...frameOptions, ...contrastOptions, ...responseOptions, extraVariables: allVariables, ...(extraCalls === undefined ? {} : { extraCallsRhs: extraCalls }) }, fixedRhs);
   const variables = [...fixedDesign.terms.variables, ...allVariables.filter((v) => !fixedDesign.terms.variables.includes(v))];
   return { parsed, bars, fixedDesign, variables, frameOptions, responseOptions };
 }
+
+const ONE: FormulaNode = { type: "num", value: 1, text: "1" };
 
 /** A random-effects term after the expansion of `||` and of its grouping expression (internal, also for prediction) */
 export interface ExpandedRandomTerm {
@@ -250,13 +266,16 @@ export function expandRandomTerms(
 ): { expanded: ExpandedRandomTerm[]; noColumns: number | undefined } {
   const expanded: ExpandedRandomTerm[] = [];
   let noColumns: number | undefined;
+  // (a call, log(x), stays a call: predictions evaluate it on their data)
+  const calls = formulaCalls({ response: undefined, rhs: ONE }, ...bars.map((bar) => bar.lhs));
+  const variable = (name: string): FormulaNode => ({ type: "var", name, ...(calls.has(name) ? { expr: calls.get(name)! } : {}) });
   bars.forEach((bar, barIndex) => {
     let lhsList: FormulaNode[] = [bar.lhs];
     if (bar.double) {
       const lhsTerms = termsOf(parsed, columns, bar.lhs);
       lhsList = lhsTerms.intercept ? [{ type: "num", value: 1, text: "1" }] : [];
       for (const t of lhsTerms.terms) {
-        const term = t.map((v): FormulaNode => ({ type: "var", name: lhsTerms.variables[v]! })).reduce((l, r) => ({ type: "binary", op: ":", left: l, right: r }));
+        const term = t.map((v) => variable(lhsTerms.variables[v]!)).reduce((l, r) => ({ type: "binary", op: ":", left: l, right: r }));
         lhsList.push({ type: "binary", op: "+", left: { type: "num", value: 0, text: "0" }, right: term });
       }
       if (lhsList.length === 0) noColumns ??= barIndex;
@@ -265,6 +284,68 @@ export function expandRandomTerms(
     for (const lhs of lhsList) for (const groupVariables of factors) expanded.push({ lhs, groupVariables, bar: barIndex });
   });
   return { expanded, noColumns };
+}
+
+/** Z (level-major within each term), and Λ_θ, θ and its bounds, of the terms */
+function randomParts(terms: readonly RandomEffectsTerm[], groups: readonly GroupingFactor[]): Pick<MixedModelStructure, "z" | "zColLevels" | "theta" | "lower" | "lambda"> {
+  const z: SparseColumn[] = [];
+  const zColLevels: string[] = [];
+  const theta: number[] = [];
+  const lower: number[] = [];
+  const lambda: CovarianceFactorEntry[] = [];
+  for (const t of terms) {
+    const { levels, codes } = groups[t.group]!;
+    const nc = t.columns.length;
+    // the rows are visited once, in order, each appended to the columns of its level
+    const columns: SparseColumn[] = Array.from({ length: levels.length * nc }, () => ({ rows: [], values: [] }));
+    for (let i = 0; i < t.matrix.length; i++) {
+      const row = t.matrix[i]!;
+      const base = codes[i]! * nc;
+      for (let j = 0; j < nc; j++) {
+        const v = row[j]!;
+        if (v === 0) continue;
+        const col = columns[base + j]!;
+        col.rows.push(i);
+        col.values.push(v);
+      }
+    }
+    for (let l = 0; l < levels.length; l++) {
+      for (let j = 0; j < nc; j++) {
+        z.push(columns[l * nc + j]!);
+        zColLevels.push(levels[l]!);
+      }
+    }
+    // the lower triangle of the term's block in column-major order: its index in θ
+    const triangle: number[][] = Array.from({ length: nc }, () => new Array<number>(nc).fill(-1));
+    let k = t.thetaOffset;
+    for (let j = 0; j < nc; j++) {
+      for (let i = j; i < nc; i++) {
+        triangle[i]![j] = k++;
+        theta.push(i === j ? 1 : 0);
+        lower.push(i === j ? 0 : -Infinity);
+      }
+    }
+    for (let l = 0; l < t.nLevels; l++) {
+      const base = t.zOffset + l * nc;
+      for (let j = 0; j < nc; j++) for (let i = j; i < nc; i++) lambda.push({ row: base + i, col: base + j, theta: triangle[i]![j]! });
+    }
+  }
+  return { z, zColLevels, theta, lower, lambda };
+}
+
+/** The structure without the column `column` of the random-effects term `term`, or without the term where it has no other */
+export function withoutEffect<S extends MixedModelStructure>(s: S, term: number, column: number): S {
+  let [zOffset, thetaOffset] = [0, 0];
+  const terms = s.terms.flatMap((given, k): RandomEffectsTerm[] => {
+    const keep = given.columns.map((_, j) => j).filter((j) => k !== term || j !== column);
+    const nc = keep.length;
+    if (nc === 0) return [];
+    const t = { ...given, columns: keep.map((j) => given.columns[j]!), matrix: given.matrix.map((row) => keep.map((j) => row[j]!)), zOffset, thetaOffset };
+    zOffset += given.nLevels * nc;
+    thetaOffset += (nc * (nc + 1)) / 2;
+    return [t];
+  });
+  return { ...s, terms, ...randomParts(terms, s.groups), q: zOffset };
 }
 
 /**
@@ -412,49 +493,7 @@ export function mixedModelStructure(
     if (t.matrix.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError(`NA/NaN/Inf in the random-effects term (${t.label})`);
   }
 
-  // Z (level-major within each term), and Λ_θ, θ and its bounds
-  const z: SparseColumn[] = [];
-  const zColLevels: string[] = [];
-  const theta: number[] = [];
-  const lower: number[] = [];
-  const lambda: CovarianceFactorEntry[] = [];
-  for (const t of terms) {
-    const { levels, codes } = groups[t.group]!;
-    const nc = t.columns.length;
-    // the rows are visited once, in order, each appended to the columns of its level
-    const columns: SparseColumn[] = Array.from({ length: levels.length * nc }, () => ({ rows: [], values: [] }));
-    for (let i = 0; i < n; i++) {
-      const row = t.matrix[i]!;
-      const base = codes[i]! * nc;
-      for (let j = 0; j < nc; j++) {
-        const v = row[j]!;
-        if (v === 0) continue;
-        const col = columns[base + j]!;
-        col.rows.push(i);
-        col.values.push(v);
-      }
-    }
-    for (let l = 0; l < levels.length; l++) {
-      for (let j = 0; j < nc; j++) {
-        z.push(columns[l * nc + j]!);
-        zColLevels.push(levels[l]!);
-      }
-    }
-    // the lower triangle of the term's block in column-major order: its index in θ
-    const triangle: number[][] = Array.from({ length: nc }, () => new Array<number>(nc).fill(-1));
-    let k = t.thetaOffset;
-    for (let j = 0; j < nc; j++) {
-      for (let i = j; i < nc; i++) {
-        triangle[i]![j] = k++;
-        theta.push(i === j ? 1 : 0);
-        lower.push(i === j ? 0 : -Infinity);
-      }
-    }
-    for (let l = 0; l < t.nLevels; l++) {
-      const base = t.zOffset + l * nc;
-      for (let j = 0; j < nc; j++) for (let i = j; i < nc; i++) lambda.push({ row: base + i, col: base + j, theta: triangle[i]![j]! });
-    }
-  }
+  const { z, zColLevels, theta, lower, lambda } = randomParts(terms, groups);
 
   // check.nobs.vs.rankZ (lme4's control; default "ignore"): rank(Z) by a pivoted QR of Z dense, the Small forms only
   // when Z has fewer than 1e6 elements (as lme4's help says); n must exceed it (lmer; glmer: at least it)
@@ -475,7 +514,10 @@ export function mixedModelStructure(
   let xColNames = fixedDesign.colNames;
   let xAssign = fixedDesign.assign;
   if (xColNames.length > 0 && checks.rankX !== "ignore") {
-    const decomposition = qr(x);
+    // (by the rows of positive weight, those of the fit: a level that occurs only in rows of weight 0 has a column of
+    // zeros there, and the fit failed)
+    const weights = options.dropMask === undefined ? undefined : frame.rows.map((i) => options.dropMask![i]!);
+    const decomposition = qr(weights?.some((w) => w === 0) ? x.filter((_, i) => weights[i]! !== 0) : x);
     const aliased = new Set(decomposition.pivot.slice(decomposition.rank));
     if (aliased.size > 0) {
       if (checks.rankX === "stop.deficient") {

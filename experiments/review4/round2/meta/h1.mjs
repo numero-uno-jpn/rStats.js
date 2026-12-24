@@ -1,0 +1,2 @@
+const L=await import('../lib/'+process.argv[2]+'.mjs');const o={measure:'OR',model:'CM.EL',ai:[19,3,19,16,0,5],n1i:[19,8,19,16,5,5],ci:[0,0,3,8,3,6],n2i:[5,6,16,18,13,14]};
+const t=Date.now();try{const f=L.rmaGlmm(o);console.log(process.argv[2],Date.now()-t,'ms tau',Math.sqrt(f.tau2),'beta',f.beta,'se',f.se,'ll',f['fit.stats']??f.logLik)}catch(e){console.log(process.argv[2],Date.now()-t,e.message)}

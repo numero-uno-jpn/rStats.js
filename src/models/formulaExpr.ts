@@ -12,13 +12,19 @@
 // used wherever the call appears, also nested inside another call (`I(scale(x)^2)`: R recomputes the inner scale()
 // from the new data; the user's choice 2, a documented departure from R).
 
+import { naLabels } from "../internal/missing.js";
 import { formatR } from "../htest/core/simulate.js";
-import { levelKey, numberLevels, type LevelValue } from "../internal/levels.js";
+import { emptyIsMissingIn, levelKey, numberLevels, type LevelValue } from "../internal/levels.js";
 import { compareCodePoints } from "./modelFrame.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 
 /** A syntactic name (as src/models/formula.ts) */
-export const NAME = /^(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*/u;
+// (the source of a name, for the other patterns of the library that hold one: nameSource; with the flag "u")
+export const nameSource = String.raw`(?:[\p{L}\p{Nl}.]|(?![0-9])\p{Nd})[\p{L}\p{Nl}\p{Nd}\p{M}._]*`;
+export const NAME = new RegExp(`^${nameSource}`, "u");
+const WHOLE_NAME = new RegExp(`^${nameSource}$`, "u");
+/** Whether a text is a variable name as the formulas read one (as lm: letters of any script) */
+export const isName = (s: string): boolean => WHOLE_NAME.test(s);
 
 /** An expression inside a formula call. */
 export type Expr =
@@ -123,8 +129,9 @@ export function parseExpr(src: string): Expr {
         if (!isOp(next(), ")")) throw invalid(`missing ')' in the call ${t.s}()`);
         return { t: "call", fn: t.s, args };
       }
-      if (t.s === "TRUE" || t.s === "T") return { t: "bool", v: true };
-      if (t.s === "FALSE" || t.s === "F") return { t: "bool", v: false };
+      if (t.s === "TRUE") return { t: "bool", v: true };
+      if (t.s === "FALSE") return { t: "bool", v: false };
+      // (T and F are names, as in R: a column of that name shadows the logical constant, columnValue)
       if (t.s === "pi") return { t: "name", v: "pi" };
       return { t: "name", v: t.s };
     }
@@ -199,7 +206,8 @@ export function exprVariables(e: Expr, out: string[] = []): string[] {
       exprVariables(e.r, out);
       break;
     case "call":
-      for (const a of e.args) exprVariables(a.value, out);
+      // (a flag given by name, raw = T, is the constant TRUE or FALSE, not a column)
+      for (const a of e.args) if (!(a.name !== undefined && a.value.t === "name" && (a.value.v === "T" || a.value.v === "F"))) exprVariables(a.value, out);
       break;
     default:
   }
@@ -264,9 +272,12 @@ const warnOnce = (ctx: EvalContext, w: string): void => {
 
 function columnValue(name: string, ctx: EvalContext): Value {
   if (name === "pi" && !Object.hasOwn(ctx.data, "pi")) return { k: "num", v: [Math.PI] };
+  if ((name === "T" || name === "F") && !Object.hasOwn(ctx.data, name)) return { k: "lgl", v: [name === "T"] };
   const col = Object.hasOwn(ctx.data, name) ? ctx.data[name] : undefined;
   if (col === undefined) throw new RangeError(`object '${name}' not found`);
-  const vals = Array.from(col as ArrayLike<unknown>);
+  let vals = Array.from(col as ArrayLike<unknown>);
+  // ("" among numbers is a missing value, 1.49.2; in a column of strings it stays a level: naLabels)
+  if (vals.includes("")) vals = naLabels(vals);
   const given = ctx.levels !== undefined && Object.hasOwn(ctx.levels, name) ? ctx.levels[name] : undefined;
   if (given !== undefined) return givenFactor(name, vals, given);
   const kinds = new Set(vals.filter((x) => x !== null && x !== undefined && !(typeof x === "number" && Number.isNaN(x))).map((x) => typeof x));
@@ -281,8 +292,9 @@ function columnValue(name: string, ctx: EvalContext): Value {
 /** A column with levels given (the model frames' rule, src/models/modelFrame.ts): R's factor(x, levels = ...) */
 function givenFactor(name: string, vals: readonly unknown[], given: readonly LevelValue[]): Value {
   if (!Array.isArray(given)) throw new TypeError(`levels of '${name}' must be an array`);
+  const emptyIsMissing = emptyIsMissingIn(given);
   const levels = given.map((l) => {
-    const t = levelKey(l);
+    const t = levelKey(l, emptyIsMissing);
     if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
     if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
     return t;
@@ -290,14 +302,14 @@ function givenFactor(name: string, vals: readonly unknown[], given: readonly Lev
   const seen = new Set<string>();
   const dup = levels.findIndex((l) => seen.size === seen.add(l).size);
   if (dup >= 0) throw new RangeError(`factor level [${dup + 1}] is duplicated`);
-  const kinds = new Set(vals.filter((x) => levelKey(x) !== null).map((x) => typeof x));
+  const kinds = new Set(vals.filter((x) => levelKey(x, emptyIsMissing) !== null).map((x) => typeof x));
   if (kinds.size > 1) throw new TypeError(`column '${name}' mixes ${[...kinds].join(" and ")} values`);
   const pos = new Map(levels.map((l, i) => [l, i]));
   // a value not among the levels is missing, as in R (its row is dropped); `unlisted` keeps which rows, for the reason
   // "notInLevels" of dataUsage (the survival formulas pass it to the model frame)
   const unlisted = new Array<boolean>(vals.length).fill(false);
   const codes = vals.map((x, i) => {
-    const t = levelKey(x);
+    const t = levelKey(x, emptyIsMissing);
     if (t === undefined) throw new TypeError(`column '${name}' has values of an unsupported type`);
     if (t === null) return -1;
     const c = pos.get(t);
@@ -340,6 +352,8 @@ function mathFn(name: string, f: (x: number) => number, arg: Value, ctx: EvalCon
 
 function arith(op: string, a: Value, b: Value, ctx: EvalContext): Value {
   if (["==", "!=", "<", ">", "<=", ">="].includes(op)) {
+    // (the levels of a factor have no order; R gives NA with a warning, which would leave no rows)
+    if (op !== "==" && op !== "!=" && (a.k === "fac" || b.k === "fac")) throw new RangeError(`'${op}' is not meaningful for factors`);
     const cmp = (x: number | string, y: number | string): boolean => {
       switch (op) {
         case "==": return x === y;
@@ -350,13 +364,16 @@ function arith(op: string, a: Value, b: Value, ctx: EvalContext): Value {
         default: return x >= y;
       }
     };
-    const asCmp = (v: Value): (number | string | null)[] => {
+    const textual = (v: Value): boolean => v.k === "str" || v.k === "fac";
+    const asCmp = (v: Value, other: Value): (number | string | null)[] => {
+      // (a logical against text is "TRUE" or "FALSE", as R)
+      if (v.k === "lgl" && textual(other)) return asNumbers(v, op).map((x) => (Number.isNaN(x) ? null : x !== 0 ? "TRUE" : "FALSE"));
       if (v.k === "str") return v.v;
       if (v.k === "fac") return v.codes.map((c) => (c < 0 ? null : v.levels[c]!));
       return asNumbers(v, op).map((x) => (Number.isNaN(x) ? null : x));
     };
-    let xa = asCmp(a);
-    let xb = asCmp(b);
+    let xa = asCmp(a, b);
+    let xb = asCmp(b, a);
     // a string against a number compares the number's text, as R
     if (xa.some((x) => typeof x === "string") !== xb.some((x) => typeof x === "string")) {
       const s = (x: number | string | null): string | null => (x === null ? null : typeof x === "number" ? formatR(x) : x);
@@ -551,8 +568,9 @@ function evalCall(e: Extract<Expr, { t: "call" }>, ctx: EvalContext): Value {
     case "ns":
     case "bs":
       return evalSpline(e, label, ctx);
-    case "strata":
     case "cluster":
+      throw new RangeError("cluster() is only allowed as a term of coxph and survreg");
+    case "strata":
     case "Surv":
       throw new RangeError(`${e.fn}() is only allowed as a term of the survival functions (coxph, survfit, survreg)`);
     default:
@@ -728,6 +746,8 @@ function evalPoly(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalConte
   if (degree.length !== 1 || !(degree[0]! >= 1) || !Number.isInteger(degree[0]!)) throw new RangeError("'degree' must be at least 1");
   const D = degree[0]!;
   const xs = varExprs.map((v) => asNumbers(evalExpr(v, ctx), "poly()"));
+  // (poly(x, z, 2): the unnamed 2 is no variable; it was taken as one of length 1, and the other rows dropped)
+  if (xs.some((x) => x.length !== xs[0]!.length)) throw new RangeError("poly(): the variables' lengths differ (with several variables, give the degree by name: degree = 2)");
   const prior = ctx.state[label];
   const predicting = prior?.kind === "poly" && ctx.predicting;
   if (!predicting && xs.some((x) => x.some((t) => Number.isNaN(t)))) throw new RangeError("missing values are not allowed in 'poly'");

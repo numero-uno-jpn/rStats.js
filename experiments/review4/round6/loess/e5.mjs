@@ -1,0 +1,8 @@
+// who triggers: vertex growth/slope/reduced for ordinary data (old changed) + anova + min n
+import {N,O,M,rng,nor,direct,dot,kinds} from "./u.mjs";
+const r=rng(41),T=Date.now(),st={};let c=0;const ks=['unif','norm','exp','int10','int30','age','year','lnorm'];
+while(Date.now()-T<45000){const k=ks[c++%ks.length],n=[6,10,15,20,30,50,100,200][Math.floor(r()*8)];const x=Array.from({length:n},()=>kinds[k](r));if(new Set(x).size<4)continue;const degree=1+Math.floor(r()*2),span=[.3,.5,.75,.75,1][Math.floor(r()*5)];if(n*span<degree+2)continue;
+ const y=x.map(v=>10+Math.sin(v)+nor(r)),a=N.loess(x,y,{degree,span}),o=O.loess(x,y,{degree,span});const q=st[k]??={fits:0,fitsObs:0,obs:0,obsChanged:0,nearer:0,farther:0,max:0,medEnp:0,fitsGrid:0,gridCh:0,gNearer:0,gFarther:0,gmax:0};q.fits++;let any=0;
+ x.forEach((v,i)=>{q.obs++;const d=Math.abs(a.fitted[i]-o.fitted[i]);if(d>1e-6){any=1;q.obsChanged++;q.max=Math.max(q.max,d);const D=dot(direct(x,x.map(()=>1),v,span,degree).row,y);Math.abs(a.fitted[i]-D)<=Math.abs(o.fitted[i]-D)?q.nearer++:q.farther++}});q.fitsObs+=any;q.medEnp=Math.max(q.medEnp,Math.abs(a.enp-o.enp));
+ const lo=Math.min(...x),hi=Math.max(...x),g=Array.from({length:50},(_,i)=>lo+(hi-lo)*i/49),pa=N.predictLoess(a,g).fit,po=O.predictLoess(o,g).fit;any=0;g.forEach((v,i)=>{const d=Math.abs(pa[i]-po[i]);if(d>1e-6||Number.isNaN(d)){any=1;q.gridCh++;q.gmax=Math.max(q.gmax,d||0);const D=direct(x,x.map(()=>1),v,span,degree);if(D){const e=dot(D.row,y);Math.abs(pa[i]-e)<=Math.abs(po[i]-e)+1e-9?q.gNearer++:q.gFarther++}}});q.fitsGrid+=any}
+for(const k in st)for(const j in st[k])st[k][j]=+st[k][j].toPrecision(3);console.table(st);

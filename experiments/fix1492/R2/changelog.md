@@ -1,0 +1,5 @@
+- clmConfint, link "cauchit" without a scale part: in about 3 % of the limits of small samples (n 15 to 100) the profile followed a lower maximum and the limit was too near to the estimate, without a warning (an upper limit of 8.00 is between 12 and 16). The limits are now those of the highest maximum found from several starts.
+- clmConfint, scale and nominal effects: a jump was reported, or not, depending on whether a weight of 2 was written as two rows (-1.80 with "jumps"; -2.66 both ways now).
+- clmConfint, nominal effects with a category that a group lacks: NaN for some orders of the rows or units of x; now the same limits for all.
+- clmConfint, scale model, more than 100 rows: a jump of the profile at a slope of 0 was missed (limit 0.00055; now 0, with the warning).
+- clmConfint, cauchit with a scale model: a limit of about 375 for a scale coefficient whose profile has levelled off; now Infinity, with the warning.

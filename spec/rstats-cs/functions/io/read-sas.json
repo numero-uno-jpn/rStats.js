@@ -608,6 +608,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-io-files.test.ts",
+      "test/fix1492-review-io.test.ts",
       "test/fuzz1351-io-haven.test.ts",
       "test/io/debug144-io.test.ts",
       "test/io/demoSamples.test.ts",

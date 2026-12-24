@@ -1,0 +1,1 @@
+- lmer, REML: false, error "lmer: the criterion decreases without bound as theta grows (...)": followed by ". REML: true gives an estimate for these data" where lmer with REML: true returns a fit.

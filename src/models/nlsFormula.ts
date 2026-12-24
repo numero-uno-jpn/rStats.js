@@ -1,5 +1,6 @@
 // Nonlinear model formula parser, expression evaluator, and symbolic derivatives.
 // Independently derived from elementary calculus and the model equations in oracle/nls-behaviour.md.
+import { NAME } from "./formulaExpr.js";
 
 export type NlsExpr =
   | { type: "number"; value: number }
@@ -41,7 +42,7 @@ function tokenize(source: string): Token[] {
     if (/\s/.test(c)) { i++; continue; }
     const number = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(source.slice(i));
     if (number) { out.push({ kind: "number", text: number[0] }); i += number[0].length; continue; }
-    const name = /^[A-Za-z.][A-Za-z0-9._]*/.exec(source.slice(i));
+    const name = NAME.exec(source.slice(i));
     if (name) { out.push({ kind: "name", text: name[0] }); i += name[0].length; continue; }
     if ("+-*/^(),".includes(c)) { out.push({ kind: "operator", text: c }); i++; continue; }
     throw new SyntaxError("invalid nonlinear expression: unexpected character " + c);
@@ -271,7 +272,17 @@ export function evaluateNlsWithGradient(
   parameterNames: readonly string[],
 ): { value: number; gradient: number[] } {
   const value = evaluateNlsExpression(expr, data, parameters);
-  const gradient = parameterNames.map(name => evaluateNlsExpression(differentiateNls(expr, name), data, parameters));
+  const gradient = parameterNames.map(name => {
+    const symbolic = evaluateNlsExpression(differentiateNls(expr, name), data, parameters);
+    if (Number.isFinite(symbolic) || !Number.isFinite(value)) return symbolic;
+    // a finite value whose symbolic derivative is 0 x Inf or Inf / Inf (x^p at x = 0, a logistic far from its
+    // midpoint): the central difference, which is the limit there
+    const p = parameters[name]!;
+    const h = 6e-6 * (Math.abs(p) || 1);
+    const at = (v: number): number => evaluateNlsExpression(expr, data, { ...parameters, [name]: v });
+    const numeric = (at(p + h) - at(p - h)) / (2 * h);
+    return Number.isFinite(numeric) ? numeric : symbolic;
+  });
   return { value, gradient };
 }
 

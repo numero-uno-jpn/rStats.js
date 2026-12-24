@@ -42,6 +42,8 @@ export interface Sas7bdatMetadata extends ImportMetadata {
   readonly encoding: string;
   /** Whether the file declares its encoding (its character set code is not 0) */
   readonly encodingDeclared: boolean;
+  /** Whether the file declares UTF-8 (whatever encoding it was read in) */
+  readonly declaresUtf8: boolean;
   readonly byteOrder: "little" | "big";
   readonly bitness: 32 | 64;
   readonly compression: "none" | "RLE" | "RDC";
@@ -203,7 +205,7 @@ function readHeader(input:Bytes,options:ReadSas7bdatOptions) {
   if(pageCount>(options.maxPages??1_000_000)) throw new BinaryFormatRangeError("SAS7BDAT: page count exceeds configured limit.", { format: "SAS7BDAT", code: "PAGE_LIMIT", offset: start + 40, section: "file-header" });
   if(headerSize+pageCount*pageSize>input.length) throw new BinaryFormatRangeError("SAS7BDAT: declared pages exceed file length.", { format: "SAS7BDAT", code: "TRUNCATED_PAGE_DATA", offset: input.length, section: "pages" });
   const pageHeaderSize=is64?40:24, pointerSize=is64?24:12, sigSize=is64?8:4;
-  return {is64,le,headerSize,pageSize,pageCount,pageHeaderSize,pointerSize,sigSize,decoder,encoding:name,encodingDeclared:encodingCode!==0,
+  return {is64,le,headerSize,pageSize,pageCount,pageHeaderSize,pointerSize,sigSize,decoder,encoding:name,encodingDeclared:encodingCode!==0,declaresUtf8:encodingCode===20,
     tableName:decoder.decode(input.subarray(92,124)).replace(/[\0 ]+$/g,"")};
 }
 function readPages(input:Bytes,h:ReturnType<typeof readHeader>):Page[] {
@@ -399,7 +401,10 @@ export function readSas7bdat(input:BinaryBufferInput,options:ReadSas7bdatOptions
     informat:fmt(c.informatRef,c.informatWidth,c.informatDigits,m.blobs,h.decoder)
   }));
   const names=variables.map(v=>v.name);
-  if(names.some(n=>!n)||new Set(names.map(n=>n.toLowerCase())).size!==names.length) throw new BinaryFormatSyntaxError("SAS7BDAT: empty or duplicate variable names.", { format: "SAS7BDAT", code: "INVALID_VARIABLE_NAMES", section: "variable-metadata" });
+  // (SAS names ignore case; only ASCII letters are folded. Names read as windows-1252 may still be bytes to be decoded
+  // ("auto"), where 83 41 and 83 61 are two kana of Shift_JIS: beyond ASCII they are compared as they are)
+  const raw=h.decoder.encoding==="windows-1252";
+  if(names.some(n=>!n)||new Set(names.map(n=>raw&&/[^\x00-\x7f]/.test(n)?n:n.replace(/[A-Z]/g,c=>c.toLowerCase()))).size!==names.length) throw new BinaryFormatSyntaxError("SAS7BDAT: empty or duplicate variable names.", { format: "SAS7BDAT", code: "INVALID_VARIABLE_NAMES", section: "variable-metadata" });
   const columns:Record<string,DataValue[]>=Object.fromEntries(names.map(n=>[n,[]]));
   let decoded=0,deleted=0,totalBytes=0;
   const append=(row:Bytes,sourceOffset?:number)=>{if(row.length!==m.rowLength) throw new BinaryFormatSyntaxError("SAS7BDAT: decoded row width does not match row-size metadata.", { format: "SAS7BDAT", code: "DECODED_ROW_WIDTH_MISMATCH", offset: sourceOffset, section: "row-data", record: decoded + 1 }); if(decoded>=maxRows) throw new BinaryFormatRangeError("SAS7BDAT: row count exceeds configured limit.", { format: "SAS7BDAT", code: "DECODED_ROW_LIMIT", offset: sourceOffset, section: "row-data", record: decoded + 1 }); totalBytes+=m.rowLength; if(totalBytes>maxDataBytes) throw new BinaryFormatRangeError("SAS7BDAT: decoded data exceeds configured byte limit.", { format: "SAS7BDAT", code: "DECODED_DATA_SIZE_LIMIT", offset: sourceOffset, section: "row-data", record: decoded + 1 }); const vals=decodeRow(row,m.cols,h); for(let i=0;i<names.length;i++) columns[names[i]!]!.push(vals[i]!); decoded++;};
@@ -490,7 +495,7 @@ export function readSas7bdat(input:BinaryBufferInput,options:ReadSas7bdatOptions
   if(deleted!==m.deletedRows) throw new BinaryFormatRangeError(`SAS7BDAT: found ${deleted} deleted rows; header declares ${m.deletedRows}.`, { format: "SAS7BDAT", code: "DELETED_ROW_COUNT_MISMATCH", section: "dataset-row-counts" });
   if(declaredLive>=0 && decoded!==declaredLive) throw new BinaryFormatRangeError(`SAS7BDAT: decoded ${decoded} live rows; header declares ${declaredLive}.`, { format: "SAS7BDAT", code: "LIVE_ROW_COUNT_MISMATCH", section: "dataset-row-counts" });
   return {names,columns,nrow:decoded,ncol:names.length,metadata:{
-    format:"SAS7BDAT",tableName:h.tableName,fileLabel:m.fileLabel,encoding:h.encoding,encodingDeclared:h.encodingDeclared,
+    format:"SAS7BDAT",tableName:h.tableName,fileLabel:m.fileLabel,encoding:h.encoding,encodingDeclared:h.encodingDeclared,declaresUtf8:h.declaresUtf8,
     byteOrder:h.le?"little":"big",bitness:h.is64?64:32,compression:m.compression,
     declaredRows:m.declaredRows,deletedRows:m.deletedRows,variables
   }};

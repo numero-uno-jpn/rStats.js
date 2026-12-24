@@ -1,0 +1,30 @@
+2 1 4 kappa 1e+06 : nobs 64 sigma2 0.782628443 loglik -86.8780967  differences: 64 0.782628443 -82.9689549 
+2 1 4 kappa 1e+08 : nobs 64 sigma2 0.782628451 loglik -82.9689551  differences: 64 0.782628443 -82.9689549 
+2 1 12 kappa 1e+06 : nobs 56 sigma2 0.754901773 loglik -74.4398728  differences: 56 0.754901773 -71.5878639 
+2 1 12 kappa 1e+08 : nobs 56 sigma2 0.754901769 loglik -71.587864  differences: 56 0.754901773 -71.5878639 
+2 2 4 kappa 1e+06 : nobs 60 sigma2 0.73070647 loglik -78.3190705  differences: 60 0.73070647 -75.7240086 
+2 2 4 kappa 1e+08 : nobs 60 sigma2 0.730706433 loglik -75.7240093  differences: 60 0.73070647 -75.7240086 
+2 2 12 kappa 1e+06 : nobs 44 sigma2 0.72469548 loglik -56.8070661  differences: 44 0.724695482 -55.3492132 
+2 2 12 kappa 1e+08 : nobs 44 sigma2 0.724695468 loglik -59.0105599  differences: 44 0.724695482 -55.3492132 
+1 2 7 kappa 1e+06 : nobs 55 sigma2 0.697318464 loglik -72.1265055  differences: 55 0.697318464 -68.12751 
+1 2 7 kappa 1e+08 : nobs 55 sigma2 0.697318474 loglik -68.1275101  differences: 55 0.697318464 -68.12751 
+1 2 12 kappa 1e+06 : nobs 45 sigma2 0.719133013 loglik -60.2272489  differences: 45 0.719133013 -56.4337828 
+1 2 12 kappa 1e+08 : nobs 45 sigma2 0.719133025 loglik -56.4337828  differences: 45 0.719133013 -56.4337828 
+1 1 12 kappa 1e+06 : nobs 57 sigma2 0.7440237 loglik -72.4525483  differences: 57 0.7440237 -72.4525483 
+1 1 12 kappa 1e+08 : nobs 57 sigma2 0.7440237 loglik -72.4525483  differences: 57 0.7440237 -72.4525483 
+2 0 1 kappa 1e+06 : nobs 68 sigma2 0.824735951 loglik -89.9362922  differences: 68 0.824735951 -89.9362922 
+2 0 1 kappa 1e+08 : nobs 68 sigma2 0.824735951 loglik -89.9362921  differences: 68 0.824735951 -89.9362922 
+ar1 0.4 nobs 68 sigma2 0.778534703 loglik -93.9862133 
+ar1 0.41 nobs 68 sigma2 0.774074234 loglik -93.8287347 
+ar1 0.42 nobs 68 sigma2 0.769829223 loglik -93.6803572 
+ar1 0.43 nobs 68 sigma2 0.765799714 loglik -93.5412462 
+ar1 0.44 nobs 68 sigma2 0.761985754 loglik -93.4115633 
+ar1 0.45 nobs 68 sigma2 0.758387395 loglik -93.2914658 
+ar1 0.46 nobs 68 sigma2 0.753626318 loglik -89.0388658 
+ar1 0.47 nobs 68 sigma2 0.750477081 loglik -88.923149 
+ar1 0.48 nobs 68 sigma2 0.747543444 loglik -88.8172277 
+ar1 0.49 nobs 68 sigma2 0.744825471 loglik -88.7212315 
+ar1 0.5 nobs 68 sigma2 0.742323233 loglik -88.6352844 
+ar1 0.51 nobs 68 sigma2 0.740036806 loglik -88.559504 
+ar1 0.52 nobs 68 sigma2 0.73796627 loglik -88.4940019 
+free: 0.576726035 var 0.0092073515 nobs 68 loglik -88.3216492 

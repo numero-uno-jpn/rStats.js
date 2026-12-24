@@ -1,0 +1,11 @@
+f <- function(...) { r <- tryCatch(withCallingHandlers({ p <- power.prop.test(...); c(p$p1, p$p2, p$power) }, warning = function(w) { cat("W:", conditionMessage(w), "\n"); invokeRestart("muffleWarning") }), error = function(e) conditionMessage(e)); print(r, digits = 10) }
+f(n = 3.24, p2 = 0.9506, sig.level = 3.57e-4, power = 0.00123)
+f(n = 3.24, p1 = 0.0494, sig.level = 3.57e-4, power = 0.00123)
+f(n = 3.24, p1 = 0.0494, sig.level = 3.57e-4, power = 0.00123, alternative = "one.sided")
+f(n = 10, p2 = 0.2, power = 0.9)
+f(n = 10, p1 = 0.8, power = 0.9)
+f(n = 5, p2 = 0.5, power = 0.99)
+f(n = 5, p1 = 0.5, power = 0.99)
+f(n = 100, p2 = 0.5, power = 0.01)
+f(n = 100, p1 = 0.5, power = 0.01)
+f(n = 100, p2 = 0.5, power = 0.03, strict = TRUE)

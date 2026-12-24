@@ -304,6 +304,209 @@
       ]
     },
     {
+      "id": "D1671",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **loess with unequal prior weights** (1.49.2): one.delta and two.delta, and with them s, the standard errors and the F of `anovaLoess`, belong to the weighted sum of squares, so that at a very large span s is `lm`'s sigma; R's are those of the unweighted operator (s 1.0447 for 1.0549). The fit and enp are R's.",
+        "ja": "- **重みが等しくない loess** (1.49.2): one.delta と two.delta、したがって s・標準誤差・`anovaLoess` の F は重みつき平方和に対応し、span がとても大きいとき s は `lm` の sigma になります。R のものは重みのない作用素のものです (1.0549 のところ s が 1.0447)。当てはめと enp は R と同じです。"
+      },
+      "functions": [
+        "loess",
+        "predictLoess",
+        "anovaLoess",
+        "lm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R093"
+      ],
+      "evidence": [
+        "experiments/fix1492/J7/j7.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:r-version",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1672",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **loess, family symmetric, around a gross outlier** (1.49.2): a point whose neighbours all have robustness weight 0 is judged by the median of its neighbourhood; R takes the fit there as 0, up to 0.29 from the clean fit in an example (rStats.js 0.03).",
+        "ja": "- **大きな外れ値のまわりの symmetric の loess** (1.49.2): 近くの点の頑健化の重みがすべて 0 の点は、近傍の中央値で判断します。R はそこの当てはめを 0 とみなし、ある例で外れ値のない当てはめから最大 0.29 離れます (rStats.js は 0.03)。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R094"
+      ],
+      "evidence": [
+        "experiments/fix1492/J7/j7b.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1673",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Where loess leaves R's interpolated surface** (one predictor, the default surface, 1.49.2): near-ties (doses off by 1e-3), very skewed x, wide gaps or a value of x shared by many rows can make R's interpolant give values of any size (3133 for data at 40 to 50) or miss even a straight line (by 1.93). Where a row of the interpolant is many times as uncertain as the local fit it stands for, the whole fit takes the direct surface, R's `surface = \"direct\"`, with a warning; the result's `surface` says so. A second warning tells of a curve that is far more uncertain between the values of x than at them. Values of x equal up to rounding (0.3 and 0.1 + 0.2) are one value, a point at the bandwidth up to rounding has weight 0, and a direction in which the neighbours hardly differ is left out of the local polynomial, without a warning for the direct surface. Known limits: one outlier beside a value of x that half of the rows share can still move its neighbours.",
+        "ja": "- **loess が R の補間面を使わない所** (予測変数 1 つ、既定の面、1.49.2): ほとんど同じ値 (1e-3 ずれた用量)、極端に偏った x、広い隙間、多くの行が同じ値をとる x では、R の補間はどんな大きさの値にもなり (40〜50 のデータで 3133)、直線さえ外します (1.93)。補間の行が、それが表す局所の当てはめより何倍も不確かな所があれば、当てはめ全体を direct の面 (R の `surface = \"direct\"`) にし、警告します。結果の `surface` でも分かります。x の値の間で曲線がデータの所よりずっと不確かなときは、別の警告を出します。丸めの範囲で等しい x (0.3 と 0.1 + 0.2) は 1 つの値とし、丸めの範囲で帯域の端にある点の重みは 0、近くの点がほとんど違わない方向は局所の多項式から除きます (direct の面では警告なし)。残る限界: 半分の行が同じ値をとる x の隣の外れ値 1 つが、近くの当てはめを動かすことがあります。"
+      },
+      "functions": [
+        "loess",
+        "loessSmooth",
+        "predictLoess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q16/log.md",
+        "experiments/fix1492/Q18/log.md",
+        "experiments/review4/round7/main-f2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:large",
+        "topic:output",
+        "topic:ties",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1674",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A saturated loess** (as many parameters as points, 1.49.2): one.delta is 0, s and the standard errors are Infinity; R's one.delta is a rounding residue, so that s is NaN or a random number.",
+        "ja": "- **飽和した loess** (母数と点が同数、1.49.2): one.delta は 0、s と標準誤差は Infinity です。R の one.delta は丸めの残りなので、s は NaN か無意味な数になります。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/review4/round7/main-f2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "pkg:base-r",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D0906",
       "kind": "item",
       "section": {
@@ -316,8 +519,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **loess's interpolated surface with small cells dominated by ties** (floor(n span cell) <= 3, e.g. cars with span 0.3):\n  R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's.",
-        "ja": "- **同順位が多い小さなセルの loess の補間面** (floor(n span cell) <= 3、例えば span 0.3 の cars): R の頂点は見つかっておらず、\n  当てはめが違います (その例で 0.8)。セルあたり 4 点以上なら R と同じです。"
+        "en": "- **loess's interpolated surface with small cells dominated by ties** (floor(n span cell) <= 3, e.g. cars with span 0.3):\n  R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's, except where a value of x is repeated often (differences of about one standard error or less; R's vertices there were not found either).",
+        "ja": "- **同順位が多い小さなセルの loess の補間面** (floor(n span cell) <= 3、例えば span 0.3 の cars): R の頂点は見つかっておらず、\n  当てはめが違います (その例で 0.8)。セルあたり 4 点以上なら R と同じです。ただし x の同じ値が多く繰り返される所は違います (標準誤差 1 つ分ほどまで。ここでも R の頂点は見つかっていません)。"
       },
       "functions": [
         "loess"
@@ -343,7 +546,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -365,8 +568,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **loess with a constant x**: R's local fits are singular (NaN, with warnings); rStats.js's pseudoinverse gives the mean of y. With fewer points than the span needs (four points at the default span) the fit is R's, but R's loess warnings (a span too small, the pseudoinverse used) are not given.",
-        "ja": "- **x が定数の loess**: R の局所当てはめは特異になり NaN と警告を返します。rStats.js は擬似逆行列で y の平均を返します。スパンに比べて点が少ないとき (既定のスパンで 4 点) の当てはめは R と同じですが、R の loess の警告 (スパンが小さすぎる、擬似逆行列を使った) は出しません。"
+        "en": "- **loess with a constant x**: R's local fits are singular (NaN, with warnings); rStats.js gives the mean of y. With fewer points than the span needs (four points at the default span) the fit is R's, but R's loess warnings (a span too small, the pseudoinverse used) are not given.",
+        "ja": "- **x が定数の loess**: R の局所当てはめは特異になり NaN と警告を返します。rStats.js は y の平均を返します。スパンに比べて点が少ないとき (既定のスパンで 4 点) の当てはめは R と同じですが、R の loess の警告 (スパンが小さすぎる、擬似逆行列を使った) は出しません。"
       },
       "functions": [
         "loess"
@@ -395,8 +598,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-02",
-        "note": "from the 1.34.0 check"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -521,8 +723,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R). With many tied x and a fixed span (faithful's eruptions, quakes' depth, airquality's Temp with span 0.3) rStats.js's fit differed up to 0.4 % in 1.34.1: R orders tied x by y (an outside reader's account, experiments/emmixed135-chatgpt-answer.md, item 8), rStats.js kept the input's order; since 1.35.0 it orders them by y too and these fits agree with R.",
-        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。 同じ x が多く、span を固定したとき (faithful の eruptions、quakes の depth、airquality の Temp、span 0.3) は、1.34.1 では当てはめが最大 0.4 % ずれました。R は同じ x を y の順に並べ (外部の読み手の説明、experiments/emmixed135-chatgpt-answer.md の項目 8)、rStats.js は入力の順のままでした。1.35.0 から y の順に並べ、これらは R と一致します。"
+        "en": "- **supsmu**: the window is min(2k + 1, n) points, as R (before 1.30.0 rStats.js used one point fewer for even n: 3e-2 off at\n  span 1); with tied x the fits of the observations are averaged (as R in the middle and at the end of the data, not\n  always at its start or with weights, where R's rule was not found). With tied x and the default span \"cv\" the result\n  differs from R's (cars: up to 8.5 %): R's cross-validated residuals of the tweeter (span 0.05) differ there, and their\n  rule was not found (R's trace shows it; the midrange and woofer residuals, fixed spans with ties and \"cv\" without\n  ties agree with R). With many tied x and a fixed span (faithful's eruptions, quakes' depth, airquality's Temp with span 0.3) rStats.js's fit differed up to 0.4 % in 1.34.1: R orders tied x by y (an outside reader's account, experiments/emmixed135-chatgpt-answer.md, item 8), rStats.js kept the input's order; since 1.35.0 it orders them by y too and these fits agree with R. With \"cv\", the residual left out at a single x beside tied ones is the one before it (1.49.2), so that the fit does not depend on the origin of y.",
+        "ja": "- **supsmu**: 窓は R と同じく min(2k + 1, n) 点です (1.30.0 より前の rStats.js は偶数の n で 1 点少なく、span 1 で 3e-2 ずれた)。\n  同じ x では観測の当てはめを平均します (データの中ほどと終わりでは R と同じ。始まりと重みつきでは R の規則が見つからず違うことが\n  ある)。同じ x があり、span が既定の \"cv\" のときは、結果が R と違います (cars で最大 8.5 %)。狭い帯 (span 0.05) の交差検証の\n  残差がそこで R と違い、その規則は見つかっていません (R の trace で分かる。中間と広い帯の残差、同じ x のある固定の span、\n  同じ x のない \"cv\" は R と同じ)。 同じ x が多く、span を固定したとき (faithful の eruptions、quakes の depth、airquality の Temp、span 0.3) は、1.34.1 では当てはめが最大 0.4 % ずれました。R は同じ x を y の順に並べ (外部の読み手の説明、experiments/emmixed135-chatgpt-answer.md の項目 8)、rStats.js は入力の順のままでした。1.35.0 から y の順に並べ、これらは R と一致します。 \"cv\" で同じ x の隣に 1 つだけの x があるとき、除いた残差は 1 つ前のものです (1.49.2)。当てはめは y の原点によりません。"
       },
       "functions": [
         "supsmu"
@@ -551,7 +753,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-01"
+        "date": "2026-12-24"
       },
       "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-realdata-log.md).",
       "tags": [
@@ -968,8 +1170,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **loess with too few points for the local fits, or degree 0 with the vertex influence matrix** (`loess`, `loessSmooth`; 1.35.1; as D1039): R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"degree must be at least 1 for vertex influence matrix\") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives its own least-squares values without those warnings.",
-        "ja": "- **局所的な当てはめに対して点が少なすぎる、または頂点の影響行列で次数が 0 の loess** (`loess`、`loessSmooth`; 1.35.1; D1039 と同じ): R は警告し (\"span too small. fewer data values than degrees of freedom.\"、\"pseudoinverse used at ...\"、\"degree must be at least 1 for vertex influence matrix\")、その擬似逆行列の値 (しばしば 0 または NA) を返します。rStats.js はそれらの警告なしで、自前の最小二乗の値を返します。"
+        "en": "- **loess with too few points for the local fits, or degree 0 with the vertex influence matrix** (`loess`, `loessSmooth`; 1.35.1; as D1039): R warns (\"span too small. fewer data values than degrees of freedom.\", \"pseudoinverse used at ...\", \"degree must be at least 1 for vertex influence matrix\") and gives the values of its pseudoinverse (often 0 or NA); rStats.js gives its own least-squares values without those warnings. Since 1.49.2 a local fit whose neighbours have fewer different values than the degree needs is the polynomial of the highest degree they determine (with several predictors the least squares fit nearest to a constant), where R's pseudoinverse draws it towards 0; if ties lie exactly at the bandwidth, those nearest values count alike; NaN with a warning only where no neighbour has a positive weight; the robustness iterations of the symmetric family stop once the median absolute residual is 0 (R's rule there is not known); the direct surface centres its basis at the data where the one at the point loses a direction; negative, NaN, infinite or all-zero weights and a row of `newdata` of another width are errors; a point of weight 0 has no part in a local fit of `lowess`.",
+        "ja": "- **局所的な当てはめに対して点が少なすぎる、または頂点の影響行列で次数が 0 の loess** (`loess`、`loessSmooth`; 1.35.1; D1039 と同じ): R は警告し (\"span too small. fewer data values than degrees of freedom.\"、\"pseudoinverse used at ...\"、\"degree must be at least 1 for vertex influence matrix\")、その擬似逆行列の値 (しばしば 0 または NA) を返します。rStats.js はそれらの警告なしで、自前の最小二乗の値を返します。 1.49.2 からは、近くの点の異なる値が次数に足りないとき、それらで決まる最も高い次数の多項式です (予測変数が複数なら、定数に最も近い最小二乗の当てはめ)。R の擬似逆行列は 0 に引き寄せます。同順位がちょうど帯域の端にあるときは、その最も近い値を等しく数えます。正の重みの点が 1 つもない所だけ警告つきの NaN です。symmetric のロバスト化の反復は残差の絶対値の中央値が 0 になると止まります (そこでの R の規則は分からない)。direct の曲面は、点を中心にした基底が方向を失うとき、データを中心にします。負・NaN・無限大・すべて 0 の重みと、幅の違う `newdata` の行はエラーです。`lowess` では重み 0 の点は局所の当てはめに加わりません。"
       },
       "functions": [
         "loess",
@@ -988,19 +1190,25 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-smoothing-fns.json"
+        "experiments/fuzz1351-smoothing-fns.json",
+        "experiments/fix1492/Q1/01-loess.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:smoothing",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
         "topic:output",
-        "topic:validation"
+        "topic:ties",
+        "topic:validation",
+        "topic:weights"
       ]
     },
     {
@@ -1016,8 +1224,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Smoothers and spline bases of data near 1e±300** (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop (\"NA/NaN/Inf in foreign function call\") or lose the fit, and its bases overflow or underflow (\"non-finite knots\", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684).",
-        "ja": "- **1e±300 付近のデータでの平滑化器とスプライン基底** (`loess`、`smoothSpline`、`bs`、`ns`、`splineDesign`; 1.35.1): R の loess と smooth.spline は停止する (\"NA/NaN/Inf in foreign function call\") か当てはめを失い、その基底はオーバーフローまたはアンダーフローします (\"non-finite knots\"、NaN、またはスケーリングしないデータの基底から大きく外れる)。rStats.js の当てはめはそこで厳密で、その基底は尺度で割ったデータのものです (D0684 と同じ)。"
+        "en": "- **Smoothers and spline bases of data near 1e±300** (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop (\"NA/NaN/Inf in foreign function call\") or lose the fit, and its bases overflow or underflow (\"non-finite knots\", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684). (1.49.2: `loess` with one predictor is exact there; with several predictors it can still lose digits, see D1405.)",
+        "ja": "- **1e±300 付近のデータでの平滑化器とスプライン基底** (`loess`、`smoothSpline`、`bs`、`ns`、`splineDesign`; 1.35.1): R の loess と smooth.spline は停止する (\"NA/NaN/Inf in foreign function call\") か当てはめを失い、その基底はオーバーフローまたはアンダーフローします (\"non-finite knots\"、NaN、またはスケーリングしないデータの基底から大きく外れる)。rStats.js の当てはめはそこで厳密で、その基底は尺度で割ったデータのものです (D0684 と同じ)。 (1.49.2: 予測変数 1 つの `loess` はそこで正確です。複数の予測変数ではまだ桁を失うことがあります。D1405 を参照。)"
       },
       "functions": [
         "bs",
@@ -1046,12 +1254,13 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-23"
       },
       "notes": "",
       "tags": [
         "area:smoothing",
         "pkg:base-r",
+        "topic:cancellation",
         "topic:overflow",
         "topic:scale"
       ]

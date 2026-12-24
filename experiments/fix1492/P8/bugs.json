@@ -1,0 +1,9 @@
+[
+ {"item":"C1","severity":"high","area":"survival","en":"coxph dropped columns (NaN) of a narrow covariate far from 0 with its square or products"},
+ {"item":"M1","severity":"high","area":"mixed","en":"coxme with 50 groups or more and a random slope did not end for a covariate away from 0"},
+ {"item":"M3","severity":"high","area":"mixed","en":"lmer (x | g) stopped at a local minimum for a covariate with mean/sd of 10 to 500"},
+ {"item":"M4","severity":"medium","area":"mixed","en":"glmer Gamma with the inverse link and (x | g) depended on the unit of x"},
+ {"item":"M5","severity":"medium","area":"mixed","en":"glmer's Hessian standard errors were off by up to 2 % for mean/sd of 200 to 500"},
+ {"item":"M7","severity":"low","area":"mixed","en":"type III F of lmerAnova depended on the unit of a covariate constant in a level of a factor (as lmerTest's)"},
+ {"item":"confint","severity":"medium","area":"mixed","en":"the profile intervals of confintLmer did not end for (x | g) with x far from 0, and a limit of the correlation could be wrong"}
+]

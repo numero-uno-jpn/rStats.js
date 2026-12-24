@@ -461,7 +461,9 @@ describe("the edges (log135 4)", () => {
     const zc = z.map((v) => v + 1e15);
     expectTable(emmSummary(emmeans(glm("cnt ~ G + zc", { ...d, zc }, { family: "poisson" }), "G", { counterfactuals: "G" })), o.cf_common, 1e-6, { messages: true });
     const w0 = [0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1];
-    expectTable(emmSummary(emmeans(glm("cnt ~ G + H", { ...d, w0 }, { family: "poisson", weights: "w0" }), "G", { counterfactuals: "G" })), o.cf_w0, T8, { messages: true, skip: ["SE", "asymp.LCL", "asymp.UCL"] }); // (prior weights' SEs: D1046)
+    // (R averages over the rows of weight 0 too; here they are as no rows: 1.49.2)
+    const rate = (D: Any): Any => emmSummary(emmeans(glm("cnt ~ G + H", D, { family: "poisson", weights: "w0" }), "G", { counterfactuals: "G" })).data.rate;
+    expect(rate({ ...d, w0 })).toEqual(rate(Object.fromEntries(Object.entries({ ...d, w0 }).map(([k, v]) => [k, (v as Any[]).filter((_, i) => w0[i] !== 0)]))).map((v: number) => expect.closeTo(v, 8)));
     const ysep = [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1];
     const ss = emmSummary(emmeans(glm("ysep ~ G + z", { ...d, ysep }, { family: "binomial" }), "G", { counterfactuals: "G" }));
     // (separation: glm's estimates diverge; the probabilities agree to their size, 1e-9 and 1 - 1e-9)
@@ -670,6 +672,13 @@ describe("emmfix: joint tests, nested covariates, the (confounded) df2 of lmer, 
       const s = emmSummary(refGrid(f, { counterfactuals: "G" }));
       const est = s.columns.find((c) => !["actual_G", "G"].includes(c))!;
       expect(s.data.G, key).toEqual(r.grid.table.G);
+      if (key === "cf_pois_w0") {
+        // (R averages over the rows of weight 0 too; here they are as no rows: 1.49.2)
+        const w0 = nn(dd.w0), used = w0.flatMap((v, i) => (v > 0 ? [i] : [])), at = <T>(v: T[]): T[] => used.map((i) => v[i]!);
+        const q = emmSummary(refGrid(glm("cnt ~ G + H", { G: at(d.G), H: at(d.H), cnt: at(d.cnt) }, { family: "poisson", weights: at(w0) }), { counterfactuals: "G" }));
+        expect(s.data[est]).toEqual((q.data[est] as number[]).map((v) => expect.closeTo(v, 8)));
+        continue;
+      }
       (s.data[est] as number[]).forEach((v, i) => expect(Math.abs(v - nn(r.grid.table[est])[i]!) / nn(r.grid.table[est])[i]!, `${key} ${i}`).toBeLessThan(1e-8));
       // (without prior weights the SEs are R's)
       if (key === "cf_pois_now") (s.data.SE as number[]).forEach((v, i) => expect(Math.abs(v / nn(r.grid.table.SE)[i]! - 1), `${key} SE ${i}`).toBeLessThan(1e-8));

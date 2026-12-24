@@ -179,6 +179,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-dist-random.test.ts",
       "test/issue485.test.ts",
       "test/random.test.ts",
       "test/review21.test.ts",

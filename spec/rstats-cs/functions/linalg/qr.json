@@ -453,6 +453,7 @@
     "tests": [
       "test/degenerate134c-numla.test.ts",
       "test/errors.test.ts",
+      "test/fix1492-review-linalg.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/issue130.test.ts",
       "test/issue260.test.ts",

@@ -1,0 +1,26 @@
+4:R: 01 to 05 (.R, .txt). Simulation: 06-venkatraman-size (.mts, .txt).
+42:- 1 fixed (rocVenkatraman.ts): cuts between the distinct values only, straight lines between them, one draw per block.
+49:- test/rocTest.test.ts: statistic and p of tied Venkatraman cases are left out (pROC's row-order values); random stream,
+R version 4.6.2 (2026-10-29) pROC 1.19.1 pwr 1.3.0 
+one paired data set, rows permuted within the classes: statistic, p
+1 208 0.114 
+2 208 0.1 
+3 208 0.1 
+4 208 0.1 
+5 208 0.1 
+6 208 0.1 
+7 208 0.1 
+8 208 0.1 
+rows sorted by a, and by b
+208 0.11 
+208 0.104 
+paired, both markers of one distribution, rejections at 5 % of 200 rows in random order: 15 
+paired, both markers of one distribution, rejections at 5 % of 200 rows sorted by the first marker: 12 
+seconds 400.732 
+## R127: power at r = 0 must be the level
+0.05 0.05034696 
+0.4 0.4013996 
+0.6 0.4013996 
+0.9 0.1015791 
+
+[exited with code 0]

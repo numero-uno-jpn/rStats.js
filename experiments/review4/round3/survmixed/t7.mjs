@@ -1,0 +1,3 @@
+import {N,O,rng,tr} from './lib.mjs';
+const u=rng(1000010),G=6,n=40;const g=Array.from({length:n},(_,i)=>i%G),x=g.map(()=>Math.round(u.n()*1024)/1024),b0=Array.from({length:G},()=>u.n()),b1=Array.from({length:G},()=>u.n()*.6),y=g.map((q,i)=>b0[q]+x[i]*(1+b1[q])+u.n());
+for(const off of [0,2000,45000,1e6,1e7])for(const p of ['x','.sigma','.sig01','.sig02','.sig03'])for(const [nm,D] of [['new',N],['old',O]]){if(process.argv[2]&&!process.argv[2].split(',').includes(String(off)))continue;const f=tr(()=>D.lmer('y~x+(x|g)',{y,x:x.map(v=>v+off),g:g.map(String)}));const T=performance.now();const c=tr(()=>D.confintLmer(f,{parm:p}));console.log(off,p,nm,c.err??[c.lower[0],c.upper[0]].join(' '),(performance.now()-T).toFixed(0)+'ms')}

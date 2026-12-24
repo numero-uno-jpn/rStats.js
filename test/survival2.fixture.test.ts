@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { rmst2, survfit } from "../src/index.js";
 import "./helpers/ignoreDataUsage.js";
+import { jackknifeSeRmean } from "./helpers/survfitJackknife.js";
 
 type AnyRecord = Record<string, any>;
 const readFixture = (name: string): AnyRecord =>
@@ -93,6 +94,13 @@ describe("survfit2 fixture", () => {
       };
       if(shouldError){expect(call, `survfit2 #${index}`).toThrow();return;}
       const out=call();
+      // D0633 (1.49.2): robust, ctype 2, stype 1: R multiplies the survival-scale se by the survival once more. The se
+      // is then R's own std.err, and the limits are those of ctype 1 (the same curve and the same variance)
+      const twice=number(a.ctype??"1")===2&&number(a.stype??"1")===1&&a.robust!==false&&(a.robust===true||fractional);
+      const same=twice?survfit((a.time as string[]).map(number),(a.status as string[]).map(number),
+        {...(a.group===undefined?{}:{group:a.group}),...(weights===undefined?{}:{weights}),ctype:1,robust:true,
+          ...(a.rmean===undefined?{}:{rmean}),...(a["conf.type"]===undefined?{}:{confType:a["conf.type"]}),
+          ...(a["conf.int"]===undefined?{}:{confInt:number(a["conf.int"])}),...(a.scale===undefined?{}:{scale:number(a.scale)})} as AnyRecord):undefined;
       // R stops (rmeanBelowMin); the case has only the reference table rStats.js returns instead
       if(e.error&&ref.table){table(out.table,ref.table,"survfit2 #" + index + " table");return;}
       expect(out.warnings, `survfit2 #${index} warnings`).toEqual(e.warnings??[]);
@@ -101,6 +109,13 @@ describe("survfit2 fixture", () => {
       vector(out.nCensor,e["n.censor"],"survfit2 #" + index + " nCensor");vector(out.surv,e.surv,"survfit2 #" + index + " surv");
       vector(out.cumhaz,e.cumhaz,"survfit2 #" + index + " cumhaz");vector(out.stdChaz,e["std.chaz"],"survfit2 #" + index + " stdChaz");
       // reference values where rStats.js corrects R (robust stype 2, docs/differences-from-r.md)
+      if(same){
+        vector(out.stdErr,e["std.err"],"survfit2 #" + index + " stdErr");
+        expect(out.logse, `survfit2 #${index} logse`).toBe(e.logse);
+        expect(out.lower).toEqual(same.lower);expect(out.upper).toEqual(same.upper);
+        expect(out.table.table).toEqual(same.table.table);
+        return;
+      }
       const expectedStdErr=ref["summary.std.err"]??(e.logse?(e["summary.std.err"]??e["std.err"]):e["std.err"]);
       if(expectedStdErr)vector(out.stdErr,expectedStdErr,"survfit2 #" + index + " stdErr");
       expect(out.logse, `survfit2 #${index} logse`).toBe(e.logse);
@@ -115,7 +130,20 @@ describe("survfit2 fixture", () => {
       if(expectedLower)vector(out.lower,expectedLower,"survfit2 #" + index + " lower");
       if(expectedUpper)vector(out.upper,expectedUpper,"survfit2 #" + index + " upper");
       const expectedTable=ref.table??e.table;
-      if(expectedTable)table(out.table,expectedTable,"survfit2 #" + index + " table");
+      // a robust curve (1.49.2): R's se(rmean) stays Greenwood's, rStats.js gives the jackknife (all else is R's)
+      const robustCurve=a.robust===true||(a.robust!==false&&fractional);
+      if(expectedTable&&robustCurve&&rmean!=="none"){
+        const w=weights??(a.time as string[]).map(()=>1), column=(expectedTable.colNames as string[]).indexOf("se(rmean)");
+        expect(column, `survfit2 #${index} se(rmean)`).toBeGreaterThanOrEqual(0);
+        const se=jackknifeSeRmean(v=>survfit((a.time as string[]).map(number),(a.status as string[]).map(number),
+          {...(a.group===undefined?{}:{group:a.group}),weights:v,robust:true,rmean,ctype:number(a.ctype??"1"),stype:number(a.stype??"1"),
+            ...(a.scale===undefined?{}:{scale:number(a.scale)})} as AnyRecord).rmean,w);
+        out.table.table.forEach((row:number[],g:number)=>{
+          if(!(Math.abs(row[column]!-se[g]!)<=1e-6*Math.max(1,se[g]!))) mismatches.push(`survfit2 #${index} se(rmean)[${g}]: jackknife ${se[g]}, received ${row[column]}`);
+        });
+        const replaced={...expectedTable,table:(expectedTable.table as string[][]).map((row,g)=>row.map((v,j)=>j===column?String(out.table.table[g]![column]):v))};
+        table(out.table,replaced,"survfit2 #" + index + " table");
+      } else if(expectedTable)table(out.table,expectedTable,"survfit2 #" + index + " table");
       } catch(error) {
         mismatches.push("survfit2 #" + index + ": " + (error instanceof Error ? error.message : String(error)));
       }

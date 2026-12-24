@@ -141,7 +141,7 @@
     ]
   },
   "semantics": {
-    "summary": "Predictions from a {@link holtWinters} fit with intervals (stats' `predict.HoltWinters()`): additive and\nnon-seasonal models var(residuals) (1 + sum_{j<h} psi_j^2), psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f\n= 0]; multiplicative models var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 with cyclic seasonal indices\n(R reads the seasonal factors at fixed positions of its coefficient vector instead: R bug 19369; equal for h < f with\na trend).\nEquivalent to R's `predict()`.",
+    "summary": "Predictions from a {@link holtWinters} fit with intervals (stats' `predict.HoltWinters()`): additive and\nnon-seasonal models var(residuals) (1 + sum_{j<h} psi_j^2), psi_j = alpha (1 + j beta) + gamma (1 - alpha) [j mod f\n= 0]; multiplicative models var(residuals) sum_{j=0}^{h-1} (psi_j s_h / s_{h-j})^2 with psi_0 = 1 (R takes\nalpha + gamma (1 - alpha) there, so its intervals are too narrow) and cyclic seasonal indices (R reads the seasonal factors at fixed positions of its coefficient vector instead: R bug 19369; equal for h < f with\na trend).\nEquivalent to R's `predict()`.",
     "details": [
       "Without predictionInterval the result contains only fit, the nAhead point predictions; upr and lwr are returned only when prediction intervals are requested.",
       "The default nAhead is 1 and the default level is 0.95; level has no effect unless predictionInterval is true.",
@@ -452,6 +452,8 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-counts.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/fuzz1351-timeseries-expsmooth.test.ts",
       "test/statsTs.test.ts",
       "test/tsEdge120.test.ts"

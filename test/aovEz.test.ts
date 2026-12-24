@@ -4,7 +4,28 @@ import { aovEz, type AovEzEffectSize, type AovEzOptions } from "../src/index.js"
 import { Comparison, dataFrameOf, loadAnovaFixture, type FixtureTable, type KnownDifference } from "./helpers/anova.js";
 
 /** Cells that differ from R by more than 1e-12 but are within 1e-12 of the exact reference */
-const KNOWN: KnownDifference[] = [];
+/**
+ * Mauchly p-values with the right third term of the expansion (experiments/fix1492/CG9/01-reference-3p.txt, 40 digits):
+ * case, rows, value
+ */
+const HOUR = ["hour", "treatment:hour", "gender:hour", "treatment:gender:hour"];
+const PHASE_HOUR = ["phase:hour", "treatment:phase:hour", "gender:phase:hour", "treatment:gender:phase:hour"];
+const P_3P = new Map<string, string>([
+  ...[10, 11, 12].flatMap((i) => ["W", "G:W"].map((r) => [`${i} ${r}`, "0.139420857204499027"] as const)),
+  ...[19, 20].map((i) => [`${i} W`, "0.0321823810023361656"] as const),
+  ...[21, 22].flatMap((i) => [
+    ...HOUR.map((r) => [`${i} ${r}`, "0.00746292013199497614"] as const),
+    ...PHASE_HOUR.map((r) => [`${i} ${r}`, "0.447690946616637301"] as const),
+  ]),
+]);
+const KNOWN: KnownDifference[] = [...P_3P.keys()].map((key) => ({
+  case: parseInt(key), table: "sphericity", row: key.slice(key.indexOf(" ") + 1), col: "p-value",
+  reason: "R has 3 times the number of measurements in the third term of the expansion, where the dimension tested belongs; the reference is made with it (experiments/fix1492/CG9)",
+}));
+/** The reference table with those p-values */
+const with3p = (index: number, t: FixtureTable | undefined): FixtureTable | undefined => t && {
+  ...t, table: t.table.map((row, i) => [row[0]!, P_3P.get(`${index} ${t.rowNames?.[i]}`) ?? row[1]!]),
+};
 
 /** Errors compared on their first line only (R prints a table after it; see oracle/anova-behaviour.md) */
 const FIRST_LINE = ["Rank deficient model matrix;", "Empty cells in within-subjects design"];
@@ -59,7 +80,7 @@ describe("aovEz", () => {
           if (exp !== act) cmp.fail(index, t, exp === undefined ? "absent" : "present", act === undefined ? "absent" : "present");
           continue;
         }
-        cmp.table(index, t, exp, act, ref?.[t], false);
+        cmp.table(index, t, exp, act, t === "sphericity" ? with3p(index, ref?.[t]) : ref?.[t], false);
       }
       const cut = (w: string): string => (w.startsWith(MISSING_IDS) && w.includes(BELOW) ? w.slice(0, w.indexOf(BELOW)) : w);
       cmp.strings(index, "warnings", (e.warnings as string[]).map(cut), r.warnings.map(cut));

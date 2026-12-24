@@ -7,6 +7,503 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.49.2 - 2026-12-24
+
+A release that fixes faults, found by independent reviews of the whole library and by searches across all functions: results that were wrong without an error or a warning, and wrong input that was accepted. It has three new functions. Calls that used to return a number may now stop with an error (below), and results change where the old ones were wrong.
+
+### Added
+
+- `powerTransform` (car): the Box-Cox or Yeo-Johnson power that makes a sample most nearly normal, with its standard error and tests; `yjPower` (car): the Yeo-Johnson transform.
+- `naKalman` (imputeTS's `na_kalman` with StructTS): missing values of a series filled in by Kalman smoothing.
+
+### Now an error
+
+Wrong input that used to give a number (or an unclear failure).
+
+#### Arguments and options (all functions)
+
+- Every function with an options object (696 functions): a number, string or boolean in its place (R's positional call, `pnorm(1, 5, 2)`, `tTest(x, y, "less")`, `cor(x, y, "spearman")`) was ignored and the defaults used; now a TypeError naming a key of the function. The arguments of a callback (`xs.map(mean)`, and those of lodash and of a Map) are let through; `null` means no options. `Array.from(xs, mean)` is now an error: write `Array.from(xs, (x) => mean(x))`.
+- An unknown string for an option of literal values silently selected another method; now a RangeError (R's partial matching is kept where it worked). Function and options: `add1` (test); `ansariTest` (naAction); `arima` (hessian); `autoArima` (ic, seasonalTest); `balTab` (binary, estimand); `bartlettTest` (naAction); `bizdays` (finCenter); `boxCoxLambda` (method); `ciThresholds` (bestMethod); `classIntervals` (scalest); `corTest` (naAction); `coxph` (ties); `cusum` (stdDev); `cvGlmnet` (typeMeasure, typeMultinomial); `drop1` (test); `emmConfint`, `emmPlotData`, `emmSummary`, `emmTest` (type); `emmeans`, `emmipData` (covReduce, lmerDf, type, wtNuis); `emtrends` (lmerDf, type, wtNuis); `ets` (optCrit); `flignerTest` (naAction); `format`, `print`, `toBlocks` (as); `frdAllPairsConoverTest` (pAdjustMethod); `frdManyOneNemenyiTest` (alternative); `free1wayConfint` (test); `friedmanTest`, `kruskalTest`, `ksTest`, `moodTest`, `onewayTest`, `quadeTest`, `specPgram`, `varTest`, `wilcoxTest` (naAction); `geePredict`, `geeVcov` (type); `glmnet` (typeMultinomial); `glmnetPredict` (type); `holt`, `ses` (initial); `hw` (initial); `jointTests` (covReduce, lmerDf, mode, regrid, type, wtNuis); `kappa` (method, norm, uplo); `loess` (naAction, traceHat); `loglmResiduals` (type); `meanAD` (center); `metaSubgroup` (methodRandomCi, methodTau, methodTauCi); `mjca` (lambda); `mleConfint` (method); `mstl`, `stl` (sWindow); `ndiffs` (type); `netleague` (bracket); `netrank` (smallValues); `nsdiffs` (test); `ocsbTest` (lagMethod); `pageTest` (alternative, naAction); `powerFree1wayTest` (alternative); `powerRocTest` (method); `qcc` (stdDev); `qccOverdispersionTest` (type); `qmvnorm`, `qmvt` (tail); `rank` (naLast); `readDta`, `readPor`, `readSas`, `readSav`, `readXpt` (dates); `readXlsx` (colTypes, dates); `refGrid` (lmerDf, type, wtNuis); `rmaMv` (dfs, dist, struct, test); `rqPredictInterval` (type); `spectrum` (arMethod, naAction); `stlm` (method, sWindow); `survfit` (confType, naAction); `survfitCoxph` (confType, ties); `survivalROC` (window); `tTest` (alternative, naAction); `terasvirtaTest`, `whiteTest` (type); `zTest` (alternative).
+- `runsTest`, `adfTest`, `ppTest`, `kpssTest`, `tsFilter`, `boxTest`, `ar`, `decompose`, `hw`, `holtWinters`: an unknown option string selected another method (`ar` "yw" is Yule-Walker, was MLE; an unknown `seasonal` of `holtWinters` was multiplicative).
+- The meta-analysis functions, `rmaMh`, `rmaGlmm`, `rmaMv`, `escalc`, `regtest`, `predictRma`, `netrank`, `pairwise`, `metabias`, `trimfill` and the pooling of `metainf`/`metacum`: an unknown value gave another choice; `levelMa: 95` gave NaN limits.
+- The `r*` functions: a distribution parameter that is not a number recursed until the stack overflowed; now a TypeError.
+- The distribution functions: an object in the place of a parameter, `pt(-1, { df: 5 })`, gave a number.
+
+#### Lengths
+
+- `loessSmooth`, `genqInterval`, `btm` (players and outcome), `loess`, `survfit`, `pageTest` and the other blocked tests with a formula, `drop1`, `add1`, `step`, `stepAIC` (a data frame whose model columns no longer have the rows of the fit): vectors or formula columns of different lengths returned numbers; now a RangeError.
+- `svyglm`: columns of unequal length. `netconnection`, `netposet`: vectors or rows of unequal length gave numbers. `accuracy`, `supsmu`: unequal lengths. `naiveBayesPredict`: unequal lengths. `tsFilter`: the length of `init`. `shewhartRules`: a `center` or limits of another length. `qccOverdispersionTest`: a `size` of another length. `loess` and `pprPredict`: `newdata` rows of another width gave a number. `seContrast`: a contrast matrix without one row for each observation. `btm`: `contestCovariates` columns of another length than the contests (contests were dropped without a word).
+
+#### A fit of a kind the function does not take
+
+- `predict` of a `glm` or `glmNb` fit returned the linear predictor with standard errors and limits of NaN; now an error that names `glmPredict`. `predict` without `newdata` has a clear error. `predictionBandData` of a glm fit returned NaN limits.
+- `drop1`, `step`, `stepAIC`, `add1`, `extractAIC`, `predict` (also of a `coxph` fit given an array): an internal TypeError, or two NaN from `extractAIC` of `lmer`/`glmer`; now an error naming the function and the kind of fit.
+- The lm influence functions of a `glm` fit returned NaN, and the glm ones of an `lm` fit failed from inside; now a TypeError that names the other family.
+- `sobelTest`, `mediationMonteCarlo`, `moderatedMediation`: a model with an interaction of the mediator, however it is written (`T*M`, `I(T*M)`, `T:log(M)`), or with a curved term of it, gave the effect at one point as the indirect effect; now an error that names `mediate`. `simSlopes` and `johnsonNeyman`: a predictor without a single slope (`I(X^2)` beside it), and `mediate`: a term that is not finite at a simulated value, such as `log(M)`.
+- Functions of `rma` and of the meta-analysis functions given another kind of meta-analysis, and `simSlopes`, `johnsonNeyman`, `sobelTest`, `mediationMonteCarlo`, `moderatedMediation` given a mixed model: internal TypeErrors (or "a meta-regression" from `funnelPlotData`); now an error naming the function and the kind of fit.
+
+#### Regression, ANOVA and models
+
+- `offset()` in the formula of `lda`, `ppr`, `loess` or the moderator formula (`mods`) of `rma`/`rmaMv`, which they do not support, was ignored; now a RangeError. In a model of `mediate` it gave wrong effects; now an error.
+- `glmnetPredict` of a fit with an offset predicted with offset 0 when none was given.
+- `anova.glm`, `glmNb` anova, `nlsAnova`, `rqAnova`, `geeAnova`: fits of different responses (or prior weights) were compared.
+- `glm`: a response of strings is a TypeError (booleans are 0/1). `glmPredict`: `newoffset` without `newdata` was ignored. `geeglm` with `corstr` "unstructured": a repeated wave in a cluster. `geeQIC`: a variance function without a quasi-likelihood. `emtrends`: a factor as the variable.
+- `bs`, `ns`: no x within the boundary knots gave NaN knots. `periodicSpline`: a system without a solution gave coefficients of size 1e13. `polySpline`: an order above 4 gave a wrong curve.
+- `clogit` (`method` "exact"): `confLevel` outside (0, 1) gave NaN limits. `concordance`: negative or infinite weights. `tmerge`: a text value for `cumtdc`/`cumevent`. `coxph` with a frailty term: `confLevel` outside (0, 1), `init`, `control`, `cluster()`, start >= stop and an event at Infinity gave NaN limits, were ignored or gave a fit. `coxmeAnova` of several fits on different rows gave a p-value.
+- `clmmPredict`: a conditional prediction with a factor or `log()` slope returned NaN or "object not found"; it is not supported and says so.
+- `loess`: weights that are negative, NaN, infinite or all zero.
+- A comparison of factors by order in a formula, `factor(g) < "b"`, compared the labels as text.
+- `glmPredict` with `newdata` of a fit with an offset array, without `newoffset`: the offset was 0.
+- `clmmPredict` (conditional) without the grouping factor in `newdata`: population predictions.
+- `jointTests` with options of the grid beside a grid, and `at` for a variable that `counterfactuals` keep at their data: ignored.
+- `coxph` with a frailty term: a weight of 0. `coxZph` (km) where the transform is constant at the events. `simulateLmer`: `newdata` without the column of weights.
+
+#### Tests, power and ROC
+
+- `mauchlyTest`: contrasts that are the same for every subject of a group, up to rounding.
+- `ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too).
+- `ksTest`, `tTest`, `wilcoxTest`, `ansariTest`: a string `y` such as `"pnorm"` gave a result.
+- `epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`: a true difference on the side of the null gave a finite sample size (power near 1).
+- `powerEpiInt`, `ssizeEpiInt`: probabilities that do not sum to 1. `pwrChisqTest`: no sample size can be determined for `w` 0.
+- `free1way` and its summary and intervals: unknown `alternative`, `test` or `what`.
+- `tamhaneT2Test` (list of samples): `levels` were ignored. `powerRocTest`: `auc` with a curve, and `ncases`/`ncontrols` with two curves, were ignored; `sigLevel: null` without `power` took 0.05.
+- `tTest`, `wilcoxTest`, `corTest`, `brunnerMunzelTest`, `cohensD`, `hedgesG`: an array of groups or labels in the place of a sample gave NaN or another p-value. `varTest`, `ansariTest`, `moodTest`, `ksTest`, `bartlettTest`, `pairwiseTTest`, `pairwiseWilcoxTest`, `jonckheereTest`, `friedmanTest`, `quadeTest` given data in another test's form, and `TukeyHSD`, `tukeyTest`, `dunnettTest`, `scheffeTest` and the other functions of (x, g) given a fitted model, now name the form to use (before: a cryptic error).
+- `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`: looks closer than about 1e-6 of the information (the type I error was wrong).
+- `roc` (formula) with `naRm: false` and missing values. `smoothRoc`: constant observations, and a discrete density mixed with a continuous one or with observations that are not integers.
+- `tTest`, `tost`, `tTOST`, `logTOST` (paired): differences that are equal up to rounding ("data are essentially constant").
+- `powerRocTest` with two curves: `power`, `sigLevel` or `kappa` out of range. `free1wayConfint`: `level` outside (0, 1). `powerPropTest`: no proportion in [0, 1] has the power.
+- `powerStratify`, `ssizeStratify`: `timeUnit` below 1, or `gVec` that does not sum to 1 (0.04 is allowed for rounding). `pwrT2nTest`, `pwr2p2nTest`: sizes given as strings.
+- `smoothRoc`, `varRoc`: points without a binormal line, a density that is infinite at a value of the data. `ICC`: every subject with the same ratings.
+- `cohensD`, `hedgesG` and the group tests in the `forEach` of a Set.
+
+#### Meta-analysis
+
+- `netmeta`, `discomb`, `netcomb`: a multi-arm study with a missing or repeated comparison gave wrong weights (se 0, negative weights); now an error, unless a whole arm is missing. `seTE` Inf was accepted.
+- `pairwise`: events > n gave an estimate. `escalc`: negative cells or `ai > n1i` gave negative variances.
+- `vcalc`, `robustRma`: missing cluster labels formed one cluster.
+- `confintRma` of an equal-effects or fixed-effects fit gave I^2 0 and H^2 1 (metafor refuses it). `rma` with `method` EE or FE and a sampling variance of 0 returned NaN.
+- `rma` with `control.maxiter` given: a scoring iteration that runs out is an error, as metafor's; it returned the unconverged tau^2 silently. Without `maxiter`, where the iterations go to and fro over the maximum, the maximum is now found (see Fixed, Meta-analysis).
+- `regtest`: a predictor that was dropped returned the moderator's test as the test of asymmetry.
+- `predictRma`, `predictRmaMv`: `newmods` that cannot be matched to the moderators when the model dropped or moved a column.
+- `rmaGlmm` (CM.EL): a likelihood without a finite maximum, moderators that separate the tables, or that the tables do not determine.
+- `rmaMv`: fixed `rho` or `phi` that no correlation matrix has. `metaSubgroup`: a missing label. `discomb`, `netcomb`: an `inactive` name that is no component.
+- `funnelPlotData` of a meta-regression used the intercept as the centre; now an error unless `reference` is a number. `boxplotData` of an array of arrays gave one box of NaN.
+
+#### Time series, multivariate and numerics
+
+- Forecast functions: a `level` below 0 or above 99.99 gave NaN or crossed limits. `predictHoltWinters`: `level` outside [0, 1].
+- `rwf`, `snaive` (fractional lag), `stl`, `mstl`, `decompose`, `hw` (fractional frequency), `predictArima`, `predictAr`, `predictHoltWinters`, `kalmanForecast` and `forecast` of an `ar` fit (a number of steps that is negative, fractional or not a number: an empty result or another length; `predictAr(fit, 0)` stays empty), `adfTest` (too many lags), `whiteTest` (`qstar` > q - 1), `tslm` (a season never observed), `predictArima` (a short `newxreg`, or `newxreg` without regressors), `holtWinters` (a short `sStart`): they returned NaN or undefined values.
+- `kmeans`: null and `""` were clustered as 0. `classIntervals`: a negative `iqrMult`, too small samples, `dpih` with an IQR of 0 (no breaks).
+- `mqcc`: `newdata` of another group size or number of variables gave a number. `qccOverdispersionTest`: counts above size gave a negative statistic and p = 1. `medianChart`: no labelled row.
+- `pmvnorm`, `pmvt`, `qmvnorm`, `qmvt`: a matrix that is clearly not positive semidefinite (the smallest eigenvalue below −0.005 (k − 1); a singular one rounded to a few digits is accepted) gave a number.
+- `splinefunH` without points returned NaN values. `prcomp`: a given `scale` with 0 or NaN was dropped and the columns decomposed unscaled.
+- `arima`, `autoArima`: collinear regressors gave NaN or meaningless standard errors. `dmTest`: a constant loss difference.
+- `lda`: a variable that is constant within groups up to rounding. `psmirnov`, `qsmirnov`, `rsmirnov`: a missing value in `z`. `rank`: `naLast` "k" and other abbreviations.
+
+### Fixed
+
+#### All functions
+
+- `""` among numbers used as group labels, clusters, strata, states or subject numbers (`survfit`, `coxph`, `survreg`, `concordance`, `robustRma`, `tapply`, `aggregate`, `aovEz`, `loglm`, `btm` and the tests by group) was a group of its own; it is a missing value.
+- `""` in the new data of a prediction was read as 0, was an error or gave the prediction of the intercept (`ldaPredict`, `princompPredict`, `pprPredict`, `predictCrr`, `survregPredict`, `survfitCoxph`, `glmnetPredict`, `predictLoess`, `spline`, `approx`, `splinefun`, `ecdf`, `ksmooth`, offsets of new data, lm fits given a column of only `""`); it is a missing value, or a level where the fit has one.
+- `""` among numbers was read as 0 (`mean`, `sum`, `lm` with a matrix, `tTest`, ...); it is now a missing value, as `null` and NaN. A numeric column of formula data with `""` was an error, as was `null` in the pilot data of `ssizeCT`, `powerCT`, `ssizeEpi`, `powerEpi` and `numDEpi`; `nlminb` read a `null` start value as 0. `completeCases`, `naOmit`, `cov`, `cor` and `aovEz` of data frames, `tableOneSmd`, `qcc`, `ewma`, `classIntervals` and `btm` treat `""` in numbers as missing too.
+- A typed array (`Float64Array`, `Int32Array`, ...) as a numeric argument or as a row of a matrix gave NaN, another result or a cryptic error in several functions (`cusum`, `ewma`, `qcc`, `kappamFleiss`, `icc`, `specPgram`, `spectrum`, `balTab`, `weightit`, the Kalman filters, `glmnet`, `kmeans`, `mvfft`, the splines, the `ddf` of `kenwardRoger` and others); an `Int32Array` column of formula data or of `aggregate`, and typed rows in `loglin` and `loglm`, were refused.
+- `dunif`, `punif`, `dbinom`, `plogis` and the other vectorised distribution functions truncated the results to integers for an `Int32Array`.
+- `dist`, `isoMDS`, `cor`, `cov`, `prcomp`: the points of `cmdscale` (`{ rows, cols, values }`) were a TypeError.
+- Columns named `T` or `F` in a formula were read as TRUE and FALSE.
+- A level `""` of a factor made by a call, or kept by a fit, was reported as missing.
+- A level `""` of a factor stopped the predictions of `polr`, `multinom`, `betareg` and `geeglm` and the `emmeans` of `polr`; `""` among numbers in a factor column with `levels` was an error; labels of only `""` and null were all taken as missing.
+- `null` in the place of the options object gave "Cannot read properties of null" in many functions (`mean(x, null)`, `pAdjust(p, null)`); it means no options.
+- `new Set([a, b]).forEach(tTest)` tested a sample against itself. A callback of (value, key, object) is now answered as f(value), or refused where the function needs a second sample.
+- Large data could overflow the call stack (`drop1` and `step` of a fit without an intercept, `survPlotData` with some 100,000 times).
+- A matrix whose first row is `null` was read as a vector, and `mean` was one last digit off where huge values cancel beside tiny ones.
+
+#### offset() in formulas
+
+- `step`, `stepAIC`, `add1` (lm and glm): the refits dropped `offset()` and reported another model's deviance and coefficients.
+- `drop1`, `step`, `Anova` type II/III (lm): deviances and sums of squares were those of y, not of y minus the offset.
+- `modelTables` (means): added the grand mean of y to projections of y minus the offset.
+- `aov` with `Error()`: `offset()` was ignored (R's `aov` ignores it too).
+- `geeglm`: offsets other than `offset(v)` and `offset(log(v))` were dropped.
+- `polr`: an `offset()` not written as `+ offset(name)` was ignored.
+- `coxme`: `offset()` was ignored. `survfit` (formula) still ignores it, and now warns.
+- `emmeans`: counterfactual grids used the mean of the offset for every observation; `emmeans` of a `polr` fit with an offset failed; a scale holding only an offset did not divide the location offset; joint tests and `jointTests` failed on equal offsets.
+- `format` of an `emmGrid` showed estimates without the offset.
+- `mediate`: terms computed from the treatment or the mediator (`I(M^2)`, `I(X*M)`, `log(M)`, `poly()`) stayed at their observed values or failed, and the bootstrap with such a term threw.
+- `add1`, `step`: a scope term that is a call new to the model (`log(w)`) was "object not found". `lmerStep`: the returned formula nested `offset()`. `lm` and `aov` formula fits have a new field `offset`.
+
+#### Mixed models
+
+- `lmer`: a random slope on a covariate far from 0 gave errors, wrong fits, wrong standard errors and wrong degrees of freedom; the fit could be a local minimum (with one scalar effect on small data, with several effects, slopes or an outlier). The search no longer depends on the origin and unit of the covariates, and is proved global for one scalar effect.
+- `lmer`: a response fitted exactly by the fixed and random effects gave a residual standard deviation of 1e-9 at one origin of the covariate and an error at another; the error "decreases without bound" came for fits that have a proper minimum.
+- `glmer` with a covariate far from 0 did not converge or gave wrong standard errors; the unit of a covariate changed the standard errors and the `singular` flag.
+- `confintLmer`, `confintGlmer` (profile): limits too narrow or NaN where the profile has two minima, the fit is singular or a covariate lies far from 0; the last could also take minutes.
+- `lmerAnova` types I and II: a covariate with a large mean was tested by another hypothesis; type III was NaN or depended on the unit of a covariate that is constant in one level.
+- `ranova`, `lmerStep` compared REML fits whose `scale()` or `poly()` columns were computed on different rows.
+- `glmer`: the result depended on the unit of a random-slope covariate, and a minimum away from theta 0 was missed; a binomial identity-link row of weight 0 failed the fit.
+- `lmer`, `glmer`: a call in a random-effects term that the fixed part did not have, `(I(x^2)|g)`, `(1|factor(g))`, was "object not found".
+- `lmerAnova` (type III): wrong F for a covariate with a large mean.
+- `simulateGlmer`, `bootMerGlmer`, `confintGlmer` (bootstrap): prior weights were ignored for Gamma and gaussian.
+- `bootMerLmer`, `bootMerGlmer`: a row of weight 0 failed per-row statistics in every replicate.
+- `confintLmer`, `confintGlmer` (profile): limits too narrow at a fitted correlation of ±1.
+- `mauchlyTest`: measurements whose differences are the same for every subject gave W and p from rounding noise (p = 0, NaN or 0.89 for the same data in other units; R does so too). Now an error, or W = 0 where only some contrasts are constant.
+- `confintGlmer` (profile, binomial and poisson): separated data, whose standard errors are about 1e7, gave NaN, or a limit with 3 correct digits.
+- `lmerSummary` and the other functions with Satterthwaite's degrees of freedom: wrong, NaN or an error for a response near 1e-80 and below.
+- `ranova`, `lmerStep`: p-values of 1 or 0 near 1e-170 and 1e155, the linear model's log-likelihood being NaN or -Inf.
+- `lmerStep`: the returned model lost `naAction` and the data.
+- `lmerContest`, `lmerAnova`: a joint F test lost a degree of freedom to the units of the coefficients (as lmerTest).
+- Rows of weight 0 counted in sigma, BIC and the standard errors of `glmer` and in the hypotheses of `lmerAnova`; a level only in such rows, or left out for a missing weight, was an error or was counted.
+- `glmer`: a Gamma model with the inverse link stopped where a smaller starting theta gives the fit, and a `start` was ignored where the first step fails.
+- A call in a random-effects term failed in `lmerAnova` and in predictions with new data; `simulateLmer` ignored the weights of new data; `lsMeans` refused a term `factor(n)`.
+
+#### Linear models, ANOVA and model selection
+
+- `glm`, `qr` (small tolerance): an exactly dependent column (a date beside its year, month and day) could be kept, so that `glm` gave coefficients of 1e10 and more, a wrong deviance and wrong degrees of freedom without a warning (as in R).
+- `modelTables` (means) of a model without an intercept added the grand mean twice.
+- `aov` with `Error()`: a covariate far from 0 (a calendar year) was left out of its stratum, and the other F tests were wrong.
+- `modelTables`, `proj` (without `Error()` strata): in some row orders (about 0 to 2 % of random orders of a one-way design) the means and effects of groups came out under other groups' names. Coefficients, fitted values and ANOVA tables were right.
+- `aov` fits (without `Error()`): `predict`, `predictionBandData`, `emmeans`, `refGrid`, `emtrends`, `jointTests` and, with weights, `drop1`/`step` refused them although they take the `lm` fit; `dummyCoef` of a fit with `contrasts` gave wrong effects.
+- `dummyCoef`, `modelTables`, `proj`: the levels and the intercept of the fit were not used.
+- `seContrast`: weights were not used in the matrix form; wrong residual scale at extreme responses.
+- `anova`, `step`, `drop1`, `add1`, the residual standard deviation: under- or overflow at extreme scales of the response; `step` now counts the rows of the fit.
+- `lmDffits`, `lmCovratio`, `lmDfbetas`, `lmRstudent`, `lmInfluence`, `lmInfluenceMeasures`: a response near 1e-161 or below gave wrong digits, then NaN. `lm`/`glmInfluenceMeasures`: `isInfluential.dfbetas` was false where dfbetas is NaN (now null).
+- A formula stopped, or was wrong, for: a logical column compared with a string (never equal), `levels` inside a call (ignored), column names that are not ASCII in `aggregate`, `manova` and the block tests, an empty string in a weights column, `poly()` of several variables with an unnamed degree.
+- `drop1`, `step`, `stepAIC` of a model without an intercept dropped a term into a model that is not the formula without it (R does so too).
+- `anova` of `lm` fits gave an F test for models whose offsets differ.
+- `predict` (lm, glm): no warning of a prediction that is not estimable when a predictor has large values; a level only in left-out rows stopped it.
+- `vcovHC` and the tests on it lost digits for a covariate far from 0.
+- `mauchlyTest`, `aovEz`: the p-value of Mauchly's test used a wrong third term of its expansion for more than three measurements (by up to 1.7e-3 in the cases seen; R does so too).
+- The studentized residual of the one wrong point of an exact line was NaN or rounding noise (`lmRstudent`, `lmInfluence` and others); it is Infinity.
+
+#### Generalized linear models, GEE, survey, robust and nonlinear regression
+
+- A level of a factor and a variable whose columns have one name (level 2 of g beside a variable g2) were mixed up: `coeftest`, `coefci`, `polr`, `clm`, `clmm`, `multinom`, `betareg`, `rlm`, `rq`, the predictions and `emmeans` of `lmer`, `polr` and `clmm`, `simSlopes` and the mediation functions could use the coefficient or standard error of the other, or lose one. The later one is now called g2.1, with a warning.
+- `rq` ("br") could stop above the minimum of the check loss, without a warning, for covariates far from 0 (calendar years), their squares and products; `rqPredictInterval`, `rqAnova` and `rqSummary` ("nid", "ker") were wrong on such data.
+- `nlsConfint` (profile): the limits depended on the units of the response and of the predictor, or were NaN, or too narrow where the profile has another branch.
+- `clmConfint` (profile): an error of the root search, or limits where the likelihood ratio does not have the level: with a scale model (2.61 for 5.95), with cloglog and loglog and a covariate far from 0, with the cauchit link in small samples, and a finite limit where the profile levels off. With nominal effects and a category missing in one group the call failed or all limits were NaN.
+- `clmm`: a random slope on, or products and squares of, a covariate far from 0 stopped below the maximum, with NaN standard errors or standard errors up to 50 times too small without a message; a slope on a covariate of small values stopped at a local optimum.
+- `geeSummary`: the p-values of large statistics were 0 below about 1e-16.
+- `geeglm`: unstructured correlation ignored the waves. `geeAnova`: lost the levels of the fit.
+- `geeQIC`: the wrong quasi-likelihood for quasi families.
+- `svyglm`: rows dropped for missing values were counted; aliased columns had standard errors.
+- `rq`, `geeglm`: a level declared in `levels` without a row stopped with a singular matrix; it is left out, as in `lm`.
+- `rq`: method "br" could stop above the minimum on tied data; method "fn" failed on some tied integer data; rank intervals were wrong or an error for a response near 1e-8 or a covariate near 1e12, and an error for 0/1 and factor covariates; `covariance: true` without `se` gives "nid".
+- `rlm`: the tolerances were set by the largest value in the data.
+- `nls` (port): bounds relative to the value, and derivatives at a limit; `SSlogis` had no start for decreasing data, and `SSfpl` failed for about half of such data.
+- `mleProfile`, `mleConfint`: wrong subset of `parscale` and `ndeps`, tolerances not by scale; a warning when the profile finds a higher likelihood than the estimates.
+- `clm`: a call in `nominal` (`log(x)`, `factor(k)`, `I()`) was "object not found".
+- `multinom`: a stack overflow from about 130,000 rows. `tobitSummary`: an aliased column was counted in the degrees of freedom of the Wald test.
+- `polrSummary`, `polrConfint`: SE Inf or 0 for a covariate near 1e±200; `polrConfint` (profile) NaN limits for a covariate with values above about 1e20. `polrPredict`: `factor(x)` in the formula was "object not found".
+- `clmm`: a single slope term `(0 + x | s)` with `abs(nAGQ) > 1` dropped the rows with x = 0 from the likelihood.
+- `clmmPredict`: a logical grouping factor gave population predictions.
+- `btm` with random effects: a contest without an outcome made the fit NaN or "separated"; it is left out.
+- `simulateGlm`: the residual scale of gaussian models at extreme scales, and `glm.nb` with infinite theta.
+- `rqSummary` (se "rank") on tied data stopped with an error, or its limits changed with the order of the rows, the unit or the sign of a covariate.
+- `rqAnova` left the first column out of the test even where it was not the constant; bootstrap standard errors of `rqSummary` depended on rounding.
+- `glm` (Gamma with the inverse link, poisson and binomial with identity or log) stopped with "no valid set of coefficients" although the maximum exists, as R does.
+- `glmPredict` took the offset of new data as 0 without a word for a fit with an offset array; it is an error unless `newoffset` is given. An offset of zeros no longer needs one.
+- `rlm` (`wtMethod` "inv") counted rows of weight 0 as residuals of 0, which shrank the scale and the standard errors (as in MASS).
+- `geeAnova` used the sandwich covariance for some rows of the table of a fit with jackknife standard errors (as geepack).
+- `glmnet`, `cvGlmnet`: the null deviance was not that of the intercept model with an offset or weights; the multinomial path did not start at the unpenalised fit; folds of weight 0 counted in the standard error.
+- `clm`, `polr` with a covariate far from 0 in the scale part or in products: NaN standard errors, short of the maximum, `polrConfint` NaN, and `clm` called a valid fit invalid (code −3); `clmPredict` and `emmeans` of a scale model gave 0 or NaN.
+- `clm`, `clmm` dropped the square of a date without a warning; they keep it, or warn.
+- `clmm` without an intercept fitted a parameter that the data do not identify; `clmmPredict` (conditional) without the grouping factor gave population predictions without a word.
+- `multinomSummary`: the pseudo R² of weighted data took n as the number of rows; it is the sum of the weights.
+- `nls`: "port" stopped with "step factor reduced below minFactor" where the bounded minimum exists (7 % of random problems); self-starting models of falling or negative curves stopped or ended in a local minimum.
+- `glm` (cloglog) did not warn of a group that is all 1; `multinom` reported separated data for an outlying row.
+- `clmConvergence` stopped with a singular matrix and `clmScaleTest` gave NaN for covariates far from 0 or in large or small units.
+- `cvGlmnet`, `glmnetPredict`: a probability of exactly 0.5 gave the second class.
+
+#### Estimated marginal means
+
+- Contrasts of log2 and log10 responses were back-transformed with exp; `log(y, base)` was not back-transformed.
+- The weights of `lmer`, `glmer` and `coxme` fits were not used for the frequencies of the grid.
+- Rows of weight 0 entered the estimability check; `coxph` grids without an intercept called estimable means non-estimable or the reverse; the case weights of `clm`, `clmm`, `polr` and `coxph` were not used for the grid.
+- Polynomial contrasts of 21 or more levels were not scaled to integers for many degrees (their t and p are the same).
+- `emtrends`: other terms in the variable, higher degrees; labels of nested contrasts; non-estimable rows on the response scale.
+- `dunnettx` adjustment: wrong at large residual degrees of freedom (p 0.268 for 0.254 at n = 1e6) and for |t| >= 13.
+- `format` of a grid: showed numbers for non-estimable means, link-scale values for type "response" and no warnings.
+- `coxph`, `survreg`, `coxme` with `contrasts`: `survfitCoxph(newdata)`, `survregPredict(newdata)`, `emmeans` and `jointTests` stopped with "the model matrix of newdata has the columns ...".
+- The means of the grid (covariates, an `offset` argument, `counterfactuals`) counted rows of weight 0, so that a grid depended on rows that take no part in the fit (R counts them).
+- The `offset` option for `clm`, `clmm` and `polr` had the wrong sign, or was ignored.
+- Tukey's adjustment over several sets of comparisons (`by: null`) used the family size of one set; it is changed to "sidak" with a note, as in R.
+- `emmeans` with a covariate far from 0: NaN beside an aliased column, off by up to 25 % for a nominal interaction of `clm`, and with lost digits for x² (`polr`, `clmm`, `glmer`).
+- `emmeans` of `lmer` and `glmer` with a cell of only weight 0: estimable means were NaN.
+- `jointTests` ignored grid options given with a grid, and `at` was ignored for variables that a counterfactual grid keeps at their data; both are errors.
+- `emmeans` of a `clmm` fit with a missing weight stopped with an unclear error or took other rows.
+
+#### Survival analysis
+
+- `coxme`: the fit of a random slope depended on the unit and origin of its covariate (the variance could be 0) or did not end; nested groups whose joined labels agree were taken for one.
+- `survreg`, `tobit` dropped log(scale) or a covariate as aliased, depending on a covariate's unit: wrong scale, standard errors and log-likelihood without a warning.
+- `coxph`, `survreg`, `crr`, `clogit` with the square or products of a covariate far from 0 dropped columns (NaN), stopped below the maximum or gave wrong standard errors; the curves of `survfitCoxph` and `predictCrr` were 0, 1 or NaN.
+- `tmerge` read `""` in a numeric value column as 0.
+- `clogit` (exact): NaN and a wrong coefficient for covariates in very different units.
+- `coxph` with `frailty`: standard errors, degrees of freedom and tests inflated when theta is 0; all coefficients 0 or infinite errors for a constant or collinear covariate.
+- `coxph` with `tt()`: the robust variance summed over the split rows as if independent (R does so), `rsq` counted split rows, and `robust: true` was an error.
+- `coxmeAnova` of one fit: intermediate models were refitted without `strata()`, or on more rows when a later term had missing values.
+- `survfit`: robust variance with `id` and weights changing within a subject; with `ctype` 2 and `stype` 1 the limits were too narrow (R does the same); `se(rmean)` 0 or Infinity for weights 1e±200.
+- `survfitCoxph`: `init` for a column rescaled inside gave wrong curves; NaN before the first event for a very large risk score.
+- `survregPredict`: standard errors of a robust or cluster fit were the model-based ones. `survreg`: NaN or 0 for responses of size 1e±200; type `interval2` rows (0, u] were read as left censored (gaussian, logistic, t, extreme). `survregPredict` of a `tobit` fit: a standard error of NaN or 0 for a response near 1e200 or 1e-200.
+- `coxphResiduals`: wrong for covariates near 1e±200 (also `scaledsch` and `dfbetas` of robust fits); weighted deviance residuals of events were not sqrt(w) d, and NaN where w m > 1 (as R).
+- `concordance`: a missing status counted as censored; times censored at Infinity, a NaN stratum and times equal up to rounding were handled unlike `coxph`.
+- `tmerge`: text values of `tdc`/`event` gave NaN and no split; `cumevent` after a record of value 0 returned the running count.
+- `crr`: could diverge ("empty Fine-Gray risk set"), and its time grew as n^4 (45 s at n = 1000, now about 1.5 s).
+- `cvGlmnet` (`typeMeasure` "auc"): returned 1 - AUC; with weights or unequal folds, unweighted pairs and a plain mean.
+- `survdiff`: the result now records `rho`, so a report can name the G-rho test.
+- `survreg` with a stratum without an event gave a fit below the null model or below the attainable likelihood without a warning.
+- `survfitCoxph`: curves and standard errors were NaN where the baseline hazard underflows (one row far from the others).
+- `survfit`: se(rmean) of a curve with a robust variance was not robust (as in R); it is the jackknife's.
+- `coxphResiduals`: `collapse` ordered numeric ids as text and was refused for a right-censored fit with `id`. `coxph` with frailty accepted a weight of 0. `survreg` kept a missing cluster label.
+- `coxph` gave no warning for some separated data; `coxZph` (km) gave rounding noise where the transform is constant (now an error); `coxmeAnova` depended on the order of the models.
+- `clogit` (exact) gave NaN and a wrong Wald statistic without a warning for separated data with a product of a covariate far from 0.
+
+#### Hypothesis tests, agreement and effect sizes
+
+- `ICC` with missing ratings and as many ratings as effects: a residual variance of about 1e-9 from rounding in the place of 0, which changed ICC1 and ICC2 in the 5th digit with the unit and between processors.
+- `wilcoxTest`, `pairwiseWilcoxTest`, `wilcoxTOST`, `flignerTest`, `quadeTest`, `ansariTest`: differences, deviations and ranges of decimals that are equal up to rounding were not ties, so that p changed with the unit of the data (paired `wilcoxTest`: 0.0391 in tenths, 0.0313 in whole numbers; R does so).
+- `tTOST`, `tsumTOST`: the interval of Glass's delta left out its own estimate for unequal standard deviations, and the paired one ignored the correlation of the pairs (as TOSTER).
+- `bootTTOST`: studentized limits of 1e13 for data with decimals, and limits that depended on the unit where a resample is constant; resamples with the observed statistic were counted by rounding.
+- `mcreg` (Passing-Bablok and the others) on decimal data: slopes equal to −1 or to each other up to rounding changed the slope, the interval, the standard errors and the cusum test with the unit.
+- `mcreg` (bootstrap): the BCa interval could leave out the estimate on data in whole numbers (0.8452 to 0.8541 for the slope 1); "tBoot" gave limits of 1e14 or stopped where one resample has no standard error; a resample with covariance 0 had a Deming slope of 1e16.
+- `wilcoxTest`: the exact interval of data with ties or zeros was not the inverse of the test, so that it could hold rejected values and did not mirror (R 4.6's rule differs too).
+- `manyOneUTest`: wrong z with unequal group sizes.
+- `dunnettTest`, two-sided: the p-value was min(1, 2 P(max T >= |t|)), too large (0.839 for 0.777; 1 for 0.928); now P(max |T| >= |t|).
+- `pageTest`: the continuity correction ignored the alternative.
+- `quadeTest`: a p-value where the statistic is not defined. `williamsTest`: "not rejected" where there is no decision (df < 5).
+- `free1way`, `free1waySummary`: one-sided permutation p-values used the wrong tail; large exact, fractional-weight and weighted Monte Carlo cases were wrong, and `exact: true` left out ties when the statistic was 0 or nearly so. `free1wayConfint`: a finite limit from rounding noise.
+- `mantelhaenTest` (exact): underflow on large tables.
+- `polyserial`: the chi-square merged categories; ML could return the bound where the maximum is interior. `polychor`: negative variances and wrong estimates for nearly perfect tables.
+- `ICC` with missing ratings: a variance component could stay at 0.
+- `tTOST`, `bootTTOST` (paired): standard errors depended on the units for pairs on a line.
+- `aov(x, g)`: a group label `""` was an error. `aovEz`: `dataUsage` named the wrong columns for a missing response.
+- `blandAltmanRepeated`: a missing subject label counted as a subject; a warning for a negative between-subject variance with "zou". `blandAltmanRegression`: a slope of 7e15 for means equal up to rounding.
+- `flignerTest` gave a p-value of rounding noise where all absolute deviations are equal; it is NaN.
+- `tTest`, `tost`, `tTOST`, `logTOST`, `cohensD` (paired): differences constant up to rounding gave t of 1e14 and more; they are the error of constant data. `leveneTest`: F from rounding noise where all deviations are equal.
+- `poissonTest`: the expected count of a comparison with a ratio `r` other than 1 was wrong (7.97 for 11.80 in one case; as R). The p-value was right.
+- `propTest` with two groups and given `p`: the continuity correction exceeded the distance (X² 0.15 for a perfect fit; as R).
+- `shirleyWilliamsTest` (permutations): the two-sided p-value differed between x and −x (as PMCMRplus), and permutations equal to the observed statistic were not all counted.
+- `ansariTest` (`confInt`): the estimate could be an end of the search range, NaN or depend on the unit; 8000 values per group took 100 s and 3 GB.
+- The asymptotic intervals of `wilcoxTest`, `wilcoxTOST` and `ansariTest` were useless for data in small units, their roots being found to an absolute 1e-4 (as in R); `tolRoot: 1e-4` gives R's.
+- `wilcoxTest` with infinite values and ties: an interval could have a finite end where no finite shift is rejected.
+- `free1way` with `mu` other than 0: exact and Monte Carlo permutation p-values were given for residuals that are not exchangeable; the asymptotic one is now given with a warning, and its variance has changed.
+- `free1wayConfint`: PI, AUC and OVL depended on `mu`, OVL was wrong for large loglog and cloglog shifts, and `level` was not checked.
+- `gamesHowellTest`, `emmeans`, `tTOST`: p was NaN where 2 degrees of freedom rounded to just below 2.
+- `chisqTest`: a typed array `y` was taken for the options, and a simulated p-value was given for an undefined statistic. `pairwisePropTest`: one undefined pair stopped the whole table. `dunnTest`: chi² counted rows with a missing label as a group.
+- `pearsonTest` (normality): values equal to the mean changed their class with the unit of the data. `shapiroTest` lost digits for data far from 0.
+- `ICC` with missing ratings could stop at a local minimum. `icc`: NaN bounds and p for perfect agreement. `kappa2`: a z of rounding noise with a constant rater.
+- `grubbsTest`: the end tested at a tie depended on the unit. `jonckheereTest`: the label `""` was an error. `bartlettTest`, `TukeyHSD`: no warning when every group is constant.
+- `frdAllPairsConoverTest`, `frdManyOneNemenyiTest`, `pageTest` refused labels in a typed array.
+
+#### Power and sample size
+
+- `wpCorrelation`: a negative `r` with `rho0` other than 0 used |r|, and `r` could not be solved.
+- `powerTTest`, `powerPropTest`, `powerAnovaTest` and the `pwr*` functions: a quantity solved for could have a power far from the one asked for, as R's search stops at an absolute 1.2e-4: a significance level of 1.1e-4 for 1e-6, variances and differences in small units. It is R's where its power is within 0.5 % of the one asked for, else the exact one.
+- `powerPaired2x2`: the wrong direction for a null odds ratio other than 1.
+- `epiSss*`: the power of superiority; `epiSssupb`, `epiSssupc` also counted rejections in the wrong direction on and just above the margin (twice alpha on it). `gsdesignNormal`, `gsdesignBinomial`, `gsdesignSurvival`: a lost type I error for narrow densities.
+- `pwrRTest` (one-sided): `sigLevel` above 0.5 gave the power of 1 - sigLevel, and solving for `sigLevel` always failed.
+- `powerFree1wayTest`: `delta` could not be solved for "less" or a large `mu`.
+- `powerPropTest`: an unknown proportion could be below 0 or above 1 (p2 1.0226), or on the other side of the given one without a warning.
+- `powerCT`, `ssizeCT`: an error when every control of the pilot data has the event, and hazards above 1 for a risk ratio above 1. `powerStratify`, `ssizeStratify`: `timeUnit` below 1 and `gVec` that does not sum to 1 gave numbers.
+- `powerFree1wayTest`: wrong or NaN with a class of probability 0, and no `n` for a fractional `allocRatio`.
+- The `epi*` sample sizes: a whole group size was rounded up by one, and a true difference on the margin in decimals gave an error or 1e33.
+
+#### ROC analysis
+
+- `rocTest` ("venkatraman") with tied values depended on the order of the rows and rejected far too often (up to 35 % at 5 %; as pROC).
+- The default points of `ciSe` and `ciSp` missed the points of the curve at 0.3, 0.6 and 0.7 by rounding (as R's `seq`).
+- `rocTest`, `covRoc`, `powerRocTest` with formula curves and missing markers paired different subjects.
+- `varRoc`, `covRoc`, `rocTest`, `powerRocTest` ("obuchowski"): the standard deviations of A and B were exchanged, partial areas lay over the mirrored range, and curves of opposite directions gave the covariance with the wrong sign.
+- `smoothRoc` (`fitdistr`): logistic and Cauchy fits depended on the units (Cauchy AUC 0.82 for 0.50); poisson and geometric depended on n. `auc` with `partialAuc` of a smoothed curve threw.
+- `timeROCCompare` (adjusted): a NaN AUC changed the other p-values. `timeROCConfint`: no `dataUsage` without competing risks.
+- `mcreg` (jackknife): NaN standard errors without a warning.
+- `powerRocTest`: `kappa` had no effect on the number of cases of two unpaired curves, an undefined one counted as 1, and `power`, `sigLevel` and `kappa` were not checked for two curves.
+- `smoothRoc`, `varRoc`: numbers of rounding noise, NaN curves or a NaN AUC for points without a binormal line or a density that is infinite at a value of the data; now an error.
+- `smoothRoc` with a fitted Weibull density was wrong for values far from 0 relative to their spread.
+
+#### Meta-analysis
+
+- `predictRma`, `predictRmaMv`, `metareg`: a row of `newmods` in the order of the columns given was read in the order of the model when a constant or redundant column had been moved or dropped: wrong predictions without a message.
+- `rma`, `metagen` (ML, REML) could return the lower of two maxima of the likelihood of tau², and stopped far from the maximum for effects in small units; `rma` gave a rank error for moderators in large units.
+- `predictRma`, `predictRmaMv`, `robustRma` with the cube of a year: standard errors off by 20 %, predictions by 8 %; powers of a year were dropped as redundant although the data determine them.
+- `predictRmaMv` of a robust fit (CR2) used the degrees of freedom of the intercept for every prediction.
+- `rmaMv` stopped below the maximum of the likelihood: struct GEN in most fits with 3 or more columns (by up to 6.5), pairs of levels that never occur together (UN, GEN), spatial structures with a second term, HCS and HAR with few estimates.
+- `rmaMv` (UN, GEN) could return correlations that no correlation matrix has where some were fixed or a start was given.
+- `rmaMv` with a spatial structure and estimates with a trend: tau² and the range ran to 1e14, where the coefficients and the likelihood were rounding error; the fit could depend on the order of the rows or the unit. `robustRma` of such a fit was rounding error too.
+- `confintRmaMv`, `profileRmaMv`: profiles that were not maximised over the other components (NaN, or limits too near the estimate: tau² 0.651 for 2.694), and limits near 1e15 for Infinity.
+- `rmaGlmm` (CM.EL): wrong likelihood, estimates and standard errors for some tables without a message, NaN heterogeneity tests with rare control events, and an arbitrary tau² or slope where the likelihood has no finite maximum (now an error).
+- `pWeightedChisq`, and with it the tau² intervals and the GENQ and GENQM estimates, was far too small with many unequal weights, and off by up to 1e-3 with a few very unequal ones.
+- `trimfill` named the side trimmed as the side filled, and an explicit `side` filled the opposite side.
+- `robustRma` (clubSandwich): a study that the fixed effects fit exactly (the only one of a level) added a rounding error to the standard errors, degrees of freedom and QM; beside a very large variance between clusters the standard error was near 0.
+- `metagen` (and the functions on it), `metaSubgroup`, `rma` (REML, ML): on about 0.2 % of small data sets the scoring iterations went to and fro over the maximum and the last value was given as tau^2 without a warning (p 5e-6 for 0.033 in one case); now the maximum. There `rma` does not stop with "Fisher scoring algorithm did not converge", as metafor does, unless `control.maxiter` is given.
+- `metainf`, `metacum`, `trimfill`, `metaSubgroup`: an option given as `undefined` replaced the fit's own setting by the library's default.
+- `metareg`: a moderator vector was a TypeError ("mods[i].some is not a function").
+- `metainf`, `metacum`, `trimfill` (proportions, rates, means, correlations): the fit's null effect was dropped and 0 tested. They now also take `levelPredict` and `levelHetstat`.
+- `metaSubgroup` (`tauCommon`): the random intervals were classic 95 % ones.
+- `discomb`, `netcomb`: wrong degrees of freedom and tau^2 with multi-arm studies.
+- `metainf`, `metacum` of `metapropGlmm`: inverse-variance pooling instead of GLMM refits.
+- `rmaGlmm` (CM.EL): tau^2 1681 on sparse tables (about 6).
+- `predictRma`: wrong standard errors for moderators with a large common value; `newmods` as an object, a number or an empty array returned empty results (now an error).
+- `metareg`: 95 % intervals for a fit with another level. `trimfill`: `methodTauCi` "BJ" became "QP".
+- `confintRmaMv`: upper limit equal to the estimate for data of a tiny scale. `decompDesign`: df -1 for a treatment name with ":".
+- `escalc`: ±Inf of SMD and ZCOR are NaN with the warning. `rma` takes `mods` as a typed array.
+- `cumulRmaMh`, `leave1outRmaMh`, `baujatPlotData`: threw when a step had no events or on typed arrays. `baujatPlotData` uses the study labels.
+- `metagen`: `dataUsage` recorded `seTE` 0 as "missing" (now "invalidValue"). `metabin`: a study without events (or with only events) in both groups was recorded as missing (now "noEvents").
+- `rmaGlmm`: the Wald test QE was rounding noise where the tables with positive weight do not identify every coefficient; a study with an empty group counted as a table at the end of its range.
+- `metapropGlmm`, `metacum`, `metainf` stopped or lost steps for equal proportions.
+- `metainc`, `metacont`, `metaprop`, `metacor`, `metamean`, `metarate` did not keep the effect measure, so that `format` showed ratios as logarithms.
+- `rma`: an own column of 1 that is not first was not the intercept; with equal estimates through the origin QE was 0 (as metafor). `regtest` ("lm") lost digits for a moderator far from 0.
+- `metaSubgroup` took a missing label for a subgroup, `discomb` and `netcomb` ignored an unknown `inactive` component: now errors. `metacont` (SMD) lost accuracy for groups of millions; `pairwise` gave a standard error with an sd of 0 in one arm.
+- `predictRmaMv` stopped at a missing value in `newmods`; `rma` with `control.maxiter: 1000` was an error where the default gives an estimate.
+
+#### Time series
+
+- `arima` with regressors: standard errors (and a little the coefficients) depended on the origin of a regressor; with dates a standard error was 6 times too large, NaN or 20 times too small without a warning. With a seasonal difference and missing values, or a fixed coefficient, the fit could stop below the maximum.
+- `arima` (ML, d + D of 1 or more) could end beside a unit root, 3 to 7 log-likelihood units below the maximum, with a standard error near 0; or at the lower of two maxima.
+- `forecastArima`, `autoArima`: the residual variance, and so the intervals, grew with the level of a differenced series and depended on the origin of a regressor.
+- `autoArima` gave an exact seasonal pattern a drift of the step per season, not per observation, and removed missing values before the seasonal differencing, so that d could be wrong.
+- `predictHoltWinters`: the intervals of a multiplicative fit were too narrow (as in R).
+- `thetaf` of a seasonal series with values at or below 0: lower limits above the upper ones or forecasts of 1e14 without a warning.
+- `arima0` with differencing: forecasts of the differenced series.
+- `rwf` with lag > 1 and drift: the forecasts had no drift.
+- `cvLm`: wrong CV and AIC with constant or collinear columns or large column offsets; a short y dropped rows.
+- `autoArima` with `xreg` or `lambda`: d and D were chosen from the raw series.
+- Forecast functions: `level: 0.95` was 0.95 %; it is now 95 %.
+- `ets` (`damped: true`): could return a model without a trend. `forecastEts` with `lambda` and `biasadj` threw; `forecastStlm` ignored `biasadj`.
+- `bizdays`, `monthdays`, `easter`: other frequencies read as quarterly, wrong periods for `startPeriod` <= 0; New York is closed on 2018-12-05 and 2025-01-09.
+- `specPgram`, `cpgram`, `findfrequency`, `boxCoxLambda`: wrong at extreme or particular values. `supsmu`: 0 for a window without weight. `hw` (simple) failed with a missing first value. `fourier`: a fractional n. `predictAr` with 0 ahead.
+- `arima` with d + D of 2 or more: the log-likelihood, sigma2 and standard errors depended on the level of the series, and counted a past level as an observation or left an observation out after a long gap. Seasonal series at a level of some thousands stopped with "non-finite value supplied by optim".
+- `arima` (CSS) with missing values left out seasonal differences whose two values are observed.
+- `ets`, `ses`, `holt`: sigma2 and the intervals shrank with the share of missing values (as in forecast); `ses` and `holt` with a simple start failed on a missing first value; `holt` and `hw` with `damped` used the simple start.
+- `arima`, `autoArima`, `arima0` with a frequency that is not an integer: "Invalid array length", or every seasonal model silently dropped. `ar` (mle) silently cut a given `orderMax` to 12.
+- `boxCox` with a negative `lambda` gave a number for a negative value; the forecast functions now warn of values without a transform.
+- `accuracy`: ACF1 paired errors that are not neighbours when a value is missing. `forecast` of a long-period series with missing values differed from `stlf`. `dmTest` gave p 1e-143 for a constant loss difference.
+- `terasvirtaTest`, `whiteTest` (type "F") rejected 11 % at 5 % for 20 values (as in tseries). `cpgram` of a constant series drew rounding noise. A forecast level of 0.005 gave the 50 % limits. `structTS` could return a variance of −1e-13.
+
+#### Multivariate analysis
+
+- `naiveBayesPredict` replaced a density that underflows by 0.001, more than the densities of a variable in large units: an impossible class won and the answer depended on the unit (as in e1071). A declared class without rows made every posterior NaN.
+- `naiveBayes` of a matrix ignored `naAction`, while `dataUsage` said that rows were dropped.
+- `manova`: `as.numeric(y)` with a null or `""` replaced y by the codes of its values sorted as text.
+- `classIntervals` ("fixed") threw `fixedBreaks` away when the default number of classes reached the number of distinct values (as classInt).
+- `ckmeans`: the variance of a cluster of equal decimals was 1e-33, not 0, and too many clusters were chosen (6 for 1); values of weight 0 changed the number chosen; the best partition could be missed where groups lie far apart (also `classIntervals` "fisher" and "jenks").
+- `factanal`: the regression scores of a promax rotation left out the correlations of the factors (as in R); scores of integer typed arrays were truncated.
+- `mjca`: `rowdist` and `rowinertia` were not the chi-square distances and inertias of the rows (as in R's ca).
+- `lda` (cross-validation) with an unused class: the posterior columns were mislabelled; `dataUsage` missed a row without a class. `ldaPredict` with named columns returned nothing.
+- `classIntervals`: empty or NaN breaks (infinite values are now left out with a warning).
+- `isoMDS` rejected a square matrix; `ckmeans` with zero weights gave NaN; `caCoord` with a smaller `nd` threw; `dist` of typed arrays had size 0; `naiveBayesPredict` warns about missing matrix columns.
+- `mjca` ("indicator"): the principal coordinates and correlations of supplementary categories were too small (as in ca).
+- `lda` accepted a variable that is constant within groups up to rounding (scalings of 5e16). `ldaPredict` returned nothing for data with a predictor named `values`.
+- `kmeans` refused centers in a typed array; `classIntervals` ("sd") with an unsorted `sdM` gave breaks that do not increase.
+
+#### Quality control, smoothing and distributions
+
+- `loess` (default surface): fitted values far outside the data for near-ties of x (127.85 for y 33.1), values of x that differ by rounding (0.3 and 0.1 + 0.2: predictions of 1e14), a point at the bandwidth (125 for a constant series of 100), or a value of x that many rows share (even a straight line was missed); fits drawn towards 0 where the neighbours have too few distinct values. R's surface does the same in part.
+- `loess` with prior weights: the residual scale, the standard errors of `predictLoess` and the F of `anovaLoess` ignored the weights or did not belong to the weighted fit (in part as in R).
+- `qcc` (np) kept the centre of the calibration data for new groups of another size, with false violating runs (as qcc).
+- `qcc`, `cusum`, `ewma`, `ocCurves`: groups of exactly 25 (R charts: 50) gave NaN limits. `ocCurves` left out a count on a limit. `shewhartRules` ignored a one-element center. `medianChart` made a group of null labels.
+- `loess` (symmetric) returned 0 where half the residuals are 0; a local fit without observations was 0 (now the mean of the nearest values, or NaN with a warning); wrong far from the data and for x near 1e±80. `smoothSpline` for y near 1e±160, `tukeySmooth` for tiny data, `runmed` with Infinity and NaN, `lowess` with one infinite y.
+- `ppoints` of an array of one value.
+- `qmvnorm`, `qmvt`, `pmvt`: wrong or NaN quantiles and probabilities for small variances or degrees of freedom and very large ones.
+- `pbirthday`, `qbirthday`: negative or wrong probabilities with many classes.
+- `pf`, `pbeta`, `qf`, `distSummary` ("kumar"): wrong at extreme parameters. `rt`, `rf`, `rbeta` (noncentral) with vector parameters gave NaN.
+- `digamma` just above a negative integer, `besselY` for tiny arguments, and the quantile search of `qf` and others.
+- `loess` with several predictors: a rare 0/1 predictor gave another fit than the same one coded 1/2; `enpTarget` counted dropped squares; nearly collinear predictors gave a fit up to 1 off; `s` was NaN for x near 1e160. The last value of `loessSmooth` could be NaN.
+- `ppr` lost the direction for predictors of very different units. `lowess` with a small `f`, and `supsmu` ("cv"), jumped with the unit or the origin of the data.
+- `processCapability`: the interval of Cpm was too wide away from the target (as qcc). `mqcc` read one-column matrices of `newdata` transposed. The charts counted `""` in `newdata` as 0.
+- Values on a border were put on one side by rounding: `quantile` types 1 to 3 (`quantile(1:100, 0.07)` type 1: 8 for 7), `boxplotStats` (the fence), `cut`, `mean` (`trim`), `qcc` and `shewhartRules` (the centre). R does so.
+- `paretoChart` joined `""` to the total as text; `xtabs` summed `""` among the weights as 0. `rank` took `naLast` "k" or "f" as "last".
+- An integer or 32-bit typed array as a parameter of a distribution function gave a wrong number, NaN or no return; an object there, `pt(-1, { df: 5 })`, gave a number and is an error.
+- `pmvt` with few degrees of freedom and limits far out missed the tail; `qmvt` stopped at −3.6e21 and was only as accurate as `abseps` in one dimension; `pbvnorm` lost a lower tail beside an unbounded coordinate.
+- `cusum`, `ewma`: no warning where a missing value ends the chart. `fromRows`, `pivotLonger`, `pivotWider`, `tapply`, `aggregate`, `split` refused `""` among numbers or some typed arrays.
+- `pf`, `qf`: wrong for degrees of freedom above about 1e28. `pweibull`, `pexp`: a log probability of −Infinity for an ordinary value (as in R). `distSummary` of F: the mean for `df2` up to 2 is Infinity. `psmirnov`, `qsmirnov`, `rsmirnov`: a missing value in `z` counted as a value (now an error).
+- `besselY`, and `besselJ` of a negative order, were up to 1.6e-3 off for an order next to an integer and x below 1; `besselY` was NaN and `besselI` Infinity for x below 1e-308. `sample` without replacement could draw an element of weight 0 beside tiny weights.
+- `cor`, `cov` of a vector of booleans gave an empty matrix; booleans count 1 and 0. `predictLoess` gave NaN for some numbers written as strings. `classIntervals` ("maximum") gave another number of classes in another unit.
+
+#### Optimisation, splines and linear algebra
+
+- `nlminb` stopped far from the minimum with convergence 0 for regressions on covariates of different units, for a parameter starting at 0 with a large objective and for objectives above 1e30; a parameter could lie one unit in the last place outside its bounds (also `optim` "L-BFGS-B").
+- `nlminb`: stopped far from the minimum with convergence 0 for small objectives, after a failed step, outside the domain or with far-off parameters.
+- `nlm`: stopped far from the minimum for parameters of very different curvature or objectives of size 1e±200; called f with NaN.
+- `nlm`, `nlminb`, `constrOptim`, `ode`: a function that writes to its argument changed the solver's state.
+- `optim` (BFGS, CG): a point outside the domain, or `par` and `value` of different points.
+- `splinefun` (`monoH.FC`) rose above monotone data; `splinefun`'s third derivative at NaN; `barylag`, `grad`, `polyroot`, `eigen`, `schur`, `kappa`, `svd` of a matrix without columns, and `chol` with pivoting (tolerance) at extreme scales or edge cases.
+- `polyroot` merged distinct roots up to 6 % apart into double roots. `splinefun` ("monoH.FC") could still fall between increasing data.
+- `det`, `determinant` overflowed or lost digits for entries near 1e308 or of very different size; `qr` with tolerance 0 and a zero column gave a Q that is not orthogonal; `rbind` kept null and `""` in its result; the derivative of a `periodicSpline` was wrong where it is 0.
+
+#### Reading data
+
+- `readPor` read `? : # @ ' =` and the double quote as other characters.
+- `readXlsx` took number formats with blanks such as `_D` for dates.
+- `readXpt`: later members of a file came out as rows of the first.
+- `readPor`: a missing range followed by a discrete value was lost. `readSav`, `readPor`: string missing values and value labels lost leading blanks.
+- `readSav`: some files were unreadable (CP932, non-ASCII set names, variable set names); long-string labels were reordered. `readSas`: two Japanese names taken as the same.
+- `readSav`, `readPor`, `readDta`: value labels and missing values of date and time columns stayed in file units; 59.9999999 s became "00:00:59".
+- `readXlsx`: rows without a number were put two apart, `_xHHHH_` escapes stayed, duplicate `colNames` lost a column, names for unskipped columns were refused. A column `__proto__` was missing (also `readCsv` and relatives and the haven readers).
+- `readSav`, `readSas`: Shift_JIS files that declare "UTF-8" in capitals or only "ASCII", UTF-8 files that declare "ASCII", and files that declare CP936, CP949 or CP950 were read as windows-1252 or refused; Shift_JIS names that differ in one letter were refused.
+- `readXlsx`, `excelSheets` could not read a workbook with a chart sheet. `readSav`, `readPor`, `readXpt` refused files of more than 10 million cells.
+- `readXlsx`: the doubled apostrophe of a sheet name in a range, and escapes in the text of a formula, were not undone. `allowEscapes` did not read octal and hexadecimal escapes.
+
+#### format(), print(), report() and plot data
+
+- The API reference of 27 plot data functions lacked the description of the first argument, and their examples ran into it.
+- `format` of a `tost` called its 90 % interval a 95 % one.
+- `format` put variance components of `rmaMv`, scales of `survreg`, residual quantiles of `glmer` and cluster sizes on the rows of coefficients.
+- `coxphForestData` took every contrast for a treatment contrast: reference rows in the place of coefficients.
+- `format`: a count or proportion named `p` was labelled "p-value"; unrelated vectors of one length were put on coefficient or variable rows; ARIMA standard errors shifted with fixed coefficients; robust standard errors of `coxph` were not shown; `rma` with "knha" was headed z and QM for t and F; heterogeneity of two studies and `aovSummary` with strata showed no numbers; a variable such as `pA` was shown as a p-value; confidence levels were rounded ("98 percent" for 97.5).
+- `format` of `multinom`, `multinomSummary`, `multinomConfint`, `survfitCoxph` and `mle`: tables without the names of classes, terms, columns or parameters (the multinom results have `levels` and `columnNames`).
+- `report`: a Wilcoxon location shift called a CI for the mean difference; `fisherTest` was a TypeError; achieved levels with all decimals; `survdiff` with `rho` called a log-rank test.
+- `survPlotData`, `survTableData` did not read `survfitCoxph` results. `emmPlotData`, `emmipData`: arrows, standard errors or values on the link scale. `ordinalProbData` held `factor(x)` at its mean.
+- `forestPlotData`: studies renumbered and `studlab`/`slab` ignored; `rma.mh` weights from uncorrected tables. `forestPlotData`, `funnelPlotData`: study intervals at 95 % whatever the level of the fit.
+- `qccPlotData` (np, `newdata`), `predictionBandData` with a data frame, `biplotData` of a truncated `prcomp`: wrong or empty.
+- `moderatedMediation`: the default values included rows of weight 0.
+- `format`: log coefficients of `clogit` and `crr` beside exponentiated limits; t statistics of `rmaMv`, `rmaGlmm` and robust fits headed z; coefficients with the name of a result's property left out or renamed; unrelated vectors joined in one table (`crr`, `netmeta`, `cancor`, `princomp`).
+- `report` called the odds ratio of `clogit` a hazard ratio, did not say that a test is one-sided for several tests, and wrote (NA) degrees of freedom.
+- `forestPlotData` of `rmaMh` rates gave wrong weights, and labelled fixed-effect models "RE Model". `predictionBandData` gave the first letter of a factor's level, an offset or the response as x. `coefPlotData` of a glm fit stopped with an unrelated error.
+
+#### Causal inference
+
+- `sobelTest`, `mediationMonteCarlo`, `moderatedMediation`, `simSlopes`, `johnsonNeyman`: the effect of M took the coefficient of M alone where another term reads M too, such as `I(C - M)` or an `offset()` (a slope of 0.739 for 0.951), and an interaction or a curved term written with a call, `X:log(M)`, passed without a word. Such terms count; where there is no single effect the call is an error.
+- `moderatedMediation` (`monteCarlo`): silently wrong for boolean moderators, unused terms and logistic models (now right for booleans, otherwise an error).
+- `simSlopes`, `johnsonNeyman`: covariates interacting with the predictor were held at 0, not at their means; a weighted fit's moderator values were unweighted; an interaction with a call such as `X:sqrt(Z)` was held at 0 when the data had a string column whose name begins the call.
+- `balTab`, `weightSummary`: weights of an extreme size; `balTab` took negative or missing weights. `trimWeights` (count) with NaN. `mediate` refused a model without an intercept. `tableOneSmd` failed on a missing group.
+- `mediate`: the effect of a treatment with contrasts was in units of the contrast; an interaction inside a call was not recognised; `bootCiType: "bca"` gave NaN limits where all draws are equal.
+- `simSlopes`, `johnsonNeyman`: rows of weight 0 counted in the means and standard deviations; an aliased term stopped them although the slope is defined.
+- `match`: distances of decimals that are equal up to rounding were not ties, so that the unit decided the matches.
+
+### Changed
+
+#### Slower and faster
+
+- `lmer` takes 1.3 to 3 times as long and `glmer` with random slopes about 5 times (300 rows: `lmer` 5 to 60 ms, `glmer` 0.5 s), as they search from more starting points.
+- `rmaMv` with an inner factor takes 3 to 30 times as long (60 estimates: under 0.15 s), with a spatial structure about 4 times; its intervals and profiles 1.5 to 3 times. It finds higher maxima.
+- `arima` takes about twice as long over random data and models (mean 35 to 70 ms; one with 194 values 45 to 460 ms) and `autoArima` of a monthly series 1.5 times. `rq` takes 2 to 3 times as long (3 to 8 ms).
+- `wilcoxTest` with `confInt` and ties, two groups of 20 to 49 values: 0.02 to 1 s, at most 1.8 s, as the exact interval now agrees with the test.
+- `clmConfint` with a scale model (0.04 to 3 s, rarely up to 54 s) and some `nlsConfint` are slower too.
+- `mcreg` with "TS" and a bootstrap takes 1.6 times as long (3000 points: 0.7 s per fit), as ties up to rounding are looked for in every pair.
+- `loess` takes half the time; with `surface: "direct"` a fraction of it at 2000 points.
+
+#### Results that change
+
+Beside the corrected ones above, these change for some data on which the old result was R's:
+
+- Tests of ranks, `quantile` types 1 to 3, `boxplotStats`, `cut` and `mean` (`trim`): values equal up to rounding are equal, whatever the unit. `digitsRank: Infinity` gives R's ranks in the Wilcoxon functions.
+- `loess`: the direct surface for the whole fit where the interpolated one is unstable, with a warning; other `s` and standard errors with prior weights.
+- `arima` with differencing and `forecastArima`: another log-likelihood and sigma2 where R's depend on the level of the series.
+- `rma`, `rmaMv`, `lmer`: the higher maximum of the likelihood. `emmeans`: the covariates' means without the rows of weight 0. `drop1`, `step` without an intercept: the models of the formulas.
+- `wilcoxTest`: exact intervals of data with ties or zeros. `multinomSummary`: the pseudo R² of weighted data. `wilcoxTest`, `wilcoxTOST`, `ansariTest`: asymptotic intervals of data with a range below 0.1 (`tolRoot: 1e-4` gives the old ones). `mauchlyTest`, `poissonTest` (the expected count), `propTest` (two groups with `p`), `factanal` (promax scores), `predictHoltWinters` (multiplicative), `ets` with missing values, `terasvirtaTest` and `whiteTest` ("F"), `processCapability` (Cpm), `tTOST` (Glass's delta): the corrected formula in the place of R's.
+- `boxCox`, `invBoxCox`, `naInterp`, `tsclean`, `smoothEnds` and `add`, `subtract`, `multiply`, `divide` with typed rows return plain arrays, as declared (a typed array gave a typed array).
+
+#### New warnings
+
+- `loess`, `loessSmooth`: the interpolated surface is unstable (the direct one is used), or the curve is far more uncertain between the values of x than at them.
+- `clmConfint`: the profile jumps at the limit, does not reach it (the limit is infinite) or could not be followed (NaN). `clm`, `clmm`: a dropped column; `clm`: coefficients at a value 0 of a scale covariate far from 0 are out of the range of the numbers. `clmm`: the standard errors cannot be relied on. `rq`: the solution could not be verified; the columns cannot be told apart.
+- `polr`, `clm`, `clmm`, `multinom`, `betareg`, `rlm`, `rq`: two columns of one name, the later called g2.1.
+- `arima`: the likelihood is highest beside a unit root; no standard error for a coefficient. `thetaf`: an additive seasonal adjustment. `ets` and the other forecast functions: values without a Box-Cox transform.
+- `rmaMv`: the likelihood is flat or still rising (spatial structures); two levels never occur together; fixed correlations multiplied to fit.
+- `free1way`: no permutation p-value with `mu`. `mcreg`: resamples left out. `powerPropTest`: a proportion on the other side of the given one. `bartlettTest`, `TukeyHSD`: every group is constant. `powerRocTest`: `partialAuc` with one curve.
+- `naiveBayesPredict`: a class with one row. `cusum`, `ewma`: a missing value ends the chart. `readSav`: a file that only declares "ASCII". `survfit`: `offset()` is ignored. `survreg`: a fit that did not converge (a stratum without an event). `clogit`: a coefficient may be infinite.
+
 ## 1.49.1 - 2026-12-23
 
 Speed only: work that a function did twice. No estimate, test or p-value changes, not in the last bit.

@@ -115,9 +115,9 @@
     "ja": "調整変数です。"
   },
   "JohnsonNeymanOptions.pred#summary": {
-    "hash": "e2726f116e5e",
-    "en": "The predictor whose slope is examined.",
-    "ja": "傾きを調べる予測変数です。"
+    "hash": "43a291d8525c",
+    "en": "The predictor whose slope is examined: a numeric column, or the name of a coefficient (`log(M)`, `Trtreated`).",
+    "ja": "傾きを調べる予測変数です: 数値の列、または係数の名前 (`log(M)`、`Trtreated`) です。"
   },
   "JohnsonNeymanOptions.robust#summary": {
     "hash": "ed55faea492e",
@@ -550,9 +550,9 @@
     "ja": "調整変数の高い値です (既定: 2 値の調整変数なら大きいほうの値、そうでなければ平均 + SD)。"
   },
   "ModeratedMediationOptions.wLow#summary": {
-    "hash": "aff16fe9eb79",
-    "en": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD).",
-    "ja": "調整変数の低い値です (既定: 2 値の調整変数なら小さいほうの値、そうでなければ平均 − SD)。"
+    "hash": "5b5e4e68f21c",
+    "en": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD;\nunweighted, over the rows of positive weight).",
+    "ja": "調整変数の低い値です (既定: 2 値の調整変数なら小さいほうの値、そうでなければ平均 − SD。重みなしで、重みが正の行について求めます)。"
   },
   "ModeratedMediationResult#summary": {
     "hash": "1559ce74350c",
@@ -690,9 +690,9 @@
     "ja": "調整変数の値です: `\"mean-plus-minus\"` (既定: 平均 − SD、平均、平均 + SD) または数値です。"
   },
   "SimSlopesOptions.pred#summary": {
-    "hash": "e2726f116e5e",
-    "en": "The predictor whose slope is examined.",
-    "ja": "傾きを調べる予測変数です。"
+    "hash": "43a291d8525c",
+    "en": "The predictor whose slope is examined: a numeric column, or the name of a coefficient (`log(M)`, `Trtreated`).",
+    "ja": "傾きを調べる予測変数です: 数値の列、または係数の名前 (`log(M)`、`Trtreated`) です。"
   },
   "SimSlopesOptions.robust#summary": {
     "hash": "ed55faea492e",
@@ -785,9 +785,9 @@
     "ja": "間接効果 a b です。"
   },
   "SobelTestResult.b#summary": {
-    "hash": "7248adb7c785",
-    "en": "The mediator's coefficient in the outcome model.",
-    "ja": "結果モデルでの媒介変数の係数です。"
+    "hash": "3d60ea4dd24f",
+    "en": "The mediator's coefficient in the outcome model. Where another term changes in proportion with the mediator, the\nother variables held (`I(C - M)` beside `M`), the change of the prediction for one unit of the mediator: the value of\nthe same model written with `C`.",
+    "ja": "結果モデルでの媒介変数の係数です。ほかの変数を固定したときに、別の項が媒介変数に比例して変化する場合 (`M` と並ぶ `I(C - M)`) は、媒介変数 1 単位に対する予測値の変化、つまり同じモデルを `C` で書いたときの値です。"
   },
   "SobelTestResult.p#summary": {
     "hash": "a838844353b6",
@@ -1125,9 +1125,9 @@
     "ja": "対象間の距離の計算に使う数値スコアです。"
   },
   "match#summary": {
-    "hash": "cd53eb7170b0",
-    "en": "Nearest-neighbour matching on a scalar score, without replacement and with random tie-breaking. Equivalent to\n`Matching::Match()` in R. The call followed is\n`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)`, used with the linear predictor\n`logit(PS)` of a propensity score model.\n\nThe matched units (the treated for ATT, the controls for ATC, all for ATE) are processed in data order. Each takes\nits matches from the units of the other group not yet used: every available unit within the M-th smallest distance\nis a candidate (within the caliper when one is given), and when there are more candidates than M, M of them are\ndrawn at random. A unit with fewer than M available candidates is dropped. Pairs are listed in the order of the\nmatched units, the controls of one treated unit (ATT) in row order.\n\nRandom draws use rStats.js's generator (`setSeed`): one uniform `u` for each pick, and the candidate at 0-based\nindex `floor(k (1 - u))` among the `k` remaining (in row order) is taken. Without ties no random number is used and\nthe pairs are R's; with sets of two candidates the rule is R's (the second when `u < 0.5`). Known differences from\nR: larger tie sets are broken differently (R's rule is not documented), and distances count as tied only when\nexactly equal (R also treats distances within `distance.tolerance = 1e-5` as ties). `M` below 1 is an error (R\nwarns and uses 1).",
-    "ja": "1 つの値 (スコア) による最近傍マッチングです。非復元で、同点は乱数で選びます。R の `Matching::Match()` と同等です。`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)` の呼び方に従い、傾向スコアのモデルの線形予測子 `logit(PS)` に使います。\n\nマッチさせる側の単位 (ATT では処置群、ATC では対照群、ATE では全員) をデータの順に処理します。各単位は、相手の群のまだ使われていない単位から相手を取ります: M 番目に小さい距離以内の使える単位がすべて候補になり (キャリパーがあればその範囲内)、候補が M より多いときは、そのうち M 個を乱数で選びます。使える候補が M 個に満たない単位は落とします。組はマッチさせる側の単位の順に並び、1 つの処置群の単位 (ATT) の対照は行の順に並びます。\n\n乱数は rStats.js の生成器 (`setSeed`) を使います: 1 個選ぶごとに一様乱数 `u` を 1 つ引き、残りの `k` 個 (行の順) のうち 0 始まりの添字 `floor(k (1 - u))` の候補を取ります。同点が無ければ乱数は使わず、組は R と同じです。候補が 2 つの集合では規則も R と同じです (`u < 0.5` なら 2 番目)。R との既知の違い: より大きい同点の集合は別の方法で選びます (R の規則は文書化されていません)。また、距離はちょうど等しいときだけ同点とします (R は `distance.tolerance = 1e-5` 以内の距離も同点として扱います)。`M` が 1 未満ならエラーです (R は警告を出して 1 を使います)。"
+    "hash": "596432ede1d7",
+    "en": "Nearest-neighbour matching on a scalar score, without replacement and with random tie-breaking. Equivalent to\n`Matching::Match()` in R. The call followed is\n`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)`, used with the linear predictor\n`logit(PS)` of a propensity score model.\n\nThe matched units (the treated for ATT, the controls for ATC, all for ATE) are processed in data order. Each takes\nits matches from the units of the other group not yet used: every available unit within the M-th smallest distance\nis a candidate (within the caliper when one is given), and when there are more candidates than M, M of them are\ndrawn at random. A unit with fewer than M available candidates is dropped. Pairs are listed in the order of the\nmatched units, the controls of one treated unit (ATT) in row order.\n\nRandom draws use rStats.js's generator (`setSeed`): one uniform `u` for each pick, and the candidate at 0-based\nindex `floor(k (1 - u))` among the `k` remaining (in row order) is taken. Without ties no random number is used and\nthe pairs are R's; with sets of two candidates the rule is R's (the second when `u < 0.5`). Known differences from\nR: larger tie sets are broken differently (R's rule is not documented), and distances count as tied when they are\nequal up to the rounding of `x` (a few units in the last place of the larger of its two values), so that\ndecimals such as 37.3, 37.5 and 37.7 tie as the integers 373, 375 and 377 do (before 1.49.2 only exactly equal\ndistances tied; where that rounding exceeds 1e-8 of the range of `x`, as with a common offset near 1e15, only\nexactly equal distances tie); R treats distances within `distance.tolerance = 1e-5` as ties. `M` below 1 is an error (R\nwarns and uses 1).",
+    "ja": "1 つの値 (スコア) による最近傍マッチングです。非復元で、同点は乱数で選びます。R の `Matching::Match()` と同等です。`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)` の呼び方に従い、傾向スコアのモデルの線形予測子 `logit(PS)` に使います。\n\nマッチさせる側の単位 (ATT では処置群、ATC では対照群、ATE では全員) をデータの順に処理します。各単位は、相手の群のまだ使われていない単位から相手を取ります: M 番目に小さい距離以内の使える単位がすべて候補になり (キャリパーがあればその範囲内)、候補が M より多いときは、そのうち M 個を乱数で選びます。使える候補が M 個に満たない単位は落とします。組はマッチさせる側の単位の順に並び、1 つの処置群の単位 (ATT) の対照は行の順に並びます。\n\n乱数は rStats.js の生成器 (`setSeed`) を使います: 1 個選ぶごとに一様乱数 `u` を 1 つ引き、残りの `k` 個 (行の順) のうち 0 始まりの添字 `floor(k (1 - u))` の候補を取ります。同点が無ければ乱数は使わず、組は R と同じです。候補が 2 つの集合では規則も R と同じです (`u < 0.5` なら 2 番目)。R との既知の違い: より大きい同点の集合は別の方法で選びます (R の規則は文書化されていません)。また、距離は `x` の丸め誤差の範囲 (2 つの値の大きい方の最下位桁で数単位) で等しいときに同点とします。そのため、37.3、37.5、37.7 のような小数は、整数の 373、375、377 と同じように同点になります (1.49.2 より前は、ちょうど等しい距離だけを同点としていました)。共通のオフセットが 1e15 付近の場合のように、その丸め誤差が `x` の範囲の 1e-8 を超えるときは、ちょうど等しい距離だけを同点とします。R は `distance.tolerance = 1e-5` 以内の距離を同点として扱います。`M` が 1 未満ならエラーです (R は警告を出して 1 を使います)。"
   },
   "matchWeights#@example": {
     "hash": "f2167be5edf2",
@@ -1180,9 +1180,9 @@
     "ja": "対応していないモデル、当てはめを再現しないデータ、モデルの数値変数でない処置または媒介変数、異なる行に対するモデル、2 未満の `sims`、(0, 1) の範囲外の `confLevel` の場合は、TypeError または RangeError を投げます。"
   },
   "mediate#summary": {
-    "hash": "5b3c9a98e9d4",
-    "en": "Causal mediation analysis for linear and binomial (logit or probit) mediator and outcome models. Equivalent to\n`mediation::mediate()` in R.\n\nThe average causal mediation effects (ACME, `d0` and `d1`), the average direct effects (ADE, `z0` and `z1`), the total\neffect (`tau`) and the proportions mediated (`n0`, `n1`) with their averages, by the quasi-Bayesian Monte Carlo\napproximation (the default) or the nonparametric bootstrap (`boot: true`), as in Imai, Keele and Tingley (2010).\nWith the same {@link setSeed} the draws, estimates, intervals and p-values equal R's: the parameters are drawn with\nthe symmetric square root of their covariance, then the mediator for every simulation and observation (normal errors\nwith the residual standard error for a linear mediator, binomial draws for a binary one).\n\nQuasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `nAvg` the average of\nthe two medians); bootstrap estimates come from a final draw on the original data, after the replicates, as in R.\nIntervals are quantiles of type 7 of the draws (with `bootCiType: \"bca\"`: the bias-corrected and accelerated levels,\nthe bias measured against the draws' mean and the acceleration from their skewness, as R).\n\nThe models must be formula fits of {@link lm} or {@link glm} (binomial with logit or probit, or gaussian) on `data`,\non the same rows, without weights or offsets; the treatment and the mediator are numeric variables.",
-    "ja": "線形および二項 (logit または probit) の媒介変数モデルと結果モデルに対する、因果媒介分析です。R の `mediation::mediate()` と同等です。\n\nImai, Keele and Tingley (2010) と同じく、準ベイズのモンテカルロ近似 (既定) またはノンパラメトリックブートストラップ (`boot: true`) によって、平均因果媒介効果 (ACME、`d0` と `d1`)、平均直接効果 (ADE、`z0` と `z1`)、総効果 (`tau`)、媒介割合 (`n0`、`n1`) とそれらの平均を求めます。同じ {@link setSeed} のもとでは、抽出値、推定値、区間、p 値は R と一致します。パラメータは共分散の対称な平方根を使って抽出し、続いてシミュレーションと観測値ごとに媒介変数を抽出します (線形の媒介変数は残差標準誤差を持つ正規誤差、2 値の媒介変数は二項分布の抽出)。\n\n準ベイズの推定値は抽出値の平均です (媒介割合は中央値で、`nAvg` は 2 つの中央値の平均)。ブートストラップの推定値は、R と同じく、反復の後で元のデータに対して行う最後の抽出から得ます。区間は抽出値の type 7 の分位点です (`bootCiType: \"bca\"` のときは、バイアス補正・加速した水準で、バイアスは抽出値の平均に対して測り、加速は抽出値の歪度から求めます。R と同じです)。\n\nモデルは `data` に対する {@link lm} または {@link glm} (二項分布で logit か probit、またはガウス分布) の式による当てはめで、同じ行を使い、重みやオフセットは無いものとします。処置と媒介変数は数値変数です。"
+    "hash": "f50649e0cf8c",
+    "en": "Causal mediation analysis for linear and binomial (logit or probit) mediator and outcome models. Equivalent to\n`mediation::mediate()` in R.\n\nThe average causal mediation effects (ACME, `d0` and `d1`), the average direct effects (ADE, `z0` and `z1`), the total\neffect (`tau`) and the proportions mediated (`n0`, `n1`) with their averages, by the quasi-Bayesian Monte Carlo\napproximation (the default) or the nonparametric bootstrap (`boot: true`), as in Imai, Keele and Tingley (2010).\nWith the same {@link setSeed} the draws, estimates, intervals and p-values equal R's: the parameters are drawn with\nthe symmetric square root of their covariance, then the mediator for every simulation and observation (normal errors\nwith the residual standard error for a linear mediator, binomial draws for a binary one).\n\nQuasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `nAvg` the average of\nthe two medians); bootstrap estimates come from a final draw on the original data, after the replicates, as in R.\nIntervals are quantiles of type 7 of the draws (with `bootCiType: \"bca\"`: the bias-corrected and accelerated levels,\nthe bias measured against the draws' mean and the acceleration from their skewness, as R).\n\nThe models must be formula fits of {@link lm} or {@link glm} (binomial with logit or probit, or gaussian) on `data`,\non the same rows, without weights or offsets (an offset() in a formula or the `offset` option is an error); the\ntreatment and the mediator are numeric variables. A term computed from them, such as `I(M^2)` or `log(M)`, follows\nthe values the treatment and the mediator are set to (`mediation::mediate()` leaves a term such as `I(M^2)` at its\nobserved values, experiments/fix1492/A/04).",
+    "ja": "線形および二項 (logit または probit) の媒介変数モデルと結果モデルに対する、因果媒介分析です。R の `mediation::mediate()` と同等です。\n\nImai, Keele and Tingley (2010) と同じく、準ベイズのモンテカルロ近似 (既定) またはノンパラメトリックブートストラップ (`boot: true`) によって、平均因果媒介効果 (ACME、`d0` と `d1`)、平均直接効果 (ADE、`z0` と `z1`)、総効果 (`tau`)、媒介割合 (`n0`、`n1`) とそれらの平均を求めます。同じ {@link setSeed} のもとでは、抽出値、推定値、区間、p 値は R と一致します。パラメータは共分散の対称な平方根を使って抽出し、続いてシミュレーションと観測値ごとに媒介変数を抽出します (線形の媒介変数は残差標準誤差を持つ正規誤差、2 値の媒介変数は二項分布の抽出)。\n\n準ベイズの推定値は抽出値の平均です (媒介割合は中央値で、`nAvg` は 2 つの中央値の平均)。ブートストラップの推定値は、R と同じく、反復の後で元のデータに対して行う最後の抽出から得ます。区間は抽出値の type 7 の分位点です (`bootCiType: \"bca\"` のときは、バイアス補正・加速した水準で、バイアスは抽出値の平均に対して測り、加速は抽出値の歪度から求めます。R と同じです)。\n\nモデルは `data` に対する {@link lm} または {@link glm} (二項分布で logit か probit、またはガウス分布) の式による当てはめで、同じ行を使い、重みやオフセットは無いものとします (式の offset() や `offset` オプションはエラーです)。処置と媒介変数は数値変数です。`I(M^2)` や `log(M)` のような、そこから計算する項は、処置と媒介変数に設定する値に従います (`mediation::mediate()` は `I(M^2)` のような項を観測値のままにします。experiments/fix1492/A/04)。"
   },
   "mediationMonteCarlo#@example": {
     "hash": "f2167be5edf2",
@@ -1210,9 +1210,9 @@
     "ja": "{@link MediationMonteCarloResult} を参照してください。"
   },
   "mediationMonteCarlo#@throws": {
-    "hash": "8c1c2258dac7",
-    "en": "RangeError if a model lacks the coefficients or `confLevel` is outside (0, 1).",
-    "ja": "モデルに必要な係数が無いとき、または `confLevel` が (0, 1) の範囲外のときは RangeError を投げます。"
+    "hash": "97aab85ce36d",
+    "en": "RangeError if a model lacks the coefficients, `confLevel` is outside (0, 1), the mediator is not the response of\nthe mediator model, or a model has an interaction of the treatment, or the outcome model one of the mediator, with\nanother variable (use {@link mediate}).",
+    "ja": "モデルに必要な係数が無いとき、`confLevel` が (0, 1) の範囲外のとき、媒介変数が媒介変数モデルの応答でないとき、または、いずれかのモデルに処置と別の変数の交互作用があるか、結果のモデルに媒介変数と別の変数の交互作用があるとき ({@link mediate} を使います) は RangeError を投げます。"
   },
   "mediationMonteCarlo#summary": {
     "hash": "575237252380",
@@ -1255,9 +1255,9 @@
     "ja": "モデルに必要な係数が無いときは RangeError を投げます。また、{@link mediate} のエラーも投げます。"
   },
   "moderatedMediation#summary": {
-    "hash": "fcbbfd5187de",
-    "en": "Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct\n(ADE) and total effects at a low and a high value of a moderator W that enters both models.\n\nWith `method: \"monteCarlo\"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator\nmodel's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are\nthe interactions of the treatment and the mediator with W (0 when absent); the estimates come from the fitted\ncoefficients. These draws are in 4 or more dimensions, where rStats.js's eigenvector signs may differ from R's, so the\nintervals agree with R's statistically, not digit for digit. With `method: \"mediate\"`, {@link mediate} is run at\nW = wLow and W = wHigh (R's `covariates`) from the same generator state, and the index's draws are the differences\nof the average ACME draws; these equal R's under the same {@link setSeed}. Not an R function. ReactiveStat composes\nit from `mvrnorm` or `mediate`.",
-    "ja": "調整媒介指標を伴う調整媒介分析です。ReactiveStat の計算と同じで、両方のモデルに入る調整変数 W の低い値と高い値での、間接効果 (ACME)、直接効果 (ADE)、総効果を求めます。\n\n`method: \"monteCarlo\"` (線形モデル) では、両方のモデルのすべての係数を {@link mvrnorm} で抽出します (媒介変数モデルが先)。ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w)、ADE(w) = (t1 − t0)(c1 + c3 w) で、a3、b3、c3 は処置と媒介変数の W との交互作用です (無いときは 0)。推定値は当てはめた係数から求めます。この抽出は 4 次元以上で行うため、rStats.js の固有ベクトルの符号が R と異なることがあります。そのため、区間は R と統計的には一致しますが、桁まで一致するわけではありません。`method: \"mediate\"` では、同じ生成器の状態から、W = wLow と W = wHigh (R の `covariates`) のそれぞれで {@link mediate} を実行し、指標の抽出値は平均 ACME の抽出値の差です。これらは同じ {@link setSeed} のもとで R と一致します。R の関数ではありません。ReactiveStat が `mvrnorm` または `mediate` から組み立てています。"
+    "hash": "bc2e568ef554",
+    "en": "Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct\n(ADE) and total effects at a low and a high value of a moderator W that enters both models.\n\n`method: \"monteCarlo\"` refuses a model that is not linear and any other term with the treatment (mediator model) or\nwith the treatment or mediator (outcome model), a treatment × mediator interaction for example: use `\"mediate\"` then.\nA boolean or \"0\"/\"1\" treatment or moderator is the 0/1 number, whatever its contrasts.\n\nWith `method: \"monteCarlo\"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator\nmodel's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are\nthe interactions of the treatment and the mediator with W (0 when absent); the estimates come from the fitted\ncoefficients. These draws are in 4 or more dimensions, where rStats.js's eigenvector signs may differ from R's, so the\nintervals agree with R's statistically, not digit for digit. With `method: \"mediate\"`, {@link mediate} is run at\nW = wLow and W = wHigh (R's `covariates`) from the same generator state, and the index's draws are the differences\nof the average ACME draws; these equal R's under the same {@link setSeed}. Not an R function. ReactiveStat composes\nit from `mvrnorm` or `mediate`.",
+    "ja": "調整媒介指標を伴う調整媒介分析です。ReactiveStat の計算と同じで、両方のモデルに入る調整変数 W の低い値と高い値での、間接効果 (ACME)、直接効果 (ADE)、総効果を求めます。\n\n`method: \"monteCarlo\"` は、線形でないモデルと、処置を含むほかの項 (媒介変数モデル)、処置か媒介変数を含むほかの項 (結果モデル)、たとえば処置 × 媒介変数の交互作用を受け付けません: その場合は `\"mediate\"` を使います。真偽値や \"0\"/\"1\" の処置や調整変数は、対比の指定によらず、数値の 0/1 です。\n\n`method: \"monteCarlo\"` (線形モデル) では、両方のモデルのすべての係数を {@link mvrnorm} で抽出します (媒介変数モデルが先)。ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w)、ADE(w) = (t1 − t0)(c1 + c3 w) で、a3、b3、c3 は処置と媒介変数の W との交互作用です (無いときは 0)。推定値は当てはめた係数から求めます。この抽出は 4 次元以上で行うため、rStats.js の固有ベクトルの符号が R と異なることがあります。そのため、区間は R と統計的には一致しますが、桁まで一致するわけではありません。`method: \"mediate\"` では、同じ生成器の状態から、W = wLow と W = wHigh (R の `covariates`) のそれぞれで {@link mediate} を実行し、指標の抽出値は平均 ACME の抽出値の差です。これらは同じ {@link setSeed} のもとで R と一致します。R の関数ではありません。ReactiveStat が `mvrnorm` または `mediate` から組み立てています。"
   },
   "simSlopes#@example": {
     "hash": "f2167be5edf2",
@@ -1290,9 +1290,9 @@
     "ja": "モデルに必要な係数が無いとき、調整変数が数値でないとき、または水準が (0, 1) の範囲外のときは RangeError を投げます。"
   },
   "simSlopes#summary": {
-    "hash": "d1b54cefd0a8",
-    "en": "Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. Equivalent to\n`interactions::sim_slopes()` in R. The slopes table (as with `confint = TRUE`) and the Johnson-Neyman results are\nreturned.\n\nThe slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or\nits HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution\nfor glm. `\"mean-plus-minus\"` takes the moderator's mean and mean ± SD on the model's rows.",
-    "ja": "調整変数の値ごとの予測変数の単純傾斜と、Johnson-Neyman 区間です。R の `interactions::sim_slopes()` と同等です。傾きの表 (`confint = TRUE` のときと同じ) と Johnson-Neyman の結果を返します。\n\nw での傾きは b_X + b_XW w で、標準誤差は sqrt(V_XX + 2 w V_XW + w² V_WW) です。モデルの共分散またはその HC3 サンドイッチ推定量から求めます。区間と p 値は、lm では残差の自由度の t 分布、glm では正規分布を使います。`\"mean-plus-minus\"` は、モデルの行での調整変数の平均と、平均 ± SD を取ります。"
+    "hash": "32d0202a4905",
+    "en": "Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. Equivalent to\n`interactions::sim_slopes()` in R. The slopes table (as with `confint = TRUE`) and the Johnson-Neyman results are\nreturned.\n\nThe slope at w is b_X + b_XW w with standard error sqrt(V_XX + 2 w V_XW + w² V_WW), from the model's covariance or\nits HC3 sandwich; intervals and p-values use t on the residual degrees of freedom for lm and the normal distribution\nfor glm. `\"mean-plus-minus\"` takes the moderator's mean and mean ± SD on the model's rows.\nOther interactions of the predictor are included with their other variables held at their means (a factor at its\nreference level), as sim_slopes centres them; b_X and b_XW stand for these sums. A call that reads the predictor,\nsuch as `I(X * Z)`, counts as such an interaction (sim_slopes leaves it out); where a call makes the slope a curve\nin the moderator (`I(X * W^2)`), `johnsonNeyman: false` is needed, and one that makes it depend on the predictor\nitself (`I(X^2)`) is an error. Another term that changes in proportion with the predictor (`I(C - X)` beside `X`) is\ncounted in. A predictor written as an expression, `log(X)` or `I(X - C)`, is a column of the data with its numbers: the\nother terms are held, also those that read the same variables. Rows of prior weight 0 do not count. With prior weights the means and\nthe SD are weighted (the SD with weights normalised to a mean of 1; sim_slopes' depends on the weights' unit).",
+    "ja": "調整変数の値ごとの予測変数の単純傾斜と、Johnson-Neyman 区間です。R の `interactions::sim_slopes()` と同等です。傾きの表 (`confint = TRUE` のときと同じ) と Johnson-Neyman の結果を返します。\n\nw での傾きは b_X + b_XW w で、標準誤差は sqrt(V_XX + 2 w V_XW + w² V_WW) です。モデルの共分散またはその HC3 サンドイッチ推定量から求めます。区間と p 値は、lm では残差の自由度の t 分布、glm では正規分布を使います。`\"mean-plus-minus\"` は、モデルの行での調整変数の平均と、平均 ± SD を取ります。予測変数のほかの交互作用は、相手の変数を平均 (因子は基準水準) に固定して含めます (sim_slopes の中心化と同じ)。b_X と b_XW はその和を表します。`I(X * Z)` のように予測変数を読み取る呼び出しも、こうした交互作用として数えます (sim_slopes は除外します)。呼び出しによって傾きが調整変数の曲線になる場合 (`I(X * W^2)`) は `johnsonNeyman: false` が必要で、傾きが予測変数自体に依存するようになる呼び出し (`I(X^2)`) はエラーです。予測変数に比例して変化する別の項 (`X` と並ぶ `I(C - X)`) も算入します。`log(X)` や `I(X - C)` のような式で書いた予測変数は、その数値を持つデータの列として扱います。ほかの項は固定し、同じ変数を読む項も固定します。事前重みが 0 の行は数えません。事前重みがあるとき、平均と SD は重みつきです (SD は平均 1 に直した重みによる。sim_slopes の値は重みの単位によります)。"
   },
   "sobelTest#@example": {
     "hash": "f2167be5edf2",
@@ -1320,14 +1320,14 @@
     "ja": "{@link SobelTestResult} を参照してください。"
   },
   "sobelTest#@throws": {
-    "hash": "268e139f88b1",
-    "en": "RangeError if a model lacks the coefficient.",
-    "ja": "モデルに必要な係数が無いときは RangeError を投げます。"
+    "hash": "984699294623",
+    "en": "RangeError if a model lacks the coefficient, the mediator is not the response of the mediator model, or a\ncoefficient is not the effect because another term reads its variable: an interaction of the treatment and the\nmediator, or of the treatment (mediator model) or the mediator (outcome model) with a covariate (use {@link mediate}).",
+    "ja": "モデルに必要な係数が無いとき、媒介変数が媒介変数モデルの応答でないとき、または、別の項が変数を読むために係数が効果にならないとき (処置と媒介変数の交互作用、あるいは処置 (媒介変数モデル) か媒介変数 (結果モデル) と共変量の交互作用。{@link mediate} を使います) は RangeError を投げます。"
   },
   "sobelTest#summary": {
-    "hash": "8a80566c3a26",
-    "en": "The Sobel test of the indirect effect a b (the product of the treatment's coefficient in the mediator model and the\nmediator's in the outcome model), as ReactiveStat computes it: SE = sqrt(b² sa² + a² sb²), z = a b / SE, p from the\nnormal distribution. Not an R function. ReactiveStat computes it from the two models' coefficients.",
-    "ja": "間接効果 a b (媒介変数モデルでの処置の係数と、結果モデルでの媒介変数の係数の積) の Sobel 検定です。ReactiveStat の計算と同じで、SE = sqrt(b² sa² + a² sb²)、z = a b / SE、p は正規分布から求めます。R の関数ではありません。ReactiveStat が 2 つのモデルの係数から計算しています。"
+    "hash": "438a1bcab2de",
+    "en": "The Sobel test of the indirect effect a b (the product of the treatment's coefficient in the mediator model and the\nmediator's in the outcome model), as ReactiveStat computes it: SE = sqrt(b² sa² + a² sb²), z = a b / SE, p from the\nnormal distribution. Not an R function. ReactiveStat computes it from the two models' coefficients.\n\nAn outcome model with a curved second term of the mediator, such as `Y ~ X + M + I(M^2)`, is an error: the slope of the\noutcome in the mediator is not one number then, and the product of the two coefficients, which 1.49.1 returned, is not the\nindirect effect. Use {@link mediate}, which averages over the values of M. The same holds for a curved second term of\nthe treatment, and for {@link mediationMonteCarlo}.\n\nA mediator or treatment written as an expression, `I(M - pre)` or `log(M)`, is a column of the data with its numbers: the\nother terms are held, also those that read the same variables (`pre`, `M`, `M:G`). With the same covariates in two\nleast-squares models, a b and the treatment's coefficient in the outcome model add up to its coefficient without the\nmediator. Another term that changes in proportion with a mediator that is a column (`I(C - M)` or `offset(0.3 * M)`\nbeside `M`) is counted in b.",
+    "ja": "間接効果 a b (媒介変数モデルでの処置の係数と、結果モデルでの媒介変数の係数の積) の Sobel 検定です。ReactiveStat の計算と同じで、SE = sqrt(b² sa² + a² sb²)、z = a b / SE、p は正規分布から求めます。R の関数ではありません。ReactiveStat が 2 つのモデルの係数から計算しています。\n\n`Y ~ X + M + I(M^2)` のように、媒介変数の 2 つ目の曲線的な項を持つ結果モデルはエラーです。このとき媒介変数に対する結果の傾きは 1 つの数値ではなく、1.49.1 が返していた 2 つの係数の積は間接効果ではありません。M の値にわたって平均する {@link mediate} を使ってください。処置の 2 つ目の曲線的な項と、{@link mediationMonteCarlo} についても同じです。\n\n`I(M - pre)` や `log(M)` のような式で書いた媒介変数や処置は、その数値を持つデータの列として扱います。ほかの項は固定し、同じ変数を読む項 (`pre`、`M`、`M:G`) も固定します。2 つの最小二乗モデルで共変量が同じ場合、a b と結果モデルの処置の係数の和は、媒介変数を入れないときの処置の係数になります。列である媒介変数に比例して変化する別の項 (`M` と並ぶ `I(C - M)` や `offset(0.3 * M)`) は b に算入します。"
   },
   "tableOneSmd#@example": {
     "hash": "f2167be5edf2",

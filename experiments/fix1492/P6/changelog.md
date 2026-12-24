@@ -1,0 +1,8 @@
+- `rmaGlmm` (`CM.EL`): in some tables the mode of the integrand was not found, and the likelihood, estimates and standard errors were wrong; wide random effects (tau above 1.5) are integrated exactly, and the standard errors do not depend on the origin of a moderator.
+- `metapropGlmm`, `metacum`, `metainf`: studies with equal proportions give the common-effect fit with tau2 0 instead of an error or NaN steps.
+- `predictRma`, `predictRmaMv` (also with `robust`), after `rma`, `metareg`, `rmaMv`: a row of `newmods` in the order of the columns given is matched to them where the model moved a constant column or dropped a redundant one; before, it was read in another order or refused.
+- `rma`, `metagen`, `rmaMv`: REML and ML take the highest maximum of the likelihood over tau2; with studies of very different precision a lower one was taken in about 20 % of a hard set, and `rma` and `rmaMv` could differ for one model.
+- `rma`: with effects in small units the iteration stopped far from the maximum at the absolute threshold 1e-5.
+- `rma`: `control.maxiter` of 100 or more no longer turns off the search that follows an iteration that cycles.
+- `rma`, `rmaMv`, `robustRma` and their predictions: polynomials of a year (nearly collinear moderators) are fitted in orthogonal coordinates; standard errors were off by 20 % for a cubic.
+- `pWeightedChisq` (and the generalised Q interval, `GENQ`): up to 8 very unequal weights, errors up to 1e-3 before.

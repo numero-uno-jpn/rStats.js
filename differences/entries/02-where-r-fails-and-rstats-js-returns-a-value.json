@@ -1597,6 +1597,57 @@
       ]
     },
     {
+      "id": "D1701",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "| lmerTest's `summary` and `anova` of an `lmer` fit with a covariate far from 0, e.g. `y ~ x1 + x2 + x2:x1 + (1 \\| id)` with x2 from 1000028.1 to 1000505 (42 rows) | the Satterthwaite df of x2 is 7.58 and the type III F of x1:x2 1.866; for the same data with x2 - 1000000 they are 32.54 and 0.952, though neither depends on the origin of x2 (R 4.6.2). A plain `y ~ x + (1 \\| g)` is hardly affected (df 21.99976 for 22 at 1e6 + x) | the same df, F and p from either origin (32.54 and 0.952) |",
+        "ja": "| 共変量が 0 から遠い `lmer` の当てはめの、lmerTest の `summary` と `anova`。例: x2 が 1000028.1〜1000505 の `y ~ x1 + x2 + x2:x1 + (1 \\| id)` (42 行) | x2 の Satterthwaite の自由度が 7.58、x1:x2 の type III の F が 1.866。x2 から 1000000 を引いた同じデータでは 32.54 と 0.952 になる。どちらも本来 x2 の原点によらない (R 4.6.2)。単純な `y ~ x + (1 \\| g)` ではほとんど変わらない (1e6 + x で自由度 22 が 21.99976) | どちらの原点でも同じ自由度・F・p (32.54 と 0.952) |"
+      },
+      "functions": [
+        "anova",
+        "lmer",
+        "lmerSummary",
+        "lmerAnova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/R12/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:mixed-models",
+        "pkg:lmerTest",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D0183",
       "kind": "row",
       "section": {
@@ -6831,8 +6882,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `anova(lm(y ~ x2), lm(y ~ x1 + x3))` and `anova()` of glm fits that are not nested (neither model is a special case of the other) | an F test (F 1110, p 4.6e-7 in the example), or a likelihood ratio test for glm | no test: F, the p-value and the test columns are NaN, as `lmerAnova` (nested: the columns of the model with fewer parameters lie in the column space of the other, judged by the QR rank on the rows of positive weight: rows of weight 0 are not in the likelihoods) |",
-        "ja": "| `anova(lm(y ~ x2), lm(y ~ x1 + x3))` や、入れ子でない glm の `anova()` (どちらのモデルも他方の特別な場合でない) | F 検定 (例では F 1110、p 4.6e-7)、glm では尤度比検定 | 検定しない。F、p 値、検定の列は NaN (`lmerAnova` と同じ)。入れ子かどうかは、パラメータの少ないモデルの列が他方の列空間に入るかを、正の重みの行で QR のランクで判定する (重み 0 の行は尤度に入らない) |"
+        "en": "| `anova(lm(y ~ x2), lm(y ~ x1 + x3))` and `anova()` of glm fits that are not nested (neither model is a special case of the other) | an F test (F 1110, p 4.6e-7 in the example), or a likelihood ratio test for glm | no test: F, the p-value and the test columns are NaN, as `lmerAnova`; so do lm fits whose `offset()` terms differ by something outside the larger model (1.49.2; R gives an F test) (nested: the columns of the model with fewer parameters lie in the column space of the other, judged by the QR rank on the rows of positive weight: rows of weight 0 are not in the likelihoods) |",
+        "ja": "| `anova(lm(y ~ x2), lm(y ~ x1 + x3))` や、入れ子でない glm の `anova()` (どちらのモデルも他方の特別な場合でない) | F 検定 (例では F 1110、p 4.6e-7)、glm では尤度比検定 | 検定しない。F、p 値、検定の列は NaN (`lmerAnova` と同じ)。`offset()` の差が大きいモデルに含まれない lm どうしも同じ (1.49.2。R は F 検定を出す)。入れ子かどうかは、パラメータの少ないモデルの列が他方の列空間に入るかを、正の重みの行で QR のランクで判定する (重み 0 の行は尤度に入らない) |"
       },
       "functions": [
         "anova",
@@ -6855,8 +6906,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tagEdits": {
@@ -6867,7 +6917,59 @@
       },
       "tags": [
         "area:linear-models-and-anova",
+        "pkg:base-r",
         "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1670",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "| `glm()` with a date beside its year, month and day (an exactly dependent column) | in 32 of 100 random data sets the column is kept (rank 5, coefficients of 1e13), as the norm that `qr` updates step by step has not reached the tolerance | the dependent column is dropped (coefficient NaN) (1.49.2) |",
+        "ja": "| 日付とその年・月・日を並べた `glm()` (厳密に従属する列) | 乱数のデータ 100 組のうち 32 組で列が残る (ランク 5、係数 1e13)。`qr` が 1 段ずつ更新するノルムが許容に届かないため | 従属する列を落とす (係数は NaN) (1.49.2) |"
+      },
+      "functions": [
+        "glm",
+        "qr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R086"
+      ],
+      "evidence": [
+        "experiments/fix1492/J7/j7.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:linear-algebra",
+        "topic:convergence",
+        "topic:random"
       ]
     },
     {
@@ -7455,8 +7557,8 @@
       },
       "version": "1.34.1",
       "text": {
-        "en": "| `anova(glm(...))` where the refit of a smaller model has no valid first step from the family's start (poisson with the identity link, inverse.gaussian; a column near 1e8 added alone with Gamma) | error \"no valid set of coefficients has been found: please supply starting values\" | the table: such a refit starts again from the intercept-only fit (its intercept, the other coefficients 0), from which an invalid step is halved back |",
-        "ja": "| 小さいモデルの再当てはめで族の初期値からの最初の一歩が無効になる `anova(glm(...))` (identity リンクの poisson、inverse.gaussian。Gamma で 1e8 付近の列を単独で足すとき) | エラー \"no valid set of coefficients has been found: please supply starting values\" | 表を返す。その再当てはめを切片だけの当てはめ (切片、他の係数 0) から始め直し、無効な一歩は半減する |"
+        "en": "| `glm(...)`, `glm.nb`, `svyglm` and the refits of `anova(glm(...))` where the first step from the family's start leaves the range of the link (Gamma with the inverse link and a response near 0; poisson and binomial with the identity or log link; inverse.gaussian; a column near 1e8 added alone with Gamma) | error \"no valid set of coefficients has been found: please supply starting values\" | the fit (1.49.2; the tables since 1.34.1): it starts again from the constant linear predictor of the intercept-only fit, from which an invalid step is halved back. The error stays where the last steps had to be halved to stay in the range (a maximum at its edge: often binomial with identity, poisson with sqrt), since the fit can then stop short of the maximum |",
+        "ja": "| 族の初期値からの最初の一歩がリンクの範囲を出る `glm(...)`、`glm.nb`、`svyglm` と `anova(glm(...))` の再当てはめ (inverse リンクの Gamma で応答が 0 に近いとき、identity・log リンクの poisson と binomial、inverse.gaussian。Gamma で 1e8 付近の列を単独で足すとき) | エラー \"no valid set of coefficients has been found: please supply starting values\" | 当てはめを返す (1.49.2。表は 1.34.1 から)。切片だけの当てはめの一定の線形予測子から始め直し、無効な一歩は半減する。最後の一歩まで範囲に留まるための半減が要るとき (最大が範囲の端にある。identity の binomial、sqrt の poisson に多い) は、最大の手前で止まりうるのでエラーのまま |"
       },
       "functions": [
         "glmAnova"
@@ -7477,19 +7579,20 @@
       "reports": [],
       "evidence": [
         "experiments/check135-fix-log.md",
-        "test/fuzz135-models.test.ts"
+        "test/fuzz135-models.test.ts",
+        "experiments/fix1492/R1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-03",
-        "file": "differences/review/2026-12-03-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
         "area:generalized-linear-models",
-        "topic:convergence"
+        "topic:convergence",
+        "topic:degenerate"
       ]
     },
     {
@@ -9946,6 +10049,56 @@
       ]
     },
     {
+      "id": "D1702",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "| `mauchly.test` on contrasts that are the same for every subject up to rounding (`m <- outer(c(5.1, 0.3, 7.7, 2.2, 9.4), c(0.3, 1.9, 2.4), \"+\")`, `mauchly.test(lm(m * u ~ 1), X = ~1)`) | rounding noise: W 1.9e-7 and p 8e-11 for u = 1, NaN for u = 0.1 and 3, W 0 for u = 1/3 | an error: sphericity is undefined; W = 0 and p = 0 where only some of the contrasts are constant (1.49.2) |",
+        "ja": "| どの対象者でも同じ (丸めを除く) 対比の `mauchly.test` (`m <- outer(c(5.1, 0.3, 7.7, 2.2, 9.4), c(0.3, 1.9, 2.4), \"+\")`、`mauchly.test(lm(m * u ~ 1), X = ~1)`) | 丸め誤差。u = 1 で W 1.9e-7・p 8e-11、u = 0.1 と 3 で NaN、u = 1/3 で W 0 | エラー。球面性は決まらない。対比の一部だけが一定なら W = 0・p = 0 (1.49.2) |"
+      },
+      "functions": [
+        "mauchlyTest"
+      ],
+      "rFunctions": [
+        "mauchly.test",
+        "mauchly.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/R12/mauchly-constant.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:degenerate"
+      ]
+    },
+    {
       "id": "D0346",
       "kind": "row",
       "section": {
@@ -12252,8 +12405,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `poisson.test(c(1e308, 0), r = 2, T = c(1, 1e308))` and `poisson.test(c(1e300, 0), r = 2, T = c(1e-10, 1e308))` (the expected count, where n r T1 and r T2 / T1 overflow) | NaN (with bgrat warnings); 0 | 1; 1e-18: n r T1 / (T1 + r T2) from the mantissas of n, r, T1 and T2, their powers of 2 applied last; also where n r T1 underflows to 0 with positive n and r (`poisson.test(c(0, MAX), T = c(MIN, MAX), r = MIN)` with the largest and smallest doubles: R 0, rStats.js `Number.MIN_VALUE`; issue #481) |",
-        "ja": "| `poisson.test(c(1e308, 0), r = 2, T = c(1, 1e308))` と `poisson.test(c(1e300, 0), r = 2, T = c(1e-10, 1e308))` (n r T1 と r T2 / T1 が溢れる場合の期待度数) | NaN (bgrat の警告つき)。0 | 1。1e-18。n r T1 / (T1 + r T2) を n、r、T1、T2 の仮数で計算し、2 の冪を最後に掛ける。n と r が正で n r T1 が 0 にアンダーフローする場合も同じ (最大・最小の double で `poisson.test(c(0, MAX), T = c(MIN, MAX), r = MIN)`: R は 0、rStats.js は `Number.MIN_VALUE`。Issue #481) |"
+        "en": "| `poisson.test(c(1e308, 0), r = 2, T = c(1, 1e308))` and `poisson.test(c(1e300, 0), r = 2, T = c(1e-10, 1e308))` (the expected count, where n r T1 and r T2 / T1 overflow) | NaN (with bgrat warnings); 0 | 2; 2e-18 (1.49.2; D1657): n r T1 / (r T1 + T2) from the mantissas of n, r, T1 and T2, their powers of 2 applied last (issue #481) |",
+        "ja": "| `poisson.test(c(1e308, 0), r = 2, T = c(1, 1e308))` と `poisson.test(c(1e300, 0), r = 2, T = c(1e-10, 1e308))` (n r T1 と r T2 / T1 が溢れる場合の期待度数) | NaN (bgrat の警告つき)。0 | 2。2e-18 (1.49.2。D1657)。n r T1 / (r T1 + T2) を n、r、T1、T2 の仮数で計算し、2 の冪を最後に掛ける (Issue #481) |"
       },
       "functions": [],
       "rFunctions": [
@@ -12269,14 +12422,15 @@
         "verdict": "n/a",
         "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R085"
+      ],
       "evidence": [],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -12284,8 +12438,7 @@
         "pkg:base-r",
         "topic:output",
         "topic:overflow",
-        "topic:scale",
-        "topic:tail"
+        "topic:scale"
       ]
     },
     {

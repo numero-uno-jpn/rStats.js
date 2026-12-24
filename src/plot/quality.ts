@@ -6,7 +6,7 @@
 // and those of violating runs marked; ?cusum and ?ewma: the upper and lower cumulative sums with the decision
 // interval, the smoothed values with their limits).
 import type { BlandAltmanResult } from "../htest/blandAltman.js";
-import type { CusumResult, EwmaResult, QccResult } from "../descriptive/qcc.js";
+import { npCenters, type CusumResult, type EwmaResult, type QccResult } from "../descriptive/qcc.js";
 
 /**
  * Plot data for a Bland-Altman plot from {@link blandAltman}: the points (mean, difference) of the pairs, the mean
@@ -17,8 +17,8 @@ import type { CusumResult, EwmaResult, QccResult } from "../descriptive/qcc.js";
  * Layers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` "lower limit", "mean
  * difference" or "upper limit"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).
  *
- *  * @param fit The Bland-Altman analysis result whose pair differences, mean difference, and limits of agreement are plotted.
-@example
+ * @param fit The Bland-Altman analysis result whose pair differences, mean difference, and limits of agreement are plotted.
+ * @example
  * ```ts
  * const x = [10.1, 12.3, 9.8, 15.2, 11.1, 13.4, 14.8, 9.9, 12.0, 16.3];
  * const y = [10.6, 12.0, 10.4, 15.9, 11.0, 14.1, 15.3, 10.3, 12.9, 16.8];
@@ -97,8 +97,8 @@ const statusOf = (i: number, beyond: ReadonlySet<number>, runs: ReadonlySet<numb
  * run" or "in control"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).
  * `meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).
  *
- *  * @param fit The Shewhart control-chart result containing the group statistics, centre line, and control limits.
-@example
+ * @param fit The Shewhart control-chart result containing the group statistics, centre line, and control limits.
+ * @example
  * ```ts
  * const q = qcc([[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48]], { type: "xbar" });
  * qccPlotData(q).layers.limits[0].ucl; // 106.50002530759147
@@ -128,11 +128,14 @@ export function qccPlotData(fit: QccResult) {
     status: statusOf(i + 1, beyond, runs),
   }));
   const one = fit.limits.lcl.length === 1;
+  // (an np chart's centre is the group's size times p-bar, for the new groups too)
+  const centers = npCenters(fit);
+  const centerAt = (i: number): number => centers?.[i] ?? at(fit.center, i);
   const limits = stats.map((_, i) => ({
     /** The group's 1-based index. */
     x: i + 1,
     /** The center line at the group. */
-    center: at(fit.center, i),
+    center: centerAt(i),
     /** The lower control limit at the group. */
     lcl: fit.limits.lcl[one ? 0 : i]!,
     /** The upper control limit at the group. */
@@ -178,8 +181,8 @@ export function qccPlotData(fit: QccResult) {
  * Layers: `sums` (`x` the group's 1-based index, `y` the cumulative sum, `side` "upper" or "lower", `phase`
  * "calibration" or "new", `violation` whether it crosses its boundary); `boundaries` (`y` = h and −h, `side`).
  *
- *  * @param fit The CUSUM chart result containing the cumulative sums and decision boundaries.
-@example
+ * @param fit The CUSUM chart result containing the cumulative sums and decision boundaries.
+ * @example
  * ```ts
  * const c = cusum([[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48]]);
  * cusumPlotData(c).layers.boundaries; // [{ y: 5, side: "upper" }, { y: -5, side: "lower" }]
@@ -251,8 +254,8 @@ export function cusumPlotData(fit: CusumResult) {
  * Layers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,
  * `violation`); `center` (`y`).
  *
- *  * @param fit The EWMA chart result containing the group statistics, smoothed values, and control limits.
-@example
+ * @param fit The EWMA chart result containing the group statistics, smoothed values, and control limits.
+ * @example
  * ```ts
  * const e = ewma([[72, 84, 79], [56, 87, 33], [55, 73, 22], [44, 80, 54], [97, 26, 48]]);
  * ewmaPlotData(e).layers.smooth.length; // 5

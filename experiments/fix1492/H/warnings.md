@@ -1,0 +1,11 @@
+- drop1, step, stepAIC, add1, a fit of another kind: "<fn> needs a fit of lm or glm with a formula, not a <kind> fit" (the first part as before).
+- extractAIC, a fit of another kind: "extractAIC needs a fit of lm or glm, not a <kind> fit".
+- predict, a fit of another kind: "predict needs a fit of lm or aov, not a <kind> fit (use <function>)".
+- predictionBandData, a fit of another kind (glm too): "predictionBandData needs a fit of lm or aov, not a <kind> fit".
+- survfit, cluster() in the formula: "survfit does not take a cluster() term (coxph and survreg do)".
+- formulas of other fits, cluster(): "cluster() is only allowed as a term of coxph and survreg" (was "... of the survival functions (coxph, survfit, survreg)").
+- predictRma, predictRmaMv, newmods in a wrong form: "<fn>: 'newmods' must be a non-empty array of numbers or an array of rows of numbers (one column per moderator)".
+- New dataUsage reason "noEvents" (metabin), format message usageNoEvents, added in all locales (please check the translations): en "{units} left out with no events, or only events, in both groups"; ja "両群ともイベントがない (または全例がイベント) ため {units}を除外"; de, es, fr, ko, pt, zh in src/format/<locale>.ts.
+- meta functions given another kind: "<fn> needs a fit of <rma | rmaMv | ... | a meta function (metagen, metabin, ...)>, not an <kind> fit".
+- simSlopes, johnsonNeyman: "<fn>: the model must be a formula fit of lm or glm, not a <kind> fit".
+- mediate, sobelTest, mediationMonteCarlo, moderatedMediation: "the <mediator|outcome> model must be a formula fit of lm or glm, not a <kind> fit".

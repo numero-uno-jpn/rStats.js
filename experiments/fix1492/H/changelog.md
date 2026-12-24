@@ -1,0 +1,16 @@
+- `modelTables` and `proj`: in some row orders (about 0 to 2 % of random orders of a one-way design) the means and effects of the groups came out under the wrong groups' names, as the effects and the decomposition used had opposite signs. The coefficients, fitted values and ANOVA tables were right.
+- `aov` results (without `Error()`): `predict` on a data frame, `predictionBandData`, `emmeans`, `refGrid`, `emtrends`, `jointTests`, and `drop1`/`step` of a weighted fit refused them (the same calls on the `lm` fit work); `dummyCoef` of an `aov` fit with `contrasts` gave wrong effects. They now give what they give for the `lm` fit.
+- `coxph`, `survreg`, `coxme` with `contrasts`: `survfitCoxph(newdata)`, `survregPredict(newdata)`, `emmeans` and `jointTests` stopped with "the model matrix of newdata has the columns ..."; they now build the matrix with the fit's contrasts.
+- `drop1`, `step`, `stepAIC`, `add1`, `extractAIC`, `predict`: a fit of another kind gave an internal TypeError (or, `extractAIC` of lmer/glmer, two NaN); now an error naming the function and the kind of fit. `predictionBandData` of a glm fit returned NaN limits; now an error.
+- `survfit` with a `cluster()` term: the error named survfit among the functions that take it.
+- `rq`, `geeglm` with `levels` declaring a level that has no row: stopped with "singular design matrix" / "singular working information matrix"; the level is now left out, as in `lm`.
+- `predictRma` with `newmods` as an object of columns, a single number or an empty array returned empty results; `predictRmaMv` failed internally. Both now stop with a message.
+- `format()` of `multinom`, `multinomSummary`, `multinomConfint`: the matrices had no class or term names (`multinomSummary` and `multinomConfint` results now have `levels` and `columnNames`). `format()` of `survfitCoxph`: the medians' columns were unnamed and a limit not reached was shown as NaN.
+- `forestPlotData`, `funnelPlotData`: the study intervals (the pseudo region) were at 95 % whatever level the fit was given, so the `level` of the meta functions had no effect on any output; the default is now the fit's level.
+- `moderatedMediation` with weights: the default `wLow`, `wHigh` (and treatment values) included rows of weight 0.
+- `aovEz` dataUsage: a subject with one missing response was reported as "missing values: y and id".
+- `metabin` dataUsage: a study without events (or only events) in both groups was reported as missing TE and seTE; now the reason `noEvents`.
+- The functions of `rma` and of the meta functions given another kind of meta-analysis, and `simSlopes`, `johnsonNeyman`, `sobelTest`, `mediationMonteCarlo`, `moderatedMediation` given a mixed model: internal TypeErrors (or "a meta-regression" for rmaMh fits in `funnelPlotData`); now an error naming the function and the kind of fit.
+- `format()` of `mle`: the covariance matrix had no parameter names.
+- `forestPlotData` of a meta fit with `studlab`: the labels were "Study 1", "Study 2", ...; now the fit's.
+- `predict` with a `glm` or `glmNb` fit is an error that names `glmPredict` (it returned the linear predictor with standard errors and limits of NaN); `predict` without `newdata` has a clear error.

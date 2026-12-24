@@ -509,6 +509,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
+      "test/fix1492-counts.test.ts",
       "test/fuzz1351-timeseries-kalman.test.ts",
       "test/guide10.test.ts",
       "test/ts132kalman.test.ts"

@@ -1,0 +1,4 @@
+- coxZph: new error "the transform is constant at the event times with different covariates at risk" (left truncation, transform "km", the first event with one subject at risk; before a number or "the proportional-hazards ... is singular").
+- coxph: the existing warning "Loglik converged before variable  8 ; coefficient may be infinite. " now also for fits in the orthogonal basis whose coefficients are too large for the step to show, or with a column without information.
+- coxme: the existing errors for a constant covariate and for a linear combination of the others now come before the fit for covariates far from 0.
+- confintLmer: "NAs detected in profiling" no longer comes where a standard deviation goes to 0.

@@ -1,0 +1,26 @@
+[1] "wilcox.test: limits of the same data in two units, normal approximation"
+                                                                     
+            1.00000000             0.02574808           -13.99997773 
+                       difference in location 
+           -1.00002776            -7.51788316 
+                                                                     
+            0.00100000             0.02574808           -13.97861438 
+                       difference in location 
+           -1.01669559            -7.83621909 
+                                                                     
+            0.00000100             0.02574808           -24.00000000 
+                       difference in location 
+           12.00000000            12.00000000 
+[1] "arima: sigma2 of a differenced series at two levels"
+                      ma1                           
+   0.0000000   -0.0266172   13.2602692 -159.9685103 
+                        ma1                             
+ 4.500000e+04 -2.668452e-02  1.326022e+01 -1.599684e+02 
+[1] "survfit of a Cox model x * z with x + 45000"
+ [1] 1 0 0 0 0 0 0 0 0 0 0 0
+ [1] 0 0 0 0 0 0 0 0 0 0 0 0
+Warning messages:
+1: In coxph.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Ran out of iterations and did not converge
+2: In coxph.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Ran out of iterations and did not converge

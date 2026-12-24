@@ -902,6 +902,8 @@
     "tTOST": [{ "test": "test/tTOST.test.ts", "fixture": "test/fixtures/tTOST.json" }],
     "bootTTOST": [{ "test": "test/bootTTOST.test.ts", "fixture": "test/fixtures/bootTTOST.json" }],
     "logTOST": [{ "test": "test/tosterExtra.test.ts", "fixture": "test/fixtures/tosterExtra.json" }],
+    "powerTransform": [{ "test": "test/fix1492-l-powerTransform.test.ts", "fixture": "test/fixtures/fix1492-powerTransform.json" }, { "test": "test/fix1492-l-powerTransform.test.ts", "fixture": "test/fixtures/fix1492-powerTransform.mpmath.json" }],
+    "naKalman": [{ "test": "test/fix1492-l-naKalman.test.ts", "fixture": "test/fixtures/fix1492-naKalman.json" }],
     "twoSampleMeanEquality": [{ "test": "test/ssize144.test.ts", "fixture": "test/fixtures/ssize144.json" }],
     "twoSampleMeanEquivalence": [{ "test": "test/ssize144.test.ts", "fixture": "test/fixtures/ssize144.json" }],
     "twoSampleMeanNis": [{ "test": "test/ssize144.test.ts", "fixture": "test/fixtures/ssize144.json" }],
@@ -934,6 +936,7 @@
     "wpCorrelation": [{ "test": "test/ssize144.test.ts", "fixture": "test/fixtures/ssize144.json" }],
     "wpRmanova": [{ "test": "test/ssize144.test.ts", "fixture": "test/fixtures/ssize144.json" }],
     "xtabs": [{ "test": "test/guide07.test.ts", "fixture": "test/fixtures/guide07.json" }],
+    "yjPower": [{ "test": "test/fix1492-l-powerTransform.test.ts", "fixture": "test/fixtures/fix1492-powerTransform.json" }],
     "zTest": [{ "test": "test/anova.test.ts", "fixture": "test/fixtures/zTest.json" }]
   },
   "exempt": {

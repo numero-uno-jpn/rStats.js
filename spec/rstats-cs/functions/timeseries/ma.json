@@ -103,7 +103,7 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
-                "description": "Whether to centre the moving average; for even orders this uses a 2-by-order average. Default `false`.",
+                "description": "Whether to centre the moving average; for even orders this uses a 2-by-order average. Default `true`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",

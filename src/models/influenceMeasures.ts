@@ -22,7 +22,7 @@ import { ldexp } from "../internal/summary.js";
 import { qrQy, type QR } from "../linalg/qr.js";
 import { pf } from "../distributions/f.js";
 import type { LmResult } from "./lm.js";
-import { lmCooksDistanceRows } from "./lmInfluence.js";
+import { lmCooksDistanceRows, checkLmFit, leftOutRatio } from "./lmInfluence.js";
 import {
   familyOf,
   glmCooksDistanceRows,
@@ -68,6 +68,7 @@ function qRows(qr: QR | undefined, rank: number): number[][] {
 }
 
 function lmBase(fit: LmResult): InfluenceBase {
+  checkLmFit(fit);
   const w = fit.weights;
   const Q = qRows(fit.qr, fit.rank);
   const h: number[] = [], r: number[] = [], qrRow: number[] = [];
@@ -97,6 +98,7 @@ function zeroTiny(r: number[], rank: number): number[] {
 }
 
 function glmBase(given: GlmResult): InfluenceBase {
+  if ((given as { priorWeights?: unknown }).priorWeights === undefined) throw new TypeError("This function is for a glm fit; for an lm fit use the lm functions (lmInfluence, lmCooksDistance, ...)");
   // on the scaled fit (scaledView): every measure but dfbeta has no units; dfbeta is scaled back by 2^k
   const { fit, k } = scaledView(given);
   const Q = qRows(fit.qr, fit.rank);
@@ -123,14 +125,15 @@ function glmBase(given: GlmResult): InfluenceBase {
 function sigmaRatios(b: InfluenceBase): { s: number; ratio: number[] } {
   const { h, r, d } = b;
   const ss = r.reduce((a, v) => a + v * v, 0);
-  // where the sum of squares overflows: in units of the largest residual
+  // where the sum of squares overflows, or falls so low that digits are lost in it (a response near 1e-160): in units of
+  // the largest residual
   const big = r.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-  const s = Number.isFinite(ss) ? Math.sqrt(ss / d) : big * Math.sqrt(r.reduce((a, v) => a + (v / big) ** 2, 0) / d);
+  const s = Number.isFinite(ss) && (ss > 2 ** -900 || big === 0) ? Math.sqrt(ss / d) : big * Math.sqrt(r.reduce((a, v) => a + (v / big) ** 2, 0) / d);
   const ratio = r.map((v, i) => {
     if (!(d > 1)) return NaN;
     if (!(h[i]! < 1)) return 1;
     const u = v / s;
-    return Math.sqrt((d - (u * u) / (1 - h[i]!)) / (d - 1));
+    return leftOutRatio(d, u, h[i]!);
   });
   return { s, ratio };
 }
@@ -397,8 +400,8 @@ export interface InfluenceMeasures extends DataUsageResult {
    * value is NaN (R: NA).
    */
   isInfluential: {
-    /** Flags of `dfbetas`, one row per observation, columns as in `dfbetas`. */
-    dfbetas: boolean[][];
+    /** Flags of `dfbetas`, one row per observation, columns as in `dfbetas`; `null` where the value is NaN. */
+    dfbetas: (boolean | null)[][];
     /** Flags of `dffit`, one per observation; `null` where the value is NaN. */
     dffit: (boolean | null)[];
     /** Flags of `covRatio`, one per observation; `null` where the value is NaN. */
@@ -419,7 +422,7 @@ function measuresOf(b: InfluenceBase, cook: number[]): InfluenceMeasures {
   return {
     dfbetas, names: b.coefNames, dffit, covRatio, cookD: cook, hat: b.h,
     isInfluential: {
-      dfbetas: dfbetas.map((row) => row.map((v) => Math.abs(v) > 1)),
+      dfbetas: dfbetas.map((row) => row.map((v) => flag(v, (x) => Math.abs(x) > 1))),
       dffit: dffit.map((v) => flag(v, (x) => Math.abs(x) > 3 * Math.sqrt(p / d))),
       covRatio: covRatio.map((v) => flag(v, (x) => Math.abs(1 - x) > (3 * p) / d)),
       cookD: cook.map((v) => flag(v, (x) => (pf(x, p, d) as number) > 0.5)),

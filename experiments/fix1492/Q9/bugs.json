@@ -1,0 +1,86 @@
+[
+ {
+  "item": "O1",
+  "severity": "high",
+  "area": "htest",
+  "en": "mcreg, methodBootstrapCi \"tBoot\": one resample with standard error 0 at the estimate itself (0/0) stopped the call with \"missing values and NaN's not allowed\" (one-decimal data, PaBa, TS, LinReg)"
+ },
+ {
+  "item": "O2",
+  "severity": "high",
+  "area": "multivariate",
+  "en": "ckmeans with a range of k: the variance of a cluster of equal decimals was 1e-33 instead of 0, and too many clusters were chosen (6 for 1); partitions of equal cost, and values equal up to rounding, were told apart by rounding"
+ },
+ {
+  "item": "O3",
+  "severity": "medium",
+  "area": "causal",
+  "en": "sobelTest, mediationMonteCarlo, moderatedMediation: with a mediator such as I(M - C), I(X * M) and I(M * G) in the outcome model were not refused, though X:M and M:G were; X:M passed too where C is no term"
+ },
+ {
+  "item": "O4",
+  "severity": "medium",
+  "area": "models",
+  "en": "polrPredict, multinomPredict, betaregPredict: \"\" in newdata was missing although the fit's formula compares the column with \"\""
+ },
+ {
+  "item": "O5",
+  "severity": "medium",
+  "area": "models",
+  "en": "\"\" alone in numeric new data was 0 or an error in ldaPredict, princompPredict, pprPredict, predictCrr, survregPredict (newX), survfitCoxph (arrays), glmnetPredict, spline, approx, splinefun, splinefunH, ecdf, ksmooth, splineDesign"
+ },
+ {
+  "item": "O6",
+  "severity": "medium",
+  "area": "htest",
+  "en": "mcreg, methodBootstrapCi \"BCa\": replicates equal to the estimate up to rounding were counted below it, so the interval changed with the unit"
+ },
+ {
+  "item": "O7",
+  "severity": "medium",
+  "area": "htest",
+  "en": "mcreg, Deming: a resample (or data) with covariance 0 up to rounding had a slope of 1e16 (1e32 in whole numbers); standard errors of 1e15"
+ },
+ {
+  "item": "O8",
+  "severity": "medium",
+  "area": "meta",
+  "en": "predictRmaMv: a missing value in newmods stopped the call with \"Need to specify 'newmods' argument\""
+ },
+ {
+  "item": "O9",
+  "severity": "low",
+  "area": "causal",
+  "en": "simSlopes, johnsonNeyman: an aliased term counted as a term that reads the predictor"
+ },
+ {
+  "item": "O10",
+  "severity": "low",
+  "area": "distributions",
+  "en": "pf and qf with df1 >= 1e19 and df2 >= 1e12: log probabilities for q below 1e-16 were -Infinity, and NaN between about 1e-6 and 0.045 for df2 = 1e15"
+ },
+ {
+  "item": "O11",
+  "severity": "low",
+  "area": "descriptive",
+  "en": "cusum, ewma: newsizes [\"\"] was taken as a size"
+ },
+ {
+  "item": "O12",
+  "severity": "low",
+  "area": "models",
+  "en": "rqSummary (se \"boot\"): a line over x far from 0 had standard errors of rounding size instead of 0"
+ },
+ {
+  "item": "O13",
+  "severity": "low",
+  "area": "htest",
+  "en": "tTest, wilcoxTest, bartlettTest, pageTest as the callback of Map.forEach were errors"
+ },
+ {
+  "item": "O14",
+  "severity": "low",
+  "area": "htest",
+  "en": "powerPropTest: an unknown proportion could be below 0 or above 1"
+ }
+]

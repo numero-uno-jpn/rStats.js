@@ -11,6 +11,7 @@ import { qlogis } from "../distributions/logistic.js";
 import { qcauchy } from "../distributions/cauchy.js";
 import { chol, chol2inv } from "../linalg/chol.js";
 import { eigen } from "../linalg/eigen.js";
+import { qr, qrCoef, qrResid } from "../linalg/qr.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 
 /**
@@ -160,13 +161,14 @@ export function categoryTerms(u: number, l: number, link: ClmLink): CategoryTerm
   const logP = logCategoryProbability(u, l, link);
   if (!(logP > -Infinity) || Number.isNaN(logP)) return undefined;
   let ru = 0, gu = 0, rl = 0, gl = 0;
+  // (beyond +-709 f'/f of cloglog and loglog overflows, where f, and with it f', is 0)
   if (u < Infinity) {
     ru = Math.exp(linkLogDensity(u, link) - logP);
-    gu = ru * linkDlogDensity(u, link);
+    if (ru > 0) gu = ru * linkDlogDensity(u, link);
   }
   if (l > -Infinity) {
     rl = Math.exp(linkLogDensity(l, link) - logP);
-    gl = rl * linkDlogDensity(l, link);
+    if (rl > 0) gl = rl * linkDlogDensity(l, link);
   }
   return { logP, ru, rl, gu, gl };
 }
@@ -267,6 +269,18 @@ export interface ClmProblem {
   offset: readonly number[];
   scaleOffset: readonly number[];
   weights: readonly number[];
+  /**
+   * The centres taken out of the columns of S, in their units. With them (alpha, beta) are those of the model divided by
+   * exp(kappa), kappa = sum of centre_t zeta_t, and the offset enters divided by exp(kappa) too
+   */
+  sCentre?: readonly number[];
+  /** With `sCentre`: the log of what the offset is to be multiplied by (an offset of any size, a held slope of 1e200) */
+  offsetLog?: number;
+  /**
+   * The columns of S that N holds too (`scaleInThresholds`): with a flag set, alpha is that of the model divided by the
+   * column's part of the scale, so that a scale that runs to 0 or infinity leaves the thresholds in place
+   */
+  inThresholds?: readonly boolean[];
 }
 
 export interface ClmEvaluation {
@@ -287,11 +301,37 @@ export const clmSizes = (p: ClmProblem): { nA: number; a: number; nN: number; pX
  * Hessian in the parameters (alpha, beta, zeta): η = (θ_i − x_iβ − o_i) / exp(z_iζ + o_si), θ_ij = Σ_c N_ic (Jα_c)_j
  */
 export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives = true): ClmEvaluation {
+  const c = p.sCentre;
+  if (c === undefined || p.offset.every((o) => o === 0)) return evaluateProblem(p, psi, derivatives);
+  // the offset as a column whose coefficient is gamma = exp(-kappa): the derivatives in zeta through it by the chain rule
+  const { nA, pX, pS, total } = clmSizes(p), at = nA + pX;
+  const gamma = Math.exp((p.offsetLog ?? 0) - c.reduce((s, v, t) => s + v * psi[at + t]!, 0));
+  const { sCentre: _c, ...rest } = p;
+  void _c;
+  const wide: ClmProblem = { ...rest, X: p.X.map((r, i) => [...r, p.offset[i]!]), offset: p.offset.map(() => 0) };
+  const e = evaluateProblem(wide, [...psi.slice(0, at), gamma, ...psi.slice(at)], derivatives);
+  if (!derivatives) return e;
+  const J = Array.from({ length: total + 1 }, (_, i) => {
+    const row = new Array<number>(total).fill(0);
+    if (i < at) row[i] = 1;
+    else if (i > at) row[i - 1] = 1;
+    else for (let t = 0; t < pS; t++) row[at + t] = -c[t]! * gamma;
+    return row;
+  });
+  const gradient = Array.from({ length: total }, (_, j) => J.reduce((s, r, i) => (r[j] === 0 ? s : s + r[j]! * e.gradient[i]!), 0));
+  const HJ = e.hessian.map((r) => Array.from({ length: total }, (_, j) => J.reduce((s, jr, i) => (jr[j] === 0 ? s : s + r[i]! * jr[j]!), 0)));
+  const hessian = Array.from({ length: total }, (_, k) => Array.from({ length: total }, (_, j) =>
+    J.reduce((s, jr, i) => (jr[k] === 0 ? s : s + jr[k]! * HJ[i]![j]!), 0) + (k >= at && j >= at ? e.gradient[at]! * c[k - at]! * c[j - at]! * gamma : 0)));
+  return { value: e.value, gradient, hessian };
+}
+
+function evaluateProblem(p: ClmProblem, psi: readonly number[], derivatives: boolean): ClmEvaluation {
   const { nA, a, nN, pX, pS, total } = clmSizes(p);
   const m = p.J - 1;
   const g = derivatives ? new Array<number>(total).fill(0) : [];
   const H = derivatives ? Array.from({ length: total }, () => new Array<number>(total).fill(0)) : [];
   let value = 0;
+  const inside = p.inThresholds?.some((v) => v) === true ? p.inThresholds : undefined;
   const dU = new Array<number>(total), dL = new Array<number>(total);
   for (let i = 0; i < p.y.length; i++) {
     const w = p.weights[i]!;
@@ -303,6 +343,10 @@ export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives =
     let ls = p.scaleOffset[i]!;
     for (let t = 0; t < pS; t++) ls += Si[t]! * psi[nA + pX + t]!;
     const sigma = Math.exp(ls);
+    // (the scale of the thresholds, and of the rest)
+    const sigmaT = inside === undefined ? sigma : Math.exp(Si.reduce((acc, v, t) => (inside[t] === true ? acc : acc + v * psi[nA + pX + t]!), p.scaleOffset[i]!));
+    const etaL = inside === undefined || lin === 0 ? 0 : lin / sigma;
+    const eta = (j: number): number => (inside === undefined ? (theta(j) - lin) / sigma : theta(j) / sigmaT - etaL);
     const theta = (j: number): number => {
       let s = 0;
       const row = p.tJac[j]!;
@@ -313,19 +357,24 @@ export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives =
       }
       return s;
     };
-    const u = k === m ? Infinity : (theta(k) - lin) / sigma;
-    const l = k === 0 ? -Infinity : (theta(k - 1) - lin) / sigma;
+    const u = k === m ? Infinity : eta(k);
+    const l = k === 0 ? -Infinity : eta(k - 1);
+    if (!derivatives) {
+      const logP = logCategoryProbability(u, l, p.link);
+      if (!(logP > -Infinity)) return { value: Infinity, gradient: g, hessian: H };
+      value -= w * logP;
+      continue;
+    }
     const ct = categoryTerms(u, l, p.link);
     if (ct === undefined) return { value: Infinity, gradient: g, hessian: H };
     value -= w * ct.logP;
-    if (!derivatives) continue;
     // dη/dψ at both ends (0 at an infinite end)
     const fill = (d: number[], j: number, eta: number, present: boolean): void => {
       if (!present) { d.fill(0); return; }
       const row = p.tJac[j]!;
-      for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) d[c * a + q] = (Ni[c]! * row[q]!) / sigma;
+      for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) d[c * a + q] = (Ni[c]! * row[q]!) / sigmaT;
       for (let r = 0; r < pX; r++) d[nA + r] = -Xi[r]! / sigma;
-      for (let t = 0; t < pS; t++) d[nA + pX + t] = -eta * Si[t]!;
+      for (let t = 0; t < pS; t++) d[nA + pX + t] = (inside?.[t] === true ? etaL : -eta) * Si[t]!;
     };
     fill(dU, k, u, k < m);
     fill(dL, k - 1, l, k > 0);
@@ -346,8 +395,8 @@ export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives =
         for (let t = 0; t < pS; t++) {
           const zt = Si[t]!;
           const it = nA + pX + t;
-          for (let s = 0; s < nA + pX; s++) H[it]![s] = H[it]![s]! - w * coef * (-d[s]! * zt);
-          for (let v = 0; v <= t; v++) H[it]![nA + pX + v] = H[it]![nA + pX + v]! - w * coef * eta * zt * Si[v]!;
+          for (let s = inside?.[t] === true ? nA : 0; s < nA + pX; s++) H[it]![s] = H[it]![s]! - w * coef * (-d[s]! * zt);
+          for (let v = 0; v <= t; v++) H[it]![nA + pX + v] = H[it]![nA + pX + v]! - w * coef * (inside !== undefined && (inside[t] === true || inside[v] === true) ? -etaL : eta) * zt * Si[v]!;
         }
       };
       if (k < m) add(dU, u, ct.ru);
@@ -442,6 +491,118 @@ export function newtonFit(
     if (!regularised && step === 1 && rel < 1e-10) {
       if (++small >= 2) { status = 0; iter++; break; }
     } else small = 0;
+  }
+  return { psi, evaluation: ev, niter: [iter, halvings], status };
+}
+
+/**
+ * Which columns s_t of S keep the thresholds of the model the thresholds of the model: s_t N lies in the space of N (a
+ * factor of the scale that is in the nominal effects too)
+ */
+export function scaleInThresholds(p: Pick<ClmProblem, "N" | "S">): boolean[] {
+  const { S, N } = p, qrN = qr(N as number[][]);
+  return S[0]!.map((_, t) => {
+    const size = maxAbs(S.map((r) => r[t]!));
+    if (!(size > 0) || qrN.rank < N[0]!.length) return false;
+    return N[0]!.every((_c, c) => {
+      const y = N.map((r, i) => (r[c]! * S[i]![t]!) / size);
+      return maxAbs(qrResid(qrN, y)) < 1e-10 * maxAbs(N.map((r) => r[c]!));
+    });
+  });
+}
+
+/** The parameters `psi` of the model as those of `p`, whose `inThresholds` divides the thresholds by a part of the scale */
+export function thresholdsInScale(p: ClmProblem, psi: readonly number[]): number[] {
+  const { nA, a, nN, pX } = clmSizes(p), flags = p.inThresholds;
+  if (flags?.some((v) => v) !== true) return psi.slice();
+  const by = p.S.map((r) => Math.exp(-r.reduce((s, v, t) => (flags[t] === true ? s + v * psi[nA + pX + t]! : s), 0)));
+  const qrN = qr(p.N as number[][]), out = psi.slice();
+  for (let q = 0; q < a; q++) {
+    const y = p.N.map((r, i) => by[i]! * r.reduce((s, v, c) => s + v * psi[c * a + q]!, 0));
+    qrCoef(qrN, y).slice(0, nN).forEach((v, c) => { out[c * a + q] = v; });
+  }
+  return out;
+}
+
+/**
+ * The parameters with other coefficients `zeta` of the scale, and the slopes and the place of the thresholds that go with
+ * them: those with which the middle of the thresholds keeps its distance from each row's location in units of the row's
+ * scale, by least squares. `of` is the problem that `psi` belongs to, where its offsets are others (a coefficient held)
+ */
+export function withScale(p: ClmProblem, psi: readonly number[], zeta: readonly number[], of: ClmProblem = p): number[] {
+  const { nA, a, nN, pX } = clmSizes(p), at = nA + pX, out = [...psi.slice(0, at), ...zeta], m = p.tJac.length;
+  const logs = (q: ClmProblem, v: readonly number[], thresholds: boolean): number[] =>
+    q.S.map((r, i) => r.reduce((acc, x, t) => (thresholds && q.inThresholds?.[t] === true ? acc : acc + x * v[at + t]!), q.scaleOffset[i]!));
+  const gamma = (q: ClmProblem, v: readonly number[]): number => (q.sCentre === undefined ? 1 : Math.exp((q.offsetLog ?? 0) - q.sCentre.reduce((acc, x, t) => acc + x * v[at + t]!, 0)));
+  const jac = Array.from({ length: a }, (_, q) => p.tJac.reduce((acc, r) => acc + r[q]!, 0) / m);
+  const middle = p.N.map((r) => { let v = 0; for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) v += r[c]! * jac[q]! * psi[c * a + q]!; return v; });
+  const [before, after, beforeT, afterT] = [logs(of, psi, false), logs(p, out, false), logs(of, psi, true), logs(p, out, true)];
+  const [g0, g1] = [gamma(of, psi), gamma(p, out)];
+  // (a change of alpha that moves all thresholds by 1, where their structure has one)
+  const jacQr = qr(p.tJac as number[][]), ones = p.tJac.map(() => 1), shift = maxAbs(qrResid(jacQr, ones)) < 1e-9 ? qrCoef(jacQr, ones) : undefined;
+  const shifts = shift === undefined ? 0 : nN;
+  // (each row in units of its new scale)
+  const A = p.X.map((r, i) => [...r.map((v) => -v * Math.exp(-after[i]!)), ...p.N[i]!.slice(0, shifts).map((v) => v * Math.exp(-afterT[i]!))]);
+  const y = p.X.map((r, i) => {
+    const location = r.reduce((acc, v, j) => acc + v * psi[nA + j]!, of.offset[i]! * g0);
+    const distance = middle[i]! * Math.exp(-beforeT[i]!) - location * Math.exp(-before[i]!);
+    return distance - middle[i]! * Math.exp(-afterT[i]!) + p.offset[i]! * g1 * Math.exp(-after[i]!);
+  });
+  if (pX + shifts === 0 || !A.every((r) => r.every(Number.isFinite)) || !y.every(Number.isFinite)) return out;
+  const fit = qr(A, { tol: 1e-14 });
+  if (fit.rank < pX + shifts) return out;
+  const found = qrCoef(fit, y);
+  for (let j = 0; j < pX; j++) out[nA + j] = found[j]!;
+  for (let c = 0; c < shifts; c++) for (let q = 0; q < a; q++) out[c * a + q] = psi[c * a + q]! + found[pX + c]! * shift![q]!;
+  return out;
+}
+
+/**
+ * The minimum of the negative log-likelihood where a parameter may run to infinity on the way (the scale of a group whose
+ * slope is held at the wrong sign) or the start lies in a region of negative curvature: Newton steps on the absolute
+ * eigenvalues of the Hessian, halved until the likelihood rises, until a step can no longer change the likelihood in its
+ * doubles. `status` 0 there, 2 where no step goes up before that, 1 after the last iteration. `valueAt` is the value alone,
+ * for the halved steps, of which most are not taken
+ */
+export function steadyNewton(evaluate: (psi: readonly number[]) => ClmEvaluation, valueAt: (psi: readonly number[]) => number, start: readonly number[], held?: number, maxIter = 300): NewtonResult {
+  const all = start.flatMap((_, j) => (j === held ? [] : [j]));
+  let psi = start.slice(), ev = evaluate(psi), halvings = 0, iter = 0, status = 1;
+  if (!Number.isFinite(ev.value)) throw new RangeError("the likelihood is 0 at the starting values");
+  for (; iter < maxIter; iter++) {
+    // (a parameter so far out that the likelihood no longer changes with it, the threshold of a category that a group lacks,
+    // stays: in the units below the rounding of the other steps would move it by 1e50)
+    const own = all.map((j) => Math.abs(ev.hessian[j]![j]!)), least = 1e-28 * maxAbs(own);
+    const idx = all.filter((j, i) => !(own[i]! < least && ev.gradient[j]! ** 2 <= 1e-16 * own[i]!));
+    const g = idx.map((j) => ev.gradient[j]!), H = idx.map((i) => idx.map((j) => ev.hessian[i]![j]!));
+    if (g.some((v) => !Number.isFinite(v)) || H.some((r) => r.some((v) => !Number.isFinite(v)))) { status = 2; break; }
+    if (g.every((v) => v === 0)) { status = 0; break; }
+    // (in units where the diagonal of the Hessian is 1)
+    const unit = H.map((r, i) => { const v = Math.abs(r[i]!); return v > 0 ? 1 / Math.sqrt(v) : 1; });
+    const e = eigen(H.map((r, i) => r.map((v, j) => v * unit[i]! * unit[j]!)), { symmetric: true });
+    const top = maxAbs(e.values), scaled = g.map((v, i) => v * unit[i]!);
+    const step = new Array<number>(idx.length).fill(0);
+    let rise = 0;
+    e.values.forEach((lambda, k) => {
+      const along = scaled.reduce((s, v, i) => s + v * e.vectors![i]![k]!, 0), size = Math.max(Math.abs(lambda), 1e-12 * top, Number.MIN_VALUE);
+      rise += (along * along) / size;
+      step.forEach((_, i) => { step[i] = step[i]! + (along / size) * e.vectors![i]![k]! * unit[i]!; });
+    });
+    // (at a value of 1e30 no step changes the likelihood in its doubles, and the maximum is elsewhere)
+    if (rise < 2 * Number.EPSILON * Math.max(1, Math.abs(ev.value))) { status = rise < 1e-3 ? 0 : 2; break; }
+    let size = 1, next: ClmEvaluation | undefined, at = psi;
+    for (let b = 0; b < 50; b++, size /= 2) {
+      at = psi.slice();
+      idx.forEach((j, i) => { at[j] = psi[j]! - size * step[i]!; });
+      if (b === 0) {
+        const got = evaluate(at);
+        if (got.value < ev.value) { next = got; break; }
+      } else if (valueAt(at) < ev.value) { next = evaluate(at); break; }
+      halvings++;
+    }
+    // (near the end the rounding of the likelihood hides the rise)
+    if (next === undefined) { status = rise < Math.min(1e-3, 1e-10 * Math.max(1, Math.abs(ev.value))) ? 0 : 2; break; }
+    psi = at;
+    ev = next;
   }
   return { psi, evaluation: ev, niter: [iter, halvings], status };
 }

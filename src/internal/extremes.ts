@@ -27,3 +27,8 @@ export function minOf(v: ArrayLike<number>): number {
   for (let i = 0; i < v.length; i++) m = Math.min(m, v[i]!);
   return m;
 }
+
+/** out.push(...v) without spreading: a call takes only about 1e5 arguments */
+export function pushAll<T>(out: T[], v: ArrayLike<T>): void {
+  for (let i = 0; i < v.length; i++) out.push(v[i]!);
+}

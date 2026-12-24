@@ -893,7 +893,7 @@ function expectedFit(x:any):any{
     colnames:"colnames",colmass:"colmass",coldist:"coldist",colinertia:"colinertia",
     colcoord:"colcoord",colpcoord:"colpcoord",colctr:"colctr",colcor:"colcor",colsup:"colsup",
     subsetcol:"subsetcol",Burt:"Burt","Burt.upd":"BurtUpd",subinertia:"subinertia",
-    rownames:"rownames",rowmass:"rowmass",rowdist:"rowdist",rowinertia:"rowinertia",
+    rownames:"rownames",rowmass:"rowmass", // (rowdist and rowinertia: not R's, see test/fix1492-mv-review.test.ts)
     rowcoord:"rowcoord",rowpcoord:"rowpcoord",rowctr:"rowctr",rowcor:"rowcor",indmat:"indmat",
   };
   for(const [src,dst] of Object.entries(keys)){
@@ -929,6 +929,17 @@ function compare(a:any,e:any,path:string,out:string[],axis6Tolerance:number|null
 function check(key:string,input:MjcaInputTable,options:any={}):string[]{
   comparedFixtureKeys.add(key);
   const actual=mjca(input,options),expected=expectedFit(fixture[key].value.fit),errors:string[]=[];
+  // ca multiplies the principal coordinates of supplementary categories of an indicator matrix by the singular value once
+  // more (their colcor follows from those), so that a supplementary copy of an active variable has other coordinates;
+  // R's values without that factor (1.49.2)
+  if(key==="mjca_wg93_supcol_indicator"){
+    const sv=(k:number):number=>Number(actual.sv[k]);
+    for(const j of actual.colsup as number[]){
+      expected.colpcoord.values[j-1]=expected.colpcoord.values[j-1].map((v:any,k:number)=>v/sv(k));
+      const c=expected.colcor.values[j-1].map((v:any,k:number)=>v/sv(k)**2),total=c.reduce((x:number,v:number)=>x+v,0);
+      expected.colcor.values[j-1]=c.map((v:number)=>v/total);
+    }
+  }
   const expectedCols=expected.colcoord?.values as number[][]|undefined;
   if(expectedCols&&actual.colcoord.values.length){
     for(let j=0;j<(actual.colcoord.values[0]?.length??0);j++){

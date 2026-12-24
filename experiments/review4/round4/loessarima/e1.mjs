@@ -1,0 +1,13 @@
+import {M,rng,st} from "./h.mjs";import * as A from "./a.mjs";import {fcast} from "./fc.mjs";
+const x=[],y=[];for(let i=0;i<20;i++){x.push(i*.15);y.push(20+4*i*.15)}for(let i=0;i<20;i++){x.push(720+i*.15);y.push(40)}
+const at=(G,k)=>M[k].loess(x.map(v=>v>=720?v-720+3+G:v),y,{span:.3}).fitted[19];let lo=200,hi=300;while(hi-lo>1e-6){const m=(lo+hi)/2;if(Math.abs(at(m,"new")-31.4)<.1)lo=m;else hi=m}console.log("1 switch at gap",lo,at(lo,"new"),at(hi,"new"));
+for(const k in M){const q=M[k].loess(x,y,{span:.3,degree:1,surface:"direct"});console.log("  direct",k,q.fitted[19])}
+{const r=rng(5);const X=[],Y=[];for(let i=0;i<30;i++){X.push(i*.1);Y.push(20+4*i*.1+.3*r.z())}for(let i=0;i<30;i++){X.push(720+i*.1);Y.push(40+.3*r.z())}for(const k in M)for(const span of [.3,.5,.75]){const q=M[k].loess(X,Y,{span});console.log("  noisy",k,span,"fit at 2.9 (true 31.6)",q.fitted[29],"s",q.s)}}
+// 2
+{const X=[],Y=[];[.1,.2,.3,.4,.5,.6,.7,.8].forEach((d,k)=>{for(let j=0;j<5;j++){X.push(d===.3&&j%2?.1+.2:d);Y.push(25+10*d+(j-2)/5)}});for(const k in M){const q=M[k].loess(X,Y,{span:.1,surface:"direct",degree:1});console.log("2",k,q.fitted[11],M[k].predictLoess(q,[.3,.1+.2],{se:true}))}}
+// na
+for(const k in M){const f=M[k].arima([1,3,2,5,4,6,5,8,7,9,12,10],{order:[1,0,0],xreg:[[1,2,1,3,2,4,1,2,5,3,4,2]]});const o=[];for(const v of ["",null,NaN,0])try{o.push(M[k].predictArima(f,2,{newxreg:[[v,2]]}).pred)}catch(e){o.push(e.message.slice(0,40))}const sp=M[k].smoothSpline([1,2,3,4,5,6,7,8],[1,3,2,5,4,6,8,7]);const p=["",null,NaN].map(v=>{try{return M[k].predictSmoothSpline(sp,[v,2]).y}catch(e){return e.message.slice(0,40)}});console.log("na",k,st(o),st(p))}
+// 3 forecasts d2 D2 near unit root
+for(const s of [1,2,3,4]){const r=rng(s);const a=A.dpoly(2,2,4),n=60;const w=[];for(let t=0;t<n+300;t++)w.push(r.z()+(t>1?1.94*w[t-1]-.942*w[t-2]:0));const z=[];for(let t=0;t<n;t++)z.push(t<10?r.z():w[t+300]-a.slice(1).reduce((q,b,k)=>q+b*z[t-k-1],0));const row=[];let ref;for(const k in M){const f=M[k].arima(z,{order:[2,2,0],seasonal:{order:[0,2,0],period:4},method:"ML"});const P=M[k].predictArima(f,4);ref=fcast(z,[2,0,0,0,4],2,2,f.coef,4,f.sigma2);row.push([k,f.coef,"se/exact",P.se[0]/ref[0][1],P.se[3]/ref[3][1],"err in se",(P.pred[0]-ref[0][0])/ref[0][1],"s2",f.sigma2])}console.log("3",st(row))}
+const r=rng(3);const e=Array.from({length:133},()=>r.z()*.04),Y=[];for(let t=0;t<120;t++)Y.push(t<13?Math.sin(t)*.2+5:e[t+13]-.4*e[t+12]-.56*e[t+1]+.22*e[t]+Y[t-1]+Y[t-12]-Y[t-13]);
+for(const k in M){const t=performance.now();const q=M[k].autoArima(Y,{freq:12});console.log("auto seasonal",k,q.arma,q.aicc,Math.round(performance.now()-t),"ms")}

@@ -412,6 +412,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-meta-refits.test.ts",
       "test/w148b6.test.ts"
     ],
     "fixtures": [

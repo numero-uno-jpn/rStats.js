@@ -1,0 +1,6 @@
+// ginv.mjs lib s0 s1: limits of confintGlmer (x | g) at x + 300 and x + 45000 times 10 against those at x (slope and correlation-free parameters)
+import {rng} from "./sets.mjs";const [lib,s0,s1]=process.argv.slice(2);const B=await import("./"+lib+".mjs");const t0=Date.now();let n=0;const T=[0,0,0],M=[0,0,0];let bad=0;
+for(let s=+s0;s<+s1&&Date.now()-t0<60000;s++){const r=rng(s*17+5);const G=r.int(6,10),d={y:[],x:[],g:[]},w=[];for(let g=0;g<G;g++){const a=r.z()*.8,b=.4*r.z();for(let i=0,m=r.int(4,8);i<m;i++){const x=+r.z().toFixed(2);const eta=.3+a+(.4+b)*x;const N=r.int(3,8);let k=0;for(let j=0;j<N;j++)if(r.u()<1/(1+Math.exp(-eta)))k++;d.y.push(k/N);w.push(N);d.x.push(x);d.g.push("s"+g);}}
+ const out=[[0,1],[300,1],[45000,10]].map(([o,u],i)=>{try{const f=B.glmer("y ~ x + (x | g)",{...d,x:d.x.map(v=>(v+o)*u)},{family:"binomial",weights:w});const t=Date.now();const c=B.confintGlmer(f,{parm:[2,5]});const ms=Date.now()-t;T[i]+=ms;M[i]=Math.max(M[i],ms);return [c.lower[0]*u,c.upper[0]*u,c.lower[1]*u,c.upper[1]*u];}catch(e){return [e.message]}});n++;
+ if(out.slice(1).some(o=>o.some((v,i)=>!(Math.abs(v-out[0][i])<1e-4*Math.max(1,Math.abs(v)))))){bad++;console.log(s,JSON.stringify(out));}}
+console.log(lib,n,"sets, different",bad,"ms",T.join(" "),"longest",M.join(" "));

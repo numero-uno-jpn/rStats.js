@@ -1,0 +1,4 @@
+- mcreg BCa: mcr counts resamples equal to the estimate as not below it; rStats.js counts half of them where the data have tied slopes. No R run here: taken from the earlier comparison of the code with mcr.
+- mcreg, analytical interval of PBequi and TS: where Kendall's tau_b of the residuals above or below the line is 0/0, mcr has NaN for the intercept in whole numbers and numbers made by rounding in tenths; rStats.js has -Infinity and Infinity with a warning in both (mcr-whole.R, .out).
+- powerPropTest: R gives no warning for p1 above p2 in case 52 of the fixture; rStats.js warns "No p1 in [0, p2] can be found to achieve the desired power".
+- simSlopes: sim_slopes takes the coefficient of an aliased fit as it stands; not compared with R here.

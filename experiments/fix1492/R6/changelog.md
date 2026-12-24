@@ -1,0 +1,6 @@
+- rmaMv, spatial structures: the likelihood is exact also where tau2 is far above the sampling variances. Finite maxima with sampling standard errors below about 1/300 of the spread are found (1.49.2 before release: up to 1.9 short, with a false warning), and where there is none the fit is within about 1e-6 of the limit (up to 2.7 short).
+- rmaMv with a fixed range or tau2 of a spatial structure, profileRmaMv and confintRmaMv: right also far from the estimate (a range fixed at 2000: -102.8 instead of 20.26 before release; 1.49.1: 19.96).
+- confintRmaMv: an upper limit of a range that does not exist is Infinity also with small sampling variances (4e7 before release, 1e15 in 1.49.1).
+- rmaMv, spatial structures: the same estimates and warnings for another order of the rows or unit; a range of SPLIN or SPSPH below the least distance is 0.
+- rmaMv, GEN, HCS, HAR and UN of 2 levels, up to 30 estimates: a maximum at variances far above the spread is found (up to 0.73 short).
+- robustRma, forestPlotData: the coefficients and weights of a fit with a spatial structure and a large tau2 without rounding error (1.49.1: an intercept of 2.00 where its own fit gave 26.7; both are 0.719 now).

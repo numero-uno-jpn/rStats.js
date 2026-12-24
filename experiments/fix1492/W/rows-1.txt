@@ -1,0 +1,87 @@
+RV1|F|o||mediate|処置や媒介変数から計算した項 (`I(M^2)`、`log(M)` など)|項が観測値のまま動かず、効果が違った|terms computed from the treatment or the mediator (`I(M^2)`, `log(M)`, ...)|the terms stayed at the observed values: wrong effects
+RV2|A|o||mediate|式に `offset()`|offset を予測に入れず、効果が違った|`offset()` in the formula|the offset was left out of the predictions: wrong effects
+RV106|F|s||moderatedMediation|`monteCarlo`、真偽値の調整変数や logistic モデル|効果と区間が違った|`monteCarlo` with a logical moderator or a logistic model|wrong effects and intervals
+RV107|R|o||simSlopes, johnsonNeyman|共変量どうしの交互作用|単純傾斜が共変量の原点で変わった|an interaction among covariates|the simple slopes changed with the covariate's origin
+RV255|M|o||moderatedMediation|重み 0 の行、調整変数の値は既定|既定の値がその行からも計算された|rows of weight 0, default moderator values|the default values were computed from those rows too
+RV274|A|s||simSlopes, johnsonNeyman|呼び出しの名前で始まる名前の文字列の列|`sqrt(Z)` などとの交互作用が 0 に固定された|a character column whose name begins as the call's|the interaction with `sqrt(Z)` etc. was fixed at 0
+RV280|F|o||sobelTest, mediationMonteCarlo, moderatedMediation|処置と媒介変数の交互作用、媒介変数の曲がった項|1 点での効果を間接効果として返した|a treatment-mediator interaction or a curved term of the mediator|the effect at one point was returned as the indirect effect
+RV439|F|o||sobelTest, mediationMonteCarlo, moderatedMediation, simSlopes, johnsonNeyman|媒介変数を読む項がほかにもある (`I(C - M)`、`offset()`)|M の係数だけを効果とした (0.951 のところ 0.739)|another term that reads the mediator (`I(C - M)`, `offset()`)|only M's coefficient was taken as the effect (0.739 for 0.951)
+RV440|A|o||mediate|処置に対比を指定|処置の効果が対比の単位だった|contrasts given for the treatment|the treatment's effect was in the units of the contrast
+RV441|M|o||simSlopes, johnsonNeyman|重み 0 の行|その行が平均と標準偏差に入った|rows of weight 0|they entered the mean and the standard deviation
+RV442|R|s||match|小数の距離が丸めの範囲で等しい|同点にならず、組が単位で変わった|decimal distances equal up to rounding|not tied: the pairs changed with the unit
+RV183|X|o||qcc|大きさ 25 の群|d2・d3 が NaN で限界がなかった|groups of 25|d2 and d3 were NaN: no control limits
+RV184|F|o||ocCurves|限界ちょうどの度数|その度数を落とした確率を返した|counts exactly on a limit|the probabilities left them out
+RV186|F|o||mqcc|`newdata` の群の大きさが違う|元の群の大きさで評価した|`newdata` with groups of another size|evaluated with the original group size
+RV416|F|o|r|qcc|np 管理図、新しい群の大きさが違う|較正の中心を使い、偽の連の異常を出した|np chart, new groups of another size|the calibration centre was used: false runs
+RV417|F|o|r|processCapability|目標から離れた工程|Cpm の区間が広すぎた|a process off target|the interval of Cpm was too wide
+RV418|R|o|r|quantile, boxplotStats, cut, mean, qcc, shewhartRules|値がちょうど境目 (1〜100 の 0.07 分位点、type 1〜3)|丸めで反対側に入った (7 のところ 8)|a value exactly on a boundary (the 0.07 quantile of 1 to 100, types 1 to 3)|rounding put it on the other side (8 for 7)
+RV446|R|o||classIntervals|`"maximum"`、小数のデータ|階級の数が単位で変わった|`"maximum"` with decimal data|the number of classes changed with the unit
+GL10|X|s||dhyper|二項の極限で、台の外の x|0 のところ 1e-89 ほどの密度|in the binomial limit, x outside the support|a density near 1e-89 for 0
+RV191|X|s||qmvnorm, qmvt|分散が小さい|分位点が違った|small variances|wrong quantiles
+RV192|X|s||pmvt|自由度が 1 未満|NaN か 0 になった|less than 1 degree of freedom|NaN or 0
+RV193|X|s||pbirthday, qbirthday|クラス数が多い|確率と人数が違った|many classes|wrong probabilities and numbers
+RV194|R|s||emmeans|Dunnett の補正、自由度が大きい有限値|p 値と区間が違った|Dunnett's adjustment with large finite degrees of freedom|wrong p-values and limits
+RV196|X|s||qmvt|分位点が 2^60 を超える|分位点が違った|quantiles beyond 2^60|wrong quantiles
+RV197|F|s||pmvt|小さい自由度|確率が違った|few degrees of freedom|wrong probabilities
+RV198|X|s||pmvt|自由度が 1e16 以上|確率が違った|1e16 degrees of freedom or more|wrong probabilities
+RV200|X|s||pbeta, pf|非心、形状母数が 1e15 付近|確率が違った|noncentral, shapes near 1e15|wrong probabilities
+RV201|R|s||emmeans|Dunnett の補正、非常に小さい p 値|p 値が違った|Dunnett's adjustment, very small p-values|wrong p-values
+RV202|R|s||pmvnorm, pmvt|非常に小さい確率|丸めの数だった|very small probabilities|rounding noise
+RV203|X|s||pf, qf|df1 が 1e35 以上|値が違った|df1 of 1e35 or more|wrong values
+RV204|X|s||distSummary|kumar の分布|積率が NaN か Infinity になった|the kumar distribution|NaN or infinite moments
+RV205|X|s||qf|非常に小さい df1 と大きい df2|1 を返した|very small df1 with large df2|returned 1
+RV212|A|s||rt, rf, rbeta|非心で、母数がベクトル|NaN になった|noncentral with vectors of parameters|NaN
+RV263|A|o||分布の関数|引数が `Int32Array`|結果が整数に切り捨てられた|an `Int32Array` as argument|the result was truncated to integers
+RV421|A|o||分布の関数|母数が整数や 32 ビットの型付き配列|違う数か NaN になった|parameters in integer or 32-bit typed arrays|wrong numbers or NaN
+RV422|X|s||pmvt, qmvt, pbvnorm|小さい自由度と遠い限界、限界のない座標|裾の確率を落とした|few degrees of freedom with far limits; a coordinate without limits|the tail probability was lost
+RV423|X|s|r|pweibull, pexp, pf, qf|対数の確率、自由度が 1e28 を超える|普通の値で −Infinity になった|log probabilities; more than 1e28 degrees of freedom|−Infinity for an ordinary value
+RV424|R|s||besselY, besselJ, besselI|次数が整数の隣で x が 1 未満|最大 1.6e-3 ずれた|an order next to an integer, x below 1|off by up to 1.6e-3
+E1|A|o||emmeans|当てはめに `levels` の順を指定|対比と行の順が違った|an order of `levels` given in the fit|contrasts and rows in the wrong order
+E2|A|o||emmeans|`glmer` に offset を配列で渡した|offset が 0 とされた|`glmer` with the offset as an array|the offset was taken as 0
+E4|A|o||emtrends|`"response"` 以外の `regrid`|リンクの尺度の傾きを返した|`regrid` other than `"response"`|slopes on the link scale
+E5|F|s||emtrends|`regrid: "response"` で 2 次以上|NaN を返した|`regrid: "response"` with degree 2 or more|NaN
+E14|F|o||emtrends|`regrid: "response"` で `log(x)` のような変数|変換を無視した傾きを返した|`regrid: "response"` with a variable such as `log(x)`|the slope ignored the transformation
+OR4|A|o||contrast|`"trt.vs.ctrl1"`・`"trt.vs.ctrlk"` に `ref`|`ref` を無視し、最初か最後を対照にした|`ref` with `"trt.vs.ctrl1"` or `"trt.vs.ctrlk"`|`ref` was ignored: the first or last level was the control
+RV11|A|s||emmeans|尺度の式が offset だけの `clm`|offset が尺度で割られなかった|`clm` whose scale formula is only an offset|the offset was not divided by the scale
+RV14|F|s||emmeans|`counterfactuals` と offset|offset の平均をすべての観測値に使った|`counterfactuals` with an offset|the mean offset was used for every observation
+RV62|M|s||emmeans|重み 0 の行|推定できるかどうかの判定が違った|rows of weight 0|wrong judgement of estimability
+RV63|F|s||emmeans|`coxph` の当てはめ|推定できるセルを推定できないとした (逆も)|a `coxph` fit|estimable cells reported as not estimable, or the reverse
+RV64|A|o||emmeans|重みのある `clm`・`clmm`・`polr`・`coxph`|重みが平均に使われなかった|weighted `clm`, `clmm`, `polr`, `coxph`|the weights were not used in the averages
+RV65|F|s||emtrends|高次の項やほかの項との組み合わせ|傾きが違った|higher degrees, or together with other terms|wrong slopes
+RV317|F|o||emmeans, contrast|応答が `log2`・`log10`|対比を exp で逆変換した|a `log2` or `log10` response|contrasts were back-transformed with exp
+RV318|A|o||emmeans|重みのある `lmer`・`glmer`・`coxme`|重みが頻度に入らなかった|weighted `lmer`, `glmer`, `coxme`|the weights did not enter the frequencies
+RV319|M|o|r|emmeans|重み 0 の行と共変量|その行が共変量の平均に入った|rows of weight 0 and a covariate|they entered the covariate's mean
+RV320|A|o||emmeans|`clm`・`clmm`・`polr` の `offset` の選択肢|符号が逆か、無視された|the `offset` option of `clm`, `clmm`, `polr`|its sign was reversed, or it was ignored
+RV321|F|o||emmeans|複数の組をまとめた Tukey の補正 (`by: null`)|1 つの組の大きさで補正した|Tukey's adjustment over several families (`by: null`)|the size of one family was used
+RV322|R|o||emmeans|0 から遠い共変量 (西暦の年など)|NaN、または最大 25 % の誤差|a covariate far from 0 (such as a year)|NaN, or errors of up to 25 %
+RV323|M|s||emmeans|重み 0 の行しかないセル (`lmer`・`glmer`)|推定できる平均が NaN になった|a cell with only rows of weight 0 (`lmer`, `glmer`)|estimable means were NaN
+RV324|A|s||jointTests, emmeans|格子と一緒に格子の選択肢 (`at` など)|選択肢が無視された|options of the grid given with a grid (`at`, ...)|they were ignored
+RV244|M|o||多くの関数|数の列に空文字 `""`|0 と読まれた|an empty string `""` in a numeric column|read as 0
+RV241|A|o||多くの関数|選択肢をオブジェクトでなく位置で渡した (`pnorm(1, 5, 2)`)|無視され、既定の設定で計算した|options given by position, not in an object (`pnorm(1, 5, 2)`)|ignored: the defaults were used
+RV242|A|o||多くの関数|選択肢の文字列のつづり誤り|警告なしに別の方法で計算した|a misspelt option string|another method was used without a warning
+RV262|A|o||cusum, ewma, qcc, kappamFleiss, spectrum, balTab, weightit|型付き配列の行|NaN か別の結果になった|rows in typed arrays|NaN or other results
+RV282|M|o||survfit, coxph, survreg, concordance, robustRma, tapply, aggregate|数の番号の群・クラスタ・層に `""`|`""` が 1 つの群になった|`""` among numeric groups, clusters or strata|`""` became a group of its own
+RV283|M|o||多くの予測の関数|新しいデータに `""`|0 と読まれた|`""` in the new data|read as 0
+RV286|A|s||tTest|`new Set([a, b]).forEach(tTest)`|標本を自分自身と比べた|`new Set([a, b]).forEach(tTest)`|a sample was compared with itself
+RV450|R|s||mean|大きな値が打ち消し合い、小さな値が残る|最後の桁が 1 つずれた|huge values that cancel beside tiny ones|one last digit off
+F7|M|o||約 330 の関数|数の入力に `null`|0 と数えた (`mean([1, null, 3])` が 4/3)|`null` in numeric input|counted as 0 (`mean([1, null, 3])` was 4/3)
+RV233|X|s||polyroot|係数の比が倍精度の範囲を超える|根が違った|ratios of coefficients beyond the range of doubles|wrong roots
+RV234|X|s||eigen, schur|要素の大きさが極端に違う行列|固有値が違うか、収束しなかった|matrices of very uneven scale|wrong eigenvalues, or no convergence
+RV235|X|s||prcomp|0 や NaN を含む `scale`|尺度なしで分解した|0 or NaN in `scale`|the scaling was dropped
+RV236|X|s||kappa|z が 2^±256 を超える|2 のべき乗だけずれた|z beyond 2^±256|off by a power of 2
+RV427|X|s||det, determinant, periodicSpline|1e308 付近や大きさの大きく違う要素|あふれるか、桁を失った|entries near 1e308 or of very uneven size|overflow or lost digits
+RV426|R|s||polyroot, splinefun|近くにある別の根。`"monoH.FC"`|重根にまとめた (最大 6 % 違い)。増加するデータの間で下がった|distinct roots close together; `"monoH.FC"`|merged into a multiple root (up to 6 % off); decreased between increasing data
+HL1|F|s||constrOptim|外側の反復が少ない|`value` が最後の点の関数の値でなかった|few outer iterations|`value` was not the function at the final point
+RV219|L|s||nlminb|目的関数が 1 よりずっと小さい|最小から遠い点を「収束」とした|an objective far below 1|a point far from the minimum reported as converged
+RV220|L|s||nlminb|直線探索の失敗|最小でない点を「収束」とした|a failed line search|a point that is no minimum reported as converged
+RV223|L|s||nlm|曲率の大きく違う母数|最小から遠い点で止まった|parameters of very different curvature|stopped far from the minimum
+RV224|L|s||nlm|目的関数が 1e±200 の大きさ|出発点の近くで止まった|an objective of size 1e±200|stopped near the start
+RV425|L|o||nlminb, optim|単位の違う共変量の回帰、0 から始まる母数|最小から遠い点を「収束」とした|a regression on covariates in different units, parameters starting at 0|a point far from the minimum reported as converged
+RV227|L|s||optim|BFGS・CG、定義域の外に出る関数|定義域の外の点と NaN を返した|BFGS or CG with a function that leaves its domain|a point outside the domain, with NaN
+RV228|F|s||optim|CG|`par` と `value` が別の点のものになった|CG|`par` and `value` were of different points
+RV229|F|s||splinefun|`"monoH.FC"`、単調なデータ|データより上に出た|`"monoH.FC"`, monotone data|overshot the data
+RV230|X|s||splinefun|NaN での 3 次導関数|値が違った|the third derivative at NaN|wrong value
+RV231|X|s||barylag|大きな節点と小さい値|0 を返した|large nodes with small values|returned 0
+RV232|X|s||grad|導関数が 1e-20 未満|負の違う大きさになった|a derivative below 1e-20|negative and of the wrong size
+RV239|R|s||digamma, besselY|負の整数のすぐ上、小さい x|値が違った|just above a negative integer; small x|wrong values
+RV240|R|s||分位点の関数|傾きが丸めで失われる所|出発点を答えとして返した|where the slope is lost to rounding|the starting point was returned

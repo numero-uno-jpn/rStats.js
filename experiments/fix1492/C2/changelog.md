@@ -1,0 +1,30 @@
+- `clogit`: method "exact" with covariates in very different units: returned NaN for one coefficient and a wrong other one, without warning; now the same fit whatever the unit.
+- `survfitCoxph`: `init` with a column that is rescaled inside: returned wrong curves; now `init` is rescaled with the column.
+- `concordance`: a missing status: returned the row counted as censored; now the row is dropped.
+- `concordance`: a time censored at Infinity, a NaN stratum, negative or infinite weights, times equal up to rounding in the array form: returned a dropped or uncounted row, a number from negative weights, or a result unlike coxph; now the censoring is kept, the NaN stratum dropped, such weights an error, near-equal times merged.
+- `clogit`: confLevel outside (0, 1) with method "exact": returned NaN limits; now a RangeError.
+- `survfitCoxph`: a newdata profile with a very large risk score: returned NaN before the first event; now survival 1 there.
+- `survfit`: robust variance with `id` and case weights that change within a subject: returned standard errors using each subject's first weight; now each row's weight in its terms (infinitesimal jackknife by subject).
+- `survregPredict`: seFit on a robust or cluster fit: returned the model-based standard errors; now those of `var`, the robust variance.
+- `survreg`: a location-scale response of extreme size (1e200, 1e-200): returned NaN or 0 for seFit, ld residuals, dfbeta, robust SE; now values that scale with the response.
+- `survfit`: se(rmean) with case weights 1e200 or 1e-200: returned 0 or Infinity; now the value of weights 1 over sqrt(w).
+- `tmerge`: text values of tdc or event: returned NaN, and no split; now the strings (empty string for no event, null before a tdc's first time), as R.
+- `tmerge`: cumevent with `value` where an interval ends in a record of value 0: returned the running count; now 0, as R.
+- `coxph`: frailty fit with theta = 0 (also when REML finds no heterogeneity): returned standard errors, coefficient df and tests inflated by the frailty block; now those of the model without the term.
+- `coxph`: frailty fit with a constant or collinear covariate: returned all coefficients 0, df -1.7e291, or se Infinity, without warning; now the aliased coefficient NaN, the rest as without it (as coxph).
+- `coxph`: frailty fit: confLevel outside (0,1), init, control, cluster(), start >= stop, event at Infinity: returned NaN limits, ignored options, or a fit; now errors.
+- `coxmeAnova`: one fit with strata(): returned intermediate rows refitted without strata: wrong loglik, negative chisq; now refits stratified.
+- `coxmeAnova`: one fit, a later term with missing values: returned smaller models on more rows: negative chisq; now all on the rows of the fit.
+- `coxmeAnova`: several fits on different rows: returned a p-value; now an error.
+- `cvGlmnet`: typeMeasure "auc": returned 1 - AUC as cvm/cvup/cvlo; now the AUC (lambdaMin and lambda1se choose as before).
+- `cvGlmnet`: typeMeasure "auc" with weights or unequal folds: returned unweighted pairs and a plain mean of the folds; now weighted pairs, folds weighted by their weights (R's numbers).
+- `clmm`: a single slope term (0 + x | s) with abs(nAGQ) > 1: returned a likelihood without the rows with x = 0 (wrong thresholds, coefficients, SD); now all rows.
+- `coxph`: tt() fit with the robust variance (non-integer weights) and no cluster(): returned a sandwich over the split rows as if independent; now summed over the subjects (differs from R).
+- `coxph`: tt() fit: returned rsq and maxrsq with the number of split rows; now with the number of subjects, as R.
+- `coxph`: tt() fit with robust: true: returned an error asking for cluster or id; now the robust variance by subject.
+- `multinom`: about 130000 rows or more: returned stack overflow; now fits.
+- `tobitSummary`: an aliased column: returned Wald df counting it; now df of the estimable coefficients.
+- `polrPredict`: newdata with factor(x) in the formula: returned "object 'factor(x)' not found"; now predictions.
+- `clmmPredict`: conditional newdata with a logical grouping factor: returned population predictions; now the group's.
+- `clmmPredict`: conditional newdata with a factor or log() slope: returned NaN, or "object not found"; now a clear error (not supported).
+- `polrSummary / polrConfint`: a covariate near 1e200 or 1e-200: returned SE Inf with t 0, or SE 0 with t Inf; now standard errors in the unit of the covariate.

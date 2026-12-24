@@ -1,0 +1,9 @@
+[
+ {"item":"L1","severity":"medium","area":"models","en":"drop1/step of a fit without intercept and other functions overflowed the call stack on large data"},
+ {"item":"L2","severity":"medium","area":"models","en":"prediction with newdata threw for a factor level \"\" in polr, multinom, betareg, geeglm and emmeans of polr"},
+ {"item":"L3","severity":"medium","area":"formula","en":"\"\" among numbers in a factor column with levels threw; naiveBayes took a numeric column with \"\" as categorical"},
+ {"item":"L4","severity":"medium","area":"aov","en":"aovEz, loglm, btm took \"\" in a numeric column as a level; aovEz refused a text label \"\""},
+ {"item":"L5","severity":"low","area":"glm","en":"an offset option of zeros made newoffset required"},
+ {"item":"L6","severity":"low","area":"glm","en":"a matrix whose first row is null was read as a vector"},
+ {"item":"L7","severity":"low","area":"data","en":"labels of only \"\" and null were all taken as missing"}
+]

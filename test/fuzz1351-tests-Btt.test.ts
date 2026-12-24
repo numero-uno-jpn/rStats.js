@@ -4,6 +4,7 @@
 // compared with rStats.js's warnings. See test/helpers/fuzz.ts.
 import { describe, expect, it } from "vitest";
 import { tsumTOST, tTOST, type TTOSTResult } from "../src/entries/tests.js";
+import { GLASS_REASON, tosterGlassHolds } from "./helpers/tosterGlass.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-tests-Btt";
@@ -165,6 +166,33 @@ const safe = (f: (c: FuzzCase) => boolean) => (c: FuzzCase): boolean => {
   }
 };
 
+/** Glass's delta with the nct or goulet interval: only the SMD fields differ, and R's limits are those of its formula */
+const glassCi = (c: FuzzCase): boolean => {
+  const o = options(c.opts);
+  const smdCi = o.smdCi ?? "nct";
+  if (o.glass === undefined || !["nct", "goulet"].includes(smdCi) || !only(c, ["smd", "smdDf", "J"])) return false;
+  const paired = o.paired === true;
+  const sd = (v: readonly number[]): number => {
+    const m = v.reduce((a, b) => a + b, 0) / v.length;
+    return Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1));
+  };
+  let [n1, n2, s1, s2, sdif, r]: (number | undefined)[] = [];
+  if (c.fn === "tsum_TOST") {
+    [n1, n2, s1, s2, r] = [o.n1, o.n2, o.sd1, o.sd2, o.r12 ?? 0].map((v) => nums(v)[0]!);
+    sdif = Math.sqrt(s1! ** 2 + s2! ** 2 - 2 * r! * s1! * s2!);
+  } else {
+    const [x, y] = paired ? pairs(c) : samplesOf(c);
+    [n1, n2, s1, s2] = [x!.length, y!.length, sd(x!), sd(y!)];
+    if (paired) sdif = sd(x!.map((v, i) => v - y![i]!));
+    if (paired) r = (s1 ** 2 + s2 ** 2 - sdif! ** 2) / (2 * s1 * s2);
+  }
+  const v = c.r.value as Any;
+  const [est, , lo, hi] = nums(v.smd);
+  const first = o.glass === "glass1";
+  const s = { sG: (first ? s1 : s2)!, nG: (first ? n1 : n2)!, sO: (first ? s2 : s1)!, nO: (first ? n2 : n1)!, ...(paired ? { sdif: sdif!, r: r! } : {}) };
+  return tosterGlassHolds(s, smdCi, o.biasCorrection ?? true, o.alpha ?? 0.05, est!, lo!, hi!);
+};
+
 const KNOWN: KnownFuzz[] = ([
   ...["t_TOST", "tsum_TOST"].flatMap((fn): KnownFuzz[] => [
     { fn, when: (c) => { const o = options(c.opts); return o.eqb === undefined && o.lowEqbound > o.highEqbound; }, reason: "D0498: bounds in the wrong order are an error; TOSTER tests with them (check: lowEqbound > highEqbound without eqb)" },
@@ -181,7 +209,6 @@ const KNOWN: KnownFuzz[] = ([
 
   { fn: "tsum_TOST", when: (c) => c.opts.m2 === undefined && (c.opts.n2 !== undefined || c.opts.sd2 !== undefined || c.opts.paired === true), reason: "D1316 (NEW-Btt-6, deliberate): n2 or sd2 without m2, or paired without m2, is an error; TOSTER ignores them and tests one sample (check: m2 absent, n2, sd2 or paired given)" },
   { fn: "tsum_TOST", when: (c) => c.opts.paired === true && c.opts.n1 !== c.opts.n2 && only(c, ["smd", "smdDf", "J", "messages"]), reason: "D1317 (NEW-Btt-7, r-inaccurate): paired statistics with n1 != n2: TOSTER's t test uses the smaller n (with its message \"Unequal number of pairs; using smallest n\") but its standardised difference n1 (df 39 against the t test's 19; its MET note then from those); rStats.js uses the smaller n throughout (check: n1 != n2, only the SMD, its df, J and the notes differ)" },
-  { fn: "t_TOST", when: (c) => ((c.opts.mu as number | undefined) ?? 0) !== 0 && c.opts.paired === true && c.opts.smd_ci === "goulet" && only(c, ["smd"]), reason: "D0498 (to extend): t_TOST's paired standardised difference is that of the difference itself, but its goulet standard error and limits come from the t statistic of the difference minus mu; rStats.js's are those of its estimate (check: mu not 0, paired, goulet, only the smd differs)" },
   { fn: "tsum_TOST", when: (c) => ((c.opts.mu as number | undefined) ?? 0) !== 0 && ["nct", "goulet"].includes((c.opts.smd_ci as string | undefined) ?? "nct") && only(c, ["smd"]), reason: "D0499 (to extend): tsum_TOST's standardised difference is that of the difference itself, but its nct and goulet limits come from the t statistic of the difference minus mu; rStats.js's limits are those of its estimate (check: mu not 0, nct or goulet, only the smd differs)" },
   ...["t_TOST", "tsum_TOST"].map((fn): KnownFuzz => ({
     fn,
@@ -196,6 +223,7 @@ const KNOWN: KnownFuzz[] = ([
     },
     reason: "D0132: TOSTER's noncentral-t limits of the standardised difference (nct by an optimiser, goulet from qt at the observed noncentrality) are off where a noncentrality is above 37.62 and R's pt and qt use a normal approximation (up to 4e-3 relative: 14.0704 against rStats.js's root 14.1287 for t 32.3); rStats.js's are the roots (check: nct or goulet, a noncentrality above 37.62, only the smd differs)",
   })),
+  ...["t_TOST", "tsum_TOST"].map((fn): KnownFuzz => ({ fn, when: glassCi, reason: GLASS_REASON })),
 ] as KnownFuzz[]).map((k) => ({ ...k, when: safe(k.when) }));
 
 describe("fuzz1351-tests-Btt: TOSTER's t_TOST and tsum_TOST on covering arrays", () => {

@@ -1,0 +1,1 @@
+const m=await import("../lib/new.mjs");m.setWarningHandler?.(()=>{});const TE=[.1,.5,.9,.2,-.3,.6,1.4,1.1],se=[.1,.1,.3,.25,.2,.15,.5,.45];for(const u of[1,1e-6,1e6]){const t=m.trimfill(m.metagen(TE.map(z=>z*u),se.map(z=>z*u)));console.log(u,Object.keys(t).join(),t.k0,JSON.stringify(t,(k,v)=>typeof v==="number"?+v.toPrecision(7):v).slice(0,420))}

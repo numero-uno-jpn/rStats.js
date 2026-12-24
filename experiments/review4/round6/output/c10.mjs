@@ -1,0 +1,8 @@
+const L={};for(const k of ["old","mid","new"]){L[k]=await import("../lib/"+k+".mjs");L[k].setWarningHandler?.(()=>{})}
+let s=7722;const u=()=>(s=(s*48271)%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.283185307*u());
+const n=60,I=Array.from({length:n},(_,i)=>i),d={X:I.map(i=>i%2),P:I.map(()=>Math.exp(.3*z())),C:I.map(z),pre:I.map(z),W:I.map(z)};
+d.M=I.map(i=>.5*d.X[i]+.6*d.pre[i]+z());d.Y=I.map(i=>.3*d.X[i]+.5*d.M[i]+d.P[i]+.4*d.C[i]+z());d.mm=I.map(i=>d.M[i]*d.P[i]);d.r=I.map(i=>d.M[i]/d.P[i]);
+const cov="X + I(C - X) + log(P)",l=L.new;
+const tot=l.lm("Y ~ "+cov,d),t=l.predict(tot,{...d,X:d.X.map(v=>v+1)}),t0=l.predict(tot,d);console.log("total effect (prediction, X+1, C and P held):",t.fit[0]-t0.fit[0],t.fit[7]-t0.fit[7]);
+for(const [m,c] of [["I(M * P)","mm"],["I(M/P)","r"]])for(const [k,mm] of [["old",m],["mid",m],["new",m],["new",c]]){const L1=L[k],fY=L1.lm("Y ~ "+cov+" + "+mm,d),q=L1.mediationMonteCarlo(L1.lm(mm+" ~ "+cov,d),fY,{treat:"X",mediator:mm,nmc:4});const p=l.predict(l.lm("Y ~ "+cov+" + "+c,d),{...d,X:d.X.map(v=>v+1)}),p0=l.predict(l.lm("Y ~ "+cov+" + "+c,d),d);console.log(k,mm,"indirect",q.indirect.estimate,"direct",q.direct.estimate,"total",q.total.estimate,"| direct by prediction",p.fit[0]-p0.fit[0])}
+for(const [k,mm] of [["old","I(M * P)"],["mid","I(M * P)"],["new","I(M * P)"],["new","mm"]]){const L1=L[k];const f=cov+" + W";let r;try{const q=L1.moderatedMediation(L1.lm(mm+" ~ "+f+" + X:W",d),L1.lm("Y ~ "+f+" + "+mm,d),d,{treat:"X",mediator:mm,moderator:"W",nmc:4});r=[q.indirectLow.estimate,q.directLow.estimate,q.totalLow.estimate]}catch(e){r=e.message.slice(0,150)}console.log("modmed",k,mm,r)}

@@ -1,0 +1,5 @@
+- rmaMv, spatial structures, REML: with a trend of the estimates along the coordinates the fit ran to tau2 near 1e14 and a range near 1e15, where the log-likelihood was only rounding error (1 to 4 too high; other coefficients in another order of the rows). It now stops where the log-likelihood is reliable and within about 1e-6 of its limit, with a warning; for SPLIN at the largest distance.
+- confintRmaMv, spatial structures: an upper limit of tau2 or of the range that does not exist is Infinity (it could be 1e14 to 7e16, after up to 50 s).
+- profileRmaMv, spatial structures: points next to a tau2 of 0, and some between, were up to 0.78 below the likelihood of the fit with that tau2.
+- rmaMv with HCS, HAR, UN of 2 levels or GEN of 2 columns: some fits of few estimates ended at a lower maximum (up to 0.85 short), most often where the highest has a correlation of 1 or a variance of 0. The same for some narrow maxima in the range of a spatial term (up to 0.02 short).
+- rmaMv with UN and fixed correlations: up to 5 times faster.

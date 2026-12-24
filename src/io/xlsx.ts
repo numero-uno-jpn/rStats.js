@@ -468,6 +468,11 @@ function* elements(xml: string, tag: string, section: string): Generator<{ attrs
   }
 }
 
+/** A string's `_xHHHH_` escapes (ECMA-376 ST_Xstring: Excel writes a CR as `_x000D_`, "_x" itself as `_x005F_x`) */
+function unescapeString(text: string): string {
+  return text.replace(/_x([0-9A-Fa-f]{4})_/g, (_, code: string) => String.fromCharCode(parseInt(code, 16)));
+}
+
 function textRuns(xml: string, decoder: TextDecoder): string {
   // Only the <t> of the string and of its <r> runs: the phonetic runs <rPh> (and <phoneticPr/>) are left out
   // (experiments/debug144-log.md I4); <t/> is an empty run (I5).
@@ -481,11 +486,11 @@ function textRuns(xml: string, decoder: TextDecoder): string {
     close.lastIndex = open.lastIndex;
     const end = close.exec(xml);
     if (end === null) throw malformedXml(match[1]!, "shared-strings");
-    if (match[1] === "t") parts.push(decodeXml(xml.slice(open.lastIndex, end.index)));
+    if (match[1] === "t") parts.push(unescapeString(decodeXml(xml.slice(open.lastIndex, end.index))));
     open.lastIndex = close.lastIndex;
   }
   if (runs) return parts.join("");
-  return decodeXml(xml.replace(/<[^>]*>/g, ""));
+  return unescapeString(decodeXml(xml.replace(/<[^>]*>/g, "")));
 }
 
 
@@ -646,10 +651,9 @@ function dateFormatFor(id: number, definedCode: string | undefined): DateFormat 
     return { date: true, time: false };
   }
   const code = definedCode ?? "";
-  const cleaned = code.toLowerCase()
-    .replace(/"[^"]*"/g, "")
-    .replace(/\\./g, "")
-    .replace(/\[[^\]]*\]/g, "");
+  // without its literal texts ("...", \x), its brackets, and the characters after "_" (a blank as wide as the character)
+  // and "*" (the character that fills the cell): ECMA-376, 18.8.31
+  const cleaned = code.toLowerCase().replace(/"[^"]*"|\\.|\[[^\]]*\]|[_*]./gsu, "");
   const hasHourOrSecond = /h|s/.test(cleaned) || /\[h\]/.test(code.toLowerCase());
   const hasMonth = /m/.test(cleaned);
   const date = /y|d/.test(cleaned) || (hasMonth && !hasHourOrSecond);
@@ -749,7 +753,8 @@ function decodeRawCell(type: string, style: number, inner: string, sharedStrings
     return { kind: "bool", value: value === "1", raw: value };
   }
   if (type === "e") return { kind: "error", value, raw: value };
-  if (type === "str" || type === "d") return { kind: "text", value, raw: value };
+  if (type === "str") return { kind: "text", value: unescapeString(value), raw: unescapeString(value) };
+  if (type === "d") return { kind: "text", value, raw: value };
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return { kind: "text", value, raw: value };
   const format = styles.get(style);
@@ -815,7 +820,8 @@ export function readXlsx(
   const dateSystem: "1900" | "1904" = date1904 === "1" || date1904 === "true" ? "1904" : "1900";
 
   const relationships = parsePackageRelationships(relsXml);
-  const sheets: { name: string; path: string }[] = [];
+  // (path null: a chart sheet or a sheet of another kind without cells, as those of the old macro sheets)
+  const sheets: { name: string; path: string | null }[] = [];
   const sheetNames = new Set<string>();
   const sheetIds = new Set<string>();
   const sheetsXml = tagContent(workbookXml, "sheets") ?? "";
@@ -851,6 +857,10 @@ export function readXlsx(
     if (relationship.external) {
       throw packageSyntax("XLSX: worksheet " + attrs.name + " cannot use an external relationship.", "EXTERNAL_WORKSHEET_RELATIONSHIP", "workbook-relationships");
     }
+    if (/\/(?:chartsheet|dialogsheet|xlMacrosheet|xlIntlMacrosheet)$/i.test(relationship.type)) {
+      sheets.push({ name: sheetName, path: null });
+      continue;
+    }
     if (!/\/worksheet$/i.test(relationship.type)) {
       throw packageSyntax("XLSX: relationship for worksheet " + attrs.name + " is not a worksheet relationship.", "INVALID_WORKSHEET_RELATIONSHIP_TYPE", "workbook-relationships");
     }
@@ -879,6 +889,7 @@ export function readXlsx(
     ? (Number.isInteger(selected) && selected >= 1 ? sheets[selected - 1] : undefined)
     : sheets.find((item) => item.name === selected);
   if (!sheet) throw new RangeError(`XLSX: worksheet ${String(selected)} was not found.`);
+  if (sheet.path === null) throw new RangeError(`XLSX: sheet ${JSON.stringify(sheet.name)} is a chart sheet or another sheet without cells; the worksheets are ${sheets.filter((s) => s.path !== null).map((s) => JSON.stringify(s.name)).join(", ") || "none"}.`);
 
   const sheetXml = readText(sheet.path, true);
   const sharedXml = readText("xl/sharedStrings.xml");
@@ -898,14 +909,17 @@ export function readXlsx(
   let maxColumn = -1;
   let maxRow = -1;
   let firstRow = Number.POSITIVE_INFINITY;
+  // (the r attribute is optional: a row without it follows the row before)
+  let previousRow = 0;
   const maxRows = Math.min(requestedMaxRows, 1_048_576);
   const maxColumns = Math.min(requestedMaxColumns, 16_384);
   // rows and cells in one linear pass; a missing closing tag is an error (experiments/debug144-log.md I6)
   for (const rowElement of elements(sheetXml, "row", "worksheet-row")) {
     const rowAttrs = attributes(rowElement.attrs);
-    const rowNumber = rowAttrs.r ? Number(rowAttrs.r) : maxRow + 2;
+    const rowNumber = rowAttrs.r ? Number(rowAttrs.r) : previousRow + 1;
     if (!Number.isSafeInteger(rowNumber) || rowNumber < 1) throw new BinaryFormatSyntaxError("XLSX: invalid worksheet row number.", { format: "XLSX", code: "INVALID_WORKSHEET_ROW_NUMBER", section: "worksheet-row" });
     if (rowNumber > maxRows) throw new BinaryFormatRangeError(`XLSX: worksheet row exceeds limit ${maxRows}.`, { format: "XLSX", code: "WORKSHEET_ROW_LIMIT", section: "worksheet-row", record: rowNumber });
+    previousRow = rowNumber;
     maxRow = Math.max(maxRow, rowNumber);
     firstRow = Math.min(firstRow, rowNumber);
     let cells = rowMap.get(rowNumber);

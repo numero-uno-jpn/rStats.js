@@ -711,6 +711,7 @@
     "tests": [
       "test/check1351Fixes-p3t.test.ts",
       "test/degenerate134d-pwr.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-tests-Bpwr.test.ts",
       "test/pwr.test.ts",

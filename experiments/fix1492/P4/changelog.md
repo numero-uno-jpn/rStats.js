@@ -1,0 +1,8 @@
+- survreg, tobit: with a covariate far from 0 (a date, a calendar year) and its square or products, the standard errors of predictions were wrong without a warning (x + I(x^2) at 45000 +-15: up to 23 %; +-3: 0 or 10 times too large), coefficients were NaN in a range of origins, and fits with strata could stop below the maximum with "Ran out of iterations"; such designs are now fitted in an orthogonal basis of their columns and agree with the fit at the origin.
+- tobitSummary: the Wald test and survregResiduals' dfbeta, dfbetas, ldcase, ldresp and ldshape lost their digits in the same fits; now computed in that basis.
+- tmerge: "" in a numeric value column was read as 0 (a laboratory value of 0); it is now missing, as null. "" in a numeric id column was a subject of its own; now missing.
+- survSplit: "" in a numeric status column was an error; now missing, as null.
+- coxph, survfit (formula forms): "" in a numeric `id` column was a subject of its own; the row is now left out, as with null. survfit: "" in the `weights` column was an error; now missing.
+- coxphResiduals: `collapse: true` of a formula fit with a numeric `id` gave the rows in the order 1, 10, 11, 2; now 1, 2, 10, 11, as the other forms.
+- crr: x and x^2 (or their products) far from 0 gave wrong z statistics (up to 37 % at 45000 +-15), `converged: false` or a "singular" error; now the fit at the origin.
+- clogit (exact): x * z with x far from 0 could give NaN and a wrong Wald statistic without a warning; now the fit at the origin. A separated fit that converges now warns, as R.

@@ -1,0 +1,31 @@
+1 1 estimate 13 ci NA NA range  0.13157894736842105 13.00000000000000000 
+1 10 estimate 0.13157894736842105 ci NA NA range  0.13157894736842105 13.00000000000000000 
+2 1 estimate 0.32258064516129031 ci NA NA range 0.32258064516129031 5.71428571428571441 
+2 10 estimate 0.32258064516129031 ci NA NA range 0.32258064516129031 5.71428571428571441 
+3 1 estimate 0.14285714285714285 ci NA NA range 0.14285714285714285 5.83333333333333304 
+3 10 estimate 0.14285714285714288 ci NA NA range 0.14285714285714285 5.83333333333333304 
+4 1 estimate 0.025000000000000001 ci NA NA range  0.025000000000000001 13.000000000000000000 
+4 10 estimate 0.025000000000000001 ci NA NA range  0.025000000000000001 13.000000000000000000 
+5 1 estimate 0.05128205128205128 ci NA NA range  0.05128205128205128 26.00000000000000000 
+5 10 estimate 0.051282051282051287 ci NA NA range  0.05128205128205128 26.00000000000000000 
+Warning messages:
+1: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+2: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+3: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+4: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+5: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+6: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+7: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+8: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+9: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA
+10: In ccia(alpha) :
+  samples differ in location: cannot compute confidence set, returning NA

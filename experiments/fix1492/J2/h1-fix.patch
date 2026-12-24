@@ -1,0 +1,140 @@
+diff --git a/src/htest/free1way.ts b/src/htest/free1way.ts
+index f35bb2de0..ac8f45c12 100644
+--- a/src/htest/free1way.ts
++++ b/src/htest/free1way.ts
+@@ -753,9 +753,14 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
+   const pinf = profileInfo(blocks, K, L, full);
+   const vcov = invert(pinf.info);
+   if (full.delta.some((v) => Math.abs(v) > 30) || vcov.some((r, i) => !(r[i]! < 1e8))) warnings.push("the estimate is not finite (the groups are separated)");
+-  // the permutation statistic from the null model's residuals
++  // the permutation statistic from the null model's residuals. The residuals are exchangeable between the groups only
++  // where every shift is 0: at any other mu the permutation variance is not that of T - E (1.49.2: the test at a true
++  // mu rejected 0.6 to 3 % at 5 %, the default interval was up to twice too wide or NaN). There the covariance is the
++  // profile information of the shifts at mu, block by block times N / (N - 1) (the factor the permutation variance has
++  // over the information at 0), so the statistic is Rao's times (N - 1) / N
+   const permAt = (st: FitState, m: readonly number[]) => {
+     const d = [0, ...m];
++    const exchangeable = m.every((v) => v === 0);
+     const centred = new Array<number>(K - 1).fill(0);
+     const V = Array.from({ length: K - 1 }, () => new Array<number>(K - 1).fill(0));
+     const resid = obs.map(() => 0);
+@@ -793,8 +798,13 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
+       const Tk = new Array<number>(K).fill(0);
+       for (const [o, q] of members) Tk[o.k]! += o.w * resid[q]!;
+       for (let k = 1; k < K; k++) centred[k - 1]! += Tk[k]! - nk[k]! * mean;
+-      const f = SS / (N * (N - 1));
+-      for (let a = 1; a < K; a++) for (let c = 1; c < K; c++) V[a - 1]![c - 1]! += f * ((a === c ? N * nk[a]! : 0) - nk[a]! * nk[c]!);
++      if (exchangeable) {
++        const f = SS / (N * (N - 1));
++        for (let a = 1; a < K; a++) for (let c = 1; c < K; c++) V[a - 1]![c - 1]! += f * ((a === c ? N * nk[a]! : 0) - nk[a]! * nk[c]!);
++      } else {
++        const { info } = profileInfo([b], K, L, { delta: st.delta, thetas: [th], ll: st.ll });
++        for (let a = 0; a < K - 1; a++) for (let c = 0; c < K - 1; c++) V[a]![c]! += (info[a]![c]! * N) / (N - 1);
++      }
+     });
+     return { centred, covariance: V, resid };
+   };
+@@ -837,8 +847,11 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
+     },
+   };
+   // exact (two groups, one block, no censoring) and Monte Carlo permutation p-values
++  const exchangeable = mu.every((v) => v === 0);
++  const notExchangeable = "the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given";
+   if (options.exact === true) {
+     if (K !== 2 || blocks.length !== 1 || cens) warnings.push("cannot compute exact permutation distribution in free1way");
++    else if (!exchangeable) warnings.push(`cannot compute exact permutation distribution in free1way: ${notExchangeable}`);
+     else {
+       // the observations of the informative block only: a block with one response value takes no part (its residuals
+       // are 0 and its rows are permuted within it)
+@@ -858,6 +871,7 @@ export function free1way(yIn: readonly number[], groups: readonly (string | numb
+   if ((B ?? 0) > 0) {
+     // an observation of weight w is w observations to permute (the statistic and its covariance count it so)
+     if (obs.some((o) => !Number.isInteger(o.w))) warnings.push("cannot compute Monte Carlo permutation distribution in free1way");
++    else if (!exchangeable) warnings.push(`cannot compute Monte Carlo permutation distribution in free1way: ${notExchangeable}`);
+     else {
+       const mc = monteCarlo(perm0.resid, obs.map((o) => o.k), obs.map((o) => o.b), obs.map((o) => o.w), K, B!, perm0.centred, perm0.covariance);
+       result.perm.pValueMC = mc.p;
+@@ -1054,10 +1068,13 @@ export interface Free1waySummary extends DataUsageResult {
+  * The coefficient table of a {@link free1way} fit and, with `test`, one of the four tests of delta = mu. Equivalent to
+  * R's `summary()`. For free1way fits. For one coefficient the permutation statistic is z, the Wald and Rao statistics
+  * z (Rao's: the signed root, the sign of the score at mu) for a one-sided alternative and chi-squared otherwise, the
+- * likelihood ratio chi-squared (two-sided only, as R's). With mu other than 0 the
+- * permutation statistic is that of the null model's residuals with the offset mu; R's differs (its rule was not found
+- * from its output: experiments/rest133-free1way-mu.json), and so does the permutation interval of
+- * {@link free1wayConfint}.
++ * likelihood ratio chi-squared (two-sided only, as R's).
++ *
++ * With mu other than 0 the residuals of the null model are not exchangeable between the groups: the permutation
++ * statistic is then T - E over the standard deviation from the information at mu (Rao's statistic times (N - 1) / N,
++ * block by block), no exact or Monte Carlo p-value is computed (a warning), and the permutation interval of
++ * {@link free1wayConfint} uses it too. R's statistic differs (its rule was not found from its output:
++ * experiments/rest133-free1way-mu.json). The interval at the default mu = 0 inverts that statistic at every shift but 0.
+  *
+  * For a fit made with `exact` or `B`, the permutation p-value is that of those permutations, for the alternative asked
+  * (`"greater"`: a positive shift). Exact p-values need integer weights and count the observations of the informative
+diff --git a/test/fix1492-review-htest-h1.test.ts b/test/fix1492-review-htest-h1.test.ts
+new file mode 100644
+index 000000000..3404cc04d
+--- /dev/null
++++ b/test/fix1492-review-htest-h1.test.ts
+@@ -0,0 +1,60 @@
++// 1.49.2, third reading: hypothesis tests (experiments/fix1492/J2).
++import { describe, expect, it } from "vitest";
++import { free1way, free1wayConfint, free1waySummary } from "../src/htest/free1way.js";
++
++/** A small multiplicative generator: the data of a case is the same in every run. */
++const uniform = (seed: number): (() => number) => {
++  let s = seed;
++  return () => (s = (s * 48271) % 2147483647) / 2147483647;
++};
++const quantile = {
++  logit: (p: number) => Math.log(p / (1 - p)),
++  cloglog: (p: number) => Math.log(-Math.log(1 - p)),
++  loglog: (p: number) => -Math.log(-Math.log(p)),
++};
++
++describe("H1: the permutation statistic of free1way with mu other than 0", () => {
++  it.each([["logit", 3], ["cloglog", 1.5], ["loglog", 2]] as const)("has its size under a true null (%s, %s)", (link, delta) => {
++    const u = uniform(101), g = Array.from({ length: 60 }, (_, i) => (i % 2) + 1);
++    let rejected = 0, sum = 0;
++    const M = 500;
++    for (let r = 0; r < M; r++) {
++      const y = g.map((k) => quantile[link](u()) + (k === 2 ? delta : 0));
++      const t = free1waySummary(free1way(y, g, { link, mu: delta }), { test: "Permutation" }).test!;
++      if (t.pValue < 0.05) rejected++;
++      sum += t.statistic ** 2;
++    }
++    expect(sum / M).toBeGreaterThan(0.85);
++    expect(sum / M).toBeLessThan(1.2);
++    expect(rejected / M).toBeGreaterThan(0.025);
++    expect(rejected / M).toBeLessThan(0.085);
++  });
++
++  const y = [1, 2, 2, 3, 4, 5, 5, 6, 7, 8, 3, 9], g = [1, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2];
++
++  it("is Rao's statistic times (N - 1) / N", () => {
++    for (const link of ["logit", "probit", "cloglog", "loglog"] as const) {
++      const fit = free1way(y, g, { link, mu: 0.7 });
++      const perm = free1waySummary(fit, { test: "Permutation" }).test!.statistic,
++        rao = free1waySummary(fit, { test: "Rao" }).test!.statistic;
++      expect(perm ** 2).toBeCloseTo((rao * 11) / 12, 10);
++    }
++  });
++
++  it("gives finite default intervals near the others", () => {
++    for (const link of ["logit", "cloglog"] as const) {
++      const fit = free1way(y, g, { link }),
++        [ci] = free1wayConfint(fit), [rao] = free1wayConfint(fit, { test: "Rao" });
++      expect(ci!.every(Number.isFinite)).toBe(true);
++      expect((ci![1]! - ci![0]!) / (rao![1]! - rao![0]!)).toBeGreaterThan(0.95);
++      expect((ci![1]! - ci![0]!) / (rao![1]! - rao![0]!)).toBeLessThan(1.15);
++    }
++  });
++
++  it("gives no exact or Monte Carlo p-value, with a warning", () => {
++    const fit = free1way(y, g, { mu: 1, exact: true, B: 100 });
++    expect(fit.perm.pValueExact).toBeUndefined();
++    expect(fit.perm.pValueMC).toBeUndefined();
++    expect(fit.warnings.filter((w) => /not exchangeable/.test(w))).toHaveLength(2);
++  });
++});

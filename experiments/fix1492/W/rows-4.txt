@@ -1,0 +1,5 @@
+E6|A|o||emmConfint|つづりの違う `adjust` (`"Tukey"` など)|調整なしの区間に、調整ありの注記がついた|a misspelt `adjust` (such as `"Tukey"`)|unadjusted intervals with a note that they were adjusted
+FM10|A|s||emmSummary|変数の名前が `df`・`SE` など、要約の列と同じ|水準の代わりに自由度などが出た|a variable named as a column of the summary (`df`, `SE`, ...)|the levels were replaced, such as by the degrees of freedom
+S4|M|s||survreg|ある層の行がすべて除かれた|データのない層に尺度がついた|a stratum whose rows were all excluded|a scale was given for a stratum without data
+TS16|X|s||pwrAnovaTest, pwrF2Test|効果が 0 で、検出力が有意水準と等しい|探索の端の値 (n = 1e9 など) を返した|an effect of 0 with power equal to the level|the end of the search was returned (such as n = 1e9)
+TS17|X|s||wpRmanova|検出力の指定が有意水準以下|n = 2.008 を返した|a power at or below the level|returned n = 2.008

@@ -92,6 +92,118 @@
       ]
     },
     {
+      "id": "D1640",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A covariate far from 0, with its square, products or as a random slope** (a calendar year, a date; `coxph`, `survreg`, `crr`, `clogit`, `coxme`, `clm`, `clmm`, `polr`, `rq` and the functions on their fits, 1.49.2): the fits are made on centred or orthogonal columns and are those of the covariate at the origin. R fits the columns as given: with x + 45000 and x z, its coxph stops at a log-likelihood of −230.466 (maximum −228.634) and clmm at −80.509 (−76.888), with warnings; a scale covariate at + 2000 leaves clm short of the maximum, clmm with a random slope at + 200 stops, and coxph and survreg drop columns as singular (NA). A column is dropped here only where it is a combination of the others up to rounding; at some 1e8 times the spread x² is lost for every double-precision fit.",
+        "ja": "- **0 から遠い共変量と、その 2 乗・積・傾き** (西暦や日付。`coxph`・`survreg`・`crr`・`clogit`・`coxme`・`clm`・`clmm`・`polr`・`rq` と、その当てはめを使う関数、1.49.2): 中心化した列や直交する列で当てはめるので、原点に置いた共変量と同じ結果になります。R は与えた列のまま当てはめます。x + 45000 と x z で coxph は対数尤度 −230.466 (最大は −228.634)、clmm は −80.509 (−76.888) で警告を出して止まります。+ 2000 の尺度の共変量では clm が最大に届かず、+ 200 の変量の傾きでは clmm がエラーになり、coxph と survreg は特異として列を落とします (NA)。rStats.js が列を落とすのは、丸めの範囲でほかの列の組み合わせになるときだけです。ばらつきの 1e8 倍ほど離れると、倍精度では x² は失われます。"
+      },
+      "functions": [
+        "coxph",
+        "survreg",
+        "crr",
+        "clogit",
+        "clm",
+        "clmm",
+        "polr",
+        "rq",
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R115"
+      ],
+      "evidence": [
+        "experiments/fix1492/M2/far-origin.txt",
+        "experiments/fix1492/P4/log.md",
+        "experiments/fix1492/J4/05-ordinal2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "area:regression",
+        "area:survival-analysis",
+        "pkg:coxme",
+        "topic:convergence",
+        "topic:dates-calendar",
+        "topic:degenerate",
+        "topic:output",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1641",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`clm` with a numeric `nominal` covariate: \"not all thresholds are increasing\"** (1.49.2): rStats.js calls the fit invalid (code −3) where the thresholds are out of order at the value 0 and at a row of the data; R judges the value 0 only, so that z − 50 is invalid where z is a valid fit with the same likelihood.",
+        "ja": "- **数値の `nominal` の共変量をもつ `clm` の \"not all thresholds are increasing\"** (1.49.2): rStats.js は、値 0 とデータの行の両方で閾値の順が乱れるとき、当てはめを無効 (コード −3) とします。R は値 0 だけで判定するので、z では有効な当てはめが、尤度の同じ z − 50 では無効になります。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R116"
+      ],
+      "evidence": [
+        "experiments/fix1492/J4/05-ordinal2.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression"
+      ]
+    },
+    {
       "id": "D0854",
       "kind": "item",
       "section": {
@@ -847,6 +959,54 @@
       "tags": [
         "area:regression",
         "topic:intervals"
+      ]
+    },
+    {
+      "id": "D1642",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Where a profile jumps, levels off or has several maxima** (`clmConfint` with method profile, 1.49.2): a limit is the point where the likelihood ratio, with the other parameters at the highest maximum found, has the level. Where the profile passes the level by a jump (a slope of 0 with a scale model) the limit is the jump, where it levels off below the level the limit is infinite, and where it cannot be followed NaN, each with a warning. R puts a spline through the steps of its profile; it was not compared for these cases.",
+        "ja": "- **プロファイルが飛ぶ・横ばいになる・極大が複数ある場合** (プロファイル法の `clmConfint`、1.49.2): 端点は、ほかの母数を見つけた中で最も高い最大に置いたときの尤度比が水準になる点です。プロファイルが水準を飛び越える所 (尺度のモデルで傾き 0) では飛ぶ点を、水準に届かず横ばいになる所では無限大を、たどれない所では NaN を、それぞれ警告つきで返します。R はプロファイルの各点を通るスプラインを使います。これらの場合の比較はしていません。"
+      },
+      "functions": [
+        "clmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q11/log.md",
+        "experiments/fix1492/R2/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "topic:intervals",
+        "topic:output"
       ]
     },
     {

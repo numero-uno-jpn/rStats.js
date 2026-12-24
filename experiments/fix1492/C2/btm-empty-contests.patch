@@ -1,0 +1,34 @@
+diff --git a/src/models/bradleyterry.ts b/src/models/bradleyterry.ts
+index 41dfdd5d7..35463fce6 100644
+--- a/src/models/bradleyterry.ts
++++ b/src/models/bradleyterry.ts
+@@ -330,7 +330,10 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
+   const keep = levels.map((_, j) => j).filter((j) => !separateIdx.includes(j));
+   const col = new Map(keep.map((j, t) => [j, t]));
+   const Z: SparseZ = { q: keep.length, cols: [], vals: [] };
+-  for (let k = 0; k < K; k++) {
++  // the contests the glm uses: those without a missing outcome, player or contest variable. A contest without a win
++  // on either side has no weight (its share of wins, 0 / 0, is set to 0 so that it adds nothing)
++  const used = Array.from({ length: K }, (_, k) => k).filter((k) => Number.isFinite(n[k]!) && X[k]!.every((v) => Number.isFinite(v)));
++  for (const k of used) {
+     const c: number[] = [], v: number[] = [];
+     if (col.has(i1[k]!)) { c.push(col.get(i1[k]!)!); v.push(1); }
+     if (col.has(i2[k]!)) { c.push(col.get(i2[k]!)!); v.push(-1); }
+@@ -338,7 +341,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
+   }
+   let pql: ReturnType<typeof fitPql>;
+   try {
+-    pql = fitPql(X, Z, y, n, link, g.coef);
++    pql = fitPql(used.map((k) => X[k]!), Z, used.map((k) => (n[k]! > 0 ? y[k]! : 0)), used.map((k) => n[k]!), link, g.coef);
+   } catch (err) {
+     // the working weights vanish when the outcomes are separated (every contest won by one side): no finite estimates
+     if (err instanceof RangeError && /not positive definite/.test(err.message)) {
+@@ -354,7 +357,7 @@ export function btm(contests: DataFrame, options: BtmOptions): BtmResult {
+   return reported("btm", attachUsage({
+     ...base, coefficients: pql.beta, stdError: se, statistic: pql.beta.map((b, i) => b / se[i]!),
+     pValue: pql.beta.map((b, i) => 2 * pnorm(-Math.abs(b / se[i]!))), vcov: pql.varFix, deviance: NaN,
+-    nullDeviance: NaN, aic: NaN, dfResidual: K - names.length, dfNull: K, iter: pql.iter, converged: pql.converged,
++    nullDeviance: NaN, aic: NaN, dfResidual: used.filter((k) => n[k]! > 0).length - names.length, dfNull: used.filter((k) => n[k]! > 0).length, iter: pql.iter, converged: pql.converged,
+     fittedValues: pql.eta.map(link.inv), linearPredictors: pql.eta, sigma: pql.sigma,
+     varSigma: pql.sigma === 0 ? null : pql.varSigma, random: randomAll, warnings: warnings.list,
+   }, usage));

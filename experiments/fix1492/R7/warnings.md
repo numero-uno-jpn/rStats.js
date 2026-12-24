@@ -1,0 +1,2 @@
+No new text. "the profile of ... does not reach the ... limit" (with Infinity) now also where the scale part gives each of some groups a scale of its own and the statistic is below the level when the scales of two rows are a factor of e^18 apart; there a finite limit or "could not be followed" (NaN) was given before.
+The line of one warning of src/models/clm.ts in experiments/w147/a/warning-catalog-supplement.json moved: "jumps at the", 2218.

@@ -699,6 +699,7 @@
       "test/cancor.test.ts",
       "test/check1351Fixes-p2.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/fuzz1351-multivariate-basic.test.ts",
       "test/resultWarnings134.test.ts"
     ],

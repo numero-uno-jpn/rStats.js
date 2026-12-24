@@ -1,0 +1,5 @@
+- `sobelTest`, `mediationMonteCarlo`, `moderatedMediation`, `simSlopes`, `johnsonNeyman`: a mediator, treatment or predictor written as an expression (`I(M - pre)`, `log(M)`, `scale(M)`) is treated as a data column with those numbers, in every place where the same expression stands; the other terms are held, also those that read the same variables. The results are those of the model with the column in the data.
+- The same functions: a predictor or treatment used as a factor (`factor(X)`) has its slope or effect (it was an error about a new level).
+- `clmConfint`: a side on which the profile jumps over the level (at a slope of 0, with a scale model) has its limit at the jump; it was reported as infinite. Infinite only where the profile levels off below the level.
+- `clmConfint` with nominal effects and a category that one group lacks: the slopes have their limits; they were NaN without a warning.
+- `pAdjust(p, null)` is `pAdjust(p)`.

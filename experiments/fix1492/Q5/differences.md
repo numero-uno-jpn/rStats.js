@@ -1,0 +1,2 @@
+- "" in new data: a missing value wherever the fit cannot have met it (R reads "" as a string there: an error). Follows the rule of 1.49.2 for data.
+- A standard error of a resample within the rounding of the data is 0 (R computes with what rounding leaves). No R was run.

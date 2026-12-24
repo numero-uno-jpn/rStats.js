@@ -1034,6 +1034,11 @@ export function lbfgsb(
       iback = ifun - 1;
       if (stp === 1) dcopy(n, z, 1, x, 1);
       else for (let i = 1; i <= n; i++) x[i] = stp * d[i]! + t[i]!;
+      // (the step to a bound, rounded, can end one unit in the last place beyond it, where the objective may not exist)
+      for (let i = 1; i <= n && cnstnd; i++) {
+        if (nbd[i]! >= 1 && nbd[i]! <= 2 && x[i]! < l[i]!) x[i] = l[i]!;
+        if (nbd[i]! >= 2 && x[i]! > u[i]!) x[i] = u[i]!;
+      }
       return "FG_LNSRCH";
     }
     return "NEW_X";

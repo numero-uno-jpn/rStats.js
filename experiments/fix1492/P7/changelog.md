@@ -1,0 +1,16 @@
+- power functions (powerTTest, powerAnovaTest, powerPropTest, pwr*): a solved quantity put back in gives the requested power, in every unit (withinVar for a betweenVar of 1e-5: 3.236997e-5 for 4e-13; sd 6.8949e-5 for 1e-12). A solution whose power was already within 0.5% keeps its bits.
+- sobelTest, mediationMonteCarlo: an interaction of treatment and mediator written with log(M), scale(M), I(M*2), poly() and other calls is now the error that X * M is; moderatedMediation reads the column behind log(M).
+- simSlopes, johnsonNeyman: `pred` may again be the coefficient of a factor level, a string or boolean column ("Trtreated") or a call ("log(M)").
+- sobelTest: the mediator "factor(M)1" with the model `M ~ X` works again; the documentation says what the number means beside I(M^2).
+- ckmeans: over a range of k, values of weight 0 have no influence on the k and clusters chosen; the best partition also with far groups on both sides (classIntervals too).
+- naiveBayesPredict: right posteriors also where a density is subnormal.
+- isoMDS, sammon: rounding differences between the two halves of a distance matrix are accepted (1e-10 of the largest distance; the lower triangle counts).
+- nlminb, optim L-BFGS-B: parameters never leave the bounds by rounding.
+- smoothRoc, varRoc: "not smoothable" also where the points lie on one line only up to rounding.
+- powerStratify, ssizeStratify, powerEpiInt and ssizeEpiInt: proportions rounded to two decimals are accepted (0.005 each, at least 0.01).
+- mqcc: newdata as one-column matrices per variable is read the right way round.
+- rank: naLast must be written in full.
+- pf, qf, noncentral pf: right for huge df1 (pf(1.00005, 7.1e37, 2.04e9) 0.9474 for 0.0526).
+- Functions with options as second argument may be callbacks of (value, key, object): mapValues(groups, sd), Map.forEach.
+- lowess: a fit through half of the points or more no longer depends on the unit (1.09 or 6.18 for one point).
+- fromRows, pivotLonger, pivotWider: "" among numbers or booleans is a missing value (null).

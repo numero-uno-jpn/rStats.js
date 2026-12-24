@@ -100,9 +100,9 @@
     "ja": "列が持つ内容です (`dates: \"iso\"` では日付・日時・時刻は文字列になり、型でどれかを区別します)。"
   },
   "FileVariable.userMissing#summary": {
-    "hash": "5c9b8215fc48",
-    "en": "SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).\nAbsent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;\nwith `userNa: true` they are kept.",
-    "ja": "SPSS の利用者欠測値です。個別の値 (haven の `na_values`) と範囲 (`na_range`、両端を含む) があります。列にないときは存在しません。`userNa: false` (既定) ではその値自体がデータでは null になり、`userNa: true` では保持されます。"
+    "hash": "91b6a871b019",
+    "en": "SPSS's user-defined missing values: discrete values (haven's `na_values`) and a range (`na_range`, inclusive).\nAbsent when the column has none. With `userNa: false` (the default) the values themselves are null in the data;\nwith `userNa: true` they are kept. The discrete values of a date, date-time or time column are in the data's form\n(converted with them); a range stays in numbers.",
+    "ja": "SPSS の利用者欠測値です。個別の値 (haven の `na_values`) と範囲 (`na_range`、両端を含む) があります。列にないときは存在しません。`userNa: false` (既定) ではその値自体がデータでは null になり、`userNa: true` では保持されます。日付・日時・時刻の列の個別の値は、データと同じ形 (一緒に変換) です。範囲は数値のままです。"
   },
   "FileVariable.userMissing.range#summary": {
     "hash": "8553896b2110",
@@ -115,9 +115,9 @@
     "ja": "個別の欠測値です (列に範囲しかないときはありません)。"
   },
   "FileVariable.valueLabels#summary": {
-    "hash": "ea0393268859",
-    "en": "The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has\nnone. A label may name a value the data do not contain.",
-    "ja": "値ラベルです。ファイルの順で、値とそのラベルの組です (haven の `labels`)。列にないときは存在しません。ラベルがデータにない値を指していることもあります。"
+    "hash": "7771a2b050da",
+    "en": "The value labels in the file's order (haven's `labels`): the value and its label. Absent when the column has\nnone. A label may name a value the data do not contain. The values of a date, date-time or time column are in the\ndata's form (converted with them).",
+    "ja": "値ラベルです。ファイルの順で、値とそのラベルの組です (haven の `labels`)。列にないときは存在しません。ラベルがデータにない値を指していることもあります。日付・日時・時刻の列の値は、データと同じ形 (一緒に変換) です。"
   },
   "FileVariableType#summary": {
     "hash": "88e5abf5acc5",
@@ -175,9 +175,9 @@
     "ja": "{@link readSav} のオプションです。{@link readPor} のオプションと、文字コードです。"
   },
   "ReadSavOptions.encoding#summary": {
-    "hash": "3fa6b5dae18f",
-    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
-    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。文字の途中で切れた文字列のような少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) も `\"auto\"` で読み、警告します。R にはありません: 自動選択。"
+    "hash": "90ed43ce50a2",
+    "en": "The character encoding of the strings (haven's `encoding`): R's and iconv's names (\"UTF-8\", \"CP932\", \"SJIS\",\n\"EUC-JP\", \"latin1\") or TextDecoder's (\"shift_jis\", \"windows-1252\", ...), or `\"auto\"`: UTF-8, Shift_JIS or EUC-JP,\nthe one the strings' bytes fit (a few broken bytes, such as a string cut in the middle of a character, are read\nas U+FFFD with a warning; windows-1252 when none fits), whatever the file declares. By default the encoding the\nfile declares, else as `\"auto\"` (haven: windows-1252); one that only says \"ASCII\" (old SPSS wrote this for every\nencoding) is read as windows-1252 unless its strings are plainly UTF-8 or Japanese, with a warning; a file that declares UTF-8 with strings that are not (as\nR writes Shift_JIS strings) is read as `\"auto\"` too, with a warning. Not in R: the automatic choice.",
+    "ja": "文字列の文字コードです (haven の `encoding`)。R と iconv の名前 (\"UTF-8\"、\"CP932\"、\"SJIS\"、\"EUC-JP\"、\"latin1\") か TextDecoder の名前 (\"shift_jis\"、\"windows-1252\" など)、または `\"auto\"` (文字列のバイトが合う UTF-8・Shift_JIS・EUC-JP のどれか。文字の途中で切れた文字列のような少しの壊れたバイトは U+FFFD として読んで警告し、どれにも合わなければ windows-1252。ファイルの宣言は無視する) です。既定ではファイルが宣言する文字コードで、宣言がなければ `\"auto\"` と同じです (haven: windows-1252)。\"ASCII\" としか宣言していないもの (古い SPSS はどの文字コードにもこう書いていました) は、文字列が明らかに UTF-8 か日本語である場合を除いて windows-1252 として読み、警告します。UTF-8 と宣言しているのに文字列が UTF-8 でないファイル (R が Shift_JIS の文字列から書くもの) も `\"auto\"` で読み、警告します。R にはありません: 自動選択。"
   },
   "ReadSpssOptions#summary": {
     "hash": "37a96c408475",
@@ -350,9 +350,9 @@
     "ja": "{@link readXlsx} のオプションです。readxl の read_excel の引数です。"
   },
   "ReadXlsxOptions.colNames#summary": {
-    "hash": "88b790096779",
-    "en": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column)",
-    "ja": "`true` (既定): 最初の行が名前です。`false`: 名前なしで、列は \"...1\"、\"...2\"、...になります。文字列の配列: 名前です (列ごとに 1 つ)。"
+    "hash": "e17bfb7160e9",
+    "en": "`true` (the default): the first row holds the names; `false`: no names, the columns are \"...1\", \"...2\", ...;\nan array of strings: the names (one per column; with `colTypes` per column, also one per column not skipped).\nDuplicate or empty names given are repaired as the header's are",
+    "ja": "`true` (既定): 最初の行が名前です。`false`: 名前なしで、列は \"...1\"、\"...2\"、...になります。文字列の配列: 名前です (列ごとに 1 つ。列ごとの `colTypes` があるときは、飛ばさない列ごとに 1 つでもかまいません)。\n与えた名前の重複や空は、見出しの名前と同じように直します。"
   },
   "ReadXlsxOptions.colTypes#summary": {
     "hash": "a8586b862caf",
@@ -495,9 +495,9 @@
     "ja": "ファイルのバイト列"
   },
   "excelSheets#summary": {
-    "hash": "0b3efc36e380",
-    "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
-    "ja": "Excel のブック (`.xlsx`) のシート名を、順に返します。readxl の `excel_sheets` と同じです。R の `readxl::excel_sheets()` と同等です。"
+    "hash": "9574e89ee772",
+    "en": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them (chart sheets\nincluded, which {@link readXlsx} cannot read: they have no cells).\nEquivalent to `readxl::excel_sheets()` in R.",
+    "ja": "Excel のブック (`.xlsx`) のシート名を、順に返します (グラフシートも含みます。グラフシートにはセルがないため、{@link readXlsx} では読めません)。readxl の `excel_sheets` と同じです。R の `readxl::excel_sheets()` と同等です。"
   },
   "readCsv#@example": {
     "hash": "f2167be5edf2",

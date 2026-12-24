@@ -1,0 +1,15 @@
+import * as m from "../stage1/lib/rstats.mjs";
+const T=(k,f)=>{try{console.log(k,JSON.stringify(f()))}catch(e){console.log(k,"ERR",e.message.slice(0,150))}};
+const mh=t=>{const r=m.mantelhaenTest([t,t],{exact:true});return [r.estimate,r.confInt,r.pValue]};
+T("H1 45/5",()=>mh([[45,5],[5,45]]));T("H1 450/50",()=>mh([[450,50],[50,450]]));T("H1 900/100",()=>mh([[900,100],[100,900]]));T("H1 asymptotic",()=>{const t=[[450,50],[50,450]],r=m.mantelhaenTest([t,t]);return r.estimate});
+const y=[1.1,2.3,2.9,3.4,4.8,5.2,6.7,7.1],g=[..."aaaabbbb"];
+for(const alternative of ["two.sided","less","greater"])T("H3 "+alternative,()=>m.free1waySummary(m.free1way(y,g,{exact:true}),{alternative,test:"Permutation"}).test);
+const y2=[1,2,3,4,5,6,7,8],g2=[..."abababab"],w=[5,4,5,4,5,4,5,4];
+const R=f=>[f.perm?.pValueMC,f.perm?.pValueExact];
+T("H2 weighted",()=>{m.setSeed(3);return R(m.free1way(y2,g2,{weights:w,B:20000}))});
+const yy=y2.flatMap((v,i)=>Array(w[i]).fill(v)),gg=g2.flatMap((v,i)=>Array(w[i]).fill(v));T("H2 replicated",()=>{m.setSeed(3);return R(m.free1way(yy,gg,{B:20000}))});
+T("H4 w=.4",()=>R(m.free1way([1,2,3,4,5,6],[..."aababb"],{weights:Array(6).fill(.4),exact:true})));T("H4 w=1",()=>R(m.free1way([1,2,3,4,5,6],[..."aababb"],{exact:true})));
+T("H5",()=>m.free1wayConfint(m.free1way([1.1,2.3,2.9,3.4,4.8,5.2,6.7,7.1,2.2,3.8,5.9,6.4,8,8.8,9.5],[..."aaaaaaaabbbbbbb"],{link:"cloglog"})));
+T("H6 PI cloglog 50",()=>m.free1wayConfint({coefficients:[50],mu:[0],vcov:[[0]],jeffreys:0,link:"cloglog"},{test:"Wald",what:"PI"}));
+T("H8 less",()=>m.powerFree1wayTest(20,{power:.547,alternative:"less"}).delta);T("H8 mu",()=>m.powerFree1wayTest(50,{power:.8,mu:1}).delta);
+for(const what of ["PI","OVL"])T("H9 "+what,()=>m.free1wayConfint(m.free1way([1.1,2.3,2.9,3.4,4.8,5.2,6.7,7.1,2.2,3.8,5.9,6.4,8,8.8,9.5],[..."aaaaaaaabbbbbbb"],{link:"loglog"}),{what}));

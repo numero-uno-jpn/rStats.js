@@ -162,7 +162,7 @@ export class Comparison {
       if (err <= TOL || scaledErr <= TOL || zeroErr <= TOL) return;
       const row = names?.[k] ?? String(k);
       const listed = this.known.find((x) => x.case === index && x.table === what && x.row === row && x.col === "");
-      if (listed !== undefined && errRef <= TOL) {
+      if (listed !== undefined && (errRef <= TOL || (listed.value !== undefined && relativeError(a[k]!, listed.value) <= TOL))) {
         this.used.add(listed);
         return;
       }

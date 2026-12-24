@@ -573,6 +573,7 @@
     "tests": [
       "test/degenerate134-mvsmooth.test.ts",
       "test/degenerate134c-smooth.test.ts",
+      "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/guide08.test.ts",
       "test/posnan1446.test.ts",

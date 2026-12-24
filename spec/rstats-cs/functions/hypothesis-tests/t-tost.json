@@ -410,7 +410,7 @@
     ]
   },
   "semantics": {
-    "summary": "Two one-sided t tests (TOST) of equivalence, or minimal-effect tests, for one sample, two samples or paired samples,\nwith the standardised mean difference and its interval. Equivalent to `TOSTER::t_TOST()` in R.\n\nWith `hypothesis: \"EQU\"` (the default) equivalence, low < difference < high, is shown at level alpha when both the\ntest of the lower bound (alternative \"greater\") and that of the upper bound (alternative \"less\") reject; the\np-value is the larger of the two. With `\"MET\"` the alternatives are reversed and the p-value is the smaller. The\neffect is the difference minus `mu`: mean(x) - mean(y) - mu (two samples, Welch's or pooled), the mean of x - y\nminus mu (paired) or the mean of x minus mu (one sample). The bounds, the raw estimate and interval and the\nstandardised difference all refer to that effect. The intervals are 1 - 2 alpha intervals (90% for the default alpha\n0.05).\n\nThe standardised difference is Hedges' g (Cohen's d without `biasCorrection`) with the average SD\n`sqrt((s1² + s2²)/2)` for Welch's test, the pooled SD with `varEqual`, the SD of the differences for paired samples\n(d_z, or d_rm with `rmCorrection`), the SD of one sample with `glass`, or the SD for one sample. Its interval is from\nthe noncentral t (`\"nct\"`, as exact roots; TOSTER's optimiser is about 1e-9 accurate), Goulet-Pelletier and\nCousineau's (`\"goulet\"`), or `g -+ q se` with a t or normal quantile (`\"t\"`, `\"z\"`).\n\nDifferences from TOSTER (decisions 20-23 of oracle/methodcomparison-behaviour.md): `mu` is subtracted everywhere\n(TOSTER tests the bounds on the difference itself, gives the raw interval of the difference, the two-sample SMD of\nthe difference plus mu and the paired SMD without mu); the one-sample `\"t\"` and `\"z\"` intervals of the standardised\ndifference are 1 - 2 alpha intervals (TOSTER's 1 - alpha); TOSTER's notes are warnings; alpha must be in (0, 0.5).\nWith `mu` 0 only the last three apply.\n\nWith 2 observations (df 1) Hedges' correction J(1) is 0: the bias-corrected standardised difference is 0 (and its\n`\"nct\"` interval), and some of its standard errors and intervals are NaN or infinite, as TOSTER's formulas give.",
+    "summary": "Two one-sided t tests (TOST) of equivalence, or minimal-effect tests, for one sample, two samples or paired samples,\nwith the standardised mean difference and its interval. Equivalent to `TOSTER::t_TOST()` in R.\n\nWith `hypothesis: \"EQU\"` (the default) equivalence, low < difference < high, is shown at level alpha when both the\ntest of the lower bound (alternative \"greater\") and that of the upper bound (alternative \"less\") reject; the\np-value is the larger of the two. With `\"MET\"` the alternatives are reversed and the p-value is the smaller. The\neffect is the difference minus `mu`: mean(x) - mean(y) - mu (two samples, Welch's or pooled), the mean of x - y\nminus mu (paired) or the mean of x minus mu (one sample). The bounds, the raw estimate and interval and the\nstandardised difference all refer to that effect. The intervals are 1 - 2 alpha intervals (90% for the default alpha\n0.05).\n\nThe standardised difference is Hedges' g (Cohen's d without `biasCorrection`) with the average SD\n`sqrt((s1² + s2²)/2)` for Welch's test, the pooled SD with `varEqual`, the SD of the differences for paired samples\n(d_z, or d_rm with `rmCorrection`), the SD of one sample with `glass`, or the SD for one sample. Its interval is from\nthe noncentral t (`\"nct\"`, as exact roots; TOSTER's optimiser is about 1e-9 accurate), Goulet-Pelletier and\nCousineau's (`\"goulet\"`), or `g -+ q se` with a t or normal quantile (`\"t\"`, `\"z\"`).\n\nDifferences from TOSTER (decisions 20-23 of oracle/methodcomparison-behaviour.md): `mu` is subtracted everywhere\n(TOSTER tests the bounds on the difference itself, gives the raw interval of the difference, the two-sample SMD of\nthe difference plus mu and the paired SMD without mu); the one-sample `\"t\"` and `\"z\"` intervals of the standardised\ndifference are 1 - 2 alpha intervals (TOSTER's 1 - alpha); TOSTER's notes are warnings; alpha must be in (0, 0.5).\nWith `mu` 0 only the last three apply. The `\"nct\"` and `\"goulet\"` intervals with `glass` are scaled by the standard\nerror of the difference over the SD of that sample, sqrt(1/n1 + (s2²/s1²)/n2) for two samples and s_diff/(s1 sqrt(n)) for\npairs, on that sample's n1 - 1 degrees of freedom; TOSTER's scale takes both samples to have the same SD (and pairs a\ncorrelation of 0.5), so that its interval can exclude its own estimate.\n\nWith 2 observations (df 1) Hedges' correction J(1) is 0: the bias-corrected standardised difference is 0 (and its\n`\"nct\"` interval), and some of its standard errors and intervals are NaN or infinite, as TOSTER's formulas give.",
     "details": [
       "Missing values are NaN, null or undefined and are dropped; for paired samples a pair containing a missing value is removed.",
       "The effect is the difference minus mu, so the bounds, the raw estimate and interval, and the standardised difference all refer to the effect rather than to the raw difference.",
@@ -998,104 +998,6 @@
         }
       },
       {
-        "id": "meta.nan-produced",
-        "when": "a log or square root is taken of a negative value, producing NaN",
-        "message": "NaNs produced",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.formula-expr.df-too-small",
-        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
-        "message": "'df' was too small; have used {df}",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.formula.response-dropped",
-        "when": "the response variable also occurs in the right-hand side of the formula",
-        "message": "the response appeared on the right-hand side and was dropped",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.formula.term-no-columns",
-        "when": "a model term is assigned no columns, such as a term equal to the response",
-        "message": "problem with term {term} in model.matrix: no columns are assigned",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.levels.unknown-key",
-        "when": "a levels key is neither a data column nor a formula variable",
-        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
-        "message": "probable complete loss of accuracy in modulus",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.splines.outside-boundary-knots",
-        "when": "bs evaluation points lie beyond the boundary knots",
-        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
@@ -1459,6 +1361,9 @@
   "verification": {
     "tests": [
       "test/bootTTOSTEdge.test.ts",
+      "test/fix1492-htest-tost.test.ts",
+      "test/fix1492-p3-df.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/fuzz1351-tests-Btt.test.ts",
       "test/tTOST.test.ts",
       "test/tTOSTScale.test.ts",

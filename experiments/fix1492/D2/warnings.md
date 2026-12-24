@@ -1,0 +1,3 @@
+- netconnection: treat1, treat2 and studlab must have the same length (RangeError)
+- netposet: the rows of P must have the same length (RangeError)
+- rma, EE/FE, a vi of 0 without weights: RangeError "a sampling variance of 0 gives that study an infinite weight in an equal-effects model"

@@ -1,0 +1,6 @@
+import {M,rng,st} from "./h.mjs";import * as A from "./a.mjs";
+const mk=(n,s,L=0)=>{const r=rng(s);const e=Array.from({length:n+13},()=>r.z()*.04);const y=[];for(let t=0;t<n;t++){const u=k=>e[t+13-k];const w=u(0)-.4*u(1)-.56*u(12)+.22*u(13);y.push(t<13?Math.sin(t)*.2+5:w+y[t-1]+y[t-12]-y[t-13])}return y.map(v=>v+L)};
+const tm=(nm,fn)=>{const o=[];for(const f of ["old","mid","new"]){const t=performance.now();let v;for(let i=0;i<2;i++)try{v=fn(M[f])}catch(e){v=e.message.slice(0,50)}o.push(f,Math.round((performance.now()-t)/2),typeof v==="object"?+v.loglik.toFixed(4):v)}console.log(nm,o.join(" "))};
+const y=mk(144,3);const so={order:[0,1,1],seasonal:{order:[0,1,1],period:12}};tm("airline",m=>m.arima(y,so));tm("airline ML",m=>m.arima(y,{...so,method:"ML"}));const yg=y.map((v,i)=>[40,41,77].includes(i)?NaN:v);tm("airline gaps",m=>m.arima(yg,so));tm("airline +45000",m=>m.arima(y.map(v=>v+45000),so));tm("111 111 ML",m=>m.arima(y,{order:[1,1,1],seasonal:{order:[1,1,1],period:12},method:"ML"}));tm("111 111 gaps",m=>m.arima(yg,{order:[1,1,1],seasonal:{order:[1,1,1],period:12}}));
+const r=rng(9);let s=0;const z=Array.from({length:1000},()=>s+=r.z());tm("n1000 111",m=>m.arima(z,{order:[1,1,1]}));tm("n1000 111 gaps",m=>m.arima(z.map((v,i)=>i%50==7?NaN:v),{order:[1,1,1]}));
+tm("auto seasonal",m=>m.autoArima(y,{period:12,frequency:12}));

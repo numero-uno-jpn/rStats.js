@@ -1,0 +1,5 @@
+// S6: no new warning on data that are not separated: warnings and fields of coxph, new.mjs against cur.mjs
+import {make} from "./sm/cox1.mjs";import {rng} from "./rv.mjs";const N=await import("./lib/new.mjs"),C=await import("./lib/cur.mjs");for(const m of [N,C])m.setWarningHandler?.(()=>{});
+let n=0,w=0,b=0;const T=Date.now();for(let s=1;s<4000&&Date.now()-T<48000;s++){const d=make(s);const r=rng(s+5);d.rhs=r.pick(["x*f","(x+I(x^2))*f","x*f+I(x^2)","x*z+f"]);for(const A of [0,2000,45000]){const q=[N,C].map(m=>{try{return m.coxph((d.cp?"Surv(t0,t,st) ~ ":"Surv(t,st) ~ ")+d.rhs,{x:d.x0.map(v=>v+A),z:d.z,f:d.f,t:d.t,t0:d.t0,st:d.st},{ties:d.ties})}catch(e){return{warnings:["ERR"]}}});n++;
+if(q[0].warnings.join()!==q[1].warnings.join()){w++;console.log(s,A,d.rhs,"n"+d.n,q[0].warnings,q[1].warnings,q[1].coefficients.map(v=>+v.toPrecision(3)).join(),q[1].se.map(v=>+v.toPrecision(3)).join())}
+if(JSON.stringify([q[0].coefficients,q[0].se,q[0].loglik,q[0].linearPredictors])!==JSON.stringify([q[1].coefficients,q[1].se,q[1].loglik,q[1].linearPredictors]))b++}}console.log(n,"fits; other warnings",w,"; other bits",b);

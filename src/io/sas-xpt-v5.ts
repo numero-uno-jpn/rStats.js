@@ -132,6 +132,16 @@ function inferRowCount(data: Uint8Array, rowLength: number, fewest: boolean): { 
   return { rows: candidates[0]!, ambiguous: false };
 }
 
+/** The offset of the next member's header record from `start` on (an 80-byte record boundary), else the file's end */
+export function nextMember(input: Uint8Array, start: number): number {
+  const header = /^HEADER RECORD\*{7}(MEMBER {2}|MEMBV8 {2})HEADER RECORD!{7}/;
+  for (let at = start; at + RECORD_SIZE <= input.length; at += RECORD_SIZE) {
+    // ("H" first: the pattern is tried on few records)
+    if (input[at] === 0x48 && header.test(String.fromCharCode(...input.subarray(at, at + 48)))) return at;
+  }
+  return input.length;
+}
+
 /**
  * Read a single-member, uncompressed SAS XPORT V5 transport file.
  *
@@ -146,7 +156,7 @@ export function readXptV5(
 ): SasXptV5DataFrame {
   const input = bytesOf(inputValue);
   const maxDataBytes = options.maxDataBytes ?? 512 * 1024 * 1024;
-  const maxCells = options.maxCells ?? 10_000_000;
+  const maxCells = options.maxCells ?? Number.MAX_SAFE_INTEGER;
   if (!Number.isSafeInteger(maxDataBytes) || maxDataBytes < 0) throw new TypeError("maxDataBytes must be a nonnegative safe integer.");
   if (!Number.isSafeInteger(maxCells) || maxCells < 0) throw new TypeError("maxCells must be a nonnegative safe integer.");
   if (input.length > maxDataBytes) throw new BinaryFormatRangeError("SAS XPORT V5: file exceeds configured byte limit.", { format: "SAS XPORT V5", code: "INPUT_BYTE_LIMIT", offset: 0, section: "input" });
@@ -249,7 +259,8 @@ export function readXptV5(
 
   assertRecord(input, observationHeaderIndex, OBSERVATION_HEADER);
   const dataStart = (observationHeaderIndex + 1) * RECORD_SIZE;
-  const data = input.subarray(dataStart);
+  // the observations of this member end where the next member's header record starts, on a record boundary
+  const data = input.subarray(dataStart, nextMember(input, dataStart));
   if (data.length % RECORD_SIZE !== 0) throw new BinaryFormatRangeError("SAS XPORT V5: data section is not record-aligned.", { format: "SAS XPORT V5", code: "UNALIGNED_OBSERVATION_DATA", offset: dataStart + data.length - (data.length % RECORD_SIZE), section: "observation-data" });
 
   const inferred = options.rowCount === undefined ? inferRowCount(data, rowLength, options.ambiguousRows === "fewest") : null;

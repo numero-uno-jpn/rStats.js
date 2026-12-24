@@ -1,0 +1,21 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';
+console.warn=()=>{};
+let s=9;const U=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};const R=k=>Math.floor(U()*k);const G=()=>Math.sqrt(-2*Math.log(U()+1e-12))*Math.cos(6.283185*U());
+const T=(L,f)=>{try{return f(L)}catch(e){return 'E:'+e.message.slice(0,130)}};
+const three=(lab,f)=>{const [a,b,c]=[N,M,O].map(L=>JSON.stringify(T(L,f)));console.log(lab,'\n  N',a?.slice(0,420),b===a?'':'\n  M '+b?.slice(0,300),c===a?'':'\n  O '+c?.slice(0,300))};
+const rows=Array.from({length:12},()=>{const a=G();return [10+a,20+a+.5*G(),5+G()]});const vars=[0,1,2].map(j=>rows.map(r=>[r[j]]));
+const nr=[[11,22,5],[9,19,8],[10,20,5],[12,20,1]];const nv=[0,1,2].map(j=>nr.map(r=>[r[j]]));
+const pick=r=>[r.newstats??r.newStatistics??Object.keys(r).join(),r.limits,r.statistics?.slice(0,3)];
+for(const type of ['T2.single',undefined])for(const [n,d] of [['rows',rows],['vars',vars]])for(const [m,nd] of [['rows',nr],['vars',nv],['3x3rows',nr.slice(0,3)],['3x3vars',nv.map(M=>M.slice(0,3))]])three(`mqcc ${type} data ${n} new ${m}`,L=>pick(L.mqcc(d,{type,newdata:nd})));
+const V=[0,1].map(j=>Array.from({length:10},()=>Array.from({length:4},()=>j*10+G())));const V2=[0,1].map(j=>Array.from({length:3},()=>Array.from({length:4},()=>j*10+G())));
+three('T2',L=>pick(L.mqcc(V,{type:'T2',newdata:V2})));three('T2 n5',L=>pick(L.mqcc(V,{type:'T2',newdata:V2.map(M=>M.map(r=>[...r,1]))})));
+three('T2 rows in newdata',L=>pick(L.mqcc(V,{type:'T2',newdata:[[1,2],[2,3]]})));
+console.log('=========');
+for(const [n,d] of [['rows',rows],['vars',vars]])for(const [m,nd] of [['rows',nr],['vars',nv],['3x3rows',nr.slice(0,3)],['3x3vars',nv.map(M=>M.slice(0,3))],['2vars',nv.slice(0,2)],['1obs vars',nv.map(M=>M.slice(0,1))],['ragged',[nv[0],nv[1],nv[2].slice(1)]]])console.log(n,m,...[N,M,O].map(L=>JSON.stringify(T(L,L=>{const r=L.mqcc(d,{type:'T2.single',newdata:nd});return [r.newstatistics,r.violations]}))).map((v,i,a)=>i&&v===a[0]?'=':v?.slice(0,200)));
+// fromRows and pivots
+three('fromRows blank',L=>L.fromRows([{a:1,b:'x',c:true,d:''},{a:'',b:'',c:'',d:null},{a:null,b:'z',c:false,d:''},{b:null}]));
+three('fromRows a mix',L=>L.fromRows([{a:1},{a:'x'},{a:''}]));three('fromRows num+bool',L=>L.fromRows([{a:1},{a:true},{a:''}]));three('fromRows date',L=>L.fromRows([{a:new Date(0)}]));three('NaN',L=>L.fromRows([{a:NaN},{a:''},{a:1}]).a.map(String));three('blank after text',L=>L.fromRows([{a:''},{a:'x'}]));three('only blank',L=>L.fromRows([{a:''},{a:null}]));three('blank+NaN',L=>L.fromRows([{a:''},{a:NaN}]).a.map(String));
+const W={id:[1,2,''],t1:[5,'',7],t2:['',2,3],k:['a','','c'],b:[true,'',false]};
+three('longer',L=>L.pivotLonger(W,{cols:['t1','t2'],namesTo:'t',valuesTo:'v'}));three('longer dropNa',L=>L.pivotLonger(W,{cols:['t1','t2'],valuesDropNa:true}));three('longer text',L=>L.pivotLonger({id:[1,2],a:['x',''],b:['','y']},{cols:['a','b'],valuesDropNa:true}));three('longer bool',L=>L.pivotLonger(W,{cols:['b']}));three('longer mix num/text',L=>L.pivotLonger(W,{cols:['t1','k']}));three('num & all blank',L=>L.pivotLonger({id:[1,2],a:[1,2],b:['','']},{cols:['a','b']}));three('num&null',L=>L.pivotLonger({id:[1,2],a:[1,2],b:[null,null]},{cols:['a','b']}));
+const Lg={id:[1,1,2,2,''],n:['a','b','a','b','a'],v:[1,'',3,4,5]};three('wider',L=>L.pivotWider(Lg,{namesFrom:'n',valuesFrom:'v'}));three('wider fill',L=>L.pivotWider({id:[1,1,2],n:['a','b','a'],v:[1,'',3]},{namesFrom:'n',valuesFrom:'v',valuesFill:0}));three('wider numnames',L=>L.pivotWider({id:[1,1,1],n:[1,2,''],v:[1,5,3]},{namesFrom:'n',valuesFrom:'v'}));three('wider text blank name',L=>L.pivotWider({id:[1,1,1],n:['p','q',''],v:[1,5,3]},{namesFrom:'n',valuesFrom:'v'}));three('f64',L=>L.pivotLonger({id:[1,2],a:new Float64Array([1,2]),b:[1,'']},{cols:['a','b']}));three('dates',L=>L.pivotLonger({id:[1,2],a:['2020-01-01',''],b:['','2021-01-01']},{cols:['a','b']}));three('levels',L=>{const d={id:[1,2,3],g:['','x','']};return L.pivotWider({...d,v:[1,2,3]},{namesFrom:'g',valuesFrom:'v'})});
+three('DateObj',L=>L.pivotLonger({id:[1,2],a:[new Date(0),''],b:['',new Date(1)]},{cols:['a','b']}));

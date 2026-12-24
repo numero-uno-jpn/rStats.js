@@ -45,7 +45,8 @@ describe("review 42", () => {
         const r = aovEz(data(scale, 0, sd), { id: "id", dv: "y", within: "cond" });
         const [w, p] = r.sphericity!.table[0]!;
         expect(w).toBeCloseTo(0.615120093157913, 9);
-        expect(p).toBeCloseTo(0.878972063493243, 9);
+        // (afex: 0.878972063493243, with 3 times the number of measurements in the third term of the expansion; 1.49.2)
+        expect(p).toBeCloseTo(0.8788724688642415, 9);
         const [gg, , hf] = r.corrections!.table[0]!;
         expect(gg).toBeCloseTo(0.739057849092167, 9);
         expect(hf).toBeCloseTo(1.35390420203854, 9);

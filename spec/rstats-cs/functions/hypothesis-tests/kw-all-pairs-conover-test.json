@@ -288,7 +288,7 @@
         "id": "alternative",
         "type": "alternative-hypothesis",
         "tsType": "Alternative",
-        "description": "The alternative of the many-to-one tests added in 1.28.0.",
+        "description": "The alternative of a many-to-one test; dunnettTest, kwManyOneDunnTest and manyOneUTest give it only for a one-sided one.",
         "required": false,
         "provenance": {
           "description": "tsdoc",

@@ -1,0 +1,1 @@
+import {N} from "./h.mjs";const f=N.lmer("y~x+(x|g)",{y:[1,2,3,5,4,7,8,8,2,1,4,3.5],x:[1,2,3,4,1,2,3,4,1,2,3,4],g:"aaaabbbbcccc".split("")});console.log(Object.keys(f),f.varCorr,f.ranef[0],f.coefTable);const s=N.lmerSummary(f);console.log(s);console.log(N.lmerAnova(f));

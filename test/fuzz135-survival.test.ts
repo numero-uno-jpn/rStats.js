@@ -6,8 +6,8 @@ import { writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { coxph, coxZph, survdiff, survfit, survfitCoxph, survreg, survregPredict, survregResiduals } from "../src/entries/tests.js";
 import type { DataFrame } from "../src/models/modelFrame.js";
-import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
-import type { Fields } from "./helpers/degenerate.js";
+import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { compareCall, type Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz135-survival";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -162,10 +162,17 @@ const nonInteger = (c: FuzzCase): boolean => c.input.weights === true && nums(co
 
 const UNBOUNDED = "D0987, D0657: the likelihood has no maximum (an event alone, or a factor level or a stratum without events): both stop where their iterations do, so the estimates and what derives from them differ";
 const NOT_CONVERGED = "D0485: R's fit did not converge (\"Ran out of iterations\" or \"coefficient may be infinite\", a likelihood without a maximum): the iterations of R and rStats.js agree to 1e-12 for the first steps and part where the information becomes singular as the coefficients run off (experiments/check135-survival-probe2.R), so the coefficients and all that derives from them are where each stopped";
+/** R's record without the standard error of the restricted mean: everything else of the case agrees with R */
+const onlySeRmean = (c: FuzzCase): boolean => {
+  const { "se.rmean": _, ...value } = c.r.value as Record<string, unknown>;
+  return compareCall({ ...c.r, value }, () => CALLS.survfit!.call(c.input, camelOptions(c.opts))).length === 0;
+};
 const KNOWN: KnownFuzz[] = [
+  { fn: "survfit", when: (c) => c.r.error === undefined && c.opts.robust !== false && (c.opts.robust === true || nonInteger(c) || c.input.id === true) && onlySeRmean(c), reason: "1.49.2: se(rmean) of a robust curve: R's stays Greenwood's with the case weights as counts, rStats.js gives the infinitesimal jackknife (test/helpers/survfitJackknife.ts)" },
   // survfit
   // (1.48.0: ties = "exact" is supported; R's own calls with weights, robust or cluster, or ones it fails on, differ: D1582)
   { fn: "coxph", when: (c) => c.opts.ties === "exact" && (c.input.weights === true || c.opts.robust !== undefined || c.input.cluster !== undefined || rError(/\$ operator is invalid/)(c)), reason: "D1582: ties = \"exact\" with case weights, robust or a cluster: rStats.js stops as R's coxexact.fit does for case weights and for the robust variance's dfbeta residuals; in the random cases R gave a value in some (not reproduced by hand: experiments/w148/b4/log.md)" },
+  { fn: "survfit", when: (c) => c.opts.ctype === 2 && c.opts.stype !== 2 && c.opts.robust !== false && (c.opts.robust === true || nonInteger(c) || c.input.id === true), reason: "D0633 (1.49.2): robust variance with ctype 2 and stype 1: R multiplies the survival-scale standard error by the survival once more; rStats.js gives the infinitesimal jackknife's (test/fix1492-surv2-survfit.test.ts)" },
   { fn: "survfit", when: (c) => nonInteger(c) && c.opts.stype === 2, reason: "D0628: non-integer weights with stype 2 (robust variance) are not supported (an error); R gives a value" },
   { fn: "survfit", when: rError(/Truncation point/), reason: "D0630: a numeric rmean before the first time: R stops, rStats.js gives the area (survival 1 there)" },
   // survdiff

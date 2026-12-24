@@ -309,6 +309,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-regression-nls.test.ts",
       "test/nls.test.ts",
       "test/regression1443.test.ts"

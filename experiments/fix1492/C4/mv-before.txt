@@ -1,0 +1,19 @@
+     × null and the empty string are missing values, not 0
+     × dpih with an interquartile range of 0 is KernSmooth's error
+     × leaves infinite values out, as classInt
+     × equal classes of a range beyond the largest number
+     × fixed uses the breaks given
+     × a negative iqrMult is an error
+     × a sample with fewer values than classes is an error
+     × CV with an unused declared class: one column per class of the rows
+     × ldaPredict takes new data as named columns
+     × a row without a class is reported as left out
+     × the default tol of 1e-4 applies, as MASS (R: variable 2 appears to be constant within groups)
+     × takes a square matrix
+     × has finite centres, sums of squares and BIC
+     × all weights 0 is an error
+     × warns of a predictor missing from a matrix, as from a data frame
+     × refuses columns or rows of unequal length
+     × caCoord without dim gives the dimensions ca kept
+     × dist takes typed arrays
+      Tests  18 failed (18)

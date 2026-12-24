@@ -9,9 +9,11 @@
 // drop.unused.levels = TRUE, used by lm and aov); it does not apply to boolean columns. Functions that group rows by
 // a variable use the levels present (`presentLevels`).
 
+import { naLabels } from "../internal/missing.js";
+import { float64Column } from "../internal/typed.js";
 import type { Sample } from "../htest/types.js";
 import { currentUsage } from "../internal/dataUsage.js";
-import { levelKey, type LevelValue } from "../internal/levels.js";
+import { emptyIsMissingIn, levelKey, type LevelValue } from "../internal/levels.js";
 
 /**
  * A data frame: an object of columns of equal length. `null` (and `NaN` in a numeric column) is a missing value.
@@ -108,7 +110,9 @@ function convert(
     }
     if (i === raw.length) return { v: { kind: "numeric", values }, missing };
   }
-  const vals = Array.from(col as ArrayLike<number | string | boolean | null | undefined>);
+  let vals = Array.from(col as ArrayLike<number | string | boolean | null | undefined>);
+  // ("" among numbers is a missing value, 1.49.2, with or without levels; in a column of strings it stays a level)
+  if (vals.includes("")) vals = naLabels(vals);
   // a missing value is null, NaN or undefined in a column of any kind (as the formula's own columns,
   // src/models/formulaExpr.ts; a NaN or undefined in a string column threw "mixes string and number values", 1.43.0)
   const isMissing = (x: unknown): boolean => x === null || x === undefined || (typeof x === "number" && Number.isNaN(x));
@@ -123,13 +127,13 @@ function convert(
   // the text of a value as R's as.character writes it (shared with the levels of the array forms, internal/levels.ts);
   // with levels given an empty string is missing too (the user's decision (a)-1; R keeps "" as a value, so the row of
   // an "" not among the levels is dropped as in R, but "" cannot be listed)
-  const str = (x: number | string | boolean | null | undefined): string | null => levelKey(x, levels !== undefined) ?? null;
+  const str = (x: number | string | boolean | null | undefined): string | null => levelKey(x, emptyIsMissingIn(levels)) ?? null;
   const labels = vals.map(str);
   let lev: string[];
   if (levels !== undefined) {
     if (!Array.isArray(levels)) throw new TypeError(`levels of '${name}' must be an array`);
     lev = Array.from(levels, (l) => {
-      const t = levelKey(l);
+      const t = levelKey(l, emptyIsMissingIn(levels));
       if (t === undefined) throw new TypeError(`levels of '${name}' must be numbers, strings or booleans`);
       if (t === null) throw new RangeError(`levels of '${name}' cannot contain a missing value (null, NaN or the empty string "")`);
       return t;
@@ -184,14 +188,15 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
     if (isMatrix(v)) return Float64Array.from(matrices[v]!.cols[0] ?? []);
     const c = Object.prototype.hasOwnProperty.call(data, v) ? data[v] : undefined;
     if (c === undefined) throw new RangeError(`object '${v}' not found`);
-    if (!Array.isArray(c) && !(c instanceof Float64Array)) throw new TypeError(`column '${v}' must be an array`);
-    return c;
+    const column = float64Column(c);
+    if (!Array.isArray(column) && !(column instanceof Float64Array)) throw new TypeError(`column '${v}' must be an array`);
+    return column;
   });
   let w: Raw | undefined;
   if (typeof options.weights === "string") {
     const c = Object.prototype.hasOwnProperty.call(data, options.weights) ? data[options.weights] : undefined;
     if (c === undefined) throw new RangeError(`object '${options.weights}' not found`);
-    w = c;
+    w = float64Column(c);
   } else if (options.weights !== undefined) w = Array.from(options.weights);
   const n = cols.length > 0 ? cols[0]!.length : (w?.length ?? Object.values(data)[0]?.length ?? 0);
   names.forEach((v, i) => {
@@ -214,7 +219,8 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
   if (w !== undefined) {
     weights = Array.from(w as ArrayLike<unknown>, (x) => {
       // undefined is missing, as in a column of the data (experiments/debug144-log.md M8)
-      if (x === null || x === undefined) return NaN;
+      // ("" is missing too, as among the numbers of a column)
+      if (x === null || x === undefined || x === "") return NaN;
       if (typeof x !== "number") throw new TypeError("the weights must be numeric");
       return x;
     });

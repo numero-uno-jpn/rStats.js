@@ -1,0 +1,200 @@
+[
+ {
+  "item": "htest2.H5",
+  "severity": "medium",
+  "area": "htest",
+  "en": "shirleyWilliamsTest: the two-sided permutation p-value differed between x and -x"
+ },
+ {
+  "item": "htest6.H7",
+  "severity": "medium",
+  "area": "htest",
+  "en": "poissonTest: the expected first count was wrong for a ratio r other than 1"
+ },
+ {
+  "item": "htest5.H5-1",
+  "severity": "high",
+  "area": "htest",
+  "en": "mcreg: slopes of -1 up to rounding changed the Passing-Bablok slope and interval"
+ },
+ {
+  "item": "htest5.H5-2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "mcreg: ties up to rounding changed the standard errors of TS and PBequi"
+ },
+ {
+  "item": "htest5.H5-3",
+  "severity": "low",
+  "area": "htest",
+  "en": "mcreg: points on the line were put on one side by rounding in the cusum test"
+ },
+ {
+  "item": "htest5.H5-4",
+  "severity": "medium",
+  "area": "htest",
+  "en": "ICC: missing ratings could give a local minimum of the criterion"
+ },
+ {
+  "item": "htest5.H5-6",
+  "severity": "medium",
+  "area": "htest",
+  "en": "fitted Weibull density: wrong far from the origin"
+ },
+ {
+  "item": "htest5.H5-7",
+  "severity": "low",
+  "area": "htest",
+  "en": "cohensD: paired differences equal to mu up to rounding were not recognised"
+ },
+ {
+  "item": "htest5.H5-9",
+  "severity": "low",
+  "area": "htest",
+  "en": "grubbsTest: the end tested at a tie depended on the unit"
+ },
+ {
+  "item": "htest5.H5-10",
+  "severity": "low",
+  "area": "htest",
+  "en": "kappa2: z from rounding noise with a constant rater"
+ },
+ {
+  "item": "htest5.H5-11",
+  "severity": "low",
+  "area": "htest",
+  "en": "icc: NaN bounds and p-value for perfect agreement"
+ },
+ {
+  "item": "htest5.H5-12",
+  "severity": "low",
+  "area": "htest",
+  "en": "mcreg: the interval of very few points was reported undefined"
+ },
+ {
+  "item": "htest5.H5-13",
+  "severity": "low",
+  "area": "htest",
+  "en": "ICC: the limit of no residual variation was missed"
+ },
+ {
+  "item": "descriptive.D1",
+  "severity": "high",
+  "area": "descriptive",
+  "en": "factanal: promax regression scores left out the factors' correlations"
+ },
+ {
+  "item": "descriptive.D2",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "paretoChart: an empty string in the named form was joined to the total"
+ },
+ {
+  "item": "descriptive.D3",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "xtabs: an empty string among the weights was summed as 0"
+ },
+ {
+  "item": "descriptive.D4",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "factanal: scores truncated for integer typed-array rows"
+ },
+ {
+  "item": "descriptive.D5",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "shewhartRules, qcc: a point on the center was put on one side by rounding"
+ },
+ {
+  "item": "descriptive.D6",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "processCapability: Cpm's interval too wide away from the target"
+ },
+ {
+  "item": "descriptive.D7",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "quantile types 1 and 2: the next value where n p is whole up to rounding"
+ },
+ {
+  "item": "descriptive.D8",
+  "severity": "medium",
+  "area": "descriptive",
+  "en": "boxplotStats: a value on the fence was an outlier or not by rounding"
+ },
+ {
+  "item": "descriptive.D9",
+  "severity": "low",
+  "area": "descriptive",
+  "en": "cut: a value on a computed break changed its interval with the unit"
+ },
+ {
+  "item": "descriptive.D12",
+  "severity": "low",
+  "area": "descriptive",
+  "en": "mean: trim 0.29 of 100 values trimmed 28"
+ },
+ {
+  "item": "descriptive.D13",
+  "severity": "low",
+  "area": "descriptive",
+  "en": "qcc: newdata with typed-array rows was an error"
+ },
+ {
+  "item": "descriptive.D15",
+  "severity": "low",
+  "area": "descriptive",
+  "en": "cusum, ewma: no warning where a missing value ends the chart"
+ },
+ {
+  "item": "htest4.H1",
+  "severity": "medium",
+  "area": "htest",
+  "en": "powerCT, ssizeCT: error when every control of the pilot has the event"
+ },
+ {
+  "item": "htest4.H2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "powerCT, ssizeCT: hazards above 1 for RR above 1"
+ },
+ {
+  "item": "htest4.H3",
+  "severity": "medium",
+  "area": "htest",
+  "en": "powerAnovaTest, powerTTest: useless roots for variances and differences in small units"
+ },
+ {
+  "item": "htest4.H4",
+  "severity": "low",
+  "area": "htest",
+  "en": "epi functions: a whole group size was rounded up"
+ },
+ {
+  "item": "htest4.H5",
+  "severity": "medium",
+  "area": "htest",
+  "en": "powerStratify, ssizeStratify: the entry period was documented wrongly"
+ },
+ {
+  "item": "htest4.H6",
+  "severity": "low",
+  "area": "htest",
+  "en": "powerStratify, ssizeStratify: gVec was not checked to sum to 1"
+ },
+ {
+  "item": "htest4.H7",
+  "severity": "low",
+  "area": "htest",
+  "en": "epi functions: a true difference on the margin in decimals gave an error or 1e33"
+ },
+ {
+  "item": "htest4.H9",
+  "severity": "low",
+  "area": "htest",
+  "en": "pwrT2nTest: sizes given as strings were joined"
+ }
+]

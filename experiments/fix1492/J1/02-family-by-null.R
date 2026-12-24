@@ -1,0 +1,16 @@
+suppressMessages(library(emmeans))
+n <- 48
+d <- data.frame(A = factor(paste0("a", (0:(n-1)) %% 3 + 1)), B = factor(ifelse(floor((0:(n-1)) / 3) %% 2 == 1, "v", "u")))
+d$y <- 5 + ((0:(n-1)) %% 3) * 0.3 + ((0:(n-1)) * 13) %% 7 / 4
+e <- pairs(emmeans(lm(y ~ A * B, d), ~ A | B))
+print(summary(e))
+print(summary(e, by = NULL))
+print(summary(e, by = NULL, adjust = "tukey"))
+print(confint(e, by = NULL))
+cat("=== by contrast\n"); print(summary(e, by = "contrast"))
+emm <- emmeans(lm(y ~ A * B, d), ~ A | B)
+cat("=== means, tukey, by NULL\n"); print(summary(emm, by = NULL, adjust = "tukey", infer = c(TRUE, TRUE)))
+cat("=== one by group only\n"); print(summary(pairs(emmeans(lm(y ~ A * B, d), ~ A | B, at = list(B = "u"))), by = NULL))
+cat("=== trt.vs.ctrl tukey\n"); print(summary(contrast(emm, "trt.vs.ctrl"), by = NULL, adjust = "tukey"))
+cat("=== pairs without by, split by contrast\n"); print(summary(pairs(emmeans(lm(y ~ A * B, d), ~ A)), by = "contrast"))
+cat("=== mvt by NULL\n"); set.seed(1); print(summary(e, by = NULL, adjust = "mvt"))

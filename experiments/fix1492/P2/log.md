@@ -1,0 +1,13 @@
+# P2: review4 linear, L1 to L7
+- L1 fixed: every call with a spread argument listed from the syntax trees (rolldown's parser); those that grow with rows, groups, pairs or a result's strings replaced (internal/extremes: maxOf, minOf, pushAll). Left: hypot, warnings, coefficient or parameter counts, survreg's coefficient splices (dense p x p), mixedBoot, coxme columns, scaled pow, fixed small lists.
+- L2 fixed: fittedLevelsOf wherever a fit's levels go back into design(); the five "new level" checks are one (checkNewLevels, labels by levelText: a number 0.1+0.2 is now found against "0.3" in polr, multinom, betareg, gee too).
+- L3 fixed: modelFrame and formulaExpr through naLabels, with or without levels. Also naiveBayes. manova and betareg, tobit, rlm have no levels option.
+- L4 fixed: aovEz; also loglm and btm (both tests failed before).
+- L5 fixed (glm). Left: geeglm and polr ask for newoffset / an offset() term after an offset option of zeros, as in 1.49.1; their text does not say "other than 0".
+- L6 fixed: internal/missing matrixRows, used for x, y and newdata of lm and glm. Left: other functions that judge matrix-ness by the first row (cov, moments, kmeans, dist, svyglm, linalg), not looked at.
+- L7 fixed: in labels, only a number or boolean (not NaN) makes "" missing. An array of only "" and missing values keeps "". Numeric arguments unchanged: mean([null, "", 2]) still leaves both out.
+- clm.ts: one line (combos splice). emmOrdinal.ts: fittedLevelsOf in three design() calls and the import. clmm.ts, emmGrid.ts: not touched.
+- Tests: test/fix1492-p2-blank.test.ts and fix1492-p2-long.test.ts; before the fixes: blank 32 of 95 then 3 of 97 (aovEz), 2 of 99 (loglm, btm); naiveBayes seen failing by a probe; L1 by the review's own calls (drop1 RangeError). L5 and L6 cases were not run against the old code (review4/linear/repro.mjs has them).
+- loess: a fit of 200000 rows does not fit in memory, so its line is not tested; the spread is in centredFit.
+- A first long test ran out of memory (loess); removed.
+- vitest --changed=HEAD: 1315 files, 16588 passed, 35 skipped, 1 failed (test/unknownOptions: added imports stood inside the generated block of option-keys.mjs); moved out, then that file, the p2 tests and apiReference: 116 passed. typecheck, spec:validate, na-normalize --check pass; option-keys --dry-run: 0 changed files (the script has no --check).

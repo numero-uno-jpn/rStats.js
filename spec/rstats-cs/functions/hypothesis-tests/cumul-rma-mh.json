@@ -467,6 +467,9 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-meta-faults.test.ts",
+      "test/fix1492-meta-refits.test.ts",
+      "test/missingKeys149.test.ts",
       "test/w148b6.test.ts"
     ],
     "fixtures": [

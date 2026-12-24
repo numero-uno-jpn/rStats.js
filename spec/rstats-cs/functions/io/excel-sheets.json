@@ -45,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them.\nEquivalent to `readxl::excel_sheets()` in R.",
+    "summary": "The names of the sheets of an Excel workbook (`.xlsx`), in order, as readxl's `excel_sheets` gives them (chart sheets\nincluded, which {@link readXlsx} cannot read: they have no cells).\nEquivalent to `readxl::excel_sheets()` in R.",
     "details": [
       "The argument is the byte content of an .xlsx workbook, not a file path.",
       "The result is an array of sheet names in the order the sheets appear in the workbook.",
@@ -126,6 +126,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-io.test.ts",
       "test/fuzz1351-io-readxl.test.ts",
       "test/io/demoSamples.test.ts",
       "test/io/io136.test.ts",

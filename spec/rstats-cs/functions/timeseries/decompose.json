@@ -78,7 +78,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"additive\" | \"multiplicative\"",
-                "default": "additive",
                 "description": "Decomposition type: additive (default) or multiplicative.",
                 "acceptedValues": [
                   "additive",
@@ -91,7 +90,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

@@ -1,0 +1,8 @@
+import {makeCase} from "../../../../../../../rstats-fuzz/src/cases.mjs";import * as N from "../../../../../../../rstats-fuzz/lib/now.mjs"; N.setWarningHandler?.(()=>{});
+let done=0;for(let s=1;s<=5000&&done<26;s++){const c=makeCase("arima",s),a=c.args,y=c.frames.d.y;if(a.method==="CSS"||a.includeMean!==false||a.order.join()!=="1,0,1"||a.seasonal||y.some(v=>v===null))continue;let r;try{r=N.arima(y,{order:a.order,method:"ML",includeMean:false})}catch(e){console.log(s,e.message);continue}done++;
+ const n=y.length;
+ // exact ARMA(1,1) likelihood in delta = 1 - phi: y1 ~ N(0, g0), e1 | y1 normal, then u_t = y_t - phi y_{t-1} = e_t + th e_{t-1}; sigma2 profiled out
+ const L=(d,th)=>{const phi=1-d,g=(1+2*phi*th+th*th)/(d*(2-d));let q=y[0]**2/g,ld=Math.log(g),m=y[0]/g,p=1-1/g;for(let t=1;t<n;t++){const u=(y[t]-y[t-1])+d*y[t-1],v=u-th*m,F=1+th*th*p;q+=v*v/F;ld+=Math.log(F);const k=1/F;m=k*v;p=1-k;}return -n/2*(Math.log(2*Math.PI*q/n)+1)-ld/2};
+ let best=[-Infinity];for(let k=-16;k<0.28;k+=.05)for(let t=-1;t<=1.0001;t+=.02){const v=L(10**k,t);if(v>best[0])best=[v,k,t]}
+ let h=.05,w=.02;for(let i=0;i<60;i++){let b=best;for(const x of [-h,0,h])for(const z of [-w,0,w]){const t=Math.max(-1,Math.min(1,best[2]+z)),v=L(10**(best[1]+x),t);if(v>b[0])b=[v,best[1]+x,t]}if(b===best){h/=2;w/=2}best=b}
+ const gap=best[0]-r.loglik;console.log(s,a.method,"y1",y[0],"exact max",best[0].toFixed(4),"delta",(10**best[1]).toExponential(2),"th",best[2].toFixed(4),"| now",r.loglik.toFixed(4),(1-r.coef[0]).toExponential(2),r.coef[1].toFixed(4),"exact at it",L(1-r.coef[0],r.coef[1]).toFixed(4),Math.abs(gap)>.01?"<<<<":"",r.warnings.length?"warned":"")}

@@ -1,0 +1,1 @@
+import * as N from '../lib/new.mjs';const f=N.rma([.1,.3,.2,.5,.4],[.02,.03,.02,.05,.03],{mods:[1,2,3,4,5]});console.log(Object.keys(f)+'',JSON.stringify(f).slice(0,900));for(const n of ['metaSubgroup','trimfill','metacum','metainf','netmeta','metagen','metabin','predictRma','robustRma','leave1out','cumul'])console.log(n,typeof N[n],(''+N[n]).slice(0,110).replace(/\n/g,' '))

@@ -10,7 +10,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { checkOptions } from "../internal/checkOptions.js";
 import { nestedColumns } from "./estimable.js";
 import { reported, Warnings } from "../internal/warnings.js";
-import { checkLmerOptions, lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
+import { checkLmerOptions, lmerInternals, logicalOption, mlRefit, type LmerResult } from "./lmer.js";
 import { fixedEffectsDescription, lmerHypotheses, type HypothesisType, type LmerHypotheses } from "./lmerHypotheses.js";
 import { ddfOption, fTestOf, krFTest, lmerKenwardRoger, lmerSatterthwaite, type LmerFRow, type LmerSatterthwaite } from "./lmerTest.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -119,10 +119,14 @@ const TYPES: Record<string, LmerAnovaType> = { I: "I", II: "II", III: "III", 1: 
 /** The hypotheses of a fit's ANOVA table of the given type (internal; the test uses them at other points too) */
 export function anovaHypotheses(fit: LmerResult, type: HypothesisType): { hypotheses: LmerHypotheses; termLabels: string[] } {
   // the hypotheses from the data as it was at the fit (the data object may have changed since)
-  const { structure, snapshot: data, options } = lmerInternals(fit);
+  const { structure, snapshot: data, options, weights } = lmerInternals(fit);
   const descOptions: Parameters<typeof fixedEffectsDescription>[2] = {};
   if (options.contrasts !== undefined) descOptions.contrasts = options.contrasts;
   if (options.levels !== undefined) descOptions.levels = options.levels;
+  // Only the rows in the fit count in the hypotheses: not those of weight 0, nor those left out for a missing weight or
+  // offset, which the description (made from the formula's variables) would still take (1.49.2, K7)
+  const counted = weights?.some((w) => w === 0) ? fit.rows.filter((_, i) => weights[i]! > 0) : fit.rows;
+  if (counted.length < (Object.values(data)[0]?.length ?? 0)) descOptions.counted = new Set(counted);
   const desc = fixedEffectsDescription(fit.formula, data, descOptions);
   if (desc.colNames.length !== structure.xColNames.length || desc.colNames.some((c, j) => c !== structure.xColNames[j])) {
     throw new Error("lmerAnova: the columns of the hypotheses differ from the fit's fixed effects");
@@ -197,7 +201,7 @@ function anovaOfFit(fit: LmerResult, options: LmerAnovaOptions): LmerAnovaTable 
 }
 
 /** Whether two copies of a data frame hold the same columns and values (NaN equal to NaN) */
-function sameFrame(a: DataFrame, b: DataFrame): boolean {
+export function sameFrame(a: DataFrame, b: DataFrame): boolean {
   const keys = Object.keys(a);
   if (keys.length !== Object.keys(b).length) return false;
   return keys.every((k) => {
@@ -250,7 +254,7 @@ export function comparedLmer(fit: LmerResult): ComparedModel {
     df: fit.df,
     logLik: fit.logLik,
     reml: fit.REML,
-    refitLogLik: () => lmerWithCriterion(fit.formula, snapshot, { ...internals.options, REML: false }, internals.criterion).logLik,
+    refitLogLik: () => mlRefit("the likelihood ratio test", fit).logLik,
     mixed: { data, snapshot, rows: fit.rows, response: lhs.replace(/\s+/g, "") },
     // (the left-hand side of lmer's formula is a column name)
     response: () => fit.rows.map((i) => Number(snapshot[lhs.trim()]?.[i] ?? NaN)),

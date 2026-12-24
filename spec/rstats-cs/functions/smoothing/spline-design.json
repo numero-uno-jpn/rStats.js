@@ -692,6 +692,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-smooth.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-smoothing-splines.test.ts",
       "test/rest133splines.test.ts"
     ],

@@ -1,0 +1,22 @@
+> x <- c(11, 23); T <- c(800, 3011); r <- 2
+> t <- poisson.test(x, T, r = r)
+> t$parameter
+expected count1 
+       7.974201 
+> b <- binom.test(x[1], sum(x), p = r * T[1] / (r * T[1] + T[2]))
+> c(poisson.test = t$p.value, binom.test = b$p.value)
+poisson.test   binom.test 
+   0.8583869    0.8583869 
+> sum(x) * b$null.value
+probability of success 
+              11.79787 
+> s <- poisson.test(rev(x), rev(T), r = 1 / r)
+> c(p1 = t$p.value, p2 = s$p.value)
+       p1        p2 
+0.8583869 0.8583869 
+> c(t$parameter, s$parameter, sum = unname(t$parameter + s$parameter), total = sum(x))
+expected count1 expected count1             sum           total 
+       7.974201       15.006450       22.980651       34.000000 
+> R.version.string
+[1] "R Under development (unstable) (2026-12-19 r91121)"
+> 

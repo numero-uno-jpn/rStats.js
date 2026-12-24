@@ -164,6 +164,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-r4-rmamv.test.ts",
+      "test/fix1492-review-format.test.ts",
       "test/format-w147.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
@@ -176,6 +178,7 @@
       "test/formatDataUsage146.test.ts",
       "test/formatDictionaries.test.ts",
       "test/formatLocales.test.ts",
+      "test/formatTerms.test.ts",
       "test/formatWarnings.test.ts",
       "test/guide12.test.ts",
       "test/guide14.test.ts",

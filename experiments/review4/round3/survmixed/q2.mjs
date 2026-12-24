@@ -1,0 +1,2 @@
+import {N} from './lib.mjs';const d={y:[1,2,3.5,4,6,5,7,9,8],x:[1,2,3,4,5,6,7,8,9],f:['a','b','c','a','b','c','a','b','c'],g:['a','a','b','b','c','c','d','d','d']};
+const f=N.lmer('y~x+f+(1|g)',d);const e=N.emmeans(f,'f');console.log(JSON.stringify(e).slice(0,600));console.log(JSON.stringify(N.emmSummary(e)).slice(0,600));console.log(N.lmerAnova.length,JSON.stringify(N.lmerPredict(f,{newdata:{x:[1],f:['a'],g:['a']}})))

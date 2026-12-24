@@ -705,6 +705,10 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
+      "test/fix1492-desc-qcc.test.ts",
+      "test/fix1492-p7-descriptive.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/qcc.test.ts",
       "test/qccbt118Edge.test.ts"

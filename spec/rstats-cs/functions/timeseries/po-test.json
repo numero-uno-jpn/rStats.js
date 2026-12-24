@@ -196,6 +196,20 @@
         }
       },
       {
+        "id": "alternative",
+        "type": "string",
+        "tsType": "\"explosive\" | \"greater\" | \"less\"",
+        "description": "The alternative, when one other than the default was asked (\"explosive\"; \"less\" or \"greater\" of runsTest).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",

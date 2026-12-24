@@ -925,9 +925,9 @@
     "ja": "生成する乱数の数。"
   },
   "rpareto#@param options": {
-    "hash": "fee957eb4785",
-    "en": "Positive scale `a` and shape `b`.",
-    "ja": "正の尺度パラメータ `a` と形状パラメータ `b`。"
+    "hash": "abe4ca87bcf0",
+    "en": "Positive shape `a` and scale `b` (the lower end of the support).",
+    "ja": "正の形状パラメータ `a` と尺度パラメータ `b` (台の下限) です。"
   },
   "rpareto#summary": {
     "hash": "20fd0c0adef2",

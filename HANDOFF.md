@@ -5,7 +5,25 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.49.0 と rstats-ui 0.5.0 を公開 (2026-12-23、セッション 94)
+## 今の状態: 1.49.2 は公開の準備 (2026-12-24)
+- **先に読む: [briefs/debug/release-1.49.2.ja.md](briefs/debug/release-1.49.2.ja.md)** (決定、伝えること、残り)。
+- 直し・独立レビュー (重大 0)・決定 10 件・記録 (差異 D1632〜D1702、RV282〜RV454)・7 言語の訳・信頼性のページの作り直し・ICC と confintGlmer の後の 3 つの点検 (experiments/fix1492/R12/log.md の末尾) は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、GitHub にも push 済み (04739f776 まで。その後は文書だけ)。
+- **CI は 04739f776 で全部緑** (run 51542647158: Node 22・24 とも 18,673 件、browser)。`gh workflow run ci.yml --ref <ブランチ> -f full=true` で流す (`full` を付けないと軽い試験だけ)。
+- 残り: ユーザーの公開の了承 → 公開用の 1 コミット (親 = origin/main 2e4a0c71e、CHANGELOG の日付を入れる) → main の CI → タグ → npm の承認 (ユーザー) → 公開後の確認。push・タグ・npm は毎回ユーザーに確認。
+- worktree fix1492・fix1492b・fix1492d・fix1492f と手元のブランチは公開の後に片づける (ユーザーに聞いてから)。
+
+## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
+
+**1.49.1 を 2026-12-23 に公開** (main 2e4a0c71e、CI run 51207517082 緑、タグ v1.49.1、Release run 51214449605、npm 承認済み (staged a819068f))。
+速さだけの版で、結果は 1.49.0 と約 59 万件の比較でビット単位で同じ (Mac と Linux)。公開後の確認: npm の latest 1.49.1、jsDelivr の入口 19 と 409 ファイル
+すべて 200、API 英日 v1.49.1、公開中のデモはエラー 0、「R と比べる」532 例すべて pass。提案の Issue (claude-code-work #2〜#11) は結果を書いて閉じた。
+記録 experiments/dup1491-log.md、作業ブランチ dev/dup-1.49.1 (公開の木と同じなのは 8e32db719。archive のタグはこれに付ける)。
+
+**1.49.2 を作業中:** 独立レビューで見つかった誤りの直し。計画と進み具合は briefs/debug/plan-1.49.2.ja.md (7 節 = 切り口を変えた読み直し、8 節 = 塊 C の分け方)、
+報告は experiments/review2/、エージェントの決まりは briefs/debug/fix-1492-rules.md、記録は experiments/fix1492/<塊>/。
+ブランチ: dev/fix-1.49.2 (A・C)、dev/fix-1.49.2-b (B)、dev/fix-1.49.2-d (D)。すべて手元だけ。
+
+## 前の状態: 1.49.0 と rstats-ui 0.5.0 を公開 (2026-12-23、セッション 94)
 
 **1.49.0 を 2026-12-23 に公開** (main cbda88bab、CI run 51153079126 緑、タグ v1.49.0、Release run 51160971886、npm 承認済み (staged 3a69b2dc))。
 公開後の確認: npm の latest 1.49.0、jsDelivr の入口 19 と 406 ファイルすべて 200、Pages の API 英日 v1.49.0 で「References」「文献」が出る
@@ -175,6 +193,8 @@ purge した: 公開の確認は承認の後に)、メタデータは rStats.js 
 4. 範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。1.46.0 の後の候補は ROADMAP と計画
    (~/.claude/plans/expressive-splashing-quilt.md の「残りの提案」: 警告の多言語化・R のコードの生成・解析の保存・Web Worker・論文の書式・
    前処理・検定の案内)。
+
+**R との乱数照合 (rstats-fuzz)**: 公開 repo numero-uno-jpn/rstats-fuzz の GitHub Actions は使ってよい (ユーザーの決定、2026-12-24)。R の答えだけを作り (`answers_only`、65,000 件で約 5 分)、手元で直し中の版と比べる。未公開の版の束は置かない。定期実行は確認してから。使い方はその repo の README.md。
 
 **ChatGPT との作業の決まり** (ユーザーの決定、記憶 feedback-chatgpt-report-into-branch): 一時ブランチ chatgpt/** (Actions は動かない)
 を作業ツリーに触れず一時的なインデックスで作って push (experiments/levels146/chatgpt-tools/mkbranch.sh)、指示書 briefs/levels/chatgpt-*.ja.md、

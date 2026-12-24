@@ -1530,7 +1530,7 @@
         "id": "seRmean",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "Standard error of `rmean` per stratum (NaN when rmean is \"none\").",
+        "description": "Standard error of `rmean` per stratum (NaN when rmean is \"none\"): Greenwood's, or for a robust curve the\ninfinitesimal jackknife with the same subjects as `stdErr`.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-02\"",
         "provenance": {
@@ -2199,6 +2199,23 @@
         }
       },
       {
+        "id": "models.survfit.offset-ignored",
+        "when": "(pending)",
+        "message": "Offset term ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.survival.infinite-restricted-mean",
         "when": "a restricted mean is requested but the chosen truncation time is infinite",
         "message": "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')",
@@ -2783,6 +2800,15 @@
       "test/debug144-survival.test.ts",
       "test/degenerate134-survival.test.ts",
       "test/diag135SurvivalEdge.test.ts",
+      "test/fix1492-args-lengths.test.ts",
+      "test/fix1492-m2-predict.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-p3-typed.test.ts",
+      "test/fix1492-p4-blank.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-review-surv-s2.test.ts",
+      "test/fix1492-surv-survreg.test.ts",
+      "test/fix1492-surv2-survfit.test.ts",
       "test/format.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",

@@ -1,0 +1,2 @@
+import {L,N,js,t} from "./common.mjs";
+for(const [r,a,n] of [[-.3,.05,60],[.3,.05,60],[-1e-4,.25,41846],[1e-4,.25,41846],[.01,.05,5000],[-.5,.01,30]])for(const alt of [r<0?"less":"greater","two.sided"]){const o={r,sigLevel:a,alternative:alt};const p=N.pwrRTest({...o,n}).power;console.log(js({...o,n}),p,Object.entries(L).map(([k,m])=>k+" "+js(t(()=>m.pwrRTest({...o,power:p}).n))).join(" | "),"power(4)",N.pwrRTest({...o,n:4}).power,"power(1e9)",N.pwrRTest({...o,n:1e9}).power)}

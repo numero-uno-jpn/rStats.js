@@ -1,0 +1,6 @@
+- concordance: 'weights' must be finite and not negative (RangeError)
+- clogit (exact): 'confLevel' must be between 0 and 1 (RangeError)
+- tmerge: cumtdc/cumevent with a text value: RangeError 'invalid increment for cumtdc or cumevent'
+- coxph with a frailty term: RangeError for 'confLevel' outside (0, 1), 'init'/'control' "is not supported with a frailty term", a cluster() term, 'stop time must be > start time', 'event times must be finite'
+- coxmeAnova (several fits): RangeError 'coxmeAnova: the fits must use the same rows of the same data (...)' when n, nevent or (coxme fits of one data object) the rows differ
+- clmmPredict: RangeError "clmmPredict: the random effect '<name>' is not a column of newdata (...)"

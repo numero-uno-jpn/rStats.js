@@ -603,6 +603,54 @@
       ]
     },
     {
+      "id": "D1610",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Not supported"
+        ],
+        "ja": [
+          "未対応"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Weighted deviance residuals of `coxph`** (`coxphResiduals`, `type: \"deviance\"`, `weighted: true`, 1.49.2): rStats.js gives √w times the unweighted residual, so that the squares add up to the weighted deviance. R puts w times the martingale residual into the deviance formula: the same for a censored row, another number for an event, and NaN with a warning where that exceeds 1.",
+        "ja": "- **`coxph` の重みつき偏差残差** (`weighted: true` の `type: \"deviance\"` の `coxphResiduals`, 1.49.2): rStats.js は重みなしの残差の √w 倍で、2 乗の和が重みつきの逸脱度になります。R は偏差の式にマルチンゲール残差の w 倍を入れます: 打ち切りの行は同じ値、イベントの行は別の値で、それが 1 を超えると警告つきの NaN です。"
+      },
+      "functions": [
+        "coxph",
+        "coxphResiduals"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/D2/01-dev.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1581",
       "kind": "item",
       "section": {
@@ -1237,8 +1285,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **Robust Fleming–Harrington confidence limits:** with `ctype: 2`, the log-scale interval uses the selected IJ influence (KM for `stype: 1`, cumulative hazard for `stype: 2`); the public `stdErr` remains on the survival scale even when the underlying fit uses `logse`.",
-        "ja": "- **ロバストな Fleming–Harrington 信頼限界:** `ctype: 2` では、対数尺度の区間に選択された IJ influence（`stype: 1` は KM、`stype: 2` は累積ハザード）を使います。fit が `logse` を使う場合も、公開する `stdErr` は生存率尺度に戻します。"
+        "en": "- **Robust Fleming–Harrington confidence limits:** `ctype` does not change a `stype: 1` curve, so with a robust variance `stdErr` is the infinitesimal jackknife's and the limits are those of `ctype: 1`, for every `stype` and `ctype`. R 4.6.2 with `ctype: 2` and `stype: 1` reports `std.err` on the survival scale with `logse` TRUE and makes log-scale limits from it as if it were the standard error of log S (the same curve with another lower limit, 0.46960 against 0.39427); rStats.js did the same up to 1.49.1 and also multiplied `stdErr` by S once more.",
+        "ja": "- **ロバストな Fleming–Harrington 信頼限界:** `ctype` は `stype: 1` の曲線を変えないので、頑健分散のとき `stdErr` は微小ジャックナイフの値で、限界はどの `stype`・`ctype` でも `ctype: 1` のものです。R 4.6.2 は `ctype: 2`・`stype: 1` で生存率の尺度の `std.err` を `logse` TRUE のまま返し、log S の標準誤差とみなして対数尺度の限界を作ります (同じ曲線で下限が 0.39427 でなく 0.46960)。rStats.js も 1.49.1 まで同じで、さらに `stdErr` に S をもう一度掛けていました。"
       },
       "functions": [],
       "rFunctions": [],
@@ -1246,26 +1294,30 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "suspected",
+        "basis": "R gives another lower limit for the same curve with ctype 2 than with ctype 1 (experiments/fix1492/C2/03-ctype.R)"
       },
-      "reports": [],
-      "evidence": [],
+      "reports": [
+        "R101"
+      ],
+      "evidence": [
+        "experiments/fix1492/C2/03-ctype.R",
+        "test/fix1492-surv2-survfit.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-23"
       },
       "notes": "",
       "tags": [
         "area:survival-analysis",
         "pkg:survival",
-        "topic:intervals"
+        "topic:r-version"
       ]
     },
     {

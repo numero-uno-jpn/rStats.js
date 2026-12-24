@@ -124,8 +124,8 @@
       },
       "version": "1.26.0",
       "text": {
-        "en": "- **coxme's sparse approximation is R's by default** (`sparse: [50, 0.02]`): in the first random term with at least 50\n  levels, the information's elements between two intercepts of levels with at most 2 % of the rows are taken as 0, so\n  that the IPL and the estimates are R's approximate ones (rats' 100 litters: the variance 1.3174 against 1.3530 exact);\n  `sparse: false` gives the exact Laplace approximation. One difference remains: the penalized df of a correlated\n  first term (intercept and slope) with sparse levels (R 60.0852, rStats.js 60.2998); the same trace computed in R from\n  R's own variance matrix and penalty is 60.2998 to all digits, so R's reported df does not follow from its own\n  variance here (it does for dense fits and sparse intercepts), and an outside review of coxme's source judges it a\n  bug of its sparse trace computation; rStats.js keeps the trace (R's penalized p-value, AIC and BIC differ with it).\n  The IPL, vcov and coefficients agree.",
-        "ja": "- **coxme の疎な近似は既定で R と同じです** (`sparse: [50, 0.02]`)。50 水準以上の最初のランダム項で、行の 2 % 以下の\n  水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は R の近似の値になります (rats の 100 腹: 分散\n  1.3174、厳密には 1.3530)。`sparse: false` で厳密な Laplace 近似です。1 つだけ違いが残ります: 疎な水準を持つ相関の\n  ある最初の項 (切片と傾き) の罰則付き df (R 60.0852、rStats.js 60.2998)。R の分散行列と罰則から R の中で同じトレースを\n  計算すると 60.2998 で全桁一致するので、この場合の R の df は R 自身の分散行列から出ていません (密な当てはめと疎な切片では\n  一致)。coxme のソースを外部で調べた結果も、疎な表現でのトレースの計算のバグと判断しています。rStats.js はトレースの値の\n  ままです (それに伴い R の罰則付きの p 値・AIC・BIC も違います)。IPL・vcov・係数は一致します。"
+        "en": "- **coxme's sparse approximation is R's by default** (`sparse: [50, 0.02]`): in the first random term with at least 50\n  levels, the information's elements between two intercepts of levels with at most 2 % of the rows are taken as 0, so\n  that the IPL and the estimates are R's approximate ones (rats' 100 litters: the variance 1.3174 against 1.3530 exact);\n  `sparse: false` gives the exact Laplace approximation. One difference remains: the penalized df of a correlated\n  first term (intercept and slope) with sparse levels (R 60.0852, rStats.js 60.2998); the same trace computed in R from\n  R's own variance matrix and penalty is 60.2998 to all digits, so R's reported df does not follow from its own\n  variance here (it does for dense fits and sparse intercepts), and an outside review of coxme's source judges it a\n  bug of its sparse trace computation; rStats.js keeps the trace (R's penalized p-value, AIC and BIC differ with it).\n  The IPL, vcov and coefficients agree. With a random slope the intercepts of the sparse levels are taken at the mean of its covariate (1.49.2), so that the fit does not depend on the covariate's origin; R takes them at 0 (the slope's standard deviation is 0.2258, 0.3812 and 0.2038 for x, x + 3 and x + 6; 0.225 exactly).",
+        "ja": "- **coxme の疎な近似は既定で R と同じです** (`sparse: [50, 0.02]`)。50 水準以上の最初のランダム項で、行の 2 % 以下の\n  水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は R の近似の値になります (rats の 100 腹: 分散\n  1.3174、厳密には 1.3530)。`sparse: false` で厳密な Laplace 近似です。1 つだけ違いが残ります: 疎な水準を持つ相関の\n  ある最初の項 (切片と傾き) の罰則付き df (R 60.0852、rStats.js 60.2998)。R の分散行列と罰則から R の中で同じトレースを\n  計算すると 60.2998 で全桁一致するので、この場合の R の df は R 自身の分散行列から出ていません (密な当てはめと疎な切片では\n  一致)。coxme のソースを外部で調べた結果も、疎な表現でのトレースの計算のバグと判断しています。rStats.js はトレースの値の\n  ままです (それに伴い R の罰則付きの p 値・AIC・BIC も違います)。IPL・vcov・係数は一致します。 傾きのある項では、疎な水準の切片を共変量の平均でとるので (1.49.2)、当てはめは共変量の原点によりません。R は 0 でとります (傾きの標準偏差は x、x + 3、x + 6 で 0.2258、0.3812、0.2038。厳密には 0.225)。"
       },
       "functions": [],
       "rFunctions": [],
@@ -142,13 +142,14 @@
       "reports": [
         "R004"
       ],
-      "evidence": [],
+      "evidence": [
+        "experiments/fix1492/P8/01-coxme-sparse-origin.txt"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "note": ""
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [
@@ -1407,6 +1408,56 @@
           "topic:interface"
         ]
       }
+    },
+    {
+      "id": "D1609",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Robust variance of `coxph` with `tt()`** (`coxph`, 1.49.2): with `robust: true`, or weights that are not integers, and no `cluster()`, rStats.js sums the sandwich over the subjects. R sums over the rows split at the event times as if they were independent (weighted default se 0.2888 and 0.1921 against 0.3066 and 0.2200 by subject, which R also gives with `cluster(id)`).",
+        "ja": "- **`tt()` のある `coxph` の頑健分散** (`coxph`, 1.49.2): `robust: true` か整数でない重みで `cluster()` がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R はイベント時刻で分割した行を独立として和をとります (重みつきの既定の se は 0.2888 と 0.1921。対象者ごとでは 0.3066 と 0.2200 で、R も `cluster(id)` をつけるとこの値)。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [
+        "cluster",
+        "tt"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C2/02-tt.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:sandwich",
+        "topic:weights"
+      ]
     },
     {
       "id": "D1088",

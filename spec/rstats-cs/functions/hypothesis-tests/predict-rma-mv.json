@@ -48,7 +48,7 @@
                 "type": "numeric-vector-or-rows",
                 "required": false,
                 "tsType": "readonly (readonly number[])[] | readonly number[]",
-                "description": "The moderators of the predictions (one row per prediction, without the intercept column).",
+                "description": "The moderators of the predictions (one row per prediction, without the intercept column). Where the model moved a\nconstant column of the moderators to the front or dropped redundant ones, a row with a value for every column given\nis read in their order, one with a value for each moderator kept as those; any other is an error. A vector is one\nvalue per prediction for a model with one moderator, and one row for a model with two or more, or if it has a value\nfor every column given and agrees with their redundancy.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -649,6 +649,11 @@
   "verification": {
     "tests": [
       "test/cs145Lib.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q8-meta.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review-meta.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/meta127.test.ts",
       "test/options134.test.ts",

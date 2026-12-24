@@ -1,0 +1,3 @@
+import {makeCase} from '../../../../../../../rstats-fuzz/src/cases.mjs';import {rng} from './crit.mjs';
+const R=await import(process.argv[2]);const d=makeCase('lmer',9).frames.d;const n=d.y.length;const c={};
+for(let s=0;s<40;s++){const r=rng(s),o=d.y.map((_,i)=>i);if(s)for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const e=Object.fromEntries(Object.entries(d).map(([k,v])=>[k,o.map(i=>v[i])]));const f=R.lmer('y ~ x1 + x2 + g + (x1 | id)',e,{REML:false});const k=f.logLik.toFixed(6)+' '+f.fixef.map(v=>v.toFixed(3)).join()+' '+f.theta.map(v=>v.toPrecision(4)).join();c[k]=(c[k]??0)+1}console.log(c);

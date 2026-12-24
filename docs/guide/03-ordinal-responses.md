@@ -130,8 +130,8 @@ or at their conditional modes.
 
 - The outer thresholds are ±∞; R uses ±1e5, which leaves the cauchit link's outer probabilities 3.2e−6 too small.
 - clm's fit is iterated to the optimum, with covariates of any scale (1e±300) and large common values; predictions
-  with the response in `newdata`, documented in R, fail there; cumulative-probability intervals are on the logit
-  scale as those of the probabilities.
+  with the response in `newdata`, documented in R, fail there; cumulative-probability intervals are Wald
+  limits on the probability scale as R's (they can leave [0, 1]), those of the probabilities are on the logit scale.
 - [Differences from R](../differences-from-r.md#design-choice-regression) lists the rest.
 
 ---

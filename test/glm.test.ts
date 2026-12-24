@@ -157,6 +157,8 @@ htestSuite({
   call: run,
   tolerance: 1e-12,
   floor,
+  returnsWhereRFails: (c, a) => (/no valid set of coefficients/.test(c.expected.error as string) && a.converged === true
+    ? "D1013: starts again from the constant linear predictor where R asks for starting values" : undefined),
   substitute: (c, cases) => {
     if (!SEPARATED_CASES.has(cases.indexOf(c))) return undefined;
     const warnings = [...(c.expected.warnings as string[])];
@@ -223,7 +225,13 @@ describe("glm errors", () => {
   it("throws R's error messages", () => {
     const errors = fixture.cases.filter((c) => c.expected.error !== undefined);
     expect(errors.length).toBeGreaterThan(0);
-    for (const c of errors) expect(() => run(c.args)).toThrow(c.expected.error as string);
+    for (const c of errors) {
+      // (D1013: where R asks for starting values, rStats.js starts again from the constant linear predictor, and gives
+      // the fit where that reaches the maximum)
+      let fit: ReturnType<typeof run> | undefined;
+      try { fit = run(c.args); } catch (e) { expect((e as Error).message).toContain(c.expected.error as string); }
+      if (fit !== undefined) { expect(c.expected.error).toMatch(/no valid set of coefficients/); expect(fit.converged).toBe(true); expect(fit.boundary).toBe(false); }
+    }
   });
 });
 

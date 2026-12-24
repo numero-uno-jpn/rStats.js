@@ -3,6 +3,7 @@
 // experiments/fuzz1351-na-group.R, the arrays briefs/check-1.35.1/arrays/fuzz1351-na-group.json). R's missing label is
 // NA; rStats.js's is null, NaN or undefined (the case's naKind), in the (x, g) forms and in the data frames of the
 // formula forms. Each field within 1e-6 (relative above 1); R's warnings are not compared (design rule 1).
+import { FLIGNER_TIES, flignerSplitTies, groupsOf } from "./helpers/exactRanks.js";
 import { describe, expect, it } from "vitest";
 import * as R from "../src/api-reference.js";
 import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
@@ -119,7 +120,33 @@ const complete = (c: FuzzCase): In => {
 };
 const same = (a: Fields, b: Fields): boolean => JSON.stringify(a) === JSON.stringify(b);
 const allMissing = (c: FuzzCase): boolean => c.r.error !== undefined || nums((c.r.value as Any)?.p).every(Number.isNaN);
+/**
+ * 1.49.2: R's two-sided p is min(1, 2 P(max T >= |t|)) (PMCMRplus); rStats.js gives P(max |T| >= |t|). Holds where the
+ * statistics agree, R's p is twice rStats.js's one-sided p in t's direction and rStats.js's two-sided p is not above it
+ */
+const dunnettTwice = (c: FuzzCase): boolean => {
+  const v = c.r.value as Any;
+  if (v === undefined) return false;
+  const d = data(c.input);
+  const run = (alternative?: string): Fields => PM(A.dunnettTest(d.x, d.g, alternative === undefined ? {} : { alternative }));
+  const two = run(), greater = run("greater"), less = run("less");
+  const t = two.statistic as number[], rt = nums(v.statistic), rp = nums(v.p);
+  return t.length === rt.length && t.every((u, k) => {
+    if (Number.isNaN(u)) return Number.isNaN(rt[k]!);
+    const twice = Math.min(1, 2 * ((u >= 0 ? greater : less).p as number[])[k]!);
+    return Math.abs(u - rt[k]!) < 1e-6 && Math.abs(twice - rp[k]!) < 1e-3 && (two.p as number[])[k]! <= twice + 1e-3;
+  });
+};
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "fligner.test",
+    when: (c) => {
+      const d = data(c.input);
+      return flignerSplitTies(groupsOf(d.x, d.g), nums((c.r.value as Any)?.statistic)[0]!, A.flignerTest(d.x, d.g).statistic);
+    },
+    reason: FLIGNER_TIES,
+  },
+  { fn: "dunnettTest", when: dunnettTwice, reason: "1.49.2 (review r3 F1, r-bug): PMCMRplus' two-sided p-values are min(1, 2 P(max T >= |t|)); rStats.js's are P(max |T| >= |t|), as multcomp (experiments/fix1492/I/dunnett.out)" },
   {
     fn: "JonckheereTerpstraTest",
     // the criterion: R's p-value below 0, and rStats.js's result that of the complete pairs

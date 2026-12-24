@@ -3,6 +3,7 @@
 // rStats.js (no ported code) from the definition (Fisher 1935; McCullagh and Nelder 1989, section 7.3) and the
 // Gauss-Hermite rule. Used by rma.glmm's CM.EL model.
 
+import { pnorm1 } from "../distributions/normal.js";
 import { lchoose } from "../special/choose.js";
 
 /** A table's margins: n1, n2 the group sizes, m1 the events (the support of the first cell lo..hi). */
@@ -15,6 +16,12 @@ export function tableMargins(a: number, b: number, c: number, d: number): TableM
   for (let u = lo; u <= hi; u++) lc[u - lo] = lchoose(n1, u) + lchoose(n2, m1 - u);
   return { x: a, n1, n2, m1, lo, hi, lc };
 }
+
+/**
+ * -1 for a table whose first cell is at the lower end of its range, 1 at the upper end, 0 inside; undefined for a table
+ * with one possible value (an empty group, no events or only events), whose likelihood is 1 for every parameter
+ */
+export const tableEnd = (m: TableMargins): -1 | 0 | 1 | undefined => (m.lo === m.hi ? undefined : m.x === m.lo ? -1 : m.x === m.hi ? 1 : 0);
 
 /**
  * log P(X = x) at the log odds ratio t, with its first two derivatives in t (the mean and the variance of X under t):
@@ -62,23 +69,63 @@ export function gaussHermite(n: number): { x: number[]; w: number[] } {
 }
 
 /**
+ * The mode of g(b) = log P(X = x | eta + b) - b^2 / (2 t2), which is concave, by Newton's steps; where they do not settle
+ * (the variance of X falls off away from its middle, so that a full step can overshoot and come back for ever), by
+ * Newton's steps kept in a bracket. The score of the density is x - E(X), so the mode lies between t2 (x - hi) and
+ * t2 (x - lo).
+ */
+function modeOfIntegrand(m: TableMargins, eta: number, t2: number): number {
+  const at = (b: number): { g1: number; step: number } => {
+    const d = logDensity(m, eta + b), g1 = d.d1 - b / t2;
+    return { g1, step: g1 / (d.d2 - 1 / t2) };
+  };
+  let b = 0, step = Infinity;
+  const points = [b], steps: number[] = [];
+  for (let it = 0; it < 100; it++) {
+    ({ step } = at(b));
+    b -= step;
+    if (Math.abs(step) <= 1e-14 * Math.max(1, Math.abs(b))) return b;
+    // (a point met before, as at the level of rounding: the steps repeat from there, and the 100th is known)
+    const met = points.indexOf(b);
+    if (met >= 0) {
+      const period = it + 1 - met, end = met + ((100 - met) % period);
+      step = end === met ? step : steps[end - 1]!;
+      b = points[end]!;
+      break;
+    }
+    points.push(b);
+    steps.push(step);
+  }
+  // (steps that go to and fro at the level of rounding have settled too)
+  if (Math.abs(step) <= 1e-10 * Math.max(1, Math.abs(b))) return b;
+  let lo = t2 * (m.x - m.hi), hi = t2 * (m.x - m.lo);
+  b = (lo + hi) / 2;
+  for (let it = 0; it < 2000; it++) {
+    const { g1, step: s } = at(b);
+    if (g1 > 0) lo = b;
+    else if (g1 < 0) hi = b;
+    else return b;
+    // a step that leaves the bracket, or does not halve the last one, is replaced by its middle
+    let next = b - s;
+    if (!(next > lo && next < hi) || Math.abs(s) > 0.5 * Math.abs(step)) next = lo + (hi - lo) / 2;
+    step = next - b;
+    b = next;
+    // (rounding of E(X) keeps the steps above 1e-14; the rule around the mode does not need more digits of it)
+    if (Math.abs(step) <= 1e-9 * Math.max(1, Math.abs(b))) break;
+  }
+  return b;
+}
+
+/**
  * log of the integral over b ~ N(0, tau2) of P(X = x | log odds ratio eta + b), by adaptive Gauss-Hermite quadrature
- * centred at the mode of the integrand with its curvature (to about 1e-13 relative with 40 nodes for these smooth,
- * log-concave integrands), and its derivatives in eta and in tau (numerically stable at tau = 0, where it is the
- * density itself).
+ * centred at the mode of the integrand with its curvature (with 40 nodes to about 1e-13 up to tau = 1, 1e-7 at 2 and
+ * only 1e-2 at 16, where the integrand is a normal density cut off on one side: {@link wideIntegral}). At tau = 0
+ * it is the density itself.
  */
 export function logIntegrated(m: TableMargins, eta: number, tau: number, nodes = 40): number {
   if (tau === 0) return logDensity(m, eta).ll;
-  // the mode of g(b) = log P(x | eta + b) - b^2 / (2 tau^2) by Newton (concave)
-  let b = 0;
   const t2 = tau * tau;
-  for (let it = 0; it < 100; it++) {
-    const d = logDensity(m, eta + b);
-    const g1 = d.d1 - b / t2, g2 = d.d2 - 1 / t2;
-    const step = g1 / g2;
-    b -= step;
-    if (Math.abs(step) <= 1e-14 * Math.max(1, Math.abs(b))) break;
-  }
+  const b = modeOfIntegrand(m, eta, t2);
   const curv = -(logDensity(m, eta + b).d2 - 1 / t2);
   const s = Math.sqrt(2 / curv);
   const { x, w } = gaussHermite(nodes);
@@ -87,4 +134,77 @@ export function logIntegrated(m: TableMargins, eta: number, tau: number, nodes =
   let sum = 0;
   vals.forEach((v, i) => { sum += w[i]! * Math.exp(v - mx); });
   return mx + Math.log(sum) + Math.log(s) - 0.5 * Math.log(2 * Math.PI * t2);
+}
+
+/**
+ * The same integral as a function of (eta, tau) by the trapezoid rule, exact to rounding for every
+ * tau >= 1 (below, {@link logIntegrated} is). The generating
+ * polynomial of the hypergeometric distribution has real roots only, so the density is analytic in the log odds ratio up
+ * to pi off the real axis, and the error of the rule falls off as exp(-2 pi d / h) for a strip of half-width d. The
+ * nodes are the multiples of a step h that does for every such (eta, tau): 0.4, or half a standard deviation of the
+ * narrowest integrand where that is less (the first cell is a sum of hi - lo independent indicators, so its variance is
+ * at most (hi - lo) / 4). The densities at the nodes, the expensive part, are thus computed once for a table. The terms are
+ * added from the mode outwards until they no longer count (the integrand has one mode).
+ *
+ * A table whose first cell is at an end of its range has a density that tends to 1 on one side, and the terms reach out
+ * to 9 tau. For a large tau it is integrated by parts: P(X = lo | t) = P(T > t) for a random variable T with the density
+ * f(t) = P(X = lo | t) (E(X | t) - lo), which is as narrow as that of the other tables, and the integral is the
+ * integral of f(t) pnorm((t - eta) / tau); the upper end likewise.
+ */
+export function wideIntegral(m: TableMargins): WideIntegral {
+  const { lo, hi, x, lc } = m;
+  if (hi === lo) return { logLik: () => 0 };
+  const h = Math.min(0.4, 0.5 / Math.sqrt((hi - lo) / 4 + 1));
+  const end = tableEnd(m)!;
+  /** f(t) at the nodes, on the log scale */
+  const logLatent = (t: number): number => {
+    let mx = -Infinity;
+    for (let u = lo; u <= hi; u++) mx = Math.max(mx, lc[u - lo]! + u * t);
+    let sum = 0, away = 0;
+    for (let u = lo; u <= hi; u++) { const w = Math.exp(lc[u - lo]! + u * t - mx); sum += w; away += w * Math.abs(u - x); }
+    return lc[x - lo]! + x * t - mx - Math.log(sum) + Math.log(away / sum);
+  };
+  const atNodes = (f: (t: number) => number): ((j: number) => number) => {
+    const right: number[] = [], left: number[] = [];
+    return (j) => {
+      const side = j < 0 ? left : right, i = Math.abs(j);
+      return (side[i] ??= f(j * h));
+    };
+  };
+  const density = atNodes((t) => logDensity(m, t).ll), latent = atNodes(logLatent);
+  const last = { density: 0, latent: 0 };
+  /** The logarithm of the sum over the nodes of exp(g), g with one maximum, sought from the one of the last call */
+  const logSum = (g: (j: number) => number, kind: keyof typeof last): number => {
+    let j = last[kind], top = g(j);
+    for (let step = 1; ; ) {
+      const ahead = g(j + step);
+      if (ahead > top) { j += step; top = ahead; step *= 2; continue; }
+      const behind = g(j - step);
+      if (behind > top) { j -= step; top = behind; step *= -2; continue; }
+      if (Math.abs(step) === 1) break;
+      step /= 2;
+    }
+    last[kind] = j;
+    let sum = 1;
+    for (const side of [-1, 1])
+      for (let i = 1; ; i++) {
+        const term = Math.exp(g(j + side * i) - top);
+        sum += term;
+        if (!(term > 1e-18)) break;
+      }
+    return top + Math.log(sum) + Math.log(h);
+  };
+  return {
+    logLik: (eta, tau) => {
+      if (tau < 1) return logIntegrated(m, eta, tau);
+      if (end !== 0 && tau > 8) return logSum((j) => latent(j) + pnorm1((end * (eta - j * h)) / tau, 0, 1, true, true), "latent");
+      const t2 = 2 * tau * tau;
+      return logSum((j) => density(j) - ((j * h - eta) * (j * h - eta)) / t2, "density") - 0.5 * Math.log(Math.PI * t2);
+    },
+  };
+}
+/** See {@link wideIntegral} */
+export interface WideIntegral {
+  /** log of the integral over b ~ N(0, tau2) of P(X = x | log odds ratio eta + b) */
+  logLik(eta: number, tau: number): number;
 }

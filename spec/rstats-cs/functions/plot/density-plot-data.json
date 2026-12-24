@@ -282,7 +282,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a kernel density curve from {@link density}, with a rug of the data.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x`, `y`); `rug` (`x`: the finite values). `meta.bw` and `meta.n` as R's plot title shows them.\n\n *",
+    "summary": "Plot data for a kernel density curve from {@link density}, with a rug of the data.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x`, `y`); `rug` (`x`: the finite values). `meta.bw` and `meta.n` as R's plot title shows them.",
     "details": [
       "The result has `layers.curve` (the density curve as `x`, `y` pairs) and `layers.rug` (the finite data values as `x`).",
       "`meta.bw` and `meta.n` carry the same information as R's plot title: the bandwidth used and the number of observations.",

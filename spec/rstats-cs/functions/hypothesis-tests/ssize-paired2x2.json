@@ -773,6 +773,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-power.test.ts",
       "test/ssPaired2x2.test.ts"
     ],
     "fixtures": [

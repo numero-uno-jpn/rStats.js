@@ -64,7 +64,7 @@ const installed = new Set();
  */
 export const STATE_FIELDS = new Set([
   "formulaInfo", "formulaState", "fitOptions", "inputRowCount", "usedRows", "weightExponent",
-  "survInfo", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
+  "survInfo", "logBfitj", "residualInputs", "coxFrame", "varUnits", "coxZphData", "formulaParts", "numericState", "waldState",
   "clmState", "clmmState", "polrCovariance", "standardErrors", "loessState",
   "scaledTable", "strataState", "summaryWarnings", "scaledVcov",
   "refitInputs", "mhTables", "mvModel", "escalcMeasure",

@@ -1,0 +1,10 @@
+import * as A from "./a.mjs";
+export function fcast(x,ord,d,D,c,h,s2,xreg=[],xnew=[]){const a=A.dpoly(d,D,ord[4]),nd=a.length-1,n0=x.length,n=n0+h;const nar=ord[0]+ord[1]+ord[2]+ord[3];const reg=t=>xreg.reduce((s,k,i)=>s+c[nar+i]*(t<n0?k[t]:xnew[i][t-n0]),0);
+ const {phi,theta}=A.expand(c,ord);const g=A.acov(phi,theta,n);const psi=[1];for(let t=1;t<n;t++){let v=0;for(let k=1;k<=Math.min(nd,t);k++)v-=a[k]*psi[t-k];psi.push(v)}
+ const B=[];for(let j=0;j<nd;j++){const b=[];for(let t=0;t<n;t++){if(t<nd)b.push(t===j?1:0);else{let v=0;for(let k=1;k<=nd;k++)v-=a[k]*b[t-k];b.push(v)}}B.push(b)}
+ const obs=x.flatMap((v,t)=>isNaN(v)?[]:[t]);const J=[],E=[];for(const t of obs){if(E.length===nd)break;let v=B.map(b=>b[t]);const s0=Math.hypot(...v);for(let z=0;z<2;z++)for(const e of E){const k=e.reduce((s,q,i)=>s+q*v[i],0);v=v.map((q,i)=>q-k*e[i])}const nn=Math.hypot(...v);if(nn>1e-7*Math.max(1,s0)){E.push(v.map(q=>q/nn));J.push(t)}}
+ if(J.length<nd)return null;const row=t=>{const r=new Float64Array(n);for(let u=nd;u<=t;u++)r[u]=psi[t-u];return r};const CJ=J.map(row);const rest=[...obs.filter(t=>!J.includes(t)),...Array.from({length:h},(_,i)=>n0+i)];const N=rest.length-h;
+ const z=t=>x[t]-reg(t);const K=rest.map(t=>nd?A.solveG(B.map(b=>J.map(u=>b[u])),B.map(b=>b[t])):[]);const CR=rest.map((t,r)=>{const o=row(t);K[r].forEach((k,j)=>{for(let u=0;u<n;u++)o[u]-=k*CJ[j][u]});return o});
+ const GR=CR.map(r=>{const o=new Float64Array(n);for(let u=nd;u<n;u++){let s=0;for(let v=nd;v<n;v++)s+=r[v]*g[Math.abs(u-v)];o[u]=s}return o});const dot=(a,b)=>{let s=0;for(let i=0;i<n;i++)s+=a[i]*b[i];return s};
+ const V=CR.slice(0,N).map((_,i)=>Array.from({length:i+1},(_,j)=>dot(GR[i],CR[j])));const L=A.chol(V);const base=r=>K[r].reduce((s,k,j)=>s+k*z(J[j]),0);const e=A.fsub(L,rest.slice(0,N).map((t,r)=>z(t)-base(r)));
+ return Array.from({length:h},(_,i)=>{const r=N+i;const k=A.fsub(L,CR.slice(0,N).map((_,j)=>dot(GR[r],CR[j])));return[base(r)+k.reduce((s,v,j)=>s+v*e[j],0)+reg(n0+i),Math.sqrt(s2*(dot(GR[r],CR[r])-k.reduce((s,v)=>s+v*v,0)))]})}

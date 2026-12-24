@@ -1,0 +1,9 @@
+import * as N from '../lib/new.mjs'; import * as O from '../lib/old.mjs'; export {N,O};
+export function rng(seed){let a=seed>>>0;const u=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+ const n=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u());return{u,n,i:(a,b)=>a+Math.floor(u()*(b-a+1))}}
+export const tr=(f)=>{try{return f()}catch(e){return 'ERR '+e.name+': '+e.message.slice(0,140)}};
+export const rel=(a,b)=>Math.abs(a-b)/Math.max(Math.abs(a),Math.abs(b),1e-300);
+// inverse & logdet by Gauss
+export function inv(A){const n=A.length;const M=A.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);let ld=0;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];ld+=Math.log(Math.abs(d));for(let j=0;j<2*n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];if(f)for(let j=0;j<2*n;j++)M[r][j]-=f*M[c][j]}}return{I:M.map(r=>r.slice(n)),ld}}
+export function ll(y,v,X,t,reml){const p=X[0].length;const w=v.map(z=>1/(z+t));const XWX=X[0].map((_,a)=>X[0].map((_,b)=>X.reduce((s,r,i)=>s+w[i]*r[a]*r[b],0)));const {I,ld}=inv(XWX);const xy=X[0].map((_,a)=>X.reduce((s,r,i)=>s+w[i]*r[a]*y[i],0));const b=I.map(r=>r.reduce((s,z,j)=>s+z*xy[j],0));const rss=y.reduce((s,z,i)=>s+w[i]*(z-X[i].reduce((q,x,j)=>q+x*b[j],0))**2,0);return -.5*(v.reduce((s,z)=>s+Math.log(z+t),0)+rss+(reml?ld:0))}
+export function bestTau(y,v,X,reml){const f=t=>ll(y,v,X,t,reml);const mn=Math.min(...v),sp=y.reduce((m,z)=>Math.max(m,Math.abs(z-y[0])),0)**2+Math.max(...v);let g=[0];for(let i=0;i<=600;i++)g.push(mn*1e-4*(sp*100/(mn*1e-4))**(i/600));const L=g.map(f);let bi=0;L.forEach((z,i)=>{if(z>L[bi])bi=i});let a=g[Math.max(0,bi-1)],b=g[Math.min(g.length-1,bi+1)];const r=(Math.sqrt(5)-1)/2;for(let k=0;k<90;k++){const c=b-r*(b-a),d=a+r*(b-a);if(f(c)>f(d))b=d;else a=c}const t=(a+b)/2;return f(0)>=f(t)?{t:0,l:f(0)}:{t,l:f(t)}}

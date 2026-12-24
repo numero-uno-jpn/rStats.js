@@ -661,6 +661,8 @@
   "verification": {
     "tests": [
       "test/degenerate134-mvsmooth.test.ts",
+      "test/fix1492-desc-qcc.test.ts",
+      "test/fix1492-p7-descriptive.test.ts",
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/plot.test.ts",

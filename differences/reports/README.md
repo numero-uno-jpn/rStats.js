@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (49)
+## draft (50)
 
 a draft exists; not sent
 
@@ -57,8 +57,9 @@ a draft exists; not sent
 | [R077](R077.md) | R (stats) | smooth (kind "3", endrule "Tukey", three values) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1219 |
 | [R078](R078.md) | R (stats) | cpgram (the frequencies plotted and the band) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1472 |
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
+| [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (5)
+## candidate (43)
 
 worth reporting; nothing drafted or decided yet
 
@@ -69,6 +70,44 @@ worth reporting; nothing drafted or decided yet
 | [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
 | [R082](R082.md) | emmeans | emmeans with mode "prob", "cum.prob", "exc.prob" or "mean.class" on a clm grid without estimable rows | https://github.com/rvlenth/emmeans/issues |  | D1554 |
 | [R083](R083.md) | emmeans | the help of emmeans()'s offset argument | https://github.com/rvlenth/emmeans/issues |  | D1549 |
+| [R086](R086.md) | R (stats) | glm, lm, qr (rank with several nearly equal columns) |  |  | D1670 |
+| [R087](R087.md) | R (stats) | mauchly.test |  |  | D1697 |
+| [R088](R088.md) | R (stats) | prop.test (two groups with p given) |  |  | D1656 |
+| [R089](R089.md) | R (stats) | factanal (promax, scores = "regression") |  |  | D1677 |
+| [R090](R090.md) | R (stats) | predict.HoltWinters (multiplicative, prediction interval) |  |  | D1659 |
+| [R092](R092.md) | R (stats) | optim (method = "CG", value and par) |  |  | D0106 |
+| [R093](R093.md) | R (stats) | loess (weights, one.delta and two.delta) |  |  | D1671 |
+| [R094](R094.md) | R (stats) | loess (family = "symmetric" with a gross outlier) |  |  | D1672 |
+| [R095](R095.md) | R (stats) | fligner.test, quade.test (ties) |  |  | D1650 |
+| [R096](R096.md) | R (stats) | quade.test (all values tied) |  |  | D1596 |
+| [R097](R097.md) | R (stats) | quantile (types 1 to 3) |  |  | D1680 |
+| [R098](R098.md) | R (stats) | predict.lm, predict.glm (non-estimable predictions) |  |  | D1700 |
+| [R099](R099.md) | R (stats) | psmirnov (missing z) |  |  | D1676 |
+| [R100](R100.md) | survival | summary.survfit (se(rmean) of a robust curve) |  |  | D1696 |
+| [R102](R102.md) | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction) |  |  | D1596 |
+| [R103](R103.md) | PMCMRplus | dunnettTest (two-sided p) |  |  | D1628 |
+| [R104](R104.md) | PMCMRplus | shirleyWilliamsTest (two-sided permutation test) |  |  | D1658 |
+| [R105](R105.md) | pROC | roc.test (method = "venkatraman") with ties |  |  | D1645 |
+| [R106](R106.md) | TOSTER | smd intervals of Glass's delta (nct, goulet) |  |  | D1655 |
+| [R108](R108.md) | qcc | qcc (type "np", newdata of another size) |  |  | D1679 |
+| [R109](R109.md) | qcc | process.capability (Cpm interval) |  |  | D1678 |
+| [R110](R110.md) | tseries | terasvirta.test, white.test (type "F") |  |  | D1665 |
+| [R111](R111.md) | ca | mjca (lambda = "indicator" with supcol) |  |  | D1668 |
+| [R112](R112.md) | e1071 | predict.naiveBayes (densities that underflow) |  |  | D1666 |
+| [R113](R113.md) | Ckmeans.1d.dp | Ckmeans.1d.dp (weights of 0 and the choice of k) |  |  | D1667 |
+| [R114](R114.md) | classInt | classIntervals (style "fixed") |  |  | D1636 |
+| [R116](R116.md) | ordinal | clm (nominal covariate) and clmm (random slope), origin of a covariate |  |  | D1641 |
+| [R117](R117.md) | lme4 | isSingular (units of a random slope) |  |  | D0544 |
+| [R118](R118.md) | lme4 | glmer (rows of weight 0) |  |  | D1643 |
+| [R119](R119.md) | lmerTest | anova, contest (joint F of coefficients in very different units) |  |  | D1644 |
+| [R120](R120.md) | geepack | anova.geeglm (std.err "jack", "j1s", "fij") |  |  | D1648 |
+| [R121](R121.md) | MASS | rlm (wt.method = "inv", weights of 0) |  |  | D1647 |
+| [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  |  | D1518, D1690, D1691 |
+| [R124](R124.md) | interactions | sim_slopes (weighted fit) |  |  | D1612 |
+| [R125](R125.md) | mcr | mcreg (Passing-Bablok, decimals) |  |  | D1681 |
+| [R126](R126.md) | readxl | read_excel (escapes in formula text, quotes in a sheet name of range) |  |  | D1685 |
+| [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  | D1606 |
+| [R128](R128.md) | R (stats) | wilcox.test (conf.int = TRUE, normal approximation) |  |  | D1651 |
 
 ## sent (10)
 
@@ -116,7 +155,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (12)
+## withdrawn (17)
 
 not to be reported (decided against)
 
@@ -134,3 +173,8 @@ not to be reported (decided against)
 | [R035](R035.md) | R (stats) | mauchly.test with one tested dimension |  |  | D0346 |
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
 | [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |
+| [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  | D1624 |
+| [R101](R101.md) | survival | survfit (stype 1 with ctype 2, robust: std.err and logse) |  |  | D0633 |
+| [R107](R107.md) | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits) |  |  | D1623 |
+| [R115](R115.md) | ordinal | clm (scale covariate far from 0) |  |  | D1640 |
+| [R122](R122.md) | metafor | rma (ML, REML with two maxima) |  |  | D1687 |

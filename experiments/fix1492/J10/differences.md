@@ -1,0 +1,8 @@
+- glmer, Gamma with the inverse link: lme4 stops with "PIRLS loop resulted in NaN value"; rStats.js gives the maximum found from a smaller theta (01-glmer-gamma-maximum.mjs; case 27 of test/glmer.test.ts; extends D1536 and D0560).
+- rma ML/REML with two maxima of the likelihood: metafor gives the one next to its start (tau2 0, log-likelihood -4.459, where tau2 0.0593 has -1.131; 03-metafor.txt; also case 2458 of fuzz135-meta). rStats.js takes the larger, unless tau2Init or maxiter is given.
+- rma through the origin with equal estimates: metafor gives QE 0, p 1 and tau2 0 (03); rStats.js the residual sum (1.6667).
+- newmods for a fit that dropped redundant moderators: metafor takes a row with values for all of them as the model's columns, the first as the intercept (03: 1.906 for 0.963); rStats.js gives an error.
+- rstudent of the one wrong point of an exact line: R gives NaN or a number of rounding noise (03: 1.7e8); rStats.js Infinity.
+- cvGlmnet: folds of weight 0 do not count in the standard error.
+- mauchly.test (not a difference yet, see CG9 in log.md): the third term of R's expansion has the number of measurements where the dimension tested belongs.
+- lmerPredict and emmeans with a level "2" of G beside a variable G2: R was not run on this; rStats.js gives the results of the renamed variable.

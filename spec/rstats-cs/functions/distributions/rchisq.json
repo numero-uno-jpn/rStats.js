@@ -221,6 +221,7 @@
   "verification": {
     "tests": [
       "test/debug144-na-options.test.ts",
+      "test/fix1492-dist-random.test.ts",
       "test/issue424.test.ts",
       "test/random.test.ts",
       "test/rrecycle.test.ts"

@@ -39,6 +39,8 @@ export type DataUsageUnit = "row" | "pair" | "block" | "study" | "subject" | "se
  * - `"incompletePair"`: a pair with a missing value in either member;
  * - `"incompleteBlock"`: a block with a missing value in one of its cells;
  * - `"emptyGroup"`: the unit's group was left out as a whole;
+ * - `"noEvents"`: a study with no events, or only events, in both groups, which has no estimate of the measure
+ *   (`metabin`);
  * - `"invalidValue"`: a value outside the range the computation takes;
  * - `"unmatched"`: a unit to be matched (`match`) that found no match (within the caliper, or none left without
  *   replacement) and is in no pair.
@@ -55,6 +57,7 @@ export type DataDropReason =
   | "incompletePair"
   | "incompleteBlock"
   | "emptyGroup"
+  | "noEvents"
   | "invalidValue"
   | "unmatched";
 
@@ -409,17 +412,24 @@ export function withSubjects<T extends object>(fit: T, id: ArrayLike<unknown> | 
  * `inputs` (the function's data vectors by their names: e1, n1, ...) is left out as missing in those variables (1.47.0,
  * D1425); the others by their TE and seTE as before. Returns the result.
  */
-export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly number[] }>(result: T, inputs?: Readonly<Record<string, ArrayLike<number>>>): T {
+export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly number[] }>(result: T, inputs?: Readonly<Record<string, ArrayLike<number>>>, noEvents: readonly number[] = []): T {
   const te = result.TE ?? [];
   const se = result.seTE ?? [];
   const u = new Usage("study", te.length);
+  // (their TE and seTE are NaN or Inf, but no input of theirs is missing)
+  for (const i of noEvents) u.drop(i, "noEvents");
   if (inputs !== undefined) for (const [name, v] of Object.entries(inputs)) for (let i = 0; i < te.length; i++) if (Number.isNaN(v[i]!)) u.drop(i, "missing", name);
   for (let i = 0; i < te.length; i++) {
     if (u.has(i)) continue;
-    if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
+    // a standard error given as 0 (metagen puts NaN in its place in the result) is a value, not a missing one
+    if (inputs?.seTE !== undefined && inputs.seTE[i] === 0) u.drop(i, "invalidValue", "seTE");
+    else if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
     else if (!Number.isFinite(te[i]!)) u.drop(i, "nonFinite", "TE");
+    if (noEvents.includes(i)) continue;
     const s = se[i];
-    if (s === undefined || Number.isNaN(s)) u.drop(i, "missing", "seTE");
+    // (a given standard error of 0 is in the result as NaN: it was counted as missing)
+    if (inputs?.["seTE"]?.[i] === 0) u.drop(i, "invalidValue", "seTE");
+    else if (s === undefined || Number.isNaN(s)) u.drop(i, "missing", "seTE");
     else if (!Number.isFinite(s)) u.drop(i, "nonFinite", "seTE");
     else if (!(s > 0)) u.drop(i, "invalidValue", "seTE");
   }

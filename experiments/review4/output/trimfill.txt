@@ -1,0 +1,6 @@
+meta 8.5.0 metafor 5.2.1 
+meta, small studies large | k0 4 left TRUE | filled at -0.178 -0.328 -0.528 -0.678 | observed 0.1 0.95 | pooled 0.1529322 
+meta, mirrored | k0 4 left FALSE | filled at 0.178 0.328 0.528 0.678 | observed -0.95 -0.1 | pooled -0.1529322 
+meta left = TRUE | k0 4 left TRUE | filled at -0.178 -0.328 -0.528 -0.678 | observed 0.1 0.95 | pooled 0.1529322 
+meta left = FALSE | k0 0 left FALSE | filled at  | observed 0.1 0.95 | pooled 0.2199461 
+metafor side left k0 4 filled at -0.178 -0.328 -0.528 -0.678 

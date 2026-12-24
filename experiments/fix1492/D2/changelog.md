@@ -1,0 +1,18 @@
+- survfit: robust variance with ctype 2 and stype 1 returned stdErr = S times the jackknife se and log limits from the survival-scale se; now the se of ctype 1 (the same curve) and its limits.
+- btm with random effects: a contest with a missing outcome or no win on either side made the fit NaN or throw "separated"; it is left out.
+- survdiff: the result had no rho; it has one now (the report can name the Peto-Peto test).
+- rmaMv with struct UN, HCS or HAR: the fit could stop well short of the (RE)ML maximum without a warning; it searches from more starts and keeps a higher point.
+- baujat: studlab was the study numbers whatever the fit's labels; now the fit's labels.
+- netconnection, netposet: vectors / rows of unequal length gave numbers; now an error.
+- lmDffits, lmCovratio, lmDfbetas, lmRstudent, lmInfluence, lmInfluenceMeasures: a response near 1e-161 or below gave wrong digits, then NaN; now the values of the unscaled data.
+- lm/glmInfluenceMeasures: isInfluential.dfbetas was false where dfbetas is NaN; now null.
+- rma with method EE or FE and a zero sampling variance: all NaN, no warning; now a RangeError.
+- rqSummary se "rank": with y near 1e-8 or smaller, or x near 1e12, the limits were wrong, of zero width, infinite, or an error; now those of the same data in other units.
+- crr: the full Newton step could diverge and throw "empty Fine-Gray risk set" on data with a finite maximum; the step is halved.
+- crr: time grew as n^4 (45 s at n = 1000); now about 1.5 s.
+- clm: a call in nominal (log(x), factor(k), I()) was an error "object not found", and clmNominalTest gave a NaN row for such a term; now fitted.
+- coxphResiduals dfbetas, dfbeta (weighted false) and scaledsch: Infinity, NaN or wrong numbers for a covariate times 1e+-200; now those of the unscaled data.
+- survreg type interval2, gaussian/logistic/t/extreme: a row (0, u] was fitted as left censored (-Inf, u]; now the interval (0, u], as R.
+- rq method "fn": threw "normal equations are not positive definite" on some tied integer data; returns the optimum.
+- nls SSlogis without start on decreasing data: "step factor reduced below minFactor"; fits.
+- coxphResiduals: weighted deviance residuals are sqrt(w) times the unweighted ones (events were wrong, or NaN).

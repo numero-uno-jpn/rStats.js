@@ -1448,7 +1448,7 @@
     ]
   },
   "semantics": {
-    "summary": "Power and sample size of tests of the area under ROC curves. Equivalent to `pROC::power.roc.test()` in R. It has\npROC's three forms:\n- one curve (options with `auc`, or a curve from {@link roc }: its full AUC and sizes): the test of the AUC against\n  0.5 with Obuchowski et al. (2004)'s variance;\n- two paired curves from {@link roc }: the test of their difference, the first curve the reference, with the\n  variances and covariance of {@link varRoc}/{@link covRoc} (DeLong's by default, the bootstrap for partial AUCs:\n  pROC stops there, contrary to its help) and the sizes of the curves paired as {@link rocTest } pairs them (where a\n  predictor is missing, on the observations where neither is; pROC takes the curves as they are);\n- two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).\n\nExactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the\nsizes is an error, as pROC's). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two\ncurves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full\nprecision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance\nof 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).\nOne curve from {@link roc }: its AUC and sizes.\nTwo paired curves from {@link roc }.\nTwo curves from their binormal parameters.",
+    "summary": "Power and sample size of tests of the area under ROC curves. Equivalent to `pROC::power.roc.test()` in R. It has\npROC's three forms:\n- one curve (options with `auc`, or a curve from {@link roc }: its full AUC and sizes): the test of the AUC against\n  0.5 with Obuchowski et al. (2004)'s variance;\n- two paired curves from {@link roc }: the test of their difference, the first curve the reference, with the\n  variances and covariance of {@link varRoc}/{@link covRoc} (DeLong's by default, the bootstrap for partial AUCs:\n  pROC stops there, contrary to its help) and the sizes of the curves paired as {@link rocTest } pairs them (where a\n  predictor is missing, on the observations where neither is; pROC takes the curves as they are);\n- two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).\n\nExactly one of power, the sizes, `sigLevel` (`null`) and (one curve) `auc` is computed (`sigLevel: null` without the\nsizes is an error, as pROC's). `auc` with a curve, and `ncases` or `ncontrols` with two curves, are errors (the\ncurves give them; pROC ignores them). A corrected partial AUC (`correct` with `partialAuc`) is refused for one or two\ncurves, as pROC; `correct` alone leaves the full AUCs. The AUC is solved to full\nprecision (R's uniroot stops at about 1e−4); a level outside (0, 1) is an error (R returns it), and so is a variance\nof 0 under the alternative (an AUC of 0 or 1, where pROC returns NaN).\nOne curve from {@link roc }: its AUC and sizes.\nTwo paired curves from {@link roc }.\nTwo curves from their binormal parameters.",
     "details": [
       "With one curve, the test of the AUC against 0.5 uses Obuchowski et al. (2004) variance; the expected AUC comes from options.auc or from the full AUC of a roc curve, whose case and control counts define the design.",
       "With two curves from roc, the first is the reference; the variances and covariance come from varRoc and covRoc, and the sizes are those of the pairs that rocTest forms, so kappa defaults to the ratio of the first curve.",
@@ -1911,6 +1911,20 @@
         }
       },
       {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "numerics.integrate.inf-replaced-positive",
         "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
@@ -2269,7 +2283,7 @@
         "Hypothesis tests"
       ],
       "examples": [
-        "```ts\npowerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855\npowerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993\n```"
+        "```ts\npowerRocTest({ auc: 0.8, ncontrols: 30, ncases: 25 }).power; // 0.9878518423092855\npowerRocTest({ auc: 0.8, power: 0.9 }).ncases;                // 16.619199202101993\n```\n\nWith two curves and `power`, a `kappa` other than the curves' ratio of controls to cases enters DeLong's variance of\nfull AUCs as S10 + S01 / kappa per case, of paired and of unpaired curves (pROC changes `ncontrols` only; so do the other methods here)."
       ]
     },
     "provenance": {
@@ -2281,6 +2295,9 @@
       "test/check1351Fixes-p3u.test.ts",
       "test/cs145Lib.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-roc.test.ts",
+      "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/guide06.test.ts",
       "test/tests128.test.ts",

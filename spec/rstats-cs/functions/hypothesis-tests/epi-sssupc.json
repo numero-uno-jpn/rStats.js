@@ -310,7 +310,7 @@
     ]
   },
   "semantics": {
-    "summary": "Superiority sample size or power for two means. Equivalent to `epiR::epi.sssupc()` in R.",
+    "summary": "Superiority sample size or power for two means. Equivalent to `epiR::epi.sssupc()` in R.\n\nWith the true difference beyond the margin on the null side no size reaches the power: solving for it is an error, and\nthe power at a given `n` is that of declaring superiority (epiR squares the distance: a finite size, and a power near 1\nfor a much worse treatment).",
     "details": [
       "Set exactly one of options.n and options.power to null or omit it; the other is then solved for.",
       "By default each group size is rounded up to a whole number; with options.n given, the control group is rounded up and the treatment group receives the remainder of n.",
@@ -696,7 +696,7 @@
         "Effect sizes and power"
       ],
       "examples": [
-        "```ts\nepiSssupc(20, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;\n```"
+        "```ts\nepiSssupc(30, 20, 10, 5, { n: 120, r: 1.5, sidedTest: 1 }).power;\n```"
       ],
       "returns": [
         "The fractional and requested group sizes, and power."
@@ -711,6 +711,9 @@
       "test/check1351Fixes-p3v.test.ts",
       "test/cs145Lib.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-power.test.ts",
+      "test/fix1492-j8-power.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-Bss.test.ts",
       "test/numerics15.test.ts",
       "test/sampleSize.test.ts"

@@ -1,0 +1,4 @@
+import {load,rng,norm} from "./common.mjs";const M={};for(const f of ["old","mid","new"])M[f]=await load(f);
+const u=rng(3),z=norm(u);
+for(const [s,d,D,miss] of [[4,0,1,[2]],[4,0,1,[0]],[4,1,1,[2]],[4,1,1,[0]],[4,1,1,[1,2]],[12,0,1,[7]],[12,1,1,[7]],[4,0,2,[2]],[4,2,1,[2]]]){const n=s*8;const base=Array.from({length:n},(_,t)=>t%s*2+z());
+for(const lev of [0,3000,1e6])for(const tr of [0,10]){const y=base.map((v,t)=>miss.includes(t%s)?NaN:v+lev+tr*t);for(const f of ["old","mid","new"])try{const g=M[f].arima(y,{order:[0,d,0],seasonal:{order:[0,D,0],period:s},method:"ML"});const p=M[f].predictArima(g,2*s);console.log(`s=${s} d=${d} D=${D} miss=${miss} lev=${lev} tr=${tr}`,f,p.pred.map((v,i)=>(miss.includes((n+i)%s)?"*":"")+(v-lev-tr*(n+i)).toFixed(1)).slice(0,s===12?20:8).join(" "),"se",miss.map(k=>p.se[k].toFixed(0)).join(),"nobs",g.nobs)}catch(e){console.log(f,e.message)}}}

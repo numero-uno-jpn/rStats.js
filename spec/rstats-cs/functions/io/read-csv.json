@@ -1514,6 +1514,8 @@
   "verification": {
     "tests": [
       "test/demo.test.ts",
+      "test/fix1492-io-files.test.ts",
+      "test/fix1492-review-io.test.ts",
       "test/format1442.test.ts",
       "test/formatData.test.ts",
       "test/fuzz1351-io-delim.test.ts",

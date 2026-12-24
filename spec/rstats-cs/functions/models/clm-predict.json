@@ -188,7 +188,7 @@
     ]
   },
   "semantics": {
-    "summary": "Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear\npredictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `ordinal::predict.clm()`.\n\nDifferences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its\ncategories as documented (R 4.6.2 with ordinal 2026.7.26 fails with \"non-conformable arguments\"); the outer\nlinear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are formed on the logit scale as those\nof `prob` (R's are symmetric on the probability scale and can leave [0, 1]).",
+    "summary": "Predict from a cumulative link model: category probabilities, classes, cumulative probabilities or linear\npredictors, with standard errors (delta method) and confidence intervals. Equivalent to R's `ordinal::predict.clm()`.\n\nDifferences from R (docs/differences-from-r.md): with the response in `newdata` the predictions are for its\ncategories as documented (R 4.6.2 with ordinal 2026.7.26 fails with \"non-conformable arguments\"); the outer\nlinear predictors are ±Infinity (R: ±1e5 − xβ); the intervals of `cum.prob` are Wald\nlimits on the probability scale as R's (they can leave [0, 1]), those of `prob` are formed on the logit scale.",
     "details": [
       "Without newdata, the predictions are for the rows used in the fit.",
       "With the response in newdata, the predictions are for its categories, as documented; its levels must be categories of the fit.",
@@ -1132,6 +1132,13 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
+      "test/fix1492-m2-clm-scale.test.ts",
+      "test/fix1492-m2-clm.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review-cat.test.ts",
       "test/guide03.test.ts",
       "test/levels146Same.test.ts",
       "test/ordinal125.test.ts",

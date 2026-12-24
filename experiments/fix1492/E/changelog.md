@@ -1,0 +1,31 @@
+- format(emmeans grid): showed NaN-free numbers for non-estimable means, link-scale values for type "response" and no warnings; now emmSummary's numbers, names, messages and warnings.
+- format(), print(): a count or proportion named p (ssizeEpi, powerEpi, numDEpi, selectionDesign, rma.mv, rmaGlmm) was labelled "p-value" (and could print "< 0.0001"); now "p".
+- format(): the two log-likelihoods of coxph, survreg and tobit, lda's svd, the limits of confInt and df of QM were put on coefficient, variable or test rows by their length; now fields of their own. Properties starting "_" are shown only with full.
+- format(coxph) with robust errors: showed only se(coef) beside the robust z; now also "robust se".
+- format(rma, test "knha"): headed "z value" and QM(df) for t and F; now "t value" and F(df1, df2).
+- format(arima with fixed): standard errors shifted to other coefficients, NaN for the last; now 0 for a fixed one.
+- format(meta result of two studies): tau², tau, I², H were left out; now shown, without the limits not computed.
+- format(aovSummary with Error strata): no numbers; now each stratum's table.
+- format(emmSummary): a grid variable such as pA printed as a p-value; now as a number.
+- format(test): the confidence level was rounded with digits (97.5 -> "98 percent"); now as given.
+- report(wilcoxTest): location shift called "CI for mean difference"; now "CI".
+- report(fisherTest): TypeError; now "OR = ..., p = ..., CI".
+- report(): an achieved level printed with all its decimals; now four significant digits.
+- report(result with rho != 0): "Log-rank test"; now "G-rho test (rho = ...)" (needs survdiff to carry rho).
+- readXpt: a file of two or more members returned the later members' headers and data as rows; now the first member.
+- readPor: a missing range followed by a discrete value lost the range; now both.
+- readSav, readPor: string missing values and value labels lost leading blanks (data kept them), so wrong cells were null and labels did not match; now kept.
+- readSav: "CP932" declared in the file, a multiple-response set of non-ASCII names and a variable set name without "$" made the file unreadable; long-string labels keyed like "10" were reordered.
+- readSas: two different Japanese names were "duplicate" with the automatic encoding.
+- readSav, readPor, readDta: value labels and missing values of date, date-time and time columns stayed in file units; now in the data's.
+- readSav etc. with dates "iso": 59.9999999 s gave "00:00:59"; now "00:01:00".
+- readXlsx: rows without r were put two rows apart; _xHHHH_ escapes were returned literally; duplicate colNames lost a column; one name per unskipped column was refused.
+- readXlsx, readCsv family, haven readers: a column "__proto__" was missing from data.
+- survPlotData, survTableData with a survfitCoxph result: empty layers or whole curves as y; now one curve per newdata row and stratum.
+- emmPlotData on a type "response" grid: comparison arrows (and SE) on the link scale, or without the grid's bias adjustment; now as the means.
+- emmipData on a response grid: link-scale values; now the grid's type.
+- ordinalProbData (clm) with factor(x): x held at its mean, not its first level (or an error); now the first level.
+- forestPlotData: studies renumbered after a dropped one, slab ignored (rma.mh, rma.peto, rma.mv); rma.mh weights from uncorrected tables when add[1] is not 0.
+- funnelPlotData of a meta-regression: used the intercept as the centre; now a RangeError unless reference is a number.
+- qccPlotData, np chart with newdata: new groups' centre line repeated the last calibration group's.
+- predictionBandData with a data-frame newdata: empty band. biplotData of a rank-truncated prcomp: NaN. boxplotData of an array of arrays: one box of NaN; now a TypeError.

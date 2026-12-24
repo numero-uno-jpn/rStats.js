@@ -1,0 +1,10 @@
+[
+ {"item": "O1", "severity": "high", "area": "causal", "en": "sobelTest, mediationMonteCarlo, moderatedMediation, simSlopes: with a mediator or predictor such as I(pre - M) the effect depended on the order of the sum (b 0.4000 instead of -0.4504, a*b + c 2.2796 instead of -1.2802)"},
+ {"item": "O2", "severity": "high", "area": "causal", "en": "sobelTest, moderatedMediation: the direct effect left out the treatment's part in the mediator's expression (total 0.3982 instead of 0.8001)"},
+ {"item": "O5", "severity": "low", "area": "causal", "en": "simSlopes, sobelTest: a well-defined slope was refused beside terms such as log(W) or I(1/W)"},
+ {"item": "O6", "severity": "high", "area": "causal", "en": "sobelTest: an offset that contains the mediator did not count in b (0.1504 instead of 0.4504)"},
+ {"item": "O3", "severity": "high", "area": "models", "en": "clmConfint with a scale model: a limit where the likelihood-ratio statistic does not have the level (0.0746 instead of -0.5880, so that the interval left 0 out)"},
+ {"item": "O4", "severity": "low", "area": "models", "en": "clmConfint with a scale model: the warning of a jump where there is none"},
+ {"item": "O9", "severity": "low", "area": "htest", "en": "ksTest: the hint for a function given by its name was lost"},
+ {"item": "O10", "severity": "low", "area": "internal", "en": "null in the place of the options gave \"Cannot read properties of null\" in many functions"}
+]

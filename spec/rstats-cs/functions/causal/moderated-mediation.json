@@ -151,7 +151,7 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "description": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD).",
+                "description": "The moderator's low value (default: the smaller value of a binary moderator, else its mean − SD;\nunweighted, over the rows of positive weight).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -395,7 +395,7 @@
     ]
   },
   "semantics": {
-    "summary": "Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct\n(ADE) and total effects at a low and a high value of a moderator W that enters both models.\n\nWith `method: \"monteCarlo\"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator\nmodel's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are\nthe interactions of the treatment and the mediator with W (0 when absent); the estimates come from the fitted\ncoefficients. These draws are in 4 or more dimensions, where rStats.js's eigenvector signs may differ from R's, so the\nintervals agree with R's statistically, not digit for digit. With `method: \"mediate\"`, {@link mediate} is run at\nW = wLow and W = wHigh (R's `covariates`) from the same generator state, and the index's draws are the differences\nof the average ACME draws; these equal R's under the same {@link setSeed }. Not an R function. ReactiveStat composes\nit from `mvrnorm` or `mediate`.",
+    "summary": "Moderated mediation with the index of moderated mediation, as ReactiveStat computes it: the indirect (ACME), direct\n(ADE) and total effects at a low and a high value of a moderator W that enters both models.\n\n`method: \"monteCarlo\"` refuses a model that is not linear and any other term with the treatment (mediator model) or\nwith the treatment or mediator (outcome model), a treatment × mediator interaction for example: use `\"mediate\"` then.\nA boolean or \"0\"/\"1\" treatment or moderator is the 0/1 number, whatever its contrasts.\n\nWith `method: \"monteCarlo\"` (linear models) all coefficients of both models are drawn by {@link mvrnorm}, the mediator\nmodel's first, and ACME(w) = (t1 − t0)(a1 + a3 w)(b1 + b3 w), ADE(w) = (t1 − t0)(c1 + c3 w), where a3, b3 and c3 are\nthe interactions of the treatment and the mediator with W (0 when absent); the estimates come from the fitted\ncoefficients. These draws are in 4 or more dimensions, where rStats.js's eigenvector signs may differ from R's, so the\nintervals agree with R's statistically, not digit for digit. With `method: \"mediate\"`, {@link mediate} is run at\nW = wLow and W = wHigh (R's `covariates`) from the same generator state, and the index's draws are the differences\nof the average ACME draws; these equal R's under the same {@link setSeed }. Not an R function. ReactiveStat composes\nit from `mvrnorm` or `mediate`.",
     "details": [
       "The index of moderated mediation is the difference of the average causal mediation effect (ACME) at wHigh and at wLow, and its interval is taken at confLevel.",
       "The default method is \"monteCarlo\" when both models are linear and \"mediate\" otherwise; nmc and sims apply only to their own method, and robustSE applies only to the \"mediate\" method.",
@@ -1928,6 +1928,15 @@
   "verification": {
     "tests": [
       "test/edge116117Third.test.ts",
+      "test/fix1492-causal-review.test.ts",
+      "test/fix1492-m1-names.test.ts",
+      "test/fix1492-p7-causal.test.ts",
+      "test/fix1492-q13-causal.test.ts",
+      "test/fix1492-q17-causal.test.ts",
+      "test/fix1492-q2-causal.test.ts",
+      "test/fix1492-q21-causal.test.ts",
+      "test/fix1492-q9-causal.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/mediationProcedures.test.ts",
       "test/resultWarnings134b.test.ts"
     ],

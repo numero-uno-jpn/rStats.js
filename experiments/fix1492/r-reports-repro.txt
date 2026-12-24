@@ -1,0 +1,28 @@
+[1] "survfit: robust se(rmean), weights w and 100 w"
+    rmean se(rmean) 
+12.144385  2.077792 
+[1] 0.09514151 0.18105695 0.18105695
+     rmean  se(rmean) 
+12.1443849  0.2077792 
+[1] 0.09514151 0.18105695 0.18105695
+[1] "quantile type 1 at 0.07 of 1:100"
+7% 
+ 8 
+29% 
+ 29 
+[1] "predict of a rank-deficient fit, x in two units"
+                  1 
+1.0000000 0.1723603 
+[1] "prediction from rank-deficient fit; attr(*, \"non-estim\") has doubtful cases"
+                      1 
+0.000000001 0.172360253 
+[1] "no warning"
+[1] "pwr.r.test at r = 0, sig.level 0.9, greater"
+[1] 0.1015791
+[1] "process.capability: Cpm interval at a target 2 sd away"
+         Value      2.5%     97.5%
+Cp   1.4863387 1.2794786 1.6928554
+Cp_l 1.5267995 1.3400929 1.7135062
+Cp_u 1.4458778 1.2681917 1.6235639
+Cp_k 1.4458778 1.2341517 1.6576039
+Cpm  0.6647109 0.5413608 0.7878209

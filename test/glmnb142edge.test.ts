@@ -264,10 +264,16 @@ describe("fits of degenerate and extreme data against R", () => {
     check("sqrt", glmNb("Days ~ Age + z", d, { link: "sqrt" }), R.sqrt_tight!, 1e-7);
     check("identity", glmNb("Days ~ Age", d, { link: "identity" }), R.identity_age!, 1e-7);
     const steep = { y: [0, 0, 0, 1, 0, 2, 9, 14, 30, 55], x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
-    for (const [e, f] of [[R.identity!, () => glmNb("Days ~ Age + z", d, { link: "identity" })], [R.identity_steep!, () => glmNb("y ~ x", steep, { link: "identity" })], [R.sqrt_steep!, () => glmNb("y ~ x", steep, { link: "sqrt" })]] as const) {
+    // the maxima have a mean of 0, where the restarted fit is not confirmed as a maximum (D1013): the error stays, as R's
+    for (const [e, link] of [[R.identity_steep!, "identity"], [R.sqrt_steep!, "sqrt"]] as const) {
       expect(e.error).toMatch(/no valid set of coefficients/);
-      expect(f).toThrow(/no valid set of coefficients/);
+      expect(() => glmNb("y ~ x", steep, { link })).toThrow(/no valid set of coefficients/);
     }
+    // R stops here too; the fit started again reaches the maximum: above the model without z, whose fit R gives
+    expect(R.identity!.error).toMatch(/no valid set of coefficients/);
+    let withZ: number | undefined;
+    try { withZ = glmNb("Days ~ Age + z", d, { link: "identity" }).twoLogLik; } catch (e) { expect(String(e)).toMatch(/no valid set of coefficients/); }
+    if (withZ !== undefined) expect(withZ).toBeGreaterThan(glmNb("Days ~ Age", d, { link: "identity" }).twoLogLik - 1e-6);
   });
 
   it("a covariate plus 1e8 and 1e12: R's fit, and the aliased column as R", () => {

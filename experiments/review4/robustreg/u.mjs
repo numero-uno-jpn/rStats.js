@@ -1,0 +1,2 @@
+import * as N from '../lib/new.mjs';import * as O from '../lib/old.mjs';import{rng}from'./lib.mjs';
+const c={};for(let s=1;s<4000;s++){const r=rng(s*611953);const n=8+Math.floor(r()*25);const x=Array.from({length:n},()=>45000+Math.floor(r()*5)),z=x.map(()=>Math.floor(r()*2)),y=x.map(a=>a-45000+Math.floor(r()*5));const tau=[.25,.5,.75][s%3];const q=(L)=>{try{const f=L.rq('y~x+z',{x,y,z},{tau});L.rqSummary(f);return'ok'}catch(e){return e.message.slice(0,40)}};const k='new '+q(N)+' | old '+q(O);c[k]=(c[k]??0)+1}console.log(c)

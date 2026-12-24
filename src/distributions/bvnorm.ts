@@ -15,7 +15,7 @@ import { naNumber, naNumbers } from "../internal/missing.js";
 import { pnorm } from "./normal.js";
 
 /** Nodes in (0, 1) and weights of the n-point Gauss-Legendre rule on [−1, 1] (the symmetric half), by Newton's method */
-function gaussLegendre(n: number): { x: number[]; w: number[] } {
+export function gaussLegendre(n: number): { x: number[]; w: number[] } {
   const x: number[] = [];
   const w: number[] = [];
   for (let i = 1; i <= n / 2; i++) {
@@ -137,6 +137,12 @@ export function pbvnorm(lower: readonly [number, number] | readonly number[], up
   if (!(a1 < b1 && a2 < b2)) return 0;
   // reflect a rectangle in the lower half into the upper half
   if (a1 + b1 + a2 + b2 < 0) [a1, a2, b1, b2] = [-b1, -b2, -a1, -a2];
+  // (a coordinate unbounded in both directions, or one unbounded below and the other above: that sum is NaN, and a
+  // coordinate in its lower half is reflected alone, with the sign of rho)
+  else if (Number.isNaN(a1 + b1 + a2 + b2)) {
+    if (a1 + b1 < 0) [a1, b1, rho] = [-b1, -a1, -rho];
+    if (a2 + b2 < 0) [a2, b2, rho] = [-b2, -a2, -rho];
+  }
   const p = orthant(a1, a2, rho) - orthant(a1, b2, rho) - orthant(b1, a2, rho) + orthant(b1, b2, rho);
   return Math.max(0, p);
 }

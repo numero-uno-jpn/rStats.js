@@ -1,0 +1,21 @@
+# Changes of block A (offset)
+
+- step, stepAIC, add1: with offset() in the formula, the refits dropped it (lm and glm). Returned another model's deviance and coefficients (poisson: 1.815 for 24.54). Now the offset stays in every refit.
+- drop1, step (lm): deviances from y instead of y - offset (61.84 for 673.08). Now y - offset.
+- add1, step: a scope term that is a call new to the model (log(w)) threw "object 'log(w)' not found". Now evaluated.
+- Anova type II/III (lm): term sums of squares from y (61.18 for 25.62). Now y - offset.
+- anova, modelTables, lmInfluence family: modelTables(type "means") added the grand mean of y to projections of y - offset. Now the grand mean of y - offset.
+- aov with Error(): offset() was ignored. Now subtracted.
+- lm/aov formula fits: new field `offset` (the sum of the formula's offset() terms, rows used).
+- geeglm: offsets other than offset(v) and offset(log(v)) were silently dropped. Now every offset() expression is used; `model.offsetTerms` holds the term texts.
+- polr: offset() not written as `+ offset(name)` was ignored (first position, inside parentheses, expressions). Now used; predict with newdata evaluates them.
+- emmeans on polr: threw a TypeError with offset(o). Now works. A `scale` holding only an offset did not divide the location offset.
+- coxme: offset() ignored. Now used, and kept by coxmeAnova's refits.
+- survfit (formula): offset() ignored silently. Now with the warning "Offset term ignored".
+- glmnetPredict: a fit with an offset predicted with offset 0 when none was given. Now an error.
+- emmeans counterfactuals: glm's `offset` option (and a mixed model's) entered as its mean for every observation (A 10.20 and B 8.20 for one model). Now each observation's own.
+- emmeans: contrasts of equal offsets left rounding residues; joint tests of del.eff, and jointTests, threw. jointTests of a two-factor fit with offset() threw.
+- format of an emmGrid: estimates without the offset (differing from emmSummary). Now with it.
+- mediate: offset() in a formula gave wrong effects; now an error. I(M^2), I(X*M), log(M), poly() of treatment or mediator stayed at the observed values (d0 1.43 for about 3.16) or errored; now they follow. boot: true with a transformed term threw a TypeError.
+- lmerStep: the returned formula read offset(offset(offset(z))). Now offset(z).
+- lda, ppr, loess, rma/rmaMv mods: offset() now a RangeError naming offset.

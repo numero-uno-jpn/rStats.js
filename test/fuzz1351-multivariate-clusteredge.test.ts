@@ -10,7 +10,7 @@
 //   clusters, widths and probabilities, breaks and centres times the scale, sums of squares times its square. This
 //   holds where R breaks down too (its sums of squares overflow), so it shows that rStats.js is right there.
 import { describe, expect, it } from "vitest";
-import { CALLS, TOL, arr, num, type Fields, type In } from "./helpers/cluster138.js";
+import { CALLS, D_FIXED, D_UNDERFLOW, D_WHOLE, TOL, arr, byThreshold, fixedKept, num, wholeNp, type Fields, type In } from "./helpers/cluster138.js";
 import { checkFuzz, fuzzCases, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import { setWarningHandler } from "../src/index.js";
 
@@ -65,6 +65,9 @@ function exactTie(c: FuzzCase): boolean {
 // a rule for several functions (classIntervals' shared array and the style families): fn "*" with their names
 type KnownRule = KnownFuzz & { fns?: readonly string[] };
 const KNOWN_ALL: KnownRule[] = [
+  { fn: "classIntervals.quantile", when: (c) => wholeNp(c, expand(c.input)), reason: D_WHOLE },
+  { fn: "*", fns: ["classIntervals", "classIntervals.fixed"], when: (c) => fixedKept(c, expand(c.input)), reason: D_FIXED },
+  { fn: "predict.naiveBayes", when: (c) => byThreshold(c, expand(c.input)), reason: D_UNDERFLOW },
   {
     fn: "Ckmeans.1d.dp",
     when: (c) => arr(c.input.raw).includes("NA") && c.r.error === undefined,

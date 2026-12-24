@@ -172,6 +172,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-meta2-labels.test.ts",
       "test/fuzz1351-tests-Cnet.test.ts",
       "test/netmeta.test.ts"
     ],

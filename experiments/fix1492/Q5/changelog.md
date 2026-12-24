@@ -1,0 +1,9 @@
+- bootTTOST: in data with decimals, a resample with no spread had a standard error of 1e-17, and a studentized limit could be 5e13; now it is that of whole numbers, scaled.
+- mcreg (methodBootstrapCi "tBoot"): the same, limits of 1e14 where whole numbers give Infinity.
+- rqSummary (se "boot"): data on a line gave standard errors of 1e-16; now 0.
+- predict, glmPredict, predictionBandData, predictSmoothSpline, predictRma, predictRmaMv, predictArima, predictBasis: new data of nothing but "" gave the value at 0 (the intercept) or an error of its own; now as null.
+- predictions from formula fits: a column of nothing but "" stopped with an error, and "" beside given levels was "new level"; now NaN.
+- qcc, cusum, ewma, mqcc: "" alone in newdata was "" or 0; now missing.
+- ansariTest (confInt, large samples): up to 100 s and 3 GB; now 0.3 s for normal data of 8000 per group (skewed data 3 s).
+- report(): "one-sided" is said where the infinite limit or estimate comes from the data.
+- readSav: an encoding record naming ASCII is treated as the ASCII codes are.

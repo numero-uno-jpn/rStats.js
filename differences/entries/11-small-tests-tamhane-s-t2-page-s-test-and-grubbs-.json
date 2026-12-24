@@ -537,6 +537,108 @@
       ]
     },
     {
+      "id": "D1596",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`manyOneUTest`, `pageTest`, `quadeTest` where PMCMRplus is wrong** (1.49.2): with unequal group sizes PMCMRplus's many-to-one U test centres the statistic wrongly (the centre is n1 nj / 2); its Page test takes the continuity correction toward the same side whatever the alternative; its Quade test gives a p-value where every block without ranks spread makes the statistic undefined (rStats.js: NaN).",
+        "ja": "- **PMCMRplus が誤る `manyOneUTest`・`pageTest`・`quadeTest`** (1.49.2): 群の人数が違うと、PMCMRplus の対照群との U 検定は統計量の中心が誤ります (中心は n1 nj / 2)。Page 検定の連続修正は対立仮説によらず同じ側に向きます。Quade 検定は、順位のばらつきがなく統計量が定義できない場合にも p 値を返します (rStats.js は NaN)。"
+      },
+      "functions": [
+        "manyOneUTest",
+        "pageTest",
+        "quadeTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output of R and of the package (the experiment), not an outside reading"
+      },
+      "reports": [
+        "R096",
+        "R102"
+      ],
+      "evidence": [
+        "experiments/fix1492/B/01-ranks.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1658",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The two-sided permutation test of `shirleyWilliamsTest`** (`method: \"boot\"`, 1.49.2): the larger of the statistics in the two directions, so that x and −x have one p; PMCMRplus uses the upward one only (p 0.0705 for x and 0.7628 for −x).",
+        "ja": "- **`shirleyWilliamsTest` の両側の並べ替え検定** (`method: \"boot\"`、1.49.2): 2 つの向きの統計量の大きい方を使うので、x と −x の p は同じです。PMCMRplus は上向きだけを使います (x で p 0.0705、−x で 0.7628)。"
+      },
+      "functions": [
+        "shirleyWilliamsTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R104"
+      ],
+      "evidence": [
+        "experiments/fix1492/J5/02-packages.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:multiple-comparisons",
+        "pkg:PMCMRplus",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1329",
       "kind": "item",
       "section": {

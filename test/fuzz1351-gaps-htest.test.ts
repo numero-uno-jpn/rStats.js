@@ -41,7 +41,11 @@ const CALLS: Record<string, FuzzCall> = {
       return ht(y === undefined ? wilcoxTest(nums(i.x), o as Any) : wilcoxTest(nums(i.x), y, o as Any));
     },
   },
-  "pairwise.wilcox.test": { call: (i, o) => pw(pairwiseWilcoxTest(nums(i.x), labels(i.g), o as Any)) },
+  "pairwise.wilcox.test": { 
+    call: (i, o) => pw(pairwiseWilcoxTest(nums(i.x), labels(i.g), o as Any)),
+    // differences tied up to rounding by default, where R splits them (experiments/fix1492/J5/log.md)
+    rankedAsComputed: [113, 120, 126, 132, 140, 151, 154, 158, 168, 171, 195, 200, 207, 212],
+  },
   "pairwise.t.test": { call: (i, o) => pw(pairwiseTTest(nums(i.x), labels(i.g), o as Any)), keepStrings: true },
   "chisq.test": {
     call: (i, o) => {
@@ -74,21 +78,10 @@ const signedExactTied = (c: FuzzCase): boolean => {
   const d = signedDiffs(c);
   return one && c.opts["conf.int"] === true && c.opts.exact !== false && (c.opts.exact === true || d.length < 50) && tiesOrZeros(d);
 };
-/** The exact two-sample interval with ties among the pooled (x - mu, y): the conditional interval (D0079, R-devel's rule) */
-const twoSampleExactTied = (c: FuzzCase): boolean => {
-  if (c.input.y === null || c.input.y === undefined || c.opts.paired === true || c.opts["conf.int"] !== true || c.opts.exact === false) return false;
-  const mu = Number(c.opts.mu ?? 0);
-  const x = nums(c.input.x).filter((v) => !Number.isNaN(v));
-  const y = nums(c.input.y).filter((v) => !Number.isNaN(v));
-  if (c.opts.exact !== true && !(x.length < 50 && y.length < 50)) return false;
-  const all = [...x.map((v) => v - mu), ...y];
-  return new Set(all).size < all.length;
-};
 const B = (c: FuzzCase): number | undefined => (c.opts.B === undefined ? undefined : Number(c.opts.B));
 
 const KNOWN: KnownFuzz[] = [
-  { fn: "wilcox.test", when: signedExactTied, reason: "D0078, D0079: the exact conditional interval of the signed rank test (one sample or paired) with ties or zeros: R 4.6.2 rejects at the lower end where P(V > v) <= a' (a strict tail), never reaches -Inf, and measures the level under the shifted data's own scores; rStats.js follows R-devel r91087 (P(V >= v), the original data's null distribution)" },
-  { fn: "wilcox.test", when: twoSampleExactTied, reason: "D0079: the exact conditional interval of the rank sum test with ties: R 4.6.2 scans with the shifted data's own null distribution; rStats.js follows R-devel r91087 (the original data's null distribution)" },
+  { fn: "wilcox.test", when: signedExactTied, reason: "D0078, D0079: the exact conditional interval of the signed rank test (one sample or paired) with ties or zeros: R 4.6.2 rejects at the lower end where P(V > v) <= a' (a strict tail), never reaches -Inf, and tests between the Walsh averages only; rStats.js's is the inverse of its test (1.49.2)" },
   { fn: "chisq.test", when: (c) => c.opts["simulate.p.value"] === true && !(Number.isInteger(B(c)) && B(c)! > 0) && c.r.error === undefined, reason: "D0590: B must be a positive integer; R runs no simulation for B = 0 (and B = 0.5) and returns p = (1 + 0) / (B + 1), a value computed from no replicates" },
   { fn: "fisher.test", when: (c) => c.opts["simulate.p.value"] === true && !(Number.isInteger(B(c)) && B(c)! > 0) && c.r.error === undefined, reason: "D0590: B must be a positive integer (see chisq.test)" },
 ];

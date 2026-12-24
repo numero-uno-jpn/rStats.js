@@ -1,0 +1,20 @@
+wp r=-0.5 rho0=0.3 : 0.5000000 0.6599148 
+wp r=0.5 rho0=0.3 : 0.5000000 0.6599148 
+wp solve n r=-0.2 : 690.35 
+wp solve r : f() values at end points not of opposite sign 
+wp solve r rho0=-0.3 : f() values at end points not of opposite sign 
+paired null5 : 7.145837e-07 
+paired null5 one : 2.753395e-06 
+paired null5 strict : 0.8294072 
+paired null.2 : 0.9999997 
+supb .5 .6 solve sides 1 : 606.0   0.8 
+supb .3 .7 n sides 1 : 200.0000000   0.9999999 
+supb .65 .6 n sides 1 : 200.0   0.1 
+supb .5 .6 solve sides 2 : 770.0   0.8 
+supb .3 .7 n sides 2 : 200.0000000   0.9999997 
+supb .65 .6 n sides 2 : 2e+02 5e-02 
+supc 3 7 n : argument "sided.test" is missing, with no default 
+equb .3 .6 solve : 194.0   0.8 
+equb .3 .6 n : 556   1 
+pROC kappa 1 : 101.3433 101.3433 
+pROC kappa 4 : 101.3433 405.3732 

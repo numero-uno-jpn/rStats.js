@@ -9,14 +9,14 @@ import { formulaInfoOf, predictionMatrix, predictionState } from "./formulaPredi
 import { ldexp } from "../internal/summary.js";
 import { termsOf, type FormulaNode } from "./formula.js";
 import type { DataFrame } from "./modelFrame.js";
-import { clmState, independentColumns, type ClmResult } from "./clm.js";
+import { clmFarLocation, clmFarScale, clmState, conditionedState, farScaleRow, independentColumns, newRows, type ClmResult } from "./clm.js";
 import { clmmState, type ClmmResult } from "./clmm.js";
-import { polrVcov, type PolrResult } from "./polr.js";
+import { polrCoordinates, polrVcov, type PolrResult } from "./polr.js";
+import { basisRow } from "./ordinalBasis.js";
 import { linkCdf, linkLogCdf, linkLogDensity, type ClmLink } from "./clmCore.js";
-import { nullBasisOf } from "./emmGrid.js";
-import { dot } from "./emmLinalg.js";
+import { nullBasisOf, nullComponents } from "./emmEstimable.js";
 import { unreported } from "../internal/warnings.js";
-import { maxOf } from "../internal/extremes.js";
+import { fittedLevelsOf } from "../internal/levels.js";
 
 /**
  * The non-estimability test of new rows of a full location design (intercept included) whose columns `aliased` were
@@ -25,13 +25,8 @@ import { maxOf } from "../internal/extremes.js";
  */
 function nonEstimableBy(train: readonly (readonly number[])[], aliased: readonly boolean[], rowsOf: (nd: DataFrame) => number[][]): ((nd: DataFrame) => boolean[]) | undefined {
   if (!aliased.some(Boolean)) return undefined;
-  const { basis, scales } = nullBasisOf(train, aliased);
-  return (nd) => rowsOf(nd).map((l) => {
-    if (l.some((v) => Number.isNaN(v))) return true;
-    const ls = l.map((v, j) => v / scales[j]!);
-    const size = maxOf(ls.map(Math.abs));
-    return size > 0 && basis.some((nb) => Math.abs(dot(ls, nb)) > 1e-8 * size);
-  });
+  const basis = nullBasisOf(train, aliased);
+  return (nd) => rowsOf(nd).map((l) => l.some((v) => Number.isNaN(v)) || nullComponents(basis, l).some((v) => v !== 0));
 }
 
 /**
@@ -49,6 +44,8 @@ export interface OrdinalRows {
   s: number[][];
   offset: number[];
   sOffset: number[];
+  /** Where `x` and `n` are on one basis: the rows with the nominal part at its mean over the rows (mode "latent") */
+  latent?: { x: number[][]; n: number[][] };
 }
 
 /** What the grid needs from an ordinal fit */
@@ -70,6 +67,11 @@ export interface OrdinalInfo {
   nN: number;
   pX: number;
   pS: number;
+  /**
+   * The coefficients are those of the fit's centred scale covariates (a scale covariate far from 0, see clmFarScale):
+   * the rows' S is centred, and a location offset would have to be divided by exp(kappa)
+   */
+  centredScale?: boolean;
   /** The variables of the scale formula (the grid of mode "scale") */
   scaleRhs?: FormulaNode;
   /** Which rows of new data are not estimable from the location design (columns aliased within it) */
@@ -85,16 +87,23 @@ export const ordinalLinkName = (l: ClmLink): string => LINK_NAMES[l];
 export function ordinalParts(fit: object): {
   info: OrdinalInfo; bhat: number[]; coefNames: string[]; cov: number[][]; covExp: number[]; data: DataFrame; rows: number[];
   rhs: FormulaNode; terms: { label: string; variables: string[] }[];
+  /** The case weights of those rows (the grid's frequencies are of the cases) */
+  weights?: ArrayLike<number> & Iterable<number>;
   /** The fit's factor levels in its order (experiments/debug144-log.md E1) */
   xlevels: Record<string, readonly string[]>;
 } | undefined {
-  const cs = clmState(fit);
-  if (cs !== undefined) {
-    const f = fit as ClmResult;
+  const given = clmState(fit);
+  if (given !== undefined) {
+    const f = fit as ClmResult, cs = conditionedState(f, given);
     const nAlpha = Object.keys(f.alpha).length;
     const freeIdx = f.coefNames.map((_, i) => i).filter((i) => cs.free[i]);
     const pos = (full: number): number => freeIdx.indexOf(full);
     const a = cs.problem.tJac[0]!.length;
+    // a covariate far from 0: the model's grid is computed in the coordinates of the fit (centred columns, a basis of
+    // nearly collinear ones), where exp(z zeta) and the thresholds stay in the range of a double and the variance of a
+    // row is not the small difference of large terms
+    const far = cs.oCentre === undefined && cs.problem.offset.every((o) => o === 0) ? clmFarScale(cs) : undefined;
+    const inFit = far !== undefined || cs !== given || clmFarLocation(cs);
     const nAll = cs.nNames.length, xAll = cs.xNames.length;
     const info: OrdinalInfo = {
       kind: "clm", link: f.link, cuts: f.Theta.columns.slice(), response: cs.response, categories: f.yLevels.slice(),
@@ -104,6 +113,11 @@ export function ordinalParts(fit: object): {
       ...(cs.scaleInfo === undefined ? {} : { scaleRhs: cs.scaleInfo.rhs }),
       rows: (nd, scaleOnly = false) => {
         const nRows = Object.values(nd)[0]?.length ?? 0;
+        if (inFit && !scaleOnly) {
+          const r = newRows(cs, nd);
+          const latent = cs.basis === undefined || cs.nKeep.length < 2 ? undefined : newRows(cs, nd, true);
+          return { ...(latent === undefined ? {} : { latent: { x: latent.X, n: latent.N } }), x: r.X, n: r.N, s: far === undefined ? r.S : r.S.map((v) => farScaleRow(far, v, cs.sExp)), offset: cs.oCentre === undefined ? r.offset : r.offset.map((v) => v + cs.oCentre!), sOffset: r.sOffset };
+        }
         const pm = scaleOnly ? { x: Array.from({ length: nRows }, () => cs.xNames.map(() => 0).concat(cs.hasIntercept ? [0] : [])), offset: new Array<number>(nRows).fill(0) } : predictionMatrix(cs.location, nd);
         const x = pm.x.map((r) => cs.xKeep.map((j) => r[(cs.hasIntercept ? 1 : 0) + j]!));
         let n: number[][] = x.map(() => [1]);
@@ -115,11 +129,17 @@ export function ordinalParts(fit: object): {
         if (cs.scaleInfo !== undefined) {
           const ps = predictionMatrix(cs.scaleInfo, nd);
           s = ps.x.map((r) => cs.sKeep.map((j) => r[(cs.scaleInfo!.intercept ? 1 : 0) + j]!));
+          if (inFit) {
+            // (mode "scale": the coefficients are those of the fit's columns, and nothing is taken out of a row)
+            const exps = far?.sExp ?? cs.sExp;
+            s = s.map((r) => { const own = r.map((v, t) => ldexp(v, -exps[t]!)); return far?.T === undefined ? own : own.map((_, k) => own.reduce((acc, v, t) => acc + v * far.T![t]![k]!, 0)); });
+          }
           sOffset = ps.offset;
         }
         return { x, n, s, offset: pm.offset, sOffset };
       },
     };
+    if (far !== undefined) info.centredScale = true;
     void nAll;
     {
       // estimability within the location design (columns aliased by the nominal part are estimable through it)
@@ -136,38 +156,50 @@ export function ordinalParts(fit: object): {
     if (cs.nominalInfo !== undefined) parts.push(cs.nominalInfo.rhs);
     const rhs = parts.reduce((l, r) => ({ type: "binary", op: "+", left: l, right: r }));
     const data = atRows(cs.data, f.rows);
+    let bhat = f.coefficients.filter((_, i) => cs.free[i]), cov = cs.cov, covExp = cs.exps.slice();
+    if (inFit) {
+      // (the offsets of the rows are the data's: what the fit took out of them goes back into the thresholds)
+      bhat = (far ?? cs).psi.map((v, i) => v + (i < a ? (cs.shift?.[i] ?? 0) * (cs.oCentre ?? 0) : 0));
+      cov = (far ?? cs).vInternal;
+      covExp = bhat.map(() => 0);
+    }
     return {
-      info, bhat: f.coefficients.filter((_, i) => cs.free[i]), coefNames: f.coefNames.filter((_, i) => cs.free[i]),
-      cov: cs.cov, covExp: cs.exps.slice(), data, rows: f.rows, rhs,
+      info, bhat, coefNames: f.coefNames.filter((_, i) => cs.free[i]),
+      cov, covExp, data, rows: f.rows, weights: cs.problem.weights.map((w) => w * 2 ** cs.wExp), rhs,
       terms: cs.description.terms,
       xlevels: { ...cs.nominalInfo?.xlevels, ...cs.scaleInfo?.xlevels, ...cs.location.xlevels },
     };
   }
   const ms = clmmState(fit);
   if (ms !== undefined) {
-    const f = fit as ClmmResult;
+    const f = fit as ClmmResult, { own } = ms;
     const a = f.tJac[0]!.length, pX = ms.xNames.length;
     const info: OrdinalInfo = {
       kind: "clmm", link: f.link, cuts: f.yLevels.slice(0, -1).map((l, j) => `${l}|${f.yLevels[j + 1]}`), response: ms.location.rhs === undefined ? "" : responseOf(f.formula),
       categories: f.yLevels.slice(), tJac: f.tJac, a, alphaAt: (_c, q) => q, betaAt: (r) => a + r, zetaAt: () => -1, nN: 1, pX, pS: 0,
       rows: (nd) => {
         const pm = predictionMatrix(ms.location, nd);
-        const idx = ms.xNames.map((nm) => ms.location.colNames.indexOf(nm));
-        const x = pm.x.map((r) => idx.map((j) => r[j]!));
+        // (by position: a level of a factor and a variable can give two columns one name)
+        const raw = pm.x.map((r) => ms.xKeep.map((j) => r[j]!));
+        // (on the coordinates of the fit where it has them)
+        const x = own === undefined ? raw : raw.map((r) => basisRow({ mean: r.map(() => 0), T: own.T }, r.map((v, k) => ldexp(v - ms.xCentre[k]!, -ms.xExp[k]!))));
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: pm.offset, sOffset: x.map(() => 0) };
       },
     };
     {
-      const names = ms.location.colNames;
-      const train = predictionMatrix(ms.location, atRows(dataOfLocation(ms.location), f.rows)).x;
-      const ne = nonEstimableBy(train, names.map((nm) => nm !== "(Intercept)" && !ms.xNames.includes(nm)), (nd) => predictionMatrix(ms.location, nd).x);
+      // (the thresholds are the constant of a formula without one: a level's column dropped for it is a combination of
+      // the constant and the others)
+      const has = ms.location.intercept, first = has ? 0 : 1;
+      const full = (nd: DataFrame): number[][] => predictionMatrix(ms.location, nd).x.map((r) => (has ? r : [1, ...r]));
+      const train = full(atRows(dataOfLocation(ms.location), ms.structure.rows));
+      const ne = nonEstimableBy(train, train[0]!.map((_, j) => j > 0 && !ms.xKeep.includes(j - first)), full);
       if (ne !== undefined) info.nonEstimable = ne;
     }
     const k = ms.nFixed;
     return {
-      info, bhat: f.coefficients.slice(), coefNames: f.coefNames.slice(),
-      cov: ms.cov.slice(0, k).map((r) => r.slice(0, k)), covExp: ms.exps.slice(0, k),
-      data: atRows(dataOfLocation(ms.location), f.rows), rows: f.rows, rhs: fixedRhs(ms.location.rhs),
+      info, bhat: own?.psi ?? f.coefficients.slice(), coefNames: f.coefNames.slice(),
+      cov: own?.cov ?? ms.cov.slice(0, k).map((r) => r.slice(0, k)), covExp: own?.cov.map(() => 0) ?? ms.exps.slice(0, k),
+      data: atRows(dataOfLocation(ms.location), ms.structure.rows), rows: f.rows, weights: ms.problem.weights, rhs: fixedRhs(ms.location.rhs),
       terms: termList(ms.location.rhs), xlevels: ms.location.xlevels,
     };
   }
@@ -177,33 +209,45 @@ export function ordinalParts(fit: object): {
     const pX = m.columnNames.length, J = m.responseLevels.length;
     const link: ClmLink = m.method === "logistic" ? "logit" : (m.method as ClmLink);
     const tJac = Array.from({ length: J - 1 }, (_, j) => Array.from({ length: J - 1 }, (_, k) => (j === k ? 1 : 0)));
+    // the offset argument of polr (not an offset() term) enters the grid as its mean, as glm's does
+    let external = 0;
+    if (m.externalOffset) {
+      const train = design({ response: undefined, rhs: m.rhs }, atRows(polrData(pf), m.rows), { levels: fittedLevelsOf(m.factorLevels), contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) }).offset;
+      external = m.offset.reduce((s, v, i) => s + v - (train?.[i] ?? 0), 0) / m.offset.length;
+    }
+    // The columns the fit kept, by position in the design without its intercept (a level of a factor and a variable can
+    // give two columns one name); by name for a fit stored without the positions
+    const keptOf = (names: readonly string[]): number[] => m.columns ?? m.columnNames.map((nm) => names.indexOf(nm));
+    // (nearly collinear columns, a date and its square: the grid is computed on the columns made orthogonal, where the
+    // variance of a row is not the small difference of large terms)
+    const own = polrCoordinates(pf);
     const info: OrdinalInfo = {
       kind: "polr", link, cuts: Object.keys(pf.zeta), response: m.response, categories: m.responseLevels.slice(), tJac, a: J - 1,
       alphaAt: (_c, q) => pX + q, betaAt: (r) => r, zetaAt: () => -1, nN: 1, pX, pS: 0,
       rows: (nd) => {
-        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
+        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: fittedLevelsOf(m.factorLevels), contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
         const first = d.terms.intercept ? 1 : 0;
-        const names = d.colNames.slice(first);
-        const cols = m.columnNames.map((nm) => names.indexOf(nm));
-        const x = d.x.map((r) => cols.map((j) => r[first + j]!));
-        const off = m.offsetColumn === undefined ? x.map(() => 0) : Array.from(nd[m.offsetColumn] as ArrayLike<number>, Number);
+        const cols = keptOf(d.colNames.slice(first));
+        const raw = d.x.map((r) => cols.map((j) => r[first + j]!)), x = own === undefined ? raw : raw.map(own.row);
+        const off = x.map((_, i) => (d.offset?.[i] ?? 0) + external);
         return { x, n: x.map(() => [1]), s: x.map(() => []), offset: off, sOffset: x.map(() => 0) };
       },
     };
     {
       const fullRows = (nd: DataFrame): { x: number[][]; names: string[] } => {
-        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: m.factorLevels, contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
+        const d = design({ response: undefined, rhs: m.rhs }, nd, { levels: fittedLevelsOf(m.factorLevels), contrasts: m.contrasts as Record<string, DesignContrast>, ...predictionState(fit) });
         return { x: d.terms.intercept ? d.x : d.x.map((r) => [1, ...r]), names: d.terms.intercept ? d.colNames : ["(Intercept)", ...d.colNames] };
       };
       const tr = fullRows(atRows(polrData(pf), m.rows));
-      const ne = nonEstimableBy(tr.x, tr.names.map((nm) => nm !== "(Intercept)" && !m.columnNames.includes(nm)), (nd) => fullRows(nd).x);
+      const kept = keptOf(tr.names.slice(1));
+      const ne = nonEstimableBy(tr.x, tr.names.map((_, j) => j > 0 && !kept.includes(j - 1)), (nd) => fullRows(nd).x);
       if (ne !== undefined) info.nonEstimable = ne;
     }
-    const v = unreported(() => polrVcov(pf));
+    const v = unreported(() => polrVcov(pf)), names = v.rows.slice();
     const data = atRows(polrData(pf), m.rows);
     return {
-      info, bhat: [...Object.values(pf.coefficients), ...Object.values(pf.zeta)], coefNames: v.rows.slice(), cov: v.values, covExp: v.rows.map(() => 0),
-      data, rows: m.rows, rhs: m.rhs, terms: termList(m.rhs), xlevels: m.factorLevels,
+      info, bhat: own?.bhat ?? [...Object.values(pf.coefficients), ...Object.values(pf.zeta)], coefNames: names, cov: own?.cov ?? v.values, covExp: v.rows.map(() => 0),
+      data, rows: m.rows, weights: m.weights, rhs: m.rhs, terms: termList(m.rhs), xlevels: m.factorLevels,
     };
   }
   return undefined;
@@ -280,7 +324,8 @@ export function ordinalRowsFor(
   rescale: readonly [number, number],
 ): { linear: true; linfct: number[][]; offset: number[] } | { linear: false; values: number[]; jac: number[][] } {
   const nRows = rows.x.length, P = b.length, m = info.tJac.length, J = m + 1;
-  const hasScale = info.pS > 0;
+  // (a scale model of offset() terms only has no coefficients, but its offset still divides eta)
+  const hasScale = info.pS > 0 || rows.sOffset.some((v) => v !== 0);
   // the grid average of the nominal rows (latent) and of the log scale (latent with scale)
   const nBar = Array.from({ length: info.nN }, (_, c) => rows.n.reduce((s, r) => s + r[c]!, 0) / nRows);
   if (mode === "scale") {
@@ -290,13 +335,15 @@ export function ordinalRowsFor(
     };
   }
   if (mode === "latent") {
+    // (on a basis of the nominal and location columns together: the rows with the nominal part at its mean)
+    const at = rows.latent ?? { x: rows.x, n: rows.x.map(() => nBar) };
     // xβ + o − mean_j θ_j (nominal effects at their grid average), / exp(the grid average of the log scale)
     const base = (i: number): { v: number; g: number[] } => {
       const g = new Array<number>(P).fill(0);
       let v = rows.offset[i]!;
-      for (let k = 0; k < info.pX; k++) { v += rows.x[i]![k]! * b[info.betaAt(k)]!; g[info.betaAt(k)] = rows.x[i]![k]!; }
+      for (let k = 0; k < info.pX; k++) { v += at.x[i]![k]! * b[info.betaAt(k)]!; g[info.betaAt(k)] = at.x[i]![k]!; }
       for (let c = 0; c < info.nN; c++) for (let q = 0; q < info.a; q++) {
-        const coef = (nBar[c]! * info.tJac.reduce((s, row) => s + row[q]!, 0)) / m;
+        const coef = (at.n[i]![c]! * info.tJac.reduce((s, row) => s + row[q]!, 0)) / m;
         v -= coef * b[info.alphaAt(c, q)]!;
         g[info.alphaAt(c, q)] = g[info.alphaAt(c, q)]! - coef;
       }

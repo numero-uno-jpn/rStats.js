@@ -1354,6 +1354,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-regression-glm.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-tests-Bsvy.test.ts",
       "test/glmnb142generics.test.ts",

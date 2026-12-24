@@ -1,0 +1,3 @@
+(In addition to the entries of Q16.)
+- loess, predictLoess, loessSmooth (one predictor, the default surface): where a value of x is so frequent that the observations near a vertex have too few different values for the degree, and the interpolated surface is more than twice as uncertain as the local fits there, the whole fit takes the direct surface, with a warning. 1.49.1 took a slope drawn towards 0 there (a straight line was missed by 1.9 at x = 26 in an example) without a word.
+- loess: x in units of 1e150 and more, or 1e-150 and less: s, enp, one.delta and two.delta are those of any other unit (1.49.1: NaN, or 19 degrees of freedom of 20).

@@ -100,8 +100,8 @@ write_anova_fixture("mcompPMCMR", pcases, function(a) {
 }, ref = function(a) {
   # dunnettTest and the single-step kwManyOneDunnTest compute multivariate t / normal probabilities with mvtnorm's
   # randomised integration; their exact values follow from the one-dimensional integral above (correlations
-  # sqrt(lambda_i lambda_j), lambda_i = n_i / (n_i + n_0)), with PMCMRplus's definitions: two-sided p = min(1, 2
-  # P(max t_i >= |t|)) for dunnettTest and P(max |z_i| >= |z|) for kwManyOneDunnTest; greater P(max >= t); less
+  # sqrt(lambda_i lambda_j), lambda_i = n_i / (n_i + n_0)): two-sided p = P(max |t_i| >= |t|) (PMCMRplus' dunnettTest
+  # gives min(1, 2 P(max t_i >= |t|)) there, which rStats.js does not copy since 1.49.2) and P(max |z_i| >= |z|); greater P(max >= t); less
   # P(min <= t) = P(max >= -t) by symmetry
   if (a$fn %in% c("dscfAllPairsTest", "gamesHowellTest", "tukeyTest")) {
     x <- unclass(a$x); g <- factor(unclass(a$g)); k <- nlevels(g)
@@ -129,7 +129,7 @@ write_anova_fixture("mcompPMCMR", pcases, function(a) {
   alt <- if (is.null(a$alternative)) "two.sided" else a$alternative
   st <- as.vector(v$statistic)
   p <- vapply(st, function(t) switch(alt,
-    two.sided = if (a$fn == "dunnettTest") min(1, 2 * dunnett_p(abs(t), lam, df, "greater")) else dunnett_p(abs(t), lam, df, "two.sided"),
+    two.sided = dunnett_p(abs(t), lam, df, "two.sided"),
     greater = dunnett_p(t, lam, df, "greater"), less = dunnett_p(-t, lam, df, "greater")), 0)
   list(p.value = lapply(p, function(x) I(num2str(x))))
 })

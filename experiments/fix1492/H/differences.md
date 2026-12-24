@@ -1,0 +1,1 @@
+- (not a departure: now as meta and metafor) forestPlotData and funnelPlotData default to the fit's level. Evidence: the packages' documentation of `level` (meta: "The level used to calculate confidence intervals for individual studies"; no R run).

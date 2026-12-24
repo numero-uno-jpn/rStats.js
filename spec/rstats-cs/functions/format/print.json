@@ -434,6 +434,51 @@
     ],
     "warnings": [
       {
+        "id": "models.emmeans.no-valid-sigma",
+        "when": "bias adjustment is requested but the sigma values are missing, empty, negative or non-finite",
+        "message": "Bias adjustment skipped: No valid 'sigma' provided\n(And perhaps bias.adjust should NOT be used; see ? summary.emmGrid)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.emmeans.recycle-length",
+        "when": "the number of rows is not a multiple of the length of the sigma vector",
+        "message": "longer object length is not a multiple of shorter object length",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.emmeans.tukey-changed-to-sidak",
+        "when": "(pending)",
+        "message": "Note: adjust = \"tukey\" was changed to \"sidak\"\nbecause \"tukey\" is only appropriate for one set of pairwise comparisons",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.warning.prefixed",
         "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",

@@ -1,0 +1,2 @@
+import {load} from "./common.mjs";const y=[1,2,4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,172,191];
+for(const f of ["old","mid","new"]){const m=await load(f);for(const [o,yy] of [[[1,0,0],y.map((_,i)=>i+1)],[[1,1,0],y],[[1,1,0],y.map((v,i)=>v+Math.sin(i*3)*.3)]]){try{const g=m.arima(yy,{order:o,method:"ML"});console.log(f,o,g.coef,g.nobs,g.sigma2,g.loglik,JSON.stringify(g.warnings));}catch(e){console.log(f,o,e.message)}}}

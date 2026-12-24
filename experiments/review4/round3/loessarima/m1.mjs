@@ -1,0 +1,2 @@
+import {load} from "./common.mjs";const x=Array.from({length:48},(_,i)=>10+Math.sin(i/2)*3+(i*7%5));for(const k of ["mid","new"]){const m=await load(k);for(const f of ["acf","meanf","arima","ndiffs","boxTest","tukeySmooth"])try{const a=JSON.stringify([x,x].map(m[f])[1]),b=JSON.stringify(m[f](x));console.log(k,f,"map",a===b)}catch(e){console.log(k,f,e.message.slice(0,90))}
+try{const o={a:x};const r={};for(const key in o)r[key]=m.meanf(o[key],key,o);console.log(k,"mapValues ok")}catch(e){console.log(k,e.message.slice(0,90))}}

@@ -1,0 +1,4 @@
+import * as A from '../lib/new.mjs';import * as O from '../lib/old.mjs';import * as M from '../lib/mid.mjs';import{mk,lls,tric}from'./u.mjs';
+// grid data with many ties, true y constant 1000: fit must be 1000
+let c=0,b=[0,0,0],ex=[];const t0=Date.now();for(let s=1;Date.now()-t0<30000;s++){const R=mk(s);const n=R.int(10,40),off=R.pick([0,20,2000]);const st=R.pick([.1,.2,.05,1/12]);const x=Array.from({length:n},()=>off+R.int(0,R.pick([7,12,20]))*st);if(new Set(x).size<3)continue;const op={span:R.pick([.3,.4,.5,.6,.75]),degree:R.pick([1,2]),surface:R.pick(['interpolate','direct'])};const y=x.map(()=>1000);const d=[A,M,O].map(Z=>Math.max(...Z.loess(x,y,op).fitted.map(v=>Math.abs(v-1000))));c++;d.forEach((v,i)=>{if(!(v<1e-3))b[i]++});if(!(d[0]<1e-3))ex.push([d.map(v=>v.toPrecision(3)).join('/'),s,off,st,JSON.stringify(op),n,x.map(v=>+((v-off)/st).toFixed()).join()])}
+console.log(c,b);ex.slice(0,12).forEach(e=>console.log(e.join(' | ')));

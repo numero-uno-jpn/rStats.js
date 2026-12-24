@@ -1,0 +1,11 @@
+[
+ {"item":"K3","severity":"high","area":"tests, survival, data frames","en":"An empty string among numeric group labels, states, clusters or strata was a group of its own."},
+ {"item":"K1b","severity":"high","area":"regression","en":"coeftest and coefci gave the standard error of another column where a factor level and a variable had one name."},
+ {"item":"K1b","severity":"high","area":"causal","en":"The mediation functions could take the coefficient of a factor level for a variable of the same name."},
+ {"item":"K4","severity":"high","area":"smoothing","en":"loess read an empty string in a numeric column as 0."},
+ {"item":"K4","severity":"medium","area":"prediction, data frames","en":"An empty string in newdata offsets and some other data frame columns was read as 0, or stopped the mixed models' predictions."},
+ {"item":"K10","severity":"medium","area":"formulas","en":"aggregate, manova and the block tests refused non-ASCII column names."},
+ {"item":"K11","severity":"medium","area":"multivariate","en":"manova coded as.numeric(y) with an empty string as a factor of its texts."},
+ {"item":"K12","severity":"low","area":"survival","en":"coxph with a frailty term accepted a weight of 0."},
+ {"item":"K16","severity":"medium","area":"causal","en":"match did not tie distances of decimals that are equal up to rounding."}
+]

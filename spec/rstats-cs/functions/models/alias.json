@@ -275,6 +275,7 @@
   "verification": {
     "tests": [
       "test/degenerate134b-followups.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",
       "test/rest133aov.test.ts"
     ],

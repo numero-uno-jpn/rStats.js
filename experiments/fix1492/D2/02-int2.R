@@ -1,0 +1,7 @@
+suppressMessages(library(survival))
+lo <- c(0,2,3,4,0,6); hi <- c(2,3,5,6,3,8)
+f <- survreg(Surv(lo, hi, type="interval2") ~ 1, dist="gaussian")
+print(c(coef(f), scale=f$scale, loglik=f$loglik[2]), digits=8)
+print(f$y)
+g <- survreg(Surv(lo, hi, rep(3,6), type="interval") ~ 1, dist="gaussian")
+print(c(coef(g), scale=g$scale, loglik=g$loglik[2]), digits=8)

@@ -337,6 +337,53 @@
       ]
     },
     {
+      "id": "D1677",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Regression scores of a promax rotation** (`factanal`, 1.49.2): Thomson's scores with the correlations of the rotated factors; R leaves these out, so that its scores are farther from the factors than Bartlett's (mean squared errors 0.437 and 0.256; with the correlations 0.198).",
+        "ja": "- **promax 回転の回帰の得点** (`factanal`、1.49.2): 回転した因子の相関を入れた Thomson の得点です。R は相関を入れないので、因子から Bartlett の得点より離れます (平均二乗誤差 0.437 と 0.256。相関を入れると 0.198)。"
+      },
+      "functions": [
+        "factanal"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R089"
+      ],
+      "evidence": [
+        "experiments/fix1492/J8/02-factanal.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis"
+      ]
+    },
+    {
       "id": "D1208",
       "kind": "item",
       "section": {
@@ -428,6 +475,54 @@
       "notes": "",
       "tags": [
         "area:multivariate-analysis",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1617",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Multivariate analysis: manova, lda and cancor"
+        ],
+        "ja": [
+          "多変量解析: manova・lda・cancor"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The default tolerance of `lda`** (1.49.2): without `tol` the check of constant variables is relative to each variable's scale; MASS compares with 1e-4 absolute, so data of a small scale are an error there.",
+        "ja": "- **`lda` の既定の許容値** (1.49.2): `tol` がなければ、定数の変数の判定は各変数の尺度に対する相対値です。MASS は 1e-4 の絶対値と比べるので、尺度の小さいデータはエラーになります。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C4/differences.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS",
+        "topic:convergence",
         "topic:degenerate"
       ]
     },

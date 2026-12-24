@@ -503,6 +503,7 @@
       "test/emmeans123edge.test.ts",
       "test/extremeAccuracy.test.ts",
       "test/extremeParameters.test.ts",
+      "test/fix1492-p3-df.test.ts",
       "test/issue153.test.ts",
       "test/issue513.test.ts",
       "test/jstat-replacement.test.ts",

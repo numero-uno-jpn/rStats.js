@@ -381,6 +381,7 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => /^R did not return within/.test(c.r.error ?? "") && !("error" in ours(c)),
     reason: "D1413 (r-fails): R's glm.nb does not return within 30 s on extreme data (x near 1e8 with ties, an exactly aliased column, a non-log link); the experiment stops waiting",
   })),
+  ...["negative.binomial"].map((fn): KnownFuzz => ({ fn, when: (c) => /no valid set of coefficients|^NA\/NaN\/Inf in 'x'/.test(c.r.error ?? ""), reason: "D1013: R's glm stops (\"no valid set of coefficients has been found\", or \"NA/NaN/Inf in 'x'\" after an infinite working response) where the first step from the family's start leaves the range of the link; rStats.js starts again from the constant linear predictor and returns the fit (1.49.2)" })),
 ];
 
 

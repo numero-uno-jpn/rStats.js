@@ -1,0 +1,2 @@
+import{u,z,seed}from'./util.mjs';const L=await (await import('./lib.mjs')).default(process.argv[2]);seed(4);const k=15,nm=+process.argv[3],tau=2.2;const ai=[],n1i=[],ci=[],n2i=[];for(let i=0;i<k;i++){const n=nm,p=.3,lo=-.8+tau*z(),q=1/(1+Math.exp(-lo));n1i.push(n);n2i.push(n);ai.push(Math.round(n*q));ci.push(Math.round(n*p))}
+const t=Date.now();const f=L.rmaGlmm({measure:'OR',model:'CM.EL',ai,n1i,ci,n2i});console.log(process.argv.slice(2,4),Date.now()-t,'ms',Math.sqrt(f.tau2),f.beta,f.se,f['fit.stats'].ll)

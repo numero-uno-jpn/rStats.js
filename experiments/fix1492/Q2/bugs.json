@@ -1,0 +1,12 @@
+[
+ {"item":"C1","severity":"medium","area":"causal","en":"sobelTest and the mediation functions took a covariate sharing one column with a mediator written as a call for a term of the mediator"},
+ {"item":"C2","severity":"medium","area":"power","en":"powerPropTest returned a proportion on the wrong side of the given one although a root exists inside the searched interval"},
+ {"item":"C3","severity":"medium","area":"multivariate","en":"ckmeans chose too many clusters when a cluster of equal values began with a value of weight 0"},
+ {"item":"C4","severity":"medium","area":"multivariate","en":"sammon refused a table of dissimilarities symmetric up to rounding"},
+ {"item":"C5","severity":"low","area":"causal","en":"simSlopes and johnsonNeyman refused a predictor written as a call that can change while the moderator is held"},
+ {"item":"C6","severity":"low","area":"args","en":"two Friedman follow-up tests could not be called as (value, key, object) callbacks"},
+ {"item":"C8","severity":"low","area":"multivariate","en":"ckmeans put equal values, one of weight 0, in different clusters depending on row order"},
+ {"item":"C9","severity":"low","area":"distributions","en":"pf lost digits for huge degrees of freedom"},
+ {"item":"C10","severity":"low","area":"distributions","en":"qf was far from the quantile in units of its spread for huge degrees of freedom"},
+ {"item":"C11","severity":"low","area":"args","en":"a number followed by an array passed as a callback even when the array did not hold the data"}
+]

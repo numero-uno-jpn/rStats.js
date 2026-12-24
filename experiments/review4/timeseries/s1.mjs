@@ -1,0 +1,7 @@
+import{N,O,G,T,f6,seed,U}from'./h.mjs';
+let cn=0,co=0,t=0;for(let s=1;s<=60;s++){seed(s);const d=Array.from({length:40},(_,t)=>45000+7*t+Math.floor(3*U())),z=d.map(()=>G());let l=0;const y=d.map((v,i)=>{l=.5*l+G();return +(10+.02*(v-45000)+.8*z[i]+l).toFixed(2)});const o={order:[1,0,0],method:'ML',xreg:[d,z],fixed:[NaN,NaN,.02,NaN]};t++;const ref=N.arima(y,{...o,xreg:[d.map(v=>v-45000),z]});const r=[N,O].map(L=>L.arima(y,o));if(ref.loglik-r[0].loglik>.1)cn++;if(ref.loglik-r[1].loglik>.1)co++;if(s<4)console.log(f6([ref.coef,ref.loglik]),'new',f6([r[0].coef,r[0].loglik]),r[0].warnings,'old',f6([r[1].coef,r[1].loglik]))}console.log({t,cn,co});
+// F: arima d=2,D=1 date slope
+seed(1);const n=36;const x=Array.from({length:n},(_,t)=>7*t+Math.floor(5*U()));let l=0;const y=x.map(()=>+(l+=G()).toFixed(2));for(const c of[0,45000])for(const L of[N,O]){const f=L.arima(y,{order:[1,2,1],seasonal:{order:[0,1,0],period:4},xreg:[x.map(v=>v+c)]});console.log(c,L===N?'new':'old',f6([f.coef,Math.sqrt(f.varCoef[2][2]),f.loglik,f.sigma2]))}
+// H: forecast level
+const w=[5,7,6,8,9,7,8,10,9,11,10,12];console.log(f6([.005,.5].map(q=>N.forecast(w,{h:1,level:[q]}).upper)),f6(N.forecastEts(N.ets(w),{h:1,level:[.005]}).upper));
+const da=x.map(v=>45000+v),big=y;const A=N.forecastArima(big,{order:[0,1,1],seasonal:[0,1,1],frequency:4,xreg:[da]}),B=N.forecastArima(big,{order:[0,1,1],seasonal:[0,1,1],frequency:4,xreg:[x]});console.log(A.sigma2,B.sigma2);

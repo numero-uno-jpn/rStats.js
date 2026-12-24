@@ -221,10 +221,13 @@ function student(df: number): DistSummary {
 }
 
 function fisher(d1: number, d2: number): DistSummary {
-  if (!positive(d1, d2)) return NAN;
+  if (!positive(d1) || !(d2 > 0)) return NAN;
   const median = med(() => qf(0.5, d1, d2));
+  // (df2 = Infinity: the chi-square with df1 degrees of freedom over df1)
+  if (d2 === Infinity) return result(1, div(2, d1), median, d1 > 2 ? num(div(sub(d1, 2), d1)) : 0, num(sqrt(div(8, d1))), num(div(12, d1)));
   const mode = d1 > 2 ? num(div(mul(sub(d1, 2), d2), mul(d1, add(d2, 2)))) : 0;
-  if (!(d2 > 2)) return { ...NAN, median, mode };
+  // (the integral of the mean diverges to Infinity)
+  if (!(d2 > 2)) return { ...NAN, mean: Infinity, median, mode };
   const mean = num(div(d2, sub(d2, 2)));
   const s = add(d1, sub(d2, 2));
   const variance = d2 > 4 ? div(mul(2, d2, d2, s), mul(d1, pow(sub(d2, 2), 2), sub(d2, 4))) : sc(Infinity);
@@ -397,7 +400,17 @@ function kumar(a: number, b: number): DistSummary {
     const [m1, c2, c3, c4] = centralMoments((s) => a * Math.expm1(q(s) / a));
     const [sk, ku] = shape(c2, c3, c4);
     const mean = a > 100 ? cc * (1 + m1 / a) : b * Math.exp(lbeta(1 + 1 / a, b));
-    return result(mean, mul(cc, cc, c2, div(1, mul(a, a))), median, mode, sk, ku);
+    const got = result(mean, mul(cc, cc, c2, div(1, mul(a, a))), median, mode, sk, ku);
+    // with a from 1e-3 to about 0.02, q / a runs into the hundreds and the powers of a moment overflow: that moment
+    // from the raw moments in logs, as below 1e-3 (the finite ones stay those of the integration)
+    if ([c2, c3, c4].every(Number.isFinite)) return got;
+    const logs = kumarSmallA(a, b, median, mode);
+    return {
+      ...got,
+      ...(!Number.isFinite(c2) && { variance: logs.variance, sd: logs.sd }),
+      ...(!Number.isFinite(sk) && { skewness: logs.skewness }),
+      ...(!Number.isFinite(ku) && { kurtosis: logs.kurtosis }),
+    };
   }
   // b < 1: X is close to 1 for most s; X = 1 + V/a with V = a expm1(log1p(-exp(-x)) / a) (V/a is tiny for a huge a).
   // X differs from 1 where x is of order 1, at s near log(b): a breakpoint there.

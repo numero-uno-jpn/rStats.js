@@ -97,7 +97,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"AUC\" | \"OVL\" | \"PI\" | \"shift\"",
-                "default": "shift",
                 "description": "The scale: \"shift\" (delta, default), \"PI\" (= \"AUC\": the probability that the second group is larger on the latent scale), \"OVL\" (the overlap of the latent densities).",
                 "acceptedValues": [
                   "shift",
@@ -112,7 +111,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -143,7 +141,7 @@
     ]
   },
   "semantics": {
-    "summary": "Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on\nthe shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits. Where the test\ncannot be inverted (its statistic never reaches the quantile, as for separated groups) the limits are NaN with R's\nwarning \"failed to compute confidence interval in confint.free1way\" (passed to the warning handler, see\n{@link setWarningHandler }). The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10;\nR's stop earlier (differences of about 1e-6 from rStats.js's, which are closer to the roots).",
+    "summary": "Confidence intervals for the coefficients of a {@link free1way} fit by inverting a test (or the Wald interval), on\nthe shift scale or mapped to PI/AUC or OVL. Equivalent to R's `confint()`. For free1way fits. Where the test\ncannot be inverted (its statistic never reaches the quantile, as for separated groups or a statistic that levels off\nbelow it) both limits are NaN with R's\nwarning \"failed to compute confidence interval in confint.free1way\" (passed to the warning handler, see\n{@link setWarningHandler }). The limits of the likelihood ratio and Rao intervals solve their equations to 1e-10;\nR's stop earlier (differences of about 1e-6 from rStats.js's, which are closer to the roots).",
     "details": [
       "The default test is \"Permutation\", which is available for two groups only; a fit penalised by Jeffreys's prior (MPL_Jeffreys) accepts only \"Wald\".",
       "Where a test cannot be inverted because its statistic never reaches the quantile (for example with separated groups), the limits are NaN and the warning \"failed to compute confidence interval in confint.free1way\" is passed to the warning handler.",
@@ -472,6 +470,10 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3t.test.ts",
+      "test/fix1492-htest-confint.test.ts",
+      "test/fix1492-htest-free1way.test.ts",
+      "test/fix1492-review-htest-h1.test.ts",
+      "test/fix1492-review-htest.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
       "test/rest133free1way.test.ts",

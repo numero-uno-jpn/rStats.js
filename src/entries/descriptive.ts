@@ -32,6 +32,7 @@ export {
 } from "../descriptive/qq.js";
 export { boxplotStats, type BoxplotStatsOptions, type BoxplotStatsResult } from "../descriptive/boxplotStats.js";
 export { lowess, type LowessOptions } from "../descriptive/lowess.js";
+export { powerTransform, yjPower, type PowerTransformOptions, type PowerTransformResult, type PowerTransformTest } from "../descriptive/powerTransform.js";
 export {
   skewness, kurtosis, geometricMean, modes, meanAD, cv, scale,
   type MomentOptions, type MeanADOptions, type CvOptions, type ScaleOptions,

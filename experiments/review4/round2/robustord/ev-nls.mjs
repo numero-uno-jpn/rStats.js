@@ -1,0 +1,3 @@
+import * as N from '../lib/new.mjs';import * as O from '../lib/old.mjs';
+const d={"x":[0.5603765678359196,1.485102668683976,2.5729309421032664,3.5285763830412176,4.404860288021155,5.478333455487154],"y":[2.98423256508521,3.7276600061743563,2.152099696286974,2.8552620870082412,2.4447015284711675,1.5324814191994682],w:[4,3,2,4,2,1]};
+for(const [k,L] of [['new',N],['old',O]])for(const s of [{a:3.6,b:.45,c:.6},{a:3,b:.2,c:.3},{a:2,b:.3,c:.5}])try{const f=L.nls('y ~ a*exp(-b*x)+c',d,{algorithm:'port',weights:'w',start:s,lower:{a:-Infinity,b:.05,c:-Infinity},upper:{a:3.6,b:.45,c:.6}});console.log(k,JSON.stringify(s),f.deviance,f.coefficients)}catch(e){console.log(k,JSON.stringify(s),e.message)}

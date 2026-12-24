@@ -1,0 +1,7 @@
+- `mcreg`: the BCa interval of Passing-Bablok, equivariant Passing-Bablok and Theil-Sen regression on data in whole numbers could leave out the estimate itself (0.8452 to 0.8541 for a slope of 1). Resamples equal to the estimate now count half as below it. On continuous data about one BCa interval in ten changes slightly, because rounding decided on equal values before.
+- `mediate`: BCa limits are no longer `NaN` where all draws are equal.
+- `sobelTest`, `mediationMonteCarlo`, `moderatedMediation`: a mediator such as `I(M - pre)` gives the same result, or the same error, for every way of writing the other terms. The effect is the change of the fitted function for one unit of the mediator with the other columns of the data held; terms that change with it (`I(C - M)` beside `M`) are counted in.
+- `simSlopes`, `johnsonNeyman`: the slope no longer depends on the order of aliased terms (`I(X - C) * W + X`).
+- `new Set([a, b]).forEach(tTest)` is an error, where it tested `a` against itself.
+- `powerPropTest`: finds every proportion in [0, 1], and warns where the answer lies on the other side of the known proportion.
+- `cohensD`, `hedgesG` and the group tests: a string for the group labels is an error.

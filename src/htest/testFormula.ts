@@ -7,6 +7,8 @@
 // level. The formula is parsed with src/models/formula.ts; `Pair(a, b)` on the left and `|` on the right, which that
 // parser does not know, are split off the text first.
 
+import { isName } from "../models/formulaExpr.js";
+import { checkColumnLengths, formulaWords } from "../internal/frameLengths.js";
 import { reportWarnings } from "../internal/warnings.js";
 import { levelsKeyWarnings } from "../internal/levels.js";
 import { formulaCalls, parseFormula, termsOf, type Terms } from "../models/formula.js";
@@ -61,8 +63,6 @@ function splitTilde(formula: string): { lhs: string; rhs: string } | undefined {
   return at < 0 ? undefined : { lhs: formula.slice(0, at).trim(), rhs: formula.slice(at + 1) };
 }
 
-const NAME = /^[A-Za-z.][A-Za-z0-9._]*$/;
-
 /**
  * The two arguments of `Pair(a, b)` on the left of a formula (names or expressions, split at the comma outside
  * parentheses), or null when the left side is not a call of Pair(). 1.44.3 (T5): expressions such as
@@ -115,7 +115,7 @@ export function twoSampleData(formula: string, data: DataFrame, oneSample: boole
     if (!oneSample || !interceptOnly(terms, rhsVariables)) throw new TypeError(MISSING_OR_INCORRECT);
     // 1.44.3 (T5): an expression is evaluated on the data as a variable of the formula, inside I() so that its
     // operators are arithmetic (Pair(a - 1, b)); a name is the column itself, as before
-    const [a, b] = pair.map((e) => (NAME.test(e) ? e : `I(${e})`)) as [string, string];
+    const [a, b] = pair.map((e) => (isName(e) ? e : `I(${e})`)) as [string, string];
     const { data: fd, frame: fo } = plainTerms(`~ ${a} + ${b}`, data);
     const label = (e: string): string => termsOf(parseFormula(`~ ${e}`), Object.keys(data)).variables[0]!;
     const [la, lb] = [label(a), label(b)];
@@ -244,9 +244,10 @@ export function blockData(formula: string, data: DataFrame, keepMissingResponse 
     if (rhsVariables.length !== 1 || terms.terms.length !== 1) throw new TypeError(INCORRECT_BLOCKS);
     // 1.44.3 (T3): the group and the block are names, as R requires (y ~ factor(w) | b is R's error; it failed here
     // only as a column not found, and the calls of the whole formula are evaluated now)
-    if (!NAME.test(rhsVariables[0]!)) throw new TypeError(INCORRECT_BLOCKS);
+    if (!isName(rhsVariables[0]!)) throw new TypeError(INCORRECT_BLOCKS);
     return rhsVariables[0]!;
   };
+  checkColumnLengths(data, formulaWords(formula));
   const { terms } = plainTerms(`${sides.lhs} ~ 1`, data);
   const response = terms.variables[0]!;
   const groupName = one(`~${parts![0]!}`);

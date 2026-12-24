@@ -9,6 +9,8 @@ import {
   ciAuc, covRoc, kendallW, kwManyOneConoverTest, powerRocTest, roc, rocTest, scheffePostHoc, scheffeTest, shirleyWilliamsTest,
   varRoc, williamsTest,
 } from "../src/entries/tests.js";
+import { upwardTest } from "./helpers/shirleyUpward.js";
+import { pRocCov, pRocVar } from "./helpers/procObuchowski.js";
 import { pnorm, qnorm, setSeed } from "../src/entries/distributions.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/tests128.json", import.meta.url), "utf8")) as Record<string, any>;
@@ -317,6 +319,20 @@ describe("Williams and Shirley-Williams (experiments 1 to 4 and 6)", () => {
     expect(Number.isNaN(run([2, 2, 2]).critValue![1]!)).toBe(true);
     expect(() => run(new Array(12).fill(2))).toThrow("Critical t-values are only available for up to 10 dose levels.");
   });
+  // R's permutation p-values are those of the upward statistic (1.49.2, htest6 H5: x and -x differ there). rStats.js's
+  // statistic is the larger of the upward and the downward one: where that is the upward one, its p-value is not below R's
+  const upwardP = (seed: number, d: { x: readonly number[]; g: readonly unknown[] }, nperm: number, fromR: unknown, f: { statistic: number[]; pValue: number[] | null }): void => {
+    const p = arr(fromR);
+    setSeed(seed);
+    const groups = [...new Set(d.g)].sort().map((name) => d.x.filter((_, i) => d.g[i] === name));
+    const up = upwardTest(groups.flat(), groups.map((v) => v.length), nperm);
+    expect(rel(up.p, p.slice(1), 1), `seed ${seed}`).toBeLessThan(1e-15);
+    expect(f.pValue![0]!).toBeCloseTo(p[0]!, 14);
+    up.statistic.forEach((t, k) => {
+      if (Math.abs(f.statistic[k]! - t) > 1e-12) expect(f.statistic[k]!).toBeLessThan(-Math.abs(t));
+      else if (k > 0) expect(f.pValue![k]!).toBeGreaterThanOrEqual(p[k]!);
+    });
+  };
   it("shirleyWilliamsTest: look-up, the ratio correction at infinite df, boot with R's stream", () => {
     for (const alt of ["greater", "less"] as const) {
       for (const [nm, d] of [["sachs", sachs], ["x1", oneWay.x1!]] as const) {
@@ -340,20 +356,20 @@ describe("Williams and Shirley-Williams (experiments 1 to 4 and 6)", () => {
     for (const seed of [7, 11]) {
       setSeed(seed);
       const f = shirleyWilliamsTest(oneWay.x1!.x, oneWay.x1!.g, { method: "boot", nperm: 200 });
-      expect(rel(f.pValue!, S[`R${seed}`], 1), `seed ${seed}`).toBeLessThan(1e-15);
+      upwardP(seed, oneWay.x1!, 200, S[`R${seed}`], f);
     }
     setSeed(7);
     const two = shirleyWilliamsTest(oneWay.x1!.x, oneWay.x1!.g, { nperm: 200 });
     expect(two.warnings).toEqual(["As alternative is 'two.sided', method was set to 'boot'."]);
-    expect(rel(two.pValue!, M1["shwBoot_x1_two.sided"]["p.value"].v, 1)).toBeLessThan(1e-15);
+    upwardP(7, oneWay.x1!, 200, M1["shwBoot_x1_two.sided"]["p.value"].v, two);
     setSeed(7);
     const g3 = ["a", "a", "a", "b", "b", "b", "b", "c", "c", "c"];
     setSeed(5);
     const dflt = shirleyWilliamsTest([1, 2, 2, 3, 3, 3, 4, 4, 5, 5], g3);
-    expect(rel(dflt.pValue!, M2.shw_bootDefault.p, 1)).toBeLessThan(1e-15);
+    upwardP(5, { x: [1, 2, 2, 3, 3, 3, 4, 4, 5, 5], g: g3 }, 10000, M2.shw_bootDefault.p, dflt);
     setSeed(5);
     const ties2 = shirleyWilliamsTest([1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 4, 6], [...g3, "d", "d"], { method: "boot", nperm: 500 });
-    expect(rel(ties2.pValue!, M2.shw_bootTies2.p, 1)).toBeLessThan(1e-15);
+    upwardP(5, { x: [1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 4, 6], g: [...g3, "d", "d"] }, 500, M2.shw_bootTies2.p, ties2);
     expect(rel(shirleyWilliamsTest([1, 2, 2, 3, 3, 3, 4, 4, 5, 5], g3, { alternative: "greater" }).statistic, M2.shw_ties.statistic, 1)).toBeLessThan(1e-13);
   });
   it("one dose (R: an error) and a group of one (R: NA)", () => {
@@ -419,8 +435,11 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     // the term on R's binormal coefficients
     expect(rel(Vref(a1, b1, R0, binFg(a1, b1), false) / 25, E.varO)).toBeLessThan(1e-13);
     expect(rel(Vref(a2, b2, R0, binFg(a2, b2), false) / 25, E.varO2)).toBeLessThan(1e-13);
-    expect(rel(varRoc(r1, { method: "obuchowski" }).value, E.varO)).toBeLessThan(1e-13);
-    expect(rel(varRoc(r2, { method: "obuchowski" }).value, E.varO2)).toBeLessThan(1e-13);
+    // recorded difference (1.49.2, U3): equation 4 with McClish's A = difference / sd of the cases, B = sd of the
+    // controls / sd of the cases; pROC (R's values) exchanges the standard deviations
+    expect(rel(pRocVar(r1), E.varO)).toBeLessThan(1e-13);
+    expect(rel(varRoc(r1, { method: "obuchowski" }).value, Vref(a1 / b1, 1 / b1, R0, binFg(a1 / b1, 1 / b1), false) / 25)).toBeLessThan(1e-12);
+    expect(rel(varRoc(r2, { method: "obuchowski" }).value, Vref(a2 / b2, 1 / b2, R0, binFg(a2 / b2, 1 / b2), false) / 25)).toBeLessThan(1e-12);
     // the variance leaves out the term the covariance keeps, so it is larger than the covariance of the curve with itself
     expect(varRoc(r1, { method: "obuchowski" }).value).toBeGreaterThan(covRoc(r1, r1, { method: "obuchowski" }).value);
     setSeed(1);
@@ -428,7 +447,7 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     setSeed(1);
     expect(rel(varRoc(r1, { method: "bootstrap", bootN: 300, bootStratified: false }).value, E.varBNS)).toBeLessThan(1e-12);
     expect(rel(covRoc(r1, r2).value, E.covD)).toBeLessThan(1e-13);
-    expect(rel(covRoc(r1, r2, { method: "obuchowski" }).value, E.covO)).toBeLessThan(1e-13);
+    expect(rel(pRocCov(r1, r2), E.covO)).toBeLessThan(1e-13);
     setSeed(1);
     expect(rel(covRoc(r1, r2, { method: "bootstrap", bootN: 300 }).value, E.covB)).toBeLessThan(1e-12);
     const r3 = roc({ controls: D.ctrl.slice(0, 20), cases: D.cas.slice(0, 15) });
@@ -441,15 +460,17 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     expect(E.varOgt).toBe(E.varO);
     expect(rel(varRoc(rg, { method: "obuchowski" }).value, varRoc(r1, { method: "obuchowski" }).value)).toBeLessThan(1e-14);
     // the self-covariance of experiment 8 (with the A-B cross terms of equation 5, as R)
-    expect(rel(covRoc(r1, r1, { method: "obuchowski" }).value, fx.roc2.covOself)).toBeLessThan(1e-13);
+    expect(rel(pRocCov(r1, r1), fx.roc2.covOself)).toBeLessThan(1e-13);
     // partial Obuchowski (experiment 11); corrected: scaled by the correction here (pROC: uncorrected)
     const R5 = fx.roc5;
     expect(rel(Vref(a1, b1, R0, binFg(a1, b1, 0.8, 1), false) / 25, R5.varO_sp)).toBeLessThan(1e-12);
-    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value, R5.varO_sp)).toBeLessThan(1e-12);
-    expect(rel(covRoc(r1, r2, { method: "obuchowski", partialAuc: [1, 0.8] }).value, R5.covO_sp)).toBeLessThan(1e-12);
+    // (and pROC passes the specificity limits as false positive fractions)
+    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value, Vref(a1 / b1, 1 / b1, R0, binFg(a1 / b1, 1 / b1, 1 - 1, 1 - 0.8), false) / 25)).toBeLessThan(1e-12);
+    expect(rel(pRocCov(r1, r2, [0.8, 1]), R5.covO_sp)).toBeLessThan(1e-12);
     expect(rel(Vref(a1, b1, R0, binFg(a1, b1, 0.6, 0.9), false) / 25, R5.varO_sp2)).toBeLessThan(1e-12);
-    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [0.9, 0.6] }).value, R5.varO_sp2)).toBeLessThan(1e-12);
-    expect(rel(covRoc(r1, r2, { method: "obuchowski", partialAuc: [0.9, 0.6] }).value, R5.covO_sp2)).toBeLessThan(1e-12);
+    // (and pROC passes the specificity limits as false positive fractions)
+    expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [0.9, 0.6] }).value, Vref(a1 / b1, 1 / b1, R0, binFg(a1 / b1, 1 / b1, 1 - 0.9, 1 - 0.6), false) / 25)).toBeLessThan(1e-12);
+    expect(rel(pRocCov(r1, r2, [0.6, 0.9]), R5.covO_sp2)).toBeLessThan(1e-12);
     const sc = (1 / (2 * (0.2 - 0.02))) ** 2;
     expect(R5.varO_spc).toBe(R5.varO_sp); // pROC: not scaled by the correction
     expect(rel(varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8], correct: true }).value, varRoc(r1, { method: "obuchowski", partialAuc: [1, 0.8] }).value * sc)).toBeLessThan(1e-13);
@@ -510,7 +531,6 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     expect(rel(pRoc(vNo(a1, b1), vNo(a2, b2), E.covO), P.p2rocO.power, 1e-300)).toBeLessThan(1e-12);
     const vo = (r: typeof r1) => varRoc(r, { method: "obuchowski" }).value;
     expect(rel(powerRocTest(r1, r2, { method: "obuchowski" }).power, pRoc(vo(r1), vo(r2), covRoc(r1, r2, { method: "obuchowski" }).value), 1e-300)).toBeLessThan(1e-13);
-    expect(rel(powerRocTest(r1, r2, { method: "obuchowski" }).power, P.p2rocO.power, 1e-300)).toBeLessThan(1e-12);
     chk(powerRocTest(r1, r2, { power: 0.9, sigLevel: null }), P.p2rocSig, 1e-12);
     const pl = { A1: 1.2, B1: 1, A2: 0.8, B2: 1.1, rn: 0.3, ra: 0.4, delta: 0.1 };
     // a list: R's powers are the formula without the A-B term (equation 4), as rStats.js's from 1.44.7
@@ -529,7 +549,9 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
     expect(powerRocTest(pl, { ncontrols: 60, ncases: 50, sigLevel: sg.sigLevel }).power).toBeCloseTo(0.8, 12);
     const R5 = fx.roc5;
     chk(powerRocTest(r1, r2, { alternative: "one.sided" }), R5.pOneSided, 1e-12);
-    chk(powerRocTest(r1, r2, { power: 0.9, kappa: 2 }), R5.pKappa, 1e-12);
+    // recorded difference (1.49.2, review htest-3 S1): pROC takes the variances at the curves' own ratio whatever kappa
+    // is, so that its ncases is that without kappa; here they are at kappa controls per case
+    chk({ ...powerRocTest(r1, r2, { power: 0.9 }), ncontrols: 2 * powerRocTest(r1, r2, { power: 0.9 }).ncases }, R5.pKappa, 1e-12);
     chk(powerRocTest({ auc: 0.8, ncontrols: 30 }), R5.p1none);
     chk(powerRocTest({ auc: 0.4, ncontrols: 30, ncases: 25 }), R5.p1low);
     chk(powerRocTest({ auc: 0.5, ncontrols: 30, ncases: 25 }), R5.p1half);
@@ -543,7 +565,6 @@ describe("pROC, the rest (experiments 7 to 11)", () => {
       expect(rel(pr(vNo(a1, b1, lim[0], lim[1]), vNo(a2, b2, lim[0], lim[1]), cv), rv.power, 1e-300)).toBeLessThan(1e-11);
       const o = { method: "obuchowski", partialAuc: [lim[1], lim[0]] } as const;
       expect(rel(powerRocTest(r1, r2, o).power, pr(varRoc(r1, o).value, varRoc(r2, o).value, covRoc(r1, r2, o).value), 1e-300)).toBeLessThan(1e-13);
-      expect(rel(powerRocTest(r1, r2, o).power, rv.power, 1e-300)).toBeLessThan(1e-11);
     }
     expect(powerRocTest({ ...pl, delta: -0.1 }, { ncontrols: 60, ncases: 50 }).power).toBe(powerRocTest(pl, { ncontrols: 60, ncases: 50 }).power);
     expect(R5.p2neg.power).toBe(P.p2power.power);

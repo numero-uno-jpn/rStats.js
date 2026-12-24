@@ -1,0 +1,12 @@
+import {L,js,t} from "./common.mjs";
+const show=(lab,f)=>{console.log("\n"+lab);for(const [k,m] of Object.entries(L))console.log("  ",k,js(t(()=>f(m))))};
+const x=[5.1,5.5,5.4,5.2,4.8,6.3,5.9,5.4,5.9,7.6,6.7,6,4.8,6.3,4.6,6.3,6.1,5.2,5.2,6.5],y=[5.3,5.8,5.7,5.3,4.8,6.3,5.9,5.6,6.2,7.4,6.9,6.4,4.8,6.1,4.4,6.5,6.1,5.5,5.4,6.8];
+show("O1 PaBa nested tBoot",m=>{m.setSeed(2);const r=m.mcreg(x,y,{methodReg:"PaBa",methodCi:"nestedbootstrap",methodBootstrapCi:"tBoot",nsamples:199,nnested:25});return [r.intercept.confInt,r.slope.confInt]});
+show("O1 how many 0/0 pivots (mid)",m=>{m.setSeed(2);const r=m.mcreg(x,y,{methodReg:"PaBa",methodCi:"nestedbootstrap",methodBootstrapCi:"quantile",nsamples:199,nnested:25});const b=r.bootstrap;return ["replicates with slope SE<1e-13",b.sigmaSlope.filter(v=>v<1e-13).length,"of",b.sigmaSlope.length,"of these slope = estimate within 1e-13",b.slope.filter((v,i)=>b.sigmaSlope[i]<1e-13&&Math.abs(v-r.slope.estimate)<1e-13).length]});
+const c=[15,8,16,23,10,29,27,22,26,27,21,15,12,18,27,12,12,21,23,30,22,15,21,15,29];
+show("O2 ckmeans whole, tenths",m=>[m.ckmeans(c).centers.length,m.ckmeans(c.map(v=>v/10)).centers.length,m.ckmeans(c).bic.map(b=>+(b.bic).toFixed(1)),m.ckmeans(c.map(v=>v/10)).bic.map(b=>+(b.bic-2*c.length*Math.log(10)).toFixed(1))]);
+const g=["","b","","b","","b","","b","","b"],v=[1,2,3,4,5,6,7,8,9,10],f=[.2,.4,.3,.5,.35,.6,.4,.75,.5,.7];
+show("O4 betareg",m=>m.betaregPredict(m.betareg('f ~ v + I(g == "")',{f,v,g}),{newdata:{v:[1,2],g:["","b"]}}));
+show("O4 fitted, first two",m=>m.betareg('f ~ v + I(g == "")',{f,v,g}).fittedValues.slice(0,2));
+const X=v.map((a,i)=>[a,(i*7)%5]);
+show("O5 princomp",m=>[m.princompPredict(m.princomp(X),[["",""]]),m.princompPredict(m.princomp(X),[[null,null]])]);

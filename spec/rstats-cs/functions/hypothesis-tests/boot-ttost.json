@@ -463,7 +463,7 @@
     ]
   },
   "semantics": {
-    "summary": "Two one-sided tests (TOST) of equivalence, or minimal-effect tests, by the bootstrap of the t statistic, for one\nsample, two samples or paired samples, with bootstrap intervals of the raw effect and of the standardised mean\ndifference. Equivalent to `TOSTER::boot_t_TOST()` in R.\n\nThe observed tests are those of {@link tTOST} (the effect is the difference minus `mu`; Welch's, pooled with\n`varEqual`, paired or one-sample t): t0 against `mu`, tL and tU against the bounds. The resamples are drawn as\nTOSTER does, so that the same seed gives the same resamples as R: R × n draws of each sample at once with the\nreplicate b taking the draws b, b + R, b + 2R, ... (one and two samples; the second sample after the first), or n\ndraws of the pairs per replicate (paired). Each resample is moved to the null as in Efron and Tibshirani's algorithm\n16.2 (each group's mean replaced by the mean of both groups; for one sample and pairs, the mean subtracted) and\nstudentized by its own standard error: T* = (d* − d) / se*. The p-values are proportions of the R replicates: of\nT* > tL and T* < tU (EQU; reversed for MET) and 2 min(#(T* ≤ t0), #(T* > t0)) / R for the two-sided test.\n\nThe intervals (1 − 2 alpha) of the raw effect and of the standardised difference (that of tTOST with the\nstandard error of its `\"z\"` interval) are studentized (`\"stud\"`: the quantiles of (θ* − θ)/se* by interpolation on\nthe normal scale, Davison and Hinkley 1997, eq. 5.8), basic (the same quantiles of θ*) or percentile (`\"perc\"`:\ntype-7 quantiles of θ*), as TOSTER; the standard errors are the standard deviations of the replicates.\n\nDifferences from TOSTER (oracle/methodcomparison-behaviour.md, section 4.6): TOSTER computes each resample's\nvariance about its mean moved to the null instead of about its own mean, so that its statistic depends on the\nlocation of the data (one sample and pairs) or on the observed difference (two samples); rStats.js studentizes each\nresample by its own standard error (Efron and Tibshirani; pooled where `varEqual`, as TOSTER). The p-values\ntherefore differ from TOSTER's; the resamples, replicates and intervals are the same. As tTOST, `mu` is subtracted\neverywhere (TOSTER tests the bounds on the difference itself and gives the two-sample SMD of the difference plus\nmu); `glass` and `rmCorrection` apply to the standardised difference as in\ntTOST (TOSTER's boot_t_TOST ignores them); a replicate with no statistic (0/0: resamples with no spread whose\ndifference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); TOSTER's notes\nare warnings. With `mu` 0 and neither `glass` nor `rmCorrection` only the first applies.",
+    "summary": "Two one-sided tests (TOST) of equivalence, or minimal-effect tests, by the bootstrap of the t statistic, for one\nsample, two samples or paired samples, with bootstrap intervals of the raw effect and of the standardised mean\ndifference. Equivalent to `TOSTER::boot_t_TOST()` in R.\n\nThe observed tests are those of {@link tTOST} (the effect is the difference minus `mu`; Welch's, pooled with\n`varEqual`, paired or one-sample t): t0 against `mu`, tL and tU against the bounds. The resamples are drawn as\nTOSTER does, so that the same seed gives the same resamples as R: R × n draws of each sample at once with the\nreplicate b taking the draws b, b + R, b + 2R, ... (one and two samples; the second sample after the first), or n\ndraws of the pairs per replicate (paired). Each resample is moved to the null as in Efron and Tibshirani's algorithm\n16.2 (each group's mean replaced by the mean of both groups; for one sample and pairs, the mean subtracted) and\nstudentized by its own standard error: T* = (d* − d) / se*. The p-values are proportions of the R replicates: of\nT* > tL and T* < tU (EQU; reversed for MET) and 2 min(#(T* ≤ t0), #(T* > t0)) / R for the two-sided test.\n\nThe intervals (1 − 2 alpha) of the raw effect and of the standardised difference (that of tTOST with the\nstandard error of its `\"z\"` interval) are studentized (`\"stud\"`: the quantiles of (θ* − θ)/se* by interpolation on\nthe normal scale, Davison and Hinkley 1997, eq. 5.8), basic (the same quantiles of θ*) or percentile (`\"perc\"`:\ntype-7 quantiles of θ*), as TOSTER; the standard errors are the standard deviations of the replicates.\n\nDifferences from TOSTER (oracle/methodcomparison-behaviour.md, section 4.6): TOSTER computes each resample's\nvariance about its mean moved to the null instead of about its own mean, so that its statistic depends on the\nlocation of the data (one sample and pairs) or on the observed difference (two samples); rStats.js studentizes each\nresample by its own standard error (Efron and Tibshirani; pooled where `varEqual`, as TOSTER). The p-values\ntherefore differ from TOSTER's; the resamples, replicates and intervals are the same. As tTOST, `mu` is subtracted\neverywhere (TOSTER tests the bounds on the difference itself and gives the two-sample SMD of the difference plus\nmu); `glass` and `rmCorrection` apply to the standardised difference as in\ntTOST (TOSTER's boot_t_TOST ignores them); a replicate with no statistic (0/0: resamples with no spread whose\ndifference is the observed one) is left out of the p-values with a warning (TOSTER's t test fails); a standard error\nwithin the rounding of the data is 0, in the p-values and the intervals alike, so that no result depends on the unit;\nTOSTER's notes\nare warnings. With `mu` 0 and neither `glass` nor `rmCorrection` only the first applies.",
     "details": [
       "The p-values differ from TOSTER's because each resample is studentized by its own standard error; the resamples, replicates and intervals follow TOSTER.",
       "A replicate with no statistic (0/0: no spread and a difference equal to the observed one) is left out of the p-values with a warning.",
@@ -985,109 +985,11 @@
         }
       },
       {
-        "id": "meta.nan-produced",
-        "when": "a log or square root is taken of a negative value, producing NaN",
-        "message": "NaNs produced",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.formula-expr.df-too-small",
-        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
-        "message": "'df' was too small; have used {df}",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.formula.response-dropped",
-        "when": "the response variable also occurs in the right-hand side of the formula",
-        "message": "the response appeared on the right-hand side and was dropped",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.formula.term-no-columns",
-        "when": "a model term is assigned no columns, such as a term equal to the response",
-        "message": "problem with term {term} in model.matrix: no columns are assigned",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.levels.unknown-key",
-        "when": "a levels key is neither a data column nor a formula variable",
-        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
-        "message": "probable complete loss of accuracy in modulus",
-        "evidence": [
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
         "id": "models.mixed-bootstrap.extreme-order-statistics",
         "when": "a requested interval quantile falls at an extreme order statistic of the replicates",
         "message": "extreme order statistics used as endpoints",
         "evidence": [
           "runtime",
-          "static"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "id": "scaffold",
-          "message": "scaffold",
-          "when": "llm"
-        }
-      },
-      {
-        "id": "models.splines.outside-boundary-knots",
-        "when": "bs evaluation points lie beyond the boundary knots",
-        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
-        "evidence": [
           "static"
         ],
         "provenance": {
@@ -1475,7 +1377,11 @@
   "verification": {
     "tests": [
       "test/bootTTOST.test.ts",
-      "test/bootTTOSTEdge.test.ts"
+      "test/bootTTOSTEdge.test.ts",
+      "test/fix1492-htest-tost.test.ts",
+      "test/fix1492-p3-boot.test.ts",
+      "test/fix1492-q5-boot.test.ts",
+      "test/fix1492-review-htest2.test.ts"
     ],
     "fixtures": [
       "test/fixtures/bootTTOST.json",

@@ -112,7 +112,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr.",
+                "description": "The multiplicity adjustment: tukey, scheffe, sidak, bonferroni, dunnettx, mvt, none, holm, hochberg, hommel, BH, BY, fdr. tukey is changed to sidak where a family joins several sets of pairwise comparisons (`by: null`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [
@@ -550,6 +550,23 @@
         }
       },
       {
+        "id": "models.emmeans.tukey-changed-to-sidak",
+        "when": "(pending)",
+        "message": "Note: adjust = \"tukey\" was changed to \"sidak\"\nbecause \"tukey\" is only appropriate for one set of pairwise comparisons",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.warning.prefixed",
         "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",
@@ -841,6 +858,23 @@
       "test/emtrendsOrdinalModes.test.ts",
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
+      "test/fix1492-format-results.test.ts",
+      "test/fix1492-m2-clm.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-p1-ordinal.test.ts",
+      "test/fix1492-p3-df.test.ts",
+      "test/fix1492-p8-coxph.test.ts",
+      "test/fix1492-p8-mixed.test.ts",
+      "test/fix1492-plot-data.test.ts",
+      "test/fix1492-q7-estimable.test.ts",
+      "test/fix1492-r10-decisions.test.ts",
+      "test/fix1492-r11.test.ts",
+      "test/fix1492-regression-emm.test.ts",
+      "test/fix1492-regression-rebuild.test.ts",
+      "test/fix1492-review-emm.test.ts",
+      "test/fix1492-review-emmord.test.ts",
+      "test/fix1492-review3-names.test.ts",
+      "test/fix1492-surv2-emmord.test.ts",
       "test/format.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",

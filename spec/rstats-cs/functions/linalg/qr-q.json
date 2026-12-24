@@ -307,6 +307,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-linalg.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/linalg-invariants.test.ts",
       "test/qr.test.ts"

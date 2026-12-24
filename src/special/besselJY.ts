@@ -46,6 +46,8 @@ function yForward(u: number, x: number, n: number, y0: number, y1: number): { y:
   for (let k = 1; k <= n; k++) {
     const fact = (2 * (u + k)) / x;
     // the factor itself can be huge (2e300 at x = 1e-300), so look at the size of the product
+    // (beyond the doubles from the start, x below 1e-308: it stays so, where Infinity - Infinity was NaN)
+    if (current === -Infinity || current === Infinity) return { y: current, y1: current, e2 };
     const lg = Math.log2(Math.abs(current)) + Math.log2(fact);
     if (lg > 900 && Number.isFinite(lg)) {
       const s = Math.ceil(lg - 800);
@@ -116,10 +118,13 @@ function ySmallZ(v: number, x: number): Pow2 {
   const mult = -(x / 2) * (x / 2);
   let term = 1;
   let sum = 0;
+  // next to an integer order the term with n - v near 0 is large again after terms below eps (its partner is in the
+  // second series): the series does not end before it
+  const last = Math.abs(v - Math.round(v)) < 0.01 ? Math.round(v) : 0;
   for (let n = 1; n < MAX_ITER; n++) {
     sum += term;
     term *= mult / (n * (n - v));
-    if (Math.abs(term) <= EPS * Math.abs(sum)) break;
+    if (n >= last && Math.abs(term) <= EPS * Math.abs(sum)) break;
   }
   let result = (sum + term) * prefix;
   let prefix2: number;
@@ -469,7 +474,10 @@ function besselJYPos(v: number, x: number, needY: boolean, name: string, nu: num
     if (big !== undefined) return big;
   }
   if (!needY && (x < 5 || v > (x * x) / 4)) return { j: jSmallZ(v, x), y: { m: NaN, e2: 0 } };
-  if (x < 1 && u !== 0 && Math.log(EPS / 2) > v * Math.log(((x / 2) * (x / 2)) / v)) {
+  // ((x/2)^2 / v below the normal range: its logarithm from log(x/2); it was -Infinity, so that the series for x small
+  // beside v was used for a tiny v too: besselY(1e-200, 1e-20) was 0)
+  const h2 = ((x / 2) * (x / 2)) / v;
+  if (x < 1 && u !== 0 && Math.log(EPS / 2) > v * (h2 >= 2 ** -1022 ? Math.log(h2) : 2 * logHalf(x) - Math.log(v))) {
     return { j: jSmallZ(v, x), y: ySmallZ(v, x) };
   }
   if (Math.max(v, 1) < x * 0.011048543456039806) {
@@ -495,6 +503,8 @@ function besselJYPos(v: number, x: number, needY: boolean, name: string, nu: num
     checkTime(name, x, nu, 0, n, MAX_Y_STEPS);
     const [yu, yu1] = temmeJY(u, x);
     const r = yForward(u, x, n, yu, yu1);
+    // (Y_(v+1) and the Wronskian overflow at the smallest x; the power series of J is its first term there)
+    if (x < 1e-290) return { j: jSmallZ(v, x), y: { m: r.y, e2: r.e2 } };
     const { fv } = cf1JY(v, x);
     // Wronskian: J_v = W / (Y_v fv - Y_(v+1))
     const j = ldexp(W / (r.y * fv - r.y1), -r.e2);

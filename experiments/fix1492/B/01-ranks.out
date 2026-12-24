@@ -1,0 +1,20 @@
+manyOneU two.sided z -2.14834 -2.53546 p 0.0618045 0.0222018 
+manyOneU greater z -2.14834 -2.53546 p 0.999273 0.999876 
+manyOneU less z -2.14834 -2.53546 p 0.0309594 0.0111054 
+PageL two.sided L 65 z 1.42302 p 0.154729 
+PageL greater L 65 z 1.42302 p 0.0773645 
+PageL less L 65 z 1.42302 p 0.922636 
+PageL two.sided L 55 z -1.73925 p 0.0819903 
+PageL greater L 55 z -1.73925 p 0.959005 
+PageL less L 55 z -1.73925 p 0.0409952 
+PageL two.sided L 24 z -0.25 p 0.802587 
+PageL greater L 24 z -0.25 p 0.598706 
+PageL less L 24 z -0.25 p 0.401294 
+quade all tied NaN NA NA 9.922903e-08 
+quade tied 2 blocks NaN 0.1666667 
+          ctr
+mu1  56.56854
+mu2 113.13708
+         ctr
+mu1 2.353363
+mu2       NA

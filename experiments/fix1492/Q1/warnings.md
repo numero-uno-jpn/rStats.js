@@ -1,0 +1,2 @@
+- arima, forecastArima with method "CSS" (autoArima: "auto.arima: " before it, if no model can be fitted), new error (RangeError): "the regressors are collinear in the differences [d + D = 0: values] that method "CSS" uses (those without a missing value, from 'nCond' on): their coefficients are not determined; method "ML" uses every value", for a slope that these do not determine; before the starting value with SE Infinity, or "non-finite finite-difference value".
+- arima, "no standard error for ...": no longer after a long gap with d = 2.

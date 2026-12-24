@@ -256,7 +256,7 @@
     ]
   },
   "semantics": {
-    "summary": "The covariance of the (partial) areas under two paired ROC curves (on the same observations). Equivalent to\n`pROC::cov()` in R. For two `roc` objects it is DeLong's (the covariance of the placements), the bootstrap's (roc.test's\npaired draws) or Obuchowski's (the binormal fits of both curves and Pearson's correlations of the two predictors\nwithin the controls and the cases). Unpaired curves give 0 with pROC's message.",
+    "summary": "The covariance of the (partial) areas under two paired ROC curves (on the same observations). Equivalent to\n`pROC::cov()` in R. For two `roc` objects it is DeLong's (the covariance of the placements), the bootstrap's (roc.test's\npaired draws) or Obuchowski's (the binormal fits of both curves and Pearson's correlations of the two predictors\nwithin the controls and the cases, one predictor negated where the curves have opposite directions, so that the\nresult does not depend on the sign of a marker; pROC's changes sign there). Unpaired curves give 0 with pROC's message.",
     "details": [
       "The default method is DeLong for a full AUC and bootstrap for a partial AUC; the method name may be abbreviated.",
       "Obuchowski's method fits binormal models to both curves and uses Pearson's correlations of the two predictors within the controls and within the cases.",
@@ -665,6 +665,9 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-roc.test.ts",
+      "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-htest-unverified.test.ts",
       "test/fuzz1351-tests-Croc.test.ts",
       "test/guide06.test.ts",
       "test/tests128.test.ts",

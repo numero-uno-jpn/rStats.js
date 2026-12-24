@@ -553,6 +553,7 @@
   "verification": {
     "tests": [
       "test/errors.test.ts",
+      "test/fix1492-review-smooth.test.ts",
       "test/fuzz1351-distributions-random.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/glm1443-random.test.ts",

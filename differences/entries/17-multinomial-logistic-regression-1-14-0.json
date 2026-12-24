@@ -259,8 +259,8 @@
       },
       "version": "1.14.0",
       "text": {
-        "en": "- `multinomSummary` adds what ReactiveStat computes: the Wald p-values 2(1 − Φ(|z|)), the odds ratios and the pseudo R². The null model of the pseudo R² is the intercept-only fit on the rows the model uses, and n is their number (ReactiveStat fits it to every row with a response and divides by `nrow(data)`, which differs when a predictor has missing values).",
-        "ja": "- `multinomSummary` には ReactiveStat が計算するものを加えています: Wald の p 値 2(1 − Φ(|z|))、オッズ比、擬似 R²。擬似 R² の null モデルは、モデルが使った行での切片だけの当てはめで、n はその行数です (ReactiveStat は応答のあるすべての行に当てはめ、`nrow(data)` で割るので、説明変数に欠測値があると異なります)。"
+        "en": "- `multinomSummary` adds what ReactiveStat computes: the Wald p-values 2(1 − Φ(|z|)), the odds ratios and the pseudo R². The null model of the pseudo R² is the intercept-only fit on the rows the model uses, and n is the sum of their weights, so that a table of counts gives the values of the same data row by row (1.49.2; the number of rows until 1.49.1) (ReactiveStat fits it to every row with a response and divides by `nrow(data)`, which differs when a predictor has missing values).",
+        "ja": "- `multinomSummary` には ReactiveStat が計算するものを加えています: Wald の p 値 2(1 − Φ(|z|))、オッズ比、擬似 R²。擬似 R² の null モデルは、モデルが使った行での切片だけの当てはめで、n はその重みの合計です。件数を重みで渡しても、行を並べたときと同じ値になります (1.49.2。1.49.1 までは行の数) (ReactiveStat は応答のあるすべての行に当てはめ、`nrow(data)` で割るので、説明変数に欠測値があると異なります)。"
       },
       "functions": [
         "multinomSummary"
@@ -292,7 +292,8 @@
         "area:regression",
         "topic:cancellation",
         "topic:missing",
-        "topic:p-values"
+        "topic:p-values",
+        "topic:weights"
       ]
     },
     {

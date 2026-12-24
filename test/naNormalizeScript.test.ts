@@ -38,7 +38,7 @@ describe("scripts/na-normalize.mjs", () => {
     const file = "src/htest/ciRoc.ts";
     const text = before.get(file)!;
     const lines = text.split("\n");
-    const k = lines.findIndex((l) => l.includes("specificities = naNumbers(naNumber(specificities));"));
+    const k = lines.findIndex((l) => l.includes("specificities = naVectorized(specificities);"));
     expect(k).toBeGreaterThan(0);
     lines.splice(k, 1);
     writeFileSync(join(dir, file), lines.join("\n"));

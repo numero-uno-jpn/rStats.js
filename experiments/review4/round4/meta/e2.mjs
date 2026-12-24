@@ -1,0 +1,7 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';import {rng} from './h.mjs';
+const cmp=(a,b,path='',out=[])=>{if(typeof a==='number'&&typeof b==='number'){if(!(Object.is(a,b)||Math.abs(a-b)<=1e-6*Math.max(1e-6,Math.abs(a),Math.abs(b))))out.push(`${path}: ${a} vs ${b}`)}else if(typeof a==='object'&&a&&b){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(k!=='dataUsage')cmp(a[k],b[k],path+'.'+k,out)}else if(a!==b)out.push(`${path}: ${String(a).slice(0,100)} vs ${String(b).slice(0,100)}`);return out};
+let n=0,other=0;for(let s=0;s<60;s++){const R=rng(s*13+3),k=R.i(5,14),TE=[],se=[],g=[];for(let i=0;i<k;i++){const q=.1+.3*R.u();se.push(q);TE.push(.2+.2*R.n()+q*R.n());g.push('ab'[i%2])}
+ const [a,m,o]=[N,M,O].map(L=>L.trimfill(L.metagen(TE,se,{methodTau:'REML'})));const d=cmp(a,o).filter(z=>!z.startsWith('.side'));n++;if(d.length)other++;if(s<2||(d.length&&other<3))console.log(s,a.side,o.side,a.k0,d.slice(0,5));
+ for(const [kk,L] of [['mid',M],['old',O]]){const f=Q=>{const ov=Q.metagen(TE,se,{methodTau:'REML'});return Q.metaSubgroup(ov,g,(idx,o2)=>Q.metagen(idx.map(i=>TE[i]),idx.map(i=>se[i]),{methodTau:'REML',...(o2??{})}))};let x,y;try{x=f(N)}catch(e){x=e.message}try{y=f(L)}catch(e){y=e.message}const dd=cmp(x,y);if(s===0&&kk==='mid')console.log(JSON.stringify(x).slice(0,300));if(dd.length)console.log(s,kk,dd.slice(0,3))}}
+console.log({n,other});
+{const f=N.rma([.1,.3,.2,.5,.4],[.02,.03,.02,.05,.03],{});}

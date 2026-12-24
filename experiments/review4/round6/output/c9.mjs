@@ -1,0 +1,10 @@
+const L={};for(const k of ["old","mid","new"]){L[k]=await import("../lib/"+k+".mjs");L[k].setWarningHandler?.(()=>{})}
+let s=17;const u=()=>(s=(s*48271)%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.283185307*u());
+const n=80,I=Array.from({length:n},(_,i)=>i),d={X:I.map(i=>i%2),age:I.map(()=>Math.round(50+10*z())),C:I.map(z),pre:I.map(z),R:I.map(()=>u()<.5),S:I.map(()=>u()<.5?"f":"m")};
+d.M=I.map(i=>50+.5*d.X[i]+.6*d.pre[i]+z());d.P=I.map(()=>Math.exp(.3*z()));d.B=I.map(i=>+(d.pre[i]>0));d.Y=I.map(i=>.3*d.X[i]+.5*d.M[i]+.4*d.C[i]+.02*d.age[i]+z());
+const J={"I(age - M)":i=>d.age[i]-d.M[i],"I(M - age)":i=>d.M[i]-d.age[i],"I(M - pre)":i=>d.M[i]-d.pre[i],"I(M + B)":i=>d.M[i]+d.B[i],"I(M * P)":i=>d.M[i]*d.P[i],"I(B - M)":i=>d.B[i]-d.M[i],"log(M)":i=>Math.log(d.M[i]),"I(M - R)":i=>d.M[i]-d.R[i],"I(M - mean(M))":i=>d.M[i]-d.M.reduce((a,b)=>a+b)/n,"scale(M)":null,"I(M > 50)":null};
+const run=(m,cm,cy)=>{d.mm=J[m]?I.map(J[m]):null;for(const [k,mm] of [["old",m],["mid",m],["new",m],["new","mm"]]){if(mm==="mm"&&!d.mm)continue;let r;try{const l=L[k];const dd={...d};if(!d.mm)delete dd.mm;const q=l.mediationMonteCarlo(l.lm(mm+" ~ "+cm,dd),l.lm("Y ~ "+cy.replace("@",mm),dd),{treat:"X",mediator:mm,nmc:4});r=[q.indirect.estimate,q.direct.estimate,q.total.estimate].map(v=>+v.toPrecision(8)).join(" ")}catch(e){r=e.message.slice(0,170)}console.log(k.padEnd(4),mm.padEnd(12),"|",cm,"|",cy,"|",r)}};
+for(const c of ["I(age > 50)","age + I(age > 50)","round(age)","I(age > 50) + age + C:age","pmax(age, 50)","abs(age - 50)","cut(age, c(0,40,60,200))"])for(const m of ["I(age - M)","I(M - age)"])run(m,"X + "+c,"X + @ + "+c);
+run("I(age - M)","X","X + @ + I(age > 50)");run("I(age - M)","X + age","X + @ + I(age > 50)");
+run("I(M + B)","X + B","X + @ + B");run("I(M + B)","X + factor(B)","X + @ + factor(B)");run("I(M + B)","X","X + @ + factor(B)");run("I(B - M)","X","X + @ + factor(B)");run("I(M - R)","X + R","X + @ + R");run("I(M - R)","X","X + @ + R");run("I(M - R)","X","X + @ + R:C + C + R");
+run("I(M - mean(M))","X","X + @ + C");run("scale(M)","X","X + @ + pre");run("log(M)","X","X + @ + pre + C:pre");

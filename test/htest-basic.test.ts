@@ -18,6 +18,7 @@ import { ksTest } from "../src/htest/ksTest.js";
 import { pairwisePropTest, pairwiseTTest, pairwiseWilcoxTest } from "../src/htest/pairwise.js";
 import { pexp, pf, pnorm, punif } from "../src/index.js";
 import { mean, variance } from "../src/internal/summary.js";
+import { FLIGNER_TIES, flignerSplitTies } from "./helpers/exactRanks.js";
 import { flignerTest, friedmanTest, kruskalTest, moodTest, quadeTest } from "../src/htest/rankTests.js";
 import type { Alternative } from "../src/htest/types.js";
 import { num, relativeError } from "./helpers/fixture.js";
@@ -139,8 +140,21 @@ for (const [name, [tolerance, call]] of Object.entries(calls)) {
           continue;
         }
         const actual = call(c.args);
+        // (SciPy ranks the deviations as computed, as R)
+        if (name === "flignerTest" && flignerSplitTies((c.args.groups as string[][]).map(nums), num(c.expected.statistic as string), actual.statistic as number)) {
+          skips.set(FLIGNER_TIES, (skips.get(FLIGNER_TIES) ?? 0) + 1);
+          continue;
+        }
         for (const [field, exp] of Object.entries(c.expected)) {
           const e = Array.isArray(exp) ? exp.map(num) : [num(exp)];
+          // SciPy has no expected count: the script that made the fixture took R's formula, with r on the other time
+          // base. Checked against that formula, then replaced by the right one (1.49.2, review htest6 H7)
+          if (name === "poissonTest" && field === "parameter" && (c.args.x as number[]).length === 2) {
+            const [x, T, r] = [c.args.x as number[], nums(c.args.T), num(c.args.r as string)];
+            const top = (x[0]! + x[1]!) * r * T[0]!;
+            expect(relativeError(e[0]!, top / (T[0]! + r * T[1]!))).toBeLessThan(1e-12);
+            e[0] = top / (r * T[0]! + T[1]!);
+          }
           const v = actual[field];
           const av = Array.isArray(v) ? (v as number[]) : [v as number];
           e.forEach((ev, i) => {
@@ -216,6 +230,15 @@ htestSuite({
     ([] as unknown[]).concat(c.args.T).includes("0")
       ? { expected: { error: "'T' must be positive" }, reason: "poisson.test with T = 0: R returns NaN or Infinity" }
       : undefined,
+  // 1.49.2 (review htest6 H7): two counts, the expected first count n r T1 / (r T1 + T2); R: n r T1 / (T1 + r T2)
+  knownDifference: (a, field, expected, actual) => {
+    const x = arg.vec(a.x)!, T = arg.vec(a.T) ?? [1, 1], r = arg.num(a.r) ?? 1;
+    if (field !== "parameter" || x.length !== 2 || r === 1 || T[0] === T[1]) return undefined;
+    const top = (x[0]! + x[1]!) * r * T[0]!;
+    return relativeError(expected, top / (T[0]! + r * T[1]!)) <= 1e-12 && relativeError(actual, top / (r * T[0]! + T[1]!)) <= 1e-12
+      ? "poisson.test with two counts and a ratio r other than 1: R's expected count1 has r on the other time base"
+      : undefined;
+  },
 });
 htestSuite({
   name: "varTest",
@@ -294,6 +317,11 @@ htestSuite({
       reason: "R's quade.test counts the dropped incomplete blocks (compared with the complete rows alone)",
     };
   },
+  // 1.49.2 (review htest-6 F3): every block with all its values tied: nothing to test (R: (k!)^(1 - b))
+  knownDifference: (a, field, _r, actual) =>
+    field === "pValue" && Number.isNaN(actual) && arg.mat(a.y)!.every((r) => r.every((v) => v === r[0]))
+      ? "every block tied: R's quade.test gives (k!)^(1 - b), rStats.js NaN"
+      : undefined,
 });
 htestSuite({
   name: "shapiroTest",
@@ -302,6 +330,14 @@ htestSuite({
   // at n = 5000 the p-value follows log(1 - W) with 1 - W near 3e-4, which the rounding of the sums of 5000 terms
   // leaves good to about 1e-12 (in R as here)
   fieldTolerance: { pValue: 3e-12 },
+  // values of 1e10 with a spread of 1: R divides them by their range before centring them and keeps about 8 digits of W;
+  // rStats.js's W is that of the values less 1e10 (checked here)
+  knownDifference: (a, field, _e, actual) => {
+    const x = arg.vec(a.x)!;
+    if (!x.every((v) => v > 9.9e9)) return undefined;
+    const own = shapiroTest(x.map((v) => v - 1e10)) as unknown as Record<string, number>;
+    return Math.abs(own[field]! / actual - 1) < 1e-12 ? "shapiroTest far from the origin: R loses digits of W (1.49.2, review htest2 H2-8)" : undefined;
+  },
 });
 htestSuite({
   name: "flignerTest",
@@ -309,6 +345,15 @@ htestSuite({
   tolerance: 1e-12,
   // a statistic that is exactly 0 here is rounding residue (1e-31) in R, which subtracts sum S^2 / n - n mean(a)^2
   floor: { statistic: 1e-10 },
+  // (a p-value is known where its case's statistic is)
+  knownDifference: (() => {
+    let known = "";
+    return (a, field, expected, actual) => {
+      const key = JSON.stringify(a);
+      if (field === "statistic" && flignerSplitTies(rGroups(a), expected, actual)) known = key;
+      return known === key ? FLIGNER_TIES : undefined;
+    };
+  })(),
 });
 htestSuite({
   name: "propTest",
@@ -317,6 +362,16 @@ htestSuite({
   tolerance: 1e-12,
   // a continuity correction reduced to |O - E| gives exactly 0 here and rounding residue in R
   floor: { statistic: 1e-3 },
+  // two groups with p given, a count less than 0.5 from its expectation: R subtracts the whole 0.5 there, against its
+  // help page ("Continuity correction is used only if it does not exceed the difference between sample and null
+  // proportions in absolute value"). R's statistic is checked to be that
+  knownDifference: (a, field) => {
+    const [x, n, p] = [arg.vec(a.x)!, arg.vec(a.n)!, arg.vec(a.p)];
+    if (p === undefined || arg.bool(a.correct) === false || !["statistic", "pValue"].includes(field)) return undefined;
+    const kept = x.map((_, i) => i).filter((i) => !Number.isNaN(x[i]! + n[i]! + p[i]!));
+    const short = kept.length === 2 && kept.some((i) => Math.abs(x[i]! - n[i]! * p[i]!) < 0.5);
+    return short ? "propTest, two groups with p given: R's continuity correction exceeds the distance |O - E| (1.49.2, review htest6 H10)" : undefined;
+  },
 });
 htestSuite({
   name: "mantelhaenTest",
@@ -381,6 +436,9 @@ htestSuite({
   },
 });
 /** Arguments without the empty lists that R's NULL becomes in the repeated cases of oracle/ansariconf.R */
+/** Whether R's estimate of ansari.test is an end of the range of its search (positive data) */
+const ansariAtEnd = (x: number[], y: number[], estimate: number): boolean =>
+  [Math.min(...x) / Math.max(...y), Math.max(...x) / Math.min(...y)].some((end) => Math.abs(estimate - end) <= 1e-12 * end);
 const present = (args: Record<string, HTestArg>): Record<string, HTestArg> =>
   Object.fromEntries(Object.entries(args).filter(([, v]) => !(Array.isArray(v) && v.length === 0)));
 htestSuite({
@@ -403,6 +461,9 @@ htestSuite({
   fieldTolerance: { estimate: 1e-4, confInt: 1e-4 },
   knownDifference: (a, field, expected, actual) => {
     const r = oneMinusP(a, field, expected, actual);
+    if (r === undefined && field === "estimate" && ansariAtEnd(arg.vec(a.x) ?? [], arg.vec(a.y)!, expected)) {
+      return "1.49.2 (review4 R4): R's estimate is an end of its search range; rStats.js gives the crossing of the mean inside it";
+    }
     if (r !== undefined || field !== "pValue") return r;
     const x = arg.vec(a.x) ?? [];
     const y = arg.vec(a.y)!;

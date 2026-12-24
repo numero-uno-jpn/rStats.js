@@ -1,0 +1,16 @@
+- classIntervals, style "maximum": gaps equal in the data's decimals but not in binary were not ties: the number of classes changed with the unit.
+- the d, p and q functions: an object in the place of a parameter, `pt(-1, { df: 5 })`, silently gave the value of another distribution; a TypeError.
+- predictLoess: numeric strings in newdata are numbers, as in the fit (1.49.1 gave NaN for some).
+- cor, cov: a vector of booleans gave [[]]; it counts 1 and 0, as in a data frame. Strings and dates are an error.
+- robustRma with clubSandwich: a cluster that the fixed effects fit exactly (the only study of a level) added 1 over its own rounding: standard errors, degrees of freedom and QM changed with the unit of the data; and beside a variance between clusters of 1e6 and more times the sampling variance the directions within them were dropped (standard error near 0).
+- (only within 1.49.2, not in 1.49.1) lmer with a random slope on a covariate far from 0 and an estimate on the boundary: the solution was computed at the theta of another basis.
+- (only within 1.49.2) clmConfint with a scale model: infinite limits where the fit is at a lower maximum and the likelihood further out is above that of the fit.
+- survreg: a fit that ends below the null model, a special case of it (a stratum without an event: the likelihood rises without end), was given as converged; the higher of the fits from two starts, with the warning "Ran out of iterations and did not converge".
+- lmer with several terms and few rows: a point on the way to infinite variances (sigma near 0) could be given as the estimate, depending on the order of the rows and the unit of x; the minimum, or the error that there is none.
+- (only within 1.49.2) confintGlmer, Gamma with the inverse link: NaN for limits of the standard deviations that 1.49.1 found, and for most of the fits that 1.49.2 newly makes.
+- wilcoxTest, exact interval with ties or zeros: the inverse of our own exact test (D0079, the user's decision 1): mirrors, every mu outside is rejected. Other ends than 1.49.1 in 29 % of small integer samples.
+- multinomSummary: n of the pseudo R2 is the sum of the weights (D0744, decision 6).
+- sobelTest, mediationMonteCarlo: a curved second term of the mediator (I(M^2)) is an error that names mediate (decision 7).
+- emmeans grids: covariates' means without the rows of weight 0 (decision 8; R counts them; NEW difference, to add to the DB).
+- classIntervals "maximum": ties in the data's decimals differ from R (NEW difference, to add to the DB; cluster138 "maximum s n=5").
+- Described, unchanged: wilcoxTest's normal estimate with ties, Anova type II without an intercept (decisions 2, 3).

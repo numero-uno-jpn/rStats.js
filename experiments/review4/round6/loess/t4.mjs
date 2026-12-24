@@ -1,0 +1,3 @@
+import {N,O,M,rng,nor} from "./u.mjs";const n=1000;const G={exp:r=>-Math.log(1-r())*5,lnorm:r=>Math.exp(nor(r)),lnorm15:r=>Math.exp(1.5*nor(r)),lnorm2:r=>Math.exp(2*nor(r)),spike70:r=>r()<.7?5:r()*10,out:r=>r()<.02?100+10*r():nor(r)};
+for(const k in G){const r=rng(n),x=Array.from({length:n},()=>G[k](r)),y=x.map(v=>Math.sin(v)+nor(r));const t=f=>{const a=performance.now();f();return (performance.now()-a).toFixed(0)};N.loess(x.slice(0,200),y.slice(0,200));O.loess(x.slice(0,200),y.slice(0,200));
+const f=N.loess(x,y),o=O.loess(x,y);console.log(k,'loess',...[N,M,O].map(L=>t(()=>L.loess(x,y))),'smooth',...[N,M,O].map(L=>t(()=>L.loessSmooth(x,y))),'changed obs',f.fitted.filter((v,i)=>Math.abs(v-o.fitted[i])>1e-6).length)}

@@ -45,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph }), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.\n\n *",
+    "summary": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph }), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used). A factor\nwith other contrasts than treatment contrasts has no reference level: one row per coefficient.\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.",
     "details": [
       "The fit must be a Cox model created by coxph from a formula; a fit made from matrices or vectors is rejected.",
       "Each factor contributes a reference row with level as the reference level, estimate 1, and no confidence limits.",
@@ -221,6 +221,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-review-plot.test.ts",
       "test/survival126.test.ts"
     ],
     "fixtures": [

@@ -1,0 +1,27 @@
+// profile intervals where a coefficient has no finite estimate (or a huge standard error): 1.49.2 against 1.49.1, time and limits; glm's limits against an own refit with an offset
+import * as N from "./new.mjs"; import * as O from "../../lib/released.mjs"; for (const L of [N, O]) L.setWarningHandler?.(() => {});
+const [,, part, secs] = process.argv, t00 = performance.now(), rng = (s) => () => ((s = (s * 48271) % 2147483647) / 2147483647);
+const mk = (k) => { const u = rng(7000 + 131 * k); u(); u(); const n = 12 + Math.floor(u() * 60), q = k % 4, d = { a1: [], a2: [], x: [], g: [], S: [], yb: [], yc: [], yo: [], yn: [] }, m = [1, 1e6, 1e-6, 1][k % 4];
+  for (let i = 0; i < n; i++) { const a = i % 3, x = u() * 10; d.a1.push(+(a === 1)); d.a2.push(+(a === 2)); d.g.push("abc"[a]); d.x.push(x * m); d.S.push("s" + (i % 5));
+    const sep = q === 0 ? a === 1 : q === 1 ? x > 7 : a === 2 && x > 3; const p = q === 3 ? +(x > 5) : sep ? 1 : 0.5; d.yb.push(u() < p ? 1 : 0); d.yc.push(sep ? 0 : Math.floor(u() * 5)); d.yo.push(String(sep ? 3 : 1 + Math.floor(u() * 3))); d.yn.push(a * 0.01 * u() + 3 * Math.exp(-0.3 * x) + 0.1 * (u() - 0.5)); }
+  if (new Set(d.yo).size < 3) { d.yo[0] = "1"; d.yo[3] = "2"; d.yo[6] = "3"; } return d; };
+const o3 = { levels: { yo: ["1", "2", "3"] } };
+const F = {
+  glmLogit: (L, d) => L.glmConfint(L.glm("yb ~ a1 + a2 + x", d, { family: "binomial" })), glmProbit: (L, d) => L.glmConfint(L.glm("yb ~ a1 + a2 + x", d, { family: L === null ? 0 : { family: "binomial", link: "probit" } })),
+  glmPois: (L, d) => L.glmConfint(L.glm("yc ~ a1 + a2 + x", d, { family: "poisson" })), glmCloglog: (L, d) => L.glmConfint(L.glm("yb ~ a1 + a2 + x", d, { family: { family: "binomial", link: "cloglog" } })),
+  polr: (L, d) => L.polrConfint(L.polr("yo ~ g + x", d)), clm: (L, d) => L.clmConfint(L.clm("yo ~ g + x", d)), clmCll: (L, d) => L.clmConfint(L.clm("yo ~ g + x", d, { link: "cloglog" })),
+  nb: (L, d) => L.glmConfint(L.glmNb("yc ~ g + x", d)), free1way: (L, d) => L.free1wayConfint(L.free1way(d.yo.filter((_, i) => d.a2[i] === 0).map(Number), d.g.filter((_, i) => d.a2[i] === 0), { link: "logit" })), free1num: (L, d) => L.free1wayConfint(L.free1way(d.yn.filter((_, i) => d.a2[i] === 0), d.g.filter((_, i) => d.a2[i] === 0))),
+  nls: (L, d) => L.nlsConfint(L.nls("yn ~ a * exp(-b * z) + cc", { yn: d.yn, z: d.x.map((v) => v / Math.max(...d.x)) }, { start: { a: 3, b: 3, cc: 0 } })), lmer: (L, d) => L.confintLmer(L.lmer("yn ~ x + (1 | S)", d)),
+  glmerL: (L, d) => L.confintGlmer(L.glmer("yb ~ a1 + (1 | S)", d, { family: "binomial" })), rmaMv: (L, d) => L.confintRmaMv(L.rmaMv(d.yn, d.yn.map(() => 1e-4), { random: "~ 1 | S", data: d })),
+};
+const names = { a: ["glmLogit", "glmProbit", "glmPois", "glmCloglog", "nb"], b: ["polr", "clm", "clmCll"], c: ["free1way", "free1num", "nls", "lmer", "rmaMv"], d: ["glmerL"] }[part];
+const run = (L, f, d) => { const t = performance.now(); let r; try { r = f(L, d); } catch (e) { r = { e: String(e.message).slice(0, 90) }; } return { ms: performance.now() - t, r }; };
+const every = (v, k) => (k === 'warnings' || k === 'dataUsage' || k === 'level' ? [] : typeof v === 'number' ? [v] : v === null ? [NaN] : Array.isArray(v) ? v.flatMap((x) => every(x)) : typeof v === 'object' ? Object.entries(v).flatMap(([j, x]) => every(x, j)) : []); const flat = (r) => (r.e ? [] : every(r)), num = (v) => (Number.isFinite(v) ? v.toPrecision(6) : String(v));
+for (const nm of names) { const st = { n: 0, tN: 0, tO: 0, maxN: 0, errN: 0, errO: 0, diff: 0, nanN: 0, nanO: 0, crossBad: 0, crossed: 0 }, ex = [], t0 = performance.now();
+  for (let k = 0; performance.now() - t0 < secs * 1000 / names.length; k++) { const d = mk(k), a = run(N, F[nm], d), b = run(O, F[nm], d); st.n++; st.tN += a.ms; st.tO += b.ms; if (a.ms > st.maxN) st.maxN = Math.round(a.ms); if (a.r.e) { st.errN++; if (!b.r.e) ex.push([k, "ERR", a.r.e]); else if (ex.length < 1) ex.push([k, "both", a.r.e]); } if (b.r.e) st.errO++;
+    const x = flat(a.r), y = flat(b.r); st.nanN += x.filter(Number.isNaN).length; st.nanO += y.filter(Number.isNaN).length;
+    if (!a.r.e && !b.r.e && x.some((v, i) => !Object.is(v, y[i]) && !(Math.abs(v - y[i]) <= 1e-5 * Math.max(Math.abs(v), 1e-12)))) { st.diff++; if (ex.length < 5) ex.push([k, "diff", x.map(num).join(","), y.map(num).join(",")]); }
+    if (a.ms > 500 && a.ms > 10 * b.ms) ex.push([k, "SLOW", Math.round(a.ms), Math.round(b.ms)]);
+    if (/^glm(L|P|C)/.test(nm) && !a.r.e) { const pois = nm === "glmPois", y = pois ? d.yc : d.yb, fam = pois ? "poisson" : { family: "binomial", link: nm === "glmLogit" ? "logit" : nm === "glmProbit" ? "probit" : "cloglog" }; const cols = ["a1", "a2", "x"]; const fit = N.glm(`y ~ ${cols.join(" + ")}`, { ...d, y }, { family: fam });
+      cols.forEach((c, j) => { for (const s of ["lower", "upper"]) { const v = a.r[s][j + 1]; if (!Number.isFinite(v)) continue; try { const g = N.glm(`y ~ ${cols.filter((z) => z !== c).join(" + ")} + offset(off)`, { ...d, y, off: d[c].map((w) => w * v) }, { family: fam }); st.crossed++; const e = g.deviance - fit.deviance - 3.841458820694124; if (Math.abs(e) > 1e-4) { st.crossBad++; if (ex.length < 8) ex.push([k, "CROSS", c, s, v, e]); } } catch { /* the refit fails */ } } }); } }
+  st.tN = Math.round(st.tN); st.tO = Math.round(st.tO); console.log(nm, JSON.stringify(st), "\n   ", ex.slice(0, 7).map((e) => JSON.stringify(e).slice(0, 230)).join("\n    ")); }

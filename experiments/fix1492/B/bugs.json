@@ -1,0 +1,170 @@
+[
+ {
+  "item": "htest-6 F1",
+  "severity": "high",
+  "area": "htest",
+  "en": "manyOneUTest: wrong z with unequal group sizes"
+ },
+ {
+  "item": "htest-6 F2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "pageTest: continuity correction ignored the alternative"
+ },
+ {
+  "item": "htest-6 F3",
+  "severity": "medium",
+  "area": "htest",
+  "en": "quadeTest: p-value where the statistic is not defined"
+ },
+ {
+  "item": "htest-6 F4",
+  "severity": "medium",
+  "area": "htest",
+  "en": "williamsTest: no decision reported as not rejected for df < 5"
+ },
+ {
+  "item": "htest-4 P1",
+  "severity": "high",
+  "area": "htest",
+  "en": "wpCorrelation: negative r with rho0 != 0"
+ },
+ {
+  "item": "htest-4 P2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "powerPaired2x2: direction with a null odds ratio other than 1"
+ },
+ {
+  "item": "htest-4 P3-P6",
+  "severity": "medium",
+  "area": "htest",
+  "en": "epiSss*/epiSsequ* null side; gsDesign accuracy; epi interaction probabilities; pwrChisqTest w=0"
+ },
+ {
+  "item": "htest-1 F1,F3-F7",
+  "severity": "high",
+  "area": "htest",
+  "en": "free1way permutation tails, weights, large exact cases, matching of options"
+ },
+ {
+  "item": "htest-1 F2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "mantelhaenTest exact underflow"
+ },
+ {
+  "item": "htest-3 F1-F2",
+  "severity": "high",
+  "area": "htest",
+  "en": "formula ROC curves with missing markers mispaired"
+ },
+ {
+  "item": "htest-3 F3-F6,S1",
+  "severity": "medium",
+  "area": "htest",
+  "en": "smoothRoc discrete densities; timeROCCompare adjusted; powerRocTest options and kappa"
+ },
+ {
+  "item": "htest-5 H5-1",
+  "severity": "high",
+  "area": "htest",
+  "en": "ICC with missing ratings stuck at a zero variance"
+ },
+ {
+  "item": "htest-5 H5-2,H5-3",
+  "severity": "high",
+  "area": "htest",
+  "en": "smoothRoc logistic/Cauchy fits depend on units"
+ },
+ {
+  "item": "htest-5 H5-4",
+  "severity": "low",
+  "area": "htest",
+  "en": "mcreg jackknife NaN without warning"
+ },
+ {
+  "item": "U1",
+  "severity": "high",
+  "area": "htest",
+  "en": "a function name as y silently gave a two-sample result"
+ },
+ {
+  "item": "U2",
+  "severity": "high",
+  "area": "htest",
+  "en": "polyserial chisq over wrong classes"
+ },
+ {
+  "item": "U3",
+  "severity": "high",
+  "area": "htest",
+  "en": "Obuchowski variance with unequal standard deviations and partial areas"
+ },
+ {
+  "item": "U4",
+  "severity": "medium",
+  "area": "htest",
+  "en": "powerFree1wayTest could not solve delta for less or mu != 0"
+ },
+ {
+  "item": "htest-3 second reading F3",
+  "severity": "high",
+  "area": "htest",
+  "en": "covRoc/powerRocTest obuchowski: sign of the covariance for curves of opposite directions"
+ },
+ {
+  "item": "htest-3 second reading F6-F8",
+  "severity": "low",
+  "area": "htest",
+  "en": "powerRocTest ignored options; auc of a smoothed curve with partialAuc threw; timeROCConfint dataUsage"
+ },
+ {
+  "item": "htest-2 F1",
+  "severity": "high",
+  "area": "htest",
+  "en": "polyserial ML/stdErr returned the bound where the maximum is interior"
+ },
+ {
+  "item": "htest-2 F2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "polychor: negative variance and wrong estimate from inaccurate small cell probabilities"
+ },
+ {
+  "item": "htest-2 F3",
+  "severity": "medium",
+  "area": "htest",
+  "en": "aov with Error(): offset() silently ignored"
+ },
+ {
+  "item": "htest6 second H5",
+  "severity": "low",
+  "area": "htest",
+  "en": "tamhaneT2Test list form ignored levels"
+ },
+ {
+  "item": "htest-1 second H5",
+  "severity": "high",
+  "area": "htest",
+  "en": "free1wayConfint: finite limit from rounding noise"
+ },
+ {
+  "item": "htest-2 second H1,H3",
+  "severity": "high",
+  "area": "htest",
+  "en": "bootTTOST/tTOST paired: results depended on the units"
+ },
+ {
+  "item": "htest-2 second H2",
+  "severity": "medium",
+  "area": "htest",
+  "en": "aov(x, g) rejected the label empty string"
+ },
+ {
+  "item": "htest-5 second F2,F4,F5",
+  "severity": "medium",
+  "area": "htest",
+  "en": "blandAltmanRepeated missing subject and zou warning; blandAltmanRegression equal means"
+ }
+]

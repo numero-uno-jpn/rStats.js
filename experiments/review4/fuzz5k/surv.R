@@ -1,0 +1,20 @@
+library(survival)
+print(packageVersion("survival"))
+d <- subset(lung, !is.na(ph.ecog)); d$sexf <- factor(d$sex); d$g <- factor(d$ph.ecog > 0, labels = c("A", "B"))
+chk <- function(f, nd) { s <- survfit(f, newdata = nd); S <- as.matrix(s$surv); H <- as.matrix(s$cumhaz); c(max.diff = max(abs(S - exp(-H))), S1 = S[5, 1], exp.H1 = exp(-H[5, 1])) }
+print(chk(coxph(Surv(time, status) ~ age * sexf, d), data.frame(age = 60, sexf = "1")))
+d$year <- 1990 + (d$age %% 20)
+print(chk(coxph(Surv(time, status) ~ year * g, d), data.frame(year = 2000, g = "A")))
+f <- coxph(Surv(time, status) ~ year * g, d); print(coef(f)); print(f$means)
+d$temp <- 36.5 + ((d$age * 7) %% 23) / 10 + d$status / 3
+f <- coxph(Surv(time, status) ~ temp * g, d); print(coef(f)); print(chk(f, data.frame(temp = c(36.6, 37.5), g = c("A", "B"))))
+set.seed(1)
+bad <- 0; for (i in 1:200) { n <- 60; x <- round(rnorm(n, 37, 0.6), 1); g <- factor(rep(c("A", "B"), length.out = n)); t <- round(rexp(n, 0.02 * exp(0.8 * (x - 37))), 1) + 0.1; s <- rbinom(n, 1, 0.7)
+ f <- suppressWarnings(coxph(Surv(t, s) ~ x * g)); r <- chk(f, data.frame(x = c(37, 37.5), g = c("A", "B"))); if (is.nan(r[1]) || r[1] > 0.01) { bad <- bad + 1; if (bad == 1) { print(i); print(coef(f)); print(r); print(max(abs(r))) } } }
+print(bad)
+x <- c(1, 2, 2, 3, 2, 1, 2, 3, 2, 2, 1, 2); y <- c(2, 5, 6, 9, 5, 3, 4, 10, 6, 5, 2, 5)
+f <- loess(y ~ x); print(fitted(f)); print(predict(f, data.frame(x = c(1.5, 2.25, 2.5, 2.75))))
+f <- loess(y ~ x, surface = "direct"); print(predict(f, data.frame(x = c(1.5, 2.25, 2.5, 2.75))))
+x <- rep(1:3, c(5, 19, 4)); y <- c(rep(2, 5), rep(c(4, 5, 6), length.out = 19), 9, 10, 9, 10)
+f <- loess(y ~ x); print(unique(fitted(f))); print(predict(f, data.frame(x = c(1.5, 2.25, 2.5, 2.75))))
+f <- loess(y ~ x, surface = "direct"); print(predict(f, data.frame(x = c(1.5, 2.25, 2.5, 2.75))))

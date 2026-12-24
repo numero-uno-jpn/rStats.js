@@ -281,6 +281,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-counts.test.ts",
       "test/fuzz1351-timeseries-arsim.test.ts",
       "test/review1444.test.ts",
       "test/statsTs.test.ts",

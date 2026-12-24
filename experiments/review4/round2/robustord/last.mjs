@@ -1,0 +1,12 @@
+import {L,gen,tr} from './ord-lib.mjs';import {rng} from './rng.mjs';const N=L.new;
+// rq interval width, ratio to origin 0
+for(const [o,span] of [[1990,10],[1990,30],[45000,30],[100,30]])for(const lib of ['new','mid','old']){const r=[];let err=0,zero=0,ap=0,app=0;for(let seed=1;seed<=60;seed++){const R=rng(seed);const u=Array.from({length:60},()=>Math.round(R.u()*span));const y=u.map(v=>.3*v+R.nrm()*2);const g=k=>{const q=L[lib].rqPredictInterval(L[lib].rq('y ~ x + I(x^2)',{x:u.map(v=>v+k),y},{tau:.5}),{x:[span/2+k]},{interval:'confidence'});return q.upper[0]-q.lower[0]};const a=N&&(()=>{const q=N.rqPredictInterval(N.rq('y ~ x + I(x^2)',{x:u,y},{tau:.5}),{x:[span/2]},{interval:'confidence'});return q.upper[0]-q.lower[0]})();const b=tr(()=>g(o));if(typeof b==='string'){err++;continue}if(b===0)zero++;r.push(b/a);
+  const T=(l,k)=>tr(()=>L[l].rqAnova(L[l].rq('y ~ x + I(x^2)',{x:u.map(v=>v+k),y},{tau:[.25,.5,.75]})).pValue);const p0=T('new',0),p1=T(lib,o);if(typeof p1==='number'){ap++;if(Math.abs(p1-p0)>.01)app++}}
+ r.sort((a,b)=>a-b);console.log('rq width ratio',lib,o,span,'err',err,'zero width',zero,'min/med/max',r[0],r[r.length>>1],r.at(-1),'anova p off by >0.01:',app,'/',ap)}
+// rank order dependence
+const D={"x":[2015,2018,2011,2012,2017,2016,2017,2015,2018,2011,2013,2012],"y":[1,3,2,4,6,-1,5,2,5,0,-1,3]};const seen={};const R=rng(1);for(let k=0;k<200;k++){const p=R.shuf(D.x.map((_,i)=>i));const s=tr(()=>N.rqSummary(N.rq('y ~ x + I(x^2)',{x:p.map(i=>D.x[i]),y:p.map(i=>D.y[i])},{tau:.4}),{se:'rank',level:.9}));const key=typeof s==='string'?s:s.coefficients[1].estimate.toFixed(3)+' '+s.coefficients[1].lower.toFixed(2)+' '+s.coefficients[1].upper.toFixed(2);seen[key]=(seen[key]??0)+1}console.log(seen);
+const E={"x":[2017,2011,2010,2011,2013,2011,2016,2017,2012,2016,2011,2013],"y":[4,3,-1,0,2,0,5,6,1,5,0,3]};for(const l of ['new','mid','old'])console.log(l,tr(()=>JSON.stringify(L[l].rqSummary(L[l].rq('y ~ x + I(x^2)',E,{tau:.5}),{se:'rank'}).coefficients.map(c=>[c.lower,c.upper]))),tr(()=>JSON.stringify(L[l].rqSummary(L[l].rq('y ~ x + I(x^2)',{x:E.x.map(v=>v-2010),y:E.y},{tau:.5}),{se:'rank'}).coefficients.map(c=>[c.lower,c.upper]))));
+// jump by ties
+{const x=[7,5,5,5,6,4,4,5,7,6,1,8,2,6,3,8,6,2,5,6],y=[4,2,2,2,3,0,4,4,5,6,1,7,1,1,0,3,2,3,2,4];for(const e of [0,1e-9,1e-6,1e-4]){const Q=rng(9);const yy=y.map(v=>v+e*(Q.u()-.5));console.log('ties, noise',e,['new','old'].map(l=>JSON.stringify(L[l].rqSummary(L[l].rq('y ~ x',{x,y:yy},{tau:.5}),{se:'rank'}).coefficients[1])).join('\n     '))}}
+// nls sinusoid
+{let c=0,b=0;}

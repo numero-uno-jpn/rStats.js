@@ -1,0 +1,5 @@
+import * as N from '../lib/new.mjs'; import * as O from '../lib/old.mjs'; import {R,Z,A,pick,T,near,mean} from './lib.mjs';
+let deg=0,no=[],nv=[],oldf=0;for(let k=0;k<40000;k++){const n=2+Math.floor(R()*30),m=2+Math.floor(R()*4);const a=A(n,()=>+(Z()).toFixed(1)),b=A(m,()=>+(Z()*3).toFixed(1));const [c,d]=R()<.5?[a,b]:[b,a];const r=N.roc({controls:c,cases:d},{direction:'<'});
+ const pts=r.sensitivities.map((s,i)=>[s,r.specificities[i]]).filter(([s,p])=>s>0&&s<1&&p>0&&p<1);if(pts.length<2)continue;const flat=[0,1].some(j=>pts.every(p=>p[j]===pts[0][j]));if(!flat)continue;deg++;
+ const s=T(()=>N.smoothRoc(r)),v=T(()=>N.varRoc(r,{method:'obuchowski'}));if(!s.err)no.push([c,d,r.auc,N.auc(s).auc,pts.length,pts[0][0]===pts[1][0]?'se':'sp']);if(!v.err)nv.push([c,d,v.value])}
+console.log(deg,no.length,nv.length);no.sort((a,b)=>a[0].length+a[1].length-b[0].length-b[1].length);for(const e of no.slice(0,4))console.log(JSON.stringify(e));for(const e of nv.slice(0,2))console.log(JSON.stringify(e));

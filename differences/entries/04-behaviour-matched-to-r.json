@@ -781,8 +781,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`ansariTest` interval (`confInt: true`):** computed as R 4.6 does, with the locations taken as\n  0. Exact: the candidate ratios are the x_i / y_j ≥ 0, the statistic of x / s against y is\n  evaluated between consecutive candidates (and at 2.01 times the largest), the limits are the\n  candidates where it crosses R's `qansari` quantiles (whose cumulative sums have no slack, so a\n  probability that is exactly 1/2 can be missed by rounding, as in R), and limits that cannot be\n  formed are NaN (R's NA). Normal approximation: the standardised statistic (with ties, R 4.6's mean\n  and variance of the observed scores; R 4.5 took the no-ties mean) crosses the normal quantiles; the roots are\n  found with `uniroot` (tolerance 1e-4) between the smallest and largest ratio of the positive values\n  and of the non-positive x to the negative y; 0 / 0 at s = 0 is ranked last, as R's `rank` puts NA\n  last.",
-        "ja": "- **`ansariTest` の区間 (`confInt: true`):** R 4.6 と同じく位置を 0 として計算します。正確な方法:\n  候補の比は x_i / y_j ≥ 0 で、x / s と y の統計量を隣り合う候補の間 (と最大の候補の 2.01 倍) で\n  評価し、R の `qansari` の分位点を横切る候補を限界とします (`qansari` の累積和には余裕がないので、\n  ちょうど 1/2 の確率が丸めで見逃されることがあり、R と同じです)。限界を作れないときは NaN (R の NA)\n  です。正規近似: 標準化した統計量 (タイがあるときは R 4.6 と同じく、観測したスコアの平均と分散。R 4.5 は\n  タイがないときの平均を使っていました) が正規分位点を横切る点を、正の値どうしの比と、0 以下の x と負の y の比の最小から\n  最大の範囲で `uniroot` (許容誤差 1e-4) により求めます。s = 0 での 0 / 0 は、R の `rank` が NA を\n  最後に置くのと同じく最後の順位にします。"
+        "en": "- **`ansariTest` interval (`confInt: true`):** computed as R 4.6 does, with the locations taken as\n  0. Exact: the candidate ratios are the x_i / y_j ≥ 0, the statistic of x / s against y is\n  evaluated between consecutive candidates (and at 2.01 times the largest), the limits are the\n  candidates where it crosses R's `qansari` quantiles (whose cumulative sums have no slack, so a\n  probability that is exactly 1/2 can be missed by rounding, as in R), and limits that cannot be\n  formed are NaN (R's NA). Normal approximation: the standardised statistic (with ties, R 4.6's mean\n  and variance of the observed scores; R 4.5 took the no-ties mean) crosses the normal quantiles; the roots are\n  found with `uniroot` (tolerance 1e-4, finer where the range is below 0.1: D1651; ties and ends of the range: D1650, D1652) between the smallest and largest ratio of the positive values\n  and of the non-positive x to the negative y; 0 / 0 at s = 0 is ranked last, as R's `rank` puts NA\n  last.",
+        "ja": "- **`ansariTest` の区間 (`confInt: true`):** R 4.6 と同じく位置を 0 として計算します。正確な方法:\n  候補の比は x_i / y_j ≥ 0 で、x / s と y の統計量を隣り合う候補の間 (と最大の候補の 2.01 倍) で\n  評価し、R の `qansari` の分位点を横切る候補を限界とします (`qansari` の累積和には余裕がないので、\n  ちょうど 1/2 の確率が丸めで見逃されることがあり、R と同じです)。限界を作れないときは NaN (R の NA)\n  です。正規近似: 標準化した統計量 (タイがあるときは R 4.6 と同じく、観測したスコアの平均と分散。R 4.5 は\n  タイがないときの平均を使っていました) が正規分位点を横切る点を、正の値どうしの比と、0 以下の x と負の y の比の最小から\n  最大の範囲で `uniroot` (許容誤差 1e-4。範囲が 0.1 未満ならより細かい: D1651。同順位と範囲の端: D1650・D1652) により求めます。s = 0 での 0 / 0 は、R の `rank` が NA を\n  最後に置くのと同じく最後の順位にします。"
       },
       "functions": [
         "ansariTest",
@@ -806,8 +806,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "file": "differences/review/2026-11-30-claude.txt"
+        "date": "2026-12-24"
       },
       "notes": "",
       "tags": [

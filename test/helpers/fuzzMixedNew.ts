@@ -409,6 +409,8 @@ const outsideArrays = (c: FuzzCase): boolean => c.set === undefined;
  * stops on a lower deviance)
  */
 const stoppedAgqProfile = (c: FuzzCase): boolean => c.fn === "confint.glmer" && profileMethod(c) && Number(c.input.nAGQ ?? 1) > 1 && c.r.error !== undefined;
+const agqCbind = (c: FuzzCase): boolean => /^cbind/.test(String(c.input.formula));
+const agqHugeX = (c: FuzzCase): boolean => ((c.input.data as Record<string, unknown[]>).x ?? []).some((v) => Math.abs(Number(v)) > 1e100);
 const heavy = (c: FuzzCase): boolean => outsideArrays(c) || stoppedAgqProfile(c);
 /**
  * confintGlmer's profiles (method "profile") on the array of seed 1351002: 19 s alone, two of them 7 and 10 s (with
@@ -422,7 +424,10 @@ export const PARTS: readonly FuzzPart[] = [
   // (1.35.1 P3q: the cases outside the arrays, 8 s alone, and the glmer profiles with nAGQ > 1 where R stops, 18 s,
   // apart; together they took 66 s alone before the profile's evaluations were computed once per point)
   { name: "heavy", fns: Object.keys(CALLS), select: outsideArrays },
-  { name: "heavy-agq", fns: ["confint.glmer"], select: (c) => !outsideArrays(c) && stoppedAgqProfile(c) },
+  // (1.49.2: two of those 13 cases, separated data of 14 and of 6 rows, take most of the time, so a file for each)
+  { name: "heavy-agq", fns: ["confint.glmer"], select: (c) => !outsideArrays(c) && stoppedAgqProfile(c) && !agqCbind(c) && !agqHugeX(c) },
+  { name: "heavy-agq-cbind", fns: ["confint.glmer"], select: (c) => !outsideArrays(c) && stoppedAgqProfile(c) && agqCbind(c) },
+  { name: "heavy-agq-huge-x", fns: ["confint.glmer"], select: (c) => !outsideArrays(c) && stoppedAgqProfile(c) && !agqCbind(c) && agqHugeX(c) },
 ];
 /** The known differences that occur only in the part heavy (by their reasons): confint's seed with the profile */
 const HEAVY_OWNED = new Set<string>([SEED_UNUSED]);

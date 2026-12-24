@@ -1,0 +1,5 @@
+- splinefun monoH.FC: R 4.6.2 gives 15.032 and 15.0115 between 1.5 and 1.9 for the data (0, 13, 15, 15), above the data and falling again (F2/r-diffs.R). rStats.js keeps the curve monotone: a slope left above 3 secants beside a slope set to 0 is brought to 3 secants (error of R: confirmed).
+- optim CG: R's value and par disagree (abstol = 5 on (x - 3)^2 from 0: par 0, value 3.24, f(par) 9; maxit = 5 on Rosenbrock: value 4.1010, f(par) 4.1065). rStats.js returns the point of the best value (error of R: confirmed; add to D0106).
+- chol(pivot = TRUE): the default tolerance now equals R's, n 2^-53 max(diag) (F2/chol-tol.R); no difference left.
+- D0914, D1163 (nlminb on small objectives): the statement that objectives of 1e-20 and below stop early should be re-tested; the second search from the point found now handles them in the cases tried (1e-14). D0912/D0914 (nlm, nlminb on badly scaled problems): now true for the cases of the review.
+- nlm: at a stop with code 2 or 3 and steptol <= 1e-6 the hessian by differences is formed and the search goes on where its Newton step is large and lowers f (R has no such step); nlm calls f more often there.

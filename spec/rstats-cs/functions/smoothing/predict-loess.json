@@ -106,7 +106,7 @@
     ]
   },
   "semantics": {
-    "summary": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, NaN outside the range of the data (as R). With `se`, the standard\nerrors s ||l|| (l the operator row of the prediction), the residual scale and the degrees of freedom one.delta^2 /\ntwo.delta.",
+    "summary": "Predictions of a loess fit at new points (a number per point with one predictor, or rows). Equivalent to R's\n`predict.loess()`. With the interpolated surface, or the direct one that {@link loess} took instead of it, NaN outside\nthe range of the data (as R). Where the neighbours of a point in a gap determine the direct fit only with a sum of\nabsolute weights over 100, a polynomial of a lower degree takes its place, and the standard error is that of the lower degree\nalone. With `se`, the standard\nerrors s sqrt(sum l_i^2 / w_i) (l the operator row of the prediction, w the prior weights: an observation has the\nvariance s^2 / w_i), the residual scale and the degrees of freedom one.delta^2 / two.delta.",
     "details": [
       "With one predictor, newdata is a vector of points; with several predictors, it is a list of rows.",
       "When the fit uses the interpolated surface, predictions outside the range of the data are NaN, as in R.",
@@ -335,6 +335,18 @@
   "verification": {
     "tests": [
       "test/degenerate134c-smooth.test.ts",
+      "test/fix1492-m1-empty.test.ts",
+      "test/fix1492-q1-loess.test.ts",
+      "test/fix1492-q10-loess.test.ts",
+      "test/fix1492-q12-loess.test.ts",
+      "test/fix1492-q16-loess.test.ts",
+      "test/fix1492-q18-loess.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q6-loess.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-r10-rest.test.ts",
+      "test/fix1492-review-smooth.test.ts",
+      "test/fix1492-smooth-loess.test.ts",
       "test/fuzz1351-smoothing-models.test.ts",
       "test/guide08.test.ts",
       "test/smooth130loess.test.ts"

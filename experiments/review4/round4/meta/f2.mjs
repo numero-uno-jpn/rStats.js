@@ -1,0 +1,10 @@
+// UN second term with fixed phi / pair never together in 2nd term; 4 levels fixed ring; ties to fixed bound; order of levels
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';import {rng} from './h.mjs';import {psd,Rm} from './g.mjs';import {pairIdx} from './h.mjs';
+const R=rng(21),J=4,y=[],v=[],a=[],o=[];for(let s=0;s<14;s++){const u=R.n()*.4;for(let j=0;j<J;j++){v.push(.03+.05*R.u());y.push(u+.2*R.n()+.1*j);a.push('abcd'[j]);o.push('s'+s)}}
+// is there a completion? sampled/NM: maximise least eigenvalue over the free entries by brute force
+const feas=r=>{const fr=r.map((q,i)=>q===null?i:-1).filter(i=>i>=0);const e=w=>{const q=r.slice();fr.forEach((i,c)=>q[i]=w[c]);const G=Rm({struct:'UN',lev:[0,1,2,3]},q);// least eig by shifted chol bisection
+  let lo=-4,hi=1;for(let t=0;t<30;t++){const m=(lo+hi)/2;if(ch(G,m))lo=m;else hi=m}return lo};let w=fr.map(()=>0),b=e(w),st=.5;for(let t=0;t<1500;t++){const z=w.map(q=>Math.max(-1,Math.min(1,q+st*R.n())));const q=e(z);if(q>b){b=q;w=z}else st=Math.max(1e-4,st*.985);if(b>1e-3)break;if(t%300===299)st=.3}return b};
+const ch=(G,m)=>{const n=4,L=G.map(()=>[0,0,0,0]);for(let j=0;j<n;j++){let s=G[j][j]-m;for(let k=0;k<j;k++)s-=L[j][k]**2;if(s<=0)return false;L[j][j]=Math.sqrt(s);for(let i=j+1;i<n;i++){let t=G[i][j];for(let k=0;k<j;k++)t-=L[i][k]*L[j][k];L[i][j]=t/L[j][j]}}return true};
+let c=0,ne=0,wrong=0;const T0=Date.now();for(let t=0;t<260&&Date.now()-T0<50000;t++){const r=Array.from({length:6},()=>R.u()<.6?Math.round((R.u()*2-1)*10)/10:null);if(t%4===0){r[0]=.9;r[1]=null;r[2]=R.pick([-.9,-.7,.7]);r[3]=.9;r[4]=null;r[5]=.9}
+ const e=feas(r);let ok,ms;try{N.rmaMv(y,v,{mods:'~ a',random:'~ a | o',struct:'UN',data:{a,o},rho:r,tau2:.1,control:{maxiter:5}});ok=true}catch(q){ok=false;ms=q.message}c++;if(!ok)ne++;if(ok!==(e>=0)&&Math.abs(e)>1e-6){wrong++;console.log(JSON.stringify(r),'least eig',e.toFixed(6),ok,ms)}else if(ok!==(e>=0))console.log('edge',JSON.stringify(r),e,ok)}
+console.log({c,ne,wrong});

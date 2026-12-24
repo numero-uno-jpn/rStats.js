@@ -517,6 +517,23 @@
     ],
     "warnings": [
       {
+        "id": "descriptive.ewma.missing-statistic",
+        "when": "(pending)",
+        "message": "the statistic of point {count} is missing: the smoothed values from that point on are NaN and cannot signal",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "descriptive.qcc.default-chart-type",
         "when": "the chart type option is omitted so the default is assumed",
         "message": "chart 'type' not specified, assuming \"xbar\"",
@@ -548,6 +565,20 @@
         "id": "meta.nan-produced",
         "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
         "evidence": [
           "static"
         ],
@@ -726,6 +757,9 @@
       "test/check1351Fixes-p3n.test.ts",
       "test/compare134.test.ts",
       "test/degenerate134-descriptive.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/guide06.test.ts",
       "test/qcc.test.ts",

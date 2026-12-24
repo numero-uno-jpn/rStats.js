@@ -1,0 +1,7 @@
+[{"item":"M1","severity":"high","area":"meta","en":"rmaMv: a bound on tau2 of a spatial structure cut off finite maxima where the sampling standard errors are below about 1/300 of the spread (before release of 1.49.2 only)"},
+{"item":"M2","severity":"high","area":"meta","en":"rmaMv with a fixed range, profileRmaMv, confintRmaMv: up to 123 too low, limits too small or Infinity, by the same bound (before release of 1.49.2 only); in 1.49.1 up to 0.3 off by rounding"},
+{"item":"M3","severity":"medium","area":"meta","en":"confintRmaMv: finite upper limits of a spatial range that does not have one, with small sampling variances"},
+{"item":"M4","severity":"medium","area":"meta","en":"rmaMv: a spatial structure without a maximum: the log-likelihood given was up to 2.7 below its limit (before release of 1.49.2 only)"},
+{"item":"M5","severity":"medium","area":"meta","en":"rmaMv: a spatial structure: estimates, standard error of the intercept and warning depended on the order of the rows or the unit"},
+{"item":"M6","severity":"low","area":"meta","en":"rmaMv: GEN with 2 columns and few estimates: a lower maximum (up to 0.73) where the highest has variances far above the spread"},
+{"item":"robust","severity":"medium","area":"meta","en":"robustRma: the coefficients of a fit with a spatial structure and a very large tau2 were rounding error"}]

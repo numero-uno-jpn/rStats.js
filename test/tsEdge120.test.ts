@@ -214,7 +214,9 @@ describe("time series: missing values and exact fits as R's (log 108, the user's
   it("ets: missing values skipped by the filter; R's log-likelihood (n the length) or a higher one", () => {
     const f = ets(yNA, { frequency: 12, model: "ANN" });
     expect(f.loglik).toBeGreaterThanOrEqual(R3.na.ets_ANN.loglik - 1e-9);
-    expect(Math.abs(f.sigma2 / R3.na.ets_ANN.sigma2 - 1)).toBeLessThan(1e-6);
+    // (R divides the sum over the observed values by the length less the parameters; rStats.js by their number less them, 1.49.2)
+    const n = yNA.length, seen = yNA.filter((v) => !Number.isNaN(v)).length, p = f.nParams;
+    expect(Math.abs((f.sigma2 * (seen - p)) / (n - p) / R3.na.ets_ANN.sigma2 - 1)).toBeLessThan(1e-6);
     expect(Number.isNaN(f.residuals[29]!)).toBe(true);
     const z = ets(yNA, { frequency: 12 });
     expect(z.method).toBe(R3.na.ets_ZZZ.method); expect(z.loglik).toBeGreaterThanOrEqual(R3.na.ets_ZZZ.loglik);
@@ -268,7 +270,9 @@ describe("tseries: short series and degenerate input (log 109)", () => {
     const cases: [string, number][] = [["adf_explosive", adfTest(x, { alternative: "explosive" }).pValue], ["adf_k10", adfTest(x, { k: 10 }).statistic],
       ["kpss_long", kpssTest(x, { lshort: false }).statistic], ["pp_alpha", ppTest(x, { type: "Z(alpha)" }).statistic], ["pp_long", ppTest(x, { lshort: false }).statistic],
       ["terasvirta_F", terasvirtaTest(x, { type: "F" }).statistic], ["white_F", whiteTest(x, { type: "F", seed: 1 }).statistic]];
-    for (const [k, v] of cases) expect(Math.abs(v / (k === "adf_explosive" ? RT.options[k].p : RT.options[k].statistic) - 1), k).toBeLessThan(1e-12);
+    // (the F forms of R take m - df residual degrees of freedom, rStats.js m - df - 2 at lag 1; 1.49.2: test/tseries.test.ts)
+    const m = x.length - 1, F = (m - 2 - 2) / (m - 2);
+    for (const [k, v] of cases) expect(Math.abs(v / (k === "adf_explosive" ? RT.options[k].p : RT.options[k].statistic * (k.endsWith("_F") ? F : 1)) - 1), k).toBeLessThan(1e-12);
   });
 });
 

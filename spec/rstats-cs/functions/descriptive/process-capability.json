@@ -187,7 +187,7 @@
     ]
   },
   "semantics": {
-    "summary": "Process capability indices of an xbar or xbar.one chart. They are Cp with Chou's limits, Cp_u and\nCp_k with Bissell's (the one-sided Cp_l and Cp_u with the one-sided quantile qnorm(conf)), Cpm with Boyles's\n(nu = n (1 + d^2) / (1 + 2 d^2)). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4\nare reported as 0.\n\nEquivalent to `qcc::process.capability()` in R.",
+    "summary": "Process capability indices of an xbar or xbar.one chart. They are Cp with Chou's limits, Cp_u and\nCp_k with Bissell's (the one-sided Cp_l and Cp_u with the one-sided quantile qnorm(conf)), Cpm with Boyles's\n(nu = n (1 + d^2)^2 / (1 + 2 d^2) with d = (center - target) / sd; qcc has 1 + d^2 without the square, so that its\ninterval is too wide away from the target). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4\nare reported as 0.\n\nEquivalent to `qcc::process.capability()` in R.",
     "details": [
       "The target defaults to the midpoint of the specification limits; stdDev and nsigmas default to the values of the chart.",
       "A specification limit given as NaN marks a one-sided specification; with one limit missing, Cp, Cp_k and Cpm are NaN and only the one-sided indices are meaningful.",
@@ -713,6 +713,7 @@
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
       "test/degenerate134-descriptive.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/qcc.test.ts",
       "test/qccbt118Edge.test.ts"

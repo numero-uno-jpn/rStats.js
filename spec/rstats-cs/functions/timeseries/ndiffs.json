@@ -598,6 +598,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134-ts.test.ts",
+      "test/fix1492-review3-ts.test.ts",
       "test/forecastArima.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/glm1443-timeseries2.test.ts",

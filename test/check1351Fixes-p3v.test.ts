@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { glm } from "../src/models/glm.js";
 import { glmInfluence, lmInfluence } from "../src/models/influenceMeasures.js";
 import { anova, cohensD, powerFree1wayTest, epiSsninfc, epiSssupc, etaSquared, hedgesG, lm, omegaSquared, tsumTOST } from "../src/entries/tests.js";
+import { pnorm, qnorm } from "../src/entries/distributions.js";
 
 describe("check1351 P3v fixes", () => {
   it("cohensD and hedgesG of constant samples give effectsize's infinite d and NA limits (the root search threw)", () => {
@@ -56,7 +57,9 @@ describe("check1351 P3v fixes", () => {
     // power 0.36529097549363854 (rStats.js gave 21, 14, 7 and 0.3593)
     const s = epiSssupc(20, 21, 10, 5, { n: 20, r: 2, sidedTest: 1 });
     expect([s.nTotal, s.nTreat, s.nControl]).toEqual([20, 13, 7]);
-    expect(s.power).toBeCloseTo(0.36529097549363854, 12);
+    // recorded difference (1.49.2, review htest-4 P3): D = -1 is below delta = 5, and epiR's 0.36529097549363854 is
+    // mostly the rejection in the direction of inferiority; here Phi((D - delta) / se - z), se from r x 7 and 7
+    expect(s.power).toBeCloseTo(pnorm(-6 / Math.sqrt(100 / 14 + 100 / 7) - (qnorm(0.95) as number)), 14);
     // epi.ssninfc(100, 90, sigma = 15, delta = 8, n = 20, r = 2): power 0.82829336720843605
     const f = epiSsninfc(100, 90, 15, 8, { n: 20, r: 2 });
     expect([f.nTotal, f.nTreat, f.nControl]).toEqual([20, 13, 7]);

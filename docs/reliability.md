@@ -15,12 +15,12 @@ is in [differences from R](differences-from-r.md).
 | Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
 | Functions compared with R | 848 (0 not on the covering arrays) |
 | Cases of the covering arrays (compared with R) | 153,332 (126 experiments) |
-| Tests | 12,302 |
-| Line coverage of src/ | 98.1 % (105,579 lines) |
+| Tests | 18,673 |
+| Line coverage of src/ | 98.6 % (136,637 lines) |
 <!-- /reliability:summary -->
 
-The tests and the line coverage are those of the last run of the whole suite with coverage (the number of tests grows
-between runs).
+The tests are those of the CI run in which all passed (Linux, Node 22 and 24); the line coverage is that of the last run of
+the whole suite with coverage (both 2026-12-24).
 
 ## How the results are checked
 
@@ -39,30 +39,75 @@ between runs).
 - **On two platforms.** The tests run on macOS (arm64) and Linux (x86_64), where the last digits of the math library
   differ.
 
+## Random comparison with R
+
+[rstats-fuzz](https://github.com/numero-uno-jpn/rstats-fuzz) (public, with what it needs to be run again) gives the same
+random data and options to rStats.js and to R and compares the results (differential testing). It puts in more often than real data do what
+faults were found with: values far from 0, very large and small units, ties, outliers, missing values, small and unequal
+groups. For 1.49.2, 20 functions or sets of functions were run with 5,000 data sets each (2026-12-24).
+
+| | |
+|---|---|
+| Data sets | 100,000 |
+| With results of both to compare | about 97,000 (the others: no convergence on either side, an error on both, or R over its time limit) |
+| No difference without a known reason | `lm`, `aov`, `glm`, `tTest`, `corTest`, `chisqTest`, `fisherTest`, `quantile`, `survfit`, `polr` |
+| Differences that were judged | `lmer`, `coxph`, `clm`, `rq`, `rma`, `arima`, `wilcoxTest`, `loess`, a set of tests of several groups (`ansariTest` in 1 case) and one of time series tools (`holtWinters` in 1 case) |
+
+Where the two differ, R is asked again with the same data in other units, in another order or from another origin, which
+must not change the answer; what is left is judged by the likelihood at both answers, by the definition, or in
+high-precision arithmetic. Most differences are R's rounding on such data, or a lower maximum of the likelihood in R
+(for `wilcoxTest`, the exact interval with ties, where rStats.js inverts its own test and R does not always):
+in one `lmer` fit of 72 rows with a response near 1e-5, R gives 243.7 degrees of freedom, and 67.8, as rStats.js does,
+once the response is in larger units. The runs also found faults of rStats.js, which 1.49.2 repairs (`glm` with the
+Gamma family stopping where there is a solution, `clm` returning NaN without a warning, the exact interval of
+`wilcoxTest`); no silent wrong result of rStats.js alone is left among the differences judged. The fits where R's is the
+better one are under "Known weak points".
+
+What this does not show: a fault that rStats.js and R share is not seen; the share of differences is that of the
+generated data, not of real use; and the other functions are compared on designed cases only.
+
+## Known weak points
+
+Found and not repaired as of 1.49.2. The limits on size and time are in [performance](performance.md#limits).
+
+- **A lower maximum of the likelihood.** `arima` with several AR and MA terms: in about 20 of 3,800 random fits by maximum
+  likelihood R's log-likelihood is higher, by 0.005 to 1.8 (R's is the lower one in about 570). `lmer` with two
+  random-effect terms on 9 to 15 rows: 8 of 5,001 random sets.
+- **Profile intervals on very small samples.** `clmConfint` with 15 to 20 rows: with the cauchit link a limit 10 to 17 %
+  too near in 2 of 300 sets; for a few sets NaN with a warning where the limit is infinite.
+- **Fits that the data do not determine, without a warning.** `coxph` with a frailty term that diverges (1 of 2,000 small
+  random sets); `rmaMv` with a variance component that the moderators already explain.
+- **Slow in some cases.** `confintGlmer` for poisson with the square-root link (2 minutes in one case) and for data
+  that a predictor separates completely (up to a minute, and some limits are NaN with a warning), `nlsConfint` of a
+  curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
+  54 s), `rmaMv` with a spatial structure on 300 places (about 14 s).
+- **Numbers near the ends of the double range** (about 1e±300): some functions give NaN, 0 or Infinity
+  ([D1405](differences-from-r.md)).
+
 ## Line coverage of the tests, by area
 
 <!-- reliability:coverage -->
 | Area | Lines | Covered | Functions never called |
 |---|---:|---:|---:|
-| causal | 1,148 | 98.7 % | 2 / 84 |
-| descriptive | 3,202 | 99.4 % | 2 / 231 |
-| distributions | 11,741 | 96.6 % | 16 / 954 |
-| emmeans | 2,775 | 98.3 % | 19 / 240 |
-| format | 1,849 | 98.9 % | 0 / 86 |
-| internal | 1,530 | 98.5 % | 0 / 97 |
-| io | 5,842 | 94.6 % | 7 / 340 |
-| linalg | 3,493 | 98.3 % | 2 / 193 |
-| locales | 3,684 | 100.0 % | 0 / 6 |
-| mixed | 4,414 | 95.9 % | 7 / 265 |
-| multivariate | 3,646 | 97.8 % | 0 / 161 |
-| numerics | 3,470 | 99.2 % | 0 / 169 |
-| plot | 1,526 | 99.0 % | 1 / 69 |
-| regression | 16,265 | 97.9 % | 10 / 1034 |
-| smoothing | 1,890 | 99.9 % | 0 / 108 |
-| special | 4,905 | 97.0 % | 5 / 225 |
-| tests | 30,126 | 99.1 % | 9 / 1871 |
-| timeseries | 4,073 | 99.5 % | 1 / 342 |
-| **total** | 105,579 | 98.1 % | 81 / 6475 |
+| causal | 1,787 | 98.5 % | 2 / 155 |
+| descriptive | 3,829 | 99.5 % | 2 / 272 |
+| distributions | 14,799 | 97.0 % | 18 / 1260 |
+| emmeans | 3,214 | 98.6 % | 20 / 273 |
+| format | 5,281 | 99.3 % | 0 / 232 |
+| internal | 5,392 | 99.6 % | 0 / 99 |
+| io | 6,180 | 95.3 % | 7 / 369 |
+| linalg | 3,664 | 98.3 % | 2 / 199 |
+| locales | 6,804 | 100.0 % | 0 / 6 |
+| mixed | 5,720 | 98.8 % | 4 / 350 |
+| multivariate | 3,894 | 99.0 % | 0 / 182 |
+| numerics | 3,842 | 99.2 % | 0 / 187 |
+| plot | 1,687 | 99.6 % | 1 / 77 |
+| regression | 21,119 | 98.5 % | 12 / 1417 |
+| smoothing | 2,435 | 99.9 % | 0 / 162 |
+| special | 4,991 | 97.0 % | 4 / 227 |
+| tests | 36,989 | 99.3 % | 9 / 2318 |
+| timeseries | 5,010 | 99.3 % | 2 / 404 |
+| **total** | 136,637 | 98.6 % | 83 / 8189 |
 <!-- /reliability:coverage -->
 
 ## NIST Statistical Reference Datasets
@@ -71,9 +116,16 @@ The [StRD](https://www.itl.nist.gov/div898/strd/) are datasets with certified re
 statistical software. The table gives the smallest log relative error (LRE: about the number of correct digits, at most
 the digits NIST certifies) over each dataset's certified values: means, standard deviations and lag-1
 autocorrelations (univariate), sums of squares, mean squares, F and R² (ANOVA), coefficients and their standard errors
-(linear and nonlinear regression). The nonlinear problems are run from NIST's first and second starting values. "0"
-means no correct digit: for a nonlinear problem, the fit did not converge from that start; for Filip, the polynomial
-of degree 10 loses a column to the rank check of the least-squares fit, in rStats.js as in R.
+(linear and nonlinear regression). The nonlinear problems are run from NIST's first
+(farther) and second (nearer) starting values. Two cells hold a word in place of a number:
+
+- **stopped**: the fit ended with an error and gave no result (not a wrong one). In R's column the reasons are: the start
+  is too far, so that the search loses its direction ("singular gradient": Nelson and Rat42 from the first start, both
+  solved from the second) or the model is not finite there; or the curve fits the data almost exactly, and R's default
+  test of convergence cannot be met ("step factor reduced below minFactor": Lanczos1 to 3). For such data R's help
+  advises `nls.control(scaleOffset = 1)`, with which R finishes the five Lanczos fits.
+- **column dropped**: Filip, a polynomial of degree 10, loses a column to the rank check of the least-squares fit, in
+  rStats.js as in R.
 
 R's column is R 4.6.2 **with its default settings** (`nls`'s relative-offset tolerance 1e-5), the way most users run
 it; R gets more digits on the nonlinear problems with a tighter tolerance. rStats.js iterates its fits to the
@@ -106,7 +158,7 @@ optimum, so it is not limited by such a tolerance.
 | linear regression | Pontius | 13.5 | 11.9 |
 | linear regression | NoInt1 | 14.7 | 14.4 |
 | linear regression | NoInt2 | 14.9 | 15.0 |
-| linear regression | Filip | 0.0 | 0.0 |
+| linear regression | Filip | column dropped | column dropped |
 | linear regression | Longley | 14.5 | 12.8 |
 | linear regression | Wampler1 | 15.0 | 9.1 |
 | linear regression | Wampler2 | 13.2 | 12.9 |
@@ -120,7 +172,7 @@ optimum, so it is not limited by such a tolerance.
 | nonlinear regression | Chwirut1 start1 | 8.6 | 5.9 |
 | nonlinear regression | Chwirut1 start2 | 10.0 | 5.9 |
 | nonlinear regression | Lanczos3 start1 | 8.6 | 5.1 |
-| nonlinear regression | Lanczos3 start2 | 8.7 | 0.0 |
+| nonlinear regression | Lanczos3 start2 | 8.7 | stopped |
 | nonlinear regression | Gauss1 start1 | 10.6 | 6.8 |
 | nonlinear regression | Gauss1 start2 | 10.6 | 6.6 |
 | nonlinear regression | Gauss2 start1 | 9.9 | 6.2 |
@@ -133,14 +185,14 @@ optimum, so it is not limited by such a tolerance.
 | nonlinear regression | Kirby2 start2 | 9.0 | 5.8 |
 | nonlinear regression | Hahn1 start1 | 10.2 | 6.1 |
 | nonlinear regression | Hahn1 start2 | 9.8 | 5.2 |
-| nonlinear regression | Nelson start1 | 8.8 | 0.0 |
+| nonlinear regression | Nelson start1 | 8.8 | stopped |
 | nonlinear regression | Nelson start2 | 8.9 | 5.3 |
-| nonlinear regression | MGH17 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH17 start1 | stopped | stopped |
 | nonlinear regression | MGH17 start2 | 9.9 | 5.2 |
-| nonlinear regression | Lanczos1 start1 | 2.9 | 0.0 |
-| nonlinear regression | Lanczos1 start2 | 2.8 | 0.0 |
-| nonlinear regression | Lanczos2 start1 | 9.0 | 0.0 |
-| nonlinear regression | Lanczos2 start2 | 8.5 | 0.0 |
+| nonlinear regression | Lanczos1 start1 | 2.9 | stopped |
+| nonlinear regression | Lanczos1 start2 | 2.8 | stopped |
+| nonlinear regression | Lanczos2 start1 | 9.0 | stopped |
+| nonlinear regression | Lanczos2 start2 | 8.5 | stopped |
 | nonlinear regression | Gauss3 start1 | 10.3 | 5.9 |
 | nonlinear regression | Gauss3 start2 | 10.5 | 5.9 |
 | nonlinear regression | Misra1c start1 | 10.5 | 6.7 |
@@ -151,19 +203,19 @@ optimum, so it is not limited by such a tolerance.
 | nonlinear regression | Roszman1 start2 | 8.7 | 5.4 |
 | nonlinear regression | ENSO start1 | 8.7 | 4.1 |
 | nonlinear regression | ENSO start2 | 8.6 | 4.0 |
-| nonlinear regression | MGH09 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH09 start1 | stopped | stopped |
 | nonlinear regression | MGH09 start2 | 8.7 | 4.9 |
 | nonlinear regression | Thurber start1 | 8.4 | 4.8 |
 | nonlinear regression | Thurber start2 | 8.3 | 4.9 |
-| nonlinear regression | BoxBOD start1 | 0.0 | 0.0 |
+| nonlinear regression | BoxBOD start1 | stopped | stopped |
 | nonlinear regression | BoxBOD start2 | 9.1 | 5.7 |
-| nonlinear regression | Rat42 start1 | 9.2 | 0.0 |
+| nonlinear regression | Rat42 start1 | 9.2 | stopped |
 | nonlinear regression | Rat42 start2 | 9.2 | 6.8 |
-| nonlinear regression | MGH10 start1 | 0.0 | 0.0 |
+| nonlinear regression | MGH10 start1 | stopped | stopped |
 | nonlinear regression | MGH10 start2 | 8.6 | 5.5 |
-| nonlinear regression | Eckerle4 start1 | 0.0 | 0.0 |
+| nonlinear regression | Eckerle4 start1 | stopped | stopped |
 | nonlinear regression | Eckerle4 start2 | 10.4 | 7.0 |
-| nonlinear regression | Rat43 start1 | 0.0 | 0.0 |
+| nonlinear regression | Rat43 start1 | stopped | stopped |
 | nonlinear regression | Rat43 start2 | 9.0 | 5.7 |
 | nonlinear regression | Bennett5 start1 | 6.8 | 4.3 |
 | nonlinear regression | Bennett5 start2 | 6.4 | 5.1 |
@@ -177,225 +229,565 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 659 |
-| R fails | 411 |
-| R inaccurate | 239 |
-| R bug | 144 |
-| matched to R | 67 |
-| note | 37 |
+| design choice | 703 |
+| R fails | 417 |
+| R inaccurate | 255 |
+| R bug | 183 |
+| matched to R | 68 |
+| note | 39 |
 | unsupported | 35 |
-| **total** | 1592 |
+| **total** | 1700 |
 <!-- /reliability:differences -->
 
-## Bugs found in released versions
+## Wrong results found in released versions
 
-From 1.44.1 on, every bug found in a released version is listed here, also the ones found by the project itself:
-what was wrong, how serious it was (high: a wrong number returned without warning; medium: a wrong error or a missing
-warning; low: the rest), the version that fixed it and how it was found. "Since" is the first version with the bug
-when known.
+Every case known from 1.44.1 on in which a valid call returned a wrong number, or NaN, and not an error: found by the
+project's own reviews and checks for the most part, and all repaired in the version named. Faults that touch no result
+(messages, invalid arguments accepted, printing, reading files, speed) are with these in [all fixes](fixes.md).
 
-<!-- reliability:bugs -->
-| Id | What | Severity | Since | Fixed in | Found by |
+<!-- reliability:wrong-summary -->
+| Kind | Ordinary data and usage | Special conditions only | All |
+|---|---:|---:|---:|
+| formula or procedure | 35 | 48 | 83 |
+| argument or setting lost or mixed up | 43 | 43 | 86 |
+| missing values, weight 0 | 27 | 20 | 47 |
+| lost digits, rounding | 31 | 38 | 69 |
+| stopped at a worse solution | 12 | 15 | 27 |
+| extreme or degenerate data | 2 | 64 | 66 |
+| **all** | 150 | 228 | 378 |
+<!-- /reliability:wrong-summary -->
+
+The number shows how closely the versions were examined, not how often a user meets a fault: most were found by reviews
+that looked for them on purpose, with data made to provoke them. "(R too)": R or the R package gives the same wrong
+result. Look for the functions you use, and use the newest version.
+
+## Wrong results with ordinary data and usage
+
+These could be met in an ordinary analysis: covariates such as calendar years, decimal data with ties, missing values,
+weights, offsets, or a documented option.
+
+<!-- reliability:wrong-ordinary -->
+### Many areas
+
+| Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
-| CO1 | cumulRmaMh with a missing key in order gave a wrong cumulative analysis without an error: null was read as 0, and NaN left the studies in a wrong order. The study is now left out of the steps, as metafor's cumul(), and dataUsage records it | medium | 1.48.0 | 1.49.0 | machine check |
-| DU3 | qccGroups counted an observation whose sample id was NaN in a group of its own ("NaN"), while a null id left it out: the two ways of writing a missing id gave different groups (the contract audit's null-vs-nan, 10 cases). R's qcc.groups leaves out an NA id and makes only R's NaN a group; a NaN id is now missing, as null (D1494) | low | 1.44.1 | 1.46.0 | contract audit |
-| DU2 | coxph with id and right-censored data (no start) gave the model-based variance when an id had more than one event, and robust: true clustered by row, not by id; survival's coxph makes the variance robust and clusters it by id with or without start (rStats.js did so only with start). Found by the R probes of the formula form's new id (experiments/levels146/09-fixes/02-03); the rule now holds with or without start | medium | ? | 1.46.0 | tests |
-| DU1 | metamean left out a study with a missing (NaN) mean without a word (its TE NaN, dropped from the pooling and from k), where 1.43.0 made a missing study value an error in the other meta functions (D1425, as rma, D1335); a missing sd or n was already an error. A missing or infinite mean is now the error "metamean: means must be finite", as metacont's | low | 1.43.0 | 1.46.0 | independent review |
-| EM1 | emmeans (and the reference grid) of an lm or glm fit whose numeric column the formula's levels option had made a factor took the column as a covariate, reduced it to its mean and stopped on "factor dose has new level 5.33333333333333"; R's emmeans of the same fit (the column a factor with those levels) gives the levels in their order. The grid now reads the fit's factors and keeps the order of levels | medium | 1.23.0 | 1.46.0 | tests |
-| PF1 | format and print showed the missing cells of analysis-of-variance and model-comparison tables as NaN or NA (lmerAnova and glmerAnova of several fits, nlsAnova, polrAnova, drop1, add1, step, glmNbAnova, multinomAnova, clmAnova, anovaLoess, coxmeAnova, loglmAnova), where R's print.anova leaves them empty, as rStats.js already did for anova of lm and glm; they are now empty | low | 1.39.0 | 1.45.1 | machine check |
-| OR6 | loglm on a data frame sorted the levels of a column of numbers as text (1, 10, 2), where R's factor orders them as numbers (1, 2, 10): the fitted values, the table and the parameters were in another order than R's (the deviance and the tests were the same) | low | 1.17.0 | 1.45.1 | independent review |
-| OR5 | lda sorted the classes of a numeric grouping as text (1, 10, 2), in the matrix and the formula forms, where R's lda orders them as numbers (1, 2, 10): lev, prior, the class means and the columns of the posteriors were in another order than R's (the fit itself was the same) | low | 1.9.0 | 1.45.1 | independent review |
-| OR4 | contrast ignored ref with trt.vs.ctrl1 and trt.vs.ctrlk (silently the first or the last level as the control), where emmeans uses the given ref; it now does, also with exclude and include | medium | 1.23.0 | 1.45.1 | machine check |
-| OR3 | glmnet and cvGlmnet with the multinomial family sorted the classes of a numeric y as text (1, 10, 2), where glmnet orders them as numbers (1, 2, 10): the classes and the rows of the intercepts and the degrees of freedom were in another order than R's | low | 1.8.0 | 1.45.1 | machine check |
-| OR2 | naiveBayes sorted numeric classes as text (1, 10, 2), where e1071 orders them as numbers (1, 2, 10): the levels, the prior counts, the tables and the columns of the raw predictions were in another order than R's (the values of each class right) | low | 1.38.0 | 1.45.1 | machine check |
-| OR1 | lda with groupLevels that left out an observed class kept those rows: out of the class means but counted in n, so the within-class covariance and the discriminants were wrong (silently); such a row is now missing, dropped as R's lda with factor(g, levels =) in a formula drops it (an error with naAction "fail"; D1484) | medium | 1.9.0 | 1.45.1 | machine check |
-| EV7 | survreg's array form read the event with Number(): a string "dead" was silently missing, and the 1/2 coding was chosen whenever a 2 was present (R: when the largest value is 2); right and left censoring now read Surv()'s codings, other values an error (the interval codes 0-3 are unchanged) | low | 1.4.0 | 1.45.1 | machine check |
-| EV6 | Surv() in the formulas (survfit, coxph, survreg, coxme) chose the 1/2 coding only when every value was 1 or 2, where R's Surv() chooses it when the largest value is 2: with a status of 0, 1 and 2 rStats.js kept 0/1 and made the 2s missing, R reads 1/2 and makes the 0s missing (other estimates, with the same warning); found by the R comparisons of 1.45.1 (experiments/levels/02-surv-rule.txt) | medium | 1.22.0 | 1.45.1 | machine check |
-| EV5 | rmst2's default tau counted a raw 1 as an event also in a 1/2-coded arm, where 1 is a censoring (as survRM2): when both arms end with a censoring the default tau was the larger largest time, beyond the other arm's follow-up; it now reads the arm's coding (D1482). The arm's 1/2 coding is now chosen as Surv() chooses it (the largest value 2, not any 2) | medium | 1.4.0 | 1.45.1 | machine check |
-| EV4 | trimWeights took any treat value other than 1 and true as a control (2 or a missing value too), which changed its warning for weights equal within the groups; treat is now 0/1 or booleans, other values an error as weightit's tr | low | 1.35.1 | 1.45.1 | machine check |
-| EV3 | btm read an outcome column of strings with Number(): "1" and "0" were taken as numbers and any other text silently made the contest missing; an outcome must now be numbers or booleans (TypeError naming the values; R's BTm stops too) | medium | 1.18.0 | 1.45.1 | machine check |
-| EV2 | survSplit made a status of strings silently missing ("1" read as 1, "dead" as NaN) and copied numbers no coding defines (a 3; with 0, 1 and 2 it kept 0/1 and copied the 2s): a status of strings is now Surv()'s TypeError, and the status is read as R's Surv() (the 1/2 coding when the largest value is 2; other values NaN with R's warning) | medium | 1.26.0 | 1.45.1 | machine check |
-| EV1 | coxph's array form with start (counting-process data) took a 1/2-coded status as 0/1: the 2s (events) were dropped with a warning and the 1s (censorings) counted as events (wrong coefficients, silently but for the warning); it now reads Surv()'s codings 0/1, 1/2 and logical, as the right-censored form and R | high | 1.4.0 | 1.45.1 | machine check |
-| LB18 | ppr rounded a fractional optlevel (0.5 to 1, 2.5 to 3) where R truncates it (0.5 is 0), so 0.5 and 1.5 fitted another backfitting level than R; it is now truncated | low | 1.33.0 | 1.45.0 | machine check |
-| LB17 | monthdays, bizdays and easter took a fractional startYear, startPeriod or n: a year 2000.5 was a leap year for February and a period 1.5 a month of its own (wrong day counts, silently); they must now be integers | medium | 1.20.0 | 1.45.0 | machine check |
-| LB16 | ocsbTest took a negative maxlag (-1 gave a statistic of its own, -0.301 where maxlag 0 gives -2.099) and failed on a fractional one with "0 (non-NA) cases"; it is now the error "'maxlag' must be a non-negative integer", as forecast's | medium | 1.20.0 | 1.45.0 | machine check |
-| LB15 | powerRocTest took an unknown focus silently for one curve and for binormal parameters (two curves refused it); it is now an error in every form (pROC ignores it there; D1477) | low | 1.28.0 | 1.45.0 | machine check |
-| LB14 | funnelPlotData took an unknown reference silently (the common effect, or an rma fit's estimate); it is now an error naming the choices | low | 1.21.0 | 1.45.0 | machine check |
-| LB13 | lmDiagnosticsData took a negative idN or one above the number of points; idN is now truncated and must be from 0 to n, as plot.lm's id.n ("'id.n' must be in {1,..,n}") | low | 1.21.0 | 1.45.0 | machine check |
-| LB12 | the formula models (lm, glm, multinom, polr, ...) took contrasts that were not an object and read the characters of a string as variable names; it is now a TypeError (R's lm and multinom ignore it with a warning, polr fails; D1477) | low | 0.12.0 | 1.45.0 | machine check |
-| LB11 | mleProfile with alpha in (1, 2) and no zmax returned the estimate alone; it is now an error, as R's profile ("missing value where TRUE/FALSE needed"); alpha 1 still gives the estimate alone, as R | low | 1.35.1 | 1.45.0 | machine check |
-| LB10 | loglin and loglm took a negative start and fitted it, with a negative deviance (-12.07); it is now the error "'start' must be non-negative" (R: "incorrect specification of 'table' or 'start'"; a zero start is still accepted, as R) | medium | 1.17.0 | 1.45.0 | machine check |
-| LB9 | rmaMv took an unknown Rscale silently when R was not given; it is now checked always, as metafor's ("'arg' should be one of ...") | low | 1.35.0 | 1.45.0 | machine check |
-| LB8 | confintRma, predictRma, regtest, predictRmaMv, confintRmaMv and rmaGlmm took a level below 0 (an interval with its ends swapped) or above 100 (NaN); it is now the error "level must be between 0 and 100", as metafor's | medium | 1.35.1 | 1.45.0 | machine check |
-| LB7 | the epiR sample sizes and powers (epiSsequb, epiSssupb, ...) took alpha 0 or 1, against D1314 (epiSssupb's power was 2 at alpha 1, as epiR's); alpha must now be strictly between 0 and 1 | medium | 1.5.0 | 1.45.0 | machine check |
-| LB6 | epiSsninfb, epiSsninfc, epiSssupb and epiSssupc took an unknown type silently (epiR has no type there: "unused argument"); type is now checked in every design, as sidedTest | low | 1.5.0 | 1.45.0 | machine check |
-| LB5 | contrast with method trt.vs.ctrl or dunnett and a fractional ref (1.5) returned contrasts against an undefined level ("a - undefined" with wrong estimates); it is now the error "invalid 'ref'", as emmeans' "'ref' levels are out of range" | medium | 1.23.0 | 1.45.0 | machine check |
-| LB4 | diffinv with a fractional lag or differences (1.5, 2.5) failed with the engine's "Invalid array length"; they are now truncated, as R, with R's values | low | 1.20.0 | 1.45.0 | machine check |
-| LB3 | smoothSpline with a fractional nknots (4.5) failed with the engine's "Invalid array length"; it is now the error "'nknots' must be an integer" (R fits nonsense with the warning "should never happen!"; D1476) | low | 1.30.0 | 1.45.0 | machine check |
-| LB2 | tabulate with nbins (or a largest bin) near 2^31 killed the whole process (heap out of memory); a table of more than 2^27 bins is now a RangeError before it is allocated (R: "cannot allocate vector of size 8.0 Gb"; D1475) | high | 0.6.1 | 1.45.0 | machine check |
-| LB1 | pretty with an n near 2^31 (inside its documented range) killed the whole process (V8's "invalid table size"); a result of more than 2^27 values is now a RangeError before it is allocated (R stops on its memory: "cannot allocate vector of size 13.9 Gb"; D1475) | high | 0.6.1 | 1.45.0 | machine check |
-| SI1 | sampleInt without weights and without replacement allocated its output before the check of n < 2^31, so a size of 2^32 or more failed with the engine's "Invalid array length" instead of rStats.js's message; the error is now the documented one (no draws, no other change) | low | 0.8.0 | 1.45.0 | user |
-| OB1 | varRoc's Obuchowski variance and powerRocTest's Obuchowski variances added the A-B covariance term that Obuchowski and McClish's equation 4 leaves out on purpose (for conservative sample sizes), so they differed from the paper and pROC (powers too high, sample sizes too small for a full AUC); now equation 4, as R | medium | 1.28.0 | 1.44.7 | user |
-| PA3 | kmeans with centers NaN (R's NA) stopped with the message of an inner function's option (sampleInt's size); now an error naming centers | low | ? | 1.44.6 | machine check |
-| PA2 | powerFree1wayTest with n NaN (R's NA) or not a positive whole number failed with an invalid array length; now an error (R stops for NA and takes 10.5, D1474) | low | ? | 1.44.6 | machine check |
-| PA1 | kpssStatistic with a NaN (R's NA), negative or fractional lag below 1 gave the statistic of lag 0, and ma with an order NaN, below 1 or not whole failed with an invalid array length (forecast's ma stops); now an error | medium | ? | 1.44.6 | machine check |
-| NA1 | Options given as NaN (a missing number, R's NA) became their defaults in 65 pairs of a function and an option (naiveBayesPredict's eps and threshold, the meta-analyses' levels, boxTest's fitdf, ppoints' a, ksmooth's bandwidth, qmvt's maxpts, the control charts' centres and standard deviations, and others; found by the contract audit's property option-nan) and failed inside in 3 (kmeans' nstart, specPgram's pad, ar's orderMax); now an error in checkOptions, as null since 1.44.3, unless a distribution's parameter, a NaN of its own meaning or the function's own check | medium | ? | 1.44.5 | contract audit |
-| GD2 | cpgram followed R in dropping the last ordinate when their number is even, which drops a Fourier frequency for n = 3 (mod 4) and keeps the Nyquist for n = 0 (mod 4); now only the Nyquist is left out for an even n (the user's decision, D1472) | medium | 1.32.0 | 1.44.4 | independent review |
-| GD1 | supsmu with weights did not scale x as the unweighted fit, so unit weights changed the fit at x near 1e300 (1 2 3 4 against 2.5) | low | 1.30.0 | 1.44.4 | independent review |
-| PN1 | A null positional argument became the default (cohenES("r", null), glmResiduals(fit, null): optionalArgs; seq(null, 5) was 1:5) or gave a wrong answer (predictAr and predictArima with a null horizon: no predictions; solve(a, null): a TypeError); now an error | medium | ? | 1.44.4 | contract audit |
-| HL5 | tukeySmooth kind "3" on three values left the ends, not Tukey's end-point rule (R's answer does not shift with the data; the user's decision: Tukey's rule, D1219) | low | 1.30.0 | 1.44.4 | independent review |
-| HL4 | naiveBayesPredict without a fitted predictor in newdata predicted from the others without R's warning | low | 1.38.0 | 1.44.4 | independent review |
-| HL3 | nlminb with an objective NaN during the run gave no warning and reported X-convergence (convergence 0) where the line search had failed; now R's warning "NA/NaN function evaluation" and false convergence (8) | medium | 1.31.0 | 1.44.4 | independent review |
-| HL2 | caSummary with nd below the rank divided qlt and cor by the kept axes only, so every active point had 1000 (R's summary of the full fit: 832 and so on; R stops for an explicit nd) | medium | 1.11.0 | 1.44.4 | independent review |
-| HL1 | constrOptim's value was not f at par and its barrierValue was measured with the slacks of the end, not of the last inner run (R: value = f(par)); one outer iteration gave 0.85102 for 0.85010 | medium | 1.31.0 | 1.44.4 | independent review |
-| GL12 | Options given as null became their defaults in about 580 pairs of a function and an option (found by the contract audit's property option-null); now an error in checkOptions unless the type allows null, the function deals with null itself, or it is a distribution's parameter (NaN) | medium | 0.5.0 | 1.44.3 | independent review |
-| GL11 | `naiveBayes` ignored `naAction` on the (x, y) form (honoured for the formula only), and `caCoord` read past the retained dimensions for a dim beyond nd (R: subscript out of bounds); `distSummary("nbinom")` silently used mu when prob was given too (found by GLM-5.3 Flash, checked by Claude) | medium | 1.20.0 | 1.44.3 | independent review |
-| GL10 | `dhyper` in its binomial limit gave an x outside the support (x > m) a small positive density (1e-89) where it is 0 (found by GLM-5.3 Flash, checked by Claude) | high | 0.5.0 | 1.44.3 | independent review |
-| GL9 | Element-wise operations of a matrix with a zero-length vector returned a matrix of NaN (R: a zero-length result), and `outer` accepted names such as "constructor" as its function (found by GLM-5.3 Flash, checked by Claude) | low | 0.5.0 | 1.44.3 | independent review |
-| GL8 | `sample` with a null or NaN `replace` sampled without replacement, and `mvrnorm` with a null tol used the default; now errors as R's NA (found by GLM-5.3 Flash, checked by Claude) | medium | 0.5.0 | 1.44.3 | independent review |
-| GL7 | A null `log`, `lowerTail` or `logP` in the Wilcoxon, uniform and Weibull distribution functions was taken as false (the plain density or the lower tail); now an error as R's NA (found by GLM-5.3 Flash, checked by Claude) | high | 0.5.0 | 1.44.3 | independent review |
-| GL6 | Null options taken as defaults: `uniroot`'s fLower/fUpper, `approx`'s yleft/yright (now NA outside the data), the method of `grad`, `jacobian`, `hessian` and `ode`, `optim`'s control (fnscale, maxit, abstol); `spline` and `splinefun` did not take an abbreviated method as R's match.arg (found by GLM-5.3 Flash, checked by Claude) | medium | 0.5.0 | 1.44.3 | independent review |
-| GL5 | `qqPlotData`'s axis labels were "Theoretical quantiles" and "Sample quantiles"; R's qqnorm uses "Theoretical Quantiles" and "Sample Quantiles" (found by GLM-5.3 Flash, checked by Claude) | low | 1.21.0 | 1.44.3 | independent review |
-| GL4 | Unknown choices fitted silently: `arima`'s method ("css"), `croston`'s type, `dmTest`'s alternative, `ndiffs`' test, `ets`' ic; `arima` accepted xreg columns of another length than the series (found by GLM-5.3 Flash, checked by Claude) | medium | 1.5.0 | 1.44.3 | independent review |
-| GL3 | `loess` with a formula kept the rows with a missing weight (NaN s), accepted unknown `surface` and `statistics` values, and fitted a span too small for any point where R stops with "span is too small" (found by GLM-5.3 Flash, checked by Claude) | high | 0.10.0 | 1.44.3 | independent review |
-| GL2 | `dist` coerced "" to 0 (R: NA) and warned "NAs introduced by coercion" for numeric strings too; `lda` with CV and a class of one observation threw an error where R gives that observation an NA class (found by GLM-5.3 Flash, checked by Claude) | medium | 0.10.0 | 1.44.3 | independent review |
-| GL1 | Unknown or null choices taken as defaults: `hist`'s breaks rule, `rank`'s tiesMethod (abbreviations now as R's match.arg) and naLast (null is na.last = NA, which removes the missing values), `table`'s useNA, `tabulate`'s nbins, `mad`'s center and constant; `cut` with a one-element breaks now takes it as the number of intervals (found by GLM-5.3 Flash, checked by Claude) | medium | 0.5.0 | 1.44.3 | independent review |
-| TS24 | Options given as null in the agreement, ICC, Bland-Altman, method comparison, equivalence and polychoric functions (`exact`, `r0`, `confLevel`, `errorRatio`, `nsamples`, `alpha`, `mu`, `ML`, `stdErr` and others) became their defaults; now errors as R's NA | medium | 0.10.0 | 1.44.3 | independent review |
-| TS23 | `tTOST` (paired or one sample) with constant differences: the root finder's raw error with rmCorrection, and NaN standard errors and intervals of the SMD without a warning; now TOSTER's "the standard deviation is zero" and errors that say why (D1470). `logTOST` with an abbreviated hypothesis ("ME") left out the MET note | medium | 1.3.0 | 1.44.3 | independent review |
-| TS22 | `polyserial` with a constant or infinite x returned rho NaN without a word (with stdErr, an unrelated error); now an error, as polycor (D1318 updated). `polychor(table, undefined, options)` ignored its options | medium | 0.10.0 | 1.44.3 | independent review |
-| TS21 | `cronbachAlpha` warned that a constant item "was deleted" but kept it: raw alpha 0.689 where psych gives 0.919, and stdAlpha, G6 and averageR were NaN; now the constant items are deleted before every quantity (alpha of the one item left by alphaDrop with two items stays NaN, D1469) | high | 0.10.0 | 1.44.3 | independent review |
-| TS20 | Options of the sample size and power functions that are never solved for (`strict`, `tol`, `alpha`, `r`, `sidedTest`, `nfractional`, `sigLevel` of powerPaired2x2, gsdesign's `r` and `sd`, `probability` and others) became their defaults when given as null, and `wpRmanova`'s null alpha gave a power of NaN; now errors. `sidedTest` other than 1 or 2 is an error, and the TSDoc of `nfractional` said the opposite of what it does | medium | 0.10.0 | 1.44.3 | independent review |
-| TS19 | `powerTTest` solving sigLevel returned a value above 1 with no warning; now power.prop.test's warning (D1467). `gsdesign` with a power at or below the one-sided level returned a tiny sample size; now an error (D1468) | medium | 0.10.0 | 1.44.3 | independent review |
-| TS18 | `epiSsninfb` and `epiSsninfc` with `n` given (the power computed) threw "Target power is not reachable" when the true difference was on the null side; epiR returns the power | medium | 1.5.0 | 1.44.3 | independent review |
-| TS17 | `wpRmanova` solving n for a power at or below alpha returned n = 2.008, where the power is 0.05 (the jump of the power to 0 just above ng was taken for a root); now an error, as WebPower | high | 1.44.0 | 1.44.3 | independent review |
-| TS16 | `pwrAnovaTest` (solving n or k) and `pwrF2Test` (solving u or v) with an effect of 0 and the power equal to the level returned an end of the search interval (n = 1e9, k = 93.4, u = v = 1); now an error, as the other pwr functions (D1466) | high | 0.10.0 | 1.44.3 | independent review |
-| TS15 | Options given as null in the ROC functions (`correct`, `confLevel`, `bootN`, `bootStratified`, `bestWeights`, `n` of `smoothRoc`, `iid`, `cause`, `level` of timeROC and others) became their defaults silently; a null choice (`method`, `alternative`, `focus`) failed with a raw TypeError in the shared helpers; now each is an error naming the option | medium | 1.19.0 | 1.44.3 | independent review |
-| TS14 | `timeROCCompare` and `timeROCAucDiff` took two fits as of the same subjects when the rows they dropped for a missing marker had the same time and status, and subtracted the iid terms of different subjects; now different kept rows are an error (D1465) | high | 1.19.0 | 1.44.3 | independent review |
-| TS13 | `multiclassRoc` with a score column per class: a null score became 0, and a row with a missing score in any column was dropped from every pair (pROC drops it only from the curves of that column) | high | 1.35.0 | 1.44.3 | independent review |
-| TS12 | `rocTest` (paired DeLong and bootstrap), `covRoc` and `powerRocTest` of two curves of one response used the curves as they were when the labels of their kept rows formed the same sequence, even if different rows were missing (one missing value in each predictor within a run of one class): different subjects were paired; now the curves are rebuilt on the common rows, as R's roc.test (D1464 for powerRocTest) | high | 1.28.0 | 1.44.3 | independent review |
-| TS11 | Options given as null in the post hoc tests, `pAdjust`, `free1way`, `grubbsTest` and the effect sizes (`n`, `mu`, `B`, `nperm`, `type`, logical options such as `poolSd` and `paired`, `pAdjustMethod`) became their defaults silently; null is now an error as R's NA | medium | 0.5.0 | 1.44.3 | independent review |
-| TS10 | `free1way` did not drop the rows with a missing value consistently: a NaN group label or a missing block became a level of its own, a missing `event` was taken as a censoring, a missing weight was an error, and `nbins` took its quantiles also from rows dropped afterwards; now such rows are dropped once, before the classes, as R does | high | 1.33.0 | 1.44.3 | independent review |
-| TS9 | `fisherTest` with a vector (not a table) failed with "all entries of the table are zero"; now R's "if 'x' is not a matrix, 'y' must be given" | low | 0.5.0 | 1.44.3 | independent review |
-| TS8 | `jonckheereTest` with a repeated entry in `levels` reordered the groups silently (JT 4 for 12); now R's "factor level [k] is duplicated" | medium | 0.10.0 | 1.44.3 | independent review |
-| TS7 | A number option given as null (`p` and `confLevel` of `binomTest`, `r` and `T` of `poissonTest`, `or` of `fisherTest`, `confLevel` of the proportion, table and interval functions) became its default silently; null is now an error as NaN (D1463) | medium | 0.5.0 | 1.44.3 | independent review |
-| TS6 | `fisherTest`'s exact test of a table larger than 2 x 2 had no limit: a 5 x 5 table of n = 250 ran out of memory after about 90 s and crashed the process (it cannot be caught); it now stops with an error that suggests simulatePValue at 1e8 steps (about 1.5 GB, D1462) | medium | 0.5.0 | 1.44.3 | independent review |
-| TS5 | `chisqTest` (and `propTest`, `propTrendTest`) with counts given as strings (cells read from a file) joined them as text and returned a wrong statistic (X-squared 328 for 1.456); now R's "invalid 'type' (character) of argument"; `fisherTest` and `binomTest` gave misleading errors | high | 0.5.0 | 1.44.3 | independent review |
-| TS4 | A number option given as null (`mu`, `ratio`, `confLevel`, `tolRoot` of the t, Wilcoxon, F, z, correlation, Ansari, Brunner-Munzel tests and `TukeyHSD`) became its default silently; null is a missing value (R's NA) and is now an error as NaN | medium | 0.5.0 | 1.44.3 | independent review |
-| TS3 | `friedmanTest`, `quadeTest` and `pageTest` stopped on a transformed response (`"log(y) ~ w | b"`) with "object 'log(y)' not found"; `tTest` and `wilcoxTest` did not take expressions inside `Pair()` | medium | 0.11.0 | 1.44.3 | independent review |
-| TS2 | `aov` with an `Error()` term ignored `naAction: "fail"` and left out the rows with missing values; R stops with "missing values in object" | medium | 1.43.0 | 1.44.3 | independent review |
-| TS1 | `aov(x, g)` (one sample with group labels) returned the residuals, fitted values and y sorted by group while `rows` gave the input order, so `residuals[i]` was not the residual of `x[i]`; a missing value left no trace in `rows`, `inputRowCount` and `naAction` | high | 0.6.1 | 1.44.3 | independent review |
-| MT9 | `baujat` returned x and y only for the studies with weight, without saying which; after a study without weight they no longer lined up with the studies by position (now `studlab` too) | low | 1.20.0 | 1.44.3 | independent review |
-| MT8 | `rmaMv` and `rmaGlmm`: a `btt` out of range gave a raw TypeError instead of metafor's message | low | 1.27.0 | 1.44.3 | independent review |
-| MT7 | Lengths not checked: `metabias`' `counts` (Harbord, Peters; short ones tested fewer studies, long ones were cut), `metareg`'s rows of `mods` (extra rows ignored, too few a TypeError) and `rmaMv`'s `slab` (null labels) | medium | 1.20.0 | 1.44.3 | independent review |
-| MT6 | `netmeta` stored an unknown `referenceGroup`, and `netsplit` then changed its comparison labels silently; now it is matched to a treatment as netmeta does (exactly, ignoring case, a unique start) or an error | medium | 1.20.0 | 1.44.3 | independent review |
-| MT5 | `regtest` on an `rma` fit with moderators left the moderators out of the test, and an unknown `predictor` (e.g. metafor's "ni") was taken as "vi" silently; now the moderators stay and "ni", "sqrtni" and "sqrtninv" are supported, others are an error | high | 1.5.0 | 1.44.3 | independent review |
-| MT4 | `metaSubgroup(..., {tauCommon: true})` estimated the common tau² by REML whatever estimator the overall fit used, which changed the subgroup random effects and Q.b | high | 1.20.0 | 1.44.3 | independent review |
-| MT3 | `trimfill`, `metainf` and `metacum` ignored the fit's `levelMa` (95 % intervals), and `trimfill` also its Hartung-Knapp interval; meta uses both | high | 1.20.0 | 1.44.3 | independent review |
-| MT2 | A missing or infinite moderator (NaN, null, ±Inf, also through a formula's data) dropped the whole moderator as "redundant" and kept every study in `rma`, `rmaMv`, `rmaGlmm` and `metareg` (a formula gave the wrong error "variable lengths differ"); now `rmaMv` and `metareg` leave the study out as R, `rma` and `rmaGlmm` stop (D1335, D1460) | high | 1.5.0 | 1.44.3 | independent review |
-| MT1 | `predictRma` with a numeric vector `newmods` for a model of two or more moderators took each element as a prediction with the intercept added twice: wrong predictions, one per element; metafor takes the vector as one row | high | 1.5.0 | 1.44.3 | independent review |
-| RG12 | `polrAnova`: runs of spaces stayed in the model labels (a pattern matched a backslash instead of white space) | low | 1.7.0 | 1.44.3 | independent review |
-| RG11 | `btm`: a missing player became a player "null" with an ability of its own; R drops the contest | medium | 1.18.0 | 1.44.3 | independent review |
-| RG10 | `clmPredict` without newdata, with `naAction: "exclude"` and a row of weight 0, returned values without the padding at the missing rows, later rows shifted | medium | 1.25.0 | 1.44.3 | independent review |
-| RG9 | `dummyCoef` ignored the contrasts the fit records unless they were passed again: with `contr.sum` its values were wrong | high | 1.33.0 | 1.44.3 | independent review |
-| RG8 | `loglm` on a data frame: NaN or undefined in a factor became a level whose empty cells counted as structural zeros (df 6 where R's is 7); a negative frequency was accepted (now an error, as `loglin`; D1459) | high | 1.17.0 | 1.44.3 | independent review |
-| RG7 | `glmnet` and `cvGlmnet`: a missing lower or upper limit made every coefficient 0, a missing label in a string or multinomial y became a class of its own, a missing fold id made every cvm NaN (R stops in each case); a multinomial offset of zeros of the wrong length was accepted; an Infinity penalty factor and a lambda that is not decreasing were errors where R excludes the variable or sorts the lambdas | high | 1.8.0 | 1.44.3 | independent review |
-| RG6 | `polr`: a missing value in the formula's `offset()` column was read as 0 and its row kept (R drops it); an `offset` option longer than the data was cut short without an error | high | 1.7.0 | 1.44.3 | independent review |
-| RG5 | `nlsPredict` with newdata without a variable of the model returned NaN for every row instead of an error | low | 1.7.0 | 1.44.3 | independent review |
-| RG4 | `multinom`: a response level whose rows all have weight 0 gave unbounded coefficients without a warning (nnet too); `multinomSummary`'s pseudo R² counted the rows of weight 0 in n | low | 1.14.0 | 1.44.3 | independent review |
-| RG3 | `multinomPredict` with newdata after a factor made in the formula (`y ~ factor(g)`) failed with "object 'factor(g)' not found" | medium | 1.14.0 | 1.44.3 | independent review |
-| RG2 | `nls`: a missing (NaN, null) weight was an error; R drops the row as a missing value | medium | ? | 1.44.3 | independent review |
-| RG1 | `nls` with a self-starting model looked its starting values up by the parameters' names, not their position in the call (`SSlogis(x, a, m, s)` at another scale, `SSmicmen(conc, K, Vm)`, `SSasymp(t, a, b, c)`), and SSfol took Dose as its time with a fixed start for lCl: the fit failed where R fits | medium | 1.31.0 | 1.44.3 | independent review |
-| MX7 | `lmerAnova` and `clmAnova` (Types II and III) used another rule than lmerTest for which terms contain a term, so a model whose larger term held a variable without its own margin (`y ~ x + f:x`, `y ~ h + h:f`, `y ~ h + h:x:f`) silently got other F or Chisq values; lmerTest counts only the variables coded by contrasts | high | 0.14.0 | 1.44.3 | independent review |
-| MX6 | `kenwardRoger(fit).ddf(L)` with an L of the wrong width returned NaN (pbkrtest: an error); the result was the cached object itself, so that changing it changed later calls and emmeans | medium | 1.23.0 | 1.44.3 | independent review |
-| MX5 | `confintLmer` and `confintGlmer` read a `level` that is not a number ("0.9") silently: NaN for Wald and profile, 0.9 for the bootstrap; the rows of a `parm` given out of order came back sorted | medium | 1.10.0 | 1.44.3 | independent review |
-| MX4 | glmerPredict checked `newoffset`'s length against newdata's first column (a column the model does not use); `undefined` in newdata was not missing | medium | 1.0.0 | 1.44.3 | independent review |
-| MX3 | glmer dropped the rows with a missing weight or offset before evaluating the formula's calls (`scale(x)`, `poly`, `ns`), so that they were formed on fewer rows than R's (other estimates), and glmerPredict's predictions disagreed with the fit | high | 1.0.0 | 1.44.3 | independent review |
-| MX2 | `simulate`'s `reForm` matched a column by a part of its name (`(0 + x2 | g)` took `x` too) and refused `"~ 0"` with a space and a factor's columns | high | 1.6.0 | 1.44.3 | independent review |
-| MX1 | `simulate` with `useU: true` or `reForm: null` and `newparams` without `theta` added the random effects twice (centred on Xβ̂ + 2Zb̂ instead of the fitted values) | high | 1.6.0 | 1.44.3 | independent review |
-| CS7 | trimming a long run of blanks took time growing with its square (80 000 blanks: 10 s) | low | 1.36.0 | 1.44.3 | independent review |
-| CS6 | the warning of a text read as EUC-JP said "neither valid UTF-8 nor valid Shift_JIS" also for bytes valid in Shift_JIS; the strict error counted the header and blank lines (line 3 where R says line 2); a short UTF-8 file with one broken byte was read whole as windows-1252 | medium | 1.36.0 | 1.44.3 | independent review |
-| CS5 | `encoding: "UTF-16"` always read little-endian (a big-endian file was garbage without a warning); UTF-16 with a byte-order mark (Excel's Unicode text) was read as windows-1252 without `encoding`; ISO-2022-JP was read as UTF-8 with its escape sequences | high | 1.36.0 | 1.44.3 | independent review |
-| CS4 | make.names did not put X in front of a name starting with an invalid character: `#` gave `.` (R `X.`), `(円)` gave `.円.` (R `X.円.`), a full-width space before 氏名 gave `.氏名` | high | 1.36.0 | 1.44.3 | independent review |
-| CS3 | a leading blank (` 1`, a tab in TSV) made an integer column numeric; R keeps it integer (only a trailing blank makes it numeric); an integer `-0` was -0 | high | 1.36.0 | 1.44.3 | independent review |
-| CS2 | readCsv dropped blanks after a closing quote (`"x" ,1` gave `x`); R 4.6.2 keeps `"x "` unless strip.white | high | 1.36.0 | 1.44.3 | independent review |
-| CS1 | readCsv kept a line break inside quotes as written (`"x\r\ny"`, `"x\ry"`); R reads `"x\ny"` | high | 1.36.0 | 1.44.3 | independent review |
-| FM15 | `rma` with a moderator given as a vector named its coefficient "" (metafor: "mods") | low | 1.20.0 | 1.44.2 | independent review |
-| FM14 | 9999.7 was printed as `1.000e+4`; CJK extension characters, emoji and combining marks misaligned tables; a line break in a cell broke the table (Markdown too); aliased coefficients showed NaN where R prints NA; `prop 3` and the fallback word `parameter` were not translated; a one-column data frame named `warnings` was shown twice | low | 1.39.0 | 1.44.2 | independent review |
-| FM13 | a locale of one's own without `labels`, `messages` or `terms` failed with a TypeError; `localeEn()` and the other locales returned the library's own dictionaries, so that editing one changed every later output; `resolveText({ msg: "toString" })` threw | medium | 1.39.0 | 1.44.2 | independent review |
-| FM12 | an alternative other than two.sided, less and greater (jonckheereTest's increasing) was printed as the dictionary key `alternative.increasing.plain` | medium | 1.39.0 | 1.44.2 | independent review |
-| FM11 | contingency tables (`xtabs`, `propTable`, `addmargins`, `marginTable`) were shown as a flat list of counts without level names (`addmargins` with no count at all); medpolish's row effects, column effects and trace joined in one table when they had one length | medium | 1.39.0 | 1.44.2 | independent review |
-| FM10 | `emmSummary` with a model variable named as one of its columns (`df`, `SE`, `p.value`, ...) overwrote the variable with that column (the degrees of freedom shown as the levels); now an error that asks to rename the variable | high | 1.23.0 | 1.44.2 | independent review |
-| FM9 | `split()`'s groups (the data's levels) were shown as labels: a level `df`, `estimate`, `se` or `aic` became the degrees of freedom, the estimate, the standard error or AIC | high | 1.39.0 | 1.44.2 | independent review |
-| FM8 | a column of the user's data named `names`, `labels`, `levels`, `groups`, `values` or `strata` became the row names (its header and the row numbers lost); a column named like an internal field (`standardErrors`, `usedRows`) was dropped silently | high | 1.39.0 | 1.44.2 | independent review |
-| FM7 | tapply's result `{ dim, dimnames, values }` was shown without its names, and without its values when there were more than four ("dimensions 12" alone) | medium | 1.39.0 | 1.44.2 | Jev (judging model) |
-| FM6 | a matrix named `P` that is not p-values (kalmanLike's covariance) was labelled "p-value" and could be printed as "< 0.0001" | medium | 1.39.0 | 1.44.2 | Jev (judging model) |
-| FM5 | `emmeans(fit, "pairwise ~ g")` (a list of the means and the contrasts) was formatted as an empty string | medium | 1.39.0 | 1.44.2 | Jev (judging model) |
-| FM4 | matrices given as `{ rows, columns, values }` (rlmSummary, rlmVcov, the confint of polr and nls) were shown without their row and column names (numbered [1,], [,1]); a result shown as a table alone lost its warnings | medium | 1.39.0 | 1.44.2 | machine check |
-| FM3 | a test with two parameters printed them as `num df,denom df = 4, 4` (R: `num df = 4, denom df = 4`; var.test, oneway.test); worded names of statistics (number of successes) were not translated | medium | 1.39.0 | 1.44.2 | machine check |
-| FM2 | about 470 names of result properties and of R's table columns (glmAnova's Deviance and Resid. Df, polrAnova's padded `   Df`) had no dictionary entry and were shown in English, split into words, in every language | low | 1.40.0 | 1.44.2 | machine check |
-| FM1 | format translated or rewrote the column names of the user's data: a column `df`, `mean` or `p` of `fromRows`, `readCsv` and the other data functions was shown as the degrees of freedom, the mean or a p-value (自由度 in Japanese), and `Sepal.Length` as "sepal length" | medium | 1.39.0 | 1.44.2 | machine check |
-| Q1 | `qccGroups` put the value of a row with a missing label into a group "null"; R leaves the row out (and a NaN label is a group of its own) | medium | ? | 1.44.1 | independent review |
-| M10 | `lmerPredict` and `glmerPredict` took the number of rows of `newdata` from its first column even when the model does not use it ("variable lengths differ" where `lm` predicts) | medium | ? | 1.44.1 | independent review |
-| F8 | A distribution parameter given as `null` in the options was the default (`dnorm(1, { mean: null })` used mean 0); R's `NA` gives NA | medium | ? | 1.44.1 | contract audit |
-| F7 | A missing value given as `null` in numeric input was counted as 0 by about 330 functions (`mean([1, null, 3])` was 4/3), though the documentation and the data-file readers give missing values as `null` | high | ? | 1.44.1 | contract audit |
-| F6 | Calls that spread a data-length array into arguments (`Math.max(...x)`) failed with "Maximum call stack size exceeded" beyond about 100,000 values (`survfit` and `survreg` of 300,000 rows, `rbind`, `cbind`, `lda`) | medium | ? | 1.44.1 | independent review |
-| F5 | `arima` fitted a negative order such as (-1, 0, 0) without error, and failed with the engine's error on an empty, short or fractional order (R: an error, and 1.5 is 1) | high | ? | 1.44.1 | contract audit |
-| F4 | Empty input failed with the engine's error ("Cannot read properties of undefined") in `cov`/`cor` of a matrix without columns, `netmeta`, `discomb`, `betareg`, `rq`, `rma.mv`, `rma.glmm`, `manova`, `terasvirtaTest`, and in `predictSpline` and `polySpline` with a malformed spline object | low | ? | 1.44.1 | contract audit |
-| S13 | `survfit`'s robust variance of more than 300 subjects (right-censored, no id) was NaN for weights near 1e200 or 1e-200 | high | ? | 1.44.1 | tests |
-| S12 | `survSplit` wrote a 1/2 status as it was on the last piece and 0 on the others (mixing 0/1/2), TRUE/FALSE as booleans, and did not split a row with only its status missing; R writes the status as Surv reads it | low | ? | 1.44.1 | independent review |
-| E13 | The note "Results may be misleading due to involvement in interactions" was missing for a `nuisance` factor (or a factor averaged by an earlier `emmeans`) that interacts with the means' variables | low | ? | 1.44.1 | independent review |
-| S11 | `survreg` ordered numeric strata as text (1, 10, 11, 2) | low | ? | 1.44.1 | independent review |
-| S10 | `survfitCoxph` `times` with NaN returned a row instead of an error | low | ? | 1.44.1 | independent review |
-| S9 | `survfit`'s restricted-mean variance, counting-process risk sets and robust variance took cubic or quadratic time | medium | ? | 1.44.1 | independent review |
-| S8 | `survfit` with an observation censored at Infinity failed in the default restricted mean | medium | ? | 1.44.1 | independent review |
-| S7 | `survfit` with a formula did not record rows dropped for a missing weight or id | medium | ? | 1.44.1 | independent review |
-| S6 | `survfitCoxph` merged tied times over rows the fit had dropped | high | ? | 1.44.1 | independent review |
-| S5 | `survregPredict` without `seFit` did not pad excluded rows with NaN | high | ? | 1.44.1 | independent review |
-| S4 | `survreg` formed strata from rows it had dropped (a stratum without data got a scale) | high | ? | 1.44.1 | independent review |
-| S3 | `survreg` (vector form) read a null status as censored and made a stratum "null" | high | ? | 1.44.1 | independent review |
-| S2 | `coxph` and `survfitCoxph` (vector forms) read null or undefined times and covariates as 0 | high | ? | 1.44.1 | independent review |
-| S1 | `survdiff` counted a row with a null or undefined time as time 0 | high | ? | 1.44.1 | independent review |
-| E14 | `emtrends` with `regrid: "response"` ignored a transformed `var` such as `log(x)` (it gave dμ/dx) | high | ? | 1.44.1 | independent review |
-| E12 | `emtrends` with `counterfactuals` gave a misleading error | low | ? | 1.44.1 | independent review |
-| E11 | `emtrends` on a constant covariate gave a misleading error about `deltaVar` (R also stops; the error now says why) | low | ? | 1.44.1 | independent review |
-| E10 | `pairs` with many `by` groups re-inferred the whole grid per group | low | ? | 1.44.1 | independent review |
-| E9 | `jointTests` took exponential time in the number of factors (6 factors over 4 minutes) | low | ? | 1.44.1 | independent review |
-| E8 | Pairwise contrasts took cubic time in the number of levels (400 levels did not finish) | low | ? | 1.44.1 | independent review |
-| E7 | `emmeans` on a grid ignored options that belong to `refGrid` | medium | ? | 1.44.1 | independent review |
-| E6 | `emmConfint` with an unknown `adjust` (such as "Tukey") gave unadjusted intervals labelled as adjusted | high | ? | 1.44.1 | independent review |
-| E5 | `emtrends` with `regrid: "response"` and `maxDegree` above 1 returned NaN without error | medium | ? | 1.44.1 | independent review |
-| E4 | `emtrends` ignored `regrid` values other than "response" (the link-scale trend was returned) | high | ? | 1.44.1 | independent review |
-| E3 | A `glmer` offset given as a column name made the grid fail | medium | ? | 1.44.1 | independent review |
-| E2 | A `glmer` offset given as an array was 0 in the grid (the mean offset is used for glm and for `offset()`) | high | ? | 1.44.1 | independent review |
-| E1 | The reference grid of `emmeans` ignored the fit's `levels` order (poly, consec, trt.vs.ctrl contrasts and row order wrong) | high | ? | 1.44.1 | independent review |
-| I13 | Compressed streams allocated their declared size before decoding (up to 512 MiB) | low | 1.36.0 | 1.44.1 | independent review |
-| I12 | A .dta (format 117 or later) cut in its closing tag was read without error | low | 1.37.0 | 1.44.1 | independent review |
-| I11 | An unknown character set in a .sas7bdat gave a TypeError | low | 1.36.0 | 1.44.1 | independent review |
-| I10 | The East Asian built-in date formats of Excel (27-36, 50-58) were read as numbers | medium | 1.36.0 | 1.44.1 | independent review |
-| I9 | Dates outside the range of JavaScript's Date became "0NaN-NaN-NaN" with `dates: "iso"` | high | 1.36.0 | 1.44.1 | independent review |
-| I8 | Value labels of .sav and .por were merged in quadratic time | medium | 1.36.0 | 1.44.1 | independent review |
-| I7 | A tiny .xlsx with a huge used range exhausted memory | high | 1.36.0 | 1.44.1 | independent review |
-| I6 | Rows and cells of .xlsx without closing tags took quadratic time and were dropped silently | high | 1.36.0 | 1.44.1 | independent review |
-| I5 | An empty `<t/>` in .xlsx strings gave raw XML as the value | high | 1.36.0 | 1.44.1 | independent review |
-| I4 | Phonetic readings (`<rPh>`) of Japanese text in .xlsx were joined to the strings (山田 read as 山田ヤマダ) | high | 1.36.0 | 1.44.1 | independent review |
-| I3 | A .dta whose rows take 0 bytes looped over the declared row count (2^53 - 1 never returned) | high | 1.37.0 | 1.44.1 | independent review |
-| I2 | XPORT V8 files cut at a record boundary were read with fewer rows and no error (the declared row count was not used) | high | 1.36.0 | 1.44.1 | independent review |
-| I1 | A truncated .sav ended in a TypeError instead of the reader's error | medium | 1.36.0 | 1.44.1 | independent review |
-| M9 | `glm` with a missing weight or offset failed with a TypeError when the data had a key whose value is `undefined` | low | ? | 1.44.1 | independent review |
-| M8 | `undefined` in the weights was an error while `undefined` in a data column counts as missing | low | ? | 1.44.1 | independent review |
-| M7 | An unrelated column of another length gave a "variable lengths differ" error that named the wrong variable | low | ? | 1.44.1 | independent review |
-| M6 | `factor(g)` in a formula ordered string levels by UTF-16 code unit, a plain string column by code point (different baselines for characters beyond the BMP) | low | ? | 1.44.1 | independent review |
-| M5 | `glm` with a formula ignored `intercept: false` (as `lm` applies it) | medium | ? | 1.44.1 | independent review |
-| M4 | The check for new factor levels in `newdata` labelled numbers differently from the model frame (Inf rejected; 1 against the level "1.0" passed and predicted NaN) | medium | ? | 1.44.1 | independent review |
-| M3 | `predict` with a matrix `newdata` for a formula fit with `offset()` terms dropped the offset silently | medium | ? | 1.44.1 | independent review |
-| M2 | `predict` and `glmPredict` took the number of rows of `newdata` from its first column even when the model does not use it (valid predictions became NaN); the fit's offset column was not checked for length | high | ? | 1.44.1 | independent review |
-| M1 | `glm` with a formula dropped the rows with a missing weight or offset before evaluating `scale()`, `poly()`, `ns()` or `bs()`, which then learned from fewer rows than in `lm` | high | ? | 1.44.1 | independent review |
-| F3 | `coxme` fitted silently when a time, status, covariate or grouping column was shorter than the others (the other models give "variable lengths differ") | high | 1.26.0 | 1.44.1 | contract audit |
-| F2 | `regtest` with `model: "lm"` counted a study with a missing estimate or variance (dfs one more, NaN statistic) instead of the error of `rma` | medium | ? | 1.44.1 | contract audit |
-| F1 | `anova` of an `lm` fit and `aovSummary`: sums of squares 0 and F NaN for data near 1e12 with small differences (NIST SmLs07-09): a residual sum of squares below 1e-24 of the uncentred sum of squares was taken as rounding | high | ? | 1.44.1 | NIST StRD |
-<!-- /reliability:bugs -->
+| many prediction functions | `""` in the new data | missing values, weight 0 | read as 0 | 1.49.2 | RV283 |
+| `survfit`, `coxph`, `survreg`, `concordance`, `robustRma`, `tapply`, `aggregate` | `""` among numeric groups, clusters or strata | missing values, weight 0 | `""` became a group of its own | 1.49.2 | RV282 |
+| `cusum`, `ewma`, `qcc`, `kappamFleiss`, `spectrum`, `balTab`, `weightit` | rows in typed arrays | argument or setting lost or mixed up | NaN or other results | 1.49.2 | RV262 |
+| many functions | an empty string `""` in a numeric column | missing values, weight 0 | read as 0 | 1.49.2 | RV244 |
+| many functions | a misspelt option string | argument or setting lost or mixed up | another method was used without a warning | 1.49.2 | RV242 |
+| many functions | options given by position, not in an object (`pnorm(1, 5, 2)`) | argument or setting lost or mixed up | ignored: the defaults were used | 1.49.2 | RV241 |
 
-Earlier releases list their fixes in [CHANGELOG.md](../CHANGELOG.md).
-<!-- reliability:earlier -->
-Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 releases (an item may hold several fixes).
-<!-- /reliability:earlier -->
+### Descriptive statistics
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `classIntervals` | `"maximum"` with decimal data | lost digits, rounding | the number of classes changed with the unit | 1.49.2 | RV446 |
+| `quantile`, `boxplotStats`, `cut`, `mean`, `qcc`, `shewhartRules` | a value exactly on a boundary (the 0.07 quantile of 1 to 100, types 1 to 3) | lost digits, rounding | rounding put it on the other side (8 for 7) (R too) | 1.49.2 | RV418 |
+| `processCapability` | a process off target | formula or procedure | the interval of Cpm was too wide (R too) | 1.49.2 | RV417 |
+| `qcc` | np chart, new groups of another size | formula or procedure | the calibration centre was used: false runs (R too) | 1.49.2 | RV416 |
+| `mqcc` | `newdata` with groups of another size | formula or procedure | evaluated with the original group size | 1.49.2 | RV186 |
+| `ocCurves` | counts exactly on a limit | formula or procedure | the probabilities left them out | 1.49.2 | RV184 |
+| `qcc` | groups of 25 | extreme or degenerate data | d2 and d3 were NaN: no control limits | 1.49.2 | RV183 |
+
+### Distributions
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| the distribution functions | parameters in integer or 32-bit typed arrays | argument or setting lost or mixed up | wrong numbers or NaN | 1.49.2 | RV421 |
+| the distribution functions | an `Int32Array` as argument | argument or setting lost or mixed up | the result was truncated to integers | 1.49.2 | RV263 |
+
+### Tests, agreement, power
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `wilcoxTest` | the exact interval with ties or zeros | formula or procedure | could hold values that the test rejects | 1.49.2 | RV443 |
+| `ciSe`, `ciSp` | the default points (0.3, 0.6, 0.7) | lost digits, rounding | rounding gave the value of the next point (R too) | 1.49.2 | RV370 |
+| `rocTest` | `"venkatraman"`, data with ties | formula or procedure | rejected too often (up to 35 % at the 5 % level) (R too) | 1.49.2 | RV369 |
+| `ICC`, `icc`, `kappa2` | missing ratings; perfect agreement | stopped at a worse solution | stopped at a worse solution, or NaN | 1.49.2 | RV363 |
+| `poissonTest` | a ratio `r` other than 1 | formula or procedure | wrong expected counts (7.97 for 11.80) (R too) | 1.49.2 | RV352 |
+| `mcreg` | bootstrap, integer data | lost digits, rounding | the interval could miss the estimate | 1.49.2 | RV350 |
+| `mcreg` | Passing-Bablok, decimal data | lost digits, rounding | slope and interval changed with the unit | 1.49.2 | RV349 |
+| `bootTTOST` | decimal data | lost digits, rounding | limits of 1e13 could occur | 1.49.2 | RV348 |
+| `tTOST`, `tsumTOST` | Glass's delta, unequal standard deviations | formula or procedure | the interval did not hold the estimate (R too) | 1.49.2 | RV347 |
+| `wilcoxTest`, `pairwiseWilcoxTest`, `wilcoxTOST`, `flignerTest`, `quadeTest`, `ansariTest` | decimal data (such as in steps of 0.1) | lost digits, rounding | ties were missed (p 0.0391 for 0.0313) (R too) | 1.49.2 | RV345 |
+| `dunnettTest` | two-sided tests | formula or procedure | the p-value was twice the one-sided one, not the exact | 1.49.2 | RV264 |
+| `tTOST`, `bootTTOST` | paired data | lost digits, rounding | the results changed with the unit | 1.49.2 | RV47 |
+| `tTest`, `ksTest` | the name of an R function as `y` | argument or setting lost or mixed up | the text was taken as a sample | 1.49.2 | RV37 |
+| `smoothRoc` | logistic and Cauchy fits | lost digits, rounding | the curve changed with the data's unit | 1.49.2 | RV35 |
+| `ICC` | missing ratings | stopped at a worse solution | a variance component stuck at 0 | 1.49.2 | RV34 |
+| `rocTest`, `covRoc`, `powerRocTest` | formula form with missing marker values | missing values, weight 0 | other subjects were paired | 1.49.2 | RV32 |
+| `free1way` | permutation tests, one-sided or weighted | formula or procedure | wrong p-values | 1.49.2 | RV30 |
+| `manyOneUTest` | groups of unequal size | formula or procedure | wrong sign or size of z | 1.49.2 | RV23 |
+| `multiclassRoc` | `null` scores | missing values, weight 0 | used as 0 | 1.44.3 | TS13 |
+| `free1way` | missing group, block or event | missing values, weight 0 | used as a level, or as censored | 1.44.3 | TS10 |
+| `chisqTest`, `propTest`, `propTrendTest` | counts as strings (read from a file) | argument or setting lost or mixed up | concatenated as text: 328 for 1.456 | 1.44.3 | TS5 |
+| `aov` | the form `aov(x, g)` | argument or setting lost or mixed up | residuals were in the order of the groups, not of the rows | 1.44.3 | TS1 |
+| about 330 functions | `null` in numeric input | missing values, weight 0 | counted as 0 (`mean([1, null, 3])` was 4/3) | 1.44.1 | F7 |
+
+### Regression
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `multinomSummary` | counts given as weights | missing values, weight 0 | wrong pseudo-R² | 1.49.2 | RV445 |
+| `clmm` | slopes or squares of a covariate far from 0 | lost digits, rounding | standard errors of NaN or about 1/50 | 1.49.2 | RV311 |
+| `clmConfint` | scale models, covariates far from 0, small samples | stopped at a worse solution | wrong limits (2.61 for 5.95) | 1.49.2 | RV310 |
+| `glmPredict` | fits with the offset as an array | argument or setting lost or mixed up | the offset of the new data was taken as 0 | 1.49.2 | RV305 |
+| `nlsConfint` | profile intervals | lost digits, rounding | limits changed with the unit, or were too narrow | 1.49.2 | RV302 |
+| `rqSummary` | `"rank"`, data with ties | lost digits, rounding | the limits changed with the order of the rows and the unit | 1.49.2 | RV300 |
+| `rq`, `rqSummary`, `rqAnova`, `rqPredictInterval` | a calendar year, its square and products | stopped at a worse solution | could stop short of the minimum | 1.49.2 | RV299 |
+| `mauchlyTest`, `aovEz` | 4 or more measurements | formula or procedure | the p-value of Mauchly's test was off by up to 1.7e-3 (R too) | 1.49.2 | RV297 |
+| `vcovHC` | covariates far from 0 | lost digits, rounding | lost digits | 1.49.2 | RV296 |
+| `aov` | `Error()` with a covariate such as a year | lost digits, rounding | the covariate was dropped: wrong F tests | 1.49.2 | RV292 |
+| `glm` | exactly dependent columns (year, month, day and the date) | lost digits, rounding | coefficients of 1e10 and a wrong deviance (R too) | 1.49.2 | RV290 |
+| `modelTables`, `proj` | fits without `Error()` | argument or setting lost or mixed up | means appeared under another group's name, by the order of the rows | 1.49.2 | RV246 |
+| `cvGlmnet` | `"auc"` | formula or procedure | returned 1 − AUC | 1.49.2 | RV87 |
+| `rq` | `"br"`, data with ties | stopped at a worse solution | stopped above the minimum | 1.49.2 | RV67 |
+| `svyglm` | rows with missing values | missing values, weight 0 | dropped rows were counted: wrong standard errors | 1.49.2 | RV59 |
+| `geeglm` | `"unstructured"` with `wave` | argument or setting lost or mixed up | `wave` was ignored | 1.49.2 | RV57 |
+| functions with a formula | columns named `T` or `F` | argument or setting lost or mixed up | read as TRUE and FALSE | 1.49.2 | RV53 |
+| `glmnetPredict` | fits with an offset | argument or setting lost or mixed up | the offset of the new data was taken as 0 | 1.49.2 | RV13 |
+| `Anova` | `lm` with `offset()`, types II and III | argument or setting lost or mixed up | wrong sums of squares | 1.49.2 | RV6 |
+| `drop1` | `lm` with `offset()` | argument or setting lost or mixed up | the deviances ignored the offset | 1.49.2 | RV5 |
+| `step`, `stepAIC`, `add1` | `offset()` in the formula | argument or setting lost or mixed up | the offset was lost in the refits | 1.49.2 | RV4 |
+| `dummyCoef` | contrasts such as `contr.sum` | argument or setting lost or mixed up | wrong values | 1.44.3 | RG9 |
+| `loglm` | missing values in a factor | missing values, weight 0 | missing became a level: wrong degrees of freedom (6 for 7) | 1.44.3 | RG8 |
+| `polr` | missing values in the `offset()` column | missing values, weight 0 | read as 0 | 1.44.3 | RG6 |
+| `glm` | `intercept: false` | argument or setting lost or mixed up | ignored | 1.44.1 | M5 |
+| `glm` | missing weights or offset with `scale()`, `poly()`, `ns()` | missing values, weight 0 | computed from fewer rows than `lm` | 1.44.1 | M1 |
+
+### Mixed models
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `coxme` | a random slope | lost digits, rounding | the fit changed with the covariate's unit and origin | 1.49.2 | RV336 |
+| `glmer`, `lmerAnova` | rows of weight 0 | missing values, weight 0 | they entered sigma, BIC and the standard errors | 1.49.2 | RV333 |
+| `lmerAnova` | a covariate with a large mean, types I and II | lost digits, rounding | another hypothesis was tested | 1.49.2 | RV330 |
+| `confintLmer`, `confintGlmer` | singular fits; covariates far from 0 | stopped at a worse solution | intervals too narrow, or NaN | 1.49.2 | RV329 |
+| `glmer` | a covariate far from 0 | lost digits, rounding | wrong standard errors, or no convergence | 1.49.2 | RV328 |
+| `lmer` | a random slope on a covariate far from 0; small data | lost digits, rounding | wrong estimates, standard errors and degrees of freedom | 1.49.2 | RV326 |
+| `simulateGlmer` | prior weights with Gamma or gaussian | argument or setting lost or mixed up | the weights were ignored | 1.49.2 | RV103 |
+| `glmer` | a random slope | stopped at a worse solution | the estimates changed with the covariate's unit | 1.49.2 | RV100 |
+| `lmerAnova` | a covariate with a large mean, type III | lost digits, rounding | wrong F | 1.49.2 | RV50 |
+| `lmerAnova`, `clmAnova` | models without a marginal term (`y ~ x + f:x`), types II and III | formula or procedure | another F or chi-square | 1.44.3 | MX7 |
+| `glmer`, `glmerPredict` | missing weights or offset with `scale()`, `poly()`, `ns()` | missing values, weight 0 | computed from fewer rows: other estimates | 1.44.3 | MX3 |
+| `simulateLmer`, `simulateGlmer` | `useU: true` or `reForm: null` with `newparams` | formula or procedure | the random effects were added twice | 1.44.3 | MX1 |
+
+### Estimated marginal means
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `emmeans` | a covariate far from 0 (such as a year) | lost digits, rounding | NaN, or errors of up to 25 % | 1.49.2 | RV322 |
+| `emmeans` | Tukey's adjustment over several families (`by: null`) | formula or procedure | the size of one family was used | 1.49.2 | RV321 |
+| `emmeans` | the `offset` option of `clm`, `clmm`, `polr` | argument or setting lost or mixed up | its sign was reversed, or it was ignored | 1.49.2 | RV320 |
+| `emmeans` | rows of weight 0 and a covariate | missing values, weight 0 | they entered the covariate's mean (R too) | 1.49.2 | RV319 |
+| `emmeans` | weighted `lmer`, `glmer`, `coxme` | argument or setting lost or mixed up | the weights did not enter the frequencies | 1.49.2 | RV318 |
+| `emmeans`, `contrast` | a `log2` or `log10` response | formula or procedure | contrasts were back-transformed with exp | 1.49.2 | RV317 |
+| `emmeans` | weighted `clm`, `clmm`, `polr`, `coxph` | argument or setting lost or mixed up | the weights were not used in the averages | 1.49.2 | RV64 |
+| `contrast` | `ref` with `"trt.vs.ctrl1"` or `"trt.vs.ctrlk"` | argument or setting lost or mixed up | `ref` was ignored: the first or last level was the control | 1.45.1 | OR4 |
+| `emtrends` | `regrid: "response"` with a variable such as `log(x)` | formula or procedure | the slope ignored the transformation | 1.44.1 | E14 |
+| `emmConfint` | a misspelt `adjust` (such as `"Tukey"`) | argument or setting lost or mixed up | unadjusted intervals with a note that they were adjusted | 1.44.1 | E6 |
+| `emtrends` | `regrid` other than `"response"` | argument or setting lost or mixed up | slopes on the link scale | 1.44.1 | E4 |
+| `emmeans` | `glmer` with the offset as an array | argument or setting lost or mixed up | the offset was taken as 0 | 1.44.1 | E2 |
+| `emmeans` | an order of `levels` given in the fit | argument or setting lost or mixed up | contrasts and rows in the wrong order | 1.44.1 | E1 |
+
+### Survival
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `coxph`, `survreg`, `crr`, `clogit`, `survfitCoxph` | squares or products of such as a calendar year | lost digits, rounding | a column was dropped, or the standard errors were wrong | 1.49.2 | RV339 |
+| `survreg`, `tobit` | the unit of a covariate | lost digits, rounding | scale, standard errors and log-likelihood could be wrong | 1.49.2 | RV337 |
+| `coxph` | `tt()` with the robust variance | formula or procedure | the split rows were taken as independent (R too) | 1.49.2 | RV90 |
+| `coxmeAnova` | missing values in a later term | missing values, weight 0 | models of different rows were compared: negative chi-square | 1.49.2 | RV85 |
+| `coxmeAnova` | fits with `strata()` | argument or setting lost or mixed up | refitted without the strata | 1.49.2 | RV84 |
+| `survregPredict` | robust or clustered fits | argument or setting lost or mixed up | the standard errors were not robust | 1.49.2 | RV76 |
+| `concordance` | a missing status | missing values, weight 0 | counted as censored | 1.49.2 | RV71 |
+| `coxme` | `offset()` in the formula | argument or setting lost or mixed up | ignored | 1.49.2 | RV12 |
+| `survreg` | vector form with a `null` status | missing values, weight 0 | taken as censored | 1.44.1 | S3 |
+| `coxph`, `survfitCoxph` | vector form with `null` times or covariates | missing values, weight 0 | read as 0 | 1.44.1 | S2 |
+| `survdiff` | `null` times | missing values, weight 0 | counted as time 0 | 1.44.1 | S1 |
+
+### Meta-analysis
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `metaSubgroup`, `metacont` | missing labels; groups of millions | missing values, weight 0 | missing became a subgroup; the SMD lost precision | 1.49.2 | RV388 |
+| `trimfill` | `side` given | formula or procedure | the other side was filled | 1.49.2 | RV383 |
+| `pWeightedChisq`, `rma` | many unequal weights | formula or procedure | probabilities too small (off by up to 1e-3 with few) | 1.49.2 | RV382 |
+| `confintRmaMv`, `profileRmaMv` | profile limits of variance components | stopped at a worse solution | limits too near the estimate (0.651 for 2.694) | 1.49.2 | RV380 |
+| `rmaMv`, `robustRma` | spatial structures, estimates with a trend | lost digits, rounding | coefficients and likelihood were rounding error | 1.49.2 | RV379 |
+| `rmaMv` | `GEN`, `UN`, `HCS`, `HAR`, spatial structures | stopped at a worse solution | stopped short of the maximum (up to 6.5 in the log-likelihood) | 1.49.2 | RV377 |
+| `predictRmaMv` | robust fits (CR2) | formula or procedure | the intercept's degrees of freedom for every prediction | 1.49.2 | RV376 |
+| `predictRma`, `predictRmaMv`, `robustRma` | the cube of a calendar year | lost digits, rounding | standard errors off by 20 %, predictions by 8 % | 1.49.2 | RV375 |
+| `rma`, `metagen` | ML and REML with two maxima, or effects in small units | stopped at a worse solution | could return the tau² of the lower maximum | 1.49.2 | RV374 |
+| `predictRma` | a moderator with a large common value | lost digits, rounding | wrong standard errors | 1.49.2 | RV142 |
+| `metagen`, `metaSubgroup`, `rma` | REML and ML, about 0.2 % of small data sets | stopped at a worse solution | a tau² that had not converged (p 5e-6 for 0.033) | 1.49.2 | RV141 |
+| `confintRma` | EE and FE fits | argument or setting lost or mixed up | I² 0 and H² 1 were returned | 1.49.2 | RV139 |
+| `vcalc`, `robustRma` | missing cluster labels | missing values, weight 0 | they became one cluster | 1.49.2 | RV134 |
+| `metareg` | a fit with `levelMa` other than 95 % | argument or setting lost or mixed up | 95 % intervals were returned | 1.49.2 | RV133 |
+| `metainf`, `metacum` | a `metapropGlmm` fit | formula or procedure | pooled by inverse variance, not by the GLMM | 1.49.2 | RV128 |
+| `discomb`, `netcomb` | multi-arm studies | formula or procedure | wrong degrees of freedom and tau² | 1.49.2 | RV127 |
+| `metaSubgroup` | `tauCommon` with options of the interval | argument or setting lost or mixed up | the random-effects interval was the classic 95 % one | 1.49.2 | RV125 |
+| `metainf`, `metacum`, `trimfill` | proportions, rates, means, correlations | argument or setting lost or mixed up | the null value was lost: tests against 0 | 1.49.2 | RV124 |
+| `regtest` | an `rma` fit with moderators | argument or setting lost or mixed up | the moderators were left out of the test | 1.44.3 | MT5 |
+| `metaSubgroup` | `tauCommon: true` with an estimator other than REML | argument or setting lost or mixed up | the common tau² was the REML estimate | 1.44.3 | MT4 |
+| `trimfill`, `metainf`, `metacum` | `levelMa` other than 95 % | argument or setting lost or mixed up | 95 % intervals were returned | 1.44.3 | MT3 |
+| `rma`, `rmaMv`, `rmaGlmm`, `metareg` | a missing or infinite moderator value | missing values, weight 0 | the whole moderator was dropped | 1.44.3 | MT2 |
+| `predictRma` | two or more moderators, `newmods` as a vector | formula or procedure | the intercept was added twice: wrong predictions | 1.44.3 | MT1 |
+
+### Causal inference
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `simSlopes`, `johnsonNeyman` | rows of weight 0 | missing values, weight 0 | they entered the mean and the standard deviation | 1.49.2 | RV441 |
+| `mediate` | contrasts given for the treatment | argument or setting lost or mixed up | the treatment's effect was in the units of the contrast | 1.49.2 | RV440 |
+| `sobelTest`, `mediationMonteCarlo`, `moderatedMediation`, `simSlopes`, `johnsonNeyman` | another term that reads the mediator (`I(C - M)`, `offset()`) | formula or procedure | only M's coefficient was taken as the effect (0.739 for 0.951) | 1.49.2 | RV439 |
+| `sobelTest`, `mediationMonteCarlo`, `moderatedMediation` | a treatment-mediator interaction or a curved term of the mediator | formula or procedure | the effect at one point was returned as the indirect effect | 1.49.2 | RV280 |
+| `moderatedMediation` | rows of weight 0, default moderator values | missing values, weight 0 | the default values were computed from those rows too | 1.49.2 | RV255 |
+| `simSlopes`, `johnsonNeyman` | an interaction among covariates | lost digits, rounding | the simple slopes changed with the covariate's origin | 1.49.2 | RV107 |
+| `mediate` | `offset()` in the formula | argument or setting lost or mixed up | the offset was left out of the predictions: wrong effects | 1.49.2 | RV2 |
+| `mediate` | terms computed from the treatment or the mediator (`I(M^2)`, `log(M)`, ...) | formula or procedure | the terms stayed at the observed values: wrong effects | 1.49.2 | RV1 |
+
+### Multivariate
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `factanal` | promax rotation with regression scores | formula or procedure | the scores left out the factor correlations (R too) | 1.49.2 | RV408 |
+| `ckmeans`, `classIntervals` | many equal decimals | lost digits, rounding | too many clusters (6 for 1) | 1.49.2 | RV407 |
+| `naiveBayes` | matrix input with `naAction` | argument or setting lost or mixed up | `naAction` was ignored | 1.49.2 | RV404 |
+| `naiveBayesPredict` | variables in large units, far values | extreme or degenerate data | an impossible class was chosen; changed with the unit (R too) | 1.49.2 | RV403 |
+| `mjca` | `rowdist`, `rowinertia` | formula or procedure | not the rows' chi-square distances and inertias (R too) | 1.49.2 | RV123 |
+| `kmeans` | data with `null` | missing values, weight 0 | clustered as 0 | 1.49.2 | RV119 |
+| `caSummary` | `nd` below the full dimension | argument or setting lost or mixed up | wrong qlt and cor (1000 for 832) | 1.44.4 | HL2 |
+
+### Time series
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `ets`, `ses`, `holt` | series with missing values | missing values, weight 0 | intervals too narrow by the share missing (R too) | 1.49.2 | RV398 |
+| `arima` | d + D of 2 or more | lost digits, rounding | standard errors and sigma² changed with the level | 1.49.2 | RV396 |
+| `predictHoltWinters` | multiplicative fits | formula or procedure | intervals too narrow (R too) | 1.49.2 | RV394 |
+| `forecastArima`, `autoArima` | differencing with regressors | formula or procedure | the intervals grew with the level of the series | 1.49.2 | RV392 |
+| `arima` | regressors far from 0, such as dates | lost digits, rounding | standard errors 6 times too large, NaN, or 1/20 | 1.49.2 | RV390 |
+| the forecast functions | `level` given as a share (0.95) | argument or setting lost or mixed up | 0.95 % intervals | 1.49.2 | RV113 |
+| `autoArima` | `xreg` or `lambda` | formula or procedure | the differences were chosen from the raw series | 1.49.2 | RV112 |
+| `rwf` | `lag` above 1 with drift | formula or procedure | the drift was missing from the forecasts | 1.49.2 | RV110 |
+| `arima0` | forecasts of a differenced model | formula or procedure | the forecasts were of the differenced series | 1.49.2 | RV109 |
+
+### Smoothing
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `loess`, `predictLoess`, `anovaLoess` | weighted fits | argument or setting lost or mixed up | standard errors and F did not agree with the weights (R too) | 1.49.2 | RV413 |
+| `loess` | nearly equal x; many rows at one x | lost digits, rounding | fits far off (127.85 for 33.1) (R too) | 1.49.2 | RV412 |
+
+### Numerical methods
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `nlminb`, `optim` | a regression on covariates in different units, parameters starting at 0 | stopped at a worse solution | a point far from the minimum reported as converged | 1.49.2 | RV425 |
+<!-- /reliability:wrong-ordinary -->
+
+## Wrong results under special conditions only
+
+These need extreme values (such as 1e200), very small or degenerate data, or a rare combination of options.
+
+<!-- reliability:wrong-special -->
+### Many areas
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `mean` | huge values that cancel beside tiny ones | lost digits, rounding | one last digit off | 1.49.2 | RV450 |
+| `tTest` | `new Set([a, b]).forEach(tTest)` | argument or setting lost or mixed up | a sample was compared with itself | 1.49.2 | RV286 |
+
+### Distributions
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `besselY`, `besselJ`, `besselI` | an order next to an integer, x below 1 | lost digits, rounding | off by up to 1.6e-3 | 1.49.2 | RV424 |
+| `pweibull`, `pexp`, `pf`, `qf` | log probabilities; more than 1e28 degrees of freedom | extreme or degenerate data | −Infinity for an ordinary value (R too) | 1.49.2 | RV423 |
+| `pmvt`, `qmvt`, `pbvnorm` | few degrees of freedom with far limits; a coordinate without limits | extreme or degenerate data | the tail probability was lost | 1.49.2 | RV422 |
+| `rt`, `rf`, `rbeta` | noncentral with vectors of parameters | argument or setting lost or mixed up | NaN | 1.49.2 | RV212 |
+| `qf` | very small df1 with large df2 | extreme or degenerate data | returned 1 | 1.49.2 | RV205 |
+| `distSummary` | the kumar distribution | extreme or degenerate data | NaN or infinite moments | 1.49.2 | RV204 |
+| `pf`, `qf` | df1 of 1e35 or more | extreme or degenerate data | wrong values | 1.49.2 | RV203 |
+| `pmvnorm`, `pmvt` | very small probabilities | lost digits, rounding | rounding noise | 1.49.2 | RV202 |
+| `emmeans` | Dunnett's adjustment, very small p-values | lost digits, rounding | wrong p-values | 1.49.2 | RV201 |
+| `pbeta`, `pf` | noncentral, shapes near 1e15 | extreme or degenerate data | wrong probabilities | 1.49.2 | RV200 |
+| `pmvt` | 1e16 degrees of freedom or more | extreme or degenerate data | wrong probabilities | 1.49.2 | RV198 |
+| `pmvt` | few degrees of freedom | formula or procedure | wrong probabilities | 1.49.2 | RV197 |
+| `qmvt` | quantiles beyond 2^60 | extreme or degenerate data | wrong quantiles | 1.49.2 | RV196 |
+| `emmeans` | Dunnett's adjustment with large finite degrees of freedom | lost digits, rounding | wrong p-values and limits | 1.49.2 | RV194 |
+| `pbirthday`, `qbirthday` | many classes | extreme or degenerate data | wrong probabilities and numbers | 1.49.2 | RV193 |
+| `pmvt` | less than 1 degree of freedom | extreme or degenerate data | NaN or 0 | 1.49.2 | RV192 |
+| `qmvnorm`, `qmvt` | small variances | extreme or degenerate data | wrong quantiles | 1.49.2 | RV191 |
+| `dhyper` | in the binomial limit, x outside the support | extreme or degenerate data | a density near 1e-89 for 0 | 1.44.3 | GL10 |
+
+### Tests, agreement, power
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `ICC` | one rating per subject | extreme or degenerate data | an undetermined value was returned (an error now) | 1.49.2 | RV452 |
+| `ICC` | barely enough ratings | lost digits, rounding | the 5th digit changed with the unit and the processor | 1.49.2 | RV451 |
+| `smoothRoc` | Weibull, values far from 0 | lost digits, rounding | wrong curves | 1.49.2 | RV447 |
+| `smoothRoc`, `varRoc` | data that do not determine the curve | extreme or degenerate data | rounding noise or NaN | 1.49.2 | RV372 |
+| `powerRocTest` | `kappa` with two unpaired curves | argument or setting lost or mixed up | ignored | 1.49.2 | RV371 |
+| `epiSss*`, `epiSsequ*` | an answer that is exactly an integer | lost digits, rounding | one subject too many | 1.49.2 | RV368 |
+| `powerFree1wayTest` | a class of probability 0 | extreme or degenerate data | wrong power, or NaN | 1.49.2 | RV367 |
+| `powerCT`, `ssizeCT`, `powerStratify`, `ssizeStratify` | risk ratios above 1, short time units | extreme or degenerate data | hazards above 1 | 1.49.2 | RV366 |
+| `powerPropTest` | solving for a proportion | formula or procedure | a proportion above 1 (1.0226) | 1.49.2 | RV365 |
+| `grubbsTest` | both ends equally far | lost digits, rounding | the end tested changed with the unit | 1.49.2 | RV364 |
+| `pearsonTest`, `shapiroTest` | values equal to the mean; data far from 0 | lost digits, rounding | the result changed with the unit, or lost digits | 1.49.2 | RV362 |
+| `dunnTest`, `chisqTest` | missing group labels | missing values, weight 0 | the chi-square counted them as a group | 1.49.2 | RV361 |
+| `gamesHowellTest`, `emmeans`, `tTOST` | exactly 2 degrees of freedom | lost digits, rounding | p was NaN | 1.49.2 | RV360 |
+| `free1wayConfint` | PI, AUC, OVL with `mu` | formula or procedure | the values changed with `mu` | 1.49.2 | RV359 |
+| `free1way` | permutation tests with `mu` other than 0 | formula or procedure | a p-value that does not hold | 1.49.2 | RV358 |
+| `wilcoxTest` | infinite values with ties | extreme or degenerate data | a finite limit where it is infinite | 1.49.2 | RV357 |
+| `wilcoxTest`, `wilcoxTOST`, `ansariTest` | asymptotic intervals, small units | lost digits, rounding | the interval had no precision (R too) | 1.49.2 | RV356 |
+| `ansariTest` | the confidence interval | lost digits, rounding | the estimate was at the end of the search, or NaN | 1.49.2 | RV355 |
+| `shirleyWilliamsTest` | permutation, two-sided | formula or procedure | the p-value differed between x and −x (R too) | 1.49.2 | RV354 |
+| `propTest` | two groups with `p` given | formula or procedure | the continuity correction was too large (R too) | 1.49.2 | RV353 |
+| `tTest`, `tost`, `tTOST`, `logTOST`, `cohensD`, `leveneTest` | decimals whose differences are all equal | lost digits, rounding | t of 1e14 or more | 1.49.2 | RV351 |
+| `flignerTest` | all absolute deviations equal | lost digits, rounding | a p-value from rounding | 1.49.2 | RV346 |
+| `powerTTest`, `powerPropTest`, `powerAnovaTest` | such as significance levels below 2e-4 | lost digits, rounding | the solution did not have the power asked for (R too) | 1.49.2 | RV281 |
+| `epiSssupb`, `epiSssupc` | a difference near the margin | formula or procedure | power too large (up to twice) | 1.49.2 | RV273 |
+| `gsdesignNormal` | analyses at nearly the same time | lost digits, rounding | boundaries that miss the level | 1.49.2 | RV272 |
+| `free1way` | `exact: true`, a statistic near 0 | lost digits, rounding | wrong p-value (0.8 for 1) | 1.49.2 | RV271 |
+| `tTest`, `wilcoxTest` | group labels in the place of a sample | argument or setting lost or mixed up | NaN or another p-value | 1.49.2 | RV266 |
+| `free1wayConfint` | data whose limit is infinite | lost digits, rounding | a finite limit from rounding | 1.49.2 | RV46 |
+| `polychor` | cells of small probability | lost digits, rounding | wrong estimates and negative variances | 1.49.2 | RV44 |
+| `polyserial` | maximum likelihood | stopped at a worse solution | could return the boundary | 1.49.2 | RV43 |
+| `covRoc`, `powerRocTest` | two curves of opposite direction | formula or procedure | the covariance had the wrong sign | 1.49.2 | RV41 |
+| `varRoc`, `covRoc` | `"obuchowski"`, unequal SDs, partial areas | formula or procedure | wrong variances | 1.49.2 | RV39 |
+| `polyserial` | merged classes | formula or procedure | wrong chi-square | 1.49.2 | RV38 |
+| `mcreg` | the jackknife | extreme or degenerate data | could return NaN | 1.49.2 | RV36 |
+| `smoothRoc`, `timeROCCompare`, `powerRocTest` | discrete densities; the adjustment; kappa | formula or procedure | wrong results | 1.49.2 | RV33 |
+| `mantelhaenTest` | the exact test on large tables | extreme or degenerate data | underflow | 1.49.2 | RV31 |
+| `epiSss*`, `epiSsequ*`, `powerEpiInt`, `gsdesign` | such as a difference on the side of the null | formula or procedure | meaningless sample sizes | 1.49.2 | RV29 |
+| `powerPaired2x2` | a null odds ratio other than 1 | formula or procedure | the direction was reversed | 1.49.2 | RV28 |
+| `wpCorrelation` | `rho0` other than 0 with a negative `r` | formula or procedure | the sign was ignored | 1.49.2 | RV27 |
+| `williamsTest` | fewer than 5 degrees of freedom | extreme or degenerate data | "not rejected" where no decision is possible | 1.49.2 | RV26 |
+| `pageTest` | continuity correction with a one-sided alternative | formula or procedure | the direction was ignored | 1.49.2 | RV24 |
+| `cumulRmaMh` | a missing value in `order` | missing values, weight 0 | wrong cumulative results | 1.49.0 | CO1 |
+| `varRoc`, `powerRocTest` | `"obuchowski"` | formula or procedure | sample sizes too small | 1.44.7 | OB1 |
+| `cronbachAlpha` | a constant item | extreme or degenerate data | it was not removed (0.689 for 0.919) | 1.44.3 | TS21 |
+| `wpRmanova` | a power at or below the level | extreme or degenerate data | returned n = 2.008 | 1.44.3 | TS17 |
+| `pwrAnovaTest`, `pwrF2Test` | an effect of 0 with power equal to the level | extreme or degenerate data | the end of the search was returned (such as n = 1e9) | 1.44.3 | TS16 |
+| `timeROCCompare`, `timeROCAucDiff` | markers missing in different rows | missing values, weight 0 | values of different subjects were subtracted | 1.44.3 | TS14 |
+| `rocTest`, `covRoc`, `powerRocTest` | markers missing in different rows | missing values, weight 0 | different subjects were paired | 1.44.3 | TS12 |
+| `jonckheereTest` | repeated `levels` | argument or setting lost or mixed up | the order of the groups changed | 1.44.3 | TS8 |
+| `regtest` | `"lm"`, a missing estimate | missing values, weight 0 | one degree of freedom too many, NaN | 1.44.1 | F2 |
+
+### Regression
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `mauchlyTest` | the differences are the same for every subject | lost digits, rounding | p was 0, NaN or 0.89, depending on the unit (R too) | 1.49.2 | RV454 |
+| `cvGlmnet`, `glmnetPredict` | a probability of exactly 0.5 | argument or setting lost or mixed up | the second class was chosen | 1.49.2 | RV316 |
+| `clm`, `clmm` | the square of a date | lost digits, rounding | the term was dropped without a warning | 1.49.2 | RV313 |
+| `clm`, `polr`, `clmPredict` | covariates far from 0 with a scale model | lost digits, rounding | NaN standard errors, or short of the maximum | 1.49.2 | RV312 |
+| `glmnet`, `cvGlmnet` | such as fits with an offset or weights | formula or procedure | wrong null deviance and standard errors | 1.49.2 | RV308 |
+| `geeAnova` | jackknife standard errors | formula or procedure | another covariance for some rows (R too) | 1.49.2 | RV307 |
+| `rlm` | `wtMethod: "inv"`, rows of weight 0 | missing values, weight 0 | standard errors too small (R too) | 1.49.2 | RV306 |
+| `rqAnova` | a first column that is no intercept | formula or procedure | it was left out of the test | 1.49.2 | RV301 |
+| `lmRstudent`, `lmInfluence` | data on a line but for one point | extreme or degenerate data | that point's residual was NaN | 1.49.2 | RV298 |
+| `drop1`, `step`, `stepAIC` | models without an intercept | formula or procedure | compared with another model than the formula without the term (R too) | 1.49.2 | RV293 |
+| `modelTables` | models without an intercept | formula or procedure | the grand mean was added twice | 1.49.2 | RV291 |
+| `coeftest`, `coefci`, `emmeans`, `lmer`, `polr`, `clm`, `multinom` | a factor level and a variable of the same name (level 2 of g, variable g2) | argument or setting lost or mixed up | another coefficient was used | 1.49.2 | RV288 |
+| `survregPredict` | `tobit`, responses near 1e±200 | extreme or degenerate data | standard errors of NaN or 0 | 1.49.2 | RV275 |
+| `polrConfint` | covariates above 1e20 | extreme or degenerate data | NaN intervals | 1.49.2 | RV270 |
+| `geeSummary` | z above 8 | lost digits, rounding | p-values of 0 or with few digits | 1.49.2 | RV269 |
+| `dummyCoef` | `aov` with contrasts | argument or setting lost or mixed up | wrong values | 1.49.2 | RV247 |
+| many functions | columns of different lengths | argument or setting lost or mixed up | a number was returned, not an error | 1.49.2 | RV243 |
+| `coxphResiduals` | weighted deviance residuals | formula or procedure | wrong values, or NaN (R too) | 1.49.2 | RV165 |
+| `rqSummary` | small responses or large covariates | extreme or degenerate data | wrong rank intervals | 1.49.2 | RV158 |
+| `lmInfluence` | very small responses | extreme or degenerate data | wrong influence measures, or NaN | 1.49.2 | RV155 |
+| `polrSummary`, `polrConfint` | covariates of 1e±200 | extreme or degenerate data | standard errors of 0 or Infinity | 1.49.2 | RV98 |
+| `clmmPredict` | a logical group | argument or setting lost or mixed up | population predictions were returned | 1.49.2 | RV96 |
+| `tobitSummary` | aliased columns | formula or procedure | wrong degrees of freedom of the Wald test | 1.49.2 | RV94 |
+| `clmm` | a term with only a slope, `nAGQ` above 1 | formula or procedure | rows with x = 0 were left out of the likelihood | 1.49.2 | RV89 |
+| `cvGlmnet` | `"auc"` with weights or unequal folds | argument or setting lost or mixed up | these were ignored | 1.49.2 | RV88 |
+| `rlm` | one very large value | extreme or degenerate data | the test of convergence became too loose | 1.49.2 | RV68 |
+| `geeQIC` | quasi families | formula or procedure | wrong quasi-likelihood | 1.49.2 | RV60 |
+| `geeAnova` | fits with `levels` | argument or setting lost or mixed up | the levels were lost | 1.49.2 | RV58 |
+| `step`, `drop1`, `add1` | extreme scales | extreme or degenerate data | wrong comparisons | 1.49.2 | RV56 |
+| `seContrast` | such as weighted fits | argument or setting lost or mixed up | wrong standard errors | 1.49.2 | RV55 |
+| `dummyCoef`, `modelTables` | fits with `levels` or without an intercept | argument or setting lost or mixed up | these were ignored | 1.49.2 | RV54 |
+| `lm` | a response of extreme scale | extreme or degenerate data | a residual standard deviation of 0 or Infinity | 1.49.2 | RV52 |
+| `simulateGlm` | gaussian, extreme scales | extreme or degenerate data | wrong residual spread | 1.49.2 | RV51 |
+| `lda`, `ppr`, `loess` | `offset()` in the formula | argument or setting lost or mixed up | ignored (an error now) | 1.49.2 | RV22 |
+| `modelTables` | fits with `offset()` | argument or setting lost or mixed up | wrong means | 1.49.2 | RV19 |
+| `aov` | `Error()` with `offset()` | argument or setting lost or mixed up | the offset was ignored | 1.49.2 | RV16 |
+| `polr` | a computed `offset()` | argument or setting lost or mixed up | ignored | 1.49.2 | RV9 |
+| `geeglm` | a computed `offset()` | argument or setting lost or mixed up | ignored | 1.49.2 | RV8 |
+| `btm` | a missing player | missing values, weight 0 | missing became a player | 1.44.3 | RG11 |
+| `clmPredict` | `naAction: "exclude"` with rows of weight 0 | missing values, weight 0 | later predictions were shifted | 1.44.3 | RG10 |
+| `glmnet`, `cvGlmnet` | missing limits or fold numbers | missing values, weight 0 | all coefficients were 0 | 1.44.3 | RG7 |
+| `predict` | a matrix of new data for a model with `offset()` | argument or setting lost or mixed up | the offset was dropped | 1.44.1 | M3 |
+| `predict`, `glmPredict` | unused columns in the new data | argument or setting lost or mixed up | valid predictions were NaN | 1.44.1 | M2 |
+| `anova`, `aovSummary` | values near 1e12 with small differences (NIST SmLs07 to 09) | lost digits, rounding | sums of squares of 0, F NaN | 1.44.1 | F1 |
+
+### Mixed models
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `confintGlmer` | profile limits, separated data (binomial, poisson) | extreme or degenerate data | NaN, or a limit with 3 correct digits | 1.49.2 | RV453 |
+| `simulateLmer` | weights of new data | argument or setting lost or mixed up | ignored | 1.49.2 | RV335 |
+| `lmerContest`, `lmerAnova` | coefficients in very different units | lost digits, rounding | one degree of freedom too few (R too) | 1.49.2 | RV332 |
+| `ranova`, `lmerStep` | `scale()`, `poly()` with missing values | missing values, weight 0 | models computed from different rows were compared | 1.49.2 | RV331 |
+| `lmer` | a response the model fits exactly | extreme or degenerate data | a residual standard deviation of 1e-9 | 1.49.2 | RV327 |
+| `confintLmer`, `confintGlmer` | a correlation of ±1 | stopped at a worse solution | intervals too narrow | 1.49.2 | RV104 |
+| `glmer` | singular fits | stopped at a worse solution | a boundary fit where a better one is inside | 1.49.2 | RV101 |
+| `lmer` | units of a covariate; a minimum on the boundary | stopped at a worse solution | could return a local minimum | 1.49.2 | RV99 |
+| `simulateLmer`, `simulateGlmer` | columns of similar names in `reForm` | argument or setting lost or mixed up | other columns were chosen too | 1.44.3 | MX2 |
+
+### Estimated marginal means
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `jointTests`, `emmeans` | options of the grid given with a grid (`at`, ...) | argument or setting lost or mixed up | they were ignored | 1.49.2 | RV324 |
+| `emmeans` | a cell with only rows of weight 0 (`lmer`, `glmer`) | missing values, weight 0 | estimable means were NaN | 1.49.2 | RV323 |
+| `emtrends` | higher degrees, or together with other terms | formula or procedure | wrong slopes | 1.49.2 | RV65 |
+| `emmeans` | a `coxph` fit | formula or procedure | estimable cells reported as not estimable, or the reverse | 1.49.2 | RV63 |
+| `emmeans` | rows of weight 0 | missing values, weight 0 | wrong judgement of estimability | 1.49.2 | RV62 |
+| `emmeans` | `counterfactuals` with an offset | formula or procedure | the mean offset was used for every observation | 1.49.2 | RV14 |
+| `emmeans` | `clm` whose scale formula is only an offset | argument or setting lost or mixed up | the offset was not divided by the scale | 1.49.2 | RV11 |
+| `emmSummary` | a variable named as a column of the summary (`df`, `SE`, ...) | argument or setting lost or mixed up | the levels were replaced, such as by the degrees of freedom | 1.44.2 | FM10 |
+| `emtrends` | `regrid: "response"` with degree 2 or more | formula or procedure | NaN | 1.44.1 | E5 |
+
+### Survival
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `clogit` | `"exact"`, separated data with products of a year | lost digits, rounding | Wald tests of NaN or wrong | 1.49.2 | RV449 |
+| `survfit` | the mean of a curve with the robust variance | formula or procedure | its standard error was not robust (R too) | 1.49.2 | RV342 |
+| `tmerge` | `""` in a numeric column | missing values, weight 0 | read as 0 | 1.49.2 | RV341 |
+| `survfitCoxph` | one row far from the others | extreme or degenerate data | NaN curves | 1.49.2 | RV340 |
+| `survreg` | a stratum without events | stopped at a worse solution | a fit worse than the null model | 1.49.2 | RV338 |
+| `survreg` | intervals (0, u] with gaussian etc. | argument or setting lost or mixed up | read as left-censored | 1.49.2 | RV162 |
+| `coxphResiduals` | covariates near 1e±200 | extreme or degenerate data | wrong residuals | 1.49.2 | RV161 |
+| `crr` | some data | stopped at a worse solution | could diverge | 1.49.2 | RV159 |
+| `survfit` | robust variance, `ctype` 2 with `stype` 1 | formula or procedure | intervals too narrow (R too) | 1.49.2 | RV149 |
+| `coxph` | `rsq` with `tt()` | formula or procedure | the number of split rows was used | 1.49.2 | RV91 |
+| `coxph` | frailty with constant or collinear covariates | extreme or degenerate data | all coefficients were 0 | 1.49.2 | RV82 |
+| `coxph` | a frailty variance of 0 | formula or procedure | standard errors and degrees of freedom too large | 1.49.2 | RV81 |
+| `tmerge` | `cumevent` with records of value 0 | formula or procedure | wrong cumulative counts | 1.49.2 | RV80 |
+| `tmerge` | character values in `tdc`, `event` | argument or setting lost or mixed up | NaN | 1.49.2 | RV79 |
+| `survfit` | extreme weights | extreme or degenerate data | a standard error of the mean of 0 or Infinity | 1.49.2 | RV78 |
+| `survreg` | responses of extreme size | extreme or degenerate data | standard errors of NaN or 0 | 1.49.2 | RV77 |
+| `survfit` | `id` with weights that change within a subject | argument or setting lost or mixed up | only the first weight was used | 1.49.2 | RV75 |
+| `concordance` | such as times equal up to rounding | lost digits, rounding | handled otherwise than in `coxph` | 1.49.2 | RV72 |
+| `survfitCoxph` | `init` given | lost digits, rounding | wrong curves | 1.49.2 | RV70 |
+| `clogit` | `"exact"`, covariates in very different units | lost digits, rounding | wrong coefficients, or NaN | 1.49.2 | RV69 |
+| `coxph` | right censoring with `id` | argument or setting lost or mixed up | the variance was not robust | 1.46.0 | DU2 |
+| `survfit`, `coxph`, `survreg`, `coxme` | a status of 0, 1 and 2 | argument or setting lost or mixed up | read with another coding than R's | 1.45.1 | EV6 |
+| `rmst2` | a 1/2 status, default tau | argument or setting lost or mixed up | tau went beyond one group's follow-up (R too) | 1.45.1 | EV5 |
+| `coxph` | vector form with `start` and a 1/2 status | argument or setting lost or mixed up | events and censoring were mixed up | 1.45.1 | EV1 |
+| `survfit` | robust variance, more than 300 subjects | extreme or degenerate data | NaN variances | 1.44.1 | S13 |
+| `survfitCoxph` | excluded rows with tied times | missing values, weight 0 | times were grouped wrongly | 1.44.1 | S6 |
+| `survregPredict` | `naAction: "exclude"` | missing values, weight 0 | positions shifted by the excluded rows | 1.44.1 | S5 |
+| `survreg` | a stratum whose rows were all excluded | missing values, weight 0 | a scale was given for a stratum without data | 1.44.1 | S4 |
+
+### Meta-analysis
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `robustRma` | a study alone in its level; very large variance components | lost digits, rounding | rounding error in the standard errors and degrees of freedom | 1.49.2 | RV444 |
+| `rma`, `regtest` | no intercept and equal estimates; moderators far from 0 | extreme or degenerate data | QE was 0; lost digits (R too) | 1.49.2 | RV387 |
+| `rmaGlmm` | tables that do not determine the coefficients | extreme or degenerate data | QE was rounding noise | 1.49.2 | RV384 |
+| `rmaGlmm` | `CM.EL`, some tables | stopped at a worse solution | wrong estimates and standard errors | 1.49.2 | RV381 |
+| `rmaMv` | `UN`, `GEN` with fixed or starting values | formula or procedure | correlations that form no correlation matrix | 1.49.2 | RV378 |
+| `predictRma`, `predictRmaMv`, `metareg` | a model from which a constant or redundant column was removed | argument or setting lost or mixed up | the columns of `newmods` were mixed up | 1.49.2 | RV373 |
+| `rma` | EE and FE with a variance of 0 | extreme or degenerate data | NaN | 1.49.2 | RV157 |
+| `rmaMv` | `UN`, `HCS`, `HAR`, `DIAG` | stopped at a worse solution | could stop short of the maximum | 1.49.2 | RV152 |
+| `regtest` | when the predictor is dropped | argument or setting lost or mixed up | a moderator's test was returned as the asymmetry test | 1.49.2 | RV143 |
+| `decompDesign` | `":"` in a treatment's name | argument or setting lost or mixed up | −1 degrees of freedom | 1.49.2 | RV137 |
+| `confintRmaMv` | data of very small scale | extreme or degenerate data | the upper limit equalled the estimate | 1.49.2 | RV136 |
+| `rmaGlmm` | `CM.EL`, sparse tables | stopped at a worse solution | tau² of 1681 (about 6 is right) | 1.49.2 | RV135 |
+| `trimfill` | `methodTauCi: "BJ"` | argument or setting lost or mixed up | "QP" was used | 1.49.2 | RV132 |
+| `netmeta`, `discomb`, `netcomb` | multi-arm studies with missing or repeated comparisons | formula or procedure | wrong weights | 1.49.2 | RV126 |
+
+### Causal inference
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `match` | decimal distances equal up to rounding | lost digits, rounding | not tied: the pairs changed with the unit | 1.49.2 | RV442 |
+| `simSlopes`, `johnsonNeyman` | a character column whose name begins as the call's | argument or setting lost or mixed up | the interaction with `sqrt(Z)` etc. was fixed at 0 | 1.49.2 | RV274 |
+| `moderatedMediation` | `monteCarlo` with a logical moderator or a logistic model | formula or procedure | wrong effects and intervals | 1.49.2 | RV106 |
+
+### Multivariate
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `lda` | a variable constant within groups up to rounding | lost digits, rounding | coefficients of 5e16 | 1.49.2 | RV410 |
+| `mjca` | `"indicator"` with supplementary categories | formula or procedure | coordinates and correlations too small (R too) | 1.49.2 | RV409 |
+| `classIntervals` | `"fixed"`, few distinct values | argument or setting lost or mixed up | `fixedBreaks` was dropped (R too) | 1.49.2 | RV406 |
+| `manova` | `as.numeric(y)` with `null` or `""` | missing values, weight 0 | y was replaced by category numbers | 1.49.2 | RV405 |
+| `classIntervals` | such as data with few values | extreme or degenerate data | NaN breaks | 1.49.2 | RV121 |
+| `lda` | cross-validation with an unused class | argument or setting lost or mixed up | the columns of the posterior were mislabelled | 1.49.2 | RV120 |
+| `lda` | `groupLevels` without an observed class | missing values, weight 0 | wrong covariance and discriminant functions | 1.45.1 | OR1 |
+
+### Time series
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `terasvirtaTest`, `whiteTest` | `"F"`, about 20 values | formula or procedure | rejected 11 % at the 5 % level (R too) | 1.49.2 | RV402 |
+| `accuracy`, `dmTest` | missing values; a constant loss difference | missing values, weight 0 | wrong ACF1; p of 1e-143 | 1.49.2 | RV401 |
+| `arima` | CSS with missing values | missing values, weight 0 | usable differences were left out | 1.49.2 | RV397 |
+| `thetaf` | seasonal series with values of 0 or less | extreme or degenerate data | limits crossed, or forecasts of 1e14 | 1.49.2 | RV395 |
+| `autoArima` | exactly seasonal series | formula or procedure | the drift was the change per season | 1.49.2 | RV393 |
+| `arima` | maximum likelihood with differencing | stopped at a worse solution | could end at a lower solution near a unit root | 1.49.2 | RV391 |
+| `specPgram`, `cpgram`, `findfrequency`, `boxCoxLambda` | extreme or particular values | extreme or degenerate data | wrong results | 1.49.2 | RV118 |
+| `bizdays`, `monthdays`, `easter` | two New York holidays, some periods | formula or procedure | wrong numbers of days | 1.49.2 | RV117 |
+| `ets`, `forecastEts`, `forecastStlm` | `damped`; the bias adjustment | formula or procedure | wrong results | 1.49.2 | RV116 |
+| `cvLm` | collinear or constant columns, large offsets | lost digits, rounding | wrong prediction errors | 1.49.2 | RV111 |
+| `cpgram` | the end frequency for some lengths | formula or procedure | the last point was handled wrongly (R too) | 1.44.4 | GD2 |
+
+### Smoothing
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `ppr`, `lowess`, `supsmu` | predictors in very different units; a small `f` | lost digits, rounding | the fit changed with the data's unit or origin | 1.49.2 | RV415 |
+| `loess`, `loessSmooth` | several predictors, a rare 0/1 variable | formula or procedure | the fit changed with the coding | 1.49.2 | RV414 |
+| `loess` | x near 1e±80 | extreme or degenerate data | wrong fit | 1.49.2 | RV216 |
+| `loess` | `"direct"`, extrapolation far from the data | extreme or degenerate data | wrong predictions | 1.49.2 | RV213 |
+| `runmed` | Infinity together with NaN | extreme or degenerate data | NaN medians | 1.49.2 | RV211 |
+| `tukeySmooth` | very small values | extreme or degenerate data | underflow | 1.49.2 | RV210 |
+| `smoothSpline` | y near 1e±160 | extreme or degenerate data | wrong fit | 1.49.2 | RV209 |
+| `loess` | a neighbourhood without observations | extreme or degenerate data | fitted values of 0 | 1.49.2 | RV208 |
+| `predictLoess` | new data that lack a column | argument or setting lost or mixed up | returned 0 | 1.49.2 | RV207 |
+| `loess` | `"symmetric"` | extreme or degenerate data | fitted values of 0 | 1.49.2 | RV206 |
+| `ppr` | a fractional `optlevel` | argument or setting lost or mixed up | another level than R's was used | 1.45.0 | LB18 |
+| `supsmu` | x near 1e300 | extreme or degenerate data | unit weights changed the answer | 1.44.4 | GD1 |
+| `tukeySmooth` | three values | formula or procedure | the rule for the ends was not applied | 1.44.4 | HL5 |
+| `loess` | a `span` too small to hold points | argument or setting lost or mixed up | a meaningless fit was returned | 1.44.3 | GL3 |
+
+### Numerical methods
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `polyroot`, `splinefun` | distinct roots close together; `"monoH.FC"` | lost digits, rounding | merged into a multiple root (up to 6 % off); decreased between increasing data | 1.49.2 | RV426 |
+| the quantile functions | where the slope is lost to rounding | lost digits, rounding | the starting point was returned | 1.49.2 | RV240 |
+| `digamma`, `besselY` | just above a negative integer; small x | lost digits, rounding | wrong values | 1.49.2 | RV239 |
+| `grad` | a derivative below 1e-20 | extreme or degenerate data | negative and of the wrong size | 1.49.2 | RV232 |
+| `barylag` | large nodes with small values | extreme or degenerate data | returned 0 | 1.49.2 | RV231 |
+| `splinefun` | the third derivative at NaN | extreme or degenerate data | wrong value | 1.49.2 | RV230 |
+| `splinefun` | `"monoH.FC"`, monotone data | formula or procedure | overshot the data | 1.49.2 | RV229 |
+| `optim` | CG | formula or procedure | `par` and `value` were of different points | 1.49.2 | RV228 |
+| `optim` | BFGS or CG with a function that leaves its domain | stopped at a worse solution | a point outside the domain, with NaN | 1.49.2 | RV227 |
+| `nlm` | an objective of size 1e±200 | stopped at a worse solution | stopped near the start | 1.49.2 | RV224 |
+| `nlm` | parameters of very different curvature | stopped at a worse solution | stopped far from the minimum | 1.49.2 | RV223 |
+| `nlminb` | a failed line search | stopped at a worse solution | a point that is no minimum reported as converged | 1.49.2 | RV220 |
+| `nlminb` | an objective far below 1 | stopped at a worse solution | a point far from the minimum reported as converged | 1.49.2 | RV219 |
+| `constrOptim` | few outer iterations | formula or procedure | `value` was not the function at the final point | 1.44.4 | HL1 |
+
+### Linear algebra
+
+| Function | When | Kind | What happened | Fixed in | Id |
+|---|---|---|---|---|---|
+| `det`, `determinant`, `periodicSpline` | entries near 1e308 or of very uneven size | extreme or degenerate data | overflow or lost digits | 1.49.2 | RV427 |
+| `kappa` | z beyond 2^±256 | extreme or degenerate data | off by a power of 2 | 1.49.2 | RV236 |
+| `prcomp` | 0 or NaN in `scale` | extreme or degenerate data | the scaling was dropped | 1.49.2 | RV235 |
+| `eigen`, `schur` | matrices of very uneven scale | extreme or degenerate data | wrong eigenvalues, or no convergence | 1.49.2 | RV234 |
+| `polyroot` | ratios of coefficients beyond the range of doubles | extreme or degenerate data | wrong roots | 1.49.2 | RV233 |
+<!-- /reliability:wrong-special -->

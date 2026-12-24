@@ -93,7 +93,7 @@
         "id": "studlab",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "The study of each value: its number in `m` (1-based, R's default labels), since the studies without weight (a\nseTE of 0 in metagen) have no value.",
+        "description": "The study of each value: its label in `m` (`studlab`; without one its number in `m`, 1-based, R's default\nlabels), since the studies without weight (a seTE of 0 in metagen) have no value.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -171,6 +171,7 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3u.test.ts",
+      "test/fix1492-meta2-labels.test.ts",
       "test/fuzz1351-tests-Cmeta.test.ts",
       "test/meta.test.ts",
       "test/meta1443.test.ts",

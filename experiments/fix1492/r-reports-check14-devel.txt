@@ -1,0 +1,56 @@
+R Under development (unstable) (2026-12-19 r91121) 
+## R086 exact dependence of whole numbers: date = 10000 year + 100 month + day 
+rank 
+   4 
+(Intercept)        year       month         day        date 
+-1758.26357     0.87349     0.22242    -0.10693          NA 
+rank 
+   4 
+(Intercept)        year       month         day        date 
+-1758.26357     0.87349     0.22242    -0.10693          NA 
+## R087 one hypothesis, two forms 
+[1] 0.3350966453 0.3350435942
+## R088 
+X-squared         p 
+0.1500000 0.9277435 
+X-squared 
+        0 
+## R092 
+  par value     f  conv 
+ 0.00  3.24  9.00  0.00 
+                        value         f      conv 
+-1.025854  1.057310  4.100952  4.106519  1.000000 
+## R093 deltas against the operator from unit vectors 
+                [,1]        [,2]
+loess    33.87836092 35.41054046
+plain    33.87836092 35.41054046
+weighted 32.54943407 32.37081151
+          mean.s2                se expected.if.plain 
+        0.9638816         0.0115159         0.9607736 
+## R094 a line with two outliers 
+[1]  0  0  0  6 10 12 14 16
+## R095 
+Fligner-Killeen:med chi-squared Fligner-Killeen:med chi-squared 
+                       3.315621                        3.505974 
+Fligner-Killeen:med chi-squared 
+                       3.315621 
+  Quade F   Quade F   Quade F 
+0.7747748 0.5369407 0.7747748 
+## R096 
+[1] 9.922903e-08
+## R097 type 1 at k/100 of 1:100 where the answer is not k 
+[1]  7 14 28 55 56
+[1]  7 14 28 55 56
+integer(0)
+7% 
+ 8 
+                      60% 
+8.881784e-16 7.000000e+00 
+## R098 one model, two units; the slope of g = a is not estimable 
+1 0.1723603 warning 
+0.001 0.1723603 warning 
+1e-05 0.1723603 warning 
+1e-06 0.1723603 warning 
+1e-09 0.1723603 none 
+## R099 
+[1] 0.2 0.2 0.1

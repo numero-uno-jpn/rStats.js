@@ -1,0 +1,4 @@
+import {rng,attempt} from "./h.mjs";const N=await import("../lib/new.mjs"),O=await import("../lib/old.mjs");for(const m of [N,O])m.setWarningHandler?.(()=>{});
+// clogit separated warnings at shifts
+const cnt={};for(let s=1;s<=120;s++){const r=rng(s),n=60;const x=Array.from({length:n},()=>r.z()*3),g=x.map((_,i)=>Math.floor(i/5)),z=x.map(()=>r.pick([0,1]));const y=x.map((v,i)=>z[i]?0:(r.u()<.5?1:0));for(const A of [0,2000,45000])for(const [L,m] of [["new",N],["old",O]]){const f=attempt(()=>m.clogit(y,x.map((v,i)=>[v+A,z[i],(v+A)*z[i]]),g));const k=[A,L,typeof f==="string"?f.slice(0,40):(f.warnings.length?f.warnings[0].slice(0,24):"nowarn")+(f.coefficients.some(Number.isNaN)?" nan":"")+(f.wald>100?" bigwald":"")].join(" ");cnt[k]=(cnt[k]||0)+1}}
+for(const k of Object.keys(cnt).sort())console.log(k,cnt[k]);

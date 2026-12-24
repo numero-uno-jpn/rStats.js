@@ -1,0 +1,16 @@
+z 20 0 | coef  2.11513e+01 -3.06793e-09 | loglik -8.788898309e+00 -1.042852205e-08 | iter 20 | warnings: Ran out of iterations and did not converge 
+z2 20 0 | coef 20.479450 -0.204375 | loglik -8.788898309 -2.799258692 | iter 20 | warnings: Ran out of iterations and did not converge 
+x 20 0 | coef -0.320237 | loglik -8.788898309 -7.684869755 | iter 4 | warnings: none 
+z2 efron 20 0 | coef 21.479450 -0.204375 | loglik -8.788898309 -2.799258685 | iter 21 | warnings: Ran out of iterations and did not converge 
+z 20 2000 | coef 2.11513e+01 2.40110e-10 | loglik -8.788898309e+00 -1.042852205e-08 | iter 20 | warnings: Ran out of iterations and did not converge 
+z2 20 2000 | coef 20.479450 -0.204375 | loglik -8.788898309 -2.799258692 | iter 20 | warnings: Ran out of iterations and did not converge 
+x 20 2000 | coef -0.320237 | loglik -8.788898309 -7.684869755 | iter 4 | warnings: none 
+z2 efron 20 2000 | coef 21.479450 -0.204375 | loglik -8.788898309 -2.799258685 | iter 21 | warnings: Ran out of iterations and did not converge 
+z 100 0 | coef 38.209539 -0.040873 | loglik -8.788898309  0.000000000 | iter 100 | warnings: Ran out of iterations and did not converge 
+z2 100 0 | coef 22.479450 -0.204375 | loglik -8.788898309 -2.799258683 | iter 21 | warnings: Loglik converged before variable  1 ; beta may be infinite.  
+x 100 0 | coef -0.320237 | loglik -8.788898309 -7.684869755 | iter 4 | warnings: none 
+z2 efron 100 0 | coef 22.479450 -0.204375 | loglik -8.788898309 -2.799258683 | iter 21 | warnings: Loglik converged before variable  1 ; coefficient may be infinite.  
+z 100 2000 | coef 59.10726  2.65397 | loglik -8.788898309  0.000000000 | iter 100 | warnings: Ran out of iterations and did not converge 
+z2 100 2000 | coef 22.479450 -0.204375 | loglik -8.788898309 -2.799258683 | iter 21 | warnings: Loglik converged before variable  1 ; beta may be infinite.  
+x 100 2000 | coef -0.320237 | loglik -8.788898309 -7.684869755 | iter 4 | warnings: none 
+z2 efron 100 2000 | coef 22.479450 -0.204375 | loglik -8.788898309 -2.799258683 | iter 21 | warnings: Loglik converged before variable  1 ; coefficient may be infinite.  

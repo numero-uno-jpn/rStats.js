@@ -2,6 +2,7 @@
 // missing group labels, against R (oracle/naaction143.R -> test/fixtures/naaction143.json; 1.43.0,
 // oracle/naaction-behaviour.md). Under "exclude" the per-row outputs of the extractors (and naResid of a fit's fields)
 // have one value per input row, NaN at the rows left out, as R's na.exclude; "fail" throws R's message.
+import { flignerSplitTies, groupsOf } from "./helpers/exactRanks.js";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as R from "../src/api-reference.js";
@@ -186,8 +187,11 @@ describe("naAction on the formula forms of the tests", () => {
     it(name, () => {
       R.setWarningHandler(() => undefined);
       const r = fx.tests[name];
-      expect(call({ naAction: "omit" }).statistic).toBeCloseTo(num(r.stat), 9);
-      expect(call({}).statistic).toBeCloseTo(num(r.stat), 9);
+      const omitted = call({ naAction: "omit" }).statistic;
+      expect(call({}).statistic).toBe(omitted);
+      // R ranks deviations split by rounding (1.49.2, J5; both statistics recomputed)
+      if (name === "flignerTest") expect(flignerSplitTies(groupsOf(two.y as number[], two.g!), num(r.stat), omitted)).toBe(true);
+      else expect(omitted).toBeCloseTo(num(r.stat), 9);
       expect(() => call({ naAction: "fail" })).toThrow(r.fail);
       expect(() => call({ naAction: "exclude" })).toThrow(/naAction/);
     });
@@ -216,7 +220,9 @@ describe("missing group labels (x, g forms) as R's NA", () => {
     const k = A.kruskalTest!(x, g);
     close([k.statistic, k.parameter], r.kruskal, 1e-12, "kruskal");
     const fl = A.flignerTest!(x, g);
-    close([fl.statistic, fl.parameter], r.fligner, 1e-10, "fligner");
+    // R ranks deviations split by rounding (1.49.2, J5; both statistics recomputed)
+    expect(flignerSplitTies(groupsOf(x, g), num(r.fligner[0]), fl.statistic)).toBe(true);
+    expect(fl.parameter).toBe(num(r.fligner[1]));
     const ow = A.onewayTest!(x, g);
     close([ow.statistic, ...[ow.parameter].flat()], r.oneway, 1e-10, "oneway");
     close(byColumn(A.pairwiseTTest!(x, g).pValue), r.pairwiseT, 1e-10, "pairwise t");

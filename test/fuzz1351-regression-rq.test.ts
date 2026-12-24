@@ -161,6 +161,11 @@ function onlyFisCount(c: FuzzCase): boolean {
 
 const FOLLOW = ["summary.rq", "predict.rq", "predict.rq.interval", "anova.rq"] as const;
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "summary.rq",
+    when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && /NA\/NaN\/Inf in foreign function call|computationally singular/.test(c.r.error ?? ""),
+    reason: "D-new (fix1492 D2): data near 1e+-300: R's rank inversion stops (overflow, singular); rStats.js takes the response and the columns in units of a power of two and returns the intervals (they scale with the data: test/fix1492-robust2-rank.test.ts)",
+  },
   ...(["rq", ...FOLLOW] as const).map((fn): KnownFuzz => ({
     fn,
     when: (c) => nonunique(c) && sameRho(c),

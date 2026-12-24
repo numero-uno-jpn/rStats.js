@@ -1,0 +1,24 @@
+# Block J9 changelog lines
+
+- emmeans (polr, clmm): with a factor level's column and a variable of one name (g level 2, and g2) the estimates used the wrong column; now by position.
+- format: vectors of equal length were put on one table's rows without belonging to them (rmaMv's variance components and robustRma's cluster sizes on the coefficients, survreg's scales, a glmer summary's residual quantiles, crr, netmeta, cancor, princomp); each vector is now only on rows known to be its own.
+- format(tost): the interval was called "95 percent"; it is the 90 percent one (1 - 2 alpha).
+- format (clogit, crr): log coefficients stood beside exponentiated limits; exp(coef) and its limits are now a table of their own.
+- format (rq, rlm, polr): coefficients named messages, notes, warnings, usedRows were left out, and treat, se, sd were renamed; now printed as they are.
+- format (emmeans, new in 1.49.2): a grid with a factor named SE or df printed its internals; now the table.
+- format: t statistics of rmaMv, rmaGlmm and robustRma were headed "z value" and their F "QM"; metabias's standard error was headed "estimate"; lu's P was printed as p-values; two quantities with the same numbers were shown once; netmeta's study contrasts are headed lnOR beside odds ratios.
+- report: clogit's odds ratio was called HR; names with $$ or $& were changed; one-sided tests without an interval are now called one-sided; no "(NA)" degrees of freedom.
+- metainc, metacont, metacor, metamean, metarate, metaprop, metapropGlmm: the result keeps `sm`, so format() and report() show IRR and ROM as ratios.
+- coxphForestData: with contr.sum, contr.helmert or contr.poly every level was a reference row with hazard ratio 1, or the ratios were given to the wrong comparison; now one row per coefficient. The levels of interactions were cut ("d:hb"; now "mid:b").
+- qcc, qccPlotData (np): new groups of another size than equal calibration groups kept the old centre (6 instead of 12), with violating runs that are not there.
+- forestPlotData: rmaMh of rates with a correction of the pooled estimate had wrong weights (4.33 instead of 3.09 percent); fixed-effect models of rma are labelled "FE Model" or "EE Model".
+- predictionBandData: x of a factor was the first letter of its level; beside an offset or with `y ~ .` it was the wrong column.
+- survPlotData, survTableData: stopped with "Maximum call stack size exceeded" for survfitCoxph of some 100,000 times.
+- coefPlotData: a glm fit gives an error that names it. tapply, aggregate and split take every typed array; "" and undefined in a numeric column of aggregate are missing.
+- mean: right to the last bit where huge values cancel beside tiny ones.
+- readPor: ? ` : # @ ' = and " were read as other characters.
+- readXlsx: number formats with a blank as wide as a letter (`_D_M`, `_P_t_s`) made numbers dates; workbooks with a chart sheet could not be read; ranges on a sheet with an apostrophe in its name; `_x000D_` in the text of a formula.
+- readSav: Shift_JIS strings in a file that declares "UTF-8" in capitals, or only "ASCII" (codes 2, 3), were broken without a warning; `encoding` is always TextDecoder's name.
+- readSav, readSas: Shift_JIS variable names that differ in a byte A-Z or a-z were "duplicate"; readSas with a wrong declaration of UTF-8 could stop before the automatic reading.
+- readSav, readPor, readXpt: files of more than 10 million cells are read.
+- readCsv and the others (allowEscapes): \x2A and \040 are read as * and a blank.

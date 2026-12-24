@@ -1,0 +1,53 @@
+import {N,M,O,rng,nrm,T} from './c.mjs';
+const r=rng(3),n=40;const v=f=>Array.from({length:n},(_, i)=>f(i));
+const x=v(i=>i/4+r()),z=v(()=>nrm(r)+3),y=v(i=>Math.sin(x[i]/2)+.3*z[i]+.2*nrm(r)),g=v(i=>"ab"[i%2]),bin=v(i=>+(r()<.5)),X=v(i=>[x[i],z[i]]),tm=v(()=>-10*Math.log(r())),st=v(()=>+(r()<.7)),cnt=v(()=>Math.floor(r()*5));
+const d={x,z,y,g,bin,tm,st,cnt,yp:v(i=>5*Math.exp(-.3*x[i])+.05*nrm(r)),id:v(i=>"s"+i%8)};
+const S=o=>o&&o.err?"ERR "+o.err.slice(0,100):JSON.stringify(o,(k,q)=>k=="dataUsage"||k=="warnings"||k=="iter"?undefined:typeof q=="number"?(Number.isFinite(q)?+q.toPrecision(6):String(q)):q);
+const B=[// name, L => fn(vals:3 with middle blank)
+["ldaPredict",L=>{const f=L.lda(X,g);return b=>L.ldaPredict(f,{newdata:[[3,3],[b,2],[2,b]]})}],
+["qdalike lda formula",L=>{const f=L.lda("g ~ x + z",d);return b=>L.ldaPredict(f,{newdata:{x:[3,b,2],z:[3,2,b]}})}],
+["princomp",L=>{const f=L.princomp(X);return b=>L.princompPredict(f,[[3,3],[b,2],[2,b]])}],
+["ppr",L=>{const f=L.ppr(X,y,{nterms:1});return b=>L.pprPredict(f,[[3,3],[b,2],[2,b]])}],
+["naiveBayes",L=>{const f=L.naiveBayes(X,g);return b=>L.naiveBayesPredict(f,[[3,3],[b,2],[2,b],[b,b]],{type:"raw"})}],
+["survreg newX",L=>{const f=L.survreg(tm,st,X);return b=>L.survregPredict(f,{newX:[[3,3],[b,2],[2,b]]})}],
+["survreg newdata",L=>{const f=L.survreg("Surv(tm, st) ~ x + z",d);return b=>L.survregPredict(f,{newdata:{x:[3,b],z:[3,3]}})}],
+["survfitCoxph arr",L=>b=>L.survfitCoxph(tm,st,X,{newdata:[[3,3],[b,2]]})],
+["survfitCoxph f",L=>{const f=L.coxph("Surv(tm, st) ~ x + z",d);return b=>L.survfitCoxph(f,{newdata:{x:[3,b],z:[3,3]}})}],
+["glmnet",L=>{const f=L.glmnet(X,y);return b=>L.glmnetPredict(f,[[3,3],[b,2]],{s:.05})}],
+["spline",L=>b=>L.spline(x,y,{xout:[3,b,4]})],["approx",L=>b=>L.approx(x,y,{xout:[3,b,4]})],
+["splinefun",L=>{const f=L.splinefun(x,y);return b=>[f([3,b,4]),f(b===""?[""]:[b]),f([3,b],{deriv:1})]}],
+["splinefunH",L=>{const f=L.splinefunH(x,y,y);return b=>f([3,b,4])}],
+["ecdf",L=>{const f=L.ecdf(x);return b=>[f(b),f(3)]}],
+["ksmooth",L=>b=>L.ksmooth(x,y,{xPoints:[3,b,4],bandwidth:2})],
+["splineDesign",L=>b=>L.splineDesign([0,1,2,3,4,5,6,7,8,9],[4,b,5],{outerOk:true})],
+["predictBasis",L=>{const f=L.bs(x,{df:4});return b=>L.predictBasis(f,[3,b,4])}],["predictBasis ns",L=>{const f=L.ns(x,{df:3});return b=>L.predictBasis(f,[3,b,4])}],
+["predictSpline",L=>{const f=L.interpSpline(x,y);return b=>L.predictSpline(f,[3,b,4])}],
+["predictSmoothSpline",L=>{const f=L.smoothSpline(x,y);return b=>L.predictSmoothSpline(f,[3,b,4])}],
+["loess",L=>{const f=L.loess(x,y);return b=>L.predictLoess(f,[3,b,4])}],["loess se",L=>{const f=L.loess(X,y);return b=>L.predictLoess(f,[[3,3],[b,3]],{se:true})}],
+["lm matrix",L=>{const f=L.lm(y,X);return b=>L.predict(f,[[3,3],[b,2]])}],["lm x",L=>{const f=L.lm(y,x);return b=>L.predict(f,[3,b])}],
+["glm arr",L=>{const f=L.glm(X,bin,{family:"binomial"});return b=>L.glmPredict(f,{newdata:[[3,3],[b,2]]})}],
+["lm I/poly",L=>{const f=L.lm("y ~ poly(x,2) + scale(z)",d);return b=>L.predict(f,{x:[3,b],z:[b,3]})}],
+["lm bs",L=>{const f=L.lm("y ~ bs(x) + g",d);return b=>L.predict(f,{x:[3,b],g:["a",b]})}],
+["nls",L=>{const f=L.nls("yp ~ a*exp(-b*x)",d,{start:{a:4,b:.2}});return b=>L.nlsPredict(f,{newdata:{x:[3,b]}})}],
+["rq",L=>{const f=L.rq("y ~ x + z",d);return b=>[L.rqPredict(f,{x:[3,b],z:[3,3]}),L.rqPredictInterval(f,{x:[3,b],z:[3,3]})]}],
+["lmer",L=>{const f=L.lmer("y ~ x + (1|id)",d);return b=>L.lmerPredict(f,{newdata:{x:[3,b],id:["s1","s2"]}})}],
+["lmer id",L=>{const f=L.lmer("y ~ x + (1|id)",d);return b=>L.lmerPredict(f,{newdata:{x:[3,3],id:["s1",b]},allowNewLevels:true})}],
+["gee",L=>{const f=L.geeglm("y ~ x",d,{id:"id"});return b=>L.geePredict(f,{newdata:{x:[3,b]}})}],
+["clm",L=>{const f=L.clm("o ~ x",{...d,o:v(i=>["1","2","3"][i%3])});return b=>L.clmPredict(f,{newdata:{x:[3,b]}})}],
+["crr",L=>{const f=L.crr(tm,v(i=>st[i]?1+i%2:0),X);return b=>L.predictCrr(f,[[3,3],[b,2]]).map(q=>q)}],
+["rma",L=>{const f=L.rma(y,v(()=>.1),{mods:x.map(q=>[q])});return b=>L.predictRma(f,[[3],[b]])}],
+["arima xreg",L=>{const f=L.arima(y,{order:[1,0,0],xreg:[x]});return b=>L.predictArima(f,2,{newxreg:[[3,b]]})}],
+["forecastArima xreg",L=>{const f=L.arima(y,{order:[1,0,0],xreg:[x]});return b=>L.forecastArima(f,{h:2,xreg:[[3,b]]})}],
+["qcc",L=>b=>L.qcc(cnt,{type:"p",sizes:v(()=>10),newdata:[2,b],newsizes:[10,10]})],
+["cusum ns",L=>b=>L.cusum(cnt,{type:"p",sizes:v(()=>10),newdata:[2,3],newsizes:[10,b]})],["ewma ns",L=>b=>L.ewma(cnt,{type:"p",sizes:v(()=>10),newdata:[2,3],newsizes:[10,b]})],
+["qcc ns",L=>b=>L.qcc(cnt,{type:"p",sizes:v(()=>10),newdata:[2,3],newsizes:[10,b]})],
+["cusum",L=>b=>L.cusum(y,{newdata:[2,b]})],["ewma",L=>b=>L.ewma(y,{newdata:[2,b]})],
+["predictionBand",L=>{const f=L.lm(y,x);return b=>L.predictionBandData(f,[3,b])}],
+["hermiteInterp",L=>b=>L.hermiteInterp(x,y,y,[3,b])],["backSpline",L=>{const f=L.backSpline(L.interpSpline(x,x.map(q=>q*2)));return b=>L.predictSpline(f,[8,b])}],
+["periodic",L=>{const f=L.periodicSpline([0,1,2,3,4],[0,1,0,-1,0],{period:4});return b=>L.predictSpline(f,[1.5,b])}],
+["polySpline",L=>{const f=L.polySpline(L.interpSpline(x,y));return b=>L.predictSpline(f,[3,b])}],
+["glm offset",L=>{const f=L.glm("cnt ~ x + offset(z)",d,{family:"poisson"});return b=>L.glmPredict(f,{newdata:{x:[3,3],z:[3,b]}})}],
+["rcs-like quantile p",L=>b=>L.quantile(x,[.5,b])],
+];
+for(const [k,mk] of B){const o=[N,O].map(L=>{const f=T(()=>mk(L));return f.err?["FIT "+f.err]:["",null,NaN,undefined].slice(0,3).map(b=>S(T(()=>f(b))))});
+ const same=o[0][0]==o[0][1];console.log(same?"ok  ":"DIFF",k,same?(o[0][0]??"").slice(0,120):"\n   ''   "+o[0][0]?.slice(0,250)+"\n   null "+o[0][1]?.slice(0,250),o[0][1]==o[0][2]?"":"\n   NaN "+o[0][2]?.slice(0,200),"\n        OLD null:"+(o[1][1]==o[0][1]?"same":(o[1][1]??o[1][0]).slice(0,200)))}

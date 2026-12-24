@@ -729,6 +729,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-format-results.test.ts",
       "test/guide15.test.ts",
       "test/ssize144.test.ts",
       "test/tests1443e.test.ts"

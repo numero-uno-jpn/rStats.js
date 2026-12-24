@@ -54,6 +54,112 @@
       ]
     },
     {
+      "id": "D1659",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- `predictHoltWinters`, multiplicative intervals (1.49.2): the error of the step itself has the weight 1. R gives it alpha + gamma (1 − alpha), so that its interval one step ahead is too narrow (AirPassengers: half-width 19.75 where 1.96 standard deviations of the residuals are 21.79).",
+        "ja": "- `predictHoltWinters` の乗法の区間 (1.49.2): その時点の誤差の重みは 1 です。R は alpha + gamma (1 − alpha) とするので、1 期先の区間が狭すぎます (AirPassengers で半幅 19.75。残差の標準偏差の 1.96 倍は 21.79)。"
+      },
+      "functions": [
+        "predictHoltWinters"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R090"
+      ],
+      "evidence": [
+        "experiments/fix1492/J6/01-ts.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:intervals",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1660",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast divides by the length less the parameters, so that sigma2 and the intervals shrink with the share of missing values.",
+        "ja": "- 欠測値のある `ets` (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast は系列の長さから引いた数で割るので、欠測の割合だけ sigma2 と区間が小さくなります。"
+      },
+      "functions": [
+        "ets",
+        "ses",
+        "holt",
+        "hw"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J6/01-ts.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:intervals",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0800",
       "kind": "item",
       "section": {
@@ -553,8 +659,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `rma` keeps metafor's stopping rule for REML and ML (Fisher scoring until tau2 changes by less than an absolute 1e-5, which can leave a small positive tau2 short of the maximum); the meta functions iterate to the maximum (D0829). From 1.34.1 a Fisher scoring step that would go below 0 goes to 0 where the likelihood decreases from 0 (the maximum on the boundary) and is halved otherwise (?rma.uni's step halving); before, it was clamped at 0, which could stop the iteration at 0 far from the maximum (r = 0.99 with n = 1000, sm \"COR\": tau2 0 where the maximum is 0.0275). Where R halves to a tiny positive tau2 and rStats.js stays at 0, the log-likelihood at 0 is the higher.",
-        "ja": "- `rma` は REML と ML で metafor の止め方を保ちます (tau2 の変化が絶対値で 1e-5 を下回るまでの Fisher scoring。最大の手前で小さな正の tau2 が残ることがあります)。メタ分析の関数は最大点まで反復します (D0829)。1.34.1 から、0 より下に行く Fisher scoring の一歩は、0 から尤度が下がる (最大が境界にある) なら 0 へ、そうでなければ半減します (?rma.uni の step halving)。それまでは 0 で切っていたため、最大から遠い 0 で止まることがありました (r = 0.99、n = 1000、sm \"COR\" で最大 0.0275 のところ tau2 0)。R が半減して小さな正の tau2 になり rStats.js が 0 に留まる所では、0 での対数尤度のほうが高くなっています。"
+        "en": "- `rma` stops the Fisher scoring of REML and ML as metafor, when tau2 changes by less than an absolute 1e-5, but only where the log-likelihood there is within 1e-5 of its maximum (1.49.2); otherwise (effects in small units, where 1e-5 is a large change) it goes on to the maximum, unless `control.threshold` is given; the meta functions iterate to the maximum (D0829). From 1.34.1 a Fisher scoring step that would go below 0 goes to 0 where the likelihood decreases from 0 (the maximum on the boundary) and is halved otherwise (?rma.uni's step halving); before, it was clamped at 0, which could stop the iteration at 0 far from the maximum (r = 0.99 with n = 1000, sm \"COR\": tau2 0 where the maximum is 0.0275). Where R halves to a tiny positive tau2 and rStats.js stays at 0, the log-likelihood at 0 is the higher.",
+        "ja": "- `rma` は REML と ML の Fisher scoring を metafor と同じく tau2 の変化が絶対値で 1e-5 を下回ると止めますが、それは対数尤度が最大から 1e-5 以内のときだけです (1.49.2)。そうでなければ (1e-5 が大きな変化になる小さな単位の効果)、`control.threshold` を与えない限り最大まで進みます。メタ分析の関数は最大点まで反復します (D0829)。1.34.1 から、0 より下に行く Fisher scoring の一歩は、0 から尤度が下がる (最大が境界にある) なら 0 へ、そうでなければ半減します (?rma.uni の step halving)。それまでは 0 で切っていたため、最大から遠い 0 で止まることがありました (r = 0.99、n = 1000、sm \"COR\" で最大 0.0275 のところ tau2 0)。R が半減して小さな正の tau2 になり rStats.js が 0 に留まる所では、0 での対数尤度のほうが高くなっています。"
       },
       "functions": [
         "rma"
@@ -571,13 +677,14 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "test/fuzz135-meta.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "note": "a stopping rule, not a wrong formula"
+        "date": "2026-12-24"
       },
       "notes": " Updated on 2026-12-03 (1.34.1 fuzz, experiments/check135-meta-log.md, check135-fixmeta-log.md).",
       "tags": [
@@ -585,7 +692,8 @@
         "pkg:meta",
         "pkg:metafor",
         "topic:convergence",
-        "topic:large"
+        "topic:large",
+        "topic:scale"
       ]
     },
     {
@@ -620,7 +728,9 @@
         "verdict": "suspected",
         "basis": "from the output: QE and tau2 without intercept unchanged by a shift of yi and equal to those of yi - mean(yi) (experiments/w147/w3/21-rema-shift.R)"
       },
-      "reports": [],
+      "reports": [
+        "R123"
+      ],
       "evidence": [
         "experiments/w147/w3/21-rema-shift.txt",
         "experiments/w147/w3/20-rema-outlier.txt",
@@ -638,6 +748,56 @@
         "pkg:metafor",
         "topic:degenerate",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1691",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Equal estimates in a regression through the origin** (`rma` with `intercept: false`, 1.49.2): Q_E is the residual sum of squares (1.6667 in the example); metafor gives Q_E 0, p 1 and τ² 0.",
+        "ja": "- **原点を通る回帰で推定値がすべて等しい場合** (`intercept: false` の `rma`、1.49.2): Q_E は残差平方和です (例で 1.6667)。metafor は Q_E 0、p 1、τ² 0 を返します。"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R123"
+      ],
+      "evidence": [
+        "experiments/fix1492/J10/03-metafor.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor"
       ]
     },
     {
@@ -743,6 +903,55 @@
         "pkg:base-r",
         "topic:dates-calendar",
         "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1613",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **New York closings of 2018-12-05 and 2025-01-09** (`bizdays`, 1.49.2): the exchange was closed on both days; R's forecast package counts one more trading day in December 2018 and January 2025.",
+        "ja": "- **2018-12-05 と 2025-01-09 のニューヨークの休場** (`bizdays`, 1.49.2): 取引所は両日とも休場でした。R の forecast パッケージは 2018 年 12 月と 2025 年 1 月の営業日を 1 日多く数えます。"
+      },
+      "functions": [
+        "bizdays"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C4/r2.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:dates-calendar"
       ]
     },
     {
@@ -951,6 +1160,159 @@
       ]
     },
     {
+      "id": "D1698",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`powerTransform`** (car, 1.49.2): one sample only (car also takes several variables and model formulas). lambda is at the maximum to full precision (car's optim stops up to about 1.4e-6 away), its standard error is from the exact second derivative, and `logLik` holds the constant that car's `value` leaves out. `yjPower` takes the logarithm only at lambda 0 and 2.",
+        "ja": "- **`powerTransform`** (car、1.49.2): 標本 1 つだけです (car は複数の変数やモデルの式も取る)。lambda は最大の点まで正確に求め (car の optim は最大 1.4e-6 ほど手前で止まる)、標準誤差は正確な 2 階微分から、`logLik` は car の `value` が省く定数を含みます。`yjPower` は lambda がちょうど 0 と 2 のときだけ対数を使います。"
+      },
+      "functions": [
+        "powerTransform",
+        "yjPower"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/L/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "pkg:car",
+        "topic:degenerate",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1699",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`naKalman`** (imputeTS's `na_kalman` with StructTS, 1.49.2): the treatment was found from the output of imputeTS; the values agree to the optimisers' tolerance (3e-7 in the cases compared). Seasonal (BSM) series were compared with R's StructTS only. A series whose observed values are all equal is filled with that value.",
+        "ja": "- **`naKalman`** (StructTS を使う imputeTS の `na_kalman`、1.49.2): 扱い方は imputeTS の出力から求めました。値は最適化の許容の範囲で一致します (比べた例で 3e-7)。季節のある系列 (BSM) は R の StructTS とだけ比べました。観測値がすべて等しい系列は、その値で埋めます。"
+      },
+      "functions": [
+        "naKalman"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/L/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:imputeTS",
+        "topic:convergence",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1665",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The residual degrees of freedom of `terasvirtaTest` and `whiteTest` with type \"F\"** (1.49.2): n − 2 lag − 1 − df, those of the larger regression; tseries uses n − lag − df, with which a test at 5 % rejects 11 % for 20 values.",
+        "ja": "- **type \"F\" の `terasvirtaTest` と `whiteTest` の残差の自由度** (1.49.2): 大きい方の回帰の n − 2 lag − 1 − df です。tseries は n − lag − df を使い、20 個の値では 5 % の検定が 11 % 棄却します。"
+      },
+      "functions": [
+        "terasvirtaTest",
+        "whiteTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R110"
+      ],
+      "evidence": [
+        "experiments/fix1492/J6/02-tools.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:tseries",
+        "topic:cancellation"
+      ]
+    },
+    {
       "id": "D0809",
       "kind": "item",
       "section": {
@@ -1003,56 +1365,6 @@
         "topic:intervals",
         "topic:overflow",
         "topic:scale"
-      ]
-    },
-    {
-      "id": "D1346",
-      "kind": "item",
-      "section": {
-        "en": [
-          "Time series and meta-analysis (1.20.0)",
-          "Scale"
-        ],
-        "ja": [
-          "時系列とメタ分析 (1.20.0)",
-          "尺度"
-        ]
-      },
-      "version": "1.35.1",
-      "text": {
-        "en": "- **netmeta with a missing contrast of a multi-arm study** (`netmeta`, 1.35.1): R fails inside (\"object 'allstudies' not found\"); rStats.js leaves the contrast out with netmeta's warning, as for a two-arm study.",
-        "ja": "- **多群研究の対比が欠測の netmeta** (`netmeta`, 1.35.1): R は内部で失敗します (\"object 'allstudies' not found\")。rStats.js は 2 群研究と同じく、netmeta の警告つきでその対比を除外します。"
-      },
-      "functions": [
-        "netmeta"
-      ],
-      "rFunctions": [],
-      "links": {
-        "paths": [],
-        "urls": []
-      },
-      "classification": "r-fails",
-      "classSource": "manual",
-      "bug": {
-        "verdict": "n/a",
-        "basis": ""
-      },
-      "reports": [],
-      "evidence": [
-        "experiments/fuzz1351-tests-Cnet.json"
-      ],
-      "followUp": [],
-      "review": {
-        "status": "reviewed",
-        "by": "claude",
-        "date": "2026-12-06"
-      },
-      "notes": "",
-      "tags": [
-        "area:meta-analysis",
-        "pkg:netmeta",
-        "topic:missing",
-        "topic:output"
       ]
     },
     {
@@ -1406,6 +1718,210 @@
         "area:time-series",
         "pkg:base-r",
         "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1661",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **The likelihood of a differenced model** (`arima`, `forecastArima`, `autoArima`, 1.49.2): R gives the past levels a normal prior of variance 1e6 about 0. Its log-likelihood, sigma2, slopes and standard errors therefore depend on the level of the series and on the origin of a regressor, d = 2 with D = 1 (and D = 2) holds the term of one past level too many (−86.878 for −82.969), an observation after a long gap can leave the likelihood, and forecastArima's sigma2 grows with the level. rStats.js returns R's numbers where the prior changes the log-likelihood by at most 0.01 and sigma2 by at most 1 %, and beyond that the likelihood of the differences, which does not depend on the level. With `kappa` given: R's. A season never observed is forecast at the level of the first observation (R's prior mean is 0).",
+        "ja": "- **階差をとるモデルの尤度** (`arima`・`forecastArima`・`autoArima`、1.49.2): R は過去の水準に平均 0、分散 1e6 の正規の事前分布を置きます。そのため対数尤度・sigma2・傾き・標準誤差が系列の水準や説明変数の原点によって変わり、d = 2 で D = 1 のとき (と D = 2) は過去の水準 1 つ分の項が余分に入り (−82.969 のところ −86.878)、長い欠測の後の観測が尤度から抜けることがあり、forecastArima の sigma2 は水準とともに大きくなります。rStats.js は、事前分布の影響が対数尤度で 0.01 以下、sigma2 で 1 % 以下なら R の値を返し、それを超えると水準によらない階差の尤度を使います。`kappa` を与えたときは R のとおりです。一度も観測されない季節の予測は、最初の観測の水準に置きます (R の事前分布の平均は 0)。"
+      },
+      "functions": [
+        "arima",
+        "forecastArima",
+        "autoArima",
+        "kappa"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/P10/results.txt",
+        "experiments/fix1492/Q1/02-arima.txt",
+        "experiments/fix1492/Q6/01-checks.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "area:time-series",
+        "pkg:forecast"
+      ]
+    },
+    {
+      "id": "D1662",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **A search that ends beside a unit root** (`arima` with d + D of 1 or more and method \"ML\", 1.49.2): R can stop at an AR root of 1 (ar1 1 with a standard error of 1e-13; its log-likelihood there, −89.656, leaves out the first value) where its own \"CSS-ML\" finds the maximum (0.97489, −90.817); rStats.js gives the latter for both, and a warning where the maximum itself lies beside a unit root. Two maxima: the higher one found.",
+        "ja": "- **単位根のそばで終わる探索** (d + D が 1 以上で method \"ML\" の `arima`、1.49.2): R は AR の根が 1 の所で止まることがあります (ar1 1、標準誤差 1e-13。そこでの対数尤度 −89.656 は最初の値を除いたもの)。R 自身の \"CSS-ML\" は最大 (0.97489、−90.817) を見つけます。rStats.js はどちらの方法でも後者を返し、最大そのものが単位根のそばにあるときは警告します。極大が 2 つあれば、見つけた中で高い方です。"
+      },
+      "functions": [
+        "arima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/Q6/01-checks.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1663",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Collinear regressors, and \"CSS\" with missing values** (`arima`, 1.49.2): regressors that are collinear (for \"CSS\", in the differences it uses) are an error that names them; R returns NaN or meaningless standard errors. In a seasonal AR part with method \"CSS\" every pair of values one season apart counts; R leaves out a pair if a value between the two is missing (sar1 1.17614 for 1.16837).",
+        "ja": "- **共線の説明変数と、欠測値のある \"CSS\"** (`arima`、1.49.2): 共線の説明変数 (\"CSS\" では、それが使う階差の中で) は、名前を挙げてエラーにします。R は NaN か意味のない標準誤差を返します。method \"CSS\" の季節の AR では、1 季節離れた値の対をすべて使います。R は間の値が欠測だとその対を除きます (sar1 は 1.16837 のところ 1.17614)。"
+      },
+      "functions": [
+        "arima",
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J6/01-ts.txt",
+        "experiments/fix1492/Q6/01-checks.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:missing",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1664",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`thetaf` of a seasonal series with values at or below 0** (1.49.2): the seasonal adjustment is additive, with a warning; forecast divides by multiplicative factors, which can give forecasts of any size or a lower limit above the upper one.",
+        "ja": "- **0 以下の値のある季節の系列の `thetaf`** (1.49.2): 季節調整を加法にし、警告します。forecast は乗法の係数で割るので、予測がどんな大きさにもなりえ、下限が上限を超えることもあります。"
+      },
+      "functions": [
+        "thetaf"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J6/01-ts.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:output"
       ]
     },
     {
@@ -2390,6 +2906,115 @@
       }
     },
     {
+      "id": "D1618",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Stricter input in the meta-analysis functions** (1.49.2): `netrank`'s `smallValues` takes only \"desirable\" and \"undesirable\" (netmeta also takes abbreviations, other case and \"good\"/\"bad\"); `pairwise` with events above n is an error (netmeta: NA); `metainf` and `metacum` of a `metapropGlmm` fit refuse `methodTau` and `methodTauCi`.",
+        "ja": "- **メタ分析の関数のより厳しい入力** (1.49.2): `netrank` の `smallValues` は \"desirable\" と \"undesirable\" だけです (netmeta は省略形、大文字小文字の違い、\"good\"・\"bad\" も受け付ける)。イベント数が n を超える `pairwise` はエラーです (netmeta は NA)。`metapropGlmm` の当てはめの `metainf`・`metacum` は `methodTau` と `methodTauCi` を受け付けません。"
+      },
+      "functions": [
+        "metacum",
+        "metainf",
+        "metapropGlmm",
+        "netrank",
+        "pairwise"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/D/01-r.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:netmeta",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1690",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`newmods` for a model that dropped or moved columns** (`predictRma`, `predictRmaMv`, 1.49.2): a row may have a value for every moderator given, matched to the columns the model kept, or for the kept ones only; one that does not agree with the redundancy is an error. metafor takes such a row as the model's columns, the first as the intercept (1.906 for 0.963). A missing value in `newmods` is a missing prediction.",
+        "ja": "- **列を落とした・動かしたモデルの `newmods`** (`predictRma`・`predictRmaMv`、1.49.2): 行には、渡した調整変数すべての値 (残った列に対応づける) か、残ったものだけの値を書けます。冗長性と合わない行はエラーです。metafor はそのような行をモデルの列とみなし、最初の値を切片にします (0.963 のところ 1.906)。`newmods` の欠測値は欠測の予測になります。"
+      },
+      "functions": [
+        "predictRma",
+        "predictRmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R123"
+      ],
+      "evidence": [
+        "experiments/fix1492/J10/03-metafor.txt",
+        "experiments/fix1492/P6/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:missing",
+        "topic:r-version",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D1566",
       "kind": "item",
       "section": {
@@ -3157,6 +3782,114 @@
         "area:time-series",
         "pkg:base-r",
         "topic:interface"
+      ]
+    },
+    {
+      "id": "D1614",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Frequencies and lags that are not whole numbers** (`snaive`, `rwf`, `stl`, `mstl`, `decompose`, `hw`, 1.49.2): errors; R's `snaive` warns \"'k' is not an integer\" and returns values or NA.",
+        "ja": "- **整数でない頻度やラグ** (`snaive`、`rwf`、`stl`、`mstl`、`decompose`、`hw`, 1.49.2): エラーです。R の `snaive` は \"'k' is not an integer\" と警告して値か NA を返します。"
+      },
+      "functions": [
+        "decompose",
+        "hw",
+        "mstl",
+        "rwf",
+        "snaive",
+        "stl"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/C4/r3.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1630",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Forecast horizons** (`predictArima`, `predictAr`, `predictHoltWinters`, `kalmanForecast`, 1.49.2): a number of steps that is not a whole number (at least 1; at least 0 for `predictAr` and `kalmanForecast`) is an error. R's `predict` methods of `arima`, `ar` and `HoltWinters` stop for 0 and negative numbers and take 1.5 as 1. The functions of the forecast package, `tsCV` and the simulation counts drop a fraction, as R does.",
+        "ja": "- **予測の先の数** (`predictArima`・`predictAr`・`predictHoltWinters`・`kalmanForecast`、1.49.2): 整数でない数はエラーです (1 以上、`predictAr` と `kalmanForecast` は 0 以上)。R の `arima`・`ar`・`HoltWinters` の `predict` は 0 と負の数では停止し、1.5 は 1 とします。forecast パッケージの関数、`tsCV`、模擬の回数は R と同じく端数を切り捨てます。"
+      },
+      "functions": [
+        "kalmanForecast",
+        "predictAr",
+        "predictArima",
+        "predictHoltWinters",
+        "tsCV"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/I/horizon.R",
+        "experiments/fix1492/I/horizon.out"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-23"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:random",
+        "topic:validation"
       ]
     },
     {

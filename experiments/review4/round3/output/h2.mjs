@@ -1,0 +1,35 @@
+import {L,N,O,M,js,t,u,z,short,seed} from "./common.mjs";
+const n=200;const x=Array.from({length:n},()=>5+z()),zz=x.map(()=>2+z()),h=x.map(()=>1.5+.2*u()),w=x.map((_,i)=>h[i]**2*(20+z())),w0=x.map((_,i)=>h[i]**2*(20+z())),a=x.map(()=>1+u()),b=x.map(()=>2+u()),of=x.map(()=>u());
+const Y=x.map((v,i)=>.5*(v-zz[i])+.3*(v-zz[i])*zz[i]+.4*w[i]/h[i]**2*(1+zz[i])+a[i]*b[i]+z()*.3);const d={x,z:zz,h,w,w0,a,b,of,Y};
+// truth: slope = dY/dpred by moving one free column so that only pred moves by eps, moderator held at mean-sd, mean, mean+sd
+const run=(F,pred,modx)=>{const r={};for(const[k,m]of Object.entries(L)){r[k]=t(()=>{const f=m.lm(F,d);const s=m.simSlopes(f,d,{pred,modx});const jn=m.johnsonNeyman(f,d,{pred,modx});return js(s.estimate.map(v=>+v.toFixed(4)))+" jn "+js(jn.bounds.map(v=>+v.toFixed(3)))});}
+ const f=N.lm(F,d),c=Object.fromEntries(f.coefNames.map((v,i)=>[v,+f.coefficients[i].toFixed(4)]));console.log("\n"+F,"| pred",pred,"| modx",modx,"\n  coef",js(c));for(const k of["new","mid","old"])console.log("  ",k,short(r[k],200))};
+const P="I(x - z)";
+run(`Y ~ ${P} + z + ${P}:z`,P,"z");
+run(`Y ~ ${P} * z + x`,P,"z");
+run(`Y ~ ${P} * z + x:h`,P,"z");
+run(`Y ~ ${P} * z + z:h + I(z^2)`,P,"z");
+run(`Y ~ ${P} * z + I(x * h)`,P,"z");
+const B="I(w/h^2)";
+run(`Y ~ ${B} * z + I(w0/h^2)`,B,"z");
+run(`Y ~ ${B} * z + I(w0/h^2) + h + w0`,B,"z");
+run(`Y ~ ${B} * z + w`,B,"z");
+run(`Y ~ ${B} * z + w + h`,B,"z");
+run(`Y ~ ${B} * z + offset(h)`,B,"z");
+run(`Y ~ ${B} * z + offset(w)`,B,"z");
+run(`Y ~ ${B} * z + offset(w + h)`,B,"z");
+run(`Y ~ ${B} * z + h + offset(w)`,B,"z");
+run(`Y ~ ${B} * h`,B,"h");
+run(`Y ~ ${B} * h + I(w0/h^2)`,B,"h");
+run(`Y ~ ${B} * h + I(w0/h^2) + w`,B,"h");
+run(`Y ~ I(a*b) * z + a:z`,"I(a*b)","z");
+run(`Y ~ I(a*b) * z + a + b`,"I(a*b)","z");
+run(`Y ~ I(a*b) * a`,"I(a*b)","a");
+run(`Y ~ I(a*b) * a + b`,"I(a*b)","a");
+run(`Y ~ I(z*2) * z`,"I(z * 2)","z");
+run(`Y ~ I(x - z) * z + I(x - z):I(z^2)`,P,"z");
+run(`Y ~ I(x - z) + z + x:z`,P,"z");
+run(`Y ~ I(x - z) + z + I((x - z) * z)`,P,"z");
+run(`Y ~ I(x - z) * z + poly(z, 2)`,P,"z");
+run(`Y ~ I(x - z) * z`,"z",P);
+run(`Y ~ I(x - z) * z`,"x","z");

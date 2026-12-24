@@ -477,6 +477,8 @@
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
       "test/emmeans123edge.test.ts",
+      "test/fix1492-dist-mvt.test.ts",
+      "test/fix1492-review-dist.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/mvt.test.ts",
       "test/nan1445.test.ts",

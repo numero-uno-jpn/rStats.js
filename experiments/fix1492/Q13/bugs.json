@@ -1,0 +1,10 @@
+[
+ {"item": "O1", "severity": "high", "area": "htest", "en": "mcreg, methodBootstrapCi \"BCa\": on data in whole numbers many resamples equal the estimate, none counted as below it, and the interval could leave the estimate out (0.8452 to 0.8541 for the slope 1); 79 of the intervals of a simulation in 1.49.1, 0 now"},
+ {"item": "O1", "severity": "low", "area": "causal", "en": "mediate, bootCiType \"bca\": NaN limits where all draws are equal"},
+ {"item": "O2", "severity": "high", "area": "causal", "en": "sobelTest, mediationMonteCarlo, moderatedMediation: with a mediator such as I(M - pre) the answer or the refusal depended on how the other terms were written (M:G without G passed with one coefficient of three)"},
+ {"item": "O3", "severity": "medium", "area": "internal", "en": "new Set([a, b]).forEach(tTest) tested a against itself without an error"},
+ {"item": "O4", "severity": "medium", "area": "htest", "en": "powerPropTest: a proportion in [0, 1] was not found in some calls, and an error was thrown"},
+ {"item": "O5", "severity": "low", "area": "htest", "en": "powerPropTest: no warning for an answer on the other side of the known proportion"},
+ {"item": "O6", "severity": "medium", "area": "causal", "en": "moderatedMediation, method \"monteCarlo\": M * W with I(C - M) in the outcome model gave the coefficient of M alone (0.8102, 1.2702 for 0.9712, 1.4929) in 1.49.1"},
+ {"item": "O7", "severity": "high", "area": "causal", "en": "simSlopes, johnsonNeyman: with aliased terms the slope depended on their order (I(x - c) * z + x: -0.0006 for 0.4974; the other order was an error)"}
+]

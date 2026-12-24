@@ -1,0 +1,8 @@
+- sobelTest, mediationMonteCarlo, moderatedMediation: with a mediator or treatment written as a call of several columns (I(w/h^2), I(M - base)), a covariate that shared one column (I(w0/h^2), log(base)*g) gave an error; it is taken as a covariate (1.49.2 in development; 1.49.1 was right).
+- powerPropTest: with p2 (or p1) unknown and small proportions, the answer could lie on the wrong side of the given proportion (p2 = 2.9e-6 for p1 = 1e-5) although a root exists in [p1, 1]; it is that root now (p2 = 2.09e-5). Before 1.49.2: p2 = p1 with power 0.025.
+- ckmeans: over a range of k, a cluster of equal values beginning with a value of weight 0 got a variance of 1e-33 (BIC 200 for 0.7), and too many clusters were chosen; equal values of which one weighs 0 fell in different clusters by the order of the rows.
+- sammon: a table { values, rows, cols } symmetric up to rounding was refused ("must be finite and symmetric"); it is read as the matrix is.
+- simSlopes, johnsonNeyman: a predictor like I(x - z) with the moderator z, or I(w/h^2) beside I(w0/h^2), gave "no single slope"; it returns the slope in that column.
+- frdAllPairsConoverTest, frdManyOneNemenyiTest: as callbacks of (value, key, object) or Map.forEach they were errors; they give the result of one argument.
+- Every function with options second: any number followed by any array passed (pnorm(1, 5, [1, 2]) gave pnorm(1)); it is an error unless array[number] is the first argument.
+- pf, qf: with df1 >= 1e19 and df2 >= 1e12, pf had errors of 1e-7 (df2 = 1e20) to 100 % (1e300), and qf(0.5, 1e30, 1e25) was 1.0000000000054574 (pf 1); both are right to 1e-10 or the resolution of the doubles.

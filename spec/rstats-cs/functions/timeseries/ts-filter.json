@@ -76,7 +76,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"convolution\" | \"recursive\"",
-                "default": "convolution",
                 "description": "Filtering method: finite convolution or recursive filtering.",
                 "acceptedValues": [
                   "convolution",
@@ -89,7 +88,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

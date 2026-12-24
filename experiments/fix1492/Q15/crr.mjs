@@ -1,0 +1,2 @@
+import {makeCase} from '../../../../../../../rstats-fuzz/src/cases.mjs';const R=await import(process.argv[2]);
+for(const [seed,o,u] of [[509,0,1],[509,1e5,1],[509,2e5,1e-3]]){const d=makeCase('coxph',seed).frames.d;const x=d.x1.map(v=>(v-1e5+o)*u);const cause=d.status.map((s,i)=>s?(i%4?1:2):0),X=x.map((v,i)=>[v,+(d.g[i]==='drug2'),+(d.g[i]==='placebo')]);const m=R.crr(d.time,cause,X);const p=R.predictCrr(m,[X[0],X[32],X[5]]);console.log(m.coef??m.coefficients,Object.keys(p),JSON.stringify((p.cif??p.curves??p).slice?.(0,3)??p).slice(0,400))}

@@ -462,6 +462,7 @@
       "Each row of newx must have as many entries as the columns used to fit the model, and all entries must be finite.",
       "type = \"class\" is accepted only for binomial and multinomial fits; other families throw.",
       "The offset must have one entry per row of newx.",
+      "A fit made with a nonzero offset needs the offset of the rows of newx: without it a RangeError is thrown.",
       "For a multinomial fit, the validation throws when any offset entry is nonzero, so offsets must be class-specific rather than a single vector.",
       "Every value of s must be positive and finite; no default value for s is stated in the validation lines."
     ],
@@ -1022,6 +1023,9 @@
     "tsdoc": {
       "category": [
         "Regression"
+      ],
+      "throws": [
+        "RangeError when the fit used a nonzero offset and `offset` is not given for the rows of `newx` (R's\n`newoffset`)."
       ]
     },
     "provenance": {
@@ -1032,6 +1036,11 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review-models.test.ts",
+      "test/fix1492-review3-glmnet.test.ts",
       "test/glmnet.test.ts",
       "test/regression18-oracle-all.test.ts"
     ],

@@ -148,7 +148,7 @@
     ]
   },
   "semantics": {
-    "summary": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,\nthe center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc\nputs NA into them) and ends a run.\n\nEquivalent to `qcc::shewhart.rules()` in R.",
+    "summary": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,\nthe center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc\nputs NA into them) and ends a run, as does a statistic on the center, also up to rounding (qcc: exactly).\n\nEquivalent to `qcc::shewhart.rules()` in R.",
     "details": [
       "The center may be one value for all statistics or one value per statistic; the control limits are given as lcl and ucl arrays, one value per statistic.",
       "Points above the upper limit or the center are listed first, then points below the lower limit or the center, each in time order.",
@@ -496,6 +496,8 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
+      "test/fix1492-desc-qcc.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/fuzz1351-descriptive-qcc.test.ts",
       "test/helpers134.test.ts"
     ],

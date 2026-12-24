@@ -1,0 +1,9 @@
+import{N,O,U,G,T,f6,seed}from'./h.mjs';
+seed(6);const mk=(n)=>{let l=0;return Array.from({length:n},(_,t)=>{l+=.3*G()+.1;return +(l+5*Math.sin(t*Math.PI/6)+G()).toFixed(2)})};
+const y=mk(60);const o={order:[0,1,1],seasonal:[0,1,1],frequency:12};
+for(const miss of[[],[5,17,29,41,53],[8,20,32,44,56],[3,14,26,37,49]])for(const L of[0,2000,45000]){const z=y.map((v,i)=>miss.includes(i)?NaN:v+L);const r=[N,O].map(Q=>{const f=T(()=>Q.forecastArima(z,o));if(f.err)return f.err;const c=Q.forecastFromArima(f,{h:1});const a=T(()=>Q.arima(z,{order:o.order,seasonal:{order:o.seasonal,period:12}}));return f6([f.sigma2,f.loglik,c.mean[0]-L,c.upper[0][1]-c.lower[0][1],a.loglik,a.sigma2])});console.log(miss.join(),L,'new',r[0],'old',r[1])}
+// random 8 % missing: sigma2 at +45000 / at 0; and arima with xreg failing
+let tot=0,bad=0,lbad=0,xt=0,xb=0,xbo=0,worst=0,ex;const lim=Date.now()+30000;while(Date.now()<lim){const n=48;const w=mk(n).map(v=>U()<.08?NaN:v);const q=w.map((_,t)=>t*t/100),x=w.map(()=>+G().toFixed(2));const o={order:[1,0,0],seasonal:{order:[0,1,0],period:12}};
+ const a=T(()=>N.forecastArima(w,{...o,seasonal:[0,1,0],frequency:12})),b=T(()=>N.forecastArima(w.map(v=>v+45000),{...o,seasonal:[0,1,0],frequency:12}));if(!a.err&&!b.err){tot++;if(Math.abs(b.sigma2/a.sigma2-1)>.2)bad++;worst=Math.max(worst,b.sigma2/a.sigma2)}
+ const f=T(()=>N.arima(w,{...o,xreg:[x]})),f2=T(()=>N.arima(w,{...o,xreg:[q,x]})),g2=T(()=>O.arima(w,{...o,xreg:[q,x]}));if(!f.err&&!f2.err){xt++;if(f.loglik-f2.loglik>.01||f2.varCoef.some((r,i)=>!(r[i]>0))){xb++;ex??=JSON.stringify({w:w.map(v=>Number.isNaN(v)?null:v),x,c:f6(f2.coef),ll:[f.loglik,f2.loglik],warn:f2.warnings,oll:g2.loglik})}if(f.loglik-g2.loglik>.01||g2.varCoef.some((r,i)=>!(r[i]>0)))xbo++}else console.log(f.err,f2.err)}
+console.log({tot,bad,worst,xt,xb,xbo});console.log(ex)

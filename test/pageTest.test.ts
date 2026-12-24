@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { pageTest } from "../src/htest/rankTests.js";
 import { readFileSync } from "node:fs";
+import { pnorm } from "../src/distributions/normal.js";
 
 const m1 = [
   [3.4, 4.1, 4.8, 5.0],
@@ -75,7 +76,9 @@ describe("pageTest", () => {
     const cases = [
       ["two.sided", 3.48568501158668, 0.000490878644840285],
       ["greater", 3.48568501158668, 0.000245439322420142],
-      ["less", 3.48568501158668, 0.99975456067758],
+      // R gives z 3.48568501158668, p 0.99975456067758 for "less": it subtracts the continuity correction of
+      // "greater" (recorded difference, 1.49.2): here (L - E + 0.5) / sd with L = 148, E = 125
+      ["less", 23.5 / Math.sqrt((5 * 4 ** 2 * 3 * 5 ** 2) / 144), pnorm(23.5 / Math.sqrt((5 * 4 ** 2 * 3 * 5 ** 2) / 144))],
     ] as const;
     for (const [alternative, statistic, pValue] of cases) {
       const r = pageTest(m1, { alternative });
@@ -104,8 +107,15 @@ describe("pageTest", () => {
           if (actual.statisticName !== fixture.statisticNames) mismatches.push(`${key + suffix}.statisticName`);
           if (actual.alternative !== fixture.alternative) mismatches.push(`${key + suffix}.alternative`);
           const statistic = typeof actual.statistic === "number" ? actual.statistic : actual.statistic[0]!;
-          if (!close(statistic, fixture.statistic)) mismatches.push(`${key + suffix}.statistic`);
-          if (!close(actual.pValue, fixture["p.value"])) mismatches.push(`${key + suffix}.p.value`);
+          // recorded difference (1.49.2): PMCMRplus's two-sided z is (L - E - 0.5) / sd also for L <= E
+          let z = Number(fixture.statistic), p = Number(fixture["p.value"]);
+          if (suffix === "" && z < 0) {
+            const sd = Math.sqrt((n * k ** 2 * (k - 1) * (k + 1) ** 2) / 144);
+            z = Math.min(0, z + 1 / sd);
+            p = 2 * pnorm(z);
+          }
+          if (!close(statistic, z)) mismatches.push(`${key + suffix}.statistic`);
+          if (!close(actual.pValue, p)) mismatches.push(`${key + suffix}.p.value`);
           const estimate = typeof actual.estimate === "number" ? actual.estimate : actual.estimate?.[0] ?? NaN;
           if (!close(estimate, fixture.estimate)) mismatches.push(`${key + suffix}.estimate`);
         }
@@ -138,11 +148,12 @@ describe("pageTest", () => {
     expect(vector.statistic).toBeCloseTo(3.48568501158668, 12);
     const reversed = pageTest(m1.map((row) => row.slice().reverse()));
     expect(reversed.estimate).toBe(102);
-    expect(reversed.statistic).toBeCloseTo(-3.64060434543497, 12);
+    // R: -3.64060434543497 (L below E with the correction of "greater"); two-sided the mirror of the above (1.49.2)
+    expect(reversed.statistic).toBeCloseTo(-3.48568501158668, 12);
     const reverseGroups = ["d", "c", "b", "a"].flatMap((g) => Array(5).fill(g));
     const factor = pageTest(x, reverseGroups, blocks);
     expect(factor.estimate).toBe(102);
-    expect(factor.statistic).toBeCloseTo(-3.64060434543497, 12);
+    expect(factor.statistic).toBeCloseTo(-3.48568501158668, 12);
   });
 
   it("ranks a missing value after the observed values of its block, as PMCMRplus (1.47.0, D0678); infinite data are an error", () => {

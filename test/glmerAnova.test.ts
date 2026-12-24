@@ -265,7 +265,7 @@ describe("glmerAnova", () => {
 
     it("one fit: no option; several: refit and names, R's model names not supported", () => {
       expect(() => glmerAnova(full, { type: "I" } as never)).toThrow(RangeError);
-      expect(() => glmerAnova(full, null as never)).toThrow(TypeError);
+      expect(glmerAnova(full, null as never)).toEqual(glmerAnova(full)); // 1.49.2: null is no options
       expect(glmerAnova(full, {}).terms).toEqual(["period"]);
       expect(() => glmerAnova([full, small], { modelNames: ["a", "b"] } as never)).toThrow(new Error("glmerAnova: argument 'modelNames' is not supported"));
       expect(() => glmerAnova([full, small], { "model.names": ["a", "b"] } as never)).toThrow(new Error("glmerAnova: argument 'model.names' is not supported"));

@@ -1,0 +1,17 @@
+import {N,O,t,both} from './h.mjs';
+const x=[5.1,4.8,6.2,5.9,5.5,6.8,4.9,5.3], y=[5.0,5.2,6.1,5.5,5.7,6.1,5.2,5.6];
+const f=(name,g,ro={},fo={})=>{both(name+' F',L=>L.format(g(L),fo)); both(name+' R',L=>L.report(g(L),ro));};
+f('tost',L=>L.tost(x,y,{epsilon:1}));
+f('tost a.025',L=>L.tost(x,y,{epsilon:1,confLevel:.975}));
+f('tost paired',L=>L.tost(x,y,{epsilon:1,paired:true}));
+console.log(JSON.stringify(N.tost(x,y,{epsilon:1})));
+f('poisson',L=>L.poissonTest(10,{T:20,alternative:'less'}));
+const T=[5,8,12,12,20,3,7,15,9,11,2,6],S=[1,0,1,1,0,1,1,1,0,1,1,1],g=[1,1,1,1,1,1,2,2,2,2,2,2],X=[1,2,1,3,2,5,4,2,1,2,6,3].map((v,i)=>[v,i%2]);
+for(const m of ['breslow','efron','exact']) f('cox arr '+m,L=>L.coxph(T,S,X,{method:m}));
+f('cox arr ties',L=>L.coxph(T,S,X,{ties:'breslow'}));
+f('clogit',L=>L.clogit([1,0,0,1,0,0,1,0,0,0,1,0],[[1],[2],[0],[3],[2],[4],[2],[1],[1],[3],[1],[0]],[1,1,1,2,2,2,3,3,3,4,4,4]));
+f('cox form',L=>L.coxph('Surv(T,S)~a+g',{data:{T,S,a:X.map(r=>r[0]),g:g.map(v=>'g'+v)},ties:'breslow'}));
+f('cox robust',L=>L.coxph('Surv(T,S)~a+cluster(g)',{data:{T,S,a:X.map(r=>r[0]),g:T.map((_,i)=>i>>1)}}));
+f('survdiff rho',L=>L.survdiff(T,S,g,{rho:1}));
+f('survdiff',L=>L.survdiff(T,S,g));
+f('survdiff form',L=>L.survdiff('Surv(T,S)~g',{T,S,g},{rho:.5}));

@@ -1,0 +1,23 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';import{u,z,seed,rel}from'./util.mjs';
+seed(+process.argv[2]||1);const T0=Date.now();const W={};let n=0;const errs={};
+const put=(nm,k,a,b,info)=>{const d=[].concat(a).map((x,i)=>{const y=[].concat(b)[i];return Object.is(x,y)||(Number.isNaN(x)&&Number.isNaN(y))?0:rel(x,y)});let m=Math.max(...d.map(v=>Number.isNaN(v)?9:v));const K=nm+' '+k;if(!(W[K]?.m>=m))W[K]={m,a,b,info}};
+const cf=f=>f.beta.rows?f.beta.rows.map(r=>r[0]):f.beta;
+while(Date.now()-T0<45000){n++;const deg=2+Math.floor(u()*3),k=deg+4+Math.floor(u()*10),T=[2010,1995,45000,2000][Math.floor(u()*4)],span=[10,30,60][Math.floor(u()*3)];const x=Array.from({length:k},()=>Math.round((u()-.5)*span));if(new Set(x).size<deg+2)continue;
+const g=x.map(()=>+(u()<.5));const extra=u()<.4&&new Set(g).size===2;const v=x.map(()=>+(10**(.6*z()-1)).toPrecision(3)),y=x.map((a,i)=>+(.01*a+Math.sqrt(v[i])*z()+.3*z()).toFixed(3));
+const pw=(a,q)=>[...Array.from({length:deg},(_,d)=>a**(d+1)),...(extra?[q]:[])];const Xc=x.map((a,i)=>pw(a,g[i])),Xy=x.map((a,i)=>pw(a+T,g[i]));const hi=deg-1;
+const method=['REML','ML','DL','EE','PM'][Math.floor(u()*5)],test=['z','knha','t'][Math.floor(u()*3)],wt=u()<.3&&method!=='EE'?x.map(()=>1+Math.round(3*u())):undefined;const nx=[[0,0],[7,1],[-3,1]];
+const o={method,test,...(wt?{weights:wt}:{})},info={deg,k,T,span,o:{method,test,wt},x,y,v,extra,g};
+for(const[nm,L]of[['new',N],['old',O]]){let a,b;try{b=L.rma(y,v,{...o,mods:Xc})}catch{continue}try{a=L.rma(y,v,{...o,mods:Xy})}catch(e){errs[nm+e.message.slice(0,60)]=(errs[nm+e.message.slice(0,60)]||0)+1;continue}
+if(a.warnings.length){errs[nm+' warn '+a.warnings[0]]=(errs[nm+' warn '+a.warnings[0]]||0)+1;continue}
+put(nm,'tau2',a.tau2+1e-3,b.tau2+1e-3,info);put(nm,'beta hi',cf(a)[deg],cf(b)[deg],info);put(nm,'se hi',a.se[deg],b.se[deg],info);if(extra)put(nm,'se g',a.se[deg+1],b.se[deg+1],info);put(nm,'QM',a.QM,b.QM,info);put(nm,'QE',a.QE,b.QE,info);put(nm,'I2',a.I2+1,b.I2+1,info);put(nm,'se.tau2',a['se.tau2'],b['se.tau2'],info);
+const pa=L.predictRma(a,{newmods:nx.map(([q,h])=>pw(q+T,h))}),pb=L.predictRma(b,{newmods:nx.map(([q,h])=>pw(q,h))});put(nm,'pred',(pa.pred.pred??pa.pred).map(t=>t+3),(pb.pred.pred??pb.pred).map(t=>t+3),info);put(nm,'pred.se',pa.se,pb.se,info);
+if(method!=='EE'){for(const type of['QP','PL']){try{const ca=L.confintRma(a,{type}),cb=L.confintRma(b,{type});put(nm,'ci '+type,[ca.random.rows[0]['ci.lb']+1e-3,ca.random.rows[0]['ci.ub']+1e-3],[cb.random.rows[0]['ci.lb']+1e-3,cb.random.rows[0]['ci.ub']+1e-3],info)}catch(e){errs[e.message.slice(0,50)]=1}}}
+try{const ra=L.robustRma(a,g.map((_,i)=>i%Math.max(deg+3,6))),rb=L.robustRma(b,g.map((_,i)=>i%Math.max(deg+3,6)));put(nm,'rob se',ra.se[deg],rb.se[deg],info);put(nm,'rob QM',ra.QM,rb.QM,info)}catch(e){errs[nm+' rob '+e.message.slice(0,50)]=1}
+if(['REML','ML'].includes(method)&&nm==='new'){const D={random:'~ 1 | id',data:{id:x.map((_,i)=>i)},method,test:test==='t'?'t':'z'};let A,B;try{B=L.rmaMv(y,v,{...D,mods:Xc});A=L.rmaMv(y,v,{...D,mods:Xy});}catch(e){errs[nm+' mv '+e.message.slice(0,50)]=1;continue}
+put(nm,'mv s2',A.sigma2[0]+1e-3,B.sigma2[0]+1e-3,info);put(nm,'mv se',A.se[deg],B.se[deg],info);put(nm,'mv QM',A.QM,B.QM,info);put(nm,'mv QE',A.QE,B.QE,info);put(nm,'mv ll',A['fit.stats'][method].ll,B['fit.stats'][method].ll,info);
+const qa=L.predictRmaMv(A,{newmods:nx.map(([q,h])=>pw(q+T,h))}),qb=L.predictRmaMv(B,{newmods:nx.map(([q,h])=>pw(q,h))});put(nm,'mv pred',qa.pred.map(t=>t+3),qb.pred.map(t=>t+3),info);put(nm,'mv pred.se',qa.se,qb.se,info);
+const cl=x.map((_,i)=>i%Math.max(deg+3,6));for(const cs of[false,true])try{const RA=L.robustRma(A,cl,{clubSandwich:cs}),RB=L.robustRma(B,cl,{clubSandwich:cs});put(nm,'mv rob se'+cs,RA.se[deg],RB.se[deg],info);put(nm,'mv rob QM'+cs,RA.QM,RB.QM,info);
+const s1=L.predictRmaMv(A,{newmods:nx.map(([q,h])=>pw(q+T,h)),robust:RA}),s2=L.predictRmaMv(B,{newmods:nx.map(([q,h])=>pw(q,h)),robust:RB});put(nm,'mv rob pred.se'+cs,s1.se,s2.se,info);put(nm,'mv rob ci'+cs,s1['ci.lb'].map(t=>t+9),s2['ci.lb'].map(t=>t+9),info)}catch(e){errs[nm+' mvrob '+e.message.slice(0,90)]=1}
+if(u()<.3){const btt=[deg+1];const A1=L.rmaMv(y,v,{...D,mods:Xy,btt}),B1=L.rmaMv(y,v,{...D,mods:Xc,btt});put(nm,'mv QM btt',A1.QM,B1.QM,info);const c1=L.confintRmaMv(A1).random[0],c2=L.confintRmaMv(B1).random[0];put(nm,'mv ci',[c1['ci.lb']+1e-3,c1['ci.ub']+1e-3],[c2['ci.lb']+1e-3,c2['ci.ub']+1e-3],info)}
+}}}
+console.log(n,errs);for(const k of Object.keys(W).sort())console.log(k,W[k].m.toExponential(2),W[k].m>1e-5&&k.startsWith('new')?JSON.stringify(W[k]).slice(0,600):'');

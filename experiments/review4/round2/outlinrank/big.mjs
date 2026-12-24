@@ -1,0 +1,17 @@
+import {L,rng,norm,S} from "./h.mjs";
+const n=200000;const r=rng(1);const x=[],y=[],g=[],s=[],b=[],c=[],p=[],t=[],w=[];
+for(let i=0;i<n;i++){const u=+norm(r).toFixed(2);x.push(u);y.push(+(u*.5+norm(r)).toFixed(2));g.push(i%3+1);s.push(["a","b","c"][(i*7+(i>>3))%3]);b.push(i%2===0);c.push(Math.floor(r()*5));p.push(.05+.9*r());t.push(+(r()*20).toFixed(1)+.1);w.push(1+i%2)}
+const d={x,y,g,s,b,c,p,t,w};const p2=Array.from({length:n},(_,i)=>[y[i],x[i]]);
+const T={
+ lm:m=>{const f=m.lm("y~x*s",d);T.f=f;return f.coefficients}, predict:m=>m.predict(T.f,{x,s}).fit.length, anova:m=>m.anova(T.f).table.length, Anova:m=>m.Anova(T.f).table.length,emm:m=>m.emmSummary(m.emmeans(T.f,"s")).data.emmean, emt:m=>m.emmSummary(m.emtrends(T.f,"s",{var:"x"})).data,
+ confint:m=>S(m.confint(T.f)),resid:m=>S(m.rstandard?.(T.f)),cooks:m=>S(m.cooksDistance?.(T.f)),influence:m=>S(m.influence?.(T.f)),vif:m=>m.vif?.(m.lm("y~x+c",d)),hc:m=>S(m.vcovHC?.(T.f)),plotlm:m=>S(m.lmPlotData?.(T.f)),band:m=>S(m.predictionBandData(m.lm("y~x",d),{x})),fmt:m=>m.format(T.f),rep:m=>m.report?.(T.f),
+ lm1:m=>m.lm(x,y).coefficients, lmm:m=>m.lm(p2,x).coefficients, drop1:m=>S(m.drop1(m.lm("y~x+s-1",d),d)),step:m=>S(m.step(m.lm("y~x+s",d),{data:d})),
+ glm:m=>{T.g=m.glm("b~x+s",d,{family:"binomial"});return T.g.coefficients},gpred:m=>m.glmPredict(T.g,{newdata:{x,s}}).fit.length,fmtg:m=>m.format(T.g),
+ aov:m=>S(m.aov("y~s",d)),tukey:m=>S(m.tukeyHSD?.(m.aov("y~s",d))??m.tukeyTest(y,s)),
+ naive:m=>{const q=m.naiveBayes("s~x+b",d);return m.naiveBayesPredict(q,{x,b}).length},
+ loglm:m=>m.loglm("c~s+b",d).deviance,btm:m=>S(m.btm({a:s,b:s.map(z=>({a:"b",b:"c",c:"a"})[z]),y:b.map(Number)},{player1:"a",player2:"b",outcome:"y"}).coefficients),
+ chi:m=>m.chisqTest(s,b.map(String)).pValue,chit:m=>S(m.chisqTest(Float64Array.from(t))),
+ t:m=>m.tTest(x,y).pValue,tf:m=>m.tTest("y~b",d).pValue,wil:m=>m.wilcoxTest(x,y).pValue,wilp:m=>m.wilcoxTest(x,y,{paired:true}).pValue,krus:m=>m.kruskalTest(y,s).pValue,gh:m=>m.gamesHowellTest(y,s).pValue,ansari:m=>m.ansariTest(x,y).pValue,mood:m=>m.moodTest(x,y).pValue,flig:m=>m.flignerTest(y,s).pValue,bart:m=>m.bartlettTest(y,s).pValue,lev:m=>m.leveneTest(y,s).pValue,ks:m=>m.ksTest(x,y).pValue,cor:m=>m.corTest(x,y).pValue,spe:m=>m.corTest(x,y,{method:"spearman"}).pValue,kend:m=>"skip",tost:m=>S(m.tTOST(x,y,{eqb:.1})),wtost:m=>S(m.wilcoxTOST?.(x,y,{eqb:.1})),btost:m=>S(m.bootTTOST(x,y,{eqb:.1,R:3})),
+ icc:m=>S(m.icc?.(p2)),iccp:m=>S(m.iccPsych?.(p2)),fd:m=>S(m.fittedDensity?.("weibull",t)),roc:m=>m.roc(b,x).auc,ba:m=>S(m.blandAltman?.(x,y)),shap:m=>"",boxplot:m=>S(m.boxplotStats(y)),dens:m=>S(m.density(y).bw),hist:m=>S(m.hist?.(y).counts),quant:m=>S(m.quantile(y)),qq:m=>S(m.qqnorm(y)),ecdf:m=>S(m.ecdf?.(y)),lowess:m=>S(m.lowess(x,y)),surv:m=>S(m.survfit?.(t,b.map(Number))),cox:m=>S(m.coxph("Surv(t,b)~x+s",d).coefficients),rq:m=>"skip",rma:m=>"",cusum:m=>S(m.cusum?.(y)),cut:m=>S(m.cut?.(y,5)),table:m=>S(m.table?.(s)),describe:m=>S(m.describe?.(y)),betareg:m=>S(m.betareg("p~x",d).coefficients),multinom:m=>S(m.multinom("s~x",d).coefficients),polr:m=>"",summary:m=>S(m.summary?.(y)),poly:m=>S(m.lm("y~poly(x,2)+s",d).coefficients),dunnett:m=>S(m.dunnettTest(y,s).pValue),pwt:m=>S(m.pairwiseTTest(y,s)),pwx:m=>S(m.pairwiseWilcoxTest(y,s)),
+};
+const v=process.argv[2]??"new";for(const k in T){if(typeof T[k]!=="function"||k==="f"||k==="g")continue;const t0=Date.now();let o;try{o=S(T[k](L[v]),110)}catch(e){o="ERR "+e.message}const ms=Date.now()-t0;if(/^ERR|undefined/.test(o)||ms>1500)console.log(k,ms,"ms",o.replace(/\n/g," ").slice(0,160))}

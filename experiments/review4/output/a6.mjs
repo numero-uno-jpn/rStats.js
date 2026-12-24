@@ -1,0 +1,17 @@
+import {N,O,t,both,rng} from './h.mjs';
+const F=(name,g,fo={})=>both(name,L=>L.format(g(L),fo));
+const r=rng(7),n=48;const g=Array.from({length:n},(_,i)=>['A','B','C'][i%3]),h=g.map((_,i)=>['u','v'][(i>>2)%2]),x=g.map(()=>+(r()*10).toFixed(2)),y=g.map((_,i)=>+(5+i%3+.3*x[i]+r()).toFixed(2)),k=x.map((v,i)=>Math.floor(r()*5+i%3)),ex=x.map(()=>100+r()*50|0);
+const d={g,h,x,y,k,ex,b:k.map(v=>v>2?1:0),SE:h};
+F('emm lm',L=>L.emmeans(L.lm('y~g+x',d),'g'));
+F('emm glm resp',L=>L.emmeans(L.glm('k~g+offset(log(ex))',{data:d,family:'poisson'}),'g',{type:'response'}));
+F('emm glm resp2',L=>L.emmeans(L.glm('k~g+offset(log(ex))',d,{family:'poisson'}),'g',{type:'response'}));
+F('sum of it',L=>L.emmSummary(L.emmeans(L.glm('k~g+offset(log(ex))',d,{family:'poisson'}),'g',{type:'response'})));
+F('pairs',L=>L.pairs(L.emmeans(L.glm('k~g+x',d,{family:'poisson'}),'g',{type:'response'})));
+F('SE factor',L=>L.emmeans(L.lm('y~g+SE',d),['g','SE']));
+F('pairs by',L=>L.emmSummary(L.pairs(L.emmeans(L.lm('y~g*h',d),'g',{by:'h'}))));
+F('jt',L=>L.jointTests(L.lm('y~g*h',d)));
+F('emmPlot resp',L=>JSON.stringify(L.emmPlotData(L.emmeans(L.glm('k~g+x',d,{family:'poisson'}),'g',{type:'response'}),{comparisons:true}).layers));
+F('emmPlot opt',L=>JSON.stringify(L.emmPlotData(L.emmeans(L.glm('k~g+x',d,{family:'poisson'}),'g'),{comparisons:true,type:'response'}).layers));
+F('emmPlot link',L=>JSON.stringify(L.emmPlotData(L.emmeans(L.glm('k~g+x',d,{family:'poisson'}),'g',{type:'response'}),{comparisons:true,type:'link'}).layers));
+F('log y',L=>L.emmeans(L.lm('log(y)~g',d),'g',{type:'response'}));
+F('emmip',L=>JSON.stringify(L.emmipData(L.emmeans(L.glm('k~g+x',d,{family:'poisson'}),'g',{type:'response'}),'~g',{CIs:true}).layers));

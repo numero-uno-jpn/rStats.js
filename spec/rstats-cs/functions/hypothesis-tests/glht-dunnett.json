@@ -313,6 +313,20 @@
         }
       },
       {
+        "id": "alternative",
+        "type": "alternative-hypothesis",
+        "tsType": "Alternative",
+        "description": "The alternative, when a one-sided one was asked.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",
@@ -610,6 +624,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-dunnett.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",
       "test/locationScaleExtremes.test.ts",

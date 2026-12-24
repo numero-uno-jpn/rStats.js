@@ -510,7 +510,7 @@
       {
         "id": "perm",
         "type": "typescript-type",
-        "tsType": "{ centred: number[]; covariance: number[][]; pValueMC?: number; pValueExact?: number; }",
+        "tsType": "{ centred: number[]; covariance: number[][]; pValueMC?: number; pValueExact?: number; pValueExactTails?: [number, number]; pValueMCTails?: [number, number]; }",
         "description": "The permutation statistic: T - E, its covariance, and the Monte Carlo or exact p-value when asked.",
         "required": true,
         "provenance": {
@@ -984,6 +984,57 @@
         }
       },
       {
+        "id": "htest.free1way.exact-permutation-unavailable-reason",
+        "when": "(pending)",
+        "message": "cannot compute exact permutation distribution in free1way: the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.free1way.monte-carlo-permutation-unavailable",
+        "when": "(pending)",
+        "message": "cannot compute Monte Carlo permutation distribution in free1way",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.free1way.monte-carlo-permutation-unavailable-reason",
+        "when": "(pending)",
+        "message": "cannot compute Monte Carlo permutation distribution in free1way: the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "htest.free1way.mu-length",
         "when": "the mu argument has a length other than one or the number of groups minus one",
         "message": "incompatible length of argument 'mu' in free1way",
@@ -996,6 +1047,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "htest.free1way.not-exchangeable",
+        "when": "(pending)",
+        "message": "the residuals are not exchangeable for 'mu' other than 0: the asymptotic p-value is given",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       },
       {
         "id": "htest.free1way.penalized-flat-unbounded",
@@ -1018,6 +1086,20 @@
         "message": "the estimate is not finite (the groups are separated)",
         "evidence": [
           "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
           "static"
         ],
         "provenance": {
@@ -1389,6 +1471,11 @@
       "test/check1351Fixes-p3s.test.ts",
       "test/check1351Fixes-p3t.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-confint.test.ts",
+      "test/fix1492-htest-free1way.test.ts",
+      "test/fix1492-review-htest-h1.test.ts",
+      "test/fix1492-review-htest.test.ts",
+      "test/fix1492-review-tests.test.ts",
       "test/fuzz1351-tests-htestA2fw.test.ts",
       "test/guide11.test.ts",
       "test/levels146Order.test.ts",

@@ -219,7 +219,7 @@
     ]
   },
   "semantics": {
-    "summary": "Confidence intervals for a linear mixed-model fit. Equivalent to `lme4::confint.merMod()` in R.\n\nWith `method: \"boot\"` the intervals are those of the parametric bootstrap (as {@link bootMerLmer}: `nsim` responses\nsimulated with R's random stream and refitted), by Davison & Hinkley's percentile, basic or normal interval\n(`bootType`).",
+    "summary": "Confidence intervals for a linear mixed-model fit. Equivalent to `lme4::confint.merMod()` in R.\n\nWith `method: \"boot\"` the intervals are those of the parametric bootstrap (as {@link bootMerLmer}: `nsim` responses\nsimulated with R's random stream and refitted), by Davison & Hinkley's percentile, basic or normal interval\n(`bootType`).\n\nA point of a profile is the maximum likelihood fit with that parameter fixed, looked for as {@link lmer } looks for the\nestimate; a limit is where its deviance crosses the level. A standard deviation whose profile stays below the level\ndown to 0 has the limit 0, a correlation -1 or 1.",
     "details": [
       "The default method is \"profile\"; \"Wald\" gives intervals for the fixed effects only.",
       "With method \"boot\", the intervals follow the parametric bootstrap of bootMerLmer, using the same shared R-compatible random stream seeded by seed.",
@@ -1095,6 +1095,12 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-mixed-confint.test.ts",
+      "test/fix1492-p8-mixed.test.ts",
+      "test/fix1492-q20-confint.test.ts",
+      "test/fix1492-q7-fits.test.ts",
+      "test/fix1492-r3-mixed.test.ts",
+      "test/fix1492-r8-mixed.test.ts",
       "test/lmerWeights148.test.ts",
       "test/mixed135Edge.test.ts",
       "test/mixed1443.test.ts",

@@ -14,6 +14,8 @@ const ALIASES: Record<string, string> = {
   UTF8: "utf-8", UTF8BOM: "utf-8",
   CP932: "shift_jis", MS932: "shift_jis", WINDOWS31J: "shift_jis", SJIS: "shift_jis", SHIFTJIS: "shift_jis",
   XSJIS: "shift_jis", CSSHIFTJIS: "shift_jis", MSKANJI: "shift_jis", IBM943: "shift_jis",
+  CP936: "gbk", MS936: "gbk", WINDOWS936: "gbk", CP949: "euc-kr", MS949: "euc-kr", CP950: "big5", MS950: "big5",
+  CP874: "windows-874", CP65001: "utf-8",
   EUCJP: "euc-jp", EUCJPMS: "euc-jp", CSEUCPKDFMTJAPANESE: "euc-jp", CP51932: "euc-jp", CP20932: "euc-jp",
   ISO2022JP: "iso-2022-jp", CSISO2022JP: "iso-2022-jp",
   LATIN1: "windows-1252", ISO88591: "windows-1252", CP1252: "windows-1252", WINDOWS1252: "windows-1252",
@@ -140,6 +142,34 @@ export function chooseEncoding(bytes: readonly Uint8Array[]): EncodingChoice {
   // Japanese in UTF-8; 1.44.3)
   if (best.invalid <= 0.2 * (best.invalid + best.wide) || (best.label === "utf-8" && best.japanese > 0 && best.invalid <= 2)) return { encoding: best.label, invalid: best.invalid, ambiguous: false };
   return { encoding: "windows-1252", invalid: 0, ambiguous: false };
+}
+
+/**
+ * Whether strings that a file calls ASCII of 7 or 8 bits (no code page) are surely not windows-1252, the reading of such
+ * a file: valid UTF-8, or valid Shift_JIS or EUC-JP whose Japanese characters mostly stand in runs of two or more. Latin
+ * text can be valid Shift_JIS too, but a letter with an accent (or a curly apostrophe) then makes one character with the
+ * letter after it ("Müller", "it’s"), and the runs of French ("éléments") begin with bytes of E0 to FC, not with the
+ * bytes 81 to 9F of kana and common kanji
+ */
+export function surelyNotLatin(bytes: readonly Uint8Array[]): boolean {
+  const { encoding, invalid } = chooseEncoding(bytes);
+  if (encoding === "windows-1252" || invalid > 0) return false;
+  if (encoding === "utf-8") return true;
+  let japanese = 0, inRuns = 0, common = 0;
+  const dec = new TextDecoder(encoding);
+  for (const b of bytes) {
+    for (const run of dec.decode(b).match(new RegExp(`(?:${JAPANESE.source})+`, "g")) ?? []) {
+      japanese += run.length;
+      if (run.length > 1) inRuns += run.length;
+    }
+    for (let i = 0; i < b.length; i++) {
+      const lead = b[i]!;
+      if (lead < 0x81 || (encoding === "shift_jis" && lead >= 0xa0 && lead <= 0xdf)) continue;
+      if (lead <= 0x9f || encoding === "euc-jp") common++;
+      i++;
+    }
+  }
+  return inRuns > japanese / 2 && common > japanese / 2;
 }
 
 /** The sequences of the bytes that are not valid in the encoding (TextDecoder's name): each is read as U+FFFD */

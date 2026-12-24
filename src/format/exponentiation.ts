@@ -7,7 +7,7 @@ export const RATIO_MEASURES: ReadonlySet<string> = new Set(["OR", "RR", "HR", "I
 /** Known non-ratio measures that may be explicitly exponentiated with mode "always". */
 export const KNOWN_NON_RATIO_MEASURES: ReadonlySet<string> = new Set([
   "MD", "SMD", "RD", "AS", "PLOGIT", "PRAW", "PAS", "PFT",
-  "IR", "IRLN", "IRD", "IRFT", "PR", "MRAW", "MLN",
+  "IR", "IRLN", "IRD", "IRS", "IRFT", "PR", "PLN", "ZCOR", "COR", "MRAW", "MLN",
 ]);
 
 /** Whether TE and its confidence limits should be exponentiated for this summary measure. */

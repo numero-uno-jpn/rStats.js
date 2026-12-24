@@ -103,7 +103,7 @@
             "required": false,
             "tsType": "EpiOptions",
             "default": {},
-            "description": "Sample-size, power and allocation options.",
+            "description": "Sample-size, power and allocation options.\nSolving for the size with |treat − control| beyond the margin is an error (epiR returns a finite size).",
             "options": [
               {
                 "id": "n",
@@ -698,7 +698,7 @@
         "Effect sizes and power"
       ],
       "examples": [
-        "```ts\nepiSsequb(0.5, 0.45, 0.1, { n: 120 }).power;\n```"
+        "```ts\nepiSsequb(0.5, 0.45, 0.1, { n: 3000 }).power;\n```"
       ],
       "returns": [
         "The fractional and requested group sizes, and power. The sample-size formula follows epiR's expression and is not an exact inverse of the TOST power calculation."
@@ -712,6 +712,8 @@
     "tests": [
       "test/cs145Lib.test.ts",
       "test/degenerate134c-htest2.test.ts",
+      "test/fix1492-htest-power.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fuzz1351-tests-Bss.test.ts",
       "test/numerics15.test.ts",
       "test/sampleSize.test.ts",

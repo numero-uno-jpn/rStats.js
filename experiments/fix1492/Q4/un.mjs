@@ -1,0 +1,6 @@
+import{u,z,seed}from'./util.mjs';import * as N from './now.mjs';import * as W from '../r5/lib/new.mjs';
+seed(+process.argv[2]);const ME=['ML','REML','EB','PM','PMM','SJ','DL','HE','HS','HSk','GENQ','GENQM','DLIT','SJIT'];const U=[2**-20,2**-10,2**13,2**20,2**30];const c={},ex=[];
+for(let q=0;q<+process.argv[3];q++){const k=3+Math.floor(u()*9),v=[],y=[],x=[],w=[];const t=[0,.05,1][q%3];for(let i=0;i<k;i++){const vv=Math.exp(1.8*z()-2);v.push(vv);y.push(Math.sqrt(vv+t)*z());x.push(z());w.push(u()+.1)}
+for(const m of ME)for(const[nm,L]of[['now',N],['new',W]]){const f=(s)=>{try{return L.rma(y.map(a=>a*s),v.map(a=>a*s*s),{method:m,...(m.startsWith('GENQ')?{weights:w}:{}),...(q%2?{mods:x}:{})})}catch(e){return e.message}};const b=f(1);for(const s of U){const g=f(s);const key=nm+' '+m+' '+s.toExponential(0);c[key]??=0;if(typeof b==='string'||typeof g==='string'){if(typeof b!==typeof g)c[key+' ERR']=(c[key+' ERR']??0)+1;continue}
+const vb=Math.min(...v);const d=Math.abs(g.tau2/s/s-b.tau2)/(vb+b.tau2);const dl=Math.abs(g['QE']/b.QE-1);if(d>1e-6||dl>1e-9){c[key]++;if(nm==='now'&&ex.length<12)ex.push([q,m,s,b.tau2,g.tau2/s/s,vb].join(' '))}}}}
+console.log(Object.entries(c).filter(a=>a[1]).map(a=>a.join(': ')).join('\n'));console.log(ex.join('\n'))

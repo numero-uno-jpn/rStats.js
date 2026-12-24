@@ -106,6 +106,16 @@ describe("glmer", () => {
         } catch (err) {
           message = (err as Error).message;
         }
+        // Known difference (1.49.2): lme4 stops in its first penalised IRLS, at theta 1, with "PIRLS loop resulted in NaN
+        // value"; rStats.js goes on from a smaller theta and gives the maximum, that of an independent evaluation of the
+        // Laplace criterion (experiments/fix1492/J10/01-glmer-gamma-maximum.mjs: 366.817776 at 0.11247, 0.28245, -0.04801)
+        if (index === 27) {
+          expect(e.error).toBe("PIRLS loop resulted in NaN value");
+          const fit = glmer(a.formula as string, data, optionsOf(a));
+          expect(Math.abs(-2 * fit.logLik - 366.817776)).toBeLessThan(1e-5);
+          [fit.theta[0]!, ...fit.fixef].forEach((v, i) => expect(Math.abs(v - [0.11247, 0.28245, -0.04801][i]!)).toBeLessThan(1e-5));
+          return;
+        }
         if (message !== e.error) failures.push(`${where}: error ${String(message)}, expected ${String(e.error)}`);
         return;
       }
@@ -222,7 +232,8 @@ describe("glmer", () => {
     const unknown = (key: string): RegExp => new RegExp(`^unknown option '${key.replace(/\./g, "\\.")}' for glmer \\(known: `);
 
     it("are checked: an object, R's arguments not supported, unknown keys (also in start)", () => {
-      expect(() => glmer(formula, data, null as never)).toThrow(TypeError);
+      // (1.49.2: null is no options, as undefined: the family is then gaussian)
+      expect(() => glmer(formula, data, null as never)).toThrow(/use lmer/);
       expect(() => fit({ verbose: 1 })).toThrow(new Error("glmer: argument 'verbose' is not supported"));
       // (1.48.0: mustart, etastart, control and subset are supported, test/mixedControl148.test.ts)
       expect(() => fit({ mustart: [0.5] })).toThrow("variable lengths differ (found for '(mustart)')");

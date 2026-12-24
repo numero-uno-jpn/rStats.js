@@ -1,3 +1,4 @@
+import { nextMember } from "./sas-xpt-v5.js";
 import type { ImportMetadata, ImportResult } from "./types.js";
 import type { BinaryBufferInput } from "./binary.js";
 import { decodeIbmHexFloat } from "./ibm-hex-float.js";
@@ -151,7 +152,7 @@ export function readXptV8(
 ): SasXptV8DataFrame {
   const input = bytesOf(inputValue);
   const maxDataBytes = options.maxDataBytes ?? 512 * 1024 * 1024;
-  const maxCells = options.maxCells ?? 10_000_000;
+  const maxCells = options.maxCells ?? Number.MAX_SAFE_INTEGER;
   if (!Number.isSafeInteger(maxDataBytes) || maxDataBytes < 0) throw new TypeError("maxDataBytes must be a nonnegative safe integer.");
   if (!Number.isSafeInteger(maxCells) || maxCells < 0) throw new TypeError("maxCells must be a nonnegative safe integer.");
   if (input.length > maxDataBytes) throw new BinaryFormatRangeError("SAS XPORT V8: file exceeds configured byte limit.", { format: "SAS XPORT V8", code: "INPUT_BYTE_LIMIT", offset: 0, section: "input" });
@@ -295,7 +296,8 @@ export function readXptV8(
   const declaredText = ascii(observationHeader.subarray(48, 63)).trim();
   const declaredRows = /^\d+$/.test(declaredText) && Number.isSafeInteger(Number(declaredText)) ? Number(declaredText) : undefined;
   const dataStart = (nextRecord + 1) * RECORD_SIZE;
-  const data = input.subarray(dataStart);
+  // the observations of this member end where the next member's header record starts, on a record boundary
+  const data = input.subarray(dataStart, nextMember(input, dataStart));
   if (data.length % RECORD_SIZE !== 0) throw new BinaryFormatRangeError("SAS XPORT V8: data section is not record-aligned.", { format: "SAS XPORT V8", code: "UNALIGNED_OBSERVATION_DATA", offset: dataStart + data.length - (data.length % RECORD_SIZE), section: "observation-data" });
 
   const inferred = options.rowCount === undefined ? inferRowCount(data, rowLength, options.ambiguousRows === "fewest", declaredRows) : null;

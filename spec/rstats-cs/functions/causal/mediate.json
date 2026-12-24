@@ -387,7 +387,7 @@
     ]
   },
   "semantics": {
-    "summary": "Causal mediation analysis for linear and binomial (logit or probit) mediator and outcome models. Equivalent to\n`mediation::mediate()` in R.\n\nThe average causal mediation effects (ACME, `d0` and `d1`), the average direct effects (ADE, `z0` and `z1`), the total\neffect (`tau`) and the proportions mediated (`n0`, `n1`) with their averages, by the quasi-Bayesian Monte Carlo\napproximation (the default) or the nonparametric bootstrap (`boot: true`), as in Imai, Keele and Tingley (2010).\nWith the same {@link setSeed } the draws, estimates, intervals and p-values equal R's: the parameters are drawn with\nthe symmetric square root of their covariance, then the mediator for every simulation and observation (normal errors\nwith the residual standard error for a linear mediator, binomial draws for a binary one).\n\nQuasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `nAvg` the average of\nthe two medians); bootstrap estimates come from a final draw on the original data, after the replicates, as in R.\nIntervals are quantiles of type 7 of the draws (with `bootCiType: \"bca\"`: the bias-corrected and accelerated levels,\nthe bias measured against the draws' mean and the acceleration from their skewness, as R).\n\nThe models must be formula fits of {@link lm} or {@link glm} (binomial with logit or probit, or gaussian) on `data`,\non the same rows, without weights or offsets; the treatment and the mediator are numeric variables.",
+    "summary": "Causal mediation analysis for linear and binomial (logit or probit) mediator and outcome models. Equivalent to\n`mediation::mediate()` in R.\n\nThe average causal mediation effects (ACME, `d0` and `d1`), the average direct effects (ADE, `z0` and `z1`), the total\neffect (`tau`) and the proportions mediated (`n0`, `n1`) with their averages, by the quasi-Bayesian Monte Carlo\napproximation (the default) or the nonparametric bootstrap (`boot: true`), as in Imai, Keele and Tingley (2010).\nWith the same {@link setSeed } the draws, estimates, intervals and p-values equal R's: the parameters are drawn with\nthe symmetric square root of their covariance, then the mediator for every simulation and observation (normal errors\nwith the residual standard error for a linear mediator, binomial draws for a binary one).\n\nQuasi-Bayesian estimates are the means of the draws (the proportions mediated: their medians; `nAvg` the average of\nthe two medians); bootstrap estimates come from a final draw on the original data, after the replicates, as in R.\nIntervals are quantiles of type 7 of the draws (with `bootCiType: \"bca\"`: the bias-corrected and accelerated levels,\nthe bias measured against the draws' mean and the acceleration from their skewness, as R).\n\nThe models must be formula fits of {@link lm} or {@link glm} (binomial with logit or probit, or gaussian) on `data`,\non the same rows, without weights or offsets (an offset() in a formula or the `offset` option is an error); the\ntreatment and the mediator are numeric variables. A term computed from them, such as `I(M^2)` or `log(M)`, follows\nthe values the treatment and the mediator are set to (`mediation::mediate()` leaves a term such as `I(M^2)` at its\nobserved values, experiments/fix1492/A/04).",
     "details": [
       "The default quasi-Bayesian approximation draws the model parameters from their covariance matrix (HC3 with robustSE) and simulates the mediator for every simulation and observation; with boot true, the replicates resample the data and the point estimates come from a final draw on the original data.",
       "The estimates of the proportions mediated (n0, n1) are medians of the draws, and nAvg is the average of those two medians; the other effects are means of the draws.",
@@ -2222,6 +2222,12 @@
   "verification": {
     "tests": [
       "test/degenerate134b-causal.test.ts",
+      "test/fix1492-causal-review.test.ts",
+      "test/fix1492-m1-names.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-p7-causal.test.ts",
+      "test/fix1492-q13-mcreg.test.ts",
+      "test/fix1492-review-causal.test.ts",
       "test/fuzz1351-causal-fns.test.ts",
       "test/mediate.test.ts",
       "test/mediationEdge.test.ts",

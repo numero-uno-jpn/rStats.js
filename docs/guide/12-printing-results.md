@@ -406,7 +406,7 @@ n = 6 (除外なし)
 `report` writes a result as a sentence in the style of the APA (7th edition): the statistic with its degrees of freedom,
 the p-value without the leading zero (".079", "< .001") and the confidence interval. It writes the result's own numbers
 and computes nothing; in particular it does not guess an effect size from the test: pass one (`cohensD`) as
-`effectSize`. It takes tests, ANOVA tables, the coefficients of `lm` and `glm`, meta-analyses, the log-rank test and Cox
+`effectSize`. It takes tests, ANOVA tables, the coefficients of `lm` and `glmSummary`, meta-analyses, the log-rank test and Cox
 models; another result is a TypeError.
 
 ```js

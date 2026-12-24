@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { cusum, ewma, ewmaSmooth, qcc, shewhartRules, type QccData } from "../src/descriptive/qcc.js";
 import { mqcc, ocCurves, paretoChart, processCapability, qccGroups, qccOverdispersionTest } from "../src/descriptive/qccTools.js";
 import { camelOptions, checkFuzz, nums, rows, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { rightCpmLimits } from "./helpers/cpmLimits.js";
 import type { Fields } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-descriptive-qcc";
@@ -114,13 +115,24 @@ const CALLS: Record<string, FuzzCall> = {
     const m = b.beta as number[] | number[][];
     return Array.isArray(m[0]) ? { beta: byColumn(m as number[][]), dim: [m.length, (m[0] as number[]).length] } : { beta: m as number[], dim: [m.length] };
   }),
-  "process.capability": call((i, o) => {
+  "process.capability": {
+    ...call((i, o) => {
     const chart = qcc(dataOf(i.data), { type: i.type });
     const opts: Any = {};
     for (const k of ["target", "stdDev", "nsigmas", "confidenceLevel"]) if (o[k] !== undefined) opts[k] = num1(o[k]);
     const p = processCapability(chart, nums(i.spec), opts);
     return { nobs: [p.nobs], center: [p.center], "std.dev": [p.stdDev], target: [p.target], indices: [...p.indices.value, ...p.indices.lower, ...p.indices.upper], exp: p.exp, obs: p.obs };
-  }),
+    }),
+    // qcc's Cpm limits have other degrees of freedom: checked against its formula, then the right ones (1.49.2)
+    prepareR: (c) => {
+      const r = dropNa(c), v = r.value as Any;
+      const I = nums(v?.indices);
+      if (I.length !== 15) return r;
+      const d = (num1(v.center) - num1(v.target)) / num1(v["std.dev"]);
+      const limits = rightCpmLimits([I[9]!, I[14]!], I[4]!, num1(v.nobs), d, num1(c.opts["confidence.level"] ?? 0.95));
+      return { ...r, value: { ...v, indices: I.map((x, k) => (k === 9 ? limits[0] : k === 14 ? limits[1] : x)) } };
+    },
+  },
   mqcc: call((i, o) => {
     const data = Array.isArray(i.data) ? (i.data as Any[]).map(matOf) : matOf(i.data);
     const opts: Any = {};

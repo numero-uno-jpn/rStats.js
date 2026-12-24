@@ -1,0 +1,50 @@
+                                                                            
+-1.73460105536e+00  3.61549585251e-01 -1.73460105536e+00  3.61549585251e-01 
+                                 Wald                LRT 
+ 0.00000000000e+00  1.57772181044e-30  0.00000000000e+00 
+Warning message:
+In runGLMM(list.prop, method.tau = method.tau, method.random.ci = method.random.ci,  :
+  Error in (function (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi,  : 
+  Cannot fit ML model (set 'verbose=TRUE' to obtain further details).
+  Using result of common effect model as fallback.
+                                                                            
+-1.73460105539e+00  2.55654904530e-01 -1.73460105539e+00  2.55654904530e-01 
+                                 Wald                LRT 
+ 0.00000000000e+00  1.94306196089e-21  0.00000000000e+00 
+Warning message:
+In runGLMM(list.prop, method.tau = method.tau, method.random.ci = method.random.ci,  :
+  Error in (function (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi,  : 
+  Cannot fit ML model (set 'verbose=TRUE' to obtain further details).
+  Using result of common effect model as fallback.
+                                                                            
+-2.68819030727e+01  4.98465175967e+04 -2.68819030727e+01  4.98465175967e+04 
+                                 Wald                LRT 
+ 0.00000000000e+00  1.31114826539e-11  5.01998442815e-12 
+                                                                        
+2.59462798510e+01 3.69428876767e+04 2.59462798510e+01 3.69428876767e+04 
+                               Wald               LRT 
+0.00000000000e+00 2.66388062581e-11 9.75663994041e-12 
+                                                                                
+-1.550597412411  0.294244942498 -1.550597410768  0.294244943011  0.000000000000 
+           Wald             LRT 
+ 1.017859194408  0.977734049634 
+Warning messages:
+1: In runGLMM(list.prop, method.tau = method.tau, method.random.ci = method.random.ci,  :
+  Error in (function (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi,  : 
+  Cannot fit ML model (set 'verbose=TRUE' to obtain further details).
+  Using result of common effect model as fallback.
+2: In runGLMM(list.prop, method.tau = method.tau, method.random.ci = method.random.ci,  :
+  Error in (function (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi,  : 
+  Cannot fit ML model (set 'verbose=TRUE' to obtain further details).
+  Using result of common effect model as fallback.
+[1] -1.734601055 -1.734601055 -1.734601055 -1.550597411
+[1] 0.6262222511 0.4428060003 0.3615495853 0.2942449430
+[1] NA  0  0  0
+Warning message:
+In runGLMM(list.prop, method.tau = method.tau, method.random.ci = method.random.ci,  :
+  Error in (function (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi,  : 
+  Cannot fit ML model (set 'verbose=TRUE' to obtain further details).
+  Using result of common effect model as fallback.
+[1] -1.493925023 -1.493925023 -1.493925023 -1.734601055
+[1] 0.3336424044 0.3336424044 0.3336424044 0.3615495853
+[1] 0 0 0 0

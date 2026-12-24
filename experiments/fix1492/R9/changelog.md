@@ -1,0 +1,4 @@
+- rmaMv, a spatial term, moderators that hold a constant only together (`~ g - 1`), sampling standard errors below about 1/30 of the spread: coefficients and log-likelihood lost digits (the difference of two cell means wrong by 0.07 of its standard error); as with an intercept now.
+- rmaMv, a spatial term with an estimated variance of 0: its range, not in the likelihood, was any number, also the largest with the warning of a flat likelihood, depending on the order of the rows; 0 now, without the warning.
+- profileRmaMv: the default values for a range of 0 were all 0; 0 to twice the least distance.
+- rmaMv, a spatial term, estimates of the same place that differ by hundreds of standard errors with no term for the single estimates: rounding could give a log-likelihood thousands too high at a large tau2, taken for the maximum in some orders of the rows (1.49.1 had the right one); such values are refused.

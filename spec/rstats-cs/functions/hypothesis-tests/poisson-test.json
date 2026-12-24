@@ -239,7 +239,7 @@
         "id": "parameter",
         "type": "number",
         "tsType": "number",
-        "description": "Time base (one sample) or expected first count under the null hypothesis (two samples).",
+        "description": "Time base (one sample); for two samples the expected first count under the null hypothesis, `n r T1 / (r T1 + T2)` with\nthe total count n: that of the binomial distribution of the p-value. R reports `n r T1 / (T1 + r T2)`, which is the\nexpected count for `r` 1 or equal time bases only.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -821,6 +821,8 @@
     "tests": [
       "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/fix1492-j8-poisson.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fuzz135-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/issue223.test.ts",

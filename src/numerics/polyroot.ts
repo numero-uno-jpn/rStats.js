@@ -58,7 +58,13 @@ export function polyroot(z: readonly number[]): {
   // the scale sigma = 2^e of the roots: |a0 / an|^(1/n), in exponents (no overflow)
   const e = Math.round((Math.log2(Math.abs(a[0]!)) - Math.log2(Math.abs(a[n]!))) / n);
   // q(w) = p(2^e w) / (an 2^(e n)): monic, coefficients c_i = a_i 2^(e i) / (an 2^(e n))
-  const c = a.map((v, i) => scale2(v / a[n]!, e * (i - n)));
+  const c = a.map((v, i) => {
+    const q = v / a[n]!;
+    if (v === 0 || (Math.abs(q) >= 2 ** -1022 && Math.abs(q) < Infinity)) return scale2(q, e * (i - n));
+    // the quotient itself leaves the normal range (1e-200 / 1e200): mantissas and exponents apart
+    const ev = Math.floor(Math.log2(Math.abs(v))), ea = Math.floor(Math.log2(Math.abs(a[n]!)));
+    return scale2(scale2(v, -ev) / scale2(a[n]!, -ea), ev - ea + e * (i - n));
+  });
   // the companion matrix of q (rows): ones on the subdiagonal, -c in the last column
   const C = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (j === n - 1 ? -c[i]! : i === j + 1 ? 1 : 0)));
   const ev = eigen(C, { symmetric: false, onlyValues: true });
@@ -121,7 +127,7 @@ const CLUSTER = 0.05;
  * as minRootModulus in src/timeseries/arima.ts). Each of the m eigenvalues is then replaced by w. Two simple roots
  * closer than about sqrt(eps) of their size are such a double root (R's polyroot merges them as well); roots 1e-6
  * apart are not. Eigenvalues not taken stay as they are (polished by Newton's method), so a polynomial without close
- * roots keeps its bits. Written for rStats.js (Taylor coefficients by repeated synthetic division).
+ * roots keeps its bits. Two eigenvalues more than 1e-4 of their size (three: 3e-3) from the root are not taken. Written for rStats.js (Taylor coefficients by repeated synthetic division).
  */
 function multipleRoots(c: readonly number[], wr: readonly number[], wi: readonly number[]): Map<number, [number, number]> {
   const out = new Map<number, [number, number]>();
@@ -172,6 +178,10 @@ function multipleAt(c: readonly number[], absC: readonly number[], re: readonly 
     if (Math.hypot(sr, si) <= 4 * Number.EPSILON * Math.hypot(wr, wi)) break;
   }
   if (!Number.isFinite(wr) || !Number.isFinite(wi)) return undefined;
+  // (a polynomial with many close roots is also within rounding of one with a double root in place of two of them 6 %
+  // apart: the eigenvalues must lie as close as those of a double or triple root do, 2e-6 and 5e-4 at most in tests)
+  const reach = (m === 2 ? 1e-4 : m === 3 ? 3e-3 : Infinity) * Math.hypot(wr, wi);
+  if (re.some((v, j) => Math.hypot(v - wr, im[j]! - wi) > reach)) return undefined;
   const T = taylor(c, wr, wi, m - 2);
   const S = taylor(absC, Math.hypot(wr, wi), 0, m - 2);
   return T.every(([tr, ti], j) => Math.hypot(tr, ti) <= tol * S[j]![0]) ? [wr, wi] : undefined;

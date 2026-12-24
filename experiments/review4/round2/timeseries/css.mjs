@@ -1,0 +1,6 @@
+import {gen,run,desc} from './gen.mjs';
+const L={old:await import('../lib/old.mjs'),mid:await import('../lib/mid.mjs'),new:await import('../lib/new.mjs')};
+for(const s of [323,458,735,672]){const c=gen(s);console.log(desc(c));for(const k in L)for(const lv of[0]){try{const{f,pr}=run(L[k],c,lv,0);console.log(' ',k,'coef',f.coef.map(v=>+v.toPrecision(6)).join(' '),'se',f.varCoef.map((r,i)=>+Math.sqrt(r[i]).toPrecision(5)).join(' '),'nobs',f.nobs,'s2',f.sigma2,'w',f.warnings.join('|'),'pred',pr.pred.map(v=>+v.toPrecision(6)).join(' '))}catch(e){console.log(' ',k,e.message)}}}
+// simple: pulse/step determined only by the conditioned-on values
+import * as O from './or.mjs';const g=O.gauss(O.rng(9));let a=0;const y=Array.from({length:40},()=>a+=g());
+for(const[nm,x]of[['pulse t=0',y.map((_,t)=>+(t===0))],['step from t=1',y.map((_,t)=>+(t>=1))]])for(const o of[{order:[1,1,0]},{order:[1,0,0]},{order:[2,1,0]}])for(const k in L){try{const f=L[k].arima(y,{...o,method:'CSS',xreg:[x]});console.log(nm,JSON.stringify(o),k,f.coef.map(v=>v.toPrecision(5)).join(' '),'se',f.varCoef.map((r,i)=>Math.sqrt(r[i]).toPrecision(5)).join(' '),f.warnings.join('|'))}catch(e){console.log(nm,JSON.stringify(o),k,e.message)}}

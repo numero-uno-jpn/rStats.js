@@ -436,6 +436,9 @@
     "tests": [
       "test/check1351Fixes-p2.test.ts",
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-num-numerics.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review-numeric.test.ts",
       "test/fuzz1351-numerics-interp.test.ts",
       "test/glm1443-numerics.test.ts",
       "test/interpTiesOrdered134.test.ts",

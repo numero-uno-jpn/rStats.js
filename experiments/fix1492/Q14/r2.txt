@@ -1,0 +1,25 @@
+
+## second term 
+WARNING Some combinations of the levels of the inner factor never occurred. Corresponding phi value(s) fixed to 0. 
+ll -0.718396030767 
+tau2 0.01 
+rho 0 
+gamma2 0.068736963 0.052618942 0.036199784 
+phi 1 0 1 
+parms 6 
+
+## second term, the pair given 
+ll -0.718396030767 
+tau2 0.01 
+rho 0 
+gamma2 0.068736963 0.052618942 0.036199784 
+phi 1 0 1 
+parms 6 
+
+## rho of a chain given back 
+ll -0.645088653068 
+tau2 0.077252104 0.056442523 0.039438120 
+rho 1 0 1 
+gamma2 0 
+phi 0 
+parms 4 

@@ -1,0 +1,3 @@
+import {sets,rng} from './crit.mjs';const R=await import(process.argv[2]);
+for(const s of [53,59,85,293]){const {d,p2}=sets(s%2?'h':'hm',s);const r=rng(s);const m0=d.y.reduce((q,w)=>q+w,0)/d.y.length;d.t=d.y.map(v=>Math.round(100*-Math.log(1-r())*Math.exp(-(v-m0)/2))+1);d.s=d.t.map(()=>+(r()<.75));const f=`Surv(t, s) ~ x${p2?' + x2':''} + (1 | id)`;const fit=R.coxme(f,d);if(s===53)console.log(Object.keys(fit).join());
+ console.log(s,'fit',JSON.stringify(fit.varCorr??fit.vcomp??fit.theta),[0,.01,.1,.5,1,2,4,8,16,32,64,128,1000,1e4].map(v=>v+':'+(()=>{try{return R.coxme(f,d,{vfixed:[v]}).loglik[1].toFixed(3)}catch(e){return 'E '+e.message.slice(0,50)}})()).join(' '))}

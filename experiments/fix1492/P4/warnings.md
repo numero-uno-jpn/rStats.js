@@ -1,0 +1,2 @@
+- clogit (method "exact"): new warning "Loglik converged before variable  1 ; beta may be infinite. " (converged, and a coefficient would still move by more than sqrt(eps) times itself, or has no information left though its column is not an alias). R's text.
+- clogit, survreg: no other new text. survSplit's TypeError for "" in a numeric status column and survfit's "weights must contain numbers" no longer come for "".

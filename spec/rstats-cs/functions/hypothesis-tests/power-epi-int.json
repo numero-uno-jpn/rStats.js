@@ -559,6 +559,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-htest-power.test.ts",
+      "test/fix1492-p7-tests.test.ts",
       "test/fuzz1351-tests-power.test.ts",
       "test/power135Edge.test.ts",
       "test/powerSurvEpi2.test.ts"

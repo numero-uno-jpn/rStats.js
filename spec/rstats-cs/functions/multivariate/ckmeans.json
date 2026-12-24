@@ -53,7 +53,7 @@
               1,
               9
             ],
-            "description": "- the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
+            "description": "- the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`); in a range, the k\nchosen is that without the values of weight 0",
             "constraints": [
               {
                 "kind": "range",
@@ -850,7 +850,12 @@
   },
   "verification": {
     "tests": [
-      "test/cluster138.test.ts"
+      "test/cluster138.test.ts",
+      "test/fix1492-mv-review.test.ts",
+      "test/fix1492-p7-multivariate.test.ts",
+      "test/fix1492-q2-other.test.ts",
+      "test/fix1492-q9-ckmeans.test.ts",
+      "test/fix1492-review3-mv.test.ts"
     ],
     "fixtures": [
       "test/fixtures/cluster138.json"

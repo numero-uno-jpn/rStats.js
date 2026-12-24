@@ -1,0 +1,10 @@
+const L={};for(const k of ["old","mid","new"]){L[k]=await import("../lib/"+k+".mjs");L[k].setWarningHandler?.(()=>{})}
+let s=17;const u=()=>(s=(s*48271)%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.283185307*u());
+const n=80,I=Array.from({length:n},(_,i)=>i),d={X:I.map(i=>i%2),P:I.map(()=>Math.exp(.3*z())),C:I.map(z),W:I.map(z),pre:I.map(z),G:I.map(()=>"abc"[Math.floor(3*u())])};
+d.M=I.map(i=>.5*d.X[i]+.6*d.pre[i]+z());d.Y=I.map(i=>.3*d.X[i]+.5*d.M[i]+d.P[i]+.4*d.C[i]+z());d.age=I.map(()=>40+10*z());
+const nm={"I(M - pre)":i=>d.M[i]-d.pre[i],"I(pre - M)":i=>d.pre[i]-d.M[i],"I(M - X)":i=>d.M[i]-d.X[i],"I((M + pre)/2)":i=>(d.M[i]+d.pre[i])/2};
+const run=(m,cm,cy,mv)=>{d.mm=I.map(nm[m]);console.log("\n",m,"~",cm,"| Y ~",cy);for(const [k,mm] of [["old",m],["mid",m],["new",m],["new","mm"]]){let r;try{const l=L[k];const q=l.sobelTest(l.lm(mm+" ~ "+cm,d),l.lm("Y ~ "+cy.replace("@",mm),d),{treat:"X",mediator:mm});r=[q.a,q.b,q.sb]}catch(e){r=e.message.slice(0,190)}console.log(k,mm,r)}
+ if(mv){const l=L.new,f=l.lm("Y ~ "+cy.replace("@",m),d);const p=l.predict(f,d),e={...d};for(const [v,h] of Object.entries(mv))e[v]=d[v].map((q,i)=>typeof h==="function"?q+h(i):q+h);const q=l.predict(f,e),mm2=I.map(i=>nm[m](i));console.log("predict change for",JSON.stringify(mv),q.fit?[q.fit[0]-p.fit[0],q.fit[5]-p.fit[5]]:[q[0]-p[0],q[5]-p[5]])}};
+run("I(M - pre)","X","X + @ + G*M",{pre:-1});run("I(pre - M)","X","X + @ + G*M",{pre:1});run("I(M - pre)","X","X + @ + G + M",{pre:-1});run("I(M - pre)","X","X + @ + G*pre",{M:1});run("I(pre - M)","X","X + @ + G*pre",{M:-1});run("I(M - pre)","X","X + @ + pre*age",{M:1});run("I(pre - M)","X","X + @ + pre*age",{M:-1});
+run("I(M - X)","X","X + @ + I(M + pre)",{M:1,pre:-1});run("I(M - X)","X","X + @ + I(C - M)",{M:1,C:1});run("I(M - pre)","X + pre","X + @ + I(C - M)",{M:1,C:1});run("I(M - pre)","X + pre","X + @ + I(M + C) + C");
+run("I(M - pre)","X + pre","X + @ + M");run("I(M - pre)","X + pre","X + @ + exp(M)");run("I(M - pre)","X + pre","X + @ + I(M^2)");run("I(M - pre)","X + pre","X + @ + I(M^3)");run("I(M - pre)","X + exp(pre)","X + @ + M");run("I(M - pre)","X + I(pre^2)","X + @ + I(M^2)");

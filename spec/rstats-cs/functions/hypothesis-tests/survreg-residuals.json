@@ -366,6 +366,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-p4-origin.test.ts",
+      "test/fix1492-surv-survreg.test.ts",
       "test/fuzz135-survival.test.ts",
       "test/scaleState148.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",

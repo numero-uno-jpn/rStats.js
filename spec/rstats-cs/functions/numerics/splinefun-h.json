@@ -270,6 +270,8 @@
   "verification": {
     "tests": [
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-num-numerics.test.ts",
+      "test/fix1492-q9-blank.test.ts",
       "test/fuzz1351-numerics-interp.test.ts",
       "test/issue125.test.ts",
       "test/issue380.test.ts",

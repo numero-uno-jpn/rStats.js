@@ -3,6 +3,7 @@
 // correlation), Shapiro-Wilk, k samples (Kruskal-Wallis, Fligner-Killeen, Bartlett, Welch's one-way, the pairwise
 // tests), blocks (Friedman, Quade) and counts (binomial, proportions, Poisson, chi-squared, Fisher, McNemar,
 // Cochran-Mantel-Haenszel). Each case is one R call; see test/helpers/fuzz.ts.
+import { FLIGNER_TIES, flignerSplitTies, groupsOf } from "./helpers/exactRanks.js";
 import { describe, expect, it } from "vitest";
 import {
   ansariTest,
@@ -74,7 +75,7 @@ const KS_TOL = (c: { opts: Record<string, unknown> }) => (c.opts.exact === false
 
 const CALLS: Record<string, FuzzCall> = {
   "t.test": { call: twoSample(tTest as never) },
-  "wilcox.test": { call: twoSample(wilcoxTest as never) },
+  "wilcox.test": { call: twoSample(wilcoxTest as never), rankedAsComputed: [340] },
   "var.test": { call: (i, o) => ht(varTest(nums(i.x), nums(i.y), o)) },
   "ansari.test": { call: (i, o) => ht(ansariTest(nums(i.x), nums(i.y), o)) },
   "mood.test": { call: (i, o) => ht(moodTest(nums(i.x), nums(i.y), o)) },
@@ -108,8 +109,27 @@ const CALLS: Record<string, FuzzCall> = {
 
 const rError = (re: RegExp) => (c: { r: { error?: string } }): boolean => re.test(c.r.error ?? "");
 const rValue = (c: { r: { value?: unknown } }): Record<string, unknown> => (c.r.value ?? {}) as Record<string, unknown>;
+/** R's expected first count n r T1 / (T1 + r T2) of two counts, where every other field agrees */
+const poissonExpected = (c: Parameters<KnownFuzz["when"]>[0]): boolean => {
+  const [x, T, R] = [nums(c.input.x), nums(c.input.T), rValue(c)];
+  const r = Number(c.opts.r ?? 1);
+  if (x.length !== 2 || r === 1) return false;
+  const near = (a: number, b: number): boolean => a === b || Math.abs(a - b) <= 1e-9 * Math.abs(b);
+  const t = CALLS["poisson.test"]!.call(c.input, { r, alternative: c.opts.alternative, confLevel: c.opts["conf.level"] }) as Record<string, unknown>;
+  return near(nums(R.parameter)[0]!, ((x[0]! + x[1]!) * r * T[0]!) / (T[0]! + r * T[1]!))
+    && ["statistic", "p", "conf", "estimate"].every((k) => nums(R[k]).every((v, i) => near([t[k]].flat()[i] as number, v)));
+};
+/** Whether R's estimate of ansari.test is an end of the range of its search (positive data) */
+const ansariAtEnd = (c: Parameters<KnownFuzz["when"]>[0]): boolean => {
+  const x = nums(c.input.x), y = nums(c.input.y), e = Number(rValue(c).estimate);
+  return [Math.min(...x) / Math.max(...y), Math.max(...x) / Math.min(...y)].some((end) => Math.abs(e - end) <= 1e-12 * end);
+};
+
 const KNOWN: KnownFuzz[] = [
+  { fn: "poisson.test", when: poissonExpected, reason: "1.49.2 (review htest6 H7), D0387: two counts and a ratio r other than 1: R's expected count1 has r on the other time base (the other fields agree)" },
+  { fn: "fligner.test", when: (c) => flignerSplitTies(groupsOf(nums(c.input.x), labels(c.input.g)), Number(rValue(c).statistic), flignerTest(nums(c.input.x), labels(c.input.g)).statistic), reason: FLIGNER_TIES },
   { fn: "ansari.test", when: rError(/object 'cint' not found/), reason: "D0242: R fails for conf.int with ties when the exact interval is asked for (by default for m, n < 50); rStats.js gives the normal approximation" },
+  { fn: "ansari.test", when: ansariAtEnd, reason: "1.49.2 (review4 R4): R's estimate is an end of its search range; rStats.js gives the crossing of the mean inside it" },
   { fn: "cor.test", when: (c) => c.opts.method === "kendall" && nums(c.input.x).filter((v, i) => !Number.isNaN(v) && !Number.isNaN(nums(c.input.y)[i]!)).length === 2, reason: "D0172: Kendall's tau of two pairs without the exact test: R NaN" },
   { fn: "oneway.test", when: (c) => c.opts["var.equal"] !== true && rValue(c).statistic?.toString() === "NaN", reason: "D0080: Welch's test with one constant group: R NaN, rStats.js the limit as its variance tends to 0" },
   { fn: "ks.test.pnorm", when: (c) => c.opts.alternative !== "two.sided" && rValue(c).p?.toString() === "NaN", reason: "D1004: one-sided exact p-value at a statistic that is a rounding residue above 0: R NaN, rStats.js 1" },

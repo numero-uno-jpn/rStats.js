@@ -1,0 +1,7 @@
+import {N,O,rng,T} from "./h.mjs";
+export const gen=s=>{const R=rng(s*311);const d={y:[],x:[],g:[],w:[]};const G=5+R.i(6);for(let k=0;k<G;k++){const a=R.n()*.35;for(let j=0;j<4+R.i(4);j++){const x=R.u();d.x.push(x);d.g.push("g"+k);d.w.push([0,1,2][R.i(3)]);const m=1/Math.max(.15,1+a+.5*x);let y=0;for(let q=0;q<4;q++)y-=Math.log(R.u());d.y.push(m*y/4)}}return d};
+const cf=[1,.01,2,4,12,30,100,365,1000,1e5];
+if(process.argv[2]==="one"){const d=gen(51);const o={family:"Gamma",weights:"w"};const S=r=>r.err??[r.logLik.toFixed(6),r.fixef.map(v=>v.toPrecision(5)).join(),r.theta.map(v=>v.toPrecision(5)).join(),"sig",r.sigma.toFixed(4),"min mu",Math.min(...r.fitted).toFixed(4),r.singular,r.warnings.join("|")].join(" ");
+for(const u of cf)for(const [n,L] of [["N",N],["O",O]])console.log(u,n,S(T(()=>L.glmer("y~x+(x|g)",{...d,x:d.x.map(v=>v*u)},o))));
+const b=N.glmer("y~x+(x|g)",{...d,x:d.x.map(v=>v*365)},o);console.log("start at that point",S(T(()=>N.glmer("y~x+(x|g)",d,{...o,start:{theta:[b.theta[0],b.theta[1]*365,b.theta[2]*365],fixef:[b.fixef[0],b.fixef[1]*365]}}))));console.log(d.w.filter(v=>v>0).length)}
+else{let n=0,bad=0;const t0=Date.now();for(let s=+process.argv[3];Date.now()-t0<50000;s++){const d=gen(s);const o={family:"Gamma"};const r=[1,12,365].map(u=>T(()=>N.glmer("y~x+(x|g)",{...d,x:d.x.map(v=>v*u)},o)));n++;const v=r.map(q=>q.err?NaN:q.logLik);if(Math.max(...v)-Math.min(...v)>1e-4||v.some(Number.isNaN)&&!v.every(Number.isNaN)){bad++;if(bad<8)console.log(s,d.y.length,v.join(" "),r.map(q=>q.err??q.singular).join())}}console.log(n,bad)}

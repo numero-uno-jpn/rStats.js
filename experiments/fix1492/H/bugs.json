@@ -1,0 +1,98 @@
+[
+  {
+    "item": "K1",
+    "severity": "high",
+    "area": "models",
+    "en": "modelTables and proj (fits without Error strata): for some row orders the projections used effects whose signs belong to another decomposition, so a group's mean or effect was given under another group's name, without a warning (about 0 to 2 % of random row orders of one-way designs)."
+  },
+  {
+    "item": "R2-1",
+    "severity": "medium",
+    "area": "models",
+    "en": "aov results (without Error strata) were refused by predict on a data frame, emmeans and related functions, and (weighted fits) by drop1 and step, although the same lm fit is accepted; dummyCoef of an aov fit with contrasts returned wrong effects without a warning."
+  },
+  {
+    "item": "R2-2",
+    "severity": "medium",
+    "area": "survival",
+    "en": "coxph, survreg and coxme fits with contrasts could not be used for predictions on new data: survfitCoxph(newdata), survregPredict(newdata), emmeans and jointTests stopped with an error."
+  },
+  {
+    "item": "R2-6",
+    "severity": "low",
+    "area": "models",
+    "en": "drop1, step, add1, extractAIC and predict given a fit they do not support failed with an internal TypeError, extractAIC of mixed models returned NaN, and predictionBandData of a glm fit returned NaN limits."
+  },
+  {
+    "item": "K5",
+    "severity": "low",
+    "area": "models",
+    "en": "predict of a coxph fit in array form failed with an internal TypeError."
+  },
+  {
+    "item": "R2-4",
+    "severity": "medium",
+    "area": "models",
+    "en": "rq and geeglm stopped with a singular-matrix error when levels declared a level with no observations."
+  },
+  {
+    "item": "R2-5",
+    "severity": "low",
+    "area": "meta",
+    "en": "predictRma returned empty results without a message when newmods was not an array (an object of columns or a single number)."
+  },
+  {
+    "item": "R2-7",
+    "severity": "low",
+    "area": "format",
+    "en": "format() of multinom, multinomSummary and survfitCoxph results printed tables without the names of the classes, terms and columns."
+  },
+  {
+    "item": "R2-3",
+    "severity": "medium",
+    "area": "plot",
+    "en": "forestPlotData and funnelPlotData drew the study intervals at 95 % whatever confidence level the meta-analysis was fitted with, so the level option of metagen, metabin and the other meta functions had no effect."
+  },
+  {
+    "item": "K4",
+    "severity": "low",
+    "area": "causal",
+    "en": "moderatedMediation computed its default moderator and treatment values from rows of weight 0 too."
+  },
+  {
+    "item": "R4-1",
+    "severity": "low",
+    "area": "usage",
+    "en": "aovEz reported a subject with one missing response as missing values in the response and in id."
+  },
+  {
+    "item": "R4-2",
+    "severity": "low",
+    "area": "usage",
+    "en": "metabin reported a study without events in either group as left out for missing values."
+  },
+  {
+    "item": "R4-3",
+    "severity": "low",
+    "area": "meta",
+    "en": "Functions of one kind of meta-analysis given another (rmaMh, rmaPeto, rmaGlmm, rmaMv) failed with internal TypeErrors, or funnelPlotData called the fit a meta-regression."
+  },
+  {
+    "item": "R4-4",
+    "severity": "low",
+    "area": "causal",
+    "en": "simSlopes, johnsonNeyman and the mediation functions given a mixed model failed with an internal TypeError."
+  },
+  {
+    "item": "R4-5",
+    "severity": "low",
+    "area": "format",
+    "en": "format() of an mle fit printed the covariance matrix without the parameter names."
+  },
+  {
+    "item": "R4-6",
+    "severity": "low",
+    "area": "plot",
+    "en": "forestPlotData did not use the study labels kept with a meta-analysis fit."
+  }
+]

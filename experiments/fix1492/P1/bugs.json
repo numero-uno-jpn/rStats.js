@@ -1,0 +1,10 @@
+[
+{"item":"O1","severity":"high","area":"clm","en":"A constant in a location offset was taken as information on the scale coefficients when the scale covariate was centred: code 1 and NaN standard errors. Introduced and repaired in 1.49.2."},
+{"item":"O2","severity":"high","area":"emmeans","en":"clmm without an intercept: the null basis lacked the constant of the thresholds, so estimable means were NaN and joint tests wrong. Introduced and repaired in 1.49.2."},
+{"item":"O3","severity":"high","area":"clmm","en":"Products and squares of a covariate 10 to 1000 half-ranges from 0: standard errors from a numerical Hessian in nearly collinear columns were up to 50 times too small, without a message."},
+{"item":"O4","severity":"medium","area":"clm","en":"Products with a covariate far from 0 in the location, scale or nominal part: code 1 and NaN standard errors."},
+{"item":"O4b","severity":"medium","area":"polr","en":"Products with a covariate far from 0: standard errors off by up to 2e-4, non-convergence, NaN profile limits; an offset of 1000 stopped the fit."},
+{"item":"O5","severity":"medium","area":"emmeans","en":"lmer and glmer with a cell of weight 0 only: estimable means NaN."},
+{"item":"O6","severity":"medium","area":"clm","en":"Scale covariate far from 0 with a numeric nominal variable: a valid fit was called invalid (code -3)."},
+{"item":"O7","severity":"low","area":"clm","en":"The documentation said that the origin of a nominal covariate does not change the code -3; it can when thresholds cross at a row of the data."}
+]

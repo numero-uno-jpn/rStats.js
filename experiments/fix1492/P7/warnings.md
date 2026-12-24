@@ -1,0 +1,7 @@
+- simSlopes, johnsonNeyman, new errors: a predictor with "no single slope" (a curved term such as I(M^2) beside it), a term with "a column for every level", and a predictor in an offset. Before 1.49.2 some of these gave a number.
+- sobelTest, mediationMonteCarlo: the existing interaction error now also for interactions written with calls.
+- moderatedMediation: the error that a model "does not take the term" also for other terms of the mediator beside log(M).
+- mqcc: "newdata as a list of matrices must have one column for each variable, all of one length".
+- rank: naLast "k", "f", "la": "must be one of".
+- smoothRoc, varRoc: "ROC curve not smoothable (not enough points)." for more curves.
+- No longer errors: see X4, X6, A3, C1, C2, C4, C8 in changelog.md.

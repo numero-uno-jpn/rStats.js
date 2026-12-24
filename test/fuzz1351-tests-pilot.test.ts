@@ -4,6 +4,7 @@
 // test/helpers/fuzz.ts.
 import { describe, expect, it } from "vitest";
 import { numDEpi, powerCT, powerEpi, powerPaired2x2, ssizeCT, ssizeEpi, type CTPilot, type EpiPilot } from "../src/entries/tests.js";
+import { directedPower } from "./helpers/paired2x2.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
 import { mergeTiedTimes } from "../src/models/tiedTimes.js";
@@ -89,6 +90,19 @@ const rNum = (c: FuzzCase, k: string): number => nums((c.r.value as Record<strin
 // R's value of the pilot measure is NA where rStats.js stops (rho2 of a constant X1 or X2, fewer than 2 subjects)
 const epiNA = (c: FuzzCase): boolean => c.r.error === undefined && (Number.isNaN(rNum(c, "rho2")) || Number.isNaN(rNum(c, "p")));
 
+/** exact2x2 takes the rejecting tail from pb >= pc, not from the side of the null odds ratio pb / pc lies on */
+function otherTail(c: FuzzCase): boolean {
+  const o = camelOptions(c.opts) as { nullOddsRatio?: number; strict?: boolean; alternative?: string; errbound?: number };
+  const pb = n1(c.input.pb), pc = n1(c.input.pc);
+  const mineUp = pb >= pc * (o.nullOddsRatio ?? 1), rUp = pb >= pc;
+  if (mineUp === rUp || (o.strict === true && o.alternative !== "one.sided")) return false;
+  const e = Math.max(o.errbound ?? 1e-6, 1e-9);
+  const mine = powerPaired2x2(n1(c.input.pb), n1(c.input.pc), n1(c.input.npairs), o as never).power;
+  const level = ((o as { sigLevel?: number }).sigLevel ?? 0.05) / (o.alternative === "one.sided" ? 1 : 2);
+  const directed = (up: boolean): number => directedPower(pb, pc, n1(c.input.npairs), o.nullOddsRatio ?? 1, level, up);
+  return Math.abs(directed(rUp) - rNum(c, "power")) <= e && Math.abs(directed(mineUp) - mine) <= e;
+}
+
 const KNOWN: KnownFuzz[] = [
   ...(["powerCT", "ssizeCT"] as const).map((fn) => ({
     fn,
@@ -129,6 +143,11 @@ const KNOWN: KnownFuzz[] = [
     when: (c: FuzzCase) => c.r.error === undefined && firstCensored(c),
     reason: "D1076: powerSurvEpi's lambda at the control group's first time counts its censorings as failures ((d_1 + c_1) / n_1); rStats.js d_1 / n_1, so the lambda table from row 1, pC, pE and the power or sizes differ",
   })),
+  {
+    fn: "powerPaired2x2",
+    when: otherTail,
+    reason: "1.49.2 (review htest-4 P2, r-bug): with a null odds ratio other than 1, exact2x2 rejects in the tail pb >= pc chooses, not in the one of the alternative against the null (check: by enumeration, R's value is the other tail's power)",
+  },
 ];
 
 describe("fuzz1351-tests-pilot: the pilot-data forms of powerSurvEpi and powerPaired2x2 on covering arrays", () => {

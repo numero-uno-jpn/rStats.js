@@ -1,0 +1,55 @@
+     × with regressors: the errors of the regression 1031ms
+     × seasonal dummies: no seasonal difference (R: ARIMA(1,0,2)) 45394ms
+     × with lambda: the transformed series 1750ms
+     × damped = true is never the model without a trend 86ms
+     × bias adjustment with simulated intervals 51ms
+     × forecastStlm follows the fit's biasadj 219ms
+     × too few values are an error, not NaN 1ms
+     × newxreg without regressors is an error 1ms
+     × is an error when shorter 1ms
+     × whatever the lower end of the grid 23ms
+     × order 1,1,0 seasonal 0,0,0 9ms
+     × order 0,1,1 seasonal 0,0,0 11ms
+     × order 1,0,0 seasonal 0,1,0 10ms
+     × order 0,2,1 seasonal 0,0,0 5ms
+     × a series of 1e200 too 1ms
+     × adds the drift once per cycle, with its standard error 1ms
+     × a fractional lag is an error, not undefined forecasts 2ms
+     × leaves out redundant and constant columns 1ms
+     × does not depend on the origin or unit of a column 1ms
+     × needs one response per row 1ms
+     × meanf 4ms
+     × naive 0ms
+     × rwf 0ms
+     × snaive 0ms
+     × ses 11ms
+     × holt 47ms
+     × hw 172ms
+     × thetaf 24ms
+     × stlf 193ms
+     × forecast 167ms
+     × forecast(ar) 1ms
+     × forecastEts 5ms
+     × forecastFromArima 17ms
+     × forecastArima 4ms
+     × forecastStlm 238ms
+     × tslm 2ms
+     × predictHoltWinters takes a fraction and refuses another number 6ms
+     × runsTest, adfTest, tsFilter, boxTest, holtWinters 1ms
+     × ar takes R's other name of yule-walker 60008ms
+     × adfTest needs more rows than coefficients 1ms
+     × whiteTest has q - 1 components 3ms
+     × accuracy 0ms
+     × supsmu 1ms
+     × tsFilter init has one value per coefficient 0ms
+     × tslm: a season never observed has no forecast 3ms
+     × fourier truncates n 1ms
+     × predictAr of no horizon has no standard error 0ms
+     × a fractional frequency is named 0ms
+     × hw with simple starts and a missing value in the first period 4ms
+     × a period of 0 or below is a period of the year before 1ms
+     × monthly or quarterly only 0ms
+     × the exchange's days of mourning of 2018-12-05 and 2025-01-09 1ms
+     × findfrequency of a huge series 2ms
+     × specPgram and cpgram of values with a large common part 1ms
+      Tests  54 failed | 2 passed (56)

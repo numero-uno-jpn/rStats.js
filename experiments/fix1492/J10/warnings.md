@@ -1,0 +1,5 @@
+- predictRma, predictRmaMv, error (new): "<function>: the model dropped redundant moderators, and 'newmods' has a value for them: give the moderators kept only"
+- coxme, errors (new texts; an error before too): "coxme: one of the covariates is a constant ('one')"; "coxme: the covariate 'x2' is a linear combination of the others: leave it out"
+- glmer: "PIRLS loop resulted in NaN value" and rma: "Model matrix is not full rank." are given for fewer data.
+- predict (lm, glm): "prediction from rank-deficient fit; attr(*, \"non-estim\") has doubtful cases" is now also given when another predictor has a large unit.
+- coxph, survreg, coxme: "Invalid weights" is no longer given for "" in the weights' column.

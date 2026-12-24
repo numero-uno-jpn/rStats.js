@@ -1,0 +1,4 @@
+- `sobelTest`, `mediationMonteCarlo`, `moderatedMediation`, `simSlopes`: a mediator or predictor written as a call (`I(pre - M)`) has the effect that the same numbers in a data column have, whatever the spelling and the order of the terms; offsets with the mediator count; well-defined effects beside unrelated terms such as `log(W)` are no longer refused.
+- `clmConfint` with a scale model: a limit is a point where the likelihood-ratio statistic has the level; jumps are no longer reported where there are none. Slower with a scale model.
+- `null` in the place of the options is no options, where the position takes options only.
+- `ksTest(x, "pnorm")` again says that the function itself is to be given, not its name.

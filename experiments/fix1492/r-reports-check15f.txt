@@ -1,0 +1,600 @@
+## R123
+metafor 5.2.1 beta 0.1666667 QE 0 | lm beta 0.1666667 weighted residual sum 1.666667 | by hand 1.666667 
+one estimate changed by 1e-6: beta 0.1666668 QE 6.75e-12 
+## R116
+logLik -313.4081 code 0 | thresholds at 0: -0.4548549 0.7226062 1.764868 | smallest step over the data: 0.9255431 
+logLik -313.4081 code -3 | thresholds at 0: -12.91841 -16.40774 -17.61006 | smallest step over the data: 0.9255431 
+## manual
+naiveBayes                package:e1071                R Documentation
+
+_N_a_i_v_e _B_a_y_e_s _C_l_a_s_s_i_f_i_e_r
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Computes the conditional a-posterior probabilities of a
+     categorical class variable given independent predictor variables
+     using the Bayes rule.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'formula'
+     naiveBayes(formula, data, laplace = 0, ..., subset, na.action = na.pass)
+     ## Default S3 method:
+     naiveBayes(x, y, laplace = 0, ...)
+     
+     
+     ## S3 method for class 'naiveBayes'
+     predict(object, newdata,
+       type = c("class", "raw"), threshold = 0.001, eps = 0, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: A numeric matrix, or a data frame of categorical and/or
+          numeric variables.
+
+       y: Class vector.
+
+ formula: A formula of the form ‘class ~ x1 + x2 + ...’. Interactions
+          are not allowed.
+
+    data: Either a data frame of predictors (categorical and/or
+          numeric) or a contingency table.
+
+ laplace: positive double controlling Laplace smoothing. The default
+          (0) disables Laplace smoothing.
+
+     ...: Currently not used.
+
+  subset: For data given in a data frame, an index vector specifying
+          the cases to be used in the training sample.  (NOTE: If
+          given, this argument must be named.)
+
+na.action: A function to specify the action to be taken if ‘NA’s are
+          found. The default action is not to count them for the
+          computation of the probability factors. An alternative is
+          na.omit, which leads to rejection of cases with missing
+          values on any required variable.  (NOTE: If given, this
+          argument must be named.)
+
+  object: An object of class ‘"naiveBayes"’.
+
+ newdata: A dataframe with new predictors (with possibly fewer columns
+          than the training data). Note that the column names of
+          ‘newdata’ are matched against the training data ones.
+
+    type: If ‘"raw"’, the conditional a-posterior probabilities for
+          each class are returned, and the class with maximal
+          probability else.
+
+threshold: Value replacing cells with probabilities within ‘eps’ range.
+
+     eps: double for specifying an epsilon-range to apply laplace
+          smoothing (to replace zero or close-zero probabilities by
+          ‘theshold’.)
+
+_D_e_t_a_i_l_s:
+
+     The standard naive Bayes classifier (at least this implementation)
+     assumes independence of the predictor variables, and Gaussian
+     distribution (given the target class) of metric predictors.  For
+     attributes with missing values, the corresponding table entries
+     are omitted for prediction.
+
+_V_a_l_u_e:
+
+     An object of class ‘"naiveBayes"’ including components:
+
+ apriori: Class distribution for the dependent variable.
+
+  tables: A list of tables, one for each predictor variable. For each
+          categorical variable a table giving, for each attribute
+          level, the conditional probabilities given the target class.
+          For each numeric variable, a table giving, for each target
+          class, mean and standard deviation of the (sub-)variable.
+
+_A_u_t_h_o_r(_s):
+
+     David Meyer <mailto:David.Meyer@R-project.org>. Laplace smoothing
+     enhancement by Jinghao Xue.
+
+_E_x_a_m_p_l_e_s:
+
+     ## Categorical data only:
+     data(HouseVotes84, package = "mlbench")
+     model <- naiveBayes(Class ~ ., data = HouseVotes84)
+     predict(model, HouseVotes84[1:10,])
+     predict(model, HouseVotes84[1:10,], type = "raw")
+     
+     pred <- predict(model, HouseVotes84)
+     table(pred, HouseVotes84$Class)
+     
+     ## using laplace smoothing:
+     model <- naiveBayes(Class ~ ., data = HouseVotes84, laplace = 3)
+     pred <- predict(model, HouseVotes84[,-1])
+     table(pred, HouseVotes84$Class)
+     
+     
+     ## Example of using a contingency table:
+     data(Titanic)
+     m <- naiveBayes(Survived ~ ., data = Titanic)
+     m
+     predict(m, as.data.frame(Titanic))
+     
+     ## Example with metric predictors:
+     data(iris)
+     m <- naiveBayes(Species ~ ., data = iris)
+     ## alternatively:
+     m <- naiveBayes(iris[,-5], iris[,5])
+     m
+     table(predict(m, iris), iris[,5])
+     
+
+roc.test                 package:pROC                  R Documentation
+
+_C_o_m_p_a_r_e _t_w_o _R_O_C _c_u_r_v_e_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function compares two correlated (or paired) or uncorrelated
+     (unpaired) ROC curves. Delong and bootstrap methods test for a
+     difference in the (partial) AUC of the ROC curves. The Venkatraman
+     method tests if the two curves are perfectly superposed. The
+     sensitivity and specificity methods test if the sensitivity
+     (respectively specificity) of the ROC curves are different at the
+     given level of specificity (respectively sensitivity).  Several
+     syntaxes are available: two object of class roc (which can be AUC
+     or smoothed ROC), or either three vectors (response, predictor1,
+     predictor2) or a response vector and a matrix or data.frame with
+     two columns (predictors).
+
+_U_s_a_g_e:
+
+     # roc.test(...)
+     ## S3 method for class 'roc'
+     roc.test(roc1, roc2, method=c("delong", "bootstrap",
+     "venkatraman", "sensitivity", "specificity"), sensitivity = NULL,
+     specificity = NULL, alternative = c("two.sided", "less", "greater"),
+     paired=NULL, reuse.auc=TRUE, boot.n=2000, boot.stratified=TRUE,
+     ties.method="first", progress = NULL,
+     parallel=FALSE, conf.level=0.95, ...)
+     ## S3 method for class 'auc'
+     roc.test(roc1, roc2, ...)
+     ## S3 method for class 'smooth.roc'
+     roc.test(roc1, roc2, ...)
+     ## S3 method for class 'formula'
+     roc.test(formula, data, ...)
+     ## Default S3 method:
+     roc.test(response, predictor1, predictor2=NULL,
+     na.rm=TRUE, method=NULL, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+roc1, roc2: the two ROC curves to compare. Either “roc”, “auc” or
+          “smooth.roc” objects (types can be mixed).
+
+response: a vector or factor, as for the roc function.
+
+predictor1: a numeric or ordered vector as for the roc function, or a
+          matrix or data.frame with predictors two colums.
+
+predictor2: only if predictor1 was a vector, the second predictor as a
+          numeric vector.
+
+ formula: a formula of the type response~predictor1+predictor2.
+          Additional arguments ‘data’, ‘subset’ and ‘na.action’ are
+          supported, see ‘model.frame’ for more details.
+
+    data: a matrix or data.frame containing the variables in the
+          formula. See ‘model.frame’ for more details.
+
+   na.rm: if ‘TRUE’, the observations with ‘NA’ values will be removed.
+
+  method: the method to use, either “delong”, “bootstrap” or
+          “venkatraman”. The first letter is sufficient. If omitted,
+          the appropriate method is selected as explained in details.
+
+sensitivity, specificity: if ‘method="sensitivity"’ or
+          ‘method="specificity"’, the respective level where the test
+          must be assessed as a numeric of length 1.
+
+alternative: specifies the alternative hypothesis. Either of
+          “two.sided”, “less” or “greater”. The first letter is
+          sufficient. Default: “two.sided”. Only “two.sided” is
+          available with ‘method="venkatraman"’.
+
+  paired: a logical indicating whether you want a paired roc.test.  If
+          ‘NULL’, the paired status will be auto-detected by
+          ‘are.paired’.  If ‘TRUE’ but the paired status cannot be
+          assessed by ‘are.paired’ will produce an error.
+
+reuse.auc: if ‘TRUE’ (default) and the “roc” objects contain an “auc”
+          field, re-use these specifications for the test. See the _AUC
+          specification_ section for more details.
+
+  boot.n: for ‘method="bootstrap"’ and ‘method="venkatraman"’ only: the
+          number of bootstrap replicates or permutations. Default:
+          <2000>.
+
+boot.stratified: for ‘method="bootstrap"’ only: should the bootstrap be
+          stratified (same number of cases/controls in each replicate
+          than in the original sample) or not. Ignored with
+          ‘method="venkatraman"’. Default: <TRUE>.
+
+ties.method: for ‘method="venkatraman"’ only: argument for ‘rank’
+          specifying how ties are handled. Defaults to “first” as
+          described in the paper.
+
+progress: DEPRECATED. A value other than ‘NULL’ will produce a warning.
+          The argument will be removed in a future version.
+
+parallel: DEPRECATED. A value other than ‘FALSE’ will produce a
+          warning.  The argument will be removed in a future version.
+
+conf.level: a numeric scalar between 0 and 1 (non-inclusive) which
+          species the confidence level to use for any calculated CI's.
+
+     ...: further arguments passed to or from other methods, especially
+          arguments for ‘roc’ and ‘roc.test.roc’ when calling
+          ‘roc.test.default’ or ‘roc.test.formula’.  Arguments for
+          ‘auc’, and ‘txtProgressBar’ (only ‘char’ and ‘style’) if
+          applicable.
+
+_D_e_t_a_i_l_s:
+
+     This function compares two ROC curves. It is typically called with
+     the two roc objects to compare. ‘roc.test.default’ is provided as
+     a convenience method and creates two roc objects before calling
+     ‘roc.test.roc’.
+
+     Three methods are available: “delong”, “bootstrap” and
+     “venkatraman” (see “Computational details” section below).
+     “delong” and “bootstrap” are tests over the AUC whereas
+     “venkatraman” compares the the ROC curves themselves.
+
+     Default is to use “delong” method except for comparison of partial
+     AUC, smoothed curves and curves with different ‘direction’, where
+     ‘bootstrap’ is used. Using “delong” for partial AUC and smoothed
+     ROCs is not supported in pROC and result in an error.  It is
+     spurious to use “delong” for ‘roc’ with different ‘direction’ (a
+     warning is issued but the spurious comparison is enforced).
+     “venkatraman”'s test cannot be employed to compare smoothed ROC
+     curves, or curves with partial AUC specifications. In addition,
+     and comparison of ROC curves with different ‘direction’ should be
+     used with care (a warning is produced as well).
+
+     If ‘alternative="two.sided"’, a two-sided test for difference in
+     AUC is performed. If ‘alternative="less"’, the alternative is that
+     the AUC of roc1 is smaller than the AUC of roc2. For
+     ‘method="venkatraman"’, only “two.sided” test is available.
+
+     If the ‘paired’ argument is not provided, the ‘are.paired’
+     function is employed to detect the paired status of the ROC
+     curves. It will test if the original ‘response’ is identical
+     between the two ROC curves (this is always the case if the call is
+     made with ‘roc.test.default’). This detection is unlikely to raise
+     false positives, but this possibility cannot be excluded entierly.
+     It would require equal sample sizes and ‘response’ values and
+     order in both ROC curves. If it happens to you, use
+     ‘paired=FALSE’.  If you know the ROC curves are paired you can
+     pass ‘paired=TRUE’. However this is useless as it will be tested
+     anyway.
+
+     For smoothed ROC curves, smoothing is performed again at each
+     bootstrap replicate with the parameters originally provided.  If a
+     density smoothing was performed with user-provided ‘density.cases’
+     or ‘density.controls’ the bootstrap cannot be performed and an
+     error is issued.
+
+_V_a_l_u_e:
+
+     A list of class "htest" with following content:
+
+ p.value: the p-value of the test.
+
+statistic: the value of the Z (‘method="delong"’) or D
+          (‘method="bootstrap"’) statistics.
+
+conf.int: the confidence interval of the test (currently only returned
+          for the paired DeLong's test). Has an attribute ‘conf.level’
+          specifiying the level of the test.
+
+alternative: the alternative hypothesis.
+
+  method: the character string “DeLong's test for two correlated ROC
+          curves” (if ‘method="delong"’) or “Bootstrap test for two
+          correlated ROC curves” (if ‘method="bootstrap"’).
+
+null.value: the expected value of the statistic under the null
+          hypothesis, that is 0.
+
+estimate: the AUC in the two ROC curves.
+
+data.name: the names of the data that was used.
+
+parameter: for ‘method="bootstrap"’ only: the values of the ‘boot.n’
+          and ‘boot.stratified’ arguments.
+
+_A_U_C _s_p_e_c_i_f_i_c_a_t_i_o_n:
+
+     The comparison of the AUC of the ROC curves needs a specification
+     of the AUC. The specification is defined by:
+
+       1. the “auc” field in the “roc” objects if ‘reuse.auc’ is set to
+          ‘TRUE’ (default)
+
+       2. passing the specification to ‘auc’ with ...  (arguments
+          ‘partial.auc’, ‘partial.auc.correct’ and
+          ‘partial.auc.focus’). In this case, you must ensure either
+          that the ‘roc’ object do not contain an ‘auc’ field (if you
+          called ‘roc’ with ‘auc=FALSE’), or set ‘reuse.auc=FALSE’.
+
+     If ‘reuse.auc=FALSE’ the ‘auc’ function will always be called with
+     ‘...’ to determine the specification, even if the “roc” objects do
+     contain an ‘auc’ field.
+
+     As well if the “roc” objects do not contain an ‘auc’ field, the
+     ‘auc’ function will always be called with ‘...’ to determine the
+     specification.
+
+     The AUC specification is ignored in the Venkatraman test.
+
+     Warning: if the roc object passed to roc.test contains an ‘auc’
+     field and ‘reuse.auc=TRUE’, auc is not called and arguments such
+     as ‘partial.auc’ are silently ignored.
+
+_C_o_m_p_u_t_a_t_i_o_n _d_e_t_a_i_l_s:
+
+     With ‘method="bootstrap"’, the processing is done as follow:
+
+       1. ‘boot.n’ bootstrap replicates are drawn from the data. If
+          ‘boot.stratified’ is <TRUE>, each replicate contains exactly
+          the same number of controls and cases than the original
+          sample, otherwise if <FALSE> the numbers can vary.
+
+       2. for each bootstrap replicate, the AUC of the two ROC curves
+          are computed and the difference is stored.
+
+       3. The following formula is used:
+
+                                 D=(AUC1-AUC2)/s                        
+          
+          where s is the standard deviation of the bootstrap
+          differences and AUC1 and AUC2 the AUC of the two (original)
+          ROC curves.
+
+       4. <D> is then compared to the normal distribution, according to
+          the value of ‘alternative’.
+
+     See also the Bootstrap section in this package's documentation.
+
+     With ‘method="delong"’, the processing is done as described in
+     DeLong _et al._ (1988) for paired ROC curves, using the algorithm
+     of Sun and Xu (2014). Only comparison of two ROC curves is
+     implemented. The method has been extended for unpaired ROC curves
+     where the p-value is computed with an unpaired t-test with unequal
+     sample size and unequal variance, with
+
+              D=(V^r(theta^r) - V^s(theta^s)) / sqrt(S^r + S^s)         
+     
+     With ‘method="venkatraman"’, the processing is done as described
+     in Venkatraman and Begg (1996) (for paired ROC curves) and
+     Venkatraman (2000) (for unpaired ROC curves) with ‘boot.n’
+     permutation of sample ranks (with ties breaking). For consistency
+     reasons, the same argument ‘boot.n’ as in bootstrap defines the
+     number of permutations to execute, even though no bootstrap is
+     performed.
+
+     For ‘method="specificity"’, the test assesses if the sensitivity
+     of the ROC curves are different at the level of specificity given
+     by the ‘specificity’ argument, which must be a numeric of length
+     1. Bootstrap is employed as with ‘method="bootstrap"’ and ‘boot.n’
+     and ‘boot.stratified’ are available. This is identical to the test
+     proposed by Pepe _et al._ (2009).  The ‘method="sensitivity"’ is
+     very similar, but assesses if the specificity of the ROC curves
+     are different at the level of sensitivity given by the
+     ‘sensitivity’ argument.
+
+_W_a_r_n_i_n_g_s:
+
+     If “auc” specifications are different in both roc objects, the
+     warning “Different AUC specifications in the ROC curves. Enforcing
+     the inconsistency, but unexpected results may be produced.” is
+     issued. Unexpected results may be produced.
+
+     If one or both ROC curves are “smooth.roc” objects with different
+     smoothing specifications, the warning “Different smoothing
+     parameters in the ROC curves. Enforcing the inconsistency, but
+     unexpected results may be produced.” is issued.  This warning can
+     be benign, especially if ROC curves were generated with ‘roc(...,
+     smooth=TRUE)’ with different arguments to other functions (such as
+     plot), or if you really want to compare two ROC curves smoothed
+     differently.
+
+     If ‘method="venkatraman"’, and ‘alternative’ is “less” or
+     “greater”, the warning “Only two-sided tests are available for
+     Venkatraman. Performing two-sided test instead.” is produced and a
+     two tailed test is performed.
+
+     Both DeLong and Venkatraman's test ignores the direction of the
+     ROC curve so that if two ROC curves have a different differ in the
+     value of ‘direction’, the warning “(DeLong|Venkatraman)'s test
+     should not be applied to ROC curves with different directions.” is
+     printed. However, the spurious test is enforced.
+
+     If ‘boot.stratified=FALSE’ and the sample has a large imbalance
+     between cases and controls, it could happen that one or more of
+     the replicates contains no case or control observation, or that
+     there are not enough points for smoothing, producing a ‘NA’ area.
+     The warning “NA value(s) produced during bootstrap were ignored.”
+     will be issued and the observation will be ignored. If you have a
+     large imbalance in your sample, it could be safer to keep
+     ‘boot.stratified=TRUE’.
+
+     When both ROC curves have an ‘auc’ of 1 (or 100%), their variances
+     and covariance will always be null, and therefore the p-value will
+     always be 1. This is true for both “delong”, “bootstrap” and
+     “venkatraman” methods. This result is misleading, as the variances
+     and covariance are of course not null.  A ‘warning’ will be
+     displayed to inform of this condition, and of the misleading
+     output.
+
+_E_r_r_o_r_s:
+
+     An error will also occur if you give a ‘predictor2’ when
+     ‘predictor1’ is a ‘matrix’ or a ‘data.frame’, if ‘predictor1’ has
+     more than two columns, or if you do not give a ‘predictor2’ when
+     ‘predictor1’ is a vector.
+
+     If ‘density.cases’ and ‘density.controls’ were provided for
+     smoothing, the error “Cannot compute the statistic on ROC curves
+     smoothed with density.controls and density.cases.” is issued.
+
+     If ‘method="venkatraman"’ and one of the ROC curves is smoothed,
+     the error “Using Venkatraman's test for smoothed ROCs is not
+     supported.” is produced.
+
+     With ‘method="specificity"’, the error “Argument 'specificity'
+     must be numeric of length 1 for a specificity test.” is given
+     unless the specificity argument is specified as a numeric of
+     length 1. The “Argument 'sensitivity' must be numeric of length 1
+     for a sensitivity test.” message is given for
+     ‘method="sensitivity"’ under similar conditions.
+
+_A_c_k_n_o_w_l_e_d_g_e_m_e_n_t_s:
+
+     We would like to thank E. S. Venkatraman and Colin B. Begg for
+     their support in the implementation of their test.
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Elisabeth R. DeLong, David M. DeLong and Daniel L. Clarke-Pearson
+     (1988) ``Comparing the areas under two or more correlated receiver
+     operating characteristic curves: a nonparametric approach''.
+     _Biometrics_ *44*, 837-845.
+
+     James A. Hanley and Barbara J. McNeil (1982) ``The meaning and use
+     of the area under a receiver operating characteristic (ROC)
+     curve''. _Radiology_ *143*, 29-36.
+
+     Margaret Pepe, Gary Longton and Holly Janes (2009) ``Estimation
+     and Comparison of Receiver Operating Characteristic Curves''. _The
+     Stata journal_ *9*, 1.
+
+     Xavier Robin, Natacha Turck, Jean-Charles Sanchez and Markus
+     Müller (2009) ``Combination of protein biomarkers''. _useR! 2009_,
+     Rennes.
+     <https://www.r-project.org/nosvn/conferences/useR-2009/abstracts/user_author.html>
+
+     Xavier Robin, Natacha Turck, Alexandre Hainard, _et al._ (2011)
+     ``pROC: an open-source package for R and S+ to analyze and compare
+     ROC curves''. _BMC Bioinformatics_, *7*, 77.  DOI:
+     doi:10.1186/1471-2105-12-77
+     <https://doi.org/10.1186/1471-2105-12-77>.
+
+     Xu Sun and Weichao Xu (2014) ``Fast Implementation of DeLongs
+     Algorithm for Comparing the Areas Under Correlated Receiver
+     Operating Characteristic Curves''. _IEEE Signal Processing
+     Letters_, *21*, 1389-1393.  DOI: doi:10.1109/LSP.2014.2337313
+     <https://doi.org/10.1109/LSP.2014.2337313>.
+
+     E. S. Venkatraman and Colin B. Begg (1996) ``A distribution-free
+     procedure for comparing receiver operating characteristic curves
+     from a paired experiment''. _Biometrika_ *83*, 835-848.  DOI:
+     doi:10.1093/biomet/83.4.835
+     <https://doi.org/10.1093/biomet/83.4.835>.
+
+     E. S. Venkatraman (2000) ``A Permutation Test to Compare Receiver
+     Operating Characteristic Curves''. _Biometrics_ *56*, 1134-1138.
+     DOI: doi:10.1111/j.0006-341X.2000.01134.x
+     <https://doi.org/10.1111/j.0006-341X.2000.01134.x>.
+
+     Hadley Wickham (2011) ``The Split-Apply-Combine Strategy for Data
+     Analysis''. _Journal of Statistical Software_, *40*, 1-29.  URL:
+     doi:10.18637/jss.v040.i01 <https://doi.org/10.18637/jss.v040.i01>.
+
+_S_e_e _A_l_s_o:
+
+     ‘roc’, ‘power.roc.test’
+
+_E_x_a_m_p_l_e_s:
+
+     data(aSAH)
+     
+     # Basic example with 2 roc objects
+     roc1 <- roc(aSAH$outcome, aSAH$s100b)
+     roc2 <- roc(aSAH$outcome, aSAH$wfns)
+     roc.test(roc1, roc2)
+     
+     ## Not run:
+     
+     # The latter used Delong's test. To use bootstrap test:
+     roc.test(roc1, roc2, method="bootstrap")
+     # Increase boot.n for a more precise p-value:
+     roc.test(roc1, roc2, method="bootstrap", boot.n=10000)
+     ## End(Not run)
+     
+     
+     # Alternative syntaxes
+     roc.test(aSAH$outcome, aSAH$s100b, aSAH$wfns)
+     roc.test(aSAH$outcome, data.frame(aSAH$s100b, aSAH$wfns))
+     
+     # If we had a good a priori reason to think that wfns gives a
+     # better classification than s100b (in other words, AUC of roc1
+     # should be lower than AUC of roc2):
+     roc.test(roc1, roc2, alternative="less")
+     
+     ## Not run:
+     
+     # Comparison can be done on smoothed ROCs
+     # Smoothing is re-done at each iteration, and execution is slow
+     roc.test(smooth(roc1), smooth(roc2))
+     # or:
+     roc.test(aSAH$outcome, aSAH$s100b, aSAH$wfns, smooth=TRUE, boot.n=100)
+     ## End(Not run)
+     
+     # or from an AUC (no smoothing)
+     roc.test(auc(roc1), roc2)
+     
+     ## Not run:
+     
+     # Comparison of partial AUC:
+     roc3 <- roc(aSAH$outcome, aSAH$s100b, partial.auc=c(1, 0.8), partial.auc.focus="se")
+     roc4 <- roc(aSAH$outcome, aSAH$wfns, partial.auc=c(1, 0.8), partial.auc.focus="se")
+     roc.test(roc3, roc4)
+     # This is strictly equivalent to:
+     roc.test(roc3, roc4, method="bootstrap")
+     
+     # Alternatively, we could re-use roc1 and roc2 to get the same result:
+     roc.test(roc1, roc2, reuse.auc=FALSE, partial.auc=c(1, 0.8), partial.auc.focus="se")
+     
+     # Comparison on specificity and sensitivity
+     roc.test(roc1, roc2, method="specificity", specificity=0.9)
+     roc.test(roc1, roc2, method="sensitivity", sensitivity=0.9)
+     ## End(Not run)
+     
+     
+     # Spurious use of DeLong's test with different direction:
+     roc5 <- roc(aSAH$outcome, aSAH$s100b, direction="<")
+     roc6 <- roc(aSAH$outcome, aSAH$s100b, direction=">")
+     roc.test(roc5, roc6, method="delong")
+     
+     ## Not run:
+     
+     # Comparisons of the ROC curves
+     roc.test(roc1, roc2, method="venkatraman")
+     ## End(Not run)
+     
+     
+     # Unpaired tests
+     roc7 <- roc(aSAH$outcome, aSAH$s100b)
+     # artificially create an roc8 unpaired with roc7
+     roc8 <- roc(aSAH$outcome[1:100], aSAH$s100b[1:100])
+     ## Not run:
+     
+     roc.test(roc7, roc8, paired=FALSE, method="delong")
+     roc.test(roc7, roc8, paired=FALSE, method="bootstrap")
+     roc.test(roc7, roc8, paired=FALSE, method="venkatraman")
+     roc.test(roc7, roc8, paired=FALSE, method="specificity", specificity=0.9)
+     ## End(Not run)
+     
+

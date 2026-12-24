@@ -1,0 +1,4 @@
+import{N,O,U,G,T,f6,seed}from'./h.mjs';
+for(const [ord,se] of [[[1,2,0],[0,1,0]],[[0,1,1],[0,1,1]],[[1,1,0],[0,1,0]]]){seed(5);let l=0,b=0;const y0=Array.from({length:36},(_,t)=>{b=.5*b+G();l+=b*.5;return l+3*Math.sin(t*Math.PI/2)+G()});const nx=Array.from({length:4},()=>0);
+for(const L of[0,1000,2000,5000,10000,20000,30000,50000,1e6]){const y=y0.map(v=>v+L);const o={order:ord,seasonal:{order:se,period:4}};const r=[N,O].map(L_=>{const f=T(()=>L_.arima(y,o));if(f.err)return f.err;const p=L_.predictArima(f,4);return f6([f.loglik,f.sigma2,...f.coef,p.pred[3]-L,p.se[3]])});
+const q=T(()=>N.forecastArima(y,{order:ord,seasonal:se,frequency:4}));const fo=T(()=>N.forecastFromArima(q,{h:4}));console.log(ord,se,L,'new',r[0],'old',r[1],'fcA',f6([q.loglik,q.sigma2,...q.coef||[q.err],fo.mean?.[3]-L]))}}

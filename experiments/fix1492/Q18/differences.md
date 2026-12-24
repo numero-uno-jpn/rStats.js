@@ -1,0 +1,3 @@
+(In addition to the entries of Q16.)
+- loess, surface "interpolate": where the neighbours of a vertex have too few different values for the degree (R warns "pseudoinverse used" and carries a damped slope: 2 x + 1 is missed by 1.93 at 26, experiments/review4/round7/main-f2.txt), and the interpolant is more than 2 times as uncertain as the local fit at an observation or in a cell beside that vertex, the whole fit is R's surface = "direct", with a warning. Elsewhere the interpolant stays, with the full slope of the lower degree.
+- loess: a saturated fit has one.delta 0, s Infinity and standard errors Infinity (R: one.delta a rounding residue, s NaN or a random number: 7.93 with statistics = "exact" for one.delta 1e-29).

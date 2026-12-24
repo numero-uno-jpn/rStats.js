@@ -835,6 +835,8 @@
     "tests": [
       "test/check1351Fixes-bsw.test.ts",
       "test/coeftest.test.ts",
+      "test/fix1492-m1-names.test.ts",
+      "test/fix1492-review3-meta.test.ts",
       "test/fuzz1351-tests-Bsw.test.ts",
       "test/glmnb142generics.test.ts",
       "test/sandwich.test.ts",

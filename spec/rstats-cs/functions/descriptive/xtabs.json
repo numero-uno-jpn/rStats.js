@@ -206,7 +206,7 @@
     ]
   },
   "semantics": {
-    "summary": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`).",
+    "summary": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`). A missing\nvalue of the left-hand side or of `weights` is not such a row: it makes its cell NaN, as R's NA by default.",
     "details": [
       "Without a left-hand side or `weights`, each cell counts the rows that fall in it; a left-hand column is summed instead.",
       "The `counts` array is column-major: the first dimension varies fastest, as in the example where `dim` is [3, 2].",
@@ -653,6 +653,7 @@
     "tests": [
       "test/check1351Fixes-p3a.test.ts",
       "test/core129tables.test.ts",
+      "test/fix1492-j8-descriptive.test.ts",
       "test/format1442.test.ts",
       "test/fuzz1351-descriptive-tables.test.ts",
       "test/guide07.test.ts",

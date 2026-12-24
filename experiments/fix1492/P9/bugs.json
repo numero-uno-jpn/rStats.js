@@ -1,0 +1,9 @@
+[
+{"item":"OUT-1","severity":"high","area":"meta","en":"trimfill named the side trimmed as the side filled, and side filled the opposite side"},
+{"item":"OUT-2","severity":"medium","area":"format","en":"report and format did not say that a test was one-sided for several tests"},
+{"item":"OUT-3","severity":"medium","area":"io","en":"readSav stopped on a file declaring CP936, CP949 or CP950"},
+{"item":"OUT-4","severity":"low","area":"format","en":"format of clmConvergence showed the property names as column names"},
+{"item":"OUT-5","severity":"low","area":"plot","en":"predictionBandData took a column named like a function of the formula as x"},
+{"item":"OUT-6","severity":"low","area":"format","en":"new warnings of 1.49.2 had no translation"},
+{"item":"OUT-7","severity":"low","area":"io","en":"readSav gave no warning for an ASCII-declared file read as UTF-8"}
+]

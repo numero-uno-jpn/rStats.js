@@ -441,6 +441,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-models.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/fuzz135-models.test.ts",
       "test/guide01.test.ts",
       "test/lm.test.ts",

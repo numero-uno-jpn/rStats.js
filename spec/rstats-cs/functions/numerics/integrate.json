@@ -680,6 +680,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-j8-power.test.ts",
       "test/fuzz1351-numerics-roots.test.ts",
       "test/issue122.test.ts",
       "test/issue369.test.ts",

@@ -1,0 +1,16 @@
+import * as N from '../lib/new.mjs'; import * as O from '../lib/old.mjs';import {rng} from './lib.mjs';const r=rng(4);
+const T=(name,fn,full,pref)=>{for(const [f,p] of full.map((f,i)=>[f,pref[i]])){const g=v=>(M)=>{try{return JSON.stringify(fn(M,v),(k,w)=>typeof w==='function'?undefined:w)}catch(e){return 'E:'+e.message}};const a=g(f)(N),b=g(p)(N),d=g(undefined)(N);console.log(name,f,p,a===b?'ok':b?.startsWith('E:')?'refused: '+b.slice(0,80):b===d?'SILENTLY THE DEFAULT':'other');}};
+const x=Array.from({length:40},(_,i)=>10+Math.sin(i)+r()*3);const G=Array.from({length:12},()=>Array.from({length:5},()=>10+r()*2+r()));
+const time=x.map((v,i)=>Math.ceil(v*r())),status=x.map(()=>r()<.7?1:0),z=x.map(()=>r()),grp=x.map((_,i)=>i%2);
+T('rank',(M,v)=>M.rank([3,1,NaN,2],{naLast:v}),['first','keep'],['f','k']);
+T('qcc',(M,v)=>M.qcc(G,{type:'xbar',stdDev:v}).limits,['UWAVE-SD','MVLUE-R','RMSDF'],['UWAVE-S','MVLUE-','RM']);
+T('cusum',(M,v)=>M.cusum(G,{stdDev:v}).stdDev,['UWAVE-SD','RMSDF'],['UWAVE-S','RM']);
+T('tTest',(M,v)=>M.tTest(x,{mu:11,alternative:v}).pValue,['less'],['l']);
+T('zTest',(M,v)=>M.zTest(x,{mu:11,sigmaX:1,sigma:1,alternative:v}).pValue,['less'],['l']);
+T('coxph',(M,v)=>M.coxph('Surv(t,s)~z',{t:time,s:status,z},{ties:v}).coefficients,['breslow','exact'],['b','ex']);
+T('survfit',(M,v)=>M.survfit('Surv(t,s)~1',{t:time,s:status},{confType:v}),['log-log','plain'],['log-l','p']);
+T('arima',(M,v)=>M.arima(x,{order:[1,0,0],hessian:v}),['numeric','numerical','analytic'],['num','numer','a']);
+T('nsdiffs',(M,v)=>M.nsdiffs(x,{frequency:4,period:4,test:v}),['ch','ocsb','hegy'],['c','o','h']);
+T('kappa',(M,v)=>M.kappa([[1,2],[3,5]],{exact:true,norm:v}),['I','1'],['','1']);
+T('whiteTest',(M,v)=>M.whiteTest(x,z,{type:v}),['F'],['F']);
+T('loess',(M,v)=>M.loess('x~z',{x,z},{traceHat:v}).enp,['approximate'],['app']);

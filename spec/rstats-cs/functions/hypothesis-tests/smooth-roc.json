@@ -1199,7 +1199,7 @@
         "```ts\nconst r = roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] });\nsmoothRoc(r).auc;                          // 0.7629296084408869\nsmoothRoc(r, { method: \"density\" }).auc;   // 0.7510536972706078\n```"
       ],
       "throws": [
-        "Error `ROC curve not smoothable (not enough points).` (pROC's) for a binormal fit with fewer than two\npoints inside the unit square; RangeError for an `n` below 2 or not an integer, or an invalid bandwidth."
+        "Error `ROC curve not smoothable (not enough points).` (pROC's) for a binormal fit with fewer than two\npoints inside the unit square, or whose points have no line of positive slope; RangeError for an `n` below 2 or not an\ninteger, an invalid bandwidth, or a fitted density that is infinite at a value of the data (a gamma density of shape\nbelow 1 at 0)."
       ]
     },
     "provenance": {
@@ -1209,6 +1209,10 @@
   "verification": {
     "tests": [
       "test/diag135RocEdge.test.ts",
+      "test/fix1492-htest-roc.test.ts",
+      "test/fix1492-htest-roc2.test.ts",
+      "test/fix1492-p7-tests.test.ts",
+      "test/fix1492-review-roc.test.ts",
       "test/fuzz1351-tests-roc.test.ts",
       "test/rocCi.test.ts",
       "test/smoothRoc.test.ts",

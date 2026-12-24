@@ -52,7 +52,10 @@ describe("multinom against nnet::multinom (converged tightly)", () => {
       const rw = rows(r.wald, K1, p);
       s.zValue.forEach((row, a) => row.forEach((v, j) => { if (!near(v, rw[a]![j]!, 1e-6)) bad.push(`${k}.z[${a},${j}]`); }));
       if (!near(s.nullLogLik, r.null.logLik, 1e-12)) bad.push(`${k}.nullLogLik ${s.nullLogLik} ${r.null.logLik}`);
-      for (const [name, a, b] of [["mcFadden", s.mcFadden, r.r2.mcfadden], ["coxSnell", s.coxSnell, r.r2.coxSnell], ["nagelkerke", s.nagelkerke, r.r2.nagelkerke]] as const) {
+      // (R's log-likelihoods; n the sum of the weights, where the fixture has the number of rows: 1.49.2, D0744)
+      const N = fit.model.weights.reduce((t, w) => t + w, 0), cs = -Math.expm1((2 / N) * (r.null.logLik - r.logLik)), nk = cs / -Math.expm1((2 / N) * r.null.logLik);
+      if (k !== "sim_w" && k !== "housing" && !near(cs, r.r2.coxSnell, 1e-12)) bad.push(`${k}: n is not the number of rows`);
+      for (const [name, a, b] of [["mcFadden", s.mcFadden, r.r2.mcfadden], ["coxSnell", s.coxSnell, cs], ["nagelkerke", s.nagelkerke, nk]] as const) {
         if (!near(a, b, 1e-10)) bad.push(`${k}.${name} ${a} ${b}`);
       }
       setSeed(123);

@@ -897,10 +897,12 @@
     "tests": [
       "test/degenerate134-models.test.ts",
       "test/fix135-models.test.ts",
+      "test/fix1492-offset.test.ts",
       "test/fuzz135-models.test.ts",
       "test/fuzz1351-gaps-models.test.ts",
       "test/glm.test.ts",
       "test/glmAnova.test.ts",
+      "test/glmRestart.test.ts",
       "test/glmformula.test.ts",
       "test/glmnb142.test.ts",
       "test/issue172.test.ts",

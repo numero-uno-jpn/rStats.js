@@ -1,0 +1,109 @@
+MT1|F|o||predictRma|調整変数が 2 つ以上で、`newmods` がベクトル|切片を足しすぎた、違う予測を返した|two or more moderators, `newmods` as a vector|the intercept was added twice: wrong predictions
+MT2|M|o||rma, rmaMv, rmaGlmm, metareg|調整変数に欠測か無限大|その調整変数を列ごと落とした|a missing or infinite moderator value|the whole moderator was dropped
+MT3|A|o||trimfill, metainf, metacum|`levelMa` が 95 % でない|95 % の区間を返した|`levelMa` other than 95 %|95 % intervals were returned
+MT4|A|o||metaSubgroup|`tauCommon: true`、REML 以外の推定法|共通の tau² を REML で推定した|`tauCommon: true` with an estimator other than REML|the common tau² was the REML estimate
+MT5|A|o||regtest|調整変数のある `rma`|調整変数を落として検定した|an `rma` fit with moderators|the moderators were left out of the test
+RV124|A|o||metainf, metacum, trimfill|割合・率・平均・相関のメタ分析|帰無値を落とし、0 との検定をした|proportions, rates, means, correlations|the null value was lost: tests against 0
+RV125|A|o||metaSubgroup|`tauCommon`、区間の選択肢を指定|変量効果の区間が従来型の 95 % になった|`tauCommon` with options of the interval|the random-effects interval was the classic 95 % one
+RV126|F|s||netmeta, discomb, netcomb|比較が欠けた・重複した多群研究|重みが違った|multi-arm studies with missing or repeated comparisons|wrong weights
+RV127|F|o||discomb, netcomb|多群研究|自由度と tau² が違った|multi-arm studies|wrong degrees of freedom and tau²
+RV128|F|o||metainf, metacum|`metapropGlmm` の当てはめ|GLMM でなく逆分散法で統合した|a `metapropGlmm` fit|pooled by inverse variance, not by the GLMM
+RV132|A|s||trimfill|`methodTauCi: "BJ"`|"QP" で計算した|`methodTauCi: "BJ"`|"QP" was used
+RV133|A|o||metareg|`levelMa` が 95 % でない当てはめ|95 % の区間を返した|a fit with `levelMa` other than 95 %|95 % intervals were returned
+RV134|M|o||vcalc, robustRma|欠測のクラスターのラベル|1 つのクラスターになった|missing cluster labels|they became one cluster
+RV135|L|s||rmaGlmm|`CM.EL`、疎な表|tau² が 1681 (正しくは約 6)|`CM.EL`, sparse tables|tau² of 1681 (about 6 is right)
+RV136|X|s||confintRmaMv|尺度の非常に小さいデータ|上限が推定値と同じになった|data of very small scale|the upper limit equalled the estimate
+RV137|A|s||decompDesign|処置名に `":"`|自由度が −1 になった|`":"` in a treatment's name|−1 degrees of freedom
+RV139|A|o||confintRma|EE・FE の当てはめ|I² 0、H² 1 を返した|EE and FE fits|I² 0 and H² 1 were returned
+RV141|L|o||metagen, metaSubgroup, rma|REML・ML、小さなデータの約 0.2 %|収束していない tau² を返した (p 0.033 のところ 5e-6)|REML and ML, about 0.2 % of small data sets|a tau² that had not converged (p 5e-6 for 0.033)
+RV142|R|o||predictRma|共通の値の大きい調整変数|標準誤差が違った|a moderator with a large common value|wrong standard errors
+RV143|A|s||regtest|説明変数が落ちる場合|調整変数の検定を非対称性の検定として返した|when the predictor is dropped|a moderator's test was returned as the asymmetry test
+RV152|L|s||rmaMv|`UN`・`HCS`・`HAR`・`DIAG`|最大の手前で止まることがあった|`UN`, `HCS`, `HAR`, `DIAG`|could stop short of the maximum
+RV157|X|s||rma|EE・FE、分散 0|NaN を返した|EE and FE with a variance of 0|NaN
+RV373|A|s||predictRma, predictRmaMv, metareg|定数や冗長な列が除かれたモデル|`newmods` の列を取り違えた|a model from which a constant or redundant column was removed|the columns of `newmods` were mixed up
+RV374|L|o||rma, metagen|ML・REML、尤度に山が 2 つ、または小さな単位の効果|低いほうの tau² を返すことがあった|ML and REML with two maxima, or effects in small units|could return the tau² of the lower maximum
+RV375|R|o||predictRma, predictRmaMv, robustRma|西暦の年の 3 乗|標準誤差が 20 %、予測が 8 % ずれた|the cube of a calendar year|standard errors off by 20 %, predictions by 8 %
+RV376|F|o||predictRmaMv|頑健な当てはめ (CR2)|どの予測にも切片の自由度を使った|robust fits (CR2)|the intercept's degrees of freedom for every prediction
+RV377|L|o||rmaMv|`GEN`・`UN`・`HCS`・`HAR`、空間の構造|最大の手前で止まった (対数尤度で最大 6.5)|`GEN`, `UN`, `HCS`, `HAR`, spatial structures|stopped short of the maximum (up to 6.5 in the log-likelihood)
+RV378|F|s||rmaMv|`UN`・`GEN`、一部を固定か初期値を指定|相関行列にならない相関を返した|`UN`, `GEN` with fixed or starting values|correlations that form no correlation matrix
+RV379|R|o||rmaMv, robustRma|空間の構造、推定値に傾向がある|係数と尤度が丸めの誤差になった|spatial structures, estimates with a trend|coefficients and likelihood were rounding error
+RV380|L|o||confintRmaMv, profileRmaMv|分散成分のプロファイル区間|限界が推定値に近すぎた (2.694 のところ 0.651)|profile limits of variance components|limits too near the estimate (0.651 for 2.694)
+RV381|L|s||rmaGlmm|`CM.EL`、一部の表|推定値と標準誤差が違った|`CM.EL`, some tables|wrong estimates and standard errors
+RV382|F|o||pWeightedChisq, rma|重みが等しくなく、数が多い|確率が小さすぎた (少数でも最大 1e-3)|many unequal weights|probabilities too small (off by up to 1e-3 with few)
+RV383|F|o||trimfill|`side` を指定|反対側を補った|`side` given|the other side was filled
+RV384|X|s||rmaGlmm|係数が決まらない表|QE が丸めの数だった|tables that do not determine the coefficients|QE was rounding noise
+RV387|X|s|r|rma, regtest|原点を通り、推定値がすべて等しい。0 から遠い調整変数|QE が 0 だった。桁を失った|no intercept and equal estimates; moderators far from 0|QE was 0; lost digits
+RV388|M|o||metaSubgroup, metacont|欠測のラベル。数百万例の群|欠測が 1 つの部分群になった。SMD が精度を失った|missing labels; groups of millions|missing became a subgroup; the SMD lost precision
+CO1|M|s||cumulRmaMh|`order` に欠測|累積の結果が違った|a missing value in `order`|wrong cumulative results
+RV444|R|s||robustRma|ある水準にただ 1 つの研究、とても大きい分散成分|標準誤差と自由度に丸めの誤差が入った|a study alone in its level; very large variance components|rounding error in the standard errors and degrees of freedom
+MX1|F|o||simulate|`useU: true` か `reForm: null` と `newparams`|変量効果を 2 回足した|`useU: true` or `reForm: null` with `newparams`|the random effects were added twice
+MX2|A|s||simulate|`reForm` に似た名前の列|違う列も選んだ|columns of similar names in `reForm`|other columns were chosen too
+MX3|M|o||glmer, glmerPredict|重みか offset の欠測と `scale()`・`poly()`・`ns()`|少ない行で計算し、推定値が違った|missing weights or offset with `scale()`, `poly()`, `ns()`|computed from fewer rows: other estimates
+MX7|F|o||lmerAnova, clmAnova|周辺の項のないモデル (`y ~ x + f:x`)、Type II・III|別の F とカイ二乗を返した|models without a marginal term (`y ~ x + f:x`), types II and III|another F or chi-square
+RV50|R|o||lmerAnova|共変量の平均が大きい、Type III|F が違った|a covariate with a large mean, type III|wrong F
+RV99|L|s||lmer|共変量の単位、境界上の最小|良くない解を返すことがあった|units of a covariate; a minimum on the boundary|could return a local minimum
+RV100|L|o||glmer|ランダム傾き|推定値が共変量の単位で変わった|a random slope|the estimates changed with the covariate's unit
+RV101|L|s||glmer|特異な当てはめ|良い解が内側にあるのに境界の解を返した|singular fits|a boundary fit where a better one is inside
+RV103|A|o||simulateGlmer|Gamma・gaussian の事前重み|重みを無視した|prior weights with Gamma or gaussian|the weights were ignored
+RV104|L|s||confintLmer, confintGlmer|相関が ±1|区間が狭すぎた|a correlation of ±1|intervals too narrow
+RV326|R|o||lmer|0 から遠い共変量の変量の傾き、小さなデータ|推定値・標準誤差・自由度が違った|a random slope on a covariate far from 0; small data|wrong estimates, standard errors and degrees of freedom
+RV327|X|s||lmer|応答がモデルにちょうど合う|残差の標準偏差が 1e-9 になった|a response the model fits exactly|a residual standard deviation of 1e-9
+RV328|R|o||glmer|0 から遠い共変量|標準誤差が違うか、収束しなかった|a covariate far from 0|wrong standard errors, or no convergence
+RV329|L|o||confintLmer, confintGlmer|特異な当てはめ、0 から遠い共変量|区間が狭すぎるか NaN になった|singular fits; covariates far from 0|intervals too narrow, or NaN
+RV330|R|o||lmerAnova|平均の大きい共変量、Type I・II|別の仮説を検定した|a covariate with a large mean, types I and II|another hypothesis was tested
+RV331|M|s||ranova, lmerStep|`scale()`・`poly()` と欠測|違う行から計算したモデルどうしを比べた|`scale()`, `poly()` with missing values|models computed from different rows were compared
+RV332|R|s|r|lmerContest, lmerAnova|係数の単位が大きく違う|F 検定の自由度が 1 つ減った|coefficients in very different units|one degree of freedom too few
+RV333|M|o||glmer, lmerAnova|重み 0 の行|sigma・BIC・標準誤差に入った|rows of weight 0|they entered sigma, BIC and the standard errors
+RV335|A|s||simulateLmer|新しいデータの重み|無視した|weights of new data|ignored
+RV336|R|o||coxme|変量の傾き|当てはめが共変量の単位と原点で変わった|a random slope|the fit changed with the covariate's unit and origin
+RV12|A|o||coxme|式に `offset()`|無視した|`offset()` in the formula|ignored
+HL2|A|o||caSummary|`nd` が全次元より小さい|qlt と cor が違った (832 のところ 1000)|`nd` below the full dimension|wrong qlt and cor (1000 for 832)
+OR1|M|s||lda|観測されたクラスを除いた `groupLevels`|共分散と判別関数が違った|`groupLevels` without an observed class|wrong covariance and discriminant functions
+RV119|M|o||kmeans|`null` のあるデータ|0 としてクラスタリングした|data with `null`|clustered as 0
+RV120|A|s||lda|交差検証、使われないクラス|事後確率の列のラベルがずれた|cross-validation with an unused class|the columns of the posterior were mislabelled
+RV121|X|s||classIntervals|値の少ないデータなど|区切りが NaN になった|such as data with few values|NaN breaks
+RV123|F|o|r|mjca|`rowdist`・`rowinertia`|行のカイ二乗距離と慣性でなかった|`rowdist`, `rowinertia`|not the rows' chi-square distances and inertias
+RV403|X|o|r|naiveBayesPredict|大きな単位の変数、遠い値|ありえないクラスを選び、単位で変わった|variables in large units, far values|an impossible class was chosen; changed with the unit
+RV404|A|o||naiveBayes|行列の入力と `naAction`|`naAction` を無視した|matrix input with `naAction`|`naAction` was ignored
+RV405|M|s||manova|`as.numeric(y)` と `null`・`""`|y が順位のような番号に置き換わった|`as.numeric(y)` with `null` or `""`|y was replaced by category numbers
+RV406|A|s|r|classIntervals|`"fixed"`、異なる値の少ないデータ|`fixedBreaks` を捨てた|`"fixed"`, few distinct values|`fixedBreaks` was dropped
+RV407|R|o||ckmeans, classIntervals|等しい小数の多いデータ|クラスタを選びすぎた (1 のところ 6)|many equal decimals|too many clusters (6 for 1)
+RV408|F|o|r|factanal|promax 回転と回帰の得点|得点に因子の相関を入れていなかった|promax rotation with regression scores|the scores left out the factor correlations
+RV409|F|s|r|mjca|`"indicator"` と補助カテゴリ|座標と相関が小さすぎた|`"indicator"` with supplementary categories|coordinates and correlations too small
+RV410|R|s||lda|丸めの範囲で群内一定の変数|係数が 5e16 になった|a variable constant within groups up to rounding|coefficients of 5e16
+GL3|A|s||loess|どの点も入らない小さな `span`|意味のない当てはめを返した|a `span` too small to hold points|a meaningless fit was returned
+HL5|F|s|r|tukeySmooth|値が 3 つ|端の規則を使わなかった|three values|the rule for the ends was not applied
+GD1|X|s||supsmu|x が 1e300 付近|単位の重みで答えが変わった|x near 1e300|unit weights changed the answer
+LB18|A|s||ppr|小数の `optlevel`|R と違う段階で計算した|a fractional `optlevel`|another level than R's was used
+RV206|X|s||loess|`"symmetric"`|0 の当てはめを返した|`"symmetric"`|fitted values of 0
+RV207|A|s||predictLoess|列の足りない新しいデータ|0 を返した|new data that lack a column|returned 0
+RV208|X|s||loess|観測値のない局所|当てはめが 0 になった|a neighbourhood without observations|fitted values of 0
+RV209|X|s||smoothSpline|y が 1e±160 付近|当てはめが違った|y near 1e±160|wrong fit
+RV210|X|s||tukeySmooth|非常に小さい値|アンダーフローした|very small values|underflow
+RV211|X|s||runmed|Infinity と NaN の混在|中央値が NaN になった|Infinity together with NaN|NaN medians
+RV213|X|s||loess|`"direct"`、データから遠い外挿|予測が違った|`"direct"`, extrapolation far from the data|wrong predictions
+RV216|X|s||loess|x が 1e±80 付近|当てはめが違った|x near 1e±80|wrong fit
+RV412|R|o|r|loess|ほとんど等しい x、同じ x の多いデータ|当てはめが大きく外れた (33.1 のところ 127.85)|nearly equal x; many rows at one x|fits far off (127.85 for 33.1)
+RV413|A|o|r|loess, predictLoess, anovaLoess|重みのある当てはめ|標準誤差と F が重みと合わなかった|weighted fits|standard errors and F did not agree with the weights
+RV414|F|s||loess, loessSmooth|複数の予測変数、まれな 0/1 の変数|当てはめが変数の書き方で変わった|several predictors, a rare 0/1 variable|the fit changed with the coding
+RV415|R|s||ppr, lowess, supsmu|単位の大きく違う予測変数、小さい `f`|当てはめがデータの単位や原点で変わった|predictors in very different units; a small `f`|the fit changed with the data's unit or origin
+RV109|F|o||arima0|階差のあるモデルの予測|階差をとった系列の予測を返した|forecasts of a differenced model|the forecasts were of the differenced series
+RV110|F|o||rwf|`lag` が 2 以上とドリフト|予測にドリフトが入らなかった|`lag` above 1 with drift|the drift was missing from the forecasts
+RV111|R|s||cvLm|共線・定数の列、大きくずれた列|予測誤差が違った|collinear or constant columns, large offsets|wrong prediction errors
+RV112|F|o||autoArima|`xreg` か `lambda`|変換前の系列から階差の数を選んだ|`xreg` or `lambda`|the differences were chosen from the raw series
+RV113|A|o||予測の関数|`level` を割合で渡した (0.95)|0.95 % の区間を返した|`level` given as a share (0.95)|0.95 % intervals
+RV116|F|s||ets, forecastEts, forecastStlm|`damped`、バイアス調整|結果が違った|`damped`; the bias adjustment|wrong results
+RV117|F|s||bizdays, monthdays, easter|ニューヨークの休場 2 日、一部の期間|日数が違った|two New York holidays, some periods|wrong numbers of days
+RV118|X|s||specPgram, cpgram, findfrequency, boxCoxLambda|極端な値や特定の値|結果が違った|extreme or particular values|wrong results
+GD2|F|s|r|cpgram|点の数による端の周波数|端の点の扱いが違った|the end frequency for some lengths|the last point was handled wrongly
+RV390|R|o||arima|説明変数が日付など 0 から遠い値|標準誤差が 6 倍、NaN、20 分の 1 になった|regressors far from 0, such as dates|standard errors 6 times too large, NaN, or 1/20
+RV391|L|s||arima|最尤法、階差が 1 以上|単位根のそばの低い解で終わることがあった|maximum likelihood with differencing|could end at a lower solution near a unit root
+RV392|F|o||forecastArima, autoArima|階差と説明変数|区間が系列の水準とともに広がった|differencing with regressors|the intervals grew with the level of the series
+RV393|F|s||autoArima|厳密に季節的な系列|drift が季節ごとの変化だった|exactly seasonal series|the drift was the change per season
+RV394|F|o|r|predictHoltWinters|乗法の当てはめ|区間が狭すぎた|multiplicative fits|intervals too narrow
+RV395|X|s||thetaf|0 以下の値のある季節の系列|下限が上限を超えるか、予測が 1e14 になった|seasonal series with values of 0 or less|limits crossed, or forecasts of 1e14
+RV396|R|o||arima|d + D が 2 以上|標準誤差と sigma² が系列の水準で変わった|d + D of 2 or more|standard errors and sigma² changed with the level
+RV397|M|s||arima|CSS と欠測|使える階差を除いた|CSS with missing values|usable differences were left out
+RV398|M|o|r|ets, ses, holt|欠測のある系列|区間が欠測の割合だけ狭くなった|series with missing values|intervals too narrow by the share missing
+RV401|M|s||accuracy, dmTest|欠測のある系列。一定の損失の差|ACF1 が違った。p が 1e-143 になった|missing values; a constant loss difference|wrong ACF1; p of 1e-143
+RV402|F|s|r|terasvirtaTest, whiteTest|`"F"`、20 個ほどの値|5 % の水準で 11 % 棄却した|`"F"`, about 20 values|rejected 11 % at the 5 % level

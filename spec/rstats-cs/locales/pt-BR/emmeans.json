@@ -332,7 +332,7 @@
 "jointTests:options.wtNuis:label":{"text":"Pesos de perturbação","en":"178eea260235","source":"machine"},
 "jointTests:options.wtNuis=\"equal\":help":{"text":"Pesos iguais para os níveis dos fatores de perturbação","en":"8a1cd48fabc4","source":"machine"},
 "jointTests:options.wtNuis=\"proportional\":help":{"text":"Pesos proporcionais às contagens observadas","en":"e76fc7569073","source":"machine"},
-"jointTests:options:help":{"text":"`by` e as opções de `refGrid`.","en":"dbd2be5138db","source":"machine"},
+"jointTests:options:help":{"text":"`by` e as opções de `refGrid`. Com uma grade, apenas `by` e `showconf`; as demais são um erro.","en":"5aac7e718a99","source":"machine"},
 "jointTests:options:label":{"text":"Opções","en":"d0db8b5e364b","source":"machine"},
 "kenwardRoger:fit:help":{"text":"O objeto retornado por lmer (não uma cópia).","en":"0e1ef9738717","source":"machine"},
 "kenwardRoger:fit:label":{"text":"Modelo lmer ajustado","en":"a2f1133664cd","source":"machine"},

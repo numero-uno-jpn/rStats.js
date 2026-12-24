@@ -1,0 +1,10 @@
+// correlations of the intercept with a covariate far from 0 in a three-column term: new.mjs at the same data, the columns in the other order, an own profile
+import {rng,data} from "../r26/mixed/gen.mjs";import {profile} from "../r26/mixed/ind.mjs";console.warn=()=>{};const N=await import("../r26/lib/new.mjs"),L=await import("./fin.mjs");
+const [a,b,h,hz]=process.argv.slice(2).map(Number);const t0=Date.now();let n=0,own=0,worst=0;const T={r8:0,rev:0,new:0};
+for(let s=a;s<b&&Date.now()-t0<80000;s++){const R=rng(s);const d=data(R,{mode:"unbal",m:5,G:R.int(6,10)});if(d.y.length>50)continue;d.x=d.x.map(v=>v+h);d.z=d.z.map(v=>v+hz);
+ const go=(X,f,parm,k)=>{const t=performance.now();try{const m=X.lmer(f,d,{REML:false});const c=X.confintLmer(m,{signames:false,parm});T[k]+=performance.now()-t;return{v:c.names.flatMap((_,i)=>[c.lower[i],c.upper[i]]),dev:m.deviance}}catch(e){return{err:e.message.slice(0,50)}}};
+ const r=go(L,"y ~ x + z + (x+z|g)",["cor_x.(Intercept)|g","cor_z.(Intercept)|g"],"r8"),q=go(L,"y ~ x + z + (z+x|g)",["cor_x.(Intercept)|g","cor_z.(Intercept)|g"],"rev"),o=process.env.NEW?go(N,"y ~ x + z + (x+z|g)",["cor_x.(Intercept)|g","cor_z.(Intercept)|g"],"new"):{v:[]};if(r.err||q.err){if(r.err!==q.err)console.log(s,r.err,q.err);continue}n++;
+ // (parm keeps the order of the parameters: the two correlations change places in the other order of the columns)
+ const qv=[...q.v.slice(2),...q.v.slice(0,2)];const same=(u,v)=>u.every((w,i)=>Math.abs(w-v[i])<1e-6*Math.max(1e-3,1-Math.abs(w))*1e2||Math.abs(w-v[i])<1e-9);const w=same(r.v,q.v)?q.v:qv;
+ const cut=r.dev+3.841458820694124;const X=d.x.map((x,i)=>[1,x,d.z[i]]);r.v.forEach((u,i)=>{const e=Math.abs(u-w[i]);worst=Math.max(worst,e);if(!same([u],[w[i]])||(o.v.length&&!same([u],[o.v[i]]))){let p="";if(process.env.OWN)p=[u,w[i],o.v[i]].filter(v=>v!==undefined).map(v=>Math.abs(v)===1?"b":(profile(X,d.y,[{codes:d.g,M:X}],undefined,{kind:"cor",term:0,i:0,j:1+(i>>1)},v,rng(4),25).f-cut).toFixed(4)).join(" ");console.log("DIF",s,d.y.length,i,u,"other order",w[i],"new",o.v[i],p)}})}
+console.log(h,hz,n,"sets",worst.toExponential(1),JSON.stringify(T));

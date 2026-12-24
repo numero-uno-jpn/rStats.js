@@ -1,0 +1,5 @@
+// S4: lmer before and after on small sets (12-24 rows), x as given: same bits, or a lower criterion
+import {make} from "./lm1s.mjs";import {attempt} from "./h.mjs";const O=await import("../lib/new.mjs"),N=await import("../lib/cur.mjs");for(const m of [O,N])m.setWarningHandler?.(()=>{});
+const c={same:0,lower:0,higher:0,errGone:0,errNew:0};const tm=[0,0];const T=Date.now();for(let s=+process.argv[3];Date.now()-T<52000;s++){const d=make(s);const v=[O,N].map((m,i)=>{const t=performance.now();const q=attempt(()=>{const f=m.lmer("y~"+d.fx+"+"+(d.o?"offset(o)+":"")+d.re,{y:d.y,x:d.x,z:d.z,g:d.g,h:d.h,f:d.f,...(d.w?{w:d.w}:{}),...(d.o?{o:d.o}:{})},{REML:d.reml,...(d.w?{weights:"w"}:{})});return [f.REMLcrit??f.deviance,f.theta,f.fixef]});tm[i]+=performance.now()-t;return q});
+ const e=v.map(q=>typeof q==="string");if(JSON.stringify(v[0])===JSON.stringify(v[1]))c.same++;else{const k=e[0]?"errGone":e[1]?"errNew":v[1][0]<v[0][0]?"lower":"higher";c[k]++;console.log(s,k,d.fx,d.re,"n"+d.n,JSON.stringify(v.map(q=>typeof q==="string"?q.slice(0,70):q[0])))}}
+console.log(c,tm.map(v=>v.toFixed(0)));

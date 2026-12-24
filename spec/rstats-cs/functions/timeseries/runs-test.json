@@ -62,7 +62,7 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
+                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -170,6 +170,20 @@
         "tsType": "string[]",
         "description": "R's warnings, each once, in R's order (an empty array when there are none).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "alternative",
+        "type": "string",
+        "tsType": "\"explosive\" | \"greater\" | \"less\"",
+        "description": "The alternative, when one other than the default was asked (\"explosive\"; \"less\" or \"greater\" of runsTest).",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -425,6 +439,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134c-ts2.test.ts",
+      "test/fix1492-p9-output.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/tseries.test.ts"
     ],

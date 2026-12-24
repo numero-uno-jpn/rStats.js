@@ -404,6 +404,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-io-files.test.ts",
       "test/fuzz1351-io-dta.test.ts",
       "test/fuzz1351-io-haven.test.ts",
       "test/io/demoSamples.test.ts",

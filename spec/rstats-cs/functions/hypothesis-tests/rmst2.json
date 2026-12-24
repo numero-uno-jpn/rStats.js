@@ -1250,6 +1250,23 @@
         }
       },
       {
+        "id": "models.survfit.offset-ignored",
+        "when": "(pending)",
+        "message": "Offset term ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "models.survival.infinite-restricted-mean",
         "when": "a restricted mean is requested but the chosen truncation time is infinite",
         "message": "the restricted mean is NaN: the largest time is infinite (give a finite 'rmean')",

@@ -1059,6 +1059,91 @@
     "en": "The percentages of the total.",
     "ja": "合計に対する割合 (%) です。"
   },
+  "PowerTransformOptions#summary": {
+    "hash": "66d386938dcb",
+    "en": "Options for {@link powerTransform}.",
+    "ja": "{@link powerTransform} のオプションです。"
+  },
+  "PowerTransformOptions.confLevel#summary": {
+    "hash": "cdfc8beac1da",
+    "en": "The confidence level of the Wald interval of lambda. Default `0.95`.",
+    "ja": "lambda の Wald 区間の信頼水準です。既定は `0.95`。"
+  },
+  "PowerTransformOptions.family#summary": {
+    "hash": "40a592e509f1",
+    "en": "The transformation: \"bcPower\" (Box-Cox, strictly positive values; default) or \"yjPower\" (Yeo-Johnson).",
+    "ja": "変換の種類です: \"bcPower\" (Box-Cox、厳密に正の値。既定) または \"yjPower\" (Yeo-Johnson)。"
+  },
+  "PowerTransformResult#summary": {
+    "hash": "e772eb96e0b6",
+    "en": "Result of {@link powerTransform}.",
+    "ja": "{@link powerTransform} の結果です。"
+  },
+  "PowerTransformResult.confInt#summary": {
+    "hash": "891ff139bdb7",
+    "en": "The Wald interval lambda -/+ z se.",
+    "ja": "Wald 区間 lambda -/+ z se です。"
+  },
+  "PowerTransformResult.confLevel#summary": {
+    "hash": "8fcc737ed74a",
+    "en": "The confidence level of `confInt`.",
+    "ja": "`confInt` の信頼水準です。"
+  },
+  "PowerTransformResult.family#summary": {
+    "hash": "1f3adb56f3e7",
+    "en": "The family used.",
+    "ja": "使った変換の種類です。"
+  },
+  "PowerTransformResult.lambda#summary": {
+    "hash": "b3cfb894c7c5",
+    "en": "The maximum likelihood estimate of lambda (not rounded).",
+    "ja": "lambda の最尤推定値です (丸めません)。"
+  },
+  "PowerTransformResult.logLik#summary": {
+    "hash": "eb1d8e2886df",
+    "en": "The Gaussian log-likelihood of x at `lambda`, the Jacobian of the transformation included.",
+    "ja": "`lambda` における x の正規分布の対数尤度で、変換のヤコビアン (ヤコビ行列式) を含みます。"
+  },
+  "PowerTransformResult.n#summary": {
+    "hash": "a17df8fc3e13",
+    "en": "The number of values used (missing values left out).",
+    "ja": "使った値の数です (欠測値は除きます)。"
+  },
+  "PowerTransformResult.se#summary": {
+    "hash": "f12dfe3a4828",
+    "en": "Its standard error, from the second derivative of the profile log-likelihood at the estimate.",
+    "ja": "推定値の標準誤差で、推定値におけるプロファイル対数尤度の 2 階導関数から求めます。"
+  },
+  "PowerTransformResult.tests#summary": {
+    "hash": "7d553150627b",
+    "en": "The likelihood ratio tests of lambda = 0 (the logarithm) and lambda = 1 (no change of shape).",
+    "ja": "lambda = 0 (対数) と lambda = 1 (形を変えない) の尤度比検定です。"
+  },
+  "PowerTransformResult.warnings#summary": {
+    "hash": "68a75becbd8c",
+    "en": "Warnings.",
+    "ja": "警告です。"
+  },
+  "PowerTransformTest#summary": {
+    "hash": "ad79b3e08a63",
+    "en": "A likelihood ratio test of one value of lambda, in {@link powerTransform}'s result.",
+    "ja": "{@link powerTransform} の結果に含まれる、lambda の 1 つの値についての尤度比検定です。"
+  },
+  "PowerTransformTest.df#summary": {
+    "hash": "a6ace19b96d4",
+    "en": "Degrees of freedom (1).",
+    "ja": "自由度 (1) です。"
+  },
+  "PowerTransformTest.pValue#summary": {
+    "hash": "d033d9aa9384",
+    "en": "The chi-squared p-value.",
+    "ja": "カイ二乗分布による p 値です。"
+  },
+  "PowerTransformTest.statistic#summary": {
+    "hash": "ffd4e97d02ac",
+    "en": "Twice the difference of the log-likelihoods.",
+    "ja": "対数尤度の差の 2 倍です。"
+  },
   "PpointsOptions#summary": {
     "hash": "11b1c4210e75",
     "en": "Options for {@link ppoints}.",
@@ -2364,6 +2449,31 @@
     "en": "The table of a Pareto chart without the plot: frequencies in decreasing order with the\ncumulative frequencies and percentages. Unnamed data are named A, B, C, ...\n\nEquivalent to `qcc::pareto.chart()` in R.",
     "ja": "図を描かない、パレート図の表です: 度数の降順の度数と、累積度数、累積百分率です。名前のないデータには A、B、C、... と名前を付けます。\n\nR の `qcc::pareto.chart()` と同等です。"
   },
+  "powerTransform#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "powerTransform#@param options": {
+    "hash": "e1e948022241",
+    "en": "See {@link PowerTransformOptions}.",
+    "ja": "{@link PowerTransformOptions} を参照してください。"
+  },
+  "powerTransform#@param x": {
+    "hash": "bf5cf23c56b4",
+    "en": "The sample; missing values are left out.",
+    "ja": "標本です。欠測値は除きます。"
+  },
+  "powerTransform#@throws": {
+    "hash": "87a89f1bd9e7",
+    "en": "RangeError for infinite values, fewer than 2 different values, a value of 0 or below with \"bcPower\", an\n  unknown family and a `confLevel` outside (0, 1).",
+    "ja": "無限大の値、相異なる値が 2 個未満、\"bcPower\" で 0 以下の値、未知の変換の種類、(0, 1) の範囲外の `confLevel` に対して RangeError を投げます。"
+  },
+  "powerTransform#summary": {
+    "hash": "ea90d3c2025a",
+    "en": "The maximum likelihood estimate of the parameter of a Box-Cox or Yeo-Johnson transformation of one sample towards\nnormality, with its standard error, Wald interval and likelihood ratio tests of lambda = 0 and 1. Equivalent to\n`car::powerTransform()` in R. It takes a single variable, and its result also holds what car's `summary` prints.\n\nThe values are a sample: their order plays no part, and lambda is continuous. For Box-Cox the estimate does not\ndepend on the unit of `x`; a Yeo-Johnson estimate does (it transforms 1 + |x|). The estimate is the maximum of the\nlikelihood to full precision; car's optimiser stops at about 1e-6, and on some samples without converging. `logLik`\nincludes the constants of the normal density (car's `value` is -logLik - n/2 (log(2 pi) + 1)). With only 2 different\nvalues a transformation cannot change the shape of the sample; lambda is then returned with a warning. For a time\nseries with a trend or seasons see {@link boxCoxLambda}.\n\nThe transformation of the values by the estimate is {@link boxCox}(x, lambda) or {@link yjPower}(x, lambda).",
+    "ja": "1 標本を正規性に近づける Box-Cox 変換または Yeo-Johnson 変換のパラメータの最尤推定値と、その標準誤差、Wald 区間、lambda = 0 と 1 の尤度比検定を求めます。R の `car::powerTransform()` と同等です。変数は 1 つだけを受け付け、結果には car の `summary` が表示する内容も含まれます。\n\n値は 1 つの標本です。順序は関係せず、lambda は連続です。Box-Cox では推定値は `x` の単位によりませんが、Yeo-Johnson の推定値は単位によります (1 + |x| を変換するためです)。推定値は尤度の最大点を完全な精度で求めたものです。car の最適化は約 1e-6 で止まり、標本によっては収束せずに止まります。`logLik` は正規分布の密度の定数を含みます (car の `value` は -logLik - n/2 (log(2 pi) + 1) です)。相異なる値が 2 個だけの場合、変換では標本の形を変えられないため、警告とともに lambda を返します。傾向や季節性のある時系列については {@link boxCoxLambda} を参照してください。\n\n推定値による値の変換は {@link boxCox}(x, lambda) または {@link yjPower}(x, lambda) です。"
+  },
   "ppoints#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -2385,9 +2495,9 @@
     "ja": "個数が負または有限でない場合は RangeError です。"
   },
   "ppoints#summary": {
-    "hash": "a1ed36714bd3",
-    "en": "The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is\nthe count, or an array whose length is the count (R's vector argument).",
-    "ja": "Q-Q プロット用の確率点 (i - a) / (n + 1 - 2a)、i = 1, ..., n です。R の `ppoints()` と同等です。`n` は個数、または長さを個数とする配列です (R のベクトル引数と同じ)。"
+    "hash": "fed407c9c82a",
+    "en": "The probability points (i - a) / (n + 1 - 2a), i = 1, ..., n, for Q-Q plots. Equivalent to R's `ppoints()`. `n` is\nthe count, or an array of two or more values whose length is the count (R's vector argument; an array of one value\nis the count itself, as in R).",
+    "ja": "Q-Q プロット用の確率点 (i - a) / (n + 1 - 2a)、i = 1, ..., n です。R の `ppoints()` と同等です。`n` は個数、または長さを個数とする 2 つ以上の値の配列です (R のベクトル引数と同じ。値が 1 つの配列は、R と同じくその値が個数です)。"
   },
   "pretty#@example": {
     "hash": "f2167be5edf2",
@@ -2425,9 +2535,9 @@
     "ja": "[LSL, USL]。片側規格では NaN"
   },
   "processCapability#summary": {
-    "hash": "7a21c9ae1b90",
-    "en": "Process capability indices of an xbar or xbar.one chart. They are Cp with Chou's limits, Cp_u and\nCp_k with Bissell's (the one-sided Cp_l and Cp_u with the one-sided quantile qnorm(conf)), Cpm with Boyles's\n(nu = n (1 + d^2) / (1 + 2 d^2)). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4\nare reported as 0.\n\nEquivalent to `qcc::process.capability()` in R.",
-    "ja": "xbar または xbar.one 管理図の工程能力指数です。Cp は Chou の限界、Cp_u と Cp_k は Bissell の限界 (片側の Cp_l と Cp_u は片側の分位点 qnorm(conf))、Cpm は Boyles の限界 (nu = n (1 + d^2) / (1 + 2 d^2)) を用います。qcc と同じく、規格限界の一方が欠けているときは Cp、Cp_k、Cpm は NaN で、1e-4 未満の期待割合は 0 として報告します。\n\nR の `qcc::process.capability()` と同等です。"
+    "hash": "00523b9dce86",
+    "en": "Process capability indices of an xbar or xbar.one chart. They are Cp with Chou's limits, Cp_u and\nCp_k with Bissell's (the one-sided Cp_l and Cp_u with the one-sided quantile qnorm(conf)), Cpm with Boyles's\n(nu = n (1 + d^2)^2 / (1 + 2 d^2) with d = (center - target) / sd; qcc has 1 + d^2 without the square, so that its\ninterval is too wide away from the target). As qcc: with one specification limit missing, Cp, Cp_k and Cpm are NaN; expected fractions below 1e-4\nare reported as 0.\n\nEquivalent to `qcc::process.capability()` in R.",
+    "ja": "xbar または xbar.one 管理図の工程能力指数です。Cp は Chou の限界、Cp_u と Cp_k は Bissell の限界 (片側の Cp_l と Cp_u は片側の分位点 qnorm(conf))、Cpm は Boyles の限界 (nu = n (1 + d^2)^2 / (1 + 2 d^2)、ただし d = (center - target) / sd。qcc は 2 乗のない 1 + d^2 を使うため、中心が目標値から離れると区間が広すぎます) を用います。qcc と同じく、規格限界の一方が欠けているときは Cp、Cp_k、Cpm は NaN で、1e-4 未満の期待割合は 0 として報告します。\n\nR の `qcc::process.capability()` と同等です。"
   },
   "prod#@example": {
     "hash": "f2167be5edf2",
@@ -2735,9 +2845,9 @@
     "ja": "時間順にプロットされる統計量です。"
   },
   "shewhartRules#summary": {
-    "hash": "59fca8151f98",
-    "en": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,\nthe center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc\nputs NA into them) and ends a run.\n\nEquivalent to `qcc::shewhart.rules()` in R.",
-    "ja": "描いた統計量の管理外れの点です: 管理限界を超える点と、中心線の片側の長い連にある点です。管理限界は、すべての点で 1 組、または点ごとに 1 組です。各一覧は、上側 (上側管理限界、中心線) の点を先に、続いて下側の点を、それぞれ時間順に並べます (qcc と同じ)。NA の統計量は両方の一覧から除かれ (qcc は NA を入れます)、連を終わらせます。\n\nR の `qcc::shewhart.rules()` と同等です。"
+    "hash": "dc93c462b326",
+    "en": "The points out of control of charted statistics: those beyond the limits and those in long runs on one side of the\ncenter. The limits are one pair for all points or one per point. Each list has the points above (the upper limit,\nthe center) first and then those below, each in time order, as qcc. An NA statistic is left out of both lists (qcc\nputs NA into them) and ends a run, as does a statistic on the center, also up to rounding (qcc: exactly).\n\nEquivalent to `qcc::shewhart.rules()` in R.",
+    "ja": "描いた統計量の管理外れの点です: 管理限界を超える点と、中心線の片側の長い連にある点です。管理限界は、すべての点で 1 組、または点ごとに 1 組です。各一覧は、上側 (上側管理限界、中心線) の点を先に、続いて下側の点を、それぞれ時間順に並べます (qcc と同じ)。NA の統計量は両方の一覧から除かれ (qcc は NA を入れます)、連を終わらせます。中心線上の統計量 (丸め誤差の範囲で一致するものを含みます。qcc は厳密に一致するもの) も同じく連を終わらせます。\n\nR の `qcc::shewhart.rules()` と同等です。"
   },
   "skewness#@example": {
     "hash": "f2167be5edf2",
@@ -2935,8 +3045,28 @@
     "ja": "式の形式が不正な場合、未知の列を指定した場合、または左辺と `weights` の両方を指定した場合は RangeError を投げます。"
   },
   "xtabs#summary": {
-    "hash": "001104ba2336",
-    "en": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`).",
-    "ja": "データフレームの行を、式の変数で分類した分割表です。`\"~ a + b\"` は行を数え、`\"n ~ a +\nb\"` は列 `n` を合計します (`weights` を指定してもかまいません)。R の `xtabs()` と同等です。変数に欠測値のある行は、`addNA` を指定しない限り除外されます。文字列の列の水準はコードポイント順 (R ではロケール順)、数値は昇順に並べられ、`levels` を指定すると因子の水準がその順序になります (使われない水準は、`dropUnusedLevels` を指定しない限り残ります)。"
+    "hash": "8e65b82ed896",
+    "en": "Contingency table of the rows of a data frame by the variables of a formula: `\"~ a + b\"` counts the rows, `\"n ~ a +\nb\"` sums the column `n` (or give `weights`). Equivalent to R's `xtabs()`. Rows with a missing value in a variable are\nleft out unless `addNA`; string columns' levels are sorted by code point (R: in the locale), numbers' in increasing\norder, and `levels` gives a factor's levels in its order (unused levels kept unless `dropUnusedLevels`). A missing\nvalue of the left-hand side or of `weights` is not such a row: it makes its cell NaN, as R's NA by default.",
+    "ja": "データフレームの行を、式の変数で分類した分割表です。`\"~ a + b\"` は行を数え、`\"n ~ a +\nb\"` は列 `n` を合計します (`weights` を指定してもかまいません)。R の `xtabs()` と同等です。変数に欠測値のある行は、`addNA` を指定しない限り除外されます。文字列の列の水準はコードポイント順 (R ではロケール順)、数値は昇順に並べられ、`levels` を指定すると因子の水準がその順序になります (使われない水準は、`dropUnusedLevels` を指定しない限り残ります)。左辺や `weights` の欠測値の行はそうした行ではありません: R の既定の NA と同じく、そのセルは NaN になります。"
+  },
+  "yjPower#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "yjPower#@param lambda": {
+    "hash": "22636941982d",
+    "en": "The power parameter; see {@link powerTransform} for its estimate.",
+    "ja": "べき乗のパラメータです。その推定値については {@link powerTransform} を参照してください。"
+  },
+  "yjPower#@param x": {
+    "hash": "05cce22bf021",
+    "en": "Numeric values to transform; missing values stay missing.",
+    "ja": "変換する数値です。欠測値は欠測のままです。"
+  },
+  "yjPower#summary": {
+    "hash": "9d5988d2aee6",
+    "en": "The Yeo-Johnson transformation: for x >= 0 the Box-Cox transformation of x + 1, ((x + 1)^lambda - 1) / lambda\n(log(x + 1) at lambda = 0); for x < 0 minus that of 1 - x with 2 - lambda, -((1 - x)^(2 - lambda) - 1) / (2 - lambda)\n(-log(1 - x) at lambda = 2). Equivalent to `car::yjPower()` in R. It is computed exactly at and accurately near\nlambda = 0 and 2 (car takes the logarithm within about 1e-6 of them).",
+    "ja": "Yeo-Johnson 変換です: x >= 0 では x + 1 の Box-Cox 変換 ((x + 1)^lambda - 1) / lambda (lambda = 0 では log(x + 1))、x < 0 では 1 - x の 2 - lambda による Box-Cox 変換に負号を付けた -((1 - x)^(2 - lambda) - 1) / (2 - lambda) (lambda = 2 では -log(1 - x)) です。R の `car::yjPower()` と同等です。lambda = 0 と 2 ではその値を厳密に、その近くでは精度よく計算します (car はその約 1e-6 以内で対数を使います)。"
   }
 }

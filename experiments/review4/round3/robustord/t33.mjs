@@ -1,0 +1,3 @@
+import {gen} from "./gen33.mjs";import {N,M,O,rng,run} from "./h.mjs";const s=+process.argv[2],[o0,u]=JSON.parse(process.argv[3]),v=process.argv[4];const m={o:O,m:M,n:N}[v];
+const {f,o,...d}=gen(rng,s);d.x=d.X.map(q=>o0+u*q);const F=run(()=>m.clm(f,d,o));if(F.e){console.log(s,v,"FIT "+F.e);process.exit()}console.log(s,v,f,JSON.stringify(o),F.v.convergence.code);
+const P=[...f.slice(4).split(" + ").flatMap(q=>q=="g"?["gb","gc"]:q=="1"?[]:[q]),"sca.x"];for(const p of P){const t=performance.now();const q=run(()=>m.clmConfint(F.v,{parm:[p]}));console.log("  ",v,p,q.e??q.v.values[0].map(String).join(),q.v?.warnings.join()??"",(performance.now()-t)|0,"ms")}

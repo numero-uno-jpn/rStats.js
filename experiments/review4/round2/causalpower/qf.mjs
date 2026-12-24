@@ -1,0 +1,3 @@
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';
+for(const [m,n] of [[1e30,1e25],[1e33,1e25],[1e33,1e30],[1e25,1e20],[1e36,1e28],[1e30,1e20],[1e22,1e15],[1e40,1e20],[1e36,1e22],[1e25,1e25],[1e60,1e30],[1e30,1e30],[1e28,1e28],[1e26,1e26],[1e24,1e24]])for(const p of [.05,.5,.95]){const sd=Math.sqrt(2/m+2/n);const t=N.qnorm(p);console.log(m,n,p,'z of q-1: want',t.toFixed(4),...[N,M,O].map(L=>{const q=L.qf(p,m,n);return ((q-1)/sd).toFixed(4)+' p='+L.pf(q,m,n).toPrecision(5)}))}
+for(const [q,m,n] of [[1+1e-15,1e40,1e30],[1-4.4e-13,1e36,1e25],[1+1e-12,1e40,1e25],[1+1e-10,1e40,1e20],[1.00005,7.1e37,2.04e9]])console.log(q,m,n,'normal',N.pnorm((q-1)/Math.sqrt(2/m+2/n)),[N,M,O].map(L=>L.pf(q,m,n)).join(' '))

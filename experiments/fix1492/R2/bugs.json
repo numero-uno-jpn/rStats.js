@@ -1,0 +1,4 @@
+[{"item":"O4","severity":"medium","area":"regression","en":"clmConfint, link \"cauchit\": limits too narrow without a warning in some small samples, where the likelihood has several maxima with the coefficient held"},
+{"item":"O5","severity":"low","area":"regression","en":"clmConfint, cauchit with a scale model: a jump of the profile was reported where a higher maximum exists; weights and rows written twice gave different limits (before release of 1.49.2 only)"},
+{"item":"O6","severity":"low","area":"regression","en":"clmConfint, nominal effects with a category that a group lacks: NaN, depending on the order of the rows and the units"},
+{"item":"O7","severity":"low","area":"regression","en":"clmConfint, scale model with more than 100 rows: a jump of the profile at a slope of 0 was missed (before release of 1.49.2 only)"}]

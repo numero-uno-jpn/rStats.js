@@ -221,6 +221,7 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-dist-random.test.ts",
       "test/issue92.test.ts",
       "test/random.test.ts",
       "test/rrecycle.test.ts"

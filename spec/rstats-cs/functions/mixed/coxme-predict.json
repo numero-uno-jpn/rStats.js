@@ -280,6 +280,8 @@
   "verification": {
     "tests": [
       "test/degenerate134b-followups.test.ts",
+      "test/fix1492-offset.test.ts",
+      "test/fix1492-q7-estimable.test.ts",
       "test/fuzz1351-mixed-coxme.test.ts",
       "test/survival126.test.ts"
     ],

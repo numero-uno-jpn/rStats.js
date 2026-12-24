@@ -1,0 +1,247 @@
+
+## complete, singular 
+ll 2.25479172322 
+tau2 0.064927778 0.062722195 0.038419410 
+rho 0.96625109 0.98427402 0.90555086 
+gamma2 0 
+phi 0 
+beta 0.21875 0.15625 0.23750 
+se 0.103033840 0.082406356 0.090158453 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] FALSE FALSE FALSE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 9 
+
+## its rho given back 
+ll 2.25479172324 
+tau2 0.064927515 0.062722272 0.038419197 
+rho 0.96625109 0.98427402 0.90555086 
+gamma2 0 
+phi 0 
+beta 0.21875 0.15625 0.23750 
+se 0.103033681 0.082406347 0.090158450 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## rounded to 4 
+ll 2.25492568886 
+tau2 0.064930760 0.062724002 0.038420868 
+rho 0.9663 0.9843 0.9056 
+gamma2 0 
+phi 0 
+beta 0.21875 0.15625 0.23750 
+se 0.103035649 0.082401758 0.090156874 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## rounded to 2 
+ll 2.24238114579 
+tau2 0.064740073 0.062431233 0.038184659 
+rho 0.97 0.98 0.91 
+gamma2 0 
+phi 0 
+beta 0.21875 0.15625 0.23750 
+se 0.102919916 0.082033127 0.090466532 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## impossible .9 .9 -.9 
+ll 0.371203614499 
+tau2 0.0363992711 0.0960494766 0.0056404965 
+rho  0.9  0.9 -0.9 
+gamma2 0 
+phi 0 
+beta 0.21875 0.15625 0.23750 
+se 0.083963736 0.097479605 0.097626977 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## chain 
+WARNING Some combinations of the levels of the inner factor never occurred. Corresponding rho value(s) fixed to 0. 
+ll -0.172565097262 
+tau2 0.065067887 0.064318046 0.043098066 
+rho 1 0 1 
+gamma2 0 
+phi 0 
+beta 0.17427910 0.20072090 0.24665392 
+se 0.12538152 0.10647681 0.15425093 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] FALSE TRUE FALSE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 8 
+
+Multivariate Meta-Analysis Model (k = 16; method: REML)
+
+Variance Components:
+
+outer factor: o (nlvls = 8)
+inner factor: a (nlvls = 3)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0651  0.2551      4     no      a 
+tau^2.2    0.0643  0.2536      8     no      b 
+tau^2.3    0.0431  0.2076      4     no      c 
+
+    rho.a   rho.b  rho.c      a   b  c 
+a       1                     -   4  0 
+b  1.0000       1            no   -  4 
+c  0.0000  1.0000      1    yes  no  - 
+
+Test for Residual Heterogeneity:
+QE(df = 13) = 41.7917, p-val < .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 3.9158, p-val = 0.1412
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.1743  0.1254  1.3900  0.1645  -0.0715  0.4200    
+ab         0.2007  0.1065  1.8851  0.0594  -0.0080  0.4094  . 
+ac         0.2467  0.1543  1.5990  0.1098  -0.0557  0.5490    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+## chain .9 NA .9 
+WARNING Some combinations of the levels of the inner factor never occurred. Corresponding rho value(s) fixed to 0. 
+ll -0.374657836636 
+tau2 0.063701748 0.061532909 0.042104677 
+rho 0.9 0.0 0.9 
+gamma2 0 
+phi 0 
+beta 0.17691521 0.19808479 0.24185268 
+se 0.12880048 0.11808637 0.16492349 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## chain .9 .8 .9 
+ll -0.374657836636 
+tau2 0.063701748 0.061532909 0.042104677 
+rho 0.9 0.8 0.9 
+gamma2 0 
+phi 0 
+beta 0.17691521 0.19808479 0.24185268 
+se 0.12880048 0.11808637 0.16492349 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## chain .9 0 .9 
+ll -0.374657836636 
+tau2 0.063701748 0.061532909 0.042104677 
+rho 0.9 0.0 0.9 
+gamma2 0 
+phi 0 
+beta 0.17691521 0.19808479 0.24185268 
+se 0.12880048 0.11808637 0.16492349 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 6 
+
+## chain confint rho 1 
+
+      estimate   ci.lb  ci.ub 
+rho.1   1.0000 -0.0601 1.0000 
+
+
+## chain confint rho 2 
+ERROR error in evaluating the argument 'x' in selecting a method for function 'print': Specified 'rho' component was fixed. 
+
+## chain profile rho 1 
+       [,1]       [,2]
+[1,] -0.900         NA
+[2,] -0.425 -3.1243695
+[3,]  0.050 -1.8515222
+[4,]  0.525 -0.9617532
+[5,]  1.000 -0.1725651
+
+## two groups of levels 
+WARNING Some combinations of the levels of the inner factor never occurred. Corresponding rho value(s) fixed to 0. 
+ll -0.283245816013 
+tau2 0.096594536 0.070656425 0.052291703 0.087291737 
+rho 1.00000000 0.00000000 0.00000000 0.00000000 0.00000000 0.90349069 
+gamma2 0 
+phi 0 
+beta 0.2000 0.1375 0.0375 0.2125 
+se 0.17072971 0.11404335 0.21730522 0.24180895 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:4] FALSE FALSE FALSE FALSE
+ $ rho   : logi [1:6] FALSE TRUE TRUE TRUE TRUE FALSE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 10 
+
+## no pair at all 
+WARNING Some combinations of the levels of the inner factor never occurred. Corresponding rho value(s) fixed to 0. 
+ll 0.0706739231062 
+tau2 6.2371391e-04 1.8506234e-01 1.6269068e-14 
+rho 0 0 0 
+gamma2 0 
+phi 0 
+beta 0.28378112 
+se 0.069103194 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] TRUE TRUE TRUE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 4 
+
+## GEN, t and z never both non-zero 
+ll 0.600473076474 
+tau2 0.1050175833 0.0116071520 0.0035516499 
+rho -1.00000000 -0.83304576  0.83304576 
+gamma2 0 
+phi 0 
+beta 0.42729046 
+se 0.082557181 
+List of 5
+ $ sigma2: logi NA
+ $ tau2  : logi [1:3] FALSE FALSE FALSE
+ $ rho   : logi [1:3] FALSE FALSE FALSE
+ $ gamma2: logi NA
+ $ phi   : logi NA
+parms 7 

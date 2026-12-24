@@ -1,0 +1,6 @@
+import {rng,attempt} from "./h.mjs";import {writeSync} from "node:fs";
+const M={};for(const L of ["new","mid","old"]){M[L]=await import("../lib/"+L+".mjs");M[L].setWarningHandler?.(()=>{})}
+const G=55,n=275;for(const seed of [3,4])for(const re of process.argv[2].split(";"))for(const [mx,mz] of [[0,0],[2,1],[5,-3]]){const r=rng(seed);const g=[],h=[],x=[],z=[];for(let i=0;i<n;i++){g.push("g"+i%G);h.push("h"+Math.floor(r.u()*8));x.push(r.z());z.push(r.z())}const b=Array.from({length:G},()=>[r.z()*.5,r.z()*.4,r.z()*.4]);const X=x.map(v=>v+mx),Z=z.map(v=>v+mz);
+const u=X.map((v,i)=>-Math.log(r.u())*Math.exp(-(.3*x[i]+.2*z[i]+(/^\(0/.test(re)?b[i%G][1]*v+b[i%G][2]*Z[i]:b[i%G][0]+b[i%G][1]*x[i]+b[i%G][2]*z[i])*.7)));const t=u,st=t.map(()=>r.u()<.8?1:0);
+const out=[];for(const [L,sp] of [["new",false],["new",undefined],["mid",undefined],["old",undefined]]){const T=Date.now();const F=attempt(()=>M[L].coxme("Surv(t,st)~x+z+"+re,{t,st,x:X,z:Z,g,h},sp===false?{sparse:false}:{}));out.push(L+(sp===false?"-exact":"")+" "+(Date.now()-T)+"ms "+(typeof F==="string"?F:F.loglik[1].toFixed(4)+" b"+F.coefficients.map(v=>v.toFixed(4))+" sd"+F.varCorr[0].stdDev.map(v=>v.toFixed(4))+(F.converged?"":" NOCONV")))}
+writeSync(1,[seed,re,mx,mz].join(" ")+"\n  "+out.join("\n  ")+"\n")}

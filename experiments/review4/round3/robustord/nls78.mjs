@@ -1,0 +1,7 @@
+import {N,M,O,rng,run} from "./h.mjs";import fs from "fs";
+const src=fs.readFileSync("nls.mjs","utf8");const MOs=src.match(/const MO=.*\n/)[0];const body=src.match(/const r=rng\(s\+100\)[\s\S]*?st\[k\]=[^\n]*\n/)[0].replace(/\}\);\s*$/,"});");
+const mk=new Function("rng",MOs+"return s=>{"+body.replace(/const nothing/,"")+";return {f,mk,nm,x,y,wt,lo,up,st,L,U,tr}}")(rng);
+for(const s of [78,3170]){const {f,mk:g,nm,x,y,wt,lo,up,st,L,U}=mk(s);const S=p=>x.reduce((t,v,i)=>t+(wt?wt[i]:1)*(y[i]-g(p)(v))**2,0);
+for(const [n,m] of [["old",O],["mid",M],["new",N]]){const F=m.nls(f,{x,y},{start:st,lower:lo,upper:up,algorithm:"port",...(wt?{weights:wt}:{})});const p=nm.map(k=>F.coefficients[k]);console.log(s,n,p,S(p),"grad",nm.map((_,i)=>{const h=1e-6,q=p.slice(),z=p.slice();q[i]+=h;z[i]-=h;return (S(q)-S(z))/2/h}));
+if(s==78){const t=performance.now();const q=m.nlsConfint(F);console.log(q,(performance.now()-t)|0)
+if(n=="old"){const s2=S(p)/(x.length-4),qf=N.qt(.975,x.length-4)**2;for(const c of [5,5.5,6,6.3059,6.6,7,8,12]){let best=Infinity;for(let k=0;k<60;k++){const r=Math.random;const start={a:4*r()*2-2,b:1.36+2*r(),d:.122+r()*2};const q=run(()=>N.nls("y ~ a*exp(-b*x)+k*exp(-d*x)",{x,y,k:x.map(()=>c)},{start,algorithm:"port",lower:{a:-Infinity,b:lo.b,d:lo.d},upper:{a:Infinity,b:up.b,d:Infinity}}));if(!q.e){const v=q.v.coefficients;best=Math.min(best,S([v.a,v.b,c,v.d]))}}console.log("c",c,"F",(best-S(p))/s2,"target",qf)}}}}}

@@ -1,0 +1,3 @@
+New, both in the catalogue with eight languages (spec/rstats-cs: the contracts of loess and loessSmooth are to be regenerated with them, as for Q16's two):
+- loess, loessSmooth: "the interpolated surface is unstable: too few different values of x near some points for the degree. The local fit was computed at every point, as with surface "direct""
+- loess, loessSmooth: "the interpolated surface is unstable with the robustness weights (0 for some observations): the local fit was computed at every point, as with surface "direct"" (family "symmetric", where the surface of the first, unweighted iteration is stable)

@@ -256,7 +256,7 @@
     ]
   },
   "semantics": {
-    "summary": "Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by\nWilliams (1986). Equivalent to `PMCMRplus::shirleyWilliamsTest()` in R. With `method` `\"look-up\"` (default) the\nstatistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose\nqnorm(0.95)); with `\"boot\"` (implied by the default two-sided alternative, with R's message) the p-values come from\n`nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being\nthe two-sided normal one.",
+    "summary": "Shirley's nonparametric version of Williams's trend test, with the re-ranking for each dose recommended by\nWilliams (1986). Equivalent to `PMCMRplus::shirleyWilliamsTest()` in R. With `method` `\"look-up\"` (default) the\nstatistics are compared with Williams's critical values for infinite df (corrected for n₀/n_i, the first dose\nqnorm(0.95)); with `\"boot\"` (implied by the default two-sided alternative, with R's message) the p-values come from\n`nperm` permutations of all the data with R's random stream (`setSeed` gives R's values), the first dose's being\nthe two-sided normal one. Permutations whose statistic equals the observed one up to rounding count.\n\nThe two-sided statistic is the larger of the statistics of an increasing and of a decreasing trend, the latter with a\nminus sign, in the data and in every permutation, so that `x` and `-x` have the same p-values. PMCMRplus takes the\nstatistic of an increasing trend whatever the direction: its p-values change with the sign of the data, and its values\ndiffer from these where the trend decreases or is not monotone. All values equal: NaN.",
     "details": [
       "With the default look-up method, the statistics are compared with Williams's critical values for infinite degrees of freedom, corrected for n0/ni; for the first dose the critical value is qnorm(0.95).",
       "The default two-sided alternative implies the permutation method, and R's message is issued; with method \"boot\" the first dose's p-value is the two-sided normal one.",
@@ -331,8 +331,8 @@
       {
         "id": "reject",
         "type": "typescript-type",
-        "tsType": "boolean[] | null",
-        "description": "Whether each statistic exceeds its critical value (R's \"reject\"), or `null` for the permutation p-values.",
+        "tsType": "(boolean | null)[] | null",
+        "description": "Whether each statistic exceeds its critical value (R's \"reject\"; `null` for a dose without a critical value), or\n`null` for the permutation p-values.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -905,6 +905,8 @@
   },
   "verification": {
     "tests": [
+      "test/fix1492-j8-shirley.test.ts",
+      "test/fix1492-review-htest2.test.ts",
       "test/guide06.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",

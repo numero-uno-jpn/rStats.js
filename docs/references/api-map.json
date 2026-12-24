@@ -9273,6 +9273,28 @@
     "src/timeseries/forecastUtils.ts"
    ]
   },
+  "naKalman": {
+   "refs": [
+    {
+     "id": "durbin_koopman2001_book",
+     "role": "theoretical-background",
+     "appliesTo": "Kalman filtering and smoothing of the structural model"
+    },
+    {
+     "id": "harvey1989_book",
+     "role": "theoretical-background",
+     "appliesTo": "structural time-series models"
+    },
+    {
+     "id": "moritz2017",
+     "role": "software-lineage",
+     "appliesTo": "imputation of missing values by Kalman smoothing (imputeTS)"
+    }
+   ],
+   "evidence": [
+    "src/timeseries/structTS.ts"
+   ]
+  },
   "naOmit": {
    "notStatistical": true
   },
@@ -11091,6 +11113,23 @@
    ],
    "evidence": [
     "src/htest/power.ts"
+   ]
+  },
+  "powerTransform": {
+   "refs": [
+    {
+     "id": "box_cox1964",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "maximum likelihood estimation and tests of lambda, Box–Cox family"
+    },
+    {
+     "id": "yeo_johnson2000",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "Yeo–Johnson family"
+    }
+   ],
+   "evidence": [
+    "src/descriptive/powerTransform.ts"
    ]
   },
   "ppTest": {
@@ -16550,6 +16589,18 @@
   },
   "xtabs": {
    "notStatistical": true
+  },
+  "yjPower": {
+   "refs": [
+    {
+     "id": "yeo_johnson2000",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "Yeo–Johnson power transformation"
+    }
+   ],
+   "evidence": [
+    "src/descriptive/powerTransform.ts"
+   ]
   },
   "zTest": {
    "refs": [

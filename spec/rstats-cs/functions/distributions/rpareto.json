@@ -41,7 +41,7 @@
             "required": false,
             "tsType": "{ a?: Vectorizable; b?: Vectorizable; }",
             "default": {},
-            "description": "Positive scale `a` and shape `b`.",
+            "description": "Positive shape `a` and scale `b` (the lower end of the support).",
             "options": [
               {
                 "id": "a",
@@ -52,7 +52,7 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
-                "description": "Positive scale parameter. Default `1`.",
+                "description": "Positive shape parameter. Default `1`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
@@ -73,7 +73,7 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
-                "description": "Positive shape parameter. Default `1`.",
+                "description": "Positive scale parameter: the lower end of the support. Default `1`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
@@ -220,6 +220,7 @@
   "verification": {
     "tests": [
       "test/debug144-na-options.test.ts",
+      "test/fix1492-dist-random.test.ts",
       "test/issue92.test.ts",
       "test/random.test.ts",
       "test/rrecycle.test.ts"

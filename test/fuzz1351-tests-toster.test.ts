@@ -48,12 +48,13 @@ const CALLS: Record<string, FuzzCall> = {
       const opts = eqbOf(o);
       const r = wilcoxTOST(x, y, opts);
       const mu: number = opts.mu ?? 0;
+      const ranks = opts.digitsRank === undefined ? {} : { digitsRank: opts.digitsRank as number };
       // D1072: TOSTER tests the bounds themselves, rStats.js mu + the bounds: with mu, TOSTER's bound tests are
       // rStats.js's wilcoxTest at the bounds (normal approximation with continuity correction, as wilcoxTOST)
       const bound = (b: number, alternative: "less" | "greater"): number[] => {
         const t = y === undefined
-          ? wilcoxTest(x, { mu: b, alternative, exact: false, correct: true })
-          : wilcoxTest(x, y, { mu: b, alternative, paired: opts.paired ?? false, exact: false, correct: true });
+          ? wilcoxTest(x, { mu: b, alternative, exact: false, correct: true, ...ranks })
+          : wilcoxTest(x, y, { mu: b, alternative, paired: opts.paired ?? false, exact: false, correct: true, ...ranks });
         return [t.statistic as number, t.pValue];
       };
       const equ = r.hypothesis === "EQU";
@@ -68,12 +69,20 @@ const CALLS: Record<string, FuzzCall> = {
       // D1072: TOSTER's signed-rank effect sizes are of y - x - mu (paired) or -x (one sample): the opposite sign
       const flip = (v: number): number => (!signed ? v : r.ses.type === "cstat" ? 1 - v : r.ses.type === "odds" ? 1 / v : -v);
       const ses = signed ? [flip(r.ses.estimate), flip(r.ses.confInt[1]), flip(r.ses.confInt[0])] : [r.ses.estimate, ...r.ses.confInt];
+      // the default tolerance of wilcoxTest's root search is finer than R's 1e-4 for data whose range is below 0.1: the
+      // location with R's, which must be near ours (test/fix1492-m2-rootTolerance.test.ts has the finer one)
+      const rough = { mu, paired: opts.paired ?? false, exact: false, correct: true, confInt: true, confLevel: r.confLevel, tolRoot: 1e-4, ...ranks } as const;
+      const asR = y === undefined ? wilcoxTest(x, { ...rough, paired: false }) : wilcoxTest(x, y, rough);
+      const location = [asR.estimate as number, ...asR.confInt!];
+      const ours = [r.location.estimate + mu, r.location.confInt[0] + mu, r.location.confInt[1] + mu];
+      const all = [...x, ...(y ?? [])].filter((v) => !Number.isNaN(v)), small = Math.max(...all) - Math.min(...all) < 0.1;
+      const same = small && ours.every((v, i) => Math.abs(v - location[i]!) <= 3e-4);
       return {
         test: [r.test.statistic, r.test.pValue],
         lower: tost.lower,
         upper: tost.upper,
         rows: ["NHST", "TOST Lower", "TOST Upper"],
-        location: [r.location.estimate + mu, r.location.confInt[0] + mu, r.location.confInt[1] + mu, r.confLevel],
+        location: [...(same ? location : ours), r.confLevel],
         ses: [...ses, r.confLevel],
         sesLabel: r.ses.label,
         method: r.method,
@@ -82,6 +91,8 @@ const CALLS: Record<string, FuzzCall> = {
         warnings: [],
       };
     },
+    // differences tied up to rounding by default, where R splits them (experiments/fix1492/J5/log.md)
+    rankedAsComputed: [90, 127, 244],
     // D1072: with mu and signed ranks TOSTER's effect sizes are of the data without mu (rStats.js: x - y - mu)
     options: (c: FuzzCase) => (c.opts.mu !== undefined && c.opts.mu !== 0 && (c.input.y === undefined || c.opts.paired === true) ? { skip: ["ses"] } : {}),
   },

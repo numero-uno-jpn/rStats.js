@@ -1,0 +1,2 @@
+No new or changed text. rmaMv: "The likelihood is flat or still rising towards large values of the variance and range of the ... structure. ..." is given only where the likelihood at the largest range is as high (1e-6) as at the maximum: no longer for finite maxima, nor with the range fixed.
+Lines in experiments/w147/a/warning-catalog-supplement.json: 2372 (it was 2221), and 2401 (2155) for "Error when trying to invert the Hessian."

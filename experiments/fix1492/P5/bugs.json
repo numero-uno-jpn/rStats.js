@@ -1,0 +1,11 @@
+[
+ {"item":"R1","severity":"high","area":"regression","en":"rq (br) returned a vertex above the minimum of the check loss, without a warning, for squares and products of covariates far from 0"},
+ {"item":"R2","severity":"high","area":"regression","en":"rq (fn) on the same data returned a value that is not the minimum where 1.49.1 stopped"},
+ {"item":"R3","severity":"medium","area":"regression","en":"rqSummary rank stopped with 'no feasible pivot' on tied data with a covariate far from 0"},
+ {"item":"R4","severity":"medium","area":"regression","en":"rqSummary rank limits of tied data changed with the order of the rows"},
+ {"item":"R5","severity":"low","area":"regression","en":"rqSummary rank limit of tied data that is not that of the definition"},
+ {"item":"R6","severity":"low","area":"regression","en":"rq stopped on full-rank quadratics in calendar years"},
+ {"item":"R7","severity":"low","area":"regression","en":"rq (fn) above the minimum by 1e-5 on quadratics in years"},
+ {"item":"R8","severity":"low","area":"regression","en":"nls port did not converge where an active bound leaves large residuals"},
+ {"item":"R9","severity":"low","area":"regression","en":"nlsConfint limit on a branch above the profile: too narrow"}
+]

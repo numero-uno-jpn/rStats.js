@@ -414,10 +414,11 @@ const KNOWN: KnownFuzz[] = [
       const k = (c.opts.control ?? {}) as In;
       if (k["toler.chol"] === undefined || !(nums(k["toler.chol"])[0]! <= 0) || !has(c, "singular")) return false;
       const f = tobitFit(c), v = rv(c);
-      return f !== undefined && f.coefficients[f.coefNames.indexOf("x2")] === 0 && Number.isNaN(nums(v.coefficients)[strs(v.names ?? []).indexOf("x2")]!)
+      const x2 = f?.coefficients[f.coefNames.indexOf("x2")];
+      return f !== undefined && (x2 === 0 || Number.isNaN(x2)) && Number.isNaN(nums(v.coefficients)[strs(v.names ?? []).indexOf("x2")]!)
         && Math.abs(f.loglik[1]! - nums(v.loglik)[1]!) <= 1e-8 * Math.abs(f.loglik[1]!) && Math.abs(f.scale[0]! - nums(v.scale)[0]!) <= 1e-4 * f.scale[0]!;
     },
-    reason: "D1303's kind (NEW-reg-69) (design): toler.chol 0 with x2 = 2 x exactly: rStats.js's zero tolerance leaves x2 in the fit at 0 (its start: no information of its own), R's survreg aliases it (NA); the fits are the same (log-likelihood within 1e-8, the scale within 1e-4: #801 has 5 uncensored responses of 30 and a flat maximum, R's rel.tolerance 0 stopping at 30 iterations; with contr.sum, ignored by R, in another parameterization: NEW-reg-67)",
+    reason: "D1303's kind (NEW-reg-69) (design): toler.chol 0 with x2 = 2 x exactly: rStats.js's zero tolerance leaves x2 in the fit at 0 (its start: no information of its own), R's survreg aliases it (NA; so does rStats.js where a column was dropped and the design's own basis shows the alias: #801, 1.49.2); the fits are the same (log-likelihood within 1e-8, the scale within 1e-4: #801 has 5 uncensored responses of 30 and a flat maximum, R's rel.tolerance 0 stopping at 30 iterations; with contr.sum, ignored by R, in another parameterization: NEW-reg-67)",
   },
   {
     fn: "tobit",

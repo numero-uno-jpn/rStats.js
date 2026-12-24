@@ -539,6 +539,158 @@
       }
     },
     {
+      "id": "D1632",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Rows of weight 0 and the means of a grid** (`emmeans`, `refGrid` and the functions on them, 1.49.2): the means at which a grid holds the covariates, the mean of an `offset` argument and the averages of `counterfactuals` (D1046) leave out the rows of weight 0, so that the result is that of the data without them; R's reference grid counts these rows.",
+        "ja": "- **重み 0 の行と格子の平均** (`emmeans`・`refGrid` とそれを使う関数、1.49.2): 格子が共変量を固定する平均、`offset` の引数の平均、`counterfactuals` (D1046) の平均には重み 0 の行を入れないので、その行を除いたデータと同じ結果になります。R の参照格子はこの行も数えます。"
+      },
+      "functions": [
+        "emmeans",
+        "refGrid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/R10/log.md",
+        "experiments/fix1492/R11/log.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:interface",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1633",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **`offset` for ordinal models** (`refGrid`, `emmeans`, `emmipData` of `clm`, `clmm` and `polr`, 1.49.2): it takes the place of the model's offset o in eta = theta − x beta − o, in every mode but the probability modes (D1549), as `at` for the offset's variable does. In mode \"linear.predictor\" emmeans adds it to theta − x beta (2.34 where `at` gives −1.66); its mode \"latent\" stops.",
+        "ja": "- **順序モデルの `offset`** (`clm`・`clmm`・`polr` の `refGrid`・`emmeans`・`emmipData`、1.49.2): 確率のモード (D1549) 以外では、eta = theta − x beta − o のモデルの offset o を置き換えます。offset の変数を `at` で指定したときと同じです。\"linear.predictor\" のモードで emmeans は theta − x beta に足し (`at` では −1.66 になる所が 2.34)、\"latent\" のモードでは止まります。"
+      },
+      "functions": [
+        "emmeans",
+        "refGrid",
+        "emmipData",
+        "clm",
+        "clmm",
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J1/01-ordinal-offset.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "area:mixed-models",
+        "area:plot-data",
+        "area:regression",
+        "pkg:emmeans",
+        "pkg:ordinal"
+      ]
+    },
+    {
+      "id": "D1634",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.49.2",
+      "text": {
+        "en": "- **Tukey's adjustment over joined sets of comparisons** (`emmSummary`, `emmConfint` with `by: null`, 1.49.2): changed to \"sidak\" with a note where the family joins several sets of pairwise comparisons, as R. Where `by` is overridden but every family still lies within one set, rStats.js keeps \"tukey\"; R changes it there too.",
+        "ja": "- **複数の組をまとめた Tukey の補正** (`by: null` の `emmSummary`・`emmConfint`、1.49.2): 族が複数の対比較の組にまたがるとき、R と同じく注記つきで \"sidak\" に替えます。`by` を上書きしても各族が 1 つの組に収まるときは \"tukey\" のままです。R はそこでも替えます。"
+      },
+      "functions": [
+        "emmSummary",
+        "emmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fix1492/J1/02-family-by-null.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-24"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "topic:intervals"
+      ]
+    },
+    {
       "id": "D1560",
       "kind": "item",
       "section": {

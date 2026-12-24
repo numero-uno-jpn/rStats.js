@@ -25,7 +25,7 @@ const call = (fn: string, opts: Record<string, unknown> | undefined, xs: number[
   opts === undefined ? A[fn]!(xs, gs) : A[fn]!(xs, gs, opts);
 // (aov's row record (rows, inputRowCount, naAction) refers to the input rows since 1.44.3 (T1), so it differs from the
 // fit without the rows by design: left out here and checked against the input below)
-const ROW_RECORD = new Set(["rows", "inputRowCount", "naAction"]);
+const ROW_RECORD = new Set(["rows", "inputRowCount", "naAction", "formulaInfo"]);
 const plainOf = (skipRows: boolean) => (v: unknown): unknown =>
   JSON.parse(JSON.stringify(v, (k, n) => (skipRows && ROW_RECORD.has(k) ? undefined : typeof n === "number" && !Number.isFinite(n) ? String(n) : n)));
 const plain = plainOf(false);

@@ -1,0 +1,4 @@
+import {N,M,O,rng,tr} from './lib.mjs';const u=rng(9);
+const mk=(n,G)=>{const g=Array.from({length:n},(_,i)=>i%G),b=Array.from({length:G},()=>u.n()),x=g.map(()=>u.n());return{x,g:g.map(String),y:g.map((q,i)=>+(u()<1/(1+Math.exp(-x[i]-b[q]))))}};
+for(const [n,k] of [[30,100],[1000,3],[10000,1]]){const ds=Array.from({length:k},()=>mk(n,n===30?6:30));for(const [nm,D] of [['old',O],['mid',M],['new',N],['old',O],['new',N]]){const T=performance.now();for(const d of ds)tr(()=>D.glmer('y~x+(1|g)',d,{family:'binomial'}));console.log('glmer',n,k,nm,(performance.now()-T).toFixed(0))}}
+const d=mk(40,6);d.x=d.x.map(v=>45000+3*v);const f=N.glmer('y~x+I(x^2)+(1|g)',d,{family:'binomial'});console.log(f.fixefNames,f.messages,f.warnings);const l=N.lmer('y~x+I(x^2)+(1|g)',d);console.log(l.fixefNames,l.messages,l.warnings);

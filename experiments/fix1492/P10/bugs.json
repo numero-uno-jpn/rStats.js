@@ -1,0 +1,14 @@
+[
+{"item": "TS1", "severity": "high", "area": "timeseries", "en": "forecastArima and autoArima gave a residual variance that grew with the level of a seasonal series with missing values."},
+{"item": "TS2", "severity": "high", "area": "timeseries", "en": "forecastArima gave a residual variance that depended on the origin of a regressor such as a date."},
+{"item": "TS3", "severity": "high", "area": "timeseries", "en": "autoArima gave an exact seasonal pattern a drift of the step per season, not per observation."},
+{"item": "TS4", "severity": "high", "area": "timeseries", "en": "arima with regressors, a seasonal difference and missing values stopped far below the maximum with NaN standard errors and no warning."},
+{"item": "TS5", "severity": "high", "area": "timeseries", "en": "arima with a fixed coefficient of a regressor far from 0 stopped below the maximum."},
+{"item": "TS6", "severity": "medium", "area": "timeseries", "en": "arima with two differences and a seasonal one depended on the level of the series."},
+{"item": "TS7", "severity": "medium", "area": "timeseries", "en": "The slope of a date and its standard error in arima with two differences and a seasonal one depended on the origin of the date."},
+{"item": "TS8", "severity": "medium", "area": "smoothing", "en": "loess drew the fit towards 0 where fewer distinct x than coefficients had a weight."},
+{"item": "TS9", "severity": "low", "area": "timeseries", "en": "forecast and the simple forecasts gave the 50% limits for a level of 0.005."},
+{"item": "TS10", "severity": "low", "area": "timeseries", "en": "arima0 stopped with an engine error for a seasonal frequency that is not an integer."},
+{"item": "TS11", "severity": "low", "area": "timeseries", "en": "The residual variance of forecastArima jumped where the level of the series passed a limit."},
+{"item": "TS12", "severity": "low", "area": "timeseries", "en": "autoArima did not name collinear regressors as the reason why no model could be fitted."}
+]

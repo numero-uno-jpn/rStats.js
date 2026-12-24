@@ -1,0 +1,23 @@
+clm warning: (-1) Model failed to converge with max|grad| = 0.00496982 (tol = 1e-06) 
+In addition: maximum number of consecutive Newton modifications reached 
+clm logLik -109.748441086892 
+            1|2             2|3              gb              gc              hv 
+-0.579803323559  0.793954437335 -0.004133590741 -0.004993803892  0.105547367332 
+          gb:hv           gc:hv 
+ 0.000000000000  0.007380366867 
+  1|2   2|3    gb    gc    hv gb:hv gc:hv 
+   NA    NA    NA    NA    NA    NA    NA 
+clmm warning: (-1) Model failed to converge with max|grad| = 0.00496982 (tol = 1e-06) 
+In addition: maximum number of consecutive Newton modifications reached 
+clmm logLik -109.748386836495 
+             1|2              2|3               gb               gc 
+-5.762369840e-01  7.975367174e-01  6.678059979e-10  5.002891669e-10 
+              hv            gb:hv            gc:hv 
+ 1.106498670e-01  0.000000000e+00 -8.176931125e-10 
+[1] "Cannot compute vcov: \nHessian is not positive definite"
+polr warning: design appears to be rank-deficient, so dropping some coefs 
+polr logLik -109.74838682718 
+              gb               gc               hv            gc:hv 
+-7.937715567e-06 -2.711379577e-05  1.106305359e-01  3.508811687e-05 
+       gb        gc        hv     gc:hv       1|2       2|3 
+0.5769539 0.5769540 0.5824223 0.8235963 0.4195701 0.4234679 

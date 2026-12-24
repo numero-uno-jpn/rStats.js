@@ -323,6 +323,7 @@
   },
   "verification": {
     "tests": [
+      "test/ddSplit.test.ts",
       "test/degenerate134-descriptive.test.ts",
       "test/descriptive.test.ts",
       "test/fuzz135-descdist.test.ts",

@@ -7,6 +7,7 @@ import {
   type EpiOptions, type PowerPaired2x2Options,
 } from "../src/index.js";
 import { pnorm, qnorm } from "../src/index.js";
+import { directedPower } from "./helpers/paired2x2.js";
 
 type Case = { fn:string; args:Record<string,unknown>; expected:{value?:Record<string,unknown>|string; error?:string; warnings?:string[]} };
 type Fixture = { cases:Case[] };
@@ -89,7 +90,14 @@ describe("sample size and power",()=>{
   it("epiR fixtures and explicit known differences",()=>{
     const f=read("samplesizeEpi");
     const known:number[]=[];
+    const nullSide:number[]=[];
     f.cases.forEach((c,i)=>{
+      // recorded difference (1.49.2): the true difference beyond the margin, no sample size; epiR returns one
+      const D=n(c.args.treat)-n(c.args.control), E=c.fn.startsWith("epi.sssup")?D-n(c.args.delta):
+        c.fn.startsWith("epi.ssequ")&&c.args.type!=="equality"?n(c.args.delta)-Math.abs(D):0;
+      if(c.args.n==="NA" && E<0 && !c.expected.error){
+        expect(()=>callEpi(c)).toThrow("not reachable"); nullSide.push(i); return;
+      }
       if(c.expected.error && c.fn==="epi.ssninfc" && i!==12){
         expect(()=>callEpi(c)).toThrow(RangeError);
         console.info("RANGE ERROR by design: epiR's rval error at an unreachable boundary is a RangeError in rStats.js");
@@ -97,6 +105,13 @@ describe("sample size and power",()=>{
       }
       const a=c.args, result=callEpi(c);
       const val=c.expected.value as Record<string,unknown>;
+      // recorded difference (1.49.2): superiority power below the margin counts the rejection towards superiority only
+      if(c.fn.startsWith("epi.sssup") && a.n!=="NA" && D<n(a.delta)){
+        const rest={...val}; delete rest.power;
+        for(const [k,v] of Object.entries(rest)) if(k.startsWith("n.")) compareNumeric(result[k==="n.total"?"nTotal":k==="n.treat"?"nTreat":"nControl"],v,`case ${i} ${k}`);
+        expect(Number(result.power),`case ${i}: power`).toBeLessThan((a.alpha===undefined?0.05:n(a.alpha)));
+        nullSide.push(i); return;
+      }
       if(c.fn==="epi.ssequb" && a.type==="equivalence" && a.n!=="NA"){
         const se=Math.sqrt((n(a.treat)*(1-n(a.treat)))/(n(a.n)*n(a.r)/(1+n(a.r)))+
           (n(a.control)*(1-n(a.control)))/(n(a.n)/(1+n(a.r))));
@@ -121,7 +136,8 @@ describe("sample size and power",()=>{
         const nt=n(a.n)*n(a.r)/(1+n(a.r)), nc=n(a.n)/(1+n(a.r));
         const se=Math.sqrt(n(a.treat)*(1-n(a.treat))/nt+n(a.control)*(1-n(a.control))/nc);
         const e=Math.abs(n(a.treat)-n(a.control)-n(a.delta))/se, alpha=n(a.alpha), side=n(a["sided.test"]);
-        const expected=Phi(e-z(1-alpha/side))+Phi(-e-z(1-alpha/side));
+        // below the margin only the rejection in the direction of superiority (1.49.2)
+        const expected=Phi((n(a.treat)-n(a.control)<n(a.delta)?-e:e)-z(1-alpha/side));
         expect(close(Number(result.power),expected),reason.supBinary).toBe(true); known.push(i); console.info(reason.supBinary, `case ${i}`);
       } else {
         for(const [k,v] of Object.entries(val)) {
@@ -144,7 +160,6 @@ describe("sample size and power",()=>{
       epiSsninfb(0.85,0.65,0.10,options),
       epiSsninfc(0.22,0.20,0.10,0.05,options),
       epiSssupb(0.85,0.65,0.05,{...options,sidedTest:2}),
-      epiSssupc(20,20,10,5,{...options,sidedTest:2}),
     ];
     expect(values.map(v=>[v.nTreat,v.nControl,v.nTotal])).toEqual([
       [2129,1419,3548],
@@ -152,8 +167,9 @@ describe("sample size and power",()=>{
       [33,22,55],
       [32,22,54],
       [165,110,275],
-      [80,53,133],
     ]);
+    // recorded difference (1.49.2): D = 0 is below the superiority margin 5, which no size reaches (epiR: 80 and 53)
+    expect(()=>epiSssupc(20,20,10,5,{...options,sidedTest:2})).toThrow("not reachable");
   });
 
   it("McNemar fixtures compare every result with R within errbound",()=>{
@@ -175,7 +191,14 @@ describe("sample size and power",()=>{
         (a.alternative===undefined || a.alternative==="two.sided") && a.strict!==true &&
         (a.nullOddsRatio===undefined || n(a.nullOddsRatio)===1) &&
         (a.tsmethod===undefined || a.tsmethod==="central");
-      if(alphaOneBoundary){
+      // recorded difference (1.49.2): with a null odds ratio other than 1 the tail of the alternative against the null
+      const pb=n(a.pb), pc=n(a.pc), odds=a.nullOddsRatio===undefined?1:n(a.nullOddsRatio);
+      if((pb>=pc*odds)!==(pb>=pc) && (a.strict!==true || a.alternative==="one.sided")){
+        const level=(a["sig.level"]===undefined?0.05:n(a["sig.level"]))/(a.alternative==="one.sided"?1:2);
+        const tail=(up:boolean):number=>directedPower(pb,pc,n(a.npairs),odds,level,up);
+        expect(Math.abs(rPower-tail(pb>=pc))).toBeLessThanOrEqual(bound+1e-9);
+        expect(Math.abs(actual.power-tail(pb>=pc*odds))).toBeLessThanOrEqual(bound+1e-9);
+      } else if(alphaOneBoundary){
         const exact=exactMcNemarHalfBoundary(n(a.npairs),n(a.pb),n(a.pc));
         expect(Math.abs(actual.power-exact)).toBeLessThanOrEqual(bound+1e-12);
         expect(Math.abs(exact-rPower)).toBeGreaterThan(1e-3);

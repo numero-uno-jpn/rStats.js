@@ -1,0 +1,3 @@
+- clmConfint, link "cloglog" or "loglog" with a scale part: NaN ("could not be followed") for many limits where a group of the scale lacks a category, although the limit exists, also with hundreds of rows. The limits are now given (n = 290: upper limit 1.2023, was NaN).
+- clmConfint, a scale coefficient whose profile levels off below the level (small samples, mostly cauchit): a finite limit such as 372.6, that depended on the order of the rows, or NaN; now Infinity, with the warning.
+- clmConfint, link "cauchit" in very small samples: a limit too near to the estimate where the best fit with the coefficient held has all thresholds and slopes growing with it (upper limit 15.7; now 57.7).

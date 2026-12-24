@@ -10,6 +10,8 @@
 // formula (calls, factors, the dot without Surv's variables), coded with an intercept that the Cox model then drops.
 
 import { formatR } from "../htest/core/simulate.js";
+import { compareLabels, type GroupLabel } from "../htest/groups.js";
+import { naLabels } from "../internal/missing.js";
 import { numberLevels, type LevelsOption } from "../internal/levels.js";
 import { currentUsage } from "../internal/dataUsage.js";
 import { INVALID_STATUS, readEvent, SURV_EVENT_TYPE } from "../internal/eventCode.js";
@@ -232,6 +234,8 @@ export interface SurvFrame {
   time: number[];
   status: number[];
   start?: number[];
+  /** The contrasts given (the model matrix of new data is built with them) */
+  contrasts?: Record<string, DesignContrast>;
   /** The model matrix without the intercept column (and whether the formula has an intercept) */
   x: number[][];
   intercept: boolean;
@@ -247,6 +251,8 @@ export interface SurvFrame {
   cluster?: string[];
   /** The subject identifier per row used (the option id), as text */
   id?: string[];
+  /** The identifiers in the order of the values given (numbers by size, not as text) */
+  idLevels?: string[];
   /** The cluster labels in R's factor order (the order of coxphResiduals' collapsed rows) */
   clusterLevels?: string[];
   /** The frailty() term: its call, label, and the level of each row used */
@@ -300,6 +306,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     if (strataValue_.unlisted !== undefined) notInLevels[SYN.strata] = strataValue_.unlisted;
   }
   let clusterLevels: string[] | undefined;
+  let idLevels: string[] | undefined;
   const levelsCtx = options.levels === undefined ? {} : { levels: options.levels };
   if (cluster.length > 0) {
     const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: {}, predicting: false, warnings: [] as string[], ...levelsCtx };
@@ -323,13 +330,17 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     const w = typeof options.weights === "string" ? data[options.weights] : options.weights;
     if (w === undefined) throw new RangeError(`object '${String(options.weights)}' not found`);
     if (w.length !== n) throw new RangeError("variable lengths differ (found for '(weights)')");
-    extra[SYN.weights] = Array.from(w as ArrayLike<number | null>, (v) => (v === null ? NaN : Number(v)));
+    // ("" is a missing value, as in the other columns: Number("") is 0, an invalid weight)
+    extra[SYN.weights] = Array.from(w as ArrayLike<number | string | null>, (v) => (v === null || v === "" ? NaN : Number(v)));
   }
   if (options.id !== undefined) {
     // a variable of the model frame, as R's id: a row with a missing id (null, undefined or NaN) is dropped
-    const v = typeof options.id === "string" ? data[options.id] : options.id;
-    if (v === undefined) throw new RangeError(`object '${String(options.id)}' not found`);
-    if (v.length !== n) throw new RangeError("variable lengths differ (found for '(id)')");
+    const given = typeof options.id === "string" ? data[options.id] : options.id;
+    if (given === undefined) throw new RangeError(`object '${String(options.id)}' not found`);
+    if (given.length !== n) throw new RangeError("variable lengths differ (found for '(id)')");
+    // ("" among numbers is a missing id)
+    const v = naLabels(Array.from(given as ArrayLike<GroupLabel | null | undefined>));
+    idLevels = [...new Set(numberLevels(v))].filter((x): x is GroupLabel => !(x === null || x === undefined || Number.isNaN(x))).sort(compareLabels).map(String);
     extra[SYN.id] = Array.from(v as ArrayLike<unknown>, (x) => (x === null || x === undefined || (typeof x === "number" && Number.isNaN(x)) ? null : String(x)));
   }
   const innerLevels: Record<string, string[]> = {};
@@ -391,6 +402,7 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     rhs: modelRhs,
     data,
   };
+  if (options.contrasts !== undefined) out.contrasts = options.contrasts;
   if (sv.start !== undefined) out.start = col(SYN.start);
   if (strata.length > 0) out.strataCall = { t: "call", fn: "strata", args: strata.flatMap((c) => c.args.filter((a) => a.name === undefined)) };
   if (strataValue_ !== undefined) {
@@ -405,7 +417,10 @@ export function survFrame(formula: string, data: DataFrame, options: SurvFrameOp
     out.cluster = labels(SYN.cluster);
     out.clusterLevels = clusterLevels!;
   }
-  if (options.id !== undefined) out.id = labels(SYN.id);
+  if (options.id !== undefined) {
+    out.id = labels(SYN.id);
+    out.idLevels = idLevels!;
+  }
   if (frailtyLevels !== undefined) {
     const codes = labels(SYN.frailty).map(Number);
     const used = [...new Set(codes)].sort((a, b) => a - b);
@@ -433,6 +448,9 @@ export function survfitGroups(formula: string, data: DataFrame, levels?: LevelsO
     } else if (nd.type === "unary" || nd.type === "paren") walk(nd.arg);
   };
   walk(parsed.rhs);
+  for (const e of exprOf.values()) {
+    if (e.t === "call" && e.fn === "cluster") throw new RangeError("survfit does not take a cluster() term (coxph and survreg do)");
+  }
   const parts = vars.map((name) => {
     const e = exprOf.get(name);
     const lv = e?.t === "call" && e.fn === "strata" ? strataValue(e, data, n, levels) : levelsOf(evalExpr(e ?? { t: "name", v: name }, ctx));
@@ -487,7 +505,7 @@ export function attachSurvInfo<T extends object>(fit: T, f: SurvFrame): T {
   if (f.strata !== undefined) info.strataNames = f.strata.names;
   if (f.strataCall !== undefined) info.strataCall = f.strataCall;
   (fit as { survInfo?: SurvFormulaInfo }).survInfo = info;
-  const pi = formulaModelInfo({ response: undefined, rhs: f.rhs }, f.design, f.data, undefined, f.rhs);
+  const pi = formulaModelInfo({ response: undefined, rhs: f.rhs }, f.design, f.data, f.contrasts, f.rhs);
   return attachFormulaInfo(fit, pi);
 }
 

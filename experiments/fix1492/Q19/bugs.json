@@ -1,0 +1,9 @@
+[
+  {"item":"Q19-F1","severity":"high","area":"meta","en":"profileRmaMv and confintRmaMv of a model with a spatial term: points of the profile were followed from their neighbours without a search over the range, so that they could lie below the maximum and a limit be too narrow (upper limit of tau2 0.651 for 2.694)."},
+  {"item":"Q19-F5","severity":"medium","area":"meta","en":"rmaMv with a spatial term beside another term: the fit could stop below the maximum over the range, at a kink of SPLIN or SPSPH at a distance, or before the range at which all effects are equal; also with a variance fixed."},
+  {"item":"Q19-F1b","severity":"low","area":"meta","en":"confintRmaMv: where the profile of a spatial range stays above the cut to infinity, the upper limit could be a number near 1e300 instead of Infinity."},
+  {"item":"Q19-F3","severity":"medium","area":"meta","en":"rmaMv with struct CS or HCS refused its own estimate at the least possible correlation, -1/(J - 1), when it was given back rounded to 4 decimals."},
+  {"item":"Q19-F2","severity":"medium","area":"meta","en":"rmaMv with fixed correlations of which two or more others are free (UN, GEN): possible values could be changed or refused."},
+  {"item":"Q19-F4","severity":"medium","area":"meta","en":"rmaMv with struct GEN and 3 or 4 columns on sparse data could stop below the maximum where that lies at a singular matrix (by up to 0.22 in the log-likelihood)."},
+  {"item":"Q19-T","severity":"low","area":"meta","en":"confintRmaMv of UN with 2 levels and of HCS was several times slower than in 1.49.1."}
+]

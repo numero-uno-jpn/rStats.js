@@ -7,6 +7,10 @@
 // death shares in step m with the weight 1 - f, a row at risk that does not die with the weight 1.
 
 import { survInfoOf } from "./survivalFormula.js";
+import { ldexp } from "../internal/summary.js";
+import { dot } from "../internal/denseHelpers.js";
+import { rowOnBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import type { CoxphResult } from "./coxph.js";
 
 /** The kinds of residual of this module */
@@ -33,10 +37,14 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
   }
   const n = data.sortedTime.length;
   const p = fit.coefficients.length;
-  const beta = data.betaScaled.map((b, j) => (Number.isNaN(fit.coefficients[j]!) ? 0 : b));
+  // (a fit in the orthogonal basis of nearly collinear covariates: its rows and coefficients there)
+  const basis = data.basis,
+    X = basis?.x ?? data.sortedX,
+    offset = basis === undefined ? data.sortedOffset : basis.offset;
+  const beta = basis?.beta ?? data.betaScaled.map((b, j) => (Number.isNaN(fit.coefficients[j]!) ? 0 : b));
   const eta = (j: number): number => {
-    let e = data.sortedOffset?.[j] ?? 0;
-    for (let k = 0; k < p; k++) e += beta[k]! * data.sortedX[j]![k]!;
+    let e = offset?.[j] ?? 0;
+    for (let k = 0; k < p; k++) e += beta[k]! * X[j]![k]!;
     return e;
   };
   const efron = data.ties === "efron";
@@ -78,8 +86,8 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
             if (dies) e0 += wr;
             if (wantSchoenfeld) {
               for (let k = 0; k < p; k++) {
-                s1[k]! += wr * data.sortedX[j]![k]!;
-                if (dies) e1[k]! += wr * data.sortedX[j]![k]!;
+                s1[k]! += wr * X[j]![k]!;
+                if (dies) e1[k]! += wr * X[j]![k]!;
               }
             }
           }
@@ -102,7 +110,8 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
           if (wantSchoenfeld) {
             for (const j of deaths) {
               const row = new Array<number>(p);
-              for (let k = 0; k < p; k++) row[k] = (data.sortedX[j]![k]! - xbar[k]!) * data.inverseCovariateScale[k]!;
+              const d = X[j]!.map((v, k) => v - xbar[k]!);
+              for (let k = 0; k < p; k++) row[k] = (basis === undefined ? d[k]! : d.reduce((s, v, i) => (i > k ? s : s + v * basis.r[i]![k]!), 0)) * data.inverseCovariateScale[k]!;
               schoenfeld.push({ input: data.sortedToInput[j]!, row });
             }
           }
@@ -117,11 +126,9 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
   if (wantSchoenfeld) {
     let rows = schoenfeld.map((s) => (weighted ? s.row.map((v) => v * weightOf(s.input)) : s.row));
     if (type === "scaledsch") {
-      const v = fit.naiveVar ?? fit.var;
+      const timesV = timesModelVariance(fit);
       const nd = schoenfeld.length;
-      rows = rows.map((row) => row.map((_, l) => {
-        let sum = 0;
-        for (let j = 0; j < p; j++) sum += row[j]! * v[j]![l]!;
+      rows = rows.map((row) => timesV(row).map((sum, l) => {
         return sum * nd + (Number.isNaN(fit.coefficients[l]!) ? 0 : fit.coefficients[l]!);
       }));
     }
@@ -138,9 +145,11 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
   if (type === "martingale") return martingale.map((m, i) => [weighted ? m * weightOf(i) : m]);
   if (type === "deviance") {
     return martingale.map((m0, i) => {
-      const m = weighted ? m0 * weightOf(i) : m0;
+      // weighted: sqrt(w) d, whose squares add up to the weighted deviance (1.49.2). R puts w m into the formula in
+      // place of m, which is the same for a censored row but not for an event (NaN with a warning where w m > 1)
       const e = status[i]!;
-      return [Math.sign(m) * Math.sqrt(-2 * (m + (e === 0 ? 0 : e * Math.log(e - m))))];
+      const d = Math.sign(m0) * Math.sqrt(-2 * (m0 + (e === 0 ? 0 : e * Math.log(e - m0))));
+      return [weighted ? d * Math.sqrt(weightOf(i)) : d];
     });
   }
   // partial: the martingale residual plus the centred term of the linear predictor, one column per term
@@ -155,4 +164,34 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
     }
     return (weighted ? m * weightOf(i) : m) + term;
   }));
+}
+
+/**
+ * A row vector times the model-based variance V (naiveVar of a robust fit, else var). Where V itself leaves the doubles
+ * (a covariate near 1e200 has a variance near 1e-400) it is taken in the fit's units, var_ij = unit_ij 2^(-e_i - e_j).
+ */
+export function timesModelVariance(fit: CoxphResult): (row: readonly number[]) => number[] {
+  const v = fit.naiveVar ?? fit.var;
+  const inBasis = fit.varUnits?.basis;
+  if (inBasis !== undefined) {
+    // l' r^-1 U r^-T in units of powers of 2
+    const e = fit.varUnits!.exp,
+      U = inBasis.naive ?? inBasis.unit;
+    return (row) => {
+      const g = rowOnBasis(inBasis.r, row.map((value, j) => ldexp(value, -e[j]!)));
+      return solveUpper(inBasis.r, U.map((u) => dot(u, g))).map((value, l) => ldexp(value, -e[l]!));
+    };
+  }
+  const units = varianceOutOfRange(fit) ? (fit.naiveVar === undefined ? fit.varUnits : fit.varUnits?.naive) : undefined;
+  if (units === undefined) return (row) => v.map((_, l) => row.reduce((sum, value, j) => sum + value * v[j]![l]!, 0));
+  return (row) => {
+    const scaled = row.map((value, j) => ldexp(value, -units.exp[j]!));
+    return v.map((_, l) => ldexp(scaled.reduce((sum, value, j) => sum + value * units.unit[j]![l]!, 0), -units.exp[l]!));
+  };
+}
+
+/** Whether a variance of an estimated coefficient underflowed or overflowed */
+export function varianceOutOfRange(fit: CoxphResult): boolean {
+  const v = fit.naiveVar ?? fit.var;
+  return fit.coefficients.some((b, j) => !Number.isNaN(b) && !(v[j]![j]! > 2 ** -1000 && v[j]![j]! < 2 ** 1000));
 }

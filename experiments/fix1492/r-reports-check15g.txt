@@ -1,0 +1,10 @@
+metafor 5.2.1 
+intercept, x       | QE 1.569949 QEp 0.8141827 k - p 4 | residual sum 1.569949 
+no intercept, x    | QE 5.138619 QEp 0.3991984 k - p 5 | residual sum 1.737571 
+no intercept, x, q | QE 2.894932 QEp 0.5755594 k - p 4 | residual sum 1.253122 
+no intercept, two groups | QE 0.4690909 QEp 0.9764394 k - p 4 | residual sum 0.4690909 
+no intercept, x, y = 0.5 | QE 0 QEp 1 k - p 5 | residual sum 2.828571 
+no intercept, x, one y + 1e-06 | QE 4.280952e-12 QEp 1 k - p 5 | residual sum 2.828568 
+no intercept, x, one y + 1e-04 | QE 4.280952e-08 QEp 1 k - p 5 | residual sum 2.828251 
+no intercept, x, one y + 0.01 | QE 0.0004280952 QEp 1 k - p 5 | residual sum 2.796861 
+no intercept, x, one y + 0.1 | QE 0.04280952 QEp 0.9999801 k - p 5 | residual sum 2.537571 

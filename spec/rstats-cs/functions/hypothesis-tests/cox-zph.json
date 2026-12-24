@@ -874,7 +874,7 @@
         "Survival analysis"
       ],
       "throws": [
-        "Error for no events, fewer than two distinct event times, a constant transform, or singular information."
+        "Error for no events, fewer than two distinct event times, a transform that is constant at the event times\n(those with different covariates among the subjects at risk), or singular information."
       ]
     },
     "provenance": {
@@ -887,6 +887,9 @@
       "test/coxphExact.test.ts",
       "test/degenerate134-survival.test.ts",
       "test/fitState.test.ts",
+      "test/fix1492-format-results.test.ts",
+      "test/fix1492-p8-coxph.test.ts",
+      "test/fix1492-q7-fits.test.ts",
       "test/formula122.test.ts",
       "test/fuzz135-survival.test.ts",
       "test/fuzz1351-gaps-surv.test.ts",

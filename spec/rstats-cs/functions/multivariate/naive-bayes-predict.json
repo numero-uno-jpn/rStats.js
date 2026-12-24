@@ -101,7 +101,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 0.001,
-                "description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+                "description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001. Without `threshold` and\n`eps` given, a normal density too small for a number is not replaced: its logarithm is used.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -151,7 +151,7 @@
           }
         ],
         "tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: \"raw\"; }): number[][]",
-        "description": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+        "description": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold` (a normal density that underflows only\nwhere one of the two is given: e1071 always replaces it, which depends on the unit of the variable). Equivalent to\n`e1071::predict.naiveBayes()` in R.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -251,7 +251,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 0.001,
-                "description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001",
+                "description": "The value that replaces probabilities (and standard deviations) at most `eps`. Default 0.001. Without `threshold` and\n`eps` given, a normal density too small for a number is not replaced: its logarithm is used.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -314,7 +314,7 @@
     ]
   },
   "semantics": {
-    "summary": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.\nPredicts class labels for new rows using a fitted naive Bayes classifier.",
+    "summary": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold` (a normal density that underflows only\nwhere one of the two is given: e1071 always replaces it, which depends on the unit of the variable). Equivalent to\n`e1071::predict.naiveBayes()` in R.\nPredicts class labels for new rows using a fitted naive Bayes classifier.",
     "details": [
       "The default type is \"class\", which returns the most probable class of each row; \"raw\" returns the posterior probabilities instead.",
       "A missing value, or a factor level unseen in training, leaves that predictor out of the computation for the row.",
@@ -474,6 +474,23 @@
     ],
     "warnings": [
       {
+        "id": "multivariate.naive-bayes.no-standard-deviation",
+        "when": "(pending)",
+        "message": "class {classes} has fewer than two values of '{variable}', so no standard deviation: its density is not known and it is not predicted",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
         "id": "multivariate.naive-bayes.type-mismatch",
         "when": "a predictor used in training is missing from the new data",
         "message": "Type mismatch between training and new data for variable '{variable}'. Did you use factors with numeric labels for training, and numeric values for new data?",
@@ -617,6 +634,12 @@
   "verification": {
     "tests": [
       "test/cluster138.test.ts",
+      "test/fix1492-mv-review.test.ts",
+      "test/fix1492-p2-blank.test.ts",
+      "test/fix1492-p7-multivariate.test.ts",
+      "test/fix1492-q5-newdata.test.ts",
+      "test/fix1492-q9-blank.test.ts",
+      "test/fix1492-review3-mv.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/nan1445.test.ts",
       "test/review1444.test.ts"

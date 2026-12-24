@@ -1,0 +1,3 @@
+import * as O from './or.mjs';
+const g=O.gauss(O.rng(4));const m=12,n=108,y=[];const dl=O.deltaOf(1,1,m);const e=Array.from({length:n+20},g);for(let t=0;t<n;t++){if(t<13)y.push(3*g());else{let v=e[t]-.4*e[t-1]-.5*(e[t-12]??0)+.2*(e[t-13]??0);for(let k=0;k<13;k++)v+=dl[k]*y[t-k-1];y.push(v)}}
+for(const k of ['old','new']){const lib=await import('../lib/'+k+'.mjs');for(const L of[0,3000]){let t=Date.now();const f=lib.arima(y.map(v=>v+L),{order:[0,1,1],seasonal:{order:[0,1,1],period:12}});const a=Date.now()-t;t=Date.now();const h=lib.arima(y.map(v=>v+L),{order:[2,1,1],seasonal:{order:[1,1,1],period:12}});console.log(k,L,a,'ms',Date.now()-t,'ms',f.loglik,h.loglik)}}

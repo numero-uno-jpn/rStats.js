@@ -1,0 +1,7 @@
+import * as A from '../lib/new.mjs';import * as O from '../lib/old.mjs';import * as M from '../lib/mid.mjs';import{mk,lls,tric}from'./u.mjs';
+export function g4(seed){const R=mk(seed);const n=R.int(10,60),L=R.int(4,10),dl=R.int(2,6),jit=10**-dl;const shape=R.pick(['lev','levsome','dose']);const D=[0,.5,1,2,4,8,16,32];
+const nom=Array.from({length:n},()=>shape==='dose'?R.pick(D):R.int(1,L));const x=nom.map(v=>+(v*(shape==='dose'?1+jit*R.N():1)+(shape==='lev'||shape!=='dose'&&R.u()<.3?jit*R.N():0)).toFixed(8));const y=nom.map(v=>30+5*Math.sin(v/2)+R.N());
+const span=R.pick([.3,.4,.5,.6,.75,.75,1]),degree=R.pick([1,2]);return{x,y,span,degree,shape,dl,n}}
+for(const s of process.argv.slice(2).map(Number)){const{x,y,span,degree,shape,dl,n}=g4(s);const f=[A,M,O].map(Z=>Z.loess(x,y,{span,degree}));console.log('=',s,shape,dl,n,span,degree,'s',f.map(q=>q.s).join(' '),'enp',f.map(q=>q.enp).join(' '));const c=f[0].loessState.centre[0];
+console.log(' V',f[0].loessState.vertices.v.map((q,i)=>`${(q+c).toPrecision(8)}[${f.map(z=>{const o=z.loessState.vertices.ops[i];return o?(o.value.reduce((a,l,j)=>a+l*y[j],0).toFixed(1)+','+o.slope.reduce((a,l,j)=>a+l*y[j],0).toPrecision(3)):'-'}).join('|')}]`).join('\n  '));
+[...x.keys()].sort((a,b)=>x[a]-x[b]).forEach(i=>{const e=lls(x,y,tric(x,x[i],span,x.map(()=>1)),x[i],degree);console.log('  ',x[i],y[i].toFixed(2),f.map(q=>q.fitted[i].toFixed(3)).join(' '),e.v.toFixed(3),e.g.toFixed(1),Math.abs(f[0].fitted[i]-e.v)>1?'***':'')})}

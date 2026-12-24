@@ -1,0 +1,5 @@
+// newmods with a single kept moderator / predictRma vs mv; missing newmods
+import * as N from '../lib/new.mjs';import * as M from '../lib/mid.mjs';import * as O from '../lib/old.mjs';import {rng} from './h.mjs';
+const T=g=>{try{return g()}catch(e){return 'ERR '+e.message.slice(0,110)}};const R=rng(8),k=12,x=Array.from({length:k},()=>R.i(0,9)),y=x.map(q=>.1*q+R.n()*.3),v=x.map(()=>.03+.04*R.u()),z=x.map(()=>R.n());const o=x.map((_,i)=>'s'+i);
+for(const [nm,X] of [['x',x],['x,2x',x.map(q=>[q,2*q])],['x,3-x',x.map(q=>[q,3-q])],['x,z',x.map((q,i)=>[q,z[i]])]])for(const nw of [[3],[null,6],[3,6],[2,1],[[3,6]],[[3,null]],[[null,6]],[[3,6],[null,null]],[1,2,null],[Infinity,2]]){
+ const a=[N,M,O].map(L=>T(()=>JSON.stringify(L.predictRma(L.rma(y,v,{mods:X}),{newmods:nw}).pred,(k,q)=>typeof q==='number'?+q.toFixed(4):q)));const b=T(()=>JSON.stringify(N.predictRmaMv(N.rmaMv(y,v,{mods:X,random:'~ 1 | o',data:{o}}),{newmods:nw}).pred,(k,q)=>typeof q==='number'?+q.toFixed(4):q));if(a[0]!==a[1]||a[0]!==a[2]||a[0].slice(-60)!==b.slice(-60))console.log(nm,JSON.stringify(nw),'| new',a[0],'| mid',a[1],'| old',a[2],'| mv',b)}

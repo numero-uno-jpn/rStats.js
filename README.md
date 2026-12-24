@@ -8,13 +8,17 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Same numbers as R.** Function names, defaults and results follow R. Every function is
   tested against R 4.6.2 (relative error 1e-14 for distributions), and where R itself is
   inaccurate, against high-precision reference values.
+- **Checked, with the faults on view.** More than 840 functions are compared with R on some 150,000 designed cases, 20 of
+  the most used ones also on 100,000 random data sets, and with NIST's certified results. [Reliability](docs/reliability.md)
+  gives the numbers, what the checks cannot see, the known weak points and every wrong result found in a released version;
+  [Differences from R](docs/differences-from-r.md) lists where the results differ from R's, and why.
 - **JavaScript-style calls.** Required arguments are positional, optional ones go in an object
   with camelCase keys: `pt(q, df, { lowerTail: false })` is R's `pt(q, df, lower.tail = FALSE)`.
   Results are plain objects that `JSON.stringify` cleanly.
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
-  (`pnorm` alone is 1.6 KB gzipped).
+  (`pnorm` alone is 5.2 KB gzipped).
 
-Status: **1.49.1.** The goal is to cover the numerical core of R's
+Status: **1.49.2.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -274,8 +278,9 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 - [Migrating from jStat](docs/migrating-from-jstat.md): the replacement for every jStat function.
 - [Differences from R](docs/differences-from-r.md), [accuracy](docs/accuracy.md) and
   [performance](docs/performance.md) (speed, bundle sizes, limits).
-- [Reliability](docs/reliability.md): the checks in numbers (comparisons with R, line coverage, NIST's reference
-  datasets) and every bug found in a released version.
+- [Reliability](docs/reliability.md): the checks in numbers (comparisons with R on designed and random data, line
+  coverage, NIST's reference datasets), the known weak points and every wrong result found in a
+  released version; [all fixes](docs/fixes.md).
 - [rStats-CS](spec/rstats-cs/README.md): a language-neutral, machine-readable specification of every public function
   (JSON contracts checked against the TypeScript declarations; labels, option applicability, ranges and error conditions
   for building user interfaces; each field marked with where it came from and whether it was checked by running the
@@ -330,26 +335,26 @@ removed. Approximate sizes after minification and gzip:
 
 | Import | gzip |
 |---|---|
-| `pnorm` | 4.7 KB |
-| `setSeed`, `rnorm` | 5.2 KB |
-| `solve` / `svd` / `eigen` | 4.9 / 4.9 / 7.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 33.2 / 32.4 / 46.5 KB |
-| `qbeta` / `pt` and `qt` | 47.4 / 44.0 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 57.4 / 75.7 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 37.4 / 91.6 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 65.9 / 86.7 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 66.4 / 28.8 / 16.6 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 35.8 / 73.7; 82.1 KB |
-| `coxme` with all its methods (from `/mixed`) | 64.0 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 37.3 / 83.2 / 122.0 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 59.0 / 22.8 KB |
-| the influence diagnostics of lm and glm (from `/tests`) | 52.8 KB |
-| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 52.6 / 7.6 KB |
-| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 20.8 / 29.7 KB |
-| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 6.9 / 18.7 KB |
-| `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 6.9 / 65.5 KB |
-| everything in the main entry point (`dist/rstats.js`) | 560.2 KB |
-| everything in `/emmeans` | 146.7 KB |
+| `pnorm` | 5.6 KB |
+| `setSeed`, `rnorm` | 6.2 KB |
+| `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 36.6 / 33.3 / 48.9 KB |
+| `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 59.8 / 79.0 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.1 / 103.1 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 70.9 / 98.6 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 69.6 / 30.9 / 18.7 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.3 / 86.5; 89.1 KB |
+| `coxme` with all its methods (from `/mixed`) | 70.2 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.1 / 132.9 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 60.7 / 24.2 KB |
+| the influence diagnostics of lm and glm (from `/tests`) | 54.3 KB |
+| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 58.8 / 8.7 KB |
+| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 31.4 KB |
+| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
+| `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
+| everything in the main entry point (`dist/rstats.js`) | 637.8 KB |
+| everything in `/emmeans` | 177.5 KB |
 
 (`npm run size` measures these.)
 
@@ -367,7 +372,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.2/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

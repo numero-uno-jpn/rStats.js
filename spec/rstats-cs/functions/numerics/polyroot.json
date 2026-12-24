@@ -224,6 +224,8 @@
   "verification": {
     "tests": [
       "test/degenerate134c-numla.test.ts",
+      "test/fix1492-num-numerics.test.ts",
+      "test/fix1492-review-numeric.test.ts",
       "test/fuzz1351-numerics-interp.test.ts",
       "test/guide09.test.ts",
       "test/optim131edge.test.ts",

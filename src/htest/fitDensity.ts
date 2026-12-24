@@ -1,7 +1,8 @@
 // The densities fitted by maximum likelihood to the controls and to the cases of a ROC curve, for smoothRoc's
 // "fitdistr" method (pROC's smooth(roc, method = "fitdistr"), which fits each density with MASS::fitdistr). The
-// closed-form fits (normal, log-normal, exponential, geometric, Poisson) are exact; the others (logistic, Cauchy,
-// gamma, Weibull) are found by BFGS to the optimum of the likelihood (R's optim stops near it: D1584). Written for
+// closed-form fits (normal, log-normal, exponential, geometric, Poisson) are exact, the Weibull shape is the root of its
+// likelihood equation; the others (logistic, Cauchy, gamma) are found by BFGS to the optimum of the likelihood (R's
+// optim stops near it: D1584). Written for
 // rStats.js from the maximum likelihood equations and the output of pROC's public functions
 // (experiments/w148/b2/04, 05; no ported code).
 
@@ -16,6 +17,7 @@ import { dweibull1 } from "../distributions/weibull.js";
 import { optim } from "../optim/optim.js";
 import { unreported } from "../internal/warnings.js";
 import { matchChoice } from "./power.js";
+import { maxOf } from "../internal/extremes.js";
 
 /** The names of the densities (MASS::fitdistr's, those that smoothRoc fits) */
 export const FIT_DENSITIES = ["normal", "logistic", "lognormal", "log-normal", "exponential", "gamma", "weibull", "cauchy", "geometric", "poisson"] as const;
@@ -30,6 +32,19 @@ const median = (x: readonly number[]): number => {
   const h = s.length >> 1;
   return s.length % 2 ? s[h]! : (s[h - 1]! + s[h]!) / 2;
 };
+
+/**
+ * The observations less their median, in units of their interquartile range (of the mean distance from the median where
+ * that is 0): optim's finite-difference steps are absolute, so that a location-scale fit of the data as they are
+ * depended on their units (samples in units of 1e-9 returned the starting values). `unit` is 0 for equal observations.
+ */
+function standardised(x: readonly number[]): { z: number[]; centre: number; unit: number } {
+  const centre = median(x);
+  const q = [...x].sort((a, b) => a - b);
+  const n = x.length;
+  const unit = q[Math.ceil(0.75 * (n - 1))]! - q[Math.floor(0.25 * (n - 1))]! || mean(x.map((v) => Math.abs(v - centre)));
+  return { z: x.map((v) => (v - centre) / unit), centre, unit };
+}
 
 /** The negative log-likelihood minimised over log-parameters (positive ones) or plain ones */
 function fit(start: number[], nll: (p: number[]) => number): number[] {
@@ -86,16 +101,20 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       return (g) => g.map((t) => dpois1(t, lambda, false));
     }
     case "logistic": {
-      const [loc, ls] = fit([mean(x), Math.log((Math.sqrt(3) * sdMle(x)) / Math.PI)], (p) => -x.reduce((s, v) => s + dlogis1(v, p[0]!, Math.exp(p[1]!), true), 0));
-      const scale = Math.exp(ls!);
-      return (g) => g.map((t) => dlogis1(t, loc!, scale, false));
+      const { z, centre, unit } = standardised(x);
+      need(unit > 0, "the observations are all equal");
+      const [loc, ls] = fit([mean(z), Math.log((Math.sqrt(3) * sdMle(z)) / Math.PI)], (p) => -z.reduce((s, v) => s + dlogis1(v, p[0]!, Math.exp(p[1]!), true), 0));
+      const location = centre + unit * loc!, scale = unit * Math.exp(ls!);
+      return (g) => g.map((t) => dlogis1(t, location, scale, false));
     }
     case "cauchy": {
-      const q = [...x].sort((a, b) => a - b);
+      const { z, centre, unit } = standardised(x);
+      need(unit > 0, "the observations are all equal");
+      const q = [...z].sort((a, b) => a - b);
       const iqr = q[Math.ceil(0.75 * (n - 1))]! - q[Math.floor(0.25 * (n - 1))]!;
-      const [loc, ls] = fit([median(x), Math.log(Math.max(iqr / 2, 1e-8))], (p) => -x.reduce((s, v) => s + dcauchy1(v, p[0]!, Math.exp(p[1]!), true), 0));
-      const scale = Math.exp(ls!);
-      return (g) => g.map((t) => dcauchy1(t, loc!, scale, false));
+      const [loc, ls] = fit([median(z), Math.log(Math.max(iqr / 2, 1e-8))], (p) => -z.reduce((s, v) => s + dcauchy1(v, p[0]!, Math.exp(p[1]!), true), 0));
+      const location = centre + unit * loc!, scale = unit * Math.exp(ls!);
+      return (g) => g.map((t) => dcauchy1(t, location, scale, false));
     }
     case "gamma": {
       need(x.every((v) => v > 0), "the observations must be positive");
@@ -112,9 +131,34 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       const l = x.map(Math.log);
       const sl = sdMle(l);
       need(sl > 0, "the observations are all equal");
-      const [lsh, lsc] = fit([Math.log(1.2 / sl), mean(l) + 0.572 * sl], (p) => -x.reduce((s, t) => s + dweibull1(t, Math.exp(p[0]!), Math.exp(p[1]!), true), 0));
-      const shape = Math.exp(lsh!);
-      const scale = Math.exp(lsc!);
+      // the profile equation of the shape c on z = log(x), centred and in units of its standard deviation: with weights
+      // exp(c z), the weighted mean of z is 1/c. Its left side less its right side increases in c, from below 0. (A search
+      // of the likelihood over log c and log scale stops early for a small relative spread, where c is in the hundreds.)
+      // The logarithms are those of x / m, m the median, so that close observations keep their differences
+      const m = median(x);
+      const lm = x.map((v) => (Math.abs(v - m) < m / 2 ? Math.log1p((v - m) / m) : Math.log(v / m)));
+      const centre = mean(lm);
+      const unit = sdMle(lm);
+      const z = lm.map((v) => (v - centre) / unit);
+      const top = maxOf(z);
+      const g = (c: number): number => {
+        let sw = 0;
+        let sz = 0;
+        for (const v of z) {
+          const w = Math.exp(c * (v - top));
+          sw += w;
+          sz += w * v;
+        }
+        return sz / sw - 1 / c;
+      };
+      let [lo, hi] = [0, 1];
+      while (g(hi) < 0) [lo, hi] = [hi, 2 * hi];
+      for (let c = (lo + hi) / 2; c > lo && c < hi; c = (lo + hi) / 2) {
+        if (g(c) < 0) lo = c;
+        else hi = c;
+      }
+      const shape = hi / unit;
+      const scale = m * Math.exp(centre + unit * (top + Math.log(mean(z.map((v) => Math.exp(hi * (v - top))))) / hi));
       return (g) => g.map((t) => dweibull1(t, shape, scale, false));
     }
   }

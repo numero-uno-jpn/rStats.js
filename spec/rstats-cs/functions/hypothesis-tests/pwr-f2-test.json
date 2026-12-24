@@ -650,6 +650,7 @@
   "verification": {
     "tests": [
       "test/degenerate134d-pwr.test.ts",
+      "test/fix1492-p7-power.test.ts",
       "test/fuzz1351-tests-Bpwr.test.ts",
       "test/issue202.test.ts",
       "test/pwr.test.ts",
