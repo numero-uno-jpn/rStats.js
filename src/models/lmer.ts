@@ -730,6 +730,20 @@ export function withoutZeroWeightRows(s: MixedModelStructure, weights: readonly 
 }
 
 /**
+ * The ML fit of a REML fit that `caller` needs (internal), an error in its name where the ML criterion has no minimum: lmer's own would
+ * advise the REML fit, which there is already
+ */
+export function mlRefit(caller: string, fit: LmerResult, extraStart?: readonly number[]): LmerResult {
+  const { snapshot, options, criterion } = lmerInternals(fit);
+  try {
+    return lmerWithCriterion(fit.formula, snapshot, { ...options, REML: false }, criterion, extraStart);
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith(UNBOUNDED_ERROR)) throw new Error(`${caller} needs the fit by maximum likelihood, and there is none for these data. ${UNBOUNDED_ERROR}`);
+    throw e;
+  }
+}
+
+/**
  * {@link lmer} with the criterion and its gradient given (internal: not exported from the package). The regression
  * test of the sparse computation fits with the dense reference implementation through it. `extraStart`: θ from which
  * the criterion is minimised too, the lower minimum kept (confintLmer's ML refit of a REML fit, from the REML θ̂).

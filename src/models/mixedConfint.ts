@@ -3,7 +3,7 @@ import { qnorm } from "../distributions/normal.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { glmerFixedProfile, glmerInternals, glmerVarianceProfile, type GlmerResult } from "./glmer.js";
-import { lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
+import { lmerInternals, logicalOption, mlRefit, type LmerResult } from "./lmer.js";
 import { lmerDeviance, lmerProfile, sizeOf, type Profile, type ProfileTarget } from "./mixedProfile.js";
 import { bootInterval, bootMerGlmer, bootMerLmer, type MixedBootType } from "./mixedBoot.js";
 import type { RandomEffectsTerm } from "./mixedStructure.js";
@@ -467,7 +467,7 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
   // ML criterion 46.64 at theta 0 and 36.79 at 74.5, experiments/check1351-p3j-mixedprobe4.txt; lme4's ML fit stops
   // at theta 0 too, its profile of the REML fit is around the inner minimum)
   const profileFit = method === "profile" && fit.REML
-    ? unreported(() => lmerWithCriterion(fit.formula, internals.snapshot, { ...internals.options, REML: false }, internals.criterion, internals.theta))
+    ? unreported(() => mlRefit("confintLmer: a likelihood profile", fit, internals.theta))
     : fit;
   const profileInternals = lmerInternals(profileFit);
   const s = profileInternals.structure;

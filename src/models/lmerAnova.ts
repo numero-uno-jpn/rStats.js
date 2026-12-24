@@ -10,7 +10,7 @@ import { pgamma1 } from "../distributions/gamma.js";
 import { checkOptions } from "../internal/checkOptions.js";
 import { nestedColumns } from "./estimable.js";
 import { reported, Warnings } from "../internal/warnings.js";
-import { checkLmerOptions, lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
+import { checkLmerOptions, lmerInternals, logicalOption, mlRefit, type LmerResult } from "./lmer.js";
 import { fixedEffectsDescription, lmerHypotheses, type HypothesisType, type LmerHypotheses } from "./lmerHypotheses.js";
 import { ddfOption, fTestOf, krFTest, lmerKenwardRoger, lmerSatterthwaite, type LmerFRow, type LmerSatterthwaite } from "./lmerTest.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -254,7 +254,7 @@ export function comparedLmer(fit: LmerResult): ComparedModel {
     df: fit.df,
     logLik: fit.logLik,
     reml: fit.REML,
-    refitLogLik: () => lmerWithCriterion(fit.formula, snapshot, { ...internals.options, REML: false }, internals.criterion).logLik,
+    refitLogLik: () => mlRefit("the likelihood ratio test", fit).logLik,
     mixed: { data, snapshot, rows: fit.rows, response: lhs.replace(/\s+/g, "") },
     // (the left-hand side of lmer's formula is a column name)
     response: () => fit.rows.map((i) => Number(snapshot[lhs.trim()]?.[i] ?? NaN)),

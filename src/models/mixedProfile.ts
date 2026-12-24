@@ -10,6 +10,8 @@
 //   the standard deviations v and e (relative to sigma). For a covariate far from 0 the minimum is a narrow valley in v and
 //   e, so that in the place of v stands the first row of R T, the standard deviation at the middle of the covariate. Where v
 //   or e is 0 at the minimum the correlation is no matter: the point is then that of the model without that effect.
+//   In a term of three and more columns these are the first effects of a basis of their own (heldApart), so that the others do not
+//   depend on the origin of any covariate.
 // The solutions of the points before are further starts.
 
 import { lowerFactor, solveUpper, type ColumnBasis } from "./mixedBasis.js";
@@ -122,6 +124,44 @@ function inverseRow(basis: ColumnBasis | undefined, nc: number, i: number): numb
   return basis === undefined ? unit(i) : Array.from({ length: nc }, (_, j) => solveUpper(basis.r, unit(j))[i]!);
 }
 
+/**
+ * The held effects of a term of three and more columns apart from the others. `rows`: one or two effects as combinations of the
+ * columns of an orthogonal basis (rows of R^-1). `U` is a rotation of that basis whose first columns span them, and `r` the upper
+ * triangle that takes the effects to the coordinates of these columns: with B the rows of the effects, (r B, C) are the rows of U' T,
+ * C those of the other columns of U, which are free. All of it but the angle between two effects is without the origin of a covariate
+ */
+function heldApart(rows: readonly (readonly number[])[]): { U: number[][]; r: number[][] } {
+  const nc = rows[0]!.length;
+  const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((sum, v, i) => sum + v * b[i]!, 0);
+  const columns: number[][] = [];
+  /** What `v` has outside the columns, twice orthogonalised */
+  const outside = (v: readonly number[]): number[] => {
+    let out = v.slice();
+    for (let pass = 0; pass < 2; pass++) for (const u of columns) { const c = dot(u, out); out = out.map((w, i) => w - c * u[i]!); }
+    return out;
+  };
+  const add = (v: readonly number[]): number => {
+    const out = outside(v);
+    const size = Math.hypot(...out);
+    columns.push(out.map((w) => w / size));
+    return size;
+  };
+  // (the last effect along a column, the one before it with a part along that one)
+  const last = add(rows[rows.length - 1]!);
+  let r = [[1 / last]];
+  if (rows.length === 2) {
+    const along = dot(columns[0]!, rows[0]!);
+    const own = add(rows[0]!);
+    columns.reverse();
+    r = [[1 / own, -along / (own * last)], [0, 1 / last]];
+  }
+  while (columns.length < nc) {
+    const left = Array.from({ length: nc }, (_, k) => outside(Array.from({ length: nc }, (_, i) => (i === k ? 1 : 0))));
+    add(left.reduce((a, b) => (Math.hypot(...b) > Math.hypot(...a) + 1e-9 ? b : a)));
+  }
+  return { U: Array.from({ length: nc }, (_, i) => columns.map((u) => u[i]!)), r };
+}
+
 /** Coordinates of the models in which a standard deviation or a correlation of a term has a given value */
 export interface HeldCoordinates {
   /** The structure on the orthogonal bases of its terms, the two effects concerned first in theirs */
@@ -160,19 +200,27 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
   };
   const s: MixedModelStructure = { ...given, terms: given.terms.map((t, k) => (k === target.term ? { ...t, columns: order.map((j) => t.columns[j]!), matrix: t.matrix.map((row) => order.map((j) => row[j]!)) } : t)) };
   const normal = normalised(s);
-  const r = normal.bases[target.term]?.r ?? T0.map((_, i) => T0.map((_, j) => (i === j ? 1 : 0)));
   const hat = toNormalised(s, normal, withBlock(thetaGiven, lower));
+  const heldRows = correlation ? 2 : 1;
+  const effects = Array.from({ length: heldRows }, (_, i) => inverseRow(normal.bases[target.term], nc, i));
+  const apart = nc > 2 ? heldApart(effects) : undefined;
+  const r = apart?.r ?? normal.bases[target.term]?.r ?? T0.map((_, i) => T0.map((_, j) => (i === j ? 1 : 0)));
   const others = hat.map((_, j) => j).filter((j) => j < t0.thetaOffset || j >= t0.thetaOffset + (nc * (nc + 1)) / 2);
-  const m = nc > 1 ? r[0]![1]! : 0;
+  const m = r.length > 1 ? r[0]![1]! : 0;
   // (a slope on a covariate far from 0 beside an intercept: the first row of R T, the effect at the middle of the covariate, in the
   // place of coordinates, since a small change of the slope is a large one of that)
-  const far = nc === 2 && Math.abs(m) > r[1]![1]!;
-  const heldRows = correlation ? 2 : 1;
+  const far = r.length === 2 && Math.abs(m) > r[1]![1]!;
   // (beside an effect of standard deviation 0 the other of two has one parameter, not a row of two)
   const nil = nc === 2 && !correlation ? 2 * NEAR_ZERO * sizeOf(given, target.term, target.row, 1) : -Infinity;
+  /** The rows of U' T at the estimate, with the rows of the held effects a triangle */
+  const restOfHat = (U: readonly (readonly number[])[]): number[][] => {
+    const L = Array.from({ length: nc }, (_, i) => Array.from({ length: nc }, (_, j) => (j <= i ? hat[place(i, j)]! : 0)));
+    const times = (w: readonly number[]): number[] => L.map((_, j) => w.reduce((sum, v, i) => sum + v * L[i]![j]!, 0));
+    return lowerFactor([...effects, ...U.map((_, k) => U.map((u) => u[k]!)).slice(heldRows)].map(times)).L;
+  };
   /** The rows of T that are free, in the units of the basis, and the other terms */
-  const tail = [...lower.flatMap((line, i) => (i < heldRows ? [] : line.slice(0, i + 1).map((w) => w * r[i]![i]!))), ...others.map((j) => hat[j]!)];
-  /** R T at the coordinates, a polynomial of degree 2 in them, and the number of coordinates it takes */
+  const tail = [...(apart === undefined ? lower.map((line, i) => line.map((w) => w * (r[i]?.[i] ?? 1))) : restOfHat(apart.U)).flatMap((line, i) => (i < heldRows ? [] : line.slice(0, i + 1))), ...others.map((j) => hat[j]!)];
+  /** The block of the bases, R T, at the coordinates, a polynomial of degree 2 in them, and the number of coordinates it takes */
   const blockAt = (x: readonly number[], value: number): { M: number[][]; k: number; inside: boolean } => {
     const T = Array.from({ length: nc }, () => new Array<number>(nc).fill(0));
     let k = 0;
@@ -192,11 +240,11 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
     else if (!correlation && far) {
       T[1]![0] = (x[k++]! - r[0]![0]! * value) / m;
       T[1]![1] = x[k++]! / m;
-    } else for (let i = heldRows; i < nc; i++) for (let j = 0; j <= i; j++) T[i]![j] = x[k++]! / r[i]![i]!;
-    const M = r.map((line, i) => Array.from({ length: nc }, (_, j) => line.reduce((sum, w, q) => (q < i ? sum : sum + w * T[q]![j]!), 0)));
+    } else for (let i = heldRows; i < nc; i++) for (let j = 0; j <= i; j++) T[i]![j] = x[k++]! / (r[i]?.[i] ?? 1);
+    const M = T.map((free, i) => (i < r.length ? free.map((_, j) => r[i]!.reduce((sum, w, q) => (q < i ? sum : sum + w * T[q]![j]!), 0)) : free));
     // (without the difference of large numbers)
-    if (far && !alone) M[0] = [x[0]!, correlation ? m * T[1]![1]! : x[1]!];
-    return { M, k, inside };
+    if (far && !alone) M[0] = M[0]!.map((_, j) => (j === 0 ? x[0]! : j > 1 ? 0 : correlation ? m * T[1]![1]! : x[1]!));
+    return { M: apart === undefined ? M : apart.U.map((u) => M.map((_, j) => u.reduce((sum, w, q) => sum + w * M[q]![j]!, 0))), k, inside };
   };
   const at = (x: readonly number[], value: number): number[] | undefined => {
     const { M, k, inside } = blockAt(x, value);
@@ -207,12 +255,25 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
   };
   const starts = (value: number): number[][] => {
     if (correlation) {
-      const from = (v: number, e: number): number[] => [far ? r[0]![0]! * v + value * m * e : Math.sqrt(r[0]![0]! * v), Math.sqrt(r[1]![1]! * e), ...tail];
+      const from = (v: number, e: number, rest = tail): number[] => [far ? r[0]![0]! * v + value * m * e : Math.sqrt(r[0]![0]! * v), Math.sqrt(r[1]![1]! * e), ...rest];
       const [vHat, eHat] = [Math.hypot(...T0[0]!), Math.hypot(...T0[1]!)];
       const [vUnit, eUnit] = [1 / r[0]![0]!, 1 / r[1]![1]!];
+      // (the other effects of the size they have at the estimate, with the two or against them in either direction, and none in their
+      // span alone; far from 0 the effect at the middle keeps its sign beside theirs)
+      const free = tail.length - others.length;
+      const directions = [[1, 1], [1, -1], [-1, 1], [-1, -1]].slice(0, apart === undefined ? 0 : 4).map((signs) => {
+        let k = 0;
+        const rows = Array.from({ length: nc - heldRows }, (_, i) => {
+          const row = tail.slice(k, (k += i + heldRows + 1));
+          const size = Math.max(1, Math.hypot(...row));
+          return row.map((w, j) => (signs[j] ?? 1) * Math.max(Math.abs(w), 0.3 * (j < 2 ? size : 1)));
+        }).flat();
+        const start = from(vHat || vUnit, eHat || eUnit, [...rows, ...tail.slice(free)]);
+        return far ? [Math.abs(start[0]!) * (start[0]! * tail[0]! < 0 ? -1 : 1) * signs[0]!, ...start.slice(1)] : start;
+      });
       return [
         from(vHat || 0.1 * vUnit, eHat || 0.1 * eUnit),
-        ...SIZES.flatMap((a) => SIZES.map((b) => from((vHat || vUnit) * a, (eHat || eUnit) * b))),
+        ...(apart === undefined ? SIZES.flatMap((a) => SIZES.map((b) => from((vHat || vUnit) * a, (eHat || eUnit) * b))) : directions),
         // (at the middle of a covariate far from 0: standard deviations there, and not at 0, of the size of the residual)
         ...(far ? SIZES.flatMap((a) => SIZES.map((b) => [a, Math.sqrt(b), ...tail])) : []),
       ];
