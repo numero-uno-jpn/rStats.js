@@ -13,7 +13,7 @@ import { rma, type RmaResult } from "../models/metaAnalysis.js";
 import { levelCheck } from "./types.js";
 import { matchChoice } from "../htest/power.js";
 import { rmaMh, rmaPeto, rmaTablesOf, type RmaMhOptions, type RmaMhResult } from "../meta/rmaMh.js";
-import { rmaMvModel, type RmaMvResult } from "../meta/rmaMv.js";
+import { rmaMvModel, rmaMvWeights, type RmaMvResult } from "../meta/rmaMv.js";
 import type { RmaGlmmResult } from "../meta/rmaGlmm.js";
 import { unreported } from "../internal/warnings.js";
 import { maxOf, minOf } from "../internal/extremes.js";
@@ -738,8 +738,8 @@ function forestMetafor(fit: RmaMhResult | RmaMvResult | RmaGlmmResult, options: 
       const m = rmaMvModel(g), k = m.k, c = m.scale;
       se = Array.from({ length: k }, (_, i) => Math.sqrt(m.V[i * k + i]!) * c);
       // weights(): the diagonal of W = M^-1 in percent (experiment 5)
-      const W = invertRows(Array.from({ length: k }, (_, i) => Array.from(m.M.subarray(i * k, i * k + k))));
-      w = W.map((r, i) => r[i]!);
+      const exact = rmaMvWeights(m)?.W;
+      w = exact !== undefined ? Array.from({ length: k }, (_, i) => exact[i * k + i]!) : invertRows(Array.from({ length: k }, (_, i) => Array.from(m.M.subarray(i * k, i * k + k)))).map((r, i) => r[i]!);
       label = "RE Model";
     } else {
       se = g.vi.map(Math.sqrt); w = g.vi.map(() => NaN); te = g.yi.slice(); label = g.method === "EE" ? "EE Model" : "RE Model";

@@ -1291,6 +1291,21 @@ function innerDerivative(term: InnerTerm, t: number[], r: number[], which: "t" |
   return factorDerivative(term.struct, J, t, r, which, index);
 }
 
+/**
+ * W = M^-1, X'W, C = (X'WX)^-1 and the coefficients (internal scale) of a fit with a spatial term, in the coordinates of its
+ * {@link View}: from M itself they are lost where tau^2 is large. undefined for the other fits
+ * @internal
+ */
+export function rmaMvWeights(m: RmaMvModel): { W: Float64Array; XtW: number[][]; C: number[][]; beta: number[] } | undefined {
+  if (!m.innerTerms.some((t) => SPATIAL.has(t.struct))) return undefined;
+  const e = new MvModel(m.y, m.V, m.X, m.sigma2Terms, m.innerTerms, m.params.map((s) => ({ ...s, fixed: true })), true).evaluate([], false);
+  if (e === null) return undefined;
+  const { W, WX, C, beta, view: { steps } } = e;
+  congruent(W, m.k, steps, true);
+  for (let i = steps.length - 3; i >= 0; i -= 3) for (let j = 0; j < m.p; j++) WX[steps[i + 1]!]![j]! -= steps[i + 2]! * WX[steps[i]!]![j]!;
+  return { W, XtW: Array.from({ length: m.p }, (_, j) => WX.map((r) => r[j]!)), C, beta };
+}
+
 /** The free parameters by projected Fisher scoring with a backtracking line search (bounds kept, M kept PD). */
 const snap = (v: number, lo: number, hi: number): number => (Number.isFinite(hi) && hi - v < 1e-10 * Math.max(1, Math.abs(hi)) ? hi : lo !== 0 && Number.isFinite(lo) && v - lo < 1e-10 * Math.max(1, Math.abs(lo)) ? lo : v);
 /**

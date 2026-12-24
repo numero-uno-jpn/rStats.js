@@ -23,7 +23,7 @@ import { levelText } from "../internal/levels.js";
 import { reported } from "../internal/warnings.js";
 import { symmetricEigen } from "../random/mvrnorm.js";
 import { powerOfTwoScale } from "../timeseries/scale.js";
-import { rmaMvModel, type RmaMvResult } from "./rmaMv.js";
+import { rmaMvModel, rmaMvWeights, type RmaMvResult } from "./rmaMv.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { inheritUsage } from "../internal/dataUsage.js";
 import type { DataUsage, DataUsageResult } from "../internal/dataUsage.js";
@@ -131,19 +131,22 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
   let k: number;
   // the coordinates of nearly collinear moderators (a year, its square and its cube)
   let nearly: DesignCoordinates | undefined;
+  let exact: ReturnType<typeof rmaMvWeights>;
   if ("model" in fit && fit.model === "rma.mv") {
     const m = rmaMvModel(fit);
     k = m.k; y = m.y; X = m.X; names = fit.names; level = fit.level; btt = fit.btt.map((b) => b - 1);
     // W = M^-1 on the internal scale
     const n = k, Mm = m.M;
-    const Wm = invertSym(Mm, n);
+    // (of a fit with a spatial term from its own coordinates: a large tau2 hides the sampling variances in M)
+    exact = rmaMvWeights(m);
+    const Wm = exact?.W ?? invertSym(Mm, n);
     W = (i, j) => Wm[i * n + j]!;
     Phi = (i, j) => Mm[i * n + j]!;
     const p = m.p;
     const XWX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => { let s = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += X[i]![a]! * W(i, j) * X[j]![b]!; return s; }));
-    C = inv(XWX);
+    C = exact?.C ?? inv(XWX);
     const XWy = Array.from({ length: p }, (_, a) => { let s = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += X[i]![a]! * W(i, j) * y[j]!; return s; });
-    beta0 = C.map((r) => r.reduce((s, v, j) => s + v * XWy[j]!, 0));
+    beta0 = exact?.beta ?? C.map((r) => r.reduce((s, v, j) => s + v * XWy[j]!, 0));
     const A = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => (i === j ? (i === m.icol ? 1 : 1 / m.xScale[j]!) : i === m.icol ? -m.xRef[j]! / m.xScale[j]! : 0)));
     const c = m.scale;
     nearly = m.given === undefined ? undefined : designCoordinates(m.given.rows);
@@ -179,7 +182,7 @@ export function robustRma(fit: RmaResult | RmaMvResult, cluster: readonly (numbe
   if (n <= p) throw new RangeError("Number of clusters must be larger than the number of model coefficients.");
   // B = C X'W, e = y - X beta; meat = sum over clusters of (B_c e_c)(B_c e_c)'
   const e = y.map((v, i) => v - X[i]!.reduce((s, x, j) => s + x * beta0[j]!, 0));
-  const XtW = Array.from({ length: p }, (_, a) => Array.from({ length: k }, (_, j) => { let s = 0; for (let i = 0; i < k; i++) { const w = W(i, j); if (w !== 0) s += X[i]![a]! * w; } return s; }));
+  const XtW = exact?.XtW ?? Array.from({ length: p }, (_, a) => Array.from({ length: k }, (_, j) => { let s = 0; for (let i = 0; i < k; i++) { const w = W(i, j); if (w !== 0) s += X[i]![a]! * w; } return s; }));
   const B = C.map((r) => Array.from({ length: k }, (_, j) => r.reduce((s, v, a) => s + v * XtW[a]![j]!, 0)));
   const meat = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   const C2 = cr2 ? cr2Parts(X, XtW, C, Phi!, [...groups.values()], e) : null;
