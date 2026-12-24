@@ -1,0 +1,4 @@
+- lmer (before release of 1.49.2 only for most data; some in 1.49.1 too): with several variance parameters and a value far from the others the fit could be a local minimum, 8 to 278 above the lowest criterion, for `(x || g)`, `(x | g)` and terms of three columns. The search now takes variances of every size up to 4096 times the residual standard deviation, along the lines of the groups that stand out.
+- confintLmer: with a term of three columns the limit of a correlation could lie inside (-1, 1) where the model without one of its effects is within the level (now -1 and 1), and a lower limit of a standard deviation was 1e-10 in the place of 0. No warning told.
+- confintGlmer: `(x | g)` with x far from 0 (a mean of 2000) took 39 s for one standard deviation, now 1 s (before release of 1.49.2 only).
+- lmer: the error of an ML criterion that decreases without bound says so where REML gives an estimate.

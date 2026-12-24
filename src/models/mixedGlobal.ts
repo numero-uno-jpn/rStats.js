@@ -5,7 +5,7 @@
 // square 1, and X in an orthogonal basis. It is the same for every origin and unit of the covariates, so that what is
 // found does not depend on them.
 
-import { columnBasis, onBases, thetaOnBases, type ColumnBasis } from "./mixedBasis.js";
+import { columnBasis, onBases, solveUpper, thetaOnBases, type ColumnBasis } from "./mixedBasis.js";
 import { criterionParts, type PartsAt } from "./mixedCondensed.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem } from "./mixedMinimiser.js";
 import type { MixedModelStructure } from "./mixedStructure.js";
@@ -273,83 +273,92 @@ function scalarMinimum(s: MixedModelStructure, reml: boolean, target: Target | u
 }
 
 // ---------------------------------------------------------------- several variance parameters: a search
+//
+// One rule for every model. Along a ray theta = v d the criterion is made of logistic functions of log v (log(1 + v^2 e), and
+// the logarithm of a sum of c / (1 + v^2 e)), so that sizes v a factor of 4 apart, from none to the largest ratio of standard
+// deviations that data have, seldom pass over a valley of the ray. What is left to choose are the rays: those of each term alone
+// (directionsOf), the others being as at the minimum known, and each term beside all the others, at two sizes. A descent is
+// started from the points that are lower than all their neighbours in size.
 
-/** Whether a model has few rows for its parameters: its criterion has more minima */
-const isSmall = (s: MixedModelStructure): boolean => s.y.length < 4 * (s.xColNames.length + s.theta.length);
-
-/** Positions in the order of a covariate at which a random line is taken to be 0 */
-const ZERO_AT = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1];
+/** The sizes of a ray: 0 and 1/4 to 4096 */
+const RAY = [0, ...Array.from({ length: 8 }, (_, k) => 4 ** (k - 1))];
 
 /**
- * Points of theta from which a lower minimum is looked for. For one term: independent effects of several sizes, and
- * for each pair of columns the lines that are 0 at the quartiles and ends of the data (correlations of 1 and -1, where the minima
- * of small data are; a point far from the others pulls a line that is 0 at the median). For several terms, every
- * combination of none, small, middle and large variances
+ * The directions of a term's block of theta: equal variances of all columns, each column alone, and lines on which all groups
+ * lie, alone and with a tenth of their size in every direction beside them. At a minimum with large variances the line is that of
+ * one or a few groups (one with a point far from the others, say): the least-squares lines of the groups, less the median of
+ * each coefficient, those that explain most, nc (nc - 1) of them
  */
-function searchPoints(s: MixedModelStructure): number[][][] {
-  const blocks = s.terms.map((t) => {
-    const nc = t.columns.length;
-    const size = (nc * (nc + 1)) / 2;
-    const place = (i: number, j: number): number => j * nc - (j * (j - 1)) / 2 + (i - j);
-    const diagonal = (values: readonly number[]): number[] => {
-      const out = new Array<number>(size).fill(0);
-      values.forEach((v, i) => (out[place(i, i)] = v));
-      return out;
-    };
-    const lines: number[][] = [];
-    const beside: number[][] = [];
-    for (let c = 0; c < nc; c++) {
-      for (let e = c + 1; e < nc; e++) {
-        // the lines a z_c + b z_e with a z_c(i) + b z_e(i) = 0, as angles
-        const angles = t.matrix.flatMap((row) => (row[c] === 0 && row[e] === 0 ? [] : [Math.atan2(row[c]!, -row[e]!)])).map((v) => (v <= -Math.PI / 2 ? v + Math.PI : v > Math.PI / 2 ? v - Math.PI : v));
-        angles.sort((a, b) => a - b);
-        for (const v of new Set(ZERO_AT.map((q) => angles[Math.round(q * (angles.length - 1))]!))) {
-          const line = new Array<number>(size).fill(0);
-          line[place(c, c)] = Math.cos(v);
-          line[place(e, c)] = Math.sin(v);
-          lines.push(line);
-          // (and a line with a smaller variance beside it)
-          const wide = line.slice();
-          wide[place(e, e)] = 0.3 * Math.cos(v);
-          beside.push(wide);
-        }
+function directionsOf(s: MixedModelStructure, term: number, residual: readonly number[]): number[][] {
+  const t = s.terms[term]!;
+  const nc = t.columns.length;
+  const place = (c: number): number => c * nc - (c * (c - 1)) / 2;
+  const equal = new Array<number>((nc * (nc + 1)) / 2).fill(0);
+  for (let c = 0; c < nc; c++) equal[place(c)] = 1;
+  if (nc === 1) return [equal];
+  const single = Array.from({ length: nc }, (_, c) => equal.map((_v, k) => (k === place(c) ? 1 : 0)));
+  // (the normal equations of each group's line, the right-hand side as the last column)
+  const systems = Array.from({ length: t.nLevels }, () => Array.from({ length: nc }, () => new Array<number>(nc + 1).fill(0)));
+  const { codes } = s.groups[t.group]!;
+  t.matrix.forEach((row, i) => systems[codes[i]!]!.forEach((line, j) => {
+    for (let k = 0; k <= nc; k++) line[k]! += row[j]! * (k < nc ? row[k]! : residual[i]!);
+  }));
+  const own = systems.map((products) => {
+    const A = products.map((line) => line.slice());
+    const trace = A.reduce((sum, line, j) => sum + line[j]!, 0);
+    // (a group with fewer rows than columns: the shortest line)
+    A.forEach((line, j) => (line[j]! += 1e-8 * trace));
+    for (let j = 0; j < nc; j++) {
+      for (let i = j + 1; i < nc; i++) {
+        const c = A[i]![j]! / A[j]![j]!;
+        for (let k = j; k <= nc; k++) A[i]![k]! -= c * A[j]![k]!;
       }
     }
-    return { nc, diagonal, lines, beside };
+    return { products, line: solveUpper(A, A.map((v) => v[nc]!)) };
+  }).filter(({ line }) => line.every(Number.isFinite));
+  const middle = single.map((_, k) => own.map(({ line }) => line[k]!).sort((a, b) => a - b)[own.length >> 1]!);
+  const lines = own.map(({ products, line }) => {
+    const v = line.map((c, k) => c - middle[k]!);
+    return { v, explained: v.reduce((sum, c, j) => sum + c * v.reduce((inner, d, k) => inner + d * products[j]![k]!, 0), 0) };
+  }).filter((e) => e.explained > 0).sort((a, b) => b.explained - a.explained).slice(0, nc * (nc - 1)).flatMap(({ v }) => {
+    const length = Math.hypot(...v);
+    return [0, 0.1].map((beside) => equal.map((e, k) => (k < nc ? v[k]! / length : beside * e)));
   });
-  const times = (block: readonly number[], v: number): number[] => block.map((c) => c * v);
-  if (blocks.length === 1) {
-    const { nc, diagonal, lines, beside } = blocks[0]!;
-    const ones = diagonal(new Array<number>(nc).fill(1));
-    const single = Array.from({ length: nc }, (_, c) => diagonal(Array.from({ length: nc }, (_, i) => (i === c ? 1 : 0))));
-    return [
-      ...[0.25, 1, 4, 32].map((v) => [times(ones, v)]),
-      ...[...single, ...lines, ...beside].map((b) => [0.5, 1.5, 5, 15, 50].map((v) => times(b, v))),
-    ];
-  }
-  // (100 for a model with nearly as many parameters as rows, whose residual variance can be small at a minimum)
-  const small = isSmall(s);
-  const sizes = blocks.length === 2 ? [0, 0.3, 1, 3, 12, ...(small ? [100] : [])] : blocks.length === 3 ? [0, 0.5, 2.5, 12] : [0, 2];
-  let points: number[][] = [[]];
-  for (const { nc, diagonal, lines } of blocks) {
-    const own = sizes.flatMap((v) => [
-      times(diagonal(new Array<number>(nc).fill(1)), v),
-      ...(v > 1 ? lines.filter((_, k) => k % 3 === 0).map((l) => times(l, v)) : []),
-    ]);
-    points = points.flatMap((head) => own.map((block) => [...head, ...block]));
-  }
-  return points.flatMap((v) => (v.some((c) => c !== 0) ? [[v]] : []));
+  return [equal, ...single, ...lines];
 }
 
-/**
- * The descents from the lowest of the search points: fewer for larger data of several grouping factors, where an
- * evaluation costs as much as the fit's. On 2300 random sets of 8 to 60 rows (seven formulas; experiments/fix1492/Q20/miss.mjs)
- * the first minimisation missed the lowest of 18 to 30 random starts 77 times, this search about 20 times
- */
-const DESCENTS = 8;
+/** The points of the search from which a descent is started, the lowest first; `base`: the terms that do not vary */
+function searchPoints(s: MixedModelStructure, base: readonly number[], value: (theta: readonly number[]) => number): { theta: number[]; f: number }[] {
+  const p = s.xColNames.length;
+  const n = s.y.length;
+  const beta = Array.from({ length: p }, (_, j) => s.x.reduce((sum, row, i) => sum + row[j]! * s.y[i]!, 0) / n);
+  const residual = s.y.map((v, i) => s.x[i]!.reduce((sum, w, j) => sum - w * beta[j]!, v));
+  const directions = s.terms.map((_, k) => directionsOf(s, k, residual));
+  // (the blocks that have the first size, and those that have the second)
+  type Blocks = { term: number; block: number[] }[];
+  const equal: Blocks = directions.map(([block], term) => ({ term, block: block! }));
+  const m = equal.length;
+  const lattices: [Blocks, Blocks][] = [
+    ...directions.flatMap((all, term) => all.slice(m === 1 ? 0 : 1).map((block): [Blocks, Blocks] => [[{ term, block }], []])),
+    ...(m === 1 ? [] : equal.slice(m === 2 ? 1 : 0).map((one): [Blocks, Blocks] => [[one], equal.filter((other) => other !== one)])),
+  ];
+  return lattices.flatMap((axes) => {
+    const at = (...sizes: number[]): number[] => {
+      const theta = [...base];
+      axes.forEach((blocks, k) => { for (const { term, block } of blocks) block.forEach((v, c) => (theta[s.terms[term]!.thetaOffset + c] = v * sizes[k]!)); });
+      return theta;
+    };
+    const second = axes[1].length === 0 ? [0] : RAY;
+    const f = RAY.map((v) => second.map((w) => value(at(v, w))));
+    return f.flatMap((row, i) => row.flatMap((own, j) => {
+      const lowest = Number.isFinite(own) && [-1, 0, 1].every((a) => [-1, 0, 1].every((b) => !((f[i + a]?.[j + b] ?? Infinity) < own)));
+      return lowest ? [{ theta: at(RAY[i]!, second[j]!), f: own }] : [];
+    }));
+  }).sort((a, b) => a.f - b.f);
+}
+
+/** With several grouping factors and more rows than LARGE, where an evaluation costs as much as the fit's, only this many descents */
 const DESCENTS_LARGE = 4;
-/** ... and more with nearly as many parameters as rows, where the criterion has many minima */
-const DESCENTS_SMALL = 16;
 const LARGE = 200;
 const DESCENT_STEPS = 60;
 
@@ -430,8 +439,8 @@ export function problemOf(s: MixedModelStructure, criterion: Criterion, failure 
 
 /**
  * A theta near a minimum of the criterion clearly below `known`, or undefined where none is found (internal). With one scalar
- * random effect that is a proof; with several variance parameters it is not: the criterion is compared at some tens of points
- * (searchPoints) and followed down from the lowest of them. `s` is a normalised structure; `starts` are further points
+ * random effect that is a proof; with several variance parameters it is not: the criterion is compared along rays (searchPoints)
+ * and followed down from their valleys. `s` is a normalised structure; `starts` are further points
  */
 export function lowerMinimum(
   s: MixedModelStructure,
@@ -455,19 +464,12 @@ export function lowerMinimum(
   };
   const see = (e: { theta: number[]; f: number }): void => { seen.push({ theta: sameSign(e.theta), f: e.f }); };
   if (known !== undefined) see({ theta: [...known.theta], f: known.f });
-  // (the lowest of each kind of point: the lowest of all are often of one minimum)
-  const lowestOf = (kinds: readonly (readonly number[][])[]): { theta: number[]; f: number }[] => kinds.flatMap((kind) => {
-    let lowest: { theta: number[]; f: number } | undefined;
-    for (const theta of kind) {
-      const f = criterion(theta, false)?.f;
-      if (f !== undefined && Number.isFinite(f) && !(f >= (lowest?.f ?? Infinity))) lowest = { theta, f };
-    }
-    return lowest === undefined ? [] : [lowest];
-  }).sort((a, b) => a.f - b.f);
+  const value = (theta: readonly number[]): number => criterion(theta, false)?.f ?? Infinity;
   const several = s.terms.some((t) => t.group !== s.terms[0]!.group);
-  const descents = isSmall(s) ? DESCENTS_SMALL : several && s.y.length > LARGE ? DESCENTS_LARGE : DESCENTS;
+  const descents = several && s.y.length > LARGE ? DESCENTS_LARGE : Infinity;
   // (the given starts all, whatever their criterion)
-  const points = [...lowestOf(starts.map((t) => [[...t]])), ...lowestOf(searchPoints(s)).slice(0, descents)];
+  const given = starts.map((theta) => ({ theta: [...theta], f: value(theta) })).filter((e) => Number.isFinite(e.f)).sort((a, b) => a.f - b.f);
+  const points = [...given, ...searchPoints(s, known?.theta ?? given[0]?.theta ?? s.theta.map(() => 0), value).slice(0, descents)];
   let best = known === undefined ? undefined : { theta: [...known.theta], f: known.f };
   for (const p of points) {
     const e = descend(criterion, p.theta, seen, sameSign);

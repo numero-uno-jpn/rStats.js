@@ -5,7 +5,7 @@
 // (src/models/mixedGlobal.ts), on the same normalised structure:
 // - a fixed effect at b: the model without its column, fitted to y - b x;
 // - sigma, or the standard deviation of a random effect: the criterion as a function of theta alone, with sigma given,
-//   or sigma = v / |row T|, which needs no constraint;
+//   or sigma = v / |row T|, which needs no constraint. At a standard deviation of 0 it is the fit without that effect;
 // - a correlation c of the effects i and j of a term: their rows of T are (v, 0) and e (c, sqrt(1 - c^2)), which is linear in
 //   the standard deviations v and e (relative to sigma). For a covariate far from 0 the minimum is a narrow valley in v and
 //   e, so that in the place of v stands the first row of R T, the standard deviation at the middle of the covariate. Where v
@@ -14,9 +14,9 @@
 
 import { lowerFactor, solveUpper, type ColumnBasis } from "./mixedBasis.js";
 import { criterionParts } from "./mixedCondensed.js";
-import { criterionOf, descend, globalMinimum, normalised, problemOf, toNormalised, type Criterion, type Normalised, type Target } from "./mixedGlobal.js";
+import { criterionOf, descend, fromNormalised, globalMinimum, normalised, problemOf, toNormalised, type Criterion, type Normalised, type Target } from "./mixedGlobal.js";
 import { minimiseWithRestarts } from "./mixedMinimiser.js";
-import type { MixedModelStructure } from "./mixedStructure.js";
+import { withoutEffect, type MixedModelStructure } from "./mixedStructure.js";
 
 /** The parameter of a profile: a fixed effect (`column` of X, `origin` what is subtracted from it already), sigma, a
  * standard deviation, or the correlation of the effects `first` < `second` of a term */
@@ -36,6 +36,28 @@ export type Profile = ((value: number, search: boolean) => number) & { ceiling?:
 const KEPT = 3;
 /** A standard deviation of 0, as a part of its scale: the criterion there differs from that at 0 by its square */
 export const NEAR_ZERO = 1e-6;
+
+/**
+ * The minimum of -2 log L of the model without one effect of a term, which is the profile where that effect's standard deviation is
+ * 0, and `beside`: theta of the whole model at that minimum with a given small standard deviation of the effect
+ */
+function withoutOne(s: MixedModelStructure, term: number, row: number): { f: number; beside: (sd: number) => number[] } {
+  const rest = withoutEffect(s, term, row);
+  const n = normalised(rest);
+  const parts = criterionParts(n.structure, false);
+  // (no random effects are left: theta is empty)
+  const e = rest.theta.length === 0 ? { theta: [], f: criterionOf(n.structure, false, undefined, parts)([], false)?.f ?? Infinity } : globalMinimum(n.structure, undefined, [toNormalised(rest, n, rest.theta)], parts);
+  if (e === undefined) return { f: Infinity, beside: () => s.theta };
+  const theta = fromNormalised(rest, n, e.theta);
+  const sigma = Math.sqrt((parts(e.theta)?.prss ?? NaN) / (s.nObs ?? s.y.length));
+  return {
+    f: e.f,
+    beside: (sd) => {
+      let k = 0;
+      return s.terms.flatMap((t, m) => t.columns.flatMap((_, j) => t.columns.slice(j).map((__, i) => (m !== term || (j !== row && i + j !== row) ? theta[k++]! : i === 0 ? sd / sigma : 0))));
+    },
+  };
+}
 
 /**
  * -2 log L profiled over everything but the target, as a function of the target's value (Infinity where no minimum was
@@ -74,11 +96,13 @@ export function lmerProfile(s: MixedModelStructure, theta: readonly number[], si
   const parts = criterionParts(n.structure, false);
   const [hat, first] = [theta, s.theta].map((t) => toNormalised(s, n, t)) as [number[], number[]];
   const row = target.kind === "sd" ? inverseRow(n.bases[target.term], s.terms[target.term]!.columns.length, target.row) : [];
+  const none = target.kind === "sd" ? withoutOne(s, target.term, target.row) : undefined;
   return (value) => {
+    if (none !== undefined && value <= NEAR_ZERO * scale) return none.f;
     const v = Math.max(value, NEAR_ZERO * scale);
     const own: Target = target.kind === "sigma" ? { kind: "sigma", value: v } : { kind: "sd", value: v, term: target.term, row };
-    // (sigma = v / |row T|: the same groups' standard deviations with another sigma)
-    const starts = target.kind === "sigma" ? [hat.map((t) => (t * sigma) / v)] : [];
+    // (another sigma beside the same standard deviations of the groups, or the other effects as they are without this one)
+    const starts = none === undefined ? [hat.map((t) => (t * sigma) / v)] : [toNormalised(s, n, none.beside(v))];
     const e = globalMinimum(n.structure, own, [hat, first, ...starts, ...kept], parts);
     if (e === undefined) return Infinity;
     keep(e.theta);
@@ -140,7 +164,8 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
   const hat = toNormalised(s, normal, withBlock(thetaGiven, lower));
   const others = hat.map((_, j) => j).filter((j) => j < t0.thetaOffset || j >= t0.thetaOffset + (nc * (nc + 1)) / 2);
   const m = nc > 1 ? r[0]![1]! : 0;
-  // (a slope on a covariate far from 0 beside an intercept: the first row of R T in the place of a coordinate)
+  // (a slope on a covariate far from 0 beside an intercept: the first row of R T, the effect at the middle of the covariate, in the
+  // place of coordinates, since a small change of the slope is a large one of that)
   const far = nc === 2 && Math.abs(m) > r[1]![1]!;
   const heldRows = correlation ? 2 : 1;
   // (beside an effect of standard deviation 0 the other of two has one parameter, not a row of two)
@@ -164,11 +189,13 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
     } else T[0]![0] = value;
     const alone = value <= nil;
     if (alone) T[1]![1] = x[k++]! / r[1]![1]!;
-    else for (let i = heldRows; i < nc; i++) for (let j = 0; j <= i; j++) T[i]![j] = x[k++]! / r[i]![i]!;
-    if (!correlation && !alone && far) T[1]![0] = (x[0]! - r[0]![0]! * value) / m;
+    else if (!correlation && far) {
+      T[1]![0] = (x[k++]! - r[0]![0]! * value) / m;
+      T[1]![1] = x[k++]! / m;
+    } else for (let i = heldRows; i < nc; i++) for (let j = 0; j <= i; j++) T[i]![j] = x[k++]! / r[i]![i]!;
     const M = r.map((line, i) => Array.from({ length: nc }, (_, j) => line.reduce((sum, w, q) => (q < i ? sum : sum + w * T[q]![j]!), 0)));
     // (without the difference of large numbers)
-    if (far && !alone) M[0] = [x[0]!, m * T[1]![1]!];
+    if (far && !alone) M[0] = [x[0]!, correlation ? m * T[1]![1]! : x[1]!];
     return { M, k, inside };
   };
   const at = (x: readonly number[], value: number): number[] | undefined => {
@@ -192,8 +219,8 @@ export function heldCoordinates(given: MixedModelStructure, thetaGiven: readonly
     }
     if (nc === 1) return [tail, ...(tail.length === 0 ? [] : [0.3, 3].map((c) => tail.map((v) => c * (v || 0.3))))];
     const own = tail.slice();
-    // (the estimate's other rows; far from 0 the estimate's first row of R T, or 0)
-    if (far) own[0] = r[0]![0]! * lower[0]![0]! + m * lower[1]![0]!;
+    // (the estimate's other rows; far from 0 the estimate's first row of R T)
+    if (far) [own[0], own[1]] = [r[0]![0]! * lower[0]![0]! + m * lower[1]![0]!, m * lower[1]![1]!];
     if (nc !== 2) return [own, ...[0.3, 3].map((c) => own.map((v, j) => c * (v || (j % 2 ? 0.1 : 0.3))))];
     const rest = own.slice(2);
     if (value <= nil) return [Math.hypot(tail[0]!, tail[1]!), 0.1, 1, 4].map((v) => [v, ...rest]);
@@ -240,15 +267,12 @@ function correlationProfile(given: MixedModelStructure, thetaGiven: readonly num
   };
   // the model without one of the two effects, whatever the correlation
   let without: number | undefined;
-  const withoutOne = (): number => (without ??= Math.min(...[target.first, target.second].map((row, k) => {
-    const own = inverseRow(held.normal.bases[target.term], given.terms[target.term]!.columns.length, k);
-    return globalMinimum(structure, { kind: "sd", value: NEAR_ZERO * sizeOf(given, target.term, row, sigma), term: target.term, row: own }, [held.hat], parts)?.f ?? Infinity;
-  })));
+  const ceiling = (): number => (without ??= Math.min(...[target.first, target.second].map((row) => withoutOne(given, target.term, row).f)));
   const kept: number[][] = [];
   return Object.assign((c: number): number => {
     if (!(Math.abs(c) <= 1)) return Infinity;
     const f = criterionAt(c);
-    const none = withoutOne();
+    const none = ceiling();
     let best: { theta: number[]; f: number } | undefined;
     const see = (e: { theta: number[]; f: number }): void => { if (e.f < (best?.f ?? Infinity)) best = e; };
     const points = [...held.starts(c), ...kept].flatMap((theta) => {
@@ -273,7 +297,7 @@ function correlationProfile(given: MixedModelStructure, thetaGiven: readonly num
       if (kept.length > KEPT) kept.pop();
     }
     return Math.min(none, best?.f ?? Infinity);
-  }, { ceiling: withoutOne });
+  }, { ceiling });
 }
 
 /** The residual standard deviation `sigma` in the unit of the column of an effect */

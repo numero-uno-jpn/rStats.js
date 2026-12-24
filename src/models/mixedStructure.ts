@@ -286,6 +286,68 @@ export function expandRandomTerms(
   return { expanded, noColumns };
 }
 
+/** Z (level-major within each term), and Λ_θ, θ and its bounds, of the terms */
+function randomParts(terms: readonly RandomEffectsTerm[], groups: readonly GroupingFactor[]): Pick<MixedModelStructure, "z" | "zColLevels" | "theta" | "lower" | "lambda"> {
+  const z: SparseColumn[] = [];
+  const zColLevels: string[] = [];
+  const theta: number[] = [];
+  const lower: number[] = [];
+  const lambda: CovarianceFactorEntry[] = [];
+  for (const t of terms) {
+    const { levels, codes } = groups[t.group]!;
+    const nc = t.columns.length;
+    // the rows are visited once, in order, each appended to the columns of its level
+    const columns: SparseColumn[] = Array.from({ length: levels.length * nc }, () => ({ rows: [], values: [] }));
+    for (let i = 0; i < t.matrix.length; i++) {
+      const row = t.matrix[i]!;
+      const base = codes[i]! * nc;
+      for (let j = 0; j < nc; j++) {
+        const v = row[j]!;
+        if (v === 0) continue;
+        const col = columns[base + j]!;
+        col.rows.push(i);
+        col.values.push(v);
+      }
+    }
+    for (let l = 0; l < levels.length; l++) {
+      for (let j = 0; j < nc; j++) {
+        z.push(columns[l * nc + j]!);
+        zColLevels.push(levels[l]!);
+      }
+    }
+    // the lower triangle of the term's block in column-major order: its index in θ
+    const triangle: number[][] = Array.from({ length: nc }, () => new Array<number>(nc).fill(-1));
+    let k = t.thetaOffset;
+    for (let j = 0; j < nc; j++) {
+      for (let i = j; i < nc; i++) {
+        triangle[i]![j] = k++;
+        theta.push(i === j ? 1 : 0);
+        lower.push(i === j ? 0 : -Infinity);
+      }
+    }
+    for (let l = 0; l < t.nLevels; l++) {
+      const base = t.zOffset + l * nc;
+      for (let j = 0; j < nc; j++) for (let i = j; i < nc; i++) lambda.push({ row: base + i, col: base + j, theta: triangle[i]![j]! });
+    }
+  }
+  return { z, zColLevels, theta, lower, lambda };
+}
+
+/** The structure without the column `column` of the random-effects term `term`, or without the term where it has no other */
+export function withoutEffect<S extends MixedModelStructure>(s: S, term: number, column: number): S {
+  let [zOffset, thetaOffset] = [0, 0];
+  const terms = s.terms.flatMap((given, k): RandomEffectsTerm[] => {
+    const keep = given.columns.map((_, j) => j).filter((j) => k !== term || j !== column);
+    const nc = keep.length;
+    if (nc === 0) return [];
+    const t = { ...given, columns: keep.map((j) => given.columns[j]!), matrix: given.matrix.map((row) => keep.map((j) => row[j]!)), zOffset, thetaOffset };
+    zOffset += given.nLevels * nc;
+    thetaOffset += (nc * (nc + 1)) / 2;
+    return [t];
+  });
+  return { ...s, terms, ...randomParts(terms, s.groups), q: zOffset };
+}
+
 /**
  * The structure of a linear mixed model `response ~ fixed part + (lhs | group) + ...`: the model frame, X, Z, the
  * layout of Λ_θ, the initial θ and its lower bounds, with lme4's checks, errors, messages and warnings
@@ -431,49 +493,7 @@ export function mixedModelStructure(
     if (t.matrix.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError(`NA/NaN/Inf in the random-effects term (${t.label})`);
   }
 
-  // Z (level-major within each term), and Λ_θ, θ and its bounds
-  const z: SparseColumn[] = [];
-  const zColLevels: string[] = [];
-  const theta: number[] = [];
-  const lower: number[] = [];
-  const lambda: CovarianceFactorEntry[] = [];
-  for (const t of terms) {
-    const { levels, codes } = groups[t.group]!;
-    const nc = t.columns.length;
-    // the rows are visited once, in order, each appended to the columns of its level
-    const columns: SparseColumn[] = Array.from({ length: levels.length * nc }, () => ({ rows: [], values: [] }));
-    for (let i = 0; i < n; i++) {
-      const row = t.matrix[i]!;
-      const base = codes[i]! * nc;
-      for (let j = 0; j < nc; j++) {
-        const v = row[j]!;
-        if (v === 0) continue;
-        const col = columns[base + j]!;
-        col.rows.push(i);
-        col.values.push(v);
-      }
-    }
-    for (let l = 0; l < levels.length; l++) {
-      for (let j = 0; j < nc; j++) {
-        z.push(columns[l * nc + j]!);
-        zColLevels.push(levels[l]!);
-      }
-    }
-    // the lower triangle of the term's block in column-major order: its index in θ
-    const triangle: number[][] = Array.from({ length: nc }, () => new Array<number>(nc).fill(-1));
-    let k = t.thetaOffset;
-    for (let j = 0; j < nc; j++) {
-      for (let i = j; i < nc; i++) {
-        triangle[i]![j] = k++;
-        theta.push(i === j ? 1 : 0);
-        lower.push(i === j ? 0 : -Infinity);
-      }
-    }
-    for (let l = 0; l < t.nLevels; l++) {
-      const base = t.zOffset + l * nc;
-      for (let j = 0; j < nc; j++) for (let i = j; i < nc; i++) lambda.push({ row: base + i, col: base + j, theta: triangle[i]![j]! });
-    }
-  }
+  const { z, zColLevels, theta, lower, lambda } = randomParts(terms, groups);
 
   // check.nobs.vs.rankZ (lme4's control; default "ignore"): rank(Z) by a pivoted QR of Z dense, the Small forms only
   // when Z has fewer than 1e6 elements (as lme4's help says); n must exceed it (lmer; glmer: at least it)

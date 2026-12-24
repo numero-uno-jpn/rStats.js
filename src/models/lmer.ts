@@ -277,6 +277,7 @@ const EXTRAPOLATED = 30;
 const OPTIMISATION_FAILED = "lmer: the minimisation of the criterion over theta did not converge";
 const UNBOUNDED_ERROR =
   "lmer: the criterion decreases without bound as theta grows (the response is fitted exactly by the fixed and random effects, so the residual variance tends to 0)";
+const REML_HINT = ". REML: true gives an estimate for these data";
 const LOCAL_MESSAGE =
   "lmer: the estimate is a local minimum: as theta grows the criterion decreases without bound (the response is fitted exactly by the fixed and random effects), but only very slowly";
 const Z_SCALE_ERROR =
@@ -861,7 +862,19 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   }
   if (growth !== "rises") {
     const far = valueAt(s.theta.map((v) => v * LARGEST), false)?.f ?? Infinity;
-    if (at === undefined || far < at.f - 1e-6 * Math.max(1, Math.abs(at.f)) || at.theta.some((v) => Math.abs(v) > LARGEST)) throw new Error(UNBOUNDED_ERROR);
+    if (at === undefined || far < at.f - 1e-6 * Math.max(1, Math.abs(at.f)) || at.theta.some((v) => Math.abs(v) > LARGEST)) {
+      let hint = "";
+      if (!reml) {
+        // (with fewer rows beyond the groups than fixed effects ML has nearly always no estimate, REML seldom none)
+        try {
+          lmerWithCriterion(formula, data, { ...given, REML: true }, criterion);
+          hint = REML_HINT;
+        } catch {
+          // (nor has REML)
+        }
+      }
+      throw new Error(UNBOUNDED_ERROR + hint);
+    }
   }
   if (minimum === undefined) throw failure;
   // Fixed effects with a covariate far from 0 (a mean of 1e4 standard deviations and more) without a random slope on it:
