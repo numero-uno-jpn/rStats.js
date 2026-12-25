@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1704 件 (箇条書き 1259、表の行 445)、報告 128 件。
+項目 1706 件 (箇条書き 1261、表の行 445)、報告 128 件。
 
 ## 分類ごと
 
@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 255 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 417 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 184 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 706 | rStats.js の設計上の選択 |
+| `r-bug` | 185 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 707 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1502 | 該当しない |
-| `suspected` | 135 | 疑い |
+| `n/a` | 1503 | 該当しない |
+| `suspected` | 136 | 疑い |
 | `confirmed` | 60 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1704 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1706 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -49,7 +49,7 @@
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 33 | 4 | 7 | 9 | 12 | 1 |  |  |
 | 自己相関・対応分析・非計量の尺度法 (1.11.0) | 36 |  | 4 | 7 | 21 | 1 | 1 | 2 |
 | 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
-| 逆確率重み付け (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
+| 逆確率重み付け (1.13.0) | 23 |  |  | 1 | 19 |  | 2 | 1 |
 | 多項ロジスティック回帰 (1.14.0) | 8 |  |  |  | 8 |  |  |  |
 | 変数選択 (1.15.0) | 9 |  |  |  | 7 | 2 |  |  |
 | 媒介分析と調整分析 (1.16.0) | 14 |  | 2 | 1 | 11 |  |  |  |
@@ -96,7 +96,7 @@
 | 生存時間解析 (`survival-analysis`) | 126 | 5 | 30 | 13 | 71 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 92 | 15 | 14 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 55 | 6 | 11 | 5 | 27 |  | 5 | 1 |
-| 因果推論 (`causal-inference`) | 47 | 1 | 3 | 1 | 39 |  | 2 | 1 |
+| 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 77 | 4 | 14 | 18 | 32 | 3 | 1 | 5 |
 | 時系列 (`time-series`) | 98 | 12 | 8 | 25 | 41 | 4 |  | 8 |
 | 平滑化 (`smoothing`) | 46 | 2 | 5 | 13 | 23 |  | 1 | 2 |
@@ -163,6 +163,7 @@
 | `nnet` | 5 |  | 1 |  | 4 |  |  |  |
 | `nortest` | 5 |  | 1 | 1 | 3 |  |  |  |
 | `quantreg` | 5 | 1 |  |  | 1 | 1 |  | 2 |
+| `WeightIt` | 5 |  |  | 1 | 3 |  | 1 |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `epitools` | 4 | 2 | 1 |  | 1 |  |  |  |
@@ -178,7 +179,6 @@
 | `multcomp` | 3 | 1 |  | 1 | 1 |  |  |  |
 | `readxl` | 3 |  |  |  | 3 |  |  |  |
 | `tseries` | 3 |  |  | 1 | 1 | 1 |  |  |
-| `WeightIt` | 3 |  |  |  | 2 |  | 1 |  |
 | `AER` | 2 |  | 1 |  |  |  |  | 1 |
 | `BlandAltmanLeh` | 2 |  |  |  | 2 |  |  |  |
 | `BradleyTerry2` | 2 |  | 1 |  | 1 |  |  |  |
@@ -204,24 +204,24 @@
 | `tail` | 108 | 遠い裾と非常に小さい確率 | 56 | 25 | 7 | 19 |  | 1 |  |
 | `cancellation` | 95 | 引き算や近い値による桁落ち | 40 | 17 | 7 | 21 | 3 |  | 7 |
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 7 | 67 | 2 |  | 4 |
-| `scale` | 182 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 27 | 103 | 2 | 48 |  |  | 2 |
-| `ties` | 80 | 同順位 | 5 | 12 | 11 | 39 | 6 | 3 | 4 |
-| `degenerate` | 274 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 24 | 68 | 27 | 125 | 13 | 1 | 16 |
-| `missing` | 173 | 欠測値 (データの NA・NaN) | 2 | 58 | 19 | 81 | 11 |  | 2 |
+| `scale` | 183 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 27 | 103 | 2 | 49 |  |  | 2 |
+| `ties` | 81 | 同順位 | 5 | 12 | 11 | 40 | 6 | 3 | 4 |
+| `degenerate` | 275 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 24 | 68 | 27 | 126 | 13 | 1 | 16 |
+| `missing` | 174 | 欠測値 (データの NA・NaN) | 2 | 58 | 19 | 82 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 238 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 15 | 172 | 10 | 4 | 2 |
-| `convergence` | 260 | 反復と最適化: 止まる所、最大点、初期値 | 55 | 54 | 17 | 103 | 11 | 4 | 16 |
-| `random` | 147 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 13 | 20 | 19 | 82 | 3 | 8 | 2 |
+| `convergence` | 261 | 反復と最適化: 止まる所、最大点、初期値 | 55 | 54 | 17 | 104 | 11 | 4 | 16 |
+| `random` | 148 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 13 | 20 | 19 | 83 | 3 | 8 | 2 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
-| `large` | 76 | 大きな規模: 速さ、メモリ、大きさの上限 | 9 | 13 | 11 | 41 | 1 |  | 1 |
-| `interface` | 127 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 8 | 82 | 5 | 9 |  |
-| `output` | 253 | メッセージ、警告、表示、ラベル | 9 | 45 | 24 | 150 | 10 | 5 | 10 |
+| `large` | 77 | 大きな規模: 速さ、メモリ、大きさの上限 | 9 | 13 | 11 | 42 | 1 |  | 1 |
+| `interface` | 128 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 8 | 83 | 5 | 9 |  |
+| `output` | 254 | メッセージ、警告、表示、ラベル | 9 | 45 | 24 | 151 | 10 | 5 | 10 |
 | `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 27 | 70 | 9 | 6 | 2 |
 | `p-values` | 108 | p 値と検定統計量 | 20 | 15 | 17 | 50 | 6 |  |  |
 | `r-version` | 85 | R やパッケージの版による | 29 | 11 | 22 | 17 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 181 | 重み (ケース・度数・抽出) | 13 | 40 | 22 | 85 | 11 | 7 | 3 |
+| `weights` | 183 | 重み (ケース・度数・抽出) | 13 | 40 | 23 | 86 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | 日付と暦 | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## 版ごと
@@ -520,6 +520,7 @@
 | D1559 | 疑い | ca |  | カテゴリの部分集合の mjca の Burt 分析: 行 (lambda "Burt" と subsetcat の mjca; 1.48.0): ca パッケージの行の座標は、 部分集合のカテゴリについての sum_k … |
 | D1529 | 疑い | ca |  | 能動変数より前にある mjca の補助変数 (mjca の supcol と lambda "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt … |
 | D1668 | 疑い | ca | R111 | lambda "indicator" の mjca の補助カテゴリ (mjca、1.49.2): 主座標と相関は、同じ行をもつ能動カテゴリのものと同じです。ca パッケージは特異値をもう 1 回掛けるので、小さすぎます。 |
+| D1708 | 疑い | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() のものと違います。この分散には、Cox … |
 | D1594 | 疑い | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
 | D1406 | 疑い | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
@@ -775,6 +776,7 @@
 - D1558 r-bug (suspected) without a report: - **mjca's indicator analysis of a subset of categories** (`mjca` with `lambda` 
 - D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
 - D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
+- D1708 r-bug (suspected) without a report: - **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: "asympt"`
 - D1594 r-bug (suspected) without a report: - **Terms computed from the treatment or the mediator in `mediate`** (`mediate`,
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`

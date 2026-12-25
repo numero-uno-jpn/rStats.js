@@ -2710,6 +2710,28 @@
     "src/models/coxphResiduals.ts"
    ]
   },
+  "coxphWeightit": {
+   "refs": [
+    {
+     "id": "stefanski_boos2002",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the sandwich variance of the stacked estimating equations of the weights and the outcome model (vcov asympt)"
+    },
+    {
+     "id": "lunceford_davidian2004",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the variance of propensity-score-weighted estimators with an estimated score, by stacked estimating equations; the paper treats differences of means"
+    },
+    {
+     "id": "linwei1989",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the units' contributions to the score of the Cox model, which are also its derivatives in the units' weights"
+    }
+   ],
+   "evidence": [
+    "src/causal/weightitModels.ts"
+   ]
+  },
   "cpgram": {
    "refs": [
     {
@@ -5529,6 +5551,23 @@
     "src/models/glm.ts"
    ]
   },
+  "glmWeightit": {
+   "refs": [
+    {
+     "id": "stefanski_boos2002",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the sandwich variance of the stacked estimating equations of the weights and the outcome model (vcov asympt)"
+    },
+    {
+     "id": "lunceford_davidian2004",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the large-sample variance of propensity-score-weighted estimators with an estimated score"
+    }
+   ],
+   "evidence": [
+    "src/causal/weightitModels.ts"
+   ]
+  },
   "glmer": {
    "refs": [
     {
@@ -7048,6 +7087,23 @@
    ],
    "evidence": [
     "src/models/lmInfluence.ts"
+   ]
+  },
+  "lmWeightit": {
+   "refs": [
+    {
+     "id": "stefanski_boos2002",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the sandwich variance of the stacked estimating equations of the weights and the outcome model (vcov asympt)"
+    },
+    {
+     "id": "lunceford_davidian2004",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the large-sample variance of propensity-score-weighted estimators with an estimated score"
+    }
+   ],
+   "evidence": [
+    "src/causal/weightitModels.ts"
    ]
   },
   "lmer": {

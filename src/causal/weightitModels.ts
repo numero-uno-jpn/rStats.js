@@ -22,7 +22,8 @@
 //     b_i = w_i d_i + (sum_j d_j (dw_j/dg)') g_i,
 // and the variance is sum_i b_i b_i'. For the Cox model WeightIt 2.1.0 takes in the second term the residuals s_j of the
 // data with every weight 1 (its estfun, experiments/weightit-asympt/log.md), which are not dU/dw_j when the risk sets are
-// weighted; its standard errors differ from these by about 1 % (differences/). Without the second term it is the sandwich with the weights taken as fixed, HC0.
+// weighted; its standard errors differ from these by about 1 % (differences/). Without the
+// second term it is the sandwich with the weights taken as fixed, HC0.
 // generated: na-normalize.mjs (import)
 import { naNumbers, naLabels, matrixRows } from "../internal/missing.js";
 import type { MatrixInput } from "../linalg/matrix.js";
@@ -58,7 +59,7 @@ export type WeightitVcovType = "asympt" | "HC0";
  * @category Causal inference
  */
 export interface LmWeightitOptions {
-  /** The result of {@link weightit} for the same units, in the same order as the rows of `x`. */
+  /** The result of `weightit()` for the same units, in the same order as the rows of `x`. */
   weightit: WeightitResult;
   /** The variance (R's `vcov`): `"asympt"` (default) takes the estimation of the weights into account, `"HC0"` takes
    * them as fixed. `"asympt"` is an error for trimmed weights and those it is not available for (R's default changes to
@@ -410,8 +411,9 @@ function fitGlm(fn: string, x: MatrixInput | Sample, y: readonly number[], famil
  * const y = [128, 131, 135, 142, 120, 126, 137, 130, 119, 133];
  * const w = weightit(tr, { age }, { estimand: "ATE" });
  * const fit = lmWeightit(tr, y, { weightit: w });
- * fit.coefficients[1]; // the weighted difference of means
- * fit.se[1];           // its standard error
+ * // the weighted difference of means and its standard error
+ * fit.coefficients[1]; // -8.473171019809786
+ * fit.se[1]; // 1.126037513132214
  * ```
  * @param x The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).
  * @param y The outcome, one value per unit, in the order of the weights.
@@ -441,7 +443,7 @@ export function lmWeightit(x: MatrixInput | Sample, y: Sample, options: LmWeight
  * const y = [1, 0, 1, 1, 0, 0, 1, 0, 0, 1];
  * const w = weightit(tr, { age }, { estimand: "ATT" });
  * const fit = glmWeightit(tr, y, { weightit: w, family: "binomial" });
- * Math.exp(fit.coefficients[1]); // the weighted odds ratio
+ * Math.exp(fit.coefficients[1]); // 0.4182164565572787 (the weighted odds ratio)
  * ```
  * @param x The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).
  * @param y The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels).
@@ -470,8 +472,8 @@ export function glmWeightit(x: MatrixInput | Sample, y: Sample | readonly (numbe
  *
  * As {@link lmWeightit}, with the units' contributions to the score of the Cox model of Lin & Wei (1989); `vcov: "HC0"`
  * is the robust variance of {@link coxph}. With `"asympt"` the standard errors differ from those of WeightIt 2.1.0 by
- * about 1 %: its derivative of the score in the weights leaves the weights of the risk sets out. The coefficients, `lower` and `upper` are log hazard ratios (unlike the limits
- * of {@link coxph}): take `exp` for the hazard ratios.
+ * about 1 %: its derivative of the score in the weights leaves the weights of the risk sets out. The coefficients,
+ * `lower` and `upper` are log hazard ratios (unlike the limits of {@link coxph}): take `exp` for the hazard ratios.
  * @category Causal inference
  * @example
  * ```ts
@@ -479,7 +481,7 @@ export function glmWeightit(x: MatrixInput | Sample, y: Sample | readonly (numbe
  * const age = [52, 40, 61, 58, 33, 47, 50, 45, 39, 44];
  * const w = weightit(tr, { age }, { estimand: "ATE" });
  * const fit = coxphWeightit([5, 8, 12, 3, 9, 14, 6, 11, 7, 2], [1, 1, 0, 1, 0, 1, 1, 0, 1, 1], tr, { weightit: w });
- * Math.exp(fit.coefficients[0]); // the weighted hazard ratio
+ * Math.exp(fit.coefficients[0]); // 0.5830658120723307 (the weighted hazard ratio)
  * ```
  * @param time Follow-up times, one per unit, in the order of the weights.
  * @param status The event indicator: 0/1, 1/2 (2 = event) or booleans, as {@link coxph}'s.

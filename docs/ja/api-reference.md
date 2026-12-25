@@ -617,7 +617,7 @@ tableOneSmd(age, tr); // tableone の SMD
 
 ```ts
 import { svyglm, coxph, survfit, survfitCoxph } from "@numero-uno-jpn/rstats";
-import { weightit, trimWeights, weightSummary, balTab } from "@numero-uno-jpn/rstats/causal";
+import { weightit, trimWeights, weightSummary, balTab, lmWeightit, glmWeightit, coxphWeightit } from "@numero-uno-jpn/rstats/causal";
 
 const cov = { age, smoker }; // 文字列の列は因子
 const w = weightit(tr, cov, { method: "glm", link: "logit", estimand: "ATE" });
@@ -627,9 +627,15 @@ balTab(tr, cov, { weightit: t, binary: "std" }); // 重み付けの前後の SMD
 svyglm(tr.map((v) => [v]), y, { weights: t.weights, family: "quasibinomial" }); // デザインに基づく標準誤差
 survfit(time, status, { group: tr, weights: t.weights }); // 重み付きの Kaplan-Meier (既定は頑健な分散)
 survfitCoxph(time, status, tr.map((v, i) => [v, age[i]]), { weights: t.weights, robust: true, newdata: [[0, 50], [1, 50]] });
+// 平均の差・オッズ比・ハザード比。重みを推定したことまで考えた分散つき
+lmWeightit(tr, y, { weightit: w }).se[1];
+Math.exp(glmWeightit(tr, relapse, { weightit: w, family: "binomial" }).coefficients[1]);
+Math.exp(coxphWeightit(time, status, tr, { weightit: w }).coefficients[0]);
 ```
 
 `weightit` は `WeightIt::weightit(tr ~ ..., method, link, estimand, stabilize)` に従います。手法は `glm` (`ps`。logit・probit・cauchit・cloglog)、`cbps` (logit・probit)、`ipt`、`ebal`、推定対象は ATE・ATT・ATC・ATO (重複重み。ipt と ebal にはありません) です。`stabilize` は glm の ATE の重みに群の割合を掛けます。cbps・ipt・ebal は釣り合いの条件を厳密に解くので、重みは R と 1e-8 程度で一致します (R は最適化を早めに止めます)。`trimWeights` は、推定対象が固定しない重みの R の type 3 の分位点で抑えます。`weightit` を与えた `balTab` は `prop.score` の行を足し、文字列の共変量を水準に分けます。ATO の分母は重複重みで重み付けた標本の SD です。`svyglm` は `svydesign(ids = ~1, weights)` に対する `survey::svyglm` です: 重み付きの glm に、サンドイッチ分散に n/(n − 1) を掛けた分散と、自由度 n − p の t 検定を組み合わせます。
+
+`svyglm` と `robust: true` の `coxph` は、重みを既知とみなします。`lmWeightit`・`glmWeightit` (gaussian・binomial・quasipoisson)・`coxphWeightit` は WeightIt の `lm_weightit`・`glm_weightit`・`coxph_weightit` に従います。`vcov: "asympt"` (既定) の分散は、重みを推定したことまで考えます (M 推定: 重みの方程式とアウトカムのモデルの方程式を積み重ねる)。`"HC0"` は考えません。使えるのは `weightit` の切り詰めていない重みで、手法と推定対象はどれでもよく、リンクは logit です。それ以外の重みは、`"asympt"` ではエラーです。係数と信頼限界はリンクの尺度 (比の対数) で、検定は正規分布によります。`coxphWeightit` の同時死亡の扱いは、WeightIt と同じく既定で Breslow です (`coxph` は Efron)。その `"asympt"` の標準誤差は WeightIt と 1 % ほど違います ([R との違い](differences-from-r.md))。アウトカムが欠損した対象はアウトカムのモデルから除きますが、重みの推定に加わった分は分散に残します。マッチングした標本の曲線では、`survfit` の `cluster` にマッチした組を渡せます。
 
 媒介分析・調整分析・調整媒介分析も `/causal` にあります。`mvrnorm` は乱数と一緒です:
 

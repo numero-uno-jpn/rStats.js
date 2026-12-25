@@ -391,6 +391,10 @@ const labels: Record<string, string> = {
   exact: "精确",
   deviation: "离差",
   estimand: "估计目标",
+  vcovType: "方差类型",
+  estimation: "权重的估计",
+  design: "设计",
+  focal: "焦点组",
   total: "合计",
   remainder: "余项",
   cases: "病例",
@@ -1091,6 +1095,7 @@ const terms: Record<string, string> = {
   Gamma: "伽马",
   "inverse.gaussian": "逆高斯",
   quasibinomial: "拟二项",
+  asympt: "asympt（考虑权重的估计）",
   quasipoisson: "拟泊松",
   "negative.binomial": "负二项",
   // (1.44.2: the strings of results that had no term)

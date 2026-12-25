@@ -102,6 +102,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "models.clm.class-se-interval-disabled": "type = 'class' では se.fit と interval を FALSE に設定しました",
   "models.clm.rank-deficient-prediction": "列ランクが不足したモデルからの予測は誤解を招く可能性があります",
   "models.coxph.cluster-ignored-robust-false": "cluster が指定されましたが robust = FALSE のため、cluster は無視されます",
+  "models.coxph.no-events": "イベントが 1 つも観測されなかったため、係数を推定できませんでした。",
   "models.survival.iteration-nonconvergence": "反復回数の上限に達しましたが、収束しませんでした",
   "models.coxph.infinite-coefficients": "1 つ以上の係数が無限大である可能性があります",
   "models.meta-analysis.variance-ni-small": "ni <= 3 の場合、標本分散を推定できません。",

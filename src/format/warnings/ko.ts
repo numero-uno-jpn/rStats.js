@@ -102,6 +102,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "models.clm.class-se-interval-disabled": "type = 'class'에서는 se.fit과 interval을 FALSE로 설정했습니다",
   "models.clm.rank-deficient-prediction": "열 랭크가 부족한 적합 결과의 예측은 오해를 일으킬 수 있습니다",
   "models.coxph.cluster-ignored-robust-false": "cluster가 지정되었지만 robust=FALSE이므로 cluster를 무시합니다",
+  "models.coxph.no-events": "사건이 하나도 관측되지 않아 계수를 추정할 수 없었습니다.",
   "models.survival.iteration-nonconvergence": "반복 횟수 한도에 도달했지만 수렴하지 않았습니다",
   "models.coxph.infinite-coefficients": "하나 이상의 계수가 무한대일 수 있습니다",
   "models.meta-analysis.variance-ni-small": "ni <= 3인 경우 표본 분산을 추정할 수 없습니다.",

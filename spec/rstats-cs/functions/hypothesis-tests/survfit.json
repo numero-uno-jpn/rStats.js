@@ -342,10 +342,29 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
+                "description": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer or `cluster` is\ngiven, else false.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "cluster",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (GroupLabel | null)[]",
+                "description": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the influences of the observations of\na cluster (a matched set, a centre) are summed before they are squared. Each curve sums over its own observations,\nso that one-to-one pairs with one member in each group leave the variances as they are without it.",
+                "constraints": [],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
@@ -629,6 +648,25 @@
                 }
               },
               {
+                "id": "cluster",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "readonly (GroupLabel | null)[] | string",
+                "description": "Cluster labels for the robust variance: an array parallel to the rows of `data`, or the name of a column.",
+                "constraints": [],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "scale",
                 "type": "number",
                 "required": false,
@@ -745,7 +783,7 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
+                "description": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer or `cluster` is\ngiven, else false.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -2477,7 +2515,7 @@
         "widget": "checkbox",
         "order": 9,
         "label": "Robust variance",
-        "help": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
+        "help": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer or `cluster` is\ngiven, else false.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
@@ -2488,9 +2526,24 @@
         "llmModel": "anthropic/claude-haiku-5.5"
       },
       {
+        "argument": "options.cluster",
+        "widget": "array-input",
+        "order": 10,
+        "label": "Cluster labels",
+        "help": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the influences of the observations of\na cluster (a matched set, a centre) are summed before they are squared. Each curve sums over its own observations,\nso that one-to-one pairs with one member in each group leave the variances as they are without it.",
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
         "argument": "options.rmean",
         "widget": "union-input",
-        "order": 10,
+        "order": 11,
         "label": "Restricted-mean limit",
         "help": "Restricted-mean upper limit: \"common\" (default), \"individual\", \"none\", or a finite number.",
         "provenance": {
@@ -2505,7 +2558,7 @@
       {
         "argument": "options.confType",
         "widget": "select",
-        "order": 11,
+        "order": 12,
         "label": "Interval transformation",
         "help": "Transformation of the pointwise confidence intervals. Default \"log\".",
         "choices": [
@@ -2600,7 +2653,7 @@
       {
         "argument": "options.confInt",
         "widget": "number-input",
-        "order": 12,
+        "order": 13,
         "label": "Confidence level",
         "help": "Confidence level. Default 0.95.",
         "provenance": {
@@ -2615,7 +2668,7 @@
       {
         "argument": "options.scale",
         "widget": "number-input",
-        "order": 13,
+        "order": 14,
         "label": "Time scale divisor",
         "help": "Divide the times of the result by this positive number (R's `scale` of `summary.survfit` and `print.survfit`, e.g.\n365.25 for days to years): `time`, `rmean`, `seRmean`, `median` and the table's rmean, se(rmean), median and\nlimits. A numeric `rmean` stays in the units of `time`. Default 1.",
         "provenance": {
@@ -2630,7 +2683,7 @@
       {
         "argument": "formula",
         "widget": "text-input",
-        "order": 14,
+        "order": 15,
         "label": "Model formula",
         "help": "A formula such as `\"Surv(time, status) ~ sex\"`.",
         "provenance": {
@@ -2645,7 +2698,7 @@
       {
         "argument": "data",
         "widget": "data-frame-picker",
-        "order": 15,
+        "order": 16,
         "label": "Data frame",
         "help": "The data frame: an object of columns.",
         "provenance": {
@@ -2660,7 +2713,7 @@
       {
         "argument": "options.naAction",
         "widget": "select",
-        "order": 16,
+        "order": 17,
         "label": "Missing-value action",
         "help": "The rows with a missing value (NaN, or null in a data frame) in a variable of the model: `\"omit\"` (default)\nleaves them out, `\"exclude\"` leaves them out and pads the per-row outputs of the extractors (residuals, fitted\nvalues, influence measures, predictions without new data) with NaN at those rows, `\"fail\"` throws \"missing\nvalues in object\". R's `na.action = na.omit`, `na.exclude`, `na.fail`.",
         "choices": [
@@ -2699,7 +2752,7 @@
       {
         "argument": "fit",
         "widget": "model-result-picker",
-        "order": 17,
+        "order": 18,
         "label": "Cox model fit",
         "provenance": {
           "argument": "scaffold",
@@ -2712,7 +2765,7 @@
       {
         "argument": "options.newdata",
         "widget": "data-frame-picker",
-        "order": 18,
+        "order": 19,
         "label": "Covariate profiles",
         "help": "Covariate profiles: a data frame with the formula's variables, one curve per row. Default: one curve at the means.",
         "provenance": {
@@ -2727,7 +2780,7 @@
       {
         "argument": "options.times",
         "widget": "array-input",
-        "order": 19,
+        "order": 20,
         "label": "Reading times",
         "help": "Times at which to read the curves.",
         "provenance": {
@@ -2742,7 +2795,7 @@
       {
         "argument": "options.levels",
         "widget": "record-input",
-        "order": 20,
+        "order": 21,
         "label": "Level order and coding",
         "help": "The values of the inputs in order, as R's `factor(x, levels = ...)` (values matched by their text, so `1` and `\"1\"`\nare one value; the empty string is missing). Arrays: `status: [<censored value>, <event value>]` codes the status\n(R's `Surv(time, status == <event value>)`; any value not listed and not missing is an error) and `group: [...]`\ngives the order of the curves (every group listed). Formula: the keys are columns; the event column of `Surv()`\ntakes `[<censored value>, <event value>]` (exactly two; a value not listed is missing, its row dropped, as in R)\nand a grouping column the order of its curves. Without it, the status is read by Surv()'s codings and the\ngroups are sorted.",
         "provenance": {
@@ -2831,6 +2884,7 @@
       "test/resultAliases.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/review48.test.ts",
+      "test/survfitCluster.test.ts",
       "test/survfitCounting.test.ts",
       "test/survival-numerical-audit.test.ts",
       "test/survival.test.ts",
@@ -2843,6 +2897,7 @@
       "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/fuzz1351/tests.json",
+      "test/fixtures/survfitCluster.json",
       "test/fixtures/survfitCounting.json"
     ],
     "oracle": [],
@@ -2850,6 +2905,10 @@
       {
         "test": "test/survfitCounting.test.ts",
         "fixture": "test/fixtures/survfitCounting.json"
+      },
+      {
+        "test": "test/survfitCluster.test.ts",
+        "fixture": "test/fixtures/survfitCluster.json"
       }
     ],
     "fuzz": [

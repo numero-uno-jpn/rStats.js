@@ -102,6 +102,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "models.clm.class-se-interval-disabled": "se.fit et interval ont été définis sur FALSE pour type = 'class'",
   "models.clm.rank-deficient-prediction": "Les prédictions issues d’un ajustement à rang de colonnes déficient peuvent être trompeuses",
   "models.coxph.cluster-ignored-robust-false": "cluster est spécifié, mais ignoré car robust=FALSE",
+  "models.coxph.no-events": "Aucun événement n'a été observé ; aucun coefficient n'a donc pu être estimé.",
   "models.survival.iteration-nonconvergence": "Le nombre maximal d’itérations a été atteint sans convergence",
   "models.coxph.infinite-coefficients": "Un ou plusieurs coefficients peuvent être infinis",
   "models.meta-analysis.variance-ni-small": "Impossible d’estimer la variance d’échantillonnage lorsque ni <= 3.",

@@ -7,6 +7,14 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `lmWeightit`, `glmWeightit` and `coxphWeightit` (`/causal`): the outcome compared with the weights of `weightit`, with a variance that takes into account that the weights were estimated (WeightIt's `lm_weightit()`, `glm_weightit()` and `coxph_weightit()`, `vcov = "asympt"`), or with the weights taken as fixed (`vcov: "HC0"`). For the gaussian, binomial and quasipoisson families and the Cox model, and for every method and estimand of `weightit` with the logit link, stabilised weights too. Trimmed weights and those of another link are an error with `"asympt"`. The linear and generalised linear models agree with WeightIt 2.1.0 to about 1e-8. The `"asympt"` standard errors of the Cox model are not WeightIt's (about 1 % apart): its derivative of the score in the weights leaves the weights of the risk sets out (docs/differences-from-r.md).
+- `weightit`: the result has a field `estimation` (the design and the coefficients of the model of the weights), which those functions use; `trimWeights` sets it to null.
+- `survfit`: the option `cluster` (arrays and formula), for the robust variance summed over clusters such as matched sets, as R's `survfit(cluster = )`.
+
 ## 1.49.3 - 2026-12-25
 
 ### Now an error

@@ -391,6 +391,10 @@ const labels: Record<string, string> = {
   exact: "exakt",
   deviation: "Abweichung",
   estimand: "Schätzziel",
+  vcovType: "Art der Varianz",
+  estimation: "Schätzung der Gewichte",
+  design: "Design",
+  focal: "Fokusgruppe",
   total: "Gesamt",
   remainder: "Rest",
   cases: "Fälle",
@@ -1091,6 +1095,7 @@ const terms: Record<string, string> = {
   Gamma: "Gamma",
   "inverse.gaussian": "inverse Gauß",
   quasibinomial: "Quasi-Binomial",
+  asympt: "asympt (mit Schätzung der Gewichte)",
   quasipoisson: "Quasi-Poisson",
   "negative.binomial": "negativ-binomial",
   // (1.44.2: the strings of results that had no term)

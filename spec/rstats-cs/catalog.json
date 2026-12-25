@@ -6594,6 +6594,27 @@
       "area": "timeseries",
       "spec": "functions/timeseries/na-kalman.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.causal.coxph-weightit",
+      "name": "coxphWeightit",
+      "area": "causal",
+      "spec": "functions/causal/coxph-weightit.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.causal.glm-weightit",
+      "name": "glmWeightit",
+      "area": "causal",
+      "spec": "functions/causal/glm-weightit.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.causal.lm-weightit",
+      "name": "lmWeightit",
+      "area": "causal",
+      "spec": "functions/causal/lm-weightit.json",
+      "status": "scaffold"
     }
   ]
 }

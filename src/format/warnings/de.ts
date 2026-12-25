@@ -102,6 +102,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "models.clm.class-se-interval-disabled": "se.fit und interval wurden für type = 'class' auf FALSE gesetzt",
   "models.clm.rank-deficient-prediction": "Vorhersagen aus einer rangdefizienten Anpassung können irreführend sein",
   "models.coxph.cluster-ignored-robust-false": "cluster wurde angegeben, aber wegen robust=FALSE ignoriert",
+  "models.coxph.no-events": "Es wurden keine Ereignisse beobachtet; daher konnten keine Koeffizienten geschätzt werden.",
   "models.survival.iteration-nonconvergence": "Die maximale Iterationszahl wurde erreicht, ohne dass Konvergenz eintrat",
   "models.coxph.infinite-coefficients": "Ein oder mehrere Koeffizienten könnten unendlich sein",
   "models.meta-analysis.variance-ni-small": "Die Stichprobenvarianz kann bei ni <= 3 nicht geschätzt werden.",

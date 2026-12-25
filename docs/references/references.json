@@ -11229,6 +11229,31 @@
     "zh-Hans": "本书系统介绍了使用 R 对复杂抽样调查进行设计基础推断的方法，涵盖抽样设计、权重、分层与整群抽样、基于线性化的方差估计、重复权重和回归分析。第 5 章关于回归的内容为 rStats.js `svyglm` 中设计加权 GLM 和三明治方差估计提供理论与实现背景。"
    }
   },
+  "lunceford_davidian2004": {
+   "type": "article",
+   "authors": [
+    "Lunceford JK",
+    "Davidian M"
+   ],
+   "year": 2004,
+   "title": "Stratification and Weighting via the Propensity Score in Estimation of Causal Treatment Effects: A Comparative Study",
+   "journal": "Statistics in Medicine",
+   "volume": 23,
+   "issue": 19,
+   "pages": "2937-2960",
+   "doi": "10.1002/sim.1903",
+   "links": [],
+   "note": {
+    "ja": "傾向スコアによる層別と逆確率重み付けの推定量を比べた論文。傾向スコアを推定したことを推定方程式の積み重ねで取り込み、重み付き推定量の大標本での分散を導く。重みを既知とみなした分散とは異なる値になることを示す。rStats.jsの`lmWeightit`, `glmWeightit`の`vcov: \"asympt\"`の方法論的出典である。",
+    "en": "This paper compares estimators based on stratification by the propensity score and on inverse probability weighting. It takes the estimation of the propensity score into account by stacking the estimating equations and derives the large-sample variances of the weighted estimators, which differ from those obtained by taking the weights as known. It is a methodological source for `vcov: \"asympt\"` of `lmWeightit`, `glmWeightit` in rStats.js.",
+    "de": "Diese Arbeit vergleicht Schätzer auf Basis der Stratifizierung nach dem Propensity-Score und der inversen Wahrscheinlichkeitsgewichtung. Sie berücksichtigt die Schätzung des Propensity-Scores durch Stapeln der Schätzgleichungen und leitet die asymptotischen Varianzen der gewichteten Schätzer her, die von denen bei als bekannt angenommenen Gewichten abweichen. Sie ist eine methodische Quelle für `vcov: \"asympt\"` von `lmWeightit`, `glmWeightit` in rStats.js.",
+    "es": "Este trabajo compara estimadores basados en la estratificación por la puntuación de propensión y en la ponderación por probabilidad inversa. Tiene en cuenta la estimación de la puntuación de propensión apilando las ecuaciones de estimación y deduce las varianzas para muestras grandes de los estimadores ponderados, que difieren de las obtenidas al tomar los pesos como conocidos. Es una fuente metodológica de `vcov: \"asympt\"` en `lmWeightit`, `glmWeightit` de rStats.js.",
+    "fr": "Cet article compare des estimateurs fondés sur la stratification selon le score de propension et sur la pondération par l’inverse de la probabilité. Il tient compte de l’estimation du score de propension en empilant les équations d’estimation et établit les variances asymptotiques des estimateurs pondérés, qui diffèrent de celles obtenues en supposant les poids connus. Il constitue une référence méthodologique de `vcov: \"asympt\"` dans `lmWeightit`, `glmWeightit` de rStats.js.",
+    "ko": "이 논문은 성향점수에 의한 층화와 역확률 가중에 기반한 추정량을 비교한다. 추정방정식을 쌓아 성향점수를 추정했다는 사실을 반영하고 가중 추정량의 대표본 분산을 유도하며, 이는 가중치를 알려진 값으로 볼 때의 분산과 다르다. rStats.js의 `lmWeightit`, `glmWeightit`에서 `vcov: \"asympt\"`의 방법론적 출처이다.",
+    "pt-BR": "Este artigo compara estimadores baseados na estratificação pelo escore de propensão e na ponderação pelo inverso da probabilidade. Leva em conta a estimação do escore de propensão empilhando as equações de estimação e deriva as variâncias para grandes amostras dos estimadores ponderados, que diferem das obtidas ao tomar os pesos como conhecidos. É uma fonte metodológica de `vcov: \"asympt\"` em `lmWeightit`, `glmWeightit` do rStats.js.",
+    "zh-Hans": "本文比较了基于倾向评分分层和基于逆概率加权的估计量。它通过叠加估计方程来考虑倾向评分本身是估计得到的这一事实，并推导加权估计量的大样本方差；该方差不同于把权重视为已知时的方差。它是 rStats.js 中 `lmWeightit`, `glmWeightit` 的 `vcov: \"asympt\"` 的方法学来源。"
+   }
+  },
   "lydersen2009": {
    "type": "article",
    "authors": [
@@ -15647,6 +15672,31 @@
     "ko": "이 논문은 일원배치에서 모든 처리군 쌍을 비교하는 비모수 다중비교법(Steel–Dwass 검정)을 제안한다. 전체 표본의 순위를 이용해 쌍별 순위합 차이를 평가하고 동시비교의 가족단위 제1종 오류를 제어한다. rStats.js `steelDwassTest`의 원전이며 독립집단의 모든 쌍 비교에 사용한다.",
     "pt-BR": "O artigo introduz um procedimento não paramétrico de comparações múltiplas para todos os pares de tratamentos em um delineamento de um fator (teste de Steel–Dwass). Usa postos agrupados para avaliar diferenças de somas de postos por pares e controla o erro familiar tipo I nas comparações simultâneas. É a fonte original de `steelDwassTest` do rStats.js para comparações de todos os pares de grupos independentes.",
     "zh-Hans": "该论文提出单因素设计中所有处理组两两比较的Steel–Dwass非参数多重比较方法。它利用合并样本的秩评估各组对的秩和差异，并控制所有同时比较的家族第一类错误率。它是rStats.js中`steelDwassTest`的原始出处，用于独立组的全配对比较。"
+   }
+  },
+  "stefanski_boos2002": {
+   "type": "article",
+   "authors": [
+    "Stefanski LA",
+    "Boos DD"
+   ],
+   "year": 2002,
+   "title": "The Calculus of M-Estimation",
+   "journal": "The American Statistician",
+   "volume": 56,
+   "issue": 1,
+   "pages": "29-38",
+   "doi": "10.1198/000313002753631330",
+   "links": [],
+   "note": {
+    "ja": "推定方程式の解として定まる推定量 (M 推定量) の漸近分散を、サンドイッチ型の式で求める方法を解説した論文。先に推定した母数がある場合も、すべての推定方程式を積み重ねれば、その推定の不確かさが分散に入ることを例で示す。rStats.jsの`lmWeightit`, `glmWeightit`・`coxphWeightit`の`vcov: \"asympt\"`の方法論的出典である。",
+    "en": "This article explains how to obtain the asymptotic variance of estimators defined as solutions of estimating equations (M-estimators) by the sandwich formula. It shows with examples that stacking all the estimating equations carries the uncertainty of parameters estimated in an earlier step into the variance. It is a methodological source for `vcov: \"asympt\"` of `lmWeightit`, `glmWeightit` and `coxphWeightit` in rStats.js.",
+    "de": "Dieser Artikel erläutert, wie die asymptotische Varianz von Schätzern, die als Lösungen von Schätzgleichungen definiert sind (M-Schätzer), mit der Sandwich-Formel bestimmt wird. An Beispielen zeigt er, dass das Stapeln aller Schätzgleichungen die Unsicherheit zuvor geschätzter Parameter in die Varianz einbezieht. Er ist eine methodische Quelle für `vcov: \"asympt\"` von `lmWeightit`, `glmWeightit` und `coxphWeightit` in rStats.js.",
+    "es": "Este artículo explica cómo obtener, mediante la fórmula sándwich, la varianza asintótica de los estimadores definidos como soluciones de ecuaciones de estimación (M-estimadores). Muestra con ejemplos que, al apilar todas las ecuaciones de estimación, la varianza incorpora la incertidumbre de los parámetros estimados en un paso previo. Es una fuente metodológica de `vcov: \"asympt\"` en `lmWeightit`, `glmWeightit` y `coxphWeightit` de rStats.js.",
+    "fr": "Cet article explique comment obtenir, par la formule sandwich, la variance asymptotique d’estimateurs définis comme solutions d’équations d’estimation (M-estimateurs). Il montre par des exemples qu’en empilant toutes les équations d’estimation, la variance tient compte de l’incertitude des paramètres estimés à une étape antérieure. Il constitue une référence méthodologique de `vcov: \"asympt\"` dans `lmWeightit`, `glmWeightit` et `coxphWeightit` de rStats.js.",
+    "ko": "이 논문은 추정방정식의 해로 정의되는 추정량(M 추정량)의 점근 분산을 샌드위치 공식으로 구하는 방법을 설명한다. 모든 추정방정식을 쌓으면 앞 단계에서 추정한 모수의 불확실성이 분산에 반영됨을 예를 통해 보여 준다. rStats.js의 `lmWeightit`, `glmWeightit`, `coxphWeightit`에서 `vcov: \"asympt\"`의 방법론적 출처이다.",
+    "pt-BR": "Este artigo explica como obter, pela fórmula sanduíche, a variância assintótica de estimadores definidos como soluções de equações de estimação (M-estimadores). Mostra com exemplos que empilhar todas as equações de estimação incorpora à variância a incerteza dos parâmetros estimados em uma etapa anterior. É uma fonte metodológica de `vcov: \"asympt\"` em `lmWeightit`, `glmWeightit` e `coxphWeightit` do rStats.js.",
+    "zh-Hans": "本文说明如何用三明治公式求出由估计方程的解所定义的估计量（M 估计量）的渐近方差，并通过例子表明：把所有估计方程叠加起来，就能把先前步骤中所估计参数的不确定性纳入方差。它是 rStats.js 中 `lmWeightit`, `glmWeightit` 和 `coxphWeightit` 的 `vcov: \"asympt\"` 的方法学来源。"
    }
   },
   "steiger_fouladi1997": {
