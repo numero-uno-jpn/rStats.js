@@ -88,7 +88,7 @@
 "arima:options.init:label":{"text":"起始值","en":"52fbda53948f","source":"machine"},
 "arima:options.kappa:help":{"text":"差分模型中预样本值的先验方差倍数。默认为 1e6。","en":"2293cc5fc3d4","source":"machine"},
 "arima:options.kappa:label":{"text":"先验方差倍数","en":"c78a374558a9","source":"machine"},
-"arima:options.method:help":{"text":"\"CSS-ML\"（默认）、\"ML\" 或 \"CSS\"。","en":"d6055079359f","source":"machine"},
+"arima:options.method:help":{"text":"\"CSS-ML\"（默认）、\"ML\" 或 \"CSS\"。当 CSS 估计值不平稳时（R 会报错 \"non-stationary AR part from CSS\"），\"CSS-ML\" 从平稳区域内的点开始 ML。","en":"e8d987c5eed8","source":"machine"},
 "arima:options.method:label":{"text":"估计方法","en":"8f99b15cf218","source":"machine"},
 "arima:options.method=\"CSS\":help":{"text":"仅使用条件平方和。","en":"7bfdd867a36c","source":"machine"},
 "arima:options.method=\"CSS-ML\":help":{"text":"先用 CSS 确定初始值，再进行极大似然估计。","en":"45adeb22a121","source":"machine"},

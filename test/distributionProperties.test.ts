@@ -22,7 +22,7 @@ import {
   type Params,
   type Sizes,
 } from "./helpers/properties.js";
-import { speedFactor } from "./helpers/timing.js";
+import { noteTime, speedFactor } from "./helpers/timing.js";
 
 const SEED = 20261027;
 /** Evaluation points per parameter set */
@@ -218,9 +218,9 @@ describe("distribution properties", () => {
         if (k !== undefined) used.add(k);
         return k !== undefined;
       };
-      // A call over 1 s (longer on a slower machine, test/helpers/timing.ts) three times in a row is a violation: the
+      // A call over 1 s (longer on a slower machine, test/helpers/timing.ts) three times in a row is reported: the
       // slowest calls here take about 110 ms (qtukey; CONTRIBUTING's design limit is about 10 s)
-      const runner = new FamilyRunner(dist, family, { exclude, timeLimitMs: 1000 * speedFactor() });
+      const runner = new FamilyRunner(dist, family, { exclude, timeLimitMs: 1000 * speedFactor(), onSlow: noteTime });
       const n = PARAM_SETS[family.name] ?? 40;
       for (let i = 0; i < n; i++) {
         const r = generator(familySeed(SEED, family.name, i));

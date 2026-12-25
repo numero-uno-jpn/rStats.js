@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":{"text":"变量","en":"e57e99872603","source":"machine"},
 "predictionBandData:fit:help":{"text":"用于计算拟合线及其区间的已拟合线性模型。","en":"ed27bd0b8aff","source":"machine"},
 "predictionBandData:fit:label":{"text":"拟合模型","en":"82c7ff560076","source":"machine"},
-"predictionBandData:newdata:help":{"text":"用于计算拟合值及区间的新预测变量值。","en":"459263ef18f0","source":"machine"},
+"predictionBandData:newdata:help":{"text":"用于计算拟合值及区间的新预测变量值：数值或行；用公式拟合时也可以是按名称给出的列。","en":"e8ecf3363b87","source":"machine"},
 "predictionBandData:newdata:label":{"text":"新预测变量取值","en":"fd9ad4023e16","source":"machine"},
 "predictionBandData:options.level:help":{"text":"两种区间的置信水平。默认 `0.95`。","en":"62ae2ef85b4f","source":"machine"},
 "predictionBandData:options.level:label":{"text":"置信水平","en":"679326f4a3dc","source":"machine"},

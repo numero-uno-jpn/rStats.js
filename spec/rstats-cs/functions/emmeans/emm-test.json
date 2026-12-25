@@ -294,7 +294,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "description": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
+                "description": "An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or \"sidak\". Confidence\nintervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -749,7 +749,7 @@
         "widget": "text-input",
         "order": 13,
         "label": "Cross-group adjustment",
-        "help": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
+        "help": "An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or \"sidak\". Confidence\nintervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

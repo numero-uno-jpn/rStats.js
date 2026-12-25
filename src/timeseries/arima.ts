@@ -70,7 +70,7 @@ export interface ArimaOptions {
   fixed?: readonly number[];
   /** Starting values (NaN filled by defaults). */
   init?: readonly number[];
-  /** "CSS-ML" (default), "ML" or "CSS". */
+  /** "CSS-ML" (default), "ML" or "CSS". Where the CSS estimates are not stationary (R's error "non-stationary AR part from CSS"), "CSS-ML" starts ML from points inside. */
   method?: "CSS-ML" | "ML" | "CSS";
   /** Initial observations ignored by CSS (at least the AR lags). */
   nCond?: number;
@@ -424,11 +424,12 @@ interface FilterResult { ssq: number; sumlog: number; nu: number; resid: number[
  * Kalman filter of y (NaN missing) for the model; prediction variances in units of sigma2. `diffuse` holds the
  * observations that determine the past levels, which are no part of the likelihood; without it these are the ones whose
  * prediction variance is 1e4 or more. `beside` are series filtered with the same gains (their values count where y is
- * observed).
+ * observed). `wide`: from a wide prior for the ARMA block in place of its stationary covariance.
  */
-function kalman(y: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], kappa: number, light = false, diffuse?: ReadonlySet<number>, beside?: readonly (readonly number[])[]): FilterResult {
+function kalman(y: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], kappa: number, light = false, diffuse?: ReadonlySet<number>, beside?: readonly (readonly number[])[], wide = false): FilterResult {
   const p = phi.length, q = theta.length; const r = Math.max(p, q + 1); const nd = delta.length; const rd = r + nd;
-  const P0 = stationaryCovariance(phi, theta, r);
+  const spread = 1e6 * theta.reduce((s, v) => s + v * v, 1);
+  const P0 = wide ? Array.from({ length: r }, (_, i) => Array.from({ length: r }, (_, j) => (i === j ? spread : 0))) : stationaryCovariance(phi, theta, r);
   const ph = new Float64Array(r); for (let i = 0; i < p; i++) ph[i] = phi[i]!;
   const dl = Float64Array.from(delta);
   let a = new Float64Array(rd);
@@ -508,6 +509,11 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
   }
   void M;
   if (light) return { ssq, sumlog, nu, resid, a: [], P: [], counted, ...(innovations && { innovations }) };
+  // An AR part that is not stationary (CSS does not exclude it) has no stationary covariance to start from: what comes out
+  // of its equations can overflow or be no covariance, and the state, the forecasts or their standard errors were NaN
+  // (1.49.3). Where that shows in the final state the filter runs again from a wide prior, which the observations outweigh
+  const unusable = (v: number, i: number): boolean => !Number.isFinite(v) || !(P[i * rd + i]! > -1e-6);
+  if (!wide && p > 0 && a.some(unusable) && arToPacf(phi).some(Number.isNaN)) return kalman(y, phi, theta, delta, kappa, light, diffuse, beside, true);
   const Pout: number[][] = []; for (let i = 0; i < rd; i++) Pout.push(Array.from(P.subarray(i * rd, (i + 1) * rd)));
   return { ssq, sumlog, nu, resid, a: Array.from(a), P: Pout, counted };
 }
@@ -770,10 +776,10 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   // the fit of x / c for a power of two c (exact), mapped back (log 104). Not at ordinary scales, where the fit is
   // R's: the kappa prior is absolute (the fits at 1e+-150 equal the unit-scale fit to 1e-7, as R's).
   const c = powerOfTwoScale(x);
-  if (Math.abs(Math.log2(c)) <= 200) return reported("arima", arimaFit(x, options));
+  if (Math.abs(Math.log2(c)) <= 200) return reported("arima", arimaHighest(x, options));
   const narma0 = (options.order?.[0] ?? 0) + (options.order?.[2] ?? 0) + (() => { const { P, Q } = normalizeSeasonal(options); return P + Q; })();
   const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / c : u));
-  const fs = arimaFit(x.map((v) => v / c), { ...options,
+  const fs = arimaHighest(x.map((v) => v / c), { ...options,
     ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) });
   return reported("arima", unscaleArima(fs, c, x));
 }
@@ -839,7 +845,23 @@ const UNIT_ROOT = 1 + 1e-4;
 /** An AR root of a modulus below this is taken as an end of the search beside a unit root: other points are tried */
 const NEAR_UNIT_ROOT = 1.005;
 
-function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
+/**
+ * `arimaFit`; where the estimates by CSS are not stationary and were moved inside for the start of ML, the fit of method
+ * "ML" (from its own starting values) too, and of the two the one with the higher likelihood (1.49.3).
+ */
+function arimaHighest(x: number[], options: ArimaOptions): ArimaResult {
+  const start = { moved: false };
+  let fit: ArimaResult | undefined, failure: unknown;
+  try { fit = arimaFit(x, options, start); } catch (e) { if (!start.moved) throw e; failure = e; }
+  if (!start.moved) return fit!;
+  let own: ArimaResult | undefined;
+  try { own = arimaFit(x, { ...options, method: "ML" }); } catch { /* the fit from the moved start */ }
+  if (own && !(fit && fit.loglik >= own.loglik - 1e-6)) return { ...own, method: "CSS-ML" };
+  if (!fit) throw failure;
+  return fit;
+}
+
+function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: boolean } = { moved: false }): ArimaResult {
   const n = x.length;
   const [p, d, q] = (options.order ?? [0, 0, 0]) as [number, number, number];
   const { P, D, Q, s } = normalizeSeasonal(options);
@@ -1101,14 +1123,29 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     return { par: cur, code, curved };
   };
 
+  // The smallest modulus of the roots of the two AR polynomials; 1 is the edge of stationarity
+  const arModulus = (c: readonly number[]): number => { const { ar, sar } = split(c); return Math.min(minRootModulus(ar.map((v) => -v)), minRootModulus(sar.map((v) => -v))); };
+  /** `c` with its free AR coefficients changed so that the roots of their polynomials have a modulus of `modulus` or more */
+  const inside = (c: readonly number[], modulus: number): number[] => {
+    const { ar, sar } = split(c), out = c.slice();
+    for (const [at, block] of [[0, ar], [p + q, sar]] as const) {
+      const by = Math.min(1, minRootModulus(block.map((v) => -v)) / modulus);
+      block.forEach((v, i) => { if (mask[at + i]) out[at + i] = v * by ** (i + 1); });
+    }
+    return out;
+  };
   let coefNat = init.slice(); let code = 0;
   if (method === "CSS" || method === "CSS-ML") {
     const res = tightBfgs((u) => cssObjective(full(u)), freeOf(coefNat));
     coefNat = full(res.par); code = res.code;
     if (method === "CSS-ML") {
-      const { ar, sar } = split(coefNat);
-      if ((p > 0 && minRootModulus(ar.map((v) => -v)) <= 1) || (P > 0 && minRootModulus(sar.map((v) => -v)) <= 1))
-        throw new Error("non-stationary AR part from CSS");
+      // (a non-stationary AR part is moved inside for the start of ML, where R stops with an error or goes on by chance;
+      // 1.49.3. The coefficients held fixed cannot be moved)
+      if (arModulus(coefNat) <= 1) {
+        coefNat = inside(coefNat, 1.02);
+        cssStarting.moved = true;
+        if (arModulus(coefNat) <= 1) throw new Error("non-stationary AR part from CSS");
+      }
     }
   }
   // Whether the last search ended at a saddle point. An MA root on the unit circle, a common maximum, is none though the
@@ -1172,17 +1209,6 @@ function arimaFit(x: number[], options: ArimaOptions): ArimaResult {
     const { par } = unreported(() => optim(freeOf(toTransformed(from)), objective, { method: "BFGS", control: { reltol: 1e-7, maxit: 100 } }));
     const coef = toNatural(full(par));
     return { coef, loglik: loglikAt(coef) };
-  };
-  // The smallest modulus of the roots of the two AR polynomials; 1 is the edge of stationarity
-  const arModulus = (c: readonly number[]): number => { const { ar, sar } = split(c); return Math.min(minRootModulus(ar.map((v) => -v)), minRootModulus(sar.map((v) => -v))); };
-  /** `c` with its free AR coefficients changed so that the roots of their polynomials have a modulus of `modulus` or more */
-  const inside = (c: readonly number[], modulus: number): number[] => {
-    const { ar, sar } = split(c), out = c.slice();
-    for (const [at, block] of [[0, ar], [p + q, sar]] as const) {
-      const by = Math.min(1, minRootModulus(block.map((v) => -v)) / modulus);
-      block.forEach((v, i) => { if (mask[at + i]) out[at + i] = v * by ** (i + 1); });
-    }
-    return out;
   };
   /**
    * The highest of the maxima found from `starts`. The likelihood can have two, and on the way from a far start the search

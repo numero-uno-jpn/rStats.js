@@ -29,6 +29,9 @@ against R and are not a priority.
 
 ## Status
 
+1.49.3: faults found by comparing 42 functions or sets of functions with R on random data (`rlm`, `smoothSpline`, `survreg`, `nls`,
+`geeglm`, `coxZph` and others), and `timeROCCompare` with adjusted p-values about 1000 times faster (experiments/fuzz-nucbox-2026-12-25.ja.md).
+
 1.49.2: faults only: about 450 found by an independent review of the whole library and by searches across all functions, and
 wrong input that was accepted without a word now stops (experiments/fix1492/, experiments/review2/).
 

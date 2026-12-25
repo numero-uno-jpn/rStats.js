@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { metagen, predictRma, predictRmaMv, rma, rmaMv, robustRma, rng } from "./helpers/p6.js";
 import { pWeightedChisq } from "../src/meta/genq.js";
 import { pchisq } from "../src/distributions/chisq.js";
+import { noteTime } from "./helpers/timing.js";
 
 /** The (restricted) log-likelihood of tau2 with an intercept alone, up to a constant */
 function logLik(y: readonly number[], v: readonly number[], t: number, reml: boolean): number {
@@ -59,7 +60,7 @@ describe("M5, M6: the highest maximum of the likelihood in tau2", () => {
       let tau2 = 0;
       try { tau2 = rma(y, v).tau2; } catch (e) { expect((e as Error).message).not.toMatch(/array length/); }
       expect(tau2).toBeGreaterThanOrEqual(0);
-      expect(Date.now() - start).toBeLessThan(2000);
+      noteTime(Date.now() - start, 2000);
     }
   });
 

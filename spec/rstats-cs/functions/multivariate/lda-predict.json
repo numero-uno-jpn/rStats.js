@@ -78,10 +78,10 @@
               },
               {
                 "id": "newdata",
-                "type": "numeric-vector-or-rows",
+                "type": "typescript-type",
                 "required": false,
-                "tsType": "VectorOrMatrix",
-                "description": "New predictor rows; omitted to predict the observations used to fit the model.",
+                "tsType": "DataFrame | VectorOrMatrix",
+                "description": "New predictor rows, or (after a formula fit) columns by name as `{ x: [1, 6], y: [2, 6] }`; omitted to predict the observations used to fit the model.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -541,7 +541,7 @@
         "widget": "vector-or-matrix-input",
         "order": 3,
         "label": "New data",
-        "help": "New predictor rows; omitted to predict the observations used to fit the model.",
+        "help": "New predictor rows, or (after a formula fit) columns by name as `{ x: [1, 6], y: [2, 6] }`; omitted to predict the observations used to fit the model.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

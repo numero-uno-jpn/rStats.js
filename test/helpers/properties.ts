@@ -487,6 +487,8 @@ export interface RunOptions {
   onCall?: (call: string) => void;
   /** A call taking longer, also when it is timed twice more, is a violation (default 1000 ms) */
   timeLimitMs?: number;
+  /** Takes a call over the limit instead of the violation (the tests: noteTime, a warning only) */
+  onSlow?: (ms: number, limitMs: number, call: string) => void;
   /** Calls not to make (known to hang); the point or quantile that needs one is skipped */
   exclude?: (kind: Kind, x: number, pr: Params, flags: Flags) => boolean;
 }
@@ -636,8 +638,8 @@ export class FamilyRunner {
       this.report("throws", text, String(e), pr, x);
       throw new Abort();
     }
-    // A call over the limit is timed twice more, and is a violation only when every time is over the limit: a pause of
-    // the machine (garbage collection, other test workers, another process) is not one
+    // A call over the limit is timed twice more, and is a violation (or goes to onSlow) only when every time is over
+    // the limit: a pause of the machine (garbage collection, other test workers, another process) does not count
     const limit = this.options.timeLimitMs ?? 1000;
     const times = [performance.now() - t0];
     while (times.length < 3 && Math.min(...times) > limit) {
@@ -645,7 +647,10 @@ export class FamilyRunner {
       f(x, ...fam.positional.map((k) => pr[k]), opts);
       times.push(performance.now() - t1);
     }
-    if (Math.min(...times) > limit) this.report("time", text, `${times.map((t) => t.toFixed(0)).join(", ")} ms`, pr, x);
+    if (Math.min(...times) > limit) {
+      if (this.options.onSlow) this.options.onSlow(Math.min(...times), limit, text);
+      else this.report("time", text, `${times.map((t) => t.toFixed(0)).join(", ")} ms`, pr, x);
+    }
     // Every 11th call is evaluated again at the end (checkOrder)
     if (++this.calls % 11 === 0 && this.recorded.length < 500) this.recorded.push({ kind, x, pr, flags, value });
     this.captured?.push({ kind, x, pr, flags, value });

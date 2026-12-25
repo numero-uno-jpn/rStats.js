@@ -88,7 +88,7 @@
 "arima:options.init:label":{"text":"시작값","en":"52fbda53948f","source":"machine"},
 "arima:options.kappa:help":{"text":"차분 모형에서 표본 이전 값에 대한 사전 분산의 배수입니다. 기본값은 1e6입니다.","en":"2293cc5fc3d4","source":"machine"},
 "arima:options.kappa:label":{"text":"사전 분산 배수","en":"c78a374558a9","source":"machine"},
-"arima:options.method:help":{"text":"\"CSS-ML\"(기본값), \"ML\" 또는 \"CSS\"입니다.","en":"d6055079359f","source":"machine"},
+"arima:options.method:help":{"text":"\"CSS-ML\"(기본값), \"ML\" 또는 \"CSS\"입니다. CSS 추정값이 정상적이지 않으면(R에서는 오류 \"non-stationary AR part from CSS\") \"CSS-ML\"은 정상 영역 안쪽의 점에서 ML을 시작합니다.","en":"e8d987c5eed8","source":"machine"},
 "arima:options.method:label":{"text":"추정 방법","en":"8f99b15cf218","source":"machine"},
 "arima:options.method=\"CSS\":help":{"text":"조건부 제곱합만 사용합니다.","en":"7bfdd867a36c","source":"machine"},
 "arima:options.method=\"CSS-ML\":help":{"text":"CSS로 구한 시작값을 사용한 뒤 최대우도 추정을 합니다.","en":"45adeb22a121","source":"machine"},

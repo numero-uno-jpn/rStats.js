@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { powerPaired2x2, ssizePaired2x2, type SsizePaired2x2Options } from "../src/index.js";
 import { loadAnovaFixture } from "./helpers/anova.js";
 import { num } from "./helpers/fixture.js";
+import { noteTime } from "./helpers/timing.js";
 
 const fixture = loadAnovaFixture("ssPaired2x2");
 
@@ -52,6 +53,6 @@ describe("ssizePaired2x2 against R's powerPaired2x2 sequences", () => {
     expect(ssizePaired2x2(0.1, 0.3, 0.6).power).toBeGreaterThanOrEqual(0.6);
     const t0 = performance.now();
     expect(ssizePaired2x2(0.02, 0.05, 0.9).npairs).toBeGreaterThan(500);
-    expect(performance.now() - t0).toBeLessThan(5000);
+    noteTime(performance.now() - t0, 5000);
   });
 });

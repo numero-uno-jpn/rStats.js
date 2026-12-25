@@ -88,7 +88,7 @@
 "arima:options.init:label":{"text":"Valores iniciales","en":"52fbda53948f","source":"machine"},
 "arima:options.kappa:help":{"text":"Múltiplo de la varianza a priori de los valores previos a la muestra en un modelo diferenciado. Por defecto 1e6.","en":"2293cc5fc3d4","source":"machine"},
 "arima:options.kappa:label":{"text":"Múltiplo de la varianza a priori","en":"c78a374558a9","source":"machine"},
-"arima:options.method:help":{"text":"\"CSS-ML\" (por defecto), \"ML\" o \"CSS\".","en":"d6055079359f","source":"machine"},
+"arima:options.method:help":{"text":"\"CSS-ML\" (por defecto), \"ML\" o \"CSS\". Si las estimaciones CSS no son estacionarias (en R, el error \"non-stationary AR part from CSS\"), \"CSS-ML\" inicia ML desde puntos dentro de la región estacionaria.","en":"e8d987c5eed8","source":"machine"},
 "arima:options.method:label":{"text":"Método de estimación","en":"8f99b15cf218","source":"machine"},
 "arima:options.method=\"CSS\":help":{"text":"Solo suma de cuadrados condicional.","en":"7bfdd867a36c","source":"machine"},
 "arima:options.method=\"CSS-ML\":help":{"text":"Valores iniciales de CSS y, después, máxima verosimilitud.","en":"45adeb22a121","source":"machine"},

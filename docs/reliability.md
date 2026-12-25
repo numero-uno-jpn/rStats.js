@@ -41,9 +41,8 @@ the whole suite with coverage (both 2026-12-24).
 
 ## Random comparison with R
 
-[rstats-fuzz](https://github.com/numero-uno-jpn/rstats-fuzz) (public, with what it needs to be run again) gives the same
-random data and options to rStats.js and to R and compares the results (differential testing). It puts in more often than real data do what
-faults were found with: values far from 0, very large and small units, ties, outliers, missing values, small and unequal
+The same random data and options are given to rStats.js and to R, and the results are compared (differential testing).
+The data have more often than real data do what faults were found with: values far from 0, very large and small units, ties, outliers, missing values, small and unequal
 groups. For 1.49.2, 20 functions or sets of functions were run with 5,000 data sets each (2026-12-24).
 
 | | |
@@ -68,7 +67,7 @@ generated data, not of real use; and the other functions are compared on designe
 
 ## Known weak points
 
-Found and not repaired as of 1.49.2. The limits on size and time are in [performance](performance.md#limits).
+Found and not repaired as of 1.49.3. The limits on size and time are in [performance](performance.md#limits).
 
 - **A lower maximum of the likelihood.** `arima` with several AR and MA terms: in about 20 of 3,800 random fits by maximum
   likelihood R's log-likelihood is higher, by 0.005 to 1.8 (R's is the lower one in about 570). `lmer` with two
@@ -81,6 +80,9 @@ Found and not repaired as of 1.49.2. The limits on size and time are in [perform
   that a predictor separates completely (up to a minute, and some limits are NaN with a warning), `nlsConfint` of a
   curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
   54 s), `rmaMv` with a spatial structure on 300 places (about 14 s).
+- **An error where R gives a result.** `rqSummary` with `se: "rank"` in a few random sets of extreme data.
+- **Smoothing near interpolation.** `smoothSpline` where the curve goes almost through every point: the GCV loses its digits, so
+  that another amount of smoothing than the best may be chosen, without a warning (R's too).
 - **Numbers near the ends of the double range** (about 1e±300): some functions give NaN, 0 or Infinity
   ([D1405](differences-from-r.md)).
 
@@ -229,14 +231,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 703 |
+| design choice | 706 |
 | R fails | 417 |
 | R inaccurate | 255 |
-| R bug | 183 |
+| R bug | 184 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1700 |
+| **total** | 1704 |
 <!-- /reliability:differences -->
 
 ## Wrong results found in released versions
@@ -248,13 +250,13 @@ project's own reviews and checks for the most part, and all repaired in the vers
 <!-- reliability:wrong-summary -->
 | Kind | Ordinary data and usage | Special conditions only | All |
 |---|---:|---:|---:|
-| formula or procedure | 35 | 48 | 83 |
+| formula or procedure | 36 | 48 | 84 |
 | argument or setting lost or mixed up | 43 | 43 | 86 |
 | missing values, weight 0 | 27 | 20 | 47 |
-| lost digits, rounding | 31 | 38 | 69 |
-| stopped at a worse solution | 12 | 15 | 27 |
-| extreme or degenerate data | 2 | 64 | 66 |
-| **all** | 150 | 228 | 378 |
+| lost digits, rounding | 32 | 38 | 70 |
+| stopped at a worse solution | 13 | 15 | 28 |
+| extreme or degenerate data | 2 | 66 | 68 |
+| **all** | 153 | 230 | 383 |
 <!-- /reliability:wrong-summary -->
 
 The number shows how closely the versions were examined, not how often a user meets a fault: most were found by reviews
@@ -329,6 +331,7 @@ weights, offsets, or a documented option.
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `rlm` | a group of one row | stopped at a worse solution | stopped far from the solution without a warning (1.767 for 1.811) | 1.49.3 | RV456 |
 | `multinomSummary` | counts given as weights | missing values, weight 0 | wrong pseudo-R² | 1.49.2 | RV445 |
 | `clmm` | slopes or squares of a covariate far from 0 | lost digits, rounding | standard errors of NaN or about 1/50 | 1.49.2 | RV311 |
 | `clmConfint` | scale models, covariates far from 0, small samples | stopped at a worse solution | wrong limits (2.61 for 5.95) | 1.49.2 | RV310 |
@@ -377,6 +380,7 @@ weights, offsets, or a documented option.
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `emmeans` | `weights: "cells"`, a combination without data, nothing averaged over | formula or procedure | the mean was NaN | 1.49.3 | RV462 |
 | `emmeans` | a covariate far from 0 (such as a year) | lost digits, rounding | NaN, or errors of up to 25 % | 1.49.2 | RV322 |
 | `emmeans` | Tukey's adjustment over several families (`by: null`) | formula or procedure | the size of one family was used | 1.49.2 | RV321 |
 | `emmeans` | the `offset` option of `clm`, `clmm`, `polr` | argument or setting lost or mixed up | its sign was reversed, or it was ignored | 1.49.2 | RV320 |
@@ -478,6 +482,7 @@ weights, offsets, or a documented option.
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `smoothSpline` | some numbers of distinct x (58, 64, 117, ...) | lost digits, rounding | the last knot was misplaced: df 11.21 for 10.55 | 1.49.3 | RV455 |
 | `loess`, `predictLoess`, `anovaLoess` | weighted fits | argument or setting lost or mixed up | standard errors and F did not agree with the weights (R too) | 1.49.2 | RV413 |
 | `loess` | nearly equal x; many rows at one x | lost digits, rounding | fits far off (127.85 for 33.1) (R too) | 1.49.2 | RV412 |
 
@@ -659,6 +664,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `coxphResiduals`, `coxZph` | a coefficient that goes to infinity (a group of one subject who dies first) | extreme or degenerate data | residuals and tests as if it were 0 | 1.49.3 | RV458 |
 | `clogit` | `"exact"`, separated data with products of a year | lost digits, rounding | Wald tests of NaN or wrong | 1.49.2 | RV449 |
 | `survfit` | the mean of a curve with the robust variance | formula or procedure | its standard error was not robust (R too) | 1.49.2 | RV342 |
 | `tmerge` | `""` in a numeric column | missing values, weight 0 | read as 0 | 1.49.2 | RV341 |
@@ -731,6 +737,7 @@ These need extreme values (such as 1e200), very small or degenerate data, or a r
 
 | Function | When | Kind | What happened | Fixed in | Id |
 |---|---|---|---|---|---|
+| `predictArima` | `method: "CSS"` with a fitted AR part that is not stationary | extreme or degenerate data | forecasts and standard errors NaN | 1.49.3 | RV466 |
 | `terasvirtaTest`, `whiteTest` | `"F"`, about 20 values | formula or procedure | rejected 11 % at the 5 % level (R too) | 1.49.2 | RV402 |
 | `accuracy`, `dmTest` | missing values; a constant loss difference | missing values, weight 0 | wrong ACF1; p of 1e-143 | 1.49.2 | RV401 |
 | `arima` | CSS with missing values | missing values, weight 0 | usable differences were left out | 1.49.2 | RV397 |

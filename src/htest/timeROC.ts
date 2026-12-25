@@ -887,7 +887,10 @@ export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOption
  * @category Survival analysis
  */
 export interface TimeROCCompareOptions {
-  /** Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. */
+  /**
+   * Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With ten or more
+   * times this can take half a minute or longer.
+   */
   adjusted?: boolean;
 }
 
@@ -996,10 +999,13 @@ export function timeROCCompare(x: TimeROCResult, y: TimeROCResult, options: Time
  * to cancellation) by the first exceedance: Q = 2 Σ_i P(|Z_j| < b for j < i, Z_i >= b), a sum of positive terms (the
  * factor 2 by the symmetry Z → −Z). The i-th term is a probability of the leading i variables: pnorm for i = 1,
  * pbvnorm for i = 2, adaptive Gauss-Legendre over Z_3 >= b of the conditional bivariate probability (pbvnorm) for
- * i = 3, and Genz's separation of variables (Genz 1992) with a Richtmyer lattice for i >= 4 or a correlation within
- * 1e-9 of ±1 (a Richtmyer lattice periodized by the baker's transform, fixed shifts from a private generator: no use of
- * the user's random numbers; points doubled until two standard errors fall below 1e-6 of the term). Each term
- * keeps its relative accuracy, so small adjusted p-values do too.
+ * i = 3 (Genz's lattice when a correlation is within 1e-9 of ±1). For i >= 4 the variables are separated as in Genz
+ * (1992) but the last two are integrated in closed form, by the bivariate normal of their conditional distribution: what
+ * is left is a smooth function of i − 2 variables, for which a product Gauss-Legendre rule converges geometrically
+ * (measured in experiments/fix1493-mvn/). Where that rule would need too many
+ * points (many times, or correlations very near ±1), a Richtmyer lattice over the same function, up to a fixed number
+ * of points, where the error can reach about 1e-5 (fixed shifts from a private generator: no use of the user's random
+ * numbers).
  *
  * @internal
  */
@@ -1008,8 +1014,12 @@ export function pmaxAbsExceed(b: number, cor: readonly (readonly number[])[]): n
   if (Number.isNaN(b)) return NaN;
   if (b === Infinity) return 0;
   if (!(b > 0)) return 1;
+  // a time whose statistic is ± that of an earlier one adds nothing (its |Z| exceeds b with the other's)
+  const keep: number[] = [];
+  for (let i = 0; i < d; i++) if (!keep.some((j) => Math.abs(cor[i]![j]!) >= 1 - 1e-12)) keep.push(i);
+  const C = keep.length === d ? cor : keep.map((i) => keep.map((j) => cor[i]![j]!));
   let q = 0;
-  for (let i = 1; i <= d; i++) q += firstExceedance(b, cor, i);
+  for (let i = 1; i <= keep.length; i++) q += i <= 3 ? firstExceedance(b, C, i) : exceedanceTerm(b, C, i, q);
   return Math.min(1, 2 * q);
 }
 
@@ -1018,7 +1028,7 @@ export function pmvnormSymmetric(b: number, cor: readonly (readonly number[])[])
   return 1 - pmaxAbsExceed(b, cor);
 }
 
-/** P(|Z_j| < b for j < i, Z_i >= b) over the leading i variables. */
+/** P(|Z_j| < b for j < i, Z_i >= b) over the leading i <= 3 variables. */
 function firstExceedance(b: number, cor: readonly (readonly number[])[], i: number): number {
   if (i === 1) return pnorm1(-b, 0, 1, true, false);
   const r = (a: number, c: number) => Math.max(-1, Math.min(1, cor[a]![c]!));
@@ -1041,6 +1051,153 @@ function firstExceedance(b: number, cor: readonly (readonly number[])[], i: numb
   const lower = order.map((j) => (j === i - 1 ? b : -b));
   const upper = order.map((j) => (j === i - 1 ? Infinity : b));
   return genzLattice(lower, upper, order.map((a) => order.map((c) => cor[a]![c]!)));
+}
+
+/** Points a variable of the product rule, tried in turn. */
+const GL_ORDERS = [6, 8, 11, 15, 20, 28, 40, 56, 80, 112, 160, 224, 320, 448, 640, 900];
+/** The most points of a product rule. */
+const GL_MAX_POINTS = 2e6;
+/** The most doublings of the lattice's 1009 points (each with ten shifts). */
+const LATTICE_ROUNDS = 7;
+
+/**
+ * P(|Z_j| < b for j < i, Z_i >= b) over the leading i >= 4 variables, to about 1e-6 (1e-5 from eight variables, for
+ * speed) of `before` (the sum of the earlier terms) plus the term.
+ */
+function exceedanceTerm(b: number, cor: readonly (readonly number[])[], i: number, before: number): number {
+  // the exceedance first (see firstExceedance)
+  const order = [i - 1, ...Array.from({ length: i - 1 }, (_, j) => j)];
+  const C = order.map((a) => order.map((c) => cor[a]![c]!));
+  const L = choleskySemi(C);
+  const m = i - 2;
+  const lp = L[m]!;
+  const lq = L[m + 1]!;
+  const sp = lp[m]!;
+  const sq = Math.hypot(lq[m]!, lq[m + 1]!);
+  // a variable that the earlier ones determine: the general lattice, which has a case for it
+  if (!(sq > 1e-6) || L.some((row, k) => k <= m && !(row[k]! > 1e-6))) {
+    return genzLattice(order.map((j) => (j === i - 1 ? b : -b)), order.map((j) => (j === i - 1 ? Infinity : b)), C, LATTICE_ROUNDS);
+  }
+  const box = bivariateBox(Math.max(-1, Math.min(1, lq[m]! / sq)));
+  const y = new Array<number>(m).fill(0);
+  /** The probability of the last two variables' intervals given y. */
+  const last = () => {
+    let mp = 0;
+    let mq = 0;
+    for (let k = 0; k < m; k++) {
+      mp += lp[k]! * y[k]!;
+      mq += lq[k]! * y[k]!;
+    }
+    return box((-b - mp) / sp, (b - mp) / sp, (-b - mq) / sq, (b - mq) / sq);
+  };
+  // beyond 6 standard deviations (2e-9) nothing is left at this accuracy; of Z_i >= b, exp(-(z² − b²) / 2) < 2e-8
+  const far = 6;
+  const top = Math.sqrt(b * b + far * far);
+  const integrate = (j: number, x: readonly number[], w: readonly number[]): number => {
+    if (j === m) return last();
+    const row = L[j]!;
+    let mean = 0;
+    for (let k = 0; k < j; k++) mean += row[k]! * y[k]!;
+    const lo = j === 0 ? b : Math.max(-far, (-b - mean) / row[j]!);
+    const hi = j === 0 ? top : Math.min(far, (b - mean) / row[j]!);
+    if (!(lo < hi)) return 0;
+    const h = (hi - lo) / 2;
+    const c = (hi + lo) / 2;
+    let s = 0;
+    for (let k = 0; k < x.length; k++) {
+      const z = c + h * x[k]!;
+      y[j] = z;
+      s += w[k]! * Math.exp(-z * z / 2) * integrate(j + 1, x, w);
+    }
+    return s * h / Math.sqrt(2 * Math.PI);
+  };
+  const tol = m >= 6 ? 1e-5 : 1e-6;
+  if (GL_ORDERS[1]! ** m <= GL_MAX_POINTS) {
+    // the integrand changes over the smallest conditional standard deviation: rules too coarse to see it agree by chance
+    const narrowest = Math.min(sq, ...L.slice(0, m + 1).map((row, k) => row[k]!));
+    let prev = NaN;
+    for (const n of GL_ORDERS) {
+      if (n ** m > GL_MAX_POINTS) break;
+      const { x, w } = legendreRule(n);
+      const v = integrate(0, x, w);
+      // the error falls geometrically: the finer of two rules that differ by 10 tol is right to tol or better
+      if (n * narrowest >= 2.5 && Math.abs(v - prev) <= 10 * tol * (before + v)) return v;
+      prev = v;
+    }
+  }
+  return richtmyer(m, (u) => {
+    let f = 1;
+    for (let j = 0; j < m; j++) {
+      const row = L[j]!;
+      let mean = 0;
+      for (let k = 0; k < j; k++) mean += row[k]! * y[k]!;
+      const draw = truncatedDraw(((j === 0 ? b : -b) - mean) / row[j]!, j === 0 ? Infinity : (b - mean) / row[j]!, u[j]!);
+      f *= draw.width;
+      if (!(f > 0)) return 0;
+      y[j] = draw.value;
+    }
+    return f * last();
+  }, LATTICE_ROUNDS, tol, before);
+}
+
+/**
+ * P(a1 < X < b1, a2 < Y < b2) for a standard bivariate normal pair of one correlation, as pbvnorm, with the parts that
+ * depend on the correlation alone computed once.
+ */
+function bivariateBox(rho: number): (a1: number, b1: number, a2: number, b2: number) => number {
+  if (Math.abs(rho) >= 0.925) return (a1, b1, a2, b2) => pbvnorm([a1, a2], [b1, b2], rho);
+  // Sheppard's integral over the angle, by the rule sizes of pbvnorm
+  const { x, w } = legendreRule(Math.abs(rho) < 0.3 ? 6 : Math.abs(rho) < 0.75 ? 12 : 20);
+  const asr = Math.asin(rho);
+  const sn = x.map((v) => Math.sin((asr * (1 + v)) / 2));
+  const inv = sn.map((v) => 1 / (1 - v * v));
+  const wt = w.map((v) => (v * asr) / (4 * Math.PI));
+  return (a1, b1, a2, b2) => {
+    const pp = (a1 * a1 + a2 * a2) / 2;
+    const pq = (a1 * a1 + b2 * b2) / 2;
+    const qp = (b1 * b1 + a2 * a2) / 2;
+    const qq = (b1 * b1 + b2 * b2) / 2;
+    let s = 0;
+    for (let k = 0; k < sn.length; k++) {
+      const t = sn[k]!;
+      const c = inv[k]!;
+      s += wt[k]! * (Math.exp((t * a1 * a2 - pp) * c) - Math.exp((t * a1 * b2 - pq) * c)
+        - Math.exp((t * b1 * a2 - qp) * c) + Math.exp((t * b1 * b2 - qq) * c));
+    }
+    return Math.max(0, s + intervalProb(a1, b1) * intervalProb(a2, b2));
+  };
+}
+
+/** P(a < Z < c), from the tail that the interval lies in. */
+function intervalProb(a: number, c: number): number {
+  return a > 0 ? pnorm1(a, 0, 1, false, false) - pnorm1(c, 0, 1, false, false) : pnorm1(c, 0, 1, true, false) - pnorm1(a, 0, 1, true, false);
+}
+
+const legendreRules = new Map<number, { x: number[]; w: number[] }>();
+/** The n Gauss-Legendre nodes and weights on [-1, 1] (Newton's method on the three-term recurrence). */
+function legendreRule(n: number): { x: number[]; w: number[] } {
+  const known = legendreRules.get(n);
+  if (known) return known;
+  const x: number[] = [];
+  const w: number[] = [];
+  for (let i = 0; i < n; i++) {
+    let z = Math.cos((Math.PI * (i + 0.75)) / (n + 0.5));
+    let dp = 0;
+    for (let it = 0; it < 100; it++) {
+      let p0 = 1;
+      let p1 = z;
+      for (let k = 2; k <= n; k++) [p0, p1] = [p1, ((2 * k - 1) * z * p1 - (k - 1) * p0) / k];
+      dp = (n * (z * p1 - p0)) / (z * z - 1);
+      const dz = p1 / dp;
+      z -= dz;
+      if (Math.abs(dz) <= 1e-15) break;
+    }
+    x.push(z);
+    w.push(2 / ((1 - z * z) * dp * dp));
+  }
+  const rule = { x, w };
+  legendreRules.set(n, rule);
+  return rule;
 }
 
 /** Ten-point Gauss-Legendre nodes and weights on [-1, 1]. */
@@ -1078,36 +1235,11 @@ function adaptiveGL(f: (x: number) => number, a: number, c: number): number {
 
 /**
  * P(lower < Z < upper), Z ~ N(0, cor), by Genz's separation of variables with a Richtmyer lattice (see
- * {@link pmaxAbsExceed}); relative accuracy about 1e-6.
+ * {@link pmaxAbsExceed}); relative accuracy about 1e-6, or what `rounds` doublings of the points give.
  */
-function genzLattice(lower: readonly number[], upper: readonly number[], cor: readonly (readonly number[])[]): number {
+function genzLattice(lower: readonly number[], upper: readonly number[], cor: readonly (readonly number[])[], rounds = 10): number {
   const d = cor.length;
-  // Cholesky (positive semidefinite: a zero pivot makes that variable a combination of the earlier ones)
-  const L = Array.from({ length: d }, () => new Array<number>(d).fill(0));
-  for (let i = 0; i < d; i++) {
-    for (let j = 0; j <= i; j++) {
-      let s = cor[i]![j]!;
-      for (let k = 0; k < j; k++) s -= L[i]![k]! * L[j]![k]!;
-      if (i === j) L[i]![i] = s > 1e-12 ? Math.sqrt(s) : 0;
-      else L[i]![j] = L[j]![j]! > 0 ? s / L[j]![j]! : 0;
-    }
-  }
-  const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
-  const gen = Array.from({ length: Math.max(1, d - 1) }, (_, j) => {
-    const s = Math.sqrt(primes[j % primes.length]! + 100 * Math.floor(j / primes.length));
-    return s - Math.floor(s);
-  });
-  let seed = 0x2545f491;
-  const rand = () => {
-    seed ^= seed << 13;
-    seed ^= seed >>> 17;
-    seed ^= seed << 5;
-    return (seed >>> 0) / 4294967296;
-  };
-  // Each interval's width from the tail it lies in (the upper tail where both bounds are above the conditional mean), so
-  // that a tiny probability such as Z >= b keeps its relative accuracy; the draw inverts within the same tail.
-  const lowerTail = (x: number) => (x === -Infinity ? 0 : x === Infinity ? 1 : pnorm1(x, 0, 1, true, false));
-  const upperTail = (x: number) => (x === -Infinity ? 1 : x === Infinity ? 0 : pnorm1(x, 0, 1, false, false));
+  const L = choleskySemi(cor);
   const y = new Array<number>(d);
   const point = (w: readonly number[]) => {
     let f = 1;
@@ -1122,30 +1254,71 @@ function genzLattice(lower: readonly number[], upper: readonly number[], cor: re
       }
       const a = (lower[i]! - s) / l;
       const c = (upper[i]! - s) / l;
-      const upperSide = a > 0;
-      const ta = upperSide ? upperTail(a) : lowerTail(a);
-      const tc = upperSide ? upperTail(c) : lowerTail(c);
-      const width = upperSide ? ta - tc : tc - ta;
+      const { width, value } = truncatedDraw(a, c, w[i] ?? 0);
       f *= width;
       if (!(f > 0)) return 0;
-      if (i < d - 1) {
-        const u = Math.max(upperSide ? ta - w[i]! * width : ta + w[i]! * width, 1e-300);
-        y[i] = upperSide ? -qnorm1(u, 0, 1, true, false) : qnorm1(Math.min(u, 1 - 1e-16), 0, 1, true, false);
-      }
+      y[i] = value;
     }
     return f;
+  };
+  return richtmyer(Math.max(1, d - 1), point, rounds);
+}
+
+/** The Cholesky factor of a positive semidefinite matrix: a zero pivot makes that variable a combination of the earlier ones. */
+function choleskySemi(cor: readonly (readonly number[])[]): number[][] {
+  const d = cor.length;
+  const L = Array.from({ length: d }, () => new Array<number>(d).fill(0));
+  for (let i = 0; i < d; i++) {
+    for (let j = 0; j <= i; j++) {
+      let s = cor[i]![j]!;
+      for (let k = 0; k < j; k++) s -= L[i]![k]! * L[j]![k]!;
+      if (i === j) L[i]![i] = s > 1e-12 ? Math.sqrt(s) : 0;
+      else L[i]![j] = L[j]![j]! > 0 ? s / L[j]![j]! : 0;
+    }
+  }
+  return L;
+}
+
+/** The probability of a < Z < c and the value at the fraction u of it. */
+function truncatedDraw(a: number, c: number, u: number): { width: number; value: number } {
+  // Each interval's width from the tail it lies in (the upper tail where both bounds are above the conditional mean), so
+  // that a tiny probability such as Z >= b keeps its relative accuracy; the draw inverts within the same tail.
+  const upperSide = a > 0;
+  const ta = pnorm1(a, 0, 1, !upperSide, false);
+  const tc = pnorm1(c, 0, 1, !upperSide, false);
+  const width = upperSide ? ta - tc : tc - ta;
+  const t = Math.max(upperSide ? ta - u * width : ta + u * width, 1e-300);
+  return { width, value: upperSide ? -qnorm1(t, 0, 1, true, false) : qnorm1(Math.min(t, 1 - 1e-16), 0, 1, true, false) };
+}
+
+/**
+ * The mean of `point` over the unit cube by a Richtmyer lattice, periodized by the baker's transform, with ten fixed
+ * shifts; the points are doubled until two standard errors fall below `tol` of `before` plus the mean.
+ */
+function richtmyer(dim: number, point: (w: readonly number[]) => number, rounds: number, tol = 1e-6, before = 0): number {
+  const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+  const gen = Array.from({ length: dim }, (_, j) => {
+    const s = Math.sqrt(primes[j % primes.length]! + 100 * Math.floor(j / primes.length));
+    return s - Math.floor(s);
+  });
+  let seed = 0x2545f491;
+  const rand = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return (seed >>> 0) / 4294967296;
   };
   const shifts = 10;
   let N = 1009;
   let est = NaN;
-  const w = new Array<number>(d - 1);
-  for (let round = 0; round < 10; round++) {
+  const w = new Array<number>(dim);
+  for (let round = 0; round < rounds; round++) {
     const vals: number[] = [];
     for (let s = 0; s < shifts; s++) {
       const shift = gen.map(() => rand());
       let acc = 0;
       for (let k = 1; k <= N; k++) {
-        for (let j = 0; j < d - 1; j++) {
+        for (let j = 0; j < dim; j++) {
           const x = (k * gen[j]! + shift[j]!) % 1;
           w[j] = Math.abs(2 * x - 1);
         }
@@ -1156,7 +1329,7 @@ function genzLattice(lower: readonly number[], upper: readonly number[], cor: re
     const m = vals.reduce((s, v) => s + v, 0) / shifts;
     const se = Math.sqrt(vals.reduce((s, v) => s + (v - m) ** 2, 0) / (shifts - 1) / shifts);
     est = m;
-    if (2 * se <= 1e-6 * m || m === 0) break;
+    if (2 * se <= tol * (before + m) || m === 0) break;
     N *= 2;
   }
   return est;

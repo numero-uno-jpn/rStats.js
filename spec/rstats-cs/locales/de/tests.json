@@ -4325,7 +4325,7 @@
 "timeROCAucDiff:x:label":{"text":"Erstes Time-ROC-Ergebnis","en":"090f847c12f8","source":"machine"},
 "timeROCAucDiff:y:help":{"text":"ein weiteres, zu denselben Personen und Zeitpunkten","en":"310fc5664f3c","source":"machine"},
 "timeROCAucDiff:y:label":{"text":"Zweites Time-ROC-Ergebnis","en":"67a077fdc74d","source":"machine"},
-"timeROCCompare:options.adjusted:help":{"text":"Zusätzlich die für die mehreren Zeitpunkte adjustierten p-Werte (das Maximum der korrelierten Statistiken). Standard: false.","en":"1c97aae3a998","source":"machine"},
+"timeROCCompare:options.adjusted:help":{"text":"Zusätzlich die für die mehreren Zeitpunkte adjustierten p-Werte (das Maximum der korrelierten Statistiken). Standard: false. Bei zehn oder mehr Zeitpunkten kann dies eine halbe Minute oder länger dauern.","en":"74a72bedd461","source":"machine"},
 "timeROCCompare:options.adjusted:label":{"text":"p-Werte für mehrere Zeitpunkte adjustieren","en":"140f5850c327","source":"machine"},
 "timeROCCompare:options:help":{"text":"`adjusted`","en":"de4becb11ffa","source":"machine"},
 "timeROCCompare:options:label":{"text":"Optionen","en":"d0db8b5e364b","source":"machine"},

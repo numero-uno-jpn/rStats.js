@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":{"text":"変数","en":"e57e99872603","source":"machine"},
 "predictionBandData:fit:help":{"text":"当てはめ直線とその区間の計算に使用する線形モデルの当てはめ結果です。","en":"ed27bd0b8aff","source":"machine"},
 "predictionBandData:fit:label":{"text":"当てはめモデル","en":"82c7ff560076","source":"machine"},
-"predictionBandData:newdata:help":{"text":"当てはめ値と区間を計算する新しい説明変数の値です。","en":"459263ef18f0","source":"machine"},
+"predictionBandData:newdata:help":{"text":"当てはめ値と区間を計算する新しい説明変数の値です。数値か行、式で当てはめた場合は列名付きの列も使えます。","en":"e8ecf3363b87","source":"machine"},
 "predictionBandData:newdata:label":{"text":"新しい説明変数の値","en":"fd9ad4023e16","source":"machine"},
 "predictionBandData:options.level:help":{"text":"両方の区間の信頼水準です。既定値は `0.95` です。","en":"62ae2ef85b4f","source":"machine"},
 "predictionBandData:options.level:label":{"text":"信頼水準","en":"679326f4a3dc","source":"machine"},

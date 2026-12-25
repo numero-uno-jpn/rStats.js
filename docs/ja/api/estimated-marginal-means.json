@@ -250,9 +250,9 @@
     "ja": "族ごとの `by` の変数です (null の場合は 1 つの族)。既定: グリッドのもの。"
   },
   "EmmSummaryOptions.crossAdjust#summary": {
-    "hash": "109817d06d4c",
-    "en": "An adjustment across `by` groups of equal size: one of pAdjust's methods or \"sidak\".",
-    "ja": "同じ大きさの `by` の群にまたがる調整です: pAdjust の方法のいずれか、または \"sidak\"。"
+    "hash": "a8ce0dfdcb37",
+    "en": "An adjustment of the p values across `by` groups of equal size: one of pAdjust's methods or \"sidak\". Confidence\nintervals do not change. No effect with one group, with groups of unequal sizes or on a joint test.",
+    "ja": "同じ大きさの `by` の群にまたがる p 値の調整です: pAdjust の方法のいずれか、または \"sidak\"。信頼区間は変わりません。群が 1 つのとき、群の大きさが違うとき、同時検定では効きません。"
   },
   "EmmSummaryOptions.delta#summary": {
     "hash": "90b9e5636bdd",

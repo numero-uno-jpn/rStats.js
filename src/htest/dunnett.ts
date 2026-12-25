@@ -57,28 +57,32 @@ function wholeLine(f: (x: number) => number, lower = -Infinity, checked = false)
  * true, w >= 0), integrated over Z_0.
  */
 function conditionalUpper(w: number, lambda: readonly number[], twoSided: boolean): number {
-  const sl = lambda.map(Math.sqrt);
-  const s = lambda.map((l) => Math.sqrt(1 - l));
+  // (comparisons with the same lambda, groups of one size, have the same factor: it is found once and counted)
+  const factors = [...new Set(lambda)].map((l) => ({ sl: Math.sqrt(l), s: Math.sqrt(1 - l), count: lambda.filter((v) => v === l).length }));
   const f = (z: number): number => {
+    const density = phi(z);
+    if (density === 0) return 0;
     // log of the conditional probability that no statistic exceeds c
     let logIn = 0;
-    for (let i = 0; i < sl.length; i++) {
-      const a = (sl[i]! * z + w) / s[i]!;
+    for (const { sl, s, count } of factors) {
+      const a = (sl * z + w) / s;
       if (!twoSided) {
-        logIn += logPhi(a);
+        logIn += count * logPhi(a);
         continue;
       }
-      const b = (sl[i]! * z - w) / s[i]!;
+      const b = (sl * z - w) / s;
       // probability outside (b, a): Phi(b) + (1 - Phi(a))
       const q = pnorm1(b, 0, 1, true, false) + pnorm1(a, 0, 1, false, false);
-      if (q < 0.5) logIn += Math.log1p(-q);
+      if (q < 0.5) logIn += count * Math.log1p(-q);
       // (b, a) is narrower than the rounding of the tail probabilities when w is tiny: their difference may come out
       // below 0 (it gave NaN, and a NaN p-value: glhtDunnett two-sided at t = 1.55); it is at least 0
-      else logIn += Math.log(Math.max(0, a + b < 0 ? pnorm1(a, 0, 1, true, false) - pnorm1(b, 0, 1, true, false) : pnorm1(b, 0, 1, false, false) - pnorm1(a, 0, 1, false, false)));
+      else logIn += count * Math.log(Math.max(0, a + b < 0 ? pnorm1(a, 0, 1, true, false) - pnorm1(b, 0, 1, true, false) : pnorm1(b, 0, 1, false, false) - pnorm1(a, 0, 1, false, false)));
     }
-    return phi(z) * -Math.expm1(logIn);
+    return density * -Math.expm1(logIn);
   };
-  return wholeLine(f);
+  // (two-sided, f(-z) = f(z): dqagi on the whole line adds the two at the nodes of the half line, so that twice the
+  // integral over the half line has the same nodes at half the evaluations; 1.49.3)
+  return twoSided ? 2 * wholeLine(f, 0) : wholeLine(f);
 }
 
 /**

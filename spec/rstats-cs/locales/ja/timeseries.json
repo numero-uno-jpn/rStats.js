@@ -88,7 +88,7 @@
 "arima:options.init:label":{"text":"初期値","en":"52fbda53948f","source":"machine"},
 "arima:options.kappa:help":{"text":"差分モデルにおける事前標本値の事前分散の倍率です。既定は 1e6 です。","en":"2293cc5fc3d4","source":"machine"},
 "arima:options.kappa:label":{"text":"事前分散の倍率","en":"c78a374558a9","source":"machine"},
-"arima:options.method:help":{"text":"\"CSS-ML\" (既定)、\"ML\" または \"CSS\" です。","en":"d6055079359f","source":"machine"},
+"arima:options.method:help":{"text":"\"CSS-ML\" (既定)、\"ML\" または \"CSS\" です。CSS の推定値が定常でないとき (R ではエラー \"non-stationary AR part from CSS\")、\"CSS-ML\" は定常な領域の内側の点から ML を始めます。","en":"e8d987c5eed8","source":"machine"},
 "arima:options.method:label":{"text":"推定方法","en":"8f99b15cf218","source":"machine"},
 "arima:options.method=\"CSS\":help":{"text":"条件付き平方和のみ","en":"7bfdd867a36c","source":"machine"},
 "arima:options.method=\"CSS-ML\":help":{"text":"CSS で開始し、その後に最尤法","en":"45adeb22a121","source":"machine"},

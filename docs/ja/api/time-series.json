@@ -225,9 +225,9 @@
     "ja": "差分モデルにおける事前標本値の事前分散の倍率です。既定は 1e6 です。"
   },
   "ArimaOptions.method#summary": {
-    "hash": "d6055079359f",
-    "en": "\"CSS-ML\" (default), \"ML\" or \"CSS\".",
-    "ja": "\"CSS-ML\" (既定)、\"ML\" または \"CSS\" です。"
+    "hash": "e8d987c5eed8",
+    "en": "\"CSS-ML\" (default), \"ML\" or \"CSS\". Where the CSS estimates are not stationary (R's error \"non-stationary AR part from CSS\"), \"CSS-ML\" starts ML from points inside.",
+    "ja": "\"CSS-ML\" (既定)、\"ML\" または \"CSS\" です。CSS の推定値が定常でないとき (R ではエラー \"non-stationary AR part from CSS\")、\"CSS-ML\" は定常な領域の内側の点から ML を始めます。"
   },
   "ArimaOptions.nCond#summary": {
     "hash": "b99321abfa37",

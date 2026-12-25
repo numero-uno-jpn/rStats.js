@@ -19,10 +19,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (183)
+- [Where R is in error](#r-bug) (184)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
-- [Deliberate differences](#design-choice) (703)
+- [Deliberate differences](#design-choice) (706)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -317,6 +317,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1659 | 1.49.2 | `predictHoltWinters` | `predictHoltWinters`, multiplicative intervals (1.49.2): the error of the step itself has the weight 1. R gives it alpha + gamma (1 − alpha), so that its interval one step ahead is too narrow (AirPassengers: half-width 19.75 where 1.96 standard deviations of the residuals are 21.79). | R: base R; error of R: suspected; reports: R090 |
 | D1660 | 1.49.2 | `ets` | `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast divides by the length less the parameters, so that sigma2 and the intervals shrink with the share of missing values. | R: forecast; error of R: suspected |
 | D1665 | 1.49.2 | The residual degrees of freedom of `terasvirtaTest` and `whiteTest` with type "F" | : n − 2 lag − 1 − df, those of the larger regression; tseries uses n − lag − df, with which a test at 5 % rejects 11 % for 20 values. | R: tseries; error of R: suspected; reports: R110 |
+| D1705 | 1.49.3 | `arima` with method "CSS", an MA part and missing values | R leaves out every observation after the first missing value (multiplying the later values by 5 does not change its estimates). rStats.js uses them all, the innovation at a missing value taken as 0. | error of R: suspected |
 
 <a id="r-bug-smoothing"></a>
 
@@ -1808,6 +1809,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1641 | 1.49.2 | `clm` with a numeric `nominal` covariate: "not all thresholds are increasing" | : rStats.js calls the fit invalid (code −3) where the thresholds are out of order at the value 0 and at a row of the data; R judges the value 0 only, so that z − 50 is invalid where z is a valid fit with the same likelihood. | reports: R116 |
 | D1642 | 1.49.2 | Where a profile jumps, levels off or has several maxima | (`clmConfint` with method profile, 1.49.2): a limit is the point where the likelihood ratio, with the other parameters at the highest maximum found, has the level. Where the profile passes the level by a jump (a slope of 0 with a scale model) the limit is the jump, where it levels off below the level the limit is infinite, and where it cannot be followed NaN, each with a warning. R puts a spline through the steps of its profile; it was not compared for these cases. |  |
 | D1649 | 1.49.2 | A factor level and a variable that give one column name | (level 2 of g beside a variable g2; `polr`, `clm`, `clmm`, `multinom`, `betareg`, `rlm`, `rq`, 1.49.2): the later coefficient is called g2.1, with a warning, as the results are objects by name; R keeps both under the name g2. | Mixed models; R: betareg |
+| D1706 | 1.49.3 | `rlm` with a coefficient whose rows all have robust weight 0 at the end | : an error that names the coefficient; MASS returns NA for it. Of a group of two far apart, where only one row can keep its weight, rStats.js may keep the other one than MASS; the other coefficients and the scale are the same. | R: MASS |
 
 <a id="design-choice-mixed-models"></a>
 
@@ -2016,6 +2018,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1632 | 1.49.2 | Rows of weight 0 and the means of a grid | (`emmeans`, `refGrid` and the functions on them, 1.49.2): the means at which a grid holds the covariates, the mean of an `offset` argument and the averages of `counterfactuals` (D1046) leave out the rows of weight 0, so that the result is that of the data without them; R's reference grid counts these rows. | R: emmeans |
 | D1633 | 1.49.2 | `offset` for ordinal models | (`refGrid`, `emmeans`, `emmipData` of `clm`, `clmm` and `polr`, 1.49.2): it takes the place of the model's offset o in eta = theta − x beta − o, in every mode but the probability modes (D1549), as `at` for the offset's variable does. In mode "linear.predictor" emmeans adds it to theta − x beta (2.34 where `at` gives −1.66); its mode "latent" stops. | Mixed models, Plot data, Regression; R: emmeans, ordinal |
 | D1634 | 1.49.2 | Tukey's adjustment over joined sets of comparisons | (`emmSummary`, `emmConfint` with `by: null`, 1.49.2): changed to "sidak" with a note where the family joins several sets of pairwise comparisons, as R. Where `by` is overridden but every family still lies within one set, rStats.js keeps "tukey"; R changes it there too. |  |
+| D1703 | 1.49.3 | An unknown `crossAdjust` | (`emmSummary`, `emmConfint`, `emmTest`; 1.49.3) is a RangeError, also where it adjusts nothing (intervals only, one group, a joint test). emmeans 2.0.4 takes it as no adjustment: with a message where p values would be adjusted, elsewhere without one. As in emmeans, `crossAdjust` changes p values only, never the confidence intervals. | R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -2144,6 +2147,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1630 | 1.49.2 | Forecast horizons | (`predictArima`, `predictAr`, `predictHoltWinters`, `kalmanForecast`, 1.49.2): a number of steps that is not a whole number (at least 1; at least 0 for `predictAr` and `kalmanForecast`) is an error. R's `predict` methods of `arima`, `ar` and `HoltWinters` stop for 0 and negative numbers and take 1.5 as 1. The functions of the forecast package, `tsCV` and the simulation counts drop a fraction, as R does. | R: forecast |
 | D1663 | 1.49.2 | Collinear regressors, and "CSS" with missing values | (`arima`, 1.49.2): regressors that are collinear (for "CSS", in the differences it uses) are an error that names them; R returns NaN or meaningless standard errors. In a seasonal AR part with method "CSS" every pair of values one season apart counts; R leaves out a pair if a value between the two is missing (sar1 1.17614 for 1.16837). | R: base R |
 | D1664 | 1.49.2 | `thetaf` of a seasonal series with values at or below 0 | : the seasonal adjustment is additive, with a warning; forecast divides by multiplicative factors, which can give forecasts of any size or a lower limit above the upper one. | R: forecast |
+| D1704 | 1.49.3 | `arima` where the CSS estimates are not stationary | : the default method "CSS-ML" starts the maximum likelihood search from points inside the stationary region (and from the start of method "ML") and returns the higher maximum. R stops with "non-stationary AR part from CSS", or its CSS search ends elsewhere. Of 169 random series where rStats.js used to stop with this error, 168 now have a likelihood as high as R's or higher. | R: base R |
 
 <a id="design-choice-smoothing"></a>
 

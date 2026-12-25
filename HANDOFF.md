@@ -5,14 +5,52 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.49.2 は公開の準備 (2026-12-24)
-- **先に読む: [briefs/debug/release-1.49.2.ja.md](briefs/debug/release-1.49.2.ja.md)** (決定、伝えること、残り)。
-- 直し・独立レビュー (重大 0)・決定 10 件・記録 (差異 D1632〜D1702、RV282〜RV454)・7 言語の訳・信頼性のページの作り直し・ICC と confintGlmer の後の 3 つの点検 (experiments/fix1492/R12/log.md の末尾) は済み。**正の木は `dev/fix-1.49.2-e` (worktree fix1492e)**、GitHub にも push 済み (04739f776 まで。その後は文書だけ)。
-- **CI は 04739f776 で全部緑** (run 51542647158: Node 22・24 とも 18,673 件、browser)。`gh workflow run ci.yml --ref <ブランチ> -f full=true` で流す (`full` を付けないと軽い試験だけ)。
-- 残り: ユーザーの公開の了承 → 公開用の 1 コミット (親 = origin/main 2e4a0c71e、CHANGELOG の日付を入れる) → main の CI → タグ → npm の承認 (ユーザー) → 公開後の確認。push・タグ・npm は毎回ユーザーに確認。
-- worktree fix1492・fix1492b・fix1492d・fix1492f と手元のブランチは公開の後に片づける (ユーザーに聞いてから)。
+## 今の状態: 1.49.3 (誤りの直し) を公開中、npm の承認待ち (2026-12-25)
 
-## 今の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
+**1.49.3 の作業ブランチは `dev/fix-1.49.3` (worktree `.claude/worktrees/uispec`)。この HANDOFF と照合の記録もここに移した (`dev/fix-1.49.2-e` にはもう書かない)。** ブランチを push して CI で全試験を流す (`gh workflow run ci.yml --ref dev/fix-1.49.3 -f full=true`)。まだ公開していない。npm の最新は rStats.js 1.49.2 と rstats-ui 0.6.1。
+
+入っているコミット (中身は CHANGELOG の 1.49.3):
+- `dcdd590b1` crossAdjust の説明と検査 (claude-code-work #20)
+- `02413fe4a` nlsConfint の NaN、`31f88881d` confintGlmer・confintLmer を速く (#21)
+- `6b97f61df` smoothSpline の右端の節点、emmeans の cells・flat、lda の共線 (照合で発見)
+- `39fa4bd06` crr、predictArima (照合で発見)
+- `d8094e935` Dunnett 系を速く (#22)、`f62907220` rmaGlmm の logDensity を速く正確に (#23)
+
+- `ed055207d` 仕分けで見つかった誤りの直し (rlm・coxph の残差と coxZph・geeglm・nls・survreg・arima の非定常・loess)、型宣言 (#24)、Windows の試験 (#25)、arima0Filter を速く (#26)
+- `2973a94d4` 配列をオプションの位置に渡したときのエラー (#27、`pageTest` も)、`model.fn` (#28)
+- `dda03f56b` timeROCCompare の説明文 (#29)。その後ユーザーの決定で計算も直した: 最後の 2 変数を閉じた形 + Gauss-Legendre (4 時点 25 秒 → 0.02 秒、10 時点 約 30 秒)。記録は experiments/fix1493-mvn/log.ja.md
+- `487f632a1` 速さの試験は警告だけにする (`dev/fix-1.49.2-e` から)
+
+乱数照合の仕分けは終わった (記録は下の experiments、直した後の数は次のとおり)。違いのあった例のうち rlm 187 件、survreg 28 件は全部、nls 659/680 件、arima 168/169 件が R と同じか上。geeglm は 12 件がまだエラー (完全分離など)、nls は 21 件がまだエラー。
+Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は手元で通っている。
+
+### 次にやること
+1. 1.49.3 の公開の残り (ユーザーの指示で 2026-12-25 に main への push とタグまで): npm の承認 (ユーザー) → 公開後の確認 (レジストリ、jsDelivr の入口と chunk、Pages、デモ) → 作業ブランチの先端をタグ `archive/fix-1.49.3` に。CI の全試験は e0ea2d2ea で全部緑 (run 51772427114、18,721 件)。
+2. 公開の後: nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験。ユーザーが 2026-12-25 に決めた名前) を CPU の 1/4 で流し続ける仕組みの設計を 1 枚の文書にまとめて見せる。道具作りと運転は、その確認の後。文書の「乱数照合」「R との照合」は次の版でこの名前にそろえる。
+3. 次の版へ回したもの: smoothSpline の GCV の桁落ち、smoothSpline の GCV の谷が 2 つあるときの選び方 (R の結果を見て決める)、rq の `se: "rank"` のエラー (34 件)、決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
+4. R への報告の候補 (送るのはユーザー): `arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
+
+### 照合の道具と記録
+- 記録: `experiments/fuzz-nucbox-2026-12-25.ja.md` (直したもの・rStats.js が正しかったもの・未調査)。
+- `nucbox-m3plus` (WSL2、つなぎ方は記憶の nucbox-linux-test-machine): 報告は `~/fuzz/night1/all/report.md` (前からの 20 種類) と `~/fuzz/night2/all/report.md` (新しい 22 種類)、同じ所に `state.json`。照合の道具は `~/repos/rstats-fuzz-more` (Mac では `~/repos/EMUYN/rstats-fuzz-more`、ブランチ `dev/more-functions`、未 push)。
+- `experiments/fuzz-nucbox-tools/`: `show.sh 'fn#seed' …` (1.49.2 で縮めた例を出す)、`bundle.sh <フォルダ>` (直した版を 1 つのファイル `fixed.mjs` に。`fuzz.mjs … --lib <絶対パス>` で使う)、`only.mjs` (違いのあった種だけを流し直す)。
+- 公開 repo の `rstats-fuzz` は 2026-12-25 にユーザーの指示で archive にした (もう使わない)。docs/reliability.md (英日) の紹介も削った。R との照合は nucbox で。
+- 直した版の再照合: `regress.mjs` (1.49.2 と新しい版で答えが変わった例だけ R で判定) と `pairs.mjs` (R の台本がない関数を 1.49.2 と比べる)。
+
+### 進め方 (ユーザーの指示)
+- **1 つずつ短いコマンドに分ける。** 長い heredoc や複数の調査を 1 つに詰めると、許可の判定で止められる。ファイルは Write・Edit で作る。
+- コードの変更・コミット・push・npm・Issue への書き込みは、その都度確認する。説明は短く、分かりやすく。
+
+## 前の状態: 1.49.2 を公開 (2026-12-24)
+**1.49.2 を 2026-12-24 に公開** (main 4d8d3ea3f、タグ v1.49.2、Release run 51578692655、npm 承認済み (staged dcac4f02))。誤り 454 件の直し (briefs/debug/release-1.49.2.ja.md)。
+公開後の確認: npm の latest 1.49.2、jsDelivr の入口 19 と 430 ファイルすべて 200、API 英日 v1.49.2、公開中のデモはエラー 0、「R と比べる」534 例すべて pass、npm から入れて動くこと。
+- **全試験は 1 回だけ (ユーザーの決定):** ブランチの CI (full=true) が通ったら、公開の 1 コミットの文に `CI-Passed: <40 桁の sha>` を入れて main に push し、CI を待たずにタグ。release.yml が src・spec・scripts・package*.json・tsconfig の一致を確かめて試験を省く。落ちたら落ちた試験だけを流す。
+- CI の試験を分けて同時に流すのはやらない (ユーザーの決定)。速さの試験は合否から外す (公開の後に着手)。
+- 後片づけ (2026-12-24): 作業の記録はタグ archive/fix-1.49.2、claude-code-work の Issue #12・#13・#17 は結果を書いて閉じた。worktree は fix1492e だけ残し、dup1491・fix1492・fix1492b・fix1492d・fix1492f は消した (ブランチは手元に残っている。消すときはユーザーに確認)。
+- 速さの試験は警告だけにした (test/helpers/timing.ts の noteTime、RSTATS_TIME_STRICT=1 で失敗にする)。この変更と HANDOFF は dev/fix-1.49.2-e にだけあり、**次の版と一緒に main へ**。
+- 次の候補: 決定 9 (重み 0 だけの群の clm など)、R への報告 (送るのはユーザー)、rstats-ui 0.5.1 (メタデータを 1.49.2 から)。
+
+## 前の状態: 1.49.1 を公開、1.49.2 (誤りの直し) を作業中 (2026-12-23、セッション 94)
 
 **1.49.1 を 2026-12-23 に公開** (main 2e4a0c71e、CI run 51207517082 緑、タグ v1.49.1、Release run 51214449605、npm 承認済み (staged a819068f))。
 速さだけの版で、結果は 1.49.0 と約 59 万件の比較でビット単位で同じ (Mac と Linux)。公開後の確認: npm の latest 1.49.1、jsDelivr の入口 19 と 409 ファイル

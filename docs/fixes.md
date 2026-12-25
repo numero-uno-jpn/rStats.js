@@ -14,6 +14,21 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV469 | `rlm` with `psi` "bisquare" or "hampel" stopped with "'x' is singular" where the weights of all the rows of a small group reached 0 on the way | medium | ? | 1.49.3 | comparison with R |
+| RV468 | An array in the place of the options (`regtest`, `rma`, `pageTest`), an unknown `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest` where no p value is adjusted across groups, and a `parametric` or `dropSquare` of `loess` that is no predictor were ignored without a message | low | ? | 1.49.3 | user |
+| RV467 | `emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit | low | ? | 1.49.3 | user |
+| RV466 | `predictArima` after `method: "CSS"`: the forecasts and their standard errors were NaN where the fitted AR part is not stationary | medium | ? | 1.49.3 | comparison with R |
+| RV465 | `crr`: an outlying covariate value of a subject in no risk set any more stopped the iterations short of the maximum, or gave the error "empty Fine-Gray risk set" | medium | ? | 1.49.3 | comparison with R |
+| RV464 | `nlsConfint`: a profile limit was NaN, with a warning, where the response is large beside its residuals | medium | ? | 1.49.3 | user |
+| RV463 | `lda`: nearly collinear variables stopped with "appear to be constant within groups" | medium | ? | 1.49.3 | comparison with R |
+| RV462 | `emmeans` with `weights: "cells"` or `"flat"`: the mean of a combination without data was NaN where nothing is averaged over and the model gives it | high | ? | 1.49.3 | comparison with R |
+| RV461 | `survreg`, `tobit`: some fits stopped far short of the maximum likelihood, with the warning "Ran out of iterations" | medium | ? | 1.49.3 | comparison with R |
+| RV460 | `nls`: with an outlier or other large residuals the fit ended in "number of iterations exceeded" though it was at the solution | medium | ? | 1.49.3 | comparison with R |
+| RV459 | `geeglm`: one outlying covariate value whose fitted probability or mean is almost 0 stopped the fit with "singular working information matrix" | medium | ? | 1.49.3 | comparison with R |
+| RV458 | `coxphResiduals` (martingale, deviance, Schoenfeld, partial) and `coxZph`: a coefficient that goes to infinity and is reported as NaN was taken as 0 | high | ? | 1.49.3 | comparison with R |
+| RV457 | `rlm`: with a group of one row some fits warned of no convergence after 1000 steps, at the solution | low | ? | 1.49.3 | comparison with R |
+| RV456 | `rlm`: with a group of one row, or a column fitted exactly, the iterations could stop at once, far from the solution, reported as converged | high | ? | 1.49.3 | comparison with R |
+| RV455 | `smoothSpline`: with some numbers of distinct x (58, 64, 117, 186, ...: 114 of those from 50 to 3200) the last knot was the second largest x, and the curve was wrong without a warning | high | ? | 1.49.3 | comparison with R |
 | RV454 | `mauchlyTest`: measurements whose differences are the same for every subject gave W and p from rounding noise (p = 0, NaN or 0.89 for the same data in other units; R does so too). | medium | ? | 1.49.2 | independent review |
 | RV453 | `confintGlmer` (profile, binomial and poisson): separated data, whose standard errors are about 1e7, gave NaN or a limit with 3 correct digits. | low | ? | 1.49.2 | independent review |
 | RV452 | `ICC`: ratings with missing values where no subject has two ratings (the coefficient depended on the unit, 0.65 to 1; psych stops too). | medium | ? | 1.49.2 | independent review |

@@ -88,7 +88,7 @@
 "arima:options.init:label":"Starting values",
 "arima:options.kappa:help":"Prior variance multiple of the presample values in a differenced model. Default 1e6.",
 "arima:options.kappa:label":"Prior variance multiple",
-"arima:options.method:help":"\"CSS-ML\" (default), \"ML\" or \"CSS\".",
+"arima:options.method:help":"\"CSS-ML\" (default), \"ML\" or \"CSS\". Where the CSS estimates are not stationary (R's error \"non-stationary AR part from CSS\"), \"CSS-ML\" starts ML from points inside.",
 "arima:options.method:label":"Estimation method",
 "arima:options.method=\"CSS\":help":"Conditional sum of squares only.",
 "arima:options.method=\"CSS-ML\":help":"CSS starting values, then maximum likelihood.",

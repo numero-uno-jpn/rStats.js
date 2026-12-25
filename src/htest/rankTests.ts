@@ -321,6 +321,8 @@ export function pageTest(
   } else {
     matrix = (y as readonly (readonly number[])[]).map((row) => Array.from(row));
     options = groupsOrOptions as PageTestOptions;
+    // (an array in the place of the options was ignored; 1.49.3)
+    if (Array.isArray(options) || ArrayBuffer.isView(options)) checkOptions(options, PAGE_TEST_KEYS, "pageTest");
   }
   if (options?.levels !== undefined && !Array.isArray(blocks) && !ArrayBuffer.isView(blocks)) throw new RangeError("pageTest: levels apply to the form (x, groups, blocks)");
   const n = matrix.length;

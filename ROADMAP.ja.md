@@ -29,6 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.49.3: 42 の関数 (関数の組を含む) を乱数のデータで R と照合して見つけた誤りの直し (`rlm`、`smoothSpline`、`survreg`、`nls`、
+`geeglm`、`coxZph` など) と、`timeROCCompare` の調整済み p 値の約 1000 倍の高速化 (experiments/fuzz-nucbox-2026-12-25.ja.md)。
+
 1.49.2: 誤りの直しだけ。全体の独立レビューと全関数の横断で見つかった約 450 件。黙って受け付けていた誤った入力はエラーにした
 (experiments/fix1492/、experiments/review2/)。
 

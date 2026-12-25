@@ -4325,7 +4325,7 @@
 "timeROCAucDiff:x:label":{"text":"第一个时间依赖 ROC 结果","en":"090f847c12f8","source":"machine"},
 "timeROCAucDiff:y:help":{"text":"另一个结果，基于相同的受试者和时间点。","en":"310fc5664f3c","source":"machine"},
 "timeROCAucDiff:y:label":{"text":"第二个时间依赖 ROC 结果","en":"67a077fdc74d","source":"machine"},
-"timeROCCompare:options.adjusted:help":{"text":"同时返回对多个时间点校正后的 p 值（相关统计量的最大值）。默认 false。","en":"1c97aae3a998","source":"machine"},
+"timeROCCompare:options.adjusted:help":{"text":"同时返回对多个时间点校正后的 p 值（相关统计量的最大值）。默认 false。时间点为十个或更多时，计算可能需要半分钟或更长时间。","en":"74a72bedd461","source":"machine"},
 "timeROCCompare:options.adjusted:label":{"text":"对多个时间点校正 p 值","en":"140f5850c327","source":"machine"},
 "timeROCCompare:options:help":{"text":"`adjusted`","en":"de4becb11ffa","source":"machine"},
 "timeROCCompare:options:label":{"text":"选项","en":"d0db8b5e364b","source":"machine"},

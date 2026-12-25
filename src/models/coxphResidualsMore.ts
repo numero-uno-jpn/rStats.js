@@ -41,7 +41,10 @@ export function coxphMoreRows(fit: CoxphResult, type: CoxphMoreType, weighted: b
   const basis = data.basis,
     X = basis?.x ?? data.sortedX,
     offset = basis === undefined ? data.sortedOffset : basis.offset;
-  const beta = basis?.beta ?? data.betaScaled.map((b, j) => (Number.isNaN(fit.coefficients[j]!) ? 0 : b));
+  // (a coefficient on its way to infinity, whose information vanished, is NaN in the result, but the log-likelihood and
+  // the linear predictors are those of its last value; it was 0 here. 1.49.3. For counting-process data the linear
+  // predictors take it as 0, as R's)
+  const beta = basis?.beta ?? data.betaScaled.map((b, j) => (Number.isNaN(fit.coefficients[j]!) && data.sortedStart !== undefined ? 0 : b));
   const eta = (j: number): number => {
     let e = offset?.[j] ?? 0;
     for (let k = 0; k < p; k++) e += beta[k]! * X[j]![k]!;

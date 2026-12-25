@@ -12404,6 +12404,232 @@
      "result": "p 値が単位により 0・NaN・0.89 になった"
     }
    }
+  },
+  {
+   "id": "RV455",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "smoothing",
+   "en": "`smoothSpline`: with some numbers of distinct x (58, 64, 117, 186, ...: 114 of those from 50 to 3200) the last knot was the second largest x, and the curve was wrong without a warning",
+   "ja": "x の種類の数がある値のとき (58、64、117、186 など、50〜3200 のうち 114 通り) の `smoothSpline` で、最後の節点が 2 番目に大きい x になり、曲線が警告なしに違った",
+   "wrong": {
+    "kind": "rounding",
+    "data": "ordinary",
+    "functions": [
+     "smoothSpline"
+    ],
+    "en": {
+     "when": "some numbers of distinct x (58, 64, 117, ...)",
+     "result": "the last knot was misplaced: df 11.21 for 10.55"
+    },
+    "ja": {
+     "when": "x の種類の数が 58・64・117 など",
+     "result": "最後の節点がずれ、df が 11.21 (正しくは 10.55)"
+    }
+   }
+  },
+  {
+   "id": "RV456",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rlm`: with a group of one row, or a column fitted exactly, the iterations could stop at once, far from the solution, reported as converged",
+   "ja": "1 行だけの群や、ちょうど当てはまる列があると、`rlm` の反復が解から遠い所ですぐ止まり、収束と報告された",
+   "wrong": {
+    "kind": "optimum",
+    "data": "ordinary",
+    "functions": [
+     "rlm"
+    ],
+    "en": {
+     "when": "a group of one row",
+     "result": "stopped far from the solution without a warning (1.767 for 1.811)"
+    },
+    "ja": {
+     "when": "1 行だけの群",
+     "result": "解の手前で警告なしに止まった (1.811 のところ 1.767)"
+    }
+   }
+  },
+  {
+   "id": "RV457",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rlm`: with a group of one row some fits warned of no convergence after 1000 steps, at the solution",
+   "ja": "1 行だけの群があると、`rlm` が解に着いているのに 1000 回で収束しないと警告することがあった"
+  },
+  {
+   "id": "RV458",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "survival",
+   "en": "`coxphResiduals` (martingale, deviance, Schoenfeld, partial) and `coxZph`: a coefficient that goes to infinity and is reported as NaN was taken as 0",
+   "ja": "無限大に向かって NaN と報告される係数を、`coxphResiduals` (martingale、deviance、Schoenfeld、partial) と `coxZph` が 0 とみなした",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "coxphResiduals",
+     "coxZph"
+    ],
+    "en": {
+     "when": "a coefficient that goes to infinity (a group of one subject who dies first)",
+     "result": "residuals and tests as if it were 0"
+    },
+    "ja": {
+     "when": "係数が無限大に向かう (最初に死亡する 1 人だけの群)",
+     "result": "係数 0 として残差と検定を計算した"
+    }
+   }
+  },
+  {
+   "id": "RV459",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`geeglm`: one outlying covariate value whose fitted probability or mean is almost 0 stopped the fit with \"singular working information matrix\"",
+   "ja": "当てはめた確率や平均がほぼ 0 になる共変量の外れ値が 1 つあると、`geeglm` が \"singular working information matrix\" で止まった"
+  },
+  {
+   "id": "RV460",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`nls`: with an outlier or other large residuals the fit ended in \"number of iterations exceeded\" though it was at the solution",
+   "ja": "外れ値などで残差が大きいと、`nls` が解に着いているのに \"number of iterations exceeded\" で止まった"
+  },
+  {
+   "id": "RV461",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "survival",
+   "en": "`survreg`, `tobit`: some fits stopped far short of the maximum likelihood, with the warning \"Ran out of iterations\"",
+   "ja": "`survreg`・`tobit` の反復が、尤度の最大のずっと手前で \"Ran out of iterations\" の警告とともに止まることがあった"
+  },
+  {
+   "id": "RV462",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "emmeans",
+   "en": "`emmeans` with `weights: \"cells\"` or `\"flat\"`: the mean of a combination without data was NaN where nothing is averaged over and the model gives it",
+   "ja": "平均する因子がないとき、`weights: \"cells\"`・`\"flat\"` の `emmeans` が、モデルから求まるデータのない組み合わせの平均を NaN にした",
+   "wrong": {
+    "kind": "formula",
+    "data": "ordinary",
+    "functions": [
+     "emmeans"
+    ],
+    "en": {
+     "when": "`weights: \"cells\"`, a combination without data, nothing averaged over",
+     "result": "the mean was NaN"
+    },
+    "ja": {
+     "when": "`weights: \"cells\"` で、平均する因子がなく、データのない組み合わせがある",
+     "result": "平均が NaN になった"
+    }
+   }
+  },
+  {
+   "id": "RV463",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "multivariate",
+   "en": "`lda`: nearly collinear variables stopped with \"appear to be constant within groups\"",
+   "ja": "ほぼ共線の変数があると、`lda` が \"appear to be constant within groups\" で止まった"
+  },
+  {
+   "id": "RV464",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "user",
+   "area": "regression",
+   "en": "`nlsConfint`: a profile limit was NaN, with a warning, where the response is large beside its residuals",
+   "ja": "応答が残差に比べて大きいと、`nlsConfint` のプロファイルの限界が警告つきで NaN になった"
+  },
+  {
+   "id": "RV465",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "survival",
+   "en": "`crr`: an outlying covariate value of a subject in no risk set any more stopped the iterations short of the maximum, or gave the error \"empty Fine-Gray risk set\"",
+   "ja": "どのリスク集合にももう入らない人の共変量に外れ値があると、`crr` の反復が最大の手前で止まるか、\"empty Fine-Gray risk set\" のエラーになった"
+  },
+  {
+   "id": "RV466",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`predictArima` after `method: \"CSS\"`: the forecasts and their standard errors were NaN where the fitted AR part is not stationary",
+   "ja": "`method: \"CSS\"` で当てはめた AR の部分が定常でないと、`predictArima` の予測と標準誤差が NaN になった",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "predictArima"
+    ],
+    "en": {
+     "when": "`method: \"CSS\"` with a fitted AR part that is not stationary",
+     "result": "forecasts and standard errors NaN"
+    },
+    "ja": {
+     "when": "`method: \"CSS\"` で当てはめた AR の部分が定常でない",
+     "result": "予測と標準誤差が NaN になった"
+    }
+   }
+  },
+  {
+   "id": "RV467",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "low",
+   "foundBy": "user",
+   "area": "emmeans",
+   "en": "`emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit",
+   "ja": "`emtrends`・`refGrid`・`emmeans` などの結果の `model.fn` が、その当てはめに最初に使った関数の名前になった"
+  },
+  {
+   "id": "RV468",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "low",
+   "foundBy": "user",
+   "area": "general",
+   "en": "An array in the place of the options (`regtest`, `rma`, `pageTest`), an unknown `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest` where no p value is adjusted across groups, and a `parametric` or `dropSquare` of `loess` that is no predictor were ignored without a message",
+   "ja": "オプションの位置の配列 (`regtest`・`rma`・`pageTest`)、群の間で調整する p 値がないときの `emmSummary`・`emmConfint`・`emmTest` の知らない `crossAdjust`、予測変数にない `loess` の `parametric`・`dropSquare` を、何も言わずに無視した"
+  },
+  {
+   "id": "RV469",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rlm` with `psi` \"bisquare\" or \"hampel\" stopped with \"'x' is singular\" where the weights of all the rows of a small group reached 0 on the way",
+   "ja": "`psi` が \"bisquare\"・\"hampel\" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると \"'x' is singular\" で止まった"
   }
  ]
 }

@@ -499,33 +499,38 @@ export function predictAr(fit: ArResult, nAhead = 1): {
  */
 function arima0Filter(w: readonly number[], phi: readonly number[], theta: readonly number[], delta: number): { ssq: number; sumlog: number; n: number; resid: number[] } {
   const p = phi.length, q = theta.length, r = Math.max(p, q + 1); const n = w.length;
-  const P0 = stationaryCovariance(phi, theta, r);
-  let P = P0.map((row) => row.slice()); let a = new Array<number>(r).fill(0);
-  const Rv = [1, ...Array.from({ length: r - 1 }, (_, i) => theta[i] ?? 0)];
-  const T = (x: readonly number[]): number[] => Array.from({ length: r }, (_, i) => (phi[i] ?? 0) * x[0]! + (i + 1 < r ? x[i + 1]! : 0));
-  const resid: number[] = []; let ssq = 0, sumlog = 0; let fast = false;
+  // (the matrices as flat arrays reused at every step: this runs at each evaluation of the optimisation)
+  const P = Float64Array.from(stationaryCovariance(phi, theta, r).flat()), TP = new Float64Array(r * r);
+  const a = new Float64Array(r), PZ = new Float64Array(r);
+  const f = Float64Array.from({ length: r }, (_, i) => phi[i] ?? 0);
+  const Rv = Float64Array.from({ length: r }, (_, i) => (i === 0 ? 1 : theta[i - 1] ?? 0));
+  const resid: number[] = []; let ssq = 0, sumlog = 0, used = 0; let fast = false;
   // missing values force full recursions (the help page)
   const useFast = delta > 0 && w.every((v) => !Number.isNaN(v));
   for (let t = 0; t < n; t++) {
     if (!fast) {
       if (t > 0) {
-        a = T(a);
-        const TP = P.map((_, c) => T(P.map((row) => row[c]!)));
-        P = Array.from({ length: r }, (_, i) => T(TP.map((c) => c[i]!))).map((row, i) => row.map((v, k) => v + Rv[i]! * Rv[k]!));
+        const a0 = a[0]!;
+        for (let i = 0; i < r; i++) a[i] = f[i]! * a0 + (i + 1 < r ? a[i + 1]! : 0);
+        // TP = T P (by columns of P), P = TP T' + R R'
+        for (let i = 0; i < r; i++) for (let c = 0; c < r; c++) TP[i * r + c] = f[i]! * P[c]! + (i + 1 < r ? P[(i + 1) * r + c]! : 0);
+        for (let i = 0; i < r; i++) for (let k = 0; k < r; k++) P[i * r + k] = f[k]! * TP[i * r]! + (k + 1 < r ? TP[i * r + k + 1]! : 0) + Rv[i]! * Rv[k]!;
       }
-      if (useFast && t > 0 && P[0]![0]! - 1 < delta) fast = true;
+      if (useFast && t > 0 && P[0]! - 1 < delta) fast = true;
     }
     if (fast) {
       let v = w[t]!; for (let i = 0; i < p; i++) v -= phi[i]! * (t - i - 1 >= 0 ? w[t - i - 1]! : 0);
       for (let k = 0; k < q; k++) v -= theta[k]! * (t - k - 1 >= 0 ? resid[t - k - 1]! : 0);
-      resid.push(v); ssq += v * v; continue;
+      resid.push(v); ssq += v * v; if (!Number.isNaN(v)) used++; continue;
     }
-    const F = P[0]![0]!;
+    const F = P[0]!;
     if (Number.isNaN(w[t]!)) { resid.push(NaN); continue; }
-    const v = w[t]! - a[0]!; const e = v / Math.sqrt(F); resid.push(e); ssq += e * e; sumlog += Math.log(F);
-    const PZ = P.map((row) => row[0]!); a = a.map((ak, k) => ak + (PZ[k]! * v) / F); P = P.map((row, i) => row.map((pv, k) => pv - (PZ[i]! * PZ[k]!) / F));
+    const v = w[t]! - a[0]!; const e = v / Math.sqrt(F); resid.push(e); ssq += e * e; sumlog += Math.log(F); if (!Number.isNaN(e)) used++;
+    for (let i = 0; i < r; i++) PZ[i] = P[i * r]!;
+    for (let k = 0; k < r; k++) a[k] = a[k]! + (PZ[k]! * v) / F;
+    for (let i = 0; i < r; i++) for (let k = 0; k < r; k++) P[i * r + k] = P[i * r + k]! - (PZ[i]! * PZ[k]!) / F;
   }
-  return { ssq, sumlog, n: resid.filter((v) => !Number.isNaN(v)).length, resid };
+  return { ssq, sumlog, n: used, resid };
 }
 
 /** Options for the conditional-likelihood ARIMA fit. */

@@ -672,7 +672,7 @@ function positiveDefinite(a: number[][]): boolean {
 function fitCore(
   expr: NlsExpr, rows: Record<string, number>[], y: number[], weights: number[],
   names: string[], start: number[], algorithm: NlsAlgorithm,
-  lower: number[], upper: number[], control: Required<NlsControl>,
+  lower: number[], upper: number[], control: Required<NlsControl>, newtonSteps = algorithm === "port",
 ): { values: number[]; fitted: number[]; residuals: number[]; jacobian: number[][]; objective: number; iterations: number; converged: boolean; failureReason?: string; linear?: number } {
   let values = [...start];
   let current = algorithm === "plinear"
@@ -712,11 +712,11 @@ function fitCore(
     // Gauss-Newton steps that keep falling short of what the linearised model promises: the residuals are large (an
     // active bound keeps the curve away from the data), and their share of the second derivatives, which that model
     // leaves out, makes the steps pass to and fro. From here on they are Newton's, within the bounds. Where the steps come
-    // nearer by the same small share each time, every second one is
-    if (algorithm === "port" && iterations >= 20 && short) newton = true;
+    // nearer by the same small share each time, every second one is ("port")
+    if (newtonSteps && iterations >= 20 && short) newton = true;
     const within = newton || (algorithm === "port" && iterations >= 40 && iterations % 2 === 1)
       ? newtonStep(matrix, rhs, colScale, values, lower, upper, v => {
-        const at = evaluate(expr, rows, y, weights, names, v, algorithm);
+        const at = algorithm === "plinear" ? evaluateProfiled(expr, rows, y, weights, names, v) : evaluate(expr, rows, y, weights, names, v, algorithm);
         return normalEquations(at.jacobian.map(row => row.map((e, k) => e / colScale[k]!)), at.residuals, weights).rhs;
       })
       : undefined;
@@ -1062,7 +1062,7 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   if (!(control.minFactor > 0 && control.minFactor <= 1)) throw new RangeError("minFactor must be in (0, 1]");
   if (!(control.scaleOffset >= 0 && Number.isFinite(control.scaleOffset))) throw new RangeError("scaleOffset must be non-negative and finite");
 
-  const fitFrom = (from: number[]) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control);
+  const fitFrom = (from: number[], newtonSteps?: boolean) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control, newtonSteps);
   // The generic starts suit a curve above 0, and SSweibull's a rising one. Where they fail, the start of the data
   // turned upside down is tried (a logistic with a negative asymptote). A falling SSweibull has two families of
   // solutions, Drop < 0 with pwr > 0 and Drop > 0 with pwr < 0: both starts are fitted and the smaller sum of squares
@@ -1070,12 +1070,21 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   const turned = !options.start && ssCall !== undefined && ssCall.model !== "SSfol";
   const compareBoth = turned && ssCall.model === "SSweibull" && (linearTrend(startXs, startYs)?.slope ?? 0) < 0;
   let fitted: ReturnType<typeof fitCore> | undefined, failure: unknown;
-  try { fitted = fitFrom(start); } catch (error) { if (!turned) throw error; failure = error; }
+  try { fitted = fitFrom(start); } catch (error) { failure = error; }
   if (turned && (compareBoth || !fitted?.converged)) {
     try {
       const other = fitFrom(selfStart(-1));
       if (other.converged && (!fitted?.converged || other.objective < fitted.objective)) fitted = other;
     } catch { /* the first start's result or error stands */ }
+  }
+  // Beside large residuals (an outlier) Gauss-Newton steps pass to and fro about the solution, or come nearer too slowly
+  // for the tolerance: "number of iterations exceeded" at the solution. Then again with Newton's steps (1.49.3). Not with a
+  // maxiter below the default, which asks for the iterations themselves
+  if (!fitted?.converged && algorithm !== "port" && control.maxiter >= 100) {
+    try {
+      const other = fitFrom(start, true);
+      if (other.converged) fitted = other;
+    } catch { /* the first result or error stands */ }
   }
   if (fitted === undefined) throw failure;
   const coefficientNames = algorithm === "plinear" ? [...parameterNames, ".lin"] : parameterNames;
@@ -1267,8 +1276,12 @@ function estimationRows(fit: NlsResult): { rows: Record<string, number>[]; y: nu
  * Refit nuisance parameters with one coefficient fixed, starting from the nearest profile point. Every tolerance is
  * relative to the residual sum of squares, the data's rounding noise or a parameter's standard error, so that the
  * result does not depend on the units of the response or of the parameters.
+ *
+ * Where the response is large beside the residuals the gradient cannot come down to its tolerance, and steps within the
+ * rounding were taken until the last iteration: it ends after three steps in a row that promised no fall above the
+ * rounding. `polish` (the check of a limit) goes on to the gradient's tolerance (1.49.3).
  */
-function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, initial: number[]): ProfilePoint {
+function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, initial: number[], polish = false): ProfilePoint {
   const est = estimationRows(fit);
   const nonlinearNames = fit.parameterNames.filter(name => name !== ".lin");
   const nuisanceIndices = nonlinearNames.map((_, i) => i).filter(i => i !== fixedIndex);
@@ -1294,6 +1307,7 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
     return { ...evaluated, jacobian };
   };
   let current = calculate();
+  let level = 0;
   for (let iteration = 0; iteration < 200 && nuisance.length > 0; iteration++) {
     let { matrix, rhs } = normalEquations(current.jacobian, current.residuals, est.weights);
     // derivatives whose squares leave the range of the numbers (by b3 = 1e-220 of SSgompertz): the columns over their
@@ -1309,6 +1323,12 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
     const gradientNorm = Math.max(0, maxOf(rhs.map((value, i) =>
       Math.abs(value) / Math.sqrt(Math.max(matrix[i]![i]!, Number.MIN_VALUE)))));
     if (gradientNorm <= 1e-11 * Math.sqrt(current.objective)) break;
+    const roundingAllowance = 8 * Number.EPSILON * current.objective + objectiveNoise(current.residuals, est.y, est.weights);
+    if (!polish) {
+      const fall = promisedFall(current.jacobian, current.residuals, est.weights);
+      level = fall <= roundingAllowance ? level + 1 : 0;
+      if (level > 3) break;
+    }
     let accepted = false;
     for (const damping of [0, 1e-12, 1e-10, 1e-8, 1e-6, 1e-4, 1e-2]) {
       let delta: number[];
@@ -1325,7 +1345,6 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
         nuisance = candidate;
         try {
           const trial = calculate();
-          const roundingAllowance = 8 * Number.EPSILON * current.objective + objectiveNoise(current.residuals, est.y, est.weights);
           if (trial.objective < current.objective
             || (alpha * stepNorm <= 1e-10 && trial.objective <= current.objective + roundingAllowance)) {
             current = trial; accepted = true; break;
@@ -1380,13 +1399,17 @@ function onLowestBranch(fit: NlsResult, index: number, direction: -1 | 1, target
     const k = fit.parameterNames.indexOf(name), se = Math.sqrt(fit.covariance[k]![k]!);
     return se > 0 && Number.isFinite(se) ? [-2, 2].map(m => estimates.map((v, j) => (j === i ? v + m * se : v))) : [];
   })];
+  const est = estimationRows(fit);
   let endpoint = found;
   for (let branch = 0; branch < 4; branch++) {
     let lowest: ProfilePoint | undefined;
     for (const start of starts) {
       try {
         const point = profilePoint(fit, index, endpoint, start);
-        if (point.objective < target - 1e-4 * (target - fit.deviance) && point.objective < (lowest?.objective ?? Infinity)) lowest = point;
+        // (a fall within the rounding of the objective is no other branch: residuals of 1e-7 with a response of 1e6 gave
+        // NaN after four of them; 1.49.3)
+        const below = Math.max(1e-4 * (target - fit.deviance), 8 * objectiveNoise(point.residuals, est.y, est.weights));
+        if (point.objective < target - below && point.objective < (lowest?.objective ?? Infinity)) lowest = point;
       } catch { /* a start outside the domain of the expression */ }
     }
     if (lowest === undefined) return endpoint;
@@ -1410,14 +1433,16 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
   // (`from`: a point inside the interval, on the branch to be followed)
   let inside = from ?? center, outside: ProfilePoint | undefined;
   const begun = direction * (inside.value - estimate);
-  let distance = begun + Math.max(from === undefined ? se : se / 4, Math.abs(estimate) * 1e-4);
+  // (a standard error from the estimate, and a step the doubles can tell from it: 1e-4 of the estimate was 1e5 standard
+  // errors for an asymptote of 1e8, and the limit was NaN; 1.49.3)
+  let distance = begun + Math.max(from === undefined ? se : se / 4, Math.abs(estimate) * 1e-13);
   // the change of each nuisance estimate per unit of the fixed one, from the covariance of the estimates
   const slopes = nuisanceNames.map(name => {
     const slope = fit.covariance[fit.parameterNames.indexOf(name)]![seIndex]! / fit.covariance[seIndex]![seIndex]!;
     return predict && Number.isFinite(slope) ? slope : 0;
   });
-  const evaluateAt = (value: number, from: ProfilePoint | { value: number; nuisance: number[] }) =>
-    profilePoint(fit, index, value, from.nuisance.map((v, i) => v + slopes[i]! * (value - from.value)));
+  const evaluateAt = (value: number, from: ProfilePoint | { value: number; nuisance: number[] }, polish = false) =>
+    profilePoint(fit, index, value, from.nuisance.map((v, i) => v + slopes[i]! * (value - from.value)), polish);
   for (let k = 0; k < 60; k++) {
     const candidateValue = estimate + direction * distance;
     try {
@@ -1458,7 +1483,7 @@ function searchEndpoint(fit: NlsResult, index: number, direction: -1 | 1, target
   }
   const endpoint = Number.isFinite(rootValue) ? rootValue : estimate + direction * ((innerT + outerT) / 2);
   // Independently verify the endpoint from the original fitted nuisance values.
-  const checked = evaluateAt(endpoint, from === undefined ? { value: estimate, nuisance: nuisanceNames.map(name => fit.coefficients[name]!) } : inside);
+  const checked = evaluateAt(endpoint, from === undefined ? { value: estimate, nuisance: nuisanceNames.map(name => fit.coefficients[name]!) } : inside, true);
   // (a near-exact fit has an objective known only to the rounding of the response)
   const allowance = Math.max(2e-8 * target, 1e-6 * (target - fit.deviance), 8 * objectiveNoise(checked.residuals, est.y, est.weights));
   if (!(Math.abs(checked.objective - target) <= allowance)) return Number.NaN;

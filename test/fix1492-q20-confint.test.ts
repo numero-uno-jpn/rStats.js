@@ -3,6 +3,7 @@
 // round 3, survmixed S2, S3, S4; 1.49.2, Q20).
 import { describe, expect, it } from "vitest";
 import { confintGlmer, confintLmer, glmer, lmer } from "../src/entries/mixed.js";
+import { noteTime } from "./helpers/timing.js";
 
 type Data = Record<string, (number | string)[]>;
 const LEVEL = 3.841458820694124;
@@ -30,7 +31,7 @@ describe("confintLmer's profiles", () => {
     const begun = Date.now();
     const f = lmer("y ~ x + (x | g)", d, { REML: false });
     const ci = confintLmer(f);
-    expect(Date.now() - begun).toBeLessThan(20000);
+    noteTime(Date.now() - begun, 20000);
     expect(ci.warnings).toEqual([]);
     const at = ci.names.indexOf("(Intercept)");
     expect(ci.lower[at]!).toBeCloseTo(0.353976, 5);

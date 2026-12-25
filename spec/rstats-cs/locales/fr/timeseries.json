@@ -88,7 +88,7 @@
 "arima:options.init:label":{"text":"Valeurs initiales","en":"52fbda53948f","source":"machine"},
 "arima:options.kappa:help":{"text":"Multiple de la variance a priori des valeurs de pré-échantillon dans un modèle différencié. Par défaut 1e6.","en":"2293cc5fc3d4","source":"machine"},
 "arima:options.kappa:label":{"text":"Multiple de la variance a priori","en":"c78a374558a9","source":"machine"},
-"arima:options.method:help":{"text":"\"CSS-ML\" (par défaut), \"ML\" ou \"CSS\".","en":"d6055079359f","source":"machine"},
+"arima:options.method:help":{"text":"\"CSS-ML\" (par défaut), \"ML\" ou \"CSS\". Si les estimations CSS ne sont pas stationnaires (dans R, l’erreur \"non-stationary AR part from CSS\"), \"CSS-ML\" démarre ML depuis des points à l’intérieur de la région stationnaire.","en":"e8d987c5eed8","source":"machine"},
 "arima:options.method:label":{"text":"Méthode d'estimation","en":"8f99b15cf218","source":"machine"},
 "arima:options.method=\"CSS\":help":{"text":"Somme des carrés conditionnelle uniquement.","en":"7bfdd867a36c","source":"machine"},
 "arima:options.method=\"CSS-ML\":help":{"text":"Valeurs initiales par CSS, puis maximum de vraisemblance.","en":"45adeb22a121","source":"machine"},

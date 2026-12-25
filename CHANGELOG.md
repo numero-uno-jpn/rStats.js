@@ -7,6 +7,44 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.49.3 - 2026-12-25
+
+### Now an error
+
+- `emmSummary`, `emmConfint`, `emmTest`: an unknown `crossAdjust` was accepted without a message where no p value is adjusted across groups (intervals only, one group, groups of unequal sizes, `joint: true`); now a RangeError.
+
+- `loess`: `parametric` and `dropSquare` took a name or an index that is no predictor without a message; now a RangeError.
+
+- `regtest(fit, x)`, `rma(escalcResult, x)` and `pageTest(matrix, x)`: an array in the place of the options was ignored; now a RangeError.
+
+### Changed
+
+- `arima` with the default `method: "CSS-ML"` no longer stops with "non-stationary AR part from CSS" (R's error): the maximum likelihood search then starts from points inside the stationary region.
+- `nls`: a fit with an outlier or other large residuals ended in "number of iterations exceeded" though it was at the solution; where the Gauss-Newton iterations fail, the fit is now made again with Newton's steps. Fits that converged before are the same.
+- `timeROCCompare` with `adjusted: true` and four or more times: about 1000 times faster (four times: 25 s to 0.02 s; seven: 1 s; ten: about 30 s; claude-code-work #29). The last two variables of each term are integrated in closed form and the others by a Gauss-Legendre rule. The adjusted p-values move by about 1e-6 of their value (1e-5 with eight or more times, or with correlations very near 1).
+- Types: `ldaPredict` and `predictionBandData` take `newdata` as columns by name, and `lda` a `null` in `grouping` (the row is left out), as they already did at run time.
+- `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest`: its description says that it adjusts p values only and that confidence intervals do not change, as in emmeans. The results are the same.
+
+- `confintGlmer` and `confintLmer` (`method: "profile"`) are 2 to 3 times faster, with the same limits (to about 1e-8 of the width of the interval).
+- Dunnett's test (`dunnettTest`, `glhtDunnett`, `kwManyOneConoverTest` and the other comparisons with a control) and the `dunnettx` adjustment of emmeans: two-sided probabilities are found about 2 times faster, and with groups of equal size up to 16 times (one-sided, only with equal sizes). They are the same to rounding.
+- `ar` with `method: "mle"` and `arima0` are faster (`ar` 1.3 to 2.6 times, most at high orders), with the same results to the last bit.
+- `rmaGlmm` with `model: "CM.EL"`: about 3 times faster, from a more accurate conditional likelihood. The estimates change by less than 1e-5 of their standard errors.
+
+### Fixed
+
+- `smoothSpline`: with some numbers of distinct x (58, 64, 117, 186, ...: 114 of those from 50 to 3200) the last knot was the second largest x, and the curve was slightly wrong without a warning.
+- `emmeans` with `weights: "cells"`: the mean of a combination without data was NaN where nothing is averaged over and the model gives it. The same with `"cells"` and `"flat"` where only a covariate at its mean, or a factor at one level, is averaged over.
+- `lda`: nearly collinear variables stopped with "appear to be constant within groups"; now fitted at the reduced rank with the warning "variables are collinear", as in R. The directions kept at a reduced rank no longer depend on the units of the variables.
+- `nlsConfint`: a profile limit was NaN, with a warning, where the response is large beside its residuals (an asymptote of 1e6 with a standard error of 0.1). The search is also up to hundreds of times faster there.
+- `crr`: with an outlying covariate value of a subject that is in no risk set any more, the iterations stopped short of the maximum (`converged: false`) or gave the error "empty Fine-Gray risk set".
+- `rlm`: with a group of one row the iterations could stop at once, far from the solution, with `converged: true` and no warning. (Also where another column is fitted exactly.) In other fits with such a group it warned of no convergence after 1000 steps, at the solution.
+- `rlm` with a redescending `psi` ("bisquare", "hampel"): stopped with "'x' is singular" where the weights of all the rows of a small group reached 0 on the way (in about 1 of 10 fits with 10 % of large outliers and a group of two); it now goes on, as R. Where they stay 0, the error names the coefficient that cannot be estimated (NA in R).
+- `coxphResiduals` (martingale, deviance, Schoenfeld, partial) and `coxZph`: a coefficient that goes to infinity and is reported as NaN (such as a group of one subject who dies first) was taken as 0, unlike in the log-likelihood and the linear predictors.
+- `geeglm`: one outlying covariate value whose fitted probability or mean is almost 0 stopped the fit with "singular working information matrix".
+- `survreg`: some fits stopped short of the maximum likelihood with the warning "Ran out of iterations"; the search now goes on to the maximum. Where a coefficient has none (it goes to infinity), the others are taken there and the warning stays.
+- `emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit; now it is that of the call.
+- `predictArima` after `method: "CSS"`: the forecasts and their standard errors were NaN where the fitted AR part is not stationary.
+
 ## 1.49.2 - 2026-12-24
 
 A release that fixes faults, found by independent reviews of the whole library and by searches across all functions: results that were wrong without an error or a warning, and wrong input that was accepted. It has three new functions. Calls that used to return a number may now stop with an error (below), and results change where the old ones were wrong.

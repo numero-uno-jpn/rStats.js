@@ -758,9 +758,10 @@ export function crr(
       // Match the direct exp/sum/log operation order of the estimating equations when safe.
       // Fall back to a common exponential scale only near overflow/underflow.
       const direct = maxLp < 500 && maxLp > -500;
-      const rf = direct
-        ? lp.map((v, i) => riskWeights[i]! * Math.exp(v))
-        : lp.map((v, i) => riskWeights[i]! * Math.exp(v - maxLp));
+      // (a subject outside the risk set has no part in maxLp: its exp can overflow, and 0 times Infinity is NaN; 1.49.3:
+      // the iterations stopped where an outlying covariate value of such a subject reached exp's limit)
+      const shift = direct ? 0 : maxLp;
+      const rf = lp.map((v, i) => (riskWeights[i]! > 0 ? riskWeights[i]! * Math.exp(v - shift) : 0));
       const s0 = sum(rf);
       const s1 = Array.from({ length: p }, (_, a) =>
         sum(rf.map((w, i) => w * zz[i]![a]!)));

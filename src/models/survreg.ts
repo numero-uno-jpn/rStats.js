@@ -655,6 +655,7 @@ function fitCore(
 ): {
   b: number[];
   ll: number;
+  iterated: number;
   iter: number;
   V: number[][];
   VScaled: number[][];
@@ -849,6 +850,7 @@ function fitCore(
     return {
       b: b.map((v, j) => (j < p ? ldexpWide(v, -xExponent[j]!) : v)),
       ll: cur.ll,
+      iterated: cur.ll,
       iter,
       V: V.map((row, i) =>
         row.map((v, j) => ldexpWide(v, (i < p ? -xExponent[i]! : 0) + (j < p ? -xExponent[j]! : 0))),
@@ -914,6 +916,68 @@ function fitCore(
       } catch {}
     }
   }
+  // Iterations that ended short of the maximum (steps cut back to nothing, or steps from the scores alone, far from the
+  // solution; R reached a higher likelihood): on from the last point by Newton steps whose information is raised on its
+  // diagonal until the likelihood rises, to where a full Newton step neither raises it nor moves the fit (1.49.3). Not
+  // with a maxiter below the default, which asks for the iterations themselves
+  const iterated = best;
+  if (!converged && maxiter >= 30 && Number.isFinite(best)) {
+    const at = b.slice();
+    let e = evaluate(at, true), raise = 0, reached = false, level = 0, tried = false;
+    // The largest change of a linear predictor, in units of its scale, or of a log scale by a step. Where a coefficient
+    // goes to infinity (a group whose rows are all censored) or a scale to 0 (rows fitted exactly), the likelihood
+    // levels off while the Newton steps stay near 1, or the information of its column goes to 0: there is no maximum.
+    // The other coefficients are found, so the point is taken, but the warning stays
+    const moves = (step: number[]) => {
+      const slopes = step.slice(0, p);
+      return Math.max(maxOf(step.slice(p).map(Math.abs)), maxOf(design.map((row, i) =>
+        (weights[i]! > 0 ? Math.abs(dot(row, slopes)) / (fixed ?? Math.exp(at[p + strata[i]!]!)) : 0))));
+    };
+    for (let tries = 0; tries < 500 && !reached && level < 8; tries++) {
+      if (![e.ll, ...e.u, ...e.H.flat()].every(Number.isFinite) || e.kU !== e.kH) break;
+      const { rank: ownRank } = factorAt(e), own = ownRank >= 0;
+      const size = kept.map((j) => Math.abs(e.H[j]![j]!) + Math.abs(e.B[j]![j]!));
+      const raised = Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_, j) => -e.H[i]![j]!));
+      kept.forEach((j, i) => (raised[j]![j]! += raise * size[i]!));
+      const rank = cholFactor(raised, tolerChol, exact, saturated);
+      const step = rank >= 0 ? cholSolve(raised, e.u) : undefined;
+      const next = step?.every(Number.isFinite) ? evaluate(at.map((x, j) => x + step[j]!), true) : undefined;
+      // (within the relative tolerance by a full Newton step: the end)
+      const close = next !== undefined && Math.abs(next.ll - e.ll) <= tol * Math.abs(next.ll + llShift);
+      const flat = close && own && raise === 0;
+      if (flat) {
+        level++;
+        reached = ownRank === kept.length && moves(step!) <= 1e-3;
+      }
+      if (next && (flat || next.ll >= e.ll)) {
+        at.forEach((x, j) => (at[j] = x + step![j]!));
+        e = next;
+        raise = raise < 1e-6 ? 0 : raise / 10;
+        if (!close) tried = false;
+      } else if (raise > 1e12) break;
+      else raise = raise === 0 ? 1e-6 : raise * 10;
+      // (next to the maximum rounding decides whether a raised step rises, and the raise could go up and down for ever
+      // with many rows: the full step is tried at once, one time until the likelihood has risen again)
+      if (close && !flat && !tried) {
+        tried = true;
+        raise = 0;
+      }
+    }
+    // (the scale of a stratum whose rows are all censored on one side goes to 0 or to infinity: no maximum, and the
+    // warning stays)
+    if (fixed === undefined) {
+      const sides = Array.from({ length: k }, () => new Set<number>());
+      status.forEach((v, i) => weights[i]! > 0 && sides[strata[i]!]!.add(v));
+      if (sides.some((v) => v.size === 1 && (v.has(0) || v.has(2)))) level = 0;
+    }
+    // (fits that ran out of iterations next to the maximum are left as R's, with the warning)
+    if (level > 0 && e.ll > best + 1e-6 * (1 + Math.abs(best))) {
+      b.splice(0, b.length, ...at);
+      best = e.ll;
+      converged = reached;
+      stalled = !reached;
+    }
+  }
   if ((iter === maxiter && maxiter >= 2 && !converged) || stalled) warn = true;
   const final = evaluate(b, true),
     f = factorAt(final),
@@ -923,6 +987,8 @@ function fitCore(
   return {
     b: b.map((v, j) => (j < p ? ldexpWide(v, -xExponent[j]!) : v)),
     ll: best,
+    /** The log-likelihood where the iterations themselves ended, before the search beyond them */
+    iterated,
     iter,
     V: V.map((row, i) => row.map((v, j) => ldexpWide(v, (i < p ? -xExponent[i]! : 0) + (j < p ? -xExponent[j]! : 0)))),
     VScaled,
@@ -1613,10 +1679,12 @@ function survregArraysAsIs(
     // short to get anywhere in 30 iterations; weibull ended at -296 against the null fit's -4.81): it is fitted again
     // from the null fit (the intercept first, the other coefficients 0), and that fit kept if it converges higher. Fits
     // that end above it are not touched, so that their iterations stay R's, nor fits stopped on purpose (maxiter 0 or 1)
-    if (intercept && init === undefined && maxiter >= 2 && fit.ll + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
+    // (where the search beyond the iterations left the warning, a coefficient goes to infinity: the fit from the null fit
+    // may end without one, as R's, at the same likelihood to its tolerance; 1.49.3)
+    if (intercept && init === undefined && maxiter >= 2 && (fit.warn ? fit.iterated : fit.ll) + 1e-10 * (1 + Math.abs(nullFit.ll)) < nullFit.ll) {
       const fromNull = [nullFit.b[0]!, ...Array(p - 1).fill(0), ...(fixed === undefined ? nullFit.b.slice(1) : [])];
       const again = fitCore(D, yy, lo, hi, st, ww, oo, sid, k, d, nu, fixed, fromNull, maxiter, tol, tolerChol, llShift);
-      if (!again.warn && again.ll > fit.ll) return besideOneSided(D, again);
+      if (!again.warn && again.ll > fit.ll - (fit.warn ? 1e-6 * (1 + Math.abs(fit.ll)) : 0)) return besideOneSided(D, again);
       // (a stratum without an event, say: the likelihood rises without end as its scale goes with the coefficients, and
       // both end nowhere. The higher, and with the warning: a fit below its own special case has not converged)
       const higher = besideOneSided(D, again.ll > fit.ll ? again : fit);
