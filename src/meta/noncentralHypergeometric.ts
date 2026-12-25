@@ -28,8 +28,39 @@ export const tableEnd = (m: TableMargins): -1 | 0 | 1 | undefined => (m.lo === m
  * d/dt = x - E(X), d2/dt2 = -Var(X).
  */
 export function logDensity(m: TableMargins, t: number): { ll: number; d1: number; d2: number } {
-  const { lo, hi, lc, x } = m;
+  const { lo, hi, lc, x, n1, n2, m1 } = m;
   if (hi === lo) return { ll: 0, d1: 0, d2: 0 };
+  // (beyond, exp(t) or its inverse is not a number of full precision)
+  if (!(Math.abs(t) <= 700)) return logDensityOfAll(m, t);
+  // P(u + 1) / P(u) = (n1 - u) (m1 - u) odds / ((u + 1) (rest + u + 1)), which falls as u grows: the mode is the first u
+  // where it is at most 1
+  const odds = Math.exp(t), rest = n2 - m1;
+  let mode = lo;
+  for (let end = hi; mode < end;) {
+    const mid = Math.floor((mode + end) / 2);
+    if ((n1 - mid) * (m1 - mid) * odds > (mid + 1) * (rest + mid + 1)) mode = mid + 1; else end = mid;
+  }
+  // the sums over the other values of w = P(u) / P(mode), and of w times the distance from the mode and its square, until
+  // they no longer change. The value next to the mode always counts: where P(mode) is 1 to rounding, the variance is that term
+  let others = 0, first = 0, second = 0;
+  for (let u = mode, w = 1; u < hi;) {
+    w *= ((n1 - u) * (m1 - u) * odds) / ((u + 1) * (rest + u + 1));
+    const distance = ++u - mode, term = w * distance;
+    others += w; first += term; second += term * distance;
+    if (w < 1e-22 && term * distance <= 1e-20 * second) break;
+  }
+  for (let u = mode, w = 1; u > lo;) {
+    w *= (u * (rest + u)) / ((n1 - u + 1) * (m1 - u + 1) * odds);
+    const distance = --u - mode, term = w * distance;
+    others += w; first += term; second += term * distance;
+    if (w < 1e-22 && term * distance <= 1e-20 * second) break;
+  }
+  const mean = first / (1 + others), variance = Math.max(0, second / (1 + others) - mean * mean);
+  return { ll: lc[x - lo]! - lc[mode - lo]! + (x - mode) * t - Math.log1p(others), d1: x - mode - mean, d2: -variance };
+}
+
+/** {@link logDensity} from the logarithms of all the terms, for every t */
+function logDensityOfAll({ lo, hi, lc, x }: TableMargins, t: number): { ll: number; d1: number; d2: number } {
   let mx = -Infinity;
   for (let u = lo; u <= hi; u++) { const v = lc[u - lo]! + u * t; if (v > mx) mx = v; }
   let s = 0, s1 = 0, s2 = 0;
