@@ -20,7 +20,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 5.2 KB)。
 
-状態: **1.49.2。** R の stats パッケージの数値計算の中心
+状態: **1.49.3。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -341,15 +341,15 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `polr` / `rlm` / `nls` (`/regression` から) | 69.6 / 30.9 / 18.7 KB |
 | `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 42.3 / 86.5、89.1 KB |
 | `coxme` とすべての関数 (`/mixed` から) | 70.2 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 109.1 / 132.9 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 109.1 / 133.1 KB |
 | Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 60.7 / 24.2 KB |
 | lm と glm の影響診断 (`/tests` から) | 54.3 KB |
-| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 58.8 / 8.7 KB |
+| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 58.9 / 8.7 KB |
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 31.4 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 19.9 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 8.0 / 81.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 637.8 KB |
-| `/emmeans` のすべて | 177.5 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 639.8 KB |
+| `/emmeans` のすべて | 177.6 KB |
 
 (`npm run size` で測れます。)
 
@@ -367,7 +367,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.2/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.3/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
