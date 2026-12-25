@@ -22,7 +22,7 @@ import {
 } from "../src/index.js";
 import { coxme, glmer, lmer, clmm } from "../src/entries/mixed.js";
 import { clm, clmPredict, cvGlmnet, geeglm, glmnet, glmNb, loglm, multinom, multinomPredict, polr, rq } from "../src/entries/regression.js";
-import { balTab, match, tableOneSmd, trimWeights, weightit } from "../src/entries/causal.js";
+import { balTab, coxphWeightit, glmWeightit, match, tableOneSmd, trimWeights, weightit } from "../src/entries/causal.js";
 import { lda, naiveBayes } from "../src/entries/multivariate.js";
 import { btm } from "../src/models/bradleyterry.js";
 import { noteTime } from "./helpers/timing.js";
@@ -159,6 +159,14 @@ add("clogit", "y", () => same(
 add("glm", "y of a matrix", () => same(
   glm(x, yn, { family: "binomial", levels: { y: YN } }), glm(x, yn01, { family: "binomial" })));
 const sw = [1, 2, 1, 3, 1, 2, 2, 1, 1, 3, 1, 2, 1, 1, 2, 3, 1, 2, 1, 1];
+add("glmWeightit", "y", () => {
+  const w = weightit(yn01.map((_, i) => (i % 3 === 0 ? 1 : 0)), { z: yn01.map((_, i) => (i * 7) % 5) });
+  same(glmWeightit(x, yn, { weightit: w, family: "binomial", levels: { y: YN } }), glmWeightit(x, yn01, { weightit: w, family: "binomial" }));
+});
+add("coxphWeightit", "status", () => {
+  const w = weightit(s01.map((_, i) => (i % 3 === 0 ? 1 : 0)), { z: s01.map((_, i) => (i * 7) % 5) });
+  same(coxphWeightit(time, st, xm, { weightit: w, levels: { status: SL } }), coxphWeightit(time, s01, xm, { weightit: w }));
+});
 add("svyglm", "y", () => same(
   svyglm(x, yn, { weights: sw, family: "quasibinomial", levels: { y: YN } }), svyglm(x, yn01, { weights: sw, family: "quasibinomial" })));
 const X2 = x.map((v, i) => [v, x2[i]!]);
