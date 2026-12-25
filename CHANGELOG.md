@@ -18,6 +18,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest`: its description says that it adjusts p values only and that confidence intervals do not change, as in emmeans. The results are the same.
 
 - `confintGlmer` and `confintLmer` (`method: "profile"`) are 2 to 3 times faster, with the same limits (to about 1e-8 of the width of the interval).
+- Dunnett's test (`dunnettTest`, `glhtDunnett`, `kwManyOneConoverTest` and the other comparisons with a control) and the `dunnettx` adjustment of emmeans: two-sided probabilities are found about 2 times faster, and with groups of equal size up to 16 times (one-sided, only with equal sizes). They are the same to rounding.
 
 ### Fixed
 

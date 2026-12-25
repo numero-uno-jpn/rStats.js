@@ -883,7 +883,8 @@ export function equicorrelatedExceedance(k: number, df: number, q: number, rho =
     // given an exceedance, X is about N(a c, b^2): for large c that lies beyond 12
     const reach = a * c + 9 * b;
     const end = reach > 12 + 2 * b ? Math.min(reach, 60) : 12;
-    return integrate((x) => {
+    // (the integrand is even in x: twice the integral over [0, end], with half the panels; 1.49.3)
+    return 2 * integrate((x) => {
       const r = a * x;
       const up = pnorm1((c - r) / b, 0, 1, false, false);
       const lo = pnorm1((-c - r) / b, 0, 1, true, false);
@@ -896,7 +897,7 @@ export function equicorrelatedExceedance(k: number, df: number, q: number, rho =
         gp *= g;
       }
       return (Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI)) * out * sum;
-    }, -end, end, end === 12 ? panels[0] : Math.ceil((panels[0] * end) / 12));
+    }, 0, end, Math.ceil((panels[0] * end) / 24));
   };
   if (!(df <= MAX_T_DF)) return inner(q);
   // the density of v = log s: f_s(e^v) e^v, f_s(s) = 2ν s f_χ²(ν s²)
