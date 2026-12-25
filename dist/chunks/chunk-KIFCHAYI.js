@@ -1,0 +1,2 @@
+/*! rStats.js 1.49.3 | MIT License | includes code ported from SciPy, Boost.Math, statsmodels, LAPACK and others: see THIRD_PARTY_NOTICES.md at https://github.com/numero-uno-jpn/rStats.js */
+import{k as t,t as n}from"./chunk-N7TBBZO7.js";function u(e,r){return e===void 0?r?.slice():r===void 0?e.slice():r.map((s,f)=>s+e[f])}function i(e){return n(typeof e=="string"?t(e,!0,!0,!0).rhs:e)}function d(e,r){if(i(e).length>0)throw new RangeError(`offset() terms are not supported by ${r}`)}export{u as a,i as b,d as c};

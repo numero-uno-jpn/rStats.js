@@ -1,0 +1,120 @@
+// The estimability of linear functions of the coefficients of a model with aliased columns, for the estimated marginal
+// means. Written for rStats.js (no ported code).
+import { designBasis, ILL_CONDITIONED, rowOnBasis } from "./designBasis.js";
+import { columnScale, dot } from "./emmLinalg.js";
+import { maxOf } from "../internal/extremes.js";
+/** A model matrix of full column rank */
+export const NO_NULL = { basis: [], scales: [] };
+/**
+ * The null basis of a model matrix of full column count p with aliased columns (those with NaN coefficients), in the
+ * space of the columns divided by powers of two near their largest values (where the estimability of a linear function
+ * does not depend on the columns' units): for each aliased column j the vector with 1 at j and −b at the kept columns, b
+ * the least-squares coefficients of column j on the kept ones. A linear function l is estimable when (l / scale) · n = 0
+ * for every such n (log 7.8: x + 1e15 aliased with the intercept makes its slope non-estimable).
+ *
+ * Where the columns are nearly collinear (a calendar year and its square, or the year and the constant), X'X has lost
+ * digits that this comparison needs: b comes from an orthogonal basis of the columns. If j is a combination of them to rounding, l is
+ * also judged in that basis: how far l_j is from the relation, beside the spread of column j and the size of l there. The
+ * product with n compares it with the values of the columns, beside which a departure of a few days in a date is small.
+ */
+export function nullBasisOf(x, aliased) {
+    const p = aliased.length;
+    const kept = aliased.flatMap((a, j) => (a ? [] : [j]));
+    const scales = Array.from({ length: p }, (_, j) => columnScale(x.map((r) => r[j])));
+    const xs = x.map((r) => r.map((v, j) => v / scales[j]));
+    const order = [...kept, ...aliased.flatMap((a, j) => (a ? [j] : []))];
+    const own = designBasis(xs.map((r) => order.map((j) => r[j])));
+    const spreads = scales.map((_, j) => maxOf(xs.map((r) => Math.abs(r[j] - xs[0][j]))));
+    // (a scaled column has its largest value near 1: a covariate far from 0 is nearly a constant)
+    const near = own.smallest < ILL_CONDITIONED || spreads.some((v) => v > 0 && v < ILL_CONDITIONED);
+    const basis = [];
+    const judged = [];
+    const inv = near ? [] : symInv(kept.map((a) => kept.map((b) => xs.reduce((s, r) => s + r[a] * r[b], 0))));
+    aliased.forEach((a, j) => {
+        if (!a)
+            return;
+        const at = order.indexOf(j);
+        let b;
+        if (near) {
+            // (the coefficients on the kept columns alone, those before j in `order`)
+            const { r } = own.aliased.has(at) ? own : designBasis(xs.map((row) => [...kept, j].map((k) => row[k])));
+            const column = own.aliased.has(at) ? at : kept.length;
+            b = new Array(kept.length).fill(0);
+            for (let i = kept.length - 1; i >= 0; i--) {
+                let s = r[i][column];
+                for (let k = i + 1; k < kept.length; k++)
+                    s -= r[i][k] * b[k];
+                b[i] = s / r[i][i];
+            }
+        }
+        else {
+            const rhs = kept.map((k) => xs.reduce((s, r) => s + r[k] * r[j], 0));
+            b = inv.map((row) => dot(row, rhs));
+        }
+        const v = new Array(p).fill(0);
+        v[j] = 1;
+        kept.forEach((k, i) => {
+            v[k] = -b[i];
+        });
+        const norm = Math.hypot(...v);
+        basis.push(v.map((t) => t / norm));
+        if (!near || !own.aliased.has(at))
+            return void judged.push(undefined);
+        // (rounding: a value of a column has an error of about 1e-16 of the largest, multiplied by its coefficient)
+        judged.push({ order, r: own.r, at, tolerance: 1e-8 * spreads[j] + 1e-13 * maxOf(v.map(Math.abs)) });
+    });
+    return { basis, scales, ...(judged.some((t) => t !== undefined) ? { judged } : {}) };
+}
+/** The null basis of a model of k responses with the same model matrix, its coefficients stacked by response */
+export function stackedNullBasis(of, k) {
+    const p = of.scales.length;
+    const block = (v, j) => Array.from({ length: k * p }, (_, i) => (Math.floor(i / p) === j ? v[i % p] : 0));
+    const responses = Array.from({ length: k }, (_, j) => j);
+    return {
+        basis: responses.flatMap((j) => of.basis.map((v) => block(v, j))),
+        scales: responses.flatMap(() => of.scales),
+        ...(of.judged === undefined ? {} : { judged: responses.flatMap((j) => of.judged.map((t) => (t === undefined ? t : { ...t, order: t.order.map((i) => j * p + i) }))) }),
+    };
+}
+/** The components of a linear function along the null vectors, 0 where they are rounding: all 0 for an estimable one */
+export function nullComponents(of, l) {
+    // (a grid's type, which is public, does not show `judged`)
+    const { judged } = of;
+    // (in the scaled columns: l / scale)
+    const ls = l.map((v, j) => v / of.scales[j]);
+    const size = maxOf(ls.map(Math.abs));
+    return of.basis.map((n, i) => {
+        const t = judged?.[i];
+        if (t === undefined) {
+            const v = dot(ls, n);
+            return Math.abs(v) > 1e-8 * size ? v : 0;
+        }
+        const m = rowOnBasis(t.r, t.order.map((j) => ls[j]));
+        return Math.abs(m[t.at]) > t.tolerance * maxOf(m.map(Math.abs)) ? m[t.at] * n[t.order[t.at]] : 0;
+    });
+}
+export function symInv(a) {
+    const n = a.length;
+    // Gauss-Jordan with partial pivoting (small matrices)
+    const m = a.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+    for (let c = 0; c < n; c++) {
+        let piv = c;
+        for (let r = c + 1; r < n; r++)
+            if (Math.abs(m[r][c]) > Math.abs(m[piv][c]))
+                piv = r;
+        [m[c], m[piv]] = [m[piv], m[c]];
+        const d = m[c][c];
+        for (let j = 0; j < 2 * n; j++)
+            m[c][j] /= d;
+        for (let r = 0; r < n; r++) {
+            if (r === c)
+                continue;
+            const f = m[r][c];
+            if (f === 0)
+                continue;
+            for (let j = 0; j < 2 * n; j++)
+                m[r][j] -= f * m[c][j];
+        }
+    }
+    return m.map((r) => r.slice(n));
+}
