@@ -371,6 +371,42 @@ describe("the remaining axes", () => {
     }
   }, 600_000);
 
+  // claude-code-work #29: the last two variables in closed form, a product rule or a lattice over the others
+  it("four to eight times against the one-factor integral, also with correlations near 1", () => {
+    // Z_j = l_j W + sqrt(1 - l_j^2) E_j: given W the variables are independent
+    const factor = (b: number, l: readonly number[]) => {
+      const M = 40_000, h = 24 / M;
+      let t = 0;
+      for (let k = 0; k <= M; k++) {
+        const z = -12 + k * h;
+        let logIn = 0;
+        for (const a of l) {
+          const s = Math.sqrt(1 - a * a);
+          logIn += Math.log1p(-Math.min(1 - 1e-17, (pnorm((-b - a * z) / s) as number) + (pnorm((-b + a * z) / s) as number)));
+        }
+        t += (k % M === 0 ? 1 : k % 2 ? 4 : 2) * Math.exp(-z * z / 2) * -Math.expm1(logIn);
+      }
+      return (t * h) / 3 / Math.sqrt(2 * Math.PI);
+    };
+    const cases: [string, number[], number][] = [
+      ["four, mixed signs", [0.9, 0.7, -0.4, 0.3], 2e-6], ["four at .99999", new Array<number>(4).fill(Math.sqrt(0.99999)), 2e-6],
+      ["five at .9999", new Array<number>(5).fill(Math.sqrt(0.9999)), 2e-6], ["six, mixed", [0.97, 0.9, 0.8, 0.6, -0.4, 0.2], 2e-6],
+      ["seven at .8", new Array<number>(7).fill(Math.sqrt(0.8)), 2e-6], ["eight at .5", new Array<number>(8).fill(Math.SQRT1_2), 2e-5],
+    ];
+    for (const [name, l, tol] of cases) {
+      const C = l.map((a, i) => l.map((c, j) => (i === j ? 1 : a * c)));
+      for (const b of [0.3, 2.2, 4]) expect(Math.abs(pmaxAbsExceed(b, C) / factor(b, l) - 1), `${name}, b ${b}`).toBeLessThan(tol);
+    }
+  }, 600_000);
+
+  it("a time that repeats another (r = ±1) changes nothing", () => {
+    const C = [[1, 0.5, 0.3, 0.2], [0.5, 1, 0.5, 0.3], [0.3, 0.5, 1, 0.5], [0.2, 0.3, 0.5, 1]];
+    for (const s of [1, -1]) {
+      const D = [...C.map((r) => [...r, s * r[1]!]), [...C[1]!.map((v) => s * v), 1]];
+      expect(pmaxAbsExceed(2.2, D)).toBe(pmaxAbsExceed(2.2, C));
+    }
+  });
+
   it("correlations at and near ±1", () => {
     const one = 2 * (pnorm(-1.5) as number);
     for (const r of [1, -1]) expect(Math.abs(pmaxAbsExceed(1.5, [[1, r, r], [r, 1, r], [r, r, 1]].map((row, i) => row.map((v, j) => (i === j ? 1 : r === -1 && i + j === 3 ? 1 : v))))) - one).toBeLessThan(1e-9);

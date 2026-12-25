@@ -4325,7 +4325,7 @@
 "timeROCAucDiff:x:label":"First time-ROC result",
 "timeROCAucDiff:y:help":"another, on the same subjects and times",
 "timeROCAucDiff:y:label":"Second time-ROC result",
-"timeROCCompare:options.adjusted:help":"Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With four or more\ntimes this can take from several seconds to minutes.",
+"timeROCCompare:options.adjusted:help":"Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With ten or more\ntimes this can take half a minute or longer.",
 "timeROCCompare:options.adjusted:label":"Adjust p-values for multiple times",
 "timeROCCompare:options:help":"`adjusted`",
 "timeROCCompare:options:label":"Options",

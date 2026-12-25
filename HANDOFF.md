@@ -18,7 +18,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
 - `ed055207d` 仕分けで見つかった誤りの直し (rlm・coxph の残差と coxZph・geeglm・nls・survreg・arima の非定常・loess)、型宣言 (#24)、Windows の試験 (#25)、arima0Filter を速く (#26)
 - `2973a94d4` 配列をオプションの位置に渡したときのエラー (#27、`pageTest` も)、`model.fn` (#28)
-- `dda03f56b` timeROCCompare の説明文に「時点が 4 つ以上だと遅い」(#29、計算の変更は見送り)
+- `dda03f56b` timeROCCompare の説明文 (#29)。その後ユーザーの決定で計算も直した: 最後の 2 変数を閉じた形 + Gauss-Legendre (4 時点 25 秒 → 0.02 秒、10 時点 約 30 秒)。記録は experiments/fix1493-mvn/log.ja.md
 - `487f632a1` 速さの試験は警告だけにする (`dev/fix-1.49.2-e` から)
 
 乱数照合の仕分けは終わった (記録は下の experiments、直した後の数は次のとおり)。違いのあった例のうち rlm 187 件、survreg 28 件は全部、nls 659/680 件、arima 168/169 件が R と同じか上。geeglm は 12 件がまだエラー (完全分離など)、nls は 21 件がまだエラー。

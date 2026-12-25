@@ -4325,7 +4325,7 @@
 "timeROCAucDiff:x:label":{"text":"Premier résultat time-ROC","en":"090f847c12f8","source":"machine"},
 "timeROCAucDiff:y:help":{"text":"un autre, sur les mêmes sujets et aux mêmes temps","en":"310fc5664f3c","source":"machine"},
 "timeROCAucDiff:y:label":{"text":"Second résultat time-ROC","en":"67a077fdc74d","source":"machine"},
-"timeROCCompare:options.adjusted:help":{"text":"Renvoyer aussi les valeurs p ajustées pour les différents temps (le maximum des statistiques corrélées). Par défaut false. À partir de quatre temps, le calcul peut prendre de plusieurs secondes à plusieurs minutes.","en":"780733a929c3","source":"machine"},
+"timeROCCompare:options.adjusted:help":{"text":"Renvoyer aussi les valeurs p ajustées pour les différents temps (le maximum des statistiques corrélées). Par défaut false. À partir de dix temps, le calcul peut prendre une demi-minute ou plus.","en":"74a72bedd461","source":"machine"},
 "timeROCCompare:options.adjusted:label":{"text":"Ajuster les valeurs p pour plusieurs temps","en":"140f5850c327","source":"machine"},
 "timeROCCompare:options:help":{"text":"`adjusted`","en":"de4becb11ffa","source":"machine"},
 "timeROCCompare:options:label":{"text":"Options","en":"d0db8b5e364b","source":"machine"},
