@@ -15,6 +15,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `loess`: `parametric` and `dropSquare` took a name or an index that is no predictor without a message; now a RangeError.
 
+- `regtest(fit, x)`, `rma(escalcResult, x)` and `pageTest(matrix, x)`: an array in the place of the options was ignored; now a RangeError.
+
 ### Changed
 
 - `arima` with the default `method: "CSS-ML"` no longer stops with "non-stationary AR part from CSS" (R's error): the maximum likelihood search then starts from points inside the stationary region.
@@ -38,6 +40,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `coxphResiduals` (martingale, deviance, Schoenfeld, partial) and `coxZph`: a coefficient that goes to infinity and is reported as NaN (such as a group of one subject who dies first) was taken as 0, unlike in the log-likelihood and the linear predictors.
 - `geeglm`: one outlying covariate value whose fitted probability or mean is almost 0 stopped the fit with "singular working information matrix".
 - `survreg`: some fits stopped short of the maximum likelihood with the warning "Ran out of iterations"; the search now goes on to the maximum.
+- `emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit; now it is that of the call.
 - `predictArima` after `method: "CSS"`: the forecasts and their standard errors were NaN where the fitted AR part is not stationary.
 
 ## 1.49.2 - 2026-12-24

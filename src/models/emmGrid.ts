@@ -134,10 +134,10 @@ export interface CovBasis {
 }
 export const COV_BASIS = "covBasis";
 
-/** The model of a fit (cached with the fit) */
+/** The model of a fit (cached with the fit; `fn` is that of this call, not of the one that made the model: 1.49.3) */
 export function emmModelOf(fn: string, fit: object): EmmModel {
   const cached = typeof fit === "object" && fit !== null ? stateOf<EmmModel>(fit, MODEL) : undefined;
-  if (cached !== undefined) return cached;
+  if (cached !== undefined) return cached.fn === fn ? cached : { ...cached, fn };
   const m = buildModel(fn, fit);
   attachState(fit, MODEL, m);
   return m;

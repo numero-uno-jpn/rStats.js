@@ -1589,6 +1589,8 @@ export function rma(
   viOrOptions = naNumbers(viOrOptions); // generated: na-normalize.mjs
   maybeOptions = naOptions(maybeOptions, ["mods", "weights"]); // generated: na-normalize.mjs
   const isEscalc = typeof yi === "object" && "yi" in yi;
+  // (an array in the place of the options was ignored; 1.49.3)
+  if (isEscalc) checkOptions(viOrOptions, RMA_KEYS, "rma");
   const y = Array.from(isEscalc ? (yi as EscalcResult).yi : (yi as readonly number[]));
   const opts = ((isEscalc ? viOrOptions : maybeOptions) as RmaOptions | undefined) ?? {};
   const v = Array.from(isEscalc ? (yi as EscalcResult).vi : ((viOrOptions as readonly number[] | undefined) ?? []));
@@ -2117,6 +2119,8 @@ export function regtest(
   viOrOptions = naNumbers(viOrOptions); // generated: na-normalize.mjs
   maybeOptions = naOptions(maybeOptions, ["ni"]); // generated: na-normalize.mjs
   const isFit = typeof x === "object" && "beta" in x;
+  // (an array in the place of the options was ignored; 1.49.3)
+  if (isFit) checkOptions(viOrOptions, REGTEST_KEYS, "regtest");
   const options = ((isFit ? viOrOptions : maybeOptions) as RegtestOptions | undefined) ?? {};
   checkChoice("regtest", "model", options.model, ["rma", "lm"]);
   const model = options.model ?? "rma",

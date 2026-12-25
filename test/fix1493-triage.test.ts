@@ -2,6 +2,10 @@
 // The expected values are those of R 4.6.2 (MASS, geepack, survival, stats) unless noted.
 import { describe, expect, it } from "vitest";
 import { arima } from "../src/timeseries/arima.js";
+import { emmeans, emtrends } from "../src/models/emmeans.js";
+import { lm } from "../src/models/lm.js";
+import { regtest, rma } from "../src/models/metaAnalysis.js";
+import { pageTest } from "../src/htest/rankTests.js";
 import { coxph } from "../src/models/coxph.js";
 import { coxphResiduals } from "../src/models/coxphResiduals.js";
 import { coxZph } from "../src/models/coxZph.js";
@@ -94,5 +98,26 @@ describe("loess", () => {
     expect(() => loess("y ~ x + z", d, { parametric: ["nosuch"] as never })).toThrow(RangeError);
     expect(() => loess("y ~ x + z", d, { dropSquare: [2] })).toThrow(/dropSquare/);
     expect(loess("y ~ x + z", d, { parametric: [1], span: 1 }).fitted).toHaveLength(10);
+  });
+});
+
+describe("an array in the place of the options (claude-code-work #27)", () => {
+  const yi = [0.1, 0.3, -0.2, 0.5, 0.4, 0.2], vi = [0.02, 0.05, 0.03, 0.08, 0.04, 0.06];
+  it("is an error", () => {
+    expect(() => regtest(rma(yi, vi), [1, 2, 3])).toThrow(/unknown option '0'/);
+    expect(() => rma({ yi, vi } as never, [1, 2, 3])).toThrow(/unknown option '0'/);
+    expect(() => pageTest([[1, 2, 3], [2, 1, 3], [1, 3, 2]], [1, 2, 3] as never)).toThrow(/unknown option '0'/);
+    expect(regtest(yi, vi).pval).toBeCloseTo(regtest(rma(yi, vi)).pval, 12);
+  });
+});
+
+describe("emtrends after emmeans on the same fit (claude-code-work #28)", () => {
+  it("has its own name in model.fn, and the same result", () => {
+    const d = { y: [1, 3, 2, 5, 4, 6, 7, 9], x: [1, 2, 3, 4, 1, 2, 3, 4], g: ["a", "a", "a", "a", "b", "b", "b", "b"] };
+    const f1 = lm("y ~ x * g", d), f2 = lm("y ~ x * g", d);
+    emmeans(f2, "g");
+    const a = emtrends(f1, "g", { var: "x" }), b = emtrends(f2, "g", { var: "x" });
+    expect(b.model.fn).toBe("emtrends");
+    expect(JSON.stringify(b)).toBe(JSON.stringify(a));
   });
 });
