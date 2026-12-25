@@ -26,7 +26,7 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 
 ### 次にやること
 1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
-2. 公開の後: nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験。ユーザーが 2026-12-25 に決めた名前) を CPU の 1/4 で流し続ける仕組みの設計は briefs/differential-fuzzing.ja.md (案、ユーザーの確認待ち)。道具作りと運転は、その確認の後。文書の「乱数照合」「R との照合」は次の版でこの名前にそろえる。
+2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験。ユーザーが 2026-12-25 に決めた名前) を CPU の 1/4 で流し続ける仕組み。設計・決定・分かったことは briefs/differential-fuzzing.ja.md。道具は非公開にした `rstats-fuzz` の main (`src/watch.mjs`、`ops/watch.sh`、`ops/faults.sh`、台帳 `config/ledger.json`)。わざと入れた誤り 3 つはすべて報告に出た。**一晩の試運転中**: 2026-12-25 21:57 から 9 時間、5 関数 (groupTest, glm, rlm, coxph, arima)、1.49.3。nucbox の `~/repos/rstats-fuzz` で `FUZZ_OUT=$HOME/fuzz/trial-night ops/watch.sh status` と `report` を見る。次: 報告を仕分け (`node fuzz.mjs judge "<種類>" --as ... --note ...` を手元で書いて push)、合格なら全関数での常時運転をユーザーに確認。文書の「乱数照合」「R との照合」は次の版で差分ファジングにそろえる。
 3. 次の版へ回したもの: smoothSpline の GCV の桁落ち、smoothSpline の GCV の谷が 2 つあるときの選び方 (R の結果を見て決める)、rq の `se: "rank"` のエラー (34 件)、決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
 4. R への報告の候補 (送るのはユーザー): `arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
 
