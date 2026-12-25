@@ -133,7 +133,8 @@ describe("glmConfint: every limit a root of the profile (1.47.0, D1500)", () => 
     expect(c.lower[0]).toBe(-Infinity);
     expect(c.upper[1]).toBe(Infinity);
     expect(c.lower[1]).toBeCloseTo(0.7355939413096605, 10);
-    expect(c.upper[0]).toBeCloseTo(-3.8781473235691966, 10);
+    // (the root in 40 digits by mpmath; it was -3.8781473235691966 until 1.49.3)
+    expect(c.upper[0]).toBeCloseTo(-3.878147325919337, 10);
   });
 
   it("a profile that levels off below the cutoff gives an infinite limit (inverse Gaussian, log link, a group)", () => {

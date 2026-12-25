@@ -518,8 +518,8 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         xw.push(x[i]!.map((v) => v * s));
       }
       q = qr(xw, { tol });
-      const size = maxOf(rows.map((i) => Math.abs(sqrtW[i]! * eta[i]!)));
-      const byScore = previous !== undefined && pearson.some((r) => Math.abs(r) > HUGE_PEARSON * size);
+      const size = maxOf(rows.map((i) => sqrtW[i]! * Math.max(1, Math.abs(eta[i]!))));
+      const byScore = previous !== undefined && UNITLESS_ETA.has(fam.name) && pearson.some((r) => Math.abs(r) > HUGE_PEARSON * size);
       const b = byScore ? scoreStep(q, xw, pearson, previous!) : qrCoef(q, zw);
       if (b.some((v, j) => q!.pivot.indexOf(j) < q!.rank && !Number.isFinite(v))) {
         warnings.add(`non-finite coefficients at iteration ${iter}`);
@@ -670,8 +670,8 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
 /** The halvings of a step whose deviance is not finite: from the largest double to 1 */
 const FAR_HALVINGS = 1100;
 /**
- * The Pearson residual, in units of the largest sqrt(W) |eta| of the rows (so that it does not depend on those of the
- * response and the weights), above which the working response of a row costs the other rows their digits
+ * The Pearson residual, in units of the largest sqrt(W) max(1, |eta|) of the rows (so that it does not depend on those
+ * of the weights; only for the links whose linear predictor has no units), above which the working response of a row costs the other rows their digits
  */
 const HUGE_PEARSON = 2 ** 26;
 
