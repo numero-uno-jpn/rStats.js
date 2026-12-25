@@ -4325,7 +4325,7 @@
 "timeROCAucDiff:x:label":{"text":"첫 번째 시간의존 ROC 결과","en":"090f847c12f8","source":"machine"},
 "timeROCAucDiff:y:help":{"text":"같은 대상과 시점에 대한 다른 결과입니다.","en":"310fc5664f3c","source":"machine"},
 "timeROCAucDiff:y:label":{"text":"두 번째 시간의존 ROC 결과","en":"67a077fdc74d","source":"machine"},
-"timeROCCompare:options.adjusted:help":{"text":"여러 시점에 대해 보정된 p 값(상관된 통계량의 최댓값)도 포함합니다. 기본값은 false입니다.","en":"1c97aae3a998","source":"machine"},
+"timeROCCompare:options.adjusted:help":{"text":"여러 시점에 대해 보정된 p 값(상관된 통계량의 최댓값)도 포함합니다. 기본값은 false입니다. 시점이 4개 이상이면 계산에 몇 초에서 몇 분까지 걸릴 수 있습니다.","en":"780733a929c3","source":"machine"},
 "timeROCCompare:options.adjusted:label":{"text":"여러 시점에 대한 p 값 보정","en":"140f5850c327","source":"machine"},
 "timeROCCompare:options:help":{"text":"`adjusted`","en":"de4becb11ffa","source":"machine"},
 "timeROCCompare:options:label":{"text":"옵션","en":"d0db8b5e364b","source":"machine"},

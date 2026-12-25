@@ -2675,9 +2675,9 @@
     "ja": "{@link timeROCCompare} のオプションです。"
   },
   "TimeROCCompareOptions.adjusted#summary": {
-    "hash": "1c97aae3a998",
-    "en": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.",
-    "ja": "複数の時点について調整した p 値も返します (相関のある統計量の最大値によります)。既定値は false です。"
+    "hash": "780733a929c3",
+    "en": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With four or more\ntimes this can take from several seconds to minutes.",
+    "ja": "複数の時点について調整した p 値も返します (相関のある統計量の最大値によります)。既定値は false です。時点が 4 つ以上だと、計算に数秒から数分かかることがあります。"
   },
   "TimeROCCompareResult#summary": {
     "hash": "ae9db25b5e5b",

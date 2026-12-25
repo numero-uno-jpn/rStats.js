@@ -68,7 +68,7 @@
                 "required": false,
                 "tsType": "boolean",
                 "default": false,
-                "description": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.",
+                "description": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With four or more\ntimes this can take from several seconds to minutes.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -525,7 +525,7 @@
         "widget": "checkbox",
         "order": 3,
         "label": "Adjust p-values for multiple times",
-        "help": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false.",
+        "help": "Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With four or more\ntimes this can take from several seconds to minutes.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

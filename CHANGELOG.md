@@ -21,6 +21,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `arima` with the default `method: "CSS-ML"` no longer stops with "non-stationary AR part from CSS" (R's error): the maximum likelihood search then starts from points inside the stationary region.
 - `nls`: a fit with an outlier or other large residuals ended in "number of iterations exceeded" though it was at the solution; where the Gauss-Newton iterations fail, the fit is now made again with Newton's steps. Fits that converged before are the same.
+- `timeROCCompare`: the description of `adjusted` says that it is slow with four or more times. The results are the same.
 - Types: `ldaPredict` and `predictionBandData` take `newdata` as columns by name, and `lda` a `null` in `grouping` (the row is left out), as they already did at run time.
 - `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest`: its description says that it adjusts p values only and that confidence intervals do not change, as in emmeans. The results are the same.
 

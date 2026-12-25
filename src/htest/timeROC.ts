@@ -887,7 +887,10 @@ export function timeROCConfint(fit: TimeROCResult, options: TimeROCConfintOption
  * @category Survival analysis
  */
 export interface TimeROCCompareOptions {
-  /** Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. */
+  /**
+   * Also the p-values adjusted for the several times (the maximum of the correlated statistics). Default false. With four or more
+   * times this can take from several seconds to minutes.
+   */
   adjusted?: boolean;
 }
 
