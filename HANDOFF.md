@@ -5,9 +5,9 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.49.3 (誤りの直し) を公開中、npm の承認待ち (2026-12-25)
+## 今の状態: 1.49.3 (誤りの直し) を公開済み (2026-12-25)
 
-**1.49.3 の作業ブランチは `dev/fix-1.49.3` (worktree `.claude/worktrees/uispec`)。この HANDOFF と照合の記録もここに移した (`dev/fix-1.49.2-e` にはもう書かない)。** ブランチを push して CI で全試験を流す (`gh workflow run ci.yml --ref dev/fix-1.49.3 -f full=true`)。まだ公開していない。npm の最新は rStats.js 1.49.2 と rstats-ui 0.6.1。
+**1.49.3 の作業ブランチは `dev/fix-1.49.3` (worktree `.claude/worktrees/uispec`)。この HANDOFF と照合の記録もここに移した (`dev/fix-1.49.2-e` にはもう書かない)。** ブランチを push して CI で全試験を流す (`gh workflow run ci.yml --ref dev/fix-1.49.3 -f full=true`)。npm の最新は rStats.js 1.49.3 と rstats-ui 0.6.1。
 
 入っているコミット (中身は CHANGELOG の 1.49.3):
 - `dcdd590b1` crossAdjust の説明と検査 (claude-code-work #20)
@@ -25,8 +25,8 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は手元で通っている。
 
 ### 次にやること
-1. 1.49.3 の公開の残り (ユーザーの指示で 2026-12-25 に main への push とタグまで): npm の承認 (ユーザー) → 公開後の確認 (レジストリ、jsDelivr の入口と chunk、Pages、デモ) → 作業ブランチの先端をタグ `archive/fix-1.49.3` に。CI の全試験は e0ea2d2ea で全部緑 (run 51772427114、18,721 件)。
-2. 公開の後: nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験。ユーザーが 2026-12-25 に決めた名前) を CPU の 1/4 で流し続ける仕組みの設計を 1 枚の文書にまとめて見せる。道具作りと運転は、その確認の後。文書の「乱数照合」「R との照合」は次の版でこの名前にそろえる。
+1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
+2. 公開の後: nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験。ユーザーが 2026-12-25 に決めた名前) を CPU の 1/4 で流し続ける仕組みの設計は briefs/differential-fuzzing.ja.md (案、ユーザーの確認待ち)。道具作りと運転は、その確認の後。文書の「乱数照合」「R との照合」は次の版でこの名前にそろえる。
 3. 次の版へ回したもの: smoothSpline の GCV の桁落ち、smoothSpline の GCV の谷が 2 つあるときの選び方 (R の結果を見て決める)、rq の `se: "rank"` のエラー (34 件)、決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
 4. R への報告の候補 (送るのはユーザー): `arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
 
