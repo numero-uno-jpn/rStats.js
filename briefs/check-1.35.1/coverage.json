@@ -1026,7 +1026,23 @@
   "accuracy: fitted=undefined": 8
  },
  "exemptReached": [],
- "factorFiles": [],
+ "factorFiles": [
+  "briefs/check-1.35.1/factors/causal.json",
+  "briefs/check-1.35.1/factors/emmeans.json",
+  "briefs/check-1.35.1/factors/io.json",
+  "briefs/check-1.35.1/factors/multivariate.json",
+  "briefs/check-1.35.1/factors/plot.json",
+  "briefs/check-1.35.1/factors/regression.json",
+  "briefs/check-1.35.1/factors/smoothing.json",
+  "briefs/check-1.35.1/factors/timeseries.json",
+  "briefs/check-1.35.1/factors/special.json",
+  "briefs/check-1.35.1/factors/distributions.json",
+  "briefs/check-1.35.1/factors/tests.json",
+  "briefs/check-1.35.1/factors/linalg.json",
+  "briefs/check-1.35.1/factors/descriptive.json",
+  "briefs/check-1.35.1/factors/numerics.json",
+  "briefs/check-1.35.1/factors/mixed.json"
+ ],
  "problems": [],
  "uncovered": {
   "functions": [],
@@ -20965,7 +20981,7 @@
    },
    "axisGaps": [],
    "factors": 26,
-   "groups": 4,
+   "groups": 5,
    "pairs": {
     "total": 1991,
     "uncovered": 280
