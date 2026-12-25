@@ -1004,7 +1004,8 @@ export function timeROCCompare(x: TimeROCResult, y: TimeROCResult, options: Time
  * is left is a smooth function of i − 2 variables, for which a product Gauss-Legendre rule converges geometrically
  * (measured in experiments/fix1493-mvn/). Where that rule would need too many
  * points (many times, or correlations very near ±1), a Richtmyer lattice over the same function, up to a fixed number
- * of points (fixed shifts from a private generator: no use of the user's random numbers).
+ * of points, where the error can reach about 1e-5 (fixed shifts from a private generator: no use of the user's random
+ * numbers).
  *
  * @internal
  */

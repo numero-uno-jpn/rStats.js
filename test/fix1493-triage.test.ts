@@ -14,6 +14,7 @@ import { loess } from "../src/smoothing/loess.js";
 import { nls } from "../src/models/nls.js";
 import { rlm } from "../src/models/rlm.js";
 import { survreg } from "../src/models/survreg.js";
+import { tobit } from "../src/models/tobit.js";
 
 const near = (got: Iterable<number>, want: readonly number[], digits: number): void => {
   const g = [...got];
@@ -62,6 +63,22 @@ describe("coxph with a group of one subject who dies first", () => {
   });
 });
 
+describe("survreg where the likelihood has no maximum", () => {
+  // (found by comparing with 1.49.2 on random data: the search for a higher likelihood reported these as converged)
+  it("keeps the warning: three uncensored rows fitted exactly, and a group that is all censored", () => {
+    const f = tobit("y ~ x + g", { y: [0, 0, 0, 0, 0, 6.6, 0, 0, 2.22, 2.22], x: [-1.44, -0.56, -0.5, 0.48, -0.35, 6.16, 0.04, -1.24, 1.52, 1.29], g: [..."cbbabbaaaa"] }, { dist: "logistic" });
+    expect(f.warnings.join()).toMatch(/did not converge/);
+    const e = {
+      x1: [0.12, -1.58, -0.72, -0.96, 0.13, -0.34, -1.76, -0.1, 0.74, 0.36, -0.11, 0, 0.47, -1.95, -0.27],
+      x2: [21.8, 18.1, 32.7, 23.1, 19.9, 19.9, 22, 25.5, 24.6, 32, 25.8, 25.4, 18.1, 22.6, 23.7],
+      g: ["B", "B", "B", "B", "C", "C", "C", "D", "D", "D", "D", "D", "D", "A", "A"],
+      time: [5.58, 7.21, 8.42, 0.462, 4.07, 6.47, 6.95, 5.5, 5.73, 5.82, 7.76, 7.36, 7.78, 10.1, 7.19],
+      status: [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+    };
+    expect(survreg("Surv(time, status) ~ x1 + x2 + g", e).warnings.join()).toMatch(/did not converge/);
+  });
+});
+
 describe("survreg", () => {
   it("goes on to the maximum where the iterations stop short of it", () => {
     const f = survreg("Surv(time, status) ~ x1 + g + g:x1", {
@@ -71,7 +88,15 @@ describe("survreg", () => {
       status: [0, 0, 0, 0, 0, 1, 1, 1, null, 1, 1, 1, 1, 1, 1],
     });
     expect(f.loglik[1]).toBeCloseTo(-15.150651474, 6);
-    expect(f.warnings.join()).not.toMatch(/Ran out/);
+    // (the one usable row of group A is censored: its coefficient goes to infinity, the others are found)
+    expect(f.warnings.join()).toMatch(/did not converge/);
+  });
+
+  it("says that it converged where the maximum exists", () => {
+    const y = [3775.24, 20097.46, 0, 10419.8, 0, 0, 0, 5536.77, 47499.68, 21130.95, 24497.98];
+    const f = tobit("y ~ x + g", { y, x: [-0.16, 0.41, -1.46, 1.18, -0.61, -8.94, -1.55, 1.74, 4.22, 0.85, -0.02], g: [..."aaaaaaabccc"] }, { dist: "logistic" });
+    expect(f.loglik[1]).toBeCloseTo(-70.85502243, 6); // 1.49.2: -77.27 with the warning
+    expect(f.warnings).toEqual([]);
   });
 });
 

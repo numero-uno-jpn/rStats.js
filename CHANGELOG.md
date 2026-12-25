@@ -21,7 +21,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `arima` with the default `method: "CSS-ML"` no longer stops with "non-stationary AR part from CSS" (R's error): the maximum likelihood search then starts from points inside the stationary region.
 - `nls`: a fit with an outlier or other large residuals ended in "number of iterations exceeded" though it was at the solution; where the Gauss-Newton iterations fail, the fit is now made again with Newton's steps. Fits that converged before are the same.
-- `timeROCCompare` with `adjusted: true` and four or more times: about 1000 times faster (four times: 25 s to 0.02 s; seven: 1 s; ten: about 30 s; claude-code-work #29). The last two variables of each term are integrated in closed form and the others by a Gauss-Legendre rule. The adjusted p-values move by about 1e-6 of their value or less (1e-5 with eight or more times).
+- `timeROCCompare` with `adjusted: true` and four or more times: about 1000 times faster (four times: 25 s to 0.02 s; seven: 1 s; ten: about 30 s; claude-code-work #29). The last two variables of each term are integrated in closed form and the others by a Gauss-Legendre rule. The adjusted p-values move by about 1e-6 of their value (1e-5 with eight or more times, or with correlations very near 1).
 - Types: `ldaPredict` and `predictionBandData` take `newdata` as columns by name, and `lda` a `null` in `grouping` (the row is left out), as they already did at run time.
 - `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest`: its description says that it adjusts p values only and that confidence intervals do not change, as in emmeans. The results are the same.
 
@@ -40,7 +40,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `rlm`: with a group of one row the iterations could stop at once, far from the solution, with `converged: true` and no warning. (Also where another column is fitted exactly.)
 - `coxphResiduals` (martingale, deviance, Schoenfeld, partial) and `coxZph`: a coefficient that goes to infinity and is reported as NaN (such as a group of one subject who dies first) was taken as 0, unlike in the log-likelihood and the linear predictors.
 - `geeglm`: one outlying covariate value whose fitted probability or mean is almost 0 stopped the fit with "singular working information matrix".
-- `survreg`: some fits stopped short of the maximum likelihood with the warning "Ran out of iterations"; the search now goes on to the maximum.
+- `survreg`: some fits stopped short of the maximum likelihood with the warning "Ran out of iterations"; the search now goes on to the maximum. Where a coefficient has none (it goes to infinity), the others are taken there and the warning stays.
 - `emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit; now it is that of the call.
 - `predictArima` after `method: "CSS"`: the forecasts and their standard errors were NaN where the fitted AR part is not stationary.
 

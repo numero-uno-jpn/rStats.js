@@ -41,9 +41,8 @@ the whole suite with coverage (both 2026-12-24).
 
 ## Random comparison with R
 
-[rstats-fuzz](https://github.com/numero-uno-jpn/rstats-fuzz) (public, with what it needs to be run again) gives the same
-random data and options to rStats.js and to R and compares the results (differential testing). It puts in more often than real data do what
-faults were found with: values far from 0, very large and small units, ties, outliers, missing values, small and unequal
+The same random data and options are given to rStats.js and to R, and the results are compared (differential testing).
+The data have more often than real data do what faults were found with: values far from 0, very large and small units, ties, outliers, missing values, small and unequal
 groups. For 1.49.2, 20 functions or sets of functions were run with 5,000 data sets each (2026-12-24).
 
 | | |
@@ -229,14 +228,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 703 |
+| design choice | 705 |
 | R fails | 417 |
 | R inaccurate | 255 |
-| R bug | 183 |
+| R bug | 184 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1700 |
+| **total** | 1703 |
 <!-- /reliability:differences -->
 
 ## Wrong results found in released versions

@@ -34,7 +34,8 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 - 記録: `experiments/fuzz-nucbox-2026-12-25.ja.md` (直したもの・rStats.js が正しかったもの・未調査)。
 - `nucbox-m3plus` (WSL2、つなぎ方は記憶の nucbox-linux-test-machine): 報告は `~/fuzz/night1/all/report.md` (前からの 20 種類) と `~/fuzz/night2/all/report.md` (新しい 22 種類)、同じ所に `state.json`。照合の道具は `~/repos/rstats-fuzz-more` (Mac では `~/repos/EMUYN/rstats-fuzz-more`、ブランチ `dev/more-functions`、未 push)。
 - `experiments/fuzz-nucbox-tools/`: `show.sh 'fn#seed' …` (1.49.2 で縮めた例を出す)、`bundle.sh <フォルダ>` (直した版を 1 つのファイル `fixed.mjs` に。`fuzz.mjs … --lib <絶対パス>` で使う)、`only.mjs` (違いのあった種だけを流し直す)。
-- 公開 repo の `rstats-fuzz` に未公開の版を置かない。
+- 公開 repo の `rstats-fuzz` は 2026-12-25 にユーザーの指示で archive にした (もう使わない)。docs/reliability.md (英日) の紹介も削った。R との照合は nucbox で。
+- 直した版の再照合: `regress.mjs` (1.49.2 と新しい版で答えが変わった例だけ R で判定) と `pairs.mjs` (R の台本がない関数を 1.49.2 と比べる)。
 
 ### 進め方 (ユーザーの指示)
 - **1 つずつ短いコマンドに分ける。** 長い heredoc や複数の調査を 1 つに詰めると、許可の判定で止められる。ファイルは Write・Edit で作る。

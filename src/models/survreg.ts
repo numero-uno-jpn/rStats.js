@@ -916,14 +916,20 @@ function fitCore(
   }
   // Iterations that ended short of the maximum (steps cut back to nothing, or steps from the scores alone, far from the
   // solution; R reached a higher likelihood): on from the last point by Newton steps whose information is raised on its
-  // diagonal until the likelihood rises, to where a full Newton step no longer raises it (1.49.3). Not with a maxiter
-  // below the default, which asks for the iterations themselves
+  // diagonal until the likelihood rises, to where a full Newton step neither raises it nor moves the fit (1.49.3). Not
+  // with a maxiter below the default, which asks for the iterations themselves
   if (!converged && maxiter >= 30 && Number.isFinite(best)) {
     const at = b.slice();
-    let e = evaluate(at, true), raise = 0, reached = false;
-    for (let tries = 0; tries < 500 && !reached; tries++) {
+    let e = evaluate(at, true), raise = 0, reached = false, level = 0;
+    // The largest change of a linear predictor, in units of its scale, or of a log scale by a step. Where a coefficient
+    // goes to infinity (a group whose rows are all censored) or a scale to 0 (rows fitted exactly), the likelihood
+    // levels off while the Newton steps stay near 1, or the information of its column goes to 0: there is no maximum.
+    // The other coefficients are found, so the point is taken, but the warning stays
+    const moves = (step: number[]) => Math.max(...step.slice(p).map(Math.abs), ...design.map((row, i) =>
+      (weights[i]! > 0 ? Math.abs(dot(row, step.slice(0, p))) / (fixed ?? Math.exp(at[p + strata[i]!]!)) : 0)));
+    for (let tries = 0; tries < 500 && !reached && level < 8; tries++) {
       if (![e.ll, ...e.u, ...e.H.flat()].every(Number.isFinite) || e.kU !== e.kH) break;
-      const own = factorAt(e).rank >= 0;
+      const { rank: ownRank } = factorAt(e), own = ownRank >= 0;
       const size = kept.map((j) => Math.abs(e.H[j]![j]!) + Math.abs(e.B[j]![j]!));
       const raised = Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_, j) => -e.H[i]![j]!));
       kept.forEach((j, i) => (raised[j]![j]! += raise * size[i]!));
@@ -931,8 +937,12 @@ function fitCore(
       const step = rank >= 0 ? cholSolve(raised, e.u) : undefined;
       const next = step?.every(Number.isFinite) ? evaluate(at.map((x, j) => x + step[j]!), true) : undefined;
       // (within the relative tolerance by a full Newton step: the end)
-      if (next && own && raise === 0 && Math.abs(next.ll - e.ll) <= tol * Math.abs(next.ll + llShift)) reached = true;
-      if (next && next.ll >= e.ll) {
+      const flat = next !== undefined && own && raise === 0 && Math.abs(next.ll - e.ll) <= tol * Math.abs(next.ll + llShift);
+      if (flat) {
+        level++;
+        reached = ownRank === kept.length && moves(step!) <= 1e-3;
+      }
+      if (next && (flat || next.ll >= e.ll)) {
         at.forEach((x, j) => (at[j] = x + step![j]!));
         e = next;
         raise = raise < 1e-6 ? 0 : raise / 10;
@@ -944,14 +954,14 @@ function fitCore(
     if (fixed === undefined) {
       const sides = Array.from({ length: k }, () => new Set<number>());
       status.forEach((v, i) => weights[i]! > 0 && sides[strata[i]!]!.add(v));
-      if (sides.some((v) => v.size === 1 && (v.has(0) || v.has(2)))) reached = false;
+      if (sides.some((v) => v.size === 1 && (v.has(0) || v.has(2)))) level = 0;
     }
     // (fits that ran out of iterations next to the maximum are left as R's, with the warning)
-    if (reached && e.ll > best + 1e-6 * (1 + Math.abs(best))) {
+    if (level > 0 && e.ll > best + 1e-6 * (1 + Math.abs(best))) {
       b.splice(0, b.length, ...at);
       best = e.ll;
-      converged = true;
-      stalled = false;
+      converged = reached;
+      stalled = !reached;
     }
   }
   if ((iter === maxiter && maxiter >= 2 && !converged) || stalled) warn = true;
