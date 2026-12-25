@@ -424,11 +424,12 @@ interface FilterResult { ssq: number; sumlog: number; nu: number; resid: number[
  * Kalman filter of y (NaN missing) for the model; prediction variances in units of sigma2. `diffuse` holds the
  * observations that determine the past levels, which are no part of the likelihood; without it these are the ones whose
  * prediction variance is 1e4 or more. `beside` are series filtered with the same gains (their values count where y is
- * observed).
+ * observed). `wide`: from a wide prior for the ARMA block in place of its stationary covariance.
  */
-function kalman(y: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], kappa: number, light = false, diffuse?: ReadonlySet<number>, beside?: readonly (readonly number[])[]): FilterResult {
+function kalman(y: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], kappa: number, light = false, diffuse?: ReadonlySet<number>, beside?: readonly (readonly number[])[], wide = false): FilterResult {
   const p = phi.length, q = theta.length; const r = Math.max(p, q + 1); const nd = delta.length; const rd = r + nd;
-  const P0 = stationaryCovariance(phi, theta, r);
+  const spread = 1e6 * theta.reduce((s, v) => s + v * v, 1);
+  const P0 = wide ? Array.from({ length: r }, (_, i) => Array.from({ length: r }, (_, j) => (i === j ? spread : 0))) : stationaryCovariance(phi, theta, r);
   const ph = new Float64Array(r); for (let i = 0; i < p; i++) ph[i] = phi[i]!;
   const dl = Float64Array.from(delta);
   let a = new Float64Array(rd);
@@ -508,6 +509,11 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
   }
   void M;
   if (light) return { ssq, sumlog, nu, resid, a: [], P: [], counted, ...(innovations && { innovations }) };
+  // An AR part that is not stationary (CSS does not exclude it) has no stationary covariance to start from: what comes out
+  // of its equations can overflow or be no covariance, and the state, the forecasts or their standard errors were NaN
+  // (1.49.3). Where that shows in the final state the filter runs again from a wide prior, which the observations outweigh
+  const unusable = (v: number, i: number): boolean => !Number.isFinite(v) || !(P[i * rd + i]! > -1e-6);
+  if (!wide && p > 0 && a.some(unusable) && arToPacf(phi).some(Number.isNaN)) return kalman(y, phi, theta, delta, kappa, light, diffuse, beside, true);
   const Pout: number[][] = []; for (let i = 0; i < rd; i++) Pout.push(Array.from(P.subarray(i * rd, (i + 1) * rd)));
   return { ssq, sumlog, nu, resid, a: Array.from(a), P: Pout, counted };
 }
