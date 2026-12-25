@@ -338,7 +338,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `glm` と `glmSummary` / `glm` とそのすべての関数 | 59.8 / 79.0 KB |
 | `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 46.1 / 103.1 KB |
 | `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 70.9 / 98.6 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 69.6 / 30.9 / 18.7 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 69.6 / 31.0 / 18.7 KB |
 | `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 42.3 / 86.5、89.1 KB |
 | `coxme` とすべての関数 (`/mixed` から) | 70.2 KB |
 | `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 109.1 / 133.1 KB |

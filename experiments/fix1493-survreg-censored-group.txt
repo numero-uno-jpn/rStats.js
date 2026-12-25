@@ -1,0 +1,15 @@
+[1] 22
+[1] -30.8996621493 -27.4642277187
+    (Intercept)              x1              x2              gB              gC 
+ 13.47920594096  -0.07106588044  -0.00278721716 -11.58277517333 -11.54469588000 
+             gD 
+             NA 
+[1] 0.344246545
+[1] 30
+[1] -15.6071130457 -11.9729501764
+ (Intercept)            x           g1           g2           gs 
+ 3.561831097  0.643192077  8.398681895 -1.056764436  0.864114990 
+[1] 0.460514499
+Warning message:
+In survreg.fit(X, Y, weights, offset, init = init, controlvals = control,  :
+  Ran out of iterations and did not converge

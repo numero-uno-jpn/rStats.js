@@ -82,7 +82,7 @@ describe("coxph with a group of one subject who dies first", () => {
 
 describe("survreg where the likelihood has no maximum", () => {
   // (found by comparing with 1.49.2 on random data: the search for a higher likelihood reported these as converged)
-  it("keeps the warning: three uncensored rows fitted exactly, and a group that is all censored", () => {
+  it("keeps the warning where three uncensored rows are fitted exactly; a group that is all censored ends as in R, without one", () => {
     const f = tobit("y ~ x + g", { y: [0, 0, 0, 0, 0, 6.6, 0, 0, 2.22, 2.22], x: [-1.44, -0.56, -0.5, 0.48, -0.35, 6.16, 0.04, -1.24, 1.52, 1.29], g: [..."cbbabbaaaa"] }, { dist: "logistic" });
     expect(f.warnings.join()).toMatch(/did not converge/);
     const e = {
@@ -92,7 +92,13 @@ describe("survreg where the likelihood has no maximum", () => {
       time: [5.58, 7.21, 8.42, 0.462, 4.07, 6.47, 6.95, 5.5, 5.73, 5.82, 7.76, 7.36, 7.78, 10.1, 7.19],
       status: [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0],
     };
-    expect(survreg("Surv(time, status) ~ x1 + x2 + g", e).warnings.join()).toMatch(/did not converge/);
+    // (R 4.6.2: no warning either; its log-likelihood is the same to 3e-9 and x1, x2 and the scale to 9 digits, while the
+    // intercept and the groups, on their way to infinity, stop elsewhere; experiments/fix1493-survreg-censored-group.R)
+    const s = survreg("Surv(time, status) ~ x1 + x2 + g", e);
+    expect(s.warnings).toEqual([]);
+    expect(s.loglik[1]).toBeCloseTo(-27.4642277187, 7);
+    expect(s.coefficients[1]).toBeCloseTo(-0.07106588044, 8);
+    expect(s.scale[0]).toBeCloseTo(0.344246545, 8);
   });
 });
 
@@ -161,5 +167,43 @@ describe("emtrends after emmeans on the same fit (claude-code-work #28)", () => 
     const a = emtrends(f1, "g", { var: "x" }), b = emtrends(f2, "g", { var: "x" });
     expect(b.model.fn).toBe("emtrends");
     expect(JSON.stringify(b)).toBe(JSON.stringify(a));
+  });
+});
+
+// The independent review of the changes (2026-12-25, experiments/fuzz-nucbox-2026-12-25.ja.md, last section)
+describe("1.49.3: after the review", () => {
+  it("survreg: the search ends at the same maximum when every row is repeated", () => {
+    const d = { time: [1, 24, 20, 8, 12], status: [0, 1, 1, 1, 0], g: [1, 0, 0, 1, 0] };
+    for (const m of [1, 20, 100, 300]) {
+      const rep = (v: number[]) => Array.from({ length: 5 * m }, (_, i) => v[i % 5]!);
+      const f = survreg("Surv(time, status) ~ g", { time: rep(d.time), status: rep(d.status), g: rep(d.g) });
+      expect(f.warnings).toEqual([]);
+      expect(f.loglik[1]! / m).toBeCloseTo(-4.551102236, 7);
+      expect(f.coefficients[1]).toBeCloseTo(-1.061803912, 6);
+    }
+  });
+
+  it("survreg: a group whose rows are all censored still ends as in 1.49.2, from the null fit (R stops at -11.97 with a warning)", () => {
+    const d = {
+      time: [17.8, 20.3, 21, 23.5, 15, 29, 18, 2.1, 9.4, 8, 12.6, 19.7, 7, 7, 30, 8.5, 6.8, 6.6],
+      status: [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      x: [1.1, 1.1, 2.7, 0.3, 0.7, -1.5, 1, 10, 0.6, 0.9, 1.2, -0.3, -0.6, -0.1, 0, -1.7, 80, 0.2],
+      g: ["0", "1", "2", "0", "1", "s", "0", "1", "2", "0", "s", "s", "0", "1", "s", "0", "s", "2"],
+    };
+    const f = survreg("Surv(time, status) ~ x + g", d);
+    expect(f.warnings).toEqual([]);
+    expect(f.iter).toBe(21);
+    expect(f.loglik[1]).toBeCloseTo(-10.803989262, 7);
+  });
+
+  it("rlm: with a loose acc one row of a huge weight does not end the iteration early", () => {
+    const x = [2.4, -3, 3.4, -4.5, -1.8, 4.7, -2.7, -1.5, 1.4, -3.1, -1.7, -2.7, 3.6, -7.3, 1.2, 1];
+    const z = [-1.2, -0.6, 0.2, -1.3, -0.4, -0.7, 1.9, -1.1, -0.5, -0.3, -0.3, 1.5, -1.6, -1.3, 0.1, -0.9];
+    const y = [5.2, -4.2, 15.7, -8.3, -1.6, 10.7, -5.5, -1.6, 5.1, -0.4, -1.3, -5.2, 7.2, -13.4, 1.7, 2.9];
+    const weights = x.map((_, i) => (i === 0 ? 1e8 : 1));
+    const fit = (acc: number) => rlm("y ~ x + z", { x, z, y }, { method: "MM", weights, acc });
+    const loose = fit(1e-4), fine = fit(1e-10);
+    const moved = Math.max(...loose.residuals.map((r, i) => Math.abs(r - fine.residuals[i]!))) / fine.scale;
+    expect(moved).toBeLessThan(2e-3);
   });
 });

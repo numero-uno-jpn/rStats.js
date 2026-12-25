@@ -950,6 +950,9 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    // taken for all the columns it ended the iteration far from the solution, without a warning. Such a column is solved
    // too when its mean score is within acc of 0: against its own magnitude, all rounding, it stays near 1, and an
    // iteration that went on left an unstable solution, R's, for another; 1.49.3)
+   // (and the fitted values are at rest: beside one row of a huge weight the mean score hides the others')
+   const atRest = nextResiduals.every((r, i) => observationWeights[i]! === 0
+     || Math.abs(r - residuals[i]!) <= Math.max(acc * nextScale, 4 * Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - r))));
    let scoreNorm = 0, scoreSolved = true;
    for (let j = 0; j < p; j++) {
      let score = 0, magnitude = 0, noise = 0, size = 0;
@@ -968,7 +971,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
      }
      const relative = magnitude === 0 ? Math.abs(score) : Math.abs(score) / magnitude;
      scoreNorm = Math.max(scoreNorm, relative);
-     if (!(relative <= Math.max(acc, magnitude > 0 ? noise / magnitude : 0) || Math.abs(score) <= acc * size)) scoreSolved = false;
+     if (!(relative <= Math.max(acc, magnitude > 0 ? noise / magnitude : 0) || (atRest && Math.abs(score) <= acc * size))) scoreSolved = false;
    }
    const scaleNorm = fixedScale === undefined
      ? Math.abs(nextScale - scale) / Math.max(Math.abs(nextScale), Math.abs(scale), Number.MIN_VALUE)
