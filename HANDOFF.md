@@ -25,6 +25,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は手元で通っている。
 
 ### 次にやること
+**2026-12-26 の区切り。ここから始める:**
+- (a) claude-code-work #31 に ChatGPT の答えが来ていれば読み、R の出力で確かめて、D1708 (worktree weightit) を直す。
+- (b) nucbox の報告を見る: Mac の `~/repos/EMUYN/rstats-fuzz` で `echo 'ops/watch.sh report' | ops/send.sh`。最初の新しい種類は `aov` の TukeyHSD (aov#60002992) と summary (aov#60127271)。
+- (c) `glm` などの「R より尤度が高いので説明済み」とする規則 (`config/known.mjs`) を 1 つずつ見直す (coxph の規則は誤りを隠していたので直した)。
+- (d) 次の版にまとめる: `dev/fix-1.49.4` (関係する試験は通過: glm 212 ファイル 3347 件、時系列・固有値 110 ファイル 2086 件) と `dev/weightit-asympt`。関数が増えるので 1.50.0 を提案する (未決定)。その前に `rq` の `se: "rank"`、`smoothSpline`、デモの例、独立レビュー、ブランチの CI (full)。push・公開はユーザーに確認。
+
 1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
 2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験) を流し続けている。一晩の試運転 (882 万件) は合格し、2026-12-26 07:00 ごろから**全関数の常時運転中** (1.49.3、種 60000000 から、CPU 5 スレッド、未確認 20 種類で自動停止、再起動後も再開)。nucbox の `~/repos/rstats-fuzz` で `ops/watch.sh status`・`report`・`pause`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書き、push して nucbox で pull。設計は briefs/differential-fuzzing.ja.md。
    - 試運転で見つけた誤り (`glm` の step size エラーと収束前の停止、`arima` の根の計算) は `dev/fix-1.49.4` (worktree uispec) で直した。試験は `test/fix1494.test.ts`。直した版と 1.49.3 は `experiments/fuzz-nucbox-tools/regress.mjs` で比べた。
