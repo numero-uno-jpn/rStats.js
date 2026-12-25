@@ -26,7 +26,9 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 
 ### 次にやること
 1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
-2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験。ユーザーが 2026-12-25 に決めた名前) を CPU の 1/4 で流し続ける仕組み。設計・決定・分かったことは briefs/differential-fuzzing.ja.md。道具は非公開にした `rstats-fuzz` の main (`src/watch.mjs`、`ops/watch.sh`、`ops/faults.sh`、台帳 `config/ledger.json`)。わざと入れた誤り 3 つはすべて報告に出た。**一晩の試運転中**: 2026-12-25 21:57 から 9 時間、5 関数 (groupTest, glm, rlm, coxph, arima)、1.49.3。nucbox の `~/repos/rstats-fuzz` で `FUZZ_OUT=$HOME/fuzz/trial-night ops/watch.sh status` と `report` を見る。次: 報告を仕分け (`node fuzz.mjs judge "<種類>" --as ... --note ...` を手元で書いて push)、合格なら全関数での常時運転をユーザーに確認。文書の「乱数照合」「R との照合」は次の版で差分ファジングにそろえる。
+2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験) を流し続けている。一晩の試運転 (882 万件) は合格し、2026-12-26 07:00 ごろから**全関数の常時運転中** (1.49.3、種 60000000 から、CPU 5 スレッド、未確認 20 種類で自動停止、再起動後も再開)。nucbox の `~/repos/rstats-fuzz` で `ops/watch.sh status`・`report`・`pause`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書き、push して nucbox で pull。設計は briefs/differential-fuzzing.ja.md。
+   - 試運転で見つけた誤り (`glm` の step size エラーと収束前の停止、`arima` の根の計算) は `dev/fix-1.49.4` (worktree uispec) で直した。試験は `test/fix1494.test.ts`。直した版と 1.49.3 は `experiments/fuzz-nucbox-tools/regress.mjs` で比べた。
+   - claude-code-work #30 (IPTW の重みの推定まで考えた分散) は `dev/weightit-asympt` (worktree weightit) でエージェントが実装。
 3. 次の版へ回したもの: smoothSpline の GCV の桁落ち、smoothSpline の GCV の谷が 2 つあるときの選び方 (R の結果を見て決める)、rq の `se: "rank"` のエラー (34 件)、決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
 4. R への報告の候補 (送るのはユーザー): `arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
 
@@ -34,7 +36,7 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 - 記録: `experiments/fuzz-nucbox-2026-12-25.ja.md` (直したもの・rStats.js が正しかったもの・未調査)。
 - `nucbox-m3plus` (WSL2、つなぎ方は記憶の nucbox-linux-test-machine): 報告は `~/fuzz/night1/all/report.md` (前からの 20 種類) と `~/fuzz/night2/all/report.md` (新しい 22 種類)、同じ所に `state.json`。照合の道具は `~/repos/rstats-fuzz-more` (Mac では `~/repos/EMUYN/rstats-fuzz-more`、ブランチ `dev/more-functions`、未 push)。
 - `experiments/fuzz-nucbox-tools/`: `show.sh 'fn#seed' …` (1.49.2 で縮めた例を出す)、`bundle.sh <フォルダ>` (直した版を 1 つのファイル `fixed.mjs` に。`fuzz.mjs … --lib <絶対パス>` で使う)、`only.mjs` (違いのあった種だけを流し直す)。
-- 公開 repo の `rstats-fuzz` は 2026-12-25 にユーザーの指示で archive にした (もう使わない)。docs/reliability.md (英日) の紹介も削った。R との照合は nucbox で。
+- `rstats-fuzz` は 2026-12-25 に非公開にして、差分ファジングの道具の置き場所として使う (Actions は使わない)。docs/reliability.md (英日) の紹介も削った。R との照合は nucbox で。
 - 直した版の再照合: `regress.mjs` (1.49.2 と新しい版で答えが変わった例だけ R で判定) と `pairs.mjs` (R の台本がない関数を 1.49.2 と比べる)。
 
 ### 進め方 (ユーザーの指示)

@@ -208,13 +208,24 @@ export function minRootModulus(c: readonly number[]): number {
   const lead = c[k - 1]!; const M: number[][] = [];
   for (let i = 0; i < k; i++) { const row = new Array<number>(k).fill(0); if (i > 0) row[i - 1] = 1; M.push(row); }
   const coef = [1, ...c.slice(0, k - 1)];
-  for (let i = 0; i < k; i++) M[i]![k - 1] = -coef[i]! / lead;
+  // A last coefficient far below the others puts roots far apart (1 - 0.001 z - 1e-23 z^2: 1000 and 1e20), and the
+  // small one, the only one that matters, was lost in the rounding of the large one (0 for 1000). The matrix is then
+  // that of the reciprocals 1/z, w^k + c_1 w^{k-1} + ... + c_k, whose largest root is the accurate one
+  const reciprocal = coef.some((v) => Math.abs(v) > SPREAD_ROOTS * Math.abs(lead));
+  for (let i = 0; i < k; i++) M[i]![k - 1] = reciprocal ? -c[k - 1 - i]! : -coef[i]! / lead;
   const e = eigen(M, { onlyValues: true }) as { values: number[]; valuesIm?: number[] };
   const re = e.values.slice(0, k), im = re.map((_, i) => e.valuesIm?.[i] ?? 0);
+  if (reciprocal) for (let i = 0; i < k; i++) {
+    const h = Math.hypot(re[i]!, im[i]!);
+    if (h > 0) { re[i] = re[i]! / h / h; im[i] = -im[i]! / h / h; } else { re[i] = Infinity; im[i] = 0; }
+  }
   let m = Infinity, i0 = 0;
   for (let i = 0; i < k; i++) { const r = Math.hypot(re[i]!, im[i]!); if (r < m) { m = r; i0 = i; } }
   return clusterModulus([1, ...c.slice(0, k)], re, im, i0, m) ?? m;
 }
+
+/** The ratio of a coefficient to the last one above which {@link minRootModulus} computes the reciprocals of the roots */
+const SPREAD_ROOTS = 2 ** 40;
 
 /**
  * The smallest modulus where the smallest root has neighbours within 1e-3 of its modulus, undefined otherwise (the

@@ -7,6 +7,15 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.
+- `arima`: some fits stopped with "the eigendecomposition did not converge" (seasonal models, about 1 in 50,000 of ordinary data) or "non-finite finite-difference value" (a series that changes seldom).
+- `minRootModulus`: 0 instead of the smallest root where the last coefficient is about 1e-20 or less.
+- `eigen` of a matrix that is not symmetric: the iteration could go on without converging; it now takes further exceptional shifts.
+
 ## 1.49.3 - 2026-12-25
 
 ### Now an error

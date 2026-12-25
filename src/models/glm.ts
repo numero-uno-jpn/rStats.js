@@ -486,6 +486,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     const tol = inp.qrTol ?? Math.min(1e-7, epsilon / 1000);
     const guard = deviationGuard(fam, y, w);
     let rankPrevious: number | undefined;
+    let lowest = Infinity;
 
     for (iter = 1; iter <= maxit; iter++) {
       const me = eta.map((e) => fam.muEta(e));
@@ -508,14 +509,18 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       sqrtW = new Array<number>(n).fill(0);
       const zw: number[] = [];
       const xw: number[][] = [];
+      const pearson: number[] = [];
       for (const i of rows) {
         const s = sqrtWeight(fam, w[i]!, me[i]!, mu[i]!);
         sqrtW[i] = s;
+        pearson.push(Math.sign(me[i]!) * pearsonResidual(fam, y[i]!, mu[i]!, w[i]!));
         zw.push(((eta[i]! - offset[i]!) + workingResidual(fam, y[i]!, mu[i]!, me[i]!)) * s);
         xw.push(x[i]!.map((v) => v * s));
       }
       q = qr(xw, { tol });
-      const b = qrCoef(q, zw);
+      const size = maxOf(rows.map((i) => Math.abs(sqrtW[i]! * eta[i]!)));
+      const byScore = previous !== undefined && pearson.some((r) => Math.abs(r) > HUGE_PEARSON * size);
+      const b = byScore ? scoreStep(q, xw, pearson, previous!) : qrCoef(q, zw);
       if (b.some((v, j) => q!.pivot.indexOf(j) < q!.rank && !Number.isFinite(v))) {
         warnings.add(`non-finite coefficients at iteration ${iter}`);
         converged = false;
@@ -524,6 +529,8 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       coef = b.map((v) => (Number.isNaN(v) ? 0 : v));
       boundary = false;
       halved = false;
+      // a step cut to nothing, whose small change of the deviance is no convergence
+      let cut = false;
       const etaBefore = eta;
       eta = linearPredictor(x, coef, offset);
       mu = eta.map((e) => fam.linkinv(e));
@@ -532,9 +539,11 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         if (previous === undefined) throw new Error("no valid set of coefficients has been found: please supply starting values");
         warnings.add("step size truncated due to divergence");
         let halvings = 0;
+        // (maxit halvings, as R, do not bring back a step of 1e16 or more, which a row fitted at a mean near 0 gives)
+        const most = byScore ? Math.max(maxit, FAR_HALVINGS) : maxit;
         while (!Number.isFinite(dev)) {
-          if (halvings >= maxit) throw new Error("inner loop 1; cannot correct step size");
-          halvings++;
+          if (halvings >= most) throw new Error("inner loop 1; cannot correct step size");
+          if (++halvings > maxit) cut = true;
           halved = true;
           coef = coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
@@ -573,8 +582,9 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       if (previous !== undefined && iter > 1 && !rankDrop && (dev - devPrevious) / (guard + Math.abs(dev)) >= rise) {
         warnings.add("step size truncated due to increasing deviance");
         let halvings = 0;
-        while ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise && halvings < maxit) {
-          halvings++;
+        const most = cut ? Math.max(maxit, FAR_HALVINGS) : maxit;
+        while ((dev - devPrevious) / (guard + Math.abs(dev)) >= rise && halvings < most) {
+          if (++halvings > maxit) cut = true;
           halved = true;
           coef = coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
@@ -609,8 +619,10 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         }
         recent.push(coef.slice());
         if (recent.length > 16) recent.shift();
-      } else if (Math.abs(dev - devPrevious) / (Math.abs(dev) + guard) < epsilon) {
-        converged = true;
+      } else if (!cut && Math.abs(dev - devPrevious) / (Math.abs(dev) + guard) < epsilon) {
+        // (not with a row fitted at the wrong end, at a deviance above an earlier iterate's, where a fall of the rank left
+        // the way to the maximum: 73 after 5e-5 on separated data)
+        converged = !(byScore && (dev - lowest) / (guard + Math.abs(dev)) > 1e-3);
         // The deviance settles while the linear predictor still moves by about 1 per iteration when the data are
         // separated (R reports such fits converged, with finite coefficients that only depend on maxit and epsilon).
         // At a maximum the last step is far smaller; eta has no units under the links whose limits are infinite
@@ -624,6 +636,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         }
         break;
       }
+      if (previous !== undefined) lowest = Math.min(lowest, dev);
       devPrevious = dev;
       rankPrevious = q.rank;
       previous = coef.slice();
@@ -652,6 +665,39 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
     };
   });
+}
+
+/** The halvings of a step whose deviance is not finite: from the largest double to 1 */
+const FAR_HALVINGS = 1100;
+/**
+ * The Pearson residual, in units of the largest sqrt(W) |eta| of the rows (so that it does not depend on those of the
+ * response and the weights), above which the working response of a row costs the other rows their digits
+ */
+const HUGE_PEARSON = 2 ** 26;
+
+/**
+ * The next coefficients from the current ones and the score, b + (X'WX)^-1 X'W (y - mu)/muEta, with X'WX = R'R of the
+ * QR decomposition of sqrt(W) X. The same step as the regression of the working response, which for a row fitted at a
+ * mean near 0 (y = 2, mu = 1e-58) is a response of 1e28 with a weight of 1e-31: rounding of the one gave coefficients
+ * of 1e16 to the others, or the response overflowed. A column aliased in this iteration gives its part of the current
+ * predictor to the others
+ */
+function scoreStep(q: QR, xw: readonly number[][], pearson: readonly number[], b: readonly number[]): number[] {
+  const k = q.rank, piv = q.pivot, R = q.qr;
+  const v = new Array<number>(k).fill(0);
+  for (let j = 0; j < k; j++) {
+    for (let i = 0; i < xw.length; i++) v[j]! += xw[i]![piv[j]!]! * pearson[i]!;
+    for (let i = 0; i < j; i++) v[j]! -= R[i]![j]! * v[i]!;
+    v[j]! /= R[j]![j]!;
+  }
+  for (let i = 0; i < k; i++) for (let j = k; j < b.length; j++) v[i]! += R[i]![j]! * b[piv[j]!]!;
+  const out = new Array<number>(b.length).fill(NaN);
+  for (let j = k - 1; j >= 0; j--) {
+    for (let i = j + 1; i < k; i++) v[j]! -= R[j]![i]! * v[i]!;
+    v[j]! /= R[j]![j]!;
+  }
+  for (let j = 0; j < k; j++) out[piv[j]!] = b[piv[j]!]! + v[j]!;
+  return out;
 }
 
 function toRows(x: MatrixInput | Sample): number[][] {
