@@ -947,10 +947,12 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    const rounding = nextResiduals.map((r, i) => (Math.abs((wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * r) > 10 * nextScale ? 0
      : 4 * Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - r))));
    // (each column against its own floor: that of a group of one row, whose residual is all rounding, is near 1, and
-   // taken for all the columns it ended the iteration far from the solution, without a warning; 1.49.3)
+   // taken for all the columns it ended the iteration far from the solution, without a warning. Such a column is solved
+   // too when its mean score is within acc of 0: against its own magnitude, all rounding, it stays near 1, and an
+   // iteration that went on left an unstable solution, R's, for another; 1.49.3)
    let scoreNorm = 0, scoreSolved = true;
    for (let j = 0; j < p; j++) {
-     let score = 0, magnitude = 0, noise = 0;
+     let score = 0, magnitude = 0, noise = 0, size = 0;
      // (the column taken over a power of 2, exact: the criterion is a ratio, and a column near 1e300 times a case
      // weight of 1e8 overflowed the sums to NaN, so that the fit never stopped; 1.47.0, W3 reg-1 case 203)
      const colScale = columnScales[j]!;
@@ -961,11 +963,12 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
        const contribution = rootWeight * xij * psiScore(psi, u, model);
        score += contribution;
        magnitude += Math.abs(contribution);
+       size += Math.abs(rootWeight * xij);
        noise += Math.abs(rootWeight * xij) * slope * (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * rounding[i]! / nextScale;
      }
      const relative = magnitude === 0 ? Math.abs(score) : Math.abs(score) / magnitude;
      scoreNorm = Math.max(scoreNorm, relative);
-     if (!(relative <= Math.max(acc, magnitude > 0 ? noise / magnitude : 0))) scoreSolved = false;
+     if (!(relative <= Math.max(acc, magnitude > 0 ? noise / magnitude : 0) || Math.abs(score) <= acc * size)) scoreSolved = false;
    }
    const scaleNorm = fixedScale === undefined
      ? Math.abs(nextScale - scale) / Math.max(Math.abs(nextScale), Math.abs(scale), Number.MIN_VALUE)

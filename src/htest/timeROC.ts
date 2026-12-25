@@ -1054,7 +1054,7 @@ function firstExceedance(b: number, cor: readonly (readonly number[])[], i: numb
 }
 
 /** Points a variable of the product rule, tried in turn. */
-const GL_ORDERS = [6, 8, 11, 15, 20, 28, 40, 56, 80, 112, 160, 224, 320, 448, 640];
+const GL_ORDERS = [6, 8, 11, 15, 20, 28, 40, 56, 80, 112, 160, 224, 320, 448, 640, 900];
 /** The most points of a product rule. */
 const GL_MAX_POINTS = 2e6;
 /** The most doublings of the lattice's 1009 points (each with ten shifts). */
@@ -1121,7 +1121,7 @@ function exceedanceTerm(b: number, cor: readonly (readonly number[])[], i: numbe
       const { x, w } = legendreRule(n);
       const v = integrate(0, x, w);
       // the error falls geometrically: the finer of two rules that differ by 10 tol is right to tol or better
-      if (n * narrowest >= 1.5 && Math.abs(v - prev) <= 10 * tol * (before + v)) return v;
+      if (n * narrowest >= 2.5 && Math.abs(v - prev) <= 10 * tol * (before + v)) return v;
       prev = v;
     }
   }

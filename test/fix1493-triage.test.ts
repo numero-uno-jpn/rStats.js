@@ -33,6 +33,23 @@ describe("rlm with a group of one row", () => {
   });
 });
 
+describe("rlm where the residual of a group of one row is all rounding", () => {
+  it("converges, without the warning of 1000 steps at the solution", () => {
+    const d = {
+      x1: [3.48, 7.06, 5.31, 4.38, 4.93, 5.33, 4.63, 4.43, 4.72, 4.34, 4.19, 6.61],
+      g: ["mid", "low", ...new Array<string>(10).fill("control")],
+      y: [0.73, 0.67, 0.93, 0.6, 1.06, 0.54, 0.81, 0.56, 1.05, 0.88, 0.83, 0.47],
+    };
+    expect(rlm("y ~ x1 + g", d).warnings).toEqual([]);
+    const e = {
+      x1: [100118, 100127, 100136, 100119, 100132, 100101, 100108, 100111, 100112, 100148, 100111, 100142, 100142, 100135, 100121, 100103],
+      g: [..."BCCCCCCCAAAAAAAA"],
+      y: [0.82, 0.61, 0.59, 0.56, 0.39, 0.77, 1.1, 0.72, 0.74, 0.63, 0.6, 0.44, 0.36, 0.28, 0.88, 0.7],
+    };
+    expect(rlm("y ~ x1 + g", e).warnings).toEqual([]);
+  });
+});
+
 describe("geeglm with an outlying covariate value", () => {
   it("fits where a fitted probability is almost 0", () => {
     const d = {
