@@ -95,7 +95,7 @@ describe("other plot data", () => {
   });
   it("predictionBandData takes a data frame for a formula fit", () => {
     const d = { y: [1, 3, 2, 5, 4, 6], x1: [1, 2, 3, 4, 5, 6], x2: [2, 1, 4, 3, 6, 5] };
-    const band = predictionBandData(R.lm("y ~ x1 + x2", d), { x2: [1, 4], x1: [1, 2] } as never).layers.band;
+    const band = predictionBandData(R.lm("y ~ x1 + x2", d), { x2: [1, 4], x1: [1, 2] }).layers.band;
     expect(band.map((r) => r.x)).toEqual([1, 2]);
   });
   it("biplotData refuses a component that a truncated fit lacks", () => {

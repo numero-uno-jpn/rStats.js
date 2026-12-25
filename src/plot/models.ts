@@ -15,6 +15,7 @@ import type { AcfResult } from "../timeseries/acf.js";
 import type { ForecastResult } from "../timeseries/forecastArima.js";
 import type { MatrixInput } from "../linalg/matrix.js";
 import type { Sample } from "../htest/types.js";
+import type { DataFrame } from "../models/modelFrame.js";
 import { levelCheck } from "./types.js";
 import { maxOf } from "../internal/extremes.js";
 import { naCells } from "../internal/missing.js";
@@ -262,7 +263,7 @@ export function coefPlotData(
  * Layer `band`: `x` (the first predictor's value; the level of a factor), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.
  *
  * @param fit The fitted linear model used to calculate the fitted line and its intervals.
- * @param newdata The new predictor values at which to calculate fitted values and intervals.
+ * @param newdata The new predictor values at which to calculate fitted values and intervals: numbers or rows, or columns by name for a formula fit.
  * @param options The confidence level for both the confidence and prediction intervals.
  * @example
  * ```ts
@@ -272,7 +273,7 @@ export function coefPlotData(
  *
  * @category Plot data
  */
-export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample, options: { /** Confidence level for both intervals. Default `0.95`. */ level?: number } = {}) {
+export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample | DataFrame, options: { /** Confidence level for both intervals. Default `0.95`. */ level?: number } = {}) {
   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "predictionBandData", ["level","level: ...","level: ..."]); // generated: option-keys.mjs
   checkOptions(options, PREDICTION_BAND_DATA_KEYS, "predictionBandData"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs

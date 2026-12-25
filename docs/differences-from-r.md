@@ -19,10 +19,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (183)
+- [Where R is in error](#r-bug) (184)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
-- [Deliberate differences](#design-choice) (704)
+- [Deliberate differences](#design-choice) (705)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -317,6 +317,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1659 | 1.49.2 | `predictHoltWinters` | `predictHoltWinters`, multiplicative intervals (1.49.2): the error of the step itself has the weight 1. R gives it alpha + gamma (1 − alpha), so that its interval one step ahead is too narrow (AirPassengers: half-width 19.75 where 1.96 standard deviations of the residuals are 21.79). | R: base R; error of R: suspected; reports: R090 |
 | D1660 | 1.49.2 | `ets` | `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast divides by the length less the parameters, so that sigma2 and the intervals shrink with the share of missing values. | R: forecast; error of R: suspected |
 | D1665 | 1.49.2 | The residual degrees of freedom of `terasvirtaTest` and `whiteTest` with type "F" | : n − 2 lag − 1 − df, those of the larger regression; tseries uses n − lag − df, with which a test at 5 % rejects 11 % for 20 values. | R: tseries; error of R: suspected; reports: R110 |
+| D1705 | 1.49.3 | `arima` with method "CSS", an MA part and missing values | R leaves out every observation after the first missing value (multiplying the later values by 5 does not change its estimates). rStats.js uses them all, the innovation at a missing value taken as 0. | error of R: suspected |
 
 <a id="r-bug-smoothing"></a>
 
@@ -2145,6 +2146,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1630 | 1.49.2 | Forecast horizons | (`predictArima`, `predictAr`, `predictHoltWinters`, `kalmanForecast`, 1.49.2): a number of steps that is not a whole number (at least 1; at least 0 for `predictAr` and `kalmanForecast`) is an error. R's `predict` methods of `arima`, `ar` and `HoltWinters` stop for 0 and negative numbers and take 1.5 as 1. The functions of the forecast package, `tsCV` and the simulation counts drop a fraction, as R does. | R: forecast |
 | D1663 | 1.49.2 | Collinear regressors, and "CSS" with missing values | (`arima`, 1.49.2): regressors that are collinear (for "CSS", in the differences it uses) are an error that names them; R returns NaN or meaningless standard errors. In a seasonal AR part with method "CSS" every pair of values one season apart counts; R leaves out a pair if a value between the two is missing (sar1 1.17614 for 1.16837). | R: base R |
 | D1664 | 1.49.2 | `thetaf` of a seasonal series with values at or below 0 | : the seasonal adjustment is additive, with a warning; forecast divides by multiplicative factors, which can give forecasts of any size or a lower limit above the upper one. | R: forecast |
+| D1704 | 1.49.3 | `arima` where the CSS estimates are not stationary | : the default method "CSS-ML" starts the maximum likelihood search from points inside the stationary region (and from the start of method "ML") and returns the higher maximum. R stops with "non-stationary AR part from CSS", or its CSS search ends elsewhere. Of 169 random series where rStats.js used to stop with this error, 168 now have a likelihood as high as R's or higher. | R: base R |
 
 <a id="design-choice-smoothing"></a>
 

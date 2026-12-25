@@ -672,7 +672,7 @@ function positiveDefinite(a: number[][]): boolean {
 function fitCore(
   expr: NlsExpr, rows: Record<string, number>[], y: number[], weights: number[],
   names: string[], start: number[], algorithm: NlsAlgorithm,
-  lower: number[], upper: number[], control: Required<NlsControl>,
+  lower: number[], upper: number[], control: Required<NlsControl>, newtonSteps = algorithm === "port",
 ): { values: number[]; fitted: number[]; residuals: number[]; jacobian: number[][]; objective: number; iterations: number; converged: boolean; failureReason?: string; linear?: number } {
   let values = [...start];
   let current = algorithm === "plinear"
@@ -712,11 +712,11 @@ function fitCore(
     // Gauss-Newton steps that keep falling short of what the linearised model promises: the residuals are large (an
     // active bound keeps the curve away from the data), and their share of the second derivatives, which that model
     // leaves out, makes the steps pass to and fro. From here on they are Newton's, within the bounds. Where the steps come
-    // nearer by the same small share each time, every second one is
-    if (algorithm === "port" && iterations >= 20 && short) newton = true;
+    // nearer by the same small share each time, every second one is ("port")
+    if (newtonSteps && iterations >= 20 && short) newton = true;
     const within = newton || (algorithm === "port" && iterations >= 40 && iterations % 2 === 1)
       ? newtonStep(matrix, rhs, colScale, values, lower, upper, v => {
-        const at = evaluate(expr, rows, y, weights, names, v, algorithm);
+        const at = algorithm === "plinear" ? evaluateProfiled(expr, rows, y, weights, names, v) : evaluate(expr, rows, y, weights, names, v, algorithm);
         return normalEquations(at.jacobian.map(row => row.map((e, k) => e / colScale[k]!)), at.residuals, weights).rhs;
       })
       : undefined;
@@ -1062,7 +1062,7 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   if (!(control.minFactor > 0 && control.minFactor <= 1)) throw new RangeError("minFactor must be in (0, 1]");
   if (!(control.scaleOffset >= 0 && Number.isFinite(control.scaleOffset))) throw new RangeError("scaleOffset must be non-negative and finite");
 
-  const fitFrom = (from: number[]) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control);
+  const fitFrom = (from: number[], newtonSteps?: boolean) => fitCore(parsed.expression, dataRows, y, weights, parameterNames, from, algorithm, lower, upper, control, newtonSteps);
   // The generic starts suit a curve above 0, and SSweibull's a rising one. Where they fail, the start of the data
   // turned upside down is tried (a logistic with a negative asymptote). A falling SSweibull has two families of
   // solutions, Drop < 0 with pwr > 0 and Drop > 0 with pwr < 0: both starts are fitted and the smaller sum of squares
@@ -1070,12 +1070,21 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   const turned = !options.start && ssCall !== undefined && ssCall.model !== "SSfol";
   const compareBoth = turned && ssCall.model === "SSweibull" && (linearTrend(startXs, startYs)?.slope ?? 0) < 0;
   let fitted: ReturnType<typeof fitCore> | undefined, failure: unknown;
-  try { fitted = fitFrom(start); } catch (error) { if (!turned) throw error; failure = error; }
+  try { fitted = fitFrom(start); } catch (error) { failure = error; }
   if (turned && (compareBoth || !fitted?.converged)) {
     try {
       const other = fitFrom(selfStart(-1));
       if (other.converged && (!fitted?.converged || other.objective < fitted.objective)) fitted = other;
     } catch { /* the first start's result or error stands */ }
+  }
+  // Beside large residuals (an outlier) Gauss-Newton steps pass to and fro about the solution, or come nearer too slowly
+  // for the tolerance: "number of iterations exceeded" at the solution. Then again with Newton's steps (1.49.3). Not with a
+  // maxiter below the default, which asks for the iterations themselves
+  if (!fitted?.converged && algorithm !== "port" && control.maxiter >= 100) {
+    try {
+      const other = fitFrom(start, true);
+      if (other.converged) fitted = other;
+    } catch { /* the first result or error stands */ }
   }
   if (fitted === undefined) throw failure;
   const coefficientNames = algorithm === "plinear" ? [...parameterNames, ".lin"] : parameterNames;

@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":{"text":"Variable","en":"e57e99872603","source":"machine"},
 "predictionBandData:fit:help":{"text":"Das angepasste lineare Modell, aus dem die Anpassungsgerade und ihre Intervalle berechnet werden.","en":"ed27bd0b8aff","source":"machine"},
 "predictionBandData:fit:label":{"text":"Angepasstes Modell","en":"82c7ff560076","source":"machine"},
-"predictionBandData:newdata:help":{"text":"Die neuen Prädiktorwerte, für die angepasste Werte und Intervalle berechnet werden.","en":"459263ef18f0","source":"machine"},
+"predictionBandData:newdata:help":{"text":"Die neuen Prädiktorwerte, für die angepasste Werte und Intervalle berechnet werden: Zahlen oder Zeilen, bei einer Anpassung mit Formel auch Spalten nach Namen.","en":"e8ecf3363b87","source":"machine"},
 "predictionBandData:newdata:label":{"text":"Neue Prädiktorwerte","en":"fd9ad4023e16","source":"machine"},
 "predictionBandData:options.level:help":{"text":"Konfidenzniveau für beide Intervalle. Standard `0.95`.","en":"62ae2ef85b4f","source":"machine"},
 "predictionBandData:options.level:label":{"text":"Konfidenzniveau","en":"679326f4a3dc","source":"machine"},

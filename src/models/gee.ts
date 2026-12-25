@@ -534,10 +534,13 @@ function geeStep(
     const a = rows.map((i) => Math.sqrt(family.variance(ev.mu[i]!) / weights[i]!));
     const R = correlationMatrix(rows.length, corstr, alpha, rows.map((i) => waves[i]!), zcor, pairOffset, positions);
     pairOffset += rows.length * (rows.length - 1) / 2;
-    const V = R.map((r, j) => r.map((v, k) => scale * a[j]! * v * a[k]!));
+    // (a fitted probability or mean near the smallest number, from an outlying covariate value: its variance underflows
+    // in V, which was called singular; the standard deviations are then divided out of D and the residuals. 1.49.3)
+    const tiny = a.some((v) => v > 0 && v < 1e-140);
+    const V = R.map((r, j) => r.map((v, k) => (tiny ? scale * v : scale * a[j]! * v * a[k]!)));
     const Vi = inverse(V);
-    const D = rows.map((i) => x[i]!.map((v) => v * ev.derivative[i]!));
-    const residual = rows.map((i) => ev.residuals[i]!);
+    const D = rows.map((i, j) => x[i]!.map((v) => (tiny ? v * (ev.derivative[i]! / a[j]!) : v * ev.derivative[i]!)));
+    const residual = rows.map((i, j) => (tiny ? ev.residuals[i]! / a[j]! : ev.residuals[i]!));
     const ViR = multiply(Vi, residual.map((v) => [v])).map((r) => r[0]!);
     const localScore = multiply(transpose(D), ViR.map((v) => [v])).map((r) => r[0]!);
     for (let j = 0; j < p; j++) score[j]! += localScore[j]!;

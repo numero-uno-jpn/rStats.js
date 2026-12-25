@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":"Variable",
 "predictionBandData:fit:help":"The fitted linear model used to calculate the fitted line and its intervals.",
 "predictionBandData:fit:label":"Fitted model",
-"predictionBandData:newdata:help":"The new predictor values at which to calculate fitted values and intervals.",
+"predictionBandData:newdata:help":"The new predictor values at which to calculate fitted values and intervals: numbers or rows, or columns by name for a formula fit.",
 "predictionBandData:newdata:label":"New predictor values",
 "predictionBandData:options.level:help":"Confidence level for both intervals. Default `0.95`.",
 "predictionBandData:options.level:label":"Confidence level",

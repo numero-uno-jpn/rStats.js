@@ -247,7 +247,7 @@
                 "required": false,
                 "tsType": "\"CSS\" | \"CSS-ML\" | \"ML\"",
                 "default": "CSS-ML",
-                "description": "\"CSS-ML\" (default), \"ML\" or \"CSS\".",
+                "description": "\"CSS-ML\" (default), \"ML\" or \"CSS\". Where the CSS estimates are not stationary (R's error \"non-stationary AR part from CSS\"), \"CSS-ML\" starts ML from points inside.",
                 "acceptedValues": [
                   "ML",
                   "CSS-ML",
@@ -1207,7 +1207,7 @@
         "widget": "select",
         "order": 11,
         "label": "Estimation method",
-        "help": "\"CSS-ML\" (default), \"ML\" or \"CSS\".",
+        "help": "\"CSS-ML\" (default), \"ML\" or \"CSS\". Where the CSS estimates are not stationary (R's error \"non-stationary AR part from CSS\"), \"CSS-ML\" starts ML from points inside.",
         "choices": [
           {
             "value": "ML",

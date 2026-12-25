@@ -1175,9 +1175,9 @@
     "ja": "予測方法です。\"plug-in\" のみをサポートします。既定: \"plug-in\"。"
   },
   "LdaPredictionOptions.newdata#summary": {
-    "hash": "44ad6a176a46",
-    "en": "New predictor rows; omitted to predict the observations used to fit the model.",
-    "ja": "新しい説明変数の行です。省略すると、モデルの当てはめに使用した観測値を予測します。"
+    "hash": "d18c96e7bec1",
+    "en": "New predictor rows, or (after a formula fit) columns by name as `{ x: [1, 6], y: [2, 6] }`; omitted to predict the observations used to fit the model.",
+    "ja": "新しい説明変数の行、または (式で当てはめた場合) `{ x: [1, 6], y: [2, 6] }` のような列名付きの列です。省略すると、モデルの当てはめに使用した観測値を予測します。"
   },
   "LdaPredictionOptions.prior#summary": {
     "hash": "c77b4de8ec62",
@@ -2270,9 +2270,9 @@
     "ja": "Hartigan-Wong、Lloyd、Forgy、または MacQueen アルゴリズムによる k-means クラスタリングです。\nR の `kmeans()` と同等です。"
   },
   "lda(0)#@param grouping": {
-    "hash": "28d37c45173b",
-    "en": "Class labels.",
-    "ja": "クラスラベル。"
+    "hash": "cee94998639f",
+    "en": "Class labels; a row whose label is missing (`null` or NaN) is left out.",
+    "ja": "クラスラベル。ラベルが欠測 (`null` または NaN) の行は除かれます。"
   },
   "lda(0)#@param options": {
     "hash": "da6484c5b804",
@@ -2290,9 +2290,9 @@
     "ja": "線形判別分析 (モーメント法) です。R の `MASS::lda()` と同等です。モーメント法のみをサポートします。行列と群の入力、および式とデータフレームの入力に対応します。\n判別係数は計量で正規化され、符号は決定的に定まります。"
   },
   "lda(1)#@param grouping": {
-    "hash": "86d4774c7605",
-    "en": "Class label for each observation.",
-    "ja": "各観測値のクラスラベルです。"
+    "hash": "9fd4b86de72d",
+    "en": "Class label for each observation; a row whose label is missing (`null` or NaN) is left out.",
+    "ja": "各観測値のクラスラベルです。ラベルが欠測 (`null` または NaN) の行は除かれます。"
   },
   "lda(1)#@param options": {
     "hash": "730d0bd8b338",

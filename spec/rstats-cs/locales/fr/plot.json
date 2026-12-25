@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":{"text":"Variable","en":"e57e99872603","source":"machine"},
 "predictionBandData:fit:help":{"text":"Le modèle linéaire ajusté utilisé pour calculer la droite ajustée et ses intervalles.","en":"ed27bd0b8aff","source":"machine"},
 "predictionBandData:fit:label":{"text":"Modèle ajusté","en":"82c7ff560076","source":"machine"},
-"predictionBandData:newdata:help":{"text":"Les nouvelles valeurs des prédicteurs auxquelles calculer les valeurs ajustées et les intervalles.","en":"459263ef18f0","source":"machine"},
+"predictionBandData:newdata:help":{"text":"Les nouvelles valeurs des prédicteurs auxquelles calculer les valeurs ajustées et les intervalles : nombres ou lignes, ou colonnes par nom pour un ajustement par formule.","en":"e8ecf3363b87","source":"machine"},
 "predictionBandData:newdata:label":{"text":"Nouvelles valeurs des prédicteurs","en":"fd9ad4023e16","source":"machine"},
 "predictionBandData:options.level:help":{"text":"Niveau de confiance pour les deux intervalles. Par défaut `0.95`.","en":"62ae2ef85b4f","source":"machine"},
 "predictionBandData:options.level:label":{"text":"Niveau de confiance","en":"679326f4a3dc","source":"machine"},

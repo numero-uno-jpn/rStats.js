@@ -88,7 +88,7 @@
 "arima:options.init:label":{"text":"Startwerte","en":"52fbda53948f","source":"machine"},
 "arima:options.kappa:help":{"text":"Vielfaches der a-priori-Varianz der Vorstichprobenwerte in einem differenzierten Modell. Standard 1e6.","en":"2293cc5fc3d4","source":"machine"},
 "arima:options.kappa:label":{"text":"Vielfaches der a-priori-Varianz","en":"c78a374558a9","source":"machine"},
-"arima:options.method:help":{"text":"\"CSS-ML\" (Standard), \"ML\" oder \"CSS\".","en":"d6055079359f","source":"machine"},
+"arima:options.method:help":{"text":"\"CSS-ML\" (Standard), \"ML\" oder \"CSS\". Sind die CSS-Schätzungen nicht stationär (in R der Fehler \"non-stationary AR part from CSS\"), beginnt \"CSS-ML\" die ML-Suche an Punkten innerhalb des stationären Bereichs.","en":"e8d987c5eed8","source":"machine"},
 "arima:options.method:label":{"text":"Schätzmethode","en":"8f99b15cf218","source":"machine"},
 "arima:options.method=\"CSS\":help":{"text":"Nur bedingte Quadratsumme.","en":"7bfdd867a36c","source":"machine"},
 "arima:options.method=\"CSS-ML\":help":{"text":"CSS-Startwerte, anschließend Maximum-Likelihood.","en":"45adeb22a121","source":"machine"},

@@ -47,12 +47,12 @@ describe("lda", () => {
   });
   it("ldaPredict takes new data as named columns", () => {
     const fit = mv.lda("g ~ x + y", { g, x: X.map((r) => r[0]!), y: X.map((r) => r[1]!) });
-    expect(mv.ldaPredict(fit, { newdata: { x: [1, 6], y: [2, 6] } as never }).class).toEqual(["a", "b"]);
-    expect(() => mv.ldaPredict(fit, { newdata: { x: [1] } as never })).toThrow(/"y"/);
+    expect(mv.ldaPredict(fit, { newdata: { x: [1, 6], y: [2, 6] } }).class).toEqual(["a", "b"]);
+    expect(() => mv.ldaPredict(fit, { newdata: { x: [1] } })).toThrow(/"y"/);
   });
   it("a row without a class is reported as left out", () => {
     const gg = g.slice() as (string | null)[]; gg[6] = null;
-    const u = mv.lda(X, gg as string[]).dataUsage!;
+    const u = mv.lda(X, gg).dataUsage!;
     expect(u.nUsed).toBe(7);
   });
 });

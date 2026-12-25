@@ -909,6 +909,11 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const degree = options.degree ?? 2;
   if (degree !== 0 && degree !== 1 && degree !== 2) throw new RangeError("'degree' must be 0, 1 or 2");
   const warnings: string[] = [];
+  // (an index beyond the predictors, or a name, was ignored; 1.49.3)
+  for (const key of ["parametric", "dropSquare"] as const) {
+    const wrong = Array.from(options[key] ?? []).find((j) => !(Number.isInteger(j) && j >= 0 && j < p));
+    if (wrong !== undefined) throw new RangeError(`loess: '${key}' must hold 0-based indices of the predictors (0 to ${p - 1}), not ${JSON.stringify(wrong)}`);
+  }
   const parametric = new Set(options.parametric ?? []);
   if (parametric.size >= p) throw new RangeError("specified parametric for all predictors");
   const distVars = Array.from({ length: p }, (_, j) => j).filter((j) => !parametric.has(j));

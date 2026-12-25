@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":{"text":"변수","en":"e57e99872603","source":"machine"},
 "predictionBandData:fit:help":{"text":"적합선과 그 구간을 계산하는 데 사용할 적합된 선형모형입니다.","en":"ed27bd0b8aff","source":"machine"},
 "predictionBandData:fit:label":{"text":"적합 모형","en":"82c7ff560076","source":"machine"},
-"predictionBandData:newdata:help":{"text":"적합값과 구간을 계산할 새로운 예측변수 값입니다.","en":"459263ef18f0","source":"machine"},
+"predictionBandData:newdata:help":{"text":"적합값과 구간을 계산할 새로운 예측변수 값입니다. 숫자나 행, 또는 수식으로 적합한 경우 이름이 있는 열입니다.","en":"e8ecf3363b87","source":"machine"},
 "predictionBandData:newdata:label":{"text":"새 예측변수 값","en":"fd9ad4023e16","source":"machine"},
 "predictionBandData:options.level:help":{"text":"두 구간 모두에 대한 신뢰수준입니다. 기본값은 `0.95`입니다.","en":"62ae2ef85b4f","source":"machine"},
 "predictionBandData:options.level:label":{"text":"신뢰수준","en":"679326f4a3dc","source":"machine"},

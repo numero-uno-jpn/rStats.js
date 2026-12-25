@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (183)
+- [R の誤り](#r-bug) (184)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (417)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (255)
-- [意図的な違い](#design-choice) (704)
+- [意図的な違い](#design-choice) (705)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (39)
@@ -318,6 +318,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1659 | 1.49.2 | `predictHoltWinters` | `predictHoltWinters` の乗法の区間 (1.49.2): その時点の誤差の重みは 1 です。R は alpha + gamma (1 − alpha) とするので、1 期先の区間が狭すぎます (AirPassengers で半幅 19.75。残差の標準偏差の 1.96 倍は 21.79)。 | R: R 本体; R の誤り: 疑い; 報告: R090 |
 | D1660 | 1.49.2 | `ets` | 欠測値のある `ets` (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast は系列の長さから引いた数で割るので、欠測の割合だけ sigma2 と区間が小さくなります。 | R: forecast; R の誤り: 疑い |
 | D1665 | 1.49.2 | type "F" の `terasvirtaTest` と `whiteTest` の残差の自由度 | : 大きい方の回帰の n − 2 lag − 1 − df です。tseries は n − lag − df を使い、20 個の値では 5 % の検定が 11 % 棄却します。 | R: tseries; R の誤り: 疑い; 報告: R110 |
+| D1705 | 1.49.3 | MA の項と欠測値のある method "CSS" の `arima` | R は最初の欠測値より後の観測値をすべて使いません (後ろの値を 5 倍しても推定値が変わりません)。rStats.js はすべて使い、欠測の時点のイノベーションは 0 とします。 | R の誤り: 疑い |
 
 <a id="r-bug-smoothing"></a>
 
@@ -2146,6 +2147,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1630 | 1.49.2 | 予測の先の数 | (`predictArima`・`predictAr`・`predictHoltWinters`・`kalmanForecast`、1.49.2): 整数でない数はエラーです (1 以上、`predictAr` と `kalmanForecast` は 0 以上)。R の `arima`・`ar`・`HoltWinters` の `predict` は 0 と負の数では停止し、1.5 は 1 とします。forecast パッケージの関数、`tsCV`、模擬の回数は R と同じく端数を切り捨てます。 | R: forecast |
 | D1663 | 1.49.2 | 共線の説明変数と、欠測値のある "CSS" | (`arima`、1.49.2): 共線の説明変数 ("CSS" では、それが使う階差の中で) は、名前を挙げてエラーにします。R は NaN か意味のない標準誤差を返します。method "CSS" の季節の AR では、1 季節離れた値の対をすべて使います。R は間の値が欠測だとその対を除きます (sar1 は 1.16837 のところ 1.17614)。 | R: R 本体 |
 | D1664 | 1.49.2 | 0 以下の値のある季節の系列の `thetaf` | : 季節調整を加法にし、警告します。forecast は乗法の係数で割るので、予測がどんな大きさにもなりえ、下限が上限を超えることもあります。 | R: forecast |
+| D1704 | 1.49.3 | CSS の推定値が定常でないときの `arima` | : 既定の method "CSS-ML" は、定常な領域の内側の点 (と method "ML" の出発点) から最尤法の探索を始め、高いほうの最大値を返します。R はエラー "non-stationary AR part from CSS" で止まるか、CSS の探索が別の所で終わります。以前の rStats.js がこのエラーで止まった乱数の系列 169 件のうち、168 件で尤度が R と同じかより高くなりました。 | R: R 本体 |
 
 <a id="design-choice-smoothing"></a>
 

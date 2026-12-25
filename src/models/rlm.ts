@@ -946,7 +946,9 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    // reach the criterion; it made the floor of order 1 and stopped the iteration far from the solution)
    const rounding = nextResiduals.map((r, i) => (Math.abs((wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * r) > 10 * nextScale ? 0
      : 4 * Number.EPSILON * (Math.abs(y[i]!) + Math.abs(y[i]! - r))));
-   let scoreNorm = 0, scoreFloor = 0;
+   // (each column against its own floor: that of a group of one row, whose residual is all rounding, is near 1, and
+   // taken for all the columns it ended the iteration far from the solution, without a warning; 1.49.3)
+   let scoreNorm = 0, scoreSolved = true;
    for (let j = 0; j < p; j++) {
      let score = 0, magnitude = 0, noise = 0;
      // (the column taken over a power of 2, exact: the criterion is a ratio, and a column near 1e300 times a case
@@ -961,8 +963,9 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
        magnitude += Math.abs(contribution);
        noise += Math.abs(rootWeight * xij) * slope * (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) : 1) * rounding[i]! / nextScale;
      }
-     scoreNorm = Math.max(scoreNorm, magnitude === 0 ? Math.abs(score) : Math.abs(score) / magnitude);
-     if (magnitude > 0) scoreFloor = Math.max(scoreFloor, noise / magnitude);
+     const relative = magnitude === 0 ? Math.abs(score) : Math.abs(score) / magnitude;
+     scoreNorm = Math.max(scoreNorm, relative);
+     if (!(relative <= Math.max(acc, magnitude > 0 ? noise / magnitude : 0))) scoreSolved = false;
    }
    const scaleNorm = fixedScale === undefined
      ? Math.abs(nextScale - scale) / Math.max(Math.abs(nextScale), Math.abs(scale), Number.MIN_VALUE)
@@ -974,7 +977,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    convergence.push(residual);
    coefficients = next;
    scale = nextScale;
-   if (residual <= acc || (scoreNorm <= Math.max(acc, scoreFloor) && scaleNorm <= Math.max(acc, scaleFloor))) { converged = true; break; }
+   if (residual <= acc || (scoreSolved && scaleNorm <= Math.max(acc, scaleFloor))) { converged = true; break; }
  }
  const fittedValues = allX.map((row) => row.reduce((sum, v, j) => sum + v * coefficients[j]!, 0));
  const residuals = allY.map((v, i) => v - fittedValues[i]!);

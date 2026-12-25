@@ -37,12 +37,12 @@
           {
             "id": "newdata",
             "position": 2,
-            "type": "numeric-matrix-or-vector",
+            "type": "typescript-type",
             "required": true,
-            "tsType": "MatrixInput | Sample",
+            "tsType": "MatrixInput | Sample | DataFrame",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
-            "description": "The new predictor values at which to calculate fitted values and intervals.",
+            "description": "The new predictor values at which to calculate fitted values and intervals: numbers or rows, or columns by name for a formula fit.",
             "provenance": {
               "constraints": "llm",
               "description": "tsdoc",
@@ -108,7 +108,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: LmResult, newdata: MatrixInput | Sample, options?: { level?: number; }): { layers: { band: { x: number | string; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }",
+        "tsSignature": "(fit: LmResult, newdata: MatrixInput | Sample | DataFrame, options?: { level?: number; }): { layers: { band: { x: number | string; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",

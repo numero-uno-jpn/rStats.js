@@ -241,6 +241,10 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
   const own = data.basis === undefined ? undefined : stratumBasis({ x: kept, stratumEnd: data.stratumEnd, time: data.sortedTime, event: data.sortedEvent, ...(data.sortedStart === undefined ? {} : { start: data.sortedStart }) }, zeros(p)).basis;
   const X = own?.q ?? kept,
     beta = own === undefined ? betaGiven : toBasis(own.r, betaGiven);
+  // (the share of the coefficients on their way to infinity, NaN in the result, at their last values as in the linear
+  // predictors; it was left out. 1.49.3)
+  const lost = data.sortedStart !== undefined ? [] : fit.coefficients.flatMap((v, j) => (Number.isNaN(v) && data.betaScaled[j] !== 0 ? [j] : []));
+  const fixedPart = data.sortedX.map((row, i) => lost.reduce((s, j) => s + data.betaScaled[j]! * row[j]!, data.sortedOffset?.[i] ?? 0));
   const info = square(p);
   const cross = square(p);
   const thetaInfo = square(p);
@@ -267,7 +271,7 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
             : data.sortedStart[j]! < t && data.sortedTime[j]! >= t;
           if (!atRisk) continue;
           risk.push(j);
-          let eta = data.sortedOffset?.[j] ?? 0;
+          let eta = fixedPart[j]!;
           for (let k = 0; k < p; k++) eta += beta[k]! * X[j]![k]!;
           shift = Math.max(shift, eta);
         }
@@ -282,7 +286,7 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
         let S0 = 0;
         let E0 = 0;
         for (const j of risk) {
-          let eta = data.sortedOffset?.[j] ?? 0;
+          let eta = fixedPart[j]!;
           for (let k = 0; k < p; k++) eta += beta[k]! * X[j]![k]!;
           const wr = data.sortedWeight[j]! * Math.exp(eta - shift);
           S0 += wr;

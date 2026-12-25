@@ -1,0 +1,98 @@
+// Faults found in the random comparison with R of 2026-12-25, second part (1.49.3; experiments/fuzz-nucbox-2026-12-25.ja.md).
+// The expected values are those of R 4.6.2 (MASS, geepack, survival, stats) unless noted.
+import { describe, expect, it } from "vitest";
+import { arima } from "../src/timeseries/arima.js";
+import { coxph } from "../src/models/coxph.js";
+import { coxphResiduals } from "../src/models/coxphResiduals.js";
+import { coxZph } from "../src/models/coxZph.js";
+import { geeglm } from "../src/models/gee.js";
+import { loess } from "../src/smoothing/loess.js";
+import { nls } from "../src/models/nls.js";
+import { rlm } from "../src/models/rlm.js";
+import { survreg } from "../src/models/survreg.js";
+
+const near = (got: Iterable<number>, want: readonly number[], digits: number): void => {
+  const g = [...got];
+  expect(g).toHaveLength(want.length);
+  want.forEach((v, i) => expect(g[i]).toBeCloseTo(v, digits));
+};
+
+describe("rlm with a group of one row", () => {
+  it("iterates to the solution (it stopped at the first step)", () => {
+    const d = {
+      g: ["placebo", ...new Array<string>(11).fill("drug")],
+      y: [1.9, 1.8, 0.7, 1.9, 1.7, 1.6, 1.5, 1.3, 2.3, 1.9, 2, 2.5],
+    };
+    const f = rlm("y ~ g", d, { psi: "bisquare" });
+    near(Object.values(f.coefficients), [1.810453933, 0.089546067], 6);
+  });
+});
+
+describe("geeglm with an outlying covariate value", () => {
+  it("fits where a fitted probability is almost 0", () => {
+    const d = {
+      x: [-1, -2, -1.5, -3, -2.5, -0.5, -1000, -1.2, -2.8, -2, -2.2, -1.8],
+      y: [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1],
+      id: [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4],
+    };
+    const f = geeglm("y ~ x", d, { id: "id", family: "binomial", corstr: "exchangeable", epsilon: 1e-10, maxit: 200 });
+    near(Object.values(f.coefficients), [9.1879054, 4.4645416], 4);
+  });
+});
+
+describe("coxph with a group of one subject who dies first", () => {
+  // (the coefficient of the third group goes to infinity with that of the second, and is reported as NaN)
+  const time = [0.393, 8.86, 18, 13, 4, 1.06, 17, 7.04, 9.8, 0.631, 1.24, 2.1, 2.87, 2.3, 2.7, 7.89, 0.62, 4.8, 16, 4.2, 5.6, 6.79, 7.6, 17, 7.7, 5.7, 10, 6.67, 3.61, 16];
+  const status = [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1];
+  const g = ["2", ...new Array<string>(17).fill("9"), ...new Array<string>(12).fill("91")];
+  const f = coxph("Surv(time, status) ~ g", { time, status, g });
+  it("has the martingale residuals of the last coefficients (that subject's was 1)", () => {
+    expect(Object.values(f.coefficients)[1]).toBeNaN();
+    near(coxphResiduals(f, { type: "martingale" }).flat().slice(0, 8), [0, -0.7564340249, -2.5698460774, -0.2219198555, 0.6495652479, 0.8865805782, -1.3116465682, 0.4290307538], 8);
+  });
+  it("coxZph is that of the others", () => {
+    const rest = coxph("Surv(time, status) ~ g", { time: time.slice(1), status: status.slice(1), g: g.slice(1) });
+    const chisq = coxZph(f, { transform: "identity" }).chisq;
+    expect(chisq[0]).toBeCloseTo(4.279400717, 8); // (R's)
+    near(chisq, [...coxZph(rest, { transform: "identity" }).chisq], 8);
+  });
+});
+
+describe("survreg", () => {
+  it("goes on to the maximum where the iterations stop short of it", () => {
+    const f = survreg("Surv(time, status) ~ x1 + g + g:x1", {
+      x1: [107, 167, 134, 307, 204, 288, 255, 332, 350, 304, 309, 298, 119, 372, 265],
+      g: ["C", "B", "B", "D", "A", "B", "C", "D", "A", "B", "C", "D", "C", "D", "B"],
+      time: [3.23, 1.47, 0.908, 7.78, 10, 5.9, 6.43, 14.1, 11.8, 10.2, 12.8, 8.51, 3.88, 25.1, 9.64],
+      status: [0, 0, 0, 0, 0, 1, 1, 1, null, 1, 1, 1, 1, 1, 1],
+    });
+    expect(f.loglik[1]).toBeCloseTo(-15.150651474, 6);
+    expect(f.warnings.join()).not.toMatch(/Ran out/);
+  });
+});
+
+describe("nls with an outlier", () => {
+  it("converges (it ended in 'number of iterations exceeded')", () => {
+    const f = nls("y ~ a / (1 + exp((b - x) / c))", { x: [6.7, 2, 6.6, 10, 6.3, 8, 2.4, 9.8], y: [28, 0.8, 6.5, 8.7, 5, 7, 1.7, 8.4] }, { start: { a: 8, b: 5, c: 1.2 } });
+    near(Object.values(f.coefficients), [10.6042, 3.1665, 0.4631], 3);
+  });
+});
+
+describe("arima with CSS estimates that are not stationary", () => {
+  it("fits by maximum likelihood, at least as high as R and as method ML", () => {
+    const y = [6.7, 7.6, 9.9, 11.6, 5.8, 9.2, 6.5, 11.1, 5.3, 6, 8.4, 10.1, 4.7, 4.4, 5.5, 8.2, 8, 5.7, 10.6, 7.3, 8.6, 7, 6.7, 6.9];
+    const f = arima(y, { order: [2, 0, 2] });
+    expect(f.method).toBe("CSS-ML");
+    expect(f.loglik).toBeGreaterThan(-49.607019); // R's
+    expect(f.loglik).toBeGreaterThanOrEqual(arima(y, { order: [2, 0, 2], method: "ML" }).loglik - 1e-6);
+  });
+});
+
+describe("loess", () => {
+  it("refuses a parametric or dropSquare that is no predictor", () => {
+    const d = { x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], z: [2, 1, 4, 3, 6, 5, 8, 7, 10, 9], y: [1, 3, 2, 5, 4, 6, 8, 7, 9, 10] };
+    expect(() => loess("y ~ x + z", d, { parametric: ["nosuch"] as never })).toThrow(RangeError);
+    expect(() => loess("y ~ x + z", d, { dropSquare: [2] })).toThrow(/dropSquare/);
+    expect(loess("y ~ x + z", d, { parametric: [1], span: 1 }).fitted).toHaveLength(10);
+  });
+});

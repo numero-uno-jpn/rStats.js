@@ -1650,9 +1650,9 @@
     "ja": "当てはめ直線とその区間の計算に使用する線形モデルの当てはめ結果です。"
   },
   "predictionBandData#@param newdata": {
-    "hash": "459263ef18f0",
-    "en": "The new predictor values at which to calculate fitted values and intervals.",
-    "ja": "当てはめ値と区間を計算する新しい説明変数の値です。"
+    "hash": "e8ecf3363b87",
+    "en": "The new predictor values at which to calculate fitted values and intervals: numbers or rows, or columns by name for a formula fit.",
+    "ja": "当てはめ値と区間を計算する新しい説明変数の値です。数値か行、式で当てはめた場合は列名付きの列も使えます。"
   },
   "predictionBandData#@param options": {
     "hash": "1f2647bd0e69",

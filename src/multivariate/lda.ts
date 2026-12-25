@@ -65,8 +65,8 @@ export interface LdaOptions extends NaActionOptions {
 export interface LdaPredictionOptions {
   /** Prediction method; only "plug-in" is supported. Default "plug-in". */
   method?: "plug-in" | string;
-  /** New predictor rows; omitted to predict the observations used to fit the model. */
-  newdata?: VectorOrMatrix;
+  /** New predictor rows, or (after a formula fit) columns by name as `{ x: [1, 6], y: [2, 6] }`; omitted to predict the observations used to fit the model. */
+  newdata?: VectorOrMatrix | DataFrame;
   /** Prior class probabilities for this prediction. Defaults to the fitted priors. */
   prior?: readonly number[];
   /** Number of discriminant score dimensions to return (an integer of 1 or more). Defaults to all available dimensions; a larger value uses them all, as R. */
@@ -337,20 +337,20 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
  * Directions are metric-normalised and their signs are deterministic.
  *
  * @param x Predictor matrix.
- * @param grouping Class labels.
+ * @param grouping Class labels; a row whose label is missing (`null` or NaN) is left out.
  * @param options Prior probabilities, tolerance, and leave-one-out CV.
  * @category Multivariate analysis
  */
-export function lda(x: VectorOrMatrix, grouping: readonly GroupLabel[], options?: LdaOptions & { CV?: false }): LdaFit;
+export function lda(x: VectorOrMatrix, grouping: readonly (GroupLabel | null)[], options?: LdaOptions & { CV?: false }): LdaFit;
 /** Leave-one-out cross-validation result overload. */
 /**
  * Leave-one-out cross-validation result overload.
  *
  * @param x Predictor matrix or vector-or-matrix input.
- * @param grouping Class label for each observation.
+ * @param grouping Class label for each observation; a row whose label is missing (`null` or NaN) is left out.
  * @param options See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.
  */
-export function lda(x: VectorOrMatrix, grouping: readonly GroupLabel[], options: LdaOptions & { CV: true }): LdaCVResult;
+export function lda(x: VectorOrMatrix, grouping: readonly (GroupLabel | null)[], options: LdaOptions & { CV: true }): LdaCVResult;
 /**
  * Linear discriminant analysis from a formula, e.g. `"class ~ x1 + x2"` or `"class ~ ."`.
  *
@@ -367,7 +367,7 @@ export function lda(formula: string, data: DataFrame, options?: LdaOptions & { C
  * @param options See {@link LdaOptions}; set `CV: true` to request leave-one-out predictions.
  */
 export function lda(formula: string, data: DataFrame, options: LdaOptions & { CV: true }): LdaCVResult;
-export function lda(x: VectorOrMatrix | string, grouping: readonly GroupLabel[] | DataFrame, options: LdaOptions = {}): LdaFit | LdaCVResult {
+export function lda(x: VectorOrMatrix | string, grouping: readonly (GroupLabel | null)[] | DataFrame, options: LdaOptions = {}): LdaFit | LdaCVResult {
   if (options === null || (typeof options !== "object" && options !== undefined)) options = notOptions(options, arguments[3], "lda", ["tol","method","CV"]); // generated: option-keys.mjs
   checkOptions(options, LDA_KEYS, "lda"); // generated: option-keys.mjs
   // (dataUsage, 1.46.0: the rows of the data or the matrix, also for the leave-one-out classes)

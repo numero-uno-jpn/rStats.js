@@ -914,6 +914,46 @@ function fitCore(
       } catch {}
     }
   }
+  // Iterations that ended short of the maximum (steps cut back to nothing, or steps from the scores alone, far from the
+  // solution; R reached a higher likelihood): on from the last point by Newton steps whose information is raised on its
+  // diagonal until the likelihood rises, to where a full Newton step no longer raises it (1.49.3). Not with a maxiter
+  // below the default, which asks for the iterations themselves
+  if (!converged && maxiter >= 30 && Number.isFinite(best)) {
+    const at = b.slice();
+    let e = evaluate(at, true), raise = 0, reached = false;
+    for (let tries = 0; tries < 500 && !reached; tries++) {
+      if (![e.ll, ...e.u, ...e.H.flat()].every(Number.isFinite) || e.kU !== e.kH) break;
+      const own = factorAt(e).rank >= 0;
+      const size = kept.map((j) => Math.abs(e.H[j]![j]!) + Math.abs(e.B[j]![j]!));
+      const raised = Array.from({ length: q }, (_, i) => Array.from({ length: q }, (_, j) => -e.H[i]![j]!));
+      kept.forEach((j, i) => (raised[j]![j]! += raise * size[i]!));
+      const rank = cholFactor(raised, tolerChol, exact, saturated);
+      const step = rank >= 0 ? cholSolve(raised, e.u) : undefined;
+      const next = step?.every(Number.isFinite) ? evaluate(at.map((x, j) => x + step[j]!), true) : undefined;
+      // (within the relative tolerance by a full Newton step: the end)
+      if (next && own && raise === 0 && Math.abs(next.ll - e.ll) <= tol * Math.abs(next.ll + llShift)) reached = true;
+      if (next && next.ll >= e.ll) {
+        at.forEach((x, j) => (at[j] = x + step![j]!));
+        e = next;
+        raise = raise < 1e-6 ? 0 : raise / 10;
+      } else if (raise > 1e12) break;
+      else raise = raise === 0 ? 1e-6 : raise * 10;
+    }
+    // (the scale of a stratum whose rows are all censored on one side goes to 0 or to infinity: no maximum, and the
+    // warning stays)
+    if (fixed === undefined) {
+      const sides = Array.from({ length: k }, () => new Set<number>());
+      status.forEach((v, i) => weights[i]! > 0 && sides[strata[i]!]!.add(v));
+      if (sides.some((v) => v.size === 1 && (v.has(0) || v.has(2)))) reached = false;
+    }
+    // (fits that ran out of iterations next to the maximum are left as R's, with the warning)
+    if (reached && e.ll > best + 1e-6 * (1 + Math.abs(best))) {
+      b.splice(0, b.length, ...at);
+      best = e.ll;
+      converged = true;
+      stalled = false;
+    }
+  }
   if ((iter === maxiter && maxiter >= 2 && !converged) || stalled) warn = true;
   const final = evaluate(b, true),
     f = factorAt(final),

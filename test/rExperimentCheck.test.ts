@@ -58,8 +58,12 @@ describe("r-experiment-check: the scripts of the repository", () => {
   it("passes every experiments/*.R and experiments/repro/*.R", () => {
     const files = ["experiments", "experiments/repro"].flatMap((d) =>
       readdirSync(`${root}/${d}`).filter((f) => f.endsWith(".R")).map((f) => `${d}/${f}`));
-    const r = spawnSync(process.execPath, ["scripts/r-experiment-check.mjs", ...files], { cwd: root, encoding: "utf8" });
-    expect(r.stdout).toBe("");
-    expect(r.status).toBe(0);
+    // (in parts: the command line of Windows holds about 32,000 characters)
+    for (let at = 0; at < files.length; at += 100) {
+      const r = spawnSync(process.execPath, ["scripts/r-experiment-check.mjs", ...files.slice(at, at + 100)], { cwd: root, encoding: "utf8" });
+      expect(r.error).toBeUndefined();
+      expect(r.stdout).toBe("");
+      expect(r.status).toBe(0);
+    }
   });
 });

@@ -48,8 +48,8 @@
             "position": 2,
             "type": "label-vector",
             "required": true,
-            "tsType": "readonly GroupLabel[]",
-            "description": "Class labels.",
+            "tsType": "readonly (GroupLabel | null)[]",
+            "description": "Class labels; a row whose label is missing (`null` or NaN) is left out.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "dataRole": "group",
@@ -295,7 +295,7 @@
             }
           }
         ],
-        "tsSignature": "(x: VectorOrMatrix, grouping: readonly GroupLabel[], options?: LdaOptions & { CV?: false; }): LdaFit",
+        "tsSignature": "(x: VectorOrMatrix, grouping: readonly (GroupLabel | null)[], options?: LdaOptions & { CV?: false; }): LdaFit",
         "description": "Linear discriminant analysis (moment method). Equivalent to R's `MASS::lda()`. The moment method only. Supports matrix/group and formula/data-frame inputs.\nDirections are metric-normalised and their signs are deterministic.",
         "provenance": {
           "arguments": "typescript",
@@ -340,8 +340,8 @@
             "position": 2,
             "type": "label-vector",
             "required": true,
-            "tsType": "readonly GroupLabel[]",
-            "description": "Class label for each observation.",
+            "tsType": "readonly (GroupLabel | null)[]",
+            "description": "Class label for each observation; a row whose label is missing (`null` or NaN) is left out.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "dataRole": "group",
@@ -585,7 +585,7 @@
             }
           }
         ],
-        "tsSignature": "(x: VectorOrMatrix, grouping: readonly GroupLabel[], options: LdaOptions & { CV: true; }): LdaCVResult",
+        "tsSignature": "(x: VectorOrMatrix, grouping: readonly (GroupLabel | null)[], options: LdaOptions & { CV: true; }): LdaCVResult",
         "description": "Leave-one-out cross-validation result overload.",
         "provenance": {
           "arguments": "typescript",
@@ -2007,7 +2007,7 @@
         "widget": "array-input",
         "order": 2,
         "label": "Class labels",
-        "help": "Class labels.",
+        "help": "Class labels; a row whose label is missing (`null` or NaN) is left out.",
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",

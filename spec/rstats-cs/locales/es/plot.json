@@ -254,7 +254,7 @@
 "ordinalProbData:variable:label":{"text":"Variable","en":"e57e99872603","source":"machine"},
 "predictionBandData:fit:help":{"text":"Modelo lineal ajustado utilizado para calcular la recta ajustada y sus intervalos.","en":"ed27bd0b8aff","source":"machine"},
 "predictionBandData:fit:label":{"text":"Modelo ajustado","en":"82c7ff560076","source":"machine"},
-"predictionBandData:newdata:help":{"text":"Nuevos valores de los predictores en los que calcular los valores ajustados y los intervalos.","en":"459263ef18f0","source":"machine"},
+"predictionBandData:newdata:help":{"text":"Nuevos valores de los predictores en los que calcular los valores ajustados y los intervalos: números o filas, o columnas por nombre para un ajuste con fórmula.","en":"e8ecf3363b87","source":"machine"},
 "predictionBandData:newdata:label":{"text":"Nuevos valores de los predictores","en":"fd9ad4023e16","source":"machine"},
 "predictionBandData:options.level:help":{"text":"Nivel de confianza para ambos intervalos. Por defecto `0.95`.","en":"62ae2ef85b4f","source":"machine"},
 "predictionBandData:options.level:label":{"text":"Nivel de confianza","en":"679326f4a3dc","source":"machine"},

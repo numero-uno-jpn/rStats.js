@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1701 件 (箇条書き 1256、表の行 445)、報告 128 件。
+項目 1703 件 (箇条書き 1258、表の行 445)、報告 128 件。
 
 ## 分類ごと
 
@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 255 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 417 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 183 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 704 | rStats.js の設計上の選択 |
+| `r-bug` | 184 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 705 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1500 | 該当しない |
-| `suspected` | 134 | 疑い |
+| `n/a` | 1501 | 該当しない |
+| `suspected` | 135 | 疑い |
 | `confirmed` | 60 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1701 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1703 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -56,7 +56,7 @@
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 45 | 6 | 9 | 4 | 22 | 4 |  |  |
 | 管理図と一対比較 (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 79 | 9 | 7 | 16 | 36 | 3 | 1 | 7 |
+| 時系列とメタ分析 (1.20.0) | 81 | 9 | 7 | 17 | 37 | 3 | 1 | 7 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 2 | 18 |  | 4 | 1 |
@@ -98,7 +98,7 @@
 | 推定周辺平均 (`estimated-marginal-means`) | 55 | 6 | 11 | 5 | 27 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 47 | 1 | 3 | 1 | 39 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 77 | 4 | 14 | 18 | 32 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 96 | 12 | 8 | 24 | 40 | 4 |  | 8 |
+| 時系列 (`time-series`) | 98 | 12 | 8 | 25 | 41 | 4 |  | 8 |
 | 平滑化 (`smoothing`) | 46 | 2 | 5 | 13 | 23 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 63 | 5 | 22 | 2 | 22 | 8 | 2 | 2 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 485 | 65 | 114 | 47 | 230 | 13 | 8 | 8 |
+| `base-r` | 486 | 65 | 114 | 47 | 231 | 13 | 8 | 8 |
 | `lme4` | 69 | 10 | 13 | 8 | 33 |  | 3 | 2 |
 | `metafor` | 52 | 12 | 10 | 3 | 21 | 6 |  |  |
 | `emmeans` | 48 | 7 | 11 | 4 | 20 |  | 4 | 2 |
@@ -207,11 +207,11 @@
 | `scale` | 182 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 27 | 103 | 2 | 48 |  |  | 2 |
 | `ties` | 80 | 同順位 | 5 | 12 | 11 | 39 | 6 | 3 | 4 |
 | `degenerate` | 274 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 24 | 68 | 27 | 125 | 13 | 1 | 16 |
-| `missing` | 172 | 欠測値 (データの NA・NaN) | 2 | 58 | 18 | 81 | 11 |  | 2 |
+| `missing` | 173 | 欠測値 (データの NA・NaN) | 2 | 58 | 19 | 81 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 238 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 15 | 172 | 10 | 4 | 2 |
 | `convergence` | 260 | 反復と最適化: 止まる所、最大点、初期値 | 55 | 54 | 17 | 103 | 11 | 4 | 16 |
-| `random` | 146 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 13 | 20 | 19 | 81 | 3 | 8 | 2 |
+| `random` | 147 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 13 | 20 | 19 | 82 | 3 | 8 | 2 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 76 | 大きな規模: 速さ、メモリ、大きさの上限 | 9 | 13 | 11 | 41 | 1 |  | 1 |
 | `interface` | 127 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 8 | 82 | 5 | 9 |  |
@@ -275,7 +275,7 @@
 | 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
 | 1.49.2 | 109 | 16 | 7 | 38 | 45 | 1 |  | 2 |
-| 1.49.3 | 1 |  |  |  | 1 |  |  |  |
+| 1.49.3 | 3 |  |  | 1 | 2 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -550,6 +550,7 @@
 | D1251 | 疑い | base-r |  | h が 1 未満の fourier (fourier, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = … |
 | D1252 | 疑い |  |  | lambda·z + 1 < 0 での invBoxCox のバイアス調整 (invBoxCox, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda … |
 | D1665 | 疑い | tseries | R110 | type "F" の terasvirtaTest と whiteTest の残差の自由度 (1.49.2): 大きい方の回帰の n − 2 lag − 1 − df です。tseries は n − lag − df … |
+| D1705 | 疑い |  |  | MA の項と欠測値のある method "CSS" の arima: R は最初の欠測値より後の観測値をすべて使いません (後ろの値を 5 倍しても推定値が変わりません)。rStats.js … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D1696 | 疑い | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1538 | 疑い | emmeans |  | emmeans の offset 引数を付けた emtrends (emtrends; 1.47.0): emmeans は offset の値を傾きに足します (lm でも poisson の glm … |
@@ -782,6 +783,7 @@
 - D1249 r-bug (suspected) without a report: - **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
+- D1705 r-bug (suspected) without a report: - **`arima` with method "CSS", an MA part and missing values**: R leaves out eve
 - D1538 r-bug (suspected) without a report: - **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds 
 - D1560 r-bug (suspected) without a report: - **emmeans' bias adjustment with regrid in the same call** (`emmeans`, `refGrid
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
