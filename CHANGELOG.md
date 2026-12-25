@@ -21,6 +21,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Fixed
 
+- `smoothSpline`: with some numbers of distinct x (58, 64, 117, 186, ...: 114 of those from 50 to 3200) the last knot was the second largest x, and the curve was slightly wrong without a warning.
+- `emmeans` with `weights: "cells"`: the mean of a combination without data was NaN where nothing is averaged over and the model gives it. The same with `"cells"` and `"flat"` where only a covariate at its mean, or a factor at one level, is averaged over.
+- `lda`: nearly collinear variables stopped with "appear to be constant within groups"; now fitted at the reduced rank with the warning "variables are collinear", as in R. The directions kept at a reduced rank no longer depend on the units of the variables.
 - `nlsConfint`: a profile limit was NaN, with a warning, where the response is large beside its residuals (an asymptote of 1e6 with a standard error of 0.1). The search is also up to hundreds of times faster there.
 
 ## 1.49.2 - 2026-12-24

@@ -178,6 +178,21 @@ function inverseFromEigen(a: number[][], rank: number): { inverse: number[][]; i
   }
   return { inverse: inv, inverseSqrt: invs, rank: keep.length, values: e.values, vectors: q };
 }
+/**
+ * The inverse of the within-class matrix and a factor S of it (S S' = the inverse). At a reduced rank the directions
+ * kept are those of the variables brought to unit variance, as the rank is counted, so that they do not depend on the
+ * variables' units (1.49.3)
+ */
+function withinInverse(within: number[][], rank: number): { inverse: number[][]; inverseSqrt: number[][]; rank: number } {
+  if (rank === 0 || rank === within.length) return inverseFromEigen(within, rank);
+  const d = within.map((r, i) => Math.sqrt(r[i]!));
+  const unit = inverseFromEigen(within.map((r, i) => r.map((v, j) => v / d[i]! / d[j]!)), rank);
+  return {
+    inverse: unit.inverse.map((r, i) => r.map((v, j) => v / d[i]! / d[j]!)),
+    inverseSqrt: unit.inverseSqrt.map((r, i) => r.map((v) => v / d[i]!)),
+    rank: unit.rank,
+  };
+}
 function normalisePrior(prior: readonly number[] | undefined, counts: readonly number[]): number[] {
   const p = prior === undefined ? counts.map((n) => n / counts.reduce((a, b) => a + b, 0)) : Array.from(prior);
   if (p.length !== counts.length || p.some((v) => !Number.isFinite(v) || v <= 0)) throw new RangeError("prior must contain one positive finite value per group");
@@ -278,22 +293,16 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   if (rejected.length) throw new RangeError(`variable${rejected.length > 1 ? "s" : ""} ${rejected.join(" ")} appear${rejected.length === 1 ? "s" : ""} to be constant within groups`);
   const rankDeviations = allDeviations.map((row) => row.map((v, j) => v / Math.sqrt(within[j]![j]!)));
   const exactRank = qr(rankDeviations, { tol: 1e-12 }).rank;
-  // ?lda: a linear combination of unit-variance variables is rejected when its variance is below tol^2 (its standard
-  // deviation below tol; sqrt(tol) before rejected data that R fits: experiments/fuzz1351-multivariate-models)
-  const rankTol = tol;
-  const toleranceQr = qr(rankDeviations, { tol: rankTol }).rank;
-  if (toleranceQr < exactRank) {
-    const q = qr(rankDeviations, { tol: rankTol });
-    const dropped = q.pivot.slice(q.rank).map((i) => i + 1).sort((a, b) => a - b);
-    throw new RangeError(`variables ${dropped.join(" ")} appear to be constant within groups`);
-  }
+  // (nearly collinear variables, a combination with a standard deviation below tol, are fitted at the reduced rank with
+  // the warning below, as R; they were refused as "constant within groups" before 1.49.3)
   // the rank by MASS's rule on the unit-variance scale (the eigenvalues of the raw within matrix against tol, as
   // before, rejected a direction of variance ratio 1e-4 that R keeps: experiments/fuzz1351-multivariate-models)
-  const metric = inverseFromEigen(within, correlationRank(within, tol));
+  const metric = withinInverse(within, correlationRank(within, tol));
   if (metric.rank === 0) throw new RangeError("variables are constant within groups");
   const warnings: string[] = emptyLevels.map((level) => `group ${level} is empty`);
   if (exactRank < p || metric.rank < p) warnings.push("variables are collinear");
-  const whitened = mul(mul(metric.inverseSqrt, between), metric.inverseSqrt);
+  const half = metric.inverseSqrt;
+  const whitened = mul(mul(half.map((_, j) => half.map((r) => r[j]!)), between), half);
   const be = eigen(whitened, { symmetric: true });
   const max = Math.max(0, maxOf(be.values));
   // the discriminant directions whose singular value (a ratio of standard deviations) is above tol times the largest
@@ -301,7 +310,7 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   // no discriminant direction: R's error (1.34.0, experiments/check134-X3-log.md)
   if (keepRoots.length === 0) throw new Error("group means are numerically identical");
   const scaleFactor = Math.sqrt(Math.max(0, n - g));
-  const scalingNorm = mul(metric.inverseSqrt, be.vectors!.map((r) => keepRoots.map((j) => r[j]!))).map((r) => r.map((v) => v * scaleFactor));
+  const scalingNorm = mul(half, be.vectors!.map((r) => keepRoots.map((j) => r[j]!))).map((r) => r.map((v) => v * scaleFactor));
   const scaling = scalingNorm.map((r, i) => r.map((v) => v / spread[i]! / scale[i]!));
   for (let j = 0; j < (scaling[0]?.length ?? 0); j++) {
     let imax = 0;

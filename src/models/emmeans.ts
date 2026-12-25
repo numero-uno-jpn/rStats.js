@@ -404,11 +404,13 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
         W[t] = prod.map((m, o) => m * present(t, o));
       }
     } else if (w === "cells") {
-      for (let t = 0; t < nT; t++) W[t] = [...cell[t]!];
+      // (a single combination averaged over -- none, or variables at one value, as a covariate at its mean: the row
+      // itself, also a cell without data, as R; 1.49.3: NaN)
+      if (nO > 1) for (let t = 0; t < nT; t++) W[t] = [...cell[t]!];
     } else if (w === "flat") {
-      // (nothing averaged over: the row itself, also a cell without data, as R; 1.34.1, BUG-emmixed-12: NaN. A mean
+      // (a single combination: the row itself, as "cells"; 1.34.1, BUG-emmixed-12, and 1.49.3 for a covariate: NaN. A mean
       // over cells none of which has data stays NaN, as R's NA)
-      if (ovars.length > 0) for (let t = 0; t < nT; t++) W[t] = cell[t]!.map((c) => (c > 0 ? 1 : 0));
+      if (nO > 1) for (let t = 0; t < nT; t++) W[t] = cell[t]!.map((c) => (c > 0 ? 1 : 0));
     } else if (w !== "equal") throw new RangeError(`${fn}: invalid weights '${w}'`);
   } else {
     if (w.length !== nO) throw new RangeError(`${fn}: 'weights' must have ${nO} elements (one per combination averaged over)`);

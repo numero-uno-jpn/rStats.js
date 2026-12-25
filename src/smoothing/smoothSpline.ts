@@ -261,7 +261,9 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   // "bvalue() mflag != 0: should never happen!" and a df that does not depend on it (3.208 for 4.000004, 4.5 and 4.9;
   // experiments/cs145-lib/p2-distributions.txt), so it is rStats.js's error (D1476)
   if (!Number.isInteger(nknots)) throw new RangeError("'nknots' must be an integer");
-  const inner = options.allKnots === true ? xbar.slice() : Array.from({ length: nknots }, (_, i) => xbar[Math.floor(1 + i * ((nx - 1) / (nknots - 1))) - 1]!);
+  // (the last knot is the largest x: the rounded multiple ended below nx for some nx, 58, 64, 117, 186, ..., and it was
+  // the second largest, 1.49.3. The others by the rounded multiples, as R's for every nx from 50 to 3200)
+  const inner = options.allKnots === true ? xbar.slice() : Array.from({ length: nknots }, (_, i) => xbar[i === nknots - 1 ? nx - 1 : Math.floor(1 + i * ((nx - 1) / (nknots - 1))) - 1]!);
   const knot = [inner[0]!, inner[0]!, inner[0]!, ...inner, inner[nknots - 1]!, inner[nknots - 1]!, inner[nknots - 1]!];
   const nk = nknots + 2;
   // basis at the unique x, X'WX and X'W yin
