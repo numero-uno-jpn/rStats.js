@@ -33,3 +33,9 @@ survival 3.8-12).
    robust standard error was known to differ (D0632, D0633). se(rmean) in R does not change with the clusters (it is not
    robust, as noted in 1.49.2); rStats.js's agrees with numerical derivatives in the clusters' weights.
    One-to-one pairs with one member in each group change nothing, in R and here: each curve holds one member of a pair.
+9. WeightIt 2.2.0 (CRAN 2026-11-23). An outside reader of the source (claude-code-work #31) confirmed point 4 for 2.1.0 and
+   said that 2.2.0 still has it. The second part is wrong: the NEWS lists the fix under 2.2.0, and `r1.R` run unchanged with
+   WeightIt 2.2.0 (`r1-weightit220.json`; image cloud-r:poc, R 4.5.2, arm64, survival 3.8-3) agrees with rStats.js in all
+   286 cases, the Cox model's asympt to 2.0e-10 for glm, 1.1e-11 for cbps and ipt, 1.2e-8 for ebal, 8e-11 stabilised
+   (`R_OUT=r1-weightit220.json npx tsx experiments/weightit-asympt/compare.ts`). ATE 0.1965034575, ATT 0.2027104702. No
+   report to the author is needed. The fixtures of the tests stay those of 2.1.0.

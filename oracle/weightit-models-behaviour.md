@@ -25,8 +25,8 @@ via the propensity score in estimation of causal treatment effects", Statistics 
 - **asympt, Cox model**: the same formula with the residuals s_j of Lin and Wei for d_j, but in the sum over j the residuals are
   those of the data with every weight 1 (at the weighted estimate), except for ebal, where they are those of the weighted
   model. The derivative of the weighted score in w_j is the residual of the weighted model (numerical derivatives:
-  `experiments/weightit-asympt/cox-forms.mjs`), so R's is an error. The standard errors differ by 0.1 to 2.8 % in the cases
-  compared.
+  `experiments/weightit-asympt/cox-forms.mjs`), so this is an error of 2.1.0. The standard errors differ by 0.1 to 2.8 % in
+  the cases compared. WeightIt 2.2.0 corrected it (its NEWS) and agrees with rStats.js to 1e-8 in all 286 cases of `r1.R`.
 
 ## Choices
 

@@ -21,8 +21,8 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1503 | 該当しない |
-| `suspected` | 136 | 疑い |
-| `confirmed` | 60 | 確定 |
+| `suspected` | 135 | 疑い |
+| `confirmed` | 61 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
@@ -520,7 +520,7 @@
 | D1559 | 疑い | ca |  | カテゴリの部分集合の mjca の Burt 分析: 行 (lambda "Burt" と subsetcat の mjca; 1.48.0): ca パッケージの行の座標は、 部分集合のカテゴリについての sum_k … |
 | D1529 | 疑い | ca |  | 能動変数より前にある mjca の補助変数 (mjca の supcol と lambda "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt … |
 | D1668 | 疑い | ca | R111 | lambda "indicator" の mjca の補助カテゴリ (mjca、1.49.2): 主座標と相関は、同じ行をもつ能動カテゴリのものと同じです。ca パッケージは特異値をもう 1 回掛けるので、小さすぎます。 |
-| D1708 | 疑い | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() のものと違います。この分散には、Cox … |
+| D1708 | 確定 | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() の 2.2.0 と (2e-10 まで) … |
 | D1594 | 疑い | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
 | D1406 | 疑い | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
@@ -776,7 +776,7 @@
 - D1558 r-bug (suspected) without a report: - **mjca's indicator analysis of a subset of categories** (`mjca` with `lambda` 
 - D1559 r-bug (suspected) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
 - D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
-- D1708 r-bug (suspected) without a report: - **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: "asympt"`
+- D1708 r-bug (confirmed) without a report: - **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: "asympt"`
 - D1594 r-bug (suspected) without a report: - **Terms computed from the treatment or the mediator in `mediate`** (`mediate`,
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`

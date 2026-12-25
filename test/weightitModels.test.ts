@@ -224,7 +224,7 @@ describe("the stacked estimating equations, computed apart with a numerical deri
       const key = `${method} ${est}`, R = fixture[`${method}_${est}_cox_asympt`].value.table[0][1] as number;
       expect(rel(coxphWeightit(months, died, tr, { weightit: w(method, est) }).se[0]!, se), key).toBeLessThan(1e-7);
       if (method === "ebal") { expect(rel(R, se), key).toBeLessThan(1e-6); continue; }
-      // WeightIt 2.1.0, but not for ebal: dU/dg from the residuals of the data with every weight 1. For ATT and ATC, cbps,
+      // WeightIt 2.1.0 (2.2.0 is corrected and gives se: experiments/weightit-asympt/log.md 9), but not for ebal: dU/dg from the residuals of the data with every weight 1. For ATT and ATC, cbps,
       // ipt and ebal have the same weights and equations, yet R's standard errors for ebal are the others
       expect(rel(R, se), key).toBeGreaterThan(1e-3);
       const unit = coxScore(months, x, tr.map(() => 1), b).terms, dw = jacobian(all, g);

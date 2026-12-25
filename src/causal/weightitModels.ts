@@ -20,10 +20,10 @@
 // of ties as for Breslow's; checked by numerical derivatives in test/weightitModels.test.ts). With V = -(dU/db)^-1, the model-based
 // variance, and d_i = V s_i, the influence of unit i on b is
 //     b_i = w_i d_i + (sum_j d_j (dw_j/dg)') g_i,
-// and the variance is sum_i b_i b_i'. For the Cox model WeightIt 2.1.0 takes in the second term the residuals s_j of the
+// and the variance is sum_i b_i b_i'. For the Cox model WeightIt 2.1.0 took in the second term the residuals s_j of the
 // data with every weight 1 (its estfun, experiments/weightit-asympt/log.md), which are not dU/dw_j when the risk sets are
-// weighted; its standard errors differ from these by about 1 % (differences/). Without the
-// second term it is the sandwich with the weights taken as fixed, HC0.
+// weighted; its standard errors differ from these by about 1 % (differences/). WeightIt 2.2.0 corrected this and gives
+// these standard errors. Without the second term it is the sandwich with the weights taken as fixed, HC0.
 // generated: na-normalize.mjs (import)
 import { naNumbers, naLabels, matrixRows } from "../internal/missing.js";
 import type { MatrixInput } from "../linalg/matrix.js";
@@ -471,9 +471,9 @@ export function glmWeightit(x: MatrixInput | Sample, y: Sample | readonly (numbe
  * `coxph_weightit(Surv(time, status) ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.
  *
  * As {@link lmWeightit}, with the units' contributions to the score of the Cox model of Lin & Wei (1989); `vcov: "HC0"`
- * is the robust variance of {@link coxph}. With `"asympt"` the standard errors differ from those of WeightIt 2.1.0 by
- * about 1 %: its derivative of the score in the weights leaves the weights of the risk sets out. The coefficients,
- * `lower` and `upper` are log hazard ratios (unlike the limits of {@link coxph}): take `exp` for the hazard ratios.
+ * is the robust variance of {@link coxph}. With `"asympt"` the standard errors are those of WeightIt 2.2.0 and later;
+ * those of WeightIt 2.1.0 differ by about 1 %, an error that 2.2.0 corrected. The coefficients, `lower` and `upper` are
+ * log hazard ratios (unlike the limits of {@link coxph}): take `exp` for the hazard ratios.
  * @category Causal inference
  * @example
  * ```ts

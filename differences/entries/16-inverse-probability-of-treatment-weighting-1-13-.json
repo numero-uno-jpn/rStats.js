@@ -522,8 +522,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: \"asympt\"` is not `WeightIt::coxph_weightit()`'s. The variance needs the derivative of the Cox model's score in the parameters of the weights, and so in the weights; WeightIt 2.1.0 takes for it the score residuals of the data with every weight 1, though the risk sets are weighted. In the cases compared its standard errors differ by 0.1 to 2.8 % (0.19822 against 0.19650 for the ATE of the test data). rStats.js's agree with numerical derivatives and with refits after a small change of each unit's case weight. For entropy balancing WeightIt takes the right derivative and agrees with rStats.js to 2e-8, so that it gives two standard errors for the ATT, for which `ebal`, `ipt` and `cbps` have the same weights. The coefficients and `\"HC0\"` are the same as R's.",
-        "ja": "- **`coxphWeightit` の標準誤差** (`coxphWeightit`): `vcov: \"asympt\"` は `WeightIt::coxph_weightit()` のものと違います。この分散には、Cox モデルのスコアを重みの母数で (したがって重みで) 微分したものが要ります。WeightIt 2.1.0 は、リスク集合に重みが付いているのに、重みをすべて 1 としたデータのスコア残差をそれに使います。比べた例では標準誤差が 0.1〜2.8 % 違います (試験のデータの ATE で 0.19822 に対し 0.19650)。rStats.js の値は、数値微分とも、各対象の数え方を少し変えて当てはめ直した結果とも一致します。エントロピーバランシングでは WeightIt も正しい微分を使い、rStats.js と 2e-8 で一致します。そのため、`ebal`・`ipt`・`cbps` の重みが同じになる ATT で、WeightIt は 2 通りの標準誤差を出します。係数と `\"HC0\"` は R と同じです。"
+        "en": "- **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: \"asympt\"` is that of `WeightIt::coxph_weightit()` 2.2.0 (to 2e-10), not of 2.1.0. The variance needs the derivative of the Cox model's score in the parameters of the weights, and so in the weights; WeightIt 2.1.0 took for it the score residuals of the data with every weight 1, though the risk sets are weighted; its NEWS lists this as a bug fixed in 2.2.0. In the cases compared the standard errors of 2.1.0 differ by 0.1 to 2.8 % (0.19822 against 0.19650 for the ATE of the test data). rStats.js's agree with numerical derivatives and with refits after a small change of each unit's case weight. For entropy balancing 2.1.0 took the right derivative and agrees with rStats.js to 2e-8, so that it gave two standard errors for the ATT, for which `ebal`, `ipt` and `cbps` have the same weights. The coefficients and `\"HC0\"` are the same as R's.",
+        "ja": "- **`coxphWeightit` の標準誤差** (`coxphWeightit`): `vcov: \"asympt\"` は `WeightIt::coxph_weightit()` の 2.2.0 と (2e-10 まで) 一致し、2.1.0 とは違います。この分散には、Cox モデルのスコアを重みの母数で (したがって重みで) 微分したものが要ります。WeightIt 2.1.0 は、リスク集合に重みが付いているのに、重みをすべて 1 としたデータのスコア残差をそれに使っていました。WeightIt の NEWS は、これを 2.2.0 で直した誤りとして挙げています。比べた例では 2.1.0 の標準誤差が 0.1〜2.8 % 違います (試験のデータの ATE で 0.19822 に対し 0.19650)。rStats.js の値は、数値微分とも、各対象の数え方を少し変えて当てはめ直した結果とも一致します。エントロピーバランシングでは 2.1.0 も正しい微分を使い、rStats.js と 2e-8 で一致します。そのため、`ebal`・`ipt`・`cbps` の重みが同じになる ATT で、2.1.0 は 2 通りの標準誤差を出しました。係数と `\"HC0\"` は R と同じです。"
       },
       "functions": [
         "coxphWeightit"
@@ -538,14 +538,15 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "numerical derivatives of the weighted score, and refits after a small change of case weights, give rStats.js's value; WeightIt itself gives another standard error for ebal than for ipt and cbps with the same weights"
+        "verdict": "confirmed",
+        "basis": "WeightIt's NEWS lists it as a bug fixed in 2.2.0; WeightIt 2.2.0 gives rStats.js's standard errors to 2e-10 (experiments/weightit-asympt/log.md 9); also numerical derivatives of the weighted score, and refits after a small change of case weights"
       },
       "reports": [],
       "evidence": [
         "experiments/weightit-asympt/log.md",
         "experiments/weightit-asympt/cox-forms.mjs",
-        "test/weightitModels.test.ts"
+        "test/weightitModels.test.ts",
+        "experiments/weightit-asympt/r1-weightit220.json"
       ],
       "followUp": [],
       "review": {

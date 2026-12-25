@@ -1,5 +1,5 @@
 // The comparison of lmWeightit, glmWeightit and coxphWeightit with r1.json (R): the largest relative differences.
-//   npx vite-node experiments/weightit-asympt/compare.ts   (or: npx tsx)
+//   npx vite-node experiments/weightit-asympt/compare.ts   (or: npx tsx; R_OUT=r1-weightit220.json for WeightIt 2.2.0)
 import { readFileSync } from "node:fs";
 import { weightit, lmWeightit, glmWeightit, coxphWeightit, trimWeights } from "../../src/entries/causal.js";
 const here = new URL(".", import.meta.url).pathname;
@@ -7,7 +7,7 @@ const [head, ...lines] = readFileSync(here + "data.csv", "utf8").trim().split("\
 const col = (k: string): any[] => lines.map((l) => (k === "sex" || k === "diabetes" ? l[head!.indexOf(k)] : Number(l[head!.indexOf(k)])));
 const tr = col("treat"), cov = Object.fromEntries(["age", "sex", "bmi", "diabetes", "systolic"].map((k) => [k, col(k)]));
 const x3 = tr.map((v, i) => [v, cov.age![i], cov.bmi![i]]);
-const r = JSON.parse(readFileSync(here + "r1.json", "utf8"));
+const r = JSON.parse(readFileSync(here + (process.env.R_OUT ?? "r1.json"), "utf8"));
 const rel = (a: number, b: number) => (a === b ? 0 : Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b)));
 const worst: Record<string, [number, string]> = {};
 const months = col("months"), m5 = months.map((m) => Math.ceil(m / 5));
