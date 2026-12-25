@@ -12620,6 +12620,16 @@
    "area": "general",
    "en": "An array in the place of the options (`regtest`, `rma`, `pageTest`), an unknown `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest` where no p value is adjusted across groups, and a `parametric` or `dropSquare` of `loess` that is no predictor were ignored without a message",
    "ja": "オプションの位置の配列 (`regtest`・`rma`・`pageTest`)、群の間で調整する p 値がないときの `emmSummary`・`emmConfint`・`emmTest` の知らない `crossAdjust`、予測変数にない `loess` の `parametric`・`dropSquare` を、何も言わずに無視した"
+  },
+  {
+   "id": "RV469",
+   "since": null,
+   "fixed": "1.49.3",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rlm` with `psi` \"bisquare\" or \"hampel\" stopped with \"'x' is singular\" where the weights of all the rows of a small group reached 0 on the way",
+   "ja": "`psi` が \"bisquare\"・\"hampel\" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると \"'x' is singular\" で止まった"
   }
  ]
 }

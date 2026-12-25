@@ -12549,6 +12549,56 @@
       ]
     },
     {
+      "id": "D1706",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: polr, rlm and nls"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: polr・rlm・nls"
+        ]
+      },
+      "version": "1.49.3",
+      "text": {
+        "en": "- **`rlm` with a coefficient whose rows all have robust weight 0 at the end** (1.49.3): an error that names the coefficient; MASS returns NA for it. Of a group of two far apart, where only one row can keep its weight, rStats.js may keep the other one than MASS; the other coefficients and the scale are the same.",
+        "ja": "- **最後に、ある係数を決める行の頑健な重みがすべて 0 になる `rlm`** (1.49.3): その係数の名前を挙げたエラーです。MASS は NA を返します。大きく離れた 2 行だけの群では重みが残るのは片方で、rStats.js は MASS と違う方の行を残すことがあります。ほかの係数と尺度は同じです。"
+      },
+      "functions": [
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "reports": [],
+      "evidence": [
+        "experiments/fix1493-rlm-singular.R",
+        "experiments/fix1493-rlm-singular.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-25"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:weights"
+      ],
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      }
+    },
+    {
       "id": "D1648",
       "kind": "item",
       "section": {

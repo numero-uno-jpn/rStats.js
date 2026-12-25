@@ -80,8 +80,7 @@ Found and not repaired as of 1.49.3. The limits on size and time are in [perform
   that a predictor separates completely (up to a minute, and some limits are NaN with a warning), `nlsConfint` of a
   curve that the data barely determine (up to 47 s), `clmConfint` with a scale model whose groups lack a category (26 to
   54 s), `rmaMv` with a spatial structure on 300 places (about 14 s).
-- **An error where R gives a result.** `rlm` with `psi` "hampel" or "bisquare" when weights reach 0 on the way and leave the
-  model matrix short of rank ("'x' is singular"); `rqSummary` with `se: "rank"` in a few random sets.
+- **An error where R gives a result.** `rqSummary` with `se: "rank"` in a few random sets of extreme data.
 - **Smoothing near interpolation.** `smoothSpline` where the curve goes almost through every point: the GCV loses its digits, so
   that another amount of smoothing than the best may be chosen, without a warning (R's too).
 - **Numbers near the ends of the double range** (about 1e±300): some functions give NaN, 0 or Infinity
@@ -232,14 +231,14 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 705 |
+| design choice | 706 |
 | R fails | 417 |
 | R inaccurate | 255 |
 | R bug | 184 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
-| **total** | 1703 |
+| **total** | 1704 |
 <!-- /reliability:differences -->
 
 ## Wrong results found in released versions

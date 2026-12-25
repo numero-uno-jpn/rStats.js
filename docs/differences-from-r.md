@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (184)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
-- [Deliberate differences](#design-choice) (705)
+- [Deliberate differences](#design-choice) (706)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -1809,6 +1809,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1641 | 1.49.2 | `clm` with a numeric `nominal` covariate: "not all thresholds are increasing" | : rStats.js calls the fit invalid (code −3) where the thresholds are out of order at the value 0 and at a row of the data; R judges the value 0 only, so that z − 50 is invalid where z is a valid fit with the same likelihood. | reports: R116 |
 | D1642 | 1.49.2 | Where a profile jumps, levels off or has several maxima | (`clmConfint` with method profile, 1.49.2): a limit is the point where the likelihood ratio, with the other parameters at the highest maximum found, has the level. Where the profile passes the level by a jump (a slope of 0 with a scale model) the limit is the jump, where it levels off below the level the limit is infinite, and where it cannot be followed NaN, each with a warning. R puts a spline through the steps of its profile; it was not compared for these cases. |  |
 | D1649 | 1.49.2 | A factor level and a variable that give one column name | (level 2 of g beside a variable g2; `polr`, `clm`, `clmm`, `multinom`, `betareg`, `rlm`, `rq`, 1.49.2): the later coefficient is called g2.1, with a warning, as the results are objects by name; R keeps both under the name g2. | Mixed models; R: betareg |
+| D1706 | 1.49.3 | `rlm` with a coefficient whose rows all have robust weight 0 at the end | : an error that names the coefficient; MASS returns NA for it. Of a group of two far apart, where only one row can keep its weight, rStats.js may keep the other one than MASS; the other coefficients and the scale are the same. | R: MASS |
 
 <a id="design-choice-mixed-models"></a>
 

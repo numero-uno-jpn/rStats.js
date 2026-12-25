@@ -182,9 +182,9 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 187.4 / 254.8 KB | 70.9 / 98.6 KB |
 | `@numero-uno-jpn/rstats/mixed` (all of it) | 685.5 KB | 264.1 KB |
 | `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 182.2 / 225.7 KB | 69.6 / 88.6 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 87.3 / 88.0 KB | 31.0 / 31.2 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 87.7 / 88.4 KB | 31.1 / 31.3 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 53.4 / 145.6 KB | 18.7 / 60.0 KB |
-| `@numero-uno-jpn/rstats/regression` (all of it) | 709.5 KB | 265.4 KB |
+| `@numero-uno-jpn/rstats/regression` (all of it) | 709.9 KB | 265.5 KB |
 | `@numero-uno-jpn/rstats/multivariate` (all of it) | 284.3 KB | 108.5 KB |
 | `@numero-uno-jpn/rstats/timeseries` (all of it) | 451.4 KB | 175.7 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 213.9 KB | 86.6 KB |

@@ -176,9 +176,9 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 187.4 / 254.8 KB | 70.9 / 98.6 KB |
 | `@numero-uno-jpn/rstats/mixed` (全体) | 685.5 KB | 264.1 KB |
 | `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 182.2 / 225.7 KB | 69.6 / 88.6 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 87.3 / 88.0 KB | 31.0 / 31.2 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 87.7 / 88.4 KB | 31.1 / 31.3 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 53.4 / 145.6 KB | 18.7 / 60.0 KB |
-| `@numero-uno-jpn/rstats/regression` (全体) | 709.5 KB | 265.4 KB |
+| `@numero-uno-jpn/rstats/regression` (全体) | 709.9 KB | 265.5 KB |
 | `@numero-uno-jpn/rstats/multivariate` (全体) | 284.3 KB | 108.5 KB |
 | `@numero-uno-jpn/rstats/timeseries` (全体) | 451.4 KB | 175.7 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 213.9 KB | 86.6 KB |

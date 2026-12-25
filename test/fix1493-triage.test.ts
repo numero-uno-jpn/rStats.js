@@ -206,4 +206,18 @@ describe("1.49.3: after the review", () => {
     const moved = Math.max(...loose.residuals.map((r, i) => Math.abs(r - fine.residuals[i]!))) / fine.scale;
     expect(moved).toBeLessThan(2e-3);
   });
+
+  // (R 4.6.2 on 60 such sets: experiments/fix1493-rlm-singular.R; these are its cases 3 and 9)
+  it("rlm: goes on where the weights of a small group reach 0 on the way, as R", () => {
+    const f = rlm("y ~ x + g", { y: [43.2, 12.6, 25.9, 37.7, 24.8, 48.8, 34.8, 51.3, 32.9, 32, 33.1, 33.6, 35.2, 31.3, 30.7, 6.4, 38.8, 35.2, 30.2, 46.3, 46.5, 35.7, 29.6, -3.1, 42.4, 39.7, 64.5, 48.4, 35.3, 30.8, 39.8, 35.7, 39.7, 38.2, 32.5, 44.6, 39.9, 29.4, 35.6, 46.6, 25.5, 34.2, 46, 42.1, 31.6, 30.1, 6.2, 36.6, 30.7, 38.5], x: [59.2, 70.6, 41.2, 50.3, 28, 70.4, 43.1, 75.3, 40.4, 49.6, 42.7, 40.9, 55.5, 45.1, 38.1, 48.6, 52.9, 40.2, 42.2, 73.2, 55.3, 51, 47.3, 33.2, 58.9, 56.4, 43.8, 66.3, 48.8, 43.1, 51.6, 51.6, 62.4, 54.8, 43.7, 64.8, 63.1, 43.1, 36.1, 68.5, 37.4, 46.2, 68.5, 60.2, 45.8, 44.5, 54.5, 52.4, 50.8, 61.8], g: [..."ddcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcab"] }, { psi: "bisquare" });
+    expect(f.converged).toBe(true);
+    expect(f.warnings).toEqual([]);
+    [7.8718251748, 0.5497524149, -0.3721570394, 1.5933188706, 2.7828318633].forEach((v, i) => expect(Object.values(f.coefficients)[i]).toBeCloseTo(v, 7));
+    expect(f.scale).toBeCloseTo(3.25727018, 7);
+  });
+
+  it("rlm: a coefficient whose rows all end with weight 0 is an error that names it (NA in R)", () => {
+    expect(() => rlm("y ~ x + g", { y: [57.1, 5.9, 37.8, 39.4, 34.4, 43.8, 44.7, 38.5, 46.3, 33.2, 34.6, 35, 41.8, 71.2, 3.6, 32, 49.4, 63, 42.3, 32.2], x: [39.8, 46.5, 49.2, 56.2, 50.9, 57.4, 67, 64.2, 67.5, 46.9, 47.9, 39.4, 56.5, 55.7, 42, 59.7, 62.6, 43.3, 62.7, 38], g: [..."ddcabcabcabcabcabcab"] }, { psi: "bisquare" }))
+      .toThrow("the coefficient 'gd' cannot be estimated: the robust weights of all the rows that determine it are 0");
+  });
 });

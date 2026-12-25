@@ -434,7 +434,8 @@ function robustScale(residuals: readonly number[], weights: readonly number[], m
  return proposalScale(residuals, weights, method, k2, p);
 }
 
-function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[]): number[] {
+/** `alias`: called with the columns that the rows of positive weight do not determine; without it they are an error */
+function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], alias?: (columns: number[]) => void): number[] {
  const rows: number[][] = [];
  const response: number[] = [];
  for (let i = 0; i < x.length; i++) {
@@ -444,7 +445,7 @@ function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly num
    rows.push(x[i]!.map((v) => v * sw));
    response.push(y[i]! * sw);
  }
- if (rows.length < (x[0]?.length ?? 0)) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
+ if (rows.length === 0 || (alias === undefined && rows.length < (x[0]?.length ?? 0))) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
  // (the weighted columns and the response scaled by powers of 2, exact, so that the decomposition neither overflows
  // nor underflows: a column near 1e300 with a case weight of 1e8 made it "singular" where the same rows times 2^-1005
  // are not; the rank decisions are relative to each column's norm and unchanged; 1.47.0, W3 reg-1)
@@ -455,7 +456,11 @@ function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly num
  const scales = Array.from({ length: p }, (_, j) => pow2(rows.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0)));
  const ys = pow2(response.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
  const decomposition = qr(rows.map((row) => row.map((v, j) => v / scales[j]!)), { tol: 1e-12 });
- if (decomposition.rank !== p) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
+ if (decomposition.rank !== p) {
+   if (alias === undefined) throw new Error("'x' is singular: singular fits are not implemented in 'rlm'");
+   const kept = decomposition.pivot.slice(0, decomposition.rank);
+   alias(scales.flatMap((_, j) => (kept.includes(j) ? [] : [j])));
+ }
  return (qrCoef(decomposition, response.map((v) => v / ys)) as number[]).map((b, j) => (b * ys) / scales[j]!);
 }
 
@@ -895,6 +900,8 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  let robustWeights = new Array<number>(y.length).fill(1);
  let workingWeights = observationWeights.slice();
  let iterations = 0;
+ /** The columns that the weights of the last step left undetermined */
+ let undetermined: number[] = [];
  const columnScales = Array.from({ length: p }, (_, j) => {
    const m = x.reduce((acc, row) => Math.max(acc, Math.abs(row[j]!)), 0);
    return m > 0 && Number.isFinite(m) ? 2 ** Math.min(1023, Math.round(Math.log2(m))) : 1;
@@ -917,11 +924,16 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
      return psiWeight(psi, u, model);
    });
    workingWeights = effectiveObsWeights(residuals, scale);
-   const irls = weightedLeastSquares(x, y, workingWeights);
+   // Where the weights of all the rows of a small group reach 0 its coefficient is undetermined in this step: it is taken
+   // as 0, as in R, whose results go on from there, and the step is taken in full, so that the rows are judged again from
+   // the other coefficients alone and one of them can come back (1.49.3; experiments/fix1493-rlm-singular.R)
+   undetermined = [];
+   const irls = weightedLeastSquares(x, y, workingWeights, (columns) => (undetermined = columns));
+   for (const j of undetermined) irls[j] = 0;
    // Redescending scores can make full IRLS updates oscillate between distinct roots.
    // A fixed half-step is deterministic and keeps the iteration inside the basin of the
    // robust start; monotone scores (Huber) retain the full update.
-   const damping = psi === "huber" ? 1 : 0.5;
+   const damping = psi === "huber" || undetermined.length > 0 ? 1 : 0.5;
    const next = coefficients.map((value, j) => value + damping * (irls[j]! - value));
    const nextResiduals = residualVector(x, y, next);
    const nextInliers = majorityExactResiduals(x, y, next);
@@ -984,6 +996,10 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    coefficients = next;
    scale = nextScale;
    if (residual <= acc || (scoreSolved && scaleNorm <= Math.max(acc, scaleFloor))) { converged = true; break; }
+ }
+ if (undetermined.length > 0) {
+   throw new Error("the coefficient" + (undetermined.length > 1 ? "s " : " ") + undetermined.map((j) => "'" + columnNames[j]! + "'").join(", ")
+     + " cannot be estimated: the robust weights of all the rows that determine " + (undetermined.length > 1 ? "them" : "it") + " are 0");
  }
  const fittedValues = allX.map((row) => row.reduce((sum, v, j) => sum + v * coefficients[j]!, 0));
  const residuals = allY.map((v, i) => v - fittedValues[i]!);

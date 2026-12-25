@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1703 entries (1258 list items, 445 table rows) and 128 reports.
+1704 entries (1259 list items, 445 table rows) and 128 reports.
 
 ## By class
 
@@ -11,7 +11,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-inaccurate` | 255 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 417 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 184 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 705 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `design-choice` | 706 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 39 | background or context, not a difference by itself |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1501 | not a question of a bug in R |
+| `n/a` | 1502 | not a question of a bug in R |
 | `suspected` | 135 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 60 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1703 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1704 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 19 | 3 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 265 | 10 | 232 | 14 | 9 |  |  |  |
-| Deliberate differences | 346 | 18 | 33 | 30 | 246 | 6 | 2 | 11 |
+| Deliberate differences | 347 | 18 | 33 | 30 | 247 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -91,7 +91,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 80 | 9 | 24 | 6 | 37 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 95 | 13 | 30 | 8 | 33 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
-| Regression (`regression`) | 153 | 16 | 33 | 6 | 82 | 7 | 1 | 8 |
+| Regression (`regression`) | 154 | 16 | 33 | 6 | 83 | 7 | 1 | 8 |
 | Mixed models (`mixed-models`) | 101 | 11 | 24 | 12 | 48 |  | 3 | 3 |
 | Survival analysis (`survival-analysis`) | 126 | 5 | 30 | 13 | 71 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 92 | 15 | 14 | 6 | 46 | 6 | 2 | 3 |
@@ -116,7 +116,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `lme4` | 69 | 10 | 13 | 8 | 33 |  | 3 | 2 |
 | `metafor` | 52 | 12 | 10 | 3 | 21 | 6 |  |  |
 | `emmeans` | 48 | 7 | 11 | 4 | 20 |  | 4 | 2 |
-| `MASS` | 37 | 4 | 10 | 6 | 13 | 2 | 1 | 1 |
+| `MASS` | 38 | 4 | 10 | 6 | 14 | 2 | 1 | 1 |
 | `forecast` | 29 | 4 | 1 | 8 | 11 | 3 |  | 2 |
 | `meta` | 29 | 2 | 6 | 2 | 18 | 1 |  |  |
 | `survival` | 29 | 1 | 9 | 6 | 10 |  | 2 | 1 |
@@ -221,7 +221,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 85 | depends on the version of R or of the package | 29 | 11 | 22 | 17 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 180 | weights (case, frequency, sampling) | 13 | 40 | 22 | 84 | 11 | 7 | 3 |
+| `weights` | 181 | weights (case, frequency, sampling) | 13 | 40 | 22 | 85 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | dates and calendars | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## By version
@@ -275,7 +275,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
 | 1.49.2 | 109 | 16 | 7 | 38 | 45 | 1 |  | 2 |
-| 1.49.3 | 3 |  |  | 1 | 2 |  |  |  |
+| 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 
 ## Reports to R and package authors
 

@@ -14,6 +14,7 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV469 | `rlm` with `psi` "bisquare" or "hampel" stopped with "'x' is singular" where the weights of all the rows of a small group reached 0 on the way | medium | ? | 1.49.3 | comparison with R |
 | RV468 | An array in the place of the options (`regtest`, `rma`, `pageTest`), an unknown `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest` where no p value is adjusted across groups, and a `parametric` or `dropSquare` of `loess` that is no predictor were ignored without a message | low | ? | 1.49.3 | user |
 | RV467 | `emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit | low | ? | 1.49.3 | user |
 | RV466 | `predictArima` after `method: "CSS"`: the forecasts and their standard errors were NaN where the fitted AR part is not stationary | medium | ? | 1.49.3 | comparison with R |

@@ -16,6 +16,7 @@
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| RV469 | `psi` が "bisquare"・"hampel" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると "'x' is singular" で止まった | 中 | ? | 1.49.3 | R との照合 |
 | RV468 | オプションの位置の配列 (`regtest`・`rma`・`pageTest`)、群の間で調整する p 値がないときの `emmSummary`・`emmConfint`・`emmTest` の知らない `crossAdjust`、予測変数にない `loess` の `parametric`・`dropSquare` を、何も言わずに無視した | 低 | ? | 1.49.3 | 利用者 |
 | RV467 | `emtrends`・`refGrid`・`emmeans` などの結果の `model.fn` が、その当てはめに最初に使った関数の名前になった | 低 | ? | 1.49.3 | 利用者 |
 | RV466 | `method: "CSS"` で当てはめた AR の部分が定常でないと、`predictArima` の予測と標準誤差が NaN になった | 中 | ? | 1.49.3 | R との照合 |
