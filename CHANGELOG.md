@@ -15,6 +15,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `weightit`: the result has a field `estimation` (the design and the coefficients of the model of the weights), which those functions use; `trimWeights` sets it to null.
 - `survfit`: the option `cluster` (arrays and formula), for the robust variance summed over clusters such as matched sets, as R's `survfit(cluster = )`.
 
+### Changed
+
+- Faster on long vectors, with the same results: `mean`, `variance`, `sd`, `cov`, `cor`, `tTest`, `onewayTest` and the functions that use their sums take a half to a quarter of the time (100,000 values; from 64 values on). The double-double sums run as four partial sums, and the checks of the arguments and of missing values take fewer passes.
+
 ### Fixed
 
 - `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.

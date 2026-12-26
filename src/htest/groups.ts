@@ -9,6 +9,7 @@ import { checkLevelsKeys, levelComparator, levelText, numberLevels, orderedLevel
 import { compareCodePoints } from "../models/modelFrame.js";
 import type { Sample } from "./types.js";
 import { midpoint } from "../internal/extremes.js";
+import { dropNaN } from "../internal/summary.js";
 import { Usage } from "../internal/dataUsage.js";
 
 /**
@@ -101,10 +102,7 @@ export function labelledGroups(
     const usage = Usage.ofSamples("row", Object.fromEntries(list.map((s, i) => [String(i + 1), s.length])));
     const all = list.map((s, i) => {
       const part = usage.sample(String(i + 1))!;
-      return Array.from(s).filter((v, j) => {
-        if (Number.isNaN(v)) part.drop(j, "missing", String(i + 1));
-        return !Number.isNaN(v);
-      });
+      return dropNaN(Array.from(s), part, String(i + 1));
     });
     if (emptyGroups === "error" && all.some((s) => s.length === 0)) throw new RangeError("all groups must contain data");
     const labels: string[] = [];

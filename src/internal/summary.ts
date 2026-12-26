@@ -31,6 +31,7 @@ import { constantDifferences } from "./roundingTies.js";
 import { rankAndTies, sortNumbers, tieSizes } from "./sortNumbers.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
+import { laneDeviations, laneProducts, laneSquares, laneSum, LANES_MIN } from "./lanes.js";
 import type { DataDropReason, Usage } from "./dataUsage.js";
 
 /** Values read by the sums: an array, or the Float64Array of scaled values that a centering makes (1.37.1) */
@@ -422,6 +423,8 @@ function meanFromSum(x: Values, s: DD): DD {
   if (on) {
     // subFromS and addS written out with local variables (the same operations: no store to rHi, rLo per value)
     const n1 = -m0;
+    const lanes = n >= LANES_MIN ? laneDeviations(x, n1, s6, e8) : undefined;
+    if (lanes !== undefined) return ddAdd(m, ddDivNum(lanes, n));
     for (let i = 0; i < n; i++) {
       const v = x[i]!;
       let d0: number;
@@ -537,7 +540,10 @@ export function covarianceOf(cx: Center, cy: Center): number {
 /** Binary exponent k that brings the largest finite absolute value into [1, 2) (0 when there is none) */
 function unitExponent(groups: readonly (readonly number[])[]): number {
   let m = 0;
-  for (const g of groups) for (const v of g) if (Number.isFinite(v)) m = Math.max(m, Math.abs(v));
+  for (const g of groups) for (let i = 0; i < g.length; i++) {
+    const a = Math.abs(g[i]!);
+    if (a > m && Number.isFinite(g[i])) m = a;
+  }
   return exponentOf(m);
 }
 
@@ -621,9 +627,13 @@ export function sumProducts(cx: Center, cy: Center | undefined): DD {
   }
   const xs = cx.xs;
   const ys = cy.xs;
+  const same = cx === cy;
+  if (xs.length >= LANES_MIN && ys.length === xs.length) {
+    const lanes = same ? laneSquares(cx) : laneProducts(cx, cy);
+    if (lanes !== undefined) return lanes;
+  }
   let s0 = 0;
   let s1 = 0;
-  const same = cx === cy;
   for (let i = 0; i < xs.length; i++) {
     const xv = xs[i]!;
     let dx0: number;
@@ -767,6 +777,12 @@ export function sumProducts3(cx: Center, cy: Center): [DD, DD, DD] {
   if (!isDoubleDouble()) return crossSums3(centeredOf(cx), centeredOf(cy));
   const xs = cx.xs;
   const ys = cy.xs;
+  if (xs.length >= LANES_MIN && ys.length === xs.length) {
+    const sxy = laneProducts(cx, cy);
+    const sxx = sxy && laneSquares(cx);
+    const syy = sxx && laneSquares(cy);
+    if (syy !== undefined) return [sxy!, sxx!, syy];
+  }
   let a0 = 0, a1 = 0, b0 = 0, b1 = 0, c0 = 0, c1 = 0;
   for (let i = 0; i < xs.length; i++) {
     const xv = xs[i]!;
@@ -1148,7 +1164,8 @@ export function meanLess(x: readonly number[], mu: number, mx: number): number {
 export function groupMoments(groups: readonly (readonly number[])[]): GroupMoments {
   const { groups: scaled, k } = scaleToUnit(groups);
   const n = scaled.map((g) => g.length);
-  const all = scaled.flat();
+  // (concat copies whole arrays; a call takes at most about 1e5 arguments)
+  const all = scaled.length <= 1000 ? ([] as number[]).concat(...scaled) : scaled.flat();
   const grand = all.length === 0 ? ([NaN, 0] as DD) : meanDD(all);
   const mean: number[] = [];
   const ss: number[] = [];
@@ -1295,6 +1312,8 @@ export function sum(x: readonly number[]): number {
  */
 function boundedSum(x: Values): { hi: number; lo: number; shift: number; lost: number } {
   const n = x.length;
+  const lanes = n >= LANES_MIN ? laneSum(x) : undefined;
+  if (lanes !== undefined) return lanes;
   let hi = 0;
   let lo = 0;
   let shift = 0;
@@ -1399,8 +1418,18 @@ export function tieCounts(x: readonly number[]): number[] {
  * missing values of `variable`.
  */
 export function dropNaN(x: readonly number[], sink?: Usage, variable?: string): number[] {
-  if (sink !== undefined) x.forEach((v, i) => { if (Number.isNaN(v)) sink.drop(i, "missing", variable); });
+  // (nearly always nothing is missing: a plain copy. A hole of a sparse array is left out, as by filter)
+  let i = 0;
+  while (i < x.length && x[i] === x[i] && x[i] !== undefined) i++;
+  if (i === x.length) return x.slice();
+  if (sink !== undefined) x.forEach((v, j) => { if (Number.isNaN(v)) sink.drop(j, "missing", variable); });
   return x.filter((v) => !Number.isNaN(v));
+}
+
+/** Whether a value is NaN */
+export function hasNaN(x: ArrayLike<number>): boolean {
+  for (let i = 0; i < x.length; i++) if (Number.isNaN(x[i])) return true;
+  return false;
 }
 
 /**
@@ -1466,7 +1495,14 @@ export function scaleToUnit(groups: readonly (readonly number[])[]): { groups: n
   const k = unitExponent(groups);
   if (k === 0) return { groups: groups.map((x) => Array.from(x)), k };
   const [f, g] = ldexpFactors(-k);
-  return { groups: groups.map((x) => x.map((v) => v * f * g)), k };
+  return {
+    groups: groups.map((x) => {
+      const out = x.slice();
+      for (let i = 0; i < out.length; i++) out[i] = out[i]! * f * g;
+      return out;
+    }),
+    k,
+  };
 }
 
 /**
