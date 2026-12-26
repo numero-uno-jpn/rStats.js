@@ -15,9 +15,9 @@
 import { matrixValues } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
-import { kendall, pearsonDD, pearsonOf, type CorMethod } from "../htest/cor.js";
+import { kendall, pearsonDD, pearsonOf, quickPearson, type CorMethod } from "../htest/cor.js";
 import type { Sample } from "../htest/types.js";
-import { center, covariance, covarianceOf, hasNaN, type Center } from "../internal/summary.js";
+import { center, covariance, covarianceOf, hasNaN, quickCovariance, quickMoments, type Center, type QuickMoments } from "../internal/summary.js";
 import { rank } from "./rank.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import type { NamedMatrix } from "../models/aovTables.js";
@@ -186,14 +186,25 @@ function matrixOf(xc: readonly number[][], yc0: readonly number[][] | undefined,
   if (method === "kendall" || (use === "pairwise.complete.obs" && anyMissing)) return xc.map((a) => yc.map((b) => entry(a, b)));
   // the same rows for every pair: each variable is ranked and centred once, not once per pair, and a matrix against
   // itself has its entries computed on one side of the diagonal (1.49.1; undefined: a missing or an infinite value)
-  const prepare = (c: readonly number[]): Center | undefined => {
+  // (centred only where the plain sums of quickMoments do not settle an entry)
+  interface Prepared { quick: QuickMoments | undefined; center: () => Center | undefined }
+  const prepare = (c: readonly number[]): Prepared | undefined => {
     const v = pick(c);
     if (v.length < 2 || hasNaN(v)) return undefined;
-    return center(method === "spearman" ? rank(v) : v);
+    const values = method === "spearman" ? rank(v) : v;
+    let own: { c: Center | undefined } | undefined;
+    return { quick: quickMoments(values), center: () => (own ??= { c: center(values) }).c };
   };
   const xs = xc.map(prepare);
   const ys = yc0 === undefined ? xs : yc0.map(prepare);
-  const of = (a: Center | undefined, b: Center | undefined): number => (a === undefined || b === undefined ? NaN : correlation ? pearsonOf(a, b)[0] : covarianceOf(a, b));
+  const of = (p: Prepared | undefined, q: Prepared | undefined): number => {
+    if (p === undefined || q === undefined) return NaN;
+    const quick = p.quick && q.quick && (correlation ? quickPearson : quickCovariance)(p.quick, q.quick);
+    if (quick !== undefined) return quick;
+    const a = p.center();
+    const b = q.center();
+    return a === undefined || b === undefined ? NaN : correlation ? pearsonOf(a, b)[0] : covarianceOf(a, b);
+  };
   const out: number[][] = [];
   xs.forEach((a, i) => out.push(ys.map((b, j) => (yc0 === undefined && j < i ? out[j]![i]! : of(a, b)))));
   return out;

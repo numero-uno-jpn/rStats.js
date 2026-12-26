@@ -2,7 +2,7 @@
 // it, the steps of four sums do not, so that long vectors take less than half the time (claude-code-work #33; measured
 // in experiments/lanes). Written by scripts/gen-lanes.py. A function returns undefined where a step is not finite:
 // summary.ts then takes its own loop, which scales or reports.
-import { ddAdd, SPLITTER, type DD } from "../special/dd.js";
+import { ddAdd, ddDivNum, ddMul, SPLITTER, type DD } from "../special/dd.js";
 
 type Values = ArrayLike<number>;
 
@@ -659,4 +659,300 @@ export function splitSum(x: Values): { hi: number; lo: number; lost: number } | 
   const hi = h + l;
   const b = hi - h;
   return { hi, lo: h - (hi - b) + (l - b), lost: (n / LANES + 8) * 2 ** -53 * (n * 2 ** -53 * sigma) * (1 + 2 ** -20) };
+}
+
+/** Where the values of a variable are cut (cutOf): x = c + a + b, a a multiple of grid, |b| at most grid / 2 */
+export interface Cut {
+  x: Values;
+  /** A value near the mean that is taken off every value without rounding, or 0 */
+  c: number;
+  /** The largest |x - c| */
+  size: number;
+  grid: number;
+  /** x - c + cut - cut rounds to the grid */
+  cut: number;
+}
+
+/** A double-double sum and a bound on its error */
+export interface Bounded {
+  s: DD;
+  lost: number;
+}
+
+/**
+ * Where to cut the values of x so that the sums of a and of a^2 (and of a a' with another variable) are exact: a is a
+ * multiple of grid, and n size^2 at most 2^53 grid^2. c is taken off where that is exact (every value within a factor
+ * of 2 of it, Sterbenz). undefined for a value that is not a finite number, constant data and extreme magnitudes
+ */
+export function cutOf(x: Values): Cut | undefined {
+  const n = x.length;
+  if (n > 2 ** 22) return undefined;
+  const end = n - (n % LANES);
+  let lo0 = Infinity;
+  let lo1 = Infinity;
+  let lo2 = Infinity;
+  let lo3 = Infinity;
+  let hi0 = -Infinity;
+  let hi1 = -Infinity;
+  let hi2 = -Infinity;
+  let hi3 = -Infinity;
+  let s0 = 0;
+  let s1 = 0;
+  let s2 = 0;
+  let s3 = 0;
+  for (let i = 0; i < end; i += LANES) {
+    const v0 = x[i + 0]!;
+    const v1 = x[i + 1]!;
+    const v2 = x[i + 2]!;
+    const v3 = x[i + 3]!;
+    if (!(Number.isFinite(v0) && Number.isFinite(v1) && Number.isFinite(v2) && Number.isFinite(v3))) return undefined;
+    if (v0 < lo0) lo0 = v0;
+    if (v0 > hi0) hi0 = v0;
+    s0 += v0;
+    if (v1 < lo1) lo1 = v1;
+    if (v1 > hi1) hi1 = v1;
+    s1 += v1;
+    if (v2 < lo2) lo2 = v2;
+    if (v2 > hi2) hi2 = v2;
+    s2 += v2;
+    if (v3 < lo3) lo3 = v3;
+    if (v3 > hi3) hi3 = v3;
+    s3 += v3;
+  }
+  for (let i = end; i < n; i++) {
+    const v = x[i]!;
+    if (!Number.isFinite(v)) return undefined;
+    lo0 = Math.min(lo0, v);
+    hi0 = Math.max(hi0, v);
+    s0 += v;
+  }
+  const min = Math.min(lo0, lo1, lo2, lo3);
+  const max = Math.max(hi0, hi1, hi2, hi3);
+  if (min === max) return undefined;
+  let c = (s0 + s1 + s2 + s3) / n;
+  if (!(c > 0 ? 2 * min >= c && max <= 2 * c : 2 * max <= c && min >= 2 * c)) c = 0;
+  const size = Math.max(max - c, c - min);
+  if (!(size > 2 ** -300 && size < 2 ** 300)) return undefined;
+  const grid = 2 ** Math.ceil(Math.log2(size * Math.sqrt(n)) - 26.49);
+  return { x, c, size, grid, cut: 1.5 * 2 ** 52 * grid };
+}
+
+/** The sum of x - c from the exact sum m of the a and the plain sum r of the b (for c = 0 from splitSum, more exactly) */
+function sumOfCut(k: Cut, m: number, r: number): Bounded | undefined {
+  const n = k.x.length;
+  if (k.c !== 0) {
+    // every value and c, at least |c| / 2 in size, are multiples of the last place of c / 2, and so are the b: their sum
+    // is exact where it stays below 2^53 of them (a further factor of 2 for the rounding of the logarithm)
+    const place = 2 ** (Math.floor(Math.log2(Math.abs(k.c))) - 54);
+    return { s: ddAdd([m, 0], [r, 0]), lost: n * k.grid <= 2 ** 53 * place ? 0 : (n / LANES + 8) * 2 ** -54 * n * k.grid };
+  }
+  const s = splitSum(k.x);
+  return s && { s: [s.hi, s.lo], lost: s.lost };
+}
+
+/**
+ * The sum of the products of the deviations from the means: exact (the sum of a a') + high + low (the rest of the
+ * products, the sizes of whose terms add up to at most `sizes`, cut in two at cut2) - sx sy / n
+ */
+function aboutMeans(kx: Cut, ky: Cut, sx: Bounded, sy: Bounded, exact: number, high: number, low: number, sizes: number, cut2: number): Bounded {
+  const n = kx.x.length;
+  const q = ddDivNum(ddMul(sx.s, sy.s), n);
+  const s = ddAdd(ddAdd(ddAdd([exact, 0], [high, 0]), [low, 0]), [-q[0], -q[1]]);
+  // two roundings of every term, the plain sum of the low parts, the sums of x and y, and the double-double steps
+  const lost = 2 ** -52 * sizes + (n / LANES + 8) * n * 2 ** -106 * cut2
+    + (Math.abs(sx.s[0]) * sy.lost + Math.abs(sy.s[0]) * sx.lost + sx.lost * sy.lost) / n + n * kx.size * ky.size * 2 ** -98;
+  return { s, lost: lost * (1 + 2 ** -20) };
+}
+
+/** A power of 2 of at least 4 n t, for the second cut */
+const secondCut = (n: number, t: number): number => 2 ** (Math.ceil(Math.log2(2 * n * t)) + 1);
+
+/**
+ * The sum of x - c, that of the squared deviations from the mean, (a + b)^2 = a^2 + b (x - c + a), and the exact sum
+ * `squares` of the a^2, which bounds that of the sizes: sum |a| <= sqrt(n sum a^2)
+ */
+export function splitSquares(k: Cut): { sum: Bounded; ss: Bounded; squares: number } | undefined {
+  const { x } = k;
+  const n = x.length;
+  const t = 1.01 * k.grid * k.size;
+  const cut2 = secondCut(n, t);
+  const { c, cut } = k;
+  let q0 = 0;
+  let q1 = 0;
+  let q2 = 0;
+  let q3 = 0;
+  let m0 = 0;
+  let m1 = 0;
+  let m2 = 0;
+  let m3 = 0;
+  let r0 = 0;
+  let r1 = 0;
+  let r2 = 0;
+  let r3 = 0;
+  let th0 = 0;
+  let th1 = 0;
+  let th2 = 0;
+  let th3 = 0;
+  let tl0 = 0;
+  let tl1 = 0;
+  let tl2 = 0;
+  let tl3 = 0;
+  const end = x.length - (x.length % LANES);
+  for (let i = 0; i < end; i += LANES) {
+    const v0 = x[i + 0]!;
+    const v1 = x[i + 1]!;
+    const v2 = x[i + 2]!;
+    const v3 = x[i + 3]!;
+    const d0 = v0 - c;
+    const a0 = cut + d0 - cut;
+    const b0 = d0 - a0;
+    q0 += a0 * a0;
+    m0 += a0;
+    r0 += b0;
+    const t0 = b0 * (d0 + a0);
+    const tp0 = cut2 + t0 - cut2;
+    th0 += tp0;
+    tl0 += t0 - tp0;
+    const d1 = v1 - c;
+    const a1 = cut + d1 - cut;
+    const b1 = d1 - a1;
+    q1 += a1 * a1;
+    m1 += a1;
+    r1 += b1;
+    const t1 = b1 * (d1 + a1);
+    const tp1 = cut2 + t1 - cut2;
+    th1 += tp1;
+    tl1 += t1 - tp1;
+    const d2 = v2 - c;
+    const a2 = cut + d2 - cut;
+    const b2 = d2 - a2;
+    q2 += a2 * a2;
+    m2 += a2;
+    r2 += b2;
+    const t2 = b2 * (d2 + a2);
+    const tp2 = cut2 + t2 - cut2;
+    th2 += tp2;
+    tl2 += t2 - tp2;
+    const d3 = v3 - c;
+    const a3 = cut + d3 - cut;
+    const b3 = d3 - a3;
+    q3 += a3 * a3;
+    m3 += a3;
+    r3 += b3;
+    const t3 = b3 * (d3 + a3);
+    const tp3 = cut2 + t3 - cut2;
+    th3 += tp3;
+    tl3 += t3 - tp3;
+  }
+  for (let i = end; i < x.length; i++) {
+    const v0 = x[i]!;
+    const d0 = v0 - c;
+    const a0 = cut + d0 - cut;
+    const b0 = d0 - a0;
+    q0 += a0 * a0;
+    m0 += a0;
+    r0 += b0;
+    const t0 = b0 * (d0 + a0);
+    const tp0 = cut2 + t0 - cut2;
+    th0 += tp0;
+    tl0 += t0 - tp0;
+  }
+  const sum = sumOfCut(k, m0 + m1 + m2 + m3, r0 + r1 + r2 + r3);
+  if (sum === undefined) return undefined;
+  const squares = q0 + q1 + q2 + q3;
+  const sizes = (k.grid / 2) * (2 * Math.sqrt(n * squares) + (n * k.grid) / 2);
+  return { sum, ss: aboutMeans(k, k, sum, sum, squares, th0 + th1 + th2 + th3, tl0 + tl1 + tl2 + tl3, sizes, cut2), squares };
+}
+
+/** The sum of the products of the deviations of two variables, a a' + (b (y - c') + a b'), with their sums and sums of a^2 */
+export function splitProducts(kx: Cut, ky: Cut, sx: Bounded, sy: Bounded, xx: number, yy: number): Bounded {
+  const { x, c: xc, cut: xcut } = kx;
+  const { x: y, c: yc, cut: ycut } = ky;
+  const n = x.length;
+  const t = 0.51 * (kx.grid * ky.size + ky.grid * kx.size);
+  const cut2 = secondCut(n, t);
+  let q0 = 0;
+  let q1 = 0;
+  let q2 = 0;
+  let q3 = 0;
+  let th0 = 0;
+  let th1 = 0;
+  let th2 = 0;
+  let th3 = 0;
+  let tl0 = 0;
+  let tl1 = 0;
+  let tl2 = 0;
+  let tl3 = 0;
+  const end = x.length - (x.length % LANES);
+  for (let i = 0; i < end; i += LANES) {
+    const v0 = x[i + 0]!;
+    const v1 = x[i + 1]!;
+    const v2 = x[i + 2]!;
+    const v3 = x[i + 3]!;
+    const w0 = y[i + 0]!;
+    const w1 = y[i + 1]!;
+    const w2 = y[i + 2]!;
+    const w3 = y[i + 3]!;
+    const xd0 = v0 - xc;
+    const xa0 = xcut + xd0 - xcut;
+    const xb0 = xd0 - xa0;
+    const yd0 = w0 - yc;
+    const ya0 = ycut + yd0 - ycut;
+    const yb0 = yd0 - ya0;
+    q0 += xa0 * ya0;
+    const t0 = xb0 * yd0 + xa0 * yb0;
+    const tp0 = cut2 + t0 - cut2;
+    th0 += tp0;
+    tl0 += t0 - tp0;
+    const xd1 = v1 - xc;
+    const xa1 = xcut + xd1 - xcut;
+    const xb1 = xd1 - xa1;
+    const yd1 = w1 - yc;
+    const ya1 = ycut + yd1 - ycut;
+    const yb1 = yd1 - ya1;
+    q1 += xa1 * ya1;
+    const t1 = xb1 * yd1 + xa1 * yb1;
+    const tp1 = cut2 + t1 - cut2;
+    th1 += tp1;
+    tl1 += t1 - tp1;
+    const xd2 = v2 - xc;
+    const xa2 = xcut + xd2 - xcut;
+    const xb2 = xd2 - xa2;
+    const yd2 = w2 - yc;
+    const ya2 = ycut + yd2 - ycut;
+    const yb2 = yd2 - ya2;
+    q2 += xa2 * ya2;
+    const t2 = xb2 * yd2 + xa2 * yb2;
+    const tp2 = cut2 + t2 - cut2;
+    th2 += tp2;
+    tl2 += t2 - tp2;
+    const xd3 = v3 - xc;
+    const xa3 = xcut + xd3 - xcut;
+    const xb3 = xd3 - xa3;
+    const yd3 = w3 - yc;
+    const ya3 = ycut + yd3 - ycut;
+    const yb3 = yd3 - ya3;
+    q3 += xa3 * ya3;
+    const t3 = xb3 * yd3 + xa3 * yb3;
+    const tp3 = cut2 + t3 - cut2;
+    th3 += tp3;
+    tl3 += t3 - tp3;
+  }
+  for (let i = end; i < x.length; i++) {
+    const v0 = x[i]!;
+    const w0 = y[i]!;
+    const xd0 = v0 - xc;
+    const xa0 = xcut + xd0 - xcut;
+    const xb0 = xd0 - xa0;
+    const yd0 = w0 - yc;
+    const ya0 = ycut + yd0 - ycut;
+    const yb0 = yd0 - ya0;
+    q0 += xa0 * ya0;
+    const t0 = xb0 * yd0 + xa0 * yb0;
+    const tp0 = cut2 + t0 - cut2;
+    th0 += tp0;
+    tl0 += t0 - tp0;
+  }
+  const sizes = (kx.grid / 2) * (Math.sqrt(n * yy) + (n * ky.grid) / 2) + (ky.grid / 2) * Math.sqrt(n * xx);
+  return aboutMeans(kx, ky, sx, sy, q0 + q1 + q2 + q3, th0 + th1 + th2 + th3, tl0 + tl1 + tl2 + tl3, sizes, cut2);
 }

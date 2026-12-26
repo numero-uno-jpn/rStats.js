@@ -31,7 +31,7 @@ import { constantDifferences } from "./roundingTies.js";
 import { rankAndTies, sortNumbers, tieSizes } from "./sortNumbers.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
-import { laneDeviations, laneProducts, laneSquares, laneSum, LANES_MIN, splitSum } from "./lanes.js";
+import { laneDeviations, laneProducts, laneSquares, laneSum, LANES_MIN, cutOf, splitProducts, splitSquares, splitSum, type Bounded, type Cut } from "./lanes.js";
 import type { DataDropReason, Usage } from "./dataUsage.js";
 
 /** Values read by the sums: an array, or the Float64Array of scaled values that a centering makes (1.37.1) */
@@ -340,6 +340,54 @@ function quickSum(x: Values, n: number): number | undefined {
   return mayRoundOtherwise(r, low, r, s.lost / n + Math.abs(r) * 2 ** -98, 0) ? undefined : r;
 }
 
+/** The double nearest to a sum known within a bound, undefined where the bound leaves two */
+export function settled({ s, lost }: Bounded): number | undefined {
+  const [r, low] = s;
+  return Math.abs(r) < 2 ** -900 || mayRoundOtherwise(r, low, r, lost, 0) ? undefined : r;
+}
+
+/** s / n for a sum with a bound (the quotient of a double-double has an error of a few units of 2^-106) */
+const over = ({ s, lost }: Bounded, n: number): Bounded => {
+  const q = ddDivNum(s, n);
+  return { s: q, lost: (lost / n) * (1 + 2 ** -20) + Math.abs(q[0]) * 2 ** -98 };
+};
+
+/** The mean and the sum of squared deviations of x from plain additions, with bounds */
+export interface QuickMoments {
+  cut: Cut;
+  /** The sum of x - cut.c */
+  sum: Bounded;
+  mean: Bounded;
+  ss: Bounded;
+  /** splitSquares's `squares` */
+  squares: number;
+}
+
+/** {@link QuickMoments} of at least LANES_MIN values; undefined where they do not apply (lanes.ts, cutOf) */
+export function quickMoments(x: Values): QuickMoments | undefined {
+  if (x.length < LANES_MIN || !isDoubleDouble()) return undefined;
+  const cut = cutOf(x);
+  const q = cut && splitSquares(cut);
+  if (q === undefined) return undefined;
+  const m = over(q.sum, x.length);
+  const s = ddAdd([cut!.c, 0], m.s);
+  return { cut: cut!, sum: q.sum, mean: { s, lost: m.lost + (Math.abs(cut!.c) + Math.abs(s[0])) * 2 ** -98 }, ss: q.ss, squares: q.squares };
+}
+
+/** The sum of products of the deviations of two variables of one length, from their quickMoments */
+export const quickProducts = (x: QuickMoments, y: QuickMoments): Bounded => splitProducts(x.cut, y.cut, x.sum, y.sum, x.squares, y.squares);
+
+/** The unbiased variance of x where {@link quickMoments} settles its rounding */
+export function quickVariance(x: Values): number | undefined {
+  const q = quickMoments(x);
+  return q && settled(over(q.ss, x.length - 1));
+}
+
+/** The unbiased covariance of x and y (of one length) where their {@link quickMoments} settle its rounding */
+export function quickCovariance(x: QuickMoments, y: QuickMoments): number | undefined {
+  return settled(over(quickProducts(x, y), x.cut.x.length - 1));
+}
+
 /** The mean of x rounded to a double, where one pass of plain additions settles it (NaN values: undefined) */
 export function quickMean(x: Values): number | undefined {
   return quickSum(x, x.length);
@@ -501,7 +549,7 @@ export function mean(x: readonly number[]): number {
 
 /** Unbiased variance. NaN for length below 2 (R's var gives NA) */
 export function variance(x: readonly number[]): number {
-  return covariance(x, x);
+  return quickVariance(x) ?? covariance(x, x);
 }
 
 /**
@@ -510,6 +558,11 @@ export function variance(x: readonly number[]): number {
  */
 export function meanVariance(x: readonly number[]): { mean: number; variance: number } {
   const n = x.length;
+  const q = quickMoments(x);
+  if (q !== undefined) {
+    const v = settled(over(q.ss, n - 1));
+    if (v !== undefined) return { mean: settled(q.mean) ?? mean(x), variance: v };
+  }
   const c = n < 2 ? undefined : center(x);
   if (c === undefined) return { mean: mean(x), variance: NaN };
   // The mean of the scaled values, scaled back, is that of x where no step on either scale rounds to a subnormal: every
@@ -533,6 +586,8 @@ export function meanVariance(x: readonly number[]): { mean: number; variance: nu
 export function standardDeviation(x: readonly number[]): number {
   const n = x.length;
   if (n < 2) return NaN;
+  const quick = quickVariance(x);
+  if (quick !== undefined) return Math.sqrt(quick);
   const c = center(x);
   if (c === undefined) return NaN;
   return ldexp(Math.sqrt(ddDivNum(sumProducts(c, c), n - 1)[0]), c.k);
@@ -1180,9 +1235,53 @@ export function meanLess(x: readonly number[], mu: number, mx: number): number {
   return o === 0 ? mx - mu : mean(lessOrigin(x, o)) - (mu - o);
 }
 
+/** The moments of groupMoments from {@link quickMoments} of every group, where they settle the rounding of each */
+function quickGroups(groups: readonly (readonly number[])[]): Pick<GroupMoments, "mean" | "ss" | "variance" | "grandMean" | "ssBetween" | "ssWithin"> | undefined {
+  if (groups.length === 0 || groups.some((g) => g.length < LANES_MIN)) return undefined;
+  const parts: QuickMoments[] = [];
+  let total: Bounded = { s: [0, 0], lost: 0 };
+  let within: Bounded = { s: [0, 0], lost: 0 };
+  const plus = (a: Bounded, s: DD, lost: number): Bounded => ({ s: ddAdd(a.s, s), lost: a.lost + lost + (Math.abs(a.s[0]) + Math.abs(s[0])) * 2 ** -98 });
+  for (const g of groups) {
+    const q = quickMoments(g);
+    if (q === undefined) return undefined;
+    parts.push(q);
+    total = plus(plus(total, ddMul([g.length, 0], [q.cut.c, 0]), 0), q.sum.s, q.sum.lost);
+    within = plus(within, q.ss.s, q.ss.lost);
+  }
+  const grand = over(total, groups.reduce((s, g) => s + g.length, 0));
+  let between: Bounded = { s: [0, 0], lost: 0 };
+  // (one group has its own mean as the grand mean)
+  if (groups.length > 1) parts.forEach((q, i) => {
+    const n = groups[i]!.length;
+    const d = ddSub(q.mean.s, grand.s);
+    const e = q.mean.lost + grand.lost + (Math.abs(q.mean.s[0]) + Math.abs(grand.s[0])) * 2 ** -98;
+    between = plus(between, ddMul(ddMul(d, d), [n, 0]), n * (2 * Math.abs(d[0]) + e) * e);
+  });
+  const mean: number[] = [];
+  const ss: number[] = [];
+  const variance: number[] = [];
+  for (const [i, q] of parts.entries()) {
+    const m = settled(q.mean) ?? quickMean(groups[i]!);
+    const s = settled(q.ss);
+    const v = settled(over(q.ss, groups[i]!.length - 1));
+    if (m === undefined || s === undefined || v === undefined) return undefined;
+    mean.push(m);
+    ss.push(s);
+    variance.push(v);
+  }
+  const grandMean = settled(grand);
+  const ssBetween = groups.length === 1 ? 0 : settled(between);
+  const ssWithin = settled(within);
+  return grandMean === undefined || ssBetween === undefined || ssWithin === undefined ? undefined : { mean, ss, variance, grandMean, ssBetween, ssWithin };
+}
+
 export function groupMoments(groups: readonly (readonly number[])[]): GroupMoments {
   const { groups: scaled, k } = scaleToUnit(groups);
   const n = scaled.map((g) => g.length);
+  const origin = farOrigin(scaled);
+  const quick = origin === 0 ? quickGroups(scaled) : undefined;
+  if (quick !== undefined) return { k, groups: scaled, n, origin, centred: quick.mean, centredGrand: quick.grandMean, ...quick };
   // (concat copies whole arrays; a call takes at most about 1e5 arguments)
   const all = scaled.length <= 1000 ? ([] as number[]).concat(...scaled) : scaled.flat();
   const grand = all.length === 0 ? ([NaN, 0] as DD) : meanDD(all);
@@ -1210,7 +1309,6 @@ export function groupMoments(groups: readonly (readonly number[])[]): GroupMomen
     // divided in double-double, as variance() does
     variance.push(g.length > 1 ? ddDivNum(s, g.length - 1)[0] : NaN);
   }
-  const origin = farOrigin(scaled);
   return {
     k,
     groups: scaled,

@@ -26,6 +26,7 @@ import {
   wideSumAdd,
   wideSumValue,
   quickMean,
+  quickVariance,
 } from "../internal/summary.js";
 import { ddMul, type DD } from "../special/dd.js";
 import { roundScaled, splitDouble } from "../linalg/dot.js";
@@ -326,6 +327,8 @@ export function variance(x: Sample, options: NaRmOptions = {}): number
    if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "variance", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, VARIANCE_KEYS, "variance"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
+  const quick = quickVariance(x);
+  if (quick !== undefined) return quick;
   const v = values(x, options.naRm);
   return v === undefined ? NaN : varianceOf(v);
 }
@@ -347,6 +350,8 @@ export function sd(x: Sample, options: NaRmOptions = {}): number
    if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "sd", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, SD_KEYS, "sd"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
+  const quick = quickVariance(x);
+  if (quick !== undefined) return Math.sqrt(quick);
   const v = values(x, options.naRm);
   return v === undefined ? NaN : standardDeviation(v);
 }
