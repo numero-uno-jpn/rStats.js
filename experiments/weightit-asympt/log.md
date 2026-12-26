@@ -39,3 +39,7 @@ survival 3.8-12).
    286 cases, the Cox model's asympt to 2.0e-10 for glm, 1.1e-11 for cbps and ipt, 1.2e-8 for ebal, 8e-11 stabilised
    (`R_OUT=r1-weightit220.json npx tsx experiments/weightit-asympt/compare.ts`). ATE 0.1965034575, ATT 0.2027104702. No
    report to the author is needed. The fixtures of the tests stay those of 2.1.0.
+
+10. Demo example `lm-glm-weightit`: R 2.1.0's standard errors of the linear model differ from rStats.js's by 1.7e-9 and 1e-8 (relative). A
+   computation of the stacked equations with 40 digits (`lm-demo-40digits.py`) gives 1.689895783459146; rStats.js
+   1.6898957834587875, R 1.6898957862946624. The example has a tolerance of 1e-7.
