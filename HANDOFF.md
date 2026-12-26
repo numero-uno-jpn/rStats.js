@@ -26,6 +26,11 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 
 ### 次にやること
 **2026-12-26 の区切り (3 回目)。ここから始める:** 1.50.0 の中身は `dev/w-1.50` (worktree uispec、未 push) にまとめた。ユーザーの決定で、公開の前に差分ファジングを 1 日流して結果を見る。
+- **夜の作業 (2026-12-27、ユーザーは就寝中、手元のコミットだけ):** 運転で見つかった違いを調べ、4 つを直した (記録 experiments/night-1227/log.ja.md、試験 test/night1227.test.ts、D1711〜D1713)。
+  - `coxph` (と `survfit`・`crr`・`coxme`): どのリスク集合の中でも値が 1 つの共変量で、丸めの残りから係数や標準誤差を作っていた。`rma`: 極端に精度の高い研究があるときの tau2 の標準誤差と DL の桁落ち。`rma` の SJ の NaN。**`rq`: 説明変数が 12 個ほどになると、ふつうのデータでも既定の `maxit` でエラー** (台帳に「未判定」で入っていて、運転では目立たなかった)
+  - 差分ファジングの弱点: 説明変数が少ないデータしか試していない。説明変数 12〜25 個のふつうのデータで 27 関数を試した所、エラーは `rq` だけだった (experiments/night-1227/many.mjs)。生成器に「説明変数の多いデータ」を足す案。
+  - 常時運転は朝まで止めないため、上限だけを 200 種類 (1 関数 40) に上げた写し `~/fuzz/tool-night` で 01:40 から続けている (保存先は同じ watch150f、`rstats-fuzz` の repo は変えていない)。直した版への差し替えは未実施 (ユーザーと相談)。
+  - 相談すること: 差し替え、`geeglm` の分離したデータでのエラー (geeglm#90003939、R は値を返す)、台帳の「open」394 種類の仕分け、`coxph` の `start` つきと `rq` の遅さ、`holtWinters` の平方和の谷。
 - 次 (2026-12-27): nucbox の常時運転の報告を読む → 要る修正 → push・ブランチの CI (full、1 回だけ)・公開 (それぞれユーザーに確認) → claude-code-work #30 に返信 (確認)。
 - 常時運転は `dev/w-1.50` の 338d40f0b の bundle で流している (2026-12-26 20:57 から、種 170000000 から、出力は nucbox の `~/fuzz/watch150f`)。報告: `echo 'FUZZ_OUT=$HOME/fuzz/watch150f ops/watch.sh report' | ops/send.sh` (Mac の rstats-fuzz で)。前の運転は残してある: f4dd7d821 は `~/fuzz/watch150e` (198 万件、未確認 4 種類、どれも未調査: `coxph` の curves で R だけエラー 2 種類 (coxph#150106376p、coxph#150001575)・R の se だけ NaN (coxph#150011816)、`tTest(paired)` で rStats.js だけ「data are essentially constant」(tTest#150008059)。1 回だけは `coxph` の curves の se の値 (coxph#150065879: 348707900 と 1))、c09aa9338 は `~/fuzz/watch150d` (107 万件、未確認は `corTest(kendall)` の p 値 1 種類: corTest#130037153、1 回だけは `crr` 2 種類・`corTest(spearman)`・`nls(exp)`、どれも未調査)、610e2da11 は `~/fuzz/watch150c` (24 万件、未確認 0、1 回だけの `rma` 2 種類は未調査: rma#110000934、rma#110028761)、df978d264 は `~/fuzz/watch150b` (74 万件、`geeglm` の 2 種類が未確認)、8c758586c は `~/fuzz/watch150` (1,206 万件、未確認 10 種類)、1.49.3 は `~/fuzz/watch` (未確認 21 種類で止まった)。版を替えるときは `FUZZ_OUT` も新しくする (版の名前にフォルダが入り、同じ所では前の結果の退避に失敗しうる。未確認)
 - `watch150` の未確認の仕分け (2026-12-26)。直した 3 つは 252752b41 (experiments/fuzz-watch150/log.ja.md、test/fuzzWatch150.test.ts):
@@ -50,7 +55,7 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
    - `smoothSpline`: x がほぼ重なるデータで n - df が 0.1 より大きい所の誤差。`rq` の rank: ほぼ同じ行が 2 つあるデータで 1 件エラー (`rq#30107401`)。
    - `arima`: 単位根の近くで少し高い尤度が残る約 25 例、MA の根が 1 に近い例の標準誤差 (点検の記録)。
    - 決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
-4. R への報告の候補 (送るのはユーザー): `arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
+4. R への報告の候補 (送るのはユーザー): survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227/cox-curve-power.R)、`arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
 
 ### 照合の道具と記録
 - 記録: `experiments/fuzz-nucbox-2026-12-25.ja.md` (直したもの・rStats.js が正しかったもの・未調査)。

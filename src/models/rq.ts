@@ -578,6 +578,18 @@ function walkBr(
 const NEARLY_PARALLEL = 1e-3;
 const UNCERTIFIED = "the solution could not be verified as a minimum of the check loss";
 
+/** The iteration limits of the interior point and of the vertex walk */
+type RqLimits = { interior: number; walk: number };
+
+/**
+ * The limits where the caller gives none. The walk ends by itself (it stops at a basis met before) after about 8 steps
+ * per coefficient on ordinary data, more on tied data: with the 100 steps allowed until 1.49.3, a regression on 12
+ * covariates and 400 rows was an error about every second time (experiments/night-1227/log.ja.md)
+ */
+function defaultLimits(x: readonly number[][], interior: number): RqLimits {
+  return { interior, walk: Math.max(500, x.length * (x[0]?.length ?? 0)) };
+}
+
 type RqFit = { beta: number[]; fitted: number[]; residuals: number[]; rho: number; converged: boolean; iterations: number; nonunique: boolean; uncertified: boolean };
 
 /**
@@ -611,14 +623,14 @@ const centerRows = (x: readonly number[][], cen: { k: number; ratio: number[] })
 
 function fitOne(
   x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number,
-  method: RqMethod, maxit: number, eps: number,
+  method: RqMethod, limits: RqLimits, eps: number,
 ): RqFit {
   const p = x[0]?.length ?? 0;
   const cen = designCentering(x);
-  if (cen === undefined) return fitCore(x, y, weights, tau, method, maxit, eps);
+  if (cen === undefined) return fitCore(x, y, weights, tau, method, limits, eps);
   const { k } = cen;
   const centered = centerRows(x, cen);
-  const fit = fitCore(centered, y, weights, tau, method, maxit, eps);
+  const fit = fitCore(centered, y, weights, tau, method, limits, eps);
   const beta = [...fit.beta];
   for (let j = 0; j < p; j++) if (j !== k) beta[k] = beta[k]! - cen.ratio[j]! * fit.beta[j]!;
   const fitted = centered.map((row) => dot(row, fit.beta));
@@ -630,7 +642,7 @@ function fitOne(
 
 function fitCore(
   x: readonly number[][], y: readonly number[], weights: readonly number[], tau: number,
-  method: RqMethod, maxit: number, eps: number,
+  method: RqMethod, limits: RqLimits, eps: number,
 ): RqFit {
   const n = y.length;
   const p = x[0]!.length;
@@ -688,10 +700,10 @@ function fitCore(
     }
     normalizedBeta = [estimate * columnScale[0]! / yScale];
     iterations = ordered.length;
-  } else if (method === "br" || (interior = tryFitFn(normalizedX, normalizedY, tau, maxit, eps)) === undefined) {
+  } else if (method === "br" || (interior = tryFitFn(normalizedX, normalizedY, tau, limits.interior, eps)) === undefined) {
     let fit: { beta: number[]; iterations: number };
     try {
-      fit = fitBr(normalizedX, normalizedY, new Array<number>(n).fill(1), tau, maxit);
+      fit = fitBr(normalizedX, normalizedY, new Array<number>(n).fill(1), tau, limits.walk);
     } catch (error) {
       // columns too near to parallel for the walk's tolerances (a product with a covariate at 2.46e6): the search in
       // double-double alone, from the least-squares fit
@@ -865,7 +877,8 @@ function rqFit(formula: string, data: DataFrame, options: RqOptions = {}, frame:
   if (x.some((row) => row.some((v) => !Number.isFinite(v))) || y.some((v) => !Number.isFinite(v))) {
     throw new RangeError("x and y must contain only finite values");
   }
-  const fits = tauValues.map((tau) => fitOne(x, y, w, tau, method, maxit, eps));
+  const limits = options.maxit === undefined ? defaultLimits(x, maxit) : { interior: maxit, walk: maxit };
+  const fits = tauValues.map((tau) => fitOne(x, y, w, tau, method, limits, eps));
   const coefficients: Record<string, number | number[]> = {};
   const nameWarnings: string[] = [];
   const columnNames = distinctNames(d.colNames, nameWarnings);
@@ -1080,8 +1093,8 @@ function rqBread(model: RqModel, tau: number, level: number, warnings?: string[]
   for (const value of yc) responseScale = Math.max(responseScale, Math.abs(value));
   const yScale = responseScale > 0 ? responseScale : 1;
   const normalizedY = yc.map((value) => value / yScale);
-  const minusFit = fitOne(model.x, normalizedY, model.weights, tau - h, model.method, 500, 1e-12);
-  const plusFit = fitOne(model.x, normalizedY, model.weights, tau + h, model.method, 500, 1e-12);
+  const minusFit = fitOne(model.x, normalizedY, model.weights, tau - h, model.method, defaultLimits(model.x, 500), 1e-12);
+  const plusFit = fitOne(model.x, normalizedY, model.weights, tau + h, model.method, defaultLimits(model.x, 500), 1e-12);
   // (R's refits at tau -+ h give their own warning)
   if (minusFit.nonunique || plusFit.nonunique) warnings?.push(NONUNIQUE);
   const minus = minusFit.beta, plus = plusFit.beta;
@@ -1207,7 +1220,7 @@ function rqBootCovariance(model: RqModel, tau: number, draws: number, warnings: 
   const coefs: number[][] = [];
   for (let b = 0; b < draws; b++) {
     const idx = Array.from({ length: n }, () => unifIndex(n));
-    const fitted = fitOne(idx.map((i) => model.x[i]!), idx.map((i) => model.y[i]!), idx.map((i) => model.weights[i]!), tau, model.method, 500, 1e-12);
+    const fitted = fitOne(idx.map((i) => model.x[i]!), idx.map((i) => model.y[i]!), idx.map((i) => model.weights[i]!), tau, model.method, defaultLimits(model.x, 500), 1e-12);
     if (fitted.nonunique) warnings.push(NONUNIQUE);
     coefs.push([...fitted.beta]);
   }
@@ -1692,8 +1705,8 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   if (type === "direct") {
     const h = rqBandwidth(model.y.length, tau, level);
     if (!(tau - h > 0 && tau + h < 1)) throw new RangeError("direct interval bandwidth leaves the unit interval");
-    const lo = fitOne(model.x, model.y, model.weights, tau - h, model.method, 500, 1e-12).beta;
-    const hi = fitOne(model.x, model.y, model.weights, tau + h, model.method, 500, 1e-12).beta;
+    const lo = fitOne(model.x, model.y, model.weights, tau - h, model.method, defaultLimits(model.x, 500), 1e-12).beta;
+    const hi = fitOne(model.x, model.y, model.weights, tau + h, model.method, defaultLimits(model.x, 500), 1e-12).beta;
     lower = matrix.map((row) => dot(row, lo));
     upper = matrix.map((row) => dot(row, hi));
   } else if (type === "none") {

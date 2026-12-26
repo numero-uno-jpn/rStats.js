@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { clogit, coxph, crr, rma, survfit } from "../src/index.js";
 import { coxme } from "../src/entries/mixed.js";
+import { rq } from "../src/models/rq.js";
 
 const close = (a: number, b: number, rel = 1e-9): void => expect(Math.abs(a / b - 1)).toBeLessThan(rel);
 
@@ -67,5 +68,53 @@ describe("rma where a few studies are far more precise than the others", () => {
   it("Sidik-Jonkman with equal estimates: 0 for tau2 and its standard error, as metafor", () => {
     const fit = rma([0.1, 0.1], [0.15, 0.11], { method: "SJ" });
     expect([fit.tau2, fit["se.tau2"]]).toEqual([0, 0]);
+  });
+});
+
+describe("rq with many coefficients", () => {
+  /** Normal data with a true slope of 1 for each of p covariates, from a fixed linear congruential sequence */
+  const data = (n: number, p: number): { d: Record<string, number[]>; formula: string } => {
+    let u = 11;
+    const unif = (): number => (u = (Math.imul(u, 1664525) + 1013904223) >>> 0) / 2 ** 32;
+    const normal = (): number => Math.sqrt(-2 * Math.log(1 - unif())) * Math.cos(2 * Math.PI * unif());
+    const names = Array.from({ length: p }, (_, j) => `x${j}`);
+    const d: Record<string, number[]> = Object.fromEntries(names.map((k) => [k, Array.from({ length: n }, normal)]));
+    d.y = Array.from({ length: n }, (_, i) => names.reduce((s, k) => s + d[k]![i]!, 0) + normal());
+    return { d, formula: `y ~ ${names.join(" + ")}` };
+  };
+
+  it("the default does not stop at 100 steps; the minimum is the interior point's", () => {
+    let most = 0;
+    for (const [n, p] of [[300, 12], [150, 20]] as const) {
+      const { d, formula } = data(n, p);
+      for (const tau of [0.25, 0.5]) {
+        const fit = rq(formula, d, { tau }), other = rq(formula, d, { tau, method: "fn" });
+        close(fit.rho as number, other.rho as number, 1e-10);
+        expect(fit.warnings).toEqual([]);
+        most = Math.max(most, fit.iterations);
+      }
+    }
+    expect(most).toBeGreaterThan(100);
+  });
+
+  it("a limit that is given is kept", () => {
+    const { d, formula } = data(300, 12);
+    expect(() => rq(formula, d, { maxit: 5 })).toThrow("within maxit");
+  });
+});
+
+describe("the curves of a Cox model for a row far above the centre of the linear predictor", () => {
+  // (R's curve is 1 up to the last event and 0.169 there; with x1 - 37 it is this one. experiments/night-1227/cox-curve-power.R)
+  const d = {
+    x1: [36.1, 36.5, 36.2, 36.6, 36.4, 36.6, 37.1, 37, 36.9, 36.8, 37, 36.2, 36.9, 37.2, 36.6, 35.9, 36.2, 36.9, 36.7, 37, 37, 36.9, 37.4, 36.1, 36.4, 37, 37, 36.3, 37.5, 36.6, 36.9, 37.3, 37.2, 36.6, 36.7, 36.3, 37, 38, 36.4, 37, 37.1],
+    h: ["low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control"],
+    time: [96, 14.8, 157.3, 15.2, 123.3, 5.1, 250, 71.4, 15.7, 112.7, 41.4, 95.8, 51.5, 21, 0.7, 66.6, 3.8, 13, 64.3, 38.5, 164.1, 89.6, 41.8, 272.9, 213.3, 54.8, 81.7, 137.4, 67.6, 28.4, 55, 88.7, 51.2, 38.3, 16.7, 94.5, 149.5, 10, 13.2, 111.3, 0.1],
+    status: [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+  };
+  it.each([0, 37])("does not depend on the origin of the covariate (%d)", (origin) => {
+    const fit = coxph("Surv(time, status) ~ x1 + h + x1:h", { ...d, x1: d.x1.map((v) => v - origin) });
+    const { surv } = survfit(fit, { newdata: { x1: [36.15 - origin], h: ["control"] } });
+    close(surv[0]!.at(-1)!, 0.23803545052350, 1e-8);
+    close(surv[0]!.at(-3)!, 0.72628481422983, 1e-8);
   });
 });

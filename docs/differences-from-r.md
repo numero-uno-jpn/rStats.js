@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (258)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (259)
 - [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1260,6 +1260,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0105 |  | `coxph` with a nearly aliased column (x2 = x1 + 1e-6 e) dropped by the Cholesky factorisation | **R:** survival's cholesky2 leaves the column's residual cross-products, which chsolve2 and chinv2 still use: coefficients and variances 4e-12 off the fit without the column<br>**rStats.js:** the dropped column zeroed: the fit without it, bit for bit | R: survival |
+| D1713 |  | Curves of a Cox model for rows whose linear predictor is far above its centre | (`survfit`, `survfitCoxph`; about 30 or more, as with an interaction of a factor with a covariate far from 0): R raises the baseline survival, rounded to a double, to the power of the relative risk. With a difference of 37.3 the curve was 1 up to the last event and then 0.169 instead of 0.238; less 37 from the covariate, R gives rStats.js's curve. (D1695 is the case where the hazard leaves the range of doubles.) | R: survival |
 | D0865 | 1.26.0 | A variance at the boundary is 0 | the IPL is computed in u = Λ⁻¹b, defined at a variance of 0 (the model without the term), where R's search stops at a small positive value (4e−4 on a data set whose maximum is at 0); a correlated block can reach a correlation of ±1. In the 1.34.0 check (a between-group variance at its boundary) rStats.js's maximum is at a variance of 0, with the log-likelihood of the coxph fit (−15.46991); R stops at a small positive variance with −15.47098, and the predictions and likelihood-ratio statistics (`coxmePredict`, `coxmeAnova`) differ by that. | R: base R |
 | D1080 | 1.35.0 | crr with a covariate times 1e−150 (or about 3e−6 and below on 10 observations), or times 1e16 and above (1.35.0) | **R:** coefficient 0, reported as converged (the score is of the covariate's scale, so the test passes at β = 0); from about 1e16 the iterations run out<br>**rStats.js:** the coefficient of the covariate as given divided by the factor: the columns are scaled by powers of 2, and outside 2^−16 to 2^40 the test of convergence is that of the scaled column |  |
 | D1526 | 1.47.0 | crr and the units of the times | (`crr`, `predictCrr`; 1.47.0): the Fine-Gray fit depends on the order and the ties of the times only, but crr's does not stay the same when the times are shifted or scaled: on times near 1e8 apart by 1e−6 to 2e−4 its coefficients are 0.2018, 1.5772 and on the same times less 1e8 0.1454, 1.9722 (rStats.js's at both); on times near 1e−305 its fit stopped at two iterations is not the one on the times times 2^1013 (which is rStats.js's). experiments/w147/w3/28c-crr-offset.R, 28d-crr-shift.R, 28e-crr-cases.R. |  |

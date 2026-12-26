@@ -1729,6 +1729,56 @@
       ]
     },
     {
+      "id": "D1713",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Curves of a Cox model for rows whose linear predictor is far above its centre** (`survfit`, `survfitCoxph`; about 30 or more, as with an interaction of a factor with a covariate far from 0): R raises the baseline survival, rounded to a double, to the power of the relative risk. With a difference of 37.3 the curve was 1 up to the last event and then 0.169 instead of 0.238; less 37 from the covariate, R gives rStats.js's curve. (D1695 is the case where the hazard leaves the range of doubles.)",
+        "ja": "- **線形予測子が中心よりずっと大きい行の Cox モデルの曲線** (`survfit`、`survfitCoxph`。差が約 30 以上のとき。因子と、0 から遠い共変量との交互作用などで起きます): R は、倍精度に丸めた基準の生存率を相対リスクでべき乗します。差が 37.3 の例では、曲線が最後のイベントまで 1 のままで、そこで 0.238 ではなく 0.169 になりました。共変量から 37 を引くと、R も rStats.js と同じ曲線を返します (D1695 は、ハザードが倍精度の範囲を出る場合です)。"
+      },
+      "functions": [
+        "survfit",
+        "survfitCoxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/night-1227/log.ja.md",
+        "test/night1227.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-27"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D1405",
       "kind": "item",
       "section": {
