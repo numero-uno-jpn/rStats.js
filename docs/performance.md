@@ -175,9 +175,9 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `qbeta` | 112.1 KB | 48.5 KB |
 | `pt`, `qt` | 103.7 KB | 45.2 KB |
 | `glm`, `glmSummary` / `glm` with all its methods | 157.6 / 204.2 KB | 60.2 / 79.4 KB |
-| everything in the main entry point | 1793.0 KB | 649.9 KB |
+| everything in the main entry point | 1793.1 KB | 649.9 KB |
 | `@numero-uno-jpn/rstats/distributions` (all of it) | 324.0 KB | 120.8 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 1526.7 KB | 563.7 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1526.7 KB | 563.8 KB |
 | `@numero-uno-jpn/rstats/linalg` (all of it) | 92.3 KB | 32.3 KB |
 | `@numero-uno-jpn/rstats/descriptive` (all of it) | 300.0 KB | 118.2 KB |
 | `@numero-uno-jpn/rstats/numerics` (all of it) | 124.3 KB | 47.9 KB |
@@ -188,12 +188,12 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 183.4 / 226.8 KB | 70.0 / 89.0 KB |
 | `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 87.8 / 88.5 KB | 31.2 / 31.4 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 53.7 / 146.0 KB | 18.8 / 60.1 KB |
-| `@numero-uno-jpn/rstats/regression` (all of it) | 717.3 KB | 268.8 KB |
+| `@numero-uno-jpn/rstats/regression` (all of it) | 717.6 KB | 268.9 KB |
 | `@numero-uno-jpn/rstats/multivariate` (all of it) | 296.6 KB | 114.4 KB |
-| `@numero-uno-jpn/rstats/timeseries` (all of it) | 459.1 KB | 178.9 KB |
+| `@numero-uno-jpn/rstats/timeseries` (all of it) | 459.6 KB | 179.1 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 218.8 KB | 89.2 KB |
 | `@numero-uno-jpn/rstats/causal` (all of it) | 437.1 KB | 169.9 KB |
-| `@numero-uno-jpn/rstats/plot` (all of it) | 640.4 KB | 246.3 KB |
+| `@numero-uno-jpn/rstats/plot` (all of it) | 640.5 KB | 246.3 KB |
 | `@numero-uno-jpn/rstats/emmeans` (all of it) | 459.8 KB | 178.2 KB |
 | `@numero-uno-jpn/rstats/io` (all of it) | 198.9 KB | 61.4 KB |
 | `@numero-uno-jpn/rstats/format` (all of it) | 959.6 KB | 279.5 KB |

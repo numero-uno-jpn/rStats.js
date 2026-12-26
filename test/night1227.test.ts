@@ -83,18 +83,18 @@ describe("rq with many coefficients", () => {
     return { d, formula: `y ~ ${names.join(" + ")}` };
   };
 
-  it("the default does not stop at 100 steps; the minimum is the interior point's", () => {
-    let most = 0;
+  it("the default does not end in an error after 100 steps; the minimum is the interior point's", () => {
     for (const [n, p] of [[300, 12], [150, 20]] as const) {
       const { d, formula } = data(n, p);
       for (const tau of [0.25, 0.5]) {
         const fit = rq(formula, d, { tau }), other = rq(formula, d, { tau, method: "fn" });
         close(fit.rho as number, other.rho as number, 1e-10);
         expect(fit.warnings).toEqual([]);
-        most = Math.max(most, fit.iterations);
       }
     }
-    expect(most).toBeGreaterThan(100);
+    // (the walk of these takes more than 100 steps: with maxit 100, as the default was until 1.49.3, it is an error)
+    const { d, formula } = data(150, 20);
+    expect(() => [0.25, 0.5].map((tau) => rq(formula, d, { tau, maxit: 100 }))).toThrow("within maxit");
   });
 
   it("a limit that is given is kept", () => {

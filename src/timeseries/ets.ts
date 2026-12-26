@@ -438,6 +438,26 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
       const smaller = all.map((u) => u.map((v, i) => (i < nSmooth ? v : i === nSmooth ? level : k * v)));
       if (smaller.some((u) => Number.isFinite(objective(u)))) { starts.push(...smaller); break; }
     }
+    // and the best model without the trend: from the starts above the search often ended below it (MAA -125.0 against
+    // -117.3 of MNA). beta, at least 1e-4, turns large errors (the outlier, or a first mean far from its value) into a
+    // slope that makes means negative: the slope starts at what brings it back to 0 after the first k of them, with the k
+    // of the highest likelihood, and the level one step of it lower, so that the first mean stays
+    const flat = trend === "A" && !fixedInit
+      ? fitModel(y, { ...spec, trend: "N", damped: false }, { ...(fixed.alpha !== undefined ? { alpha: fixed.alpha } : {}), ...(fixed.gamma !== undefined ? { gamma: fixed.gamma } : {}) }, undefined, optCrit, bounds)
+      : null;
+    if (flat !== null) {
+      const { alpha, gamma, l, s = [] } = flat.par;
+      const own: Partial<Record<string, number>> = { alpha, beta: Math.min(LOWER.beta, alpha), gamma };
+      const beta = fixed.beta ?? own.beta!;
+      let slope = 0, top: number[] | undefined, least = Infinity;
+      for (let k = 0; k <= y.length; k++) {
+        if (k > 0) { const e = y[k - 1]! - flat.filter.mu[k - 1]!; if (Number.isNaN(e)) continue; slope -= beta * e; }
+        const states = [(l - slope) / scale, slope / scale, ...(season !== "N" ? s.slice(0, m - 1).map((v) => v / scale) : [])];
+        const u = u0.map((v, q) => (q < nSmooth ? own[names[q]!] ?? v : states[q - nSmooth]!)), v = objective(u);
+        if (v < least) { least = v; top = u; }
+      }
+      if (top !== undefined) starts.push(top);
+    }
   }
   // Nelder-Mead from each start (2000 iterations, as R's default), then refined from each: in the usual bounds,
   // L-BFGS-B within the box of the bounds alternated with restarted Nelder-Mead until neither improves (log 105).

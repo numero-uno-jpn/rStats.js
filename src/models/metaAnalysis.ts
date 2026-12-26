@@ -593,7 +593,10 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
   // (where p studies are far more precise than the others, these differences leave little but their rounding: the
   // standard error of tau2 was 0.025 instead of 1.139, or NaN)
   const sumSquares = weights.reduce((s, w) => s + w * w, 0);
-  if (k > p && !(tracePNorm > 2 ** -20 * sumWeights && traceP2Norm > 2 ** -20 * sumSquares)) {
+  // (and where the weights beside the p largest are below 2^-30 of the sum, whatever the traces: their rounding alone can
+  // then pass for a trace, with moderators and a variance 1e-12 of the others: QE 76.8 for 26.49)
+  const small = [...weights].sort((a, b) => a - b).slice(0, Math.max(0, k - p)).reduce((s, w) => s + w, 0);
+  if (k > p && !(tracePNorm > 2 ** -20 * sumWeights && traceP2Norm > 2 ** -20 * sumSquares && small > 2 ** -30 * sumWeights)) {
     const by = projectionByContrasts(y, weights, X);
     if (by !== undefined) {
       ({ trace: tracePNorm, traceSquare: traceP2Norm, py } = by);
