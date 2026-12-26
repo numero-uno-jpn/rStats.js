@@ -458,6 +458,8 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
     if (parts === null) return null;
     const { resid, omlev, second } = parts;
     const left = omlev.reduce((a, b) => a + b, 0); // nx - df
+    // (its square, and that of the residuals, below the range of the doubles: a lambda near 1e-150 or less)
+    if (!(left > 1e-150)) throw new RangeError("smoothing parameter value too extreme");
     const ends = [bsplineValues(knot, 4, 0, 2), bsplineValues(knot, 4, 1, 2)];
     const f = yin.map((v, k) => v - resid[k]!);
     const coef = eliminate([...B, ...ends], [...f, second[0]!, second[nx - 1]!]);

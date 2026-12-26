@@ -13,7 +13,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.
 - `arima`: some fits stopped with "the eigendecomposition did not converge" (seasonal models, about 1 in 50,000 of ordinary data) or "non-finite finite-difference value" (a series that changes seldom).
-- `minRootModulus`: 0 instead of the smallest root where the last coefficient is about 1e-20 or less.
+- `minRootModulus`: where the last coefficient is far below the others, the smallest root was off by up to 1e-4 (0 for a last coefficient of about 1e-20 or less).
 - `eigen` of a matrix that is not symmetric: the iteration could go on without converging; it now takes further exceptional shifts.
 - `rqSummary` with `se: "rank"`: the error "rank inversion: the path of the test could not be followed" for some data with ties, and for a response that is constant or fitted exactly; the limits are now given.
 - `smoothSpline`: where the curve goes through nearly all points (df near the number of unique x), GCV and CV were rounding, often far too small, and such a fit was chosen in place of the true minimum. They are now computed without the loss of digits there. With a knot at every x (fewer than 50 unique x values, or `allKnots: true`) it is also faster with many knots.

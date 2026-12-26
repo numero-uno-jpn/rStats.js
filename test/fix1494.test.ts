@@ -78,6 +78,10 @@ describe("smoothSpline: the criterion where the curve goes through nearly all po
     near([f.cvCrit], [gcv], 1e-10);
     near(predictSmoothSpline(f, f.x), f.y, 1e-12);
   });
+  it("a lambda whose criterion leaves the range of the doubles is an error, not NaN", () => {
+    for (const o of [{ lambda: 1e-300 }, { spar: -50 }]) expect(() => smoothSpline(x, y, o)).toThrow("too extreme");
+    expect(smoothSpline(x, y, { lambda: 1e-100 }).cvCrit).toBeCloseTo(0.0006505724, 9);
+  });
   it("its rounding is not chosen as the minimum", () => {
     const f = smoothSpline(x, y);
     expect(f.df).toBeCloseTo(6.9035, 3);
@@ -100,5 +104,12 @@ describe('rqSummary, se: "rank": data on which the path of the test stopped', ()
   it("a constant response", () => {
     const d = { x1: [58.1, 47.7, 46.5, 32.1, 33.6, 61.6, 52.1, 50.4], x2: [0.8, 0.78, 0.65, 0.83, 0.53, 0.57, 0.68, 0.88], y: new Array<number>(8).fill(2) };
     same(limits("y ~ x1 + x2", d, 0.75), [[2, Infinity], [-Infinity, 0], [-Infinity, 0]]);
+  });
+});
+
+describe("minRootModulus: a last coefficient far below the others, at every ratio", () => {
+  // (the smaller root of 1 + b z + a z^2 by the formula without cancellation)
+  it.each([1e-4, 1e-6, 1e-8, 1e-10, 1.155146526245003e-12, -1.6793126881491918e-12, 1e-16])("%d", (a) => {
+    for (const b of [-0.9923712415143249, -0.9999968998613427]) near([minRootModulus([b, a])], [2 / (-b + Math.sqrt(b * b - 4 * a))], 1e-12);
   });
 });

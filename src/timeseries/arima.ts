@@ -224,8 +224,11 @@ export function minRootModulus(c: readonly number[]): number {
   return clusterModulus([1, ...c.slice(0, k)], re, im, i0, m) ?? m;
 }
 
-/** The ratio of a coefficient to the last one above which {@link minRootModulus} computes the reciprocals of the roots */
-const SPREAD_ROOTS = 2 ** 40;
+/**
+ * The ratio of a coefficient to the last one above which {@link minRootModulus} computes the reciprocals of the roots: the
+ * other matrix loses about eps times this ratio (up to 1e-4 where it was 2 ** 40)
+ */
+const SPREAD_ROOTS = 2 ** 10;
 
 /**
  * The smallest modulus where the smallest root has neighbours within 1e-3 of its modulus, undefined otherwise (the
