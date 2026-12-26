@@ -25,8 +25,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は手元で通っている。
 
 ### 次にやること
-**2026-12-26 の区切り (2 回目)。ここから始める:** 前の (a)〜(c) と、(d) の準備は終わった。
-- 残り: `dev/fix-1.49.4` (worktree uispec) と `dev/weightit-asympt` (worktree weightit) を次の版にまとめる → ブランチの CI (full) → 公開。版の番号は 1.50.0 を提案 (未決定)。どちらも未 push。push・公開はユーザーに確認。両方で変わるのは CHANGELOG (`## Unreleased`) と differences (D1707・D1708 は weightit、D1709 は uispec)、生成物は `node scripts/differences.mjs render` で作り直す。
+**2026-12-26 の区切り (3 回目)。ここから始める:** 1.50.0 の中身は `dev/w-1.50` (worktree uispec、未 push) にまとめた。ユーザーの決定で、公開の前に差分ファジングを 1 日流して結果を見る。
+- 次 (2026-12-27): nucbox の常時運転の報告を読む → 要る修正 → push・ブランチの CI (full、1 回だけ)・公開 (それぞれユーザーに確認) → claude-code-work #30 に返信 (確認)。
+- 常時運転は `dev/w-1.50` の 8c758586c の bundle で流している (2026-12-26 11:17 から、種 70000000 から、出力は nucbox の `~/fuzz/watch150`)。報告: `echo 'FUZZ_OUT=$HOME/fuzz/watch150 ops/watch.sh report' | ops/send.sh` (Mac の rstats-fuzz で)。1.49.3 の運転 (`~/fuzz/watch`) は未確認 21 種類で止まった。
+- その 21 種類: R だけがエラーの大半は道具の問題 (前の例が残した R の `na.action`。`rstats-fuzz` b60063d で例ごとに戻す)。`loess` の区切り方は直した (D0906、experiments/loess-cells/)。rStats.js が正しいもの: `mantelhaenTest` (推定値は 30 桁の計算と一致、統計量は R の丸め)、`nls` の標準誤差と `glm` の p (R の反復が早く止まる)、`loess` の遠い外れ値。`tTest` は差がすべて 0 で mu が 0 でないとき、R は -Inf、rStats.js はエラー (意図した扱い)。これらは新しい運転にもまた出る (台帳には未記入)。
+- 規則 `loess-small-cells` (rstats-fuzz の config/known.mjs) は D0906 を直したので要らない。外すかはユーザーに確認。
+- 差分ファジングの対象に入っていない新しい関数: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster` (R の側に WeightIt 2.2.0 が要る)。公開後に足す案。
 - 済んだこと (2026-12-26): D1708 は WeightIt 2.1.0 の誤りで 2.2.0 では直っている (286 例で一致、作者への報告は不要)。既知の違いの規則の点検 (experiments/fuzz-known-audit-2026-12-26.ja.md)。`smoothSpline` の GCV の桁落ち (D1709、experiments/spline-gcv/)、谷の選び方は R と同じまま (決定)。`rq` の `se: "rank"` のエラー (experiments/rq-rank-path/)。デモの例 2 つ。独立レビュー (指摘 4 件、3 件を直した: `minRootModulus`、`smoothSpline` の極端な lambda、`survfit` の `cluster` の速さ)。
 - `rstats-fuzz` の main に未 push のコミット `9c86e28` (規則 2 つと `audit`)。push・nucbox での pull・常時運転の再起動はユーザーに確認。
 
