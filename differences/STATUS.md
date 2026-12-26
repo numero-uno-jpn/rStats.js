@@ -205,13 +205,13 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `cancellation` | 95 | digits lost by subtraction or near-equal values | 40 | 17 | 7 | 21 | 3 |  | 7 |
 | `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 7 | 67 | 2 |  | 4 |
 | `scale` | 183 | invariance under the units: data scaled by powers of ten or two, a large common value | 27 | 103 | 2 | 49 |  |  | 2 |
-| `ties` | 81 | ties and tied ranks | 5 | 12 | 11 | 40 | 6 | 3 | 4 |
+| `ties` | 80 | ties and tied ranks | 5 | 12 | 11 | 40 | 6 | 3 | 3 |
 | `degenerate` | 275 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 24 | 68 | 27 | 126 | 13 | 1 | 16 |
 | `missing` | 174 | missing values (NA, NaN in data) | 2 | 58 | 19 | 82 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 16 | 172 | 10 | 4 | 2 |
 | `convergence` | 262 | iterations and optimisers: where they stop, maxima, starting values | 55 | 54 | 18 | 104 | 11 | 4 | 16 |
-| `random` | 149 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 13 | 20 | 20 | 83 | 3 | 8 | 2 |
+| `random` | 150 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 13 | 20 | 20 | 83 | 3 | 8 | 3 |
 | `exact` | 54 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 77 | large sizes: performance, memory, limits on sizes | 9 | 13 | 11 | 42 | 1 |  | 1 |
 | `interface` | 128 | the interface: names, arguments, options, the shape of results | 1 | 22 | 8 | 83 | 5 | 9 |  |

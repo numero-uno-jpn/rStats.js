@@ -10,7 +10,7 @@
 //   largest distance times span^(1/p), as the help page says (R uses sqrt(span) for every p: Choice 11).
 // - surface "interpolate" with one predictor (R's default): a k-d tree of the sorted x, its cells cut at the data value
 //   x[floor((l + u) / 2)] until they hold at most fc = floor(n span cell) points (a tie moved to the nearest boundary
-//   between different values, the right one at equal distance), over [min - 0.005 range, max + 0.005 range]; at every
+//   between different values, the right one at equal distance, the end of the cell included: kdVertices), over [min - 0.005 range, max + 0.005 range]; at every
 //   vertex the local fit's value and slope; in a cell the cubic Hermite interpolant. Where that is unstable for the x at
 //   hand (judge) the whole fit takes the direct surface, with a warning (1.49.2; R has no such step). With two or more
 //   predictors the surface is "direct" (Choice 1: R's two-dimensional interpolation is not reproduced).
@@ -602,17 +602,15 @@ function kdVertices(xsorted: readonly number[], fc: number): number[] {
     // ranks l..u (0-based, inclusive), bounds [a, b]
     if (u - l + 1 <= fc || u < l) return;
     const m = Math.floor((l + u) / 2);
+    // Tied values stay on one side: the cut moves to the nearest boundary between different values (the right one at
+    // equal distance). R counts the right end of the cell as a boundary too. Its value is mostly the cut that made the
+    // cell, so that the cell is not cut again; only at the largest x is it a new cut, and the ranks are then divided at m.
     let j = m;
-    if (m < u && xsorted[m] === xsorted[m + 1]) {
-      // the nearest boundary between different values (the right one at equal distance)
-      let found = -1;
-      for (let d = 1; d <= u - l; d++) {
-        const right = m + d, left = m - d;
-        if (right < u && xsorted[right] !== xsorted[right + 1]) { found = right; break; }
-        if (left >= l && left < u && xsorted[left] !== xsorted[left + 1]) { found = left; break; }
-      }
-      if (found < 0) return;
-      j = found;
+    for (let d = 0; ; d++) {
+      const right = m + d, left = m - d;
+      if (right >= u) break;
+      if (xsorted[right] !== xsorted[right + 1]) { j = right; break; }
+      if (left >= l && xsorted[left] !== xsorted[left + 1]) { j = left; break; }
     }
     const v = xsorted[j]!;
     if (v <= a || v >= b) return;

@@ -2775,7 +2775,7 @@ Background, not a difference by itself.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0906 | 1.30.0 | loess's interpolated surface with small cells dominated by ties | (floor(n span cell) <= 3, e.g. cars with span 0.3): R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's, except where a value of x is repeated often (differences of about one standard error or less; R's vertices there were not found either). | R: base R |
+| D0906 | 1.30.0 | loess's interpolated surface with repeated values of x | until 1.49.3 the cells of the interpolation were not R's where values of x are repeated often or the cells are small (floor(n span cell) <= 3, e.g. cars with span 0.3), and the fit differed (0.8 for that example, up to 23% of the range of y in random data). Since 1.50.0 the cells are R's: the same in 8,993 random designs, and the fits of 3,449 designs equal to 1e-13 of the range of y (family `"symmetric"`: 2e-7). | R: base R |
 
 <a id="note-linear-algebra"></a>
 

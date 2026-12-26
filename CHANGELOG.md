@@ -22,6 +22,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `minRootModulus`: where the last coefficient is far below the others, the smallest root was off by up to 1e-4 (0 for a last coefficient of about 1e-20 or less).
 - `eigen` of a matrix that is not symmetric: the iteration could go on without converging; it now takes further exceptional shifts.
 - `rqSummary` with `se: "rank"`: the error "rank inversion: the path of the test could not be followed" for some data with ties, and for a response that is constant or fitted exactly; the limits are now given.
+- `loess` (and `loessSmooth`): where values of x are repeated often, the cells of the interpolated surface were not R's and the fitted values differed (up to 23 % of the range of y in random data, usually far less). They are now R's (D0906).
 - `smoothSpline`: where the curve goes through nearly all points (df near the number of unique x), GCV and CV were rounding, often far too small, and such a fit was chosen in place of the true minimum. They are now computed without the loss of digits there. With a knot at every x (fewer than 50 unique x values, or `allKnots: true`) it is also faster with many knots.
 
 ## 1.49.3 - 2026-12-25
