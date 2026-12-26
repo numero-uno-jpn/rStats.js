@@ -867,6 +867,56 @@
       ]
     },
     {
+      "id": "D1709",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **smooth.spline chooses a false minimum of GCV where the curve goes through nearly all points**: the residuals and 1 - df/n are the rounding of a subtraction there, and their ratio can be many orders too small. R's GCV was more than 1 % below every value over a grid of spar in 80 of 600 random data sets of 10 to 100 points (41 points: R 2.0e-13 at df 40.998, the value there 0.607). `smoothSpline` computes the criterion there without the loss of digits (checked with 60 digits), so its `crit` and, now and then, its fit differ from R's. Where the criterion has two valleys both can stop at the higher one, as the search is local (39 and 38 of the 600).",
+        "ja": "- **smooth.spline は、曲線がほぼ全点を通る所で GCV の偽の最小を選びます**: そこでは残差も 1 - df/n も引き算の丸めだけになり、その比が何桁も小さくなることがあります。10〜100 点の乱数のデータ 600 組のうち 80 組で、R の GCV は spar の格子のどの値よりも 1 % 以上小さい値でした (41 点の例: R は df 40.998 で 2.0e-13、そこでの正しい値は 0.607)。`smoothSpline` はそこの基準を桁落ちなしで計算するので (60 桁の計算で確認)、`crit` と、ときに当てはめが R と違います。基準に谷が 2 つあるときは、探索が局所的なので、どちらも高いほうの谷で止まることがあります (600 組のうち 39 組と 38 組)。"
+      },
+      "functions": [
+        "smoothSpline"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "GCV of the same penalised criterion computed with 60 digits (experiments/spline-gcv)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/spline-gcv/log.ja.md",
+        "test/fix1494.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-26"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "topic:convergence",
+        "topic:r-version",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0910",
       "kind": "item",
       "section": {

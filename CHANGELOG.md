@@ -15,6 +15,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `arima`: some fits stopped with "the eigendecomposition did not converge" (seasonal models, about 1 in 50,000 of ordinary data) or "non-finite finite-difference value" (a series that changes seldom).
 - `minRootModulus`: 0 instead of the smallest root where the last coefficient is about 1e-20 or less.
 - `eigen` of a matrix that is not symmetric: the iteration could go on without converging; it now takes further exceptional shifts.
+- `smoothSpline`: where the curve goes through nearly all points (df near the number of unique x), GCV and CV were rounding, often far too small, and such a fit was chosen in place of the true minimum. They are now computed without the loss of digits there. With a knot at every x (fewer than 50 unique x values, or `allKnots: true`) it is also faster with many knots.
 
 ## 1.49.3 - 2026-12-25
 

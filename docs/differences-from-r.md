@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (184)
+- [Where R is in error](#r-bug) (185)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
 - [Deliberate differences](#design-choice) (706)
@@ -325,6 +325,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1709 |  | smooth.spline chooses a false minimum of GCV where the curve goes through nearly all points | the residuals and 1 - df/n are the rounding of a subtraction there, and their ratio can be many orders too small. R's GCV was more than 1 % below every value over a grid of spar in 80 of 600 random data sets of 10 to 100 points (41 points: R 2.0e-13 at df 40.998, the value there 0.607). `smoothSpline` computes the criterion there without the loss of digits (checked with 60 digits), so its `crit` and, now and then, its fit differ from R's. Where the criterion has two valleys both can stop at the higher one, as the search is local (39 and 38 of the 600). | error of R: confirmed |
 | D0904 | 1.30.0 | loess with span > 1 | the neighbourhood radius is the largest distance times span^(1/p), as R's help page says. R uses sqrt(span) for every number of predictors p (the same for p = 2 only; 3e-3 to 1.5e-2 apart in the fits for p = 1 and 3). | R: base R; error of R: suspected; reports: R047 |
 | D0907 | 1.30.0 | smooth (tukeySmooth) | R's flag of a changed S step is wrong in some cases and then skips the stages after it (it returns the 3R stage), and its compound kinds with endrule "copy" run S with do.ends switched (on by default, off when given). rStats.js always runs the later stages, "copy" copies and doEnds is as given. R does not split flats of three values either, although its help page says it does; rStats.js does as R there. | R: base R; error of R: suspected; reports: R048 |
 | D0908 | 1.30.0 | runmed with na.action = "na.omit" | R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives the documented result (the smoother of the values present, at their positions). | error of R: suspected; reports: R049 |

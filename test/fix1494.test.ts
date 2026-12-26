@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { glm } from "../src/models/glm.js";
 import { arima, minRootModulus } from "../src/timeseries/arima.js";
 import { polyroot } from "../src/numerics/polyroot.js";
+import { predictSmoothSpline, smoothSpline } from "../src/smoothing/smoothSpline.js";
 
 const near = (a: readonly number[], b: readonly number[], tol: number) => a.forEach((v, i) => expect(Math.abs(v / b[i]! - 1)).toBeLessThan(tol));
 
@@ -65,5 +66,20 @@ describe("arima", () => {
     expect(f.loglik).toBeCloseTo(35.36, 2);
     f.coef.forEach((v) => expect(Math.abs(v)).toBeLessThan(1e-6));
     near([Math.sqrt(f.varCoef[0]![0]!), Math.sqrt(f.varCoef[1]![1]!)], [0.0712472, 0.071067], 1e-4);
+  });
+});
+
+describe("smoothSpline: the criterion where the curve goes through nearly all points", () => {
+  const x = [1.63, 1.79, 0.595, 0.309, 1.82, 0.466, 2.63, 1.09], y = [0.91, 0.88, 0.59, 0.89, 0.89, 0.7, 0.84, 0.83];
+  // (the GCV of the penalised criterion, computed with 60 digits: experiments/spline-gcv)
+  it.each([[1e-3, 0.013568073135], [1e-6, 0.000601513554223], [1e-9, 0.00065051226159], [1e-13, 0.000650572393931], [1e-18, 0.000650572399946]])("lambda %d", (lambda, gcv) => {
+    const f = smoothSpline(x, y, { lambda });
+    near([f.cvCrit], [gcv], 1e-10);
+    near(predictSmoothSpline(f, f.x), f.y, 1e-12);
+  });
+  it("its rounding is not chosen as the minimum", () => {
+    const f = smoothSpline(x, y);
+    expect(f.df).toBeCloseTo(6.9035, 3);
+    near([f.cvCrit], [5.3215635e-4], 1e-6);
   });
 });
