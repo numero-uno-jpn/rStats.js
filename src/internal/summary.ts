@@ -31,7 +31,7 @@ import { constantDifferences } from "./roundingTies.js";
 import { rankAndTies, sortNumbers, tieSizes } from "./sortNumbers.js";
 import { ddAdd, ddDivNum, ddMul, ddSub, prodErrScaled, SPLITTER, type DD } from "../special/dd.js";
 import { isDoubleDouble } from "../special/dd.js";
-import { laneDeviations, laneProducts, laneSquares, laneSum, LANES_MIN } from "./lanes.js";
+import { laneDeviations, laneProducts, laneSquares, laneSum, LANES_MIN, splitSum } from "./lanes.js";
 import type { DataDropReason, Usage } from "./dataUsage.js";
 
 /** Values read by the sums: an array, or the Float64Array of scaled values that a centering makes (1.37.1) */
@@ -326,6 +326,25 @@ function nonFiniteSum(x: Values): number {
   return s;
 }
 
+/**
+ * The sum of x divided by n where the sum of splitSum settles its rounding to a double, undefined otherwise (short data,
+ * a value that is not finite, a sum that cancels to near nothing): the double-double steps then decide
+ */
+function quickSum(x: Values, n: number): number | undefined {
+  if (x.length < LANES_MIN || !isDoubleDouble()) return undefined;
+  const s = splitSum(x);
+  if (s === undefined || Math.abs(s.hi) < 2 ** -900) return undefined;
+  if (n === 1) return mayRoundOtherwise(s.hi, s.lo, s.hi, s.lost, 0) ? undefined : s.hi;
+  const [r, low] = ddDivNum([s.hi, s.lo], n);
+  // (the quotient of a double-double has an error of a few units of 2^-106)
+  return mayRoundOtherwise(r, low, r, s.lost / n + Math.abs(r) * 2 ** -98, 0) ? undefined : r;
+}
+
+/** The mean of x rounded to a double, where one pass of plain additions settles it (NaN values: undefined) */
+export function quickMean(x: Values): number | undefined {
+  return quickSum(x, x.length);
+}
+
 /** Mean as double-double. x contains no NaN and has length >= 1 */
 export function meanDD(x: Values): DD {
   // With Inf present the double-double sum becomes NaN; the mean is the (infinite or NaN) sum divided by n
@@ -477,7 +496,7 @@ function meanFromSum(x: Values, s: DD): DD {
 }
 
 export function mean(x: readonly number[]): number {
-  return x.length === 0 ? NaN : meanDD(x)[0];
+  return x.length === 0 ? NaN : (quickMean(x) ?? meanDD(x)[0]);
 }
 
 /** Unbiased variance. NaN for length below 2 (R's var gives NA) */
@@ -1288,6 +1307,8 @@ export function satterthwaiteDfPM(s2: readonly number[], n: readonly number[]): 
  * infinite or NaN values, as in double arithmetic
  */
 export function sum(x: readonly number[]): number {
+  const quick = quickSum(x, 1);
+  if (quick !== undefined) return quick;
   if (!x.every(Number.isFinite)) return nonFiniteSum(x);
   if (!isDoubleDouble()) {
     const acc = wideSum();

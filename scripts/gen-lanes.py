@@ -111,4 +111,29 @@ out += fn("The sum of the squared deviations (sumProducts of one variable)", "la
 out += fn("The sum of the products of the deviations (sumProducts of two variables)", "laneProducts(cx: Terms, cy: Terms): DD | undefined",
  "const { xs, n1: xn1, s6: xs6, e8: xe8 } = cx;\nconst { xs: ys, n1: yn1, s6: ys6, e8: ye8 } = cy;\n" + START
  + loop("xs", [("x", "xs"), ("y", "ys")], [dev("x", "dx", "fx", "x", "x"), dev("y", "dy", "fy", "y", "y"), PRODUCT, add("qh", "ql")]) + TOTAL)
+out += """
+/**
+ * The sum hi + lo of the values in plain additions, and a bound on its error. Every value is cut in two without error,
+ * by adding and subtracting a power of 2 (sigma) of at least 2 n max |x|: the high parts are multiples of 2^-53 sigma
+ * whose sums stay below sigma, so that they are added exactly; the low parts are at most 2^-53 sigma, and so is the
+ * rounding of their sum about n^2 / 4 times 2^-106 sigma (the extraction of Rump, Ogita and Oishi, 2008). undefined
+ * where a value is not a finite number, and out of the range in which this holds.
+ */
+export function splitSum(x: Values): { hi: number; lo: number; lost: number } | undefined {
+  const n = x.length;
+  const end = n - (n % LANES);
+"""
+out += ind(lanes("let m@ = 0;\n") + "for (let i = 0; i < end; i += LANES) {\n" + ind(read([("v", "x")])
+ + "if (!(" + " && ".join(f"Number.isFinite(v{i})" for i in range(N)) + ")) return undefined;\n"
+ + lanes("const a@ = Math.abs(v@);\nif (a@ > m@) m@ = a@;\n"), 2) + "}\n"
+ + "for (let i = end; i < n; i++) {\n  if (!Number.isFinite(x[i])) return undefined;\n  m0 = Math.max(m0, Math.abs(x[i]!));\n}\n"
+ + "const max = Math.max(" + ", ".join(f"m{i}" for i in range(N)) + ");\n"
+ + "if (!(max > 2 ** -800 && max < 2 ** 900) || n > 2 ** 24) return undefined;\n"
+ + "const least = 2 * n * max;\nlet sigma = 2 ** Math.ceil(Math.log2(least));\nif (sigma < least) sigma *= 2;\n"
+ + lanes("let h@ = 0;\n") + lanes("let l@ = 0;\n")
+ + "for (let i = 0; i < end; i += LANES) {\n" + ind(read([("v", "x")]) + lanes("const p@ = sigma + v@ - sigma;\nh@ += p@;\nl@ += v@ - p@;\n"), 2) + "}\n"
+ + "for (let i = end; i < n; i++) {\n  const p = sigma + x[i]! - sigma;\n  h0 += p;\n  l0 += x[i]! - p;\n}\n"
+ + "const h = " + " + ".join(f"h{i}" for i in range(N)) + ";\nconst l = " + " + ".join(f"l{i}" for i in range(N)) + ";\n"
+ + "const hi = h + l;\nconst b = hi - h;\n"
+ + "return { hi, lo: h - (hi - b) + (l - b), lost: (n / LANES + 8) * 2 ** -53 * (n * 2 ** -53 * sigma) * (1 + 2 ** -20) };\n", 2) + "}\n"
 open(sys.argv[1] if len(sys.argv) > 1 else "src/internal/lanes.ts", "w").write(out)

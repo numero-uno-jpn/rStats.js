@@ -584,3 +584,79 @@ export function laneProducts(cx: Terms, cy: Terms): DD | undefined {
   s = ddAdd(s, [hi3, lo3]);
   return Number.isFinite(s[0] + s[1]) ? s : undefined;
 }
+
+/**
+ * The sum hi + lo of the values in plain additions, and a bound on its error. Every value is cut in two without error,
+ * by adding and subtracting a power of 2 (sigma) of at least 2 n max |x|: the high parts are multiples of 2^-53 sigma
+ * whose sums stay below sigma, so that they are added exactly; the low parts are at most 2^-53 sigma, and so is the
+ * rounding of their sum about n^2 / 4 times 2^-106 sigma (the extraction of Rump, Ogita and Oishi, 2008). undefined
+ * where a value is not a finite number, and out of the range in which this holds.
+ */
+export function splitSum(x: Values): { hi: number; lo: number; lost: number } | undefined {
+  const n = x.length;
+  const end = n - (n % LANES);
+  let m0 = 0;
+  let m1 = 0;
+  let m2 = 0;
+  let m3 = 0;
+  for (let i = 0; i < end; i += LANES) {
+    const v0 = x[i + 0]!;
+    const v1 = x[i + 1]!;
+    const v2 = x[i + 2]!;
+    const v3 = x[i + 3]!;
+    if (!(Number.isFinite(v0) && Number.isFinite(v1) && Number.isFinite(v2) && Number.isFinite(v3))) return undefined;
+    const a0 = Math.abs(v0);
+    if (a0 > m0) m0 = a0;
+    const a1 = Math.abs(v1);
+    if (a1 > m1) m1 = a1;
+    const a2 = Math.abs(v2);
+    if (a2 > m2) m2 = a2;
+    const a3 = Math.abs(v3);
+    if (a3 > m3) m3 = a3;
+  }
+  for (let i = end; i < n; i++) {
+    if (!Number.isFinite(x[i])) return undefined;
+    m0 = Math.max(m0, Math.abs(x[i]!));
+  }
+  const max = Math.max(m0, m1, m2, m3);
+  if (!(max > 2 ** -800 && max < 2 ** 900) || n > 2 ** 24) return undefined;
+  const least = 2 * n * max;
+  let sigma = 2 ** Math.ceil(Math.log2(least));
+  if (sigma < least) sigma *= 2;
+  let h0 = 0;
+  let h1 = 0;
+  let h2 = 0;
+  let h3 = 0;
+  let l0 = 0;
+  let l1 = 0;
+  let l2 = 0;
+  let l3 = 0;
+  for (let i = 0; i < end; i += LANES) {
+    const v0 = x[i + 0]!;
+    const v1 = x[i + 1]!;
+    const v2 = x[i + 2]!;
+    const v3 = x[i + 3]!;
+    const p0 = sigma + v0 - sigma;
+    h0 += p0;
+    l0 += v0 - p0;
+    const p1 = sigma + v1 - sigma;
+    h1 += p1;
+    l1 += v1 - p1;
+    const p2 = sigma + v2 - sigma;
+    h2 += p2;
+    l2 += v2 - p2;
+    const p3 = sigma + v3 - sigma;
+    h3 += p3;
+    l3 += v3 - p3;
+  }
+  for (let i = end; i < n; i++) {
+    const p = sigma + x[i]! - sigma;
+    h0 += p;
+    l0 += x[i]! - p;
+  }
+  const h = h0 + h1 + h2 + h3;
+  const l = l0 + l1 + l2 + l3;
+  const hi = h + l;
+  const b = hi - h;
+  return { hi, lo: h - (hi - b) + (l - b), lost: (n / LANES + 8) * 2 ** -53 * (n * 2 ** -53 * sigma) * (1 + 2 ** -20) };
+}
