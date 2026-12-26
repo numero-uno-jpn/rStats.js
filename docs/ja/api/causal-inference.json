@@ -99,6 +99,46 @@
     "en": "A covariate: numbers, or strings (a factor with its levels in code-point order).",
     "ja": "共変量です: 数値、または文字列 (水準をコードポイント順に並べた因子) です。"
   },
+  "CoxphWeightitOptions#summary": {
+    "hash": "b4f2754a7664",
+    "en": "Options of {@link coxphWeightit}.",
+    "ja": "{@link coxphWeightit} のオプションです。"
+  },
+  "CoxphWeightitOptions.levels#summary": {
+    "hash": "e076930039e9",
+    "en": "The values of the event indicator in order, `{ status: [<censored value>, <event value>] }`, as {@link coxph}'s.",
+    "ja": "イベントの指標の値を順に並べたもので、`{ status: [<censored value>, <event value>] }` です。{@link coxph} のものと同じです。"
+  },
+  "CoxphWeightitOptions.ties#summary": {
+    "hash": "fbe19a0fa43d",
+    "en": "The treatment of tied event times: `\"breslow\"` (default, as R's `coxph_weightit()`, which has no other) or\n`\"efron\"` (the default of {@link coxph}).",
+    "ja": "同時イベントの扱いです: `\"breslow\"` (既定。R の `coxph_weightit()` と同じで、R にはこれしかありません) または\n`\"efron\"` ({@link coxph} の既定)。"
+  },
+  "CoxphWeightitResult#summary": {
+    "hash": "ffa8fa427fc6",
+    "en": "Result of {@link coxphWeightit}.",
+    "ja": "{@link coxphWeightit} の結果です。"
+  },
+  "CoxphWeightitResult.nevent#summary": {
+    "hash": "2b35dde8749c",
+    "en": "The number of events in the outcome model.",
+    "ja": "アウトカムのモデルでのイベントの数です。"
+  },
+  "GlmWeightitOptions#summary": {
+    "hash": "89932c7929ac",
+    "en": "Options of {@link glmWeightit}.",
+    "ja": "{@link glmWeightit} のオプションです。"
+  },
+  "GlmWeightitOptions.family#summary": {
+    "hash": "b7b2061c127c",
+    "en": "The family with its default link (default `\"gaussian\"`): `\"gaussian\"` (identity: differences of means),\n`\"binomial\"` (logit: log odds ratios) or `\"quasipoisson\"` (log: log ratios of means or risks).",
+    "ja": "分布族で、リンクは既定のものです (既定は `\"gaussian\"`): `\"gaussian\"` (恒等: 平均の差)、\n`\"binomial\"` (ロジット: 対数オッズ比)、`\"quasipoisson\"` (対数: 平均の比またはリスク比の対数)。"
+  },
+  "GlmWeightitOptions.levels#summary": {
+    "hash": "e55d690ba463",
+    "en": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s.",
+    "ja": "二項の応答の値を順に並べたもので、`{ y: [<failure value>, <success value>] }` です。{@link glm} のものと同じです。"
+  },
   "JohnsonNeymanOptions#summary": {
     "hash": "c9630b257bed",
     "en": "Options for {@link johnsonNeyman}.",
@@ -163,6 +203,31 @@
     "hash": "5e9aa550fb6e",
     "en": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, then those of the\nHC3 covariance with `robust` (sandwich's warning for hat values close to 1). johnson_neyman gives none of its own\n(experiments/check134-C2-causal.json).",
     "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): 当てはめの警告、続いて `robust` を指定したときの HC3 共分散の警告です (ハット値が 1 に近いときの sandwich の警告)。johnson_neyman 自身の警告はありません (experiments/check134-C2-causal.json)。"
+  },
+  "LmWeightitOptions#summary": {
+    "hash": "f3c60feab5b6",
+    "en": "Options of {@link lmWeightit}, and those common to {@link glmWeightit} and {@link coxphWeightit}.",
+    "ja": "{@link lmWeightit} のオプションです。{@link glmWeightit} と {@link coxphWeightit} にも共通です。"
+  },
+  "LmWeightitOptions.confLevel#summary": {
+    "hash": "377a158949dd",
+    "en": "Confidence level of `lower` and `upper` (default 0.95).",
+    "ja": "`lower` と `upper` の信頼水準です (既定は 0.95)。"
+  },
+  "LmWeightitOptions.naAction#summary": {
+    "hash": "32339f3e7deb",
+    "en": "Units with a missing value in the outcome model: `\"omit\"` (default) leaves them out of that model, their part in the\nestimation of the weights being kept in the variance; `\"fail\"` is an error (as R, whatever its `na.action`).",
+    "ja": "アウトカムのモデルに欠損値がある単位の扱いです: `\"omit\"` (既定) はそのモデルから除きますが、重みの推定に加わった\n分は分散に残します。`\"fail\"` はエラーにします (R は `na.action` によらずエラーです)。"
+  },
+  "LmWeightitOptions.vcov#summary": {
+    "hash": "cb42c53ff6de",
+    "en": "The variance (R's `vcov`): `\"asympt\"` (default) takes the estimation of the weights into account, `\"HC0\"` takes\nthem as fixed. `\"asympt\"` is an error for trimmed weights and those it is not available for (R's default changes to\n`\"HC0\"` there).",
+    "ja": "分散の種類です (R の `vcov`): `\"asympt\"` (既定) は重みを推定したことを考慮し、`\"HC0\"` は重みを固定と\nみなします。`\"asympt\"` は、切り詰めた重みと、使えない重みではエラーです (R の既定はそこで\n`\"HC0\"` に変わります)。"
+  },
+  "LmWeightitOptions.weightit#summary": {
+    "hash": "3bf95411e73b",
+    "en": "The result of `weightit()` for the same units, in the same order as the rows of `x`.",
+    "ja": "同じ単位についての `weightit()` の結果です。順番は `x` の行と同じにします。"
   },
   "MatchEstimand#summary": {
     "hash": "5b0b04c34709",
@@ -949,10 +1014,115 @@
     "en": "The estimand of {@link weightit}: the population whose average treatment effect the weights target.",
     "ja": "{@link weightit} の推定対象です: 重みが平均処置効果の対象とする集団です。"
   },
+  "WeightitEstimation#summary": {
+    "hash": "ad5a1e76672f",
+    "en": "What the weights of {@link weightit} were estimated from, for the variances that take their estimation into account\n({@link lmWeightit}, {@link glmWeightit}, {@link coxphWeightit}). The weights are functions of the linear predictors\n`design` times a vector of coefficients: one vector for `glm` and `cbps` (`score`), one per weighted group for `ipt`\nand `ebal` (`control` and `treated`; null for a group whose weights are 1).",
+    "ja": "{@link weightit} の重みを何から推定したかです。重みの推定を考慮する分散 ({@link lmWeightit}、{@link glmWeightit}、\n{@link coxphWeightit}) に使います。重みは、`design` と係数ベクトルの積である線形予測子の関数です:\n`glm` と `cbps` では 1 本のベクトル (`score`)、`ipt` と `ebal` では重み付けた群ごとに 1 本\n(`control` と `treated`。重みがすべて 1 の群では null) です。"
+  },
+  "WeightitEstimation.control#summary": {
+    "hash": "c4dbd372e0b5",
+    "en": "The coefficients of the tilting of the controls (`ipt`, `ebal`), or null.",
+    "ja": "対照群の傾斜の係数です (`ipt`、`ebal`)。なければ null です。"
+  },
+  "WeightitEstimation.design#summary": {
+    "hash": "8e131fb708fd",
+    "en": "One row per unit: 1, then the covariate columns that are not aliased, each shifted and rescaled (the columns the\nmodel was fitted on, not those of the data; the weights do not depend on that).",
+    "ja": "単位ごとに 1 行です: 1 と、線形従属でない共変量の列をそれぞれずらして尺度を変えたもの (モデルを\n当てはめた列で、データの列ではありません。重みはこれによって変わりません) です。"
+  },
+  "WeightitEstimation.score#summary": {
+    "hash": "03cc982dfe07",
+    "en": "The coefficients of the propensity score model (`glm`, `cbps`), null for `ipt` and `ebal`.",
+    "ja": "傾向スコアのモデルの係数です (`glm`、`cbps`)。`ipt` と `ebal` では null です。"
+  },
+  "WeightitEstimation.treated#summary": {
+    "hash": "5e2712021eff",
+    "en": "The coefficients of the tilting of the treated (`ipt`, `ebal`), or null.",
+    "ja": "処置群の傾斜の係数です (`ipt`、`ebal`)。なければ null です。"
+  },
   "WeightitMethod#summary": {
     "hash": "5be028a770ba",
     "en": "The method of {@link weightit} (WeightIt's `method`; `\"ps\"` is an alias of `\"glm\"`).",
     "ja": "{@link weightit} の手法です (WeightIt の `method`。`\"ps\"` は `\"glm\"` の別名です)。"
+  },
+  "WeightitModelResult#summary": {
+    "hash": "80e8a140a603",
+    "en": "Result of {@link lmWeightit} and {@link glmWeightit}.",
+    "ja": "{@link lmWeightit} と {@link glmWeightit} の結果です。"
+  },
+  "WeightitModelResult.coefficients#summary": {
+    "hash": "10cb0cf34e11",
+    "en": "The coefficients on the scale of the link (log odds ratios, log ratios, log hazard ratios); NaN for a column aliased\nwith earlier ones.",
+    "ja": "リンクの尺度での係数です (対数オッズ比、対数の比、対数ハザード比)。前の列と線形従属な列では\nNaN です。"
+  },
+  "WeightitModelResult.confLevel#summary": {
+    "hash": "072d712bbf6d",
+    "en": "The confidence level of `lower` and `upper`.",
+    "ja": "`lower` と `upper` の信頼水準です。"
+  },
+  "WeightitModelResult.converged#summary": {
+    "hash": "2a4cc64ed969",
+    "en": "Whether the outcome model converged.",
+    "ja": "アウトカムのモデルが収束したかどうかです。"
+  },
+  "WeightitModelResult.estimand#summary": {
+    "hash": "f54373ef90c3",
+    "en": "The estimand of the weights.",
+    "ja": "重みの推定対象です。"
+  },
+  "WeightitModelResult.lower#summary": {
+    "hash": "a59be72b0528",
+    "en": "Lower confidence limits of the coefficients (on their scale: take `exp` for a ratio).",
+    "ja": "係数の信頼下限です (係数の尺度です。比にするには `exp` をとります)。"
+  },
+  "WeightitModelResult.method#summary": {
+    "hash": "cc21ea884a27",
+    "en": "The method of the weights.",
+    "ja": "重みの手法です。"
+  },
+  "WeightitModelResult.n#summary": {
+    "hash": "9d216444b0f1",
+    "en": "The number of units in the outcome model.",
+    "ja": "アウトカムのモデルに使った単位の数です。"
+  },
+  "WeightitModelResult.names#summary": {
+    "hash": "1f99023ac84b",
+    "en": "The names of the coefficients: `\"(Intercept)\"` (not in a Cox model), `\"x1\"`, `\"x2\"`, ...",
+    "ja": "係数の名前です: `\"(Intercept)\"` (Cox モデルにはありません)、`\"x1\"`、`\"x2\"`、..."
+  },
+  "WeightitModelResult.pValue#summary": {
+    "hash": "4e60ca3849b8",
+    "en": "Two-sided p-values from the normal distribution.",
+    "ja": "正規分布による両側 p 値です。"
+  },
+  "WeightitModelResult.se#summary": {
+    "hash": "e23353f9689c",
+    "en": "The standard errors.",
+    "ja": "標準誤差です。"
+  },
+  "WeightitModelResult.upper#summary": {
+    "hash": "bd6b2b1903ce",
+    "en": "Upper confidence limits of the coefficients.",
+    "ja": "係数の信頼上限です。"
+  },
+  "WeightitModelResult.vcov#summary": {
+    "hash": "1bf7e3e1becf",
+    "en": "The variance matrix of the coefficients (array of rows).",
+    "ja": "係数の分散共分散行列です (行の配列)。"
+  },
+  "WeightitModelResult.vcovType#summary": {
+    "hash": "6650014de261",
+    "en": "The variance used.",
+    "ja": "使った分散の種類です。"
+  },
+  "WeightitModelResult.warnings#summary": {
+    "hash": "869c0b004f83",
+    "en": "Warnings of the outcome model, each once.",
+    "ja": "アウトカムのモデルの警告です (同じものは 1 回)。"
+  },
+  "WeightitModelResult.zValue#summary": {
+    "hash": "86deaea912aa",
+    "en": "z statistics, coefficient / standard error.",
+    "ja": "z 統計量 (係数 / 標準誤差) です。"
   },
   "WeightitOptions#summary": {
     "hash": "8689fec8b5ad",
@@ -1004,6 +1174,11 @@
     "en": "The estimand.",
     "ja": "推定対象です。"
   },
+  "WeightitResult.estimation#summary": {
+    "hash": "c73bd4a1b7d5",
+    "en": "The model of the weights, for the variances that take their estimation into account (R's attribute `Mparts`);\nnull after {@link trimWeights}, whose weights are no longer those of the model.",
+    "ja": "重みのモデルです。重みの推定を考慮する分散に使います (R の属性 `Mparts`)。{@link trimWeights} の後では、\n重みがモデルのものでなくなるので null です。"
+  },
   "WeightitResult.focal#summary": {
     "hash": "5bfa38eff28c",
     "en": "The focal group of ATT (`1`) and ATC (`0`), null otherwise: its weights are 1.",
@@ -1044,6 +1219,11 @@
     "en": "The weights, one per unit, in the order of `tr`.",
     "ja": "重みです。単位ごとに 1 つ、`tr` の順です。"
   },
+  "WeightitVcovType#summary": {
+    "hash": "fae8d733d481",
+    "en": "The variance of the models weighted by {@link weightit}: `\"asympt\"` takes the estimation of the weights into account\n(M-estimation), `\"HC0\"` takes the weights as fixed.",
+    "ja": "{@link weightit} で重み付けたモデルの分散の種類です: `\"asympt\"` は重みを推定したことを考慮し (M 推定)、\n`\"HC0\"` は重みを固定とみなします。"
+  },
   "balTab#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1068,6 +1248,61 @@
     "hash": "bde0b740d0c4",
     "en": "Covariate balance of two groups before and after matching or weighting: standardised mean differences and variance\nratios. Equivalent to `cobalt::bal.tab()` in R. The calls followed are\n`bal.tab(m, formula = tr ~ ..., data, un = TRUE, disp.v.ratio = TRUE, binary)` for a `Match` object `m` and\n`bal.tab(w, stats = c(\"mean.diffs\", \"variance.ratios\"), un = TRUE, binary)` for a `weightit` object `w`.\n\nThe difference is `(mean treated − mean control) / s`, with means weighted after adjustment. The SD `s` is the same\nbefore and after: of the unadjusted treated for ATT, of the unadjusted controls for ATC, `sqrt((s1² + s0²) / 2)` for\nATE; for ATO that of the whole sample weighted by the (overlap) weights (weighted variance with divisor\n`sum w − sum w² / sum w`). For a binary covariate (with `binary: \"std\"`) `p(1 − p)` takes the place of the variance.\nAs cobalt, an SD below sqrt(eps) ≈ 1.5e-8 (in the covariate's units) is replaced by that of the whole sample.\nVariance ratios are treated / control. A string covariate is a factor: one binary row per level.",
     "ja": "2 群の共変量のバランスを、マッチングまたは重み付けの前後で求めます: 標準化平均差と分散比です。R の `cobalt::bal.tab()` と同等です。`Match` オブジェクト `m` に対する `bal.tab(m, formula = tr ~ ..., data, un = TRUE, disp.v.ratio = TRUE, binary)` と、`weightit` オブジェクト `w` に対する `bal.tab(w, stats = c(\"mean.diffs\", \"variance.ratios\"), un = TRUE, binary)` の呼び方に従います。\n\n差は `(mean treated − mean control) / s` で、調整後は重み付きの平均を使います。SD `s` は前後で同じです: ATT では調整前の処置群、ATC では調整前の対照群、ATE では `sqrt((s1² + s0²) / 2)`、ATO では (重複) 重みで重み付けた標本全体のもの (除数 `sum w − sum w² / sum w` の重み付き分散) です。2 値の共変量 (`binary: \"std\"` のとき) では分散の代わりに `p(1 − p)` を使います。cobalt と同じく、SD が sqrt(eps) ≈ 1.5e-8 (共変量の単位で) 未満なら標本全体の SD に置き換えます。分散比は処置群 / 対照群です。文字列の共変量は因子で、水準ごとに 2 値の行を 1 つずつ作ります。"
+  },
+  "coxphWeightit#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "coxphWeightit#@param options": {
+    "hash": "a43be9180590",
+    "en": "See {@link CoxphWeightitOptions}: the weights, the treatment of ties and the variance.",
+    "ja": "{@link CoxphWeightitOptions} を参照してください: 重み、同時イベントの扱い、分散です。"
+  },
+  "coxphWeightit#@param status": {
+    "hash": "2e4cb7bf7cfb",
+    "en": "The event indicator: 0/1, 1/2 (2 = event) or booleans, as {@link coxph}'s.",
+    "ja": "イベントの指標です。{@link coxph} と同じく、0/1、1/2 (2 がイベント)、または真偽値です。"
+  },
+  "coxphWeightit#@param time": {
+    "hash": "6567d208af30",
+    "en": "Follow-up times, one per unit, in the order of the weights.",
+    "ja": "追跡時間です。単位ごとに 1 つ、重みと同じ順番で並べます。"
+  },
+  "coxphWeightit#@param x": {
+    "hash": "e4a54317370b",
+    "en": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).",
+    "ja": "処置、または単位ごとに 1 行の行列 (処置とほかの列。因子は 0/1) です。"
+  },
+  "coxphWeightit#summary": {
+    "hash": "1bb993afe95d",
+    "en": "A Cox proportional hazards model weighted by the weights of {@link weightit}, with a variance that takes into account\nthat the weights were estimated. Equivalent to `WeightIt::coxph_weightit()` in R. The call followed is\n`coxph_weightit(Surv(time, status) ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nAs {@link lmWeightit}, with the units' contributions to the score of the Cox model of Lin & Wei (1989); `vcov: \"HC0\"`\nis the robust variance of {@link coxph}. With `\"asympt\"` the standard errors are those of WeightIt 2.2.0 and later;\nthose of WeightIt 2.1.0 differ by about 1 %, an error that 2.2.0 corrected. The coefficients, `lower` and `upper` are\nlog hazard ratios (unlike the limits of {@link coxph}): take `exp` for the hazard ratios.",
+    "ja": "{@link weightit} の重みで重み付けた Cox 比例ハザードモデルです。分散は、重みを推定したことを考慮します。\nR の `WeightIt::coxph_weightit()` に相当します。従った呼び出しは\n`coxph_weightit(Surv(time, status) ~ x, data, weightit = w, vcov)` と、その `summary(, ci = TRUE)` です。\n\n{@link lmWeightit} と同じ方法で、Cox モデルのスコアへの各単位の寄与 (Lin & Wei 1989) を使います。`vcov: \"HC0\"` は\n{@link coxph} のロバスト分散です。`\"asympt\"` の標準誤差は WeightIt 2.2.0 以降と\n一致します。WeightIt 2.1.0 とは 1 % ほど違います (2.2.0 で直された誤り)。係数、`lower`、`upper` は対数ハザード比です ({@link coxph} の\n信頼限界とは違います)。ハザード比にするには `exp` をとります。"
+  },
+  "glmWeightit#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "glmWeightit#@param options": {
+    "hash": "af4ac38485ef",
+    "en": "See {@link GlmWeightitOptions}: the weights, the family and the variance.",
+    "ja": "{@link GlmWeightitOptions} を参照してください: 重み、分布族、分散です。"
+  },
+  "glmWeightit#@param x": {
+    "hash": "e4a54317370b",
+    "en": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).",
+    "ja": "処置、または単位ごとに 1 行の行列 (処置とほかの列。因子は 0/1) です。"
+  },
+  "glmWeightit#@param y": {
+    "hash": "aecce5478428",
+    "en": "The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels).",
+    "ja": "アウトカムです。単位ごとに 1 つの値を、重みと同じ順番で並べます (`levels.y` があれば、二項では任意の 2 つのラベル)。"
+  },
+  "glmWeightit#summary": {
+    "hash": "a208383e4fd4",
+    "en": "A generalised linear model of the outcome weighted by the weights of {@link weightit}, with a variance that takes into\naccount that the weights were estimated. Equivalent to `WeightIt::glm_weightit()` in R. The call followed is\n`glm_weightit(y ~ x, data, family, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nAs {@link lmWeightit}, for the families gaussian, binomial (log odds ratios) and quasipoisson (log ratios of means; for\na 0/1 outcome log risk ratios) with their default links. The coefficients and limits are on the scale of the link:\ntake `exp` for the ratios.",
+    "ja": "{@link weightit} の重みで重み付けた、アウトカムの一般化線形モデルです。分散は、重みを推定したことを\n考慮します。R の `WeightIt::glm_weightit()` に相当します。従った呼び出しは\n`glm_weightit(y ~ x, data, family, weightit = w, vcov)` と、その `summary(, ci = TRUE)` です。\n\n{@link lmWeightit} と同じ方法で、分布族は gaussian、binomial (対数オッズ比)、quasipoisson (平均の比の対数。0/1 の\nアウトカムではリスク比の対数)、リンクはそれぞれの既定です。係数と信頼限界はリンクの尺度です。\n比にするには `exp` をとります。"
   },
   "johnsonNeyman#@example": {
     "hash": "f2167be5edf2",
@@ -1103,6 +1338,31 @@
     "hash": "cba1bf37c38f",
     "en": "The Johnson-Neyman interval: the moderator values at which the predictor's slope stops being significant.\nEquivalent to `interactions::johnson_neyman()` in R. Its bounds, `inside`, `failed` and `all_sig` are returned; there\nis no plot.\n\nThe bounds solve (b_X + b_XW w)² = t² Var(b_X + b_XW w), with the t quantile on the model's residual degrees of\nfreedom (for a glm too, as interactions does). The slope is significant inside the bounds when the quadratic's\nleading coefficient is negative, else outside them.",
     "ja": "Johnson-Neyman 区間です: 予測変数の傾きが有意でなくなる調整変数の値を求めます。R の `interactions::johnson_neyman()` と同等です。境界、`inside`、`failed`、`all_sig` を返します。プロットはありません。\n\n境界は (b_X + b_XW w)² = t² Var(b_X + b_XW w) を解いて得ます。t 分位点にはモデルの残差の自由度を使います (interactions と同じく、glm でも同様です)。2 次式の最高次の係数が負のときは境界の内側で傾きが有意になり、そうでなければ外側で有意になります。"
+  },
+  "lmWeightit#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "lmWeightit#@param options": {
+    "hash": "93a9ab267367",
+    "en": "See {@link LmWeightitOptions}: the weights and the variance.",
+    "ja": "{@link LmWeightitOptions} を参照してください: 重みと分散です。"
+  },
+  "lmWeightit#@param x": {
+    "hash": "e4a54317370b",
+    "en": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).",
+    "ja": "処置、または単位ごとに 1 行の行列 (処置とほかの列。因子は 0/1) です。"
+  },
+  "lmWeightit#@param y": {
+    "hash": "94e1d453788a",
+    "en": "The outcome, one value per unit, in the order of the weights.",
+    "ja": "アウトカムです。単位ごとに 1 つの値を、重みと同じ順番で並べます。"
+  },
+  "lmWeightit#summary": {
+    "hash": "70e572dd83b2",
+    "en": "A linear model of the outcome weighted by the weights of {@link weightit}, with a variance that takes into account that\nthe weights were estimated. Equivalent to `WeightIt::lm_weightit()` in R. The call followed is\n`lm_weightit(y ~ x, data, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nWith the treatment as the only column of `x`, its coefficient is the weighted difference of means. `vcov: \"asympt\"`\nis the sandwich variance of the equations of the weights and of the outcome model stacked (Stefanski & Boos 2002;\nLunceford & Davidian 2004), for every method and estimand of {@link weightit} with the logit link; it is usually, not\nalways, smaller than `\"HC0\"`, which takes the weights as fixed. The tests and intervals use the normal distribution.\n\nUnits with a missing outcome or a missing value of `x` are left out of the outcome model but keep their part in the\nestimation of the weights, which must have been estimated with them (R stops). Not covered, and errors with\n`\"asympt\"`: trimmed or otherwise changed weights, other links, an estimation of the weights that did not converge or\nseparates the groups.",
+    "ja": "{@link weightit} の重みで重み付けた、アウトカムの線形モデルです。分散は、重みを推定したことを考慮します。\nR の `WeightIt::lm_weightit()` に相当します。従った呼び出しは\n`lm_weightit(y ~ x, data, weightit = w, vcov)` と、その `summary(, ci = TRUE)` です。\n\n`x` の列が処置だけのとき、その係数は重み付きの平均の差です。`vcov: \"asympt\"` は、重みの方程式と\nアウトカムのモデルの方程式を積み重ねたもののサンドイッチ分散です (Stefanski & Boos 2002、\nLunceford & Davidian 2004)。{@link weightit} のすべての手法と推定対象で、ロジットリンクのときに使えます。重みを固定とみなす\n`\"HC0\"` より小さくなるのが普通ですが、いつもではありません。検定と区間は正規分布によります。\n\nアウトカムか `x` に欠損値がある単位は、アウトカムのモデルから除きますが、重みの推定に加わった分は\n残します。重みはそれらの単位も含めて推定したものでなければなりません (R は止まります)。次のものは対象外で、`\"asympt\"` では\nエラーです: 切り詰めるなどして変えた重み、ほかのリンク、収束しなかった、または群を分離する\n重みの推定。"
   },
   "match#@example": {
     "hash": "f2167be5edf2",

@@ -391,6 +391,10 @@ const labels: Record<string, string> = {
   exact: "정확",
   deviation: "편차",
   estimand: "추정 대상",
+  vcovType: "분산의 종류",
+  estimation: "가중치의 추정",
+  design: "설계",
+  focal: "초점 집단",
   total: "합계",
   remainder: "나머지",
   cases: "사례",
@@ -1091,6 +1095,7 @@ const terms: Record<string, string> = {
   Gamma: "감마",
   "inverse.gaussian": "역가우스",
   quasibinomial: "준이항",
+  asympt: "asympt(가중치 추정 반영)",
   quasipoisson: "준포아송",
   "negative.binomial": "음이항",
   // (1.44.2: the strings of results that had no term)

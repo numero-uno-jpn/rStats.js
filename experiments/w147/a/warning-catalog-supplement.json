@@ -1,5 +1,5 @@
 {
-  "recordCount": 174,
+  "recordCount": 175,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -2095,6 +2095,18 @@
         "timeseries.arima.unit-root-edge"
       ],
       "rationale": "1.49.2: a new warning of the fixes (experiments/fix1492)."
+    },
+    {
+      "file": "src/causal/weightitModels.ts",
+      "line": 514,
+      "function": "coxphWeightit",
+      "kind": "literal",
+      "text": "No events were observed, so no coefficients could be estimated.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.coxph.no-events"
+      ],
+      "rationale": "Unreleased: a new warning of coxphWeightit (experiments/weightit-asympt)."
     }
   ]
 }

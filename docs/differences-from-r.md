@@ -19,10 +19,10 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (185)
+- [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (255)
-- [Deliberate differences](#design-choice) (706)
+- [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -260,6 +260,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1708 |  | The standard errors of `coxphWeightit` | (`coxphWeightit`): `vcov: "asympt"` is that of `WeightIt::coxph_weightit()` 2.2.0 (to 2e-10), not of 2.1.0. The variance needs the derivative of the Cox model's score in the parameters of the weights, and so in the weights; WeightIt 2.1.0 took for it the score residuals of the data with every weight 1, though the risk sets are weighted; its NEWS lists this as a bug fixed in 2.2.0. In the cases compared the standard errors of 2.1.0 differ by 0.1 to 2.8 % (0.19822 against 0.19650 for the ATE of the test data). rStats.js's agree with numerical derivatives and with refits after a small change of each unit's case weight. For entropy balancing 2.1.0 took the right derivative and agrees with rStats.js to 2e-8, so that it gave two standard errors for the ATT, for which `ebal`, `ipt` and `cbps` have the same weights. The coefficients and `"HC0"` are the same as R's. | R: WeightIt; error of R: confirmed |
 | D1594 | 1.49.2 | Terms computed from the treatment or the mediator in `mediate` | (`mediate`, 1.49.2): rStats.js recomputes `I(M^2)`, `I(X*M)`, `log(M)`, `poly()` and the like for the set values of the treatment and the mediator. mediation::mediate keeps them at their observed values (on the data of the experiment its d0 is 0.7366; 3.822 computed by hand and with R's own predictions). An `offset()` in a formula is an error. | R: mediation; error of R: suspected |
 
 <a id="r-bug-multivariate-analysis"></a>
@@ -2027,6 +2028,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
+| D1707 |  | Weights and units that `lmWeightit`, `glmWeightit` and `coxphWeightit` take | (`lmWeightit`): `vcov: "asympt"` is the default and an error where it is not available (trimmed or changed weights, a link other than logit, an estimation of the weights that did not converge or separates the groups); WeightIt's default changes to HC0 there without a message, and it gives a value after a separation. A unit with a missing value in the outcome model is left out of that model and keeps its part in the estimation of the weights; WeightIt stops. The model is given as a matrix (no formula, `cluster`, offset or bootstrap), for the families gaussian, binomial and quasipoisson; `coxphWeightit` has Breslow's ties by default, as WeightIt, and Efron's as an option, which WeightIt has not. | R: WeightIt |
 | D0711 | 1.12.0 |  | Only `ties = FALSE` and `replace = FALSE` (ReactiveStat's call), on one score `x` (for example logit(PS)); no `Weight`, `exact` or `Z`. |  |
 | D0712 | 1.12.0 |  | Without ties the pairs, `index.dropped`, `ndrops`, `wnobs`, `ecaliper` and the random numbers used are R's (every case of the fixtures). With two candidates at the same distance the choice and the random number used are R's too (the second candidate when u < 0.5). With three or more, R's rule could not be found from its output; rStats.js takes the candidate at index floor(k (1 − u)) among the k remaining for each pick, so the pairs and the later random numbers differ from R's. `tieSizes` lists the candidate sets drawn from. A constant score (all distances 0, every candidate tied) is such a case (1.34.0 check). | R: base R |
 | D0713 | 1.12.0 |  | Distances count as tied when they are equal up to the rounding of `x` (1.49.2; before, only when exactly equal, so that the unit of decimals decided). R also treats distances within `distance.tolerance` (1e-5) as ties. |  |

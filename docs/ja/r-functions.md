@@ -11,9 +11,12 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | R | rStats.js | 説明 |
 | --- | --- | --- |
 | `cobalt::bal.tab()` | `balTab` | マッチング・重み付けの前後の共変量のバランス (標準化差と分散比) |
+| `WeightIt::coxph_weightit()` | `coxphWeightit` | 重みを推定したことまで考えた分散つきの、重み付き Cox 比例ハザードモデル |
 | `tableone::ExtractSmd()` | `tableOneSmd` | 2 群の標準化差 (tableone の SMD) |
 | `cobalt::get.w()` | `matchWeights` | マッチング後の各単位の重み |
+| `WeightIt::glm_weightit()` | `glmWeightit` | 重みを推定したことまで考えた分散つきの、重み付き一般化線形モデル (オッズ比・リスク比) |
 | `interactions::johnson_neyman()` | `johnsonNeyman` | 傾きが有意になる調整変数の範囲 (Johnson-Neyman 区間) |
+| `WeightIt::lm_weightit()` | `lmWeightit` | 重みを推定したことまで考えた分散つきの、重み付き線形モデル (平均の差) |
 | `Matching::Match()` | `match` | 傾向スコアなど 1 つの値での最近傍マッチング (非復元、同点は乱数) |
 | `mediation::mediate()` | `mediate` | 因果媒介分析 (準ベイズ近似またはブートストラップによる ACME・ADE・総効果・媒介割合) |
 | `interactions::sim_slopes()` | `simSlopes` | 調整変数の値ごとの単純傾斜 (Johnson-Neyman 区間つき) |

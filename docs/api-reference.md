@@ -705,7 +705,7 @@ Inverse probability of treatment weighting is in `/causal` too; the weighted ana
 
 ```ts
 import { svyglm, coxph, survfit, survfitCoxph } from "@numero-uno-jpn/rstats";
-import { weightit, trimWeights, weightSummary, balTab } from "@numero-uno-jpn/rstats/causal";
+import { weightit, trimWeights, weightSummary, balTab, lmWeightit, glmWeightit, coxphWeightit } from "@numero-uno-jpn/rstats/causal";
 
 const cov = { age, smoker }; // a string column is a factor
 const w = weightit(tr, cov, { method: "glm", link: "logit", estimand: "ATE" });
@@ -715,6 +715,10 @@ balTab(tr, cov, { weightit: t, binary: "std" }); // SMDs and variance ratios bef
 svyglm(tr.map((v) => [v]), y, { weights: t.weights, family: "quasibinomial" }); // design-based standard errors
 survfit(time, status, { group: tr, weights: t.weights }); // weighted Kaplan-Meier (robust variance by default)
 survfitCoxph(time, status, tr.map((v, i) => [v, age[i]]), { weights: t.weights, robust: true, newdata: [[0, 50], [1, 50]] });
+// the difference of means, the odds ratio and the hazard ratio, the estimation of the weights taken into account
+lmWeightit(tr, y, { weightit: w }).se[1];
+Math.exp(glmWeightit(tr, relapse, { weightit: w, family: "binomial" }).coefficients[1]);
+Math.exp(coxphWeightit(time, status, tr, { weightit: w }).coefficients[0]);
 ```
 
 `weightit` follows `WeightIt::weightit(tr ~ ..., method, link, estimand, stabilize)` with the methods `glm` (`ps`;
@@ -725,6 +729,16 @@ earlier). `trimWeights` caps at R's type-3 quantile of the weights that the esti
 `weightit` adds the `prop.score` row and splits a string covariate into its levels; for ATO the denominator is the SD of
 the overlap-weighted sample. `svyglm` is `survey::svyglm` for `svydesign(ids = ~1, weights)`: the weighted glm with the
 sandwich variance times n/(n − 1) and t tests on n − p degrees of freedom.
+
+`svyglm`, and `coxph` with `robust: true`, take the weights as known. `lmWeightit`, `glmWeightit` (gaussian, binomial,
+quasipoisson) and `coxphWeightit` follow WeightIt's `lm_weightit`, `glm_weightit` and `coxph_weightit`: with
+`vcov: "asympt"` (default) the variance takes into account that the weights were estimated (M-estimation: the equations
+of the weights and of the outcome model stacked), with `"HC0"` it does not. The weights are those of `weightit` untrimmed,
+with any method and estimand and the logit link; other weights are an error with `"asympt"`. Coefficients and limits are on
+the scale of the link (logs of the ratios), and tests use the normal distribution. `coxphWeightit` uses Breslow's treatment
+of ties by default, as WeightIt (`coxph` uses Efron's); its `"asympt"` standard errors differ from WeightIt's by about 1 %
+([differences from R](differences-from-r.md)). Units with a missing outcome are left out of the outcome model and keep their
+part in the estimation of the weights. For the curves of a matched sample, `survfit` takes the matched sets as `cluster`.
 
 Mediation, moderation and moderated mediation are in `/causal` as well; `mvrnorm` is with the random numbers:
 

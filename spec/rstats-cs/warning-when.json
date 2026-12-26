@@ -249,6 +249,7 @@
   "models.contrasts.variable-absent": "a contrast is named for a variable that is not in the model formula",
   "models.coxme.integrated-likelihood-nonconvergence": "the integrated likelihood maximisation fails to converge within its iterations",
   "models.coxph.cluster-ignored-robust-false": "a cluster is given but the fit is forced to model-based variance with robust set to false",
+  "models.coxph.no-events": "no unit of the outcome model has an event (coxphWeightit)",
   "models.coxph.infinite-coefficient-kind": "the partial likelihood converges while a coefficient diverges to infinity under start or iteration checks",
   "models.coxph.infinite-coefficient-list": "the Newton-Raphson fit converges while listed variables have diverging or implausibly large coefficients",
   "models.coxph.infinite-coefficients": "the Cox fit runs out of iterations or has a gradient-based sign of possibly infinite coefficients",

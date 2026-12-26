@@ -9,6 +9,12 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added
+
+- `lmWeightit`, `glmWeightit` and `coxphWeightit` (`/causal`): the outcome compared with the weights of `weightit`, with a variance that takes into account that the weights were estimated (WeightIt's `lm_weightit()`, `glm_weightit()` and `coxph_weightit()`, `vcov = "asympt"`), or with the weights taken as fixed (`vcov: "HC0"`). For the gaussian, binomial and quasipoisson families and the Cox model, and for every method and estimand of `weightit` with the logit link, stabilised weights too. Trimmed weights and those of another link are an error with `"asympt"`. The linear and generalised linear models agree with WeightIt 2.1.0 and 2.2.0 to about 1e-8. The `"asympt"` standard errors of the Cox model agree with WeightIt 2.2.0; those of 2.1.0 are about 1 % apart, an error of its derivative of the score in the weights that 2.2.0 corrected (docs/differences-from-r.md).
+- `weightit`: the result has a field `estimation` (the design and the coefficients of the model of the weights), which those functions use; `trimWeights` sets it to null.
+- `survfit`: the option `cluster` (arrays and formula), for the robust variance summed over clusters such as matched sets, as R's `survfit(cluster = )`.
+
 ### Fixed
 
 - `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.

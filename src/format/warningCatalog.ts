@@ -112,6 +112,7 @@ export const warningTemplates = {
   "models.clm.class-se-interval-disabled": "se.fit and interval set to FALSE for type = 'class'",
   "models.clm.rank-deficient-prediction": "predictions from column rank-deficient fit may be misleading",
   "models.coxph.cluster-ignored-robust-false": "cluster specified with robust=FALSE, cluster ignored",
+  "models.coxph.no-events": "No events were observed, so no coefficients could be estimated.",
   "models.survival.iteration-nonconvergence": "Ran out of iterations and did not converge",
   "models.coxph.infinite-coefficients": "one or more coefficients may be infinite",
   "models.meta-analysis.variance-ni-small": "Cannot estimate the sampling variance when ni <= 3.",

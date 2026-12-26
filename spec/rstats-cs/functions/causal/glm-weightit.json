@@ -1,0 +1,1840 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.causal.glm-weightit",
+    "name": "glmWeightit",
+    "area": "causal",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "numeric-matrix-or-vector",
+            "required": true,
+            "tsType": "MatrixInput | Sample",
+            "description": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-opus-5.6",
+            "dataRole": "predictor",
+            "acceptedScales": [
+              "binary",
+              "continuous"
+            ],
+            "notes": [
+              "Semantic evidence: The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+            ],
+            "provenance": {
+              "acceptedScales": "llm",
+              "constraints": "llm",
+              "dataRole": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "Sample | readonly (boolean | null | number | string)[]",
+            "description": "The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-opus-5.6",
+            "dataRole": "response",
+            "acceptedScales": [
+              "continuous",
+              "binary"
+            ],
+            "notes": [
+              "Semantic evidence: The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels)."
+            ],
+            "provenance": {
+              "acceptedScales": "llm",
+              "constraints": "llm",
+              "dataRole": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "GlmWeightitOptions",
+            "description": "See {@link GlmWeightitOptions}: the weights, the family and the variance.",
+            "options": [
+              {
+                "id": "family",
+                "type": "string",
+                "required": false,
+                "tsType": "\"binomial\" | \"gaussian\" | \"quasipoisson\"",
+                "default": "gaussian",
+                "description": "The family with its default link (default `\"gaussian\"`): `\"gaussian\"` (identity: differences of means),\n`\"binomial\"` (logit: log odds ratios) or `\"quasipoisson\"` (log: log ratios of means or risks).",
+                "acceptedValues": [
+                  "gaussian",
+                  "binomial",
+                  "quasipoisson"
+                ],
+                "constraints": [],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "levels",
+                "type": "level-list-map",
+                "required": false,
+                "tsType": "Readonly<Record<string, readonly import(\"../internal/levels.js\").LevelValue[]>>",
+                "description": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s.",
+                "constraints": [],
+                "conditional": "family == \"binomial\"",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "keys": [
+                  {
+                    "key": "y",
+                    "appliesTo": "the binomial family",
+                    "type": "level-list",
+                    "typeParameters": {
+                      "count": 2,
+                      "meaning": "binary",
+                      "valuesFrom": "y"
+                    },
+                    "description": "[<failure value>, <success value>]."
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript"
+                }
+              },
+              {
+                "id": "weightit",
+                "type": "typescript-type",
+                "required": true,
+                "tsType": "WeightitResult",
+                "description": "The result of `weightit()` for the same units, in the same order as the rows of `x`.",
+                "constraints": [],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "vcov",
+                "type": "string",
+                "required": false,
+                "tsType": "WeightitVcovType",
+                "default": "asympt",
+                "description": "The variance (R's `vcov`): `\"asympt\"` (default) takes the estimation of the weights into account, `\"HC0\"` takes\nthem as fixed. `\"asympt\"` is an error for trimmed weights and those it is not available for (R's default changes to\n`\"HC0\"` there).",
+                "acceptedValues": [
+                  "HC0",
+                  "asympt"
+                ],
+                "constraints": [],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "confLevel",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 0.95,
+                "description": "Confidence level of `lower` and `upper` (default 0.95).",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0 and value < 1",
+                    "message": "options.confLevel must be > 0 and < 1",
+                    "provenance": {
+                      "expression": "verified",
+                      "kind": "verified",
+                      "message": "verified"
+                    },
+                    "llmModel": "anthropic/claude-opus-5.6"
+                  }
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "verified",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "naAction",
+                "type": "t-test-na-action",
+                "required": false,
+                "tsType": "\"fail\" | \"omit\"",
+                "default": "omit",
+                "description": "Units with a missing value in the outcome model: `\"omit\"` (default) leaves them out of that model, their part in the\nestimation of the weights being kept in the variance; `\"fail\"` is an error (as R, whatever its `na.action`).",
+                "acceptedValues": [
+                  "omit",
+                  "fail"
+                ],
+                "constraints": [],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-opus-5.6",
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "constraints": [],
+            "llmModel": "anthropic/claude-opus-5.6",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(x: MatrixInput | Sample, y: Sample | readonly (boolean | null | number | string)[], options: GlmWeightitOptions): WeightitModelResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "A generalised linear model of the outcome weighted by the weights of {@link weightit }, with a variance that takes into\naccount that the weights were estimated. Equivalent to `WeightIt::glm_weightit()` in R. The call followed is\n`glm_weightit(y ~ x, data, family, weightit = w, vcov)` and its `summary(, ci = TRUE)`.\n\nAs {@link lmWeightit}, for the families gaussian, binomial (log odds ratios) and quasipoisson (log ratios of means; for\na 0/1 outcome log risk ratios) with their default links. The coefficients and limits are on the scale of the link:\ntake `exp` for the ratios.",
+    "details": [
+      "The variance \"asympt\" stacks the estimating equations of the weights and of the outcome model (M-estimation); \"HC0\" leaves out the term of the weights. Neither has a small-sample factor.",
+      "Tests and intervals use the normal distribution; coefficients and limits are on the scale of the link, so that exp() gives ratios.",
+      "The weights must be those that weightit() estimated with the logit link, not trimmed, for \"asympt\"; \"HC0\" takes any weights.",
+      "A unit with a missing value in the outcome model is left out of that model but keeps its part in the estimation of the weights.",
+      "The family quasipoisson with a 0/1 response gives risk ratios."
+    ],
+    "llmModel": "anthropic/claude-opus-5.6",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "names",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of the coefficients: `\"(Intercept)\"` (not in a Cox model), `\"x1\"`, `\"x2\"`, ...",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The coefficients on the scale of the link (log odds ratios, log ratios, log hazard ratios); NaN for a column aliased\nwith earlier ones.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The variance matrix of the coefficients (array of rows).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard errors.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "zValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "z statistics, coefficient / standard error.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Two-sided p-values from the normal distribution.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Lower confidence limits of the coefficients (on their scale: take `exp` for a ratio).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Upper confidence limits of the coefficients.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level of `lower` and `upper`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vcovType",
+        "type": "string",
+        "tsType": "WeightitVcovType",
+        "description": "The variance used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "\"cbps\" | \"ebal\" | \"glm\" | \"ipt\"",
+        "description": "The method of the weights.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimand",
+        "type": "string",
+        "tsType": "WeightitEstimand",
+        "description": "The estimand of the weights.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of units in the outcome model.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "converged",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the outcome model converged.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings of the outcome model, each once.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "tsType": "DataUsage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "scaffold"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "weightit is not a result of weightit()",
+        "message": "glmWeightit: 'weightit' must be a result of weightit()",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflightUnsupported": {
+          "code": "unsupported-structure",
+          "description": "The weighting result is a structured object, which the fixed-path expressions cannot identify.",
+          "provenance": "llm"
+        },
+        "observedMessage": "glmWeightit: 'weightit' must be a result of weightit()"
+      },
+      {
+        "when": "vcov is not asympt or HC0",
+        "message": "'vcov' must be \"asympt\" or \"HC0\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE"
+                  }
+                ]
+              },
+              "vcov": "HC3"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.vcov != \"asympt\" and options.vcov != \"HC0\"",
+          "requires": [
+            "options.vcov"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        },
+        "observedMessage": "glmWeightit: 'vcov' must be \"asympt\" or \"HC0\""
+      },
+      {
+        "when": "confLevel is not between 0 and 1",
+        "message": "'confLevel' must be a single number between 0 and 1",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE"
+                  }
+                ]
+              },
+              "confLevel": 1.5
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.confLevel <= 0 or options.confLevel >= 1",
+          "requires": [
+            "options.confLevel"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        },
+        "observedMessage": "'confLevel' must be a single number between 0 and 1"
+      },
+      {
+        "when": "family is not gaussian, binomial or quasipoisson",
+        "message": "'family' must be \"gaussian\", \"binomial\" or \"quasipoisson\"",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE"
+                  }
+                ]
+              },
+              "family": "poisson"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflight": {
+          "overloads": [
+            "sig-01"
+          ],
+          "expression": "options.family != \"gaussian\" and options.family != \"binomial\" and options.family != \"quasipoisson\"",
+          "requires": [
+            "options.family"
+          ],
+          "status": "verified",
+          "certainty": "deterministic",
+          "provenance": "llm"
+        },
+        "observedMessage": "glmWeightit: 'family' must be \"gaussian\", \"binomial\" or \"quasipoisson\" (with its default link)"
+      },
+      {
+        "when": "the weights and the data have different numbers of units",
+        "message": "glmWeightit: 'y' must have one row per unit of 'weightit' (10, not 9)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The number of units of the weighting result must be compared with the lengths of the data.",
+          "provenance": "llm"
+        },
+        "observedMessage": "glmWeightit: 'y' must have one row per unit of 'weightit' (10, not 9)"
+      },
+      {
+        "when": "vcov is asympt and the weights were trimmed",
+        "message": "they were trimmed (trimWeights)",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": {
+                "$call": "trimWeights",
+                "args": [
+                  {
+                    "$call": "weightit",
+                    "args": [
+                      [
+                        1,
+                        0,
+                        1,
+                        0,
+                        0,
+                        1,
+                        0,
+                        0,
+                        1,
+                        0
+                      ],
+                      {
+                        "age": [
+                          52,
+                          40,
+                          61,
+                          58,
+                          33,
+                          47,
+                          50,
+                          45,
+                          39,
+                          44
+                        ]
+                      },
+                      {
+                        "estimand": "ATE"
+                      }
+                    ]
+                  },
+                  {
+                    "at": 0.8
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Whether the weights were trimmed is read from the weighting result.",
+          "provenance": "llm"
+        },
+        "observedMessage": "vcov = \"asympt\" is not available for these weights: they were trimmed (trimWeights) or do not come from weightit(), so that the estimation of the weights cannot be taken into account; use vcov: \"HC0\" (the weights taken as fixed)"
+      },
+      {
+        "when": "vcov is asympt and the link of the weights is not logit",
+        "message": "is available for the logit link of weightit() only",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE",
+                    "link": "probit"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The link of the weights is read from the weighting result.",
+          "provenance": "llm"
+        },
+        "observedMessage": "vcov = \"asympt\" is available for the logit link of weightit() only (these weights: \"probit\"); use vcov: \"HC0\""
+      },
+      {
+        "when": "the outcome model has one treatment group only",
+        "message": "group only",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              {
+                "$num": "NaN"
+              },
+              135,
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              },
+              126,
+              {
+                "$num": "NaN"
+              },
+              {
+                "$num": "NaN"
+              },
+              119,
+              {
+                "$num": "NaN"
+              }
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "The treatment groups of the units left after the missing values must be computed.",
+          "provenance": "llm"
+        },
+        "observedMessage": "glmWeightit: the outcome model has units of the treated group only (after those with a missing value or a weight of 0): the groups cannot be compared"
+      },
+      {
+        "when": "options contains a name that is not a known option",
+        "message": "unknown option 'foo' for glmWeightit",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              128,
+              131,
+              135,
+              142,
+              120,
+              126,
+              137,
+              130,
+              119,
+              133
+            ],
+            {
+              "weightit": {
+                "$call": "weightit",
+                "args": [
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  {
+                    "age": [
+                      52,
+                      40,
+                      61,
+                      58,
+                      33,
+                      47,
+                      50,
+                      45,
+                      39,
+                      44
+                    ]
+                  },
+                  {
+                    "estimand": "ATE"
+                  }
+                ]
+              },
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "verified",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-opus-5.6",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "An option name that is not known can be rejected by the form validator before calling the library.",
+          "provenance": "llm"
+        },
+        "observedMessage": "unknown option 'foo' for glmWeightit (known: family, levels, weightit, vcov, confLevel, naAction)"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm-family.noninteger-binomial-counts",
+        "when": "a binomial two-column response has counts that are not whole numbers",
+        "message": "non-integer counts in a binomial glm!",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm-family.noninteger-binomial-successes",
+        "when": "binomial successes weighted by prior weights are not whole numbers",
+        "message": "non-integer #successes in a binomial glm!",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm-family.noninteger-poisson-response",
+        "when": "a poisson response contains non-integer values with positive weight",
+        "message": "non-integer x = {value}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm.no-informative-observations",
+        "when": "no observations with positive weight and nonzero mean derivative remain at an IRLS iteration",
+        "message": "no observations informative at iteration {iteration}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm.nonfinite-coefficients-iteration",
+        "when": "the IRLS coefficients become non-finite at an iteration",
+        "message": "non-finite coefficients at iteration {iteration}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm-fit.non-convergence",
+        "when": "the iteratively reweighted least squares fit does not converge",
+        "message": "glm.fit: algorithm did not converge",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm-fit.probabilities-boundary",
+        "when": "a binomial fit has fitted probabilities numerically at 0 or 1",
+        "message": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm-fit.rates-zero",
+        "when": "a poisson fit has a fitted mean numerically zero (below 10 times machine epsilon)",
+        "message": "glm.fit: fitted rates numerically 0 occurred",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.boundary-stop",
+        "when": "the IRLS iteration stops because the step left the admissible parameter boundary",
+        "message": "glm.fit: algorithm stopped at boundary value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-inner-loop-3",
+        "when": "step halving fails to reduce the deviance below the previous iterate's deviance",
+        "message": "inner loop 3; cannot correct step size",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-step-divergence",
+        "when": "the deviance at a trial coefficient vector is not finite, forcing step halving",
+        "message": "step size truncated due to divergence",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-step-increasing-deviance",
+        "when": "the deviance rises from the previous iteration without a rank drop, forcing step halving",
+        "message": "step size truncated due to increasing deviance",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-step-out-of-bounds",
+        "when": "fitted linear predictor or mean values fall outside their admissible range, forcing step halving",
+        "message": "step size truncated: out of bounds",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.null-deviance-nonconvergence",
+        "when": "the null-model refit with an offset fails to converge within the iteration limit",
+        "message": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.separation-at-convergence",
+        "when": "the linear predictor still moves substantially at convergence, suggesting separated data",
+        "message": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    }
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "x",
+        "widget": "array-input",
+        "order": 1,
+        "label": "Treatment and covariates",
+        "help": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor).",
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "y",
+        "widget": "array-input",
+        "order": 2,
+        "label": "Response",
+        "help": "The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels).",
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "options.weightit",
+        "widget": "group",
+        "order": 3,
+        "label": "Weighting result",
+        "help": "The result of `weightit()` for the same units, in the same order as the rows of `x`.",
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "options.family",
+        "widget": "select",
+        "order": 4,
+        "label": "Family",
+        "help": "The family with its default link (default `\"gaussian\"`): `\"gaussian\"` (identity: differences of means),\n`\"binomial\"` (logit: log odds ratios) or `\"quasipoisson\"` (log: log ratios of means or risks).",
+        "choices": [
+          {
+            "value": "gaussian",
+            "help": "Difference of means, identity link (default)",
+            "provenance": {
+              "help": "llm"
+            }
+          },
+          {
+            "value": "binomial",
+            "help": "Odds ratio, logit link",
+            "provenance": {
+              "help": "llm"
+            }
+          },
+          {
+            "value": "quasipoisson",
+            "help": "Ratio of means or risks, log link",
+            "provenance": {
+              "help": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "options.vcov",
+        "widget": "select",
+        "order": 5,
+        "label": "Variance",
+        "help": "The variance (R's `vcov`): `\"asympt\"` (default) takes the estimation of the weights into account, `\"HC0\"` takes\nthem as fixed. `\"asympt\"` is an error for trimmed weights and those it is not available for (R's default changes to\n`\"HC0\"` there).",
+        "choices": [
+          {
+            "value": "asympt",
+            "help": "The estimation of the weights is taken into account (default)",
+            "provenance": {
+              "help": "llm"
+            }
+          },
+          {
+            "value": "HC0",
+            "help": "The weights are taken as fixed",
+            "provenance": {
+              "help": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "options.confLevel",
+        "widget": "number-input",
+        "order": 6,
+        "label": "Confidence level",
+        "help": "Confidence level of `lower` and `upper` (default 0.95).",
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "options.naAction",
+        "widget": "select",
+        "order": 7,
+        "label": "Missing-value action",
+        "help": "Units with a missing value in the outcome model: `\"omit\"` (default) leaves them out of that model, their part in the\nestimation of the weights being kept in the variance; `\"fail\"` is an error (as R, whatever its `na.action`).",
+        "choices": [
+          {
+            "value": "omit",
+            "help": "Leave the unit out of the outcome model (default)",
+            "provenance": {
+              "help": "llm"
+            }
+          },
+          {
+            "value": "fail",
+            "help": "Stop with an error",
+            "provenance": {
+              "help": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      },
+      {
+        "argument": "options.levels",
+        "widget": "record-input",
+        "order": 8,
+        "label": "Response levels",
+        "help": "The values of a binomial response in order, `{ y: [<failure value>, <success value>] }`, as {@link glm}'s.",
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-opus-5.6"
+      }
+    ],
+    "llmModel": "anthropic/claude-opus-5.6",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "glmWeightit",
+      "source": "src/causal/weightitModels.ts",
+      "subpaths": [
+        "./causal"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Causal inference"
+      ],
+      "examples": [
+        "```ts\nconst tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0];\nconst age = [52, 40, 61, 58, 33, 47, 50, 45, 39, 44];\nconst y = [1, 0, 1, 1, 0, 0, 1, 0, 0, 1];\nconst w = weightit(tr, { age }, { estimand: \"ATT\" });\nconst fit = glmWeightit(tr, y, { weightit: w, family: \"binomial\" });\nMath.exp(fit.coefficients[1]); // 0.4182164565572787 (the weighted odds ratio)\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/levels146Same.test.ts",
+      "test/weightitModels.test.ts"
+    ],
+    "fixtures": [
+      "test/fixtures/weightitModels.json"
+    ],
+    "oracle": [],
+    "comparisons": [
+      {
+        "test": "test/weightitModels.test.ts",
+        "fixture": "test/fixtures/weightitModels.json"
+      }
+    ],
+    "provenance": {
+      "comparisons": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

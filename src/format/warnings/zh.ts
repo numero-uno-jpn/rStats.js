@@ -102,6 +102,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "models.clm.class-se-interval-disabled": "type = 'class' 时已将 se.fit 和 interval 设为 FALSE",
   "models.clm.rank-deficient-prediction": "来自列秩亏拟合的预测可能具有误导性",
   "models.coxph.cluster-ignored-robust-false": "已指定 cluster，但 robust=FALSE，因此忽略 cluster",
+  "models.coxph.no-events": "未观察到任何事件，因此无法估计系数。",
   "models.survival.iteration-nonconvergence": "已达到最大迭代次数，但未能收敛",
   "models.coxph.infinite-coefficients": "一个或多个系数可能为无穷大",
   "models.meta-analysis.variance-ni-small": "当 ni <= 3 时，无法估计抽样方差。",

@@ -59,6 +59,25 @@ export interface WeightitOptions {
   stabilize?: boolean;
 }
 
+/**
+ * What the weights of {@link weightit} were estimated from, for the variances that take their estimation into account
+ * ({@link lmWeightit}, {@link glmWeightit}, {@link coxphWeightit}). The weights are functions of the linear predictors
+ * `design` times a vector of coefficients: one vector for `glm` and `cbps` (`score`), one per weighted group for `ipt`
+ * and `ebal` (`control` and `treated`; null for a group whose weights are 1).
+ * @category Causal inference
+ */
+export interface WeightitEstimation {
+  /** One row per unit: 1, then the covariate columns that are not aliased, each shifted and rescaled (the columns the
+   * model was fitted on, not those of the data; the weights do not depend on that). */
+  design: number[][];
+  /** The coefficients of the propensity score model (`glm`, `cbps`), null for `ipt` and `ebal`. */
+  score: number[] | null;
+  /** The coefficients of the tilting of the controls (`ipt`, `ebal`), or null. */
+  control: number[] | null;
+  /** The coefficients of the tilting of the treated (`ipt`, `ebal`), or null. */
+  treated: number[] | null;
+}
+
 /** Result of {@link weightit}.
  * @category Causal inference
  */
@@ -85,6 +104,9 @@ export interface WeightitResult extends DataUsageResult {
   columnNames: string[];
   /** Whether the estimation converged (the glm, or the solution of the balance conditions). */
   converged: boolean;
+  /** The model of the weights, for the variances that take their estimation into account (R's attribute `Mparts`);
+   * null after {@link trimWeights}, whose weights are no longer those of the model. */
+  estimation?: WeightitEstimation | null;
   /** R's warnings, each once. */
   warnings: string[];
 }
@@ -190,9 +212,9 @@ function design(z: number[][], n: number): number[][] {
 
 /**
  * Exponential tilting: beta with sum over `rows` of exp(x_i beta) x_i = target (x with its intercept), the minimum of the
- * convex sum exp(x_i beta) - target' beta. Returns the linear predictor of every unit, and whether it converged.
+ * convex sum exp(x_i beta) - target' beta. Returns beta, the linear predictor of every unit, and whether it converged.
  */
-function tilt(X: number[][], rows: readonly number[], target: number[]): { eta: number[]; converged: boolean } {
+function tilt(X: number[][], rows: readonly number[], target: number[]): { eta: number[]; beta: number[]; converged: boolean } {
   const p = target.length;
   const beta = new Array<number>(p).fill(0);
   beta[0] = Math.log(target[0]! / rows.length);
@@ -227,7 +249,7 @@ function tilt(X: number[][], rows: readonly number[], target: number[]): { eta: 
     beta.splice(0, p, ...next); f = fn;
     if (!moved) { converged = gmax <= 1e-9 * Math.max(1, Math.abs(target[0]!)); break; }
   }
-  return { eta: X.map((x) => x.reduce((a, v, j) => a + v * beta[j]!, 0)), converged };
+  return { eta: X.map((x) => x.reduce((a, v, j) => a + v * beta[j]!, 0)), beta, converged };
 }
 
 interface LinkFns { p: (eta: number) => number; q: (eta: number) => number; d: (eta: number) => number }
@@ -242,7 +264,7 @@ const LINKS: Record<"logit" | "probit" | "cauchit" | "cloglog", LinkFns> = {
 
 /** The just-identified CBPS: beta with sum c_i x_i = 0, c_i the treated weight or minus the control weight */
 function cbps(X: number[][], tr: number[], estimand: WeightitEstimand, link: LinkFns, start: number[]):
-  { eta: number[]; converged: boolean } {
+  { eta: number[]; beta: number[]; converged: boolean } {
   const n = tr.length, p = start.length;
   let beta = start.slice();
   const parts = (b: number[]): { g: number[]; J: number[][] | null } => {
@@ -273,7 +295,7 @@ function cbps(X: number[][], tr: number[], estimand: WeightitEstimand, link: Lin
     if (!(fn < f)) { converged = maxOf(g.map(Math.abs)) <= 1e-8 * n; break; }
     beta = next; g = pn.g; J = pn.J; f = fn;
   }
-  return { eta: X.map((x) => x.reduce((a, v, j) => a + v * beta[j]!, 0)), converged };
+  return { eta: X.map((x) => x.reduce((a, v, j) => a + v * beta[j]!, 0)), beta, converged };
 }
 
 /** Weights of the estimand from the propensity score p (q = 1 - p, computed apart for accuracy) */
@@ -364,10 +386,13 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
   const all = t.map((_, i) => i);
   const focal = estimand === "ATT" ? 1 : estimand === "ATC" ? 0 : null;
   let ps: number[] | null = null, weights: number[], converged = true;
+  let estimation: WeightitEstimation;
 
   if (method === "glm") {
-    const fit = unreported(() => glm(design(columns, n).map((r) => r.slice(1)), t, { family: "binomial", link: link! }));
+    const X = design(columns, n);
+    const fit = unreported(() => glm(X.map((r) => r.slice(1)), t, { family: "binomial", link: link! }));
     converged = fit.converged;
+    estimation = { design: X, score: fit.coefficients.slice(), control: null, treated: null };
     // R's glm keeps the scores within [eps, 1 - eps] (logit: eps beyond |eta| = 30); rStats.js's glm gives the exact
     // values there, so they are bounded here as R's, and the weights follow from them
     ps = fit.fittedValues.map((p, i) => (link === "logit" && Math.abs(fit.linearPredictors[i]!) > 30
@@ -387,6 +412,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
     const fn = LINKS[link as "logit" | "probit" | "cauchit" | "cloglog"];
     const r = cbps(X, t, estimand, fn, start);
     converged = r.converged;
+    estimation = { design: X, score: r.beta, control: null, treated: null };
     // R keeps the scores within [eps, 1 - eps] (a score of 1e-19 is reported as 2.2e-16) and weighs by them
     const bounded = (x: number): number => Math.min(Math.max(x, EPS), 1 - EPS);
     ps = r.eta.map((e) => bounded(fn.p(e)));
@@ -402,6 +428,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
       : { C: sums(treated), T: sums(control) };
     const C = need.C ? tilt(X, control, target.C) : null, T = need.T ? tilt(X, treated, target.T) : null;
     converged = (C?.converged ?? true) && (T?.converged ?? true);
+    estimation = { design: X, score: null, control: C?.beta ?? null, treated: T?.beta ?? null };
     if (method === "ebal") {
       weights = t.map((v, i) => (v ? (T ? Math.exp(T.eta[i]!) : 1) : (C ? Math.exp(C.eta[i]!) : 1)));
     } else {
@@ -425,7 +452,7 @@ export function weightit(tr: readonly (number | string | boolean | null)[], cova
   }
   return reported("weightit", attachUsage({
     weights, ps, treat: t, estimand, method, link, stabilized: stabilize && method === "glm", focal, columnNames: names,
-    converged, warnings,
+    converged, estimation, warnings,
   }, tr.length));
 }
 
@@ -540,7 +567,8 @@ export function trimWeights(w: WeightitResult | readonly number[], options: Trim
   }
   const out = trimmed(fit.weights, rows, at, lower);
   if (out === null) return reported("trimWeights", { ...fit, weights: fit.weights.slice(), warnings: [tooMany(rows.length)] });
-  return { ...fit, weights: out, warnings: fit.warnings.slice() };
+  // (the trimmed weights are not those of the model any more: no variance can take their estimation into account)
+  return { ...fit, weights: out, estimation: null, warnings: fit.warnings.slice() };
 }
 
 /** One group's part of {@link weightSummary}.
