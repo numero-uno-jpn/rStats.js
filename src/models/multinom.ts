@@ -216,6 +216,46 @@ function spdInverse(A: number[][]): number[][] | null {
   return V;
 }
 
+/** The smallest pivot of the Cholesky factor of A against A's diagonal: about 1 over the digits lost; 0 where it fails */
+function smallestPivot(A: number[][]): number {
+  const n = A.length;
+  const L = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  let least = 1;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j <= i; j++) {
+      let s = A[i]![j]!;
+      for (let k = 0; k < j; k++) s -= L[i]![k]! * L[j]![k]!;
+      if (i !== j) { L[i]![j] = s / L[j]![j]!; continue; }
+      if (!(s > 0)) return 0;
+      least = Math.min(least, s / A[i]![i]!);
+      L[i]![i] = Math.sqrt(s);
+    }
+  }
+  return least;
+}
+
+/** The upper triangular C for which the columns of x C are orthonormal under the row weights w; null where they are not
+ * independent (Gram-Schmidt, twice) */
+function orthogonalising(x: readonly (readonly number[])[], w: readonly number[]): number[][] | null {
+  const q = x[0]!.length, root = w.map(Math.sqrt);
+  const cols: number[][] = [], C = Array.from({ length: q }, () => new Array<number>(q).fill(0));
+  for (let j = 0; j < q; j++) {
+    const v = x.map((row, i) => row[j]! * root[i]!);
+    const c = new Array<number>(q).fill(0);
+    c[j] = 1;
+    for (let pass = 0; pass < 2; pass++) cols.forEach((e, k) => {
+      const d = e.reduce((a, u, i) => a + u * v[i]!, 0);
+      e.forEach((u, i) => { v[i]! -= d * u; });
+      for (let i = 0; i <= k; i++) c[i]! -= d * C[i]![k]!;
+    });
+    const norm = norm2(v);
+    if (!(norm > 0) || !Number.isFinite(norm)) return null;
+    cols.push(v.map((u) => u / norm));
+    for (let i = 0; i <= j; i++) C[i]![j] = c[i]! / norm;
+  }
+  return C;
+}
+
 /** The Euclidean length of a column, without overflow. A loop: spreading a long column overflows the call stack */
 function norm2(v: readonly number[]): number {
   let h = 0;
@@ -364,32 +404,71 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
   const tol = 1e-10 * totalWeight;
   let cur = evaluate(xs, y, weights, K, b, pen);
   let converged = false, iter = 0;
-  for (; iter < maxit; iter++) {
-    if (maxOf(cur.g.map(Math.abs)) <= tol) { converged = true; break; }
-    const Hi = spdInverse(cur.Hp);
-    if (Hi === null) break;
-    const step = Hi.map((row) => -row.reduce((a, v, r) => a + v * cur.g[r]!, 0));
-    // the decrease near the maximum falls below the rounding of the objective: a rise within it is accepted
-    const slack = 1e-12 * Math.abs(cur.f);
-    let t = 1, next = b.map((v, r) => v + step[r]!), nxt = evaluate(xs, y, weights, K, next, pen);
-    while (!(nxt.f <= cur.f + slack) && t > 1e-10) { t /= 2; next = b.map((v, r) => v + t * step[r]!); nxt = evaluate(xs, y, weights, K, next, pen); }
-    if (!(nxt.f <= cur.f + slack)) break;
-    const moved = step.some((v, r) => Math.abs(t * v) > 1e-15 * Math.max(1, Math.abs(b[r]!)));
-    b = next; cur = nxt;
-    if (!moved) { converged = maxOf(cur.g.map(Math.abs)) <= 1e-7 * totalWeight; iter++; break; }
-  }
+  const newton = (design: number[][], penalty: number[][]): void => {
+    for (; iter < maxit; iter++) {
+      if (maxOf(cur.g.map(Math.abs)) <= tol) { converged = true; break; }
+      const Hi = spdInverse(cur.Hp);
+      if (Hi === null) break;
+      const step = Hi.map((row) => -row.reduce((a, v, r) => a + v * cur.g[r]!, 0));
+      // the decrease near the maximum falls below the rounding of the objective: a rise within it is accepted
+      const slack = 1e-12 * Math.abs(cur.f);
+      let t = 1, next = b.map((v, r) => v + step[r]!), nxt = evaluate(design, y, weights, K, next, penalty);
+      while (!(nxt.f <= cur.f + slack) && t > 1e-10) { t /= 2; next = b.map((v, r) => v + t * step[r]!); nxt = evaluate(design, y, weights, K, next, penalty); }
+      if (!(nxt.f <= cur.f + slack)) break;
+      const moved = step.some((v, r) => Math.abs(t * v) > 1e-15 * Math.max(1, Math.abs(b[r]!)));
+      b = next; cur = nxt;
+      if (!moved) { converged = maxOf(cur.g.map(Math.abs)) <= 1e-7 * totalWeight; iter++; break; }
+    }
+  };
+  newton(xs, pen);
   // separated data: the likelihood rises towards a limit as some coefficients grow without bound, and the fitted
   // probabilities reach 0 or 1 numerically (glm's test); the maximum does not exist
-  const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
-  const growing = (): boolean => {
+  const growing = (design: number[][]): boolean => {
     // (a probability that small can also be that of an outlying row at a maximum that exists. There one more Newton step
     // is rounding; on separated data every step moves a linear predictor by about 1)
     const Hi = spdInverse(cur.Hp);
     if (Hi === null) return true;
     const step = Hi.map((row) => -row.reduce((acc, v, r) => acc + v * cur.g[r]!, 0));
-    return xs.some((row) => Array.from({ length: K - 1 }, (_, k) => row.reduce((acc, v, j) => acc + v * step[k * q + j]!, 0)).some((v) => !(Math.abs(v) < 0.1)));
+    return design.some((row) => Array.from({ length: K - 1 }, (_, k) => row.reduce((acc, v, j) => acc + v * step[k * q + j]!, 0)).some((v) => !(Math.abs(v) < 0.1)));
   };
-  if (converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON)) && growing()) {
+  // Columns that are nearly collinear in the rows that carry information (x and x^2 with one far outlier, whose fitted
+  // probability is 1): the Hessian loses the digits of the step and of the variance, and the steps could stop before the
+  // maximum. The steps then go on with columns orthogonal in those rows, z = x C. Kept only where they reach a maximum
+  let refined: { C: number[][]; V: number[][] } | undefined;
+  if (smallestPivot(cur.Hp) < 1e-6) {
+    const before = { b, cur, converged, iter };
+    for (let round = 0; round < 3; round++) {
+      const p1 = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
+      const C = orthogonalising(xs, p1.map((r, i) => weights[i]! * r.reduce((a, v) => a + v * (1 - v), 0)));
+      if (C === null) { converged = false; break; }
+      const z = xs.map((row) => C.map((_, c) => row.reduce((a, v, j) => a + v * C[j]![c]!, 0)));
+      const penZ = decay === 0 ? pen : C.map((_, a) => C.map((__, c) => {
+        let s = 0;
+        for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) s += C[i]![a]! * pen[i]![j]! * C[j]![c]!;
+        return s;
+      }));
+      // b = C bz for each category (C is upper triangular)
+      const bz = b.slice();
+      for (let k = 0; k < K - 1; k++) for (let i = q - 1; i >= 0; i--) {
+        let s = b[k * q + i]!;
+        for (let j = i + 1; j < q; j++) s -= C[i]![j]! * bz[k * q + j]!;
+        bz[k * q + i] = s / C[i]![i]!;
+      }
+      b = bz; cur = evaluate(z, y, weights, K, b, penZ); converged = false; iter = Math.min(iter, maxit - 1);
+      newton(z, penZ);
+      const V = spdInverse(cur.H), again = smallestPivot(cur.Hp) < 1e-6;
+      const ok = converged && V !== null && !growing(z);
+      b = b.map((_, r) => { const k = Math.floor(r / q), i = r % q; return C[i]!.reduce((a, v, j) => a + v * b[k * q + j]!, 0); });
+      cur = evaluate(xs, y, weights, K, b, pen);
+      converged = ok;
+      if (!ok) { if (again) continue; break; }
+      refined = { C, V };
+      if (!again) break;
+    }
+    if (!converged || refined === undefined) { ({ b, cur, converged, iter } = before); refined = undefined; }
+  }
+  const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
+  if (refined === undefined && converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON)) && growing(xs)) {
     converged = false;
     warnings.push("fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)");
   } else if (!converged) warnings.push("the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)");
@@ -407,14 +486,16 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
   const full = (k: number, j: number): number => k * p + j;
   const hessian = Array.from({ length: P }, () => new Array<number>(P).fill(NaN));
   const vcov = Array.from({ length: P }, () => new Array<number>(P).fill(NaN));
-  const Vs = spdInverse(cur.H);
+  // (V from the orthogonal columns: M C is formed first, whose cancellation costs no digits of the variance)
+  const Vs = refined?.V ?? spdInverse(cur.H);
+  const Mv = refined === undefined ? M : M.map((row) => row.map((_, c) => row.reduce((a, m, i) => a + m * refined.C[i]![c]!, 0)));
   for (let k = 0; k < K - 1; k++) for (let l = 0; l < K - 1; l++) {
     for (let a = 0; a < q; a++) for (let c = 0; c < q; c++) {
       let h = 0, v = 0;
       for (let u = 0; u < q; u++) for (let w2 = 0; w2 < q; w2++) {
         const hu = cur.H[k * q + u]![l * q + w2]!;
         if (Minv[u]![a] !== 0 && Minv[w2]![c] !== 0) h += Minv[u]![a]! * hu * Minv[w2]![c]!;
-        if (Vs !== null && M[a]![u] !== 0 && M[c]![w2] !== 0) v += M[a]![u]! * Vs[k * q + u]![l * q + w2]! * M[c]![w2]!;
+        if (Vs !== null && Mv[a]![u] !== 0 && Mv[c]![w2] !== 0) v += Mv[a]![u]! * Vs[k * q + u]![l * q + w2]! * Mv[c]![w2]!;
       }
       hessian[full(k, kept[a]!)]![full(l, kept[c]!)] = h;
       vcov[full(k, kept[a]!)]![full(l, kept[c]!)] = Vs === null ? NaN : v;
@@ -423,7 +504,8 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
   const se = coefficients.map((row, k) => row.map((_, j) => {
     const a = kept.indexOf(j);
     if (a < 0 || Vs === null) return NaN;
-    const vs = Vs[k * q + a]![k * q + a]!;
+    const vs = refined === undefined ? Vs[k * q + a]![k * q + a]!
+      : refined.C[a]!.reduce((s, u, i) => s + refined.C[a]!.reduce((t, w, l) => t + u * Vs[k * q + i]![k * q + l]! * w, 0), 0);
     return j === intercept ? Math.sqrt(vcov[full(k, j)]![full(k, j)]!) : ldexp(Math.sqrt(vs), -exps[j]!);
   }));
   const value = cur.f;
