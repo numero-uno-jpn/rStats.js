@@ -362,8 +362,13 @@ export function scaledSplit(s: Split | undefined, v: ArrayLike<number>): Split {
   const n = v.length;
   const h = new Float64Array(n);
   const l = new Float64Array(n);
+  if (s === undefined) {
+    // (the product with 1 is the value, -0 as 0 with a sum behind it)
+    for (let k = 0; k < n; k++) h[k] = on ? v[k]! + 0 : v[k]!;
+    return { h, l };
+  }
   for (let k = 0; k < n; k++) {
-    mulNum(s === undefined ? 1 : s.h[k]!, s === undefined ? 0 : s.l[k]!, v[k]!, on);
+    mulNum(s.h[k]!, s.l[k]!, v[k]!, on);
     h[k] = H;
     l[k] = L;
   }
@@ -374,8 +379,38 @@ export function scaledSplit(s: Split | undefined, v: ArrayLike<number>): Split {
 export function addColumn(f: Split, c: DD, x: readonly (readonly number[])[], j: number): void {
   const on = isDoubleDouble();
   const [c0, c1] = c;
+  const tc = SPLITTER * c0;
+  const ch = tc - (tc - c0);
+  const cl = c0 - ch;
   const { h, l } = f;
   for (let i = 0; i < h.length; i++) {
+    // mulNum and add written out for the finite steps
+    const b = x[i]![j]!;
+    const p = c0 * b;
+    const tb = SPLITTER * b;
+    const bh = tb - (tb - b);
+    const bl = b - bh;
+    const e0 = ch * bh - p + ch * bl + cl * bh + cl * bl;
+    const h0 = h[i]!;
+    const l0 = l[i]!;
+    const q = e0 + c1 * b;
+    const mh = p + q;
+    const ml = q - (mh - p);
+    const s1 = h0 + mh;
+    const bb = s1 - h0;
+    const e = h0 - (s1 - bb) + (mh - bb);
+    const t = l0 + ml;
+    const cc = t - l0;
+    const g = l0 - (t - cc) + (ml - cc);
+    const u = e + t;
+    const v = s1 + u;
+    const r = u - (v - s1) + g;
+    const hi = v + r;
+    if (on && Number.isFinite(e0) && Number.isFinite(s1)) {
+      h[i] = hi;
+      l[i] = r - (hi - v);
+      continue;
+    }
     mulNum(c0, c1, x[i]![j]!, on);
     add(h[i]!, l[i]!, H, L, on);
     h[i] = H;
@@ -390,6 +425,31 @@ export function weightedMean(f: Split, rows: readonly number[], w: readonly numb
   let w1 = 0;
   let s0 = 0;
   let s1 = 0;
+  if (on && w === undefined) {
+    // (the product with 1 leaves the pair renormalized)
+    let t0 = 0;
+    let t1 = 0;
+    for (let k = 0; k < rows.length; k++) {
+      const i = rows[k]!;
+      const f0 = f.h[i]!;
+      const f1 = f.l[i]!;
+      const mh = f0 + f1;
+      const ml = f1 - (mh - f0);
+      const s1 = t0 + mh;
+      const bb = s1 - t0;
+      const e = t0 - (s1 - bb) + (mh - bb);
+      const t = t1 + ml;
+      const cc = t - t1;
+      const g = t1 - (t - cc) + (ml - cc);
+      const u = e + t;
+      const v = s1 + u;
+      const r = u - (v - s1) + g;
+      t0 = v + r;
+      t1 = r - (t0 - v);
+    }
+    // (a sum that is not finite is taken by the loop below, as add does)
+    if (Number.isFinite(t0) && Number.isFinite(t1)) return ddDiv([t0, t1], [rows.length, 0]);
+  }
   for (let k = 0; k < rows.length; k++) {
     const i = rows[k]!;
     const wk = w === undefined ? 1 : w[k]!;
@@ -409,6 +469,35 @@ export function weightedSquares(f: Split, center: DD, rows: readonly number[], w
   const on = isDoubleDouble();
   let s0 = 0;
   let s1 = 0;
+  if (on && w === undefined) {
+    const n = rows.length;
+    const d: Split = { h: new Float64Array(n), l: new Float64Array(n) };
+    let finite = true;
+    const c0 = -center[0];
+    const c1 = -center[1];
+    for (let k = 0; k < n; k++) {
+      const i = rows[k]!;
+      const f0 = f.h[i]!;
+      const f1 = f.l[i]!;
+      const s1 = f0 + c0;
+      const bb = s1 - f0;
+      const e = f0 - (s1 - bb) + (c0 - bb);
+      const t = f1 + c1;
+      const cc = t - f1;
+      const g = f1 - (t - cc) + (c1 - cc);
+      const u = e + t;
+      const v = s1 + u;
+      const r = u - (v - s1) + g;
+      const hi = v + r;
+      d.h[k] = hi;
+      d.l[k] = r - (hi - v);
+      if (!Number.isFinite(d.l[k]!)) finite = false;
+    }
+    if (finite) {
+      const sum = dot(d.h, d.l, d.h, d.l, 0, n);
+      if (Number.isFinite(sum[0])) return sum;
+    }
+  }
   for (let k = 0; k < rows.length; k++) {
     const i = rows[k]!;
     add(f.h[i]!, f.l[i]!, -center[0], -center[1], on);
@@ -435,6 +524,7 @@ export function residualsOf(y: readonly number[], f: Split): number[] {
 /** {@link ddSumSquares} of values held as high and low parts */
 export function sumSquaresSplit({ h, l }: Split, from = 0): DD {
   const on = isDoubleDouble();
+  if (on) return dot(h, l, h, l, from, h.length);
   let s0 = 0;
   let s1 = 0;
   for (let i = from; i < h.length; i++) {

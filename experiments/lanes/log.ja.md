@@ -15,6 +15,13 @@
 - 先方の試験では、正しい共分散が 0 のとき 1e-33 ほどの端数が変わる。
 - `test/lanes.test.ts`: 正確な整数の和と比べ、`lost` の上限が成り立つこと。
 
+## `wilcoxTest`・`rank`・`lm`
+
+- 並べ替え (`src/internal/sortNumbers.ts`、512 個以上): 値の範囲を等分した入れ物に分け、入れ物の中だけを並べ替える。順位も入れ物の中だけを探す。最初の版は、値の範囲だけで分けたので、対数正規や外れ値のあるデータで 3〜4 割遅くなった。混み具合を数え、混むときは double の上位 32 ビット (指数と上の桁) で分け、それも混むときは元の方法に戻す。外れ値とコーシー分布で残る遅れは約 1 割。
+- `sort-same.mjs`: 13 種類のデータ 約 1.9 万組で、`rank`・`quantile`・`median`・`wilcoxTest` はすべて同じ。
+- `lm`: 足し算の順序は変えず、関数呼び出しと使わない写しを減らした (`ddLeastSquares.ts`・`lm.ts`・`fitUsage`)。4 分割は使っていない (下位の桁が変わり、係数や効果の最後の桁に出うるため)。
+- `lm-same.mjs`: 重み・欠損・因子・offset・極端な単位を含む 約 3.1 万組で、`lm` (式と行列)・`anova`・`aov` の結果全体がビットまで同じ。
+
 ## 速さ
 
 `times.txt` (Mac mini、Apple Silicon、Node 24.19.0、最短の時間 ms)。SciPy 1.18.1・NumPy 2.5.5 は `scipy_times.py`、numpy の配列を渡した時間。

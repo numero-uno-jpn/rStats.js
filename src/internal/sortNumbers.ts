@@ -6,12 +6,104 @@
 /** Below this length the comparison sort is as fast or faster (they cross between 10 and 30 values) */
 const SHORT = 64;
 
+/** From this length on the values are sorted by buckets */
+const BUCKETS = 512;
+/** Where a value shares its bucket with more than this many on average, the sort of the typed array is as fast */
+const CROWDED = 24;
+
+const wide = new Float64Array(1);
+const words = new Uint32Array(wide.buffer);
+/** The word of a double that holds the sign and the exponent */
+const TOP = (wide[0] = 1, words[1] !== 0 ? 1 : 0);
+
+/** The values of x (not NaN) by buckets in the order of the values: bucket[i] that of x[i], the bucket b from start[b] on */
+interface Buckets {
+  bucket: Int32Array;
+  start: Int32Array;
+}
+
+/**
+ * Buckets with two values on average: equal parts of the range of x, or of its exponents and leading digits where the
+ * values are crowded in that range (skewed data, an outlier). Every step keeps the order (v <= w gives bucket(v) <=
+ * bucket(w)), so that sorting within the buckets sorts x. undefined where both are crowded (many ties, too), on short
+ * data, and for -0 (a typed array's sort puts it before 0) or NaN
+ */
+function bucketsOf(x: ArrayLike<number>): Buckets | undefined {
+  const n = x.length;
+  if (n < BUCKETS) return undefined;
+  let low = Infinity;
+  let high = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const v = x[i]!;
+    if (v !== v || (v === 0 && 1 / v < 0)) return undefined;
+    if (v < low) low = v;
+    if (v > high) high = v;
+  }
+  const parts = n >>> 1;
+  const bucket = new Int32Array(n);
+  /** The start of every bucket, or undefined where they are crowded */
+  const counted = (): Int32Array | undefined => {
+    const start = new Int32Array(parts + 1);
+    for (let i = 0; i < n; i++) start[bucket[i]! + 1]!++;
+    let shared = 0;
+    for (let b = 1; b <= parts; b++) shared += start[b]! * start[b]!;
+    if (shared > CROWDED * n) return undefined;
+    for (let b = 0; b < parts; b++) start[b + 1]! += start[b]!;
+    return start;
+  };
+  const scale = (parts - 1) / (high - low);
+  if (scale > 0 && scale < Infinity) {
+    for (let i = 0; i < n; i++) bucket[i] = (x[i]! - low) * scale;
+    const start = counted();
+    if (start !== undefined) return { bucket, start };
+  }
+  // the leading 32 bits of a double as an integer in the order of the values
+  const key = (v: number): number => {
+    wide[0] = v;
+    const w = words[TOP]!;
+    return v < 0 ? 0x7fffffff - (w & 0x7fffffff) : w + 0x80000000;
+  };
+  const lowKey = key(low);
+  const keyScale = (parts - 1) / (key(high) - lowKey);
+  if (!(keyScale < Infinity)) return undefined;
+  for (let i = 0; i < n; i++) bucket[i] = (key(x[i]!) - lowKey) * keyScale;
+  const start = counted();
+  return start && { bucket, start };
+}
+
+/** The values of x (numbers) in ascending order, as Float64Array.from(x).sort() */
+function sortedCopy(x: ArrayLike<number>, buckets = bucketsOf(x)): Float64Array {
+  if (buckets === undefined) return Float64Array.from(x).sort();
+  const { bucket, start } = buckets;
+  const next = start.slice();
+  const s = new Float64Array(x.length);
+  for (let i = 0; i < x.length; i++) s[next[bucket[i]!]!++] = x[i]!;
+  for (let b = 0; b + 1 < start.length; b++) {
+    const from = start[b]!;
+    const to = start[b + 1]!;
+    if (to - from > 40) {
+      s.subarray(from, to).sort();
+      continue;
+    }
+    for (let i = from + 1; i < to; i++) {
+      const v = s[i]!;
+      let j = i - 1;
+      while (j >= from && s[j]! > v) {
+        s[j + 1] = s[j]!;
+        j--;
+      }
+      s[j + 1] = v;
+    }
+  }
+  return s;
+}
+
 /** The values of x in ascending order, a new array: the same values in the same places as [...x].sort((a, b) => a - b) */
 export function sortNumbers(x: readonly number[]): number[] {
   const byComparison = (): number[] => [...x].sort((a, b) => a - b);
   if (x.length < SHORT) return byComparison();
   for (const v of x) if (typeof v !== "number" || v !== v || Object.is(v, -0)) return byComparison();
-  return Array.from(Float64Array.from(x).sort());
+  return Array.from(sortedCopy(x));
 }
 
 /**
@@ -78,11 +170,14 @@ export interface Runs {
   value: Float64Array;
   first: Int32Array;
   last: Int32Array;
+  /** The buckets of the values of `of`, for their ranks */
+  sorted?: { of: readonly number[]; buckets: Buckets };
 }
 
 /** The runs of x (no NaN; -0 and 0 are equal) */
 export function runsOf(x: readonly number[]): Runs {
-  const s = Float64Array.from(x).sort();
+  const buckets = bucketsOf(x);
+  const s = sortedCopy(x, buckets);
   const n = s.length;
   const value = new Float64Array(n);
   const first = new Int32Array(n);
@@ -96,7 +191,7 @@ export function runsOf(x: readonly number[]): Runs {
     last[count++] = j;
     i = j + 1;
   }
-  return { count, value, first, last };
+  return { count, value, first, last, ...(buckets && { sorted: { of: x, buckets } }) };
 }
 
 /** The rank of every value of x from its runs: rankOf(first, last) of the run of the value */
@@ -105,6 +200,28 @@ export function ranksFromRuns(x: readonly number[], runs: Runs, rankOf: (first: 
   const r = new Float64Array(count);
   for (let u = 0; u < count; u++) r[u] = rankOf(first[u]!, last[u]!);
   const out = new Array<number>(x.length);
+  if (runs.sorted?.of === x) {
+    // the runs of a bucket are few: those from the one that starts with the bucket's first place
+    const { bucket, start } = runs.sorted.buckets;
+    const runAt = new Int32Array(start.length);
+    for (let b = 0, u = 0; b < start.length; b++) {
+      while (u < count && first[u]! < start[b]!) u++;
+      runAt[b] = u;
+    }
+    for (let i = 0; i < x.length; i++) {
+      const v = x[i]!;
+      const b = bucket[i]!;
+      let lo = runAt[b]!;
+      let hi = runAt[b + 1]! - 1;
+      while (lo < hi) {
+        const m = (lo + hi) >>> 1;
+        if (value[m]! < v) lo = m + 1;
+        else hi = m;
+      }
+      out[i] = r[lo]!;
+    }
+    return out;
+  }
   for (let i = 0; i < x.length; i++) {
     const v = x[i]!;
     let lo = 0;

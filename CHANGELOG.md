@@ -18,6 +18,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ### Changed
 
 - Faster on long vectors, with the same results: `mean`, `variance`, `sd`, `cov`, `cor`, `tTest`, `onewayTest` and the functions that use their sums take a half to a quarter of the time (100,000 values; from 64 values on). The double-double sums run as four partial sums, and the checks of the arguments and of missing values take fewer passes.
+- Faster on long data, with the same results: `wilcoxTest`, `rank` and what ranks or sorts more than 512 values (about 2.5 times, for most distributions), and `lm`, `aov` and the functions that fit with them (about 1.6 times).
 
 ### Fixed
 

@@ -161,7 +161,7 @@ function subFromTerms(m1: number): [number, number] {
 }
 
 /** Whether every value is finite (a plain loop: every() with a callback is slow on long vectors) */
-function allFinite(x: Values): boolean {
+export function allFinite(x: Values): boolean {
   for (let i = 0; i < x.length; i++) if (!Number.isFinite(x[i])) return false;
   return true;
 }
@@ -538,7 +538,7 @@ export function covarianceOf(cx: Center, cy: Center): number {
 }
 
 /** Binary exponent k that brings the largest finite absolute value into [1, 2) (0 when there is none) */
-function unitExponent(groups: readonly (readonly number[])[]): number {
+export function unitExponent(groups: readonly (readonly number[])[]): number {
   let m = 0;
   for (const g of groups) for (let i = 0; i < g.length; i++) {
     const a = Math.abs(g[i]!);
