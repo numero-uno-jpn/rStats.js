@@ -73,3 +73,23 @@ describe("survfit's cluster against survival", () => {
     expect(() => survfit("Surv(months, died) ~ 1", { months, died }, { cluster: "nothing" })).toThrow(/object 'nothing' not found/);
   });
 });
+
+describe("survfit's cluster on right-censored data", () => {
+  // The sums over the clusters are kept up as rows end; with a start of 0 for every row the same curve goes through the
+  // loop over the clusters at every time (delayed entry)
+  let z = 7;
+  const u = () => (z = (z * 48271) % 2147483647) / 2147483647;
+  it.each([[1, 1], [1, 2], [2, 1], [2, 2]] as const)("equals the loop over the clusters, stype %d, ctype %d", (stype, ctype) => {
+    for (const k of [1, 2, 7, 40]) for (const ties of [false, true]) {
+      const time = Array.from({ length: 40 }, () => (ties ? 1 + Math.floor(u() * 8) : 0.1 + u() * 9)), status = time.map(() => +(u() < 0.6));
+      const cluster = time.map(() => Math.floor(u() * k)), weights = time.map(() => 1 + Math.floor(u() * 3)), o = { cluster, weights, stype, ctype, rmean: "common" } as const;
+      const a = survfit(time, status, o), b = survfit(time, status, { ...o, start: time.map(() => 0) });
+      for (const f of ["stdErr", "stdChaz", "seRmean"] as const) a[f].forEach((v, i) => expect(Math.abs(v - b[f][i]!), `${f} ${k}`).toBeLessThan(1e-12));
+    }
+  });
+  it("takes 20,000 rows in 10,000 clusters", () => {
+    const time = Array.from({ length: 20000 }, () => u() * 9), t0 = performance.now();
+    survfit(time, time.map(() => +(u() < 0.6)), { cluster: time.map((_, i) => i >> 1) });
+    expect(performance.now() - t0).toBeLessThan(3000); // (0.1 s; 9 s with the loop)
+  });
+});

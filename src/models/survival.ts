@@ -20,6 +20,7 @@ import { maxOf, midpoint, minOf } from "../internal/extremes.js";
 import { mergeTiedTimes } from "./tiedTimes.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { ldexp, wideSum, wideSumAdd, wideSumValue } from "../internal/summary.js";
+import { type DD, ddAdd, ddMul } from "../special/dd.js";
 import type { DataFrame } from "./modelFrame.js";
 import { survfitGroups } from "./survivalFormula.js";
 import { offsetTerms } from "./offsets.js";
@@ -771,18 +772,46 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
     const accS = robust ? new Float64Array(robustSubjects.length) : undefined;
     let passed = 0, firstOpen = 0, closedS = 0, closedH = 0;
     const commonRisk = startTimes === undefined && unitRows === undefined;
+    // Right-censored rows in clusters: a row at risk has the same terms as every other, so the influence of a cluster is
+    // K + W G, K the weighted sums of its rows that have ended, W the weight of those still at risk and G the common sums.
+    // The sum of the squares over the clusters is sum K^2 + 2 G sum K W + G^2 sum W^2, three sums that change only when a
+    // row ends: O(n + m) in place of a loop over the clusters at every time (seconds for 10,000 clusters). The weights go
+    // in by a power of two, and G by its inverse, as those of openW2 below
+    const inClusters = robust && startTimes === undefined && cluster !== undefined;
     let closePtr = 0, commonH = 0, commonS = 0;
-    const closed = robust && commonRisk ? new Uint8Array(rows.length) : undefined;
+    const closed = robust && (commonRisk || inClusters) ? new Uint8Array(rows.length) : undefined;
     const openW2 = wideSum();
     // (the open rows' squared weights by a power of two, and the common sums by its inverse: the variance does not
     // depend on the weights' scale, but w^2 and the common sums' squares apart over- or underflow for weights near
     // 1e200 or 1e-200; exact)
-    const wTop = robust && commonRisk ? maxOf(rows.map(o=>o.weight).filter(w=>Number.isFinite(w)&&w>0)) : 0;
+    const wTop = robust && (commonRisk || inClusters) ? maxOf(rows.map(o=>o.weight).filter(w=>Number.isFinite(w)&&w>0)) : 0;
     const wShift = wTop > 0 && Number.isFinite(wTop) ? -Math.floor(Math.log2(wTop)) : 0;
     if (robust && commonRisk) for (const o of rows) wideSumAdd(openW2, ldexp(o.weight, wShift)**2, 2*rows.length);
     const closeRow = (r:number, h:number, sS:number): void => {
       const w = rows[r]!.weight;
       closed![r] = 1; closedS += (w*sS)**2; closedH += (w*h)**2; wideSumAdd(openW2, -(ldexp(w, wShift)**2), 2*rows.length);
+    };
+    const units = inClusters ? new Map(Array.from(unitRows!.keys(), (key, u) => [key, u])) : undefined;
+    const unitOf = units === undefined ? [] : rows.map(o => units.get(o.unit)!);
+    const openW = new Float64Array(units?.size ?? 0), openRows = new Int32Array(openW.length), doneH = new Float64Array(openW.length), doneS = new Float64Array(openW.length);
+    // (products and sums in double-double: where the influences nearly cancel, as with all rows in one cluster, the square
+    // root of the rounding of a sum in doubles would be 1e-8)
+    const clusterSums: { ww: DD; hh: DD; hw: DD; ss: DD; sw: DD } = { ww: [0,0], hh: [0,0], hw: [0,0], ss: [0,0], sw: [0,0] };
+    const clusterAdd = (u:number, sign:1|-1): void => {
+      const w = openW[u]!, h = doneH[u]!, sS = doneS[u]!, c = clusterSums;
+      const plus = (sum: DD, a: number, b: number): DD => ddAdd(sum, ddMul([sign*a, 0], [b, 0]));
+      c.ww = plus(c.ww, w, w); c.hh = plus(c.hh, h, h); c.hw = plus(c.hw, h, w); c.ss = plus(c.ss, sS, sS); c.sw = plus(c.sw, sS, w);
+    };
+    if (inClusters) {
+      rows.forEach((o,r) => { openW[unitOf[r]!]! += ldexp(o.weight, wShift); openRows[unitOf[r]!]!++; });
+      for (let u=0;u<openW.length;u++) clusterAdd(u, 1);
+    }
+    const closeInCluster = (r:number, h:number, sS:number): void => {
+      const u = unitOf[r]!, w = ldexp(rows[r]!.weight, wShift);
+      clusterAdd(u, -1);
+      closed![r] = 1; doneH[u]! += w*h; doneS[u]! += w*sS;
+      openW[u] = --openRows[u]! === 0 ? 0 : openW[u]! - w;
+      clusterAdd(u, 1);
     };
     for(let i=0;i<rows.length;){
       const t=rows[i]!.time;
@@ -849,6 +878,23 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
         }
         const w2=wideSumValue(openW2);
         robustS=Math.sqrt((closedS+w2*ldexp(commonS,-wShift)**2)*(S*S));robustH=Math.sqrt(closedH+w2*ldexp(commonH,-wShift)**2);
+      } else if (inClusters) {
+        for(;passed<eventRows.length;passed++){
+          const ev=eventRows[passed]!, h=ev.d/ev.n;
+          let fd=0,fn=0;
+          if (ctype!==1) for(let k=0;k<ev.e;k++){const a=ev.d/ev.e,den=ev.n-k*a;fd+=(den+ k*a)/(ev.e*den*den);fn-=a/(den*den);}
+          const useS=stype===1&&h<1;
+          const term=(event:number)=>ldexp(ctype===1?(event-h)/ev.n:fd*event+fn,-wShift);
+          const termS=(event:number)=>ldexp((event-h)/((1-h)*ev.n),-wShift);
+          for(;closePtr<rows.length&&rows[closePtr]!.time<ev.t;closePtr++) if(!closed![closePtr]) closeInCluster(closePtr,commonH,commonS);
+          for(let r=closePtr;r<rows.length&&rows[r]!.time===ev.t;r++){
+            if(rows[r]!.event) closeInCluster(r,commonH+term(1),useS?commonS-termS(1):commonS);
+          }
+          commonH+=term(0);
+          if(useS) commonS-=termS(0);
+        }
+        const {ww,hh,hw,ss,sw}=clusterSums, squares=(own:DD,both:DD,G:number)=>Math.sqrt(Math.max(0,ddAdd(own,ddMul([G,0],ddAdd([2*both[0],2*both[1]],ddMul([G,0],ww))))[0]));
+        robustS=S*squares(ss,sw,commonS);robustH=squares(hh,hw,commonH);
       } else if (robust) {
         // each subject's sums over the event times passed (the influence terms); dS is S times the sum of its terms
         // over S, and the variance S^2 times the sum of their squares
@@ -986,15 +1032,18 @@ function survfitArrays(time: readonly number[], statusIn: readonly (number | str
         };
         const steps=areaFrom.map((_,q)=>stepOf(q));
         const add=(influence:number)=>wideSumAdd(varianceSum,influence*influence,robustSubjects.length+1);
-        if(commonRisk){
-          // right-censored rows without id share the steps of the times before their own (O(n + m))
+        if(commonRisk||inClusters){
+          // right-censored rows without id, or in clusters, share the steps of the times before their own (O(n + m))
           const before=[0];
           for(const step of steps) before.push(before[before.length-1]!+step(0,1));
+          const ofUnit=new Float64Array(openW.length);
           for(let r=0,q=0;r<rows.length;r++){
             const row=rows[r]!;
             while(q<steps.length&&eventRows[q]!.t<row.time) q++;
-            add(row.weight*(before[q]!+(q<steps.length&&eventRows[q]!.t===row.time?steps[q]!(row.event?1:0,1):0)));
+            const influence=row.weight*(before[q]!+(q<steps.length&&eventRows[q]!.t===row.time?steps[q]!(row.event?1:0,1):0));
+            if(inClusters) ofUnit[unitOf[r]!]!+=influence; else add(influence);
           }
+          for(const influence of ofUnit) add(influence);
         } else for(const subject of robustSubjects){
           const ownRows=unitRows?.get(subject.unit), own=ownRows??[subject], weighted=ownRows!==undefined&&varying!.has(subject.unit);
           let influence=0;
