@@ -520,7 +520,7 @@
           "`weightit`・`trimWeights`・`weightSummary`"
         ]
       },
-      "version": null,
+      "version": "1.50.0",
       "text": {
         "en": "- **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: \"asympt\"` is that of `WeightIt::coxph_weightit()` 2.2.0 (to 2e-10), not of 2.1.0. The variance needs the derivative of the Cox model's score in the parameters of the weights, and so in the weights; WeightIt 2.1.0 took for it the score residuals of the data with every weight 1, though the risk sets are weighted; its NEWS lists this as a bug fixed in 2.2.0. In the cases compared the standard errors of 2.1.0 differ by 0.1 to 2.8 % (0.19822 against 0.19650 for the ATE of the test data). rStats.js's agree with numerical derivatives and with refits after a small change of each unit's case weight. For entropy balancing 2.1.0 took the right derivative and agrees with rStats.js to 2e-8, so that it gave two standard errors for the ATT, for which `ebal`, `ipt` and `cbps` have the same weights. The coefficients and `\"HC0\"` are the same as R's.",
         "ja": "- **`coxphWeightit` の標準誤差** (`coxphWeightit`): `vcov: \"asympt\"` は `WeightIt::coxph_weightit()` の 2.2.0 と (2e-10 まで) 一致し、2.1.0 とは違います。この分散には、Cox モデルのスコアを重みの母数で (したがって重みで) 微分したものが要ります。WeightIt 2.1.0 は、リスク集合に重みが付いているのに、重みをすべて 1 としたデータのスコア残差をそれに使っていました。WeightIt の NEWS は、これを 2.2.0 で直した誤りとして挙げています。比べた例では 2.1.0 の標準誤差が 0.1〜2.8 % 違います (試験のデータの ATE で 0.19822 に対し 0.19650)。rStats.js の値は、数値微分とも、各対象の数え方を少し変えて当てはめ直した結果とも一致します。エントロピーバランシングでは 2.1.0 も正しい微分を使い、rStats.js と 2e-8 で一致します。そのため、`ebal`・`ipt`・`cbps` の重みが同じになる ATT で、2.1.0 は 2 通りの標準誤差を出しました。係数と `\"HC0\"` は R と同じです。"
@@ -574,7 +574,7 @@
           "`weightit`・`trimWeights`・`weightSummary`"
         ]
       },
-      "version": null,
+      "version": "1.50.0",
       "text": {
         "en": "- **Weights and units that `lmWeightit`, `glmWeightit` and `coxphWeightit` take** (`lmWeightit`): `vcov: \"asympt\"` is the default and an error where it is not available (trimmed or changed weights, a link other than logit, an estimation of the weights that did not converge or separates the groups); WeightIt's default changes to HC0 there without a message, and it gives a value after a separation. A unit with a missing value in the outcome model is left out of that model and keeps its part in the estimation of the weights; WeightIt stops. The model is given as a matrix (no formula, `cluster`, offset or bootstrap), for the families gaussian, binomial and quasipoisson; `coxphWeightit` has Breslow's ties by default, as WeightIt, and Efron's as an option, which WeightIt has not.",
         "ja": "- **`lmWeightit`・`glmWeightit`・`coxphWeightit` が受け取る重みと対象** (`lmWeightit`): `vcov: \"asympt\"` が既定で、使えないとき (切り詰めた重みや変更した重み、logit 以外のリンク、重みの推定が収束しないか群を分離するとき) はエラーです。WeightIt の既定はそこで知らせずに HC0 に変わり、分離した場合も値を返します。アウトカムのモデルに欠損がある対象は、そのモデルから除き、重みの推定に加わった分は残します。WeightIt は止まります。モデルは行列で与え (式・`cluster`・オフセット・ブートストラップはありません)、分布族は gaussian・binomial・quasipoisson です。`coxphWeightit` の同時死亡の扱いは WeightIt と同じく Breslow が既定で、WeightIt にない Efron も選べます。"

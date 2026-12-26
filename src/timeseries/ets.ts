@@ -6,6 +6,7 @@
 // generated: na-normalize.mjs (import)
 import { memoizeVector } from "../internal/memoize.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
+import { median } from "../internal/denseHelpers.js";
 import { optim } from "../optim/optim.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { qnorm } from "../distributions/normal.js";
@@ -424,6 +425,18 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
       const al = fixed.alpha ?? u[ia]!;
       if (ib >= 0 && u[ib]! > al) u[ib] = Math.max(LOWER.beta, 0.9 * al);
       if (ig >= 0 && u[ig]! > 1 - al) u[ig] = Math.max(LOWER.gamma, (1 - al) / 2);
+    }
+  }
+  // Multiplicative errors need positive means. After an outlier among the first cycles the trend or the seasonal states
+  // give one that is not at every start, and no model was fitted: those states are then taken smaller, down to a level
+  // alone, and the free smoothing parameters too, with which an outlier moves the states less
+  if (nState > 1 && spec.error === "M" && trend !== "M" && season !== "M" && !starts.some((u) => Number.isFinite(objective(u)))) {
+    const level = Math.max(init.l, median(yo)) / scale;
+    const slow: Partial<Record<string, number>>[] = [{ alpha: 0.1, beta: 1e-3, gamma: 1e-3 }, { alpha: 0.01, beta: 2e-4, gamma: 2e-4 }];
+    const all = [...starts, ...slow.map((e) => u0.map((v, i) => (i < nSmooth ? e[names[i]!] ?? v : v)))];
+    for (const k of [0.5, 0.25, 0.1, 0]) {
+      const smaller = all.map((u) => u.map((v, i) => (i < nSmooth ? v : i === nSmooth ? level : k * v)));
+      if (smaller.some((u) => Number.isFinite(objective(u)))) { starts.push(...smaller); break; }
     }
   }
   // Nelder-Mead from each start (2000 iterations, as R's default), then refined from each: in the usual bounds,

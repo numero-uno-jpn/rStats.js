@@ -69,6 +69,8 @@ export const warningTemplates = {
   "meta.rma-mv.r-not-in-random": "Argument 'R' specified, but list name(s) not in 'random'.",
   "meta.rma-mv.nonpositive-sampling-variance": "There are outcomes with non-positive sampling variances.",
   "meta.rma-mv.inner-factor-single-level": "Inner factor has only a single level, so fixed value of rho to 0.",
+  "meta.rma-mv.combinations-never-occurred": "Some combinations of the levels of the inner factor never occurred. Corresponding {parameter} value(s) fixed to 0.",
+  "meta.rma-mv.fixed-correlation-shrunk": "No correlation matrix has the fixed value(s) of {parameter}. They were multiplied by {value}.",
   "meta.rma-mv.spatial-likelihood-flat": "The likelihood is flat or still rising towards large values of the variance and range of the {type} structure. They have no definite estimates: those given are values at which the likelihood is close to its limit.",
   "meta.rma-robust.levels-ignored": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
   "optim.glm.irls-step-divergence": "step size truncated due to divergence",
@@ -363,6 +365,7 @@ export const warningTemplates = {
   "htest.mcreg.resampling-x-or-y-identical": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
   "htest.mcreg.analytical-intercept-undefined": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
   "htest.mcreg.analytical-slope-undefined": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+  "htest.mcreg.resamples-zero-covariance": "the covariance of x and y is 0 in {count} of the {total} resamples: the Deming slope is not defined there, and they are left out",
   "htest.tost.standardized-difference-undefined": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
   "models.loglin.nonconvergence": "algorithm did not converge",
   "htest.multiple-comparisons.ties-z-quantiles-corrected": "Ties are present. z-quantiles were corrected for ties.",
@@ -544,6 +547,21 @@ type WarningPattern = {
 // These patterns cover warnings assembled from string concatenation rather than a template literal.
 // Captures are preserved verbatim; numeric-text is deliberately not parsed or reformatted.
 const warningPatterns: readonly WarningPattern[] = [
+  {
+    id: "meta.rma-mv.combinations-never-occurred",
+    expression: /^Some combinations of the levels of the inner factor never occurred\. Corresponding (\w+) value\(s\) fixed to 0\.$/,
+    placeholders: [{ name: "parameter", kind: "identifier" }],
+  },
+  {
+    id: "meta.rma-mv.fixed-correlation-shrunk",
+    expression: /^No correlation matrix has the fixed value\(s\) of (\w+)\. They were multiplied by ([\d.e+-]+)\.$/,
+    placeholders: [{ name: "parameter", kind: "identifier" }, { name: "value", kind: "numeric-text" }],
+  },
+  {
+    id: "htest.mcreg.resamples-zero-covariance",
+    expression: /^the covariance of x and y is 0 in (\d+) of the (\d+) resamples: the Deming slope is not defined there, and they are left out$/,
+    placeholders: [{ name: "count", kind: "integer" }, { name: "total", kind: "integer" }],
+  },
   {
     id: "io.delim.lossy-numeric-conversion",
     expression: /^accuracy loss in conversion from "([^"]+)" to numeric$/,

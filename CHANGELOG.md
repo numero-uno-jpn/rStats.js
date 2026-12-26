@@ -7,7 +7,7 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.50.0 - 2026-12-27
 
 ### Added
 
@@ -26,7 +26,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.
 - `arima`: some fits stopped with "the eigendecomposition did not converge" (seasonal models, about 1 in 50,000 of ordinary data) or "non-finite finite-difference value" (a series that changes seldom).
-- `ets` (and `holt`, `hw`, `stlf`, `forecast` that use it): with a trend, the fit could stop at the lower of two maxima of the likelihood, with a small `beta`, and another model was then chosen (cyclic series above all: about 3 in 10 of simulated ones). The search has further starting values now, and takes 1.4 to 2.6 times as long. `beta` fixed above 0.9 (and `gamma` or `alpha` close to its limit) is fitted instead of the error "no model able to be fitted".
+- `ets` (and `holt`, `hw`, `stlf`, `forecast` that use it): with a trend, the fit could stop at the lower of two maxima of the likelihood, with a small `beta`, and another model was then chosen (cyclic series above all: about 3 in 10 of simulated ones). The search has further starting values now, and takes 1.4 to 2.6 times as long. `beta` fixed above 0.9 (and `gamma` or `alpha` close to its limit) is fitted instead of the error "no model able to be fitted". So are models with multiplicative errors after a large outlier.
 - `nls`: a fit that had reached the solution to about 8 digits could end in the error "step factor reduced below minFactor" (rare, long data).
 - `multinom`: on separated data with a very large value the coefficients stopped halfway, with a deviance far above the limit; the warning is as before.
 - `minRootModulus`: where the last coefficient is far below the others, the smallest root was off by up to 1e-4 (0 for a last coefficient of about 1e-20 or less).
@@ -42,6 +42,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `rma` where one or a few studies are far more precise than the others (by about 1e6 or more in the variances): the standard error of tau2 could be far too small or NaN, and `method: "DL"` could give a wrong tau2.
 - `holtWinters` with `seasonal: "multiplicative"`: the error "L-BFGS-B needs finite values of 'fn'" for some series.
 - Data far from 0 against their spread (timestamps, identifiers): `onewayTest`, `tTest`, `zTest`, `pairwiseTTest`, `TukeyHSD`, `tukeyTest`, `gamesHowellTest`, `tamhaneT2Test`, `scheffeTest`, `scheffePostHoc`, `dunnettTest`, `williamsTest`, `leveneTest` (about the means), `cohensD`, `hedgesG`, `tTOST`, `manova`, `scale`, `prcomp`, `princomp`, `ar` and `smoothSpline` rounded the means before subtracting them. For values a billion times their spread the statistics were off by about 1e-6, as R's still are; they are now those of the same data near 0 (D1710; claude-code-work #32). Other data give the same results, bit for bit.
+- `format`, `print` and `translateWarning`: two warnings of `rmaMv` and one of `mcreg` stayed in English in the other languages.
 
 ## 1.49.3 - 2026-12-25
 

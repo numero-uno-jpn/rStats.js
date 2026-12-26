@@ -29,6 +29,9 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.50.0: 推定した重みを考えに入れた因果推論のモデル (`lmWeightit`・`glmWeightit`・`coxphWeightit`)、`survfit` の `cluster`、長いデータの
+平均・分散・検定・並べ替え・`lm` の高速化、R との照合で見つけた誤りの直し (`rq`・`ets`・`smoothSpline`・`loess`・`coxph`・`rma` など)。
+
 1.49.3: 42 の関数 (関数の組を含む) を乱数のデータで R と照合して見つけた誤りの直し (`rlm`、`smoothSpline`、`survreg`、`nls`、
 `geeglm`、`coxZph` など) と、`timeROCCompare` の調整済み p 値の約 1000 倍の高速化 (experiments/fuzz-nucbox-2026-12-25.ja.md)。
 

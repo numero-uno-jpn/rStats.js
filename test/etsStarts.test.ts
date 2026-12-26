@@ -40,3 +40,22 @@ describe("ets: the starts of the search", () => {
     expect(g.loglik + cyclic.length * Math.log(1024)).toBeCloseTo(f.loglik, 6);
   });
 });
+
+describe("ets with multiplicative errors after an outlier", () => {
+  // every start gave a mean below 0 somewhere, and the error was "no model able to be fitted"; R's forecast fits such series,
+  // often with means below 0
+  it("fits a series without a season", () => {
+    const y = [0.7, 0.72, 0.94, 0.67, 0.81, 0.74, 0.81, 0.73, 0.8, 0.81, 0.89, 0.89, 0.84, 999.78, 0.75, 0.76, 0.84, 0.81, 0.75, 0.8, 0.83, 0.74,
+      0.75, 0.83, 0.77, 0.72, 0.9, 0.91, 0.78, 0.76, 0.76, 0.82, 0.73, 0.87, 0.66, 0.72, 0.81, 0.69, 0.79, 0.74];
+    const fit = ets(y, { model: "MAN", damped: false });
+    expect(Number.isFinite(fit.loglik)).toBe(true);
+    expect(Math.min(...fit.fitted)).toBeGreaterThan(0);
+  });
+  it("fits a seasonal series", () => {
+    const season = [0, 40, 60, 64, 70, 30, 20, 5, 0, -25, -5, 20], y = Array.from({ length: 48 }, (_, i) => 100 + season[i % 12]! + ((i * 7) % 11));
+    y[12] = 8500;
+    const fit = ets(y, { frequency: 12, model: "MAA", damped: true });
+    expect(Number.isFinite(fit.loglik)).toBe(true);
+    expect(Math.min(...fit.fitted)).toBeGreaterThan(0);
+  });
+});

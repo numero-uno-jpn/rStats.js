@@ -67,6 +67,18 @@
     {
       "fn": "naKalman",
       "reason": "compared with R's StructTS and tsSmooth and imputeTS::na_kalman's printed values in the fixture fix1492-naKalman (test/fix1492-l-naKalman.test.ts), every type and frequency, not in a covering array (the lighter coverage of new functions since 1.48.0); imputeTS is not in the oracle image"
+    },
+    {
+      "fn": "lmWeightit",
+      "reason": "compared with WeightIt 2.1.0 in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "reason": "compared with WeightIt 2.1.0 in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "reason": "compared with WeightIt 2.1.0 in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array; its asympt standard errors with WeightIt 2.2.0 (D1708, experiments/weightit-asympt)"
     }
   ],
   "options": [
@@ -1017,6 +1029,91 @@
       "fn": "survfitCoxph",
       "key": "strata",
       "reason": "compared with R in the fixture survfitCoxStrata (oracle/survfitcoxstrata.R, test/survfitCoxStrata.test.ts), not in a covering array: strata() fits and (start, stop] data through the formula form (R's survfit(coxph(...), newdata))"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "weightit",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array: glm, cbps, ipt and ebal weights, each estimand, stabilised and trimmed"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "vcov",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "confLevel",
+      "reason": "WeightIt's confint() is not compared: the limits are the estimate and qnorm times the standard error, both compared in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "naAction",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array: rows with missing values left out"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "weightit",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array: glm, cbps, ipt and ebal weights, each estimand, stabilised and trimmed"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "vcov",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "confLevel",
+      "reason": "WeightIt's confint() is not compared: the limits are the estimate and qnorm times the standard error, both compared in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "naAction",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array: rows with missing values left out"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "weightit",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array: glm, cbps, ipt and ebal weights, each estimand, stabilised and trimmed"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "vcov",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "confLevel",
+      "reason": "WeightIt's confint() is not compared: the limits are the estimate and qnorm times the standard error, both compared in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "naAction",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array: rows with missing values left out"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "levels",
+      "reason": "rStats.js's own: names the coding that R takes from the factor; the same fit as with 0 and 1 (test/weightitModels.test.ts)"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "levels",
+      "reason": "rStats.js's own: names the coding that R takes from the factor; the same fit as with 0 and 1 (test/weightitModels.test.ts)"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "family",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "ties",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "survfit",
+      "key": "cluster",
+      "reason": "compared with R in the fixture survfitCluster (oracle/survfitCluster.R, test/survfitCluster.test.ts), not in a covering array"
     }
   ],
   "values": [
@@ -1523,6 +1620,108 @@
       "key": "normalKind",
       "value": "default",
       "reason": "compared with R in the fixture rngKinds (oracle/rngKinds.R, test/rngKinds.test.ts), not in a covering array: 1.48.0's lighter coverage, each new function, key and value compared at least once (the user's decision 2026-12-22, B1)"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "vcov",
+      "value": "asympt",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "vcov",
+      "value": "HC0",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "naAction",
+      "value": "omit",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "lmWeightit",
+      "key": "naAction",
+      "value": "fail",
+      "reason": "R only fails: an error in both (test/weightitModels.test.ts)"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "vcov",
+      "value": "asympt",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "vcov",
+      "value": "HC0",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "naAction",
+      "value": "omit",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "naAction",
+      "value": "fail",
+      "reason": "R only fails: an error in both (test/weightitModels.test.ts)"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "vcov",
+      "value": "asympt",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "vcov",
+      "value": "HC0",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "naAction",
+      "value": "omit",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "naAction",
+      "value": "fail",
+      "reason": "R only fails: an error in both (test/weightitModels.test.ts)"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "family",
+      "value": "gaussian",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "family",
+      "value": "binomial",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "glmWeightit",
+      "key": "family",
+      "value": "quasipoisson",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "ties",
+      "value": "breslow",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
+    },
+    {
+      "fn": "coxphWeightit",
+      "key": "ties",
+      "value": "efron",
+      "reason": "compared with WeightIt in the fixture weightitModels (oracle/weightitModels.R, test/weightitModels.test.ts), not in a covering array"
     }
   ],
   "axes": [

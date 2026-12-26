@@ -1,5 +1,5 @@
 {
-  "recordCount": 175,
+  "recordCount": 178,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -2107,6 +2107,42 @@
         "models.coxph.no-events"
       ],
       "rationale": "Unreleased: a new warning of coxphWeightit (experiments/weightit-asympt)."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 2143,
+      "function": "rmaMv",
+      "kind": "template",
+      "text": "Some combinations of the levels of the inner factor never occurred. Corresponding ${rg} value(s) fixed to 0.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.combinations-never-occurred"
+      ],
+      "rationale": "1.50.0: a warning of 1.49.2 that the audit of the full suite found without a translation."
+    },
+    {
+      "file": "src/meta/rmaMv.ts",
+      "line": 2186,
+      "function": "rmaMv",
+      "kind": "template",
+      "text": "No correlation matrix has the fixed value(s) of ${name}. They were multiplied by ${by.toPrecision(4)}.",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "meta.rma-mv.fixed-correlation-shrunk"
+      ],
+      "rationale": "1.50.0: a warning of 1.49.2 that the audit of the full suite found without a translation."
+    },
+    {
+      "file": "src/htest/mcreg.ts",
+      "line": 1525,
+      "function": "mcreg",
+      "kind": "template",
+      "text": "the covariance of x and y is 0 in ${unrelated} of the ${nsamples} resamples: the Deming slope is not defined there, and they are left out",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "htest.mcreg.resamples-zero-covariance"
+      ],
+      "rationale": "1.50.0: a warning of 1.49.2 that the audit of the full suite found without a translation."
     }
   ]
 }

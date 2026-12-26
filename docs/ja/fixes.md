@@ -16,6 +16,24 @@
 <!-- reliability:bugs -->
 | 番号 | 内容 | 重さ | 入った版 | 直した版 | 見つけ方 |
 |---|---|---|---|---|---|
+| RV487 | トレンドのある `ets` (`holt`・`hw`・`stlf`・`forecastEts` も) が、2 つの山の低いほうで止まり、選ばれるモデルも変わることがあった | 高 | ? | 1.50.0 | 利用者 |
+| RV486 | 群の平均を丸めてから引いていた (`onewayTest`・`tTest`・多重比較・`cohensD`・`manova`・`prcomp` など)。ばらつきに比べて 0 から遠いデータで桁落ちした | 高 | ? | 1.50.0 | 利用者 |
+| RV485 | x の同じ値が多いと、`loess` の補間面の区切り方が R と違った | 高 | ? | 1.50.0 | R との照合 |
+| RV484 | 補間に近い所の `smoothSpline` の GCV・CV が桁落ちし、本当の最小の代わりにその曲線が選ばれた | 高 | ? | 1.50.0 | R との照合 |
+| RV483 | 遠い外れ値とその 2 乗の項があると、`multinom` が最大の手前で止まった (標準誤差が最大 10 % 小さく、最大値がないという誤った警告が出た) | 高 | ? | 1.50.0 | R との照合 |
+| RV482 | ほかよりずっと精度の高い研究があると、`rma` の tau2 の標準誤差が小さすぎるか NaN になり、`method: "DL"` では tau2 も誤ることがあった | 高 | ? | 1.50.0 | R との照合 |
+| RV481 | どのリスク集合の中でも値が 1 つの共変量に、`coxph` (とその `survfit`) と `crr` が、NaN やエラーではなく丸めから作った係数を返した | 高 | ? | 1.50.0 | R との照合 |
+| RV480 | `lda` が、群の中でほぼ共線の変数の組み合わせを、R より少し大きいばらつきまで捨てた | 高 | ? | 1.50.0 | R との照合 |
+| RV479 | `beta` を 0.9 より大きく固定した `ets` (`gamma`・`alpha` を限界の近くに固定したときも) と、大きな外れ値のある乗法誤差のモデルが "no model able to be fitted" で止まった | 中 | ? | 1.50.0 | 利用者 |
+| RV478 | 当てはめた平均がほぼ 0 か 1 で応答がそこから遠い行があると、`glm` が "inner loop 1; cannot correct step size" で止まることがあった | 中 | ? | 1.50.0 | R との照合 |
+| RV477 | 係数が 12 個ほど以上の `rq` が、よく "quantile regression vertex walk did not converge within maxit" で止まった | 中 | ? | 1.50.0 | R との照合 |
+| RV476 | `se: "rank"` の `rqSummary` が、タイのある一部のデータと、一定の応答やぴったり当てはまる応答で "the path of the test could not be followed" で止まった | 中 | ? | 1.50.0 | R との照合 |
+| RV475 | 解に着いた `nls` が "step factor reduced below minFactor" で止まることがあった | 中 | ? | 1.50.0 | R との照合 |
+| RV474 | `seasonal: "multiplicative"` の `holtWinters` が、一部の系列で "L-BFGS-B needs finite values of 'fn'" で止まった | 中 | ? | 1.50.0 | R との照合 |
+| RV473 | 季節のある `arima` の一部が "the eigendecomposition did not converge" で、値のほとんど変わらない系列が "non-finite finite-difference value" で止まった | 中 | ? | 1.50.0 | R との照合 |
+| RV472 | 対称でない行列の `eigen` が収束しないことがあった | 中 | ? | 1.50.0 | R との照合 |
+| RV471 | 最後の係数がほかよりずっと小さいと、`minRootModulus` の最小の根が最大 1e-4 ずれるか 0 になった | 中 | ? | 1.50.0 | R との照合 |
+| RV470 | 分離したデータに 1e8 規模の共変量があると、`multinom` の係数が (最大値がないという警告つきで) 途中で止まり、逸脱度が下限よりずっと大きかった | 低 | ? | 1.50.0 | R との照合 |
 | RV469 | `psi` が "bisquare"・"hampel" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると "'x' is singular" で止まった | 中 | ? | 1.49.3 | R との照合 |
 | RV468 | オプションの位置の配列 (`regtest`・`rma`・`pageTest`)、群の間で調整する p 値がないときの `emmSummary`・`emmConfint`・`emmTest` の知らない `crossAdjust`、予測変数にない `loess` の `parametric`・`dropSquare` を、何も言わずに無視した | 低 | ? | 1.49.3 | 利用者 |
 | RV467 | `emtrends`・`refGrid`・`emmeans` などの結果の `model.fn` が、その当てはめに最初に使った関数の名前になった | 低 | ? | 1.49.3 | 利用者 |

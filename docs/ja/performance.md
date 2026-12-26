@@ -122,23 +122,27 @@ M シリーズの Mac で、10 個ずつのクラスタの `~ 1 | a/b`:
 
 全体が 1 つの大きなブロック (交差した変量効果や、すべてをつなぐ V) なら、反復ごとに O(k³) かかります。
 
-## 長いベクトルの記述統計 (1.37.1)
+## 長いベクトルの記述統計 (1.37.1、1.50.0)
 
 `mean`・`variance`・`sd`・`cov`・`cor` は、R が long double で足すのと同じく double-double で足すので、結果は最後の桁まで正しくなります。
-100 万個での 1 回の時間 (Apple M1、Node.js 22):
+100 万個での 1 回の時間 (Apple M1、Node.js 22、1.50.0 は Node.js 24):
 
-| 関数 | 1.37.0 | 1.37.1 |
-|---|---|---|
-| `mean` | 38 ms | 26 ms |
-| `variance` | 159 ms | 46 ms |
-| `sd` | 158 ms | 42 ms |
-| `cov` | 312 ms | 83 ms |
-| `cor` | 336 ms | 92 ms |
+| 関数 | 1.37.0 | 1.37.1 | 1.50.0 |
+|---|---|---|---|
+| `mean` | 38 ms | 26 ms | 19 ms |
+| `variance` | 159 ms | 46 ms | 8 ms |
+| `sd` | 158 ms | 42 ms | 8 ms |
+| `cov` | 312 ms | 83 ms | 30 ms |
+| `cor` | 336 ms | 92 ms | 30 ms |
 
 1.37.1 では、double-double の計算を `[hi, lo]` の配列でなく数のまま書き、偏差を積和のループの中で作るようにしました。同じ演算を同じ順に
 行うので、結果のビットは変わりません (`test/summaryBits.test.ts` が 206 の入力で 1.37.0 と比べる)。double で足すライブラリ (jStat、
-simple-statistics、stdlib) は 100 万個の平均・分散が 1〜2 ms です。残りの差は、精度のための費用です (1 つの値ごとに、互いに依存する
-約 20 の演算を 2 回)。
+simple-statistics、stdlib) は 100 万個の平均・分散が 1〜2 ms です。
+
+1.50.0 では、64 個以上のとき、各値を上の桁と下の桁に分けます。上の桁の和と 2 乗の和は double の足し算で正確に求まり、下の桁は小さいので、
+誤差の上限を見積もれます。その上限で最後の桁が決まらないときは、これまでの double-double の計算を 4 つの部分和で行います。そのため
+結果は変わりません (`test/splitSum.test.ts`、`test/lanes.test.ts`)。相関がほぼ 0 のデータの `cov` は、これまでの計算に戻って約 60 ms かかる
+ことがあります。
 
 ## 多対一の p 値 (1.28.0)
 
@@ -158,36 +162,36 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 |---|---|---|
 | `pnorm` | 15.9 KB | 5.6 KB |
 | `setSeed`、`rnorm` | 17.3 KB | 6.2 KB |
-| `solve` / `svd` / `eigen` | 16.9 / 16.5 / 24.4 KB | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` | 99.1 KB | 36.6 KB |
+| `solve` / `svd` / `eigen` | 16.9 / 16.5 / 24.6 KB | 5.7 / 5.7 / 8.6 KB |
+| `wilcoxTest` | 104.3 KB | 38.9 KB |
 | `fisherTest` | 78.6 KB | 33.3 KB |
-| `tTest` | 121.8 KB | 48.9 KB |
+| `tTest` | 132.9 KB | 54.2 KB |
 | `qbeta` | 112.1 KB | 48.5 KB |
 | `pt`、`qt` | 103.7 KB | 45.2 KB |
-| `glm`、`glmSummary` / `glm` とすべてのメソッド | 156.4 / 203.2 KB | 59.8 / 79.0 KB |
-| メインの入口のすべて | 1769.9 KB | 639.8 KB |
-| `@numero-uno-jpn/rstats/distributions` (全体) | 323.8 KB | 120.7 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 1503.7 KB | 553.8 KB |
-| `@numero-uno-jpn/rstats/linalg` (全体) | 88.1 KB | 30.4 KB |
-| `@numero-uno-jpn/rstats/descriptive` (全体) | 285.7 KB | 111.2 KB |
-| `@numero-uno-jpn/rstats/numerics` (全体) | 120.5 KB | 46.2 KB |
+| `glm`、`glmSummary` / `glm` とすべてのメソッド | 157.6 / 204.2 KB | 60.2 / 79.4 KB |
+| メインの入口のすべて | 1793.0 KB | 649.9 KB |
+| `@numero-uno-jpn/rstats/distributions` (全体) | 324.0 KB | 120.8 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1526.7 KB | 563.7 KB |
+| `@numero-uno-jpn/rstats/linalg` (全体) | 92.3 KB | 32.3 KB |
+| `@numero-uno-jpn/rstats/descriptive` (全体) | 300.0 KB | 118.2 KB |
+| `@numero-uno-jpn/rstats/numerics` (全体) | 124.3 KB | 47.9 KB |
 | `@numero-uno-jpn/rstats/special` (全体) | 82.8 KB | 35.5 KB |
-| `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 127.8 / 259.4 KB | 46.1 / 103.1 KB |
-| `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 187.4 / 254.8 KB | 70.9 / 98.6 KB |
-| `@numero-uno-jpn/rstats/mixed` (全体) | 685.5 KB | 264.1 KB |
-| `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 182.2 / 225.7 KB | 69.6 / 88.6 KB |
-| `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 87.7 / 88.4 KB | 31.1 / 31.3 KB |
-| `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 53.4 / 145.6 KB | 18.7 / 60.0 KB |
-| `@numero-uno-jpn/rstats/regression` (全体) | 709.9 KB | 265.5 KB |
-| `@numero-uno-jpn/rstats/multivariate` (全体) | 284.3 KB | 108.5 KB |
-| `@numero-uno-jpn/rstats/timeseries` (全体) | 451.4 KB | 175.7 KB |
-| `@numero-uno-jpn/rstats/smoothing` (全体) | 213.9 KB | 86.6 KB |
-| `@numero-uno-jpn/rstats/causal` (全体) | 323.0 KB | 125.5 KB |
-| `@numero-uno-jpn/rstats/plot` (全体) | 625.5 KB | 239.0 KB |
-| `@numero-uno-jpn/rstats/emmeans` (全体) | 458.3 KB | 177.6 KB |
+| `@numero-uno-jpn/rstats/mixed`: `lmer` だけ / lmerTest の検定も | 127.9 / 259.7 KB | 46.2 / 103.2 KB |
+| `@numero-uno-jpn/rstats/mixed`: `glmer` だけ / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 187.6 / 254.9 KB | 71.0 / 98.6 KB |
+| `@numero-uno-jpn/rstats/mixed` (全体) | 691.3 KB | 266.9 KB |
+| `@numero-uno-jpn/rstats/regression`: `polr` だけ / その関数をすべて | 183.4 / 226.8 KB | 70.0 / 89.0 KB |
+| `@numero-uno-jpn/rstats/regression`: `rlm` だけ / その関数をすべて | 87.8 / 88.5 KB | 31.2 / 31.4 KB |
+| `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 53.7 / 146.0 KB | 18.8 / 60.1 KB |
+| `@numero-uno-jpn/rstats/regression` (全体) | 717.3 KB | 268.8 KB |
+| `@numero-uno-jpn/rstats/multivariate` (全体) | 296.6 KB | 114.4 KB |
+| `@numero-uno-jpn/rstats/timeseries` (全体) | 459.1 KB | 178.9 KB |
+| `@numero-uno-jpn/rstats/smoothing` (全体) | 218.8 KB | 89.2 KB |
+| `@numero-uno-jpn/rstats/causal` (全体) | 437.1 KB | 169.9 KB |
+| `@numero-uno-jpn/rstats/plot` (全体) | 640.4 KB | 246.3 KB |
+| `@numero-uno-jpn/rstats/emmeans` (全体) | 459.8 KB | 178.2 KB |
 | `@numero-uno-jpn/rstats/io` (全体) | 198.9 KB | 61.4 KB |
-| `@numero-uno-jpn/rstats/format` (全体) | 952.1 KB | 277.5 KB |
-| `@numero-uno-jpn/rstats/locales` (全体) | 266.7 KB | 74.7 KB |
+| `@numero-uno-jpn/rstats/format` (全体) | 959.6 KB | 279.5 KB |
+| `@numero-uno-jpn/rstats/locales` (全体) | 267.7 KB | 75.1 KB |
 
 サブパスの行は、その分野だけをバンドルした大きさです。CDN 向けの分野ごとのファイル (`dist/<area>.js`) は分野の間でコードを
 `dist/chunks/` で共有するため、そこから 1 分野を読み込むと転送量はこれより多くなります。chunk を含めて gzip で 38 KB
