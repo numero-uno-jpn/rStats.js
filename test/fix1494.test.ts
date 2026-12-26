@@ -2,6 +2,7 @@
 // those of R 4.6.2 on the same data; the roots are exact.
 import { describe, expect, it } from "vitest";
 import { glm } from "../src/models/glm.js";
+import { rq, rqSummary } from "../src/models/rq.js";
 import { arima, minRootModulus } from "../src/timeseries/arima.js";
 import { polyroot } from "../src/numerics/polyroot.js";
 import { predictSmoothSpline, smoothSpline } from "../src/smoothing/smoothSpline.js";
@@ -81,5 +82,23 @@ describe("smoothSpline: the criterion where the curve goes through nearly all po
     const f = smoothSpline(x, y);
     expect(f.df).toBeCloseTo(6.9035, 3);
     near([f.cvCrit], [5.3215635e-4], 1e-6);
+  });
+});
+
+describe('rqSummary, se: "rank": data on which the path of the test stopped', () => {
+  // (the limits of R's quantreg 6.1; its -+1.797693e308 is an infinite limit)
+  const limits = (f: string, d: Record<string, (number | string)[]>, tau: number) => rqSummary(rq(f, d, { tau }), { se: "rank" }).coefficients.map((c) => [c.lower, c.upper]);
+  const same = (a: (number | undefined)[][], b: number[][]) => a.forEach((row, i) => row.forEach((v, j) => {
+    const want = b[i]![j]!;
+    if (Number.isFinite(want)) expect(Math.abs(v! - want)).toBeLessThan(1e-9 * Math.max(1, Math.abs(want)));
+    else expect(v).toBe(want);
+  }));
+  it("a row that has just left the basis is not met again", () => {
+    const d = { x1: [175, 286, 292, 311, 197, 160, 268, 234, 292, 328, 215, 247, 156, 233, 225, 124], x2: [0.62, 0.87, 1.04, 0.97, 0.56, 0.58, 0.84, 0.78, 1, 0.72, 0.72, 1.1, 0.57, 1.02, 62, 0.51], g: ["a", "a", "a", "a", "a", "_", "_", "_", "_", "_", "b", "b", "b", "b", "b", "b"], y: [5.42, 4.48, 3.59, 4.45, 4.51, 4.07, 5.03, 5.82, 3.95, 3.29, 6.91, 2.52, 8, 2.63, 5.06, 6.36] };
+    same(limits("y ~ x1 + x2 + g", d, 0.5), [[4.20631031061163, 13.132952818851], [-0.0308953673983554, -0.000445306414938469], [-Infinity, Infinity], [-1.57972580179349, 1.01780616248305], [-2.87546247050829, 2.98239606913287]]);
+  });
+  it("a constant response", () => {
+    const d = { x1: [58.1, 47.7, 46.5, 32.1, 33.6, 61.6, 52.1, 50.4], x2: [0.8, 0.78, 0.65, 0.83, 0.53, 0.57, 0.68, 0.88], y: new Array<number>(8).fill(2) };
+    same(limits("y ~ x1 + x2", d, 0.75), [[2, Infinity], [-Infinity, 0], [-Infinity, 0]]);
   });
 });
