@@ -575,8 +575,7 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
   const residuals = y.map((z, i) => z - fitted[i]!);
   // (equal estimates leave no residual where the constant is in the model's space, whatever the rounding; without it, as
   // in a regression through the origin, they do. metafor gives 0 there too: experiments/fix1492/J10/03-metafor.txt)
-  const qeScaled = y.every((z) => z === y[0]) && residuals.every((r) => Math.abs(r) <= 1e-10 * Math.abs(y[0]!)) ? 0 : residuals.reduce((s, z, i) => s + weights[i]! * z * z, 0);
-  const qe = qeScaled / minVariance;
+  let qeScaled = y.every((z) => z === y[0]) && residuals.every((r) => Math.abs(r) <= 1e-10 * Math.abs(y[0]!)) ? 0 : residuals.reduce((s, z, i) => s + weights[i]! * z * z, 0);
   // P = D - D H D (D = diag(w), H = X C X', C = covNorm), in closed form without the k x k matrix (1.20.0, log 109:
   // k = 1000 studies took 22 s): tr P = sum w - sum w^2 h_ii, tr P^2 = sum w^2 - 2 sum w^3 h_ii + tr((C G)^2) with
   // G = X' D^2 X, P y = w * (y - X beta). P itself is formed only when asked for (the DL / HS standard errors).
@@ -587,14 +586,27 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
   const CG = covNorm.map((row) => Array.from({ length: p }, (_, b) => row.reduce((s, z, c) => s + z * G[c]![b]!, 0)));
   let trCG2 = 0;
   for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) trCG2 += CG[a]![b]! * CG[b]![a]!;
-  const tracePNorm = weights.reduce((s, w, i) => s + w - w * w * hii[i]!, 0);
+  let tracePNorm = weights.reduce((s, w, i) => s + w - w * w * hii[i]!, 0);
+  let traceP2Norm = weights.reduce((s, w, i) => s + w * w - 2 * w * w * w * hii[i]!, 0) + trCG2;
+  let py = residuals.map((z, i) => weights[i]! * z);
+  let contrastP: (() => number[][]) | undefined;
+  // (where p studies are far more precise than the others, these differences leave little but their rounding: the
+  // standard error of tau2 was 0.025 instead of 1.139, or NaN)
+  const sumSquares = weights.reduce((s, w) => s + w * w, 0);
+  if (k > p && !(tracePNorm > 2 ** -20 * sumWeights && traceP2Norm > 2 ** -20 * sumSquares)) {
+    const by = projectionByContrasts(y, weights, X);
+    if (by !== undefined) {
+      ({ trace: tracePNorm, traceSquare: traceP2Norm, py } = by);
+      if (qeScaled !== 0) qeScaled = by.q;
+      contrastP = by.matrix;
+    }
+  }
+  const qe = qeScaled / minVariance;
   const traceP = tracePNorm / minVariance;
-  const traceP2Norm = weights.reduce((s, w, i) => s + w * w - 2 * w * w * w * hii[i]!, 0) + trCG2;
   const traceP2 = traceP2Norm / minVariance / minVariance;
-  const py = residuals.map((z, i) => weights[i]! * z);
   let Pm: number[][] | null = null;
   const getP = (): number[][] =>
-    (Pm ??= Array.from({ length: k }, (_, i) => {
+    (Pm ??= contrastP?.() ?? Array.from({ length: k }, (_, i) => {
       const ci = matVec(covNorm, X[i]!);
       return Array.from(
         { length: k },
@@ -646,6 +658,66 @@ function weightedFitCore(y: number[], v: number[], X: number[][], tau2: number) 
     sumWeightsNorm: sumWeights,
     sumWeightSquaredNorm,
   };
+}
+/**
+ * tr P, tr P^2, P y, y'P y and P of P = W - W X (X'WX)^-1 X'W without the differences that cancel when p studies carry nearly all
+ * the weight. Those p rows (B, by elimination with pivoting on the weighted rows) are left out of the others by the
+ * contrasts z_j = y_j - u_j' y_B, u_j' = x_j' X_B^-1: with N these contrasts, P = N S^-1 N' and S = N' W^-1 N =
+ * D^-1 + U W_B^-1 U' (D the weights of the other rows), whose inverse is D - D U M U'D with M = (W_B + U'DU)^-1.
+ */
+function projectionByContrasts(y: readonly number[], w: readonly number[], X: readonly (readonly number[])[]): { trace: number; traceSquare: number; py: number[]; q: number; matrix: () => number[][] } | undefined {
+  const p = X[0]!.length, left = X.map((row, i) => row.map((v) => v * Math.sqrt(w[i]!))), inB = new Set<number>(), rows: number[] = [];
+  const used = new Set<number>();
+  for (let step = 0; step < p; step++) {
+    let at = -1, col = -1, top = 0;
+    left.forEach((row, i) => { if (!inB.has(i)) row.forEach((v, j) => { if (!used.has(j) && Math.abs(v) > top) [at, col, top] = [i, j, Math.abs(v)]; }); });
+    if (at < 0) return undefined;
+    inB.add(at); used.add(col); rows.push(at);
+    const pivot = left[at]!;
+    left.forEach((row, i) => {
+      if (inB.has(i)) return;
+      const f = row[col]! / pivot[col]!;
+      row.forEach((v, j) => (row[j] = j === col ? 0 : v - f * pivot[j]!));
+    });
+  }
+  const others = X.flatMap((_, i) => (inB.has(i) ? [] : [i])), d = others.map((i) => w[i]!), wB = rows.map((i) => w[i]!);
+  const crossed = (a: readonly (readonly number[])[], by: readonly number[]): number[][] =>
+    Array.from({ length: p }, (_, q) => Array.from({ length: p }, (_, c) => a.reduce((s, row, j) => s + by[j]! * row[q]! * row[c]!, 0)));
+  let U: number[][], M: number[][];
+  try {
+    // (u_j solves X_B' u = x_j)
+    const inverse = solve(Array.from({ length: p }, (_, j) => rows.map((i) => X[i]![j]!)), identity(p));
+    U = others.map((i) => matVec(inverse, X[i] as number[]));
+    M = solve(crossed(U, d).map((row, q) => row.map((v, c) => v + (q === c ? wB[q]! : 0))), identity(p));
+  } catch {
+    return undefined;
+  }
+  const times = (a: readonly (readonly number[])[], b: readonly (readonly number[])[]): number[][] => a.map((row) => b[0]!.map((_, c) => row.reduce((s, v, q) => s + v * b[q]![c]!, 0)));
+  const product = (a: readonly (readonly number[])[], b: readonly (readonly number[])[]): number => a.reduce((s, row, q) => s + row.reduce((t, v, c) => t + v * b[c]![q]!, 0), 0);
+  // with E = U'DU: S^-1 U = D U M W_B and U' S^-1 U = E M W_B; tr P = tr S^-1 + tr U'S^-1 U, and tr P^2 is the trace of
+  // the square of S^-1 (I + U U')
+  const MW = M.map((row) => row.map((v, c) => v * wB[c]!)), ESU = times(crossed(U, d), MW), SU = times(U, MW).map((row, j) => row.map((v) => v * d[j]!));
+  const h = U.map((u, j) => d[j]! * dot(u, matVec(M, u))), MG = times(M, crossed(U, d.map((v) => v * v)));
+  let trace = 0, traceSquare = product(MG, MG) + product(ESU, ESU);
+  d.forEach((v, j) => { trace += v * (1 - h[j]!); traceSquare += v * v * (1 - 2 * h[j]!) + 2 * SU[j]!.reduce((s, z) => s + z * z, 0); });
+  for (let q = 0; q < p; q++) trace += ESU[q]![q]!;
+  // P y = N S^-1 z
+  const z = others.map((i, j) => y[i]! - rows.reduce((s, b, q) => s + U[j]![q]! * y[b]!, 0));
+  const inner = matVec(M, Array.from({ length: p }, (_, q) => z.reduce((s, v, j) => s + d[j]! * U[j]![q]! * v, 0)));
+  const q = z.map((v, j) => d[j]! * (v - dot(U[j]!, inner))), py = new Array<number>(y.length).fill(0);
+  others.forEach((i, j) => (py[i] = q[j]!));
+  rows.forEach((i, c) => (py[i] = -q.reduce((s, v, j) => s + v * U[j]![c]!, 0)));
+  const matrix = (): number[][] => {
+    const out = y.map(() => new Array<number>(y.length).fill(0));
+    others.forEach((i, j) => {
+      const row = matVec(M, U[j]!);
+      others.forEach((g, c) => (out[i]![g] = j === c ? d[j]! * (1 - h[j]!) : -d[j]! * d[c]! * dot(U[c]!, row)));
+      rows.forEach((g, c) => (out[i]![g] = out[g]![i] = -SU[j]![c]!));
+    });
+    rows.forEach((i, a) => rows.forEach((g, c) => (out[i]![g] = ESU[a]![c]!)));
+    return out;
+  };
+  return { trace, traceSquare, py, q: z.reduce((s, v, j) => s + v * q[j]!, 0), matrix };
 }
 function determinantSmall(a: number[][]): number {
   const n = a.length,
@@ -705,6 +777,8 @@ function tau2StandardError(
   }
   if (method === "SJ") {
     const initial = sjCrudeStart(y);
+    // (equal estimates: the start is 0, and the estimate and its standard error with it, as metafor)
+    if (initial === 0 && df > 0) return 0;
     if (!(initial > 0) || df <= 0) return NaN;
     const initialFit = fitAt(initial);
     return ((initial / df) * Math.sqrt(2 * tracePVPV(initialFit.P, V))) / initialFit.minVariance;

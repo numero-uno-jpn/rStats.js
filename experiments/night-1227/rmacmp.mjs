@@ -1,0 +1,7 @@
+// old against new rma on random data: ordinary variances must give the same bits; extreme ones go to rmatruth.py
+import * as A from "../n5/fixed.mjs"; import * as B from "../n6/fixed.mjs"; import {writeFileSync} from "node:fs";
+let u=+(process.argv[2]??11);const r=()=>(u=(Math.imul(u,1664525)+1013904223)>>>0)/2**32;let n=0,same=0;const out=[];const T=Date.now(),s=(v)=>JSON.stringify(v,(k,q)=>typeof q==="number"&&!Number.isFinite(q)?String(q):q);
+while(Date.now()-T<12000){const k=3+Math.floor(r()*12),ex=r()<.4,yi=Array.from({length:k},()=>Math.round((r()*4-2)*100)/100),vi=yi.map(()=>ex?10**(r()*(r()<.3?-12:2)):.01+r()),mods=r()<.5&&k>4?yi.map(()=>[Math.round(r()*50)/10]):undefined,method=["REML","ML","DL","SJ","PM","EB","HE"][Math.floor(r()*7)];
+ const go=(R)=>{try{return R.rma(yi,vi,{method,...(mods?{mods}:{})})}catch(e){return String(e)}};const a=go(A),b=go(B);n++;if(s(a)===s(b))same++;else if(!ex){console.log("ORDINARY DATA DIFFER",method,s({yi,vi,mods}),a.tau2,b.tau2,(a.se_tau2??a.seTau2??a["se.tau2"]),(b.se_tau2??b.seTau2??b["se.tau2"]));}
+ if(ex&&(method==="REML"||method==="DL")&&out.length<250&&typeof b!=="string")out.push({yi,vi,mods,method,old:[a.tau2,(a.se_tau2??a.seTau2??a["se.tau2"]),a.I2].map(String),now:[b.tau2,(b.se_tau2??b.seTau2??b["se.tau2"]),b.I2].map(String),w:b.warnings});}
+console.log({n,same});writeFileSync(new URL("rmaex.json",import.meta.url),JSON.stringify(out));

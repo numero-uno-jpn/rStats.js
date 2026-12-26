@@ -1,0 +1,3 @@
+import * as A from "../n5/fixed.mjs"; import * as B from "../n6/fixed.mjs";
+let u=5;const r=()=>(u=(Math.imul(u,1664525)+1013904223)>>>0)/2**32;const c={};const T=Date.now();const s=(v)=>JSON.stringify(v,(k,q)=>typeof q==="number"&&!Number.isFinite(q)?String(q):q);
+while(Date.now()-T<15000){const N=4+Math.floor(r()*25),t=Array.from({length:N},()=>1+Math.floor(r()*15)),e=t.map(()=>Math.floor(r()*3)),p=1+Math.floor(r()*2),x=t.map(()=>Array.from({length:p},()=>r()<.6?.7:Math.round(r()*20)/10));const go=R=>{try{return R.crr(t,e,x)}catch(q){return String(q)}};const a=go(A),b=go(B);const k=s(a)===s(b)?(typeof b==="string"?"same error":"same fit"):typeof b==="string"?"now singular":"DIFFERENT";c[k]=(c[k]??0)+1;}console.log(c);

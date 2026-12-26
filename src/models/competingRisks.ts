@@ -736,6 +736,16 @@ export function crr(
       if (t[i] === uftime[j] && s[i] === failcodeValue) weights[j]![i] = 1;
     }
   }
+  // A column with one value within every risk set says nothing about its coefficient: the information is 0, but where the
+  // rounding of the means left 1e-17 of it the result was a coefficient from nothing (4.8 with a standard error of 0.57).
+  // The error is that of an information of exactly 0, as R's
+  for (let a = 0; a < p; a++) {
+    const silent = weights.every((w, j) => {
+      const at = w.findIndex((v) => v > 0), rows = zByTime[p2 === 0 ? 0 : j]!;
+      return w.every((v, i) => !(v > 0) || rows[i]![a] === rows[at]![a]);
+    });
+    if (silent) throw new Error(`the system is exactly singular: U[${a + 1}, ${a + 1}] = 0`);
+  }
   // the failures at each failure time (tabled once: counted inside the loops over the subjects it made crr O(n^4))
   const failures = uftime.map((u) => t.map((v, i) => (v === u && s[i] === failcodeValue ? i : -1)).filter((i) => i >= 0));
   const evaluate = (beta: readonly number[]): CrrState => {
