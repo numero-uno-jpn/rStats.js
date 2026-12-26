@@ -25,18 +25,21 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は手元で通っている。
 
 ### 次にやること
-**2026-12-26 の区切り。ここから始める:**
-- (a) claude-code-work #31 に ChatGPT の答えが来ていれば読み、R の出力で確かめて、D1708 (worktree weightit) を直す。
-- (b) nucbox の報告を見る: Mac の `~/repos/EMUYN/rstats-fuzz` で `echo 'ops/watch.sh report' | ops/send.sh`。最初の新しい種類は `aov` の TukeyHSD (aov#60002992) と summary (aov#60127271)。
-- (c) `glm` などの「R より尤度が高いので説明済み」とする規則 (`config/known.mjs`) を 1 つずつ見直す (coxph の規則は誤りを隠していたので直した)。
-- (d) 次の版にまとめる: `dev/fix-1.49.4` (関係する試験は通過: glm 212 ファイル 3347 件、時系列・固有値 110 ファイル 2086 件) と `dev/weightit-asympt`。関数が増えるので 1.50.0 を提案する (未決定)。その前に `rq` の `se: "rank"`、`smoothSpline`、デモの例、独立レビュー、ブランチの CI (full)。push・公開はユーザーに確認。
+**2026-12-26 の区切り (2 回目)。ここから始める:** 前の (a)〜(c) と、(d) の準備は終わった。
+- 残り: `dev/fix-1.49.4` (worktree uispec) と `dev/weightit-asympt` (worktree weightit) を次の版にまとめる → ブランチの CI (full) → 公開。版の番号は 1.50.0 を提案 (未決定)。どちらも未 push。push・公開はユーザーに確認。両方で変わるのは CHANGELOG (`## Unreleased`) と differences (D1707・D1708 は weightit、D1709 は uispec)、生成物は `node scripts/differences.mjs render` で作り直す。
+- 済んだこと (2026-12-26): D1708 は WeightIt 2.1.0 の誤りで 2.2.0 では直っている (286 例で一致、作者への報告は不要)。既知の違いの規則の点検 (experiments/fuzz-known-audit-2026-12-26.ja.md)。`smoothSpline` の GCV の桁落ち (D1709、experiments/spline-gcv/)、谷の選び方は R と同じまま (決定)。`rq` の `se: "rank"` のエラー (experiments/rq-rank-path/)。デモの例 2 つ。独立レビュー (指摘 4 件、3 件を直した: `minRootModulus`、`smoothSpline` の極端な lambda、`survfit` の `cluster` の速さ)。
+- `rstats-fuzz` の main に未 push のコミット `9c86e28` (規則 2 つと `audit`)。push・nucbox での pull・常時運転の再起動はユーザーに確認。
 
 1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
 2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験) を流し続けている。一晩の試運転 (882 万件) は合格し、2026-12-26 07:00 ごろから**全関数の常時運転中** (1.49.3、種 60000000 から、CPU 5 スレッド、未確認 20 種類で自動停止、再起動後も再開)。nucbox の `~/repos/rstats-fuzz` で `ops/watch.sh status`・`report`・`pause`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書き、push して nucbox で pull。設計は briefs/differential-fuzzing.ja.md。
    - 試運転で見つけた誤り (`glm` の step size エラーと収束前の停止、`arima` の根の計算) は `dev/fix-1.49.4` (worktree uispec) で直した。試験は `test/fix1494.test.ts`。直した版と 1.49.3 は `experiments/fuzz-nucbox-tools/regress.mjs` で比べた。
    - **`dev/fix-1.49.4` と `dev/weightit-asympt` は別々のブランチで、どちらも未 push。** 次の版でまとめる (CHANGELOG はどちらも `## Unreleased`)。
-   - claude-code-work #30 (IPTW の重みの推定まで考えた分散) は `dev/weightit-asympt` (worktree weightit、`ffbd08d8a`・`fbaa3f9c9`) で実装済み: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster`。期待値の表とは、Cox の `asympt` の標準誤差 2 行だけ違う (ATE 0.196503 対 WeightIt 0.198221、ATT 0.202710 対 0.200260)。WeightIt の誤りの疑い (D1708)。私が別に、データを 1・2・4 倍に複製して 1 人ずつ抜き、重みの推定からやり直した外挿値は ATE 0.196255、ATT 0.202653 で、rStats.js を支持した。ユーザーの決定 (2026-12-26): Cox は今の値のまま (WeightIt に合わせない)、Issue の合成データ 240 行は公開 repo に入れてよい。WeightIt のコードの確認を ChatGPT に頼んだ (claude-code-work #31、答えはその Issue のコメントに来る。来たら D1708 の「疑い」を直し、答えは R の出力で確かめてから使う)。残り: デモの例 (`test/demo.test.ts` の NOT_IN_DEMO_YET)、独立レビュー、Issue への返信 (公開の後)。
-3. 次の版へ回したもの: smoothSpline の GCV の桁落ち、smoothSpline の GCV の谷が 2 つあるときの選び方 (R の結果を見て決める)、rq の `se: "rank"` のエラー (34 件)、決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
+   - claude-code-work #30 (IPTW の重みの推定まで考えた分散) は `dev/weightit-asympt` (worktree weightit、`ffbd08d8a`・`fbaa3f9c9`) で実装済み: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster`。期待値の表とは、Cox の `asympt` の標準誤差 2 行だけ違う (ATE 0.196503 対 WeightIt 0.198221、ATT 0.202710 対 0.200260)。WeightIt の誤りの疑い (D1708)。私が別に、データを 1・2・4 倍に複製して 1 人ずつ抜き、重みの推定からやり直した外挿値は ATE 0.196255、ATT 0.202653 で、rStats.js を支持した。ユーザーの決定 (2026-12-26): Cox は今の値のまま (WeightIt に合わせない)、Issue の合成データ 240 行は公開 repo に入れてよい。WeightIt 2.2.0 の実行結果で確定した (上)。残り: Issue への返信 (公開の後)。
+3. 次の版へ回したもの:
+   - `glm` の二項・ロジットで極端なオフセット (標準偏差 20 など): 確率を丸めの限界で止めるので逸脱度も頭打ちになり、誤った当てはめを `converged: true` で返すことがある (小さいデータ 1000 件で 212 件、1.49.3 では 202 件とエラー 65 件)。R も同じ例で係数 1e15 を収束と返す。直すには上限の扱いを変える必要があり、ほかの当てはめに影響しうる (独立レビューの指摘 3、今回は直さないとユーザーが決定)。
+   - `smoothSpline`: x がほぼ重なるデータで n - df が 0.1 より大きい所の誤差。`rq` の rank: ほぼ同じ行が 2 つあるデータで 1 件エラー (`rq#30107401`)。
+   - `arima`: 単位根の近くで少し高い尤度が残る約 25 例、MA の根が 1 に近い例の標準誤差 (点検の記録)。
+   - 決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
 4. R への報告の候補 (送るのはユーザー): `arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
 
 ### 照合の道具と記録
