@@ -465,7 +465,13 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
       refined = { C, V };
       if (!again) break;
     }
-    if (!converged || refined === undefined) { ({ b, cur, converged, iter } = before); refined = undefined; }
+    if (!converged || refined === undefined) {
+      // no maximum either way: the point of the higher likelihood is kept. On separated data beside a value of 1e8 the
+      // first steps stopped halfway (deviance 2.77), these go on towards the limit (0)
+      if (before.converged || !(cur.f < before.cur.f)) ({ b, cur, converged, iter } = before);
+      else converged = false;
+      refined = undefined;
+    }
   }
   const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
   if (refined === undefined && converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON)) && growing(xs)) {

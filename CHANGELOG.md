@@ -26,6 +26,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.
 - `arima`: some fits stopped with "the eigendecomposition did not converge" (seasonal models, about 1 in 50,000 of ordinary data) or "non-finite finite-difference value" (a series that changes seldom).
+- `ets` (and `holt`, `hw`, `stlf`, `forecast` that use it): with a trend, the fit could stop at the lower of two maxima of the likelihood, with a small `beta`, and another model was then chosen (cyclic series above all: about 3 in 10 of simulated ones). The search has further starting values now, and takes 1.4 to 2.6 times as long. `beta` fixed above 0.9 (and `gamma` or `alpha` close to its limit) is fitted instead of the error "no model able to be fitted".
+- `nls`: a fit that had reached the solution to about 8 digits could end in the error "step factor reduced below minFactor" (rare, long data).
+- `multinom`: on separated data with a very large value the coefficients stopped halfway, with a deviance far above the limit; the warning is as before.
 - `minRootModulus`: where the last coefficient is far below the others, the smallest root was off by up to 1e-4 (0 for a last coefficient of about 1e-20 or less).
 - `eigen` of a matrix that is not symmetric: the iteration could go on without converging; it now takes further exceptional shifts.
 - `rqSummary` with `se: "rank"`: the error "rank inversion: the path of the test could not be followed" for some data with ties, and for a response that is constant or fitted exactly; the limits are now given.

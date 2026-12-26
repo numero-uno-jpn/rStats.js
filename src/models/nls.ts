@@ -824,6 +824,22 @@ function fitCore(
       if (stepNorm <= stepTolerance * 10) {
         converged = true; break;
       }
+      // At the solution up to a step whose promised decrease is below the rounding of the objective: the objective cannot
+      // show the step, and the fit ended in the error below (231 rows of ordinary data, a step of 1.0003e-8; or a curve
+      // that an outlier makes almost a line, b = 4580 with a step of 0.3 and a standard error far above it). A longer
+      // step only where the rounding of the residuals leaves the parameters determined, as above. The step is taken where
+      // the objective stays the same to its rounding
+      if (predictedDecrease <= noise && (stepNorm <= Math.sqrt(control.tol)
+        || (stepNorm <= 1e-3 && roundingStepFloor(current.jacobian, colScale, current.residuals, y, weights, scaledMatrix, scales)
+          ?.every((f, i) => f <= Math.sqrt(control.tol) * (1 + Math.abs(values[i]!)))))) {
+        try {
+          const last = algorithm === "plinear"
+            ? evaluateProfiled(expr, rows, y, weights, names, fullCandidate)
+            : evaluate(expr, rows, y, weights, names, fullCandidate, algorithm);
+          if (last.objective <= current.objective + 64 * noise) { values = fullCandidate; current = last; }
+        } catch { /* Keep the current point when the full step leaves the expression domain. */ }
+        converged = true; break;
+      }
       failureReason = "step factor reduced below minFactor";
       break;
     }

@@ -97,8 +97,8 @@ export const KNOWN: KnownFuzz[] = [
   // (stlm with a Box-Cox lambda, biasadj and a missing value, D1247: forecast 9.1.0 takes the variance of the observed
   // residuals, as rStats.js; 9.0.2 gave NA fitted values)
   { fn: "stlm", when: boxCoxFar, reason: NEW_TS_42 },
-  // (forecast.stlm of such a series, #387 with a missing value, agrees from 1.48.0: the multiplicative log-likelihood
-  // counts log|mu| at the missing times as R's, D1557)
+  // (#387: values of 1e8 that differ by 1e-5; rStats.js's further starts of 1.50.0 reach a damped trend, R chooses no trend)
+  { fn: "forecast.stlm", when: (c) => Math.abs(mean(c)) >= 1e10 * (Math.max(...observed(c)) - Math.min(...observed(c))), reason: NEW_TS_42 },
   {
     fn: "forecast",
     when: (c) => series(c).length <= 5,
