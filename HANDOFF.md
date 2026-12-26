@@ -27,9 +27,15 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 ### 次にやること
 **2026-12-26 の区切り (3 回目)。ここから始める:** 1.50.0 の中身は `dev/w-1.50` (worktree uispec、未 push) にまとめた。ユーザーの決定で、公開の前に差分ファジングを 1 日流して結果を見る。
 - 次 (2026-12-27): nucbox の常時運転の報告を読む → 要る修正 → push・ブランチの CI (full、1 回だけ)・公開 (それぞれユーザーに確認) → claude-code-work #30 に返信 (確認)。
-- 常時運転は `dev/w-1.50` の 8c758586c の bundle で流している (2026-12-26 11:17 から、種 70000000 から、出力は nucbox の `~/fuzz/watch150`)。報告: `echo 'FUZZ_OUT=$HOME/fuzz/watch150 ops/watch.sh report' | ops/send.sh` (Mac の rstats-fuzz で)。1.49.3 の運転 (`~/fuzz/watch`) は未確認 21 種類で止まった。
+- 常時運転は `dev/w-1.50` の df978d264 の bundle で流している (2026-12-26 16:55 から、種 90000000 から、出力は nucbox の `~/fuzz/watch150b`)。報告: `echo 'FUZZ_OUT=$HOME/fuzz/watch150b ops/watch.sh report' | ops/send.sh` (Mac の rstats-fuzz で)。前の運転は残してある: 8c758586c は `~/fuzz/watch150` (1,206 万件、未確認 10 種類)、1.49.3 は `~/fuzz/watch` (未確認 21 種類で止まった)。版を替えるときは `FUZZ_OUT` も新しくする (版の名前にフォルダが入り、同じ所では前の結果の退避に失敗しうる。未確認)
+- `watch150` の未確認の仕分け (2026-12-26、`src` はまだ直していない。直すかはユーザーに確認):
+  - **`lda` (R と違う、直せる)**: ほぼ重なる変数の組を捨てる境目。R は相関の形の固有値が `tol^2 (n - g) / (n - 1)` より大きければ残す (R の出力の二分探索、24 組で一致)。rStats.js の `correlationRank` は `tol^2`。例 lda#70066960
+  - **`multinom` (rStats.js の誤り)**: 遠い外れ値と `I(x^2)` で反復が最大の手前で止まり、最大値があるのに「存在しない (分離)」と警告し、標準誤差が約 7〜10 % 小さい。60 桁の計算は R と一致。例 multinom#70003522
+  - **`holtWinters` (rStats.js だけエラー)**: 乗法で "L-BFGS-B needs finite values of 'fn'"。例 tsTools#70218746
+  - 誤りではない: `hclust` (同じ距離の組の選び方、どちらの高さも起こりうる)、`mantelhaenTest` (rStats.js が正しい)、`quadeTest` (同じデータを整数にすると R も NaN)、対応のある `tTest` (差がすべて 0、意図した扱い)、`rq` の `ker` (R だけエラー) と `nid` (解が複数、目的関数は同じ)、`geeglm` (分散が 0 に近い、または相関が下限 -1/(m-1))、`stl` と `holtWinters` の SSE (0 付近の丸め)
+- claude-code-work #33 (平均・分散の計算を部分和に分けて速くする提案、rStats.cpp から): 採否はユーザーに確認。Mac での測定は 4 分割で `mean` 2.5 倍・`variance` 2.3 倍・`tTest` 1.3〜1.5 倍 (n >= 64)、乱数 10 万組で 6 つの公開関数の結果はすべて同じ
 - その 21 種類: R だけがエラーの大半は道具の問題 (前の例が残した R の `na.action`。`rstats-fuzz` b60063d で例ごとに戻す)。`loess` の区切り方は直した (D0906、experiments/loess-cells/)。rStats.js が正しいもの: `mantelhaenTest` (推定値は 30 桁の計算と一致、統計量は R の丸め)、`nls` の標準誤差と `glm` の p (R の反復が早く止まる)、`loess` の遠い外れ値。`tTest` は差がすべて 0 で mu が 0 でないとき、R は -Inf、rStats.js はエラー (意図した扱い)。これらは新しい運転にもまた出る (台帳には未記入)。
-- claude-code-work #32 (0 から遠いデータの桁落ち): 同じ型の 22 関数をまとめて直した (D1710、experiments/far-from-zero/log.ja.md、test/farFromZero.test.ts)。ユーザーの決定で 1.50.0 に入れる。Issue への返事と、常時運転をこの版に差し替えることはユーザーに確認。
+- claude-code-work #32 (0 から遠いデータの桁落ち): 同じ型の 22 関数をまとめて直した (D1710、experiments/far-from-zero/log.ja.md、test/farFromZero.test.ts)。ユーザーの決定で 1.50.0 に入れる。df978d264、Issue に返事済み。公開したら Issue を閉じる (確認)。
 - 規則 `loess-small-cells` は外した (rstats-fuzz 92bf99c)。台帳の `loess` の「open」は新しい誤りを隠しうるので、R の `direct` と一致する例だけを自動で除く案を考える。
 - 差分ファジングの対象に入っていない新しい関数: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster` (R の側に WeightIt 2.2.0 が要る)。公開後に足す案。
 - 済んだこと (2026-12-26): D1708 は WeightIt 2.1.0 の誤りで 2.2.0 では直っている (286 例で一致、作者への報告は不要)。既知の違いの規則の点検 (experiments/fuzz-known-audit-2026-12-26.ja.md)。`smoothSpline` の GCV の桁落ち (D1709、experiments/spline-gcv/)、谷の選び方は R と同じまま (決定)。`rq` の `se: "rank"` のエラー (experiments/rq-rank-path/)。デモの例 2 つ。独立レビュー (指摘 4 件、3 件を直した: `minRootModulus`、`smoothSpline` の極端な lambda、`survfit` の `cluster` の速さ)。
