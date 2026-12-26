@@ -24,6 +24,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `rqSummary` with `se: "rank"`: the error "rank inversion: the path of the test could not be followed" for some data with ties, and for a response that is constant or fitted exactly; the limits are now given.
 - `loess` (and `loessSmooth`): where values of x are repeated often, the cells of the interpolated surface were not R's and the fitted values differed (up to 23 % of the range of y in random data, usually far less). They are now R's (D0906).
 - `smoothSpline`: where the curve goes through nearly all points (df near the number of unique x), GCV and CV were rounding, often far too small, and such a fit was chosen in place of the true minimum. They are now computed without the loss of digits there. With a knot at every x (fewer than 50 unique x values, or `allKnots: true`) it is also faster with many knots.
+- Data far from 0 against their spread (timestamps, identifiers): `onewayTest`, `tTest`, `zTest`, `pairwiseTTest`, `TukeyHSD`, `tukeyTest`, `gamesHowellTest`, `tamhaneT2Test`, `scheffeTest`, `scheffePostHoc`, `dunnettTest`, `williamsTest`, `leveneTest` (about the means), `cohensD`, `hedgesG`, `tTOST`, `manova`, `scale`, `prcomp`, `princomp`, `ar` and `smoothSpline` rounded the means before subtracting them. For values a billion times their spread the statistics were off by about 1e-6, as R's still are; they are now those of the same data near 0 (D1710; claude-code-work #32). Other data give the same results, bit for bit.
 
 ## 1.49.3 - 2026-12-25
 

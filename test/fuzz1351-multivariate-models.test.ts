@@ -272,11 +272,6 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1207 (NEW-mv-7, ill-posed): a discriminant direction of a singular value below 5 % of the largest (an outlier's group): its scores are determined only to about 1e-9 of their scale, and agree with R's to 1e-8",
   },
-  ...(["manova", "summary.manova"] as const).map((fn): KnownFuzz => ({
-    fn,
-    when: (c) => has(c, "offset") && has(c, "constant") && (/^residuals have rank \d+ < \d+$/.test(c.r.error ?? "") || nums(rv(c).Pillai).some((v) => v > 1)) && js(c) !== undefined,
-    reason: "D1208 (NEW-mv-14, r-bug, the same rounding): a response constant within groups on an offset of 1e8: R's residual rank decision is at the rounding (manova-rank1: 3 of 35 decisions at 1e8 differ) and its statistics where it goes on are garbage (Pillai 1.0000000019 above 1, an F of -2.7e9 and NA p-values); rStats.js keeps the rank and the finite statistics",
-  })),
   {
     fn: "predict.lda",
     when: (c) => has(c, "offset") && within(c, ["posterior", "x"], 1e-6),

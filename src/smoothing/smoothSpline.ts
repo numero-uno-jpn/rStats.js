@@ -23,6 +23,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolve } from "../internal/denseHelpers.js";
+import { farOrigin } from "../internal/summary.js";
 import { bsplineValues } from "../models/formulaExpr.js";
 import { localMin } from "../optim/localmin.js";
 import { IQR } from "../descriptive/quantile.js";
@@ -353,7 +354,10 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   // and a near-straight line came back). The fit is that of y / sc, a power of 2, scaled back
   const big = y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
   const sc = big > 2 ** 256 || (big > 0 && big < 2 ** -256) ? 2 ** Math.round(Math.log2(big)) : 1;
-  const yv = sc === 1 ? y : y.map((v) => v / sc);
+  // y far from 0 against its spread: the fit of y less an exact origin (farOrigin), put back at the end. The criterion
+  // was the rounding of the residuals there, and its minimum a wrong one (R gives df 25 for a straight line 2^30 from 0)
+  const origin = farOrigin([y]);
+  const yv = sc === 1 && origin === 0 ? y : y.map((v) => (v - origin) / sc);
   // the weights scaled to sum to the number of observations with positive weight
   const npos = wGiven.filter((v) => v > 0).length;
   const wsum = wGiven.reduce((a, b) => a + b, 0);
@@ -547,13 +551,14 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const fitted = Array.from({ length: n0 }, (_, i) => last.f[groupOf[i]!]!);
   // back to the scale of y (the criteria are squares; the one of a df target is not one of y)
   const back = (v: number[]): number[] => (sc === 1 ? v : v.map((t) => t * sc));
+  const level = (v: number[]): number[] => (origin === 0 ? back(v) : v.map((t) => t * sc + origin));
   const square = (v: number): number => v * sc * sc;
   return reported("smoothSpline", {
-    x: ux, y: back(last.f), w: wk, yin: back(yin), lev: last.lev, df: last.df, lambda: last.lambda, spar, ratio,
+    x: ux, y: level(last.f), w: wk, yin: level(yin), lev: last.lev, df: last.df, lambda: last.lambda, spar, ratio,
     crit: dfTarget === undefined ? square(crit) : crit,
     cvCrit: square(cv ? last.cvCrit : last.gcv), penCrit: square(last.penCrit), iter,
-    fit: { knot, nk, coef: back(last.coef), min, range },
-    fitted: back(fitted), residuals: back(yv.map((v, i) => v - fitted[i]!)), warnings,
+    fit: { knot, nk, coef: level(last.coef), min, range },
+    fitted: level(fitted), residuals: back(yv.map((v, i) => v - fitted[i]!)), warnings,
   });
 }
 

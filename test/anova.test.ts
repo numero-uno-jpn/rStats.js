@@ -1,4 +1,5 @@
 // aov of samples (its aovSummary), TukeyHSD and zTest against R (oracle/anova.R; BSDA::z.test)
+import { farValue, near } from "./helpers/farData.js";
 import { describe, expect, it } from "vitest";
 import { anova, aov, aovSummary, lm, TukeyHSD, zTest } from "../src/index.js";
 import type { Alternative, AovStrataFit } from "../src/index.js";
@@ -91,10 +92,19 @@ htestSuite({
     [c.args.sigmaX, c.args.sigmaY].some((v) => v !== undefined && !(Number(v) > 0))
       ? { expected: { error: "sigmaX and sigmaY must be positive finite numbers" }, reason: "BSDA accepts a known standard deviation <= 0" }
       : undefined,
-  knownDifference: (_a, field, expected, actual) => {
+  knownDifference: (a, field, expected, actual) => {
     if (field === "confInt" && Number.isNaN(expected) && !Number.isFinite(actual)) return "BSDA reports NA for the open end of a one-sided interval";
     if (field === "pValue" && Math.abs(actual - expected) <= 1e-15) return "BSDA forms the upper tail as 1 - pnorm(z)";
-    return undefined;
+    // data of 1e8 and spreads of 1e-3: the same data less their first value (exact) give the true z, p and interval
+    const x = arg.vec(a.x)!, y = arg.vec(a.y), mu = arg.num(a.mu) ?? 0;
+    const o = farValue(y === undefined ? [x, [mu]] : [x, y]);
+    if (o === undefined || !["statistic", "pValue", "confInt"].includes(field)) return undefined;
+    const r = zTest(x.map((v) => v - o), y?.map((v) => v - o), defined({
+      sigmaX: arg.num(a.sigmaX), sigmaY: arg.num(a.sigmaY), mu: y === undefined ? mu - o : mu, alternative: arg.str<Alternative>(a.alternative), confLevel: arg.num(a.confLevel),
+    }));
+    const back = y === undefined ? o : 0;
+    const right = ([r[field as "statistic" | "pValue" | "confInt"]].flat() as number[]).map((v) => (field === "confInt" ? v + back : v));
+    return right.some((v) => near(actual, v) && !near(expected, v, 1e-13)) ? "BSDA rounds the means of data far from 0 before it subtracts them (D1710)" : undefined;
   },
 });
 

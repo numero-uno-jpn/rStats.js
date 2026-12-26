@@ -2,6 +2,7 @@
 // rStats.js from the behaviour specification oracle/tsmeta-behaviour.md with the details found in
 // experiments/tsmeta120-log.md (items 10-12). No R or package source was read.
 
+import { farOrigin, lessOrigin } from "../internal/summary.js";
 import { checkSteps } from "../internal/integer.js";
 import type { DataUsage } from "../internal/dataUsage.js";
 // generated: na-normalize.mjs (import)
@@ -359,7 +360,14 @@ export function ar(x: readonly number[], options: ArOptions = {}): ArResult {
   // far from unit scale (the squares near the ends of the range), the fit of x / c for a power of two c (exact), mapped
   // back (1.20.0, log 104); at ordinary scales the series itself (the MLE's optimiser is R's)
   const c = powerOfTwoScale(x.map(Number));
-  if (Math.abs(Math.log2(c)) <= 200) return reported("ar", arFit(x, options));
+  if (Math.abs(Math.log2(c)) <= 200) {
+    // a series far from 0 against its spread: the fit of the series less an exact origin (farOrigin; its mean rounded
+    // to a double is off by more there), where a mean is estimated
+    const o = options.demean === false ? 0 : farOrigin([x]);
+    if (o === 0) return reported("ar", arFit(x, options));
+    const f = arFit(lessOrigin(x, o), options);
+    return reported("ar", { ...f, xMean: f.xMean + o, x: x.map(Number) });
+  }
   const r = arFit(x.map((v) => Number(v) / c), options);
   const out = { ...r, varPred: r.varPred * c * c, xMean: r.xMean * c, ...(r.xIntercept !== undefined ? { xIntercept: r.xIntercept * c } : {}),
     residuals: r.residuals.map((v) => v * c), x: x.map(Number) };

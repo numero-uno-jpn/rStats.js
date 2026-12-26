@@ -29,10 +29,10 @@ Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は�
 - 次 (2026-12-27): nucbox の常時運転の報告を読む → 要る修正 → push・ブランチの CI (full、1 回だけ)・公開 (それぞれユーザーに確認) → claude-code-work #30 に返信 (確認)。
 - 常時運転は `dev/w-1.50` の 8c758586c の bundle で流している (2026-12-26 11:17 から、種 70000000 から、出力は nucbox の `~/fuzz/watch150`)。報告: `echo 'FUZZ_OUT=$HOME/fuzz/watch150 ops/watch.sh report' | ops/send.sh` (Mac の rstats-fuzz で)。1.49.3 の運転 (`~/fuzz/watch`) は未確認 21 種類で止まった。
 - その 21 種類: R だけがエラーの大半は道具の問題 (前の例が残した R の `na.action`。`rstats-fuzz` b60063d で例ごとに戻す)。`loess` の区切り方は直した (D0906、experiments/loess-cells/)。rStats.js が正しいもの: `mantelhaenTest` (推定値は 30 桁の計算と一致、統計量は R の丸め)、`nls` の標準誤差と `glm` の p (R の反復が早く止まる)、`loess` の遠い外れ値。`tTest` は差がすべて 0 で mu が 0 でないとき、R は -Inf、rStats.js はエラー (意図した扱い)。これらは新しい運転にもまた出る (台帳には未記入)。
-- 規則 `loess-small-cells` (rstats-fuzz の config/known.mjs) は D0906 を直したので要らない。外すかはユーザーに確認。
+- claude-code-work #32 (0 から遠いデータの桁落ち): 同じ型の 22 関数をまとめて直した (D1710、experiments/far-from-zero/log.ja.md、test/farFromZero.test.ts)。ユーザーの決定で 1.50.0 に入れる。Issue への返事と、常時運転をこの版に差し替えることはユーザーに確認。
+- 規則 `loess-small-cells` は外した (rstats-fuzz 92bf99c)。台帳の `loess` の「open」は新しい誤りを隠しうるので、R の `direct` と一致する例だけを自動で除く案を考える。
 - 差分ファジングの対象に入っていない新しい関数: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster` (R の側に WeightIt 2.2.0 が要る)。公開後に足す案。
 - 済んだこと (2026-12-26): D1708 は WeightIt 2.1.0 の誤りで 2.2.0 では直っている (286 例で一致、作者への報告は不要)。既知の違いの規則の点検 (experiments/fuzz-known-audit-2026-12-26.ja.md)。`smoothSpline` の GCV の桁落ち (D1709、experiments/spline-gcv/)、谷の選び方は R と同じまま (決定)。`rq` の `se: "rank"` のエラー (experiments/rq-rank-path/)。デモの例 2 つ。独立レビュー (指摘 4 件、3 件を直した: `minRootModulus`、`smoothSpline` の極端な lambda、`survfit` の `cluster` の速さ)。
-- `rstats-fuzz` の main に未 push のコミット `9c86e28` (規則 2 つと `audit`)。push・nucbox での pull・常時運転の再起動はユーザーに確認。
 
 1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
 2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験) を流し続けている。一晩の試運転 (882 万件) は合格し、2026-12-26 07:00 ごろから**全関数の常時運転中** (1.49.3、種 60000000 から、CPU 5 スレッド、未確認 20 種類で自動停止、再起動後も再開)。nucbox の `~/repos/rstats-fuzz` で `ops/watch.sh status`・`report`・`pause`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書き、push して nucbox で pull。設計は briefs/differential-fuzzing.ja.md。

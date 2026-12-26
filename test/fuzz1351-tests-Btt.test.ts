@@ -2,6 +2,7 @@
 // group B, briefs/check-1.35.1.ja.md; experiments/fuzz1351-tests-Btt.R, the arrays
 // briefs/check-1.35.1/arrays/fuzz1351-tests-Btt.json). TOSTER's messages and the warnings of its call (sorted) are
 // compared with rStats.js's warnings. See test/helpers/fuzz.ts.
+import { sameShifted } from "./helpers/farData.js";
 import { describe, expect, it } from "vitest";
 import { tsumTOST, tTOST, type TTOSTResult } from "../src/entries/tests.js";
 import { GLASS_REASON, tosterGlassHolds } from "./helpers/tosterGlass.js";
@@ -198,6 +199,12 @@ const KNOWN: KnownFuzz[] = ([
     { fn, when: (c) => { const o = options(c.opts); return o.eqb === undefined && o.lowEqbound > o.highEqbound; }, reason: "D0498: bounds in the wrong order are an error; TOSTER tests with them (check: lowEqbound > highEqbound without eqb)" },
   ]),
   { fn: "t_TOST", when: (c) => samplesOf(c).some(squaresOut), reason: "D0275: TOSTER's t_TOST on data around 1e±150 and beyond: its variances underflow (\"data are essentially constant\") or their squares overflow (t 0, SE Inf); rStats.js scales (check: the squares of a sample's deviations leave the doubles)" },
+  {
+    fn: "t_TOST",
+    when: safe((c) => c.input.y !== undefined && c.r.error === undefined &&
+      sameShifted(nums(c.input.x), nums(c.input.y), (x, y) => CALLS[c.fn]!.call({ ...c.input, x, y }, camelOptions(c.opts, true)) as Any, ["test", "smd"], 1e-8)),
+    reason: "D1710: two samples (or pairs) far from 0 against their spread: TOSTER rounds the two means before it subtracts them; rStats.js's t and standardised difference are those of the same data less one of their values, an exact shift (check: that)",
+  },
   { fn: "t_TOST", when: offsetIll, reason: "D1308 (NEW-Btt-1, ill-conditioned, both inexact): values of 1e8 with spreads of 1e-6: the rounding of the means moves t in its sixth digit, R's (long double sums) and rStats.js's differently (case 379: exact -0.48245, both -0.49908) (check: every sample's SD below 1e-12 of its mean)" },
   {
     fn: "t_TOST",

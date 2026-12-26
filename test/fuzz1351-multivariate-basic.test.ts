@@ -7,6 +7,7 @@
 // absolute value; linear algebra, as the linalg area). princomp's loadings and scores and cancor's coefficients are
 // unique up to the sign of each column: R's columns are turned as rStats.js turns its own (the largest absolute element
 // of each loading positive; cancor's columns by the sign of their first nonzero element) before the comparison.
+import { farValue, near } from "./helpers/farData.js";
 import { describe, expect, it } from "vitest";
 import {
   asDist, cancor, covWt, cov2cor, cutree, dist, hclust, mahalanobis, princomp, princompPredict, princompSummary, promax, varimax,
@@ -269,6 +270,19 @@ const KNOWN: KnownFuzz[] = [
       /^length of 'dimnames' \[2\] not equal to array extent$/.test(c.r.error ?? "") && js(c) !== undefined,
     reason: "D1198 (NEW-mv-1, r-bug): cutree with k of 2 or more values and h also given: ?cutree says k overrides h, but R names the columns by h and stops where their numbers differ (\"length of 'dimnames' [2] not equal to array extent\"; experiments/check1351-p2e-cutree1); rStats.js returns the clusters for k",
   },
+  // princomp: the scores of columns far from 0 against their spread
+  ...(["princomp", "predict.princomp"] as const).map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => {
+      const m = matOf(c.input), first = m[0]!.map((_, j) => farValue([column(m, j)]) ?? 0);
+      const own = nums(js(c)?.scores);
+      if (first.every((v) => v === 0) || own.length !== m.length * first.length || c.opts.newdata !== undefined) return false;
+      const z = princomp(m.map((r) => r.map((v, j) => v - first[j]!)), { cor: c.opts.cor === true }).scores!.flat();
+      const size = Math.max(...z.map(Math.abs));
+      return z.every((v, i) => near(Math.abs(own[i]!) / size, Math.abs(v) / size, 1e-8));
+    },
+    reason: "D1710: columns far from 0 against their spread: R rounds their means before it subtracts them, and its scores are off by that rounding; rStats.js's are those of the columns less one of their values, an exact shift (check: that)",
+  })),
   // varimax and promax
   ...(["varimax", "promax"] as const).map((fn): KnownFuzz => ({
     fn,

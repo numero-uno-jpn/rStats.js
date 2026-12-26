@@ -6,6 +6,7 @@
 // estimate), as its help page says; the eigenvectors' signs are not defined, and rStats.js orients each column so
 // that its largest absolute element is positive (Choice 4 of oracle/core129-behaviour.md; R's signs come from LAPACK).
 // generated: na-normalize.mjs (import)
+import { farOrigin, mean } from "../internal/summary.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { naCells } from "../internal/missing.js";
 import { reported, reportWarnings } from "../internal/warnings.js";
@@ -384,7 +385,12 @@ export function princomp(x: MatrixInput | null, options: PrincompOptions = {}): 
   // R's warning where both x and covmat are given (x is used for the scores only) (1.35.1, fuzz1351-multivariate-basic)
   const warnings = options.covmat !== undefined && x !== null ? ["both 'x' and 'covmat' were supplied: 'x' will be ignored"] : [];
   const out: PrincompResult = { sdev, loadings, center, scale, nObs, warnings };
-  if (rows !== undefined && options.scores !== false && options.covmat === undefined) out.scores = princompScores(out, rows);
+  if (rows !== undefined && options.scores !== false && options.covmat === undefined) {
+    // (columns far from 0 against their spread: less an exact origin, farOrigin, and their means the same way)
+    const origins = center.map((_, j) => farOrigin([rows.map((r) => r[j]!)]));
+    const own = center.map((c, j) => (origins[j] === 0 ? c : mean(rows.map((r) => r[j]! - origins[j]!))));
+    out.scores = princompScores({ ...out, center: own }, rows.map((r) => r.map((v, j) => v - origins[j]!)));
+  }
   return reported("princomp", out);
 }
 

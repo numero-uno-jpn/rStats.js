@@ -1,6 +1,7 @@
 import { tTest } from "../src/index.js";
 import { num } from "./helpers/fixture.js";
 import { arg, defined, htestSuite } from "./helpers/htest.js";
+import { farValue, near } from "./helpers/farData.js";
 
 htestSuite({
   name: "tTest",
@@ -21,8 +22,22 @@ htestSuite({
   floor: { confInt: (c) => Math.abs(num(c.expected.nullValue as string)) },
   // R forms the interval as mu + (t ± q) stdErr, which is NaN for an infinite mu; rStats.js takes the interval about the
   // estimate there (and where R's form cancels)
-  knownDifference: (args, field, expected) =>
-    field === "confInt" && Number.isNaN(expected) && !Number.isFinite(arg.num(args.mu) ?? 0) ? "R's interval is NaN for an infinite mu" : undefined,
+  knownDifference: (args, field, expected, actual) => {
+    if (field === "confInt" && Number.isNaN(expected) && !Number.isFinite(arg.num(args.mu) ?? 0)) return "R's interval is NaN for an infinite mu";
+    // data of 1e8 and spreads of 1e-3: the same data less their first value (exact) give the true t, p and interval
+    const x = arg.vec(args.x)!, y = arg.vec(args.y), mu = arg.num(args.mu) ?? 0;
+    const o = arg.bool(args.paired) === true ? undefined : farValue(y === undefined ? [x, [mu]] : [x, y]);
+    if (o === undefined || !["statistic", "pValue", "confInt"].includes(field)) return undefined;
+    const r = tTest(x.map((v) => v - o), y?.map((v) => v - o), defined({
+      alternative: arg.str<"two.sided" | "less" | "greater">(args.alternative), mu: y === undefined ? mu - o : mu,
+      varEqual: arg.bool(args.varEqual), confLevel: arg.num(args.confLevel),
+    }));
+    const back = y === undefined ? o : 0;
+    const right = [r[field as "statistic" | "pValue" | "confInt"]].flat().map((v) => (field === "confInt" ? v + back : v));
+    // (a p of 1e-105 relative to itself)
+    const u = field === "pValue" ? right[0]! : 1;
+    return right.some((v) => near(actual / u, v / u) && !near(expected / u, v / u, 1e-13)) ? "R rounds the means of data far from 0 before it subtracts them (D1710)" : undefined;
+  },
   // R's variances of data around 1e-200 underflow to 0 (it stops with "data are essentially constant"), and those of
   // widely spread data around 1e300 overflow to Inf (it reports a standard error of Inf). rStats.js scales the data by
   // a power of 2 first, so these cases are compared with its result for the data scaled by 2^600 or 2^-600 (exact),

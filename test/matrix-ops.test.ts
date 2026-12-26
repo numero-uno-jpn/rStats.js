@@ -1,4 +1,5 @@
 // Matrix arithmetic and construction, lu and prcomp against R (oracle/matrix.R; Matrix::lu for lu)
+import { farValue, near } from "./helpers/farData.js";
 import {
   add, cbind, diag, divide, kronecker, lu, matMul, matrix, multiply, outer, prcomp, rbind, seq, subtract, t,
 } from "../src/index.js";
@@ -46,9 +47,17 @@ htestSuite({
   floor: { rotation: 1, x: 1 },
   // the small components of an ill-conditioned matrix are determined only to eps times the condition number
   // d_max / d_min (case 10, uncentred: 1.5e6 / 0.6; R and rStats.js are both 2e-11 from 50-digit values there)
-  knownDifference: (a, _field, expected, actual) => {
+  knownDifference: (a, field, expected, actual) => {
     const opt = (x: HTestArg | undefined) => (typeof x === "boolean" ? x : arg.vec(x));
     const { sdev } = prcomp(arg.mat(a.x)!, defined({ center: opt(a.center), scale: opt(a.scale) }));
+    // a column of 1e4 or more against its spread: the scores of the columns less their first values (exact)
+    const m = arg.mat(a.x)!, first = m[0]!.map((_, j) => farValue([m.map((r) => r[j]!)]) ?? 0);
+    if (field === "x" && first.some((v) => v !== 0) && opt(a.center) !== false && !Array.isArray(opt(a.center))) {
+      const z = prcomp(m.map((r) => r.map((v, j) => v - first[j]!)), defined({ scale: opt(a.scale) }));
+      if (z.x.flat().some((v) => near(Math.abs(actual), Math.abs(v)) && !near(Math.abs(expected), Math.abs(v), 1e-13))) {
+        return "R rounds the column means of data far from 0 before it subtracts them (D1710)";
+      }
+    }
     const kappa = sdev[0]! / sdev[sdev.length - 1]!;
     return Math.abs(actual - expected) <= 1e-14 * kappa * Math.max(1, Math.abs(expected))
       ? "ill-conditioned: agreement to eps times the condition number"

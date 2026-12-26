@@ -11,6 +11,7 @@ import { design } from "../models/modelMatrix.js";
 import { parseFormula } from "../models/formula.js";
 import { attachFormulaInfo, formulaModelInfo, type FormulaModelInfo } from "../models/formulaPredict.js";
 import type { DataFrame } from "../models/modelFrame.js";
+import { farOrigin } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { type NaActionOptions, type NaActionResult, withNaAction } from "../models/naAction.js";
 import { formulaMissing } from "../models/naFail.js";
@@ -276,9 +277,15 @@ function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}
   if (p < 2) throw new RangeError("need multiple responses");
   const scales = names.map((_, j) => { let m = 0; for (const row of y) m = Math.max(m, Math.abs(row[j]!)); return m === 0 ? 1 : m; });
   const inverseScales = scales.map((s) => 1 / s);
-  const ys = inverseScales.every(Number.isFinite)
+  let ys = inverseScales.every(Number.isFinite)
     ? scaleRows(y, inverseScales)
     : y.map((row) => row.map((v, j) => v / scales[j]!));
+  const interceptCols = d.assign.map((a, i) => a === 0 ? i : -1).filter((i) => i >= 0);
+  // a response far from 0 against its spread, in a model with an intercept: the fits of the response less an exact
+  // origin (farOrigin), which only the intercept's own row and coefficient need
+  const origins = names.map((_, j) => (interceptCols.length === 1 && d.x.every((r) => r[interceptCols[0]!] === 1) ? farOrigin([y.map((r) => r[j]!)]) : 0));
+  const whole = ys;
+  if (origins.some((o) => o !== 0)) ys = y.map((r) => r.map((v, j) => (v - origins[j]!) / scales[j]!));
   const full = qr(d.x, { tol });
   const residual = qrResid(full, ys) as number[][];
   const e = cross(residual);
@@ -308,11 +315,10 @@ function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}
   const assignments = d.assign;
   let prevFit = zeros(n, p);
   let prevRank = 0;
-  const interceptCols = assignments.map((a, i) => a === 0 ? i : -1).filter((i) => i >= 0);
   if (interceptCols.length) {
     const q0 = qr(d.x.map((r) => interceptCols.map((j) => r[j]!)), { tol });
     const fit0 = qrFitted(q0, ys) as number[][];
-    const h0 = cross(fit0);
+    const h0 = cross(whole === ys ? fit0 : qrFitted(q0, whole) as number[][]);
     termSSP["(Intercept)"] = h0;
     termRoots["(Intercept)"] = rootsOf(h0);
     prevFit = fit0;
@@ -339,7 +345,7 @@ function manovaFit(formula: string, data: DataFrame, options: ManovaOptions = {}
     formula, responseNames: names, termNames, termDf, residualDf: n - full.rank,
     residualSSP: unscale(e),
     termSSP: Object.fromEntries(Object.entries(termSSP).map(([k, v]) => [k, unscale(v)])),
-    termRoots, coefficients: coef.map((r) => r.map((v, j) => v * scales[j]!)),
+    termRoots, coefficients: coef.map((r, i) => r.map((v, j) => v * scales[j]! + (i === interceptCols[0] ? origins[j]! : 0))),
     coefficientNames: d.colNames, responseScales: scales, warnings: d.warnings,
     _residualSSPScaled: e, _termSSPScaled: termSSP,
   } as ManovaFit, formulaModelInfo(parsed, d, prepared.data))), options, data, "manova", d.frame.rows);

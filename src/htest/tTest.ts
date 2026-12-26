@@ -16,7 +16,7 @@ import { checkSample } from "../internal/sampleForm.js";
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1, qt1 } from "../distributions/t.js";
-import { completePairs, dropNaN, ldexp, meanVariance, pairedDifferences, satterthwaiteDfSe, scaleToUnit } from "../internal/summary.js";
+import { completePairs, dropNaN, ldexp, meanDifference, meanLess, meanVariance, pairedDifferences, satterthwaiteDfSe, scaleToUnit } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { twoSampleData, withoutLevels, type FormulaGroupLevelsOptions, withLevelsKeyWarnings } from "./testFormula.js";
 import { checkConfLevel, matchAlternative, type Alternative, type HTest, type Sample } from "./types.js";
@@ -174,19 +174,19 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   }
   const muS = ldexp(mu, -k);
 
-  const { mx, my, df, stdErr: se, method } = tTestMoments(xs, yv, paired, varEqual);
+  const { mx, my, delta, df, stdErr: se, method } = tTestMoments(xs, yv, paired, varEqual);
   let stdErr = se;
   let tstat: number;
   let estimate: number | number[];
   let estimateNames: string | string[];
   let nullValueName: string;
   if (my === undefined) {
-    tstat = (mx - muS) / stdErr;
+    tstat = meanLess(xs, muS, mx) / stdErr;
     estimate = mx;
     estimateNames = paired ? "mean difference" : "mean of x";
     nullValueName = paired ? "mean difference" : "mean";
   } else {
-    tstat = (mx - my - muS) / stdErr;
+    tstat = (delta! - muS) / stdErr;
     estimate = [mx, my];
     estimateNames = ["mean of x", "mean of y"];
     nullValueName = "difference in means";
@@ -196,7 +196,7 @@ export function tTest(x: Sample | string, y?: Sample | TTestOptions | DataFrame,
   // far larger than the interval itself (R's t.test(1:4, mu = 1e6) is 1.4e-10 off, mu = -1e300 gives [0, 0]; an
   // infinite mu NaN): where either exceeds 16 times abs(estimate) + q stdErr, or the end is not finite, the end is the
   // estimate -+ q stdErr instead (revision of review 3). (A standard error of 0 is an error above)
-  const centre = typeof estimate === "number" ? estimate : estimate[0]! - estimate[1]!;
+  const centre = typeof estimate === "number" ? estimate : delta!;
   const end = (q: number, sign: 1 | -1): number => {
     const r = muS + (tstat + sign * q) * stdErr;
     if (Number.isFinite(r) && Math.max(Math.abs(muS), Math.abs(tstat * stdErr)) <= 16 * (Math.abs(centre) + q * stdErr)) return r;
@@ -247,6 +247,8 @@ interface TTestMoments {
   vx: number;
   my?: number;
   vy?: number;
+  /** mx - my, without the rounding of the two means (meanDifference) */
+  delta?: number;
   df: number;
   stdErr: number;
   method: string;
@@ -293,7 +295,7 @@ export function tTestMoments(xs: readonly number[], yv: readonly number[] | unde
   if (stdErr === 0 || stdErr < 10 * Number.EPSILON * Math.max(Math.abs(mx), Math.abs(my))) {
     throw new Error("data are essentially constant");
   }
-  return { mx, vx, my, vy, df, stdErr, method: `${varEqual ? "" : "Welch"} Two Sample t-test` };
+  return { mx, vx, my, vy, delta: meanDifference(xs, yv, mx, my), df, stdErr, method: `${varEqual ? "" : "Welch"} Two Sample t-test` };
 }
 
 /** t.test from a formula: the default form on the data the formula selects, with the estimates named after the levels */

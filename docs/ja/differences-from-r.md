@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (186)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (417)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (255)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (256)
 - [意図的な違い](#design-choice) (707)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
@@ -1131,6 +1131,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0141 |  | epiR の `epi.tests(method = "wilson")`: x = 0 での下限 | **R:** −2.8e-17 (centre − half の丸め)<br>**rStats.js:** 0 (binomCI の Wilson の限界) | R: epiR |
 | D0159 |  | `poisson.test(2^53 + 2, r = 2^53 + 2, alternative = "greater")` (2^53 を超え、x - 1 が丸めでずれる) | **R:** 0.50000000980826 (P[X >= x] を丸めた x - 1 の ppois(x - 1, upper) で計算)<br>**rStats.js:** 0.50000000140118 = P[X > x] + dpois(x)。真値は 1 次で 1/2 + 1/(3 sqrt(2 pi x))。両側の p 値の上側の裾も同じ (Issue #323) | R: R 本体 |
 | D0160 |  | `binom.test(2^53, 2^54, alternative = "greater")`、`binom.test(2^53 + 2, 2^54 + 4, alternative = "greater")` (2^53 を超え、x - 1 か n - (x - 1) が丸めでずれる) | **R:** 0.5、0.500000011889406 (丸めた引数の pbinom(x - 1, upper))<br>**rStats.js:** 0.5000000029723516 = P[X > x] + dbinom(x) (真値 1/2 + dbinom(n/2)/2)。両側の p 値の上側の裾も同じ (Issue #324) | R: R 本体 |
+| D1710 |  | ばらつきに比べて 0 から遠いデータの検定 | (`oneway.test`、`t.test`、`pairwise.t.test`、BSDA の `z.test`、effectsize の `cohens_d`、TOSTER の `t_TOST`、`manova`、`prcomp`、`princomp`): R は平均を倍精度に丸めてから引きます。値が 2^30、ばらつきが約 1 のデータでは、t と F が最大 3e-6 ずれました (2^20 では 2e-8)。比べた相手は、同じデータからそのオフセットを誤差なしで引いたときの R 自身の値です。`onewayTest`、`tTest`、`pairwiseTTest`、`zTest`、`cohensD`、`tTOST`、`manova`、`prcomp`、`princomp` は、データの 1 つの値を引いてから平均を取ります。最初の 3 つと `manova` は R のその値と 2e-14 まで一致し、どれもオフセットを引く前と後で同じ結果になります (差の対応のある検定と `var.test` には影響しません)。 | 効果量・検出力・標本サイズ, 線形代数, 多重比較, 多変量解析; R: BSDA, TOSTER, effectsize |
 | D0947 | 1.33.0 | powerFree1wayTest | は、真のずれでの期待 (Fisher) 情報量を、計画の区分の確率から正確に求めます (段は縮約して除く)。R のpower.free1way.test はこれを `nsim` 個の模擬データで近似するので、R の検出力は種によって約 1 % (nsim 100) 揺らぎ、nsim を増やすと rStats.js の値に近づきます (試した計画すべてで 3000 のとき 0.1 % 以内)。R はある検出力でずれの区間を広げられずに失敗します ("did not succeed extending the interval endpoints")。rStats.js は解きます。 | R: R 本体 |
 | D1002 | 1.34.1 | Kolmogorov-Smirnov の漸近 p 値 (`ks.test(exact = FALSE)` の 1 標本と 2 標本、大きな標本での既定、`psmirnov(exact = FALSE)`) で z = √n D (2 標本では n = m n / (m + n)) が 1 のすぐ下のとき | **R:** Kolmogorov の極限分布から相対 1.1e-4 までずれる (z = 0.99。0.95 で 3.7e-5、0.9 で 7.9e-6、0.8 で 1.7e-7、0.7 未満で 1e-9 未満。z = 1 からは正確)<br>**rStats.js:** 極限分布 (級数を項が消えるまで足す。教科書の 2 つの級数は 1e-16 まで一致) | 確率分布; R: R 本体 |
 | D1322 | 1.35.1 | free1way の最適化の警告と、尤度比および Rao の限界 | (`free1way`, 1.35.1): R は rStats.js と一致する推定値で警告します ("NA/NaN function evaluation"、"unsuccessful optimisation in free1way")。R の尤度比と Rao の限界は rStats.js のものから約 1e-6 離れており、rStats.js のほうが根に近いです。 | R: R 本体 |

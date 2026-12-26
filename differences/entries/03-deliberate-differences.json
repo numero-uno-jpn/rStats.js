@@ -1558,6 +1558,70 @@
       ]
     },
     {
+      "id": "D1710",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": null,
+      "text": {
+        "en": "- **Tests of data far from 0 against their spread** (`oneway.test`, `t.test`, `pairwise.t.test`, BSDA's `z.test`, effectsize's `cohens_d`, TOSTER's `t_TOST`, `manova`, `prcomp`, `princomp`): R rounds the means to doubles before it subtracts them. For values of 2^30 with a spread of about 1 its t and F were off by up to 3e-6 (2^20: 2e-8), measured against R's own values for the same data less that offset, an exact shift. `onewayTest`, `tTest`, `pairwiseTTest`, `zTest`, `cohensD`, `tTOST`, `manova`, `prcomp` and `princomp` take the means of the data less one of their values: the first three and `manova` agree with those values of R's to 2e-14, and all give the same for the data and the shifted data. (`paired` tests of differences and `var.test` were not affected.)",
+        "ja": "- **ばらつきに比べて 0 から遠いデータの検定** (`oneway.test`、`t.test`、`pairwise.t.test`、BSDA の `z.test`、effectsize の `cohens_d`、TOSTER の `t_TOST`、`manova`、`prcomp`、`princomp`): R は平均を倍精度に丸めてから引きます。値が 2^30、ばらつきが約 1 のデータでは、t と F が最大 3e-6 ずれました (2^20 では 2e-8)。比べた相手は、同じデータからそのオフセットを誤差なしで引いたときの R 自身の値です。`onewayTest`、`tTest`、`pairwiseTTest`、`zTest`、`cohensD`、`tTOST`、`manova`、`prcomp`、`princomp` は、データの 1 つの値を引いてから平均を取ります。最初の 3 つと `manova` は R のその値と 2e-14 まで一致し、どれもオフセットを引く前と後で同じ結果になります (差の対応のある検定と `var.test` には影響しません)。"
+      },
+      "functions": [
+        "cohensD",
+        "manova",
+        "onewayTest",
+        "pairwiseTTest",
+        "prcomp",
+        "princomp",
+        "tTOST",
+        "tTest",
+        "zTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/far-from-zero/log.ja.md",
+        "test/farFromZero.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-26"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "area:hypothesis-tests",
+        "area:linear-algebra",
+        "area:multiple-comparisons",
+        "area:multivariate-analysis",
+        "pkg:BSDA",
+        "pkg:TOSTER",
+        "pkg:effectsize",
+        "topic:large"
+      ]
+    },
+    {
       "id": "D1405",
       "kind": "item",
       "section": {

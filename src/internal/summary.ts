@@ -1100,6 +1100,49 @@ export interface GroupMoments {
   grandMean: number;
   ssBetween: number;
   ssWithin: number;
+  /** What `centred` leaves out: {@link farOrigin} of the scaled values (0 for ordinary data) */
+  origin: number;
+  /** The means less `origin`, for differences of means */
+  centred: number[];
+  /** The grand mean less `origin` */
+  centredGrand: number;
+}
+
+/**
+ * A value from which the differences to all the data are exact, for data far from 0 against their spread (timestamps,
+ * identifiers); 0 for other data. A mean near 1e9 rounded to a double is off by up to 6e-8, and so is the difference of
+ * two such means: the means are then taken of the data less this value. Every value lies within abs(o) / 1024 of o, so that
+ * the subtraction is exact (Sterbenz); 0 where one does not, and for constant data. (R rounds the means: its t.test and
+ * oneway.test are off there; claude-code-work #32)
+ */
+export function farOrigin(groups: readonly (readonly number[])[]): number {
+  const o = groups.find((g) => g.length > 0)?.[0] ?? 0;
+  if (!Number.isFinite(o)) return 0;
+  const near = Math.abs(o) / 1024;
+  // (values that are all one have no spread to keep: they stay as they are)
+  let varies = false;
+  for (const g of groups) {
+    for (const v of g) {
+      if (!(Math.abs(v - o) <= near)) return 0;
+      if (v !== o) varies = true;
+    }
+  }
+  return varies ? o : 0;
+}
+
+/** x less {@link farOrigin}'s value (x itself for 0) */
+export const lessOrigin = (x: readonly number[], o: number): readonly number[] => (o === 0 ? x : x.map((v) => v - o));
+
+/** mx - my, the means of x and y, without the rounding of the two means for data far from 0 ({@link farOrigin}) */
+export function meanDifference(x: readonly number[], y: readonly number[], mx: number, my: number): number {
+  const o = farOrigin([x, y]);
+  return o === 0 ? mx - my : mean(lessOrigin(x, o)) - mean(lessOrigin(y, o));
+}
+
+/** mx - mu, mx the mean of x, without the rounding of the mean where the data lie far from 0 and mu among them */
+export function meanLess(x: readonly number[], mu: number, mx: number): number {
+  const o = farOrigin([x, [mu]]);
+  return o === 0 ? mx - mu : mean(lessOrigin(x, o)) - (mu - o);
 }
 
 export function groupMoments(groups: readonly (readonly number[])[]): GroupMoments {
@@ -1131,12 +1174,16 @@ export function groupMoments(groups: readonly (readonly number[])[]): GroupMomen
     // divided in double-double, as variance() does
     variance.push(g.length > 1 ? ddDivNum(s, g.length - 1)[0] : NaN);
   }
+  const origin = farOrigin(scaled);
   return {
     k,
     groups: scaled,
     n,
     mean,
     ss,
+    origin,
+    centred: origin === 0 ? mean : scaled.map((g) => (g.length === 0 ? NaN : meanDD(lessOrigin(g, origin))[0])),
+    centredGrand: origin === 0 ? grand[0] : meanDD(lessOrigin(all, origin))[0],
     variance,
     grandMean: grand[0],
     ssBetween: ssb[0],
