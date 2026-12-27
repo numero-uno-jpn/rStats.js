@@ -11,27 +11,43 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
 
 ### 始めるとき
 
-- 本体のフォルダ `~/repos/EMUYN/rStats.js` (ブランチ main) でセッションを開く。`git fetch` して main が origin/main と同じか確かめる。
-- 公開のコミット 05cbc23ca の main の CI (run 52029414168) は、書いた時点で Node 24 だけ実行中 (Node 22 とブラウザは成功)。結果を 1 度見る。
-- 1.51.0 の作業は main から新しいブランチ (案: `dev/w-1.51`) を切り、worktree で行う (名前と場所は始めるときにユーザーに確認)。
+- 1.51.0 の作業は worktree `.claude/worktrees/w-1.51` (ブランチ `dev/w-1.51`、main の b7918f47d から) で続ける。**ブランチはまだ push していない。**
 - worktree `uispec` (dev/w-1.50) に**未コミットの Qiita の記事のファイル**がある (`experiments/lanes/qiita/`、`qiita-draft.ja.md`、`sum-prototype/`)。コミットするか、どこに置くかはユーザーに未確認なので、消さない。記事は投稿済み。
 - 使い終わったブランチと worktree (`fix1492e`、`weightit`、dev/fix-1.49.* など) が手元に残っている。消すときはユーザーに確認。
 
-### 次にやること: 1.51.0 (ユーザーの決定 2026-12-27)
+### 1.51.0 の進み具合 (2026-12-27、`dev/w-1.51`)
 
-1. **R のコードを出す機能** (claude-code-work #35、rStats Studio の要望)。別の入口 `/r-code`、`rCode(名前, 引数)` → `setup`・`call`・`packages`・`unsupported`、`ref()` で R の式に差し替え、値の違うコードは出さず理由を返す。glm → 分割表の効果量 → メタ分析 → emmeans → 混合モデルの順。形の案は Issue の返事に。進み具合も Issue に書く (書く前に確認)。
-   - 最初にすること: Issue の本文と返事を読み、対応表の形・`unsupported` の決め方・照合の試験 (出したコードを R 4.6.2 で動かして rStats.js の結果と比べる) の設計を `briefs/` に書き、範囲をユーザーに確認してから作る。
-   - 参考: Studio の試作の対応表 (`numero-uno-jpn/rStats-Studio` の 6fd25672、`src/services/r-functions.js` と `analysis-code.js`)。デモの R のコード (`demo/examples.json` の R の欄、`demo/powerForms.js`) も、R と照合済みの書き方の例になる。
-   - R と結果が違う所 (differences/) では `call` を返さず理由を返す。新しい入口を足すときは、入口の数 (いま 19) を数えている文書と試験も直す。
-2. **`ets` が最良の解を逃すこと** (1.49.3 にもある)。外れ値が 1 つある 20 点の系列で、MAN は 3 倍の外れ値で 25 回中 9 回 (対数尤度の差は最大 2.7)、100 倍で 25 回中 3 回 (最大 18.7)。外れ値なしは 75 回中 1 回 (0.35)。alpha を 0.001〜0.95 の 6 通りに固定した当てはめの最良と比べた値。運転の例は ets#200000252 (MNN)、#200000600 (MAN)、#200000139 (AAN)。開始点の選び方を見直す。前の記録は experiments/ets-starts/log.ja.md と experiments/review-1.50/log.ja.md (M3 の残り)。
-3. 差分ファジングの報告を読む (下)。`ets` は違いが多くて自動で比較から外れているので、直したら戻す。
+できたもの (中身は CHANGELOG の Unreleased):
+
+- **`/r-code`** (claude-code-work #35) の最初の範囲: `glm` (式の形)、`glmSummary`・`glmAnova`・`glmPredict`・`glmResiduals`・`coefci`。`glmConfint` は常に `call` を返さない (D0514)。設計は `briefs/r-code-1.51.ja.md`。例 95 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
+- **`corTest`** の Spearman の連続修正: 相関が 0 をまたぐときの両側 p 値を R に合わせた。
+- **`ets`**: 上向きの外れ値がある系列の、乗法誤差のモデルに開始点を足した (`experiments/ets-outlier/log.ja.md`)。
+
+全体の試験は 07e5f27d2 の中身で成功 (Node 24、19,030 件)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
+
+### 次にやること
+
+1. **Studio の返事を待つ**: #35 に形の説明と質問を書いた (2026-12-27)。返事が来たら形を直し、次の分野へ広げる (分割表の効果量 → メタ分析 → emmeans → 混合モデル。範囲はその都度ユーザーに確認)。
+2. **台帳の「open」を仕分ける**: R との比較の分が約 190 種類。件数の多い `rlm`・`survreg`・`coxZph` から。`loess` は区切り方を直したので見直す。
+3. **後回しにした、直す余地のあるもの** (どれもまれ。`nls` のほかは台帳の note にもある):
+   - `crr`: 1e16 の外れ値で、係数が標準誤差の 1 % 手前で止まる (crr#200000804)。
+   - `glmNb` の sqrt リンク: rStats.js だけエラー。単位を変えると R もエラー (glmNb#200087381)。
+   - `glm` のポアソン、極端な重みと外れ値: 25 回で収束しない (`converged: false` と警告。`maxit: 200` なら着く。glm#200060561)。
+   - `ets` の AAN と外れ値: R の対数尤度が 0.16 高い (ets#200000139)。乗法誤差でも 252 件中 9 件は最良に届かない。
+   - `nls`: R が反復を増やすと解ける例で、rStats.js は singular gradient のエラー (nls#200005160)。
+
+公開のときに忘れないこと: `demo/app.js` の `areaUrls` に `r-code` を足す (先に足すと公開中のデモが 404)。入口は 19 から 20 になる。
 
 ### 差分ファジングの常時運転 (nucbox)
 
-- 2026-12-27 07:16 から、acf777a54 の版 (2 回目のレビューの直しは入っていない)、種 200000000 から、出力は `~/fuzz/watch150g`、上限 20 種類。`rstats-fuzz` は afc2ad7。09:06 の時点で 254 万件、未確認 8 種類 (6 つは `ets`、ほかは `ansari` の R だけのエラーと `holtWinters` の 0 付近の SSE)。1.50.0 への差し替えは未実施。
-- 報告: Mac の rstats-fuzz で `echo 'FUZZ_OUT=$HOME/fuzz/watch150g ops/watch.sh report' | ops/send.sh`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
+- 2026-12-27 11:53 から、`dev/w-1.51` の 07e5f27d2 の版 (`lib/w-1.51-07e5f27d2.mjs`)、種 300000000 から、出力は `~/fuzz/watch151a`、上限 20 種類。`rstats-fuzz` は 4a83366 (手元の main、GitHub へは未 push で 2 コミット先)。`ets` は比較に戻った (始めて数分で 132 件を比較)。
+- 前の運転 (`~/fuzz/watch150g`、約 702 万件) は仕分け済み。残りは最後に増えた `hclust` の 3 種類 (median・mcquitty・average) で、同じ距離の組の型とみられるが、例は確かめておらず、台帳にも書いていない。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch151a/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
+- 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
+- 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
+- 手元で流すとき: `FUZZ_R_IMAGE=rstats-oracle-amd64:4.6.2-w147b node fuzz.mjs run --lib <絶対パス> --functions … --seeds a-b --out …`。
 - 台帳に書いていない判定 (誤りではないもの) は experiments/night-1227/log.ja.md、experiments/day-1227/log.ja.md、experiments/fuzz-watch150/log.ja.md の表にある。書かないと、新しい運転でまた未確認に数えられる。
-- 台帳の「open」394 種類は、順に仕分ける (`rq` の誤りがこの中に隠れていた)。`loess` の「open」は区切り方を直したので見直す。
 - 対象に入っていない関数: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster` (R の側に WeightIt 2.2.0 が要る)。
 
 ### claude-code-work の新着
@@ -131,7 +147,7 @@ survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227
 4. 軽量タグ `git tag vX.Y.Z <sha>` → main に入ったのを `git ls-remote origin refs/heads/main` で確かめてから `git push origin refs/tags/vX.Y.Z`。
    release.yml が npm の承認待ちに入れる (ログの "staged with id")。
 5. ユーザーが `npm stage approve <id>` (Mac の対話端末で。直後は E409 のことがあるので数分待つ)。
-6. 公開後の確認: レジストリの latest (`curl -s https://registry.npmjs.org/@numero-uno-jpn/rstats`)、**jsDelivr は入口 19 ファイルと、
+6. 公開後の確認: レジストリの latest (`curl -s https://registry.npmjs.org/@numero-uno-jpn/rstats`)、**jsDelivr は入口のファイル (1.51.0 から 20) と、
    それが参照する chunk をすべて `curl -m 15` で取る** (1.42.0 で chunk 4 個が応答なしで止まり、デモが「読み込んでいます…」の
    まま止まった。直し方は `https://purge.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/dist/chunks/<名前>.js`)、Pages の API (英日)、
    公開中のデモ (playwright の Chromium で、版・エラー 0・新しい例の pass)。デモの読み込みにタイムアウトは入れない (ユーザーの
