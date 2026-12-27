@@ -74,4 +74,15 @@ describe("ets with multiplicative errors after an outlier", () => {
       expect(fit.loglik).toBeGreaterThan(ets(y, { model: "MNN" }).loglik - 0.1);
     }
   });
+  // ordinary quarterly data; forecast 9.1.0 (R 4.6.2): -48.269; the search over all parameters stopped at -48.279
+  it("optimises the states once more with the smoothing parameters at their bounds", () => {
+    const y = [17.7, 26.4, 20.5, 32.2, 17, 23.6, 19.1, 31.9, 19.6, 26.8, 22.8, 34, 20.2, 26.7, 20.4, 31.3, 20.2, 26.8, 21.9, 31.9, 18.6, 27.5, 22.5, 35, 19.7, 26.5, 21.5, 33.4];
+    expect(ets(y, { frequency: 4, model: "MAA", damped: false }).loglik).toBeGreaterThan(-48.2535);
+  });
+  // forecast 9.1.0: -49.886; the search ended at -51.501 with gamma 0.62
+  it("reaches a top with all smoothing parameters near their lower bounds", () => {
+    const fit = ets([3, 2, 5, 5, 3, 4, 5, 5, 2, 1, 5, 6, 2, 2, 3, 2, 7, 3, 2, 4, 7, 3, 1, 7], { frequency: 4, model: "ANA" });
+    expect(fit.loglik).toBeGreaterThan(-49.879);
+    expect(fit.par.gamma).toBeLessThan(0.001);
+  });
 });

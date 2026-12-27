@@ -16,6 +16,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ### Fixed
 
 - `ets`: models with multiplicative errors (`"MAN"`, `"MAM"` and others) on a series with an outlier far above its neighbours often stopped at a lower likelihood than the best (by 0.25 or more in 45 of 252 random series, now 9), or gave an error. More starting values are tried on such series, which take about 2.5 times as long; other series give the same results as before. Found by comparing with R on random data.
+- `ets`: the search could stop just short of the best likelihood where smoothing parameters are at a bound (`"MAA"` and `"MAM"` above all; by 0.001 or more in 13 of 324 random series, now 1). The initial states are now optimised once more at the end; a fit that does not gain is unchanged.
+- `ets`: a maximum of the likelihood where every smoothing parameter is near its lower bound could be missed (by 0.25 or more in 10 of 464 random series, none of them now). One more starting value; most fits take 15 to 25 % longer.
 - `corTest` with `method: "spearman"` and `continuity: true`: where the correction takes a rho just below 0 above it, the two-sided p-value is 1, as R's; it was a little less (0.986 for 7 pairs with rho = -0.009). Found by comparing with R on random data.
 
 ## 1.50.0 - 2026-12-27

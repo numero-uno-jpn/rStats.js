@@ -520,6 +520,48 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
     const [u, v] = refine(r.par, r.value);
     if (v < bestV) { bestV = v; best = u; }
   }
+  // the states alone, the smoothing parameters held at their values in u
+  const ofStates = (u: number[], v: number): [number[], number] => {
+    const smooth = u.slice(0, nSmooth); let z = u.slice(nSmooth);
+    const value = (e: readonly number[]): number => objective([...smooth, ...e]);
+    const finite = (e: number[]): number => { const f = value(e); return Number.isFinite(f) ? f : 1e100; };
+    for (let k = 0; k < 10; k++) {
+      const last = v;
+      try {
+        const r = unreported(() => optim(z, finite, { method: "BFGS", control: { reltol: 1e-14, maxit: 200, ndeps: 1e-6 } }));
+        if (r.value < v) { v = r.value; z = r.par; }
+      } catch { /* dropped */ }
+      const r2 = unreported(() => optim(z, value, { method: "Nelder-Mead", control: { maxit: 4000, reltol: 1e-14 } }));
+      if (r2.value < v) { v = r2.value; z = r2.par; }
+      if (!(last - v > 1e-9)) break;
+    }
+    return [[...smooth, ...z], v];
+  };
+  // The search over all parameters sometimes stopped short with smoothing parameters at a bound (0.001 or more in 13 of
+  // 324 fits, 1 with this; mostly MAA and MAM): the states alone are optimised with the smoothing parameters as found, and
+  // where that gains, all are refined again (experiments/ets-polish/log.ja.md). A fit that does not gain stays as it was
+  const polish = (u: number[], v: number): [number[], number] => {
+    for (let round = 0; nState > 1 && round < 5; round++) {
+      const [w, f] = ofStates(u, v);
+      if (!(v - f > 1e-6)) break;
+      [u, v] = refine(w, f);
+    }
+    return [u, v];
+  };
+  if (nSmooth > 0 && nState > 0 && bounds === "usual") {
+    if (best) [best, bestV] = polish(best, bestV);
+    // One more start: all smoothing parameters near their lower bounds, states that hardly move. The others missed that
+    // top in 14 of 464 ordinary series, by up to 3.06. The states are fitted first and Nelder-Mead over all, whose first
+    // steps leave the bounds, is left out: with it the end depended on a constant added to the series. Not among `starts`:
+    // after an outlier it is often the only one with positive means, where the smaller states above are needed; and
+    // polished apart, so that it does not take the place of a fit that ends higher
+    const slow: Partial<Record<string, number>> = { alpha: Math.max(2e-4, fixed.beta ?? 0), beta: 2e-4, gamma: 2e-4 };
+    const u = u0.map((v, i) => (i < nSmooth ? slow[names[i]!] ?? v : v)), at = objective(u);
+    if (Number.isFinite(at)) {
+      const [w, v] = polish(...refine(...ofStates(u, at)));
+      if (v < bestV) { bestV = v; best = w; }
+    }
+  }
   if (!best || !Number.isFinite(bestV)) return null;
   const par = decode(best);
   return { spec, par, filter: etsFilter(y, spec, par), nParams: nSmooth + nState };
