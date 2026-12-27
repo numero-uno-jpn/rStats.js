@@ -281,12 +281,14 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `hw(seasonal = \"multiplicative\")` and `ets` in general are optimised to the optimum (R's optimiser can stop at a\n  worse point; the log-likelihood is then higher in rStats.js and the forecasts can differ by a few percent on short\n  series).",
-        "ja": "- `hw(seasonal = \"multiplicative\")` と `ets` は最適点まで最適化します (R の最適化はより悪い点で止まることがあり、\n  そのとき rStats.js の対数尤度の方が高く、短い系列では予測が数 % 違うことがあります)。"
+        "en": "- `hw(seasonal = \"multiplicative\")` and `ets` in general are optimised to the optimum (R's optimiser can stop at a\n  worse point; the log-likelihood is then higher in rStats.js and the forecasts can differ by a few percent on short\n  series). Also on ordinary data where the best\n  smoothing parameters are at their lower bounds (1.51.0): `holt` on the first 40 values of `Nile` has the\n  log-likelihood -274.384 and the forecast 889.1, R -275.105 and 933.3 (R gives -274.384 with alpha and beta fixed at\n  1e-4).",
+        "ja": "- `hw(seasonal = \"multiplicative\")` と `ets` は最適点まで最適化します (R の最適化はより悪い点で止まることがあり、\n  そのとき rStats.js の対数尤度の方が高く、短い系列では予測が数 % 違うことがあります)。 平滑化係数の最良値が下限にある\n  普通のデータでも違います (1.51.0): `Nile` の最初の 40 個の `holt` は対数尤度 -274.384・予測 889.1、R は -275.105・933.3\n  です (R も alpha と beta を 1e-4 に固定すると -274.384)。"
       },
       "functions": [
         "ets",
-        "hw"
+        "hw",
+        "holt",
+        "ses"
       ],
       "rFunctions": [],
       "links": {
@@ -311,7 +313,7 @@
       "notes": "",
       "tags": [
         "area:time-series",
-        "pkg:base-r",
+        "pkg:forecast",
         "topic:convergence"
       ]
     },

@@ -6,6 +6,7 @@
 // intervals are those of Davison & Hinkley (1997, chapter 5): the percentile interval with interpolation on the normal
 // quantile scale (their eq. 5.8), the basic interval 2 t0 − quantiles, and the normal interval with the bootstrap's bias
 // correction, t0 − bias ± z sd(t*).
+import { subsetOf, wholeData } from "./wholeData.js";
 import { qnorm } from "../distributions/normal.js";
 import { reportWarnings, unreported } from "../internal/warnings.js";
 import { parseFormula, tildeIndex } from "./formula.js";
@@ -127,7 +128,7 @@ function withResponse(snapshot: DataFrame, formula: string, rows: readonly numbe
     return name;
   };
   const names = usable ? given : columns.map((_, k) => fresh(`.bootResponse${k + 1}`));
-  const data: DataFrame = { ...snapshot };
+  const data: DataFrame = wholeData(snapshot) === undefined ? { ...snapshot } : subsetOf({ ...snapshot }, snapshot);
   names.forEach((name, k) => {
     const col = new Array<number | null>(nRows).fill(null);
     rows.forEach((row, i) => (col[row] = columns[k]![i]!));

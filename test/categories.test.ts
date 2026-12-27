@@ -38,6 +38,7 @@ const CATEGORIES = [
   "Causal inference",
   "Plot data",
   "Output",
+  "R code",
 ];
 
 /** The values of the `@category` tags of a doc comment (as returned by the helpers: no leading ` * `). */

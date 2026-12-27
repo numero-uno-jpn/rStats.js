@@ -129,6 +129,8 @@ const labels: Record<string, string> = {
   varCorr: "変量効果の分散・相関",
   chisq: "カイ二乗",
   message: "メッセージ",
+  setup: "準備のコード",
+  call: "呼び出し",
   messages: "メッセージ",
   notes: "注",
   warnings: "警告",

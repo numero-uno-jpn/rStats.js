@@ -29,6 +29,9 @@ against R and are not a priority.
 
 ## Status
 
+1.51.0: the R code of a call (`/r-code`: `glm`, the effect sizes of contingency tables, meta-analyses, estimated marginal means,
+mixed models), and faults found by comparing with R (`ets`, `corTest`, `emmeans`, `lmer` and `glmer` with `subset`).
+
 1.50.0: outcome models that take the estimated weights into account (`lmWeightit`, `glmWeightit`, `coxphWeightit`), `cluster` of
 `survfit`, faster means, variances, tests, sorting and `lm` on long data, and faults found by comparing with R (`rq`, `ets`,
 `smoothSpline`, `loess`, `coxph`, `rma` and others).

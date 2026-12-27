@@ -57,6 +57,7 @@ const CATEGORY_NAMES = {
   "Linear algebra": "線形代数",
   "Numerical methods": "数値計算",
   "Special functions": "特殊関数",
+  "R code": "R のコード",
 };
 
 // Scope: text nodes inside <h2> to <h5> elements only (never attributes such as id="プロパティ", so the anchors

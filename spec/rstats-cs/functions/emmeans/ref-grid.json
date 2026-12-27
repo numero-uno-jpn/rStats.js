@@ -106,9 +106,9 @@
               },
               {
                 "id": "nuisance",
-                "type": "string-vector",
+                "type": "string-scalar-or-vector",
                 "required": false,
-                "tsType": "readonly string[]",
+                "tsType": "readonly string[] | string",
                 "description": "Factors averaged over and left out of the grid (R's `nuisance`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",

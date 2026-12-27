@@ -6,9 +6,10 @@
 // columns, as chosen by the codes of src/models/formula.ts. Without an intercept the first factor found is coded by
 // indicators.
 
+import { wholeData } from "./wholeData.js";
 import { fittedLevels, levelsKeyWarnings } from "../internal/levels.js";
 import { formulaCalls, parseFormula, termsOf, type FormulaNode, type ParsedFormula, type Terms } from "./formula.js";
-import { evalExpr, exprVariables, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
+import { evalExpr, exprVariables, hasBasis, valueLength, type Expr, type FormulaState } from "./formulaExpr.js";
 import { modelFrame, type DataFrame, type FrameVariable, type ModelFrame } from "./modelFrame.js";
 import type { Sample } from "../htest/types.js";
 import { reported } from "../internal/warnings.js";
@@ -284,11 +285,16 @@ export function evaluateCalls(calls: ReadonlyMap<string, Expr>, data: DataFrame,
   const matrices: Record<string, { cols: number[][]; names: string[] }> = {};
   const levels: Record<string, string[]> = {};
   const warnings: string[] = [];
-  const learned: FormulaState = state === undefined ? {} : { ...state };
+  // (a subset: the bases are those of all the rows, as R's, whose model frame takes the subset after the calls)
+  const whole = state === undefined ? wholeData(data) : undefined;
+  const based = whole === undefined ? [] : [...calls].filter(([, e]) => hasBasis(e));
+  const fromWhole = based.length === 0 ? undefined : evaluateCalls(new Map(based), whole!, undefined, names, columnLevels);
+  if (fromWhole !== undefined) warnings.push(...fromWhole.warnings);
+  const learned: FormulaState = { ...(state ?? Object.fromEntries(Object.entries(fromWhole?.state ?? {}).filter(([, v]) => v.kind !== "factor"))) };
   // the rows of the variables of the frame (`names`), not of an unrelated first column, as R's model.frame
   // (experiments/debug144-log.md M7)
   const n = (names === undefined ? undefined : usedRowCount(names, calls, data)) ?? Object.values(data)[0]?.length ?? 0;
-  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, warnings, ...(columnLevels === undefined ? {} : { levels: columnLevels }) };
+  const ctx = { data: data as Record<string, ArrayLike<unknown>>, n, state: learned, predicting: state !== undefined, subset: fromWhole !== undefined, warnings, ...(columnLevels === undefined ? {} : { levels: columnLevels }) };
   for (const [label, expr] of calls) {
     const v = evalExpr(expr, ctx);
     const len = valueLength(v);

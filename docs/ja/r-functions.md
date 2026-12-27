@@ -155,6 +155,13 @@ R の関数から、rStats.js でそれに当たる関数を引くための一�
 | (R にない) | `survPlotData` | 生存曲線の描画用データ (段差・打ち切り印・信頼帯・リスク表) |
 | (R にない) | `survTableData` | 生存曲線の下の表 (survminer のリスク表・累積事象・累積打ち切り): 層と時刻ごとの at risk、区間と累計の事象数・打ち切り数 |
 
+## R のコード (`rStats.js/r-code`)
+
+| R | rStats.js | 説明 |
+| --- | --- | --- |
+| (R にない) | `rCode` | rStats.js の呼び出しと同じ計算をする R のコード。R の結果が違うときは、コードの代わりに理由 (rStats.js/r-code) |
+| (R にない) | `ref` | rCode の引数の代わりに書く R の式 (データフレームや前の当てはめの名前) |
+
 ## Regression models (`rStats.js/regression`)
 
 | R | rStats.js | 説明 |

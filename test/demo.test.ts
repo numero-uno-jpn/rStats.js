@@ -17,6 +17,7 @@ import * as emm from "../src/entries/emmeans.js";
 import * as io from "../src/entries/io.js";
 import * as fmt from "../src/entries/format.js";
 import * as locales from "../src/entries/locales.js";
+import * as rcode from "../src/entries/r-code.js";
 import * as lib from "../src/index.js";
 // (a plain module of the demo, shared with the page: the options and the load line of the sample datasets)
 // @ts-expect-error the demo's JavaScript has no declarations
@@ -46,7 +47,7 @@ const rResults = (JSON.parse(readFileSync(path("demo/r-results.json"), "utf8")) 
 }).results;
 
 /** Every export of the areas: src/index.ts and the areas that are not in it (src/entries/mixed.ts) */
-const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm, ...io, ...fmt, ...locales };
+const scope: Record<string, unknown> = { ...lib, ...mixed, ...regression, ...multivariate, ...timeseries, ...smoothing, ...causal, ...plot, ...emm, ...io, ...fmt, ...locales, ...rcode };
 const names = Object.keys(scope);
 
 /**
@@ -66,9 +67,10 @@ const ON_FILES_TAB = ["readSas", "readXpt", "readSav", "readPor", "readDta", "as
 
 /**
  * Exports that have no demo example: they return no value to compare with R's (an example evaluates to numbers).
- * setWarningHandler only sets where R's warnings go; the results' `warnings` are shown by the tests' examples
+ * setWarningHandler only sets where R's warnings go; the results' `warnings` are shown by the tests' examples. rCode
+ * and ref give R code, not numbers: test/rCode.test.ts compares what that code gives in R
  */
-const NO_VALUE = ["setWarningHandler"];
+const NO_VALUE = ["setWarningHandler", "rCode", "ref"];
 const fns = names.map((n) => scope[n]);
 
 /**

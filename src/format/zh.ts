@@ -316,6 +316,8 @@ const labels: Record<string, string> = {
   code: "代码",
   offset: "偏移量",
   message: "消息",
+  setup: "准备代码",
+  call: "调用",
   messages: "消息",
   notes: "注释",
   warnings: "警告",

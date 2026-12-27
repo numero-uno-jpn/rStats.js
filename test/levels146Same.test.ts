@@ -8,6 +8,7 @@
 // replaces the random comparisons with R (fuzz1351) for the levels options).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { anova, coxZph, drop1, predict, setWarningHandler, step, survregPredict } from "../src/entries/tests.js";
 import { emmeans, emmSummary } from "../src/entries/emmeans.js";
@@ -427,7 +428,7 @@ function functionsWithLevels(): string[] {
       }
     }
   };
-  walk(new URL("../src", import.meta.url).pathname);
+  walk(fileURLToPath(new URL("../src", import.meta.url)));
   return [...out].sort();
 }
 

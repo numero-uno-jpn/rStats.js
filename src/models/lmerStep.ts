@@ -23,6 +23,7 @@
 //   another term, while it is above alphaFixed; each term's test is its Type III F-test with Satterthwaite's df, or,
 //   once no random-effects term is left, the F-test of lm's drop1).
 
+import { subsetOf } from "./wholeData.js";
 import { nameSource } from "./formulaExpr.js";
 import { lmer, lmerInternals, type LmerOptions, type LmerResult } from "./lmer.js";
 import { lmerAnova, sameFrame } from "./lmerAnova.js";
@@ -166,7 +167,7 @@ function lmOf(fit: LmerResult, p: FormulaPieces, fixedLabels: readonly string[],
   const internals = lmerInternals(fit);
   const rows = fit.rows;
   const mask = rowMask(fit);
-  const data: DataFrame = mask !== undefined ? internals.snapshot : Object.fromEntries(Object.entries(internals.snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)]));
+  const data: DataFrame = mask !== undefined ? internals.snapshot : subsetOf(Object.fromEntries(Object.entries(internals.snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(rows, (i) => col[i]!) : rows.map((i) => col[i]!)])), internals.snapshot);
   const formula = formulaOf(p, [], fixedLabels);
   const { fixedDesign } = fixedPartDesign(formula, data, { ...structureOptionsOf(internals.options), ...(mask === undefined ? {} : { dropMask: mask }) } as never);
   const n0 = fixedDesign.x.length;

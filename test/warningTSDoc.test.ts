@@ -28,6 +28,7 @@ const modules = await Promise.all([
   "dist/entries/io.js",
   "dist/entries/format.js",
   "dist/entries/locales.js",
+  "dist/entries/r-code.js",
 ].map((path) => import(pathToFileURL(resolve(process.cwd(), path)).href)));
 const api = Object.assign(Object.create(null), ...modules);
 api.api = api;

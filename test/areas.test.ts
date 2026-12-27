@@ -13,7 +13,7 @@ const { AREAS, MAIN_AREAS } = (await import(`${root}/scripts/areas.mjs`)) as { A
 
 const entryFiles = readdirSync(`${root}/src/entries`).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, ""));
 const reexports = (file: string): string[] =>
-  [...read(file).matchAll(/^export \* from "\.\/entries\/([A-Za-z]+)\.js";/gm)].map((m) => m[1]!);
+  [...read(file).matchAll(/^export \* from "\.\/entries\/([A-Za-z-]+)\.js";/gm)].map((m) => m[1]!);
 
 describe("the areas", () => {
   it("are the files of src/entries/", () => {

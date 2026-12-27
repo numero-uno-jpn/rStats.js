@@ -1,0 +1,232 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.r-code.r-code",
+    "name": "rCode",
+    "area": "r-code",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "name",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "The name of the function of rStats.js.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          },
+          {
+            "id": "args",
+            "position": 2,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "readonly unknown[]",
+            "description": "The arguments of the call, the options object among them.",
+            "provenance": {
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            },
+            "pending": [
+              "constraints"
+            ]
+          }
+        ],
+        "tsSignature": "(name: string, args: readonly unknown[]): RCodeResult",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "The R code of a call of rStats.js: the code that computes the same in R. The arguments are those of the call, in the\nsame places; {@link ref } puts an R expression in the place of any of them, so that the code reads `data = data`\ninstead of holding all the values.\n\nCode whose result would differ is not given: `call` is null and `unsupported` says why, also for a function that has\nno R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with\nR code: `glm` (with a formula), and with a fit given as `ref(\"fit\")` `glmSummary`, `glmAnova`, `glmPredict`,\n`glmResiduals` and `coefci`. `glmConfint` has none: R's limits of the profile are interpolated.\nNot an R function.",
+    "details": [],
+    "provenance": {
+      "details": "scaffold",
+      "summary": "tsdoc"
+    },
+    "pending": [
+      "details"
+    ]
+  },
+  "result": {
+    "type": "typescript-type",
+    "fields": [
+      {
+        "id": "setup",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Lines of R code to run before `call`, in order.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "call",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The call as one R expression, or null when there is no R code with the same result (see `unsupported`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "packages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The R packages needed.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "unsupported",
+        "type": "typescript-type",
+        "tsType": "RCodeRemark<RCodeUnsupportedCode>[]",
+        "description": "Why there is no code; empty when `call` is given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "notes",
+        "type": "typescript-type",
+        "tsType": "RCodeRemark<RCodeNoteCode>[]",
+        "description": "Where R can still give another result for some data.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [],
+    "warnings": [
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
+    "provenance": {
+      "conditions": "scaffold",
+      "warnings": "scaffold"
+    },
+    "pending": [
+      "conditions"
+    ]
+  },
+  "interface": {
+    "controls": [],
+    "provenance": {
+      "controls": "scaffold"
+    },
+    "pending": [
+      "controls"
+    ]
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "rCode",
+      "source": "src/rcode/index.ts",
+      "subpaths": [
+        "./r-code"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "R code"
+      ],
+      "examples": [
+        "```ts\nconst code = rCode(\"glm\", [\"y ~ age\", ref(\"data\"), { family: \"binomial\", levels: { y: [\"No\", \"Yes\"] } }]);\ncode.setup; // ['data$y <- factor(data$y, levels = c(\"No\", \"Yes\"))']\ncode.call; // \"glm(y ~ age, data = data, family = binomial())\"\nrCode(\"glmPredict\", [ref(\"fit\"), { type: \"response\" }]).call; // 'predict(fit, type = \"response\", se.fit = TRUE)'\n```"
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/rCode.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "provenance": {
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

@@ -71,6 +71,13 @@ for (alt in alts) add(x = large[[1]]$x[1:100], y = large[[1]]$y[1:100], alternat
 add(x = c(1, 2, 3, 4, 5), y = c(2, 1, 3, 5, 4), method = "k", alternative = "g")
 add(x = c(1, 2, 3, 4, 5), y = c(2, 1, 3, 5, 4), method = "s", alternative = "l")
 add(x = c(1, 2, 3, 4, 5), y = c(2, 1, 3, 5, 4), method = "kendall", confLevel = 2)
+# Spearman's continuity correction moves a rho just below 0 above it: the two-sided p-value stays on the side of rho
+for (s in list(
+  list(x = c(2.2, 1.9, 1.8, 1.9, 1.5, 2, 2), y = c(0.58, 1, 0.55, 0.89, 0.69, 0.69, 0.76)),
+  list(x = c(3, 1, 3, 2, 3, 2), y = c(1, 1, 3, 2, 1, 3)),
+  list(x = c(3, 3, 3, 2, 1, 2, 1), y = c(2, 3, 2, 2, 3, 1, 2)),
+  list(x = c(1, 2, 2, 1), y = c(1, 1, 2, 2))
+)) for (alt in alts) add(x = s$x, y = s$y, alternative = alt, method = "spearman", exact = FALSE, continuity = TRUE)
 # Errors
 add(x = c(1, 2, 3), y = c(1, 2))
 add(x = c(1, 2), y = c(2, 1))
@@ -168,9 +175,11 @@ cor_ref <- function(a) {
     up <- if (q <= 0) 1 else if (q > mx) 0 else as89_mp(n, q, FALSE)
     out$pValue <- num2str(switch(alt, greater = lo, less = up, min(1, 2 * min(lo, up))))
   } else {
+    below <- r < 0
     if (isTRUE(a$continuity)) { d <- 6 / n3; r <- (r + d) / (1 + d) }
     t <- r * sqrt((n - 2) / (1 - r^2))
-    out$pValue <- num2str(p_t(Rmpfr::asNumeric(t), n - 2, alt))
+    # (a correction that takes rho over 0: twice the tail on the side of the uncorrected rho, at most 1)
+    out$pValue <- if (alt == "two.sided" && below && r > 0) "1" else num2str(p_t(Rmpfr::asNumeric(t), n - 2, alt))
   }
   out
 }

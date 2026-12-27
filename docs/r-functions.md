@@ -155,6 +155,13 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `survPlotData` | Plot data for Kaplan-Meier survival curves from `survfit` or `survfitCoxph`: the steps with their confidence band, the censoring marks and a risk table. |
 | (not in R) | `survTableData` | The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the fit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events and censored in the interval since the time before and their running totals, the share of the stratum's start at risk, and the survival, its limits and the cumulative hazard at the time. |
 
+## The R code of a call (`rStats.js/r-code`)
+
+| R | rStats.js | Description |
+| --- | --- | --- |
+| (not in R) | `rCode` | The R code of a call of rStats.js: the code that computes the same in R. |
+| (not in R) | `ref` | An R expression to write in place of an argument, or of the value of an option, of `rCode`: the name of a data frame (`ref("data")`), a column (`ref("data$age")`) or an earlier result (`ref("fit")`). |
+
 ## Regression models (`rStats.js/regression`)
 
 | R | rStats.js | Description |

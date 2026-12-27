@@ -14,6 +14,7 @@
 // mode, 1 for lmer), computed from the sparse factor L of Λ'Z'WZΛ + I, C_X = L⁻¹Λ'Z'WX and R_X:
 // v'Cv = σ² (‖c‖² + ‖R_X⁻ᵀ(x − C_X'c)‖²) with c = L⁻¹Λ'z.
 
+import { subsetOf } from "./wholeData.js";
 import { cellNumber } from "../internal/missing.js";
 import { float64Column } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
@@ -272,9 +273,9 @@ function predictModel(m: PredictionModel, options: GlmerPredictOptions): MixedPr
 
   // the fit's data at its rows, from which every model matrix of the prediction takes its terms and levels
   const fitRows = s.rows;
-  const fitData: DataFrame = Object.fromEntries(
+  const fitData: DataFrame = subsetOf(Object.fromEntries(
     Object.entries(m.snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(fitRows, (i) => col[i]!) : fitRows.map((i) => col[i]!)]),
-  );
+  ), m.snapshot);
   const fixed = fixedPartDesign(m.formula, fitData, m.structureOptions, m.generalised);
 
   // the random-effects terms selected (all with re.form NULL; R's errors for re.form before the data is looked at)
@@ -613,9 +614,9 @@ export function reFormColumns(
   reForm: string,
 ): { term: number; column: number }[][] {
   const fitRows = structure.rows;
-  const fitData: DataFrame = Object.fromEntries(
+  const fitData: DataFrame = subsetOf(Object.fromEntries(
     Object.entries(snapshot).map(([k, col]) => [k, col instanceof Float64Array ? Float64Array.from(fitRows, (i) => col[i]!) : fitRows.map((i) => col[i]!)]),
-  );
+  ), snapshot);
   const fixed = fixedPartDesign(formula, fitData, structureOptions, generalised);
   const m = { structure, snapshot, structureOptions } as unknown as PredictionModel;
   return selectTerms(m, fixed.parsed, fixed.bars, fitData, reForm).map((t) => t.columns);

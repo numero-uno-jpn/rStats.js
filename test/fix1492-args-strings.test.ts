@@ -24,12 +24,13 @@ import * as emmeansEntry from "../src/entries/emmeans.js";
 import * as ioEntry from "../src/entries/io.js";
 import * as formatEntry from "../src/entries/format.js";
 import * as localesEntry from "../src/entries/locales.js";
+import * as rCodeEntry from "../src/entries/r-code.js";
 import ownCalls from "./fix1492-args-own-calls.js";
 
 interface Fn { name: string; byPosition: Record<string, { values?: Record<string, unknown[]> }> }
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const api = Object.assign({}, indexEntry, distributionsEntry, testsEntry, linalgEntry, descriptiveEntry, numericsEntry, specialEntry, mixedEntry, regressionEntry, multivariateEntry, timeseriesEntry, smoothingEntry, causalEntry, plotEntry, emmeansEntry, ioEntry, formatEntry, localesEntry) as unknown as Record<string, (...args: unknown[]) => unknown>;
+const api = Object.assign({}, indexEntry, distributionsEntry, testsEntry, linalgEntry, descriptiveEntry, numericsEntry, specialEntry, mixedEntry, regressionEntry, multivariateEntry, timeseriesEntry, smoothingEntry, causalEntry, plotEntry, emmeansEntry, ioEntry, formatEntry, localesEntry, rCodeEntry) as unknown as Record<string, (...args: unknown[]) => unknown>;
 let table: Fn[] = [];
 
 beforeAll(() => {

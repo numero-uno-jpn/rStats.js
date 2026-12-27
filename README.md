@@ -18,7 +18,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 5.2 KB gzipped).
 
-Status: **1.50.0.** The goal is to cover the numerical core of R's
+Status: **1.51.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -252,6 +252,7 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 | Data files (`/io`) | `readSas`, `readXpt`, `readSav`, `readPor`, `readDta`, `asFactor` (haven: SAS `.sas7bdat`, SAS transport `.xpt` V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Stata `.dta` of Stata 4 to 19 (formats 104 to 121; 1.37.0), with variable and value labels, user-defined and Stata's extended missing values, and dates as R holds them) `readCsv`, `readCsv2`, `readDelim`, `readDelim2`, `readTable` (base R's read.csv family: CSV, TSV and other delimited text with type.convert) and `readXlsx`, `excelSheets` (readxl: Excel `.xlsx`, with readxl's guess of the column types, `range`, `skip`, `na` and its warnings); from the file's bytes, synchronously, in browsers and Node; Japanese text in UTF-8, Shift_JIS (CP932) or EUC-JP, found automatically when the file does not declare it (a few broken bytes do not spoil the rest); broken CSV read as far as it goes, with warnings naming the lines (`strict: true` for R's behaviour) |
 | Readable output (`/format`) | `format`, `print` (any result as text or Markdown, as easily as R's `print`: tests and fitted models in their own layout, everything else field by field), `toBlocks` (the language-neutral blocks for a renderer of your own, with `resolveText` for their words); English (`localeEn`, the default) and Japanese (`localeJa`), or a locale of your own; the results' warnings in the locale's language, and `translateWarning` for one warning (1.47.0); `report` (a result as a sentence in the APA style, for a paper, in the eight languages; 1.47.0); how they differ from R's print: [analysis guide 12](docs/guide/12-printing-results.md) |
 | More languages for `format` (`/locales`) | `localeZh`, `localeKo`, `localeEs`, `localeDe`, `localeFr`, `localePt`: the words of `format` and `print` in Chinese (Simplified), Korean, Spanish, German, French and Portuguese (Brazil) (1.40.0; machine-translated and checked against jamovi's translations) |
+| R code (`/r-code`) | `rCode`: the R code that computes the same as a call of rStats.js, for a report or to check a result in R, with `ref` for an R expression (a data frame, an earlier fit) in the place of an argument; where R would give another result it gives the reason instead of code. So far `glm` with a formula, `glmSummary`, `glmAnova`, `glmPredict`, `glmResiduals` and `coefci`, and the effect sizes of contingency tables (`binomCI`, `binomDiffCI`, `binomRatioCI`, `oddsRatio`, `diagnosticTests`, `goodmanKruskalGamma`, `kappa2`, `kappamFleiss`, `polychor`, `esH` and `esW2`) and the meta-analyses (`escalc`, `rma`, `confintRma`, `predictRma`, `regtest`, `ranktest`, `rmaMh`, `rmaPeto`, `metagen`, `metabin`, `metacont`, `metainc`, `metacor`, `metamean`, `metarate`, `metaprop`, `metainf`, `metacum`, `metabias`, `metareg` and `baujat`); the estimated marginal means `refGrid`, `emmeans`, `contrast`, `pairs`, `emmSummary`, `emmConfint`, `emmTest`, `emtrends`, `jointTests` and `regrid`; and the mixed models `lmer`, `glmer`, `lmerSummary`, `glmerSummary`, `lmerAnova`, `glmerAnova`, `lmerContest`, `lsMeans`, `ranova`, `lmerStep`, `lmerPredict`, `glmerPredict`, `confintLmer` and `confintGlmer` (1.51.0) |
 | Multivariate analysis (`/multivariate`) | `mahalanobis`, `covWt` (`cov.wt`), `cov2cor`; `princomp` with `princompPredict` and `princompSummary`, `varimax` and `promax`; `manova`, `manovaSummary` (sequential MANOVA: Pillai, Wilks, Hotelling-Lawley and Roy); `lda`, `ldaPredict` (linear discriminant analysis); `cancor` (canonical correlation); `dist`, `asDist`, `hclust`, `cutree`, `kmeans` (cluster analysis); `silhouette` (cluster); `ckmeans` (Ckmeans.1d.dp: optimal one-dimensional k-means, 1.38.0); `classIntervals` (classInt: class intervals in all 14 styles, 1.38.0); `naiveBayes`, `naiveBayesPredict` (e1071: naive Bayes classifier, 1.38.0); `cmdscale` (classical multidimensional scaling); `ca`, `caSummary`, `caCoord` (correspondence analysis); `mjca` (multiple correspondence analysis); `sammon` and `isoMDS` (non-metric multidimensional scaling) |
 | Time series (`/timeseries`) | `acf`, `pacf`, `ccf`; `arima`, `predictArima`, `arima0`, `ar`, `specAr` (`spec.ar`), `holtWinters`, `stl`, `decompose`, `tsFilter` (`filter`), `diffinv`, `boxTest` (`Box.test`), `supsmu` (stats); `forecastArima` (`Arima`), `autoArima` (`auto.arima`), `ets`, `forecast`, `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`, `stlm`, `mstl`, `tslm`, `cvLm` (`CV`), `boxCox`, `boxCoxLambda`, `ndiffs`, `nsdiffs`, `ocsbTest`, `accuracy`, `dmTest`, `tsCV`, `naInterp`, `tsoutliers`, `tsclean`, `fourier`, `easter`, `bizdays` and the other helpers (forecast); `adfTest`, `kpssTest`, `ppTest`, `poTest`, `jarqueBeraTest`, `runsTest`, `terasvirtaTest`, `whiteTest` (tseries); `fft`, `mvfft`, `nextn`, `convolve`, `kernel`, `kernapply`, `dfKernel`, `bandwidthKernel`, `specTaper`, `specPgram`, `spectrum`, `cpgram`, `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`, `kalmanForecast`, `structTS`, `tsSmooth`, `tsdiag` |
 | Smoothing (`/smoothing`) | `loess` (R's interpolated surface in one predictor, exact statistics) with `predictLoess`, `anovaLoess`, `loessSmooth` (`loess.smooth`); `smoothSpline` (`smooth.spline`) with `predictSmoothSpline` and `nknotsSmspl` (`.nknots.smspl`); `supsmu` (with weights and periodic x), `lowess`, `runmed`, `smoothEnds`, `tukeySmooth` (`smooth`), `ksmooth`, `isoreg`; the splines package: `bs`, `ns`, `predictBasis`, `splineDesign`, `interpSpline`, `periodicSpline`, `polySpline`, `predictSpline`, `backSpline`, `splineKnots`, `splineOrder`; `ppr` with `pprPredict` (projection pursuit regression) |
@@ -338,23 +339,23 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 38.9 / 33.3 / 54.2 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 39.1 / 33.3 / 54.4 KB |
 | `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 60.2 / 79.4 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.2 / 103.2 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.0 / 98.6 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 70.0 / 31.2 / 18.8 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.4 / 86.6; 89.2 KB |
-| `coxme` with all its methods (from `/mixed`) | 72.2 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.1 / 133.6 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 60.4 / 79.6 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.4 / 103.4 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.1 / 98.9 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 70.2 / 31.3 / 18.8 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.5 / 86.8; 89.4 KB |
+| `coxme` with all its methods (from `/mixed`) | 72.4 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.2 / 133.8 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 61.4 / 30.1 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 54.4 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 59.5 / 10.7 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 33.2 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 649.9 KB |
-| everything in `/emmeans` | 178.2 KB |
+| everything in the main entry point (`dist/rstats.js`) | 650.3 KB |
+| everything in `/emmeans` | 178.9 KB |
 
 (`npm run size` measures these.)
 
@@ -363,16 +364,16 @@ Each area is also a subpath export, for importing one area without the rest:
 `predict`, and `glm` with its methods), `/linalg`, `/descriptive`, `/numerics` and `/special` (these six make up
 the main entry point), and `/mixed` (`lmer`, `glmer` and their methods), `/regression` (`polr`, `rlm`, `nls`, `rq`,
 `geeglm`, `glmnet`, `multinom`, `tobit`, `betareg`, ... and their methods), `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io` (reading CSV and other delimited text, Excel, SPSS, SAS and Stata files), `/format` (readable output) and `/locales` (more languages for it); these last eleven areas are only available
+`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io` (reading CSV and other delimited text, Excel, SPSS, SAS and Stata files), `/format` (readable output), `/locales` (more languages for it) and `/r-code` (the R code of a call); these last twelve areas are only available
 this way, not from the main entry point.
 
 Without a bundler, load the single-file build `dist/rstats.js` (one minified ES module with every
 function of the main entry point, that is, all but those of `/mixed`, `/regression`, `/multivariate`, `/timeseries`,
-`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io`, `/format` and `/locales`; 495 KB gzipped) from jsDelivr, which serves each npm release:
+`/smoothing`, `/causal`, `/plot`, `/emmeans`, `/io`, `/format`, `/locales` and `/r-code`; 495 KB gzipped) from jsDelivr, which serves each npm release:
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.50.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.51.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
@@ -386,13 +387,13 @@ browser console, assign `window.rs = rs` yourself.
 
 A page that needs only some areas can load the per-area bundles instead: `dist/distributions.js`,
 `dist/tests.js`, `dist/linalg.js`, `dist/descriptive.js`, `dist/numerics.js`, `dist/special.js`,
-`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`, `dist/io.js`, `dist/format.js` and `dist/locales.js` export the same functions as the subpaths above, and share their common code through
+`dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`, `dist/io.js`, `dist/format.js`, `dist/locales.js` and `dist/r-code.js` export the same functions as the subpaths above, and share their common code through
 `dist/chunks/`, so loading two areas does not load that code twice. With its chunks, one area
 transfers 38 KB (`special`) to 472 KB (`tests`) gzipped.
 
 Use either `dist/rstats.js` or the per-area bundles on one page, not both: they are separate sets of modules, so a
 page that mixes them loads the common code twice and has two random number states (`setSeed` from one does not seed
-the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`, `dist/io.js`, `dist/format.js` or `dist/locales.js`, which bring their own copy
+the generators of the other). The same holds for `dist/rstats.js` with `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`, `dist/emmeans.js`, `dist/io.js`, `dist/format.js`, `dist/locales.js` or `dist/r-code.js`, which bring their own copy
 of the common code. (Fits pass between the copies: an `lm` fit from `dist/rstats.js` can be given to `emmeans` from
 `dist/emmeans.js`, from 1.23.0.)
 

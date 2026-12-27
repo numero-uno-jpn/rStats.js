@@ -713,6 +713,7 @@
     "rbinom": [{ "test": "test/random.test.ts", "fixture": "test/fixtures/rbinom.json" }],
     "rcauchy": [{ "test": "test/random.test.ts", "fixture": "test/fixtures/rother.json", "via": "test/helpers/randomCall.ts" }],
     "rchisq": [{ "test": "test/random.test.ts", "fixture": "test/fixtures/rlong.json" }],
+    "rCode": [{ "test": "test/rCode.test.ts", "fixture": "test/fixtures/r-code.json" }],
     "rcond": [{ "test": "test/solve.test.ts", "fixture": "test/fixtures/rcond.json" }],
     "readCsv": [{ "test": "test/io/delim.test.ts", "fixture": "test/fixtures/io-delim.json" }],
     "readCsv2": [{ "test": "test/io/delim.test.ts", "fixture": "test/fixtures/io-delim.json" }],
@@ -961,6 +962,7 @@
     "fromRows": "Turns rows of records into columns (the layout of rStats.js's data arguments); R's data frames have no counterpart to compare with.",
     "rarcsine": "Neither R nor the reference packages have the arcsine distribution (darcsine, parcsine and qarcsine are compared with mpmath); the variates are checked against parcsine by a goodness-of-fit test in test/extradist.test.ts.",
     "setWarningHandler": "Chooses where rStats.js's warnings go (its own mechanism); R has no counterpart. Checked in test/warningHandler.test.ts.",
+    "ref": "An R expression in the place of an argument of rCode (text, no value to compare); the code it goes into is run in R and compared through rCode, test/rCode.test.ts.",
     "toRows": "Turns columns into rows of records (the inverse of fromRows); R's data frames have no counterpart to compare with."
   },
   "pending": {

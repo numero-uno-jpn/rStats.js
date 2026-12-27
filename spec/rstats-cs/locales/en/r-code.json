@@ -1,0 +1,8 @@
+{"locale":"en","area":"r-code","messages":{
+"rCode:args:help":"The arguments of the call, the options object among them.",
+"rCode:args:label":"Args",
+"rCode:name:help":"The name of the function of rStats.js.",
+"rCode:name:label":"Name",
+"ref:text:help":"The R expression.",
+"ref:text:label":"Text"
+}}

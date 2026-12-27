@@ -1,0 +1,106 @@
+// The R code of the functions that take a glm fit (rCode): glmSummary, glmAnova, glmPredict, glmResiduals, glmConfint
+// and coefci.
+//
+// Written for rStats.js (no ported code) from R's help pages of summary.glm, anova.glm, predict.glm, glm.summaries and
+// lmtest's coefci.
+
+import { newDataCode } from "./frame.js";
+import { callOf, choiceOption, numberOption, optionsOf } from "./options.js";
+import { isRef, isVector, rArg, rScalar, rVector } from "./text.js";
+import type { Draft, RCodeFunction } from "./types.js";
+
+/** The fit, which only an R expression can stand for */
+const fitCode = (fit: unknown, draft: Draft): string | undefined =>
+  isRef(fit) ? fit.text : draft.refuse("form", "the fit must be an R expression, the name of the fit in R, as in ref(\"fit\")");
+
+/** glmSummary(fit, options) */
+export const glmSummaryCode: RCodeFunction = {
+  options: { dispersion: "written" },
+  write([fit, given], draft) {
+    const options = optionsOf(given, draft);
+    return options && callOf("summary", [fitCode(fit, draft), numberOption(options, "dispersion", "dispersion", draft)]);
+  },
+};
+
+/** glmAnova(fit or fits, options) */
+export const glmAnovaCode: RCodeFunction = {
+  options: { test: "written", dispersion: "written" },
+  write([fits, given], draft) {
+    const options = optionsOf(given, draft);
+    if (options === undefined) return undefined;
+    const list: unknown[] = Array.isArray(fits) ? fits : [fits];
+    if (list.length === 0) return draft.refuse("form", "there is no fit");
+    const { test } = options;
+    if (test === undefined) {
+      draft.note("r-version", "R chooses a test by itself since R 4.4.0; an older R gives the table without a test. Give 'test' for the same table in both.", { option: "test" });
+    }
+    if (list.length > 1) {
+      draft.note("different-in-r", "for fits with different offsets R gives a test, rStats.js none (NaN): such fits need not be nested.", { difference: "D0292" });
+    } else {
+      draft.note("different-in-r", "the table refits the model term by term: where a step of the iterations increases the deviance, R accepts it, rStats.js halves it.", { difference: "D0087" });
+    }
+    return callOf("anova", [
+      ...list.map((fit) => fitCode(fit, draft)),
+      test === false ? rArg("test", rScalar(false)) : choiceOption(options, "test", ["Chisq", "LRT", "Rao", "F", "Cp"], draft),
+      numberOption(options, "dispersion", "dispersion", draft),
+    ]);
+  },
+};
+
+/** glmPredict(fit, options): R gives the standard errors only with se.fit = TRUE */
+export const glmPredictCode: RCodeFunction = {
+  options: { newdata: "written", newoffset: "refused", type: "written", dispersion: "written" },
+  write([fit, given], draft) {
+    const options = optionsOf(given, draft);
+    if (options === undefined) return undefined;
+    const { newdata, newoffset } = options;
+    if (newoffset !== undefined) return draft.refuse("option", "R's predict has no offset for new data", { option: "newoffset" });
+    const data = newdata === undefined ? "" : newDataCode(newdata, draft);
+    if (newdata !== undefined) draft.note("different-in-r", "for a fit whose offset was given as an array, R repeats that offset over the rows of the new data, rStats.js asks for 'newoffset'.", { option: "newdata", difference: "D0565" });
+    return callOf("predict", [
+      fitCode(fit, draft),
+      data === undefined || data === "" ? data : rArg("newdata", data),
+      choiceOption(options, "type", ["link", "response"], draft),
+      rArg("se.fit", rScalar(true)),
+      numberOption(options, "dispersion", "dispersion", draft),
+    ]);
+  },
+};
+
+/** glmResiduals(fit, type) or glmResiduals(fit, { type }) */
+export const glmResidualsCode: RCodeFunction = {
+  options: { type: "written" },
+  write([fit, given], draft) {
+    const options = typeof given === "string" ? { type: given } : optionsOf(given, draft);
+    return options && callOf("residuals", [fitCode(fit, draft), choiceOption(options, "type", ["deviance", "pearson", "working", "response"], draft)]);
+  },
+};
+
+/** glmConfint: never the same values (R interpolates the profile, rStats.js solves for the limits) */
+export const glmConfintCode: RCodeFunction = {
+  options: { parm: "refused", level: "refused", test: "refused" },
+  write: (_args, draft) =>
+    draft.refuse("different-in-r", "R's confint interpolates the profile of the likelihood; rStats.js computes its limits exactly, so the values differ.", { difference: "D0514" }),
+};
+
+/** coefci(fit, options): the Wald intervals */
+export const coefciCode: RCodeFunction = {
+  options: { parm: "written", level: "written", vcov: "refused", df: "written" },
+  write([fit, given], draft) {
+    const options = optionsOf(given, draft);
+    if (options === undefined) return undefined;
+    const { parm, vcov } = options;
+    if (vcov !== undefined) return draft.refuse("option", "no R code for a covariance matrix given with 'vcov' yet", { option: "vcov" });
+    let which = "";
+    if (isRef(parm)) which = rArg("parm", parm.text);
+    else if (parm !== undefined) {
+      const list: unknown[] = isVector(parm) ? Array.from(parm) : [parm];
+      // R counts the coefficients from 1
+      if (list.every((v) => Number.isInteger(v) && (v as number) >= 0)) which = rArg("parm", rVector(list.map((v) => (v as number) + 1)));
+      else if (list.every((v) => typeof v === "string")) which = rArg("parm", rVector(list));
+      else return draft.refuse("value", "'parm' must hold 0-based indices or names", { option: "parm" });
+    }
+    draft.packages.add("lmtest");
+    return callOf("lmtest::coefci", [fitCode(fit, draft), which, numberOption(options, "level", "level", draft), numberOption(options, "df", "df", draft)]);
+  },
+};

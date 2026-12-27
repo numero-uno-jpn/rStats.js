@@ -16,7 +16,9 @@
 //   Within AS 89, n <= 9 is enumerated exactly and n >= 10 uses the Edgeworth series (this n <= 9 switch follows
 //   R's behaviour). With ties, the t approximation is used
 // - continuity only affects the approximations. For Kendall it moves S one step towards 0. For Spearman it
-//   replaces rho with (rho + 6 / (n^3 - n)) / (1 + 6 / (n^3 - n)) (regardless of sign or alternative; R's behaviour)
+//   replaces rho with (rho + 6 / (n^3 - n)) / (1 + 6 / (n^3 - n)) (regardless of sign or alternative; R's behaviour).
+//   The two-sided p-value is twice the tail on the side of the rho before the correction, at most 1 (as R): where the
+//   correction takes a rho just below 0 above it, the p-value is 1
 // - When the correlation is undefined (constant data), the statistic, p-value, estimate and interval are NaN. Kendall's
 //   statistic is then always named "T"
 // - R's warnings: "the standard deviation is zero" where the correlation is NaN because x or y is constant (R's cor;
@@ -609,6 +611,8 @@ function corTestSamples(x: Sample, y: Sample, options: CorTestOptions): CorTestR
     const d = ddDiv([6, 0], [n3, 0]);
     r = ddDiv(ddAdd(rho, d), ddAdd([1, 0], d));
     if (Math.abs(r[0]) >= 1) r = [Math.sign(r[0]), 0];
+    // Twice the tail on rho's side is above 1 where the correction has crossed 0
+    if (alternative === "two.sided" && rho[0] < 0 && r[0] > 0) return reported("corTest", { ...base, pValue: 1 });
   }
   const t = tFromR(r, n - 2);
   // n = 2: R's pt with 0 degrees of freedom gives NaN with its warning (R's rho of the two ranks is ±(1 - 2^-52), so

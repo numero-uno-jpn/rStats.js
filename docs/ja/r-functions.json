@@ -955,5 +955,8 @@
   "selectionDesign": "ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985): 最良の群を選ぶ確率と各群の人数",
   "ranova": "lmer の当てはめの変量効果の項の尤度比検定 (項を 1 つずつ縮める、または除く): lmerTest の ranova()",
   "lsMeans": "lmer の当てはめの固定効果の因子の項の最小二乗平均と、その t 検定と信頼区間: lmerTest の ls_means()",
-  "lmerStep": "lmer の当てはめの変量効果の項、次に固定効果の項の後ろ向きの消去: lmerTest の step()"
+  "lmerStep": "lmer の当てはめの変量効果の項、次に固定効果の項の後ろ向きの消去: lmerTest の step()",
+  "rCode": "rStats.js の呼び出しと同じ計算をする R のコード。R の結果が違うときは、コードの代わりに理由 (rStats.js/r-code)",
+  "ref": "rCode の引数の代わりに書く R の式 (データフレームや前の当てはめの名前)",
+  "#r-code": "R のコード"
 }

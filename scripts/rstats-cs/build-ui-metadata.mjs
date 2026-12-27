@@ -73,7 +73,7 @@ const BUILTIN_WIDGETS = new Set([
 function requiresApplicationAdapter(widget) {
   return ADAPTER_REQUIRED_WIDGETS.has(widget) || !BUILTIN_WIDGETS.has(widget);
 }
-const DEVELOPER_AREAS = new Set(["linalg", "numerics", "special", "format", "locales"]);
+const DEVELOPER_AREAS = new Set(["linalg", "numerics", "special", "format", "locales", "r-code"]);
 function classifyUiRole(areas) {
   if (areas.some((area) => ANALYSIS_AREAS.has(area))) return "analysis";
   if (areas.some((area) => SUPPORT_AREAS.has(area))) return "support";

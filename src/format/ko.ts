@@ -316,6 +316,8 @@ const labels: Record<string, string> = {
   code: "코드",
   offset: "오프셋",
   message: "메시지",
+  setup: "준비 코드",
+  call: "호출",
   messages: "메시지",
   notes: "주석",
   warnings: "경고",
