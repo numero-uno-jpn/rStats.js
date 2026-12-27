@@ -1,0 +1,126 @@
+# 1.51.0: R のコードを出す入口 `/r-code` の設計
+
+依頼は claude-code-work #35 (rStats Studio)。ブランチ `dev/w-1.51`。2026-12-27 に書いた。**実装はまだ。**
+
+## 目的
+
+rStats.js の呼び出し (関数名と引数) から、同じ計算をする R のコードを返す。Studio の分析レポートに載せるため。
+対応の知識を rStats.js に置き、R との照合もここで保つ。**値の違うコードは出さない。**
+
+## 決まったこと (ユーザー、2026-12-27)
+
+1. 設定だけで R と違うと分かるものは `call` を返さず、`unsupported` に理由を入れる。データしだいで違うものは `call` を返し、
+   `notes` に差異の番号と条件を入れる。
+2. `glmConfint` のプロファイル尤度の区間は `call` を返さない (R は補間、rStats.js は正確に解く。D0514)。
+3. 最初の範囲は `glm` の式の形と、その結果を受け取る関数。形が固まってから、分割表の効果量、メタ分析、emmeans、混合モデルへ広げる。
+
+## 確認したいこと
+
+**Wald の区間。** 決定の前の提案では「`glmConfint` の Wald は `confint.default()` で出す」としたが、`glmConfint` の `test` は
+`"LRT"` と `"Rao"` だけで、Wald はない (提案の誤り)。よって `glmConfint` は常に `call` なしになる。
+代わりに `coefci(fit)` を最初の範囲に足す案: R の `lmtest::coefci(fit)` に相当し、glm では正規分布の Wald の区間を返す。
+`vcov` の指定は最初は `unsupported` にする。
+
+## 形
+
+```ts
+import { rCode, ref } from "@numero-uno-jpn/rstats/r-code";
+
+rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y: ["No", "Yes"] } }]);
+// {
+//   setup: ['data$y <- factor(data$y, levels = c("No", "Yes"))'],
+//   call: 'glm(y ~ age + group, data = data, family = binomial)',
+//   packages: [],
+//   unsupported: [],
+//   notes: [ … ],
+// }
+```
+
+- `rCode(name, args)`: `args` は rStats.js に渡す引数の並びそのまま (設定も並びの中)。Issue の例は設定を 3 つ目の引数に分けているが、
+  設定の位置は関数ごとに違うので、並びに含める。
+- `ref(text)`: R の式。中身は調べず、そのまま書く。引数にも、設定の値にも使える。
+- `call`: R の式 1 つ。出せないときは `null`。`unsupported` が空でなければ必ず `null`。
+- `setup`: `call` の前に流す行。
+- `packages`: 要るパッケージの名前 (R に付属の `splines` なども含む)。
+- `unsupported`・`notes`: `{ code, option?, difference?, message }` の並び。`code` は機械用の決まった語、`difference` は
+  D0104 などの番号、`message` は英語の文。表示の言葉は Studio が `code` から選ぶ。
+- 対応表にない関数は、エラーにせず `unsupported` に `code: "function"` を返す。知らない設定名も同じく `unsupported` にする。
+
+### 値の書き方
+
+- 文字列は R の文字列として引用符と逆斜線をエスケープする。数は倍精度が戻る最短の桁、`null` と `NaN` は `NA`、無限大は `Inf`。
+- 並びは `c(…)`、データフレームは `data.frame(…)`。構文に合わない列名はバッククォートで囲む。
+- 関数 (コールバック) は書けないので `unsupported`。
+
+## 最初の範囲の対応
+
+| rStats.js | R | `call` を返さない場合 |
+|---|---|---|
+| `glm(式, data, …)` | `glm(式, data = …, family = …)` | 行列の形、`thetaEstimated` |
+| `glmSummary` | `summary(fit)` | |
+| `glmAnova` | `anova(fit, …, test = …)` | |
+| `glmPredict` | `predict(fit, …, se.fit = TRUE)` | `newoffset` (R の `predict` にない) |
+| `glmResiduals` | `residuals(fit, type = …)` | |
+| `glmConfint` | なし | 常に (D0514) |
+| `coefci` (案) | `lmtest::coefci(fit, …)` | `vcov` |
+
+### `glm` の設定
+
+| 設定 | R | 備考 |
+|---|---|---|
+| `family`・`link` | `family = binomial(link = "probit")` | `link` が `family` の中の link より優先 |
+| `family` の `variance`・`theta` | `quasi(…, variance = )`、`MASS::negative.binomial(theta)` | |
+| `levels` | `setup` の `factor(…, levels = )` | 下を参照 |
+| `contrasts` | `contrasts = list(…)` | |
+| `weights`・`offset` | 同じ名前 | 文字列は列名なので、引用符を付けずに書く |
+| `start` | `start = c(…)` | |
+| `epsilon`・`maxit` | `control = glm.control(…)` | 渡されたときだけ書く |
+| `naAction` | `na.action = na.omit` など | 渡されたときだけ書く |
+
+- `levels` は `data$y <- factor(…)` と代入するので、`data` は名前 1 つの `ref` に限る。`ref("subset(d, x > 1)")` のような式と
+  一緒のときは `unsupported` (勝手に変数名を作らない)。
+- 式の中の `ns()`・`bs()` は `setup` に `library(splines)` を出す。`splines::ns()` と書き換えると、係数の名前が変わる。
+
+### `notes` に入れるもの
+
+- **`levels` のない文字列の列**: 水準の順が、rStats.js は文字コード順、R はロケールの順 (D0450)。基準の群が変わり、係数も変わりうる。
+  `ref` では列の型が分からないので、式の変数のうち `levels` がないものの名前を挙げる。
+- **空の文字列**: rStats.js では欠損、R では 1 つの水準。
+- **データしだいの違い**: 分離したデータ (D0104)、logit で線形予測子の絶対値が 30 を超える (D0088)、gaussian で重み 0 の行がある
+  ときの AIC (D0101) など。`glm` 系に関係する 53 件から、普通のデータで起こりうるものだけを選ぶ。1e308 のような極端な値の項目は
+  載せない。選んだものと外したものは、実装の記録に残す。
+- **`glmAnova` の `test` を省いたとき**: 既定の検定は R 4.4.0 から。それより前の R では検定が付かない。
+- **省いた設定**: R のコードに書かなかった設定の名前。
+
+## 照合の試験
+
+1. 例の一覧 (関数、引数、比べる値の取り出し方) を 1 つのファイルに書く。設定ごとに 1 つ以上の例を置く。
+2. スクリプトが `rCode` の出力から R のファイルを作り、R 4.6.2 で動かして、コードと値を fixture に保存する。
+   流す前に `scripts/r-experiment-check.mjs` を通す。
+3. 試験は R なしで動く。今の `rCode` の出力が fixture のコードと 1 文字も違わないことと、rStats.js の値が R の値と合うことを確かめる。
+   許容差は値の種類ごとに決め、既存の glm の試験に合わせる。
+4. **漏れの検査**: `scripts/option-keys.mjs --table` の設定の一覧と対応表を比べ、「書く」「書かない (理由)」「対応しない (理由)」の
+   どれにも入っていない設定があれば失敗させる。
+5. `notes` と `unsupported` の差異の番号が `differences/` にあることを確かめる。
+6. 文字列のエスケープ、特殊な列名、`NA`・`Inf` は、R に読ませて元の値に戻ることを確かめる。
+
+## 入口を足すときに直す所
+
+- `scripts/areas.mjs`、`src/entries/r-code.ts`、`package.json` の exports、`src/api-reference.ts`、README (英日)、`llms.txt`。
+- `test/areas.test.ts`: 入口の名前を拾う正規表現が `[A-Za-z]+` で、`r-code` のハイフンに合わない。ここも直す。
+- 大きさの表 (`scripts/size-tables.mjs`)、API の日本語訳、`spec/` の一覧、公開後の確認の「入口 19 ファイル」の数。
+- 計算のコードは変えない。`/r-code` は計算の関数を読み込まない (小さく保つため)。
+
+## 進める順番
+
+1. `ref`・値の書き方・`glm` と、その照合の試験。
+2. 残りの `glm` 系。
+3. 入口の登録と文書。
+4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
+5. 次の分野へ。範囲はその都度ユーザーに確認。
+
+## 参考
+
+- Studio の試作 (コミット 6fd25672): 対応表 `src/services/r-functions.js`、組み立て `src/services/analysis-code.js`。
+  そのまま写さない。試作の `glmConfint` は `Wald` を扱うが、rStats.js にその設定はない。照合の基準も「値の 9 割が 1e-3 以内」で緩い。
+- デモの R のコード (`demo/examples.json` の `r`): R と照合済みの書き方の例。
