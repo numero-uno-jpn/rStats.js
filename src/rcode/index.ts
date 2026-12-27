@@ -9,6 +9,7 @@ import {
   contrastCode, emmConfintCode, emmeansCode, emmSummaryCode, emmTestCode, emtrendsCode, jointTestsCode, pairsCode, refGridCode, regridCode,
 } from "./emmeans.js";
 import { SURVIVAL } from "./survival.js";
+import { DISTRIBUTIONS, SPECIAL } from "./distributions.js";
 import { DESCRIPTIVE } from "./descriptive.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
@@ -138,6 +139,8 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   ...DESCRIPTIVE,
   ...LINEAR,
   ...SURVIVAL,
+  ...DISTRIBUTIONS,
+  ...SPECIAL,
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
