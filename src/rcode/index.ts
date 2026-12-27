@@ -23,6 +23,7 @@ import { MULTIVARIATE } from "./multivariate.js";
 import { CAUSAL } from "./causal.js";
 import { MIXED_MORE } from "./mixedMore.js";
 import { REGRESSION } from "./regression.js";
+import { SMOOTHING } from "./smoothing.js";
 import { LINALG, NUMERICS } from "./linalg.js";
 import { LINEAR } from "./linear.js";
 import {
@@ -162,6 +163,7 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   ...CAUSAL,
   ...MIXED_MORE,
   ...REGRESSION,
+  ...SMOOTHING,
   ...LINALG,
   ...NUMERICS,
 };
