@@ -5,6 +5,9 @@
 
 // generated: na-normalize.mjs (import)
 import { naLabels } from "../internal/missing.js";
+import {
+  contrastCode, emmConfintCode, emmeansCode, emmSummaryCode, emmTestCode, emtrendsCode, jointTestsCode, pairsCode, refGridCode, regridCode,
+} from "./emmeans.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
 import {
@@ -61,6 +64,16 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   metareg: { ...metaregCode, arity: 2 },
   baujat: { ...baujatCode, arity: 1 },
   trimfill: { ...trimfillCode, arity: 2 },
+  refGrid: { ...refGridCode, arity: 2 },
+  emmeans: { ...emmeansCode, arity: 3 },
+  contrast: { ...contrastCode, arity: 3 },
+  pairs: { ...pairsCode, arity: 2 },
+  emmSummary: { ...emmSummaryCode, arity: 2 },
+  emmConfint: { ...emmConfintCode, arity: 2 },
+  emmTest: { ...emmTestCode, arity: 2 },
+  emtrends: { ...emtrendsCode, arity: 3 },
+  jointTests: { ...jointTestsCode, arity: 2 },
+  regrid: { ...regridCode, arity: 2 },
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
@@ -78,8 +91,10 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * two-step estimate), `esH` and `esW2`; the meta-analyses `escalc`, `rma`, `confintRma`, `predictRma`, `regtest`,
  * `ranktest`, `rmaMh`, `rmaPeto`, `metagen`, `metabin`, `metacont`, `metainc`, `metacor`, `metamean`, `metarate`,
  * `metaprop`, `metainf`, `metacum`, `metabias`, `metareg` and `baujat` (with a `control` for an exact tau^2; the limits of
- * tau^2 of the package meta differ, as a note says). `glmConfint` has none: R's limits of the profile are interpolated; nor have the
- * methods whose limits R finds by a coarse search, such as `"midp"`.
+ * tau^2 of the package meta differ, as a note says); the estimated marginal means `refGrid`, `emmeans`, `contrast`,
+ * `pairs`, `emmSummary`, `emmConfint`, `emmTest`, `emtrends`, `jointTests` and `regrid`. `glmConfint` has none: R's limits
+ * of the profile are interpolated; nor have the methods whose limits R finds by a coarse search, such as `"midp"`, and
+ * the adjustment `"dunnettx"` of comparisons with a control, which R approximates.
  * Not an R function.
  *
  * @param name The name of the function of rStats.js.
@@ -109,7 +124,7 @@ export function rCode(name: string, args: readonly unknown[]): RCodeResult {
     if (isPlainObject(options) && options.kind !== "r-expression") {
       for (const key of Object.keys(options)) {
         if (!Object.hasOwn(fn.options, key)) draft.refuse("option", `unknown option '${key}' of ${name}`, { option: key });
-        else if (options[key] === null) draft.refuse("value", `option '${key}' is null`, { option: key });
+        else if (options[key] === null && fn.nullable?.includes(key) !== true) draft.refuse("value", `option '${key}' is null`, { option: key });
       }
     }
     if (draft.unsupported.length === 0) {

@@ -39,9 +39,20 @@ meta_values <- function(x) {
   if (is.data.frame(x) && all(c("studlab", "x", "y") %in% names(x))) return(of(x, c("x", "y")))
   NULL
 }
+# the estimated marginal means (emmeans): the columns of numbers of the table; the parts of a list one after the other
+emm_values <- function(x) {
+  if (inherits(x, "emm_list")) return(list(parts = lapply(seq_along(x), function(i) emm_values(x[[i]]))))
+  if (inherits(x, "emmGrid")) x <- summary(x)
+  if (!inherits(x, "summary_emm")) return(NULL)
+  x <- as.data.frame(x)
+  x <- x[vapply(x, is.numeric, TRUE)]
+  list(columns = I(names(x)), table = lapply(seq_len(ncol(x)), function(j) vec(x[[j]])))
+}
 # what a call returns, by its class: a fit, its summary, the table of anova, a prediction, limits (a matrix), an effect size or residuals
 values <- function(x) {
   if (inherits(x, "glm")) return(glm_values(x))
+  numbers <- emm_values(x)
+  if (!is.null(numbers)) return(numbers)
   numbers <- meta_values(x)
   if (!is.null(numbers)) return(list(values = numbers))
   if (inherits(x, "summary.glm")) return(list(names = I(rownames(coef(x))), table = lapply(seq_len(ncol(coef(x))), function(j) vec(coef(x)[, j])), dispersion = num2str(x$dispersion)))

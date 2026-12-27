@@ -12,9 +12,13 @@ import {
   kappamFleiss, oddsRatio, polychor, type DiagnosticMeasure, type GlmFormulaResult,
 } from "../src/entries/tests.js";
 import * as meta from "../src/entries/tests.js";
+import * as emmeansEntry from "../src/entries/emmeans.js";
+import { lmer } from "../src/entries/mixed.js";
+import { manova } from "../src/entries/multivariate.js";
+import { clm } from "../src/entries/regression.js";
 import { rCode, ref, type RRef } from "../src/entries/r-code.js";
 import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
-import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, type MetaFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
+import { R_CODE_CASES, type RCodeCase, type EmmFunction, rCodeCasesFile, type MetaFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -38,6 +42,7 @@ interface MethodValue {
   fit: string[];
   seFit: string[];
   values: string[];
+  parts: MethodValue[];
 }
 const fixture = JSON.parse(read("test/fixtures/r-code.json")) as {
   cases_md5: string;
@@ -58,7 +63,7 @@ function expectClose(got: readonly number[], expected: readonly string[], tolera
 }
 
 /** The arguments with every ref("name") replaced by the fit or the frame of that name */
-function resolved({ args, fits = {}, frames = {}, matrices = {}, made = {} }: RCodeCase): unknown[] {
+function resolved({ args, fits = {}, frames = {}, matrices = {}, models = {}, made = {} }: RCodeCase): unknown[] {
   const objects: Record<string, unknown> = {
     ...frames,
     ...matrices,
@@ -70,7 +75,8 @@ function resolved({ args, fits = {}, frames = {}, matrices = {}, made = {} }: RC
     if ((v as RRef).kind === "r-expression") return objects[(v as RRef).text];
     return Object.fromEntries(Object.entries(v).map(([k, w]) => [k, walk(w)]));
   };
-  for (const [name, [fn, ...given]] of Object.entries(made)) objects[name] = callMeta(fn, walk(given) as unknown[]);
+  for (const [name, { js: [fn, ...given] }] of Object.entries(models)) objects[name] = callAny(fn, walk(given) as unknown[]);
+  for (const [name, [fn, ...given]] of Object.entries(made)) objects[name] = callAny(fn, walk(given) as unknown[]);
   return walk(args) as unknown[];
 }
 
@@ -100,6 +106,9 @@ const TABLE_VALUES: Record<TableFunction, (args: unknown[]) => number[]> = {
   esW2: ([p]) => [esW2(p as number[][])],
 };
 
+/** Any function of the cases: the meta-analyses, the estimated marginal means and the models they take */
+const library = { ...meta, ...emmeansEntry, lmer, manova, clm } as unknown as Record<string, (...a: unknown[]) => Record<string, unknown>>;
+const callAny = (fn: string, args: unknown[]): Record<string, unknown> => library[fn]!(...args);
 const callMeta = (fn: MetaFunction, args: unknown[]): Record<string, unknown> => (meta[fn] as (...a: unknown[]) => Record<string, unknown>)(...args);
 const RMA = ["beta", "se", "zval", "pval", "ci.lb", "ci.ub", "tau2", "se.tau2", "QE", "QEp", "QM", "QMp", "I2", "H2"];
 const TABLES = ["beta", "se", "zval", "pval", "ci.lb", "ci.ub", "QE", "QEp", "I2", "H2"];
@@ -129,6 +138,14 @@ const metaNumbers = (fn: MetaFunction, result: Record<string, unknown>): number[
     return v as number | number[];
   });
 const isMeta = (c: RCodeCase): c is RCodeCase & { fn: MetaFunction } => Object.hasOwn(META_VALUES, c.fn);
+/** The columns of numbers of a grid's summary, or of a summary */
+const numbersOf = (x: object): { columns: string[]; table: number[][] } => {
+  const { data } = ("data" in x ? x : emmeansEntry.emmSummary(x as emmeansEntry.EmmGrid)) as { data: Record<string, unknown[]> };
+  const numeric = Object.entries(data).filter((e): e is [string, number[]] => e[1].every((v) => typeof v === "number"));
+  return { columns: numeric.map(([name]) => name), table: numeric.map(([, values]) => values) };
+};
+const EMM: readonly EmmFunction[] = ["refGrid", "emmeans", "contrast", "pairs", "emmSummary", "emmConfint", "emmTest", "emtrends", "jointTests", "regrid"];
+const isEmm = (c: RCodeCase): c is RCodeCase & { fn: EmmFunction } => (EMM as readonly string[]).includes(c.fn);
 const isTable = (c: RCodeCase): c is RCodeCase & { fn: TableFunction } => Object.hasOwn(TABLE_VALUES, c.fn);
 
 const isGlm = (c: RCodeCase): boolean => c.fn === "glm";
@@ -168,7 +185,7 @@ describe("rCode against R", () => {
     expect(fit.deviance).toBeLessThan(Number(value.deviance) * (1 + 1e-8));
   });
 
-  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c) && !isMeta(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
+  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c) && !isMeta(c) && !isEmm(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
     const { value } = fixture.cases.find((f) => f.id === id)!;
     const args = resolved(c) as [never, never];
     const tolerance = 1e-9;
@@ -231,6 +248,38 @@ describe("rCode against R", () => {
     want.forEach((w, i) => {
       if (!Number.isFinite(w)) expect(got[i], `[${i}]`).toBe(w);
       else expect(Math.abs(got[i]! - w), `[${i}]: ${got[i]}, R ${w}`).toBeLessThanOrEqual(1e-9 * Math.abs(w) + 1e-13);
+    });
+  });
+
+  it.each(R_CODE_CASES.filter(isEmm).map((c) => [c.id, c] as const))("%s", (id, c) => {
+    const { value } = fixture.cases.find((f) => f.id === id)!;
+    const { tolerance = 1e-9 } = c;
+    const result = callAny(c.fn, resolved(c));
+    const grids = "contrasts" in result ? (Object.values(result) as object[]) : [result];
+    const got = grids.map(numbersOf);
+    // (simple = "each" is a list of grids in R, one grid here: its rows are theirs, one part after the other)
+    const parts = value.parts ?? [value];
+    const want = parts.length === got.length ? parts : [{ columns: parts[0]!.columns, table: parts[0]!.table.map((_, j) => parts.flatMap((p) => p.table[j]!)) }];
+    const joint = c.fn === "jointTests" || (c.args[1] as { joint?: boolean } | undefined)?.joint === true;
+    const random = JSON.stringify([c.args, c.made]).includes('"mvt"');
+    want.forEach(({ columns, table }, p) => {
+      expect(got[p]!.columns).toEqual(columns);
+      table.forEach((column, j) => {
+        const name = columns[j]!;
+        const df1 = joint ? got[p]!.table[columns.indexOf("df1")]! : [];
+        expect(got[p]!.table[j]!.length).toBe(column.length);
+        column.forEach((s, i) => {
+          const w = s === "NA" ? NaN : Number(s.replace("Inf", "Infinity"));
+          const g = got[p]!.table[j]![i]!;
+          if (!Number.isFinite(w)) return expect(g, `${name}[${i}]`).toBe(w);
+          // the distribution of Tukey is computed to fewer digits in R, "mvt" with random numbers; joint tests are rounded
+          const isLimit = /CL$|^p\.value$/.test(name);
+          const relative = isLimit ? Math.max(tolerance, 1e-6) : tolerance;
+          const rounding = !joint ? 0 : name === "F.ratio" ? 5e-4 : name === "Chisq" ? 5e-4 * df1[i]! : name === "df2" ? 5e-3 : 0;
+          const absolute = random && isLimit ? 5e-3 : rounding * (1 + 1e-9);
+          expect(Math.abs(g - w), `${name}[${i}]: ${g}, R ${w}`).toBeLessThanOrEqual(relative * Math.abs(w) + absolute + 1e-13);
+        });
+      });
     });
   });
 
@@ -445,6 +494,74 @@ describe("rCode without code", () => {
     expect(notes("rma", ref("yi"), ref("vi"), { method: "DL" })).toEqual([]);
     expect(notes("rma", ref("yi"), ref("vi"), { method: "DL", mods: "~ g", data: ref("d") })).toEqual(["D0450"]);
     expect(notes("metabias", ref("fit"), { method: "Thompson" })).toEqual(["D0806"]);
+  });
+
+  it("says why, for the estimated marginal means", () => {
+    const fit = ref("fit"), emm = ref("emm");
+    const difference = (name: string, ...args: unknown[]): string | undefined => {
+      expect(refused(args, name)).toMatch(/^different-in-r/);
+      return rCode(name, args).unsupported[0]!.difference;
+    };
+    for (const method of ["trt.vs.ctrl", "trt.vs.ctrl1", "trt.vs.ctrlk", "dunnett"]) expect(difference("contrast", emm, method)).toBe("D0836");
+    expect(difference("pairs", emm, { adjust: "dunnettx" })).toBe("D0836");
+    expect(difference("emmSummary", emm, { adjust: "dunnettx" })).toBe("D0836");
+    expect(difference("emmeans", fit, "dunnett ~ A")).toBe("D0836");
+    expect(difference("emmeans", fit, "A", { offset: 1, regrid: "response" })).toBe("D1549");
+    expect(difference("refGrid", fit, { biasAdjust: true, sigma: 1, regrid: "response" })).toBe("D1560");
+    expect(difference("emmeans", fit, "A", { offset: 1, mode: "latent" })).toBe("D1633");
+    expect(difference("emtrends", fit, "A", { var: "x", offset: 1 })).toBe("D1538");
+    expect(difference("contrast", emm, "revpairwise", { reverse: true })).toBe("D1539");
+    expect(difference("contrast", emm, undefined, { interaction: ["pairwise", "poly"], reverse: true })).toBe("D1539");
+    expect(difference("emmTest", emm, { joint: true, df: 9 })).toBe("D1542");
+    expect(refused([emm, { simple: "each", combine: true, adjust: "tukey" }], "pairs")).toBe("different-in-r adjust");
+    expect(refused([fit, "A", { var: "x", covReduce: { x: "x ~ B" } }], "emtrends")).toBe("different-in-r covReduce");
+    expect(refused([fit, { covReduce: { x: "x ~ B" } }], "jointTests")).toBe("different-in-r covReduce");
+    for (const option of ["regrid", "nesting", "counterfactuals"]) expect(refused([fit, { [option]: "response" }], "jointTests")).toBe(`option ${option}`);
+    expect(refused([fit, { mode: "prob" }], "jointTests")).toBe("option mode");
+    expect(refused([fit, "A", { var: "x", counterfactuals: "A" }], "emtrends")).toBe("option counterfactuals");
+    expect(refused([fit, "A", {}], "emtrends")).toBe("value var");
+    expect(refused([{ grid: {} }, "A"], "emmeans")).toBe("form");
+    expect(refused([fit], "emmeans")).toBe("form");
+    expect(refused([fit, "means ~ A"], "emmeans")).toBe("formula");
+    expect(refused([fit, "~ A | B | C"], "emmeans")).toBe("formula");
+    expect(refused([fit, "~ log(x)"], "emmeans")).toBe("formula");
+    expect(refused([fit, "A", { covReduce: Math.max }], "emmeans")).toBe("value covReduce");
+    expect(refused([fit, "A", { at: { x: 1 } }], "emmeans")).toBe("value at");
+    expect(refused([fit, "A", { weights: "show.levels" }], "emmeans")).toBe("value weights");
+    expect(refused([fit, "A", { by: null }], "emmeans")).toBe("value by");
+    expect(refused([emm, "tukey"], "contrast")).toBe("value");
+    expect(refused([emm, { p: ["a"] }], "contrast")).toBe("value");
+    expect(refused([emm, { adjust: "HSD" }], "pairs")).toBe("value adjust");
+    expect(refused([emm, { interaction: "pairwise" }], "pairs")).toBe("option interaction");
+    expect(refused([emm, { infer: [true] }], "emmSummary")).toBe("value infer");
+    expect(refused([emm, { side: 3 }], "emmSummary")).toBe("value side");
+    expect(refused([emm, { infer: true }], "emmConfint")).toBe("option infer");
+    expect(refused([emm, { transform: "cauchit" }], "regrid")).toBe("value transform");
+    expect(refused([fit, "A ~ B"], "emmipData")).toBe("function");
+  });
+
+  it("notes for the estimated marginal means, and the names of R", () => {
+    const emm = ref("emm");
+    const notes = (name: string, ...args: unknown[]): string[] => rCode(name, args).notes.map((n) => n.difference ?? n.option ?? n.code);
+    const call = (name: string, ...args: unknown[]): string | null => rCode(name, args).call;
+    expect(notes("contrast", emm, "consec")).toEqual(["adjust"]);
+    expect(notes("contrast", emm, "consec", { adjust: "holm" })).toEqual([]);
+    expect(notes("contrast", emm, "eff", { adjust: "scheffe" })).toEqual(["adjust"]);
+    expect(notes("contrast", emm, "consec", { simple: "each", combine: true })).toEqual(["combine"]);
+    expect(notes("emmSummary", emm)).toEqual(["D0836"]);
+    expect(notes("emmSummary", emm, { side: ">" })).toEqual([]);
+    expect(notes("emmSummary", emm, { by: null, adjust: "tukey" })).toEqual(["D1634", "by"]);
+    expect(notes("emmTest", emm, { joint: true })).toEqual(["D0842", "joint"]);
+    expect(notes("emmeans", ref("fit"), "A")).toEqual(["lmerDf"]);
+    expect(notes("emmeans", ref("fit"), "A", { df: 10 })).toEqual([]);
+    expect(notes("refGrid", ref("fit"), { df: 10, covReduce: { x: "x ~ B" } })).toEqual(["covReduce"]);
+    expect(rCode("emmeans", [ref("fit"), "A", { lmerDf: "satterthwaite" }]).packages.sort()).toEqual(["emmeans", "lmerTest"]);
+    expect(call("emmeans", ref("fit"), "pairwise ~ A*B | C")).toBe("emmeans::emmeans(fit, pairwise ~ A * B | C)");
+    expect(call("emmeans", ref("fit"), "群")).toBe('emmeans::emmeans(fit, "群")');
+    expect(call("contrast", emm, "pairwise", { reverse: true })).toBe("pairs(emm, reverse = TRUE)");
+    expect(call("emmTest", emm, { side: "<", adjust: "dunnettx" })).toBe('emmeans::test(emm, adjust = "dunnettx", side = "<")');
+    expect(call("regrid", emm, { transform: "identity" })).toBe('emmeans::regrid(emm, transform = "response")');
+    expect(call("pairs", emm, { by: null })).toBe("pairs(emm, by = NULL)");
   });
 
   it("notes what the code does not show", () => {

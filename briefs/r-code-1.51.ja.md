@@ -137,6 +137,20 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
   照合もグローバル環境で流す。
 - 範囲の外: `rmaMv`・`rmaGlmm`・`metapropGlmm`・`netmeta` の仲間。
 
+## 推定周辺平均 (emmeans)
+
+- 当てはめと格子は `ref("fit")`・`ref("emm")` で渡す。当てはめのコードは出さない (`glm` 以外)。
+- **`dunnettx`** (対照との比較の既定): R は近似で最大 4 % ほど違う (D0836) ので出さない。`adjust` で `sidak` などを選べば出る。
+  **`mvt`** (`consec`・`mean_chg` の既定): R は乱数で求めるので、出して `notes` で知らせる。2026-12-27 にユーザーが決めた。
+- **出さないもの**: 同じ呼び出しの `regrid` と `offset` (D1549)・`biasAdjust` (D1560)、`mode` と `offset` (D1633)、`emtrends` の `offset` (D1538)、
+  `joint` と `df` (D1542)、`revpairwise` の `reverse` (D1539)、`jointTests` の `regrid`・`nesting`・確率の `mode` (D1544)・`counterfactuals` (R が止まる)、
+  `simple` と `combine` に `tukey`、`emtrends`・`jointTests` の `covReduce` の式、JavaScript の関数の `covReduce`。
+- `contrast(…, "pairwise", { reverse: true })` は、R の `contrast` が `reverse` を無視するので `pairs(…, reverse = TRUE)` と書く。
+- 要約の関数からは格子の作り方が見えないので、格子の中の補正や offset による違いは `notes` に入れる。
+- 照合の許容差: 推定値は 1e-9 (lmer・clm は 1e-5、バイアスの補正は 1e-7)、p 値と区間は 1e-6 (R の Tukey の分布が粗い)。`joint` の F は R の丸め (小数 3 桁) まで。
+- 乱数で組み合わせた約 4,800 例でも R で流した。Scheffé の階数、`joint` と offset、`simple = "each"` の補正の違いはそこで見つけた。
+- 範囲の外: `emmipData`・`emmPlotData`・`emmprep`・`kenwardRoger`。
+
 ## 照合の試験
 
 1. 例の一覧 (関数、引数、比べる値の取り出し方) を 1 つのファイルに書く。設定ごとに 1 つ以上の例を置く。
@@ -165,7 +179,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
      `rCode`・`ref` は数を返さないので、デモの例は作らず `test/demo.test.ts` の `NO_VALUE` に入れた。
    - `npm run spec:scaffold` は関係のない契約 69 件も書き換える。`/r-code` の 2 件と目録だけを残し、ほかは戻した。
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
-5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間、メタ分析は**実装済み** (2026-12-27)。次は推定周辺平均、混合モデル。
+5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間、メタ分析、推定周辺平均は**実装済み** (2026-12-27)。次は混合モデル。
 
 ## 参考
 

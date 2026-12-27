@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { rCode, ref } from "../../src/entries/r-code.js";
 import { rName, rString, rVector } from "../../src/rcode/text.js";
+import { emmCases } from "./rCodeEmmCases.js";
 
 export type Columns = Record<string, (number | string | boolean | null)[]>;
 
@@ -19,10 +20,14 @@ export type MetaFunction =
   | "escalc" | "rma" | "confintRma" | "predictRma" | "regtest" | "ranktest" | "rmaMh" | "rmaPeto" | "metagen" | "metabin" | "metacont" | "metainc" | "metacor"
   | "metamean" | "metarate" | "metaprop" | "metainf" | "metacum" | "metabias" | "metareg" | "baujat";
 
+/** The estimated marginal means (src/rcode/emmeans.ts; the cases in rCodeEmmCases.ts) */
+export type EmmFunction =
+  | "refGrid" | "emmeans" | "contrast" | "pairs" | "emmSummary" | "emmConfint" | "emmTest" | "emtrends" | "jointTests" | "regrid";
+
 export interface RCodeCase {
   id: string;
   /** The function of rStats.js */
-  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction | MetaFunction;
+  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction | MetaFunction | EmmFunction;
   /** The arguments as rStats.js takes them; ref("fit") stands for the fit of that name in `fits`, as in the code */
   args: unknown[];
   /** Those of rCode where they differ (an R expression in the place of the data) */
@@ -34,7 +39,11 @@ export interface RCodeCase {
   /** The matrices the code refers to, as arrays of rows */
   matrices?: Record<string, number[][]>;
   /** Other results the call takes, in order: the function and its arguments (their code by rCode, too) */
-  made?: Record<string, [fn: MetaFunction, ...args: unknown[]]>;
+  made?: Record<string, [fn: MetaFunction | EmmFunction, ...args: unknown[]]>;
+  /** Fits whose own code is not of rCode, made before `made`: their code in R, and the call here */
+  models?: Record<string, { r: string; js: readonly [fn: string, ...args: unknown[]] }>;
+  /** How far the values agree, relative to each (default 1e-9) */
+  tolerance?: number;
   /** The glm fits the call takes: the formula and the options, on the frame `data` */
   fits?: Record<string, [formula: string, options?: Record<string, unknown>]>;
 }
@@ -384,6 +393,7 @@ export const R_CODE_CASES: RCodeCase[] = [
   of("coefci-df", "coefci", gammaFit, { df: 7 }),
   ...tableCases(),
   ...metaCases(),
+  ...emmCases(),
 ];
 
 /** Values written by rCode and read by R: numbers (hard ones to read back), and strings */
@@ -403,7 +413,7 @@ export function rCodeCasesFile(): string {
     `  strings = ${rVector(ROUND_TRIP.strings)})`,
     "cases <- list()",
   ];
-  for (const { id, fn, args, codeArgs, frames = {}, matrices = {}, fits = {}, made: results = {} } of R_CODE_CASES) {
+  for (const { id, fn, args, codeArgs, frames = {}, matrices = {}, fits = {}, models = {}, made: results = {} } of R_CODE_CASES) {
     const code = (name: string, given: unknown[]): { setup: string[]; call: string } => {
       const { setup, call, unsupported } = rCode(name, given);
       if (call === null) throw new Error(`${id}: ${JSON.stringify(unsupported)}`);
@@ -419,6 +429,7 @@ export function rCodeCasesFile(): string {
       const fit = code("glm", [formula, ref("data"), options]);
       return [...fit.setup, `${name} <- ${fit.call}`];
     });
+    fitted.push(...Object.entries(models).map(([name, { r }]) => `${name} <- ${r}`));
     for (const [name, [of, ...given]] of Object.entries(results)) {
       const result = code(of, given);
       fitted.push(...result.setup, `${name} <- ${result.call}`);
