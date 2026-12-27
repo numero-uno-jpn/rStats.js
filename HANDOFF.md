@@ -19,15 +19,17 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
 
 できたもの (中身は CHANGELOG の Unreleased):
 
-- **`/r-code`** (claude-code-work #35) の最初の範囲: `glm` (式の形)、`glmSummary`・`glmAnova`・`glmPredict`・`glmResiduals`・`coefci`。`glmConfint` は常に `call` を返さない (D0514)。設計は `briefs/r-code-1.51.ja.md`。例 95 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
+- **`/r-code`** (claude-code-work #35): `glm` (式の形) とその結果を受け取る関数、分割表の効果量 11 関数 (4a7784a8a)、メタ分析 21 関数 (5ef251de2)。`glmConfint` (D0514) と `trimfill` (D0829) は常に `call` を返さない。設計と、出さない設定の理由は `briefs/r-code-1.51.ja.md`。例 338 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
+  - `metagen` など 8 関数の τ² の区間は R と違うが、コードを出して `notes` で知らせる (ユーザーの決定 2026-12-27)。
+- **`test/levels146Same.test.ts`** の Windows でのパス (claude-code-work #42、da151dcce。返信して閉じた。Windows では未確認)。
 - **`corTest`** の Spearman の連続修正: 相関が 0 をまたぐときの両側 p 値を R に合わせた。
 - **`ets`**: 上向きの外れ値がある系列の、乗法誤差のモデルに開始点を足した (`experiments/ets-outlier/log.ja.md`)。続けて、初期状態の仕上げと、平滑化係数がすべて下限近くの開始点を足した (`experiments/ets-polish/log.ja.md`)。ふつうのデータでも R の既定より良い解に着くことが増え、R と値が違う (例: `Nile` の最初の 40 個の `holt`、D0802。ユーザーの決定 2026-12-27: R に合わせず、この版を使う)。
 
-全体の試験は 1ff8dcf58 の計算のコードで流した (Node 24、19,031 件成功、デモの例 1 件だけ失敗。例の系列を替えて直し、関係する 23 ファイルが成功)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
+全体の試験は 5ef251de2 の内容で流した (Node 24、19,280 件成功、失敗なし。その後に変えたのは注意書きの文 1 つと #42 の 1 行で、関係する試験は成功)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
 
 ### 次にやること
 
-1. **`/r-code` を次の分野へ広げる**: Studio の返事 (#35、2026-12-27) は、形はこのままで組み込める見込み (公開後に組み込むので、まだ試していない)、順もこちらの案どおりでよい。分割表の効果量と区間 → メタ分析 → emmeans → 混合モデル。分野ごとに関数の一覧を作り、範囲をユーザーに確認してから実装する。
+1. **`/r-code` を次の分野へ広げる**: 次は emmeans、その後に混合モデル。分野ごとに関数の一覧を作り、範囲をユーザーに確認してから実装する。Studio の返事 (#35) は、形はこのままで組み込める見込み (公開後に組み込む)。分割表とメタ分析の報告は 2026-12-27 に #35 へ投稿済み。
 2. **台帳の「open」を仕分ける**: `rlm`・`survreg`・`coxZph` は済んだ (2026-12-27)。R との比較の分は残り 169 種類。`loess` は区切り方を直したので見直す。
 3. **後回しにした、直す余地のあるもの** (どれもまれ。`nls` のほかは台帳の note にもある):
    - `crr`: 1e16 の外れ値で、係数が標準誤差の 1 % 手前で止まる (crr#200000804)。
@@ -37,13 +39,14 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
    - `survreg`: 15 行ほどで、因子と 1e6 離れた共変量の積があり、係数が無限大に向かうと、警告なしに途中で止まる (survreg#170712900)。1e6 離れた `log(x1)` とほぼ共線の列では、決まる列を落とす (#170052750)。
    - `rlm`: 1e10 以上の値で完全に共線な列を特異と判定しない (収束しない警告は出る。rlm#170004882)。
    - `coxZph`: 0 から遠い共変量と無限大に向かう係数で、中心化すれば計算できるのにエラー (coxZph#170032405)。
+   - `metabias` の Thompson 法と `metareg`: τ² の変化が 1e-5 を下回ると止まる (`metagen` などは最大まで進む)。R は当てはめの `control` を引き継ぐので、細かい条件の当てはめでは R のほうが正確。差はふつう 1e-4 以下、小さな単位の効果では大きい。
    - `nls`: R が反復を増やすと解ける例で、rStats.js は singular gradient のエラー (nls#200005160)。
 
 公開のときに忘れないこと: `demo/app.js` の `areaUrls` に `r-code` を足す (先に足すと公開中のデモが 404)。入口は 19 から 20 になる。
 
 ### 差分ファジングの常時運転 (nucbox)
 
-- 2026-12-27 14:01 から、`dev/w-1.51` の 1ff8dcf58 の版 (`lib/w-1.51-1ff8dcf58.mjs`)、種 400000000 から、出力は `~/fuzz/watch151b`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は c2d20dc (手元の main、GitHub へは未 push で 4 コミット先)。
+- 2026-12-27 14:01 から、`dev/w-1.51` の 1ff8dcf58 の版 (`lib/w-1.51-1ff8dcf58.mjs`)、種 400000000 から、出力は `~/fuzz/watch151b`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は運転の開始時 c2d20dc、いまの手元の main は a855f48 (GitHub へは未 push で 5 コミット先。`hclust` の 3 種類の判定は次の差し替えで運転に届く)。
 - 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
 - 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch151b/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
