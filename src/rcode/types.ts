@@ -3,9 +3,9 @@
 // Written for rStats.js (no ported code).
 
 /**
- * Why {@link rCode} gives no code: `"function"` (no function of rStats.js of this name with
- * R code), `"not-in-r"` (R has nothing that computes the same), `"form"` (this form of the call, such
- * as a matrix), `"formula"` (the formula cannot be read), `"option"` (no such setting in R, or none here yet),
+ * Why {@link rCode} gives no code: `"function"` (no function of rStats.js has this
+ * name), `"not-in-r"` (R has nothing that computes the same), `"form"` (this form of the call, such
+ * as a matrix), `"formula"` (the formula cannot be read), `"option"` (no such setting in R),
  * `"value"` (this value of an argument or a setting) or `"different-in-r"` (R's result differs).
  *
  * @category R code
@@ -16,8 +16,8 @@ export type RCodeUnsupportedCode = "function" | "not-in-r" | "form" | "formula" 
  * What to know about the code {@link rCode} gives: `"level-order"` (the order of the levels of these variables can
  * depend on R's locale), `"string-response"` (a response of strings must be made a factor in R), `"factor-column"`
  * (a column of new data must be a factor or strings in R), `"r-version"` (an older R gives another result),
- * `"overwrites"` (`setup` overwrites variables of these names), `"random"` (the result depends on random numbers) or `"different-in-r"` (R's result differs for some
- * data).
+ * `"overwrites"` (`setup` overwrites variables of these names), `"random"` (the result depends on random numbers: set
+ * the seed in both) or `"different-in-r"` (R's result differs for some data).
  *
  * @category R code
  */

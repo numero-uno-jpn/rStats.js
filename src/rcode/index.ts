@@ -181,20 +181,16 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * same places; {@link ref} puts an R expression in the place of any of them, so that the code reads `data = data`
  * instead of holding all the values.
  *
- * Code whose result would differ is not given: `call` is null and `unsupported` says why, also for a function that has
- * no R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with
- * R code: `glm` (with a formula), and with a fit given as `ref("fit")` `glmSummary`, `glmAnova`, `glmPredict`,
- * `glmResiduals` and `coefci`; the effect sizes of contingency tables `binomCI`, `binomDiffCI`, `binomRatioCI`,
- * `oddsRatio` (`method: "wald"`), `diagnosticTests`, `goodmanKruskalGamma`, `kappa2`, `kappamFleiss`, `polychor` (the
- * two-step estimate), `esH` and `esW2`; the meta-analyses `escalc`, `rma`, `confintRma`, `predictRma`, `regtest`,
- * `ranktest`, `rmaMh`, `rmaPeto`, `metagen`, `metabin`, `metacont`, `metainc`, `metacor`, `metamean`, `metarate`,
- * `metaprop`, `metainf`, `metacum`, `metabias`, `metareg` and `baujat` (with a `control` for an exact tau^2; the limits of
- * tau^2 of the package meta differ, as a note says); the estimated marginal means `refGrid`, `emmeans`, `contrast`,
- * `pairs`, `emmSummary`, `emmConfint`, `emmTest`, `emtrends`, `jointTests` and `regrid`; the mixed models `lmer` and `glmer` (with a `control` that takes lme4 to
- * the optimum), `lmerSummary`, `glmerSummary`, `lmerAnova`, `glmerAnova`, `lmerContest`, `lsMeans`, `ranova`, `lmerStep`,
- * `lmerPredict`, `glmerPredict`, `confintLmer` and `confintGlmer` (`"Wald"` and `"boot"`). `glmConfint` has none: R's limits
- * of the profile are interpolated; nor have the methods whose limits R finds by a coarse search, such as `"midp"`, and
- * the adjustment `"dunnettx"` of comparisons with a control, which R approximates.
+ * It knows every public function of rStats.js. Code whose result would differ is not given: `call` is null and
+ * `unsupported` says why. That is so for settings with which R computes something else or stops, for the few functions
+ * whose R counterpart gives other results (`glmConfint`, whose limits R interpolates, `trimfill`, `ppr`, `bootTTOST`,
+ * `powerStratify`), and for what R does not have (`"not-in-r"`: the data of plots, readable output, `sobelTest` and
+ * others). Differences that depend on the data, which the code does not show, are in `notes`.
+ *
+ * What takes an earlier result, such as a fit, needs its name in R: `ref("fit")`. So do functions of JavaScript
+ * (`optim`, `integrate`), which have no R code, and the bytes of a file, for which R needs the name:
+ * `rCode("readSav", [ref('"survey.sav"')])`. The code sets R's convergence limits where its defaults stop too early, and
+ * leaves the seed of random numbers to you (note `"random"`).
  * Not an R function.
  *
  * @param name The name of the function of rStats.js.
@@ -216,7 +212,7 @@ export function rCode(name: string, args: readonly unknown[]): RCodeResult {
   if (!Array.isArray(args)) throw new TypeError("rCode: the arguments must be an array");
   const draft = new Draft();
   let call: string | undefined;
-  if (!Object.hasOwn(R_CODE_FUNCTIONS, name)) draft.refuse("function", `no R code for ${name} yet`);
+  if (!Object.hasOwn(R_CODE_FUNCTIONS, name)) draft.refuse("function", `rStats.js has no function ${name}`);
   else {
     const fn = R_CODE_FUNCTIONS[name]!;
     const at = fn.optionsAt?.(args) ?? fn.arity - 1;

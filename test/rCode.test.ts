@@ -610,6 +610,32 @@ describe("rCode without code", () => {
     expect(refused([fit, "A ~ B | C | D"], "emmipData")).toBe("formula");
   });
 
+  it("says why, for the functions of 1.51.1", () => {
+    const fit = ref("fit"), x = [1.2, 2.3, 3.1, 4.8], y = [2.2, 3.9, 3.3, 4.1];
+    // R has nothing equivalent
+    for (const [name, args] of [["sobelTest", [fit, fit, {}]], ["histPlotData", [x]], ["format", [fit]], ["rCode", ["glm", []]]] as const) expect(refused([...args], name)).toBe("not-in-r");
+    // R's result differs whatever the data
+    expect(refused([x, y, { lagMax: 1, demean: false }], "ccf")).toBe("different-in-r demean");
+    expect(refused([x, { type: "partial", demean: false }], "acf")).toBe("different-in-r demean");
+    expect(refused([fit], "free1wayConfint")).toBe("different-in-r test");
+    expect(refused([fit, { alternative: "less" }], "free1waySummary")).toBe("different-in-r alternative");
+    expect(refused([[3, 5, 2, 8], { type: "p", sizes: 50, confidenceLevel: 0.99 }], "qcc")).toBe("different-in-r confidenceLevel");
+    // settings R does not take there
+    expect(refused([fit, { reverse: false }], "concordance")).toBe("option reverse");
+    expect(refused([fit, { ncontrols: 30 }], "powerRocTest")).toBe("option ncontrols");
+    expect(refused([fit, { nFreq: 5, frequency: 4 }], "specAr")).toBe("option frequency");
+    expect(refused([[x, y], { sizes: 1 }], "cusum")).toBe("option sizes");
+    expect(refused([x, [1, 0, 1, 1], [[1], [2], [3], [5]], { time2: y }], "survreg")).toBe("option time2");
+    expect(refused([0.5, { a: 1, b: 1 }], "parcsine")).toBe("value a");
+    // what cannot be written: functions of JavaScript, the bytes of a file, results
+    expect(refused([[1], (v: number[]) => v[0]! ** 2], "optim").length).toBeGreaterThan(0);
+    expect(refused([new Uint8Array([1, 2])], "readSav")).toBe("form");
+    expect(refused([ref('"a.xpt"'), { encoding: "SJIS" }], "readXpt")).toBe("option encoding");
+    expect(refused([ref('"a.sav"'), { encoding: "auto" }], "readSav")).toBe("not-in-r encoding");
+    // options of another style are left out, as rStats.js does
+    expect(rCode("classIntervals", [x, 2, { style: "equal", type: 6, iterBase: 5 }]).call).not.toMatch(/type|iter/);
+  });
+
   it("notes for the estimated marginal means, and the names of R", () => {
     const emm = ref("emm");
     const notes = (name: string, ...args: unknown[]): string[] => rCode(name, args).notes.map((n) => n.difference ?? n.option ?? n.code);
