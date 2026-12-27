@@ -1,0 +1,68 @@
+// rCode: the R code of a call of rStats.js (briefs/r-code-1.51.ja.md; claude-code-work #35). The code of every
+// function here is run in R and its results compared with those of rStats.js (oracle/r-code.R, test/rCode.test.ts).
+//
+// Written for rStats.js (no ported code).
+
+import { glmCode } from "./glm.js";
+import { NotWritable } from "./text.js";
+import { Draft, type RCodeFunction, type RCodeResult } from "./types.js";
+
+export { ref, type RRef } from "./text.js";
+export type { RCodeNoteCode, RCodeRemark, RCodeResult, RCodeUnsupportedCode } from "./types.js";
+
+/** The functions with R code (for the tests; rCode reads it) */
+export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: number }>> = {
+  glm: { ...glmCode, arity: 3 },
+};
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
+
+/**
+ * The R code of a call of rStats.js: the code that computes the same in R. The arguments are those of the call, in the
+ * same places; {@link ref} puts an R expression in the place of any of them, so that the code reads `data = data`
+ * instead of holding all the values.
+ *
+ * Code whose result would differ is not given: `call` is null and `unsupported` says why, also for a function that has
+ * no R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with
+ * R code: `glm` (with a formula).
+ *
+ * @param name The name of the function of rStats.js.
+ * @param args The arguments of the call, the options object among them.
+ *
+ * @example
+ * ```ts
+ * const code = rCode("glm", ["y ~ age", ref("data"), { family: "binomial", levels: { y: ["No", "Yes"] } }]);
+ * code.setup; // ['data$y <- factor(data$y, levels = c("No", "Yes"))']
+ * code.call; // "glm(y ~ age, data = data, family = binomial())"
+ * ```
+ *
+ * @category R code
+ */
+export function rCode(name: string, args: readonly unknown[]): RCodeResult {
+  if (typeof name !== "string") throw new TypeError("rCode: the name of the function must be a string");
+  if (!Array.isArray(args)) throw new TypeError("rCode: the arguments must be an array");
+  const draft = new Draft();
+  let call: string | undefined;
+  if (!Object.hasOwn(R_CODE_FUNCTIONS, name)) draft.refuse("function", `no R code for ${name} yet`);
+  else {
+    const fn = R_CODE_FUNCTIONS[name]!;
+    const options = args[fn.arity - 1];
+    if (args.length > fn.arity) draft.refuse("form", `${name} takes at most ${fn.arity} arguments`);
+    if (isPlainObject(options) && options.kind !== "r-expression") {
+      for (const key of Object.keys(options)) {
+        if (!Object.hasOwn(fn.options, key)) draft.refuse("option", `unknown option '${key}' of ${name}`, { option: key });
+        else if (options[key] === null) draft.refuse("value", `option '${key}' is null`, { option: key });
+      }
+    }
+    if (draft.unsupported.length === 0) {
+      try {
+        call = fn.write(args, draft);
+      } catch (e) {
+        if (!(e instanceof NotWritable)) throw e;
+        draft.refuse("value", e.message);
+      }
+    }
+  }
+  if (call === undefined || draft.unsupported.length > 0) return { setup: [], call: null, packages: [], unsupported: draft.unsupported, notes: [] };
+  return { setup: draft.setup, call, packages: [...draft.packages], unsupported: [], notes: draft.notes };
+}

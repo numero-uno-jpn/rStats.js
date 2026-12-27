@@ -1,6 +1,6 @@
 # 1.51.0: R のコードを出す入口 `/r-code` の設計
 
-依頼は claude-code-work #35 (rStats Studio)。ブランチ `dev/w-1.51`。2026-12-27 に書いた。**実装はまだ。**
+依頼は claude-code-work #35 (rStats Studio)。ブランチ `dev/w-1.51`。2026-12-27 に書いた。`glm` まで実装した (進み具合は下の「進める順番」)。
 
 ## 目的
 
@@ -29,7 +29,7 @@ import { rCode, ref } from "@numero-uno-jpn/rstats/r-code";
 rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y: ["No", "Yes"] } }]);
 // {
 //   setup: ['data$y <- factor(data$y, levels = c("No", "Yes"))'],
-//   call: 'glm(y ~ age + group, data = data, family = binomial)',
+//   call: 'glm(y ~ age + group, data = data, family = binomial())',
 //   packages: [],
 //   unsupported: [],
 //   notes: [ … ],
@@ -77,6 +77,8 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 | `epsilon`・`maxit` | `control = glm.control(…)` | 渡されたときだけ書く |
 | `naAction` | `na.action = na.omit` など | 渡されたときだけ書く |
 
+- `data` を値のまま渡したときは、使う列だけを `data.frame(…)` に書き出す。文字列の列は文字コード順の `factor(…, levels = )` に
+  するので、R のロケールに左右されない (`setup` も `notes` も要らない)。
 - `levels` は `data$y <- factor(…)` と代入するので、`data` は名前 1 つの `ref` に限る。`ref("subset(d, x > 1)")` のような式と
   一緒のときは `unsupported` (勝手に変数名を作らない)。
 - 式の中の `ns()`・`bs()` は `setup` に `library(splines)` を出す。`splines::ns()` と書き換えると、係数の名前が変わる。
@@ -85,10 +87,12 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 
 - **`levels` のない文字列の列**: 水準の順が、rStats.js は文字コード順、R はロケールの順 (D0450)。基準の群が変わり、係数も変わりうる。
   `ref` では列の型が分からないので、式の変数のうち `levels` がないものの名前を挙げる。
-- **空の文字列**: rStats.js では欠損、R では 1 つの水準。
-- **データしだいの違い**: 分離したデータ (D0104)、logit で線形予測子の絶対値が 30 を超える (D0088)、gaussian で重み 0 の行がある
-  ときの AIC (D0101) など。`glm` 系に関係する 53 件から、普通のデータで起こりうるものだけを選ぶ。1e308 のような極端な値の項目は
-  載せない。選んだものと外したものは、実装の記録に残す。
+- **文字列の応答** (二項): R では因子でないとエラーになる。`levels` を渡せば `setup` で因子になる。
+- **データしだいの違い**: 分離したデータ (D0104)、逸脱度が増える一歩の扱い (D0087)、gaussian で重み 0 の行があるときの
+  AIC (D0101)。1e308 のような極端な値の項目は載せない。D0088 (logit で線形予測子の絶対値が 30 を超える) は、ふつうは分離した
+  データで起こるので D0104 に含める。
+  - D0087 は二項だけの話ではない。照合で、`quasi(link = "logit", variance = "mu(1-mu)")` に 0/1 の応答を渡すと R は発散して係数
+    -1.2e15 を「収束」と返し、`cauchit` では止まる位置が 1.6e-5 ずれると分かった。gaussian の identity 以外のすべてで知らせる。
 - **`glmAnova` の `test` を省いたとき**: 既定の検定は R 4.4.0 から。それより前の R では検定が付かない。
 - **省いた設定**: R のコードに書かなかった設定の名前。
 
@@ -113,7 +117,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 
 ## 進める順番
 
-1. `ref`・値の書き方・`glm` と、その照合の試験。
+1. `ref`・値の書き方・`glm` と、その照合の試験。**済み** (2026-12-27、R 4.6.2 で 55 件)。
 2. 残りの `glm` 系。
 3. 入口の登録と文書。
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。

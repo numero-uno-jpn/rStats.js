@@ -1,0 +1,185 @@
+// The formula and the data of a model written in R (rCode): the formula as given, the data as an R expression or
+// written out, the levels option as factor(), the packages of the formula's calls.
+//
+// Written for rStats.js (no ported code).
+
+import { exprVariables, isName, type Expr } from "../models/formulaExpr.js";
+import { parseFormula, type FormulaNode, type ParsedFormula } from "../models/formula.js";
+import { compareCodePoints } from "../models/modelFrame.js";
+import { isRef, isVector, NotWritable, rArg, rCall, rName, rScalar, rVector } from "./text.js";
+import type { Draft } from "./types.js";
+
+/** Functions a formula may call for other models only (survival) */
+const OTHER_MODELS = new Set(["strata", "cluster", "Surv", "tt", "frailty", "frailty.gamma", "frailty.gaussian"]);
+
+interface Variables {
+  /** Every column the formula uses, the response first */
+  all: string[];
+  /** Those of the right-hand side that are terms as they are, or the argument of factor(): factors if they hold strings */
+  asFactors: string[];
+  /** The functions called */
+  calls: Set<string>;
+  dot: boolean;
+}
+
+function variablesOf(parsed: ParsedFormula): Variables {
+  const out: Variables = { all: [], asFactors: [], calls: new Set(), dot: false };
+  const add = (list: string[], name: string): void => {
+    if (!list.includes(name)) list.push(name);
+  };
+  const inCall = (e: Expr): void => {
+    switch (e.t) {
+      case "call": {
+        out.calls.add(e.fn);
+        const first = e.args[0]?.value;
+        if ((e.fn === "factor" || e.fn === "as.factor") && first?.t === "name") add(out.asFactors, first.v);
+        for (const a of e.args) inCall(a.value);
+        return;
+      }
+      case "paren":
+      case "un":
+        inCall(e.arg);
+        return;
+      case "bin":
+        inCall(e.l);
+        inCall(e.r);
+        return;
+      default:
+    }
+  };
+  const expression = (e: Expr): void => {
+    inCall(e);
+    for (const name of exprVariables(e)) add(out.all, name);
+  };
+  const walk = (n: FormulaNode): void => {
+    switch (n.type) {
+      case "var":
+        if (n.expr !== undefined) expression(n.expr);
+        else {
+          add(out.all, n.name);
+          add(out.asFactors, n.name);
+        }
+        return;
+      case "dot":
+        out.dot = true;
+        return;
+      case "binary":
+        walk(n.left);
+        walk(n.right);
+        return;
+      case "unary":
+      case "paren":
+      case "Error":
+        walk(n.arg);
+        return;
+      default:
+    }
+  };
+  if (parsed.responseColumns !== undefined) for (const c of parsed.responseColumns) add(out.all, c);
+  else if (parsed.responseExpr !== undefined) expression(parsed.responseExpr);
+  else if (parsed.response !== undefined) add(out.all, parsed.response);
+  walk(parsed.rhs);
+  return out;
+}
+
+/** The formula and the data as the first arguments of a model function */
+export interface ModelFrameCode {
+  formula: string;
+  data: string;
+}
+
+/** What the options say about the columns */
+export interface FrameOptions {
+  levels?: unknown;
+  /** Columns named by other options (weights, offset) */
+  columns?: readonly string[];
+  /** Whether the response may be a factor (a binomial model) */
+  factorResponse?: boolean;
+}
+
+/** Whether a column holds strings (and missing values) */
+const holdsStrings = (column: ArrayLike<unknown>): boolean => Array.prototype.some.call(column, (v: unknown) => typeof v === "string" && v !== "");
+
+/** A column written out; `levels`: made a factor with these levels */
+function columnCode(column: unknown, levels: unknown, factor: boolean): string {
+  if (isRef(column)) return levels === undefined ? column.text : rCall("factor", [column.text, rArg("levels", rVector(levels))]);
+  if (!isVector(column)) throw new NotWritable("a column of the data must be an array");
+  const strings = holdsStrings(column);
+  // among numbers an empty string is a missing value, as in the model frames
+  const values = strings ? column : Array.from(column, (v) => (v === "" ? null : v));
+  if (levels !== undefined) return rCall("factor", [rVector(values), rArg("levels", rVector(levels))]);
+  if (!strings || !factor) return rVector(values);
+  // the levels in the order of rStats.js, by code point, whatever the locale of R
+  const found = [...new Set(Array.from(values).filter((v): v is string => typeof v === "string"))].sort(compareCodePoints);
+  return rCall("factor", [rVector(values), rArg("levels", rVector(found))]);
+}
+
+/** Names that data.frame() takes as its own arguments */
+const FRAME_ARGUMENTS = new Set(["row.names", "check.rows", "check.names", "fix.empty.names", "stringsAsFactors"]);
+
+/**
+ * Writes the formula and the data. With the data as the name of a data frame (ref("data")) the levels become lines of
+ * `setup` (data$y <- factor(...)); data given as columns are written out, the columns used only, with their levels.
+ */
+export function modelFrameCode(formula: unknown, data: unknown, options: FrameOptions, draft: Draft): ModelFrameCode | undefined {
+  if (typeof formula !== "string") return draft.refuse("form", "only the form with a formula (a string) has R code");
+  let parsed: ParsedFormula;
+  try {
+    parsed = parseFormula(formula, false, false, true);
+  } catch (e) {
+    return draft.refuse("formula", (e as Error).message);
+  }
+  if (parsed.response === undefined) return draft.refuse("formula", "the formula has no response");
+  const vars = variablesOf(parsed);
+  const other = [...vars.calls].find((fn) => OTHER_MODELS.has(fn));
+  if (other !== undefined) return draft.refuse("formula", `${other}() has no meaning in the formula of this model`);
+  // (library(), not splines::ns(): the call is part of the names of the coefficients)
+  if (vars.calls.has("ns") || vars.calls.has("bs")) {
+    draft.packages.add("splines");
+    draft.setup.push("library(splines)");
+  }
+  const code = { formula: formula.trim() };
+
+  const { levels } = options;
+  if (levels !== undefined && (typeof levels !== "object" || levels === null || isRef(levels) || isVector(levels))) {
+    return draft.refuse("value", "the levels must be given as an object, one array per column", { option: "levels" });
+  }
+  const response = parsed.responseColumns === undefined && parsed.responseExpr === undefined ? parsed.response : undefined;
+  const levelsOf = (levels ?? {}) as Record<string, unknown>;
+  const given = Object.keys(levelsOf).filter((name) => levelsOf[name] !== undefined);
+
+  if (isRef(data)) {
+    const used = given.filter((name) => vars.dot || vars.all.includes(name));
+    const frame = data.text.trim();
+    if (used.length > 0) {
+      if (!isName(frame)) return draft.refuse("form", "with levels the data must be the name of a data frame, as in ref(\"data\")", { option: "levels" });
+      for (const name of used) {
+        const column = `${frame}$${rName(name)}`;
+        draft.setup.push(`${column} <- ${rCall("factor", [column, rArg("levels", rVector(levelsOf[name]))])}`);
+      }
+    }
+    const open = vars.asFactors.filter((name) => !given.includes(name) && name !== response);
+    if (vars.dot) open.push(".");
+    if (open.length > 0) {
+      draft.note("level-order", "where these variables hold strings, R sorts their levels by its locale, rStats.js by code point: the reference level, and with it the coefficients, can differ. Give their levels to fix the order.", { variables: open, difference: "D0450" });
+    }
+    if (options.factorResponse === true && response !== undefined && !given.includes(response)) {
+      draft.note("string-response", "if the response holds strings, R needs it as a factor. Give its levels.", { variables: [response] });
+    }
+    return { ...code, data: frame };
+  }
+
+  if (typeof data !== "object" || data === null || isVector(data)) return draft.refuse("form", "the data must be an object of columns or an R expression (ref)");
+  const columns = data as Record<string, unknown>;
+  const names = Object.keys(columns).filter((name) => vars.dot || vars.all.includes(name) || (options.columns?.includes(name) ?? false));
+  const absent = [...vars.all, ...(options.columns ?? [])].find((name) => !Object.hasOwn(columns, name));
+  if (absent !== undefined) return draft.refuse("value", `the data have no column '${absent}'`);
+  const reserved = names.find((name) => FRAME_ARGUMENTS.has(name));
+  if (reserved !== undefined) return draft.refuse("value", `a column named '${reserved}' cannot be written in data.frame()`);
+  const written = names.map((name) => {
+    const factor = vars.dot || vars.asFactors.includes(name) || (options.factorResponse === true && name === response);
+    return rArg(rName(name), columnCode(columns[name], levelsOf[name], factor));
+  });
+  if (names.some((name) => rName(name) !== name)) written.push(rArg("check.names", rScalar(false)));
+  return { ...code, data: rCall("data.frame", written) };
+}
