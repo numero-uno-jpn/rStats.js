@@ -5,62 +5,41 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.49.3 (誤りの直し) を公開済み (2026-12-25)
+## 今の状態: 1.50.0 を公開済み (2026-12-27)
 
-**1.49.3 の作業ブランチは `dev/fix-1.49.3` (worktree `.claude/worktrees/uispec`)。この HANDOFF と照合の記録もここに移した (`dev/fix-1.49.2-e` にはもう書かない)。** ブランチを push して CI で全試験を流す (`gh workflow run ci.yml --ref dev/fix-1.49.3 -f full=true`)。npm の最新は rStats.js 1.49.3 と rstats-ui 0.6.1。
+main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-ui 0.6.1。作業の記録と、それまでの長い HANDOFF はタグ `archive/w-1.50` (`git show archive/w-1.50~1:HANDOFF.md`)。中身は CHANGELOG の 1.50.0、直した誤りは RV470〜RV487、R との違いは D1707〜D1713。
+確認済み: ブランチの CI (full) 3 つとも成功、npm の latest、jsDelivr の JS・JSON など 613 ファイルすべて 200、API のページ (英日)、公開中のデモ (R との比較 536 件がすべて一致)。claude-code-work #30・#32・#33・#34 は公開版で例を計算し直して報告し、閉じた。
 
-入っているコミット (中身は CHANGELOG の 1.49.3):
-- `dcdd590b1` crossAdjust の説明と検査 (claude-code-work #20)
-- `02413fe4a` nlsConfint の NaN、`31f88881d` confintGlmer・confintLmer を速く (#21)
-- `6b97f61df` smoothSpline の右端の節点、emmeans の cells・flat、lda の共線 (照合で発見)
-- `39fa4bd06` crr、predictArima (照合で発見)
-- `d8094e935` Dunnett 系を速く (#22)、`f62907220` rmaGlmm の logDensity を速く正確に (#23)
+### 次にやること: 1.51.0 (ユーザーの決定 2026-12-27)
 
-- `ed055207d` 仕分けで見つかった誤りの直し (rlm・coxph の残差と coxZph・geeglm・nls・survreg・arima の非定常・loess)、型宣言 (#24)、Windows の試験 (#25)、arima0Filter を速く (#26)
-- `2973a94d4` 配列をオプションの位置に渡したときのエラー (#27、`pageTest` も)、`model.fn` (#28)
-- `dda03f56b` timeROCCompare の説明文 (#29)。その後ユーザーの決定で計算も直した: 最後の 2 変数を閉じた形 + Gauss-Legendre (4 時点 25 秒 → 0.02 秒、10 時点 約 30 秒)。記録は experiments/fix1493-mvn/log.ja.md
-- `487f632a1` 速さの試験は警告だけにする (`dev/fix-1.49.2-e` から)
+1. **R のコードを出す機能** (claude-code-work #35、rStats Studio の要望)。別の入口 `/r-code`、`rCode(名前, 引数)` → `setup`・`call`・`packages`・`unsupported`、`ref()` で R の式に差し替え、値の違うコードは出さず理由を返す。glm → 分割表の効果量 → メタ分析 → emmeans → 混合モデルの順。形の案は Issue の返事に。
+2. **`ets` が最良の解を逃すこと** (1.49.3 にもある)。外れ値が 1 つある 20 点の系列で、MAN は 3 倍の外れ値で 25 回中 9 回 (対数尤度の差は最大 2.7)、100 倍で 25 回中 3 回 (最大 18.7)。外れ値なしは 75 回中 1 回 (0.35)。alpha を 0.001〜0.95 の 6 通りに固定した当てはめの最良と比べた値。運転の例は ets#200000252 (MNN)、#200000600 (MAN)、#200000139 (AAN)。開始点の選び方を見直す。前の記録は experiments/ets-starts/log.ja.md と experiments/review-1.50/log.ja.md (M3 の残り)。
+3. 差分ファジングの報告を読む (下)。`ets` は違いが多くて自動で比較から外れているので、直したら戻す。
 
-乱数照合の仕分けは終わった (記録は下の experiments、直した後の数は次のとおり)。違いのあった例のうち rlm 187 件、survreg 28 件は全部、nls 659/680 件、arima 168/169 件が R と同じか上。geeglm は 12 件がまだエラー (完全分離など)、nls は 21 件がまだエラー。
-Issue #19〜#29 は対応済み。関係する試験と型・仕様の検査は手元で通っている。
+### 差分ファジングの常時運転 (nucbox)
 
-### 次にやること
-**2026-12-26 の区切り (3 回目)。ここから始める:** 1.50.0 の中身は `dev/w-1.50` (worktree uispec、未 push) にまとめた。ユーザーの決定で、公開の前に差分ファジングを 1 日流して結果を見る。
-- **夜の作業 (2026-12-27、ユーザーは就寝中、手元のコミットだけ):** 運転で見つかった違いを調べ、4 つを直した (記録 experiments/night-1227/log.ja.md、試験 test/night1227.test.ts、D1711〜D1713)。
-  - `coxph` (と `survfit`・`crr`・`coxme`): どのリスク集合の中でも値が 1 つの共変量で、丸めの残りから係数や標準誤差を作っていた。`rma`: 極端に精度の高い研究があるときの tau2 の標準誤差と DL の桁落ち。`rma` の SJ の NaN。**`rq`: 説明変数が 12 個ほどになると、ふつうのデータでも既定の `maxit` でエラー** (台帳に「未判定」で入っていて、運転では目立たなかった)
-  - 差分ファジングの弱点: 説明変数が少ないデータしか試していない。説明変数 12〜25 個のふつうのデータで 27 関数を試した所、エラーは `rq` だけだった (experiments/night-1227/many.mjs)。生成器に「説明変数の多いデータ」を足す案。
-  - 常時運転は朝まで止めないため、上限だけを 200 種類 (1 関数 40) に上げた写し `~/fuzz/tool-night` で 01:40 から続けている (保存先は同じ watch150f、`rstats-fuzz` の repo は変えていない)。直した版への差し替えは未実施 (ユーザーと相談)。
-  - 相談すること: 差し替え、`geeglm` の分離したデータでのエラー (geeglm#90003939、R は値を返す)、台帳の「open」394 種類の仕分け、`coxph` の `start` つきと `rq` の遅さ、`holtWinters` の平方和の谷。
-- **朝の作業 (2026-12-27):** claude-code-work #34 の `ets` (低いほうの山で止まる、beta などを限界の近くに固定するとエラー) を直した (experiments/ets-starts/log.ja.md)。運転の違いから `nls` (解に着いているのにエラー) と `multinom` (分離したデータで途中で止まる) を直した (experiments/day-1227/log.ja.md、新しい種類の判定の表も)。#34 には返事済み。
-  - 相談すること: `glm` のロジットが 1e10 のような説明変数で最大値の手前を「収束」と返す (R も同じ、下の「極端なオフセット」と同じ原因)。
-- **1.50.0 の公開準備 (2026-12-27):** 版の番号・CHANGELOG・信頼性と修正の記録 (RV470〜RV487)・README・ROADMAP・性能・CDN・デモの版を書いた。`ets` の外れ値のあるデータでのエラーも直した (experiments/ets-starts/log.ja.md の追記)。2 回目の独立レビューも済み (重い誤りなし、中 3 件 `rq` の遅さ・`rma`・`ets` を直した。experiments/review-1.50/log.ja.md)。残り: push → ブランチの CI (full、1 回だけ) → 公開 → #32・#33・#34 を閉じる・#30 に返信。それぞれユーザーに確認。日付が変わったら CHANGELOG の日付を直す。
-- **1.51.0 に入れるもの (ユーザーの決定 2026-12-27):** rStats.js の呼び出しに対応する R のコードを出す機能 (claude-code-work #35、rStats Studio の要望)。別の入口 `/r-code`、`rCode(名前, 引数)` → `setup`・`call`・`packages`・`unsupported`、`ref()` で R の式に差し替え、値の違うコードは出さず理由を返す。glm → 分割表の効果量 → メタ分析 → emmeans → 混合モデルの順。形の案は Issue の返事に。1.50.0 の公開後に始める。
-- **claude-code-work の新着 (2026-12-27 から):** `~/repos/numero-uno-jpn/claude-code-work` に clone 済み。セッションの始めに worktree のフォルダで `node ~/repos/numero-uno-jpn/claude-code-work/tools/inbox.mjs wait --also rstats-ui` を裏で動かす (新着で終わる。内容をユーザーに伝えてから動かし直す)。SessionStart フックは足していない。
-- **今の常時運転 (2026-12-27 07:16 から):** acf777a54 の版、種 200000000 から、出力は nucbox の `~/fuzz/watch150g`、上限 20 種類。`rstats-fuzz` は afc2ad7 (説明変数の多いデータ `many` と `ets` を足した)。夜に判定した種類は台帳に書いていないので、また未確認に数えられる。
-- 前の運転: 常時運転は `dev/w-1.50` の 338d40f0b の bundle で流している (2026-12-26 20:57 から、種 170000000 から、出力は nucbox の `~/fuzz/watch150f`)。報告: `echo 'FUZZ_OUT=$HOME/fuzz/watch150f ops/watch.sh report' | ops/send.sh` (Mac の rstats-fuzz で)。前の運転は残してある: f4dd7d821 は `~/fuzz/watch150e` (198 万件、未確認 4 種類、どれも未調査: `coxph` の curves で R だけエラー 2 種類 (coxph#150106376p、coxph#150001575)・R の se だけ NaN (coxph#150011816)、`tTest(paired)` で rStats.js だけ「data are essentially constant」(tTest#150008059)。1 回だけは `coxph` の curves の se の値 (coxph#150065879: 348707900 と 1))、c09aa9338 は `~/fuzz/watch150d` (107 万件、未確認は `corTest(kendall)` の p 値 1 種類: corTest#130037153、1 回だけは `crr` 2 種類・`corTest(spearman)`・`nls(exp)`、どれも未調査)、610e2da11 は `~/fuzz/watch150c` (24 万件、未確認 0、1 回だけの `rma` 2 種類は未調査: rma#110000934、rma#110028761)、df978d264 は `~/fuzz/watch150b` (74 万件、`geeglm` の 2 種類が未確認)、8c758586c は `~/fuzz/watch150` (1,206 万件、未確認 10 種類)、1.49.3 は `~/fuzz/watch` (未確認 21 種類で止まった)。版を替えるときは `FUZZ_OUT` も新しくする (版の名前にフォルダが入り、同じ所では前の結果の退避に失敗しうる。未確認)
-- `watch150` の未確認の仕分け (2026-12-26)。直した 3 つは 252752b41 (experiments/fuzz-watch150/log.ja.md、test/fuzzWatch150.test.ts):
-  - **`lda` (R と違う、直せる)**: ほぼ重なる変数の組を捨てる境目。R は相関の形の固有値が `tol^2 (n - g) / (n - 1)` より大きければ残す (R の出力の二分探索、24 組で一致)。rStats.js の `correlationRank` は `tol^2`。例 lda#70066960
-  - **`multinom` (rStats.js の誤り)**: 遠い外れ値と `I(x^2)` で反復が最大の手前で止まり、最大値があるのに「存在しない (分離)」と警告し、標準誤差が約 7〜10 % 小さい。60 桁の計算は R と一致。例 multinom#70003522
-  - **`holtWinters` (rStats.js だけエラー)**: 乗法で "L-BFGS-B needs finite values of 'fn'"。例 tsTools#70218746
-  - 誤りではない: `hclust` (同じ距離の組の選び方、どちらの高さも起こりうる)、`mantelhaenTest` (rStats.js が正しい)、`quadeTest` (同じデータを整数にすると R も NaN)、対応のある `tTest` (差がすべて 0、意図した扱い)、`rq` の `ker` (R だけエラー) と `nid` (解が複数、目的関数は同じ)、`geeglm` (分散が 0 に近い、または相関が下限 -1/(m-1))、`stl` と `holtWinters` の SSE (0 付近の丸め)
-- claude-code-work #33 (平均・分散の計算を 4 つの部分和で速くする): 採用と返事済み、実装済み (src/internal/lanes.ts、scripts/gen-lanes.py が書く。experiments/lanes/log.ja.md)。前処理も短くした。10 万個 × 2 の `tTest` は 17.7 → 5.3 ms (SciPy は 0.8 ms、numpy の配列)。`wilcoxTest` (48 → 18 ms、SciPy 22) と `lm` (82 → 51 ms) も速くした (sortNumbers.ts の入れ物による並べ替え、ddLeastSquares.ts)。Issue は全体の試験 (CI) の後に結果を書いて閉じる (確認)。ここまで c09aa9338 で、常時運転に入っている。その後 `mean`・`sum` を「桁で分ける合計」(lanes.ts の `splitSum`) で速くした (`mean` 1.03 → 0.15 ms)。f4dd7d821 で、常時運転に入っている。さらに `variance`・`sd`・`cov`・`cor`・`tTest`・`onewayTest` も同じ考え方で速くした (lanes.ts の `cutOf`・`splitSquares`・`splitProducts`、summary.ts の `quickMoments`)。338d40f0b で、常時運転に入っている
-- その 21 種類: R だけがエラーの大半は道具の問題 (前の例が残した R の `na.action`。`rstats-fuzz` b60063d で例ごとに戻す)。`loess` の区切り方は直した (D0906、experiments/loess-cells/)。rStats.js が正しいもの: `mantelhaenTest` (推定値は 30 桁の計算と一致、統計量は R の丸め)、`nls` の標準誤差と `glm` の p (R の反復が早く止まる)、`loess` の遠い外れ値。`tTest` は差がすべて 0 で mu が 0 でないとき、R は -Inf、rStats.js はエラー (意図した扱い)。これらは新しい運転にもまた出る (台帳には未記入)。
-- claude-code-work #32 (0 から遠いデータの桁落ち): 同じ型の 22 関数をまとめて直した (D1710、experiments/far-from-zero/log.ja.md、test/farFromZero.test.ts)。ユーザーの決定で 1.50.0 に入れる。df978d264、Issue に返事済み。公開したら Issue を閉じる (確認)。
-- 規則 `loess-small-cells` は外した (rstats-fuzz 92bf99c)。台帳の `loess` の「open」は新しい誤りを隠しうるので、R の `direct` と一致する例だけを自動で除く案を考える。
-- 差分ファジングの対象に入っていない新しい関数: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster` (R の側に WeightIt 2.2.0 が要る)。公開後に足す案。
-- 済んだこと (2026-12-26): D1708 は WeightIt 2.1.0 の誤りで 2.2.0 では直っている (286 例で一致、作者への報告は不要)。既知の違いの規則の点検 (experiments/fuzz-known-audit-2026-12-26.ja.md)。`smoothSpline` の GCV の桁落ち (D1709、experiments/spline-gcv/)、谷の選び方は R と同じまま (決定)。`rq` の `se: "rank"` のエラー (experiments/rq-rank-path/)。デモの例 2 つ。独立レビュー (指摘 4 件、3 件を直した: `minRootModulus`、`smoothSpline` の極端な lambda、`survfit` の `cluster` の速さ)。
+- 2026-12-27 07:16 から、acf777a54 の版 (2 回目のレビューの直しは入っていない)、種 200000000 から、出力は `~/fuzz/watch150g`、上限 20 種類。`rstats-fuzz` は afc2ad7。09:06 の時点で 254 万件、未確認 8 種類 (6 つは `ets`、ほかは `ansari` の R だけのエラーと `holtWinters` の 0 付近の SSE)。1.50.0 への差し替えは未実施。
+- 報告: Mac の rstats-fuzz で `echo 'FUZZ_OUT=$HOME/fuzz/watch150g ops/watch.sh report' | ops/send.sh`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
+- 台帳に書いていない判定 (誤りではないもの) は experiments/night-1227/log.ja.md、experiments/day-1227/log.ja.md、experiments/fuzz-watch150/log.ja.md の表にある。書かないと、新しい運転でまた未確認に数えられる。
+- 台帳の「open」394 種類は、順に仕分ける (`rq` の誤りがこの中に隠れていた)。`loess` の「open」は区切り方を直したので見直す。
+- 対象に入っていない関数: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster` (R の側に WeightIt 2.2.0 が要る)。
 
-1. 1.49.3 の公開は 2026-12-25 に完了 (main 805f96006、タグ v1.49.3、npm 承認済み、記録はタグ archive/fix-1.49.3)。確認済み: npm の latest 1.49.3、jsDelivr の入口 19 を含む 604 ファイルすべて 200、Pages の API と信頼性のページ (英日)、公開中のデモ (1.49.3、エラー 0)、main の CI と Pages。Windows での #25 の確認は先方に依頼済み、未確認。
-2. nucbox で差分ファジング (乱数で作ったデータで R と結果を比べる試験) を流し続けている。一晩の試運転 (882 万件) は合格し、2026-12-26 07:00 ごろから**全関数の常時運転中** (1.49.3、種 60000000 から、CPU 5 スレッド、未確認 20 種類で自動停止、再起動後も再開)。nucbox の `~/repos/rstats-fuzz` で `ops/watch.sh status`・`report`・`pause`。仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書き、push して nucbox で pull。設計は briefs/differential-fuzzing.ja.md。
-   - 試運転で見つけた誤り (`glm` の step size エラーと収束前の停止、`arima` の根の計算) は `dev/fix-1.49.4` (worktree uispec) で直した。試験は `test/fix1494.test.ts`。直した版と 1.49.3 は `experiments/fuzz-nucbox-tools/regress.mjs` で比べた。
-   - **`dev/fix-1.49.4` と `dev/weightit-asympt` は別々のブランチで、どちらも未 push。** 次の版でまとめる (CHANGELOG はどちらも `## Unreleased`)。
-   - claude-code-work #30 (IPTW の重みの推定まで考えた分散) は `dev/weightit-asympt` (worktree weightit、`ffbd08d8a`・`fbaa3f9c9`) で実装済み: `lmWeightit`・`glmWeightit`・`coxphWeightit`、`survfit` の `cluster`。期待値の表とは、Cox の `asympt` の標準誤差 2 行だけ違う (ATE 0.196503 対 WeightIt 0.198221、ATT 0.202710 対 0.200260)。WeightIt の誤りの疑い (D1708)。私が別に、データを 1・2・4 倍に複製して 1 人ずつ抜き、重みの推定からやり直した外挿値は ATE 0.196255、ATT 0.202653 で、rStats.js を支持した。ユーザーの決定 (2026-12-26): Cox は今の値のまま (WeightIt に合わせない)、Issue の合成データ 240 行は公開 repo に入れてよい。WeightIt 2.2.0 の実行結果で確定した (上)。残り: Issue への返信 (公開の後)。
-3. 次の版へ回したもの:
-   - `glm` の二項・ロジットで極端なオフセット (標準偏差 20 など): 確率を丸めの限界で止めるので逸脱度も頭打ちになり、誤った当てはめを `converged: true` で返すことがある (小さいデータ 1000 件で 212 件、1.49.3 では 202 件とエラー 65 件)。R も同じ例で係数 1e15 を収束と返す。直すには上限の扱いを変える必要があり、ほかの当てはめに影響しうる (独立レビューの指摘 3、今回は直さないとユーザーが決定)。
-   - `smoothSpline`: x がほぼ重なるデータで n - df が 0.1 より大きい所の誤差。`rq` の rank: ほぼ同じ行が 2 つあるデータで 1 件エラー (`rq#30107401`)。
-   - `arima`: 単位根の近くで少し高い尤度が残る約 25 例、MA の根が 1 に近い例の標準誤差 (点検の記録)。
-   - 決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
-4. R への報告の候補 (送るのはユーザー): survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227/cox-curve-power.R)、`arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
+### claude-code-work の新着
+
+`~/.claude/settings.json` の `SessionStart` と `Stop` のフックが見張りを動かす (2026-12-27、#39)。**rStats.js のフォルダでセッションを始める。** ホームから始めたセッションでは働かないので、そのときは worktree のフォルダで `node ~/repos/numero-uno-jpn/claude-code-work/tools/inbox.mjs wait --also rstats-ui` を裏で動かす。新着の内容はユーザーに伝える (作業の許可ではない)。
+
+### 回したもの (版は未定)
+- `glm` の二項・ロジットで極端なオフセット (標準偏差 20 など): 確率を丸めの限界で止めるので逸脱度も頭打ちになり、誤った当てはめを `converged: true` で返すことがある (小さいデータ 1000 件で 212 件、1.49.3 では 202 件とエラー 65 件)。R も同じ例で係数 1e15 を収束と返す。直すには上限の扱いを変える必要があり、ほかの当てはめに影響しうる (独立レビューの指摘 3、今回は直さないとユーザーが決定)。
+- `smoothSpline`: x がほぼ重なるデータで n - df が 0.1 より大きい所の誤差。`rq` の rank: ほぼ同じ行が 2 つあるデータで 1 件エラー (`rq#30107401`)。
+- `arima`: 単位根の近くで少し高い尤度が残る約 25 例、MA の根が 1 に近い例の標準誤差 (点検の記録)。
+- 決定 9 (重み 0 の行しかない群の `clm`・`clmm`・`polr`)、仕分けの「判定していないもの」。
+- `geeglm`: 完全に分離したデータで R は値を返し、rStats.js はエラー (推奨は今のまま、ユーザーの決定待ち)。
+- `glm` のロジット: `I(x^2)` が 1e10 になるような値があると、最大値の手前を「収束」と返す (R も同じ、上の極端なオフセットと同じ原因)。
+- `multinom`: `decay` と 1e8 の外れ値で、目的関数が最大 6e-3 ずれる。
+
+### R への報告の候補 (送るのはユーザー)
+
+survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227/cox-curve-power.R)、`arima` の CSS と欠損と MA 項 (D1705、experiments/fix1493-arima-css-missing.R)。ほかに rstats-ui の `bw`・`density*` の選択肢、照合の道具で `clm` の `scale` を説明済みに分類。
 
 ### 照合の道具と記録
 - 記録: `experiments/fuzz-nucbox-2026-12-25.ja.md` (直したもの・rStats.js が正しかったもの・未調査)。
