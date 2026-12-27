@@ -21,10 +21,13 @@ import { causalCases } from "./causal.js";
 import { mixedMoreCases } from "./mixedMore.js";
 import { regressionCases, regressionMoreCases } from "./regression.js";
 import { smoothingCases } from "./smoothing.js";
+import { timeseriesCases, timeseriesModelCases } from "./timeseries.js";
 import { ranksCases } from "./ranks.js";
 
 export { areaFile, flat, resolved, type Area, type AreaCase } from "./area.js";
 
+/** forecast 9.1.0, as the other fixtures of its functions */
+const FORECAST = { platform: "amd64", image: "rstats-oracle-amd64:4.6.2-w147b" } as const;
 export const AREAS: Area[] = [
   { name: "means", cases: meansCases },
   { name: "ranks", cases: ranksCases },
@@ -47,6 +50,8 @@ export const AREAS: Area[] = [
   { name: "regression", cases: regressionCases },
   { name: "regression-more", cases: regressionMoreCases },
   { name: "smoothing", cases: smoothingCases },
+  { name: "timeseries", ...FORECAST, cases: timeseriesCases },
+  { name: "timeseries-models", ...FORECAST, cases: timeseriesModelCases },
   { name: "linalg", cases: linalgCases },
   { name: "numerics", cases: numericsCases },
   { name: "descriptive", cases: descriptiveCases },

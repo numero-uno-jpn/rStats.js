@@ -44,6 +44,8 @@ export interface Area {
   name: string;
   /** The image of R, where only that of amd64 has the package */
   platform?: "amd64";
+  /** An image of R of its own (x86_64), where a package of the usual one is too old */
+  image?: string;
   cases: AreaCase[];
 }
 

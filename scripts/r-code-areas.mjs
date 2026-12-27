@@ -25,7 +25,7 @@ try {
   for (const area of AREAS.filter((a) => wanted.length === 0 || wanted.includes(a.name))) {
     writeFileSync(join(root, `oracle/_r-code-${area.name}.R`), areaFile(area));
     const runner = join(root, `oracle/r-code-${area.name}.R`);
-    if (!existsSync(runner)) writeFileSync(runner, `${area.platform === undefined ? "" : `# oracle-platform: ${area.platform}\n`}# The R code of rCode for the cases of test/helpers/rcode/${area.name}.ts (scripts/r-code-areas.mjs).\narea <- "${area.name}"\nsource("/oracle/_r-code-area.R")\n`);
+    if (!existsSync(runner)) writeFileSync(runner, `${area.platform === undefined ? "" : `# oracle-platform: ${area.platform}\n`}${area.image === undefined ? "" : `# oracle-image: ${area.image}\n`}# The R code of rCode for the cases of test/helpers/rcode/${area.name}.ts (scripts/r-code-areas.mjs).\narea <- "${area.name}"\nsource("/oracle/_r-code-area.R")\n`);
     console.log(`oracle/_r-code-${area.name}.R: ${area.cases.length} cases`);
   }
 } finally {
