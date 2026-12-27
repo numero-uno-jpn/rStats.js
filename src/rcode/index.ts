@@ -8,6 +8,11 @@ import { naLabels } from "../internal/missing.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
 import {
+  baujatCode, metabiasCode, metabinCode, metacontCode, metacorCode, metacumCode, metagenCode, metaincCode, metainfCode, metameanCode, metapropCode, metarateCode,
+  metaregCode, trimfillCode,
+} from "./meta.js";
+import { confintRmaCode, escalcCode, predictRmaCode, ranktestCode, regtestCode, rmaCode, rmaMhCode, rmaPetoCode } from "./metafor.js";
+import {
   binomCICode, binomDiffCICode, binomRatioCICode, diagnosticTestsCode, esHCode, esW2Code, goodmanKruskalGammaCode, kappa2Code, kappamFleissCode,
   oddsRatioCode, polychorCode,
 } from "./tables.js";
@@ -34,6 +39,28 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   polychor: { ...polychorCode, arity: 3 },
   esH: { ...esHCode, arity: 2 },
   esW2: { ...esW2Code, arity: 1 },
+  escalc: { ...escalcCode, arity: 2 },
+  rma: { ...rmaCode, arity: 3 },
+  confintRma: { ...confintRmaCode, arity: 2 },
+  predictRma: { ...predictRmaCode, arity: 2 },
+  regtest: { ...regtestCode, arity: 3 },
+  ranktest: { ...ranktestCode, arity: 2 },
+  rmaMh: { ...rmaMhCode, arity: 1 },
+  rmaPeto: { ...rmaPetoCode, arity: 1 },
+  metagen: { ...metagenCode, arity: 3 },
+  metabin: { ...metabinCode, arity: 5 },
+  metacont: { ...metacontCode, arity: 7 },
+  metainc: { ...metaincCode, arity: 5 },
+  metacor: { ...metacorCode, arity: 3 },
+  metamean: { ...metameanCode, arity: 4 },
+  metarate: { ...metarateCode, arity: 3 },
+  metaprop: { ...metapropCode, arity: 3 },
+  metainf: { ...metainfCode, arity: 2 },
+  metacum: { ...metacumCode, arity: 2 },
+  metabias: { ...metabiasCode, arity: 2 },
+  metareg: { ...metaregCode, arity: 2 },
+  baujat: { ...baujatCode, arity: 1 },
+  trimfill: { ...trimfillCode, arity: 2 },
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
@@ -48,7 +75,10 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * R code: `glm` (with a formula), and with a fit given as `ref("fit")` `glmSummary`, `glmAnova`, `glmPredict`,
  * `glmResiduals` and `coefci`; the effect sizes of contingency tables `binomCI`, `binomDiffCI`, `binomRatioCI`,
  * `oddsRatio` (`method: "wald"`), `diagnosticTests`, `goodmanKruskalGamma`, `kappa2`, `kappamFleiss`, `polychor` (the
- * two-step estimate), `esH` and `esW2`. `glmConfint` has none: R's limits of the profile are interpolated; nor have the
+ * two-step estimate), `esH` and `esW2`; the meta-analyses `escalc`, `rma`, `confintRma`, `predictRma`, `regtest`,
+ * `ranktest`, `rmaMh`, `rmaPeto`, `metagen`, `metabin`, `metacont`, `metainc`, `metacor`, `metamean`, `metarate`,
+ * `metaprop`, `metainf`, `metacum`, `metabias`, `metareg` and `baujat` (with a `control` for an exact tau^2; the limits of
+ * tau^2 of the package meta differ, as a note says). `glmConfint` has none: R's limits of the profile are interpolated; nor have the
  * methods whose limits R finds by a coarse search, such as `"midp"`.
  * Not an R function.
  *

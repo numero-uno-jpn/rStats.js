@@ -17,9 +17,33 @@ glm_values <- function(fit) {
     fitted = vec(fitted(fit))
   )
 }
+# the meta-analyses (metafor, meta): numbers in the order of META_VALUES in test/rCode.test.ts
+of <- function(x, names) vec(unlist(lapply(names, function(n) as.numeric(unlist(x[[n]])))))
+meta_values <- function(x) {
+  if (inherits(x, "escalc")) return(of(x, c("yi", "vi")))
+  if (inherits(x, c("rma.mh", "rma.peto"))) return(of(x, c("beta", "se", "zval", "pval", "ci.lb", "ci.ub", "QE", "QEp", "I2", "H2")))
+  if (inherits(x, "rma")) return(of(x, c("beta", "se", "zval", "pval", "ci.lb", "ci.ub", "tau2", "se.tau2", "QE", "QEp", "QM", "QMp", "I2", "H2")))
+  if (inherits(x, "confint.rma")) return(vec(x$random))
+  if (inherits(x, "predict.rma")) return(of(x, c("pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub")))
+  if (inherits(x, "regtest")) return(of(x, c("zval", "pval", "est", "ci.lb", "ci.ub")))
+  if (inherits(x, "ranktest")) return(of(x, c("tau", "pval")))
+  if (inherits(x, "metabias")) return(of(x, c("statistic", "pval")))
+  # (behind the steps come rows for the pooled values)
+  if (inherits(x, c("metainf", "metacum"))) return(vec(unlist(lapply(c("TE", "seTE", "lower", "upper", "pval", "tau2", "I2"), function(n) as.numeric(x[[n]])[seq_along(x$TE)]))))
+  # (not the limits of tau2 and tau: a note says that they differ)
+  if (inherits(x, "meta")) return(of(x, c(
+    "TE", "seTE", "TE.common", "seTE.common", "lower.common", "upper.common", "statistic.common", "pval.common", "TE.random", "seTE.random",
+    "lower.random", "upper.random", "statistic.random", "pval.random", "lower.predict", "upper.predict", "Q", "df.Q", "pval.Q", "tau2",
+    "H", "lower.H", "upper.H", "I2", "lower.I2", "upper.I2"
+  )))
+  if (is.data.frame(x) && all(c("studlab", "x", "y") %in% names(x))) return(of(x, c("x", "y")))
+  NULL
+}
 # what a call returns, by its class: a fit, its summary, the table of anova, a prediction, limits (a matrix), an effect size or residuals
 values <- function(x) {
   if (inherits(x, "glm")) return(glm_values(x))
+  numbers <- meta_values(x)
+  if (!is.null(numbers)) return(list(values = numbers))
   if (inherits(x, "summary.glm")) return(list(names = I(rownames(coef(x))), table = lapply(seq_len(ncol(coef(x))), function(j) vec(coef(x)[, j])), dispersion = num2str(x$dispersion)))
   # the effect sizes of tables (epitools, epiR, irr): all the numbers rStats.js gives as well
   if (inherits(x, "irrlist")) return(list(values = vec(c(x$value, x$statistic, x$p.value))))
@@ -36,8 +60,15 @@ values <- function(x) {
   list(values = vec(x))
 }
 
+# as a script runs it, at the top level (metareg looks for the variables of its formula there), and without what it made
+run <- function(id) {
+  before <- ls(globalenv(), all.names = TRUE)
+  on.exit(rm(list = setdiff(ls(globalenv(), all.names = TRUE), before), envir = globalenv()))
+  values(eval(body(cases[[id]]), globalenv()))
+}
+
 results <- lapply(names(cases), function(id) {
-  got <- tryCatch(with_warnings(function() values(cases[[id]]())), error = function(e) stop(id, ": ", conditionMessage(e)))
+  got <- tryCatch(with_warnings(function() run(id)), error = function(e) stop(id, ": ", conditionMessage(e)))
   list(id = id, warnings = got$warnings, value = got$value)
 })
 

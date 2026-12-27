@@ -705,4 +705,510 @@ cases[["es-w2-ref"]] <- function() {
   p <- rbind(c(0.15, 0.05, 0.2), c(0.1, 0.25, 0.25))
   pwr::ES.w2(p)
 }
-cases_md5 <- "65ffddb86083532f96b0c2abc9a1ca4d"
+cases[["escalc-RR"]] <- function() {
+  metafor::escalc(measure = "RR", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["escalc-OR"]] <- function() {
+  metafor::escalc(measure = "OR", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["escalc-RD"]] <- function() {
+  metafor::escalc(measure = "RD", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["escalc-PETO"]] <- function() {
+  metafor::escalc(measure = "PETO", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["escalc-sizes"]] <- function() {
+  metafor::escalc(measure = "OR", ai = c(4, 0, 3, 62, 33, 17, 0), ci = c(11, 5, 11, 95, 47, 29, 0), n1i = c(123, 60, 231, 1300, 509, 171, 40), n2i = c(139, 58, 220, 1280, 520, 166, 42), add = 1, to = "all")
+}
+cases[["escalc-drop00"]] <- function() {
+  metafor::escalc(measure = "RR", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42), drop00 = TRUE)
+}
+cases[["escalc-MD"]] <- function() {
+  metafor::escalc(measure = "MD", n1i = c(30, 41, 28, 55, 80), n2i = c(32, 40, 30, 50, 82), m1i = c(142, 188, 151, 97, 205), sd1i = c(22, 31, 19, 25, 40), m2i = c(131, 160, 155, 91, 170), sd2i = c(21, 29, 24, 22, 37))
+}
+cases[["escalc-SMD"]] <- function() {
+  metafor::escalc(measure = "SMD", n1i = c(30, 41, 28, 55, 80), n2i = c(32, 40, 30, 50, 82), m1i = c(142, 188, 151, 97, 205), sd1i = c(22, 31, 19, 25, 40), m2i = c(131, 160, 155, 91, 170), sd2i = c(21, 29, 24, 22, 37))
+}
+cases[["escalc-ZCOR"]] <- function() {
+  metafor::escalc(measure = "ZCOR", ri = c(0.31, 0.12, 0.45, 0.05, 0.28, 0.52), ni = c(30, 41, 28, 55, 80, 33))
+}
+cases[["escalc-IRR"]] <- function() {
+  metafor::escalc(measure = "IRR", x1i = c(9, 12, 30, 5, 41), t1i = c(1200, 900, 2500, 700, 3100), x2i = c(15, 10, 44, 9, 52), t2i = c(1150, 950, 2450, 720, 3000))
+}
+cases[["escalc-IRD"]] <- function() {
+  metafor::escalc(measure = "IRD", x1i = c(9, 12, 30, 5, 41), t1i = c(1200, 900, 2500, 700, 3100), x2i = c(15, 10, 44, 9, 52), t2i = c(1150, 950, 2450, 720, 3000))
+}
+cases[["escalc-PLO"]] <- function() {
+  metafor::escalc(measure = "PLO", ni = c(123, 60, 231, 1300, 509, 171, 40), xi = c(4, 0, 3, 62, 33, 17, 0))
+}
+cases[["escalc-PLN"]] <- function() {
+  metafor::escalc(measure = "PLN", ni = c(123, 60, 231, 1300, 509, 171, 40), xi = c(4, 0, 3, 62, 33, 17, 0))
+}
+cases[["escalc-PR"]] <- function() {
+  metafor::escalc(measure = "PR", ni = c(123, 60, 231, 1300, 509, 171, 40), xi = c(4, 0, 3, 62, 33, 17, 0))
+}
+cases[["escalc-mi"]] <- function() {
+  metafor::escalc(measure = "PLO", xi = c(4, 0, 3, 62, 33, 17, 0), mi = c(119, 60, 228, 1238, 476, 154, 40))
+}
+cases[["escalc-IRLN"]] <- function() {
+  metafor::escalc(measure = "IRLN", xi = c(9, 12, 30, 5, 41), ti = c(1200, 900, 2500, 700, 3100))
+}
+cases[["rma"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+}
+cases[["rma-ref"]] <- function() {
+  data <- data.frame(yi = c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), sei = c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), ni = c(30, 41, 28, 55, 80, 33, 47, 62), dose = c(1, 3, 2, 5, 4, 6, 8, 7), site = c("b", "a", "b", "c", "a", "c", "b", "a"), check.names = FALSE)
+  metafor::rma(data$yi, data$vi)
+}
+cases[["rma-EE"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "EE")
+}
+cases[["rma-mods-EE"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "EE")
+}
+cases[["rma-FE"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "FE")
+}
+cases[["rma-mods-FE"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "FE")
+}
+cases[["rma-DL"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "DL")
+}
+cases[["rma-mods-DL"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "DL")
+}
+cases[["rma-HE"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "HE")
+}
+cases[["rma-mods-HE"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "HE")
+}
+cases[["rma-HS"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "HS")
+}
+cases[["rma-mods-HS"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "HS")
+}
+cases[["rma-HSk"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "HSk")
+}
+cases[["rma-mods-HSk"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "HSk")
+}
+cases[["rma-SJ"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "SJ")
+}
+cases[["rma-mods-SJ"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "SJ")
+}
+cases[["rma-ML"]] <- function() {
+  metafor::rma(c(0.24, -0.7, 0.16, -1.02, -0.44, 0.62, -0.36, -0.88), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "ML")
+}
+cases[["rma-mods-ML"]] <- function() {
+  metafor::rma(c(0.24, -0.7, 0.16, -1.02, -0.44, 0.62, -0.36, -0.88), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "ML")
+}
+cases[["rma-EB"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "EB", control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["rma-mods-EB"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "EB", control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["rma-PM"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "PM", control = list(tol = 5e-14))
+}
+cases[["rma-mods-PM"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "PM", control = list(tol = 5e-14))
+}
+cases[["rma-PMM"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "PMM", control = list(tol = 5e-14))
+}
+cases[["rma-mods-PMM"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "PMM", control = list(tol = 5e-14))
+}
+cases[["rma-GENQ"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), weights = c(30, 41, 28, 55, 80, 33, 47, 62), method = "GENQ")
+}
+cases[["rma-EB-ref"]] <- function() {
+  data <- data.frame(yi = c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), sei = c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), ni = c(30, 41, 28, 55, 80, 33, 47, 62), dose = c(1, 3, 2, 5, 4, 6, 8, 7), site = c("b", "a", "b", "c", "a", "c", "b", "a"), check.names = FALSE)
+  metafor::rma(data$yi, data$vi, method = "EB", control = list(threshold = 1e-12 * median(data$vi, na.rm = TRUE), maxiter = 1000))
+}
+cases[["rma-weights"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), weights = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["rma-t"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), test = "t", level = 90)
+}
+cases[["rma-knha"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), test = "knha")
+}
+cases[["rma-matrix"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = matrix(c(1, 30, 3, 41, 2, 28, 5, 55, 4, 80, 6, 33, 8, 47, 7, 62), nrow = 8, byrow = TRUE))
+}
+cases[["rma-formula"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = ~ site + log(ni), data = data.frame(site = factor(c("b", "a", "b", "c", "a", "c", "b", "a"), levels = c("a", "b", "c")), ni = c(30, 41, 28, 55, 80, 33, 47, 62)))
+}
+cases[["rma-formula-ref"]] <- function() {
+  data <- data.frame(yi = c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), sei = c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), ni = c(30, 41, 28, 55, 80, 33, 47, 62), dose = c(1, 3, 2, 5, 4, 6, 8, 7), site = c("b", "a", "b", "c", "a", "c", "b", "a"), check.names = FALSE)
+  metafor::rma(data$yi, data$vi, mods = ~ dose * site, data = data, method = "DL")
+}
+cases[["rma-formula-one"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+}
+cases[["rma-control"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), control = list(tau2.init = 0.2, threshold = 1e-12, maxiter = 500, stepadj = 0.5))
+}
+cases[["rma-control-PM"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "PM", control = list(tol = 5e-14, tau2.max = 50))
+}
+cases[["rma-escalc"]] <- function() {
+  es <- metafor::escalc(measure = "OR", ai = c(4, 0, 3, 62, 33, 17), ci = c(11, 5, 11, 95, 47, 29), n1i = c(123, 60, 231, 1300, 509, 171), n2i = c(139, 58, 220, 1280, 520, 166))
+  metafor::rma(es$yi, es$vi, method = "DL")
+}
+cases[["rma-escalc-values"]] <- function() {
+  metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+}
+cases[["confintRma"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+  confint(fit, control = list(tol = 1e-12 * median(fit$vi), tau2.max = 1e6 * median(fit$vi)))
+}
+cases[["confintRma-QP"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7), method = "DL")
+  confint(fit, type = "QP", level = 90, control = list(tol = 1e-12 * median(fit$vi), tau2.max = 1e6 * median(fit$vi)))
+}
+cases[["confintRma-PL"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+  confint(fit, type = "PL", control = list(tol = 1e-12 * median(fit$vi), tau2.max = 1e6 * median(fit$vi)))
+}
+cases[["confintRma-HT"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+  confint(fit, type = "HT")
+}
+cases[["confintRma-large"]] <- function() {
+  fit <- metafor::rma(c(2.4, -7, 1.6, -10.2, -4.4, 6.2, -3.5999999999999996, -8.8), c(17.639999999999997, 12.959999999999999, 25, 36, 9, 29.160000000000004, 14.44, 19.36))
+  confint(fit, control = list(tol = 1e-12 * median(fit$vi), tau2.max = 1e6 * median(fit$vi)))
+}
+cases[["predictRma"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+  predict(fit)
+}
+cases[["predictRma-riley"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+  predict(fit, predtype = "riley", level = 90)
+}
+cases[["predictRma-default"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), test = "knha")
+  predict(fit, predtype = "default")
+}
+cases[["predictRma-values"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7))
+  predict(fit, newmods = c(1, 5))
+}
+cases[["predictRma-rows"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = matrix(c(1, 30, 3, 41, 2, 28, 5, 55, 4, 80, 6, 33, 8, 47, 7, 62), nrow = 8, byrow = TRUE))
+  predict(fit, newmods = matrix(c(1, 30, 2, 40), nrow = 2, byrow = TRUE))
+}
+cases[["regtest-rma-sei"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "rma", predictor = "sei", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-lm-sei"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "lm", predictor = "sei", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-rma-vi"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "rma", predictor = "vi", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-lm-vi"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "lm", predictor = "vi", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-rma-ni"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "rma", predictor = "ni", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-lm-ni"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "lm", predictor = "ni", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-rma-ninv"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "rma", predictor = "ninv", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-lm-ninv"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "lm", predictor = "ninv", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-rma-sqrtni"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "rma", predictor = "sqrtni", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-lm-sqrtni"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "lm", predictor = "sqrtni", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-rma-sqrtninv"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "rma", predictor = "sqrtninv", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-lm-sqrtninv"]] <- function() {
+  metafor::regtest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), model = "lm", predictor = "sqrtninv", ni = c(30, 41, 28, 55, 80, 33, 47, 62))
+}
+cases[["regtest-fit"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), method = "PM", control = list(tol = 5e-14))
+  metafor::regtest(fit, ret.fit = TRUE, level = 90)
+}
+cases[["regtest-fit-mods"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), mods = c(1, 3, 2, 5, 4, 6, 8, 7))
+  metafor::regtest(fit)
+}
+cases[["ranktest-vi"]] <- function() {
+  metafor::ranktest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+}
+cases[["ranktest-sei"]] <- function() {
+  metafor::ranktest(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), sei = c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22))
+}
+cases[["ranktest-fit"]] <- function() {
+  fit <- metafor::rma(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484))
+  metafor::ranktest(fit)
+}
+cases[["rmaMh-OR"]] <- function() {
+  metafor::rma.mh(measure = "OR", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["rmaMh-RR"]] <- function() {
+  metafor::rma.mh(measure = "RR", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["rmaMh-RD"]] <- function() {
+  metafor::rma.mh(measure = "RD", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["rmaMh-IRR"]] <- function() {
+  metafor::rma.mh(measure = "IRR", x1i = c(9, 12, 30, 5, 41), t1i = c(1200, 900, 2500, 700, 3100), x2i = c(15, 10, 44, 9, 52), t2i = c(1150, 950, 2450, 720, 3000))
+}
+cases[["rmaMh-IRD"]] <- function() {
+  metafor::rma.mh(measure = "IRD", x1i = c(9, 12, 30, 5, 41), t1i = c(1200, 900, 2500, 700, 3100), x2i = c(15, 10, 44, 9, 52), t2i = c(1150, 950, 2450, 720, 3000))
+}
+cases[["rmaMh-sizes"]] <- function() {
+  metafor::rma.mh(measure = "OR", ai = c(4, 0, 3, 62, 33, 17, 0), ci = c(11, 5, 11, 95, 47, 29, 0), n1i = c(123, 60, 231, 1300, 509, 171, 40), n2i = c(139, 58, 220, 1280, 520, 166, 42), level = 90, slab = c("A 2001", "B", "C", "D", "E", "F", "G"), correct = FALSE)
+}
+cases[["rmaMh-add"]] <- function() {
+  metafor::rma.mh(measure = "OR", ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42), add = c(1, 0.5), to = c("all", "only0"), drop00 = c(TRUE, FALSE))
+}
+cases[["rmaPeto"]] <- function() {
+  metafor::rma.peto(ai = c(4, 0, 3, 62, 33, 17, 0), bi = c(119, 60, 228, 1238, 476, 154, 40), ci = c(11, 5, 11, 95, 47, 29, 0), di = c(128, 53, 209, 1185, 473, 137, 42))
+}
+cases[["rmaPeto-options"]] <- function() {
+  metafor::rma.peto(ai = c(4, 0, 3, 62, 33, 17, 0), ci = c(11, 5, 11, 95, 47, 29, 0), n1i = c(123, 60, 231, 1300, 509, 171, 40), n2i = c(139, 58, 220, 1280, 520, 166, 42), add = 1, to = "all", drop00 = TRUE, level = 90, slab = c("A 2001", "B", "C", "D", "E", "F", "G"))
+}
+cases[["metagen-REML"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "REML", control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["metagen-DL"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "DL")
+}
+cases[["metagen-PM"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "PM", control = list(tol = 5e-14))
+}
+cases[["metagen-ML"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "ML", control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["metagen-SJ"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "SJ")
+}
+cases[["metagen-HE"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "HE")
+}
+cases[["metagen-EB"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "EB", control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["metagen-HS"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "HS")
+}
+cases[["metagen-HK"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), sm = "MD", studlab = c("A 2001", "B", "C", "D", "E", "F", "G", "H"), method.random.ci = "HK", control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["metagen-levels"]] <- function() {
+  meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau.ci = "J", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(threshold = 5e-14, maxiter = 1000))
+}
+cases[["metagen-ref"]] <- function() {
+  data <- data.frame(yi = c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), sei = c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), vi = c(0.04409999999999999, 0.0324, 0.0625, 0.09, 0.0225, 0.0729, 0.0361, 0.0484), ni = c(30, 41, 28, 55, 80, 33, 47, 62), dose = c(1, 3, 2, 5, 4, 6, 8, 7), site = c("b", "a", "b", "c", "a", "c", "b", "a"), check.names = FALSE)
+  meta::metagen(data$yi, data$sei, control = list(threshold = 1e-12 * median(data$sei^2, na.rm = TRUE), maxiter = 1000))
+}
+cases[["metagen-large"]] <- function() {
+  meta::metagen(c(120, -350, 80, -510, -220, 310, -180, -440), c(210, 180, 250, 300, 150, 270, 190, 220), control = list(threshold = 5e-8, maxiter = 1000))
+}
+cases[["metagen-small"]] <- function() {
+  meta::metagen(c(0.00011999999999999999, -0.00035, 0.00008, -0.00051, -0.00022, 0.00031, -0.00017999999999999998, -0.00044), c(0.00020999999999999998, 0.00017999999999999998, 0.00025, 0.0003, 0.00015, 0.00027, 0.00019, 0.00022), control = list(threshold = 5e-20, maxiter = 1000))
+}
+cases[["metabin-RR-MH"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "RR", method = "MH", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-RR-Inverse"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "RR", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-OR-MH"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", method = "MH", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-OR-Inverse"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-RD-MH"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "RD", method = "MH", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-RD-Inverse"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "RD", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-Peto"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", method = "Peto", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-incr"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", incr = 1, method.incr = "if0all", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-exact"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17, 0), c(123, 60, 231, 1300, 509, 171, 40), c(11, 5, 11, 95, 47, 29, 0), c(139, 58, 220, 1280, 520, 166, 42), allstudies = TRUE, MH.exact = TRUE, control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-DL"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), Q.Cochrane = FALSE, method.tau = "DL")
+}
+cases[["metacont-MD"]] <- function() {
+  meta::metacont(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), c(32, 40, 30, 50, 82), c(131, 160, 155, 91, 170), c(21, 29, 24, 22, 37), sm = "MD", control = list(threshold = 3e-11, maxiter = 1000))
+}
+cases[["metacont-SMD"]] <- function() {
+  meta::metacont(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), c(32, 40, 30, 50, 82), c(131, 160, 155, 91, 170), c(21, 29, 24, 22, 37), sm = "SMD", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metacont-ROM"]] <- function() {
+  meta::metacont(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), c(32, 40, 30, 50, 82), c(131, 160, 155, 91, 170), c(21, 29, 24, 22, 37), sm = "ROM", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metainc-IRR-MH"]] <- function() {
+  meta::metainc(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), c(15, 10, 44, 9, 52), c(1150, 950, 2450, 720, 3000), sm = "IRR", method = "MH", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metainc-IRR-Inverse"]] <- function() {
+  meta::metainc(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), c(15, 10, 44, 9, 52), c(1150, 950, 2450, 720, 3000), sm = "IRR", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metainc-IRD-MH"]] <- function() {
+  meta::metainc(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), c(15, 10, 44, 9, 52), c(1150, 950, 2450, 720, 3000), sm = "IRD", method = "MH", control = list(threshold = 2e-17, maxiter = 1000))
+}
+cases[["metainc-IRD-Inverse"]] <- function() {
+  meta::metainc(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), c(15, 10, 44, 9, 52), c(1150, 950, 2450, 720, 3000), sm = "IRD", method = "Inverse", control = list(threshold = 2e-17, maxiter = 1000))
+}
+cases[["metainc-incr"]] <- function() {
+  meta::metainc(c(0, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), c(15, 10, 44, 9, 52), c(1150, 950, 2450, 720, 3000), incr = 0.25, control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metacor-ZCOR"]] <- function() {
+  meta::metacor(c(0.31, 0.12, 0.45, 0.05, 0.28, 0.52), c(30, 41, 28, 55, 80, 33), sm = "ZCOR", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metacor-COR"]] <- function() {
+  meta::metacor(c(0.31, 0.12, 0.45, 0.05, 0.28, 0.52), c(30, 41, 28, 55, 80, 33), sm = "COR", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metamean-MRAW"]] <- function() {
+  meta::metamean(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), sm = "MRAW", null.effect = 150, control = list(threshold = 2e-11, maxiter = 1000))
+}
+cases[["metamean-MLN"]] <- function() {
+  meta::metamean(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), sm = "MLN", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metarate-IRLN"]] <- function() {
+  meta::metarate(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), sm = "IRLN", null.effect = 0.01, control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metarate-IR"]] <- function() {
+  meta::metarate(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), sm = "IR", null.effect = 0.01, control = list(threshold = 7e-18, maxiter = 1000))
+}
+cases[["metarate-IRS"]] <- function() {
+  meta::metarate(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), sm = "IRS", null.effect = 0.01, control = list(threshold = 2e-16, maxiter = 1000))
+}
+cases[["metarate-IRFT"]] <- function() {
+  meta::metarate(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), sm = "IRFT", null.effect = 0.01, control = list(threshold = 2e-16, maxiter = 1000))
+}
+cases[["metarate-incr"]] <- function() {
+  meta::metarate(c(0, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), incr = 0.25, control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metaprop-PLOGIT"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), sm = "PLOGIT", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metaprop-PFT"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), sm = "PFT", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metaprop-PAS"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), sm = "PAS", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metaprop-PRAW"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), sm = "PRAW", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metaprop-PLN"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), sm = "PLN", method = "Inverse", control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metaprop-incr"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), method = "Inverse", incr = 0.25, null.effect = 0.05, control = list(threshold = 1e-14, maxiter = 1000))
+}
+cases[["metabin-options"]] <- function() {
+  meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), studlab = c("A 2001", "B", "C", "D", "E", "F"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 1e-14))
+}
+cases[["metacont-options"]] <- function() {
+  meta::metacont(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), c(32, 40, 30, 50, 82), c(131, 160, 155, 91, 170), c(21, 29, 24, 22, 37), studlab = c("A 2001", "B", "C", "D", "E"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 3e-11))
+}
+cases[["metainc-options"]] <- function() {
+  meta::metainc(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), c(15, 10, 44, 9, 52), c(1150, 950, 2450, 720, 3000), studlab = c("A 2001", "B", "C", "D", "E"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 1e-14))
+}
+cases[["metacor-options"]] <- function() {
+  meta::metacor(c(0.31, 0.12, 0.45, 0.05, 0.28, 0.52), c(30, 41, 28, 55, 80, 33), studlab = c("A 2001", "B", "C", "D", "E", "F"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 1e-14))
+}
+cases[["metamean-options"]] <- function() {
+  meta::metamean(c(30, 41, 28, 55, 80), c(142, 188, 151, 97, 205), c(22, 31, 19, 25, 40), studlab = c("A 2001", "B", "C", "D", "E"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 2e-11))
+}
+cases[["metarate-options"]] <- function() {
+  meta::metarate(c(9, 12, 30, 5, 41), c(1200, 900, 2500, 700, 3100), studlab = c("A 2001", "B", "C", "D", "E"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 1e-14))
+}
+cases[["metaprop-options"]] <- function() {
+  meta::metaprop(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), method = "Inverse", studlab = c("A 2001", "B", "C", "D", "E", "F"), method.tau = "PM", method.random.ci = "HK", method.tau.ci = "QP", level = 0.9, level.ma = 0.9, level.predict = 0.8, level.hetstat = 0.9, control = list(tol = 1e-14))
+}
+cases[["metainf"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metainf(fit, pooled = "common")
+}
+cases[["metainf-common"]] <- function() {
+  fit <- meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", control = list(threshold = 1e-14, maxiter = 1000))
+  meta::metainf(fit, pooled = "common")
+}
+cases[["metainf-random"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metainf(fit, pooled = "random")
+}
+cases[["metacum"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metacum(fit, pooled = "common")
+}
+cases[["metacum-common"]] <- function() {
+  fit <- meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", control = list(threshold = 1e-14, maxiter = 1000))
+  meta::metacum(fit, pooled = "common")
+}
+cases[["metacum-random"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metacum(fit, pooled = "random")
+}
+cases[["metabias"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metabias(fit, method.bias = "Egger", k.min = 3)
+}
+cases[["metabias-Egger"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metabias(fit, method.bias = "Egger", k.min = 3)
+}
+cases[["metabias-Begg"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metabias(fit, method.bias = "Begg", k.min = 3)
+}
+cases[["metabias-Thompson"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::metabias(fit, method.bias = "Thompson", k.min = 3)
+}
+cases[["metabias-Harbord"]] <- function() {
+  fit <- meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", control = list(threshold = 1e-14, maxiter = 1000))
+  meta::metabias(fit, method.bias = "Harbord", k.min = 3)
+}
+cases[["metabias-Peters"]] <- function() {
+  fit <- meta::metabin(c(4, 0, 3, 62, 33, 17), c(123, 60, 231, 1300, 509, 171), c(11, 5, 11, 95, 47, 29), c(139, 58, 220, 1280, 520, 166), sm = "OR", control = list(threshold = 1e-14, maxiter = 1000))
+  meta::metabias(fit, method.bias = "Peters", k.min = 3)
+}
+cases[["metareg"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  moderators <- c(1, 3, 2, 5, 4, 6, 8, 7)
+  meta::metareg(fit, ~ moderators)
+}
+cases[["metareg-rows"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), method.tau = "DL")
+  moderators <- matrix(c(1, 30, 3, 41, 2, 28, 5, 55, 4, 80, 6, 33, 8, 47, 7, 62), nrow = 8, byrow = TRUE)
+  meta::metareg(fit, ~ moderators)
+}
+cases[["baujat"]] <- function() {
+  fit <- meta::metagen(c(0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44), c(0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22), control = list(threshold = 5e-14, maxiter = 1000))
+  meta::baujat(fit, plot = FALSE)
+}
+cases_md5 <- "439a9f9ffac517ae3d816ccc045f90e4"

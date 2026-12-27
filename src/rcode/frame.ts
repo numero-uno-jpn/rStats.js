@@ -95,6 +95,8 @@ export interface FrameOptions {
   columns?: readonly string[];
   /** Whether the response may be a factor (a binomial model) */
   factorResponse?: boolean;
+  /** A formula without a response (moderators) */
+  oneSided?: boolean;
 }
 
 /** Whether a column holds strings (and missing values) */
@@ -129,7 +131,7 @@ export function modelFrameCode(formula: unknown, data: unknown, options: FrameOp
   } catch (e) {
     return draft.refuse("formula", (e as Error).message);
   }
-  if (parsed.response === undefined) return draft.refuse("formula", "the formula has no response");
+  if ((parsed.response === undefined) !== (options.oneSided === true)) return draft.refuse("formula", `the formula has ${options.oneSided ? "a" : "no"} response`);
   const vars = variablesOf(parsed);
   const other = [...vars.calls].find((fn) => OTHER_MODELS.has(fn));
   if (other !== undefined) return draft.refuse("formula", `${other}() has no meaning in the formula of this model`);

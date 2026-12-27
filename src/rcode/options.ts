@@ -20,12 +20,12 @@ export function numberOption(options: Record<string, unknown>, key: string, name
 }
 
 /** An option that is one of some strings, as numberOption */
-export function choiceOption(options: Record<string, unknown>, key: string, choices: readonly string[], draft: Draft): string | undefined {
+export function choiceOption(options: Record<string, unknown>, key: string, choices: readonly string[], draft: Draft, name = key): string | undefined {
   const v = options[key];
   if (v === undefined) return "";
-  if (isRef(v)) return rArg(key, v.text);
+  if (isRef(v)) return rArg(name, v.text);
   if (typeof v !== "string" || !choices.includes(v)) return draft.refuse("value", `unknown '${key}'`, { option: key });
-  return rArg(key, rString(v));
+  return rArg(name, rString(v));
 }
 
 /** An option that is true or false, as numberOption */
@@ -47,6 +47,12 @@ export function chosen<T extends string>(options: Record<string, unknown>, key: 
   if (exact !== undefined) return exact;
   const hits = typeof v === "string" && v !== "" ? choices.filter((c) => c.startsWith(v)) : [];
   return hits.length === 1 ? hits[0] : draft.refuse("value", `'${key}' must be one of ${choices.map((c) => `"${c}"`).join(", ")}, as a string`, { option: key });
+}
+
+/** The value of an option that is exactly one of some strings; not an R expression, as chosen */
+export function exactly<T extends string>(options: Record<string, unknown>, key: string, choices: readonly T[], draft: Draft): T | undefined {
+  const v = options[key];
+  return v === undefined ? choices[0] : (choices.find((c) => c === v) ?? draft.refuse("value", `'${key}' must be one of ${choices.map((c) => `"${c}"`).join(", ")}, as a string`, { option: key }));
 }
 
 /** The call, or undefined when an argument was refused; arguments not given ("") are left out */

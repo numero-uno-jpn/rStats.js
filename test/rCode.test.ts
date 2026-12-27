@@ -11,9 +11,10 @@ import {
   binomCI, binomDiffCI, binomRatioCI, coefci, diagnosticTests, esH, esW2, glm, glmAnova, glmPredict, glmResiduals, glmSummary, goodmanKruskalGamma, kappa2,
   kappamFleiss, oddsRatio, polychor, type DiagnosticMeasure, type GlmFormulaResult,
 } from "../src/entries/tests.js";
+import * as meta from "../src/entries/tests.js";
 import { rCode, ref, type RRef } from "../src/entries/r-code.js";
 import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
-import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
+import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, type MetaFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -57,7 +58,7 @@ function expectClose(got: readonly number[], expected: readonly string[], tolera
 }
 
 /** The arguments with every ref("name") replaced by the fit or the frame of that name */
-function resolved({ args, fits = {}, frames = {}, matrices = {} }: RCodeCase): unknown[] {
+function resolved({ args, fits = {}, frames = {}, matrices = {}, made = {} }: RCodeCase): unknown[] {
   const objects: Record<string, unknown> = {
     ...frames,
     ...matrices,
@@ -69,6 +70,7 @@ function resolved({ args, fits = {}, frames = {}, matrices = {} }: RCodeCase): u
     if ((v as RRef).kind === "r-expression") return objects[(v as RRef).text];
     return Object.fromEntries(Object.entries(v).map(([k, w]) => [k, walk(w)]));
   };
+  for (const [name, [fn, ...given]] of Object.entries(made)) objects[name] = callMeta(fn, walk(given) as unknown[]);
   return walk(args) as unknown[];
 }
 
@@ -97,6 +99,36 @@ const TABLE_VALUES: Record<TableFunction, (args: unknown[]) => number[]> = {
   esH: (a) => [esH(...(a as [number, number]))],
   esW2: ([p]) => [esW2(p as number[][])],
 };
+
+const callMeta = (fn: MetaFunction, args: unknown[]): Record<string, unknown> => (meta[fn] as (...a: unknown[]) => Record<string, unknown>)(...args);
+const RMA = ["beta", "se", "zval", "pval", "ci.lb", "ci.ub", "tau2", "se.tau2", "QE", "QEp", "QM", "QMp", "I2", "H2"];
+const TABLES = ["beta", "se", "zval", "pval", "ci.lb", "ci.ub", "QE", "QEp", "I2", "H2"];
+const POOLED = [
+  "TE", "seTE", "TE.common", "seTE.common", "lower.common", "upper.common", "statistic.common", "pval.common", "TE.random", "seTE.random",
+  "lower.random", "upper.random", "statistic.random", "pval.random", "lower.predict", "upper.predict", "Q", "df.Q", "pval.Q", "tau2",
+  "H", "lower.H", "upper.H", "I2", "lower.I2", "upper.I2",
+];
+const STEPS = ["TE", "seTE", "lower", "upper", "pval", "tau2", "I2"];
+/** The numbers of the meta-analyses, in the order of oracle/r-code.R */
+const META_VALUES: Record<MetaFunction, readonly string[]> = {
+  escalc: ["yi", "vi"], rma: RMA, metareg: RMA, rmaMh: TABLES, rmaPeto: TABLES, confintRma: ["random"],
+  predictRma: ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub"], regtest: ["zval", "pval", "est", "ci.lb", "ci.ub"], ranktest: ["tau", "pval"],
+  metagen: POOLED, metabin: POOLED, metacont: POOLED, metainc: POOLED, metacor: POOLED, metamean: POOLED, metarate: POOLED, metaprop: POOLED,
+  metainf: STEPS, metacum: STEPS, metabias: ["statistic", "pValue"], baujat: ["x", "y"],
+};
+const metaNumbers = (fn: MetaFunction, result: Record<string, unknown>): number[] =>
+  META_VALUES[fn].flatMap((key) => {
+    const v = result[key];
+    if (fn === "confintRma") {
+      const { rows } = v as { rows: Record<string, number>[] };
+      return Object.keys(rows[0]!).flatMap((column) => rows.map((row) => row[column]!));
+    }
+    // (regtest has no estimate for the predictors ni and sqrtni: NULL in R)
+    if (fn === "regtest" && Number.isNaN(v)) return [];
+    if (typeof v === "object" && v !== null && "rows" in v) return (v.rows as number[][]).flat();
+    return v as number | number[];
+  });
+const isMeta = (c: RCodeCase): c is RCodeCase & { fn: MetaFunction } => Object.hasOwn(META_VALUES, c.fn);
 const isTable = (c: RCodeCase): c is RCodeCase & { fn: TableFunction } => Object.hasOwn(TABLE_VALUES, c.fn);
 
 const isGlm = (c: RCodeCase): boolean => c.fn === "glm";
@@ -136,7 +168,7 @@ describe("rCode against R", () => {
     expect(fit.deviance).toBeLessThan(Number(value.deviance) * (1 + 1e-8));
   });
 
-  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
+  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c) && !isMeta(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
     const { value } = fixture.cases.find((f) => f.id === id)!;
     const args = resolved(c) as [never, never];
     const tolerance = 1e-9;
@@ -188,6 +220,17 @@ describe("rCode against R", () => {
     want.forEach((w, i) => {
       if (!Number.isFinite(w)) expect(got[i], `[${i}]`).toBe(w);
       else expect(Math.abs(got[i]! - w), `[${i}]: ${got[i]}, R ${w}`).toBeLessThanOrEqual(1e-9 * Math.abs(w) + 1e-15);
+    });
+  });
+
+  it.each(R_CODE_CASES.filter(isMeta).map((c) => [c.id, c] as const))("%s", (id, c) => {
+    const { value } = fixture.cases.find((f) => f.id === id)!;
+    const want = value.values.map((s) => (s === "NA" ? NaN : Number(s.replace("Inf", "Infinity"))));
+    const got = metaNumbers(c.fn, callMeta(c.fn, resolved(c)));
+    expect(got.length).toBe(want.length);
+    want.forEach((w, i) => {
+      if (!Number.isFinite(w)) expect(got[i], `[${i}]`).toBe(w);
+      else expect(Math.abs(got[i]! - w), `[${i}]: ${got[i]}, R ${w}`).toBeLessThanOrEqual(1e-9 * Math.abs(w) + 1e-13);
     });
   });
 
@@ -347,6 +390,61 @@ describe("rCode without code", () => {
     expect(rCode("polychor", [ref("d$a"), ref("d$b")]).call).toBe("polycor::polychor(d$a, d$b)");
     expect(rCode("diagnosticTests", [ref("tab")]).call).toBe('epiR::epi.tests(as.table(tab), method = "exact")');
     expect(rCode("goodmanKruskalGamma", [ref("tab")]).call).toBe("DescTools::GoodmanKruskalGamma(tab, conf.level = 0.95)");
+  });
+
+  it("says why, for the meta-analyses", () => {
+    const y = [0.1, 0.3, 0.2], v = [0.01, 0.02, 0.03], fit = ref("fit");
+    const difference = (name: string, ...args: unknown[]): string | undefined => {
+      expect(refused(args, name)).toMatch(/^different-in-r/);
+      return rCode(name, args).unsupported[0]!.difference;
+    };
+    expect(difference("trimfill", fit)).toBe("D0829");
+    expect(difference("rma", y, v, { method: "GENQM", weights: v })).toBe("D1055");
+    expect(difference("rma", y, v, { mods: [1, 2, 3], intercept: false })).toBe("D1518");
+    expect(difference("rma", y, v, { mods: "~ x - 1", data: { x: [1, 2, 3] } })).toBe("D1518");
+    expect(difference("rma", y, v, { method: "PM", control: { tol: 1e-3 } })).toBe("D0666");
+    expect(difference("confintRma", fit, { type: "GENQ" })).toBe("D1055");
+    expect(refused([y], "rma")).toBe("form");
+    expect(refused([y, [0.1]], "rma")).toBe("value");
+    expect(refused([y, v, { method: "REM" }], "rma")).toBe("value method");
+    expect(refused([y, v, { control: { tolerance: 1 } }], "rma")).toBe("option control.tolerance");
+    expect(refused([y, v, { control: { maxiter: "9" } }], "rma")).toBe("value control.maxiter");
+    expect(refused([y, v, { mods: "~ x" }], "rma")).toBe("form data");
+    expect(refused([y, v, { mods: "y ~ x", data: { y, x: v } }], "rma")).toBe("formula");
+    expect(refused([y, v, { mods: "~ .", data: { x: v } }], "rma")).toBe("formula mods");
+    expect(refused([y, v, { mods: "~ x + offset(z)", data: { x: v, z: v } }], "rma")).toBe("formula mods");
+    expect(refused([y, v, { mods: { rows: [[1], [2], [3]] } }], "rma")).toBe("form mods");
+    expect(refused([{ beta: 1 }], "confintRma")).toBe("form");
+    expect(refused(["SMDH", {}], "escalc")).toBe("value");
+    expect(refused([y], "ranktest")).toBe("form");
+    expect(refused([{ ai: y, to: ["all", "some"] }], "rmaMh")).toBe("value to");
+    expect(refused([y, v, { methodTau: ref("m") }], "metagen")).toBe("value methodTau");
+    expect(refused([y, [0.1]], "metagen")).toBe("value");
+    expect(refused([y, v, y, v, { method: "Peto" }], "metabin")).toBe("value method");
+    expect(refused([fit, { methodTau: "DL" }], "metainf")).toBe("option methodTau");
+    expect(refused([fit, { method: "Harbord" }], "metabias")).toBe("option counts");
+    expect(refused([fit, { counts: { e1: y, n1: y, e2: y, n2: y } }], "metabias")).toBe("option method");
+    expect(refused([fit], "metareg")).toBe("form");
+    expect(refused([{ TE: y }], "baujat")).toBe("form");
+    expect(refused([y, v], "metapropGlmm")).toBe("function");
+  });
+
+  it("the code of the meta-analyses: the tolerance follows the variances, R expressions stay names", () => {
+    const notes = (name: string, ...args: unknown[]): string[] => rCode(name, args).notes.map((n) => n.difference ?? n.code);
+    const call = (name: string, ...args: unknown[]): string | null => rCode(name, args).call;
+    expect(call("metagen", ref("te"), ref("se"), { sm: "OR" })).toBe('meta::metagen(te, se, sm = "OR", control = list(threshold = 1e-12 * median(se^2, na.rm = TRUE), maxiter = 1000))');
+    expect(call("metagen", [100, 200, 300], [10, 20, 30])).toBe("meta::metagen(c(100, 200, 300), c(10, 20, 30), control = list(threshold = 4e-10, maxiter = 1000))");
+    expect(call("metagen", ref("te"), ref("se"), { methodTau: "DL" })).toBe('meta::metagen(te, se, method.tau = "DL")');
+    expect(call("rma", ref("es"), { method: "PM" })).toBe('metafor::rma(es$yi, es$vi, method = "PM", control = list(tol = 1e-12 * median(es$vi, na.rm = TRUE)))');
+    expect(call("rma", ref("yi"), ref("vi"))).toBe("metafor::rma(yi, vi)");
+    expect(call("metareg", ref("fit"), ref("dose"))).toBe("meta::metareg(fit, ~ dose)");
+    expect(rCode("metareg", [ref("fit"), [1, 2, 3]])).toMatchObject({ setup: ["moderators <- c(1, 2, 3)"], call: "meta::metareg(fit, ~ moderators)", packages: ["meta"] });
+    expect(notes("metagen", ref("te"), ref("se"))).toEqual(["D0668", "D0829"]);
+    expect(notes("metagen", ref("te"), ref("se"), { methodTau: "DL" })).toEqual(["D0668"]);
+    expect(notes("rma", ref("yi"), ref("vi"))).toEqual(["D0806"]);
+    expect(notes("rma", ref("yi"), ref("vi"), { method: "DL" })).toEqual([]);
+    expect(notes("rma", ref("yi"), ref("vi"), { method: "DL", mods: "~ g", data: ref("d") })).toEqual(["D0450"]);
+    expect(notes("metabias", ref("fit"), { method: "Thompson" })).toEqual(["D0806"]);
   });
 
   it("notes what the code does not show", () => {

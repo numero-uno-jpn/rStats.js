@@ -14,10 +14,15 @@ export type Columns = Record<string, (number | string | boolean | null)[]>;
 export type TableFunction =
   | "binomCI" | "binomDiffCI" | "binomRatioCI" | "oddsRatio" | "diagnosticTests" | "goodmanKruskalGamma" | "kappa2" | "kappamFleiss" | "polychor" | "esH" | "esW2";
 
+/** The meta-analyses (src/rcode/metafor.ts, meta.ts) */
+export type MetaFunction =
+  | "escalc" | "rma" | "confintRma" | "predictRma" | "regtest" | "ranktest" | "rmaMh" | "rmaPeto" | "metagen" | "metabin" | "metacont" | "metainc" | "metacor"
+  | "metamean" | "metarate" | "metaprop" | "metainf" | "metacum" | "metabias" | "metareg" | "baujat";
+
 export interface RCodeCase {
   id: string;
   /** The function of rStats.js */
-  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction;
+  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction | MetaFunction;
   /** The arguments as rStats.js takes them; ref("fit") stands for the fit of that name in `fits`, as in the code */
   args: unknown[];
   /** Those of rCode where they differ (an R expression in the place of the data) */
@@ -28,6 +33,8 @@ export interface RCodeCase {
   frames?: Record<string, Columns>;
   /** The matrices the code refers to, as arrays of rows */
   matrices?: Record<string, number[][]>;
+  /** Other results the call takes, in order: the function and its arguments (their code by rCode, too) */
+  made?: Record<string, [fn: MetaFunction, ...args: unknown[]]>;
   /** The glm fits the call takes: the formula and the options, on the frame `data` */
   fits?: Record<string, [formula: string, options?: Record<string, unknown>]>;
 }
@@ -153,6 +160,127 @@ const several = (id: string, options?: Record<string, unknown>): RCodeCase => ({
 
 const startOf3 = [0.5, 0.02, 0.1];
 
+/** The meta-analyses: BCG-like trials, means, rates, correlations and generic effects */
+function metaCases(): RCodeCase[] {
+  const yi = [0.12, -0.35, 0.08, -0.51, -0.22, 0.31, -0.18, -0.44];
+  const sei = [0.21, 0.18, 0.25, 0.3, 0.15, 0.27, 0.19, 0.22];
+  const vi = sei.map((s) => s * s);
+  const ni = [30, 41, 28, 55, 80, 33, 47, 62];
+  const dose = [1, 3, 2, 5, 4, 6, 8, 7];
+  const site = ["b", "a", "b", "c", "a", "c", "b", "a"];
+  const slab = ["A 2001", "B", "C", "D", "E", "F", "G", "H"];
+  const studies: Columns = { yi, sei, vi, ni, dose, site };
+  // the second table has a cell of zero, the last no events at all
+  const a = [4, 0, 3, 62, 33, 17, 0], n1 = [123, 60, 231, 1300, 509, 171, 40], c = [11, 5, 11, 95, 47, 29, 0], n2 = [139, 58, 220, 1280, 520, 166, 42];
+  const b = n1.map((n, i) => n - a[i]!), d = n2.map((n, i) => n - c[i]!);
+  const tables = { ai: a, bi: b, ci: c, di: d };
+  const events = [a.slice(0, 6), n1.slice(0, 6), c.slice(0, 6), n2.slice(0, 6)];
+  const rates = { x1i: [9, 12, 30, 5, 41], t1i: [1200, 900, 2500, 700, 3100], x2i: [15, 10, 44, 9, 52], t2i: [1150, 950, 2450, 720, 3000] };
+  const rate = Object.values(rates);
+  // mean differences in the tens to hundreds: tau^2 is large
+  const means = [[30, 41, 28, 55, 80], [142, 188, 151, 97, 205], [22, 31, 19, 25, 40], [32, 40, 30, 50, 82], [131, 160, 155, 91, 170], [21, 29, 24, 22, 37]];
+  const cor = [0.31, 0.12, 0.45, 0.05, 0.28, 0.52];
+  const it = (id: string, fn: MetaFunction, ...args: unknown[]): RCodeCase => ({ id, fn, args });
+  const given = (id: string, fn: MetaFunction, args: unknown[], codeArgs: unknown[]): RCodeCase => ({ id, fn, args, codeArgs, frames: { data: studies } });
+  const after = (id: string, fit: [MetaFunction, ...unknown[]], fn: MetaFunction, ...rest: unknown[]): RCodeCase => ({ id, fn, args: [ref("fit"), ...rest], made: { fit } });
+  const plain: [MetaFunction, ...unknown[]] = ["rma", yi, vi];
+  const generic: [MetaFunction, ...unknown[]] = ["metagen", yi, sei];
+  const binary: [MetaFunction, ...unknown[]] = ["metabin", ...events, { sm: "OR" }];
+  const counts = { e1: events[0], n1: events[1], e2: events[2], n2: events[3] };
+  return [
+    ...["RR", "OR", "RD", "PETO"].map((m) => it(`escalc-${m}`, "escalc", m, tables)),
+    it("escalc-sizes", "escalc", "OR", { ai: a, n1i: n1, ci: c, n2i: n2, add: 1, to: "all" }),
+    it("escalc-drop00", "escalc", "RR", { ...tables, drop00: true }),
+    ...["MD", "SMD"].map((m) => it(`escalc-${m}`, "escalc", m, { n1i: means[0], m1i: means[1], sd1i: means[2], n2i: means[3], m2i: means[4], sd2i: means[5] })),
+    it("escalc-ZCOR", "escalc", "ZCOR", { ri: cor, ni: ni.slice(0, 6) }),
+    ...["IRR", "IRD"].map((m) => it(`escalc-${m}`, "escalc", m, rates)),
+    ...["PLO", "PLN", "PR"].map((m) => it(`escalc-${m}`, "escalc", m, { xi: a, ni: n1 })),
+    it("escalc-mi", "escalc", "PLO", { xi: a, mi: b }),
+    it("escalc-IRLN", "escalc", "IRLN", { xi: rates.x1i, ti: rates.t1i }),
+    it("rma", "rma", yi, vi),
+    given("rma-ref", "rma", [yi, vi], [ref("data$yi"), ref("data$vi")]),
+    ...["EE", "FE", "DL", "HE", "HS", "HSk", "SJ", "ML", "EB", "PM", "PMM"].flatMap((method) => {
+      // (an ML estimate above 0: at 0 R is a little off, D0806)
+      const y = method === "ML" ? yi.map((v) => 2 * v) : yi;
+      return [it(`rma-${method}`, "rma", y, vi, { method }), it(`rma-mods-${method}`, "rma", y, vi, { method, mods: dose })];
+    }),
+    it("rma-GENQ", "rma", yi, vi, { method: "GENQ", weights: ni }),
+    given("rma-EB-ref", "rma", [yi, vi, { method: "EB" }], [ref("data$yi"), ref("data$vi"), { method: "EB" }]),
+    it("rma-weights", "rma", yi, vi, { weights: ni }),
+    it("rma-t", "rma", yi, vi, { test: "t", level: 90, intercept: true }),
+    it("rma-knha", "rma", yi, vi, { test: "knha", mods: dose }),
+    it("rma-matrix", "rma", yi, vi, { mods: dose.map((x, i) => [x, ni[i]]) }),
+    it("rma-formula", "rma", yi, vi, { mods: "~ site + log(ni)", data: { site, ni } }),
+    given("rma-formula-ref", "rma", [yi, vi, { mods: "~ dose * site", data: studies, method: "DL" }], [ref("data$yi"), ref("data$vi"), { mods: "~ dose * site", data: ref("data"), method: "DL" }]),
+    it("rma-formula-one", "rma", yi, vi, { mods: "~ 1", data: studies }),
+    it("rma-control", "rma", yi, vi, { control: { tau2Init: 0.2, threshold: 1e-12, maxiter: 500, stepadj: 0.5 } }),
+    it("rma-control-PM", "rma", yi, vi, { method: "PM", control: { tol: 1e-12, tau2Max: 50 } }),
+    { id: "rma-escalc", fn: "rma", args: [ref("es"), { method: "DL" }], made: { es: ["escalc", "OR", { ai: a.slice(0, 6), n1i: n1.slice(0, 6), ci: c.slice(0, 6), n2i: n2.slice(0, 6) }] } },
+    { ...it("rma-escalc-values", "rma"), args: [{ yi, vi, measure: "MD", warnings: [] }] },
+    after("confintRma", plain, "confintRma"),
+    after("confintRma-QP", ["rma", yi, vi, { method: "DL", mods: dose }], "confintRma", { type: "QP", level: 90 }),
+    after("confintRma-PL", plain, "confintRma", { type: "PL" }),
+    after("confintRma-HT", plain, "confintRma", { type: "HT" }),
+    after("confintRma-large", ["rma", yi.map((v) => v * 20), vi.map((v) => v * 400)], "confintRma"),
+    after("predictRma", plain, "predictRma"),
+    after("predictRma-riley", plain, "predictRma", { predtype: "riley", level: 90 }),
+    after("predictRma-default", ["rma", yi, vi, { test: "knha" }], "predictRma", { predtype: "default" }),
+    after("predictRma-values", ["rma", yi, vi, { mods: dose }], "predictRma", { newmods: [1, 5] }),
+    after("predictRma-rows", ["rma", yi, vi, { mods: dose.map((x, i) => [x, ni[i]]) }], "predictRma", { newmods: [[1, 30], [2, 40]] }),
+    ...["sei", "vi", "ni", "ninv", "sqrtni", "sqrtninv"].flatMap((predictor) => ["rma", "lm"].map((model) => it(`regtest-${model}-${predictor}`, "regtest", yi, vi, { model, predictor, ni }))),
+    after("regtest-fit", ["rma", yi, vi, { method: "PM" }], "regtest", { level: 90, retFit: true }),
+    after("regtest-fit-mods", ["rma", yi, vi, { mods: dose }], "regtest"),
+    it("ranktest-vi", "ranktest", yi, { vi }),
+    it("ranktest-sei", "ranktest", yi, { sei }),
+    after("ranktest-fit", plain, "ranktest"),
+    ...["OR", "RR", "RD"].map((measure) => it(`rmaMh-${measure}`, "rmaMh", { measure, ...tables })),
+    ...["IRR", "IRD"].map((measure) => it(`rmaMh-${measure}`, "rmaMh", { measure, ...rates })),
+    it("rmaMh-sizes", "rmaMh", { ai: a, n1i: n1, ci: c, n2i: n2, correct: false, level: 90, slab: slab.slice(0, 7) }),
+    it("rmaMh-add", "rmaMh", { ...tables, add: [1, 0.5], to: ["all", "only0"], drop00: [true, false] }),
+    it("rmaPeto", "rmaPeto", tables),
+    it("rmaPeto-options", "rmaPeto", { ai: a, n1i: n1, ci: c, n2i: n2, add: 1, to: "all", drop00: true, level: 90, slab: slab.slice(0, 7) }),
+    ...["REML", "DL", "PM", "ML", "SJ", "HE", "EB", "HS"].map((methodTau) => it(`metagen-${methodTau}`, "metagen", yi, sei, { methodTau })),
+    it("metagen-HK", "metagen", yi, sei, { methodRandomCi: "HK", sm: "MD", studlab: slab }),
+    it("metagen-levels", "metagen", yi, sei, { methodTauCi: "J", level: 0.9, levelMa: 0.9, levelPredict: 0.8, levelHetstat: 0.9 }),
+    given("metagen-ref", "metagen", [yi, sei], [ref("data$yi"), ref("data$sei")]),
+    it("metagen-large", "metagen", yi.map((v) => v * 1000), sei.map((s) => s * 1000)),
+    it("metagen-small", "metagen", yi.map((v) => v / 1000), sei.map((s) => s / 1000)),
+    ...["RR", "OR", "RD"].flatMap((sm) => ["MH", "Inverse"].map((method) => it(`metabin-${sm}-${method}`, "metabin", ...events, { sm, method }))),
+    it("metabin-Peto", "metabin", ...events, { sm: "OR", method: "Peto" }),
+    it("metabin-incr", "metabin", ...events, { sm: "OR", incr: 1, methodIncr: "if0all" }),
+    it("metabin-exact", "metabin", a, n1, c, n2, { allstudies: true, MHexact: true }),
+    it("metabin-DL", "metabin", ...events, { methodTau: "DL", QCochrane: false }),
+    ...["MD", "SMD", "ROM"].map((sm) => it(`metacont-${sm}`, "metacont", ...means, { sm })),
+    ...["IRR", "IRD"].flatMap((sm) => ["MH", "Inverse"].map((method) => it(`metainc-${sm}-${method}`, "metainc", ...rate, { sm, method }))),
+    it("metainc-incr", "metainc", [0, ...rates.x1i.slice(1)], ...rate.slice(1), { incr: 0.25 }),
+    ...["ZCOR", "COR"].map((sm) => it(`metacor-${sm}`, "metacor", cor, ni.slice(0, 6), { sm })),
+    it("metamean-MRAW", "metamean", ...means.slice(0, 3), { sm: "MRAW", nullEffect: 150 }),
+    it("metamean-MLN", "metamean", ...means.slice(0, 3), { sm: "MLN" }),
+    ...["IRLN", "IR", "IRS", "IRFT"].map((sm) => it(`metarate-${sm}`, "metarate", rates.x1i, rates.t1i, { sm, nullEffect: 0.01 })),
+    it("metarate-incr", "metarate", [0, ...rates.x1i.slice(1)], rates.t1i, { incr: 0.25 }),
+    ...["PLOGIT", "PFT", "PAS", "PRAW", "PLN"].map((sm) => it(`metaprop-${sm}`, "metaprop", events[0], events[1], { sm })),
+    it("metaprop-incr", "metaprop", events[0], events[1], { incr: 0.25, nullEffect: 0.05 }),
+    ...([
+      ["metabin", ...events], ["metacont", ...means], ["metainc", ...rate], ["metacor", cor, ni.slice(0, 6)], ["metamean", ...means.slice(0, 3)],
+      ["metarate", rates.x1i, rates.t1i], ["metaprop", events[0], events[1]],
+    ] as [MetaFunction, ...number[][]][]).map(([fn, ...columns]) =>
+      it(`${fn}-options`, fn, ...columns, {
+        studlab: slab.slice(0, columns[0]!.length), methodTau: "PM", methodRandomCi: "HK", methodTauCi: "QP", level: 0.9, levelMa: 0.9, levelPredict: 0.8, levelHetstat: 0.9,
+      })),
+    ...(["metainf", "metacum"] as const).flatMap((fn) => [
+      after(fn, generic, fn),
+      after(`${fn}-common`, binary, fn, { pooled: "common" }),
+      after(`${fn}-random`, generic, fn, { pooled: "random" }),
+    ]),
+    after("metabias", generic, "metabias"),
+    ...["Egger", "Begg", "Thompson"].map((method) => after(`metabias-${method}`, generic, "metabias", { method })),
+    ...["Harbord", "Peters"].map((method) => after(`metabias-${method}`, binary, "metabias", { method, counts })),
+    after("metareg", generic, "metareg", dose),
+    after("metareg-rows", ["metagen", yi, sei, { methodTau: "DL" }], "metareg", dose.map((x, i) => [x, ni[i]])),
+    after("baujat", generic, "baujat"),
+  ];
+}
+
 export const R_CODE_CASES: RCodeCase[] = [
   // the data and the levels
   byName("levels-binomial", "y ~ age + group", { family: "binomial", levels: { y: ["No", "Yes"], group: ["b", "a", "c"] } }),
@@ -255,6 +383,7 @@ export const R_CODE_CASES: RCodeCase[] = [
   of("coefci-names", "coefci", poissonFit, { parm: ["groupc", "age"] }),
   of("coefci-df", "coefci", gammaFit, { df: 7 }),
   ...tableCases(),
+  ...metaCases(),
 ];
 
 /** Values written by rCode and read by R: numbers (hard ones to read back), and strings */
@@ -274,7 +403,7 @@ export function rCodeCasesFile(): string {
     `  strings = ${rVector(ROUND_TRIP.strings)})`,
     "cases <- list()",
   ];
-  for (const { id, fn, args, codeArgs, frames = {}, matrices = {}, fits = {} } of R_CODE_CASES) {
+  for (const { id, fn, args, codeArgs, frames = {}, matrices = {}, fits = {}, made: results = {} } of R_CODE_CASES) {
     const code = (name: string, given: unknown[]): { setup: string[]; call: string } => {
       const { setup, call, unsupported } = rCode(name, given);
       if (call === null) throw new Error(`${id}: ${JSON.stringify(unsupported)}`);
@@ -290,6 +419,10 @@ export function rCodeCasesFile(): string {
       const fit = code("glm", [formula, ref("data"), options]);
       return [...fit.setup, `${name} <- ${fit.call}`];
     });
+    for (const [name, [of, ...given]] of Object.entries(results)) {
+      const result = code(of, given);
+      fitted.push(...result.setup, `${name} <- ${result.call}`);
+    }
     lines.push(`cases[[${rString(id)}]] <- function() {`, ...[...made, ...fitted, ...setup, call].map((line) => `  ${line}`), "}");
   }
   const text = `${lines.join("\n")}\n`;

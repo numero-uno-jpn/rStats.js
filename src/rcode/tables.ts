@@ -32,7 +32,7 @@ interface Matrix {
 }
 
 /** A matrix given as an array of rows, or an R expression; the entries must pass `ok` */
-function matrixCode(given: unknown, draft: Draft, what: string, ok: (v: number) => boolean, size: { rows?: number; columns?: number } = {}): Matrix | undefined {
+export function matrixCode(given: unknown, draft: Draft, what: string, ok: (v: number) => boolean, size: { rows?: number; columns?: number } = {}): Matrix | undefined {
   if (isRef(given)) return { code: given.text };
   const rows = isVector(given) ? Array.from(given) : [];
   if (rows.length === 0 || !rows.every(isVector)) return draft.refuse("form", `${what} must be an array of rows, or an R expression`);

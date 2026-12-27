@@ -120,6 +120,23 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 
 当てはめを受け取る関数では、当てはめは必ず `ref("fit")` で渡す。結果のオブジェクトを渡したときは `unsupported` (`form`)。
 
+## メタ分析 (metafor・meta)
+
+- **τ² の収束の条件**: metafor は τ² の変化が 1e-5 を下回ると止まる。`metagen` の仲間 (REML・ML・EB・PM) と `rma` の EB・PM・PMM は
+  rStats.js が解まで進むので、R にも `control` を渡す。
+  - 固定の `threshold = 1e-14` は使えない。値を 10 倍にすると 60 例中 3 例、100 倍では 14〜20 例で R が「収束しない」と止まる。小さな値では粗い。
+  - 分散の中央値の 1e-12 倍にした (`src/rcode/control.ts`)。1e-3〜1e5 倍の尺度で、エラーなし、τ² の誤差は 5e-11 以内。
+  - 値が渡されたら数で、`ref` なら `1e-12 * median(se^2, na.rm = TRUE)` のように式で書く。
+- **`rma` の REML・ML**: rStats.js も metafor と同じ所で止まるので、`control` を足さない (D0806 を知らせる)。
+- **τ² と τ の区間** (`metagen` など 8 関数): R の探索が粗く、変える設定がない。コードは出し、`notes` で必ず知らせる (D0668)。
+  ほかの値は合う。2026-12-27 にユーザーが決めた。
+- **出さないもの**: `trimfill` (D0829)、`GENQM` と区間 `GENQ` (D1055)、切片のない `rma` (式の `~ x - 1` も。D1518)、`metainf`・`metacum` の
+  `pooled` 以外の設定 (R は無視する)。
+- **`confintRma`**: R は上限を 100 で打ち切るので、探索の範囲 `tau2.max` も分散に比例して渡す。
+- **`metareg`**: 長い値を式に直接書くと R が途中で切って止まる。`setup` で `moderators` に入れる。R はこの変数をグローバル環境で探すので、
+  照合もグローバル環境で流す。
+- 範囲の外: `rmaMv`・`rmaGlmm`・`metapropGlmm`・`netmeta` の仲間。
+
 ## 照合の試験
 
 1. 例の一覧 (関数、引数、比べる値の取り出し方) を 1 つのファイルに書く。設定ごとに 1 つ以上の例を置く。
@@ -148,7 +165,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
      `rCode`・`ref` は数を返さないので、デモの例は作らず `test/demo.test.ts` の `NO_VALUE` に入れた。
    - `npm run spec:scaffold` は関係のない契約 69 件も書き換える。`/r-code` の 2 件と目録だけを残し、ほかは戻した。
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
-5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間は**実装済み** (2026-12-27)。次はメタ分析。
+5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間、メタ分析は**実装済み** (2026-12-27)。次は推定周辺平均、混合モデル。
 
 ## 参考
 
