@@ -1,23 +1,23 @@
 # 引継ぎ: rStats.js
 
 この文書は「今の状態・次にやること・作業の手順」だけを置く。古い記録は briefs/handoff/ (0.x〜1.42.1、1.44.2〜1.44.3、1.44.4〜1.49.2) と、
-タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
+タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## 今の状態: 1.50.0 を公開済み (2026-12-27)
+## 今の状態: 1.51.0 を公開済み (2026-12-27)
 
-main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-ui 0.6.1。作業の記録と、それまでの長い HANDOFF はタグ `archive/w-1.50` (`git show archive/w-1.50~1:HANDOFF.md`)。中身は CHANGELOG の 1.50.0、直した誤りは RV470〜RV487、R との違いは D1707〜D1713。
-確認済み: ブランチの CI (full) 3 つとも成功、npm の latest、jsDelivr の JS・JSON など 613 ファイルすべて 200、API のページ (英日)、公開中のデモ (R との比較 536 件がすべて一致)。claude-code-work #30・#32・#33・#34 は公開版で例を計算し直して報告し、閉じた。
+main 01bf2d3de、タグ v1.51.0 (ビルドつきのコミットに移る)。npm の最新は rStats.js 1.51.0 と rstats-ui 0.6.1。中身は CHANGELOG の 1.51.0。
+確認済み: 公開用の CI (81644a54a、Linux の Node 22・24 とブラウザ)、npm の latest、npm から入れた版の `/r-code`、jsDelivr の 19 の入口と参照先 517 ファイル、API のページ (英日)、公開中のデモ (R との比較 536 件がすべて一致)。claude-code-work #35 は公開を報告して閉じた。
 
 ### 始めるとき
 
-- 1.51.0 の作業は worktree `.claude/worktrees/w-1.51` (ブランチ `dev/w-1.51`、main の b7918f47d から) で続ける。**ブランチは 2026-12-27 に push した** (CI のため。main には入れていない)。
+- 1.51.0 の作業は worktree `.claude/worktrees/w-1.51` (ブランチ `dev/w-1.51`)。公開済み。履歴は main と別 (main には 1 コミットで載せた)。次の版は main から新しいブランチを切る。この worktree とブランチを消すのはユーザーに聞いてから。
 - worktree `uispec` (dev/w-1.50) に**未コミットの Qiita の記事のファイル**がある (`experiments/lanes/qiita/`、`qiita-draft.ja.md`、`sum-prototype/`)。コミットするか、どこに置くかはユーザーに未確認なので、消さない。記事は投稿済み。
 - 使い終わったブランチと worktree (`fix1492e`、`weightit`、dev/fix-1.49.* など) が手元に残っている。消すときはユーザーに確認。
 
-### 1.51.0 の進み具合 (2026-12-27、`dev/w-1.51`)
+### 1.51.0 でしたこと (コミットの番号は `archive/w-1.51` のもの)
 
-できたもの (中身は CHANGELOG の Unreleased):
+できたもの (中身は CHANGELOG の 1.51.0):
 
 - **`/r-code`** (claude-code-work #35): `glm` (式の形) とその結果を受け取る関数、分割表の効果量 11 関数 (4a7784a8a)、メタ分析 21 関数 (5ef251de2)、推定周辺平均 10 関数 (de3db6f20)、混合モデル 14 関数 (0cd6d5286)。`glmConfint` (D0514) と `trimfill` (D0829) は常に `call` を返さない。設計と、出さない設定の理由は `briefs/r-code-1.51.ja.md`。例 736 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
   - `metagen` など 8 関数の τ² の区間は R と違うが、コードを出して `notes` で知らせる (ユーザーの決定 2026-12-27)。
@@ -37,11 +37,11 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
 - `emmeans` の `nuisance` は文字列 1 つでもよい。
 - 直していないもの: 2 つの当てはめの間に `subset` の外の行を書き換えると、`lmerAnova` がエラーになる (まれ。誤った値は出ない)。
 
-直した版の全体の試験 (Node 24、Mac): 19,709 件成功。失敗した網羅表の 5 件は、表を作り直して成功。**残り**: 版の番号を上げたコミットの CI (公開に使う)、main への反映、タグ、npm の承認。
+直した版の全体の試験 (Node 24、Mac): 19,709 件成功。失敗した網羅表の 5 件は、表を作り直して成功。
 
 ### 次にやること
 
-1. **`/r-code`**: Studio と決めた分野 (分割表、メタ分析、推定周辺平均、混合モデル) は実装済み。Studio の返事 (#35) は、形はこのままで組み込める見込み (公開後に組み込む)。混合モデルまでの報告は 2026-12-27 に #35 へ投稿済み。公開のときに `demo/app.js` の `areaUrls` に `r-code` を足す。
+1. **claude-code-work の Issue**: 届いているものを先に見る。
    - **Mac 版の Excel で rStats Sheets を試す依頼** (claude-code-work #43): この Mac に Excel がないので手順 1 で止め、`needs-user` を付けた。ユーザーが自分で Excel を入れる。入ったら手順 2 から。
 2. **台帳の「open」を仕分ける**: `rlm`・`survreg`・`coxZph` は済んだ (2026-12-27)。R との比較の分は残り 169 種類。`loess` は区切り方を直したので見直す。
 3. **後回しにした、直す余地のあるもの** (どれもまれ。`nls` のほかは台帳の note にもある):
@@ -55,7 +55,7 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
    - `metabias` の Thompson 法と `metareg`: τ² の変化が 1e-5 を下回ると止まる (`metagen` などは最大まで進む)。R は当てはめの `control` を引き継ぐので、細かい条件の当てはめでは R のほうが正確。差はふつう 1e-4 以下、小さな単位の効果では大きい。
    - `nls`: R が反復を増やすと解ける例で、rStats.js は singular gradient のエラー (nls#200005160)。
 
-版の番号は 1.51.0 に上げ、`demo/app.js` に `r-code` を足した (`areaUrls` だけでなく、`modules` を受け取る並びなども。`test/browser/demo.mjs` の一覧も)。main に載せると、npm の承認までデモは 1.50.0 を読む。入口は 20。CHANGELOG の日付は 2026-12-27 なので、公開が翌日になれば直す。
+入口を足すときは、`demo/app.js` の `areaUrls` だけでなく、`modules` を受け取る並び、`mergeLib`、`importLine` と、`test/browser/demo.mjs` の一覧も直す (並びがずれると乱数の例が合わなくなる)。
 
 ### 差分ファジングの常時運転 (nucbox)
 
@@ -153,7 +153,7 @@ survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227
 - 日本語版 API: `node scripts/api-ja-extract.mjs` で古くなった訳を見つけ、docs/ja/api/TRANSLATING.md に沿って訳す。
 - 対応表: `node scripts/r-index.mjs > docs/r-functions.md`、`--ja` は docs/ja/r-functions.json の説明が要る。
 
-### 公開の手順 (1.50.0 で使った形)
+### 公開の手順 (1.51.0 で使った形)
 1. 版を上げる: `npm version X.Y.Z --no-git-tag-version`、demo/app.js の `VERSION` と `PREVIOUS` (一つ前の版)、README (英日) の
    Status と CDN、docs/api-reference.md・plotting.md (英日) の CDN、CHANGELOG の見出しの日付、ROADMAP の現状。
 2. `npm run build` → `node scripts/size-tables.mjs` (大きさの表)。検査: api-ja-extract (stale 0)、differences check、
@@ -166,7 +166,7 @@ survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227
 4. 軽量タグ `git tag vX.Y.Z <sha>` → main に入ったのを `git ls-remote origin refs/heads/main` で確かめてから `git push origin refs/tags/vX.Y.Z`。
    release.yml が npm の承認待ちに入れる (ログの "staged with id")。
 5. ユーザーが `npm stage approve <id>` (Mac の対話端末で。直後は E409 のことがあるので数分待つ)。
-6. 公開後の確認: レジストリの latest (`curl -s https://registry.npmjs.org/@numero-uno-jpn/rstats`)、**jsDelivr は入口のファイル (1.51.0 から 20) と、
+6. 公開後の確認: レジストリの latest (`curl -s https://registry.npmjs.org/@numero-uno-jpn/rstats`)、**jsDelivr は入口のファイル (1.51.0 から 19。`package.json` は数えない) と、
    それが参照する chunk をすべて `curl -m 15` で取る** (1.42.0 で chunk 4 個が応答なしで止まり、デモが「読み込んでいます…」の
    まま止まった。直し方は `https://purge.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/dist/chunks/<名前>.js`)、Pages の API (英日)、
    公開中のデモ (playwright の Chromium で、版・エラー 0・新しい例の pass)。デモの読み込みにタイムアウトは入れない (ユーザーの
