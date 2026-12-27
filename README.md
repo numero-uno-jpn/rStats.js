@@ -354,7 +354,7 @@ removed. Approximate sizes after minification and gzip:
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 33.2 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 649.9 KB |
+| everything in the main entry point (`dist/rstats.js`) | 650.0 KB |
 | everything in `/emmeans` | 178.2 KB |
 
 (`npm run size` measures these.)

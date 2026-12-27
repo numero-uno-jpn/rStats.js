@@ -169,9 +169,9 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `qbeta` | 112.1 KB | 48.5 KB |
 | `pt`、`qt` | 103.7 KB | 45.2 KB |
 | `glm`、`glmSummary` / `glm` とすべてのメソッド | 157.6 / 204.2 KB | 60.2 / 79.4 KB |
-| メインの入口のすべて | 1793.1 KB | 649.9 KB |
+| メインの入口のすべて | 1793.2 KB | 650.0 KB |
 | `@numero-uno-jpn/rstats/distributions` (全体) | 324.0 KB | 120.8 KB |
-| `@numero-uno-jpn/rstats/tests` (全体) | 1526.7 KB | 563.8 KB |
+| `@numero-uno-jpn/rstats/tests` (全体) | 1526.8 KB | 563.8 KB |
 | `@numero-uno-jpn/rstats/linalg` (全体) | 92.3 KB | 32.3 KB |
 | `@numero-uno-jpn/rstats/descriptive` (全体) | 300.0 KB | 118.2 KB |
 | `@numero-uno-jpn/rstats/numerics` (全体) | 124.3 KB | 47.9 KB |

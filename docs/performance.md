@@ -175,9 +175,9 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `qbeta` | 112.1 KB | 48.5 KB |
 | `pt`, `qt` | 103.7 KB | 45.2 KB |
 | `glm`, `glmSummary` / `glm` with all its methods | 157.6 / 204.2 KB | 60.2 / 79.4 KB |
-| everything in the main entry point | 1793.1 KB | 649.9 KB |
+| everything in the main entry point | 1793.2 KB | 650.0 KB |
 | `@numero-uno-jpn/rstats/distributions` (all of it) | 324.0 KB | 120.8 KB |
-| `@numero-uno-jpn/rstats/tests` (all of it) | 1526.7 KB | 563.8 KB |
+| `@numero-uno-jpn/rstats/tests` (all of it) | 1526.8 KB | 563.8 KB |
 | `@numero-uno-jpn/rstats/linalg` (all of it) | 92.3 KB | 32.3 KB |
 | `@numero-uno-jpn/rstats/descriptive` (all of it) | 300.0 KB | 118.2 KB |
 | `@numero-uno-jpn/rstats/numerics` (all of it) | 124.3 KB | 47.9 KB |

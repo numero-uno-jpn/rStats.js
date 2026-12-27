@@ -349,7 +349,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 33.2 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 19.9 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 8.0 / 81.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 649.9 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 650.0 KB |
 | `/emmeans` のすべて | 178.2 KB |
 
 (`npm run size` で測れます。)
