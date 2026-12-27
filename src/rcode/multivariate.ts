@@ -6,11 +6,11 @@
 // cacoord), cluster (silhouette), e1071 (naiveBayes), Ckmeans.1d.dp and classInt.
 
 import { groupCode } from "./data.js";
-import { modelFrameCode, newDataCode } from "./frame.js";
+import { FRAME_ARGUMENTS, modelFrameCode, newDataCode } from "./frame.js";
 import { callOf, isObject, naActionOption, optionsOf } from "./options.js";
 import { flag, kindCode, num, oneOf, simple, type Argument, type SimpleOption, type SimpleSpec } from "./simple.js";
 import { matrixCode } from "./tables.js";
-import { isRef, isVector, rArg, rCall, rName, ref, rVector } from "./text.js";
+import { isRef, isVector, NotWritable, rArg, rCall, rName, ref, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -58,14 +58,15 @@ const naiveBayesColumns = (data: unknown, levels: unknown): unknown => {
   // (a character column is a factor of its values: e1071 smooths it otherwise)
   if (!isObject(data)) return levels;
   const strings = Object.entries(data).filter(([, c]) => isVector(c) && !isRef(c) && Array.prototype.some.call(c, (v) => typeof v === "string" && v !== ""));
-  const own = Object.fromEntries(strings.map(([name, c]) => [name, [...new Set(Array.from(c as ArrayLike<unknown>).filter((v): v is string => typeof v === "string" && v !== ""))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))]));
+  const own = Object.fromEntries(strings.map(([name, c]) => [name, [...new Set(Array.from(c as ArrayLike<unknown>).filter((v): v is string => typeof v === "string"))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))]));
   return { ...own, ...(isObject(levels) ? levels : {}) };
 };
 const factorsOf = (data: Options, levels: Options): string =>
-  rCall("data.frame", Object.entries(data).map(([name, c]) => {
+  rCall("data.frame", [...Object.entries(data).map(([name, c]) => {
+    if (FRAME_ARGUMENTS.has(name)) throw new NotWritable(`a column named '${name}' cannot be written in data.frame()`);
     const text = isRef(c) ? c.text : rVector(c as ArrayLike<unknown>);
     return rArg(rName(name), levels[name] === undefined ? text : rCall("factor", [text, rArg("levels", rVector(levels[name]))]));
-  }));
+  }), ...(Object.keys(data).some((name) => rName(name) !== name) ? ["check.names = FALSE"] : [])]);
 
 const naiveBayes: Entry = {
   arity: 3,
@@ -177,6 +178,7 @@ const mjca: Entry = {
       const active = Array.from({ length: last }, (_, i) => i + 1).filter((i) => !(typeof supcol === "number" ? [supcol] : Array.from(supcol as ArrayLike<number>)).includes(i));
       if (Array.prototype.some.call(typeof supcol === "number" ? [supcol] : supcol, (i: number) => i < Math.max(...active))) return draft.refuse("different-in-r", "the ca package reads the wrong counts for a supplementary variable before an active one.", { option: "supcol", difference: "D1529" });
     } else if (supcol !== undefined) draft.note("different-in-r", "the ca package reads the wrong counts for a supplementary variable before an active one.", { option: "supcol", difference: "D1529" });
+    if (supcol !== undefined && lambda !== "Burt") draft.note("different-in-r", "the ca package can stop with an internal error (\"non-conformable arguments\") on a table of few rows; with lambda \"Burt\" it does not.", { option: "supcol", difference: "D1215" });
     draft.note("different-in-r", "the distances and inertias of the rows are other quantities in the ca package.", { difference: "D1616" });
     draft.note("different-in-r", "the ca package keeps rows with missing values, and numerically zero dimensions; it stops for some small tables.", { difference: "D1214" });
     let data: string | undefined;
@@ -184,8 +186,13 @@ const mjca: Entry = {
       data = x.text;
       draft.note("factor-column", "every column must be a factor in R.");
     } else if (isTable(x) && isVector(x.cols) && isVector(x.values)) {
-      const columns = Array.from(x.cols as ArrayLike<string>, (name, j) => rArg(rName(name), rVector(Array.from(x.values as ArrayLike<ArrayLike<unknown>>, (row) => row[j]))));
-      data = rCall("data.frame", [...columns, "stringsAsFactors = TRUE"]);
+      // (every column a factor, its levels in the order of rStats.js)
+      const factor = (column: unknown[]): string => rCall("factor", [rVector(column), rArg("levels", rVector([...new Set(column.filter((v) => v !== null && v !== undefined).map(String))].sort()))]);
+      const names = Array.from(x.cols as ArrayLike<string>);
+      const reserved = names.find((name) => FRAME_ARGUMENTS.has(name));
+      if (reserved !== undefined) return draft.refuse("value", `a column named '${reserved}' cannot be written in data.frame()`);
+      const columns = names.map((name, j) => rArg(rName(name), factor(Array.from(x.values as ArrayLike<ArrayLike<unknown>>, (row) => row[j]))));
+      data = rCall("data.frame", [...columns, ...(names.some((name) => rName(name) !== name) ? ["check.names = FALSE"] : [])]);
     } else return draft.refuse("form", "the data must be { rows, cols, values } or an R expression");
     draft.packages.add("ca");
     const table: Record<string, Argument> = {

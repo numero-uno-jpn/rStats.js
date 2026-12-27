@@ -9,7 +9,7 @@ import { blocksFrameCode, groupCode, LEVEL_ORDER, sampleCode, testFrameCode } fr
 import { alternativeOption, P_ADJUST, pAdjustOption } from "./means.js";
 import { booleanOption, callOf, chosen, isObject, naActionOption, numberOption, optionsOf } from "./options.js";
 import { matrixCode } from "./tables.js";
-import { isRef, isVector, rArg, rCall, rName, rScalar, rString } from "./text.js";
+import { isRef, isVector, operand, rArg, rCall, rName, rScalar, rString } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 /** The place of the options where the second argument may be the options: f(x, options) */
@@ -73,7 +73,7 @@ export const brunnerMunzelTestCode: RCodeFunction = {
     draft.packages.add("lawstat");
     return callOf("lawstat::brunner.munzel.test", [
       sampleCode(x, "x", draft), sampleCode(y, "y", draft), alternativeOption(options, draft),
-      level === undefined || level === "" ? level : rArg("alpha", `1 - ${rScalar(options.confLevel)}`),
+      level === undefined || level === "" ? level : rArg("alpha", `1 - ${isRef(options.confLevel) ? operand(options.confLevel.text) : rScalar(options.confLevel)}`),
     ]);
   },
 };

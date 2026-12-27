@@ -610,6 +610,51 @@ describe("rCode without code", () => {
     expect(refused([fit, "A ~ B | C | D"], "emmipData")).toBe("formula");
   });
 
+  it("checks every string that goes into the code as a formula", () => {
+    const m = [[1, 2, 3], [2, 1, 4], [3, 3, 1], [4, 2, 2]], fit = ref("fit"), d = ref("d");
+    const cases: [string, unknown[]][] = [
+      ["mauchlyTest", [m, { M: '~ 1); system("id"); (1' }]], ["mauchlyTest", [m, { X: '~ 1); system("id"); (1' }]],
+      ["btm", [d, { outcome: "o", player1: "a", player2: "b", formula: '~ ..); system("id"); (1' }]],
+      ["loglm", ['~ a); system("id"); (1', d]], ["loglm", ["~ a), print(1", d]],
+      ["clmNominalTest", [fit, { scope: ['x)); system("id")'] }]], ["clmScaleTest", [fit, { scope: ["x y"] }]],
+      ["nls", ["y ~ a*x), print(1", d, { start: { a: 1 } }]], ["nls", ["y ~ a*x, subset = x > 2", d, { start: { a: 1 } }]], ["getInitial", ["y ~ x), print(1", d]],
+      ["simulateLmer", [fit, { reForm: "~ (1|g)) + q(" }]], ["clm", ["y ~ x", d, { scale: "~ x), print(1" }]],
+    ];
+    for (const [name, args] of cases) expect(rCode(name, args).unsupported[0]?.code, `${name} ${JSON.stringify(args.at(-1))}`).toBe("formula");
+  });
+
+  it("keeps an R expression together inside a larger one", () => {
+    const rest = ref("1 - alpha"), x = [1.2, 2.3, 3.1, 4.8], y = [2.2, 3.9, 3.3, 4.1];
+    expect(rCode("brunnerMunzelTest", [x, y, { confLevel: rest }]).call).toMatch(/alpha = 1 - \(1 - alpha\)\)$/);
+    expect(rCode("mcreg", [x, y, { confLevel: rest }]).call).toContain("alpha = 1 - (1 - alpha)");
+    expect(rCode("parcsine", [ref("x"), { a: ref("m - s"), b: ref("m + s") }]).call).toBe("pbeta((x - (m - s)) / ((m + s) - (m - s)), 0.5, 0.5)");
+    expect(rCode("grad", [ref("function(x, r = 2) sum(x^r)"), [1, 2], { eps: 1e-4 }]).call).toBe("numDeriv::grad(function(x, r = 2) sum(x^r), c(1, 2), method.args = list(eps = 0.0001))");
+    expect(rCode("predictRmaMv", [ref("update(fit)"), { robust: ref("rob"), level: 90 }]).call).toBe("predict(rob, level = 90)");
+  });
+
+  it("an abbreviated choice is the choice in full, also for what is refused with it", () => {
+    expect(refused([0.5, 0.6, 0.1, { type: "equa", power: 0.8, r: 2 }], "epiSsequb")).toBe("different-in-r r");
+    expect(refused([ref("r"), "best", { bestPolicy: "om" }], "ciCoords")).toBe("different-in-r bestPolicy");
+    expect(refused([[1, 2, 3], [2, 3, 4], { ses: "logo" }], "wilcoxTOST")).toBe("different-in-r ses");
+    expect(rCode("rank", [[1, 2, 2], { tiesMethod: "r" }]).notes.map((n) => n.code)).toEqual(["random"]);
+  });
+
+  it("labels: an empty string is one of them, but not among numbers; the order is that of rStats.js", () => {
+    expect(rCode("kruskalTest", [[1, 2, 3], ["a", "", "B"]]).call).toBe('kruskal.test(c(1, 2, 3), factor(c("a", "", "B"), levels = c("", "B", "a")))');
+    expect(rCode("kruskalTest", [[1, 2, 3], [2, "", 1]]).call).toBe("kruskal.test(c(1, 2, 3), factor(c(2, NA, 1)))");
+    expect(rCode("naOmit", [{ a: [1, "", null], b: ["x", "", "z"] }]).call).toBe('na.omit(data.frame(a = c(1, NA, NA), b = c("x", NA, "z")))');
+    const net = (t: string[]) => rCode("netmeta", [[1, 2, 1.5], [1, 1, 1], [t[0], t[1], t[0]], [t[1], t[2], t[2]], ["s1", "s2", "s3"]]).notes.map((n) => n.code);
+    expect(net(["a", "b", "c"])).not.toContain("level-order");
+    expect(net(["a", "B", "c"])).toContain("level-order");
+  });
+
+  it("always says why there is no code", () => {
+    for (const [name, args] of [["anova", []], ["getInitial", ["y ~ SSlogis(x, a, b, c)"]], ["sample", [new Float64Array([5])]], ["merge", [{ id: [1], "row.names": [2] }, { id: [1] }]], ["survreg", ["Surv(t, s) ~ 1", ref("d"), { dist: "t", df: 4, parms: 4 }]]] as const) {
+      const { call, unsupported } = rCode(name, [...args]);
+      expect([call, unsupported.length], name).toEqual([null, 1]);
+    }
+  });
+
   it("says why, for the functions of 1.51.1", () => {
     const fit = ref("fit"), x = [1.2, 2.3, 3.1, 4.8], y = [2.2, 3.9, 3.3, 4.1];
     // R has nothing equivalent

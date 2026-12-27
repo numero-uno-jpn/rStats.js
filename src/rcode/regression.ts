@@ -6,13 +6,16 @@
 // se.contrast, dummy.coef, replications, simulate), stats4, MASS, nnet, ordinal, betareg, quantreg, AER, geepack,
 // glmnet, BradleyTerry2 and qvcalc.
 
+import { isName } from "../models/formulaExpr.js";
+import { compareCodePoints } from "../models/modelFrame.js";
+import { parseNlsFormula } from "../models/nlsFormula.js";
 import { columnsCode, groupCode, sampleCode } from "./data.js";
-import { eventCode, modelFrameCode, newDataCode, type FrameOptions } from "./frame.js";
+import { eventCode, formulaOption, modelFrameCode, newDataCode, type FrameOptions } from "./frame.js";
 import { CONTRASTS, familyCode } from "./glm.js";
 import { callOf, contrastsOption, isObject, naActionOption, optionsOf, rowValuesCode } from "./options.js";
 import { flag, kindCode, num, oneOf, simple, type Argument, type SimpleOption, type SimpleSpec } from "./simple.js";
 import { covariates } from "./survival.js";
-import { formulaText, isRef, isVector, rArg, rCall, rName, rScalar, rVector } from "./text.js";
+import { formulaText, isRef, isVector, operand, rArg, rCall, rName, rScalar, ref, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -133,7 +136,7 @@ const clm = fit({
     // (no tighter criterion: with one, R's nominal_test() leaves its rows empty)
     const settings = written({ maxIter: num("maxIter") }, { maxIter }, draft);
     for (const [option, f] of Object.entries({ scale, nominal })) if (f !== undefined && !isRef(f) && (typeof f !== "string" || !/^\s*~/.test(f))) return draft.refuse("value", `'${option}' must be a one-sided formula`, { option });
-    return [...Object.entries({ scale, nominal }).filter(([, f]) => f !== undefined).map(([k, f]) => rArg(k, isRef(f) ? f.text : (f as string).trim())), settings.length === 0 ? "" : settings.includes(undefined) ? undefined : rArg("control", rCall("ordinal::clm.control", settings as string[]))];
+    return [...Object.entries({ scale, nominal }).filter(([, f]) => f !== undefined).map(([k, f]) => (isRef(f) ? rArg(k, f.text) : ((c) => c && rArg(k, c))(formulaOption(f as string, k, false, draft)))), settings.length === 0 ? "" : settings.includes(undefined) ? undefined : rArg("control", rCall("ordinal::clm.control", settings as string[]))];
   },
 });
 
@@ -157,7 +160,20 @@ const clmAnova: Entry = {
   },
 };
 
-const scopeCode: Argument = { kind: "names", name: "scope", code: (c, v) => (isRef(v) ? c : `~ ${(typeof v === "string" ? [v] : Array.from(v as ArrayLike<string>)).join(" + ")}`) };
+/** clmNominalTest and clmScaleTest: the terms to add as a formula */
+const scoped = (r: string): Entry => {
+  const entry = ofFit(r, "ordinal", { scope: { kind: "fit", name: "scope" } });
+  return {
+    ...entry,
+    write([given, options, ...more], draft) {
+      if (!isObject(options) || options.scope === undefined || isRef(options.scope)) return entry.write([given, options, ...more], draft);
+      const terms = isVector(options.scope) ? Array.from(options.scope) : [options.scope];
+      if (terms.length === 0 || !terms.every((t) => typeof t === "string")) return draft.refuse("value", "'scope' must be an array of terms", { option: "scope" });
+      const formula = formulaOption(`~ ${terms.join(" + ")}`, "scope", false, draft);
+      return formula && entry.write([given, { ...options, scope: ref(formula) }, ...more], draft);
+    },
+  };
+};
 const PARM: Argument = { kind: "values" };
 /** [parm, , drop = FALSE] after a table of intervals */
 const rowsOf = (call: string, parm: Code): string => (parm === undefined ? call : `${call}[${parm}, , drop = FALSE]`);
@@ -168,6 +184,17 @@ const nlsParameters = (v: unknown, option: string, start: unknown, draft: Draft)
   const rest = option === "lower" ? -Infinity : Infinity;
   return rCall("c", Object.keys(start).map((k) => rArg(rName(k), rScalar(v[k] ?? rest))));
 };
+/** A formula of nls that rStats.js can read, as R code */
+function nlsFormulaCode(formula: unknown, example: string, draft: Draft): string | undefined {
+  if (typeof formula !== "string") return draft.refuse("formula", `the formula must be a string '${example}'`);
+  try {
+    parseNlsFormula(formula);
+  } catch (e) {
+    return draft.refuse("formula", (e as Error).message);
+  }
+  return formulaText(formula);
+}
+
 const nls: Entry = {
   arity: 3,
   options: keys("start", "algorithm", "weights", "lower", "upper", "control", ...["maxiter", "tol", "minFactor", "warnOnly", "scaleOffset"].map((k) => `control.${k}`), "naAction"),
@@ -175,14 +202,15 @@ const nls: Entry = {
     const options = optionsOf(given, draft);
     if (options === undefined) return undefined;
     const { start, weights, control, naAction } = options;
-    if (typeof formula !== "string" || !/^[^;#"'`{}\\]*~[^;#"'`{}\\~]*$/.test(formula)) return draft.refuse("formula", "the formula must be a string 'response ~ expression'");
+    const model = nlsFormulaCode(formula, "response ~ expression", draft);
+    if (model === undefined) return undefined;
     if (control !== undefined && !isObject(control)) return draft.refuse("value", "'control' must be an object", { option: "control" });
     const frame = isRef(data) ? data.text : isObject(data) ? columnsCode(data, Object.keys(data), draft) : draft.refuse("form", "the data must be an object of columns or an R expression (ref)");
     // (a self-starting model starts at its solution, where R finds no smaller step to 1e-8 and stops)
     const settings = written({ maxiter: num("maxiter"), tol: num("tol"), minFactor: num("minFactor"), warnOnly: flag("warnOnly"), scaleOffset: num("scaleOffset") }, { tol: start === undefined ? 1e-7 : 1e-8, ...control }, draft, "control.");
     draft.note("different-in-r", "on data the model fits exactly R's criterion cannot be met: it stops, unless 'scaleOffset' is positive.", { difference: "D0983" });
     return frame && callOf("nls", [
-      formula.trim(), rArg("data", frame), start === undefined ? "" : ((c) => c && rArg("start", c))(kindCode(start, "scalars", "start", draft, "start")),
+      model, rArg("data", frame), start === undefined ? "" : ((c) => c && rArg("start", c))(kindCode(start, "scalars", "start", draft, "start")),
       ...written({ algorithm: oneOf("algorithm", "default", "plinear", "port") }, options, draft), weights === undefined ? "" : rArg("weights", rowValuesCode(weights)),
       ...(["lower", "upper"] as const).map((k) => (options[k] === undefined ? "" : ((c) => c && rArg(k, c))(nlsParameters(options[k], k, start, draft)))),
       settings.includes(undefined) ? undefined : rArg("control", rCall("nls.control", settings as string[])), naActionOption(naAction, draft),
@@ -200,7 +228,7 @@ const nlsConfint: Entry = {
     const { method = "profile", level: width, parm } = options;
     const rows = parm === undefined ? undefined : kindCode(parm, "names", "parm", draft, "parm");
     if (method === "wald") {
-      const q = width === undefined ? "0.975" : `1 - (1 - ${kindCode(width, "number", "level", draft, "level")}) / 2`;
+      const q = width === undefined ? "0.975" : `1 - (1 - ${isRef(width) ? operand(width.text) : kindCode(width, "number", "level", draft, "level")}) / 2`;
       return draft.unsupported.length > 0 ? undefined : rowsOf(`(coef(${name}) + outer(sqrt(diag(vcov(${name}))), c(-1, 1) * qt(${q}, df.residual(${name}))))`, rows);
     }
     if (method !== "profile") return draft.refuse("value", "unknown 'method'", { option: "method" });
@@ -303,7 +331,8 @@ const tobit = fit({
   r: "AER::tobit", contrasts: "refused", levels: false, notes: [{ message: "for a row whose probability underflows R puts -200 for its log-likelihood, and stops at another fit.", difference: "D1300" }],
   options: { left: num("left"), right: num("right"), dist: oneOf("dist", "gaussian", "logistic", "weibull", "exponential", "lognormal", "loglogistic", "extreme", "loggaussian", "rayleigh", "t"), df: num("parms"), parms: num("parms") },
   own: keys("control", "control.maxiter", "control.relTolerance", "control.tolerChol"),
-  more({ control }, draft) {
+  more({ control, df, parms }, draft) {
+    if (df !== undefined && parms !== undefined) return draft.refuse("option", "give 'df' or 'parms', not both", { option: "df" });
     if (control === undefined) return [];
     if (!isObject(control)) return draft.refuse("value", "'control' must be an object", { option: "control" });
     draft.packages.add("survival");
@@ -431,8 +460,10 @@ const loglm: Entry = {
     // (a name can stand for either: a data frame has its frequencies on the left of the formula)
     if ((isRef(data) && oneSided) || (isObject(data) && !isRef(data) && isVector(data.counts))) {
       if (levels !== undefined) return draft.refuse("option", "the levels of a table are its dimnames", { option: "levels" });
+      // (a number stands for a dimension: a name, for the check of the formula)
+      if (formulaOption(formula.replace(/(?<!\^\s*)(?<![A-Za-z0-9._])(\d+)(?![A-Za-z0-9._])/g, ".v$1"), "formula", false, draft) === undefined) return undefined;
       const t = kindCode(data, "contingency", "data", draft);
-      return t && callOf("MASS::loglm", [formula.trim(), rArg("data", t), ...more(t)]);
+      return t && callOf("MASS::loglm", [formulaText(formula), rArg("data", t), ...more(t)]);
     }
     if (start !== undefined) return draft.refuse("option", "'start' goes with a table", { option: "start" });
     draft.note("level-order", "R uses the levels of the factors in their order, rStats.js sorts them unless 'levels' is given.", { difference: "D0773" });
@@ -544,12 +575,14 @@ const btm: Entry = {
     if (listed !== undefined) players = kindCode(listed, "vector", "levels", draft, "levels") ?? "";
     else if (isObject(contests) && !isRef(contests) && [player1, player2].every((k) => isVector(contests[k as string]))) {
       const all = [player1, player2].flatMap((k) => Array.from(contests[k as string] as ArrayLike<string | number>));
-      players = rVector([...new Set(all)].sort((a, b) => (typeof a === "number" && typeof b === "number" ? a - b : String(a) < String(b) ? -1 : 1)));
+      players = rVector([...new Set(all)].sort((a, b) => compareCodePoints(String(a), String(b))));
     } else {
       players = `sort(unique(c(as.character(d$${rName(player1 as string)}), as.character(d$${rName(player2 as string)}))))`;
       draft.note("level-order", "R sorts the players by its locale, rStats.js by code point: give 'levels'.", { option: "levels", difference: "D0450" });
     }
-    if (formula !== undefined && (typeof formula !== "string" || !/^\s*~/.test(formula))) return draft.refuse("formula", "the formula must be a string without a response", { option: "formula" });
+    const terms = typeof formula === "string" && /^\s*~/.test(formula) ? formula.trim().slice(1).split("+").map((t) => t.trim()) : undefined;
+    const known = (t: string): boolean => t === ".." || /^\(\s*1\s*\|\s*\.\.\s*\)$/.test(t) || isName(t.replace(/\[\s*\.\.\s*\]$/, ""));
+    if (formula !== undefined && terms?.every(known) !== true) return draft.refuse("formula", "the formula must have terms of btm only, without a response: \"~ x[..] + (1 | ..)\"", { option: "formula" });
     draft.packages.add("BradleyTerry2");
     const side = (column: string, i: number): string => {
       const f = rCall("factor", [`d$${rName(column)}`, "levels = players"]);
@@ -558,7 +591,7 @@ const btm: Entry = {
     const more = predictors === undefined ? undefined : isRef(predictors) ? predictors.text : isObject(predictors) ? columnsCode(predictors, Object.keys(predictors), draft) : undefined;
     const response = pair.length === 2 ? rCall("cbind", pair.map((c) => `d$${rName(c as string)}`)) : `d$${rName(pair[0] as string)}`;
     const call = callOf("BradleyTerry2::BTm", [
-      response, side(player1 as string, 0), side(player2 as string, 1), formula === undefined ? "" : (formula as string).trim(), refcat === undefined ? "" : ((c) => c && rArg("refcat", c))(kindCode(refcat, "scalar", "refcat", draft, "refcat")),
+      response, side(player1 as string, 0), side(player2 as string, 1), terms === undefined ? "" : `~ ${terms.join(" + ")}`, refcat === undefined ? "" : ((c) => c && rArg("refcat", c))(kindCode(refcat, "scalar", "refcat", draft, "refcat")),
       link === undefined ? "" : ((c) => c && rArg("family", rCall("binomial", [c])))(kindCode(link, ["logit", "probit", "cauchit"], "link", draft, "link")), more === undefined ? "" : rArg("data", rCall("list", [rArg("predictors", more)])),
     ]);
     return call && `local({ d <- ${data}; players <- ${players}; ${call} })`;
@@ -625,8 +658,8 @@ export const REGRESSION: Record<string, Entry> = {
     },
   },
   clmConvergence: ofFit("ordinal::convergence", "ordinal"),
-  clmNominalTest: ofFit("ordinal::nominal_test", "ordinal", { scope: scopeCode }),
-  clmScaleTest: ofFit("ordinal::scale_test", "ordinal", { scope: scopeCode }),
+  clmNominalTest: scoped("ordinal::nominal_test"),
+  clmScaleTest: scoped("ordinal::scale_test"),
   clmPredict: predictOf("ordinal", { type: type("prob", "class", "cum.prob", "linear.predictor"), seFit: flag("se.fit"), interval: flag("interval"), level }),
   clmSlice: ofFit("ordinal::slice", "ordinal", { parm: { kind: "values", name: "parm" }, lambda: num("lambda"), grid: num("grid"), quadApprox: flag("quad.approx") }),
   clmSummary: ofFit("summary", "ordinal"),
@@ -670,10 +703,11 @@ export const REGRESSION: Record<string, Entry> = {
     options: {},
     data: [1],
     write([formula, data], draft) {
-      if (typeof formula !== "string" || !/^[^;#"'`{}\\]*~[^;#"'`{}\\~]*$/.test(formula)) return draft.refuse("formula", "the formula must be a string 'response ~ SSlogis(...)'");
-      const frame = isRef(data) ? data.text : isObject(data) ? columnsCode(data, Object.keys(data), draft) : undefined;
+      const model = nlsFormulaCode(formula, "response ~ SSlogis(...)", draft);
+      if (model === undefined) return undefined;
+      const frame = isRef(data) ? data.text : isObject(data) ? columnsCode(data, Object.keys(data), draft) : draft.refuse("form", "the data must be an object of columns or an R expression (ref)");
       draft.note("different-in-r", "R's starting values agree with the least-squares fit to about 7 digits, and are others where x has ties (SSlogis) or for SSfol.", { difference: "D0919" });
-      return frame && rCall("getInitial", [formula.trim(), rArg("data", frame)]);
+      return frame && rCall("getInitial", [model, rArg("data", frame)]);
     },
   },
   SSasymp: selfStart("SSasymp", 4),
@@ -742,7 +776,7 @@ export const REGRESSION: Record<string, Entry> = {
       const which = kindCode(options.type ?? "robust", ["robust", "naive"], "type", draft, "type");
       draft.packages.add("geepack");
       draft.setup.push("library(geepack)");
-      return which && (which === '"naive"' ? `${c}$geese$vbeta.naiv` : rCall("vcov", [c]));
+      return which && (which === '"naive"' ? `${operand(c)}$geese$vbeta.naiv` : rCall("vcov", [c]));
     },
   },
   glmnet: glmnet("glmnet::glmnet", {}),

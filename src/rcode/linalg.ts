@@ -95,12 +95,7 @@ const TIES: Argument = { kind: ["mean", "min", "max", "ordered"], name: "ties", 
 const derivative = (r: string): Entry => simple({
   r, args: [fn, "sample"],
   options: { method: oneOf("method", "Richardson", "simple"), eps: num("eps"), d: num("d"), zeroTol: num("zero.tol"), r: num("r") },
-  wrap(call, options) {
-    const inner = ["eps", "d", "zeroTol", "r"].some((k) => options[k] !== undefined);
-    if (!inner) return call;
-    const at = call.search(/, (eps|d|zero\.tol|r) = /);
-    return `${call.slice(0, at)}, ${rArg("method.args", `list(${call.slice(at + 2)}`)})`;
-  },
+  group: { name: "method.args", keys: ["eps", "d", "zeroTol", "r"] },
 });
 const random: NonNullable<SimpleSpec["check"]> = (_args, { method }, draft) => {
   if (method === "CG") return draft.refuse("different-in-r", "R's conjugate gradients take the midpoint of each accepted step, whatever the function: another path.", { option: "method", difference: "D0106" }) !== undefined;
@@ -165,12 +160,7 @@ export const NUMERICS: Record<string, Entry> = {
     options: { gr: { kind: "function", name: "gr" }, method: METHODS, lower: numbers("lower"), upper: numbers("upper"), hessian: flag("hessian"), control: { name: "control", nested: CONTROL } as SimpleOption },
   }),
   optimHess: simple({
-    r: "optimHess", args: ["sample", fn, { kind: "function", optional: true, name: "gr" }], options: CONTROL,
-    wrap(call, options) {
-      const first = Object.entries(CONTROL).filter(([k]) => options[k] !== undefined).map(([, a]) => call.indexOf(`, ${a.name} = `));
-      const at = first.length === 0 ? -1 : Math.min(...first);
-      return at < 0 ? call : `${call.slice(0, at)}, ${rArg("control", `list(${call.slice(at + 2)}`)})`;
-    },
+    r: "optimHess", args: ["sample", fn, { kind: "function", optional: true, name: "gr" }], options: CONTROL, group: { name: "control", keys: Object.keys(CONTROL) },
   }),
   optimize: base("optimize", [fn, { kind: "number", name: "lower" }, { kind: "number", name: "upper" }], { maximum: flag("maximum"), tol: num("tol") }),
   polyroot: base("polyroot", ["sample"]),

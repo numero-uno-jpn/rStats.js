@@ -311,6 +311,7 @@ const tmergeCode: Entry = {
       const parts = [column(o.time, "ops"), column(o.value, "ops"), o.init === undefined ? "" : rScalar(o.init)];
       return parts.includes(undefined) ? undefined : rArg(rName(name), rCall(o.type as string, (parts as string[]).filter((p) => p !== "")));
     });
+    if (tstartname !== undefined || tstopname !== undefined) draft.note("different-in-r", "R stops where the first data set is a result of tmerge already: give the names in the first call.", { option: tstartname === undefined ? "tstopname" : "tstartname" });
     const names = Object.entries({ idname, tstartname, tstopname }).filter(([, v]) => v !== undefined).map(([key, v]) => rArg(key, rScalar(v)));
     const settings = [...names, numberOption(options, "delay", "delay", draft), naRm === undefined ? "" : rArg("na.rm", rScalar(naRm)), numberOption(options, "tdcstart", "tdcstart", draft)];
     if (settings.includes(undefined)) return undefined;

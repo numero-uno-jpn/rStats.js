@@ -47,3 +47,11 @@ R: forecast 9.1.0, without a time limit. The code of `ets` was not changed.
 | `ets#400004713`, `ets#400006036` (alpha exactly 0.5) | No fault: all the values are the same, so nothing determines alpha. |
 
 A start (or a scan) at a large alpha would reach the first one. It needs a run over random series, for the gain and the time.
+
+## The order of labels and the locale of R (found by the independent review, 2026-12-28)
+
+`LC_ALL=C.UTF-8`, which scripts/oracle.sh sets, does not give R the order of code points: `sort(c("a", "B"))` is `a B`
+there, as with en_US.UTF-8, and `B a` only with `LC_ALL=C` (`locale.R`). The code of the cases, their labels changed to a
+mixture of upper and lower case, was run under C and en_US.UTF-8 and the results compared (641 calls): netmeta and what
+follows it, `pivotWider` with `namesSort` and the simulations from mixed models changed, and have a note now. The rest
+is the same but for the last digits of the searches of `clmm` and `coxme`.

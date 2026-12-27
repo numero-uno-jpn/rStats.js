@@ -12,7 +12,7 @@ import { familyCode } from "./glm.js";
 import { callOf, isObject, naActionOption, optionsOf, rowValuesCode } from "./options.js";
 import { flag, kindCode, none, num, oneOf, simple, type Argument, type SimpleSpec } from "./simple.js";
 import { arrays, covariates, statusCode, survivalPackage } from "./survival.js";
-import { isRef, isVector, rArg, rCall, ref } from "./text.js";
+import { isRef, isVector, operand, rArg, rCall, ref } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -46,6 +46,7 @@ const survreg: Entry = {
     const options = optionsOf(args[formula ? 2 : 3], draft);
     if (options === undefined) return undefined;
     const { type, levels, time2, weights, offset, strata, control, cluster, intercept, confLevel, naAction, contrasts } = options;
+    if (options.df !== undefined && options.parms !== undefined) return draft.refuse("option", "give 'df' or 'parms', not both", { option: "df" });
     if (contrasts !== undefined) return draft.refuse("option", "survreg has no argument for contrasts: set them on the factor in R, contrasts(data$g) <- contr.sum(3)", { option: "contrasts" });
     if (control !== undefined && !isObject(control)) return draft.refuse("value", "'control' must be an object", { option: "control" });
     survivalPackage(draft);
@@ -340,7 +341,7 @@ export const SURVIVAL_MORE: Record<string, Entry> = {
   tmergeCounts: { arity: 1, options: {}, write: ([x], draft) => { const c = kindCode(x, "fit", "x", draft); if (c !== undefined) survivalPackage(draft); return c && `attr(${c}, "tcount")`; } },
   svyglm,
   modelMatrix,
-  naResid: simple({ r: "naresid", args: [{ kind: "fit", code: (c) => `${c}$na.action` }, "vector"] }),
+  naResid: simple({ r: "naresid", args: [{ kind: "fit", code: (c) => `${operand(c)}$na.action` }, "vector"] }),
   glmCovratio: simple({ r: "covratio", args: ["fit"] }),
   glmDfbetas: simple({ r: "dfbetas", args: ["fit"] }),
   glmDffits: simple({ r: "dffits", args: ["fit"] }),

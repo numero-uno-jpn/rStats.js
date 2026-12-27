@@ -333,19 +333,23 @@ cases[["caSummary-plain"]] <- function() {
   (function(x) c(t(x$scree)))(.value)
 }
 cases[["mjca-plain"]] <- function() {
-  .value <- ca::mjca(data.frame(a = c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), b = c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), c = c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), d = c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), stringsAsFactors = TRUE))
+  .value <- ca::mjca(data.frame(a = factor(c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), levels = c("x", "y")), b = factor(c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), levels = c("u", "v")), c = factor(c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), levels = c("p", "q")), d = factor(c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), levels = c("k", "l"))))
   (function(x) { k <- x$sv > 1e-6; c(x$sv[k], x$colmass, x$coldist, x$colinertia, abs(t(x$colcoord[, which(k)])))})(.value)
 }
+cases[["mjca-mixed-case"]] <- function() {
+  .value <- ca::mjca(data.frame(`q 1` = factor(c("a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By", "a", "By"), levels = c("By", "a")), b = factor(c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), levels = c("u", "v")), c = factor(c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), levels = c("p", "q")), d = factor(c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), levels = c("k", "l")), check.names = FALSE))
+  (function(x) c(x$sv, x$colmass))(.value)
+}
 cases[["mjca-burt"]] <- function() {
-  .value <- ca::mjca(data.frame(a = c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), b = c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), c = c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), d = c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), stringsAsFactors = TRUE), lambda = "Burt", nd = 2, reti = TRUE, ps = "/")
+  .value <- ca::mjca(data.frame(a = factor(c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), levels = c("x", "y")), b = factor(c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), levels = c("u", "v")), c = factor(c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), levels = c("p", "q")), d = factor(c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), levels = c("k", "l"))), lambda = "Burt", nd = 2, reti = TRUE, ps = "/")
   (function(x) c(x$sv[1:2], x$colmass))(.value)
 }
 cases[["mjca-indicator"]] <- function() {
-  .value <- ca::mjca(data.frame(a = c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), b = c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), c = c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), d = c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), stringsAsFactors = TRUE), lambda = "indicator")
+  .value <- ca::mjca(data.frame(a = factor(c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), levels = c("x", "y")), b = factor(c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), levels = c("u", "v")), c = factor(c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), levels = c("p", "q")), d = factor(c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), levels = c("k", "l"))), lambda = "indicator")
   (function(x) { k <- x$sv > 1e-6; c(x$sv[k], x$colmass, x$coldist, x$colinertia, abs(t(x$colcoord[, which(k)])))})(.value)
 }
 cases[["mjca-supplementary"]] <- function() {
-  .value <- ca::mjca(data.frame(a = c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), b = c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), c = c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), d = c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), stringsAsFactors = TRUE), lambda = "Burt", supcol = 4)
+  .value <- ca::mjca(data.frame(a = factor(c("x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y", "x", "y"), levels = c("x", "y")), b = factor(c("u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v", "u", "v", "v"), levels = c("u", "v")), c = factor(c("p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p", "p", "q", "q", "q", "q", "q", "p", "p", "p", "p"), levels = c("p", "q")), d = factor(c("k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l", "k", "k", "k", "l", "l", "l"), levels = c("k", "l"))), lambda = "Burt", supcol = 4)
   (function(x) x$sv[x$sv > 1e-6])(.value)
 }
 cases[["lda-plain"]] <- function() {
@@ -392,6 +396,10 @@ cases[["naiveBayes-formula"]] <- function() {
 }
 cases[["naiveBayes-written"]] <- function() {
   .value <- e1071::naiveBayes(g ~ m + q, data = data.frame(g = factor(c("a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"), levels = c("c", "b", "a")), q = factor(c("low", "high", "low", "low", "high", "low", "low", "high", "low", "low", "high", "low", "low", "high", "low", "low", "high", "low", "low", "high", "low", "low", "high", "low"), levels = c("low", "mid", "high")), m = c(0, 2.46, 3.52, NA, 0.62, 3.22, 1, 1.82, 2.17, -0.76, 1.92, 3.99, 0.11, 0.57, 2.4, 0.61, 2.43, 2.89, -0.99, 1.08, 3.76, 0.83, 1.18, 2)), laplace = 1)
+  (function(x) c(x$apriori, lapply(unname(x$tables), function(t) t(unname(t[])))))(.value)
+}
+cases[["naiveBayes-blank"]] <- function() {
+  .value <- local({ x <- data.frame(q = factor(c("x", "", "y", "y", "", "x"), levels = c("", "x", "y"))); y <- factor(c("u", "u", "v", "v", "u", "v"), levels = c("u", "v")); e1071::naiveBayes(x, y, laplace = 1) })
   (function(x) c(x$apriori, lapply(unname(x$tables), function(t) t(unname(t[])))))(.value)
 }
 cases[["naiveBayes-columns"]] <- function() {
@@ -475,4 +483,4 @@ cases[["manovaSummary-options"]] <- function() {
   .value <- sapply(c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"), function(test) summary(fit, tol = 1e-8, intercept = TRUE, test = test)$stats, simplify = FALSE)
   (function(x) lapply(unname(x), function(s) c(t(s))))(.value)
 }
-cases_md5 <- "22caf276854b43dcb8f6a396f471f9f3"
+cases_md5 <- "ec967d017e543ee77ee174894e8401d8"

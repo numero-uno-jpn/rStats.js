@@ -12,6 +12,10 @@ cases[["chisqTest-three"]] <- function() {
   .value <- chisq.test(matrix(c(10, 5, 2, 3, 8, 6, 1, 4, 9), nrow = 3, byrow = TRUE))
   (function(x) c(x$statistic, x$parameter, x$p.value))(.value)
 }
+cases[["chisqTest-blank"]] <- function() {
+  .value <- chisq.test(factor(c("a", "", "b", "a", "b", "a", ""), levels = c("", "a", "b")), factor(c("x", "y", "x", "y", "y", "x", "x"), levels = c("x", "y")))
+  (function(x) c(x$statistic, x$parameter, x$p.value))(.value)
+}
 cases[["chisqTest-fit"]] <- function() {
   .value <- chisq.test(c(43, 52, 61, 44))
   (function(x) c(x$statistic, x$parameter, x$p.value))(.value)
@@ -171,4 +175,4 @@ cases[["lblTest-2"]] <- function() {
   .value <- coin::lbl_test(as.table(matrix(c(10, 5, 2, 3, 8, 6, 1, 4, 9), nrow = 3, byrow = TRUE, dimnames = list(Var1 = NULL, Var2 = NULL))), scores = list(Var1 = c(1, 2, 4), Var2 = c(0, 1, 5)))
   (function(x) c(coin::statistic(x), coin::pvalue(x)))(.value)
 }
-cases_md5 <- "e3a5685ac8bab14443bbf9d6a84610f2"
+cases_md5 <- "7e8fe7cae03ef0c954f879f4fa471092"

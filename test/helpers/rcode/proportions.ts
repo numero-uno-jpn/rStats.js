@@ -24,6 +24,8 @@ export const proportionsCases: AreaCase[] = [
   make("chisqTest", "two", [two]),
   make("chisqTest", "no-correction", [two, { correct: false }]),
   make("chisqTest", "three", [three]),
+  // (an empty string among strings is a label of its own)
+  make("chisqTest", "blank", [["a", "", "b", "a", "b", "a", ""], ["x", "y", "x", "y", "y", "x", "x"]]),
   make("chisqTest", "fit", [[43, 52, 61, 44]]),
   make("chisqTest", "fit-p", [[43, 52, 61, 44], { p: [2, 3, 3, 2], rescaleP: true }]),
   make("chisqTest", "factors", [a, b]),

@@ -137,5 +137,8 @@ export function rVector(v: unknown): string {
 export const rCall = (fn: string, args: readonly (string | undefined)[]): string =>
   `${fn}(${args.filter((a) => a !== undefined).join(", ")})`;
 
+/** The code of a value as a part of a larger expression: in parentheses where an operator could take a part of it */
+export const operand = (code: string): string => (/^[\p{L}\p{N}._$]+$/u.test(code.trim()) ? code : `(${code})`);
+
 /** A named argument */
 export const rArg = (name: string, value: string): string => `${name} = ${value}`;

@@ -6,7 +6,7 @@
 import { columnsCode, sampleCode } from "./data.js";
 import { isObject, optionsOf } from "./options.js";
 import { matrixCode } from "./tables.js";
-import { isRef, isVector, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
+import { isRef, isVector, operand, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
 import type { Draft, RCodeFunction, RCodeNoteCode } from "./types.js";
 
 /**
@@ -45,6 +45,8 @@ export interface SimpleSpec {
   /** Any number of further arguments of this kind */
   rest?: Kind;
   options?: Readonly<Record<string, SimpleOption>>;
+  /** Options that go into one list in R: method.args = list(eps = 1e-4) */
+  group?: { name: string; keys: readonly string[] };
   nullable?: readonly string[];
   /** Positions of objects that are data, not options */
   data?: readonly number[];
@@ -136,6 +138,15 @@ function contingencyCode({ counts, dim, names, levels }: Record<string, unknown>
   return rCall("as.table", [rCall("array", [rVector(counts), rArg("dim", rVector(dim)), rArg("dimnames", rCall("list", labels))])]);
 }
 
+/** The options with the abbreviated choices in full: what the checks compare */
+export const inFull = <T extends Record<string, unknown>>(table: Readonly<Record<string, SimpleOption>>, options: T): T =>
+  Object.fromEntries(Object.entries(options).map(([k, v]) => {
+    const o = Object.hasOwn(table, k) ? table[k] : undefined;
+    if (typeof v !== "string" || v === "" || o === undefined || !("kind" in o) || typeof o.kind === "string" || o.kind.includes(v)) return [k, v];
+    const near = o.kind.filter((c) => c.startsWith(v));
+    return [k, near.length === 1 ? near[0] : v];
+  })) as T;
+
 const argumentOf = (a: Kind | Argument): Argument => (typeof a === "object" && "kind" in a ? a : { kind: a as Kind });
 
 /** The entry of a function from its specification; its options come after the arguments */
@@ -160,8 +171,9 @@ export function simple(spec: SimpleSpec): RCodeFunction & { arity: number } {
     ...(hasOptions ? { optionsAt } : {}),
     write(args, draft) {
       const at = hasOptions ? optionsAt(args) : list.length;
-      const given = spec.rest === undefined ? optionsOf(args[at], draft) : {};
-      if (given === undefined) return undefined;
+      const all = spec.rest === undefined ? optionsOf(args[at], draft) : {};
+      if (all === undefined) return undefined;
+      const given = inFull(options, all);
       const out: (string | undefined)[] = [];
       const add = (v: unknown, a: Argument, what: string, option?: string, to = out): void => {
         const code = v === null && option !== undefined ? "NULL" : kindCode(v, a.kind, what, draft, option);
@@ -191,7 +203,9 @@ export function simple(spec: SimpleSpec): RCodeFunction & { arity: number } {
           to.push(inner.includes(undefined) ? undefined : rArg(o.name, rCall("list", inner)));
         }
       };
-      for (const [key, o] of Object.entries(options)) addOption(given[key], o, key, out);
+      const grouped: (string | undefined)[] = [];
+      for (const [key, o] of Object.entries(options)) addOption(given[key], o, key, spec.group?.keys.includes(key) === true ? grouped : out);
+      if (grouped.length > 0) out.push(grouped.includes(undefined) ? undefined : rArg(spec.group!.name, rCall("list", grouped)));
       if (spec.check?.(args, given, draft) === false || out.includes(undefined) || draft.unsupported.length > 0) return undefined;
       const colon = spec.r.indexOf("::");
       if (colon > 0) draft.packages.add(spec.r.slice(0, colon));
@@ -206,7 +220,7 @@ export function simple(spec: SimpleSpec): RCodeFunction & { arity: number } {
 
 /** Options that are true or false, or numbers, under R's names */
 export const flag = (name: string): Argument => ({ kind: "boolean", name });
-export const num = (name: string, code?: (code: string) => string): Argument => ({ kind: "number", name, ...(code === undefined ? {} : { code }) });
+export const num = (name: string, code?: (code: string) => string): Argument => ({ kind: "number", name, ...(code === undefined ? {} : { code: (c, v) => code(isRef(v) ? operand(c) : c) }) });
 export const oneOf = (name: string, ...choices: string[]): Argument => ({ kind: choices, name });
 
 /** A function that always refuses */

@@ -227,3 +227,12 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 - Studio の試作 (コミット 6fd25672): 対応表 `src/services/r-functions.js`、組み立て `src/services/analysis-code.js`。
   そのまま写さない。試作の `glmConfint` は `Wald` を扱うが、rStats.js にその設定はない。照合の基準も「値の 9 割が 1e-3 以内」で緩い。
 - デモの R のコード (`demo/examples.json` の `r`): R と照合済みの書き方の例。
+
+### 独立したレビューで直したもの (2026-12-28)
+
+- **空文字列のラベル**: 文字列のラベルの中では 1 つの群、数の中では欠測 (ライブラリの `naLabels` と同じ)。
+- **水準の順**: 書き出した文字列は、水準をコードポイント順に付けて `factor()` にする。`factor()` にできないもの (netmeta、`pivotWider` の `namesSort`、混合モデルのシミュレーション、`ref`) は `level-order` の注記。R の `C.UTF-8` は並び順では `en_US` と同じなので、確かめるときは `LC_ALL=C` を相手にする。
+- **`ref` の式**: より大きな式に入れるときは括弧で包む (`text.ts` の `operand`)。
+- **選択肢の省略形**: 断る・知らせるの判断の前に、完全な形に直す (`simple.ts` の `inFull`)。
+- **式の文字列**: すべて解析してから書く。解析できないものは `formula` で断る。
+- **コードがないときは必ず理由を返す。**

@@ -7,7 +7,7 @@ import { callOf, isObject, naActionOption, optionsOf } from "./options.js";
 import { flag, kindCode, none, num, oneOf, simple, type Argument, type SimpleOption, type SimpleSpec } from "./simple.js";
 import { sampleCode } from "./data.js";
 import { covariates } from "./survival.js";
-import { isRef, isVector, rArg, rCall, ref, rName, rScalar, rString, rVector } from "./text.js";
+import { isRef, isVector, operand, rArg, rCall, ref, rName, rScalar, rString, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -495,7 +495,7 @@ export const TIMESERIES: Record<string, Entry> = {
   bandwidthKernel: ofKernel((k) => rCall("bandwidth.kernel", [k])),
   dfKernel: ofKernel((k) => rCall("df.kernel", [k])),
   kernelCoefficients: ofKernel((k) => `local({ k <- ${k}; k[-k$m:k$m] })`),
-  kernelValue: ofKernel((k, [, i], draft) => ((c) => c && `${k}[${c}]`)(kindCode(i, "number", "i", draft)), 2),
+  kernelValue: ofKernel((k, [, i], draft) => ((c) => c && `${operand(k)}[${c}]`)(kindCode(i, "number", "i", draft)), 2),
   kernapply: {
     arity: 3, data: [0, 1], options: { circular: "written" }, optionsAt: () => 2,
     write([x, k, given], draft) {

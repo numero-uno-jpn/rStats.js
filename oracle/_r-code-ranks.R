@@ -100,6 +100,10 @@ cases[["kruskalTest-labels"]] <- function() {
   .value <- kruskal.test(c(10.1, 9.8, 11.2, NA, 9.9, 11.5, 12.1, 11.8, 10.9, NA, 12.9, 13.4, 12.2, 13.8, 14.1), factor(c("a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c"), levels = c("a", "b", "c")))
   (function(x) c(x$statistic, x$parameter, x$p.value))(.value)
 }
+cases[["kruskalTest-blank"]] <- function() {
+  .value <- kruskal.test(c(10.1, 9.8, 11.2, NA, 9.9, 11.5, 12.1, 11.8, 10.9, NA, 12.9, 13.4, 12.2, 13.8, 14.1), factor(c("a", "a", "a", "a", "a", "", "", "", "", "", "c", "c", "c", "c", "c"), levels = c("", "a", "c")))
+  (function(x) c(x$statistic, x$parameter, x$p.value))(.value)
+}
 cases[["kruskalTest-ref"]] <- function() {
   data <- data.frame(y = c(10.1, 9.8, 11.2, 10.5, 9.9, 11.5, 12.1, 11.8, 10.9, 12.6, 12.9, 13.4, 12.2, 13.8, 14.1), g = c("a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c"), two = c("u", "u", "u", "u", "u", "u", "u", "v", "v", "v", "v", "v", "v", "v", "v"), n = c(10, 10, 10, 10, 10, 9, 9, 9, 9, 9, 2, 2, 2, 2, 2), m = c(10.1, 9.8, 11.2, NA, 9.9, 11.5, 12.1, 11.8, 10.9, NA, 12.9, 13.4, 12.2, 13.8, 14.1), z = c(9.1, 9, 10.6, 9.6, 9.200000000000001, 10.5, 11.299999999999999, 11.200000000000001, 10, 11.9, 11.9, 12.6, 11.6, 12.9, 13.4), check.names = FALSE)
   .value <- kruskal.test(data$y, factor(data$n))
@@ -229,4 +233,4 @@ cases[["pairwiseWilcoxTest-paired"]] <- function() {
   .value <- pairwise.wilcox.test(c(10.1, 9.8, 11.2, 10.5, 9.9, 11.5, 12.1, 11.8, 10.9, 12.6, 12.9, 13.4, 12.2, 13.8, 14.1), factor(c("a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c"), levels = c("b", "c", "a")), paired = TRUE, digits.rank = 8)
   (function(x) t(x$p.value))(.value)
 }
-cases_md5 <- "2b5619ec42a507bfdd9b57c38db05554"
+cases_md5 <- "d3a11aee50ac954ef29f990bba861049"

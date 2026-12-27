@@ -56,6 +56,7 @@ export const ranksCases: AreaCase[] = [
   make("brunnerMunzelTest", "less", [tied2, tied, { alternative: "less" }], INTERVAL),
   make("kruskalTest", "samples", [[x, y, tied]], KRUSKAL),
   make("kruskalTest", "labels", [data.m, labels], KRUSKAL),
+  make("kruskalTest", "blank", [data.m, labels.map((l) => (l === "b" ? "" : l))], KRUSKAL),
   make("kruskalTest", "ref", [ref("data$y"), ref("data$n")], { frames: { data }, ...KRUSKAL }),
   make("kruskalTest", "formula", ["m ~ g", ref("data"), { naAction: "omit" }], { frames: { data }, ...KRUSKAL }),
   make("friedmanTest", "matrix", [blocks], KRUSKAL),

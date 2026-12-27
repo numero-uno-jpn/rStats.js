@@ -4,7 +4,7 @@
 // Written for rStats.js (no ported code) from the help pages of ordinal (clmm), coxme, lme4 (simulate.merMod, bootMer)
 // and pbkrtest (vcovAdj).
 
-import { modelFrameCode, newDataCode } from "./frame.js";
+import { formulaOption, modelFrameCode, newDataCode } from "./frame.js";
 import { CONTRASTS } from "./glm.js";
 import { callOf, contrastsOption, isObject, naActionOption, optionsOf, rowValuesCode } from "./options.js";
 import { flag, kindCode, none, num, oneOf, simple, type Argument } from "./simple.js";
@@ -89,11 +89,13 @@ function reFormCode(v: unknown, draft: Draft): string | undefined {
   if (v === "NA" || v === "~0") return `re.form = ${v}`;
   if (typeof v !== "string" || !/^\s*~[\p{L}\p{N}\s_.()|+:/*01-]+$/u.test(v)) return draft.refuse("value", "'reForm' must be null, \"NA\", \"~0\" or a formula", { option: "reForm" });
   draft.note("different-in-r", "for a fit with two random terms of which the first is kept, lme4 draws the second one with the variance of the first.", { option: "reForm", difference: "D1105" });
-  return `re.form = ${v.trim()}`;
+  const formula = formulaOption(v, "reForm", true, draft);
+  return formula && rArg("re.form", formula);
 }
 const DRAWS: Written = { nsim: num("nsim"), seed: num("seed"), useU: { kind: "scalar", name: "use.u", code: (c, v) => (typeof v === "number" ? (v === 0 ? "FALSE" : "TRUE") : c) } };
 const WEIGHTED = "for a fit with weights lme4 draws every residual with the same variance.";
 const randomNote = (seed: unknown, draft: Draft): void => {
+  draft.note("level-order", "the random effects are drawn for the levels of the grouping factors in turn: where these hold strings, R sorts them by its locale, rStats.js by code point, and the draws can go to other groups. Make them factors with levels in the order of rStats.js for the same values.", { difference: "D0450" });
   if (seed === undefined || seed === null) draft.note("random", "The values are drawn at random: set.seed() before the call and setSeed() of rStats.js with the same number give the same ones.");
 };
 

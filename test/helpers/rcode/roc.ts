@@ -41,6 +41,9 @@ const root = { tolerance: 1e-3 };
 export const rocCases: AreaCase[] = [
   c("roc", "plain", [ref("data$y"), ref("data$a")], ROC, { frames: { data } }),
   c("roc", "options", [data.s, data.m, { levels: ["well", "sick"], direction: "<", naRm: true }], ROC),
+  // (R sorts "a" before "B", rStats.js by code point)
+  c("roc", "mixed-case", [data.s!.map((s) => (s === "sick" ? "B" : "a")), data.m, { direction: "<", naRm: true }], ROC),
+  c("roc", "formula-mixed-case", ["g ~ m", { g: data.s!.map((s) => (s === "sick" ? "B" : "a")), m: data.m! }, { direction: ">" }], ROC),
   c("roc", "formula", ["s ~ m", ref("data"), { levels: ["sick", "well"] }], ROC, { frames: { data } }),
   c("roc", "samples", [{ controls: a.slice(0, 20), cases: b.slice(0, 15) }, { direction: ">" }], ROC),
   c("auc", "plain", [r1], AREA, curve),

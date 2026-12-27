@@ -66,6 +66,7 @@ export const metaCases: AreaCase[] = [
   mv("distances", { random: "~ study | all", struct: "SPGAU", dist: spots, rho: 1.5 }),
   mv("both", { random: ["~ arm | study", "~ arm | id"], struct: ["CS", "ID"], rho: 0.4, gamma2: 0.01, control: { gamma2Init: [0.02], phiInit: [0.1] } }),
   mv("phi", { random: ["~ arm | study", "~ arm | id"], struct: ["CS", "CS"], rho: 0.4, gamma2: 0.01, phi: 0.2 }),
+  c("rmaMv", "mixed-case", [yi, vi, { mods: "~ g", random: "~ 1 | s", data: { g: yi.map((_, i) => ["a", "B", "c"][i % 3]!), s: yi.map((_, i) => `s${i >> 1}`) } }], MV, near5),
   c("rmaMv", "matrix", [yi.slice(0, 4), [[0.04, 0.02, 0, 0], [0.02, 0.05, 0, 0], [0, 0, 0.03, 0.01], [0, 0, 0.01, 0.06]]], MV, near5),
   c("rmaGlmm", "um-fs", [{ measure: "OR", ...events }], GLMM, near5),
   c("rmaGlmm", "um-rs", [{ measure: "OR", ...events, model: "UM.RS", cor: false, nAGQ: 1, test: "t", level: 90, coding: 1 }], GLMM, { tolerance: 3e-2 }),

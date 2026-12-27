@@ -173,7 +173,7 @@ export function eventCode(column: string, levels: unknown): string {
 }
 
 /** Names that data.frame() takes as its own arguments */
-const FRAME_ARGUMENTS = new Set(["row.names", "check.rows", "check.names", "fix.empty.names", "stringsAsFactors"]);
+export const FRAME_ARGUMENTS = new Set(["row.names", "check.rows", "check.names", "fix.empty.names", "stringsAsFactors"]);
 
 /**
  * Writes the formula and the data. With the data as the name of a data frame (ref("data")) the levels become lines of

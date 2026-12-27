@@ -208,6 +208,7 @@ export const regressionMoreCases: AreaCase[] = [
   c("glmnetPredict", "plain", [ref("fit"), [[1, 0], [0.5, 1]], { s: [0.1, 0.02], type: "response" }], { r: "function(x) c(x)", js: (f) => f }, { made: { fit: GN }, ...far }),
   c("glmnetPredict", "offset", [ref("fit"), [[1, 0], [0.5, 1]], { s: 0.1, offset: [0.5, 1] }], { r: "function(x) c(x)", js: (f) => f }, { made: { fit: made("glmnet", X, d.y, { lambda: [0.3, 0.1], offset: d.o }) }, ...far }),
   c("btm", "counts", [ref("games"), { outcome: ["w", "l"], player1: "a", player2: "b" }], BTM, { frames: { games }, ...near }),
+  c("btm", "numbers", [{ ...games, a: games.a!.map((v) => ({ t: 10, u: 9, v: 2, w: 1 })[v as string]!), b: games.b!.map((v) => ({ t: 10, u: 9, v: 2, w: 1 })[v as string]!) }, { outcome: ["w", "l"], player1: "a", player2: "b", formula: "~ .." }], BTM, near),
   c("btm", "options", [{ ...games }, { outcome: ["w", "l"], player1: "a", player2: "b", refcat: "w", link: "probit", levels: ["w", "v", "u", "t"] }], BTM, { frames: { games }, ...near }),
   c("btm", "home", [ref("games"), { outcome: "one", player1: "a", player2: "b", formula: "~ .. + home", contestCovariates: { home: ["ha", "hb"] }, levels: { players: ["t", "u", "v", "w"] } }], BTM, { frames: { games }, ...near }),
   c("btm", "predictors", [ref("games"), { outcome: ["w", "l"], player1: "a", player2: "b", formula: "~ size[..]", predictors: { size: [1, 3, 2, 5] } }], BTM, { frames: { games }, ...near }),

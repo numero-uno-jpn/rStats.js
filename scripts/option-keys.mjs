@@ -892,7 +892,8 @@ function sourceFiles(dir) {
   const out = [];
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = `${dir}/${e.name}`;
-    if (e.isDirectory()) out.push(...sourceFiles(p));
+    // (src/rcode writes R code: its helpers are no functions with checks)
+    if (e.isDirectory()) out.push(...(e.name === "rcode" ? [] : sourceFiles(p)));
     else if (e.name.endsWith(".ts") && !e.name.endsWith(".d.ts")) out.push(p);
   }
   return out;

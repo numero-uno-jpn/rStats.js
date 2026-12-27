@@ -4,7 +4,7 @@
 // rnegbin), parallel (nextRNGStream) and pracma (erfinv, erfcinv, gammainc).
 
 import { flag, none, num, oneOf, simple, type Argument, type Kind, type SimpleSpec } from "./simple.js";
-import { isRef, rArg, rCall, rScalar } from "./text.js";
+import { isRef, isVector, operand, rArg, rCall, rScalar } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -70,9 +70,9 @@ const arcsine = (kind: "d" | "p" | "q"): Entry => {
       if (a === b) return draft.refuse("value", "'a' must be below 'b'", { option: "a" });
       const call = written.write([kind === "q" || (a === 0 && b === 1) ? x : 0, rest], draft);
       if (call === undefined || (a === 0 && b === 1)) return call;
-      const [from, to] = [rScalar(a), rScalar(b)];
+      const [from, to] = [a, b].map((v) => (isRef(v) ? operand(v.text) : rScalar(v)));
       if (kind === "q") return `${from} + (${to} - ${from}) * ${call}`;
-      const values = simple({ r: "c", args: ["numbers"] }).write([x], draft)?.replace(/^c\((.*)\)$/s, "$1");
+      const values = isRef(x) ? operand(x.text) : simple({ r: "c", args: ["numbers"] }).write([x], draft)?.replace(/^c\((.*)\)$/s, "$1");
       if (values === undefined) return undefined;
       const moved = call.replace(/^(\w+)\([^,)]*/, (_, fn: string) => `${fn}((${values} - ${from}) / (${to} - ${from})`);
       if (kind === "p") return moved;
@@ -180,7 +180,7 @@ const sampleCode: Entry = {
     const written = simple({ r: "sample", args: ["vector"], options: SAMPLE, notes: [RANDOM] });
     const x = args[0];
     if (isRef(x)) draft.note("different-in-r", "where the vector has a single number, R samples from 1 to that number.");
-    if (Array.isArray(x) && x.length === 1 && typeof x[0] === "number") return draft.refuse("different-in-r", "R's sample of a single number x samples from 1:x");
+    if (isVector(x) && x.length === 1 && typeof x[0] === "number") return draft.refuse("different-in-r", "R's sample of a single number x samples from 1:x");
     return written.write(args, draft);
   },
 };

@@ -4,7 +4,7 @@
 // Written for rStats.js (no ported code) from the help pages of metafor (rma.mv, rma.glmm, confint.rma, predict.rma,
 // profile.rma, robust, vcalc, cumul, leave1out), meta (metaprop, update.meta, pairwise) and netmeta.
 
-import { columnsCode } from "./data.js";
+import { columnsCode, factorColumns, noteLocale } from "./data.js";
 import { formulaOption } from "./frame.js";
 import { moderatorArguments } from "./metafor.js";
 import { callOf, isObject, optionsOf } from "./options.js";
@@ -55,7 +55,7 @@ const rmaMv: Entry = {
     const formulas = terms.map((f) => (typeof f !== "string" ? draft.refuse("form", "'random' must be a formula or an array of them", { option: "random" }) : formulaOption(f, "random", true, draft)));
     // (the data of the moderators and of the random effects are one frame)
     const moderators = moderatorArguments({ ...rest, data }, draft, true).filter((a) => a?.startsWith("data = ") !== true);
-    const frame = data === undefined ? undefined : isObject(data) ? columnsCode(data, Object.keys(data), draft) : kindCode(data, "frame", "data", draft, "data");
+    const frame = data === undefined ? undefined : isObject(data) ? columnsCode(factorColumns(data), Object.keys(data), draft) : kindCode(data, "frame", "data", draft, "data");
     if (terms.length > 0 && data === undefined) return draft.refuse("form", "the formulas of the random effects need their data", { option: "data" });
     const structs = struct === undefined ? undefined : kindCode(struct, isVector(struct) && typeof struct !== "string" ? "vector" : STRUCT, "struct", draft, "struct");
     let distance: string | undefined;
@@ -171,6 +171,11 @@ const vcalc: Entry = {
 
 const net = (r: string, args: SimpleSpec["args"], options?: Readonly<Record<string, SimpleOption>>, more: Partial<SimpleSpec> = {}): Entry =>
   simple({ r: `netmeta::${r}`, args, ...(options === undefined ? {} : { options }), ...more });
+/** netmeta sorts the treatments */
+const treatments = (args: readonly unknown[], _options: unknown, draft: Draft): true => {
+  noteLocale([args[2], args[3]], ["treat1", "treat2"], draft);
+  return true;
+};
 const NETWORK = ["sample", "sample", "vector", "vector", "vector"] as const;
 const SEPARATOR = { inactive: { kind: "string", name: "inactive" }, sep: { kind: "string", name: "sep.comps" } } as const;
 /** The model asked for: common and random */
@@ -195,6 +200,16 @@ const pairwise: Entry = {
   },
 };
 
+/** The result of robust(), the option `robust`, is a fit with the new covariance: it takes the place of the fit */
+const onRobust = (entry: Entry): Entry => ({
+  ...entry,
+  write([given, options, ...more], draft) {
+    if (!isObject(options) || !isRef(options.robust)) return entry.write([given, options, ...more], draft);
+    const { robust, ...rest } = options;
+    return kindCode(given, "fit", "fit", draft) && entry.write([robust, rest, ...more], draft);
+  },
+});
+
 export const META_MORE: Record<string, Entry> = {
   rmaMv,
   rmaGlmm,
@@ -205,10 +220,7 @@ export const META_MORE: Record<string, Entry> = {
       { message: "the lower limit of a correlation: metafor can go below -1 / (J - 1).", difference: "D1344" },
     ],
   }),
-  predictRmaMv: ofFit("predict", { newmods: { kind: "table", name: "newmods" }, tau2Levels: vector("tau2.levels"), gamma2Levels: vector("gamma2.levels"), level: num("level"), robust: { kind: "fit", name: "robust" } }, {
-    // (the result of robust() is a fit with the new covariance)
-    wrap: (call, { robust }) => (isRef(robust) ? call.replace(`, robust = ${robust.text}`, "").replace(/^predict\((.*?)(?=[,)])/s, `predict(${robust.text}`) : call),
-  }),
+  predictRmaMv: onRobust(ofFit("predict", { newmods: { kind: "table", name: "newmods" }, tau2Levels: vector("tau2.levels"), gamma2Levels: vector("gamma2.levels"), level: num("level"), robust: { kind: "fit", name: "robust" } })),
   profileRmaMv: ofFit("profile", { ...COMPONENT, xlim: { kind: "sample", name: "xlim" }, steps: { kind: "numbers", name: "steps" } }, { always: ["plot = FALSE", "progbar = FALSE"], notes: [{ message: "metafor refits with nlminb's default tolerance.", difference: "D1342" }] }),
   robustRma: simple({
     r: "metafor::robust", args: ["fit", { kind: "vector", name: "cluster" }], data: [0],
@@ -226,7 +238,7 @@ export const META_MORE: Record<string, Entry> = {
   netmeta: net("netmeta", NETWORK, {
     referenceGroup: { kind: "string", name: "reference.group" }, level: num("level"), levelMa: num("level.ma"), levelPredict: num("level.predict"), tau2: num("tau.preset", (code) => `sqrt(${code})`), sm: { kind: "string", name: "sm" },
   }, {
-    notes: [{ message: "a study with three or more arms whose contrasts do not close exactly: R's Q for the inconsistency changes with the order of the treatments.", difference: "D1533" }],
+    notes: [{ message: "a study with three or more arms whose contrasts do not close exactly: R's Q for the inconsistency changes with the order of the treatments.", difference: "D1533" }], check: treatments,
   }),
   netrank: net("netrank", ["fit"], { random: MODEL, smallValues: oneOf("small.values", "desirable", "undesirable") }, { data: [0], wrap: (call, options) => `${model(call, options)}$ranking.${options.random === false ? "common" : "random"}` }),
   netleague: net("netleague", ["fit"], {
@@ -257,6 +269,6 @@ export const META_MORE: Record<string, Entry> = {
     notes: [{ message: "the treatments of a network in several parts can be in another order.", difference: "D1348" }],
   }),
   netcomb: net("netcomb", ["fit"], SEPARATOR, { data: [0] }),
-  discomb: net("discomb", NETWORK, SEPARATOR),
+  discomb: net("discomb", NETWORK, SEPARATOR, { check: treatments }),
   pairwise,
 };

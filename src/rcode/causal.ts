@@ -9,7 +9,7 @@ import { eventCode } from "./frame.js";
 import { callOf, isObject, optionsOf } from "./options.js";
 import { flag, kindCode, none, num, oneOf, simple, type Argument } from "./simple.js";
 import { covariates, statusCode } from "./survival.js";
-import { isRef, isVector, rArg, rCall, rName } from "./text.js";
+import { isRef, isVector, operand, rArg, rCall, rName } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -126,7 +126,7 @@ const balTab: Entry = {
     }
     const focus = estimand === undefined ? [] : written({ estimand: oneOf("estimand", "ATE", "ATT", "ATC", "ATO") }, options, draft);
     if (fit !== undefined) {
-      const w = kindCode(fit, "fit", "weightit", draft, "weightit");
+      const w = ((c) => c && operand(c))(kindCode(fit, "fit", "weightit", draft, "weightit"));
       return frame && w && callOf("cobalt::bal.tab", [
         frame.formula, rArg("data", frame.data), rArg("weights", `${w}$weights`), `estimand = ${w}$estimand`, 'method = "weighting"', `distance = if (!is.null(${w}$ps)) data.frame(prop.score = ${w}$ps)`, ...shown,
       ]);

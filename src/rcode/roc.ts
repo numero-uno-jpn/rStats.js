@@ -2,7 +2,7 @@
 //
 // Written for rStats.js (no ported code) from the help pages of pROC.
 
-import { sampleCode } from "./data.js";
+import { LEVEL_ORDER, orderedCode, sampleCode } from "./data.js";
 import { modelFrameCode } from "./frame.js";
 import { callOf, isObject, optionsOf } from "./options.js";
 import { flag, kindCode, num, oneOf, simple, type SimpleOption, type SimpleSpec } from "./simple.js";
@@ -41,6 +41,10 @@ const intervals = (r: string, name: string): Entry => curve(r, [{ kind: "numbers
   },
 });
 
+const multiclass = simple({
+  r: "pROC::multiclass.roc", args: ["vector", "columns"], options: { levels: { kind: "vector", name: "levels" } as SimpleOption, direction: oneOf("direction", "auto", "<", ">") }, data: [1], optionsAt: () => 2,
+});
+
 const roc: Entry = {
   arity: 3,
   options: { levels: "written", direction: "written", naRm: "written" },
@@ -63,10 +67,11 @@ const roc: Entry = {
       return callOf("pROC::roc", [rArg("controls", sampleCode(controls, "controls", draft) ?? ""), rArg("cases", sampleCode(cases, "cases", draft) ?? ""), ...more]);
     }
     if (typeof x === "string") {
-      const frame = modelFrameCode(x, y, {}, draft);
+      const frame = modelFrameCode(x, y, { factorResponse: isObject(y) }, draft);
+      if (isRef(y) && levels === undefined) draft.note("level-order", LEVEL_ORDER, { variables: [x.split("~")[0]!.trim()], difference: "D0450" });
       return frame && callOf("pROC::roc", [frame.formula, rArg("data", frame.data), ...more]);
     }
-    return callOf("pROC::roc", [kindCode(x, "vector", "response", draft), sampleCode(y, "predictor", draft), ...more]);
+    return callOf("pROC::roc", [levels === undefined ? orderedCode(x, "response", draft) : kindCode(x, "vector", "response", draft), sampleCode(y, "predictor", draft), ...more]);
   },
 };
 
@@ -194,8 +199,13 @@ export const ROC: Record<string, Entry> = {
       return true;
     },
   }),
-  multiclassRoc: simple({
-    r: "pROC::multiclass.roc", args: ["vector", "columns"], options: { levels: { kind: "vector", name: "levels" } as SimpleOption, direction: oneOf("direction", "auto", "<", ">") }, data: [1], optionsAt: () => 2,
-  }),
+  multiclassRoc: {
+    ...multiclass,
+    write([response, predictor, options, ...more], draft) {
+      const given = isObject(options) && options.levels !== undefined;
+      const labels = given ? undefined : orderedCode(response, "response", draft);
+      return !given && labels === undefined ? undefined : multiclass.write([labels === undefined ? response : ref(labels), predictor, options, ...more], draft);
+    },
+  },
   powerRocTest,
 };

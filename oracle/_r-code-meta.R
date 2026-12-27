@@ -60,6 +60,10 @@ cases[["rmaMv-phi"]] <- function() {
   .value <- metafor::rma.mv(d$yi, d$vi, random = list(~ arm | study, ~ arm | id), struct = c("CS", "CS"), rho = 0.4, gamma2 = 0.01, phi = 0.2, data = d)
   (function(x) c(x$beta, x$se, x$pval, x$ci.lb, x$sigma2, x$tau2, x$rho, x$gamma2, x$phi, logLik(x), x$QE))(.value)
 }
+cases[["rmaMv-mixed-case"]] <- function() {
+  .value <- metafor::rma.mv(c(0.7, 1.002, 0.056, 0.367, 0.409, -0.198, 0.525, 0.809, 0.35, 0.678, 0.512, -0.094, 0.209, 0.475, 0.32, 0.665), c(0.03, 0.044, 0.039, 0.033, 0.047, 0.041, 0.036, 0.03, 0.044, 0.039, 0.033, 0.047, 0.041, 0.036, 0.03, 0.044), mods = ~ g, random = ~ 1 | s, data = data.frame(g = factor(c("a", "B", "c", "a", "B", "c", "a", "B", "c", "a", "B", "c", "a", "B", "c", "a"), levels = c("B", "a", "c")), s = factor(c("s0", "s0", "s1", "s1", "s2", "s2", "s3", "s3", "s4", "s4", "s5", "s5", "s6", "s6", "s7", "s7"), levels = c("s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7"))))
+  (function(x) c(x$beta, x$se, x$pval, x$ci.lb, x$sigma2, x$tau2, x$rho, x$gamma2, x$phi, logLik(x), x$QE))(.value)
+}
 cases[["rmaMv-matrix"]] <- function() {
   .value <- metafor::rma.mv(c(0.7, 1.002, 0.056, 0.367), matrix(c(0.04, 0.02, 0, 0, 0.02, 0.05, 0, 0, 0, 0, 0.03, 0.01, 0, 0, 0.01, 0.06), nrow = 4, byrow = TRUE))
   (function(x) c(x$beta, x$se, x$pval, x$ci.lb, x$sigma2, x$tau2, x$rho, x$gamma2, x$phi, logLik(x), x$QE))(.value)
@@ -324,4 +328,4 @@ cases[["pairwise-means"]] <- function() {
   .value <- meta::pairwise(treat = c("a", "b", "a", "c"), studlab = c("1", "1", "2", "2"), mean = c(3, 5, 2, 8), sd = c(1, 2, 1.5, 2), n = c(10, 12, 20, 22), sm = "MD")
   (function(x) c(x$TE, x$seTE))(.value)
 }
-cases_md5 <- "e65ffc798956bf4c7d08c2f6269780f5"
+cases_md5 <- "03c3eff11deb59126cbfe0a8d5ae8022"

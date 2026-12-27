@@ -1,7 +1,7 @@
 {
   "function": "rCode",
   "r_version": "R version 4.6.2 (2026-10-29)",
-  "cases_md5": "2b5619ec42a507bfdd9b57c38db05554",
+  "cases_md5": "d3a11aee50ac954ef29f990bba861049",
   "cases": [
     {"id":"wilcoxTest-two","warnings":[],"values":["57","0.16149732620320856"]},
     {"id":"wilcoxTest-one-mu","warnings":[],"values":["43","0.01171875"]},
@@ -27,6 +27,7 @@
     {"id":"brunnerMunzelTest-less","warnings":[],"values":["1.9036701569746106","0.036736608346527477","0.47676876597256534","0.9632312340274346","0.71999999999999997"]},
     {"id":"kruskalTest-samples","warnings":[],"values":["17.133534246575358","2","0.00019032695987879385"]},
     {"id":"kruskalTest-labels","warnings":[],"values":["10.18681318681319","2","0.0061370777082205659"]},
+    {"id":"kruskalTest-blank","warnings":[],"values":["10.18681318681319","2","0.0061370777082205659"]},
     {"id":"kruskalTest-ref","warnings":[],"values":["11.520000000000003","2","0.0031511115984444358"]},
     {"id":"kruskalTest-formula","warnings":[],"values":["10.18681318681319","2","0.0061370777082205659"]},
     {"id":"friedmanTest-matrix","warnings":[],"values":["0.40000000000000002","2","0.81873075307798193"]},

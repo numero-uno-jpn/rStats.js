@@ -7,10 +7,11 @@
 // BlandAltmanLeh and mcr.
 
 import { groupCode, sampleCode, testFrameCode } from "./data.js";
+import { formulaOption } from "./frame.js";
 import { alternativeOption, allPairsCode, labelledFrame, P_ADJUST } from "./means.js";
 import { callOf, isObject, naActionOption, optionsOf } from "./options.js";
 import { blockTestCode, kSampleCode, samplesCode } from "./ranks.js";
-import { flag, kindCode, none, num, oneOf, simple, type Argument, type SimpleSpec } from "./simple.js";
+import { flag, inFull, kindCode, none, num, oneOf, simple, type Argument, type SimpleSpec } from "./simple.js";
 import { isRef, isVector, rArg, rCall, ref } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
@@ -66,7 +67,8 @@ const manyToOne = (fn: string, table: Written, check?: (args: readonly unknown[]
   options: { ...same(table), levels: "written" },
   write(args, draft) {
     const [x, g, given] = args;
-    const options = optionsOf(given, draft);
+    const all = optionsOf(given, draft);
+    const options = all && inFull(table, all);
     const shared = options && written(table, options, draft);
     if (options === undefined || shared === undefined || check?.(args, options, draft) === false) return undefined;
     draft.packages.add("PMCMRplus");
@@ -175,7 +177,7 @@ const mauchly: Entry = {
     const matrix = kindCode(y, "matrix", "y", draft);
     if (options === undefined || matrix === undefined) return undefined;
     const { group, idata, M, X } = options;
-    const formula = (v: unknown, key: "M" | "X"): string | undefined => (v === undefined ? "" : isRef(v) ? rArg(key, v.text) : typeof v === "string" && /^\s*~/.test(v) ? rArg(key, v.trim()) : draft.refuse("value", `'${key}' must be a formula, "~ 1"`, { option: key }));
+    const formula = (v: unknown, key: "M" | "X"): string | undefined => (v === undefined ? "" : isRef(v) ? rArg(key, v.text) : typeof v === "string" && /^\s*~/.test(v) ? ((f) => f && rArg(key, f))(formulaOption(v, key, false, draft)) : draft.refuse("value", `'${key}' must be a formula, "~ 1"`, { option: key }));
     if (M !== undefined || X !== undefined) {
       const why = "R's p-value on contrasts takes the number of measurements for the dimension tested: it is up to 2e-3 off.";
       if (isRef(y)) draft.note("different-in-r", `with more than three measurements ${why}`, { option: X === undefined ? "M" : "X", difference: "D1697" });

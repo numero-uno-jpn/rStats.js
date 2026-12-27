@@ -4,8 +4,9 @@
 // Written for rStats.js (no ported code) from the help pages of base, stats, graphics (hist), grDevices (boxplot.stats),
 // DescTools (CoefVar, Gmean, MeanAD, Mode), car (powerTransform, yjPower), tidyr and qcc.
 
+import { naLabels } from "../internal/missing.js";
 import { compareCodePoints } from "../models/modelFrame.js";
-import { LEVEL_ORDER } from "./data.js";
+import { isMissing, LEVEL_ORDER, noteLocale } from "./data.js";
 import { modelFrameCode } from "./frame.js";
 import { isObject, optionsOf } from "./options.js";
 import { flag, kindCode, none, num, oneOf, simple, type Argument, type SimpleSpec } from "./simple.js";
@@ -27,7 +28,6 @@ const correlation = (r: string): Entry => base(r, ["columns", { kind: "columns",
 });
 
 const isLabels = (v: unknown): boolean => isRef(v) || (isVector(v) && !Array.prototype.some.call(v, (w: unknown) => isVector(w) || isRef(w)));
-const isMissing = (v: unknown): boolean => v === null || v === undefined || v === "" || (typeof v === "number" && Number.isNaN(v));
 
 /** Labels as a factor with every level given, those without rows too */
 function factorCode(g: unknown, levels: unknown, what: string, draft: Draft): string | undefined {
@@ -38,7 +38,7 @@ function factorCode(g: unknown, levels: unknown, what: string, draft: Draft): st
     return rCall("factor", [g.text, ...(given === undefined ? [] : [rArg("levels", given)])]);
   }
   if (!isVector(g)) return draft.refuse("form", `'${what}' must be an array of labels or an R expression`);
-  const labels = Array.from(g, (v) => (isMissing(v) ? null : v));
+  const labels = Array.from(naLabels(g), (v) => (isMissing(v) ? null : v));
   const strings = labels.filter((v): v is string => typeof v === "string");
   const order = given ?? (strings.length > 0 ? rVector([...new Set(strings)].sort(compareCodePoints)) : undefined);
   return rCall("factor", [rVector(labels), ...(order === undefined ? [] : [rArg("levels", order)])]);
@@ -244,7 +244,11 @@ export const DATA_TOOLS: Record<string, Entry> = {
     },
   }),
   modes: base("DescTools::Mode", ["sample"]),
-  naOmit: base("na.omit", ["data"], undefined, { data: [0] }),
+  naOmit: {
+    ...base("na.omit", ["data"], undefined, { data: [0] }),
+    // (in a data frame an empty string is a missing value for naOmit)
+    write: ([x, ...more], draft) => base("na.omit", ["data"], undefined, { data: [0] }).write([isObject(x) ? Object.fromEntries(Object.entries(x).map(([k, c]) => [k, isVector(c) ? Array.from(c, (v) => (v === "" ? null : v)) : c])) : x, ...more], draft),
+  },
   pivotLonger: base("tidyr::pivot_longer", ["frame"], {
     cols: kinds("vector", "cols"), namesTo: kinds("names", "names_to"), namesPrefix: kinds("string", "names_prefix"), namesSep: kinds("string", "names_sep"),
     namesPattern: kinds("string", "names_pattern"), namesTransform: kinds("functions", "names_transform"), valuesTo: kinds("string", "values_to"),
@@ -253,7 +257,14 @@ export const DATA_TOOLS: Record<string, Entry> = {
   pivotWider: base("tidyr::pivot_wider", ["frame"], {
     namesFrom: kinds("values", "names_from"), valuesFrom: kinds("values", "values_from"), idCols: kinds("values", "id_cols"), namesPrefix: kinds("string", "names_prefix"),
     namesSep: kinds("string", "names_sep"), namesSort: flag("names_sort"), namesVary: oneOf("names_vary", "fastest", "slowest"), valuesFill: kinds("scalars", "values_fill"), valuesFn: kinds("functions", "values_fn"),
-  }, { data: [0] }),
+  }, {
+    data: [0],
+    check([data], { namesSort, namesFrom }, draft) {
+      const from = (isVector(namesFrom) ? Array.from(namesFrom) : [namesFrom]).filter((n): n is string => typeof n === "string");
+      if (namesSort === true) noteLocale(isObject(data) ? from.map((n) => data[n]) : [data], from, draft);
+      return true;
+    },
+  }),
   powerTransform: base("car::powerTransform", ["sample"], {
     family: oneOf("family", "bcPower", "yjPower"), confLevel: { refused: "car gives the interval by summary() of the result, at 95% only." },
   }, { notes: [{ message: "car finds lambda by a search with a coarse tolerance: the values agree to about 6 digits.", difference: "D1698" }] }),

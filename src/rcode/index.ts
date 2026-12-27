@@ -233,6 +233,7 @@ export function rCode(name: string, args: readonly unknown[]): RCodeResult {
       }
     }
   }
+  if (call === undefined && draft.unsupported.length === 0) draft.refuse("form", `an argument of ${name} is missing`);
   if (call === undefined || draft.unsupported.length > 0) return { setup: [], call: null, packages: [], unsupported: draft.unsupported, notes: [] };
   return { setup: draft.setup, call, packages: [...draft.packages], unsupported: [], notes: draft.notes };
 }
