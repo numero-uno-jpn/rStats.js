@@ -11,9 +11,12 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | R | rStats.js | Description |
 | --- | --- | --- |
 | `cobalt::bal.tab()` | `balTab` | Covariate balance of two groups before and after matching or weighting: standardised mean differences and variance ratios. |
+| `WeightIt::coxph_weightit()` | `coxphWeightit` | A Cox proportional hazards model weighted by the weights of `weightit`, with a variance that takes into account that the weights were estimated. |
 | `tableone::ExtractSmd()` | `tableOneSmd` | Standardised mean difference of one variable between two groups. |
 | `cobalt::get.w()` | `matchWeights` | The weight of each unit after matching: every pair adds its weight `1 / M` to both of its units; unmatched units weigh 0. |
+| `WeightIt::glm_weightit()` | `glmWeightit` | A generalised linear model of the outcome weighted by the weights of `weightit`, with a variance that takes into account that the weights were estimated. |
 | `interactions::johnson_neyman()` | `johnsonNeyman` | The Johnson-Neyman interval: the moderator values at which the predictor's slope stops being significant. |
+| `WeightIt::lm_weightit()` | `lmWeightit` | A linear model of the outcome weighted by the weights of `weightit`, with a variance that takes into account that the weights were estimated. |
 | `Matching::Match()` | `match` | Nearest-neighbour matching on a scalar score, without replacement and with random tie-breaking. |
 | `mediation::mediate()` | `mediate` | Causal mediation analysis for linear and binomial mediator and outcome models. |
 | `interactions::sim_slopes()` | `simSlopes` | Simple slopes of a predictor at values of a moderator, with the Johnson-Neyman interval. |

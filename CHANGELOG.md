@@ -7,6 +7,43 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.50.0 - 2026-12-27
+
+### Added
+
+- `lmWeightit`, `glmWeightit` and `coxphWeightit` (`/causal`): the outcome compared with the weights of `weightit`, with a variance that takes into account that the weights were estimated (WeightIt's `lm_weightit()`, `glm_weightit()` and `coxph_weightit()`, `vcov = "asympt"`), or with the weights taken as fixed (`vcov: "HC0"`). For the gaussian, binomial and quasipoisson families and the Cox model, and for every method and estimand of `weightit` with the logit link, stabilised weights too. Trimmed weights and those of another link are an error with `"asympt"`. The linear and generalised linear models agree with WeightIt 2.1.0 and 2.2.0 to about 1e-8. The `"asympt"` standard errors of the Cox model agree with WeightIt 2.2.0; those of 2.1.0 are about 1 % apart, an error of its derivative of the score in the weights that 2.2.0 corrected (docs/differences-from-r.md).
+- `weightit`: the result has a field `estimation` (the design and the coefficients of the model of the weights), which those functions use; `trimWeights` sets it to null.
+- `survfit`: the option `cluster` (arrays and formula), for the robust variance summed over clusters such as matched sets, as R's `survfit(cluster = )`.
+
+### Changed
+
+- Faster on long vectors, with the same results: `mean`, `variance`, `sd`, `cov`, `cor`, `tTest`, `onewayTest` and the functions that use their sums take a half to a quarter of the time (100,000 values; from 64 values on). The double-double sums run as four partial sums, and the checks of the arguments and of missing values take fewer passes.
+- `mean` and `sum` of 64 values or more are faster with the same results (100,000 values: `mean` about 6 times, `sum` about 3 times): the values are cut in two parts that plain additions sum exactly or nearly so, and the double-double steps remain where that does not settle the last digit.
+- `variance`, `sd`, `cov`, `cor`, `tTest`, `onewayTest` and the other functions that take group means and variances are faster in the same way on samples of 64 values or more (about 1.4 to 3 times at 100,000 values), with the same results.
+- Faster on long data, with the same results: `wilcoxTest`, `rank` and what ranks or sorts more than 512 values (about 2.5 times, for most distributions), and `lm`, `aov` and the functions that fit with them (about 1.6 times).
+
+### Fixed
+
+- `glm` (and the functions that use it): with a row whose fitted mean is almost 0 or 1 and whose response is far from it (an outlying covariate, a small weight, separated data), the iterations could stop with the error "inner loop 1; cannot correct step size" or with "non-finite coefficients" and `converged: false`; now they go on to the fit, as R's. Other fits are the same.
+- `arima`: some fits stopped with "the eigendecomposition did not converge" (seasonal models, about 1 in 50,000 of ordinary data) or "non-finite finite-difference value" (a series that changes seldom).
+- `ets` (and `holt`, `hw`, `stlf`, `forecast` that use it): with a trend, the fit could stop at the lower of two maxima of the likelihood, with a small `beta`, and another model was then chosen (cyclic series above all: about 3 in 10 of simulated ones). The search has further starting values now, and takes 1.4 to 2.6 times as long. `beta` fixed above 0.9 (and `gamma` or `alpha` close to its limit) is fitted instead of the error "no model able to be fitted". So are models with multiplicative errors after a large outlier; with a trend they start from the best model without it too.
+- `nls`: a fit that had reached the solution to about 8 digits could end in the error "step factor reduced below minFactor" (rare, long data).
+- `multinom`: on separated data with a very large value the coefficients stopped halfway, with a deviance far above the limit; the warning is as before.
+- `minRootModulus`: where the last coefficient is far below the others, the smallest root was off by up to 1e-4 (0 for a last coefficient of about 1e-20 or less).
+- `eigen` of a matrix that is not symmetric: the iteration could go on without converging; it now takes further exceptional shifts.
+- `rqSummary` with `se: "rank"`: the error "rank inversion: the path of the test could not be followed" for some data with ties, and for a response that is constant or fitted exactly; the limits are now given.
+- `loess` (and `loessSmooth`): where values of x are repeated often, the cells of the interpolated surface were not R's and the fitted values differed (up to 23 % of the range of y in random data, usually far less). They are now R's (D0906).
+- `smoothSpline`: where the curve goes through nearly all points (df near the number of unique x), GCV and CV were rounding, often far too small, and such a fit was chosen in place of the true minimum. They are now computed without the loss of digits there. With a knot at every x (fewer than 50 unique x values, or `allKnots: true`) it is also faster with many knots.
+- `lda`: a combination of variables that is almost collinear within the groups was left out up to a slightly larger spread than R's (by `sqrt((n - 1) / (n - g))`), with other singular values as the result; the edge is now R's.
+- `multinom`: with a covariate that has a far outlier and its square, the iterations could stop before the maximum, with standard errors up to 10 % too small and a wrong warning that the maximum does not exist.
+- `coxph`, and `survfit` on its fit: a covariate with one value within every risk set (a variable of the strata, for example) has no estimable coefficient, but for values such as 0.2 and 0.3 the result was 0 with a standard error near 1e9, and the curves had standard errors as large. It is now always NaN, as for whole numbers, and the curves are right.
+- `rq`: with many coefficients (about 12 or more on a few hundred rows, sometimes fewer with ties) the fit often stopped with "quantile regression vertex walk did not converge within maxit"; without a `maxit`, the interior point (`method: "fn"`) now takes over after 100 steps and the fit ends at a vertex as before. A `maxit` that is given is kept.
+- `crr` with such a covariate could return a coefficient made of rounding (4.8 with a standard error of 0.57) and now always stops with "the system is exactly singular"; `coxme` could return Infinity and now names the covariate.
+- `rma` where one or a few studies are far more precise than the others (by about 1e6 or more in the variances): the standard error of tau2 could be far too small or NaN, and `method: "DL"` could give a wrong tau2.
+- `holtWinters` with `seasonal: "multiplicative"`: the error "L-BFGS-B needs finite values of 'fn'" for some series.
+- Data far from 0 against their spread (timestamps, identifiers): `onewayTest`, `tTest`, `zTest`, `pairwiseTTest`, `TukeyHSD`, `tukeyTest`, `gamesHowellTest`, `tamhaneT2Test`, `scheffeTest`, `scheffePostHoc`, `dunnettTest`, `williamsTest`, `leveneTest` (about the means), `cohensD`, `hedgesG`, `tTOST`, `manova`, `scale`, `prcomp`, `princomp`, `ar` and `smoothSpline` rounded the means before subtracting them. For values a billion times their spread the statistics were off by about 1e-6, as R's still are; they are now those of the same data near 0 (D1710; claude-code-work #32). Other data give the same results, bit for bit.
+- `format`, `print` and `translateWarning`: two warnings of `rmaMv` and one of `mcreg` stayed in English in the other languages.
+
 ## 1.49.3 - 2026-12-25
 
 ### Now an error

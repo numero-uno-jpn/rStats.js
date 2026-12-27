@@ -153,7 +153,7 @@ function standardizedDifference(x: Sample, y: Sample | undefined, options: Cohen
     k = gm.k;
     const [n1, n2] = gm.n as [number, number];
     if (n1 < 2 || n2 < 2) throw new RangeError("not enough observations: at least 2 are needed in each group");
-    d = gm.mean[0]! - gm.mean[1]!;
+    d = gm.centred[0]! - gm.centred[1]!;
     const s1 = Math.sqrt(gm.variance[0]!);
     const s2 = Math.sqrt(gm.variance[1]!);
     if (pooled) {

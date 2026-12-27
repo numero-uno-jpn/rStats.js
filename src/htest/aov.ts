@@ -17,7 +17,7 @@ import { naNumber, naNumbers, naOptions, naLabels } from "../internal/missing.js
 import { pf1 } from "../distributions/f.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ptukey, qtukey } from "../distributions/tukey.js";
-import { groupMoments, ldexp, meanDD, scaleToUnit } from "../internal/summary.js";
+import { groupMoments, ldexp, meanDD, meanDifference, meanLess, scaleToUnit } from "../internal/summary.js";
 import { parseFormula, splitErrorTerms, termsOf } from "../models/formula.js";
 import { aovStrataFit, type AovStrataFit } from "../models/aovStrata.js";
 import { attachFormulaInfo, formulaModelInfo } from "../models/formulaPredict.js";
@@ -271,7 +271,7 @@ export function TukeyHSD(
   // ptukey and qtukey (R's too) are defined from 2 df: with 1 the limits and p-values were NaN (#315)
   if (df < 2) throw new RangeError("the studentized range needs at least 2 residual degrees of freedom");
   // means and MSE of the data scaled by 2^-e (groupMoments): the differences and limits are scaled back
-  const { ssWithin: ssw, mean: means, k: e } = groupMoments(groups);
+  const { ssWithin: ssw, centred: means, k: e } = groupMoments(groups);
   // (constant groups have no residual variance, also where the rounding of their means leaves some)
   const constant = groups.every((s) => s.every((v) => v === s[0]));
   const mse = constant ? 0 : ssw / df;
@@ -367,17 +367,20 @@ export function zTest(x: Sample, y?: Sample | ZTestOptions, options: ZTestOption
   const meanX = meanDD(xS)[0];
   const meanY = yv === undefined ? NaN : meanDD(yS)[0];
   const se = yv === undefined ? sxS / Math.sqrt(xs.length) : Math.sqrt(sxS ** 2 / xs.length + syS ** 2 / yv.length);
-  const target = yv === undefined ? meanX : meanX - meanY;
+  const target = yv === undefined ? meanX : meanDifference(xS, yS, meanX, meanY);
+  // the difference from mu
+  const muS = ldexp(mu, -k);
+  const effect = yv === undefined ? meanLess(xS, muS, meanX) : target - muS;
   // Where the data set the common scale far above the known standard deviations, the standard error falls below the
   // normal range there (x around 1e300 with sigmaX 0.5 gave z = -Infinity for BSDA's -3.56e300): z from the standard
   // error in the scale of the standard deviations alone, and the power of 2 between the two scales put back
   let z: number;
-  if (se >= 2 ** -1022) z = (target - ldexp(mu, -k)) / se;
+  if (se >= 2 ** -1022) z = effect / se;
   else {
     const own = scaleToUnit([[sigmaX, sigmaY ?? 0]]);
     const [sxO, syO] = own.groups[0] as [number, number];
     const seO = yv === undefined ? sxO / Math.sqrt(xs.length) : Math.sqrt(sxO ** 2 / xs.length + syO ** 2 / yv.length);
-    z = ldexp((target - ldexp(mu, -k)) / seO, k - own.k);
+    z = ldexp(effect / seO, k - own.k);
   }
 
   let pValue: number;

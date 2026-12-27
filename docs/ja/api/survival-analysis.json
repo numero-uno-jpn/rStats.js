@@ -1804,6 +1804,11 @@
     "en": "Options of {@link survfit} with a formula.",
     "ja": "式を取る {@link survfit} のオプションです。"
   },
+  "SurvfitFormulaOptions.cluster#summary": {
+    "hash": "95d3a0e5d896",
+    "en": "Cluster labels for the robust variance: an array parallel to the rows of `data`, or the name of a column.",
+    "ja": "ロバスト分散のためのクラスターラベルです: `data` の行と並行な配列、または列の名前です。"
+  },
   "SurvfitFormulaOptions.id#summary": {
     "hash": "5fdc7f0e053b",
     "en": "Subject identifiers (counting-process data): an array parallel to the rows of `data`, or the name of a column.",
@@ -1818,6 +1823,11 @@
     "hash": "4df02fb61d3c",
     "en": "Options for {@link survfit}.",
     "ja": "{@link survfit} のオプション。"
+  },
+  "SurvfitOptions.cluster#summary": {
+    "hash": "932865abc396",
+    "en": "Cluster labels, one per observation, for the robust variance (R's `cluster`): the influences of the observations of\na cluster (a matched set, a centre) are summed before they are squared. Each curve sums over its own observations,\nso that one-to-one pairs with one member in each group leave the variances as they are without it.",
+    "ja": "ロバスト分散のための、観測値ごとに 1 つのクラスターラベルです (R の `cluster`)。クラスター (マッチした組、施設) の\n観測値の影響を合計してから 2 乗します。合計は曲線ごとに、その曲線の観測値だけで行います。\nそのため、各群に 1 人ずつの 1 対 1 の組では、分散は指定しない場合と変わりません。"
   },
   "SurvfitOptions.confInt#summary": {
     "hash": "f18f020efba3",
@@ -1855,9 +1865,9 @@
     "ja": "制限平均の上限です。\"common\" (既定)、\"individual\"、\"none\"、または有限の数値を指定できます。"
   },
   "SurvfitOptions.robust#summary": {
-    "hash": "96f0aa979e5c",
-    "en": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer, else false.",
-    "ja": "無限小ジャックナイフによる分散を使うかどうかです。既定は R と同じく、整数でない重みがあるとき true、それ以外は false です。"
+    "hash": "10bf1975b67f",
+    "en": "Use the infinitesimal-jackknife variance. Default as R: true when some weight is not an integer or `cluster` is\ngiven, else false.",
+    "ja": "無限小ジャックナイフ分散を使います。既定は R と同じく、整数でない重みがあるとき、または `cluster` を指定した\nときは true、それ以外は false です。"
   },
   "SurvfitOptions.scale#summary": {
     "hash": "c0380880359f",

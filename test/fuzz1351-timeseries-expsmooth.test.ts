@@ -162,11 +162,11 @@ const KNOWN: KnownFuzz[] = [
   // forecast.ets
   { fn: "forecast.ets", when: (c) => exactConstant(c), reason: CONSTANT },
   { fn: "forecast.ets", when: (c) => short(c), reason: SHORT },
+  // (#606, D1244: rStats.js fits it from 1.50.0; both sets of forecasts are near 0 beside compareCall's tolerance, which is
+  // absolute below 1, so the case counts as agreeing, though R's -4e-290 is no forecast of a series of 2e-299)
   { fn: "forecast.ets", when: (c) => rChoseOtherDamping(c), reason: "D0802: R chose the other damping; rStats.js's fit of R's model has the larger AICc (R's optimiser stops at a worse point)" },
   { fn: "forecast.ets", when: (c) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states" },
   { fn: "forecast.ets", when: (c) => has(c, "largeN"), reason: "D0802: R's optimiser stops at a worse point (the ets fit of the same series: rStats.js's log-likelihood is higher)" },
-  { fn: "forecast.ets", when: (c) => c.r.error === undefined && ours(c) === undefined && observed(c)[0]! > 10 * observed(c)[Math.floor(observed(c).length / 2)]!,
-    reason: "D1244 (NEW-ts-32, rStats.js): MAM on a series whose first value is 20 times the others: rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative" },
   // ses, holt, hw, thetaf, croston
   ...(["ses", "holt", "hw", "thetaf"] as const).flatMap((fn): KnownFuzz[] => [
     // (thetaf's constant cases with missing values agree with R from 1.47.0, when thetaf stopped refusing them, D1443;

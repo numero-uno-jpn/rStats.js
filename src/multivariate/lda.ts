@@ -297,7 +297,9 @@ function fitCore(x0: number[][], g0: readonly GroupLabel[], options: LdaOptions,
   // the warning below, as R; they were refused as "constant within groups" before 1.49.3)
   // the rank by MASS's rule on the unit-variance scale (the eigenvalues of the raw within matrix against tol, as
   // before, rejected a direction of variance ratio 1e-4 that R keeps: experiments/fuzz1351-multivariate-models)
-  const metric = withinInverse(within, correlationRank(within, tol));
+  // (its unit variance has the divisor n - 1, not n - g: from where R's lda starts to drop a combination, 24 data sets,
+  // experiments/fuzz-watch150)
+  const metric = withinInverse(within, correlationRank(within, tol * Math.sqrt((n - g) / (n - 1))));
   if (metric.rank === 0) throw new RangeError("variables are constant within groups");
   const warnings: string[] = emptyLevels.map((level) => `group ${level} is empty`);
   if (exactRank < p || metric.rank < p) warnings.push("variables are collinear");

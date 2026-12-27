@@ -1530,9 +1530,9 @@
     "ja": "欠測値か無限大の値がある、相異なる x が 4 つ未満、重みが不正、または spar と lambda の両方を指定したときは RangeError です。"
   },
   "smoothSpline#summary": {
-    "hash": "4b8fe7f51424",
-    "en": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search).",
-    "ja": "3 次の平滑化スプラインです。R の `smooth.spline()` と同等です。平滑化パラメータは、与える (`spar` または `lambda`)、目標の `df` から求める、または一般化 (既定) もしくは通常のクロスバリデーションで選ぶ、のいずれかです。R の内部の近似を再現しているので、spar、lambda、df は R と同じ意味になります (1/3 に対するペナルティの 0.333、対角成分 3 から nk - 3 にわたる比、探索の最後の点での当てはめ)。"
+    "hash": "b372e7aa5483",
+    "en": "A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),\nreached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal\napproximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the\nratio over the diagonals 3 to nk - 3, the fit of the last point of the search). The search finds a local minimum of\nthe criterion, as R's; where the criterion has two valleys, it need not be the lower one (compare `crit` over a grid of\n`spar`).",
+    "ja": "3 次の平滑化スプラインです。R の `smooth.spline()` と同等です。平滑化パラメータは、与える (`spar` または `lambda`)、目標の `df` から求める、または一般化 (既定) もしくは通常のクロスバリデーションで選ぶ、のいずれかです。R の内部の近似を再現しているので、spar、lambda、df は R と同じ意味になります (1/3 に対するペナルティの 0.333、対角成分 3 から nk - 3 にわたる比、探索の最後の点での当てはめ)。探索は R と同じく基準の局所的な最小を見つけます。基準に谷が 2 つあるときは、低いほうの谷とは限りません (`spar` の格子で `crit` を比べてください)。"
   },
   "splineDesign#@example": {
     "hash": "f2167be5edf2",

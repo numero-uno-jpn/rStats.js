@@ -1,0 +1,5 @@
+globalThis.DBG=0; const R=await import("../n9/fixed.mjs");
+const D=[[{x:[8.9,8.9,8.9,8,9.8,8.5,7.2,9.2],y:[32.75,8.152,8.071,7.823,8.331,8.224,7.564,8.165]},{a:7,b:2.8}],[{x:[9.1,.6,1.7,6.2,1.4,9,1.8,1.4,6.2,6.4,8.2,5,5.8,8.8,8.7,4.1,2.7,7.4,8.7,5.6],y:[32.8,2.4,4.7,7.5,4.5,8,4.7,4.1,7.6,7.7,7.9,6.9,7.4,8.5,8.1,6.6,5.7,7.6,8.2,7.2]},{a:10,b:2}]];
+for(const [d,s] of D){const sse=(a,b)=>d.x.reduce((t,x,i)=>t+(d.y[i]-a*x/(b+x))**2,0);
+ const q=R.nls("y ~ a * x / (b + x)",d,{start:s,control:{warnOnly:true}});console.log(JSON.stringify(q.coefficients),sse(q.coefficients.a,q.coefficients.b),q.iterations,q.warnings);
+ let {a,b}=q.coefficients;for(let i=0;i<4;i++){const J=d.x.map(x=>[x/(b+x),-a*x/(b+x)**2]),r=d.x.map((x,i)=>d.y[i]-a*x/(b+x));const A=J.reduce((s,j)=>s+j[0]*j[0],0),B=J.reduce((s,j)=>s+j[0]*j[1],0),C=J.reduce((s,j)=>s+j[1]*j[1],0),u=J.reduce((s,j,i)=>s+j[0]*r[i],0),v=J.reduce((s,j,i)=>s+j[1]*r[i],0),D=A*C-B*B;const da=(C*u-B*v)/D,db=(A*v-B*u)/D;console.log("step",da,db,[1,.5,.25,.125,1/32,1/1024].map(t=>sse(a+t*da,b+t*db)-sse(a,b)).join(" "),"offset",Math.sqrt((u*da+v*db)/(sse(a,b)-u*da-v*db)));a+=da/8;b+=db/8;}}

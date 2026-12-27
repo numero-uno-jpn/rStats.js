@@ -1,0 +1,5 @@
+import * as O from "./old.mjs"; import * as N from "./new.mjs";
+const y=[86.1,93.653,96.121,95.582,94.04,91.048,85.272,77.219,70.143,68.548,74.59,85.112,93.659,96.391,95.077,94.132,95.776,97.897,96.032,88.221,78.233,72.768,75.307,83.698,93.115,100.03,103.979,106.553,108.304,106.9,99.665,87.822,76.961,73.341,79.631,92.722];
+const t=(M,o,z=y)=>{try{const f=M.ets(z,o);return f.method+" "+f.loglik.toFixed(4)+" "+JSON.stringify(Object.fromEntries(Object.entries(f.par).slice(0,3).map(([k,v])=>[k,+(+v).toFixed(4)])));}catch(e){return e.message}};
+for(const o of [{model:"AAN",damped:false},{model:"AAN",damped:true},{model:"MAN",damped:false},{model:"ZZN",damped:false},{model:"ZZN"},{model:"AAN",damped:false,beta:.95},{model:"AAN",damped:false,beta:.99},{model:"MAN",damped:false,beta:.95},{model:"AAN",damped:false,beta:.9999},{model:"AAN",damped:false,alpha:.0005},
+ {model:"ANA",frequency:12,gamma:.95},{model:"AAA",damped:false,frequency:12,alpha:.97},{model:"AAA",damped:false,frequency:12,beta:.5,gamma:.45},{model:"AAA",damped:false,frequency:12,beta:.6,gamma:.5}])console.log(JSON.stringify(o),"\n  old",t(O,o),"\n  new",t(N,o));

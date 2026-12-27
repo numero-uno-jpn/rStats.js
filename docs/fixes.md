@@ -14,6 +14,24 @@ Up to 1.44.0, the "Fixed" sections of CHANGELOG.md list 202 items in 33 of 70 re
 <!-- reliability:bugs -->
 | Id | What | Severity | Since | Fixed in | Found by |
 |---|---|---|---|---|---|
+| RV487 | `ets` (and `holt`, `hw`, `stlf`, `forecastEts`) with a trend could stop at the lower of two maxima, and another model was then chosen | high | ? | 1.50.0 | user |
+| RV486 | Group means were rounded before they were subtracted (`onewayTest`, `tTest`, the multiple comparisons, `cohensD`, `manova`, `prcomp` and others): lost digits for data far from 0 against their spread | high | ? | 1.50.0 | user |
+| RV485 | `loess`: where values of x are repeated often, the cells of the interpolated surface were not R's | high | ? | 1.50.0 | comparison with R |
+| RV484 | `smoothSpline`: near interpolation GCV and CV had lost their digits, and such a curve was chosen in place of the true minimum | high | ? | 1.50.0 | comparison with R |
+| RV483 | `multinom` with a far outlier and its square stopped before the maximum: standard errors up to 10 % too small and a wrong warning that no maximum exists | high | ? | 1.50.0 | comparison with R |
+| RV482 | `rma` with studies far more precise than the others: a standard error of tau2 too small or NaN, and with `method: "DL"` a wrong tau2 | high | ? | 1.50.0 | comparison with R |
+| RV481 | `coxph` (and `survfit` on it), `crr`: a covariate with one value within every risk set got a coefficient made of rounding instead of NaN or an error | high | ? | 1.50.0 | comparison with R |
+| RV480 | `lda` left out a combination of variables almost collinear within the groups up to a slightly larger spread than R's | high | ? | 1.50.0 | comparison with R |
+| RV479 | `ets` with `beta` fixed above 0.9 (or `gamma` or `alpha` near its limit), and models with multiplicative errors after a large outlier, stopped with "no model able to be fitted" | medium | ? | 1.50.0 | user |
+| RV478 | `glm`: a row whose fitted mean is almost 0 or 1 and whose response is far from it could stop the fit with "inner loop 1; cannot correct step size" | medium | ? | 1.50.0 | comparison with R |
+| RV477 | `rq` with about 12 or more coefficients often stopped with "quantile regression vertex walk did not converge within maxit" | medium | ? | 1.50.0 | comparison with R |
+| RV476 | `rqSummary` with `se: "rank"` stopped with "the path of the test could not be followed" for some data with ties and for a response that is constant or fitted exactly | medium | ? | 1.50.0 | comparison with R |
+| RV475 | `nls` that had reached the solution could end in "step factor reduced below minFactor" | medium | ? | 1.50.0 | comparison with R |
+| RV474 | `holtWinters` with `seasonal: "multiplicative"` stopped with "L-BFGS-B needs finite values of 'fn'" for some series | medium | ? | 1.50.0 | comparison with R |
+| RV473 | `arima`: some seasonal fits stopped with "the eigendecomposition did not converge", and series that change seldom with "non-finite finite-difference value" | medium | ? | 1.50.0 | comparison with R |
+| RV472 | `eigen` of a matrix that is not symmetric could go on without converging | medium | ? | 1.50.0 | comparison with R |
+| RV471 | `minRootModulus`: with a last coefficient far below the others the smallest root was off by up to 1e-4, or 0 | medium | ? | 1.50.0 | comparison with R |
+| RV470 | `multinom`: on separated data with a covariate near 1e8 the coefficients stopped halfway (with the warning that there is no maximum), with a deviance far above the limit | low | ? | 1.50.0 | comparison with R |
 | RV469 | `rlm` with `psi` "bisquare" or "hampel" stopped with "'x' is singular" where the weights of all the rows of a small group reached 0 on the way | medium | ? | 1.49.3 | comparison with R |
 | RV468 | An array in the place of the options (`regtest`, `rma`, `pageTest`), an unknown `crossAdjust` of `emmSummary`, `emmConfint` and `emmTest` where no p value is adjusted across groups, and a `parametric` or `dropSquare` of `loess` that is no predictor were ignored without a message | low | ? | 1.49.3 | user |
 | RV467 | `emtrends`, `refGrid`, `emmeans` and the like: `model.fn` of the result was the name of the first of these functions called on the fit | low | ? | 1.49.3 | user |

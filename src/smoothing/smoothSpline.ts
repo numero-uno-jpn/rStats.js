@@ -13,12 +13,17 @@
 // - lambda = r 256^(3 spar - 1) with r = sum(diag(X'WX)[3..nk-3]) / sum(diag(Omega)[3..nk-3]) (1-based; R's help page
 //   says the full traces, R uses these diagonals: reproduced, Choice 3);
 // - the coefficients solve (X'WX + lambda Omega) c = X'W yin; the leverages are w_k x_k' (X'WX + lambda Omega)^-1 x_k;
+// - where every x is a knot and the curve goes through nearly all points (n - df below NEARLY_ALL), the residuals and
+//   1 - leverage come from the second derivatives at the knots (Green and Silverman, section 2.3, with the penalty
+//   above; see exactParts): GCV is a ratio of two numbers near 0 there, which as differences were rounding, and its
+//   false minimum was chosen (1.49.4);
 // - spar is found by Brent's minimiser of the criterion (GCV, CV, or 3 + (df - target)^2) on [low, high] with
 //   tol1 = eps |x| + tol / 3; R returns the best spar and its criterion but the fit, lambda, df, leverages and the other
 //   criteria of the *last* point evaluated (reproduced, Choice 3).
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolve } from "../internal/denseHelpers.js";
+import { farOrigin } from "../internal/summary.js";
 import { bsplineValues } from "../models/formulaExpr.js";
 import { localMin } from "../optim/localmin.js";
 import { IQR } from "../descriptive/quantile.js";
@@ -181,10 +186,137 @@ function cholesky(A: number[][]): number[][] | null {
 }
 
 /**
+ * n - df below which exactParts is used (by its bound lambda tr((R P^-1 R')^-1 Q' W^-1 Q); the df of the differences may
+ * itself be wrong by 1 for a lambda near 0). Against 60 digits (experiments/spline-gcv, 259 fits, some with x values 1e-3 to
+ * 1e-8 apart): below 0.1 its GCV is right to 4e-8, the differences' wrong by a factor; near 1 the differences are right,
+ * and exactParts loses its digits where x values nearly coincide.
+ */
+const NEARLY_ALL = 0.1;
+
+/** solves the square system A z = b by elimination with partial pivoting of the rows scaled to a largest entry of 1 */
+function eliminate(A: number[][], b: number[]): number[] {
+  const n = A.length;
+  const M = A.map((row, i) => {
+    const m = row.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+    return [...row.map((v) => v / m), b[i]! / m];
+  });
+  for (let k = 0; k < n; k++) {
+    let p = k;
+    for (let i = k + 1; i < n; i++) if (Math.abs(M[i]![k]!) > Math.abs(M[p]![k]!)) p = i;
+    [M[k], M[p]] = [M[p]!, M[k]!];
+    for (let i = k + 1; i < n; i++) {
+      const t = M[i]![k]! / M[k]![k]!;
+      if (t !== 0) for (let j = k; j <= n; j++) M[i]![j]! -= t * M[k]![j]!;
+    }
+  }
+  const z = new Array<number>(n).fill(0);
+  for (let k = n - 1; k >= 0; k--) {
+    let t = M[k]![n]!;
+    for (let j = k + 1; j < n; j++) t -= M[k]![j]! * z[j]!;
+    z[k] = t / M[k]![k]!;
+  }
+  return z;
+}
+
+/** The parts of a fit in which nothing cancels: the residuals z - f and 1 - leverage at the unique x, and f'' there. */
+interface ExactParts { resid: number[]; omlev: number[]; second: number[] }
+
+/**
+ * The spline with a knot at every x (scaled to [0, 1]), by its values f and second derivatives g at the knots. They
+ * belong to one cubic spline when Q'f = R g (Q: second divided differences; R: the tridiagonal matrix of the continuity
+ * of the first derivative, with its columns for both ends). The penalty is g'P g, P with KAPPA (h_a + h_b) on the
+ * diagonal and (1 - 2 KAPPA) h / 2 beside it. Minimising sum w (z - f)^2 + lambda g'P g under that condition, with
+ * lambda gamma its multipliers: (R P^-1 R' + lambda Q' W^-1 Q) gamma = Q'z, z - f = lambda W^-1 Q gamma and
+ * g = P^-1 R' gamma. The residuals and the diagonal of I - S are thus products, also for lambda near 0.
+ */
+function exactParts(x: readonly number[], w: readonly number[], z: readonly number[]): { slope: number; at: (lambda: number) => ExactParts | null } | null {
+  const n = x.length, m = n - 2;
+  const h = Array.from({ length: n - 1 }, (_, i) => x[i + 1]! - x[i]!);
+  const Q = Array.from({ length: m }, (_, j) => [1 / h[j]!, -1 / h[j]! - 1 / h[j + 1]!, 1 / h[j + 1]!]);
+  const R = Array.from({ length: m }, (_, j) => [h[j]! / 6, (h[j]! + h[j + 1]!) / 3, h[j + 1]! / 6]);
+  // P = (its diagonal, the entries beside it) by elimination
+  const off = h.map((v) => ((1 - 2 * KAPPA) * v) / 2);
+  const piv = Array.from({ length: n }, (_, i) => KAPPA * ((h[i - 1] ?? 0) + (h[i] ?? 0)));
+  for (let i = 1; i < n; i++) piv[i]! -= off[i - 1]! ** 2 / piv[i - 1]!;
+  // the columns of P^-1 R', and R P^-1 R'
+  const G = R.map((row, j) => {
+    const b = new Array<number>(n).fill(0);
+    row.forEach((v, i) => { b[j + i] = v; });
+    for (let i = j + 1; i < n; i++) b[i]! -= (off[i - 1]! * b[i - 1]!) / piv[i - 1]!;
+    for (let i = n - 1; i >= 0; i--) b[i] = (b[i]! - (i + 1 < n ? off[i]! * b[i + 1]! : 0)) / piv[i]!;
+    return b;
+  });
+  const M = Array.from({ length: m }, () => new Array<number>(m).fill(0));
+  for (let j = 0; j < m; j++) for (let k = 0; k <= j; k++) M[j]![k] = M[k]![j] = R[j]!.reduce((t, v, i) => t + v * G[k]![j + i]!, 0);
+  // second differences from first differences, which lose the least
+  const Qz = Array.from({ length: m }, (_, j) => (z[j + 2]! - z[j + 1]!) / h[j + 1]! - (z[j + 1]! - z[j]!) / h[j]!);
+  // Q' W^-1 Q
+  const N = Array.from({ length: m }, () => new Array<number>(m).fill(0));
+  for (let j = 0; j < m; j++) for (let k = j; k < Math.min(m, j + 3); k++) {
+    let t = 0;
+    for (let i = k; i <= j + 2; i++) t += (Q[j]![i - j]! * Q[k]![i - k]!) / w[i]!;
+    N[j]![k] = N[k]![j] = t;
+  }
+  // q' A^-1 q / w for the rows q of Q, A = L L': the squares of L^-1 q
+  const quad = (L: number[][]): number[] => Array.from({ length: n }, (_, i) => {
+    const from = Math.max(0, i - 2), v = new Array<number>(m).fill(0);
+    let t = 0;
+    for (let j = from; j < m; j++) {
+      const row = L[j]!;
+      let a = j <= i ? Q[j]![i - j]! : 0;
+      for (let k = from; k < j; k++) a -= row[k]! * v[k]!;
+      v[j] = a / row[j]!;
+      t += v[j]! ** 2;
+    }
+    return t / w[i]!;
+  });
+  const LM = cholesky(M);
+  if (LM === null) return null;
+  // the derivative of n - df in lambda at 0, and so a bound of (n - df) / lambda
+  const slope = quad(LM).reduce((a, b) => a + b, 0);
+  return { slope, at: (lambda) => {
+    const L = cholesky(M.map((row, j) => row.map((v, k) => v + lambda * N[j]![k]!)));
+    if (L === null) return null;
+    const gamma = cholSolve(L, Qz);
+    const resid = Array.from({ length: n }, (_, i) => {
+      let a = 0;
+      for (let j = Math.max(0, i - 2); j <= Math.min(i, m - 1); j++) a += Q[j]![i - j]! * gamma[j]!;
+      return (lambda * a) / w[i]!;
+    });
+    return { resid, omlev: quad(L).map((v) => lambda * v), second: Array.from({ length: n }, (_, i) => gamma.reduce((t, v, j) => t + v * G[j]![i]!, 0)) };
+  } };
+}
+
+/**
+ * A lower bound of the slope of exactParts in O(n): P is at least (2 - 1 / (2 KAPPA)) D, D its diagonal (so on every
+ * interval), and the symmetric R D^-1 R' with no negative entry is at most the diagonal matrix of its row sums.
+ */
+function leastSlope(x: readonly number[], w: readonly number[]): number {
+  const n = x.length;
+  const h = Array.from({ length: n - 1 }, (_, i) => x[i + 1]! - x[i]!);
+  const D = Array.from({ length: n }, (_, i) => KAPPA * ((h[i - 1] ?? 0) + (h[i] ?? 0)));
+  const col = new Array<number>(n).fill(0); // the column sums of R
+  for (let j = 0; j < n - 2; j++) {
+    col[j]! += h[j]! / 6;
+    col[j + 1]! += (h[j]! + h[j + 1]!) / 3;
+    col[j + 2]! += h[j + 1]! / 6;
+  }
+  let t = 0;
+  for (let j = 0; j < n - 2; j++) {
+    const a = h[j]!, b = h[j + 1]!;
+    const row = ((a / 6) * col[j]!) / D[j]! + (((a + b) / 3) * col[j + 1]!) / D[j + 1]! + ((b / 6) * col[j + 2]!) / D[j + 2]!;
+    t += (1 / a ** 2 / w[j]! + (1 / a + 1 / b) ** 2 / w[j + 1]! + 1 / b ** 2 / w[j + 2]!) / row;
+  }
+  return (2 - 1 / (2 * KAPPA)) * t;
+}
+
+/**
  * A cubic smoothing spline. Equivalent to R's `smooth.spline()`. The smoothing parameter is given (`spar` or `lambda`),
  * reached from a target `df`, or chosen by generalised (default) or ordinary cross-validation. R's internal
  * approximations are reproduced so that spar, lambda and df mean what they mean in R (the penalty's 0.333 for 1/3, the
- * ratio over the diagonals 3 to nk - 3, the fit of the last point of the search).
+ * ratio over the diagonals 3 to nk - 3, the fit of the last point of the search). The search finds a local minimum of
+ * the criterion, as R's; where the criterion has two valleys, it need not be the lower one (compare `crit` over a grid of
+ * `spar`).
  *
  * @example
  * ```ts
@@ -222,7 +354,10 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   // and a near-straight line came back). The fit is that of y / sc, a power of 2, scaled back
   const big = y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
   const sc = big > 2 ** 256 || (big > 0 && big < 2 ** -256) ? 2 ** Math.round(Math.log2(big)) : 1;
-  const yv = sc === 1 ? y : y.map((v) => v / sc);
+  // y far from 0 against its spread: the fit of y less an exact origin (farOrigin), put back at the end. The criterion
+  // was the rounding of the residuals there, and its minimum a wrong one (R gives df 25 for a straight line 2^30 from 0)
+  const origin = farOrigin([y]);
+  const yv = sc === 1 && origin === 0 ? y : y.map((v) => (v - origin) / sc);
   // the weights scaled to sum to the number of observations with positive weight
   const npos = wGiven.filter((v) => v > 0).length;
   const wsum = wGiven.reduce((a, b) => a + b, 0);
@@ -315,7 +450,41 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const nObs = npos;
   // the fit at a lambda, with its criteria
   interface Eval { lambda: number; coef: number[]; f: number[]; lev: number[]; df: number; gcv: number; cvMse: number; cvCrit: number; penCrit: number; dfCrit: number }
+  // (a weight of 0 leaves no residual to compute from: the form below then)
+  const mayBeExact = nknots === nx && wk.every((v) => v > 0);
+  const least = mayBeExact ? leastSlope(xbar, wk) : NaN;
+  let exact: ReturnType<typeof exactParts> | undefined;
+  const nearlyAll = (lambda: number): Eval | null => {
+    if (!mayBeExact || lambda * least >= NEARLY_ALL) return null; // (exactParts costs as much as a fit)
+    if (exact === undefined) exact = exactParts(xbar, wk, yin);
+    if (exact === null || !(lambda * exact.slope < NEARLY_ALL)) return null;
+    const parts = exact.at(lambda);
+    if (parts === null) return null;
+    const { resid, omlev, second } = parts;
+    const left = omlev.reduce((a, b) => a + b, 0); // nx - df
+    // (its square, and that of the residuals, below the range of the doubles: a lambda near 1e-150 or less)
+    if (!(left > 1e-150)) throw new RangeError("smoothing parameter value too extreme");
+    const ends = [bsplineValues(knot, 4, 0, 2), bsplineValues(knot, 4, 1, 2)];
+    const f = yin.map((v, k) => v - resid[k]!);
+    const coef = eliminate([...B, ...ends], [...f, second[0]!, second[nx - 1]!]);
+    const lev = omlev.map((v) => 1 - v), df = lev.reduce((a, b) => a + b, 0);
+    let rss = 0, pn = 0, pd = 0;
+    for (let i = 0; i < n0; i++) {
+      if (!(wn[i]! > 0)) continue;
+      const k = groupOf[i]!, u = wn[i]! / wk[k]!;
+      const e = u === 1 ? resid[k]! : yv[i]! - yin[k]! + resid[k]!;
+      rss += wn[i]! * e ** 2;
+      pn += wn[i]! * (e / (1 - u + u * omlev[k]!)) ** 2;
+      pd += wn[i]!;
+    }
+    const gcv = rss / nObs / ((nObs - dfOffset - penalty * nx + penalty * left) / nObs) ** 2;
+    const penCrit = resid.reduce((t, v, k) => t + wk[k]! * v ** 2, 0);
+    const cvMse = resid.reduce((t, v, k) => t + wk[k]! * (v / omlev[k]!) ** 2, 0) / nx;
+    return { lambda, coef, f, lev, df, gcv, cvMse, cvCrit: pn / pd, penCrit, dfCrit: dfTarget === undefined ? NaN : 3 + (dfTarget - df) ** 2 };
+  };
   const evaluate = (lambda: number): Eval => {
+    const near = nearlyAll(lambda);
+    if (near !== null) return near;
     const A = XtWX.map((row, i) => row.map((v, j) => v + lambda * Omega[i]![j]!));
     const L = cholesky(A);
     if (L === null) throw new RangeError("smoothing parameter value too extreme");
@@ -382,13 +551,14 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const fitted = Array.from({ length: n0 }, (_, i) => last.f[groupOf[i]!]!);
   // back to the scale of y (the criteria are squares; the one of a df target is not one of y)
   const back = (v: number[]): number[] => (sc === 1 ? v : v.map((t) => t * sc));
+  const level = (v: number[]): number[] => (origin === 0 ? back(v) : v.map((t) => t * sc + origin));
   const square = (v: number): number => v * sc * sc;
   return reported("smoothSpline", {
-    x: ux, y: back(last.f), w: wk, yin: back(yin), lev: last.lev, df: last.df, lambda: last.lambda, spar, ratio,
+    x: ux, y: level(last.f), w: wk, yin: level(yin), lev: last.lev, df: last.df, lambda: last.lambda, spar, ratio,
     crit: dfTarget === undefined ? square(crit) : crit,
     cvCrit: square(cv ? last.cvCrit : last.gcv), penCrit: square(last.penCrit), iter,
-    fit: { knot, nk, coef: back(last.coef), min, range },
-    fitted: back(fitted), residuals: back(yv.map((v, i) => v - fitted[i]!)), warnings,
+    fit: { knot, nk, coef: level(last.coef), min, range },
+    fitted: level(fitted), residuals: back(yv.map((v, i) => v - fitted[i]!)), warnings,
   });
 }
 

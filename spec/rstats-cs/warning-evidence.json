@@ -279,6 +279,7 @@
     "models.coxph.infinite-coefficient-kind": "Loglik converged before variable  {variables} ; beta may be infinite. ",
     "models.coxph.infinite-coefficient-list": "Loglik converged before variable  {variables} ; coefficient may be infinite. ",
     "models.coxph.infinite-coefficients": "one or more coefficients may be infinite",
+    "models.coxph.no-events": "No events were observed, so no coefficients could be estimated.",
     "models.coxph.tolerance-eps": "For numerical accuracy, tolerance should be < eps",
     "models.design.duplicate-column-name": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later one is called {values}",
     "models.design.duplicate-column-names": "{count} columns of the model matrix have the name '{column}' (a level of a factor and a variable?): the later ones are called {values}",
@@ -3527,7 +3528,12 @@
         "models.mixed.rank-deficient-one-column",
         "models.mixed.single-level-grouping",
         "models.splines.outside-boundary-knots",
-        "models.warning.prefixed"
+        "models.warning.prefixed",
+        "numerics.integrate.inf-replaced-positive",
+        "numerics.integrate.nan-replaced-positive",
+        "numerics.integrate.neg-inf-replaced-negative",
+        "numerics.integrate.not-converged-iterations",
+        "numerics.integrate.not-converged-one-iteration"
       ],
       "runtime": [
         "models.mixed-bootstrap.extreme-order-statistics",
@@ -3567,7 +3573,12 @@
         "models.mixed.rank-deficient-one-column",
         "models.mixed.single-level-grouping",
         "models.splines.outside-boundary-knots",
-        "models.warning.prefixed"
+        "models.warning.prefixed",
+        "numerics.integrate.inf-replaced-positive",
+        "numerics.integrate.nan-replaced-positive",
+        "numerics.integrate.neg-inf-replaced-negative",
+        "numerics.integrate.not-converged-iterations",
+        "numerics.integrate.not-converged-one-iteration"
       ],
       "runtime": [
         "meta.nan-produced",
@@ -3833,6 +3844,34 @@
         "models.coxph.infinite-coefficients",
         "models.coxph.tolerance-eps",
         "models.survival.iteration-nonconvergence"
+      ],
+      "runtime": [],
+      "noWarnings": false
+    },
+    "coxphWeightit": {
+      "static": [
+        "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.coxph.cluster-ignored-robust-false",
+        "models.coxph.infinite-coefficient-kind",
+        "models.coxph.infinite-coefficients",
+        "models.coxph.no-events",
+        "models.coxph.tolerance-eps",
+        "models.formula-expr.df-too-small",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
+        "models.newton-raphson.non-convergence",
+        "models.splines.outside-boundary-knots",
+        "models.survival.iteration-nonconvergence",
+        "models.survreg.invalid-status-na",
+        "models.warning.prefixed",
+        "numerics.integrate.inf-replaced-positive",
+        "numerics.integrate.nan-replaced-positive",
+        "numerics.integrate.neg-inf-replaced-negative",
+        "numerics.integrate.not-converged-iterations",
+        "numerics.integrate.not-converged-one-iteration"
       ],
       "runtime": [],
       "noWarnings": false
@@ -5605,6 +5644,35 @@
       ],
       "noWarnings": false
     },
+    "glmWeightit": {
+      "static": [
+        "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
+        "models.glm-family.noninteger-binomial-counts",
+        "models.glm-family.noninteger-binomial-successes",
+        "models.glm-family.noninteger-poisson-response",
+        "models.glm.no-informative-observations",
+        "models.glm.nonfinite-coefficients-iteration",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
+        "models.splines.outside-boundary-knots",
+        "optim.glm-fit.non-convergence",
+        "optim.glm-fit.probabilities-boundary",
+        "optim.glm-fit.rates-zero",
+        "optim.glm.boundary-stop",
+        "optim.glm.irls-inner-loop-3",
+        "optim.glm.irls-step-divergence",
+        "optim.glm.irls-step-increasing-deviance",
+        "optim.glm.irls-step-out-of-bounds",
+        "optim.glm.null-deviance-nonconvergence",
+        "optim.glm.separation-at-convergence"
+      ],
+      "runtime": [],
+      "noWarnings": false
+    },
     "goodmanKruskalGamma": {
       "static": [],
       "runtime": [],
@@ -6493,6 +6561,35 @@
       "static": [],
       "runtime": [],
       "noWarnings": true
+    },
+    "lmWeightit": {
+      "static": [
+        "meta.nan-produced",
+        "models.contrasts.variable-absent",
+        "models.formula-expr.df-too-small",
+        "models.formula.response-dropped",
+        "models.formula.term-no-columns",
+        "models.glm-family.noninteger-binomial-counts",
+        "models.glm-family.noninteger-binomial-successes",
+        "models.glm-family.noninteger-poisson-response",
+        "models.glm.no-informative-observations",
+        "models.glm.nonfinite-coefficients-iteration",
+        "models.levels.unknown-key",
+        "models.lm.complete-loss-accuracy-modulus",
+        "models.splines.outside-boundary-knots",
+        "optim.glm-fit.non-convergence",
+        "optim.glm-fit.probabilities-boundary",
+        "optim.glm-fit.rates-zero",
+        "optim.glm.boundary-stop",
+        "optim.glm.irls-inner-loop-3",
+        "optim.glm.irls-step-divergence",
+        "optim.glm.irls-step-increasing-deviance",
+        "optim.glm.irls-step-out-of-bounds",
+        "optim.glm.null-deviance-nonconvergence",
+        "optim.glm.separation-at-convergence"
+      ],
+      "runtime": [],
+      "noWarnings": false
     },
     "localeDe": {
       "static": [],

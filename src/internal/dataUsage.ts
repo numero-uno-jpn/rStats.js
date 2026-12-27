@@ -589,6 +589,12 @@ export function fitUsage(rows: readonly number[], nInput: number, given?: Usage,
   // (a sink of another input, such as an outer call's, says nothing of these rows)
   const sink = given?.nInput === nInput ? given : undefined;
   const u = new Usage("row", nInput);
+  // nothing left out, the usual case: every row used once, in order
+  if ((sink === undefined || (sink.count === 0 && sink.parts.size === 0)) && zeroWeightRows === undefined && rows.length === nInput) {
+    let i = 0;
+    while (i < nInput && rows[i] === i) i++;
+    if (i === nInput) return u.build();
+  }
   const used = new Set(rows);
   for (let i = 0; i < nInput; i++) {
     const why = sink?.reasonOf(i);

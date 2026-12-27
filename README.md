@@ -18,7 +18,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 5.2 KB gzipped).
 
-Status: **1.49.3.** The goal is to cover the numerical core of R's
+Status: **1.50.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -255,7 +255,7 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 | Multivariate analysis (`/multivariate`) | `mahalanobis`, `covWt` (`cov.wt`), `cov2cor`; `princomp` with `princompPredict` and `princompSummary`, `varimax` and `promax`; `manova`, `manovaSummary` (sequential MANOVA: Pillai, Wilks, Hotelling-Lawley and Roy); `lda`, `ldaPredict` (linear discriminant analysis); `cancor` (canonical correlation); `dist`, `asDist`, `hclust`, `cutree`, `kmeans` (cluster analysis); `silhouette` (cluster); `ckmeans` (Ckmeans.1d.dp: optimal one-dimensional k-means, 1.38.0); `classIntervals` (classInt: class intervals in all 14 styles, 1.38.0); `naiveBayes`, `naiveBayesPredict` (e1071: naive Bayes classifier, 1.38.0); `cmdscale` (classical multidimensional scaling); `ca`, `caSummary`, `caCoord` (correspondence analysis); `mjca` (multiple correspondence analysis); `sammon` and `isoMDS` (non-metric multidimensional scaling) |
 | Time series (`/timeseries`) | `acf`, `pacf`, `ccf`; `arima`, `predictArima`, `arima0`, `ar`, `specAr` (`spec.ar`), `holtWinters`, `stl`, `decompose`, `tsFilter` (`filter`), `diffinv`, `boxTest` (`Box.test`), `supsmu` (stats); `forecastArima` (`Arima`), `autoArima` (`auto.arima`), `ets`, `forecast`, `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`, `stlm`, `mstl`, `tslm`, `cvLm` (`CV`), `boxCox`, `boxCoxLambda`, `ndiffs`, `nsdiffs`, `ocsbTest`, `accuracy`, `dmTest`, `tsCV`, `naInterp`, `tsoutliers`, `tsclean`, `fourier`, `easter`, `bizdays` and the other helpers (forecast); `adfTest`, `kpssTest`, `ppTest`, `poTest`, `jarqueBeraTest`, `runsTest`, `terasvirtaTest`, `whiteTest` (tseries); `fft`, `mvfft`, `nextn`, `convolve`, `kernel`, `kernapply`, `dfKernel`, `bandwidthKernel`, `specTaper`, `specPgram`, `spectrum`, `cpgram`, `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`, `kalmanForecast`, `structTS`, `tsSmooth`, `tsdiag` |
 | Smoothing (`/smoothing`) | `loess` (R's interpolated surface in one predictor, exact statistics) with `predictLoess`, `anovaLoess`, `loessSmooth` (`loess.smooth`); `smoothSpline` (`smooth.spline`) with `predictSmoothSpline` and `nknotsSmspl` (`.nknots.smspl`); `supsmu` (with weights and periodic x), `lowess`, `runmed`, `smoothEnds`, `tukeySmooth` (`smooth`), `ksmooth`, `isoreg`; the splines package: `bs`, `ns`, `predictBasis`, `splineDesign`, `interpSpline`, `periodicSpline`, `polySpline`, `predictSpline`, `backSpline`, `splineKnots`, `splineOrder`; `ppr` with `pprPredict` (projection pursuit regression) |
-| Causal inference (`/causal`) | `match` (propensity score matching: `Matching::Match` with `ties = FALSE`, `replace = FALSE`; ATT, ATE and ATC, 1:M, caliper), `matchWeights` (`cobalt::get.w`), `weightit` (inverse probability weights: `WeightIt::weightit` with glm, cbps, ipt and ebal; ATE, ATT, ATC and ATO), `trimWeights` and `weightSummary`, `balTab` (standardized mean differences and variance ratios before and after: `cobalt::bal.tab`) and `tableOneSmd` (`tableone::ExtractSmd`); `mediate` (causal mediation analysis: `mediation::mediate`, quasi-Bayesian and bootstrap), `simSlopes` and `johnsonNeyman` (`interactions::sim_slopes`), `sobelTest`, `mediationMonteCarlo` and `moderatedMediation` (the index of moderated mediation) |
+| Causal inference (`/causal`) | `match` (propensity score matching: `Matching::Match` with `ties = FALSE`, `replace = FALSE`; ATT, ATE and ATC, 1:M, caliper), `matchWeights` (`cobalt::get.w`), `weightit` (inverse probability weights: `WeightIt::weightit` with glm, cbps, ipt and ebal; ATE, ATT, ATC and ATO), `trimWeights` and `weightSummary`, `lmWeightit`, `glmWeightit` and `coxphWeightit` (outcome models with a variance that takes the estimation of the weights into account: `WeightIt::lm_weightit`, `glm_weightit`, `coxph_weightit`), `balTab` (standardized mean differences and variance ratios before and after: `cobalt::bal.tab`) and `tableOneSmd` (`tableone::ExtractSmd`); `mediate` (causal mediation analysis: `mediation::mediate`, quasi-Bayesian and bootstrap), `simSlopes` and `johnsonNeyman` (`interactions::sim_slopes`), `sobelTest`, `mediationMonteCarlo` and `moderatedMediation` (the index of moderated mediation) |
 | Plot data (`/plot`) | the values R's plots draw, as rows for any plotting library: `survPlotData`, `cumincPlotData`, `rocPlotData`, `forestPlotData`, `funnelPlotData`, `netgraphData`, `qqPlotData`, `densityPlotData`, `boxplotData`, `ecdfPlotData`, `histPlotData`, `lmDiagnosticsData`, `coefPlotData`, `predictionBandData`, `acfPlotData`, `forecastPlotData`, `dendrogramData`, `biplotData`, `emmipData`, `emmPlotData`, `ordinalProbData`, `survTableData`, `coxphForestData`, `labbePlotData`, `baujatPlotData`, `blandAltmanPlotData`, `qccPlotData`, `cusumPlotData`, `ewmaPlotData` ([plotting the results](docs/plotting.md)) |
 
 ## Documentation
@@ -338,23 +338,23 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 36.6 / 33.3 / 48.9 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 38.9 / 33.3 / 54.2 KB |
 | `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 59.8 / 79.0 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.1 / 103.1 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 70.9 / 98.6 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 69.6 / 31.1 / 18.7 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.3 / 86.5; 89.1 KB |
-| `coxme` with all its methods (from `/mixed`) | 70.2 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.1 / 133.1 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 60.7 / 24.2 KB |
-| the influence diagnostics of lm and glm (from `/tests`) | 54.3 KB |
-| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 58.9 / 8.7 KB |
-| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 31.4 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 60.2 / 79.4 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.2 / 103.2 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.0 / 98.6 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 70.0 / 31.2 / 18.8 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.4 / 86.6; 89.2 KB |
+| `coxme` with all its methods (from `/mixed`) | 72.2 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.1 / 133.6 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 61.4 / 30.1 KB |
+| the influence diagnostics of lm and glm (from `/tests`) | 54.4 KB |
+| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 59.5 / 10.7 KB |
+| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 33.2 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 639.8 KB |
-| everything in `/emmeans` | 177.6 KB |
+| everything in the main entry point (`dist/rstats.js`) | 649.9 KB |
+| everything in `/emmeans` | 178.2 KB |
 
 (`npm run size` measures these.)
 
@@ -372,7 +372,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.3/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.50.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

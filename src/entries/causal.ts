@@ -4,8 +4,13 @@ export { match, type MatchEstimand, type MatchOptions, type MatchResult } from "
 export { matchWeights, balTab, tableOneSmd, type BalTabOptions, type BalTabResult, type TableOneSmdOptions } from "../causal/balance.js";
 export {
   weightit, trimWeights, weightSummary, type WeightitEstimand, type WeightitMethod, type WeightitOptions,
-  type WeightitResult, type CovariateColumn, type TrimWeightsOptions, type WeightSummaryGroup, type WeightSummaryResult,
+  type WeightitResult, type WeightitEstimation, type CovariateColumn,
+  type TrimWeightsOptions, type WeightSummaryGroup, type WeightSummaryResult,
 } from "../causal/weightit.js";
+export {
+  lmWeightit, glmWeightit, coxphWeightit, type LmWeightitOptions, type GlmWeightitOptions, type CoxphWeightitOptions,
+  type WeightitModelResult, type CoxphWeightitResult, type WeightitVcovType,
+} from "../causal/weightitModels.js";
 export {
   mediate, type MediateOptions, type MediateResult, type MediateEffect, type MediationModel,
 } from "../causal/mediate.js";

@@ -35,7 +35,7 @@ import { naNumber, naNumbers } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
 import { ddAdd, ddDiv, ddMul, ddSub, twoProd, twoSum, type DD } from "../special/dd.js";
-import { center, completePairs, rank, tieCounts, sumProducts3, type Center } from "../internal/summary.js";
+import { center, completePairs, rank, tieCounts, sumProducts3, quickProducts, settled, type Center, type QuickMoments } from "../internal/summary.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { correlationData } from "./testFormula.js";
 import { reported } from "../internal/warnings.js";
@@ -160,6 +160,19 @@ export function pearsonDD(x: readonly number[], y: readonly number[]): DD {
   const dy = center(y);
   if (dx === undefined || dy === undefined) return [NaN, 0];
   return pearsonOf(dx, dy);
+}
+
+/** The coefficient rounded to a double, where the quickMoments of the two variables settle it */
+export function quickPearson(x: QuickMoments, y: QuickMoments): number | undefined {
+  const xy = quickProducts(x, y);
+  const [a, b] = [x.ss, y.ss];
+  if (!(a.s[0] > 0 && b.s[0] > 0)) return undefined;
+  const s = ddDiv(xy.s, ddMul(ddSqrt(a.s), ddSqrt(b.s)));
+  const r = Math.abs(s[0]);
+  // the relative errors of the two sums of squares, halved by the root, and of the steps here
+  const lost = (xy.lost / Math.abs(xy.s[0]) + a.lost / a.s[0] + b.lost / b.s[0] + 2 ** -90) * r;
+  if (!(r + lost < 1)) return undefined;
+  return settled({ s, lost });
 }
 
 /** {@link pearsonDD} of two vectors given by their centerings (at least 2 values), for several pairs of the same vectors */

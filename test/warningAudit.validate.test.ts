@@ -22,7 +22,7 @@ function intentionalEnglish(source: string, message: string): boolean {
     message.startsWith("(-1) ") &&
     !message.endsWith("\nIn addition: iteration limit reached");
   const refitError = (source === "clmNominalTest" || source === "clmScaleTest") &&
-    /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message);
+    /^[^:\r\n]+(?::[^:\s]+)*:\s+\S[\s\S]*$/.test(message);
   // test/warningHandler.test.ts reports the letters "a", "b", "c" under the source "someTest": not a warning of the library
   const synthetic = source === "someTest";
   return optimizerText || refitError || synthetic;
@@ -34,6 +34,7 @@ describe("runtime warning audit", () => {
     expect(intentionalEnglish("clm", "(-1) optimizer text\nIn addition: iteration limit reached")).toBe(false);
     expect(intentionalEnglish("clmNominalTest", "x: refit failed")).toBe(true);
     expect(intentionalEnglish("clmScaleTest", "scale: refit failed")).toBe(true);
+    expect(intentionalEnglish("clmNominalTest", "x:g: refit failed")).toBe(true); // an interaction
     expect(intentionalEnglish("clm", "x: refit failed")).toBe(false);
     expect(intentionalEnglish("clmNominalTest", "unwrapped refit failure")).toBe(false);
     expect(intentionalEnglish("glm", "x: refit failed")).toBe(false);

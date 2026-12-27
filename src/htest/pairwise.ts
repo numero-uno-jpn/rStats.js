@@ -187,7 +187,7 @@ export function pairwiseTTest(x: Sample, g: readonly GroupLabel[], options: Pair
     const n = groups.map((s) => s.length);
     // moments of the data scaled by a power of 2 (exact), so that the variances stay in range; t has no units
     const gm = groupMoments(groups);
-    const means = gm.mean;
+    const means = gm.centred;
     let df = 0;
     for (const m of n) if (m > 1) df += m - 1;
     // every group constant: an error, as tukeyTest (R's p-values 0, or NaN for equal means)

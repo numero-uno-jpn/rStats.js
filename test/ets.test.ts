@@ -63,7 +63,8 @@ describe("ets estimation (forecast)", () => {
       const fit = ets(arr(c.x), { frequency: num(c.frequency) });
       // R's optimiser stops at lower likelihoods (AirPassengers MAM: -682.40 against -676.17 here; uspop MAN: -73.41,
       // at a level of -20.6 with a negative mean, against -40.42), so the smallest AICc can be another model
-      const differs: Record<string, string> = { air: "ETS(M,A,M)", uspop: "ETS(M,A,N)" };
+      // (lynx from 1.50.0: MAN -1014.26, AICc 2039.07 against 2052.59 of MNN; R's MAN stops at -1027.51 with means below 0)
+      const differs: Record<string, string> = { air: "ETS(M,A,M)", uspop: "ETS(M,A,N)", lynx: "ETS(M,A,N)" };
       expect(fit.method).toBe(differs[name] ?? c.method);
       expect(fit.aicc).toBeLessThan(num(c.aicc) + 1e-6 * Math.abs(num(c.aicc)));
     });

@@ -12,7 +12,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { values, type NaRmOptions } from "./basic.js";
-import { ldexp, meanDD, mean as meanOf, meanVariance, scaleToUnit, standardDeviation } from "../internal/summary.js";
+import { farOrigin, ldexp, lessOrigin, meanDD, mean as meanOf, meanVariance, scaleToUnit, standardDeviation } from "../internal/summary.js";
 import { median } from "./basic.js";
 import type { Sample } from "../htest/types.js";
 import { maxOf } from "../internal/extremes.js";
@@ -386,7 +386,13 @@ export function scale(
       let over = false;
       for (const r of rows) if (!Number.isFinite(r[j]! - c) && Number.isFinite(r[j]!) && Number.isFinite(c)) over = true;
       half[j] = over;
-      for (const r of centred) r[j] = over ? r[j]! / 2 - c / 2 : r[j]! - c;
+      // the mean less its rounding, for a column far from 0 against its spread (farOrigin): the deviations keep their digits
+      const v = center === true && !over ? col(j).filter((t) => !Number.isNaN(t)) : [];
+      const o = farOrigin([v]);
+      if (o !== 0) {
+        const m = meanOf(lessOrigin(v, o));
+        for (const r of centred) r[j] = r[j]! - o - m;
+      } else for (const r of centred) r[j] = over ? r[j]! / 2 - c / 2 : r[j]! - c;
     }
   }
   let ss: number[] | undefined;

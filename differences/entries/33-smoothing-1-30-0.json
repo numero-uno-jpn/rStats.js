@@ -519,8 +519,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **loess's interpolated surface with small cells dominated by ties** (floor(n span cell) <= 3, e.g. cars with span 0.3):\n  R's vertices there were not found and the fit differs (0.8 for that example); from 4 points per cell on it is R's, except where a value of x is repeated often (differences of about one standard error or less; R's vertices there were not found either).",
-        "ja": "- **同順位が多い小さなセルの loess の補間面** (floor(n span cell) <= 3、例えば span 0.3 の cars): R の頂点は見つかっておらず、\n  当てはめが違います (その例で 0.8)。セルあたり 4 点以上なら R と同じです。ただし x の同じ値が多く繰り返される所は違います (標準誤差 1 つ分ほどまで。ここでも R の頂点は見つかっていません)。"
+        "en": "- **loess's interpolated surface with repeated values of x**: until 1.49.3 the cells of the interpolation were not R's where values of x are repeated often or the cells are small (floor(n span cell) <= 3, e.g. cars with span 0.3), and the fit differed (0.8 for that example, up to 23% of the range of y in random data). Since 1.50.0 the cells are R's: the same in 8,993 random designs, and the fits of 3,449 designs equal to 1e-13 of the range of y (family `\"symmetric\"`: 2e-7).",
+        "ja": "- **x の同じ値が繰り返されるときの loess の補間面**: 1.49.3 までは、x の同じ値が多い所やセルが小さい所 (floor(n span cell) <= 3、例えば span 0.3 の cars) で補間のセルが R と違い、当てはめも違いました (その例で 0.8、乱数のデータで最大で y の範囲の 23%)。1.50.0 からセルは R と同じです。乱数で作った 8,993 通りの x ですべて一致し、3,449 件の当てはめは y の範囲の 1e-13 (family `\"symmetric\"` では 2e-7) 以内で一致します。"
       },
       "functions": [
         "loess"
@@ -540,19 +540,20 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/smooth130-log.md"
+        "experiments/smooth130-log.md",
+        "experiments/loess-cells/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-24"
+        "date": "2026-12-26"
       },
       "notes": "",
       "tags": [
         "area:smoothing",
         "pkg:base-r",
-        "topic:ties"
+        "topic:random"
       ]
     },
     {
@@ -864,6 +865,56 @@
         "topic:convergence",
         "topic:r-version",
         "topic:ties"
+      ]
+    },
+    {
+      "id": "D1709",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Smoothing (1.30.0)"
+        ],
+        "ja": [
+          "平滑化 (1.30.0)"
+        ]
+      },
+      "version": "1.50.0",
+      "text": {
+        "en": "- **smooth.spline chooses a false minimum of GCV where the curve goes through nearly all points**: the residuals and 1 - df/n are the rounding of a subtraction there, and their ratio can be many orders too small. R's GCV was more than 1 % below every value over a grid of spar in 80 of 600 random data sets of 10 to 100 points (41 points: R 2.0e-13 at df 40.998, the value there 0.607). `smoothSpline` computes the criterion there without the loss of digits (checked with 60 digits), so its `crit` and, now and then, its fit differ from R's. Where the criterion has two valleys both can stop at the higher one, as the search is local (39 and 38 of the 600).",
+        "ja": "- **smooth.spline は、曲線がほぼ全点を通る所で GCV の偽の最小を選びます**: そこでは残差も 1 - df/n も引き算の丸めだけになり、その比が何桁も小さくなることがあります。10〜100 点の乱数のデータ 600 組のうち 80 組で、R の GCV は spar の格子のどの値よりも 1 % 以上小さい値でした (41 点の例: R は df 40.998 で 2.0e-13、そこでの正しい値は 0.607)。`smoothSpline` はそこの基準を桁落ちなしで計算するので (60 桁の計算で確認)、`crit` と、ときに当てはめが R と違います。基準に谷が 2 つあるときは、探索が局所的なので、どちらも高いほうの谷で止まることがあります (600 組のうち 39 組と 38 組)。"
+      },
+      "functions": [
+        "smoothSpline"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "GCV of the same penalised criterion computed with 60 digits (experiments/spline-gcv)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/spline-gcv/log.ja.md",
+        "test/fix1494.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-26"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing",
+        "topic:convergence",
+        "topic:r-version",
+        "topic:random",
+        "topic:validation"
       ]
     },
     {

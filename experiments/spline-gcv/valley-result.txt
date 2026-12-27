@@ -1,0 +1,7 @@
+smoother#672 js [40.9999999999866, 0.606827969536305] R [40.9977176515652, 2.02984578195772e-13] best [8.52329574860693, 0.473150774680845]
+smoother#107 js [8.83029746530856, 3.10382254249752] R [8.83029746553594, 3.10382254230586] best [5.01865003983786, 2.96654265489747]
+smoother#198 js [31.999999999987, 4.15521533906287] R [31.9795347370478, 4.82748221212094e-18] best [7.83776348829518, 3.35536929320634]
+n10 {'n': 150, 'js not best': 13, 'R not best': 16, 'js=R': 138, 'R far below grid': 42, 'R error': 0, 'js worst +%': 116}
+n20 {'n': 150, 'js not best': 10, 'R not best': 8, 'js=R': 147, 'R far below grid': 30, 'R error': 0, 'js worst +%': 58}
+n40 {'n': 150, 'js not best': 13, 'R not best': 11, 'js=R': 150, 'R far below grid': 8, 'R error': 0, 'js worst +%': 83}
+n100 {'n': 150, 'js not best': 3, 'R not best': 3, 'js=R': 150, 'R far below grid': 0, 'R error': 0, 'js worst +%': 2}

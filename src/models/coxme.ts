@@ -26,6 +26,7 @@
 
 // generated: na-normalize.mjs (import)
 import { offsetTerms } from "./offsets.js";
+import { constantInRiskSets } from "./riskSets.js";
 import { maxOf, minOf } from "../internal/extremes.js";
 import { naOptions } from "../internal/missing.js";
 import { ldexp, mean as meanOf, norm2 } from "../internal/summary.js";
@@ -693,6 +694,12 @@ export function fitCoxme(formula: string, data: DataFrame, options: CoxmeOptions
   const constantError = (j: number): RangeError => new RangeError(`coxme: one of the covariates is a constant ('${f.colNames[j]!}')`);
   const dependentError = (j: number): RangeError => new RangeError(`coxme: the covariate '${f.colNames[j]!}' is a linear combination of the others: leave it out`);
   const constantColumn = means.findIndex((_, j) => f.x.every((row) => row[j] === f.x[0]![j]));
+  // (a covariate with one value within every risk set: its information is 0, or 1e-17 from the rounding of the means,
+  // which gave a coefficient of 1e13 or Infinity)
+  const silent = constantInRiskSets(order.map((k) => f.x[k]!), given.time, given.start, given.event, order.map((k) => strataCodes[k]!)).indexOf(true);
+  if (silent >= 0) {
+    throw constantColumn >= 0 ? constantError(constantColumn) : new RangeError(`coxme: the covariate '${f.colNames[silent]!}' has one value within every risk set: leave it out`);
+  }
   // Nearly collinear covariates (x + I(x^2), x * z with x far from 0: a calendar year, a date) are fitted in the
   // orthogonal basis of the covariates centred within the strata, as coxph's: the information squares what is left of a
   // column outside the others, and the search for the variances did not end. The likelihood is the same

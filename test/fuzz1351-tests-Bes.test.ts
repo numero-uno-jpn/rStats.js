@@ -4,6 +4,7 @@
 // messages and warnings are compared with rStats.js's warnings. The ANOVA effect sizes take the model the case names
 // (input.model): anova(lm) of two crossed factors, of one factor, the lm fit itself, car's Anova of type 2 or 3 with sum
 // contrasts, or aov with Error(id/W). See test/helpers/fuzz.ts.
+import { sameShifted } from "./helpers/farData.js";
 import { describe, expect, it } from "vitest";
 import { pf, pt } from "../src/entries/distributions.js";
 import { hedgesJ } from "../src/htest/effectSize.js";
@@ -278,6 +279,12 @@ const KNOWN: KnownFuzz[] = ([
     reason: "D1306 (NEW-Bes-1, r-inaccurate): data with a large common offset (1e8 plus values of 1e-5): R's d is up to 1.5e-5 relative off; rStats.js's is the exact d (check: the exact mean and standard deviation by BigInt sums)",
   })),
   ...["cohens_d", "hedges_g"].map((fn): KnownFuzz => ({ fn, when: (c) => nearerRoot(c) || hugeT(c), reason: "D0126, D0132: effectsize's limits from optim are off (up to 2% at |t| above 1e5, where R's own pt is a normal approximation above a noncentrality of 37.62); rStats.js's are the roots (check: pt(t, df, ncp) at each limit is nearer the level's probability, or |t| above 37.62 with only the limits differing)" })),
+  {
+    fn: "cohens_d",
+    when: (c) => c.input.y !== undefined && c.r.error === undefined &&
+      sameShifted(nums(c.input.x), nums(c.input.y), (x, y) => CALLS[c.fn]!.call({ ...c.input, x, y }, c.opts) as Any, ["value", "ciLow", "ciHigh"]),
+    reason: "D1710: two samples far from 0 against their spread (1e8 plus values of 1e-5): R rounds the two means before it subtracts them (d 0 here); rStats.js's d and limits are those of the same data less one of their values, an exact shift (check: that)",
+  },
   ...["cohens_d", "hedges_g"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => {

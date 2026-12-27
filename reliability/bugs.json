@@ -12630,6 +12630,333 @@
    "area": "regression",
    "en": "`rlm` with `psi` \"bisquare\" or \"hampel\" stopped with \"'x' is singular\" where the weights of all the rows of a small group reached 0 on the way",
    "ja": "`psi` が \"bisquare\"・\"hampel\" の `rlm` が、途中で小さな群のすべての行の重みが 0 になると \"'x' is singular\" で止まった"
+  },
+  {
+   "id": "RV470",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "low",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`multinom`: on separated data with a covariate near 1e8 the coefficients stopped halfway (with the warning that there is no maximum), with a deviance far above the limit",
+   "ja": "分離したデータに 1e8 規模の共変量があると、`multinom` の係数が (最大値がないという警告つきで) 途中で止まり、逸脱度が下限よりずっと大きかった"
+  },
+  {
+   "id": "RV471",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "linalg",
+   "en": "`minRootModulus`: with a last coefficient far below the others the smallest root was off by up to 1e-4, or 0",
+   "ja": "最後の係数がほかよりずっと小さいと、`minRootModulus` の最小の根が最大 1e-4 ずれるか 0 になった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "minRootModulus"
+    ],
+    "en": {
+     "when": "a last coefficient of about 1e-12 of the others",
+     "result": "the smallest root off by up to 1e-4"
+    },
+    "ja": {
+     "when": "最後の係数がほかの 1e-12 倍ほど",
+     "result": "最小の根が最大 1e-4 ずれた"
+    }
+   }
+  },
+  {
+   "id": "RV472",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "linalg",
+   "en": "`eigen` of a matrix that is not symmetric could go on without converging",
+   "ja": "対称でない行列の `eigen` が収束しないことがあった"
+  },
+  {
+   "id": "RV473",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`arima`: some seasonal fits stopped with \"the eigendecomposition did not converge\", and series that change seldom with \"non-finite finite-difference value\"",
+   "ja": "季節のある `arima` の一部が \"the eigendecomposition did not converge\" で、値のほとんど変わらない系列が \"non-finite finite-difference value\" で止まった"
+  },
+  {
+   "id": "RV474",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "timeseries",
+   "en": "`holtWinters` with `seasonal: \"multiplicative\"` stopped with \"L-BFGS-B needs finite values of 'fn'\" for some series",
+   "ja": "`seasonal: \"multiplicative\"` の `holtWinters` が、一部の系列で \"L-BFGS-B needs finite values of 'fn'\" で止まった"
+  },
+  {
+   "id": "RV475",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`nls` that had reached the solution could end in \"step factor reduced below minFactor\"",
+   "ja": "解に着いた `nls` が \"step factor reduced below minFactor\" で止まることがあった"
+  },
+  {
+   "id": "RV476",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rqSummary` with `se: \"rank\"` stopped with \"the path of the test could not be followed\" for some data with ties and for a response that is constant or fitted exactly",
+   "ja": "`se: \"rank\"` の `rqSummary` が、タイのある一部のデータと、一定の応答やぴったり当てはまる応答で \"the path of the test could not be followed\" で止まった"
+  },
+  {
+   "id": "RV477",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`rq` with about 12 or more coefficients often stopped with \"quantile regression vertex walk did not converge within maxit\"",
+   "ja": "係数が 12 個ほど以上の `rq` が、よく \"quantile regression vertex walk did not converge within maxit\" で止まった"
+  },
+  {
+   "id": "RV478",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`glm`: a row whose fitted mean is almost 0 or 1 and whose response is far from it could stop the fit with \"inner loop 1; cannot correct step size\"",
+   "ja": "当てはめた平均がほぼ 0 か 1 で応答がそこから遠い行があると、`glm` が \"inner loop 1; cannot correct step size\" で止まることがあった"
+  },
+  {
+   "id": "RV479",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "medium",
+   "foundBy": "user",
+   "area": "timeseries",
+   "en": "`ets` with `beta` fixed above 0.9 (or `gamma` or `alpha` near its limit), and models with multiplicative errors after a large outlier, stopped with \"no model able to be fitted\"",
+   "ja": "`beta` を 0.9 より大きく固定した `ets` (`gamma`・`alpha` を限界の近くに固定したときも) と、大きな外れ値のある乗法誤差のモデルが \"no model able to be fitted\" で止まった"
+  },
+  {
+   "id": "RV480",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "multivariate",
+   "en": "`lda` left out a combination of variables almost collinear within the groups up to a slightly larger spread than R's",
+   "ja": "`lda` が、群の中でほぼ共線の変数の組み合わせを、R より少し大きいばらつきまで捨てた",
+   "wrong": {
+    "kind": "formula",
+    "data": "special",
+    "functions": [
+     "lda"
+    ],
+    "en": {
+     "when": "variables almost collinear within the groups",
+     "result": "another singular value (0.96 for 1.00)"
+    },
+    "ja": {
+     "when": "群の中でほぼ共線の変数",
+     "result": "特異値が違った (1.00 のところ 0.96)"
+    }
+   }
+  },
+  {
+   "id": "RV481",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "survival",
+   "en": "`coxph` (and `survfit` on it), `crr`: a covariate with one value within every risk set got a coefficient made of rounding instead of NaN or an error",
+   "ja": "どのリスク集合の中でも値が 1 つの共変量に、`coxph` (とその `survfit`) と `crr` が、NaN やエラーではなく丸めから作った係数を返した",
+   "wrong": {
+    "kind": "extreme",
+    "data": "special",
+    "functions": [
+     "coxph",
+     "survfit",
+     "crr"
+    ],
+    "en": {
+     "when": "a covariate with one value within every risk set (0.2 and 0.3 by stratum)",
+     "result": "0 with a standard error near 1e9; curves with standard errors as large"
+    },
+    "ja": {
+     "when": "どのリスク集合の中でも値が 1 つの共変量 (層ごとに 0.2 と 0.3 など)",
+     "result": "係数 0、標準誤差 1e9 ほど。曲線の標準誤差も同じくらい大きかった"
+    }
+   }
+  },
+  {
+   "id": "RV482",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "meta",
+   "en": "`rma` with studies far more precise than the others: a standard error of tau2 too small or NaN, and with `method: \"DL\"` a wrong tau2",
+   "ja": "ほかよりずっと精度の高い研究があると、`rma` の tau2 の標準誤差が小さすぎるか NaN になり、`method: \"DL\"` では tau2 も誤ることがあった",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "rma"
+    ],
+    "en": {
+     "when": "variances that differ by about 1e6 or more",
+     "result": "the standard error of tau2 too small or NaN; with `\"DL\"` a wrong tau2"
+    },
+    "ja": {
+     "when": "分散が 1e6 倍ほど以上違う研究",
+     "result": "tau2 の標準誤差が小さすぎるか NaN。`\"DL\"` では tau2 も違った"
+    }
+   }
+  },
+  {
+   "id": "RV483",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "regression",
+   "en": "`multinom` with a far outlier and its square stopped before the maximum: standard errors up to 10 % too small and a wrong warning that no maximum exists",
+   "ja": "遠い外れ値とその 2 乗の項があると、`multinom` が最大の手前で止まった (標準誤差が最大 10 % 小さく、最大値がないという誤った警告が出た)",
+   "wrong": {
+    "kind": "optimum",
+    "data": "special",
+    "functions": [
+     "multinom"
+    ],
+    "en": {
+     "when": "a covariate with a far outlier, and its square",
+     "result": "standard errors 7 to 10 % too small"
+    },
+    "ja": {
+     "when": "遠い外れ値のある共変量とその 2 乗",
+     "result": "標準誤差が 7〜10 % 小さかった"
+    }
+   }
+  },
+  {
+   "id": "RV484",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "smoothing",
+   "en": "`smoothSpline`: near interpolation GCV and CV had lost their digits, and such a curve was chosen in place of the true minimum",
+   "ja": "補間に近い所の `smoothSpline` の GCV・CV が桁落ちし、本当の最小の代わりにその曲線が選ばれた",
+   "wrong": {
+    "kind": "rounding",
+    "data": "ordinary",
+    "functions": [
+     "smoothSpline"
+    ],
+    "en": {
+     "when": "few distinct x, a curve through nearly all points",
+     "result": "df 8 chosen in place of 6.90 (8 points)"
+    },
+    "ja": {
+     "when": "x の種類が少なく、曲線がほぼすべての点を通る",
+     "result": "df 6.90 のところ 8 が選ばれた (8 点)"
+    }
+   }
+  },
+  {
+   "id": "RV485",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "fuzz",
+   "area": "smoothing",
+   "en": "`loess`: where values of x are repeated often, the cells of the interpolated surface were not R's",
+   "ja": "x の同じ値が多いと、`loess` の補間面の区切り方が R と違った",
+   "wrong": {
+    "kind": "formula",
+    "data": "ordinary",
+    "functions": [
+     "loess"
+    ],
+    "en": {
+     "when": "values of x repeated often, `surface: \"interpolate\"`",
+     "result": "fitted values off by up to 23 % of the range of y in random data, usually far less"
+    },
+    "ja": {
+     "when": "x の同じ値が多く、`surface: \"interpolate\"`",
+     "result": "当てはめた値が、乱数のデータで最大 y の範囲の 23 % ずれた (多くはずっと小さい)"
+    }
+   }
+  },
+  {
+   "id": "RV486",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "user",
+   "area": "tests",
+   "en": "Group means were rounded before they were subtracted (`onewayTest`, `tTest`, the multiple comparisons, `cohensD`, `manova`, `prcomp` and others): lost digits for data far from 0 against their spread",
+   "ja": "群の平均を丸めてから引いていた (`onewayTest`・`tTest`・多重比較・`cohensD`・`manova`・`prcomp` など)。ばらつきに比べて 0 から遠いデータで桁落ちした",
+   "wrong": {
+    "kind": "rounding",
+    "data": "special",
+    "functions": [
+     "onewayTest",
+     "tTest",
+     "zTest",
+     "pairwiseTTest",
+     "TukeyHSD",
+     "cohensD",
+     "manova",
+     "prcomp"
+    ],
+    "en": {
+     "when": "values a billion times their spread (timestamps)",
+     "result": "statistics off by about 1e-6, as R's"
+    },
+    "ja": {
+     "when": "値がばらつきの 10 億倍 (時刻など)",
+     "result": "統計量が 1e-6 ほどずれた (R も同じ)"
+    }
+   }
+  },
+  {
+   "id": "RV487",
+   "since": null,
+   "fixed": "1.50.0",
+   "severity": "high",
+   "foundBy": "user",
+   "area": "timeseries",
+   "en": "`ets` (and `holt`, `hw`, `stlf`, `forecastEts`) with a trend could stop at the lower of two maxima, and another model was then chosen",
+   "ja": "トレンドのある `ets` (`holt`・`hw`・`stlf`・`forecastEts` も) が、2 つの山の低いほうで止まり、選ばれるモデルも変わることがあった",
+   "wrong": {
+    "kind": "optimum",
+    "data": "ordinary",
+    "functions": [
+     "ets",
+     "holt",
+     "hw",
+     "stlf"
+    ],
+    "en": {
+     "when": "a trend, cyclic series above all",
+     "result": "log-likelihood -130.80 for -117.35, and another model chosen"
+    },
+    "ja": {
+     "when": "トレンドのあるモデル。とくに周期的な系列",
+     "result": "対数尤度が -117.35 のところ -130.80 になり、選ばれるモデルも違った"
+    }
+   }
   }
  ]
 }

@@ -1139,6 +1139,14 @@
   "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst age = [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36];\nconst w = weightit(tr, { age, smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] }).weights;\nconst s = survfitCoxph([5, 8, 3, 12, 7, 9, 4, 11, 6, 10, 2, 13], [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0], tr.map((t, i) => [t, age[i]]), { weights: w, robust: true, newdata: [[0, 49], [1, 49]] });\ns;",
   "values": "[...s.surv[0], ...s.surv[1], ...s.stdErr[1]]"
  },
+ "lm-glm-weightit": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst w = weightit(tr, { age: [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36], smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] }, { estimand: \"ATE\" });\nconst m = lmWeightit(tr, [128, 131, 135, 142, 120, 126, 137, 130, 119, 133, 125, 129], { weightit: w });\nconst b = glmWeightit(tr, [1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0], { weightit: w, family: \"binomial\" });\nb;",
+  "values": "[...m.coefficients, ...m.se, ...b.coefficients, ...b.se]"
+ },
+ "coxph-weightit": {
+  "code": "const tr = [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0];\nconst w = weightit(tr, { age: [52, 40, 61, 58, 33, 47, 50, 45, 39, 55, 49, 36], smoker: [\"yes\", \"no\", \"yes\", \"yes\", \"no\", \"no\", \"yes\", \"no\", \"yes\", \"no\", \"no\", \"no\"] }, { estimand: \"ATE\" });\nconst f = coxphWeightit([5, 8, 3, 12, 7, 9, 4, 11, 6, 10, 2, 13], [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0], tr, { weightit: w, vcov: \"HC0\" });\nf;",
+  "values": "[...f.coefficients, ...f.se]"
+ },
  "multinom-summary": {
   "code": "const f = multinom(\"y ~ x + g\", { y: [\"a\", \"b\", \"c\", \"b\", \"a\", \"c\", \"c\", \"a\", \"b\", \"a\", \"c\", \"b\"], x: [1, 2, 3, 1.5, 2.2, 2.8, 1.9, 1.2, 3.1, 2.5, 2, 1.7], g: [\"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"u\", \"v\", \"v\", \"u\"] });\nconst s = multinomSummary(f);\ns;",
   "values": "[...f.coefficients.flat(), ...f.se.flat(), ...s.zValue.flat(), f.deviance, s.mcFadden]"

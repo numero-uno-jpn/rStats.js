@@ -20,7 +20,7 @@ JavaScript とブラウザで使える、R と互換の統計関数のライブ�
 - **どこでも動きます。** ESM のみで、依存パッケージはなく、Node 専用の API も使っていません。
   tree-shaking が効きます (`pnorm` だけなら gzip で 5.2 KB)。
 
-状態: **1.49.3。** R の stats パッケージの数値計算の中心
+状態: **1.50.0。** R の stats パッケージの数値計算の中心
 (分布・記述統計・検定・線形モデル・特殊関数・数値計算・線形代数の基本) を、R と同じ結果でカバーすることを目指しています。その先の、医学・心理学の研究の分析 (回帰モデル・生存時間解析・
 メタ分析・多変量解析・時系列・因果推論・描画用のデータ) も扱います。済んだことと対象外のことは
 [ROADMAP.ja.md](ROADMAP.ja.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md) (英語) にあります。
@@ -254,7 +254,7 @@ eigen([[2, 1], [1, 3]]).values;     // ≈ [3.618033989, 1.381966011]
 | 多変量解析 (`/multivariate`) | `mahalanobis`・`covWt` (`cov.wt`)・`cov2cor`、`princomp` と `princompPredict`・`princompSummary`、`varimax`・`promax`、`manova`・`manovaSummary` (逐次 MANOVA: Pillai・Wilks・Hotelling-Lawley・Roy)、`lda`・`ldaPredict` (線形判別分析)、`cancor` (正準相関)、`dist`・`asDist`・`hclust`・`cutree`・`kmeans` (クラスタ分析)、`silhouette` (cluster)、`ckmeans` (Ckmeans.1d.dp: 1 次元の最適な k-means、1.38.0)、`classIntervals` (classInt: 14 の style すべての階級区分、1.38.0)、`naiveBayes`・`naiveBayesPredict` (e1071: 単純ベイズ分類器、1.38.0)、`cmdscale` (古典的多次元尺度法)、`ca`・`caSummary`・`caCoord` (対応分析)、`mjca` (多重対応分析)、`sammon`・`isoMDS` (非計量多次元尺度法) |
 | 時系列 (`/timeseries`) | `acf`、`pacf`、`ccf`。`arima`、`predictArima`、`arima0`、`ar`、`specAr` (`spec.ar`)、`holtWinters`、`stl`、`decompose`、`tsFilter` (`filter`)、`diffinv`、`boxTest` (`Box.test`)、`supsmu` (stats)。`forecastArima` (`Arima`)、`autoArima` (`auto.arima`)、`ets`、`forecast`、`meanf`、`naive`、`snaive`、`rwf`、`ses`、`holt`、`hw`、`thetaf`、`croston`、`stlf`、`stlm`、`mstl`、`tslm`、`cvLm` (`CV`)、`boxCox`、`boxCoxLambda`、`ndiffs`、`nsdiffs`、`ocsbTest`、`accuracy`、`dmTest`、`tsCV`、`naInterp`、`tsoutliers`、`tsclean`、`fourier`、`easter`、`bizdays` などの補助関数 (forecast)。`adfTest`、`kpssTest`、`ppTest`、`poTest`、`jarqueBeraTest`、`runsTest`、`terasvirtaTest`、`whiteTest` (tseries)。`fft`、`mvfft`、`nextn`、`convolve`、`kernel`、`kernapply`、`dfKernel`、`bandwidthKernel`、`specTaper`、`specPgram`、`spectrum`、`cpgram`、`armaAcf`、`armaToMa`、`acf2Ar`、`arimaSim`、`makeArima`、`kalmanLike`、`kalmanRun`、`kalmanSmooth`、`kalmanForecast`、`structTS`、`tsSmooth`、`tsdiag` |
 | 平滑化 (`/smoothing`) | `loess` (1 変数では R と同じ補間面、正確な統計量) と `predictLoess`・`anovaLoess`・`loessSmooth` (`loess.smooth`)、`smoothSpline` (`smooth.spline`) と `predictSmoothSpline`・`nknotsSmspl` (`.nknots.smspl`)、`supsmu` (重みと周期つき)、`lowess`、`runmed`、`smoothEnds`、`tukeySmooth` (`smooth`)、`ksmooth`、`isoreg`。splines パッケージ: `bs`・`ns`・`predictBasis`・`splineDesign`・`interpSpline`・`periodicSpline`・`polySpline`・`predictSpline`・`backSpline`・`splineKnots`・`splineOrder`。`ppr` と `pprPredict` (射影追跡回帰) |
-| 因果推論 (`/causal`) | `match` (傾向スコアのマッチング: `ties = FALSE`・`replace = FALSE` の `Matching::Match`。ATT・ATE・ATC、1:M、キャリパー)、`matchWeights` (`cobalt::get.w`)、`weightit` (逆確率重み: glm・cbps・ipt・ebal の `WeightIt::weightit`。ATE・ATT・ATC・ATO)、`trimWeights`・`weightSummary`、`balTab` (マッチング・重み付けの前後の標準化平均差と分散比: `cobalt::bal.tab`)、`tableOneSmd` (`tableone::ExtractSmd`)、`mediate` (因果媒介分析: `mediation::mediate`、準ベイズ近似とブートストラップ)、`simSlopes`・`johnsonNeyman` (`interactions::sim_slopes`)、`sobelTest`・`mediationMonteCarlo`・`moderatedMediation` (index of moderated mediation) |
+| 因果推論 (`/causal`) | `match` (傾向スコアのマッチング: `ties = FALSE`・`replace = FALSE` の `Matching::Match`。ATT・ATE・ATC、1:M、キャリパー)、`matchWeights` (`cobalt::get.w`)、`weightit` (逆確率重み: glm・cbps・ipt・ebal の `WeightIt::weightit`。ATE・ATT・ATC・ATO)、`trimWeights`・`weightSummary`、`lmWeightit`・`glmWeightit`・`coxphWeightit` (重みを推定したことまで考えた分散でアウトカムを比べるモデル: `WeightIt::lm_weightit`・`glm_weightit`・`coxph_weightit`)、`balTab` (マッチング・重み付けの前後の標準化平均差と分散比: `cobalt::bal.tab`)、`tableOneSmd` (`tableone::ExtractSmd`)、`mediate` (因果媒介分析: `mediation::mediate`、準ベイズ近似とブートストラップ)、`simSlopes`・`johnsonNeyman` (`interactions::sim_slopes`)、`sobelTest`・`mediationMonteCarlo`・`moderatedMediation` (index of moderated mediation) |
 | 描画用のデータ (`/plot`) | R の図が描く値を、どの描画ライブラリにも渡せる行の配列で返す: `survPlotData`、`cumincPlotData`、`rocPlotData`、`forestPlotData`、`funnelPlotData`、`netgraphData`、`qqPlotData`、`densityPlotData`、`boxplotData`、`ecdfPlotData`、`histPlotData`、`lmDiagnosticsData`、`coefPlotData`、`predictionBandData`、`acfPlotData`、`forecastPlotData`、`dendrogramData`、`biplotData`、`emmipData`、`emmPlotData`、`ordinalProbData`、`survTableData`、`coxphForestData`、`labbePlotData`、`baujatPlotData`、`blandAltmanPlotData`、`qccPlotData`、`cusumPlotData`、`ewmaPlotData` ([結果の描画](docs/ja/plotting.md)) |
 
 ## 文書
@@ -333,23 +333,23 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 36.6 / 33.3 / 48.9 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 38.9 / 33.3 / 54.2 KB |
 | `qbeta` / `pt` と `qt` | 48.5 / 45.2 KB |
-| `glm` と `glmSummary` / `glm` とそのすべての関数 | 59.8 / 79.0 KB |
-| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 46.1 / 103.1 KB |
-| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 70.9 / 98.6 KB |
-| `polr` / `rlm` / `nls` (`/regression` から) | 69.6 / 31.1 / 18.7 KB |
-| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 42.3 / 86.5、89.1 KB |
-| `coxme` とすべての関数 (`/mixed` から) | 70.2 KB |
-| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 109.1 / 133.1 KB |
-| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 60.7 / 24.2 KB |
-| lm と glm の影響診断 (`/tests` から) | 54.3 KB |
-| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 58.9 / 8.7 KB |
-| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 31.4 KB |
+| `glm` と `glmSummary` / `glm` とそのすべての関数 | 60.2 / 79.4 KB |
+| `lmer` (`/mixed` から) / `lmerSummary`・`lmerContest`・`lmerAnova` も | 46.2 / 103.2 KB |
+| `glmer` (`/mixed` から) / `glmerSummary`・`glmerAnova`・`glmerPredict` も | 71.0 / 98.6 KB |
+| `polr` / `rlm` / `nls` (`/regression` から) | 70.0 / 31.2 / 18.8 KB |
+| `clm` (`/regression` から) / すべての関数つき、`clmm` とすべての関数 (`/mixed` から) | 42.4 / 86.6、89.2 KB |
+| `coxme` とすべての関数 (`/mixed` から) | 72.2 KB |
+| `rmaMh` と `rmaPeto` / `rmaMv` とその関数 / `rmaGlmm` (`/tests` から) | 38.6 / 109.1 / 133.6 KB |
+| Conover と Nemenyi の検定 / `varRoc`・`covRoc`・`powerRocTest` (`/tests` から) | 61.4 / 30.1 KB |
+| lm と glm の影響診断 (`/tests` から) | 54.4 KB |
+| `loess` とその関数 / `smoothSpline` とその予測 (`/smoothing` から) | 59.5 / 10.7 KB |
+| `nlm`・`nlminb`・`constrOptim` (`/numerics` から) / `mle` とその関数 (`/regression` から) | 24.0 / 33.2 KB |
 | `fft` と `specPgram` / `structTS` と `tsSmooth` (`/timeseries` から) | 8.1 / 19.9 KB |
 | `bs`・`ns`・`interpSpline` (`/smoothing` から) / `free1way` とその要約・区間・検出力 (`/tests` から) | 8.0 / 81.2 KB |
-| メインの入口のすべて (`dist/rstats.js`) | 639.8 KB |
-| `/emmeans` のすべて | 177.6 KB |
+| メインの入口のすべて (`dist/rstats.js`) | 649.9 KB |
+| `/emmeans` のすべて | 178.2 KB |
 
 (`npm run size` で測れます。)
 
@@ -367,7 +367,7 @@ double-double 演算で計算しているためです。詳しくは [docs/ja/ac
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.49.3/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.50.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

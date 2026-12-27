@@ -333,6 +333,10 @@ const labels: Record<string, string> = {
   param: "パラメータ",
   paramNames: "パラメータの名前",
   estimand: "推定対象",
+  vcovType: "分散の種類",
+  estimation: "重みの推定",
+  design: "デザイン",
+  focal: "焦点となる群",
   total: "合計",
   remainder: "残り",
   cases: "症例",
@@ -1089,6 +1093,7 @@ const terms: Record<string, string> = {
   "Gamma": "ガンマ",
   "inverse.gaussian": "逆ガウス",
   "quasibinomial": "準二項",
+  asympt: "asympt (重みの推定を考慮)",
   "quasipoisson": "準 Poisson",
   "negative.binomial": "負の二項",
   // (1.44.2: the strings of results that had no term)

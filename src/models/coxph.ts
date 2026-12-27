@@ -28,6 +28,7 @@ import type { GroupLabel } from "../htest/groups.js";
 import { checkLevelsKeys, numberLevels, type LevelsOption } from "../internal/levels.js";
 import { ldexp, mean, scaleToUnit } from "../internal/summary.js";
 import { mergeTiedTimes } from "./tiedTimes.js";
+import { constantInRiskSets } from "./riskSets.js";
 import { covarianceOfDesign, designBasis, ILL_CONDITIONED, rowOnBasis, toBasis } from "./designBasis.js";
 import { solveUpper } from "./mixedBasis.js";
 import { reported, Warnings } from "../internal/warnings.js";
@@ -1675,6 +1676,12 @@ export function fitCoxph(
   let totalWeight = 0;
   for (const v of w) totalWeight += weightExp === 0 ? v : ldexp(v, -weightExp);
   const xs = order.map((k) => x[keep[k]!]!.slice());
+  // a column with one value within every risk set of an event says nothing about its coefficient. The rounding of its
+  // risk-set means left an information of about 1e-17 instead of 0, and with no other column to compare it with the
+  // coefficient was 0 with a standard error near 1e9 (R's too, for some values; experiments/night-1227/log.ja.md)
+  const sortedTime = order.map((k) => mergedTime[k]!);
+  const sortedStart = mergedStart === undefined ? undefined : order.map((k) => mergedStart[k]!);
+  const silent = constantInRiskSets(xs, sortedTime, sortedStart, order.map((k) => status[keep[k]!] === 1), order.map((k) => stratumOf[k]!));
   const means = new Array<number>(p).fill(0);
   // the scale of column j is scales[j] 2^-shift[j]
   const scales = new Array<number>(p).fill(1);
@@ -1708,9 +1715,10 @@ export function fitCoxph(
     means[j] = ldexp(fit.m, shift[j]!);
     scales[j] = fit.s;
   }
+  silent.forEach((is, j) => { if (is) for (const row of xs) row[j] = 0; });
   const data: SortedData = {
-    time: order.map((k) => mergedTime[k]!),
-    ...(mergedStart === undefined ? {} : { start: order.map((k) => mergedStart![k]!) }),
+    time: sortedTime,
+    ...(sortedStart === undefined ? {} : { start: sortedStart }),
     event: order.map((k) => status[keep[k]!] === 1),
     weight: fitW,
     x: xs,

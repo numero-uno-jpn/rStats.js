@@ -119,14 +119,15 @@ export function onewayTest(
   if (k < 2) throw new RangeError("not enough groups");
   const ni = groups.map((s) => s.length);
   if (ni.some((n) => n < 2)) throw new RangeError("not enough observations");
-  const mi = gm.mean;
+  // (their differences alone matter)
+  const mi = gm.centred;
   const vi = gm.variance;
   const N = ni.reduce((a, b) => a + b, 0);
   let statistic: number;
   let df2: number;
   let own: { mean: number; variance: number; k: number }[] | undefined;
   if (varEqual) {
-    const m = gm.grandMean;
+    const m = gm.centredGrand;
     let between = 0;
     let within = 0;
     for (let i = 0; i < k; i++) {

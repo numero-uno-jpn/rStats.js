@@ -1,0 +1,10 @@
+import * as R from "../n6/fixed.mjs";
+const p=(n,f)=>{try{console.log(n,JSON.stringify(f(),(q,v)=>typeof v==="number"&&!Number.isFinite(v)?String(v):v))}catch(e){console.log(n,String(e).slice(0,200))}};
+const time=[1,2,3,4,5,6,7,8],st=[0,1,2,1,1,2,1,0];const out=f=>[f.coefficients??f.coef,f.se??f.stdErr,f.converged,f.warnings];
+for(const c of [.7,.5,1,0])p("crr constant "+c,()=>out(R.crr(time,st,time.map(()=>[c]))));
+for(const c of [.7,.5,.3])p("crr early, rest "+c,()=>out(R.crr(time,st,time.map((_,i)=>[i===0?.1:c]))));
+p("crr with z, silent",()=>out(R.crr(time,st,time.map((_,i)=>[i===0?.1:.7,[3,1,4,1,5,9,2,6][i]]))));
+p("crr collinear",()=>out(R.crr(time,st,time.map((_,i)=>[[3,1,4,1,5,9,2,6][i],2*[3,1,4,1,5,9,2,6][i]]))));
+const d={t:[3,5,7,2,9,4,6,8,1,10,11,12],e:[1,1,0,1,1,1,1,0,1,1,1,1],s:[1,1,1,1,2,2,2,2,3,3,3,3],g:["a","b","a","b","a","b","a","b","a","b","a","b"],z:[3,1,4,1,5,9,2,6,5,3,5,8]};d.z2=d.z.map(v=>2*v);d.k=d.t.map(()=>.7);
+const co=f=>[f.coefficients??f.fixef,f.se,f.warnings];
+p("coxme collinear",()=>co(R.coxme("Surv(t, e) ~ z + z2 + (1 | g)",d)));p("coxme constant",()=>co(R.coxme("Surv(t, e) ~ k + (1 | g)",d)));p("coxme constant + z",()=>co(R.coxme("Surv(t, e) ~ k + z + (1 | g)",d)));p("coxme s silent + z",()=>co(R.coxme("Surv(t, e) ~ s + z + strata(s) + (1 | g)",d)));p("coxme s silent",()=>co(R.coxme("Surv(t, e) ~ s + strata(s) + (1 | g)",d)));

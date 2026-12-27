@@ -31,6 +31,9 @@ const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
     [/^f \{"df1":1e\+300,"df2":[\d.e-]+\}$/, "1.49.2 F1: qf with large df1"],
     [/^f \{"df1":[\d.e+-]+,"df2":"Infinity"\}$/, "1.49.2 J7: distSummary of F with df2 = Infinity, the chi-square over df1 (NaN before)"]],
   G3: [
+    // values that differ by 1 or 2 units in the last place: the deviations from the exact mean (1.75, -0.25, -1.25, -0.25
+    // times 2^-53 for v30), where they were taken from the mean rounded to double (experiments/far-from-zero)
+    [/^scale v(30|36) /, "1.50.0 scale: the deviations without the rounding of the mean (D1710)"],
     // n p = 101 * (k / 101) a hair off a whole number: the value of type 1 and 2 there (review3 descriptive D7)
     [/^quantileR n101 type[12]$/, "1.49.2 J8: quantile of types 1 to 3 at a whole n p"],
     // a value on a made break up to rounding is on it (review3 descriptive D9)

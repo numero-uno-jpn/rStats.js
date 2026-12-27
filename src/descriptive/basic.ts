@@ -25,6 +25,8 @@ import {
   wideSum,
   wideSumAdd,
   wideSumValue,
+  quickMean,
+  quickVariance,
 } from "../internal/summary.js";
 import { ddMul, type DD } from "../special/dd.js";
 import { roundScaled, splitDouble } from "../linalg/dot.js";
@@ -56,7 +58,11 @@ export interface NaRmOptions {
 export function values(x: Sample, naRm: boolean | undefined): number[] | undefined
  {
   const out: number[] = [];
-  for (let i = 0; i < x.length; i++) {
+  let i = 0;
+  while (i < x.length && !Number.isNaN(x[i]) && x[i] !== undefined) i++;
+  // (nearly always nothing is missing: a plain copy)
+  if (i === x.length) return Array.isArray(x) ? x.slice() : Array.from(x);
+  for (i = 0; i < x.length; i++) {
     const v = x[i]!;
     if (Number.isNaN(v)) {
       if (!naRm) return undefined;
@@ -195,6 +201,10 @@ export function mean(x: Sample, options: MeanOptions = {}): number
    checkOptions(options, MEAN_KEYS, "mean"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
   const trim = options.trim ?? 0;
+  if (trim === 0) {
+    const quick = quickMean(x);
+    if (quick !== undefined) return quick;
+  }
   // an empty vector (after naRm) gives NaN before trim is looked at; a missing value after it
   let left = x.length;
   if (options.naRm) for (let i = 0; i < x.length; i++) if (Number.isNaN(x[i]!)) left--;
@@ -317,6 +327,8 @@ export function variance(x: Sample, options: NaRmOptions = {}): number
    if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "variance", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, VARIANCE_KEYS, "variance"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
+  const quick = quickVariance(x);
+  if (quick !== undefined) return quick;
   const v = values(x, options.naRm);
   return v === undefined ? NaN : varianceOf(v);
 }
@@ -338,6 +350,8 @@ export function sd(x: Sample, options: NaRmOptions = {}): number
    if (options === null || (typeof options !== "object" && options !== undefined) || arguments[2] instanceof Set) options = notOptions(options, arguments, "sd", ["naRm: ...","naRm: ...","naRm"]); // generated: option-keys.mjs
    checkOptions(options, SD_KEYS, "sd"); // generated: option-keys.mjs
    x = naNumbers(x); // generated: na-normalize.mjs
+  const quick = quickVariance(x);
+  if (quick !== undefined) return Math.sqrt(quick);
   const v = values(x, options.naRm);
   return v === undefined ? NaN : standardDeviation(v);
 }

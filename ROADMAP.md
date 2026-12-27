@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.50.0: outcome models that take the estimated weights into account (`lmWeightit`, `glmWeightit`, `coxphWeightit`), `cluster` of
+`survfit`, faster means, variances, tests, sorting and `lm` on long data, and faults found by comparing with R (`rq`, `ets`,
+`smoothSpline`, `loess`, `coxph`, `rma` and others).
+
 1.49.3: faults found by comparing 42 functions or sets of functions with R on random data (`rlm`, `smoothSpline`, `survreg`, `nls`,
 `geeglm`, `coxZph` and others), and `timeROCCompare` with adjusted p-values about 1000 times faster (experiments/fuzz-nucbox-2026-12-25.ja.md).
 

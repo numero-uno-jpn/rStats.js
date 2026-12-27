@@ -516,6 +516,22 @@
         }
       },
       {
+        "id": "estimation",
+        "type": "typescript-type",
+        "tsType": "WeightitEstimation | null",
+        "description": "The model of the weights, for the variances that take their estimation into account (R's attribute `Mparts`);\nnull after {@link trimWeights}, whose weights are no longer those of the model.",
+        "required": false,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "warnings",
         "type": "string-vector",
         "tsType": "string[]",
@@ -939,7 +955,8 @@
       "test/levels1451.test.ts",
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",
-      "test/weightit.test.ts"
+      "test/weightit.test.ts",
+      "test/weightitModels.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/causal.json",

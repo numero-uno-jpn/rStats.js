@@ -1,0 +1,5 @@
+import { readFileSync, writeFileSync } from "node:fs"; const S = process.argv[2], N = await import(S + "/bnew/fixed.mjs"); let z = 99; const u = () => (z = (z * 48271) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.283185307 * u());
+const D = []; for (const e of JSON.parse(readFileSync(S + "/spl.json"))) if (["smoother#672", "smoother#198", "smoother#107"].includes(e.id)) D.push({ id: e.id, x: e.x, y: e.y });
+for (let t = 0; t < 600; t++) { const n = [10, 20, 40, 100][t % 4], x = Array.from({ length: n }, () => +(u() * 10).toFixed(3)), k = [0, 0.5, 1, 3][Math.floor(t / 4) % 4]; D.push({ id: `n${n}`, x, y: x.map((v) => Math.sin(k * v) + 0.4 * g()) }); }
+for (const d of D) { const f = N.smoothSpline(d.x, d.y); d.js = [f.df, f.cvCrit]; let b = [NaN, Infinity]; for (let s = -1.5; s <= 1.5001; s += 0.05) { try { const h = N.smoothSpline(d.x, d.y, { spar: s }); if (h.cvCrit < b[1]) b = [h.df, h.cvCrit]; } catch {} } d.grid = b; }
+writeFileSync(S + "/val/d.json", JSON.stringify(D));

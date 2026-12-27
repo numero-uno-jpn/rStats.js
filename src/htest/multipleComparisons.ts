@@ -225,14 +225,15 @@ const upperRange = (q: number, k: number, df: number): number => ptukey(Math.abs
 
 /**
  * Group means, and the pooled variance sum (n_i - 1) s_i^2 / sum (n_i - 1) with its degrees of freedom, of the data
- * scaled by 2^-k (exact; the variances then stay in range). Means and standard errors are multiplied by 2^k for output
+ * scaled by 2^-k (exact; the variances then stay in range). Means and standard errors are multiplied by 2^k for output.
+ * `m` is for differences: the means less `origin` (groupMoments)
  */
-export function pooled(d: Layout): { m: number[]; s2: number; df: number; k: number } {
+export function pooled(d: Layout): { m: number[]; s2: number; df: number; k: number; origin: number } {
   const gm = groupMoments(d.groups);
   let df = 0;
   for (const n of gm.n) if (n > 1) df += n - 1;
   checkPooledVariance(df, gm.ssWithin);
-  return { m: gm.mean, s2: gm.ssWithin / df, df: d.N - d.k, k: gm.k };
+  return { m: gm.centred, s2: gm.ssWithin / df, df: d.N - d.k, k: gm.k, origin: gm.origin };
 }
 
 /**
@@ -521,7 +522,7 @@ export function tamhaneT2Test(
   const m = d.k * (d.k - 1) / 2;
   const statistic = lowerTable(d.k, (i, j) => {
     const se2 = gm.variance[i]! / d.n[i]! + gm.variance[j]! / d.n[j]!;
-    return (gm.mean[i]! - gm.mean[j]!) / Math.sqrt(se2);
+    return (gm.centred[i]! - gm.centred[j]!) / Math.sqrt(se2);
   });
   const pValue = lowerTable(d.k, (i, j) => {
     const t = statistic[i - 1]![j]!;
@@ -568,7 +569,7 @@ export function gamesHowellTest(x: Sample, g: readonly GroupLabel[], options: Gr
   const d = levelsLayout(x, g, options.levels, "gamesHowellTest");
   // moments of the data scaled by a power of 2 (exact), so that the variances stay in range; q and df have no units
   const gm = groupMoments(d.groups);
-  const m = gm.mean;
+  const m = gm.centred;
   const w = gm.variance.map((v, i) => v / d.n[i]!);
   const q = lowerTable(d.k, (i, j) => ((m[i]! - m[j]!) / Math.sqrt(w[i]! + w[j]!)) * Math.SQRT2);
   const p = lowerTable(d.k, (i, j) => {

@@ -16,7 +16,7 @@
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { qnorm } from "../distributions/normal.js";
 import { pt, pt1, qt, qt1 } from "../distributions/t.js";
-import { completePairs, dropNaN, ldexp, ldexpWide, meanVariance, scaleToUnit } from "../internal/summary.js";
+import { completePairs, dropNaN, ldexp, ldexpWide, meanDifference, meanLess, meanVariance, scaleToUnit } from "../internal/summary.js";
 import { reported } from "../internal/warnings.js";
 import { unirootCore } from "../numerics/integrate.js";
 import { hedgesJ } from "./effectSize.js";
@@ -614,7 +614,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     k = sc.k;
     const v = sc.groups[0]!;
     tt = tTestMoments(v, undefined, false, false);
-    effect = tt.mx - ldexp(mu, -k);
+    effect = meanLess(v, ldexp(mu, -k), tt.mx);
     m = { design: "one", n: v.length, delta: effect, s: Math.sqrt(tt.vx) };
   } else if (paired) {
     const [a0, b0] = completePairs(Array.from(x), Array.from(y!));
@@ -630,7 +630,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     const { s1, s2, sdif, oneMinusR } = sd;
     // (the SD of the differences directly: s1² + s2² - 2 r s1 s2 cancels for r near 1; 1 - r from it, in pairSpread)
     effect = tt.mx - ldexp(mu, -k);
-    m = { design: "paired", n: d.length, delta: ma.mean - mb.mean - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
+    m = { design: "paired", n: d.length, delta: meanDifference(a, b, ma.mean, mb.mean) - ldexp(mu, -k), s1, s2, sdif, oneMinusR };
     // 1.44.3 (Y3): where x or y is constant, the correlation of the pairs (1 - r: 0/0) is undefined. TOSTER warns as
     // cor() does and stops (its SMD row is NA where it does not); here the correction that needs r is an error that
     // says so (before: the root finder's "lower < upper is not fulfilled"), and the standardised difference without it
@@ -650,7 +650,7 @@ export function tTOST(x: Sample, y?: Sample, options: TTOSTOptions = {}): TTOSTR
     const [a, b] = sc.groups as [number[], number[]];
     tt = tTestMoments(a, b, false, varEqual);
     if (a.length < 2 || b.length < 2) throw new RangeError("not enough observations: at least 2 are needed in each sample");
-    effect = tt.mx - tt.my! - ldexp(mu, -k);
+    effect = tt.delta! - ldexp(mu, -k);
     m = { design: "two", n1: a.length, n2: b.length, delta: effect, s1: Math.sqrt(tt.vx), s2: Math.sqrt(tt.vy!) };
   }
   return attachUsage(tostCore("tTOST", effect, k, tt.stdErr, k, tt.df, tt.method, m, k, s, given, pairWarnings), sampleUsage(x, y, paired));

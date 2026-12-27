@@ -306,7 +306,10 @@ export interface TiedRank {
  * check loss
  */
 export function tiedStarts(problem: CheckLoss, vertex: RqVertex, count: number): { basis: number[]; residual: number[]; moved: number[]; g: DD[] }[] {
-  const { q, y } = problem, size = q.reduce((m, row, i) => Math.max(m, Math.abs(ddSub([y[i]!, 0], ddDot(row, vertex.g))[0])), 0) || 1;
+  const { q, y } = problem, residuals = q.reduce((m, row, i) => Math.max(m, Math.abs(ddSub([y[i]!, 0], ddDot(row, vertex.g))[0])), 0);
+  // (a response that is fitted exactly: its residuals are 0 but for the rounding of the data, by which nothing would be
+  // moved, and the ties would stay; the size of the response then, 1.49.4)
+  const largest = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0), exact = residuals <= 64 * Number.EPSILON * largest, size = (exact ? largest : residuals) || 1;
   const starts: { basis: number[]; residual: number[]; moved: number[]; g: DD[] }[] = [];
   // (a fixed sequence without a pattern, so that a call repeated gives the same: Park and Miller 1988, "minimal standard")
   let state = 1;
@@ -320,7 +323,7 @@ export function tiedStarts(problem: CheckLoss, vertex: RqVertex, count: number):
     const solve = (u: readonly number[]): DD[] => inverse.map((row) => row.reduce<DD>((s, a, k) => ddAdd(s, ddMulNum(a, u[found.basis[k]!]!)), ZERO));
     const less = (u: readonly number[], g: readonly DD[]): number[] => u.map((a, i) => (found.basis.includes(i) ? 0 : ddSub([a, 0], ddDot(q[i]!, g))[0]));
     const g = solve(y);
-    const residual = less(y, g), change = less(v, solve(v));
+    const residual = exact ? y.map(() => 0) : less(y, g), change = less(v, solve(v));
     starts.push({ basis: found.basis, g, residual, moved: residual.map((r, i) => r + change[i]!) });
   }
   return starts;
@@ -379,7 +382,7 @@ export function tiedRankLimit(rank: TiedRank, tau: number, direction: 1 | -1, cr
 
 function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][number], tau: number, direction: 1 | -1, critical: number, upsideDown: boolean): { b: number; choice: boolean } | undefined {
   const n = own.length, q = others[0]!.length;
-  const size = start.residual.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1;
+  const largest = (r: readonly number[]): number => r.reduce((m, v) => Math.max(m, Math.abs(v)), 0), size = largest(start.residual) || largest(start.moved) || 1;
   const c0 = start.residual.map((v) => v / size), c1 = start.moved.map((v) => v / size);
   /** The residuals under a basis: c - b d for the data, e - b d for the response moved */
   const lines = (basis: readonly number[]): { c: number[]; e: number[]; d: number[] } | undefined => {
@@ -419,7 +422,9 @@ function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][nu
   const target = direction < 0 ? critical : -critical, past = (t: number): boolean => (direction < 0 ? t >= target : t <= target);
   let choice = false;
   if (past(state.t)) return { b: start.at, choice };
-  let b = 0, moved = 0;
+  // `left`: the row that left the basis at `moved`. Its residual is 0 there and so not again under this basis, but by its
+  // rounding it could be met a second time, with no exchange possible (1.49.4)
+  let b = 0, moved = 0, left = -1;
   for (let iteration = 0; iteration < 100 * n; iteration++) {
     const ln = lines(state.basis);
     if (ln === undefined) return undefined;
@@ -427,9 +432,8 @@ function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][nu
     let k = -1, next0 = 0;
     for (let i = 0; i < n; i++) {
       const d = ln.d[i]!;
-      if (state.basis.includes(i) || Math.abs(d) <= 1e-12) continue;
+      if (i === left || state.basis.includes(i) || Math.abs(d) <= 1e-12) continue;
       const root = ln.e[i]! / d, ahead = (root - moved) * direction;
-      // (the row that left the basis at this very place is not met again)
       if (ahead > 1e-13 * (1 + Math.abs(root)) && (k < 0 || (root - next0) * direction < 0)) { k = i; next0 = root; }
     }
     if (k < 0) return { b: direction * Infinity, choice };
@@ -456,6 +460,8 @@ function tiedPath({ others, own, scale }: TiedRank, start: TiedRank["starts"][nu
     if (next === undefined) return undefined;
     const t = score(next.basis, next.positive, next.a);
     if (past(t)) return { b: (b + ((at - b) * (target - state.t)) / (t - state.t)) * size + start.at, choice };
+    const stays: readonly number[] = next.basis;
+    left = state.basis.find((i) => !stays.includes(i)) ?? -1;
     b = at; moved = next0; state = { basis: next.basis, positive: next.positive, t };
   }
   return undefined;

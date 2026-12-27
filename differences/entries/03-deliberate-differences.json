@@ -1558,6 +1558,227 @@
       ]
     },
     {
+      "id": "D1710",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.50.0",
+      "text": {
+        "en": "- **Tests of data far from 0 against their spread** (`oneway.test`, `t.test`, `pairwise.t.test`, BSDA's `z.test`, effectsize's `cohens_d`, TOSTER's `t_TOST`, `manova`, `prcomp`, `princomp`): R rounds the means to doubles before it subtracts them. For values of 2^30 with a spread of about 1 its t and F were off by up to 3e-6 (2^20: 2e-8), measured against R's own values for the same data less that offset, an exact shift. `onewayTest`, `tTest`, `pairwiseTTest`, `zTest`, `cohensD`, `tTOST`, `manova`, `prcomp` and `princomp` take the means of the data less one of their values: the first three and `manova` agree with those values of R's to 2e-14, and all give the same for the data and the shifted data. (`paired` tests of differences and `var.test` were not affected.)",
+        "ja": "- **ばらつきに比べて 0 から遠いデータの検定** (`oneway.test`、`t.test`、`pairwise.t.test`、BSDA の `z.test`、effectsize の `cohens_d`、TOSTER の `t_TOST`、`manova`、`prcomp`、`princomp`): R は平均を倍精度に丸めてから引きます。値が 2^30、ばらつきが約 1 のデータでは、t と F が最大 3e-6 ずれました (2^20 では 2e-8)。比べた相手は、同じデータからそのオフセットを誤差なしで引いたときの R 自身の値です。`onewayTest`、`tTest`、`pairwiseTTest`、`zTest`、`cohensD`、`tTOST`、`manova`、`prcomp`、`princomp` は、データの 1 つの値を引いてから平均を取ります。最初の 3 つと `manova` は R のその値と 2e-14 まで一致し、どれもオフセットを引く前と後で同じ結果になります (差の対応のある検定と `var.test` には影響しません)。"
+      },
+      "functions": [
+        "cohensD",
+        "manova",
+        "onewayTest",
+        "pairwiseTTest",
+        "prcomp",
+        "princomp",
+        "tTOST",
+        "tTest",
+        "zTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/far-from-zero/log.ja.md",
+        "test/farFromZero.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-26"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "area:hypothesis-tests",
+        "area:linear-algebra",
+        "area:multiple-comparisons",
+        "area:multivariate-analysis",
+        "pkg:BSDA",
+        "pkg:TOSTER",
+        "pkg:effectsize",
+        "topic:large"
+      ]
+    },
+    {
+      "id": "D1711",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.50.0",
+      "text": {
+        "en": "- **A covariate with one value within every risk set** (survival's `coxph` and `survfit` on it, cmprsk's `crr`; a variable of the strata, a value that differs only in a row never at risk with another): it says nothing about its coefficient. R's answer depends on the rounding of the means: NA for some values, for others a coefficient of 0 with a standard error of 1e9 to 1e13 (and standard errors of 1e6 or more for the curves), in `crr` 0 with 7e15 or an error. `coxph` compares the values themselves: NaN always, and the curves are those without the covariate. `crr` and `coxme` always stop with an error.",
+        "ja": "- **どのリスク集合の中でも値が 1 つしかない共変量** (survival の `coxph` とその `survfit`、cmprsk の `crr`。層を表す変数や、ほかの行と一緒にリスク集合に入らない行だけ値が違う変数): 係数について何の情報もありません。R の答えは平均の丸めしだいで変わります。ある値では NA、別の値では係数 0・標準誤差 1e9〜1e13 (曲線の標準誤差も 1e6 以上) になり、`crr` では 0 と 7e15、またはエラーになります。`coxph` は値そのものを比べるので、いつも NaN を返し、曲線はその共変量がないときと同じです。`crr` と `coxme` は、いつもエラーになります。"
+      },
+      "functions": [
+        "coxme",
+        "coxph",
+        "crr",
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/night-1227/log.ja.md",
+        "test/night1227.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-27"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "area:survival-analysis",
+        "pkg:cmprsk",
+        "pkg:coxme",
+        "pkg:survival"
+      ]
+    },
+    {
+      "id": "D1712",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.50.0",
+      "text": {
+        "en": "- **`rma` where some studies are far more precise than the others** (as many as there are coefficients, by about 1e6 or more in the variances): the traces of the projection matrix cancel. In 120 random sets with variances down to 1e-12, R's tau2 of DerSimonian-Laird or its standard error was off in 3 (0.0037 instead of 0) and one REML fit did not converge. `rma` forms the traces, Q and the projection matrix from contrasts to the precise studies there: 500 sets agree with 70 digits to 5e-9.",
+        "ja": "- **ほかの研究より極端に精度の高い研究があるときの `rma`** (係数の数以下の研究で、分散が約 1e6 倍以上違うとき): 射影行列のトレースで桁落ちが起きます。分散を 1e-12 まで小さくした乱数の 120 組のうち、R では 3 組で DerSimonian-Laird などの tau2 や標準誤差がずれ (0 のはずが 0.0037)、REML の 1 組が収束しませんでした。`rma` は、そのときだけ、トレース・Q・射影行列を精度の高い研究との対比から求めます。500 組で 70 桁の計算と 5e-9 まで一致します。"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/night-1227/log.ja.md",
+        "test/night1227.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-27"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:base-r",
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1713",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.50.0",
+      "text": {
+        "en": "- **Curves of a Cox model for rows whose linear predictor is far above its centre** (`survfit`, `survfitCoxph`; about 30 or more, as with an interaction of a factor with a covariate far from 0): R raises the baseline survival, rounded to a double, to the power of the relative risk. With a difference of 37.3 the curve was 1 up to the last event and then 0.169 instead of 0.238; less 37 from the covariate, R gives rStats.js's curve. (D1695 is the case where the hazard leaves the range of doubles.)",
+        "ja": "- **線形予測子が中心よりずっと大きい行の Cox モデルの曲線** (`survfit`、`survfitCoxph`。差が約 30 以上のとき。因子と、0 から遠い共変量との交互作用などで起きます): R は、倍精度に丸めた基準の生存率を相対リスクでべき乗します。差が 37.3 の例では、曲線が最後のイベントまで 1 のままで、そこで 0.238 ではなく 0.169 になりました。共変量から 37 を引くと、R も rStats.js と同じ曲線を返します (D1695 は、ハザードが倍精度の範囲を出る場合です)。"
+      },
+      "functions": [
+        "survfit",
+        "survfitCoxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/night-1227/log.ja.md",
+        "test/night1227.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-27"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D1405",
       "kind": "item",
       "section": {

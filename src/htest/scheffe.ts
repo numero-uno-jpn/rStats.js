@@ -135,7 +135,7 @@ export function scheffePostHoc(x: Sample, g: readonly GroupLabel[], options: Sch
   if (Array.from(x).some((v) => v === Infinity || v === -Infinity)) throw new RangeError("infinite values are not allowed");
   const d = layout(x, g);
   // (the means and the variance of the data scaled by 2^-e, exactly: the estimates are scaled back below)
-  const { m, s2, df, k: e } = pooled(d);
+  const { m, s2, df, k: e, origin } = pooled(d);
   const k = d.k;
   let cols: number[][];
   let names: string[];
@@ -175,6 +175,9 @@ export function scheffePostHoc(x: Sample, g: readonly GroupLabel[], options: Sch
       est += c[i]! * m[i]!;
       v += (c[i]! * c[i]!) / d.n[i]!;
     }
+    // (m is less the origin of data far from 0: put back for a column that does not sum to 0)
+    const sum = origin === 0 ? 0 : c.reduce((a, b) => a + b, 0);
+    if (Math.abs(sum) > 1e-12 * Math.max(...c.map(Math.abs))) est += sum * origin;
     const se = ldexp(Math.sqrt(s2 * v), e);
     est = ldexp(est, e);
     diff.push(est);

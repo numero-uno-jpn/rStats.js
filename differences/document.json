@@ -1446,6 +1446,38 @@
     },
     {
       "kind": "entry",
+      "id": "D1710",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1711",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1712",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1713",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
       "id": "D1405",
       "before": {
         "en": [],
@@ -7091,6 +7123,22 @@
       }
     },
     {
+      "kind": "entry",
+      "id": "D1708",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1707",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
       "kind": "heading",
       "level": 3,
       "text": {
@@ -11922,6 +11970,14 @@
     {
       "kind": "entry",
       "id": "D1038",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1709",
       "before": {
         "en": [],
         "ja": []

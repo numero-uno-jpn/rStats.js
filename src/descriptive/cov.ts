@@ -15,9 +15,9 @@
 import { matrixValues } from "../internal/typed.js";
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
-import { kendall, pearsonDD, pearsonOf, type CorMethod } from "../htest/cor.js";
+import { kendall, pearsonDD, pearsonOf, quickPearson, type CorMethod } from "../htest/cor.js";
 import type { Sample } from "../htest/types.js";
-import { center, covariance, covarianceOf, type Center } from "../internal/summary.js";
+import { center, covariance, covarianceOf, hasNaN, quickCovariance, quickMoments, type Center, type QuickMoments } from "../internal/summary.js";
 import { rank } from "./rank.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import type { NamedMatrix } from "../models/aovTables.js";
@@ -153,7 +153,7 @@ function matrixOf(xc: readonly number[][], yc0: readonly number[][] | undefined,
   if (ny !== n) throw new RangeError("incompatible dimensions");
   const yc = yc0 ?? xc;
   const all = [...xc, ...(yc0 ?? [])];
-  const anyMissing = all.some((c) => c.some((v) => Number.isNaN(v)));
+  const anyMissing = all.some(hasNaN);
   if (use === "all.obs" && anyMissing) throw new RangeError("missing observations in cov/cor");
   let rows: number[] | undefined;
   if (use === "complete.obs" || use === "na.or.complete") {
@@ -170,7 +170,7 @@ function matrixOf(xc: readonly number[][], yc0: readonly number[][] | undefined,
       const keep = a.map((v, i) => !Number.isNaN(v) && !Number.isNaN(b[i]!));
       a = a.filter((_, i) => keep[i]);
       b = b.filter((_, i) => keep[i]);
-    } else if (a.some((v) => Number.isNaN(v)) || b.some((v) => Number.isNaN(v))) return NaN;
+    } else if (hasNaN(a) || hasNaN(b)) return NaN;
     if (method === "kendall") {
       if (a.length < 2) return NaN;
       const k = kendall(a, b);
@@ -186,14 +186,25 @@ function matrixOf(xc: readonly number[][], yc0: readonly number[][] | undefined,
   if (method === "kendall" || (use === "pairwise.complete.obs" && anyMissing)) return xc.map((a) => yc.map((b) => entry(a, b)));
   // the same rows for every pair: each variable is ranked and centred once, not once per pair, and a matrix against
   // itself has its entries computed on one side of the diagonal (1.49.1; undefined: a missing or an infinite value)
-  const prepare = (c: readonly number[]): Center | undefined => {
+  // (centred only where the plain sums of quickMoments do not settle an entry)
+  interface Prepared { quick: QuickMoments | undefined; center: () => Center | undefined }
+  const prepare = (c: readonly number[]): Prepared | undefined => {
     const v = pick(c);
-    if (v.length < 2 || v.some((t) => Number.isNaN(t))) return undefined;
-    return center(method === "spearman" ? rank(v) : v);
+    if (v.length < 2 || hasNaN(v)) return undefined;
+    const values = method === "spearman" ? rank(v) : v;
+    let own: { c: Center | undefined } | undefined;
+    return { quick: quickMoments(values), center: () => (own ??= { c: center(values) }).c };
   };
   const xs = xc.map(prepare);
   const ys = yc0 === undefined ? xs : yc0.map(prepare);
-  const of = (a: Center | undefined, b: Center | undefined): number => (a === undefined || b === undefined ? NaN : correlation ? pearsonOf(a, b)[0] : covarianceOf(a, b));
+  const of = (p: Prepared | undefined, q: Prepared | undefined): number => {
+    if (p === undefined || q === undefined) return NaN;
+    const quick = p.quick && q.quick && (correlation ? quickPearson : quickCovariance)(p.quick, q.quick);
+    if (quick !== undefined) return quick;
+    const a = p.center();
+    const b = q.center();
+    return a === undefined || b === undefined ? NaN : correlation ? pearsonOf(a, b)[0] : covarianceOf(a, b);
+  };
   const out: number[][] = [];
   xs.forEach((a, i) => out.push(ys.map((b, j) => (yc0 === undefined && j < i ? out[j]![i]! : of(a, b)))));
   return out;
@@ -217,6 +228,9 @@ function dispatch(x: Input | DataFrame, y: Input | DataFrame | CovOptions | unde
 /** A vector of booleans as 1 and 0 (as in a data frame), one of strings or dates an error; a matrix and numbers as they are */
 function numericVector(x: Input, name: string): Input {
   if (!Array.isArray(x)) return x;
+  let i = 0;
+  while (i < x.length && typeof x[i] === "number") i++;
+  if (i === x.length) return x;
   const values = x as readonly unknown[], other = values.find((v) => typeof v !== "number" && !Array.isArray(v) && !ArrayBuffer.isView(v) && v !== null && v !== undefined);
   if (other === undefined) return x;
   if (typeof other === "boolean" && values.every((v) => typeof v === "boolean" || typeof v === "number")) return values.map(Number);

@@ -172,9 +172,15 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
     // factr eps max(|f|, |f_old|, 1) is absolute for an SSE below 1, which made the fit depend on the scale (5% at 1e-10
     // times USAccDeaths, R's HoltWinters 40% at 1e-150; log 104): such an SSE is divided by a power of two near it.
     const sse0 = run(...set(start)).sse;
+    // a level or season of exactly 0 divides (at a corner such as alpha = beta = 0, gamma = 1, where the search can step):
+    // a large value there sends the search back, where L-BFGS-B would stop with an error
+    const sseAt = (u: readonly number[]): number => {
+      const { sse } = run(...set(u));
+      return Number.isFinite(sse) || !Number.isFinite(sse0) ? sse : 1024 * sse0;
+    };
     const fnscale = sse0 > 0 && sse0 < 1 ? 2 ** Math.round(Math.log2(sse0)) : 1;
-    let r = unreported(() => optim(start, (u) => run(...set(u)).sse, { method: "L-BFGS-B", lower: 0, upper: 1, control: { fnscale } }));
-    for (let k = 0; k < 5; k++) { const r2 = unreported(() => optim(r.par, (u) => run(...set(u)).sse, { method: "L-BFGS-B", lower: 0, upper: 1, control: { factr: 1, fnscale } })); const better = r2.value < r.value; r = better ? r2 : r; if (!better) break; }
+    let r = unreported(() => optim(start, sseAt, { method: "L-BFGS-B", lower: 0, upper: 1, control: { fnscale } }));
+    for (let k = 0; k < 5; k++) { const r2 = unreported(() => optim(r.par, sseAt, { method: "L-BFGS-B", lower: 0, upper: 1, control: { factr: 1, fnscale } })); const better = r2.value < r.value; r = better ? r2 : r; if (!better) break; }
     [al, be, ga] = set(r.par);
   }
   const fin = run(al, be, ga);

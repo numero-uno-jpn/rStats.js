@@ -10,6 +10,7 @@ export default (m: any): Record<string, unknown[][]> => {
   const yi = [0.1, 0.3, 0.35, 0.65, 0.45, 0.2], vi = [0.04, 0.05, 0.02, 0.06, 0.03, 0.05];
   const table = () => m.table(["a", "a", "b", "b", "b", "c", "c", "a"], ["x", "y", "x", "y", "y", "x", "y", "x"]);
   const cox = () => m.lm("y ~ x", data);
+  const weights = m.weightit(bin, { x }, { estimand: "ATE" });
   const calls = {
     qcc: [[groups], [counts, { type: "p", sizes }]], cusum: [[groups]], mqcc: [[[groups, groups.map((r) => r.map((v, j) => v + (j % 3) / 5))]]], qccOverdispersionTest: [[counts, { size: 50 }]],
     qsmirnov: [[0.5, [5, 6]]], jointTests: [[() => m.refGrid(m.lm("y ~ g + x", data))]], report: [[() => m.tTest(x, y)], [() => m.metagen(yi, vi)]],
@@ -32,6 +33,7 @@ export default (m: any): Record<string, unknown[][]> => {
     lmerAnova: [[() => m.lmer("y ~ x + (1 | g)", data)]], powerRocTest: [[{ auc: 0.8, ncontrols: 30, ncases: 25 }], [() => m.roc(bin, x)], [() => m.roc(bin, x), () => m.roc(bin, y)]], predictSpline: [[() => m.interpSpline([1, 2, 4, 5, 7], [1, 3, 2, 5, 4]), [3]]],
     qmvnorm: [[0.5, { corr: [[1, 0.3], [0.3, 1]] }]], confintLmer: [[() => m.lmer("y ~ x + (1 | g)", data), { method: "boot", nsim: 3, seed: 1 }]],
     confintGlmer: [[() => m.glmer("bin ~ x + (1 | g)", data, { family: "binomial" }), { method: "boot", nsim: 3, seed: 1 }]], bootMerGlmer: [[() => m.glmer("bin ~ x + (1 | g)", data, { family: "binomial" }), (_: any) => [1], { nsim: 2, seed: 1 }]],
+    lmWeightit: [[bin, x, { weightit: weights }]], glmWeightit: [[bin, x, { weightit: weights }]], coxphWeightit: [[t, st, bin, { weightit: weights }]],
     survfit: [[() => m.coxph("Surv(t, st) ~ x", { t, st, x })]],
     readCsv: [["a,b\n1,x\n2,y\n"]], readCsv2: [["a;b\n1,5;x\n2;y\n"]], readDelim: [["a\tb\n1\tx\n2\ty\n"]], readDelim2: [["a\tb\n1,5\tx\n2\ty\n"]],
     frdAllPairsConoverTest: [[[[1, 2, 3], [2, 3, 1], [1, 3, 2], [1, 2, 3], [2, 1, 3]]]],

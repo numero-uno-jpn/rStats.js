@@ -39,6 +39,67 @@
       ]
     },
     {
+      "function": "coxphWeightit",
+      "file": "functions/causal/coxph-weightit.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "time": {
+              "dataRole": "time",
+              "acceptedScales": [
+                "survival-time"
+              ],
+              "evidence": "Follow-up times, one per unit, in the order of the weights."
+            },
+            "status": {
+              "dataRole": "event",
+              "acceptedScales": [
+                "binary",
+                "nominal"
+              ],
+              "evidence": "The event indicator: 0/1, 1/2 (2 = event) or booleans, as {@link coxph}'s."
+            },
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "binary",
+                "continuous"
+              ],
+              "evidence": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "glmWeightit",
+      "file": "functions/causal/glm-weightit.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "binary",
+                "continuous"
+              ],
+              "evidence": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous",
+                "binary"
+              ],
+              "evidence": "The outcome, one value per unit, in the order of the weights (with `levels.y`, binomial, any two labels)."
+            }
+          }
+        }
+      ]
+    },
+    {
       "function": "johnsonNeyman",
       "file": "functions/causal/johnson-neyman.json",
       "overloads": [
@@ -58,6 +119,32 @@
                 "continuous"
               ],
               "evidence": "The option description identifies modx as the moderator variable."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "lmWeightit",
+      "file": "functions/causal/lm-weightit.json",
+      "overloads": [
+        {
+          "overload": "sig-01",
+          "arguments": {
+            "x": {
+              "dataRole": "predictor",
+              "acceptedScales": [
+                "binary",
+                "continuous"
+              ],
+              "evidence": "The treatment, or a matrix with one row per unit: the treatment and other columns (0/1 for a factor)."
+            },
+            "y": {
+              "dataRole": "response",
+              "acceptedScales": [
+                "continuous"
+              ],
+              "evidence": "The outcome, one value per unit, in the order of the weights."
             }
           }
         }

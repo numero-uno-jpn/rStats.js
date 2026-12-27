@@ -1380,7 +1380,7 @@
     "survfit": {
       "axes": ["na","ties","constant","smallN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","optionsCombined"],
       "axesEdited": true,
-      "groups": [["robust","stype","weights"]],
+      "groups": [["robust","stype","weights"],["cluster","group"]],
       "forbidden": [{"levels":{"@constant":"yes","@outlier":"yes"},"reason":"a constant sample has no value far from the others"},{"levels":{"@scaleHuge":"yes","@scaleTiny":"yes"},"reason":"one scale per sample"},{"levels":{"@smallN":"yes","@outlier":"yes"},"reason":"an outlier needs 5 or more values (the axis rule of scripts/fuzz-coverage.mjs), so n of 2 to 5 cannot have one"},{"levels":{"weights":"default","@weights0":"yes"},"reason":"a weight axis needs weights"},{"levels":{"weights":"default","@weightsExtreme":"yes"},"reason":"a weight axis needs weights"},{"levels":{"weights":"default","@weightsFrac":"yes"},"reason":"a weight axis needs weights"},{"levels":{"@weights0":"yes","@weightsExtreme":"yes"},"reason":"one kind of weights per sample"},{"levels":{"@weights0":"yes","@weightsFrac":"yes"},"reason":"one kind of weights per sample"},{"levels":{"@weightsExtreme":"yes","@weightsFrac":"yes"},"reason":"one kind of weights per sample"}],
       "factors": {
         "newdata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
@@ -1396,6 +1396,7 @@
         "ctype": {"levels":[{"level":"default","absent":true},{"level":"1","eq":["1"]},{"level":"2","eq":["2"]}]},
         "stype": {"levels":[{"level":"default","absent":true},{"level":"1","eq":["1"]},{"level":"2","eq":["2"]}]},
         "robust": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "cluster": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "rmean": {"levels":[{"level":"default","absent":true},{"level":"common","eq":["common"]},{"level":"individual","eq":["individual"]},{"level":"none","eq":["none"]},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0,"error":true},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}],"edited":true},
         "naAction": {"levels":[{"level":"default","absent":true},{"level":"exclude","eq":["exclude"]},{"level":"fail","eq":["fail"]},{"level":"omit","eq":["omit"]}]}
       }

@@ -29,7 +29,7 @@ import { rejectNullOptions } from "../internal/missing.js";
 import { pt1 } from "../distributions/t.js";
 import { qnorm } from "../distributions/normal.js";
 import { quantile } from "../descriptive/quantile.js";
-import { completePairs, dropNaN, ldexp, mean, scaleToUnit, variance } from "../internal/summary.js";
+import { completePairs, dropNaN, farOrigin, ldexp, lessOrigin, mean, scaleToUnit, variance } from "../internal/summary.js";
 import { unifIndex } from "../random/rng.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { matchChoice } from "./power.js";
@@ -798,7 +798,9 @@ export function bootTTOSTCore(x: Sample, y: Sample | undefined, options: BootTTO
   const settle = (delta: number, flat: boolean): number => (flat && Math.abs(delta) <= noise ? 0 : delta);
 
   if (design === "two") {
-    const [a, b] = sc.groups as [number[], number[]];
+    // (only differences of the two samples matter: less their common origin where they lie far from 0)
+    const origin = farOrigin(sc.groups);
+    const [a, b] = sc.groups.map((v) => lessOrigin(v, origin)) as [number[], number[]];
     const [n1, n2] = [a.length, b.length];
     const [m1, m2] = [mean(a), mean(b)];
     const z = (n1 * m1 + n2 * m2) / (n1 + n2);

@@ -1,0 +1,6 @@
+import { writeFileSync } from "node:fs";
+const S = process.argv[2], A = await import(S + "/b494/fixed.mjs"), N = await import(S + "/bnew/fixed.mjs"); let z = 11; const u = () => (z = (z * 48271) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.283185307 * u()); const out = [];
+for (let t = 0; t < 40; t++) { const n = 6 + Math.floor(u() * 28); let x = Array.from({ length: n }, () => u() * 10); if (t % 2) x = x.map((v, i) => (i % 3 === 0 && i ? x[i - 1] + 10 ** (-3 - 5 * u()) : v)); if (t % 8 === 5) x[0] = 1000; const y = x.map((v) => Math.sin(v) + 0.4 * g()); const seen = new Set();
+  for (let e = 2; e > -26; e -= 0.5) { const lambda = 10 ** e; let a = null, b = null; try { a = A.smoothSpline(x, y, { lambda, tol: 1e-10 }); } catch {} try { b = N.smoothSpline(x, y, { lambda, tol: 1e-10 }); } catch {} if (!b) continue; const left = a ? a.x.length - a.df : 0, bin = Math.round(Math.log10(Math.max(1e-9, Math.abs(left)))); if (bin > 0 || seen.has(bin)) continue; seen.add(bin);
+    const f = (r) => r && { left: r.x.length - r.df, gcv: r.cvCrit, y: r.y, c: N.predictSmoothSpline(r, r.x) }; out.push({ near: t % 2, x: b.x, z: b.yin, lambda, a: f(a), b: f(b) }); } }
+writeFileSync(S + "/w2.json", JSON.stringify(out)); console.log(out.length);

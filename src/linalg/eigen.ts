@@ -626,6 +626,17 @@ export function hqr2(Hm: Mat, Vm: Mat, d: Float64Array, e: Float64Array, schurOn
         wf = -0.4375;
         wa = wb = s;
       }
+      // The same shift again where the iteration goes on without converging (the companion matrix of a seasonal
+      // polynomial of degree 14 ran to the limit below, and arima stopped: found by differential fuzzing)
+      if (iter > 30 && iter % 10 === 0) {
+        exshift += x;
+        for (let i = low; i <= n; i++) H[at(i, i)]! -= x;
+        s = Math.abs(H[at(n, n - 1)]!) + (n - 2 >= l ? Math.abs(H[at(n - 1, n - 2)]!) : 0);
+        x = y = 0.75 * s;
+        w = -0.4375 * s * s;
+        wf = -0.4375;
+        wa = wb = s;
+      }
       // MATLAB's exceptional shift
       if (iter === 30) {
         s = (y - x) / 2;

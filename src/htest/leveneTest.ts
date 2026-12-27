@@ -6,7 +6,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers, naLabels } from "../internal/missing.js";
-import { ldexpAll, mean, scaleToUnit } from "../internal/summary.js";
+import { farOrigin, ldexpAll, lessOrigin, mean, scaleToUnit } from "../internal/summary.js";
 import { onewayTable } from "./aov.js";
 import { labelledGroups, median, toGroups, type GroupLabel } from "./groups.js";
 import { matchChoice } from "./power.js";
@@ -77,10 +77,12 @@ export function leveneTest(y: Sample, g: readonly GroupLabel[], options: LeveneT
   // depend on the units
   const roundedDeviations = (s: readonly number[]): Rounded => {
     if (center === "median") return medianDeviations(s, median(s));
-    const c = mean(s);
+    // (the mean of the data less an exact origin where they lie far from 0)
+    const t = lessOrigin(s, farOrigin([s]));
+    const c = mean(t);
     const errors = s.map(dataError);
     const centreError = mean(errors) + dataError(c) / 2;
-    return { value: s.map((v) => Math.abs(v - c)), error: s.map((v, i) => errors[i]! + centreError + subtractionError(v, c)) };
+    return { value: t.map((v) => Math.abs(v - c)), error: t.map((v, i) => errors[i]! + centreError + subtractionError(v, c)) };
   };
   const deviationsOf = (s: readonly number[]): number[] => roundedDeviations(s).value;
   const rounded = scaleToUnit(groups).groups.map(roundedDeviations);

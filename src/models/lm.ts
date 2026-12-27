@@ -20,7 +20,7 @@ import { pt1, qt1 } from "../distributions/t.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
 import { rangeExponent, type MatrixInput } from "../linalg/matrix.js";
 import { qr, qrCoef, qrResid, type QR } from "../linalg/qr.js";
-import { ldexp, ldexpAll, norm2, scaleToUnit } from "../internal/summary.js";
+import { allFinite, ldexp, ldexpAll, norm2, unitExponent } from "../internal/summary.js";
 import { maxOf } from "../internal/extremes.js";
 import { ddAdd, ddDiv, ddMul, ddMulNum, ddSub, type DD } from "../special/dd.js";
 import { addColumn, ddLeastSquaresSplit, ddSqrt, ddSqrtWeights, residualsOf, scaledSplit, split, sumSquaresSplit, weightedMean, weightedSquares, type Split } from "./ddLeastSquares.js";
@@ -198,7 +198,8 @@ export const PERFECT_FIT = "essentially perfect fit: summary may be unreliable";
 function isPerfectFit(core: LmCore): boolean {
   const r = core.result;
   const k = core.yScale ?? 0;
-  const f = core.fitRows.map((i) => ldexp(r.fittedValues[i]!, -k));
+  const f = core.fitRows.map((i) => r.fittedValues[i]!);
+  if (k !== 0) for (let i = 0; i < f.length; i++) f[i] = ldexp(f[i]!, -k);
   const m = f.reduce((s, v) => s + v, 0) / f.length;
   const v = f.length > 1 ? f.reduce((s, t) => s + (t - m) ** 2, 0) / (f.length - 1) : NaN;
   const resvar = (core.rssScaled ?? core.rss) / r.dfResidual;
@@ -407,7 +408,7 @@ function preciseFit(Xall: number[][], Yall: number[], WallGiven: number[] | unde
  * fitted values, effects, sigma and standard errors are multiplied by 2^k, the residual sum of squares by 2^2k.
  */
 export function fitLm(Xall: number[][], Yall: number[], Wall: number[] | undefined, intercept: boolean, precise = false): LmCore {
-  const k = scaleToUnit([Yall.filter((_, i) => Wall === undefined || Wall[i]! !== 0)]).k;
+  const k = unitExponent([Wall === undefined ? Yall : Yall.filter((_, i) => Wall[i]! !== 0)]);
   if (k === 0) return zeroWeightRows(fitLmUnit(Xall, Yall, Wall, intercept, precise), Xall, Yall, Wall);
   const core = fitLmUnit(Xall, ldexpAll(Yall, -k), Wall, intercept, precise);
   const r = core.result;
@@ -463,20 +464,21 @@ function finiteQR(q: QR): boolean {
 function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined, intercept: boolean, precise: boolean): LmCore {
   if (Yall.length === 0) throw new RangeError("0 (non-NA) cases");
   // the fit uses the rows of non-zero weight only
-  const fitRow = Yall.map((_, i) => Wall === undefined || Wall[i]! !== 0);
-  const X = Wall === undefined ? Xall : Xall.filter((_, i) => fitRow[i]);
-  const Y = Wall === undefined ? Yall : Yall.filter((_, i) => fitRow[i]);
-  const W = Wall?.filter((_, i) => fitRow[i]);
+  const fitRow = Wall && Yall.map((_, i) => Wall[i]! !== 0);
+  const X = Wall === undefined ? Xall : Xall.filter((_, i) => fitRow![i]);
+  const Y = Wall === undefined ? Yall : Yall.filter((_, i) => fitRow![i]);
+  const W = Wall?.filter((_, i) => fitRow![i]);
   const n = Y.length;
   if (n === 0) throw new RangeError("all weights are zero");
   // As R's lm.fit and lm.wfit (on the rows of non-zero weight)
-  if (X.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in 'x'");
-  if (Y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
+  if (!X.every(allFinite)) throw new RangeError("NA/NaN/Inf in 'x'");
+  if (!allFinite(Y)) throw new RangeError("NA/NaN/Inf in 'y'");
   // an infinite weight (#302): R stops with "NA/NaN/Inf in 'x'" from the weighted columns, but with no columns returns
   // the residuals y and sigma Inf; here an error in both cases (as glm)
   if (W?.some((v) => !Number.isFinite(v))) throw new RangeError("non-finite weights not allowed");
 
-  const fitRows = Yall.flatMap((_, i) => (fitRow[i] ? [i] : []));
+  const fitRows: number[] = [];
+  for (let i = 0; i < Yall.length; i++) if (fitRow === undefined || fitRow[i]) fitRows.push(i);
   // The sums of squares are formed with the weights divided by 2^kw (kw even, the largest weight then in [1, 4)):
   // rss, mss and the residual variance below are those of the scaled weights, and sigma, the standard errors, rss and
   // the effects are scaled back (exact powers of 2, so the values are the same wherever nothing overflows). The sums
@@ -517,7 +519,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
     // rows of weight 0: fitted values x'b (aliased coefficients count as 0), residuals y - fitted
     let k = 0;
     Yall.forEach((v, i) => {
-      if (fitRow[i]) {
+      if (fitRow === undefined || fitRow[i]) {
         residuals.push(fitResiduals[k]!);
         fittedValues.push(v - fitResiduals[k]!);
         k++;
@@ -529,7 +531,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
     });
     for (let i = 0; i < n; i++) rss += w[i]! * fitResiduals[i]! ** 2;
   }
-  const fitted = fittedValues.filter((_, i) => fitRow[i]);
+  const fitted = fitRow === undefined ? fittedValues : fittedValues.filter((_, i) => fitRow[i]);
   // The residual sum of squares for the weights divided by 2^kw is rss 2^rs. rs is 0 unless a positive weight falls
   // below the normal range when divided by 2^kw (#388: weights 1e308 and 5e-324, the second row's contribution was
   // lost and sigma 0): rss is then the sum of w r^2 with the original weights, each term formed as
@@ -588,7 +590,7 @@ function fitLmUnit(Xall: number[][], Yall: number[], Wall: number[] | undefined,
   if (Wall !== undefined) result.weights = Wall;
   const dfInt = intercept ? 1 : 0;
   const numdf = rank - dfInt;
-  const core: LmCore = { result, fitRows, effects: (pf?.effects ?? []).map((e) => ldexp(e, kw / 2)), rss: ldexp(rss, kw + rs) };
+  const core: LmCore = { result, fitRows, effects: kw === 0 ? pf?.effects ?? [] : (pf?.effects ?? []).map((e) => ldexp(e, kw / 2)), rss: ldexp(rss, kw + rs) };
   // nothing beyond the intercept: R^2 = 0 and no F test, as in summary.lm
   if (numdf === 0) return core;
   let mss = 0;
