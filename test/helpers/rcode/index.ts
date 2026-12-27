@@ -11,6 +11,7 @@ import { proportionsCases } from "./proportions.js";
 import { survivalCases } from "./survival.js";
 import { distributionsCases, specialCases } from "./distributions.js";
 import { linalgCases, numericsCases } from "./numeric.js";
+import { powerCases, powerFree1wayCases, trialSizeCases } from "./power.js";
 import { ranksCases } from "./ranks.js";
 
 export { areaFile, flat, resolved, type Area, type AreaCase } from "./area.js";
@@ -24,6 +25,9 @@ export const AREAS: Area[] = [
   { name: "distributions", cases: distributionsCases },
   { name: "special", cases: specialCases },
   { name: "data-tools", cases: dataToolsCases },
+  { name: "power", cases: powerCases },
+  { name: "power-free1way", cases: powerFree1wayCases },
+  { name: "trial-size", platform: "amd64", cases: trialSizeCases },
   { name: "linalg", cases: linalgCases },
   { name: "numerics", cases: numericsCases },
   { name: "descriptive", cases: descriptiveCases },

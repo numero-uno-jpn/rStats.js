@@ -42,6 +42,8 @@ export interface AreaCase {
 
 export interface Area {
   name: string;
+  /** The image of R, where only that of amd64 has the package */
+  platform?: "amd64";
   cases: AreaCase[];
 }
 
