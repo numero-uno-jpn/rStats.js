@@ -355,7 +355,7 @@ removed. Approximate sizes after minification and gzip:
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
 | everything in the main entry point (`dist/rstats.js`) | 650.0 KB |
-| everything in `/emmeans` | 178.2 KB |
+| everything in `/emmeans` | 178.6 KB |
 
 (`npm run size` measures these.)
 

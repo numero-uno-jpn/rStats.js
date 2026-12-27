@@ -513,9 +513,6 @@ describe("rCode without code", () => {
     expect(difference("contrast", emm, "revpairwise", { reverse: true })).toBe("D1539");
     expect(difference("contrast", emm, undefined, { interaction: ["pairwise", "poly"], reverse: true })).toBe("D1539");
     expect(difference("emmTest", emm, { joint: true, df: 9 })).toBe("D1542");
-    expect(refused([emm, { simple: "each", combine: true, adjust: "tukey" }], "pairs")).toBe("different-in-r adjust");
-    expect(refused([fit, "A", { var: "x", covReduce: { x: "x ~ B" } }], "emtrends")).toBe("different-in-r covReduce");
-    expect(refused([fit, { covReduce: { x: "x ~ B" } }], "jointTests")).toBe("different-in-r covReduce");
     for (const option of ["regrid", "nesting", "counterfactuals"]) expect(refused([fit, { [option]: "response" }], "jointTests")).toBe(`option ${option}`);
     expect(refused([fit, { mode: "prob" }], "jointTests")).toBe("option mode");
     expect(refused([fit, "A", { var: "x", counterfactuals: "A" }], "emtrends")).toBe("option counterfactuals");
@@ -547,14 +544,13 @@ describe("rCode without code", () => {
     expect(notes("contrast", emm, "consec")).toEqual(["adjust"]);
     expect(notes("contrast", emm, "consec", { adjust: "holm" })).toEqual([]);
     expect(notes("contrast", emm, "eff", { adjust: "scheffe" })).toEqual(["adjust"]);
-    expect(notes("contrast", emm, "consec", { simple: "each", combine: true })).toEqual(["combine"]);
+    expect(notes("contrast", emm, "consec", { simple: "each", combine: true })).toEqual([]);
     expect(notes("emmSummary", emm)).toEqual(["D0836"]);
     expect(notes("emmSummary", emm, { side: ">" })).toEqual([]);
     expect(notes("emmSummary", emm, { by: null, adjust: "tukey" })).toEqual(["D1634", "by"]);
     expect(notes("emmTest", emm, { joint: true })).toEqual(["D0842", "joint"]);
     expect(notes("emmeans", ref("fit"), "A")).toEqual(["lmerDf"]);
     expect(notes("emmeans", ref("fit"), "A", { df: 10 })).toEqual([]);
-    expect(notes("refGrid", ref("fit"), { df: 10, covReduce: { x: "x ~ B" } })).toEqual(["covReduce"]);
     expect(rCode("emmeans", [ref("fit"), "A", { lmerDf: "satterthwaite" }]).packages.sort()).toEqual(["emmeans", "lmerTest"]);
     expect(call("emmeans", ref("fit"), "pairwise ~ A*B | C")).toBe("emmeans::emmeans(fit, pairwise ~ A * B | C)");
     expect(call("emmeans", ref("fit"), "群")).toBe('emmeans::emmeans(fit, "群")');

@@ -144,11 +144,12 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
   **`mvt`** (`consec`・`mean_chg` の既定): R は乱数で求めるので、出して `notes` で知らせる。2026-12-27 にユーザーが決めた。
 - **出さないもの**: 同じ呼び出しの `regrid` と `offset` (D1549)・`biasAdjust` (D1560)、`mode` と `offset` (D1633)、`emtrends` の `offset` (D1538)、
   `joint` と `df` (D1542)、`revpairwise` の `reverse` (D1539)、`jointTests` の `regrid`・`nesting`・確率の `mode` (D1544)・`counterfactuals` (R が止まる)、
-  `simple` と `combine` に `tukey`、`emtrends`・`jointTests` の `covReduce` の式、JavaScript の関数の `covReduce`。
+  JavaScript の関数の `covReduce`。
 - `contrast(…, "pairwise", { reverse: true })` は、R の `contrast` が `reverse` を無視するので `pairs(…, reverse = TRUE)` と書く。
 - 要約の関数からは格子の作り方が見えないので、格子の中の補正や offset による違いは `notes` に入れる。
 - 照合の許容差: 推定値は 1e-9 (lmer・clm は 1e-5、バイアスの補正は 1e-7)、p 値と区間は 1e-6 (R の Tukey の分布が粗い)。`joint` の F は R の丸め (小数 3 桁) まで。
 - 乱数で組み合わせた約 4,800 例でも R で流した。Scheffé の階数、`joint` と offset、`simple = "each"` の補正の違いはそこで見つけた。
+- 照合で見つかった rStats.js の側の誤り 4 つ (`covReduce` の式、`combine` の `tukey`、`by` の確認、`simple: "each"` と 1 変数の `combine`) は、1.51.0 で直した。
 - 範囲の外: `emmipData`・`emmPlotData`・`emmprep`・`kenwardRoger`。
 
 ## 照合の試験

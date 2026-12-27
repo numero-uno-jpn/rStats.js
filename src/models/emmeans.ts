@@ -15,7 +15,7 @@ import { ptukey1, qtukey1 } from "../distributions/tukey.js";
 import { studentizedDf } from "../internal/roundingTies.js";
 import { stateOf } from "../internal/fitState.js";
 import { rowOnBasis } from "./designBasis.js";
-import { COV_BASIS, type CovBasis, gridVariables, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
+import { levelIndex, COV_BASIS, type CovBasis, gridVariables, REFERENCE_GRIDS, buildGrid, combinedTransform, gridHooks, isEmmGrid, keyText, linkDerivatives, transformDerivatives, type CounterfactualVar, type EmmModel, type EmmGrid, type EmmTransform, type GridValue, type LmerDfMethod, type RefGridOptions, type RegridTransform } from "./emmGrid.js";
 import { NO_NULL, nullComponents } from "./emmEstimable.js";
 import { dot, householderComplement, rowBasis, symInverse } from "./emmLinalg.js";
 import { ldexp } from "../internal/summary.js";
@@ -110,7 +110,7 @@ function indexIn(g: EmmGrid, vars: readonly { name: string; levels: GridValue[] 
   let idx = 0;
   let mult = 1;
   for (const v of vars) {
-    idx += v.levels.indexOf(g.grid[v.name]![r]!) * mult;
+    idx += levelIndex(v, g.grid[v.name]![r]!) * mult;
     mult *= v.levels.length;
   }
   return idx;
@@ -229,6 +229,8 @@ function emmeansOf(fn: string, object: object, specs: string | readonly string[]
   const by = [...parsed.by, ...byGiven.filter((b) => !parsed.by.includes(b))];
   const target = [...parsed.specs, ...by.filter((b) => !parsed.specs.includes(b))];
   for (const t of target) if (!g.variables.some((v) => v.name === t)) throw new RangeError(`${fn}: '${t}' is not a variable of the grid (${g.variables.map((v) => v.name).join(", ")})`);
+  // (its value depends on the row: R has no such variable in the grid either)
+  for (const t of target) if (g.predicted?.includes(t)) throw new RangeError(`${fn}: no means at the values of '${t}', which a formula of 'covReduce' predicts`);
   const nest = g.nesting ?? {};
   const nested = Object.keys(nest).length > 0;
   // (a nested factor carries its grouping factors along, after specs and by; log124 2.4)
@@ -307,6 +309,7 @@ function emmeansOf(fn: string, object: object, specs: string | readonly string[]
   else result.nesting = keptNest;
   delete result.rowFam;
   delete result.simpleParts;
+  delete result.predicted;
   return result;
 }
 
@@ -382,7 +385,7 @@ function averageStage(fn: string, g: EmmGrid, keep: readonly string[], w: EmmWei
           const m = new Array<number>(v.levels.length).fill(0);
           g.linfct.forEach((_, r) => {
             if (groupVars.length > 0 && groupOfRow(r) !== key) return;
-            m[v.levels.indexOf(g.grid[v.name]![r]!)]! += ldexp(g.weights[r]!, wShift);
+            m[levelIndex(v, g.grid[v.name]![r]!)]! += ldexp(g.weights[r]!, wShift);
           });
           // (each margin by the power of two of its largest: the product of several margins stays in range)
           const top = maxOf(m);
@@ -828,7 +831,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   if (!isEmmGrid(grid)) throw new TypeError(`${fn}: the first argument must be a grid from emmeans or refGrid`);
   let by = options.by === undefined ? [...grid.by] : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   if (options.simple !== undefined) {
-    const names = grid.variables.map((v) => v.name);
+    const names = grid.variables.map((v) => v.name).filter((n) => grid.predicted?.includes(n) !== true);
     // a list of sets of variables (an array in the array): the simple contrasts of each set, bound into one grid
     if (typeof options.simple !== "string" && options.simple.some((x) => typeof x !== "string")) {
       const sets = options.simple.map((x) => (typeof x === "string" ? [x] : [...x]));
@@ -841,7 +844,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     // levels of the others, bound into one grid as emmeans' data frame of its list of them (experiments/w147/w4/
     // 12-contrast-simple-each.txt); one variable: its contrasts. It was an error, an empty table before 1.47.0
     if (simple.length === 1 && simple[0] === "each" && !names.includes("each")) {
-      if (names.length <= 1) return contrast(grid, method, { ...options, simple: names });
+      if (names.length <= 1 && options.combine !== true) return contrast(grid, method, { ...options, simple: names });
       const bound = bindSimple(names.map((v) => contrast(grid, method, { ...omitCombine(options), simple: v })));
       return inheritUsage(options.combine === true ? combineParts(bound, options.adjust) : bound, [grid]);
     }
@@ -851,6 +854,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
     by = names.filter((n) => !simple.includes(n));
   }
   for (const b of by) if (!grid.variables.some((v) => v.name === b)) throw new RangeError(`${fn}: '${b}' is not a variable of the grid`);
+  for (const b of by) if (grid.predicted?.includes(b)) throw new RangeError(`${fn}: '${b}', which a formula of 'covReduce' predicts, cannot be a 'by' variable`);
   const primary = grid.variables.map((v) => v.name).filter((n) => !by.includes(n));
   const groups = byGroups(grid, by);
   const p = grid.linfct[0]?.length ?? 0;
@@ -905,7 +909,7 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
         });
         K.push(rows.map((r) => primary.reduce((prod, pv, j) => {
           const v = grid.variables.find((x) => x.name === pv)!;
-          return prod * perVar[j]!.K[idx[j]!]![v.levels.indexOf(grid.grid[pv]![r]!)]!;
+          return prod * perVar[j]!.K[idx[j]!]![levelIndex(v, grid.grid[pv]![r]!)]!;
         }, 1)));
         names.push(idx.map((i, j) => perVar[j]!.names[i]!));
       }
@@ -996,10 +1000,10 @@ function omitCombine(o: ContrastOptions): ContrastOptions {
 
 /**
  * The parts of a bound list as one family (contrast's `combine`, R's rbind of the list): no `by` groups, one
- * adjustment over all the rows ("bonferroni" unless given)
+ * adjustment over all the rows ("bonferroni" unless given; tukey is changed to sidak in the summaries, as R)
  */
 function combineParts(bound: EmmGrid, adjust: string | undefined): EmmGrid {
-  const out: EmmGrid = { ...bound, by: [], adjust: adjust ?? "bonferroni", famSize: bound.linfct.length, rowFam: bound.linfct.map(() => bound.linfct.length) };
+  const out: EmmGrid = { ...bound, by: [], adjust: adjust ?? "bonferroni", famSize: bound.linfct.length, rowFam: bound.linfct.map(() => bound.linfct.length), combined: true };
   delete out.simpleParts;
   return out;
 }
@@ -1325,6 +1329,14 @@ export function emmSummary(grid: EmmGrid, options: EmmSummaryOptions = {}): EmmS
   return inheritUsage(reported("emmSummary", summaryOf("emmSummary", grid, options), grid), [grid]);
 }
 
+/** The `by` variables of a summary: the option, or the grid's; a name that is not in the grid is an error, as R's */
+function byOf(fn: string, grid: EmmGrid, given: string | readonly string[] | null | undefined): string[] {
+  if (given === undefined) return grid.by;
+  const by = given === null ? [] : typeof given === "string" ? [given] : [...given];
+  for (const b of by) if (!grid.variables.some((v) => v.name === b) || grid.predicted?.includes(b)) throw new RangeError(`${fn}: '${b}' in 'by' is not a variable of the grid (${grid.variables.map((v) => v.name).join(", ")})`);
+  return by;
+}
+
 /** The summary of a grid (emmSummary, emmConfint, emmTest; `fn` names the caller in messages) */
 function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSummary {
   if (!isEmmGrid(grid)) throw new TypeError(`${fn}: the first argument must be a grid`);
@@ -1341,7 +1353,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   // the tail of the tests: the equivalence test (delta > 0, side 0) is left-tailed (log124 1.3), the intervals keep `side`
   const tSide: -1 | 0 | 1 = delta > 0 && side === 0 ? -1 : side;
   const type = options.type ?? grid.type ?? "link";
-  const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
+  const by = byOf(fn, grid, options.by);
   const adjustGiven = options.adjust ?? grid.adjust;
   const { est, se, df: dfShown, nonEst } = rowInference(grid, options.df);
   // (a row whose df is missing is tested with the normal distribution, as R, while its df is shown as NaN; the
@@ -1390,7 +1402,7 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   // tukey holds for one set of pairwise comparisons (those of one combination of the grid's by variables): a summary
   // whose families join several sets (by: null, or other by variables) takes sidak, as R's (with R's note)
   const setOf = (r: number): string => grid.by.map((b) => String(grid.grid[b]?.[r])).join("\u0000");
-  const joined = adjustGiven === "tukey" && grid.estType === "pairs" && groups.some((g) => new Set(g.rows.map(setOf)).size > 1);
+  const joined = adjustGiven === "tukey" && grid.estType === "pairs" && (grid.combined === true || groups.some((g) => new Set(g.rows.map(setOf)).size > 1));
   const adjustUsed = joined ? "sidak" : adjustGiven;
   if (joined) messages.push('Note: adjust = "tukey" was changed to "sidak"\nbecause "tukey" is only appropriate for one set of pairwise comparisons');
   // each family's facts for the annotations of the adjustment (below)
@@ -1716,7 +1728,7 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   const { joint, ...rest } = options;
   if (joint !== true) return inheritUsage(reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid), [grid]);
   checkCrossAdjust("emmTest", options.crossAdjust);
-  const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
+  const by = byOf("emmTest", grid, options.by);
   const groups = familyGroups(grid, by, options.by !== undefined);
   // (a group with non-estimable rows is tested on its estimable part, note "e", as emmeans' test(joint = TRUE) and
   // jointTests: experiments/fuzz1351-gaps-emm.R, 1.47.0 W4; it was NaN with the note "nonEst")
@@ -1753,7 +1765,8 @@ function contrastOffset(off: number, size: number): number {
 
 /** Whether the linear functions of a grid's rows depend on a variable (not so for a covariate of offset() alone) */
 function movesLinfct(g: EmmGrid, name: string): boolean {
-  const rest = g.variables.map((v) => v.name).filter((n) => n !== name);
+  // (a predicted covariate differs between the rows because the factors do)
+  const rest = g.variables.map((v) => v.name).filter((n) => n !== name && g.predicted?.includes(n) !== true);
   const first = new Map<string, readonly number[]>();
   return g.linfct.some((l, r) => {
     const key = keyText(rest.map((n) => g.grid[n]![r]!));
@@ -2578,6 +2591,7 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   // (a variable kept as a factor stays one: the trend at each of its values, averaged; log 7.12)
   const g0 = gridOf(fn, fit, rest);
   const v0 = g0.variables.find((v) => v.name === name);
+  if (v0 === undefined && (options.nuisance?.length ?? 0) > 0 && Object.hasOwn(g0.model.data, name)) throw new RangeError(`${fn}: 'nuisance' is not supported with a formula of 'covReduce' for '${name}'`);
   if (v0 === undefined) throw new RangeError(`${fn}: '${name}' is not a variable of the model`);
   if (typeof v0.levels[0] !== "number") throw new RangeError(`${fn}: '${name}' must be numeric`);
   // (a factor of numbers has no slope: its grid does not move with deltaVar, and the trends were 0)
@@ -2593,7 +2607,9 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   if (!(h !== 0 && Number.isFinite(h))) throw new RangeError(`${fn}: the step 'deltaVar' must be finite and non-zero`);
   const maxDegree = options.maxDegree ?? 1;
   if (!(Number.isInteger(maxDegree) && maxDegree >= 1 && maxDegree <= 5)) throw new RangeError(`${fn}: 'maxDegree' must be an integer from 1 to 5`);
-  const levels0 = v0.levels as number[];
+  // (with predicted covariates the step is taken from the values of the grid's rows, as R)
+  const fromRows = g0.predicted !== undefined;
+  const levels0 = (fromRows ? g0.grid[name]! : v0.levels) as number[];
   // the step: h, raised to twice the spacing of floating-point numbers at the largest |x0| where it is below it (x of
   // 1e15 + a few units: x0 + h rounds to x0 and R's quotient is 0, log 7.8); the quotients divide by the steps actually
   // taken, (x0 + t h) − x0 (exact), so that a rounded x0 + t h does not bias them
@@ -2606,7 +2622,7 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   // x_0 and spaced h apart"; experiments/check135-fixemmixed-probe1.json: D = 3 takes x0, x0 + h for the linear trend, D =
   // 4 x0 − h, x0; 1.34.1, BUG-emmixed-2: the first m + 1 points of t = j − D/2)
   const ts = maxDegree === 1 ? [0, 1] : Array.from({ length: maxDegree + 1 }, (_, j) => j - Math.floor(maxDegree / 2));
-  const gridAt = (t: number): EmmGrid => gridOf(fn, fit, rest, { covAt: { [name]: levels0.map((x) => x + t * hUse) } });
+  const gridAt = (t: number): EmmGrid => gridOf(fn, fit, rest, fromRows ? { covShift: { [name]: t * hUse } } : { covAt: { [name]: levels0.map((x) => x + t * hUse) } });
   // (grids whose estimates are values, the probability modes of an ordinal fit, every mode of a clm with a scale model
   // but scale, a regrid: linear in the model's coefficients at the values, so that their divided differences are those
   // of the values with the delta-method covariance; their rows were the identity, trends of 0 with standard errors 0,

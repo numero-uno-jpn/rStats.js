@@ -163,9 +163,6 @@ function gridArguments(options: Options, draft: Draft): Written[] {
   ];
 }
 
-/** Is a covariate predicted by a formula? */
-const byFormula = ({ covReduce: v }: Options): boolean => (isObject(v) ? Object.values(v) : [v]).some((how) => typeof how === "string" && how.includes("~"));
-
 /** refGrid(fit, options) */
 export const refGridCode: RCodeFunction = {
   options: GRID,
@@ -174,7 +171,6 @@ export const refGridCode: RCodeFunction = {
     const options = optionsOf(given, draft);
     if (options === undefined) return undefined;
     draft.packages.add("emmeans");
-    if (byFormula(options)) draft.note("different-in-r", "R's table shows the predicted covariate of each row, rStats.js its mean; the predictions are the same.", { option: "covReduce" });
     return callOf("emmeans::ref_grid", [fitCode(fit, draft), ...gridArguments(options, draft)]);
   },
 };
@@ -196,9 +192,6 @@ function adjustOption(options: Options, draft: Draft, standard?: string, oneSide
   if (used === "mvt") mvtNote(draft);
   if (used === "scheffe") {
     draft.note("different-in-r", "for contrasts that depend on each other (such as \"eff\") R can count one dimension too many in the adjustment \"scheffe\"; its p values are larger then.", { option: "adjust" });
-  }
-  if (used === "tukey" && options.combine === true && options.simple !== undefined) {
-    return draft.refuse("different-in-r", "for simple contrasts combined into one family R replaces the adjustment \"tukey\" by \"sidak\", rStats.js does not: give \"sidak\".", { option: "adjust" });
   }
   return v === undefined ? "" : rArg("adjust", rString(v as string));
 }
@@ -268,7 +261,6 @@ export const emtrendsCode: RCodeFunction = {
     if (options.offset !== undefined) return draft.refuse("different-in-r", "R adds the offset to the slopes, which it does not change.", { option: "offset", difference: "D1538" });
     if (options.counterfactuals !== undefined) return draft.refuse("option", "the trends take no 'counterfactuals'", { option: "counterfactuals" });
     if (typeof options.var !== "string" || options.var.trim() === "") return draft.refuse("value", "'var' must be the name of the variable of the trends", { option: "var" });
-    if (byFormula(options)) return draft.refuse("different-in-r", "for a covariate predicted by a formula R takes the slopes at the predicted values, rStats.js at the mean.", { option: "covReduce" });
     if (options.mode !== undefined) {
       draft.note("different-in-r", "for a clm fit with a scale model R's trends are not the slopes of its own means in the modes latent, linear.predictor and mean.class.", { option: "mode", difference: "D1548" });
     }
@@ -307,9 +299,6 @@ function simpleOption({ simple: v }: Options, draft: Draft): Written {
 
 /** The options of a contrast but `adjust` */
 function contrastArguments(options: Options, draft: Draft): Written[] {
-  if (options.combine === true && options.simple !== undefined && options.adjust === undefined) {
-    draft.note("different-in-r", "for means of one variable, where nothing is combined, R's adjustment is \"bonferroni\", rStats.js's that of the method.", { option: "combine" });
-  }
   return [
     namesOption(options, "by", "by", draft),
     simpleOption(options, draft),
@@ -484,11 +473,11 @@ export const jointTestsCode: RCodeFunction = {
     if (options === undefined) return undefined;
     const { mode } = options;
     for (const key of ["regrid", "nesting"]) if (options[key] !== undefined) return draft.refuse("option", `R's joint_tests stops with an error with '${key}'`, { option: key, difference: "D1544" });
-    if (byFormula(options)) return draft.refuse("different-in-r", "for a covariate predicted by a formula R tests at other values of it than rStats.js.", { option: "covReduce" });
     if (options.counterfactuals !== undefined) return draft.refuse("option", "R's joint_tests stops with an error with 'counterfactuals'", { option: "counterfactuals" });
     if (mode !== undefined && mode !== "latent" && mode !== "linear.predictor") return draft.refuse("option", "R's joint_tests stops with an error in this mode", { option: "mode", difference: "D1544" });
     draft.packages.add("emmeans");
     draft.note("different-in-r", ROUNDED, { difference: "D0842" });
+    draft.note("different-in-r", "R computes the row \"(confounded)\" from the rounded F ratios; its values are a little off, and with infinite df its Chisq does not match its F ratio.", { option: "showconf", difference: "D1047" });
     return callOf("emmeans::joint_tests", [
       fitCode(fit, draft),
       namesOption(options, "by", "by", draft),

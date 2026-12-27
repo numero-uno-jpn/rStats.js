@@ -184,7 +184,7 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/special` (all of it) | 82.8 KB | 35.5 KB |
 | `@numero-uno-jpn/rstats/mixed`: `lmer` alone / with lmerTest's tests | 127.9 / 259.7 KB | 46.2 / 103.2 KB |
 | `@numero-uno-jpn/rstats/mixed`: `glmer` alone / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 187.6 / 254.9 KB | 71.0 / 98.6 KB |
-| `@numero-uno-jpn/rstats/mixed` (all of it) | 691.3 KB | 266.9 KB |
+| `@numero-uno-jpn/rstats/mixed` (all of it) | 692.3 KB | 267.1 KB |
 | `@numero-uno-jpn/rstats/regression`: `polr` alone / with all its methods | 183.4 / 226.8 KB | 70.0 / 89.0 KB |
 | `@numero-uno-jpn/rstats/regression`: `rlm` alone / with all its methods | 87.8 / 88.5 KB | 31.2 / 31.4 KB |
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 53.7 / 146.0 KB | 18.8 / 60.1 KB |
@@ -193,12 +193,12 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/timeseries` (all of it) | 461.0 KB | 179.7 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 218.8 KB | 89.2 KB |
 | `@numero-uno-jpn/rstats/causal` (all of it) | 437.1 KB | 169.9 KB |
-| `@numero-uno-jpn/rstats/plot` (all of it) | 640.5 KB | 246.3 KB |
-| `@numero-uno-jpn/rstats/emmeans` (all of it) | 459.8 KB | 178.2 KB |
+| `@numero-uno-jpn/rstats/plot` (all of it) | 641.5 KB | 246.6 KB |
+| `@numero-uno-jpn/rstats/emmeans` (all of it) | 461.0 KB | 178.6 KB |
 | `@numero-uno-jpn/rstats/io` (all of it) | 198.9 KB | 61.4 KB |
-| `@numero-uno-jpn/rstats/format` (all of it) | 959.7 KB | 279.5 KB |
+| `@numero-uno-jpn/rstats/format` (all of it) | 960.0 KB | 279.6 KB |
 | `@numero-uno-jpn/rstats/locales` (all of it) | 268.0 KB | 75.2 KB |
-| `@numero-uno-jpn/rstats/r-code` (all of it) | 67.5 KB | 22.2 KB |
+| `@numero-uno-jpn/rstats/r-code` (all of it) | 66.7 KB | 22.0 KB |
 
 The subpath rows are an area bundled on its own. The per-area CDN files (`dist/<area>.js`) share code between areas
 through `dist/chunks/`, so one area loaded from them transfers more: 38 KB (`special`) to 472 KB (`tests`) gzipped,

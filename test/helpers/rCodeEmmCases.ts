@@ -30,6 +30,7 @@ const MODELS = {
   add: { r: "lm(y ~ A + B + x, d)", js: ["lm", "y ~ A + B + x", ref("d")] },
   slope: { r: "lm(y ~ A * x + B, d)", js: ["lm", "y ~ A * x + B", ref("d")] },
   curve: { r: "lm(y ~ A + x + I(x^2), d)", js: ["lm", "y ~ A + x + I(x^2)", ref("d")] },
+  both: { r: "lm(y ~ A + x + w + I(w * x), d)", js: ["lm", "y ~ A + x + w + I(w * x)", ref("d")] },
   log: { r: "lm(log(y) ~ A + B + x, d)", js: ["lm", "log(y) ~ A + B + x", ref("d")] },
   binomial: { r: "glm(z ~ A + B + x, binomial, d)", js: ["glm", "z ~ A + B + x", ref("d"), { family: "binomial" }] },
   poisson: { r: "glm(k ~ A * B + x, poisson, d)", js: ["glm", "k ~ A * B + x", ref("d"), { family: "poisson" }] },
@@ -79,20 +80,20 @@ const GIVEN: [name: string, model: Of, specs: unknown, options: Record<string, u
 const METHODS = ["pairwise", "revpairwise", "consec", "poly", "eff", "del.eff", "mean_chg", "identity"];
 const CONTROL = ["trt.vs.ctrl", "trt.vs.ctrl1", "trt.vs.ctrlk", "dunnett"];
 const GRID_ONLY: [name: string, model: Of, options: Record<string, unknown>][] = [
-  ["at", "lm", { at: { x: [2, 3.5] } }], ["reduce", "lm", { covReduce: "range" }], ["keep", "slope", { covKeep: 2 }], ["nuisance", "add", { nuisance: ["B"], wtNuis: "equal" }],
+  ["at", "lm", { at: { x: [2, 3.5] } }], ["reduce", "lm", { covReduce: "range" }], ["reduce-formula", "slope", { covReduce: { x: "x ~ B" } }], ["reduce-formula-nuisance", "add", { covReduce: { x: "x ~ B" }, nuisance: ["B"] }], ["keep", "slope", { covKeep: 2 }], ["nuisance", "add", { nuisance: ["B"], wtNuis: "equal" }],
   ["offset", "poisson", { offset: 0.5 }], ["satterthwaite", "lmer", { lmerDf: "satterthwaite" }], ["df", "lm", { df: 12 }], ["type", "binomial", { type: "response" }], ["regrid", "poisson", { regrid: "response" }],
   ["components", "manova", { multName: "part" }], ["mode", "clm", { mode: "mean.class" }], ["rescale", "clm", { rescale: [1, 2] }], ["nesting", "nested", { nesting: "drug %in% route" }],
   ["bias", "log", { type: "response", sigma: 0.7, biasAdjust: true }], ["levels", "manova", { multLevs: { time: ["t1", "t2"] } }], ["counterfactuals", "binomial", { counterfactuals: "A" }],
 ];
 const TRENDS: [name: string, model: Of, options: Record<string, unknown>][] = [
   ["step", "slope", { deltaVar: 0.01 }], ["degree", "curve", { maxDegree: 2 }], ["by", "slope", { by: "B" }], ["weights", "slope", { weights: "proportional" }], ["adjust", "slope", { adjust: "sidak" }],
-  ["at", "curve", { at: { x: [2, 4] } }], ["reduce", "curve", { covReduce: "median" }], ["keep", "slope", { covKeep: 2 }], ["nuisance", "slope", { nuisance: ["B"], wtNuis: "proportional" }],
+  ["at", "curve", { at: { x: [2, 4] } }], ["reduce", "curve", { covReduce: "median" }], ["reduce-formula", "curve", { covReduce: { x: "x ~ A" } }], ["reduce-formula-log", "slope", { var: "log(x)", covReduce: { x: "x ~ B" } }], ["reduce-formula-other", "both", { covReduce: { w: "w ~ x" } }], ["reduce-formula-degree", "curve", { covReduce: { x: "x ~ A" }, maxDegree: 2 }], ["keep", "slope", { covKeep: 2 }], ["nuisance", "slope", { nuisance: ["B"], wtNuis: "proportional" }],
   ["asymptotic", "lmer", { lmerDf: "asymptotic" }], ["df", "slope", { df: 12 }], ["type", "binomial", { type: "link" }], ["regrid", "binomial", { regrid: "response" }], ["components", "manova", { multName: "part" }],
   ["mode", "clm", { mode: "mean.class" }], ["rescale", "clm", { rescale: [1, 2] }], ["nesting", "slope", { nesting: null }], ["bias", "log", { sigma: 0.7, biasAdjust: true }],
   ["levels", "manova", { multLevs: { time: ["t1", "t2"] } }],
 ];
 const JOINT: [name: string, model: Of, options: Record<string, unknown>][] = [
-  ["by", "lm", { by: "B" }], ["showconf", "lm", { showconf: false }], ["at", "lm", { at: { x: [2, 4] } }], ["reduce", "slope", { covReduce: "range" }], ["keep", "slope", { covKeep: 2 }],
+  ["by", "lm", { by: "B" }], ["showconf", "lm", { showconf: false }], ["at", "lm", { at: { x: [2, 4] } }], ["reduce", "slope", { covReduce: "range" }], ["reduce-formula", "add", { covReduce: { x: "x ~ B" } }], ["keep", "slope", { covKeep: 2 }],
   ["nuisance", "slope", { nuisance: ["B"], wtNuis: "proportional" }], ["offset", "poisson", { offset: 0.5 }], ["satterthwaite", "lmer", { lmerDf: "satterthwaite" }], ["df", "lm", { df: 12 }], ["type", "binomial", { type: "response" }],
   ["components", "manova", { multName: "part" }], ["mode", "clm", { mode: "latent" }], ["rescale", "clm", { rescale: [1, 2] }], ["bias", "log", { sigma: 0.7, biasAdjust: true }],
   ["levels", "manova", { multLevs: { time: ["t1", "t2"] } }],
@@ -137,6 +138,9 @@ export const emmCases = (): RCodeCase[] => [
   means("pairs-simple", "pairs", "lm", AB, { simple: "B" }),
   means("pairs-simple-each", "pairs", "lm", AB, { simple: "each" }),
   means("pairs-simple-list", "pairs", "lm", AB, { simple: [["A", "B"], ["A"]] }),
+  means("pairs-combine-tukey", "pairs", "lm", AB, { simple: "each", combine: true, adjust: "tukey" }),
+  means("pairs-combine-one", "pairs", "lm", "A", { simple: "each", combine: true }),
+  means("pairs-combine-one-tukey", "pairs", "lm", "A", { simple: [["A"]], combine: true, adjust: "tukey" }),
   means("pairs-combine", "pairs", "lm", AB, { simple: "each", combine: true, adjust: "holm" }),
   ...(["emmSummary", "emmConfint", "emmTest"] as const).flatMap((fn) => [
     means(`${fn}-means`, fn, "lm", "A"),

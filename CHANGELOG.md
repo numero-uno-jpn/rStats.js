@@ -19,6 +19,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `ets`: the search could stop just short of the best likelihood where smoothing parameters are at a bound (`"MAA"` and `"MAM"` above all; by 0.001 or more in 13 of 324 random series, now 1). The initial states are now optimised once more at the end; a fit that does not gain is unchanged.
 - `ets`: a maximum of the likelihood where every smoothing parameter is near its lower bound could be missed (by 0.25 or more in 10 of 464 random series, none of them now). One more starting value; most fits take 15 to 25 % longer.
 - `corTest` with `method: "spearman"` and `continuity: true`: where the correction takes a rho just below 0 above it, the two-sided p-value is 1, as R's; it was a little less (0.986 for 7 pairs with rho = -0.009). Found by comparing with R on random data.
+- `emtrends` with a covariate that a formula of `covReduce` predicts: the slopes are those at the predicted values, as emmeans; they were taken at the covariate's mean (for `log(x)` in one example 2.15, now 2.10), and other predicted covariates moved with the variable of the trends.
+- `refGrid` with a formula of `covReduce`: the table shows the predicted values, not the mean. Means at the values of such a covariate (`emmeans(fit, "x", …)`, `by: "x"`) are an error, as in R.
+- `contrast` and `pairs` with `simple` and `combine: true`: `adjust: "tukey"` is changed to `"sidak"`, with emmeans' note, since the family is no single set of pairwise comparisons (p 0.437, now 0.287 in one example); with `simple: "each"` and one variable `combine` was ignored.
+- `emmSummary`, `emmConfint` and `emmTest`: a `by` variable that is not in the grid is an error, as in R; it was ignored, or gave a wrong table. Calls that passed such a name now stop.
 
 ## 1.50.0 - 2026-12-27
 

@@ -873,6 +873,8 @@ export interface EmmGrid extends DataUsageResult {
   }[];
   /** The value of each variable on each row. */
   grid: Record<string, GridValue[]>;
+  /** The covariates predicted by a formula of `covReduce`: their value depends on the row, so that they have no levels to take means at @internal */
+  predicted?: string[];
   /** The frequencies of each row in the data (R's `.wgt.`). */
   weights: number[];
   /** The offset of each row (R's `.offset.`). */
@@ -885,6 +887,8 @@ export interface EmmGrid extends DataUsageResult {
   estName: string;
   /** The kind of estimate ("prediction", "contrast", "pairs" for pairwise comparisons). */
   estType: "prediction" | "contrast" | "pairs";
+  /** The parts of simple contrasts as one family (contrast's `combine`) @internal */
+  combined?: boolean;
   /** The default p-value adjustment. */
   adjust: string;
   /** The number of means a family of pairwise comparisons compares (tukey). */
@@ -1074,6 +1078,9 @@ export interface RefGridOptions {
  */
 export type RegridTransform = "response" | "log" | "logit" | "probit" | "cloglog" | "sqrt" | "identity";
 
+/** The place of a value among a variable's levels (0 for one level: a predicted covariate has other values in the grid) */
+export const levelIndex = (v: { levels: readonly GridValue[] }, value: GridValue): number => (v.levels.length === 1 ? 0 : v.levels.indexOf(value));
+
 /** The variables of a right-hand side's terms (the data variables inside calls), in order of appearance */
 export function gridVariables(rhs: FormulaNode): { name: string; factorCall: boolean }[] {
   const out: { name: string; factorCall: boolean }[] = [];
@@ -1206,7 +1213,7 @@ function fitWarnings(fit: object): string[] {
 }
 
 /** The reference grid (see refGrid); `fn` names the caller in messages */
-export function buildGrid(fn: string, fit: object, options: RefGridOptions, extra: { covAt?: Record<string, number[]> } = {}): EmmGrid {
+export function buildGrid(fn: string, fit: object, options: RefGridOptions, extra: { covAt?: Record<string, number[]>; covShift?: Record<string, number> } = {}): EmmGrid {
   const fitted = emmModelOf(fn, fit);
   const data = fitted.data;
   // (T and F in a call, scale(x, F), are the constants where the data have no such column)
@@ -1413,7 +1420,18 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     const used = [...rhs.matchAll(new RegExp(nameSource, "gu"))].map((m) => m[0]);
     for (const u of used) if (data[u] === undefined || newdata[u] === undefined) throw new RangeError(`${fn}: the variable '${u}' in the 'covReduce' formula of '${v.name}' is not a variable of the grid`);
     const fit = lm(`${v.name} ~ ${rhs}`, data, !zeroWeights ? {} : { weights: rowWeights!.map((w) => (w === 0 ? 0 : 1)) });
-    newdata[v.name] = lmPredict(fit as never, newdata).fit;
+    // (the grid holds the predicted values, as R's)
+    const values = lmPredict(fit as never, newdata).fit;
+    newdata[v.name] = values;
+    grid[v.name] = values;
+  }
+  // (`covShift`: the step of the trends in a covariate, the predicted ones staying at the values predicted before it, as R)
+  for (const [name, step] of Object.entries(extra.covShift ?? {})) {
+    const values = (grid[name] as number[]).map((x) => x + step);
+    newdata[name] = values;
+    grid[name] = values;
+    const v = gvars.find((x) => x.name === name)!;
+    if (v.regressOn === undefined) v.levels = (v.levels as number[]).map((x) => x + step);
   }
   let { x, offset: rowOffset } = ord === undefined ? model.rowsOf(newdata) : { x: [] as number[][], offset: new Array<number>(nRows).fill(0) };
   // ordinal fits, modes latent and linear.predictor: `offset` takes the place of the model's offset in
@@ -1480,6 +1498,8 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
     // (R does not list the ordinal pseudo-factor when `at` leaves it one level, log 7)
     factorVars: gvars.filter((v) => v.counted && !(v.name === pseudoName && v.levels.length === 1)).map((v) => v.name),
   };
+  const predicted = gvars.filter((v) => v.regressOn !== undefined).map((v) => v.name);
+  if (predicted.length > 0) g.predicted = predicted;
   if (Object.keys(nesting).length > 0) {
     g.nesting = nesting;
     // (R's note when the nesting is detected, log124 2.1)
@@ -1664,7 +1684,8 @@ export function transformDerivatives(t: EmmTransform): [(eta: number) => number,
 
 /** Averages a grid over some of its variables (the nuisance factors) and drops them */
 function averageOut(g: EmmGrid, drop: readonly string[], wt: "equal" | "proportional"): EmmGrid {
-  const keep = g.variables.filter((v) => !drop.includes(v.name));
+  // (a covariate predicted by a formula can depend on them: no single value is left, and R drops its column too)
+  const keep = g.variables.filter((v) => !drop.includes(v.name) && g.predicted?.includes(v.name) !== true);
   const nKeep = keep.reduce((n, v) => n * v.levels.length, 1);
   const p = g.linfct[0]?.length ?? 0;
   const lin = Array.from({ length: nKeep }, () => new Array<number>(p).fill(0));
@@ -1677,7 +1698,7 @@ function averageOut(g: EmmGrid, drop: readonly string[], wt: "equal" | "proporti
     let idx = 0;
     let mult = 1;
     for (const v of keep) {
-      idx += v.levels.indexOf(g.grid[v.name]![r]!) * mult;
+      idx += levelIndex(v, g.grid[v.name]![r]!) * mult;
       mult *= v.levels.length;
     }
     return idx;
@@ -1715,6 +1736,7 @@ function averageOut(g: EmmGrid, drop: readonly string[], wt: "equal" | "proporti
     avgdOver: [...g.avgdOver, ...drop],
     nuisance: [...(g.nuisance ?? []), ...drop],
   };
+  delete out.predicted;
   if (g.nesting === undefined) return out;
   // (with nesting: only the combinations in the nests)
   const kept = wsum.map((v, k) => (v > 0 ? k : -1)).filter((k) => k >= 0);
