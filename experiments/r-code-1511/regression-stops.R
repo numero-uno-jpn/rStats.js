@@ -1,0 +1,17 @@
+# What nls (self-start, tight tolerance) and stats4::mle (bounds) do in public calls.
+library(stats4)
+say <- function(k, e) cat(k, ":", tryCatch(format(e, digits = 12), error = function(x) conditionMessage(x)), "\n")
+f <- function(m, s) (m - 3)^2 + (s - 1)^2 + m * s
+st <- list(m = 1, s = 2)
+say("lower named, fixed", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(m = 0), fixed = list(s = 1.5))))
+say("lower list, fixed", coef(mle(f, start = st, method = "L-BFGS-B", lower = list(m = 0), upper = list(m = 2), fixed = list(s = 1.5))))
+say("both named, fixed", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(m = 0), upper = c(m = 2), fixed = list(s = 1.5))))
+say("one of two", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(m = 0), upper = c(m = 1.5))))
+say("two of two", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(m = 0, s = 0), upper = c(m = 1.5, s = 5))))
+say("reversed", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(s = 0, m = 0), upper = c(s = 5, m = 1.5))))
+say("inf", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(m = 0, s = -Inf), upper = c(m = 1.5, s = Inf))))
+say("control", coef(mle(f, start = st, method = "L-BFGS-B", lower = c(m = 0), fixed = list(s = 1.5), control = list(lmm = 6, factr = 10, pgtol = 0, maxit = 200))))
+d <- data.frame(conc = c(0.02, 0.02, 0.06, 0.06, 0.11, 0.11, 0.22, 0.22, 0.56, 0.56, 1.1, 1.1), rate = c(76, 47, 97, 107, 123, 139, 159, 152, 191, 201, 207, 200))
+for (tol in c(1e-5, 1e-6, 1e-7, 1e-8)) say(paste("selfstart", tol), coef(nls(rate ~ SSmicmen(conc, Vm, K), d, control = nls.control(tol = tol))))
+for (tol in c(1e-7, 1e-8, 1e-9)) say(paste("start", tol), coef(nls(rate ~ Vm * conc / (K + conc), d, start = list(Vm = 200, K = 0.05), control = nls.control(tol = tol))))
+for (tol in c(1e-7, 1e-8, 1e-9)) say(paste("start, small steps", tol), coef(nls(rate ~ SSmicmen(conc, Vm, K), d, control = nls.control(tol = tol, minFactor = 1e-10))))

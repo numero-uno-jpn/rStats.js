@@ -19,6 +19,7 @@ import { survivalMoreCases } from "./survivalMore.js";
 import { multivariateCases } from "./multivariate.js";
 import { causalCases } from "./causal.js";
 import { mixedMoreCases } from "./mixedMore.js";
+import { regressionCases, regressionMoreCases } from "./regression.js";
 import { ranksCases } from "./ranks.js";
 
 export { areaFile, flat, resolved, type Area, type AreaCase } from "./area.js";
@@ -42,6 +43,8 @@ export const AREAS: Area[] = [
   { name: "multivariate", cases: multivariateCases },
   { name: "causal", cases: causalCases },
   { name: "mixed-more", cases: mixedMoreCases },
+  { name: "regression", cases: regressionCases },
+  { name: "regression-more", cases: regressionMoreCases },
   { name: "linalg", cases: linalgCases },
   { name: "numerics", cases: numericsCases },
   { name: "descriptive", cases: descriptiveCases },
