@@ -21,6 +21,7 @@ import { META_MORE } from "./metaMore.js";
 import { SURVIVAL_MORE } from "./survivalMore.js";
 import { MULTIVARIATE } from "./multivariate.js";
 import { CAUSAL } from "./causal.js";
+import { MIXED_MORE } from "./mixedMore.js";
 import { LINALG, NUMERICS } from "./linalg.js";
 import { LINEAR } from "./linear.js";
 import {
@@ -158,6 +159,7 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   ...SURVIVAL_MORE,
   ...MULTIVARIATE,
   ...CAUSAL,
+  ...MIXED_MORE,
   ...LINALG,
   ...NUMERICS,
 };
