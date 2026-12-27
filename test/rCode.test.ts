@@ -537,7 +537,6 @@ describe("rCode without code", () => {
     expect(refused([fit, { counts: { e1: y, n1: y, e2: y, n2: y } }], "metabias")).toBe("option method");
     expect(refused([fit], "metareg")).toBe("form");
     expect(refused([{ TE: y }], "baujat")).toBe("form");
-    expect(refused([y, v], "metapropGlmm")).toBe("function");
   });
 
   it("the code of the meta-analyses: the tolerance follows the variances, R expressions stay names", () => {

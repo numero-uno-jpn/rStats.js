@@ -69,8 +69,8 @@ const ESTIMATORS = ["REML", "EE", "FE", "DL", "HE", "HS", "HSk", "SJ", "ML", "EB
 const AS_GIVEN: VarianceRule = { code: (v) => v!, value: (v) => v! };
 const NO_INTERCEPT = "without an intercept metafor computes the residual heterogeneity, and tau^2 from it, as if the estimates had been centred: they differ from those of the model.";
 
-/** The moderators as arguments of rma */
-function moderatorArguments({ mods, data, intercept }: Options, draft: Draft): (string | undefined)[] {
+/** The moderators as arguments of rma; `free`: a model without an intercept agrees (rma.mv, rma.glmm) */
+export function moderatorArguments({ mods, data, intercept }: Options, draft: Draft, free = false): (string | undefined)[] {
   if (intercept !== undefined && typeof intercept !== "boolean") return [draft.refuse("value", "'intercept' must be true or false", { option: "intercept" })];
   if (mods === undefined || (isVector(mods) && mods.length === 0)) return [];
   if (typeof mods === "string") {
@@ -84,9 +84,10 @@ function moderatorArguments({ mods, data, intercept }: Options, draft: Draft): (
     if (/(^|[^\w.])\.($|[^\w.])/.test(formula)) return [draft.refuse("formula", "a dot in the formula of the moderators has no code: name the variables", { option: "mods" })];
     const names: string[] = [];
     const { intercept: has, terms } = expandRhs(rhs, (name) => (names.includes(name) ? names.indexOf(name) : names.push(name) - 1), []);
-    if (!has) return [draft.refuse("different-in-r", NO_INTERCEPT, { option: "mods", difference: "D1518" })];
+    if (!has && !free) return [draft.refuse("different-in-r", NO_INTERCEPT, { option: "mods", difference: "D1518" })];
     return terms.length === 0 ? [] : [rArg("mods", frame.formula), rArg("data", frame.data)];
   }
+  if (intercept === false && free) return [...moderatorArguments({ mods, data }, draft), "intercept = FALSE"];
   if (intercept === false) return [draft.refuse("different-in-r", NO_INTERCEPT, { option: "intercept", difference: "D1518" })];
   if (isRef(mods)) return [rArg("mods", mods.text)];
   if (!isVector(mods)) return [draft.refuse("form", "the moderators must be a formula, an array, an array of rows or an R expression", { option: "mods" })];
