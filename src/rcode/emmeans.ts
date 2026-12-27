@@ -7,7 +7,7 @@
 import { formulaOption } from "./frame.js";
 import { fitCode } from "./metafor.js";
 import { booleanOption, callOf, choiceOption, exactly, numberOption, optionsOf } from "./options.js";
-import { isFormulaName, isRef, isVector, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
+import { formulaText, isFormulaName, isRef, isVector, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Options = Record<string, unknown>;
@@ -498,6 +498,48 @@ export const regridCode: RCodeFunction = {
       regridArgument(options, "transform", "transform", draft),
       booleanOption(options, "biasAdjust", "bias.adjust", draft),
       numbersOption(options, "sigma", "sigma", draft),
+    ]);
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// the data of plots
+
+const TO_GRID = "give this setting to emmeans(), and the means to the plot";
+const EMMIP = ["covReduce", "covKeep", "nuisance", "wtNuis", "offset", "lmerDf", "df", "regrid", "multName", "mode", "rescale", "nesting", "sigma", "biasAdjust", "multLevs", "counterfactuals", "by", "weights"] as const;
+
+/** emmipData(object, formula, options): the data frame of emmip() */
+export const emmipCode: RCodeFunction & { arity: number } = {
+  arity: 3,
+  options: { CIs: "written", level: "written", at: "written", type: "written", ...Object.fromEntries(EMMIP.map((k) => [k, "refused" as const])) },
+  nullable: ["nesting"],
+  write([fit, formula, given], draft) {
+    const options = optionsOf(given, draft);
+    if (options === undefined) return undefined;
+    const other = EMMIP.find((k) => options[k] !== undefined);
+    if (other !== undefined) return draft.refuse("option", TO_GRID, { option: other });
+    if (typeof formula !== "string") return draft.refuse("formula", "the formula must be a string: trace ~ x | by");
+    const sides = formula.split(/[~|]/).map((side) => side.split(/[*:+]/).map((name) => name.trim()));
+    const readable = /^[^~|]*~[^~|]+(\|[^~|]+)?$/.test(formula) && sides.every((names, k) => (k === 0 && names.join("") === "") || names.every(isFormulaName));
+    const trace = readable ? formulaText(formula) : draft.refuse("formula", "the formula cannot be read: trace ~ x | by, with names of variables");
+    draft.packages.add("emmeans");
+    return trace && callOf("emmeans::emmip", [fitCode(fit, draft), trace, booleanOption(options, "CIs", "CIs", draft), numberOption(options, "level", "level", draft), ...gridArguments(options, draft), "plotit = FALSE"]);
+  },
+};
+
+/** emmPlotData(grid, options): the data frame of plot() of the means */
+export const emmPlotCode: RCodeFunction & { arity: number } = {
+  arity: 2,
+  options: { level: "written", type: "written", adjust: "written", comparisons: "written", comparisonAdjust: "written", alpha: "written" },
+  write([grid, given], draft) {
+    const options = optionsOf(given, draft);
+    if (options === undefined) return undefined;
+    draft.packages.add("emmeans");
+    draft.setup.push("library(emmeans)");
+    const { adjust, comparisonAdjust } = options;
+    const [limits, arrows] = [adjustOption({ adjust }, draft), adjustOption({ adjust: comparisonAdjust }, draft)];
+    return callOf("plot", [
+      fitCode(grid, draft), numberOption(options, "level", "level", draft), choiceOption(options, "type", ["link", "response"], draft), booleanOption(options, "comparisons", "comparisons", draft), limits && `int.${limits}`, arrows, numberOption(options, "alpha", "alpha", draft), "plotit = FALSE",
     ]);
   },
 };

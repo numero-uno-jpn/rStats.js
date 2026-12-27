@@ -346,6 +346,17 @@ describe("rCode against R", () => {
 });
 
 describe("the table of rCode", () => {
+  it("has every public function in its table", async () => {
+    const missing: string[] = [];
+    const files = readdirSync(new URL("../src/entries/", import.meta.url));
+    for (const file of files) {
+      const entry = (await import(`../src/entries/${file.replace(/\.ts$/, "")}.ts`)) as Record<string, unknown>;
+      for (const [name, value] of Object.entries(entry)) if (typeof value === "function" && !Object.hasOwn(R_CODE_FUNCTIONS, name)) missing.push(name);
+    }
+    expect(files.length).toBeGreaterThan(10);
+    expect(missing).toEqual([]);
+  });
+
   it("knows every option of its functions, and has a case in R for each one it writes", () => {
     const dir = mkdtempSync(join(tmpdir(), "r-code-"));
     try {
@@ -595,7 +606,8 @@ describe("rCode without code", () => {
     expect(refused([emm, { side: 3 }], "emmSummary")).toBe("value side");
     expect(refused([emm, { infer: true }], "emmConfint")).toBe("option infer");
     expect(refused([emm, { transform: "cauchit" }], "regrid")).toBe("value transform");
-    expect(refused([fit, "A ~ B"], "emmipData")).toBe("function");
+    expect(refused([fit, "A ~ B", { by: "C" }], "emmipData")).toBe("option by");
+    expect(refused([fit, "A ~ B | C | D"], "emmipData")).toBe("formula");
   });
 
   it("notes for the estimated marginal means, and the names of R", () => {

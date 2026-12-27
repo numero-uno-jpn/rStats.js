@@ -22,6 +22,7 @@ import { mixedMoreCases } from "./mixedMore.js";
 import { regressionCases, regressionMoreCases } from "./regression.js";
 import { smoothingCases } from "./smoothing.js";
 import { timeseriesCases, timeseriesModelCases } from "./timeseries.js";
+import { filesCases } from "./files.js";
 import { ranksCases } from "./ranks.js";
 
 export { areaFile, flat, resolved, type Area, type AreaCase } from "./area.js";
@@ -52,6 +53,7 @@ export const AREAS: Area[] = [
   { name: "smoothing", cases: smoothingCases },
   { name: "timeseries", ...FORECAST, cases: timeseriesCases },
   { name: "timeseries-models", ...FORECAST, cases: timeseriesModelCases },
+  { name: "files", cases: filesCases },
   { name: "linalg", cases: linalgCases },
   { name: "numerics", cases: numericsCases },
   { name: "descriptive", cases: descriptiveCases },
