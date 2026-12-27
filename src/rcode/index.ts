@@ -16,6 +16,7 @@ import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
 import { POWER } from "./power.js";
 import { TESTS } from "./tests.js";
+import { ROC } from "./roc.js";
 import { LINALG, NUMERICS } from "./linalg.js";
 import { LINEAR } from "./linear.js";
 import {
@@ -148,6 +149,7 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   ...DATA_TOOLS,
   ...POWER,
   ...TESTS,
+  ...ROC,
   ...LINALG,
   ...NUMERICS,
 };

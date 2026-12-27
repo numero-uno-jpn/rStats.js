@@ -13,6 +13,7 @@ import { distributionsCases, specialCases } from "./distributions.js";
 import { linalgCases, numericsCases } from "./numeric.js";
 import { powerCases, powerFree1wayCases, trialSizeCases } from "./power.js";
 import { testsCases } from "./tests.js";
+import { rocCases } from "./roc.js";
 import { ranksCases } from "./ranks.js";
 
 export { areaFile, flat, resolved, type Area, type AreaCase } from "./area.js";
@@ -30,6 +31,7 @@ export const AREAS: Area[] = [
   { name: "power-free1way", cases: powerFree1wayCases },
   { name: "trial-size", platform: "amd64", cases: trialSizeCases },
   { name: "tests", cases: testsCases },
+  { name: "roc", cases: rocCases },
   { name: "linalg", cases: linalgCases },
   { name: "numerics", cases: numericsCases },
   { name: "descriptive", cases: descriptiveCases },
