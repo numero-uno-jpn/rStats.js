@@ -21,28 +21,31 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
 
 - **`/r-code`** (claude-code-work #35) の最初の範囲: `glm` (式の形)、`glmSummary`・`glmAnova`・`glmPredict`・`glmResiduals`・`coefci`。`glmConfint` は常に `call` を返さない (D0514)。設計は `briefs/r-code-1.51.ja.md`。例 95 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
 - **`corTest`** の Spearman の連続修正: 相関が 0 をまたぐときの両側 p 値を R に合わせた。
-- **`ets`**: 上向きの外れ値がある系列の、乗法誤差のモデルに開始点を足した (`experiments/ets-outlier/log.ja.md`)。
+- **`ets`**: 上向きの外れ値がある系列の、乗法誤差のモデルに開始点を足した (`experiments/ets-outlier/log.ja.md`)。続けて、初期状態の仕上げと、平滑化係数がすべて下限近くの開始点を足した (`experiments/ets-polish/log.ja.md`)。ふつうのデータでも R の既定より良い解に着くことが増え、R と値が違う (例: `Nile` の最初の 40 個の `holt`、D0802。ユーザーの決定 2026-12-27: R に合わせず、この版を使う)。
 
-全体の試験は 07e5f27d2 の中身で成功 (Node 24、19,030 件)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
+全体の試験は 1ff8dcf58 の計算のコードで流した (Node 24、19,031 件成功、デモの例 1 件だけ失敗。例の系列を替えて直し、関係する 23 ファイルが成功)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
 
 ### 次にやること
 
-1. **Studio の返事を待つ**: #35 に形の説明と質問を書いた (2026-12-27)。返事が来たら形を直し、次の分野へ広げる (分割表の効果量 → メタ分析 → emmeans → 混合モデル。範囲はその都度ユーザーに確認)。
-2. **台帳の「open」を仕分ける**: R との比較の分が約 190 種類。件数の多い `rlm`・`survreg`・`coxZph` から。`loess` は区切り方を直したので見直す。
+1. **`/r-code` を次の分野へ広げる**: Studio の返事 (#35、2026-12-27) は、形はこのままで組み込める見込み (公開後に組み込むので、まだ試していない)、順もこちらの案どおりでよい。分割表の効果量と区間 → メタ分析 → emmeans → 混合モデル。分野ごとに関数の一覧を作り、範囲をユーザーに確認してから実装する。
+2. **台帳の「open」を仕分ける**: `rlm`・`survreg`・`coxZph` は済んだ (2026-12-27)。R との比較の分は残り 169 種類。`loess` は区切り方を直したので見直す。
 3. **後回しにした、直す余地のあるもの** (どれもまれ。`nls` のほかは台帳の note にもある):
    - `crr`: 1e16 の外れ値で、係数が標準誤差の 1 % 手前で止まる (crr#200000804)。
    - `glmNb` の sqrt リンク: rStats.js だけエラー。単位を変えると R もエラー (glmNb#200087381)。
    - `glm` のポアソン、極端な重みと外れ値: 25 回で収束しない (`converged: false` と警告。`maxit: 200` なら着く。glm#200060561)。
-   - `ets` の AAN と外れ値: R の対数尤度が 0.16 高い (ets#200000139)。乗法誤差でも 252 件中 9 件は最良に届かない。
+   - `ets` の AAN と外れ値: R の対数尤度が 0.16 高い (ets#200000139。仕上げを入れた後は確かめていない)。
+   - `survreg`: 15 行ほどで、因子と 1e6 離れた共変量の積があり、係数が無限大に向かうと、警告なしに途中で止まる (survreg#170712900)。1e6 離れた `log(x1)` とほぼ共線の列では、決まる列を落とす (#170052750)。
+   - `rlm`: 1e10 以上の値で完全に共線な列を特異と判定しない (収束しない警告は出る。rlm#170004882)。
+   - `coxZph`: 0 から遠い共変量と無限大に向かう係数で、中心化すれば計算できるのにエラー (coxZph#170032405)。
    - `nls`: R が反復を増やすと解ける例で、rStats.js は singular gradient のエラー (nls#200005160)。
 
 公開のときに忘れないこと: `demo/app.js` の `areaUrls` に `r-code` を足す (先に足すと公開中のデモが 404)。入口は 19 から 20 になる。
 
 ### 差分ファジングの常時運転 (nucbox)
 
-- 2026-12-27 11:53 から、`dev/w-1.51` の 07e5f27d2 の版 (`lib/w-1.51-07e5f27d2.mjs`)、種 300000000 から、出力は `~/fuzz/watch151a`、上限 20 種類。`rstats-fuzz` は 4a83366 (手元の main、GitHub へは未 push で 2 コミット先)。`ets` は比較に戻った (始めて数分で 132 件を比較)。
-- 前の運転 (`~/fuzz/watch150g`、約 702 万件) は仕分け済み。残りは最後に増えた `hclust` の 3 種類 (median・mcquitty・average) で、同じ距離の組の型とみられるが、例は確かめておらず、台帳にも書いていない。
-- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch151a/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 2026-12-27 14:01 から、`dev/w-1.51` の 1ff8dcf58 の版 (`lib/w-1.51-1ff8dcf58.mjs`)、種 400000000 から、出力は `~/fuzz/watch151b`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は c2d20dc (手元の main、GitHub へは未 push で 4 コミット先)。
+- 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch151b/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
 - 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
 - 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
