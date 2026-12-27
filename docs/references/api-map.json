@@ -13127,6 +13127,9 @@
     "src/distributions/chisq.ts"
    ]
   },
+  "rCode": {
+   "notStatistical": true
+  },
   "rcond": {
    "refs": [
     {
@@ -13170,6 +13173,9 @@
    "notStatistical": true
   },
   "readXpt": {
+   "notStatistical": true
+  },
+  "ref": {
    "notStatistical": true
   },
   "refGrid": {

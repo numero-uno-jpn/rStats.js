@@ -3,13 +3,12 @@
 //
 // Written for rStats.js (no ported code).
 
+// generated: na-normalize.mjs (import)
+import { naLabels } from "../internal/missing.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
 import { NotWritable } from "./text.js";
 import { Draft, type RCodeFunction, type RCodeResult } from "./types.js";
-
-export { ref, type RRef } from "./text.js";
-export type { RCodeNoteCode, RCodeRemark, RCodeResult, RCodeUnsupportedCode } from "./types.js";
 
 /** The functions with R code (for the tests; rCode reads it) */
 export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: number }>> = {
@@ -33,6 +32,7 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * no R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with
  * R code: `glm` (with a formula), and with a fit given as `ref("fit")` `glmSummary`, `glmAnova`, `glmPredict`,
  * `glmResiduals` and `coefci`. `glmConfint` has none: R's limits of the profile are interpolated.
+ * Not an R function.
  *
  * @param name The name of the function of rStats.js.
  * @param args The arguments of the call, the options object among them.
@@ -48,6 +48,7 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * @category R code
  */
 export function rCode(name: string, args: readonly unknown[]): RCodeResult {
+  args = naLabels(args); // generated: na-normalize.mjs
   if (typeof name !== "string") throw new TypeError("rCode: the name of the function must be a string");
   if (!Array.isArray(args)) throw new TypeError("rCode: the arguments must be an array");
   const draft = new Draft();

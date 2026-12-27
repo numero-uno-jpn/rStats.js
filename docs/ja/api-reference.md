@@ -60,7 +60,7 @@ import { glmnet, glmnetCoef, glmnetPredict, cvGlmnet } from "@numero-uno-jpn/rst
 メソッドはそれぞれ `rqSummary` / `rqPredictInterval`、`geeSummary` / `geeVcov` / `geeQIC`、
 `glmnetCoef` / `glmnetPredict` / `cvGlmnet` です。
 
-バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.50.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ・データファイル・読みやすい出力とその言語以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js`、データファイルは `dist/io.js`、読みやすい出力は `dist/format.js`、その言語は `dist/locales.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
+バンドラーを使わないときは、`https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.50.0/dist/rstats.js` が、混合モデル・回帰・推定周辺平均・多変量解析・時系列・平滑化・因果推論・描画用のデータ・データファイル・読みやすい出力とその言語・呼び出しの R のコード以外のすべての関数を含む 1 つの ES モジュールです。混合モデルは `dist/mixed.js`、回帰は `dist/regression.js`、推定周辺平均は `dist/emmeans.js`、多変量解析は `dist/multivariate.js`、時系列は `dist/timeseries.js`、平滑化は `dist/smoothing.js`、因果推論は `dist/causal.js`、描画用のデータは `dist/plot.js`、データファイルは `dist/io.js`、読みやすい出力は `dist/format.js`、その言語は `dist/locales.js`、R のコードは `dist/r-code.js` にあります。URL にはバージョンを含めてください (正確なバージョン、または 1.0.0 以降の `@1` のようなメジャーバージョン)。バージョンのない URL は、破壊的変更を含むすべての新しいリリースに追従してしまいます。1 つのページでは、`dist/rstats.js` か分野ごとのバンドル (`dist/tests.js`、`dist/mixed.js`、`dist/regression.js`、`dist/multivariate.js` など) のどちらか一方だけを使ってください。両方を混ぜると、共通のコードが 2 度読み込まれ、乱数の状態も 2 つになります。
 
 ## 規約
 
@@ -713,3 +713,18 @@ format(result, { as: "markdown", locale: localeDe() });
 ```
 
 `toBlocks` は、文字の元になる言語によらないブロックを返します (独自の描画のため)。[分析の手引き 12](https://numero-uno-jpn.github.io/rStats.js/docs/ja/guide/12-printing-results.html) を参照してください。
+
+## 呼び出しの R のコード
+
+別の入口 `/r-code` の `rCode` は、rStats.js の呼び出しと同じ計算をする R のコードを返します。引数は呼び出しと同じ並びで渡し、`ref` でその代わりに R の式を置けます。
+
+```ts
+import { rCode, ref } from "@numero-uno-jpn/rstats/r-code";
+
+const code = rCode("glm", ["y ~ age", ref("data"), { family: "binomial", levels: { y: ["No", "Yes"] } }]);
+code.setup; // ['data$y <- factor(data$y, levels = c("No", "Yes"))']
+code.call;  // "glm(y ~ age, data = data, family = binomial())"
+rCode("glmConfint", [ref("fit")]).call; // null
+```
+
+R の結果が違うときは `call` が null になり、`unsupported` に理由が入ります。データしだいで違うものは `notes` に、[R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) の番号つきで入ります。いま R のコードを出せるのは `glm` (式の形)・`glmSummary`・`glmAnova`・`glmPredict`・`glmResiduals`・`coefci` です。

@@ -1,0 +1,8 @@
+{"locale":"zh-Hans","area":"r-code","messages":{
+"rCode:args:help":{"text":"调用的参数，选项对象也包括在内。","en":"191d6190e891","source":"machine"},
+"rCode:args:label":{"text":"参数","en":"e82e22633f85","source":"machine"},
+"rCode:name:help":{"text":"rStats.js 函数的名称。","en":"808b661fbc07","source":"machine"},
+"rCode:name:label":{"text":"函数名","en":"dcd1d5223f73","source":"machine"},
+"ref:text:help":{"text":"R 表达式。","en":"99d164e94280","source":"machine"},
+"ref:text:label":{"text":"R 表达式","en":"71988c4d8e08","source":"machine"}
+}}

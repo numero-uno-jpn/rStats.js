@@ -6615,6 +6615,20 @@
       "area": "causal",
       "spec": "functions/causal/lm-weightit.json",
       "status": "scaffold"
+    },
+    {
+      "id": "rstats.r-code.r-code",
+      "name": "rCode",
+      "area": "r-code",
+      "spec": "functions/r-code/r-code.json",
+      "status": "scaffold"
+    },
+    {
+      "id": "rstats.r-code.ref",
+      "name": "ref",
+      "area": "r-code",
+      "spec": "functions/r-code/ref.json",
+      "status": "scaffold"
     }
   ]
 }

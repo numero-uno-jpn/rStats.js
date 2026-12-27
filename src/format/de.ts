@@ -316,6 +316,8 @@ const labels: Record<string, string> = {
   code: "Code",
   offset: "Offset",
   message: "Meldung",
+  setup: "vorbereitender Code",
+  call: "Aufruf",
   messages: "Meldungen",
   notes: "Hinweise",
   warnings: "Warnungen",

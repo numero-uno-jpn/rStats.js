@@ -11,13 +11,14 @@ import * as Io from "../../src/entries/io.js";
 import * as Mixed from "../../src/entries/mixed.js";
 import * as Multivariate from "../../src/entries/multivariate.js";
 import * as Plot from "../../src/entries/plot.js";
+import * as RCode from "../../src/entries/r-code.js";
 import * as Regression from "../../src/entries/regression.js";
 import * as Smoothing from "../../src/entries/smoothing.js";
 import * as Timeseries from "../../src/entries/timeseries.js";
 import * as R from "../../src/index.js";
 import { collectFunctions, exampleBlocks } from "./docComments.js";
 
-const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Smoothing, ...Causal, ...Plot, ...Emmeans, ...Io, ...Format, ...Locales };
+const scope: Record<string, unknown> = { ...R, ...Mixed, ...Regression, ...Multivariate, ...Timeseries, ...Smoothing, ...Causal, ...Plot, ...Emmeans, ...Io, ...Format, ...Locales, ...RCode };
 const names = Object.keys(scope);
 const values = names.map((n) => scope[n]);
 

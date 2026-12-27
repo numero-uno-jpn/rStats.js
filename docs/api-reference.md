@@ -97,9 +97,9 @@ penalized regression (`glmnet`). For example, `rq("y ~ x", data, { tau: 0.5 })` 
 
 Without a bundler, `https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.50.0/dist/rstats.js` is one ES module with
 every function except mixed models, regression, estimated marginal means, multivariate analysis, time series,
-smoothing, causal inference, plot data, data files, the readable output and its languages, which are in `dist/mixed.js`, `dist/regression.js`,
+smoothing, causal inference, plot data, data files, the readable output, its languages and the R code of calls, which are in `dist/mixed.js`, `dist/regression.js`,
 `dist/emmeans.js`, `dist/multivariate.js`, `dist/timeseries.js`, `dist/smoothing.js`, `dist/causal.js`, `dist/plot.js`,
-`dist/io.js`, `dist/format.js` and `dist/locales.js`. Keep a version in the URL (an exact one, or a
+`dist/io.js`, `dist/format.js`, `dist/locales.js` and `dist/r-code.js`. Keep a version in the URL (an exact one, or a
 major version such as `@1` from 1.0.0 on): a URL without one follows every new release, breaking changes included.
 Use either `dist/rstats.js` or the per-area bundles (`dist/tests.js`, `dist/mixed.js`, `dist/regression.js`, `dist/multivariate.js`, ...) on one page: mixing them
 loads the common code twice, with two random number states.
@@ -822,3 +822,21 @@ format(result, { as: "markdown", locale: localeDe() });
 
 `toBlocks` gives the language-neutral blocks behind the text, for a renderer of one's own. See
 [analysis guide 12](https://numero-uno-jpn.github.io/rStats.js/docs/guide/12-printing-results.html).
+
+## R code of a call
+
+`rCode`, in the separate `/r-code` entry point, gives the R code that computes the same as a call of rStats.js: its
+arguments are those of the call, and `ref` puts an R expression in the place of any of them.
+
+```ts
+import { rCode, ref } from "@numero-uno-jpn/rstats/r-code";
+
+const code = rCode("glm", ["y ~ age", ref("data"), { family: "binomial", levels: { y: ["No", "Yes"] } }]);
+code.setup; // ['data$y <- factor(data$y, levels = c("No", "Yes"))']
+code.call;  // "glm(y ~ age, data = data, family = binomial())"
+rCode("glmConfint", [ref("fit")]).call; // null
+```
+
+Where R would give another result, `call` is null and `unsupported` says why; differences that depend on the data are in
+`notes`, with their number in the [differences from R](https://numero-uno-jpn.github.io/rStats.js/docs/differences-from-r.html).
+Functions with R code so far: `glm` (with a formula), `glmSummary`, `glmAnova`, `glmPredict`, `glmResiduals` and `coefci`.

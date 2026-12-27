@@ -7,6 +7,12 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- `/r-code`, a new entry point: `rCode(name, args)` gives the R code that computes the same as a call of rStats.js, for a report or to check a result in R. `ref("data")` puts an R expression in the place of an argument. The result has the lines to run before (`setup`, such as `factor()` for the option `levels`), the call, the packages, and in `notes` where R can differ for some data; where R would give another result, `call` is null and `unsupported` says why. So far for `glm` with a formula, `glmSummary`, `glmAnova`, `glmPredict`, `glmResiduals` and `coefci`; the code was run in R 4.6.2 and its values compared.
+
 ## 1.50.0 - 2026-12-27
 
 ### Added

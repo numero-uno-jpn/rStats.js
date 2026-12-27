@@ -1,0 +1,122 @@
+{
+  "RCodeNoteCode#summary": {
+    "hash": "c6a15ae7557e",
+    "en": "What to know about the code {@link rCode} gives: `\"level-order\"` (the order of the levels of these variables can\ndepend on R's locale), `\"string-response\"` (a response of strings must be made a factor in R), `\"factor-column\"`\n(a column of new data must be a factor or strings in R), `\"r-version\"` (an older R gives another result) or\n`\"different-in-r\"` (R's result differs for some data).",
+    "ja": "{@link rCode} が返すコードについて知っておくこと: `\"level-order\"` (これらの変数の水準の順が\nR のロケールで変わりうる)、`\"string-response\"` (文字列の応答は R では因子にする必要がある)、`\"factor-column\"`\n(新しいデータの列は R では因子か文字列でなければならない)、`\"r-version\"` (古い R では結果が違う)、\n`\"different-in-r\"` (データによっては R の結果が違う)。"
+  },
+  "RCodeRemark#summary": {
+    "hash": "f8e327a780cd",
+    "en": "One entry of `unsupported` or `notes` in the result of {@link rCode}.",
+    "ja": "{@link rCode} の結果の `unsupported` または `notes` の 1 項目です。"
+  },
+  "RCodeRemark.code#summary": {
+    "hash": "72fd42ddecb0",
+    "en": "What it is about, for programs.",
+    "ja": "何についての項目か (プログラム用)。"
+  },
+  "RCodeRemark.difference#summary": {
+    "hash": "06ff00167a64",
+    "en": "The entry of the list of differences from R, such as `\"D0104\"`.",
+    "ja": "R との違いの一覧の項目 (`\"D0104\"` など)。"
+  },
+  "RCodeRemark.message#summary": {
+    "hash": "6cb002461333",
+    "en": "The same in words (English).",
+    "ja": "同じ内容の文 (英語)。"
+  },
+  "RCodeRemark.option#summary": {
+    "hash": "6907c1ed2a4f",
+    "en": "The option concerned, nested ones as `\"family.theta\"`.",
+    "ja": "関係するオプション。入れ子のものは `\"family.theta\"` のように書きます。"
+  },
+  "RCodeRemark.variables#summary": {
+    "hash": "15eb02e0b342",
+    "en": "The variables of the formula concerned (`\".\"` stands for the columns a dot in the formula takes).",
+    "ja": "関係する式の変数 (`\".\"` は、式の中のドットが表す列を指します)。"
+  },
+  "RCodeResult#summary": {
+    "hash": "39be35a90bf1",
+    "en": "Result of {@link rCode}.",
+    "ja": "{@link rCode} の結果です。"
+  },
+  "RCodeResult.call#summary": {
+    "hash": "695de1eed114",
+    "en": "The call as one R expression, or null when there is no R code with the same result (see `unsupported`).",
+    "ja": "呼び出しを表す R の式 1 つ。同じ結果になる R のコードがないときは null です (`unsupported` を参照)。"
+  },
+  "RCodeResult.notes#summary": {
+    "hash": "884433eec4cd",
+    "en": "Where R can still give another result for some data.",
+    "ja": "データによっては R の結果がなお違いうる所。"
+  },
+  "RCodeResult.packages#summary": {
+    "hash": "d5f880bd0ca9",
+    "en": "The R packages needed.",
+    "ja": "必要な R のパッケージ。"
+  },
+  "RCodeResult.setup#summary": {
+    "hash": "97db4a07f59c",
+    "en": "Lines of R code to run before `call`, in order.",
+    "ja": "`call` の前に順に実行する R のコードの行。"
+  },
+  "RCodeResult.unsupported#summary": {
+    "hash": "d1ead2679c96",
+    "en": "Why there is no code; empty when `call` is given.",
+    "ja": "コードがない理由。`call` があるときは空です。"
+  },
+  "RCodeUnsupportedCode#summary": {
+    "hash": "8131e903ae3b",
+    "en": "Why {@link rCode} gives no code: `\"function\"` (no R code for this function yet), `\"form\"` (this form of the call, such\nas a matrix), `\"formula\"` (the formula cannot be read), `\"option\"` (no such setting in R, or none here yet),\n`\"value\"` (this value of an argument or a setting) or `\"different-in-r\"` (R's result differs).",
+    "ja": "{@link rCode} がコードを返さない理由: `\"function\"` (この関数の R のコードはまだない)、`\"form\"` (行列など、\n呼び出しのこの形)、`\"formula\"` (式を読めない)、`\"option\"` (R にない設定、またはまだ対応していない設定)、\n`\"value\"` (引数や設定のこの値)、`\"different-in-r\"` (R の結果が違う)。"
+  },
+  "RRef#summary": {
+    "hash": "fa4c1fb11c3d",
+    "en": "An R expression that stands for an argument in {@link rCode}, made by {@link ref}. Plain data, so that a copy (JSON,\na message to a worker) works as the original.",
+    "ja": "{@link rCode} の引数の代わりになる R の式で、{@link ref} で作ります。ただのデータなので、写し (JSON、\nワーカーへのメッセージ) も元のものと同じに働きます。"
+  },
+  "RRef.kind#summary": {
+    "hash": "4252450a22a8",
+    "en": "Marks the object as an R expression.",
+    "ja": "このオブジェクトが R の式であることを示します。"
+  },
+  "RRef.text#summary": {
+    "hash": "1e803db2c0b0",
+    "en": "The expression, written into the code as it is.",
+    "ja": "式。そのままコードに書かれます。"
+  },
+  "rCode#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "rCode#@param args": {
+    "hash": "191d6190e891",
+    "en": "The arguments of the call, the options object among them.",
+    "ja": "呼び出しの引数。オプションのオブジェクトもその中に含めます。"
+  },
+  "rCode#@param name": {
+    "hash": "808b661fbc07",
+    "en": "The name of the function of rStats.js.",
+    "ja": "rStats.js の関数の名前。"
+  },
+  "rCode#summary": {
+    "hash": "f7b7f8d58f40",
+    "en": "The R code of a call of rStats.js: the code that computes the same in R. The arguments are those of the call, in the\nsame places; {@link ref} puts an R expression in the place of any of them, so that the code reads `data = data`\ninstead of holding all the values.\n\nCode whose result would differ is not given: `call` is null and `unsupported` says why, also for a function that has\nno R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with\nR code: `glm` (with a formula), and with a fit given as `ref(\"fit\")` `glmSummary`, `glmAnova`, `glmPredict`,\n`glmResiduals` and `coefci`. `glmConfint` has none: R's limits of the profile are interpolated.\nNot an R function.",
+    "ja": "rStats.js の呼び出しの R のコード、つまり R で同じ計算をするコードを返します。引数は呼び出しのものを\n同じ位置で渡します。{@link ref} はそのどれの代わりにも R の式を置くので、コードはすべての値を持つ代わりに\n`data = data` となります。\n\n結果が違うコードは返しません。`call` は null になり、`unsupported` が理由を示します。ここにまだ R のコードがない\n関数でも同じです。データによる違いはコードからは分からないので、`notes` に入ります。R のコードがある関数:\n`glm` (式の形)、当てはめを `ref(\"fit\")` として渡す `glmSummary`・`glmAnova`・`glmPredict`・\n`glmResiduals`・`coefci`。`glmConfint` にはありません。R のプロファイルの限界は補間によるためです。\nR の関数ではありません。"
+  },
+  "ref#@example": {
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
+  },
+  "ref#@param text": {
+    "hash": "99d164e94280",
+    "en": "The R expression.",
+    "ja": "R の式。"
+  },
+  "ref#summary": {
+    "hash": "87e1a5c290c9",
+    "en": "An R expression to write in place of an argument, or of the value of an option, of {@link rCode}: the name of a data\nframe (`ref(\"data\")`), a column (`ref(\"data$age\")`) or an earlier result (`ref(\"fit\")`). The text is not checked: it\ngoes into the code as it is.\nNot an R function.",
+    "ja": "{@link rCode} の引数やオプションの値の代わりに書く R の式です。データ\nフレームの名前 (`ref(\"data\")`)、列 (`ref(\"data$age\")`)、前の結果 (`ref(\"fit\")`) などです。文字列は検査せず、\nそのままコードに入ります。\nR の関数ではありません。"
+  }
+}

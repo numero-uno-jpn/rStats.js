@@ -25,6 +25,7 @@ exports, not in the main entry point:
   files from their bytes (an ArrayBuffer or typed array, in browsers and Node);
 - `/format`: `format`, `print`, `toBlocks` and `localeJa`: any result as readable text or Markdown (tests and fitted models in their own layout, the rest field by field), in English or Japanese (`localeJa`) or a locale of your own, with the results' warnings in that language (`translateWarning` for one); `report`: a result as a sentence in the APA style, for a paper
 - `/locales`: `localeZh`, `localeKo`, `localeEs`, `localeDe`, `localeFr`, `localePt`: the words of `format` and `print` in Chinese (Simplified), Korean, Spanish, German, French and Portuguese (Brazil)
+- `/r-code`: `rCode`: the R code of a call of rStats.js (so far `glm` with a formula, `glmSummary`, `glmAnova`, `glmPredict`, `glmResiduals`, `coefci`), with `ref("data")` for an R expression in the place of an argument; no code (`call: null`) and the reason in `unsupported` where R would give another result
 - `/multivariate`: `mahalanobis`, `covWt`, `cov2cor`, `princomp`, `varimax`, `promax`, `dist`, `asDist`, `hclust`,
   `cutree`, `kmeans`, `silhouette`, `ckmeans`, `classIntervals`, `naiveBayes`, `naiveBayesPredict`, `cmdscale`, `manova`,
   `lda`, `cancor`, `ca`, `mjca`, `sammon`, `isoMDS` and their methods;

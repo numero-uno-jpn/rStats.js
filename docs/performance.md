@@ -196,8 +196,9 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/plot` (all of it) | 640.5 KB | 246.3 KB |
 | `@numero-uno-jpn/rstats/emmeans` (all of it) | 459.8 KB | 178.2 KB |
 | `@numero-uno-jpn/rstats/io` (all of it) | 198.9 KB | 61.4 KB |
-| `@numero-uno-jpn/rstats/format` (all of it) | 959.6 KB | 279.5 KB |
-| `@numero-uno-jpn/rstats/locales` (all of it) | 267.7 KB | 75.1 KB |
+| `@numero-uno-jpn/rstats/format` (all of it) | 959.7 KB | 279.5 KB |
+| `@numero-uno-jpn/rstats/locales` (all of it) | 268.0 KB | 75.2 KB |
+| `@numero-uno-jpn/rstats/r-code` (all of it) | 24.5 KB | 9.0 KB |
 
 The subpath rows are an area bundled on its own. The per-area CDN files (`dist/<area>.js`) share code between areas
 through `dist/chunks/`, so one area loaded from them transfers more: 38 KB (`special`) to 472 KB (`tests`) gzipped,

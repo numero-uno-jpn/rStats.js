@@ -8,7 +8,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { coefci, glm, glmAnova, glmPredict, glmResiduals, glmSummary, type GlmFormulaResult } from "../src/entries/tests.js";
-import { R_CODE_FUNCTIONS, rCode, ref, type RRef } from "../src/rcode/index.js";
+import { rCode, ref, type RRef } from "../src/entries/r-code.js";
+import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
 import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, ROUND_TRIP } from "./helpers/rCodeCases.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));

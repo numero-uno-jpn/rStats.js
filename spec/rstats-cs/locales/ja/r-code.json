@@ -1,0 +1,8 @@
+{"locale":"ja","area":"r-code","messages":{
+"rCode:args:help":{"text":"呼び出しの引数。オプションのオブジェクトもその中に含めます。","en":"191d6190e891","source":"machine"},
+"rCode:args:label":{"text":"引数","en":"e82e22633f85","source":"machine"},
+"rCode:name:help":{"text":"rStats.js の関数の名前。","en":"808b661fbc07","source":"machine"},
+"rCode:name:label":{"text":"関数名","en":"dcd1d5223f73","source":"machine"},
+"ref:text:help":{"text":"R の式。","en":"99d164e94280","source":"machine"},
+"ref:text:label":{"text":"R の式","en":"71988c4d8e08","source":"machine"}
+}}

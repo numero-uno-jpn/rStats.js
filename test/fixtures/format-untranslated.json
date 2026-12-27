@@ -216,6 +216,7 @@
   "dose",
   "expected count1",
   "glm",
+  "glm(y ~ age, data = data, family = binomial())",
   "interval2",
   "log",
   "mDaniell(1,1)",

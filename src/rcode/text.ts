@@ -22,6 +22,7 @@ export interface RRef {
  * An R expression to write in place of an argument, or of the value of an option, of {@link rCode}: the name of a data
  * frame (`ref("data")`), a column (`ref("data$age")`) or an earlier result (`ref("fit")`). The text is not checked: it
  * goes into the code as it is.
+ * Not an R function.
  *
  * @param text The R expression.
  *

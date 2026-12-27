@@ -699,6 +699,8 @@ const labels: Record<string, string> = {
   mask: "mask",
   measure: "measure",
   message: "message",
+  setup: "setup",
+  call: "call",
   messages: "messages",
   model: "model",
   name: "name",

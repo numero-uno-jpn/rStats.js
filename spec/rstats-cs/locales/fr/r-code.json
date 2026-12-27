@@ -1,0 +1,8 @@
+{"locale":"fr","area":"r-code","messages":{
+"rCode:args:help":{"text":"Les arguments de l'appel, y compris l'objet des options.","en":"191d6190e891","source":"machine"},
+"rCode:args:label":{"text":"Arguments","en":"e82e22633f85","source":"machine"},
+"rCode:name:help":{"text":"Le nom de la fonction de rStats.js.","en":"808b661fbc07","source":"machine"},
+"rCode:name:label":{"text":"Nom de la fonction","en":"dcd1d5223f73","source":"machine"},
+"ref:text:help":{"text":"L'expression R.","en":"99d164e94280","source":"machine"},
+"ref:text:label":{"text":"Expression R","en":"71988c4d8e08","source":"machine"}
+}}

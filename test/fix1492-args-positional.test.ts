@@ -25,12 +25,13 @@ import * as emmeansEntry from "../src/entries/emmeans.js";
 import * as ioEntry from "../src/entries/io.js";
 import * as formatEntry from "../src/entries/format.js";
 import * as localesEntry from "../src/entries/locales.js";
+import * as rCodeEntry from "../src/entries/r-code.js";
 
 interface Signature { params: string[]; kinds: string[]; prims: string[][] }
 interface Fn { name: string; entries: string[]; byPosition: Record<string, unknown>; signatures: Signature[] }
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const api = Object.assign({}, indexEntry, distributionsEntry, testsEntry, linalgEntry, descriptiveEntry, numericsEntry, specialEntry, mixedEntry, regressionEntry, multivariateEntry, timeseriesEntry, smoothingEntry, causalEntry, plotEntry, emmeansEntry, ioEntry, formatEntry, localesEntry) as unknown as Record<string, (...args: unknown[]) => unknown>;
+const api = Object.assign({}, indexEntry, distributionsEntry, testsEntry, linalgEntry, descriptiveEntry, numericsEntry, specialEntry, mixedEntry, regressionEntry, multivariateEntry, timeseriesEntry, smoothingEntry, causalEntry, plotEntry, emmeansEntry, ioEntry, formatEntry, localesEntry, rCodeEntry) as unknown as Record<string, (...args: unknown[]) => unknown>;
 const { mean, pnorm, rnorm, tTest, qt, pAdjust, cor, sd } = indexEntry;
 let table: Fn[] = [];
 

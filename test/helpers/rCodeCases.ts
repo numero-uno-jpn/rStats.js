@@ -5,7 +5,7 @@
 // Written for rStats.js.
 
 import { createHash } from "node:crypto";
-import { rCode, ref } from "../../src/rcode/index.js";
+import { rCode, ref } from "../../src/entries/r-code.js";
 import { rName, rString, rVector } from "../../src/rcode/text.js";
 
 export type Columns = Record<string, (number | string | boolean | null)[]>;

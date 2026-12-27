@@ -1,0 +1,8 @@
+{"locale":"ko","area":"r-code","messages":{
+"rCode:args:help":{"text":"호출의 인수입니다. 옵션 객체도 그 안에 포함합니다.","en":"191d6190e891","source":"machine"},
+"rCode:args:label":{"text":"인수","en":"e82e22633f85","source":"machine"},
+"rCode:name:help":{"text":"rStats.js 함수의 이름입니다.","en":"808b661fbc07","source":"machine"},
+"rCode:name:label":{"text":"함수 이름","en":"dcd1d5223f73","source":"machine"},
+"ref:text:help":{"text":"R 표현식입니다.","en":"99d164e94280","source":"machine"},
+"ref:text:label":{"text":"R 표현식","en":"71988c4d8e08","source":"machine"}
+}}
