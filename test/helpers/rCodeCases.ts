@@ -10,10 +10,14 @@ import { rName, rString, rVector } from "../../src/rcode/text.js";
 
 export type Columns = Record<string, (number | string | boolean | null)[]>;
 
+/** The effect sizes of contingency tables (src/rcode/tables.ts) */
+export type TableFunction =
+  | "binomCI" | "binomDiffCI" | "binomRatioCI" | "oddsRatio" | "diagnosticTests" | "goodmanKruskalGamma" | "kappa2" | "kappamFleiss" | "polychor" | "esH" | "esW2";
+
 export interface RCodeCase {
   id: string;
   /** The function of rStats.js */
-  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci";
+  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction;
   /** The arguments as rStats.js takes them; ref("fit") stands for the fit of that name in `fits`, as in the code */
   args: unknown[];
   /** Those of rCode where they differ (an R expression in the place of the data) */
@@ -22,6 +26,8 @@ export interface RCodeCase {
   differs?: string;
   /** The data frames the code refers to, made before it runs; strings stay strings, as read.csv gives them */
   frames?: Record<string, Columns>;
+  /** The matrices the code refers to, as arrays of rows */
+  matrices?: Record<string, number[][]>;
   /** The glm fits the call takes: the formula and the options, on the frame `data` */
   fits?: Record<string, [formula: string, options?: Record<string, unknown>]>;
 }
@@ -66,6 +72,64 @@ const inline = (id: string, formula: string, options?: Record<string, unknown>, 
   fn: "glm",
   args: options === undefined ? [formula, frame] : [formula, frame, options],
 });
+
+/** The effect sizes of contingency tables */
+function tableCases(): RCodeCase[] {
+  const call = (id: string, fn: TableFunction, ...args: unknown[]): RCodeCase => ({ id, fn, args });
+  const trials: [string, number, number][] = [["", 15, 100], ["-few", 1, 40], ["-none", 0, 20], ["-all", 20, 20]];
+  const pairs: [string, number[]][] = [["", [56, 70, 48, 80]], ["-few", [3, 40, 9, 35]], ["-none", [0, 20, 5, 20]]];
+  const two = [[56, 14], [48, 32]];
+  const zero = [[20, 0], [5, 30]];
+  const ordered = [[20, 10, 5], [3, 30, 15], [0, 5, 40]];
+  const wide = [[12, 7, 3, 1], [4, 9, 8, 6]];
+  const ratings = [[1, 1, 2], [2, 2, 2], [3, 2, 3], [1, 1, 1], [2, 3, 2], [3, 3, 3], [2, 2, 1], [1, 2, 1], [3, 3, 2], [2, 2, 2]];
+  const raters = ratings.map((r) => r.slice(0, 2));
+  // (10 sorts before 2, which the weights follow)
+  const tens = [[1, 1], [2, 10], [10, 10], [2, 2], [10, 2], [1, 2], [1, 1]];
+  return [
+    ...trials.flatMap(([id, x, n]) => [
+      call(`binom-ci${id}`, "binomCI", x, n),
+      ...["wald", "wilsoncc", "agresti-coull", "jeffreys", "clopper-pearson"].map((method) => call(`binom-ci-${method}${id}`, "binomCI", x, n, { method })),
+      ...["left", "right"].map((sides) => call(`binom-ci-${sides}${id}`, "binomCI", x, n, { method: "wilson", sides, confLevel: 0.9 })),
+    ]),
+    call("binom-ci-short", "binomCI", 15, 100, { method: "clop", sides: "two", confLevel: 0.5 }),
+    ...pairs.flatMap(([id, q]) => [
+      call(`diff-ci${id}`, "binomDiffCI", ...q),
+      ...["wald", "score"].map((method) => call(`diff-ci-${method}${id}`, "binomDiffCI", ...q, { method, confLevel: 0.99 })),
+      ...["left", "right"].map((sides) => call(`diff-ci-${sides}${id}`, "binomDiffCI", ...q, { sides })),
+      call(`ratio-ci${id}`, "binomRatioCI", ...q),
+      call(`ratio-ci-level${id}`, "binomRatioCI", ...q, { method: "katz.log", confLevel: 0.9, sides: "two.sided" }),
+    ]),
+    call("diff-ci-low-level", "binomDiffCI", 56, 70, 48, 80, { confLevel: 0.3 }),
+    call("odds-ratio", "oddsRatio", two, { method: "wald" }),
+    call("odds-ratio-level", "oddsRatio", [[3, 9], [10, 4]], { method: "wald", confLevel: 0.9 }),
+    call("odds-ratio-zero", "oddsRatio", [[0, 10], [5, 5]], { method: "wald" }),
+    { ...call("odds-ratio-ref", "oddsRatio", ref("tab"), { method: "wald" }), matrices: { tab: two } },
+    ...["exact", "wilson", "jeffreys"].map((method) => call(`diagnostic-${method}`, "diagnosticTests", [[86, 9], [14, 391]], { method, confLevel: 0.9 })),
+    call("diagnostic-zero", "diagnosticTests", zero),
+    { ...call("diagnostic-ref", "diagnosticTests", ref("tab")), matrices: { tab: two } },
+    call("gk-gamma", "goodmanKruskalGamma", ordered),
+    call("gk-gamma-level", "goodmanKruskalGamma", wide, { confLevel: 0.8 }),
+    { ...call("gk-gamma-ref", "goodmanKruskalGamma", ref("tab")), matrices: { tab: ordered } },
+    call("kappa", "kappa2", raters),
+    ...["unweighted", "equal", "squared"].map((weight) => call(`kappa-${weight}`, "kappa2", raters, { weight })),
+    call("kappa-tens", "kappa2", tens, { weight: "squared" }),
+    call("kappa-missing", "kappa2", [...raters, [null, 2], [3, null]], { weight: "eq" }),
+    { ...call("kappa-ref", "kappa2", ref("ratings"), { weight: "equal" }), matrices: { ratings: raters } },
+    call("fleiss", "kappamFleiss", ratings),
+    call("fleiss-exact", "kappamFleiss", ratings, { exact: true }),
+    { ...call("fleiss-ref", "kappamFleiss", ref("ratings"), { exact: false }), matrices: { ratings } },
+    call("polychor", "polychor", ordered),
+    call("polychor-wide", "polychor", wide, { ML: false, stdErr: false }),
+    call("polychor-empty-column", "polychor", [[20, 0, 5], [8, 0, 6], [1, 0, 25]]),
+    call("polychor-vectors", "polychor", ratings.map((r) => r[0]), ratings.map((r) => r[1]), { ML: false }),
+    { ...call("polychor-ref", "polychor", ref("tab")), matrices: { tab: ordered } },
+    call("es-h", "esH", 0.65, 0.45),
+    call("es-h-ends", "esH", 0, 1),
+    call("es-w2", "esW2", [[0.1, 0.2], [0.3, 0.4]]),
+    { ...call("es-w2-ref", "esW2", ref("p")), matrices: { p: [[0.15, 0.05, 0.2], [0.1, 0.25, 0.25]] } },
+  ];
+}
 
 type Fit = [formula: string, options?: Record<string, unknown>];
 const binomialFit: Fit = ["y ~ age + group", { family: "binomial", levels: { y: ["No", "Yes"] } }];
@@ -190,6 +254,7 @@ export const R_CODE_CASES: RCodeCase[] = [
   of("coefci-indices", "coefci", poissonFit, { parm: [2, 0] }),
   of("coefci-names", "coefci", poissonFit, { parm: ["groupc", "age"] }),
   of("coefci-df", "coefci", gammaFit, { df: 7 }),
+  ...tableCases(),
 ];
 
 /** Values written by rCode and read by R: numbers (hard ones to read back), and strings */
@@ -209,7 +274,7 @@ export function rCodeCasesFile(): string {
     `  strings = ${rVector(ROUND_TRIP.strings)})`,
     "cases <- list()",
   ];
-  for (const { id, fn, args, codeArgs, frames = {}, fits = {} } of R_CODE_CASES) {
+  for (const { id, fn, args, codeArgs, frames = {}, matrices = {}, fits = {} } of R_CODE_CASES) {
     const code = (name: string, given: unknown[]): { setup: string[]; call: string } => {
       const { setup, call, unsupported } = rCode(name, given);
       if (call === null) throw new Error(`${id}: ${JSON.stringify(unsupported)}`);
@@ -220,6 +285,7 @@ export function rCodeCasesFile(): string {
       const written = Object.entries(columns).map(([column, values]) => `${rName(column)} = ${rVector(values)}`);
       return `${rName(name)} <- data.frame(${written.join(", ")}, check.names = FALSE)`;
     });
+    for (const [name, rows] of Object.entries(matrices)) made.push(`${rName(name)} <- rbind(${rows.map(rVector).join(", ")})`);
     const fitted = Object.entries(fits).flatMap(([name, [formula, options]]) => {
       const fit = code("glm", [formula, ref("data"), options]);
       return [...fit.setup, `${name} <- ${fit.call}`];

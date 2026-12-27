@@ -80,6 +80,29 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
   一緒のときは `unsupported` (勝手に変数名を作らない)。
 - 式の中の `ns()`・`bs()` は `setup` に `library(splines)` を出す。`splines::ns()` と書き換えると、係数の名前が変わる。
 
+## 分割表の効果量と区間の対応 (2026-12-27 にユーザーが範囲を確認)
+
+実装は `src/rcode/tables.ts`。R 4.6.2 で先に 185 例を比べ、相対誤差 1e-9 以内で合う設定だけを出す。
+
+| rStats.js | R | 出す | `call` を返さない場合 |
+|---|---|---|---|
+| `binomCI` | `DescTools::BinomCI` | ほかの 6 方法 | `midp` (D0062)、0.5 未満の水準 (D0487) |
+| `binomDiffCI` | `DescTools::BinomDiffCI` | `ac`・`score`・`wald` | `mn`・`mee` (D0064)、`score` の低い水準 (両側 0.5、片側 0.75 未満。D0487) |
+| `binomRatioCI` | `DescTools::BinomRatioCI` | `katz.log` の両側 | `koopman` (D0065)、片側 (D0487) |
+| `oddsRatio` | `epitools::oddsratio` | `wald` | 既定の `midp` (D0066)、`fisher` (D0061)、`score` (D0068) |
+| `diagnosticTests` | `epiR::epi.tests` | 3 方法 | `prevalence`、0 のセルがある `jeffreys` (D0502) |
+| `goodmanKruskalGamma` | `DescTools::GoodmanKruskalGamma` | すべて | |
+| `kappa2` | `irr::kappa2` | 重み 3 種 | `levels` (D1492)、値が一定の評価者 (D1682) |
+| `kappamFleiss` | `irr::kappam.fleiss` | すべて | |
+| `polychor` | `polycor::polychor` | 2 段階法 | `ML`・`stdErr` |
+| `esH`・`esW2` | `pwr::ES.h`・`pwr::ES.w2` | すべて | 空の行か列がある `esW2` (D1312) |
+
+- 表が `ref` で中身が見えないときは、データしだいの違いを `notes` に入れてコードを返す。値で渡されて違うと分かれば返さない。
+- `method` と `sides` に `ref` は使えない (値によって R と合うかが決まるため)。略した名前は全体の名前にして書く。
+- `method` は、両方の既定が同じでも必ず書く。版によって既定が変わっても値が変わらない。
+- 乱数で作った約 1,600 例でもコードを R で流して比べた。`score` の低い水準と、感度 + 特異度 = 1 のときの NND (`notes`) は、そこで見つけた。
+- 検定 (`chisqTest`・`fisherTest`・`mcnemarTest` など) はこの範囲に入れていない。Cramér の V と φ 係数は rStats.js に関数がない。
+
 ### `notes` に入れるもの
 
 - **`levels` のない文字列の列**: 水準の順が、rStats.js は文字コード順、R はロケールの順 (D0450)。基準の群が変わり、係数も変わりうる。
@@ -125,7 +148,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
      `rCode`・`ref` は数を返さないので、デモの例は作らず `test/demo.test.ts` の `NO_VALUE` に入れた。
    - `npm run spec:scaffold` は関係のない契約 69 件も書き換える。`/r-code` の 2 件と目録だけを残し、ほかは戻した。
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
-5. 次の分野へ。範囲はその都度ユーザーに確認。
+5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間は**実装済み** (2026-12-27)。次はメタ分析。
 
 ## 参考
 

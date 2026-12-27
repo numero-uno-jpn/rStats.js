@@ -5,39 +5,13 @@
 // lmtest's coefci.
 
 import { newDataCode } from "./frame.js";
-import { isRef, isVector, rArg, rCall, rScalar, rString, rVector } from "./text.js";
+import { callOf, choiceOption, numberOption, optionsOf } from "./options.js";
+import { isRef, isVector, rArg, rScalar, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 /** The fit, which only an R expression can stand for */
 const fitCode = (fit: unknown, draft: Draft): string | undefined =>
   isRef(fit) ? fit.text : draft.refuse("form", "the fit must be an R expression, the name of the fit in R, as in ref(\"fit\")");
-
-/** The options object; undefined where the draft refuses it */
-const optionsOf = (given: unknown, draft: Draft): Record<string, unknown> | undefined =>
-  isRef(given) || (given !== undefined && (typeof given !== "object" || given === null || isVector(given)))
-    ? draft.refuse("form", "the options must be an object")
-    : ((given ?? {}) as Record<string, unknown>);
-
-/** An option that is a number, as a named argument; "" when it is not given, undefined where the draft refuses it */
-function numberOption(options: Record<string, unknown>, key: string, name: string, draft: Draft): string | undefined {
-  const v = options[key];
-  if (v === undefined) return "";
-  if (!isRef(v) && (typeof v !== "number" || Number.isNaN(v))) return draft.refuse("value", `'${key}' must be a number`, { option: key });
-  return rArg(name, rScalar(v));
-}
-
-/** An option that is one of some strings, as numberOption */
-function choiceOption(options: Record<string, unknown>, key: string, choices: readonly string[], draft: Draft): string | undefined {
-  const v = options[key];
-  if (v === undefined) return "";
-  if (isRef(v)) return rArg(key, v.text);
-  if (typeof v !== "string" || !choices.includes(v)) return draft.refuse("value", `unknown '${key}'`, { option: key });
-  return rArg(key, rString(v));
-}
-
-/** The call, or undefined when an argument was refused; arguments not given ("") are left out */
-const callOf = (fn: string, args: readonly (string | undefined)[]): string | undefined =>
-  args.includes(undefined) ? undefined : rCall(fn, args.filter((a) => a !== ""));
 
 /** glmSummary(fit, options) */
 export const glmSummaryCode: RCodeFunction = {

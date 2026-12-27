@@ -839,4 +839,6 @@ rCode("glmConfint", [ref("fit")]).call; // null
 
 Where R would give another result, `call` is null and `unsupported` says why; differences that depend on the data are in
 `notes`, with their number in the [differences from R](https://numero-uno-jpn.github.io/rStats.js/docs/differences-from-r.html).
-Functions with R code so far: `glm` (with a formula), `glmSummary`, `glmAnova`, `glmPredict`, `glmResiduals` and `coefci`.
+Functions with R code so far: `glm` (with a formula), `glmSummary`, `glmAnova`, `glmPredict`, `glmResiduals` and `coefci`,
+and the effect sizes of contingency tables `binomCI`, `binomDiffCI`, `binomRatioCI`, `oddsRatio`, `diagnosticTests`,
+`goodmanKruskalGamma`, `kappa2`, `kappamFleiss`, `polychor`, `esH` and `esW2`. The default method of `oddsRatio` has none (`different-in-r`): use `method: "wald"`.

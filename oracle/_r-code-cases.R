@@ -440,4 +440,269 @@ cases[["coefci-df"]] <- function() {
   fit <- glm(size ~ age + group, data = data, family = Gamma(link = "log"))
   lmtest::coefci(fit, df = 7)
 }
-cases_md5 <- "d9de192fc54cc75195142b134c0be8b0"
+cases[["binom-ci"]] <- function() {
+  DescTools::BinomCI(15, 100, method = "wilson")
+}
+cases[["binom-ci-wald"]] <- function() {
+  DescTools::BinomCI(15, 100, method = "wald")
+}
+cases[["binom-ci-wilsoncc"]] <- function() {
+  DescTools::BinomCI(15, 100, method = "wilsoncc")
+}
+cases[["binom-ci-agresti-coull"]] <- function() {
+  DescTools::BinomCI(15, 100, method = "agresti-coull")
+}
+cases[["binom-ci-jeffreys"]] <- function() {
+  DescTools::BinomCI(15, 100, method = "jeffreys")
+}
+cases[["binom-ci-clopper-pearson"]] <- function() {
+  DescTools::BinomCI(15, 100, method = "clopper-pearson")
+}
+cases[["binom-ci-left"]] <- function() {
+  DescTools::BinomCI(15, 100, conf.level = 0.9, sides = "left", method = "wilson")
+}
+cases[["binom-ci-right"]] <- function() {
+  DescTools::BinomCI(15, 100, conf.level = 0.9, sides = "right", method = "wilson")
+}
+cases[["binom-ci-few"]] <- function() {
+  DescTools::BinomCI(1, 40, method = "wilson")
+}
+cases[["binom-ci-wald-few"]] <- function() {
+  DescTools::BinomCI(1, 40, method = "wald")
+}
+cases[["binom-ci-wilsoncc-few"]] <- function() {
+  DescTools::BinomCI(1, 40, method = "wilsoncc")
+}
+cases[["binom-ci-agresti-coull-few"]] <- function() {
+  DescTools::BinomCI(1, 40, method = "agresti-coull")
+}
+cases[["binom-ci-jeffreys-few"]] <- function() {
+  DescTools::BinomCI(1, 40, method = "jeffreys")
+}
+cases[["binom-ci-clopper-pearson-few"]] <- function() {
+  DescTools::BinomCI(1, 40, method = "clopper-pearson")
+}
+cases[["binom-ci-left-few"]] <- function() {
+  DescTools::BinomCI(1, 40, conf.level = 0.9, sides = "left", method = "wilson")
+}
+cases[["binom-ci-right-few"]] <- function() {
+  DescTools::BinomCI(1, 40, conf.level = 0.9, sides = "right", method = "wilson")
+}
+cases[["binom-ci-none"]] <- function() {
+  DescTools::BinomCI(0, 20, method = "wilson")
+}
+cases[["binom-ci-wald-none"]] <- function() {
+  DescTools::BinomCI(0, 20, method = "wald")
+}
+cases[["binom-ci-wilsoncc-none"]] <- function() {
+  DescTools::BinomCI(0, 20, method = "wilsoncc")
+}
+cases[["binom-ci-agresti-coull-none"]] <- function() {
+  DescTools::BinomCI(0, 20, method = "agresti-coull")
+}
+cases[["binom-ci-jeffreys-none"]] <- function() {
+  DescTools::BinomCI(0, 20, method = "jeffreys")
+}
+cases[["binom-ci-clopper-pearson-none"]] <- function() {
+  DescTools::BinomCI(0, 20, method = "clopper-pearson")
+}
+cases[["binom-ci-left-none"]] <- function() {
+  DescTools::BinomCI(0, 20, conf.level = 0.9, sides = "left", method = "wilson")
+}
+cases[["binom-ci-right-none"]] <- function() {
+  DescTools::BinomCI(0, 20, conf.level = 0.9, sides = "right", method = "wilson")
+}
+cases[["binom-ci-all"]] <- function() {
+  DescTools::BinomCI(20, 20, method = "wilson")
+}
+cases[["binom-ci-wald-all"]] <- function() {
+  DescTools::BinomCI(20, 20, method = "wald")
+}
+cases[["binom-ci-wilsoncc-all"]] <- function() {
+  DescTools::BinomCI(20, 20, method = "wilsoncc")
+}
+cases[["binom-ci-agresti-coull-all"]] <- function() {
+  DescTools::BinomCI(20, 20, method = "agresti-coull")
+}
+cases[["binom-ci-jeffreys-all"]] <- function() {
+  DescTools::BinomCI(20, 20, method = "jeffreys")
+}
+cases[["binom-ci-clopper-pearson-all"]] <- function() {
+  DescTools::BinomCI(20, 20, method = "clopper-pearson")
+}
+cases[["binom-ci-left-all"]] <- function() {
+  DescTools::BinomCI(20, 20, conf.level = 0.9, sides = "left", method = "wilson")
+}
+cases[["binom-ci-right-all"]] <- function() {
+  DescTools::BinomCI(20, 20, conf.level = 0.9, sides = "right", method = "wilson")
+}
+cases[["binom-ci-short"]] <- function() {
+  DescTools::BinomCI(15, 100, conf.level = 0.5, sides = "two.sided", method = "clopper-pearson")
+}
+cases[["diff-ci"]] <- function() {
+  DescTools::BinomDiffCI(56, 70, 48, 80, method = "ac")
+}
+cases[["diff-ci-wald"]] <- function() {
+  DescTools::BinomDiffCI(56, 70, 48, 80, conf.level = 0.99, method = "wald")
+}
+cases[["diff-ci-score"]] <- function() {
+  DescTools::BinomDiffCI(56, 70, 48, 80, conf.level = 0.99, method = "score")
+}
+cases[["diff-ci-left"]] <- function() {
+  DescTools::BinomDiffCI(56, 70, 48, 80, sides = "left", method = "ac")
+}
+cases[["diff-ci-right"]] <- function() {
+  DescTools::BinomDiffCI(56, 70, 48, 80, sides = "right", method = "ac")
+}
+cases[["ratio-ci"]] <- function() {
+  DescTools::BinomRatioCI(56, 70, 48, 80, method = "katz.log")
+}
+cases[["ratio-ci-level"]] <- function() {
+  DescTools::BinomRatioCI(56, 70, 48, 80, conf.level = 0.9, sides = "two.sided", method = "katz.log")
+}
+cases[["diff-ci-few"]] <- function() {
+  DescTools::BinomDiffCI(3, 40, 9, 35, method = "ac")
+}
+cases[["diff-ci-wald-few"]] <- function() {
+  DescTools::BinomDiffCI(3, 40, 9, 35, conf.level = 0.99, method = "wald")
+}
+cases[["diff-ci-score-few"]] <- function() {
+  DescTools::BinomDiffCI(3, 40, 9, 35, conf.level = 0.99, method = "score")
+}
+cases[["diff-ci-left-few"]] <- function() {
+  DescTools::BinomDiffCI(3, 40, 9, 35, sides = "left", method = "ac")
+}
+cases[["diff-ci-right-few"]] <- function() {
+  DescTools::BinomDiffCI(3, 40, 9, 35, sides = "right", method = "ac")
+}
+cases[["ratio-ci-few"]] <- function() {
+  DescTools::BinomRatioCI(3, 40, 9, 35, method = "katz.log")
+}
+cases[["ratio-ci-level-few"]] <- function() {
+  DescTools::BinomRatioCI(3, 40, 9, 35, conf.level = 0.9, sides = "two.sided", method = "katz.log")
+}
+cases[["diff-ci-none"]] <- function() {
+  DescTools::BinomDiffCI(0, 20, 5, 20, method = "ac")
+}
+cases[["diff-ci-wald-none"]] <- function() {
+  DescTools::BinomDiffCI(0, 20, 5, 20, conf.level = 0.99, method = "wald")
+}
+cases[["diff-ci-score-none"]] <- function() {
+  DescTools::BinomDiffCI(0, 20, 5, 20, conf.level = 0.99, method = "score")
+}
+cases[["diff-ci-left-none"]] <- function() {
+  DescTools::BinomDiffCI(0, 20, 5, 20, sides = "left", method = "ac")
+}
+cases[["diff-ci-right-none"]] <- function() {
+  DescTools::BinomDiffCI(0, 20, 5, 20, sides = "right", method = "ac")
+}
+cases[["ratio-ci-none"]] <- function() {
+  DescTools::BinomRatioCI(0, 20, 5, 20, method = "katz.log")
+}
+cases[["ratio-ci-level-none"]] <- function() {
+  DescTools::BinomRatioCI(0, 20, 5, 20, conf.level = 0.9, sides = "two.sided", method = "katz.log")
+}
+cases[["diff-ci-low-level"]] <- function() {
+  DescTools::BinomDiffCI(56, 70, 48, 80, conf.level = 0.3, method = "ac")
+}
+cases[["odds-ratio"]] <- function() {
+  epitools::oddsratio(matrix(c(56, 14, 48, 32), nrow = 2, byrow = TRUE), method = "wald")
+}
+cases[["odds-ratio-level"]] <- function() {
+  epitools::oddsratio(matrix(c(3, 9, 10, 4), nrow = 2, byrow = TRUE), method = "wald", conf.level = 0.9)
+}
+cases[["odds-ratio-zero"]] <- function() {
+  epitools::oddsratio(matrix(c(0, 10, 5, 5), nrow = 2, byrow = TRUE), method = "wald")
+}
+cases[["odds-ratio-ref"]] <- function() {
+  tab <- rbind(c(56, 14), c(48, 32))
+  epitools::oddsratio(tab, method = "wald")
+}
+cases[["diagnostic-exact"]] <- function() {
+  epiR::epi.tests(as.table(matrix(c(86, 9, 14, 391), nrow = 2, byrow = TRUE)), method = "exact", conf.level = 0.9)
+}
+cases[["diagnostic-wilson"]] <- function() {
+  epiR::epi.tests(as.table(matrix(c(86, 9, 14, 391), nrow = 2, byrow = TRUE)), method = "wilson", conf.level = 0.9)
+}
+cases[["diagnostic-jeffreys"]] <- function() {
+  epiR::epi.tests(as.table(matrix(c(86, 9, 14, 391), nrow = 2, byrow = TRUE)), method = "jeffreys", conf.level = 0.9)
+}
+cases[["diagnostic-zero"]] <- function() {
+  epiR::epi.tests(as.table(matrix(c(20, 0, 5, 30), nrow = 2, byrow = TRUE)), method = "exact")
+}
+cases[["diagnostic-ref"]] <- function() {
+  tab <- rbind(c(56, 14), c(48, 32))
+  epiR::epi.tests(as.table(tab), method = "exact")
+}
+cases[["gk-gamma"]] <- function() {
+  DescTools::GoodmanKruskalGamma(matrix(c(20, 10, 5, 3, 30, 15, 0, 5, 40), nrow = 3, byrow = TRUE), conf.level = 0.95)
+}
+cases[["gk-gamma-level"]] <- function() {
+  DescTools::GoodmanKruskalGamma(matrix(c(12, 7, 3, 1, 4, 9, 8, 6), nrow = 2, byrow = TRUE), conf.level = 0.8)
+}
+cases[["gk-gamma-ref"]] <- function() {
+  tab <- rbind(c(20, 10, 5), c(3, 30, 15), c(0, 5, 40))
+  DescTools::GoodmanKruskalGamma(tab, conf.level = 0.95)
+}
+cases[["kappa"]] <- function() {
+  irr::kappa2(matrix(c(1, 1, 2, 2, 3, 2, 1, 1, 2, 3, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2), nrow = 10, byrow = TRUE))
+}
+cases[["kappa-unweighted"]] <- function() {
+  irr::kappa2(matrix(c(1, 1, 2, 2, 3, 2, 1, 1, 2, 3, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2), nrow = 10, byrow = TRUE), weight = "unweighted")
+}
+cases[["kappa-equal"]] <- function() {
+  irr::kappa2(matrix(c(1, 1, 2, 2, 3, 2, 1, 1, 2, 3, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2), nrow = 10, byrow = TRUE), weight = "equal")
+}
+cases[["kappa-squared"]] <- function() {
+  irr::kappa2(matrix(c(1, 1, 2, 2, 3, 2, 1, 1, 2, 3, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2), nrow = 10, byrow = TRUE), weight = "squared")
+}
+cases[["kappa-tens"]] <- function() {
+  irr::kappa2(matrix(c(1, 1, 2, 10, 10, 10, 2, 2, 10, 2, 1, 2, 1, 1), nrow = 7, byrow = TRUE), weight = "squared")
+}
+cases[["kappa-missing"]] <- function() {
+  irr::kappa2(matrix(c(1, 1, 2, 2, 3, 2, 1, 1, 2, 3, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2, NA, 2, 3, NA), nrow = 12, byrow = TRUE), weight = "equal")
+}
+cases[["kappa-ref"]] <- function() {
+  ratings <- rbind(c(1, 1), c(2, 2), c(3, 2), c(1, 1), c(2, 3), c(3, 3), c(2, 2), c(1, 2), c(3, 3), c(2, 2))
+  irr::kappa2(ratings, weight = "equal")
+}
+cases[["fleiss"]] <- function() {
+  irr::kappam.fleiss(matrix(c(1, 1, 2, 2, 2, 2, 3, 2, 3, 1, 1, 1, 2, 3, 2, 3, 3, 3, 2, 2, 1, 1, 2, 1, 3, 3, 2, 2, 2, 2), nrow = 10, byrow = TRUE))
+}
+cases[["fleiss-exact"]] <- function() {
+  irr::kappam.fleiss(matrix(c(1, 1, 2, 2, 2, 2, 3, 2, 3, 1, 1, 1, 2, 3, 2, 3, 3, 3, 2, 2, 1, 1, 2, 1, 3, 3, 2, 2, 2, 2), nrow = 10, byrow = TRUE), exact = TRUE)
+}
+cases[["fleiss-ref"]] <- function() {
+  ratings <- rbind(c(1, 1, 2), c(2, 2, 2), c(3, 2, 3), c(1, 1, 1), c(2, 3, 2), c(3, 3, 3), c(2, 2, 1), c(1, 2, 1), c(3, 3, 2), c(2, 2, 2))
+  irr::kappam.fleiss(ratings, exact = FALSE)
+}
+cases[["polychor"]] <- function() {
+  polycor::polychor(matrix(c(20, 10, 5, 3, 30, 15, 0, 5, 40), nrow = 3, byrow = TRUE))
+}
+cases[["polychor-wide"]] <- function() {
+  polycor::polychor(matrix(c(12, 7, 3, 1, 4, 9, 8, 6), nrow = 2, byrow = TRUE), ML = FALSE, std.err = FALSE)
+}
+cases[["polychor-empty-column"]] <- function() {
+  polycor::polychor(matrix(c(20, 0, 5, 8, 0, 6, 1, 0, 25), nrow = 3, byrow = TRUE))
+}
+cases[["polychor-vectors"]] <- function() {
+  polycor::polychor(c(1, 2, 3, 1, 2, 3, 2, 1, 3, 2), c(1, 2, 2, 1, 3, 3, 2, 2, 3, 2), ML = FALSE)
+}
+cases[["polychor-ref"]] <- function() {
+  tab <- rbind(c(20, 10, 5), c(3, 30, 15), c(0, 5, 40))
+  polycor::polychor(tab)
+}
+cases[["es-h"]] <- function() {
+  pwr::ES.h(0.65, 0.45)
+}
+cases[["es-h-ends"]] <- function() {
+  pwr::ES.h(0, 1)
+}
+cases[["es-w2"]] <- function() {
+  pwr::ES.w2(matrix(c(0.1, 0.2, 0.3, 0.4), nrow = 2, byrow = TRUE))
+}
+cases[["es-w2-ref"]] <- function() {
+  p <- rbind(c(0.15, 0.05, 0.2), c(0.1, 0.25, 0.25))
+  pwr::ES.w2(p)
+}
+cases_md5 <- "65ffddb86083532f96b0c2abc9a1ca4d"

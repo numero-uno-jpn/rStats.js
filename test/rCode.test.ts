@@ -7,10 +7,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { coefci, glm, glmAnova, glmPredict, glmResiduals, glmSummary, type GlmFormulaResult } from "../src/entries/tests.js";
+import {
+  binomCI, binomDiffCI, binomRatioCI, coefci, diagnosticTests, esH, esW2, glm, glmAnova, glmPredict, glmResiduals, glmSummary, goodmanKruskalGamma, kappa2,
+  kappamFleiss, oddsRatio, polychor, type DiagnosticMeasure, type GlmFormulaResult,
+} from "../src/entries/tests.js";
 import { rCode, ref, type RRef } from "../src/entries/r-code.js";
 import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
-import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, ROUND_TRIP } from "./helpers/rCodeCases.js";
+import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -54,9 +57,10 @@ function expectClose(got: readonly number[], expected: readonly string[], tolera
 }
 
 /** The arguments with every ref("name") replaced by the fit or the frame of that name */
-function resolved({ args, fits = {}, frames = {} }: RCodeCase): unknown[] {
+function resolved({ args, fits = {}, frames = {}, matrices = {} }: RCodeCase): unknown[] {
   const objects: Record<string, unknown> = {
     ...frames,
+    ...matrices,
     ...Object.fromEntries(Object.entries(fits).map(([name, [formula, options]]) => [name, glm(formula, frames.data!, options)])),
   };
   const walk = (v: unknown): unknown => {
@@ -68,9 +72,40 @@ function resolved({ args, fits = {}, frames = {} }: RCodeCase): unknown[] {
   return walk(args) as unknown[];
 }
 
+const interval = (r: DiagnosticMeasure): number[] => [r.estimate, ...r.confInt];
+const kappa = (r: { value: number; statistic?: number; pValue?: number }): number[] => [r.value, r.statistic, r.pValue].filter((v) => v !== undefined);
+type Call<F> = F extends (...a: infer A) => unknown ? A : never;
+/** The numbers of the effect sizes of tables, in the order of oracle/r-code.R */
+const TABLE_VALUES: Record<TableFunction, (args: unknown[]) => number[]> = {
+  binomCI: (a) => interval(binomCI(...(a as Call<typeof binomCI>))),
+  binomDiffCI: (a) => interval(binomDiffCI(...(a as Call<typeof binomDiffCI>))),
+  binomRatioCI: (a) => interval(binomRatioCI(...(a as Call<typeof binomRatioCI>))),
+  oddsRatio: (a) => {
+    const r = oddsRatio(...(a as Call<typeof oddsRatio>));
+    return [...interval(r), r.pValue.midp, r.pValue.fisher, r.pValue.chiSquare];
+  },
+  diagnosticTests: (a) => {
+    const r = diagnosticTests(...(a as Call<typeof diagnosticTests>));
+    return [
+      r.sensitivity, r.specificity, r.ppv, r.npv, r.lrPos, r.lrNeg, r.accuracy, r.diagnosticOR, r.prevalence, r.apparentPrevalence, r.youden, r.nnd,
+    ].flatMap(interval);
+  },
+  goodmanKruskalGamma: (a) => interval(goodmanKruskalGamma(...(a as Call<typeof goodmanKruskalGamma>))),
+  kappa2: (a) => kappa(kappa2(...(a as Call<typeof kappa2>))),
+  kappamFleiss: (a) => kappa(kappamFleiss(...(a as Call<typeof kappamFleiss>))),
+  polychor: (a) => [polychor(...(a as [number[], number[]])).rho],
+  esH: (a) => [esH(...(a as [number, number]))],
+  esW2: ([p]) => [esW2(p as number[][])],
+};
+const isTable = (c: RCodeCase): c is RCodeCase & { fn: TableFunction } => Object.hasOwn(TABLE_VALUES, c.fn);
+
 const isGlm = (c: RCodeCase): boolean => c.fn === "glm";
 
 describe("rCode against R", () => {
+  it("every case has its own name", () => {
+    expect(new Set(R_CODE_CASES.map((c) => c.id)).size).toBe(R_CODE_CASES.length);
+  });
+
   it("the code run in R is today's (else: node scripts/r-code-cases.mjs && npm run oracle -- r-code)", () => {
     expect(read("oracle/_r-code-cases.R")).toBe(rCodeCasesFile());
     expect(rCodeCasesFile()).toContain(`cases_md5 <- "${fixture.cases_md5}"`);
@@ -101,7 +136,7 @@ describe("rCode against R", () => {
     expect(fit.deviance).toBeLessThan(Number(value.deviance) * (1 + 1e-8));
   });
 
-  it.each(R_CODE_CASES.filter((c) => !isGlm(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
+  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
     const { value } = fixture.cases.find((f) => f.id === id)!;
     const args = resolved(c) as [never, never];
     const tolerance = 1e-9;
@@ -144,6 +179,18 @@ describe("rCode against R", () => {
     }
   });
 
+  it.each(R_CODE_CASES.filter(isTable).map((c) => [c.id, c] as const))("%s", (id, c) => {
+    const { value } = fixture.cases.find((f) => f.id === id)!;
+    const want = value.values.map((s) => (s === "NA" ? NaN : Number(s.replace("Inf", "Infinity"))));
+    const got = TABLE_VALUES[c.fn](resolved(c));
+    expect(got.length).toBe(want.length);
+    // every number by itself (they are of different kinds); 1e-15 for a limit of 0 that R rounds
+    want.forEach((w, i) => {
+      if (!Number.isFinite(w)) expect(got[i], `[${i}]`).toBe(w);
+      else expect(Math.abs(got[i]! - w), `[${i}]: ${got[i]}, R ${w}`).toBeLessThanOrEqual(1e-9 * Math.abs(w) + 1e-15);
+    });
+  });
+
   it("numbers and strings read back in R as the same values", () => {
     fixture.round_trip.numbers.forEach((s, i) => expect(Object.is(Number(s), ROUND_TRIP.numbers[i]), `${s}: ${ROUND_TRIP.numbers[i]}`).toBe(true));
     expect(fixture.round_trip.strings).toEqual(ROUND_TRIP.strings.map((s) => Buffer.from(s, "utf8").toString("hex")));
@@ -159,7 +206,11 @@ describe("the table of rCode", () => {
       const table = JSON.parse(readFileSync(file, "utf8")) as {
         functions: { name: string; byPosition: Record<string, { keys: string[]; nested?: Record<string, string[]> }> }[];
       };
-      for (const [name, { options, arity }] of Object.entries(R_CODE_FUNCTIONS)) {
+      for (const [name, { options, arity, optionsAt }] of Object.entries(R_CODE_FUNCTIONS)) {
+        if (Object.keys(options).length === 0) {
+          expect(table.functions.find((f) => f.name === name), `${name} takes no options`).toBeUndefined();
+          continue;
+        }
         const { keys, nested = {} } = table.functions.find((f) => f.name === name)!.byPosition[arity - 1]!;
         const known = [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))];
         expect(Object.keys(options).sort()).toEqual(known.sort());
@@ -172,7 +223,7 @@ describe("the table of rCode", () => {
             collect(v, `${path}${k}.`);
           }
         };
-        for (const c of R_CODE_CASES) if (c.fn === name) collect(c.args[arity - 1], "");
+        for (const c of R_CODE_CASES) if (c.fn === name) collect(c.args[optionsAt?.(c.args) ?? arity - 1], "");
         const written = Object.keys(options).filter((k) => options[k] === "written");
         expect(written.filter((k) => !used.has(k)), `options of ${name} without a case`).toEqual([]);
       }
@@ -237,6 +288,65 @@ describe("rCode without code", () => {
     expect(refused([fit, { vcov: [[1]] }], "coefci")).toBe("option vcov");
     expect(refused([fit, { parm: [0, "age"] }], "coefci")).toBe("value parm");
     expect(refused([fit, { parm: -1 }], "coefci")).toBe("value parm");
+  });
+
+  it("says why, for the effect sizes of tables", () => {
+    const tab = ref("tab");
+    const two = [[5, 3], [2, 8]];
+    const difference = (name: string, ...args: unknown[]): string | undefined => {
+      expect(refused(args, name)).toMatch(/^different-in-r/);
+      return rCode(name, args).unsupported[0]!.difference;
+    };
+    expect(difference("binomCI", 5, 10, { method: "midp" })).toBe("D0062");
+    expect(difference("binomCI", 5, 10, { confLevel: 0.4 })).toBe("D0487");
+    expect(difference("binomDiffCI", 5, 10, 3, 10, { method: "mn" })).toBe("D0064");
+    expect(difference("binomDiffCI", 5, 10, 3, 10, { method: "mee" })).toBe("D0064");
+    expect(difference("binomDiffCI", 5, 10, 3, 10, { method: "score", confLevel: 0.4 })).toBe("D0487");
+    expect(difference("binomDiffCI", 5, 10, 3, 10, { method: "score", confLevel: 0.7, sides: "left" })).toBe("D0487");
+    expect(difference("binomRatioCI", 5, 10, 3, 10, { method: "koop" })).toBe("D0065");
+    expect(difference("binomRatioCI", 5, 10, 3, 10, { sides: "left" })).toBe("D0487");
+    expect(difference("oddsRatio", tab)).toBe("D0066");
+    expect(difference("oddsRatio", tab, { method: "fisher" })).toBe("D0061");
+    expect(difference("oddsRatio", tab, { method: "score" })).toBe("D0068");
+    expect(difference("diagnosticTests", [[5, 0], [2, 8]], { method: "jeffreys" })).toBe("D0502");
+    expect(difference("kappa2", tab, { levels: { ratings: ["a", "b"] } })).toBe("D1492");
+    expect(difference("kappa2", [[1, 1], [2, 1], [NaN, 2]])).toBe("D1682");
+    expect(difference("esW2", [[0.5, 0], [0.5, 0]])).toBe("D1312");
+    expect(refused([tab, { ML: true }], "polychor")).toBe("different-in-r ML");
+    expect(refused([ref("x"), ref("y"), { stdErr: true }], "polychor")).toBe("different-in-r stdErr");
+    expect(refused([tab, { prevalence: 0.1 }], "diagnosticTests")).toBe("option prevalence");
+    expect(refused([5, 10, { method: "w" }], "binomCI")).toBe("value method");
+    expect(refused([5, 10, { method: ref("m") }], "binomCI")).toBe("value method");
+    expect(refused([5, 10, 3, 10, { sides: "left", confLevel: 0.4 }], "binomDiffCI")).toBe("value confLevel");
+    expect(refused([5, 10, { confLevel: 95 }], "binomCI")).toBe("value confLevel");
+    expect(refused([11, 10], "binomCI")).toBe("value");
+    expect(refused([5.5, 10], "binomCI")).toBe("value");
+    expect(refused([[...two, [1, 1]], { method: "wald" }], "oddsRatio")).toBe("form");
+    expect(refused([[[1, 2], [3]]], "goodmanKruskalGamma")).toBe("form");
+    expect(refused([[[1, -2], [3, 4]]], "goodmanKruskalGamma")).toBe("value");
+    expect(refused([[["a", "b"], ["b", "b"]]], "kappa2")).toBe("value");
+    expect(refused([[[1, 2], [2, NaN]]], "kappamFleiss")).toBe("value");
+    expect(refused([[1, 2], [1]], "polychor")).toBe("form");
+    expect(refused([two, { ML: false }, {}], "polychor")).toBe("form");
+    expect(refused([two, { MLE: true }], "polychor")).toBe("option MLE");
+    expect(refused([0.5, 1.5], "esH")).toBe("value");
+  });
+
+  it("notes for the effect sizes of tables, and R expressions for their arguments", () => {
+    const notes = (name: string, ...args: unknown[]): string[] => rCode(name, args).notes.map((n) => n.difference ?? n.code);
+    expect(notes("oddsRatio", ref("tab"), { method: "wald" })).toEqual(["different-in-r"]);
+    expect(notes("diagnosticTests", ref("tab"), { method: "jeffreys" })).toEqual(["D0502", "D0502"]);
+    expect(notes("diagnosticTests", ref("tab"))).toEqual(["D0502"]);
+    expect(notes("diagnosticTests", [[6, 2], [3, 1]])).toEqual(["D0502"]);
+    expect(notes("diagnosticTests", [[6, 2], [3, 8]])).toEqual([]);
+    expect(notes("kappa2", ref("d"), { weight: "equal" })).toEqual(["D1682", "D0450", "different-in-r"]);
+    expect(notes("kappa2", [[1, 2], [2, 2], [3, 1]], { weight: "equal" })).toEqual(["different-in-r"]);
+    expect(notes("kappamFleiss", ref("d"), { exact: true })).toEqual(["D1323"]);
+    expect(notes("esW2", ref("p"))).toEqual(["D1312"]);
+    expect(rCode("binomCI", [ref("sum(x)"), ref("length(x)")])).toMatchObject({ call: 'DescTools::BinomCI(sum(x), length(x), method = "wilson")', packages: ["DescTools"] });
+    expect(rCode("polychor", [ref("d$a"), ref("d$b")]).call).toBe("polycor::polychor(d$a, d$b)");
+    expect(rCode("diagnosticTests", [ref("tab")]).call).toBe('epiR::epi.tests(as.table(tab), method = "exact")');
+    expect(rCode("goodmanKruskalGamma", [ref("tab")]).call).toBe("DescTools::GoodmanKruskalGamma(tab, conf.level = 0.95)");
   });
 
   it("notes what the code does not show", () => {

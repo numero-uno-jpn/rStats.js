@@ -727,4 +727,4 @@ code.call;  // "glm(y ~ age, data = data, family = binomial())"
 rCode("glmConfint", [ref("fit")]).call; // null
 ```
 
-R の結果が違うときは `call` が null になり、`unsupported` に理由が入ります。データしだいで違うものは `notes` に、[R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) の番号つきで入ります。いま R のコードを出せるのは `glm` (式の形)・`glmSummary`・`glmAnova`・`glmPredict`・`glmResiduals`・`coefci` です。
+R の結果が違うときは `call` が null になり、`unsupported` に理由が入ります。データしだいで違うものは `notes` に、[R との違い](https://numero-uno-jpn.github.io/rStats.js/docs/ja/differences-from-r.html) の番号つきで入ります。いま R のコードを出せるのは `glm` (式の形)・`glmSummary`・`glmAnova`・`glmPredict`・`glmResiduals`・`coefci` と、分割表の効果量の `binomCI`・`binomDiffCI`・`binomRatioCI`・`oddsRatio`・`diagnosticTests`・`goodmanKruskalGamma`・`kappa2`・`kappamFleiss`・`polychor`・`esH`・`esW2` です。`oddsRatio` の既定の方法にはコードがないので (`different-in-r`)、`method: "wald"` を使ってください。

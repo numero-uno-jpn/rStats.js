@@ -7,6 +7,10 @@
 import { naLabels } from "../internal/missing.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
+import {
+  binomCICode, binomDiffCICode, binomRatioCICode, diagnosticTestsCode, esHCode, esW2Code, goodmanKruskalGammaCode, kappa2Code, kappamFleissCode,
+  oddsRatioCode, polychorCode,
+} from "./tables.js";
 import { NotWritable } from "./text.js";
 import { Draft, type RCodeFunction, type RCodeResult } from "./types.js";
 
@@ -19,6 +23,17 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   glmResiduals: { ...glmResidualsCode, arity: 2 },
   glmConfint: { ...glmConfintCode, arity: 2 },
   coefci: { ...coefciCode, arity: 2 },
+  binomCI: { ...binomCICode, arity: 3 },
+  binomDiffCI: { ...binomDiffCICode, arity: 5 },
+  binomRatioCI: { ...binomRatioCICode, arity: 5 },
+  oddsRatio: { ...oddsRatioCode, arity: 2 },
+  diagnosticTests: { ...diagnosticTestsCode, arity: 2 },
+  goodmanKruskalGamma: { ...goodmanKruskalGammaCode, arity: 2 },
+  kappa2: { ...kappa2Code, arity: 2 },
+  kappamFleiss: { ...kappamFleissCode, arity: 2 },
+  polychor: { ...polychorCode, arity: 3 },
+  esH: { ...esHCode, arity: 2 },
+  esW2: { ...esW2Code, arity: 1 },
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
@@ -31,7 +46,10 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * Code whose result would differ is not given: `call` is null and `unsupported` says why, also for a function that has
  * no R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with
  * R code: `glm` (with a formula), and with a fit given as `ref("fit")` `glmSummary`, `glmAnova`, `glmPredict`,
- * `glmResiduals` and `coefci`. `glmConfint` has none: R's limits of the profile are interpolated.
+ * `glmResiduals` and `coefci`; the effect sizes of contingency tables `binomCI`, `binomDiffCI`, `binomRatioCI`,
+ * `oddsRatio` (`method: "wald"`), `diagnosticTests`, `goodmanKruskalGamma`, `kappa2`, `kappamFleiss`, `polychor` (the
+ * two-step estimate), `esH` and `esW2`. `glmConfint` has none: R's limits of the profile are interpolated; nor have the
+ * methods whose limits R finds by a coarse search, such as `"midp"`.
  * Not an R function.
  *
  * @param name The name of the function of rStats.js.
@@ -56,7 +74,7 @@ export function rCode(name: string, args: readonly unknown[]): RCodeResult {
   if (!Object.hasOwn(R_CODE_FUNCTIONS, name)) draft.refuse("function", `no R code for ${name} yet`);
   else {
     const fn = R_CODE_FUNCTIONS[name]!;
-    const options = args[fn.arity - 1];
+    const options = args[fn.optionsAt?.(args) ?? fn.arity - 1];
     if (args.length > fn.arity) draft.refuse("form", `${name} takes at most ${fn.arity} arguments`);
     if (isPlainObject(options) && options.kind !== "r-expression") {
       for (const key of Object.keys(options)) {
