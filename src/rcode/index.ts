@@ -4,6 +4,7 @@
 // Written for rStats.js (no ported code).
 
 import { glmCode } from "./glm.js";
+import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
 import { NotWritable } from "./text.js";
 import { Draft, type RCodeFunction, type RCodeResult } from "./types.js";
 
@@ -13,6 +14,12 @@ export type { RCodeNoteCode, RCodeRemark, RCodeResult, RCodeUnsupportedCode } fr
 /** The functions with R code (for the tests; rCode reads it) */
 export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: number }>> = {
   glm: { ...glmCode, arity: 3 },
+  glmSummary: { ...glmSummaryCode, arity: 2 },
+  glmAnova: { ...glmAnovaCode, arity: 2 },
+  glmPredict: { ...glmPredictCode, arity: 2 },
+  glmResiduals: { ...glmResidualsCode, arity: 2 },
+  glmConfint: { ...glmConfintCode, arity: 2 },
+  coefci: { ...coefciCode, arity: 2 },
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
@@ -24,7 +31,8 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  *
  * Code whose result would differ is not given: `call` is null and `unsupported` says why, also for a function that has
  * no R code here yet. Differences that depend on the data, which the code does not show, are in `notes`. Functions with
- * R code: `glm` (with a formula).
+ * R code: `glm` (with a formula), and with a fit given as `ref("fit")` `glmSummary`, `glmAnova`, `glmPredict`,
+ * `glmResiduals` and `coefci`. `glmConfint` has none: R's limits of the profile are interpolated.
  *
  * @param name The name of the function of rStats.js.
  * @param args The arguments of the call, the options object among them.
@@ -34,6 +42,7 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * const code = rCode("glm", ["y ~ age", ref("data"), { family: "binomial", levels: { y: ["No", "Yes"] } }]);
  * code.setup; // ['data$y <- factor(data$y, levels = c("No", "Yes"))']
  * code.call; // "glm(y ~ age, data = data, family = binomial())"
+ * rCode("glmPredict", [ref("fit"), { type: "response" }]).call; // 'predict(fit, type = "response", se.fit = TRUE)'
  * ```
  *
  * @category R code

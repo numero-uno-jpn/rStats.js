@@ -7,9 +7,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { glm, glmSummary, type GlmFormulaResult } from "../src/entries/tests.js";
-import { R_CODE_FUNCTIONS, rCode, ref } from "../src/rcode/index.js";
-import { R_CODE_CASES, rCodeCasesFile, ROUND_TRIP } from "./helpers/rCodeCases.js";
+import { coefci, glm, glmAnova, glmPredict, glmResiduals, glmSummary, type GlmFormulaResult } from "../src/entries/tests.js";
+import { R_CODE_FUNCTIONS, rCode, ref, type RRef } from "../src/rcode/index.js";
+import { R_CODE_CASES, type RCodeCase, rCodeCasesFile, ROUND_TRIP } from "./helpers/rCodeCases.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -24,10 +24,20 @@ interface Value {
   dfResidual: string;
   fitted: string[];
 }
+/** The value of a function of a fit (oracle/r-code.R) */
+interface MethodValue {
+  names: string[];
+  columns: string[];
+  table: string[][];
+  dispersion: string;
+  fit: string[];
+  seFit: string[];
+  values: string[];
+}
 const fixture = JSON.parse(read("test/fixtures/r-code.json")) as {
   cases_md5: string;
   round_trip: { numbers: string[]; strings: string[] };
-  cases: { id: string; warnings: string[]; value: Value }[];
+  cases: { id: string; warnings: string[]; value: Value & MethodValue }[];
 };
 
 /** Equal to `tolerance` relative to the largest value of the vector, missing values in the same places */
@@ -42,6 +52,23 @@ function expectClose(got: readonly number[], expected: readonly string[], tolera
   });
 }
 
+/** The arguments with every ref("name") replaced by the fit or the frame of that name */
+function resolved({ args, fits = {}, frames = {} }: RCodeCase): unknown[] {
+  const objects: Record<string, unknown> = {
+    ...frames,
+    ...Object.fromEntries(Object.entries(fits).map(([name, [formula, options]]) => [name, glm(formula, frames.data!, options)])),
+  };
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (typeof v !== "object" || v === null) return v;
+    if ((v as RRef).kind === "r-expression") return objects[(v as RRef).text];
+    return Object.fromEntries(Object.entries(v).map(([k, w]) => [k, walk(w)]));
+  };
+  return walk(args) as unknown[];
+}
+
+const isGlm = (c: RCodeCase): boolean => c.fn === "glm";
+
 describe("rCode against R", () => {
   it("the code run in R is today's (else: node scripts/r-code-cases.mjs && npm run oracle -- r-code)", () => {
     expect(read("oracle/_r-code-cases.R")).toBe(rCodeCasesFile());
@@ -49,7 +76,7 @@ describe("rCode against R", () => {
     expect(fixture.cases.map((c) => c.id)).toEqual(R_CODE_CASES.map((c) => c.id));
   });
 
-  it.each(R_CODE_CASES.filter((c) => c.differs === undefined).map((c) => [c.id, c] as const))("%s", (id, { args }) => {
+  it.each(R_CODE_CASES.filter((c) => isGlm(c) && c.differs === undefined).map((c) => [c.id, c] as const))("%s", (id, { args }) => {
     const { value } = fixture.cases.find((c) => c.id === id)!;
     const fit = (glm as (...a: unknown[]) => GlmFormulaResult)(...args);
     // both stop by the same rule at the same iteration, so they agree far beyond its epsilon
@@ -73,6 +100,49 @@ describe("rCode against R", () => {
     expect(fit.deviance).toBeLessThan(Number(value.deviance) * (1 + 1e-8));
   });
 
+  it.each(R_CODE_CASES.filter((c) => !isGlm(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
+    const { value } = fixture.cases.find((f) => f.id === id)!;
+    const args = resolved(c) as [never, never];
+    const tolerance = 1e-9;
+    const expectTable = (got: number[][]): void => {
+      expect(got.length).toBe(value.table.length);
+      value.table.forEach((column, j) => expectClose(got[j]!, column, tolerance, `column ${j}`));
+    };
+    switch (c.fn) {
+      case "glmSummary": {
+        const s = glmSummary(...args);
+        expectTable([(args[0] as GlmFormulaResult).coefficients, s.stdError, s.statistic, s.pValue]);
+        expectClose([s.dispersion], [value.dispersion], tolerance, "dispersion");
+        break;
+      }
+      case "glmAnova": {
+        const a = glmAnova(...args);
+        expect(a.colNames).toEqual(value.columns);
+        expect(a.rowNames).toEqual(value.names);
+        expectTable(a.colNames.map((_, j) => a.table.map((row) => row[j]!)));
+        break;
+      }
+      case "glmPredict": {
+        const p = glmPredict(...args);
+        expectClose(p.fit, value.fit, tolerance, "fit");
+        expectClose(p.seFit, value.seFit, tolerance, "seFit");
+        break;
+      }
+      case "glmResiduals":
+        expectClose(glmResiduals(...args), value.values, tolerance, "residuals");
+        break;
+      case "coefci": {
+        const ci = coefci(...args);
+        expect(ci.names).toEqual(value.names);
+        expect(ci.colNames).toEqual(value.columns);
+        expectTable([ci.lower, ci.upper]);
+        break;
+      }
+      default:
+        throw new Error(`no comparison for ${c.fn}`);
+    }
+  });
+
   it("numbers and strings read back in R as the same values", () => {
     fixture.round_trip.numbers.forEach((s, i) => expect(Object.is(Number(s), ROUND_TRIP.numbers[i]), `${s}: ${ROUND_TRIP.numbers[i]}`).toBe(true));
     expect(fixture.round_trip.strings).toEqual(ROUND_TRIP.strings.map((s) => Buffer.from(s, "utf8").toString("hex")));
@@ -86,10 +156,10 @@ describe("the table of rCode", () => {
       const file = join(dir, "table.json");
       execFileSync(process.execPath, [join(root, "scripts/option-keys.mjs"), "--table", file], { cwd: root, stdio: "pipe" });
       const table = JSON.parse(readFileSync(file, "utf8")) as {
-        functions: { name: string; byPosition: Record<string, { keys: string[]; nested: Record<string, string[]> }> }[];
+        functions: { name: string; byPosition: Record<string, { keys: string[]; nested?: Record<string, string[]> }> }[];
       };
       for (const [name, { options, arity }] of Object.entries(R_CODE_FUNCTIONS)) {
-        const { keys, nested } = table.functions.find((f) => f.name === name)!.byPosition[arity - 1]!;
+        const { keys, nested = {} } = table.functions.find((f) => f.name === name)!.byPosition[arity - 1]!;
         const known = [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))];
         expect(Object.keys(options).sort()).toEqual(known.sort());
 
@@ -148,6 +218,24 @@ describe("rCode without code", () => {
     expect(refused(["y ~ x", ref("subset(d, x > 1)"), { levels: { y: ["a", "b"] } }])).toBe("form levels");
     expect(refused(["y ~ x", { y: [1, 2] }])).toBe("value");
     expect(refused(["y ~ g", { y: [1, 2], g: ["a\0", "b"] }])).toBe("value");
+  });
+
+  it("says why, for the functions of a fit", () => {
+    const fit = ref("fit");
+    expect(refused([fit], "glmConfint")).toBe("different-in-r");
+    expect(rCode("glmConfint", [fit]).unsupported[0]!.difference).toBe("D0514");
+    expect(refused([{ coefficients: [1, 2] }], "glmSummary")).toBe("form");
+    expect(refused([[]], "glmAnova")).toBe("form");
+    expect(refused([[fit, {}]], "glmAnova")).toBe("form");
+    expect(refused([fit, { test: "Wald" }], "glmAnova")).toBe("value test");
+    expect(refused([fit, { newdata: ref("d"), newoffset: [1] }], "glmPredict")).toBe("option newoffset");
+    expect(refused([fit, { newdata: [[1, 2]] }], "glmPredict")).toBe("form newdata");
+    expect(refused([fit, { type: "terms" }], "glmPredict")).toBe("value type");
+    expect(refused([fit, { dispersion: "1" }], "glmSummary")).toBe("value dispersion");
+    expect(refused([fit, "partial"], "glmResiduals")).toBe("value type");
+    expect(refused([fit, { vcov: [[1]] }], "coefci")).toBe("option vcov");
+    expect(refused([fit, { parm: [0, "age"] }], "coefci")).toBe("value parm");
+    expect(refused([fit, { parm: -1 }], "coefci")).toBe("value parm");
   });
 
   it("notes what the code does not show", () => {

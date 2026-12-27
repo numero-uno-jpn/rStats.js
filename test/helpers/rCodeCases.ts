@@ -13,8 +13,8 @@ export type Columns = Record<string, (number | string | boolean | null)[]>;
 export interface RCodeCase {
   id: string;
   /** The function of rStats.js */
-  fn: "glm";
-  /** The arguments as rStats.js takes them */
+  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci";
+  /** The arguments as rStats.js takes them; ref("fit") stands for the fit of that name in `fits`, as in the code */
   args: unknown[];
   /** Those of rCode where they differ (an R expression in the place of the data) */
   codeArgs?: unknown[];
@@ -22,6 +22,8 @@ export interface RCodeCase {
   differs?: string;
   /** The data frames the code refers to, made before it runs; strings stay strings, as read.csv gives them */
   frames?: Record<string, Columns>;
+  /** The glm fits the call takes: the formula and the options, on the frame `data` */
+  fits?: Record<string, [formula: string, options?: Record<string, unknown>]>;
 }
 
 const data: Columns = {
@@ -63,6 +65,26 @@ const inline = (id: string, formula: string, options?: Record<string, unknown>, 
   id,
   fn: "glm",
   args: options === undefined ? [formula, frame] : [formula, frame, options],
+});
+
+type Fit = [formula: string, options?: Record<string, unknown>];
+const binomialFit: Fit = ["y ~ age + group", { family: "binomial", levels: { y: ["No", "Yes"] } }];
+const poissonFit: Fit = ["count ~ age + group", { family: "poisson" }];
+const gammaFit: Fit = ["size ~ age + group", { family: "Gamma", link: "log" }];
+const excludeFit: Fit = ["count ~ age + group", { family: "poisson", naAction: "exclude" }];
+/** A call with the fit as ref("fit") */
+const of = (id: string, fn: RCodeCase["fn"], fit: Fit, options?: Record<string, unknown>, frame: Columns = data): RCodeCase => ({
+  id,
+  fn,
+  args: options === undefined ? [ref("fit")] : [ref("fit"), options],
+  frames: { data: frame },
+  fits: { fit },
+});
+/** A comparison of fits */
+const several = (id: string, options?: Record<string, unknown>): RCodeCase => ({
+  ...of(id, "glmAnova", poissonFit),
+  args: options === undefined ? [[ref("small"), ref("large")]] : [[ref("small"), ref("large")], options],
+  fits: { small: ["count ~ age", { family: "poisson" }], fit: poissonFit, large: ["count ~ age * group", { family: "poisson" }] },
 });
 
 const startOf3 = [0.5, 0.02, 0.1];
@@ -127,6 +149,47 @@ export const R_CODE_CASES: RCodeCase[] = [
   byName("na-omit", "size ~ age", { naAction: "omit" }, withMissing),
   byName("na-exclude", "size ~ age + group", { naAction: "exclude" }, withMissing),
   byName("na-fail", "size ~ age", { naAction: "fail" }),
+  // the functions of a fit
+  of("summary", "glmSummary", binomialFit),
+  of("summary-estimated", "glmSummary", gammaFit),
+  of("summary-dispersion", "glmSummary", poissonFit, { dispersion: 1.7 }),
+  of("anova-known", "glmAnova", binomialFit),
+  of("anova-estimated", "glmAnova", gammaFit),
+  of("anova-linear", "glmAnova", ["size ~ age + group * smoker"]),
+  of("anova-chisq", "glmAnova", gammaFit, { test: "Chisq" }),
+  of("anova-lrt", "glmAnova", poissonFit, { test: "LRT" }),
+  of("anova-rao", "glmAnova", binomialFit, { test: "Rao" }),
+  of("anova-f", "glmAnova", ["count ~ age + group", { family: "quasipoisson" }], { test: "F" }),
+  of("anova-cp", "glmAnova", gammaFit, { test: "Cp" }),
+  of("anova-none", "glmAnova", binomialFit, { test: false }),
+  of("anova-dispersion", "glmAnova", gammaFit, { dispersion: 0.2 }),
+  several("anova-two"),
+  several("anova-two-rao", { test: "Rao" }),
+  { ...several("anova-three", { test: "Chisq" }), args: [[ref("small"), ref("fit"), ref("large")], { test: "Chisq" }] },
+  of("predict", "glmPredict", binomialFit),
+  of("predict-response", "glmPredict", binomialFit, { type: "response" }),
+  of("predict-new", "glmPredict", poissonFit, { newdata: { age: [30, 50.5], group: ["c", "b"] } }),
+  of("predict-new-response", "glmPredict", gammaFit, { newdata: { age: [30, 50.5, 70], group: ["c", "b", "a"] }, type: "response" }),
+  of("predict-new-ref", "glmPredict", poissonFit, { newdata: ref("data") }),
+  of("predict-calls", "glmPredict", ["count ~ poly(age, 2) + ns(size, df = 2) + offset(log(t))", { family: "poisson" }], { newdata: { age: [35, 60], size: [2, 5], t: [2, 3] } }),
+  of("predict-offset-column", "glmPredict", ["count ~ age", { family: "poisson", offset: "t" }], { newdata: { age: [35, 60], t: [2, 3] } }),
+  of("predict-boolean", "glmPredict", ["size ~ smoker + age"], { newdata: { smoker: [true, false], age: [40, null] } }),
+  of("predict-levels", "glmPredict", ["size ~ group", { levels: { group: ["c", "b", "a"] } }], { newdata: { group: ["a", "c"] } }),
+  of("predict-dispersion", "glmPredict", gammaFit, { dispersion: 0.3 }),
+  of("predict-exclude", "glmPredict", excludeFit, undefined, withMissing),
+  of("residuals", "glmResiduals", binomialFit),
+  { ...of("residuals-argument", "glmResiduals", poissonFit), args: [ref("fit"), "pearson"] },
+  of("residuals-deviance", "glmResiduals", gammaFit, { type: "deviance" }),
+  of("residuals-pearson", "glmResiduals", gammaFit, { type: "pearson" }),
+  of("residuals-working", "glmResiduals", gammaFit, { type: "working" }),
+  of("residuals-response", "glmResiduals", gammaFit, { type: "response" }),
+  of("residuals-exclude", "glmResiduals", excludeFit, { type: "response" }, withMissing),
+  of("coefci", "coefci", binomialFit),
+  of("coefci-estimated", "coefci", gammaFit, { level: 0.9 }),
+  of("coefci-index", "coefci", poissonFit, { parm: 1 }),
+  of("coefci-indices", "coefci", poissonFit, { parm: [2, 0] }),
+  of("coefci-names", "coefci", poissonFit, { parm: ["groupc", "age"] }),
+  of("coefci-df", "coefci", gammaFit, { df: 7 }),
 ];
 
 /** Values written by rCode and read by R: numbers (hard ones to read back), and strings */
@@ -146,14 +209,22 @@ export function rCodeCasesFile(): string {
     `  strings = ${rVector(ROUND_TRIP.strings)})`,
     "cases <- list()",
   ];
-  for (const { id, fn, args, codeArgs, frames = {} } of R_CODE_CASES) {
-    const { setup, call, unsupported } = rCode(fn, codeArgs ?? args);
-    if (call === null) throw new Error(`${id}: ${JSON.stringify(unsupported)}`);
+  for (const { id, fn, args, codeArgs, frames = {}, fits = {} } of R_CODE_CASES) {
+    const code = (name: string, given: unknown[]): { setup: string[]; call: string } => {
+      const { setup, call, unsupported } = rCode(name, given);
+      if (call === null) throw new Error(`${id}: ${JSON.stringify(unsupported)}`);
+      return { setup, call };
+    };
+    const { setup, call } = code(fn, codeArgs ?? args);
     const made = Object.entries(frames).map(([name, columns]) => {
       const written = Object.entries(columns).map(([column, values]) => `${rName(column)} = ${rVector(values)}`);
       return `${rName(name)} <- data.frame(${written.join(", ")}, check.names = FALSE)`;
     });
-    lines.push(`cases[[${rString(id)}]] <- function() {`, ...[...made, ...setup, call].map((line) => `  ${line}`), "}");
+    const fitted = Object.entries(fits).flatMap(([name, [formula, options]]) => {
+      const fit = code("glm", [formula, ref("data"), options]);
+      return [...fit.setup, `${name} <- ${fit.call}`];
+    });
+    lines.push(`cases[[${rString(id)}]] <- function() {`, ...[...made, ...fitted, ...setup, call].map((line) => `  ${line}`), "}");
   }
   const text = `${lines.join("\n")}\n`;
   return `${text}cases_md5 <- ${rString(createHash("md5").update(text).digest("hex"))}\n`;

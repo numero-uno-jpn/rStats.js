@@ -1,6 +1,6 @@
 # 1.51.0: R のコードを出す入口 `/r-code` の設計
 
-依頼は claude-code-work #35 (rStats Studio)。ブランチ `dev/w-1.51`。2026-12-27 に書いた。`glm` まで実装した (進み具合は下の「進める順番」)。
+依頼は claude-code-work #35 (rStats Studio)。ブランチ `dev/w-1.51`。2026-12-27 に書いた。`glm` 系の関数を実装した (進み具合は下の「進める順番」)。
 
 ## 目的
 
@@ -14,12 +14,9 @@ rStats.js の呼び出し (関数名と引数) から、同じ計算をする R 
 2. `glmConfint` のプロファイル尤度の区間は `call` を返さない (R は補間、rStats.js は正確に解く。D0514)。
 3. 最初の範囲は `glm` の式の形と、その結果を受け取る関数。形が固まってから、分割表の効果量、メタ分析、emmeans、混合モデルへ広げる。
 
-## 確認したいこと
-
-**Wald の区間。** 決定の前の提案では「`glmConfint` の Wald は `confint.default()` で出す」としたが、`glmConfint` の `test` は
-`"LRT"` と `"Rao"` だけで、Wald はない (提案の誤り)。よって `glmConfint` は常に `call` なしになる。
-代わりに `coefci(fit)` を最初の範囲に足す案: R の `lmtest::coefci(fit)` に相当し、glm では正規分布の Wald の区間を返す。
-`vcov` の指定は最初は `unsupported` にする。
+4. `coefci` を最初の範囲に入れる。決定 1 の前の提案では「`glmConfint` の Wald は `confint.default()` で出す」としたが、`glmConfint` の
+   `test` は `"LRT"` と `"Rao"` だけで Wald はない (提案の誤り)。`coefci(fit)` は R の `lmtest::coefci(fit)` に相当し、glm では正規分布の
+   Wald の区間を返す。`vcov` の指定は `unsupported`。
 
 ## 形
 
@@ -62,7 +59,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 | `glmPredict` | `predict(fit, …, se.fit = TRUE)` | `newoffset` (R の `predict` にない) |
 | `glmResiduals` | `residuals(fit, type = …)` | |
 | `glmConfint` | なし | 常に (D0514) |
-| `coefci` (案) | `lmtest::coefci(fit, …)` | `vcov` |
+| `coefci` | `lmtest::coefci(fit, …)` | `vcov` |
 
 ### `glm` の設定
 
@@ -94,7 +91,11 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
   - D0087 は二項だけの話ではない。照合で、`quasi(link = "logit", variance = "mu(1-mu)")` に 0/1 の応答を渡すと R は発散して係数
     -1.2e15 を「収束」と返し、`cauchit` では止まる位置が 1.6e-5 ずれると分かった。gaussian の identity 以外のすべてで知らせる。
 - **`glmAnova` の `test` を省いたとき**: 既定の検定は R 4.4.0 から。それより前の R では検定が付かない。
-- **省いた設定**: R のコードに書かなかった設定の名前。
+- **`glmAnova`**: 1 つの当てはめでは項ごとの当てはめ直しに D0087、複数ではオフセットが違うときの検定に D0292。
+- **`glmPredict` の `newdata`**: 式の中の入れ子の呼び出し (D0830) と、`levels` で因子にした数や真偽値の列。後者は R では因子か文字列で
+  渡さないとエラーになる (`code: "factor-column"`、R 4.6.2 で確認)。
+
+当てはめを受け取る関数では、当てはめは必ず `ref("fit")` で渡す。結果のオブジェクトを渡したときは `unsupported` (`form`)。
 
 ## 照合の試験
 
@@ -118,7 +119,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 ## 進める順番
 
 1. `ref`・値の書き方・`glm` と、その照合の試験。**済み** (2026-12-27、R 4.6.2 で 55 件)。
-2. 残りの `glm` 系。
+2. 残りの `glm` 系。**済み** (2026-12-27、例は合わせて 95 件)。
 3. 入口の登録と文書。
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
 5. 次の分野へ。範囲はその都度ユーザーに確認。

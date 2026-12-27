@@ -183,3 +183,27 @@ export function modelFrameCode(formula: unknown, data: unknown, options: FrameOp
   if (names.some((name) => rName(name) !== name)) written.push(rArg("check.names", rScalar(false)));
   return { ...code, data: rCall("data.frame", written) };
 }
+
+/**
+ * The new data of a prediction: an R expression, or its columns written out. Strings stay strings: R's predict takes
+ * the levels of the fit.
+ */
+export function newDataCode(newdata: unknown, draft: Draft): string | undefined {
+  draft.note("different-in-r", "a call inside another one, as I(scale(x)^2), is computed by R from the new data alone, by rStats.js as in the fit.", { option: "newdata", difference: "D0830" });
+  if (isRef(newdata)) {
+    draft.note("factor-column", FACTOR_COLUMN, { option: "newdata" });
+    return newdata.text;
+  }
+  if (typeof newdata !== "object" || newdata === null || isVector(newdata)) return draft.refuse("form", "the new data must be an object of columns or an R expression (ref)", { option: "newdata" });
+  const columns = Object.entries(newdata);
+  if (columns.length === 0) return draft.refuse("value", "the new data have no columns", { option: "newdata" });
+  const reserved = columns.find(([name]) => FRAME_ARGUMENTS.has(name));
+  if (reserved !== undefined) return draft.refuse("value", `a column named '${reserved[0]}' cannot be written in data.frame()`, { option: "newdata" });
+  const open = columns.filter(([, column]) => isRef(column) || (isVector(column) && !holdsStrings(column))).map(([name]) => name);
+  if (open.length > 0) draft.note("factor-column", FACTOR_COLUMN, { option: "newdata", variables: open });
+  const written = columns.map(([name, column]) => rArg(rName(name), columnCode(column, undefined, false)));
+  if (columns.some(([name]) => rName(name) !== name)) written.push(rArg("check.names", rScalar(false)));
+  return rCall("data.frame", written);
+}
+
+const FACTOR_COLUMN = "where the option levels of the fit made a factor of numbers or booleans, R stops unless the column of the new data is a factor or strings too.";

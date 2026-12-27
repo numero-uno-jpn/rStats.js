@@ -3,18 +3,28 @@
 source("/oracle/_common.R")
 source("/oracle/_r-code-cases.R")
 
-values <- function(fit) {
+vec <- function(x) I(num2str(as.vector(x)))
+glm_values <- function(fit) {
   s <- summary(fit)
   list(
     names = I(names(coef(fit))),
-    coefficients = I(num2str(coef(fit))),
-    stdError = I(num2str(coef(s)[, 2])),
+    coefficients = vec(coef(fit)),
+    stdError = vec(coef(s)[, 2]),
     deviance = num2str(fit$deviance),
     nullDeviance = num2str(fit$null.deviance),
     aic = num2str(fit$aic),
     dfResidual = num2str(fit$df.residual),
-    fitted = I(num2str(fitted(fit)))
+    fitted = vec(fitted(fit))
   )
+}
+# what a call returns, by its class: a fit, its summary, the table of anova, a prediction, limits (a matrix) or residuals
+values <- function(x) {
+  if (inherits(x, "glm")) return(glm_values(x))
+  if (inherits(x, "summary.glm")) return(list(names = I(rownames(coef(x))), table = lapply(seq_len(ncol(coef(x))), function(j) vec(coef(x)[, j])), dispersion = num2str(x$dispersion)))
+  if (is.data.frame(x)) return(list(names = I(rownames(x)), columns = I(colnames(x)), table = lapply(seq_len(ncol(x)), function(j) vec(x[[j]]))))
+  if (is.list(x)) return(list(fit = vec(x$fit), seFit = vec(x$se.fit)))
+  if (is.matrix(x)) return(list(names = I(rownames(x)), columns = I(colnames(x)), table = lapply(seq_len(ncol(x)), function(j) vec(x[, j]))))
+  list(values = vec(x))
 }
 
 results <- lapply(names(cases), function(id) {
