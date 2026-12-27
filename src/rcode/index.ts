@@ -8,8 +8,11 @@ import { naLabels } from "../internal/missing.js";
 import {
   contrastCode, emmConfintCode, emmeansCode, emmSummaryCode, emmTestCode, emtrendsCode, jointTestsCode, pairsCode, refGridCode, regridCode,
 } from "./emmeans.js";
+import { SURVIVAL } from "./survival.js";
+import { DESCRIPTIVE } from "./descriptive.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
+import { LINEAR } from "./linear.js";
 import {
   allPairsCode, anovaEffectCode, aovEzCode, dunnettTestCode, onewayTestCode, pairwiseTTestCode, standardizedDifferenceCode, tTestCode,
 } from "./means.js";
@@ -132,6 +135,9 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   mantelhaenTest: { ...mantelhaenTestCode, arity: 2 },
   propTrendTest: { ...propTrendTestCode, arity: 3 },
   lblTest: { ...lblTestCode, arity: 2 },
+  ...DESCRIPTIVE,
+  ...LINEAR,
+  ...SURVIVAL,
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);

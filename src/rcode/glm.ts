@@ -26,7 +26,7 @@ const LINKS: Record<GlmFamilyName, readonly string[]> = {
 
 const LINK_NAMES = new Set(["identity", "log", "inverse", "logit", "probit", "cauchit", "cloglog", "sqrt", "1/mu^2"]);
 const VARIANCES = new Set(["constant", "mu(1-mu)", "mu", "mu^2", "mu^3"]);
-const CONTRASTS = new Set(["contr.treatment", "contr.sum", "contr.helmert"]);
+export const CONTRASTS = new Set(["contr.treatment", "contr.sum", "contr.helmert"]);
 
 /** The link as an argument of the family function; undefined where the draft refuses it */
 export function linkCode(name: GlmFamilyName, link: unknown, option: string, draft: Draft): string | undefined {

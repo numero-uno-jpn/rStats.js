@@ -354,14 +354,18 @@ describe("the table of rCode", () => {
       const table = JSON.parse(readFileSync(file, "utf8")) as {
         functions: { name: string; byPosition: Record<string, { keys: string[]; nested?: Record<string, string[]> }> }[];
       };
+      // (all at once: a function that differs does not hide the others)
+      const problems: string[] = [];
       for (const [name, { options, arity, optionsAt }] of Object.entries(R_CODE_FUNCTIONS)) {
-        if (Object.keys(options).length === 0) {
-          expect(table.functions.find((f) => f.name === name)?.byPosition[arity - 1]?.keys ?? [], `${name} takes no options`).toEqual([]);
-          continue;
+        const known = new Set<string>();
+        for (const { keys, nested = {} } of Object.values(table.functions.find((f) => f.name === name)?.byPosition ?? {})) {
+          for (const key of [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))]) known.add(key);
         }
-        const { keys, nested = {} } = table.functions.find((f) => f.name === name)!.byPosition[arity - 1]!;
-        const known = [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))];
-        expect(Object.keys(options).sort()).toEqual(known.sort());
+        const given = Object.keys(options);
+        const absent = [...known].filter((k) => !given.includes(k));
+        const extra = given.filter((k) => !known.has(k));
+        if (absent.length > 0) problems.push(`${name} does not know: ${absent.join(", ")}`);
+        if (extra.length > 0) problems.push(`${name} has no option: ${extra.join(", ")}`);
 
         const used = new Set<string>();
         const collect = (o: unknown, path: string): void => {
@@ -372,9 +376,10 @@ describe("the table of rCode", () => {
           }
         };
         for (const c of [...R_CODE_CASES, ...AREAS.flatMap((area) => area.cases)]) if (c.fn === name) collect(c.args[optionsAt?.(c.args) ?? arity - 1], "");
-        const written = Object.keys(options).filter((k) => options[k] === "written");
-        expect(written.filter((k) => !used.has(k)), `options of ${name} without a case`).toEqual([]);
+        const without = given.filter((k) => options[k] === "written" && !used.has(k));
+        if (without.length > 0) problems.push(`${name} without a case of: ${without.join(", ")}`);
       }
+      expect(problems.join("\n")).toBe("");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -399,7 +404,7 @@ describe("rCode without code", () => {
   };
 
   it("says why", () => {
-    expect(refused([], "lm")).toBe("function");
+    expect(refused([], "noSuchFunction")).toBe("function");
     expect(refused([], "toString")).toBe("function");
     expect(refused([[1, 2, 3], [0, 1, 1]])).toBe("form");
     expect(refused(["y ~ x", data, {}, 1])).toBe("form");
@@ -433,7 +438,8 @@ describe("rCode without code", () => {
     expect(refused([fit, { type: "terms" }], "glmPredict")).toBe("value type");
     expect(refused([fit, { dispersion: "1" }], "glmSummary")).toBe("value dispersion");
     expect(refused([fit, "partial"], "glmResiduals")).toBe("value type");
-    expect(refused([fit, { vcov: [[1]] }], "coefci")).toBe("option vcov");
+    expect(refused([fit, { vcov: () => [[1]] }], "coefci")).toBe("option vcov");
+    expect(rCode("coefci", [fit, { vcov: ref("v") }]).call).toBe("lmtest::coefci(fit, vcov. = v)");
     expect(refused([fit, { parm: [0, "age"] }], "coefci")).toBe("value parm");
     expect(refused([fit, { parm: -1 }], "coefci")).toBe("value parm");
   });

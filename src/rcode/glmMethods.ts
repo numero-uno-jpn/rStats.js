@@ -6,11 +6,12 @@
 
 import { newDataCode } from "./frame.js";
 import { callOf, choiceOption, numberOption, optionsOf } from "./options.js";
+import { matrixCode } from "./tables.js";
 import { isRef, isVector, rArg, rScalar, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 /** The fit, which only an R expression can stand for */
-const fitCode = (fit: unknown, draft: Draft): string | undefined =>
+export const fitCode = (fit: unknown, draft: Draft): string | undefined =>
   isRef(fit) ? fit.text : draft.refuse("form", "the fit must be an R expression, the name of the fit in R, as in ref(\"fit\")");
 
 /** glmSummary(fit, options) */
@@ -86,14 +87,21 @@ export const glmConfintCode: RCodeFunction = {
     draft.refuse("different-in-r", "R's confint interpolates the profile of the likelihood; rStats.js computes its limits exactly, so the values differ.", { difference: "D0514" }),
 };
 
+/** The covariance matrix of coeftest and coefci: a matrix, or the result of vcovHC or vcovCL as an R expression */
+export function vcovOption({ vcov }: Record<string, unknown>, draft: Draft): string | undefined {
+  if (vcov === undefined) return "";
+  if (typeof vcov === "function") return draft.refuse("option", "a function of JavaScript has no R code: give the covariance as a matrix or an R expression, as in ref(\"v\")", { option: "vcov" });
+  const matrix = matrixCode(vcov, draft, "'vcov'", () => true);
+  return matrix && rArg("vcov.", matrix.code);
+}
+
 /** coefci(fit, options): the Wald intervals */
 export const coefciCode: RCodeFunction = {
-  options: { parm: "written", level: "written", vcov: "refused", df: "written" },
+  options: { parm: "written", level: "written", vcov: "written", df: "written" },
   write([fit, given], draft) {
     const options = optionsOf(given, draft);
     if (options === undefined) return undefined;
-    const { parm, vcov } = options;
-    if (vcov !== undefined) return draft.refuse("option", "no R code for a covariance matrix given with 'vcov' yet", { option: "vcov" });
+    const { parm } = options;
     let which = "";
     if (isRef(parm)) which = rArg("parm", parm.text);
     else if (parm !== undefined) {
@@ -104,6 +112,6 @@ export const coefciCode: RCodeFunction = {
       else return draft.refuse("value", "'parm' must hold 0-based indices or names", { option: "parm" });
     }
     draft.packages.add("lmtest");
-    return callOf("lmtest::coefci", [fitCode(fit, draft), which, numberOption(options, "level", "level", draft), numberOption(options, "df", "df", draft)]);
+    return callOf("lmtest::coefci", [fitCode(fit, draft), which, numberOption(options, "level", "level", draft), vcovOption(options, draft), numberOption(options, "df", "df", draft)]);
   },
 };
