@@ -19,6 +19,7 @@ import { clm } from "../src/entries/regression.js";
 import { rCode, ref, type RRef } from "../src/entries/r-code.js";
 import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
 import { R_CODE_CASES, type RCodeCase, type EmmFunction, rCodeCasesFile, type MetaFunction, type MixedFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
+import { AREAS } from "./helpers/rcode/index.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -370,7 +371,7 @@ describe("the table of rCode", () => {
             collect(v, `${path}${k}.`);
           }
         };
-        for (const c of R_CODE_CASES) if (c.fn === name) collect(c.args[optionsAt?.(c.args) ?? arity - 1], "");
+        for (const c of [...R_CODE_CASES, ...AREAS.flatMap((area) => area.cases)]) if (c.fn === name) collect(c.args[optionsAt?.(c.args) ?? arity - 1], "");
         const written = Object.keys(options).filter((k) => options[k] === "written");
         expect(written.filter((k) => !used.has(k)), `options of ${name} without a case`).toEqual([]);
       }

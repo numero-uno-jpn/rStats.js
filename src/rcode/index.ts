@@ -11,6 +11,9 @@ import {
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
 import {
+  allPairsCode, anovaEffectCode, aovEzCode, dunnettTestCode, onewayTestCode, pairwiseTTestCode, standardizedDifferenceCode, tTestCode,
+} from "./means.js";
+import {
   baujatCode, metabiasCode, metabinCode, metacontCode, metacorCode, metacumCode, metagenCode, metaincCode, metainfCode, metameanCode, metapropCode, metarateCode,
   metaregCode, trimfillCode,
 } from "./meta.js";
@@ -23,6 +26,12 @@ import {
   binomCICode, binomDiffCICode, binomRatioCICode, diagnosticTestsCode, esHCode, esW2Code, goodmanKruskalGammaCode, kappa2Code, kappamFleissCode,
   oddsRatioCode, polychorCode,
 } from "./tables.js";
+import {
+  binomTestCode, boschlooTestCode, chisqTestCode, fisherTestCode, lblTestCode, mantelhaenTestCode, mcnemarTestCode, propTrendTestCode, stuartMaxwellTestCode,
+} from "./proportions.js";
+import {
+  allPairsRanksCode, blockTestCode, brunnerMunzelTestCode, jonckheereTestCode, kSampleCode, nemenyiTestCode, pageTestCode, pairwiseWilcoxTestCode, wilcoxTestCode,
+} from "./ranks.js";
 import { NotWritable } from "./text.js";
 import { Draft, type RCodeFunction, type RCodeResult } from "./types.js";
 
@@ -92,6 +101,37 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   glmerPredict: { ...mixedPredictCode, arity: 2 },
   confintLmer: { ...confintLmerCode, arity: 2 },
   confintGlmer: { ...confintGlmerCode, arity: 2 },
+  tTest: { ...tTestCode, arity: 3 },
+  onewayTest: { ...onewayTestCode, arity: 3 },
+  aovEz: { ...aovEzCode, arity: 2 },
+  tukeyTest: { ...allPairsCode("tukeyTest"), arity: 3 },
+  gamesHowellTest: { ...allPairsCode("gamesHowellTest"), arity: 3 },
+  dunnettTest: { ...dunnettTestCode, arity: 3 },
+  pairwiseTTest: { ...pairwiseTTestCode, arity: 3 },
+  cohensD: { ...standardizedDifferenceCode("cohens_d"), arity: 3 },
+  hedgesG: { ...standardizedDifferenceCode("hedges_g"), arity: 3 },
+  etaSquared: { ...anovaEffectCode("eta_squared"), arity: 2 },
+  omegaSquared: { ...anovaEffectCode("omega_squared"), arity: 2 },
+  epsilonSquared: { ...anovaEffectCode("epsilon_squared"), arity: 2 },
+  wilcoxTest: { ...wilcoxTestCode, arity: 3 },
+  brunnerMunzelTest: { ...brunnerMunzelTestCode, arity: 3 },
+  kruskalTest: { ...kSampleCode("kruskal.test"), arity: 3 },
+  friedmanTest: { ...blockTestCode("friedman.test"), arity: 3 },
+  jonckheereTest: { ...jonckheereTestCode, arity: 3 },
+  pageTest: { ...pageTestCode, arity: 4 },
+  kwAllPairsDunnTest: { ...allPairsRanksCode("kwAllPairsDunnTest"), arity: 3 },
+  kwAllPairsConoverTest: { ...allPairsRanksCode("kwAllPairsConoverTest", ["single-step"]), arity: 3 },
+  kwAllPairsNemenyiTest: { ...nemenyiTestCode, arity: 3 },
+  pairwiseWilcoxTest: { ...pairwiseWilcoxTestCode, arity: 3 },
+  chisqTest: { ...chisqTestCode, arity: 3 },
+  fisherTest: { ...fisherTestCode, arity: 2 },
+  boschlooTest: { ...boschlooTestCode, arity: 2 },
+  binomTest: { ...binomTestCode, arity: 3 },
+  mcnemarTest: { ...mcnemarTestCode, arity: 3 },
+  stuartMaxwellTest: { ...stuartMaxwellTestCode, arity: 1 },
+  mantelhaenTest: { ...mantelhaenTestCode, arity: 2 },
+  propTrendTest: { ...propTrendTestCode, arity: 3 },
+  lblTest: { ...lblTestCode, arity: 2 },
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);

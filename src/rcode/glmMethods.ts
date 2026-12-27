@@ -30,9 +30,12 @@ export const glmAnovaCode: RCodeFunction = {
     if (options === undefined) return undefined;
     const list: unknown[] = Array.isArray(fits) ? fits : [fits];
     if (list.length === 0) return draft.refuse("form", "there is no fit");
-    const { test } = options;
-    if (test === undefined) {
+    const { test, dispersion } = options;
+    // (with a dispersion the test of rStats.js is known)
+    const chosenTest = test === undefined && dispersion !== undefined ? "Chisq" : test;
+    if (chosenTest === undefined) {
       draft.note("r-version", "R chooses a test by itself since R 4.4.0; an older R gives the table without a test. Give 'test' for the same table in both.", { option: "test" });
+      draft.note("different-in-r", "for a negative binomial family with a fixed theta R gives the table without a test, rStats.js with the F test. Give 'test' (\"F\") for the same table in both.", { option: "test" });
     }
     if (list.length > 1) {
       draft.note("different-in-r", "for fits with different offsets R gives a test, rStats.js none (NaN): such fits need not be nested.", { difference: "D0292" });
@@ -41,7 +44,7 @@ export const glmAnovaCode: RCodeFunction = {
     }
     return callOf("anova", [
       ...list.map((fit) => fitCode(fit, draft)),
-      test === false ? rArg("test", rScalar(false)) : choiceOption(options, "test", ["Chisq", "LRT", "Rao", "F", "Cp"], draft),
+      test === false ? rArg("test", rScalar(false)) : choiceOption({ test: chosenTest }, "test", ["Chisq", "LRT", "Rao", "F", "Cp"], draft),
       numberOption(options, "dispersion", "dispersion", draft),
     ]);
   },
