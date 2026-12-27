@@ -52,7 +52,7 @@ interface FamilyCode {
   linear?: boolean;
 }
 
-function familyCode(family: unknown, linkGiven: unknown, draft: Draft): FamilyCode | undefined {
+export function familyCode(family: unknown, linkGiven: unknown, draft: Draft): FamilyCode | undefined {
   if (isRef(family)) {
     if (linkGiven !== undefined) return draft.refuse("option", "with the family as an R expression, write the link in that expression", { option: "link" });
     return { text: family.text };

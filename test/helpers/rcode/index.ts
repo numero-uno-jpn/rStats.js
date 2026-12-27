@@ -15,6 +15,7 @@ import { powerCases, powerFree1wayCases, trialSizeCases } from "./power.js";
 import { testsCases } from "./tests.js";
 import { rocCases } from "./roc.js";
 import { metaCases } from "./meta.js";
+import { survivalMoreCases } from "./survivalMore.js";
 import { ranksCases } from "./ranks.js";
 
 export { areaFile, flat, resolved, type Area, type AreaCase } from "./area.js";
@@ -34,6 +35,7 @@ export const AREAS: Area[] = [
   { name: "tests", cases: testsCases },
   { name: "roc", cases: rocCases },
   { name: "meta", cases: metaCases },
+  { name: "survival-more", cases: survivalMoreCases },
   { name: "linalg", cases: linalgCases },
   { name: "numerics", cases: numericsCases },
   { name: "descriptive", cases: descriptiveCases },

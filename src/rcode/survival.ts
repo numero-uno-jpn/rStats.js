@@ -30,7 +30,7 @@ const labelsCode = (v: unknown, option: string, draft: Draft): string | undefine
   isRef(v) || isVector(v) ? rVector(v) : draft.refuse("value", `'${option}' must be an array of labels or an R expression`, { option });
 
 /** The status of the forms with arrays: 0/1, 1/2 or true/false, or two values given by levels.status */
-function statusCode(status: unknown, levels: unknown, draft: Draft): string | undefined {
+export function statusCode(status: unknown, levels: unknown, draft: Draft): string | undefined {
   const given = isObject(levels) ? levels.status : undefined;
   if (!isRef(status) && !isVector(status)) return draft.refuse("form", "the status must be an array or an R expression");
   if (given !== undefined) return eventCode(rVector(status), given);
@@ -39,7 +39,7 @@ function statusCode(status: unknown, levels: unknown, draft: Draft): string | un
 }
 
 /** The list the formula takes its variables from, and Surv(): the forms with arrays */
-function arrays(time: unknown, status: unknown, start: unknown, levels: unknown, more: readonly (readonly [string, string | undefined])[], draft: Draft): { response: string; data: string } | undefined {
+export function arrays(time: unknown, status: unknown, start: unknown, levels: unknown, more: readonly (readonly [string, string | undefined])[], draft: Draft): { response: string; data: string } | undefined {
   survivalPackage(draft);
   const columns: [string, string | undefined][] = [["time", sampleCode(time, "time", draft)], ["status", statusCode(status, levels, draft)]];
   if (start !== undefined) columns.unshift(["start", sampleCode(start, "start", draft)]);
@@ -145,7 +145,7 @@ const COXPH_OPTIONS = {
 } as const;
 
 /** The columns of a matrix of covariates as x1, x2, ... in a list; an R expression stays a matrix x */
-function covariates(x: unknown, draft: Draft): { terms: string; columns: [string, string][] } | undefined {
+export function covariates(x: unknown, draft: Draft): { terms: string; columns: [string, string][] } | undefined {
   if (isRef(x)) return { terms: "x", columns: [["x", x.text]] };
   const rows = matrixCode(x, draft, "'x'", () => true)?.rows;
   if (rows === undefined) return undefined;
