@@ -33,3 +33,17 @@ The total inertia agrees (test/mjcaSubset.test.ts checks only that). The code ma
    not this case.
 9. `qcc` of type "p" with `confidence.level`: R (qcc 2.7) stops ("dims [product 2] do not match the length of object").
    Not in the list.
+
+## The six examples of `ets` from the differential fuzzing, computed again with the code of 1.51.0 (2026-12-28)
+
+R: forecast 9.1.0, without a time limit. The code of `ets` was not changed.
+
+| Example | Result |
+|---|---|
+| `ets#400005385` (MAA, period 12, 192 values from 1 to 5) | **A fault of the search.** rStats.js stops at log-likelihood -541.3102 (alpha 0.0001), R at -524.3207 (alpha 0.816, smallest fitted value 0.77). The likelihood is the same function: with R's estimates its definition gives -524.3207, and rStats.js with R's three smoothing parameters fixed gives -523.7904, better than R. By alpha fixed: 0.1 -545.99, 0.3 -546.02, 0.5 -534.85, 0.7 -525.63, 0.8 -523.88, 0.9 -524.18: a valley near 0.3 that the starts do not cross. |
+| `ets#400010739p` (AAN, damped) | No fault: -95.8796225 against R's -95.8796234. R stops a little earlier, which moves the forecasts. |
+| `ets#400010724` (AAA, damped, 1 2 1 3 repeated) | An exact fit (variance 0, likelihood infinite). R gives it, rStats.js the error "no model able to be fitted". Open: give the exact fit, or a clearer error. |
+| `ets#400000345` (ZZZ, 135 values, one of 10002) | rStats.js and R both over the time limit. Not looked into. |
+| `ets#400004713`, `ets#400006036` (alpha exactly 0.5) | No fault: all the values are the same, so nothing determines alpha. |
+
+A start (or a scan) at a large alpha would reach the first one. It needs a run over random series, for the gain and the time.
