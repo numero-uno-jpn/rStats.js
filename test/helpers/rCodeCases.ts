@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { rCode, ref } from "../../src/entries/r-code.js";
 import { rName, rString, rVector } from "../../src/rcode/text.js";
 import { emmCases } from "./rCodeEmmCases.js";
+import { mixedCases } from "./rCodeMixedCases.js";
 
 export type Columns = Record<string, (number | string | boolean | null)[]>;
 
@@ -24,10 +25,15 @@ export type MetaFunction =
 export type EmmFunction =
   | "refGrid" | "emmeans" | "contrast" | "pairs" | "emmSummary" | "emmConfint" | "emmTest" | "emtrends" | "jointTests" | "regrid";
 
+/** The mixed models (src/rcode/mixed.ts; the cases in rCodeMixedCases.ts) */
+export type MixedFunction =
+  | "lmer" | "glmer" | "lmerSummary" | "glmerSummary" | "lmerAnova" | "glmerAnova" | "lmerContest" | "lsMeans" | "ranova" | "lmerStep" | "lmerPredict"
+  | "glmerPredict" | "confintLmer" | "confintGlmer";
+
 export interface RCodeCase {
   id: string;
   /** The function of rStats.js */
-  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction | MetaFunction | EmmFunction;
+  fn: "glm" | "glmSummary" | "glmAnova" | "glmPredict" | "glmResiduals" | "coefci" | TableFunction | MetaFunction | EmmFunction | MixedFunction;
   /** The arguments as rStats.js takes them; ref("fit") stands for the fit of that name in `fits`, as in the code */
   args: unknown[];
   /** Those of rCode where they differ (an R expression in the place of the data) */
@@ -39,7 +45,7 @@ export interface RCodeCase {
   /** The matrices the code refers to, as arrays of rows */
   matrices?: Record<string, number[][]>;
   /** Other results the call takes, in order: the function and its arguments (their code by rCode, too) */
-  made?: Record<string, [fn: MetaFunction | EmmFunction, ...args: unknown[]]>;
+  made?: Record<string, [fn: MetaFunction | EmmFunction | MixedFunction, ...args: unknown[]]>;
   /** Fits whose own code is not of rCode, made before `made`: their code in R, and the call here */
   models?: Record<string, { r: string; js: readonly [fn: string, ...args: unknown[]] }>;
   /** How far the values agree, relative to each (default 1e-9) */
@@ -394,6 +400,7 @@ export const R_CODE_CASES: RCodeCase[] = [
   ...tableCases(),
   ...metaCases(),
   ...emmCases(),
+  ...mixedCases(),
 ];
 
 /** Values written by rCode and read by R: numbers (hard ones to read back), and strings */

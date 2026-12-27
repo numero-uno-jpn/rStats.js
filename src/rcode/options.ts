@@ -2,7 +2,7 @@
 //
 // Written for rStats.js (no ported code).
 
-import { isRef, isVector, rArg, rCall, rScalar, rString } from "./text.js";
+import { isRef, isVector, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
 import type { Draft } from "./types.js";
 
 /** The options object; undefined where the draft refuses it */
@@ -58,3 +58,28 @@ export function exactly<T extends string>(options: Record<string, unknown>, key:
 /** The call, or undefined when an argument was refused; arguments not given ("") are left out */
 export const callOf = (fn: string, args: readonly (string | undefined)[]): string | undefined =>
   args.includes(undefined) ? undefined : rCall(fn, args.filter((a) => a !== ""));
+
+export const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !isRef(v);
+
+/** Weights or an offset: the name of a column, an array or an R expression */
+export const rowValuesCode = (v: unknown): string => (typeof v === "string" ? rName(v) : rVector(v));
+
+/** The option contrasts of a model, as numberOption */
+export function contrastsOption(contrasts: unknown, names: ReadonlySet<string>, draft: Draft): string | undefined {
+  if (contrasts === undefined) return "";
+  if (isRef(contrasts)) return rArg("contrasts", contrasts.text);
+  if (!isObject(contrasts) || !Object.values(contrasts).every((c) => isRef(c) || names.has(c as string))) {
+    return draft.refuse("value", "the contrasts must be an object, the name of a contrast per variable", { option: "contrasts" });
+  }
+  return rArg("contrasts", rCall("list", Object.entries(contrasts).map(([name, c]) => rArg(rName(name), rScalar(c)))));
+}
+
+const NA_ACTIONS: Record<string, string> = { omit: "na.omit", exclude: "na.exclude", fail: "na.fail" };
+
+/** The option naAction of a model, as numberOption */
+export function naActionOption(naAction: unknown, draft: Draft): string | undefined {
+  if (naAction === undefined) return "";
+  if (isRef(naAction)) return rArg("na.action", naAction.text);
+  if (!Object.hasOwn(NA_ACTIONS, naAction as string)) return draft.refuse("value", "unknown naAction", { option: "naAction" });
+  return rArg("na.action", NA_ACTIONS[naAction as string]!);
+}

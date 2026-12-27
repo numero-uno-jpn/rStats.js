@@ -48,9 +48,16 @@ emm_values <- function(x) {
   x <- x[vapply(x, is.numeric, TRUE)]
   list(columns = I(names(x)), table = lapply(seq_len(ncol(x)), function(j) vec(x[[j]])))
 }
+table_values <- function(x) list(names = I(rownames(x)), columns = I(colnames(x)), table = lapply(seq_len(ncol(x)), function(j) vec(x[, j])))
 # what a call returns, by its class: a fit, its summary, the table of anova, a prediction, limits (a matrix), an effect size or residuals
 values <- function(x) {
   if (inherits(x, "glm")) return(glm_values(x))
+  # the mixed models: a fit, its summary, lmerTest's step (the two tables)
+  if (inherits(x, "merMod")) return(list(names = I(names(lme4::fixef(x))), coefficients = vec(lme4::fixef(x)), stdError = vec(sqrt(diag(as.matrix(vcov(x))))),
+    theta = vec(lme4::getME(x, "theta")), sigma = num2str(sigma(x)), logLik = num2str(as.numeric(logLik(x)))))
+  if (inherits(x, "summary.merMod")) return(table_values(coef(x)))
+  if (inherits(x, "step_list")) return(list(parts = list(table_values(as.data.frame(x$random)), table_values(as.data.frame(x$fixed)))))
+  if (inherits(x, "ls_means")) x <- as.data.frame(x)[c("Estimate", "Std. Error", "df", "t value", "lower", "upper", "Pr(>|t|)")]
   numbers <- emm_values(x)
   if (!is.null(numbers)) return(numbers)
   numbers <- meta_values(x)

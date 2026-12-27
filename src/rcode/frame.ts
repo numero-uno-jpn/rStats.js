@@ -4,7 +4,7 @@
 // Written for rStats.js (no ported code).
 
 import { exprVariables, isName, type Expr } from "../models/formulaExpr.js";
-import { parseFormula, type FormulaNode, type ParsedFormula } from "../models/formula.js";
+import { parseFormula, splitBarTerms, type FormulaNode, type ParsedFormula } from "../models/formula.js";
 import { compareCodePoints } from "../models/modelFrame.js";
 import { isRef, isVector, NotWritable, rArg, rCall, rName, rScalar, rVector } from "./text.js";
 import type { Draft } from "./types.js";
@@ -53,6 +53,14 @@ function variablesOf(parsed: ParsedFormula): Variables {
   };
   const walk = (n: FormulaNode): void => {
     switch (n.type) {
+      case "bar": {
+        walk(n.lhs);
+        // (the order of the levels of a grouping factor changes no estimate)
+        const factors = [...out.asFactors];
+        walk(n.group);
+        out.asFactors = factors;
+        return;
+      }
       case "var":
         if (n.expr !== undefined) expression(n.expr);
         else {
@@ -95,6 +103,8 @@ export interface FrameOptions {
   columns?: readonly string[];
   /** Whether the response may be a factor (a binomial model) */
   factorResponse?: boolean;
+  /** A formula with random-effects terms, (x | g) */
+  bars?: boolean;
   /** A formula without a response (moderators) */
   oneSided?: boolean;
 }
@@ -127,11 +137,12 @@ export function modelFrameCode(formula: unknown, data: unknown, options: FrameOp
   if (typeof formula !== "string") return draft.refuse("form", "only the form with a formula (a string) has R code");
   let parsed: ParsedFormula;
   try {
-    parsed = parseFormula(formula, false, false, true);
+    parsed = parseFormula(formula, false, options.bars === true, true);
   } catch (e) {
     return draft.refuse("formula", (e as Error).message);
   }
   if ((parsed.response === undefined) !== (options.oneSided === true)) return draft.refuse("formula", `the formula has ${options.oneSided ? "a" : "no"} response`);
+  if (options.bars === true && splitBarTerms(parsed.rhs).bars.length === 0) return draft.refuse("formula", "the formula has no random-effects term, such as (1 | g)");
   const vars = variablesOf(parsed);
   const other = [...vars.calls].find((fn) => OTHER_MODELS.has(fn));
   if (other !== undefined) return draft.refuse("formula", `${other}() has no meaning in the formula of this model`);

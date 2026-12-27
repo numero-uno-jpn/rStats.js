@@ -4,7 +4,8 @@
 
 import type { GlmFamilyName } from "../models/glmFamily.js";
 import { modelFrameCode } from "./frame.js";
-import { isRef, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
+import { contrastsOption, isObject, naActionOption, rowValuesCode } from "./options.js";
+import { isRef, rArg, rCall, rScalar, rString, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 /**
@@ -27,10 +28,8 @@ const LINK_NAMES = new Set(["identity", "log", "inverse", "logit", "probit", "ca
 const VARIANCES = new Set(["constant", "mu(1-mu)", "mu", "mu^2", "mu^3"]);
 const CONTRASTS = new Set(["contr.treatment", "contr.sum", "contr.helmert"]);
 
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !isRef(v);
-
 /** The link as an argument of the family function; undefined where the draft refuses it */
-function linkCode(name: GlmFamilyName, link: unknown, option: string, draft: Draft): string | undefined {
+export function linkCode(name: GlmFamilyName, link: unknown, option: string, draft: Draft): string | undefined {
   if (isObject(link)) {
     const { power } = link;
     if ((name !== "quasi" && name !== "negative.binomial") || (typeof power !== "number" && !isRef(power)) || Object.keys(link).length !== 1) {
@@ -92,9 +91,6 @@ function familyCode(family: unknown, linkGiven: unknown, draft: Draft): FamilyCo
   return { name, linear, text: rCall(name === "negative.binomial" ? "MASS::negative.binomial" : name, args) };
 }
 
-/** Weights or an offset: the name of a column, an array or an R expression */
-const rowValuesCode = (v: unknown): string => (typeof v === "string" ? rName(v) : rVector(v));
-
 /** The notes on data for which R's fit differs */
 function fitNotes({ name, linear }: FamilyCode, weighted: boolean, draft: Draft): void {
   const binomial = name === "binomial" || name === "quasibinomial";
@@ -130,15 +126,9 @@ export const glmCode: RCodeFunction = {
     const frame = modelFrameCode(formula, data, { levels, columns, factorResponse }, draft);
     if (frame === undefined) return undefined;
 
-    let contrastsText: string | undefined;
-    if (contrasts !== undefined) {
-      if (isRef(contrasts)) contrastsText = contrasts.text;
-      else if (!isObject(contrasts) || !Object.values(contrasts).every((c) => isRef(c) || CONTRASTS.has(c as string))) {
-        return draft.refuse("value", "the contrasts must be an object, the name of a contrast per variable", { option: "contrasts" });
-      } else contrastsText = rCall("list", Object.entries(contrasts).map(([name, c]) => rArg(rName(name), rScalar(c))));
-    }
-    const actions: Record<string, string> = { omit: "na.omit", exclude: "na.exclude", fail: "na.fail" };
-    if (naAction !== undefined && !isRef(naAction) && !Object.hasOwn(actions, naAction as string)) return draft.refuse("value", "unknown naAction", { option: "naAction" });
+    const contrastsText = contrastsOption(contrasts, CONTRASTS, draft);
+    const action = naActionOption(naAction, draft);
+    if (contrastsText === undefined || action === undefined) return undefined;
     const control = [
       epsilon === undefined ? undefined : rArg("epsilon", rScalar(epsilon)),
       maxit === undefined ? undefined : rArg("maxit", rScalar(maxit)),
@@ -150,10 +140,10 @@ export const glmCode: RCodeFunction = {
       fam.text === undefined ? undefined : rArg("family", fam.text),
       weights === undefined ? undefined : rArg("weights", rowValuesCode(weights)),
       offset === undefined ? undefined : rArg("offset", rowValuesCode(offset)),
-      contrastsText === undefined ? undefined : rArg("contrasts", contrastsText),
+      contrastsText === "" ? undefined : contrastsText,
       start === undefined ? undefined : rArg("start", rVector(start)),
       control.every((c) => c === undefined) ? undefined : rArg("control", rCall("glm.control", control)),
-      naAction === undefined ? undefined : rArg("na.action", isRef(naAction) ? naAction.text : actions[naAction as string]!),
+      action === "" ? undefined : action,
     ]);
   },
 };

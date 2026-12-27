@@ -152,6 +152,22 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 - 照合で見つかった rStats.js の側の誤り 4 つ (`covReduce` の式、`combine` の `tukey`、`by` の確認、`simple: "each"` と 1 変数の `combine`) は、1.51.0 で直した。
 - 範囲の外: `emmipData`・`emmPlotData`・`emmprep`・`kenwardRoger`。
 
+## 混合モデル (lme4・lmerTest)
+
+- 対応: `lmer`・`glmer`・`lmerSummary`・`glmerSummary`・`lmerAnova`・`glmerAnova`・`lmerContest`・`lsMeans`・`ranova`・`lmerStep`・`lmerPredict`・`glmerPredict`・`confintLmer`・`confintGlmer`。`lmer` は `lmerTest::lmer` と書く (自由度のため)。Kenward-Roger には pbkrtest が要る。
+- **`control`**: lme4 は既定では最適点の手前で止まるので、必ず収束の条件を書く。`lmer` は `bobyqa`・`rhoend = 1e-10`、`glmer` は `rhoend = 1e-9`・
+  `tolPwrss = 1e-12`。利用者の `control` のうち `check.*` は書き、最適化の設定 (rStats.js では何も変えない) は書かない。
+- **`glmer` の一致**: 多くは 5 桁以上、標準誤差は 3 桁のこともある。変量の傾きがあると、R は条件を足しても尤度の低い局所解に止まることがある
+  (`lmer` でもまれに)。出して `notes` で知らせる。2026-12-27 にユーザーが決めた。
+- **出さないもの**: プロファイル尤度の区間 (`confintLmer`・`confintGlmer` の既定。R は補間、D1590)、`Gamma` などの `nAGQ > 1` (D0558)、恒等リンクの gaussian の `glmer`、
+  `subset` と `poly()`・`ns()`・`bs()`・`scale()` (R は全行で基底を作る)、`newoffset`、`seFit` と変量項の式 (D1578)・`randomOnly` (D1580)、
+  `randomOnly` と `~0` (D1092)、`joint: false` と `rhs` の配列 (D1094)。
+- **`notes` で知らせるもの**: 重みつきの Kenward-Roger (D1570)、群が複数のときの `seFit` と、引数の `offset` と `newdata` (D0565)、入れ子でない比較 (D0472)、
+  `lsMeans` の因子と offset、`lmerStep` の対比 (初期値以外で R の自由度だけが少しずれる)、`subset` のある当てはめの `randomOnly`・`reForm` (R が止まる)。
+- ブートストラップの区間は、同じ `seed` なら R と同じ乱数なので値も合う。
+- 照合の許容差: `lmer` は 1e-6、`glmer` は 1e-4 (0 に近い係数は標準誤差を基準)。乱数で組み合わせた約 2,200 例でも R で流した。
+- 範囲の外: `bootMer`・`simulate` 系、`kenwardRoger`、`clmm`、`coxme`。
+
 ## 照合の試験
 
 1. 例の一覧 (関数、引数、比べる値の取り出し方) を 1 つのファイルに書く。設定ごとに 1 つ以上の例を置く。
@@ -180,7 +196,7 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
      `rCode`・`ref` は数を返さないので、デモの例は作らず `test/demo.test.ts` の `NO_VALUE` に入れた。
    - `npm run spec:scaffold` は関係のない契約 69 件も書き換える。`/r-code` の 2 件と目録だけを残し、ほかは戻した。
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
-5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間、メタ分析、推定周辺平均は**実装済み** (2026-12-27)。次は混合モデル。
+5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間、メタ分析、推定周辺平均、混合モデルは**実装済み** (2026-12-27)。
 
 ## 参考
 

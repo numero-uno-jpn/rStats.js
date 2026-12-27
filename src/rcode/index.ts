@@ -16,6 +16,10 @@ import {
 } from "./meta.js";
 import { confintRmaCode, escalcCode, predictRmaCode, ranktestCode, regtestCode, rmaCode, rmaMhCode, rmaPetoCode } from "./metafor.js";
 import {
+  confintGlmerCode, confintLmerCode, glmerAnovaCode, glmerCode, glmerSummaryCode, lmerAnovaCode, lmerCode, lmerContestCode, lmerStepCode, lmerSummaryCode,
+  lsMeansCode, mixedPredictCode, ranovaCode,
+} from "./mixed.js";
+import {
   binomCICode, binomDiffCICode, binomRatioCICode, diagnosticTestsCode, esHCode, esW2Code, goodmanKruskalGammaCode, kappa2Code, kappamFleissCode,
   oddsRatioCode, polychorCode,
 } from "./tables.js";
@@ -74,6 +78,20 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   emtrends: { ...emtrendsCode, arity: 3 },
   jointTests: { ...jointTestsCode, arity: 2 },
   regrid: { ...regridCode, arity: 2 },
+  lmer: { ...lmerCode, arity: 3 },
+  glmer: { ...glmerCode, arity: 3 },
+  lmerSummary: { ...lmerSummaryCode, arity: 2 },
+  glmerSummary: { ...glmerSummaryCode, arity: 2 },
+  lmerAnova: { ...lmerAnovaCode, arity: 2 },
+  glmerAnova: { ...glmerAnovaCode, arity: 2 },
+  lmerContest: { ...lmerContestCode, arity: 3 },
+  lsMeans: { ...lsMeansCode, arity: 2 },
+  ranova: { ...ranovaCode, arity: 2 },
+  lmerStep: { ...lmerStepCode, arity: 2 },
+  lmerPredict: { ...mixedPredictCode, arity: 2 },
+  glmerPredict: { ...mixedPredictCode, arity: 2 },
+  confintLmer: { ...confintLmerCode, arity: 2 },
+  confintGlmer: { ...confintGlmerCode, arity: 2 },
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
@@ -92,7 +110,9 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v ===
  * `ranktest`, `rmaMh`, `rmaPeto`, `metagen`, `metabin`, `metacont`, `metainc`, `metacor`, `metamean`, `metarate`,
  * `metaprop`, `metainf`, `metacum`, `metabias`, `metareg` and `baujat` (with a `control` for an exact tau^2; the limits of
  * tau^2 of the package meta differ, as a note says); the estimated marginal means `refGrid`, `emmeans`, `contrast`,
- * `pairs`, `emmSummary`, `emmConfint`, `emmTest`, `emtrends`, `jointTests` and `regrid`. `glmConfint` has none: R's limits
+ * `pairs`, `emmSummary`, `emmConfint`, `emmTest`, `emtrends`, `jointTests` and `regrid`; the mixed models `lmer` and `glmer` (with a `control` that takes lme4 to
+ * the optimum), `lmerSummary`, `glmerSummary`, `lmerAnova`, `glmerAnova`, `lmerContest`, `lsMeans`, `ranova`, `lmerStep`,
+ * `lmerPredict`, `glmerPredict`, `confintLmer` and `confintGlmer` (`"Wald"` and `"boot"`). `glmConfint` has none: R's limits
  * of the profile are interpolated; nor have the methods whose limits R finds by a coarse search, such as `"midp"`, and
  * the adjustment `"dunnettx"` of comparisons with a control, which R approximates.
  * Not an R function.

@@ -13,12 +13,12 @@ import {
 } from "../src/entries/tests.js";
 import * as meta from "../src/entries/tests.js";
 import * as emmeansEntry from "../src/entries/emmeans.js";
-import { lmer } from "../src/entries/mixed.js";
+import * as mixedEntry from "../src/entries/mixed.js";
 import { manova } from "../src/entries/multivariate.js";
 import { clm } from "../src/entries/regression.js";
 import { rCode, ref, type RRef } from "../src/entries/r-code.js";
 import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
-import { R_CODE_CASES, type RCodeCase, type EmmFunction, rCodeCasesFile, type MetaFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
+import { R_CODE_CASES, type RCodeCase, type EmmFunction, rCodeCasesFile, type MetaFunction, type MixedFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -42,6 +42,9 @@ interface MethodValue {
   fit: string[];
   seFit: string[];
   values: string[];
+  theta: string[];
+  sigma: string;
+  logLik: string;
   parts: MethodValue[];
 }
 const fixture = JSON.parse(read("test/fixtures/r-code.json")) as {
@@ -51,10 +54,10 @@ const fixture = JSON.parse(read("test/fixtures/r-code.json")) as {
 };
 
 /** Equal to `tolerance` relative to the largest value of the vector, missing values in the same places */
-function expectClose(got: readonly number[], expected: readonly string[], tolerance: number, what: string): void {
+function expectClose(got: readonly number[], expected: readonly string[], tolerance: number, what: string, floor = 0): void {
   const want = expected.map((s) => (s === "NA" ? NaN : Number(s)));
   expect(got.length, `${what}: length`).toBe(want.length);
-  const scale = Math.max(...want.filter(Number.isFinite).map(Math.abs));
+  const scale = Math.max(floor, ...want.filter(Number.isFinite).map(Math.abs));
   want.forEach((w, i) => {
     const g = got[i]!;
     if (!Number.isFinite(w)) expect(g, `${what}[${i}]`).toBe(w);
@@ -107,7 +110,7 @@ const TABLE_VALUES: Record<TableFunction, (args: unknown[]) => number[]> = {
 };
 
 /** Any function of the cases: the meta-analyses, the estimated marginal means and the models they take */
-const library = { ...meta, ...emmeansEntry, lmer, manova, clm } as unknown as Record<string, (...a: unknown[]) => Record<string, unknown>>;
+const library = { ...meta, ...emmeansEntry, ...mixedEntry, manova, clm } as unknown as Record<string, (...a: unknown[]) => Record<string, unknown>>;
 const callAny = (fn: string, args: unknown[]): Record<string, unknown> => library[fn]!(...args);
 const callMeta = (fn: MetaFunction, args: unknown[]): Record<string, unknown> => (meta[fn] as (...a: unknown[]) => Record<string, unknown>)(...args);
 const RMA = ["beta", "se", "zval", "pval", "ci.lb", "ci.ub", "tau2", "se.tau2", "QE", "QEp", "QM", "QMp", "I2", "H2"];
@@ -146,6 +149,23 @@ const numbersOf = (x: object): { columns: string[]; table: number[][] } => {
 };
 const EMM: readonly EmmFunction[] = ["refGrid", "emmeans", "contrast", "pairs", "emmSummary", "emmConfint", "emmTest", "emtrends", "jointTests", "regrid"];
 const isEmm = (c: RCodeCase): c is RCodeCase & { fn: EmmFunction } => (EMM as readonly string[]).includes(c.fn);
+/** The columns of the tables of the mixed models, in R's order */
+const MIXED: Record<MixedFunction, readonly string[]> = {
+  lmer: [], glmer: [], lmerPredict: [], glmerPredict: [],
+  lmerSummary: ["estimate", "stdError", "df", "tValue", "pValue"],
+  glmerSummary: ["estimate", "stdError", "statistic", "pValue"],
+  lmerAnova: ["sumSq", "meanSq", "numDF", "denDF", "F", "pValue"],
+  glmerAnova: ["npar", "sumSq", "meanSq", "F"],
+  lmerContest: ["sumSq", "meanSq", "numDF", "denDF", "F", "pValue"],
+  lsMeans: ["estimate", "stdError", "df", "tValue", "lower", "upper", "pValue"],
+  ranova: ["npar", "logLik", "AIC", "LRT", "Df", "pValue"],
+  lmerStep: [],
+  confintLmer: ["lower", "upper"], confintGlmer: ["lower", "upper"],
+};
+const COMPARED = ["npar", "AIC", "BIC", "logLik", "deviance", "Chisq", "Df", "pValue"];
+const isMixed = (c: RCodeCase): c is RCodeCase & { fn: MixedFunction } => Object.hasOwn(MIXED, c.fn);
+/** The columns a result has (no df for ddf "lme4", no limits for confint: false) */
+const columnsOf = (result: Record<string, unknown>, names: readonly string[]): number[][] => names.map((n) => result[n]).filter((v): v is number[] => Array.isArray(v) && v.length > 0);
 const isTable = (c: RCodeCase): c is RCodeCase & { fn: TableFunction } => Object.hasOwn(TABLE_VALUES, c.fn);
 
 const isGlm = (c: RCodeCase): boolean => c.fn === "glm";
@@ -185,7 +205,7 @@ describe("rCode against R", () => {
     expect(fit.deviance).toBeLessThan(Number(value.deviance) * (1 + 1e-8));
   });
 
-  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c) && !isMeta(c) && !isEmm(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
+  it.each(R_CODE_CASES.filter((c) => !isGlm(c) && !isTable(c) && !isMeta(c) && !isEmm(c) && !isMixed(c)).map((c) => [c.id, c] as const))("%s", (id, c) => {
     const { value } = fixture.cases.find((f) => f.id === id)!;
     const args = resolved(c) as [never, never];
     const tolerance = 1e-9;
@@ -283,6 +303,41 @@ describe("rCode against R", () => {
     });
   });
 
+  it.each(R_CODE_CASES.filter(isMixed).map((c) => [c.id, c] as const))("%s", (id, c) => {
+    const { value } = fixture.cases.find((f) => f.id === id)!;
+    const tolerance = c.tolerance!;
+    const args = resolved(c);
+    const result = callAny(c.fn, args);
+    const expectTable = (got: number[][], want: string[][]): void => {
+      expect(got.length).toBe(want.length);
+      want.forEach((column, j) => expectClose(got[j]!, column, tolerance, `column ${j}`, 1e-4)); // (the floor: p-values of 1e-11)
+    };
+    if (c.fn === "lmer" || c.fn === "glmer") {
+      const fit = result as unknown as mixedEntry.LmerResult & mixedEntry.GlmerResult;
+      expect(fit.fixefNames).toEqual(value.names);
+      const se = value.stdError.map(Number);
+      // (an estimate near 0: on the scale of its standard error)
+      value.coefficients.forEach((b, i) => expect(Math.abs(fit.fixef[i]! - Number(b)) / (Math.abs(Number(b)) + se[i]!), `${value.names[i]}: ${fit.fixef[i]}, R ${b}`).toBeLessThan(tolerance));
+      se.forEach((s, i) => expect(Math.abs(fit.coefTable.stdError[i]! / s - 1), `se ${i}`).toBeLessThan(tolerance));
+      expectClose(fit.theta, value.theta, tolerance, "theta");
+      if (c.fn === "lmer") expectClose([fit.sigma], [value.sigma], tolerance, "sigma");
+      // (the quadrature of R leaves out a constant: D0557)
+      if (((c.args[2] as { nAGQ?: number } | undefined)?.nAGQ ?? 1) <= 1) expectClose([fit.logLik], [value.logLik], tolerance, "logLik");
+    } else if (c.fn === "lmerPredict" || c.fn === "glmerPredict") {
+      const { fit, seFit } = result as { fit: number[]; seFit?: number[] };
+      expectClose(fit, value.fit ?? value.values, tolerance, "fit");
+      if (seFit !== undefined) expectClose(seFit, value.seFit, tolerance, "seFit");
+    } else if (c.fn === "lmerStep") {
+      const { random, fixed } = result as unknown as mixedEntry.LmerStepResult;
+      const names = [["eliminated", "npar", "logLik", "AIC", "LRT", "Df", "pValue"], ["eliminated", "sumSq", "meanSq", "numDF", "denDF", "F", "pValue"]];
+      [random, fixed].forEach((table, i) => expectTable(columnsOf(table as unknown as Record<string, unknown>, names[i]!), value.parts[i]!.table));
+    } else {
+      const names = Array.isArray(args[0]) ? COMPARED : result.joint === false ? MIXED.lsMeans : MIXED[c.fn];
+      if (c.fn === "confintLmer" || c.fn === "confintGlmer" || (c.args[1] as { names?: string[] } | undefined)?.names !== undefined) expect(result.names).toEqual(value.names);
+      expectTable(columnsOf(result, names), value.table);
+    }
+  });
+
   it("numbers and strings read back in R as the same values", () => {
     fixture.round_trip.numbers.forEach((s, i) => expect(Object.is(Number(s), ROUND_TRIP.numbers[i]), `${s}: ${ROUND_TRIP.numbers[i]}`).toBe(true));
     expect(fixture.round_trip.strings).toEqual(ROUND_TRIP.strings.map((s) => Buffer.from(s, "utf8").toString("hex")));
@@ -300,7 +355,7 @@ describe("the table of rCode", () => {
       };
       for (const [name, { options, arity, optionsAt }] of Object.entries(R_CODE_FUNCTIONS)) {
         if (Object.keys(options).length === 0) {
-          expect(table.functions.find((f) => f.name === name), `${name} takes no options`).toBeUndefined();
+          expect(table.functions.find((f) => f.name === name)?.byPosition[arity - 1]?.keys ?? [], `${name} takes no options`).toEqual([]);
           continue;
         }
         const { keys, nested = {} } = table.functions.find((f) => f.name === name)!.byPosition[arity - 1]!;
@@ -558,6 +613,63 @@ describe("rCode without code", () => {
     expect(call("emmTest", emm, { side: "<", adjust: "dunnettx" })).toBe('emmeans::test(emm, adjust = "dunnettx", side = "<")');
     expect(call("regrid", emm, { transform: "identity" })).toBe('emmeans::regrid(emm, transform = "response")');
     expect(call("pairs", emm, { by: null })).toBe("pairs(emm, by = NULL)");
+  });
+
+  it("says why, for the mixed models", () => {
+    const fit = ref("fit");
+    const why = (name: string, ...args: unknown[]): string => {
+      const { call, unsupported } = rCode(name, args);
+      expect(call).toBeNull();
+      return `${unsupported[0]!.code} ${unsupported[0]!.option ?? ""}`.trim();
+    };
+    const f = "y ~ x + (1 | g)";
+    expect(why("lmer", "y ~ x", ref("d"))).toBe("formula");
+    expect(why("lmer", f, ref("d"), { subset: [0.5] })).toBe("value subset");
+    expect(why("lmer", "y ~ poly(x, 2) + (1 | g)", ref("d"), { subset: [0, 1, 2] })).toBe("different-in-r subset");
+    expect(why("lmer", f, ref("d"), { control: ref("ctrl") })).toBe("value control");
+    expect(why("lmer", f, ref("d"), { control: { tolPwrss: 1e-9 } })).toBe("option control.tolPwrss");
+    expect(why("lmer", f, ref("d"), { control: { "check.rankX": 1 } })).toBe("value control.check.rankX");
+    expect(why("glmer", f, ref("d"))).toBe("value family");
+    expect(why("glmer", f, ref("d"), { family: "quasipoisson" })).toBe("value family");
+    expect(why("glmer", f, ref("d"), { family: "Gamma", nAGQ: 5 })).toBe("different-in-r nAGQ");
+    expect(why("glmer", f, ref("d"), { family: "poisson", nAGQ: 1.5 })).toBe("value nAGQ");
+    expect(why("lmerAnova", fit, { refit: false })).toBe("option refit");
+    expect(why("lmerAnova", [fit, fit], { type: "II" })).toBe("option type");
+    expect(why("lmerAnova", [fit])).toBe("form");
+    expect(why("glmerAnova", fit, { names: ["a"] })).toBe("option names");
+    expect(why("lmerContest", fit, [[0, 1]], { joint: false, rhs: [1] })).toBe("value rhs");
+    expect(why("lmerContest", fit, [])).toBe("form");
+    expect(why("lmerStep", fit, { alphaFixed: 2 })).toBe("value alphaFixed");
+    expect(why("lmerPredict", fit, { newoffset: [1] })).toBe("option newoffset");
+    expect(why("lmerPredict", fit, { seFit: true, reForm: "~(1 | g)" })).toBe("different-in-r seFit");
+    expect(why("lmerPredict", fit, { seFit: true, randomOnly: true })).toBe("different-in-r seFit");
+    expect(why("glmerPredict", fit, { randomOnly: true, reForm: "~ 0" })).toBe("different-in-r randomOnly");
+    expect(why("glmerPredict", fit, { reForm: "(1 | g)" })).toBe("value reForm");
+    for (const name of ["confintLmer", "confintGlmer"]) {
+      expect(why(name, fit)).toBe("different-in-r method");
+      expect(why(name, fit, { method: "profile" })).toBe("different-in-r method");
+      expect(why(name, fit, { method: "Wald", parm: 1.5 })).toBe("value parm");
+    }
+  });
+
+  it("notes for the mixed models, and R expressions for their arguments", () => {
+    const of = (name: string, ...args: unknown[]): (string | undefined)[] => rCode(name, args).notes.map((n) => n.difference ?? n.option ?? n.code);
+    const fit = ref("fit");
+    const lmer = rCode("lmer", ["y ~ A + x + (x | g)", ref("d"), { levels: { A: ["b", "a"] }, weights: "w" }]);
+    expect(lmer.setup).toEqual(['d$A <- factor(d$A, levels = c("b", "a"))']);
+    expect(lmer.packages).toEqual(["lme4", "lmerTest"]);
+    expect(lmer.call).toBe('lmerTest::lmer(y ~ A + x + (x | g), data = d, weights = w, control = lme4::lmerControl(optimizer = "bobyqa", optCtrl = list(rhoend = 1e-10, maxfun = 1e5)))');
+    expect(lmer.notes.find((n) => n.code === "level-order")?.variables).toEqual(["x"]); // (not the grouping factor)
+    expect(of("glmer", "z ~ (1 | g)", ref("d"), { family: "binomial", nAGQ: 5, levels: { z: ["n", "y"] } })).toEqual(["D0557", "D0555"]);
+    expect(rCode("glmer", ["z ~ (1 | g)", ref("d"), { family: ref("poisson"), start: ref("s") }]).call).toContain("family = poisson, start = s, control = ");
+    expect(of("lmerSummary", fit, { ddf: "Kenward-Roger" })).toEqual(["D1570"]);
+    expect(rCode("lmerSummary", [fit, { ddf: "Kenward-Roger" }]).packages).toEqual(["lmerTest", "pbkrtest"]);
+    expect(of("lmerPredict", fit, { seFit: true })).toEqual(["D0565"]);
+    expect(of("lmerPredict", fit, { seFit: true, reForm: false })).toEqual([]);
+    expect(of("lmerPredict", fit, { newdata: { x: [1] } })).toContain("D0565");
+    expect(of("confintLmer", fit, { method: "boot" })).toEqual(["seed", "D1568"]);
+    expect(of("confintGlmer", fit, { method: "boot", seed: 1 })).toEqual(["seed", "D1051"]);
+    expect(rCode("lmerContest", [fit, ref("L"), { rhs: ref("r") }]).call).toBe("lmerTest::contest(fit, L = L, rhs = r)");
   });
 
   it("notes what the code does not show", () => {
