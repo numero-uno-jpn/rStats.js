@@ -181,6 +181,15 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 5. `notes` と `unsupported` の差異の番号が `differences/` にあることを確かめる。
 6. 文字列のエスケープ、特殊な列名、`NA`・`Inf` は、R に読ませて元の値に戻ることを確かめる。
 
+### 独立レビューで直したもの (2026-12-27)
+
+- 文字列は、`ref` のほかは必ず構文解析してから書く。`reForm` だけが漏れていて、`"~0); …; (1"` がコードになっていた。式を受ける設定を足すときは `formulaOption` (`frame.ts`) を使う。
+- 式の中の列名が R の予約語 (`TRUE`・`Inf`・`if` など) なら断る。R は列として読まず、値が黙って変わる。
+- `data` の列を `ref` で渡したときも、`data` 全体が `ref` のときと同じ注意を出す。
+- 空の配列は断る (`c()` は R では NULL で、「指定なし」になる)。負の位置、長さの違う列、文字と数の混ざった列も断る。
+- 群の中の呼び出し (`(1 | factor(n))`) は、`n` が式に単独でもあるときだけ出す。R はモデルフレームの中で探す。
+- 直していないもの: rStats.js がエラーにする呼び出しの一部 (`subset` の長さ、範囲外の水準など) に、R で動くコードを返す。中身を見ないと分からないものがあり、誤った値にはならない。
+
 ## 入口を足すときに直す所
 
 - `scripts/areas.mjs`、`src/entries/r-code.ts`、`package.json` の exports、`src/api-reference.ts`、README (英日)、`llms.txt`。

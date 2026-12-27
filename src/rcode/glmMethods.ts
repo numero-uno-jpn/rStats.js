@@ -56,6 +56,7 @@ export const glmPredictCode: RCodeFunction = {
     const { newdata, newoffset } = options;
     if (newoffset !== undefined) return draft.refuse("option", "R's predict has no offset for new data", { option: "newoffset" });
     const data = newdata === undefined ? "" : newDataCode(newdata, draft);
+    if (newdata !== undefined) draft.note("different-in-r", "for a fit whose offset was given as an array, R repeats that offset over the rows of the new data, rStats.js asks for 'newoffset'.", { option: "newdata", difference: "D0565" });
     return callOf("predict", [
       fitCode(fit, draft),
       data === undefined || data === "" ? data : rArg("newdata", data),

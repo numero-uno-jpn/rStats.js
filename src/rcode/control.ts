@@ -9,6 +9,9 @@
 
 import { isRef, isVector, rArg, rCall, rScalar, rVector } from "./text.js";
 
+/** A column as an operand: an expression such as N - nC in parentheses */
+const operand = (column: unknown): string => (isRef(column) && !/^[\p{L}\p{N}._$]+$/u.test(column.text.trim()) ? `(${column.text})` : rVector(column));
+
 /** A formula of the variances: as R code and as a function of the values */
 export interface VarianceRule {
   code(...columns: string[]): string;
@@ -29,7 +32,7 @@ export function toleranceCode(rule: VarianceRule, columns: readonly unknown[]): 
     // (nothing to go by: a data set without a usable variance is an error in both)
     return rScalar(typical > 0 && typical < Infinity ? Number((1e-12 * typical).toPrecision(1)) : 1e-14);
   }
-  return `1e-12 * median(${rule.code(...columns.map(rVector))}, na.rm = TRUE)`;
+  return `1e-12 * median(${rule.code(...columns.map(operand))}, na.rm = TRUE)`;
 }
 
 /** The control of an estimator of tau^2; "" for those that do not iterate */

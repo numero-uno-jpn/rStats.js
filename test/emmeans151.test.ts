@@ -60,3 +60,9 @@ it("a `by` variable that is not in the grid is an error", () => {
   expect(() => emmTest(con, { by: "B", joint: true })).toThrow(/'B' in 'by'/);
   expect(emmSummary(con, { by: "contrast" }).data["p.value"]).toHaveLength(3);
 });
+
+it("`nuisance` as one name, not in an array", () => {
+  const { data } = emmSummary(emmeans(add, "A", { nuisance: "B" }));
+  expect(data).toEqual(emmSummary(emmeans(add, "A", { nuisance: ["B"] })).data);
+  expect(() => emmeans(add, "A", { nuisance: "x" })).toThrow(/nuisance 'x'/);
+});

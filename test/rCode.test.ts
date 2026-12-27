@@ -682,6 +682,79 @@ describe("rCode without code", () => {
     expect(codes(["y ~ log(x)", data, { link: "log" }])).toEqual(["D0087"]);
   });
 
+  describe("what R would read as something else", () => {
+    const fit = ref("fit"), d = ref("d");
+    const refused = (name: string, ...args: unknown[]): string => {
+      const { call, unsupported } = rCode(name, args);
+      expect(call).toBeNull();
+      return unsupported[0]!.code;
+    };
+
+    it("a string is never code: reForm", () => {
+      for (const reForm of ["~0); INJECTED <<- 1; (1", "~0 # x", "~(1 | g)\n; x"]) {
+        for (const name of ["lmerPredict", "glmerPredict"]) expect(refused(name, fit, { reForm })).toBe("formula");
+      }
+      expect(rCode("lmerPredict", [fit, { reForm: " ~\u00a0(1 | g)" }]).call).toBe("predict(fit, re.form = ~ (1 | g))");
+    });
+
+    it.each(["TRUE", "FALSE", "NULL", "NA", "NaN", "Inf", "if", "in", "function", "..1"])("the reserved word %s as a column of a formula", (word) => {
+      expect(refused("glm", `y ~ x + ${word}`, d)).toBe("formula");
+      expect(refused("glm", `y ~ x + ${word}`, { y: [1, 2], x: [1, 3], [word]: [2, 1] })).toBe("formula");
+      expect(refused("lmer", `y ~ x + (1 | ${word})`, d)).toBe("formula");
+      expect(refused("rma", [1, 2], [1, 1], { mods: `~ ${word}`, data: d })).toBe("formula");
+      expect(refused("emmeans", fit, `~ ${word}`)).toBe("formula");
+      expect(refused("emmeans", fit, "g", { covReduce: { x: `x ~ ${word}` } })).toBe("formula");
+    });
+
+    it("a call among the groups whose variable is not in the model frame", () => {
+      expect(refused("lmer", "y ~ x + (1 | factor(n))", d)).toBe("different-in-r");
+      expect(refused("lmer", "y ~ x + I(n^2) + (1 | factor(n))", d)).toBe("different-in-r");
+      expect(rCode("lmer", ["y ~ x + n + (1 | factor(n))", d]).call).toContain("(1 | factor(n))");
+    });
+
+    it("characters that R's parser refuses", () => {
+      expect(rCode("glm", ["y ~\u00a0x", d]).call).toBe("glm(y ~ x, data = d)");
+      expect(rCode("metagen", [ref("te"), ref("se"), { studlab: ["a\u202eb", "c\u2066"] }]).call).toContain('studlab = c("a\\u202eb", "c\\u2066")');
+      expect(refused("glm", "y ~ x", d, { weights: "w\u0001" })).toBe("value");
+      expect(refused("glm", "y ~ x", d, { weights: "w\u202e" })).toBe("value");
+      expect(refused("glm", "y ~ x", d, { weights: "..1" })).toBe("value");
+    });
+
+    it("an empty array, positions below 0, columns of unequal lengths or mixed values", () => {
+      expect(refused("coefci", fit, { parm: [] })).toBe("value");
+      expect(refused("lsMeans", fit, { which: [] })).toBe("value");
+      expect(refused("confintLmer", fit, { method: "Wald", parm: [] })).toBe("value");
+      expect(refused("confintLmer", fit, { method: "Wald", parm: -1 })).toBe("value");
+      expect(refused("glmPredict", fit, { newdata: { x: [] } })).toBe("value");
+      expect(refused("glmPredict", fit, { newdata: { x: [1, 2], z: [1] } })).toBe("value");
+      expect(refused("glm", "y ~ x", { y: [1, 2, 3], x: [1, 2] })).toBe("value");
+      expect(refused("glm", "y ~ x", { y: [1, 2, 3], x: ["a", 1, "b"] })).toBe("value");
+    });
+
+    it("an expression of several names in the tolerance", () => {
+      expect(rCode("metacont", [ref("N - nC"), ref("m1"), ref("s1"), ref("d$n"), ref("m2"), ref("s2")]).call).toContain("median(s1^2 / (N - nC) + s2^2 / d$n, na.rm = TRUE)");
+    });
+
+    it("values that are no strings, and names that are numbers", () => {
+      for (const naAction of [Object.create(null), [Symbol("a")], 1]) expect(refused("glm", "y ~ x", d, { naAction })).toBe("value");
+      expect(refused("emmeans", fit, "g", { covKeep: "x" })).toBe("value");
+      expect(refused("emmeans", fit, "g", { covKeep: ["4"] })).toBe("different-in-r");
+      expect(rCode("emmeans", [fit, "g", { covKeep: ["x", 3] }]).call).toBe('emmeans::emmeans(fit, "g", cov.keep = c("x", "3"))');
+    });
+
+    it("notes: columns given by ref, new data, tau2Max, a variable of the setup", () => {
+      const notes = (name: string, ...args: unknown[]): string[] => rCode(name, args).notes.map((n) => [n.code, n.option, ...(n.variables ?? [])].filter((v) => v !== undefined).join(" "));
+      const columns = { y: ref("d$y"), g: ref("d$g") };
+      expect(notes("glm", "y ~ g", columns)).toEqual(["level-order g"]);
+      expect(notes("glm", "y ~ g", columns, { levels: { g: ["b", "a"] } })).toEqual([]);
+      expect(notes("glm", "y ~ g", columns, { family: "binomial" }).slice(0, 2)).toEqual(["level-order g", "string-response y"]);
+      expect(notes("glmPredict", fit, { newdata: { b: ["TRUE", "FALSE"], g: ["a", "b"] } })).toContain("factor-column newdata b");
+      expect(notes("rma", [1, 2, 3], [1, 1, 1], { method: "PM", control: { tau2Max: 9 } })).toContain("different-in-r control.tau2Max");
+      expect(notes("metareg", fit, [1, 2, 3])).toContain("overwrites moderators");
+      expect(notes("metareg", fit, ref("x"))).not.toContain("overwrites moderators");
+    });
+  });
+
   it("ref: an expression as it is, also from a copy; not an empty one", () => {
     expect(rCode("glm", ["y ~ log(x)", JSON.parse(JSON.stringify(ref("subset(d, x > 1)")))]).call).toBe("glm(y ~ log(x), data = subset(d, x > 1))");
     expect(() => ref(" ")).toThrow(TypeError);

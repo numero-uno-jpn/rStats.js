@@ -4,11 +4,10 @@
 // Written for rStats.js (no ported code) from the help pages of emmeans (ref_grid, emmeans, contrast, contrast-methods,
 // summary.emmGrid, emtrends, joint_tests, regrid).
 
-import { isName } from "../models/formulaExpr.js";
-import { parseFormula } from "../models/formula.js";
+import { formulaOption } from "./frame.js";
 import { fitCode } from "./metafor.js";
 import { booleanOption, callOf, choiceOption, exactly, numberOption, optionsOf } from "./options.js";
-import { isRef, isVector, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
+import { isFormulaName, isRef, isVector, rArg, rCall, rName, rScalar, rString, rVector } from "./text.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Options = Record<string, unknown>;
@@ -67,12 +66,7 @@ function reductionCode(v: unknown, draft: Draft): Written {
   if (isRef(v)) return v.text;
   if (v === "mean" || v === "median" || v === "range") return v;
   if (typeof v === "string" && v.includes("~")) {
-    try {
-      parseFormula(v);
-      return v.trim();
-    } catch (e) {
-      return draft.refuse("formula", (e as Error).message, { option: "covReduce" });
-    }
+    return formulaOption(v, "covReduce", false, draft);
   }
   return draft.refuse("value", "'covReduce' must be \"mean\", \"median\", \"range\", a formula or an R expression: a function of JavaScript has no R code", { option: "covReduce" });
 }
@@ -94,7 +88,12 @@ function covKeepOption(options: Options, draft: Draft): Written {
   const { covKeep: v } = options;
   // (a number n is the string "n" in R: the covariates with at most n values)
   if (typeof v === "number") return Number.isInteger(v) && v >= 0 ? rArg("cov.keep", rString(String(v))) : draft.refuse("value", "'covKeep' must be a count or names", { option: "covKeep" });
-  if (isVector(v)) return rArg("cov.keep", rVector(Array.from(v, (x) => (typeof x === "number" ? String(x) : x))));
+  if (typeof v === "string") return draft.refuse("value", "'covKeep' must be a count or an array of names", { option: "covKeep" });
+  if (isVector(v)) {
+    const list = Array.from(v);
+    if (list.some((x) => typeof x === "string" && x.trim() !== "" && !Number.isNaN(Number(x)))) return draft.refuse("different-in-r", "R reads a number in a string as a count, rStats.js as a name.", { option: "covKeep" });
+    return rArg("cov.keep", rVector(list.map((x) => (typeof x === "number" ? String(x) : x))));
+  }
   return namesOption(options, "covKeep", "cov.keep", draft);
 }
 
@@ -218,7 +217,7 @@ function specsCode(specs: unknown, draft: Draft): { code: string; method?: Metho
   if (left !== "" && !isMethod(left)) return draft.refuse("formula", `unknown contrast method '${left}' on the left of the formula`);
   const sides = specs.slice(at + 1).split("|").map((side) => side.split(/[*:+]/).map((name) => name.trim()).filter((name) => name !== "" && name !== "1"));
   if (sides.length > 2 || (sides.length === 2 && sides[1]!.length === 0)) return draft.refuse("formula", "the formula of the means cannot be read");
-  const bad = sides.flat().find((name) => !isName(name));
+  const bad = sides.flat().find((name) => !isFormulaName(name));
   if (at < 0 && sides.length === 1 && sides[0]!.length === 1) return { code: rString(sides[0]![0]!) };
   if (bad !== undefined) return draft.refuse("formula", `'${bad}' is not a name: give the variables as an array`);
   const [means, by] = sides.map((names) => names.join(" * "));

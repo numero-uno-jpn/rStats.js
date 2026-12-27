@@ -118,6 +118,7 @@ function rmaControl(method: string, given: unknown, variances: unknown, draft: D
   if (method !== "PM" && method !== "PMM") return controlCode(method, tolerance);
   const { tol, tau2Max } = control;
   if (typeof tol === "number" && tol > 1e-10) return draft.refuse("different-in-r", "with a coarse tolerance the two searches stop at different values.", { option: "control.tol", difference: "D0666" });
+  if (tau2Max !== undefined) draft.note("different-in-r", "where the solution is above this value, R stops with \"Value of 'tau2.max' too low\"; rStats.js searches further.", { option: "control.tau2Max" });
   return tau2Max === undefined ? controlCode(method, tolerance) : rArg("control", rCall("list", [rArg("tol", tolerance), rArg("tau2.max", rScalar(tau2Max))]));
 }
 

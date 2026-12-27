@@ -54,13 +54,18 @@ const RESERVED = new Set([
 
 const ESCAPES: Record<string, string> = { "\\": "\\\\", "\n": "\\n", "\r": "\\r", "\t": "\\t" };
 
-/** The text between quotes: the backslash, the quote and the control characters escaped */
+/** Characters that change the direction of the text around them: R's parser takes them only as escapes */
+const BIDI = "\\u202a-\\u202e\\u2066-\\u2069";
+const ESCAPED = new RegExp(`[\\\\"\`\\u0001-\\u001f\\u007f${BIDI}]`, "g");
+
+/** The text between quotes: the backslash, the quote, the control characters and those of the direction escaped */
 function escaped(s: string, quote: string): string {
   // (R has no string with the character U+0000)
   if (s.includes("\0")) throw new NotWritable("a string with the character U+0000 cannot be written in R");
-  // eslint-disable-next-line no-control-regex
-  return s.replace(/[\\"`\u0001-\u001f\u007f]/g, (c) => {
+  return s.replace(ESCAPED, (c) => {
     if (c === '"' || c === "`") return c === quote ? `\\${c}` : c;
+    // (R has no \u escapes between backticks)
+    if (ESCAPES[c] === undefined && quote === "`") throw new NotWritable("a name with a control character cannot be written in R");
     return ESCAPES[c] ?? `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`;
   });
 }
@@ -68,10 +73,27 @@ function escaped(s: string, quote: string): string {
 /** A string constant */
 export const rString = (s: string): string => `"${escaped(s, '"')}"`;
 
+/** ..1, ..2: arguments of a function, also between backticks */
+const isDots = (s: string): boolean => /^\.\.[0-9]+$/.test(s);
+
+/** Whether a formula can use the name as it is: R reads its reserved words (TRUE, Inf, if) as something else */
+export const isFormulaName = (s: string): boolean => isName(s) && !RESERVED.has(s) && !isDots(s);
+
+const DIRECTION = new RegExp(`[${BIDI}]`, "g");
+
+/**
+ * A formula that has been parsed, as R code: white space other than R's (the no-break space) as a space, and in its
+ * strings the characters of the direction of text as escapes.
+ */
+export const formulaText = (s: string): string =>
+  s.trim().replace(/"(?:[^"\\]|\\[^])*"|'(?:[^'\\]|\\[^])*'|[^\S \n]/g, (part) =>
+    /^["']/.test(part) ? part.replace(DIRECTION, (c) => `\\u${c.charCodeAt(0).toString(16)}`) : " ");
+
 /** A name, in backticks where R would not read it as one */
 export const rName = (s: string): string => {
   if (s === "") throw new NotWritable("a column with an empty name cannot be written in R");
-  return isName(s) && !RESERVED.has(s) && !/^\.\.[0-9]+$/.test(s) ? s : `\`${escaped(s, "`")}\``;
+  if (isDots(s)) throw new NotWritable(`the name '${s}' cannot be used in R`);
+  return isName(s) && !RESERVED.has(s) ? s : `\`${escaped(s, "`")}\``;
 };
 
 /** A number: the shortest decimal that reads back as the same double */
@@ -106,6 +128,8 @@ export const isVector = (v: unknown): v is ArrayLike<unknown> => Array.isArray(v
 export function rVector(v: unknown): string {
   if (isRef(v)) return v.text;
   if (!isVector(v)) throw new NotWritable("an array was expected");
+  // (c() is NULL, which R takes for "not given")
+  if (v.length === 0) throw new NotWritable("an empty array has no R code");
   return `c(${Array.from(v, rScalar).join(", ")})`;
 }
 

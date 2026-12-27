@@ -80,6 +80,6 @@ const NA_ACTIONS: Record<string, string> = { omit: "na.omit", exclude: "na.exclu
 export function naActionOption(naAction: unknown, draft: Draft): string | undefined {
   if (naAction === undefined) return "";
   if (isRef(naAction)) return rArg("na.action", naAction.text);
-  if (!Object.hasOwn(NA_ACTIONS, naAction as string)) return draft.refuse("value", "unknown naAction", { option: "naAction" });
-  return rArg("na.action", NA_ACTIONS[naAction as string]!);
+  if (typeof naAction !== "string" || !Object.hasOwn(NA_ACTIONS, naAction)) return draft.refuse("value", "unknown naAction", { option: "naAction" });
+  return rArg("na.action", NA_ACTIONS[naAction]!);
 }

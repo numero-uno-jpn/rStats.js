@@ -184,7 +184,7 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 53.7 / 146.0 KB | 18.8 / 60.1 KB |
 | `@numero-uno-jpn/rstats/regression` (全体) | 718.1 KB | 269.1 KB |
 | `@numero-uno-jpn/rstats/multivariate` (全体) | 297.1 KB | 114.5 KB |
-| `@numero-uno-jpn/rstats/timeseries` (全体) | 461.5 KB | 179.9 KB |
+| `@numero-uno-jpn/rstats/timeseries` (全体) | 461.9 KB | 180.0 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 219.2 KB | 89.3 KB |
 | `@numero-uno-jpn/rstats/causal` (全体) | 437.6 KB | 170.1 KB |
 | `@numero-uno-jpn/rstats/plot` (全体) | 642.2 KB | 246.9 KB |
@@ -192,7 +192,7 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/io` (全体) | 198.9 KB | 61.4 KB |
 | `@numero-uno-jpn/rstats/format` (全体) | 960.0 KB | 279.6 KB |
 | `@numero-uno-jpn/rstats/locales` (全体) | 268.0 KB | 75.2 KB |
-| `@numero-uno-jpn/rstats/r-code` (全体) | 82.4 KB | 26.5 KB |
+| `@numero-uno-jpn/rstats/r-code` (全体) | 85.2 KB | 27.4 KB |
 
 サブパスの行は、その分野だけをバンドルした大きさです。CDN 向けの分野ごとのファイル (`dist/<area>.js`) は分野の間でコードを
 `dist/chunks/` で共有するため、そこから 1 分野を読み込むと転送量はこれより多くなります。chunk を含めて gzip で 38 KB

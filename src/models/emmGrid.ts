@@ -1014,7 +1014,7 @@ export interface RefGridOptions {
    */
   covKeep?: number | readonly (string | number)[];
   /** Factors averaged over and left out of the grid (R's `nuisance`). */
-  nuisance?: readonly string[];
+  nuisance?: readonly string[] | string;
   /** The weights of the nuisance factors ("equal" or "proportional"; R's `wt.nuis`). Default "equal". */
   wtNuis?: "equal" | "proportional";
   /**
@@ -1241,7 +1241,7 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   const keepNames = Array.isArray(options.covKeep) ? options.covKeep.filter((v): v is string => typeof v === "string") : [];
   const keepNumbers = Array.isArray(options.covKeep) ? options.covKeep.filter((v): v is number => typeof v === "number") : [];
   const keepThreshold = Array.isArray(options.covKeep) ? (keepNumbers.length > 0 ? maxOf(keepNumbers) : 0) : keepN;
-  const nuisance = options.nuisance ?? [];
+  const nuisance = typeof options.nuisance === "string" ? [options.nuisance] : options.nuisance ?? [];
   const gvars: { name: string; levels: GridValue[]; counted: boolean; numeric: boolean; factor?: boolean; regressOn?: string }[] = [];
   // A row of weight 0 is not in the fit: nor are its covariates in their means (1.49.2; R's emmeans counts them)
   const { rowWeights } = model;

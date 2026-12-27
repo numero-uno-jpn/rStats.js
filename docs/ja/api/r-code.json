@@ -1,8 +1,8 @@
 {
   "RCodeNoteCode#summary": {
-    "hash": "c6a15ae7557e",
-    "en": "What to know about the code {@link rCode} gives: `\"level-order\"` (the order of the levels of these variables can\ndepend on R's locale), `\"string-response\"` (a response of strings must be made a factor in R), `\"factor-column\"`\n(a column of new data must be a factor or strings in R), `\"r-version\"` (an older R gives another result) or\n`\"different-in-r\"` (R's result differs for some data).",
-    "ja": "{@link rCode} が返すコードについて知っておくこと: `\"level-order\"` (これらの変数の水準の順が\nR のロケールで変わりうる)、`\"string-response\"` (文字列の応答は R では因子にする必要がある)、`\"factor-column\"`\n(新しいデータの列は R では因子か文字列でなければならない)、`\"r-version\"` (古い R では結果が違う)、\n`\"different-in-r\"` (データによっては R の結果が違う)。"
+    "hash": "dcd50dd3abe8",
+    "en": "What to know about the code {@link rCode} gives: `\"level-order\"` (the order of the levels of these variables can\ndepend on R's locale), `\"string-response\"` (a response of strings must be made a factor in R), `\"factor-column\"`\n(a column of new data must be a factor or strings in R), `\"r-version\"` (an older R gives another result),\n`\"overwrites\"` (`setup` overwrites variables of these names) or `\"different-in-r\"` (R's result differs for some\ndata).",
+    "ja": "{@link rCode} が返すコードについて知っておくこと: `\"level-order\"` (これらの変数の水準の順が\nR のロケールで変わりうる)、`\"string-response\"` (文字列の応答は R では因子にする必要がある)、`\"factor-column\"`\n(新しいデータの列は R では因子か文字列でなければならない)、`\"r-version\"` (古い R では結果が違う)、\n`\"overwrites\"` (`setup` がこの名前の変数を上書きする)、`\"different-in-r\"` (データによっては R の結果が違う)。"
   },
   "RCodeRemark#summary": {
     "hash": "f8e327a780cd",

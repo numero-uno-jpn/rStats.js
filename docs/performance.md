@@ -190,7 +190,7 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/regression`: `nls` alone / with all its methods | 53.7 / 146.0 KB | 18.8 / 60.1 KB |
 | `@numero-uno-jpn/rstats/regression` (all of it) | 718.1 KB | 269.1 KB |
 | `@numero-uno-jpn/rstats/multivariate` (all of it) | 297.1 KB | 114.5 KB |
-| `@numero-uno-jpn/rstats/timeseries` (all of it) | 461.5 KB | 179.9 KB |
+| `@numero-uno-jpn/rstats/timeseries` (all of it) | 461.9 KB | 180.0 KB |
 | `@numero-uno-jpn/rstats/smoothing` (all of it) | 219.2 KB | 89.3 KB |
 | `@numero-uno-jpn/rstats/causal` (all of it) | 437.6 KB | 170.1 KB |
 | `@numero-uno-jpn/rstats/plot` (all of it) | 642.2 KB | 246.9 KB |
@@ -198,7 +198,7 @@ it. Tree-shaking keeps only the imported functions and their dependencies.
 | `@numero-uno-jpn/rstats/io` (all of it) | 198.9 KB | 61.4 KB |
 | `@numero-uno-jpn/rstats/format` (all of it) | 960.0 KB | 279.6 KB |
 | `@numero-uno-jpn/rstats/locales` (all of it) | 268.0 KB | 75.2 KB |
-| `@numero-uno-jpn/rstats/r-code` (all of it) | 82.4 KB | 26.5 KB |
+| `@numero-uno-jpn/rstats/r-code` (all of it) | 85.2 KB | 27.4 KB |
 
 The subpath rows are an area bundled on its own. The per-area CDN files (`dist/<area>.js`) share code between areas
 through `dist/chunks/`, so one area loaded from them transfers more: 38 KB (`special`) to 472 KB (`tests`) gzipped,

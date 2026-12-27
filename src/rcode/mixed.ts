@@ -8,7 +8,7 @@
 // whose inner iterations need a smaller tolerance as well, mostly to 1e-6 (1e-4 without it).
 
 import type { GlmerFamilyName } from "../models/glmerFamily.js";
-import { modelFrameCode, newDataCode } from "./frame.js";
+import { formulaOption, modelFrameCode, newDataCode } from "./frame.js";
 import { linkCode } from "./glm.js";
 import { fitCode } from "./metafor.js";
 import { booleanOption, callOf, contrastsOption, exactly, isObject, naActionOption, numberOption, optionsOf, rowValuesCode } from "./options.js";
@@ -334,7 +334,10 @@ function reFormOption({ reForm: v }: Options, draft: Draft): Written {
   if (v === undefined || v === null) return "";
   if (v === false) return rArg("re.form", "NA");
   if (isRef(v)) return rArg("re.form", v.text);
-  if (typeof v === "string" && v.trim().startsWith("~")) return rArg("re.form", v.trim());
+  if (typeof v === "string" && v.trim().startsWith("~")) {
+    const code = formulaOption(v, "reForm", true, draft);
+    return code && rArg("re.form", code);
+  }
   return draft.refuse("value", "'reForm' must be false, null or a formula without a response, as \"~(1 | g)\"", { option: "reForm" });
 }
 
@@ -393,7 +396,7 @@ const confintCode = (generalised: boolean): RCodeFunction => ({
     if (parm !== undefined) {
       // (positions count from 1 here, too)
       const list = isVector(parm) ? Array.from(parm) : [parm];
-      if (!isRef(parm) && !list.every((v) => typeof v === "string" || Number.isInteger(v))) return draft.refuse("value", "'parm' must hold positions or names", { option: "parm" });
+      if (!isRef(parm) && !list.every((v) => typeof v === "string" || (Number.isInteger(v) && (v as number) >= 0))) return draft.refuse("value", "'parm' must hold positions or names", { option: "parm" });
       which = rArg("parm", isVector(parm) ? rVector(parm) : rScalar(parm));
       if (list.length > 1) draft.note("different-in-r", "R gives the rows in the order of the parameters, rStats.js in that of 'parm'.", { option: "parm" });
     }

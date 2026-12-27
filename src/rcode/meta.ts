@@ -229,6 +229,7 @@ export const metaregCode: RCodeFunction = {
     if (x !== undefined && !isRef(mods)) {
       draft.setup.push(`moderators <- ${x}`);
       x = "moderators";
+      draft.note("overwrites", "the setup makes a variable 'moderators' and overwrites one of that name.", { variables: ["moderators"] });
     }
     return callOf("meta::metareg", [fitCode(fit, draft), x && `~ ${x}`]);
   },

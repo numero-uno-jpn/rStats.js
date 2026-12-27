@@ -14,12 +14,13 @@ export type RCodeUnsupportedCode = "function" | "form" | "formula" | "option" | 
 /**
  * What to know about the code {@link rCode} gives: `"level-order"` (the order of the levels of these variables can
  * depend on R's locale), `"string-response"` (a response of strings must be made a factor in R), `"factor-column"`
- * (a column of new data must be a factor or strings in R), `"r-version"` (an older R gives another result) or
- * `"different-in-r"` (R's result differs for some data).
+ * (a column of new data must be a factor or strings in R), `"r-version"` (an older R gives another result),
+ * `"overwrites"` (`setup` overwrites variables of these names) or `"different-in-r"` (R's result differs for some
+ * data).
  *
  * @category R code
  */
-export type RCodeNoteCode = "level-order" | "string-response" | "factor-column" | "r-version" | "different-in-r";
+export type RCodeNoteCode = "level-order" | "string-response" | "factor-column" | "r-version" | "overwrites" | "different-in-r";
 
 /**
  * One entry of `unsupported` or `notes` in the result of {@link rCode}.
