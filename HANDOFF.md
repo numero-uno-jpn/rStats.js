@@ -19,21 +19,22 @@ main 05cbc23ca、タグ v1.50.0。npm の最新は rStats.js 1.50.0 と rstats-u
 
 できたもの (中身は CHANGELOG の Unreleased):
 
-- **`/r-code`** (claude-code-work #35): `glm` (式の形) とその結果を受け取る関数、分割表の効果量 11 関数 (4a7784a8a)、メタ分析 21 関数 (5ef251de2)、推定周辺平均 10 関数 (de3db6f20)、混合モデル 14 関数 (0cd6d5286)。`glmConfint` (D0514) と `trimfill` (D0829) は常に `call` を返さない。設計と、出さない設定の理由は `briefs/r-code-1.51.ja.md`。例 720 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
+- **`/r-code`** (claude-code-work #35): `glm` (式の形) とその結果を受け取る関数、分割表の効果量 11 関数 (4a7784a8a)、メタ分析 21 関数 (5ef251de2)、推定周辺平均 10 関数 (de3db6f20)、混合モデル 14 関数 (0cd6d5286)。`glmConfint` (D0514) と `trimfill` (D0829) は常に `call` を返さない。設計と、出さない設定の理由は `briefs/r-code-1.51.ja.md`。例 736 件を R 4.6.2 で照合。コードや例を変えたら `node scripts/r-code-cases.mjs && npm run oracle -- r-code`。
   - `metagen` など 8 関数の τ² の区間は R と違うが、コードを出して `notes` で知らせる (ユーザーの決定 2026-12-27)。
   - 混合モデルのコードには、lme4 を最適点まで進める `control` が必ず付く。`glmer` は 1e-4 で照合し、小さなずれと R の局所解は `notes` で知らせる。`profile` の区間は出さない (ユーザーの決定 2026-12-27)。
   - 推定周辺平均の `dunnettx` の補正は断り、`mvt` はコードを出して `notes` で知らせる (ユーザーの決定 2026-12-27)。
 - **emmeans の修正** (97fc97339): `/r-code` の照合で見つかった、`covReduce` の式、`combine` の `tukey`、格子にない `by` など。R の値は `test/emmeans151.test.ts`。
+- **`lmer`・`glmer` の `subset`** (c98977261): `poly()`・`ns()`・`bs()`・`scale()` の基底を、R と同じく全行から作る (`src/models/wholeData.ts`、`experiments/subset-basis/`)。
 - **`test/levels146Same.test.ts`** の Windows でのパス (claude-code-work #42、da151dcce。返信して閉じた。Windows では未確認)。
 - **`corTest`** の Spearman の連続修正: 相関が 0 をまたぐときの両側 p 値を R に合わせた。
 - **`ets`**: 上向きの外れ値がある系列の、乗法誤差のモデルに開始点を足した (`experiments/ets-outlier/log.ja.md`)。続けて、初期状態の仕上げと、平滑化係数がすべて下限近くの開始点を足した (`experiments/ets-polish/log.ja.md`)。ふつうのデータでも R の既定より良い解に着くことが増え、R と値が違う (例: `Nile` の最初の 40 個の `holt`、D0802。ユーザーの決定 2026-12-27: R に合わせず、この版を使う)。
 
-全体の試験は 97fc97339 の内容で流した (Node 24、19,547 件成功、失敗なし。その後に変えたのは注意書きの文 1 つで、関係する試験は成功)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
+全体の試験は c98977261 の内容で流した (Node 24、19,696 件成功、失敗なし。その後に変えたのは `rCode` の注意書きの文 1 つで、関係する試験は成功)。**まだ流していないもの**: Node 22、Linux、ブラウザ、CI、独立レビュー。
 
 ### 次にやること
 
-1. **`/r-code`**: Studio と決めた分野 (分割表、メタ分析、推定周辺平均、混合モデル) は実装済み。Studio の返事 (#35) は、形はこのままで組み込める見込み (公開後に組み込む)。推定周辺平均までの報告は 2026-12-27 に #35 へ投稿済み。混合モデルの報告はまだ (文案をユーザーに見せてから投稿する)。公開のときに `demo/app.js` の `areaUrls` に `r-code` を足す。
-   - **`lmer`・`glmer` の `subset` と `poly()` など**: R は全行で基底を作り、rStats.js は選んだ行で作るので係数が違う。R に合わせて直すことをユーザーが了承 (2026-12-27)。
+1. **`/r-code`**: Studio と決めた分野 (分割表、メタ分析、推定周辺平均、混合モデル) は実装済み。Studio の返事 (#35) は、形はこのままで組み込める見込み (公開後に組み込む)。混合モデルまでの報告は 2026-12-27 に #35 へ投稿済み。公開のときに `demo/app.js` の `areaUrls` に `r-code` を足す。
+   - **Mac 版の Excel で rStats Sheets を試す依頼** (claude-code-work #43): この Mac に Excel がないので手順 1 で止め、`needs-user` を付けた。ユーザーが自分で Excel を入れる。入ったら手順 2 から。
 2. **台帳の「open」を仕分ける**: `rlm`・`survreg`・`coxZph` は済んだ (2026-12-27)。R との比較の分は残り 169 種類。`loess` は区切り方を直したので見直す。
 3. **後回しにした、直す余地のあるもの** (どれもまれ。`nls` のほかは台帳の note にもある):
    - `crr`: 1e16 の外れ値で、係数が標準誤差の 1 % 手前で止まる (crr#200000804)。
