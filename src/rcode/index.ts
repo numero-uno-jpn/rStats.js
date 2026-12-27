@@ -10,9 +10,11 @@ import {
 } from "./emmeans.js";
 import { SURVIVAL } from "./survival.js";
 import { DISTRIBUTIONS, SPECIAL } from "./distributions.js";
+import { DATA_TOOLS } from "./dataTools.js";
 import { DESCRIPTIVE } from "./descriptive.js";
 import { glmCode } from "./glm.js";
 import { coefciCode, glmAnovaCode, glmConfintCode, glmPredictCode, glmResidualsCode, glmSummaryCode } from "./glmMethods.js";
+import { LINALG, NUMERICS } from "./linalg.js";
 import { LINEAR } from "./linear.js";
 import {
   allPairsCode, anovaEffectCode, aovEzCode, dunnettTestCode, onewayTestCode, pairwiseTTestCode, standardizedDifferenceCode, tTestCode,
@@ -141,6 +143,9 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   ...SURVIVAL,
   ...DISTRIBUTIONS,
   ...SPECIAL,
+  ...DATA_TOOLS,
+  ...LINALG,
+  ...NUMERICS,
 };
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v) && !ArrayBuffer.isView(v);
@@ -188,7 +193,8 @@ export function rCode(name: string, args: readonly unknown[]): RCodeResult {
   if (!Object.hasOwn(R_CODE_FUNCTIONS, name)) draft.refuse("function", `no R code for ${name} yet`);
   else {
     const fn = R_CODE_FUNCTIONS[name]!;
-    const options = args[fn.optionsAt?.(args) ?? fn.arity - 1];
+    const at = fn.optionsAt?.(args) ?? fn.arity - 1;
+    const options = fn.data?.includes(at) === true ? undefined : args[at];
     if (args.length > fn.arity) draft.refuse("form", `${name} takes at most ${fn.arity} arguments`);
     if (isPlainObject(options) && options.kind !== "r-expression") {
       for (const key of Object.keys(options)) {

@@ -84,6 +84,8 @@ export interface RCodeFunction {
    * with them). test/rCode.test.ts compares the keys with the options the function takes.
    */
   options: Readonly<Record<string, "written" | "refused">>;
+  /** Positions of objects that are data, not options (for the tests) */
+  data?: readonly number[];
   /** The options for which null is a value of its own ("none") */
   nullable?: readonly string[];
   /** The place of the options among the arguments, where it is not always the last */

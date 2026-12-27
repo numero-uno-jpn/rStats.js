@@ -356,9 +356,9 @@ describe("the table of rCode", () => {
       };
       // (all at once: a function that differs does not hide the others)
       const problems: string[] = [];
-      for (const [name, { options, arity, optionsAt }] of Object.entries(R_CODE_FUNCTIONS)) {
+      for (const [name, { options, arity, optionsAt, data = [] }] of Object.entries(R_CODE_FUNCTIONS)) {
         const known = new Set<string>();
-        for (const { keys, nested = {} } of Object.values(table.functions.find((f) => f.name === name)?.byPosition ?? {})) {
+        for (const { keys, nested = {} } of Object.entries(table.functions.find((f) => f.name === name)?.byPosition ?? {}).filter(([at]) => !data.includes(Number(at))).map(([, keys]) => keys)) {
           for (const key of [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))]) known.add(key);
         }
         const given = Object.keys(options);
