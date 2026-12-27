@@ -184,7 +184,7 @@ M シリーズの Mac で 5〜10 群なら比較 1 つに約 1 秒、30 群 (自
 | `@numero-uno-jpn/rstats/regression`: `nls` だけ / その関数をすべて | 53.7 / 146.0 KB | 18.8 / 60.1 KB |
 | `@numero-uno-jpn/rstats/regression` (全体) | 717.6 KB | 268.9 KB |
 | `@numero-uno-jpn/rstats/multivariate` (全体) | 296.6 KB | 114.4 KB |
-| `@numero-uno-jpn/rstats/timeseries` (全体) | 459.6 KB | 179.1 KB |
+| `@numero-uno-jpn/rstats/timeseries` (全体) | 460.3 KB | 179.4 KB |
 | `@numero-uno-jpn/rstats/smoothing` (全体) | 218.8 KB | 89.2 KB |
 | `@numero-uno-jpn/rstats/causal` (全体) | 437.1 KB | 169.9 KB |
 | `@numero-uno-jpn/rstats/plot` (全体) | 640.5 KB | 246.3 KB |

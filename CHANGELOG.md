@@ -15,6 +15,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Fixed
 
+- `ets`: models with multiplicative errors (`"MAN"`, `"MAM"` and others) on a series with an outlier far above its neighbours often stopped at a lower likelihood than the best (by 0.25 or more in 45 of 252 random series, now 9), or gave an error. More starting values are tried on such series, which take about 2.5 times as long; other series give the same results as before. Found by comparing with R on random data.
 - `corTest` with `method: "spearman"` and `continuity: true`: where the correction takes a rho just below 0 above it, the two-sided p-value is 1, as R's; it was a little less (0.986 for 7 pairs with rho = -0.009). Found by comparing with R on random data.
 
 ## 1.50.0 - 2026-12-27

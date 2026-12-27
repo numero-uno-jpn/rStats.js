@@ -58,4 +58,20 @@ describe("ets with multiplicative errors after an outlier", () => {
     expect(Number.isFinite(fit.loglik)).toBe(true);
     expect(Math.min(...fit.fitted)).toBeGreaterThan(0);
   });
+  // forecast 9.1.0 (R 4.6.2) of the first series: -131.147; the search from the mean of the first values ended at -120.352,
+  // -144.698 and -135.471 (experiments/ets-outlier/log.ja.md)
+  it("reaches the higher top", () => {
+    const series: [number[], number][] = [
+      [[104.26, 101.2, 105.49, 105.05, 10555, 114.7, 110.71, 110, 109.65, 107.75, 118.73, 116.31, 120.96, 120.14], -100.262],
+      [[98.61, 101.31, 103.61, 99.13, 10401, 107.29, 105.98, 108.9, 104.75, 116.18, 115.2, 118.86, 118.36, 118.64, 121.15, 123.56, 120.73, 124.63], -122.65],
+      [[102.47, 101.72, 106.24, 101.52, 100.64, 98.9, 96.01, 98.16, 93.82, 930.6, 99.99, 99.61, 100.8, 97.56, 90.78, 95.14, 96.84, 90.69, 92.12, 97.16], -131.594],
+    ];
+    for (const [y, loglik] of series) {
+      const fit = ets(y, { model: "MAN", damped: false });
+      expect(fit.loglik).toBeGreaterThan(loglik - 0.01);
+      expect(Math.min(...fit.fitted)).toBeGreaterThan(0);
+      // the model without the trend is a special case of it
+      expect(fit.loglik).toBeGreaterThan(ets(y, { model: "MNN" }).loglik - 0.1);
+    }
+  });
 });

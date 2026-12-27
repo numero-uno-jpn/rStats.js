@@ -283,6 +283,11 @@ export function admissible(spec: EtsSpec, al: number, be: number, ga: number, ph
 
 interface FitOut { spec: EtsSpec; par: EtsParameters; filter: FilterOut; nParams: number }
 
+/** Whether a value is more than twice the median of the five around it (fewer at the ends): an outlier upwards. */
+function hasHighOutlier(y: readonly number[]): boolean {
+  return y.length > 2 && y.some((v, i) => v > 0 && v > 2 * median(y.slice(Math.max(0, i - 2), i + 3)));
+}
+
 /** Missing values replaced by linear interpolation (constant beyond the ends): for the starting states only. */
 function interpolated(y: readonly number[]): number[] {
   if (!y.some((v) => Number.isNaN(v))) return y as number[];
@@ -427,21 +432,13 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
       if (ig >= 0 && u[ig]! > 1 - al) u[ig] = Math.max(LOWER.gamma, (1 - al) / 2);
     }
   }
-  // Multiplicative errors need positive means. After an outlier among the first cycles the trend or the seasonal states
-  // give one that is not at every start, and no model was fitted: those states are then taken smaller, down to a level
-  // alone, and the free smoothing parameters too, with which an outlier moves the states less
-  if (nState > 1 && spec.error === "M" && trend !== "M" && season !== "M" && !starts.some((u) => Number.isFinite(objective(u)))) {
-    const level = Math.max(init.l, median(yo)) / scale;
-    const slow: Partial<Record<string, number>>[] = [{ alpha: 0.1, beta: 1e-3, gamma: 1e-3 }, { alpha: 0.01, beta: 2e-4, gamma: 2e-4 }];
-    const all = [...starts, ...slow.map((e) => u0.map((v, i) => (i < nSmooth ? e[names[i]!] ?? v : v)))];
-    for (const k of [0.5, 0.25, 0.1, 0]) {
-      const smaller = all.map((u) => u.map((v, i) => (i < nSmooth ? v : i === nSmooth ? level : k * v)));
-      if (smaller.some((u) => Number.isFinite(objective(u)))) { starts.push(...smaller); break; }
-    }
-    // and the best model without the trend: from the starts above the search often ended below it (MAA -125.0 against
-    // -117.3 of MNA). beta, at least 1e-4, turns large errors (the outlier, or a first mean far from its value) into a
-    // slope that makes means negative: the slope starts at what brings it back to 0 after the first k of them, with the k
-    // of the highest likelihood, and the level one step of it lower, so that the first mean stays
+  // The best model without the trend as a start: from the others the search often ended below it (MAA -125.0 against
+  // -117.3 of MNA). beta, at least 1e-4, turns large errors (the outlier, or a first mean far from its value) into a
+  // slope that makes means negative: the slope starts at what brings it back to 0 after the first k of them, with the k
+  // of the highest likelihood, and the level one step of it lower, so that the first mean stays
+  let flatStarted = false;
+  const flatStart = (): void => {
+    flatStarted = true;
     const flat = trend === "A" && !fixedInit
       ? fitModel(y, { ...spec, trend: "N", damped: false }, { ...(fixed.alpha !== undefined ? { alpha: fixed.alpha } : {}), ...(fixed.gamma !== undefined ? { gamma: fixed.gamma } : {}) }, undefined, optCrit, bounds)
       : null;
@@ -458,6 +455,38 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
       }
       if (top !== undefined) starts.push(top);
     }
+  };
+  // Multiplicative errors need positive means. After an outlier among the first cycles the trend or the seasonal states
+  // give one that is not at every start, and no model was fitted: those states are then taken smaller, down to a level
+  // alone, and the free smoothing parameters too, with which an outlier moves the states less
+  if (nState > 1 && spec.error === "M" && trend !== "M" && season !== "M" && !starts.some((u) => Number.isFinite(objective(u)))) {
+    const level = Math.max(init.l, median(yo)) / scale;
+    const slow: Partial<Record<string, number>>[] = [{ alpha: 0.1, beta: 1e-3, gamma: 1e-3 }, { alpha: 0.01, beta: 2e-4, gamma: 2e-4 }];
+    const all = [...starts, ...slow.map((e) => u0.map((v, i) => (i < nSmooth ? e[names[i]!] ?? v : v)))];
+    for (const k of [0.5, 0.25, 0.1, 0]) {
+      const smaller = all.map((u) => u.map((v, i) => (i < nSmooth ? v : i === nSmooth ? level : k * v)));
+      if (smaller.some((u) => Number.isFinite(objective(u)))) { starts.push(...smaller); break; }
+    }
+    flatStart();
+  }
+  // With multiplicative errors an outlier far above its neighbours makes several tops, and the starts above, whose level
+  // is the mean of the first values, often led to a lower one (0.25 or more in 92 of 495 fits, 17 with these; R's fits
+  // too: experiments/ets-outlier/log.ja.md). Added: the best model without the trend, slow smoothing from the first value
+  // and from the median, and the four of the highest likelihood on a grid. Other series keep their starts
+  if (nState > 0 && nSmooth > 0 && spec.error === "M" && bounds === "usual" && hasHighOutlier(yo)) {
+    if (!flatStarted) flatStart();
+    const at = (level: number, slope: number | undefined, alpha: number): number[] => {
+      const smooth: Partial<Record<string, number>> = { alpha, beta: Math.max(LOWER.beta, alpha / 10), gamma: Math.max(LOWER.gamma, Math.min(0.05, (1 - alpha) / 2)) };
+      return u0.map((v, q) => (q < nSmooth ? smooth[names[q]!] ?? v : q === nSmooth ? level : q === nSmooth + 1 && trend !== "N" ? slope ?? v : v));
+    };
+    const first = yo[0]! / scale, middle = median(yo) / scale, chosen = [at(first, undefined, 0.02), at(middle, undefined, 2e-4)];
+    const grid: { u: number[]; v: number }[] = [];
+    for (const level of [init.l / scale, middle, first]) for (const slope of trend === "N" ? [undefined] : [undefined, trend === "M" ? 1 : 0]) for (const alpha of [2e-4, 0.02, 0.1, 0.3, 0.6, 0.95]) {
+      const u = at(level, slope, alpha), v = objective(u);
+      if (Number.isFinite(v) && !chosen.some((c) => c.every((x, q) => x === u[q]))) grid.push({ u, v });
+    }
+    grid.sort((a, b) => a.v - b.v);
+    starts.push(...chosen, ...grid.slice(0, 4).map(({ u }) => u));
   }
   // Nelder-Mead from each start (2000 iterations, as R's default), then refined from each: in the usual bounds,
   // L-BFGS-B within the box of the bounds alternated with restarted Nelder-Mead until neither improves (log 105).
