@@ -19,6 +19,7 @@ import { TESTS } from "./tests.js";
 import { ROC } from "./roc.js";
 import { META_MORE } from "./metaMore.js";
 import { SURVIVAL_MORE } from "./survivalMore.js";
+import { MULTIVARIATE } from "./multivariate.js";
 import { LINALG, NUMERICS } from "./linalg.js";
 import { LINEAR } from "./linear.js";
 import {
@@ -154,6 +155,7 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   ...ROC,
   ...META_MORE,
   ...SURVIVAL_MORE,
+  ...MULTIVARIATE,
   ...LINALG,
   ...NUMERICS,
 };
