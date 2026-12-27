@@ -23,6 +23,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `refGrid` with a formula of `covReduce`: the table shows the predicted values, not the mean. Means at the values of such a covariate (`emmeans(fit, "x", …)`, `by: "x"`) are an error, as in R.
 - `contrast` and `pairs` with `simple` and `combine: true`: `adjust: "tukey"` is changed to `"sidak"`, with emmeans' note, since the family is no single set of pairwise comparisons (p 0.437, now 0.287 in one example); with `simple: "each"` and one variable `combine` was ignored.
 - `emmSummary`, `emmConfint` and `emmTest`: a `by` variable that is not in the grid is an error, as in R; it was ignored, or gave a wrong table. Calls that passed such a name now stop.
+- `lmer` and `glmer` with `subset` and `poly()`, `ns()`, `bs()` or `scale()` in the formula: the bases are those of all the rows, as in R, where the subset is taken after the calls; they were made from the rows of the subset. The coefficients and their standard errors change and, for `ns()` and `bs()`, whose knots move, the fitted values, means and trends too (the fitted values of `poly()` and `scale()` are the same). A missing value outside the subset is an error for `poly()`, as in R. For the former values leave out the rows in the data instead.
 
 ## 1.50.0 - 2026-12-27
 

@@ -43,6 +43,8 @@ const several = (id: string, fn: MixedFunction, models: Fit[], ...rest: unknown[
   made: Object.fromEntries(models.map((m, i) => [`fit${i}`, fitted(m)])), tolerance: tolerance[models[0]![0]],
 });
 
+/** The rows of the smaller x, but the first few */
+const partly = d.x!.map((x, i) => i > 2 && (x as number) > 0.8 && (x as number) < 3.4);
 const RANDOM = "y ~ A + x + (1 | g)";
 const levels = { A: ["c", "a", "b"] };
 const one: Fit = ["lmer", RANDOM, { levels }];
@@ -87,6 +89,16 @@ export const mixedCases = (): RCodeCase[] => [
   fit("lmer-control", "lmer", RANDOM, { control: { ...OPTIMISER, ...CHECKS, "mod.type": "lmer" } }),
   fit("lmer-control-singular", "lmer", RANDOM, { control: { "check.conv.singular": "warning" } }),
   { ...fit("lmer-inline", "lmer", "y ~ A + x + (1 | g)"), args: ["y ~ A + x + (1 | g)", { y: d.y, A: d.A, x: d.x, g: d.g }] },
+  // (the bases are those of all the rows, before the subset)
+  ...["poly(x, 2)", "ns(x, 3)", "bs(x, df = 4)", "scale(x)", "scale(x, scale = FALSE)", "log(x + 1)", "poly(log(x + 1), 2)", "A * scale(x)", "I(2 * scale(x))"].map((term, i) =>
+    fit(`lmer-subset-basis-${i}`, "lmer", `y ~ ${term} + (1 | g)`, { subset: partly })),
+  fit("lmer-subset-basis-rows", "lmer", "y ~ ns(x, 3) + poly(x2, 2) + (1 | g)", { subset: d.x!.map((_, i) => i).filter((i) => i % 5 !== 2), weights: "w" }),
+  fit("glmer-subset-basis", "glmer", "n ~ poly(x, 2) + (1 | g)", { family: "poisson", subset: partly }),
+  fit("glmer-subset-basis-ns", "glmer", "n ~ ns(x, 3) + (1 | g)", { family: "poisson", subset: partly }),
+  of("lmer-subset-basis-predict", "lmerPredict", ["lmer", "y ~ bs(x, df = 4) + (1 | g)", { subset: partly }], { newdata, seFit: true }),
+  of("lmer-subset-basis-summary", "lmerSummary", ["lmer", "y ~ poly(x, 2) + (1 | g)", { subset: partly }]),
+  several("lmer-subset-basis-compare", "lmerAnova", [["lmer", "y ~ x + (1 | g)", { subset: partly }], ["lmer", "y ~ ns(x, 3) + (1 | g)", { subset: partly }]]),
+  of("lmer-subset-basis-ranova", "ranova", ["lmer", "y ~ poly(x, 2) + (1 | g) + (1 | h)", { subset: partly }]),
   fit("glmer-poisson", ...poisson),
   fit("glmer-binomial", ...binomial),
   fit("glmer-zero-one", "glmer", "z ~ x + (1 | g)", { family: "binomial" }),

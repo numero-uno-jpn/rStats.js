@@ -1,5 +1,6 @@
 // The `subset` option of lmer and glmer (1.48.0): the rows of the data that the fit uses, as lme4's `subset`. The fit
-// is that of the data restricted to those rows (in their order), with the weights and the offset given as arrays
+// is that of the data restricted to those rows (in their order; the bases of poly(), ns(), bs() and scale() are those of
+// all the rows, as in R: src/models/wholeData.ts), with the weights and the offset given as arrays
 // restricted to them too; a column name is read from the restricted data. Everything after (the model frame, the
 // missing values and `naAction`, `rows`, the predictions, the refits) is then relative to the restricted data, as R's
 // na.action and residuals are relative to its subset (experiments/w148/b3/07-subset.txt).
@@ -11,6 +12,7 @@
 // comparison of fits (lmerAnova, glmerAnova) requires.
 
 import type { DataFrame } from "./modelFrame.js";
+import { subsetOf, wholeData } from "./wholeData.js";
 
 /**
  * The rows of a fit's data to use (lme4's `subset`): booleans, one per row of the data (`true` keeps the row; `false`,
@@ -20,7 +22,7 @@ import type { DataFrame } from "./modelFrame.js";
  */
 export type MixedSubset = readonly (boolean | null)[] | readonly number[];
 
-const CACHE = new WeakMap<object, Map<string, DataFrame>>();
+const CACHE = new WeakMap<object, Map<string, { whole: DataFrame; restricted: DataFrame }>>();
 
 /** The number of rows of a data frame (its first column), 0 without columns */
 function rowCount(data: DataFrame): number {
@@ -91,12 +93,15 @@ export function withSubset<T extends { subset?: unknown; weights?: unknown; offs
   if (rest.offset !== undefined) (out as { offset?: unknown }).offset = restrict(rest.offset, "offset");
   if (rest.mustart !== undefined) (out as { mustart?: unknown }).mustart = restrict(rest.mustart, "mustart");
   if (rest.etastart !== undefined) (out as { etastart?: unknown }).etastart = restrict(rest.etastart, "etastart");
-  const fresh = atRows(data, rows);
   const key = rows.join(",");
   let byKey = CACHE.get(data);
   if (byKey === undefined) CACHE.set(data, (byKey = new Map()));
   const cached = byKey.get(key);
-  if (cached !== undefined && sameColumns(cached, fresh)) return { data: cached, options: out };
-  byKey.set(key, fresh);
-  return { data: fresh, options: out };
+  if (cached !== undefined && sameColumns(cached.whole, data)) return { data: cached.restricted, options: out };
+  // (a copy of all the rows: a refit has the bases of the fit, also when the data were changed in between)
+  // (a subset of a subset, as the refits on the rows of a fit, has the bases of all the rows as well)
+  const whole = atRows(data, Array.from({ length: n }, (_, i) => i));
+  const restricted = subsetOf(atRows(data, rows), wholeData(data) ?? whole);
+  byKey.set(key, { whole, restricted });
+  return { data: restricted, options: out };
 }

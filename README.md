@@ -339,23 +339,23 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 38.9 / 33.3 / 54.2 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 39.1 / 33.3 / 54.4 KB |
 | `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 60.2 / 79.4 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.2 / 103.2 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.0 / 98.6 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 70.0 / 31.2 / 18.8 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.4 / 86.6; 89.2 KB |
-| `coxme` with all its methods (from `/mixed`) | 72.2 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.1 / 133.6 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 60.4 / 79.6 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.4 / 103.4 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.1 / 98.9 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 70.2 / 31.3 / 18.8 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.5 / 86.8; 89.4 KB |
+| `coxme` with all its methods (from `/mixed`) | 72.4 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.2 / 133.8 KB |
 | the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 61.4 / 30.1 KB |
 | the influence diagnostics of lm and glm (from `/tests`) | 54.4 KB |
 | `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 59.5 / 10.7 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 33.2 KB |
 | `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 650.0 KB |
-| everything in `/emmeans` | 178.6 KB |
+| everything in the main entry point (`dist/rstats.js`) | 650.3 KB |
+| everything in `/emmeans` | 178.9 KB |
 
 (`npm run size` measures these.)
 

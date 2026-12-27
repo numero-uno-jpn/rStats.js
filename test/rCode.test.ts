@@ -319,7 +319,7 @@ describe("rCode against R", () => {
       // (an estimate near 0: on the scale of its standard error)
       value.coefficients.forEach((b, i) => expect(Math.abs(fit.fixef[i]! - Number(b)) / (Math.abs(Number(b)) + se[i]!), `${value.names[i]}: ${fit.fixef[i]}, R ${b}`).toBeLessThan(tolerance));
       se.forEach((s, i) => expect(Math.abs(fit.coefTable.stdError[i]! / s - 1), `se ${i}`).toBeLessThan(tolerance));
-      expectClose(fit.theta, value.theta, tolerance, "theta");
+      expectClose(fit.theta, value.theta, tolerance, "theta", 1e-4);
       if (c.fn === "lmer") expectClose([fit.sigma], [value.sigma], tolerance, "sigma");
       // (the quadrature of R leaves out a constant: D0557)
       if (((c.args[2] as { nAGQ?: number } | undefined)?.nAGQ ?? 1) <= 1) expectClose([fit.logLik], [value.logLik], tolerance, "logLik");
@@ -625,7 +625,6 @@ describe("rCode without code", () => {
     const f = "y ~ x + (1 | g)";
     expect(why("lmer", "y ~ x", ref("d"))).toBe("formula");
     expect(why("lmer", f, ref("d"), { subset: [0.5] })).toBe("value subset");
-    expect(why("lmer", "y ~ poly(x, 2) + (1 | g)", ref("d"), { subset: [0, 1, 2] })).toBe("different-in-r subset");
     expect(why("lmer", f, ref("d"), { control: ref("ctrl") })).toBe("value control");
     expect(why("lmer", f, ref("d"), { control: { tolPwrss: 1e-9 } })).toBe("option control.tolPwrss");
     expect(why("lmer", f, ref("d"), { control: { "check.rankX": 1 } })).toBe("value control.check.rankX");

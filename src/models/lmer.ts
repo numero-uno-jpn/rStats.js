@@ -74,6 +74,7 @@ import type { LevelsOption } from "../internal/levels.js";
 import { formulaMissing } from "./naFail.js";
 import { parseFormula } from "./formula.js";
 import { withSubset, type MixedSubset } from "./mixedSubset.js";
+import { snapshotOf } from "./wholeData.js";
 import { controlSettings, type MixedControl } from "./mixedControl.js";
 import { rowValues } from "./glmerStructure.js";
 import { LARGEST, criterionOf, fromNormalised, growthOfCriterion, isEndless, lowerMinimum, normalised, toNormalised } from "./mixedGlobal.js";
@@ -141,7 +142,8 @@ export interface LmerOptions extends NaActionOptions {
   offset?: readonly (number | null)[] | Float64Array | string;
   /**
    * The rows of `data` to use, as lme4's `subset`: one boolean per row, or 0-based row indices (see {@link MixedSubset}).
-   * The fit is that of the data restricted to those rows; its `rows`, `naAction` and per-row outputs are relative to
+   * The fit is that of the data restricted to those rows, with the bases of `poly()`, `ns()`,
+   * `bs()` and `scale()` from all the rows, as in R; its `rows`, `naAction` and per-row outputs are relative to
    * the restricted data.
    */
   subset?: MixedSubset;
@@ -475,7 +477,8 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  * of `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and
  * `a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm}; aliased columns are dropped (with a
  * message). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`
- * lists those used; see `naAction`), and `subset` restricts the data first. Prior `weights` make the residual variance
+ * lists those used; see `naAction`), and `subset` restricts the data (after `poly()`, `ns()`, `bs()` and
+ * `scale()`, whose bases are those of all the rows, as in R). Prior `weights` make the residual variance
  * of row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a
  * row of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its
  * checks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`
@@ -1079,7 +1082,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     messages,
     warnings,
   };
-  const snapshot: DataFrame = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.slice()]));
+  const snapshot = snapshotOf(data);
   attachState<LmerInternals>(result, INTERNALS, {
     structure: s,
     beta0,

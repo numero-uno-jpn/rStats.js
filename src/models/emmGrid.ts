@@ -7,6 +7,7 @@
 // (ref_grid, emmeans; R. V. Lenth, emmeans: Estimated Marginal Means, aka Least-Squares Means).
 
 // generated: na-normalize.mjs (import)
+import { subsetOf } from "./wholeData.js";
 import { nameSource } from "./formulaExpr.js";
 import { naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
@@ -689,7 +690,7 @@ function modelTerms(rhs: FormulaNode, data: DataFrame): string[] {
 function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: boolean): EmmModel {
   const internals = generalised ? glmerInternals(fit as GlmerResult) : lmerInternals(fit as LmerResult);
   const s = internals.structure;
-  const data = dataAtRows(internals.snapshot, s.rows);
+  const data = subsetOf(dataAtRows(internals.snapshot, s.rows), internals.snapshot);
   const { rhs, responseExpr } = parsedRhs(fit.formula, true);
   const p = fit.fixefNames.length;
   // the covariance as σ² × C (lmer) or 1 × vcov (glmer)

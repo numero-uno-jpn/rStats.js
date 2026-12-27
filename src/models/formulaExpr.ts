@@ -258,6 +258,8 @@ export interface EvalContext {
   state: FormulaState;
   /** Whether `state` comes from a fit (prediction: reuse, and new factor levels are an error) */
   predicting: boolean;
+  /** Whether `state` has what scale(), poly(), ns() and bs() learned from all the rows, for a subset of them */
+  subset?: boolean;
   warnings: string[];
   /**
    * Levels given for columns (the `levels` option of the survival formulas, 1.46.0): such a column is a factor with
@@ -624,6 +626,12 @@ function evalFactor(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
   return { k: "fac", levels, codes };
 }
 
+/** Whether an expression has a call whose values depend on all the rows: scale(), poly(), ns() or bs() */
+export function hasBasis(e: Expr): boolean {
+  if (e.t === "call") return ["scale", "poly", "ns", "bs"].includes(e.fn) || e.args.some((a) => hasBasis(a.value));
+  return ("arg" in e && hasBasis(e.arg)) || ("l" in e && (hasBasis(e.l) || hasBasis(e.r)));
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // scale()
 
@@ -638,7 +646,7 @@ function evalScale(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCont
   let scale: number | null;
   let origin = 0;
   let offset = 0;
-  if (prior?.kind === "scale" && ctx.predicting) {
+  if (prior?.kind === "scale" && (ctx.predicting || ctx.subset)) {
     ({ center, scale } = prior);
     origin = prior.origin ?? 0;
     offset = prior.offset ?? center ?? 0;
@@ -749,7 +757,7 @@ function evalPoly(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalConte
   // (poly(x, z, 2): the unnamed 2 is no variable; it was taken as one of length 1, and the other rows dropped)
   if (xs.some((x) => x.length !== xs[0]!.length)) throw new RangeError("poly(): the variables' lengths differ (with several variables, give the degree by name: degree = 2)");
   const prior = ctx.state[label];
-  const predicting = prior?.kind === "poly" && ctx.predicting;
+  const predicting = prior?.kind === "poly" && (ctx.predicting || ctx.subset === true);
   if (!predicting && xs.some((x) => x.some((t) => Number.isNaN(t)))) throw new RangeError("missing values are not allowed in 'poly'");
   const bases: number[][][] = [];
   const coefs: PolyCoefs[] = [];
@@ -938,7 +946,7 @@ function evalSpline(e: Extract<Expr, { t: "call" }>, label: string, ctx: EvalCon
   const x = asNumbers(evalExpr(named.x, ctx), `${kind}()`);
   const prior = ctx.state[label];
   let s: { knots: number[]; boundary: [number, number]; degree: number; intercept: boolean; origin?: number; relKnots?: number[]; relBoundary?: [number, number] };
-  if ((prior?.kind === "ns" || prior?.kind === "bs") && ctx.predicting) s = prior;
+  if ((prior?.kind === "ns" || prior?.kind === "bs") && (ctx.predicting || ctx.subset)) s = prior;
   else {
     const degree = kind === "ns" ? 3 : (numberArg(named.degree, ctx, "bs()'s degree")?.[0] ?? 3);
     if (!(degree >= 1) || !Number.isInteger(degree)) throw new RangeError("'degree' must be integer >= 1");

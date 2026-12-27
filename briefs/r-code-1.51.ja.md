@@ -159,11 +159,12 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
   `tolPwrss = 1e-12`。利用者の `control` のうち `check.*` は書き、最適化の設定 (rStats.js では何も変えない) は書かない。
 - **`glmer` の一致**: 多くは 5 桁以上、標準誤差は 3 桁のこともある。変量の傾きがあると、R は条件を足しても尤度の低い局所解に止まることがある
   (`lmer` でもまれに)。出して `notes` で知らせる。2026-12-27 にユーザーが決めた。
-- **出さないもの**: プロファイル尤度の区間 (`confintLmer`・`confintGlmer` の既定。R は補間、D1590)、`Gamma` などの `nAGQ > 1` (D0558)、恒等リンクの gaussian の `glmer`、
-  `subset` と `poly()`・`ns()`・`bs()`・`scale()` (R は全行で基底を作る)、`newoffset`、`seFit` と変量項の式 (D1578)・`randomOnly` (D1580)、
+- **出さないもの**: プロファイル尤度の区間 (`confintLmer`・`confintGlmer` の既定。R は補間、D1590)、`Gamma` などの `nAGQ > 1` (D0558)、恒等リンクの gaussian の `glmer`、`newoffset`、
+  `seFit` と変量項の式 (D1578)・`randomOnly` (D1580)、
   `randomOnly` と `~0` (D1092)、`joint: false` と `rhs` の配列 (D1094)。
 - **`notes` で知らせるもの**: 重みつきの Kenward-Roger (D1570)、群が複数のときの `seFit` と、引数の `offset` と `newdata` (D0565)、入れ子でない比較 (D0472)、
   `lsMeans` の因子と offset、`lmerStep` の対比 (初期値以外で R の自由度だけが少しずれる)、`subset` のある当てはめの `randomOnly`・`reForm` (R が止まる)。
+- 照合で見つかった rStats.js の側の違い: `subset` と `poly()`・`ns()`・`bs()`・`scale()` で、R は全行から基底を作る。1.51.0 で R に合わせた (experiments/subset-basis)。
 - ブートストラップの区間は、同じ `seed` なら R と同じ乱数なので値も合う。
 - 照合の許容差: `lmer` は 1e-6、`glmer` は 1e-4 (0 に近い係数は標準誤差を基準)。乱数で組み合わせた約 2,200 例でも R で流した。
 - 範囲の外: `bootMer`・`simulate` 系、`kenwardRoger`、`clmm`、`coxme`。

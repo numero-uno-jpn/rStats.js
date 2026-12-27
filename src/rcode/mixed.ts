@@ -83,10 +83,6 @@ function fitArguments(formula: unknown, data: unknown, options: Options, general
   const columns = [weights, offset].filter((v): v is string => typeof v === "string");
   const frame = modelFrameCode(formula, data, { levels, columns, factorResponse, bars: true }, draft);
   if (frame === undefined) return undefined;
-  // (the basis of these comes from the values of all the rows)
-  if (subset !== undefined && typeof formula === "string" && /\b(poly|ns|bs|scale)\s*\(/.test(formula)) {
-    return draft.refuse("different-in-r", "R computes poly(), ns(), bs() and scale() from all the rows, before the subset; rStats.js from the rows of the subset. Leave out the rows in the data instead.", { option: "subset" });
-  }
   if (weights !== undefined) {
     draft.note("different-in-r", "rows of weight 0 count as observations in R; rStats.js leaves them out.", { option: "weights", difference: generalised ? "D1643" : "D1567" });
   }
@@ -152,7 +148,7 @@ export const glmerCode: RCodeFunction = {
     }
     if (start !== undefined && !isRef(start) && (!isObject(start) || isVector(start))) return draft.refuse("value", "'start' must be an object with theta or fixef", { option: "start" });
     const starts = isObject(start) ? Object.entries(start).filter(([, v]) => v !== undefined).map(([key, v]) => rArg(key, rVector(v))) : [];
-    draft.note("different-in-r", "R's optimiser stops a little short of the optimum, also with the control of this code: most values agree to 5 digits or more, some standard errors to 3, those near 0 to fewer. With random slopes it can stop at a local maximum of lower likelihood.", { difference: "D0555" });
+    draft.note("different-in-r", "R's optimiser stops a little short of the optimum, also with the control of this code: most values agree to 5 digits or more, some standard errors to 3, those near 0 to fewer. Where R warns about its Hessian or its convergence (Gamma above all) its standard errors can be far off. With random slopes it can stop at a local maximum of lower likelihood.", { difference: "D0555" });
     const args = fitArguments(formula, data, options, true, name === undefined || name === "binomial", [
       rArg("family", family),
       nAGQ === undefined ? "" : rArg("nAGQ", rScalar(nAGQ)),
