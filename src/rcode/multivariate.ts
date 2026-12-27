@@ -220,6 +220,20 @@ const kmeans: Entry = onTable({
 const ca = { packages: ["ca"], setup: ["library(ca)"] };
 const RANDOM_STYLES = new Set(["kmeans", "bclust"]);
 
+/** The options of classIntervals that belong to one style: rStats.js leaves them out for the others, R stops */
+const OF_STYLE: Readonly<Record<string, readonly string[]>> = {
+  sdM: ["sd"], type: ["quantile"], thr: ["headtails"], iqrMult: ["box"], method: ["hclust"], algorithm: ["kmeans"], iterMax: ["kmeans"], nstart: ["kmeans"], rtimes: ["kmeans", "bclust"], iterBase: ["bclust"], baseCenters: ["bclust"], hclustMethod: ["bclust"],
+  level: ["dpih"], scalest: ["dpih"], gridsize: ["dpih"], rangeX: ["dpih"], truncate: ["dpih"], fixedBreaks: ["fixed"],
+};
+const ofStyle = (entry: Entry): Entry => ({
+  ...entry,
+  write([x, n, given], draft) {
+    if (!isObject(given) || isRef(given) || isRef(given.style)) return entry.write([x, n, given], draft);
+    const { style = "quantile" } = given;
+    return entry.write([x, n, Object.fromEntries(Object.entries(given).filter(([k]) => OF_STYLE[k]?.includes(style as string) ?? true))], draft);
+  },
+});
+
 export const MULTIVARIATE: Record<string, Entry> = {
   dist: onTable({
     r: "dist", args: ["table"],
@@ -253,7 +267,7 @@ export const MULTIVARIATE: Record<string, Entry> = {
       return true;
     },
   }),
-  classIntervals: simple({
+  classIntervals: ofStyle(simple({
     r: "classInt::classIntervals", args: ["vector", { kind: "number", name: "n", optional: true }], optionsAt: () => 2, nullable: ["dataPrecision"],
     options: {
       style: oneOf("style", "fixed", "sd", "equal", "pretty", "quantile", "kmeans", "hclust", "bclust", "fisher", "jenks", "dpih", "headtails", "maximum", "box"), intervalClosure: oneOf("intervalClosure", "left", "right"), dataPrecision: num("dataPrecision"),
@@ -269,7 +283,7 @@ export const MULTIVARIATE: Record<string, Entry> = {
       if (style === "fixed" && n === undefined) draft.note("different-in-r", "R drops the breaks given where the default number of classes reaches the number of distinct values.", { option: "style", difference: "D1636" });
       return true;
     },
-  }),
+  })),
   cmdscale: dissimilarity("cmdscale", { k: num("k"), add: flag("add"), xRet: flag("x.ret") }, { always: ["list. = TRUE", "eig = TRUE"], notes: [signs] }),
   isoMDS: dissimilarity("MASS::isoMDS", { y: { kind: "matrix", name: "y" }, k: num("k"), maxit: num("maxit"), tol: num("tol"), p: num("p") }, {
     always: ["trace = FALSE"], notes: [{ message: "without 'y' the start is that of cmdscale, whose signs can be the opposite ones in R; on data of rounded or tied distances the iterations can part.", difference: "D1535" }],

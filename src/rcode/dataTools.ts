@@ -197,6 +197,10 @@ const QUIET = ["plot = FALSE"];
 /** The keys of merge that are strings: R sorts them by its locale */
 const SORTED = "where the keys hold strings, R sorts the rows by its locale, rStats.js by code point: the order of the rows can differ.";
 
+/** A matrix has its groups in its rows: R takes `sizes` first and reads it as single values */
+const sizesOfVector: NonNullable<SimpleSpec["check"]> = ([data], { sizes }, draft) =>
+  (sizes !== undefined && isVector(data) && isVector(data[0]) ? draft.refuse("option", "'sizes' belongs to groups given as one value each: the rows of a matrix are its groups", { option: "sizes" }) : true);
+
 export const DATA_TOOLS: Record<string, Entry> = {
   addmargins: addmarginsCode,
   aggregate: aggregateCode,
@@ -283,8 +287,8 @@ export const DATA_TOOLS: Record<string, Entry> = {
   fromRows: none(2, ["columns"], "an array of records is a structure of JavaScript: a data frame of R has its columns already."),
   toRows: { ...none(1, [], "an array of records is a structure of JavaScript: a data frame of R has its rows already."), data: [0] },
 
-  cusum: base("qcc::cusum", ["table"], { ...CHART, headStart: num("head.start"), decisionInterval: num("decision.interval"), seShift: num("se.shift") }, { always: QUIET }),
-  ewma: base("qcc::ewma", ["table"], { ...CHART, lambda: num("lambda"), nsigmas: num("nsigmas") }, { always: QUIET }),
+  cusum: base("qcc::cusum", ["table"], { ...CHART, headStart: num("head.start"), decisionInterval: num("decision.interval"), seShift: num("se.shift") }, { always: QUIET, check: sizesOfVector }),
+  ewma: base("qcc::ewma", ["table"], { ...CHART, lambda: num("lambda"), nsigmas: num("nsigmas") }, { always: QUIET, check: sizesOfVector }),
   qcc: base("qcc::qcc", ["table"], {
     type: oneOf("type", "xbar", "R", "S", "xbar.one", "p", "np", "c", "u", "g"), ...CHART, limits: kinds("sample", "limits"), labels: kinds("vector", "labels"), newlabels: kinds("vector", "newlabels"),
     nsigmas: num("nsigmas"), confidenceLevel: num("confidence.level"),
@@ -292,14 +296,15 @@ export const DATA_TOOLS: Record<string, Entry> = {
     k: { refused: "qcc() of R does not use k.", code: "different-in-r", difference: "D1182" },
   }, {
     always: QUIET,
-    check(_args, { type, newdata }, draft) {
+    check(_args, { type, newdata, confidenceLevel }, draft) {
+      if (type === "p" && confidenceLevel !== undefined) return draft.refuse("different-in-r", "qcc() of R stops for the limits of a p chart by a confidence level.", { option: "confidenceLevel" });
       if (type === "np" && newdata !== undefined) draft.note("different-in-r", "for new groups of another size R keeps the center of the first ones.", { option: "newdata", difference: "D1679" });
       return true;
     },
   }),
   qccGroups: base("qcc::qcc.groups", ["sample", "vector"]),
   qccOverdispersionTest: base("qcc::qcc.overdispersion.test", ["sample"], { size: kinds("numbers", "size"), type: oneOf("type", "binomial", "poisson") }, { notes: [{ message: "R rounds the p-value to 5 significant digits.", difference: "D0778" }] }),
-  ocCurves: base("qcc::oc.curves", ["fit"], { n: kinds("sample", "n"), c: kinds("sample", "c"), nsigmas: num("nsigmas") }, { data: [0] }),
+  ocCurves: base("qcc::oc.curves", ["fit"], { n: kinds("sample", "n"), c: kinds("sample", "c"), nsigmas: num("nsigmas") }, { data: [0], check: (_args, { c, n, nsigmas }, draft) => { if (c !== undefined || n !== undefined || nsigmas !== undefined) draft.note("different-in-r", "R takes these settings for the charts of measurements only, and stops for the others."); return true; } }),
   processCapability: base("qcc::process.capability", ["fit", kinds("sample", "spec.limits")], {
     target: num("target"), stdDev: num("std.dev"), nsigmas: num("nsigmas"), confidenceLevel: num("confidence.level"),
   }, { always: ["print = FALSE"], data: [0], notes: [{ message: "the interval of Cpm differs: R leaves out a square in its degrees of freedom.", difference: "D1678" }] }),
@@ -318,6 +323,7 @@ export const DATA_TOOLS: Record<string, Entry> = {
       };
       if (options === undefined) return undefined;
       const { type, center, cov, predLimits, newdata, confidenceLevel } = options;
+      if (type === "T2.single" && isVector(data) && isVector(data[0]) && isVector(data[0][0])) return draft.refuse("form", "R takes one matrix for the type \"T2.single\", not a list of them");
       const args = [
         ["", data, matrices(data, "data")],
         ["type", type, type === undefined ? "" : kindCode(type, ["T2", "T2.single"], "type", draft, "type")],

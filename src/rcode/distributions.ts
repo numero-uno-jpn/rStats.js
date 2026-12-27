@@ -67,6 +67,7 @@ const arcsine = (kind: "d" | "p" | "q"): Entry => {
     write([x, given], draft) {
       const { a = 0, b = 1, ...rest } = (given ?? {}) as Record<string, unknown>;
       for (const [option, v] of Object.entries({ a, b })) if (typeof v !== "number" && !isRef(v)) return draft.refuse("value", `'${option}' must be a number`, { option });
+      if (a === b) return draft.refuse("value", "'a' must be below 'b'", { option: "a" });
       const call = written.write([kind === "q" || (a === 0 && b === 1) ? x : 0, rest], draft);
       if (call === undefined || (a === 0 && b === 1)) return call;
       const [from, to] = [rScalar(a), rScalar(b)];
@@ -217,6 +218,7 @@ export const DISTRIBUTIONS: Record<string, Entry> = {
     logP: { refused: "R's psmirnov with log.p = TRUE gives a simulated approximation.", code: "different-in-r", difference: "D0898" },
   }, check(args, options, draft) {
     if (options.exact === false && options.lowerTail === false) return draft.refuse("different-in-r", "R's upper tail of the limiting distribution is 0 far from the centre.", { option: "exact", difference: "D1003" }) !== undefined;
+    if (options.exact === false) draft.note("different-in-r", "R sums the limiting distribution to about 6 digits.", { option: "exact", difference: "D1002" });
     return smirnovNotes(args, options, draft);
   } }),
   qsmirnov: simple({ r: "qsmirnov", args: ["numbers", { kind: "sample", name: "sizes" }], options: { ...SMIRNOV, ...SIMULATED }, check: smirnovNotes, notes: [{ message: "at p = 0 and p = 1 R can give -1 and Inf, rStats.js the ends of the support.", difference: "D0897" }] }),

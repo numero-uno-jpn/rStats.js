@@ -62,6 +62,7 @@ const survreg: Entry = {
     const [time, event, x] = args;
     const kind = type === undefined ? "right" : type;
     if (!["right", "left", "interval", "interval2"].includes(kind as string)) return draft.refuse("value", "unknown 'type'", { option: "type" });
+    if (time2 !== undefined && (kind === "right" || kind === "left")) return draft.refuse("option", "'time2' belongs to the types \"interval\" and \"interval2\"", { option: "time2" });
     const matrix = x === undefined ? { terms: "1", columns: [] } : covariates(x, draft);
     const more = matrix?.columns.map(([name, c]): [string, string | undefined] => [name, c]) ?? [];
     const terms = [matrix?.terms ?? ""];
@@ -142,9 +143,10 @@ const concordance: Entry = {
     survivalPackage(draft);
     const reverse = written({ reverse: flag("reverse") }, options, draft);
     if (ofModel) {
+      if (options.reverse !== undefined) return draft.refuse("option", "R takes no 'reverse' for a fit", { option: "reverse" });
       const other = weights !== undefined ? "weights" : strata !== undefined ? "strata" : undefined;
       if (other !== undefined) return draft.refuse("option", `R takes the ${other} from the fit`, { option: other });
-      return callOf("concordance", [kindCode(args[0], "fit", "fit", draft), ...reverse]);
+      return callOf("concordance", [kindCode(args[0], "fit", "fit", draft)]);
     }
     const [time, status, x] = args;
     const data = arrays(time, status, undefined, undefined, [["x", sampleCode(x, "x", draft)], ...(strata === undefined ? [] : [["stratum", labels(strata, "strata", draft)] as const])], draft);

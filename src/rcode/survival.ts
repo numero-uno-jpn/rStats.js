@@ -278,6 +278,7 @@ const cumincCode: Entry = {
     const { group, strata, cencode, levels } = options;
     const order = isObject(levels) ? levels : {};
     if (levels !== undefined && order.status !== undefined) draft.note("level-order", "R gives the curves of the causes in its own order.", { option: "levels" });
+    if (strata !== undefined) draft.note("different-in-r", "for a test that cannot be computed R gives a statistic of -1, rStats.js NaN.", { option: "strata" });
     draft.packages.add("cmprsk");
     const groups = group === undefined ? "" : groupCode(group, order.group === undefined ? undefined : { group: order.group }, draft, "group");
     const stratum = strata === undefined ? "" : labelsCode(strata, "strata", draft);

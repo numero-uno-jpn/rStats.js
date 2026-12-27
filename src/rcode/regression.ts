@@ -277,10 +277,12 @@ const rlm = fit({
     k: num("k"), a: num("a"), b: num("b"), c: num("c"), k2: num("k2"),
   },
   own: keys("init", "maxit", "acc"), levels: false,
-  more({ init, method, maxit, acc, psi, wtMethod, weights }, draft) {
+  more({ init, method, maxit, acc, psi, wtMethod, weights, scaleEst }, draft) {
+    if (scaleEst !== undefined && scaleEst !== "MAD") draft.note("different-in-r", "where no row is weighted down R stops with the coefficients and leaves this scale short of its solution.", { option: "scaleEst", difference: "D1293" });
     if (method === "MM" || init === "lts") draft.note("different-in-r", "R starts from a search over random subsets (set.seed() first): it can start from another point.", { option: method === "MM" ? "method" : "init" });
     if (maxit !== undefined || acc !== undefined) draft.note("different-in-r", "the code has limits of its own, that take R to the solution.", { option: maxit !== undefined ? "maxit" : "acc" });
     if (weights !== undefined && wtMethod !== "case") draft.note("different-in-r", "R counts rows of weight 0 in the scale.", { option: "weights", difference: "D1647" });
+    if (weights !== undefined && wtMethod === "case") draft.note("different-in-r", "the weights w of the fit are multiplied by those given in R.", { option: "wtMethod" });
     void psi;
     const start = init === undefined ? "" : ((c) => c && rArg("init", c))(kindCode(init, typeof init === "string" ? ["ls", "lts"] : "sample", "init", draft, "init"));
     return [start, "acc = 1e-12", "maxit = 1000"];
@@ -473,6 +475,7 @@ const geeglm: Entry = {
     draft.setup.push("library(geepack)");
     if (options["scale.value"] !== undefined) draft.note("different-in-r", "'scale.value' has no effect without 'scale.fix': the code leaves it out.", { option: "scale.value", difference: "D1263" });
     draft.note("different-in-r", "geepack takes the rows of one 'id' that follow each other as a cluster: sort the data by it. It stops where a variable has missing values.", { option: "id", difference: "D1266" });
+    if (options.zcor !== undefined && options.corstr !== "userdefined" && options.corstr !== "fixed") return draft.refuse("option", "'zcor' belongs to the structures \"userdefined\" and \"fixed\"", { option: "zcor" });
     const control = written({ epsilon: num("epsilon"), maxit: num("maxit") }, { epsilon: epsilon ?? 1e-12, maxit: maxit ?? 100 }, draft);
     return callOf("geeglm", [
       frame.formula, fam.text === undefined ? "" : rArg("family", fam.text), rArg("data", frameData), rows("weights", weights), rows("offset", offset), rArg("id", labels ? rCall("factor", [rName(clusters!)]) : typeof id === "string" ? rName(id) : groupCode(id, undefined, draft, "id") ?? ""), rows("waves", waves),
@@ -748,6 +751,10 @@ export const REGRESSION: Record<string, Entry> = {
   glmnetPredict: simple({
     r: "predict", args: ["fit", { kind: "matrix", name: "newx" }], data: [0, 1], optionsAt: () => 2, packages: ["glmnet"], setup: ["library(glmnet)"],
     options: { s: { kind: "numbers", name: "s" }, type: type("link", "response", "class", "nonzero"), offset: { kind: "table", name: "newoffset" } },
+    check(_args, { offset }, draft) {
+      if (offset !== undefined) draft.note("different-in-r", "for a fit without an offset R leaves the new one out, rStats.js adds it.", { option: "offset", difference: "D1271" });
+      return true;
+    },
   }),
   btm,
   btAbilities: ofFit("BradleyTerry2::BTabilities", "BradleyTerry2"),

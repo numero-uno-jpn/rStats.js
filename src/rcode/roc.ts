@@ -116,7 +116,13 @@ const PAIR: Options = {
 };
 const nullable = ["sigLevel", "power"];
 const one = simple({ r: "pROC::power.roc.test", args: [], options: POWER, nullable, notes: [{ message: "pROC solves for the area with uniroot's default tolerance: it agrees to about 4 digits.", difference: "D0890" }] });
-const oneCurve = simple({ r: "pROC::power.roc.test", args: ["fit"], options: POWER, nullable });
+const oneCurve = simple({
+  r: "pROC::power.roc.test", args: ["fit"], options: POWER, nullable,
+  check(_args, { ncases, ncontrols }, draft) {
+    const own = ncases !== undefined ? "ncases" : ncontrols !== undefined ? "ncontrols" : undefined;
+    return own === undefined ? true : draft.refuse("option", "R takes the numbers of cases and controls from the curve: give its area as 'auc' instead", { option: own });
+  },
+});
 const twoCurves = simple({
   r: "pROC::power.roc.test", args: ["fit", "fit"], options: PAIR, nullable,
   check(_args, options, draft) {

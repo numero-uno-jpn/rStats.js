@@ -169,14 +169,23 @@ export const POWER: Record<string, Entry> = {
     if (nfractional !== true) draft.note("different-in-r", ROUNDED, { option: "nfractional", difference: "D1314" });
     return true;
   }),
-  epiSsninfb: epi("ssninfb", ["treat", "control", "delta"], { type: NOT_USED, sidedTest: NOT_USED }),
-  epiSsninfc: epi("ssninfc", ["treat", "control", "sigma", "delta"], { type: NOT_USED, sidedTest: NOT_USED }),
-  epiSssupb: epi("sssupb", ["treat", "control", "delta"], { type: NOT_USED, sidedTest: num("sided.test") }, (_args, { power: p, r }, draft) => {
+  epiSsninfb: epi("ssninfb", ["treat", "control", "delta"], { type: NOT_USED, sidedTest: NOT_USED }, (_args, { power: p, r, nfractional }, draft) => {
+    if (!isEqual(r) && nfractional !== true) draft.note("different-in-r", ROUNDED, { option: "r", difference: "D1314" });
+    if ((p ?? null) === null && !isEqual(r)) draft.note("different-in-r", "where the groups' sizes are rounded the powers differ in the third decimal.", { option: "r" });
+    return true;
+  }),
+  epiSsninfc: epi("ssninfc", ["treat", "control", "sigma", "delta"], { type: NOT_USED, sidedTest: NOT_USED }, (_args, { r, nfractional }, draft) => {
+    if (!isEqual(r) && nfractional !== true) draft.note("different-in-r", ROUNDED, { option: "r", difference: "D1314" });
+    return true;
+  }),
+  epiSssupb: epi("sssupb", ["treat", "control", "delta"], { type: NOT_USED, sidedTest: num("sided.test") }, (_args, { power: p, r, nfractional }, draft) => {
+    if (!isEqual(r) && nfractional !== true) draft.note("different-in-r", ROUNDED, { option: "r", difference: "D1314" });
     if ((p ?? null) === null && !isEqual(r)) return draft.refuse("different-in-r", "epiR's power with unequal groups follows another formula.", { option: "r", difference: "D0661" }) !== undefined;
     draft.note("different-in-r", "the power of epiR has the rejections in the other direction too: a little higher, much for a treatment worse than the margin.", { difference: "D1599" });
     return true;
   }, ONE_SIDED),
-  epiSssupc: epi("sssupc", ["treat", "control", "sigma", "delta"], { type: NOT_USED, sidedTest: num("sided.test") }, (args, _options, draft) => {
+  epiSssupc: epi("sssupc", ["treat", "control", "sigma", "delta"], { type: NOT_USED, sidedTest: num("sided.test") }, (args, { r, nfractional }, draft) => {
+    if (!isEqual(r) && nfractional !== true) draft.note("different-in-r", ROUNDED, { option: "r", difference: "D1314" });
     draft.note("different-in-r", "the power of epiR has the rejections in the other direction too: a little higher, much for a treatment worse than the margin.", { difference: "D1599" });
     return args.length > 0;
   }, ONE_SIDED),

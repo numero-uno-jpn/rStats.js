@@ -214,6 +214,7 @@ const spectrumOf = (which: "pgram" | "ar" | "both"): Entry => ({
     const { frequency, kernel, naAction, method, arMethod } = options;
     const ar = which === "ar" || (which === "both" && method === "ar");
     if (which === "both" && method !== undefined && method !== "ar" && method !== "pgram") return draft.refuse("value", "unknown 'method'", { option: "method" });
+    if (which === "ar" && isRef(x) && frequency !== undefined) return draft.refuse("option", "the frequency of an object of R is its own: ref(\"ts(x, frequency = 4)\")", { option: "frequency" });
     const own = ar ? SPEC_AR : PGRAM;
     const by = which === "ar" ? method : arMethod;
     return callOf(ar ? "spec.ar" : "spec.pgram", [
@@ -243,6 +244,7 @@ const correlation = (r: "acf" | "ccf" | "pacf", options: Record<string, Argument
       const own = optionsOf(args[two ? 2 : 1], draft);
       if (own === undefined) return undefined;
       if (own.type === "partial" && own.demean === false) return draft.refuse("different-in-r", "R's acf() takes the mean off for type \"partial\" in any case.", { option: "demean", difference: "D1232" });
+      if (two && own.demean === false) return draft.refuse("different-in-r", "ccf() of R takes the means off in any case.", { option: "demean" });
       if (own.ci !== undefined) draft.note("different-in-r", "R's acf() returns no band: 'ci' belongs to its plot.", { option: "ci", difference: "D1231" });
       return callOf(r, [
         ...(two ? args.slice(0, 2) : args.slice(0, 1)).map((x, i) => sampleCode(x, i === 0 ? "x" : "y", draft)),

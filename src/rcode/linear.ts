@@ -234,7 +234,8 @@ const singleTermsCode = (fn: "drop1" | "add1"): Entry => ({
     if (options === undefined) return undefined;
     draft.note("different-in-r", SEARCH_DATA);
     return callOf(fn, [
-      fitCode(fit, draft), scopeOption(options.scope, draft), numberOption(options, "scale", "scale", draft), choiceOption(options, "test", ["none", "Chisq", "LRT", "F"], draft),
+      fitCode(fit, draft), scopeOption(options.scope, draft), numberOption(options, "scale", "scale", draft), // (the same test under two names; R knows only one of them for a linear model)
+      choiceOption(options.test === "LRT" ? { test: "Chisq" } : options, "test", ["none", "Chisq", "F"], draft),
       numberOption(options, "k", "k", draft),
     ]);
   },

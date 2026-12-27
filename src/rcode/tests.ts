@@ -121,6 +121,8 @@ const toster: NonNullable<SimpleSpec["check"]> = (_args, { mu, glass, smdCi, eqb
 };
 
 const RATINGS: Argument = { kind: "matrix" };
+/** Whether an option is the choice `name`, whole or shortened */
+const chosen = (value: unknown, name: string): boolean => typeof value === "string" && value !== "" && name.startsWith(value);
 const htest = (r: string, args: SimpleSpec["args"], options?: SimpleSpec["options"], more: Partial<SimpleSpec> = {}): Entry => simple({ r, args, ...(options === undefined ? {} : { options }), ...more });
 
 /** Unequal numbers of observations per group; undefined where the labels are not known */
@@ -316,7 +318,7 @@ export const TESTS: Record<string, Entry> = {
   pearsonTest: htest("nortest::pearson.test", ["sample"], { nClasses: num("n.classes"), adjust: flag("adjust") }),
   pgrubbs: grubbs("pgrubbs"),
   qgrubbs: grubbs("qgrubbs"),
-  zTest: htest("BSDA::z.test", ["sample", { kind: "sample", name: "y", optional: true }], { sigmaX: num("sigma.x"), sigmaY: num("sigma.y"), mu: num("mu"), alternative: ALTERNATIVE, confLevel }),
+  zTest: htest("BSDA::z.test", ["sample", { kind: "sample", name: "y", optional: true }], { sigmaX: num("sigma.x"), sigmaY: num("sigma.y"), mu: num("mu"), alternative: ALTERNATIVE, confLevel }, { check: (_args, { alternative }, draft) => { if (alternative !== undefined && !chosen(alternative, "two.sided")) draft.note("different-in-r", "R gives NA for the limit that is infinite.", { option: "alternative" }); return true; } }),
   tamhaneT2Test: {
     arity: 3,
     options: { welch: "written", levels: "written" },
@@ -371,8 +373,24 @@ export const TESTS: Record<string, Entry> = {
   frdAllPairsConoverTest: blocked("frdAllPairsConoverTest", { pAdjustMethod: ADJUST }, true),
   frdManyOneNemenyiTest: blocked("frdManyOneNemenyiTest", { alternative: ALTERNATIVE }, true, (_options, draft) => draft.note("different-in-r", SIMULATED, { difference: "D0885" })),
   free1way,
-  free1waySummary: htest("summary", ["fit"], { test: oneOf("test", "Permutation", "Wald", "LRT", "Rao"), alternative: ALTERNATIVE }, { data: [0] }),
-  free1wayConfint: htest("confint", ["fit"], { test: oneOf("test", "Permutation", "Wald", "LRT", "Rao"), level: num("level"), what: oneOf("what", "shift", "PI", "AUC", "OVL") }, { data: [0] }),
+  free1waySummary: htest("summary", ["fit"], { test: oneOf("test", "Permutation", "Wald", "LRT", "Rao"), alternative: ALTERNATIVE }, {
+    data: [0],
+    check(_args, { test, alternative }, draft) {
+      if (alternative === undefined || chosen(alternative, "two.sided")) return true;
+      const why = "the p values of the coefficients are one-sided in R and two-sided in rStats.js";
+      if (test === undefined) return draft.refuse("different-in-r", `${why}.`, { option: "alternative" });
+      draft.note("different-in-r", `${why}; that of the test agrees.`, { option: "alternative" });
+      return true;
+    },
+  }),
+  free1wayConfint: htest("confint", ["fit"], { test: oneOf("test", "Permutation", "Wald", "LRT", "Rao"), level: num("level"), what: oneOf("what", "shift", "PI", "AUC", "OVL") }, {
+    data: [0],
+    check(_args, { test }, draft) {
+      if (test === undefined || chosen(test, "Permutation")) return draft.refuse("different-in-r", "the interval of the permutation test, the default, is another one in R: rStats.js inverts the test at every shift. Give another 'test', such as \"Wald\".", { option: "test", difference: "D0942" });
+      if (!chosen(test, "Wald")) draft.note("different-in-r", "R's search for these limits stops after about 5 digits.", { option: "test" });
+      return true;
+    },
+  }),
   mauchlyTest: mauchly,
 
   cronbachAlpha: htest("psych::alpha", [RATINGS]),

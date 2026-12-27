@@ -18,3 +18,18 @@ The singular values of `mjca(x, { subsetcat })` with the default `lambda` "adjus
 the 16-row table of test/fixtures/mjcaSubset.json, subset 1 3 4 6 8: R 0.0529188 and 0.0081674, rStats.js 0.0413460.
 The total inertia agrees (test/mjcaSubset.test.ts checks only that). The code marks it as unresolved
 (UNRESOLVED-mv-2); the list of differences has the indicator and Burt cases only (D1558, D1559).
+
+## Found by mixing the options of the cases (two rounds over every area, about 6,700 calls)
+
+5. `free1waySummary` with `alternative: "less"` or `"greater"`: the p-values of the coefficient table stay two-sided;
+   R's `summary()` of a free1way fit gives them one-sided (coefficients with z -0.103 and 0.659, "greater": R 0.541 and
+   0.255, rStats.js 0.918 and 0.510). The p-value of the test agrees. Not in the list.
+6. `epiSsninfb`, power for a total `n` with `r` other than 1: rStats.js reports 66 and 34 (n = 100, r = 2) and computes
+   the power with 68 and 34 (0.94481; R 0.94361, which is the formula with 66 and 34). Not in the list.
+7. `ccf` with `demean: false`: R's `ccf()` gives the same as with TRUE (it does not hand `demean` on); rStats.js leaves the
+   means in. Not in the list; the ccf entry could say so.
+8. `rlm` with `scaleEst: "Huber"` or `"proposal 2"` where every robust weight is 1: the coefficients do not change, so R
+   stops at once and its scale is not at the solution (R 1.434294, rStats.js 1.458383). D1293 covers the stopping rule but
+   not this case.
+9. `qcc` of type "p" with `confidence.level`: R (qcc 2.7) stops ("dims [product 2] do not match the length of object").
+   Not in the list.
