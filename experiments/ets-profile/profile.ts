@@ -71,7 +71,7 @@ export function profileFit(y0: readonly number[], spec: EtsSpec, set: Settings =
     }
     return n * Math.log(S) + 2 * L;
   };
-  const H = new Float64Array(k * k), g = new Float64Array(k), d = new Float64Array(k), w1 = new Float64Array(n), w2 = new Float64Array(n), D = new Float64Array(k);
+  const H = new Float64Array(k * k), g = new Float64Array(k), d = new Float64Array(k), w1 = new Float64Array(n), w2 = new Float64Array(n), D = new Float64Array(k), col = new Float64Array(n);
   /** H d = g by Cholesky after scaling the diagonal to 1; `ridge` where it is not positive definite. false: not solved */
   const solve = (ridge: number): boolean => {
     for (let i = 0; i < k; i++) { const v = H[i * k + i]!; if (!(v > 0) && ridge === 0) return false; D[i] = v > 0 ? 1 / Math.sqrt(v) : 1; }
@@ -90,14 +90,15 @@ export function profileFit(y0: readonly number[], spec: EtsSpec, set: Settings =
   const normal = (withH: boolean): void => {
     for (let i = 0; i < k; i++) {
       const wi = W[i]!; let s = 0; for (let t = 0; t < n; t++) s += wi[t]! * w1[t]!; g[i] = s;
-      if (withH) for (let j = 0; j <= i; j++) { const wj = W[j]!; let v = 0; for (let t = 0; t < n; t++) v += wi[t]! * wj[t]! * w2[t]!; H[i * k + j] = v; H[j * k + i] = v; }
+      if (withH) for (let t = 0; t < n; t++) col[t] = wi[t]! * w2[t]!;
+      if (withH) for (let j = 0; j <= i; j++) { const wj = W[j]!; let v = 0; for (let t = 0; t < n; t++) v += col[t]! * wj[t]!; H[i * k + j] = v; H[j * k + i] = v; }
     }
   };
   const solveAny = (): boolean => { for (const r of [0, 1e-10, 1e-6, 1e-2]) if (solve(r)) return true; return false; };
   const line = (x0: ArrayLike<number>): void => { for (let t = 0; t < n; t++) { let v = a[t]!; for (let j = 0; j < k; j++) v += W[j]![t]! * x0[j]!; mu[t] = v; } };
   const trialMu = new Float64Array(n);
   /** x: the best states at th; returns the objective */
-  const states = (th: readonly number[], warm: Float64Array | null, iterations: number, several = false): number => {
+  const states = (th: readonly number[], warm: readonly Float64Array[], iterations: number, several = false): number => {
     evals++;
     const e0 = new Float64Array(k); means(y, th, e0, a);
     for (let j = 0; j < k; j++) { e0.fill(0); e0[j] = 1; means(zero, th, e0, W[j]!); }
@@ -116,16 +117,18 @@ export function profileFit(y0: readonly number[], spec: EtsSpec, set: Settings =
     // several: Newton from each start, as with an outlier the states have several tops at the same smoothing parameters
     const starts: { z: Float64Array; v: number }[] = [];
     const consider = (z: Float64Array): void => { line(z); const v = lik(mu); if (v < Infinity) starts.push({ z: z.slice(), v }); };
-    if (warm) consider(warm);
+    for (const z of warm) consider(z);
     if (several || starts.length === 0) {
       if (ls(() => 1)) consider(x);
       if (ls((t) => 1 / Math.max(1e-6, y[t]! * y[t]!))) consider(x);
       // the states that fit the values before the outlier
-      if (wide && jump > 0 && ls((t) => (t < jump ? 1 : 1e-8) / Math.max(1e-6, y[t]! * y[t]!))) consider(x);
+      if (wide && jump > 0) for (const end of [jump, jump + 1]) if (ls((t) => (t < end ? 1 : 1e-8) / Math.max(1e-6, y[t]! * y[t]!))) consider(x); // and up to it
       if (several || starts.length === 0) for (const lev of wide ? [y.find((v) => v === v)!, middle, 1, 3, 0.05 * middle, 0.002 * middle] : [middle, 3]) { const z = new Float64Array(k); z[0] = lev; consider(z); }
     }
     if (starts.length === 0) return Infinity;
-    starts.sort((p, q) => p.v - q.v); starts.length = Math.min(starts.length, several ? 4 : 1);
+    // several: a few steps from each start, then on from the best three
+    if (several) for (const e of starts) { x.set(e.z); line(x); e.v = newtonFrom(e.v, 3); e.z.set(x); }
+    starts.sort((p, q) => p.v - q.v); starts.length = Math.min(starts.length, several ? (k <= 2 ? 99 : 3) : 1);
     let top = Infinity; const tx = new Float64Array(k);
     for (const e of starts) { x.set(e.z); line(x); const v = newtonFrom(e.v, iterations); if (v < top) { top = v; tx.set(x); } }
     x.set(tx); line(x);
@@ -181,11 +184,21 @@ export function profileFit(y0: readonly number[], spec: EtsSpec, set: Settings =
   const inside = (u: readonly number[]): boolean => { const [al, be, ga, ph] = theta(u); return stable(m, hasB, hasS, al!, be!, ga!, ph!, p1, p2); };
   const size = levels.map((l) => l.length), total = size.reduce((p, q) => p * q, 1), at = (i: number): number[] => { const r: number[] = []; for (const s of size) { r.push(i % s); i = Math.floor(i / s); } return r; };
   const value = new Float64Array(total).fill(Infinity), xs: (Float64Array | null)[] = new Array(total).fill(null);
-  let last: Float64Array | null = null;
-  for (let i = 0; i < total; i++) {
-    const u = at(i).map((q, j) => levels[j]![q]!); if (!inside(u)) continue;
-    const v = states(theta(u), last, wide ? 5 : 3, wide); if (!Number.isFinite(v)) continue;
-    value[i] = v; xs[i] = x.slice(); if (mult) last = xs[i]!;
+  // wide: the points of even index first, from several starts; the others from the states of those beside them
+  const even = (i: number): boolean => at(i).every((q, j) => names[j] === "phi" || q % 2 === 0);
+  for (const first of wide ? [true, false] : [false]) {
+    let last: Float64Array | null = null;
+    for (let i = 0; i < total; i++) {
+      if (wide && even(i) !== first) continue;
+      const c = at(i), u = c.map((q, j) => levels[j]![q]!); if (!inside(u)) continue;
+      const warm: Float64Array[] = last ? [last] : [];
+      if (wide && !first) for (const up of [0, 1]) {
+        let stride = 1, o = 0; c.forEach((q, j) => { const e = names[j] === "phi" || q % 2 === 0 ? q : Math.min(size[j]! - 1, q - 1 + 2 * up); o += e * stride; stride *= size[j]!; });
+        if (xs[o]) warm.push(xs[o]!);
+      }
+      const v = states(theta(u), warm, wide ? (k <= 2 ? 25 : 5) : 3, wide && first); if (!Number.isFinite(v)) continue;
+      value[i] = v; xs[i] = x.slice(); if (mult) last = xs[i]!;
+    }
   }
   fineLimit = true;
   const minima: number[] = [];
@@ -201,12 +214,12 @@ export function profileFit(y0: readonly number[], spec: EtsSpec, set: Settings =
     let u = at(i).map((q, j) => levels[j]![q]!), warm = xs[i]!, v = value[i]!, bu = u, bx = warm;
     const f = (z: number[]): number => {
       if (!inside(z)) return 1e10;
-      const r = states(theta(z), warm, 30); if (!Number.isFinite(r)) return 1e10;
+      const r = states(theta(z), [warm], 30); if (!Number.isFinite(r)) return 1e10;
       if (r < v) { v = r; bu = z.slice(); bx = x.slice(); } return r;
     };
     const m1 = new Float64Array(n);
     const gr = (z: number[]): number[] => {
-      states(theta(z), warm, 30); const x0 = x.slice(); warm = x0;
+      states(theta(z), [warm], 30); const x0 = x.slice(); warm = x0;
       return z.map((zi, j) => { const h = 1e-6, p = z.slice(), q = z.slice(); p[j] = zi + h; q[j] = zi - h; means(y, theta(p), x0, m1); const fp = lik(m1); means(y, theta(q), x0, m1); const d2 = (fp - lik(m1)) / (2 * h); return Number.isFinite(d2) ? d2 : 0; });
     };
     for (let round = 0; round < 3; round++) {

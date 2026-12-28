@@ -154,6 +154,8 @@ const KNOWN: KnownFuzz[] = [
   // (D0808's case of R's error far from unit scale, #397, and D0802's other damping, #379: forecast 9.1.0 fits #397,
   // whose Box-Cox transformation is constant, and chooses rStats.js's model for #379, 385, 387 and 518)
   { fn: "ets", when: (c) => betterOptimum(c), reason: "D0802: R's optimiser stops at a worse point (or does not reach the better model): rStats.js's chosen fit has the smaller information criterion" },
+  { fn: "ets", when: (c) => { const o = observed(c); return Math.max(...o) - Math.min(...o) < 1e-11 * Math.max(...o) && within(c, "loglik", 1e-6); },
+    reason: "D0808's kind: a series of 1e8 with a spread of 1e-5, a few digits above rounding: the log-likelihoods agree to 1e-6 and rounding decides beta (R 1.013e-4, rStats.js its lower bound 1e-4)" },
   // (D1241 NEW-ts-33, two models nearly tied: the case had a missing value, and from 1.48.0 the multiplicative
   // log-likelihood counts log|mu| at the missing times as R's, D1557, so that both choose the same model)
   { fn: "ets", when: (c) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states (its fits there can have infinite log-likelihoods)" },

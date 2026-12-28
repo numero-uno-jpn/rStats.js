@@ -7,6 +7,16 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- `ets` (and `holt`, `ses`, `hw`, `stlf`, `forecast` and others that use it), for additive or multiplicative errors with an additive or no trend and an additive or no season: another search. The initial states are solved for at given smoothing parameters (De Livera, Hyndman and Snyder 2010, section 3.1) and only the smoothing parameters are searched. On random series the fits take an eighth to a twentieth of the time on average, and end below the best known likelihood less often (by 0.001 or more in 2 of 408 new series, 19 before). Results change in the last digits on many series, and more where the search stopped short before. Models with a multiplicative season or trend are searched as before.
+
+### Fixed
+
+- `ets`: a series that a model fits exactly (1, 2, 1, 3 repeated, with `"AAA"`) gave the error "no model able to be fitted".
+
 ## 1.51.1 - 2026-12-28
 
 ### Changed

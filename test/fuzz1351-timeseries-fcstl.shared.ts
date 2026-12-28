@@ -118,15 +118,6 @@ export const KNOWN: KnownFuzz[] = [
   // (stlf's tiny series agree since its missing values are interpolated as R's: experiments/check1351-ts9-log.md)
   { fn: "forecast", when: tiny, reason: TINY },
   ...["stlf", "stlm"].map((fn) => ({ fn, when: (c: FuzzCase) => notWorse(c, js(c)?.loglik as number | undefined), reason: D0802 })),
-  {
-    fn: "stlf",
-    when: (c) => {
-      const m = String(js(c)?.method ?? ""); const r = String((c.r.value as { method?: string } | undefined)?.method ?? "");
-      const o = observed(c);
-      return Math.max(...o) - Math.min(...o) < 1e-3 && m !== r && m.replace(/ETS\([AM],/, "ETS(") === r.replace(/ETS\([AM],/, "ETS(");
-    },
-    reason: "D0808's kind (TINY): a series of 1e8 whose spread is below 1e-3 (the offset and 2^-20: 1e-5, about a thousand ulps of the level): the log-likelihoods of additive and multiplicative errors agree to 1e-4 and R's optimiser stops by its absolute rule, so the choice between A and M differs (R's M 135.17283 against rStats.js's M 135.17270 and A 135.17268; or rStats.js's M 778.583 above R's 778.455); experiments/check1351-ts9-log.md (UNRESOLVED-ts-9 was the missing value, fixed)",
-  },
   { fn: "forecast", when: (c) => notWorse(c, forecastLoglik(c)), reason: D0802 },
 ];
 
