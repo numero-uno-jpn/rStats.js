@@ -15,9 +15,9 @@ export interface SymmetricLeading {
 /** a: the matrix as rows (only the lower triangle is read); k: how many leading eigenvectors */
 export function symmetricLeading(a: readonly (readonly number[])[], k: number): SymmetricLeading {
   const n = a.length;
-  // full symmetric copy from the lower triangle, row-major
+  // a copy of the lower triangle, row-major
   const m = new Float64Array(n * n);
-  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { const v = a[i]![j]!; m[i * n + j] = v; m[j * n + i] = v; }
+  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) m[i * n + j] = a[i]![j]!;
   const diag = new Float64Array(n), off = new Float64Array(n); // off[i] couples i and i + 1
   const reflectors: { v: Float64Array; beta: number }[] = [];
   const p = new Float64Array(n), w = new Float64Array(n);
@@ -39,19 +39,21 @@ export function symmetricLeading(a: readonly (readonly number[])[], k: number): 
     off[c] = alpha * scale;
     if (beta === 0) continue;
     // trailing block B (rows and columns c+1..n-1): B <- H B H = B - v w' - w v', p = beta B v, w = p - (beta p'v / 2) v
-    let pv = 0;
+    // (the lower triangle alone, each entry read once for its two products)
+    p.fill(0, 0, len);
     for (let i = 0; i < len; i++) {
+      const row = (c + 1 + i) * n + c + 1, vi = v[i]!;
       let s = 0;
-      const row = (c + 1 + i) * n + c + 1;
-      for (let j = 0; j < len; j++) s += m[row + j]! * v[j]!;
-      p[i] = beta * s;
-      pv += p[i]! * v[i]!;
+      for (let j = 0; j < i; j++) { const e = m[row + j]!; s += e * v[j]!; p[j]! += e * vi; }
+      p[i]! += s + m[row + i]! * vi;
     }
+    let pv = 0;
+    for (let i = 0; i < len; i++) { p[i] = beta * p[i]!; pv += p[i]! * v[i]!; }
     const half = beta * pv / 2;
     for (let i = 0; i < len; i++) w[i] = p[i]! - half * v[i]!;
     for (let i = 0; i < len; i++) {
       const row = (c + 1 + i) * n + c + 1, vi = v[i]!, wi = w[i]!;
-      for (let j = 0; j < len; j++) m[row + j] = m[row + j]! - vi * w[j]! - wi * v[j]!;
+      for (let j = 0; j <= i; j++) m[row + j] = m[row + j]! - vi * w[j]! - wi * v[j]!;
     }
   }
   if (n >= 2) { diag[n - 2] = m[(n - 2) * n + n - 2]!; off[n - 2] = m[(n - 1) * n + n - 2]!; }

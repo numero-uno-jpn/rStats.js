@@ -344,7 +344,11 @@ function centredFit(x: readonly (readonly number[])[], w: readonly number[], x0:
  */
 const MAX_GROWTH = 100;
 
-const growth = (row: readonly number[]): number => row.reduce((a, v) => a + Math.abs(v), 0);
+const growth = (row: ArrayLike<number>): number => {
+  let sum = 0;
+  for (let i = 0; i < row.length; i++) sum += Math.abs(row[i]!);
+  return sum;
+};
 
 /**
  * The share a value with this sum of absolute weights has in the result: all up to MAX_GROWTH, none from twice that on,
@@ -639,9 +643,11 @@ function cellOf(v: readonly number[], x: number): { c: number; h: [number, numbe
 }
 
 /** The operator row of the interpolated surface at x */
-function interpolantRow({ v, ops }: Vertices, x: number): number[] {
-  const { c, h } = cellOf(v, x), A = ops[c]!, B = ops[c + 1]!;
-  return A.value.map((_, i) => h[0] * A.value[i]! + h[1] * A.slope[i]! + h[2] * B.value[i]! + h[3] * B.slope[i]!);
+function interpolantRow({ v, ops }: Vertices, x: number): Float64Array {
+  const { c, h: [h0, h1, h2, h3] } = cellOf(v, x), { value: av, slope: as } = ops[c]!, { value: bv, slope: bs } = ops[c + 1]!;
+  const row = new Float64Array(av.length);
+  for (let i = 0; i < row.length; i++) row[i] = h0 * av[i]! + h1 * as[i]! + h2 * bv[i]! + h3 * bs[i]!;
+  return row;
 }
 
 /**
@@ -673,11 +679,11 @@ const MAX_LOWER = 2;
  * jitter, or a group of points and a wide gap, it carries the noise of y to any size. Both fits are rows of weights that
  * do not depend on y or on a unit. (The weights of a value add up to 1, so up to the bound no local fit is needed.)
  */
-function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readonly (readonly number[])[]): "stable" | "uncertain" | "few" | "unstable" {
+function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readonly Float64Array[]): "stable" | "uncertain" | "few" | "unstable" {
   const { v, ops } = vertices;
   if (ops.some((o) => o.empty === true)) return "unstable";
   /** The size of the row beside that of the local fit, or 1 where it is within the bound */
-  const ratio = (x: number, row: readonly number[], bound: number): number => {
+  const ratio = (x: number, row: ArrayLike<number>, bound: number): number => {
     const size = growth(row);
     if (size <= bound) return 1;
     const local = localFit(m, [x], extra);
@@ -707,7 +713,7 @@ function judge(m: Model, extra: readonly number[], vertices: Vertices, L: readon
  * predictor a row is 0 outside its neighbourhood. With `sizes`, the sums of the absolute terms of the rows of L, tr(M) counts
  * as 0 where it is no more than the rounding of the rows
  */
-function deltas(L: readonly (readonly number[])[], w: readonly number[], order: readonly number[], sizes?: readonly number[]): [number, number] {
+function deltas(L: readonly Float64Array[], w: readonly number[], order: readonly number[], sizes?: readonly number[]): [number, number] {
   const rows = order.filter((i) => w[i]! > 0), n = rows.length, padded = 4 * Math.ceil(n / 4);
   // the rows of I - A (some of 0 at the end) and the ranges outside which they are 0
   const B = Array.from({ length: padded }, () => new Float64Array(n));
@@ -757,7 +763,7 @@ function deltas(L: readonly (readonly number[])[], w: readonly number[], order: 
 const ROW_ROUNDING = 64 * Number.EPSILON;
 
 /** The sums of the absolute terms of the rows of L, with the weights as in deltas() */
-const rowSizes = (L: readonly (readonly number[])[], w: readonly number[], vertices: Vertices | undefined, x: readonly number[]): number[] => L.map((row, i) => {
+const rowSizes = (L: readonly Float64Array[], w: readonly number[], vertices: Vertices | undefined, x: readonly number[]): number[] => L.map((row, i) => {
   const at = vertices && cellOf(vertices.v, x[i]!), A = at && vertices.ops[at.c]!, B = at && vertices.ops[at.c + 1]!;
   return row.reduce((s, l, j) => {
     const size = at === undefined ? Math.abs(l) : Math.abs(at.h[0] * A!.value[j]!) + Math.abs(at.h[1] * A!.slope[j]!) + Math.abs(at.h[2] * B!.value[j]!) + Math.abs(at.h[3] * B!.slope[j]!);
@@ -765,11 +771,43 @@ const rowSizes = (L: readonly (readonly number[])[], w: readonly number[], verti
   }, 0);
 });
 
+/** Below this share of n for one.delta the traces lose digits to cancellation: the entries of M are then summed */
+const LEAST_DELTA = 0.05;
+
+/**
+ * The traces of M = I - S and M M from those of the small matrices, in O(n m^2): S = G'H' + H G - G'W G = Z'K Z for the rows Z of G
+ * and of H' and K = [-W I; I 0], so that tr(S) = tr(K Z Z') and tr(S S) = tr((K Z Z')^2)
+ */
+function traceDeltas(G: readonly Float64Array[], W: readonly Float64Array[], x: readonly number[], v: readonly number[], unit: number): [number, number] | undefined {
+  const n = x.length, m = G.length;
+  if (4 * m > n) return undefined;
+  // GG = G G', GH = G H (H has four weights in a row)
+  const GG = G.map((g) => G.map((h) => { let s = 0; for (let j = 0; j < n; j++) s += g[j]! * h[j]!; return s; }));
+  const GH = G.map(() => new Float64Array(m));
+  x.forEach((xi, i) => {
+    const { c, h: [a0, a1, b0, b1] } = cellOf(v, xi), h = [a0, a1 / unit, b0, b1 / unit];
+    for (let r = 0; r < m; r++) for (let q = 0; q < 4; q++) GH[r]![2 * c + q]! += G[r]![i]! * h[q]!;
+  });
+  // K Z Z' with Z Z' = [GG GH; GH' W]
+  const right = (r: number, c: number): number => (r < m ? (c < m ? GG[r]![c]! : GH[r]![c - m]!) : c < m ? GH[c]![r - m]! : W[r - m]![c - m]!);
+  const T = Array.from({ length: 2 * m }, (_, r) => Float64Array.from({ length: 2 * m }, (_u, c) => {
+    if (r >= m) return right(r - m, c);
+    let s = right(r + m, c);
+    // (W is banded: the two vertices of a cell and those beside it)
+    for (let k = Math.max(0, r - 3); k < Math.min(m, r + 4); k++) s -= W[r]![k]! * right(k, c);
+    return s;
+  }));
+  let trace = 0, square = 0;
+  for (let r = 0; r < 2 * m; r++) { trace += T[r]![r]!; for (let c = 0; c < 2 * m; c++) square += T[r]![c]! * T[c]![r]!; }
+  const one = n - trace, two = n - 2 * trace + square;
+  return one > LEAST_DELTA * n && two > LEAST_DELTA * n ? [one, two] : undefined;
+}
+
 /**
  * The same without weights for the interpolated surface, in O(n^2 m), m = twice the vertices: L = H G, G the operator rows of the
  * values and slopes at the vertices and H the Hermite weights, and M = I - L - L' + G'(H'H)G
  */
-function interpolantDeltas(L: readonly (readonly number[])[], { v, ops }: Vertices, x: readonly number[]): [number, number] {
+function interpolantDeltas(L: readonly Float64Array[], { v, ops }: Vertices, x: readonly number[]): [number, number] {
   // (slopes per range of x, about: the squares of slopes and of widths of 1e160 are out of range)
   const unit = powerOfTwo(v[v.length - 1]! - v[0]!);
   const n = L.length, G = ops.flatMap((o) => [Float64Array.from(o.value), Float64Array.from(o.slope, (b) => b * unit)]);
@@ -778,6 +816,8 @@ function interpolantDeltas(L: readonly (readonly number[])[], { v, ops }: Vertic
     const { c, h: [a0, a1, b0, b1] } = cellOf(v, xi), h = [a0, a1 / unit, b0, b1 / unit];
     h.forEach((a, p) => h.forEach((b, q) => { W[2 * c + p]![2 * c + q]! += a * b; }));
   }
+  const short = traceDeltas(G, W, x, v, unit);
+  if (short !== undefined) return short;
   const WG = W.map((row) => G[0]!.map((_, j) => row.reduce((s, wv, r) => s + wv * G[r]![j]!, 0)));
   let one = 0, two = 0;
   const sums = new Float64Array(n);
@@ -958,13 +998,13 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   if (options.iterations !== undefined && !(Math.trunc(options.iterations) > 0)) throw new RangeError("as.integer(iterations) > 0L is not TRUE");
   const iterations = family === "symmetric" ? Math.trunc(options.iterations ?? 4) : 1;
   const cell = options.cell ?? 0.2;
-  interface Operator { L: number[][]; none: boolean[]; vertices?: Vertices }
+  interface Operator { L: Float64Array[]; none: boolean[]; vertices?: Vertices }
   // the operator of the fitted values for given robustness weights
   const operator = (robust: readonly number[]): Operator => {
     const extra = w.map((v, i) => v * robust[i]!);
     if (surface === "direct") {
       const rows = X.map((xi) => localFit(model, xi, extra));
-      return { L: rows.map((o) => o.value), none: rows.map((o) => o.empty === true) };
+      return { L: rows.map((o) => Float64Array.from(o.value)), none: rows.map((o) => o.empty === true) };
     }
     const v = kdVertices(X.map((r) => r[0]!).sort((a, b) => a - b), Math.floor(n * span * cell));
     const vertices: Vertices = { v, ops: v.map((vv) => vertexFit(model, vv, extra)) };
@@ -977,7 +1017,12 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   const fitAll = (first: Operator): { first: Operator; cur: Operator; fitted: number[]; robust: number[] } => {
     let robust = new Array<number>(n).fill(1);
     let cur = first;
-    const fittedBy = (op: Operator): number[] => op.L.map((row, k) => (op.none[k]! ? NaN : row.reduce((s, l, i) => s + l * Y[i]!, 0)));
+    const fittedBy = (op: Operator): number[] => op.L.map((row, k) => {
+      if (op.none[k]!) return NaN;
+      let sum = 0;
+      for (let i = 0; i < row.length; i++) sum += row[i]! * Y[i]!;
+      return sum;
+    });
     let fitted = fittedBy(cur);
     for (let it = 1; it < iterations; it++) {
       const r = Y.map((v, i) => v - fitted[i]!);
@@ -1036,7 +1081,7 @@ export function loess(xIn: string | readonly number[] | readonly (readonly numbe
   if (stats !== "none") {
     const { L, vertices } = first;
     enp = 0;
-    L.forEach((row, i) => { traceHat += row[i]!; for (const l of row) enp += l * l; });
+    L.forEach((row, i) => { traceHat += row[i]!; for (let j = 0; j < row.length; j++) enp += row[j]! * row[j]!; });
     const x1 = X.map((r) => r[0]!);
     if (vertices !== undefined && w.every((v) => v === w[0])) [oneDelta, twoDelta] = interpolantDeltas(L, vertices, x1);
     // (interpolantDeltas adds terms of about n: a small sum is rounding there, and none in a sum of squares)
@@ -1127,7 +1172,7 @@ export function predictLoess(fit: LoessResult, newdata: readonly number[] | read
   const rows = pts.map((pt) => {
     if (pt.some((v) => Number.isNaN(v))) return null;
     if ((vertices !== undefined || st.inRange === true) && (pt[0]! < lo || pt[0]! > hi)) return null;
-    if (vertices !== undefined) return interpolantRow(vertices, pt[0]!);
+    if (vertices !== undefined) return Array.from(interpolantRow(vertices, pt[0]!));
     const o = localFit(model, pt, extra);
     return o.empty === true ? null : o.value;
   });

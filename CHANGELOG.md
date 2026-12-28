@@ -27,6 +27,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `structTS` (and `naKalman`): without `init`, `fixed` and `optimControl`, the variances of a higher maximum of the likelihood are looked for from a grid of their ratios, and each standard deviation is moved in units of its own size. On 2,257 random series the log-likelihood was more than 0.01 below the highest one found on 9 (155 before). Takes 2 to 3 times as long (D1718).
 - `smoothRoc` with the logistic or Cauchy density: the location and scale of largest likelihood also beside one very far observation.
 - `omega`: the smallest of several minima of the minres fit, from starts with each uniqueness at its bound in turn, as `factanal` (D1719).
+- `loess`: about five times as fast on 1,000 or more points (the residual degrees of freedom from traces of small matrices); the results agree to 3e-14. `rq` and `cmdscale`: a fifth to a third less time, with the same results.
 
 ### Fixed
 

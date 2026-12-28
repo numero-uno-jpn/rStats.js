@@ -368,12 +368,27 @@ interface VertexDirection {
   leaving: number;
 }
 
+/** What the edges at one vertex share: the residuals, and which of them count as 0 */
+interface AtVertex { residual: Float64Array; isZero: Uint8Array }
+
+function atVertex(x: readonly number[][], y: readonly number[], beta: readonly number[]): AtVertex {
+  const n = x.length, p = beta.length, residual = new Float64Array(n), isZero = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const row = x[i]!;
+    let fitted = 0;
+    for (let j = 0; j < p; j++) fitted += row[j]! * beta[j]!;
+    residual[i] = y[i]! - fitted;
+    if (Math.abs(residual[i]!) <= 32 * Number.EPSILON * Math.max(1, Math.abs(y[i]!), Math.abs(fitted))) isZero[i] = 1;
+  }
+  return { residual, isZero };
+}
+
+/** The edge that leaves the vertex as the residual of basis[leaving] grows (sign 1) or falls (-1), if the loss goes down along it */
 function directionalEdge(
   x: readonly number[][],
-  y: readonly number[],
+  { residual, isZero }: AtVertex,
   weights: readonly number[],
   tau: number,
-  beta: readonly number[],
   basis: readonly number[],
   leaving: number,
   sign: number,
@@ -383,34 +398,30 @@ function directionalEdge(
   const unit = new Array<number>(p).fill(0);
   unit[leaving] = sign;
   const direction = solveLinear(matrix, unit);
-  const slopeTerms: Array<{ time: number; weight: number; index: number }> = [];
-  let slope = 0;
-  for (let i = 0; i < x.length; i++) {
-    let fitted = 0;
+  const n = x.length, movements = new Float64Array(n);
+  let slope = 0, size = 0;
+  for (let i = 0; i < n; i++) {
+    const row = x[i]!, w = weights[i]!;
     let movement = 0;
-    for (let j = 0; j < p; j++) {
-      fitted += x[i]![j]! * beta[j]!;
-      movement -= x[i]![j]! * direction[j]!;
-    }
-    const residual = y[i]! - fitted;
-    const scale = Math.max(1, Math.abs(y[i]!), Math.abs(fitted));
-    if (Math.abs(residual) <= 32 * Number.EPSILON * scale) {
-      if (movement > 0) slope += weights[i]! * tau * movement;
-      else if (movement < 0) slope += weights[i]! * (tau - 1) * movement;
-      continue;
-    }
-    slope += weights[i]! * movement * (tau - (residual < 0 ? 1 : 0));
-    if (movement !== 0) {
-      const time = -residual / movement;
-      if (time > 32 * Number.EPSILON * Math.max(1, Math.abs(time))) {
-        slopeTerms.push({ time, weight: weights[i]! * Math.abs(movement), index: i });
-      }
-    }
+    for (let j = 0; j < p; j++) movement -= row[j]! * direction[j]!;
+    movements[i] = movement;
+    size += w * Math.abs(movement);
+    if (isZero[i]) {
+      if (movement > 0) slope += w * tau * movement;
+      else if (movement < 0) slope += w * (tau - 1) * movement;
+    } else slope += w * movement * (tau - (residual[i]! < 0 ? 1 : 0));
   }
   // a slope of rounding size is 0 (an edge along which the loss does not change): taking it for a descent made the walk
   // prefer it to real descents, go round and stop at a vertex that is not the minimum
-  const size = x.reduce((sum, row, i) => sum + weights[i]! * Math.abs(dot(row, direction)), 0);
-  if (!(slope < -64 * Number.EPSILON * size) || slopeTerms.length === 0) return undefined;
+  if (!(slope < -64 * Number.EPSILON * size)) return undefined;
+  const slopeTerms: Array<{ time: number; weight: number; index: number }> = [];
+  for (let i = 0; i < n; i++) {
+    const movement = movements[i]!;
+    if (isZero[i] || movement === 0) continue;
+    const time = -residual[i]! / movement;
+    if (time > 32 * Number.EPSILON * Math.max(1, Math.abs(time))) slopeTerms.push({ time, weight: weights[i]! * Math.abs(movement), index: i });
+  }
+  if (slopeTerms.length === 0) return undefined;
   slopeTerms.sort((a, b) => a.time - b.time || a.index - b.index);
   let accumulated = 0;
   const target = -slope;
@@ -495,9 +506,10 @@ function walkBr(
     const loss = lossAt(beta);
     if (loss < bestLoss) { bestLoss = loss; bestBeta = beta; bestBasis = basis.slice(); }
     let best: VertexDirection | undefined;
+    const here = atVertex(x, y, beta);
     for (let j = 0; j < p; j++) {
       for (const sign of [1, -1]) {
-        const edge = directionalEdge(x, y, weights, tau, beta, basis, j, sign);
+        const edge = directionalEdge(x, here, weights, tau, basis, j, sign);
         if (edge === undefined) continue;
         // Bland's deterministic entering/leaving order prevents cycling across
         // zero-length pivots at degenerate vertices.
@@ -534,8 +546,9 @@ function walkBr(
           if (seen.has(candidateKey) || qr(candidateBasis.map((i) => x[i]!)).rank !== p) continue;
           const candidateBeta = solveLinear(candidateBasis.map((i) => Array.from(x[i]!)), candidateBasis.map((i) => y[i]!));
           let hasDescent = false;
+          const there = atVertex(x, y, candidateBeta);
           for (let j = 0; j < p && !hasDescent; j++) for (const sign of [1, -1]) {
-            const edge = directionalEdge(x, y, weights, tau, candidateBeta, candidateBasis, j, sign);
+            const edge = directionalEdge(x, there, weights, tau, candidateBasis, j, sign);
             if (edge !== undefined) { hasDescent = true; break; }
           }
           if (hasDescent) {
