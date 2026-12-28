@@ -21,6 +21,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `nls` with a self-starting model and no `start` (and `getInitial`): the smallest of several minima of the sum of squares is sought, from a grid of the parameters of the shape alone, the others being a linear regression there (Golub and Pereyra 1973). On random data 1.51.1 stopped at a larger one or with an error in 87 of 2,141 fits (mostly `SSweibull` and `SSbiexp`), now in 3 of 1,574; R's own starts do so too. A fit takes about 16 ms for 7.
 - `glmnet` and `cvGlmnet` (gaussian, binomial and poisson): 10 to 20 times as fast (a path of 100 lambdas on 400 rows of 19 columns 0.03 s for 0.46), by the updates of Friedman, Hastie and Tibshirani (2010). The coefficients are the same to about 1e-9.
+- `glmer`: about 2.5 times as fast on random data (2,000 rows with a random slope and a second factor 3 s for 12). With the logit link of the binomial and the log link of the poisson an evaluation starts from the last conditional mode, the only one there is; and a search from a further start ends where it comes to the maximum already found. The estimates are the same to about 1e-11, but for separated data, which have none. `lmer` with a random slope takes about half the time, with the same results.
+- `clmm`: two to five times as fast. The gradient of the Laplace approximation is computed by its formula, and the Hessian from its differences, where both were differences of the log-likelihood. The log-likelihood is the same; standard errors move by at most about 4e-5 of their value.
 
 ### Fixed
 

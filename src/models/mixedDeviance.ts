@@ -135,6 +135,9 @@ export interface SparseSystem {
   blockRow: Int32Array;
   blockValueStart: Int32Array;
   zz: Float64Array;
+  /** X by columns, and by rows (n × p in one array) */
+  xColumns: Float64Array[];
+  xRows: Float64Array;
   /** Z'X, q × p, column-major */
   zx: Float64Array;
   /** Z'y */
@@ -368,6 +371,8 @@ export function sparseSystemOf(s: MixedModelStructure): SparseSystem {
     blockRow,
     blockValueStart,
     zz,
+    xColumns: Array.from({ length: p }, (_, k) => Float64Array.from(s.x, (row) => row[k]!)),
+    xRows: Float64Array.from({ length: n * p }, (_, m) => s.x[Math.floor(m / p)]![m % p]!),
     zx,
     zy,
     xy,
@@ -447,6 +452,52 @@ export function zTransposeTimes(sys: SparseSystem, v: ArrayLike<number>): Float6
     for (let c = sys.rowStart[i]!; c < sys.rowStart[i + 1]!; c++) zv[sys.rowCols[c]!]! += sys.rowValues[c]! * vi;
   }
   return zv;
+}
+
+/** The columns of WX (W the diagonal matrix of the weights `w`) */
+export function weightedColumns(sys: SparseSystem, w: Float64Array): Float64Array[] {
+  return sys.xColumns.map((xk) => {
+    const out = new Float64Array(sys.n);
+    for (let i = 0; i < out.length; i++) out[i] = w[i]! * xk[i]!;
+    return out;
+  });
+}
+
+/** X'WX − C'C (p × p, both triangles), from the columns of WX and C (q × p, column-major) */
+export function schurOfX(sys: SparseSystem, wx: readonly Float64Array[], c: Float64Array): Float64Array {
+  const { n, p, q, xColumns } = sys;
+  const out = new Float64Array(p * p);
+  for (let k = 0; k < p; k++) {
+    const wk = wx[k]!;
+    for (let m = k; m < p; m++) {
+      const xm = xColumns[m]!;
+      let sum = 0;
+      for (let i = 0; i < n; i++) sum += wk[i]! * xm[i]!;
+      for (let i = 0; i < q; i++) sum -= c[i + k * q]! * c[i + m * q]!;
+      out[k + m * p] = sum;
+      out[m + k * p] = sum;
+    }
+  }
+  return out;
+}
+
+/** Adds X b to the n-vector `v`, term by term in the order of the columns */
+export function addXTimes(sys: SparseSystem, b: ArrayLike<number>, v: Float64Array): void {
+  const { n, p, xRows } = sys;
+  for (let i = 0, at = 0; i < n; i++) {
+    let sum = v[i]!;
+    for (let k = 0; k < p; k++) sum += xRows[at++]! * b[k]!;
+    v[i] = sum;
+  }
+}
+
+/** X'v (p-vector) */
+export function xTransposeTimes(sys: SparseSystem, v: ArrayLike<number>): Float64Array {
+  return Float64Array.from(sys.xColumns, (xk) => {
+    let sum = 0;
+    for (let i = 0; i < xk.length; i++) sum += xk[i]! * v[i]!;
+    return sum;
+  });
 }
 
 /** The blocks T_k at θ (nc × nc, column-major, lower triangular) */
@@ -730,10 +781,11 @@ export function plsState(structure: MixedModelStructure, theta: readonly number[
   for (let k = 0; k < p; k++) {
     const w = cx.slice(k * q, (k + 1) * q);
     solveLt(sys, l, w);
-    const xk = Float64Array.from(structure.x, (row) => row[k]!);
+    const xk = sys.xColumns[k]!;
     const residualOf = (): Float64Array => {
       const fitted = zTimesV(lambdaTimes(sys, t, w));
-      return xk.map((v, i) => v - fitted[i]!);
+      for (let i = 0; i < n; i++) fitted[i] = xk[i]! - fitted[i]!;
+      return fitted;
     };
     let e = residualOf();
     for (let step = 0; step < REFINEMENT_STEPS; step++) {
@@ -783,14 +835,9 @@ export function plsState(structure: MixedModelStructure, theta: readonly number[
 
   // the residual y − Xβ − ZΛu, from X and the sparse Z (not from the cross-products)
   const residual = (beta: Float64Array, bv: Float64Array): Float64Array => {
-    const zb = zTimesV(bv);
-    const res = new Float64Array(n);
-    for (let i = 0; i < n; i++) {
-      const xi = structure.x[i]!;
-      let fitted = zb[i]!;
-      for (let k = 0; k < p; k++) fitted += xi[k]! * beta[k]!;
-      res[i] = structure.y[i]! - fitted;
-    }
+    const res = zTimesV(bv);
+    addXTimes(sys, beta, res);
+    for (let i = 0; i < n; i++) res[i] = structure.y[i]! - res[i]!;
     return res;
   };
 
@@ -806,12 +853,7 @@ export function plsState(structure: MixedModelStructure, theta: readonly number[
     // the gradient of the penalised residual sum of squares: (Λ'Z'res − u, X'res)
     const du = lambdaTransposeTimes(sys, t, zTransposeTimesV(res));
     for (let i = 0; i < q; i++) du[i]! -= uv[i]!;
-    const db = new Float64Array(p);
-    for (let i = 0; i < n; i++) {
-      const xi = structure.x[i]!;
-      const ri = res[i]!;
-      for (let k = 0; k < p; k++) db[k]! += xi[k]! * ri;
-    }
+    const db = xTransposeTimes(sys, res);
     solveNormal(du, db);
     for (let i = 0; i < q; i++) uv[i]! += du[i]!;
     for (let k = 0; k < p; k++) betav[k]! += db[k]!;
