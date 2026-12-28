@@ -15,6 +15,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Fixed
 
+- `rmaMv` with three or more variance components and at most 40 estimates could stop at a lower maximum of the likelihood, by up to 0.7 in 2 of 458 random fits with an outlier; the standard error of one was 0.53 for 1.62. Such fits take longer (three components 9 to 14 ms on average, four 11 to 36 ms).
 - `ets`: a series that a model fits exactly (1, 2, 1, 3 repeated, with `"AAA"`) gave the error "no model able to be fitted".
 
 ## 1.51.1 - 2026-12-28
