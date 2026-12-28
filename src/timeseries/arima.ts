@@ -801,7 +801,7 @@ function identifiedInCss(xreg: readonly (readonly number[])[], complete: readonl
  * The likelihood of a differenced model is searched from the starting values and, for method "ML", from the estimates by
  * the conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,
  * where R's can stop some units below the maximum. A maximum there has a warning. The likelihood of a model
- * with MA terms often has several maxima: with up to 3 of them (P and Q up to 1), no regressors, missing or fixed values
+ * with MA terms often has several maxima: with up to 5 of them (3 beside a seasonal part, P and Q up to 1), no fixed values
  * and no `init`, the higher ones are sought by a search over the MA part (R stays at the one beside its start). Method "CSS" uses every difference
  * whose values are observed.
  *
@@ -1358,17 +1358,33 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
       }
       return besideSaddle;
     };
-    // A model without missing values or regressors but the mean, all of whose coefficients are free: the likelihood often
-    // has a higher maximum than the one beside the start (arimaStarts.ts; R stops at either)
-    const orders = { p, q, P, Q, period: s, withMean: nreg === 1 };
-    const searchesMa = isSearching() && options.init === undefined && mask.every(Boolean) && nreg === (includeMean && delta.length === 0 ? 1 : 0)
-      && complete.length === n && canSearch(n - delta.length, orders) && !(init.slice(narma).some((v) => !Number.isFinite(v)));
+    // A model all of whose coefficients are free: the likelihood often has a higher maximum than the one beside the start
+    // (arimaStarts.ts; R stops at either). The series for the grid is that less the regressors at their starts, missing
+    // values interpolated; the exact likelihood decides between the starts
+    const withMean = includeMean && delta.length === 0, orders = { p, q, P, Q, period: s, withMean };
+    const searchesMa = isSearching() && options.init === undefined && mask.every(Boolean)
+      && complete.length >= LEAST_COMPLETE * n && canSearch(n - delta.length, orders) && !(init.slice(narma).some((v) => !Number.isFinite(v)));
+    const slopes = start.slice(narma + (withMean ? 1 : 0));
+    const seriesOfGrid = (): number[] => {
+      const covered = xreg.slice(withMean ? 1 : 0), rest = x.map((v, t) => covered.reduce((z, col, i) => z - slopes[i]! * col[t]!, v));
+      if (complete.length === n) return rest;
+      let next = 0;
+      return rest.map((v, t) => {
+        while (next < complete.length && complete[next]! < t) next++;
+        const to = complete[next], from = complete[next - 1];
+        if (to === t) return v;
+        if (to === undefined) return rest[from!]!;
+        return from === undefined ? rest[to]! : rest[from]! + ((rest[to]! - rest[from]!) * (t - from)) / (to - from);
+      });
+    };
     let ofGrid: Candidate | null | undefined = null;
     const besidesStart = (): Candidate | undefined => {
       if (ofGrid !== null) return ofGrid;
       ofGrid = undefined;
       const valueAt = (c: readonly number[]): number => { try { return loglikAt(c); } catch { return NaN; } };
-      for (const from of arimaStarts(differenced(x, delta), orders, 4, (c) => inside(c, 1.02), valueAt)) {
+      const whole = (c: readonly number[]): number[] => [...c, ...slopes];
+      const starts = arimaStarts(differenced(seriesOfGrid(), delta), orders, 4, (c) => inside(whole(c), 1.02).slice(0, c.length), (c) => valueAt(whole(c)));
+      for (const from of starts.map(whole)) {
         try { const z = roughMaximum(from); if (Number.isFinite(z.loglik) && !(ofGrid && ofGrid.loglik >= z.loglik)) ofGrid = z; } catch { /* the other starts */ }
       }
       return ofGrid;
@@ -1471,6 +1487,9 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
   return { coef: coefNat, coefNames, sigma2, varCoef, loglik, aic, arma: [p, q, P, Q, Math.trunc(s), d, D], residuals: resid, method,
     nCond: method === "CSS" ? nCond : 0, nobs, code, mask, model, x, xreg: xreg0, includeMean, warnings };
 }
+
+/** The least share of complete observations with which the search over the MA part is made */
+const LEAST_COMPLETE = 0.6;
 
 /** Below this share outside the other regressors a regressor makes the fit change its coordinates (`regressionBasis`) */
 const ILL_CONDITIONED = 0.01;

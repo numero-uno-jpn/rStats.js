@@ -81,6 +81,8 @@ function profileOf(y: Float64Array, p: number, q: number, withMean: boolean): (m
  * circle, with a dip between it and 0.99
  */
 const POINTS = [-1, -0.97, -0.8, -0.5, -0.2, 0.2, 0.5, 0.8, 0.97, 1];
+/** The same for q above 3, where the finer grid has too many points */
+const FEW_POINTS = [-1, -0.8, -0.3, 0.3, 0.8, 1], MOST_FINE = 3, MOST_Q = 5;
 /** The grids of Theta and Phi */
 const SEASONAL_MA = [-1, -0.8, -0.4, 0, 0.4, 0.8, 1], SEASONAL_AR = [-0.95, -0.7, -0.3, 0, 0.3, 0.7, 0.95];
 /** The most tops of the grid whose exact likelihood is asked */
@@ -102,7 +104,7 @@ export function besideStart<T>(f: () => T): T {
 /** The model of {@link arimaStarts}: `period` is that of the seasonal part (P and Q are 0 or 1) */
 interface Orders { p: number; q: number; P: number; Q: number; period: number; withMean: boolean }
 
-const gridsOf = ({ q, P, Q }: Orders): (readonly number[])[] => [...Array.from({ length: q }, () => POINTS), ...(Q ? [SEASONAL_MA] : []), ...(P ? [SEASONAL_AR] : [])];
+const gridsOf = ({ q, P, Q }: Orders): (readonly number[])[] => [...Array.from({ length: q }, () => (q > MOST_FINE ? FEW_POINTS : POINTS)), ...(Q ? [SEASONAL_MA] : []), ...(P ? [SEASONAL_AR] : [])];
 const sizeOf = (grids: readonly (readonly number[])[]): number => grids.reduce((a, g) => a * g.length, 1);
 /** The most operations of a grid (about half a second) */
 const MOST_WORK = 4e8;
@@ -111,7 +113,7 @@ const MOST_PERIOD = 24;
 /** Whether the n values (after differencing) are enough for the search over the model, and the grid is not too large */
 export function canSearch(n: number, orders: Orders): boolean {
   const { p, q, P, Q, period } = orders;
-  if (q + Q === 0 || q > 3 || P > 1 || Q > 1 || n - P * period < 4 * p + 3 * q + 3 || (Q > 0 && n < 2 * period + 3)) return false;
+  if (q + Q === 0 || q > (P + Q > 0 ? MOST_FINE : MOST_Q) || P > 1 || Q > 1 || n - P * period < 4 * p + 3 * q + 3 || (Q > 0 && n < 2 * period + 3)) return false;
   return P + Q === 0 || (P * period <= MOST_PERIOD && sizeOf(gridsOf(orders)) * n * (q + Q * period + p + 2) ** 2 / 2 <= MOST_WORK);
 }
 
