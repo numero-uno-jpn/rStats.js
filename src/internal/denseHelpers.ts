@@ -1,6 +1,8 @@
 // Small dense-array helpers that several models used to define for themselves. Each one is the computation those copies
 // shared, with the same operations in the same order, so that no result changes.
 
+import { orderStatistics } from "./sortNumbers.js";
+
 /** An r by c matrix of zeros (c defaults to r), as an array of rows. */
 export function zeros(r: number, c: number = r): number[][] {
   return Array.from({ length: r }, () => new Array<number>(c).fill(0));
@@ -24,11 +26,12 @@ export function mul(a: number[][], b: number[][]): number[][] {
   return out;
 }
 
-/** The median of a sample by sorting a copy; NaN for an empty one; the mean of the two middle values for an even length. */
+/** The median of a sample; NaN for an empty one; the mean of the two middle values for an even length. */
 export function median(v: readonly number[]): number {
-  const s = v.slice().sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length === 0 ? NaN : s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+  const n = v.length, m = n >> 1;
+  if (n === 0) return NaN;
+  const at = orderStatistics(v);
+  return n % 2 === 1 ? at(m)! : (at(m - 1)! + at(m)!) / 2;
 }
 
 /** Solves L L' x = b for a lower-triangular Cholesky factor L (a division by the diagonal in both passes). */
