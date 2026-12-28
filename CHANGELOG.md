@@ -26,6 +26,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `smoothSpline`: about 40 times as fast (2,000 points 13 ms), by the banded factor and the entries of its inverse within the band (Hutchinson and de Hoog 1985). At a given `lambda` or `spar` the fit is the same to about 1e-13; where `spar` is searched for, the search can stop elsewhere within its tolerance. `lowess`: about three times as fast.
 - `structTS` (and `naKalman`): without `init`, `fixed` and `optimControl`, the variances of a higher maximum of the likelihood are looked for from a grid of their ratios, and each standard deviation is moved in units of its own size. On 2,257 random series the log-likelihood was more than 0.01 below the highest one found on 9 (155 before). Takes 2 to 3 times as long (D1718).
 - `smoothRoc` with the logistic or Cauchy density: the location and scale of largest likelihood also beside one very far observation.
+- `omega`: the smallest of several minima of the minres fit, from starts with each uniqueness at its bound in turn, as `factanal` (D1719).
 
 ### Fixed
 

@@ -2125,6 +2125,57 @@
       ]
     },
     {
+      "id": "D1719",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **Several minima of the minres fit** (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the\n  residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its\n  lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45.",
+        "ja": "- **minres の当てはめに谷が複数ある場合** (`omega`、1.52.0): psych は 1 つの開始点から探すので、`factanal` (D1716) と同じく、残差平方和が\n  最小ではない谷で止まることがあります。rStats.js は独自性を 1 つずつ下限に置いた点からも始め、残差平方和が最も小さいものを\n  返します。乱数のデータ 6,173 件のうち 45 件で、開始点 1 つでは最小より 0.001 を超えて大きい所に止まりました。"
+      },
+      "functions": [
+        "factanal",
+        "omega"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/log.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1717",
       "kind": "item",
       "section": {

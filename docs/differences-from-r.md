@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (264)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (265)
 - [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1182,6 +1182,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1071 | 1.35.0 | psych's ICC with missing ratings | (lmer = TRUE; `ICC`, 1.35.0): lme4's REML fit stops early, up to 1e-3 (relative) from the optimum (four missing ratings of the Shrout-Fleiss data: rater variance 5.11697 instead of 5.12158). rStats.js maximises the same REML criterion to about 1e-9; its criterion is not above that of lme4 refitted with a tight tolerance in any case of the fixture. | R: lme4, psych |
 | D1363 | 1.35.1 | Method comparison on an offset of 1e8 | (`mcreg`, 1.35.1): mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first. | R: mcr |
 | D1716 | 1.52.0 | Several maxima of the likelihood of a factor analysis | (`factanal`, 1.52.0): R searches from one start by default and stops at the maximum beside it. Without `control.start` rStats.js also searches from starts with one uniqueness at its lower bound, where most of the highest maxima are, and returns the highest. On 2,514 random data sets the default start stopped at a lower one on 66, now 1. R's `control = list(nstart = 15)` reached the best on 98 of 200 such data sets. | R: base R |
+| D1719 | 1.52.0 | Several minima of the minres fit | (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45. | R: psych |
 
 <a id="r-inaccurate-linear-models-and-anova"></a>
 

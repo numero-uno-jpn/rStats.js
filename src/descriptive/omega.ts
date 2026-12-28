@@ -196,6 +196,15 @@ function minres(S0: readonly (readonly number[])[], q: number, warnings: string[
   if (fit.par.some((v) => v === lower)) {
     fit = unreported(() => optim(fit.par, objective, { gr: trueGradient, ...bounds, control: { fnscale: 1, parscale, factr: 1e3 } }));
   }
+  // the residual sum of squares can have several minima, the lowest often with a uniqueness at the bound: the search is
+  // repeated with each variable there in turn, as factanal's, and a clearly smaller sum is taken (1.52.0)
+  if (p > 3) {
+    for (let i = 0; i < p; i++) {
+      const from = s.map((v, j) => (j === i ? lower : 1 - v));
+      const other = unreported(() => optim(from, objective, { gr: trueGradient, ...bounds, control: { fnscale: 1, parscale } }));
+      if (other.value < fit.value - 1e-3 * fit.value - 1e-6) fit = other;
+    }
+  }
   // psych's fa goes on from the last point without a word when optim does not converge; the loadings, omegas and G6
   // then come from uniquenesses that are not a minimum, so say so (the values are kept, as psych's)
   if (fit.convergence !== 0) {

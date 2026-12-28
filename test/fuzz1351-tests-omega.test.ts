@@ -43,7 +43,31 @@ function minU2(i: Any, o: Any): number {
   return Math.min(...r.sl.map((row) => row[k]!));
 }
 
+/** The residual sum of squares off the diagonal of a Schmid-Leiman table (general and group loadings; rows as the items, or reversed ones) */
+function residual(i: Any, o: Any, sl: number[][]): number {
+  const R = o.covmat !== undefined ? matrix(o.covmat) : (cor(matrix(i.x), undefined, { use: "pairwise.complete.obs" }) as number[][]);
+  const loadings = sl.map((row) => row.slice(0, 1 + (o.nfactors ?? 3)));
+  let sum = 0;
+  // (a reversed item changes the signs of its row and of its correlations alike, so the smaller difference is meant)
+  loadings.forEach((a, p) => loadings.slice(0, p).forEach((b, q) => {
+    const m = a.reduce((t, v, k) => t + v * b[k]!, 0), r = R[p]![q]! / Math.sqrt(R[p]![p]! * R[q]![q]!);
+    sum += Math.min((r - m) ** 2, (r + m) ** 2);
+  }));
+  return sum;
+}
+const tableOf = (flat: number[], items: number): number[][] => Array.from({ length: items }, (_, i) => flat.slice(i * (flat.length / items), (i + 1) * (flat.length / items)));
+
 const KNOWN: KnownFuzz[] = [
+  {
+    fn: "omega",
+    when: (c) => {
+      if (c.r.error !== undefined || c.r.warnings.length > 0) return false;
+      const o = c.opts as Any, f = omega(c.input.x === null || c.input.x === undefined ? null : matrix(c.input.x), { ...(o.nfactors === undefined ? {} : { nfactors: o.nfactors }), ...(o.covmat === undefined ? {} : { covmat: matrix(o.covmat) }) });
+      const theirs = tableOf(nums((c.r.value as Any).sl.flat()), f.sl.length);
+      return residual(c.input, o, f.sl) < 0.999 * residual(c.input, o, theirs);
+    },
+    reason: "D1719: several minima of the residual sum of squares: psych's search from one start stops at a higher one (check: the off-diagonal residual sum of squares of rStats.js's table is smaller than that of R's)",
+  },
   {
     fn: "omega",
     when: (c) => c.r.error === undefined && c.r.warnings.length === 0 && minU2(c.input, c.opts) < 0.006,
