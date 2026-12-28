@@ -14,7 +14,7 @@ const L = Object.assign({}, core, descriptive, mixed, multivariate, regression, 
 L.setWarningHandler?.(() => {});
 const read = (name: string): Record<string, any[]> => { const [head, ...rows] = readFileSync(`${dir}/${name}.csv`, "utf8").trim().split("\n").map((l) => l.split(",")); return Object.fromEntries(head!.map((k, j) => [k, rows.map((r) => (/^[a-z]/.test(r[j]!) ? r[j]! : Number(r[j])))])); };
 const d = read("d"), v = read("ts").v!, m = read("m"), e = read("meta"), M = Object.values(m)[0]!.map((_, i) => Object.values(m).map((c) => c[i])), F = "y ~ x1 + x2 + x3", S = "Surv(time, status) ~ x1 + x2 + x3";
-const o = { ...d, ord: L.factor(d.ord, { ordered: true }) };
+const o = { ...d, ord: d.ord!.map((k) => `L${k}`) };
 const half = Object.fromEntries(Object.entries(d).map(([k, c]) => [k, c.slice(0, 500)])), X = d.x1!.map((a, i) => [a, d.x2![i]]), Mh = M.slice(0, 200), bin = (f: string): string => f.replace("y ~", "bin ~");
 const one = (k: string): number[] => half[k] as number[], by = (k: string, t: number): number[] => d[k]!.filter((_, i) => d.bin![i] === t);
 const C: Record<string, () => unknown> = {
@@ -28,7 +28,9 @@ const C: Record<string, () => unknown> = {
   tukeyHSD: () => L.tukeyTest?.(d.y, d.grp) ?? L.TukeyHSD(L.aov("y ~ grp", { ...d, grp: d.grp!.map(String) })), emmeans: () => L.emmeans(L.lm(F, d), "pairwise ~ x3"), gamesHowell: () => L.gamesHowellTest(d.y, d.grp), dunnett: () => L.dunnettTest(d.y, d.grp), polychor: () => L.polychor(d.ord, d.grp),
 };
 const rows: { id: string; ms?: number; error?: string }[] = [];
+const only = process.argv.slice(3); // (some of them alone)
 for (const [id, f] of Object.entries(C)) {
+  if (only.length > 0 && !only.includes(id)) continue;
   try { const t0 = performance.now(); f(); const first = performance.now() - t0; let best = first; for (let i = 0; i < (first > 1500 ? 1 : first > 200 ? 3 : 12); i++) { const t = performance.now(); f(); best = Math.min(best, performance.now() - t); } rows.push({ id, ms: best }); } catch (x) { rows.push({ id, error: String(x).slice(0, 170) }); }
 }
-writeFileSync(`${dir}/js.json`, JSON.stringify(rows)); for (const r of rows.filter((q) => q.error)) console.log(r.id, r.error);
+if (only.length === 0) writeFileSync(`${dir}/js.json`, JSON.stringify(rows)); else for (const r of rows) console.log(r.id, r.ms?.toFixed(1)); for (const r of rows.filter((q) => q.error)) console.log(r.id, r.error);

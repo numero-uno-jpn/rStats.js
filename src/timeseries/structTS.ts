@@ -110,26 +110,46 @@ function modelOf(type: "level" | "trend" | "BSM", f: number, v: readonly number[
   return { T, Z, h: v[v.length - 1]!, V, a: a0, P: P0, Pn: Array.from({ length: p }, () => new Array<number>(p).fill(0)) };
 }
 
-/** sum log F, sum v^2 / F and N of the filter predicting before every observation */
+/**
+ * sum log F, sum v^2 / F and N of the filter predicting before every observation. The transition adds the slope to the level
+ * and moves the seasonal effects down by one, the first becoming minus their sum: T P T' is formed by these sums and moves
+ * rather than by products of matrices (1.52.0)
+ */
 function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, number] {
-  const { T, Z, V, h } = mod;
-  const p = Z.length;
-  let a = mod.a.slice(), P = mod.P.map((r) => r.slice());
+  const { Z, V, h } = mod, p = Z.length, seasonal = p > 2;
+  const a = Float64Array.from(mod.a), P = Float64Array.from(mod.P.flat()), M = new Float64Array(p * p), PZ = new Float64Array(p), v0 = V[0]![0]!, v1 = p > 1 ? V[1]![1]! : 0, v2 = seasonal ? V[2]![2]! : 0;
   let S1 = 0, S2 = 0, N = 0;
-  const TP = new Array<number[]>(p);
   for (const yt of y) {
-    a = T.map((r) => r.reduce((s, v, k) => s + v * a[k]!, 0));
-    for (let i = 0; i < p; i++) TP[i] = P[0]!.map((_, j) => T[i]!.reduce((s, v, k) => s + v * P[k]![j]!, 0));
-    P = TP.map((r, i) => T.map((row, j) => r.reduce((s, v, k) => s + v * row[k]!, 0) + V[i]![j]!));
+    if (p > 1) a[0]! += a[1]!;
+    if (seasonal) { let sum = 0; for (let j = 2; j < p; j++) sum += a[j]!; for (let j = p - 1; j > 2; j--) a[j] = a[j - 1]!; a[2] = -sum; }
+    // the rows (M = T P)
+    for (let j = 0; j < p; j++) {
+      M[j] = p > 1 ? P[j]! + P[p + j]! : P[j]!;
+      if (p > 1) M[p + j] = P[p + j]!;
+      if (seasonal) { let sum = 0; for (let i = 2; i < p; i++) sum += P[i * p + j]!; M[2 * p + j] = -sum; for (let i = 3; i < p; i++) M[i * p + j] = P[(i - 1) * p + j]!; }
+    }
+    // the columns (P = M T')
+    for (let i = 0; i < p; i++) {
+      const o = i * p;
+      P[o] = p > 1 ? M[o]! + M[o + 1]! : M[o]!;
+      if (p > 1) P[o + 1] = M[o + 1]!;
+      if (seasonal) { let sum = 0; for (let j = 2; j < p; j++) sum += M[o + j]!; P[o + 2] = -sum; for (let j = 3; j < p; j++) P[o + j] = M[o + j - 1]!; }
+    }
+    P[0]! += v0;
+    if (p > 1) P[p + 1]! += v1;
+    if (seasonal) P[2 * p + 2]! += v2;
     if (Number.isNaN(yt)) continue;
-    const PZ = P.map((r) => r.reduce((s, v, k) => s + v * Z[k]!, 0));
-    const F = Z.reduce((s, z, k) => s + z * PZ[k]!, 0) + h;
-    const v = yt - Z.reduce((s, z, k) => s + z * a[k]!, 0);
+    // (the observation is the level plus the first seasonal effect)
+    for (let i = 0; i < p; i++) PZ[i] = seasonal ? P[i * p]! + P[i * p + 2]! : P[i * p]!;
+    const F = (seasonal ? PZ[0]! + PZ[2]! : PZ[0]!) + h, v = yt - (seasonal ? a[0]! + a[2]! : a[0]!);
     S1 += Math.log(F);
     S2 += (v * v) / F;
     N++;
-    a = a.map((x, i) => x + (PZ[i]! * v) / F);
-    P = P.map((r, i) => r.map((x, j) => x - (PZ[i]! * PZ[j]!) / F));
+    for (let i = 0; i < p; i++) {
+      const g = PZ[i]! / F;
+      a[i]! += g * v;
+      for (let j = 0; j < p; j++) P[i * p + j]! -= g * PZ[j]!;
+    }
   }
   return [S1, S2, N];
 }

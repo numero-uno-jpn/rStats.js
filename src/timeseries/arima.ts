@@ -436,6 +436,42 @@ function stationaryCovarianceDoubling(phi: readonly number[], theta: readonly nu
 interface FilterResult { ssq: number; sumlog: number; nu: number; resid: number[]; a: number[]; P: number[][]; /** the observations in the likelihood */ counted: number[]; /** for each of `beside`, its innovations at the observations over the root of their variance; the last entry those of y */ innovations?: number[][]; }
 
 /**
+ * The rest of the filter, from the prediction (a, P) of time `from` on, where the past levels are observations: their
+ * variances are 0, and what is left is the filter of the ARMA part of the differences w. An observation fixes the first
+ * element of its state, so that the filtered covariance has a first row of 0 and T P T' + R R' is P moved up by one row and
+ * column: P_ij <- P_{i+1,j+1} - P_{i+1,0} P_{0,j+1} / F + R_i R_j, without phi. About r^2 operations a step, for ten times
+ * (r + nd)^2 of the whole filter (1.52.0), and O(r) once P does not change any more
+ */
+function armaInnovations(y: readonly number[], from: number, a0: Float64Array, P0: Float64Array, stride: number, phi: Float64Array, delta: Float64Array, R: Float64Array, diffuse: ReadonlySet<number> | undefined): { ssq: number; sumlog: number; nu: number } {
+  const r = phi.length, n = y.length, nd = delta.length;
+  // (an element, a row and a column of 0 beyond the last; the upper triangle is used)
+  const w = r + 1, a = new Float64Array(w), P = new Float64Array(w * w), g = new Float64Array(w);
+  a.set(a0.subarray(0, r));
+  for (let i = 0; i < r; i++) for (let j = i; j < r; j++) P[i * w + j] = P0[i * stride + j]!;
+  let ssq = 0, sumlog = 0, nu = 0, F = P[0]!, logF = Math.log(F), settled = false;
+  for (let j = 0; j < r; j++) g[j] = P[j]!;
+  for (let t = from; t < n; t++) {
+    let x = y[t]!;
+    for (let k = 0; k < nd; k++) { const c = delta[k]!; if (c !== 0) x -= c * y[t - 1 - k]!; }
+    const v = x - a[0]!, e = v / F;
+    if (diffuse ? !diffuse.has(t) : F < 1e4) { ssq += v * e; sumlog += logF; nu++; }
+    for (let i = 0; i < r; i++) a[i] = phi[i]! * x + a[i + 1]! + g[i + 1]! * e;
+    if (settled) continue;
+    settled = true;
+    for (let i = 0; i < r; i++) {
+      const c = g[i + 1]! / F, Ri = R[i]!, o = i * w, below = o + w + 1;
+      for (let j = i; j < r; j++) {
+        const next = P[below + j]! - c * g[j + 1]! + Ri * R[j]!;
+        if (next !== P[o + j]) { P[o + j] = next; settled = false; }
+      }
+    }
+    for (let j = 0; j < r; j++) g[j] = P[j]!;
+    F = P[0]!; logF = Math.log(F);
+  }
+  return { ssq, sumlog, nu };
+}
+
+/**
  * Kalman filter of y (NaN missing) for the model; prediction variances in units of sigma2. `diffuse` holds the
  * observations that determine the past levels, which are no part of the likelihood; without it these are the ones whose
  * prediction variance is 1e4 or more. `beside` are series filtered with the same gains (their values count where y is
@@ -469,6 +505,8 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
   };
   const M = new Float64Array(rd * rd); let a2 = new Float64Array(rd); const PZ = new Float64Array(rd);
   let Pn = new Float64Array(rd * rd);
+  // (without a missing value every past level is an observation from t = nd on)
+  const known = light && !beside && !wide && n > nd && !y.some(Number.isNaN);
   for (let t = 0; t < n; t++) {
     if (t > 0) {
       applyT(a, 0, 1, a2, 0, 1); { const tmp = a; a = a2; a2 = tmp; }
@@ -500,6 +538,10 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
       for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) Pn[i * rd + j]! += Rv[i]! * Rv[j]!;
       for (let i = 0; i < rd; i++) for (let j = i + 1; j < rd; j++) { const m = (Pn[i * rd + j]! + Pn[j * rd + i]!) / 2; Pn[i * rd + j] = m; Pn[j * rd + i] = m; }
       { const tmp = P; P = Pn; Pn = tmp; }
+    }
+    if (t === nd && known) {
+      const rest = armaInnovations(y, t, a, P, rd, ph, dl, Rv, diffuse);
+      return { ssq: ssq + rest.ssq, sumlog: sumlog + rest.sumlog, nu: nu + rest.nu, resid, a: [], P: [], counted };
     }
     const yt = y[t]!;
     if (Number.isNaN(yt)) continue;

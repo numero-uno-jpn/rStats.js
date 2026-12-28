@@ -26,6 +26,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `rmaMv` with three or more variance components and at most 40 estimates could stop at a lower maximum of the likelihood, by up to 0.7 in 2 of 458 random fits with an outlier; the standard error of one was 0.53 for 1.62. Such fits take longer (three components 9 to 14 ms on average, four 11 to 36 ms).
 - `ets`: a series that a model fits exactly (1, 2, 1, 3 repeated, with `"AAA"`) gave the error "no model able to be fitted".
 - `dunnettTest`, `glhtDunnett`, `kwManyOneConoverTest`, `kwManyOneDunnTest` and `manyOneUTest`: the p-values are computed about 25 times as fast (1.5 ms for 41 with three groups), by the trapezoidal rule (Trefethen and Weideman 2014). They are the same to 12 digits, except some below about 1e-120, which were far too small (1e-194 for 1.6e-131).
+- `arima`, `autoArima` and the functions that use them, and `structTS`: a shorter Kalman filter. On 240 monthly values `arima` with a seasonal part takes a fifth to a third of the time, `autoArima` 5.5 s for 35 and `structTS` 0.08 s for 1. The results are the same up to where the search stops; an (0,1,1) model of a constant series is now an error, as other models of one (its variance was rounding, 1e-31).
 
 ## 1.51.1 - 2026-12-28
 
