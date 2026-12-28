@@ -632,9 +632,16 @@ function fisherRxC(t: number[][]): number {
   const [thrHi, thrLo] = thr;
 
   // Build the network (a node at stage j is determined by the multiset R of remaining row sums; R is ascending)
-  const levels: Map<string, NetNode>[] = Array.from({ length: ncol }, () => new Map());
-  const nodeOf = (j: number, R: number[]): NetNode => {
-    const key = R.join(",");
+  const levels: Map<number | string, NetNode>[] = Array.from({ length: ncol }, () => new Map());
+  // (the key of ascending row sums: a number while the products fit in the integers of a double)
+  const radix = Math.max(...rowSums) + 1, isShort = radix ** nr < Number.MAX_SAFE_INTEGER;
+  const keyOf = (R: readonly number[]): number | string => {
+    if (!isShort) return R.join(",");
+    let key = 0;
+    for (let k = 0; k < nr; k++) key = key * radix + R[k]!;
+    return key;
+  };
+  const nodeOf = (j: number, R: number[], key = keyOf(R)): NetNode => {
     const hit = levels[j]!.get(key);
     if (hit !== undefined) return hit;
     let KZ: DD = ddAdd(K, logFact(R.reduce((a, b) => a + b, 0)));
@@ -651,20 +658,27 @@ function fisherRxC(t: number[][]): number {
       return node;
     }
     // Enumerate the cell combinations xs of column j (0 <= xs[i] <= R[i], summing to colSums[j])
-    const groups = new Map<string, { to: NetNode; hi: number; lo: number; mult: number }>();
+    const groups = new Map<NetNode, Map<number, NetNode["edges"][number]>>(), edges: NetNode["edges"] = [];
     const tail = new Array<number>(nr + 1).fill(0);
     for (let i = nr - 1; i >= 0; i--) tail[i] = tail[i + 1]! + R[i]!;
-    const xs = new Array<number>(nr).fill(0);
+    const xs = new Array<number>(nr).fill(0), sorted = new Array<number>(nr).fill(0);
     const rec = (i: number, rest: number, edge: DD): void => {
       if (i === nr - 1) {
         if ((work += 10) > RXC_WORK_LIMIT) rxcTooLarge();
         xs[i] = rest;
         const e = ddSub(edge, logFact(rest));
-        const R2 = R.map((r, k) => r - xs[k]!).sort((a, b) => a - b);
-        const to = nodeOf(j + 1, R2);
-        const gk = `${R2.join(",")}|${e[0]}`;
-        const g = groups.get(gk);
-        if (g === undefined) groups.set(gk, { to, hi: e[0], lo: e[1], mult: 1 });
+        // (ascending, by insertion: a few rows)
+        for (let k = 0; k < nr; k++) {
+          const left = R[k]! - xs[k]!;
+          let h = k;
+          for (; h > 0 && sorted[h - 1]! > left; h--) sorted[h] = sorted[h - 1]!;
+          sorted[h] = left;
+        }
+        const key = keyOf(sorted), to = levels[j + 1]!.get(key) ?? nodeOf(j + 1, sorted.slice(), key);
+        let same = groups.get(to);
+        if (same === undefined) groups.set(to, (same = new Map()));
+        const g = same.get(e[0]);
+        if (g === undefined) { const edge = { to, hi: e[0], lo: e[1], mult: 1 }; same.set(e[0], edge); edges.push(edge); }
         else g.mult++;
         return;
       }
@@ -676,7 +690,7 @@ function fisherRxC(t: number[][]): number {
       }
     };
     rec(0, colSums[j]!, [0, 0]);
-    node.edges = [...groups.values()];
+    node.edges = edges;
     node.max = maxOf(node.edges.map((e) => e.hi + e.to.max));
     node.min = minOf(node.edges.map((e) => e.hi + e.to.min));
     if (j === ncol - 2) {

@@ -539,7 +539,7 @@ export const TIMESERIES: Record<string, Entry> = {
   specTaper: simple({ r: "spec.taper", args: ["sample", { kind: "numbers", optional: true }] }),
   structTS: series({
     r: "StructTS", always_ts: true, options: { type: TYPES("level", "trend", "BSM"), init: numbers("init"), fixed: partly("fixed"), optimControl: { name: "optim.control", nested: CONTROL } },
-    notes: [{ message: "with missing values R's 'loglik' is another number.", difference: "D0929" }, { message: "the variances agree to about 5 digits.", difference: "D0930" }],
+    notes: [{ message: "with missing values R's 'loglik' is another number.", difference: "D0929" }, { message: "the variances agree to about 5 digits.", difference: "D0930" }, { message: "R's search can stop below the maximum of the likelihood.", difference: "D1718" }],
   }),
   tsSmooth: ofFit("tsSmooth", undefined),
   tsclean: series({ r: "forecast::tsclean", options: { replaceMissing: flag("replace.missing"), iterate: num("iterate") }, always_ts: true }),

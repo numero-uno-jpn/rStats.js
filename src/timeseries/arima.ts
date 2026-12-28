@@ -450,7 +450,10 @@ function armaInnovations(y: readonly number[], from: number, a0: Float64Array, P
   for (let i = 0; i < r; i++) for (let j = i; j < r; j++) P[i * w + j] = P0[i * stride + j]!;
   let ssq = 0, sumlog = 0, nu = 0, F = P[0]!, logF = Math.log(F), settled = false;
   for (let j = 0; j < r; j++) g[j] = P[j]!;
-  for (let t = from; t < n; t++) {
+  let lastDiffuse = -1;
+  if (diffuse) for (const t of diffuse) lastDiffuse = Math.max(lastDiffuse, t);
+  let t = from;
+  for (; t < n && !(settled && t > lastDiffuse); t++) {
     let x = y[t]!;
     for (let k = 0; k < nd; k++) { const c = delta[k]!; if (c !== 0) x -= c * y[t - 1 - k]!; }
     const v = x - a[0]!, e = v / F;
@@ -468,7 +471,21 @@ function armaInnovations(y: readonly number[], from: number, a0: Float64Array, P
     for (let j = 0; j < r; j++) g[j] = P[j]!;
     F = P[0]!; logF = Math.log(F);
   }
+  // from here on every step has the same gains
+  const isCounted = diffuse !== undefined || F < 1e4;
+  for (; t < n; t++) {
+    let x = y[t]!;
+    for (let k = 0; k < nd; k++) { const c = delta[k]!; if (c !== 0) x -= c * y[t - 1 - k]!; }
+    const v = x - a[0]!, e = v / F;
+    if (isCounted) { ssq += v * e; sumlog += logF; nu++; }
+    for (let i = 0; i < r; i++) a[i] = phi[i]! * x + a[i + 1]! + g[i + 1]! * e;
+  }
   return { ssq, sumlog, nu };
+}
+
+function hasMissing(y: readonly number[]): boolean {
+  for (let t = 0; t < y.length; t++) if (y[t] !== y[t]) return true;
+  return false;
 }
 
 /**
@@ -506,7 +523,7 @@ function kalman(y: readonly number[], phi: readonly number[], theta: readonly nu
   const M = new Float64Array(rd * rd); let a2 = new Float64Array(rd); const PZ = new Float64Array(rd);
   let Pn = new Float64Array(rd * rd);
   // (without a missing value every past level is an observation from t = nd on)
-  const known = light && !beside && !wide && n > nd && !y.some(Number.isNaN);
+  const known = light && !beside && !wide && n > nd && !hasMissing(y);
   for (let t = 0; t < n; t++) {
     if (t > 0) {
       applyT(a, 0, 1, a2, 0, 1); { const tmp = a; a = a2; a2 = tmp; }
@@ -631,19 +648,19 @@ function innovationsGivenLevels(y: readonly number[], phi: readonly number[], th
  * CSS residuals of the differenced series w (mean / regression already removed before differencing). `arLags` are the
  * lags (from 1) at which `phi` can differ from 0: with a missing value, only a lag that is used makes a residual missing
  */
-function cssResiduals(x: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], nCond: number, arLags: readonly number[]): { ssq: number; nu: number; resid: number[] } {
+function cssResiduals(x: readonly number[], phi: readonly number[], theta: readonly number[], delta: readonly number[], nCond: number, arLags: readonly number[]): { ssq: number; nu: number; resid: () => number[] } {
   const n = x.length; const nd = delta.length;
-  const w = new Array<number>(n).fill(NaN);
-  differenced(x, delta).forEach((v, i) => { w[i + nd] = v; });
-  const e = new Array<number>(n).fill(0); let ssq = 0, nu = 0;
+  const w = new Float64Array(n).fill(NaN);
+  if (nd === 0) w.set(x); else differenced(x, delta).forEach((v, i) => { w[i + nd] = v; });
+  const e = new Float64Array(n), ph = arLags.map((lag) => phi[lag - 1]!), q = theta.length; let ssq = 0, nu = 0;
   for (let t = nCond; t < n; t++) {
     let v = w[t]!;
-    for (const lag of arLags) v -= phi[lag - 1]! * (t - lag >= 0 ? w[t - lag]! : 0);
-    for (let j = 0; j < theta.length; j++) v -= theta[j]! * (t - j - 1 >= 0 ? e[t - j - 1]! : 0);
+    for (let i = 0; i < ph.length; i++) { const lag = arLags[i]!; v -= ph[i]! * (t - lag >= 0 ? w[t - lag]! : 0); }
+    for (let j = 0; j < q; j++) v -= theta[j]! * (t - j - 1 >= 0 ? e[t - j - 1]! : 0);
     e[t] = v;
     if (!Number.isNaN(v)) { ssq += v * v; nu++; } else e[t] = 0;
   }
-  const resid = e.map((v, t) => (t < nCond ? 0 : Number.isNaN(w[t]!) ? NaN : v));
+  const resid = (): number[] => Array.from(e, (v, t) => (t < nCond ? 0 : Number.isNaN(w[t]!) ? NaN : v));
   return { ssq, nu, resid };
 }
 
@@ -1051,6 +1068,12 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
   const combined = (columns: readonly (readonly number[])[], reg: readonly number[], t: number): number => {
     let z = columns[0]![t]!; for (let k = 0; k < nreg; k++) z -= reg[k]! * columns[k + 1]![t]!; return z;
   };
+  /** The same at every time, column by column */
+  const combinedSeries = (columns: readonly (readonly number[])[], reg: readonly number[]): number[] => {
+    const z = columns[0]!.slice();
+    for (let k = 0; k < nreg; k++) { const c = reg[k]!, column = columns[k + 1]!; for (let t = 0; t < z.length; t++) z[t]! -= c * column[t]!; }
+    return z;
+  };
   // Without the level nothing is assumed about the past levels: the likelihood is that of the differences, or with gaps
   // that of the values given those that determine the levels. (A prior of variance kappa = 1e6 is not wide beside the
   // variances of d + D of 3 or more with an AR root near 1: the log-likelihood was off by up to 7; 1.49.2, L5)
@@ -1058,21 +1081,21 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
   const levels = work && !differences ? removedParts([...diffuse!].map((j) => x.map((_, t) => (t === j ? 1 : 0))), complete, n, delta).parts : [];
   const withoutPrior = (reg: readonly number[], phi: readonly number[], theta: readonly number[]): { ssq: number; sumlog: number; nu: number } => {
     if (differences) {
-      const { ssq, sumlog, nu } = kalman(differences[0]!.map((_, t) => combined(differences, reg, t)), phi, theta, [], 0, true, new Set());
+      const { ssq, sumlog, nu } = kalman(combinedSeries(differences, reg), phi, theta, [], 0, true, new Set());
       return { ssq, sumlog, nu };
     }
-    return likelihoodGivenLevels(x.map((_, t) => combined(work!.columns, reg, t)), phi, theta, delta, levels);
+    return likelihoodGivenLevels(combinedSeries(work!.columns, reg), phi, theta, delta, levels);
   };
   const residualsWithoutPrior = (reg: readonly number[], phi: readonly number[], theta: readonly number[]): number[] => {
-    if (!differences) return innovationsGivenLevels(x.map((_, t) => combined(work!.columns, reg, t)), phi, theta, delta, levels, diffuse!);
-    return [...new Array<number>(delta.length).fill(0), ...kalman(differences[0]!.map((_, t) => combined(differences, reg, t)), phi, theta, [], 0, false, new Set()).resid];
+    if (!differences) return innovationsGivenLevels(combinedSeries(work!.columns, reg), phi, theta, delta, levels, diffuse!);
+    return [...new Array<number>(delta.length).fill(0), ...kalman(combinedSeries(differences, reg), phi, theta, [], 0, false, new Set()).resid];
   };
   let ownLevels = !work;
   const filtered = (reg: readonly number[], phi: readonly number[], theta: readonly number[], light = false): FilterResult => {
     if (!work || ownLevels) return kalman(residualSeries(reg), phi, theta, delta, kappa, light, diffuse);
     const likelihood = withoutPrior(reg, phi, theta);
     if (light) return { ...likelihood, resid: [], a: [], P: [], counted: [] };
-    const f = kalman(x.map((_, t) => combined(work.columns, reg, t)), phi, theta, delta, kappa, false, diffuse);
+    const f = kalman(combinedSeries(work.columns, reg), phi, theta, delta, kappa, false, diffuse);
     // (the state ends with the values before the last one, back to the length of the differencing)
     const lags = Math.max(phi.length, theta.length + 1);
     return { ...f, ...likelihood, a: f.a.map((v, i) => (i >= lags ? v + combined(work.removed, reg, n - 2 - (i - lags)) : v)) };
@@ -1094,7 +1117,7 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
    */
   const reportedResiduals = (f: FilterResult, reg: readonly number[], phi: readonly number[], theta: readonly number[]): number[] => {
     if (!work) return f.resid;
-    if (ownLevels) f = kalman(x.map((_, t) => combined(work.columns, reg, t)), phi, theta, delta, kappa, false, diffuse);
+    if (ownLevels) f = kalman(combinedSeries(work.columns, reg), phi, theta, delta, kappa, false, diffuse);
     const squares = (v: readonly number[]): number => v.reduce((a, e) => (Number.isNaN(e) ? a : a + e * e), 0);
     if (!ownLevels) {
       const counted = f.counted.reduce((a, t) => a + f.resid[t]! ** 2, 0);
@@ -1105,7 +1128,7 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
   };
   const split = (cf: readonly number[]): { ar: number[]; ma: number[]; sar: number[]; sma: number[]; reg: number[] } => ({
     ar: cf.slice(0, p), ma: cf.slice(p, p + q), sar: cf.slice(p + q, p + q + P), sma: cf.slice(p + q + P, narma), reg: cf.slice(narma) });
-  const residualSeries = (reg: readonly number[]): number[] => x.map((v, t) => { let z = v; for (let k = 0; k < nreg; k++) z -= reg[k]! * xreg[k]![t]!; return z; });
+  const residualSeries = (reg: readonly number[]): number[] => combinedSeries([x, ...xreg], reg);
   // transformed <-> natural parameters
   const toNatural = (u: readonly number[]): number[] => {
     if (!transformPars) return u.slice();
@@ -1324,7 +1347,7 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
     sigma2 = r.ssq / r.nu;
     nobs = x.filter((v) => !Number.isNaN(v)).length - delta.length;
     loglik = -0.5 * nobs * (Math.log(2 * Math.PI * sigma2) + 1);
-    resid = r.resid;
+    resid = r.resid();
     if (work) ownLevels = closeToOwn();
     const f = filtered(reg, phi, theta);
     model = { phi, theta, delta, a: lastState(f, reg, phi, theta), P: f.P };
