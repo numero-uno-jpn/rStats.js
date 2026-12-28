@@ -13,6 +13,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `ets` (and `holt`, `ses`, `hw`, `stlf`, `forecast` and others that use it), for additive or multiplicative errors with an additive or no trend and an additive or no season: another search. The initial states are solved for at given smoothing parameters (De Livera, Hyndman and Snyder 2010, section 3.1) and only the smoothing parameters are searched. On random series the fits take an eighth to a twentieth of the time on average, and end below the best known likelihood less often (by 0.001 or more in 2 of 408 new series, 19 before). Results change in the last digits on many series, and more where the search stopped short before. Models with a multiplicative season or trend are searched as before.
 
+- `arima` (and `forecastArima` and others that use it): without differencing, a seasonal part, regressors, missing or fixed values or `init`, and with 1 to 3 MA terms, the higher of several maxima of the likelihood is sought, by a search over the MA part alone. 1.51.1 stopped at a lower one in 59 of 275 random series (by 0.25 or more in 49), now in 8 (5); R stops there too, so results differ from R's on such series: the log-likelihood is higher, also by R's own likelihood. Such a fit takes about twice the time. `autoArima` chooses and fits as before.
+
 ### Fixed
 
 - `rmaMv` with three or more variance components and at most 40 estimates could stop at a lower maximum of the likelihood, by up to 0.7 in 2 of 458 random fits with an outlier; the standard error of one was 0.53 for 1.62. Such fits take longer (three components 9 to 14 ms on average, four 11 to 36 ms).

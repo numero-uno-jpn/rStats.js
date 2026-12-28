@@ -6,6 +6,7 @@
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { arimaFields, minRootModulus, registerScaledArima, scaledArima } from "./arima.js";
+import { besideStart } from "./arimaStarts.js";
 import { boxCox, boxCoxLambda, forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
 import { nsdiffs } from "./stl.js";
 import { tsInput } from "./input.js";
@@ -145,6 +146,10 @@ function differencePolynomial(d: number, D: number, m: number): number[] {
  *
  * With approximation, models are ranked by the CSS fits' AICc; R's printed trace adds a constant per series whose origin
  * is not known (it does not change the choice), so the trace values here are the CSS AICc themselves.
+ *
+ * The candidates and the model returned are fitted at the maximum of the likelihood beside their start, as R's; `arima`
+ * and `forecastArima` with the same order can find a higher one, often with a root on the unit circle, which the search
+ * rejects.
  *
  * @param y Numeric time series to model.
  * @param options See {@link AutoArimaOptions}; controls differencing, seasonal terms, candidate search, and approximation.
@@ -290,11 +295,11 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
   const evaluate = (s: Spec, approx: boolean): { ic: number; fit?: ForecastArimaResult } => {
     let fit: ForecastArimaResult;
     try {
-      fit = unreported(() => forecastArima(z0, {
+      fit = unreported(() => besideStart(() => forecastArima(z0, {
         order: [s.p, s.d, s.q], seasonal: [s.P, s.D, s.Q], frequency: m, includeConstant: s.constant,
         ...(lambda !== null ? { lambda } : {}), biasadj: options.biasadj ?? false, method: approx ? "CSS" : "CSS-ML",
         ...(options.xreg ? { xreg: options.xreg, ...(options.xregNames ? { xregNames: options.xregNames } : {}) } : {}),
-      }));
+      })));
     } catch (e) {
       if (e instanceof RangeError && e.message.startsWith("the regressors are collinear")) collinear ??= e;
       return { ic: Infinity };

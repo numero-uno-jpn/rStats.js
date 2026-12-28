@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (259)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (260)
 - [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1338,6 +1338,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1613 | 1.49.2 | New York closings of 2018-12-05 and 2025-01-09 | (`bizdays`, 1.49.2): the exchange was closed on both days; R's forecast package counts one more trading day in December 2018 and January 2025. | R: forecast; error of R: suspected |
 | D1661 | 1.49.2 | The likelihood of a differenced model | (`arima`, `forecastArima`, `autoArima`, 1.49.2): R gives the past levels a normal prior of variance 1e6 about 0. Its log-likelihood, sigma2, slopes and standard errors therefore depend on the level of the series and on the origin of a regressor, d = 2 with D = 1 (and D = 2) holds the term of one past level too many (−86.878 for −82.969), an observation after a long gap can leave the likelihood, and forecastArima's sigma2 grows with the level. rStats.js returns R's numbers where the prior changes the log-likelihood by at most 0.01 and sigma2 by at most 1 %, and beyond that the likelihood of the differences, which does not depend on the level. With `kappa` given: R's. A season never observed is forecast at the level of the first observation (R's prior mean is 0). | Linear algebra; R: forecast |
 | D1662 | 1.49.2 | A search that ends beside a unit root | (`arima` with d + D of 1 or more and method "ML", 1.49.2): R can stop at an AR root of 1 (ar1 1 with a standard error of 1e-13; its log-likelihood there, −89.656, leaves out the first value) where its own "CSS-ML" finds the maximum (0.97489, −90.817); rStats.js gives the latter for both, and a warning where the maximum itself lies beside a unit root. Two maxima: the higher one found. |  |
+| D1714 | 1.52.0 | Several maxima of the ARMA likelihood | (`arima`, `forecastArima`, 1.52.0): R searches from one start, the conditional sum of squares estimates, and stops at the maximum beside it, often not the highest (Wheeler and Ionides, arXiv 2310.01198). For a model with 1 to 3 MA terms and no differencing, seasonal part, regressors, missing or fixed values or `init`, rStats.js looks for the higher ones. On 272 random series R's log-likelihood was lower by more than 0.01 on 54 and higher on none; R's likelihood at the estimates of rStats.js is the same to 1e-9. `lh` with an MA(2) without a mean: -68.5337, R -68.6566 (R gives -68.5337 with `init = c(1.19, 0.99)`). `autoArima` stays at the maximum beside the start, as R, because it rejects models with a root near the unit circle. | R: base R |
 
 <a id="r-inaccurate-smoothing"></a>
 
