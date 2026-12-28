@@ -1,0 +1,12 @@
+set.seed(1)
+d <- data.frame(y = c(1.2, 2.3, 3.1, 4.8, 2.2, 5.9, 3.3, 4.1, 6.2, 7.7, 5.1, 8.8), g = rep(c("a", "b"), each = 6))
+fit <- free1way(y ~ g, data = d)
+print(confint(fit)); for (t in c("Permutation", "Wald", "LRT", "Rao")) print(confint(fit, test = t))
+library(survival); library(timeROC)
+t <- c(5, 8, 3, 9, 12, 7, 6, 11, 4, 10, 2, 13); e <- c(1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0); m <- c(3, 1, 5, 2, 1, 4, 2, 2, 6, 1, 5, 3)
+for (iid in c(TRUE, FALSE)) for (roc in c(TRUE, FALSE)) cat(iid, roc, tryCatch(timeROC(T = t, delta = e, marker = m, cause = 1, times = c(6, 9), iid = iid, ROC = roc)$AUC, error = function(e) conditionMessage(e)), "\n")
+x <- c(0.878, 0.647, 0.598, 2.05, 1.06, 1.29, 1.07, 3.14, 1.31, 1.9); y <- c(1.83, 0.5, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.3, 2.2)
+f <- free1way(c(x, y), groups = gl(2, 10)); print(confint(f)); print(confint(f, what = "AUC")); print(perm <- summary(f)$p.value)
+library(MASS)
+yy <- c(2.9, 3.5, 0.1, 1.7, 1.9, 1.8, 2.8, 1.6, 4.2, 1.8); mm <- c(1.5, -0.2, -1.4, 0.5, 1.3, -0.9, -1, 1.2, 0.8, -1.4); w <- rep(c(1, 1.5), 5)
+for (s in c("MAD", "Huber", "proposal 2")) { g <- rlm(yy ~ mm, weights = w, scale.est = s, wt.method = "inv", acc = 1e-12, maxit = 1000); cat(s, format(c(coef(g), g$s), digits = 12), "\n") }

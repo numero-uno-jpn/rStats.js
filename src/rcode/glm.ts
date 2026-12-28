@@ -26,7 +26,7 @@ const LINKS: Record<GlmFamilyName, readonly string[]> = {
 
 const LINK_NAMES = new Set(["identity", "log", "inverse", "logit", "probit", "cauchit", "cloglog", "sqrt", "1/mu^2"]);
 const VARIANCES = new Set(["constant", "mu(1-mu)", "mu", "mu^2", "mu^3"]);
-const CONTRASTS = new Set(["contr.treatment", "contr.sum", "contr.helmert"]);
+export const CONTRASTS = new Set(["contr.treatment", "contr.sum", "contr.helmert"]);
 
 /** The link as an argument of the family function; undefined where the draft refuses it */
 export function linkCode(name: GlmFamilyName, link: unknown, option: string, draft: Draft): string | undefined {
@@ -52,7 +52,7 @@ interface FamilyCode {
   linear?: boolean;
 }
 
-function familyCode(family: unknown, linkGiven: unknown, draft: Draft): FamilyCode | undefined {
+export function familyCode(family: unknown, linkGiven: unknown, draft: Draft): FamilyCode | undefined {
   if (isRef(family)) {
     if (linkGiven !== undefined) return draft.refuse("option", "with the family as an R expression, write the link in that expression", { option: "link" });
     return { text: family.text };

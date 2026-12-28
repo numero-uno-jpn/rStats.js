@@ -3,24 +3,25 @@
 // Written for rStats.js (no ported code).
 
 /**
- * Why {@link rCode} gives no code: `"function"` (no R code for this function yet), `"form"` (this form of the call, such
- * as a matrix), `"formula"` (the formula cannot be read), `"option"` (no such setting in R, or none here yet),
+ * Why {@link rCode} gives no code: `"function"` (no function of rStats.js has this
+ * name), `"not-in-r"` (R has nothing that computes the same), `"form"` (this form of the call, such
+ * as a matrix), `"formula"` (the formula cannot be read), `"option"` (no such setting in R),
  * `"value"` (this value of an argument or a setting) or `"different-in-r"` (R's result differs).
  *
  * @category R code
  */
-export type RCodeUnsupportedCode = "function" | "form" | "formula" | "option" | "value" | "different-in-r";
+export type RCodeUnsupportedCode = "function" | "not-in-r" | "form" | "formula" | "option" | "value" | "different-in-r";
 
 /**
  * What to know about the code {@link rCode} gives: `"level-order"` (the order of the levels of these variables can
  * depend on R's locale), `"string-response"` (a response of strings must be made a factor in R), `"factor-column"`
  * (a column of new data must be a factor or strings in R), `"r-version"` (an older R gives another result),
- * `"overwrites"` (`setup` overwrites variables of these names) or `"different-in-r"` (R's result differs for some
- * data).
+ * `"overwrites"` (`setup` overwrites variables of these names), `"random"` (the result depends on random numbers: set
+ * the seed in both) or `"different-in-r"` (R's result differs for some data).
  *
  * @category R code
  */
-export type RCodeNoteCode = "level-order" | "string-response" | "factor-column" | "r-version" | "overwrites" | "different-in-r";
+export type RCodeNoteCode = "level-order" | "string-response" | "factor-column" | "r-version" | "overwrites" | "random" | "different-in-r";
 
 /**
  * One entry of `unsupported` or `notes` in the result of {@link rCode}.
@@ -83,6 +84,8 @@ export interface RCodeFunction {
    * with them). test/rCode.test.ts compares the keys with the options the function takes.
    */
   options: Readonly<Record<string, "written" | "refused">>;
+  /** Positions of objects that are data, not options (for the tests) */
+  data?: readonly number[];
   /** The options for which null is a value of its own ("none") */
   nullable?: readonly string[];
   /** The place of the options among the arguments, where it is not always the last */

@@ -29,6 +29,8 @@ against R and are not a priority.
 
 ## Status
 
+1.51.1: the R code of a call for every public function (`/r-code`; 871 of 947 give code, the others a reason).
+
 1.51.0: the R code of a call (`/r-code`: `glm`, the effect sizes of contingency tables, meta-analyses, estimated marginal means,
 mixed models), and faults found by comparing with R (`ets`, `corTest`, `emmeans`, `lmer` and `glmer` with `subset`).
 

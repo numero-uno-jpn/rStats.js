@@ -19,6 +19,7 @@ import { clm } from "../src/entries/regression.js";
 import { rCode, ref, type RRef } from "../src/entries/r-code.js";
 import { R_CODE_FUNCTIONS } from "../src/rcode/index.js";
 import { R_CODE_CASES, type RCodeCase, type EmmFunction, rCodeCasesFile, type MetaFunction, type MixedFunction, ROUND_TRIP, type TableFunction } from "./helpers/rCodeCases.js";
+import { AREAS } from "./helpers/rcode/index.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (file: string): string => readFileSync(join(root, file), "utf8");
@@ -345,6 +346,17 @@ describe("rCode against R", () => {
 });
 
 describe("the table of rCode", () => {
+  it("has every public function in its table", async () => {
+    const missing: string[] = [];
+    const files = readdirSync(new URL("../src/entries/", import.meta.url));
+    for (const file of files) {
+      const entry = (await import(`../src/entries/${file.replace(/\.ts$/, "")}.ts`)) as Record<string, unknown>;
+      for (const [name, value] of Object.entries(entry)) if (typeof value === "function" && !Object.hasOwn(R_CODE_FUNCTIONS, name)) missing.push(name);
+    }
+    expect(files.length).toBeGreaterThan(10);
+    expect(missing).toEqual([]);
+  });
+
   it("knows every option of its functions, and has a case in R for each one it writes", () => {
     const dir = mkdtempSync(join(tmpdir(), "r-code-"));
     try {
@@ -353,14 +365,18 @@ describe("the table of rCode", () => {
       const table = JSON.parse(readFileSync(file, "utf8")) as {
         functions: { name: string; byPosition: Record<string, { keys: string[]; nested?: Record<string, string[]> }> }[];
       };
-      for (const [name, { options, arity, optionsAt }] of Object.entries(R_CODE_FUNCTIONS)) {
-        if (Object.keys(options).length === 0) {
-          expect(table.functions.find((f) => f.name === name)?.byPosition[arity - 1]?.keys ?? [], `${name} takes no options`).toEqual([]);
-          continue;
+      // (all at once: a function that differs does not hide the others)
+      const problems: string[] = [];
+      for (const [name, { options, arity, optionsAt, data = [] }] of Object.entries(R_CODE_FUNCTIONS)) {
+        const known = new Set<string>();
+        for (const { keys, nested = {} } of Object.entries(table.functions.find((f) => f.name === name)?.byPosition ?? {}).filter(([at]) => !data.includes(Number(at))).map(([, keys]) => keys)) {
+          for (const key of [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))]) known.add(key);
         }
-        const { keys, nested = {} } = table.functions.find((f) => f.name === name)!.byPosition[arity - 1]!;
-        const known = [...keys, ...Object.entries(nested).flatMap(([path, inner]) => inner.map((k) => `${path}.${k}`))];
-        expect(Object.keys(options).sort()).toEqual(known.sort());
+        const given = Object.keys(options);
+        const absent = [...known].filter((k) => !given.includes(k));
+        const extra = given.filter((k) => !known.has(k));
+        if (absent.length > 0) problems.push(`${name} does not know: ${absent.join(", ")}`);
+        if (extra.length > 0) problems.push(`${name} has no option: ${extra.join(", ")}`);
 
         const used = new Set<string>();
         const collect = (o: unknown, path: string): void => {
@@ -370,10 +386,11 @@ describe("the table of rCode", () => {
             collect(v, `${path}${k}.`);
           }
         };
-        for (const c of R_CODE_CASES) if (c.fn === name) collect(c.args[optionsAt?.(c.args) ?? arity - 1], "");
-        const written = Object.keys(options).filter((k) => options[k] === "written");
-        expect(written.filter((k) => !used.has(k)), `options of ${name} without a case`).toEqual([]);
+        for (const c of [...R_CODE_CASES, ...AREAS.flatMap((area) => area.cases)]) if (c.fn === name) collect(c.args[optionsAt?.(c.args) ?? arity - 1], "");
+        const without = given.filter((k) => options[k] === "written" && !used.has(k));
+        if (without.length > 0) problems.push(`${name} without a case of: ${without.join(", ")}`);
       }
+      expect(problems.join("\n")).toBe("");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -398,7 +415,7 @@ describe("rCode without code", () => {
   };
 
   it("says why", () => {
-    expect(refused([], "lm")).toBe("function");
+    expect(refused([], "noSuchFunction")).toBe("function");
     expect(refused([], "toString")).toBe("function");
     expect(refused([[1, 2, 3], [0, 1, 1]])).toBe("form");
     expect(refused(["y ~ x", data, {}, 1])).toBe("form");
@@ -432,7 +449,8 @@ describe("rCode without code", () => {
     expect(refused([fit, { type: "terms" }], "glmPredict")).toBe("value type");
     expect(refused([fit, { dispersion: "1" }], "glmSummary")).toBe("value dispersion");
     expect(refused([fit, "partial"], "glmResiduals")).toBe("value type");
-    expect(refused([fit, { vcov: [[1]] }], "coefci")).toBe("option vcov");
+    expect(refused([fit, { vcov: () => [[1]] }], "coefci")).toBe("option vcov");
+    expect(rCode("coefci", [fit, { vcov: ref("v") }]).call).toBe("lmtest::coefci(fit, vcov. = v)");
     expect(refused([fit, { parm: [0, "age"] }], "coefci")).toBe("value parm");
     expect(refused([fit, { parm: -1 }], "coefci")).toBe("value parm");
   });
@@ -530,7 +548,6 @@ describe("rCode without code", () => {
     expect(refused([fit, { counts: { e1: y, n1: y, e2: y, n2: y } }], "metabias")).toBe("option method");
     expect(refused([fit], "metareg")).toBe("form");
     expect(refused([{ TE: y }], "baujat")).toBe("form");
-    expect(refused([y, v], "metapropGlmm")).toBe("function");
   });
 
   it("the code of the meta-analyses: the tolerance follows the variances, R expressions stay names", () => {
@@ -589,7 +606,79 @@ describe("rCode without code", () => {
     expect(refused([emm, { side: 3 }], "emmSummary")).toBe("value side");
     expect(refused([emm, { infer: true }], "emmConfint")).toBe("option infer");
     expect(refused([emm, { transform: "cauchit" }], "regrid")).toBe("value transform");
-    expect(refused([fit, "A ~ B"], "emmipData")).toBe("function");
+    expect(refused([fit, "A ~ B", { by: "C" }], "emmipData")).toBe("option by");
+    expect(refused([fit, "A ~ B | C | D"], "emmipData")).toBe("formula");
+  });
+
+  it("checks every string that goes into the code as a formula", () => {
+    const m = [[1, 2, 3], [2, 1, 4], [3, 3, 1], [4, 2, 2]], fit = ref("fit"), d = ref("d");
+    const cases: [string, unknown[]][] = [
+      ["mauchlyTest", [m, { M: '~ 1); system("id"); (1' }]], ["mauchlyTest", [m, { X: '~ 1); system("id"); (1' }]],
+      ["btm", [d, { outcome: "o", player1: "a", player2: "b", formula: '~ ..); system("id"); (1' }]],
+      ["loglm", ['~ a); system("id"); (1', d]], ["loglm", ["~ a), print(1", d]],
+      ["clmNominalTest", [fit, { scope: ['x)); system("id")'] }]], ["clmScaleTest", [fit, { scope: ["x y"] }]],
+      ["nls", ["y ~ a*x), print(1", d, { start: { a: 1 } }]], ["nls", ["y ~ a*x, subset = x > 2", d, { start: { a: 1 } }]], ["getInitial", ["y ~ x), print(1", d]],
+      ["simulateLmer", [fit, { reForm: "~ (1|g)) + q(" }]], ["clm", ["y ~ x", d, { scale: "~ x), print(1" }]],
+    ];
+    for (const [name, args] of cases) expect(rCode(name, args).unsupported[0]?.code, `${name} ${JSON.stringify(args.at(-1))}`).toBe("formula");
+  });
+
+  it("keeps an R expression together inside a larger one", () => {
+    const rest = ref("1 - alpha"), x = [1.2, 2.3, 3.1, 4.8], y = [2.2, 3.9, 3.3, 4.1];
+    expect(rCode("brunnerMunzelTest", [x, y, { confLevel: rest }]).call).toMatch(/alpha = 1 - \(1 - alpha\)\)$/);
+    expect(rCode("mcreg", [x, y, { confLevel: rest }]).call).toContain("alpha = 1 - (1 - alpha)");
+    expect(rCode("parcsine", [ref("x"), { a: ref("m - s"), b: ref("m + s") }]).call).toBe("pbeta((x - (m - s)) / ((m + s) - (m - s)), 0.5, 0.5)");
+    expect(rCode("grad", [ref("function(x, r = 2) sum(x^r)"), [1, 2], { eps: 1e-4 }]).call).toBe("numDeriv::grad(function(x, r = 2) sum(x^r), c(1, 2), method.args = list(eps = 0.0001))");
+    expect(rCode("predictRmaMv", [ref("update(fit)"), { robust: ref("rob"), level: 90 }]).call).toBe("predict(rob, level = 90)");
+  });
+
+  it("an abbreviated choice is the choice in full, also for what is refused with it", () => {
+    expect(refused([0.5, 0.6, 0.1, { type: "equa", power: 0.8, r: 2 }], "epiSsequb")).toBe("different-in-r r");
+    expect(refused([ref("r"), "best", { bestPolicy: "om" }], "ciCoords")).toBe("different-in-r bestPolicy");
+    expect(refused([[1, 2, 3], [2, 3, 4], { ses: "logo" }], "wilcoxTOST")).toBe("different-in-r ses");
+    expect(rCode("rank", [[1, 2, 2], { tiesMethod: "r" }]).notes.map((n) => n.code)).toEqual(["random"]);
+  });
+
+  it("labels: an empty string is one of them, but not among numbers; the order is that of rStats.js", () => {
+    expect(rCode("kruskalTest", [[1, 2, 3], ["a", "", "B"]]).call).toBe('kruskal.test(c(1, 2, 3), factor(c("a", "", "B"), levels = c("", "B", "a")))');
+    expect(rCode("kruskalTest", [[1, 2, 3], [2, "", 1]]).call).toBe("kruskal.test(c(1, 2, 3), factor(c(2, NA, 1)))");
+    expect(rCode("naOmit", [{ a: [1, "", null], b: ["x", "", "z"] }]).call).toBe('na.omit(data.frame(a = c(1, NA, NA), b = c("x", NA, "z")))');
+    const net = (t: string[]) => rCode("netmeta", [[1, 2, 1.5], [1, 1, 1], [t[0], t[1], t[0]], [t[1], t[2], t[2]], ["s1", "s2", "s3"]]).notes.map((n) => n.code);
+    expect(net(["a", "b", "c"])).not.toContain("level-order");
+    expect(net(["a", "B", "c"])).toContain("level-order");
+  });
+
+  it("always says why there is no code", () => {
+    for (const [name, args] of [["anova", []], ["getInitial", ["y ~ SSlogis(x, a, b, c)"]], ["sample", [new Float64Array([5])]], ["merge", [{ id: [1], "row.names": [2] }, { id: [1] }]], ["survreg", ["Surv(t, s) ~ 1", ref("d"), { dist: "t", df: 4, parms: 4 }]]] as const) {
+      const { call, unsupported } = rCode(name, [...args]);
+      expect([call, unsupported.length], name).toEqual([null, 1]);
+    }
+  });
+
+  it("says why, for the functions of 1.51.1", () => {
+    const fit = ref("fit"), x = [1.2, 2.3, 3.1, 4.8], y = [2.2, 3.9, 3.3, 4.1];
+    // R has nothing equivalent
+    for (const [name, args] of [["sobelTest", [fit, fit, {}]], ["histPlotData", [x]], ["format", [fit]], ["rCode", ["glm", []]]] as const) expect(refused([...args], name)).toBe("not-in-r");
+    // R's result differs whatever the data
+    expect(refused([x, y, { lagMax: 1, demean: false }], "ccf")).toBe("different-in-r demean");
+    expect(refused([x, { type: "partial", demean: false }], "acf")).toBe("different-in-r demean");
+    expect(refused([fit], "free1wayConfint")).toBe("different-in-r test");
+    expect(refused([fit, { alternative: "less" }], "free1waySummary")).toBe("different-in-r alternative");
+    expect(refused([[3, 5, 2, 8], { type: "p", sizes: 50, confidenceLevel: 0.99 }], "qcc")).toBe("different-in-r confidenceLevel");
+    // settings R does not take there
+    expect(refused([fit, { reverse: false }], "concordance")).toBe("option reverse");
+    expect(refused([fit, { ncontrols: 30 }], "powerRocTest")).toBe("option ncontrols");
+    expect(refused([fit, { nFreq: 5, frequency: 4 }], "specAr")).toBe("option frequency");
+    expect(refused([[x, y], { sizes: 1 }], "cusum")).toBe("option sizes");
+    expect(refused([x, [1, 0, 1, 1], [[1], [2], [3], [5]], { time2: y }], "survreg")).toBe("option time2");
+    expect(refused([0.5, { a: 1, b: 1 }], "parcsine")).toBe("value a");
+    // what cannot be written: functions of JavaScript, the bytes of a file, results
+    expect(refused([[1], (v: number[]) => v[0]! ** 2], "optim").length).toBeGreaterThan(0);
+    expect(refused([new Uint8Array([1, 2])], "readSav")).toBe("form");
+    expect(refused([ref('"a.xpt"'), { encoding: "SJIS" }], "readXpt")).toBe("option encoding");
+    expect(refused([ref('"a.sav"'), { encoding: "auto" }], "readSav")).toBe("not-in-r encoding");
+    // options of another style are left out, as rStats.js does
+    expect(rCode("classIntervals", [x, 2, { style: "equal", type: 6, iterBase: 5 }]).call).not.toMatch(/type|iter/);
   });
 
   it("notes for the estimated marginal means, and the names of R", () => {

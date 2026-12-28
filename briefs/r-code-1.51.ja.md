@@ -208,8 +208,31 @@ rCode("glm", ["y ~ age + group", ref("data"), { family: "binomial", levels: { y:
 4. 形を Issue #35 に書いて Studio に見てもらう (書く前にユーザーに確認)。
 5. 次の分野へ。範囲はその都度ユーザーに確認。分割表の効果量と区間、メタ分析、推定周辺平均、混合モデルは**実装済み** (2026-12-27)。
 
+## 1.51.1: すべての公開関数へ (2026-12-28、claude-code-work #46)
+
+- 範囲と版はユーザーの決定。**公開関数 947 のすべてが対応表にある**: 871 がコードを返し、70 は `not-in-r`、6 は必ず `different-in-r`
+  (`glmConfint`・`trimfill`・`ppr`・`pprPredict`・`bootTTOST`・`powerStratify`)。関数を足して対応表に入れ忘れると `test/rCode.test.ts` が失敗する。
+- 宣言で書ける関数は `simple.ts` の `simple({ r, args, options, … })`。書けないものは `write` を書く。いつも断るものは `none(…)`。
+- 照合の例は分野ごと: `test/helpers/rcode/<分野>.ts` → `node scripts/r-code-areas.mjs <分野>` → `npm run oracle -- r-code-<分野>` → `test/rCodeAreas.test.ts`。
+  R の画像が違う分野は `platform` と `image` で指定する (TrialSize は amd64、forecast は 9.1.0 の画像)。
+- 手で書いた例だけでは足りない。**既存の例の設定を無作為に混ぜて R で流す**と、18 の関数で、R が止まる設定、R では効かない設定、注意の抜けが見つかった。
+- R の既定の収束の条件が粗い関数は、コードに細かい条件を書く。それでも合わないことがあるもの (`ets`・`arima` など) は `notes`。
+- 乱数を使う関数は `notes` の `random`。種は使う側が両方で同じに決める。
+- JavaScript の関数、前の結果のオブジェクト、ファイルの中身は書き写せない。`ref` で R の名前を渡してもらう。
+- 0 から数える位置は、R の 1 から数える位置に直して書く。結果の側の位置の違いは `notes`。
+- 見つかった、差異の一覧にない違いは `experiments/r-code-1511/findings.md`。計算のコードは変えていない。
+
 ## 参考
 
 - Studio の試作 (コミット 6fd25672): 対応表 `src/services/r-functions.js`、組み立て `src/services/analysis-code.js`。
   そのまま写さない。試作の `glmConfint` は `Wald` を扱うが、rStats.js にその設定はない。照合の基準も「値の 9 割が 1e-3 以内」で緩い。
 - デモの R のコード (`demo/examples.json` の `r`): R と照合済みの書き方の例。
+
+### 独立したレビューで直したもの (2026-12-28)
+
+- **空文字列のラベル**: 文字列のラベルの中では 1 つの群、数の中では欠測 (ライブラリの `naLabels` と同じ)。
+- **水準の順**: 書き出した文字列は、水準をコードポイント順に付けて `factor()` にする。`factor()` にできないもの (netmeta、`pivotWider` の `namesSort`、混合モデルのシミュレーション、`ref`) は `level-order` の注記。R の `C.UTF-8` は並び順では `en_US` と同じなので、確かめるときは `LC_ALL=C` を相手にする。
+- **`ref` の式**: より大きな式に入れるときは括弧で包む (`text.ts` の `operand`)。
+- **選択肢の省略形**: 断る・知らせるの判断の前に、完全な形に直す (`simple.ts` の `inFull`)。
+- **式の文字列**: すべて解析してから書く。解析できないものは `formula` で断る。
+- **コードがないときは必ず理由を返す。**

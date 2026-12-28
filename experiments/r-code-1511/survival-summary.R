@@ -1,0 +1,6 @@
+library(survival)
+d <- data.frame(time = c(61, 92, 30, 245, 182, 400, 120, 300, 15, 210, 150, 365, 75, 270, 45, 330, 92, 210), status = c(1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1), g = rep(c("m", "f"), 9), age = c(62, 55, 70, 48, 66, 51, 59, 73, 68, 45, 57, 50, 64, 61, 71, 53, 60, 49), site = rep(c("a", "b", "c"), 6))
+s <- summary(survfit(Surv(time, status) ~ g, d), censored = TRUE, rmean = 200)
+print(s$time); print(s$table)
+f <- coxph(Surv(time, status) ~ age + frailty(site), d)
+print(coef(f)); print(f$loglik); print(f$frail)

@@ -291,7 +291,7 @@ cases[["anova-none"]] <- function() {
 cases[["anova-dispersion"]] <- function() {
   data <- data.frame(y = c("No", "No", "Yes", "No", "Yes", "Yes", "No", "Yes", "Yes", "No", "Yes", "No", "Yes", "Yes", "No", "No"), z = c(0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0), yes = c(2, 3, 5, 1, 6, 4, 2, 7, 5, 3, 6, 2, 5, 8, 3, 1), no = c(6, 4, 3, 7, 2, 5, 6, 1, 4, 5, 3, 7, 2, 1, 4, 8), count = c(2, 3, 6, 1, 9, 7, 3, 11, 8, 2, 12, 4, 7, 14, 3, 2), size = c(1.2, 2.5, 3.1, 0.8, 4.4, 3.9, 1.7, 5.2, 4.1, 1.1, 6.3, 2.2, 3.6, 7.1, 1.9, 1.4), age = c(31, 45, 38, 52, 60, 41, 35, 58, 47, 39, 62, 55, 44, 66, 50, 33), group = c("b", "a", "c", "a", "b", "c", "c", "b", "a", "b", "c", "a", "b", "c", "a", "b"), smoker = c(TRUE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, TRUE, FALSE, TRUE), dose = c(10, 1, 5, 10, 1, 5, 1, 10, 5, 1, 5, 10, 10, 1, 5, 1), w = c(1, 2, 1, 3, 1, 2, 2, 1, 1, 1, 2, 3, 1, 2, 1, 1), t = c(1, 2, 2, 1, 3, 2, 1, 3, 2, 1, 4, 2, 2, 4, 1, 1), check.names = FALSE)
   fit <- glm(size ~ age + group, data = data, family = Gamma(link = "log"))
-  anova(fit, dispersion = 0.2)
+  anova(fit, test = "Chisq", dispersion = 0.2)
 }
 cases[["anova-two"]] <- function() {
   data <- data.frame(y = c("No", "No", "Yes", "No", "Yes", "Yes", "No", "Yes", "Yes", "No", "Yes", "No", "Yes", "Yes", "No", "No"), z = c(0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0), yes = c(2, 3, 5, 1, 6, 4, 2, 7, 5, 3, 6, 2, 5, 8, 3, 1), no = c(6, 4, 3, 7, 2, 5, 6, 1, 4, 5, 3, 7, 2, 1, 4, 8), count = c(2, 3, 6, 1, 9, 7, 3, 11, 8, 2, 12, 4, 7, 14, 3, 2), size = c(1.2, 2.5, 3.1, 0.8, 4.4, 3.9, 1.7, 5.2, 4.1, 1.1, 6.3, 2.2, 3.6, 7.1, 1.9, 1.4), age = c(31, 45, 38, 52, 60, 41, 35, 58, 47, 39, 62, 55, 44, 66, 50, 33), group = c("b", "a", "c", "a", "b", "c", "c", "b", "a", "b", "c", "a", "b", "c", "a", "b"), smoker = c(TRUE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, TRUE, FALSE, TRUE), dose = c(10, 1, 5, 10, 1, 5, 1, 10, 5, 1, 5, 10, 10, 1, 5, 1), w = c(1, 2, 1, 3, 1, 2, 2, 1, 1, 1, 2, 3, 1, 2, 1, 1), t = c(1, 2, 2, 1, 3, 2, 1, 3, 2, 1, 4, 2, 2, 4, 1, 1), check.names = FALSE)
@@ -3389,4 +3389,4 @@ cases[["mixed-glmer-confint-norm"]] <- function() {
   fit <- lme4::glmer(n ~ A + x + (1 | g), data = d, family = poisson(), control = lme4::glmerControl(optimizer = "bobyqa", optCtrl = list(rhoend = 1e-9, maxfun = 1e5), tolPwrss = 1e-12))
   confint(fit, method = "boot", nsim = 40, boot.type = "norm", seed = 5)
 }
-cases_md5 <- "de24878d9b819acb61cc131965324626"
+cases_md5 <- "a0bb1d7ad19d33be65a49cd89a56cef7"

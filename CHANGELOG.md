@@ -7,6 +7,20 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.51.1 - 2026-12-28
+
+### Changed
+
+- `rCode` (`/r-code`) knows every public function, not only 64: the tests of means, ranks, proportions and correlations, linear and other regression models, survival, time series, multivariate and causal analyses, smoothing, distributions, power, linear algebra, tables of data, readers of files and the rest. 871 of the 947 functions give R code; the code of 3,089 calls was run in R 4.6.2 and its results compared, and so were about 6,700 calls with mixed settings. For 70 functions, such as the data of plots and readable output, R has nothing equivalent; for 6 (`glmConfint`, `trimfill`, `ppr`, `pprPredict`, `bootTTOST`, `powerStratify`) its result differs.
+- `rCode`: a new reason in `unsupported`, `"not-in-r"`: R has nothing that computes the same. `"function"` now means only that rStats.js has no function of that name. A new code in `notes`, `"random"`: the result depends on random numbers.
+- `rCode("coefci", …)`: `vcov` is written: a matrix, or the result of `vcovHC` or `vcovCL` in R as `ref("v")`.
+
+### Fixed
+
+- `rCode("glmAnova", …)` with `dispersion` and no `test`: the code names the test, `test = "Chisq"`. For a negative binomial family with a fixed theta and no `test`, a note says that R gives the table without a test.
+
+No calculation changed.
+
 ## 1.51.0 - 2026-12-27
 
 ### Added

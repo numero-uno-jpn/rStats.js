@@ -10,7 +10,7 @@ import { formulaText, isFormulaName, isRef, isVector, NotWritable, rArg, rCall, 
 import type { Draft } from "./types.js";
 
 /** Functions a formula may call for other models only (survival) */
-const OTHER_MODELS = new Set(["strata", "cluster", "Surv", "tt", "frailty", "frailty.gamma", "frailty.gaussian"]);
+export const OTHER_MODELS = new Set(["strata", "cluster", "Surv", "tt", "frailty", "frailty.gamma", "frailty.gaussian"]);
 
 interface Variables {
   /** Every column the formula uses, the response first */
@@ -135,6 +135,12 @@ export interface FrameOptions {
   factorResponse?: boolean;
   /** A formula with random-effects terms, (x | g) */
   bars?: boolean;
+  /** A formula with Error() terms (aov) */
+  error?: boolean;
+  /** Functions of OTHER_MODELS that have a meaning here (survival) */
+  allowed?: readonly string[];
+  /** The response is Surv(...): the levels of its last variable code the event, [censored, event] */
+  survival?: boolean;
   /** A formula without a response (moderators) */
   oneSided?: boolean;
 }
@@ -160,8 +166,14 @@ function columnCode(column: unknown, levels: unknown, factor: boolean): string {
   return rCall("factor", [rVector(values), rArg("levels", rVector(found))]);
 }
 
+/** The event of Surv() from its two values, [censored, event]: 0, 1, or missing */
+export function eventCode(column: string, levels: unknown): string {
+  if (!isVector(levels) || levels.length !== 2) throw new NotWritable("the levels of the event must be two values, [censored, event]");
+  return `match(${column}, ${rVector(levels)}) - 1`;
+}
+
 /** Names that data.frame() takes as its own arguments */
-const FRAME_ARGUMENTS = new Set(["row.names", "check.rows", "check.names", "fix.empty.names", "stringsAsFactors"]);
+export const FRAME_ARGUMENTS = new Set(["row.names", "check.rows", "check.names", "fix.empty.names", "stringsAsFactors"]);
 
 /**
  * Writes the formula and the data. With the data as the name of a data frame (ref("data")) the levels become lines of
@@ -171,18 +183,25 @@ export function modelFrameCode(formula: unknown, data: unknown, options: FrameOp
   if (typeof formula !== "string") return draft.refuse("form", "only the form with a formula (a string) has R code");
   let parsed: ParsedFormula;
   try {
-    parsed = parseFormula(formula, false, options.bars === true, true);
+    parsed = parseFormula(formula, options.error === true, options.bars === true, true);
   } catch (e) {
     return draft.refuse("formula", (e as Error).message);
   }
   if ((parsed.response === undefined) !== (options.oneSided === true)) return draft.refuse("formula", `the formula has ${options.oneSided ? "a" : "no"} response`);
   if (options.bars === true && splitBarTerms(parsed.rhs).bars.length === 0) return draft.refuse("formula", "the formula has no random-effects term, such as (1 | g)");
   const vars = variablesOf(parsed);
-  const other = [...vars.calls].find((fn) => OTHER_MODELS.has(fn));
+  const other = [...vars.calls].find((fn) => OTHER_MODELS.has(fn) && options.allowed?.includes(fn) !== true);
   if (other !== undefined) return draft.refuse("formula", `${other}() has no meaning in the formula of this model`);
   if (!namesAllowed(vars.all, draft)) return undefined;
   const lost = vars.dot ? undefined : [...vars.inGroups].find((name) => !vars.terms.has(name));
   if (lost !== undefined) return draft.refuse("different-in-r", `R does not find '${lost}' in a call among the groups of (… | group): make the group a column of the data.`);
+  let event: string | undefined;
+  if (options.survival === true) {
+    const response = parsed.responseExpr;
+    if (response?.t !== "call" || response.fn !== "Surv") return draft.refuse("formula", "the response must be Surv(time, status) or Surv(start, stop, status)");
+    const last = response.args.at(-1)?.value;
+    event = last?.t === "name" ? last.v : undefined;
+  }
   // (library(), not splines::ns(): the call is part of the names of the coefficients)
   if (vars.calls.has("ns") || vars.calls.has("bs")) {
     draft.packages.add("splines");
@@ -211,7 +230,7 @@ export function modelFrameCode(formula: unknown, data: unknown, options: FrameOp
       if (!isName(frame)) return draft.refuse("form", "with levels the data must be the name of a data frame, as in ref(\"data\")", { option: "levels" });
       for (const name of used) {
         const column = `${frame}$${rName(name)}`;
-        draft.setup.push(`${column} <- ${rCall("factor", [column, rArg("levels", rVector(levelsOf[name]))])}`);
+        draft.setup.push(name === event ? `${column} <- ${eventCode(column, levelsOf[name])}` : `${column} <- ${rCall("factor", [column, rArg("levels", rVector(levelsOf[name]))])}`);
       }
     }
     const open = vars.asFactors.filter((name) => !given.includes(name) && name !== response);
@@ -231,6 +250,11 @@ export function modelFrameCode(formula: unknown, data: unknown, options: FrameOp
   const unknown = names.filter((name) => isRef(columns[name]) && !given.includes(name));
   notes(unknown.filter((name) => name !== response && (vars.dot || vars.asFactors.includes(name))), options.factorResponse === true && response !== undefined && unknown.includes(response));
   const written = names.map((name) => {
+    if (name === event) {
+      const column = columns[name];
+      if (levelsOf[name] !== undefined) return rArg(rName(name), eventCode(isRef(column) ? column.text : rVector(column), levelsOf[name]));
+      if (isVector(column) && holdsStrings(column)) throw new NotWritable(`the event '${name}' holds strings: give its levels, [censored, event]`);
+    }
     const factor = vars.dot || vars.asFactors.includes(name) || (options.factorResponse === true && name === response);
     return rArg(rName(name), columnCode(columns[name], levelsOf[name], factor));
   });

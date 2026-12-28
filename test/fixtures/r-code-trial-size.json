@@ -1,0 +1,28 @@
+{
+  "function": "rCode",
+  "r_version": "R version 4.6.2 (2026-10-29)",
+  "cases_md5": "9a0872a893978bb6bd7f6f49cf1fdec3",
+  "cases": [
+    {"id":"twoSampleProportionEquality-plain","warnings":[],"values":["69.658807642348165"]},
+    {"id":"twoSampleProportionEquivalence-plain","warnings":[],"values":["132.26386463809422"]},
+    {"id":"twoSampleProportionNis-plain","warnings":[],"values":["157.65520941650394"]},
+    {"id":"twoSampleMeanEquality-plain","warnings":[],"values":["94.186556812189025"]},
+    {"id":"twoSampleMeanEquivalence-plain","warnings":[],"values":["190.30771890373276"]},
+    {"id":"twoSampleMeanNis-plain","warnings":[],"values":["137.39016071155029"]},
+    {"id":"twoSampleSurvivalEquality-plain","warnings":[],"values":["40.177519290718898"]},
+    {"id":"twoSampleSurvivalEquivalence-plain","warnings":[],"values":["247.93944477611234"]},
+    {"id":"twoSampleSurvivalNis-plain","warnings":[],"values":["49.449694746001157"]},
+    {"id":"coxEquality-plain","warnings":[],"values":["80.090609534174348"]},
+    {"id":"coxEquivalence-plain","warnings":[],"values":["267.6202297083741"]},
+    {"id":"coxNis-plain","warnings":[],"values":["772.8196540024702"]},
+    {"id":"mcnemarSampleSize-plain","warnings":[],"values":["58.632237910611785"]},
+    {"id":"wpCorrelation-0","warnings":[],"values":["50","0.29999999999999999","0.050000000000000003","0.57287310989345086"]},
+    {"id":"wpCorrelation-1","warnings":[],"values":["84.949316617505474","0.29999999999999999","0.050000000000000003","0.80000000000000004"]},
+    {"id":"wpCorrelation-2","warnings":[],"values":["50","0.38380743139539009","0.050000000000000003","0.80000000000000004"]},
+    {"id":"wpCorrelation-3","warnings":[],"values":["50","0.40000000000000002","0.01","0.46487370998289956"]},
+    {"id":"wpRmanova-0","warnings":[],"values":["30","0.35999999999999999","0.36704285852078289"]},
+    {"id":"wpRmanova-1","warnings":[],"values":["30","0.35999999999999999","0.10827482176392927"]},
+    {"id":"wpRmanova-2","warnings":[],"values":["107.25599432360194","0.35999999999999999","0.80000000000000004"]},
+    {"id":"wpRmanova-3","warnings":[],"values":["60","0.4114930944648863","0.80000000000000004"]}
+  ]
+}

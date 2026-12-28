@@ -1,0 +1,12 @@
+{
+  "function": "rCode",
+  "r_version": "R version 4.6.2 (2026-10-29)",
+  "cases_md5": "1abe12d21fe590dc52dab1db22b61b5b",
+  "cases": [
+    {"id":"powerFree1wayTest-0","warnings":[],"values":["15","0.4891563642853019"]},
+    {"id":"powerFree1wayTest-1","warnings":[],"values":["12","0.62653907138962872"]},
+    {"id":"powerFree1wayTest-2","warnings":[],"values":["10","0.75343001157296707"]},
+    {"id":"powerFree1wayTest-3","warnings":[],"values":["43","0.80716959650116415"]},
+    {"id":"powerFree1wayTest-4","warnings":[],"values":["12","0.41359853023615084"]}
+  ]
+}
