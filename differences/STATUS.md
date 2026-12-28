@@ -277,7 +277,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.2 | 109 | 16 | 7 | 38 | 45 | 1 |  | 2 |
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
-| 1.51.2 | 3 | 3 |  |  |  |  |  |  |
+| 1.52.0 | 3 | 3 |  |  |  |  |  |  |
 
 ## Reports to R and package authors
 
