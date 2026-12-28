@@ -29,6 +29,10 @@ against R and are not a priority.
 
 ## Status
 
+1.52.0: the functions solved by a numerical search, measured against many starts and corrected where they stopped at a lower
+maximum (`ets`, `arima`, `holtWinters`, `factanal`, `structTS`, `omega`, `nls`, `rmaMv`), and faster `glmnet`, `glmer`, `clmm`,
+`smoothSpline`, `loess` and `fisherTest`.
+
 1.51.1: the R code of a call for every public function (`/r-code`; 871 of 947 give code, the others a reason).
 
 1.51.0: the R code of a call (`/r-code`: `glm`, the effect sizes of contingency tables, meta-analyses, estimated marginal means,

@@ -18,7 +18,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 5.2 KB gzipped).
 
-Status: **1.51.1.** The goal is to cover the numerical core of R's
+Status: **1.52.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -339,23 +339,23 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 5.6 KB |
 | `setSeed`, `rnorm` | 6.2 KB |
 | `solve` / `svd` / `eigen` | 5.7 / 5.7 / 8.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 39.1 / 33.3 / 54.4 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 39.1 / 33.5 / 54.4 KB |
 | `qbeta` / `pt` and `qt` | 48.5 / 45.2 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 60.4 / 79.6 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.4 / 103.4 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.1 / 98.9 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 70.2 / 31.3 / 18.8 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.5 / 86.8; 89.4 KB |
-| `coxme` with all its methods (from `/mixed`) | 72.4 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.2 / 133.8 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 61.4 / 30.1 KB |
-| the influence diagnostics of lm and glm (from `/tests`) | 54.4 KB |
-| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 59.5 / 10.7 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 60.4 / 80.3 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 46.6 / 103.7 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 71.6 / 99.3 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 70.2 / 32.1 / 20.2 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 42.5 / 86.8; 90.6 KB |
+| `coxme` with all its methods (from `/mixed`) | 72.5 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 38.6 / 109.5 / 134.4 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 61.7 / 30.1 KB |
+| the influence diagnostics of lm and glm (from `/tests`) | 55.2 KB |
+| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 59.9 / 11.0 KB |
 | `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 24.0 / 33.2 KB |
-| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 19.9 KB |
+| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 8.1 / 20.7 KB |
 | `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 8.0 / 81.2 KB |
-| everything in the main entry point (`dist/rstats.js`) | 650.3 KB |
-| everything in `/emmeans` | 178.9 KB |
+| everything in the main entry point (`dist/rstats.js`) | 651.9 KB |
+| everything in `/emmeans` | 179.9 KB |
 
 (`npm run size` measures these.)
 
@@ -373,7 +373,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.51.1/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.52.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```
