@@ -2175,6 +2175,56 @@
       ]
     },
     {
+      "id": "D1718",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **The search for the variances stopping short** (`structTS`, `naKalman`, 1.52.0): R searches from one start with steps of 0.001\n  var(x) / 100, about the size of the variance of a slope, and can stop below the maximum or at a lower one. Without `init`,\n  `fixed` and `optimControl` rStats.js also starts from a grid of the ratios of the variances, and returns a point whose\n  log-likelihood is higher by more than 0.01. On 214 random series R's fit was lower by more than that on 15 and higher on\n  none; R's own filter gives the log-likelihoods of rStats.js on all 214.",
+        "ja": "- **分散の探索が途中で止まる場合** (`structTS`、`naKalman`、1.52.0): R は 1 つの開始点から、var(x) / 100 の 0.001 倍の刻みで探します。\n  この刻みは傾きの分散と同じくらいの大きさなので、最大値の手前や低い山で止まることがあります。`init`・`fixed`・`optimControl` の\n  指定がなければ、rStats.js は分散の比の格子からも始め、対数尤度が 0.01 を超えて高い点があればそれを返します。乱数の系列 214 件で、\n  R の当てはめは 15 件でこれより低く、高い例はありませんでした。rStats.js の対数尤度は、214 件とも R 自身のフィルタの値と一致します。"
+      },
+      "functions": [
+        "naKalman",
+        "structTS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/structts.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1664",
       "kind": "item",
       "section": {

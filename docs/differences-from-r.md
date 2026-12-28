@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (263)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (264)
 - [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1342,6 +1342,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1662 | 1.49.2 | A search that ends beside a unit root | (`arima` with d + D of 1 or more and method "ML", 1.49.2): R can stop at an AR root of 1 (ar1 1 with a standard error of 1e-13; its log-likelihood there, −89.656, leaves out the first value) where its own "CSS-ML" finds the maximum (0.97489, −90.817); rStats.js gives the latter for both, and a warning where the maximum itself lies beside a unit root. Two maxima: the higher one found. |  |
 | D1714 | 1.52.0 | Several maxima of the ARMA likelihood | (`arima`, `forecastArima`, 1.52.0): R searches from one start, the conditional sum of squares estimates, and stops at the maximum beside it, often not the highest (Wheeler and Ionides, arXiv 2310.01198). For a model with 1 to 3 MA terms (P and Q up to 1) and no regressors, missing or fixed values or `init`, rStats.js looks for the higher ones. On 272 random series R's log-likelihood was lower by more than 0.01 on 54 and higher on none (157 with a seasonal part or differencing: 28 and 1); R's likelihood at the estimates of rStats.js is the same to 1e-9 (4e-4 with differencing). `lh` with an MA(2) without a mean: -68.5337, R -68.6566 (R gives -68.5337 with `init = c(1.19, 0.99)`). `autoArima` stays at the maximum beside the start, as R, because it rejects models with a root near the unit circle. | R: base R |
 | D1715 | 1.52.0 | Several minima of the sum of squares | (`holtWinters`, 1.52.0): R searches from one start (alpha 0.3, beta and gamma 0.1) and stops at the minimum beside it. rStats.js also looks from the low points of a grid of the parameters and returns the smallest. On 12,587 random series 1.51.1, which searched as R, was above the best by 0.01 or more in the log-likelihood on 445, now on 38. R's SSE at the parameters of rStats.js (given to `HoltWinters()`) is the same. |  |
+| D1718 | 1.52.0 | The search for the variances stopping short | (`structTS`, `naKalman`, 1.52.0): R searches from one start with steps of 0.001 var(x) / 100, about the size of the variance of a slope, and can stop below the maximum or at a lower one. Without `init`, `fixed` and `optimControl` rStats.js also starts from a grid of the ratios of the variances, and returns a point whose log-likelihood is higher by more than 0.01. On 214 random series R's fit was lower by more than that on 15 and higher on none; R's own filter gives the log-likelihoods of rStats.js on all 214. | R: base R |
 
 <a id="r-inaccurate-smoothing"></a>
 

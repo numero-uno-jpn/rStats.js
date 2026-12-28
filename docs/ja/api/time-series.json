@@ -4210,9 +4210,9 @@
     "ja": "最初の値が欠測の場合、値が 2 個未満の場合、定数の系列の場合、\"BSM\" の frequency が 2 以上の整数でない場合、または `init` / `fixed` の長さが誤っている、もしくは値が不正な場合は RangeError です。"
   },
   "structTS#summary": {
-    "hash": "0bc2f99862c8",
-    "en": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;\nother starts can end at other local optima, as R's).",
-    "ja": "基本的な構造時系列モデル (ローカルレベル、ローカル線形トレンド、またはダミー変数による季節成分付き) を最尤法で当てはめます。R の `StructTS()` と同等です。分散は R と相対誤差約 1e-6 で一致します (R の既定の初期値と最適化手法の場合。ほかの初期値では、R と同じく別の局所最適に至ることがあります)。"
+    "hash": "a6362fdf5ee4",
+    "en": "Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.\nEquivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search\nreaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 0.01\nis looked for and returned.",
+    "ja": "基本的な構造時系列モデル (ローカルレベル、ローカル線形トレンド、またはダミー変数による季節成分付き) を最尤法で当てはめます。R の `StructTS()` と同等です。R の探索が最大値に着く場合、分散は R と相対誤差約 1e-6 で一致します。`init`・`fixed`・`optimControl` の指定がなければ、対数尤度が 0.01 を超えて高い点を探し、あればそれを返します。"
   },
   "terasvirtaTest#@param options": {
     "hash": "7b063ce1b6e5",

@@ -154,10 +154,37 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
   return [S1, S2, N];
 }
 
+/** The ratios of the variances to the largest one that ratioStarts looks at, and the least of them */
+const LEAST_RATIO = 1e-6;
+const RATIOS = [LEAST_RATIO, 1e-4, 1e-2, 1];
+
+/**
+ * Starts for the np variances: with the prior variance far above them the likelihood gives their common size for given
+ * ratios (sum v^2 / F over N; Harvey 1989, "Forecasting, structural time series models and the Kalman filter", 3.4), so
+ * that a grid of the ratios alone shows where its maxima are: the best three grid points without a better neighbour
+ */
+function ratioStarts(np: number, filter: (variances: number[]) => [number, number, number]): number[][] {
+  const levels = RATIOS, top = levels.length - 1;
+  const points = new Map<string, { at: number[]; value: number; start: number[] }>();
+  for (let code = 0; code < levels.length ** np; code++) {
+    const at = Array.from({ length: np }, (_, i) => Math.floor(code / levels.length ** i) % levels.length);
+    if (!at.includes(top)) continue;
+    const ratios = at.map((l) => levels[l]!), [S1, S2, N] = filter(ratios), size = S2 / N;
+    const value = S1 + N * Math.log(size);
+    if (Number.isFinite(value)) points.set(at.join(), { at, value, start: ratios.map((r) => r * size) });
+  }
+  const isLowest = ({ at, value }: { at: number[]; value: number }): boolean => at.every((l, i) => [l - 1, l + 1].every((next) => {
+    const beside = points.get(at.map((v, j) => (j === i ? next : v)).join());
+    return beside === undefined || beside.value >= value;
+  }));
+  return [...points.values()].filter(isLowest).sort((a, b) => a.value - b.value).slice(0, 3).map(({ start }) => start);
+}
+
 /**
  * Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.
- * Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative (R's default start and optimiser;
- * other starts can end at other local optima, as R's).
+ * Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search
+ * reaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 0.01
+ * is looked for and returned.
  *
  * @example
  * ```ts
@@ -225,7 +252,30 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   };
   const start = init.filter((_, i) => free[i]).map((v) => v / vx);
   const nf = start.length;
-  const opt = unreported(() => optim(start, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) }));
+  const search = (from: number[]) => unreported(() => optim(from, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) }));
+  let opt = search(start);
+  // that search stops short where a variance (the slope's above all) is near its steps of 0.001 var(x) / 100, or at a lower
+  // maximum: below the largest log-likelihood by more than 0.01 in 7% of random series (experiments/multimodal-survey).
+  // So the standard deviations are searched for too, each in units of its start, and a clearly more likely point is taken
+  if (options.init === undefined && options.optimControl === undefined && free.every(Boolean)) {
+    const climb = (from: readonly number[], reltol: number): { th: number[]; value: number } => {
+      const best = unreported(() => optim(from.map(() => 1), (r) => {
+        const v = objective(r.map((q, k) => q * q * from[k]!));
+        return Number.isFinite(v) ? v : 1e300;
+      }, { method: "BFGS", control: { reltol, ndeps: from.map(() => 1e-5) } }));
+      return { th: best.par.map((q, k) => q * q * from[k]!), value: best.value };
+    };
+    const least = LEAST_RATIO * Math.max(...opt.par);
+    const starts = [opt.par.map((v) => Math.max(v, least)), ...ratioStarts(np, (th) => pieces(y, modelOf(type, f, full(th), a0, P0)))];
+    const [first] = starts.map((from) => climb(from, 1e-7)).sort((a, b) => a.value - b.value);
+    let { th, value } = climb(first!.th.map((v) => Math.max(v, LEAST_RATIO * Math.max(...first!.th))), 1e-12);
+    // a variance on its way to 0 is 0 where that is as likely
+    for (let k = 0; k < np; k++) {
+      const without = th.map((v, i) => (i === k ? 0 : v)), at = objective(without);
+      if (at <= value + 1e-10) { th = without; value = Math.min(at, value); }
+    }
+    if ((opt.value - value) * obs.length > 0.01) opt = { ...opt, par: th, value, convergence: 0 };
+  }
   // (the search may leave the bound 0 by its rounding)
   const variances = full(opt.par.map((v) => Math.max(0, v)));
   const modelZ = modelOf(type, f, variances, a0, P0);
