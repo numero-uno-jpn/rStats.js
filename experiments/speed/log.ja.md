@@ -61,3 +61,5 @@
 - `fisherTest` (4×4): 184 → 65 ms (R 6 ms)。節のキーを文字列から数にした。
 - 前の版と 4,078 件ずつ比べて、どちらも同じビット。
 - `rlm` は 2 万行で 0.35 秒 (R 0.01 秒)。R は相対変化 1e-4 で止まり、rStats.js は 1e-10 まで反復するため。そのままにする。
+
+呼び方を直して測り直した分 (2 万行、`cooks` だけ 5,000 行): `survdiff` 33 ms (R 16)、`survreg` 385 ms (R 50)、`bartlettTest` 12 ms (R 3.5)、`table` 2.6 ms (R 0.9)、`lmInfluenceMeasures` 37 ms (R 13)。`pam` は rStats.js にない。
