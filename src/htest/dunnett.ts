@@ -52,8 +52,8 @@ function wholeLine(f: (x: number) => number, lower = -Infinity, checked = false)
   return checked && failed && !(r.abserr <= 1e-6 * Math.abs(r.result)) ? NaN : r.result;
 }
 
-/** The most nodes of {@link trapezoid} */
-const MOST_NODES = 4000;
+/** The most nodes of {@link trapezoid}, and the most at its first step: with more QUADPACK is faster */
+const MOST_NODES = 4000, MOST_FIRST = 1000;
 
 /**
  * The integral over [from, to] of a smooth function that is negligible beyond (at `from` too, or even about it: `half`),
@@ -63,6 +63,7 @@ const MOST_NODES = 4000;
  */
 function trapezoid(f: (x: number) => number, from: number, to: number, step: number, half: boolean): number | undefined {
   let n = Math.max(8, Math.ceil((to - from) / step)), h = (to - from) / n;
+  if (n > MOST_FIRST) return undefined;
   let sum = (half ? 0.5 : 1) * f(from) + f(to);
   for (let i = 1; i < n; i++) sum += f(from + i * h);
   while (2 * n <= MOST_NODES) {

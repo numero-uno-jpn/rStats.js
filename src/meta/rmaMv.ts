@@ -1452,7 +1452,7 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
   if (variances.length > 2) for (const i of variances) line(grid, (t) => at.map((z, j) => (j === i ? 0 : variances.includes(j) ? t : z)));
   // (three components with values of their own: a maximum with two large and one small is on none of the lines above, 2 of
   // 458 random fits, experiments/rmamv-certified/log.ja.md. With many estimates another maximum is rare and a point dear)
-  if (variances.length > 2 && k <= 40) {
+  if (variances.length > 2 && variances.length <= 6 && k <= 40) {
     const high = 4 * (squares + maxOf(v)) / k, low = Math.max(minOf(positive), 1e-3 * high), size = 7;
     const points = [0, ...Array.from({ length: size - 1 }, (_, q) => low * (high / low) ** (q / (size - 2)))];
     variances.forEach((a, x) => variances.slice(x + 1).forEach((b, w) => variances.slice(x + w + 2).forEach((c) => {

@@ -516,6 +516,7 @@ function fitOne(
   const columns = Array.from({ length: p }, (_, j) => Float64Array.from(x, (row) => row[j]!));
   let converged = false, passes = 0;
   const maxSweeps = Math.min(2000, maxit);
+  let atRounding = false;
   // maxit bounds the passes over the data of this lambda, the sweeps of every reweighting together (it bounded the
   // reweightings alone, each of up to 2000 sweeps: a fit that does not converge ran 2e8 sweeps, minutes; 1.35.1 P3,
   // fuzz1351-regression-glmnet. R's maxit bounds the passes of the whole path)
@@ -533,7 +534,7 @@ function fitOne(
     // every step, so that a coefficient takes a pass over its column, not over the whole data; with many rows by the
     // covariance updates of section 2.2, where the gradient g follows the steps through the cross-products of the columns,
     // whatever the number of rows. Both start from the data at every reweighting
-    const r = Float64Array.from(working), cross = n > 2 * p ? crossProducts(x, columns, workWeight, family === "gaussian" ? weights : undefined) : undefined;
+    const r = Float64Array.from(working), cross = n > 2 * p && !atRounding ? crossProducts(x, columns, workWeight, family === "gaussian" ? weights : undefined) : undefined;
     let own: Float64Array, total = 0, g0 = 0;
     const g = new Float64Array(p), dot = (c: Float64Array): number => { let v = 0; for (let i = 0; i < n; i++) v += workWeight[i]! * c[i]! * r[i]!; return v; };
     for (let i = 0; i < n; i++) { total += workWeight[i]!; g0 += workWeight[i]! * r[i]!; }
@@ -597,6 +598,8 @@ function fitOne(
     }
     // (coefficients that are not numbers cannot converge: stop at once rather than run to maxit)
     if (Number.isNaN(change)) break;
+    // (steps that go on within the rounding of the running gradient: on with the residuals, which follow the data)
+    if (!innerConverged && change <= 1e-8 * (1 + scale)) atRounding = true;
     if (change <= thresh * (1 + scale) && innerConverged) {
       // (or within the rounding of the gradient's sums: a column near 1e308 standardized left a residual of 7e-10 at
       // thresh 1e-10, and each lambda ran maxit passes; 1.35.1 P3, p3p, fuzz1351-regression-glmnet case 542)

@@ -128,10 +128,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `lmerTest` | 17 | 2 | 5 | 3 | 6 |  | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
 | `ordinal` | 16 | 1 | 4 | 3 | 6 |  | 1 | 1 |
+| `pwr` | 16 | 3 | 9 | 1 | 3 |  |  |  |
 | `TOSTER` | 16 | 2 | 4 | 4 | 6 |  |  |  |
 | `geepack` | 15 | 1 | 3 | 2 | 6 | 3 |  |  |
 | `psych` | 15 | 4 | 1 | 2 | 7 |  |  | 1 |
-| `pwr` | 15 | 2 | 9 | 1 | 3 |  |  |  |
 | `haven` | 14 |  | 1 | 1 | 12 |  |  |  |
 | `ca` | 13 |  | 3 | 6 | 2 |  | 1 | 1 |
 | `car` | 13 | 1 | 7 |  | 4 | 1 |  |  |

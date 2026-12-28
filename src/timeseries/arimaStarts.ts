@@ -106,15 +106,16 @@ interface Orders { p: number; q: number; P: number; Q: number; period: number; w
 
 const gridsOf = ({ q, P, Q }: Orders): (readonly number[])[] => [...Array.from({ length: q }, () => (q > MOST_FINE ? FEW_POINTS : POINTS)), ...(Q ? [SEASONAL_MA] : []), ...(P ? [SEASONAL_AR] : [])];
 const sizeOf = (grids: readonly (readonly number[])[]): number => grids.reduce((a, g) => a * g.length, 1);
-/** The most operations of a grid (about half a second) */
-const MOST_WORK = 4e8;
+/** The most operations of a grid (about half a second), and of that of 4 or 5 MA terms, whose many tops take as long again */
+const MOST_WORK = 4e8, MOST_WORK_OF_MANY = 1e8;
 /** The longest period with Phi searched: a fit of period 52 with one takes most of a minute, and each start as long again */
 const MOST_PERIOD = 24;
 /** Whether the n values (after differencing) are enough for the search over the model, and the grid is not too large */
 export function canSearch(n: number, orders: Orders): boolean {
   const { p, q, P, Q, period } = orders;
   if (q + Q === 0 || q > (P + Q > 0 ? MOST_FINE : MOST_Q) || P > 1 || Q > 1 || n - P * period < 4 * p + 3 * q + 3 || (Q > 0 && n < 2 * period + 3)) return false;
-  return P + Q === 0 || (P * period <= MOST_PERIOD && sizeOf(gridsOf(orders)) * n * (q + Q * period + p + 2) ** 2 / 2 <= MOST_WORK);
+  const work = sizeOf(gridsOf(orders)) * n * (q + Q * period + p + 2) ** 2 / 2;
+  return P + Q === 0 ? q <= MOST_FINE || work <= MOST_WORK_OF_MANY : P * period <= MOST_PERIOD && work <= MOST_WORK;
 }
 
 /**

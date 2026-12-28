@@ -1109,7 +1109,10 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   // The sum of squares can have several minima, and a start can lead nowhere: from the low points of a grid of the shape of
   // the curve too, for a clearly smaller sum of squares or where there is no fit yet (1.52.0; experiments/multimodal-survey)
   if (turned && algorithm !== "plinear" && ssInput !== undefined && dataNames.has(ssInput) && control.maxiter >= 100) {
+    // (a rising SSweibull with pwr of the other sign has Asym at x = 0 and not at the far end: the sign of the first fit stands)
+    const power = ssCall.model === "SSweibull" && !compareBoth && fitted?.converged ? fitted.values[parameterNames.findIndex(name => canonicalOf(name) === "pwr")] : undefined;
     for (const p of separableStarts(ssCall.model, rows.map(i => dataColumns[ssInput]![i]!), y, weights)) {
+      if (power !== undefined && power * p.pwr! < 0) continue;
       const from = parameterNames.map(name => p[canonicalOf(name)] ?? Number.NaN);
       if (Object.keys(p).length !== from.length || !from.every((v, i) => v >= lower[i]! && v <= upper[i]!)) continue;
       for (const newtonSteps of algorithm === "port" ? [false] : [false, true]) {

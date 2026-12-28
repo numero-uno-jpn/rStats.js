@@ -15,4 +15,7 @@ describe("pDunnettUpper with one comparison", () => {
   it("is the tail of the normal distribution", () => {
     for (const c of [0.5, 3, 28.4912]) near(pDunnettUpper(c, [0.9859], Infinity, false), pnorm(c, { lowerTail: false }));
   });
+  it("with a group far larger than the control", () => {
+    for (const c of [1, 3]) near(pDunnettUpper(c, [0.99999], 7, true), 2 * pt(c, 7, { lowerTail: false }));
+  });
 });

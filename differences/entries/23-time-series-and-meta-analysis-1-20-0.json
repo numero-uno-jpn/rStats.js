@@ -2191,8 +2191,8 @@
       },
       "version": "1.52.0",
       "text": {
-        "en": "- **Several minima of the sum of squares of a self-starting model** (`nls`, `getInitial`, 1.52.0): R fits such a model from one\n  start and stops at the minimum beside it, or with an error. Without `start` rStats.js also starts from the low points of a grid\n  of the shape of the curve and returns the smallest sum of squares. On 82 random data sets where one start was not enough, R's\n  fit had a larger sum of squares on 38 and an error on 29; from the estimates of rStats.js R agrees with it on all 82.",
-        "ja": "- **自己開始モデルの残差平方和に谷が複数ある場合** (`nls`、`getInitial`、1.52.0): R は 1 つの開始点から当てはめ、その近くの谷で\n  止まるか、エラーになります。`start` の指定がなければ、rStats.js は曲線の形の格子の低い点からも始め、残差平方和が最も小さいものを\n  返します。開始点 1 つでは足りない乱数のデータ 82 件で、R は 38 件で残差平方和が大きく、29 件でエラーでした。rStats.js の\n  推定値から始めると、82 件とも R と一致します。"
+        "en": "- **Several minima of the sum of squares of a self-starting model** (`nls`, `getInitial`, 1.52.0): R fits such a model from one\n  start and stops at the minimum beside it, or with an error. Without `start` rStats.js also starts from the low points of a grid\n  of the shape of the curve and returns the smallest sum of squares. On 82 random data sets where one start was not enough, R's\n  fit had a larger sum of squares on 38 and an error on 29; from the estimates of rStats.js R agrees with it on all 82.\n  A rising `SSweibull` keeps the sign of `pwr` of the first fit, also where the other sign has a smaller sum of squares: `Asym` would\n  then be the value at x = 0.",
+        "ja": "- **自己開始モデルの残差平方和に谷が複数ある場合** (`nls`、`getInitial`、1.52.0): R は 1 つの開始点から当てはめ、その近くの谷で\n  止まるか、エラーになります。`start` の指定がなければ、rStats.js は曲線の形の格子の低い点からも始め、残差平方和が最も小さいものを\n  返します。開始点 1 つでは足りない乱数のデータ 82 件で、R は 38 件で残差平方和が大きく、29 件でエラーでした。rStats.js の\n  推定値から始めると、82 件とも R と一致します。\n  右上がりの `SSweibull` では、`pwr` の符号が逆の解のほうが残差平方和が小さくても、最初の当てはめの符号を保ちます。逆の符号では\n  `Asym` が x = 0 の値になるためです。"
       },
       "functions": [
         "getInitial",
@@ -2222,6 +2222,7 @@
       "notes": "",
       "tags": [
         "area:regression",
+        "pkg:pwr",
         "topic:convergence",
         "topic:random"
       ]
