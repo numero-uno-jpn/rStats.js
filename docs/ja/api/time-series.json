@@ -3180,9 +3180,9 @@
     "ja": "平滑化する数値の時系列。"
   },
   "holtWinters#summary": {
-    "hash": "f906a09a760c",
-    "en": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.\nEquivalent to R's `HoltWinters()`.",
-    "ja": "Holt-Winters フィルタリングです (stats の `HoltWinters()`): トレンド成分と季節成分を任意に含む指数平滑化です。最初の start.periods 周期から decompose() で初期値を求め、SSE を最小化するパラメータを推定します。R と同じく、季節の当てはめ (gamma が `false` でない) には 1 を超える frequency が必要で、0 以下の frequency はエラーです。\nR の `HoltWinters()` と同等です。"
+    "hash": "c272e58b9260",
+    "en": "Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,\nthe start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a\nseasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error. The SSE can have\nseveral minima: the smallest is sought from a grid of the parameters, where R stays at the one beside its start.\nEquivalent to R's `HoltWinters()`.",
+    "ja": "Holt-Winters フィルタリングです (stats の `HoltWinters()`): トレンド成分と季節成分を任意に含む指数平滑化です。最初の start.periods 周期から decompose() で初期値を求め、SSE を最小化するパラメータを推定します。R と同じく、季節の当てはめ (gamma が `false` でない) には 1 を超える frequency が必要で、0 以下の frequency はエラーです。SSE には極小が複数あることがあります。係数の格子から最も小さいものを探します (R は開始点のそばの極小に留まります)。\nR の `HoltWinters()` と同等です。"
   },
   "hw#@param options": {
     "hash": "c14f9223be16",

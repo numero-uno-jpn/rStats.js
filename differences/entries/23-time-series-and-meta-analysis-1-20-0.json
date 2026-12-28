@@ -2026,6 +2026,55 @@
       ]
     },
     {
+      "id": "D1715",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.51.2",
+      "text": {
+        "en": "- **Several minima of the sum of squares** (`holtWinters`, 1.51.2): R searches from one start (alpha 0.3, beta and gamma 0.1) and\n  stops at the minimum beside it. rStats.js also looks from the low points of a grid of the parameters and returns the smallest.\n  On 12,587 random series 1.51.1, which searched as R, was above the best by 0.01 or more in the log-likelihood on 445, now on 38.\n  R's SSE at the parameters of rStats.js (given to `HoltWinters()`) is the same.",
+        "ja": "- **二乗和の極小が複数ある場合** (`holtWinters`、1.51.2): R は 1 つの開始点 (alpha 0.3、beta と gamma 0.1) から探し、その近くの\n  極小で止まります。rStats.js は係数の格子の低い点からも探し、最も小さいものを返します。乱数の系列 12,587 件で、R と同じ探し方の\n  1.51.1 は 445 件で対数尤度にして 0.01 以上悪い解でしたが、38 件に減りました。rStats.js の係数を `HoltWinters()` に渡すと、R の SSE も\n  同じ値になります。"
+      },
+      "functions": [
+        "holtWinters"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/holtwinters.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1664",
       "kind": "item",
       "section": {
