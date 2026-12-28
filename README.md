@@ -16,7 +16,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
   with camelCase keys: `pt(q, df, { lowerTail: false })` is R's `pt(q, df, lower.tail = FALSE)`.
   Results are plain objects that `JSON.stringify` cleanly.
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
-  (`pnorm` alone is 5.2 KB gzipped).
+  (`pnorm` alone is 5.6 KB gzipped).
 
 Status: **1.52.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
