@@ -639,7 +639,8 @@ export const KNOWN: KnownFuzz[] = [
       agreesWithout(c, ["zeroLimit", "sentinel", "tinyRidge", "short", "newoffset", "ties"]) === undefined,
     reason: "D1273 (NEW-reg-85, r-inaccurate): R's glmnet does not fit a column whose values are near 1e154 or larger (its sums of squares overflow) or whose deviations are below 1e-60: the coefficient is 0 (or 9.9e35, R's stand-in for an infinite limit) at every lambda, standardized or not (experiments/check1351-p3p-glmnetprobe5.txt (2)); rStats.js fits it by its size, the standardized fit not depending on the column's units. Checked: rStats.js with such columns set to 0 gives R's values, with R's lambdas where R's automatic path is not rStats.js's (R takes it from the column it does not fit); a limit of 0, R's short path and R stopping short as their knowns below, and NEW-reg-87: R's coefficients near 1e-36 at the first lambda of a ridge path (alpha 0), counted in its df (experiments/check1351-p3p-glmnetprobe5.txt (6): df 3 3 3; rStats.js's 0), taken as 0 where both are below 1e-30",
   })),
-  ...["glmnet", "cv.glmnet"].map((fn): KnownFuzz => ({
+  // (until 1.52.0 also cv.glmnet: its cases with a limit of 0 have every coefficient 0, and rStats.js no longer ends those paths)
+  ...["glmnet"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => zeroLimit(c) && agreesWithout(c, ["zeroLimit", "sentinel", "tinyRidge", "short", "ties"])?.zeroLimit === true &&
       agreesWithout(c, ["sentinel", "tinyRidge", "short", "ties"]) === undefined,
@@ -772,8 +773,8 @@ export const PARTS: FuzzPart[] = [
   { name: "cv3", fns: ["cv.glmnet"], select: (c) => c.set !== 1351001 },
   { name: "predict", fns: ["coef.glmnet", "predict.glmnet"], select: () => true },
 ];
-/** the known differences of cv.glmnet that only the cases of the array's seed 1351003 show (owned by part cv3) */
+/** the known differences of cv.glmnet that only the cases of the array's seed 1351003 show (owned by part cv3; the ties since 1.52.0) */
 const CV3_ONLY = new Set<KnownFuzz>(KNOWN.filter((k) => k.fn === "cv.glmnet" &&
-  (k.when === rLambdaSentinel || /\(NEW-reg-91[,)]|^Rounding \(note\) with NEW-reg-86|here with R's coefficients near 1e-36/.test(k.reason))));
+  (k.when === rLambdaSentinel || /\(NEW-reg-91[,)]|^Rounding \(note\) with NEW-reg-86|here with R's coefficients near 1e-36|^Rounding \(note\): lambda\.min and/.test(k.reason))));
 export const ownerOf = (k: KnownFuzz): string => (CV3_ONLY.has(k) ? "cv3" : PARTS.find((p) => p.fns.includes(k.fn))!.name);
 export const checkPart = (name: string): Record<string, number> => checkFuzzPart(EXP, CALLS, KNOWN, PARTS, name, ownerOf);

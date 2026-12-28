@@ -20,6 +20,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `factanal`: the highest of several maxima of the likelihood is sought, also from starts with one uniqueness at its lower bound (unless `control.start` is given). 1.51.1 stopped at a lower one on 66 of 2,514 random data sets, now on 1; R's default stops there too, so the loadings, uniquenesses and test differ from R's on such data. Other results are the same. A fit takes about 7 ms for 0.7 with 5 to 12 variables, 0.2 s for 15 ms with 30.
 
 - `nls` with a self-starting model and no `start` (and `getInitial`): the smallest of several minima of the sum of squares is sought, from a grid of the parameters of the shape alone, the others being a linear regression there (Golub and Pereyra 1973). On random data 1.51.1 stopped at a larger one or with an error in 87 of 2,141 fits (mostly `SSweibull` and `SSbiexp`), now in 3 of 1,574; R's own starts do so too. A fit takes about 16 ms for 7.
+- `glmnet` and `cvGlmnet` (gaussian, binomial and poisson): 10 to 20 times as fast (a path of 100 lambdas on 400 rows of 19 columns 0.03 s for 0.46), by the updates of Friedman, Hastie and Tibshirani (2010). The coefficients are the same to about 1e-9.
 
 ### Fixed
 
@@ -27,6 +28,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `ets`: a series that a model fits exactly (1, 2, 1, 3 repeated, with `"AAA"`) gave the error "no model able to be fitted".
 - `dunnettTest`, `glhtDunnett`, `kwManyOneConoverTest`, `kwManyOneDunnTest` and `manyOneUTest`: the p-values are computed about 25 times as fast (1.5 ms for 41 with three groups), by the trapezoidal rule (Trefethen and Weideman 2014). They are the same to 12 digits, except some below about 1e-120, which were far too small (1e-194 for 1.6e-131).
 - `arima`, `autoArima` and the functions that use them, and `structTS`: a shorter Kalman filter. On 240 monthly values `arima` with a seasonal part takes a fifth to a third of the time, `autoArima` 5.5 s for 35 and `structTS` 0.08 s for 1. The results are the same up to where the search stops; an (0,1,1) model of a constant series is now an error, as other models of one (its variance was rounding, 1e-31).
+- `glmnet`: with `fdev: 0`, and where every coefficient is 0, a path no longer ends early by the rounding of the deviance ratio, which is 0 for the null model (was up to 1e-16).
 
 ## 1.51.1 - 2026-12-28
 

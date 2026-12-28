@@ -477,6 +477,32 @@ function scalarKktResidual(
   return maximum;
 }
 
+interface CrossProducts { weights: readonly number[]; products: Float64Array; own: Float64Array; sums: Float64Array }
+/** Those of the last weights with which a design was fitted (all of a gaussian path has the same), or that it has none */
+const KEPT = new WeakMap<object, { weights: readonly number[]; cross: CrossProducts | undefined }>();
+
+/**
+ * X'WX (p x p), its diagonal and the weighted sums of the columns; undefined where a column is far from 0 against its spread or
+ * its square is out of range: the differences of these products would have lost its digits. `kept`: the weights they are kept by
+ */
+function crossProducts(x: object, columns: readonly Float64Array[], weights: readonly number[], kept: readonly number[] | undefined): CrossProducts | undefined {
+  const known = kept && KEPT.get(x);
+  if (known && known.weights === kept) return known.cross;
+  const p = columns.length, n = weights.length, products = new Float64Array(p * p), sums = new Float64Array(p), own = new Float64Array(p), weighted = new Float64Array(n);
+  let total = 0, usable = true;
+  for (const w of weights) total += w;
+  for (let j = 0; j < p && usable; j++) {
+    const c = columns[j]!;
+    for (let i = 0; i < n; i++) { weighted[i] = weights[i]! * c[i]!; sums[j]! += weighted[i]!; }
+    for (let k = j; k < p; k++) { const d = columns[k]!; let v = 0; for (let i = 0; i < n; i++) v += weighted[i]! * d[i]!; products[j * p + k] = v; products[k * p + j] = v; }
+    own[j] = products[j * p + j]!;
+    usable = Number.isFinite(own[j]!) && (own[j] === 0 || (own[j]! > 1e-200 && sums[j]! ** 2 / total < 0.999 * own[j]!));
+  }
+  const cross = usable ? { weights, products, own, sums } : undefined;
+  if (kept) KEPT.set(x, { weights: kept, cross });
+  return cross;
+}
+
 function fitOne(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], offset: readonly number[],
   family: "gaussian" | "binomial" | "poisson", alpha: number, lambda: number, start: number[], intercept: boolean,
@@ -487,6 +513,7 @@ function fitOne(
   let a0 = start[0] ?? 0;
   const beta = start.slice(1);
   let eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
+  const columns = Array.from({ length: p }, (_, j) => Float64Array.from(x, (row) => row[j]!));
   let converged = false, passes = 0;
   const maxSweeps = Math.min(2000, maxit);
   // maxit bounds the passes over the data of this lambda, the sweeps of every reweighting together (it bounded the
@@ -494,47 +521,50 @@ function fitOne(
   // fuzz1351-regression-glmnet. R's maxit bounds the passes of the whole path)
   for (let outer = 0; outer < maxit && passes < maxit; outer++) {
     const oldA = a0, oldB = beta.slice();
-    const workWeight = new Array<number>(n), target = new Array<number>(n);
+    const workWeight = new Array<number>(n), working = new Array<number>(n);
     for (let i = 0; i < n; i++) {
       const mu = inverseLink(eta[i]!, family);
       const derivative = family === "gaussian" ? 1 :
         family === "binomial" ? Math.max(1e-12, mu * (1 - mu)) : Math.max(1e-12, mu);
       workWeight[i] = weights[i]! * derivative;
-      target[i] = eta[i]! + (y[i]! - mu) / derivative - offset[i]!;
+      working[i] = (y[i]! - mu) / derivative;
     }
+    // Coordinate descent (Friedman, Hastie and Tibshirani 2010): by the naive updates of section 2.1 the residuals r follow
+    // every step, so that a coefficient takes a pass over its column, not over the whole data; with many rows by the
+    // covariance updates of section 2.2, where the gradient g follows the steps through the cross-products of the columns,
+    // whatever the number of rows. Both start from the data at every reweighting
+    const r = Float64Array.from(working), cross = n > 2 * p ? crossProducts(x, columns, workWeight, family === "gaussian" ? weights : undefined) : undefined;
+    let own: Float64Array, total = 0, g0 = 0;
+    const g = new Float64Array(p), dot = (c: Float64Array): number => { let v = 0; for (let i = 0; i < n; i++) v += workWeight[i]! * c[i]! * r[i]!; return v; };
+    for (let i = 0; i < n; i++) { total += workWeight[i]!; g0 += workWeight[i]! * r[i]!; }
+    if (cross) { own = cross.own; columns.forEach((c, j) => { g[j] = dot(c); }); } else own = Float64Array.from(columns, (c) => { let v = 0; for (let i = 0; i < n; i++) v += workWeight[i]! * c[i]! * c[i]!; return v; });
     let innerConverged = false;
     for (let sweep = 0; sweep < maxSweeps && passes < maxit; sweep++) {
       passes++;
-      const sweepA = a0, sweepB = beta.slice();
-      if (intercept) {
-        let numerator = 0, denominator = 0;
-        for (let i = 0; i < n; i++) {
-          let residual = target[i]!;
-          for (let j = 0; j < p; j++) residual -= x[i]![j]! * beta[j]!;
-          numerator += workWeight[i]! * residual;
-          denominator += workWeight[i]!;
+      let change = 0, scale = 0;
+      if (intercept && total > 0) {
+        if (!cross) { g0 = 0; for (let i = 0; i < n; i++) g0 += workWeight[i]! * r[i]!; }
+        const step = g0 / total;
+        a0 += step;
+        if (step !== 0) {
+          if (cross) { g0 = 0; for (let j = 0; j < p; j++) g[j]! -= step * cross.sums[j]!; } else for (let i = 0; i < n; i++) r[i]! -= step;
         }
-        if (denominator > 0) a0 = numerator / denominator;
+        change = Math.abs(step);
       }
+      scale = Math.abs(a0);
       for (let j = 0; j < p; j++) {
-        let numerator = 0, denominator = 0;
-        for (let i = 0; i < n; i++) {
-          let partial = target[i]! - a0;
-          for (let k = 0; k < p; k++) if (k !== j) partial -= x[i]![k]! * beta[k]!;
-          const w = workWeight[i]!, xj = x[i]![j]!;
-          numerator += w * xj * partial;
-          denominator += w * xj * xj;
+        const c = columns[j]!, old = beta[j]!, curvature = own[j]! / n + lambda * (1 - alpha) * ridgePenalty[j]!;
+        // (the square of a column can overflow: no product with a coefficient of 0)
+        const gradient = (cross ? g[j]! : dot(c)) + (old === 0 ? 0 : own[j]! * old);
+        const value = Math.max(lower[j]!, Math.min(upper[j]!, curvature > 0 ? soft(gradient / n, lambda * alpha * penalty[j]!) / curvature : 0));
+        const step = value - old;
+        if (step !== 0) {
+          beta[j] = value;
+          if (cross) { const o = j * p; g0 -= step * cross.sums[j]!; for (let k = 0; k < p; k++) g[k]! -= step * cross.products[o + k]!; } else for (let i = 0; i < n; i++) r[i]! -= step * c[i]!;
         }
-        const curvature = denominator / n + lambda * (1 - alpha) * ridgePenalty[j]!;
-        const value = curvature > 0
-          ? soft(numerator / n, lambda * alpha * penalty[j]!) / curvature
-          : 0;
-        beta[j] = Math.max(lower[j]!, Math.min(upper[j]!, value));
-      }
-      let change = Math.abs(a0 - sweepA), scale = Math.abs(a0);
-      for (let j = 0; j < p; j++) {
-        change = Math.max(change, Math.abs(beta[j]! - sweepB[j]!));
-        scale = Math.max(scale, Math.abs(beta[j]!));
+        // (NaN goes through both)
+        change = Math.max(change, Math.abs(step));
+        scale = Math.max(scale, Math.abs(value));
       }
       if (change <= Math.max(thresh * 0.001, Number.EPSILON * 4 * (1 + scale))) { innerConverged = true; break; }
     }
@@ -760,7 +790,8 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     a0.push(originalIntercept);
     beta.push(originalBeta);
     df.push(active);
-    const currentDevRatio = nullDev === 0 ? 0 : 1 - deviance(y, fit.eta, w, family) / nullDev;
+    // (the null model where every coefficient is 0: a ratio of rounding, 1e-16, ended the path or did not)
+    const currentDevRatio = fit.beta.every((v) => v === 0) ? 0 : nullDev === 0 ? 0 : 1 - deviance(y, fit.eta, w, family) / nullDev;
     const previousDevRatio = devRatio.length ? devRatio[devRatio.length - 1]! : undefined;
     devRatio.push(currentDevRatio);
     converged.push(fit.converged);
@@ -768,7 +799,7 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R), from
     // the 5th lambda on (glmnet.control's mnlam, "minimum number of path points": R's paths, user lambdas included,
     // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
-    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
+    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (fdev > 0 && previousDevRatio !== undefined &&
         currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
     if (options.lambda === undefined && devRatio.length >= MIN_PATH_POINTS && active > dfmax) break;
   }
@@ -1172,7 +1203,7 @@ function glmnetMultinomial(
     // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R), from
     // the 5th lambda on (glmnet.control's mnlam, "minimum number of path points": R's paths, user lambdas included,
     // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
-    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (previousDevRatio !== undefined &&
+    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (fdev > 0 && previousDevRatio !== undefined &&
         currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
     if (options.lambda === undefined && devRatio.length >= MIN_PATH_POINTS && classDf.some(v => v > dfmax)) break;
   }
