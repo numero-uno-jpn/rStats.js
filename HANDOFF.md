@@ -4,13 +4,30 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## 今の状態: 1.51.0 を公開済み (2026-12-27)
+## 今の状態: 1.52.0 を公開済み (2026-12-29)
 
-main 01bf2d3de、タグ v1.51.0 (ビルドつきのコミットに移る)。npm の最新は rStats.js 1.51.0 と rstats-ui 0.6.1。中身は CHANGELOG の 1.51.0。
-確認済み: 公開用の CI (81644a54a、Linux の Node 22・24 とブラウザ)、npm の latest、npm から入れた版の `/r-code`、jsDelivr の 19 の入口と参照先 517 ファイル、API のページ (英日)、公開中のデモ (R との比較 536 件がすべて一致)。claude-code-work #35 は公開を報告して閉じた。
+main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最新は rStats.js 1.52.0。中身は CHANGELOG の 1.52.0。
+確認済み: ブランチと main の CI (Linux の Node 22・24 とブラウザ)、npm の latest と中身 (手元の build と一致)、jsDelivr の `dist` の JS 653 ファイル (npm の中身と一致)、API のページ (英日)、公開中のデモ (検定 75・モデル 96・データセット 28・時系列 57 の例がすべて一致、エラーなし。ほかのタブは見ていない)。
+
+### 1.52.0 でしたこと
+
+- **数値の探索で解く関数を測り、低い山に止まるものを直した** (ユーザーの方針: 継ぎ足しの試行より先に論文を調べる): `ets` (初期状態を回帰で解く)、`arima` (MA の格子、D1714)、`holtWinters` (D1715)、`factanal` (D1716)、`nls` (D1717)、`structTS` (D1718)、`omega` (D1719)、`rmaMv`、`smoothRoc`。R が途中で止まるデータでは R と値が変わる。記録は `experiments/ets-profile/`・`arima-starts/`・`rmamv-certified/`・`multimodal-survey/log.ja.md`。
+- **速くした**: `glmnet`、`glmer`、`clmm`、`smoothSpline`、`loess`、`fisherTest`、長い系列の `arima` など。R との比較は `experiments/speed/log.ja.md`。
+- 独立レビュー (1 体): 値の誤りはなし。指摘は 1 つを除いて直した。残り: `includeMean: false` の `arima` を 0 から遠いデータに使うと、どの版でも不安定 (120 件中、1.51.1 より良い 31、悪い 17)。
+- **CI で落ちた例**: `stlf` の 1 例 (値 1e8、変動 1e-5) は、Node 22 の Linux だけ A と M の選択が入れ替わる。既知の差異を Mac で「もう違わない」と消すときは、Linux の Node 22 でも確かめる (違うなら `optional: true`)。
+- 作業は worktree `.claude/worktrees/w-1.52` (ブランチ `dev/w-1.52`)。公開済み。消すのはユーザーに聞いてから。
+- 比較記事 (Qiita と dev.to) の更新原稿を作った (2026-12-29)。反映はユーザー。
+
+### 1.51.1 でしたこと
+
+- **`/r-code` をすべての公開関数に広げた** (claude-code-work #46): 947 関数のうち 871 がコードを出す (3,089 例を R 4.6.2 で照合)。70 は `not-in-r`、6 (`glmConfint`・`trimfill`・`ppr`・`pprPredict`・`bootTTOST`・`powerStratify`) は結果がいつも違うので出さない。設計と理由は `briefs/r-code-1.51.ja.md`。
+- 分野ごとの例は `test/helpers/rcode/<分野>.ts`。変えたら `node scripts/r-code-areas.mjs <分野>` → `npm run oracle -- r-code-<分野>` → `npx vitest run test/rCodeAreas.test.ts test/rCode.test.ts`。関数を足して対応表に書き忘れると `test/rCode.test.ts` が落ちる。
+- #47 (`glmAnova` の負の二項分布) も直した。#46 と #47 は返信して閉じた (2026-12-29)。
+- 計算のコードは変えていない。照合で見つかった問題は「次にやること」の 0。
 
 ### 始めるとき
 
+- 1.51.1 の作業は worktree `.claude/worktrees/w-1.51.1` (ブランチ `dev/w-1.51.1`)。公開済み。消すのはユーザーに聞いてから。
 - 1.51.0 の作業は worktree `.claude/worktrees/w-1.51` (ブランチ `dev/w-1.51`)。公開済み。履歴は main と別 (main には 1 コミットで載せた)。次の版は main から新しいブランチを切る。この worktree とブランチを消すのはユーザーに聞いてから。
 - worktree `uispec` (dev/w-1.50) に**未コミットの Qiita の記事のファイル**がある (`experiments/lanes/qiita/`、`qiita-draft.ja.md`、`sum-prototype/`)。コミットするか、どこに置くかはユーザーに未確認なので、消さない。記事は投稿済み。
 - 使い終わったブランチと worktree (`fix1492e`、`weightit`、dev/fix-1.49.* など) が手元に残っている。消すときはユーザーに確認。
@@ -41,6 +58,15 @@ main 01bf2d3de、タグ v1.51.0 (ビルドつきのコミットに移る)。npm 
 
 ### 次にやること
 
+- **大きさ**: 設定の検査用の一覧 (`src/internal/nullableOptions.ts`、gzip で約 2.3 KB) は全関数の分が 1 つの表で、`pnorm` だけでも入る。関数ごとに分ければ減らせる (候補。ユーザーに未確認)。
+- nucbox のファジングは 1.51.1 のまま。1.52.0 に差し替えるときはユーザーに聞く。
+
+0. **1.51.1 の照合で見つかった問題** (詳しくは `experiments/r-code-1511/findings.md`。直すかどうかはユーザーに未確認):
+   - `ets` の探索 (ets#400005385) は 1.52.0 で作り直した (縮小した例で R より高い解に着く)。
+   - `ets#400010724` (完全に当てはまるデータで rStats.js だけエラー)、`ets#400000345` (両方とも時間切れ、原因は未調査)。
+   - `epiSsninfb` の人数 (報告 66 と 34、検出力の計算 68 と 34)、`free1waySummary` の片側検定で両側のままの係数の p 値。
+   - 原因が未確定: `mcreg` (PBequi) の標準誤差、`mjca` の `subsetcat` の特異値。
+   - 差異の一覧にないもの: `ccf`、`rlm`、`qcc`、`rstandard`、`classIntervals`。
 1. **claude-code-work の Issue**: 届いているものを先に見る。
    - **Mac 版の Excel で rStats Sheets を試す依頼** (claude-code-work #43): この Mac に Excel がないので手順 1 で止め、`needs-user` を付けた。ユーザーが自分で Excel を入れる。入ったら手順 2 から。
 2. **台帳の「open」を仕分ける**: `rlm`・`survreg`・`coxZph` は済んだ (2026-12-27)。R との比較の分は残り 169 種類。`loess` は区切り方を直したので見直す。
@@ -59,9 +85,10 @@ main 01bf2d3de、タグ v1.51.0 (ビルドつきのコミットに移る)。npm 
 
 ### 差分ファジングの常時運転 (nucbox)
 
-- 2026-12-27 14:01 から、`dev/w-1.51` の 1ff8dcf58 の版 (`lib/w-1.51-1ff8dcf58.mjs`)、種 400000000 から、出力は `~/fuzz/watch151b`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は運転の開始時 c2d20dc、いまの手元の main は a855f48 (GitHub へは未 push で 5 コミット先。`hclust` の 3 種類の判定は次の差し替えで運転に届く)。
+- 2026-12-28 16:10 から、公開版 1.51.1 (`lib/v1.51.1-bd8cde53c.mjs`)、種 500000000 から、出力は `~/fuzz/watch1511`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は a855f48 (GitHub へは未 push で 5 コミット先)。
+- 前の運転 `~/fuzz/watch151b` (`dev/w-1.51` の 1ff8dcf58、約 2,137 万件) は、未確認が 20 種類になって止まった。`hclust` の 3 種類のほかは台帳に書いていないので、新しい運転でもまた数えられる。
 - 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
-- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch151b/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1511/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
 - 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
 - 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
@@ -162,7 +189,7 @@ survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227
    通ったら main に 1 コミットとして載せる (確認): 文の最後に `CI-Passed: <試験した 40 桁の sha>` を入れ、
    `C=$(git commit-tree "<ブランチ>^{tree}" -p origin/main -F msg.txt)` → `git push origin "${C}:refs/heads/main"`。
    **zsh では `$C:refs` の `:r` が変数の修飾と読まれて失敗する。波括弧と引用符を付ける。`| tail` を付けると失敗しても `&&` が続く** (1.50.0 で、main より先にタグが入った)。
-   main に push すると Pages が公開中のデモを新しい版に作り直し、npm の承認まで壊れる。ユーザーがすぐ承認できるときに始める。
+   main に push すると Pages が公開中のデモを新しい版に作り直すが、npm の承認まではデモが一つ前の版 (`PREVIOUS`) に切り替わって動く。承認を急がなくてよい。
 4. 軽量タグ `git tag vX.Y.Z <sha>` → main に入ったのを `git ls-remote origin refs/heads/main` で確かめてから `git push origin refs/tags/vX.Y.Z`。
    release.yml が npm の承認待ちに入れる (ログの "staged with id")。
 5. ユーザーが `npm stage approve <id>` (Mac の対話端末で。直後は E409 のことがあるので数分待つ)。
