@@ -73,9 +73,10 @@ main bd8cde53c (この記録のコミットの前)、タグ v1.51.1。npm の最
 
 ### 差分ファジングの常時運転 (nucbox)
 
-- 2026-12-27 14:01 から、`dev/w-1.51` の 1ff8dcf58 の版 (`lib/w-1.51-1ff8dcf58.mjs`)、種 400000000 から、出力は `~/fuzz/watch151b`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は運転の開始時 c2d20dc、いまの手元の main は a855f48 (GitHub へは未 push で 5 コミット先。`hclust` の 3 種類の判定は次の差し替えで運転に届く)。
+- 2026-12-28 16:10 から、公開版 1.51.1 (`lib/v1.51.1-bd8cde53c.mjs`)、種 500000000 から、出力は `~/fuzz/watch1511`、上限は 1 つの関数で 5 種類、全体で 20 種類。`rstats-fuzz` は a855f48 (GitHub へは未 push で 5 コミット先)。
+- 前の運転 `~/fuzz/watch151b` (`dev/w-1.51` の 1ff8dcf58、約 2,137 万件) は、未確認が 20 種類になって止まった。`hclust` の 3 種類のほかは台帳に書いていないので、新しい運転でもまた数えられる。
 - 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
-- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch151b/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1511/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
 - 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
 - 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
