@@ -23,6 +23,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `glmnet` and `cvGlmnet` (gaussian, binomial and poisson): 10 to 20 times as fast (a path of 100 lambdas on 400 rows of 19 columns 0.03 s for 0.46), by the updates of Friedman, Hastie and Tibshirani (2010). The coefficients are the same to about 1e-9.
 - `glmer`: about 2.5 times as fast on random data (2,000 rows with a random slope and a second factor 3 s for 12). With the logit link of the binomial and the log link of the poisson an evaluation starts from the last conditional mode, the only one there is; and a search from a further start ends where it comes to the maximum already found. The estimates are the same to about 1e-11, but for separated data, which have none. `lmer` with a random slope takes about half the time, with the same results.
 - `clmm`: two to five times as fast. The gradient of the Laplace approximation is computed by its formula, and the Hessian from its differences, where both were differences of the log-likelihood. The log-likelihood is the same; standard errors move by at most about 4e-5 of their value.
+- `smoothSpline`: about 40 times as fast (2,000 points 13 ms), by the banded factor and the entries of its inverse within the band (Hutchinson and de Hoog 1985). At a given `lambda` or `spar` the fit is the same to about 1e-13; where `spar` is searched for, the search can stop elsewhere within its tolerance. `lowess`: about three times as fast.
 
 ### Fixed
 
