@@ -7,6 +7,10 @@
  * the q innovations before them. Those have the variance of the innovations, a row of 1 for each, so that a regression
  * gives the likelihood given the first p values: from the sum of squares and log det(I + Z'Z), Z the columns of the
  * innovations before.
+ *
+ * A seasonal part with P and Q at most 1 adds Theta, whose MA terms at the lags s to s + q have s q more innovations before,
+ * and Phi, through whose polynomial the series goes first: the grid has these too. A model with differencing is searched on
+ * its differences.
  */
 
 /** The coefficients a of 1 - a1 B - a2 B^2 - ... with these partial autocorrelations (Levinson and Durbin) */
@@ -25,21 +29,22 @@ interface Profile {
   mean: number;
 }
 
-/** The likelihood given the first p values as a function of the MA coefficients */
+/** The likelihood given the first p values as a function of the MA coefficients (q of them; those of 0 are left out) */
 function profileOf(y: Float64Array, p: number, q: number, withMean: boolean): (ma: readonly number[]) => Profile {
   const n = y.length - p, c = q + p + (withMean ? 1 : 0), w = c + 1, u = new Float64Array(n * w), A = new Float64Array(w * w);
   return (ma) => {
+    const lags = ma.flatMap((v, i) => (v !== 0 ? [i + 1] : []));
     // the columns (the q innovations before, the values at lags 1 to p, 1, the series), each through 1 / theta(B)
     for (let t = 0; t < n; t++) {
       const o = t * w;
       for (let j = 0; j < q; j++) {
         let s = 0;
-        for (let k = 1; k <= q; k++) s -= ma[k - 1]! * (t >= k ? u[o - k * w + j]! : t - k === -1 - j ? 1 : 0);
+        for (const k of lags) s -= ma[k - 1]! * (t >= k ? u[o - k * w + j]! : t - k === -1 - j ? 1 : 0);
         u[o + j] = s;
       }
       for (let j = q; j < w; j++) {
         let s = j === c ? y[p + t]! : j < q + p ? y[p + t - (j - q) - 1]! : 1;
-        for (let k = 1; k <= q && k <= t; k++) s -= ma[k - 1]! * u[o - k * w + j]!;
+        for (const k of lags) if (k <= t) s -= ma[k - 1]! * u[o - k * w + j]!;
         u[o + j] = s;
       }
     }
@@ -76,6 +81,8 @@ function profileOf(y: Float64Array, p: number, q: number, withMean: boolean): (m
  * circle, with a dip between it and 0.99
  */
 const POINTS = [-1, -0.97, -0.8, -0.5, -0.2, 0.2, 0.5, 0.8, 0.97, 1];
+/** The grids of Theta and Phi */
+const SEASONAL_MA = [-1, -0.8, -0.4, 0, 0.4, 0.8, 1], SEASONAL_AR = [-0.95, -0.7, -0.3, 0, 0.3, 0.7, 0.95];
 /** The most tops of the grid whose exact likelihood is asked */
 const MOST_TOPS = 24;
 
@@ -92,27 +99,55 @@ export function besideStart<T>(f: () => T): T {
   try { return f(); } finally { searching = before; }
 }
 
-/** The largest q of the search (the grid has 10^q points) */
-export const MOST_MA = 3;
+/** The model of {@link arimaStarts}: `period` is that of the seasonal part (P and Q are 0 or 1) */
+interface Orders { p: number; q: number; P: number; Q: number; period: number; withMean: boolean }
+
+const gridsOf = ({ q, P, Q }: Orders): (readonly number[])[] => [...Array.from({ length: q }, () => POINTS), ...(Q ? [SEASONAL_MA] : []), ...(P ? [SEASONAL_AR] : [])];
+const sizeOf = (grids: readonly (readonly number[])[]): number => grids.reduce((a, g) => a * g.length, 1);
+/** The most operations of a grid (about half a second) */
+const MOST_WORK = 4e8;
+/** The longest period with Phi searched: a fit of period 52 with one takes most of a minute, and each start as long again */
+const MOST_PERIOD = 24;
+/** Whether the n values (after differencing) are enough for the search over the model, and the grid is not too large */
+export function canSearch(n: number, orders: Orders): boolean {
+  const { p, q, P, Q, period } = orders;
+  if (q + Q === 0 || q > 3 || P > 1 || Q > 1 || n - P * period < 4 * p + 3 * q + 3 || (Q > 0 && n < 2 * period + 3)) return false;
+  return P + Q === 0 || (P * period <= MOST_PERIOD && sizeOf(gridsOf(orders)) * n * (q + Q * period + p + 2) ** 2 / 2 <= MOST_WORK);
+}
 
 /**
- * Starts [ar, ma, mean] (without the mean if `withMean` is false) from the tops of the grid and from the best point of
- * each of its faces, where a root is on the unit circle; the highest by `exact` first, at most `most`. `prepared`: the
- * start as the search takes it (its AR part made stationary)
+ * Starts [ar, ma, Phi, Theta, mean] (without those the model does not have) from the tops of the grid and from the best
+ * point of each of its faces where an MA root is on the unit circle; the highest by `exact` first, at most `most`.
+ * `prepared`: the start as the search takes it (its AR part made stationary)
  */
-export function arimaStarts(series: readonly number[], p: number, q: number, withMean: boolean, most: number, prepared: (start: number[]) => number[], exact: (start: number[]) => number): number[][] {
-  const g = POINTS.length, level = withMean ? series.reduce((a, b) => a + b, 0) / series.length : 0;
-  const y = Float64Array.from(series, (v) => v - level), largest = y.reduce((a, v) => Math.max(a, Math.abs(v)), 0), at = profileOf(y, p, q, withMean);
-  const digits = (i: number): number[] => Array.from({ length: q }, (_, k) => Math.floor(i / g ** k) % g);
-  const values = Array.from({ length: g ** q }, (_, i) => at(maOf(digits(i).map((d) => POINTS[d]!))).f);
+export function arimaStarts(series: readonly number[], orders: Orders, most: number, prepared: (start: number[]) => number[], exact: (start: number[]) => number): number[][] {
+  const { p, q, P, Q, period, withMean } = orders, level = withMean ? series.reduce((a, b) => a + b, 0) / series.length : 0, terms = q + Q * period;
+  const y = Float64Array.from(series, (v) => v - level), largest = y.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
+  const through = (Phi: number): Float64Array => (P ? Float64Array.from(y.subarray(period), (v, t) => v - Phi * y[t]!) : y);
+  let atPhi = NaN, profile: ReturnType<typeof profileOf> | undefined;
+  const at = (r: readonly number[]): Profile => {
+    const Theta = Q ? r[q]! : 0, Phi = P ? r[q + Q]! : 0, ma = maOf(r.slice(0, q));
+    if (!profile || Phi !== atPhi) { profile = profileOf(through(Phi), p, terms, withMean); atPhi = Phi; }
+    if (Q) {
+      const all = new Array<number>(terms).fill(0);
+      ma.forEach((v, i) => { all[i]! += v; all[period + i]! += v * Theta; });
+      all[period - 1]! += Theta;
+      ma.splice(0, q, ...all);
+    }
+    const { f, ar, mean } = profile(ma);
+    return { f, ar, mean: P ? mean / (1 - Phi) : mean };
+  };
+  const grids = gridsOf(orders), steps = grids.map((_, k) => sizeOf(grids.slice(0, k)));
+  const digits = (i: number): number[] => grids.map((g, k) => Math.floor(i / steps[k]!) % g.length);
+  const values = Array.from({ length: sizeOf(grids) }, (_, i) => at(digits(i).map((d, k) => grids[k]![d]!)).f);
   interface Point { r: number[]; f: number }
-  const tops: Point[] = [], faces = new Map<number, Point>();
+  const tops: Point[] = [], faces = new Map<string, Point>();
   values.forEach((f, i) => {
     if (!Number.isFinite(f)) return;
-    const d = digits(i), here = { r: d.map((v) => POINTS[v]!), f };
-    if (d.every((v, k) => (v === 0 || values[i - g ** k]! >= f) && (v === g - 1 || values[i + g ** k]! >= f))) tops.push(here);
-    d.forEach((v, k) => {
-      if ((v === 0 || v === g - 1) && !((faces.get(k * g + v)?.f ?? Infinity) <= f)) faces.set(k * g + v, here);
+    const d = digits(i), here = { r: d.map((v, k) => grids[k]![v]!), f };
+    if (d.every((v, k) => (v === 0 || values[i - steps[k]!]! >= f) && (v === grids[k]!.length - 1 || values[i + steps[k]!]! >= f))) tops.push(here);
+    here.r.forEach((v, k) => {
+      if (Math.abs(v) === 1 && !((faces.get(`${k} ${v}`)?.f ?? Infinity) <= f)) faces.set(`${k} ${v}`, here);
     });
   });
   const candidates = [...tops.sort((a, b) => a.f - b.f).slice(0, MOST_TOPS), ...faces.values()].map(({ r, f }) => {
@@ -120,16 +155,16 @@ export function arimaStarts(series: readonly number[], p: number, q: number, wit
     const onFace = r.map((v) => Math.abs(v) === 1);
     for (let h = 0.12; h > 0.01; h /= 2) for (let round = 0, moved = true; moved && round < 5; round++) {
       moved = false;
-      for (let j = 0; j < q; j++) if (!onFace[j]) for (const by of [-h, h]) {
-        const next = r.map((v, i) => (i === j ? Math.max(-0.995, Math.min(0.995, v + by)) : v)), there = at(maOf(next)).f;
+      for (let j = 0; j < r.length; j++) if (!onFace[j]) for (const by of [-h, h]) {
+        const next = r.map((v, i) => (i === j ? Math.max(-0.995, Math.min(0.995, v + by)) : v)), there = at(next).f;
         if (there < f - 1e-6) { r = next; f = there; moved = true; }
       }
     }
-    const { ar, mean } = at(maOf(r));
+    const { ar, mean } = at(r);
     // (just inside the unit circle: on it the slope of the likelihood is 0 whether it is a maximum or not)
-    const ma = maOf(r.map((v) => 0.9995 * v)), usable = Number.isFinite(mean) && Math.abs(mean) < 5 * largest;
+    const ma = maOf(r.slice(0, q).map((v) => 0.9995 * v)), usable = Number.isFinite(mean) && Math.abs(mean) < 5 * largest;
     if (!ar.every(Number.isFinite)) return { r, start: [], value: -Infinity };
-    const start = prepared([...ar, ...ma, ...(withMean ? [usable ? mean + level : level] : [])]);
+    const start = prepared([...ar, ...ma, ...(P ? [r[q + Q]!] : []), ...(Q ? [0.9995 * r[q]!] : []), ...(withMean ? [usable ? mean + level : level] : [])]);
     return { r, start, value: exact(start) };
   }).filter((z) => Number.isFinite(z.value)).sort((a, b) => b.value - a.value);
   const kept: typeof candidates = [];

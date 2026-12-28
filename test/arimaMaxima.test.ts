@@ -32,3 +32,23 @@ describe("arima with several maxima", () => {
     expect(forecastArima(lh, { order: [0, 0, 2], includeMean: false }).loglik).toBeCloseTo(-68.53367, 4);
   });
 });
+
+// quarterly series of experiments/arima-starts/seasonal-again.ts: `below` is the maximum beside the start; R's likelihood at the
+// estimates of rStats.js is the same (seasonal-r.R)
+const SEASONAL: { order: [number, number, number]; seasonal: [number, number, number]; below: number; loglik: number; y: number[] }[] = [
+  {"order": [1, 1, 1], "seasonal": [0, 0, 0], "below": -73.776, "loglik": -70.52, "y": [62.415, 69.183, 61.441, 63.384, 58.465, 69.581, 59.331, 63.073, 59.778, 71.267, 64.939, 62.465, 61.49, 82.361, 71.773, 78.75, 75.566, 80.494, 71.529, 74.758, 72.371, 82.272, 73.309, 78.842]},
+  {"order": [1, 0, 1], "seasonal": [0, 0, 1], "below": -115.092, "loglik": -113.53, "y": [51.573, 68.93, 57.905, 55.803, 53.504, 68.628, 61.267, 55.887, 52.371, 68.3, 62.146, 57.263, 55.278, 68.721, 63.683, 56.211, 53.333, 67.105, 63.349, 57.996, 57.89, 68.883, 60.331, 54.651, 55.638, 69.598, 61.24, 58.627, 56.627, 71.751, 63.282, 58.169, 58.087, 69.147, 63.179, 59.616, 54.12, 71.334, 66.229, 56.845]}
+];
+
+describe("arima with a seasonal part or differencing and several maxima", () => {
+  for (const { order, seasonal, below, loglik, y } of SEASONAL) {
+    const options = { order, seasonal: { order: seasonal, period: 4 }, frequency: 4 };
+    it(`(${order.join()})(${seasonal.join()})`, () => {
+      const fit = arima(y, options);
+      expect(fit.loglik).toBeGreaterThan(loglik - 0.005);
+      expect(fit.loglik).toBeGreaterThan(below + 0.25);
+      // its likelihood is that of the estimates given
+      expect(arima(y, { ...options, method: "ML", fixed: fit.coef, transformPars: false }).loglik).toBeCloseTo(fit.loglik, 2);
+    });
+  }
+});

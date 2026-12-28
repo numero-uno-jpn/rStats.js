@@ -1,0 +1,5 @@
+import { readFileSync } from "node:fs";
+const rows = process.argv.slice(2).flatMap((f) => JSON.parse(readFileSync(f, "utf8"))).map((e) => { const v = (w) => w ?? -1e99; const r = { ...e, old: v(e.old), now: v(e.now), random: v(e.random) }; return { ...r, best: Math.max(r.old, r.now, r.random) }; });
+const miss = (a, k) => `${k} ${a.filter((e) => e.best > e[k] + 0.01).length} (${a.filter((e) => e.best > e[k] + 0.25).length})`, avg = (a, k) => Math.round(a.reduce((s, e) => s + e[k], 0) / a.length);
+const line = (name, a) => console.log(name, a.length, "below the best by .01 (.25):", ["old", "now", "random"].map((k) => miss(a, k)).join(", "), "| now below 1.51.1 by 1e-6", a.filter((e) => e.now < e.old - 1e-6).length, "| same bits", a.filter((e) => e.same).length, "| ms", avg(a, "msOld"), "->", avg(a, "msNow"), "max", Math.round(Math.max(...a.map((e) => e.msOld))), "->", Math.round(Math.max(...a.map((e) => e.msNow))));
+line("all", rows); for (const k of ["m", "label"]) for (const v of [...new Set(rows.map((e) => e[k]))].sort()) line(`  ${v}`, rows.filter((e) => e[k] === v));

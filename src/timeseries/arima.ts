@@ -17,7 +17,7 @@ import { checkSteps } from "../internal/integer.js";
 import { memoizeVector } from "../internal/memoize.js";
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { optim, optimHess } from "../optim/optim.js";
-import { arimaStarts, isSearching, MOST_MA } from "./arimaStarts.js";
+import { arimaStarts, canSearch, isSearching } from "./arimaStarts.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { eigen } from "../linalg/eigen.js";
 import { powerOfTwoScale } from "./scale.js";
@@ -758,9 +758,9 @@ function identifiedInCss(xreg: readonly (readonly number[])[], complete: readonl
  *
  * The likelihood of a differenced model is searched from the starting values and, for method "ML", from the estimates by
  * the conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,
- * where R's can stop some units below the maximum. A maximum there has a warning. The likelihood of a model without
- * differencing often has several maxima too: with up to 3 MA terms, no seasonal part, regressors, missing or fixed
- * values and no `init`, the higher ones are sought by a search over the MA part (R stays at the one beside its start). Method "CSS" uses every difference
+ * where R's can stop some units below the maximum. A maximum there has a warning. The likelihood of a model
+ * with MA terms often has several maxima: with up to 3 of them (P and Q up to 1), no regressors, missing or fixed values
+ * and no `init`, the higher ones are sought by a search over the MA part (R stays at the one beside its start). Method "CSS" uses every difference
  * whose values are observed.
  *
  * @param xIn Numeric time series; missing observations are represented by `NaN`.
@@ -1316,17 +1316,20 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
       }
       return besideSaddle;
     };
-    // A model without differencing, seasonal part or other regressors, all of whose coefficients are free: the likelihood
-    // often has a higher maximum than the one beside the start (arimaStarts.ts; R stops at either)
-    const searchesMa = isSearching() && !work && delta.length === 0 && options.init === undefined && mask.every(Boolean) && P + Q === 0 && q > 0 && q <= MOST_MA
-      && nreg === (includeMean ? 1 : 0) && complete.length === n && n >= 4 * p + 3 * q + 3 && !(init.slice(narma).some((v) => !Number.isFinite(v)));
+    // A model without missing values or regressors but the mean, all of whose coefficients are free: the likelihood often
+    // has a higher maximum than the one beside the start (arimaStarts.ts; R stops at either)
+    const orders = { p, q, P, Q, period: s, withMean: nreg === 1 };
+    const searchesMa = isSearching() && options.init === undefined && mask.every(Boolean) && nreg === (includeMean && delta.length === 0 ? 1 : 0)
+      && complete.length === n && canSearch(n - delta.length, orders) && !(init.slice(narma).some((v) => !Number.isFinite(v)));
+    let ofGrid: Candidate | null | undefined = null;
     const besidesStart = (): Candidate | undefined => {
-      let best: Candidate | undefined;
+      if (ofGrid !== null) return ofGrid;
+      ofGrid = undefined;
       const valueAt = (c: readonly number[]): number => { try { return loglikAt(c); } catch { return NaN; } };
-      for (const from of arimaStarts(x, p, q, includeMean, 4, (c) => inside(c, 1.02), valueAt)) {
-        try { const z = roughMaximum(from); if (Number.isFinite(z.loglik) && !(best && best.loglik >= z.loglik)) best = z; } catch { /* the other starts */ }
+      for (const from of arimaStarts(differenced(x, delta), orders, 4, (c) => inside(c, 1.02), valueAt)) {
+        try { const z = roughMaximum(from); if (Number.isFinite(z.loglik) && !(ofGrid && ofGrid.loglik >= z.loglik)) ofGrid = z; } catch { /* the other starts */ }
       }
-      return best;
+      return ofGrid;
     };
     const found: Candidate[] = [];
     const isOwnFit = (): boolean => {
@@ -1337,7 +1340,8 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
       const close = closeToOwn(), here = loglikAt(coefNat);
       ({ coefNat, code, curved } = own);
       if (isSaddle() && mask.some(Boolean) && (fromSaddle()?.loglik ?? -Infinity) > atOwn + ABOVE_SADDLE) return false;
-      return close && atOwn >= here - LEVEL_LOGLIK && !(mask.some(Boolean) && (highest()?.loglik ?? -Infinity) > atOwn + LEVEL_LOGLIK);
+      return close && atOwn >= here - LEVEL_LOGLIK && !(mask.some(Boolean) && (highest()?.loglik ?? -Infinity) > atOwn + LEVEL_LOGLIK)
+        && !(searchesMa && (besidesStart()?.loglik ?? -Infinity) > atOwn + LEVEL_LOGLIK);
     };
     if (!work) {
       maximise();
@@ -1354,6 +1358,7 @@ function arimaFit(x: number[], options: ArimaOptions, cssStarting: { moved: bool
         coefNat = start.slice(); maximise();
         if (mask.some(Boolean)) for (const best of [highest(), ...found]) improve(best);
         if (isSaddle() && mask.some(Boolean)) improve(fromSaddle());
+        if (searchesMa) improve(besidesStart());
         // (R's filter can fail to be maximised near 0 too: the fit is then R's from the estimates without the level)
         if (failed && closeToOwn()) {
           const free = { coefNat: coefNat.slice(), code }, there = loglikAt(coefNat); ownLevels = true;
