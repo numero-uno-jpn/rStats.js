@@ -196,6 +196,17 @@ function minres(S0: readonly (readonly number[])[], q: number, warnings: string[
   if (fit.par.some((v) => v === lower)) {
     fit = unreported(() => optim(fit.par, objective, { gr: trueGradient, ...bounds, control: { fnscale: 1, parscale, factr: 1e3 } }));
   }
+  // the residual sum of squares can have several minima, the lowest often with a uniqueness at the bound: the search is
+  // repeated with each variable there in turn, as factanal's, and a clearly smaller sum is taken (1.52.0)
+  if (p > 3) {
+    const starts = s.map((_, i) => s.map((v, j) => (j === i ? lower : 1 - v)));
+    // (with many variables from the lowest of them)
+    const chosen = p <= MOST_STARTS ? starts : starts.map((from) => ({ from, value: objective(from) })).sort((a, b) => a.value - b.value).slice(0, MOST_STARTS).map(({ from }) => from);
+    for (const from of chosen) {
+      const other = unreported(() => optim(from, objective, { gr: trueGradient, ...bounds, control: { fnscale: 1, parscale } }));
+      if (other.value < fit.value - 1e-3 * fit.value - 1e-6) fit = other;
+    }
+  }
   // psych's fa goes on from the last point without a word when optim does not converge; the loadings, omegas and G6
   // then come from uniquenesses that are not a minimum, so say so (the values are kept, as psych's)
   if (fit.convergence !== 0) {
@@ -218,6 +229,9 @@ function minres(S0: readonly (readonly number[])[], q: number, warnings: string[
   }
   return L;
 }
+
+/** The most starts with a uniqueness at its bound */
+const MOST_STARTS = 12;
 
 /** q > 1: each column times the sign of its sum; q = 1: negated if its sum is negative */
 function signColumns(L: Matrix, q: number): Matrix {

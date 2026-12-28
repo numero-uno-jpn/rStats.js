@@ -1,7 +1,8 @@
 // ets: the starting values of the smoothing parameters reach the higher of two tops of the likelihood, and a fixed
 // value close to its limit leaves a start (claude-code-work's Issue 34; experiments/ets-starts/log.ja.md).
 import { describe, expect, it } from "vitest";
-import { ets } from "../src/timeseries/ets.js";
+import { admissible, ets, forecastEts } from "../src/timeseries/ets.js";
+import { stable } from "../src/timeseries/etsProfile.js";
 
 const cyclic = [86.1, 93.653, 96.121, 95.582, 94.04, 91.048, 85.272, 77.219, 70.143, 68.548, 74.59, 85.112,
   93.659, 96.391, 95.077, 94.132, 95.776, 97.897, 96.032, 88.221, 78.233, 72.768, 75.307, 83.698,
@@ -84,5 +85,55 @@ describe("ets with multiplicative errors after an outlier", () => {
     const fit = ets([3, 2, 5, 5, 3, 4, 5, 5, 2, 1, 5, 6, 2, 2, 3, 2, 7, 3, 2, 4, 7, 3, 1, 7], { frequency: 4, model: "ANA" });
     expect(fit.loglik).toBeGreaterThan(-49.879);
     expect(fit.par.gamma).toBeLessThan(0.001);
+  });
+});
+
+// The states solved for and the smoothing parameters alone searched (src/timeseries/etsProfile.ts,
+// experiments/ets-profile/log.ja.md)
+describe("ets with the initial states solved for", () => {
+  // the differential run's ets#400005385; forecast 9.1.0 (R 4.6.2): -367.521; the search over all parameters stopped at
+  // -378.028, alpha 1e-4, before a valley near alpha 0.3
+  it("crosses the valley between a small and a large alpha", () => {
+    const y = [3,5,3,4,4,4,5,2,2,4,4,4,4,5,2,2,1,2,5,3,4,5,5,5,4,5,1,1,1,3,5,5,5,5,5,3,1,3,1,1,3,5,5,5,5,5,4,2,1,4,1,4,5,5,5,4,3,3,3,2,2,5,3,4,4,4,5,2,2,4,4,4,4,5,3,3,2,2,5,3,5,5,5,5,3,5,1,1,1,3,5,5,5,5,5,3,3,5,1,1,2,3,5,5,5,5,5,3,1,3,1,1,3,5,5,5,5,5,4,2,1,4,1,4,5,5,5,4,4,4,2,2,2,5,3,5,4,4,3,2,4,4];
+    const fit = ets(y, { frequency: 12, model: "MAA", damped: false });
+    expect(fit.loglik).toBeGreaterThan(-365.716);
+    expect(Math.min(...fit.fitted)).toBeGreaterThan(0);
+  });
+  // ets#400010724: "no model able to be fitted" before
+  it("fits a series that the model gives exactly", () => {
+    const y = Array.from({ length: 24 }, (_, i) => [1, 2, 1, 3][i % 4]!);
+    for (const model of ["AAA", "ANA", "MAA"]) {
+      const fit = ets(y, { frequency: 4, model });
+      fit.fitted.forEach((v, i) => expect(v).toBeCloseTo(y[i]!, 12));
+      forecastEts(fit, { h: 4 }).mean.forEach((v, i) => expect(v).toBeCloseTo(y[i]!, 10));
+    }
+  });
+  it("does not depend on the scale, nor additive models on a common value", () => {
+    const y = [17.7, 26.4, 20.5, 32.2, 17, 23.6, 19.1, 31.9, 19.6, 26.8, 22.8, 34, 20.2, 26.7, 20.4, 31.3, 20.2, 26.8, 21.9, 31.9, 18.6, 27.5, 22.5, 35];
+    for (const model of ["AAA", "MAA", "MNA"]) {
+      const a = ets(y, { frequency: 4, model, damped: false }), b = ets(y.map((v) => v * 1024), { frequency: 4, model, damped: false });
+      expect(b.par.alpha).toBe(a.par.alpha);
+      expect(b.par.l).toBeCloseTo(a.par.l * 1024, 6);
+    }
+    const a = ets(y, { frequency: 4, model: "ANA" }), b = ets(y.map((v) => v + 1000), { frequency: 4, model: "ANA" });
+    expect(b.loglik).toBeCloseTo(a.loglik, 7);
+  });
+  it("keeps fixed smoothing parameters, one or all of them", () => {
+    const y = [17.7, 26.4, 20.5, 32.2, 17, 23.6, 19.1, 31.9, 19.6, 26.8, 22.8, 34, 20.2, 26.7, 20.4, 31.3, 20.2, 26.8, 21.9, 31.9, 18.6, 27.5, 22.5, 35];
+    const free = ets(y, { frequency: 4, model: "AAA", damped: false });
+    for (const o of [{ alpha: 0.3 }, { beta: 0.2 }, { gamma: 0.4 }, { alpha: 0.3, beta: 0.1, gamma: 0.1 }]) {
+      const fit = ets(y, { frequency: 4, model: "AAA", damped: false, ...o });
+      expect(fit.par).toMatchObject(o);
+      expect(fit.loglik).toBeLessThanOrEqual(free.loglik + 1e-9);
+      expect(fit.nParams).toBe(free.nParams - Object.keys(o).length);
+    }
+  });
+  it("has the stability condition of the discount matrix", () => {
+    const p = new Float64Array(30), q = new Float64Array(30); let s = 11; const u = (): number => (s = (s * 48271) % 2147483647) / 2147483647;
+    for (let i = 0; i < 3000; i++) {
+      const m = [1, 4, 7, 12, 24][i % 5]!, trend = u() < 0.7, al = u(), be = trend ? u() * al : 0, ga = m > 1 ? u() * (1 - al) : 0, ph = trend && u() < 0.5 ? 0.8 + 0.18 * u() : 1;
+      const spec = { error: "A", trend: trend ? "A" : "N", damped: ph < 1, season: m > 1 ? "A" : "N", m } as const;
+      expect(stable(m, trend, al, be, ga, ph, p, q)).toBe(admissible(spec, al, be, ga, ph));
+    }
   });
 });

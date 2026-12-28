@@ -57,8 +57,13 @@ describe("arima", () => {
   it("ML with a seasonal AR part", () => {
     const y = [131, 134, 138, 136, 132, 108, 131, 129, 79, 135, 124, 107, 130, 151, 92, 121, 116, 113, 143, 120, 85, 151, 121, 97, 127, 131, 93, 116, 118, 124, 138, 155, 155, 102, 94, 129, 115, 68, 119, 114, 93, 133, 95, 102, 129, 98, 90, 124, 125, 84, 82, 111, 102, 153, 147, 103, 180, 151, 147];
     const f = arima(y, { order: [2, 0, 2], seasonal: { order: [1, 1, 0], period: 12 }, method: "ML" });
-    expect(f.loglik).toBeCloseTo(-220.52, 2);
-    near(f.coef, [0.2078063, 0.4815572, 0.1113227, -0.5920632, -0.244819], 5e-3);
+    // (1.52.0: the higher maximum, on the unit circle; R's likelihood there is the same: experiments/arima-starts/fix1494.R)
+    expect(f.loglik).toBeCloseTo(-219.5306, 3);
+    near(f.coef, [-1.198645, -0.89345, 1.402839, 1, -0.363575], 5e-3);
+    // the maximum beside R's start
+    const beside = arima(y, { order: [2, 0, 2], seasonal: { order: [1, 1, 0], period: 12 }, method: "ML", init: [0.2, 0.5, 0.1, -0.6, -0.2] });
+    expect(beside.loglik).toBeCloseTo(-220.52, 2);
+    near(beside.coef, [0.2078063, 0.4815572, 0.1113227, -0.5920632, -0.244819], 5e-3);
   });
   it("ML of a series whose differences are nearly all 0", () => {
     const runs: [number, number][] = [[3, 21], [2, 17], [3, 20], [4, 25], [3, 27], [2, 8], [3, 11], [2, 4], [1, 64]];

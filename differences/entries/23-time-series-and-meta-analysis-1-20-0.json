@@ -1973,6 +1973,311 @@
       ]
     },
     {
+      "id": "D1714",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **Several maxima of the ARMA likelihood** (`arima`, `forecastArima`, 1.52.0): R searches from one start, the conditional\n  sum of squares estimates, and stops at the maximum beside it, often not the highest (Wheeler and Ionides,\n  arXiv 2310.01198). For a model with 1 to 5 MA terms (3 with a seasonal part, P and Q up to 1) and no fixed values or `init`,\n  rStats.js looks for the higher ones. On 272 random series R's log-likelihood was lower by more than 0.01 on 54 and higher\n  on none (157 with a seasonal part or differencing: 28 and 1; 239 with a regressor, missing values or 4 or 5 MA terms: 48\n  and 0); R's likelihood at the estimates of rStats.js is the same to 1e-9 (4e-4 with differencing). `lh` with an MA(2)\n  without a mean: -68.5337, R -68.6566 (R gives -68.5337 with `init = c(1.19, 0.99)`). LakeHuron, (1,1,1) with a drift:\n  -105.41, R -107.40. `autoArima` stays at the maximum beside the start, as R, because it rejects models with a root near\n  the unit circle.",
+        "ja": "- **ARMA の尤度に山が複数ある場合** (`arima`・`forecastArima`、1.52.0): R は条件付き二乗和の推定値 1 つから探し、その近くの\n  山で止まるので、最も高い山でないことがよくあります (Wheeler・Ionides、arXiv 2310.01198)。MA の次数が 1〜5 (季節部分があれば 3 まで、\n  P と Q は 1 以下) で、固定した係数と `init` のないモデルでは、rStats.js はより高い山も探します。乱数の系列 272 件で、R の対数尤度が\n  0.01 より大きく下回ったのは 54 件、上回ったのは 0 件です (季節や差分のある 157 件では 28 件と 1 件、回帰変数・欠損・MA の次数 4 か 5 の\n  239 件では 48 件と 0 件)。rStats.js の推定値での R の尤度は 1e-9 (差分があると 4e-4) まで一致します。`lh` の平均なし\n  MA(2) は -68.5337、R は -68.6566 です (R も `init = c(1.19, 0.99)` なら -68.5337)。LakeHuron の (1,1,1) にドリフトを加えたモデルは\n  -105.41、R は -107.40 です。`autoArima` は、単位円に近い根のあるモデルを捨てるため、R と同じく開始点の近くの山のままです。"
+      },
+      "functions": [
+        "arima",
+        "autoArima",
+        "forecastArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/arima-starts/log.ja.md",
+        "experiments/arima-starts/more.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:missing",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1715",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **Several minima of the sum of squares** (`holtWinters`, 1.52.0): R searches from one start (alpha 0.3, beta and gamma 0.1) and\n  stops at the minimum beside it. rStats.js also looks from the low points of a grid of the parameters and returns the smallest.\n  On 12,587 random series 1.51.1, which searched as R, was above the best by 0.01 or more in the log-likelihood on 445, now on 38.\n  R's SSE at the parameters of rStats.js (given to `HoltWinters()`) is the same.",
+        "ja": "- **二乗和の極小が複数ある場合** (`holtWinters`、1.52.0): R は 1 つの開始点 (alpha 0.3、beta と gamma 0.1) から探し、その近くの\n  極小で止まります。rStats.js は係数の格子の低い点からも探し、最も小さいものを返します。乱数の系列 12,587 件で、R と同じ探し方の\n  1.51.1 は 445 件で対数尤度にして 0.01 以上悪い解でしたが、38 件に減りました。rStats.js の係数を `HoltWinters()` に渡すと、R の SSE も\n  同じ値になります。"
+      },
+      "functions": [
+        "holtWinters"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/holtwinters.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1716",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **Several maxima of the likelihood of a factor analysis** (`factanal`, 1.52.0): R searches from one start by default and\n  stops at the maximum beside it. Without `control.start` rStats.js also searches from starts with one uniqueness at its lower\n  bound, where most of the highest maxima are, and returns the highest. On 2,514 random data sets the default start stopped at a\n  lower one on 66, now 1. R's `control = list(nstart = 15)` reached the best on 98 of 200 such data sets.",
+        "ja": "- **因子分析の尤度に山が複数ある場合** (`factanal`、1.52.0): R は既定で 1 つの開始点から探し、その近くの山で止まります。\n  `control.start` の指定がなければ、rStats.js は独自性の 1 つを下限に置いた開始点からも探し (最も高い山の多くはそこにあります)、\n  最も高いものを返します。乱数のデータ 2,514 件で、既定の開始点だけでは 66 件が低い山で止まり、今は 1 件です。R の\n  `control = list(nstart = 15)` は、そうしたデータ 200 件のうち 98 件で最良に着きました。"
+      },
+      "functions": [
+        "factanal"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/factanal-again.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1719",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **Several minima of the minres fit** (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the\n  residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its\n  lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45.",
+        "ja": "- **minres の当てはめに谷が複数ある場合** (`omega`、1.52.0): psych は 1 つの開始点から探すので、`factanal` (D1716) と同じく、残差平方和が\n  最小ではない谷で止まることがあります。rStats.js は独自性を 1 つずつ下限に置いた点からも始め、残差平方和が最も小さいものを\n  返します。乱数のデータ 6,173 件のうち 45 件で、開始点 1 つでは最小より 0.001 を超えて大きい所に止まりました。"
+      },
+      "functions": [
+        "factanal",
+        "omega"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/log.ja.md"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:psych",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1717",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **Several minima of the sum of squares of a self-starting model** (`nls`, `getInitial`, 1.52.0): R fits such a model from one\n  start and stops at the minimum beside it, or with an error. Without `start` rStats.js also starts from the low points of a grid\n  of the shape of the curve and returns the smallest sum of squares. On 82 random data sets where one start was not enough, R's\n  fit had a larger sum of squares on 38 and an error on 29; from the estimates of rStats.js R agrees with it on all 82.\n  A rising `SSweibull` keeps the sign of `pwr` of the first fit, also where the other sign has a smaller sum of squares: `Asym` would\n  then be the value at x = 0.",
+        "ja": "- **自己開始モデルの残差平方和に谷が複数ある場合** (`nls`、`getInitial`、1.52.0): R は 1 つの開始点から当てはめ、その近くの谷で\n  止まるか、エラーになります。`start` の指定がなければ、rStats.js は曲線の形の格子の低い点からも始め、残差平方和が最も小さいものを\n  返します。開始点 1 つでは足りない乱数のデータ 82 件で、R は 38 件で残差平方和が大きく、29 件でエラーでした。rStats.js の\n  推定値から始めると、82 件とも R と一致します。\n  右上がりの `SSweibull` では、`pwr` の符号が逆の解のほうが残差平方和が小さくても、最初の当てはめの符号を保ちます。逆の符号では\n  `Asym` が x = 0 の値になるためです。"
+      },
+      "functions": [
+        "getInitial",
+        "nls"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/nls.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:pwr",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
+      "id": "D1718",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.52.0",
+      "text": {
+        "en": "- **The search for the variances stopping short** (`structTS`, `naKalman`, 1.52.0): R searches from one start with steps of 0.001\n  var(x) / 100, about the size of the variance of a slope, and can stop below the maximum or at a lower one. Without `init`,\n  `fixed` and `optimControl` rStats.js also starts from a grid of the ratios of the variances, and returns a point whose\n  log-likelihood is higher by more than 0.01. On 214 random series R's fit was lower by more than that on 15 and higher on\n  none; R's own filter gives the log-likelihoods of rStats.js on all 214.",
+        "ja": "- **分散の探索が途中で止まる場合** (`structTS`、`naKalman`、1.52.0): R は 1 つの開始点から、var(x) / 100 の 0.001 倍の刻みで探します。\n  この刻みは傾きの分散と同じくらいの大きさなので、最大値の手前や低い山で止まることがあります。`init`・`fixed`・`optimControl` の\n  指定がなければ、rStats.js は分散の比の格子からも始め、対数尤度が 0.01 を超えて高い点があればそれを返します。乱数の系列 214 件で、\n  R の当てはめは 15 件でこれより低く、高い例はありませんでした。rStats.js の対数尤度は、214 件とも R 自身のフィルタの値と一致します。"
+      },
+      "functions": [
+        "naKalman",
+        "structTS"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/structts.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:base-r",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1664",
       "kind": "item",
       "section": {

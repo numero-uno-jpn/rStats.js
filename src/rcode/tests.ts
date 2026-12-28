@@ -231,6 +231,7 @@ const factanal: Entry = {
     const { start, lower } = control ?? {};
     const first = start === undefined ? undefined : kindCode(start, "sample", "control.start", draft, "control.start");
     const bound = lower === undefined ? undefined : kindCode(lower, "number", "control.lower", draft, "control.lower");
+    if (start === undefined) draft.note("different-in-r", "R's search can stop at a lower maximum of the likelihood.", { difference: "D1716" });
     const data = x === null || x === undefined ? "" : kindCode(x, "matrix", "x", draft);
     const count = kindCode(factors, "number", "factors", draft);
     if (shared === undefined || draft.unsupported.length > 0) return undefined;
@@ -415,6 +416,7 @@ export const TESTS: Record<string, Entry> = {
       const { covmat, nfactors } = options;
       const data = kindCode(covmat ?? x, "matrix", covmat === undefined ? "x" : "covmat", draft);
       const count = nfactors === undefined ? undefined : kindCode(nfactors, "number", "nfactors", draft, "nfactors");
+      draft.note("different-in-r", "psych's search can stop at a minimum of the residual sum of squares that is not the smallest.", { difference: "D1719" });
       if (draft.unsupported.length > 0) return undefined;
       draft.packages.add("psych");
       draft.note("different-in-r", "where a uniqueness reaches its lower bound psych's fit stops above the minimum.", { difference: "D0135" });

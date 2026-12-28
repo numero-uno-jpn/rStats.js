@@ -8,6 +8,7 @@ import { memoizeVector } from "../internal/memoize.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
 import { optim } from "../optim/optim.js";
+import { profileFit } from "./etsProfile.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { qnorm } from "../distributions/normal.js";
 import { rnorm } from "../random/continuous.js";
@@ -297,6 +298,12 @@ function hasHighOutlier(y: readonly number[], m: number): boolean {
   });
 }
 
+/** Whether the largest value is more than twice the median. */
+function yHigh(y: readonly number[]): boolean {
+  const v = y.filter((e) => !Number.isNaN(e)), middle = median(v);
+  return v.some((e) => e > 2 * middle);
+}
+
 /** Missing values replaced by linear interpolation (constant beyond the ends): for the starting states only. */
 function interpolated(y: readonly number[]): number[] {
   if (!y.some((v) => Number.isNaN(v))) return y as number[];
@@ -348,6 +355,25 @@ function initialStates(y0: readonly number[], spec: EtsSpec): { l: number; b: nu
  */
 export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {}, fixedInit?: { l: number; b?: number; s?: number[] }, optCrit: "lik" | "mse" = "lik", bounds: "usual" | "simple" = "usual", start?: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>>, rough = false): FitOut | null {
   const { trend, season, m } = spec;
+  // the means linear in the initial states: those are solved for and the smoothing parameters alone searched
+  // (etsProfile.ts). The search below is for the other models and for given initial states, and is run too for a trend
+  // with multiplicative errors, no season and a value far above the others: the states with positive means are then a
+  // narrow set at the best smoothing parameters, which the solution for the states often does not enter
+  let solved: FitOut | null = null;
+  if (trend !== "M" && season !== "M" && !fixedInit && bounds === "usual" && !start) {
+    // (additive models do not depend on a common value, which is taken out where it is large against the range)
+    const sh = spec.error === "A" ? shiftReference(y) : 0, c = powerOfTwoScale(sh === 0 ? y : y.map((v) => v - sh));
+    const p = profileFit(Float64Array.from(y, (v) => (v - sh) / c), { mult: spec.error === "M", trend: trend !== "N", damped: spec.damped, m: season === "N" ? 1 : m, fixed, criterion: optCrit });
+    const high = spec.error === "M" && trend === "A" && season === "N" && optCrit === "lik" && yHigh(y);
+    if (!p && !high) return null;
+    if (p) {
+      const par: EtsParameters = { alpha: p.alpha, ...(trend !== "N" ? { beta: p.beta } : {}), ...(season !== "N" ? { gamma: p.gamma } : {}), ...(spec.damped ? { phi: p.phi } : {}),
+        l: p.l * c + sh, ...(trend !== "N" ? { b: p.b * c } : {}), ...(season !== "N" ? { s: p.s.map((v) => v * c) } : {}) };
+      const free = (["alpha", "beta", "gamma", "phi"] as const).filter((v) => v in par && fixed[v] === undefined).length;
+      solved = { spec, par, filter: etsFilter(y, spec, par), nParams: free + 1 + (trend !== "N" ? 1 : 0) + (season !== "N" ? m - 1 : 0) };
+      if (!high) return solved;
+    }
+  }
   const names: string[] = [];
   if (fixed.alpha === undefined) names.push("alpha");
   if (trend !== "N" && fixed.beta === undefined) names.push("beta");
@@ -578,7 +604,7 @@ export function fitModel(y: readonly number[], spec: EtsSpec, fixed: Partial<Rec
       if (v < bestV) { bestV = v; best = w; }
     }
   }
-  if (!best || !Number.isFinite(bestV)) return null;
+  if (!best || !Number.isFinite(bestV) || (solved && solved.filter.lik <= bestV)) return solved;
   const par = decode(best);
   return { spec, par, filter: etsFilter(y, spec, par), nParams: nSmooth + nState };
 }

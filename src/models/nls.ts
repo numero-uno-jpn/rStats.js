@@ -3,6 +3,7 @@
 // Golub & Pereyra (1973), and oracle/nls-behaviour.md. No R or PORT source was used.
 
 // generated: na-normalize.mjs (import)
+import { separableStarts } from "./nlsStarts.js";
 import { isName } from "./formulaExpr.js";
 import { cellNumber } from "../internal/missing.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
@@ -57,7 +58,10 @@ export interface NlsControl {
  * @category Regression
  */
 export interface NlsOptions extends NaActionOptions {
-  /** Named initial parameter values. */
+  /**
+   * Named initial parameter values. Without them a self-starting model (`SSlogis` and others) is fitted from several starts
+   * of its own, and the smallest sum of squares is the result; R fits from one.
+   */
   start?: Record<string, number>;
   /** Nonlinear least-squares algorithm. */
   algorithm?: NlsAlgorithm;
@@ -1101,6 +1105,25 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
       const other = fitFrom(start, true);
       if (other.converged) fitted = other;
     } catch { /* the first result or error stands */ }
+  }
+  // The sum of squares can have several minima, and a start can lead nowhere: from the low points of a grid of the shape of
+  // the curve too, for a clearly smaller sum of squares or where there is no fit yet (1.52.0; experiments/multimodal-survey)
+  if (turned && algorithm !== "plinear" && ssInput !== undefined && dataNames.has(ssInput) && control.maxiter >= 100) {
+    // (a rising SSweibull with pwr of the other sign has Asym at x = 0 and not at the far end: the sign of the first fit stands)
+    const power = ssCall.model === "SSweibull" && !compareBoth && fitted?.converged ? fitted.values[parameterNames.findIndex(name => canonicalOf(name) === "pwr")] : undefined;
+    for (const p of separableStarts(ssCall.model, rows.map(i => dataColumns[ssInput]![i]!), y, weights)) {
+      if (power !== undefined && power * p.pwr! < 0) continue;
+      const from = parameterNames.map(name => p[canonicalOf(name)] ?? Number.NaN);
+      if (Object.keys(p).length !== from.length || !from.every((v, i) => v >= lower[i]! && v <= upper[i]!)) continue;
+      for (const newtonSteps of algorithm === "port" ? [false] : [false, true]) {
+        try {
+          const other = fitFrom(from, newtonSteps);
+          if (!other.converged) continue;
+          if (!fitted?.converged || other.objective < fitted.objective * (1 - 0.02 / rows.length)) fitted = other;
+          break;
+        } catch { /* with Newton's steps, or the next start */ }
+      }
+    }
   }
   if (fitted === undefined) throw failure;
   const coefficientNames = algorithm === "plinear" ? [...parameterNames, ".lin"] : parameterNames;

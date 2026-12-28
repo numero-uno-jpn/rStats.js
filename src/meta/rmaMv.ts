@@ -1450,6 +1450,21 @@ function otherMaxima(model: MvModel, free: readonly ParamSpec[], at: readonly nu
   if (variances.length > 1) line(grid, (t) => at.map((z, j) => (variances.includes(j) ? t : z)));
   // (and all of them but one, for a maximum with one level without variance)
   if (variances.length > 2) for (const i of variances) line(grid, (t) => at.map((z, j) => (j === i ? 0 : variances.includes(j) ? t : z)));
+  // (three components with values of their own: a maximum with two large and one small is on none of the lines above, 2 of
+  // 458 random fits, experiments/rmamv-certified/log.ja.md. With many estimates another maximum is rare and a point dear)
+  if (variances.length > 2 && variances.length <= 6 && k <= 40) {
+    const high = 4 * (squares + maxOf(v)) / k, low = Math.max(minOf(positive), 1e-3 * high), size = 7;
+    const points = [0, ...Array.from({ length: size - 1 }, (_, q) => low * (high / low) ** (q / (size - 2)))];
+    variances.forEach((a, x) => variances.slice(x + 1).forEach((b, w) => variances.slice(x + w + 2).forEach((c) => {
+      const put = (q: readonly number[]): number[] => at.map((z, j) => (j === a ? points[q[0]!]! : j === b ? points[q[1]!]! : j === c ? points[q[2]!]! : z));
+      const map = Array.from({ length: size ** 3 }, (_, i) => { const theta = put([Math.floor(i / size ** 2), Math.floor(i / size) % size, i % size]); return validG(theta) ? model.logLikelihood(theta) : -Infinity; });
+      const value = (q: readonly number[]): number => (q.every((z) => z >= 0 && z < size) ? map[(q[0]! * size + q[1]!) * size + q[2]!]! : -Infinity);
+      map.forEach((here3, i) => {
+        const q = [Math.floor(i / size ** 2), Math.floor(i / size) % size, i % size];
+        if (here3 > here - 2 - 0.02 * k && [0, 1, 2].every((e) => [-1, 1].every((by) => !(value(q.map((z, f) => (f === e ? z + by : z))) > here3)))) found.push({ theta: put(q), value: here3 });
+      });
+    })));
+  }
   free.forEach((s, i) => {
     if (variances.includes(i) || !Number.isFinite(s.upper)) return;
     const points = Array.from({ length: 21 }, (_, q) => s.lower + ((s.upper - s.lower) * q) / 20);

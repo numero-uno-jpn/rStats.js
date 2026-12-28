@@ -131,7 +131,9 @@ const D0808 = "D0808: far from unit scale (beyond 1e+-100) R's fits overflow or 
 const D1034 = "D1034: R's optim (BFGS, reltol 1e-8) stops short of the maximum likelihood (rStats.js's log-likelihood at least R's, checked here), so the coefficients, their variances, the residuals and what follows from them (the predictions, tsdiag's panels) differ; where R's search passes through invalid points it also warns \"NaNs produced\"";
 const KNOWN: KnownFuzz[] = [
   ...ALL.map((fn) => ({ fn, when: farScale, reason: D0808 })),
-  ...ALL.map((fn) => ({
+  // (not tsdiag since 1.52.0: (0,1,1) of a constant, whose differences are all 0, is an error here too; its fit was rounding,
+  // a variance of 1e-31 or Infinity)
+  ...ALL.filter((fn) => fn !== "tsdiag").map((fn) => ({
     fn,
     when: (c: FuzzCase) => exactConstant(c) && rFitFails(c),
     reason: "D1234 (NEW-ts-39, r-fails): ARIMA fits of a constant series (a constant also after differencing): R stops in its optimiser or its linear algebra (\"Lapack routine dgesv: system is exactly singular\", \"non-finite value supplied by optim\", \"initial value in 'vmmin' is not finite\", \"system is computationally singular\"); rStats.js returns the fit of the constant",

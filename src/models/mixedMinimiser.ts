@@ -62,6 +62,11 @@ const NOISE_STALL = 20;
 /** The Hessian is used again after a Newton step whose actual reduction is within this ratio of the predicted one */
 const HESSIAN_REUSE_RATIO = 0.75;
 
+/** The distance (relative to max(1, max |x|)) from a minimiser found before at which a minimisation from another start ends */
+const ARRIVED = 1e-3;
+/** ... with a criterion above its by no more than this times max(1, |criterion|) */
+const ARRIVED_CRITERION = 1e-6;
+
 /** A restart from a boundary point must lower the criterion by more than this times max(1, |criterion|) ... */
 const RESTART_THRESHOLD = 1e-8;
 /** ... and there are at most this many restarts */
@@ -107,6 +112,12 @@ export interface MinimiserProblem {
    * fuzz1351-mixed-new). The results are unchanged.
    */
   pure?: boolean;
+  /**
+   * The minimisers found before (converged, from other starts): a minimisation that comes within {@link ARRIVED} of one,
+   * at its criterion or above, ends there and gives that one. The last steps to it, and the comparison with the boundary
+   * points, would be those made before.
+   */
+  known?: readonly { theta: readonly number[]; f: number }[];
 }
 
 /** The result of a local minimisation: the point, its criterion and whether it converged */
@@ -247,7 +258,7 @@ function trustRegionStep(
  * started at `start`, with the elements in `held` kept at exactly 0 throughout (never free, never released); with its
  * criterion
  */
-export function localMinimum(problem: MinimiserProblem, start: readonly number[], held: ReadonlySet<number> = new Set()): { theta: number[]; f: number } {
+export function localMinimum(problem: MinimiserProblem, start: readonly number[], held: ReadonlySet<number> = new Set()): { theta: number[]; f: number; arrived?: boolean } {
   const { diagonal, settings } = problem;
   const robust = problem.robust === true;
 
@@ -452,7 +463,19 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
     return true;
   };
 
+  /** The minimiser found before that the iteration has come to (the columns of T_k up to their sign) */
+  const arrivedAt = (): { theta: readonly number[]; f: number } | undefined =>
+    held.size > 0 ? undefined : problem.known?.find((known) => {
+      const above = f - known.f, unit = Math.max(1, Math.abs(f));
+      if (!(above >= -1e-10 * unit && above <= ARRIVED_CRITERION * unit)) return false;
+      const x = theta.slice();
+      for (const column of problem.columns) if (x[column[0]!]! < 0) for (const j of column) x[j] = -x[j]!;
+      return x.every((v, j) => Math.abs(v - known.theta[j]!) <= ARRIVED * scaleOf());
+    });
+
   for (let iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
+    const arrived = arrivedAt();
+    if (arrived !== undefined) return { theta: [...arrived.theta], f: arrived.f, arrived: true };
     const free = theta.map((_, j) => j).filter((j) => !fixed.has(j) && !held.has(j));
     if (free.length > 0 && !iterate(free)) continue;
     // converged on the free elements. Diagonal elements that reached 0 (to rounding) are held at exactly 0
@@ -504,7 +527,7 @@ export function minimiseWithRestarts(
 ): MinimiserResult {
   /** A local minimisation; robust: a failure as undefined (with the best point reached in `lastBest`) */
   let lastBest: { theta: number[]; f: number } | undefined;
-  const local = (from: readonly number[], held?: ReadonlySet<number>): { theta: number[]; f: number } | undefined => {
+  const local = (from: readonly number[], held?: ReadonlySet<number>): ReturnType<typeof localMinimum> | undefined => {
     if (problem.robust !== true) return localMinimum(problem, from, held);
     try {
       return localMinimum(problem, from, held);
@@ -520,6 +543,7 @@ export function minimiseWithRestarts(
   };
   const first = local(start);
   if (first === undefined) return failed();
+  if (first.arrived) return { theta: first.theta, f: first.f, converged: true };
   let best = first;
   for (let round = 0; round < MAX_RESTARTS; round++) {
     let candidate: { theta: number[]; f: number } | undefined;
@@ -532,6 +556,7 @@ export function minimiseWithRestarts(
     if (candidate === undefined || !(candidate.f < best.f - RESTART_THRESHOLD * Math.max(1, Math.abs(best.f)))) return { ...best, converged: true };
     const next = local(candidate.theta);
     if (next === undefined) return failed();
+    if (next.arrived) return { theta: next.theta, f: next.f, converged: true };
     best = next;
   }
   throw new Error(problem.failure);

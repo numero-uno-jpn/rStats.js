@@ -22,6 +22,7 @@ import { digamma } from "../special/psigamma.js";
 import { gradientWeights, type GlmerFamily } from "./glmerFamily.js";
 import type { GlmerStructure } from "./glmerStructure.js";
 import {
+  addXTimes,
   backSolve,
   blocksOfA,
   factorise,
@@ -29,10 +30,13 @@ import {
   lambdaTimes,
   lambdaTransposeTimes,
   levelTraceSums,
+  schurOfX,
   selectedInverse,
   solveL,
   solveLt,
+  weightedColumns,
   weightedCrossProduct,
+  xTransposeTimes,
   zTimes,
   zTransposeTimes,
   type SparseSystem,
@@ -257,13 +261,10 @@ export function laplaceGradient(state: LaplaceState): number[] {
   for (let j = 0; j < q; j++) v[j]! += 2 * u[j]!;
   let xi: Float64Array;
   if (joint) {
-    const vb = new Float64Array(p);
-    for (let i = 0; i < n; i++) for (let k = 0; k < p; k++) vb[k]! += x[i]![k]! * c[i]!;
-    solveBordered(s, sys, t, lh, observed, v, vb);
+    const vb = xTransposeTimes(sys, c);
+    solveBordered(sys, t, lh, observed, v, vb);
     xi = zTimes(sys, lambdaTimes(sys, t, v));
-    for (let i = 0; i < n; i++) {
-      for (let k = 0; k < p; k++) xi[i]! += x[i]![k]! * vb[k]!;
-    }
+    addXTimes(sys, vb, xi);
   } else {
     solveL(sys, lh, v);
     solveLt(sys, lh, v);
@@ -290,7 +291,6 @@ export function laplaceGradient(state: LaplaceState): number[] {
  * Schur complement X'ŴX − C'C, C = L_H⁻¹ Λ'Z'ŴX, by Cholesky)
  */
 function solveBordered(
-  s: GlmerStructure,
   sys: SparseSystem,
   t: Float64Array[],
   lh: Float64Array,
@@ -298,24 +298,15 @@ function solveBordered(
   v: Float64Array,
   vb: Float64Array,
 ): void {
-  const { n, p, q } = sys;
-  const x = s.x;
+  const { p, q } = sys;
   const cm = new Float64Array(q * p);
+  const wx = weightedColumns(sys, weights);
   for (let k = 0; k < p; k++) {
-    const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, Float64Array.from(x, (row, i) => weights[i]! * row[k]!)));
+    const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, wx[k]!));
     solveL(sys, lh, col);
     cm.set(col, k * q);
   }
-  const sm = new Float64Array(p * p);
-  for (let k = 0; k < p; k++) {
-    for (let m = k; m < p; m++) {
-      let sum = 0;
-      for (let i = 0; i < n; i++) sum += weights[i]! * x[i]![k]! * x[i]![m]!;
-      for (let i = 0; i < q; i++) sum -= cm[i + k * q]! * cm[i + m * q]!;
-      sm[k + m * p] = sum;
-      sm[m + k * p] = sum;
-    }
-  }
+  const sm = schurOfX(sys, wx, cm);
   if (p > 0 && potf2({ nrow: p, ncol: p, data: sm }) > 0) throw new Error("the fixed-effects matrix of the penalised least squares is not positive definite");
   solveL(sys, lh, v);
   for (let k = 0; k < p; k++) {

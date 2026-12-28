@@ -472,7 +472,7 @@ export const TIMESERIES: Record<string, Entry> = {
   stlf: forecasts("stlf", {}, { notes: [OPTIMUM] }),
   thetaf: forecasts("thetaf", {}, { notes: [OPTIMUM, { message: "with a seasonal adjustment the intervals and the residuals differ.", difference: "D0805" }] }),
   holtWinters: series({
-    r: "HoltWinters", always_ts: true, always: ["optim.control = list(factr = 10)"], notes: [{ message: "R's search can stop a little above the smallest sum of squares.", difference: "D1036" }],
+    r: "HoltWinters", always_ts: true, always: ["optim.control = list(factr = 10)"], notes: [{ message: "R's search can stop a little above the smallest sum of squares, or at another minimum.", difference: "D1036" }],
     options: {
       alpha: { kind: "scalar", name: "alpha" }, beta: { kind: "scalar", name: "beta" }, gamma: { kind: "scalar", name: "gamma" }, seasonal: oneOf("seasonal", "additive", "multiplicative"), startPeriods: num("start.periods"), lStart: num("l.start"), bStart: num("b.start"), sStart: numbers("s.start"),
     },
@@ -539,7 +539,7 @@ export const TIMESERIES: Record<string, Entry> = {
   specTaper: simple({ r: "spec.taper", args: ["sample", { kind: "numbers", optional: true }] }),
   structTS: series({
     r: "StructTS", always_ts: true, options: { type: TYPES("level", "trend", "BSM"), init: numbers("init"), fixed: partly("fixed"), optimControl: { name: "optim.control", nested: CONTROL } },
-    notes: [{ message: "with missing values R's 'loglik' is another number.", difference: "D0929" }, { message: "the variances agree to about 5 digits.", difference: "D0930" }],
+    notes: [{ message: "with missing values R's 'loglik' is another number.", difference: "D0929" }, { message: "the variances agree to about 5 digits.", difference: "D0930" }, { message: "R's search can stop below the maximum of the likelihood.", difference: "D1718" }],
   }),
   tsSmooth: ofFit("tsSmooth", undefined),
   tsclean: series({ r: "forecast::tsclean", options: { replaceMissing: flag("replace.missing"), iterate: num("iterate") }, always_ts: true }),

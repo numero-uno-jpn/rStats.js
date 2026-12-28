@@ -125,7 +125,9 @@ export const KNOWN: KnownFuzz[] = [
       const o = observed(c);
       return Math.max(...o) - Math.min(...o) < 1e-3 && m !== r && m.replace(/ETS\([AM],/, "ETS(") === r.replace(/ETS\([AM],/, "ETS(");
     },
-    reason: "D0808's kind (TINY): a series of 1e8 whose spread is below 1e-3 (the offset and 2^-20: 1e-5, about a thousand ulps of the level): the log-likelihoods of additive and multiplicative errors agree to 1e-4 and R's optimiser stops by its absolute rule, so the choice between A and M differs (R's M 135.17283 against rStats.js's M 135.17270 and A 135.17268; or rStats.js's M 778.583 above R's 778.455); experiments/check1351-ts9-log.md (UNRESOLVED-ts-9 was the missing value, fixed)",
+    // (since 1.52.0 M, as R, on macOS and with Node 24, but A with Node 22 on Linux)
+    optional: true,
+    reason: "D0808's kind (TINY): a series of 1e8 whose spread is below 1e-3 (the offset and 2^-20: 1e-5, about a thousand ulps of the level): the log-likelihoods of additive and multiplicative errors agree to 1e-4, so the last bits decide between A and M (R's M 135.17283; rStats.js's M 135.17270 on macOS, A 135.17272 with Node 22 on Linux); experiments/check1351-ts9-log.md",
   },
   { fn: "forecast", when: (c) => notWorse(c, forecastLoglik(c)), reason: D0802 },
 ];

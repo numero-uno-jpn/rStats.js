@@ -132,6 +132,8 @@ const rChoseOtherDamping = (c: FuzzCase): boolean => {
     return fit(rDamped) >= fit(!rDamped);
   } catch { return false; }
 };
+/** HoltWinters: rStats.js's SSE is clearly below R's */
+const lowerSse = (c: FuzzCase): boolean => { const a = nums(ours(c)?.SSE)[0], e = nums((c.r.value as Record<string, unknown> | undefined)?.SSE)[0]; return a !== undefined && e !== undefined && a < e * (1 - 1e-4); };
 /** the largest relative difference of a field below tol */
 const within = (c: FuzzCase, field: string, tol: number): boolean => {
   const v = ours(c); const e = nums((c.r.value as Record<string, unknown> | undefined)?.[field]);
@@ -145,8 +147,11 @@ const CONSTANT = "D0814: a constant series: rStats.js fits the model asked for a
 const KNOWN: KnownFuzz[] = [
   // HoltWinters and its predictions
   { fn: "HoltWinters", when: (c) => farScale(c) && (c.r.error !== undefined || rWarns(c, /Inf replaced/)), reason: D0808 },
+  { fn: "HoltWinters", when: (c) => lowerSse(c), reason: "D1715: R's search stops at the higher of several minima of the SSE" },
   { fn: "HoltWinters", when: (c) => exactConstant(c), reason: "D0980: a series fitted exactly (a constant): the SSE does not depend on the smoothing parameters; R's L-BFGS-B stops at one value, rStats.js at another" },
   { fn: "predict.HoltWinters", when: (c) => farScale(c), reason: D0808 },
+  // (a fit of #953's series: R's SSE 94251.268, rStats.js's 94079.406)
+  { fn: "predict.HoltWinters", when: (c) => Math.abs(holtWinters(nums(c.input.x), { frequency: Number(c.input.frequency), ...(c.input.gamma === false ? { gamma: false } : {}) }).SSE - 94079.406) < 0.001, reason: "D1715: R's search stops at the higher of several minima of the SSE" },
   { fn: "predict.HoltWinters", when: (c) => within(c, "fit", 1e-4), reason: "D0802: R's L-BFGS-B stops short of the minimum (case 288: R's SSE 300071.4763724, rStats.js's 300071.4763706; experiments/check1351-p2i-expsmooth-probe2.txt), which moves the predictions by about 1e-6 relative" },
   // ets
   { fn: "ets", when: (c) => exactConstant(c) || constantAfterBoxCox(c), reason: CONSTANT },
@@ -154,6 +159,8 @@ const KNOWN: KnownFuzz[] = [
   // (D0808's case of R's error far from unit scale, #397, and D0802's other damping, #379: forecast 9.1.0 fits #397,
   // whose Box-Cox transformation is constant, and chooses rStats.js's model for #379, 385, 387 and 518)
   { fn: "ets", when: (c) => betterOptimum(c), reason: "D0802: R's optimiser stops at a worse point (or does not reach the better model): rStats.js's chosen fit has the smaller information criterion" },
+  { fn: "ets", when: (c) => { const o = observed(c); return Math.max(...o) - Math.min(...o) < 1e-11 * Math.max(...o) && within(c, "loglik", 1e-6); },
+    reason: "D0808's kind: a series of 1e8 with a spread of 1e-5, a few digits above rounding: the log-likelihoods agree to 1e-6 and rounding decides beta (R 1.013e-4, rStats.js its lower bound 1e-4)" },
   // (D1241 NEW-ts-33, two models nearly tied: the case had a missing value, and from 1.48.0 the multiplicative
   // log-likelihood counts log|mu| at the missing times as R's, D1557, so that both choose the same model)
   { fn: "ets", when: (c) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states (its fits there can have infinite log-likelihoods)" },

@@ -56,6 +56,31 @@ function fit(start: number[], nll: (p: number[]) => number): number[] {
 }
 
 /**
+ * The location and the scale of largest likelihood. The search is repeated in the units of its own result while that raises
+ * the likelihood: one far observation among a few makes the interquartile range, and with it optim's steps, too large for
+ * the others
+ */
+function locationScale(
+  x: readonly number[], need: (ok: boolean, what: string) => void, startOf: (z: readonly number[]) => [number, number],
+  density: (v: number, location: number, scale: number, log: boolean) => number,
+): { location: number; scale: number } {
+  const { z, centre, unit } = standardised(x);
+  need(unit > 0, "the observations are all equal");
+  const nll = (at: readonly number[]) => (p: number[]): number => -at.reduce((s, v) => s + density(v, p[0]!, Math.exp(p[1]!), true), 0);
+  const [m0, s0] = startOf(z);
+  let [location, logScale] = fit([m0, Math.log(s0)], nll(z)) as [number, number];
+  for (let round = 0; round < 5; round++) {
+    const scale = Math.exp(logScale), before = nll(z)([location, logScale]);
+    if (!(scale > 0 && Number.isFinite(before))) break;
+    const [m, s] = fit([0, 0], nll(z.map((v) => (v - location) / scale))) as [number, number];
+    const next: [number, number] = [location + scale * m, logScale + s];
+    if (!(nll(z)(next) < before - 1e-9 * Math.max(1, Math.abs(before)))) break;
+    [location, logScale] = next;
+  }
+  return { location: centre + unit * location, scale: unit * Math.exp(logScale) };
+}
+
+/**
  * The fitted density of `x`, as a function of a grid.
  *
  * @param name A name of {@link FIT_DENSITIES} (abbreviations are accepted).
@@ -101,19 +126,15 @@ export function fittedDensity(name: string, x: readonly number[]): (grid: readon
       return (g) => g.map((t) => dpois1(t, lambda, false));
     }
     case "logistic": {
-      const { z, centre, unit } = standardised(x);
-      need(unit > 0, "the observations are all equal");
-      const [loc, ls] = fit([mean(z), Math.log((Math.sqrt(3) * sdMle(z)) / Math.PI)], (p) => -z.reduce((s, v) => s + dlogis1(v, p[0]!, Math.exp(p[1]!), true), 0));
-      const location = centre + unit * loc!, scale = unit * Math.exp(ls!);
+      const { location, scale } = locationScale(x, need, (z) => [mean(z), (Math.sqrt(3) * sdMle(z)) / Math.PI], dlogis1);
       return (g) => g.map((t) => dlogis1(t, location, scale, false));
     }
     case "cauchy": {
-      const { z, centre, unit } = standardised(x);
-      need(unit > 0, "the observations are all equal");
-      const q = [...z].sort((a, b) => a - b);
-      const iqr = q[Math.ceil(0.75 * (n - 1))]! - q[Math.floor(0.25 * (n - 1))]!;
-      const [loc, ls] = fit([median(z), Math.log(Math.max(iqr / 2, 1e-8))], (p) => -z.reduce((s, v) => s + dcauchy1(v, p[0]!, Math.exp(p[1]!), true), 0));
-      const location = centre + unit * loc!, scale = unit * Math.exp(ls!);
+      const { location, scale } = locationScale(x, need, (z) => {
+        const q = [...z].sort((a, b) => a - b);
+        const iqr = q[Math.ceil(0.75 * (n - 1))]! - q[Math.floor(0.25 * (n - 1))]!;
+        return [median(z), Math.max(iqr / 2, 1e-8)];
+      }, dcauchy1);
       return (g) => g.map((t) => dcauchy1(t, location, scale, false));
     }
     case "gamma": {

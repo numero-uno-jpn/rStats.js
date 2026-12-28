@@ -1,0 +1,21 @@
+# The times of the common models and tests of R on larger data (big-data.mjs, big.ts), native: the best of several runs
+library(survival)
+d <- read.csv("/w/d.csv", stringsAsFactors = TRUE); d$ord <- factor(d$ord, ordered = TRUE); d$grp <- factor(d$grp); d <- d; v <- ts(read.csv("/w/ts.csv")$v, frequency = 12); M <- as.matrix(read.csv("/w/m.csv")); e <- read.csv("/w/meta.csv"); dg <- d[order(d$g), ]
+S <- Surv(d$time, d$status)
+C <- list(
+  lm = function() summary(lm(y ~ x1 + x2 + x3, d)), glm_binomial = function() summary(glm(bin ~ x1 + x2 + x3, binomial, d)), glm_poisson = function() summary(glm(cnt ~ x1 + x2 + x3, poisson, d)), glmNb = function() MASS::glm.nb(cnt ~ x1 + x2 + x3, d), polr = function() MASS::polr(ord ~ x1 + x2 + x3, d, Hess = TRUE), clm = function() ordinal::clm(ord ~ x1 + x2 + x3, data = d),
+  lmer = function() lme4::lmer(y ~ x1 + x2 + x3 + (1 | g), d), lmer_slope = function() lme4::lmer(y ~ x1 + x2 + x3 + (x1 | g) + (1 | h), d), glmer = function() lme4::glmer(bin ~ x1 + x2 + x3 + (1 | g), d, binomial), glmer_slope = function() lme4::glmer(bin ~ x1 + x2 + x3 + (x1 | g) + (1 | h), d, binomial), clmm = function() ordinal::clmm(ord ~ x1 + x2 + x3 + (1 | g), data = d), coxme = function() coxme::coxme(Surv(time, status) ~ x1 + x2 + x3 + (1 | g), d),
+  coxph = function() coxph(Surv(time, status) ~ x1 + x2 + x3, d), survfit = function() survfit(Surv(time, status) ~ x3, d), survreg = function() survreg(Surv(time, status) ~ x1 + x2 + x3, d), rq = function() quantreg::rq(y ~ x1 + x2 + x3, data = d), rlm = function() MASS::rlm(y ~ x1 + x2 + x3, d), geeglm = function() geepack::geeglm(y ~ x1 + x2 + x3, data = dg, id = g, corstr = "exchangeable"),
+  loess = function() loess(y ~ x1, d), lowess = function() lowess(d$x1, d$y), smoothSpline = function() smooth.spline(d$x1, d$y), density = function() density(d$y),
+  ets = function() forecast::ets(v, "AAA", damped = FALSE), ets_zzz = function() forecast::ets(v), arima = function() arima(v, c(1, 1, 1), list(order = c(0, 1, 1), period = 12)), arima_sar = function() arima(v, c(1, 1, 1), list(order = c(1, 1, 1), period = 12)), autoArima = function() forecast::auto.arima(v), structTS = function() StructTS(v, "BSM"), stl = function() stl(v, "periodic"), holtWinters = function() HoltWinters(v),
+  rma = function() metafor::rma(yi, vi, data = e), rmaMv = function() metafor::rma.mv(yi, vi, random = ~ 1 | study/es, data = e), roc = function() pROC::roc(d$bin, d$y, quiet = TRUE), factanal = function() factanal(M, 3), prcomp = function() prcomp(M), dist_hclust = function() hclust(dist(M)), glmnet = function() glmnet::glmnet(M[, -1], M[, 1]), omega = function() psych::omega(M, 3, plot = FALSE), lda = function() MASS::lda(M, (seq_len(nrow(M)) - 1) %% 3), isoMDS = function() MASS::isoMDS(dist(M[1:200, ]), trace = FALSE), cmdscale = function() cmdscale(dist(M)), silhouette = function() cluster::silhouette(1L + (seq_len(nrow(M)) - 1L) %% 3L, dist(M)),
+  wilcoxTest = function() wilcox.test(d$y[d$bin == 0], d$y[d$bin == 1], conf.int = TRUE), wilcoxTest_exact = function() wilcox.test(d$x1[1:100], d$x2[1:100], exact = TRUE), kruskalTest = function() kruskal.test(d$y, d$grp), corTest_kendall = function() cor.test(d$x1, d$y, method = "kendall"), fisherTest = function() fisher.test(rbind(c(12, 9, 14), c(7, 15, 11), c(10, 8, 13))), chisqTest = function() chisq.test(rbind(c(120, 90, 140), c(70, 150, 110))), adTest = function() nortest::ad.test(d$y), shapiroTest = function() shapiro.test(d$y), leveneTest = function() car::leveneTest(d$y, d$grp),
+  tukeyHSD = function() TukeyHSD(aov(y ~ grp, d)), emmeans = function() summary(emmeans::emmeans(lm(y ~ x1 + x2 + x3, d), pairwise ~ x3)), gamesHowell = function() PMCMRplus::gamesHowellTest(d$y, d$grp), dunnett = function() PMCMRplus::dunnettTest(d$y, d$grp), polychor = function() polycor::polychor(d$ord, d$grp)
+)
+now <- function() as.numeric(Sys.time())
+r <- do.call(rbind, lapply(names(C), function(k) {
+  one <- function() { t <- now(); x <- tryCatch({ suppressMessages(suppressWarnings(C[[k]]())); TRUE }, error = function(e) { cat(k, conditionMessage(e), "\n"); FALSE }); if (x) 1000 * (now() - t) else NA }
+  t <- one(); if (!is.na(t)) for (i in seq_len(if (t > 1500) 1 else if (t > 200) 3 else 12)) t <- min(t, one())
+  data.frame(id = k, ms = t)
+}))
+write.csv(r, "/w/r.csv", row.names = FALSE)

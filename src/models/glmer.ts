@@ -44,7 +44,7 @@ import { reported, Warnings } from "../internal/warnings.js";
 import { attachState, stateOf } from "../internal/fitState.js";
 import { familyAic, type GlmLinkName } from "./glmFamily.js";
 import { pearsonResidualOf, workingResidualOf, workingWeight, type GlmerFamilyName } from "./glmerFamily.js";
-import { glmerAgqDeviance, glmerDeviance, type GlmerDeviance } from "./glmerDeviance.js";
+import { glmerAgqDeviance, glmerDeviance, type GlmerDeviance, type LastMode } from "./glmerDeviance.js";
 import { glmerStructure, type GlmerStructure } from "./glmerStructure.js";
 import { checkLmerOptions, columnsOfTheta, exchangedTerms, thetaColumnExponents, type LmerContrastName, type LmerRanef, type LmerVarCorr } from "./lmer.js";
 import { columnBasis, covarianceFromBasis, effectsFromBases, farOriginBases, onBases, slopeBases, solveUpper, thetaOnBases } from "./mixedBasis.js";
@@ -811,8 +811,9 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
 
     // nAGQ = 0: d₀(θ). For nAGQ ≥ 1 it only gives the start of d₁: where it fails (its region of evaluation may end
     // before its minimum), its best point is the start
+    const lastJoint: LastMode = {};
     const d0 = (x: readonly number[]): { deviance: number; gradient: number[] } => {
-      const r = glmerDeviance(sc, x, undefined, 0, { gradient: true });
+      const r = glmerDeviance(sc, x, undefined, 0, { gradient: true, last: lastJoint });
       return { deviance: r.deviance, gradient: r.gradient! };
     };
     const thetaStart = startTheta === undefined ? initialTheta : givenScaled(startTheta);
@@ -822,7 +823,14 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     // nAGQ ≥ 1, d₁ starts from them at the start of θ, as lme4's refit does)
     const fromGiven = nAGQ >= 1 && startFixef !== undefined && nonIntegerCount === undefined && safely(() => d0(thetaStart)) === undefined;
     /** The minimisation of d₀ from a start */
-    const stageZero = (from: readonly number[]): MinimiserResult => minimiseWithRestarts(problemOf(d0, nTheta), from, blocks, { bestOnFailure: nAGQ >= 1 });
+    /** The minimisers of d₀ so far, and those of d₁ with their fixed effects (not for the points of a profile) */
+    const knownZero: { theta: number[]; f: number }[] = [];
+    const knownOne: { theta: number[]; beta: number[]; f: number }[] = [];
+    const stageZero = (from: readonly number[]): MinimiserResult => {
+      const r = minimiseWithRestarts({ ...problemOf(d0, nTheta), known: knownZero }, from, blocks, { bestOnFailure: nAGQ >= 1 });
+      if (minimum === undefined && r.converged && !knownZero.some((v) => v.f === r.f)) knownZero.push(r);
+      return r;
+    };
     const zero = minimum?.search === false || minimum?.held !== undefined || nonIntegerCount !== undefined || fromGiven ? undefined : stageZero(thetaStart);
 
     /** The estimate reached by the stage(s) after θ₀ */
@@ -885,10 +893,11 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
         return betaStart.map((b, k) => b + z[k]!);
       };
       // d₁(θ, β), or the AGQ deviance D_K(θ, β) for nAGQ = K > 1, with the gradient in z = R (β' − β_s)
+      const last: LastMode = {};
       const d1 = (x: readonly number[]): { deviance: number; gradient: number[] } => {
         const first = x.slice(0, nFirst);
         const theta = held === undefined ? first : thetaOf(first);
-        const o = { gradient: true, uStart };
+        const o = { gradient: true, uStart, last };
         const r = nAGQ === 1 ? glmerDeviance(sc, theta, betaOf(x), 1, o) : glmerAgqDeviance(sc, theta, betaOf(x), nAGQ, o);
         const g = r.gradient!;
         const gz = Float64Array.from(g.slice(nTheta));
@@ -896,11 +905,18 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
         const gFirst = g.slice(0, nTheta);
         return { deviance: r.deviance, gradient: [...(held === undefined ? gFirst : held.gradient(first, gFirst.map((v, k) => ldexp(v, exponents.theta[k]!)))), ...gz] };
       };
+      /** z = R (β' − β_s) */
+      const inMetric = (b: readonly number[]): number[] => b.map((_, k) => {
+        let sum = 0;
+        for (let m = k; m < p; m++) sum += rFactor[k + m * p]! * (b[m]! - betaStart[m]!);
+        return sum;
+      });
       const start = [...from, ...new Array<number>(p).fill(0)];
       const reached = held === undefined
-        ? minimiseWithRestarts(problemOf(d1, nTheta + p), start, blocks)
+        ? minimiseWithRestarts({ ...problemOf(d1, nTheta + p), known: knownOne.map((v) => ({ theta: [...v.theta, ...inMetric(v.beta)], f: v.f })) }, start, blocks)
         : minimiseWithRestarts({ ...problemOf(d1, nFirst + p), diagonal: start.map(() => false), columns: [] }, start, [], { bestOnFailure: true });
       const best = reached.theta;
+      if (minimum === undefined && !knownOne.some((v) => v.f === reached.f)) knownOne.push({ theta: best.slice(0, nTheta), beta: betaOf(best), f: reached.f });
       // the Hessian of vcov in (θ', z) from 5-point differences of the analytic gradient, then 2 [H⁻¹]_ββ' =
       // 2 R⁻¹ [H⁻¹]_zz R⁻ᵀ (the scaling of θ does not enter); in the units of β'
       const vcovHessian = (): number[][] | undefined => {

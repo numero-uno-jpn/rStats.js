@@ -113,6 +113,25 @@ export function linkDlogDensity(t: number, link: ClmLink): number {
   }
 }
 
+/** f''(t)/f(t) */
+export function linkD2LogDensity(t: number, link: ClmLink): number {
+  const e = linkDlogDensity(t, link);
+  switch (link) {
+    case "logit":
+      return e * e - (1 - e * e) / 2;
+    case "probit":
+      return t * t - 1;
+    case "cauchit": {
+      const a = Math.abs(t), d = 1 + t * t;
+      return a > 1e70 ? 6 / t / t : (6 * t * t - 2) / d / d;
+    }
+    case "cloglog":
+      return e * e - Math.exp(t);
+    case "loglog":
+      return e * e - Math.exp(-t);
+  }
+}
+
 /** F⁻¹(p) */
 export function linkQuantile(p: number, link: ClmLink): number {
   switch (link) {

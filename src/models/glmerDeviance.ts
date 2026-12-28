@@ -38,8 +38,9 @@ import { Warnings, withWarnings } from "../internal/warnings.js";
 import { familyAic } from "./glmFamily.js";
 import { workingScore, workingWeight } from "./glmerFamily.js";
 import type { GlmerStructure } from "./glmerStructure.js";
-import { laplaceGradient, rowWeights } from "./glmerGradient.js";
+import { isCanonical, laplaceGradient, rowWeights } from "./glmerGradient.js";
 import {
+  addXTimes,
   backSolve,
   blocksOf,
   blocksOfA,
@@ -47,10 +48,13 @@ import {
   forwardSolve,
   lambdaTimes,
   lambdaTransposeTimes,
+  schurOfX,
   solveL,
   solveLt,
   sparseSystemOf,
+  weightedColumns,
   weightedCrossProduct,
+  xTransposeTimes,
   zTimes,
   zTransposeTimes,
 } from "./mixedDeviance.js";
@@ -100,10 +104,25 @@ export interface GlmerDeviance {
   gradient?: number[];
 }
 
+/**
+ * The mode of the last evaluation of a minimisation, from which the next one starts for the binomial with
+ * the logit link and the poisson with the log: pdev is strictly convex in u there, over all of the linear predictor (that
+ * of the canonical links of Gamma and inverse.gaussian has a bound) (and convex in (u, β)), so that the iteration ends at the same mode from any start. The
+ * evaluations of a minimisation are close together (those of a Hessian by differences 1e-4 apart): two or three
+ * iterations for six
+ */
+export interface LastMode {
+  u?: Float64Array;
+  beta?: Float64Array;
+}
+
 /** lme4's maximum number of step halvings */
 const MAX_HALVINGS = 20;
 /** The largest number of iterations (more than lme4's 100: Fisher scoring converges linearly for non-canonical links) */
 const MAX_ITERATIONS = 500;
+/** An evaluation that took more is not one near a mode of well-conditioned data: neither it nor the next starts from another */
+const MAX_NEAR_ITERATIONS = 12;
+const NEAR_BOUND = 1e-6;
 /** The step (relative to the largest element of u and β, at least 1) at which the mode is reached */
 const STEP_TOLERANCE = 1e-13;
 /** Below this step, a step that does not shrink means rounding: the mode is reached */
@@ -131,14 +150,14 @@ const TOL_PWRSS = 1e-7;
  *   for u and β jointly.
  * @param options `rx`: also return R_X'R_X at the mode (for the covariance of the fixed effects); `gradient`: also
  *   return the gradient of the deviance; `uStart` (nAGQ = 1): the start of the iteration where pdev is not finite at
- *   u = 0 (a mode found before, of the length of u).
+ *   u = 0 (a mode found before, of the length of u); `last`: the mode of the last evaluation, kept for the next.
  */
 export function glmerDeviance(
   structure: GlmerStructure,
   theta: readonly number[],
   beta: readonly number[] | undefined,
   nAGQ: 0 | 1 = 1,
-  options: { rx?: boolean; gradient?: boolean; uStart?: readonly number[] } = {},
+  options: { rx?: boolean; gradient?: boolean; uStart?: readonly number[]; last?: LastMode } = {},
 ): GlmerDeviance {
   if (nAGQ !== 0 && nAGQ !== 1) throw new RangeError("nAGQ must be 0 or 1 here");
   if (theta.length !== structure.theta.length) throw new RangeError(`theta must have length ${structure.theta.length}, not ${theta.length}`);
@@ -151,7 +170,7 @@ export function glmerDeviance(
   }
   const joint = nAGQ === 0;
   const fam = structure.family;
-  const { x, y, weights: w, offset } = structure;
+  const { y, weights: w, offset } = structure;
   const t = blocksOf(sys, theta);
   const warnings = new Warnings();
 
@@ -166,16 +185,13 @@ export function glmerDeviance(
       pdev: number;
     }
     const pointAt = (u: Float64Array, b: Float64Array): Point => {
-      const mb = zTimes(sys, lambdaTimes(sys, t, u));
-      const eta = new Float64Array(n);
+      const eta = zTimes(sys, lambdaTimes(sys, t, u));
+      for (let i = 0; i < n; i++) eta[i] = offset[i]! + eta[i]!;
+      addXTimes(sys, b, eta);
       const mu = new Float64Array(n);
       let devResid = 0;
       for (let i = 0; i < n; i++) {
-        const xi = x[i]!;
-        let e = offset[i]! + mb[i]!;
-        for (let k = 0; k < p; k++) e += xi[k]! * b[k]!;
-        eta[i] = e;
-        const m = fam.linkinv(e);
+        const m = fam.linkinv(eta[i]!);
         mu[i] = m;
         devResid += fam.devResid(y[i]!, m, w[i]!);
       }
@@ -216,21 +232,13 @@ export function glmerDeviance(
       // C = L⁻¹ Λ'Z'WX (q × p, column-major) and R_X'R_X = X'WX − C'C (the matrix of the step only: its accuracy
       // affects the speed of the iteration, not its fixed point)
       const c = new Float64Array(q * p);
+      const wx = weightedColumns(sys, ww);
       for (let k = 0; k < p; k++) {
-        const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, Float64Array.from(x, (row, i) => ww[i]! * row[k]!)));
+        const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, wx[k]!));
         solveL(sys, l, col);
         c.set(col, k * q);
       }
-      const rx = new Float64Array(p * p);
-      for (let k = 0; k < p; k++) {
-        for (let m = k; m < p; m++) {
-          let sum = 0;
-          for (let i = 0; i < n; i++) sum += ww[i]! * x[i]![k]! * x[i]![m]!;
-          for (let i = 0; i < q; i++) sum -= c[i + k * q]! * c[i + m * q]!;
-          rx[k + m * p] = sum;
-          rx[m + k * p] = sum;
-        }
-      }
+      const rx = schurOfX(sys, wx, c);
       if (p > 0 && potf2({ nrow: p, ncol: p, data: rx }) > 0) {
         throw new Error("the fixed-effects matrix of the penalised least squares is not positive definite");
       }
@@ -263,7 +271,7 @@ export function glmerDeviance(
     /** The change of the linear predictor by a step (δu, δβ) */
     const etaChange = (du: Float64Array, db: Float64Array): Float64Array => {
       const d = zTimes(sys, lambdaTimes(sys, t, du));
-      for (let i = 0; i < n; i++) for (let k = 0; k < p; k++) d[i]! += x[i]![k]! * db[k]!;
+      addXTimes(sys, db, d);
       return d;
     };
     let separated = false;
@@ -273,10 +281,14 @@ export function glmerDeviance(
      * η0 = g(μ0) without the offset (glm.fit's) when `withOffset` is false; η0 is not of the form o + Xβ + Mu: the
      * first step solves for (u, β) from it (base u = 0, β = 0)
      */
-    const iterate = (withOffset: boolean): { cur: Point; l: Float64Array; iterations: number } => {
+    const iterate = (withOffset: boolean, from?: LastMode): { cur: Point; l: Float64Array; iterations: number } => {
       let cur: Point;
       let first = joint;
-      if (joint) {
+      if (from?.u !== undefined) {
+        cur = pointAt(from.u, joint ? from.beta! : fixedBeta);
+        first = false;
+        if (!Number.isFinite(cur.pdev)) throw new Error("no start");
+      } else if (joint) {
         const eta = Float64Array.from(structure.mustart, (m, i) => (withOffset ? offset[i]! : 0) + fam.linkfun(m));
         const mu = eta.map((e) => fam.linkinv(e));
         cur = { u: new Float64Array(q), beta: new Float64Array(p), eta, mu, devResid: NaN, pdev: Infinity };
@@ -307,14 +319,7 @@ export function glmerDeviance(
         if (first) rhs = score.map((s, i) => s + ww[i]! * (cur.eta[i]! - offset[i]!));
         const du = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, rhs));
         if (!first) for (let i = 0; i < q; i++) du[i]! -= cur.u[i]!;
-        const db = new Float64Array(p);
-        if (joint) {
-          for (let i = 0; i < n; i++) {
-            const xi = x[i]!;
-            const r = rhs[i]!;
-            for (let k = 0; k < p; k++) db[k]! += xi[k]! * r;
-          }
-        }
+        const db = joint ? xTransposeTimes(sys, rhs) : new Float64Array(p);
         const gu = du.slice();
         const gb = db.slice();
         system.solve(du, db);
@@ -369,9 +374,19 @@ export function glmerDeviance(
       return { cur, l, iterations };
     };
 
-    let mode: { cur: Point; l: Float64Array; iterations: number };
+    let mode: { cur: Point; l: Float64Array; iterations: number } | undefined;
+    const last = isCanonical(fam) && (fam.family === "binomial" || fam.family === "poisson") ? options.last : undefined;
+    if (last?.u !== undefined) {
+      try {
+        mode = iterate(true, last);
+      } catch {
+        // (from the usual start, below)
+      }
+      if (separated || (mode !== undefined && mode.iterations > MAX_NEAR_ITERATIONS)) mode = undefined;
+      separated = false;
+    }
     try {
-      mode = iterate(true);
+      mode ??= iterate(true);
     } catch (e) {
       // nAGQ = 0 with an offset far from the data (log(exposure), a constant −4: μ0 times e^o): lme4's start fails
       // (lme4 fails there too), glm.fit's start η0 = g(μ0) leads to the same mode. Where both fail, lme4's error
@@ -383,6 +398,12 @@ export function glmerDeviance(
       }
     }
     const { cur, l, iterations } = mode;
+    if (last !== undefined) {
+      // (means at their bound: data that may be separated, whose estimates are where the search stops, not a maximum)
+      const atBound = cur.mu.some((m, i) => w[i]! > 0 && (m < NEAR_BOUND || (fam.family === "binomial" && m > 1 - NEAR_BOUND)));
+      if (separated || atBound || iterations > MAX_NEAR_ITERATIONS) delete last.u;
+      else Object.assign(last, { u: cur.u, beta: cur.beta });
+    }
 
     // at the mode: the factor of the last iteration was formed with the weights at the mode
     let ldL2 = 0;
@@ -395,16 +416,16 @@ export function glmerDeviance(
     let rxtrx: number[][] | undefined;
     if (options.rx === true) {
       // X'WX − C'C with C = L⁻¹ Λ'Z'WX, L the factor at the weights of the mode (that of the last iteration)
-      const { ww } = weightsAt(cur.eta, cur.mu);
+      const wx = weightedColumns(sys, weightsAt(cur.eta, cur.mu).ww);
       const c = Array.from({ length: p }, (_, k) => {
-        const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, Float64Array.from(x, (row, i) => ww[i]! * row[k]!)));
+        const col = lambdaTransposeTimes(sys, t, zTransposeTimes(sys, wx[k]!));
         solveL(sys, l, col);
         return col;
       });
       rxtrx = Array.from({ length: p }, (_, k) =>
         Array.from({ length: p }, (_, m) => {
           let sum = 0;
-          for (let i = 0; i < n; i++) sum += ww[i]! * x[i]![k]! * x[i]![m]!;
+          for (let i = 0; i < n; i++) sum += wx[k]![i]! * sys.xColumns[m]![i]!;
           for (let i = 0; i < q; i++) sum -= c[k]![i]! * c[m]![i]!;
           return sum;
         }),
@@ -560,11 +581,11 @@ export function glmerAgqDeviance(
   theta: readonly number[],
   beta: readonly number[],
   nAGQ: number,
-  options: { rx?: boolean; gradient?: boolean; uStart?: readonly number[] } = {},
+  options: { rx?: boolean; gradient?: boolean; uStart?: readonly number[]; last?: LastMode } = {},
 ): GlmerAgqDeviance {
   if (structure.terms.length !== 1 || structure.terms[0]!.columns.length !== 1) throw new RangeError("AGQ only defined for a single scalar random-effects term");
   const rule = gaussHermiteRule(nAGQ);
-  const mode = glmerDeviance(structure, theta, beta, 1, { ...(options.rx === true ? { rx: true } : {}), ...(options.uStart === undefined ? {} : { uStart: options.uStart }) });
+  const mode = glmerDeviance(structure, theta, beta, 1, { ...(options.rx === true ? { rx: true } : {}), ...(options.uStart === undefined ? {} : { uStart: options.uStart }), ...(options.last === undefined ? {} : { last: options.last }) });
   const fam = structure.family;
   const { y, weights: w } = structure;
   const th = theta[0]!;

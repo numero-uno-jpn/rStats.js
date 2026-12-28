@@ -84,16 +84,16 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
   // (the midrange of the finite y only: an infinite one must not reach the points whose window does not hold it)
   const finite = yv.filter(Number.isFinite);
   const cy = finite.length === 0 ? 0 : mid(minOf(finite), maxOf(finite));
-  const xs = xSorted.map((t) => t - cx), ys = ord.map((i) => y[i]! - cy);
+  const xs = Float64Array.from(xSorted, (t) => t - cx), ys = Float64Array.from(ord, (i) => y[i]! - cy);
   const range = xs[n - 1]! - xs[0]!;
   const delta = options.delta ?? 0.01 * range;
   // R's message says "> 0", but delta = 0 is accepted
   if (!(Number.isFinite(delta) && delta >= 0)) throw new RangeError("'delta' must be finite and > 0");
   const ns = Math.max(2, Math.min(n, Math.floor(f * n + 1e-5)));
   const fit = new Array<number>(n).fill(0);
-  const rw = new Array<number>(n).fill(1);
+  const rw = new Float64Array(n).fill(1);
   const res = new Array<number>(n).fill(0);
-  const w = new Array<number>(n).fill(0);
+  const w = new Float64Array(n);
   // the largest |y| that each fit was formed from (of both ends for an interpolated point)
   const size = new Array<number>(n).fill(0);
   let windowSize = 0;
@@ -108,7 +108,8 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
       w[j] = 0;
       const r = Math.abs(xs[j]! - xv);
       if (r <= h9) {
-        w[j] = r <= h1 ? 1 : (1 - (r / h) ** 3) ** 3;
+        const q = r / h, v = 1 - q * q * q;
+        w[j] = r <= h1 ? 1 : v * v * v;
         if (robust) w[j] = w[j]! * rw[j]!;
         a += w[j]!;
       } else if (xs[j]! > xv) break;
@@ -124,7 +125,7 @@ export function lowess(x: Sample, y: Sample, options: LowessOptions = {}): {
       // the weighted spread in units of the range: (x - b)^2 overflows for x near 1e300 and underflows near 1e-300
       // (R gives the same smooth at those scales as at 1, experiment 2)
       let c = 0;
-      for (let k = nleft; k <= nrt; k++) c += w[k]! * ((xs[k]! - b) / range) ** 2;
+      for (let k = nleft; k <= nrt; k++) { const d = (xs[k]! - b) / range; c += w[k]! * d * d; }
       if (Math.sqrt(c) > 0.001) {
         const bb = (xv - b) / range / c;
         for (let k = nleft; k <= nrt; k++) w[k] = w[k]! * ((bb * (xs[k]! - b)) / range + 1);

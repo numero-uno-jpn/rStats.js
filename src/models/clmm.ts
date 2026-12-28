@@ -28,7 +28,7 @@ import type { DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import {
-  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkLogCdf, linkQuantile,
+  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkD2LogDensity, linkLogCdf, linkQuantile,
   logCategoryProbability, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold,
 } from "./clmCore.js";
 import { independentColumns, ordinalLrTable, type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
@@ -385,6 +385,70 @@ function approximate(
   return out;
 }
 
+/**
+ * The gradient of the Laplace approximation in (α, β, θ), at its conditional modes û (`ap`, with the inverse of
+ * H = AᵀWA + I), as laplaceGradient (glmerGradient.ts) has it for glmer: û depends on the parameters through
+ * Aᵀs(û) = û, whose derivative takes one more solve with H (y = A H⁻¹ Aᵀe below), and log det H through the weights W,
+ * whose derivatives are the third ones of log P. `base` is Xβ plus the offset, `s` the structure whose Λ_θ gave A
+ */
+function laplaceGradientOf(p: ClmProblem, s: MixedModelStructure, thetaVec: readonly number[], base: readonly number[], A: ClmmState["A"], ap: Approximation): number[] {
+  const n = p.y.length, { u, hInv } = ap, m = p.J - 1, q = u.length, nX = p.X[0]?.length ?? 0;
+  // of each row: the derivatives of log P by its upper and lower limits, and of s and −(h/2) W, h = aᵀH⁻¹a, by them
+  const direct = [new Float64Array(n), new Float64Array(n)] as const, ofS = [new Float64Array(n), new Float64Array(n)] as const;
+  const score = new Float64Array(n), weight = new Float64Array(n), rhs = new Float64Array(q);
+  for (let i = 0; i < n; i++) {
+    const w = p.weights[i]!;
+    if (w === 0) continue;
+    const { cols, vals } = A[i]!;
+    let t = 0, h = 0;
+    for (let r = 0; r < cols.length; r++) {
+      t += vals[r]! * u[cols[r]!]!;
+      for (let c = 0; c < cols.length; c++) h += vals[r]! * vals[c]! * hInv![cols[r]!]![cols[c]!]!;
+    }
+    const lin = base[i]! + t, k = p.y[i]!, { ru, rl, gu, gl } = rowTerms(p, thetaVec, base[i]!, t, i)!;
+    const ku = ru > 0 ? ru * linkD2LogDensity(thetaVec[k]! - lin, p.link) : 0, kl = rl > 0 ? rl * linkD2LogDensity(thetaVec[k - 1]! - lin, p.link) : 0;
+    // the derivatives of r_u, r_l, g_u and g_l by a limit, and from them that of g_u − r_u² − g_l − r_l² + 2 r_u r_l = −W / w
+    const third = (dru: number, drl: number, dgu: number, dgl: number): number => dgu - 2 * ru * dru - dgl - 2 * rl * drl + 2 * (dru * rl + ru * drl);
+    const du = third(gu - ru * ru, -rl * ru, ku - gu * ru, -gl * ru), dl = third(ru * rl, gl + rl * rl, gu * rl, kl + gl * rl);
+    score[i] = -w * (ru - rl);
+    weight[i] = -w * (gu - ru * ru - gl - rl * rl + 2 * ru * rl);
+    direct[0][i] = w * ru + (h * w * du) / 2;
+    direct[1][i] = -w * rl + (h * w * dl) / 2;
+    ofS[0][i] = -w * (gu - ru * ru + ru * rl);
+    ofS[1][i] = -w * (ru * rl - gl - rl * rl);
+    const e = -(h * w * (du + dl)) / 2;
+    for (let r = 0; r < cols.length; r++) rhs[cols[r]!]! += vals[r]! * e;
+  }
+  const z = hInv!.map((row) => row.reduce((t, v, j) => t + v * rhs[j]!, 0));
+  const gThreshold = new Array<number>(m).fill(0), gBeta = new Array<number>(nX).fill(0), gTheta = new Array<number>(s.theta.length).fill(0);
+  // of the entries of Z: the derivative by an element of A in its row, −(C_u + C_l) û_c + s z_c − W (H⁻¹a)_c, summed over the rows
+  const ofA = new Float64Array(n);
+  const ha = new Array<Float64Array>(n);
+  for (let i = 0; i < n; i++) {
+    if (p.weights[i] === 0) continue;
+    const { cols, vals } = A[i]!, k = p.y[i]!, row = new Float64Array(q);
+    let y = 0;
+    for (let r = 0; r < cols.length; r++) {
+      y += vals[r]! * z[cols[r]!]!;
+      for (let c = 0; c < q; c++) row[c]! += vals[r]! * hInv![cols[r]!]![c]!;
+    }
+    ha[i] = row;
+    const cu = direct[0][i]! + y * ofS[0][i]!, cl = direct[1][i]! + y * ofS[1][i]!;
+    if (k < m) gThreshold[k]! += cu;
+    if (k > 0) gThreshold[k - 1]! += cl;
+    ofA[i] = -(cu + cl);
+    for (let r = 0; r < nX; r++) gBeta[r]! -= (cu + cl) * p.X[i]![r]!;
+  }
+  for (const { row, col, theta } of s.lambda) {
+    const { rows, values } = s.z[row]!;
+    let t = 0;
+    rows.forEach((i, k) => { if (p.weights[i] !== 0) t += values[k]! * (ofA[i]! * u[col]! + score[i]! * z[col]! - weight[i]! * ha[i]![col]!); });
+    gTheta[theta]! += t;
+  }
+  const a = p.tJac[0]!.length;
+  return [...Array.from({ length: a }, (_, c) => p.tJac.reduce((t, row, k) => t + row[c]! * gThreshold[k]!, 0)), ...gBeta, ...gTheta];
+}
+
 /** R's round(): to the nearest integer, a half to the even one */
 function roundHalfEven(x: number): number {
   const r = Math.round(x);
@@ -584,6 +648,22 @@ function correlatedStarts(s: MixedModelStructure, tau: readonly number[], atZero
     }
   }
   return out;
+}
+
+/** The Hessian from central differences of the gradient, with Richardson extrapolation; undefined where the gradient is */
+function gradientHessian(g: (x: number[]) => number[] | undefined, x: readonly number[], h0: readonly number[], levels: number): number[][] | undefined {
+  const columns: number[][] = [];
+  for (let j = 0; j < x.length; j++) {
+    let table: number[][] = [];
+    for (let k = 0; k < levels; k++) {
+      const h = h0[j]! / 2 ** k, [up, down] = [h, -h].map((d) => g(x.map((v, i) => (i === j ? v + d : v))));
+      if (up === undefined || down === undefined) return undefined;
+      table.push(up.map((v, i) => (v - down[i]!) / (2 * h)));
+    }
+    for (let m = 1; table.length > 1; m++) table = table.slice(1).map((row, r) => row.map((v, i) => (4 ** m * v - table[r]![i]!) / (4 ** m - 1)));
+    columns.push(table[0]!);
+  }
+  return x.map((_, i) => x.map((_, j) => (columns[i]![j]! + columns[j]![i]!) / 2));
 }
 
 /** A numerical Hessian with Richardson extrapolation (central differences, 4 halvings) */
@@ -786,6 +866,16 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     return -ap.logLik;
   };
 
+  /** The gradient of negLogLik by its formula (nAGQ = ±1), or undefined */
+  const analytic = (psi: readonly number[]): number[] | undefined => {
+    if (Math.abs(nAGQ) > 1) return undefined;
+    const theta = psi.slice(a + pX), limits = thresholdsOf(psi), base = baseOf(psi), A = zLambdaRows(s, theta, n);
+    const ap = approximate(problem, limits, base, A, q, nAGQ, uWarm, true);
+    if (ap === undefined || !Number.isFinite(ap.logLik)) return undefined;
+    const g = laplaceGradientOf(problem, s, limits, base, A, ap).map((v) => -v);
+    return g.every(Number.isFinite) ? g : undefined;
+  };
+
   // start: clm without the random effects, θ at lme4's default (1 for the diagonals)
   let start: number[] = [];
   if (options.start !== undefined) {
@@ -815,6 +905,10 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const lower = [...new Array<number>(a + pX).fill(-Infinity), ...s.lower];
   const hStep = (x: readonly number[]): number[] => x.map((v) => 1e-5 * Math.max(1, Math.abs(v)));
   const grad = (x: number[]): number[] => {
+    // (not with the cauchit link: log P is not concave, the conditional mode can jump, and the search by the formula's
+    // gradient ended at a lower maximum of case 60 of fuzz1351-mixed-clmm)
+    const exact = link === "cauchit" ? undefined : analytic(x);
+    if (exact !== undefined) return exact;
     const h = hStep(x);
     return x.map((_, j) => {
       const up = x.slice(), dn = x.slice();
@@ -913,8 +1007,9 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
       if (bound.some(Boolean)) for (let j = 0; j < P; j++) if (bound[j]) psi[j] = 0;
       const sub = (z: number[]): number => { const x = psi.slice(); idx.forEach((j, k) => { x[j] = z[k]!; }); return negLogLik(x, false); };
       const z0 = idx.map((j) => psi[j]!);
-      const g = (() => { const h = hStep(z0); return z0.map((_, k) => { const u2 = z0.slice(), d2 = z0.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return (sub(u2) - sub(d2)) / (2 * h[k]!); }); })();
-      const Hn = numericHessian(sub, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 2);
+      const subGradient = (z: readonly number[]): number[] | undefined => { const x = psi.slice(); idx.forEach((j, k) => { x[j] = z[k]!; }); const all = analytic(x); return all && idx.map((j) => all[j]!); };
+      const g = subGradient(z0) ?? (() => { const h = hStep(z0); return z0.map((_, k) => { const u2 = z0.slice(), d2 = z0.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return (sub(u2) - sub(d2)) / (2 * h[k]!); }); })();
+      const Hn = gradientHessian(subGradient, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 2) ?? numericHessian(sub, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 2);
       let stepv: number[];
       try { const inv = chol2inv(chol(Hn)); stepv = inv.map((r) => r.reduce((t, v, j) => t + v * g[j]!, 0)); } catch { break; }
       const f0 = sub(z0);
@@ -966,7 +1061,19 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     return negLogLik([...x.slice(0, a + pX), ...thetaFromTau(s, tauX, scalarPath)], false);
   };
   const xR = [...fixedPart, ...tauS.filter((_, k) => !tauBound[k])];
-  const Hm = numericHessian(objR, xR, xR.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 3);
+  /** The gradient of objR: that in psi, with dθ/dtau (the one variance of the scalar case is a logarithm) */
+  const gradientR = (x: readonly number[]): number[] | undefined => {
+    const tauX = tauS.slice();
+    let pos = a + pX;
+    tauS.forEach((_, k) => { if (!tauBound[k]) tauX[k] = x[pos++]!; });
+    const thetaX = thetaFromTau(s, tauX, scalarPath), all = analytic([...x.slice(0, a + pX), ...thetaX]);
+    if (all === undefined) return undefined;
+    // (tau is θ in another order, but for the logarithm: tauFromTheta of the gradient puts it in tau's)
+    const ofTau = scalarPath ? [all[a + pX]! * thetaX[0]!] : tauFromTheta(s, all.slice(a + pX), false);
+    return [...all.slice(0, a + pX), ...ofTau.filter((_, k) => !tauBound[k])];
+  };
+  const stepsR = xR.map((v) => 1e-3 * Math.max(1, Math.abs(v)));
+  const Hm = gradientHessian(gradientR, xR, stepsR, 3) ?? numericHessian(objR, xR, stepsR, 3);
   const Hw = Hm.map((r) => r.map((v) => ldexp(v, wExp)));
   let code = 0, message = "successful convergence";
   let covInt: number[][];
@@ -993,7 +1100,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const exps = [...new Array<number>(a).fill(0), ...xExp, ...new Array<number>(freeOut.length).fill(0)];
   const cov = M.map((ri) => M.map((rj) => { let t = 0; for (let x1 = 0; x1 < PR; x1++) { if (ri[x1] === 0) continue; for (let z = 0; z < PR; z++) t += ri[x1]! * covInt[x1]![z]! * rj[z]!; } return t; }));
   // the gradient of the log-likelihood in R's parameters (numerical)
-  const gInt = (() => { const h = hStep(xR); return xR.map((_, k) => { const u2 = xR.slice(), d2 = xR.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return -(objR(u2) - objR(d2)) / (2 * h[k]!); }); })().map((v) => ldexp(v, wExp));
+  const gInt = gradientR(xR)?.map((v) => -v) ?? (() => { const h = hStep(xR); return xR.map((_, k) => { const u2 = xR.slice(), d2 = xR.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return -(objR(u2) - objR(d2)) / (2 * h[k]!); }); })().map((v) => ldexp(v, wExp));
   // (the gradient in the coefficients of the columns of X: U' g)
   const gradient = gInt.slice();
   if (U !== undefined) for (let r = 0; r < pX; r++) gradient[a + r] = U.reduce((t, row, i) => t + row[r]! * gInt[a + i]!, 0);

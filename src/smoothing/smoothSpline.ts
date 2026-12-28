@@ -185,6 +185,58 @@ function cholesky(A: number[][]): number[][] | null {
   return L;
 }
 
+/** The non-zero entries beside the diagonal of the matrices of a cubic B-spline basis */
+const BAND = 3;
+
+/** The Cholesky factor of a symmetric positive definite matrix of half bandwidth 3, given and returned as rows [i][j - i + 3] of its lower band */
+function bandCholesky(A: readonly Float64Array[]): Float64Array[] | null {
+  const L = A.map((row) => row.slice());
+  for (let i = 0; i < L.length; i++) {
+    const li = L[i]!;
+    for (let d = Math.max(0, BAND - i); d <= BAND; d++) {
+      const j = i - BAND + d, lj = L[j]!;
+      // (the columns before both rows' bands are 0)
+      for (let k = Math.max(0, BAND - i); k < d; k++) li[d]! -= li[k]! * lj[k - d + BAND]!;
+      if (d < BAND) li[d]! /= lj[BAND]!;
+      else if (!(li[d]! > 0)) return null;
+      else li[d] = Math.sqrt(li[d]!);
+    }
+  }
+  return L;
+}
+
+/** Solves A z = b by that factor */
+function bandSolve(L: readonly Float64Array[], b: readonly number[]): number[] {
+  const n = L.length, z = b.slice();
+  for (let i = 0; i < n; i++) {
+    for (let k = Math.max(0, i - BAND); k < i; k++) z[i]! -= L[i]![k - i + BAND]! * z[k]!;
+    z[i]! /= L[i]![BAND]!;
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    for (let k = i + 1; k <= Math.min(n - 1, i + BAND); k++) z[i]! -= L[k]![i - k + BAND]! * z[k]!;
+    z[i]! /= L[i]![BAND]!;
+  }
+  return z;
+}
+
+/**
+ * The entries of A^-1 within the band, from the last column to the first, without the others (Hutchinson and de Hoog 1985,
+ * "Smoothing noisy data with spline functions"): O(n) where the inverse is O(n^2)
+ */
+function bandInverse(L: readonly Float64Array[]): Float64Array[] {
+  const n = L.length, V = L.map(() => new Float64Array(BAND + 1));
+  const at = (i: number, j: number): number => (i >= j ? V[i]![j - i + BAND]! : V[j]![i - j + BAND]!);
+  for (let j = n - 1; j >= 0; j--) {
+    const d = L[j]![BAND]!, last = Math.min(n - 1, j + BAND);
+    for (let i = last; i >= j; i--) {
+      let t = i === j ? 1 / d : 0;
+      for (let k = j + 1; k <= last; k++) t -= L[k]![j - k + BAND]! * at(k, i);
+      V[i]![j - i + BAND] = t / d;
+    }
+  }
+  return V;
+}
+
 /**
  * n - df below which exactParts is used (by its bound lambda tr((R P^-1 R')^-1 Q' W^-1 Q); the df of the differences may
  * itself be wrong by 1 for a lambda near 0). Against 60 digits (experiments/spline-gcv, 259 fits, some with x values 1e-3 to
@@ -403,17 +455,22 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const nk = nknots + 2;
   // basis at the unique x, X'WX and X'W yin
   const B = xbar.map((u) => bsplineValues(knot, 4, u));
-  const XtWX = Array.from({ length: nk }, () => new Array<number>(nk).fill(0));
+  /** The first non-zero entry of a row of the basis (or of its derivatives), of which at most four are not 0 */
+  const firstOf = (row: readonly number[]): number => Math.max(0, row.findIndex((v) => v !== 0));
+  const firsts = B.map(firstOf);
+  // (their lower bands, by rows)
+  const XtWX = Array.from({ length: nk }, () => new Float64Array(BAND + 1));
   const XtWz = new Array<number>(nk).fill(0);
   B.forEach((row, k) => {
-    for (let i = 0; i < nk; i++) {
+    const from = firsts[k]!;
+    for (let i = from; i < Math.min(nk, from + 4); i++) {
       if (row[i] === 0) continue;
       XtWz[i]! += wk[k]! * row[i]! * yin[k]!;
-      for (let j = 0; j < nk; j++) if (row[j] !== 0) XtWX[i]![j]! += wk[k]! * row[i]! * row[j]!;
+      for (let j = from; j <= i; j++) if (row[j] !== 0) XtWX[i]![j - i + BAND]! += wk[k]! * row[i]! * row[j]!;
     }
   });
   // the penalty, interval by interval (B'' linear on each)
-  const Omega = Array.from({ length: nk }, () => new Array<number>(nk).fill(0));
+  const Omega = Array.from({ length: nk }, () => new Float64Array(BAND + 1));
   for (let q = 3; q < knot.length - 4; q++) {
     const lo = knot[q]!, hi = knot[q + 1]!, h = hi - lo;
     if (!(h > 0)) continue;
@@ -421,19 +478,20 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
     const m1 = bsplineValues(knot, 4, lo + 0.25 * h, 2), m2 = bsplineValues(knot, 4, lo + 0.75 * h, 2);
     const s = m1.map((v, i) => (m2[i]! - v) / (0.5 * h));
     const a0 = m1.map((v, i) => v - s[i]! * 0.25 * h);
-    for (let i = 0; i < nk; i++) {
+    const from = Math.min(firstOf(m1), firstOf(m2));
+    for (let i = from; i < Math.min(nk, from + 4); i++) {
       if (a0[i] === 0 && s[i] === 0) continue;
-      for (let j = 0; j < nk; j++) {
+      for (let j = from; j <= i; j++) {
         if (a0[j] === 0 && s[j] === 0) continue;
-        Omega[i]![j]! += h * (a0[i]! * a0[j]! + ((a0[i]! * s[j]! + a0[j]! * s[i]!) * h) / 2 + KAPPA * s[i]! * s[j]! * h * h);
+        Omega[i]![j - i + BAND]! += h * (a0[i]! * a0[j]! + ((a0[i]! * s[j]! + a0[j]! * s[i]!) * h) / 2 + KAPPA * s[i]! * s[j]! * h * h);
       }
     }
   }
   let t1 = 0, t2 = 0;
   // the diagonals 3..nk-3, 1-based
   for (let i = 2; i <= nk - 4; i++) {
-    t1 += XtWX[i]![i]!;
-    t2 += Omega[i]![i]!;
+    t1 += XtWX[i]![BAND]!;
+    t2 += Omega[i]![BAND]!;
   }
   const ratio = t1 / t2;
   const dfOffset = options.dfOffset ?? 0, penalty = options.penalty ?? 1;
@@ -485,19 +543,16 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const evaluate = (lambda: number): Eval => {
     const near = nearlyAll(lambda);
     if (near !== null) return near;
-    const A = XtWX.map((row, i) => row.map((v, j) => v + lambda * Omega[i]![j]!));
-    const L = cholesky(A);
+    const L = bandCholesky(XtWX.map((row, i) => row.map((v, d) => v + lambda * Omega[i]![d]!)));
     if (L === null) throw new RangeError("smoothing parameter value too extreme");
-    const coef = cholSolve(L, XtWz);
-    const f = B.map((row) => row.reduce((s, v, i) => s + v * coef[i]!, 0));
-    // the leverages from the inverse once (each basis row has at most four non-zero values)
-    const Ainv = Array.from({ length: nk }, (_, j) => cholSolve(L, Array.from({ length: nk }, (_, i) => (i === j ? 1 : 0))));
+    const coef = bandSolve(L, XtWz);
+    const rowEnd = (k: number): number => Math.min(nk, firsts[k]! + 4);
+    const f = B.map((row, k) => { let t = 0; for (let i = firsts[k]!; i < rowEnd(k); i++) t += row[i]! * coef[i]!; return t; });
+    // the leverages from the entries of the inverse within the band (each basis row has at most four non-zero values)
+    const V = bandInverse(L);
     const lev = B.map((row, k) => {
       let q = 0;
-      for (let a = 0; a < nk; a++) {
-        if (row[a] === 0) continue;
-        for (let b = 0; b < nk; b++) if (row[b] !== 0) q += row[a]! * row[b]! * Ainv[a]![b]!;
-      }
+      for (let a = firsts[k]!; a < rowEnd(k); a++) for (let b = firsts[k]!; b < rowEnd(k); b++) q += row[a]! * row[b]! * (a >= b ? V[a]![b - a + BAND]! : V[b]![a - b + BAND]!);
       return wk[k]! * q;
     });
     const df = lev.reduce((a, b) => a + b, 0);

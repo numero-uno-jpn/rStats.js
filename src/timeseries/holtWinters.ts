@@ -82,7 +82,8 @@ export interface HoltWintersResult {
 /**
  * Holt-Winters filtering (stats' `HoltWinters()`): exponential smoothing with optional trend and seasonal components,
  * the start values from decompose() of the first start.periods periods, the parameters minimising the SSE. As R's, a
- * seasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error.
+ * seasonal fit (gamma not `false`) needs a frequency above 1 and a frequency of 0 or below is an error. The SSE can have
+ * several minima: the smallest is sought from a grid of the parameters, where R stays at the one beside its start.
  * Equivalent to R's `HoltWinters()`.
  *
  * @param x Numeric time series to smooth.
@@ -121,6 +122,40 @@ export function holtWinters(x: readonly number[], options: HoltWintersOptions = 
   const hasB = r.beta !== false; const nb = hasB ? 2 : 1;
   return reported("holtWinters", { ...r, coefficients: r.coefficients.map((v, i) => (i < nb || add ? v * c : v)), SSE: r.SSE * c * c,
     fitted: r.fitted.map((v) => v * c), x: xs });
+}
+
+/** The values of beta and gamma where {@link lowerMinimum} looks first */
+const GRID = [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1];
+/** Those of alpha: with a large beta the minima are narrow and at an alpha below 0.1 */
+const ALPHA_GRID = [0, 0.01, 0.03, ...GRID.slice(1)];
+/** The most points of the grid searched from */
+const MOST_STARTS = 4;
+
+/**
+ * A minimum of the SSE within the unit intervals clearly below the one found (by 0.01 or more in the log-likelihood of `count` normal
+ * errors), or undefined. The SSE can have several minima, and a search from one start stops at the one beside it (3.8% of
+ * the random series of experiments/multimodal-survey; R's too). The points of a grid not above their neighbours are the starts.
+ */
+function lowerMinimum(sse: (u: readonly number[]) => number, grids: readonly (readonly number[])[], reached: number, count: number, x: readonly number[]): number[] | undefined {
+  // (a fit that is exact but for rounding has nothing below it)
+  if (!Number.isFinite(reached) || !(reached > 1e-20 * x.reduce((a, v) => a + v * v, 0))) return undefined;
+  const steps = grids.map((_, k) => grids.slice(0, k).reduce((a, g) => a * g.length, 1)), size = grids.reduce((a, g) => a * g.length, 1);
+  const digits = (i: number): number[] => grids.map((g, k) => Math.floor(i / steps[k]!) % g.length);
+  const point = (i: number): number[] => digits(i).map((j, k) => grids[k]![j]!);
+  const values = Array.from({ length: size }, (_, i) => { const v = sse(point(i)); return Number.isFinite(v) ? v : Infinity; });
+  const isLow = (i: number): boolean => values[i]! < Infinity && digits(i).every((j, k) => (j === 0 || values[i]! <= values[i - steps[k]!]!) && (j === grids[k]!.length - 1 || values[i]! <= values[i + steps[k]!]!));
+  const starts = values.map((_, i) => i).filter(isLow).sort((a, b) => values[a]! - values[b]!).slice(0, MOST_STARTS);
+  const finite = (u: readonly number[]): number => { const v = sse(u); return Number.isFinite(v) ? v : 1024 * reached; };
+  // (in units of the SSE reached: the stopping rule of L-BFGS-B is absolute below 1)
+  const search = (from: readonly number[], factr: number): { par: number[]; value: number } => unreported(() => optim(from.slice(), finite, { method: "L-BFGS-B", lower: 0, upper: 1, control: { factr, fnscale: reached } }));
+  let best: { par: number[]; value: number } | undefined;
+  for (const i of starts) {
+    const r = search(point(i), 1e7);
+    if (!best || r.value < best.value) best = r;
+  }
+  if (!best || !(best.value < reached * Math.exp(-0.02 / count))) return undefined;
+  for (let k = 0; k < 5; k++) { const r = search(best.par, 1); if (!(r.value < best.value)) break; best = r; }
+  return best.par;
 }
 
 function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): HoltWintersResult {
@@ -182,6 +217,11 @@ function holtWintersScaled(xs: readonly number[], options: HoltWintersOptions): 
     let r = unreported(() => optim(start, sseAt, { method: "L-BFGS-B", lower: 0, upper: 1, control: { fnscale } }));
     for (let k = 0; k < 5; k++) { const r2 = unreported(() => optim(r.par, sseAt, { method: "L-BFGS-B", lower: 0, upper: 1, control: { factr: 1, fnscale } })); const better = r2.value < r.value; r = better ? r2 : r; if (!better) break; }
     [al, be, ga] = set(r.par);
+  }
+  if (free.length > 0) {
+    const at = (u: readonly number[]): [number, number, number] => { let k = 0; return [free.includes("a") ? u[k++]! : al, free.includes("b") ? u[k++]! : be, free.includes("g") ? u[k++]! : ga]; };
+    const found = lowerMinimum((u) => run(...at(u)).sse, free.map((k) => (k === "a" ? ALPHA_GRID : GRID)), run(al, be, ga).sse, n - startT, xs);
+    if (found) [al, be, ga] = at(found);
   }
   const fin = run(al, be, ga);
   // coefficients: a, b, s1..sf with s1 the season of the next period
