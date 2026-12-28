@@ -209,6 +209,7 @@ const nls: Entry = {
     // (a self-starting model starts at its solution, where R finds no smaller step to 1e-8 and stops)
     const settings = written({ maxiter: num("maxiter"), tol: num("tol"), minFactor: num("minFactor"), warnOnly: flag("warnOnly"), scaleOffset: num("scaleOffset") }, { tol: start === undefined ? 1e-7 : 1e-8, ...control }, draft, "control.");
     draft.note("different-in-r", "on data the model fits exactly R's criterion cannot be met: it stops, unless 'scaleOffset' is positive.", { difference: "D0983" });
+    if (start === undefined) draft.note("different-in-r", "R fits a self-starting model from one start: it can stop at a larger sum of squares, or with an error.", { difference: "D1717" });
     return frame && callOf("nls", [
       model, rArg("data", frame), start === undefined ? "" : ((c) => c && rArg("start", c))(kindCode(start, "scalars", "start", draft, "start")),
       ...written({ algorithm: oneOf("algorithm", "default", "plinear", "port") }, options, draft), weights === undefined ? "" : rArg("weights", rowValuesCode(weights)),

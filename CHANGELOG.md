@@ -19,6 +19,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `factanal`: the highest of several maxima of the likelihood is sought, also from starts with one uniqueness at its lower bound (unless `control.start` is given). 1.51.1 stopped at a lower one on 66 of 2,514 random data sets, now on 1; R's default stops there too, so the loadings, uniquenesses and test differ from R's on such data. Other results are the same. A fit takes about 7 ms for 0.7 with 5 to 12 variables, 0.2 s for 15 ms with 30.
 
+- `nls` with a self-starting model and no `start` (and `getInitial`): the smallest of several minima of the sum of squares is sought, from a grid of the parameters of the shape alone, the others being a linear regression there (Golub and Pereyra 1973). On random data 1.51.1 stopped at a larger one or with an error in 87 of 2,141 fits (mostly `SSweibull` and `SSbiexp`), now in 3 of 1,574; R's own starts do so too. A fit takes about 16 ms for 7.
+
 ### Fixed
 
 - `rmaMv` with three or more variance components and at most 40 estimates could stop at a lower maximum of the likelihood, by up to 0.7 in 2 of 458 random fits with an outlier; the standard error of one was 0.53 for 1.62. Such fits take longer (three components 9 to 14 ms on average, four 11 to 36 ms).

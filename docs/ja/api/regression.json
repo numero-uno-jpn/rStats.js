@@ -3400,9 +3400,9 @@
     "ja": "境界付きアルゴリズムで使うパラメータの下限です。"
   },
   "NlsOptions.start#summary": {
-    "hash": "c2660bbe5522",
-    "en": "Named initial parameter values.",
-    "ja": "名前付きのパラメータ初期値です。"
+    "hash": "7da540b514e4",
+    "en": "Named initial parameter values. Without them a self-starting model (`SSlogis` and others) is fitted from several starts\nof its own, and the smallest sum of squares is the result; R fits from one.",
+    "ja": "名前付きのパラメータ初期値です。指定しない場合、自己開始モデル (`SSlogis` など) は独自の複数の開始点から当てはめ、残差平方和が\n最も小さいものを結果とします。R は 1 つの開始点から当てはめます。"
   },
   "NlsOptions.upper#summary": {
     "hash": "796e8b12e069",
