@@ -231,6 +231,7 @@ const factanal: Entry = {
     const { start, lower } = control ?? {};
     const first = start === undefined ? undefined : kindCode(start, "sample", "control.start", draft, "control.start");
     const bound = lower === undefined ? undefined : kindCode(lower, "number", "control.lower", draft, "control.lower");
+    if (start === undefined) draft.note("different-in-r", "R's search can stop at a lower maximum of the likelihood.", { difference: "D1716" });
     const data = x === null || x === undefined ? "" : kindCode(x, "matrix", "x", draft);
     const count = kindCode(factors, "number", "factors", draft);
     if (shared === undefined || draft.unsupported.length > 0) return undefined;

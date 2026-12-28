@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (261)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (262)
 - [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1181,6 +1181,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0131 |  | psych's `ICC` with `lmer = FALSE` on data scaled by 2^±520, with a large offset (1e6) or with a residual mean square of 0 | **R:** `aov`'s sums of squares: NaN, 3e-10 relative off, F about 1e31<br>**rStats.js:** sums of squares in double-double from the exact differences of the ratings from the first row, the first column or both (which row and column offsets do not change), each scaled by a power of 2, so that an offset of a rater or subject far beyond the spread (1e100) does not swamp them; F Infinity and p 0 where the ratings differ between raters by constants (the residual is exactly 0) | Linear models and ANOVA; R: psych |
 | D1071 | 1.35.0 | psych's ICC with missing ratings | (lmer = TRUE; `ICC`, 1.35.0): lme4's REML fit stops early, up to 1e-3 (relative) from the optimum (four missing ratings of the Shrout-Fleiss data: rater variance 5.11697 instead of 5.12158). rStats.js maximises the same REML criterion to about 1e-9; its criterion is not above that of lme4 refitted with a tight tolerance in any case of the fixture. | R: lme4, psych |
 | D1363 | 1.35.1 | Method comparison on an offset of 1e8 | (`mcreg`, 1.35.1): mcr's sums of squares about the means lose their digits (intercepts 1e-6 to 1e-1 relative off); rStats.js subtracts a reference value first. | R: mcr |
+| D1716 | 1.51.2 | Several maxima of the likelihood of a factor analysis | (`factanal`, 1.51.2): R searches from one start by default and stops at the maximum beside it. Without `control.start` rStats.js also searches from starts with one uniqueness at its lower bound, where most of the highest maxima are, and returns the highest. On 2,514 random data sets the default start stopped at a lower one on 66, now 1. R's `control = list(nstart = 15)` reached the best on 98 of 200 such data sets. | R: base R |
 
 <a id="r-inaccurate-linear-models-and-anova"></a>
 

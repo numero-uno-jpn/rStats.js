@@ -1445,9 +1445,9 @@
     "ja": "データ行列 (行の配列) です。`options.covmat` を指定する場合は `null` です。"
   },
   "factanal#summary": {
-    "hash": "af12bbe74940",
-    "en": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.",
-    "ja": "データ行列 (行が観測値) に対する、または `options.covmat` を指定した場合は共分散行列に対する、最尤法による因子分析です。R の `factanal()` と同等です。`rotation` には `\"varimax\"`、`\"promax\"`、`\"none\"` を指定できます。"
+    "hash": "55689f6ff5a2",
+    "en": "Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a\ncovariance matrix. Equivalent to R's `factanal()`. With `rotation` `\"varimax\"`, `\"promax\"` or `\"none\"`.\nThe likelihood can have several maxima: the highest is sought from several starts, unless `control.start` is given (R stays\nat the one beside its start).",
+    "ja": "データ行列 (行が観測値) に対する、または `options.covmat` を指定した場合は共分散行列に対する、最尤法による因子分析です。R の `factanal()` と同等です。`rotation` には `\"varimax\"`、`\"promax\"`、`\"none\"` を指定できます。尤度には山が複数あることがあります。`control.start` を指定しなければ、複数の開始点から最も高い山を探します (R は開始点のそばの山に留まります)。"
   },
   "icc#@example": {
     "hash": "f2167be5edf2",

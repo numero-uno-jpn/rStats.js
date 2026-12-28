@@ -2075,6 +2075,56 @@
       ]
     },
     {
+      "id": "D1716",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.51.2",
+      "text": {
+        "en": "- **Several maxima of the likelihood of a factor analysis** (`factanal`, 1.51.2): R searches from one start by default and\n  stops at the maximum beside it. Without `control.start` rStats.js also searches from starts with one uniqueness at its lower\n  bound, where most of the highest maxima are, and returns the highest. On 2,514 random data sets the default start stopped at a\n  lower one on 66, now 1. R's `control = list(nstart = 15)` reached the best on 98 of 200 such data sets.",
+        "ja": "- **因子分析の尤度に山が複数ある場合** (`factanal`、1.51.2): R は既定で 1 つの開始点から探し、その近くの山で止まります。\n  `control.start` の指定がなければ、rStats.js は独自性の 1 つを下限に置いた開始点からも探し (最も高い山の多くはそこにあります)、\n  最も高いものを返します。乱数のデータ 2,514 件で、既定の開始点だけでは 66 件が低い山で止まり、今は 1 件です。R の\n  `control = list(nstart = 15)` は、そうしたデータ 200 件のうち 98 件で最良に着きました。"
+      },
+      "functions": [
+        "factanal"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/multimodal-survey/factanal-again.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-28"
+      },
+      "notes": "",
+      "tags": [
+        "area:agreement-reliability-and-factor-analysis",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1664",
       "kind": "item",
       "section": {

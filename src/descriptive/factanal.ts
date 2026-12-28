@@ -199,9 +199,35 @@ export function promaxRotation(L: readonly (readonly number[])[], m = 4): { load
   return { loadings: matMul(X, U), rotmat: matMul(v.rotmat, U) };
 }
 
+/** The most starts at a bound searched from (those of the highest likelihood) */
+const MOST_STARTS = 12;
+/** The least difference of the criterion between two maxima: 0.01 in the log-likelihood of 200 observations */
+const CLEARLY = 1e-4;
+
+/**
+ * For each variable, uniquenesses with its own at the lower bound: that variable is then a factor, and the others start as
+ * by default from their covariance given it, with a factor fewer (Joreskog 1967 on improper solutions; the criterion as a
+ * function of the uniquenesses alone: Khamaru and Mazumder, arXiv 1801.05935).
+ */
+function boundaryStarts(S: readonly (readonly number[])[], q: number, lower: number): number[][] {
+  const p = S.length;
+  return S.flatMap((_, j) => {
+    const others = S.map((_, i) => i).filter((i) => i !== j);
+    const given = others.map((a) => others.map((b) => S[a]![b]! - S[a]![j]! * S[b]![j]!));
+    try {
+      const inverse = q > 1 ? (solve(given) as number[][]) : undefined;
+      const start = new Array<number>(p).fill(lower);
+      others.forEach((i, k) => { start[i] = Math.min(1, Math.max(lower, inverse ? (1 - (q - 1) / (2 * (p - 1))) / inverse[k]![k]! : given[k]![k]!)); });
+      return start.every(Number.isFinite) ? [start] : [];
+    } catch { return []; }
+  });
+}
+
 /**
  * Maximum-likelihood factor analysis of a data matrix (rows are observations) or, with `options.covmat`, of a
  * covariance matrix. Equivalent to R's `factanal()`. With `rotation` `"varimax"`, `"promax"` or `"none"`.
+ * The likelihood can have several maxima: the highest is sought from several starts, unless `control.start` is given (R stays
+ * at the one beside its start).
  *
  * @param x The data matrix (array of rows), or `null` with `options.covmat`.
  * @param factors The number of factors.
@@ -263,8 +289,8 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
       return (s + v - S[i]![i]!) / (v * v);
     });
   };
-  const fit = unreported(() =>
-    optim(start, objective, {
+  const search = (from: readonly number[]): ReturnType<typeof optim> => unreported(() =>
+    optim(from.slice(), objective, {
       gr: gradient,
       method: "L-BFGS-B",
       lower,
@@ -272,7 +298,19 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
       control: { fnscale: 1, parscale: new Array<number>(p).fill(0.01) },
     }),
   );
+  let fit = search(start);
   if (fit.convergence !== 0) throw new Error("unable to optimize from this starting value");
+  // The likelihood often has several maxima, most of them with a uniqueness at its bound, and the search stops at the one
+  // beside its start (R's too; 3% of the random data of experiments/multimodal-survey): a clearly higher one is taken
+  if (options.control?.start === undefined && dof > 0) {
+    const starts = boundaryStarts(S, q, lower).map((from) => ({ from, value: objective(from) })).filter((e) => Number.isFinite(e.value)).sort((a, b) => a.value - b.value).slice(0, MOST_STARTS);
+    const reached = fit.value;
+    for (const { from } of starts) {
+      let r: typeof fit;
+      try { r = search(from); } catch { continue; }
+      if (r.convergence === 0 && r.value < fit.value && r.value < reached - CLEARLY) fit = r;
+    }
+  }
   const psi = fit.par;
   let L = orderAndSignColumns(loadingsAt(S, psi, q)).L;
   let rotmat: number[][] | undefined;

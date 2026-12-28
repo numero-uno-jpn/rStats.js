@@ -17,6 +17,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 - `holtWinters`: the smallest of several minima of the sum of squares is sought, from a coarse grid of the smoothing parameters. 1.51.1 stopped at a higher one in 3.5% of 12,587 random series, now in 0.3%; R's `HoltWinters()` stops there too, so results differ from R's on such series, with a smaller sum of squares. Other results are the same. About 1 ms a fit for 0.4.
 
+- `factanal`: the highest of several maxima of the likelihood is sought, also from starts with one uniqueness at its lower bound (unless `control.start` is given). 1.51.1 stopped at a lower one on 66 of 2,514 random data sets, now on 1; R's default stops there too, so the loadings, uniquenesses and test differ from R's on such data. Other results are the same. A fit takes about 7 ms for 0.7 with 5 to 12 variables, 0.2 s for 15 ms with 30.
+
 ### Fixed
 
 - `rmaMv` with three or more variance components and at most 40 estimates could stop at a lower maximum of the likelihood, by up to 0.7 in 2 of 458 random fits with an outlier; the standard error of one was 0.53 for 1.62. Such fits take longer (three components 9 to 14 ms on average, four 11 to 36 ms).
