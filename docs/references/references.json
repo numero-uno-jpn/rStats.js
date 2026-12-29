@@ -4070,6 +4070,37 @@
     "zh-Hans": "这是一本样条理论的经典教材，系统介绍 B 样条基函数、递推关系、节点、插值和逼近，强调实用计算算法，并为样条基函数的构造和数值计算提供理论基础。"
    }
   },
+  "delivera_hyndman_snyder2011": {
+   "type": "article",
+   "authors": [
+    "De Livera AM",
+    "Hyndman RJ",
+    "Snyder RD"
+   ],
+   "year": 2011,
+   "title": "Forecasting Time Series With Complex Seasonal Patterns Using Exponential Smoothing",
+   "journal": "Journal of the American Statistical Association",
+   "volume": 106,
+   "issue": 496,
+   "pages": "1513-1527",
+   "doi": "10.1198/jasa.2011.tm09771",
+   "links": [
+    {
+     "label": "Working paper (2010)",
+     "url": "https://robjhyndman.com/papers/ComplexSeasonality.pdf"
+    }
+   ],
+   "note": {
+    "ja": "複雑な季節性をもつ時系列のための指数平滑化状態空間モデル (BATS・TBATS) を提案した論文。平滑化係数を与えると誤差が初期状態の一次式になることを使い、初期状態を最小二乗法で消去して、尤度の探索を平滑化係数だけに減らす推定法を示す。rStats.jsの`ets`は、この初期状態の消去を使う。",
+    "en": "This paper proposes exponential-smoothing state-space models (BATS and TBATS) for time series with complex seasonality. Because the errors are linear in the initial states once the smoothing parameters are given, the initial states can be eliminated by least squares and the likelihood searched over the smoothing parameters alone. rStats.js's `ets` uses this elimination of the initial states.",
+    "de": "Diese Arbeit schlägt Zustandsraummodelle der exponentiellen Glättung (BATS und TBATS) für Zeitreihen mit komplexer Saisonalität vor. Da die Fehler bei gegebenen Glättungsparametern linear in den Anfangszuständen sind, lassen sich diese durch kleinste Quadrate eliminieren, und die Likelihood wird nur noch über die Glättungsparameter gesucht. `ets` in rStats.js verwendet diese Elimination der Anfangszustände.",
+    "es": "Este trabajo propone modelos de espacio de estados de suavización exponencial (BATS y TBATS) para series temporales con estacionalidad compleja. Como los errores son lineales en los estados iniciales una vez dados los parámetros de suavización, estos estados pueden eliminarse por mínimos cuadrados y la verosimilitud se explora solo sobre los parámetros de suavización. `ets` de rStats.js utiliza esta eliminación de los estados iniciales.",
+    "fr": "Cet article propose des modèles espace-état de lissage exponentiel (BATS et TBATS) pour les séries temporelles à saisonnalité complexe. Les erreurs étant linéaires en les états initiaux lorsque les paramètres de lissage sont donnés, ces états peuvent être éliminés par moindres carrés et la vraisemblance n'est explorée que sur les paramètres de lissage. La fonction `ets` de rStats.js utilise cette élimination des états initiaux.",
+    "ko": "복잡한 계절성을 가진 시계열을 위한 지수평활 상태공간 모형(BATS, TBATS)을 제안한 논문이다. 평활 모수가 주어지면 오차가 초기 상태의 일차식이 되므로, 초기 상태를 최소제곱법으로 소거하고 평활 모수에 대해서만 가능도를 탐색할 수 있음을 보인다. rStats.js의 `ets`는 이 초기 상태 소거를 사용한다.",
+    "pt-BR": "Este artigo propõe modelos de espaço de estados de suavização exponencial (BATS e TBATS) para séries temporais com sazonalidade complexa. Como os erros são lineares nos estados iniciais quando os parâmetros de suavização são dados, esses estados podem ser eliminados por mínimos quadrados, e a verossimilhança é explorada apenas nos parâmetros de suavização. A função `ets` do rStats.js usa essa eliminação dos estados iniciais.",
+    "zh-Hans": "该论文针对具有复杂季节性的时间序列提出了指数平滑状态空间模型（BATS 和 TBATS）。在给定平滑参数时，误差是初始状态的线性函数，因此可以用最小二乘法消去初始状态，只需在平滑参数上搜索似然。rStats.js 的 `ets` 使用了这种消去初始状态的方法。"
+   }
+  },
   "delong1988": {
    "type": "article",
    "authors": [
@@ -8259,6 +8290,31 @@
     "zh-Hans": "本文推导了 AICc，即针对回归模型和自回归时间序列模型中 AIC 小样本偏差的校正。它改善了样本量较小或估计参数数量相对于样本量较多时的模型阶数与结构选择。它是 rStats.js `cvLm` 返回的 AICc 的方法学来源。"
    }
   },
+  "hutchinson_dehoog1985": {
+   "type": "article",
+   "authors": [
+    "Hutchinson MF",
+    "de Hoog FR"
+   ],
+   "year": 1985,
+   "title": "Smoothing Noisy Data with Spline Functions",
+   "journal": "Numerische Mathematik",
+   "volume": 47,
+   "issue": 1,
+   "pages": "99-106",
+   "doi": "10.1007/BF01389878",
+   "links": [],
+   "note": {
+    "ja": "平滑化スプラインの影響行列のトレースを、帯行列の逆行列のうち帯の中の要素だけから、データ数に比例する手間で求める方法を示した論文。rStats.jsの`smoothSpline`は、この帯の中の要素の計算を使う。",
+    "en": "This paper shows how to obtain the trace of the influence matrix of a smoothing spline in time proportional to the number of data points, from only the entries of the inverse that lie within the band. rStats.js's `smoothSpline` uses this computation of the entries within the band.",
+    "de": "Diese Arbeit zeigt, wie sich die Spur der Einflussmatrix eines Glättungssplines mit einem zur Datenanzahl proportionalen Aufwand allein aus den Einträgen der Inversen innerhalb des Bandes berechnen lässt. `smoothSpline` in rStats.js verwendet diese Berechnung der Einträge innerhalb des Bandes.",
+    "es": "Este trabajo muestra cómo obtener la traza de la matriz de influencia de un spline de suavizado en un tiempo proporcional al número de datos, usando solo los elementos de la inversa situados dentro de la banda. `smoothSpline` de rStats.js utiliza este cálculo de los elementos dentro de la banda.",
+    "fr": "Cet article montre comment obtenir la trace de la matrice d'influence d'une spline de lissage en un temps proportionnel au nombre de données, à partir des seuls éléments de l'inverse situés dans la bande. La fonction `smoothSpline` de rStats.js utilise ce calcul des éléments de la bande.",
+    "ko": "평활 스플라인 영향행렬의 대각합을 역행렬의 띠 안에 있는 원소만으로 자료 수에 비례하는 계산량으로 구하는 방법을 제시한 논문이다. rStats.js의 `smoothSpline`은 이 띠 안 원소의 계산을 사용한다.",
+    "pt-BR": "Este artigo mostra como obter o traço da matriz de influência de um spline de suavização em tempo proporcional ao número de dados, usando apenas os elementos da inversa que estão dentro da banda. A função `smoothSpline` do rStats.js usa esse cálculo dos elementos dentro da banda.",
+    "zh-Hans": "该论文给出了一种方法，只利用逆矩阵中位于带内的元素，以与数据量成正比的计算量求得平滑样条影响矩阵的迹。rStats.js 的 `smoothSpline` 使用了这种带内元素的计算。"
+   }
+  },
   "huynh1976": {
    "type": "article",
    "authors": [
@@ -9146,6 +9202,30 @@
     "zh-Hans": "本文利用状态空间表示和 Kalman 滤波，提出了对含缺失观测的时间序列进行 ARMA 模型最大似然拟合的方法。该方法直接根据已观测数据计算似然，而不是简单插补缺失时点。它是 rStats.js 缺失数据 ARMA 估计中似然计算和初始状态协方差处理的方法学来源。"
    }
   },
+  "joreskog1967": {
+   "type": "article",
+   "authors": [
+    "Jöreskog KG"
+   ],
+   "year": 1967,
+   "title": "Some Contributions to Maximum Likelihood Factor Analysis",
+   "journal": "Psychometrika",
+   "volume": 32,
+   "issue": 4,
+   "pages": "443-482",
+   "doi": "10.1007/BF02289658",
+   "links": [],
+   "note": {
+    "ja": "最尤因子分析の計算法を示し、独自性が0に近づく不適解の扱いを論じた論文。rStats.jsの`factanal`は、変数の独自性を1つずつ下限に置いた開始点を作るときに、この不適解の考え方を参考にしている。",
+    "en": "This paper gives a computational method for maximum-likelihood factor analysis and discusses improper solutions, in which a uniqueness tends to zero. rStats.js's `factanal` draws on this treatment of improper solutions for its starting points with one uniqueness at its lower bound.",
+    "de": "Diese Arbeit gibt ein Rechenverfahren für die Maximum-Likelihood-Faktorenanalyse an und behandelt unzulässige Lösungen, bei denen eine spezifische Varianz gegen null geht. `factanal` in rStats.js stützt sich auf diese Behandlung bei den Startpunkten, in denen eine spezifische Varianz an ihrer unteren Grenze liegt.",
+    "es": "Este trabajo presenta un método de cálculo para el análisis factorial de máxima verosimilitud y analiza las soluciones impropias, en las que una unicidad tiende a cero. `factanal` de rStats.js se apoya en este tratamiento para sus puntos iniciales con una unicidad en su límite inferior.",
+    "fr": "Cet article donne une méthode de calcul pour l'analyse factorielle par maximum de vraisemblance et traite des solutions impropres, où une variance spécifique tend vers zéro. La fonction `factanal` de rStats.js s'appuie sur ce traitement pour ses points de départ où une variance spécifique est à sa borne inférieure.",
+    "ko": "최대가능도 요인분석의 계산법을 제시하고, 고유분산이 0에 가까워지는 부적절한 해의 처리를 논한 논문이다. rStats.js의 `factanal`은 고유분산 하나를 하한에 둔 시작점을 만들 때 이 논의를 참고한다.",
+    "pt-BR": "Este artigo apresenta um método de cálculo para a análise fatorial de máxima verossimilhança e discute soluções impróprias, nas quais uma unicidade tende a zero. A função `factanal` do rStats.js apoia-se nesse tratamento para seus pontos iniciais com uma unicidade no limite inferior.",
+    "zh-Hans": "该论文给出了最大似然因子分析的计算方法，并讨论了特殊方差趋于零的不适当解。rStats.js 的 `factanal` 在构造把某个特殊方差置于下限的起点时参考了这一讨论。"
+   }
+  },
   "jpa_manual": {
    "type": "webpage",
    "authors": [
@@ -9588,6 +9668,36 @@
     "ko": "이 논문은 REML로 적합한 선형혼합모형의 고정효과에 대해 소표본 Wald 추론을 개선하는 Kenward–Roger 보정의 원 논문이다. 고정효과 공분산행렬의 소표본 편향을 보정하고, 스케일 조정된 Wald 통계량에 F 분포 근사를 적용한다. rStats.js의 `kenwardRoger`와 `lmer` 적합에서 Kenward–Roger 공분산 및 자유도 보정을 선택했을 때 `emmeans`, `contrast` 등의 추론에 대한 직접적인 출처이다.",
     "pt-BR": "Este é o artigo original da correção de Kenward–Roger, que melhora a inferência de Wald em pequenas amostras para efeitos fixos em modelos lineares mistos ajustados por REML. Corrige o viés em pequenas amostras da matriz de covariância dos efeitos fixos e utiliza uma aproximação F para uma estatística de Wald escalonada. É a fonte direta de `kenwardRoger` do rStats.js e da inferência com `emmeans`, `contrast` e funções relacionadas quando se selecionam os ajustes de covariância e graus de liberdade de Kenward–Roger para um ajuste `lmer`.",
     "zh-Hans": "本文是 Kenward–Roger 校正的原始论文，用于改善 REML 拟合的线性混合模型中固定效应的小样本 Wald 推断。该方法校正固定效应协方差矩阵的小样本偏差，并对缩放后的 Wald 统计量使用 F 分布近似。它是 rStats.js `kenwardRoger` 的直接来源；当 `lmer` 模型选择 Kenward–Roger 协方差和自由度校正时，也为 `emmeans`、`contrast` 等函数的推断提供依据。"
+   }
+  },
+  "khamaru_mazumder2019": {
+   "type": "article",
+   "authors": [
+    "Khamaru K",
+    "Mazumder R"
+   ],
+   "year": 2019,
+   "title": "Computation of the Maximum Likelihood Estimator in Low-Rank Factor Analysis",
+   "journal": "Mathematical Programming",
+   "volume": 176,
+   "issue": "1-2",
+   "pages": "279-310",
+   "doi": "10.1007/s10107-019-01370-7",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/1801.05935"
+    }
+   ],
+   "note": {
+    "ja": "最尤因子分析を、独自性だけを変数とする最適化問題に書き直し、目的関数が凸関数の差になることを示して計算法を導いた論文。rStats.jsの`factanal`が複数の開始点から独自性を探索する際の背景となる文献であり、開始点の選び方そのものの出典ではない。",
+    "en": "This paper rewrites maximum-likelihood factor analysis as an optimization over the uniquenesses alone, shows that the objective is a difference of convex functions, and derives algorithms from this. It is background for the search over the uniquenesses from several starting points in rStats.js's `factanal`, not the source of the choice of those points.",
+    "de": "Diese Arbeit formuliert die Maximum-Likelihood-Faktorenanalyse als Optimierung allein über die spezifischen Varianzen, zeigt, dass die Zielfunktion eine Differenz konvexer Funktionen ist, und leitet daraus Algorithmen ab. Sie ist Hintergrund für die Suche über die spezifischen Varianzen von mehreren Startpunkten aus in `factanal` von rStats.js, nicht die Quelle für die Wahl dieser Punkte.",
+    "es": "Este trabajo reformula el análisis factorial de máxima verosimilitud como una optimización solo sobre las unicidades, demuestra que la función objetivo es una diferencia de funciones convexas y deriva algoritmos a partir de ello. Sirve de base para la búsqueda sobre las unicidades desde varios puntos iniciales en `factanal` de rStats.js, pero no es la fuente de la elección de esos puntos.",
+    "fr": "Cet article reformule l'analyse factorielle par maximum de vraisemblance comme une optimisation portant sur les seules variances spécifiques, montre que la fonction objectif est une différence de fonctions convexes et en déduit des algorithmes. Il constitue l'arrière-plan de la recherche sur les variances spécifiques à partir de plusieurs points de départ dans `factanal` de rStats.js, et non la source du choix de ces points.",
+    "ko": "최대가능도 요인분석을 고유분산만을 변수로 하는 최적화 문제로 다시 쓰고, 목적함수가 볼록함수의 차임을 보여 계산법을 유도한 논문이다. rStats.js의 `factanal`이 여러 시작점에서 고유분산을 탐색하는 방법의 배경 문헌이며, 시작점 선택 자체의 출처는 아니다.",
+    "pt-BR": "Este artigo reformula a análise fatorial de máxima verossimilhança como uma otimização apenas sobre as unicidades, mostra que a função objetivo é uma diferença de funções convexas e deriva algoritmos a partir disso. Serve de base para a busca sobre as unicidades a partir de vários pontos iniciais em `factanal` do rStats.js, mas não é a fonte da escolha desses pontos.",
+    "zh-Hans": "该论文将最大似然因子分析改写为仅以特殊方差为变量的优化问题，证明目标函数是凸函数之差，并由此导出算法。它是 rStats.js 的 `factanal` 从多个起点搜索特殊方差的背景文献，而不是起点选择方法本身的出处。"
    }
   },
   "kinderman_ramage1976": {
@@ -12741,6 +12851,31 @@
     "ko": "일차 Taylor 전개를 통해 변환된 추정량의 분산과 공분산을 근사하는 delta method를 간결하게 설명한 논문이다. 야코비안을 이용해 원래 추정량의 공분산행렬을 변환하는 기본식을 제시한다. 이차 근사나 특정 모형의 모든 추론 절차를 다루지는 않는다.",
     "pt-BR": "O artigo apresenta uma explicação concisa do método delta, que aproxima a variância e a covariância de um estimador transformado por meio de uma expansão de Taylor de primeira ordem. Apresenta a transformação básica da matriz de covariâncias do estimador original pelo jacobiano. Não aborda aproximações de segunda ordem nem todos os procedimentos inferenciais de modelos específicos.",
     "zh-Hans": "本文简要介绍 delta 方法，通过一阶 Taylor 展开近似变换后估计量的方差和协方差，并给出利用 Jacobian 矩阵变换原估计量协方差矩阵的基本公式。本文不讨论二阶近似，也不涵盖特定模型的全部推断程序。"
+   }
+  },
+  "oleary_rust2013": {
+   "type": "article",
+   "authors": [
+    "O'Leary DP",
+    "Rust BW"
+   ],
+   "year": 2013,
+   "title": "Variable Projection for Nonlinear Least Squares Problems",
+   "journal": "Computational Optimization and Applications",
+   "volume": 54,
+   "issue": 3,
+   "pages": "579-593",
+   "doi": "10.1007/s10589-012-9492-9",
+   "links": [],
+   "note": {
+    "ja": "線形に入るパラメータを消去して非線形パラメータだけを最適化する変数射影法を整理し、頑健な実装を示した論文。変数を減らすことで効率が上がり、低い解に止まりにくくなりうることも述べる。rStats.jsの`arima`が、MA係数だけを見渡して残りを回帰で求める開始点の探索の背景となる。",
+    "en": "This paper reviews variable projection, which eliminates the parameters that enter linearly and optimizes the nonlinear ones alone, and gives a robust implementation. It notes that having fewer variables can make the search more efficient and less likely to end at a poor solution. It is background for the starting points of rStats.js's `arima`, found by a search over the MA coefficients with the rest obtained by regression.",
+    "de": "Diese Arbeit gibt einen Überblick über die Variable-Projection-Methode, die linear eingehende Parameter eliminiert und nur die nichtlinearen optimiert, und stellt eine robuste Implementierung vor. Weniger Variablen können die Suche effizienter machen und schlechte Lösungen seltener werden lassen. Sie ist Hintergrund für die Startpunkte von `arima` in rStats.js, die durch eine Suche über die MA-Koeffizienten und eine Regression für die übrigen Parameter gefunden werden.",
+    "es": "Este trabajo revisa el método de proyección variable, que elimina los parámetros que entran linealmente y optimiza solo los no lineales, y presenta una implementación robusta. Señala que tener menos variables puede hacer la búsqueda más eficiente y menos propensa a terminar en una mala solución. Sirve de base para los puntos iniciales de `arima` de rStats.js, obtenidos explorando los coeficientes MA y calculando el resto por regresión.",
+    "fr": "Cet article passe en revue la projection variable, qui élimine les paramètres intervenant linéairement et n'optimise que les paramètres non linéaires, et en donne une implémentation robuste. Il note que la réduction du nombre de variables peut rendre la recherche plus efficace et moins sujette à aboutir à une mauvaise solution. Il constitue l'arrière-plan des points de départ de `arima` dans rStats.js, obtenus en explorant les coefficients MA et en calculant le reste par régression.",
+    "ko": "선형으로 들어가는 모수를 소거하고 비선형 모수만 최적화하는 변수 사영법을 정리하고 견고한 구현을 제시한 논문이다. 변수가 줄면 탐색이 효율적이 되고 나쁜 해에 멈출 가능성이 줄 수 있다고 설명한다. rStats.js의 `arima`가 MA 계수만 탐색하고 나머지는 회귀로 구하여 시작점을 찾는 방법의 배경이 된다.",
+    "pt-BR": "Este artigo revisa o método de projeção variável, que elimina os parâmetros que entram linearmente e otimiza apenas os não lineares, e apresenta uma implementação robusta. Observa que ter menos variáveis pode tornar a busca mais eficiente e menos sujeita a terminar em uma solução ruim. Serve de base para os pontos iniciais de `arima` do rStats.js, obtidos explorando os coeficientes MA e calculando o restante por regressão.",
+    "zh-Hans": "该论文综述了变量投影法，即消去线性参数、只优化非线性参数的方法，并给出了稳健的实现。文中指出，变量减少可以提高搜索效率，并降低停在较差解的可能性。它是 rStats.js 的 `arima` 寻找起点的背景文献：只搜索 MA 系数，其余参数由回归求得。"
    }
   },
   "olejnik_algina2003": {
@@ -16537,6 +16672,31 @@
     "zh-Hans": "该论文将心理测量中的多维尺度分析表述为三个步骤：先获得刺激之间的比较距离，再估计加性常数以将其转换为绝对距离，最后确定表示这些距离的欧几里得空间的维数和坐标。它是rStats.js `cmdscale`所实现经典度量MDS的早期方法学来源；从距离矩阵重建坐标所用的双重中心化及特征向量形式则另有独立的方法学文献来源。"
    }
   },
+  "trefethen_weideman2014": {
+   "type": "article",
+   "authors": [
+    "Trefethen LN",
+    "Weideman JAC"
+   ],
+   "year": 2014,
+   "title": "The Exponentially Convergent Trapezoidal Rule",
+   "journal": "SIAM Review",
+   "volume": 56,
+   "issue": 3,
+   "pages": "385-458",
+   "doi": "10.1137/130932132",
+   "links": [],
+   "note": {
+    "ja": "解析的な関数に台形則を使うと、刻み幅を小さくするにつれて誤差が指数的に減ることを、理論と応用の両面からまとめた総説。rStats.jsのDunnett検定の分布の数値積分で、刻み幅と誤差の見積もりの根拠となる。",
+    "en": "This review covers the theory and applications of the trapezoidal rule for analytic functions, whose error decreases exponentially as the step is reduced. It supports the choice of the step and the error estimate in rStats.js's numerical integration of the distribution for Dunnett's test.",
+    "de": "Diese Übersichtsarbeit behandelt Theorie und Anwendungen der Trapezregel für analytische Funktionen, deren Fehler mit kleiner werdender Schrittweite exponentiell abnimmt. Sie begründet die Wahl der Schrittweite und die Fehlerabschätzung bei der numerischen Integration der Verteilung des Dunnett-Tests in rStats.js.",
+    "es": "Esta revisión trata la teoría y las aplicaciones de la regla del trapecio para funciones analíticas, cuyo error disminuye exponencialmente al reducir el paso. Respalda la elección del paso y la estimación del error en la integración numérica de la distribución de la prueba de Dunnett en rStats.js.",
+    "fr": "Cette synthèse présente la théorie et les applications de la méthode des trapèzes pour les fonctions analytiques, dont l'erreur décroît exponentiellement avec le pas. Elle justifie le choix du pas et l'estimation de l'erreur dans l'intégration numérique de la loi du test de Dunnett dans rStats.js.",
+    "ko": "해석함수에 사다리꼴 공식을 적용하면 간격을 줄일수록 오차가 지수적으로 감소함을 이론과 응용 양면에서 정리한 총설이다. rStats.js의 Dunnett 검정 분포를 수치적분할 때 간격 선택과 오차 추정의 근거가 된다.",
+    "pt-BR": "Esta revisão aborda a teoria e as aplicações da regra do trapézio para funções analíticas, cujo erro diminui exponencialmente com a redução do passo. Fundamenta a escolha do passo e a estimativa do erro na integração numérica da distribuição do teste de Dunnett no rStats.js.",
+    "zh-Hans": "该综述从理论和应用两方面总结了梯形法则用于解析函数时误差随步长减小而呈指数下降的性质。它是 rStats.js 对 Dunnett 检验的分布进行数值积分时选择步长和估计误差的依据。"
+   }
+  },
   "tsiatis1981": {
    "type": "article",
    "authors": [
@@ -17343,6 +17503,36 @@
     "ko": "통계적 공정관리의 이론과 실제를 설명하는 제3판 교과서이다. CRAN의 qcc 공식 매뉴얼은 이항 및 포아송 자료의 과산포 검정에 대해 이 책의 216–218쪽을 명시적으로 인용한다. 따라서 이 책은 rStats.js의 `qccOverdispersionTest`가 사용하는 절차의 출처이며, 관측분산과 이론분산의 비를 자유도 n−1인 카이제곱분포와 비교한다.",
     "pt-BR": "A terceira edição é um livro sobre a teoria e a prática do controle estatístico de processos. O manual oficial do pacote qcc no CRAN cita explicitamente as páginas 216–218 para seu teste de sobredispersão em dados binomiais e de Poisson. O livro é, portanto, uma fonte do procedimento usado por `qccOverdispersionTest` do rStats.js, que compara a razão entre a variância observada e a teórica com uma distribuição qui-quadrado com n−1 graus de liberdade.",
     "zh-Hans": "本书第三版系统介绍统计过程控制的理论与实践。CRAN 上 qcc 软件包的官方手册明确引用本书第 216–218 页，作为二项和泊松数据过度离散检验的依据。因此，该书是 rStats.js 的 `qccOverdispersionTest` 所用方法的来源；该检验将观测方差与理论方差之比同自由度为 n−1 的卡方分布进行比较。"
+   }
+  },
+  "wheeler_ionides2025": {
+   "type": "article",
+   "authors": [
+    "Wheeler J",
+    "Ionides EL"
+   ],
+   "year": 2025,
+   "title": "Revisiting Inference for ARMA Models: Improved Fits and Superior Confidence Intervals",
+   "journal": "PLOS ONE",
+   "volume": 20,
+   "issue": 10,
+   "pages": "e0333993",
+   "doi": "10.1371/journal.pone.0333993",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2310.01198"
+    }
+   ],
+   "note": {
+    "ja": "ARMAモデルの尤度には山が複数あることが多く、広く使われるソフトウェアの推定が最大に達しない場合があることを示し、複数の開始点から探索する方法を提案した論文。rStats.jsの`arima`が複数の開始点を調べる根拠となる。開始点は論文の乱数による方法ではなく、MA係数の格子から決める。",
+    "en": "This paper shows that the likelihood of ARMA models often has several maxima, so that widely used software can stop short of the largest, and proposes a search from multiple starting points. It is the reason why rStats.js's `arima` tries several starting points, which it takes from a grid over the MA coefficients and not from the random draws of the paper.",
+    "de": "Diese Arbeit zeigt, dass die Likelihood von ARMA-Modellen oft mehrere Maxima hat, sodass verbreitete Software das größte verfehlen kann, und schlägt eine Suche von mehreren Startpunkten aus vor. Sie ist der Grund, warum `arima` in rStats.js mehrere Startpunkte prüft; diese stammen aus einem Gitter über die MA-Koeffizienten und nicht aus den Zufallsziehungen der Arbeit.",
+    "es": "Este trabajo muestra que la verosimilitud de los modelos ARMA suele tener varios máximos, de modo que el software de uso común puede no alcanzar el mayor, y propone una búsqueda desde múltiples puntos iniciales. Es la razón por la que `arima` de rStats.js prueba varios puntos iniciales, tomados de una rejilla sobre los coeficientes MA y no de los sorteos aleatorios del artículo.",
+    "fr": "Cet article montre que la vraisemblance des modèles ARMA possède souvent plusieurs maxima, si bien que les logiciels courants peuvent manquer le plus élevé, et propose une recherche à partir de plusieurs points de départ. C'est la raison pour laquelle `arima` de rStats.js essaie plusieurs points de départ, issus d'une grille sur les coefficients MA et non des tirages aléatoires de l'article.",
+    "ko": "ARMA 모형의 가능도에는 극대점이 여러 개 있는 경우가 많아 널리 쓰이는 소프트웨어가 최댓값에 도달하지 못할 수 있음을 보이고, 여러 시작점에서 탐색하는 방법을 제안한 논문이다. rStats.js의 `arima`가 여러 시작점을 조사하는 근거가 된다. 시작점은 논문의 난수 추출이 아니라 MA 계수의 격자에서 정한다.",
+    "pt-BR": "Este artigo mostra que a verossimilhança dos modelos ARMA frequentemente tem vários máximos, de modo que softwares amplamente usados podem não atingir o maior, e propõe uma busca a partir de vários pontos iniciais. É a razão pela qual `arima` do rStats.js testa vários pontos iniciais, obtidos de uma grade sobre os coeficientes MA e não dos sorteios aleatórios do artigo.",
+    "zh-Hans": "该论文表明，ARMA 模型的似然往往有多个极大值，常用软件可能达不到其中最大的一个，并提出了从多个起点搜索的方法。这是 rStats.js 的 `arima` 检查多个起点的依据；起点取自 MA 系数的网格，而不是论文中的随机抽取。"
    }
   },
   "white1980": {

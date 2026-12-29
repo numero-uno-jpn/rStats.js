@@ -506,11 +506,22 @@
      "id": "jones1980_arma",
      "role": "algorithm-or-method-source",
      "appliesTo": "ARIMA state-space likelihood and Kalman filter/smoother; sources support different parts"
+    },
+    {
+     "id": "wheeler_ionides2025",
+     "role": "theoretical-background",
+     "appliesTo": "several maxima of the likelihood and the need for more than one starting point; not the source of how the points are chosen"
+    },
+    {
+     "id": "oleary_rust2013",
+     "role": "theoretical-background",
+     "appliesTo": "starting points from a search over the MA (and seasonal) coefficients alone, the others by regression"
     }
    ],
    "evidence": [
     "src/timeseries/arima.ts",
-    "src/timeseries/kalman.ts"
+    "src/timeseries/kalman.ts",
+    "src/timeseries/arimaStarts.ts"
    ]
   },
   "arima0": {
@@ -3710,6 +3721,11 @@
      "id": "dunnett1955",
      "role": "algorithm-or-method-source",
      "appliesTo": "Dunnett treatment-versus-control contrasts"
+    },
+    {
+     "id": "trefethen_weideman2014",
+     "role": "theoretical-background",
+     "appliesTo": "step and error estimate of the trapezoidal rule in the integral of the distribution"
     }
    ],
    "evidence": [
@@ -4439,10 +4455,16 @@
      "id": "hyndman2002_ets",
      "role": "algorithm-or-method-source",
      "appliesTo": "ETS state-space innovations models and automatic AIC model selection"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters (section 3.1 of the 2010 working paper), for the models with additive or multiplicative errors and no multiplicative trend or season"
     }
    ],
    "evidence": [
-    "src/timeseries/ets.ts"
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "ewma": {
@@ -4536,6 +4558,16 @@
      "id": "bartlett_mental_factors1937",
      "role": "algorithm-or-method-source",
      "appliesTo": "scores = \"Bartlett\": Bartlett weighted factor scores"
+    },
+    {
+     "id": "khamaru_mazumder2019",
+     "role": "theoretical-background",
+     "appliesTo": "the likelihood as a function of the uniquenesses alone, with several maxima; not the source of how the starting points are chosen"
+    },
+    {
+     "id": "joreskog1967",
+     "role": "theoretical-background",
+     "appliesTo": "improper solutions: starting points with one uniqueness at its lower bound"
     }
    ],
    "evidence": [
@@ -5140,10 +5172,16 @@
      "id": "bates_watts1988_book",
      "role": "theoretical-background",
      "appliesTo": "nonlinear least-squares estimation returned by getInitial (not R's initial-value algorithm)"
+    },
+    {
+     "id": "golub_pereyra1973",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "starting values by a search over the parameters of the shape alone, the linear ones by regression"
     }
    ],
    "evidence": [
-    "src/models/selfStart.ts"
+    "src/models/selfStart.ts",
+    "src/models/nlsStarts.ts"
    ]
   },
   "getRandomSeed": {
@@ -5184,6 +5222,11 @@
      "id": "dunnett1955",
      "role": "algorithm-or-method-source",
      "appliesTo": "Dunnett treatment-versus-control contrasts"
+    },
+    {
+     "id": "trefethen_weideman2014",
+     "role": "theoretical-background",
+     "appliesTo": "step and error estimate of the trapezoidal rule in the integral of the distribution"
     }
    ],
    "evidence": [
@@ -5988,11 +6031,18 @@
      "id": "gardner1985",
      "role": "theoretical-background",
      "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters, in the model fitted by ets (additive or no trend and season)"
     }
    ],
    "evidence": [
     "src/timeseries/holtWinters.ts",
-    "src/timeseries/forecastSimple.ts"
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "holtWinters": {
@@ -6038,11 +6088,18 @@
      "id": "gardner1985",
      "role": "theoretical-background",
      "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters, in the model fitted by ets (additive or no trend and season)"
     }
    ],
    "evidence": [
     "src/timeseries/holtWinters.ts",
-    "src/timeseries/forecastSimple.ts"
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "icc": {
@@ -9670,7 +9727,7 @@
     {
      "id": "golub_pereyra1973",
      "role": "algorithm-or-method-source",
-     "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
+     "appliesTo": "algorithm=\"plinear\" (separable nonlinear least squares and pseudo-inverse differentiation), and the starting values of a self-starting model without start: a search over the parameters of the shape alone."
     },
     {
      "id": "bates_chambers1992",
@@ -9680,7 +9737,8 @@
    ],
    "evidence": [
     "src/models/nls.ts",
-    "src/models/nlsFormula.ts"
+    "src/models/nlsFormula.ts",
+    "src/models/nlsStarts.ts"
    ]
   },
   "nlsAnova": {
@@ -14676,11 +14734,18 @@
      "id": "gardner1985",
      "role": "theoretical-background",
      "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "initial states eliminated by least squares given the smoothing parameters, in the model fitted by ets (additive or no trend and season)"
     }
    ],
    "evidence": [
     "src/timeseries/holtWinters.ts",
-    "src/timeseries/forecastSimple.ts"
+    "src/timeseries/forecastSimple.ts",
+    "src/timeseries/ets.ts",
+    "src/timeseries/etsProfile.ts"
    ]
   },
   "setRandomSeed": {
@@ -14926,6 +14991,11 @@
      "id": "eilers_marx1996",
      "role": "theoretical-background",
      "appliesTo": "B-spline basis and difference-penalty smoothing context"
+    },
+    {
+     "id": "hutchinson_dehoog1985",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the entries of the inverse within the band, for the leverages and the trace of the smoother"
     }
    ],
    "evidence": [
@@ -15283,6 +15353,11 @@
      "id": "hyndman2002_ets",
      "role": "algorithm-or-method-source",
      "appliesTo": "ETS forecast of seasonally adjusted series"
+    },
+    {
+     "id": "delivera_hyndman_snyder2011",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "ETS forecast of the seasonally adjusted series: initial states eliminated by least squares given the smoothing parameters (section 3.1 of the 2010 working paper), for the models with additive or multiplicative errors and no multiplicative trend or season"
     }
    ],
    "evidence": [
