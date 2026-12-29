@@ -14,6 +14,8 @@ import { makeFamily, type GlmFamilyName, type GlmFamilySpec, type GlmLink, type 
 import { predictionState, setFormulaState, checkNewLevels, blankCells } from "./formulaPredict.js";
 import type { FormulaState } from "./formulaExpr.js";
 import { design } from "./modelMatrix.js";
+import { covarianceOfDesign, designBasis, rowOnBasis, toBasis } from "./designBasis.js";
+import { solveUpper } from "./mixedBasis.js";
 import { parseFormula } from "./formula.js";
 import { addOffsets, offsetTerms } from "./offsets.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -198,6 +200,8 @@ export interface GeeResult extends NaActionResult {
     maxit: number;
     /** User-supplied or fixed pairwise working-correlation values. */
     zcor: number[][] | undefined;
+    /** Correlation information criterion of the fit, the CIC of geeQIC. */
+    cic: number;
     /** Data frame retained for prediction and model comparisons. */
     data: DataFrame;
     /** The levels of the factors of the fit, by variable, for the predictions on new data (1.43.0). */
@@ -762,38 +766,21 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     return Math.abs(e) > 30 ? e : 0;
   }));
   const scaledX = colExp.some((e) => e !== 0) ? xRows.map((r) => r.map((v, j) => v * 2 ** -colExp[j]!)) : xRows;
-  // (with an intercept, a column whose mean is beyond 1024 times its spread, e.g. 1e8 + x, is fitted centred and the
-  // intercept, its covariances brought back: the working information of 1e8 + x was singular to the elimination
-  // (BUG-reg-10) and the sandwich lost digits; 1.35.1 P3/p3k, experiments/check1351-p3k-geeprobe1.txt)
-  const interceptColumn = d.colNames.indexOf("(Intercept)");
-  const shift = d.colNames.map((_, j) => {
-    if (interceptColumn < 0 || j === interceptColumn) return 0;
-    let mean = 0;
-    for (const r of scaledX) mean += r[j]! / scaledX.length;
-    let spread = 0;
-    for (const r of scaledX) spread = Math.max(spread, Math.abs(r[j]! - mean));
-    return Number.isFinite(mean) && spread > 0 && Math.abs(mean) > 1024 * spread ? mean : 0;
-  });
-  const centred = shift.some((m) => m !== 0);
-  const x = centred ? scaledX.map((r) => r.map((v, j) => v - shift[j]!)) : scaledX;
-  // the coefficients of the given columns are A b of those fitted (A: the powers of 2, and the intercept less the shifts)
-  const back = (b: readonly number[]): number[] => {
-    const out = b.map((v, j) => v * 2 ** -colExp[j]!);
-    if (centred) for (let j = 0; j < b.length; j++) if (shift[j] !== 0) out[interceptColumn] = out[interceptColumn]! - shift[j]! * b[j]!;
-    return out;
-  };
-  const backCov = (m: readonly (readonly number[])[]): number[][] => {
-    // A M A' (A's columns are back() of the unit vectors)
-    const rowsOfA = transpose(m.map((_, j) => back(m.map((__, k) => (k === j ? 1 : 0)))));
-    const left = rowsOfA.map((a) => m[0]!.map((_, k) => m.reduce((sum, r, i) => sum + a[i]! * r[k]!, 0)));
-    return left.map((r) => rowsOfA.map((a) => r.reduce((sum, v, k) => sum + v * a[k]!, 0)));
-  };
+  if (scaledX.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in 'x'");
+  // The fit is in an orthogonal basis of the columns, X = Q R with coefficients g = R b: the working information of the
+  // given columns is singular to the elimination for 1e8 + x (BUG-reg-10) and lost most digits of the covariances for a
+  // product of covariates far from 0 (standard errors off by up to 1 % at x1 near 2000 and x2 near 1000)
+  const basis = designBasis(scaledX);
+  const x = basis.q;
+  // the coefficients of the given columns from those of the basis, and their covariances
+  const back = (g: readonly number[]): number[] => solveUpper(basis.r, g).map((v, j) => v * 2 ** -colExp[j]!);
+  const backCov = (m: readonly (readonly number[])[]): number[][] =>
+    covarianceOfDesign(basis.r, m).map((r, i) => r.map((v, j) => v * 2 ** -colExp[i]! * 2 ** -colExp[j]!));
   const y = active.map((i) => d.y![i]!);
   const ids = active.map((i) => frameIds[i]!);
   let waves = active.map((i) => frameWaves[i]!);
   const weights = active.map((i) => frameWeights[i]!);
   const offset = active.map((i) => frameOffset[i]!);
-  if (x.some((row) => row.some((v) => !Number.isFinite(v)))) throw new RangeError("NA/NaN/Inf in 'x'");
   if (y.some((v) => !Number.isFinite(v))) throw new RangeError("NA/NaN/Inf in 'y'");
   if (offset.some((v) => !Number.isFinite(v))) throw new RangeError("offset must be finite");
   const clusterGroups = groups(ids);
@@ -898,7 +885,6 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     // estimates, q counting the coefficients, the scale (unless fixed) and the correlation parameters. R's "jack" and
     // "j1s" are one value: the one-step estimate of each deletion, with the correlation and scale held at the fit's
     // (experiments/w148/b7/05..07); "fij" refits every deletion
-    let covarianceGiven: number[][] | undefined;
     if (stdErr !== "san.se") {
       const K = clusterGroups.length;
       const q = p + 1 + alpha.length;
@@ -918,7 +904,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
           for (const key of ["id", "waves", "weights", "offset"]) if (subOptions[key] !== undefined && typeof subOptions[key] !== "string") subOptions[key] = pick(subOptions[key], kept);
           const refit = geeglmFit(formula, sub as DataFrame, subOptions as unknown as GeeOptions);
           if (refit.coefficients.length !== p) throw new RangeError('std.err = "fij": a deleted cluster changed the model matrix');
-          deltas.push(refit.coefficients.map((v, j) => v - back(beta)[j]!));
+          deltas.push(toBasis(basis.r, refit.coefficients.map((v, j) => v * 2 ** colExp[j]!)).map((v, j) => v - beta[j]!));
         }
       } else {
         for (const l of finalStep.locals) {
@@ -930,9 +916,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       const scatter = zeros(p, p);
       for (const d2 of deltas) for (let a = 0; a < p; a++) for (let b = 0; b < p; b++) scatter[a]![b]! += d2[a]! * d2[b]!;
       const factor = (K - q) / K;
-      // (the one-step deletions are in the fitted columns, the refits' differences in the given ones: only the former go back)
       covariance = scatter.map((r) => r.map((v) => v * factor));
-      if (stdErr === "fij") covarianceGiven = covariance;
     }
     const modelCovariance = breadInv.map((r) => r.slice());
     const independentFit = corstr === "independence" ? { beta, scale } :
@@ -941,6 +925,10 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     const independentStep = geeStep(x, y, independentFit.beta, offset, weights, family, clusterGroups, waves,
       "independence", [], independentFit.scale, undefined);
     const independenceCovariance = inverse(independentStep.bread);
+    // CIC = trace(Omega_I V_R) (Pan 2001): Omega_I is the information of the independence model and V_R the robust
+    // covariance. The trace is the same in every basis; from the covariances of the given columns it had no digit left
+    // for a product of covariates far from 0 (124 for 3.2)
+    const cic = independentStep.bread.reduce((sum, row, i) => sum + dot(row, covariance.map((c) => c[i]!)), 0);
     const ev = evaluate(x, y, beta, offset, family, weights);
     // one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as
     // geepack's fitted values (1.47.0, D1436: they were per input row with NaN at the rows left out, also under
@@ -950,18 +938,17 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     // The rows of weight 0 (in the model frame, out of the estimation): their fitted values and linear predictors at
     // their x, their response residuals, and Pearson residuals sqrt(0) (y - mu) / sqrt(V) = 0, as geepack's
     // (experiments/w147/w1num/02-zero-weights; NaN before 1.47.0, D1448). Their x is taken to the fitted columns as
-    // the other rows' (the powers of 2 and the centring above)
+    // the other rows' (the powers of 2 and the basis above)
     const activeSet = new Set(active);
     for (let i = 0; i < frameN; i++) {
       if (activeSet.has(i)) continue;
-      let xi = d.x[i]!.map((v, j) => v * 2 ** -colExp[j]!);
-      if (centred) xi = xi.map((v, j) => v - shift[j]!);
+      const xi = rowOnBasis(basis.r, d.x[i]!.map((v, j) => v * 2 ** -colExp[j]!));
       const z = evaluate([xi], [d.y![i]!], beta, [frameOffset[i]!], family, [0]);
       fitted[i] = z.mu[0]!; linear[i] = z.eta[0]!; residuals[i] = z.residuals[0]!; pearson[i] = z.pearson[0]!;
     }
     const result: GeeResult = {
       coefficients: back(beta), fittedValues: fitted, linearPredictors: linear, residuals, pearsonResiduals: pearson,
-      covariance: covarianceGiven ?? backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
+      covariance: backCov(covariance), modelCovariance: backCov(modelCovariance), independenceCovariance: backCov(independenceCovariance), alpha, scale, iterations: converged ? iteration : maxit, converged, family: family.family,
       link: family.name, corstr, stdErr, columnNames: d.colNames, rows, clusterIds: ids, waves,
       warnings: warnings.list.slice(),
       model: { formula, meanFormula: formula, offsetTerms: offsetTerms(parsedMean.rhs),
@@ -970,7 +957,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
         termLabels: d.terms.termLabels.slice(), responseVariable: d.terms.variables[d.terms.response]!,
         intercept: d.terms.intercept, x: xRows, y, ids, waves, weights, offset, family: options.family ?? "gaussian",
         link: options.link, corstr, scaleFix: options["scale.fix"] ?? false, scaleValue: options["scale.value"] ?? 1, epsilon, maxit,
-        zcor, data, factorLevels },
+        zcor, data, factorLevels, cic },
     };
     return setFormulaState(reported("geeglm", result), d.formulaState);
   });
@@ -1191,11 +1178,7 @@ export function geeQIC(fit: GeeResult): GeeQICResult {
     else throw new RangeError(`geeQIC: no quasi-likelihood for the family "${family.family}" with this variance function`);
   }
   const p = fit.coefficients.length;
-  // CIC = trace(Omega_I V_R) (Pan 2001): Omega_I is the information of the independence model, the inverse of its
-  // model-based covariance, and V_R the robust covariance
-  const cicMatrix = multiply(inverse(fit.independenceCovariance), fit.covariance);
-  let cic = 0;
-  for (let i = 0; i < cicMatrix.length; i++) cic += cicMatrix[i]![i]!;
+  const cic = fit.model.cic;
   const qic = -2 * q + 2 * cic;
   const qicu = -2 * q + 2 * p;
   const k = new Set(fit.clusterIds.map((v) => String(v))).size;

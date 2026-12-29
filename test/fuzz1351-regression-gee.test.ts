@@ -322,7 +322,25 @@ const KNOWN: KnownFuzz[] = [
       || (fitOrNone(c)?.warnings ?? []).some((w) => /^glm\.fit: the linear predictor was still changing/.test(w))),
     reason: "D0743's kind (separated data: no finite estimates): both iterations diverge and stop at different points (R's coefficients near 1e21, rStats.js's near 1e10), or the starting glm stops at another point of no maximum (D0104: rStats.js's glm warns that the linear predictor was still changing) and a few GEE iterations (maxit 2) start from there",
   },
-
+  {
+    fn: "QIC",
+    when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && /^infinite or missing values in 'x'/.test(c.r.error ?? "") && thrownBy(c) === "",
+    reason: "D1268 (r-inaccurate): x1 near 1e300 or 1e-300: geepack's covariances overflow and its QIC stops (\"infinite or missing values in 'x'\"); rStats.js takes the CIC in the orthogonal basis of the fit (1.52.1; an error of its own before)",
+  },
+  {
+    fn: "predict.geeglm",
+    when: (c) => has(c, "constant") && has(c, "scaleHuge") && nums(rv(c).value).every(Number.isNaN) && thrownBy(c) === "",
+    reason: "D1268 with D1269 (r-inaccurate): x1 near 1e300 and a constant response: geepack's predictions are NaN, rStats.js's the constant",
+  },
+  {
+    fn: "summary.geeglm",
+    when: (c) => {
+      if (!(has(c, "offset") && c.input.fit === "pois" && c.r.error === undefined)) return false;
+      const js = nums((CALLS["summary.geeglm"]!.call(c.input, {}) as Fields).values), r = nums(rv(c).values);
+      return js.length === r.length && js.every((v, k) => Math.abs(v - r[k]!) <= 2e-6 * Math.abs(r[k]!));
+    },
+    reason: "D1268 (rounding): a poisson response near 1e8 whose residuals are a few units: a mean near 1e8 has an error of 1.5e-8, so the scale and the variances have 6 to 7 digits in either program (checked: every value within 2e-6 of R's)",
+  },
 ];
 
 // (1.35.1 P3/p3k: the 9 cases outside the knowns of p3h sorted; geeglm's stopping rule, starting glm, weighted moments and

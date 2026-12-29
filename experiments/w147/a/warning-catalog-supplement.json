@@ -1941,7 +1941,7 @@
     },
     {
       "file": "src/models/clmm.ts",
-      "line": 892,
+      "line": 1144,
       "function": "clmm",
       "kind": "template",
       "text": "the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)",

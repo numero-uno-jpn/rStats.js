@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { clm, clmSummary } from "../src/models/clm.js";
 import { clmm, clmmSummary } from "../src/models/clmm.js";
 import { factanal } from "../src/descriptive/factanal.js";
+import { geeQIC, geeglm } from "../src/models/gee.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { multinom } from "../src/models/multinom.js";
 import { rlm, rlmSummary } from "../src/models/rlm.js";
@@ -164,4 +165,21 @@ describe("multinom: whether the maximum exists is decided from the data", () => 
     expect(says({ y: x.map((v) => (v < 1 ? "u" : v < 2 ? "v" : "w")), x }, "y ~ x")).toBe(true);
     expect(says({ y: x.map((v) => (v < 1 ? "u" : v < 2 ? "v" : "w")), x }, "y ~ x", { decay: 0.1 })).toBe(false);
   });
+});
+
+describe("geeglm: a product of covariates far from 0", () => {
+  const n = 80, z1 = Array.from({ length: n }, (_, i) => ((i * 17) % 41) / 8 - 2.5), z2 = Array.from({ length: n }, (_, i) => ((i * 29) % 43) / 8 - 2.5), id = z1.map((_, i) => i % 16);
+  const eta = z1.map((v, i) => v / 2 - z2[i]! / 3 + (((i * 13) % 11) - 5) / 3);
+  // the coefficient of the product, its standard errors and the CIC are the same model's at every origin
+  for (const family of ["gaussian", "binomial"] as const) for (const corstr of ["independence", "exchangeable", "ar1"] as const) for (const stdErr of ["san.se", "jack", "fij"] as const) {
+    it(`${family}, ${corstr}, ${stdErr}: as with the covariates at the origin`, () => {
+      const at = (m1: number, m2: number): number[] => {
+        const f = geeglm("y ~ x1 * x2", { y: family === "binomial" ? eta.map((v) => (v > 0 ? 1 : 0)).map((v, i) => (i % 5 === 0 ? 1 - v : v)) : eta, x1: z1.map((v) => v + m1), x2: z2.map((v) => v + m2), id },
+          { id: "id", family, corstr, "std.err": stdErr, epsilon: 1e-9, maxit: 100 });
+        return [f.coefficients[3]!, f.covariance[3]![3]!, f.modelCovariance[3]![3]!, geeQIC(f).CIC];
+      };
+      const origin = at(0, 0);
+      for (const m of [[2000, 1000], [100000, 10000]] as const) at(m[0], m[1]).forEach((v, k) => expect(Math.abs(v / origin[k]! - 1), `${m} ${k}`).toBeLessThan(1e-6));
+    });
+  }
 });
