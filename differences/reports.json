@@ -3023,14 +3023,14 @@
     "component": "ARMAacf (lag.max = 0, pacf; stationarity)",
     "channel": "r-bugzilla",
     "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
-    "status": "sent",
+    "status": "fixed",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": "2026-12-06",
-      "lastChecked": "2026-12-15",
-      "resolved": null
+      "lastChecked": "2026-12-29",
+      "resolved": "2026-12-29"
     },
     "drafts": [],
     "reproductions": [],
@@ -3038,10 +3038,10 @@
       "D0933"
     ],
     "summary": "ARMAacf with lag.max = 0 and pacf = TRUE ends R with \"caught segfault ... memory not mapped\"; with pacf = FALSE it returns two values (named \"0\" and NA); a non-stationary AR part gives the formal solution (values above 1) without a warning",
-    "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (sent with 19401 to 19404 on 2026-12-05/06; 19402 and 19404 are fixed).",
-    "fixedIn": null,
+    "response": "Fixed in the trunk with c91184 (2026-12-29); the user passed on the comments. The crash was reported before as PR#19305, to be closed with it.",
+    "fixedIn": "R-devel svn r91184 (2026-12-29); not yet in a release",
     "followUp": [
-      "Early January 2027, if still no answer: rebuild the R-devel image, check that the segfault remains, then one short comment saying so."
+      "When the fix reaches a release: compare ARMAacf with lag.max = 0, and a pure MA model with lag.max below its order, with R again, and revisit D0933 (R's error for pacf = TRUE and lag.max = 0; armaAcf returns an empty array)"
     ],
     "notes": "Drafted by Claude on 2026-12-01 (session 51); found from R outputs only (clean room). Sent 2026-12-06 (session 59) without the stationarity part of the draft (ARMAacf(1.1) above 1: likely answered as documented behaviour); the segfault re-checked on R 4.6.2 aarch64 that day (x86_64 emulation hangs).",
     "bugReport": {
@@ -3076,7 +3076,15 @@
       "ref": "PR#19400",
       "url": "https://bugs.r-project.org/show_bug.cgi?id=19400",
       "text": "differences/reports/sent/R057-2026-12-06.md"
-    }
+    },
+    "correspondence": [
+      {
+        "on": "2026-12-29",
+        "from": "maintainer",
+        "summary": "Fixed in the trunk with c91184 (Kurt Hornik), after a patch by Adam Berkeš (comment 1, 2026-12-28): pacf = TRUE with lag.max below 1 is an error, and the acf always ends at lag.max, for a pure MA model with lag.max below its order too. The crash is the same as the earlier PR#19305.",
+        "url": "https://bugs.r-project.org/show_bug.cgi?id=19400"
+      }
+    ]
   },
   {
     "id": "R058",

@@ -109,7 +109,7 @@ worth reporting; nothing drafted or decided yet
 | [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  | D1606 |
 | [R128](R128.md) | R (stats) | wilcox.test (conf.int = TRUE, normal approximation) |  |  | D1651 |
 
-## sent (10)
+## sent (9)
 
 sent; no answer yet
 
@@ -123,7 +123,6 @@ sent; no answer yet
 | [R012](R012.md) | MASS | predict.polr | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) | 2026-11-20 |  |
 | [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models | 2026-12-06 | D0087 |
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
-| [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D1199 |
 
 ## acknowledged (1)
@@ -134,7 +133,7 @@ the maintainer answered and accepts it, or it is under discussion
 |---|---|---|---|---|---|
 | [R079](R079.md) | survival | coxph (the overall Wald test, the robust Wald and robust score tests) |  | 2026-11-15 | D0274 |
 
-## fixed (6)
+## fixed (7)
 
 fixed in R or the package (record the version)
 
@@ -145,6 +144,7 @@ fixed in R or the package (record the version)
 | [R018](R018.md) | R (stats) | wilcox.test (exact conditional interval with ties, R 4.6) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0079 |
 | [R043](R043.md) | R (stats) | fisher.test (2 x 2): conditional MLE and confidence limits | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-09 | D0061 |
 | [R044](R044.md) | forecast | forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A) |  | 2026-11-27 | D0801 |
+| [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
 
 ## wont-fix (1)
