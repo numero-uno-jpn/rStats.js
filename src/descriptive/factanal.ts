@@ -11,7 +11,7 @@ import { eigen } from "../linalg/eigen.js";
 import { qr, qrCoef } from "../linalg/qr.js";
 import { solve } from "../linalg/solve.js";
 import { svd } from "../linalg/svd.js";
-import { optim } from "../optim/optim.js";
+import { optim, type OptimControl } from "../optim/optim.js";
 import { twoSum } from "../special/dd.js";
 import { cov } from "./cov.js";
 import { plainArrays } from "../internal/typed.js";
@@ -201,6 +201,9 @@ export function promaxRotation(L: readonly (readonly number[])[], m = 4): { load
 
 /** The most starts at a bound searched from (those of the highest likelihood) */
 const MOST_STARTS = 12;
+/** The search that goes on from the point reached, and the least gain for which it does */
+const TIGHT: OptimControl = { factr: 10, maxit: 1000, lmm: 10 };
+const LEAST_GAIN = 1e-8;
 /** The uniquenesses (of every variable) searched from where the first search breaks off */
 const OTHER_STARTS = [0.5, 0.2, 0.8];
 /** The least difference of the criterion between two maxima: 0.01 in the log-likelihood of 200 observations */
@@ -291,13 +294,13 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
       return (s + v - S[i]![i]!) / (v * v);
     });
   };
-  const search = (from: readonly number[]): ReturnType<typeof optim> => unreported(() =>
+  const search = (from: readonly number[], control: OptimControl = { fnscale: 1, parscale: new Array<number>(p).fill(0.01) }): ReturnType<typeof optim> => unreported(() =>
     optim(from.slice(), objective, {
       gr: gradient,
       method: "L-BFGS-B",
       lower,
       upper: 1,
-      control: { fnscale: 1, parscale: new Array<number>(p).fill(0.01) },
+      control,
     }),
   );
   const unable = new Error("unable to optimize from this starting value");
@@ -320,6 +323,17 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
     for (const { from } of starts) {
       const r = attempt(from);
       if (r !== undefined && r.value < fit.value && r.value < reached - CLEARLY) fit = r;
+    }
+  }
+  // where the likelihood is nearly level the search ends short of the maximum (uniquenesses off by more than 0.001 on 0.5%
+  // of the random data of experiments/fuzz-data-again): it goes on while that gains anything
+  if (options.control?.start === undefined && dof > 0) {
+    for (let round = 0; round < 5; round++) {
+      // (whatever ended it: a line search that finds nothing lower is the usual end at the maximum)
+      let r: typeof fit;
+      try { r = search(fit.par, TIGHT); } catch { break; }
+      if (!(r.value < fit.value - LEAST_GAIN) || !r.par.every(Number.isFinite)) break;
+      fit = r;
     }
   }
   const psi = fit.par;

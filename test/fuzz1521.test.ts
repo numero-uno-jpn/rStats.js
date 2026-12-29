@@ -98,3 +98,12 @@ describe("factanal: where the search from the default start breaks off", () => {
       expect(Math.abs(f.objective - objective)).toBeLessThan(1e-4);
     });
 });
+
+describe("factanal: to the maximum where the likelihood is level", () => {
+  const { case: name, k, x, objective, uniquenesses } = fx.factanalLevel;
+  it(`${name}: as R with a tighter tolerance`, () => {
+    const f = factanal(x, k);
+    expect(Math.abs(f.objective - objective)).toBeLessThan(1e-7);
+    f.uniquenesses.forEach((v, i) => expect(Math.abs(v - uniquenesses[i])).toBeLessThan(5e-4));
+  });
+});
