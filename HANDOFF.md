@@ -4,15 +4,15 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-29 16:25 時点)
+## ここから再開 (2026-12-29 16:30 時点)
 
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
-- **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。最後の 2 つは **nucbox に未反映**。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
-- **動いているもの**: nucbox の `~/fuzz/watch1521g` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521g/report.md' | bash ops/nucbox.sh`。
+- **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
+- **動いているもの**: nucbox の `~/fuzz/watch1521h` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521h/report.md' | bash ops/nucbox.sh`。
 - **次の一手**
-  1. `watch1521g` の `structTS` の「極端に遅い例」(`#1600002678` など) は `30c46ac01` で、`omega(3)` の 2 種類は `012aca55f` で直した。`clmm` の 3 種類は誤りではない (台帳に判定済み)。**差し替え (都度確認)**: 束ねた版は Mac の `rstats-fuzz/lib/v1.52.0-fix-012aca55f.mjs`、`rstats-fuzz` は `5a2cd78`、`--changed ets,structTS,omega`、記録は `~/fuzz/watch1521h`、種は 1700000000 から。その後は新しい報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。
-  2. `rstats-fuzz` の `glm` のリンクに `cauchit` を足した (`5a2cd78`、差し替えで反映される)。
+  1. `watch1521h` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
+  2. `watch1521g` の終わり近くに出た `clmm | fit | r-nan | se` (2 件、`#1600008687p`、R の標準誤差が NaN) は未判定。
   3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
 - **1.52.1 の完成の目安** (Claude が出した案): `ets` が 10 万件に届く。1.52.0 から変えた関数に rStats.js の誤りが残っていない。最後に直した版で丸 1 日流して、直しが必要な種類が新しく出ない。
 - **承認**: 手元のコミットと次の作業へ進むことは不要。push・main・タグ・npm・Issue・nucbox への書き込み (差し替えを含む)・worktree やブランチの削除は、その都度聞く。
@@ -103,7 +103,8 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - **公開前の確かめ (2026-12-29、ユーザーの決定)**: 1.52.1 は急がない。手元で直す → ファジングで確かめる、を自信を持てるまで繰り返してから公開を相談する。今の運転は、`ets` の後退 2 種類を直した版 (`50392518a`、`lib/v1.52.0-fix-50392518a.mjs`)、種は 700000000 から、記録は `~/fuzz/watch1521a`、`--changed ets,nls,arima,glmer,loess`。1.52.0 の運転 (`watch1520`) は約 1,768 万件で終え、11 種類のうち 10 種類を台帳に判定済み。残りは `groupTest(ansari)` の推定値。`ets` の直しの記録は `experiments/ets-profile/log.ja.md`。
 - **ファジングに 7 関数を追加 (2026-12-29)**: `structTS`・`factanal`・`omega`・`rmaMv`・`glmnet`・`clmm`・`smoothRoc` (`rstats-fuzz` の `src/searches.mjs`)。見つかった `structTS` のエラー、`clm`・`clmm` の外れ値での標準誤差、`glmnet` の系列の終わりは直した (手元のコミット)。`smoothRoc` の「not enough points」は以前に決めた仕様で、直さない。`clmm#227` は rStats.js が正しい。原因と規則は `experiments/fuzz-data-again/log.ja.md`。残り: `clmm` の cauchit で標準誤差が NaN になる `clmm#137`。
 - **前の版より極端に遅くなった関数を知らせる** (2026-12-29、ユーザーの依頼): `rstats-fuzz` の `watch --before <前の版の bundle>`。バッチの 5 % で同じ例を両方の版で交互に計算し、平均 2 倍以上か、1 件で 5 倍かつ 50 ms 以上遅い関数を報告に出す (`src/speed.mjs`)。上限には数えない。
-- **今の運転 (2026-12-29 15:41 から)**: `lib/v1.52.0-fix-45a6e07e7.mjs` (`cauchit` の最も高い山 (`clm`・`polr`・`clmm`・二項の `glm`)、`clmm`・`structTS` の探索、`smoothSpline` の近い x のまとめ方の直しを含む)、`--before` は公開版の 1.52.0、種は 1600000000 から、記録は `~/fuzz/watch1521g`、`--changed ets,structTS,clmm,polr`。`rstats-fuzz` は `018f7b6`。8 CPU・8 GB・並列 8。
+- **今の運転 (2026-12-29 16:27 から)**: `lib/v1.52.0-fix-012aca55f.mjs` (`structTS` の尤度の丸めと `omega` の一般因子の直しを含む)、`--before` は公開版の 1.52.0、種は 1700000000 から、記録は `~/fuzz/watch1521h`、`--changed ets,structTS,omega`。`rstats-fuzz` は `5a2cd78` (`glm` に `cauchit`、`omega` に一般因子の残差を追加)。8 CPU・8 GB・並列 8。
+- 前の運転 (2026-12-29 15:41〜16:27、約 37 万件): `lib/v1.52.0-fix-45a6e07e7.mjs` (`cauchit` の最も高い山 (`clm`・`polr`・`clmm`・二項の `glm`)、`clmm`・`structTS` の探索、`smoothSpline` の近い x のまとめ方の直しを含む)、`--before` は公開版の 1.52.0、種は 1600000000 から、記録は `~/fuzz/watch1521g`、`--changed ets,structTS,clmm,polr`。`rstats-fuzz` は `018f7b6`。8 CPU・8 GB・並列 8。
 - 前の運転 (2026-12-29 14:49〜15:41、約 78 万件): `lib/v1.52.0-fix-49325bd0e.mjs` (`rlm`・`multinom` の分離・`geeglm`・`structTS`・`smoothRoc` の直しを含む)、`--before` は公開版の 1.52.0、種は 1500000000 から、記録は `~/fuzz/watch1521f`、`--changed ets,structTS,geeglm`。`rstats-fuzz` は `a178007`。上限を 5 → 8 CPU・6 → 8 GB・並列 8 に緩めた (20 スレッド・15 GB の機械、優先度は低いまま。ユーザーの了承、2026-12-29)。
 - 前の運転 (2026-12-29 12:56〜14:49、約 116 万件): `lib/v1.52.0-fix-9507eb0ba.mjs` (`factanal` を最大まで続ける直しと、`glmnet` の有効集合の方法を含む)、`--before` は公開版の 1.52.0、種は 1300000000 から、記録は `~/fuzz/watch1521e`、`--changed` は前と同じ。`rstats-fuzz` は `a476ea5`。`multinom` は精度のために遅くなったので「遅くなった関数」に載ることがある (想定内)。
 - 前の運転 (2026-12-29 12:31 から 12:56、約 25 万件、未確認は `structTS` の 1 種類だけで判定済み): `lib/v1.52.0-fix-be5966059.mjs` (`multinom` と `factanal` の直し込み)、`--before` は公開版の 1.52.0、種は 1200000000 から、記録は `~/fuzz/watch1521d`、`--changed` に `multinom,factanal` を追加。`rstats-fuzz` は `9387a8d`。`factanal` を最大まで続ける直しは、まだ入っていない。
@@ -123,7 +124,7 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - 1.52.0 の `arima` で、より高い山が MA の単位円の上にあり、標準誤差が NaN になる例がある (`arima#600000016`、(2,0,2))。どのくらい出るかを見てから扱いを決める。
 - 前の運転 `~/fuzz/watch151b` (`dev/w-1.51` の 1ff8dcf58、約 2,137 万件) は、未確認が 20 種類になって止まった。`hclust` の 3 種類のほかは台帳に書いていないので、新しい運転でもまた数えられる。
 - 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
-- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1521g/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1521h/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
 - 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
 - 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
