@@ -386,3 +386,25 @@ describe("glm: a first cauchit fit that ran off does not keep a better one out",
     expect(fit.deviance).toBeCloseTo(least, 5);
   });
 });
+
+describe("ets: one point does not take all the places of the halved grid either", () => {
+  it("AAN, 101 values, a narrow maximum at beta = alpha", () => {
+    // ets#2100001071: ended at -387.5100, alpha and beta at their lower bounds; R 4.6.2, forecast 9.1.0: -387.46366
+    const f = ets([121, 117, 117, 122, 130, 121, 123, 119, 127, 120, 120, 128, 123, 121, 125, 116, 117, 125, 119, 127, 123, 120, 124, 122, 111, 115, 116, 119, 121, 125, 109, 123, 124, 121, 109, 116, 110, 122, 128, 121, 120, 117, 124, 116, 117, 123, 120, 112, 127, 121, 116, 114, 118, 117, 116, 116, 122, 126, 121, 123, 123, 121, 119, 119, 125, 113, 119, 118, 124, 119, 114, 123, 122, 122, 122, 115, 122, 117, 124, 123, 120, 120, 116, 117, 123, 108, 113, 121, 121, 116, 127, 125, 124, 128, 119, 118, 120, 121, 123, 133, 122], { model: "AAN", damped: false });
+    expect(f.loglik).toBeGreaterThan(-387.3593);
+    expect(f.par.alpha).toBeCloseTo(0.003925, 4);
+  });
+});
+
+describe("smoothRoc: a fitted density that falls on one point of the curve", () => {
+  // smoothRoc#2100016450: an area of 0.0009 here and of 0.5 in pROC, where the two normal distributions give 0.24
+  it("one far observation gives a warning", () => {
+    const s = smoothRoc(roc([1, 1, 0, 1, 0], [10000, 1.4, 2.5, 1.2, 1.7]), { method: "fitdistr", density: "normal" });
+    expect(s.warnings).toHaveLength(1);
+    expect(s.warnings[0]).toMatch(/normal density fitted to the controls falls on one of the 512 points/);
+  });
+  it("ordinary values give none", () => {
+    const s = smoothRoc(roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] }), { method: "fitdistr", density: "normal" });
+    expect(s.warnings).toEqual([]);
+  });
+});

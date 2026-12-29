@@ -265,10 +265,11 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
   const order = [...value.keys()].filter((i) => value[i]! < Infinity).sort((p, q) => value[p]! - value[q]!);
   // The first points of a list, up to `count` different ones. Where a range is a single value (beta at the least alpha)
   // points of the grid are one and the same, and took all the places. Of another value they are other tops in the states
+  const same = (u: readonly number[], v: number): string => [...theta(u), v.toPrecision(9)].join();
   const first = (list: readonly number[], count: number, twins: boolean): number[] => {
     const seen = new Set<string>(), out: number[] = [];
     for (const i of list) {
-      const key = [...theta(indices(i).map((q, j) => levels[j]![q]!)), value[i]!.toPrecision(9)].join();
+      const key = same(indices(i).map((q, j) => levels[j]![q]!), value[i]!);
       if (!seen.has(key)) { if (seen.size === count) break; seen.add(key); } else if (!twins) continue;
       out.push(i);
     }
@@ -276,24 +277,33 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
   };
   // where to start: the point, its states, and the box of its neighbours
   interface Start { u: number[]; x: Float64Array; lo: number[]; hi: number[] }
-  const starts: Start[] = first(order.filter(lowest), KEEP, false).map((i) => {
+  const kept = first(order.filter(lowest), KEEP, false);
+  const starts: Start[] = kept.map((i) => {
     const c = indices(i);
     return { u: c.map((q, j) => levels[j]![q]!), x: found[i]!, lo: c.map((q, j) => levels[j]![Math.max(0, q - 1)]!), hi: c.map((q, j) => levels[j]![Math.min(size[j]! - 1, q + 1)]!) };
   });
   // the grid of half the width around its best points: a top narrower than the grid shows there. A point
-  // is c, in half steps; it is a start when no point beside it, diagonals too, is better
+  // is c, in half steps; it is a start when no point beside it, diagonals too, is better. So is a point of the grid
+  // itself that was no start for a better one beside it, where the points between them show a valley
   const level = (j: number, q: number): number => (levels[j]![q >> 1]! + levels[j]![(q + 1) >> 1]!) / 2;
   const half = new Map<string, { c: number[]; v: number; x: Float64Array }>();
   for (const i of order) half.set(indices(i).map((q) => 2 * q).join(), { c: indices(i).map((q) => 2 * q), v: value[i]!, x: found[i]! });
   const beside = (c: readonly number[]): number[][] => c.reduce<number[][]>((all, q, j) => all.flatMap((e) =>
     [q - 1, q, q + 1].filter((p) => p >= 0 && p <= 2 * (size[j]! - 1)).map((p) => [...e, p])), [[]]);
   const added: { c: number[]; v: number; x: Float64Array }[] = [];
-  for (const i of names.length > 0 ? first(order, HALVED, true) : []) for (const c of beside(indices(i).map((q) => 2 * q))) {
+  const halved = names.length > 0 ? first(order, HALVED, true) : [];
+  for (const i of halved) for (const c of beside(indices(i).map((q) => 2 * q))) {
     if (half.has(c.join())) continue;
     const th = theta(c.map((q, j) => level(j, q))), v = allowed(th) ? states(th, [found[i]!], !wide ? 3 : k <= 2 ? 25 : 5, wide && k <= 2) : Infinity;
     const e = { c, v, x: x.slice() }; half.set(c.join(), e); if (v < Infinity) added.push(e);
   }
-  const further = added.filter((e) => beside(e.c).every((c) => !(half.get(c.join())! && half.get(c.join())!.v < e.v))).sort((p, q) => p.v - q.v).slice(0, FURTHER);
+  const again = halved.filter((i) => !kept.includes(i)).map((i) => half.get(indices(i).map((q) => 2 * q).join())!);
+  const tops = [...added, ...again].filter((e) => beside(e.c).every((c) => !(half.get(c.join())! && half.get(c.join())!.v < e.v))).sort((p, q) => p.v - q.v);
+  // the best ones, and as many different ones: at the least alpha points of any beta are one and the same, and took all
+  // the places here too (they differ in the box searched first, so that they stay)
+  const taken = new Set(kept.map((i) => same(indices(i).map((q, j) => levels[j]![q]!), value[i]!)));
+  const others = tops.filter((e) => { const key = same(e.c.map((q, j) => level(j, q)), e.v), other = !taken.has(key); taken.add(key); return other; }).slice(0, FURTHER);
+  const further = [...new Set([...tops.filter((e) => added.includes(e)).slice(0, FURTHER), ...others])];
   for (const { c, x: from } of further) starts.push({ u: c.map((q, j) => level(j, q)), x: from, lo: c.map((q, j) => level(j, Math.max(0, q - 1))), hi: c.map((q, j) => level(j, Math.min(2 * (size[j]! - 1), q + 1))) });
 
   // from the best local minima of the grid
