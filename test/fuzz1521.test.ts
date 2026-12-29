@@ -4,6 +4,7 @@ import { clm, clmSummary } from "../src/models/clm.js";
 import { clmm, clmmSummary } from "../src/models/clmm.js";
 import { factanal } from "../src/descriptive/factanal.js";
 import { geeQIC, geeglm } from "../src/models/gee.js";
+import { glm } from "../src/models/glm.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { multinom } from "../src/models/multinom.js";
 import { polr } from "../src/models/polr.js";
@@ -220,5 +221,14 @@ describe("cauchit link: the highest of several maxima", () => {
   });
   it("a given start is searched from alone, as in R", () => {
     expect(clm("y ~ x", { x, y }, { link: "cauchit", start: [-1.3, 0.56, -0.009] }).logLik).toBeCloseTo(-62.405146, 5);
+  });
+  it("binomial glm comes to it", () => {
+    // R's glm: a deviance of 82.1350714, and from start = c(0, 1) 78.757427308 at (0.22921657, 0.51635649)
+    const u = x.map((_, i) => ((i * 3) % 61) / 10 - 3), b = u.map((v, i) => ((i === 5 ? 0 : v) + (((i * i * 3 + 7 * i) % 53) / 53) * 6 - 3 > 0 ? 1 : 0));
+    u[5] = 300;
+    const f = glm("b ~ u", { u, b }, { family: "binomial", link: "cauchit" });
+    expect(f.deviance).toBeCloseTo(78.757427308, 7);
+    [0.22921657, 0.51635649].forEach((v, i) => expect(f.coefficients[i]).toBeCloseTo(v, 4));
+    expect(glm("b ~ u", { u, b }, { family: "binomial", link: "cauchit", start: [0.2, -0.003] }).deviance).toBeCloseTo(82.135, 2);
   });
 });

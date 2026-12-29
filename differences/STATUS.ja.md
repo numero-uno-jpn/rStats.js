@@ -89,7 +89,7 @@
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 80 | 9 | 24 | 6 | 37 | 1 | 2 | 1 |
-| 一般化線形モデル (`generalized-linear-models`) | 95 | 13 | 30 | 8 | 33 | 7 | 1 | 3 |
+| 一般化線形モデル (`generalized-linear-models`) | 96 | 14 | 30 | 8 | 33 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 156 | 18 | 33 | 6 | 83 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 104 | 14 | 24 | 12 | 48 |  | 3 | 3 |

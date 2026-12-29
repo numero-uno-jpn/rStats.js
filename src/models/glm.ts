@@ -8,6 +8,7 @@
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
 // generated: na-normalize.mjs (import)
+import { rowsKept } from "../internal/deletions.js";
 import { cellNumber, matrixRows } from "../internal/missing.js";
 import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
@@ -775,11 +776,10 @@ export function refit(
     untilCoefficients: control.untilCoefficients,
     qrTol: control.qrTol,
   };
-  const own = new Warnings();
+  let own = new Warnings();
   let fit: IrlsFit;
   try {
     fit = irls(input, own);
-    own.list.forEach((m) => warnings.add(m));
   } catch (e) {
     const from = start === undefined && e instanceof Error && /no valid set of coefficients/.test(e.message)
       ? constantStart(input) : undefined;
@@ -795,10 +795,36 @@ export function refit(
     // sqrt: 78 % of those at the edge), and the answer would depend on the order of the rows (1.49.2, review 7)
     // (a fit whose full steps only ran out of `maxit` is returned with the warning of any other such fit)
     if (fit.halved) throw e;
-    again.list.forEach((m) => warnings.add(m));
+    own = again;
   }
+  if (start === undefined && control.etastart === undefined && fam.name === "cauchit" && /binomial$/.test(fam.family)) {
+    const higher = higherMaximum(input, fit);
+    if (higher !== undefined) ({ fit, warnings: own } = higher);
+  }
+  own.list.forEach((m) => warnings.add(m));
   finalWarnings(fit, fam, warnings, cols.length === 0);
   return { fit, fam, y: prep.y, w: prep.weights, size: prep.size, offset };
+}
+
+/**
+ * The likelihood of the cauchit link can have several maxima, and with a far observation in a covariate the iterations can
+ * end at a lower one: the best of those from the fits to half of the rows ({@link rowsKept}), where it is above `first`
+ */
+function higherMaximum(input: IrlsInput, first: IrlsFit): { fit: IrlsFit; warnings: Warnings } | undefined {
+  const { x, y, w } = input, used = x.map((_, i) => i).filter((i) => w[i]! > 0);
+  let best: { fit: IrlsFit; warnings: Warnings } | undefined;
+  for (const rows of rowsKept(used.map((i) => x[i]!))) {
+    const kept = new Set(rows.map((r) => used[r]!));
+    try {
+      const half = irls({ ...input, w: w.map((v, i) => (kept.has(i) ? v : 0)) }, new Warnings());
+      const start = half.coefficients.map((v) => (Number.isNaN(v) ? 0 : v)), warnings = new Warnings(), fit = irls({ ...input, start, etastart: undefined }, warnings);
+      const least = best?.fit.deviance ?? first.deviance;
+      if (fit.converged && fit.rank === first.rank && fit.deviance < least - 1e-6 * Math.max(1, Math.abs(least))) best = { fit, warnings };
+    } catch {
+      // (no fit from there)
+    }
+  }
+  return best;
 }
 
 /**

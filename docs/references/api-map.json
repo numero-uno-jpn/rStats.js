@@ -5264,6 +5264,11 @@
      "id": "williams1987",
      "role": "algorithm-or-method-source",
      "appliesTo": "Deviance and single-case-deletion diagnostics for generalized linear models"
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "binomial families with link = \"cauchit\": starts of the iterations from fits without half of the rows along each principal component"
     }
    ],
    "evidence": [
