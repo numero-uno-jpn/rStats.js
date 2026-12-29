@@ -9,12 +9,13 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
 - **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
-- **動いているもの**: nucbox の `~/fuzz/watch1521h` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521h/report.md' | bash ops/nucbox.sh`。
-- **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。`watch1521h` は自動で再開済み。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。**nucbox には未反映**。束ねた版は `rstats-fuzz` の `lib/v1.52.0-fix-eb7e0e4ce.mjs`、台帳は `cc55a39`。
+- **動いているもの (2026-12-29 18:30 から)**: nucbox で、直した版 `lib/v1.52.0-fix-eb7e0e4ce.mjs` の `ets` だけを 10 万件 (`fuzz-ets`、種は 1900000000 から、記録は `~/fuzz/ets1521b`、最長 8 時間、20 時ごろに届く見込み)。届くか、終わるか、20 分進まないと、`~/fuzz/ets1521b/then-next.sh` が止めて、同じ版の全関数の運転 `~/fuzz/watch1521i` (`fuzz-watch`、種は 2000000000 から、`--changed ets,structTS,omega`、`--before` は 1.52.0) を新しく始める。結果は `then-next.log`。始まっていなければ、`then-next.sh` の終わりの 2 行を手で行う (ユーザーの了承済み)。`watch1521h` は約 36.5 万件で終え、記録は残した。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/ets1521b/report.md' | bash ops/nucbox.sh`。
+- **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
 - **次の一手**
-  1. `eb7e0e4ce` の版への差し替えをユーザーに聞き、`ets` をもう一度 10 万件流す。`watch1521h` の `omega(3)` の未確認 2 種類 (`omega#1700002059`・`#1700028517`) を調べる。
-  1. `watch1521h` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
+  1. `ets1521b` の報告を読む。台帳で「1.52.1 で直した」とした種類 (`ets(AAN)`・`ets(MAA)` の `fit | value`) は未確認に出ないので、`state.json` の `kinds` で件数と例を見る。
+  1. `watch1521h` の未確認を調べる: `omega(3)` 2 種類 (`omega#1700002059`・`#1700028517`)、`glm(binomial)` の `predict` の標準誤差 (`glm#1700042796p`、ふつうのデータ)、`summary` の p 値と収束の印、`clmm` の `r-nan`、遅くなった `multinom` と `glm#1700046504`。
+  1. `watch1521i` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
   2. `watch1521g` の終わり近くに出た `clmm | fit | r-nan | se` (2 件、`#1600008687p`、R の標準誤差が NaN) は未判定。
   3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
 - **1.52.1 の完成の目安** (Claude が出した案): `ets` が 10 万件に届く。1.52.0 から変えた関数に rStats.js の誤りが残っていない。最後に直した版で丸 1 日流して、直しが必要な種類が新しく出ない。
