@@ -160,6 +160,8 @@ const LEAST_RATIO = 1e-6;
 /** The objective where the variances have no likelihood */
 const NO_LIKELIHOOD = 1e10;
 const RATIOS = [LEAST_RATIO, 1e-4, 1e-2, 1];
+/** The ratios at which a variance near 0 is tried again */
+const RAISED = [1e-5, 1e-4, 1e-3, 1e-2, 0.1];
 
 /**
  * Starts for the np variances: with the prior variance far above them the likelihood gives their common size for given
@@ -274,6 +276,16 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
     const starts = [opt.par.map((v) => Math.max(v, least)), ...ratioStarts(np, (th) => pieces(y, modelOf(type, f, full(th), a0, P0)))];
     const [first] = starts.map((from) => climb(from, 1e-7)).sort((a, b) => a.value - b.value);
     let { th, value } = climb(first!.th.map((v) => Math.max(v, LEAST_RATIO * Math.max(...first!.th))), 1e-12);
+    // near 0 the likelihood is level in a standard deviation, so that no search leaves it: each small variance is tried at
+    // larger ratios to the largest, and the search goes on from the best of them
+    for (let round = 0; round < np; round++) {
+      const large = Math.max(...th), raised = th.flatMap((v, k) => (v < RAISED[0]! * large ? RAISED.map((q) => th.map((w, i) => (i === k ? q * large : w))) : []));
+      const [best] = raised.map((at) => ({ at, f: objective(at) })).sort((p, q) => p.f - q.f);
+      if (best === undefined || !(best.f < value - 1e-9)) break;
+      const next = climb(best.at.map((v) => Math.max(v, LEAST_RATIO * large)), 1e-12);
+      if (!(next.value < value)) break;
+      ({ th, value } = next);
+    }
     // a variance on its way to 0 is 0 where that is as likely
     for (let k = 0; k < np; k++) {
       const without = th.map((v, i) => (i === k ? 0 : v)), at = objective(without);

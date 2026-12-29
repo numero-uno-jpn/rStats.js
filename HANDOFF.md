@@ -89,7 +89,8 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - **ファジングに 7 関数を追加 (2026-12-29)**: `structTS`・`factanal`・`omega`・`rmaMv`・`glmnet`・`clmm`・`smoothRoc` (`rstats-fuzz` の `src/searches.mjs`)。見つかった `structTS` のエラー、`clm`・`clmm` の外れ値での標準誤差、`glmnet` の系列の終わりは直した (手元のコミット)。`smoothRoc` の「not enough points」は以前に決めた仕様で、直さない。`clmm#227` は rStats.js が正しい。原因と規則は `experiments/fuzz-data-again/log.ja.md`。残り: `clmm` の cauchit で標準誤差が NaN になる `clmm#137`。
 - **前の版より極端に遅くなった関数を知らせる** (2026-12-29、ユーザーの依頼): `rstats-fuzz` の `watch --before <前の版の bundle>`。バッチの 5 % で同じ例を両方の版で交互に計算し、平均 2 倍以上か、1 件で 5 倍かつ 50 ms 以上遅い関数を報告に出す (`src/speed.mjs`)。上限には数えない。
 - **今の運転 (2026-12-29 11:18 から)**: `lib/v1.52.0-fix-b0fa798fe.mjs` (7 関数の直し込み)、`--before` は公開版の 1.52.0、種は 800000000 から、記録は `~/fuzz/watch1521b`、`--changed ets,structTS,clm,clmm,glmnet`。`watch1521a` は約 92 万件で終えた (`ets` は約 3,600 件、未確認は `rma` の 4 種類。未仕分け)。
-- **未修正: `clmm` の `cauchit`** (既定の Laplace 近似): モードでの曲率が 0 に近い点で尤度が見かけ上高くなり、そこに止まる (`clmm#2023`・`#137`)。標準誤差の NaN も同じ原因。`nAGQ: 15` では起きない。`experiments/fuzz-data-again/log.ja.md`。試作 (期待情報量に替える、Hartmann・Vanhatalo 2019) では偽の高い点が 12 件から 0 件 (156 件中)。本体に入れるかはユーザーの返事待ち。
+- **`clmm` の `cauchit`: 直した** (2026-12-29、手元のみ、nucbox へは未反映)。偽の山に着いたときだけ期待情報量で当てはめ直して警告する (D1720)。`structTS` も直した: 尤度が平らな所で手前に止まる、傾きの分散が 0 の近くから離れられない。`watch1521b` の `structTS` の違いはこの 2 つと、R のエラー。記録は `experiments/fuzz-data-again/log.ja.md`。
+- **`rstats-fuzz` の規則と台帳**: `watch1521b` の `omega`・`clmm`・`glmnet`・`rmaMv`・`smoothRoc`・`structTS` の分を足した (手元のコミット、nucbox へは未反映)。未仕分けで残るのは `nls(logis)` の R のエラー、`loess`、`influence`、`glmNb` の se、`aovEz` など。
 - **参考文献 (ユーザーの指示、2026-12-29)**: 計算に取り入れてうまくいった論文は `docs/references/references.json` と `api-map.json` に加える。1.52.0 の分の 7 本は追加済み。測定だけに使った論文は載せない。
 - 前の運転 `~/fuzz/watch1511` (公開版 1.51.1、約 685 万件) は差し替えで終えた。未確認は 7 種類 (`wilcoxTest`・`geeglm`・`ets`)、未仕分け。
 - 1.52.0 の `arima` で、より高い山が MA の単位円の上にあり、標準誤差が NaN になる例がある (`arima#600000016`、(2,0,2))。どのくらい出るかを見てから扱いを決める。
