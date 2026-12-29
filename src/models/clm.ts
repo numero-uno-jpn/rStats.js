@@ -27,7 +27,7 @@ import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import { fullDummyMatrix, lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
 import {
-  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
+  CLM_LINKS, CLM_THRESHOLDS, bulkScale, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
   linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, scaleInThresholds, steadyNewton, thresholdsInScale, withScale, thresholdStructure,
   type ClmEvaluation, type ClmLink, type ClmProblem, type ClmThreshold,
   type NewtonResult,
@@ -649,13 +649,15 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
 
   // the fit's coordinates: columns divided by powers of 2, location columns centred when the structure allows
   const shift = commonShift(tJac);
-  const xCentre = xKeep.map((j) => {
+  const bulk = xKeep.map((j) => bulkScale(column(Xraw, j)));
+  const xCentre = xKeep.map((j, k) => {
     if (shift === undefined) return 0;
+    if (forced && bulk[k] !== undefined) return bulk[k]!.centre;
     const c = column(Xraw, j);
     const lo = minOf(c), hi = maxOf(c);
     return lo === hi ? 0 : (lo + hi) / 2;
   });
-  const xExp = xKeep.map((j, k) => scaleExponent(column(Xraw, j).map((v) => v - xCentre[k]!)));
+  const xExp = xKeep.map((j, k) => (forced && shift !== undefined ? bulk[k]?.exp : undefined) ?? scaleExponent(column(Xraw, j).map((v) => v - xCentre[k]!)));
   // (a numeric nominal column far from 0 is centred, its centre going into the thresholds of the intercept)
   const nCentre = nKeep.map((j) => (j === 0 ? 0 : farCentre(column(Nraw, j))));
   const nExp = nKeep.map((j, k) => (j === 0 ? 0 : scaleExponent(column(Nraw, j).map((v) => v - nCentre[k]!))));
@@ -827,9 +829,9 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
   }
   // A scale covariate that is not far from 0 by the rule above (x from 112 to 150) can still leave the thresholds and
   // zeta too collinear, and so can columns above the bound of the basis: a fit that did not converge is made again with
-  // such covariates centred and such columns on a basis, and that fit taken if it converges at least as high. Fits that
+  // such covariates centred, such columns on a basis and those with far observations in the units of their bulk, and that fit taken if it converges at least as high. Fits that
   // converge as they are keep their computations
-  if (code !== 0 && !forced && ((!onBasis && share < 0.1) 
+  if (code !== 0 && !forced && ((!onBasis && share < 0.1) || (shift !== undefined && bulk.some((b) => b !== undefined))
     || sKeep.some((j) => farCentre(column(Sraw, j), 1) !== 0 && farCentre(column(Sraw, j)) === 0))) {
     let again: ClmResult | undefined;
     try {

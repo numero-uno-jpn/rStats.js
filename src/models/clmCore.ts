@@ -446,6 +446,18 @@ export function eigenRange(H: readonly (readonly number[])[]): { min: number; ma
   return { min: minOf(values), max: maxOf(values) };
 }
 
+/**
+ * The centre and the exponent of the scale of the bulk of a column (between its 10% and 90% points), where its range is
+ * more than 16 times that: beside a value typed 10002 for 2, the middle of the range and its half leave the other values
+ * a constant, and the information on the coefficient next to nothing. Else undefined.
+ */
+export function bulkScale(c: readonly number[]): { centre: number; exp: number } | undefined {
+  const s = c.slice().sort((a, b) => a - b), m = s.length - 1;
+  if (m < 1) return undefined;
+  const lo = s[Math.round(0.1 * m)]!, hi = s[Math.round(0.9 * m)]!, half = hi / 2 - lo / 2;
+  return half > 0 && s[m]! / 2 - s[0]! / 2 > 16 * half ? { centre: lo / 2 + hi / 2, exp: Math.round(Math.log2(half)) } : undefined;
+}
+
 export interface NewtonResult {
   psi: number[];
   evaluation: ClmEvaluation;

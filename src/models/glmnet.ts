@@ -616,6 +616,21 @@ const GROUPED_ENFORCED = "Option grouped=FALSE enforced in cv.glmnet, since < 3 
 
 /** glmnet.control's mnlam: the path does not stop before this many lambdas */
 const MIN_PATH_POINTS = 5;
+
+/**
+ * Whether the path ends at its last point: the deviance explained is at devmax, or grew by less than fdev times itself
+ * (gaussian), by less than fdev (binomial and multinomial), or over the last MIN_PATH_POINTS points by less than 10 fdev
+ * times itself (poisson). Found from the dev.ratio of R's paths at several fdev and mnlam: all of 505 end so
+ * (experiments/fuzz-data-again/log.ja.md; the gaussian rule was used for every family before)
+ */
+function pathEnds(devRatio: readonly number[], family: string, fdev: number, devmax: number): boolean {
+  const m = devRatio.length, last = devRatio[m - 1]!;
+  if (m < MIN_PATH_POINTS) return false;
+  if (last >= devmax) return true;
+  if (!(fdev > 0)) return false;
+  if (family === "poisson") return last - devRatio[m - MIN_PATH_POINTS]! < 10 * fdev * last;
+  return last - devRatio[m - 2]! < (family === "gaussian" ? fdev * last : fdev);
+}
 /**
  * How dfmax and pmax end the path, as R's glmnet (experiments/check1351-p3o-glmnetprobe{1,2}.txt): the number of
  * columns ever nonzero passing pmax at the m-th lambda ends the path before it, with R's warning (at the 1st lambda R
@@ -795,15 +810,13 @@ function glmnetScalar(x: readonly (readonly number[])[], y: readonly number[], o
     df.push(active);
     // (the null model where every coefficient is 0: a ratio of rounding, 1e-16, ended the path or did not)
     const currentDevRatio = fit.beta.every((v) => v === 0) ? 0 : nullDev === 0 ? 0 : 1 - deviance(y, fit.eta, w, family) / nullDev;
-    const previousDevRatio = devRatio.length ? devRatio[devRatio.length - 1]! : undefined;
     devRatio.push(currentDevRatio);
     converged.push(fit.converged);
     kktResidual.push(fit.kkt);
-    // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R), from
+    // the path ends when the deviance explained reaches devmax or grows too little (pathEnds), from
     // the 5th lambda on (glmnet.control's mnlam, "minimum number of path points": R's paths, user lambdas included,
     // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
-    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (fdev > 0 && previousDevRatio !== undefined &&
-        currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
+    if (pathEnds(devRatio, family, fdev, devmax)) break;
     if (options.lambda === undefined && devRatio.length >= MIN_PATH_POINTS && active > dfmax) break;
   }
   if (a0.length === 0) throw new RangeError("no lambda values satisfy dfmax and pmax");
@@ -1199,15 +1212,13 @@ function glmnetMultinomial(
     for (let k = 0; k < kCount; k++) dfmat[k]!.push(classDf[k]!);
     const fittedDev = 2 * multinomialObjective(xs, y, w, fit.a0, fit.beta, 0, alpha, penalty, grouped, ridgePenalty);
     const currentDevRatio = nullDev === 0 ? 0 : 1 - fittedDev / nullDev;
-    const previousDevRatio = devRatio.length ? devRatio[devRatio.length - 1]! : undefined;
     devRatio.push(currentDevRatio);
     converged.push(fit.converged);
     kktResidual.push(fit.kkt);
-    // the path ends when the deviance explained reaches devmax or grows by less than fdev times itself (as R), from
+    // the path ends when the deviance explained reaches devmax or grows too little (pathEnds), from
     // the 5th lambda on (glmnet.control's mnlam, "minimum number of path points": R's paths, user lambdas included,
     // have at least 5 points or all of theirs; 1.35.1 P3, fuzz1351-regression-glmnet: rStats.js stopped at 1 to 3)
-    if (devRatio.length >= MIN_PATH_POINTS && (currentDevRatio >= devmax || (fdev > 0 && previousDevRatio !== undefined &&
-        currentDevRatio - previousDevRatio < fdev * currentDevRatio))) break;
+    if (pathEnds(devRatio, "multinomial", fdev, devmax)) break;
     if (options.lambda === undefined && devRatio.length >= MIN_PATH_POINTS && classDf.some(v => v > dfmax)) break;
   }
   if (!devRatio.length) throw new RangeError("no lambda values satisfy dfmax and pmax");

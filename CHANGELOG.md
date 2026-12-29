@@ -12,6 +12,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 ### Fixed
 
 - `ets` (and the functions that use it): on some series, found by fuzzing, the search of 1.52.0 stopped at a lower maximum of the likelihood than 1.51.1. The first step of the refinement could leave a good maximum for a lower one beside it, and a maximum narrower than the grid was missed. The refinement now begins between the neighbouring points of the grid, and the grid is halved around its best points. On 574 new random series no fit is lower than with 1.51.1 or 1.52.0; the fits take about a quarter more time than in 1.52.0 and a tenth of that of 1.51.1.
+- `clm`, `clmm`: a covariate with an observation far from the others (10002 typed for 2) gave standard errors of `NaN`, and in `clmm` could give wrong ones without a warning (0.17 of the right size in one case). The coefficients and the likelihood were right.
+- `glmnet`: the automatic path of the binomial, multinomial and Poisson families went on after R's had ended. It now ends where R's does; the coefficients at each lambda are the same as before.
+- `structTS`: "L-BFGS-B needs finite values of 'fn'" on ordinary series, where the search tried variances of 0.
 
 ## 1.52.0 - 2026-12-29
 

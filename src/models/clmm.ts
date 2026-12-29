@@ -28,7 +28,7 @@ import type { DesignContrast } from "./modelMatrix.js";
 import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import {
-  CLM_LINKS, CLM_THRESHOLDS, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkD2LogDensity, linkLogCdf, linkQuantile,
+  CLM_LINKS, CLM_THRESHOLDS, bulkScale, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkD2LogDensity, linkLogCdf, linkQuantile,
   logCategoryProbability, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold,
 } from "./clmCore.js";
 import { independentColumns, ordinalLrTable, type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
@@ -818,13 +818,17 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const oMiddle = minOf(offsetGiven) / 2 + maxOf(offsetGiven) / 2;
   const oCentre = shift !== undefined && Math.abs(oMiddle) > 8 ? oMiddle : 0;
   const offset = oCentre === 0 ? offsetGiven : offsetGiven.map((v) => v - oCentre);
+  // (a column with an observation far from the others: in the units of the others, as the numerical Hessian's steps are)
+  const bulk = xIdx.map((_, k) => (shift === undefined ? undefined : bulkScale(Xraw.map((r) => r[k]!))));
   const xCentre = xIdx.map((_, k) => {
     if (shift === undefined) return 0;
+    if (bulk[k] !== undefined) return bulk[k]!.centre;
     const c = Xraw.map((r) => r[k]!);
     const lo = minOf(c), hi = maxOf(c);
     return lo === hi ? 0 : (lo + hi) / 2;
   });
   const xExp = xIdx.map((_, k) => {
+    if (bulk[k] !== undefined) return bulk[k]!.exp;
     let mx = 0;
     for (const r of Xraw) mx = Math.max(mx, Math.abs(r[k]! - xCentre[k]!));
     return mx > 0 ? Math.round(Math.log2(mx)) : 0;
@@ -998,6 +1002,15 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
       psi.forEach((v, j) => { if (nearZero(v, j) && Math.abs(v) < 1e-7) psi[j] = 0; });
     }
   }
+  // The steps of the numerical derivatives. The coefficient of a column in the units of its bulk moves its far observation by
+  // many times as much: its step is at most 0.01 of the standard error that clm's information gives it
+  const derivativeSteps = (z: readonly number[], idx: readonly number[], at: readonly number[]): number[] => {
+    const H = bulk.some((b) => b !== undefined) ? clmEvaluate(problem, at.slice(0, a + pX)).hessian : undefined;
+    return z.map((v, k) => {
+      const h = 1e-3 * Math.max(1, Math.abs(v)), j = idx[k]!, d = H === undefined || j < a || j >= a + pX ? 0 : H[j]![j]!;
+      return d > 0 ? Math.min(h, 0.01 / Math.sqrt(d)) : h;
+    });
+  };
   const polish = (from: readonly number[]): number[] => {
     const psi = from.slice();
     // Newton steps (two, and more only while the last was not small: the search can stop with a gradient of 1)
@@ -1009,7 +1022,8 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
       const z0 = idx.map((j) => psi[j]!);
       const subGradient = (z: readonly number[]): number[] | undefined => { const x = psi.slice(); idx.forEach((j, k) => { x[j] = z[k]!; }); const all = analytic(x); return all && idx.map((j) => all[j]!); };
       const g = subGradient(z0) ?? (() => { const h = hStep(z0); return z0.map((_, k) => { const u2 = z0.slice(), d2 = z0.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return (sub(u2) - sub(d2)) / (2 * h[k]!); }); })();
-      const Hn = gradientHessian(subGradient, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 2) ?? numericHessian(sub, z0, z0.map((v) => 1e-3 * Math.max(1, Math.abs(v))), 2);
+      const steps = derivativeSteps(z0, idx, psi);
+      const Hn = gradientHessian(subGradient, z0, steps, 2) ?? numericHessian(sub, z0, steps, 2);
       let stepv: number[];
       try { const inv = chol2inv(chol(Hn)); stepv = inv.map((r) => r.reduce((t, v, j) => t + v * g[j]!, 0)); } catch { break; }
       const f0 = sub(z0);
@@ -1072,13 +1086,15 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
     const ofTau = scalarPath ? [all[a + pX]! * thetaX[0]!] : tauFromTheta(s, all.slice(a + pX), false);
     return [...all.slice(0, a + pX), ...ofTau.filter((_, k) => !tauBound[k])];
   };
-  const stepsR = xR.map((v) => 1e-3 * Math.max(1, Math.abs(v)));
+  const stepsR = derivativeSteps(xR, xR.map((_, j) => j), psi);
   const Hm = gradientHessian(gradientR, xR, stepsR, 3) ?? numericHessian(objR, xR, stepsR, 3);
   const Hw = Hm.map((r) => r.map((v) => ldexp(v, wExp)));
   let code = 0, message = "successful convergence";
   let covInt: number[][];
   try { covInt = chol2inv(chol(Hw)); } catch { covInt = Hw.map((r) => r.map(() => NaN)); code = 1; message = "the Hessian is not positive definite"; }
-  const range = eigenRange(Hw);
+  // (as in clm: the information on a coefficient in the units of its column's bulk can be far above the number of cases)
+  const unit = Hw.map((r, i) => (i >= a && i < a + pX && bulk[i - a] !== undefined && r[i]! > n ? Math.sqrt(n / r[i]!) : 1));
+  const range = eigenRange(unit.some((v) => v < 1) ? Hw.map((r, i) => r.map((v, j) => v * unit[i]! * unit[j]!)) : Hw);
   if (code === 0 && !(range.min > Math.sqrt(Number.EPSILON) * range.max)) { code = 1; message = "the Hessian is numerically singular"; }
   if (code !== 0) warnings.push(`${message}: the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)`);
   if (tauBound.some(Boolean)) warnings.push("a variance parameter is at its bound 0; it is left out of the covariance");

@@ -156,6 +156,9 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
 
 /** The ratios of the variances to the largest one that ratioStarts looks at, and the least of them */
 const LEAST_RATIO = 1e-6;
+
+/** The objective where the variances have no likelihood */
+const NO_LIKELIHOOD = 1e10;
 const RATIOS = [LEAST_RATIO, 1e-4, 1e-2, 1];
 
 /**
@@ -248,20 +251,22 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   };
   const objective = (th: number[]): number => {
     const [S1, S2, N] = pieces(y, modelOf(type, f, full(th), a0, P0));
-    return (0.5 * (S1 + S2)) / N;
+    const v = (0.5 * (S1 + S2)) / N;
+    // (no likelihood where every variance is 0, which the first line search can try: the search turns back from there)
+    return Number.isFinite(v) ? v : NO_LIKELIHOOD;
   };
   const start = init.filter((_, i) => free[i]).map((v) => v / vx);
   const nf = start.length;
   const search = (from: number[]) => unreported(() => optim(from, objective, { method: "L-BFGS-B", lower: new Array<number>(nf).fill(0), upper: new Array<number>(nf).fill(Infinity), ...(options.optimControl !== undefined ? { control: options.optimControl } : {}) }));
   let opt = search(start);
+  if (!(opt.value < NO_LIKELIHOOD)) throw new Error("L-BFGS-B needs finite values of 'fn'");
   // that search stops short where a variance (the slope's above all) is near its steps of 0.001 var(x) / 100, or at a lower
   // maximum: below the largest log-likelihood by more than 0.01 in 7% of random series (experiments/multimodal-survey).
   // So the standard deviations are searched for too, each in units of its start, and a clearly more likely point is taken
   if (options.init === undefined && options.optimControl === undefined && free.every(Boolean)) {
     const climb = (from: readonly number[], reltol: number): { th: number[]; value: number } => {
       const best = unreported(() => optim(from.map(() => 1), (r) => {
-        const v = objective(r.map((q, k) => q * q * from[k]!));
-        return Number.isFinite(v) ? v : 1e300;
+        return objective(r.map((q, k) => q * q * from[k]!));
       }, { method: "BFGS", control: { reltol, ndeps: from.map(() => 1e-5) } }));
       return { th: best.par.map((q, k) => q * q * from[k]!), value: best.value };
     };
