@@ -292,4 +292,35 @@ describe("ets: points of the grid that are one and the same take one place", () 
     const f = ets([9, 4, 4, 3, 9, 3, 4, 2, 8, 3, 4, 2, 7, 5, 4, 3, 9, 4, 6, 4, 9, 4, 4, 2, 7], { frequency: 4, model: "MAA", damped: false });
     expect(f.loglik).toBeGreaterThan(-34.984);
   });
+  it("AAN, damped: two tops along phi, at 0.856 and 0.98", () => {
+    // ets#1900074961, without its origin of 1e6; R -78.6996, the search ended at -78.7311
+    const y = [4, 5, 5, 4, 3, 2, 3, 3, 3, 2, 2, 1, 2, 1, 1, 2, 2, 4, 5, 4, 4, 4, 3, 4, 4, 3, 5, 6, 6, ...new Array<number>(20).fill(7)];
+    expect(ets(y, { model: "AAN", damped: true }).loglik).toBeGreaterThan(-78.6961);
+  });
+  it("AAN, damped: a narrow top at the least alpha, the eighth minimum of the grid", () => {
+    // ets#960001799; R stops at -161.5274, the search ended at -160.7048
+    const y = [27.1, 28, 31.7, 30.7, 30.3, 28.9, 32.7, 29, 28.6, 31.1, 38.1, 37.3, 36.6, 40.5, 38.2, 39.5, 47.3, 43.2, 46.6, 42.1, 41.4, 45, 47, 47.1, 47.6, 50.1, 52, 50.2, 51.2, 50.8, 49.3, 53.2,
+      50.7, 50.3, 54, 55.6, 54.5, 54.7, 53.4, 52, 57.5, 57.1, 57.3, 53.9, 54.8, 60.5, 57.7, 58.7, 56.6, 55.1, 57, 57.7, 57.4, 54.2, 56.3, 56.3];
+    expect(ets(y, { model: "AAN", damped: true }).loglik).toBeGreaterThan(-160.1978);
+  });
+});
+
+describe("omega: a better minimum found is taken where the gain is small in absolute terms", () => {
+  // omega#940003310p, an ordinary series: the residual sum of squares ended at 8.12e-7 (omegaH 0.4582), and a start of the
+  // search had reached 7e-11
+  const covmat = [
+    [1, -0.0119267, -0.055755, 0.601854, -0.186415, 0.0558038],
+    [-0.0119267, 1, 0.387826, 0.205962, 0.486614, 0.267936],
+    [-0.055755, 0.387826, 1, 0.0608165, 0.0310301, 0.352161],
+    [0.601854, 0.205962, 0.0608165, 1, -0.134832, 0.17748],
+    [-0.186415, 0.486614, 0.0310301, -0.134832, 1, -0.157021],
+    [0.0558038, 0.267936, 0.352161, 0.17748, -0.157021, 1],
+  ];
+  it("three factors", () => {
+    const { omegaH, orthog } = omega(null, { covmat, nfactors: 3 });
+    let rss = 0;
+    covmat.forEach((r, i) => r.forEach((v, j) => { if (i !== j) rss += (v - orthog[i]!.reduce((a, l, k) => a + l * orthog[j]![k]!, 0)) ** 2; }));
+    expect(rss).toBeLessThan(1e-9);
+    expect(omegaH).toBeCloseTo(0.449, 3);
+  });
 });

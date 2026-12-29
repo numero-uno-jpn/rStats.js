@@ -18,7 +18,7 @@ const LO = 1e-4, HI = 0.9999, PHI_LO = 0.8, PHI_HI = 0.98;
 /** The grid: alpha; beta and gamma as shares of the range they have at that alpha; phi. */
 const ALPHA = [1e-4, 0.003, 0.015, 0.05, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 0.95, 0.9999], SHARE = [0, 0.02, 0.1, 0.35, 0.7, 1], PHI = [0.8, 0.9, 0.98];
 /** How many local minima of the grid are refined. */
-const KEEP = 6;
+const KEEP = 12;
 /** Around how many of its best points the grid is halved, and how many further local minima found there are refined. */
 const HALVED = 8, FURTHER = 3;
 
@@ -280,13 +280,13 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
     const c = indices(i);
     return { u: c.map((q, j) => levels[j]![q]!), x: found[i]!, lo: c.map((q, j) => levels[j]![Math.max(0, q - 1)]!), hi: c.map((q, j) => levels[j]![Math.min(size[j]! - 1, q + 1)]!) };
   });
-  // the grid of half the width (phi as it is) around its best points: a top narrower than the grid shows there. A point
+  // the grid of half the width around its best points: a top narrower than the grid shows there. A point
   // is c, in half steps; it is a start when no point beside it, diagonals too, is better
   const level = (j: number, q: number): number => (levels[j]![q >> 1]! + levels[j]![(q + 1) >> 1]!) / 2;
   const half = new Map<string, { c: number[]; v: number; x: Float64Array }>();
   for (const i of order) half.set(indices(i).map((q) => 2 * q).join(), { c: indices(i).map((q) => 2 * q), v: value[i]!, x: found[i]! });
   const beside = (c: readonly number[]): number[][] => c.reduce<number[][]>((all, q, j) => all.flatMap((e) =>
-    (names[j] === "phi" ? [q] : [q - 1, q, q + 1]).filter((p) => p >= 0 && p <= 2 * (size[j]! - 1)).map((p) => [...e, p])), [[]]);
+    [q - 1, q, q + 1].filter((p) => p >= 0 && p <= 2 * (size[j]! - 1)).map((p) => [...e, p])), [[]]);
   const added: { c: number[]; v: number; x: Float64Array }[] = [];
   for (const i of names.length > 0 ? first(order, HALVED, true) : []) for (const c of beside(indices(i).map((q) => 2 * q))) {
     if (half.has(c.join())) continue;

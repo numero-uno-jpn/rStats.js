@@ -2062,7 +2062,7 @@
     },
     {
       "file": "src/timeseries/structTS.ts",
-      "line": 291,
+      "line": 510,
       "function": "naKalman",
       "kind": "literal",
       "text": "the observed values are all equal: the missing values are filled with that value",

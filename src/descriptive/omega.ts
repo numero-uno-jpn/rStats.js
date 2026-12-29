@@ -206,12 +206,14 @@ function minres(S0: readonly (readonly number[])[], q: number, warnings: string[
     const starts = s.map((_, i) => s.map((v, j) => (j === i ? lower : 1 - v)));
     // (with many variables from the lowest of them)
     const chosen = p <= MOST_STARTS ? starts : starts.map((from) => ({ from, value: objective(from) })).sort((a, b) => a.value - b.value).slice(0, MOST_STARTS).map(({ from }) => from);
-    const search = (from: number[], factr: number): void => {
+    // `least`: what a search must gain, above its own tolerance (2e-9 of `size` at factr 1e7);
+    // of the last one only a gain of rounding is left out, which would move an answer that is psych's already
+    const search = (from: number[], factr: number, least: number): void => {
       const other = unreported(() => optim(from, objective, { gr: trueGradient, ...bounds, control: { fnscale: size, parscale, factr } }));
-      if (other.value < fit.value - 1e-3 * fit.value - 1e-6 * size) fit = other;
+      if (other.value < fit.value - least) fit = other;
     };
-    for (const from of chosen) search(from, 1e7);
-    search(fit.par, 1e3);
+    for (const from of chosen) search(from, 1e7, 1e-3 * fit.value + 1e-8 * size);
+    search(fit.par, 1e3, 1e-12 * size);
   }
   // psych's fa goes on from the last point without a word when optim does not converge; the loadings, omegas and G6
   // then come from uniquenesses that are not a minimum, so say so (the values are kept, as psych's)
