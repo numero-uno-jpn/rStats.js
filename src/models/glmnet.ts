@@ -440,7 +440,7 @@ function scalarKktResidual(
   family: "gaussian" | "binomial" | "poisson", alpha: number, lambda: number,
   beta: readonly number[], intercept: boolean, penalty: readonly number[],
   lower: readonly number[], upper: readonly number[], ridgePenalty: readonly number[] = penalty,
-  rounding?: { value: number },
+  units?: { sizes: ArrayLike<number>; value: number },
 ): number {
   const n = y.length, p = beta.length, gradient = new Array<number>(p).fill(0);
   let interceptGradient = 0, interceptSize = 0;
@@ -454,9 +454,11 @@ function scalarKktResidual(
       size[j] = size[j]! + Math.abs(residual * x[i]![j]!);
     }
   }
-  // the rounding of the sums of the gradient (n terms of these sizes), below which the conditions cannot be met
-  if (rounding !== undefined) rounding.value = 4 * n * Number.EPSILON * Math.max(intercept ? interceptSize : 0, maxOf(size));
   let maximum = intercept ? Math.abs(interceptGradient) : 0;
+  // units: the largest violation over the size of its column, so free of the units of the columns: half its square is what
+  // moving that coefficient alone would gain. Those within the rounding of their sums (n terms) count as met
+  const within = 4 * n * Number.EPSILON;
+  if (units !== undefined) units.value = maximum > within * interceptSize ? maximum : 0;
   for (let j = 0; j < p; j++) {
     const value = beta[j]!, smooth = gradient[j]! + lambda * (1 - alpha) * ridgePenalty[j]! * value;
     const l1 = lambda * alpha * penalty[j]!;
@@ -473,6 +475,7 @@ function scalarKktResidual(
     else if (value < 0) violation = Math.abs(smooth - l1);
     else violation = Math.max(0, Math.abs(smooth) - l1);
     maximum = Math.max(maximum, violation);
+    if (units !== undefined && violation > within * size[j]!) units.value = Math.max(units.value, violation / units.sizes[j]!);
   }
   return maximum;
 }
@@ -503,6 +506,51 @@ function crossProducts(x: object, columns: readonly Float64Array[], weights: rea
   return cross;
 }
 
+/** The columns centered by the weights, and their means; those of the last weights `kept` are kept with x */
+const CENTERED = new WeakMap<object, { weights: readonly number[]; columns: Float64Array[]; means: Float64Array }>();
+function centered(x: object, given: readonly Float64Array[], weights: readonly number[], kept: readonly number[] | undefined): { columns: Float64Array[]; means: Float64Array } {
+  const known = kept && CENTERED.get(x);
+  if (known && known.weights === kept) return known;
+  const total = sum(weights), means = new Float64Array(given.length);
+  const columns = given.map((c, j) => {
+    let m = 0;
+    for (let i = 0; i < c.length; i++) m += weights[i]! / total * c[i]!;
+    means[j] = m;
+    return c.map((v) => v - m);
+  });
+  if (kept) CENTERED.set(x, { weights: kept, columns, means });
+  return { columns, means };
+}
+
+/**
+ * The step to the solution of the equations A d = slope over the active coefficients, by the Cholesky factor of A scaled to
+ * a diagonal of 1. A column within rounding of the ones before it keeps its coefficient (the step is 0)
+ */
+function activeStep(active: readonly number[], slope: readonly number[], entry: (a: number, b: number) => number): number[] {
+  const m = active.length, unit = active.map((j) => 1 / Math.sqrt(entry(j, j))), L: Float64Array[] = [], z: number[] = [], used: number[] = [];
+  for (let k = 0; k < m; k++) {
+    const row = new Float64Array(used.length + 1);
+    let rest = 1, v = slope[k]! * unit[k]!;
+    for (let a = 0; a < used.length; a++) {
+      let e = entry(active[k]!, active[used[a]!]!) * unit[k]! * unit[used[a]!]!;
+      for (let b = 0; b < a; b++) e -= row[b]! * L[a]![b]!;
+      e /= L[a]![a]!;
+      row[a] = e; rest -= e * e; v -= e * z[a]!;
+    }
+    if (!(rest > 50 * Number.EPSILON * m)) continue;
+    row[used.length] = Math.sqrt(rest);
+    z.push(v / row[used.length]!); L.push(row); used.push(k);
+  }
+  const step = new Array<number>(m).fill(0);
+  for (let a = used.length - 1; a >= 0; a--) {
+    let v = z[a]!;
+    for (let b = a + 1; b < used.length; b++) v -= L[b]![a]! * z[b]!;
+    z[a] = v / L[a]![a]!;
+    step[used[a]!] = z[a]! * unit[used[a]!]!;
+  }
+  return step.every(Number.isFinite) ? step : new Array<number>(m).fill(0);
+}
+
 function fitOne(
   x: readonly (readonly number[])[], y: readonly number[], weights: readonly number[], offset: readonly number[],
   family: "gaussian" | "binomial" | "poisson", alpha: number, lambda: number, start: number[], intercept: boolean,
@@ -513,7 +561,7 @@ function fitOne(
   let a0 = start[0] ?? 0;
   const beta = start.slice(1);
   let eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
-  const columns = Array.from({ length: p }, (_, j) => Float64Array.from(x, (row) => row[j]!));
+  const given = Array.from({ length: p }, (_, j) => Float64Array.from(x, (row) => row[j]!));
   let converged = false, passes = 0;
   const maxSweeps = Math.min(2000, maxit);
   let atRounding = false;
@@ -530,19 +578,30 @@ function fitOne(
       workWeight[i] = weights[i]! * derivative;
       working[i] = (y[i]! - mu) / derivative;
     }
+    // The intercept is taken out: the columns are centered by the working weights, and its step no longer depends on theirs
+    // (a row far out has a weight near 0, and its column was nearly in the direction of the intercept; 1.52.1)
+    const { columns, means } = intercept ? centered(x, given, workWeight, family === "gaussian" ? weights : undefined) : { columns: given, means: undefined };
+    if (means) for (let j = 0; j < p; j++) a0 += means[j]! * beta[j]!;
     // Coordinate descent (Friedman, Hastie and Tibshirani 2010): by the naive updates of section 2.1 the residuals r follow
     // every step, so that a coefficient takes a pass over its column, not over the whole data; with many rows by the
     // covariance updates of section 2.2, where the gradient g follows the steps through the cross-products of the columns,
     // whatever the number of rows. Both start from the data at every reweighting
-    const r = Float64Array.from(working), cross = n > 2 * p && !atRounding ? crossProducts(x, columns, workWeight, family === "gaussian" ? weights : undefined) : undefined;
+    const r = Float64Array.from(working), cross = n > 2 * p && !atRounding ? crossProducts(columns, columns, workWeight, family === "gaussian" ? weights : undefined) : undefined;
     let own: Float64Array, total = 0, g0 = 0;
     const g = new Float64Array(p), dot = (c: Float64Array): number => { let v = 0; for (let i = 0; i < n; i++) v += workWeight[i]! * c[i]! * r[i]!; return v; };
     for (let i = 0; i < n; i++) { total += workWeight[i]!; g0 += workWeight[i]! * r[i]!; }
     if (cross) { own = cross.own; columns.forEach((c, j) => { g[j] = dot(c); }); } else own = Float64Array.from(columns, (c) => { let v = 0; for (let i = 0; i < n; i++) v += workWeight[i]! * c[i]! * c[i]!; return v; });
-    let innerConverged = false;
+    // (a step in the units of the fit: the root mean square of the change it makes in the linear predictor)
+    const sizes = Float64Array.from(own, (v) => Math.sqrt(v / n)), size0 = Math.sqrt(total / n);
+    const move = (j: number, value: number): void => {
+      const step = value - beta[j]!, c = columns[j]!;
+      beta[j] = value;
+      if (cross) { const o = j * p; g0 -= step * cross.sums[j]!; for (let k = 0; k < p; k++) g[k]! -= step * cross.products[o + k]!; } else for (let i = 0; i < n; i++) r[i]! -= step * c[i]!;
+    };
+    let innerConverged = false, change = 0, spent = 0;
     for (let sweep = 0; sweep < maxSweeps && passes < maxit; sweep++) {
       passes++;
-      let change = 0, scale = 0;
+      change = 0;
       if (intercept && total > 0) {
         if (!cross) { g0 = 0; for (let i = 0; i < n; i++) g0 += workWeight[i]! * r[i]!; }
         const step = g0 / total;
@@ -550,25 +609,50 @@ function fitOne(
         if (step !== 0) {
           if (cross) { g0 = 0; for (let j = 0; j < p; j++) g[j]! -= step * cross.sums[j]!; } else for (let i = 0; i < n; i++) r[i]! -= step;
         }
-        change = Math.abs(step);
+        change = Math.abs(step) * size0;
       }
-      scale = Math.abs(a0);
+      let scale = Math.abs(a0) * size0;
       for (let j = 0; j < p; j++) {
-        const c = columns[j]!, old = beta[j]!, curvature = own[j]! / n + lambda * (1 - alpha) * ridgePenalty[j]!;
+        const old = beta[j]!, curvature = own[j]! / n + lambda * (1 - alpha) * ridgePenalty[j]!;
         // (the square of a column can overflow: no product with a coefficient of 0)
-        const gradient = (cross ? g[j]! : dot(c)) + (old === 0 ? 0 : own[j]! * old);
+        const gradient = (cross ? g[j]! : dot(columns[j]!)) + (old === 0 ? 0 : own[j]! * old);
         const value = Math.max(lower[j]!, Math.min(upper[j]!, curvature > 0 ? soft(gradient / n, lambda * alpha * penalty[j]!) / curvature : 0));
-        const step = value - old;
-        if (step !== 0) {
-          beta[j] = value;
-          if (cross) { const o = j * p; g0 -= step * cross.sums[j]!; for (let k = 0; k < p; k++) g[k]! -= step * cross.products[o + k]!; } else for (let i = 0; i < n; i++) r[i]! -= step * c[i]!;
-        }
+        if (value !== old) move(j, value);
         // (NaN goes through both)
-        change = Math.max(change, Math.abs(step));
-        scale = Math.max(scale, Math.abs(value));
+        change = Math.max(change, Math.abs(value - old) * sizes[j]!);
+        scale = Math.max(scale, Math.abs(value) * sizes[j]!);
       }
       if (change <= Math.max(thresh * 0.001, Number.EPSILON * 4 * (1 + scale))) { innerConverged = true; break; }
+      // Once the sweeps have cost as much as it does, the equations of the coefficients that are not 0 are solved at their
+      // signs (the active set step of Jin, Lorenz and Schiffler 2009, section 3), up to the first coefficient that comes to
+      // 0 or to a limit: the penalized objective is quadratic up to there and falls, and with the right set the solution is
+      // exact, however slowly the sweeps converge
+      const active: number[] = [];
+      for (let j = 0; j < p; j++) if (beta[j] !== 0 && beta[j]! > lower[j]! && beta[j]! < upper[j]! && own[j]! > 0) active.push(j);
+      const m = active.length;
+      spent += cross ? m * p : 2 * n * p;
+      if (m > 1 && spent >= m ** 3 / 3 + (cross ? 0 : n * m * m / 2)) {
+        spent = 0;
+        const slope = active.map((j) => (cross ? g[j]! : dot(columns[j]!)) / n - lambda * ((1 - alpha) * ridgePenalty[j]! * beta[j]! + alpha * penalty[j]! * Math.sign(beta[j]!)));
+        const step = activeStep(active, slope, (a, b) => {
+          let v = 0;
+          if (cross) v = cross.products[a * p + b]!;
+          else { const c = columns[a]!, d = columns[b]!; for (let i = 0; i < n; i++) v += workWeight[i]! * c[i]! * d[i]!; }
+          return v / n + (a === b ? lambda * (1 - alpha) * ridgePenalty[a]! : 0);
+        });
+        let t = 1, first = -1;
+        active.forEach((j, k) => {
+          const from = beta[j]!, end = step[k]! < 0 ? (from > 0 ? Math.max(0, lower[j]!) : lower[j]!) : from < 0 ? Math.min(0, upper[j]!) : upper[j]!;
+          const reach = step[k] === 0 ? Infinity : (end - from) / step[k]!;
+          if (reach < t) { t = reach; first = k; }
+        });
+        active.forEach((j, k) => {
+          const from = beta[j]!;
+          if (step[k] !== 0) move(j, k === first ? (step[k]! < 0 ? (from > 0 ? Math.max(0, lower[j]!) : lower[j]!) : from < 0 ? Math.min(0, upper[j]!) : upper[j]!) : from + t * step[k]!);
+        });
+      }
     }
+    if (means) for (let j = 0; j < p; j++) a0 -= means[j]! * beta[j]!;
     const oldEta = eta;
     eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
     // A reweighting that raises the penalized objective is halved back toward the previous point until it does not
@@ -591,21 +675,19 @@ function fitOne(
         eta = y.map((_, i) => a0 + offset[i]! + x[i]!.reduce((v, z, j) => v + z * beta[j]!, 0));
       }
     }
-    let change = Math.abs(a0 - oldA), scale = Math.abs(a0);
-    for (let j = 0; j < p; j++) {
-      change = Math.max(change, Math.abs(beta[j]! - oldB[j]!));
-      scale = Math.max(scale, Math.abs(beta[j]!));
-    }
+    let moved = 0, scale = 0;
+    for (let i = 0; i < n; i++) { moved += workWeight[i]! / n * (eta[i]! - oldEta[i]!) ** 2; scale += workWeight[i]! / n * eta[i]! ** 2; }
+    moved = Math.sqrt(moved); scale = Math.sqrt(scale);
     // (coefficients that are not numbers cannot converge: stop at once rather than run to maxit)
-    if (Number.isNaN(change)) break;
+    if (Number.isNaN(moved)) break;
     // (steps that go on within the rounding of the running gradient: on with the residuals, which follow the data)
     if (!innerConverged && change <= 1e-8 * (1 + scale)) atRounding = true;
-    if (change <= thresh * (1 + scale) && innerConverged) {
-      // (or within the rounding of the gradient's sums: a column near 1e308 standardized left a residual of 7e-10 at
-      // thresh 1e-10, and each lambda ran maxit passes; 1.35.1 P3, p3p, fuzz1351-regression-glmnet case 542)
-      const rounding = { value: 0 };
-      const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty, rounding);
-      if (kkt <= Math.max(thresh * (1 + scale), rounding.value)) { converged = true; break; }
+    // The change and the violation of the optimality conditions, both in the units of the fit (in those of the coefficients
+    // up to 1.52.0: with standardize = FALSE a column near 1e14 could not meet them and each lambda ran maxit passes)
+    if (moved <= thresh * (1 + scale) && innerConverged) {
+      const units = { sizes, value: 0 };
+      scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty, units);
+      if (units.value <= thresh * (1 + scale)) { converged = true; break; }
     }
   }
   const kkt = scalarKktResidual(x, y, weights, eta, family, alpha, lambda, beta, intercept, penalty, lower, upper, ridgePenalty);

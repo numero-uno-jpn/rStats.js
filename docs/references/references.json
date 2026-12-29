@@ -18506,6 +18506,37 @@
     "pt-BR": "Esta revisão explica a teoria e a prática do uso de curvas ROC para avaliar a acurácia de testes diagnósticos. Aborda discriminação, comparação entre testes, atualização de probabilidades de doença por razões de verossimilhança e seleção de limiares de decisão. Não é a fonte original do índice de Youden; oferece contexto para análise ROC e seleção de limiares que pode considerar prevalência e custos no rStats.js.",
     "zh-Hans": "本文综述利用 ROC 曲线评价诊断试验准确性的理论与实践，涵盖判别能力、试验间比较、利用似然比更新疾病概率以及决策阈值的选择。该文并非 Youden 指数的原始出处，而是 rStats.js 中 ROC 分析以及考虑患病率和成本的阈值选择的背景文献。"
    }
+  },
+  "jin_lorenz_schiffler2009": {
+   "type": "article",
+   "authors": [
+    "Jin B",
+    "Lorenz DA",
+    "Schiffler S"
+   ],
+   "year": 2009,
+   "title": "Elastic-net regularization: error estimates and active set methods",
+   "journal": "Inverse Problems",
+   "volume": 25,
+   "issue": 11,
+   "pages": "115022",
+   "doi": "10.1088/0266-5611/25/11/115022",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/0905.0796"
+    }
+   ],
+   "note": {
+    "ja": "elastic net の係数を、0 でない係数の組と符号を決めてその方程式を直接解くことで求める方法を示し、有限回で最小に着くことを証明した論文です。",
+    "en": "Finds the elastic net coefficients by solving the equations of the nonzero ones directly at their signs, and proves that the minimum is reached in finitely many steps.",
+    "de": "Bestimmt die Koeffizienten des Elastic Net, indem die Gleichungen der von null verschiedenen Koeffizienten bei festen Vorzeichen direkt gelöst werden, und beweist, dass das Minimum in endlich vielen Schritten erreicht wird.",
+    "es": "Obtiene los coeficientes de la red elástica resolviendo directamente las ecuaciones de los coeficientes no nulos con sus signos fijados, y demuestra que el mínimo se alcanza en un número finito de pasos.",
+    "fr": "Détermine les coefficients de l’elastic net en résolvant directement les équations des coefficients non nuls à signes fixés, et démontre que le minimum est atteint en un nombre fini d’étapes.",
+    "ko": "0이 아닌 계수의 조합과 부호를 정한 뒤 그 방정식을 직접 풀어 elastic net 계수를 구하는 방법을 제시하고, 유한한 횟수 안에 최솟값에 도달함을 증명한 논문입니다.",
+    "pt-BR": "Obtém os coeficientes da elastic net resolvendo diretamente as equações dos coeficientes não nulos com os sinais fixados, e demonstra que o mínimo é atingido em um número finito de passos.",
+    "zh-Hans": "通过固定非零系数的集合及其符号并直接求解相应方程来得到弹性网系数，并证明在有限步内达到最小值。"
+   }
   }
  }
 }

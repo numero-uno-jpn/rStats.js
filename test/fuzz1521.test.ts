@@ -107,3 +107,20 @@ describe("factanal: to the maximum where the likelihood is level", () => {
     f.uniquenesses.forEach((v, i) => expect(Math.abs(v - uniquenesses[i])).toBeLessThan(5e-4));
   });
 });
+
+describe("glmnet: columns of any units with standardize = FALSE", () => {
+  for (const { case: name, family, alpha, lambda, at, x, y, coef } of fx.glmnetSlow)
+    it(`${name}: converges, to R's coefficients`, () => {
+      const f = glmnet(x, y, { family, alpha, lambda, standardize: false });
+      expect(f.converged.every(Boolean)).toBe(true);
+      // (millions of passes in 1.52.0)
+      expect(f.npasses).toBeLessThan(5000);
+      const spread = x[0].map((_: number, j: number) => {
+        const v = x.map((r: number[]) => r[j]!), m = v.reduce((a: number, b: number) => a + b, 0) / v.length;
+        return Math.sqrt(v.reduce((a: number, b: number) => a + (b - m) ** 2, 0) / v.length);
+      });
+      const unit = family === "gaussian" ? Math.sqrt(f.nullDev / y.length) : 1;
+      at.forEach((k: number, i: number) => (f.beta[k - 1] as number[]).forEach((b, j) =>
+        expect(Math.abs(b - coef[i][j + 1]) * spread[j]! / unit).toBeLessThan(1e-3)));
+    });
+});

@@ -2975,6 +2975,11 @@
      "id": "simon_friedman_hastie_tibshirani2011",
      "role": "algorithm-or-method-source",
      "appliesTo": "family=cox only: lasso / elastic-net Cox partial-likelihood paths"
+    },
+    {
+     "id": "jin_lorenz_schiffler2009",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "family=gaussian/binomial/poisson: the direct solution for the nonzero coefficients"
     }
    ],
    "evidence": [
@@ -5713,6 +5718,11 @@
      "id": "simon_friedman_hastie_tibshirani2011",
      "role": "algorithm-or-method-source",
      "appliesTo": "family=cox only: lasso / elastic-net Cox partial-likelihood paths"
+    },
+    {
+     "id": "jin_lorenz_schiffler2009",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "family=gaussian/binomial/poisson: the direct solution for the nonzero coefficients"
     }
    ],
    "evidence": [
