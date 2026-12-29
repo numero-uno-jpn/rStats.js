@@ -6,6 +6,7 @@ import { factanal } from "../src/descriptive/factanal.js";
 import { geeQIC, geeglm } from "../src/models/gee.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { multinom } from "../src/models/multinom.js";
+import { polr } from "../src/models/polr.js";
 import { roc } from "../src/htest/roc.js";
 import { smoothRoc } from "../src/htest/smoothRoc.js";
 import { rlm, rlmSummary } from "../src/models/rlm.js";
@@ -198,5 +199,26 @@ describe("smoothRoc: a class whose values are all equal", () => {
   it("is an error also where their logarithms differ by rounding", () => {
     for (const density of ["normal", "lognormal"] as const)
       expect(() => smoothRoc(roc([0, 1, 1, 0, 1, 1, 1, 1], [1, 3, 3, 2, 3, 3, 3, 3]), { method: "fitdistr", density })).toThrow("the observations are all equal");
+  });
+});
+
+describe("cauchit link: the highest of several maxima", () => {
+  // 60 rows, one of them far out. R's clm ends at -62.41, and from a start near these estimates at the same ones
+  const x: number[] = [], y: string[] = [], id: string[] = [];
+  for (let i = 0; i < 60; i++) {
+    const v = ((i * 2) % 61) / 10 - 3, z = (i === 5 ? 0 : v) + (((i * i * 3 + 7 * i) % 53) / 53) * 6 - 3;
+    x.push(i === 5 ? 300 : v);
+    y.push(z < -1.5 ? "a" : z < 1.5 ? "b" : "c");
+    id.push(`g${i % 6}`);
+  }
+  it("clm, polr and clmm come to it", () => {
+    const f = clm("y ~ x", { x, y }, { link: "cauchit" });
+    expect(f.logLik).toBeCloseTo(-50.114958, 6);
+    [-2.7995, 1.5444, 1.3085].forEach((v, i) => expect(Math.abs(clmSummary(f).values[i]![0]! / v - 1)).toBeLessThan(1e-3));
+    expect(-polr("y ~ x", { x, y }, { method: "cauchit" }).deviance / 2).toBeCloseTo(-50.114958, 6);
+    expect(clmm("y ~ x + (1 | id)", { x, y, id }, { link: "cauchit" }).logLik).toBeCloseTo(-50.114958, 5);
+  });
+  it("a given start is searched from alone, as in R", () => {
+    expect(clm("y ~ x", { x, y }, { link: "cauchit", start: [-1.3, 0.56, -0.009] }).logLik).toBeCloseTo(-62.405146, 5);
   });
 });

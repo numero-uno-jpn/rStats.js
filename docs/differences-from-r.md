@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (186)
 - [Where R fails and rStats.js returns a value](#r-fails) (417)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (266)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (267)
 - [Deliberate differences](#design-choice) (707)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1237,6 +1237,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1300 | 1.35.1 | survreg's floor on a row's log-likelihood | (`survreg`, `tobit`; 1.35.1): R puts −200 for the log-likelihood of a row whose probability underflows (a weight of 1e8 that makes the start's scale tiny, an outlier, x of extreme units), so its iterations climb a likelihood that is not the model's and stop elsewhere (its reported log-likelihood is not the true one at its own estimates); rStats.js keeps the true likelihood. | Survival analysis |
 | D1552 | 1.47.0 | Rank intervals that depend on the units | (`rqSummary` with `se: "rank"`; 1.47.0): quantreg's rank-inversion intervals change with the units of the data where the response is a large common value plus small differences: on five rows of y ~ x1 + g (one residual degree of freedom), y near 95.367 with differences of 1e-6 and x1 near 1e-5, its interval of x1 at level 0.5 is the estimate alone (0.2585); on the same data shifted by 95.367431640625 and with x1 times 2^17 (both exact) it is [0.2585, 0.4709]. rStats.js's interval is [0.2585, 0.4709] at both scales; on designed data with one residual degree of freedom the two agree at every level. experiments/w147/w3/43-rq-rank-onedf.R. | R: quantreg |
 | D1717 | 1.52.0 | Several minima of the sum of squares of a self-starting model | (`nls`, `getInitial`, 1.52.0): R fits such a model from one start and stops at the minimum beside it, or with an error. Without `start` rStats.js also starts from the low points of a grid of the shape of the curve and returns the smallest sum of squares. On 82 random data sets where one start was not enough, R's fit had a larger sum of squares on 38 and an error on 29; from the estimates of rStats.js R agrees with it on all 82. A rising `SSweibull` keeps the sign of `pwr` of the first fit, also where the other sign has a smaller sum of squares: `Asym` would then be the value at x = 0. | R: pwr |
+| D1721 | 1.52.1 | The highest maximum of the cauchit link | (`clm`, `polr`, `clmm`, 1.52.1): the likelihood of the cauchit link can have several maxima, one for each way of giving up the rows that do not fit. R's `clm` and `polr` search from one start, and with a far observation in a covariate they can end on a lower maximum (60 rows, one of them at x = 300: a log-likelihood of -62.41 for -50.11). rStats.js also searches from the fits without the half of the rows that is lowest, highest or farthest out in each principal component of the covariates (in the way of Peña and Yohai 1999) and keeps the highest. With `start` (or an iteration limit) only the one search is made, as in R. | Mixed models; R: base R |
 
 <a id="r-inaccurate-mixed-models"></a>
 

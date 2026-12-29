@@ -13,6 +13,7 @@ import { chol, chol2inv } from "../linalg/chol.js";
 import { eigen } from "../linalg/eigen.js";
 import { qr, qrCoef, qrResid } from "../linalg/qr.js";
 import { maxOf, minOf } from "../internal/extremes.js";
+import { rowsKept } from "../internal/deletions.js";
 
 /**
  * The link of a cumulative link model: the inverse of the cumulative distribution of the latent variable (logistic,
@@ -524,6 +525,28 @@ export function newtonFit(
     } else small = 0;
   }
   return { psi, evaluation: ev, niter: [iter, halvings], status };
+}
+
+/**
+ * The highest of the maxima that the search comes to from `start` and from the fits to half of the rows of {@link rowsKept},
+ * for the cauchit link, whose likelihood has several: with a far observation in a covariate the search from the probit fit
+ * (R's) ends at a lower one in about 1 of 10 random data sets
+ */
+export function highestFit(problem: ClmProblem, start: readonly number[], first: NewtonResult, ridge: number): NewtonResult {
+  const { N, X, S } = problem, evaluate = (psi: readonly number[]) => clmEvaluate(problem, psi);
+  let best = first;
+  for (const rows of rowsKept(problem.y.map((_, i) => [...N[i]!, ...X[i]!, ...S[i]!]))) {
+    const of = <T>(v: readonly T[]): T[] => rows.map((i) => v[i]!), y = of(problem.y), weights = of(problem.weights);
+    if (new Set(y.filter((_, i) => weights[i]! > 0)).size < problem.J) continue;
+    const half: ClmProblem = { ...problem, y, weights, N: of(N), X: of(X), S: of(S), offset: of(problem.offset), scaleOffset: of(problem.scaleOffset) };
+    try {
+      const { psi } = newtonFit((v) => clmEvaluate(half, v), start, { ridge, maxIter: 30 }), fit = newtonFit(evaluate, psi, { ridge });
+      if (fit.status === 0 && fit.evaluation.value < best.evaluation.value - 1e-9 * Math.max(1, Math.abs(best.evaluation.value))) best = fit;
+    } catch {
+      // (a start without a likelihood)
+    }
+  }
+  return best;
 }
 
 /**

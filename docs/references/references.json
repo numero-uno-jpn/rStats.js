@@ -18609,6 +18609,31 @@
     "pt-BR": "Este artigo mostra que o escore exato de um modelo gaussiano de espaço de estados é obtido com uma única passagem do filtro de Kalman e de um suavizador. O `structTS` do rStats.js o utiliza na busca das variâncias.",
     "zh-Hans": "该论文表明，高斯状态空间模型的精确得分（对数似然的梯度）只需各进行一次卡尔曼滤波和平滑即可求得。rStats.js的`structTS`在搜索方差时使用这一梯度。"
    }
+  },
+  "pena_yohai1999": {
+   "type": "article",
+   "authors": [
+    "Peña D",
+    "Yohai VJ"
+   ],
+   "year": 1999,
+   "title": "A fast procedure for outlier diagnostics in large regression problems",
+   "journal": "Journal of the American Statistical Association",
+   "volume": 94,
+   "issue": 446,
+   "pages": "434-445",
+   "doi": "10.1080/01621459.1999.10474138",
+   "links": [],
+   "note": {
+    "ja": "主成分の方向に沿って観測値の一部を除いた当てはめを出発点にし、外れ値に引きずられない回帰の解を少ない計算で探す方法を示した論文。rStats.jsの`clm`・`polr`・`clmm`は、尤度に複数の山があるcauchitリンクで、共変量の主成分ごとに半数の行を除いた当てはめを開始点にする。",
+    "en": "This paper finds regression fits that outliers do not draw away at little cost, starting from fits without part of the observations along principal components. For the cauchit link, whose likelihood can have several maxima, rStats.js's `clm`, `polr` and `clmm` start from fits without half of the rows along each principal component of the covariates.",
+    "de": "Diese Arbeit findet mit geringem Aufwand Regressionsanpassungen, die nicht von Ausreißern verzerrt werden, ausgehend von Anpassungen ohne einen Teil der Beobachtungen entlang von Hauptkomponenten. Beim Cauchit-Link, dessen Likelihood mehrere Maxima haben kann, starten `clm`, `polr` und `clmm` in rStats.js von Anpassungen ohne die Hälfte der Zeilen entlang jeder Hauptkomponente der Kovariaten.",
+    "es": "Este trabajo obtiene con poco cálculo ajustes de regresión que los valores atípicos no desvían, partiendo de ajustes sin una parte de las observaciones a lo largo de componentes principales. Con el enlace cauchit, cuya verosimilitud puede tener varios máximos, `clm`, `polr` y `clmm` de rStats.js parten de ajustes sin la mitad de las filas según cada componente principal de las covariables.",
+    "fr": "Cet article obtient à faible coût des ajustements de régression que les valeurs aberrantes ne détournent pas, en partant d'ajustements sans une partie des observations le long de composantes principales. Avec le lien cauchit, dont la vraisemblance peut avoir plusieurs maxima, `clm`, `polr` et `clmm` de rStats.js partent d'ajustements sans la moitié des lignes selon chaque composante principale des covariables.",
+    "ko": "주성분 방향을 따라 관측값 일부를 제외한 적합에서 출발하여, 이상값에 끌려가지 않는 회귀 적합을 적은 계산으로 찾는 방법을 제시한 논문이다. rStats.js의 `clm`, `polr`, `clmm`은 우도에 극대점이 여러 개 있을 수 있는 cauchit 연결 함수에서 공변량의 주성분마다 행의 절반을 제외한 적합을 시작점으로 사용한다.",
+    "pt-BR": "Este artigo obtém com pouco cálculo ajustes de regressão que os valores atípicos não desviam, partindo de ajustes sem parte das observações ao longo de componentes principais. Com a ligação cauchit, cuja verossimilhança pode ter vários máximos, `clm`, `polr` e `clmm` do rStats.js partem de ajustes sem metade das linhas ao longo de cada componente principal das covariáveis.",
+    "zh-Hans": "该论文从沿主成分方向剔除部分观测值后的拟合出发，以较少的计算量找到不受离群值牵引的回归拟合。对于似然可能有多个极大值的cauchit连接函数，rStats.js的`clm`、`polr`和`clmm`以沿协变量各主成分剔除一半行后的拟合作为起点。"
+   }
   }
  }
 }

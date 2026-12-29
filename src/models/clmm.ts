@@ -29,7 +29,7 @@ import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import {
   CLM_LINKS, CLM_THRESHOLDS, bulkScale, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkD2LogDensity, linkLogCdf, linkQuantile,
-  logCategoryProbability, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold, linkLogDensity,
+  logCategoryProbability, highestFit, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold, linkLogDensity,
 } from "./clmCore.js";
 import { independentColumns, ordinalLrTable, type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
 import { type NaActionOptions, type NaActionResult, padFields, withNaAction } from "./naAction.js";
@@ -918,9 +918,11 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
     start = ofColumns([...alphaInt, ...betaInt, ...thetaFromTau(s, moved ? mapTau(s, coords, tauGiven, scalarPath, toSearch) : tauGiven, scalarPath)], U);
   }
   // clm's fit (the random effects left out): the default start, and the fit at the boundary where every variance is 0
-  let clmPsi: number[] | undefined;
+  let clmPsi: number[] | undefined, lowerPsi: number[] | undefined;
   try {
-    clmPsi = newtonFit((psi) => clmEvaluate(problem, psi), [...startThresholds(y, weights, J, tJac, link), ...new Array<number>(pX).fill(0)]).psi;
+    const from = [...startThresholds(y, weights, J, tJac, link), ...new Array<number>(pX).fill(0)], fit = newtonFit((psi) => clmEvaluate(problem, psi), from);
+    clmPsi = (link === "cauchit" ? highestFit(problem, from, fit, 1) : fit).psi;
+    if (clmPsi !== fit.psi) lowerPsi = fit.psi;
   } catch (e) {
     if (options.start === undefined) throw e;
   }
@@ -962,6 +964,15 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
     o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "Nelder-Mead", control: { maxit: 20000, reltol: 1e-14 } }));
   }
   let psi = o1.par;
+  // (another maximum of clm's likelihood may be the way to the highest one with the random effects)
+  if (options.start === undefined && lowerPsi !== undefined) {
+    try {
+      const o = unreported(() => optim([...lowerPsi!, ...s.theta], (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 1e4, pgtol: 0, maxit: 1000, parscale } }));
+      if (negLogLik(o.par, false) < negLogLik(psi, false)) psi = o.par;
+    } catch {
+      // (a start where the approximation fails: keep the fit)
+    }
+  }
   // Newton steps on a numerical Hessian, the parameters at a bound held there
   const atBound = (x: readonly number[]): boolean[] => x.map((v, j) => lower[j] === 0 && v <= 1e-8);
   // (the boundary, every variance 0 with the fixed part at clm's optimum, where the likelihood is clm's: taken when
@@ -1049,8 +1060,13 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
       const sub = (z: number[]): number => { const x = psi.slice(); idx.forEach((j, k) => { x[j] = z[k]!; }); return negLogLik(x, false); };
       const z0 = idx.map((j) => psi[j]!);
       const subGradient = (z: readonly number[]): number[] | undefined => { const x = psi.slice(); idx.forEach((j, k) => { x[j] = z[k]!; }); const all = analytic(x); return all && idx.map((j) => all[j]!); };
-      const g = subGradient(z0) ?? (() => { const h = hStep(z0); return z0.map((_, k) => { const u2 = z0.slice(), d2 = z0.slice(); u2[k] = u2[k]! + h[k]!; d2[k] = d2[k]! - h[k]!; return (sub(u2) - sub(d2)) / (2 * h[k]!); }); })();
       const steps = derivativeSteps(z0, idx, psi);
+      // (extrapolated from two steps: beside a far observation the likelihood falls so steeply on one side that the plain
+      // difference was 0 away from the maximum)
+      const g = subGradient(z0) ?? z0.map((_, k) => {
+        const slope = (h: number): number => { const up = z0.slice(), dn = z0.slice(); up[k] = up[k]! + h; dn[k] = dn[k]! - h; return (sub(up) - sub(dn)) / (up[k]! - dn[k]!); };
+        return (4 * slope(steps[k]! / 8) - slope(steps[k]! / 4)) / 3;
+      });
       const Hn = gradientHessian(subGradient, z0, steps, 2) ?? numericHessian(sub, z0, steps, 2);
       let stepv: number[];
       try { const inv = chol2inv(chol(Hn)); stepv = inv.map((r) => r.reduce((t, v, j) => t + v * g[j]!, 0)); } catch { break; }
@@ -1061,8 +1077,8 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
         if (idx.some((j, k) => lower[j] === 0 && cand[k]! < 0)) continue;
         if (sub(cand) <= f0) { idx.forEach((j, k) => { psi[j] = cand[k]!; }); ok = true; break; }
       }
-      const rel = Math.max(0, maxOf(stepv.map((v, k) => Math.abs(v) / Math.max(1, Math.abs(z0[k]!)))));
-      if (!ok || rel < 1e-9 || (it > 0 && rel < 1e-5)) break;
+      // (what the step was to gain, half the squared distance to the maximum in standard errors: the same in every unit)
+      if (!ok || stepv.reduce((t, v, k) => t + v * g[k]!, 0) < 1e-10) break;
     }
     return psi;
   };

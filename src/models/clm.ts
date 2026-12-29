@@ -28,7 +28,7 @@ import { dataRowCount } from "./inputRows.js";
 import { fullDummyMatrix, lmerHypotheses, type FixedEffectsDescription, type HypothesisType } from "./lmerHypotheses.js";
 import {
   CLM_LINKS, CLM_THRESHOLDS, bulkScale, categoryProbabilities, cholSolve, clmEvaluate, clmSizes, commonShift, eigenRange, linkLogCdf,
-  linkLogDensity, linkQuantile, logCategoryProbability, newtonFit, scaleInThresholds, steadyNewton, thresholdsInScale, withScale, thresholdStructure,
+  linkLogDensity, linkQuantile, logCategoryProbability, highestFit, newtonFit, scaleInThresholds, steadyNewton, thresholdsInScale, withScale, thresholdStructure,
   type ClmEvaluation, type ClmLink, type ClmProblem, type ClmThreshold,
   type NewtonResult,
 } from "./clmCore.js";
@@ -760,6 +760,7 @@ function clmFit(formula: string, data: DataFrame, options: ClmOptions = {}, forc
     start = [...pr.psi, ...new Array<number>(sizes.pS).fill(0)];
   }
   let fit = newtonFit(evaluate, start, { maxIter: newtonSteps(options.maxIter), ridge: ldexp(1, -wExp) });
+  if (link === "cauchit" && options.start === undefined && options.maxIter === undefined) fit = highestFit(used, start, fit, ldexp(1, -wExp));
   // With a centred scale covariate the offset enters times exp(-kappa). R's start has kappa = 0, and where the offset is
   // spread far beyond the latent scale the search from there can stop anywhere. If it did, it is started again where the
   // offset has the spread of the latent scale

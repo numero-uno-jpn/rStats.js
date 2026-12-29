@@ -1772,6 +1772,11 @@
      "id": "christensen2019_ordinal",
      "role": "software-lineage",
      "appliesTo": "ordinal 2019.12-10 clm package interface and option semantics: threshold structures, nominal and scale effects, flexible links, profile likelihood, inference and prediction; not the original cumulative-link model theory."
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
     }
    ],
    "evidence": [
@@ -1990,6 +1995,11 @@
      "id": "hartmann_vanhatalo2019",
      "role": "algorithm-or-method-source",
      "appliesTo": "link = \"cauchit\" with the Laplace approximation, where the search ends on a peak that the likelihood does not have: the expected information in place of the observed one"
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
     }
    ],
    "evidence": [
@@ -10950,6 +10960,11 @@
      "id": "agresti2002",
      "role": "algorithm-or-method-source",
      "appliesTo": "proportional-odds / cumulative-link ordinal regression"
+    },
+    {
+     "id": "pena_yohai1999",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
     }
    ],
    "evidence": [
