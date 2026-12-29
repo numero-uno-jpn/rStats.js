@@ -1,0 +1,6 @@
+const [F,L,...ids]=process.argv.slice(2);const {makeCase}=await import(`${F}/src/cases.mjs`);const G=(x)=>.5+Math.atan(x)/Math.PI;
+for(const id of ids){const c=makeCase("clmm",+id),a=c.args,d=c.frames.d;console.log("##",id,d.y.length,"rows",new Set(d.id).size,"ids",c.quirks.join());
+ for(const v of ["v1.52.0-f15ade66e","v1.52.0-fix-49325bd0e","try-clmm-ps"]){const R=await import(`${L}/${v}.mjs`);R.setWarningHandler?.(()=>{});const m=R.clmm(`y ~ ${a.terms.join(" + ")} + (1 | id)`,d,{link:a.link}),s=R.clmmSummary(m),e=s.values.map(r=>r[0]),K=s.rows.length-a.terms.length,th=[-Infinity,...e.slice(0,K),Infinity],b=e.slice(K),sd=m.stDev[0],lev=[...new Set(d.y.filter(x=>x!==null))].sort(),by={};
+  d.y.forEach((y,i)=>{const x=a.terms.map(t=>d[t][i]);if(y===null||d.id[i]===null||x.some(q=>q===null||Number.isNaN(q)))return;(by[d.id[i]]??=[]).push([lev.indexOf(y),x.reduce((t,q,j)=>t+q*b[j],0)])});
+  let ll=0;const M=20001;for(const g of Object.values(by)){let t=0;for(let k=0;k<M;k++){const u=-9+18*k/(M-1);let p=Math.exp(-u*u/2)/Math.sqrt(2*Math.PI);for(const [j,x] of g)p*=Math.max(0,G(th[j+1]-x-sd*u)-G(th[j]-x-sd*u));t+=p}ll+=Math.log(t*18/(M-1))}
+  console.log(" ",v.padEnd(22),"reported",m.logLik.toFixed(4),"exact",ll.toFixed(4),"sd",sd.toFixed(3),"b",b.map(q=>q.toPrecision(4)).join(" "),(m.warnings??[]).join(";").slice(0,60))}}

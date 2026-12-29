@@ -948,9 +948,13 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
   // (L-BFGS-B stops at a point where the approximation is not defined, such as thresholds out of order on nearly
   // separated data: "L-BFGS-B needs finite values of 'fn'". Nelder-Mead, which takes Infinity as a worse value, then
   // goes from the start; the Newton steps below finish both. 1.35.1, experiments/check1351-mclmm-log.md)
+  // (in units of the standard errors that clm's information gives the thresholds and coefficients: with a far observation
+  // the first step of a search in the units of the columns led to where there is no likelihood, and to the slow Nelder-Mead)
+  const information = clmPsi === undefined ? undefined : clmEvaluate(problem, clmPsi).hessian;
+  const parscale = start.map((_, j) => { const d = information?.[j]?.[j] ?? 0; return d > 0 && Number.isFinite(d) ? 1 / Math.sqrt(d) : 1; });
   let o1: { par: number[] };
   try {
-    o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
+    o1 = unreported(() => optim(start, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 1e4, pgtol: 0, maxit: 1000, parscale } }));
   } catch (e) {
     if (!/needs finite values of 'fn'|non-finite value of the gradient/.test(String(e))) throw e;
     uWarm = new Array<number>(q).fill(0);
@@ -976,7 +980,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
     for (const t0 of [0.05, 0.25]) {
       const st = psi.map((v, j) => (nearZero(v, j) ? t0 : v));
       try {
-        const o = unreported(() => optim(st, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 10, pgtol: 0, maxit: 1000 } }));
+        const o = unreported(() => optim(st, (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 1e4, pgtol: 0, maxit: 1000, parscale } }));
         const f = negLogLik(o.par, false);
         if (f < best) { best = f; psi = o.par; }
       } catch {
