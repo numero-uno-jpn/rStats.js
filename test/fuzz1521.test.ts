@@ -5,6 +5,7 @@ import { clmm, clmmSummary } from "../src/models/clmm.js";
 import { factanal } from "../src/descriptive/factanal.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { multinom } from "../src/models/multinom.js";
+import { rlm, rlmSummary } from "../src/models/rlm.js";
 import { structTS } from "../src/timeseries/structTS.js";
 import { experimentR } from "./helpers/experimentFixture.js";
 
@@ -123,4 +124,44 @@ describe("glmnet: columns of any units with standardize = FALSE", () => {
       at.forEach((k: number, i: number) => (f.beta[k - 1] as number[]).forEach((b, j) =>
         expect(Math.abs(b - coef[i][j + 1]) * spread[j]! / unit).toBeLessThan(1e-3)));
     });
+});
+
+describe("rlm: a product of covariates far from 0", () => {
+  const n = 40, z1 = Array.from({ length: n }, (_, i) => ((i * 17) % 41) / 8 - 2.5), z2 = Array.from({ length: n }, (_, i) => ((i * 29) % 43) / 8 - 2.5);
+  const y = z1.map((v, i) => 1 + v - z2[i]! / 2 + (v * z2[i]!) / 4 + (((i * 13) % 11) - 5) / 4 + (i === 7 ? 30 : 0));
+  const se = (m: number, order = y.map((_, i) => i)): number => {
+    const s = rlmSummary(rlm("y ~ x1 * x2", { y: order.map((i) => y[i]!), x1: order.map((i) => z1[i]! + m), x2: order.map((i) => z2[i]! + m) }, { acc: 1e-12, maxit: 200 }));
+    return s.values.at(-1)![1]!;
+  };
+  // the coefficient of the product is the same model's at every origin
+  it("has the standard error of the covariates at the origin", () => {
+    for (const m of [1000, 10000, 100000]) expect(Math.abs(se(m) / se(0) - 1), String(m)).toBeLessThan(1e-5);
+  });
+  it("does not depend on the order of the rows", () => {
+    expect(Math.abs(se(100000, y.map((_, i) => (i * 7) % n)) / se(100000) - 1)).toBeLessThan(1e-5);
+  });
+});
+
+describe("multinom: whether the maximum exists is decided from the data", () => {
+  const n = 60, g = Array.from({ length: n }, (_, i) => "abc"[i % 3]!), x = Array.from({ length: n }, (_, i) => ((i * 23) % 31) / 10);
+  const y = Array.from({ length: n }, (_, i) => "uvw"[(i * i + Math.floor(i / 3)) % 3]!);
+  const says = (data: Record<string, (string | number)[]>, formula: string, options = {}): boolean => {
+    const f = multinom(formula, data, options), told = f.warnings.some((w) => w.includes("separated data"));
+    expect(f.converged).toBe(!told);
+    return told;
+  };
+  it("a category that does not occur in a group: no maximum", () => {
+    expect(says({ y: y.map((v, i) => (g[i] === "b" && v === "w" ? "u" : v)), x, g }, "y ~ x + g")).toBe(true);
+  });
+  it("every category in every group: a maximum", () => {
+    expect(new Set(y.map((v, i) => v + g[i])).size).toBe(9);
+    expect(says({ y, x, g }, "y ~ x + g")).toBe(false);
+  });
+  it("a far outlier, with a fitted probability of 0, is not separation", () => {
+    expect(says({ y, x: x.map((v, i) => (i === 4 ? 1e5 : v)), g }, "y ~ g + x")).toBe(false);
+  });
+  it("a penalty bounds the estimates", () => {
+    expect(says({ y: x.map((v) => (v < 1 ? "u" : v < 2 ? "v" : "w")), x }, "y ~ x")).toBe(true);
+    expect(says({ y: x.map((v) => (v < 1 ? "u" : v < 2 ? "v" : "w")), x }, "y ~ x", { decay: 0.1 })).toBe(false);
+  });
 });

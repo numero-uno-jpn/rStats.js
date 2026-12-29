@@ -9249,6 +9249,16 @@
      "id": "cox_higham1998",
      "role": "algorithm-or-method-source",
      "appliesTo": "the Newton steps and standard errors where the information matrix is nearly singular: Householder QR with sorted rows and column pivoting"
+    },
+    {
+     "id": "albert_anderson1984",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the warning of separated data: whether the maximum of the likelihood exists"
+    },
+    {
+     "id": "lawson_hanson1995",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "nonnegative least squares, by which separation is decided"
     }
    ],
    "evidence": [

@@ -5,6 +5,7 @@
 // The maximum is found by Newton's method on the (penalised) log-likelihood to machine precision; nnet's BFGS stops
 // earlier (about 1e-5 from the maximum by default), so the fixtures compare with R converged tightly.
 // generated: na-normalize.mjs (import)
+import { separated } from "../internal/separation.js";
 import { isName } from "./formulaExpr.js";
 import { naOptions } from "../internal/missing.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -464,16 +465,6 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
     }
   };
   newton(xs, pen);
-  // separated data: the likelihood rises towards a limit as some coefficients grow without bound, and the fitted
-  // probabilities reach 0 or 1 numerically (glm's test); the maximum does not exist
-  const growing = (design: number[][]): boolean => {
-    // (a probability that small can also be that of an outlying row at a maximum that exists. There one more Newton step
-    // is rounding; on separated data every step moves a linear predictor by about 1)
-    const Hi = spdInverse(cur.Hp);
-    if (Hi === null) return true;
-    const step = Hi.map((row) => -row.reduce((acc, v, r) => acc + v * cur.g[r]!, 0));
-    return design.some((row) => Array.from({ length: K - 1 }, (_, k) => row.reduce((acc, v, j) => acc + v * step[k * q + j]!, 0)).some((v) => !(Math.abs(v) < 0.1)));
-  };
   // Columns that are nearly collinear in the rows that carry information (x and x^2 with one far outlier): the Hessian
   // loses the digits of the step and of the variance, and the steps could stop before the maximum. The steps then go on
   // with columns orthogonal in those rows, z = x C, and come from the least-squares problem of which the Hessian is the
@@ -559,7 +550,8 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
     if (refined === undefined) ({ b, cur, converged, iter } = best);
   }
   const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
-  if (refined === undefined && converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON)) && growing(xs)) {
+  // separated data: the likelihood rises towards a limit as some coefficients grow without bound (a penalty bounds them)
+  if (decay === 0 && separated(xs, y, weights, K, fittedScaled)) {
     converged = false;
     warnings.push("fitted probabilities numerically 0 or 1 occurred: the maximum of the likelihood does not exist (separated data)");
   } else if (!converged) warnings.push("the Newton iterations did not converge: the maximum of the likelihood may not exist (separated data)");

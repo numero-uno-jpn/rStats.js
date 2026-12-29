@@ -18537,6 +18537,53 @@
     "pt-BR": "Obtém os coeficientes da elastic net resolvendo diretamente as equações dos coeficientes não nulos com os sinais fixados, e demonstra que o mínimo é atingido em um número finito de passos.",
     "zh-Hans": "通过固定非零系数的集合及其符号并直接求解相应方程来得到弹性网系数，并证明在有限步内达到最小值。"
    }
+  },
+  "albert_anderson1984": {
+   "type": "article",
+   "authors": [
+    "Albert A",
+    "Anderson JA"
+   ],
+   "year": 1984,
+   "title": "On the existence of maximum likelihood estimates in logistic regression models",
+   "journal": "Biometrika",
+   "volume": 71,
+   "issue": 1,
+   "pages": "1-10",
+   "doi": "10.1093/biomet/71.1.1",
+   "links": [],
+   "note": {
+    "ja": "ロジスティック回帰と多項ロジスティック回帰について、最尤推定値が有限の値で存在する条件を示した論文。データが分離 (完全分離または準完全分離) していれば最大は存在せず、重なりがあれば存在して一意に定まる。rStats.jsの`multinom`は、この条件をデータから直接確かめて警告を出す。",
+    "en": "This paper gives the conditions under which the maximum likelihood estimates of logistic and multinomial logistic regression exist at finite values: they do not for data with complete or quasi-complete separation, and they exist and are unique where the data overlap. rStats.js's `multinom` decides this condition from the data for its warning.",
+    "de": "Diese Arbeit gibt die Bedingungen an, unter denen die Maximum-Likelihood-Schätzer der logistischen und der multinomialen logistischen Regression endlich existieren: nicht bei vollständiger oder quasi-vollständiger Separation, dagegen eindeutig bei überlappenden Daten. `multinom` in rStats.js prüft diese Bedingung für seine Warnung direkt an den Daten.",
+    "es": "Este trabajo da las condiciones en que existen con valores finitos los estimadores de máxima verosimilitud de la regresión logística y logística multinomial: no existen con separación completa o cuasicompleta, y existen y son únicos cuando los datos se solapan. `multinom` de rStats.js comprueba esta condición directamente en los datos para su advertencia.",
+    "fr": "Cet article donne les conditions d'existence, à des valeurs finies, des estimateurs du maximum de vraisemblance des régressions logistique et logistique multinomiale : ils n'existent pas en cas de séparation complète ou quasi complète, et existent et sont uniques lorsque les données se recouvrent. La fonction `multinom` de rStats.js vérifie cette condition directement sur les données pour son avertissement.",
+    "ko": "로지스틱 회귀와 다항 로지스틱 회귀의 최대우도 추정값이 유한한 값으로 존재할 조건을 제시한 논문이다. 자료가 완전 분리 또는 준완전 분리되면 최대가 존재하지 않고, 자료가 겹치면 존재하며 유일하다. rStats.js의 `multinom`은 이 조건을 자료에서 직접 확인하여 경고를 낸다.",
+    "pt-BR": "Este artigo apresenta as condições em que as estimativas de máxima verossimilhança da regressão logística e logística multinomial existem com valores finitos: não existem com separação completa ou quase completa, e existem e são únicas quando os dados se sobrepõem. O `multinom` do rStats.js verifica essa condição diretamente nos dados para emitir seu aviso.",
+    "zh-Hans": "该论文给出了逻辑回归和多项逻辑回归的最大似然估计在有限值处存在的条件：数据完全分离或准完全分离时不存在最大值，数据重叠时则存在且唯一。rStats.js的`multinom`直接根据数据判断这一条件并给出警告。"
+   }
+  },
+  "lawson_hanson1995": {
+   "type": "book",
+   "authors": [
+    "Lawson CL",
+    "Hanson RJ"
+   ],
+   "year": 1995,
+   "title": "Solving Least Squares Problems",
+   "publisher": "Society for Industrial and Applied Mathematics",
+   "doi": "10.1137/1.9781611971217",
+   "links": [],
+   "note": {
+    "ja": "最小二乗問題の数値解法をまとめた教科書。第23章に、係数を0以上に制限した最小二乗問題を有効集合法で解くアルゴリズム (NNLS) がある。rStats.jsの`multinom`は、データの分離を判定するときにこの方法を使う。",
+    "en": "A textbook on the numerical solution of least-squares problems. Chapter 23 gives the active set algorithm for least squares with nonnegative coefficients (NNLS), which rStats.js's `multinom` uses to decide whether the data are separated.",
+    "de": "Ein Lehrbuch zur numerischen Lösung von Kleinste-Quadrate-Problemen. Kapitel 23 enthält den Active-Set-Algorithmus für kleinste Quadrate mit nichtnegativen Koeffizienten (NNLS), mit dem `multinom` in rStats.js entscheidet, ob die Daten separiert sind.",
+    "es": "Libro de texto sobre la resolución numérica de problemas de mínimos cuadrados. El capítulo 23 presenta el algoritmo de conjunto activo para mínimos cuadrados con coeficientes no negativos (NNLS), que `multinom` de rStats.js usa para decidir si los datos están separados.",
+    "fr": "Manuel sur la résolution numérique des problèmes de moindres carrés. Le chapitre 23 présente l'algorithme d'ensemble actif pour les moindres carrés à coefficients non négatifs (NNLS), que la fonction `multinom` de rStats.js utilise pour décider si les données sont séparées.",
+    "ko": "최소제곱 문제의 수치 해법을 정리한 교과서이다. 제23장에 계수를 0 이상으로 제한한 최소제곱 문제를 유효 집합법으로 푸는 알고리즘(NNLS)이 있으며, rStats.js의 `multinom`은 자료의 분리 여부를 판정할 때 이 방법을 사용한다.",
+    "pt-BR": "Livro-texto sobre a solução numérica de problemas de mínimos quadrados. O capítulo 23 apresenta o algoritmo de conjunto ativo para mínimos quadrados com coeficientes não negativos (NNLS), que o `multinom` do rStats.js usa para decidir se os dados estão separados.",
+    "zh-Hans": "关于最小二乘问题数值解法的教科书。第23章给出了系数非负的最小二乘问题的有效集算法（NNLS），rStats.js的`multinom`用它来判断数据是否分离。"
+   }
   }
  }
 }

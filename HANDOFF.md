@@ -95,6 +95,7 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - 前の運転 (2026-12-29 11:18 から 12:06): `lib/v1.52.0-fix-b0fa798fe.mjs` (7 関数の直し込み)、`--before` は公開版の 1.52.0、種は 800000000 から、記録は `~/fuzz/watch1521b`、`--changed ets,structTS,clm,clmm,glmnet`。`watch1521a` は約 92 万件で終えた (`ets` は約 3,600 件、未確認は `rma` の 4 種類。未仕分け)。
 - **`clmm` の `cauchit`: 直した** (2026-12-29、手元のみ、nucbox へは反映済み)。偽の山に着いたときだけ期待情報量で当てはめ直して警告する (D1720)。`structTS` も直した: 尤度が平らな所で手前に止まる、傾きの分散が 0 の近くから離れられない。`watch1521b` の `structTS` の違いはこの 2 つと、R のエラー。記録は `experiments/fuzz-data-again/log.ja.md`。
 - **`rstats-fuzz` の規則と台帳**: `watch1521b` の `omega`・`clmm`・`glmnet`・`rmaMv`・`smoothRoc`・`structTS` の分を足した (手元のコミット、nucbox へは反映済み)。未仕分けで残るのは `nls(logis)` の R のエラー、`loess`、`influence`、`glmNb` の se、`aovEz` など。
+- **行の順番で結果が変わる例を調べて直した (2026-12-29、nucbox へは未反映)**: `rlm` の標準誤差 (直交基底)、`multinom` の分離の判定 (Albert・Anderson 1984)。未修正: `geeglm` の標準誤差が、原点から遠い変数の積 (2000 付近) で 0.3〜1 % ずれる (R も 0.7 % ずれる)。記録は `experiments/fuzz-data-again/log.ja.md`。
 - **`watch1521b` の残りの種類を調べた (2026-12-29)**。rStats.js の問題は 2 つ、どちらも 1.51.1 から同じ。**どちらも直した** (nucbox へ反映済み。`multinom` は Cox・Higham 1998 の QR、`factanal` は別の開始点)。台帳と規則も `rstats-fuzz` に書いた (反映済み):
   - `multinom`: 遠い外れ値のある x と x^2 で、最大の手前で「収束」とし、警告もない (`multinom#800000620`: 逸脱度 104.452、R を厳しくすると 103.021)。変数を標準化して比べると、35,246 件中 14 件で逸脱度が 1e-4 以上違う (1 件は 5.6)。
   - `factanal`: 最初の探索が収束しないと、ほかの開始点を試さずエラー (7,203 件中 11 件、うち 5 件は 0.5 から始めれば解ける)。四因子で 1e-6 ほど手前に止まる例もある (`#800002212`)。
