@@ -3827,6 +3827,40 @@
     "zh-Hans": "该论文提出使用最大似然法估计观测连续变量与由潜在连续变量经阈值分类得到的离散变量之间的相关性。方法假设潜在连续变量与观测连续变量服从二元正态分布，并同时估计类别阈值和polyserial相关系数。它是polyserial相关的原始文献。"
    }
   },
+  "cox_higham1998": {
+   "type": "book_chapter",
+   "authors": [
+    "Cox AJ",
+    "Higham NJ"
+   ],
+   "year": 1998,
+   "title": "Stability of Householder QR Factorization for Weighted Least Squares Problems",
+   "containerTitle": "Numerical Analysis 1997: Proceedings of the 17th Dundee Biennial Conference",
+   "editors": [
+    "Griffiths DF",
+    "Higham DJ",
+    "Watson GA"
+   ],
+   "publisher": "Addison Wesley Longman",
+   "series": "Pitman Research Notes in Mathematics 380",
+   "pages": "57-73",
+   "links": [
+    {
+     "label": "Author's copy",
+     "url": "https://nhigham.com/wp-content/uploads/2023/08/cohi98.pdf"
+    }
+   ],
+   "note": {
+    "ja": "行の大きさが大きく異なる最小二乗問題で、行を大きい順に並べ、列の枢軸選択を行うHouseholder QR分解が、行ごとに安定であることを示した論文。rStats.jsの`multinom`は、遠い外れ値などで情報量行列の桁が失われる場合に、この方法でNewton法の各ステップと標準誤差を求める。",
+    "en": "This paper shows that, for least-squares problems whose rows differ widely in size, Householder QR factorization with the rows sorted by decreasing size and with column pivoting is stable row by row. rStats.js's `multinom` computes its Newton steps and standard errors in this way where the information matrix loses digits, as with a far outlier.",
+    "de": "Diese Arbeit zeigt, dass die Householder-QR-Zerlegung mit nach abnehmender Größe sortierten Zeilen und Spaltenpivotisierung für Kleinste-Quadrate-Probleme mit sehr unterschiedlich großen Zeilen zeilenweise stabil ist. `multinom` in rStats.js berechnet so die Newton-Schritte und Standardfehler, wenn die Informationsmatrix Stellen verliert, etwa bei einem fernen Ausreißer.",
+    "es": "Este trabajo muestra que, en problemas de mínimos cuadrados cuyas filas tienen tamaños muy distintos, la factorización QR de Householder con las filas ordenadas de mayor a menor y pivoteo de columnas es estable fila por fila. `multinom` de rStats.js calcula así los pasos de Newton y los errores estándar cuando la matriz de información pierde dígitos, por ejemplo con un valor atípico lejano.",
+    "fr": "Cet article montre que, pour des problèmes de moindres carrés dont les lignes sont d'ampleurs très différentes, la factorisation QR de Householder avec lignes triées par taille décroissante et pivotage des colonnes est stable ligne par ligne. La fonction `multinom` de rStats.js calcule ainsi les pas de Newton et les erreurs types lorsque la matrice d'information perd des chiffres, par exemple avec une valeur aberrante lointaine.",
+    "ko": "행의 크기가 크게 다른 최소제곱 문제에서, 행을 큰 순서로 정렬하고 열 피벗을 사용하는 하우스홀더 QR 분해가 행별로 안정적임을 보인 논문이다. rStats.js의 `multinom`은 멀리 떨어진 이상값 등으로 정보 행렬의 자릿수가 손실될 때 이 방법으로 뉴턴 단계와 표준오차를 계산한다.",
+    "pt-BR": "Este artigo mostra que, em problemas de mínimos quadrados cujas linhas têm tamanhos muito diferentes, a fatoração QR de Householder com as linhas ordenadas da maior para a menor e pivoteamento de colunas é estável linha a linha. A função `multinom` do rStats.js calcula assim os passos de Newton e os erros-padrão quando a matriz de informação perde dígitos, por exemplo com um valor atípico distante.",
+    "zh-Hans": "该论文证明，对于各行大小相差悬殊的最小二乘问题，将行按从大到小排序并采用列主元的 Householder QR 分解具有逐行稳定性。当远离的异常值等使信息矩阵损失有效数字时，rStats.js 的 `multinom` 用这种方法计算牛顿步和标准误。"
+   }
+  },
   "cox_snell1989_book": {
    "type": "book",
    "authors": [

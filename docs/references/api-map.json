@@ -9234,6 +9234,11 @@
      "id": "hoerl_kennard1970",
      "role": "theoretical-background",
      "appliesTo": "L2 coefficient-decay penalty option; ridge penalty principle, not a multinomial-specific derivation"
+    },
+    {
+     "id": "cox_higham1998",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the Newton steps and standard errors where the information matrix is nearly singular: Householder QR with sorted rows and column pivoting"
     }
    ],
    "evidence": [

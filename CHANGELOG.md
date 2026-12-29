@@ -17,6 +17,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `structTS`: "L-BFGS-B needs finite values of 'fn'" on ordinary series, where the search tried variances of 0.
 - `structTS`, `naKalman`: the search goes on to the maximum where the likelihood is nearly level; it could stop up to 0.01 below it, as R's does. A variance that had come near 0 is also tried at larger values, which the search could not reach from there. On 2,897 random series no log-likelihood is lower than that of 1.52.0, whose fit was lower by more than 1e-5 on 156. The variances of such series change in the second or third digit.
 - `clmm` with `link: "cauchit"` and the Laplace approximation: on about 9% of random data sets the fit ended on a peak that the approximation has and the likelihood does not, with a log-likelihood several units too high, estimates that depended on the order of the rows, and at times standard errors of `NaN`. Such a fit is now made with the expected information in the approximation, with a warning. Other fits are the same as before.
+- `multinom`: with a far outlier among the values of `x` in a model with `x` and `x^2` (or `x` times a factor), the fit could stop short of the maximum and report convergence without a warning (a deviance of 104.45 for 103.02). The steps now come from a least-squares problem solved by a QR decomposition that keeps the small rows accurate. Other fits are the same as before.
+- `factanal`: where the search from the default start broke off, the function stopped with "unable to optimize from this starting value". It now tries other starts, unless `control.start` is given. Fits that worked are the same as before.
 
 ## 1.52.0 - 2026-12-29
 

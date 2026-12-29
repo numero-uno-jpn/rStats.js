@@ -234,6 +234,49 @@ function smallestPivot(A: number[][]): number {
   return least;
 }
 
+/**
+ * The least-squares solution of A s = r and the F with (A^T A)^-1 = F F^T; null where the columns are not independent.
+ * Householder QR with the rows from the largest to the smallest and column pivoting: accurate row by row also where the
+ * rows differ by many orders of magnitude (Cox and Higham 1998), where A^T A has lost the small ones
+ */
+function leastSquares(A: readonly (readonly number[])[], r: readonly number[]): { solution: number[]; F: number[][] } | null {
+  const n = A[0]!.length, scale = Array.from({ length: n }, (_, j) => norm2(A.map((row) => row[j]!)));
+  if (scale.some((v) => !(v > 0) || !Number.isFinite(v))) return null;
+  const rows = A.map((row, i) => ({ row: [...row.map((v, j) => v / scale[j]!), r[i]!], size: maxOf(row.map((v, j) => Math.abs(v / scale[j]!))) }))
+    .sort((a, b) => b.size - a.size).map(({ row }) => row);
+  const order = Array.from({ length: n }, (_, j) => j), m = rows.length;
+  if (m < n) return null;
+  for (let k = 0; k < n; k++) {
+    const left = order.map((_, j) => (j < k ? -1 : norm2(rows.slice(k).map((row) => row[j]!)))), at = left.indexOf(maxOf(left)), length = left[at]!;
+    if (!(length > 0) || !Number.isFinite(length)) return null;
+    if (at !== k) { for (const row of rows) [row[k], row[at]] = [row[at]!, row[k]!]; [order[k], order[at]] = [order[at]!, order[k]!]; }
+    const diagonal = rows[k]![k]! > 0 ? -length : length, v = rows.slice(k).map((row) => row[k]! / length);
+    v[0]! -= diagonal / length;
+    const half = Math.abs(v[0]!);
+    for (let j = k + 1; j <= n; j++) {
+      const t = v.reduce((a, e, i) => a + e * rows[k + i]![j]!, 0) / half;
+      if (t !== 0) v.forEach((e, i) => { rows[k + i]![j]! -= t * e; });
+    }
+    rows[k]![k] = diagonal;
+  }
+  const back = (c: readonly number[]): number[] => {
+    const u = new Array<number>(n).fill(0), out = u.slice();
+    for (let i = n - 1; i >= 0; i--) {
+      let t = c[i]!;
+      for (let j = i + 1; j < n; j++) t -= rows[i]![j]! * u[j]!;
+      u[i] = t / rows[i]![i]!;
+      out[order[i]!] = u[i]! / scale[order[i]!]!;
+    }
+    return out;
+  };
+  const solution = back(rows.slice(0, n).map((row) => row[n]!)), columns = order.map((_, c) => back(order.map((__, i) => (i === c ? 1 : 0))));
+  if (!solution.every(Number.isFinite)) return null;
+  return { solution, F: order.map((_, i) => columns.map((c) => c[i]!)) };
+}
+
+/** The most times that the columns are made orthogonal again */
+const MOST_ROUNDS = 8;
+
 /** The upper triangular C for which the columns of x C are orthonormal under the row weights w; null where they are not
  * independent (Gram-Schmidt, twice) */
 function orthogonalising(x: readonly (readonly number[])[], w: readonly number[]): number[][] | null {
@@ -431,47 +474,89 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
     const step = Hi.map((row) => -row.reduce((acc, v, r) => acc + v * cur.g[r]!, 0));
     return design.some((row) => Array.from({ length: K - 1 }, (_, k) => row.reduce((acc, v, j) => acc + v * step[k * q + j]!, 0)).some((v) => !(Math.abs(v) < 0.1)));
   };
-  // Columns that are nearly collinear in the rows that carry information (x and x^2 with one far outlier, whose fitted
-  // probability is 1): the Hessian loses the digits of the step and of the variance, and the steps could stop before the
-  // maximum. The steps then go on with columns orthogonal in those rows, z = x C. Kept only where they reach a maximum
-  let refined: { C: number[][]; V: number[][] } | undefined;
+  // Columns that are nearly collinear in the rows that carry information (x and x^2 with one far outlier): the Hessian
+  // loses the digits of the step and of the variance, and the steps could stop before the maximum. The steps then go on
+  // with columns orthogonal in those rows, z = x C, and come from the least-squares problem of which the Hessian is the
+  // cross-product: the rows sqrt(w p_k) (e_k - p) of the square root of each observation's information, and
+  // sqrt(w) (p_k - y_k) / sqrt(p_k)
+  let refined: number[][] | undefined;
   if (smallestPivot(cur.Hp) < 1e-6) {
     const before = { b, cur, converged, iter };
-    for (let round = 0; round < 3; round++) {
-      const p1 = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
-      const C = orthogonalising(xs, p1.map((r, i) => weights[i]! * r.reduce((a, v) => a + v * (1 - v), 0)));
-      if (C === null) { converged = false; break; }
+    const perCategory = (at: readonly number[]): number[][] => Array.from({ length: K - 1 }, (_, k) => at.slice(k * q, (k + 1) * q));
+    /** The coefficients of the columns x from those of x C, or the rows of a matrix whose columns are such vectors */
+    const times = (C: readonly (readonly number[])[], at: readonly number[]): number[] => at.map((_, r) => C[r % q]!.reduce((a, v, j) => a + v * at[Math.floor(r / q) * q + j]!, 0));
+    let best = before;
+    for (let round = 0; round < MOST_ROUNDS; round++) {
+      const C = orthogonalising(xs, probabilities(xs, perCategory(b)).map((r, i) => weights[i]! * r.reduce((a, v) => a + v * (1 - v), 0)));
+      if (C === null) break;
       const z = xs.map((row) => C.map((_, c) => row.reduce((a, v, j) => a + v * C[j]![c]!, 0)));
-      const penZ = decay === 0 ? pen : C.map((_, a) => C.map((__, c) => {
-        let s = 0;
-        for (let i = 0; i < q; i++) for (let j = 0; j < q; j++) s += C[i]![a]! * pen[i]![j]! * C[j]![c]!;
-        return s;
-      }));
+      const MC = M.map((row) => C.map((_, c) => row.reduce((a, v, j) => a + v * C[j]![c]!, 0)));
+      const penZ = C.map((_, a) => C.map((__, c) => (decay === 0 ? 0 : decay * MC.reduce((sum, row) => sum + row[a]! * row[c]!, 0))));
+      const newtonStep = (withDecay: boolean): ReturnType<typeof leastSquares> => {
+        const A: number[][] = [], r: number[] = [];
+        probabilities(z, perCategory(b)).forEach((prob, i) => {
+          if (weights[i] === 0) return;
+          prob.forEach((pk, k) => {
+            if (!(pk > 0)) return;
+            const root = Math.sqrt(weights[i]! * pk), others = prob.reduce((a, v, l) => (l === k ? a : a + v), 0);
+            A.push(Array.from({ length: Q }, (_, c) => { const l = Math.floor(c / q) + 1; return root * (l === k ? others : -prob[l]!) * z[i]![c % q]!; }));
+            r.push(k === y[i] ? (root * others) / pk : -root);
+          });
+        });
+        if (withDecay && decay > 0) for (let k = 0; k < K - 1; k++) for (const row of MC) {
+          const root = Math.sqrt(2 * decay);
+          A.push(Array.from({ length: Q }, (_, c) => (Math.floor(c / q) === k ? root * row[c % q]! : 0)));
+          r.push(-root * row.reduce((a, m, j) => a + m * b[k * q + j]!, 0));
+        }
+        return leastSquares(A, r);
+      };
       // b = C bz for each category (C is upper triangular)
       const bz = b.slice();
       for (let k = 0; k < K - 1; k++) for (let i = q - 1; i >= 0; i--) {
-        let s = b[k * q + i]!;
-        for (let j = i + 1; j < q; j++) s -= C[i]![j]! * bz[k * q + j]!;
-        bz[k * q + i] = s / C[i]![i]!;
+        let t = b[k * q + i]!;
+        for (let j = i + 1; j < q; j++) t -= C[i]![j]! * bz[k * q + j]!;
+        bz[k * q + i] = t / C[i]![i]!;
       }
-      b = bz; cur = evaluate(z, y, weights, K, b, penZ); converged = false; iter = Math.min(iter, maxit - 1);
-      newton(z, penZ);
-      const V = spdInverse(cur.H), again = smallestPivot(cur.Hp) < 1e-6;
-      const ok = converged && V !== null && !growing(z);
-      b = b.map((_, r) => { const k = Math.floor(r / q), i = r % q; return C[i]!.reduce((a, v, j) => a + v * b[k * q + j]!, 0); });
-      cur = evaluate(xs, y, weights, K, b, pen);
-      converged = ok;
-      if (!ok) { if (again) continue; break; }
-      refined = { C, V };
-      if (!again) break;
+      b = bz; cur = evaluate(z, y, weights, K, b, penZ); converged = false;
+      for (let left = Math.min(maxit, 30), slow = 0; left > 0 && slow < 3; left--) {
+        const step = newtonStep(true)?.solution;
+        if (step === undefined) break;
+        // the rounding of the linear predictors, and what it can do to the objective: with a far outlier more than 1e-12
+        const at = perCategory(b), moved = perCategory(step), prob = probabilities(z, at);
+        const slack = 1e-12 * Math.abs(cur.f) + Math.min(1e-9 * Math.abs(cur.f), 8 * Number.EPSILON * z.reduce((sum, row, i) => sum + weights[i]! * (1 - prob[i]![y[i]!]!) * maxOf(at.map((c) => row.reduce((a, v, j) => a + Math.abs(v * c[j]!), 0))), 0));
+        let t = 1, next = b.map((v, i) => v + step[i]!), nxt = evaluate(z, y, weights, K, next, penZ);
+        while (!(nxt.f <= cur.f + slack) && t > 1e-16) { t /= 2; next = b.map((v, i) => v + t * step[i]!); nxt = evaluate(z, y, weights, K, next, penZ); }
+        if (!(nxt.f <= cur.f + slack)) break;
+        // (the length of the step in standard errors, whatever the scale of the columns)
+        const length = Math.sqrt(Math.abs(step.reduce((a, v, i) => a + v * cur.g[i]!, 0)));
+        b = next; cur = nxt; iter++;
+        // (short steps: the columns are no longer orthogonal in the rows that now carry information)
+        if (t < 1e-3) slow++;
+        if (t === 1 && length < 1e-6) {
+          // (on separated data every step moves a linear predictor by about 1, of the 30 or so it has reached)
+          converged = z.every((row) => moved.every((m, k) => {
+            const by = Math.abs(row.reduce((a, v, j) => a + v * m[j]!, 0));
+            return by < 0.1 || by < 1e-3 * Math.abs(row.reduce((a, v, j) => a + v * at[k]![j]!, 0));
+          }));
+          break;
+        }
+      }
+      const F = converged ? newtonStep(false)?.F : undefined, reached = cur.f;
+      b = times(C, b); cur = evaluate(xs, y, weights, K, b, pen);
+      // (the coefficients of the columns given can be too coarse for a far outlier's linear predictor)
+      if (F !== undefined && Math.abs(cur.f - reached) < 1e-6) {
+        const columns = F[0]!.map((_, c) => times(C, F.map((row) => row[c]!)));
+        refined = F.map((_, r) => columns.map((c) => c[r]!));
+      }
+      if (refined !== undefined) break;
+      // (else the best point on the way there from the last one: the next round starts from it)
+      for (let half = 0; half < 40 && !(cur.f < best.cur.f); half++) { b = b.map((v, i) => (v + best.b[i]!) / 2); cur = evaluate(xs, y, weights, K, b, pen); }
+      if (!(cur.f < best.cur.f - (best.converged ? 1e-6 : 0))) break;
+      best = { b, cur, converged: false, iter };
     }
-    if (!converged || refined === undefined) {
-      // no maximum either way: the point of the higher likelihood is kept. On separated data beside a value of 1e8 the
-      // first steps stopped halfway (deviance 2.77), these go on towards the limit (0)
-      if (before.converged || !(cur.f < before.cur.f)) ({ b, cur, converged, iter } = before);
-      else converged = false;
-      refined = undefined;
-    }
+    // no maximum either way: the point of the highest likelihood is kept. On separated data beside a value of 1e8 the first
+    // steps stopped halfway (deviance 2.77), these go on towards the limit (0)
+    if (refined === undefined) ({ b, cur, converged, iter } = best);
   }
   const fittedScaled = probabilities(xs, Array.from({ length: K - 1 }, (_, k) => b.slice(k * q, (k + 1) * q)));
   if (refined === undefined && converged && fittedScaled.some((r) => r.some((v) => v < 10 * Number.EPSILON)) && growing(xs)) {
@@ -492,26 +577,25 @@ function multinomFit(formula: string, data: DataFrame, options: MultinomOptions 
   const full = (k: number, j: number): number => k * p + j;
   const hessian = Array.from({ length: P }, () => new Array<number>(P).fill(NaN));
   const vcov = Array.from({ length: P }, () => new Array<number>(P).fill(NaN));
-  // (V from the orthogonal columns: M C is formed first, whose cancellation costs no digits of the variance)
-  const Vs = refined?.V ?? spdInverse(cur.H);
-  const Mv = refined === undefined ? M : M.map((row) => row.map((_, c) => row.reduce((a, m, i) => a + m * refined.C[i]![c]!, 0)));
+  // (from the factor F of V = F F^T: M F is formed first, whose cancellation costs no digits of the variance)
+  const Vs = refined === undefined ? spdInverse(cur.H) : null, known = refined !== undefined || Vs !== null;
+  const MF = refined === undefined ? [] : Array.from({ length: Q }, (_, r) => refined![0]!.map((_, c) => M[r % q]!.reduce((a, m, j) => a + m * refined![Math.floor(r / q) * q + j]![c]!, 0)));
   for (let k = 0; k < K - 1; k++) for (let l = 0; l < K - 1; l++) {
     for (let a = 0; a < q; a++) for (let c = 0; c < q; c++) {
-      let h = 0, v = 0;
+      let h = 0, v = refined === undefined ? 0 : MF[k * q + a]!.reduce((t, e, i) => t + e * MF[l * q + c]![i]!, 0);
       for (let u = 0; u < q; u++) for (let w2 = 0; w2 < q; w2++) {
         const hu = cur.H[k * q + u]![l * q + w2]!;
         if (Minv[u]![a] !== 0 && Minv[w2]![c] !== 0) h += Minv[u]![a]! * hu * Minv[w2]![c]!;
-        if (Vs !== null && Mv[a]![u] !== 0 && Mv[c]![w2] !== 0) v += Mv[a]![u]! * Vs[k * q + u]![l * q + w2]! * Mv[c]![w2]!;
+        if (Vs !== null && M[a]![u] !== 0 && M[c]![w2] !== 0) v += M[a]![u]! * Vs[k * q + u]![l * q + w2]! * M[c]![w2]!;
       }
       hessian[full(k, kept[a]!)]![full(l, kept[c]!)] = h;
-      vcov[full(k, kept[a]!)]![full(l, kept[c]!)] = Vs === null ? NaN : v;
+      vcov[full(k, kept[a]!)]![full(l, kept[c]!)] = known ? v : NaN;
     }
   }
   const se = coefficients.map((row, k) => row.map((_, j) => {
     const a = kept.indexOf(j);
-    if (a < 0 || Vs === null) return NaN;
-    const vs = refined === undefined ? Vs[k * q + a]![k * q + a]!
-      : refined.C[a]!.reduce((s, u, i) => s + refined.C[a]!.reduce((t, w, l) => t + u * Vs[k * q + i]![k * q + l]! * w, 0), 0);
+    if (a < 0 || !known) return NaN;
+    const vs = refined === undefined ? Vs![k * q + a]![k * q + a]! : refined[k * q + a]!.reduce((t, e) => t + e * e, 0);
     return j === intercept ? Math.sqrt(vcov[full(k, j)]![full(k, j)]!) : ldexp(Math.sqrt(vs), -exps[j]!);
   }));
   const value = cur.f;

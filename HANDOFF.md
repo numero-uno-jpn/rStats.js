@@ -92,7 +92,7 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - 前の運転 (2026-12-29 11:18 から 12:06): `lib/v1.52.0-fix-b0fa798fe.mjs` (7 関数の直し込み)、`--before` は公開版の 1.52.0、種は 800000000 から、記録は `~/fuzz/watch1521b`、`--changed ets,structTS,clm,clmm,glmnet`。`watch1521a` は約 92 万件で終えた (`ets` は約 3,600 件、未確認は `rma` の 4 種類。未仕分け)。
 - **`clmm` の `cauchit`: 直した** (2026-12-29、手元のみ、nucbox へは反映済み)。偽の山に着いたときだけ期待情報量で当てはめ直して警告する (D1720)。`structTS` も直した: 尤度が平らな所で手前に止まる、傾きの分散が 0 の近くから離れられない。`watch1521b` の `structTS` の違いはこの 2 つと、R のエラー。記録は `experiments/fuzz-data-again/log.ja.md`。
 - **`rstats-fuzz` の規則と台帳**: `watch1521b` の `omega`・`clmm`・`glmnet`・`rmaMv`・`smoothRoc`・`structTS` の分を足した (手元のコミット、nucbox へは反映済み)。未仕分けで残るのは `nls(logis)` の R のエラー、`loess`、`influence`、`glmNb` の se、`aovEz` など。
-- **`watch1521b` の残りの種類を調べた (2026-12-29。直しも台帳もまだ)**。rStats.js の問題は 2 つ、どちらも 1.51.1 から同じ:
+- **`watch1521b` の残りの種類を調べた (2026-12-29)**。rStats.js の問題は 2 つ、どちらも 1.51.1 から同じ。**どちらも直した** (手元のコミット、nucbox へは未反映。`multinom` は Cox・Higham 1998 の QR、`factanal` は別の開始点)。台帳と規則も `rstats-fuzz` に書いた (nucbox へは未反映):
   - `multinom`: 遠い外れ値のある x と x^2 で、最大の手前で「収束」とし、警告もない (`multinom#800000620`: 逸脱度 104.452、R を厳しくすると 103.021)。変数を標準化して比べると、35,246 件中 14 件で逸脱度が 1e-4 以上違う (1 件は 5.6)。
   - `factanal`: 最初の探索が収束しないと、ほかの開始点を試さずエラー (7,203 件中 11 件、うち 5 件は 0.5 から始めれば解ける)。四因子で 1e-6 ほど手前に止まる例もある (`#800002212`)。
   - rStats.js の誤りではないもの: `nls(logis)` (二乗和は格子で見た最小以下)、`lowess` (局所の直線が点を通り、R は丸め誤差から頑健の重みを作る)、`arima` の CSS と欠損 (D1705)、`aovEz` の ges (`#800000451` は手計算で .0345、R の .0667 は被験者と誤差の平方和が等しい例)、`clm` の confint (R の端の尤度は切る値に届かない)、`holtWinters`、`loess` (D1673)、`influence` (1 - hat が 1e-14 で両側とも桁落ち)、`glmNb` の theta の se (theta が無限大へ)、`clmm#920000000`・`#920000024` (R の側)、`structTS#1000001135` (尤度が平ら)。
