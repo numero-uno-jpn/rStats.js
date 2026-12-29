@@ -1,0 +1,31 @@
+--- a/src/models/clmm.ts
++++ b/src/models/clmm.ts
+@@ -322,6 +322,19 @@
+     if (!accepted) break;
+   }
+   let L: number[][];
++  const MODE = (globalThis as unknown as { LAP?: string }).LAP;
++  if (MODE === "expected") {
++    // the expected information of each row in place of the observed one: sum over the categories of (dP/dt)^2 / P
++    const link = (x: number): number => (x === Infinity ? 1 : x === -Infinity ? 0 : 0.5 + Math.atan(x) / Math.PI), dens = (x: number): number => (Number.isFinite(x) ? 1 / (Math.PI * (1 + x * x)) : 0);
++    const H = cur.H.map((r, i) => r.map((_, j) => (i === j ? 1 : 0)));
++    for (let i = 0; i < n; i++) {
++      const row = A[i]!; let t = base[i]!, I = 0;
++      for (let r = 0; r < row.cols.length; r++) t += row.vals[r]! * u[row.cols[r]!]!;
++      for (let k = 0; k < p.J; k++) { const hi = k === p.J - 1 ? Infinity : thetaVec[k]! - t, lo = k === 0 ? -Infinity : thetaVec[k - 1]! - t, P = link(hi) - link(lo); if (P > 1e-300) I += (dens(hi) - dens(lo)) ** 2 / P; }
++      for (let r = 0; r < row.cols.length; r++) for (let q2 = 0; q2 < row.cols.length; q2++) H[row.cols[r]!]![row.cols[q2]!]! += p.weights[i]! * I * row.vals[r]! * row.vals[q2]!;
++    }
++    cur = { ...cur, H };
++  }
+   try { L = chol(cur.H); } catch { return undefined; }
+   let logLik: number;
+   if (Math.abs(nAGQ) <= 1) {
+@@ -872,7 +885,7 @@
+ 
+   /** The gradient of negLogLik by its formula (nAGQ = ±1), or undefined */
+   const analytic = (psi: readonly number[]): number[] | undefined => {
+-    if (Math.abs(nAGQ) > 1) return undefined;
++    if (Math.abs(nAGQ) > 1 || (globalThis as unknown as { LAP?: string }).LAP === "expected") return undefined;
+     const theta = psi.slice(a + pX), limits = thresholdsOf(psi), base = baseOf(psi), A = zLambdaRows(s, theta, n);
+     const ap = approximate(problem, limits, base, A, q, nAGQ, uWarm, true);
+     if (ap === undefined || !Number.isFinite(ap.logLik)) return undefined;
