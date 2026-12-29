@@ -15444,6 +15444,11 @@
      "id": "koopman_shephard1992",
      "role": "algorithm-or-method-source",
      "appliesTo": "the exact derivatives of the log-likelihood by the variances in the search for them"
+    },
+    {
+     "id": "more_sorensen1983_trust_region",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the last search for the variances: Newton steps in a trust region"
     }
    ],
    "evidence": [

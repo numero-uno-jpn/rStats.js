@@ -12,6 +12,7 @@
 // values (R multiplies the first part by n / N, Decisions 11); lengths of `init` and `fixed` and their values are
 // checked; a constant series is a clear error.
 // generated: na-normalize.mjs (import)
+import { minimiseWithRestarts, type MinimiserSettings } from "../models/mixedMinimiser.js";
 import { naNumbers, naOptions } from "../internal/missing.js";
 import { optim, type OptimControl } from "../optim/optim.js";
 import { reported, reportWarnings, unreported } from "../internal/warnings.js";
@@ -162,10 +163,10 @@ function pieces(y: readonly number[], mod: StateSpaceModel, seen?: (t: number, F
  * (Koopman and Shephard 1992): the sum over t of (r^2 - N) / 2, with r and N the smoother's vector and matrix at the
  * element of the disturbance, and of (u^2 - D) / 2 for the observation's
  */
-function score(y: readonly number[], mod: StateSpaceModel): number[] {
+function score(y: readonly number[], mod: StateSpaceModel): { value: [number, number, number]; gradient: number[] } {
   const p = mod.Z.length, seasonal = p > 2, n = y.length;
   const gains = new Float64Array(n * p), Fs = new Float64Array(n), vs = new Float64Array(n);
-  pieces(y, mod, (t, F, v, PZ) => { Fs[t] = F; vs[t] = v; for (let i = 0; i < p; i++) gains[t * p + i] = PZ[i]! / F; });
+  const value = pieces(y, mod, (t, F, v, PZ) => { Fs[t] = F; vs[t] = v; for (let i = 0; i < p; i++) gains[t * p + i] = PZ[i]! / F; });
   const states = p === 1 ? 1 : seasonal ? 3 : 2;
   const out = new Array<number>(states + 1).fill(0);
   let r = new Float64Array(p), N = new Float64Array(p * p);
@@ -206,11 +207,14 @@ function score(y: readonly number[], mod: StateSpaceModel): number[] {
     for (let i = 0; i < p; i++) back(M, next, i * p, 1);
     N = next;
   }
-  return out;
+  return { value, gradient: out };
 }
 
 /** The ratios of the variances to the largest one that ratioStarts looks at, and the least of them */
 const LEAST_RATIO = 1e-6;
+
+/** The tolerances of the last search, whose Hessian comes from differences of the exact score */
+const TOP_SETTINGS: MinimiserSettings = { hessianStep: 1e-4, hessianStepFloor: 1e-4, stepTolerance: 1e-9, stepFloor: 1e-7, gradientTolerance: 1e-8, releaseTolerance: 1e-8 };
 
 /** The objective where the variances have no likelihood */
 const NO_LIKELIHOOD = 1e10;
@@ -325,20 +329,24 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
       const variancesAt = (r: readonly number[]): number[] => r.map((q, k) => q * q * from[k]!);
       const best = unreported(() => optim(from.map(() => 1), (r) => objective(variancesAt(r)), {
         method: "BFGS", control: { reltol, maxit: 500 },
-        gr: (r) => { const s = score(y, modelOf(type, f, full(variancesAt(r)), a0, P0)); return r.map((q, k) => (-2 * q * from[k]! * vx * s[k]!) / obs.length); },
+        gr: (r) => { const s = score(y, modelOf(type, f, full(variancesAt(r)), a0, P0)).gradient; return r.map((q, k) => (-2 * q * from[k]! * vx * s[k]!) / obs.length); },
       }));
       return { th: best.par.map((q, k) => q * q * from[k]!), value: best.value };
     };
-    // to where a search begun again gains nothing: one search ends at its first small step, also on a ridge of the likelihood
+    // to the top by Newton steps in a trust region (the exact score, its differences for the curvature): the likelihood can
+    // be a long narrow ridge, on which BFGS came to its limit of iterations again and again
     const climbToTop = (from: readonly number[]): { th: number[]; value: number } => {
-      const again = (at: readonly number[]) => climb(at.map((v) => Math.max(v, LEAST_RATIO * Math.max(...at))), 1e-12);
-      let best = again(from);
-      for (let round = 0; round < 20; round++) {
-        const next = again(best.th), gain = best.value - next.value;
-        if (gain > 0) best = next;
-        if (!(gain * obs.length > 1e-8)) break;
-      }
-      return best;
+      const unit = from.map((v) => Math.sqrt(Math.max(v, LEAST_RATIO * Math.max(...from))));
+      const evaluate = (q: readonly number[]): { f: number; g: number[] } => {
+        const { value: [S1, S2], gradient } = score(y, modelOf(type, f, full(q.map((v, k) => (v * unit[k]!) ** 2)), a0, P0));
+        return { f: (S1 + S2) / 2, g: q.map((v, k) => -2 * v * unit[k]! ** 2 * vx * gradient[k]!) };
+      };
+      const { theta } = minimiseWithRestarts({
+        evaluate, diagonal: from.map(() => true), columns: from.map((_, k) => [k]), settings: TOP_SETTINGS, rejectNonFinite: false,
+        failure: "structTS: the search did not converge", robust: true, pure: true,
+      }, from.map((v, k) => Math.sqrt(v) / unit[k]!), [], { bestOnFailure: true });
+      const th = theta.map((v, k) => (v * unit[k]!) ** 2);
+      return { th, value: objective(th) };
     };
     const least = LEAST_RATIO * Math.max(...opt.par);
     const starts = [opt.par.map((v) => Math.max(v, least)), ...ratioStarts(np, (th) => pieces(y, modelOf(type, f, full(th), a0, P0)))];
