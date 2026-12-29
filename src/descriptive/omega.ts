@@ -197,15 +197,21 @@ function minres(S0: readonly (readonly number[])[], q: number, warnings: string[
     fit = unreported(() => optim(fit.par, objective, { gr: trueGradient, ...bounds, control: { fnscale: 1, parscale, factr: 1e3 } }));
   }
   // the residual sum of squares can have several minima, the lowest often with a uniqueness at the bound: the search is
-  // repeated with each variable there in turn, as factanal's, and a clearly smaller sum is taken (1.52.0)
-  if (p > 3) {
+  // repeated with each variable there in turn, as factanal's, and a clearly smaller sum is taken (1.52.0). L-BFGS-B's
+  // tolerance is an absolute one for a sum below 1, so that with small correlations (those of the factors above all)
+  // psych's search ends far from the minimum: these are in units of the sum of the squared correlations, and a last one
+  // goes on from the best point
+  const size = Math.min(1, sumOnce(S.flatMap((r, i) => r.slice(0, i).map((v) => v * v))));
+  if ((p > 3 || (p === 3 && q === 1)) && size > 0) {
     const starts = s.map((_, i) => s.map((v, j) => (j === i ? lower : 1 - v)));
     // (with many variables from the lowest of them)
     const chosen = p <= MOST_STARTS ? starts : starts.map((from) => ({ from, value: objective(from) })).sort((a, b) => a.value - b.value).slice(0, MOST_STARTS).map(({ from }) => from);
-    for (const from of chosen) {
-      const other = unreported(() => optim(from, objective, { gr: trueGradient, ...bounds, control: { fnscale: 1, parscale } }));
-      if (other.value < fit.value - 1e-3 * fit.value - 1e-6) fit = other;
-    }
+    const search = (from: number[], factr: number): void => {
+      const other = unreported(() => optim(from, objective, { gr: trueGradient, ...bounds, control: { fnscale: size, parscale, factr } }));
+      if (other.value < fit.value - 1e-3 * fit.value - 1e-6 * size) fit = other;
+    };
+    for (const from of chosen) search(from, 1e7);
+    search(fit.par, 1e3);
   }
   // psych's fa goes on from the last point without a word when optim does not converge; the loadings, omegas and G6
   // then come from uniquenesses that are not a minimum, so say so (the values are kept, as psych's)

@@ -2140,8 +2140,8 @@
       },
       "version": "1.52.0",
       "text": {
-        "en": "- **Several minima of the minres fit** (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the\n  residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its\n  lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45.",
-        "ja": "- **minres の当てはめに谷が複数ある場合** (`omega`、1.52.0): psych は 1 つの開始点から探すので、`factanal` (D1716) と同じく、残差平方和が\n  最小ではない谷で止まることがあります。rStats.js は独自性を 1 つずつ下限に置いた点からも始め、残差平方和が最も小さいものを\n  返します。乱数のデータ 6,173 件のうち 45 件で、開始点 1 つでは最小より 0.001 を超えて大きい所に止まりました。"
+        "en": "- **Several minima of the minres fit** (`omega`, 1.52.0): psych searches from one start and can stop at a minimum of the\n  residual sum of squares that is not the smallest, as `factanal` (D1716). rStats.js also starts with each uniqueness at its\n  lower bound in turn and returns the smallest sum. On 6,173 random data sets one start missed the smallest by more than 0.001 on 45. Since 1.52.1 this\n  also holds for the general factor of three factors, and the tolerance is relative to the size of the correlations: psych's is\n  absolute, and ends the search early where the factors are nearly uncorrelated.",
+        "ja": "- **minres の当てはめに谷が複数ある場合** (`omega`、1.52.0): psych は 1 つの開始点から探すので、`factanal` (D1716) と同じく、残差平方和が\n  最小ではない谷で止まることがあります。rStats.js は独自性を 1 つずつ下限に置いた点からも始め、残差平方和が最も小さいものを\n  返します。乱数のデータ 6,173 件のうち 45 件で、開始点 1 つでは最小より 0.001 を超えて大きい所に止まりました。\n  1.52.1 からは、3 因子の上の一般因子の当てはめも同じで、許容差は相関の大きさに対する比です。psych の許容差は絶対値なので、\n  因子間の相関がほとんどないと、探索が早く止まります。"
       },
       "functions": [
         "factanal",

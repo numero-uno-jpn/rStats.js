@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { clm, clmSummary } from "../src/models/clm.js";
 import { clmm, clmmSummary } from "../src/models/clmm.js";
 import { factanal } from "../src/descriptive/factanal.js";
+import { omega } from "../src/descriptive/omega.js";
 import { geeQIC, geeglm } from "../src/models/gee.js";
 import { glm } from "../src/models/glm.js";
 import { glmnet } from "../src/models/glmnet.js";
@@ -260,4 +261,16 @@ describe("smoothSpline: nearly equal x are one value by bins about the mean", ()
       yin.forEach((v, i) => expect(f.yin[i]).toBeCloseTo(v, 12));
     });
   }
+});
+
+describe("omega: the general factor of nearly uncorrelated factors", () => {
+  it("is fitted to the minimum, not to an absolute tolerance", () => {
+    const between = [[1, -0.106725, -0.000975], [-0.106725, 1, 0.005121], [-0.000975, 0.005121, 1]], l = [0.9, 0.8, 0.7, 0.85, 0.75, 0.65, 0.8, 0.7, 0.6];
+    const covmat = l.map((a, i) => l.map((b, j) => (i === j ? 1 : a * b * between[Math.floor(i / 3)]![Math.floor(j / 3)]!)));
+    const { phi, gloading } = omega(null, { covmat, nfactors: 3 });
+    // one factor reproduces three correlations exactly: g1^2 = r12 r13 / r23 (0.1422; 0.1669 where the search stopped)
+    const [r12, r13, r23] = [phi![0]![1]!, phi![0]![2]!, phi![1]![2]!];
+    expect(Math.abs(gloading[0]!)).toBeCloseTo(Math.sqrt((r12 * r13) / r23), 5);
+    expect(Math.abs(gloading[1]!)).toBeCloseTo(Math.sqrt((r12 * r23) / r13), 5);
+  });
 });
