@@ -13,6 +13,7 @@ import { roc } from "../src/htest/roc.js";
 import { smoothRoc } from "../src/htest/smoothRoc.js";
 import { rlm, rlmSummary } from "../src/models/rlm.js";
 import { smoothSpline } from "../src/smoothing/smoothSpline.js";
+import { ets } from "../src/timeseries/ets.js";
 import { structTS } from "../src/timeseries/structTS.js";
 import { experimentR } from "./helpers/experimentFixture.js";
 
@@ -272,5 +273,23 @@ describe("omega: the general factor of nearly uncorrelated factors", () => {
     const [r12, r13, r23] = [phi![0]![1]!, phi![0]![2]!, phi![1]![2]!];
     expect(Math.abs(gloading[0]!)).toBeCloseTo(Math.sqrt((r12 * r13) / r23), 5);
     expect(Math.abs(gloading[1]!)).toBeCloseTo(Math.sqrt((r12 * r23) / r13), 5);
+  });
+});
+
+describe("ets: points of the grid that are one and the same take one place", () => {
+  // R 4.6.2, forecast 9.1.0: -16.81336732, -64.2114906 and -35.08979363. The search ended at -17.0676, -64.6661 and
+  // -35.4283, all smoothing parameters at their lower bounds (ets#1800069519p, ets#1800094842, ets#1800073006)
+  it("AAN with beta = alpha", () => {
+    const f = ets([7.6, 7.6, 6.3, 7.1, 6.9, 6.1, 7.3, 6.5, 5.8, 5.6, 4.7, 5.4, 3.4, 4.2, 3.9, 2.2, 1.9], { model: "AAN", damped: false });
+    expect(f.loglik).toBeGreaterThan(-16.81336732 - 1e-6);
+    expect(f.par.alpha).toBeCloseTo(0.16147, 3);
+  });
+  it("AAN, damped, with beta at its lower bound", () => {
+    const f = ets([...new Array<number>(10).fill(2), 3, 3, 3, 2, ...new Array<number>(144).fill(3)], { model: "AAN", damped: true });
+    expect(f.loglik).toBeGreaterThan(-64.2114906 - 1e-6);
+  });
+  it("MAA with beta = alpha", () => {
+    const f = ets([9, 4, 4, 3, 9, 3, 4, 2, 8, 3, 4, 2, 7, 5, 4, 3, 9, 4, 6, 4, 9, 4, 4, 2, 7], { frequency: 4, model: "MAA", damped: false });
+    expect(f.loglik).toBeGreaterThan(-34.984);
   });
 });

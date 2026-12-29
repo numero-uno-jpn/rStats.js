@@ -263,9 +263,20 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
     });
   };
   const order = [...value.keys()].filter((i) => value[i]! < Infinity).sort((p, q) => value[p]! - value[q]!);
+  // The first points of a list, up to `count` different ones. Where a range is a single value (beta at the least alpha)
+  // points of the grid are one and the same, and took all the places. Of another value they are other tops in the states
+  const first = (list: readonly number[], count: number, twins: boolean): number[] => {
+    const seen = new Set<string>(), out: number[] = [];
+    for (const i of list) {
+      const key = [...theta(indices(i).map((q, j) => levels[j]![q]!)), value[i]!.toPrecision(9)].join();
+      if (!seen.has(key)) { if (seen.size === count) break; seen.add(key); } else if (!twins) continue;
+      out.push(i);
+    }
+    return out;
+  };
   // where to start: the point, its states, and the box of its neighbours
   interface Start { u: number[]; x: Float64Array; lo: number[]; hi: number[] }
-  const starts: Start[] = order.filter(lowest).slice(0, KEEP).map((i) => {
+  const starts: Start[] = first(order.filter(lowest), KEEP, false).map((i) => {
     const c = indices(i);
     return { u: c.map((q, j) => levels[j]![q]!), x: found[i]!, lo: c.map((q, j) => levels[j]![Math.max(0, q - 1)]!), hi: c.map((q, j) => levels[j]![Math.min(size[j]! - 1, q + 1)]!) };
   });
@@ -277,7 +288,7 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
   const beside = (c: readonly number[]): number[][] => c.reduce<number[][]>((all, q, j) => all.flatMap((e) =>
     (names[j] === "phi" ? [q] : [q - 1, q, q + 1]).filter((p) => p >= 0 && p <= 2 * (size[j]! - 1)).map((p) => [...e, p])), [[]]);
   const added: { c: number[]; v: number; x: Float64Array }[] = [];
-  for (const i of names.length > 0 ? order.slice(0, HALVED) : []) for (const c of beside(indices(i).map((q) => 2 * q))) {
+  for (const i of names.length > 0 ? first(order, HALVED, true) : []) for (const c of beside(indices(i).map((q) => 2 * q))) {
     if (half.has(c.join())) continue;
     const th = theta(c.map((q, j) => level(j, q))), v = allowed(th) ? states(th, [found[i]!], !wide ? 3 : k <= 2 ? 25 : 5, wide && k <= 2) : Infinity;
     const e = { c, v, x: x.slice() }; half.set(c.join(), e); if (v < Infinity) added.push(e);
