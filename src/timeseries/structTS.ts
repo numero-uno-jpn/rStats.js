@@ -186,7 +186,7 @@ function ratioStarts(np: number, filter: (variances: number[]) => [number, numbe
 /**
  * Fits a basic structural model (local level, local linear trend, or with a dummy seasonal) by maximum likelihood.
  * Equivalent to R's `StructTS()`. The variances agree with R's to about 1e-6 relative where R's search
- * reaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 0.01
+ * reaches the maximum; without `init`, `fixed` and `optimControl` a point whose log-likelihood is higher by more than 1e-5
  * is looked for and returned.
  *
  * @example
@@ -262,7 +262,7 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   if (!(opt.value < NO_LIKELIHOOD)) throw new Error("L-BFGS-B needs finite values of 'fn'");
   // that search stops short where a variance (the slope's above all) is near its steps of 0.001 var(x) / 100, or at a lower
   // maximum: below the largest log-likelihood by more than 0.01 in 7% of random series (experiments/multimodal-survey).
-  // So the standard deviations are searched for too, each in units of its start, and a clearly more likely point is taken
+  // So the standard deviations are searched for too, each in units of its start, and a more likely point is taken
   if (options.init === undefined && options.optimControl === undefined && free.every(Boolean)) {
     const climb = (from: readonly number[], reltol: number): { th: number[]; value: number } => {
       const best = unreported(() => optim(from.map(() => 1), (r) => {
@@ -279,7 +279,8 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
       const without = th.map((v, i) => (i === k ? 0 : v)), at = objective(without);
       if (at <= value + 1e-10) { th = without; value = Math.min(at, value); }
     }
-    if ((opt.value - value) * obs.length > 0.01) opt = { ...opt, par: th, value, convergence: 0 };
+    // (from 1e-5 on: the first search, which is R's, stops up to 0.001 below the maximum where the likelihood is level)
+    if ((opt.value - value) * obs.length > 1e-5) opt = { ...opt, par: th, value, convergence: 0 };
   }
   // (the search may leave the bound 0 by its rounding)
   const variances = full(opt.par.map((v) => Math.max(0, v)));

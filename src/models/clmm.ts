@@ -29,7 +29,7 @@ import type { DataFrame } from "./modelFrame.js";
 import { dataRowCount } from "./inputRows.js";
 import {
   CLM_LINKS, CLM_THRESHOLDS, bulkScale, categoryProbabilities, categoryTerms, commonShift, eigenRange, linkD2LogDensity, linkLogCdf, linkQuantile,
-  logCategoryProbability, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold,
+  logCategoryProbability, newtonFit, thresholdStructure, clmEvaluate, type ClmLink, type ClmProblem, type ClmThreshold, linkLogDensity,
 } from "./clmCore.js";
 import { independentColumns, ordinalLrTable, type ClmAnovaResult, type OrdinalLikelihoodFit } from "./clm.js";
 import { type NaActionOptions, type NaActionResult, padFields, withNaAction } from "./naAction.js";
@@ -224,6 +224,8 @@ export function clmmState(fit: object): ClmmState | undefined {
 }
 export type { ClmmState };
 
+const EXPECTED_WARNING = "the Laplace approximation has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): fitted with the expected information in its place; the log-likelihood is not comparable with that of other fits. nAGQ (10, say) avoids the approximation for one random intercept or slope";
+
 /** The Laplace or quadrature approximation of the log-likelihood for given parameters */
 interface Approximation {
   logLik: number;
@@ -241,13 +243,32 @@ function rowTerms(p: ClmProblem, theta: readonly number[], base: number, t: numb
   return categoryTerms(u, l, p.link);
 }
 
+/** AᵀWA + I at u with the expected information of the rows, sum over the categories of (dP/dt)² / P, for W: never negative */
+function expectedInformation(p: ClmProblem, thetaVec: readonly number[], base: readonly number[], A: ClmmState["A"], u: readonly number[]): number[][] {
+  const H: number[][] = u.map((_, i) => u.map((_, j) => (i === j ? 1 : 0)));
+  const density = (x: number): number => (Number.isFinite(x) ? Math.exp(linkLogDensity(x, p.link)) : 0);
+  A.forEach(({ cols, vals }, i) => {
+    const w = p.weights[i]!;
+    if (w === 0) return;
+    const t = cols.reduce((v, c, r) => v + vals[r]! * u[c]!, base[i]!), limits = [-Infinity, ...thetaVec.map((v) => v - t), Infinity];
+    let W = 0;
+    for (let k = 0; k < p.J; k++) {
+      const l = limits[k]!, up = limits[k + 1]!, d = density(up) - density(l);
+      if (d !== 0) W += d * Math.exp(Math.log(Math.abs(d)) - logCategoryProbability(up, l, p.link)) * Math.sign(d);
+    }
+    cols.forEach((c, r) => cols.forEach((c2, r2) => { H[c]![c2] = H[c]![c2]! + w * W * vals[r]! * vals[r2]!; }));
+  });
+  return H;
+}
+
 /**
  * The approximation at (thresholds θ, location base, A = ZΛ): the conditional modes û by Newton's method on
- * h(u) = Σ w log P_i − ½ uᵀu, then Laplace (h(û) − ½ log det(AᵀWA + I)) or, for one scalar term, Gauss-Hermite
+ * h(u) = Σ w log P_i − ½ uᵀu, then Laplace (h(û) − ½ log det(AᵀWA + I)) or, for one scalar term, Gauss-Hermite.
+ * `expected`: Laplace with the expected information in the determinant
  */
 function approximate(
   p: ClmProblem, thetaVec: readonly number[], base: readonly number[], A: ClmmState["A"], q: number, nAGQ: number,
-  uStart: readonly number[], wantInverse = false,
+  uStart: readonly number[], wantInverse = false, expected = false,
 ): Approximation | undefined {
   const n = p.y.length;
   let u = uStart.slice();
@@ -322,7 +343,7 @@ function approximate(
     if (!accepted) break;
   }
   let L: number[][];
-  try { L = chol(cur.H); } catch { return undefined; }
+  try { L = chol(expected ? expectedInformation(p, thetaVec, base, A, u) : cur.H); } catch { return undefined; }
   let logLik: number;
   if (Math.abs(nAGQ) <= 1) {
     let logDet = 0;
@@ -719,6 +740,9 @@ function numericHessian(f: (x: number[]) => number, x: readonly number[], h0: re
  * highest maximum is taken. A `convergence` of 1 is also in
  * `warnings`.
  *
+ * With the cauchit link the Laplace approximation can have a peak that the likelihood does not have. Where the search ends
+ * on one, the fit uses the expected information in place of the observed one, and `warnings` says so.
+ *
  * @param formula A formula such as `"rating ~ temp + contact + (1 | judge)"`.
  * @param data The data frame: an object of columns.
  * @param options The link, threshold structure, weights, quadrature, start, contrasts and levels.
@@ -751,7 +775,7 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
  */
 const CLMM_BASIS_SHARE = 0.1;
 
-function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): ClmmResult {
+function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, expected = false): ClmmResult {
   const link = options.link ?? "logit";
   if (!CLM_LINKS.includes(link)) throw new RangeError(`'link' should be one of ${CLM_LINKS.map((l) => `"${l}"`).join(", ")}`);
   const threshold = options.threshold ?? "flexible";
@@ -864,7 +888,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const negLogLik = (psi: readonly number[], keep = true): number => {
     const theta = psi.slice(a + pX);
     if (theta.some((v, k) => s.lower[k]! === 0 && v < 0)) return Infinity;
-    const ap = approximate(problem, thresholdsOf(psi), baseOf(psi), zLambdaRows(s, theta, n), q, nAGQ, uWarm);
+    const ap = approximate(problem, thresholdsOf(psi), baseOf(psi), zLambdaRows(s, theta, n), q, nAGQ, uWarm, false, expected);
     if (ap === undefined || !Number.isFinite(ap.logLik)) return Infinity;
     if (keep) uWarm = ap.u;
     return -ap.logLik;
@@ -872,7 +896,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
 
   /** The gradient of negLogLik by its formula (nAGQ = ±1), or undefined */
   const analytic = (psi: readonly number[]): number[] | undefined => {
-    if (Math.abs(nAGQ) > 1) return undefined;
+    if (Math.abs(nAGQ) > 1 || expected) return undefined;
     const theta = psi.slice(a + pX), limits = thresholdsOf(psi), base = baseOf(psi), A = zLambdaRows(s, theta, n);
     const ap = approximate(problem, limits, base, A, q, nAGQ, uWarm, true);
     if (ap === undefined || !Number.isFinite(ap.logLik)) return undefined;
@@ -1051,7 +1075,19 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const nll = negLogLik(psi);
   const theta = psi.slice(a + pX);
   const A = zLambdaRows(s, theta, n);
-  const finOrNot = approximate(problem, thresholdsOf(psi), baseOf(psi), A, q, nAGQ, uWarm, true);
+  const finOrNot = approximate(problem, thresholdsOf(psi), baseOf(psi), A, q, nAGQ, uWarm, true, expected);
+  // With the cauchit link log P is not concave: where the information at a conditional mode comes near 0 the Laplace
+  // approximation grows without bound, to a peak that the likelihood does not have, and the search can end on it. Fitted
+  // again with the expected information, as Hartmann and Vanhatalo (2019) do for the Student-t likelihood. In ordinary fits
+  // the smallest eigenvalue was 0.78 or more, on such peaks 0.31 or less (experiments/fuzz-data-again/log.ja.md)
+  if (link === "cauchit" && !expected && Math.abs(nAGQ) <= 1 && !(finOrNot?.hInv !== undefined && eigenRange(finOrNot.hInv).max < 2)) {
+    try {
+      return clmmFit(formula, data, options, true);
+    } catch {
+      // (not defined that way either: as it is)
+    }
+  }
+  if (expected) warnings.push(EXPECTED_WARNING);
   if (finOrNot === undefined || !Number.isFinite(nll)) throw new RangeError("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate");
   const fin = finOrNot;
 
@@ -1096,6 +1132,15 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}): C
   const unit = Hw.map((r, i) => (i >= a && i < a + pX && bulk[i - a] !== undefined && r[i]! > n ? Math.sqrt(n / r[i]!) : 1));
   const range = eigenRange(unit.some((v) => v < 1) ? Hw.map((r, i) => r.map((v, j) => v * unit[i]! * unit[j]!)) : Hw);
   if (code === 0 && !(range.min > Math.sqrt(Number.EPSILON) * range.max)) { code = 1; message = "the Hessian is numerically singular"; }
+  // (the other way for a search to end nowhere with the cauchit link: a conditional mode that jumps to another one)
+  if (code !== 0 && link === "cauchit" && !expected && Math.abs(nAGQ) <= 1) {
+    try {
+      const other = clmmFit(formula, data, options, true);
+      if (other.convergence.code === 0) return other;
+    } catch {
+      // (as it is)
+    }
+  }
   if (code !== 0) warnings.push(`${message}: the standard errors cannot be relied on (convergence code 1; a variance near 0, a model that the data do not identify, or separated data)`);
   if (tauBound.some(Boolean)) warnings.push("a variance parameter is at its bound 0; it is left out of the covariance");
   // map: R = D M (int); M: alpha rows gain shift·(c_r 2^−e_r) per β'; exps: β e, tau 0

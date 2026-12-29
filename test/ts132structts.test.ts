@@ -13,16 +13,16 @@ const lg = (a: number[]): number[] => a.map(Math.log10);
 const coefClose = (a: number[], b: number[], what: string): void => a.forEach((v, i) => expect(Math.abs(v - b[i]!), `${what}[${i}] ${v} vs ${b[i]}`).toBeLessThanOrEqual(1e-4 * Math.max(...b.map(Math.abs)) + 1e-4 * Math.abs(b[i]!)));
 
 describe("structTS", () => {
+  // (UKgas as a trend and JohnsonJohnson: fuzz1521.test.ts, since R's search stops below the maximum)
   const cases: [string, number[], "level" | "trend" | "BSM", number][] = [
-    ["nile_level", D.Nile, "level", 1], ["nile_trend", D.Nile, "trend", 1], ["ukgas_trend", lg(D.UKgas), "trend", 4], ["ukgas_bsm", lg(D.UKgas), "BSM", 4],
-    ["jj_bsm", lg(D.JohnsonJohnson), "BSM", 4], ["airp_bsm", D.AirPassengers.map(Math.log), "BSM", 12], ["lh_level", D.lh, "level", 1], ["lh_trend", D.lh, "trend", 1],
+    ["nile_level", D.Nile, "level", 1], ["nile_trend", D.Nile, "trend", 1], ["ukgas_bsm", lg(D.UKgas), "BSM", 4],
+    ["airp_bsm", D.AirPassengers.map(Math.log), "BSM", 12], ["lh_level", D.lh, "level", 1], ["lh_trend", D.lh, "trend", 1],
   ];
   it.each(cases)("%s: variances, loglik, residuals, fitted", (key, y, type, frequency) => {
     const f = structTS(y, { type, frequency }), e = S1[key];
     coefClose(Object.values(f.coef), e.coef, key);
     expect(Object.keys(f.coef)).toEqual(e.coefnames);
     expect(Math.abs(f.loglik - e.loglik)).toBeLessThan(1e-6 * Math.abs(e.loglik) + 1e-7);
-    // (UKgas trend ended with L-BFGS-B's code 52 before the fit was made on the normalised series in 1.32.0; now 0, as R)
     expect(f.code).toBe(0);
     // (the residuals follow the variances, where R's L-BFGS-B stops: 7.7e-6 observed; 1e-3 before)
     if (e.residuals?.v) f.residuals.slice(0, 20).forEach((v, i) => expect(Math.abs(v - e.residuals.v[i]), `resid ${i}`).toBeLessThan(1e-4));

@@ -1985,6 +1985,11 @@
      "id": "pinheiro_bates1995",
      "role": "algorithm-or-method-source",
      "appliesTo": "cumulative link mixed model; Pinheiro–Bates applies to adaptive Gauss–Hermite / likelihood approximation"
+    },
+    {
+     "id": "hartmann_vanhatalo2019",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "link = \"cauchit\" with the Laplace approximation, where the search ends on a peak that the likelihood does not have: the expected information in place of the observed one"
     }
    ],
    "evidence": [

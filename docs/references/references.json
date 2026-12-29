@@ -7282,6 +7282,36 @@
     "zh-Hans": "本文提出用于 k-means 聚类的 Hartigan–Wong 算法 AS 136，介绍通过在簇之间逐步移动观测值来改善簇内平方和的高效最优转移程序。该文是 k-means 的方法学来源，而非组距区间构造方法的原始出处。"
    }
   },
+  "hartmann_vanhatalo2019": {
+   "type": "article",
+   "authors": [
+    "Hartmann M",
+    "Vanhatalo J"
+   ],
+   "year": 2019,
+   "title": "Laplace Approximation and Natural Gradient for Gaussian Process Regression with Heteroscedastic Student-t Model",
+   "journal": "Statistics and Computing",
+   "volume": 29,
+   "issue": 4,
+   "pages": "753-773",
+   "doi": "10.1007/s11222-018-9836-0",
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/1712.07437"
+    }
+   ],
+   "note": {
+    "ja": "対数凹でないStudent-t尤度のガウス過程回帰で、Laplace近似のヘッセ行列をFisher情報行列に置き換える方法を提案した論文。周辺尤度の計算が安定になる。rStats.jsの`clmm`は、cauchitリンクで通常のLaplace近似が偽の山をもつ場合に、この置き換えを使う。",
+    "en": "This paper proposes, for Gaussian process regression with the Student-t likelihood, which is not log-concave, a Laplace approximation with the Fisher information matrix in place of the Hessian, which makes the marginal likelihood stable to compute. rStats.js's `clmm` uses this replacement with the cauchit link where the ordinary Laplace approximation has a spurious peak.",
+    "de": "Diese Arbeit schlägt für die Gauß-Prozess-Regression mit der nicht log-konkaven Student-t-Likelihood eine Laplace-Approximation vor, in der die Fisher-Informationsmatrix die Hesse-Matrix ersetzt, wodurch die marginale Likelihood stabil berechenbar wird. `clmm` in rStats.js verwendet diesen Ersatz beim Cauchit-Link, wenn die gewöhnliche Laplace-Approximation ein Scheinmaximum hat.",
+    "es": "Este trabajo propone, para la regresión con procesos gaussianos y verosimilitud t de Student, que no es log-cóncava, una aproximación de Laplace con la matriz de información de Fisher en lugar de la hessiana, lo que hace estable el cálculo de la verosimilitud marginal. `clmm` de rStats.js usa esta sustitución con el enlace cauchit cuando la aproximación de Laplace habitual presenta un máximo espurio.",
+    "fr": "Cet article propose, pour la régression par processus gaussien avec la vraisemblance de Student, qui n'est pas log-concave, une approximation de Laplace où la matrice d'information de Fisher remplace la hessienne, ce qui rend stable le calcul de la vraisemblance marginale. La fonction `clmm` de rStats.js utilise ce remplacement avec le lien cauchit lorsque l'approximation de Laplace ordinaire présente un faux maximum.",
+    "ko": "로그 오목이 아닌 Student-t 가능도의 가우스 과정 회귀에서 라플라스 근사의 헤세 행렬을 피셔 정보 행렬로 바꾸어 주변가능도를 안정적으로 계산하는 방법을 제안한 논문이다. rStats.js의 `clmm`은 cauchit 연결함수에서 통상적인 라플라스 근사가 가짜 극대점을 가질 때 이 대체를 사용한다.",
+    "pt-BR": "Este artigo propõe, para a regressão por processos gaussianos com a verossimilhança t de Student, que não é log-côncava, uma aproximação de Laplace com a matriz de informação de Fisher no lugar da hessiana, o que torna estável o cálculo da verossimilhança marginal. A função `clmm` do rStats.js usa essa substituição com a ligação cauchit quando a aproximação de Laplace comum tem um máximo espúrio.",
+    "zh-Hans": "该论文针对非对数凹的 Student-t 似然的高斯过程回归，提出在拉普拉斯近似中用 Fisher 信息矩阵代替海森矩阵的方法，使边际似然的计算更稳定。当使用 cauchit 连接函数且普通拉普拉斯近似出现虚假峰值时，rStats.js 的 `clmm` 采用这一替换。"
+   }
+  },
   "hartung_knapp2001": {
    "type": "article",
    "authors": [

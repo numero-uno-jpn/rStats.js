@@ -4,6 +4,7 @@ import { clm, clmSummary } from "../src/models/clm.js";
 import { clmm, clmmSummary } from "../src/models/clmm.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { structTS } from "../src/timeseries/structTS.js";
+import { experimentR } from "./helpers/experimentFixture.js";
 
 // Faults found by the differential fuzzing after 1.52.0; the values are R 4.6.2's
 const fx = JSON.parse(readFileSync(new URL("./fixtures/fuzz-1521.json", import.meta.url), "utf8"));
@@ -40,5 +41,34 @@ describe("clm and clmm: covariates with a far observation (10003 typed for 3)", 
   it("in any units of the covariates", () => {
     const f = clmm("y ~ x1 + x2 + (1 | id)", { ...data, x1: data.x1.map((v: number) => v * 1000) });
     expect(clmmSummary(f).values[3]![1]! * 1000 / se[3]).toBeCloseTo(1, 5);
+  });
+});
+
+describe("structTS: to the maximum where the likelihood is level", () => {
+  // (R's own search stops below it, by 0.001 and 0.002; with finer steps of its derivatives it comes here)
+  const series: any = experimentR("ts132-data");
+  for (const [name, type] of [["JohnsonJohnson", "BSM"], ["UKgas", "trend"]] as const)
+    it(name, () => {
+      const f = structTS(series[name].map(Math.log10), { type, frequency: 4 }), { loglik, coef } = fx.structTSFine[name];
+      expect(Math.abs(f.loglik - loglik)).toBeLessThan(1e-5);
+      Object.values(f.coef).forEach((v, i) => expect(Math.abs(v - coef[i])).toBeLessThan(3e-3 * Math.max(...coef)));
+    });
+});
+
+describe("clmm with the cauchit link: no peak that only the Laplace approximation has", () => {
+  for (const { case: name, terms, data } of fx.cauchit) {
+    const formula = `y ~ ${terms.join(" + ")} + (1 | id)`;
+    const reversed = Object.fromEntries(Object.entries(data as Record<string, unknown[]>).map(([k, v]) => [k, [...v].reverse()])) as typeof data;
+    it(`${name}: near the likelihood by quadrature, in any order of the rows`, () => {
+      const f = clmm(formula, data, { link: "cauchit" });
+      expect(f.convergence.code).toBe(0);
+      expect(f.warnings.some((w) => w.includes("fitted with the expected information"))).toBe(true);
+      expect(Math.abs(f.logLik - clmm(formula, data, { link: "cauchit", nAGQ: 15 }).logLik)).toBeLessThan(0.5);
+      expect(clmm(formula, reversed, { link: "cauchit" }).logLik).toBeCloseTo(f.logLik, 5);
+    });
+  }
+  it("ordinary fits are not changed: no warning", () => {
+    const f = clmm("y ~ x1 + x2 + (1 | id)", fx.clm.data);
+    expect(f.warnings.some((w) => w.includes("expected information"))).toBe(false);
   });
 });
