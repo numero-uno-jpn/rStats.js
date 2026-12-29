@@ -487,6 +487,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     const tol = inp.qrTol ?? Math.min(1e-7, epsilon / 1000);
     const guard = deviationGuard(fam, y, w);
     let rankPrevious: number | undefined;
+    let rankFirst: number | undefined;
     let lowest = Infinity;
 
     for (iter = 1; iter <= maxit; iter++) {
@@ -519,6 +520,10 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         xw.push(x[i]!.map((v) => v * s));
       }
       q = qr(xw, { tol });
+      // (positive weights do not raise the rank of the rows: where they become small, on separated data, the rounding of a
+      // column that is a combination of the others can pass for a direction of its own, with coefficients of 1e10)
+      rankFirst ??= q.rank;
+      if (q.rank > rankFirst) q = withoutCombinations(q, rows.map((i) => x[i]!), tol);
       const size = maxOf(rows.map((i) => sqrtW[i]! * Math.max(1, Math.abs(eta[i]!))));
       const byScore = previous !== undefined && UNITLESS_ETA.has(fam.name) && pearson.some((r) => Math.abs(r) > HUGE_PEARSON * size);
       const b = byScore ? scoreStep(q, xw, pearson, previous!) : qrCoef(q, zw);
@@ -666,6 +671,27 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       workingResiduals: y.map((v, i) => reportedWorkingResidual(fam, v, mu[i]!, eta[i]!, me[i]!)),
     };
   });
+}
+
+/** The rounding of a row of a combination of columns, relative to its terms, that still counts as 0 */
+const ROUNDING_OF_ROW = 1e-12;
+
+/**
+ * The decomposition `q` of the weighted rows with the rank of the rows `x` themselves, where that is lower, the same columns
+ * lead and each other column is a combination of them in every row (the reflections of those columns are left out). By the rank alone, a
+ * column whose own part is small beside a row of huge values would be lost, which the weights bring out
+ */
+function withoutCombinations(q: QR, x: readonly number[][], tol: number): QR {
+  const design = qr(x.map((r) => r.slice()), { tol }), k = design.rank, lead = design.pivot.slice(0, k);
+  if (k >= q.rank || lead.some((j, i) => j !== q.pivot[i])) return q;
+  const combined = q.pivot.slice(k, q.rank).every((j) => {
+    const c = qrCoef(design, x.map((r) => r[j]!));
+    return x.every((r) => {
+      const terms = [r[j]!, ...lead.map((l) => -c[l]! * r[l]!)];
+      return Math.abs(terms.reduce((a, b) => a + b, 0)) <= ROUNDING_OF_ROW * terms.reduce((a, b) => a + Math.abs(b), 0);
+    });
+  });
+  return combined ? { ...q, rank: k } : q;
 }
 
 /** The halvings of a step whose deviance is not finite: from the largest double to 1 */
@@ -819,7 +845,8 @@ function higherMaximum(input: IrlsInput, first: IrlsFit): { fit: IrlsFit; warnin
       const half = irls({ ...input, w: w.map((v, i) => (kept.has(i) ? v : 0)) }, new Warnings());
       const start = half.coefficients.map((v) => (Number.isNaN(v) ? 0 : v)), warnings = new Warnings(), fit = irls({ ...input, start, etastart: undefined }, warnings);
       const least = best?.fit.deviance ?? first.deviance;
-      if (fit.converged && fit.rank === first.rank && fit.deviance < least - 1e-6 * Math.max(1, Math.abs(least))) best = { fit, warnings };
+      // (a first fit that ran off can have lost a column of the model, which is no reason to keep it)
+      if (fit.converged && (fit.rank === first.rank || (!first.converged && fit.rank > first.rank)) && fit.deviance < least - 1e-6 * Math.max(1, Math.abs(least))) best = { fit, warnings };
     } catch {
       // (no fit from there)
     }

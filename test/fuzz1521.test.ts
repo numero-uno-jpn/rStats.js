@@ -324,3 +324,65 @@ describe("omega: a better minimum found is taken where the gain is small in abso
     expect(omegaH).toBeCloseTo(0.449, 3);
   });
 });
+
+describe("factanal: a model with no degrees of freedom has several maxima too", () => {
+  // factanal#960000197p, an ordinary series of 6 variables: the search from the default start alone ended at 0.15523, as R's
+  const covmat = [
+    [1, 0.382654, 0.086629, 0.742503, 0.356453, -0.229592],
+    [0.382654, 1, 0.01219, 0.303526, 0.819324, -0.045627],
+    [0.086629, 0.01219, 1, -0.061878, -0.085267, 0.525975],
+    [0.742503, 0.303526, -0.061878, 1, 0.212709, -0.075255],
+    [0.356453, 0.819324, -0.085267, 0.212709, 1, -0.141808],
+    [-0.229592, -0.045627, 0.525975, -0.075255, -0.141808, 1],
+  ];
+  it("the highest is taken", () => {
+    const fit = factanal(null, 3, { covmat });
+    expect(fit.dof).toBe(0);
+    expect(fit.objective).toBeCloseTo(0.145145, 6);
+  });
+  it("a search that has used up its 100 iterations goes on", () => {
+    // factanal#2000264081: "unable to optimize from this starting value"
+    const correlations = [
+      [1, -0.050957, 0.142013, -0.019844, 0.640171, -0.100286, 0.004765, -0.09202],
+      [-0.050957, 1, -0.029859, -0.00589, -0.12108, 0.142339, 0.979817, -0.001473],
+      [0.142013, -0.029859, 1, -0.10491, 0.123833, -0.011793, -0.018933, -0.006709],
+      [-0.019844, -0.00589, -0.10491, 1, 0.137047, 0.232315, -0.039267, 0.226333],
+      [0.640171, -0.12108, 0.123833, 0.137047, 1, 0.070854, -0.093633, 0.017842],
+      [-0.100286, 0.142339, -0.011793, 0.232315, 0.070854, 1, 0.064074, -0.122838],
+      [0.004765, 0.979817, -0.018933, -0.039267, -0.093633, 0.064074, 1, -0.004314],
+      [-0.09202, -0.001473, -0.006709, 0.226333, 0.017842, -0.122838, -0.004314, 1],
+    ];
+    const fit = factanal(null, 4, { covmat: correlations, control: { start: new Array<number>(8).fill(0.4) } });
+    expect(fit.objective).toBeCloseTo(0.0103164, 6);
+  });
+});
+
+describe("glm: small weights do not raise the rank", () => {
+  // glm#1700028136: x2:gC is a combination of the other columns; on separated data the weights fall to 1e-7, and the
+  // rounding of that column passed for a direction (rank 6, coefficients of 1e10, not converged). R 4.6.2: rank 5
+  const counts: [string, number, number, number][] = [
+    ["C", 1, 0, 1], ["C", 3, 3, 0], ["B", 1, 4, 6], ["B", 2, 8, 28], ["B", 3, 30, 36], ["B", 4, 43, 47], ["B", 5, 46, 33], ["B", 6, 24, 11], ["B", 7, 10, 3], ["A", 4, 1, 0],
+  ];
+  const rows = counts.flatMap(([g, x, zeros, ones]) => Array.from({ length: zeros + ones }, (_, i) => ({ g, x, y: i < zeros ? 0 : 1 })));
+  // (the rounding depends on the order of the rows: every 9th, where the fit ended at a deviance of 487.03, and every 63rd)
+  it.each([9, 63])("cloglog, two factor levels with too few values, rows by steps of %i", (step) => {
+    const turned = rows.map((_, i) => rows[(i * step) % rows.length]!);
+    const fit = glm("y ~ x2 + g + g:x2", { x2: turned.map((r) => r.x), g: turned.map((r) => r.g), y: turned.map((r) => r.y) }, { family: "binomial", link: "cloglog" });
+    expect([fit.rank, fit.dfResidual, fit.converged]).toEqual([5, 329, true]);
+    expect(fit.deviance).toBeCloseTo(436.16492, 4);
+    expect(Math.max(...fit.coefficients.filter(Number.isFinite).map(Math.abs))).toBeLessThan(100);
+  });
+});
+
+describe("glm: a first cauchit fit that ran off does not keep a better one out", () => {
+  it("four groups, two of them all 0", () => {
+    // glm#990446531: not converged at 23.157 with a column lost. The groups' own proportions give the least deviance
+    const counts: [string, number, number][] = [["no", 4, 0], ["yes", 2, 4], ["unknown", 4, 0], ["other", 3, 2]];
+    const g = counts.flatMap(([level, zeros, ones]) => new Array<string>(zeros + ones).fill(level));
+    const y = [0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0];
+    const fit = glm("y ~ g", { g, y }, { family: "binomial", link: "cauchit" });
+    const least = -2 * (4 * Math.log(4 / 6) + 2 * Math.log(2 / 6) + 2 * Math.log(2 / 5) + 3 * Math.log(3 / 5));
+    expect([fit.rank, fit.converged]).toEqual([4, true]);
+    expect(fit.deviance).toBeCloseTo(least, 5);
+  });
+});

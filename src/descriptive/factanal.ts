@@ -201,6 +201,8 @@ export function promaxRotation(L: readonly (readonly number[])[], m = 4): { load
 
 /** The most starts at a bound searched from (those of the highest likelihood) */
 const MOST_STARTS = 12;
+/** The most times a search of 100 iterations is taken up again */
+const MOST_ROUNDS = 10;
 /** The search that goes on from the point reached, and the least gain for which it does */
 const TIGHT: OptimControl = { factr: 10, maxit: 1000, lmm: 10 };
 const LEAST_GAIN = 1e-8;
@@ -306,7 +308,12 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
   const unable = new Error("unable to optimize from this starting value");
   let failure: unknown = unable;
   const attempt = (from: readonly number[]): ReturnType<typeof optim> | undefined => {
-    try { const r = search(from); return r.convergence === 0 ? r : undefined; } catch (e) { if (failure === unable) failure = e; return undefined; }
+    try {
+      let r = search(from);
+      // (code 1, the 100 iterations used up, is no failure: on from there)
+      for (let round = 1; r.convergence === 1 && round < MOST_ROUNDS; round++) r = search(r.par);
+      return r.convergence === 0 ? r : undefined;
+    } catch (e) { if (failure === unable) failure = e; return undefined; }
   };
   let fit = attempt(start);
   const first = failure;
@@ -317,7 +324,8 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
   if (fit === undefined) throw first;
   // The likelihood often has several maxima, most of them with a uniqueness at its bound, and the search stops at the one
   // beside its start (R's too; 3% of the random data of experiments/multimodal-survey): a clearly higher one is taken
-  if (options.control?.start === undefined && dof > 0) {
+  // (with no degrees of freedom too: the factors need not reproduce the correlations, and 10% of such fits had a higher one)
+  if (options.control?.start === undefined) {
     const starts = boundaryStarts(S, q, lower).map((from) => ({ from, value: objective(from) })).filter((e) => Number.isFinite(e.value)).sort((a, b) => a.value - b.value).slice(0, MOST_STARTS);
     const reached = fit.value;
     for (const { from } of starts) {
@@ -327,7 +335,7 @@ export function factanal(x: readonly (readonly number[])[] | null, factors: numb
   }
   // where the likelihood is nearly level the search ends short of the maximum (uniquenesses off by more than 0.001 on 0.5%
   // of the random data of experiments/fuzz-data-again): it goes on while that gains anything
-  if (options.control?.start === undefined && dof > 0) {
+  if (options.control?.start === undefined) {
     for (let round = 0; round < 5; round++) {
       // (whatever ended it: a line search that finds nothing lower is the usual end at the maximum)
       let r: typeof fit;
