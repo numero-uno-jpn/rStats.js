@@ -6,6 +6,8 @@ import { factanal } from "../src/descriptive/factanal.js";
 import { geeQIC, geeglm } from "../src/models/gee.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { multinom } from "../src/models/multinom.js";
+import { roc } from "../src/htest/roc.js";
+import { smoothRoc } from "../src/htest/smoothRoc.js";
 import { rlm, rlmSummary } from "../src/models/rlm.js";
 import { structTS } from "../src/timeseries/structTS.js";
 import { experimentR } from "./helpers/experimentFixture.js";
@@ -57,6 +59,14 @@ describe("structTS: to the maximum where the likelihood is level", () => {
       expect(Math.abs(f.loglik - loglik)).toBeLessThan(1e-5);
       Object.values(f.coef).forEach((v, i) => expect(Math.abs(v - coef[i])).toBeLessThan(3e-3 * Math.max(...coef)));
     });
+});
+
+describe("structTS: a ridge of the likelihood", () => {
+  // (R 4.6.2's StructTS stops at -647.747; with optim.control = list(factr = 10, pgtol = 0, maxit = 1000) at -647.0657986)
+  const y = [60.5, 56.2, 75.9, 60, 78.4, 53.6, 81.4, 78.3, 65.4, 73.2, 74.3, 120, 69.7, 105, 102, 80.1, 134, 96.5, 125, 140, 94.5, 139, 154, 166, 187, 200, 179, 133, 235, 170, 83.4, 162, 257, 120, 91.9, 107, 75.2, 67.1, 80.9, 104, 83.4, 66.8, 77, 45.7, 62.7, 64.1, 74.3, 65.9, 66.2, 75.6, 47.7, 43.4, 31.4, 22.8, 24.7, 27.2, 24.2, 22.7, 14.9, 24.3, 18.2, 13.7, 15.9, 13.3, 8.1, 7.9, 6.36, 6.51, 4.47, 4.18, 4.37, 2.88, 1.81, 1.85, 1.29, 1.33, 1.78, 0.801, 0.913, 0.788, 0.727, 0.754, 0.547, 0.578, 0.561, 0.472, 0.372, 0.346, 0.369, 0.336, 0.235, 0.257, 0.204, 0.16, 0.167, 0.153, 0.166, 0.105, 0.105, 0.0528, 0.0462, 0.0353, 0.0305, 0.0268, 0.0267, 0.0166, 0.0114, 0.0107, 0.0066, 0.00521, 0.00426, 0.00409, 0.00357, 0.00228, 0.00223, 0.00196, 0.000956, 0.000741, 0.00102, 0.000482, 0.000457, 0.000213, 0.000234, 0.000151, 7.62e-5, 0.000103, 4.13e-5, 1.91e-5, 2.02e-5, 7.91e-6, 7.21e-6, 3.69e-6, 2.72e-6, 2.04e-6, 1.62e-6, 4.28e-7, 2.91e-7, 2.35e-7, 1.17e-7, 8.54e-8, 5.54e-8, 2.87e-8, 2.02e-8];
+  it("the search does not end on its way", () => {
+    expect(structTS(y, { type: "trend" }).loglik).toBeGreaterThan(-647.065798);
+  });
 });
 
 describe("clmm with the cauchit link: no peak that only the Laplace approximation has", () => {
@@ -182,4 +192,11 @@ describe("geeglm: a product of covariates far from 0", () => {
       for (const m of [[2000, 1000], [100000, 10000]] as const) at(m[0], m[1]).forEach((v, k) => expect(Math.abs(v / origin[k]! - 1), `${m} ${k}`).toBeLessThan(1e-6));
     });
   }
+});
+
+describe("smoothRoc: a class whose values are all equal", () => {
+  it("is an error also where their logarithms differ by rounding", () => {
+    for (const density of ["normal", "lognormal"] as const)
+      expect(() => smoothRoc(roc([0, 1, 1, 0, 1, 1, 1, 1], [1, 3, 3, 2, 3, 3, 3, 3]), { method: "fitdistr", density })).toThrow("the observations are all equal");
+  });
 });

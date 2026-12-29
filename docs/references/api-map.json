@@ -15424,6 +15424,11 @@
      "id": "durbin_koopman2001_book",
      "role": "theoretical-background",
      "appliesTo": "state-space representation and Kalman filtering/smoothing"
+    },
+    {
+     "id": "koopman_shephard1992",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the exact derivatives of the log-likelihood by the variances in the search for them"
     }
    ],
    "evidence": [

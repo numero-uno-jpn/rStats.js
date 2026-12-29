@@ -115,11 +115,12 @@ function modelOf(type: "level" | "trend" | "BSM", f: number, v: readonly number[
  * and moves the seasonal effects down by one, the first becoming minus their sum: T P T' is formed by these sums and moves
  * rather than by products of matrices (1.52.0)
  */
-function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, number] {
+function pieces(y: readonly number[], mod: StateSpaceModel, seen?: (t: number, F: number, v: number, PZ: Float64Array) => void): [number, number, number] {
   const { Z, V, h } = mod, p = Z.length, seasonal = p > 2;
   const a = Float64Array.from(mod.a), P = Float64Array.from(mod.P.flat()), M = new Float64Array(p * p), PZ = new Float64Array(p), v0 = V[0]![0]!, v1 = p > 1 ? V[1]![1]! : 0, v2 = seasonal ? V[2]![2]! : 0;
   let S1 = 0, S2 = 0, N = 0;
-  for (const yt of y) {
+  for (let t = 0; t < y.length; t++) {
+    const yt = y[t]!;
     if (p > 1) a[0]! += a[1]!;
     if (seasonal) { let sum = 0; for (let j = 2; j < p; j++) sum += a[j]!; for (let j = p - 1; j > 2; j--) a[j] = a[j - 1]!; a[2] = -sum; }
     // the rows (M = T P)
@@ -145,6 +146,7 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
     S1 += Math.log(F);
     S2 += (v * v) / F;
     N++;
+    seen?.(t, F, v, PZ);
     for (let i = 0; i < p; i++) {
       const g = PZ[i]! / F;
       a[i]! += g * v;
@@ -152,6 +154,59 @@ function pieces(y: readonly number[], mod: StateSpaceModel): [number, number, nu
     }
   }
   return [S1, S2, N];
+}
+
+/**
+ * The derivatives of the log-likelihood -(S1 + S2) / 2 of {@link pieces} by the variances of the states' disturbances
+ * (level, slope, season) and of the observation's, exact, from one pass of the filter and one backwards of the smoother
+ * (Koopman and Shephard 1992): the sum over t of (r^2 - N) / 2, with r and N the smoother's vector and matrix at the
+ * element of the disturbance, and of (u^2 - D) / 2 for the observation's
+ */
+function score(y: readonly number[], mod: StateSpaceModel): number[] {
+  const p = mod.Z.length, seasonal = p > 2, n = y.length;
+  const gains = new Float64Array(n * p), Fs = new Float64Array(n), vs = new Float64Array(n);
+  pieces(y, mod, (t, F, v, PZ) => { Fs[t] = F; vs[t] = v; for (let i = 0; i < p; i++) gains[t * p + i] = PZ[i]! / F; });
+  const states = p === 1 ? 1 : seasonal ? 3 : 2;
+  const out = new Array<number>(states + 1).fill(0);
+  let r = new Float64Array(p), N = new Float64Array(p * p);
+  const NK = new Float64Array(p), M = new Float64Array(p * p);
+  for (let t = n - 1; t >= 0; t--) {
+    if (Fs[t]! > 0) {
+      // through the observation: r = Z v / F + (I - K Z')' r, N = Z Z' / F + (I - K Z')' N (I - K Z')
+      const F = Fs[t]!, o = t * p;
+      let Kr = 0, KNK = 0;
+      for (let i = 0; i < p; i++) {
+        let sum = 0;
+        for (let j = 0; j < p; j++) sum += N[i * p + j]! * gains[o + j]!;
+        NK[i] = sum;
+        Kr += gains[o + i]! * r[i]!;
+        KNK += gains[o + i]! * sum;
+      }
+      const u = vs[t]! / F - Kr, D = 1 / F + KNK;
+      out[states]! += (u * u - D) / 2;
+      for (const z of seasonal ? [0, 2] : [0]) {
+        r[z]! += u;
+        for (let i = 0; i < p; i++) { N[i * p + z]! -= NK[i]!; N[z * p + i]! -= NK[i]!; }
+      }
+      for (const i of seasonal ? [0, 2] : [0]) for (const j of seasonal ? [0, 2] : [0]) N[i * p + j]! += D;
+    }
+    for (let k = 0; k < states; k++) out[k]! += (r[k]! * r[k]! - N[k * p + k]!) / 2;
+    // through the transition: r = T' r, N = T' N T
+    const back = (from: Float64Array, to: Float64Array, start: number, step: number): void => {
+      const at = (j: number): number => from[start + j * step]!;
+      to[start] = at(0);
+      if (p > 1) to[start + step] = at(0) + at(1);
+      for (let j = 2; j < p; j++) to[start + j * step] = (j + 1 < p ? at(j + 1) : 0) - at(2);
+    };
+    const q = new Float64Array(p);
+    back(r, q, 0, 1);
+    r = q;
+    for (let j = 0; j < p; j++) back(N, M, j, p);
+    const next = new Float64Array(p * p);
+    for (let i = 0; i < p; i++) back(M, next, i * p, 1);
+    N = next;
+  }
+  return out;
 }
 
 /** The ratios of the variances to the largest one that ratioStarts looks at, and the least of them */
@@ -267,22 +322,35 @@ export function structTS(x: readonly number[], options: StructTSOptions = {}): S
   // So the standard deviations are searched for too, each in units of its start, and a more likely point is taken
   if (options.init === undefined && options.optimControl === undefined && free.every(Boolean)) {
     const climb = (from: readonly number[], reltol: number): { th: number[]; value: number } => {
-      const best = unreported(() => optim(from.map(() => 1), (r) => {
-        return objective(r.map((q, k) => q * q * from[k]!));
-      }, { method: "BFGS", control: { reltol, ndeps: from.map(() => 1e-5) } }));
+      const variancesAt = (r: readonly number[]): number[] => r.map((q, k) => q * q * from[k]!);
+      const best = unreported(() => optim(from.map(() => 1), (r) => objective(variancesAt(r)), {
+        method: "BFGS", control: { reltol, maxit: 500 },
+        gr: (r) => { const s = score(y, modelOf(type, f, full(variancesAt(r)), a0, P0)); return r.map((q, k) => (-2 * q * from[k]! * vx * s[k]!) / obs.length); },
+      }));
       return { th: best.par.map((q, k) => q * q * from[k]!), value: best.value };
+    };
+    // to where a search begun again gains nothing: one search ends at its first small step, also on a ridge of the likelihood
+    const climbToTop = (from: readonly number[]): { th: number[]; value: number } => {
+      const again = (at: readonly number[]) => climb(at.map((v) => Math.max(v, LEAST_RATIO * Math.max(...at))), 1e-12);
+      let best = again(from);
+      for (let round = 0; round < 20; round++) {
+        const next = again(best.th), gain = best.value - next.value;
+        if (gain > 0) best = next;
+        if (!(gain * obs.length > 1e-8)) break;
+      }
+      return best;
     };
     const least = LEAST_RATIO * Math.max(...opt.par);
     const starts = [opt.par.map((v) => Math.max(v, least)), ...ratioStarts(np, (th) => pieces(y, modelOf(type, f, full(th), a0, P0)))];
     const [first] = starts.map((from) => climb(from, 1e-7)).sort((a, b) => a.value - b.value);
-    let { th, value } = climb(first!.th.map((v) => Math.max(v, LEAST_RATIO * Math.max(...first!.th))), 1e-12);
+    let { th, value } = climbToTop(first!.th);
     // near 0 the likelihood is level in a standard deviation, so that no search leaves it: each small variance is tried at
     // larger ratios to the largest, and the search goes on from the best of them
     for (let round = 0; round < np; round++) {
       const large = Math.max(...th), raised = th.flatMap((v, k) => (v < RAISED[0]! * large ? RAISED.map((q) => th.map((w, i) => (i === k ? q * large : w))) : []));
       const [best] = raised.map((at) => ({ at, f: objective(at) })).sort((p, q) => p.f - q.f);
       if (best === undefined || !(best.f < value - 1e-9)) break;
-      const next = climb(best.at.map((v) => Math.max(v, LEAST_RATIO * large)), 1e-12);
+      const next = climbToTop(best.at);
       if (!(next.value < value)) break;
       ({ th, value } = next);
     }

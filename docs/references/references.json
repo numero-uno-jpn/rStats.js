@@ -18584,6 +18584,31 @@
     "pt-BR": "Livro-texto sobre a solução numérica de problemas de mínimos quadrados. O capítulo 23 apresenta o algoritmo de conjunto ativo para mínimos quadrados com coeficientes não negativos (NNLS), que o `multinom` do rStats.js usa para decidir se os dados estão separados.",
     "zh-Hans": "关于最小二乘问题数值解法的教科书。第23章给出了系数非负的最小二乘问题的有效集算法（NNLS），rStats.js的`multinom`用它来判断数据是否分离。"
    }
+  },
+  "koopman_shephard1992": {
+   "type": "article",
+   "authors": [
+    "Koopman SJ",
+    "Shephard N"
+   ],
+   "year": 1992,
+   "title": "Exact score for time series models in state space form",
+   "journal": "Biometrika",
+   "volume": 79,
+   "issue": 4,
+   "pages": "823-826",
+   "doi": "10.1093/biomet/79.4.823",
+   "links": [],
+   "note": {
+    "ja": "状態空間モデルの対数尤度の傾き (スコア) が、カルマンフィルタと平滑化を1回ずつ通すだけで正確に求まることを示した論文。rStats.jsの`structTS`は、分散を推定する探索にこの傾きを使う。",
+    "en": "This paper shows that the exact score of a Gaussian state space model follows from a single pass of the Kalman filter and a smoother. rStats.js's `structTS` uses it in its search for the variances.",
+    "de": "Diese Arbeit zeigt, dass sich der exakte Score eines Gaußschen Zustandsraummodells aus einem einzigen Durchlauf von Kalman-Filter und Glätter ergibt. `structTS` in rStats.js verwendet ihn bei der Suche nach den Varianzen.",
+    "es": "Este trabajo muestra que la función score exacta de un modelo gaussiano de espacio de estados se obtiene con una sola pasada del filtro de Kalman y de un suavizador. `structTS` de rStats.js la usa en la búsqueda de las varianzas.",
+    "fr": "Cet article montre que le score exact d'un modèle à espace d'états gaussien s'obtient par un seul passage du filtre de Kalman et d'un lisseur. La fonction `structTS` de rStats.js l'utilise dans la recherche des variances.",
+    "ko": "가우스 상태공간 모형의 정확한 스코어(로그우도의 기울기)를 칼만 필터와 평활을 한 번씩만 거쳐 구할 수 있음을 보인 논문이다. rStats.js의 `structTS`는 분산을 찾는 탐색에 이 기울기를 사용한다.",
+    "pt-BR": "Este artigo mostra que o escore exato de um modelo gaussiano de espaço de estados é obtido com uma única passagem do filtro de Kalman e de um suavizador. O `structTS` do rStats.js o utiliza na busca das variâncias.",
+    "zh-Hans": "该论文表明，高斯状态空间模型的精确得分（对数似然的梯度）只需各进行一次卡尔曼滤波和平滑即可求得。rStats.js的`structTS`在搜索方差时使用这一梯度。"
+   }
   }
  }
 }
