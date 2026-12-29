@@ -15454,6 +15454,11 @@
      "id": "more_sorensen1983_trust_region",
      "role": "algorithm-or-method-source",
      "appliesTo": "the last search for the variances: Newton steps in a trust region"
+    },
+    {
+     "id": "kaminski_bryson_schmidt1971",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the square-root form of the Kalman filter for the first observations"
     }
    ],
    "evidence": [

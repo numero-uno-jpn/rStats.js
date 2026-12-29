@@ -18585,6 +18585,32 @@
     "zh-Hans": "关于最小二乘问题数值解法的教科书。第23章给出了系数非负的最小二乘问题的有效集算法（NNLS），rStats.js的`multinom`用它来判断数据是否分离。"
    }
   },
+  "kaminski_bryson_schmidt1971": {
+   "type": "article",
+   "authors": [
+    "Kaminski PG",
+    "Bryson AE",
+    "Schmidt SF"
+   ],
+   "year": 1971,
+   "title": "Discrete square root filtering: A survey of current techniques",
+   "journal": "IEEE Transactions on Automatic Control",
+   "volume": 16,
+   "issue": 6,
+   "pages": "727-736",
+   "doi": "10.1109/TAC.1971.1099816",
+   "links": [],
+   "note": {
+    "ja": "カルマンフィルタの共分散行列を平方根の形で更新し、引き算による桁落ちを避ける方法をまとめた論文。rStats.jsの`structTS`は、大きな初期分散が残っている最初の観測でこの形を使う。",
+    "en": "A survey of the forms of the Kalman filter that update a square root of the covariance matrix and so avoid the loss of digits by subtraction. rStats.js's `structTS` uses such a form for the first observations, while the large prior variance is in the matrix.",
+    "de": "Überblick über Formen des Kalman-Filters, die eine Quadratwurzel der Kovarianzmatrix fortschreiben und so den Stellenverlust durch Subtraktion vermeiden. `structTS` in rStats.js verwendet eine solche Form für die ersten Beobachtungen, solange die große Anfangsvarianz in der Matrix steckt.",
+    "es": "Revisión de las formas del filtro de Kalman que actualizan una raíz cuadrada de la matriz de covarianzas y evitan así la pérdida de cifras por sustracción. `structTS` de rStats.js usa una de ellas en las primeras observaciones, mientras la gran varianza inicial sigue en la matriz.",
+    "fr": "Revue des formes du filtre de Kalman qui mettent à jour une racine carrée de la matrice de covariance et évitent ainsi la perte de chiffres par soustraction. La fonction `structTS` de rStats.js en utilise une pour les premières observations, tant que la grande variance initiale est présente dans la matrice.",
+    "ko": "공분산 행렬의 제곱근을 갱신하여 뺄셈으로 인한 자릿수 손실을 피하는 칼만 필터의 여러 형태를 정리한 논문이다. rStats.js의 `structTS`는 큰 초기 분산이 행렬에 남아 있는 처음 관측값에서 이 형태를 사용한다.",
+    "pt-BR": "Revisão das formas do filtro de Kalman que atualizam uma raiz quadrada da matriz de covariâncias e assim evitam a perda de dígitos por subtração. O `structTS` do rStats.js usa uma delas nas primeiras observações, enquanto a grande variância inicial está na matriz.",
+    "zh-Hans": "该论文综述了更新协方差矩阵平方根、从而避免相减造成有效数字损失的各种卡尔曼滤波形式。rStats.js的`structTS`在最初的观测中（较大的初始方差仍留在矩阵里时）使用这种形式。"
+   }
+  },
   "koopman_shephard1992": {
    "type": "article",
    "authors": [

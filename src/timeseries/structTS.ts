@@ -111,19 +111,74 @@ function modelOf(type: "level" | "trend" | "BSM", f: number, v: readonly number[
   return { T, Z, h: v[v.length - 1]!, V, a: a0, P: P0, Pn: Array.from({ length: p }, () => new Array<number>(p).fill(0)) };
 }
 
+/** The share of the prior variance below which it counts as taken out of P by the observations */
+const PRIOR_LEFT = 1e-3;
+
+const trace = (P: Float64Array, p: number): number => { let sum = 0; for (let i = 0; i < p; i++) sum += P[i * p + i]!; return sum; };
+
+/** The column whose product with itself is a variance of the k-th state alone */
+function unitColumn(p: number, k: number, variance: number): Float64Array {
+  const c = new Float64Array(p);
+  c[k] = Math.sqrt(variance);
+  return c;
+}
+
+/** T c: the slope is added to the level, the seasonal effects move down by one and the first becomes minus their sum */
+function advance(c: Float64Array): void {
+  const p = c.length;
+  if (p > 1) c[0]! += c[1]!;
+  if (p < 3) return;
+  let sum = 0;
+  for (let j = 2; j < p; j++) sum += c[j]!;
+  for (let j = p - 1; j > 2; j--) c[j] = c[j - 1]!;
+  c[2] = -sum;
+}
+
 /**
  * sum log F, sum v^2 / F and N of the filter predicting before every observation. The transition adds the slope to the level
  * and moves the seasonal effects down by one, the first becoming minus their sum: T P T' is formed by these sums and moves
- * rather than by products of matrices (1.52.0)
+ * rather than by products of matrices (1.52.0).
+ *
+ * The first observations take the prior variance, 1e6 times the scale of the disturbances, out of P. By the subtraction of
+ * the update that leaves P with the rounding of the prior (1e-8 to 1e-4 in the sum, on which the last search went back and
+ * forth), so there P is kept as a sum of products of columns, C C', and the columns are updated (Potter's square-root
+ * filter; Kaminski, Bryson and Schmidt 1971): a disturbance is one more column, and no variance is subtracted
  */
 function pieces(y: readonly number[], mod: StateSpaceModel, seen?: (t: number, F: number, v: number, PZ: Float64Array) => void): [number, number, number] {
   const { Z, V, h } = mod, p = Z.length, seasonal = p > 2;
   const a = Float64Array.from(mod.a), P = Float64Array.from(mod.P.flat()), M = new Float64Array(p * p), PZ = new Float64Array(p), v0 = V[0]![0]!, v1 = p > 1 ? V[1]![1]! : 0, v2 = seasonal ? V[2]![2]! : 0;
   let S1 = 0, S2 = 0, N = 0;
+  const disturbances = [v0, v1, v2].slice(0, Math.min(p, 3)), prior = trace(P, p);
+  /** The columns of P's square root while the prior is in it: at first one, as every element of R's prior is the same */
+  let columns: Float64Array[] | undefined = [new Float64Array(p).fill(Math.sqrt(P[0]!))];
   for (let t = 0; t < y.length; t++) {
     const yt = y[t]!;
-    if (p > 1) a[0]! += a[1]!;
-    if (seasonal) { let sum = 0; for (let j = 2; j < p; j++) sum += a[j]!; for (let j = p - 1; j > 2; j--) a[j] = a[j - 1]!; a[2] = -sum; }
+    if (columns !== undefined) {
+      advance(a);
+      columns.forEach(advance);
+      disturbances.forEach((variance, k) => { if (variance > 0) columns!.push(unitColumn(p, k, variance)); });
+      if (!Number.isNaN(yt)) {
+        const seen0 = columns.map((c) => (seasonal ? c[0]! + c[2]! : c[0]!));
+        const F = seen0.reduce((sum, q) => sum + q * q, h), v = yt - (seasonal ? a[0]! + a[2]! : a[0]!);
+        PZ.fill(0);
+        columns.forEach((c, k) => { for (let i = 0; i < p; i++) PZ[i]! += c[i]! * seen0[k]!; });
+        S1 += Math.log(F);
+        S2 += (v * v) / F;
+        N++;
+        seen?.(t, F, v, PZ);
+        const shrink = 1 / (F * (1 + Math.sqrt(h / F)));
+        columns.forEach((c, k) => { for (let i = 0; i < p; i++) c[i]! -= shrink * PZ[i]! * seen0[k]!; });
+        for (let i = 0; i < p; i++) a[i]! += (PZ[i]! / F) * v;
+      }
+      // (one observation takes the prior out, except where it is not seen in the first one, as with 3 seasons; disturbances
+      // as large as the prior hide that it is gone: at most 4 p times)
+      if (N === 0 && t + 1 < 4 * p) continue;
+      P.fill(0);
+      for (const c of columns) for (let i = 0; i < p; i++) for (let j = 0; j < p; j++) P[i * p + j]! += c[i]! * c[j]!;
+      if (t + 1 >= 4 * p || trace(P, p) < PRIOR_LEFT * prior) columns = undefined;
+      continue;
+    }
+    advance(a);
     // the rows (M = T P)
     for (let j = 0; j < p; j++) {
       M[j] = p > 1 ? P[j]! + P[p + j]! : P[j]!;
