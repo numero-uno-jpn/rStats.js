@@ -10,11 +10,11 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
 - **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
 - **動いているもの**: nucbox の全関数の運転 `~/fuzz/watch1521i` (`fuzz-watch`、2026-12-29 19:53 から、版 `eb7e0e4ce`、種は 2000000000 から)。`ets` だけの 2 回目 `~/fuzz/ets1521b` は 100,140 件で終了、未確認の種類 0。
-- **nucbox に未反映の直し**: `667f728f4` (`ets` の `phi` の格子と仕上げる数、`omega` の採用条件)。束ねた版は `rstats-fuzz` の `lib/v1.52.0-fix-667f728f4.mjs`、台帳も更新済み。差し替えはユーザーに聞く。
+- **nucbox に未反映の直し**: `667f728f4` (`ets`・`omega`) と `81254a255` (`factanal` の自由度 0、`glm` の階数と `cauchit`)。束ねた版は `rstats-fuzz` の `lib/v1.52.0-fix-81254a255.mjs`、台帳も更新済み。差し替えはユーザーに聞く。
 - **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
 - **次の一手**
-  1. `667f728f4` への差し替えを聞く。`watch1521h`・`watch1521i` の `omega`・`glm`・`clmm` は調べ終えた (`experiments/fuzz-data-again/log.ja.md` の最後の節)。未調査は `glm#1700028136` の自由度 (分離、68 と 69)。
+  1. `81254a255` への差し替えを聞く (記録先は `~/fuzz/watch1521j`)。`watch1521i` の 2026-12-30 01:18 までの種類は調べ終えた (`experiments/fuzz-data-again/log.ja.md` の最後の節)。残る弱点: 分離したデータの `cauchit` で、反復の後半に階数が落ちて収束しない例 (警告は出る)。
   1. `watch1521i` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
   3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
 - **1.52.1 の完成の目安** (Claude が出した案): `ets` が 10 万件に届く。1.52.0 から変えた関数に rStats.js の誤りが残っていない。最後に直した版で丸 1 日流して、直しが必要な種類が新しく出ない。
