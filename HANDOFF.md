@@ -4,15 +4,15 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-29 16:05 時点)
+## ここから再開 (2026-12-29 16:25 時点)
 
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
-- **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 5 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`、**nucbox には未反映**)。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
+- **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。最後の 2 つは **nucbox に未反映**。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
 - **動いているもの**: nucbox の `~/fuzz/watch1521g` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521g/report.md' | bash ops/nucbox.sh`。
 - **次の一手**
-  1. `watch1521g` の `structTS` の「極端に遅い例」(`#1600002678` など) は `30c46ac01` で直した。ほかの報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。
-  2. 次の差し替えのとき、`rstats-fuzz` の `glm` のリンクに `cauchit` を足す (種と例の対応が変わる)。
+  1. `watch1521g` の `structTS` の「極端に遅い例」(`#1600002678` など) は `30c46ac01` で、`omega(3)` の 2 種類は `012aca55f` で直した。`clmm` の 3 種類は誤りではない (台帳に判定済み)。**差し替え (都度確認)**: 束ねた版は Mac の `rstats-fuzz/lib/v1.52.0-fix-012aca55f.mjs`、`rstats-fuzz` は `5a2cd78`、`--changed ets,structTS,omega`、記録は `~/fuzz/watch1521h`、種は 1700000000 から。その後は新しい報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。
+  2. `rstats-fuzz` の `glm` のリンクに `cauchit` を足した (`5a2cd78`、差し替えで反映される)。
   3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
 - **1.52.1 の完成の目安** (Claude が出した案): `ets` が 10 万件に届く。1.52.0 から変えた関数に rStats.js の誤りが残っていない。最後に直した版で丸 1 日流して、直しが必要な種類が新しく出ない。
 - **承認**: 手元のコミットと次の作業へ進むことは不要。push・main・タグ・npm・Issue・nucbox への書き込み (差し替えを含む)・worktree やブランチの削除は、その都度聞く。
