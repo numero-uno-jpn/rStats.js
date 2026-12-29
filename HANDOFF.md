@@ -4,6 +4,21 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
+## ここから再開 (2026-12-29 15:45 時点)
+
+- **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
+- **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
+- **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 4 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
+- **動いているもの**: nucbox の `~/fuzz/watch1521g` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521g/report.md' | bash ops/nucbox.sh`。
+- **次の一手**
+  1. `watch1521g` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。
+  2. 次の差し替えのとき、`rstats-fuzz` の `glm` のリンクに `cauchit` を足す (種と例の対応が変わる)。
+  3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
+- **1.52.1 の完成の目安** (Claude が出した案): `ets` が 10 万件に届く。1.52.0 から変えた関数に rStats.js の誤りが残っていない。最後に直した版で丸 1 日流して、直しが必要な種類が新しく出ない。
+- **承認**: 手元のコミットと次の作業へ進むことは不要。push・main・タグ・npm・Issue・nucbox への書き込み (差し替えを含む)・worktree やブランチの削除は、その都度聞く。
+- **直し方**: 場合分けで済ませず、先に原因を測り、論文を調べて、どの場合にも同じ方法を使う。取り入れた論文は参考文献へ。
+- **記事の更新原稿** (Qiita と dev.to、反映はユーザー): `drafts-articles/` (未コミット。リポジトリに入れるかは未確認なので、消さない)。
+
 ## 今の状態: 1.52.0 を公開済み (2026-12-29)
 
 main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最新は rStats.js 1.52.0。中身は CHANGELOG の 1.52.0。
@@ -16,7 +31,7 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - 独立レビュー (1 体): 値の誤りはなし。指摘は 1 つを除いて直した。残り: `includeMean: false` の `arima` を 0 から遠いデータに使うと、どの版でも不安定 (120 件中、1.51.1 より良い 31、悪い 17)。
 - **CI で落ちた例**: `stlf` の 1 例 (値 1e8、変動 1e-5) は、Node 22 の Linux だけ A と M の選択が入れ替わる。既知の差異を Mac で「もう違わない」と消すときは、Linux の Node 22 でも確かめる (違うなら `optional: true`)。
 - 作業は worktree `.claude/worktrees/w-1.52` (ブランチ `dev/w-1.52`)。公開済み。消すのはユーザーに聞いてから。
-- 比較記事 (Qiita と dev.to) の更新原稿を作った (2026-12-29)。反映はユーザー。
+- 比較記事 (Qiita と dev.to) の更新原稿を作った (2026-12-29)。`drafts-articles/` にある。反映はユーザー。
 
 ### 1.51.1 でしたこと
 
@@ -108,7 +123,7 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 - 1.52.0 の `arima` で、より高い山が MA の単位円の上にあり、標準誤差が NaN になる例がある (`arima#600000016`、(2,0,2))。どのくらい出るかを見てから扱いを決める。
 - 前の運転 `~/fuzz/watch151b` (`dev/w-1.51` の 1ff8dcf58、約 2,137 万件) は、未確認が 20 種類になって止まった。`hclust` の 3 種類のほかは台帳に書いていないので、新しい運転でもまた数えられる。
 - 前の運転: `~/fuzz/watch150g` (約 702 万件)、`~/fuzz/watch151a` (約 417 万件、`ets` は 5 種類に達して早くに止まった)。
-- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1511/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
+- 報告 (読むだけ): Mac の rstats-fuzz で `echo 'cat ~/fuzz/watch1521g/report.md' | bash ops/nucbox.sh`。`ops/send.sh` は nucbox の作業フォルダも手元の main に更新する。
 - 仕分けは `node fuzz.mjs judge "<種類>" --as fault|r|tie|tool|open --note …` で台帳 `config/ledger.json` に書く。設計は briefs/differential-fuzzing.ja.md。
 - 縮小した例は、単位・原点・収束の条件を変えて R で計算し直すと、どちらが正しいか分かることが多い。R の尤度が高い `ets` は、R の予測の平均が負になっていないかを先に見る。
 - 版の差し替え: `experiments/fuzz-nucbox-tools/bundle.sh <フォルダ>` で束ね、`lib/` に置いて `FUZZ_OUT=… FUZZ_LIB=/fuzz/lib/… ops/watch.sh start --from <種>` (ユーザーに確認してから)。
@@ -142,7 +157,7 @@ survival の `survfit(coxph)` の曲線の丸め (D1713、experiments/night-1227
 
 ### 進め方 (ユーザーの指示)
 - **1 つずつ短いコマンドに分ける。** 長い heredoc や複数の調査を 1 つに詰めると、許可の判定で止められる。ファイルは Write・Edit で作る。
-- コードの変更・コミット・push・npm・Issue への書き込みは、その都度確認する。説明は短く、分かりやすく、日本語で。
+- push・npm・Issue・nucbox への書き込みは、その都度確認する。手元のコードの変更とコミットは確認不要 (2026-12-29)。説明は短く、分かりやすく、日本語で。
 - 機能を増やすよりバグ探しを優先する (2026-12-23。`/r-code` は例外としてユーザーが決めた)。日本語を別格にしない (英語が原文、7 言語は対等)。
 - 全体の試験は同じコードで 1 回だけ。CI の試験を分けて同時に流すことはしない。
 
