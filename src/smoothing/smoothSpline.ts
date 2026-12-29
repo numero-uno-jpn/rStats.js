@@ -3,7 +3,7 @@
 // Written for rStats.js from R's help page and Green and Silverman (1994), with the details found from R's output
 // (experiments/smooth130-log.md, section 7; four of them derived again by a procedure that does not rely on memory,
 // experiments/smooth130rd-log.md):
-// - the x values within `tol` are one value (the smallest), their y the weighted mean and their weights summed; the
+// - the x values in the same bin of width `tol` (round((x - mean) / tol)) are one value (the smallest), their y the weighted mean and their weights summed; the
 //   weights are first scaled to sum to the number of observations with positive weight;
 // - a cubic B-spline basis on knots at the unique x scaled to [0, 1] (all of them, or floor(seq(1, nx, length.out =
 //   nknots)) of them), the boundary knots repeated four times;
@@ -23,7 +23,8 @@
 // generated: na-normalize.mjs (import)
 import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { cholSolve } from "../internal/denseHelpers.js";
-import { farOrigin } from "../internal/summary.js";
+import { farOrigin, mean } from "../internal/summary.js";
+import { roundHalfEven } from "../internal/integer.js";
 import { bsplineValues } from "../models/formulaExpr.js";
 import { localMin } from "../optim/localmin.js";
 import { IQR } from "../descriptive/quantile.js";
@@ -109,7 +110,7 @@ export interface SmoothSplineOptions {
   penalty?: number;
   /** The control of the search for spar. */
   controlSpar?: SmoothSplineControl;
-  /** x values closer than this are one value. Default 1e-6 IQR(x). */
+  /** The width of the bins about the mean of x: the x values in one bin are one value. Default 1e-6 IQR(x). */
   tol?: number;
 }
 
@@ -416,14 +417,16 @@ export function smoothSpline(x: readonly number[], y: readonly number[], options
   const wn = wGiven.map((v) => (v * npos) / wsum);
   const tol = options.tol ?? 1e-6 * IQR(x);
   if (!(tol > 0 && Number.isFinite(tol))) throw new RangeError("'tol' must be strictly positive and finite");
-  // groups of x within tol, represented by the smallest
+  // groups of x in one bin of width tol, represented by the smallest
+  const centre = mean(x), binOf = (v: number): number => roundHalfEven((v - centre) / tol);
   const order = x.map((_, i) => i).sort((a, b) => x[a]! - x[b]! || a - b);
   const ux: number[] = [], wk: number[] = [], wy: number[] = [];
   const groupOf = new Array<number>(n0);
-  let start = -Infinity;
+  let bin = NaN;
   for (const i of order) {
-    if (x[i]! - start >= tol || ux.length === 0) {
-      start = x[i]!;
+    const at = binOf(x[i]!);
+    if (at !== bin) {
+      bin = at;
       ux.push(x[i]!);
       wk.push(0);
       wy.push(0);

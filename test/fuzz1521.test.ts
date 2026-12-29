@@ -11,6 +11,7 @@ import { polr } from "../src/models/polr.js";
 import { roc } from "../src/htest/roc.js";
 import { smoothRoc } from "../src/htest/smoothRoc.js";
 import { rlm, rlmSummary } from "../src/models/rlm.js";
+import { smoothSpline } from "../src/smoothing/smoothSpline.js";
 import { structTS } from "../src/timeseries/structTS.js";
 import { experimentR } from "./helpers/experimentFixture.js";
 
@@ -231,4 +232,21 @@ describe("cauchit link: the highest of several maxima", () => {
     [0.22921657, 0.51635649].forEach((v, i) => expect(f.coefficients[i]).toBeCloseTo(v, 4));
     expect(glm("b ~ u", { u, b }, { family: "binomial", link: "cauchit", start: [0.2, -0.003] }).deviance).toBeCloseTo(82.135, 2);
   });
+});
+
+describe("smoothSpline: nearly equal x are one value by bins about the mean", () => {
+  const x = [3, 1.24, 1.01, 5, 1.26, 4.9, 2.1, 1.49, 1.51, 7, 2.6, 5.3], y = [3, 1, 2, 4, 2, 5, 3, 1, 2, 6, 4, 5], w = [1, 2, 1, 1, 3, 1, 1, 2, 1, 1, 1, 1];
+  // R's x and yin
+  for (const [tol, ux, yin] of [
+    [0.05, [1.01, 1.24, 1.26, 1.49, 1.51, 2.1, 2.6, 3, 4.9, 5, 5.3, 7], [2, 1, 2, 1, 2, 3, 4, 3, 5, 4, 5, 6]],
+    [0.1, [1.01, 1.24, 1.49, 2.1, 2.6, 3, 4.9, 5, 5.3, 7], [2, 1.6, 4 / 3, 3, 4, 3, 5, 4, 5, 6]],
+    [0.5, [1.01, 1.49, 2.1, 2.6, 3, 4.9, 5.3, 7], [5 / 3, 4 / 3, 3, 4, 3, 4.5, 5, 6]],
+    [0.7, [1.01, 1.49, 2.1, 3, 4.9, 7], [5 / 3, 4 / 3, 3.5, 3, 14 / 3, 6]],
+  ] as const) {
+    it(`tol ${tol}`, () => {
+      const f = smoothSpline(x, y, { w, tol });
+      expect(f.x).toEqual(ux);
+      yin.forEach((v, i) => expect(f.yin[i]).toBeCloseTo(v, 12));
+    });
+  }
 });
