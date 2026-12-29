@@ -19,6 +19,8 @@ const LO = 1e-4, HI = 0.9999, PHI_LO = 0.8, PHI_HI = 0.98;
 const ALPHA = [1e-4, 0.003, 0.015, 0.05, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 0.95, 0.9999], SHARE = [0, 0.02, 0.1, 0.35, 0.7, 1], PHI = [0.8, 0.9, 0.98];
 /** How many local minima of the grid are refined. */
 const KEEP = 6;
+/** Around how many of its best points the grid is halved, and how many further local minima found there are refined. */
+const HALVED = 8, FURTHER = 3;
 
 /** What is fitted: the model, the smoothing parameters held fixed, and the criterion. */
 export interface ProfileModel {
@@ -260,13 +262,34 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
       stride *= size[j]!; return ok;
     });
   };
-  const minima = [...value.keys()].filter((i) => value[i]! < Infinity && lowest(i)).sort((p, q) => value[p]! - value[q]!).slice(0, KEEP);
+  const order = [...value.keys()].filter((i) => value[i]! < Infinity).sort((p, q) => value[p]! - value[q]!);
+  // where to start: the point, its states, and the box of its neighbours
+  interface Start { u: number[]; x: Float64Array; lo: number[]; hi: number[] }
+  const starts: Start[] = order.filter(lowest).slice(0, KEEP).map((i) => {
+    const c = indices(i);
+    return { u: c.map((q, j) => levels[j]![q]!), x: found[i]!, lo: c.map((q, j) => levels[j]![Math.max(0, q - 1)]!), hi: c.map((q, j) => levels[j]![Math.min(size[j]! - 1, q + 1)]!) };
+  });
+  // the grid of half the width (phi as it is) around its best points: a top narrower than the grid shows there. A point
+  // is c, in half steps; it is a start when no point beside it, diagonals too, is better
+  const level = (j: number, q: number): number => (levels[j]![q >> 1]! + levels[j]![(q + 1) >> 1]!) / 2;
+  const half = new Map<string, { c: number[]; v: number; x: Float64Array }>();
+  for (const i of order) half.set(indices(i).map((q) => 2 * q).join(), { c: indices(i).map((q) => 2 * q), v: value[i]!, x: found[i]! });
+  const beside = (c: readonly number[]): number[][] => c.reduce<number[][]>((all, q, j) => all.flatMap((e) =>
+    (names[j] === "phi" ? [q] : [q - 1, q, q + 1]).filter((p) => p >= 0 && p <= 2 * (size[j]! - 1)).map((p) => [...e, p])), [[]]);
+  const added: { c: number[]; v: number; x: Float64Array }[] = [];
+  for (const i of names.length > 0 ? order.slice(0, HALVED) : []) for (const c of beside(indices(i).map((q) => 2 * q))) {
+    if (half.has(c.join())) continue;
+    const th = theta(c.map((q, j) => level(j, q))), v = allowed(th) ? states(th, [found[i]!], !wide ? 3 : k <= 2 ? 25 : 5, wide && k <= 2) : Infinity;
+    const e = { c, v, x: x.slice() }; half.set(c.join(), e); if (v < Infinity) added.push(e);
+  }
+  const further = added.filter((e) => beside(e.c).every((c) => !(half.get(c.join())! && half.get(c.join())!.v < e.v))).sort((p, q) => p.v - q.v).slice(0, FURTHER);
+  for (const { c, x: from } of further) starts.push({ u: c.map((q, j) => level(j, q)), x: from, lo: c.map((q, j) => level(j, Math.max(0, q - 1))), hi: c.map((q, j) => level(j, Math.min(2 * (size[j]! - 1), q + 1))) });
 
   // from the best local minima of the grid
   halvings = 45;
   let best: { u: number[]; x: Float64Array; v: number } | null = null;
-  for (const i of minima) {
-    let warm = found[i]!; const end = { u: indices(i).map((q, j) => levels[j]![q]!), x: warm, v: Infinity };
+  for (const start of starts) {
+    let warm = start.x; const end = { u: start.u, x: warm, v: Infinity };
     const f = (u: number[]): number => {
       const th = theta(u); if (!allowed(th)) return 1e10;
       const v = states(th, [warm], 30);
@@ -282,7 +305,8 @@ export function profileFit(y: Float64Array, model: ProfileModel): ProfileFit | n
           const slope = (side(c + h) - side(c - h)) / (2 * h); return Number.isFinite(slope) ? slope : 0;
         });
       };
-      const bfgs = (): void => { try { unreported(() => optim(end.u, f, { method: "L-BFGS-B", gr, lower, upper, control: { factr: 10 } })); } catch { /* the best so far stays */ } warm = end.x; };
+      const bfgs = (lo = lower, hi = upper): void => { try { unreported(() => optim(end.u, f, { method: "L-BFGS-B", gr, lower: lo, upper: hi, control: { factr: 10 } })); } catch { /* the best so far stays */ } warm = end.x; };
+      bfgs(start.lo, start.hi); // first between its neighbours: a first step over the whole range can leave a good top for a lower one
       for (let round = 0; round < 3; round++) { const before = end.v; bfgs(); if (!(before - end.v > 1e-9)) break; }
       // where this may be the best, Nelder-Mead: L-BFGS-B stops at the edge where the limit of beta changes
       if (!best || end.v < best.v + 1) for (let round = 0; round < 6; round++) {

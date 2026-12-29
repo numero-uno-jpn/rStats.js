@@ -7,6 +7,12 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `ets` (and the functions that use it): on some series, found by fuzzing, the search of 1.52.0 stopped at a lower maximum of the likelihood than 1.51.1. The first step of the refinement could leave a good maximum for a lower one beside it, and a maximum narrower than the grid was missed. The refinement now begins between the neighbouring points of the grid, and the grid is halved around its best points. On 574 new random series no fit is lower than with 1.51.1 or 1.52.0; the fits take about a quarter more time than in 1.52.0 and a tenth of that of 1.51.1.
+
 ## 1.52.0 - 2026-12-29
 
 ### Changed

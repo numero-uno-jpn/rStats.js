@@ -100,6 +100,21 @@ describe("ets with the initial states solved for", () => {
     expect(Math.min(...fit.fitted)).toBeGreaterThan(0);
   });
   // ets#400010724: "no model able to be fitted" before
+  // two series of the fuzzing (2026-12-29) where 1.52.0 stopped at a lower top than 1.51.1: -138.3656 and -228.2065
+  it("stays at a good top of the grid when it is refined", () => {
+    const y = [3, 1, 1, 1, 1, 1, 2, 1, 2, 3, 5, 5, 4, 2, 3, 2, 3, 4, 4, 5, 5, 5, 5, 5, 3, 5, 5, 5, 5, 5, 5, 5, 50, 5, 5, 5].map((v) => 100000 + v);
+    const fit = ets(y, { model: "ANN" });
+    expect(fit.loglik).toBeCloseTo(-138.34378, 4);
+    expect(fit.par.alpha).toBeCloseTo(0.10246, 3);
+  });
+
+  it("finds a top narrower than the grid", () => {
+    const y = [7, 30, 17, 10, 24, 33, 17, 21, 16, 15, 5, 24, 8, 29, 12, 8, 24, 35, 18, 17, 18, 17, 4, 22, 4, 27, 9, 9, 23, 32, 14, 16, 18, 16, 7, 18, 6, 26, 12, 11, 21, 35, 16, 21, 18, 14, 8, 23, 12, 30, 15, 10, 23, 35, 18, 20, 18, 19, 3, 21, 9, 33, 13, 13, 25, 36, 18, 18, 18, 17, 5, 19, 6, 28, 10, 9, 19, 32, 13, 14, 14, 14, 3, 21, 7, 24, 10, 6, 20, 34, 14, 18, 14, 14, 1, 16, 5, 27, 11, 11, 20, 32, 14, 18, 16, 17, 4, 19, 7, 28, 11, 7, 22, 30, 14, 13, 15, 17, 6, 18, 9, 30, 12, 11, 24, 37, 15, 17, 19, 19, 3, 24, 13, 34, 16, 14, 26, 38, 23, 24, 18, 18, 7, 21, 11, 31, 16, 12, 24, 36, 15, 22, 20, 18, 7, 24, 12, 32, 15, 11, 26, 35, 16, 21, 19, 19, 5, 20, 9, 26, 10, 7, 20, 37, 12, 17, 16, 16, 4, 18, 9, 28, 12, 6].map((v) => v / 10);
+    const fit = ets(y, { frequency: 12, model: "MAA", damped: false });
+    expect(fit.loglik).toBeCloseTo(-227.7938, 3); // forecast::ets: -227.8533
+    expect(fit.par.gamma).toBeCloseTo(0.0895, 2);
+  });
+
   it("fits a series that the model gives exactly", () => {
     const y = Array.from({ length: 24 }, (_, i) => [1, 2, 1, 3][i % 4]!);
     for (const model of ["AAA", "ANA", "MAA"]) {
