@@ -4,14 +4,16 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-29 16:30 時点)
+## ここから再開 (2026-12-29 18:20 時点)
 
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
 - **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
 - **動いているもの**: nucbox の `~/fuzz/watch1521h` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521h/report.md' | bash ops/nucbox.sh`。
-- **一時的な運転 (2026-12-29 16:35 から)**: `ets` を 10 万件に届かせるため、`fuzz-watch` (`watch1521h`) を一時停止し、`fuzz-ets` で `ets` だけを流している (同じ版、種は 1800000000 から、記録は `~/fuzz/ets1521a`、最長 8 時間)。10 万件に届くか、終わるか、20 分進まないと、nucbox の `~/fuzz/ets1521a/then-resume.sh` が `fuzz-ets` を止めて `fuzz-watch` を再開する。結果は同じフォルダの `then-resume.log`。再開されていなければ `docker start fuzz-watch` (ユーザーの了承済み)。
+- **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。`watch1521h` は自動で再開済み。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。**nucbox には未反映**。束ねた版は `rstats-fuzz` の `lib/v1.52.0-fix-eb7e0e4ce.mjs`、台帳は `cc55a39`。
+- **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
 - **次の一手**
+  1. `eb7e0e4ce` の版への差し替えをユーザーに聞き、`ets` をもう一度 10 万件流す。`watch1521h` の `omega(3)` の未確認 2 種類 (`omega#1700002059`・`#1700028517`) を調べる。
   1. `watch1521h` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
   2. `watch1521g` の終わり近くに出た `clmm | fit | r-nan | se` (2 件、`#1600008687p`、R の標準誤差が NaN) は未判定。
   3. 残った小さなもの: `clmm#1950001019` (最大より 1.8e-5 低い、原因未確認)、台帳の「open」、下の「次にやること」。
