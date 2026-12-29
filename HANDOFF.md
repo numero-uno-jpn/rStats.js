@@ -10,6 +10,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
 - **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
 - **動いているもの**: nucbox の `~/fuzz/watch1521h` (下の「差分ファジングの常時運転」)。読むのは自由: Mac の `rstats-fuzz` で `echo 'head -80 ~/fuzz/watch1521h/report.md' | bash ops/nucbox.sh`。
+- **一時的な運転 (2026-12-29 16:35 から)**: `ets` を 10 万件に届かせるため、`fuzz-watch` (`watch1521h`) を一時停止し、`fuzz-ets` で `ets` だけを流している (同じ版、種は 1800000000 から、記録は `~/fuzz/ets1521a`、最長 8 時間)。10 万件に届くか、終わるか、20 分進まないと、nucbox の `~/fuzz/ets1521a/then-resume.sh` が `fuzz-ets` を止めて `fuzz-watch` を再開する。結果は同じフォルダの `then-resume.log`。再開されていなければ `docker start fuzz-watch` (ユーザーの了承済み)。
 - **次の一手**
   1. `watch1521h` の報告を読み、新しく出た種類の原因を調べる。直すものは手元で直してコミットする。`ets` を 10 万件に届かせるには 1 日以上かかるので、小さな直しのたびには差し替えない。
   2. `watch1521g` の終わり近くに出た `clmm | fit | r-nan | se` (2 件、`#1600008687p`、R の標準誤差が NaN) は未判定。
