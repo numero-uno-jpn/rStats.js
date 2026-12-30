@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1764 件 (箇条書き 1318、表の行 446)、報告 147 件。
+項目 1765 件 (箇条書き 1319、表の行 446)、報告 148 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 294 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 429 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 163 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 164 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 736 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -22,13 +22,13 @@
 |---|---|---|
 | `n/a` | 1545 | 該当しない |
 | `suspected` | 22 | 疑い |
-| `confirmed` | 153 | 確定 |
+| `confirmed` | 154 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1764 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1765 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -62,7 +62,7 @@
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | 推定周辺平均の続き (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
 | 順序のあるモデル (1.25.0) | 52 | 16 | 14 | 3 | 18 |  | 1 |  |
-| 生存時間解析の続き (1.26.0) | 33 | 2 | 7 | 4 | 18 |  | 1 | 1 |
+| 生存時間解析の続き (1.26.0) | 34 | 2 | 7 | 5 | 18 |  | 1 | 1 |
 | メタ分析の続き (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
@@ -93,7 +93,7 @@
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| 生存時間解析 (`survival-analysis`) | 132 | 7 | 32 | 14 | 72 | 1 | 4 | 2 |
+| 生存時間解析 (`survival-analysis`) | 133 | 7 | 32 | 15 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
@@ -117,7 +117,7 @@
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
-| `survival` | 35 | 3 | 11 | 8 | 10 |  | 2 | 1 |
+| `survival` | 36 | 3 | 11 | 9 | 10 |  | 2 | 1 |
 | `forecast` | 32 | 5 | 1 | 9 | 12 | 3 |  | 2 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
@@ -215,7 +215,7 @@
 | `exact` | 55 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 130 | 入出力: 名前、引数、オプション、結果の形 | 1 | 23 | 7 | 85 | 5 | 9 |  |
-| `output` | 264 | メッセージ、警告、表示、ラベル | 13 | 48 | 20 | 158 | 10 | 5 | 10 |
+| `output` | 265 | メッセージ、警告、表示、ラベル | 13 | 48 | 21 | 158 | 10 | 5 | 10 |
 | `intervals` | 173 | 信頼区間と予測区間 | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p 値と検定統計量 | 21 | 15 | 14 | 52 | 6 |  |  |
 | `r-version` | 90 | R やパッケージの版による | 32 | 12 | 20 | 20 | 4 |  | 2 |
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 47 | 28 | 12 | 7 |  |  |  |  |
+| 1.52.1 | 48 | 28 | 12 | 8 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -431,6 +431,7 @@
 | R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | 候補 |  |  | D1758 |
 | R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | 候補 |  |  | D1761 |
 | R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | 候補 |  |  | D1766 |
+| R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | 候補 |  |  | D1767 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -576,6 +577,7 @@
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D1357 | 確定 | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
 | D1360 | 確定 | base-r |  | tmerge の cumevent とオプション (tmerge, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() … |
+| D1767 | 確定 | survival | R148 | 基準の人が新しい人から遠い Cox モデルの生存曲線 (survfit(fit, newdata)): R は、平均の位置の人の生存率を相対リスクで累乗します。0 から遠い共変量 (西暦や体温) と群の交互作用などで … |
 | D1609 | 確定 | sandwich | R144 | tt() のある coxph の頑健分散 (coxph, 1.49.2): robust: true か整数でない重みで cluster() がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R … |
 | D1064 | 確定 | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1496 | 確定 | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
@@ -718,6 +720,7 @@
 - R145 candidate: decide whether to send (survival: survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning)
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
 - R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
+- R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

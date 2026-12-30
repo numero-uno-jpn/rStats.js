@@ -6540,5 +6540,35 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R148",
+    "title": "survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group)",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/coxph-curve-steps.R",
+      "experiments/r-faults-1521/coxph-curve-rotterdam.R"
+    ],
+    "entries": [
+      "D1767"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

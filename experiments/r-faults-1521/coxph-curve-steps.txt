@@ -1,0 +1,43 @@
+[1] ‘3.8.12’
+
+## temp * g  means of the columns: 36.855 0 18.402  coefficients: -0.3121 -48.053 1.3038 
+      time surv exp_minus_cumhaz surv_centred
+ [1,]  2.0    0        0.9719998    0.9719998
+ [2,]  3.1    0        0.9439996    0.9439996
+ [3,]  4.6    0        0.9161482    0.9161482
+ [4,]  6.3    0        0.8885209    0.8885209
+ [5,] 10.6    0        0.8603311    0.8603311
+ [6,] 12.5    0        0.8324260    0.8324260
+ [7,] 15.6    0        0.8046290    0.8046290
+ [8,] 21.2    0        0.7769939    0.7769939
+ [9,] 21.7    0        0.7495243    0.7495243
+[10,] 22.2    0        0.7222497    0.7222497
+[11,] 25.8    0        0.6947475    0.6947475
+[12,] 26.3    0        0.6672436    0.6672436
+largest |surv - exp(-cumhaz)|: 0.9719998  after centring: 1.110223e-16 
+distinct values of surv: 1 of 39 deaths at distinct times
+
+## temp + g  means of the columns: 36.855 0  coefficients: 0.35172 -0.013663 
+      time      surv exp_minus_cumhaz surv_centred
+ [1,]  2.0 0.9745112        0.9745112    0.9745112
+ [2,]  3.1 0.9490224        0.9490224    0.9490224
+ [3,]  4.6 0.9235801        0.9235801    0.9235801
+ [4,]  6.3 0.8980203        0.8980203    0.8980203
+ [5,] 10.6 0.8723200        0.8723200    0.8723200
+ [6,] 12.5 0.8464275        0.8464275    0.8464275
+ [7,] 15.6 0.8205786        0.8205786    0.8205786
+ [8,] 21.2 0.7947186        0.7947186    0.7947186
+ [9,] 21.7 0.7688471        0.7688471    0.7688471
+[10,] 22.2 0.7429320        0.7429320    0.7429320
+[11,] 25.8 0.7169510        0.7169510    0.7169510
+[12,] 26.3 0.6911376        0.6911376    0.6911376
+largest |surv - exp(-cumhaz)|: 1.110223e-16  after centring: 1.110223e-16 
+distinct values of surv: 39 of 39 deaths at distinct times
+temp around 0 : largest |surv - exp(-cumhaz)| = 1.11e-16  first and median survival 0.972 0.452521  exp(-cumhaz) 0.972 0.452521 
+temp around 37 : largest |surv - exp(-cumhaz)| = 0.972  first and median survival 0 0  exp(-cumhaz) 0.972 0.452521 
+temp around 100 : largest |surv - exp(-cumhaz)| = 0.972  first and median survival 0 0  exp(-cumhaz) 0.972 0.452521 
+temp around 500 : largest |surv - exp(-cumhaz)| = 0.972  first and median survival 0 0  exp(-cumhaz) 0.972 0.452521 
+temp around 2000 : largest |surv - exp(-cumhaz)| = 0  first and median survival 0 0  exp(-cumhaz) 0 0 
+Warning message:
+In coxph.fit(X, Y, istrat, offset, init, control, weights = weights,  :
+  Ran out of iterations and did not converge

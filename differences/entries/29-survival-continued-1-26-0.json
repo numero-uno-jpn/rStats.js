@@ -1058,6 +1058,57 @@
       ]
     },
     {
+      "id": "D1767",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Survival curves of a Cox model whose reference profile is far from the new one** (`survfit(fit, newdata)`): R raises the survival of the profile at the means to the power of the relative risk. Where the two are far apart, as with an interaction of a covariate far from 0 (a year, a temperature) and a group, that survival is 1 or 0 but for rounding, and the curve is 0 throughout or moves in steps, without a warning. With survival's own `rotterdam` data and `Surv(dtime, death) ~ year * chemo + age`, the survival at 1988, chemo 1, age 50 is 0 at all times, and its limits NaN; from the cumulative hazard of the same object, which is right, it is 0.238 at the end. rStats.js gives exp(−cumulative hazard), as R does after the covariate is centred.",
+        "ja": "- **基準の人が新しい人から遠い Cox モデルの生存曲線** (`survfit(fit, newdata)`): R は、平均の位置の人の生存率を相対リスクで累乗します。0 から遠い共変量 (西暦や体温) と群の交互作用などで 2 人が遠く離れると、基準の生存率が丸めの範囲で 1 か 0 になり、曲線は全期間 0 になるか、とびとびに動きます。警告は出ません。survival に付属の `rotterdam` で `Surv(dtime, death) ~ year * chemo + age` を当てはめると、1988 年・chemo 1・50 歳の生存率は全期間 0、限界は NaN です。同じオブジェクトの累積ハザードは正しく、そこから求めると最後でも 0.238 です。rStats.js は exp(−累積ハザード) を返し、共変量を中心化した R と一致します。"
+      },
+      "functions": [
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "surv and exp(-cumhaz) of the same survfit object differ (0 and 0.238 to 1); after centring the covariate R agrees with exp(-cumhaz)"
+      },
+      "reports": [
+        "R148"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/coxph-curve-steps.R",
+        "experiments/r-faults-1521/coxph-curve-steps.txt",
+        "experiments/r-faults-1521/coxph-curve-rotterdam.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1488",
       "kind": "item",
       "section": {
