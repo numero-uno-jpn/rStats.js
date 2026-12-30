@@ -16086,7 +16086,10 @@
         "R143"
       ],
       "evidence": [
-        "experiments/w148/b3b/03-nagq-weight0-typeII.txt"
+        "experiments/w148/b3b/03-nagq-weight0-typeII.txt",
+        "experiments/lmer-type2-1521/lmertest.R",
+        "experiments/lmer-type2-1521/lmertest.txt",
+        "experiments/lmer-type2-1521/exact.txt"
       ],
       "followUp": [],
       "review": {

@@ -1,0 +1,36 @@
+Loading required package: lme4
+Loading required package: Matrix
+
+Attaching package: ‘lmerTest’
+
+The following object is masked from ‘package:lme4’:
+
+    lmer
+
+The following object is masked from ‘package:stats’:
+
+    step
+
+Warning messages:
+1: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+2: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+                    Estimate      Std. Error            df
+(Intercept)  0.8493645352428 0.0616517221126 14.1369690337
+x1          -0.0577582204211 0.0517048703683 52.5320736993
+gdrug2      -0.0560087991027 0.0542679976494 50.6743903559
+gdrug3      -0.1490976446330 0.0546408800823 51.9225228138
+gplacebo    -0.0128661986538 0.0550174012587 52.8916087348
+x1:gdrug2    0.0880350633760 0.0681303914782 52.0932411165
+x1:gdrug3    0.0808835324978 0.0640883185948 51.5866382033
+x1:gplacebo  0.0577573525095 0.0517064394701 52.5328596017
+divided by 1 F2 0.00376630371 3.58897099515 0.70307072004 F3 0.00289693971 3.58897099515 0.70307072004 
+divided by 1e-04 F2 0.00376637507 3.58897090966 0.70307040670 F3  3.42416578 89.06991365  1.31242086 
+divided by 0.01 F2 0.00376637267 3.58897091234 0.70307041706 F3 0.00289692368 3.58897091234 0.70307041706 
+divided by 100 F2 0.00376700296 3.58897018007 0.70306767322 F3 0.00289678258 3.58897018007 0.70306767322 
+divided by 10000 F2 0.00376681347 3.58897040078 0.70306849867 F3 0.00289682513 3.58897040078 0.70306849867 
+divided by 1236 F2 0.00376700365 3.58897017924 0.70306767021 F3 0.00289678242 3.58897017924 0.70306767021 
+There were 12 warnings (use warnings() to see them)
+   (Intercept) x1 gdrug2 gdrug3 gplacebo x1:gdrug2 x1:gdrug3  x1:gplacebo
+x1           0  1      0      0        0         0         0 0.9999996979
