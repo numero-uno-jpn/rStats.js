@@ -2,14 +2,14 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1768 entries (1322 list items, 446 table rows) and 151 reports.
+1769 entries (1323 list items, 446 table rows) and 152 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 294 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 430 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-fails` | 431 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 166 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 736 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
@@ -22,13 +22,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `n/a` | 1545 | not a question of a bug in R |
 | `suspected` | 22 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 157 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 158 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 44 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1768 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1769 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -62,7 +62,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Estimated marginal means (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | Estimated marginal means, continued (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
 | Ordinal models (1.25.0) | 53 | 16 | 14 | 4 | 18 |  | 1 |  |
-| Survival, continued (1.26.0) | 35 | 2 | 8 | 5 | 18 |  | 1 | 1 |
+| Survival, continued (1.26.0) | 36 | 2 | 9 | 5 | 18 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | Tests, the rest (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
@@ -93,7 +93,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | Mixed models (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| Survival analysis (`survival-analysis`) | 135 | 7 | 33 | 16 | 72 | 1 | 4 | 2 |
+| Survival analysis (`survival-analysis`) | 136 | 7 | 34 | 16 | 72 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 501 | 76 | 117 | 38 | 241 | 13 | 8 | 8 |
+| `base-r` | 502 | 76 | 118 | 38 | 241 | 13 | 8 | 8 |
 | `lme4` | 72 | 11 | 14 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
@@ -214,7 +214,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `random` | 158 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
 | `exact` | 55 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
-| `interface` | 130 | the interface: names, arguments, options, the shape of results | 1 | 23 | 7 | 85 | 5 | 9 |  |
+| `interface` | 131 | the interface: names, arguments, options, the shape of results | 1 | 24 | 7 | 85 | 5 | 9 |  |
 | `output` | 266 | messages, warnings, printing and labels | 13 | 48 | 22 | 158 | 10 | 5 | 10 |
 | `intervals` | 173 | confidence and prediction intervals | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p-values and test statistics | 21 | 15 | 14 | 52 | 6 |  |  |
@@ -278,7 +278,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 51 | 28 | 13 | 10 |  |  |  |  |
+| 1.52.1 | 52 | 28 | 14 | 10 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -435,6 +435,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | candidate |  |  | D1768 |
 | R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | candidate |  |  | D1769 |
 | R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | candidate |  |  | D1770 |
+| R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | candidate |  |  | D1771 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -584,6 +585,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1360 | confirmed | base-r |  | tmerge's cumevent and options (tmerge, 1.35.1): R's cumevent counts the events at or before a subject's … |
 | D1767 | confirmed | survival | R148 | Survival curves of a Cox model whose reference profile is far from the new one (survfit(fit, newdata)): R … |
 | D1770 | confirmed | base-r | R151 | survfit of a coxph fit where a level of a character column is only in rows left out for a missing value: R … |
+| D1771 | confirmed | base-r | R152 | survfit with newdata of a coxph fit to data with no events and a factor: R stops ("contrasts can be applied … |
 | D1609 | confirmed | sandwich | R144 | Robust variance of coxph with tt() (coxph, 1.49.2): with robust: true, or weights that are not integers, and … |
 | D1064 | confirmed | metafor |  | AIC of rma.mv with one GEN column (rmaMv, 1.35.0): rmaMv counts the estimated parameters; metafor counts one … |
 | D1496 | confirmed | meta |  | meta's Mantel-Haenszel estimate with a missing event count (metabin, metainc; 1.47.0): meta's Mantel-Haenszel … |
@@ -730,6 +732,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
 - R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
+- R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

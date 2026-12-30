@@ -4,17 +4,17 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-31 05:20 時点)
+## ここから再開 (2026-12-31 06:30 時点)
 
-### 最初にすること: 残っていた 97 種類の判定 (ユーザーの了承済み 2026-12-31。まだ 1 つも判定していない)
+### 最初にすること: `watch1521m` の丸 1 日分 (14:00 ごろ) を読み、版の差し替えを相談する
 
-- **何か**: `watch1521m` に出ている種類のうち、台帳で `open` (12-25 に「未判定」で載せたまま) の 97 種類、2,600 件。未判定の集計 (`new.sh`) は台帳に載っていない種類だけを数えるので、外れていた。一覧と例は `experiments/fuzz-data-again/open-kinds.ja.md`。同じ文書の 16 種類 (台帳で「rStats.js の誤り」) も、直した版で違いが消えるかを確かめる。
-- **順番**: ふつうのデータで多いものから。`rq` (信頼区間と標準誤差、5 種類 828 件)、`rma(REML)` (R のエラー、418 件)、`tsTools(holtWinters)` (435 件)、`arima(CSS-ML)`、`glmNb`、`glm`、`coxph`、`lmer`、`clm` など。rStats.js の側かもしれないもの (`arima` の標準誤差が NaN など) を先に。
-- **道具**: `experiments/fuzz-data-again/tools/` (使い方は README.ja.md)。scratchpad は新しいセッションで変わるので、`T` を決めて `bundle.sh` から始める。
-- **判定の後**: R の誤りは D 番号で登録 (`differences.mjs add`、すぐ前の番号は D1765)、rStats.js の誤りは直して試験と CHANGELOG、台帳 (`rstats-fuzz/config/ledger.json`) と log.ja.md に書いてコミットし、台帳を nucbox へ送る (承認不要)。
-- **その後 (ユーザーに伝えた案。了承は 97 種類の判定の分だけ)**: 件数の少ない `emmeans` (3,280)・`clm` (6,242)・`lmer`・`glmer` (約 1.1 万ずつ) を増やす。呼ぶ関数を広げる (今は約 120、公開は 848)。R を使わない検査の 247 種類 (延べ約 181 万件) の内訳を見る。
-- **14:00 ごろ**: `watch1521m` の丸 1 日分の報告を読み、版の差し替えを相談する (差し替えは都度了承。前に `ops/totals.sh` を実行してコミット)。nucbox の版にまだない直し: `geeglm`・`step`・`emmeans`・`arima`・`rmaMv`・正確検定の許容幅 (D1764)。
-- **待っているもの**: #262 (Studio・Sheets の mid-p の説明の書き足し。返信が来たらユーザーに知らせる)。#254 の題名を 1.52.1 に入れるかはユーザーの判断待ち。
+- **97 種類の判定は済んだ** (`experiments/fuzz-data-again/open-kinds.ja.md`、`log.ja.md` の最後)。R の側 65、同点 25、rStats.js の誤り 7。例を 3〜5 件ずつ見た判定で、全件ではない。台帳は nucbox に送付済み。台帳にまだ `open` が 261 種類あるが、`watch1521m` で見えていたのは今回の分だけ。
+- **直した誤り** (CHANGELOG の Unreleased): `arima` の CSS-ML (`f3a48930c`)、`nls` と `glmNb` (`95b80fb98`)、`geeglm` (`5f67ccddb`)、`lm` の影響の指標 (`31dc2ca5c`)。前後の比較と関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
+- **登録した R の誤り**: D1766〜D1771 (報告の候補 R147〜R152、未送信)。重いのは D1767・R148: `survfit(coxph, newdata)` の生存率が、基準の人が遠いと 0 になる (survival の `rotterdam` でも起きる)。survival への報告は 1 件ずつユーザーの確認が要る。
+- **差し替え** (都度了承。前に `rstats-fuzz` の `ops/totals.sh` を実行してコミット)。nucbox の版にまだない直し: `geeglm` (2 回分)・`step`・`emmeans`・`arima` (CSS-ML も)・`rmaMv`・`nls`・`glmNb`・`lm` の影響の指標・正確検定の許容幅 (D1764)。
+- **残した弱点**: `arima` の ML で、単位円上に MA の根が 2 つある例 (2400000044p、最大より 0.040 低い)。`clmConfint` は最大のない当てはめで 20〜30 秒かかる。`rlm` の完全な共線、分離したデータの `coxZph`。
+- **その後 (案。未了承)**: 件数の少ない `emmeans`・`clm`・`lmer`・`glmer` を増やす。呼ぶ関数を広げる (今は約 120、公開は 848)。R を使わない検査の 247 種類の内訳を見る。
+- **待っているもの**: #254 の題名を 1.52.1 に入れるかはユーザーの判断待ち。#262 は返信が来た (Studio が mid-p の両側 p 値の定義を 8 言語で追加、`28f790f9`。公開中の 0.3.0 には入らず次の版から。返信不要)。
 
 ### ここまでの経緯 (2026-12-30 16:10 から)
 

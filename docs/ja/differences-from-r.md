@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (166)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (430)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (431)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (294)
 - [意図的な違い](#design-choice) (736)
 - [R に合わせた挙動](#matched) (68)
@@ -766,6 +766,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1735 | 1.52.1 | イベントのない層別 Cox モデルの曲線 | (`coxph` の当てはめの `survfit`): survival 3.8-12 は "subscript out of bounds" で止まります。rStats.js の曲線は 1 のままです。 | R: survival; R の誤り: 疑い; 報告: R133 |
 | D1759 | 1.52.1 | 遠く離れた値が 1 つある共変量の、重み付きの `coxph` | 30 行で x1 が 35〜38 の中に 3680 が 1 つあると、survival は "infinite argument in coxph.wtest" で止まります。x1 が 1e12 前後で、群に 1 行だけの行が 1e16 の例では、係数が両方とも NA になります。rStats.js はどちらも、式どおりに書いた部分尤度の最大 (対数尤度 -92.12855 と -78.45019) を返します。2 つ目では、係数が無限大かもしれないと警告します。 | R: survival |
 | D1770 | 1.52.1 | 文字の列の水準が、欠測で除かれる行にしかないときの、`coxph` の当てはめの `survfit` | `newdata` にその水準がなくても、R は "factor g has new levels c" で止まります (`predict` は動きます)。rStats.js は曲線を返します。値は、その行を先に除いた R と同じです。 | 線形モデルと分散分析; R: R 本体; R の誤り: 確定; 報告: R151 |
+| D1771 | 1.52.1 | 事象が 1 件もなく、因子のあるデータの `coxph` の当てはめに `newdata` を渡した `survfit` | R は止まります ("contrasts can be applied only to factors with 2 or more levels"、"non-conformable arguments"、"length of 'dimnames' [2] not equal to array extent")。そのような当てはめには `xlevels` がないためです。rStats.js は曲線を返します。値はどの時点でも 1 で、`newdata` のないときや因子のないときの R と同じです。 | R: R 本体; R の誤り: 確定; 報告: R152 |
 
 <a id="r-fails-meta-analysis"></a>
 

@@ -1162,6 +1162,57 @@
       ]
     },
     {
+      "id": "D1771",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`survfit` with `newdata` of a `coxph` fit to data with no events and a factor**: R stops (\"contrasts can be applied only to factors with 2 or more levels\", \"non-conformable arguments\" or \"length of 'dimnames' [2] not equal to array extent\"), because such a fit has no `xlevels`. rStats.js gives the curves, which are 1 at every time, as R does without `newdata` or without a factor.",
+        "ja": "- **事象が 1 件もなく、因子のあるデータの `coxph` の当てはめに `newdata` を渡した `survfit`**: R は止まります (\"contrasts can be applied only to factors with 2 or more levels\"、\"non-conformable arguments\"、\"length of 'dimnames' [2] not equal to array extent\")。そのような当てはめには `xlevels` がないためです。rStats.js は曲線を返します。値はどの時点でも 1 で、`newdata` のないときや因子のないときの R と同じです。"
+      },
+      "functions": [
+        "coxph",
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the fit has no xlevels when no row has an event; the same calls work without a factor, without newdata, and with events"
+      },
+      "reports": [
+        "R152"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/coxph-no-events.R",
+        "experiments/r-faults-1521/coxph-no-events.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:base-r",
+        "topic:interface"
+      ]
+    },
+    {
       "id": "D1488",
       "kind": "item",
       "section": {

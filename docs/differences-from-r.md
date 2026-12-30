@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (166)
-- [Where R fails and rStats.js returns a value](#r-fails) (430)
+- [Where R fails and rStats.js returns a value](#r-fails) (431)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (294)
 - [Deliberate differences](#design-choice) (736)
 - [Behaviour matched to R](#matched) (68)
@@ -765,6 +765,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1735 | 1.52.1 | The curves of a stratified Cox fit without events | (`survfit` of a `coxph` fit): survival 3.8-12 stops with "subscript out of bounds"; the curves of rStats.js stay at 1. | R: survival; error of R: suspected; reports: R133 |
 | D1759 | 1.52.1 | A weighted `coxph` with one far value of the covariate | with x1 between 35 and 38 and one value of 3680 on 30 rows, survival stops ("infinite argument in coxph.wtest"). With x1 near 1e12 and one value of 1e16, the only row of its group, both coefficients are NA. rStats.js gives the maximum of the partial likelihood written out in both (log-likelihoods -92.12855 and -78.45019), in the second with the warning that a coefficient may be infinite. | R: survival |
 | D1770 | 1.52.1 | `survfit` of a `coxph` fit where a level of a character column is only in rows left out for a missing value | R stops with "factor g has new levels c", also where `newdata` has no such level (`predict` works). rStats.js gives the curves, which are R's after the rows are removed from the data. | Linear models and ANOVA; R: base R; error of R: confirmed; reports: R151 |
+| D1771 | 1.52.1 | `survfit` with `newdata` of a `coxph` fit to data with no events and a factor | R stops ("contrasts can be applied only to factors with 2 or more levels", "non-conformable arguments" or "length of 'dimnames' [2] not equal to array extent"), because such a fit has no `xlevels`. rStats.js gives the curves, which are 1 at every time, as R does without `newdata` or without a factor. | R: base R; error of R: confirmed; reports: R152 |
 
 <a id="r-fails-meta-analysis"></a>
 

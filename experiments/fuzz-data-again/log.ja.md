@@ -413,3 +413,7 @@ rStats.js の誤りはない。`rstats-fuzz` の台帳に判定を書いた。RE
 - `coxZph | zph | value | p`: 2400479672 は R の対数尤度が最大に届かない (D1768)。ほかも rStats.js の対数尤度が高い。例 2400479672・2400544774・2400554760
 
 「誤り」としていた 16 種類は、直した版で step・emmeans・arima・rmaMv・geeglm(gaussian) の例が消えた。smoother の残りは D1709。glm(probit)・coxZph の特異・rlm の完全な共線・survreg は、分離や共線のデータの例で、後回しのまま。
+
+## watch1521m: 06:15 の 1 種類 (2026-12-31)
+
+- `coxph | curves | r-error | l#ngth of 'dimnam#s' [#] not #qual to array #xt#nt`: 事象のないデータで `survfit(newdata=)` が止まる R の誤り (D1771・R152)。上の `contrasts ...` の種類と原因は同じで、当てはめに `xlevels` がない。例 2400040334
