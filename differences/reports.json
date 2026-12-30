@@ -6599,5 +6599,34 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R150",
+    "title": "summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9)",
+    "package": "car",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/aov-units.R"
+    ],
+    "entries": [
+      "D1769"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

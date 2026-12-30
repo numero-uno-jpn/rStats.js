@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1766 entries (1320 list items, 446 table rows) and 149 reports.
+1767 entries (1321 list items, 446 table rows) and 150 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 294 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 429 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 165 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 166 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 736 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -22,13 +22,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `n/a` | 1545 | not a question of a bug in R |
 | `suspected` | 22 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 155 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 156 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 44 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1766 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1767 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 266 | 11 | 232 | 12 | 11 |  |  |  |
-| Deliberate differences | 361 | 29 | 35 | 26 | 252 | 6 | 2 | 11 |
+| Deliberate differences | 362 | 29 | 35 | 27 | 252 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -88,7 +88,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Multiple comparisons (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
-| Linear models and ANOVA (`linear-models-and-anova`) | 84 | 11 | 25 | 6 | 38 | 1 | 2 | 1 |
+| Linear models and ANOVA (`linear-models-and-anova`) | 85 | 11 | 25 | 7 | 38 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
@@ -132,9 +132,9 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `pwr` | 16 | 3 | 9 | 1 | 3 |  |  |  |
 | `TOSTER` | 16 | 2 | 4 | 4 | 6 |  |  |  |
 | `psych` | 15 | 4 | 1 | 2 | 7 |  |  | 1 |
+| `car` | 14 | 1 | 7 | 1 | 4 | 1 |  |  |
 | `haven` | 14 |  | 1 | 1 | 12 |  |  |  |
 | `ca` | 13 |  | 3 | 6 | 2 |  | 1 | 1 |
-| `car` | 13 | 1 | 7 |  | 4 | 1 |  |  |
 | `coxme` | 13 | 3 | 3 | 1 | 5 |  |  | 1 |
 | `sandwich` | 13 | 1 |  | 2 | 10 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
@@ -206,8 +206,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 199 | invariance under the units: data scaled by powers of ten or two, a large common value | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 83 | ties and tied ranks | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 279 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 27 | 69 | 21 | 132 | 13 | 1 | 16 |
-| `missing` | 177 | missing values (NA, NaN in data) | 3 | 60 | 17 | 84 | 11 |  | 2 |
+| `degenerate` | 280 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 27 | 69 | 22 | 132 | 13 | 1 | 16 |
+| `missing` | 178 | missing values (NA, NaN in data) | 3 | 60 | 18 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 281 | iterations and optimisers: where they stop, maxima, starting values | 71 | 56 | 14 | 109 | 11 | 4 | 16 |
@@ -278,7 +278,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 49 | 28 | 12 | 9 |  |  |  |  |
+| 1.52.1 | 50 | 28 | 12 | 10 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -433,6 +433,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | candidate |  |  | D1766 |
 | R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | candidate |  |  | D1767 |
 | R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | candidate |  |  | D1768 |
+| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | candidate |  |  | D1769 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -474,6 +475,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1731 | suspected | metafor | R132 | Printing an rma.mv fit whose inner factor has one level (rmaMv with struct "UN"): metafor 5.2.1 makes the … |
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1429 | confirmed | base-r |  | ksmooth with a missing value (ksmooth; 1.43.0, revised in 1.47.0): R's ksmooth gives NA at the evaluation … |
+| D1769 | confirmed | car | R150 | The sphericity correction of aov_ez depends on the unit of the response (aovEz): with 5 subjects and 4 … |
 | D1656 | confirmed | base-r | R088 | The continuity correction of propTest for two groups with given p (1.49.2): it does not exceed the distance … |
 | D1657 | confirmed | base-r | R085 | The expected count of a comparison of two rates (poissonTest with two counts and r other than 1, 1.49.2) … |
 | D1697 | confirmed |  | R087 | The p-value of Mauchly's test (mauchlyTest, aovEz, 1.49.2): the third term of the expansion has 3p, p the … |
@@ -724,6 +726,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
 - R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
 - R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
+- R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

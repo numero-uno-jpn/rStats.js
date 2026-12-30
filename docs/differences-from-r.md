@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (165)
+- [Where R is in error](#r-bug) (166)
 - [Where R fails and rStats.js returns a value](#r-fails) (429)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (294)
 - [Deliberate differences](#design-choice) (736)
@@ -158,6 +158,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1671 | 1.49.2 | loess with unequal prior weights | : one.delta and two.delta, and with them s, the standard errors and the F of `anovaLoess`, belong to the weighted sum of squares, so that at a very large span s is `lm`'s sigma; R's are those of the unweighted operator (s 1.0447 for 1.0549). The fit and enp are R's. | Smoothing; R: base R; error of R: confirmed; reports: R093 |
 | D1697 | 1.49.2 | The p-value of Mauchly's test | (`mauchlyTest`, `aovEz`, 1.49.2): the third term of the expansion has 3p, p the dimension tested; R has 3 times the number of measurements, so that the same hypothesis tested on the contrasts gives another p. The largest change of p seen is 1.7e-3; with two or three measurements there is none. | error of R: confirmed; reports: R087 |
 | D1722 | 1.52.1 | The generalized eta squared of one within-subject factor with two equal error sums of squares | (`aovEz`): the sums of squares of the subjects and of the error both belong in the denominator. For 5 subjects with SS 0.4 (factor), 5.6 (subjects) and 5.6 (error) it is 0.4 / 11.6 = 0.0345; afex 1.5.1's `aov_ez` gives 0.0667 = 0.4 / 6.0, as if equal sums were counted once. | R: afex; error of R: suspected; reports: R129 |
+| D1769 | 1.52.1 | The sphericity correction of `aov_ez` depends on the unit of the response | (`aovEz`): with 5 subjects and 4 conditions, a response of 1e8 to 3e8 gives F = 4.919 with p = 0; the same data divided by 2.35e8 give 3 and 12 degrees of freedom and p = 0.0187. With 4 subjects and a response near 1e-4 the correction of an interaction is missing (3 and 9 degrees of freedom, p = 0.406), and there after a multiplication by 1947 (1.157 and 3.470, p = 0.381). car decides whether the error matrix is singular on the scale of the response. rStats.js gives the corrected test in every unit (p = 0.0647 and 0.381). | R: car; error of R: confirmed; reports: R150 |
 
 <a id="r-bug-generalized-linear-models"></a>
 
