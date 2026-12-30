@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 286 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 424 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 162 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 734 | rStats.js の設計上の選択 |
+| `r-bug` | 161 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 735 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -21,9 +21,9 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1533 | 該当しない |
-| `suspected` | 19 | 疑い |
-| `confirmed` | 153 | 確定 |
-| `not-a-bug` | 43 | 誤りではない |
+| `suspected` | 17 | 疑い |
+| `confirmed` | 154 | 確定 |
+| `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -35,7 +35,7 @@
 | 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
-| R が失敗し、rStats.js が値を返す場合 | 266 | 11 | 232 | 13 | 10 |  |  |  |
+| R が失敗し、rStats.js が値を返す場合 | 266 | 11 | 232 | 12 | 11 |  |  |  |
 | 意図的な違い | 356 | 24 | 35 | 26 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 32 |  |  | 3 | 16 | 1 | 12 |  |
@@ -88,7 +88,7 @@
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 84 | 11 | 25 | 7 | 37 | 1 | 2 | 1 |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 84 | 11 | 25 | 6 | 38 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 161 | 22 | 34 | 4 | 85 | 7 | 1 | 8 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 499 | 75 | 116 | 39 | 240 | 13 | 8 | 8 |
+| `base-r` | 499 | 75 | 116 | 38 | 241 | 13 | 8 | 8 |
 | `lme4` | 70 | 11 | 13 | 7 | 34 |  | 3 | 2 |
 | `metafor` | 53 | 12 | 11 | 3 | 21 | 6 |  |  |
 | `emmeans` | 49 | 8 | 11 | 3 | 21 |  | 4 | 2 |
@@ -206,7 +206,7 @@
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 193 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 35 | 104 | 3 | 49 |  |  | 2 |
 | `ties` | 81 | 同順位 | 5 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 277 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 26 | 68 | 22 | 131 | 13 | 1 | 16 |
+| `degenerate` | 277 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 26 | 68 | 21 | 132 | 13 | 1 | 16 |
 | `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 18 | 83 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
@@ -274,7 +274,7 @@
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 18 | 23 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
-| 1.49.2 | 109 | 16 | 7 | 32 | 51 | 1 |  | 2 |
+| 1.49.2 | 109 | 16 | 7 | 31 | 52 | 1 |  | 2 |
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
@@ -453,7 +453,6 @@
 | D0262 | 確定 | DescTools | R015 | JonckheereTerpstraTest (DescTools) の両側 p 値 — 1 を超えることがある — 最大 1 |
 | D0263 | 確定 | DescTools, clinfun | R015 | R 4.6 での JonckheereTerpstraTest (DescTools 0.99.60) の正確な p 値 — 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の x) で … |
 | D0280 | 確定 | base-r | R032 | 欠測値のあるブロック (行) を含む quade.test(y)。例: y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17), c(13,15,18) … |
-| D1702 | 疑い | base-r |  | どの対象者でも同じ (丸めを除く) 対比の mauchly.test (m <- outer(c(5.1, 0.3, 7.7, 2.2, 9.4), c(0.3, 1.9, 2.4) … |
 | D0359 | 確定 |  | R036 | pbeta(-1, 0, 2)、pbeta(-1, 0, 0) (形状が無限大のときも) — 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる — 0 |
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
 | D1010 | 確定 | survival |  | x2 が定数 (またはリスク集合の中で情報がない) の coxph(Surv(t, s) ~ x1 + x2) で、fit が反復切れになるとき (x1 が事象を順に並べる) — x2 の係数を 0 … |
@@ -499,7 +498,7 @@
 | D1076 | 確定 | powerSurvEpi |  | パイロットデータの powerCT と ssizeCT (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / … |
 | D1597 | 確定 | WebPower |  | 負の r の WebPower の wp.correlation (wpCorrelation, 1.49.2): \|r\| をとるので、rho0 が 0 以外だと r = −0.3 の検出力が 0.3 の値になり、r … |
 | D1606 | 確定 | pwr | R127 | 片側で sig.level が 0.5 を超える pwr.r.test (pwrRTest, 1.49.2): pwr は臨界の相関を正の平方根にとるので、1 − sig.level の検出力になります (r = … |
-| D1683 | 疑い | base-r |  | powerPropTest の未知の割合 (1.49.2): [0, 1] の中の根を返します。既知の割合の通常の側にあればそれを、なければ反対側のものを R の警告つきで、どちらにもなければエラーです。R … |
+| D1683 | 確定 | base-r |  | powerPropTest の未知の割合 (1.49.2): [0, 1] の中の根を返します。既知の割合の通常の側にあればそれを、なければ反対側のものを R の警告つきで、どちらにもなければエラーです。R … |
 | D1051 | 確定 | lme4 |  | 分散パラメータのある family のブートストラップの標準偏差 (method: "boot" の confintGlmer、1.35.0): lme4 の confint(method = "boot") … |
 | D1053 | 確定 | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 確定 | lme4 | R138 | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
@@ -550,7 +549,7 @@
 | D1251 | 確定 | base-r |  | h が 1 未満の fourier (fourier, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = … |
 | D1252 | 確定 |  |  | lambda·z + 1 < 0 での invBoxCox のバイアス調整 (invBoxCox, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda … |
 | D1665 | 確定 | tseries | R110 | type "F" の terasvirtaTest と whiteTest の残差の自由度 (1.49.2): 大きい方の回帰の n − 2 lag − 1 − df です。tseries は n − lag − df … |
-| D1705 | 疑い |  |  | MA の項と欠測値のある method "CSS" の arima: R は最初の欠測値より後の観測値をすべて使いません (後ろの値を 5 倍しても推定値が変わりません)。rStats.js … |
+| D1705 | 確定 |  |  | MA の項と欠測値のある method "CSS" の arima: R は最初の欠測値より後の観測値をすべて使いません (後ろの値を 5 倍しても推定値が変わりません)。rStats.js … |
 | D1744 | 疑い | forecast | R135 | auto.arima が大きな単位の系列の平均を落とす (autoArima): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) … |
 | D1730 | 疑い | forecast | R131 | 平均が負になる乗法誤差のモデル (ets): このモデルでは、1 期先の平均が正でなければなりません。forecast の ets は、そうでない当てはめを返すことがあります。正の値 22 個 (3.6e-5 から … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
@@ -581,7 +580,7 @@
 | D0907 | 確定 |  | R048 | smooth (tukeySmooth): R 4.6.2 までは、S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す。R 4.6.2 patched … |
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
 | D1511 | 確定 | base-r |  | 5 点より少ない周期の super smoother (supsmu の periodic: true; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R … |
-| D1709 | 確定 |  |  | smooth.spline は、曲線がほぼ全点を通る所で GCV の偽の最小を選びます: そこでは残差も 1 - df/n も引き算の丸めだけになり、その比が何桁も小さくなることがあります。10〜100 … |
+| D1709 | 疑い |  |  | smooth.spline は、曲線がほぼ全点を通る所で GCV の偽の最小を選びます: そこでは残差も 1 - df/n も引き算の丸めだけになり、その比が何桁も小さくなることがあります。10〜100 … |
 | D1219 | 確定 | base-r | R077 | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
 | D0917 | 確定 |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
 | D1164 | 確定 | base-r |  | 制御を拒否する L-BFGS-B (optim、structTS; 1.35.1): R の L-BFGS-B が目的関数を評価する前に停止する場合 (lmm が 1 未満で "ERROR: M .LE. … |
@@ -704,7 +703,6 @@
 - D1121 r-bug (confirmed) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
-- D1702 r-bug (suspected) without a report: | `mauchly.test` on contrasts that are the same for every subject up to rounding
 - D1010 r-bug (confirmed) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (confirmed) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1429 r-bug (confirmed) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `
@@ -728,7 +726,7 @@
 - D1598 r-bug (confirmed) without a report: - **`powerPaired2x2` with a null odds ratio other than 1** (1.49.2): exact2x2 ta
 - D1076 r-bug (confirmed) without a report: - **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the
 - D1597 r-bug (confirmed) without a report: - **WebPower's `wp.correlation` with a negative r** (`wpCorrelation`, 1.49.2): i
-- D1683 r-bug (suspected) without a report: - **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on th
+- D1683 r-bug (confirmed) without a report: - **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on th
 - D1051 r-bug (confirmed) without a report: - **The bootstrap's standard deviations for families with a dispersion** (`confi
 - D1053 r-bug (confirmed) without a report: - **simulate with newdata for a binomial cbind() response** (`simulateGlmer`, 1.
 - D1328 r-bug (confirmed) without a report: - **The permutation p-value of the first dose in the step-down trend tests** (1.
@@ -751,7 +749,7 @@
 - D1660 r-bug (confirmed) without a report: - `ets` with missing values (1.49.2): sigma2 divides by the number of observed v
 - D1251 r-bug (confirmed) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (confirmed) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
-- D1705 r-bug (suspected) without a report: - **`arima` with method "CSS", an MA part and missing values**: R leaves out eve
+- D1705 r-bug (confirmed) without a report: - **`arima` with method "CSS", an MA part and missing values**: R leaves out eve
 - D1560 r-bug (confirmed) without a report: - **emmeans' bias adjustment with regrid in the same call** (`emmeans`, `refGrid
 - D1096 r-bug (confirmed) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (confirmed) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
@@ -765,7 +763,7 @@
 - D1068 r-bug (confirmed) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (confirmed) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1511 r-bug (confirmed) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi
-- D1709 r-bug (confirmed) without a report: - **smooth.spline chooses a false minimum of GCV where the curve goes through ne
+- D1709 r-bug (suspected) without a report: - **smooth.spline chooses a false minimum of GCV where the curve goes through ne
 - D1164 r-bug (confirmed) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B
 - D1167 r-bug (confirmed) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1506 r-bug (confirmed) without a report: - **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the count

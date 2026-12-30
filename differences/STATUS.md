@@ -10,8 +10,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 286 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 424 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 162 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 734 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 161 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 735 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 39 | background or context, not a difference by itself |
@@ -21,9 +21,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1533 | not a question of a bug in R |
-| `suspected` | 19 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 153 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
-| `not-a-bug` | 43 | R's behaviour is intended or defensible |
+| `suspected` | 17 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 154 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `not-a-bug` | 44 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
@@ -35,7 +35,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
-| Where R fails and rStats.js returns a value | 266 | 11 | 232 | 13 | 10 |  |  |  |
+| Where R fails and rStats.js returns a value | 266 | 11 | 232 | 12 | 11 |  |  |  |
 | Deliberate differences | 356 | 24 | 35 | 26 | 252 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
@@ -88,7 +88,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Multiple comparisons (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
-| Linear models and ANOVA (`linear-models-and-anova`) | 84 | 11 | 25 | 7 | 37 | 1 | 2 | 1 |
+| Linear models and ANOVA (`linear-models-and-anova`) | 84 | 11 | 25 | 6 | 38 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 161 | 22 | 34 | 4 | 85 | 7 | 1 | 8 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 499 | 75 | 116 | 39 | 240 | 13 | 8 | 8 |
+| `base-r` | 499 | 75 | 116 | 38 | 241 | 13 | 8 | 8 |
 | `lme4` | 70 | 11 | 13 | 7 | 34 |  | 3 | 2 |
 | `metafor` | 53 | 12 | 11 | 3 | 21 | 6 |  |  |
 | `emmeans` | 49 | 8 | 11 | 3 | 21 |  | 4 | 2 |
@@ -206,7 +206,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 193 | invariance under the units: data scaled by powers of ten or two, a large common value | 35 | 104 | 3 | 49 |  |  | 2 |
 | `ties` | 81 | ties and tied ranks | 5 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 277 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 26 | 68 | 22 | 131 | 13 | 1 | 16 |
+| `degenerate` | 277 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 26 | 68 | 21 | 132 | 13 | 1 | 16 |
 | `missing` | 177 | missing values (NA, NaN in data) | 3 | 60 | 18 | 83 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
@@ -274,7 +274,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 18 | 23 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
-| 1.49.2 | 109 | 16 | 7 | 32 | 51 | 1 |  | 2 |
+| 1.49.2 | 109 | 16 | 7 | 31 | 52 | 1 |  | 2 |
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
@@ -453,7 +453,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0262 | confirmed | DescTools | R015 | JonckheereTerpstraTest (DescTools) two-sided — can exceed 1 — at most 1 |
 | D0263 | confirmed | DescTools, clinfun | R015 | JonckheereTerpstraTest (DescTools 0.99.60) exact p-value on R 4.6 (its dwilcox, PR#19375, corrected in … |
 | D0280 | confirmed | base-r | R032 | quade.test(y) where a block (row) has a missing value, e.g. y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17) … |
-| D1702 | suspected | base-r |  | mauchly.test on contrasts that are the same for every subject up to rounding (m <- outer(c(5.1, 0.3, 7.7 … |
 | D0359 | confirmed |  | R036 | pbeta(-1, 0, 2), pbeta(-1, 0, 0) (and an infinite shape) — 1, 0.5: the point masses are checked before q <= … |
 | D0374 | confirmed |  | R037 | integrate(f, 0, -Inf), integrate(f, Inf, 1), integrate(f, Inf, -Inf), integrate(f, Inf, Inf) — the integral … |
 | D1010 | confirmed | survival |  | coxph(Surv(t, s) ~ x1 + x2) with x2 constant (or without information in the risk sets) when the fit runs out … |
@@ -499,7 +498,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1076 | confirmed | powerSurvEpi |  | powerCT and ssizeCT with pilot data (1.35.0): powerSurvEpi's lambda at the control group's first time counts … |
 | D1597 | confirmed | WebPower |  | WebPower's wp.correlation with a negative r (wpCorrelation, 1.49.2): it takes \|r\|, so with rho0 other than 0 … |
 | D1606 | confirmed | pwr | R127 | pwr.r.test, one-sided, with sig.level above 0.5 (pwrRTest, 1.49.2): pwr takes the critical correlation as a … |
-| D1683 | suspected | base-r |  | An unknown proportion of powerPropTest (1.49.2): a root in [0, 1], on the usual side of the known proportion … |
+| D1683 | confirmed | base-r |  | An unknown proportion of powerPropTest (1.49.2): a root in [0, 1], on the usual side of the known proportion … |
 | D1051 | confirmed | lme4 |  | The bootstrap's standard deviations for families with a dispersion (confintGlmer with method: "boot" … |
 | D1053 | confirmed | lme4 |  | simulate with newdata for a binomial cbind() response (simulateGlmer, 1.35.0): lme4 takes the numbers of … |
 | D1105 | confirmed | lme4 | R138 | simulate and bootMer with re.form keeping the first of two random terms (simulateLmer, bootMerLmer; 1.35.1) … |
@@ -550,7 +549,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1251 | confirmed | base-r |  | fourier with h below 1 (fourier, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 … |
 | D1252 | confirmed |  |  | invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) … |
 | D1665 | confirmed | tseries | R110 | The residual degrees of freedom of terasvirtaTest and whiteTest with type "F" (1.49.2): n − 2 lag − 1 − df … |
-| D1705 | suspected |  |  | arima with method "CSS", an MA part and missing values: R leaves out every observation after the first … |
+| D1705 | confirmed |  |  | arima with method "CSS", an MA part and missing values: R leaves out every observation after the first … |
 | D1744 | suspected | forecast | R135 | auto.arima leaves out the mean of a series in large units (autoArima): for 24 values from 9.9e13 to 1.4e14 … |
 | D1730 | suspected | forecast | R131 | Multiplicative errors with a mean below 0 (ets): such a model needs one-step means above 0. forecast's ets … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
@@ -581,7 +580,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0907 | confirmed |  | R048 | smooth (tukeySmooth): up to R 4.6.2 the flag of a changed S step is wrong in some cases and then skips the … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
 | D1511 | confirmed | base-r |  | The periodic super smoother on fewer than 5 points (supsmu with periodic: true; 1.47.0): the running lines' … |
-| D1709 | confirmed |  |  | smooth.spline chooses a false minimum of GCV where the curve goes through nearly all points: the residuals … |
+| D1709 | suspected |  |  | smooth.spline chooses a false minimum of GCV where the curve goes through nearly all points: the residuals … |
 | D1219 | confirmed | base-r | R077 | smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
 | D0917 | confirmed |  | R052 | constrOptim: convergence 0 when the outer test holds at the last allowed outer iteration (R reports 7 … |
 | D1164 | confirmed | base-r |  | L-BFGS-B refusing its control (optim, structTS; 1.35.1): where R's L-BFGS-B stops before evaluating the … |
@@ -704,7 +703,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1121 r-bug (confirmed) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
-- D1702 r-bug (suspected) without a report: | `mauchly.test` on contrasts that are the same for every subject up to rounding
 - D1010 r-bug (confirmed) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (confirmed) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1429 r-bug (confirmed) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `
@@ -728,7 +726,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1598 r-bug (confirmed) without a report: - **`powerPaired2x2` with a null odds ratio other than 1** (1.49.2): exact2x2 ta
 - D1076 r-bug (confirmed) without a report: - **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the
 - D1597 r-bug (confirmed) without a report: - **WebPower's `wp.correlation` with a negative r** (`wpCorrelation`, 1.49.2): i
-- D1683 r-bug (suspected) without a report: - **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on th
+- D1683 r-bug (confirmed) without a report: - **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on th
 - D1051 r-bug (confirmed) without a report: - **The bootstrap's standard deviations for families with a dispersion** (`confi
 - D1053 r-bug (confirmed) without a report: - **simulate with newdata for a binomial cbind() response** (`simulateGlmer`, 1.
 - D1328 r-bug (confirmed) without a report: - **The permutation p-value of the first dose in the step-down trend tests** (1.
@@ -751,7 +749,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1660 r-bug (confirmed) without a report: - `ets` with missing values (1.49.2): sigma2 divides by the number of observed v
 - D1251 r-bug (confirmed) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (confirmed) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
-- D1705 r-bug (suspected) without a report: - **`arima` with method "CSS", an MA part and missing values**: R leaves out eve
+- D1705 r-bug (confirmed) without a report: - **`arima` with method "CSS", an MA part and missing values**: R leaves out eve
 - D1560 r-bug (confirmed) without a report: - **emmeans' bias adjustment with regrid in the same call** (`emmeans`, `refGrid
 - D1096 r-bug (confirmed) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (confirmed) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
@@ -765,7 +763,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1068 r-bug (confirmed) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (confirmed) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1511 r-bug (confirmed) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi
-- D1709 r-bug (confirmed) without a report: - **smooth.spline chooses a false minimum of GCV where the curve goes through ne
+- D1709 r-bug (suspected) without a report: - **smooth.spline chooses a false minimum of GCV where the curve goes through ne
 - D1164 r-bug (confirmed) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B
 - D1167 r-bug (confirmed) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1506 r-bug (confirmed) without a report: - **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the count

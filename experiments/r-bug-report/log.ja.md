@@ -244,3 +244,13 @@
 | D1613 | バグ | confirmed as missing data, minor; the fault is in timeDate (holidayNYSE) |
 | D1616 | バグ | confirmed |
 | D1660 | バグ | confirmed, minor |
+
+## 9 回目 (Issue #248〜#252、5 件、D 番号の項目)
+
+| 項目 | 判定 | 要点 |
+|---|---|---|
+| D1683 | バグ | confirmed, minor; what PR#17345 (corrected) left |
+| D1702 | バグではない | rounding of degenerate data |
+| D1705 | バグ | confirmed; the help page says only that many innovations may be missing, so it may be judged as intended |
+| D1708 | 修正済み | corrected in WeightIt 2.2.0 |
+| D1709 | 未確定 | a numerical weakness, minor; on hold (judged from our output, the source not read yet) |

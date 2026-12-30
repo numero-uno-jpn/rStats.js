@@ -894,8 +894,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "GCV of the same penalised criterion computed with 60 digits (experiments/spline-gcv)"
+        "verdict": "suspected",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): a numerical weakness, minor; on hold (judged from our output, the source not read yet)"
       },
       "reports": [],
       "evidence": [

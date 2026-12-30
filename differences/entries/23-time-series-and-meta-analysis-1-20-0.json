@@ -1955,8 +1955,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's estimates do not change when the values after the first missing one are multiplied by 5"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; the help page says only that many innovations may be missing, so it may be judged as intended"
       },
       "reports": [],
       "evidence": [
