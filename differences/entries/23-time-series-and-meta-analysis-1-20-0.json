@@ -727,8 +727,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output: QE and tau2 without intercept unchanged by a shift of yi and equal to those of yi - mean(yi) (experiments/w147/w3/21-rema-shift.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R123"
@@ -781,8 +781,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R123"
@@ -1292,8 +1292,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R110"

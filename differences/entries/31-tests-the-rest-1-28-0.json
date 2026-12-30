@@ -769,11 +769,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R105"
@@ -1249,8 +1249,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "outputs only: multcomp gives 0.777203 where PMCMRplus gives 0.838653, and PMCMRplus gives 1 where the probability is 0.99966"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R103"

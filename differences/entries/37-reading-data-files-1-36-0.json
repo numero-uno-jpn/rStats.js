@@ -377,7 +377,7 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **Escapes in the text of a formula, and quotes in a sheet name** (`readXlsx`, 1.49.2): `_x000D_` in the cached text of a formula is undone as in shared strings (readxl leaves \"a_x000D_b\"), and a range such as `'John''s'!A1:A3` is read as Excel writes it (readxl stops).",
+        "en": "- **Escapes in the text of a formula, and quotes in a sheet name** (`readXlsx`, 1.49.2): `_x000D_` in the cached text of a formula is undone as in shared strings (readxl leaves \"a_x000D_b\"), and a range such as `'John''s'!A1:A3` is read as Excel writes it (readxl stops, in cellranger's `as.cell_limits`).",
         "ja": "- **数式の文字列のエスケープと、シート名の引用符** (`readXlsx`、1.49.2): 数式の結果の文字列にある `_x000D_` も共有文字列と同じく元に戻します (readxl は \"a_x000D_b\" のまま)。`'John''s'!A1:A3` のような範囲は Excel の書き方どおりに読みます (readxl は止まります)。"
       },
       "functions": [

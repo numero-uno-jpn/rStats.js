@@ -79,3 +79,41 @@
 - R028: 厳密な整数計算では、`qhyper(1 - 1e-15, 14402, 8728, 1228)` は 893、台帳の例は 620 (台帳の 617 は、離散分布の分位点が p に付ける 8 ε の許容つきの値。rStats.js はどちらも許容つきで 891 と 617)。
 - R070: `class::knn1` の 1 行の例は、R 4.6.2 (Linux) でも `gc()` で異常終了した。
 - R020・R033 は、前の外部の読み手 (2026-11-30) の「バグ」と判定が違う。新しい判定を採った。
+
+## 3 回目 (Issue #123〜#151、29 件)
+
+| 候補 | 判定 |
+|---|---|
+| R067 | 新しくは報告しない: corrected in the development version 0.9.0, not on CRAN (0.8.6; read, not run) |
+| R080 | バグ (確定) |
+| R081 | バグ (確定): wider than recorded: no scale model is needed, and it depends on the order of the terms; also seen here on R 4.6.2 |
+| R082 | バグ (確定): minor |
+| R083 | バグではない: the output follows the help page; at most a request for a clearer one |
+| R100 | バグ (確定) |
+| R102 | バグ (確定): both points |
+| R103 | バグ (確定) |
+| R104 | バグ (確定) |
+| R105 | バグではない: ties.method = "first" is the documented default; at most a request for another default |
+| R106 | バグ (確定): also in the development version 0.9.0 |
+| R108 | バグ (確定) |
+| R109 | バグ (確定) |
+| R110 | バグ (確定) |
+| R111 | バグ (確定) |
+| R112 | バグではない: threshold and eps work as documented |
+| R113 | バグではない: the help page advises against weights of 0 (read, not run) |
+| R114 | バグ (確定): minor |
+| R116 | バグではない: a numerical weakness, with warnings |
+| R117 | バグではない: tol is documented |
+| R118 | 新しくは報告しない: known: lme4/lme4 #880 (corrected in the development version) and #1060 (open, gaussian glmer); look at glmer's sigma in the next release |
+| R119 | バグ (確定) |
+| R120 | バグ (確定) |
+| R121 | バグではない: inv.var is documented as the inverse of the variance; weights near 0 have the same limit |
+| R123 | バグ (確定): the newmods point (D1690) is documented and left out |
+| R124 | バグ (確定): the fault is in jtools (wtd.sd); a supplement to jacob-long/interactions #74 |
+| R125 | バグではない: rounding of decimals (read, not run) |
+| R126 | バグ (確定): minor; the fault is in cellranger (as.cell_limits) |
+| R127 | バグ (確定): minor |
+
+- R054 (既報 PR#16135) と R097 (関連 PR#15811) に、既報の調査の追記があった。
+- R081: `emtrends.R` を R 4.6.2 で動かし、尺度のモデルなしで誤ること、`x * B` と `B * x` で違うことを確かめた。rStats.js は 3 つの式とも差分商どおり。
+- R124: `jtools::wtd.sd` の 3 つの値も R 4.6.2 で同じ。
