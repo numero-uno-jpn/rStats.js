@@ -1,0 +1,32 @@
+the first | default | none :  - x2 - x1 - h - g 
+the first | default | lower :  - x2 - x1 - h - g 
+the first | default | upper :  - x2 - x1 - h - g + x2 
+the first | default | lower+upper :  - x2 - x1 - h - g + x2 
+the first | both | none :  - x2 - x1 - h - g + x2 
+the first | both | lower :  - x2 - x1 - h - g 
+the first | both | upper :  - x2 - x1 - h - g + x2 
+the first | both | lower+upper :  - x2 - x1 - h - g + x2 
+the first | forward | none :  
+the first | forward | lower :  
+the first | forward | upper :  
+the first | forward | lower+upper :  
+the first | backward | none :  - x2 - x1 - h - g 
+the first | backward | lower :  - x2 - x1 - h - g 
+the first | backward | upper :  - x2 - x1 - h - g 
+the first | backward | lower+upper :  - x2 - x1 - h - g 
+stepAIC | default | none :  - x2 - x1 - h - g 
+stepAIC | default | lower :  - x2 - x1 - h - g 
+stepAIC | default | upper :  - x2 - x1 - h - g + x2 
+stepAIC | default | lower+upper :  - x2 - x1 - h - g + x2 
+stepAIC | both | none :  - x2 - x1 - h - g + x2 
+stepAIC | both | lower :  - x2 - x1 - h - g 
+stepAIC | both | upper :  - x2 - x1 - h - g + x2 
+stepAIC | both | lower+upper :  - x2 - x1 - h - g + x2 
+stepAIC | forward | none :  
+stepAIC | forward | lower :  
+stepAIC | forward | upper :  
+stepAIC | forward | lower+upper :  
+stepAIC | backward | none :  - x2 - x1 - h - g 
+stepAIC | backward | lower :  - x2 - x1 - h - g 
+stepAIC | backward | upper :  - x2 - x1 - h - g 
+stepAIC | backward | lower+upper :  - x2 - x1 - h - g 

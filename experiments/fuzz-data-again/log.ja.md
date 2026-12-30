@@ -246,3 +246,10 @@ rStats.js の誤りはない。`rstats-fuzz` の台帳に判定を書いた。RE
 - **新しく登録**: `emmAt` (D1755。x1 が 4e-8 前後だと emmeans が推定できない平均に値を付け、ほかの標準誤差も約 70 倍になる。メッセージなし)、`polrOffset` (D1756。外れ値が 1 つで MASS が開始点で止まる)、`geeOffset` (D1757。重み 0.02〜127 の AR(1) で geepack が収束しない)。再現は `experiments/r-faults-1521/given-{emm-tiny,polr-start,gee}.R`。
 - **登録済み**: `robustRma` (D1751)、`glmerOffset`・`glmerAGQ` (D0555・D1752)、`lmerTypes` (D1749)、`arimaXreg` の 2 種類 (D1742)、`metagen` の `trimfill` (D0829)、`clmFlexible` (D1640)、`ets(MAN)` (対数尤度は rStats.js が 9e-7 高い)。
 - **どちらとも言えない**: `rq` の 2 種類 (解が 1 つに決まらない例と、残差がほぼ 0 の 9 行)。**道具の側**: `lda` (nucbox の R のプロセスのメモリの異常。手元では起きない)。
+
+## `step`・`stepAIC` の既定の向き (2026-12-30、`given#2400007837`)
+
+- **rStats.js の誤り**: `scope` を省くと、R の既定は後退だけ (ヘルプの記載どおり)。rStats.js は `"both"` で、除いた項が戻ることがあった (この例では x2。AIC -101.3195 と、R の -101.2883)。
+- **気づかなかった理由**: 期待値を作る `oracle/step.R` は `direction = "both"` を常に明示し、試験の側は省いていた。期待値は正しいので変えず、試験の呼び出しを R に合わせた。
+- **直し**: `scope` がなければ `"backward"`。下限だけの `scope` では、どの向きでも項を加えない (R と同じ)。向き 4 通り × 範囲 4 通り × 2 関数の 32 通りが R と一致 (`experiments/step-direction-1521/`、`test/step.test.ts`)。
+- **残り**: `spec/rstats-cs` の `step`・`step-aic` の既定値 `"both"` と、8 言語の「(既定)」の文。画面が既定値を明示して渡すと、前の動きのままになる。

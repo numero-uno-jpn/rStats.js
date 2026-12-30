@@ -22,7 +22,9 @@ function startOf(c: any): { fit: StepModel; data: any } {
 function optionsOf(c: any, fit: StepModel): Record<string, unknown> {
   const o: Record<string, unknown> = {};
   if (c.lower !== undefined || c.upper !== undefined) o.scope = c.lower === undefined ? c.upper : { lower: c.lower, ...(c.upper ? { upper: c.upper } : {}) };
-  if (c.direction) o.direction = c.direction;
+  // oracle/step.R names the direction in every call ("both" where the case has none), so the call here does too; the
+  // default is tested at the end of this file
+  o.direction = c.direction ?? "both";
   if (c.k !== undefined) o.k = c.k === "log" ? Math.log("linearPredictors" in fit ? fit.priorWeights.filter((w) => w > 0).length : fit.nObs) : c.k;
   if (c.scale) o.scale = c.scale;
   if (c.steps !== undefined) o.steps = c.steps;
@@ -174,4 +176,58 @@ describe("drop1, add1 and extractAIC against R", () => {
       expect(near(v, x[name][1], 1e-12), `${name} ${v} vs ${x[name][1]}`).toBe(true);
     }
   });
+});
+
+describe("the default direction and the scope (1.52.1)", () => {
+  // given#2400007837 of rstats-fuzz: after four terms are dropped x2 can come back (AIC -101.3195 for -101.2883).
+  // The paths are R 4.6.2's, the same in step and stepAIC (experiments/step-direction-1521)
+  const d = {
+    x1: [4.6, 7.6, 6.8, 9.3, 8.8, 11.2, 7.7, 5.1, 7.8, 7.4, 5.6, 8.2, 11.8, 8.6, 6.7, 6.3, 5.9, 8.5, 6, 9.6, 7.9, 7.8, 7.8, 6],
+    x2: [-4400, -8100, -3400, -3000, 9700, 6100, -300, 6200, 13200, 3100, 3900, -20600, 6400, 3600, -4400, 6400, 200, 4000, -3000, 6500, 11700, -12200, 17300, -5300],
+    g: ["unknown", "other", "yes", "no", "unknown", "other", "no", "unknown", "yes", "other", "no", "no", "yes", "yes", "other", "unknown", "unknown", "no", "no", "unknown", "yes", "other", "yes", "other"],
+    h: ["control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "control", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low", "low"],
+    y: [0.66, 0.71, 0.84, 0.85, 0.9, 0.53, 0.63, 0.64, 0.83, 0.44, 0.8, 0.58, 0.71, 0.76, 0.84, 0.66, 0.74, 0.87, 0.75, 0.65, 0.82, 0.61, 0.84, 0.8],
+  };
+  const scopes = {
+    none: undefined, lower: { lower: "~ 1" }, upper: { upper: "~ x1 + x2 + g + h" }, "lower+upper": { lower: "~ 1", upper: "~ x1 + x2 + g + h" },
+  } as const;
+  const paths: Record<string, Record<string, string>> = {
+    "default": {
+      "none": "- x2 - x1 - h - g",
+      "lower": "- x2 - x1 - h - g",
+      "upper": "- x2 - x1 - h - g + x2",
+      "lower+upper": "- x2 - x1 - h - g + x2"
+    },
+    "both": {
+      "none": "- x2 - x1 - h - g + x2",
+      "lower": "- x2 - x1 - h - g",
+      "upper": "- x2 - x1 - h - g + x2",
+      "lower+upper": "- x2 - x1 - h - g + x2"
+    },
+    "forward": {
+      "none": "",
+      "lower": "",
+      "upper": "",
+      "lower+upper": ""
+    },
+    "backward": {
+      "none": "- x2 - x1 - h - g",
+      "lower": "- x2 - x1 - h - g",
+      "upper": "- x2 - x1 - h - g",
+      "lower+upper": "- x2 - x1 - h - g"
+    }
+  };
+  for (const [direction, byScope] of Object.entries(paths)) {
+    for (const [name, path] of Object.entries(byScope)) {
+      it(`direction ${direction}, scope ${name}`, () => {
+        const options = {
+          ...(direction === "default" ? {} : { direction: direction as "both" | "backward" | "forward" }),
+          ...(name === "none" ? {} : { scope: scopes[name as keyof typeof scopes]! }),
+        };
+        const fit = lm("y ~ x1 + x2 + g + h", d);
+        expect(step(fit, d, options).anova.step.join(" ").trim()).toBe(path);
+        expect(stepAIC(fit, d, options).anova.step.join(" ").trim()).toBe(path);
+      });
+    }
+  }
 });

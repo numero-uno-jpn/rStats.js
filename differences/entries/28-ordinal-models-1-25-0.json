@@ -1831,7 +1831,7 @@
         "by": "claude",
         "date": "2026-12-30"
       },
-      "notes": "",
+      "notes": "D1287 と同じ現象 (開始値) の、外れ値による別の例",
       "tags": [
         "area:regression",
         "pkg:MASS"
