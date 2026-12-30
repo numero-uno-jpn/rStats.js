@@ -1,0 +1,92 @@
+
+### survreg 
+$loglik
+[1]   881.0752784 -1584.5160871
+
+$coef
+  (Intercept)            x1 
+1.36331633688 0.01012093249 
+
+$scale
+         control              low 
+2.761200102e-151  1.239120181e+00 
+
+$iter
+[1] 13
+
+
+### without strata 
+$loglik
+[1] -92.23482555 -88.98608334
+
+$coef
+   (Intercept)             x1 
+-1.80844083922  0.04128416454 
+
+$scale
+[1] 0.9180086637
+
+$iter
+[1] 6
+
+
+### strata, without x1 
+$loglik
+[1] 881.0752784 881.0752784
+
+$coef
+(Intercept) 
+         NA 
+
+$scale
+         control              low 
+2.761200102e-151  1.166014194e+02 
+
+$iter
+[1] 29
+
+
+### strata, started at the maximum below 
+$loglik
+[1] 881.07527840 -83.47710977
+
+$coef
+  (Intercept)            x1 
+-1.1262295400  0.0343754647 
+
+$scale
+     control          low 
+0.2915917027 1.1516159080 
+
+$iter
+[1] 1
+
+
+### the likelihood written out: loglik, intercept, x1, scales 
+[1] -83.47710977248  -1.12622910266   0.03437546165   0.29159172814
+[5]   1.15161589056
+
+### events in the group control: time, x1 (not on a line, so that the likelihood has no pole at scale 0) 
+   time  x1
+11    9 111
+12   24 121
+18   27 134
+19   13 107
+26   25 146
+29    7 122
+34   32 134
+
+### the likelihood at survreg's estimates, by group 
+     control          low 
+        -Inf -57.99886791 
+
+### each row at least -200 
+[1] -2257.998868
+
+### lognormal 
+                                     control            low 
+-97.1022936254 -84.3498332785   0.4495746117   1.4558567622 
+
+### loglogistic 
+                                     control            low 
+-90.3060243453 -84.6248996972   0.2573348500   0.8446300596 

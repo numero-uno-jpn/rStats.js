@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1755 件 (箇条書き 1309、表の行 446)、報告 144 件。
+項目 1756 件 (箇条書き 1310、表の行 446)、報告 145 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 289 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 427 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 162 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 163 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 735 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1538 | 該当しない |
-| `suspected` | 19 | 疑い |
+| `suspected` | 20 | 疑い |
 | `confirmed` | 154 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1755 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1756 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -53,7 +53,7 @@
 | 多項ロジスティック回帰 (1.14.0) | 8 |  |  |  | 8 |  |  |  |
 | 変数選択 (1.15.0) | 9 |  |  |  | 7 | 2 |  |  |
 | 媒介分析と調整分析 (1.16.0) | 14 |  | 2 | 1 | 11 |  |  |  |
-| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 48 | 8 | 9 | 3 | 24 | 4 |  |  |
+| Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 49 | 8 | 9 | 4 | 24 | 4 |  |  |
 | 管理図と一対比較 (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
 | 時系列とメタ分析 (1.20.0) | 93 | 18 | 8 | 18 | 38 | 3 | 1 | 7 |
@@ -93,7 +93,7 @@
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 164 | 24 | 35 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| 生存時間解析 (`survival-analysis`) | 129 | 7 | 31 | 12 | 72 | 1 | 4 | 2 |
+| 生存時間解析 (`survival-analysis`) | 130 | 7 | 31 | 13 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
@@ -117,8 +117,8 @@
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 44 | 7 | 13 | 3 | 17 | 2 | 1 | 1 |
+| `survival` | 33 | 3 | 10 | 7 | 10 |  | 2 | 1 |
 | `forecast` | 32 | 5 | 1 | 10 | 11 | 3 |  | 2 |
-| `survival` | 32 | 3 | 10 | 6 | 10 |  | 2 | 1 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
@@ -215,7 +215,7 @@
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 78 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 13 | 10 | 43 | 1 |  | 1 |
 | `interface` | 129 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 7 | 85 | 5 | 9 |  |
-| `output` | 260 | メッセージ、警告、表示、ラベル | 12 | 47 | 18 | 158 | 10 | 5 | 10 |
+| `output` | 261 | メッセージ、警告、表示、ラベル | 12 | 47 | 19 | 158 | 10 | 5 | 10 |
 | `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 27 | 70 | 9 | 6 | 2 |
 | `p-values` | 107 | p 値と検定統計量 | 20 | 15 | 14 | 52 | 6 |  |  |
 | `r-version` | 88 | R やパッケージの版による | 30 | 12 | 20 | 20 | 4 |  | 2 |
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 38 | 23 | 10 | 5 |  |  |  |  |
+| 1.52.1 | 39 | 23 | 10 | 6 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -428,6 +428,7 @@
 | R142 | pbkrtest | Kenward-Roger degrees of freedom of a weighted lmer fit are wrong | 送付済み | 2026-12-30 | 2026-12-30 | D1570 |
 | R143 | lmerTest | Type I and II tests of a covariate in an interaction depend on its units | 送付済み | 2026-12-30 | 2026-12-30 | D1576, D1749 |
 | R144 | survival | Robust variance of coxph with tt(): the rows split at the event times are taken as independent | 送付済み | 2026-12-30 | 2026-12-30 | D1609 |
+| R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | 候補 |  |  | D1758 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -531,6 +532,7 @@
 | D1668 | 確定 | ca | R111 | lambda "indicator" の mjca の補助カテゴリ (mjca、1.49.2): 主座標と相関は、同じ行をもつ能動カテゴリのものと同じです。ca パッケージは特異値をもう 1 回掛けるので、小さすぎます。 |
 | D1708 | 確定 | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() の 2.2.0 と (2e-10 まで) … |
 | D1594 | 確定 | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
+| D1758 | 疑い | survival | R145 | strata() で尺度を分けた survreg が、警告なしに最大から遠い所で終わることがある: 35 行のふつうのデータ (時間は 1〜56、共変量 1 つ、層 2 つ、Weibull) で、survival … |
 | D1406 | 確定 | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1408 | 確定 | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
 | D1723 | 疑い | base-r | R130 | 丸めだけが違う値のある Kendall の検定 (corTest): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 … |
@@ -710,6 +712,7 @@
 - R142 sent 2026-12-30: check for an answer (pbkrtest: Kenward-Roger degrees of freedom of a weighted lmer fit are wrong)
 - R143 sent 2026-12-30: check for an answer (lmerTest: Type I and II tests of a covariate in an interaction depend on its units)
 - R144 sent 2026-12-30: check for an answer (survival: Robust variance of coxph with tt(): the rows split at the event times are taken as independent)
+- R145 candidate: decide whether to send (survival: survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

@@ -258,3 +258,6 @@ rStats.js の誤りはない。`rstats-fuzz` の台帳に判定を書いた。RE
 
 - **`given(lmerTypes) | type2 | value | p`** (`#2400017293`、x1 に 9997 の外れ値): R の側 (D1576 と同じ系統)。x1 の検定で、x1 と x1:g の係数がほぼ打ち消し合い、1e-7 の係数が F を左右する。lmerTest の仮説の行はその係数が 0。60 桁の計算で F = 0.003608310085、rStats.js 0.00360831008、lmerTest 0.0037664。係数を 0 にすると 60 桁の計算も 0.0037664 になる (`experiments/lmer-type2-1521/`)。
 - **`ets(ANA) | fit | value | est`** (`ets#2400022652`): 全部の値が 0.00005 の系列。残差が 0 で係数は決まらない (`ets(MAA)` と同じ)。
+- **`given(survregStrata) | table | value | est`** (`#2400022996`、**ふつうのデータ**): R の誤り。対数尤度 -1584.5 で終わり、警告もない。最大は -83.477 で rStats.js と一致 (D1758、報告の候補 R145)。
+- **`given(coxRobust)` の 2 種類** (`#2400022419`・`#2400025328`): 外れ値のある x1 で R がエラーか NA。部分尤度の最大と rStats.js が一致 (D1759)。
+- **`given(lmerTypes) | type1 | value | p`** (`#2400020801`): 単位で変わる lmerTest の Type I (D1749)。x1 を標準偏差で割った R は p = 0.4182985 で、rStats.js と同じ。

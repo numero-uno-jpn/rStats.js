@@ -268,6 +268,60 @@
       ]
     },
     {
+      "id": "D1758",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`tobit`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`tobit`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`survreg` with `strata()` for the scale can end far from the maximum, without a warning**: on 35 ordinary rows (times 1 to 56, one covariate, two strata, Weibull) survival gives the log-likelihood -1584.5, a scale of 2.8e-151 in one stratum and standard errors near 1e-107. The maximum of the likelihood written out is -83.477, with the scales 0.292 and 1.152, as in rStats.js; survreg stays there when started from it. At its own estimates the likelihood is 0 (a log of minus infinity). See also D1300.",
+        "ja": "- **`strata()` で尺度を分けた `survreg` が、警告なしに最大から遠い所で終わることがある**: 35 行のふつうのデータ (時間は 1〜56、共変量 1 つ、層 2 つ、Weibull) で、survival は対数尤度 -1584.5、片方の層の尺度 2.8e-151、標準誤差 1e-107 前後を返します。式どおりに書いた尤度の最大は -83.477 (尺度 0.292 と 1.152) で、rStats.js と一致します。この値から始めれば survreg もそこに留まります。survreg の推定値での尤度は 0 (対数は負の無限大) です。D1300 も見てください。"
+      },
+      "functions": [
+        "survreg"
+      ],
+      "rFunctions": [
+        "strata"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R145"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-survreg-strata.R",
+        "experiments/r-faults-1521/given-survreg-strata.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D1301",
       "kind": "item",
       "section": {

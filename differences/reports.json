@@ -6450,5 +6450,35 @@
     "fixedIn": null,
     "followUp": [],
     "notes": "Do not open the public issue: it quotes the package's source. R-bug-report passes on its state (claude-code-work #243)."
+  },
+  {
+    "id": "R145",
+    "title": "survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-survreg-strata.R",
+      "experiments/r-faults-1521/given-survreg-strata.txt"
+    ],
+    "entries": [
+      "D1758"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

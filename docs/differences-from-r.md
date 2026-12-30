@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (162)
+- [Where R is in error](#r-bug) (163)
 - [Where R fails and rStats.js returns a value](#r-fails) (427)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (289)
 - [Deliberate differences](#design-choice) (735)
@@ -219,6 +219,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1609 | 1.49.2 | Robust variance of `coxph` with `tt()` | (`coxph`, 1.49.2): with `robust: true`, or weights that are not integers, and no `cluster()`, rStats.js sums the sandwich over the subjects. R sums over the rows split at the event times as if they were independent (weighted default se 0.2888 and 0.1921 against 0.3066 and 0.2200 by subject, which R also gives with `cluster(id)`). | R: sandwich; error of R: confirmed; reports: R144 |
 | D1610 | 1.49.2 | Weighted deviance residuals of `coxph` | (`coxphResiduals`, `type: "deviance"`, `weighted: true`, 1.49.2): rStats.js gives √w times the unweighted residual, so that the squares add up to the weighted deviance. R puts w times the martingale residual into the deviance formula: the same for a censored row, another number for an event, and NaN with a warning where that exceeds 1. | error of R: confirmed |
 | D1696 | 1.49.2 | se(rmean) of a robust curve | (`survfit`, 1.49.2): the standard error of the restricted mean is that of the (infinitesimal) jackknife, as those of the curve; survival gives one that is not robust. | R: survival; error of R: confirmed; reports: R100 |
+| D1758 | 1.52.1 | `survreg` with `strata()` for the scale can end far from the maximum, without a warning | on 35 ordinary rows (times 1 to 56, one covariate, two strata, Weibull) survival gives the log-likelihood -1584.5, a scale of 2.8e-151 in one stratum and standard errors near 1e-107. The maximum of the likelihood written out is -83.477, with the scales 0.292 and 1.152, as in rStats.js; survreg stays there when started from it. At its own estimates the likelihood is 0 (a log of minus infinity). See also D1300. | R: survival; error of R: suspected; reports: R145 |
 
 <a id="r-bug-meta-analysis"></a>
 
