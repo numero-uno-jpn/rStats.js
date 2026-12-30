@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (183)
 - [Where R fails and rStats.js returns a value](#r-fails) (424)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (285)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (286)
 - [Deliberate differences](#design-choice) (713)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1243,6 +1243,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1726 | 1.52.1 | The log-likelihood of `clm` with the cauchit link | on 60 rows, one of them far out, ordinal's `clm` reports -50.1192 where the likelihood written out at its own estimates is -50.1150 (rStats.js's value); at another maximum it reports -62.4055 for -62.4051. | R: ordinal; reports: R136 |
 | D1741 | 1.52.1 | `multinom` with a covariate in small units | with x near 1e-4, nnet's `multinom` stops at the deviance 77.949 with the slopes -103 and 63 and the standard errors 3.7e-5 and 4.0e-5. With x divided by 1e-4 it reaches 77.002, with the slopes -17563 and -2159 and the standard errors 24722 and 26880 in the first units: rStats.js's values in both units. | R: nnet; reports: R137 |
 | D1748 | 1.52.1 | `clm` with a covariate in small units | on 6 to 40 rows with x near 1e-5 or 1e-9 ordinal finds the estimates but warns "Hessian is numerically singular", and every standard error and Wald limit is NaN; with x divided by its standard deviation they are there, at the same likelihood. rStats.js gives them in both units. | R: ordinal |
+| D1750 | 1.52.1 | `polr` with a covariate in small units | on 56 rows with x near 1e-4 and an offset, MASS's `polr` stops at the deviance 125.066 with the coefficient -12344 (convergence code 0, no message). With x less its mean and divided by its standard deviation it reaches 124.239, with 2274, the values of rStats.js in the original units. | R: MASS |
 
 <a id="r-inaccurate-mixed-models"></a>
 

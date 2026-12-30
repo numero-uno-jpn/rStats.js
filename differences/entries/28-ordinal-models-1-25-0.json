@@ -1590,6 +1590,55 @@
       ]
     },
     {
+      "id": "D1750",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`polr` with a covariate in small units**: on 56 rows with x near 1e-4 and an offset, MASS's `polr` stops at the deviance 125.066 with the coefficient -12344 (convergence code 0, no message). With x less its mean and divided by its standard deviation it reaches 124.239, with 2274, the values of rStats.js in the original units.",
+        "ja": "- **小さな単位の共変量をもつ `polr`**: x が 1e-4 前後でオフセットのある 56 行の例で、MASS の `polr` は逸脱度 125.066、係数 -12344 で止まります (収束の符号は 0 で、メッセージもありません)。x から平均を引いて標準偏差で割ると、逸脱度 124.239、係数 2274 に届きます。これは、元の単位のままの rStats.js の値と同じです。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-polr.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:convergence",
+        "topic:output",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D1737",
       "kind": "item",
       "section": {
