@@ -309,3 +309,107 @@ rStats.js の誤りはない。`rstats-fuzz` の台帳に判定を書いた。RE
 - `coxZph | zph | value | df`: 係数が無限大へ向かう列を「推定できない」として落とすかで自由度が変わる。対数尤度は同じ。どちらも共変量の単位で落とす列が変わる。例 2400074150p・2400140334
 - `coxZph | resid | value | val`: 真の値が 0 に近い残差 (マルチンゲール残差 7e-15) の丸めの残り。例 2400188650
 - `coxZph | zph | only-r | stat`: 係数が無限大へ向かう交互作用の列を rStats.js だけが落とす。標準化した R も落とす例がある。対数尤度の差は、R が高い例で 0.003 (2400397432)。例 2400297883・2400456995
+
+## watch1521m: 台帳で open のままだった 97 種類 (2026-12-31)
+
+例を 3〜5 件ずつ確かめた。件数の多い種類も、判定は例による。
+
+- `arima(CSS-ML) | fit | js-nan | se`: rStats.js のほうが尤度の高い点。R をその位置に置いても標準誤差は NaN か不定。例 2400000004・2400000143・2400000844
+- `rq | summary | value | lo`: 同順位 (D0533) か、経路の出発点の基底が 2 つある例 (D1766)。R の区間は y に定数を足しても変わる。例 2400000058p・2400000659・2400001169
+- `glmer(poisson) | summary | value | est`: 標準化した R が rStats.js に一致 (3 例)。例 2400000051・2400004503・2400004875
+- `glmer(binomial) | summary | value | est`: rStats.js の対数尤度が高く、標準化した R と一致 (3 例。-23.51209 対 -23.52749)。例 2400000060・2400000777・2400001788
+- `glmer(binomial) | fit | r-error | pwrssUpdat# did not conv#rg# in (maxit) it#rations`: lme4 が PIRLS で止まる。標準化した R と rStats.js の対数尤度が一致 (3 例)。例 2400000083・2400002853・2400003607
+- `multinom | summary | js-nan | est`: 共線の列。R は落とさず、rStats.js は NaN にする。対数尤度は同じ。例 2400000142・2400000550・2400004450
+- `glmNb | fit | r-error | inn#r loop #; cannot corr#ct st#p siz#`: R が止まる。rStats.js は当てはめを返す (交代が収束しないときは converged false の警告)。例 2400000137・2400032521
+- `arima(ML) | fit | value | est`: 2613・7532・3172・1555 は中心化した R、2411 などは厳密な最大が rStats.js と一致。2400000044p だけは rStats.js も最大より 0.040 低い (R は 0.024 低い。単位円上に MA の根が 2 つ)。例 2400000044p・2400001555・2400002411
+- `glmNb | summary | value | est`: theta が大きく平ら、または R が早く止まる。rStats.js の対数尤度が同じか高い。例 2400000178・2400002179・2400004500
+- `lmer | fit | value | sd`: 変量効果の分散が 0 の端。対数尤度は同じ。例 2400000165・2400001059・2400010505
+- `oneTest(levene) | test | value | stat`: 群内の分散が 0。rStats.js は Infinity、R は丸めの残りでの比。例 2400002409・2400016870・2400073419
+- `influence | influence | r-nan | est`: **rStats.js の誤り。** てこ比 1 の行のクックの距離は NaN のはずが、てこ比が丸めで 1 - 4e-15 になると 5e-36 などを返していた。1.52.1 で直した (31dc2ca5c)。例 2400000993・2400002343・2400003621
+- `coxph | curves | r-error | factor g has n#w l#v#ls #`: 欠測の行にしかない水準があると survfit が止まる (D1770)。例 2400000507・2400000788・2400011382
+- `glm(binomial) | summary | value | se`: 完全な分離で、標準誤差に意味がない。例 2400005981・2400009891・2400014681
+- `glmNb | summary | value | p`: R が早く止まる。rStats.js の対数尤度が同じか高い。例 2400000868・2400025755
+- `rma(EE) | fit | r-nan | stat`: 残差の自由度が 0 の knha。R は標準誤差 0・QM が NA、rStats.js は z 検定の値を返す。例 2400000739・2400003872・2400006353
+- `Anova | anova | value | val`: 標準化した R が rStats.js と一致。例 2400002496・2400004918・2400008025
+- `glm(poisson) | anova | value | val`: R が未収束か、平均を 2.2e-16 で切り詰める (D0840)。最良の逸脱度は rStats.js と一致。例 2400008431p・2400062113・2400064204
+- `aovEz | anova | value | stat`: 真の誤差が 0。丸めの残りの比。例 2400002567・2400008842・2400054539
+- `corTest(kendall) | test | value | stat`: D1723。式どおりの値と rStats.js が一致。例 2400006949・2400027132・2400037490
+- `coxph | curves | r-error | contrasts can b# appli#d only to factors with # or mor# l#v#ls`: 事象のないデータで、R は 1 水準の newdata のために止まる。rStats.js は 1 の曲線を返す。例 2400001009・2400010814p・2400024037
+- `Anova | anova | r-nan | val`: 0 から遠い列を R が落とす。標準化すると値が出る。例 2400003446・2400121336・2400128881
+- `rma(REML) | fit | r-error | Fish#r scoring algorithm did not conv#rg# S# 'h#lp(rma)' for possibl# `: metafor の Fisher scoring が止まる。歩幅を縮めた R と tau2 が一致 (D0806)。例 2400000989・2400001047・2400001667
+- `oneTest(levene) | test | js-nan | stat`: 0/0。rStats.js は NaN、R は丸めの残りの比。例 2400010499・2400078804・2400093703
+- `rq | summary | value | hi`: 同順位 (D0533) か、経路の出発点の基底が 2 つある例 (D1766)。R の区間は y に定数を足しても変わる。例 2400000872・2400001848p・2400003542p
+- `arima(CSS-ML) | fit | r-error | non#stationary AR part from CSS`: R の CSS の推定が定常でなくなり止まる (D1704)。例 2400000473p・2400000537・2400000905p
+- `arima(CSS-ML) | fit | r-error | non#stationary s#asonal AR part from CSS`: R の CSS の推定が定常でなくなり止まる (D1704)。例 2400000528・2400002451・2400002952
+- `tsTools(holtWinters) | test | value | est`: 平方和が同じで平ら、または R の optimization failure。例 2400005713・2400006745・2400012443
+- `glm(binomial) | summary | converged | flag`: 逸脱度が許容幅の境目で止まるかどうか。逸脱度は同じ。例 2400015067・2400035765p・2400042939
+- `rq | summary | value | stat`: 標準誤差の違いによる。ker と nid は、行の順・y の単位・一意でない解で R の中でも変わる (D0986・D0999)。例 2400002417・2400072443・2400094077
+- `rq | summary | value | p`: 標準誤差の違いによる。ker と nid は、行の順・y の単位・一意でない解で R の中でも変わる (D0986・D0999)。例 2400002856・2400019404・2400020290
+- `rq | summary | value | se`: nid は帯の両端の当てはめの解が一意でない (2400008306 と 2400017554 は目的関数が同じで頂点が違う)。ker は行の順で R の値も動く (D0986・D0999)。例 2400008306・2400009209・2400009816
+- `nls(logis) | fit | r-error | st#p factor # r#duc#d b#low 'minFactor' of #`: R が止まる。rStats.js の平方和は、60 か所から探した最良以下。例 2400006737・2400009189・2400013777
+- `clm | fit | r-error | Cannot comput# N#wton st#p at it#ration #`: ordinal が Newton の途中で止まる。rStats.js は当てはめを返し、特異なら警告する。例 2400000598・2400001240・2400003633
+- `lmer | summary | value | df`: 自由度の数値微分 (D0550) と、原点から遠い共変量 (D1701)。例 2400000563・2400000974・2400001580
+- `Anova | anova | js-nan | stat`: 0 から遠い列を落とすかどうか。落とす規則は R の lm と同じ。例 2400006069・2400014021・2400070900
+- `arima(CSS-ML) | fit | value | est`: **rStats.js の誤り。** 2400001907 は低い山で止まっていた。CSS-ML で ML の開始点からも探すように直した (1.52.1、f3a48930c)。ほかの例は R の尤度の誤りか、中心化した R が rStats.js と一致。例 2400000594・2400000750・2400001803
+- `glm(Gamma) | summary | converged | flag`: 逸脱度が許容幅の境目で止まるかどうか。差は 1e-7 前後。例 2400019335・2400066999・2400091229
+- `glmNb | fit | js-error | Error: inn#r loop #; cannot corr#ct st#p siz#`: **rStats.js の誤り。** sqrt リンクで平均が 0 になる行があると、歩幅を縮めきれずエラーだった。1.52.1 で直した (95b80fb98)。直した版の対数尤度は R と一致。例 2400002911p・2400009190
+- `clm | case | js-timeout`: 最大のない当てはめ (ヘッセ行列が特異) の confint が 19〜32 秒かかる。答えは「追えない」で合っている。評価の上限 12 万回は、正しい限界に 10.3 万回かかる例があり下げられない。例 2400000879・2400007382p
+- `loess(symmetric) | fit | value | est`: R の既定は補間。surface = "direct" の R と rStats.js が一致。例 2400004537・2400004968・2400006485
+- `groupTest(ansari) | test | r-error | obj#ct 'absigma' not found`: D0244。例 2400020205・2400059208・2400077909
+- `glm(Gamma) | fit | r-error | inn#r loop #; cannot corr#ct st#p siz#`: R が歩幅を縮めきれずに止まる。rStats.js は当てはめを返す。例 2400027692・2400044226・2400068701
+- `multinom | summary | value | est`: 分離で無限大へ向かう係数。対数尤度は 1e-7 まで同じ。例 2400004998・2400008470・2400024821
+- `arima(ML) | fit | js-nan | se`: rStats.js のほうが尤度の高い点。平らか端にあり、標準誤差は決まらない。例 2400000945・2400001160・2400001588
+- `nls(exp) | fit | r-error | numb#r of it#rations #xc#d#d maximum of #`: R が 50 回で止まる。rStats.js の平方和は、60 か所から探した最良以下。例 2400012790・2400016726・2400049421
+- `lmer | anova | value | val`: 原点から遠い共変量の lmerTest (D1701)。2400000904 の F = 0.5851337 と 2400005538 の平方和 12.2727 は lm と一致。例 2400000904・2400005443・2400005538
+- `coxZph | fit | js-error | Rang#Error: contrasts can b# appli#d only to factors with # or mor# l#`: 欠測を除くと 1 水準になる factor(g)。R は係数を NA にして進み、rStats.js はエラー。例 2400006014・2400174107・2400189208
+- `glmNb | summary | r-nan | se`: theta が大きく平ら、または R が早く止まる。rStats.js の対数尤度が同じか高い。例 2400004717・2400015371・2400047708
+- `nls(logis) | fit | js-error | Error: st#p factor r#duc#d b#low minFactor`: **rStats.js の誤り。** 最も長い歩みで行き詰まっていた。R の歩幅の規則でやり直すように直した (1.52.1、95b80fb98)。平方和は R と一致。例 2400016565・2400025501・2400025616
+- `aovEz | anova | value | df`: car の球面性の補正が、応答の単位で付いたり消えたりする (D1769)。例 2400011408・2400022948・2400037926
+- `coxph | curves | value | est`: 基準の人が新しい人から遠いと、R の生存率が丸めでとびとびになるか 0 になる (D1767)。式どおりの計算と、中心化した R が rStats.js と一致。例 2400004327・2400009955・2400011959p
+- `geeglm(binomial) | fit | js-error | Error: singular working information matrix`: **rStats.js の誤り。** 歩みの行き過ぎと、QIC 用の補助の当てはめの失敗で、全体がエラーだった。1.52.1 で直した (5f67ccddb)。5 例とも R の収束値と一致。例 2400013037・2400039855・2400059685
+- `lmer | fit | r-error | Downdat#d VtV is not positiv# d#finit#`: lme4 が止まる。標準化した R と rStats.js の対数尤度が一致。例 2400001340・2400003563・2400007788
+- `geeglm(poisson) | fit | js-error | Error: singular working information matrix`: **rStats.js の誤り。** 歩みの行き過ぎと、QIC 用の補助の当てはめの失敗で、全体がエラーだった。1.52.1 で直した (5f67ccddb)。5 例とも R の収束値と一致。例 2400027609・2400045777・2400103216
+- `glm(Gamma) | anova | value | val`: R の部分モデルが手前で止まる。rStats.js の逸脱度が低い (対数リンクは凸)。例 2400045456・2400045932・2400066961
+- `aovEz | anova | value | p`: car の補正が応答の単位で変わり、p = 0 になる (D1769)。例 2400013572・2400034938・2400077082
+- `lmer | anova | r-error | incorr#ct numb#r of subscripts on matrix`: 列が落ちたときに lmerTest の anova が止まる。例 2400001463・2400008012
+- `lm | fit | value | est`: 真の値が 0 の係数。丸めの残り (1e-31 と 1e-15)。例 2400011998・2400028000・2400055737
+- `glm(binomial) | anova | value | val`: 74878・114277 は R の部分モデルが発散 (逸脱度 6920 など)。57429 は cauchit の低い山。例 2400057429・2400074878・2400114277
+- `nls(logis) | summary | value | est`: 29052 は rStats.js の平方和が低い。88605 はどちらも局所解 (272.93 と 272.43)。例 2400029052・2400088605
+- `arima(CSS) | fit | js-nan | se`: 平らか、反転可能でない MA の領域。標準誤差が決まらない。例 2400001494・2400001754・2400002042
+- `tsTools(holtWinters) | test | r-error | optimization failur#`: R の optim が止まる。rStats.js は最小を返す。例 2400024757p・2400034612・2400047889
+- `rma(ML) | fit | r-error | Fish#r scoring algorithm did not conv#rg# S# 'h#lp(rma)' for possibl# `: metafor の Fisher scoring が止まる。歩幅を縮めた R と tau2 が一致 (D0806)。例 2400005965・2400008375・2400020014
+- `arima(CSS) | fit | value | se`: D1705。例 2400001612
+- `aovEz | anova | r-nan | stat`: 誤差の行列が特異。例 2400026096
+- `nls(mm) | summary | value | est`: rStats.js の平方和が低い (19.76 対 81.16、138.3 対 208.9)。例 2400042089・2400048544・2400101724
+- `lmer | fit | value | est`: 原点から遠い列で lme4 の対数尤度が狂う。中心化した R は rStats.js と 11 桁まで一致 (D1640・D1701 と同じ仕組み)。例 2400002937・2400006758・2400007830
+- `arima(CSS-ML) | fit | value | se`: 平らな尤度、または相殺する根。例 2400003012・2400004908
+- `oneTest(oneway) | test | js-error | Rang#Error: th# pool#d within#group varianc# is #`: 群内の分散が 0。rStats.js はエラーにする (D0401)。例 2400105415
+- `wilcoxTest(paired) | test | js-error | Rang#Error: no non#z#ro diff#r#nc#s for th# sign#d rank t#st`: 差がすべて 0。rStats.js はエラーにする (D0401)。例 2400004000
+- `survfit | survdiff | r-error | Lapack routin# dg#sv: syst#m is #xactly singular: U[#,#] = #`: D0382。例 2400028628・2400030242・2400040224
+- `arima(ML) | fit | value | se`: 平らな尤度、または相殺する根。標準誤差が決まらない。例 2400003626・2400005747・2400006326
+- `rma(EB) | fit | r-error | Fish#r scoring algorithm did not conv#rg# S# 'h#lp(rma)' for possibl# `: metafor の Fisher scoring が止まる。歩幅を縮めた R と tau2 が一致 (D0806)。例 2400014974・2400024381・2400026843
+- `rma(EB) | fit | value | val`: 許容幅で早く止まる (D0806)。例 2400020992p
+- `rma(EB) | fit | value | est`: 1e-6 の大きさの効果で早く止まる。1e6 倍した R と rStats.js が一致 (D0806)。例 2400038562・2400093811・2400176494
+- `nls(logis) | fit | js-error | Error: singular gradi#nt: singular gradi#nt matrix; param#t#rs ar# not`: **rStats.js の誤り。** 最も長い歩みで行き詰まっていた。R の歩幅の規則でやり直すように直した (1.52.1、95b80fb98)。平方和は R と一致。例 2400066538・2400101046・2400151804
+- `clm | fit | r-error | infinit# or missing valu#s in 'x'`: ordinal が止まる。rStats.js の対数尤度は標準化した R より高い (-52.022 対 -52.217)。例 2400003311
+- `rma(PM) | fit | r-error | Valu# of 'tau#max' too low# Try incr#asing 'tau#max' or switch to anot`: tau2.max を広げた R と一致 (174.9532405 など)。例 2400093640・2400148747
+- `glm(Gamma) | anova | r-error | inn#r loop #; cannot corr#ct st#p siz#`: R の部分モデルが歩幅を縮めきれずに止まる。例 2400298546・2400315606p・2400407936
+- `glm(Gamma) | summary | r-nan | val`: 飽和モデル。逸脱度が丸めの残り (R は -7e-17) で、aic は決まらない。例 2400363656・2400382355・2400416283
+- `clm | confint | r-error | Cannot comput# N#wton st#p at it#ration #`: vcov が NA で profile が止まる。例 2400003715
+- `coxZph | fit | r-error | infinit# argum#nt in coxph#wt#st`: 遠い値が 1 つある coxph が止まる (D1759)。例 2400037676・2400127957・2400135224
+- `lmer | fit | value | se`: 原点から遠いか外れた列。中心化した R の対数尤度が rStats.js と一致。例 2400005550
+- `loess(symmetric) | predict | value | est`: 外れ値のそばで重みがほぼ 1 点になり、R の補間と予測が 1000 単位でずれる。例 2400033799・2400034917・2400041777
+- `coxph | fit | r-nan | est`: R が列を落とすか手前で止まる。標準化した R の対数尤度が rStats.js と一致 (D1640)。例 2400021782p・2400028596・2400033745
+- `lmer | fit | js-error | Error: lm#r: th# crit#rion d#cr#as#s without bound as th#ta grows (th#`: theta を大きくするほど規準が下がり続け、最大がない (533 で 27.0653966、1e5 で 27.0653906)。R は平らな所で止まり 535 を返す。例 2400006648
+- `glmNb | summary | js-nan | se`: rStats.js の対数尤度が同じか高く、交代が収束しない例では警告する。例 2400028209・2400045071
+- `arima(CSS) | predict | value | est`: 係数がほぼ同じで、尤度が平ら。例 2400006647p
+- `crr | crr | r-nan | se`: 列を中心化した R の標準誤差が rStats.js と一致 (D1640)。例 2400011602
+- `pairwise(t) | test | js-error | Rang#Error: th# pool#d within#group varianc# is #`: 群内の分散が 0。rStats.js はエラーにする (D0401)。例 2400152207・2400190385・2400209488
+- `clm | confint | value | hi`: log(x1) を中心化した R の区間 (-10.0142, -0.5031) が rStats.js と一致。例 2400005415
+- `coxph | curves | r-error | NA/NaN/Inf in for#ign function call (arg #)`: 基準の人が遠いデータで R の survfit が止まる (D1767 と同じ条件)。例 2400029668
+- `coxph | curves | js-nan | lo`: 生存率が double の範囲を超えて 0 になる時点の区間。例 2400029801・2400039317
+- `clm | summary | js-nan | stat`: 中心化していない尺度の共変量で、切片の値が double の範囲を超える (警告あり)。例 2400006119
+- `arima(CSS) | fit | converged | flag`: 反転可能でない MA の領域で最小がない。rStats.js は code 1 で警告する。例 2400009035・2400009310p・2400009328p
+- `coxZph | zph | value | p`: 2400479672 は R の対数尤度が最大に届かない (D1768)。ほかも rStats.js の対数尤度が高い。例 2400479672・2400544774・2400554760
+
+「誤り」としていた 16 種類は、直した版で step・emmeans・arima・rmaMv・geeglm(gaussian) の例が消えた。smoother の残りは D1709。glm(probit)・coxZph の特異・rlm の完全な共線・survreg は、分離や共線のデータの例で、後回しのまま。
