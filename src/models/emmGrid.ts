@@ -338,10 +338,21 @@ function unscaledFromQR(qrm: number[][], pivot: readonly number[], rank: number,
   const { inv, e } = rank > 0 ? chol2invColumns(R) : { inv: [], e: [] };
   const cov = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   const covExp = new Array<number>(p).fill(0);
+  // the factor itself is kept with the matrix, and rowsCovariance takes the variance of l'b as |R^-T l|^2: the entries
+  // of the inverse can be 1e14 times the variance of a mean (a covariate near 1e6 with a spread of 0.1), and l' V l
+  // then has 2 digits (1.52.1, given#2400032896; D1110). The pivoting only moves the aliased columns to the end, so
+  // that the factor is upper triangular in the original order too; an aliased column has the variance 0
+  const r = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_b, j): number => (i === j ? 1 : 0)));
+  const unit = Array.from({ length: p }, () => new Array<number>(p).fill(0));
   for (let a = 0; a < rank; a++) {
     covExp[pivot[a]!] = e[a]! + shift / 2;
-    for (let b = 0; b < rank; b++) cov[pivot[a]!]![pivot[b]!] = inv[a]![b]!;
+    unit[pivot[a]!]![pivot[a]!] = 1;
+    for (let b = 0; b < rank; b++) {
+      cov[pivot[a]!]![pivot[b]!] = inv[a]![b]!;
+      r[pivot[a]!]![pivot[b]!] = b < a ? 0 : ldexp(R[a]![b]!, -e[b]!);
+    }
   }
+  if (pivot.slice(0, rank).every((v, k) => k === 0 || v > pivot[k - 1]!)) attachState(cov, COV_BASIS, { r, unit } satisfies CovBasis);
   return { cov, covExp };
 }
 

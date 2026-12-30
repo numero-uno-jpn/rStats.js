@@ -261,3 +261,8 @@ rStats.js の誤りはない。`rstats-fuzz` の台帳に判定を書いた。RE
 - **`given(survregStrata) | table | value | est`** (`#2400022996`、**ふつうのデータ**): R の誤り。対数尤度 -1584.5 で終わり、警告もない。最大は -83.477 で rStats.js と一致 (D1758、報告の候補 R145)。
 - **`given(coxRobust)` の 2 種類** (`#2400022419`・`#2400025328`): 外れ値のある x1 で R がエラーか NA。部分尤度の最大と rStats.js が一致 (D1759)。
 - **`given(lmerTypes) | type1 | value | p`** (`#2400020801`): 単位で変わる lmerTest の Type I (D1749)。x1 を標準偏差で割った R は p = 0.4182985 で、rStats.js と同じ。
+- **`given(emmAt) | against | value | p`** (`#2400032896`): **rStats.js の誤り** (R も誤る)。原点から遠い共変量で、`lm`・`glm` の `emmeans` の標準誤差が最大 0.4% ずれた。逆行列の成分の桁落ちが原因で、当てはめの三角行列から求めるように直した (`src/models/emmGrid.ts` の `unscaledFromQR`、`test/emmeansFarCovariate.test.ts`)。中心化した値を基準に 118 件で、最大の相対誤差は 4e-3 から 5e-7。悪くなった例はない (D1110)。
+- **`given(metagen)`・`given(robustRma)`** (`#2400028170`・`#2400033323`): 1e-7 の大きさの効果で metafor が早く止まる。尺度をそろえた R と、式どおりの REML の最大が rStats.js と一致 (D0806)。
+- **`given(emmResponse) | means | value | se`** (`#2400037482`・`#2400041424`): 0 か 1 に近い確率を R が 2.2e-16 で切り詰める。リンクの尺度から求めた標準誤差が rStats.js と一致 (D0840)。
+- **`given(betareg)`** (`#2400042228`・`#2400053760`): 1e16 前後の x1 で R が止まる。標準化した R と一致 (D1302)。
+- **`given(glmerOffset)` のエラー** (`#2400051141`): 原点から遠い x1 で R が止まる。中心化した R と係数・尤度が一致 (D1752)。

@@ -40,6 +40,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `emmeans` (and the functions with its options): one value in `at` that is not in an array (`at: { x: 0.5 }`) was an unclear error; it is now taken as one value, as in R.
 - `geeglm`: a robust standard error could be `NaN`, or 1e8 for 1 to 10, where a group is a single cluster fitted exactly (its true value is 0) or where the data are separated, because the variance came out below 0, or as a difference of very large numbers, by rounding. The covariance is now a sum of squares over the clusters. The coefficients are the same; other standard errors change by rounding only.
 - `step`, `stepAIC`: without a `scope` the default direction was `"both"`, where R's is `"backward"`, so that a term already dropped could come back and the model chosen differ from R's. With a `scope` of a lower formula alone no term is added any more, as in R. Give `direction: "both"` for the search as it was.
+- `emmeans` and what is computed from its grids (`contrast`, `pairs`, `emtrends`, `jointTests` and others), for `lm` and `glm`: with a covariate far from 0 for its spread (near 1e6 with a spread of 0.1) standard errors were off by up to 0.4%, and the p-values with them; R's are off there too. They are now computed from the triangular factor of the fit and not from the entries of its inverse. On 118 random fits of this kind the largest relative error went from 4e-3 to 5e-7. The estimates are the same.
 
 ## 1.52.0 - 2026-12-29
 
