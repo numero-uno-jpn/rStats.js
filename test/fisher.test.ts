@@ -25,6 +25,9 @@ htestSuite({
     // R's estimate and limits stop where uniroot's absolute tolerance eps^0.25 on psi or 1/psi does (1e-6 to several
     // percent off); the roots here are to the precision of the doubles, checked in test/review58.test.ts (review 58)
     if (field === "estimate" || field === "confInt") return "R's uniroot tolerance on the conditional MLE and the limits";
+    // (claude-code-work #260) the other table with odds ratio 1.40000013859... is 9.9e-8 more likely than the observed one;
+    // whole numbers and that odds ratio as a fraction give 0.6659007920722737
+    if (field === "pValue" && a.or === "1.4000001385999998" && Math.abs(actual - 0.6659007920722737) < 1e-15) return "R's relative tolerance of 1e-7 for ties";
     if (field !== "pValue" || x.length < 3 || x[0]!.length < 3) return undefined;
     return Math.abs(actual - expected) <= 1e-10 * expected ? "rounding error of R's FEXACT for 3x3 or larger tables (within relative 1e-10)" : undefined;
   },

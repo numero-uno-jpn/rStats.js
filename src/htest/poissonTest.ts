@@ -1,13 +1,14 @@
 // Exact Poisson tests (R's poisson.test): a rate against a hypothesized value, or the ratio of two rates.
 //
 // Written for rStats.js from the textbook construction and R's documented behaviour. One sample: the two-sided p-value
-// adds the probabilities of all counts no more likely than the observed one (relative slack 1e-7, as in binomTest), the
+// adds the probabilities of all counts no more likely than the observed one (relative slack 1e-11, as in binomTest), the
 // tail on the far side of the mode being located by a search over integers, and the interval is the exact (Garwood
 // 1936) one from gamma quantiles. Two samples: conditionally on the total, the first count is binomial with
 // probability r T1 / (r T1 + T2), so the test is binomTest's and its interval for p maps to the rate ratio through
 // p / (1 - p) T2 / T1.
 
 // generated: na-normalize.mjs (import)
+import { TIE_SLACK } from "./core/exactTies.js";
 import { naNumber, naOptions, naVectorized } from "../internal/missing.js";
 import { dpois1, ppois1 } from "../distributions/poisson.js";
 import { qgamma1 } from "../distributions/gamma.js";
@@ -56,12 +57,11 @@ export interface PoissonTestResult extends HTest {
   nullValue: number;
 }
 
-const REL_ERR = 1 + 1e-7;
-
+const REL_ERR = 1 + TIE_SLACK;
 
 /**
  * Two-sided p-value of the count x under Poisson(m): the total probability of the counts whose probability is at most
- * (1 + 1e-7) times that of x. The density is unimodal (increasing up to floor(m), decreasing after), so the observed
+ * (1 + 1e-11) times that of x. The density is unimodal (increasing up to floor(m), decreasing after), so the observed
  * side contributes the tail through x and the other side the tail beyond the first qualifying count j past the mode,
  * located by doubling the step away from the mode (right side) and bisecting on integers.
  */
@@ -141,6 +141,10 @@ function rateRatio(x1: number, x2: number, T1: number, T2: number): number {
 
 /**
  * Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.
+ *
+ * The two-sided p-value sums the probabilities of the counts no more likely than the observed one, with a relative
+ * tolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare
+ * cases its p-value is larger (0.0523 for 0.0471 with `poissonTest(96, { r: 117.3427 })`).
  *
  * @param x Number of events, or `[count1, count2]` to compare two rates.
  * @param options See {@link PoissonTestOptions}.

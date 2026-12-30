@@ -220,6 +220,11 @@ htestSuite({
     JSON.stringify(c.args.x) === '["0","0"]'
       ? { expected: { error: "'n' must be a positive integer >= 'x'" }, reason: "binom.test(c(0, 0)): R returns p = 1" }
       : undefined,
+  // (claude-code-work #260) the outcome 499,800 is 7.9e-8 more likely than the observed 500,000; the value of 60 digits
+  knownDifference: (a, field, _r, actual) =>
+    field === "pValue" && a.x === "500000" && a.p === "0.49990000000000001" && relativeError(0.8414806686844397, actual) < 1e-12
+      ? "R's relative tolerance of 1e-7 for ties"
+      : undefined,
 });
 htestSuite({
   name: "poissonTest",

@@ -116,7 +116,7 @@
       "The hypothesized success probability p defaults to 0.5 and must lie in the closed interval [0, 1].",
       "alternative defaults to two.sided; supported alternatives are two.sided, less, and greater, and unambiguous abbreviations are accepted.",
       "confLevel defaults to 0.95 and must be finite and strictly between 0 and 1.",
-      "The two-sided p-value sums probabilities of outcomes no more likely than the observed outcome, allowing a relative comparison slack of 1e-7.",
+      "The two-sided p-value sums probabilities of outcomes no more likely than the observed outcome, allowing a relative comparison slack of 1e-11 for rounding (R: 1e-7).",
       "The confidence interval is the exact Clopper-Pearson interval obtained from beta-distribution quantiles; one-sided alternatives produce one-sided intervals.",
       "The returned estimate is the observed proportion of successes; the null value is the hypothesized probability.",
       "The result contains no warnings."

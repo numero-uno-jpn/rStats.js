@@ -21,6 +21,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **`watch1521k` の違いが多い理由**: `smoothRoc` を重点に加えて件数が増えただけ (割合は前と同じ 1.83 %)。
 - **#254 (関数の題名を 8 言語で、rStats-Sheets から)**: rstats-ui のセッションが担当する (ユーザーの決定 2026-12-30)。説明は #254 のコメントに書いた。元は rStats.js の `spec/rstats-cs/locales/` で、この側の変更も要る。1.52.1 に入れるかは未定。
 - **#259 (rStats-Sheets から、2026-12-30)**: `docs/reliability.md` の「乱数のデータでの R との比較」を常時運転の総数に更新し、`scripts/reliability.mjs` が書く表にしてほしいという依頼。急ぎではない。**1.52.1 の公開準備に入れる** (ユーザーの了承済み、返信済み)。載せる数は Issue の本文のとおりで、公開の直前に `ops/totals.sh` で確定する。試験の件数も直す。表の印と形が決まったら #259 に書く。
+- **#260 (正確検定の許容幅、R-bug-report から)**: ユーザーの了承 (2026-12-30) で、両側 p 値の同順位の許容幅を 1e-7 から 1e-11 に狭めた (D1764、`experiments/exact-ties-1521/log.ja.md`)。`fisherTest`・`binomTest`・`poissonTest`・`mantelhaenTest` (exact)・`boschlooTest`・`oddsRatio`・McNemar の検出力。手元だけで、nucbox の版には未反映。差し替えた後は、R との違いとしてごくまれに出る (D1764 と判定する)。R・SciPy・fexact には投稿しない (先方の依頼)。`docs/ja/api/` にほかの関数の古くなった訳 (stale) が残っている (公開準備で訳す)。
 - **`lmer` の結果の写し**: `structuredClone` や Worker の `postMessage` を通すと、`lmerSummary` と `ranova` がエラーになる (claude-code-work #58 で知らせた)。直すかは未定。
 - **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。

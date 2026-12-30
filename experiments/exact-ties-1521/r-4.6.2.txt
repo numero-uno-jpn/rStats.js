@@ -1,0 +1,65 @@
+                version.string                        svn rev 
+"R version 4.6.2 (2026-10-29)"                        "90784" 
+                          year                          month 
+                        "2026"                           "10" 
+                           day                       platform 
+                          "29"          "x86_64-pc-linux-gnu" 
+Ubuntu 26.04.1 LTS 
+
+> R.version.string
+[1] "R version 4.6.2 (2026-10-29)"
+
+> x <- matrix(c(82, 177, 83, 260), 2)
+
+> fisher.test(x)$p.value
+[1] 0.05245583
+
+> y <- array(c(15, 20, 41, 26, 10, 9, 26, 13), c(2, 
++     2, 2))
+
+> mantelhaen.test(y, exact = TRUE)$p.value
+[1] 0.06251038
+
+> binom.test(1174, 3446, p = 0.325)$p.value
+[1] 0.0516555
+
+> poisson.test(96, r = 117.3427)$p.value
+[1] 0.0522754
+
+> p2 <- function(d, i) sum(d[d <= d[i] * (1 + 1e-10)])
+
+> p2(dhyper(0:165, 259, 343, 165), 82 + 1)
+[1] 0.04304007
+
+> d1 <- dhyper(0:35, 56, 46, 35)
+
+> d2 <- dhyper(0:19, 36, 22, 19)
+
+> p2(as.vector(tapply(outer(d1, d2), outer(0:35, 0:19, 
++     "+"), sum)), 25 + 1)
+[1] 0.0450211
+
+> p2(dbinom(0:3446, 3446, 0.325), 1174 + 1)
+[1] 0.0495464
+
+> p2(dpois(0:1000, 117.3427), 96 + 1)
+[1] 0.0471453
+
+> dhyper(60, 259, 343, 165)/dhyper(82, 259, 343, 165) - 
++     1
+[1] 6.637283e-08
+
+> dbinom(1066, 3446, 0.325)/dbinom(1174, 3446, 0.325) - 
++     1
+[1] 5.275476e-08
+
+> dpois(139, 117.3427)/dpois(96, 117.3427) - 1
+[1] 9.418326e-09
+
+> tryCatch(binom.test(1174, 3446, p = 0.325, two.sided.method = "central")$p.value, 
++     error = function(e) conditionMessage(e))
+[1] "unused argument (two.sided.method = \"central\")"
+
+> tryCatch(fisher.test(x, two.sided.method = "central")$p.value, 
++     error = function(e) conditionMessage(e))
+[1] "unused argument (two.sided.method = \"central\")"

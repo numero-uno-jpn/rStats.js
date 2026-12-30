@@ -105,9 +105,10 @@
     "ja": "{@link step} と {@link stepAIC} のオプションです。"
   },
   "StepOptions.direction#summary": {
-    "hash": "bf59a767fc1d",
-    "en": "`\"both\"` (default), `\"backward\"` or `\"forward\"`.",
-    "ja": "`\"both\"` (既定)、`\"backward\"` または `\"forward\"`。"
+    "hash": "194d8f929319",
+    "en": "`\"both\"`, `\"backward\"` or `\"forward\"`. Default `\"both\"` with a `scope` and `\"backward\"` without one, as in R.",
+    "ja": "`\"both\"` (既定)、`\"backward\"` または `\"forward\"`。",
+    "stale": true
   },
   "StepOptions.k#summary": {
     "hash": "8a2c6926aabd",
@@ -120,9 +121,10 @@
     "ja": "既知の残差分散 (lm: 規準は Mallows の Cp) または分散パラメータ (glm: 動きは、この scale での {@link drop1} と {@link add1} の AIC の列で選ばれ、経路の AIC は R と同じく当てはめ自身のものです) です。既定は 0 です。"
   },
   "StepOptions.scope#summary": {
-    "hash": "81cce6e69dba",
-    "en": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped.",
-    "ja": "モデルの範囲です: 最大のモデルの片側の式 (`\"~ x1 + x2 + f\"`)、または `{ lower, upper }` (どちらも省略でき、lower の既定は項なし、upper の既定は開始モデル)。scope がなければ、開始モデルの項を除くことだけができます。"
+    "hash": "9a48285abad4",
+    "en": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped, and with `direction: \"both\"` a dropped one can come back; with a lower formula alone none does.",
+    "ja": "モデルの範囲です: 最大のモデルの片側の式 (`\"~ x1 + x2 + f\"`)、または `{ lower, upper }` (どちらも省略でき、lower の既定は項なし、upper の既定は開始モデル)。scope がなければ、開始モデルの項を除くことだけができます。",
+    "stale": true
   },
   "StepOptions.steps#summary": {
     "hash": "24040977c866",

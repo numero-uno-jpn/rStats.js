@@ -8176,8 +8176,8 @@
       },
       "version": null,
       "text": {
-        "en": "- **`boschlooTest`** (Exact's `exact.test(method = \"boschloo\")`) takes the 2 × 2 table with the groups in the rows and\n  the events in column 1, as Exact, and its `alternative` in Exact's orientation (`\"less\"`: pi1 < pi2; exact2x2's\n  `boschloo()` uses the odds ratio of group 2 to group 1, the opposite one). The default two-sided method is\n  `\"square\"` (Exact's; exact2x2's is `\"central\"`). Not offered: confidence intervals, Berger and Boos' restricted\n  nuisance range (`np.interval`), the mid-p version, and exact2x2's p-value (the maximum over 98 grid points, with ties\n  split by floating-point equality and the tables (0, 0) and (n1, n2) left out). The region keeps the tables whose\n  statistic is within a relative 1e-7 of the observed one (Exact compares the statistics rounded to 12 significant\n  digits); `statistic` is not rounded. The result has the one value `nuisanceParameter` (Exact's `np` may list\n  several) and not the sample sizes as `parameter`.",
-        "ja": "- **`boschlooTest`** (Exact の `exact.test(method = \"boschloo\")`) は Exact と同じく、行が群、1 列目が事象の 2 × 2 表を\n  とり、`alternative` も Exact の向きです (`\"less\"` は pi1 < pi2。exact2x2 の `boschloo()` は群 2 の群 1 に対するオッズ比を\n  使うので逆向き)。既定の両側の方法は `\"square\"` です (Exact の既定。exact2x2 は `\"central\"`)。信頼区間、Berger と Boos\n  の局外母数の範囲の制限 (`np.interval`)、mid-p 版、exact2x2 の p 値 (98 点の格子での最大。同順位を浮動小数点の等号で\n  分け、表 (0, 0) と (n1, n2) を除く) は提供しません。棄却域には統計量が観測値の相対 1e-7 以内の表も含めます (Exact は\n  有効数字 12 桁に丸めた統計量を比べる)。`statistic` は丸めません。結果は 1 つの値 `nuisanceParameter` を持ち (Exact の\n  `np` は複数のことがある)、標本の大きさを `parameter` には持ちません。"
+        "en": "- **`boschlooTest`** (Exact's `exact.test(method = \"boschloo\")`) takes the 2 × 2 table with the groups in the rows and\n  the events in column 1, as Exact, and its `alternative` in Exact's orientation (`\"less\"`: pi1 < pi2; exact2x2's\n  `boschloo()` uses the odds ratio of group 2 to group 1, the opposite one). The default two-sided method is\n  `\"square\"` (Exact's; exact2x2's is `\"central\"`). Not offered: confidence intervals, Berger and Boos' restricted\n  nuisance range (`np.interval`), the mid-p version, and exact2x2's p-value (the maximum over 98 grid points, with ties\n  split by floating-point equality and the tables (0, 0) and (n1, n2) left out). The region keeps the tables whose\n  statistic is within a relative 1e-11 of the observed one (Exact compares the statistics rounded to 12 significant\n  digits); `statistic` is not rounded. The result has the one value `nuisanceParameter` (Exact's `np` may list\n  several) and not the sample sizes as `parameter`.",
+        "ja": "- **`boschlooTest`** (Exact の `exact.test(method = \"boschloo\")`) は Exact と同じく、行が群、1 列目が事象の 2 × 2 表を\n  とり、`alternative` も Exact の向きです (`\"less\"` は pi1 < pi2。exact2x2 の `boschloo()` は群 2 の群 1 に対するオッズ比を\n  使うので逆向き)。既定の両側の方法は `\"square\"` です (Exact の既定。exact2x2 は `\"central\"`)。信頼区間、Berger と Boos\n  の局外母数の範囲の制限 (`np.interval`)、mid-p 版、exact2x2 の p 値 (98 点の格子での最大。同順位を浮動小数点の等号で\n  分け、表 (0, 0) と (n1, n2) を除く) は提供しません。棄却域には統計量が観測値の相対 1e-11 以内の表も含めます (Exact は\n  有効数字 12 桁に丸めた統計量を比べる)。`statistic` は丸めません。結果は 1 つの値 `nuisanceParameter` を持ち (Exact の\n  `np` は複数のことがある)、標本の大きさを `parameter` には持ちません。"
       },
       "functions": [
         "boschlooTest"
@@ -8213,6 +8213,67 @@
         "topic:interface",
         "topic:intervals",
         "topic:p-values",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1764",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`fisherTest`, `binomTest`, `poissonTest`, `mantelhaenTest` with `exact: true`** (R 4.6.2 and R-devel r91079: `fisher.test`, `binom.test`, `poisson.test`, `mantelhaen.test`): the two-sided p-value is the total probability of the outcomes no more likely than the observed one. To keep ties that rounding separates, R also counts outcomes up to 1 + 1e-7 times as likely, and so takes in some that are more likely. In rare cases the p-value crosses 0.05: 0.05246 for 0.04304 with `fisherTest([[82, 83], [177, 260]])`, 0.05166 for 0.04955 with `binomTest(1174, 3446, { p: 0.325 })`, 0.05228 for 0.04715 with `poissonTest(96, { r: 117.3427 })`, and 0.06251 for 0.04502 with `mantelhaenTest([[[15, 41], [20, 26]], [[10, 26], [9, 13]]], { exact: true })` (the smaller values are from whole numbers and fractions). rStats.js had R's tolerance up to 1.52.0. Since 1.52.1 it is 1 + 1e-11: probabilities that are equal came out at most 5e-13 apart, so outcomes exactly as likely still count. `boschlooTest` and the exact p-values of `oddsRatio` and of the power of McNemar's test use the same tolerance.",
+        "ja": "- **`fisherTest`、`binomTest`、`poissonTest`、`exact: true` の `mantelhaenTest`** (R 4.6.2 と R-devel r91079 の `fisher.test`、`binom.test`、`poisson.test`、`mantelhaen.test`): 両側 p 値は、観測された結果と同じか、それより起こりにくい結果の確率の合計です。丸めで分かれた同順位を残すため、R は 1 + 1e-7 倍まで起こりやすい結果も数えるので、観測より起こりやすい結果が入ることがあります。まれに p 値が 0.05 をまたぎます。`fisherTest([[82, 83], [177, 260]])` で 0.04304 に対して 0.05246、`binomTest(1174, 3446, { p: 0.325 })` で 0.04955 に対して 0.05166、`poissonTest(96, { r: 117.3427 })` で 0.04715 に対して 0.05228、`mantelhaenTest([[[15, 41], [20, 26]], [[10, 26], [9, 13]]], { exact: true })` で 0.04502 に対して 0.06251 です (小さいほうは整数と分数の計算による値)。rStats.js も 1.52.0 までは R と同じ許容幅でした。1.52.1 からは 1 + 1e-11 倍です。等しい確率の計算値のずれは最大 5e-13 だったので、ちょうど同じ確率の結果は今までどおり数えます。`boschlooTest` と、`oddsRatio` の正確な p 値、McNemar 検定の検出力の正確な p 値も同じ許容幅です。"
+      },
+      "functions": [
+        "fisherTest",
+        "binomTest",
+        "poissonTest",
+        "mantelhaenTest",
+        "boschlooTest",
+        "oddsRatio"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/exact-ties-1521/r.R",
+        "experiments/exact-ties-1521/r-4.6.2.txt",
+        "experiments/exact-ties-1521/r-devel.txt",
+        "test/exactTies.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:exact",
+        "topic:p-values",
+        "topic:r-version",
         "topic:ties"
       ]
     },
