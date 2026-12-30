@@ -4,6 +4,8 @@
 //
 //   summary      the R version of the comparisons, the functions compared with R and the cases of the covering
 //                arrays (briefs/check-1.35.1/coverage.json), the tests and the line coverage (briefs/debug/coverage.json)
+//   random       the random comparison with R: the counts over all runs (reliability/random.json, written before this
+//                by scripts/reliability-random.mjs)
 //   coverage     the line coverage of src/ per area (briefs/debug/coverage.json; scripts/fuzz-branches.mjs --all)
 //   nist         NIST's Statistical Reference Datasets: the smallest log relative error of each dataset, rStats.js's
 //                (test/nist.test.ts, run here) and R's (test/fixtures/nist/r-estimates.json; scripts/nist-r.mjs)
@@ -32,6 +34,7 @@ const fuzz = json("briefs/check-1.35.1/coverage.json");
 const cov = json("briefs/debug/coverage.json");
 const rMeta = json("test/fixtures/fuzz135.json");
 const bugs = json("reliability/bugs.json");
+const random = json("reliability/random.json");
 // the top-level items under "### Fixed" of each release up to 1.44.0 (the ledger starts with 1.44.1)
 const changelog = readFileSync(`${root}CHANGELOG.md`, "utf8");
 const earlier = (() => {
@@ -96,6 +99,28 @@ const blocks = {
           ["Cases of the covering arrays (compared with R)", `${fmt(fuzz.sources.reduce((s, x) => s + x.cases, 0))} (${fuzz.sources.length} experiments)`],
           ["Tests", fmt(testsPassed)],
           ["Line coverage of src/", `${pct(cov.total.lineCoverage)} (${fmt(cov.total.linesMapped)} lines)`],
+        ];
+    return [ja(lang) ? "| 項目 | 値 |" : "| | |", "|---|---|", ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join("\n");
+  },
+  random: (lang) => {
+    const { total, kinds, functions } = random;
+    const day = random.read.slice(0, 10);
+    const none = Object.keys(functions).filter((f) => functions[f].unexplained === 0 && f !== "many").map((f) => `\`${f}\``);
+    const all = Object.values(kinds).reduce((t, n) => t + n, 0);
+    const rows = ja(lang)
+      ? [
+          ["データの数 (全部の運転の合計)", `${fmt(total.run)} (${random.runs} 回の運転、${day} まで。版は 1.49.2 から ${random.version} まで)`],
+          ["両方の結果を比べられたもの", fmt(total.compared)],
+          ["関数 (関数の組を含む)", fmt(Object.keys(functions).length)],
+          ["説明のつかない差が 0", none.join("、")],
+          ["差の種類", `${fmt(all)} (R の側 ${kinds.r}、どちらとも言えない ${kinds.tie}、rStats.js の誤り ${kinds.fault}、比べ方の問題 ${kinds.tool}、未判定 ${kinds.open})`],
+        ]
+      : [
+          ["Data sets (all runs together)", `${fmt(total.run)} (${random.runs} runs up to ${day}, of the versions from 1.49.2 to ${random.version})`],
+          ["With results of both to compare", fmt(total.compared)],
+          ["Functions or sets of functions", fmt(Object.keys(functions).length)],
+          ["No unexplained difference", none.join(", ")],
+          ["Kinds of differences", `${fmt(all)} (on R's side ${kinds.r}, neither better ${kinds.tie}, faults of rStats.js ${kinds.fault}, of the comparison itself ${kinds.tool}, not judged yet ${kinds.open})`],
         ];
     return [ja(lang) ? "| 項目 | 値 |" : "| | |", "|---|---|", ...rows.map(([a, b]) => `| ${a} | ${b} |`)].join("\n");
   },
@@ -189,7 +214,7 @@ function wrongTables(lang, data) {
 }
 // the blocks of each page
 const pages = {
-  "reliability.md": ["summary", "coverage", "nist", "differences", "wrong-summary", "wrong-ordinary", "wrong-special"],
+  "reliability.md": ["summary", "random", "coverage", "nist", "differences", "wrong-summary", "wrong-ordinary", "wrong-special"],
   "fixes.md": ["earlier", "bugs"],
 };
 

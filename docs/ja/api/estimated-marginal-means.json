@@ -532,8 +532,7 @@
   "RefGridOptions.at#summary": {
     "hash": "30114cebb11f",
     "en": "Values of variables: factor levels or covariate values, one or several (R's `at`).",
-    "ja": "変数の値です: 因子の水準または共変量の値 (R の `at`)。",
-    "stale": true
+    "ja": "変数の値です: 因子の水準または共変量の値を 1 つ以上 (R の `at`)。"
   },
   "RefGridOptions.biasAdjust#summary": {
     "hash": "51e2c41438b7",

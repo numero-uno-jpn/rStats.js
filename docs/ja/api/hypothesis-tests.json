@@ -3157,8 +3157,7 @@
   "SmoothRocResult.warnings#summary": {
     "hash": "1f3ede879931",
     "en": "Warnings (an empty array when there are none): with `\"fitdistr\"`, that a fitted density falls on one point of the\ncurve, as beside an observation far from the others, so that the area means nothing (pROC does not warn).",
-    "ja": "R の警告です。それぞれ 1 回ずつ、R の順に並べます (警告がない場合は空の配列)。",
-    "stale": true
+    "ja": "警告です (ない場合は空の配列)。`\"fitdistr\"` で、当てはめた密度が曲線の 1 点に集中していることを知らせます。ほかから遠く離れた観測値があるときなどに起き、面積に意味がなくなります (pROC は警告しません)。"
   },
   "StuartMaxwellTestResult#summary": {
     "hash": "f465b59de963",
