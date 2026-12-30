@@ -977,8 +977,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output: the survival at a time before every observed time is that after the first event (experiments/w147/w3/27-survroc-early.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [

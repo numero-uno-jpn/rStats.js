@@ -191,3 +191,27 @@
 | D1482 | バグではない | a coding outside the help page |
 
 - D1441・D1392: `fft-classint.R` を R 4.6.2 で動かし、指摘のとおりと確かめた。
+
+## 6 回目 (Issue #211〜#229、19 件、D 番号の項目)
+
+| 項目 | 判定 | 要点 |
+|---|---|---|
+| D1496 | バグ | confirmed, also in meta 9.0-0 (read) |
+| D1505 | バグ | confirmed, on finite intervals; the value and the error estimate are right |
+| D1506 | バグ | confirmed, minor |
+| D1511 | バグ | confirmed, minor |
+| D1513 | バグ | confirmed; qcc.options may be deprecated in 3.0 (#65) |
+| D1514 | バグ | confirmed (read, not run) |
+| D1515 | バグ | confirmed, minor |
+| D1525 | バグ | confirmed, minor |
+| D1529 | バグ | confirmed |
+| D1538 | バグではない | the help page advises against offset in emtrends |
+| D1555 | バグではない | resolved before: the same behaviour now |
+| D1556 | バグではない | a limit of the optimiser; auto.arima drops such fits and the model chosen is the same |
+| D1558 | バグ | confirmed |
+| D1559 | バグ | confirmed (read, not run) |
+| D1560 | バグ | confirmed |
+| D1567 | 修正済み | known, the same as R118: lme4/lme4 #880, corrected in the development version |
+| D1568 | 修正済み | corrected (lme4/lme4 #1057; read, not run) |
+| D1569 | 修正済み | corrected in the development version of lme4 (#192, #1021) |
+| D1570 | バグ | confirmed; the fault is in pbkrtest, so lmerTest and emmeans have it too |

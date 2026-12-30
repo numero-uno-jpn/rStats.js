@@ -9694,8 +9694,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "TOSTER's own t_TOST converts with the glass SD; boot_t_TOST with the pooled or average SD whatever glass says (experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -15507,7 +15507,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "From the outputs: with one weight 0 lme4's theta is 3.954 and logLik -Inf, the fit without that row theta 2.915 (experiments/w148/b3/01-lmer-weights.txt)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): known, the same as R118: lme4/lme4 #880, corrected in the development version"
       },
       "reports": [],
       "evidence": [
@@ -15560,7 +15560,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "From the outputs: simulate(use.u = TRUE) of a weighted fit is fitted + sigma z for every row; the sd of 4000 draws is that of unit weights (experiments/w148/b3/02-lmer-weights-downstream.txt)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected (lme4/lme4 #1057; read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -15614,7 +15614,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "R's own refits with the coefficient held by an offset put the limits at rStats.js's, lme4's profile gives NA or narrow limits (experiments/w148/b3/05-profile-weights-check.txt)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected in the development version of lme4 (#192, #1021)"
       },
       "reports": [],
       "evidence": [
@@ -15667,8 +15667,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "KR is invariant under the whitening of a weighted model; pbkrtest's values for weighted fits are neither those nor those of V without weights (unresolved)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; the fault is in pbkrtest, so lmerTest and emmeans have it too"
       },
       "reports": [],
       "evidence": [
@@ -18600,8 +18600,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the same subdivisions, value, error and count as rStats.js's QUADPACK, whose trace shows the bad-integrand condition at the last step (experiments/w147/w3/02-integrate-codes.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, on finite intervals; the value and the error estimate are right"
       },
       "reports": [],
       "evidence": [

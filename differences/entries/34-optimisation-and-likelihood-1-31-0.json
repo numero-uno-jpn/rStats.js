@@ -1544,8 +1544,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's help page: the counts are the sum of all optim()$counts; its counts with k outer iterations equal those with k - 1 where its test ends the loop (experiments/w147/w3/03-constroptim.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [

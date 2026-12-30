@@ -399,8 +399,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): a limit of the optimiser; auto.arima drops such fits and the model chosen is the same"
       },
       "reports": [],
       "evidence": [
@@ -560,8 +560,8 @@
       "classification": "matched",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): resolved before: the same behaviour now"
       },
       "reports": [],
       "evidence": [

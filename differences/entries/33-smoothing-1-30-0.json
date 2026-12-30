@@ -791,8 +791,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from the output: R's smoother matrices on 2 to 4 points are not local and do not reproduce a constant (experiments/w147/w3/06-supsmu-periodic.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [
