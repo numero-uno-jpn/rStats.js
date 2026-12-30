@@ -775,7 +775,35 @@ export function clmm(formula: string, data: DataFrame, options: ClmmOptions = {}
  */
 const CLMM_BASIS_SHARE = 0.1;
 
-function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, expected = false): ClmmResult {
+/** How clmmFit is to fit, and where it ended (`psi`, in its own coordinates) */
+interface ClmmWay {
+  /** Laplace with the expected information */
+  expected?: boolean;
+  /** The search from here alone, by the observed information: undefined comes back unless it ends at an ordinary maximum */
+  from?: readonly number[];
+  psi?: number[];
+}
+
+/**
+ * The fit where the search has ended on no ordinary maximum (cauchit): with the expected information, and from its estimates
+ * by the observed one again. An ordinary maximum there is the fit; which of the two the first search met depended on the
+ * order of the rows (clmm#2200002191 of the fuzzing). Without one, the fit with the expected information.
+ */
+function clmmFitExpected(formula: string, data: DataFrame, options: ClmmOptions): ClmmResult {
+  const way: ClmmWay = { expected: true };
+  const fit = clmmFit(formula, data, options, way);
+  if (way.psi === undefined) return fit;
+  try {
+    return clmmFit(formula, data, options, { from: way.psi }) ?? fit;
+  } catch {
+    return fit;
+  }
+}
+
+function clmmFit(formula: string, data: DataFrame, options: ClmmOptions, way: ClmmWay & { from: readonly number[] }): ClmmResult | undefined;
+function clmmFit(formula: string, data: DataFrame, options?: ClmmOptions, way?: ClmmWay): ClmmResult;
+function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, way: ClmmWay = {}): ClmmResult | undefined {
+  const expected = way.expected === true;
   const link = options.link ?? "logit";
   if (!CLM_LINKS.includes(link)) throw new RangeError(`'link' should be one of ${CLM_LINKS.map((l) => `"${l}"`).join(", ")}`);
   const threshold = options.threshold ?? "flexible";
@@ -927,6 +955,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
     if (options.start === undefined) throw e;
   }
   if (options.start === undefined) start = [...clmPsi!, ...s.theta];
+  if (way.from !== undefined) start = way.from.slice();
   if (EVAL_AT.active) {
     EVAL_AT.logLik = -ldexp(negLogLik(start), wExp);
     EVAL_AT.u = uWarm.slice();
@@ -965,7 +994,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
   }
   let psi = o1.par;
   // (another maximum of clm's likelihood may be the way to the highest one with the random effects)
-  if (options.start === undefined && lowerPsi !== undefined) {
+  if (options.start === undefined && way.from === undefined && lowerPsi !== undefined) {
     try {
       const o = unreported(() => optim([...lowerPsi!, ...s.theta], (x) => negLogLik(x), { method: "L-BFGS-B", gr: grad, lower, control: { factr: 1e4, pgtol: 0, maxit: 1000, parscale } }));
       if (negLogLik(o.par, false) < negLogLik(psi, false)) psi = o.par;
@@ -1101,13 +1130,15 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
   // again with the expected information, as Hartmann and Vanhatalo (2019) do for the Student-t likelihood. In ordinary fits
   // the smallest eigenvalue was 0.78 or more, on such peaks 0.31 or less (experiments/fuzz-data-again/log.ja.md)
   if (link === "cauchit" && !expected && Math.abs(nAGQ) <= 1 && !(finOrNot?.hInv !== undefined && eigenRange(finOrNot.hInv).max < 2)) {
+    if (way.from !== undefined) return undefined;
     try {
-      return clmmFit(formula, data, options, true);
+      return clmmFitExpected(formula, data, options);
     } catch {
       // (not defined that way either: as it is)
     }
   }
   if (expected) warnings.push(EXPECTED_WARNING);
+  way.psi = psi.slice();
   if (finOrNot === undefined || !Number.isFinite(nll)) throw new RangeError("clmm: the Laplace approximation is not defined at the estimates (the conditional modes' information is not positive definite): the data may be separated or degenerate");
   const fin = finOrNot;
 
@@ -1153,9 +1184,10 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, ex
   const range = eigenRange(unit.some((v) => v < 1) ? Hw.map((r, i) => r.map((v, j) => v * unit[i]! * unit[j]!)) : Hw);
   if (code === 0 && !(range.min > Math.sqrt(Number.EPSILON) * range.max)) { code = 1; message = "the Hessian is numerically singular"; }
   // (the other way for a search to end nowhere with the cauchit link: a conditional mode that jumps to another one)
+  if (code !== 0 && way.from !== undefined) return undefined;
   if (code !== 0 && link === "cauchit" && !expected && Math.abs(nAGQ) <= 1) {
     try {
-      const other = clmmFit(formula, data, options, true);
+      const other = clmmFitExpected(formula, data, options);
       if (other.convergence.code === 0) return other;
     } catch {
       // (as it is)

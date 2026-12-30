@@ -1004,8 +1004,8 @@ export type CovReduce = "mean" | "median" | "range" | (string & {}) | ((x: numbe
  * @category Estimated marginal means
  */
 export interface RefGridOptions {
-  /** Values of variables: factor levels or covariate values (R's `at`). */
-  at?: Record<string, readonly GridValue[]>;
+  /** Values of variables: factor levels or covariate values, one or several (R's `at`). */
+  at?: Record<string, GridValue | readonly GridValue[]>;
   /** How covariates are reduced: one for all, or per covariate (others by the mean). Default "mean". A two-sided formula string such as `"z ~ B"` (R's `cov.reduce = z ~ B`): the covariate is predicted by its regression on B at each row of the grid. */
   covReduce?: CovReduce | Record<string, CovReduce>;
   /**
@@ -1232,7 +1232,8 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   // (the ordinal pseudo-factor: cut for the thresholds, the response for prob)
   const pseudoName = ord === undefined ? undefined : mode === "linear.predictor" || mode === "cum.prob" || mode === "exc.prob" ? "cut" : mode === "prob" ? ord.response : undefined;
   const vars = gridVariables(ord !== undefined && mode === "scale" ? ord.scaleRhs! : model.rhs).filter((v) => !isConstant(v.name));
-  const at = options.at ?? {};
+  // (one value alone as a list of one, as R's vectors)
+  const at: Record<string, readonly GridValue[]> = Object.fromEntries(Object.entries(options.at ?? {}).map(([k, v]) => [k, typeof v === "object" && v !== null ? (v as readonly GridValue[]) : [v as GridValue]]));
   for (const name of Object.keys(at)) {
     if (name === pseudoName) continue;
     if (!vars.some((v) => v.name === name)) throw new RangeError(`${fn}: '${name}' in 'at' is not a variable of the model`);

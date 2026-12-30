@@ -595,7 +595,7 @@ describe("rCode without code", () => {
     expect(refused([fit, "~ A | B | C"], "emmeans")).toBe("formula");
     expect(refused([fit, "~ log(x)"], "emmeans")).toBe("formula");
     expect(refused([fit, "A", { covReduce: Math.max }], "emmeans")).toBe("value covReduce");
-    expect(refused([fit, "A", { at: { x: 1 } }], "emmeans")).toBe("value at");
+    expect(refused([fit, "A", { at: { x: { from: 1 } } }], "emmeans")).toBe("value at");
     expect(refused([fit, "A", { weights: "show.levels" }], "emmeans")).toBe("value weights");
     expect(refused([fit, "A", { by: null }], "emmeans")).toBe("value by");
     expect(refused([emm, "tukey"], "contrast")).toBe("value");

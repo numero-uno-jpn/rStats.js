@@ -5,10 +5,14 @@ import { clmm, clmmSummary } from "../src/models/clmm.js";
 import { factanal } from "../src/descriptive/factanal.js";
 import { omega } from "../src/descriptive/omega.js";
 import { geeQIC, geeglm } from "../src/models/gee.js";
+import { emmSummary, emmeans } from "../src/models/emmeans.js";
 import { glm } from "../src/models/glm.js";
+import { lm } from "../src/models/lm.js";
 import { glmnet } from "../src/models/glmnet.js";
 import { multinom } from "../src/models/multinom.js";
 import { polr } from "../src/models/polr.js";
+import { rCode } from "../src/rcode/index.js";
+import { ref } from "../src/rcode/text.js";
 import { roc } from "../src/htest/roc.js";
 import { smoothRoc } from "../src/htest/smoothRoc.js";
 import { rlm, rlmSummary } from "../src/models/rlm.js";
@@ -92,11 +96,22 @@ describe("clmm with the cauchit link: no peak that only the Laplace approximatio
     it(`${name}: near the likelihood by quadrature, in any order of the rows`, () => {
       const f = clmm(formula, data, { link: "cauchit" });
       expect(f.convergence.code).toBe(0);
-      expect(f.warnings.some((w) => w.includes("fitted with the expected information"))).toBe(true);
+      // (800000259 has an ordinary maximum beside the peak, -44.1561, which the search from the fit with the expected
+      // information finds: the sum over the random effect gives -44.1561 there too)
+      expect(f.warnings.some((w) => w.includes("fitted with the expected information"))).toBe(name !== "clmm#800000259");
       expect(Math.abs(f.logLik - clmm(formula, data, { link: "cauchit", nAGQ: 15 }).logLik)).toBeLessThan(0.5);
       expect(clmm(formula, reversed, { link: "cauchit" }).logLik).toBeCloseTo(f.logLik, 5);
     });
   }
+  it("an ordinary maximum beside the peak is the fit, in any order of the rows", () => {
+    const { data, order } = fx.cauchitOrder as { data: Record<string, (string | number)[]>; order: number[] };
+    const moved = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, order.map((i) => v[i]!)]));
+    for (const d of [data, moved]) {
+      const f = clmm("y ~ x1 + x2 + (1 | id)", d, { link: "cauchit" });
+      expect(f.logLik).toBeCloseTo(-68.1435996, 5);
+      expect(f.warnings.some((w) => w.includes("expected information"))).toBe(false);
+    }
+  });
   it("ordinary fits are not changed: no warning", () => {
     const f = clmm("y ~ x1 + x2 + (1 | id)", fx.clm.data);
     expect(f.warnings.some((w) => w.includes("expected information"))).toBe(false);
@@ -406,5 +421,18 @@ describe("smoothRoc: a fitted density that falls on one point of the curve", () 
   it("ordinary values give none", () => {
     const s = smoothRoc(roc({ controls: [1, 2, 2, 3, 5, 7], cases: [2, 4, 5, 5, 8, 9, 10] }), { method: "fitdistr", density: "normal" });
     expect(s.warnings).toEqual([]);
+  });
+});
+
+describe("emmeans: one value in `at` without a list, as R takes it", () => {
+  const d = { y: [1, 3, 2, 5, 4, 7, 5, 9], x: [1, 2, 3, 4, 5, 6, 7, 8], g: ["a", "b", "a", "b", "a", "b", "a", "b"] };
+  it("rCode writes it too", () => {
+    expect(rCode("emmeans", [ref("fit"), "g", { at: { x: 0.5 } }]).call).toContain("at = list(x = c(0.5))");
+  });
+  it("a covariate and a level (R 4.6.2, emmeans)", () => {
+    const fit = lm("y ~ x + g", d);
+    const s = emmSummary(emmeans(fit, "g", { at: { x: 0.5 } }));
+    [0.025, 2.175].forEach((v, i) => expect((s.data.emmean as number[])[i]).toBeCloseTo(v, 3));
+    expect(emmSummary(emmeans(fit, "g", { at: { g: "b" } })).data.g).toEqual(["b"]);
   });
 });
