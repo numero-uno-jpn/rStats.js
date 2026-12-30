@@ -4,7 +4,7 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-30 10:15 時点)
+## ここから再開 (2026-12-30 12:20 時点)
 
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
@@ -12,7 +12,9 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **動いているもの**: nucbox の全関数の運転 `~/fuzz/watch1521k` (`fuzz-watch`、2026-12-30 07:39 から、版 `6dbd52f4e`、種は 2200000000 から、`--changed ets,smoothRoc,structTS,omega,factanal,glm,rmaMv`)。`watch1521j` は 5,610,090 件で終了、記録は残してある。
 - **延べ件数の記録** (ユーザーの指示 2026-12-30: 信頼性の指標として残す): `rstats-fuzz` の `records/totals.ja.md` と `records/runs.json`。`ops/totals.sh` が nucbox を読むだけで書き直す。運転を差し替えるときと公開の前に実行してコミットする。2026-12-30 01:48 で延べ 119,214,052 件、R と比べたのは 106,450,711 件。公開の文書 (`docs/reliability.md` の「Random comparison with R」、今は 1.49.2 の 10 万件のまま) に載せるかは、1.52.1 の公開のときにユーザーに聞く。
 - **nucbox に未反映の直し**: claude-code-work #55 (大きなデータで `Maximum call stack size exceeded`) の直し。`lmer`・`timeROC`・`fisherTest`・`format`・長い式など。試験は `test/stack1521.test.ts`、調べる道具は `CONTRACT_ONLY=large node scripts/contract-run.mjs <out> ...` (スタックを 200 KB にして 3 万行で呼ぶ)。直す前後で値の違いは 0。`watch1521k` は直す前の版なので、差し替えるかはユーザーに聞く。**1.52.1 を公開したら #55 に番号を知らせる** (rStats-Sheets の頼み)。
-- **ファジングの網の目の見直し** (進行中、`experiments/fuzz-mesh/log.ja.md`): 使う設定は 612 個中 192 個。`rstats-fuzz` に `given` (20 種類の呼び出し) を足した (手元だけ、nucbox に未反映)。残り: 過去の誤りを 1 件ずつ前後の版の差と突き合わせて「捕まえられる割合」を出す、まだ呼ばない関数を足す、`given` の未判定、`emmeans` の `at` に数を 1 つ渡したときのエラー。
+- **ファジングの網の目の見直し** (`experiments/fuzz-mesh/log.ja.md`): 一通り済み。`rstats-fuzz` の `given` は 31 種類の呼び出し (`84f4b09`、手元だけ、nucbox に未反映)。過去の重大な誤り 235 件のうち、ファジングが呼ぶ関数のものは 94 件、前後の版の差と種類が合う**候補**は 28 件 (1 件ずつ捕まえたと確かめた数ではない)。まだ呼ばない関数: `mediate`、`clogit`、`netmeta`、`mcreg`、`nlminb`、予測と区間の多く。
+- **`clmm` (cauchit) と `emmeans` の `at`** (`d3614ae7e`、nucbox に未反映): 行の順で答えが変わる例を、普通の最大を探し直す形で直した (`experiments/fuzz-data-again/log.ja.md` の最後)。`at: { x: 0.5 }` を受け付ける。
+- **`watch1521k` の違いが多い理由**: `smoothRoc` を重点に加えて件数が増えただけ (割合は前と同じ 1.83 %)。
 - **`lmer` の結果の写し**: `structuredClone` や Worker の `postMessage` を通すと、`lmerSummary` と `ranova` がエラーになる (claude-code-work #58 で知らせた)。直すかは未定。
 - **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
