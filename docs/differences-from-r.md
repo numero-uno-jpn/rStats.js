@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (164)
+- [Where R is in error](#r-bug) (165)
 - [Where R fails and rStats.js returns a value](#r-fails) (429)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (294)
 - [Deliberate differences](#design-choice) (736)
@@ -222,6 +222,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1758 | 1.52.1 | `survreg` with `strata()` for the scale can end far from the maximum, without a warning | on 35 ordinary rows (times 1 to 56, one covariate, two strata, Weibull) survival gives the log-likelihood -1584.5, a scale of 2.8e-151 in one stratum and standard errors near 1e-107. The maximum of the likelihood written out is -83.477, with the scales 0.292 and 1.152, as in rStats.js; survreg stays there when started from it. At its own estimates the likelihood is 0 (a log of minus infinity). See also D1300. | R: survival; error of R: suspected; reports: R145 |
 | D1761 | 1.52.1 | Robust standard errors of `coxph` beside a far value of the covariate | 26 rows, weights 0.003 to 22, x1 mostly below 65 and one 149. survival gives 0.3923 for x1; with x1 divided by its standard deviation the same fit gives 0.1230 in the first units. The score residuals summed with 60 digits give 0.0802584586, the value of rStats.js in both. Coefficients, model-based standard errors and likelihood agree, and there is no warning. | R: survival; error of R: suspected; reports: R146 |
 | D1767 | 1.52.1 | Survival curves of a Cox model whose reference profile is far from the new one | (`survfit(fit, newdata)`): R raises the survival of the profile at the means to the power of the relative risk. Where the two are far apart, as with an interaction of a covariate far from 0 (a year, a temperature) and a group, that survival is 1 or 0 but for rounding, and the curve is 0 throughout or moves in steps, without a warning. With survival's own `rotterdam` data and `Surv(dtime, death) ~ year * chemo + age`, the survival at 1988, chemo 1, age 50 is 0 at all times, and its limits NaN; from the cumulative hazard of the same object, which is right, it is 0.238 at the end. rStats.js gives exp(−cumulative hazard), as R does after the covariate is centred. | R: survival; error of R: confirmed; reports: R148 |
+| D1768 | 1.52.1 | An unweighted `coxph` with one covariate value far from the others | with 10242 among 33 values of 1 to 25, survival runs out of iterations at a log-likelihood of −48.20697, with a warning; with `eps = 1e-14` and more iterations it reports −47.90151 at a coefficient whose log-likelihood, by the formula, is −48.16834. The maximum is −47.93798, which rStats.js returns. | R: survival; error of R: confirmed; reports: R149 |
 
 <a id="r-bug-meta-analysis"></a>
 

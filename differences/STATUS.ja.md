@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1765 件 (箇条書き 1319、表の行 446)、報告 148 件。
+項目 1766 件 (箇条書き 1320、表の行 446)、報告 149 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 294 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 429 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 164 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 165 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 736 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -22,13 +22,13 @@
 |---|---|---|
 | `n/a` | 1545 | 該当しない |
 | `suspected` | 22 | 疑い |
-| `confirmed` | 154 | 確定 |
+| `confirmed` | 155 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1765 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1766 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -61,7 +61,7 @@
 | モデル式 (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | 推定周辺平均の続き (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
-| 順序のあるモデル (1.25.0) | 52 | 16 | 14 | 3 | 18 |  | 1 |  |
+| 順序のあるモデル (1.25.0) | 53 | 16 | 14 | 4 | 18 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 34 | 2 | 7 | 5 | 18 |  | 1 | 1 |
 | メタ分析の続き (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
@@ -93,7 +93,7 @@
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| 生存時間解析 (`survival-analysis`) | 133 | 7 | 32 | 15 | 72 | 1 | 4 | 2 |
+| 生存時間解析 (`survival-analysis`) | 134 | 7 | 32 | 16 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
@@ -117,7 +117,7 @@
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
-| `survival` | 36 | 3 | 11 | 9 | 10 |  | 2 | 1 |
+| `survival` | 37 | 3 | 11 | 10 | 10 |  | 2 | 1 |
 | `forecast` | 32 | 5 | 1 | 9 | 12 | 3 |  | 2 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
@@ -210,18 +210,18 @@
 | `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 17 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
-| `convergence` | 280 | 反復と最適化: 止まる所、最大点、初期値 | 71 | 56 | 13 | 109 | 11 | 4 | 16 |
+| `convergence` | 281 | 反復と最適化: 止まる所、最大点、初期値 | 71 | 56 | 14 | 109 | 11 | 4 | 16 |
 | `random` | 158 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
 | `exact` | 55 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 130 | 入出力: 名前、引数、オプション、結果の形 | 1 | 23 | 7 | 85 | 5 | 9 |  |
-| `output` | 265 | メッセージ、警告、表示、ラベル | 13 | 48 | 21 | 158 | 10 | 5 | 10 |
+| `output` | 266 | メッセージ、警告、表示、ラベル | 13 | 48 | 22 | 158 | 10 | 5 | 10 |
 | `intervals` | 173 | 信頼区間と予測区間 | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p 値と検定統計量 | 21 | 15 | 14 | 52 | 6 |  |  |
 | `r-version` | 90 | R やパッケージの版による | 32 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 187 | 重み (ケース・度数・抽出) | 15 | 41 | 20 | 90 | 11 | 7 | 3 |
+| `weights` | 188 | 重み (ケース・度数・抽出) | 15 | 41 | 21 | 90 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | 日付と暦 | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## 版ごと
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 48 | 28 | 12 | 8 |  |  |  |  |
+| 1.52.1 | 49 | 28 | 12 | 9 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -432,6 +432,7 @@
 | R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | 候補 |  |  | D1761 |
 | R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | 候補 |  |  | D1766 |
 | R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | 候補 |  |  | D1767 |
+| R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | 候補 |  |  | D1768 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -570,6 +571,7 @@
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 確定 | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
 | D1560 | 確定 | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
+| D1768 | 確定 | survival | R149 | 遠く離れた値が 1 つある共変量の、重みのない coxph: 1〜25 の 33 個の値の中に 10242 が 1 つあると、survival は対数尤度 -48.20697 … |
 | D1761 | 疑い | survival | R146 | 遠く離れた値のある共変量での coxph の頑健標準誤差: 26 行で、重みは 0.003〜22、x1 はほとんどが 65 以下で 1 つだけ 149 の例です。survival は x1 に 0.3923 … |
 | D1096 | 確定 | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
 | D1753 | 疑い | lme4 | R139 | 止まった glmer が、渡したデータのオフセットを書き換える: lme4 2.0-6 の glmer(..., offset = o) が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 o … |
@@ -721,6 +723,7 @@
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
 - R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
 - R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
+- R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

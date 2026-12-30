@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1765 entries (1319 list items, 446 table rows) and 148 reports.
+1766 entries (1320 list items, 446 table rows) and 149 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 294 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 429 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 164 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 165 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 736 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -22,13 +22,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `n/a` | 1545 | not a question of a bug in R |
 | `suspected` | 22 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 154 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 155 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 44 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1765 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1766 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -61,7 +61,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Model formulas (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | Estimated marginal means, continued (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
-| Ordinal models (1.25.0) | 52 | 16 | 14 | 3 | 18 |  | 1 |  |
+| Ordinal models (1.25.0) | 53 | 16 | 14 | 4 | 18 |  | 1 |  |
 | Survival, continued (1.26.0) | 34 | 2 | 7 | 5 | 18 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | Tests, the rest (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
@@ -93,7 +93,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | Mixed models (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| Survival analysis (`survival-analysis`) | 133 | 7 | 32 | 15 | 72 | 1 | 4 | 2 |
+| Survival analysis (`survival-analysis`) | 134 | 7 | 32 | 16 | 72 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
@@ -117,7 +117,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
-| `survival` | 36 | 3 | 11 | 9 | 10 |  | 2 | 1 |
+| `survival` | 37 | 3 | 11 | 10 | 10 |  | 2 | 1 |
 | `forecast` | 32 | 5 | 1 | 9 | 12 | 3 |  | 2 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
@@ -210,18 +210,18 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `missing` | 177 | missing values (NA, NaN in data) | 3 | 60 | 17 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
-| `convergence` | 280 | iterations and optimisers: where they stop, maxima, starting values | 71 | 56 | 13 | 109 | 11 | 4 | 16 |
+| `convergence` | 281 | iterations and optimisers: where they stop, maxima, starting values | 71 | 56 | 14 | 109 | 11 | 4 | 16 |
 | `random` | 158 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
 | `exact` | 55 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 130 | the interface: names, arguments, options, the shape of results | 1 | 23 | 7 | 85 | 5 | 9 |  |
-| `output` | 265 | messages, warnings, printing and labels | 13 | 48 | 21 | 158 | 10 | 5 | 10 |
+| `output` | 266 | messages, warnings, printing and labels | 13 | 48 | 22 | 158 | 10 | 5 | 10 |
 | `intervals` | 173 | confidence and prediction intervals | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p-values and test statistics | 21 | 15 | 14 | 52 | 6 |  |  |
 | `r-version` | 90 | depends on the version of R or of the package | 32 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 187 | weights (case, frequency, sampling) | 15 | 41 | 20 | 90 | 11 | 7 | 3 |
+| `weights` | 188 | weights (case, frequency, sampling) | 15 | 41 | 21 | 90 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | dates and calendars | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## By version
@@ -278,7 +278,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 48 | 28 | 12 | 8 |  |  |  |  |
+| 1.52.1 | 49 | 28 | 12 | 9 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -432,6 +432,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | candidate |  |  | D1761 |
 | R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | candidate |  |  | D1766 |
 | R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | candidate |  |  | D1767 |
+| R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | candidate |  |  | D1768 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -570,6 +571,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D1515 | confirmed | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
 | D1560 | confirmed | emmeans, ordinal |  | emmeans' bias adjustment with regrid in the same call (emmeans, refGrid, emmipData with regrid, biasAdjust … |
+| D1768 | confirmed | survival | R149 | An unweighted coxph with one covariate value far from the others: with 10242 among 33 values of 1 to 25 … |
 | D1761 | suspected | survival | R146 | Robust standard errors of coxph beside a far value of the covariate: 26 rows, weights 0.003 to 22, x1 mostly … |
 | D1096 | confirmed | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
 | D1753 | suspected | lme4 | R139 | A glmer that stops overwrites the offset in the caller's data: where lme4 2.0-6's glmer(..., offset = o) ends … |
@@ -721,6 +723,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
 - R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
 - R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
+- R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

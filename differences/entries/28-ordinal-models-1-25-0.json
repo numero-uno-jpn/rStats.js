@@ -208,6 +208,58 @@
       ]
     },
     {
+      "id": "D1768",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **An unweighted `coxph` with one covariate value far from the others**: with 10242 among 33 values of 1 to 25, survival runs out of iterations at a log-likelihood of −48.20697, with a warning; with `eps = 1e-14` and more iterations it reports −47.90151 at a coefficient whose log-likelihood, by the formula, is −48.16834. The maximum is −47.93798, which rStats.js returns.",
+        "ja": "- **遠く離れた値が 1 つある共変量の、重みのない `coxph`**: 1〜25 の 33 個の値の中に 10242 が 1 つあると、survival は対数尤度 -48.20697 のところで反復を使い切り、警告を出して止まります。`eps = 1e-14` で反復を増やすと -47.90151 と報告しますが、その係数の対数尤度は、式どおりに計算すると -48.16834 です。最大は -47.93798 で、rStats.js はこれを返します。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "the reported log-likelihood (-47.90151) is above the maximum of the partial likelihood (-47.93798) and differs from the formula at R's own coefficient (-48.16834)"
+      },
+      "reports": [
+        "R149"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/coxph-outlier.R",
+        "experiments/r-faults-1521/coxph-outlier.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:convergence",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1761",
       "kind": "item",
       "section": {
