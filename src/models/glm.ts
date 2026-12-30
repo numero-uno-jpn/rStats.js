@@ -563,12 +563,17 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         warnings.add("step size truncated: out of bounds");
         let halvings = 0;
         while (!allOk(eta, mu)) {
-          if (halvings >= maxit) throw new Error("inner loop 2; cannot correct step size");
+          if (halvings >= maxit && !inp.untilCoefficients) throw new Error("inner loop 2; cannot correct step size");
+          // (a row whose fitted mean is on its way to 0, the edge of what the link allows: halving ends at the double beside
+          // the previous coefficient, still outside. The previous iterate itself is inside, and the fit ends there: glmNb,
+          // 1.52.1, glmNb#2400002911)
+          const back = halvings >= maxit;
           halvings++;
           halved = true;
-          coef = coef.map((v, j) => (v + previous![j]!) / 2);
+          coef = back ? previous.slice() : coef.map((v, j) => (v + previous![j]!) / 2);
           eta = linearPredictor(x, coef, offset);
           mu = eta.map((e) => fam.linkinv(e));
+          if (back) break;
         }
         boundary = true;
         dev = totalDeviance(fam, y, mu, w);
