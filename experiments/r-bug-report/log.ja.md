@@ -230,3 +230,17 @@
 | D1597 | バグ | confirmed; no effect with rho0 = 0 |
 | D1598 | バグ | confirmed |
 | D1599 | バグ | confirmed, to go with R038 |
+
+## 8 回目 (Issue #240〜#247 の 8 件と、R067 の項目 D1082)
+
+| 項目 | 判定 | 要点 |
+|---|---|---|
+| D1082 | 修正済み | corrected in the development version 0.9.0 of TOSTER (R067; read, not run) |
+| D1600 | バグではない | the help page describes it so; at most a request |
+| D1601 | バグ | confirmed; small where the two standard deviations are equal |
+| D1602 | バグではない | a limitation with a warning |
+| D1609 | バグ | confirmed; cluster with the subjects avoids it |
+| D1610 | バグ | confirmed |
+| D1613 | バグ | confirmed as missing data, minor; the fault is in timeDate (holidayNYSE) |
+| D1616 | バグ | confirmed |
+| D1660 | バグ | confirmed, minor |
