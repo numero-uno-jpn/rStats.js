@@ -1351,6 +1351,578 @@
       ]
     },
     {
+      "id": "D1743",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A mean that is not estimable, with a covariate in large units** (`emmeans`): a group with a single row in `y ~ x1 * g + h` has no mean at another x1. emmeans gives 0.914 (SE 0.238) for it with x1 near 2e10 and \"nonEst\" with x1 divided by 1e10; the standard errors of the other means differ too (0.0800 and 0.0652). rStats.js gives NaN and 0.0652 in both units.",
+        "ja": "- **大きな単位の共変量があるときの、推定できない平均** (`emmeans`): `y ~ x1 * g + h` で 1 行しかない群の平均は、別の x1 では推定できません。x1 が 2e10 前後だと、emmeans は 0.914 (標準誤差 0.238) を返し、x1 を 1e10 で割ると \"nonEst\" とします。ほかの平均の標準誤差も変わります (0.0800 と 0.0652)。rStats.js はどちらの単位でも NaN と 0.0652 です。"
+      },
+      "functions": [
+        "emmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1741",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`multinom` with a covariate in small units**: with x near 1e-4, nnet's `multinom` stops at the deviance 77.949 with the slopes -103 and 63 and the standard errors 3.7e-5 and 4.0e-5. With x divided by 1e-4 it reaches 77.002, with the slopes -17563 and -2159 and the standard errors 24722 and 26880 in the first units: rStats.js's values in both units.",
+        "ja": "- **小さな単位の共変量をもつ `multinom`**: x が 1e-4 前後のとき、nnet の `multinom` は逸脱度 77.949 で止まり、傾きは -103 と 63、標準誤差は 3.7e-5 と 4.0e-5 です。x を 1e-4 で割ると 77.002 に着き、元の単位での傾きは -17563 と -2159、標準誤差は 24722 と 26880 です。rStats.js はどちらの単位でもこの値です。"
+      },
+      "functions": [
+        "multinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R137"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:nnet",
+        "topic:convergence",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1740",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `glmer` with a covariate in large units**: with x near 1e12 lme4 gives 0.342 and 1.99e-6 for the intercept and the slope, and 2.745 and 2.18e-12 (rStats.js's in both units) with x divided by 1e12. The estimates agree; lme4 warns of the scales.",
+        "ja": "- **大きな単位の共変量をもつ `glmer` の標準誤差**: x が 1e12 前後のとき、lme4 の標準誤差は切片が 0.342、傾きが 1.99e-6 です。x を 1e12 で割ると 2.745 と 2.18e-12 になり、rStats.js はどちらの単位でもこの値です。推定値は一致し、lme4 は尺度について警告します。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1739",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Cross-validated `lda` of a row far from the others**: MASS's `lda(CV = TRUE)` gives NaN for the posterior probabilities of a row at x1 = 370 among values near 36. The fit without that row predicts 1.2e-23, 9e-234 and 1, as rStats.js's cross-validation.",
+        "ja": "- **遠く離れた行の、交差検証つきの `lda`**: x1 がほぼ 36 のデータの中に 370 の行があると、MASS の `lda(CV = TRUE)` は、その行の事後確率を NaN とします。その行を除いた当てはめで予測すると 1.2e-23、9e-234、1 で、rStats.js の交差検証も同様です。"
+      },
+      "functions": [
+        "lda"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:MASS"
+      ]
+    },
+    {
+      "id": "D1738",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The summary of `polr` with a covariate in large units**: with x near 1e10 the Hessian of MASS's `polr` holds NA and its `summary` stops (\"infinite or missing values in 'x'\"); with x divided by 1e10 it gives the table. rStats.js gives it in both units.",
+        "ja": "- **大きな単位の共変量をもつ `polr` の要約**: x が 1e10 前後だと、MASS の `polr` のヘッセ行列に NA が入り、`summary` が止まります (\"infinite or missing values in 'x'\")。x を 1e10 で割れば表が出ます。rStats.js は、どちらの単位でも表を返します。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:missing",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1737",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A Poisson `glm` with a small `epsilon`, a group of zeros and a column that depends on the others**: `y ~ x1 * g` with one row in a group and another group all 0 has the least deviance 15.1997, that of the third group alone. With `epsilon = 1e-10` R counts one coefficient more (rank 6 for 5) and gives 14.9959, below what the model can reach, with the warning that it did not converge; with 1e-8 it gives 15.1997, as rStats.js does with both.",
+        "ja": "- **小さい `epsilon`、すべて 0 の群、ほかの列で決まる列がそろったポアソンの `glm`**: `y ~ x1 * g` で、ある群が 1 行だけ、別の群がすべて 0 のとき、最小の逸脱度は残る 1 群だけで決まる 15.1997 です。`epsilon = 1e-10` の R は係数を 1 つ多く数え (階数が 5 ではなく 6)、モデルでは届かない 14.9959 を返します (収束しなかったという警告つき)。1e-8 では 15.1997 で、rStats.js はどちらでもこの値です。"
+      },
+      "functions": [
+        "glm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1736",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`aov` with `Error()` and missing values**: R stops with \"'qr' and 'y' must have the same number of rows\" on 54 rows, 2 without y and 3 without the covariate. With these rows removed beforehand it gives rStats.js's table (F 4.892 for the covariate within subjects).",
+        "ja": "- **欠損値のある `Error()` つきの `aov`**: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は \"'qr' and 'y' must have the same number of rows\" で止まります。その行を先に除くと、rStats.js と同じ表 (対象者内の共変量の F は 4.892) になります。"
+      },
+      "functions": [
+        "aov"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own result with the rows removed beforehand"
+      },
+      "reports": [
+        "R134"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:base-r",
+        "topic:missing"
+      ]
+    },
+    {
+      "id": "D1734",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`loess` with a neighbourhood of no width**: where many rows have one x, a small span holds only that x. R warns \"zero-width neighborhood. make span bigger\" and returns 0 as the fitted value of these rows (residual scale 292.6); rStats.js returns their mean (272.6).",
+        "ja": "- **幅が 0 の近傍をもつ `loess`**: 同じ x の行が多いと、小さい span の近傍にはその x しか入りません。R は \"zero-width neighborhood. make span bigger\" と警告し、その行の当てはめ値を 0 とします (残差の尺度 292.6)。rStats.js は、その行の平均 (272.6) を返します。"
+      },
+      "functions": [
+        "loess"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:smoothing"
+      ]
+    },
+    {
+      "id": "D1729",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Gamma curves of `smoothRoc` with values far from 0**: MASS's `fitdistr`, which pROC's `smooth(method = \"fitdistr\")` uses, stops before the maximum. For one class it gives the shape 97066 (log-likelihood -77.4242) where the score equation gives 104469 (-77.4057). rStats.js takes the maximum.",
+        "ja": "- **0 から遠い値での `smoothRoc` のガンマ分布の曲線**: pROC の `smooth(method = \"fitdistr\")` が使う MASS の `fitdistr` は、最大に着く前に止まります。ある群では形状が 97066 (対数尤度 -77.4242) ですが、尤度方程式の解は 104469 (-77.4057) です。rStats.js は最大の点を使います。"
+      },
+      "functions": [
+        "smoothRoc"
+      ],
+      "rFunctions": [
+        "smooth"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "area:smoothing",
+        "pkg:MASS",
+        "pkg:base-r",
+        "pkg:pROC"
+      ]
+    },
+    {
+      "id": "D1728",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `clmm` depend on the units of a covariate**: with a far observation ordinal's `clmm` gives 0.00283 for a coefficient, and 0.00397 (rStats.js's, and that of numerical integration) with the covariate divided by its standard deviation. In another set of 112 rows every standard error is NaN, and all are there once the covariates are standardised.",
+        "ja": "- **`clmm` の標準誤差が共変量の単位で変わる**: 遠く離れた観測値があるデータで、ordinal の `clmm` の標準誤差は 0.00283 ですが、共変量を標準偏差で割ると 0.00397 (rStats.js の値で、数値積分とも一致) になります。112 行の別のデータでは標準誤差がすべて NaN になり、共変量を標準化するとすべて求まります。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1727",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The log-likelihood of `clmm` with the Laplace approximation**: it can differ from the approximation at `clmm`'s own estimates. On 37 rows ordinal reports -39.4254, and the Laplace formula at its estimates gives -39.4286 (as rStats.js), so that a comparison of the two reported values can seem to favour R.",
+        "ja": "- **Laplace 近似による `clmm` の対数尤度**: `clmm` 自身の推定値での近似の値と違うことがあります。37 行のデータで ordinal は -39.4254 と報告しますが、その推定値で Laplace 近似を式どおり計算すると -39.4286 (rStats.js も同じ) です。報告された値どうしを比べると、R のほうが高く見えることがあります。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal"
+      ]
+    },
+    {
+      "id": "D1726",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The log-likelihood of `clm` with the cauchit link**: on 60 rows, one of them far out, ordinal's `clm` reports -50.1192 where the likelihood written out at its own estimates is -50.1150 (rStats.js's value); at another maximum it reports -62.4055 for -62.4051.",
+        "ja": "- **cauchit リンクの `clm` の対数尤度**: 1 行だけ遠く離れた 60 行のデータで、ordinal の `clm` は -50.1192 と報告しますが、その推定値で尤度を式どおり計算すると -50.1150 (rStats.js の値) です。別の山では、-62.4051 のところを -62.4055 と報告します。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [
+        "R136"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:ordinal"
+      ]
+    },
+    {
       "id": "D1098",
       "kind": "item",
       "section": {

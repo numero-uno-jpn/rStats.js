@@ -59,7 +59,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (43)
+## candidate (52)
 
 worth reporting; nothing drafted or decided yet
 
@@ -108,6 +108,15 @@ worth reporting; nothing drafted or decided yet
 | [R126](R126.md) | readxl | read_excel (escapes in formula text, quotes in a sheet name of range) |  |  | D1685 |
 | [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  | D1606 |
 | [R128](R128.md) | R (stats) | wilcox.test (conf.int = TRUE, normal approximation) |  |  | D1651 |
+| [R129](R129.md) | afex |  |  |  | D1722 |
+| [R130](R130.md) | R (stats) |  |  |  | D1723 |
+| [R131](R131.md) | forecast |  |  |  | D1730 |
+| [R132](R132.md) | metafor |  |  |  | D1731 |
+| [R133](R133.md) | survival |  |  |  | D1735 |
+| [R134](R134.md) | R (stats) |  |  |  | D1736 |
+| [R135](R135.md) | forecast |  |  |  | D1744 |
+| [R136](R136.md) | ordinal |  |  |  | D1726 |
+| [R137](R137.md) | nnet |  |  |  | D1741 |
 
 ## sent (9)
 

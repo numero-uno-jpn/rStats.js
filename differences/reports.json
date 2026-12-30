@@ -5971,5 +5971,284 @@
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
+  },
+  {
+    "id": "R129",
+    "title": "aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345)",
+    "package": "afex",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1722"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R130",
+    "title": "cor.test (method = \"kendall\"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula)",
+    "package": "R (stats)",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1723"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R131",
+    "title": "ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable",
+    "package": "forecast",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1730"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R132",
+    "title": "print of an rma.mv fit (struct = \"UN\") whose inner factor has one level stops: replacement has length zero",
+    "package": "metafor",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1731"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R133",
+    "title": "survfit of a stratified coxph fit without events: subscript out of bounds",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1735"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R134",
+    "title": "aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows",
+    "package": "R (stats)",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1736"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R135",
+    "title": "auto.arima: the mean of a series near 1e14 is left out; it is there for the same series divided by 1e14",
+    "package": "forecast",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1744"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R136",
+    "title": "clm (link = \"cauchit\"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150)",
+    "package": "ordinal",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1726"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R137",
+    "title": "multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002",
+    "package": "nnet",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/repro.R",
+      "experiments/r-faults-1521/repro.txt",
+      "experiments/r-faults-1521/data.R"
+    ],
+    "entries": [
+      "D1741"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

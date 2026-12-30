@@ -2098,6 +2098,155 @@
       ]
     },
     {
+      "id": "D1725",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The continuity correction where the sum of the differences is exactly 1/2** (`mantelhaenTest`): the corrected statistic is 0. R's `mantelhaen.test` decides by the rounded sum: for the 2 x 2 x 2 table of 1, 2, 9, 24, 6, 11, 8, 17 it gives 0.0871, and 0 for the same table with its columns exchanged.",
+        "ja": "- **差の和がちょうど 1/2 のときの連続修正** (`mantelhaenTest`): 修正した統計量は 0 です。R の `mantelhaen.test` は丸めた和で判断するので、1、2、9、24、6、11、8、17 の 2 x 2 x 2 の表では 0.0871、列を入れ替えただけの同じ表では 0 になります。"
+      },
+      "functions": [
+        "mantelhaenTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1724",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Mood's test where every score is equal** (`moodTest`): with the values 1, 2, 2, 2, 1 and 1 every squared distance from the mean rank is the same, and the statistic is 0 / 0: NaN in rStats.js. R's `mood.test` gives Z = -Inf and p = 0, the rounding of the two zeros.",
+        "ja": "- **すべてのスコアが等しい Mood の検定** (`moodTest`): 値が 1、2、2、2、1、1 のとき、平均順位からの距離の二乗はすべて同じで、統計量は 0 / 0 です。rStats.js は NaN とします。R の `mood.test` は、2 つの 0 の丸めのために Z = -Inf、p = 0 を返します。"
+      },
+      "functions": [
+        "moodTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1723",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tobit, beta regression and log-linear models (1.17.0)",
+          "`loglin`, `loglm`, `loglmResiduals`, `loglmAnova`"
+        ],
+        "ja": [
+          "Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0)",
+          "`loglin`・`loglm`・`loglmResiduals`・`loglmAnova`"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Kendall's test with values that differ only by rounding** (`corTest`): rStats.js ranks the values as they are given and counts the ties of the same values (z 1.2945 on 37 computed values, as the formula written out). R's `cor.test(method = \"kendall\")` gives 1.2874: its statistic and the ties in its variance do not go by the same rule. With the values rounded to 12 digits first, where the sums meant to be equal are ties, both give 1.4071.",
+        "ja": "- **丸めだけが違う値のある Kendall の検定** (`corTest`): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 で、式どおりの計算と一致)。R の `cor.test(method = \"kendall\")` は 1.2874 で、統計量と、その分散に入る同順位の数え方がそろっていません。先に 12 桁に丸めて、等しいはずの値を同順位にすると、どちらも 1.4071 です。"
+      },
+      "functions": [
+        "corTest"
+      ],
+      "rFunctions": [
+        "cor.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the formula written out on the same values (experiments/r-faults-1521)"
+      },
+      "reports": [
+        "R130"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:ties"
+      ]
+    },
+    {
       "id": "D1651",
       "kind": "item",
       "section": {

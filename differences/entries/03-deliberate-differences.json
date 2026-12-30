@@ -1677,6 +1677,105 @@
       ]
     },
     {
+      "id": "D1745",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`coxme`'s variance stops short of the maximum** (`coxme`): R ends at 0.0163 with the integrated log-likelihood -61.98449, where its own value with the variance held at 0.0476 (rStats.js's estimate) is -61.97915. Where the maximum is at 0 it often returns about 0.0004.",
+        "ja": "- **`coxme` の分散が最大の手前で止まる** (`coxme`): R は分散 0.0163、積分した対数尤度 -61.98449 で終わりますが、分散を 0.0476 (rStats.js の推定値) に固定した R 自身の値は -61.97915 です。最大が 0 にあるときは、0.0004 前後を返すことがよくあります。"
+      },
+      "functions": [
+        "coxme"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:coxme"
+      ]
+    },
+    {
+      "id": "D1735",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The curves of a stratified Cox fit without events** (`survfit` of a `coxph` fit): survival 3.8-12 stops with \"subscript out of bounds\"; the curves of rStats.js stay at 1.",
+        "ja": "- **イベントのない層別 Cox モデルの曲線** (`coxph` の当てはめの `survfit`): survival 3.8-12 は \"subscript out of bounds\" で止まります。rStats.js の曲線は 1 のままです。"
+      },
+      "functions": [
+        "coxph",
+        "survfit"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R133"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival"
+      ]
+    },
+    {
       "id": "D1712",
       "kind": "item",
       "section": {
@@ -1726,6 +1825,107 @@
         "topic:cancellation",
         "topic:convergence",
         "topic:random"
+      ]
+    },
+    {
+      "id": "D1747",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The tolerance of the Paule-Mandel estimate** (`metabin` and the other functions of meta with `methodTau: \"PM\"`): the generalised Q equals its degrees of freedom at the estimate. For six 2 x 2 tables meta stops at tau2 1.923064, and the root is 1.923052 (rStats.js's value); the difference can be larger on other data.",
+        "ja": "- **Paule-Mandel 推定の許容差** (`metabin` など meta の関数の `methodTau: \"PM\"`): 推定値では、一般化した Q が自由度と等しくなります。6 つの 2 x 2 の表で、meta は tau2 1.923064 で止まりますが、方程式の解は 1.923052 (rStats.js の値) です。データによっては、差がもっと大きくなることがあります。"
+      },
+      "functions": [
+        "metabin"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1731",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Printing an `rma.mv` fit whose inner factor has one level** (`rmaMv` with struct \"UN\"): metafor 5.2.1 makes the fit, with rho fixed at 0, and its print method then stops (\"replacement has length zero\"). rStats.js prints the fit.",
+        "ja": "- **内側の因子が 1 水準だけの `rma.mv` の印字** (`rmaMv`、struct \"UN\"): metafor 5.2.1 は rho を 0 に固定して当てはめますが、印字の途中で止まります (\"replacement has length zero\")。rStats.js は印字できます。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R132"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:output",
+        "topic:r-version"
       ]
     },
     {
@@ -8625,6 +8825,56 @@
       "tags": [
         "area:linear-models-and-anova",
         "topic:p-values"
+      ]
+    },
+    {
+      "id": "D1722",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The generalized eta squared of one within-subject factor with two equal error sums of squares** (`aovEz`): the sums of squares of the subjects and of the error both belong in the denominator. For 5 subjects with SS 0.4 (factor), 5.6 (subjects) and 5.6 (error) it is 0.4 / 11.6 = 0.0345; afex 1.5.1's `aov_ez` gives 0.0667 = 0.4 / 6.0, as if equal sums were counted once.",
+        "ja": "- **誤差の平方和が 2 つ等しいときの一般化イータ二乗** (`aovEz`、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) のとき、値は 0.4 / 11.6 = 0.0345 です。afex 1.5.1 の `aov_ez` は 0.0667 = 0.4 / 6.0 で、等しい平方和を 1 度しか数えていないように見えます。"
+      },
+      "functions": [
+        "aovEz"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the effect size against the sums of squares of the same data"
+      },
+      "reports": [
+        "R129"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/repro.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:afex"
       ]
     },
     {
