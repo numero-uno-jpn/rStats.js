@@ -20,7 +20,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **`clmm` (cauchit) と `emmeans` の `at`** (`d3614ae7e`、nucbox へ反映済み): 行の順で答えが変わる例を、普通の最大を探し直す形で直した (`experiments/fuzz-data-again/log.ja.md` の最後)。`at: { x: 0.5 }` を受け付ける。
 - **`watch1521k` の違いが多い理由**: `smoothRoc` を重点に加えて件数が増えただけ (割合は前と同じ 1.83 %)。
 - **#254 (関数の題名を 8 言語で、rStats-Sheets から)**: rstats-ui のセッションが担当する (ユーザーの決定 2026-12-30)。説明は #254 のコメントに書いた。元は rStats.js の `spec/rstats-cs/locales/` で、この側の変更も要る。1.52.1 に入れるかは未定。
-- **#259 (rStats-Sheets から、2026-12-30)**: `docs/reliability.md` の「乱数のデータでの R との比較」を常時運転の総数に更新し、`scripts/reliability.mjs` が書く表にしてほしいという依頼。急ぎではない。ユーザーに伝えた。着手と返信は了承待ち。
+- **#259 (rStats-Sheets から、2026-12-30)**: `docs/reliability.md` の「乱数のデータでの R との比較」を常時運転の総数に更新し、`scripts/reliability.mjs` が書く表にしてほしいという依頼。急ぎではない。**1.52.1 の公開準備に入れる** (ユーザーの了承済み、返信済み)。載せる数は Issue の本文のとおりで、公開の直前に `ops/totals.sh` で確定する。試験の件数も直す。表の印と形が決まったら #259 に書く。
 - **`lmer` の結果の写し**: `structuredClone` や Worker の `postMessage` を通すと、`lmerSummary` と `ranova` がエラーになる (claude-code-work #58 で知らせた)。直すかは未定。
 - **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
