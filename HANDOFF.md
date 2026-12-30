@@ -22,7 +22,7 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **#254 (関数の題名を 8 言語で、rStats-Sheets から)**: rstats-ui のセッションが担当する (ユーザーの決定 2026-12-30)。説明は #254 のコメントに書いた。元は rStats.js の `spec/rstats-cs/locales/` で、この側の変更も要る。1.52.1 に入れるかは未定。
 - **#259 (rStats-Sheets から、2026-12-30)**: `docs/reliability.md` の「乱数のデータでの R との比較」を常時運転の総数に更新し、`scripts/reliability.mjs` が書く表にしてほしいという依頼。急ぎではない。**1.52.1 の公開準備に入れる** (ユーザーの了承済み、返信済み)。載せる数は Issue の本文のとおりで、公開の直前に `ops/totals.sh` で確定する。試験の件数も直す。表の印と形が決まったら #259 に書く。
 - **#260 (正確検定の許容幅、R-bug-report から)**: ユーザーの了承 (2026-12-30) で、両側 p 値の同順位の許容幅を 1e-7 から 1e-11 に狭め、`fisherTest` (r × c も)・`oddsRatio`・`mantelhaenTest` は近い組を整数で比べて許容幅をなくした (D1764、`experiments/exact-ties-1521/log.ja.md`)。`fisherTest`・`binomTest`・`poissonTest`・`mantelhaenTest` (exact)・`boschlooTest`・`oddsRatio`・McNemar の検出力。手元だけで、nucbox の版には未反映。差し替えた後は、R との違いとしてごくまれに出る (D1764 と判定する)。R・SciPy・fexact には投稿しない (先方の依頼)。`docs/ja/api/` にほかの関数の古くなった訳 (stale) が残っている (公開準備で訳す)。
-- **D1660 (欠測のある `ets` の sigma2、#247)**: R-bug-report が「仕様の可能性が高い」に訂正し、台帳を直した。rStats.js の sigma2 も alpha が大きいと大きすぎる (alpha = 1、欠測 32% で約 1.5)。欠測の直後の残差を調整する案は `experiments/r-bug-report/log.ja.md` の最後。直すかはユーザーの判断待ち。
+- **D1660 (欠測のある `ets` の sigma2、#247)**: R-bug-report が「仕様の可能性が高い」に訂正し、台帳を直した。rStats.js の sigma2 も alpha が大きいと大きすぎる (alpha = 1、欠測 32% で約 1.5)。欠測の直後の残差を調整する案は `experiments/r-bug-report/log.ja.md` の最後。**1.52.1 には入れず、その後の課題にする (ユーザーの決定 2026-12-31)**。下の「次にやること」を参照。
 - **`lmer` の結果の写し**: `structuredClone` や Worker の `postMessage` を通すと、`lmerSummary` と `ranova` がエラーになる (claude-code-work #58 で知らせた)。直すかは未定。
 - **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
@@ -92,6 +92,13 @@ main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最
 直した版の全体の試験 (Node 24、Mac): 19,709 件成功。失敗した網羅表の 5 件は、表を作り直して成功。
 
 ### 次にやること
+
+**1.52.1 の後の課題: 欠測のある `ets` の `sigma2` と予測区間** (ユーザーの決定 2026-12-31。1.52.1 では計算を変えない)
+- 今の `sigma2` は観測できた値の数を元に割るので、alpha が大きいと大きすぎる (ANN、欠測 32% で、平均は alpha 0.3 で 1.08、0.6 で 1.20、1 で約 1.5。真の値は 1)。
+- 案: 欠測の直後の残差の二乗を 1 + (直前の欠測の数) × alpha² で割る。ANN の模擬実験では、どの alpha でも平均 1.01〜1.03。
+- 先に文献を調べる: 傾向・季節・乗法の型では式が変わる。試したのは ANN だけ。
+- 系列の末尾が欠測のときは、予測区間も一緒に直す (`sigma2` だけ直すと、区間に入る割合が 90% ほどに下がる場合がある)。
+- 直したら D1660 の本文も合わせる。道具と結果は `experiments/ets-missing-sigma2/`、経緯は `experiments/r-bug-report/log.ja.md` の最後の方。
 
 - **大きさ**: 設定の検査用の一覧 (`src/internal/nullableOptions.ts`、gzip で約 2.3 KB) は全関数の分が 1 つの表で、`pnorm` だけでも入る。関数ごとに分ければ減らせる (候補。ユーザーに未確認)。
 
