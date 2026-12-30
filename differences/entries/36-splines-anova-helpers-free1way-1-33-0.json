@@ -83,8 +83,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/rest133-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R059"
@@ -194,8 +194,8 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R060"
@@ -230,8 +230,8 @@
       },
       "version": "1.33.0",
       "text": {
-        "en": "- **backSpline of a decreasing spline**: R's result is garbage (an NA row first, values like 76 for 3.4); rStats.js\n  inverts it correctly (through y -> -y). For increasing splines R's pieces are reproduced, including its end pieces\n  (a rule found from R's output on 52 data sets).",
-        "ja": "- **減少するスプラインの backSpline**: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく\n  逆にします (y -> -y を通して)。増加するスプラインでは R の区間を端まで再現します (R の出力から 52 組で見つけた規則)。"
+        "en": "- **backSpline of a decreasing spline**: R's result is wrong (for y = 20, 15, 11, 8, 6, 5 at x = 1 to 6 the\n  inverse at these y is 1.02, 1.88, 2.16, 4.78, NA, NA); rStats.js\n  inverts it correctly (through y -> -y). For increasing splines R's pieces are reproduced, including its end pieces\n  (a rule found from R's output on 52 data sets).",
+        "ja": "- **減少するスプラインの backSpline**: R の結果は誤りです (x = 1〜6 で y = 20、15、11、8、6、5 のとき、これらの y での逆が 1.02、1.88、2.16、4.78、NA、NA)。rStats.js は正しく\n  逆にします (y -> -y を通して)。増加するスプラインでは R の区間を端まで再現します (R の出力から 52 組で見つけた規則)。"
       },
       "functions": [
         "backSpline"
@@ -246,8 +246,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/rest133-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R061"
@@ -264,8 +264,7 @@
       "notes": "",
       "tags": [
         "area:smoothing",
-        "pkg:splines",
-        "topic:r-version"
+        "pkg:splines"
       ]
     },
     {
@@ -518,8 +517,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/rest133-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R062"

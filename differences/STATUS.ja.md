@@ -8,10 +8,10 @@
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 282 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 283 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 424 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 190 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 707 | rStats.js の設計上の選択 |
+| `r-bug` | 187 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 709 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -20,10 +20,10 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1534 | 該当しない |
-| `suspected` | 142 | 疑い |
-| `confirmed` | 62 | 確定 |
-| `not-a-bug` | 7 | 誤りではない |
+| `n/a` | 1532 | 該当しない |
+| `suspected` | 125 | 疑い |
+| `confirmed` | 77 | 確定 |
+| `not-a-bug` | 11 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -67,8 +67,8 @@
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 10 | 12 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 28 | 1 | 2 | 9 | 14 |  | 1 | 1 |
-| 最適化と尤度 (1.31.0) | 35 | 4 | 5 | 9 | 12 | 2 | 1 | 2 |
-| スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
+| 最適化と尤度 (1.31.0) | 35 | 5 | 5 | 7 | 13 | 2 | 1 | 2 |
+| スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 5 | 9 |  | 1 |  |
 | スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 29 | 2 | 7 | 4 | 14 |  | 1 | 1 |
 | データファイルの読み込み (1.36.0、1.37.0) | 22 |  | 1 | 1 | 20 |  |  |  |
 
@@ -98,11 +98,11 @@
 | 推定周辺平均 (`estimated-marginal-means`) | 56 | 7 | 11 | 5 | 27 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 79 | 5 | 15 | 18 | 32 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 107 | 18 | 9 | 27 | 41 | 4 |  | 8 |
+| 時系列 (`time-series`) | 107 | 18 | 9 | 26 | 42 | 4 |  | 8 |
 | 平滑化 (`smoothing`) | 49 | 3 | 6 | 14 | 23 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 64 | 6 | 22 | 2 | 22 | 8 | 2 | 2 |
-| 数値計算 (`numerical-methods`) | 78 | 4 | 34 | 15 | 14 | 8 | 2 | 1 |
+| 数値計算 (`numerical-methods`) | 78 | 5 | 34 | 13 | 15 | 8 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | 全般 (ライブラリ全体) (`general`) | 11 |  |  |  | 7 |  | 4 |  |
 
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 499 | 75 | 116 | 48 | 231 | 13 | 8 | 8 |
+| `base-r` | 499 | 75 | 116 | 47 | 232 | 13 | 8 | 8 |
 | `lme4` | 70 | 11 | 13 | 8 | 33 |  | 3 | 2 |
 | `metafor` | 53 | 12 | 11 | 3 | 21 | 6 |  |  |
 | `emmeans` | 49 | 8 | 11 | 4 | 20 |  | 4 | 2 |
@@ -209,8 +209,8 @@
 | `degenerate` | 276 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 25 | 68 | 27 | 126 | 13 | 1 | 16 |
 | `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 19 | 82 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
-| `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 16 | 172 | 10 | 4 | 2 |
-| `convergence` | 274 | 反復と最適化: 止まる所、最大点、初期値 | 66 | 55 | 18 | 104 | 11 | 4 | 16 |
+| `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 15 | 173 | 10 | 4 | 2 |
+| `convergence` | 274 | 反復と最適化: 止まる所、最大点、初期値 | 67 | 55 | 16 | 105 | 11 | 4 | 16 |
 | `random` | 158 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 20 | 83 | 3 | 8 | 3 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 78 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 13 | 11 | 42 | 1 |  | 1 |
@@ -218,7 +218,7 @@
 | `output` | 256 | メッセージ、警告、表示、ラベル | 10 | 46 | 24 | 151 | 10 | 5 | 10 |
 | `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 27 | 70 | 9 | 6 | 2 |
 | `p-values` | 108 | p 値と検定統計量 | 20 | 15 | 17 | 50 | 6 |  |  |
-| `r-version` | 87 | R やパッケージの版による | 29 | 12 | 23 | 17 | 4 |  | 2 |
+| `r-version` | 88 | R やパッケージの版による | 30 | 12 | 23 | 17 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 183 | 重み (ケース・度数・抽出) | 13 | 40 | 23 | 86 | 11 | 7 | 3 |
@@ -248,8 +248,8 @@
 | 1.28.0 | 7 | 1 | 1 |  | 4 |  | 1 |  |
 | 1.29.0 | 9 |  |  | 2 | 5 |  | 1 | 1 |
 | 1.30.0 | 11 |  |  | 3 | 6 |  | 1 | 1 |
-| 1.31.0 | 10 |  | 1 | 3 | 5 |  | 1 |  |
-| 1.32.0 | 14 |  | 1 | 5 | 7 |  | 1 |  |
+| 1.31.0 | 10 | 1 | 1 | 1 | 6 |  | 1 |  |
+| 1.32.0 | 14 |  | 1 | 4 | 8 |  | 1 |  |
 | 1.33.0 | 13 | 1 | 1 | 3 | 7 |  | 1 |  |
 | 1.34.0 | 52 | 6 | 9 | 3 | 26 | 2 |  | 6 |
 | 1.34.1 | 40 | 16 | 14 | 4 | 4 | 1 | 1 |  |
@@ -328,27 +328,27 @@
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 文案あり |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 修正済み | 2026-11-09 | 2026-12-07 | D0061 |
 | [R044](https://github.com/robjhyndman/forecast/issues/1340) | forecast | Bug in forecast.ets: Seasonal variance term enters one step too early for non-trend additive-seasonal models (ETS(A,N,A) and ETS(M,N,A)) | 修正済み | 2026-11-27 | 2026-12-21 | D0801 |
-| R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | 文案あり |  |  | D0893 |
-| R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | 文案あり |  |  | D0898 |
-| R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | 文案あり |  |  | D0904 |
-| R048 | R (stats) | smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage | 文案あり |  |  | D0907 |
+| R045 | R (stats) | lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s | 文案あり |  | 2026-12-30 | D0893 |
+| R046 | R (stats) | psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0 | 文案あり |  | 2026-12-30 | D0898 |
+| R047 | R (stats) | loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p) | 文案あり |  | 2026-12-30 | D0904 |
+| R048 | R (stats) | smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage | 文案あり |  | 2026-12-30 | D0907 |
 | [R049](https://bugs.r-project.org/show_bug.cgi?id=19300) | R (stats) | runmed(na.action = "na.omit"): the end rule is applied after the NAs are put back (the uninitialised value was PR#19300, fixed in r90890) | 送付済み | 2026-12-06 | 2026-12-15 | D0908 |
-| R050 | R (stats) | nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there | 文案あり |  |  | D0913 |
-| R051 | R (stats) | nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function | 文案あり |  |  | D0915 |
-| R052 | R (stats) | constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration | 文案あり |  |  | D0917 |
-| R053 | R (stats) | nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest | 文案あり |  |  | D0923 |
-| R054 | R (stats) | convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1 | 文案あり |  |  | D0924 |
-| R055 | R (stats) | StructTS: with missing values loglik multiplies the Gaussian part by n/N | 文案あり |  |  | D0929 |
-| R056 | R (stats) | makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error | 文案あり |  |  | D0931 |
+| R050 | R (stats) | nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there | 取り下げ |  | 2026-12-30 | D0913 |
+| R051 | R (stats) | nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function | 取り下げ |  | 2026-12-30 | D0915 |
+| R052 | R (stats) | constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration | 文案あり |  | 2026-12-30 | D0917 |
+| R053 | R (stats) | nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest | 文案あり |  | 2026-12-30 | D0923 |
+| R054 | R (stats) | convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1 | 文案あり |  | 2026-12-30 | D0924 |
+| R055 | R (stats) | StructTS: with missing values loglik multiplies the Gaussian part by n/N | 文案あり |  | 2026-12-30 | D0929 |
+| R056 | R (stats) | makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error | 取り下げ |  | 2026-12-30 | D0931 |
 | [R057](https://bugs.r-project.org/show_bug.cgi?id=19400) | R (stats) | ARMAacf(0.8, lag.max = 0, pacf = TRUE) crashes R (segfault); lag.max = 0 gives two values | 修正済み | 2026-12-06 | 2026-12-29 | D0933 |
-| R058 | R (stats) | acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients | 文案あり |  |  | D0933 |
-| R059 | R (splines) | splineDesign silently treats a negative derivs as 0 | 文案あり |  |  | D0936 |
-| R060 | R (splines) | interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails | 文案あり |  |  | D0937 |
-| R061 | R (splines) | backSpline of a decreasing interpolation spline returns a meaningless inverse | 文案あり |  |  | D0938 |
-| R062 | R (stats) | free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts) | 文案あり |  |  | D0943 |
+| R058 | R (stats) | acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients | 取り下げ |  | 2026-12-30 | D0933 |
+| R059 | R (splines) | splineDesign silently treats a negative derivs as 0 | 文案あり |  | 2026-12-30 | D0936 |
+| R060 | R (splines) | interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails | 文案あり |  | 2026-12-30 | D0937 |
+| R061 | R (splines) | backSpline of a decreasing interpolation spline returns a meaningless inverse | 文案あり |  | 2026-12-30 | D0938 |
+| R062 | R (stats) | free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts) | 文案あり |  | 2026-12-30 | D0943 |
 | R063 | PMCMRplus | dunnettTest and williamsTest fail with two groups | 文案あり |  |  | D0990 |
 | R064 | meta | ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k | 文案あり |  |  | D0962 |
-| R065 | R (stats4) | stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error) | 文案あり |  |  | D0968 |
+| R065 | R (stats4) | stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error) | 取り下げ |  | 2026-12-30 | D0968 |
 | R066 | forecast | tsoutliers: the first pass is not monotone with adjacent outliers | 取り下げ |  |  |  |
 | R067 | TOSTER | boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location) | 候補 |  |  | D1082 |
 | [R068](https://bugs.r-project.org/show_bug.cgi?id=19401) | R (stats) | kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow | 送付済み | 2026-12-06 | 2026-12-15 | D1199 |
@@ -360,15 +360,15 @@
 | R074 | MASS | theta.ml(limit = 1) fails with "object 'i' not found" | 文案あり |  |  | D1406 |
 | R075 | MASS | The negative binomial deviance takes y log(max(1, y)/mu): not a deviance for 0 < y < 1 | 文案あり |  |  | D1409 |
 | R076 | MASS | lda on a matrix with na.action = na.omit or na.exclude stops with non-conformable arrays | 文案あり |  |  | D1449 |
-| R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | 文案あり |  |  | D1219 |
-| R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | 文案あり |  |  | D1472 |
+| R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | 文案あり |  | 2026-12-30 | D1219 |
+| R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | 文案あり |  | 2026-12-30 | D1472 |
 | [R079](https://github.com/therneau/survival/issues/353) | survival | coxph: Wald test silently drops a covariate measured in large units, but still reports df = k | 受理・議論中 | 2026-11-15 | 2026-12-15 | D0274 |
 | R080 | emmeans | emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale | 候補 |  |  | D1548 |
 | R081 | emmeans | emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged | 候補 |  |  | D1548 |
 | R082 | emmeans | ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable | 候補 |  |  | D1554 |
 | R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | 候補 |  |  | D1549 |
 | R084 | outliers | grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0 | 文案あり |  |  | D1564 |
-| R085 | R (stats) | poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1 | 文案あり |  | 2026-12-23 | D0387, D1657 |
+| R085 | R (stats) | poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1 | 文案あり |  | 2026-12-30 | D0387, D1657 |
 | R086 | R (stats) | glm, lm, qr (rank with several nearly equal columns): an exactly dependent column can be kept | 候補 |  |  | D1670 |
 | R087 | R (stats) | mauchly.test: the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p | 候補 |  |  | D1697 |
 | R088 | R (stats) | prop.test (two groups with p given): the continuity correction is used although it exceeds the difference | 候補 |  |  | D1656 |
@@ -468,7 +468,7 @@
 | D1429 | 疑い | base-r |  | 欠測値のある ksmooth (ksmooth、1.43.0。1.47.0 で見直し): R の ksmooth は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js … |
 | D1479 | 疑い | base-r |  | 小数の maxiter の uniroot (1.45.0 の点検): R の uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5) は "invalid … |
 | D1656 | 疑い | base-r | R088 | p を与えた 2 群の propTest の連続修正 (1.49.2): R のヘルプの説明どおり、修正は隔たりを超えません。prop.test(c(5, 10), c(10, 20), p = c(.5, .5)) … |
-| D1657 | 疑い | base-r | R085 | 2 つの率の比較の期待度数 (2 つの度数と 1 以外の r の poissonTest、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p … |
+| D1657 | 確定 | base-r | R085 | 2 つの率の比較の期待度数 (2 つの度数と 1 以外の r の poissonTest、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p … |
 | D1697 | 疑い |  | R087 | Mauchly の検定の p 値 (mauchlyTest・aovEz、1.49.2): 展開の第 3 項は 3p (p は検定する次元) です。R は測定の数の 3 倍を使うので、同じ仮説を対比で検定すると別の p … |
 | D1722 | 疑い | afex | R129 | 誤差の平方和が 2 つ等しいときの一般化イータ二乗 (aovEz、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) … |
 | D1082 | 疑い | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
@@ -597,36 +597,34 @@
 | D1602 | 疑い | pROC |  | 向きが反対の 2 つの ROC 曲線の共分散 (method: "obuchowski" の covRoc、powerRocTest, 1.49.2): pROC … |
 | D1628 | 疑い | PMCMRplus, multcomp | R103 | dunnettTest の両側の p 値 (1.49.2): PMCMRplus は min(1, 2 P(max T ≥ \|t\|)) を返します。rStats.js は multcomp の Dunnett … |
 | D1353 | 疑い | pROC |  | ブートストラップを使った 2 つの ROC 曲線の検出力 (powerRocTest, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var … |
-| D0893 | 疑い | base-r | R045 | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
-| D0898 | 疑い |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
+| D0893 | 確定 | base-r | R045 | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
+| D0898 | 確定 |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
 | D1003 | 疑い | base-r |  | psmirnov(exact = FALSE, lower.tail = FALSE): R は z = √(m n / (m + n)) q が 2.4 以上で 0 を返します (Kolmogorov の極限は z … |
-| D0904 | 疑い | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
+| D0904 | 確定 | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
 | D1671 | 疑い | base-r | R093 | 重みが等しくない loess (1.49.2): one.delta と two.delta、したがって s・標準誤差・anovaLoess の F は重みつき平方和に対応し、span がとても大きいとき s は lm … |
-| D0907 | 疑い | base-r | R048 | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
+| D0907 | 確定 |  | R048 | smooth (tukeySmooth): R 4.6.2 までは、S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す。R 4.6.2 patched … |
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
 | D1511 | 疑い | base-r |  | 5 点より少ない周期の super smoother (supsmu の periodic: true; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R … |
 | D1709 | 確定 |  |  | smooth.spline は、曲線がほぼ全点を通る所で GCV の偽の最小を選びます: そこでは残差も 1 - df/n も引き算の丸めだけになり、その比が何桁も小さくなることがあります。10〜100 … |
-| D1219 | 疑い | base-r | R077 | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
+| D1219 | 確定 | base-r | R077 | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
 | D1220 | 疑い | base-r |  | 評価が (0, 1) の loess.smooth (loessSmooth, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq … |
 | D1476 | 疑い | base-r |  | smoothSpline の小数の nknots (1.45.0): R の smooth.spline(x, y, nknots = 4.5) は "bvalue() mflag != 0: should never … |
-| D0913 | 疑い | base-r | R050 | 始点で有限でない nlm と nlminb: R は始点を解として返します (nlm は最大の倍精度数を最小値として符号 1、nlminb は目的関数 Inf で convergence 0)。rStats.js … |
-| D0915 | 疑い |  | R051 | ちょうど 2 次の目的関数の nlminb: R は最適点にいるのに "false convergence (8)" と convergence 1 を返します。rStats.js は収束 (convergence … |
-| D0917 | 疑い |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
+| D0917 | 確定 |  | R052 | constrOptim: 許された最後の外側の反復で判定が成り立てば convergence 0 (R は 7、"Barrier algorithm ran out of iterations")。 長さの違う ci … |
 | D1163 | 疑い |  |  | 目的関数の大きさが 1e-20 以下の nlminb (nlminb, 1.35.1、1.49.2 で改訂): R の PORT は 1 回の反復の後に開始点で終わり、"both X-convergence and … |
 | D1164 | 疑い | base-r |  | 制御を拒否する L-BFGS-B (optim、structTS; 1.35.1): R の L-BFGS-B が目的関数を評価する前に停止する場合 (lmm が 1 未満で "ERROR: M .LE. … |
 | D1167 | 疑い | base-r |  | maxit が 0 または負の Nelder-Mead と CG (optim、mle; 1.35.1): R の par は設定されないメモリ … |
 | D1168 | 疑い | base-r |  | 勾配が 1e154 を超える L-BFGS-B (optim, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります … |
 | D1169 | 疑い |  |  | maxit が負の SANN (optim, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 |
 | D1506 | 疑い | base-r |  | constrOptim の counts (constrOptim; 1.47.0): R の help は counts を "the sum of all optim()$counts" … |
-| D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
-| D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
+| D0923 | 確定 | base-r | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
+| D0924 | 確定 | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
 | D1472 | 疑い | base-r | R078 | cpgram の点の数 (cpgram, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が … |
-| D0929 | 疑い | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
-| D0931 | 疑い |  | R056 | Kalman の関数と makeArima: R は何も確かめません (大きさの違いは繰り返されるか異常終了、nit >= 1 の意味は文書にない、makeARIMA は非定常な AR 部分に負や無限の Pn … |
-| D0933 | 疑い |  | R057, R058 | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
-| D0936 | 疑い | splines | R059 | splineDesign の負の derivs: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の sparse = TRUE) は含めません。 |
-| D0938 | 疑い | splines | R061 | 減少するスプラインの backSpline: R の結果は意味がありません (先頭に NA の行、3.4 のところで 76 のような値)。rStats.js は正しく 逆にします (y -> -y … |
-| D0943 | 疑い | base-r | R062 | R の free1way と options(contrasts): Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752 対 … |
+| D0929 | 確定 | base-r | R055 | 欠測のある structTS: R の loglik は -0.5 (n / N)(sum log F + sum v^2 / F) - 0.5 N log(2 pi) で、前半が n / N 倍に膨らみます (欠測 … |
+| D0933 | 確定 |  | R057, R058 | armaAcf と acf2Ar: R の ARMAacf は定常性を確かめず (ARMAacf(1.1) は 1 を超える 1.1^k)、lag.max = 0 で 2 個の値を返し、pacf = TRUE で … |
+| D0936 | 確定 | splines | R059 | splineDesign の負の derivs: R は黙って 0 にします。rStats.js は誤りにします。疎な出力 (R の sparse = TRUE) は含めません。 |
+| D0937 | 確定 | splines | R060 | x を 1e8 倍・1e-8 倍した interpSpline: R は失敗します ("system is computationally singular")。rStats.js は当てはめます (自然 … |
+| D0938 | 確定 | splines | R061 | 減少するスプラインの backSpline: R の結果は誤りです (x = 1〜6 で y = 20、15、11、8、6、5 のとき、これらの y での逆が … |
+| D0943 | 確定 | base-r | R062 | R の free1way と options(contrasts): Helmert の対比を全体に設定すると、R の並べ替えの統計量は既定の半分になります (Perm Z 0.752 対 … |
 | D1224 | 確定 |  | R069 | deriv = −1 での周期スプラインの predict (1.35.1): R は "segfault from C stack overflow" で終わります (R069 として報告)。rStats.js の … |
 | D1386 | 確定 | haven |  | readDta (1.37.0): %tC (UTC のうるう秒を数えた 1960 年からのミリ秒) は、1970 年からの秒にする前に 1972 年以降に挿入された うるう秒を除きます。Stata の help … |
 | D1388 | 確定 | haven |  | readDta (1.37.0): haven 2.5.5 が読めないファイルも読みます: 形式 120・121 (Stata 18 の別名変数。別名の値は別の frame にあり、 欠測として読んで警告)、2 進の … |
@@ -670,22 +668,17 @@
 - R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))
 - R048 draft: decide whether to send (R (stats): smooth: the 'changed' flag of the S step is sometimes FALSE after S changed values, so 3RS3R skips its last stage)
 - R049 sent 2026-12-06: check for an answer (R (stats): runmed(na.action = "na.omit"): the end rule is applied after the NAs are put back (the uninitialised value was PR#19300, fixed in r90890))
-- R050 draft: decide whether to send (R (stats): nlm and nlminb return the start as a converged solution when the objective is NaN or Inf there)
-- R051 draft: decide whether to send (R (stats): nlminb reports "false convergence (8)" at the optimum of an exactly quadratic function)
 - R052 draft: decide whether to send (R (stats): constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration)
 - R053 draft: decide whether to send (R (stats): nextn: a non-integer n is truncated (nextn(10.5) is 10 < n) and non-coprime factors give a product that is not the smallest)
 - R054 draft: decide whether to send (R (stats): convolve(type = "filter") drops values when y has length 1 and returns an empty vector when n = m = 1)
 - R055 draft: decide whether to send (R (stats): StructTS: with missing values loglik multiplies the Gaussian part by n/N)
-- R056 draft: decide whether to send (R (stats): makeARIMA accepts a non-stationary phi (negative or infinite Pn) and an unknown SSinit without an error)
 - R057 fixed in R-devel svn r91184 (2026-12-29); not yet in a release: update rStats.js's documents and fixtures if they depend on the old behaviour
-- R058 draft: decide whether to send (R (stats): acf2AR accepts a sequence that is not an autocorrelation (not positive definite) and returns meaningless coefficients)
 - R059 draft: decide whether to send (R (splines): splineDesign silently treats a negative derivs as 0)
 - R060 draft: decide whether to send (R (splines): interpSpline fails for x scaled by 1e8 or 1e-8; its 'period' is ignored and 'ord' other than 4 fails)
 - R061 draft: decide whether to send (R (splines): backSpline of a decreasing interpolation spline returns a meaningless inverse)
 - R062 draft: decide whether to send (R (stats): free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts))
 - R063 draft: decide whether to send (PMCMRplus: dunnettTest and williamsTest fail with two groups)
 - R064 draft: decide whether to send (meta: ROM and MLN with a mean of 0: the study is left out of Q and tau2 but counted in k)
-- R065 draft: decide whether to send (R (stats4): stats4: profile() of an mle fit with 'which' given by name fails with "subscript out of bounds" (a request: accept names, as confint does, or give a clear error))
 - R067 candidate: decide whether to send (TOSTER: boot_t_TOST: each resample's variance is taken about the null-shifted mean, not its own mean (p-values depend on the location))
 - R068 sent 2026-12-06: check for an answer (R (stats): kmeans(algorithm = "MacQueen") corrupts R's memory when squared distances overflow)
 - R069 fixed in R-devel svn r91041 (2026-12-07); backport to R-patched planned: update rStats.js's documents and fixtures if they depend on the old behaviour

@@ -2401,7 +2401,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2410,7 +2410,7 @@
       "D0893"
     ],
     "summary": "For a row with hat value 1, lm.influence()$sigma is sqrt(d / (d - 1)) times the residual standard error, though leaving the row out leaves the residual sum of squares and the residual degrees of freedom unchanged",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The help page says NaN for sigma and coefficients of such a row. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2455,7 +2455,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2464,7 +2464,7 @@
       "D0898"
     ],
     "summary": "When a q > 0 has probability 0, psmirnov(..., log.p = TRUE) warns that the exact computation failed and returns a simulation (B = 2000) for every element, also for the q whose exact value is available",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2506,7 +2506,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2515,7 +2515,7 @@
       "D0904"
     ],
     "summary": "loess's help page says that for span > 1 the 'neighbourhood' includes all points and the tricube weights use the maximum distance times span^(1/p); the fits reproduce sqrt(span) for p = 1, 2 and 3 instead",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (help page against output). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2557,7 +2557,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2566,7 +2566,7 @@
       "D0907"
     ],
     "summary": "smooth(x, kind = \"S\") can change values and report changed = FALSE; the compound kinds then skip the stages after S. Also endrule = \"copy\" does not copy in the S stage of the compound kinds, and do.ends = TRUE switches the S end rule off",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: 'changed' is corrected in R 4.6.2 patched (PR#19280); do.ends and the endrule attribute confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [
       "When R 4.7.0 is released: compare tukeySmooth with R again (the changed flag and the 3RS3R stages); recheck the copy / do.ends part on R-devel"
@@ -2665,14 +2665,14 @@
     "component": "nlm and nlminb at a non-finite start",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -2680,7 +2680,7 @@
       "D0913"
     ],
     "summary": "With an objective that is NaN at the start, nlm returns the start with the largest double as the minimum and code 1, and nlminb returns objective Inf with convergence 0 and \"X-convergence (3)\"",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (documented behaviour).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2716,14 +2716,14 @@
     "component": "nlminb on an exactly quadratic objective",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -2731,7 +2731,7 @@
       "D0915"
     ],
     "summary": "Minimising sum((x - 1)^2) (five parameters) without a gradient, nlminb ends within 3e-8 of the optimum but returns convergence 1 with \"false convergence (8)\"",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (not reproduced on R 4.5.2 (Windows): depends on the platform).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2773,7 +2773,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2782,7 +2782,7 @@
       "D0917"
     ],
     "summary": "constrOptim returns convergence 7 (\"Barrier algorithm ran out of iterations and did not converge\") whenever the loop reaches outer.iterations, even when the convergence test held at that iteration: the same par is reported with convergence 0 for outer.iterations one larger",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2824,7 +2824,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2833,7 +2833,7 @@
       "D0923"
     ],
     "summary": "nextn(10.5) returns 10, smaller than n; nextn(-5) returns 1; nextn(91, c(2, 6)) returns 128 although 96 = 6 * 2^4 is a smaller product of the factors",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed for a non-integer n only; the other two points are documented. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2875,7 +2875,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2884,7 +2884,7 @@
       "D0924"
     ],
     "summary": "type = \"filter\" should return the middle n - m + 1 values of the open convolution; with m = 1 it drops the first and last value, with n = m = 1 it returns numeric(0), and y longer than x gives numeric(0) silently",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed for y of length 1 only (reported on R-devel in 2007 and 2017, not corrected). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2926,7 +2926,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2935,7 +2935,7 @@
       "D0929"
     ],
     "summary": "With N of the n values observed, StructTS's loglik is -0.5 (n/N) (sum log F + sum v^2/F) - 0.5 N log(2 pi); the Gaussian log-likelihood of the same filter is -0.5 (sum log F + sum v^2/F) - 0.5 N log(2 pi)",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed, against an independent Kalman filter too. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -2972,14 +2972,14 @@
     "component": "makeARIMA (non-stationary phi, SSinit)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -2987,7 +2987,7 @@
       "D0931"
     ],
     "summary": "makeARIMA(1.1, numeric(0), numeric(0))$Pn is -4.76 (a negative variance), phi = 1 gives Inf, and SSinit = \"foo\" is silently the default",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page says that arguments are hardly checked).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3093,14 +3093,14 @@
     "component": "acf2AR (a sequence that is not positive definite)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -3108,7 +3108,7 @@
       "D0933"
     ],
     "summary": "acf2AR(c(1, 0.9, 0.1)) returns AR(2) coefficients (4.26, -3.74) from a sequence whose Durbin-Levinson partial autocorrelation exceeds 1 in modulus; acf2AR(c(1, 1.2)) returns 1.2",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the input is not an autocorrelation sequence, which the help page asks for).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3150,7 +3150,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3159,7 +3159,7 @@
       "D0936"
     ],
     "summary": "splineDesign(knots, x, derivs = -1) returns the values (derivs = 0) without an error, while derivs >= ord is an error",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3201,7 +3201,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3210,7 +3210,7 @@
       "D0937"
     ],
     "summary": "interpSpline(x * 1e8, y) fails with \"system is computationally singular\" (1e3 and 1e5 work); the documented argument period is accepted and ignored; ord = 3 or 5 fails with \"object 'derivs' not found\"",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed for the units of x and for period; ord is documented. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3252,7 +3252,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3260,8 +3260,8 @@
     "entries": [
       "D0938"
     ],
-    "summary": "For a strictly decreasing spline, backSpline returns a polySpline whose first coefficient row is (8, NA, NA, NA) and whose predictions are wrong (NA at y = 2, 76.26 at y = 4)",
-    "response": "",
+    "summary": "For a strictly decreasing spline (x 1 to 6, y 20, 15, 11, 8, 6, 5) predict(backSpline(s), y) gives 1.02, 1.88, 2.16, 4.78, NA, NA instead of 1 to 6",
+    "response": "R-bug-report 2026-12-30: confirmed with a monotone example (y 20, 15, 11, 8, 6, 5): the spline of the first example was not monotone. PR#14386 (2010) corrected it in part. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3303,7 +3303,7 @@
       "found": "2026-12-01",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3312,7 +3312,7 @@
       "D0943"
     ],
     "summary": "With options(contrasts = c(\"contr.helmert\", \"contr.poly\")), summary(free1way(v ~ g), test = \"Permutation\") gives Perm Z 0.7522, half of the 1.5045 under the default contrasts, while the coefficient, logLik and the Wald, LRT and Rao statistics are unchanged",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed from the source, not run. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted by Claude on 2026-12-01 (session 51) at the user's request; found from R's outputs only (clean room). Check R-devel before sending.",
@@ -3457,14 +3457,14 @@
     "component": "profile(<mle>, which = \"name\")",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-03",
       "drafted": "2026-12-03",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3474,7 +3474,7 @@
       "D0968"
     ],
     "summary": "profile(fit, which = \"xhalf\") stops with \"subscript out of bounds\" (only numbers work), while confint(fit, parm = \"xhalf\") accepts the name",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page does not offer names).",
     "fixedIn": null,
     "followUp": [],
     "notes": " 2026-12-03: an outside reading (experiments/reports135-chatgpt-answer.md, item 4): the help page does not promise names; confint turns names into positions and profile does not. Sent, if at all, as a wish (names or a clear error), not as a bug.",
@@ -4128,7 +4128,7 @@
       "found": "2026-12-14",
       "drafted": "2026-12-14",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4137,7 +4137,7 @@
       "D1219"
     ],
     "summary": "smooth(x, kind = \"3\") of three values: the left end is median(x[1], y[2], 3 y[2]) as if the third smoothed value were 0, so smooth(c(5, 1, 1), \"3\") is 3 1 1 and c(105, 101, 101) is 105 101 101 (the result does not shift with the data); kind \"3R\" and n >= 4 follow Tukey's rule",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [
       "Before sending: recheck on R-devel (the reproduction) if possible"
@@ -4178,7 +4178,7 @@
       "found": "2026-12-14",
       "drafted": "2026-12-14",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4187,7 +4187,7 @@
       "D1472"
     ],
     "summary": "cpgram drops the last periodogram ordinate when their number n %/% 2 + 1 is even: a Fourier frequency is dropped for n = 3 (mod 4) and the Nyquist kept for n = 0 (mod 4); the band uses m = points kept - 1",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: undecided: the help page states no rule; the user decides whether to ask.",
     "fixedIn": null,
     "followUp": [
       "Before sending: decide Analyses or Models; perhaps ask on R-devel first (the outside reader's suggestion)"
@@ -4551,7 +4551,7 @@
       "found": "2026-12-23",
       "drafted": "2026-12-23",
       "sent": null,
-      "lastChecked": "2026-12-23",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4566,7 +4566,7 @@
       "D1657"
     ],
     "summary": "poisson.test(x, T, r) with two counts returns n r T1 / (T1 + r T2) as the expected count of the first sample; under the null hypothesis it is n r T1 / (r T1 + T2). They agree only for r = 1 or T1 = T2. The p-value, interval and estimate are right.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found 2026-12-23 by the third review (experiments/review3/htest6.md, H7), from the binomial distribution. Reproduced on 4.6.2 and on R-devel 2026-12-19 r91121 (experiments/fix1492/R085). A web search for an earlier report found none, but its result page quoted two lines of R's source (the parameter and the binomial call), after the right formula had been derived; nothing was taken from them. rStats.js returns the right value from 1.49.2. Before sending: the outside reader's check (R085-chatgpt-precheck.ja.md); the user sends it. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R-devel r91121.",

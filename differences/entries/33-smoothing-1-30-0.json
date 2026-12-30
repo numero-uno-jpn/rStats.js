@@ -233,8 +233,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/smooth130-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R047"
@@ -622,8 +622,8 @@
       },
       "version": "1.30.0",
       "text": {
-        "en": "- **smooth (tukeySmooth)**: R's flag of a changed S step is wrong in some cases and then skips the stages after it (it\n  returns the 3R stage), and its compound kinds with endrule \"copy\" run S with do.ends switched (on by default, off when\n  given). rStats.js always runs the later stages, \"copy\" copies and doEnds is as given. R does not split flats of three\n  values either, although its help page says it does; rStats.js does as R there.",
-        "ja": "- **smooth (tukeySmooth)**: R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また\n  endrule \"copy\" の複合の種類では、S を do.ends を反転して実行します (既定で入り、与えると切れる)。rStats.js は後の段を常に実行し、\n  \"copy\" は写し、doEnds は与えたとおりです。ヘルプとは違って R は 3 つの平らな箇所を分けませんが、そこは R と同じにしています。"
+        "en": "- **smooth (tukeySmooth)**: up to R 4.6.2 the flag of a changed S step is wrong in some cases and then skips the stages\n  after it (it returns the 3R stage; corrected in R 4.6.2 patched, PR#19280), and its compound kinds with endrule \"copy\" run S with do.ends switched (on by default, off when\n  given). rStats.js always runs the later stages, \"copy\" copies and doEnds is as given. R does not split flats of three\n  values either, although its help page says it does; rStats.js does as R there.",
+        "ja": "- **smooth (tukeySmooth)**: R 4.6.2 までは、S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す。R 4.6.2 patched で修正、PR#19280)。また\n  endrule \"copy\" の複合の種類では、S を do.ends を反転して実行します (既定で入り、与えると切れる)。rStats.js は後の段を常に実行し、\n  \"copy\" は写し、doEnds は与えたとおりです。ヘルプとは違って R は 3 つの平らな箇所を分けませんが、そこは R と同じにしています。"
       },
       "functions": [
         "tukeySmooth"
@@ -638,8 +638,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "experiments/smooth130-log.md"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R048"
@@ -656,7 +656,7 @@
       "notes": "",
       "tags": [
         "area:smoothing",
-        "pkg:base-r"
+        "topic:r-version"
       ]
     },
     {
@@ -1139,8 +1139,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R077"

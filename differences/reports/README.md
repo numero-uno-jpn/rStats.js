@@ -2,7 +2,7 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (50)
+## draft (45)
 
 a draft exists; not sent
 
@@ -32,21 +32,16 @@ a draft exists; not sent
 | [R046](R046.md) | R (stats) | psmirnov(log.p = TRUE) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0898 |
 | [R047](R047.md) | R (stats) | loess with span > 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0904 |
 | [R048](R048.md) | R (stats) | smooth (kind "S" and the compound kinds) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0907 |
-| [R050](R050.md) | R (stats) | nlm and nlminb at a non-finite start | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0913 |
-| [R051](R051.md) | R (stats) | nlminb on an exactly quadratic objective | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0915 |
 | [R052](R052.md) | R (stats) | constrOptim (convergence at the last outer iteration) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0917 |
 | [R053](R053.md) | R (stats) | nextn | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0923 |
 | [R054](R054.md) | R (stats) | convolve(type = "filter") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0924 |
 | [R055](R055.md) | R (stats) | StructTS with missing values (loglik) | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0929 |
-| [R056](R056.md) | R (stats) | makeARIMA (non-stationary phi, SSinit) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0931 |
-| [R058](R058.md) | R (stats) | acf2AR (a sequence that is not positive definite) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
 | [R059](R059.md) | R (splines) | splineDesign with a negative derivs | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0936 |
 | [R060](R060.md) | R (splines) | interpSpline (scale of x, period, ord) | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0937 |
 | [R061](R061.md) | R (splines) | backSpline of a decreasing spline | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0938 |
 | [R062](R062.md) | R (stats) | free1way (permutation statistic and options(contrasts)) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0943 |
 | [R063](R063.md) | PMCMRplus | dunnettTest, williamsTest (two groups) | e-mail: the maintainer of PMCMRplus (Thorsten Pohlert, address in DESCRIPTION) |  | D0990 |
 | [R064](R064.md) | meta | metacont(sm = "ROM"), metamean(sm = "MLN") with a mean of 0 | GitHub issues: https://github.com/guido-s/meta/issues |  | D0962 |
-| [R065](R065.md) | R (stats4) | profile(<mle>, which = "name") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0968 |
 | [R070](R070.md) | e1071 | bclust() with the default arguments on values whose squared distances overflow | e-mail: the maintainer of e1071 (David Meyer, address in DESCRIPTION) |  | D1400 |
 | [R071](R071.md) | MASS | theta.ml (and glm.nb through it) | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1406 |
 | [R072](R072.md) | MASS | theta.ml, theta.md, theta.mm with a fitted model | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1407 |
@@ -164,7 +159,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (17)
+## withdrawn (22)
 
 not to be reported (decided against)
 
@@ -181,6 +176,11 @@ not to be reported (decided against)
 | [R034](R034.md) | R (base) | qr.solve of a LAPACK QR |  |  | D0289 |
 | [R035](R035.md) | R (stats) | mauchly.test with one tested dimension |  |  | D0346 |
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
+| [R050](R050.md) | R (stats) | nlm and nlminb at a non-finite start | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0913 |
+| [R051](R051.md) | R (stats) | nlminb on an exactly quadratic objective | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0915 |
+| [R056](R056.md) | R (stats) | makeARIMA (non-stationary phi, SSinit) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0931 |
+| [R058](R058.md) | R (stats) | acf2AR (a sequence that is not positive definite) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
+| [R065](R065.md) | R (stats4) | profile(<mle>, which = "name") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0968 |
 | [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |
 | [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  | D1624 |
 | [R101](R101.md) | survival | survfit (stype 1 with ctype 2, robust: std.err and logse) |  |  | D0633 |
