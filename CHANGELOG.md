@@ -38,6 +38,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `fisherTest`: a table with two rows and thousands of columns (2 x 2,000) stopped with the same error. It is now computed; a table that would take too much work or memory is the error that says so.
 - Formulas: a sum of thousands of terms stopped with the same error, and now works up to about 16,000 terms. An expression nested more deeply than can be read (over 1,000 parentheses or calls within one another) is now an error that says so.
 - `emmeans` (and the functions with its options): one value in `at` that is not in an array (`at: { x: 0.5 }`) was an unclear error; it is now taken as one value, as in R.
+- `geeglm`: a robust standard error could be `NaN`, or 1e8 for 1 to 10, where a group is a single cluster fitted exactly (its true value is 0) or where the data are separated, because the variance came out below 0, or as a difference of very large numbers, by rounding. The covariance is now a sum of squares over the clusters. The coefficients are the same; other standard errors change by rounding only.
 
 ## 1.52.0 - 2026-12-29
 

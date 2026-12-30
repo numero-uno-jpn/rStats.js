@@ -57,6 +57,26 @@ describe("generalized estimating equations", () => {
     expect(fit.model.ids).toEqual([1, 1, 2, 2, 3, 3, 4, 4]);
   });
 
+  it("gives a robust variance of 0, not one below 0, to coefficients settled by a cluster fitted exactly", () => {
+    // geeglm#2400005870 of rstats-fuzz, reduced: the group "a" is one cluster on a line, so that its intercept and slope
+    // have the influence 0; the product of the bread and the meat gave a variance of -1e-16 and a standard error of NaN
+    const d = {
+      id: ["1", "1", "2", "2", "2", "3", "3", "3", "4", "4", "4"],
+      g: ["a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b"],
+      x: [1.7, 2.3, 1.1, 2.4, 1.9, 2.7, 1.3, 2.2, 1.6, 2.9, 2.1],
+      y: [2.57, 4.67, 3.1, 5.2, 6.1, 4.4, 2.9, 5.8, 4.1, 6.6, 3.7],
+    };
+    for (const corstr of ["independence", "exchangeable"] as const) {
+      const fit = geeglm("y ~ x * g", d, { id: "id", family: "gaussian", corstr });
+      const se = fit.covariance.map((r, i) => Math.sqrt(r[i]!));
+      expect(fit.coefficients[1]).toBeCloseTo(3.5, 10);
+      expect(se[0]).toBeLessThan(1e-12);
+      expect(se[1]).toBeLessThan(1e-12);
+      expect(se[2]).toBeGreaterThan(0.1);
+      expect(se[3]).toBeGreaterThan(0.1);
+    }
+  });
+
   it("returns robust covariance, Wald summaries, an overall Wald test, and marginal predictions", () => {
     const fit = geeglm("y ~ x", data, { id: "id", family: "gaussian" });
     const vc = geeVcov(fit);
