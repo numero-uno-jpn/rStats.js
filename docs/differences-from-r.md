@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (163)
 - [Where R fails and rStats.js returns a value](#r-fails) (428)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (289)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (290)
 - [Deliberate differences](#design-choice) (735)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1230,6 +1230,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1750 | 1.52.1 | `polr` with a covariate in small units | on 56 rows with x near 1e-4 and an offset, MASS's `polr` stops at the deviance 125.066 with the coefficient -12344 (convergence code 0, no message). With x less its mean and divided by its standard deviation it reaches 124.239, with 2274, the values of rStats.js in the original units. | R: MASS |
 | D1754 | 1.52.1 | The standard errors of `polr` with a covariate that has a far value | with one x at 4250 among values mostly below 100, MASS's `polr` gives 0.000946 for the coefficient, and 0.00189 with x divided by 100, at the same deviance. The Hessian of the likelihood written out gives 0.00189, as rStats.js does in both units. | R: MASS |
 | D1757 | 1.52.1 | `geeglm` with very unequal weights and AR(1) | with 29 rows and weights from 0.02 to 127, geepack does not converge (its error code is 1), and the estimates change with `maxit`: a slope of -42.51, -42.70 and -42.60 at 25, 100 and 1000. They do not solve the estimating equation at the correlation geepack reports (-43.13 there). rStats.js converges at a slope of -42.94, the solution at its correlation of 0.2356. | R: geepack |
+| D1760 | 1.52.1 | `geeglm` with `corstr = "ar1"` that has not converged, without a warning | on 24 ordinary rows (8 clusters of 3, weights 1 to 3, an offset) geepack stops at its 25 iterations with a standard error of 0.7448 and only the code `geese$error` 1 to tell it. The correlation goes back and forth between iterations (0.273, 0.024, 0.249, ...). With `maxit = 1000` it converges to 0.75938, the value of rStats.js, which converges at the default settings. See also D1262. | R: geepack |
 
 <a id="r-inaccurate-mixed-models"></a>
 
