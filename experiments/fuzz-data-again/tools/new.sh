@@ -1,0 +1,2 @@
+sed -n 3,5p ~/fuzz/watch1521m/report.md
+node -e "const f=require('fs'),h=process.env.HOME;const l=JSON.parse(f.readFileSync(h+'/repos/rstats-fuzz/config/ledger.json'));const s=JSON.parse(f.readFileSync(h+'/fuzz/watch1521m/state.json'));console.log('given',s.functions.given.run);for(const [k,e] of Object.entries(s.kinds))if(!e.meta&&!(k in l))console.log(JSON.stringify([k,e.count,e.plain,(e.examples||[]).slice(0,3),e.diff]))"
