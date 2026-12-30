@@ -1739,8 +1739,8 @@
       },
       "version": "1.52.1",
       "text": {
-        "en": "- **The curves of a stratified Cox fit without events** (`survfit` of a `coxph` fit): survival 3.8-12 stops with \"subscript out of bounds\"; the curves of rStats.js stay at 1.",
-        "ja": "- **イベントのない層別 Cox モデルの曲線** (`coxph` の当てはめの `survfit`): survival 3.8-12 は \"subscript out of bounds\" で止まります。rStats.js の曲線は 1 のままです。"
+        "en": "- **The curves of a Cox fit without events and with a missing covariate** (`survfit` of a `coxph` fit, stratified or not): survival 3.8-12 stops with \"NA/NaN/Inf in foreign function call\" or \"subscript out of bounds\"; with the row removed beforehand it gives curves that stay at 1, as rStats.js does.",
+        "ja": "- **イベントがなく、共変量に欠測値のある Cox モデルの曲線** (`coxph` の当てはめの `survfit`。層別の有無によらない): survival 3.8-12 は \"NA/NaN/Inf in foreign function call\" か \"subscript out of bounds\" で止まります。欠測の行を先に除くと、rStats.js と同じく 1 のままの曲線を返します。"
       },
       "functions": [
         "coxph",
@@ -1755,13 +1755,15 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor"
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor; R-bug-report 2026-12-31 (#264, second reply): the cause is the missing value, not the strata (checked here: experiments/r-faults-1521/coxph-no-events-missing.R); it works in survival 3.8-3"
       },
       "reports": [
         "R133"
       ],
       "evidence": [
-        "experiments/r-faults-1521/repro.R"
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-faults-1521/coxph-no-events-missing.R",
+        "experiments/r-faults-1521/coxph-no-events-missing.txt"
       ],
       "followUp": [],
       "review": {
@@ -1772,7 +1774,8 @@
       "notes": "",
       "tags": [
         "area:survival-analysis",
-        "pkg:survival"
+        "pkg:survival",
+        "topic:missing"
       ]
     },
     {

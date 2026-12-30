@@ -1121,8 +1121,8 @@
       },
       "version": "1.52.1",
       "text": {
-        "en": "- **`survfit` of a `coxph` fit where a level of a character column is only in rows left out for a missing value**: R stops with \"factor g has new levels c\", also where `newdata` has no such level (`predict` works). rStats.js gives the curves, which are R's after the rows are removed from the data.",
-        "ja": "- **文字の列の水準が、欠測で除かれる行にしかないときの、`coxph` の当てはめの `survfit`**: `newdata` にその水準がなくても、R は \"factor g has new levels c\" で止まります (`predict` は動きます)。rStats.js は曲線を返します。値は、その行を先に除いた R と同じです。"
+        "en": "- **`survfit` of a `coxph` fit where a level of a character column is only in rows left out for a missing value**: R stops with \"factor g has new levels c\", also where `newdata` has no such level (`predict` works; `cox.zph`, `basehaz` and `model.matrix` stop in the same way). rStats.js gives the curves, which are R's after the rows are removed from the data.",
+        "ja": "- **文字の列の水準が、欠測で除かれる行にしかないときの、`coxph` の当てはめの `survfit`**: `newdata` にその水準がなくても、R は \"factor g has new levels c\" で止まります (`predict` は動きます。`cox.zph`・`basehaz`・`model.matrix` は同じエラーで止まります)。rStats.js は曲線を返します。値は、その行を先に除いた R と同じです。"
       },
       "functions": [
         "coxph",
@@ -1138,14 +1138,16 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "newdata has only levels of the fit; predict works, and survfit works once the incomplete row is removed; R-bug-report 2026-12-31 (#264): a bug, minor"
+        "basis": "newdata has only levels of the fit; predict works, and survfit works once the incomplete row is removed; R-bug-report 2026-12-31 (#264): a bug, minor; R-bug-report 2026-12-31 (#264, second reply): not minor, a report of its own: it works in survival 3.8-3 and stops in 3.8-13 and 3.8-15; cox.zph, score residuals, basehaz and model.matrix stop too (checked here on 3.8-12: experiments/r-faults-1521/coxph-264.R)"
       },
       "reports": [
         "R151"
       ],
       "evidence": [
         "experiments/r-faults-1521/coxph-lost-level.R",
-        "experiments/r-faults-1521/coxph-lost-level.txt"
+        "experiments/r-faults-1521/coxph-lost-level.txt",
+        "experiments/r-faults-1521/coxph-264.R",
+        "experiments/r-faults-1521/coxph-264.txt"
       ],
       "followUp": [],
       "review": {

@@ -207,7 +207,7 @@
 | `scale` | 199 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 83 | 同順位 | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
 | `degenerate` | 280 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 27 | 69 | 22 | 132 | 13 | 1 | 16 |
-| `missing` | 179 | 欠測値 (データの NA・NaN) | 3 | 61 | 18 | 84 | 11 |  | 2 |
+| `missing` | 180 | 欠測値 (データの NA・NaN) | 3 | 62 | 18 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 281 | 反復と最適化: 止まる所、最大点、初期値 | 72 | 56 | 13 | 109 | 11 | 4 | 16 |
@@ -416,7 +416,7 @@
 | R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | 候補 |  | 2026-12-31 | D1723 |
 | R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | 取り下げ |  | 2026-12-31 | D1730 |
 | R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | 候補 |  | 2026-12-31 | D1731 |
-| R133 | survival | survfit of a stratified coxph fit without events: subscript out of bounds | 候補 |  | 2026-12-31 | D1735 |
+| R133 | survival | survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds) | 候補 |  | 2026-12-31 | D1735 |
 | R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | 候補 |  | 2026-12-31 | D1736 |
 | R135 | R (stats) | optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14 | 候補 |  | 2026-12-31 | D1744 |
 | R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | 候補 |  | 2026-12-31 | D1726 |
@@ -473,7 +473,7 @@
 | D1014 | 確定 | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
 | D1444 | 確定 | base-r, forecast, outliers | R002 | 偶数の長さの系列の欠測と na.interp (naInterp・tsclean・tsoutliers・nsdiffs、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 … |
 | D1449 | 確定 | MASS | R076 | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠測があると、lda(x, grouping, na.action = na.omit) と … |
-| D1735 | 確定 | survival | R133 | イベントのない層別 Cox モデルの曲線 (coxph の当てはめの survfit): survival 3.8-12 は "subscript out of bounds" で止まります。rStats.js … |
+| D1735 | 確定 | survival | R133 | イベントがなく、共変量に欠測値のある Cox モデルの曲線 (coxph の当てはめの survfit。層別の有無によらない): survival 3.8-12 は "NA/NaN/Inf in foreign … |
 | D1731 | 確定 | metafor | R132 | 内側の因子が 1 水準だけの rma.mv の印字 (rmaMv、struct "UN"): metafor 5.2.1 は rho を 0 に固定して当てはめますが、印字の途中で止まります ("replacement … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1429 | 確定 | base-r |  | 欠測値のある ksmooth (ksmooth、1.43.0。1.47.0 で見直し): R の ksmooth は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js … |
@@ -710,7 +710,7 @@
 - R129 candidate: decide whether to send (afex: aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345))
 - R130 candidate: decide whether to send (R (stats): cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula))
 - R132 candidate: decide whether to send (metafor: print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero)
-- R133 candidate: decide whether to send (survival: survfit of a stratified coxph fit without events: subscript out of bounds)
+- R133 candidate: decide whether to send (survival: survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds))
 - R134 candidate: decide whether to send (R (stats): aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows)
 - R135 candidate: decide whether to send (R (stats): optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14)
 - R136 candidate: decide whether to send (ordinal: clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150))

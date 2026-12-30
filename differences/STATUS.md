@@ -207,7 +207,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `scale` | 199 | invariance under the units: data scaled by powers of ten or two, a large common value | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 83 | ties and tied ranks | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
 | `degenerate` | 280 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 27 | 69 | 22 | 132 | 13 | 1 | 16 |
-| `missing` | 179 | missing values (NA, NaN in data) | 3 | 61 | 18 | 84 | 11 |  | 2 |
+| `missing` | 180 | missing values (NA, NaN in data) | 3 | 62 | 18 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 281 | iterations and optimisers: where they stop, maxima, starting values | 72 | 56 | 13 | 109 | 11 | 4 | 16 |
@@ -416,7 +416,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | candidate |  | 2026-12-31 | D1723 |
 | R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | withdrawn |  | 2026-12-31 | D1730 |
 | R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | candidate |  | 2026-12-31 | D1731 |
-| R133 | survival | survfit of a stratified coxph fit without events: subscript out of bounds | candidate |  | 2026-12-31 | D1735 |
+| R133 | survival | survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds) | candidate |  | 2026-12-31 | D1735 |
 | R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | candidate |  | 2026-12-31 | D1736 |
 | R135 | R (stats) | optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14 | candidate |  | 2026-12-31 | D1744 |
 | R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | candidate |  | 2026-12-31 | D1726 |
@@ -473,7 +473,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1014 | confirmed | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))'s robust score test — without the offset in … |
 | D1444 | confirmed | base-r, forecast, outliers | R002 | na.interp with missing values on series of even length (naInterp, tsclean, tsoutliers, nsdiffs; 1.43.0 … |
 | D1449 | confirmed | MASS | R076 | MASS's lda on a matrix with na.omit or na.exclude (lda, 1.43.0): lda(x, grouping, na.action = na.omit) and … |
-| D1735 | confirmed | survival | R133 | The curves of a stratified Cox fit without events (survfit of a coxph fit): survival 3.8-12 stops with … |
+| D1735 | confirmed | survival | R133 | The curves of a Cox fit without events and with a missing covariate (survfit of a coxph fit, stratified or … |
 | D1731 | confirmed | metafor | R132 | Printing an rma.mv fit whose inner factor has one level (rmaMv with struct "UN"): metafor 5.2.1 makes the … |
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1429 | confirmed | base-r |  | ksmooth with a missing value (ksmooth; 1.43.0, revised in 1.47.0): R's ksmooth gives NA at the evaluation … |
@@ -710,7 +710,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R129 candidate: decide whether to send (afex: aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345))
 - R130 candidate: decide whether to send (R (stats): cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula))
 - R132 candidate: decide whether to send (metafor: print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero)
-- R133 candidate: decide whether to send (survival: survfit of a stratified coxph fit without events: subscript out of bounds)
+- R133 candidate: decide whether to send (survival: survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds))
 - R134 candidate: decide whether to send (R (stats): aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows)
 - R135 candidate: decide whether to send (R (stats): optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14)
 - R136 candidate: decide whether to send (ordinal: clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150))

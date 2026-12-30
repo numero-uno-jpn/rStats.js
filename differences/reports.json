@@ -5998,7 +5998,7 @@
       "D1722"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Second reply (2026-12-31): with equal error sums of squares it is wrong only about half of the time, by rounding.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6029,7 +6029,7 @@
       "D1723"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready. Reproduced on R 4.6.2 and R-devel r91079.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready. Reproduced on R 4.6.2 and R-devel r91079. Second reply (2026-12-31): the effect is very small, so R-bug-report advises not to send it (the user decides).",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6098,7 +6098,7 @@
   },
   {
     "id": "R133",
-    "title": "survfit of a stratified coxph fit without events: subscript out of bounds",
+    "title": "survfit of a coxph fit without events and with a missing covariate value stops (NA/NaN/Inf in foreign function call; subscript out of bounds)",
     "package": "survival",
     "component": "",
     "channel": "github",
@@ -6122,7 +6122,7 @@
       "D1735"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R151 and R152 is ready, on hold.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R151 and R152 is ready, on hold. Second reply (2026-12-31): the cause is a missing covariate, not the strata; met in survival 3.8-12, not in 3.8-3 (their reply names R152, which is met without missing values: asked).",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6184,7 +6184,7 @@
       "D1744"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug of R's optimHess, not of forecast; a report to R is ready. Reproduced on R 4.6.2 and R-devel r91079.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug of R's optimHess, not of forecast; a report to R is ready. Reproduced on R 4.6.2 and R-devel r91079. Second reply (2026-12-31): noted before on the R-devel mailing list in 2005 and 2023, without an answer that was found; the report says so.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6653,7 +6653,7 @@
       "D1770"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R152 is ready, on hold.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R152 is ready, on hold. Second reply (2026-12-31): not minor, a report of its own (works in survival 3.8-3, stops in 3.8-13 and 3.8-15).",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
