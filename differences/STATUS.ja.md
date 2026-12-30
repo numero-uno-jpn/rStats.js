@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 292 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 429 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 164 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 735 | rStats.js の設計上の選択 |
+| `r-bug` | 163 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 736 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -20,9 +20,9 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1543 | 該当しない |
+| `n/a` | 1544 | 該当しない |
 | `suspected` | 21 | 疑い |
-| `confirmed` | 154 | 確定 |
+| `confirmed` | 153 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
@@ -56,7 +56,7 @@
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 49 | 8 | 9 | 4 | 24 | 4 |  |  |
 | 管理図と一対比較 (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 93 | 18 | 8 | 18 | 38 | 3 | 1 | 7 |
+| 時系列とメタ分析 (1.20.0) | 93 | 18 | 8 | 17 | 39 | 3 | 1 | 7 |
 | 描画用のデータ (1.21.0) | 15 | 1 | 1 |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
@@ -98,7 +98,7 @@
 | 推定周辺平均 (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 107 | 18 | 9 | 24 | 44 | 4 |  | 8 |
+| 時系列 (`time-series`) | 107 | 18 | 9 | 23 | 45 | 4 |  | 8 |
 | 平滑化 (`smoothing`) | 49 | 3 | 6 | 12 | 25 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 64 | 6 | 22 |  | 24 | 8 | 2 | 2 |
@@ -118,7 +118,7 @@
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
 | `survival` | 35 | 3 | 11 | 8 | 10 |  | 2 | 1 |
-| `forecast` | 32 | 5 | 1 | 10 | 11 | 3 |  | 2 |
+| `forecast` | 32 | 5 | 1 | 9 | 12 | 3 |  | 2 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
@@ -207,7 +207,7 @@
 | `scale` | 199 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 82 | 同順位 | 6 | 12 | 9 | 43 | 6 | 3 | 3 |
 | `degenerate` | 278 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 26 | 69 | 21 | 132 | 13 | 1 | 16 |
-| `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 18 | 83 | 11 |  | 2 |
+| `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 17 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 280 | 反復と最適化: 止まる所、最大点、初期値 | 71 | 56 | 13 | 109 | 11 | 4 | 16 |
@@ -216,7 +216,7 @@
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 130 | 入出力: 名前、引数、オプション、結果の形 | 1 | 23 | 7 | 85 | 5 | 9 |  |
 | `output` | 264 | メッセージ、警告、表示、ラベル | 13 | 48 | 20 | 158 | 10 | 5 | 10 |
-| `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 27 | 70 | 9 | 6 | 2 |
+| `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p 値と検定統計量 | 21 | 15 | 14 | 52 | 6 |  |  |
 | `r-version` | 89 | R やパッケージの版による | 31 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
@@ -274,7 +274,7 @@
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 82 | 9 | 17 | 18 | 23 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
-| 1.49.2 | 109 | 16 | 7 | 31 | 52 | 1 |  | 2 |
+| 1.49.2 | 109 | 16 | 7 | 30 | 53 | 1 |  | 2 |
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
@@ -544,7 +544,6 @@
 | D1525 | 確定 | survival, survivalROC |  | 観測されたどの時点よりも前の予測時点での survivalROC (survivalROC の method: "KM"; 1.47.0): survivalROC … |
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D1659 | 確定 | base-r | R090 | predictHoltWinters の乗法の区間 (1.49.2): その時点の誤差の重みは 1 です。R は alpha + gamma (1 − alpha) とするので、1 期先の区間が狭すぎます … |
-| D1660 | 確定 | forecast |  | 欠測値のある ets (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast 9.0.2〜9.1.0.9000 は系列の長さから引いた数で割ります … |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
 | D0801 | 確定 | forecast | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 forecast 9.1.0 … |
 | D0803 | 確定 | forecast | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 forecast 9.1.0 はそう探索します … |
@@ -764,7 +763,6 @@
 - D1513 r-bug (confirmed) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (confirmed) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1525 r-bug (confirmed) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO
-- D1660 r-bug (confirmed) without a report: - `ets` with missing values (1.49.2): sigma2 divides by the number of observed v
 - D1251 r-bug (confirmed) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (confirmed) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
 - D1705 r-bug (confirmed) without a report: - **`arima` with method "CSS", an MA part and missing values**: R leaves out eve

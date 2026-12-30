@@ -135,21 +135,22 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
+        "verdict": "n/a",
+        "basis": "R-bug-report 2026-12-30, corrected (claude-code-work #247): unclear, probably intended; not reported"
       },
       "reports": [],
       "evidence": [
-        "experiments/fix1492/J6/01-ts.txt"
+        "experiments/fix1492/J6/01-ts.txt",
+        "experiments/ets-missing-sigma2/coverage.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-24"
+        "date": "2026-12-30"
       },
       "notes": "",
       "tags": [
