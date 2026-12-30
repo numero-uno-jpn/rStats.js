@@ -233,6 +233,15 @@ describe("smoothRoc: a class whose values are all equal", () => {
 });
 
 describe("cauchit link: the highest of several maxima", () => {
+  it("a small table with a factor, where no half of the rows leads there (glm#2300003555)", () => {
+    // R's glm: a deviance of 31.14374523; Nelder-Mead from 600 random starts finds two minima, 31.143745 and 40.401
+    const x1 = [265, 249, 156, 191, 284, 233, 214, 275, 204, 243, 1199, 221, 221, 213], y = [0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1];
+    const g = "ppp22222333ddd".split(""), w = [1, 2, 3, 1, 3, 4, 1, 3, 4, 4, 1, 1, 2, 3], order = [13, 2, 7, 0, 11, 5, 9, 1, 12, 4, 8, 3, 10, 6];
+    const of = <T>(v: T[]): T[] => order.map((i) => v[i]!), fit = (d: { x1: number[]; y: number[]; g: string[] }, weights: number[]) =>
+      glm("y ~ x1 + g", d, { family: "binomial", link: "cauchit", weights }).deviance;
+    expect(fit({ x1, y, g }, w)).toBeCloseTo(31.143745, 5);
+    expect(fit({ x1: of(x1), y: of(y), g: of(g) }, of(w))).toBeCloseTo(31.143745, 5);
+  });
   // 60 rows, one of them far out. R's clm ends at -62.41, and from a start near these estimates at the same ones
   const x: number[] = [], y: string[] = [], id: string[] = [];
   for (let i = 0; i < 60; i++) {

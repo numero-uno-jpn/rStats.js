@@ -1777,6 +1777,11 @@
      "id": "pena_yohai1999",
      "role": "algorithm-or-method-source",
      "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
+    },
+    {
+     "id": "wood2001",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the cauchit link with at most 100 rows: starts of the search from fits to samples of the rows"
     }
    ],
    "evidence": [
@@ -5269,6 +5274,11 @@
      "id": "pena_yohai1999",
      "role": "algorithm-or-method-source",
      "appliesTo": "binomial families with link = \"cauchit\": starts of the iterations from fits without half of the rows along each principal component"
+    },
+    {
+     "id": "wood2001",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the cauchit link with at most 100 rows: starts of the search from fits to samples of the rows"
     }
    ],
    "evidence": [
@@ -10970,6 +10980,11 @@
      "id": "pena_yohai1999",
      "role": "algorithm-or-method-source",
      "appliesTo": "link = \"cauchit\" (polr: method = \"cauchit\"): starts of the search from fits without half of the rows along each principal component"
+    },
+    {
+     "id": "wood2001",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "the cauchit link with at most 100 rows: starts of the search from fits to samples of the rows"
     }
    ],
    "evidence": [

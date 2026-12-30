@@ -26,3 +26,27 @@ export function rowsKept(x: readonly (readonly number[])[]): number[][] {
       .map((far) => all.slice().sort((a, b) => far(a) - far(b) || a - b).slice(0, kept).sort((a, b) => a - b));
   });
 }
+
+/** Up to this number of rows a fit also starts from samples of the rows; the misses without them had 47 or fewer */
+export const DRAWN = { rows: 100, samples: 40 };
+
+/**
+ * How often each row is drawn in `count` samples of the rows with replacement: starts of a search in the way of Wood
+ * (2001, bootstrap restarting). In a small table the ways of giving up rows that {@link rowsKept} offers are too few,
+ * with a factor above all. The draws are the same at every call, and go by the rows' values and not by their order.
+ */
+export function rowsDrawn(rows: readonly (readonly number[])[], count: number): number[][] {
+  const n = rows.length, order = rows.map((_, i) => i).sort((a, b) => {
+    const j = rows[a]!.findIndex((v, k) => v !== rows[b]![k]);
+    return j < 0 ? a - b : rows[a]![j]! - rows[b]![j]!;
+  });
+  let state = 20010301;
+  return Array.from({ length: count }, () => {
+    const times = new Array<number>(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      state = (Math.imul(state, 1103515245) + 12345) & 0x7fffffff;
+      times[order[Math.floor((state / 0x80000000) * n)]!]!++;
+    }
+    return times;
+  });
+}

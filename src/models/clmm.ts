@@ -949,7 +949,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, wa
   let clmPsi: number[] | undefined, lowerPsi: number[] | undefined;
   try {
     const from = [...startThresholds(y, weights, J, tJac, link), ...new Array<number>(pX).fill(0)], fit = newtonFit((psi) => clmEvaluate(problem, psi), from);
-    clmPsi = (link === "cauchit" ? highestFit(problem, from, fit, 1) : fit).psi;
+    clmPsi = (link === "cauchit" ? highestFit(problem, from, fit, 1, false) : fit).psi;
     if (clmPsi !== fit.psi) lowerPsi = fit.psi;
   } catch (e) {
     if (options.start === undefined) throw e;

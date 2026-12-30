@@ -18660,6 +18660,30 @@
     "pt-BR": "Este artigo obtém com pouco cálculo ajustes de regressão que os valores atípicos não desviam, partindo de ajustes sem parte das observações ao longo de componentes principais. Com a ligação cauchit, cuja verossimilhança pode ter vários máximos, `glm`, `clm`, `polr` e `clmm` do rStats.js partem de ajustes sem metade das linhas ao longo de cada componente principal das covariáveis.",
     "zh-Hans": "该论文从沿主成分方向剔除部分观测值后的拟合出发，以较少的计算量找到不受离群值牵引的回归拟合。对于似然可能有多个极大值的cauchit连接函数，rStats.js的`glm`、`clm`、`polr`和`clmm`以沿协变量各主成分剔除一半行后的拟合作为起点。"
    }
+  },
+  "wood2001": {
+   "type": "article",
+   "authors": [
+    "Wood SN"
+   ],
+   "year": 2001,
+   "title": "Minimizing Model Fitting Objectives That Contain Spurious Local Minima by Bootstrap Restarting",
+   "journal": "Biometrics",
+   "volume": 57,
+   "issue": 1,
+   "pages": "240-244",
+   "doi": "10.1111/j.0006-341X.2001.00240.x",
+   "links": [],
+   "note": {
+    "ja": "局所的な極小が多い当てはめで、行を復元抽出したデータへの当てはめを次の出発点にして、より良い極小を探す方法を示した論文。rStats.jsの`glm`・`clm`・`polr`は、cauchitリンクで行が100以下のとき、抽出した行への当てはめを開始点に加える。",
+    "en": "This paper looks for better minima of fitting criteria with many local minima by starting again from fits to bootstrap samples of the data. With the cauchit link and at most 100 rows, rStats.js's `glm`, `clm` and `polr` also start from fits to samples of the rows.",
+    "de": "Diese Arbeit sucht bei Anpassungskriterien mit vielen lokalen Minima bessere Minima, indem sie von Anpassungen an Bootstrap-Stichproben der Daten neu startet. Beim Cauchit-Link und höchstens 100 Zeilen starten `glm`, `clm` und `polr` in rStats.js auch von Anpassungen an Stichproben der Zeilen.",
+    "es": "Este trabajo busca mejores mínimos en criterios de ajuste con muchos mínimos locales reiniciando desde ajustes a muestras bootstrap de los datos. Con el enlace cauchit y un máximo de 100 filas, `glm`, `clm` y `polr` de rStats.js parten también de ajustes a muestras de las filas.",
+    "fr": "Cet article cherche de meilleurs minima de critères d'ajustement à nombreux minima locaux en repartant d'ajustements à des échantillons bootstrap des données. Avec le lien cauchit et 100 lignes au plus, `glm`, `clm` et `polr` de rStats.js partent aussi d'ajustements à des échantillons des lignes.",
+    "ko": "국소 최솟값이 많은 적합 기준에서 데이터의 부트스트랩 표본에 대한 적합을 새로운 시작점으로 삼아 더 나은 최솟값을 찾는 방법을 제시한 논문이다. rStats.js의 `glm`, `clm`, `polr`은 cauchit 연결 함수에서 행이 100개 이하일 때 추출한 행에 대한 적합도 시작점으로 사용한다.",
+    "pt-BR": "Este artigo busca mínimos melhores em critérios de ajuste com muitos mínimos locais, reiniciando a partir de ajustes a amostras bootstrap dos dados. Com a ligação cauchit e no máximo 100 linhas, `glm`, `clm` e `polr` do rStats.js partem também de ajustes a amostras das linhas.",
+    "zh-Hans": "该论文针对具有许多局部极小值的拟合准则，以对数据自助样本的拟合作为新的起点，寻找更好的极小值。对于cauchit连接函数且行数不超过100的情况，rStats.js的`glm`、`clm`和`polr`也从对抽取行的拟合出发。"
+   }
   }
  }
 }

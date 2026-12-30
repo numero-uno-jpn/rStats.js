@@ -8,7 +8,7 @@
 // that aliased columns are found as R finds them; their coefficients are NaN (R's NA).
 
 // generated: na-normalize.mjs (import)
-import { rowsKept } from "../internal/deletions.js";
+import { DRAWN, rowsDrawn, rowsKept } from "../internal/deletions.js";
 import { cellNumber, matrixRows } from "../internal/missing.js";
 import { naNumbers, naOptions, naLabels } from "../internal/missing.js";
 import { median } from "../internal/denseHelpers.js";
@@ -823,7 +823,8 @@ export function refit(
     if (fit.halved) throw e;
     own = again;
   }
-  if (start === undefined && control.etastart === undefined && fam.name === "cauchit" && /binomial$/.test(fam.family)) {
+  // (with fewer iterations than R's default the one search is what was asked for)
+  if (start === undefined && control.etastart === undefined && input.maxit >= 25 && fam.name === "cauchit" && /binomial$/.test(fam.family)) {
     const higher = higherMaximum(input, fit);
     if (higher !== undefined) ({ fit, warnings: own } = higher);
   }
@@ -834,15 +835,24 @@ export function refit(
 
 /**
  * The likelihood of the cauchit link can have several maxima, and with a far observation in a covariate the iterations can
- * end at a lower one: the best of those from the fits to half of the rows ({@link rowsKept}), where it is above `first`
+ * end at a lower one: the best of those from the fits to half of the rows ({@link rowsKept}), and in a small table from
+ * the fits to samples of them ({@link rowsDrawn}), where it is above `first`
  */
 function higherMaximum(input: IrlsInput, first: IrlsFit): { fit: IrlsFit; warnings: Warnings } | undefined {
-  const { x, y, w } = input, used = x.map((_, i) => i).filter((i) => w[i]! > 0);
+  const { x, y, w, offset } = input, used = x.map((_, i) => i).filter((i) => w[i]! > 0);
   let best: { fit: IrlsFit; warnings: Warnings } | undefined;
-  for (const rows of rowsKept(used.map((i) => x[i]!))) {
-    const kept = new Set(rows.map((r) => used[r]!));
+  const halves = rowsKept(used.map((i) => x[i]!)).map((rows) => {
+    const times = used.map(() => 0);
+    for (const r of rows) times[r] = 1;
+    return times;
+  });
+  const drawn = used.length > DRAWN.rows || !(used.length > first.rank) ? []
+    : rowsDrawn(used.map((i) => [...x[i]!, offset[i]!, y[i]!, w[i]!]), DRAWN.samples);
+  for (const times of [...halves, ...drawn]) {
+    const part = w.map(() => 0);
+    used.forEach((i, r) => { part[i] = w[i]! * times[r]!; });
     try {
-      const half = irls({ ...input, w: w.map((v, i) => (kept.has(i) ? v : 0)) }, new Warnings());
+      const half = irls({ ...input, w: part }, new Warnings());
       const start = half.coefficients.map((v) => (Number.isNaN(v) ? 0 : v)), warnings = new Warnings(), fit = irls({ ...input, start, etastart: undefined }, warnings);
       const least = best?.fit.deviance ?? first.deviance;
       // (a first fit that ran off can have lost a column of the model, which is no reason to keep it)
