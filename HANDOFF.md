@@ -4,16 +4,16 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-30 13:25 時点)
+## ここから再開 (2026-12-30 14:00 時点)
 
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
 - **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
-- **動いているもの**: nucbox の全関数の運転 `~/fuzz/watch1521l` (`fuzz-watch`、2026-12-30 12:44 から、版 `d3614ae7e`、種は 2300000000 から、`--changed given,clmm,emmeans,ets,glm,structTS`)。丸 1 日は 12-31 12:45 ごろ。`given` (31 種類の呼び出し) はこの運転で初めて流れるので、最初は未確認の種類が多く出る見込み (手元で判定したもの: `experiments/fuzz-mesh/log.ja.md` の 5・6 節と D1722〜D1747)。`watch1521k` は 4,957,631 件で終了、記録は残してある (未確認は `smoothRoc(lognormal)` 1 種類、4 件)。
-- **延べ件数の記録** (ユーザーの指示 2026-12-30: 信頼性の指標として残す): `rstats-fuzz` の `records/totals.ja.md` と `records/runs.json`。`ops/totals.sh` が nucbox を読むだけで書き直す。運転を差し替えるときと公開の前に実行してコミットする。2026-12-30 01:48 で延べ 119,214,052 件、R と比べたのは 106,450,711 件。公開の文書 (`docs/reliability.md` の「Random comparison with R」、今は 1.49.2 の 10 万件のまま) に載せるかは、1.52.1 の公開のときにユーザーに聞く。
+- **動いているもの**: nucbox の全関数の運転 `~/fuzz/watch1521m` (`fuzz-watch`、2026-12-30 13:56 から、版 `fbaa76e57`、`rstats-fuzz` は `e2b32d3`、種は 2400000000 から、`--changed given,glm,clm,polr,clmm,ets,structTS`)。丸 1 日は 12-31 13:56 ごろ。`given` の 14 種類は台帳に入れたので、止まらずに流れるはず (次に見るとき確かめる)。`watch1521l` は 1,064,452 件で終了、記録は残してある。
+- **延べ件数の記録** (ユーザーの指示 2026-12-30: 信頼性の指標として残す): `rstats-fuzz` の `records/totals.ja.md` と `records/runs.json`。`ops/totals.sh` が nucbox を読むだけで書き直す。運転を差し替えるときと公開の前に実行してコミットする。2026-12-30 13:57 で延べ 130,844,057 件、R と比べたのは 117,630,510 件。公開の文書 (`docs/reliability.md` の「Random comparison with R」、今は 1.49.2 の 10 万件のまま) に載せるかは、1.52.1 の公開のときにユーザーに聞く。
 - **#55 の直し (nucbox へ反映済み)**: claude-code-work #55 (大きなデータで `Maximum call stack size exceeded`) の直し。`lmer`・`timeROC`・`fisherTest`・`format`・長い式など。試験は `test/stack1521.test.ts`、調べる道具は `CONTRACT_ONLY=large node scripts/contract-run.mjs <out> ...` (スタックを 200 KB にして 3 万行で呼ぶ)。直す前後で値の違いは 0。**1.52.1 を公開したら #55 に番号を知らせる** (rStats-Sheets の頼み)。
 - **ファジングの網の目の見直し** (`experiments/fuzz-mesh/log.ja.md`): 一通り済み。`rstats-fuzz` の `given` は 31 種類の呼び出し (`84f4b09`、nucbox へ反映済み)。過去の重大な誤り 235 件のうち、ファジングが呼ぶ関数のものは 94 件、前後の版の差と種類が合う**候補**は 28 件 (1 件ずつ捕まえたと確かめた数ではない)。まだ呼ばない関数: `mediate`、`clogit`、`netmeta`、`mcreg`、`nlminb`、予測と区間の多く。
-- **`cauchit` の 100 行以下 (`69fe1d0a5`、nucbox へは未反映)**: `glm`・`clm`・`polr` で、行を復元抽出した 40 組への当てはめからも探す (Wood 2001)。`clmm` には入れない。次に送る版は `lib/v1.52.0-fix-fbaa76e57.mjs`、`rstats-fuzz` は最新のコミット (`given` の 14 種類を台帳に入れた。`given` は未確認が多く自動停止中で、台帳を反映すると再開する)。差し替え (`~/fuzz/watch1521m`) はユーザーの了承が要る。
+- **`cauchit` の 100 行以下 (`69fe1d0a5`、nucbox へ反映済み)**: `glm`・`clm`・`polr` で、行を復元抽出した 40 組への当てはめからも探す (Wood 2001)。`clmm` には入れない。`given` の 14 種類は R の側として台帳に入れた。
 - **R の不具合の検証結果** (claude-code-work #59〜#252、R-bug-report から): 194 件の判定を台帳に反映した (`experiments/r-bug-report/log.ja.md`)。確定した分の報告の文面は先方が作り、送るのはユーザー。rStats.js の側からは送らない。Bugzilla などへの報告と Issue の close は R-bug-report 側が行う (ユーザーの決定 2026-12-30)。こちらは台帳への反映だけで、書き込みも close もしない。R045 (てこ比 1 の行の `sigma`: rStats.js は s、R のヘルプは NaN) の値を変えるかもユーザーに聞く。
 - **`watch1521l` の `clmNominal` (js-nan) と `survfitCox` は調べた**: 前者は分離して両者とも「無効」とする当てはめ、後者は D1713。
 - **R の誤りの記録** (ユーザーの指示 2026-12-30: R のバグやエラーはすべて記録する): ファジングで R の側とした違いのうち番号のなかった 26 件を再現し、D1722〜D1747 に登録した (`experiments/r-faults-1521/`)。疑いの濃い 9 件は報告の候補 R129〜R137 (未送信。送るのはユーザー)。今後も、R の側と判定したら同じ形で登録する。
