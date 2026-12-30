@@ -1399,6 +1399,55 @@
       ]
     },
     {
+      "id": "D1755",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A mean that is not estimable, with a covariate in small units** (`emmeans`): the same as with large units above. With x1 near 4e-8 and a group of one row in `y ~ x1 * g + h`, emmeans gives 0.525 (SE 3.15) for that group and SEs of 3.11 and 3.10 for the others, without a message. With x1 divided by its standard deviation it gives \"nonEst\", 0.0448 and 0.137, as rStats.js does in both units.",
+        "ja": "- **小さな単位の共変量があるときの、推定できない平均** (`emmeans`): 上の大きな単位の場合と同じ現象です。x1 が 4e-8 前後で、`y ~ x1 * g + h` に 1 行しかない群があると、emmeans はその群に 0.525 (標準誤差 3.15) を、ほかの群に標準誤差 3.11 と 3.10 を、メッセージなしで返します。x1 を標準偏差で割ると \"nonEst\"、0.0448、0.137 になり、rStats.js はどちらの単位でもこの結果です。"
+      },
+      "functions": [
+        "emmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-emm-tiny.R",
+        "experiments/r-faults-1521/given-emm-tiny.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:output",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D1741",
       "kind": "item",
       "section": {
@@ -1739,6 +1788,53 @@
         "area:regression",
         "pkg:MASS",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1756",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`polr` with one far value of the covariate**: with 50 rows, x1 near 1000024 and one value at 1010024.7, MASS's `polr` stops (\"initial value in 'vmmin' is not finite\"), also with x1 standardized and without the offset. rStats.js gives the deviance 109.73666 and the coefficient -7.65266e-5 (SE 1.56569e-4), the maximum of the likelihood written out.",
+        "ja": "- **遠く離れた値が 1 つある共変量の `polr`**: 50 行で、x1 が 1000024 前後、1 つだけ 1010024.7 の例では、MASS の `polr` は \"initial value in 'vmmin' is not finite\" で止まります。x1 を標準化しても、オフセットを除いても同じです。rStats.js は逸脱度 109.73666、係数 -7.65266e-5 (標準誤差 1.56569e-4) を返し、これは式どおりに書いた尤度の最大と一致します。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-polr-start.R",
+        "experiments/r-faults-1521/given-polr-start.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS"
       ]
     },
     {

@@ -14282,6 +14282,57 @@
       ]
     },
     {
+      "id": "D1757",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`geeglm` with very unequal weights and AR(1)**: with 29 rows and weights from 0.02 to 127, geepack does not converge (its error code is 1), and the estimates change with `maxit`: a slope of -42.51, -42.70 and -42.60 at 25, 100 and 1000. They do not solve the estimating equation at the correlation geepack reports (-43.13 there). rStats.js converges at a slope of -42.94, the solution at its correlation of 0.2356.",
+        "ja": "- **重みの差がとても大きい AR(1) の `geeglm`**: 29 行で重みが 0.02 から 127 の例では、geepack は収束せず (エラーコード 1)、推定値が `maxit` で変わります。傾きは 25・100・1000 回で -42.51・-42.70・-42.60 です。どれも、geepack が返す相関のもとでの推定方程式の解 (1000 回の例で -43.13) ではありません。rStats.js は傾き -42.94 に収束し、これは rStats.js の相関 0.2356 のもとでの解です。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-gee.R",
+        "experiments/r-faults-1521/given-gee.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:convergence",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1271",
       "kind": "item",
       "section": {

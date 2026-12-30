@@ -20,8 +20,8 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (162)
-- [Where R fails and rStats.js returns a value](#r-fails) (426)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (287)
+- [Where R fails and rStats.js returns a value](#r-fails) (427)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (289)
 - [Deliberate differences](#design-choice) (735)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -692,6 +692,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1621 | 1.49.2 | Rank intervals of `rq` for data near 1e±300 | (`rqSummary`, 1.49.2): R stops; rStats.js returns the intervals of the same data in other units. | R: base R |
 | D1640 | 1.49.2 | A covariate far from 0, with its square, products or as a random slope | (a calendar year, a date; `coxph`, `survreg`, `crr`, `clogit`, `coxme`, `clm`, `clmm`, `polr`, `rq` and the functions on their fits, 1.49.2): the fits are made on centred or orthogonal columns and are those of the covariate at the origin. R fits the columns as given: with x + 45000 and x z, its coxph stops at a log-likelihood of −230.466 (maximum −228.634) and clmm at −80.509 (−76.888), with warnings; a scale covariate at + 2000 leaves clm short of the maximum, clmm with a random slope at + 200 stops, and coxph and survreg drop columns as singular (NA). A column is dropped here only where it is a combination of the others up to rounding; at some 1e8 times the spread x² is lost for every double-precision fit. | Mixed models, Survival analysis; R: coxme; reports: R115 |
 | D1738 | 1.52.1 | The summary of `polr` with a covariate in large units | with x near 1e10 the Hessian of MASS's `polr` holds NA and its `summary` stops ("infinite or missing values in 'x'"); with x divided by 1e10 it gives the table. rStats.js gives it in both units. | R: MASS |
+| D1756 | 1.52.1 | `polr` with one far value of the covariate | with 50 rows, x1 near 1000024 and one value at 1010024.7, MASS's `polr` stops ("initial value in 'vmmin' is not finite"), also with x1 standardized and without the offset. rStats.js gives the deviance 109.73666 and the coefficient -7.65266e-5 (SE 1.56569e-4), the maximum of the likelihood written out. | R: MASS |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1226,6 +1227,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1748 | 1.52.1 | `clm` with a covariate in small units | on 6 to 40 rows with x near 1e-5 or 1e-9 ordinal finds the estimates but warns "Hessian is numerically singular", and every standard error and Wald limit is NaN; with x divided by its standard deviation they are there, at the same likelihood. rStats.js gives them in both units. | R: ordinal |
 | D1750 | 1.52.1 | `polr` with a covariate in small units | on 56 rows with x near 1e-4 and an offset, MASS's `polr` stops at the deviance 125.066 with the coefficient -12344 (convergence code 0, no message). With x less its mean and divided by its standard deviation it reaches 124.239, with 2274, the values of rStats.js in the original units. | R: MASS |
 | D1754 | 1.52.1 | The standard errors of `polr` with a covariate that has a far value | with one x at 4250 among values mostly below 100, MASS's `polr` gives 0.000946 for the coefficient, and 0.00189 with x divided by 100, at the same deviance. The Hessian of the likelihood written out gives 0.00189, as rStats.js does in both units. | R: MASS |
+| D1757 | 1.52.1 | `geeglm` with very unequal weights and AR(1) | with 29 rows and weights from 0.02 to 127, geepack does not converge (its error code is 1), and the estimates change with `maxit`: a slope of -42.51, -42.70 and -42.60 at 25, 100 and 1000. They do not solve the estimating equation at the correlation geepack reports (-43.13 there). rStats.js converges at a slope of -42.94, the solution at its correlation of 0.2356. | R: geepack |
 
 <a id="r-inaccurate-mixed-models"></a>
 
@@ -1299,6 +1301,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1047 | 1.35.0 | (confounded) rows | (`jointTests`, 1.35.0): rStats.js computes the F of the "(confounded)" row from unrounded F values; R from its F values rounded to 3 decimals (differences up to about 2e−3). Its df2 is, as R's, that of the joint test of the consecutive contrasts of the grid; R rounds df1 and df2 to 2 decimals. With several non-estimable directions the df2 of a term depends on the basis of the null space, which R takes from a singular-value decomposition and rStats.js does not reproduce (67.07 against R's 67.02 in an example). Where R fails ("numbers of columns of arguments do not match": two or more empty cells in some models, a response × 1e−300) and where it gives NaN (× 1e300) rStats.js gives the tests. | R: emmeans |
 | D1109 | 1.35.1 | emmeans with a covariate at 1e±300 | : R's lm, glm and emmeans lose digits (as D0121, D0122, D0839); rStats.js's means and standard errors are its own with the covariate in ordinary units, scaled back. | R: emmeans |
 | D1743 | 1.52.1 | A mean that is not estimable, with a covariate in large units | (`emmeans`): a group with a single row in `y ~ x1 * g + h` has no mean at another x1. emmeans gives 0.914 (SE 0.238) for it with x1 near 2e10 and "nonEst" with x1 divided by 1e10; the standard errors of the other means differ too (0.0800 and 0.0652). rStats.js gives NaN and 0.0652 in both units. | R: emmeans |
+| D1755 | 1.52.1 | A mean that is not estimable, with a covariate in small units | (`emmeans`): the same as with large units above. With x1 near 4e-8 and a group of one row in `y ~ x1 * g + h`, emmeans gives 0.525 (SE 3.15) for that group and SEs of 3.11 and 3.10 for the others, without a message. With x1 divided by its standard deviation it gives "nonEst", 0.0448 and 0.137, as rStats.js does in both units. | R: emmeans |
 
 <a id="r-inaccurate-causal-inference"></a>
 
