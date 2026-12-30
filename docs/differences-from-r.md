@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (163)
 - [Where R fails and rStats.js returns a value](#r-fails) (429)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (292)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (293)
 - [Deliberate differences](#design-choice) (736)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1234,6 +1234,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1757 | 1.52.1 | `geeglm` with very unequal weights and AR(1) | with 29 rows and weights from 0.02 to 127, geepack does not converge (its error code is 1), and the estimates change with `maxit`: a slope of -42.51, -42.70 and -42.60 at 25, 100 and 1000. They do not solve the estimating equation at the correlation geepack reports (-43.13 there). rStats.js converges at a slope of -42.94, the solution at its correlation of 0.2356. | R: geepack |
 | D1760 | 1.52.1 | `geeglm` with `corstr = "ar1"` that has not converged, without a warning | on 24 ordinary rows (8 clusters of 3, weights 1 to 3, an offset) geepack stops at its 25 iterations with a standard error of 0.7448 and only the code `geese$error` 1 to tell it. The correlation goes back and forth between iterations (0.273, 0.024, 0.249, ...). With `maxit = 1000` it converges to 0.75938, the value of rStats.js, which converges at the default settings. See also D1262. | R: geepack |
 | D1762 | 1.52.1 | The estimates of `polr` beside a far value of the covariate | 296 rows, x1 near 26 and one 225.6. The probability of that row is a difference of two values next to 1 in MASS, which loses its digits; polr then ends away from the maximum, at places that depend on the units (coefficient of x1 -0.1669, log-likelihood shown -452.826; standardized -451.847, where the exact one is -453.032). With 50 digits the gradient is 0 at the estimates of rStats.js (-0.16976, log-likelihood -452.85309). | R: MASS |
+| D1765 | 1.52.1 | The length of the path of `glmnet` with collinear columns | glmnet stops its coordinate descent by the change of the deviance (`thresh`), so with correlated columns (0.92 in an example with a Poisson response) the solution can be short of the optimum: at `thresh = 1e-12` it is 9e-4 of lambda from the optimality conditions, and the path, which ends by the growth of the deviance ratio, has 53 values of lambda. With `thresh = 1e-16` R gives the 67 values that rStats.js gives, whose solutions meet the conditions to 2e-13. | R: glmnet |
 
 <a id="r-inaccurate-mixed-models"></a>
 

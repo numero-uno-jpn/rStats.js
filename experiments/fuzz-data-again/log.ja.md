@@ -287,3 +287,25 @@ rStats.js の誤りはない。`rstats-fuzz` の台帳に判定を書いた。RE
 - `rma#2400011971`: metafor の EB が既定の許容で早く止まる。許容を厳しくした R と rStats.js の tau2 が一致 (D0806)。
 - `glm#2400126729`: 5 行に 5 係数の飽和モデル。残差が丸めだけで、aic は決まらない (R も epsilon で変わる)。
 - `rma#2400130055`: 残差がすべて 0 のデータの標準誤差で、丸めの残り。
+
+## watch1521m: 2026-12-31 05:01 の 19 種類
+
+- `given(metagen) | trimfill | value | se`: 1e-7 の大きさの効果で metafor の REML が手前で止まる。補完後のデータの式どおりの REML、1e7 倍した meta と rStats.js が一致 (D0806・D0829)。例 2400221895・2400262710
+- `given(emmAt) | cells | value | se`: 原点から遠い共変量での lm の emmeans の標準誤差が桁落ち (R も)。1.52.1 で直した (D1110)。直した版では 2 例とも違いなし。例 2400252314・2400536133
+- `given(robustRma) | robust | value | se`: 1e-6 の大きさの効果で metafor の tau2 が早く止まる。1e5 倍した R と rStats.js が一致 (D0806)。例 2400269316
+- `given(robustRma) | robust | value | p`: 1e-5 の大きさの効果で metafor の tau2 が早く止まる。1e5 倍した R と rStats.js が一致 (D0806)。例 2400458469
+- `given(betareg) | fit | r-error | th# l#ading minor of ord#r # is not positiv#`: x1 が 1e18 前後で betareg が止まる。標準化した R と rStats.js の対数尤度・標準誤差が一致 (D1302)。例 2400284896・2400424730
+- `given(rlmMM) | table | value | se`: MASS の既定の acc = 1e-4 が手前で止まる。acc = 1e-12 の R と rStats.js が一致 (D1293)。例 2400301531・2400339512
+- `given(glmerAGQ) | fit | r-error | Downdat#d VtV is not positiv# d#finit#`: lme4 が PIRLS で止まる。標準化した lme4 と rStats.js が一致 (D1752)。2400323478 は分離したデータで、どちらも無限大へ向かう。例 2400332527・2400359424
+- `given(arimaXreg) | fit | r-error | non#stationary AR part from CSS`: 外れ値があると arima の CSS の推定が定常でなくなり止まる。method = "ML" の R と rStats.js がほぼ一致 (D1704)。例 2400382008
+- `given(step) | chosen | value | est`: 真の値が 0 の係数で、丸めの残り (4e-33 と -4e-15)。例 2400392240
+- `given(survregStrata) | table | value | val`: survreg が 30 回で収束せずに終わる (警告あり)。maxiter = 1000 の R と rStats.js が一致。例 2400464478
+- `given(polrOffset) | fit | js-error | Error: r#spons# must hav# # or mor# l#v#ls`: 欠測を除くと応答が 2 水準になる。rStats.js は観測のない水準をエラーにする (D0979)。例 2400522034
+- `clmm | fit | r-error | Cannot comput# N#wton st#p at it#ration #`: x2 が 1e10 台の cauchit で ordinal が止まる。数値積分の対数尤度は rStats.js -381.395、標準化した R の点 -384.37 で、rStats.js のほうが高い (D1721)。例 2400040064
+- `glmnet(poisson) | fit | value | n`: 共線の列 (0.92) で glmnet が thresh = 1e-12 でも最適の手前で止まり、経路が早く終わる。thresh = 1e-16 の R は rStats.js と同じ 67 本 (D1765)。例 2400022809
+- `glmnet(gaussian) | fit | only-js | val`: y と x の相関がちょうど 0 で、lambda の最大が 1e-17 (丸めの残り)。例 2400118475
+- `glmnet(binomial) | fit | value | n`: 共線の列で、経路を終える条件 (1e-5) に 9.99e-6 と 1.00001e-5 で分かれる。rStats.js は最適条件を 5e-14、R は 4e-4 まで満たす (D1765)。例 2400185006
+- `tsTools(decompose) | test | value | se`: 季節がちょうど繰り返す系列の残りの成分で、丸めの残り (8e-18 と 0)。例 2400113988
+- `coxZph | zph | value | df`: 係数が無限大へ向かう列を「推定できない」として落とすかで自由度が変わる。対数尤度は同じ。どちらも共変量の単位で落とす列が変わる。例 2400074150p・2400140334
+- `coxZph | resid | value | val`: 真の値が 0 に近い残差 (マルチンゲール残差 7e-15) の丸めの残り。例 2400188650
+- `coxZph | zph | only-r | stat`: 係数が無限大へ向かう交互作用の列を rStats.js だけが落とす。標準化した R も落とす例がある。対数尤度の差は、R が高い例で 0.003 (2400397432)。例 2400297883・2400456995

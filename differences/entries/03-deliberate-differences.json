@@ -14694,6 +14694,56 @@
       ]
     },
     {
+      "id": "D1765",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The length of the path of `glmnet` with collinear columns**: glmnet stops its coordinate descent by the change of the deviance (`thresh`), so with correlated columns (0.92 in an example with a Poisson response) the solution can be short of the optimum: at `thresh = 1e-12` it is 9e-4 of lambda from the optimality conditions, and the path, which ends by the growth of the deviance ratio, has 53 values of lambda. With `thresh = 1e-16` R gives the 67 values that rStats.js gives, whose solutions meet the conditions to 2e-13.",
+        "ja": "- **共線の列での `glmnet` の経路の長さ**: glmnet は逸脱度の変化 (`thresh`) で座標降下を止めるので、相関の高い列 (ポアソン応答の例で 0.92) では、解が最適の手前で止まることがあります。`thresh = 1e-12` では最適条件から lambda の 9e-4 だけ離れ、逸脱度比の伸びで終わる経路は 53 個の lambda になります。`thresh = 1e-16` にすると、R も rStats.js と同じ 67 個になります。rStats.js の解は、最適条件を 2e-13 まで満たします。"
+      },
+      "functions": [
+        "glmnet",
+        "glmnet"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/glmnet-collinear.txt",
+        "experiments/r-faults-1521/glmnet-collinear.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:glmnet"
+      ]
+    },
+    {
       "id": "D1295",
       "kind": "item",
       "section": {
