@@ -117,3 +117,47 @@
 - R054 (既報 PR#16135) と R097 (関連 PR#15811) に、既報の調査の追記があった。
 - R081: `emtrends.R` を R 4.6.2 で動かし、尺度のモデルなしで誤ること、`x * B` と `B * x` で違うことを確かめた。rStats.js は 3 つの式とも差分商どおり。
 - R124: `jtools::wtd.sd` の 3 つの値も R 4.6.2 で同じ。
+
+## 4 回目 (Issue #152〜#187、36 件、D 番号の項目)
+
+| 項目 | 判定 | 要点 |
+|---|---|---|
+| D0078 | 修正済み | corrected in R-devel (r91005; R018) |
+| D0631 | 修正済み | corrected in survival 3.8-12 |
+| D0644 | バグ | confirmed (read, not run) |
+| D1003 | バグではない | R is right: D is at most 1, and q was above 1 |
+| D1010 | バグ | confirmed, minor, only when the iterations run out |
+| D1014 | 修正済み | corrected in the development version of survival (therneau/survival #358, #362) |
+| D1025 | バグ | confirmed, the same as R123 |
+| D1051 | バグ | confirmed |
+| D1053 | 修正済み | corrected in the development version of lme4 (#336; read, not run) |
+| D1064 | バグ | confirmed |
+| D1066 | 未確定 | not examined: no example of the one doubtful point (row and column names in different orders) |
+| D1067 | バグ | confirmed |
+| D1068 | バグ | confirmed |
+| D1069 | 未確定 | strongly suspected, not run yet; on hold |
+| D1076 | バグ | confirmed (read, not run) |
+| D1087 | バグではない | the precision of a fast approximation (read, not run; an earlier outside reading: a bug) |
+| D1093 | バグ | confirmed |
+| D1096 | バグ | confirmed, already reported (runehaubo/ordinal #76, open; #77, not merged) |
+| D1105 | 修正済み | corrected in the development version of lme4 (#1025, R138) |
+| D1121 | バグ | confirmed, minor |
+| D1163 | バグではない | bad scaling; scale and abs.tol are there for it |
+| D1164 | バグ | confirmed, minor |
+| D1167 | バグ | confirmed; the par of R is not to be compared |
+| D1168 | バグではない | overflow |
+| D1169 | バグではない | an invalid argument |
+| D1190 | バグ | confirmed |
+| D1198 | バグ | confirmed, minor |
+| D1208 | バグではない | rounding of degenerate data |
+| D1209 | バグ | confirmed, minor |
+| D1211 | バグ | confirmed, minor, for cacoord of one dimension; nd below 1 is a wrong argument |
+| D1220 | バグではない | an invalid argument |
+| D1233 | バグ | confirmed, minor |
+| D1248 | バグではない | years before 1000 |
+| D1249 | バグではない | degenerate data |
+| D1251 | バグ | confirmed, minor |
+| D1252 | バグ | confirmed, minor |
+
+- D1003: R 4.6.2 と rStats.js の値は、q = 0.9〜1.5、片側・両側、上側・下側、正確・極限のすべてで一致した。台帳の説明だけが誤りだった。
+- D1105: 2026-11-18 に出した lme4 #1025。R138 として加えた。

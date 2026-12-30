@@ -1203,11 +1203,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): bad scaling; scale and abs.tol are there for it"
       },
       "reports": [],
       "evidence": [
@@ -1254,8 +1254,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor"
       },
       "reports": [],
       "evidence": [
@@ -1399,8 +1399,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; the par of R is not to be compared"
       },
       "reports": [],
       "evidence": [
@@ -1446,11 +1446,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): overflow"
       },
       "reports": [],
       "evidence": [
@@ -1495,11 +1495,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): an invalid argument"
       },
       "reports": [],
       "evidence": [

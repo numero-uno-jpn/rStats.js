@@ -670,8 +670,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the statistic changes with the order of two curves of different sizes (0.1920 and 0.1639), which a pooled proportion over both curves (0.1866) does not; pROC's values are reproduced with (m1 + m2)/(2 N1)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [
@@ -927,8 +927,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "with best.policy \"omit\" the bootstrap's columns are misaligned (the warning \"'drop' argument will be ignored\" and a specificity interval [0.5, 1, 8])"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [

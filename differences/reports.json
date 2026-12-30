@@ -6250,5 +6250,34 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R138",
+    "title": "simulate(re.form = <partial>) draws the omitted random effects with another term's theta",
+    "package": "lme4",
+    "component": "simulate.merMod, bootMer (re.form keeping some of the random terms)",
+    "channel": "github",
+    "url": "https://github.com/lme4/lme4/issues/1025",
+    "status": "fixed",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-11-18",
+      "drafted": null,
+      "sent": "2026-11-18",
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-11-21"
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1105"
+    ],
+    "summary": "With re.form = ~ (1 | S) of y ~ A + (1 | S) + (1 | I), lme4 draws the effects of I with the theta of S.",
+    "response": "Closed 2026-11-21. R-bug-report 2026-12-30: corrected in the development version.",
+    "fixedIn": "lme4 (development version)",
+    "followUp": [
+      "Compare simulateLmer and bootMerLmer again when the next lme4 is on CRAN"
+    ],
+    "notes": "Sent before this list had it; added 2026-12-30."
   }
 ]

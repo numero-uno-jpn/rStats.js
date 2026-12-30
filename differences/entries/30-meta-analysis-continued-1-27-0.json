@@ -1573,8 +1573,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the AIC counts one parameter more than the fit estimates for a GEN term of one column (p = 2 with tau2 fixed gives 3; experiments/feat135-rmamv-E1)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [
@@ -1677,8 +1677,8 @@
       "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "n/a",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): not examined: no example of the one doubtful point (row and column names in different orders)"
       },
       "reports": [],
       "evidence": [

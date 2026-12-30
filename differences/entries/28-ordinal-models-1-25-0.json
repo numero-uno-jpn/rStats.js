@@ -1181,8 +1181,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, already reported (runehaubo/ordinal #76, open; #77, not merged)"
       },
       "reports": [],
       "evidence": [

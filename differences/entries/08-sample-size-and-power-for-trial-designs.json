@@ -637,8 +637,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the first time's failure probability is (d1 + c1) / n1 where every later one is d / n (Rosner's definition): 0.5 instead of 0.25 for one event and one censoring among four (experiments/feat135-diag3-pilotct1)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed (read, not run)"
       },
       "reports": [],
       "evidence": [

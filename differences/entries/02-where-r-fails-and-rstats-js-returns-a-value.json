@@ -11901,8 +11901,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: the same constant column is NA and not counted when the fit converges, 0 and counted when it runs out of iterations (experiments/check135-survival-probe3.R)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor, only when the iterations run out"
       },
       "reports": [],
       "evidence": [
@@ -12013,8 +12013,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "from R's output only: without the offset rStats.js reproduces R's robust score statistic to 1e-15, while R's other tests include the offset (experiments/check135-fix-log.md 5)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): corrected in the development version of survival (therneau/survival #358, #362)"
       },
       "reports": [],
       "evidence": [

@@ -9359,11 +9359,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "R's output: mcr's two Theil-Sen algorithms disagree (methodlarge FALSE gives the median of the 190 pairwise slopes, TRUE the mean angle of the 94th and 95th); experiments/feat135-mcrfix1.json, r20big"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the precision of a fast approximation (read, not run; an earlier outside reading: a bug)"
       },
       "reports": [],
       "evidence": [
@@ -9519,7 +9519,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "with 4 points mcr's PaBaLarge gives a slope interval [-0.566, -0.340] that does not contain its estimate 0.991"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): strongly suspected, not run yet; on hold"
       },
       "reports": [],
       "evidence": [
@@ -17239,8 +17239,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [

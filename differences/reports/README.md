@@ -117,7 +117,7 @@ the maintainer answered and accepts it, or it is under discussion
 |---|---|---|---|---|---|
 | [R079](R079.md) | survival | coxph (the overall Wald test, the robust Wald and robust score tests) |  | 2026-11-15 | D0274 |
 
-## fixed (7)
+## fixed (8)
 
 fixed in R or the package (record the version)
 
@@ -130,6 +130,7 @@ fixed in R or the package (record the version)
 | [R044](R044.md) | forecast | forecast.ets: the seasonal variance term of ETS(A,N,A) and ETS(M,N,A) |  | 2026-11-27 | D0801 |
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
+| [R138](R138.md) | lme4 | simulate.merMod, bootMer (re.form keeping some of the random terms) |  | 2026-11-18 | D1105 |
 
 ## wont-fix (1)
 
