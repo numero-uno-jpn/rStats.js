@@ -508,8 +508,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; R's value is not to be compared"
       },
       "reports": [],
       "evidence": [
@@ -737,11 +737,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's own outputs disagree: the same data in the 0/1, 1/2 and logical codings give tau 50, 60 and 50 (experiments/levels/03-functions.txt)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): a coding outside the help page"
       },
       "reports": [],
       "evidence": [
@@ -786,8 +786,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, both points"
       },
       "reports": [],
       "evidence": [

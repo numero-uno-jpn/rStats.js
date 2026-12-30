@@ -1046,7 +1046,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "Stata's help datetime: %tC counts leap seconds (its example 1,579,598,146,120 %tC = 1,579,598,122,120 %tc); haven 2.5.5 converts %tC as %tc (experiments/dta137-probe2)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -1146,7 +1146,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "Stata's dta_119 (3 + 5 bytes) and foreign's 108 files; the newer ReadStat (0fc1b47a) reads both as Stata documents; haven 2.5.5 bundles an older ReadStat (experiments/dta137-log.md 4)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed for the strLs of format 119 (corrected in the development version); formats 120 and 121 are not supported, no fault; 104 to 108 not examined"
       },
       "reports": [],
       "evidence": [

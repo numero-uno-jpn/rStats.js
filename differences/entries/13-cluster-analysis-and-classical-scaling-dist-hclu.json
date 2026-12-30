@@ -730,7 +730,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "the size is the sum of the weights for every other input; for equal values it is n times the first weight (experiments/cluster138-log.md 8)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -830,7 +830,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "the smoothed probabilities of a character predictor in a class sum to more than 1; a factor of the same values is smoothed as documented (experiments/cluster138-log.md 8)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -912,8 +912,8 @@
       },
       "version": "1.38.0",
       "text": {
-        "en": "- **classInt's jenks on values with a large common part** (`classIntervals`, 1.38.0): with values such as 95.3674404 to\n  95.3674444 (differences near 1e-6), classInt 0.4.11's jenks loses the digits of its sums of squares and chooses a\n  partition that is not the optimum (within sum of squares 4.33e-12 against 3.37e-12 by exact arithmetic,\n  experiments/cluster138-log.md 8); rStats.js's dynamic programming works about a central value and finds the optimum.",
-        "ja": "- **大きな共通部分のある値での classInt の jenks** (`classIntervals`、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度)\n  では、classInt 0.4.11 の jenks は平方和の桁を失い、最適でない分け方を選びます (群内平方和 4.33e-12、厳密な計算での最適は\n  3.37e-12。experiments/cluster138-log.md 8)。rStats.js の動的計画法は中央の値からの差で計算し、最適を見つけます。"
+        "en": "- **classInt's jenks on values with a large common part** (`classIntervals`, 1.38.0): with values such as 95.3674404 to\n  95.3674444 (differences near 1e-6), classInt 0.4.11's jenks loses the digits of its sums of squares and chooses a\n  partition that is not the optimum (within sum of squares 4.33e-12 against 3.37e-12 by exact arithmetic,\n  experiments/cluster138-log.md 8); rStats.js's dynamic programming works about a central value and finds the optimum. Its fisher does the same (experiments/r-bug-report/fft-classint.R).",
+        "ja": "- **大きな共通部分のある値での classInt の jenks** (`classIntervals`、1.38.0): 95.3674404〜95.3674444 のような値 (差は 1e-6 程度)\n  では、classInt 0.4.11 の jenks は平方和の桁を失い、最適でない分け方を選びます (群内平方和 4.33e-12、厳密な計算での最適は\n  3.37e-12。experiments/cluster138-log.md 8)。rStats.js の動的計画法は中央の値からの差で計算し、最適を見つけます。 fisher も同じです (experiments/r-bug-report/fft-classint.R)。"
       },
       "functions": [
         "classIntervals"
@@ -929,7 +929,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "exact rational arithmetic: the within sum of squares of R's partition is 4.33e-12, of the optimum 3.37e-12 (experiments/cluster138-log.md 8)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, minor, also for fisher"
       },
       "reports": [],
       "evidence": [
@@ -978,7 +978,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "breaks out of order and 1e35 times outside the range of the data (experiments/cluster138-log.md 8)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed"
       },
       "reports": [],
       "evidence": [

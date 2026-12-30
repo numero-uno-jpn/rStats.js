@@ -161,3 +161,33 @@
 
 - D1003: R 4.6.2 と rStats.js の値は、q = 0.9〜1.5、片側・両側、上側・下側、正確・極限のすべてで一致した。台帳の説明だけが誤りだった。
 - D1105: 2026-11-18 に出した lme4 #1025。R138 として加えた。
+
+## 5 回目 (Issue #188〜#210、23 件、D 番号の項目)
+
+| 項目 | 判定 | 要点 |
+|---|---|---|
+| D1263 | バグ | confirmed, already reported (hojsgaard/geepack #8, #9, open; #27, not merged) |
+| D1274 | バグではない | stopping no path early at a limit of 0 is intended; the settings left behind and the NaN were not seen in glmnet 5.1; cv.glmnet not examined |
+| D1296 | バグ | confirmed |
+| D1317 | バグ | confirmed, minor (read, not run) |
+| D1328 | バグ | confirmed, to go with R104 |
+| D1353 | バグ | confirmed, wider than recorded: the power depends on the seed and more replicates do not help |
+| D1357 | バグ | confirmed; R's value is not to be compared |
+| D1360 | バグ | confirmed, both points |
+| D1386 | バグ | confirmed, minor (read, not run) |
+| D1388 | バグ | confirmed for the strLs of format 119 (corrected in the development version); formats 120 and 121 are not supported, no fault; 104 to 108 not examined |
+| D1390 | バグ | confirmed, minor (read, not run) |
+| D1391 | バグ | confirmed (read, not run) |
+| D1392 | バグ | confirmed, minor, also for fisher |
+| D1393 | バグ | confirmed |
+| D1429 | バグ | confirmed, minor, for a missing x; NA for a missing y is no fault |
+| D1431 | バグ | confirmed, the same as R015 |
+| D1440 | バグ | confirmed; endrule keep is corrected in R 4.6.2 patched (PR#19300), median is left |
+| D1441 | バグではない | R is right: is.na() is TRUE there, only one part of the number is finite |
+| D1442 | 修正済み | corrected in forecast 9.1.0 |
+| D1445 | 未確定 | a disagreement with the help page, perhaps intended; to be reported as a matter of the documentation |
+| D1476 | バグではない | an invalid argument |
+| D1479 | バグではない | an invalid argument |
+| D1482 | バグではない | a coding outside the help page |
+
+- D1441・D1392: `fft-classint.R` を R 4.6.2 で動かし、指摘のとおりと確かめた。

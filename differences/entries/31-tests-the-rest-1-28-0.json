@@ -1349,8 +1349,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed, wider than recorded: the power depends on the seed and more replicates do not help"
       },
       "reports": [],
       "evidence": [
