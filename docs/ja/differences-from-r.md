@@ -20,9 +20,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (161)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (424)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (286)
+- [R の誤り](#r-bug) (162)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (426)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (287)
 - [意図的な違い](#design-choice) (735)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
@@ -200,6 +200,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1570 | 1.47.0 | 重みつき lmer の Kenward-Roger | (`ddf: "Kenward-Roger"` の `lmerSummary`・`lmerAnova`・`lmerContest`、`kenwardRoger`、lmer の当てはめの emmeans の既定の df; 1.48.0): rStats.js は重みつきのモデル V = σ² W⁻¹ + Z G Z' の Kenward と Roger の量を計算します (白色化で変わらないので、白色化したデータを式で書いた重みなしの当てはめのものと一致します。test/lmerWeights148.test.ts)。重みつきの当てはめでの pbkrtest の値 (lmerTest と emmeans から) は、これとも、重みを除いた V のものとも、重みを分散とみなしたものとも違います (experiments/w148/b3/04-kr-weights-hypothesis.mts。たとえば切片の df は 10.73 に対し 17.04、Satterthwaite は 10.77)。仮説 2 つで未解明です。重みがない (offset だけの) ときは rStats.js の値は pbkrtest と一致します。 | 推定周辺平均; R: emmeans, lmerTest; R の誤り: 確定 |
 | D1576 | 1.47.0 | 交互作用のある共変量の lmerTest の Type II 検定 | (y ~ x * A + (1 \| S) の `type: "II"` の `lmerAnova`; 1.48.0): lmerTest 3.2.1 の x の検定は x の尺度で変わります。x を 2^-20 倍 (約 5e-6) にすると Sum Sq は 14.34 になり、もとの尺度では 45.74 です (別のデータでは 0.0065 と 1601.26)。A と x:A の行はどちらの尺度でも同じで、当てはめも同じです (experiments/w148/b3b/03-nagq-weight0-typeII.txt)。係数についての仮説の F 検定は x の単位によらないはずです。rStats.js はどの尺度でも、もとの尺度の x の検定を返します。 | R: lmerTest; R の誤り: 確定 |
 | D1580 | 1.47.0 | newdata なしで se.fit つきの変量部分の予測 | (行の欠けた当てはめの `randomOnly: true` と `seFit: true` の `lmerPredict`; 1.48.0): lme4 2.0.6 の se.fit はデータの行ごとに 1 つ (欠けた行も含めて 24) で、fit は使った行ごとに 1 つ (23) です (fuzz1351-mixed-w148)。rStats.js はどちらも使った行ごとに 1 つ返します。 | R: lme4; R の誤り: 疑い |
+| D1753 | 1.52.1 | 止まった `glmer` が、渡したデータのオフセットを書き換える | lme4 2.0-6 の `glmer(..., offset = o)` が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 `o` が、何の知らせもなく別の数になります (0.18 が 671.13 になった例)。その後の当てはめはこの値を使うので、前もって取った写しでは収束するモデルも止まります。成功した当てはめと、式の中の `offset(o)` では、データは変わりません。rStats.js は入力を変えません。 | R: lme4; R の誤り: 疑い; 報告: R139 |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -721,6 +722,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1575 | 1.47.0 | 事前重み 0 の行がある gaussian の glmer | (`glmer`、恒等以外のリンクの gaussian 族; 1.48.0): lme4 2.0.6 の基準はどの θ でも Inf になる (重み 0 の行の対数密度) ので、最適化は出発点 (θ 1、または与えた start) をそのまま返し、警告もメッセージも出しません。固定効果はそこでの penalized IRLS のものです。rStats.js は glm と同じくその行を尤度から除くので、当てはめはその行のないデータの当てはめです (行を除いたデータの lme4: θ 0.33697、行があると 1.00000。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。 | R: lme4 |
 | D1578 | 1.47.0 | se.fit と式の re.form による lmer の予測 | (`seFit: true` と <code>reForm: "~(1 &#124; S)"</code> の `lmerPredict`; 1.48.0): lme4 2.0.6 は止まります ("number of rows of matrices must match"、fuzz1351-mixed-w148)。rStats.js は予測とその標準誤差を返します。 | R: lme4 |
 | D1579 | 1.47.0 | 0 から遠い共変量での lmerTest の ls_means | (x が 1e8 + x の y ~ A + x + (1 \| S) の `lsMeans`; 1.48.0): lmerTest 3.2.1 はすべての平均・標準誤差・検定を NA にします (x のその位置で推定可能性の判定が失敗する: fuzz1351-mixed-w148 の軸 offset)。x の平均での平均は推定可能です。rStats.js はそれを返します (emmeans の平均で、x の位置によりません)。 | R: emmeans, lmerTest |
+| D1752 | 1.52.1 | オフセットと、数百万の大きさの共変量をもつポアソンの `glmer` | x が 3.3e6 から 1.2e7 の 24 行の例で、lme4 は "PIRLS step-halvings failed to reduce deviance" で止まります。x から 7e6 を引いて 1e6 で割ると、対数尤度は -47.84395 です。rStats.js は元の単位のまま -47.84385 で、式どおりに書いた Laplace 近似の最大と一致します。x が 100120 前後の例でも止まります ("Downdated VtV is not positive definite")。 | R: lme4 |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -778,6 +780,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1520 | 1.47.0 | 倍精度の範囲の端での rvars つきの vcalc | (`vcalc`; 1.47.0): metafor のクラスタごとの行列の正定値性の確認は尺度に依存します。diag(1.81e−301, 1.81e−301) に "The var-cov matrix appears to be not positive definite in cluster k." と警告し、共分散が無限大の行列 (1e299 付近で積が溢れた rvars) では止まります ("infinite or missing values in 'x'")。rStats.js は相関の尺度で確かめ (前者に警告なし)、後者は警告とともに返します。experiments/w147/w3/c21-vcalc.mts。 | R: metafor |
 | D1689 | 1.49.2 | 尤度に最大のない空間の構造 | (SPEXP・SPGAU・SPLIN・SPRAT・SPSPH の `rmaMv`、1.49.2): 推定値に座標に沿った傾向があると、分散と範囲を大きくするほど尤度が上がり続けます。metafor は収束しないか、途中のどこかで止まります。rStats.js はとても大きな範囲 (最大の距離の 1e7 倍以上、SPGAU と SPRAT は 3000 倍以上、SPLIN は最大の距離) での当てはめを、極限から 1e-6 ほどの所で警告つきで返します。最小の距離より小さい範囲 (SPLIN・SPSPH) と、分散 0 のときの範囲は 0 とします。`profileRmaMv` のプロファイルと `confintRmaMv` の限界は、ほかの成分について最大化したものです。metafor の点はそれより低いことがあります (−18.2749 のところ −18.3196)。存在しない限界は Infinity です。HCS と組み合わせた SPLIN で、最大に 0.06 届かないデータが 1 組見つかっています。 | R: metafor |
 | D1731 | 1.52.1 | 内側の因子が 1 水準だけの `rma.mv` の印字 | (`rmaMv`、struct "UN"): metafor 5.2.1 は rho を 0 に固定して当てはめますが、印字の途中で止まります ("replacement has length zero")。rStats.js は印字できます。 | R: metafor; R の誤り: 疑い; 報告: R132 |
+| D1751 | 1.52.1 | metafor の Fisher scoring が収束しない場合の `metagen` と `trimfill` | 効果が 0.35 から 1.1 の 6 研究の例で、meta の `metagen` は "Fisher scoring algorithm did not converge" で止まります。`control = list(stepadj = 0.5)` を付けると tau2 は 0.048006 で、式どおりに書いた REML 尤度の最大、rStats.js の値と一致します。`trimfill` は、収束した当てはめ (DerSimonian-Laird 法のものも含む) の後でも同じメッセージで止まることがあり、`metagen` に渡した control では避けられません。 | R: meta, metafor; R の誤り: 疑い; 報告: R140 |
 
 <a id="r-fails-estimated-marginal-means"></a>
 
@@ -1223,6 +1226,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1741 | 1.52.1 | 小さな単位の共変量をもつ `multinom` | x が 1e-4 前後のとき、nnet の `multinom` は逸脱度 77.949 で止まり、傾きは -103 と 63、標準誤差は 3.7e-5 と 4.0e-5 です。x を 1e-4 で割ると 77.002 に着き、元の単位での傾きは -17563 と -2159、標準誤差は 24722 と 26880 です。rStats.js はどちらの単位でもこの値です。 | R: nnet; 報告: R137 |
 | D1748 | 1.52.1 | 小さな単位の共変量をもつ `clm` | x が 1e-5 や 1e-9 前後の 6〜40 行ほどのデータで、ordinal は推定値を求めますが、"Hessian is numerically singular" と警告し、標準誤差と Wald 型の区間はすべて NaN になります。x を標準偏差で割ると、同じ尤度ですべて求まります。rStats.js は、どちらの単位でも値を返します。 | R: ordinal |
 | D1750 | 1.52.1 | 小さな単位の共変量をもつ `polr` | x が 1e-4 前後でオフセットのある 56 行の例で、MASS の `polr` は逸脱度 125.066、係数 -12344 で止まります (収束の符号は 0 で、メッセージもありません)。x から平均を引いて標準偏差で割ると、逸脱度 124.239、係数 2274 に届きます。これは、元の単位のままの rStats.js の値と同じです。 | R: MASS |
+| D1754 | 1.52.1 | 遠く離れた値のある共変量をもつ `polr` の標準誤差 | ほとんどが 100 未満の x の中に 4250 が 1 つある例で、MASS の `polr` の係数の標準誤差は 0.000946 です。x を 100 で割ると、同じ逸脱度で 0.00189 になります。式どおりに書いた尤度のヘッセ行列からも 0.00189 で、rStats.js はどちらの単位でもこの値です。 | R: MASS |
 
 <a id="r-inaccurate-mixed-models"></a>
 

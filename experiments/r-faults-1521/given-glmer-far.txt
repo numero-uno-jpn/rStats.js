@@ -1,0 +1,11 @@
+
+### glmer 
+ERROR error in evaluating the argument 'x' in selecting a method for function 'print': error in evaluating the argument 'object' in selecting a method for function 'summary': Downdated VtV is not positive definite 
+
+### z = (x1 - 100120) / 10, bobyqa 
+               Estimate   Std. Error
+(Intercept) 0.250540342 0.1822713433
+z           0.218668021 0.0660628515
+
+### logLik 
+[1] -99.0244705

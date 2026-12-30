@@ -6279,5 +6279,65 @@
       "Compare simulateLmer and bootMerLmer again when the next lme4 is on CRAN"
     ],
     "notes": "Sent before this list had it; added 2026-12-30."
+  },
+  {
+    "id": "R139",
+    "title": "glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame",
+    "package": "lme4",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-glmer-offset.R",
+      "experiments/r-faults-1521/given-glmer-offset.txt"
+    ],
+    "entries": [
+      "D1753"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R140",
+    "title": "trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = \"DL\"",
+    "package": "meta",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-meta.R",
+      "experiments/r-faults-1521/given-meta.txt"
+    ],
+    "entries": [
+      "D1751"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

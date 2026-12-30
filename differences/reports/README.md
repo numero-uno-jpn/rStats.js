@@ -48,7 +48,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (38)
+## candidate (40)
 
 worth reporting; nothing drafted or decided yet
 
@@ -92,6 +92,8 @@ worth reporting; nothing drafted or decided yet
 | [R135](R135.md) | forecast |  |  |  | D1744 |
 | [R136](R136.md) | ordinal |  |  |  | D1726 |
 | [R137](R137.md) | nnet |  |  |  | D1741 |
+| [R139](R139.md) | lme4 |  |  |  | D1753 |
+| [R140](R140.md) | meta |  |  |  | D1751 |
 
 ## sent (9)
 

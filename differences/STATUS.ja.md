@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1748 件 (箇条書き 1302、表の行 446)、報告 138 件。
+項目 1752 件 (箇条書き 1306、表の行 446)、報告 140 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 286 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 424 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 161 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-inaccurate` | 287 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 426 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 162 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 735 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1533 | 該当しない |
-| `suspected` | 17 | 疑い |
+| `n/a` | 1535 | 該当しない |
+| `suspected` | 19 | 疑い |
 | `confirmed` | 154 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1748 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1752 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -57,11 +57,11 @@
 | 管理図と一対比較 (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
 | 時系列とメタ分析 (1.20.0) | 93 | 18 | 8 | 18 | 38 | 3 | 1 | 7 |
-| 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
+| 描画用のデータ (1.21.0) | 15 | 1 | 1 |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | 推定周辺平均の続き (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
-| 順序のあるモデル (1.25.0) | 43 | 13 | 10 | 1 | 18 |  | 1 |  |
+| 順序のあるモデル (1.25.0) | 46 | 14 | 11 | 2 | 18 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 33 | 2 | 7 | 4 | 18 |  | 1 | 1 |
 | メタ分析の続き (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
@@ -91,10 +91,10 @@
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 84 | 11 | 25 | 6 | 38 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
-| 回帰 (`regression`) | 161 | 22 | 34 | 4 | 85 | 7 | 1 | 8 |
-| 混合モデル (`mixed-models`) | 108 | 18 | 24 | 11 | 49 |  | 3 | 3 |
+| 回帰 (`regression`) | 162 | 23 | 34 | 4 | 85 | 7 | 1 | 8 |
+| 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 129 | 7 | 31 | 12 | 72 | 1 | 4 | 2 |
-| メタ分析 (`meta-analysis`) | 95 | 17 | 15 | 6 | 46 | 6 | 2 | 3 |
+| メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 56 | 7 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
@@ -113,13 +113,13 @@
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 499 | 75 | 116 | 38 | 241 | 13 | 8 | 8 |
-| `lme4` | 70 | 11 | 13 | 7 | 34 |  | 3 | 2 |
-| `metafor` | 53 | 12 | 11 | 3 | 21 | 6 |  |  |
+| `lme4` | 72 | 11 | 14 | 8 | 34 |  | 3 | 2 |
+| `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 49 | 8 | 11 | 3 | 21 |  | 4 | 2 |
-| `MASS` | 42 | 6 | 12 | 3 | 17 | 2 | 1 | 1 |
+| `MASS` | 43 | 7 | 12 | 3 | 17 | 2 | 1 | 1 |
 | `forecast` | 32 | 5 | 1 | 10 | 11 | 3 |  | 2 |
 | `survival` | 32 | 3 | 10 | 6 | 10 |  | 2 | 1 |
-| `meta` | 30 | 3 | 6 | 2 | 18 | 1 |  |  |
+| `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
@@ -204,18 +204,18 @@
 | `tail` | 108 | 遠い裾と非常に小さい確率 | 56 | 25 | 6 | 20 |  | 1 |  |
 | `cancellation` | 96 | 引き算や近い値による桁落ち | 41 | 17 | 7 | 21 | 3 |  | 7 |
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 4 | 70 | 2 |  | 4 |
-| `scale` | 193 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 35 | 104 | 3 | 49 |  |  | 2 |
+| `scale` | 195 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 36 | 105 | 3 | 49 |  |  | 2 |
 | `ties` | 81 | 同順位 | 5 | 12 | 9 | 43 | 6 | 3 | 3 |
 | `degenerate` | 277 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 26 | 68 | 21 | 132 | 13 | 1 | 16 |
 | `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 18 | 83 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
-| `convergence` | 275 | 反復と最適化: 止まる所、最大点、初期値 | 68 | 55 | 12 | 109 | 11 | 4 | 16 |
+| `convergence` | 277 | 反復と最適化: 止まる所、最大点、初期値 | 68 | 56 | 13 | 109 | 11 | 4 | 16 |
 | `random` | 158 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 78 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 13 | 10 | 43 | 1 |  | 1 |
-| `interface` | 128 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 6 | 85 | 5 | 9 |  |
-| `output` | 257 | メッセージ、警告、表示、ラベル | 11 | 46 | 17 | 158 | 10 | 5 | 10 |
+| `interface` | 129 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 7 | 85 | 5 | 9 |  |
+| `output` | 259 | メッセージ、警告、表示、ラベル | 11 | 47 | 18 | 158 | 10 | 5 | 10 |
 | `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 27 | 70 | 9 | 6 | 2 |
 | `p-values` | 107 | p 値と検定統計量 | 20 | 15 | 14 | 52 | 6 |  |  |
 | `r-version` | 88 | R やパッケージの版による | 30 | 12 | 20 | 20 | 4 |  | 2 |
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 31 | 20 | 7 | 4 |  |  |  |  |
+| 1.52.1 | 35 | 21 | 9 | 5 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -422,6 +422,8 @@
 | R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | 候補 |  |  | D1726 |
 | R137 | nnet | multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002 | 候補 |  |  | D1741 |
 | [R138](https://github.com/lme4/lme4/issues/1025) | lme4 | simulate(re.form = <partial>) draws the omitted random effects with another term's theta | 修正済み | 2026-11-18 | 2026-12-30 | D1105 |
+| R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | 候補 |  |  | D1753 |
+| R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | 候補 |  |  | D1751 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -553,12 +555,14 @@
 | D1744 | 疑い | forecast | R135 | auto.arima が大きな単位の系列の平均を落とす (autoArima): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) … |
 | D1730 | 疑い | forecast | R131 | 平均が負になる乗法誤差のモデル (ets): このモデルでは、1 期先の平均が正でなければなりません。forecast の ets は、そうでない当てはめを返すことがあります。正の値 22 個 (3.6e-5 から … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
+| D1751 | 疑い | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
 | D1696 | 確定 | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1548 | 確定 | emmeans, ordinal | R080, R081 | clm の emtrends (emtrends; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。 y ~ x * B では 1 行だけで … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 確定 | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
 | D1560 | 確定 | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
 | D1096 | 確定 | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
+| D1753 | 疑い | lme4 | R139 | 止まった glmer が、渡したデータのオフセットを書き換える: lme4 2.0-6 の glmer(..., offset = o) が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 o … |
 | D1736 | 疑い | base-r | R134 | 欠損値のある Error() つきの aov: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は "'qr' and 'y' must have the same number of rows" … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D1357 | 確定 | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
@@ -696,6 +700,8 @@
 - R136 candidate: decide whether to send (ordinal: clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150))
 - R137 candidate: decide whether to send (nnet: multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002)
 - R138 fixed in lme4 (development version): update rStats.js's documents and fixtures if they depend on the old behaviour
+- R139 candidate: decide whether to send (lme4: glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame)
+- R140 candidate: decide whether to send (meta: trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL")
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

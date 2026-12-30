@@ -1496,6 +1496,110 @@
       ]
     },
     {
+      "id": "D1753",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A `glmer` that stops overwrites the offset in the caller's data**: where lme4 2.0-6's `glmer(..., offset = o)` ends with an error of its penalised IRLS, the column `o` of the data frame it was given holds other numbers afterwards (0.18 became 671.13), without a message. Later fits on that data frame use them: a model that converges on a copy made before stops. A fit that succeeds, and `offset(o)` in the formula, leave the data as they were. rStats.js does not change its input.",
+        "ja": "- **止まった `glmer` が、渡したデータのオフセットを書き換える**: lme4 2.0-6 の `glmer(..., offset = o)` が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 `o` が、何の知らせもなく別の数になります (0.18 が 671.13 になった例)。その後の当てはめはこの値を使うので、前もって取った写しでは収束するモデルも止まります。成功した当てはめと、式の中の `offset(o)` では、データは変わりません。rStats.js は入力を変えません。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [
+        "offset"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R139"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-glmer-offset.R",
+        "experiments/r-faults-1521/given-glmer-offset.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:interface",
+        "topic:output"
+      ]
+    },
+    {
+      "id": "D1752",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A Poisson `glmer` with an offset and a covariate in the millions**: on 24 rows with x from 3.3e6 to 1.2e7 lme4 stops (\"PIRLS step-halvings failed to reduce deviance\"). With x less 7e6 and divided by 1e6 it gives the log-likelihood -47.84395; rStats.js gives -47.84385 in the original units, the maximum of the Laplace approximation written out. The same happens with x near 100120 (\"Downdated VtV is not positive definite\").",
+        "ja": "- **オフセットと、数百万の大きさの共変量をもつポアソンの `glmer`**: x が 3.3e6 から 1.2e7 の 24 行の例で、lme4 は \"PIRLS step-halvings failed to reduce deviance\" で止まります。x から 7e6 を引いて 1e6 で割ると、対数尤度は -47.84395 です。rStats.js は元の単位のまま -47.84385 で、式どおりに書いた Laplace 近似の最大と一致します。x が 100120 前後の例でも止まります (\"Downdated VtV is not positive definite\")。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-glmer-polr.R",
+        "experiments/r-faults-1521/given-glmer-polr.txt",
+        "experiments/r-faults-1521/given-glmer-far.R",
+        "experiments/r-faults-1521/given-glmer-far.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D1739",
       "kind": "item",
       "section": {
@@ -1586,6 +1690,54 @@
         "area:regression",
         "pkg:MASS",
         "topic:missing",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1754",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The standard errors of `polr` with a covariate that has a far value**: with one x at 4250 among values mostly below 100, MASS's `polr` gives 0.000946 for the coefficient, and 0.00189 with x divided by 100, at the same deviance. The Hessian of the likelihood written out gives 0.00189, as rStats.js does in both units.",
+        "ja": "- **遠く離れた値のある共変量をもつ `polr` の標準誤差**: ほとんどが 100 未満の x の中に 4250 が 1 つある例で、MASS の `polr` の係数の標準誤差は 0.000946 です。x を 100 で割ると、同じ逸脱度で 0.00189 になります。式どおりに書いた尤度のヘッセ行列からも 0.00189 で、rStats.js はどちらの単位でもこの値です。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-glmer-polr.R",
+        "experiments/r-faults-1521/given-glmer-polr.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
         "topic:scale"
       ]
     },
