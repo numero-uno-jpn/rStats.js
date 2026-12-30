@@ -15670,7 +15670,9 @@
         "verdict": "confirmed",
         "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; the fault is in pbkrtest, so lmerTest and emmeans have it too"
       },
-      "reports": [],
+      "reports": [
+        "R142"
+      ],
       "evidence": [
         "experiments/w148/b3/04-kr-weights-hypothesis.txt",
         "test/lmerWeights148.test.ts"

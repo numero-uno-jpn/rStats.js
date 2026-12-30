@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1752 entries (1306 list items, 446 table rows) and 140 reports.
+1752 entries (1306 list items, 446 table rows) and 142 reports.
 
 ## By class
 
@@ -424,6 +424,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | [R138](https://github.com/lme4/lme4/issues/1025) | lme4 | simulate(re.form = <partial>) draws the omitted random effects with another term's theta | fixed | 2026-11-18 | 2026-12-30 | D1105 |
 | R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | candidate |  |  | D1753 |
 | R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | candidate |  |  | D1751 |
+| R141 | pROC | power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed | sent | 2026-12-30 | 2026-12-30 | D1353 |
+| R142 | pbkrtest | Kenward-Roger degrees of freedom of a weighted lmer fit are wrong | sent | 2026-12-30 | 2026-12-30 | D1570 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -480,7 +482,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1567 | confirmed | lme4 |  | lmer with a prior weight of 0 (lmer; 1.48.0): a row of weight 0 has infinite residual variance and no … |
 | D1568 | confirmed | lme4 |  | simulate of a weighted lmer (simulateLmer; 1.48.0): rStats.js draws the residual of row i with standard … |
 | D1569 | confirmed | lme4 |  | The profile of a weighted lmer (confintLmer, method profile; 1.48.0): lme4 2.0.6's profile intervals of the … |
-| D1570 | confirmed | emmeans, lmerTest |  | Kenward-Roger of a weighted lmer (lmerSummary, lmerAnova and lmerContest with ddf: "Kenward-Roger" … |
+| D1570 | confirmed | emmeans, lmerTest | R142 | Kenward-Roger of a weighted lmer (lmerSummary, lmerAnova and lmerContest with ddf: "Kenward-Roger" … |
 | D1576 | confirmed | lmerTest |  | lmerTest's Type II test of a covariate in an interaction (lmerAnova with type: "II" of y ~ x * A + (1 — S) … |
 | D1580 | suspected | lme4 |  | predict of the random part with se.fit, without newdata (lmerPredict with randomOnly: true and seFit: true of … |
 | D1093 | confirmed | lmerTest |  | lmerTest's contest with a rank-deficient L and a right-hand side not 0 (lmerContest, 1.35.1): lmerTest … |
@@ -576,7 +578,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1068 | confirmed | pROC |  | ci.coords at the best threshold (ciCoords, 1.35.0): with best.policy = "omit" pROC misaligns the replicates … |
 | D0990 | confirmed | PMCMRplus | R063 | dunnettTest and williamsTest with two groups (one comparison): PMCMRplus fails with "subscript out of … |
 | D1628 | confirmed | PMCMRplus, multcomp | R103 | Two-sided p-values of dunnettTest (1.49.2): PMCMRplus gives min(1, 2 P(max T ≥ \|t\|)). rStats.js gives P(max … |
-| D1353 | confirmed | pROC |  | The power of two ROC curves with the bootstrap (powerRocTest, 1.35.1): pROC draws one bootstrap only (its … |
+| D1353 | confirmed | pROC | R141 | The power of two ROC curves with the bootstrap (powerRocTest, 1.35.1): pROC draws one bootstrap only (its … |
 | D0893 | confirmed | base-r | R045 | A row with leverage 1 (a factor level with one observation): its sigma(i) is s in rStats.js. R gives sqrt(d / … |
 | D0898 | confirmed |  | R046 | psmirnov with log.p: rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the … |
 | D0904 | confirmed | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
@@ -702,6 +704,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R138 fixed in lme4 (development version): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R139 candidate: decide whether to send (lme4: glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame)
 - R140 candidate: decide whether to send (meta: trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL")
+- R141 sent 2026-12-30: check for an answer (pROC: power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed)
+- R142 sent 2026-12-30: check for an answer (pbkrtest: Kenward-Roger degrees of freedom of a weighted lmer fit are wrong)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
@@ -720,7 +724,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1567 r-bug (confirmed) without a report: - **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infi
 - D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
 - D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
-- D1570 r-bug (confirmed) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
 - D1576 r-bug (confirmed) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
 - D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (confirmed) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
@@ -767,7 +770,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1595 r-bug (confirmed) without a report: - **`offset()` in `aov` with `Error()`** (`aov`, 1.49.2): rStats.js subtracts th
 - D1067 r-bug (confirmed) without a report: - **roc.test's unpaired Venkatraman test** (`rocTest` with `method: "venkatraman
 - D1068 r-bug (confirmed) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
-- D1353 r-bug (confirmed) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1511 r-bug (confirmed) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi
 - D1709 r-bug (suspected) without a report: - **smooth.spline chooses a false minimum of GCV where the curve goes through ne
 - D1164 r-bug (confirmed) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B

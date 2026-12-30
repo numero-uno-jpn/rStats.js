@@ -95,7 +95,7 @@ worth reporting; nothing drafted or decided yet
 | [R139](R139.md) | lme4 |  |  |  | D1753 |
 | [R140](R140.md) | meta |  |  |  | D1751 |
 
-## sent (9)
+## sent (11)
 
 sent; no answer yet
 
@@ -110,6 +110,8 @@ sent; no answer yet
 | [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models | 2026-12-06 | D0087 |
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D1199 |
+| [R141](R141.md) | pROC |  |  | 2026-12-30 | D1353 |
+| [R142](R142.md) | pbkrtest |  |  | 2026-12-30 | D1570 |
 
 ## acknowledged (1)
 

@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1752 件 (箇条書き 1306、表の行 446)、報告 140 件。
+項目 1752 件 (箇条書き 1306、表の行 446)、報告 142 件。
 
 ## 分類ごと
 
@@ -424,6 +424,8 @@
 | [R138](https://github.com/lme4/lme4/issues/1025) | lme4 | simulate(re.form = <partial>) draws the omitted random effects with another term's theta | 修正済み | 2026-11-18 | 2026-12-30 | D1105 |
 | R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | 候補 |  |  | D1753 |
 | R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | 候補 |  |  | D1751 |
+| R141 | pROC | power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed | 送付済み | 2026-12-30 | 2026-12-30 | D1353 |
+| R142 | pbkrtest | Kenward-Roger degrees of freedom of a weighted lmer fit are wrong | 送付済み | 2026-12-30 | 2026-12-30 | D1570 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -480,7 +482,7 @@
 | D1567 | 確定 | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
 | D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
 | D1569 | 確定 | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
-| D1570 | 確定 | emmeans, lmerTest |  | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
+| D1570 | 確定 | emmeans, lmerTest | R142 | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
 | D1576 | 確定 | lmerTest |  | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
 | D1580 | 疑い | lme4 |  | newdata なしで se.fit つきの変量部分の予測 (行の欠けた当てはめの randomOnly: true と seFit: true の lmerPredict; 1.48.0): lme4 2.0.6 の … |
 | D1093 | 確定 | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
@@ -576,7 +578,7 @@
 | D1068 | 確定 | pROC |  | 最良の閾値での ci.coords (ciCoords、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be … |
 | D0990 | 確定 | PMCMRplus | R063 | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
 | D1628 | 確定 | PMCMRplus, multcomp | R103 | dunnettTest の両側の p 値 (1.49.2): PMCMRplus は min(1, 2 P(max T ≥ \|t\|)) を返します。rStats.js は multcomp の Dunnett … |
-| D1353 | 確定 | pROC |  | ブートストラップを使った 2 つの ROC 曲線の検出力 (powerRocTest, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var … |
+| D1353 | 確定 | pROC | R141 | ブートストラップを使った 2 つの ROC 曲線の検出力 (powerRocTest, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var … |
 | D0893 | 確定 | base-r | R045 | てこ比が 1 の行 (観測が 1 つの因子の水準): その sigma(i) は rStats.js では s です。R は残差 0 を削除の公式に入れた sqrt(d / (d - 1)) s … |
 | D0898 | 確定 |  | R046 | psmirnov の log.p: rStats.js は正確な確率の対数を返します (0 のところは -Inf)。R は確率が 0 になる q > 0 が 1 つでもあると、 「computation of … |
 | D0904 | 確定 | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
@@ -702,6 +704,8 @@
 - R138 fixed in lme4 (development version): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R139 candidate: decide whether to send (lme4: glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame)
 - R140 candidate: decide whether to send (meta: trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL")
+- R141 sent 2026-12-30: check for an answer (pROC: power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed)
+- R142 sent 2026-12-30: check for an answer (pbkrtest: Kenward-Roger degrees of freedom of a weighted lmer fit are wrong)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
@@ -720,7 +724,6 @@
 - D1567 r-bug (confirmed) without a report: - **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infi
 - D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
 - D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
-- D1570 r-bug (confirmed) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
 - D1576 r-bug (confirmed) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
 - D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (confirmed) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
@@ -767,7 +770,6 @@
 - D1595 r-bug (confirmed) without a report: - **`offset()` in `aov` with `Error()`** (`aov`, 1.49.2): rStats.js subtracts th
 - D1067 r-bug (confirmed) without a report: - **roc.test's unpaired Venkatraman test** (`rocTest` with `method: "venkatraman
 - D1068 r-bug (confirmed) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
-- D1353 r-bug (confirmed) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1511 r-bug (confirmed) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi
 - D1709 r-bug (suspected) without a report: - **smooth.spline chooses a false minimum of GCV where the curve goes through ne
 - D1164 r-bug (confirmed) without a report: - **L-BFGS-B refusing its control** (`optim`, `structTS`; 1.35.1): where R's L-B

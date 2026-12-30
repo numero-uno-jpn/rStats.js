@@ -254,3 +254,12 @@
 | D1705 | バグ | confirmed; the help page says only that many innovations may be missing, so it may be judged as intended |
 | D1708 | 修正済み | corrected in WeightIt 2.2.0 |
 | D1709 | 未確定 | a numerical weakness, minor; on hold (judged from our output, the source not read yet) |
+
+## 報告済みになったもの (2026-12-30、Issue #193・#229 への返信)
+
+公開の issue はソースの引用を含むので開かない。返事と修正された版は、R-bug-report が知らせる。
+
+| 項目 | 報告 | 報告先 | 状態 |
+|---|---|---|---|
+| D1353 | R141 | pROC の GitHub の #265 | 未解決。開発版でも再現 |
+| D1570 | R142 | pbkrtest の GitHub の #22 | 未解決。開発版でも再現 |

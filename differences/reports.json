@@ -6339,5 +6339,59 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R141",
+    "title": "power.roc.test of two curves with method = \"bootstrap\": the power is off and depends on the seed",
+    "package": "pROC",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1353"
+    ],
+    "summary": "",
+    "response": "Reported by R-bug-report on 2026-12-30 as pROC's GitHub issue #265; open. Reproduced in the development version as well.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Do not open the public issue: it quotes the package's source and a correction. R-bug-report passes on the answers and the version with the correction (claude-code-work #193)."
+  },
+  {
+    "id": "R142",
+    "title": "Kenward-Roger degrees of freedom of a weighted lmer fit are wrong",
+    "package": "pbkrtest",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "sent",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": "2026-12-30",
+      "lastChecked": "2026-12-30",
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1570"
+    ],
+    "summary": "",
+    "response": "Reported by R-bug-report on 2026-12-30 as pbkrtest's GitHub issue #22; open. Reproduced in the development version as well.",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Do not open the public issue: it quotes the package's source and a correction. R-bug-report passes on the answers and the version with the correction (claude-code-work #229)."
   }
 ]
