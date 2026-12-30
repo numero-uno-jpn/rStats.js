@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (163)
-- [Where R fails and rStats.js returns a value](#r-fails) (427)
+- [Where R fails and rStats.js returns a value](#r-fails) (428)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (289)
 - [Deliberate differences](#design-choice) (735)
 - [Behaviour matched to R](#matched) (68)
@@ -759,6 +759,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1527 | 1.47.0 | timeROC's Cox and Aalen censoring weights with an extreme or constant marker | (`timeROC`, `seSpPPVNPV` with `weighting: "cox"` or `"aalen"`; 1.47.0): R's censoring models fail there: with markers near 1e−300 coxph warns "Loglik converged before variable 1; coefficient may be infinite" and with markers near 1e294 the fit stops ("missing value where TRUE/FALSE needed"), where the same markers times 2^k give, without the warning, rStats.js's AUC and survival to all printed digits; with a constant marker (1e8, every value tied) or an offset marker with an outlier the Aalen weights are 1, so that R's survival is the raw proportion alive (0.4915 = 29/59 where the Aalen-weighted survival is 0.6056 and the Kaplan-Meier one 0.6236); with a constant marker the Cox weights often stop ("invalid formula "NULL": not a call"). rStats.js fits the censoring models on the marker as it is (unit-free). experiments/w147/w3/29-timeroc-units.R. | R: survival, timeROC |
 | D1695 | 1.49.2 | Curves of a Cox model whose baseline hazard leaves the range of the doubles | (`survfit`, `survfitCoxph`, 1.49.2): with one row far from the others, or a covariate near 2e4 in an interaction, R gives curves of 1 or 0 and standard errors NaN; rStats.js forms the products on the log scale (0.9419, 0.8841, ... in an example). | R: base R |
 | D1735 | 1.52.1 | The curves of a stratified Cox fit without events | (`survfit` of a `coxph` fit): survival 3.8-12 stops with "subscript out of bounds"; the curves of rStats.js stay at 1. | R: survival; error of R: suspected; reports: R133 |
+| D1759 | 1.52.1 | A weighted `coxph` with one far value of the covariate | with x1 between 35 and 38 and one value of 3680 on 30 rows, survival stops ("infinite argument in coxph.wtest"). With x1 near 1e12 and one value of 1e16, the only row of its group, both coefficients are NA. rStats.js gives the maximum of the partial likelihood written out in both (log-likelihoods -92.12855 and -78.45019), in the second with the warning that a coefficient may be infinite. | R: survival |
 
 <a id="r-fails-meta-analysis"></a>
 

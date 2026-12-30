@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (163)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (427)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (428)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (289)
 - [意図的な違い](#design-choice) (735)
 - [R に合わせた挙動](#matched) (68)
@@ -760,6 +760,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1527 | 1.47.0 | 極端または一定のマーカーでの timeROC の Cox と Aalen の打ち切りの重み | (`timeROC`・`seSpPPVNPV` の `weighting: "cox"` または `"aalen"`; 1.47.0): そこでは R の打ち切りのモデルが失敗します。1e−300 付近のマーカーでは coxph が "Loglik converged before variable 1; coefficient may be infinite" と警告し、1e294 付近では当てはめが止まります ("missing value where TRUE/FALSE needed")。同じマーカーを 2^k 倍すると警告なしに rStats.js の AUC と生存率に全桁で一致します。一定のマーカー (1e8 ですべて同順位) や外れ値のあるずれたマーカーでは Aalen の重みが 1 になり、R の生存率は生存している人の素の割合になります (Aalen の重みつきの生存率 0.6056、Kaplan-Meier の 0.6236 に対し 0.4915 = 29/59)。一定のマーカーでは Cox の重みはしばしば止まります ("invalid formula "NULL": not a call")。rStats.js は打ち切りのモデルをマーカーのまま当てはめます (単位に依存しない)。experiments/w147/w3/29-timeroc-units.R。 | R: survival, timeROC |
 | D1695 | 1.49.2 | 基準ハザードが倍精度の範囲を出る Cox モデルの曲線 | (`survfit`・`survfitCoxph`、1.49.2): 1 行だけ離れているときや、交互作用に 2e4 付近の共変量があるとき、R は 1 か 0 の曲線と NaN の標準誤差を返します。rStats.js は積を対数の尺度で作ります (ある例で 0.9419、0.8841、…)。 | R: R 本体 |
 | D1735 | 1.52.1 | イベントのない層別 Cox モデルの曲線 | (`coxph` の当てはめの `survfit`): survival 3.8-12 は "subscript out of bounds" で止まります。rStats.js の曲線は 1 のままです。 | R: survival; R の誤り: 疑い; 報告: R133 |
+| D1759 | 1.52.1 | 遠く離れた値が 1 つある共変量の、重み付きの `coxph` | 30 行で x1 が 35〜38 の中に 3680 が 1 つあると、survival は "infinite argument in coxph.wtest" で止まります。x1 が 1e12 前後で、群に 1 行だけの行が 1e16 の例では、係数が両方とも NA になります。rStats.js はどちらも、式どおりに書いた部分尤度の最大 (対数尤度 -92.12855 と -78.45019) を返します。2 つ目では、係数が無限大かもしれないと警告します。 | R: survival |
 
 <a id="r-fails-meta-analysis"></a>
 

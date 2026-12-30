@@ -157,6 +157,57 @@
       ]
     },
     {
+      "id": "D1759",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **A weighted `coxph` with one far value of the covariate**: with x1 between 35 and 38 and one value of 3680 on 30 rows, survival stops (\"infinite argument in coxph.wtest\"). With x1 near 1e12 and one value of 1e16, the only row of its group, both coefficients are NA. rStats.js gives the maximum of the partial likelihood written out in both (log-likelihoods -92.12855 and -78.45019), in the second with the warning that a coefficient may be infinite.",
+        "ja": "- **遠く離れた値が 1 つある共変量の、重み付きの `coxph`**: 30 行で x1 が 35〜38 の中に 3680 が 1 つあると、survival は \"infinite argument in coxph.wtest\" で止まります。x1 が 1e12 前後で、群に 1 行だけの行が 1e16 の例では、係数が両方とも NA になります。rStats.js はどちらも、式どおりに書いた部分尤度の最大 (対数尤度 -92.12855 と -78.45019) を返します。2 つ目では、係数が無限大かもしれないと警告します。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-cox-outlier.R",
+        "experiments/r-faults-1521/given-cox-outlier.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:interface",
+        "topic:large",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1641",
       "kind": "item",
       "section": {
