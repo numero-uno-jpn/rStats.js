@@ -5,6 +5,7 @@
 // square 1, and X in an orthogonal basis. It is the same for every origin and unit of the covariates, so that what is
 // found does not depend on them.
 
+import { norm2 } from "../internal/summary.js";
 import { columnBasis, onBases, solveUpper, thetaOnBases, type ColumnBasis } from "./mixedBasis.js";
 import { criterionParts, type PartsAt } from "./mixedCondensed.js";
 import { LMER_SETTINGS, minimiseWithRestarts, type MinimiserProblem } from "./mixedMinimiser.js";
@@ -128,7 +129,7 @@ export function growthOfCriterion(s: MixedModelStructure, reml: boolean, parts: 
   const orthogonal: number[][] = [];
   /** What `v` has outside the columns so far, relative to its norm; kept as another where `keep` */
   const outside = (given: readonly number[], keep: boolean): number => {
-    const norm = Math.hypot(...given);
+    const norm = norm2(given);
     if (norm === 0) return 0;
     const v = given.map((c) => c / norm);
     for (let pass = 0; pass < 2; pass++) {
@@ -137,7 +138,7 @@ export function growthOfCriterion(s: MixedModelStructure, reml: boolean, parts: 
         if (c !== 0) q.forEach((w, i) => (v[i]! -= c * w));
       }
     }
-    const left = Math.hypot(...v);
+    const left = norm2(v);
     if (keep && left > IN_SPAN) orthogonal.push(v.map((c) => c / left));
     return left;
   };

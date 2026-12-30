@@ -59,7 +59,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naOptions } from "../internal/missing.js";
-import { ldexp, ldexpAll } from "../internal/summary.js";
+import { ldexp, ldexpAll, norm2 } from "../internal/summary.js";
 import { qr, qrCoef, qrQy } from "../linalg/qr.js";
 import { profiledDeviance } from "./mixedDeviance.js";
 import type { DataFrame } from "./modelFrame.js";
@@ -631,7 +631,7 @@ function minimisationColumns(x: readonly (readonly number[])[], p: number): numb
   if (p < 2) return x0;
   const q = qr(x0);
   const collinear = q.pivot.slice(0, p).some((col, k) => {
-    const norm = Math.hypot(...x.map((row) => row[col]!));
+    const norm = norm2(x.map((row) => row[col]!));
     return Math.abs(q.qr[k]![k]!) < 1e-2 * norm;
   });
   return collinear ? qrQy(q, x.map((_, i) => Array.from({ length: p }, (_, j) => (i === j ? 1 : 0)))) : x0;

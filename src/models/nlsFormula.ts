@@ -1,6 +1,6 @@
 // Nonlinear model formula parser, expression evaluator, and symbolic derivatives.
 // Independently derived from elementary calculus and the model equations in oracle/nls-behaviour.md.
-import { NAME } from "./formulaExpr.js";
+import { EXPR_DEPTH, NAME, TreeDepth } from "./formulaExpr.js";
 
 export type NlsExpr =
   | { type: "number"; value: number }
@@ -66,8 +66,10 @@ class ExpressionParser {
     if (this.peek().kind !== "end") throw new SyntaxError("invalid nonlinear expression: trailing input");
     return value;
   }
+  private readonly depth = new TreeDepth(EXPR_DEPTH, (text) => new SyntaxError("invalid nonlinear expression: " + text));
   private primary(): NlsExpr {
     const token = this.take();
+    this.depth.leaf();
     if (token.kind === "number") {
       const value = Number(token.text);
       if (!Number.isFinite(value)) throw new SyntaxError("non-finite numeric literal");
@@ -77,8 +79,10 @@ class ExpressionParser {
       if (!this.accept("(")) return { type: "variable", name: token.text };
       const args: NlsExpr[] = [];
       if (!this.accept(")")) {
-        do { args.push(this.expression(0)); } while (this.accept(","));
+        let highest = 0;
+        do { args.push(this.expression(0)); highest = Math.max(highest, this.depth.height); } while (this.accept(","));
         if (!this.accept(")")) throw new SyntaxError("invalid nonlinear expression: missing ')'");
+        this.depth.over(highest);
       }
       const expected = FUNCTIONS[token.text] ?? SELF_START[token.text]?.args;
       if (expected === undefined) throw new SyntaxError("unsupported nonlinear function: " + token.text);
@@ -91,12 +95,15 @@ class ExpressionParser {
       return value;
     }
     if (token.text === "+" || token.text === "-") {
-      return { type: "unary", op: token.text, value: this.expression(4) };
+      const value = this.expression(4);
+      this.depth.over(this.depth.height);
+      return { type: "unary", op: token.text, value };
     }
     throw new SyntaxError("invalid nonlinear expression: expected a value");
   }
   private expression(minBinding: number): NlsExpr {
-    let left = this.primary();
+    this.depth.enter();
+    let left = this.primary(), height = this.depth.height;
     for (;;) {
       const op = this.peek().text;
       const binding = op === "+" || op === "-" ? 1 : op === "*" || op === "/" ? 2 : op === "^" ? 5 : -1;
@@ -104,7 +111,10 @@ class ExpressionParser {
       this.take();
       const right = this.expression(op === "^" ? binding - 1 : binding);
       left = { type: "binary", op: op as "+" | "-" | "*" | "/" | "^", left, right };
+      height = this.depth.link(height);
     }
+    this.depth.leave();
+    this.depth.height = height;
     return left;
   }
 }

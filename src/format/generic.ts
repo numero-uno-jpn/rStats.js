@@ -123,7 +123,7 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
       if (numeric.length === 0 || (names === undefined && numeric.length < (related ? 2 : 3)) || (n === 1 && !keys.includes("lower"))) continue;
       for (const k of keys0) done.add(k);
       if ((g.depth > 0 && !showAll) || !room(n) || (g.brief && names === undefined && !showAll)) {
-        hidden.push(...keys);
+        for (const k of keys) hidden.push(k);
         continue;
       }
       if (n === nExp && keys.includes("lower") && keys.includes("upper")) {
@@ -211,8 +211,9 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
           ctx.seen.delete(v);
           if (sub.length > 0) {
             const first = sub[0]!;
-            if (first.type === "fields" && first.title === undefined) tables.push({ ...first, title: name(k) }, ...sub.slice(1));
-            else tables.push({ type: "fields", title: name(k), rows: [] }, ...sub);
+            if (first.type === "fields" && first.title === undefined) tables.push({ ...first, title: name(k) });
+            else tables.push({ type: "fields", title: name(k), rows: [] }, first);
+            for (const b of sub.slice(1)) tables.push(b);
           }
         } else hidden.push(k);
         continue;
@@ -228,7 +229,9 @@ export function generic(x: Obj, used: ReadonlySet<string>, ctx: Ctx, g: GenericO
   const rest = suffixTables(fields, x, ctx, blocks);
   if (rest.length > 0) blocks.unshift({ type: "fields", rows: rest });
   if (naLine !== undefined) blocks.push(naLine);
-  blocks.push(...tables, ...lists);
+  // (one at a time: an object can hold more tables than a call takes arguments)
+  for (const b of tables) blocks.push(b);
+  for (const b of lists) blocks.push(b);
   // (a hint for the programmer, in English: not translated, left out of format's text; print writes it after)
   if (hidden.length > 0 && g.depth === 0) blocks.push({ type: "note", developer: true, text: `Not shown: ${hidden.join(", ")} (format(x, { full: true }) shows them)` });
   return blocks;

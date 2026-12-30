@@ -29,11 +29,14 @@ const statusFile = `${outDir}/status.tsv`;
 const done = new Set(existsSync(statusFile) ? readFileSync(statusFile, "utf8").split("\n").map((l) => l.split("\t")[0]) : []);
 const queue = tests.filter((t) => !done.has(t));
 
+// (the property large: a stack of 200 kB holds about 24,000 arguments, the default one 124,000)
+const small = process.env.CONTRACT_ONLY === "large" ? ["--pool=forks", "--execArgv=--stack-size=200"] : [];
+
 function runOne(test) {
   return new Promise((done) => {
     const out = `${outDir}/${basename(test, ".test.ts")}.jsonl`;
     const start = Date.now();
-    const child = spawn(process.execPath, [`${root}node_modules/vitest/vitest.mjs`, "run", test], {
+    const child = spawn(process.execPath, [`${root}node_modules/vitest/vitest.mjs`, "run", test, ...small], {
       cwd: root,
       env: { ...process.env, FUZZ_CONTRACT: out, FUZZ_CONTRACT_N: n },
       detached: true,

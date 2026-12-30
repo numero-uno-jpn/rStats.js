@@ -753,7 +753,7 @@ function conditionalCI(
   const { value: A, error: errorA } = averages;
   const a2 = (alternative === "two.sided" ? (1 - confLevel) / 2 : 1 - confLevel) + TAIL_TOL;
   // the values of A without their repetitions: the first and the last of each run, and its error
-  const runs: { first: number; last: number; error: number }[] = [];
+  let runs: { first: number; last: number; error: number }[] = [];
   (ctx.errors === undefined ? A : tieRounded(averages)).forEach((v, k, all) => {
     const run = runs[runs.length - 1];
     if (k > 0 && v === all[k - 1] && run !== undefined) { run.last = A[k]!; run.error = Math.max(run.error, errorA[k]!); } else runs.push({ first: A[k]!, last: A[k]!, error: errorA[k]! });
@@ -765,8 +765,7 @@ function conditionalCI(
   }
   // The shifts that are tested are finite: the averages with an infinite observation are none (their ends are infinite
   // where the shifts outside the finite ones are not rejected)
-  const finite = runs.filter((r) => Number.isFinite(r.first));
-  runs.splice(0, runs.length, ...finite);
+  runs = runs.filter((r) => Number.isFinite(r.first));
   const R = runs.length, last = Math.max(0, 2 * R - 1);
   // a step outside all averages: 1, or more where 1 is lost in their rounding
   const beyond = (v: number): number => (Number.isFinite(v) ? Math.max(1, Math.abs(v) * 1e-6) : 1);

@@ -33,6 +33,7 @@
 //   has no dataUsage after the base call. data-usage-none: a base call of a case whose R function reaches such a
 //   function (the fuzz coverage, briefs/check-1.35.1/coverage.json, and the contracts' fuzz references) in which no
 //   result got counts.
+// - large (1.52.1): only with CONTRACT_ONLY=large, see the function of that name
 // A finding is one JSON line in the file named by FUZZ_CONTRACT; the case being run is written to <file>.progress
 // before each call (a call that never returns leaves its case there). Nothing is asserted. Summaries:
 // node scripts/contract-summary.mjs <file>.
@@ -320,6 +321,46 @@ function optionNaN(c: Case, baseValue: unknown, call: (o: Record<string, unknown
   }
 }
 
+/** The rows of the property large, and the number of arguments at which a call must overflow for it to mean anything */
+const LARGE_ROWS = Number(process.env.CONTRACT_ROWS ?? 30_000);
+let overflows: boolean | undefined;
+
+/**
+ * The property large (1.52.1, issue #55 of claude-code-work): the case with its rows repeated up to LARGE_ROWS, once as
+ * they are and once with every value of a measured column different, fails on the call stack: a column spread into
+ * arguments, or a recursion as deep as the data. Run in a process with a small stack (CONTRACT_ONLY=large in
+ * scripts/contract-run.mjs), so that functions of quadratic time are reached too: fewer rows are timed
+ * first, and a case that would take more than 12 s is reported as large-skipped. CONTRACT_ONLY=large runs it alone.
+ */
+function large(c: Case, call: (k: Case, tag: string) => Outcome, report: (p: string, d: unknown) => void): void {
+  if (overflows === undefined) {
+    try { Math.max(...new Array<number>(LARGE_ROWS).fill(1)); overflows = false; } catch { overflows = true; }
+    if (!overflows) throw new Error(`the stack holds ${LARGE_ROWS} arguments: the property large would find nothing`);
+  }
+  for (const distinct of [false, true]) {
+    const grown = (rows: number): Case | undefined => perturb(c, (arr) => {
+      const measured = distinct && arr.every((v) => v === null || numeric(v)) && arr.some((v) => Number.isFinite(Number(v)) && !Number.isInteger(Number(v)));
+      return Array.from({ length: rows }, (_, i) => {
+        const v = arr[i % arr.length], x = Number(v), k = Math.floor(i / arr.length);
+        if (!measured || k === 0 || v === null || v === "" || !Number.isFinite(x)) return v;
+        const moved = x + (x === 0 ? 1 : x) * k * 1e-7;
+        return typeof v === "number" ? moved : String(moved);
+      });
+    });
+    const tag = distinct ? "distinct" : "repeated", least = grown(LARGE_ROWS / 40), small = grown(LARGE_ROWS / 10), full = grown(LARGE_ROWS);
+    if (least === undefined || small === undefined || full === undefined) return report("large-none", {});
+    // (the time grows as a power of the rows, taken from a fortieth and a tenth of them)
+    const t0 = Math.max(1, call(least, `large ${tag} ${LARGE_ROWS / 40}`).ms);
+    if (t0 > 1000) { report("large-skipped", { tag, ms: Math.round(t0) }); continue; }
+    const t1 = call(small, `large ${tag} ${LARGE_ROWS / 10}`).ms, expected = t1 * Math.max(10, (t1 / t0) ** (Math.log(10) / Math.log(4)));
+    if (expected > 12_000) { report("large-skipped", { tag, ms: Math.round(t1), expected: Math.round(expected) }); continue; }
+    const o = call(full, `large ${tag} ${LARGE_ROWS}`);
+    if (isEngine(o)) report("large", { tag, error: o.ok ? undefined : o.error });
+    else if (!o.ok) report("large-error", { tag, error: o.error });
+    else report("large-ok", { tag, ms: Math.round(o.ms) });
+  }
+}
+
 export function contractAudit(
   experiment: string,
   cases: Case[],
@@ -407,6 +448,12 @@ function audit(
         audited[fn] = (audited[fn] ?? 0) + 1;
         if (base.ok) optionNaN(c, base.value, (o, tag) => { writeFileSync(`${out}.progress`, `${where} ${tag}\n`); f.before?.(c); return run(f.call, c.input, o); }, f.opts(c.opts), report);
         reportUsage();
+        continue;
+      }
+      if (process.env.CONTRACT_ONLY === "large") {
+        decoded = undefined;
+        audited[fn] = (audited[fn] ?? 0) + 1;
+        if (base.ok) large(c, (k, tag) => go(k, tag), report);
         continue;
       }
       if (process.env.CONTRACT_ONLY === "option-null") {

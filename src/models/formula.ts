@@ -18,7 +18,7 @@
 // choice G1 in oracle/glmer-behaviour.md; R evaluates any expression there).
 
 import { formatR } from "../htest/core/simulate.js";
-import { checkFunctions, deparseExpr, exprVariables, NAME as EXPR_NAME, parseExpr, type Expr } from "./formulaExpr.js";
+import { checkFunctions, deparseExpr, exprVariables, NAME as EXPR_NAME, parseExpr, TreeDepth, type Expr } from "./formulaExpr.js";
 
 /** A node of a parsed formula. */
 export type FormulaNode =
@@ -155,6 +155,22 @@ function tokenize(s: string, allowBars: boolean, allowComma = false, allowError 
   return out;
 }
 
+/** Operators in a row, other than the + of a sum, in a formula */
+const FORMULA_DEPTH = 2000;
+/** The terms from which on a sum is read as a balanced tree */
+const LONG_SUM = 200;
+
+/**
+ * The sum of the nodes in their order: ((a + b) + c) + d as R reads it, but a long one as a balanced tree of the same terms,
+ * which gives the same model and the same text, so that a formula of thousands of variables does not overflow the call stack
+ */
+function sumOf(nodes: readonly FormulaNode[]): FormulaNode {
+  const add = (left: FormulaNode, right: FormulaNode): FormulaNode => ({ type: "binary", op: "+", left, right });
+  if (nodes.length <= LONG_SUM) return nodes.reduce(add);
+  const half = (from: number, to: number): FormulaNode => (to - from === 1 ? nodes[from]! : add(half(from, (from + to) >> 1), half((from + to) >> 1, to)));
+  return half(0, nodes.length);
+}
+
 /** Binding powers of the binary operators (higher binds tighter); ^ is right associative; | and || bind loosest */
 const BINARY: Record<string, number> = { "|": 0.5, "||": 0.5, "+": 1, "-": 1, "*": 2, "/": 2, "%in%": 3, ":": 4, "^": 6 };
 const UNARY = 5;
@@ -178,8 +194,10 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
   const next = (): Token => toks[pos++]!;
   const isOp = (t: Token, text: string): boolean => t.kind === "op" && t.text === text;
 
+  const depth = new TreeDepth(FORMULA_DEPTH, invalid);
   function primary(): FormulaNode {
     const t = next();
+    depth.leaf();
     if (t.kind === "call") {
       const e = t.expr as Extract<Expr, { t: "call" }>;
       if (e.fn === "Surv") throw invalid("Surv() belongs on the left-hand side");
@@ -192,6 +210,7 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
         next();
         const arg = expr(0);
         if (!isOp(next(), ")")) throw invalid("missing ')'");
+        depth.over(depth.height);
         return { type: "Error", arg };
       }
       if (t.text === ".") return { type: "dot" };
@@ -202,16 +221,30 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
     if (t.kind === "op" && t.text === "(") {
       const arg = expr(0);
       if (!isOp(next(), ")")) throw invalid("missing ')'");
+      depth.over(depth.height);
       return { type: "paren", arg };
     }
     if (t.kind === "op" && (t.text === "-" || t.text === "+")) {
-      return { type: "unary", op: t.text, arg: expr(UNARY) };
+      const arg = expr(UNARY);
+      depth.over(depth.height);
+      return { type: "unary", op: t.text, arg };
     }
     throw invalid(t.kind === "end" ? "unexpected end of input" : `unexpected '${t.kind === "op" ? t.text : ""}'`);
   }
 
   function expr(minBp: number): FormulaNode {
-    let left = primary();
+    depth.enter();
+    let left = primary(), height = depth.height;
+    // the terms added one after another so far: a long sum is no deep tree (sumOf)
+    let added: FormulaNode[] = [], highest = 0;
+    const settle = (): void => {
+      if (added.length === 0) return;
+      left = sumOf([left, ...added]);
+      depth.height = highest;
+      for (let k = added.length <= LONG_SUM ? added.length : Math.ceil(Math.log2(added.length + 1)); k > 0; k--) { height = depth.link(height); depth.height = 0; }
+      added = [];
+      highest = 0;
+    };
     for (;;) {
       const t = peek();
       if (t.kind !== "op") break;
@@ -220,8 +253,20 @@ export function parseFormula(formula: string, allowError = false, allowBars = fa
       next();
       // ^ is right associative: its right operand may contain another ^
       const right = expr(t.text === "^" ? bp - 1 : bp);
-      left = t.text === "|" || t.text === "||" ? { type: "bar", double: t.text === "||", lhs: left, group: right } : { type: "binary", op: t.text as "+", left, right };
+      if (t.text === "+") {
+        added.push(right);
+        highest = Math.max(highest, depth.height);
+        continue;
+      }
+      const own = depth.height;
+      settle();
+      depth.height = own;
+      height = depth.link(height);
+      left = t.text === "|" || t.text === "||" ? { type: "bar", double: t.text === "||", lhs: left, group: right } : { type: "binary", op: t.text as "-", left, right };
     }
+    settle();
+    depth.leave();
+    depth.height = height;
     return left;
   }
 
@@ -563,7 +608,7 @@ export function expandDot(n: FormulaNode, dot: readonly string[]): FormulaNode {
     case "dot": {
       const vars = dot.map((name): FormulaNode => ({ type: "var", name }));
       if (vars.length === 0) return { type: "num", value: 0, text: "0" };
-      return { type: "paren", arg: vars.reduce((l, r) => ({ type: "binary", op: "+", left: l, right: r })) };
+      return { type: "paren", arg: sumOf(vars) };
     }
     case "binary":
       return { ...n, left: expandDot(n.left, dot), right: expandDot(n.right, dot) };

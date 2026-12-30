@@ -4,14 +4,16 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-30 07:40 時点)
+## ここから再開 (2026-12-30 10:15 時点)
 
 - **目的**: 1.52.1 を、自信を持てるまで煮詰める。急いで公開しない (直すたびに公開を提案しない)。
 - **作業場所**: worktree `.claude/worktrees/w-1.52`、ブランチ `dev/w-1.52`。変更はすべてコミット済みで、**未 push** (`git status -sb` の ahead)。最新の HANDOFF はこのファイル。リポジトリ直下の `HANDOFF.md` は main の古い版。
 - **直したもの**: CHANGELOG の Unreleased。経緯と測定は `experiments/fuzz-data-again/log.ja.md`。最後の 6 つは `cauchit` の最も高い山、`clmm` と `structTS` の探索、`smoothSpline`、`structTS` の尤度の丸め (`30c46ac01`) と `omega` の一般因子 (`012aca55f`)。すべて nucbox へ反映済み。関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
 - **動いているもの**: nucbox の全関数の運転 `~/fuzz/watch1521k` (`fuzz-watch`、2026-12-30 07:39 から、版 `6dbd52f4e`、種は 2200000000 から、`--changed ets,smoothRoc,structTS,omega,factanal,glm,rmaMv`)。`watch1521j` は 5,610,090 件で終了、記録は残してある。
 - **延べ件数の記録** (ユーザーの指示 2026-12-30: 信頼性の指標として残す): `rstats-fuzz` の `records/totals.ja.md` と `records/runs.json`。`ops/totals.sh` が nucbox を読むだけで書き直す。運転を差し替えるときと公開の前に実行してコミットする。2026-12-30 01:48 で延べ 119,214,052 件、R と比べたのは 106,450,711 件。公開の文書 (`docs/reliability.md` の「Random comparison with R」、今は 1.49.2 の 10 万件のまま) に載せるかは、1.52.1 の公開のときにユーザーに聞く。
-- **nucbox に未反映の直し**: なし。
+- **nucbox に未反映の直し**: claude-code-work #55 (大きなデータで `Maximum call stack size exceeded`) の直し。`lmer`・`timeROC`・`fisherTest`・`format`・長い式など。試験は `test/stack1521.test.ts`、調べる道具は `CONTRACT_ONLY=large node scripts/contract-run.mjs <out> ...` (スタックを 200 KB にして 3 万行で呼ぶ)。直す前後で値の違いは 0。`watch1521k` は直す前の版なので、差し替えるかはユーザーに聞く。**1.52.1 を公開したら #55 に番号を知らせる** (rStats-Sheets の頼み)。
+- **了承済みで保留の作業**: ファジングの網の目の見直し (nucbox には触れない)。1: `docs/fixes.md` の過去の誤りを、直る前後の公開版に同じ乱数データを与えて、何割を捕まえられるか測る。2: 運転で一度も通らない処理を調べ、届く設定を足す。
+- **`lmer` の結果の写し**: `structuredClone` や Worker の `postMessage` を通すと、`lmerSummary` と `ranova` がエラーになる (claude-code-work #58 で知らせた)。直すかは未定。
 - **`ets` だけの運転 (`~/fuzz/ets1521a`、版 `012aca55f`) は 100,276 件で終了** (17:58)。R より低い山に止まる例が 3 種類 (AAN・AAdN・MAA) あり、原因は 1 つ: 格子の同じ点が仕上げの枠を使い切っていた。`eb7e0e4ce` で直した (`experiments/ets-profile/log.ja.md` の最後の節)。台帳は `cc55a39`。
 - **`ets` に残る弱点**: 乗法誤差で、中央値の数十倍以上の外れ値がある系列。初期状態の側に山が複数あり、最良より 0.25 以上低いことがある (新しい種 1,977 件で 5 件)。R も同じ種類で止まる。直すなら、初期状態の解き方から。
 - **次の一手**

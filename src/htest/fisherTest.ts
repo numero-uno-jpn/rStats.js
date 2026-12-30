@@ -583,8 +583,8 @@ class LogSum {
 
 /**
  * 1.44.3 (U1): the most work the exact r x c test may do, in units of about 70 ns here: one unit per path carried
- * along an edge, 10 per cell combination enumerated while the network is built (about 0.6-0.9 us each) and 10 per path
- * stored at a node (its memory). The network has no size limit of its own: a 4 x 4 table with n = 200 took 33 s and a
+ * along an edge, 10 per cell combination enumerated while the network is built (about 0.6-0.9 us each), 10 per path
+ * stored at a node and 25 per node (their memory; the nodes since 1.52.1). The network has no size limit of its own: a 4 x 4 table with n = 200 took 33 s and a
  * 5 x 5 table with n = 250 ran out of memory and crashed the process (it cannot be caught). R's FEXACT stops with
  * "FEXACT error 6/7 ... Increase workspace" at a size set by `workspace`; this limit counts steps instead, so it does
  * not depend on the machine. The limit is set by memory, not time (the user's decision, 1.44.3): the memory grows with
@@ -613,6 +613,8 @@ function fisherRxC(t: number[][]): number {
   // Fewer rows means fewer nodes and edges, so orient the table with rows <= columns
   if (rows.length > rows[0]!.length) rows = rows[0]!.map((_, j) => rows.map((r) => r[j]!));
   const nr = rows.length;
+  // (the enumeration of a column's cells is a recursion over the rows: a table of so many rows and columns is out of reach)
+  if (nr > 1000) rxcTooLarge();
   const rowSums = rows.map((r) => r.reduce((a, b) => a + b, 0));
   // Traverse columns in decreasing order (remaining row sums shrink sooner, giving fewer nodes)
   const colSums = rows[0]!.map((_, j) => rows.reduce((a, r) => a + r[j]!, 0)).sort((a, b) => b - a);
@@ -641,21 +643,31 @@ function fisherRxC(t: number[][]): number {
     for (let k = 0; k < nr; k++) key = key * radix + R[k]!;
     return key;
   };
-  const nodeOf = (j: number, R: number[], key = keyOf(R)): NetNode => {
-    const hit = levels[j]!.get(key);
-    if (hit !== undefined) return hit;
+  // The network is built stage by stage, not by a recursion over the columns, which overflowed the call stack from about
+  // 1,000 columns on: first every stage's nodes with their edges, then, from the last stage back, what a node takes from
+  // those after it. A stage's nodes come in the order in which they are first reached either way
+  // (beyond[j]: the sum of log c! over the columns from j on)
+  const beyond = new Array<DD>(ncol + 1).fill([0, 0]);
+  for (let j = ncol - 1; j >= 0; j--) beyond[j] = ddAdd(beyond[j + 1]!, logFact(colSums[j]!));
+  const create = (j: number, R: number[], key: number | string): NetNode => {
+    // (a node takes about 600 bytes, as 20 to 40 units of the rest: a table of many columns is mostly nodes)
+    if ((work += 25) > RXC_WORK_LIMIT) rxcTooLarge();
     let KZ: DD = ddAdd(K, logFact(R.reduce((a, b) => a + b, 0)));
     for (const r of R) KZ = ddSub(KZ, logFact(r));
-    for (let jj = j; jj < ncol; jj++) KZ = ddSub(KZ, logFact(colSums[jj]!));
+    KZ = ddSub(KZ, beyond[j]!);
     const node: NetNode = { R, KZ, max: 0, min: 0, edges: [], pastHi: [], pastLo: [], count: [], index: new Map() };
     levels[j]!.set(key, node);
+    return node;
+  };
+  const expand = (j: number, node: NetNode): void => {
+    const { R } = node;
     if (j === ncol - 1) {
       // The last column is determined by the remaining row sums
       let v: DD = [0, 0];
       for (const r of R) v = ddSub(v, logFact(r));
       node.max = node.min = v[0];
       node.edges.push({ to: node, hi: v[0], lo: v[1], mult: 1 });
-      return node;
+      return;
     }
     // Enumerate the cell combinations xs of column j (0 <= xs[i] <= R[i], summing to colSums[j])
     const groups = new Map<NetNode, Map<number, NetNode["edges"][number]>>(), edges: NetNode["edges"] = [];
@@ -674,7 +686,7 @@ function fisherRxC(t: number[][]): number {
           for (; h > 0 && sorted[h - 1]! > left; h--) sorted[h] = sorted[h - 1]!;
           sorted[h] = left;
         }
-        const key = keyOf(sorted), to = levels[j + 1]!.get(key) ?? nodeOf(j + 1, sorted.slice(), key);
+        const key = keyOf(sorted), to = levels[j + 1]!.get(key) ?? create(j + 1, sorted.slice(), key);
         let same = groups.get(to);
         if (same === undefined) groups.set(to, (same = new Map()));
         const g = same.get(e[0]);
@@ -691,6 +703,8 @@ function fisherRxC(t: number[][]): number {
     };
     rec(0, colSums[j]!, [0, 0]);
     node.edges = edges;
+  };
+  const finish = (j: number, node: NetNode): void => {
     node.max = maxOf(node.edges.map((e) => e.hi + e.to.max));
     node.min = minOf(node.edges.map((e) => e.hi + e.to.min));
     if (j === ncol - 2) {
@@ -716,9 +730,10 @@ function fisherRxC(t: number[][]): number {
       });
       node.dist = { hi, lo, cum, vmax, kv: ddAdd(K, [vmax, 0]) };
     }
-    return node;
   };
-  const root = nodeOf(0, [...rowSums].sort((a, b) => a - b));
+  const start = [...rowSums].sort((a, b) => a - b), root = create(0, start, keyOf(start));
+  for (let j = 0; j < ncol; j++) for (const node of levels[j]!.values()) expand(j, node);
+  for (let j = ncol - 2; j >= 0; j--) for (const node of levels[j]!.values()) finish(j, node);
 
   const p = new LogSum();
   /**
