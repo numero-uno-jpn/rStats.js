@@ -2,13 +2,13 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1763 件 (箇条書き 1317、表の行 446)、報告 146 件。
+項目 1764 件 (箇条書き 1318、表の行 446)、報告 147 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 293 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 294 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 429 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 163 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 736 | rStats.js の設計上の選択 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1545 | 該当しない |
-| `suspected` | 21 | 疑い |
+| `suspected` | 22 | 疑い |
 | `confirmed` | 153 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1763 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1764 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 266 | 11 | 232 | 12 | 11 |  |  |  |
-| 意図的な違い | 360 | 28 | 35 | 26 | 252 | 6 | 2 | 11 |
+| 意図的な違い | 361 | 29 | 35 | 26 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -91,7 +91,7 @@
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 84 | 11 | 25 | 6 | 38 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
-| 回帰 (`regression`) | 168 | 27 | 36 | 4 | 85 | 7 | 1 | 8 |
+| 回帰 (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 132 | 7 | 32 | 14 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
@@ -158,11 +158,11 @@
 | `cmprsk` | 6 | 1 | 1 | 1 | 3 |  |  |  |
 | `expm` | 6 | 1 | 3 |  | 2 |  |  |  |
 | `nnet` | 6 | 1 | 1 |  | 4 |  |  |  |
+| `quantreg` | 6 | 2 |  |  | 1 | 1 |  | 2 |
 | `survivalROC` | 6 |  | 1 | 1 | 4 |  |  |  |
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
 | `Ckmeans.1d.dp` | 5 | 1 | 2 | 1 | 1 |  |  |  |
 | `nortest` | 5 |  | 1 | 1 | 3 |  |  |  |
-| `quantreg` | 5 | 1 |  |  | 1 | 1 |  | 2 |
 | `WeightIt` | 5 |  |  | 1 | 3 |  | 1 |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 |  | 3 |  |  |  |
@@ -205,8 +205,8 @@
 | `cancellation` | 97 | 引き算や近い値による桁落ち | 42 | 17 | 7 | 21 | 3 |  | 7 |
 | `overflow` | 329 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 199 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 4 | 49 |  |  | 2 |
-| `ties` | 82 | 同順位 | 6 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 278 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 26 | 69 | 21 | 132 | 13 | 1 | 16 |
+| `ties` | 83 | 同順位 | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
+| `degenerate` | 279 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 27 | 69 | 21 | 132 | 13 | 1 | 16 |
 | `missing` | 177 | 欠測値 (データの NA・NaN) | 3 | 60 | 17 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
@@ -216,9 +216,9 @@
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 130 | 入出力: 名前、引数、オプション、結果の形 | 1 | 23 | 7 | 85 | 5 | 9 |  |
 | `output` | 264 | メッセージ、警告、表示、ラベル | 13 | 48 | 20 | 158 | 10 | 5 | 10 |
-| `intervals` | 172 | 信頼区間と予測区間 | 19 | 39 | 26 | 71 | 9 | 6 | 2 |
+| `intervals` | 173 | 信頼区間と予測区間 | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p 値と検定統計量 | 21 | 15 | 14 | 52 | 6 |  |  |
-| `r-version` | 89 | R やパッケージの版による | 31 | 12 | 20 | 20 | 4 |  | 2 |
+| `r-version` | 90 | R やパッケージの版による | 32 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 187 | 重み (ケース・度数・抽出) | 15 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 46 | 27 | 12 | 7 |  |  |  |  |
+| 1.52.1 | 47 | 28 | 12 | 7 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -430,6 +430,7 @@
 | R144 | survival | Robust variance of coxph with tt(): the rows split at the event times are taken as independent | 送付済み | 2026-12-30 | 2026-12-30 | D1609 |
 | R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | 候補 |  |  | D1758 |
 | R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | 候補 |  |  | D1761 |
+| R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | 候補 |  |  | D1766 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -482,6 +483,7 @@
 | D1317 | 確定 | TOSTER |  | n1 ≠ n2 の対応のある要約統計量 (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using … |
 | D1648 | 確定 | geepack, sandwich | R120 | ジャックナイフの標準誤差の当てはめの geeAnova (stdErr が "jack"・"j1s"・"fij"、1.49.2): どの行もその当てはめの共分散を使います。geepack の anova(fit) … |
 | D1263 | 確定 | geepack |  | scaleFix が true のときの geeglm (geeglm, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value … |
+| D1766 | 疑い | quantreg | R147 | 経路の出発点が 1 つに決まらない順位の区間 (se: "rank" の rqSummary): 推定値での制約つきの回帰に最適な基底が 2 つあるとき (全体か 1 つの群で、行数 × tau … |
 | D1296 | 確定 |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
 | D1567 | 確定 | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
 | D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
@@ -715,6 +717,7 @@
 - R144 sent 2026-12-30: check for an answer (survival: Robust variance of coxph with tt(): the rows split at the event times are taken as independent)
 - R145 candidate: decide whether to send (survival: survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning)
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
+- R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

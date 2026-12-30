@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (163)
 - [Where R fails and rStats.js returns a value](#r-fails) (429)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (293)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (294)
 - [Deliberate differences](#design-choice) (736)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1235,6 +1235,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1760 | 1.52.1 | `geeglm` with `corstr = "ar1"` that has not converged, without a warning | on 24 ordinary rows (8 clusters of 3, weights 1 to 3, an offset) geepack stops at its 25 iterations with a standard error of 0.7448 and only the code `geese$error` 1 to tell it. The correlation goes back and forth between iterations (0.273, 0.024, 0.249, ...). With `maxit = 1000` it converges to 0.75938, the value of rStats.js, which converges at the default settings. See also D1262. | R: geepack |
 | D1762 | 1.52.1 | The estimates of `polr` beside a far value of the covariate | 296 rows, x1 near 26 and one 225.6. The probability of that row is a difference of two values next to 1 in MASS, which loses its digits; polr then ends away from the maximum, at places that depend on the units (coefficient of x1 -0.1669, log-likelihood shown -452.826; standardized -451.847, where the exact one is -453.032). With 50 digits the gradient is 0 at the estimates of rStats.js (-0.16976, log-likelihood -452.85309). | R: MASS |
 | D1765 | 1.52.1 | The length of the path of `glmnet` with collinear columns | glmnet stops its coordinate descent by the change of the deviance (`thresh`), so with correlated columns (0.92 in an example with a Poisson response) the solution can be short of the optimum: at `thresh = 1e-12` it is 9e-4 of lambda from the optimality conditions, and the path, which ends by the growth of the deviance ratio, has 53 values of lambda. With `thresh = 1e-16` R gives the 67 values that rStats.js gives, whose solutions meet the conditions to 2e-13. | R: glmnet |
+| D1766 | 1.52.1 | Rank intervals where the start of the path is not unique | (`rqSummary` with `se: "rank"`): where the restricted regression at the estimate has two optimal bases (tau times the number of rows is a whole number, in one group or in all; no ties are needed), quantreg takes the one that its simplex reaches from 0. The interval then depends on the origin of y and on the coding: with y ~ x at tau = 0.5, the intervals of the slope for y + 100 and y − 100 differ in 202 of 400 data sets without ties, and the limit of one contrast of a factor is 2.657808, or 3.446851 with the other level as the reference. rStats.js takes the same one whatever the origin of y (3.446851 here). | R: quantreg; error of R: suspected; reports: R147 |
 
 <a id="r-inaccurate-mixed-models"></a>
 

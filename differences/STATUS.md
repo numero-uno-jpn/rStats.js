@@ -2,13 +2,13 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1763 entries (1317 list items, 446 table rows) and 146 reports.
+1764 entries (1318 list items, 446 table rows) and 147 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 293 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 294 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 429 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 163 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 736 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1545 | not a question of a bug in R |
-| `suspected` | 21 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 22 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 153 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 44 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1763 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1764 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 266 | 11 | 232 | 12 | 11 |  |  |  |
-| Deliberate differences | 360 | 28 | 35 | 26 | 252 | 6 | 2 | 11 |
+| Deliberate differences | 361 | 29 | 35 | 26 | 252 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -91,7 +91,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 84 | 11 | 25 | 6 | 38 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
-| Regression (`regression`) | 168 | 27 | 36 | 4 | 85 | 7 | 1 | 8 |
+| Regression (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | Mixed models (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
 | Survival analysis (`survival-analysis`) | 132 | 7 | 32 | 14 | 72 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
@@ -158,11 +158,11 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `cmprsk` | 6 | 1 | 1 | 1 | 3 |  |  |  |
 | `expm` | 6 | 1 | 3 |  | 2 |  |  |  |
 | `nnet` | 6 | 1 | 1 |  | 4 |  |  |  |
+| `quantreg` | 6 | 2 |  |  | 1 | 1 |  | 2 |
 | `survivalROC` | 6 |  | 1 | 1 | 4 |  |  |  |
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
 | `Ckmeans.1d.dp` | 5 | 1 | 2 | 1 | 1 |  |  |  |
 | `nortest` | 5 |  | 1 | 1 | 3 |  |  |  |
-| `quantreg` | 5 | 1 |  |  | 1 | 1 |  | 2 |
 | `WeightIt` | 5 |  |  | 1 | 3 |  | 1 |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 |  | 3 |  |  |  |
@@ -205,8 +205,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `cancellation` | 97 | digits lost by subtraction or near-equal values | 42 | 17 | 7 | 21 | 3 |  | 7 |
 | `overflow` | 329 | overflow and underflow beyond the double range | 52 | 197 | 4 | 70 | 2 |  | 4 |
 | `scale` | 199 | invariance under the units: data scaled by powers of ten or two, a large common value | 38 | 106 | 4 | 49 |  |  | 2 |
-| `ties` | 82 | ties and tied ranks | 6 | 12 | 9 | 43 | 6 | 3 | 3 |
-| `degenerate` | 278 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 26 | 69 | 21 | 132 | 13 | 1 | 16 |
+| `ties` | 83 | ties and tied ranks | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
+| `degenerate` | 279 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 27 | 69 | 21 | 132 | 13 | 1 | 16 |
 | `missing` | 177 | missing values (NA, NaN in data) | 3 | 60 | 17 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
@@ -216,9 +216,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 130 | the interface: names, arguments, options, the shape of results | 1 | 23 | 7 | 85 | 5 | 9 |  |
 | `output` | 264 | messages, warnings, printing and labels | 13 | 48 | 20 | 158 | 10 | 5 | 10 |
-| `intervals` | 172 | confidence and prediction intervals | 19 | 39 | 26 | 71 | 9 | 6 | 2 |
+| `intervals` | 173 | confidence and prediction intervals | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
 | `p-values` | 108 | p-values and test statistics | 21 | 15 | 14 | 52 | 6 |  |  |
-| `r-version` | 89 | depends on the version of R or of the package | 31 | 12 | 20 | 20 | 4 |  | 2 |
+| `r-version` | 90 | depends on the version of R or of the package | 32 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 187 | weights (case, frequency, sampling) | 15 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -278,7 +278,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 46 | 27 | 12 | 7 |  |  |  |  |
+| 1.52.1 | 47 | 28 | 12 | 7 |  |  |  |  |
 
 ## Reports to R and package authors
 
@@ -430,6 +430,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R144 | survival | Robust variance of coxph with tt(): the rows split at the event times are taken as independent | sent | 2026-12-30 | 2026-12-30 | D1609 |
 | R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | candidate |  |  | D1758 |
 | R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | candidate |  |  | D1761 |
+| R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | candidate |  |  | D1766 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -482,6 +483,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1317 | confirmed | TOSTER |  | Paired summary statistics with n1 ≠ n2 (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n … |
 | D1648 | confirmed | geepack, sandwich | R120 | geeAnova of a fit with jackknife standard errors (stdErr "jack", "j1s", "fij", 1.49.2): every row uses the … |
 | D1263 | confirmed | geepack |  | geeglm with scaleFix true (geeglm, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's … |
+| D1766 | suspected | quantreg | R147 | Rank intervals where the start of the path is not unique (rqSummary with se: "rank"): where the restricted … |
 | D1296 | confirmed |  |  | rq's rho with weights (rq, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the … |
 | D1567 | confirmed | lme4 |  | lmer with a prior weight of 0 (lmer; 1.48.0): a row of weight 0 has infinite residual variance and no … |
 | D1568 | confirmed | lme4 |  | simulate of a weighted lmer (simulateLmer; 1.48.0): rStats.js draws the residual of row i with standard … |
@@ -715,6 +717,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R144 sent 2026-12-30: check for an answer (survival: Robust variance of coxph with tt(): the rows split at the event times are taken as independent)
 - R145 candidate: decide whether to send (survival: survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning)
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
+- R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

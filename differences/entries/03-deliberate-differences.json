@@ -14744,6 +14744,65 @@
       ]
     },
     {
+      "id": "D1766",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Rank intervals where the start of the path is not unique** (`rqSummary` with `se: \"rank\"`): where the restricted regression at the estimate has two optimal bases (tau times the number of rows is a whole number, in one group or in all; no ties are needed), quantreg takes the one that its simplex reaches from 0. The interval then depends on the origin of y and on the coding: with y ~ x at tau = 0.5, the intervals of the slope for y + 100 and y − 100 differ in 202 of 400 data sets without ties, and the limit of one contrast of a factor is 2.657808, or 3.446851 with the other level as the reference. rStats.js takes the same one whatever the origin of y (3.446851 here).",
+        "ja": "- **経路の出発点が 1 つに決まらない順位の区間** (`se: \"rank\"` の `rqSummary`): 推定値での制約つきの回帰に最適な基底が 2 つあるとき (全体か 1 つの群で、行数 × tau が整数になるとき。同順位がなくても起きます)、quantreg は単体法が 0 から近づいて着くほうを取ります。そのため、区間が y の原点と因子の符号化で変わります。y ~ x の tau = 0.5 では、同順位のない 400 組のうち 202 組で、y + 100 と y − 100 の傾きの区間が違います。ある因子の対比の端は 2.657808 ですが、もう一方の水準を基準にすると 3.446851 です。rStats.js は、y の原点によらず同じほうを取ります (この例では 3.446851)。"
+      },
+      "functions": [
+        "rqSummary",
+        "rqSummary"
+      ],
+      "rFunctions": [
+        "quantreg::summary.rq"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R147"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/rq-rank-origin.R",
+        "experiments/r-faults-1521/rq-rank-origin.txt",
+        "experiments/r-faults-1521/rq-rank-start.mjs"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:quantreg",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:r-version",
+        "topic:ties"
+      ]
+    },
+    {
       "id": "D1295",
       "kind": "item",
       "section": {

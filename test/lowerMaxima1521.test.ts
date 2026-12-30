@@ -28,3 +28,14 @@ it("rmaMv: a maximum close to a correlation of 1, with a lower one at 1 (AR)", (
   expect(fit.tau2[0]).toBeCloseTo(0.96033, 5);
   expect(fit.rho[0]).toBeCloseTo(0.965827, 5);
 });
+
+it("arima: a higher maximum from the start of method \"ML\" (CSS-ML ended 7.4 below it)", () => {
+  // (the likelihood of the differences written out, experiments/lower-maxima-1521/arima-ml-start.R: -260.377965)
+  const level = [0.17, 0.74, 0.62, 0.45, -0.26, 0.9, 0.42, -1.65, 0.19, 0.12, 0.49, 0.61, -0.13, 1.14, 2.73, 4.42, 4.78, 4.94, 4.26, 3.22, 1.86, 1.2, 1.74, 0.64, 0.17, 1.01, 10000.85, -0.25, 0.37, 0.14];
+  expect(arima(level.map((v) => 1e6 + v), { order: [2, 1, 2] }).loglik).toBeCloseTo(-260.37796, 4);
+  const y = [4.57, 5.7, 1.25, 5.48, 6.27, 5.49, 4.39, 5.65, 6.53, 5.44, 4.11, 5.16, 5.83, 4.31, 1.99, 5.45, 6.25, 6.26, 4.31, 6.05, 6.64, 5.9, 2.82, 7.14, 5.91, 5.73, 2.41, 6.97, 3.96, 5.28, 3.98, 5.09, 6.06, 3.08, 1.62, 5.12, 6.2, 2.04, 2.56, 5.93, 3.09, 4.78, 2.7, 5.93, 6.4, 5.44, 2.11, 7.4, 6.19, 4.07, 2.45, 3.56, 4.95, 2.81, 4.01, 4.45, 5.69, 3.79, 2.91, 5.77, 5.84, 5.54, 3.72, 6.55, 4.17, 6.28, 1.92, 7.1, 6.21, 5.47, 1.79, 5.51, 5.89, 3.79, 3.67, 4.28, 5.66, 4.64, 3.67, 6.65, 7.2];
+  const model = { order: [2, 0, 2], seasonal: { order: [0, 0, 1], period: 4 } } as const;
+  const fit = arima(y, model);
+  expect(fit.loglik).toBeCloseTo(-126.173057, 5);
+  expect(fit.loglik).toBeCloseTo(arima(y, { ...model, method: "ML" }).loglik, 6);
+});

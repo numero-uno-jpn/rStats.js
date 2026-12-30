@@ -6510,5 +6510,35 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R147",
+    "title": "summary.rq(se = \"rank\"): the interval of a slope changes when a constant is added to y (untied data)",
+    "package": "quantreg",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/rq-rank-origin.R",
+      "experiments/r-faults-1521/rq-rank-origin.txt"
+    ],
+    "entries": [
+      "D1766"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]
