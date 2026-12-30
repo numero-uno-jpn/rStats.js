@@ -11,8 +11,8 @@
 //   R solves on psi in [0, 1] or 1/psi in [eps, 1] with the absolute tolerance eps^0.25 and stops 1e-6 to 1e-2 from
 //   the true roots (0.7% for the 95% upper limit of [[3, 1], [1, 3]], 6% at 99%, and the end 1/eps at 99.99%); the
 //   values here are the roots (review 58)
-// - The two-sided p-value is the sum of probabilities of tables whose probability is at most (1 + 1e-11) times the
-//   observed one (R: 1 + 1e-7); for or = 0 or Inf the distribution is a point mass at the end of the support
+// - The two-sided p-value is the sum of probabilities of tables whose probability is at most that of the
+//   observed one (R: 1 + 1e-7 times it), decided in whole numbers where the values are close (core/exactTies.ts); for or = 0 or Inf the distribution is a point mass at the end of the support
 // - Counts are made integer by rounding half to even, with R's warning "'x' has been rounded to integer: " and the text
 //   of all.equal(original, rounded) (allEqualMessage)
 // The same distribution and root conventions are used for the exact Mantel-Haenszel test (src/htest/core/mantelhaen.ts).
@@ -25,7 +25,7 @@
 //
 // rxc tables: the probabilities of tables with fixed margins (multivariate hypergeometric) are
 // traversed via a network that fixes one column at a time (Mehta & Patel 1983, JASA 78, 427-434),
-// summing the probabilities of tables whose probability is at most (1 + 1e-11) times the observed
+// summing the probabilities of tables whose probability is at most the observed
 // one. A node is "the multiset of remaining row sums (sorted)". For each node the maximum and
 // minimum probability of the remaining subtable are precomputed: if everything beyond a path is at
 // or below the threshold, the remaining mass (a sum of conditional probabilities, hence 1) is added
@@ -41,7 +41,7 @@
 // R's hybrid is not implemented.
 
 // generated: na-normalize.mjs (import)
-import { TIE_SLACK } from "./core/exactTies.js";
+import { addTags, factorialTag, isHyperAtMost, TIE_SLACK } from "./core/exactTies.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { dhyper1, phyper1 } from "../distributions/hypergeometric.js";
 import { roundHalfEven } from "../internal/integer.js";
@@ -108,8 +108,9 @@ export interface FisherTestResult extends Omit<HTest, "statistic" | "statisticNa
  * Tests independence in an r x c contingency table with fixed margins. For 2 x 2 tables
  * it also returns the conditional MLE of the odds ratio and its confidence interval,
  * reproducing R's numbers (including R's root-finding tolerance). The two-sided p-value
- * sums the probabilities of tables no more likely than the observed one, with a relative
- * tolerance of `1e-11` for rounding. R's is `1e-7`, which can add tables that are slightly more likely, so that in rare
+ * sums the probabilities of tables no more likely than the observed one; close
+ * probabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left for an odds ratio `or` other
+ * than 1 and for counts near 1e9 and above). R has a tolerance of `1e-7`, which can add tables that are slightly more likely, so that in rare
  * cases its p-value is larger (0.0525 for 0.0430 with `[[82, 83], [177, 260]]`). Non-integer counts are rounded to the nearest integer
  * (ties to even), with R's warning ("'x' has been rounded to integer: Mean relative difference: 0.0625", the text of
  * R's `all.equal` of the counts and the rounded counts; none where they differ by less than about 1.5e-8).
@@ -278,9 +279,9 @@ export class OddsRatioDistribution {
   private readonly logCentral: Float64Array;
 
   constructor(
-    private readonly m: number,
-    private readonly n: number,
-    private readonly k: number,
+    readonly m: number,
+    readonly n: number,
+    readonly k: number,
   ) {
     this.lo = Math.max(0, k - n);
     this.hi = Math.min(k, m);
@@ -369,7 +370,7 @@ export class OddsRatioDistribution {
 
 /**
  * The two-sided p-value of the count x at the odds ratio psi (0 < psi < Infinity): the sum of the probabilities at
- * most P(X = x) (1 + 1e-11), as R with 1e-7. Away from psi = 1 the logarithms can be large (counts of 1e6), and the slack is
+ * most P(X = x), close ones compared in whole numbers at psi = 1 (R: 1 + 1e-7 times it), else with TIE_SLACK. Away from psi = 1 the logarithms can be large (counts of 1e6), and the slack is
  * at least their rounding error
  */
 export function twoSidedPValue(dist: OddsRatioDistribution, x: number, psi: number): number {
@@ -377,6 +378,17 @@ export function twoSidedPValue(dist: OddsRatioDistribution, x: number, psi: numb
   const rounding = psi === 1 ? 0 : 8 * Number.EPSILON * Math.max(Math.abs(Math.log(psi)) * dist.hi, dist.nullLogAt(x));
   const cut = dens[x - dist.lo]! * Math.max(SLACK, 1 + rounding);
   let acc: DD = [0, 0];
+  if (psi === 1) {
+    // values too close to tell apart are compared in whole numbers
+    const low = dens[x - dist.lo]! * (1 - TIE_SLACK);
+    for (let j = 0; j < dens.length; j++) {
+      const v = dens[j]!;
+      // (values that underflow to 0 add nothing: not compared one by one)
+      if (v === 0) continue;
+      if (v < low || (v <= cut && isHyperAtMost(dist.lo + j, x, dist.m, dist.n, dist.k))) acc = ddAdd(acc, [v, 0]);
+    }
+    return acc[0];
+  }
   for (const v of dens) if (v <= cut) acc = ddAdd(acc, [v, 0]);
   return acc[0];
 }
@@ -384,7 +396,7 @@ export function twoSidedPValue(dist: OddsRatioDistribution, x: number, psi: numb
 /**
  * Fisher's two-sided p-value of the 2 x 2 table with the (1, 1) cell x and the margins m (column 1), n (column 2) and
  * k (row 1), at the odds ratio 1, without the array of the support: the hypergeometric density is unimodal, so the
- * values at most P(X = x) (1 + 1e-11) are the two tails below and above two cut points, found by bisection and summed
+ * values at most P(X = x) are the two tails below and above two cut points, found by bisection and summed
  * by phyper. For supports beyond what twoSidedPValue allocates (oddsRatio's p-value of tables with counts of 1e9)
  */
 export function twoSidedPValueUnimodal(x: number, m: number, n: number, k: number): number {
@@ -392,7 +404,12 @@ export function twoSidedPValueUnimodal(x: number, m: number, n: number, k: numbe
   const hi = Math.min(k, m);
   // (on the log scale: P(X = x) underflows far in the tails, and a cut of 0 would take in every value that underflows)
   const d = (i: number): number => dhyper1(i, m, n, k, true);
-  const cut = d(x) + Math.log(SLACK);
+  const own = d(x);
+  // (values too close to tell apart are compared in whole numbers)
+  const isAtMost = (i: number): boolean => {
+    const more = d(i) - own;
+    return more < -TIE_SLACK || (more <= TIE_SLACK && isHyperAtMost(i, x, m, n, k));
+  };
   // a mode (the density increases up to it and decreases after; the formula may be one off where it rounds)
   let mode = Math.min(hi, Math.max(lo, Math.floor(((k + 1) * (m + 1)) / (m + n + 2))));
   while (mode < hi && d(mode + 1) > d(mode)) mode++;
@@ -403,7 +420,7 @@ export function twoSidedPValueUnimodal(x: number, m: number, n: number, k: numbe
     let b = to + 1;
     while (b - a > 1) {
       const mid = a + Math.floor((b - a) / 2);
-      if (d(mid) <= cut) a = mid;
+      if (isAtMost(mid)) a = mid;
       else b = mid;
     }
     return a;
@@ -414,7 +431,7 @@ export function twoSidedPValueUnimodal(x: number, m: number, n: number, k: numbe
     let b = to + 1;
     while (b - a > 1) {
       const mid = a + Math.floor((b - a) / 2);
-      if (d(mid) <= cut) b = mid;
+      if (isAtMost(mid)) b = mid;
       else a = mid;
     }
     return b;
@@ -427,7 +444,7 @@ export function twoSidedPValueUnimodal(x: number, m: number, n: number, k: numbe
     above = fallingFirst(mode + 1, hi);
   } else {
     above = fallingFirst(mode, x);
-    below = mode - 1 < lo || d(lo) > cut ? lo - 1 : risingLast(lo, mode - 1);
+    below = mode - 1 < lo || !isAtMost(lo) ? lo - 1 : risingLast(lo, mode - 1);
   }
   const lower = below < lo ? 0 : phyper1(below, m, n, k, true, false);
   const upper = above > hi ? 0 : phyper1(above - 1, m, n, k, false, false);
@@ -539,18 +556,22 @@ interface NetNode {
   /** Maximum and minimum of -Σ log x! beyond this node (double-double: the slack of the threshold is 1e-11) */
   max: DD;
   min: DD;
+  /** The tags of the products behind max and min (see factorialTag) */
+  maxTag: number;
+  minTag: number;
   /** Edges to the next column (edges with the same destination and -Σ log x! are merged and counted in mult) */
-  edges: { to: NetNode; hi: number; lo: number; mult: number }[];
+  edges: { to: NetNode; hi: number; lo: number; tag: number; mult: number }[];
   /** Bundle of paths that reached here: -Σ log x! of the fixed cells (double-double) and the number of paths */
   pastHi: number[];
   pastLo: number[];
+  pastTag: number[];
   count: number[];
   index: Map<number, number>;
   /**
    * Only for nodes with two columns left: the values of -Σ log x! beyond (ascending, double-double) and
    * the cumulative sum of Σ mult exp(value - vmax) in increasing order of value
    */
-  dist?: { hi: Float64Array; lo: Float64Array; cum: Float64Array; vmax: number; kv: DD };
+  dist?: { hi: Float64Array; lo: Float64Array; tag: Float64Array; cum: Float64Array; vmax: number; kv: DD };
 }
 
 /** Double-double sum hi + lo (simplified Dekker; exact when the summands have the same sign or differ in magnitude) */
@@ -603,6 +624,9 @@ class LogSum {
  */
 const RXC_WORK_LIMIT = 1e8;
 
+/** Two values of -Σ log x! closer than this are compared by their tags */
+const RESOLUTION = 1e-20;
+
 function rxcTooLarge(): never {
   throw new RangeError(
     `the exact test of this r x c table needs more than ${RXC_WORK_LIMIT} steps of the network algorithm (R: FEXACT error, workspace too small); use simulatePValue: true for a Monte Carlo p-value`,
@@ -634,12 +658,16 @@ function fisherRxC(t: number[][]): number {
   for (const r of rowSums) K = ddAdd(K, logFact(r));
   for (const c of colSums) K = ddAdd(K, logFact(c));
   let obs: DD = [0, 0];
-  for (const v of rows.flat()) obs = ddSub(obs, logFact(v));
-  // Threshold: -Σ log x! <= obs + log(1 + 1e-11)
-  const thr = ddAdd(obs, [Math.log1p(TIE_SLACK), 0]);
+  let obsTag = 0;
+  for (const v of rows.flat()) { obs = ddSub(obs, logFact(v)); obsTag = addTags(obsTag, factorialTag(v)); }
   // (the bounds are double-double sums as the values themselves: a table as likely as the likeliest settles at the root)
-  const isAtMostThr = (h: number, l: number, more: DD): boolean => { const [a, b] = dd2(h, l, more[0], more[1]); return a < thrHi || (a === thrHi && b <= thrLo); };
-  const [thrHi, thrLo] = thr;
+  // Whether a table with -Σ log x! = (h + l) + (h2 + l2) is no more likely than the observed one. Values within RESOLUTION
+  // (far above the rounding of the double-doubles) are the same product Π x! where the tags agree
+  const [obsHi, obsLo] = obs;
+  const isAtMostObs = (h: number, l: number, h2: number, l2: number, tag: number, tag2: number): boolean => {
+    const s = h + h2, bb = s - h, more = s - obsHi + (h - (s - bb) + (h2 - bb) + l + l2 - obsLo);
+    return more < -RESOLUTION || (more <= RESOLUTION && (more <= 0 || addTags(tag, tag2) === obsTag));
+  };
 
   // Build the network (a node at stage j is determined by the multiset R of remaining row sums; R is ascending)
   const levels: Map<number | string, NetNode>[] = Array.from({ length: ncol }, () => new Map());
@@ -663,7 +691,7 @@ function fisherRxC(t: number[][]): number {
     let KZ: DD = ddAdd(K, logFact(R.reduce((a, b) => a + b, 0)));
     for (const r of R) KZ = ddSub(KZ, logFact(r));
     KZ = ddSub(KZ, beyond[j]!);
-    const node: NetNode = { R, KZ, max: [0, 0], min: [0, 0], edges: [], pastHi: [], pastLo: [], count: [], index: new Map() };
+    const node: NetNode = { R, KZ, max: [0, 0], min: [0, 0], maxTag: 0, minTag: 0, edges: [], pastHi: [], pastLo: [], pastTag: [], count: [], index: new Map() };
     levels[j]!.set(key, node);
     return node;
   };
@@ -672,9 +700,11 @@ function fisherRxC(t: number[][]): number {
     if (j === ncol - 1) {
       // The last column is determined by the remaining row sums
       let v: DD = [0, 0];
-      for (const r of R) v = ddSub(v, logFact(r));
+      let tag = 0;
+      for (const r of R) { v = ddSub(v, logFact(r)); tag = addTags(tag, factorialTag(r)); }
       node.max = node.min = v;
-      node.edges.push({ to: node, hi: v[0], lo: v[1], mult: 1 });
+      node.maxTag = node.minTag = tag;
+      node.edges.push({ to: node, hi: v[0], lo: v[1], tag, mult: 1 });
       return;
     }
     // Enumerate the cell combinations xs of column j (0 <= xs[i] <= R[i], summing to colSums[j])
@@ -682,11 +712,11 @@ function fisherRxC(t: number[][]): number {
     const tail = new Array<number>(nr + 1).fill(0);
     for (let i = nr - 1; i >= 0; i--) tail[i] = tail[i + 1]! + R[i]!;
     const xs = new Array<number>(nr).fill(0), sorted = new Array<number>(nr).fill(0);
-    const rec = (i: number, rest: number, edge: DD): void => {
+    const rec = (i: number, rest: number, edge: DD, tag: number): void => {
       if (i === nr - 1) {
         if ((work += 10) > RXC_WORK_LIMIT) rxcTooLarge();
         xs[i] = rest;
-        const e = ddSub(edge, logFact(rest));
+        const e = ddSub(edge, logFact(rest)), eTag = addTags(tag, factorialTag(rest));
         // (ascending, by insertion: a few rows)
         for (let k = 0; k < nr; k++) {
           const left = R[k]! - xs[k]!;
@@ -697,8 +727,8 @@ function fisherRxC(t: number[][]): number {
         const key = keyOf(sorted), to = levels[j + 1]!.get(key) ?? create(j + 1, sorted.slice(), key);
         let same = groups.get(to);
         if (same === undefined) groups.set(to, (same = new Map()));
-        const g = same.get(e[0]);
-        if (g === undefined) { const edge = { to, hi: e[0], lo: e[1], mult: 1 }; same.set(e[0], edge); edges.push(edge); }
+        const g = same.get(eTag);
+        if (g === undefined) { const edge = { to, hi: e[0], lo: e[1], tag: eTag, mult: 1 }; same.set(eTag, edge); edges.push(edge); }
         else g.mult++;
         return;
       }
@@ -706,19 +736,20 @@ function fisherRxC(t: number[][]): number {
       const to = Math.min(R[i]!, rest);
       for (let v = from; v <= to; v++) {
         xs[i] = v;
-        rec(i + 1, rest - v, ddSub(edge, logFact(v)));
+        rec(i + 1, rest - v, ddSub(edge, logFact(v)), addTags(tag, factorialTag(v)));
       }
     };
-    rec(0, colSums[j]!, [0, 0]);
+    rec(0, colSums[j]!, [0, 0], 0);
     node.edges = edges;
   };
   const finish = (j: number, node: NetNode): void => {
     const ends = (of: "max" | "min", sign: number): DD => {
-      let best: DD | undefined;
+      let best: DD | undefined, tag = 0;
       for (const e of node.edges) {
         const v = dd2(e.hi, e.lo, e.to[of][0], e.to[of][1]);
-        if (best === undefined || sign * (v[0] - best[0] || v[1] - best[1]) > 0) best = v;
+        if (best === undefined || sign * (v[0] - best[0] || v[1] - best[1]) > 0) { best = v; tag = addTags(e.tag, e.to[`${of}Tag`]); }
       }
+      node[`${of}Tag`] = tag;
       return best!;
     };
     node.max = ends("max", 1);
@@ -728,7 +759,7 @@ function fisherRxC(t: number[][]): number {
       // then find the threshold position per path by binary search (reducing paths × edges work to paths × log(edges))
       const vals = node.edges.map((e) => {
         const leaf = e.to.edges[0]!;
-        return { v: ddAdd([e.hi, e.lo], [leaf.hi, leaf.lo]), mult: e.mult };
+        return { v: ddAdd([e.hi, e.lo], [leaf.hi, leaf.lo]), tag: addTags(e.tag, leaf.tag), mult: e.mult };
       });
       vals.sort((a, b) => a.v[0] - b.v[0] || a.v[1] - b.v[1]);
       const n = vals.length;
@@ -736,15 +767,17 @@ function fisherRxC(t: number[][]): number {
       const hi = new Float64Array(n);
       const lo = new Float64Array(n);
       const cum = new Float64Array(n);
+      const tags = new Float64Array(n);
       let acc: DD = [0, 0];
-      vals.forEach(({ v, mult }, i) => {
+      vals.forEach(({ v, tag, mult }, i) => {
+        tags[i] = tag;
         hi[i] = v[0];
         lo[i] = v[1];
         const d = ddSub(v, [vmax, 0]);
         acc = ddAdd(acc, [mult * Math.exp(d[0]) * (1 + d[1]), 0]);
         cum[i] = acc[0];
       });
-      node.dist = { hi, lo, cum, vmax, kv: ddAdd(K, [vmax, 0]) };
+      node.dist = { hi, lo, tag: tags, cum, vmax, kv: ddAdd(K, [vmax, 0]) };
     }
   };
   const start = [...rowSums].sort((a, b) => a - b), root = create(0, start, keyOf(start));
@@ -756,23 +789,21 @@ function fisherRxC(t: number[][]): number {
    * Settle count paths that reached a node with past, without enumerating beyond. If everything beyond is below the threshold,
    * add them all; if everything exceeds it, drop them; with two columns left, add via binary search. Returns false if unsettled
    */
-  const settle = (node: NetNode, ph: number, pl: number, count: number): boolean => {
-    if (isAtMostThr(ph, pl, node.max)) {
+  const settle = (node: NetNode, ph: number, pl: number, tag: number, count: number): boolean => {
+    if (isAtMostObs(ph, pl, node.max[0], node.max[1], tag, node.maxTag)) {
       const [lh, ll] = dd2(node.KZ[0], node.KZ[1], ph, pl);
       p.add(lh, ll, count);
       return true;
     }
-    if (!isAtMostThr(ph, pl, node.min)) return true;
+    if (!isAtMostObs(ph, pl, node.min[0], node.min[1], tag, node.minTag)) return true;
     const dist = node.dist;
     if (dist === undefined) return false;
-    // Sum of the values v beyond such that past + v <= thr (v <= thr - past)
-    const [ch, cl] = dd2(thrHi, thrLo, -ph, -pl);
+    // Sum of the values v beyond such that past + v <= obs
     let a = 0;
     let b = dist.hi.length;
     while (a < b) {
       const mid = (a + b) >>> 1;
-      const vh = dist.hi[mid]!;
-      if (vh < ch || (vh === ch && dist.lo[mid]! <= cl)) a = mid + 1;
+      if (isAtMostObs(ph, pl, dist.hi[mid]!, dist.lo[mid]!, tag, dist.tag[mid]!)) a = mid + 1;
       else b = mid;
     }
     if (a > 0) {
@@ -782,35 +813,37 @@ function fisherRxC(t: number[][]): number {
     return true;
   };
 
-  if (!settle(root, 0, 0, 1)) {
+  if (!settle(root, 0, 0, 0, 1)) {
     root.pastHi.push(0);
     root.pastLo.push(0);
+    root.pastTag.push(0);
     root.count.push(1);
   }
   for (let j = 0; j < ncol - 2; j++) {
     for (const node of levels[j]!.values()) {
-      const { pastHi, pastLo, count } = node;
+      const { pastHi, pastLo, pastTag, count } = node;
       if (count.length === 0) continue;
-      for (const { to, hi: eh, lo: el, mult } of node.edges) {
+      for (const { to, hi: eh, lo: el, tag: et, mult } of node.edges) {
         for (let i = 0; i < count.length; i++) {
           // Both signs are negative, so the simplified double-double sum suffices
-          const [h, l] = dd2(pastHi[i]!, pastLo[i]!, eh, el);
+          const [h, l] = dd2(pastHi[i]!, pastLo[i]!, eh, el), tag = addTags(pastTag[i]!, et);
           const c = count[i]! * mult;
           if (++work > RXC_WORK_LIMIT) rxcTooLarge();
-          if (settle(to, h, l, c)) continue;
+          if (settle(to, h, l, tag, c)) continue;
           // Unsettled paths with the same value are merged and advanced at the next stage
-          const k = to.index.get(h);
+          const k = to.index.get(tag);
           if (k === undefined) {
             if ((work += 10) > RXC_WORK_LIMIT) rxcTooLarge();
-            to.index.set(h, to.count.length);
+            to.index.set(tag, to.count.length);
             to.pastHi.push(h);
             to.pastLo.push(l);
+            to.pastTag.push(tag);
             to.count.push(c);
           } else to.count[k]! += c;
         }
       }
       // Discard paths that have been used
-      node.pastHi = node.pastLo = node.count = [];
+      node.pastHi = node.pastLo = node.pastTag = node.count = [];
       node.index.clear();
     }
   }

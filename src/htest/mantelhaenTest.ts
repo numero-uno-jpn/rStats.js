@@ -8,14 +8,14 @@
 // - 2 x 2 x K exact (exact = TRUE): the conditional distribution of S = sum a given all margins, a convolution of
 //   noncentral hypergeometric distributions with the common odds ratio as noncentrality (src/htest/core/mantelhaen.ts;
 //   Birch, JRSS B 26, 1964). One-sided p-values are tail probabilities under psi = 1; the two-sided p-value adds the
-//   null probabilities no larger than the observed one (relative slack 1e-11), and the estimate and limits are the
+//   null probabilities no larger than the observed one (close ones compared in whole numbers), and the estimate and limits are the
 //   conditional MLE and the noncentralities at which a one-sided probability equals alpha.
 // - I x J x K: the generalized statistic (n - m)' V^-1 (n - m) on the first (I - 1)(J - 1) cells summed over strata,
 //   with the hypergeometric covariance V = (t^2 (t - 1))^-1 (t diag(r) - r r') (x) (t diag(c) - c c') per stratum
 //   (Landis, Heyman and Koch, Int. Stat. Review 46, 1978); chi-squared with (I - 1)(J - 1) degrees of freedom.
 
 // generated: na-normalize.mjs (import)
-import { TIE_SLACK } from "./core/exactTies.js";
+import { sumWeights, TIE_SLACK } from "./core/exactTies.js";
 import { naNumber, naNumbers } from "../internal/missing.js";
 import { pgamma1 } from "../distributions/gamma.js";
 import { pnorm, qnorm } from "../distributions/normal.js";
@@ -60,9 +60,10 @@ export interface MantelhaenTestResult extends Omit<HTest, "alternative"> {
  * Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per
  * stratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.
  *
- * With `exact: true` the two-sided p-value sums the probabilities of the outcomes no more likely than the
- * observed one, with a relative tolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare
- * cases its p-value is larger (0.0625 for 0.0450 in one table).
+ * With `exact: true` the two-sided p-value sums the probabilities of the outcomes no more likely than the observed one;
+ * close probabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left where that would take
+ * too long, as with two strata of 60,000). R has a tolerance of `1e-7`, which can add an outcome that is slightly more
+ * likely, so that in rare cases its p-value is larger (0.0625 for 0.0450 in one table).
  *
  * @param strata The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,
  *   K >= 2 for the asymptotic test).
@@ -266,11 +267,25 @@ function exact2x2xK(tables: readonly Stratum[], alternative: Alternative, confLe
   const s = tables.reduce((acc, t) => acc + t[0][0], 0);
   let pValue: number;
   if (alternative === "two.sided") {
-    // add the null probabilities of the sums no more likely than the observed one (relative slack 1e-11)
+    // add the null probabilities of the sums no more likely than the observed one (R: with a relative slack of 1e-7)
     const d0 = h.density(1);
-    const cut = d0[s - h.lo]! * (1 + TIE_SLACK);
+    const at = s - h.lo, own = d0[at]!, low = own * (1 - TIE_SLACK), high = own * (1 + TIE_SLACK);
     let acc: DD = [0, 0];
-    for (const v of d0) if (v <= cut) acc = ddAdd(acc, [v, 0]);
+    let weight: ((j: number) => bigint) | undefined, asked = false;
+    const margins = tables.map(([[a, b], [c, d]]) => ({ m: a + c, n: b + d, k: a + b }));
+    const symmetric = margins.every(({ m, n, k }) => m === n || 2 * k === m + n);
+    // values too close to tell apart are compared in whole numbers
+    const isAtMost = (j: number): boolean => {
+      if (j === at || (symmetric && j + at === d0.length - 1)) return true;
+      if (!asked) { asked = true; weight = sumWeights(margins); }
+      return weight === undefined || weight(j) <= weight(at);
+    };
+    for (let j = 0; j < d0.length; j++) {
+      const v = d0[j]!;
+      // (values that underflow to 0 add nothing: not compared one by one)
+      if (v === 0) continue;
+      if (v < low || (v <= high && isAtMost(j))) acc = ddAdd(acc, [v, 0]);
+    }
     pValue = Math.min(1, acc[0]);
   } else pValue = h.cdf(s, 1, alternative === "greater");
   let confInt: [number, number];

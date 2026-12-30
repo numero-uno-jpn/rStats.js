@@ -1,6 +1,7 @@
 // The two-sided p-values of the exact tests count the outcomes no more likely than the observed one, with a slack for
 // rounding only (claude-code-work #260). The expected values are from whole numbers and fractions; R's slack of 1e-7
 // takes in one more outcome in each of the first four (0.05246, 0.06251, 0.05166, 0.05228)
+import { isHyperAtMost, sumWeights } from "../src/htest/core/exactTies.js";
 import { describe, expect, it } from "vitest";
 import { binomTest, boschlooTest, fisherTest, mantelhaenTest, poissonTest } from "../src/entries/tests.js";
 
@@ -38,5 +39,26 @@ describe("outcomes exactly as likely are kept", () => {
     expect(fisherTest([[2, 2, 2], [2, 2, 2]]).pValue).toBeCloseTo(1, 14);
     // 1/90 of the 90 tables with these margins each: all are as likely
     expect(fisherTest([[1, 0, 0, 1], [0, 1, 1, 0]]).pValue).toBeCloseTo(1, 14);
+  });
+});
+
+describe("the comparison in whole numbers", () => {
+  it("isHyperAtMost and sumWeights agree with the binomial coefficients", () => {
+    const choose = (n: number, r: number): bigint => { let c = 1n; for (let i = 0; i < r; i++) c = (c * BigInt(n - i)) / BigInt(i + 1); return c; };
+    const weights = (m: number, n: number, k: number): bigint[] => { const w: bigint[] = []; for (let x = Math.max(0, k - n); x <= Math.min(k, m); x++) w.push(choose(m, x) * choose(n, k - x)); return w; };
+    const tables = [{ m: 7, n: 9, k: 6 }, { m: 12, n: 5, k: 9 }, { m: 8, n: 8, k: 5 }];
+    let all = [1n];
+    for (const { m, n, k } of tables) {
+      const w = weights(m, n, k), lo = Math.max(0, k - n);
+      for (let i = 0; i < w.length; i++) for (let j = 0; j < w.length; j++) expect(isHyperAtMost(lo + i, lo + j, m, n, k)).toBe(w[i]! <= w[j]!);
+      const next = new Array<bigint>(all.length + w.length - 1).fill(0n);
+      all.forEach((a, i) => w.forEach((b, j) => { next[i + j]! += a * b; }));
+      all = next;
+    }
+    const f = sumWeights(tables)!;
+    for (let j = 0; j < all.length; j++) expect(f(j) * all[0]!).toBe(all[j]! * f(0));
+  });
+  it("a table far in the tail: the values that underflow are not compared one by one", { timeout: 20_000 }, () => {
+    expect(fisherTest([[100000, 300000], [200000, 400000]], { confInt: false }).pValue).toBe(0);
   });
 });
