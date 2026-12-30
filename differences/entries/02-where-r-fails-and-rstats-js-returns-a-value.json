@@ -1648,6 +1648,53 @@
       ]
     },
     {
+      "id": "D1749",
+      "kind": "row",
+      "section": {
+        "en": [
+          "Where R fails and rStats.js returns a value"
+        ],
+        "ja": [
+          "R が失敗し、rStats.js が値を返す場合"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "| lmerTest's type I tests (`anova(type = 1)`) of `y ~ x * g + (1 \\| id)` with x near 1e-7 | F 2.098 for x; 6.470 with x divided by its standard deviation, though F does not depend on the unit | 6.470 in both units |",
+        "ja": "| x が 1e-7 前後の `y ~ x * g + (1 \\| id)` での、lmerTest の type I の検定 (`anova(type = 1)`) | x の F は 2.098。x を標準偏差で割ると 6.470 になる (F は本来、単位によらない) | どちらの単位でも 6.470 |"
+      },
+      "functions": [
+        "anova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-lmertest.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "pkg:lmerTest",
+        "topic:scale"
+      ]
+    },
+    {
       "id": "D0183",
       "kind": "row",
       "section": {
@@ -3432,8 +3479,8 @@
       },
       "version": null,
       "text": {
-        "en": "| `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | 5000 | 617 (by definition) |",
-        "ja": "| `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | 5000 | 617 (定義どおり) |"
+        "en": "| `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | 5000 | 617 (620 exactly; with the slack of 8 ε on p that the discrete quantiles take, D0477) |",
+        "ja": "| `qhyper(1 - 1e-15, 1e4, 1e5, 5000)` | 5000 | 617 (厳密には 620。離散分布の分位点が p に付ける 8 ε の許容つき。D0477) |"
       },
       "functions": [
         "qhyper"
@@ -5478,7 +5525,7 @@
       },
       "version": null,
       "text": {
-        "en": "| `JonckheereTerpstraTest` (DescTools 0.99.60) exact p-value on R 4.6 | negative: -1.727 for three groups of six with no ties (`x` of the demo example more-tests); R 4.5.2 gave 9.3277404228e-7 | the exact p-value 9.327740420177e-7, as clinfun's `jonckheere.test` on R 4.6.2 |",
+        "en": "| `JonckheereTerpstraTest` (DescTools 0.99.60) exact p-value on R 4.6 (its `dwilcox`, PR#19375, corrected in R-devel) | negative: -1.727 for three groups of six with no ties (`x` of the demo example more-tests); R 4.5.2 gave 9.3277404228e-7 | the exact p-value 9.327740420177e-7, as clinfun's `jonckheere.test` on R 4.6.2 |",
         "ja": "| R 4.6 での `JonckheereTerpstraTest` (DescTools 0.99.60) の正確な p 値 | 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の `x`) で -1.727。R 4.5.2 では 9.3277404228e-7 | 正確な p 値 9.327740420177e-7。R 4.6.2 の clinfun の `jonckheere.test` と同じ |"
       },
       "functions": [],
@@ -6651,11 +6698,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "an outside reading of the source (issue #579, round 2, 2026-11-30: R 4.6.2 Patched and R-devel r91005, the current CRAN versions): a bug (see the comment for R033)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md) (an earlier outside reading: a bug)"
       },
       "reports": [
         "R033"
@@ -6949,8 +6996,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R086"

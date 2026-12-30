@@ -26,3 +26,56 @@
 | R085 `poisson.test` | バグ | 記載どおり |
 
 `check.R`・`check.txt`: R061 の単調な例、R060 の単位、R045 を R 4.6.2 で確かめたもの。
+
+## 2 回目 (Issue #79〜#122、44 件)
+
+| 候補 | 判定 |
+|---|---|
+| R010 | バグ (確定) |
+| R015 | 修正済み: the -1.727 comes from dwilcox of R 4.6 (PR#19375), corrected in R-devel and not yet in R 4.6.x; DescTools keeps negative values near -4e-16 by rounding |
+| R016 | バグ (確定) |
+| R017 | バグ (確定): small effect |
+| R020 | バグではない: the output follows the formulas of the help page; a request at most |
+| R023 | バグ (確定) |
+| R024 | バグ (確定) |
+| R025 | バグ (確定) |
+| R026 | バグ (確定) |
+| R027 | バグ (確定): minor |
+| R028 | バグ (確定): depends on the platform; another example given (14402, 8728, 1228) |
+| R031 | バグ (確定): only with several key columns |
+| R032 | バグ (確定): the help page says that the block is removed |
+| R033 | バグではない: order 0 of the approximation is the identity; a missing check at most |
+| R036 | バグ (確定): both points |
+| R037 | バグ (確定): reported on R-devel in July 2019, not corrected |
+| R038 | バグ (確定): three points |
+| R039 | バグ (確定) |
+| R041 | バグ (確定) |
+| R042 | バグ (確定) |
+| R063 | バグ (確定) |
+| R064 | 修正済み: corrected in meta 9.0-0 (2026-11-13; guido-s/meta #103) |
+| R070 | バグ (確定): the fault is in class (knn1), not in e1071 |
+| R071 | バグ (確定): rare |
+| R072 | バグではない: the help page says that missing weights are taken as 1 |
+| R073 | バグ (確定): minor |
+| R074 | バグ (確定): minor |
+| R075 | バグではない: responses between 0 and 1 are outside the distribution |
+| R076 | バグ (確定) |
+| R084 | バグ (確定) |
+| R086 | バグではない: the help page of glm.control gives the default tolerance |
+| R087 | バグ (確定) |
+| R088 | バグ (確定): the help page says nothing for two groups with p given: the ground is the disagreement with one group |
+| R089 | バグ (確定): asked on R-help in May 2003, not corrected |
+| R090 | バグ (確定) |
+| R092 | バグ (確定): PR#8786 (2006) corrected it in part |
+| R093 | バグ (確定) |
+| R094 | undecided (a limitation, with a warning); not reported for now |
+| R095 | バグではない: a request for an option such as digits.rank |
+| R096 | バグ (確定) |
+| R097 | バグ (確定) |
+| R098 | バグではない: the help page states the tolerance |
+| R099 | バグ (確定): minor |
+| R128 | バグではない: tol.root is documented |
+
+- R028: 厳密な整数計算では、`qhyper(1 - 1e-15, 14402, 8728, 1228)` は 893、台帳の例は 620 (台帳の 617 は、離散分布の分位点が p に付ける 8 ε の許容つきの値。rStats.js はどちらも許容つきで 891 と 617)。
+- R070: `class::knn1` の 1 行の例は、R 4.6.2 (Linux) でも `gc()` で異常終了した。
+- R020・R033 は、前の外部の読み手 (2026-11-30) の「バグ」と判定が違う。新しい判定を採った。

@@ -599,7 +599,7 @@
       "found": "2026-10-24",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -611,7 +611,7 @@
       "D0244"
     ],
     "summary": "With both samples under 50, ties and conf.int = TRUE the exact branch refers to an undefined variable.",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R010). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found in 0.7.0; no report recorded. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -866,14 +866,14 @@
     "component": "JonckheereTerpstraTest",
     "channel": "github",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-10-26",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -882,8 +882,8 @@
       "D0263"
     ],
     "summary": "The two-sided p-value can exceed 1; the exact p-value is negative (-1.727) for three groups on R 4.6.",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R015).",
-    "fixedIn": null,
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R015). R-bug-report 2026-12-30: the -1.727 comes from dwilcox of R 4.6 (PR#19375), corrected in R-devel and not yet in R 4.6.x; DescTools keeps negative values near -4e-16 by rounding.",
+    "fixedIn": "R-devel (PR#19375)",
     "followUp": [],
     "notes": "",
     "bugReport": {
@@ -926,7 +926,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -935,7 +935,7 @@
       "D0068"
     ],
     "summary": "The score interval of the odds ratio is searched in steps from 1.1 times the estimate, so for large tables it is exactly [est/1.1, 1.1 est] whatever the data",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R016).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R016). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -978,7 +978,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -987,7 +987,7 @@
       "D0071"
     ],
     "summary": "The rejection region is completed by Barnard's convexity, which the two-sided Boschloo statistic does not have: tables with Fisher p-value 1 enter it",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R017).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R017). R-bug-report 2026-12-30: confirmed (small effect). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1141,14 +1141,14 @@
     "component": "step-wise adjustments (holm, hs, hochberg, bh, by)",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -1156,7 +1156,7 @@
       "D0086"
     ],
     "summary": "Tied p-values are ranked in the order of the comparisons, so equal p-values get different adjusted values that change when the groups are relabelled",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R020).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R020). R-bug-report 2026-12-30: not a bug (the output follows the formulas of the help page; a request at most).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1302,7 +1302,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1313,7 +1313,7 @@
       "D0102"
     ],
     "summary": "The deviance residuals are 0 for every row when there are no residual degrees of freedom, also for a fit that has not converged",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R023). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1356,7 +1356,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1367,7 +1367,7 @@
       "D0106"
     ],
     "summary": "cgmin overwrites the start's value with the accepted one before fitting the parabola, so its trial point is always the midpoint of the accepted step",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R024). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1410,7 +1410,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1419,7 +1419,7 @@
       "D0134"
     ],
     "summary": "A value whose pnorm rounds to 1 falls in class k + 1, which tabulate drops, so the class counts sum to less than n",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R025).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R025). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1462,7 +1462,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1472,7 +1472,7 @@
       "D0136"
     ],
     "summary": "fa passes L-BFGS-B the gradient of an objective with the diagonal, not of the off-diagonal one it minimises (Heywood fits stop above the minimum); smc's pseudo-inverse and clamp give an item predicted exactly an SMC of 0, so alpha's G6 is wrong for singular correlation matrices",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R026).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R026). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1515,7 +1515,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1526,7 +1526,7 @@
       "D0192"
     ],
     "summary": "qbinom(-1e10, 1e5, 0.01, log.p = TRUE) returns 37 although F(0) already exceeds p (the search stops early)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R027). R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1569,7 +1569,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1579,8 +1579,8 @@
     "entries": [
       "D0220"
     ],
-    "summary": "qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 617",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028).",
+    "summary": "qhyper(1 - 1e-15, 14402, 8728, 1228) returns the largest value 1228, where P(X > 893) is 8.0e-16 (R 4.6.2 on Linux and R 4.5.2 on Windows). qhyper(1 - 1e-15, 1e4, 1e5, 5000) returns the largest value 5000 where the quantile is 620",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R028). R-bug-report 2026-12-30: confirmed (depends on the platform; another example given (14402, 8728, 1228)). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1677,7 +1677,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1688,7 +1688,7 @@
       "D0261"
     ],
     "summary": "The keys of several columns are pasted with \"\\r\", so keys containing \"\\r\", or NA against the text \"NA\", match although they differ",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R031). R-bug-report 2026-12-30: confirmed (only with several key columns). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1731,7 +1731,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1742,7 +1742,7 @@
       "D0280"
     ],
     "summary": "A block with a missing value is dropped but still counted in b, so F and its degrees of freedom are wrong",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R032). R-bug-report 2026-12-30: confirmed (the help page says that the block is removed). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -1779,14 +1779,14 @@
     "component": "expm(method = \"Pade\" | \"Taylor\" | ..., order = 0)",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [],
@@ -1794,7 +1794,7 @@
       "D0286"
     ],
     "summary": "order = 0 silently returns the identity matrix instead of an error or the exponential",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R033).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R033). R-bug-report 2026-12-30: not a bug (order 0 of the approximation is the identity; a missing check at most).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -1891,7 +1891,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1904,7 +1904,7 @@
       "D0989"
     ],
     "summary": "The point masses are checked before q <= 0, so pbeta(-1, 0, 2) is 1 (and pbeta(-1, 0, 0) is 0.5): the distribution function is positive left of its support. And qbeta(0.25, 0, 0, lower.tail = FALSE) is 0, the lower-tail quantile; it should be 1",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R036). R-bug-report 2026-12-30: confirmed (both points). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R). D0989 (qbeta's upper tail at shapes 0, 0, found in the 1.34.0 check from R's output only, not reviewed from the source) added on 2026-12-03. 2026-12-03: both parts confirmed by an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 1), unfixed in the latest R-devel.",
@@ -1948,7 +1948,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -1959,7 +1959,7 @@
       "D0374"
     ],
     "summary": "integrate(f, 0, -Inf), integrate(f, Inf, 1) and the like return the integral over the forward range (the sign of the reversal is lost)",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R037). R-bug-report 2026-12-30: confirmed (reported on R-devel in July 2019, not corrected). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one. Still there in R-devel r91005 (2026-11-28; experiments/rdevel579.R).",
@@ -2002,7 +2002,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2013,7 +2013,7 @@
       "D0661"
     ],
     "summary": "Sample size and power for trial designs: equivalence power can be negative, internal errors (object 'n.treat' / 'rval' not found), a superiority power with unequal allocation that follows no formula for the design",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R038).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R038). R-bug-report 2026-12-30: confirmed (three points). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -2056,7 +2056,7 @@
       "found": "2026-11-30",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2065,7 +2065,7 @@
       "D0663"
     ],
     "summary": "The power at errbound = 0 is not the exact power",
-    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R039).",
+    "response": "Outside review (https://github.com/numero-uno-jpn/rStats.js/issues/579): round 1 from the documentation only; round 2 read the source (see the comment for R039). R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate from the review of 2026-11-30 (differences/review/2026-11-30-claude.txt); the user asked for an outside LLM's investigation of every one.",
@@ -2163,7 +2163,7 @@
       "found": "2026-11-27",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2173,7 +2173,7 @@
     "entries": [
       "D0805"
     ],
-    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version. R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Split from R009 on 2026-12-01 (one report per error).",
@@ -2217,7 +2217,7 @@
       "found": "2026-11-27",
       "drafted": "2026-12-01",
       "sent": null,
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -2227,7 +2227,7 @@
     "entries": [
       "D0805"
     ],
-    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version.",
+    "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, still there in the development version. R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Split from R009 on 2026-12-01 (one report per error).",
@@ -3355,7 +3355,7 @@
       "found": "2026-12-03",
       "drafted": "2026-12-03",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3366,7 +3366,7 @@
       "D0990"
     ],
     "summary": "With two groups (one comparison) dunnettTest and williamsTest stop with \"subscript out of bounds\" instead of giving the single comparison",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": " 2026-12-03: confirmed by an outside reading of the source (experiments/reports135-chatgpt-answer.md, item 2); unfixed in PMCMRplus 1.9.13 (2026-11-29).",
@@ -3403,14 +3403,14 @@
     "component": "metacont(sm = \"ROM\"), metamean(sm = \"MLN\") with a mean of 0",
     "channel": "github",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-03",
       "drafted": "2026-12-03",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3420,8 +3420,8 @@
       "D0962"
     ],
     "summary": "A study with a mean of 0 gets TE -Inf and weight 0; Q's df and tau2 leave it out, but the prediction interval's df, Hartung-Knapp's df and scale and the subgroups' df.Q.w count it, and trimfill fails",
-    "response": "",
-    "fixedIn": null,
+    "response": "R-bug-report 2026-12-30: corrected in meta 9.0-0 (2026-11-13; guido-s/meta #103).",
+    "fixedIn": "meta 9.0-0",
     "followUp": [],
     "notes": " 2026-12-03 (hold): an outside reading (experiments/reports135-chatgpt-answer.md, item 3) confirms the cause in 8.5.0 and says meta 9.0-0 (2026-11-13) leaves non-finite TE and seTE out of k, while trimfill still keeps them. Before sending: run the reproduction on meta 9.0-0 (the oracle image has 8.5.0) and narrow the report to what remains (trimfill).",
     "bugReport": {
@@ -3713,8 +3713,8 @@
   {
     "id": "R070",
     "title": "bclust() on data near 1e300 corrupts R's memory (a later gc() segfaults)",
-    "package": "e1071",
-    "component": "bclust() with the default arguments on values whose squared distances overflow",
+    "package": "class",
+    "component": "knn1() on values whose squared distances overflow (reached through e1071's bclust)",
     "channel": "email",
     "url": null,
     "status": "draft",
@@ -3723,7 +3723,7 @@
       "found": "2026-12-09",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3731,8 +3731,8 @@
     "entries": [
       "D1400"
     ],
-    "summary": "bclust() on 111 values near 1e300 (squared distances overflow) stops in its hclust call with \"NA/NaN/Inf in foreign function call\", and R's heap is left damaged: the next gc() segfaults (x86_64 and aarch64, R 4.6.2, e1071 1.7-17). Reached through classInt's classIntervals(style = \"bclust\").",
-    "response": "",
+    "summary": "class::knn1(matrix(as.double(1:20)), matrix(1e200 * (1:200)), factor(1:20)); gc() ends R 4.6.2 with \"memory not mapped\"; with 1e150 it returns. bclust() on 111 values near 1e300 (squared distances overflow) stops in its hclust call with \"NA/NaN/Inf in foreign function call\", and R's heap is left damaged: the next gc() segfaults (x86_64 and aarch64, R 4.6.2, e1071 1.7-17). Reached through classInt's classIntervals(style = \"bclust\").",
+    "response": "R-bug-report 2026-12-30: confirmed (the fault is in class (knn1), not in e1071). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found 2026-12-09 through classInt (1.38.0 edge check, experiments/clusteredge-log.md 2.3); narrowed 2026-12-10 (session 69, experiments/clusteredge-probe12 and -probe13): bclust() alone on the 37 values in three jittered copies times 1e300 (seed 2) damages the heap, hclust() alone on distances with Inf does not, the same values unscaled are clustered normally (20 seeds). The earlier note that bclust alone does not crash was for the 37 values unjittered. Two intermediate probes of session 69 used trace() and saveRDS/readRDS, which the clean-room check forbids; they were removed and are not evidence (their crash tracebacks showed internal call lines of e1071, not used). e1071 has no BugReports or URL: e-mail to the maintainer. Before sending: check with an outside reader (ChatGPT) whether it is known or fixed (memory feedback-r-report-chatgpt-precheck). Clean room: from outputs only.",
@@ -3777,7 +3777,7 @@
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3788,7 +3788,7 @@
       "D1406"
     ],
     "summary": "For a Poisson glm whose fitted means differ widely, the likelihood of theta can have an inner maximum and a second local maximum at the Poisson limit. `theta.ml()` takes Newton steps without checking the likelihood, so a step can jump past the inner maximum (here to a negative value, replaced by its",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: confirmed (rare). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "",
@@ -3828,14 +3828,14 @@
     "component": "theta.ml, theta.md, theta.mm with a fitted model",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -3845,7 +3845,7 @@
       "D1407"
     ],
     "summary": "Given a fitted model, `theta.ml()`, `theta.md()` and `theta.mm()` take its responses and fitted means but not its prior weights, so for a weighted fit they estimate theta with every weight 1. `glm.nb()` itself passes the prior weights to `theta.ml()`, so `theta.ml()` of a weighted `glm.nb` fit does ",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: not a bug (the help page says that missing weights are taken as 1).",
     "fixedIn": null,
     "followUp": [],
     "notes": "",
@@ -3892,7 +3892,7 @@
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3903,7 +3903,7 @@
       "D1408"
     ],
     "summary": "When the deviance at the Poisson limit is below dfr (no overdispersion), the equation deviance(theta) = dfr has no root: the deviance increases with theta, from 0 near theta = 0 to the Poisson deviance. The Newton iterations of `theta.md()` correctly go up, but at theta of 1e10 to 1e16 the terms of ",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "",
@@ -3949,7 +3949,7 @@
       "found": "2026-12-10",
       "drafted": "2026-12-10",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -3960,7 +3960,7 @@
       "D1406"
     ],
     "summary": "`theta.ml()` with `limit = 1` stops with an error instead of returning the estimate after one step (or the start).",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer2.md, 2026-12-10, MASS 7.3-66): no earlier report found; not changed in 7.3-66's ChangeLog R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found by probe 6 (session 73) while checking the outside reader's account of theta.ml.",
@@ -4000,14 +4000,14 @@
     "component": "negative.binomial()$dev.resids, glm.nb",
     "channel": "email",
     "url": null,
-    "status": "draft",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-10",
       "drafted": "2026-12-11",
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [
       "experiments/glmnb142-chatgpt-request3.md"
@@ -4019,7 +4019,7 @@
       "D1409"
     ],
     "summary": "`negative.binomial(theta)$dev.resids` takes y log(max(1, y)/mu) for the term of the saturated model. For 0 < y < 1 this is not y log(y/mu): the unit deviance at mu = y is 2 y log(1/y) instead of 0 (0.693 at y = 0.5), so a saturated fit has a positive deviance and other fits can have a negative one. ",
-    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer3.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66",
+    "response": "the outside reading of the source (experiments/glmnb142-chatgpt-answer3.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66 R-bug-report 2026-12-30: not a bug (responses between 0 and 1 are outside the distribution).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Candidate (session 73) drafted on 2026-12-11 after the outside reader's check and probe 8.",
@@ -4065,7 +4065,7 @@
       "found": "2026-12-11",
       "drafted": "2026-12-11",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [
@@ -4078,7 +4078,7 @@
       "D1449"
     ],
     "summary": "`lda(x, grouping, na.action = na.omit)` (and `na.exclude`) on a matrix with a missing value in x or in the grouping warns \"groups p q are empty\" and stops with \"non-conformable arrays\", also through predict; the formula method with na.omit fits the complete rows.",
-    "response": "the outside reading of the source (experiments/na143-chatgpt-answer.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66; the cause not identified (a guess: the dimensions of the group levels and the group means after the rows are dropped)",
+    "response": "the outside reading of the source (experiments/na143-chatgpt-answer.md, 2026-12-11, MASS 7.3-66): no earlier report found; unchanged in 7.3-66; the cause not identified (a guess: the dimensions of the group levels and the group means after the rows are dropped) R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Drafted on 2026-12-11 after the outside reader's check (found by the second independent review of 1.43.0). To be added to the e-mail to MASS's maintainer with R071-R075.",
@@ -4497,7 +4497,7 @@
       "found": "2026-12-22",
       "drafted": "2026-12-22",
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4506,7 +4506,7 @@
       "D1564"
     ],
     "summary": "grubbs.test(two.sided = TRUE) doubles the one-sided p-value and, where that is above 1, gives 2 minus it, so a one-sided p-value above 0.5 becomes a small two-sided one: a sample without outliers (one-sided p 1) gets p 0. The same in types 10, 11 and 20 (outliers 0.15).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Found 2026-12-21 by rStats Studio (a user of rStats.js) in rStats.js 1.47.0, which copied R's value (experiments/w148/studio/FEEDBACK_1.47.0.ja.md, item 1); checked on R 2026-12-22 (experiments/w148/b9/01-grubbs-types-two-sided.txt). rStats.js takes min(1, 2p) from 1.48.0 (D1564). outliers has no BugReports field (DESCRIPTION: maintainer Lukasz Komsta, experiments/w148/b9/01b-outliers-description.txt): e-mail to the maintainer. Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21). Before sending: check with an outside reader (ChatGPT) whether it is known or fixed (memory feedback-r-report-chatgpt-precheck). Clean room: from the outputs and the help page only.",
@@ -4603,14 +4603,14 @@
     "component": "glm, lm, qr (rank with several nearly equal columns)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -4628,7 +4628,7 @@
       "D1670"
     ],
     "summary": "glm judges the rank with a QR tolerance 10000 times smaller than lm (1e-11 for 1e-7): with date = 10000 year + 100 month + day beside year, month and day, an exact dependence of whole numbers, 32 of 100 random data sets have full rank and coefficients near 1e13 where lm drops the column.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page of glm.control gives the default tolerance).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): no judgement, asked again with the data. glm on R 4.6.2 x86_64 keeps rank 5 where lm has 4; R-devel r91121 aarch64 has 4 for both: version or processor, not known. Second round: the default QR tolerance of glm is min(1e-7, epsilon / 1000) = 1e-11, that of lm 1e-7; with equal tolerances they agree, at 1e-11 the processor decides (x86_64 5, aarch64 4), not the version."
@@ -4646,7 +4646,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4662,7 +4662,7 @@
       "D1697"
     ],
     "summary": "the third term of the p-value expansion has 3 times the number of measurements where the dimension tested belongs; the same hypothesis tested on the contrasts gives another p.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4680,7 +4680,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4694,8 +4694,8 @@
     "entries": [
       "D1656"
     ],
-    "summary": "the continuity correction is used although it exceeds the difference: prop.test(c(5, 10), c(10, 20), p = c(.5, .5)) gives X-squared 0.15 where the help page asks for 0.",
-    "response": "",
+    "summary": "the continuity correction is used although it exceeds the difference: prop.test(c(5, 10), c(10, 20), p = c(.5, .5)) gives X-squared 0.15 for a perfect fit, where the test of one group gives 0.",
+    "response": "R-bug-report 2026-12-30: confirmed (the help page says nothing for two groups with p given: the ground is the disagreement with one group). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4713,7 +4713,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4729,7 +4729,7 @@
       "D1677"
     ],
     "summary": "the scores leave out the correlations of the rotated factors: mean squared error against simulated factors 0.437, with them 0.198.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (asked on R-help in May 2003, not corrected). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
@@ -4747,7 +4747,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4763,7 +4763,7 @@
       "D1659"
     ],
     "summary": "the first psi weight is not 1: the interval one step ahead is narrower than the one-step errors (AirPassengers half-width 19.75 for 21.79).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."
@@ -4811,7 +4811,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4826,7 +4826,7 @@
       "D0106"
     ],
     "summary": "the value returned is not that of par when it stops early (par 0, value 3.24, f(par) 9). See also R024.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (PR#8786 (2006) corrected it in part). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4844,7 +4844,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4859,7 +4859,7 @@
       "D1671"
     ],
     "summary": "with unequal weights one.delta and two.delta are tr((I-S)(I-S)') and the trace of its square, without the factors W^(1/2) and W^(-1/2) that the residual scale sum(w e^2) needs: 33.878 for 32.549, so s^2 is biased (mean 0.964 for 1 in 400 simulations, expected 0.961).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): our wording was wrong (S does use the weights); asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, the exact path has no such factors; the help calls the weights arbitrary and does not say what they mean for the variance."
@@ -4877,7 +4877,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4896,7 +4896,7 @@
       "D1672"
     ],
     "summary": "a point whose neighbours all have robustness weight 0 is fitted as 0, up to 0.29 from the clean fit.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: undecided (a limitation, with a warning); not reported for now.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): probably an error; asked again with a line of slope 2 and two outliers: fitted 0, 0, 0 for 2, 4, 6. Reproduced on R 4.6.2 and R-devel r91121. Second round: 0 is no documented rule; R warns (\"all data on boundary of neighborhood. make span bigger\"), so the report must not say silently."
@@ -4908,14 +4908,14 @@
     "component": "fligner.test, quade.test (ties)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -4929,7 +4929,7 @@
       "D1650"
     ],
     "summary": "ranks of computed deviations and ranges are split by rounding: 3.31562 for whole numbers, 3.50597 for the same data / 10; there is no digits.rank as in wilcox.test.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (a request for an option such as digits.rank).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4947,7 +4947,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4962,7 +4962,7 @@
       "D1596"
     ],
     "summary": "a table in which every block is tied gives p 9.9e-08 instead of no test.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -4980,7 +4980,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -4997,7 +4997,7 @@
       "D1680"
     ],
     "summary": "types 1 and 2: an n p that exceeds a whole number by one unit in the last place counts as beyond it: quantile(1:100, 0.07, type = 1) is 8 for 7, also with fuzz = 1e-12; wrong at k = 7, 14, 28, 55, 56 of k/100, type 3 right.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed. The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): said to be repaired in R 4.5.0 (PR#15811, PR#17683), but R 4.6.2 and R-devel r91121 still give 8; asked again. Second round: the reader withdrew \"repaired\": the fuzz does not enter the comparison that decides whether n p exceeds the whole number."
@@ -5009,14 +5009,14 @@
     "component": "predict.lm, predict.glm (non-estimable predictions)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5030,7 +5030,7 @@
       "D1700"
     ],
     "summary": "the check is relative to the norm of the row of the design, which mixes the intercept with covariates in their units: no warning for a covariate near 1e-9, a warning for the same data in units up to 1e-6; the same prediction.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (the help page states the tolerance).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority B: weakness of rounding or units; may be seen as design. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): the check is relative to the norm of the row, not absolute; asked again. Reproduced on R 4.6.2 and R-devel r91121. Second round: confirmed, not invariant to the unit of one column."
@@ -5048,7 +5048,7 @@
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-30",
       "resolved": null
     },
     "drafts": [],
@@ -5063,7 +5063,7 @@
       "D1676"
     ],
     "summary": "a missing value gives a number (0.2).",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: confirmed (minor). The report is written there.",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority C: check further before writing. Found by the reviews for 1.49.2 (experiments/review3, experiments/fix1492). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. Reproduced on R 4.6.2 and R-devel r91121."
@@ -5945,14 +5945,14 @@
     "component": "wilcox.test (conf.int = TRUE, normal approximation)",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-23",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-30",
+      "resolved": "2026-12-30"
     },
     "drafts": [],
     "reproductions": [
@@ -5967,7 +5967,7 @@
       "D1651"
     ],
     "summary": "tol.root is absolute (1e-4): for two samples of 10 the interval is [-14, -1]; the same data times 1e-6 give the whole range, [-24, 12] in that unit, with the estimate 12 for -7.5, without a warning. The p-value is right.",
-    "response": "",
+    "response": "R-bug-report 2026-12-30: not a bug (tol.root is documented).",
     "fixedIn": null,
     "followUp": [],
     "notes": "Priority A: clear error (tol.root can be set, and its help says it is a tolerance). Found by the mechanical search for 1.49.2 (experiments/fix1492/K, K6). To do: a minimal reproduction on R 4.6.2 and R-devel, the outside reader's check for duplicates and design, the text; the user sends it. Link the entries of differences/ when they are written. Outside reader 2026-12-23 (experiments/fix1492/r-reports-chatgpt-answer-14.md): confirmed as an error in the source, no duplicate found. To run on R-devel. Reproduced on R-devel r91121."

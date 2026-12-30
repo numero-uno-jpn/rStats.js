@@ -2,17 +2,15 @@
 
 Generated from differences/reports.json by `node scripts/differences.mjs render`; do not edit. One page per report: the text to send, its grounds, the record of the submission and of the answers. The workflow: [../README.md](../README.md#the-workflow).
 
-## draft (45)
+## draft (39)
 
 a draft exists; not sent
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R010](R010.md) | R (stats) | ansari.test | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0242, D0244 |
-| [R015](R015.md) | DescTools | JonckheereTerpstraTest | GitHub issues: https://github.com/AndriSignorell/DescTools/issues (maintainer: Andri Signorell) |  | D0262, D0263 |
 | [R016](R016.md) | epiR | epi.2by2 (OR.strata.score) | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0068 |
 | [R017](R017.md) | Exact | exact.test(method = "boschloo"), two-sided "square" | e-mail: the maintainer of Exact (Peter Calhoun, address in DESCRIPTION) |  | D0071 |
-| [R020](R020.md) | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by) | e-mail: the maintainer of dunn.test (Alexis Dinno, address in DESCRIPTION) |  | D0086 |
 | [R023](R023.md) | R (stats) | residuals.glm (type = "deviance") without residual df | R Bugzilla (https://bugs.r-project.org), product R, component Models |  | D0102 |
 | [R024](R024.md) | R (stats) | optim(method = "CG") (cgmin) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0106 |
 | [R025](R025.md) | nortest | pearson.test | e-mail: the maintainer of nortest (Uwe Ligges, address in DESCRIPTION) |  | D0134 |
@@ -21,7 +19,6 @@ a draft exists; not sent
 | [R028](R028.md) | R (stats) | qhyper near p = 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0220 |
 | [R031](R031.md) | R (base) | merge on several keys | R Bugzilla (https://bugs.r-project.org), product R, component Language |  | D0261 |
 | [R032](R032.md) | R (stats) | quade.test with a missing value | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0280 |
-| [R033](R033.md) | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0) | e-mail: the maintainers of expm (expm-developers@lists.R-forge.R-project.org) |  | D0286 |
 | [R036](R036.md) | R (stats) | pbeta and qbeta with a shape 0 or Inf | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0359, D0989 |
 | [R037](R037.md) | R (stats) | integrate over reversed infinite ranges | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0374 |
 | [R038](R038.md) | epiR | epi.ssequb, epi.ssequc, epi.sssupb | e-mail: the maintainer of epiR (Mark Stevenson, address in DESCRIPTION) |  | D0658, D0660, D0661 |
@@ -41,20 +38,17 @@ a draft exists; not sent
 | [R061](R061.md) | R (splines) | backSpline of a decreasing spline | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons |  | D0938 |
 | [R062](R062.md) | R (stats) | free1way (permutation statistic and options(contrasts)) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0943 |
 | [R063](R063.md) | PMCMRplus | dunnettTest, williamsTest (two groups) | e-mail: the maintainer of PMCMRplus (Thorsten Pohlert, address in DESCRIPTION) |  | D0990 |
-| [R064](R064.md) | meta | metacont(sm = "ROM"), metamean(sm = "MLN") with a mean of 0 | GitHub issues: https://github.com/guido-s/meta/issues |  | D0962 |
-| [R070](R070.md) | e1071 | bclust() with the default arguments on values whose squared distances overflow | e-mail: the maintainer of e1071 (David Meyer, address in DESCRIPTION) |  | D1400 |
+| [R070](R070.md) | class | knn1() on values whose squared distances overflow (reached through e1071's bclust) | e-mail: the maintainer of e1071 (David Meyer, address in DESCRIPTION) |  | D1400 |
 | [R071](R071.md) | MASS | theta.ml (and glm.nb through it) | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1406 |
-| [R072](R072.md) | MASS | theta.ml, theta.md, theta.mm with a fitted model | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1407 |
 | [R073](R073.md) | MASS | theta.md | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1408 |
 | [R074](R074.md) | MASS | theta.ml | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1406 |
-| [R075](R075.md) | MASS | negative.binomial()$dev.resids, glm.nb | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1409 |
 | [R076](R076.md) | MASS | lda (matrix method), predict.lda | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1449 |
 | [R077](R077.md) | R (stats) | smooth (kind "3", endrule "Tukey", three values) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1219 |
 | [R078](R078.md) | R (stats) | cpgram (the frequencies plotted and the band) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1472 |
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (52)
+## candidate (48)
 
 worth reporting; nothing drafted or decided yet
 
@@ -65,7 +59,6 @@ worth reporting; nothing drafted or decided yet
 | [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
 | [R082](R082.md) | emmeans | emmeans with mode "prob", "cum.prob", "exc.prob" or "mean.class" on a clm grid without estimable rows | https://github.com/rvlenth/emmeans/issues |  | D1554 |
 | [R083](R083.md) | emmeans | the help of emmeans()'s offset argument | https://github.com/rvlenth/emmeans/issues |  | D1549 |
-| [R086](R086.md) | R (stats) | glm, lm, qr (rank with several nearly equal columns) |  |  | D1670 |
 | [R087](R087.md) | R (stats) | mauchly.test |  |  | D1697 |
 | [R088](R088.md) | R (stats) | prop.test (two groups with p given) |  |  | D1656 |
 | [R089](R089.md) | R (stats) | factanal (promax, scores = "regression") |  |  | D1677 |
@@ -73,10 +66,8 @@ worth reporting; nothing drafted or decided yet
 | [R092](R092.md) | R (stats) | optim (method = "CG", value and par) |  |  | D0106 |
 | [R093](R093.md) | R (stats) | loess (weights, one.delta and two.delta) |  |  | D1671 |
 | [R094](R094.md) | R (stats) | loess (family = "symmetric" with a gross outlier) |  |  | D1672 |
-| [R095](R095.md) | R (stats) | fligner.test, quade.test (ties) |  |  | D1650 |
 | [R096](R096.md) | R (stats) | quade.test (all values tied) |  |  | D1596 |
 | [R097](R097.md) | R (stats) | quantile (types 1 to 3) |  |  | D1680 |
-| [R098](R098.md) | R (stats) | predict.lm, predict.glm (non-estimable predictions) |  |  | D1700 |
 | [R099](R099.md) | R (stats) | psmirnov (missing z) |  |  | D1676 |
 | [R100](R100.md) | survival | summary.survfit (se(rmean) of a robust curve) |  |  | D1696 |
 | [R102](R102.md) | PMCMRplus | manyOneUTest (sign of the statistic), pageTest (continuity correction) |  |  | D1596 |
@@ -102,7 +93,6 @@ worth reporting; nothing drafted or decided yet
 | [R125](R125.md) | mcr | mcreg (Passing-Bablok, decimals) |  |  | D1681 |
 | [R126](R126.md) | readxl | read_excel (escapes in formula text, quotes in a sheet name of range) |  |  | D1685 |
 | [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  | D1606 |
-| [R128](R128.md) | R (stats) | wilcox.test (conf.int = TRUE, normal approximation) |  |  | D1651 |
 | [R129](R129.md) | afex |  |  |  | D1722 |
 | [R130](R130.md) | R (stats) |  |  |  | D1723 |
 | [R131](R131.md) | forecast |  |  |  | D1730 |
@@ -159,7 +149,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (22)
+## withdrawn (32)
 
 not to be reported (decided against)
 
@@ -169,10 +159,13 @@ not to be reported (decided against)
 | [R009](R009.md) | forecast | croston |  |  | D0805 |
 | [R013](R013.md) | forecast | auto.arima stepwise search |  |  | D0803 |
 | [R014](R014.md) | forecast | meanf |  |  | D0807 |
+| [R015](R015.md) | DescTools | JonckheereTerpstraTest | GitHub issues: https://github.com/AndriSignorell/DescTools/issues (maintainer: Andri Signorell) |  | D0262, D0263 |
 | [R019](R019.md) | R (stats) | mcnemar.test (continuity correction) |  |  | D0081 |
+| [R020](R020.md) | dunn.test | step-wise adjustments (holm, hs, hochberg, bh, by) | e-mail: the maintainer of dunn.test (Alexis Dinno, address in DESCRIPTION) |  | D0086 |
 | [R022](R022.md) | R (stats) | gaussian()$aic with prior weights 0 |  |  | D0101 |
 | [R029](R029.md) | R (base) | besselY for large x and fractional order |  |  | D0231 |
 | [R030](R030.md) | R (base) | isSymmetric (used by eigen) |  |  | D0260 |
+| [R033](R033.md) | expm | expm(method = "Pade" \| "Taylor" \| ..., order = 0) | e-mail: the maintainers of expm (expm-developers@lists.R-forge.R-project.org) |  | D0286 |
 | [R034](R034.md) | R (base) | qr.solve of a LAPACK QR |  |  | D0289 |
 | [R035](R035.md) | R (stats) | mauchly.test with one tested dimension |  |  | D0346 |
 | [R040](R040.md) | forecast | easter(easter.mon = TRUE) |  |  | D0805 |
@@ -180,10 +173,17 @@ not to be reported (decided against)
 | [R051](R051.md) | R (stats) | nlminb on an exactly quadratic objective | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0915 |
 | [R056](R056.md) | R (stats) | makeARIMA (non-stationary phi, SSinit) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0931 |
 | [R058](R058.md) | R (stats) | acf2AR (a sequence that is not positive definite) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0933 |
+| [R064](R064.md) | meta | metacont(sm = "ROM"), metamean(sm = "MLN") with a mean of 0 | GitHub issues: https://github.com/guido-s/meta/issues |  | D0962 |
 | [R065](R065.md) | R (stats4) | profile(<mle>, which = "name") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0968 |
 | [R066](R066.md) | forecast | tsoutliers (seasonal series, adjacent outliers) | GitHub issues: https://github.com/robjhyndman/forecast/issues |  |  |
+| [R072](R072.md) | MASS | theta.ml, theta.md, theta.mm with a fitted model | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1407 |
+| [R075](R075.md) | MASS | negative.binomial()$dev.resids, glm.nb | e-mail: the maintainer of MASS (Brian Ripley, address in DESCRIPTION) |  | D1409 |
+| [R086](R086.md) | R (stats) | glm, lm, qr (rank with several nearly equal columns) |  |  | D1670 |
 | [R091](R091.md) | R (stats) | splinefun (method = "monoH.FC") |  |  | D1624 |
+| [R095](R095.md) | R (stats) | fligner.test, quade.test (ties) |  |  | D1650 |
+| [R098](R098.md) | R (stats) | predict.lm, predict.glm (non-estimable predictions) |  |  | D1700 |
 | [R101](R101.md) | survival | survfit (stype 1 with ctype 2, robust: std.err and logse) |  |  | D0633 |
 | [R107](R107.md) | mvtnorm | pmvt, pmvnorm (a singular correlation matrix rounded to 3 or 6 digits) |  |  | D1623 |
 | [R115](R115.md) | ordinal | clm (scale covariate far from 0) |  |  | D1640 |
 | [R122](R122.md) | metafor | rma (ML, REML with two maxima) |  |  | D1687 |
+| [R128](R128.md) | R (stats) | wilcox.test (conf.int = TRUE, normal approximation) |  |  | D1651 |

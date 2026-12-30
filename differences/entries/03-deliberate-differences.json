@@ -689,8 +689,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's outputs (experiments/na143-review-probe2.txt); the documentation says na.omit drops the incomplete cases; the outside reader finds no earlier report, unchanged in MASS 7.3-66 (experiments/na143-chatgpt-answer.md)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R076"
@@ -7801,8 +7801,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- **The continuity correction of `propTest` for two groups with given `p`** (1.49.2): it does not exceed the distance, as R's help page says; `prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` gives X-squared 0.15 for a perfect fit, rStats.js 0 and p 1.",
-        "ja": "- **`p` を与えた 2 群の `propTest` の連続修正** (1.49.2): R のヘルプの説明どおり、修正は隔たりを超えません。`prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` は完全に合うデータで X-squared 0.15 を出しますが、rStats.js は 0、p 1 です。"
+        "en": "- **The continuity correction of `propTest` for two groups with given `p`** (1.49.2): it does not exceed the distance, as R does for one group (R's help page does not describe two groups with p given); `prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` gives X-squared 0.15 for a perfect fit, rStats.js 0 and p 1.",
+        "ja": "- **`p` を与えた 2 群の `propTest` の連続修正** (1.49.2): 1 群のときの R と同じく、修正は隔たりを超えません (`p` を与えた 2 群について、R のヘルプに記述はありません)。`prop.test(c(5, 10), c(10, 20), p = c(.5, .5))` は完全に合うデータで X-squared 0.15 を出しますが、rStats.js は 0、p 1 です。"
       },
       "functions": [
         "propTest"
@@ -7817,8 +7817,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R088"
@@ -8806,8 +8806,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R087"
@@ -11020,8 +11020,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R098"

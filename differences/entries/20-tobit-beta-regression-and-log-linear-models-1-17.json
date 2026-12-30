@@ -1178,8 +1178,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the outside reader's account of the method (experiments/glmnb142-chatgpt-answer2.md, from MASS 7.3-66 in words and formulas) reproduces R's iterates to 1e-14 (probe 6); the likelihoods at both values computed"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R071",
@@ -1249,11 +1249,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer2.md): the fit's prior weights are not taken, probably an oversight; probe 6 and 10 cases of the covering arrays to 1e-14"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R072"
@@ -1318,8 +1318,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "probe 6: R's path follows the outside reader's account of the method to 1e-14 up to 1e12, where the signs are lost in cancellation; the deviance is increasing in theta with no root"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R073"
@@ -1385,11 +1385,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the outside reader (experiments/glmnb142-chatgpt-answer3.md: the deviance takes y log(max(1, y)/mu), no earlier report, unchanged in 7.3-66) and probe 8: the unit deviance at mu = y is 0.693 at y = 0.5, a saturated fit has deviance 2.03"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R075"
@@ -2277,8 +2277,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md)"
       },
       "reports": [
         "R128"
