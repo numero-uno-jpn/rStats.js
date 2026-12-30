@@ -1,0 +1,4 @@
+import { makeCase, scripts } from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/cases.mjs";
+const T=process.env.T,A=await import(`${T}/before.mjs`),B=await import(`${T}/next.mjs`);
+const f=(L,t)=>{let c=t.slice(t.indexOf("const d = "));c=c.slice(0,c.indexOf("\n",c.indexOf("\nconst fit")+1));try{const z=new Function("R",c+"\nreturn fit;")(L);let q;try{q=L.geeQIC(z).QIC}catch(e){q=String(e)}return JSON.stringify([z.coefficients,z.covariance,z.alpha,z.scale,z.iterations,z.warnings,q])}catch(e){return String(e).slice(0,60)}};
+let n=0,same=0,fix=[],other=[];const e={};const end=Date.now()+45000;for(let s=+process.argv[2];Date.now()<end;s++){let t;try{t=scripts(makeCase("geeglm",s,s%2===0)).js}catch{continue}n++;const a=f(A,t),b=f(B,t);if(a===b){same++;if(a[0]!=="[")e[a]=(e[a]??0)+1}else(a[0]!=="["?fix:other).push([s,a.slice(0,60),b.slice(0,90),b[0]==="["?JSON.parse(b).at(-1):""])}console.log({n,same,fixed:fix.length},fix.slice(0,6),other.slice(0,5),e)
