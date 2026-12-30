@@ -208,6 +208,60 @@
       ]
     },
     {
+      "id": "D1761",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **Robust standard errors of `coxph` beside a far value of the covariate**: 26 rows, weights 0.003 to 22, x1 mostly below 65 and one 149. survival gives 0.3923 for x1; with x1 divided by its standard deviation the same fit gives 0.1230 in the first units. The score residuals summed with 60 digits give 0.0802584586, the value of rStats.js in both. Coefficients, model-based standard errors and likelihood agree, and there is no warning.",
+        "ja": "- **遠く離れた値のある共変量での `coxph` の頑健標準誤差**: 26 行で、重みは 0.003〜22、x1 はほとんどが 65 以下で 1 つだけ 149 の例です。survival は x1 に 0.3923 を返し、x1 を標準偏差で割った同じ当てはめでは、元の単位で 0.1230 になります。スコア残差を 60 桁で足すと 0.0802584586 で、rStats.js の値と一致します。係数・モデルによる標準誤差・尤度は一致し、警告はありません。"
+      },
+      "functions": [
+        "coxph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [
+        "R146"
+      ],
+      "evidence": [
+        "experiments/r-faults-1521/given-cox-robust.txt",
+        "experiments/r-faults-1521/given-cox-robust.R",
+        "experiments/r-faults-1521/given-cox-robust-exact.py",
+        "experiments/r-faults-1521/given-cox-robust-exact.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:output",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D1641",
       "kind": "item",
       "section": {
@@ -1731,7 +1785,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/r-faults-1521/repro.R"
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-faults-1521/given-lda-cv-far.txt"
       ],
       "followUp": [],
       "review": {
@@ -1886,6 +1941,104 @@
       "tags": [
         "area:regression",
         "pkg:MASS"
+      ]
+    },
+    {
+      "id": "D1763",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **`summary` of `rlm` with a covariate of large units**: with x2 near 1e14, MASS stops with \"system is computationally singular\". With x2 divided by 1e14 it gives the estimates and standard errors that rStats.js gives in both units.",
+        "ja": "- **単位の大きい共変量での `rlm` の `summary`**: x2 が 1e14 前後のとき、MASS は \"system is computationally singular\" で止まります。x2 を 1e14 で割ると、rStats.js がどちらの単位でも返す推定値と標準誤差になります。"
+      },
+      "functions": [
+        "rlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/given-rlm-units.txt",
+        "experiments/r-faults-1521/given-rlm-units.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:degenerate",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1762",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.1",
+      "text": {
+        "en": "- **The estimates of `polr` beside a far value of the covariate**: 296 rows, x1 near 26 and one 225.6. The probability of that row is a difference of two values next to 1 in MASS, which loses its digits; polr then ends away from the maximum, at places that depend on the units (coefficient of x1 -0.1669, log-likelihood shown -452.826; standardized -451.847, where the exact one is -453.032). With 50 digits the gradient is 0 at the estimates of rStats.js (-0.16976, log-likelihood -452.85309).",
+        "ja": "- **遠く離れた値のある共変量での `polr` の推定値**: 296 行で、x1 は 26 前後、1 つだけ 225.6 の例です。MASS はその行の確率を 1 に近い 2 つの値の差で求めるので桁を失い、最大から離れた、単位で変わる所で終わります (x1 の係数 -0.1669、表示の対数尤度 -452.826。標準化すると表示は -451.847 で、正確な値は -453.032)。50 桁の計算では、rStats.js の推定値 (-0.16976、対数尤度 -452.85309) で傾きが 0 です。"
+      },
+      "functions": [
+        "polr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1521/polr-far-tail.txt",
+        "experiments/r-faults-1521/polr-far-tail.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-30"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:MASS",
+        "topic:cancellation",
+        "topic:scale"
       ]
     },
     {

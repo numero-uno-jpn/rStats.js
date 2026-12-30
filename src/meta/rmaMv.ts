@@ -2368,6 +2368,29 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
       smoothStarts(model, free, innerTerms, opt.theta, total, validG, best.map((z) => z.theta), [], 500, true).forEach(take);
     }
   }
+  // A correlation that ended on a bound can have a higher maximum close to it, which the steps of the searches above pass over
+  // (AR: -21.113 at 0.966 for -21.322 at 1): the likelihood with the correlation held at points towards the bound, the
+  // other components maximised, and the search from the highest of them that stands above its neighbours (1.52.1,
+  // rmaMv#2400002757)
+  if (!follow && !matrices) for (const [i, s] of free.entries()) {
+    if (!isRho(s) || s.inert === true || !Number.isFinite(s.upper)) continue;
+    const width = s.upper - s.lower, end = opt.theta[i]! >= s.upper - 1e-6 * width ? s.upper : opt.theta[i]! <= s.lower + 1e-6 * width ? s.lower : undefined;
+    if (end === undefined) continue;
+    const held: Found[] = [];
+    let from = opt.theta;
+    for (const by of [0.0005, 0.0015, 0.004, 0.01, 0.02, 0.04, 0.08, 0.15, 0.25]) {
+      const r = end === s.upper ? end - by * width : end + by * width, hold = (b: readonly number[]): number[] => b.map((v, j) => (j === i ? r : v));
+      const o = settle(model, innerTerms, free, hold(from), hold(lowerB), hold(upperB), total, -1, 0, Infinity, 30);
+      if (o === undefined) break;
+      held.push(o); from = o.theta;
+    }
+    const peak = held.filter((z, j) => z.ll > (held[j - 1]?.ll ?? opt!.cur.ll) && z.ll >= (held[j + 1]?.ll ?? -Infinity)).sort((a, b) => b.ll - a.ll)[0];
+    if (peak === undefined) continue;
+    try {
+      const o = ascend(peak.theta, maxiter);
+      if (o.cur.ll > opt.cur.ll + 1e-7 * (1 + Math.abs(opt.cur.ll) * 1e-3)) opt = o;
+    } catch { /* (the fit found stands) */ }
+  }
   // (a term with several variances and one correlation: a maximum at a correlation of 1 or a variance of 0 is often far from the others)
   if (!follow && !matrices && innerTerms.some(isPair) && free.length > 2) {
     const reach = (from: readonly (readonly number[])[], steps: number): Found[] => from

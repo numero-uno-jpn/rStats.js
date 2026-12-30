@@ -1,0 +1,12 @@
+-- x2 over 1 
+ERR system is computationally singular: reciprocal condition number = 9.76637e-17 
+-- x2 over 1e+14 
+                        Value       Std. Error
+(Intercept)  1.3276301342e+00 4.7563175095e-01
+x1          -6.8934048864e-03 1.9223893240e-03
+z           -5.9342393606e-17 8.4458926632e-17
+-- default accuracy, scaled 
+                       Value      Std. Error
+(Intercept)  1.3277334487559 0.4755651636083
+x1          -0.0068937015630 0.0019221201939
+I(x2/1e+14) -0.0059337932543 0.0084447102578

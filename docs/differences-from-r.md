@@ -19,9 +19,9 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (163)
-- [Where R fails and rStats.js returns a value](#r-fails) (428)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (290)
+- [Where R is in error](#r-bug) (164)
+- [Where R fails and rStats.js returns a value](#r-fails) (429)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (291)
 - [Deliberate differences](#design-choice) (735)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -220,6 +220,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1610 | 1.49.2 | Weighted deviance residuals of `coxph` | (`coxphResiduals`, `type: "deviance"`, `weighted: true`, 1.49.2): rStats.js gives √w times the unweighted residual, so that the squares add up to the weighted deviance. R puts w times the martingale residual into the deviance formula: the same for a censored row, another number for an event, and NaN with a warning where that exceeds 1. | error of R: confirmed |
 | D1696 | 1.49.2 | se(rmean) of a robust curve | (`survfit`, 1.49.2): the standard error of the restricted mean is that of the (infinitesimal) jackknife, as those of the curve; survival gives one that is not robust. | R: survival; error of R: confirmed; reports: R100 |
 | D1758 | 1.52.1 | `survreg` with `strata()` for the scale can end far from the maximum, without a warning | on 35 ordinary rows (times 1 to 56, one covariate, two strata, Weibull) survival gives the log-likelihood -1584.5, a scale of 2.8e-151 in one stratum and standard errors near 1e-107. The maximum of the likelihood written out is -83.477, with the scales 0.292 and 1.152, as in rStats.js; survreg stays there when started from it. At its own estimates the likelihood is 0 (a log of minus infinity). See also D1300. | R: survival; error of R: suspected; reports: R145 |
+| D1761 | 1.52.1 | Robust standard errors of `coxph` beside a far value of the covariate | 26 rows, weights 0.003 to 22, x1 mostly below 65 and one 149. survival gives 0.3923 for x1; with x1 divided by its standard deviation the same fit gives 0.1230 in the first units. The score residuals summed with 60 digits give 0.0802584586, the value of rStats.js in both. Coefficients, model-based standard errors and likelihood agree, and there is no warning. | R: survival; error of R: suspected; reports: R146 |
 
 <a id="r-bug-meta-analysis"></a>
 
@@ -694,6 +695,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1640 | 1.49.2 | A covariate far from 0, with its square, products or as a random slope | (a calendar year, a date; `coxph`, `survreg`, `crr`, `clogit`, `coxme`, `clm`, `clmm`, `polr`, `rq` and the functions on their fits, 1.49.2): the fits are made on centred or orthogonal columns and are those of the covariate at the origin. R fits the columns as given: with x + 45000 and x z, its coxph stops at a log-likelihood of −230.466 (maximum −228.634) and clmm at −80.509 (−76.888), with warnings; a scale covariate at + 2000 leaves clm short of the maximum, clmm with a random slope at + 200 stops, and coxph and survreg drop columns as singular (NA). A column is dropped here only where it is a combination of the others up to rounding; at some 1e8 times the spread x² is lost for every double-precision fit. | Mixed models, Survival analysis; R: coxme; reports: R115 |
 | D1738 | 1.52.1 | The summary of `polr` with a covariate in large units | with x near 1e10 the Hessian of MASS's `polr` holds NA and its `summary` stops ("infinite or missing values in 'x'"); with x divided by 1e10 it gives the table. rStats.js gives it in both units. | R: MASS |
 | D1756 | 1.52.1 | `polr` with one far value of the covariate | with 50 rows, x1 near 1000024 and one value at 1010024.7, MASS's `polr` stops ("initial value in 'vmmin' is not finite"), also with x1 standardized and without the offset. rStats.js gives the deviance 109.73666 and the coefficient -7.65266e-5 (SE 1.56569e-4), the maximum of the likelihood written out. | R: MASS |
+| D1763 | 1.52.1 | `summary` of `rlm` with a covariate of large units | with x2 near 1e14, MASS stops with "system is computationally singular". With x2 divided by 1e14 it gives the estimates and standard errors that rStats.js gives in both units. | R: MASS |
 
 <a id="r-fails-mixed-models"></a>
 
@@ -1231,6 +1233,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1754 | 1.52.1 | The standard errors of `polr` with a covariate that has a far value | with one x at 4250 among values mostly below 100, MASS's `polr` gives 0.000946 for the coefficient, and 0.00189 with x divided by 100, at the same deviance. The Hessian of the likelihood written out gives 0.00189, as rStats.js does in both units. | R: MASS |
 | D1757 | 1.52.1 | `geeglm` with very unequal weights and AR(1) | with 29 rows and weights from 0.02 to 127, geepack does not converge (its error code is 1), and the estimates change with `maxit`: a slope of -42.51, -42.70 and -42.60 at 25, 100 and 1000. They do not solve the estimating equation at the correlation geepack reports (-43.13 there). rStats.js converges at a slope of -42.94, the solution at its correlation of 0.2356. | R: geepack |
 | D1760 | 1.52.1 | `geeglm` with `corstr = "ar1"` that has not converged, without a warning | on 24 ordinary rows (8 clusters of 3, weights 1 to 3, an offset) geepack stops at its 25 iterations with a standard error of 0.7448 and only the code `geese$error` 1 to tell it. The correlation goes back and forth between iterations (0.273, 0.024, 0.249, ...). With `maxit = 1000` it converges to 0.75938, the value of rStats.js, which converges at the default settings. See also D1262. | R: geepack |
+| D1762 | 1.52.1 | The estimates of `polr` beside a far value of the covariate | 296 rows, x1 near 26 and one 225.6. The probability of that row is a difference of two values next to 1 in MASS, which loses its digits; polr then ends away from the maximum, at places that depend on the units (coefficient of x1 -0.1669, log-likelihood shown -452.826; standardized -451.847, where the exact one is -453.032). With 50 digits the gradient is 0 at the estimates of rStats.js (-0.16976, log-likelihood -452.85309). | R: MASS |
 
 <a id="r-inaccurate-mixed-models"></a>
 

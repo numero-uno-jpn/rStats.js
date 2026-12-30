@@ -6480,5 +6480,35 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R146",
+    "title": "coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-30",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/given-cox-robust.R",
+      "experiments/r-faults-1521/given-cox-robust.txt"
+    ],
+    "entries": [
+      "D1761"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

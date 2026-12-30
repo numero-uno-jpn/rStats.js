@@ -1,0 +1,22 @@
+Loading required package: Matrix
+Loading required package: metadat
+Loading required package: numDeriv
+
+Loading the 'metafor' package (version 5.2-1). For an
+introduction to the package please type: help(metafor)
+
+-- k 1 nlminb 
+              b              se            tau2              s2             rho 
+  5.40859177096   0.48007683360   0.96033012642   0.00000000000   0.96582655379 
+             QE              ll 
+210.55312635819 -21.11298309382 
+-- k 1 Nelder-Mead 
+              b              se            tau2              s2             rho 
+  5.40859181010   0.48007701144   0.96033078426   0.00000000000   0.96582659189 
+             QE              ll 
+210.55312635819 -21.11298309382 
+-- k 1 BFGS 
+              b              se            tau2              s2             rho 
+  5.48091511340   0.43814963747   0.74727093644   0.00000000000   0.99999999927 
+             QE              ll 
+210.55312635819 -21.32181541343 

@@ -294,7 +294,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fix1492/Q15/log.md"
+        "experiments/fix1492/Q15/log.md",
+        "experiments/r-faults-1521/given-survfitcox-far.txt"
       ],
       "followUp": [],
       "review": {
