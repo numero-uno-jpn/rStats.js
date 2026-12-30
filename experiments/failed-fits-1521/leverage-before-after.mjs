@@ -1,0 +1,4 @@
+import { makeCase, scripts } from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/cases.mjs";
+const T=process.env.T,A=await import(`${T}/before.mjs`),B=await import(`${T}/next.mjs`);let n=0,ch=0,nan=0,bad=[];const end=Date.now()+30000;
+for(let s=+process.argv[2];Date.now()<end;s++){let t;try{t=scripts(makeCase("influence",s,s%2===0)).js}catch{continue}const c=t.slice(t.indexOf("const d = ")).split("\n"),at=c.findIndex(l=>l.startsWith("const fit"));if(!c[at]?.includes("R.lm("))continue;const f=(L)=>{try{const m=new Function("R",c.slice(0,at+1).join("\n")+"\nreturn fit;")(L);return [Array.from(L.lmHatvalues(m)),Array.from(L.lmCooksDistance(m))]}catch(e){return String(e)}};const a=f(A),b=f(B);n++;if(JSON.stringify(a)===JSON.stringify(b))continue;ch++;a[1].forEach((v,i)=>{if(Object.is(v,b[1][i]))return;if(Number.isNaN(b[1][i])&&v<1e-15)nan++;else bad.push([s,i,v,b[1][i],1-a[0][i]])})}
+console.log({n,ch,nan},bad.slice(0,5));

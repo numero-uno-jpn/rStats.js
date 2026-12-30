@@ -19,6 +19,16 @@ const LM_RSTANDARD_KEYS = ["type"] as const;
 
 const EPS = 2 ** -52;
 
+/**
+ * The leverages with 1 where they are 1 but for the rounding of Q: within 10 eps, as R, or within 1e-13 where the
+ * residual is 0 beside (1 - h) s. (A row whose leverage is truly 1 - 1e-14 has a deletion residual r / (1 - h) with a
+ * standard deviation of 1e7 s; one below 0.001 s is that of a row alone in its level, whose Cook's distance came out as
+ * 5e-36 for NaN: 1.52.1, influence#2400000993)
+ */
+export function wholeLeverages(h: readonly number[], r: readonly number[], s: number): number[] {
+  return h.map((v, i) => (v > 1 - 10 * EPS || (v > 1 - 1e-13 && Math.abs(r[i]!) < 1e-3 * (1 - v) * s) ? 1 : v));
+}
+
 /** A glm fit has its own measures: on the working scale the lm formulas gave NaN */
 export function checkLmFit(fit: LmResult): void {
   if ((fit as { priorWeights?: unknown }).priorWeights !== undefined) throw new TypeError("This function is for an lm fit; for a glm fit use the glm functions (glmHatvalues, glmCooksDistance, ...)");
@@ -42,11 +52,11 @@ function influenceRows(fit: LmResult): { h: number[]; r: number[]; e: number[] }
     const wi = w?.[i] ?? 1;
     if (!(wi > 0)) return;
     const hi = hq[k++] ?? 0;
-    h.push(hi > 1 - 10 * EPS ? 1 : hi);
+    h.push(hi);
     r.push(Math.sqrt(wi) * res);
     e.push(res);
   });
-  return { h, r, e };
+  return { h: wholeLeverages(h, r, fit.sigma), r, e };
 }
 
 /**

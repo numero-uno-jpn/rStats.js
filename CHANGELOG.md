@@ -47,6 +47,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `nls`: "step factor reduced below minFactor" or "singular gradient" from a start far from the solution, on about 1 in 3,000 random data sets where R's `nls` has a result. The fit is now tried again with R's rule for the length of the steps, not more than twice the last one. Fits that succeeded are unchanged.
 - `glmNb` with `link: "sqrt"`: "inner loop 2; cannot correct step size" where a fitted mean is 0 at the maximum, as in a group whose only count is 0.
 - `geeglm`: "singular working information matrix" where geepack has a result, on about 1 in 200 random data sets. The steps could pass far beyond the solution, and are then tried again shorter; and the fit with the independence correlation, needed for QIC only, stopped the whole where it has no solution (a group whose counts are all 0). Now only `geeQIC` is `NaN` then, with a warning. Separated data and constant responses are still an error.
+- `lmCooksDistance`, `lmRstandard`, `lmRstudent`, `lmInfluenceMeasures`: a row alone in its factor level has leverage 1, and these are `NaN` for it. In about 1 in 2,000 random data sets the leverage came out as 1 - 4e-15 by rounding, with values like 5e-36.
 
 ## 1.52.0 - 2026-12-29
 
