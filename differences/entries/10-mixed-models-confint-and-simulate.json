@@ -121,8 +121,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "the profiled ML deviance of lme4 profile (centre sd 1.0602, sigma 1.0961 = the ML fit) computed by hand: the 95% cutoff qchisq(.95, 1) is reached at sig01 0.115320, not 0.1387 (R spline between profile points 0.0631 and 0.3166)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the precision of an interpolated profile"
       },
       "reports": [],
       "evidence": [

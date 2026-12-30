@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 286 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 424 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 165 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 731 | rStats.js の設計上の選択 |
+| `r-bug` | 164 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 732 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -21,9 +21,9 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1533 | 該当しない |
-| `suspected` | 35 | 疑い |
-| `confirmed` | 141 | 確定 |
-| `not-a-bug` | 39 | 誤りではない |
+| `suspected` | 28 | 疑い |
+| `confirmed` | 146 | 確定 |
+| `not-a-bug` | 41 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 266 | 11 | 232 | 13 | 10 |  |  |  |
-| 意図的な違い | 356 | 24 | 35 | 27 | 251 | 6 | 2 | 11 |
+| 意図的な違い | 356 | 24 | 35 | 26 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -92,7 +92,7 @@
 | 一般化線形モデル (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 161 | 22 | 34 | 4 | 85 | 7 | 1 | 8 |
-| 混合モデル (`mixed-models`) | 108 | 18 | 24 | 12 | 48 |  | 3 | 3 |
+| 混合モデル (`mixed-models`) | 108 | 18 | 24 | 11 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 129 | 7 | 31 | 12 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 95 | 17 | 15 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 56 | 7 | 11 | 4 | 28 |  | 5 | 1 |
@@ -113,7 +113,7 @@
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 499 | 75 | 116 | 39 | 240 | 13 | 8 | 8 |
-| `lme4` | 70 | 11 | 13 | 8 | 33 |  | 3 | 2 |
+| `lme4` | 70 | 11 | 13 | 7 | 34 |  | 3 | 2 |
 | `metafor` | 53 | 12 | 11 | 3 | 21 | 6 |  |  |
 | `emmeans` | 49 | 8 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 42 | 6 | 12 | 3 | 17 | 2 | 1 | 1 |
@@ -211,7 +211,7 @@
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 275 | 反復と最適化: 止まる所、最大点、初期値 | 68 | 55 | 12 | 109 | 11 | 4 | 16 |
-| `random` | 158 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 19 | 84 | 3 | 8 | 3 |
+| `random` | 158 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 18 | 85 | 3 | 8 | 3 |
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 78 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 13 | 10 | 43 | 1 |  | 1 |
 | `interface` | 128 | 入出力: 名前、引数、オプション、結果の形 | 1 | 22 | 6 | 85 | 5 | 9 |  |
@@ -221,7 +221,7 @@
 | `r-version` | 88 | R やパッケージの版による | 30 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 183 | 重み (ケース・度数・抽出) | 13 | 40 | 20 | 89 | 11 | 7 | 3 |
+| `weights` | 183 | 重み (ケース・度数・抽出) | 13 | 40 | 19 | 90 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | 日付と暦 | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## 版ごと
@@ -272,7 +272,7 @@
 | 1.45.0 | 6 |  | 2 |  | 4 |  |  |  |
 | 1.45.1 | 7 |  | 2 |  | 3 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 82 | 9 | 17 | 19 | 22 | 9 | 1 | 5 |
+| 1.47.0 | 82 | 9 | 17 | 18 | 23 | 9 | 1 | 5 |
 | 1.48.0 | 26 | 4 | 1 | 4 | 6 | 2 | 8 | 1 |
 | 1.49.2 | 109 | 16 | 7 | 34 | 49 | 1 |  | 2 |
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
@@ -480,8 +480,7 @@
 | D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
 | D1569 | 確定 | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
 | D1570 | 確定 | emmeans, lmerTest |  | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
-| D1573 | 確定 | lme4 |  | 重みつき lmer のセミパラメトリック・ブートストラップ (type: "semiparametric" の bootMerLmer; 1.48.0): rStats.js は正の重みの行のピアソン残差 √w r … |
-| D1576 | 疑い | lmerTest |  | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
+| D1576 | 確定 | lmerTest |  | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
 | D1580 | 疑い | lme4 |  | newdata なしで se.fit つきの変量部分の予測 (行の欠けた当てはめの randomOnly: true と seFit: true の lmerPredict; 1.48.0): lme4 2.0.6 の … |
 | D1093 | 確定 | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
@@ -494,14 +493,13 @@
 | D0658 | 確定 | epiR | R038 | 同等性の検出力 (epiSsequb・epiSsequc): epiR の検出力は負になることがあり (epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40) … |
 | D0660 | 確定 | epiR | R038 | 平均の equality の検出力 (epiSsequc、type: "equality"): epiR は内部のエラー (object 'n.treat' not found) で止まります。rStats.js … |
 | D0661 | 確定 | epiR | R038 | 割付が不均等な場合の比率の優越性の検出力 (epiSssupb): epiR の値は、出力から見つけたどの式にも従いません。 rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR … |
-| D1599 | 疑い | epiR |  | 真の差が帰無の側にあるときの標本サイズ (epiSssupb、epiSssupc、epiSsequb、epiSsequc, 1.49.2): epiR は有限の人数を返します (検出力は 1 … |
+| D1599 | 確定 | epiR |  | 真の差が帰無の側にあるときの標本サイズ (epiSssupb、epiSssupc、epiSsequb、epiSsequc, 1.49.2): epiR は有限の人数を返します (検出力は 1 … |
 | D0663 | 確定 | exact2x2 | R039 | errbound = 0 の powerPaired2x2: exact2x2 の値は正確な検出力ではありません (pb = 0.5、pc = 0.3、 npairs = 40 で … |
-| D1598 | 疑い | exact2x2 |  | 帰無のオッズ比が 1 でない powerPaired2x2 (1.49.2): exact2x2 は裾を pb と pc の大小で決めます。rStats.js は pb と、pc … |
+| D1598 | 確定 | exact2x2 |  | 帰無のオッズ比が 1 でない powerPaired2x2 (1.49.2): exact2x2 は裾を pb と pc の大小で決めます。rStats.js は pb と、pc … |
 | D1076 | 確定 | powerSurvEpi |  | パイロットデータの powerCT と ssizeCT (1.35.0): powerSurvEpi は対照群の最初の時間の lambda で、その時間の打ち切りを失敗として数えます ((d_1 + c_1) / … |
-| D1597 | 疑い | WebPower |  | 負の r の WebPower の wp.correlation (wpCorrelation, 1.49.2): \|r\| をとるので、rho0 が 0 以外だと r = −0.3 の検出力が 0.3 の値になり、r … |
+| D1597 | 確定 | WebPower |  | 負の r の WebPower の wp.correlation (wpCorrelation, 1.49.2): \|r\| をとるので、rho0 が 0 以外だと r = −0.3 の検出力が 0.3 の値になり、r … |
 | D1606 | 確定 | pwr | R127 | 片側で sig.level が 0.5 を超える pwr.r.test (pwrRTest, 1.49.2): pwr は臨界の相関を正の平方根にとるので、1 − sig.level の検出力になります (r = … |
 | D1683 | 疑い | base-r |  | powerPropTest の未知の割合 (1.49.2): [0, 1] の中の根を返します。既知の割合の通常の側にあればそれを、なければ反対側のものを R の警告つきで、どちらにもなければエラーです。R … |
-| D1590 | 確定 | base-r, lme4 |  | 変量効果の sd の境界付近でのプロファイルの区間の端 (confintLmer、sig01、1.48.0): lme4 は粗い格子のプロファイル点を通るスプラインで補間します。オフセット付きの 4 群の当てはめ (y … |
 | D1051 | 確定 | lme4 |  | 分散パラメータのある family のブートストラップの標準偏差 (method: "boot" の confintGlmer、1.35.0): lme4 の confint(method = "boot") … |
 | D1053 | 確定 | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 確定 | lme4 | R138 | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
@@ -527,7 +525,7 @@
 | D1529 | 確定 | ca |  | 能動変数より前にある mjca の補助変数 (mjca の supcol と lambda "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt … |
 | D1668 | 確定 | ca | R111 | lambda "indicator" の mjca の補助カテゴリ (mjca、1.49.2): 主座標と相関は、同じ行をもつ能動カテゴリのものと同じです。ca パッケージは特異値をもう 1 回掛けるので、小さすぎます。 |
 | D1708 | 確定 | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() の 2.2.0 と (2e-10 まで) … |
-| D1594 | 疑い | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
+| D1594 | 確定 | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
 | D1406 | 確定 | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1408 | 確定 | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
 | D1723 | 疑い | base-r | R130 | 丸めだけが違う値のある Kendall の検定 (corTest): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 … |
@@ -542,7 +540,7 @@
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
 | D0801 | 確定 | forecast | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 forecast 9.1.0 … |
 | D0803 | 確定 | forecast | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 forecast 9.1.0 はそう探索します … |
-| D1593 | 疑い | forecast |  | 最初の観測値の後に欠測値がある定数の系列の autoArima (autoArima、1.48.0、forecast 9.1.0): R は 5, NA, 5, 5 に平均なしの ARIMA(0,0,0) を当てはめ … |
+| D1593 | 確定 | forecast |  | 最初の観測値の後に欠測値がある定数の系列の autoArima (autoArima、1.48.0、forecast 9.1.0): R は 5, NA, 5, 5 に平均なしの ARIMA(0,0,0) を当てはめ … |
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
 | D0805 | 確定 | forecast | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
 | D1518 | 確定 | metafor | R123 | 切片のない rma: yi を中心化したかのような Q_E と τ² (rma の intercept: false; 1.47.0): metafor の rma … |
@@ -571,7 +569,7 @@
 | D1496 | 確定 | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
 | D1600 | 疑い | pROC |  | 2 曲線の power.roc.test の kappa (powerRocTest、全面積の DeLong の方法, 1.49.2): pROC は kappa を対照の人数にだけ使い、症例数は kappa … |
 | D1601 | 疑い | pROC |  | 標準偏差が異なる場合と部分面積の Obuchowski の分散 (method: "obuchowski" の varRoc、covRoc、rocTest、powerRocTest, 1.49.2): pROC … |
-| D1595 | 疑い | base-r |  | Error() のある aov の offset() (aov, 1.49.2): rStats.js は Error() がないときと同じく、応答から offset を引きます。R の aov は警告なしに無視します。 |
+| D1595 | 確定 | base-r |  | Error() のある aov の offset() (aov, 1.49.2): rStats.js は Error() がないときと同じく、応答から offset を引きます。R の aov は警告なしに無視します。 |
 | D1067 | 確定 | pROC |  | roc.test の対応のない Venkatraman の検定 (method: "venkatraman" の rocTest、1.35.0): pROC は症例の割合を (m₁ + m₂)/(N₁ + N₂) … |
 | D1068 | 確定 | pROC |  | 最良の閾値での ci.coords (ciCoords、1.35.0): best.policy = "omit" で pROC は反復の列をずらします (警告 "'drop' argument will be … |
 | D0990 | 確定 | PMCMRplus | R063 | 2 群 (比較 1 つ) の dunnettTest と williamsTest: PMCMRplus は "subscript out of bounds" で失敗します。rStats.js はその 1 … |
@@ -721,18 +719,17 @@
 - D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
 - D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
 - D1570 r-bug (confirmed) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
-- D1573 r-bug (confirmed) without a report: - **The semiparametric bootstrap of a weighted lmer** (`bootMerLmer` with `type:
-- D1576 r-bug (suspected) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
+- D1576 r-bug (confirmed) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
 - D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (confirmed) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
 - D1505 r-bug (confirmed) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
 - D1610 r-bug (suspected) without a report: - **Weighted deviance residuals of `coxph`** (`coxphResiduals`, `type: "deviance
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
 - D0644 r-bug (confirmed) without a report: - **crr with cengroup, the variance** (1.35.0; before it `cengroup` was refused)
-- D1599 r-bug (suspected) without a report: - **Sample sizes for a true difference on the side of the null** (`epiSssupb`, `
-- D1598 r-bug (suspected) without a report: - **`powerPaired2x2` with a null odds ratio other than 1** (1.49.2): exact2x2 ta
+- D1599 r-bug (confirmed) without a report: - **Sample sizes for a true difference on the side of the null** (`epiSssupb`, `
+- D1598 r-bug (confirmed) without a report: - **`powerPaired2x2` with a null odds ratio other than 1** (1.49.2): exact2x2 ta
 - D1076 r-bug (confirmed) without a report: - **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the
-- D1597 r-bug (suspected) without a report: - **WebPower's `wp.correlation` with a negative r** (`wpCorrelation`, 1.49.2): i
+- D1597 r-bug (confirmed) without a report: - **WebPower's `wp.correlation` with a negative r** (`wpCorrelation`, 1.49.2): i
 - D1683 r-bug (suspected) without a report: - **An unknown proportion of `powerPropTest`** (1.49.2): a root in [0, 1], on th
 - D1051 r-bug (confirmed) without a report: - **The bootstrap's standard deviations for families with a dispersion** (`confi
 - D1053 r-bug (confirmed) without a report: - **simulate with newdata for a binomial cbind() response** (`simulateGlmer`, 1.
@@ -749,7 +746,7 @@
 - D1559 r-bug (confirmed) without a report: - **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lam
 - D1529 r-bug (confirmed) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
 - D1708 r-bug (confirmed) without a report: - **The standard errors of `coxphWeightit`** (`coxphWeightit`): `vcov: "asympt"`
-- D1594 r-bug (suspected) without a report: - **Terms computed from the treatment or the mediator in `mediate`** (`mediate`,
+- D1594 r-bug (confirmed) without a report: - **Terms computed from the treatment or the mediator in `mediate`** (`mediate`,
 - D1513 r-bug (confirmed) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (confirmed) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1525 r-bug (confirmed) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO
@@ -766,7 +763,7 @@
 - D1496 r-bug (confirmed) without a report: - **meta's Mantel-Haenszel estimate with a missing event count** (`metabin`, `me
 - D1600 r-bug (suspected) without a report: - **`kappa` in `power.roc.test` for two curves** (`powerRocTest`, DeLong's metho
 - D1601 r-bug (suspected) without a report: - **Obuchowski's variance with unequal standard deviations and partial areas** (
-- D1595 r-bug (suspected) without a report: - **`offset()` in `aov` with `Error()`** (`aov`, 1.49.2): rStats.js subtracts th
+- D1595 r-bug (confirmed) without a report: - **`offset()` in `aov` with `Error()`** (`aov`, 1.49.2): rStats.js subtracts th
 - D1067 r-bug (confirmed) without a report: - **roc.test's unpaired Venkatraman test** (`rocTest` with `method: "venkatraman
 - D1068 r-bug (confirmed) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1602 r-bug (suspected) without a report: - **Covariance of two ROC curves of opposite directions** (`covRoc`, `powerRocTe

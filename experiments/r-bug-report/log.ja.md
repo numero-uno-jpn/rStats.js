@@ -215,3 +215,18 @@
 | D1568 | 修正済み | corrected (lme4/lme4 #1057; read, not run) |
 | D1569 | 修正済み | corrected in the development version of lme4 (#192, #1021) |
 | D1570 | バグ | confirmed; the fault is in pbkrtest, so lmerTest and emmeans have it too |
+
+## 7 回目 (Issue #230〜#239、10 件、D 番号の項目)
+
+| 項目 | 判定 | 要点 |
+|---|---|---|
+| D1573 | バグではない | the help page describes it so and calls it experimental (read, not run) |
+| D1576 | バグ | confirmed; not the same as R119 |
+| D1580 | 未確定 | seen in lme4 2.0-6; on hold until the next release (its NEWS has a correction of the length of se.fit under na.exclude) |
+| D1590 | バグではない | the precision of an interpolated profile |
+| D1593 | バグ | confirmed, minor |
+| D1594 | バグ | confirmed, already reported (kosukeimai/mediation #95, open) |
+| D1595 | バグ | confirmed; no word of it in the help page |
+| D1597 | バグ | confirmed; no effect with rho0 = 0 |
+| D1598 | バグ | confirmed |
+| D1599 | バグ | confirmed, to go with R038 |

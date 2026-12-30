@@ -15822,11 +15822,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "From the outputs: the replicates of a weighted fit are the fitted values plus raw residuals at R's sample(), whatever the weights (experiments/w148/b3/15-bootmer-semiparametric.txt)"
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): the help page describes it so and calls it experimental (read, not run)"
       },
       "reports": [],
       "evidence": [
@@ -16026,8 +16026,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "From the outputs: the same fit at both scales, the rows of A and x:A the same, the row of x different (experiments/w148/b3b/03-nagq-weight0-typeII.txt)"
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; not the same as R119"
       },
       "reports": [],
       "evidence": [
@@ -16225,7 +16225,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "From the outputs: se.fit of 24 values for a fit of 23 (fuzz1351-mixed-w148 case 2007)"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): seen in lme4 2.0-6; on hold until the next release (its NEWS has a correction of the length of se.fit under na.exclude)"
       },
       "reports": [],
       "evidence": [
