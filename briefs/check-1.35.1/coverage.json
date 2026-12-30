@@ -515,8 +515,8 @@
   "uncoveredValues": 0,
   "pairs": 512928,
   "uncoveredPairs": 90118,
-  "triples": 287318,
-  "uncoveredTriples": 77391,
+  "triples": 288078,
+  "uncoveredTriples": 77476,
   "axisGaps": 3434,
   "functionsWithAxisGaps": 606
  },
@@ -712,8 +712,8 @@
    "uncoveredValues": 0,
    "pairs": 183437,
    "uncoveredPairs": 50037,
-   "triples": 67458,
-   "uncoveredTriples": 24945,
+   "triples": 67810,
+   "uncoveredTriples": 25028,
    "axisGaps": 1483,
    "functionsWithAxisGaps": 234
   },
@@ -726,8 +726,8 @@
    "uncoveredValues": 0,
    "pairs": 59075,
    "uncoveredPairs": 296,
-   "triples": 19642,
-   "uncoveredTriples": 776,
+   "triples": 20050,
+   "uncoveredTriples": 778,
    "axisGaps": 204,
    "functionsWithAxisGaps": 27
   }
@@ -1026,23 +1026,7 @@
   "accuracy: fitted=undefined": 8
  },
  "exemptReached": [],
- "factorFiles": [
-  "briefs/check-1.35.1/factors/causal.json",
-  "briefs/check-1.35.1/factors/emmeans.json",
-  "briefs/check-1.35.1/factors/io.json",
-  "briefs/check-1.35.1/factors/multivariate.json",
-  "briefs/check-1.35.1/factors/plot.json",
-  "briefs/check-1.35.1/factors/regression.json",
-  "briefs/check-1.35.1/factors/smoothing.json",
-  "briefs/check-1.35.1/factors/timeseries.json",
-  "briefs/check-1.35.1/factors/special.json",
-  "briefs/check-1.35.1/factors/distributions.json",
-  "briefs/check-1.35.1/factors/tests.json",
-  "briefs/check-1.35.1/factors/linalg.json",
-  "briefs/check-1.35.1/factors/descriptive.json",
-  "briefs/check-1.35.1/factors/numerics.json",
-  "briefs/check-1.35.1/factors/mixed.json"
- ],
+ "factorFiles": [],
  "problems": [],
  "uncovered": {
   "functions": [],
@@ -2738,6 +2722,10 @@
     213,
     "af918499186f"
    ],
+   "glm": [
+    83,
+    "dbb25ad385aa"
+   ],
    "glmPredict": [
     60,
     "06ec7a637d34"
@@ -2871,8 +2859,8 @@
     "952ae17fae28"
    ],
    "arima": [
-    111,
-    "b245d95ccd4a"
+    113,
+    "197566a5142c"
    ],
    "autoArima": [
     9,
@@ -28502,8 +28490,8 @@
     "uncovered": 1334
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 352,
+    "uncovered": 83
    }
   },
   "glmAnova": {
@@ -38882,14 +38870,14 @@
    },
    "axisGaps": [],
    "factors": 24,
-   "groups": 1,
+   "groups": 2,
    "pairs": {
     "total": 1939,
     "uncovered": 0
    },
    "triples": {
-    "total": 2045,
-    "uncovered": 111
+    "total": 2453,
+    "uncovered": 113
    }
   },
   "arima0": {

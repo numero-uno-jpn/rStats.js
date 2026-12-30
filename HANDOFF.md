@@ -4,17 +4,16 @@
 タグ `archive/w-1.50` の中の HANDOFF (1.49.3〜1.50.0 の作業中) と `archive/w-1.51` (1.51.0 の作業中)。調べるときは grep で節を探し、全体を読まない。版の中身は CHANGELOG.md、
 R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.md、作業の細かい記録は experiments/。
 
-## ここから再開 (2026-12-31 06:30 時点)
+## ここから再開 (2026-12-31 06:55 時点): 1.52.1 の公開の準備
 
-### 最初にすること: `watch1521m` の丸 1 日分 (14:00 ごろ) を読み、版の差し替えを相談する
+**方針 (ユーザー、2026-12-31)**: 1.52.1 をいったん公開する。これから見つかる修正は 1.52.2 に入れる。1.52.1 で新しく壊れたものが出たときだけ、公開の前に直す。#254 (関数の題名の 8 言語化) は 1.52.2 以降。
 
-- **97 種類の判定は済んだ** (`experiments/fuzz-data-again/open-kinds.ja.md`、`log.ja.md` の最後)。R の側 65、同点 25、rStats.js の誤り 7。例を 3〜5 件ずつ見た判定で、全件ではない。台帳は nucbox に送付済み。台帳にまだ `open` が 261 種類あるが、`watch1521m` で見えていたのは今回の分だけ。
-- **直した誤り** (CHANGELOG の Unreleased): `arima` の CSS-ML (`f3a48930c`)、`nls` と `glmNb` (`95b80fb98`)、`geeglm` (`5f67ccddb`)、`lm` の影響の指標 (`31dc2ca5c`)。前後の比較と関係する試験は合格。**全体の試験はまだ** (公開の前に CI で 1 回)。
-- **登録した R の誤り**: D1766〜D1771 (報告の候補 R147〜R152、未送信)。重いのは D1767・R148: `survfit(coxph, newdata)` の生存率が、基準の人が遠いと 0 になる (survival の `rotterdam` でも起きる)。survival への報告は 1 件ずつユーザーの確認が要る。
-- **差し替え** (都度了承。前に `rstats-fuzz` の `ops/totals.sh` を実行してコミット)。nucbox の版にまだない直し: `geeglm` (2 回分)・`step`・`emmeans`・`arima` (CSS-ML も)・`rmaMv`・`nls`・`glmNb`・`lm` の影響の指標・正確検定の許容幅 (D1764)。
-- **残した弱点**: `arima` の ML で、単位円上に MA の根が 2 つある例 (2400000044p、最大より 0.040 低い)。`clmConfint` は最大のない当てはめで 20〜30 秒かかる。`rlm` の完全な共線、分離したデータの `coxZph`。
-- **その後 (案。未了承)**: 件数の少ない `emmeans`・`clm`・`lmer`・`glmer` を増やす。呼ぶ関数を広げる (今は約 120、公開は 848)。R を使わない検査の 247 種類の内訳を見る。
-- **待っているもの**: #254 の題名を 1.52.1 に入れるかはユーザーの判断待ち。#262 は返信が来た (Studio が mid-p の両側 p 値の定義を 8 言語で追加、`28f790f9`。公開中の 0.3.0 には入らず次の版から。返信不要)。
+- **済んだ準備**: 新しい警告 4 件の登録と 8 言語の訳。`step`・`stepAIC` の仕様と訳 (`scope` があれば both、なければ backward)。日本語 API の訳 (stale 0)。`docs/reliability.md` の R との比較の表 (#259。印は `reliability:random`、元は `reliability/random.json`)。誤りの一覧 `reliability/bugs.json` に 1.51.0〜1.52.1 の 31 件 (RV488〜RV518)。版の番号、CHANGELOG の見出し (日付は公開の日に合わせる)、ROADMAP、大きさの表。関係する試験と検査 (differences・spec・demo・fuzz-coverage) は合格。
+- **残り**: (1) push (その都度了承)、(2) CI で全体の試験を 1 回 (`gh workflow run ci.yml --ref dev/w-1.52 -f full=true`)、(3) 結果で `docs/reliability.md` の試験の件数を直す (`briefs/debug/coverage.json`、今は 2026-12-24 の 18,673 件)、(4) 公開の直前に `rstats-fuzz` の `ops/totals.sh` → `node scripts/reliability-random.mjs <rstats-fuzz> 1.52.1` → `node scripts/reliability.mjs`、(5) main・タグ・npm (下の「公開の手順」)、(6) 公開後に #55 へ版の番号、#259 へ印の名前と表の形を知らせる。
+- **常時運転**: 2026-12-31 06:24 に `~/fuzz/watch1521n` へ差し替えた (版 `428ae5c2a`、種は 2600000000 から、`--before` は公開版の 1.52.0、`--changed geeglm,nls,arima,glmNb,influence,given,rmaMv`)。その後の計算のコードの変更は、警告の一覧だけ。06:41 で約 25 万件、台帳にない R との違いは 0。前の `watch1521m` は約 1,144 万件で終えた。公開の前に報告を読む。
+- **97 種類の判定は済んだ** (`experiments/fuzz-data-again/`)。例を 3〜5 件ずつ見た判定。R の誤りは D1766〜D1771 (報告の候補 R147〜R152、未送信)。
+- **#264 (R-bug-report)**: `dev/w-1.52` を `428ae5c2a` まで push し (ユーザーの了承済み)、新しい候補 19 件を返信した。先方の検証の結果を待つ。
+- **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` の 20〜30 秒、`rlm` の完全な共線、分離したデータの `coxZph`、`multinom` と `geeglm` で 1 件だけ極端に遅い例 (`multinom#2600001367`・`geeglm#2600001728`)、台帳の未判定 (R との比較 61、R を使わない検査 200)、D1660 の sigma2、件数の少ない関数を増やす案。
 
 ### ここまでの経緯 (2026-12-30 16:10 から)
 
