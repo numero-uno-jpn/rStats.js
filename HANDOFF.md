@@ -39,6 +39,8 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **直し方**: 場合分けで済ませず、先に原因を測り、論文を調べて、どの場合にも同じ方法を使う。取り入れた論文は参考文献へ。
 - **記事の更新原稿** (Qiita と dev.to、反映はユーザー): `drafts-articles/` (未コミット。リポジトリに入れるかは未確認なので、消さない)。
 
+- **ファジング (2026-12-31 05:01 の 19 種類)**: すべて判定済み (`experiments/fuzz-data-again/log.ja.md` の最後)。新しい rStats.js の誤りはなし (`emmAt` の 1 種類は、直し済みの D1110)。`glmnet` の経路の長さを D1765 に登録。台帳 `c030a22` を nucbox に送付済み。
+
 ## 今の状態: 1.52.0 を公開済み (2026-12-29)
 
 main f15ade66e (この記録のコミットの前)、タグ v1.52.0。npm の最新は rStats.js 1.52.0。中身は CHANGELOG の 1.52.0。
