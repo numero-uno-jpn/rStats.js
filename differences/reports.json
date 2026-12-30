@@ -6628,5 +6628,34 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R151",
+    "title": "survfit.coxph(newdata=): \"factor g has new levels\" for a level that only incomplete rows of the data have",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1521/coxph-lost-level.R"
+    ],
+    "entries": [
+      "D1770"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

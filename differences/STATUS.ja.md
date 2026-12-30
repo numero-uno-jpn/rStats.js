@@ -2,14 +2,14 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1767 件 (箇条書き 1321、表の行 446)、報告 150 件。
+項目 1768 件 (箇条書き 1322、表の行 446)、報告 151 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 294 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 429 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-fails` | 430 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 166 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 736 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
@@ -22,13 +22,13 @@
 |---|---|---|
 | `n/a` | 1545 | 該当しない |
 | `suspected` | 22 | 疑い |
-| `confirmed` | 156 | 確定 |
+| `confirmed` | 157 | 確定 |
 | `not-a-bug` | 44 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1767 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1768 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -62,7 +62,7 @@
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | 推定周辺平均の続き (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
 | 順序のあるモデル (1.25.0) | 53 | 16 | 14 | 4 | 18 |  | 1 |  |
-| 生存時間解析の続き (1.26.0) | 34 | 2 | 7 | 5 | 18 |  | 1 | 1 |
+| 生存時間解析の続き (1.26.0) | 35 | 2 | 8 | 5 | 18 |  | 1 | 1 |
 | メタ分析の続き (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 2 | 6 |  | 1 | 1 |
@@ -88,12 +88,12 @@
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
-| 線形モデルと分散分析 (`linear-models-and-anova`) | 85 | 11 | 25 | 7 | 38 | 1 | 2 | 1 |
+| 線形モデルと分散分析 (`linear-models-and-anova`) | 86 | 11 | 26 | 7 | 38 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 97 | 15 | 30 | 6 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| 生存時間解析 (`survival-analysis`) | 134 | 7 | 32 | 16 | 72 | 1 | 4 | 2 |
+| 生存時間解析 (`survival-analysis`) | 135 | 7 | 33 | 16 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 500 | 76 | 116 | 38 | 241 | 13 | 8 | 8 |
+| `base-r` | 501 | 76 | 117 | 38 | 241 | 13 | 8 | 8 |
 | `lme4` | 72 | 11 | 14 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
@@ -207,7 +207,7 @@
 | `scale` | 199 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 38 | 106 | 4 | 49 |  |  | 2 |
 | `ties` | 83 | 同順位 | 7 | 12 | 9 | 43 | 6 | 3 | 3 |
 | `degenerate` | 280 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 27 | 69 | 22 | 132 | 13 | 1 | 16 |
-| `missing` | 178 | 欠測値 (データの NA・NaN) | 3 | 60 | 18 | 84 | 11 |  | 2 |
+| `missing` | 179 | 欠測値 (データの NA・NaN) | 3 | 61 | 18 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 281 | 反復と最適化: 止まる所、最大点、初期値 | 71 | 56 | 14 | 109 | 11 | 4 | 16 |
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 50 | 28 | 12 | 10 |  |  |  |  |
+| 1.52.1 | 51 | 28 | 13 | 10 |  |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -434,6 +434,7 @@
 | R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | 候補 |  |  | D1767 |
 | R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | 候補 |  |  | D1768 |
 | R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  |  | D1769 |
+| R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | 候補 |  |  | D1770 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -582,6 +583,7 @@
 | D1357 | 確定 | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
 | D1360 | 確定 | base-r |  | tmerge の cumevent とオプション (tmerge, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() … |
 | D1767 | 確定 | survival | R148 | 基準の人が新しい人から遠い Cox モデルの生存曲線 (survfit(fit, newdata)): R は、平均の位置の人の生存率を相対リスクで累乗します。0 から遠い共変量 (西暦や体温) と群の交互作用などで … |
+| D1770 | 確定 | base-r | R151 | 文字の列の水準が、欠測で除かれる行にしかないときの、coxph の当てはめの survfit: newdata にその水準がなくても、R は "factor g has new levels c" で止まります … |
 | D1609 | 確定 | sandwich | R144 | tt() のある coxph の頑健分散 (coxph, 1.49.2): robust: true か整数でない重みで cluster() がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R … |
 | D1064 | 確定 | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1496 | 確定 | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
@@ -727,6 +729,7 @@
 - R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
 - R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
 - R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
+- R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
