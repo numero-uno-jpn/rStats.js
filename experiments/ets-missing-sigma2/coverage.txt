@@ -1,0 +1,8 @@
+alpha 0.3 together (1500): length 0.72 89.5% | observed 1.08 95.1% | scaled 1.03 94.5% | rStats.js 1.08 95.1%
+alpha 0.3 scattered (1500): length 0.72 88.3% | observed 1.07 94.5% | scaled 1.02 93.7% | rStats.js 1.07 94.5%
+alpha 0.6 together (1500): length 0.80 90.2% | observed 1.19 95.5% | scaled 1.02 94.1% | rStats.js 1.19 95.5%
+alpha 0.6 scattered (1500): length 0.81 88.8% | observed 1.20 95.1% | scaled 1.01 92.7% | rStats.js 1.20 95.1%
+alpha 0 together (1500): length 0.68 88.5% | observed 1.01 94.7% | scaled 1.01 94.7% | rStats.js 1.01 94.7%
+alpha 0 scattered (1500): length 0.68 88.9% | observed 1.01 94.8% | scaled 1.01 94.8% | rStats.js 1.01 94.8%
+alpha 1 together (1500): length 1.01 92.2% | observed 1.50 96.6% | scaled 1.01 93.7% | rStats.js 1.50 96.6%
+alpha 1 scattered (1500): length 0.99 89.5% | observed 1.47 94.0% | scaled 1.03 90.1% | rStats.js 1.47 94.0%

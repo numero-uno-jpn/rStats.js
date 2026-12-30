@@ -121,8 +121,8 @@
       },
       "version": "1.49.2",
       "text": {
-        "en": "- `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast divides by the length less the parameters, so that sigma2 and the intervals shrink with the share of missing values.",
-        "ja": "- 欠測値のある `ets` (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast は系列の長さから引いた数で割るので、欠測の割合だけ sigma2 と区間が小さくなります。"
+        "en": "- `ets` with missing values (1.49.2): sigma2 divides by the number of observed values less the parameters; forecast 9.0.2 to 9.1.0.9000 divides by the length less the parameters, which may be intended. Neither is right for every series: with 32 of 100 values missing and errors of variance 1 (ETS(A,N,N)), sigma2 averages 1.01 here and 0.68 in forecast at alpha = 0, but about 1.5 and 1.0 at alpha = 1, where the first residual after a gap also holds the errors within the gap. The 95% interval of the next value held 94.0% to 96.6% here, and 88% to 94% with forecast's divisor.",
+        "ja": "- 欠測値のある `ets` (1.49.2): sigma2 は、観測された値の数から母数の数を引いた数で割ります。forecast 9.0.2〜9.1.0.9000 は系列の長さから引いた数で割ります (仕様の可能性があります)。どちらも、すべての系列で正しいわけではありません。誤差の分散が 1 の ETS(A,N,N) で 100 個のうち 32 個が欠測のとき、sigma2 の平均は、alpha = 0 では rStats.js が 1.01、forecast が 0.68 ですが、alpha = 1 では約 1.5 と 1.0 です。欠測の直後の残差に、欠測の間の誤差も入るためです。次の値が 95% 区間に入った割合は、rStats.js で 94.0〜96.6%、forecast の割り方で 88〜94% でした。"
       },
       "functions": [
         "ets",
