@@ -796,7 +796,8 @@
       "test/glmerEdgeNumeric.test.ts",
       "test/lmerWeights148.test.ts",
       "test/mixed1443.test.ts",
-      "test/mixedPredict.test.ts"
+      "test/mixedPredict.test.ts",
+      "test/subsetBasis151.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/gaps.json",

@@ -357,7 +357,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.\n\nA differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,\nthrough the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the\nlog-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level\notherwise; with `kappa` given the level always stays in. The likelihood is that of the differences: the d + D s\nobservations that determine the past levels are not counted, where R leaves out those whose prediction variance is\n10000 or more, one too few for some models with d + D of 3 or more, and one too many after a long gap with d = 2.\n\nThe likelihood of a differenced model is searched from the starting values and, for method \"ML\", from the estimates by\nthe conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,\nwhere R's can stop some units below the maximum. A maximum there has a warning. Method \"CSS\" uses every difference\nwhose values are observed.",
+    "summary": "Fits an ARIMA model by exact maximum likelihood (Kalman filter) or conditional sum of squares. Equivalent to R's\n`arima()`. The estimates are taken to the optimum, where R's optimiser may stop slightly short.\n\nA differenced model does not depend on the level of the series nor on the origin of a regressor. R's likelihood does,\nthrough the prior of its past levels (variance `kappa` about 0). Here the result is R's as long as that changes the\nlog-likelihood by at most 0.01 (and the level is below 10000 times the steps), and that of the series without its level\notherwise; with `kappa` given the level always stays in. The likelihood is that of the differences: the d + D s\nobservations that determine the past levels are not counted, where R leaves out those whose prediction variance is\n10000 or more, one too few for some models with d + D of 3 or more, and one too many after a long gap with d = 2.\n\nThe likelihood of a differenced model is searched from the starting values and, for method \"ML\", from the estimates by\nthe conditional sum of squares, and again from points well inside if a search ends beside a unit root of the AR part,\nwhere R's can stop some units below the maximum. A maximum there has a warning. The likelihood of a model\nwith MA terms often has several maxima: with up to 5 of them (3 beside a seasonal part, P and Q up to 1), no fixed values\nand no `init`, the higher ones are sought by a search over the MA part (R stays at the one beside its start). Method \"CSS\" uses every difference\nwhose values are observed.",
     "details": [
       "The estimates are taken to the optimum, where R's optimiser may stop slightly short.",
       "Missing observations are passed as NaN; the count of non-missing values minus the number of differenced terms must be positive.",
@@ -1341,6 +1341,7 @@
   "verification": {
     "tests": [
       "test/arima.test.ts",
+      "test/arimaMaxima.test.ts",
       "test/check1351Fixes-p2f.test.ts",
       "test/debug144.test.ts",
       "test/degenerate134-ts.test.ts",
@@ -1356,11 +1357,15 @@
       "test/fix1492-q6-arima.test.ts",
       "test/fix1492-q9-blank.test.ts",
       "test/fix1492-review3-ts.test.ts",
+      "test/fix1493-triage.test.ts",
+      "test/fix1494.test.ts",
       "test/forecastFromArimaStats.test.ts",
       "test/forecastSimple.test.ts",
       "test/format.test.ts",
       "test/fuzz1351-timeseries-arima.test.ts",
+      "test/fuzzNucbox1493b.test.ts",
       "test/glm1443-timeseries.test.ts",
+      "test/lowerMaxima1521.test.ts",
       "test/plot.test.ts",
       "test/resultWarnings134.test.ts",
       "test/resultWarnings134b.test.ts",

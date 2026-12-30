@@ -399,6 +399,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/farFromZero.test.ts",
       "test/fix1492-p3-df.test.ts",
       "test/levels146Order.test.ts",
       "test/levels146Same.test.ts",

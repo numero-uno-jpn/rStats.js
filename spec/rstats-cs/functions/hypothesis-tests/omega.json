@@ -897,6 +897,7 @@
     "tests": [
       "test/check1351Fixes-p3t.test.ts",
       "test/fuzz1351-tests-omega.test.ts",
+      "test/fuzz1521.test.ts",
       "test/issue261.test.ts",
       "test/issue83.test.ts",
       "test/omega.test.ts",

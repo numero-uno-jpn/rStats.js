@@ -752,6 +752,7 @@
       "test/fix1492-review-causal.test.ts",
       "test/fix1492-review-surv.test.ts",
       "test/fix1492-surv2-coxres.test.ts",
+      "test/fix1493-triage.test.ts",
       "test/fuzz1351-tests-surv.test.ts"
     ],
     "fixtures": [

@@ -1136,6 +1136,7 @@
       "test/fix1492-htest-roc2.test.ts",
       "test/fuzz1351-tests-Ctdroc.test.ts",
       "test/resultWarnings134b.test.ts",
+      "test/stack1521.test.ts",
       "test/tdroc119Edge.test.ts",
       "test/tests1443d.test.ts",
       "test/timeROC.test.ts",

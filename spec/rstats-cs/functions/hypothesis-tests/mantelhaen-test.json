@@ -192,7 +192,7 @@
     ]
   },
   "semantics": {
-    "summary": "Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per\nstratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.",
+    "summary": "Cochran-Mantel-Haenszel chi-squared test of conditional independence in a set of contingency tables, one per\nstratum. Equivalent to R's `mantelhaen.test()`. Takes the strata as R takes a three-dimensional array.\n\nWith `exact: true` the two-sided p-value sums the probabilities of the outcomes no more likely than the observed one;\nclose probabilities are compared in whole numbers, without a tolerance (one of `1e-11` is left where that would take\ntoo long, as with two strata of 60,000). R has a tolerance of `1e-7`, which can add an outcome that is slightly more\nlikely, so that in rare cases its p-value is larger (0.0625 for 0.0450 in one table).",
     "details": [
       "The alternative, correct, exact and confLevel options are documented for 2 x 2 x K tables only; the applicability expressions cannot test the table shape, so they are marked always and the caller should ignore them for larger tables.",
       "The default alternative is \"two.sided\"; partial names \"two\", \"l\" and \"g\" are accepted because the value is matched against the three full names and must match exactly one of them.",
@@ -1003,6 +1003,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-htest.test.ts",
+      "test/exactTies.test.ts",
       "test/fix1492-htest-mh.test.ts",
       "test/fix1492-p9-output.test.ts",
       "test/fuzz135-htest.test.ts",

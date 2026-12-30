@@ -1709,6 +1709,7 @@
       "test/levels146Binary.test.ts",
       "test/levels146Same.test.ts",
       "test/naaction143review.test.ts",
+      "test/night1227.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/scalesilent.test.ts",
       "test/sizeedge.test.ts",

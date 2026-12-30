@@ -625,6 +625,7 @@
     "tests": [
       "test/check1351Fixes-p3v.test.ts",
       "test/cohensD.test.ts",
+      "test/farFromZero.test.ts",
       "test/fix1492-j8-agree.test.ts",
       "test/fix1492-review-format.test.ts",
       "test/fix1492-review-htest2.test.ts",

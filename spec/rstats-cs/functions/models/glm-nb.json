@@ -2126,6 +2126,7 @@
   },
   "verification": {
     "tests": [
+      "test/failedFits1521.test.ts",
       "test/fix1492-m1-names.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-glm.test.ts",

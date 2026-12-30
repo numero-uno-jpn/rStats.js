@@ -136,7 +136,7 @@ export interface StepOptions {
         upper?: string;
       };
   /**
-   * `"both"`, `"backward"` or `"forward"`. Default `"both"` with a `scope` and `"backward"` without one, as in R.
+   * `"both"`, `"backward"` or `"forward"`. Default `"both"` with a `scope`, otherwise `"backward"`, as in R.
    */
   direction?: "both" | "backward" | "forward";
   /** The weight of the equivalent degrees of freedom: 2 (default) for AIC, `Math.log(n)` for BIC. */

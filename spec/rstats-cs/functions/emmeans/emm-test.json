@@ -794,11 +794,13 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-emmixed.test.ts",
+      "test/emmCrossAdjust.test.ts",
       "test/emmeans123.test.ts",
       "test/emmeans123edge.test.ts",
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeans151.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-emm.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",

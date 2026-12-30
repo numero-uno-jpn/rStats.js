@@ -585,6 +585,7 @@
   "verification": {
     "tests": [
       "test/degenerate134c-htest2.test.ts",
+      "test/farFromZero.test.ts",
       "test/fix1492-dunnett.test.ts",
       "test/fix1492-p9-output.test.ts",
       "test/fix1492-sample-forms.test.ts",

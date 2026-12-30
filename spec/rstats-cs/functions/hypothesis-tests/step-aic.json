@@ -66,7 +66,7 @@
                 "type": "typescript-type",
                 "required": false,
                 "tsType": "string | { lower?: string; upper?: string; }",
-                "description": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped.",
+                "description": "The range of models: a one-sided formula for the largest (`\"~ x1 + x2 + f\"`), or `{ lower, upper }` (either may be\nleft out: lower default no terms, upper default the start model). Without a scope only terms of the start\nmodel can be dropped, and with `direction: \"both\"` a dropped one can come back; with a lower formula alone none does.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -85,8 +85,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"backward\" | \"both\" | \"forward\"",
-                "default": "both",
-                "description": "`\"both\"` (default), `\"backward\"` or `\"forward\"`.",
+                "description": "`\"both\"`, `\"backward\"` or `\"forward\"`. Default `\"both\"` with a `scope`, otherwise `\"backward\"`, as in R.",
                 "acceptedValues": [
                   "both",
                   "backward",
@@ -99,7 +98,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -961,18 +959,18 @@
         "widget": "select",
         "order": 4,
         "label": "Search direction",
-        "help": "`\"both\"` (default), `\"backward\"` or `\"forward\"`.",
+        "help": "`\"both\"`, `\"backward\"` or `\"forward\"`. Default `\"both\"` with a `scope`, otherwise `\"backward\"`, as in R.",
         "choices": [
           {
             "value": "both",
-            "help": "Add and drop terms at each step (default)",
+            "help": "Add and drop terms at each step (default with a scope)",
             "provenance": {
               "help": "llm"
             }
           },
           {
             "value": "backward",
-            "help": "Only drop terms from the start model",
+            "help": "Only drop terms from the start model (default without a scope)",
             "provenance": {
               "help": "llm"
             }

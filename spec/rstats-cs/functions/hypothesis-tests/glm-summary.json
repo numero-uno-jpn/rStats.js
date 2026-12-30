@@ -530,6 +530,7 @@
       "test/guide13.test.ts",
       "test/issue176.test.ts",
       "test/issue349.test.ts",
+      "test/rCode.test.ts",
       "test/review32.test.ts",
       "test/review63.test.ts",
       "test/review64.test.ts",

@@ -194,6 +194,23 @@
           "message": "scaffold",
           "when": "llm"
         }
+      },
+      {
+        "id": "models.gee.independence-no-solution",
+        "when": "(pending)",
+        "message": "the fit with the independence correlation has no solution: QIC, CIC and QICC are NaN",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -255,9 +272,11 @@
     "tests": [
       "test/check1351Fixes-p3b.test.ts",
       "test/degenerate134-followups.test.ts",
+      "test/failedFits1521.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-regression-glm.test.ts",
       "test/fuzz1351-regression-gee.test.ts",
+      "test/fuzz1521.test.ts",
       "test/gee.test.ts",
       "test/regression18-oracle-all.test.ts"
     ],

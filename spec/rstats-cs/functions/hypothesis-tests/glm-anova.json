@@ -910,6 +910,7 @@
       "test/issue178.test.ts",
       "test/issue188.test.ts",
       "test/issue349.test.ts",
+      "test/rCode.test.ts",
       "test/review15.test.ts",
       "test/review32.test.ts",
       "test/review48.test.ts",

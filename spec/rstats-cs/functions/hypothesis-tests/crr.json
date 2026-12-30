@@ -1838,6 +1838,8 @@
       "test/fuzz1351-gaps-surv.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/fuzz1351-tests-surv.test.ts",
+      "test/fuzzNucbox1493b.test.ts",
+      "test/night1227.test.ts",
       "test/survival-numerical-audit.test.ts"
     ],
     "fixtures": [

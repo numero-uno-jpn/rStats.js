@@ -485,6 +485,10 @@ export const warningTemplates = {
   "timeseries.thetaf.nonpositive-additive": "the series has values at or below 0: the seasonal adjustment is additive, not multiplicative",
   "timeseries.na-kalman.all-equal": "the observed values are all equal: the missing values are filled with that value",
   "io.haven.ascii-read-as-utf8": "the file only declares \"ASCII\"; its strings were read as UTF-8",
+  "models.clmm.no-ordinary-maximum": "the Laplace approximation has no ordinary maximum here (with the cauchit link the information at a conditional mode can come near 0, and the mode can jump): fitted with the expected information in its place; the log-likelihood is not comparable with that of other fits. nAGQ (10, say) avoids the approximation for one random intercept or slope",
+  "models.gee.independence-no-solution": "the fit with the independence correlation has no solution: QIC, CIC and QICC are NaN",
+  "htest.smooth-roc.density-on-one-point-controls": "the {family} density fitted to the controls falls on one of the {count} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on",
+  "htest.smooth-roc.density-on-one-point-cases": "the {family} density fitted to the cases falls on one of the {count} points of the curve or between them (is an observation far from the others?): the curve and its area cannot be relied on",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -547,6 +551,16 @@ type WarningPattern = {
 // These patterns cover warnings assembled from string concatenation rather than a template literal.
 // Captures are preserved verbatim; numeric-text is deliberately not parsed or reformatted.
 const warningPatterns: readonly WarningPattern[] = [
+  {
+    id: "htest.smooth-roc.density-on-one-point-controls",
+    expression: /^the (\w+) density fitted to the controls falls on one of the (\d+) points of the curve or between them \(is an observation far from the others\?\): the curve and its area cannot be relied on$/,
+    placeholders: [{ name: "family", kind: "identifier" }, { name: "count", kind: "integer" }],
+  },
+  {
+    id: "htest.smooth-roc.density-on-one-point-cases",
+    expression: /^the (\w+) density fitted to the cases falls on one of the (\d+) points of the curve or between them \(is an observation far from the others\?\): the curve and its area cannot be relied on$/,
+    placeholders: [{ name: "family", kind: "identifier" }, { name: "count", kind: "integer" }],
+  },
   {
     id: "meta.rma-mv.combinations-never-occurred",
     expression: /^Some combinations of the levels of the inner factor never occurred\. Corresponding (\w+) value\(s\) fixed to 0\.$/,

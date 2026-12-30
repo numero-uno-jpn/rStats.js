@@ -218,7 +218,7 @@
     ]
   },
   "semantics": {
-    "summary": "Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.",
+    "summary": "Exact test of a Poisson rate, or comparison of two Poisson rates. Equivalent to R's `poisson.test()`.\n\nThe two-sided p-value sums the probabilities of the counts no more likely than the observed one, with a relative\ntolerance of `1e-11` for rounding. R's is `1e-7`, which can add one that is slightly more likely, so that in rare\ncases its p-value is larger (0.0523 for 0.0471 with `poissonTest(96, { r: 117.3427 })`).",
     "details": [
       "The default time base is 1 for a single count and [1, 1] for two counts; a scalar T is applied to the counts only where the length check allows it, and an array T must have the same length as x.",
       "For two samples, r is the hypothesized rate ratio; the test and interval are computed for the ratio of the two rates on their time bases.",
@@ -821,6 +821,7 @@
     "tests": [
       "test/dataUsage146.test.ts",
       "test/degenerate134-htest.test.ts",
+      "test/exactTies.test.ts",
       "test/fix1492-j8-poisson.test.ts",
       "test/fix1492-p9-output.test.ts",
       "test/fuzz135-htest.test.ts",

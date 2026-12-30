@@ -46,7 +46,7 @@
           {
             "id": "grouping",
             "position": 2,
-            "type": "label-vector",
+            "type": "typescript-type",
             "required": true,
             "tsType": "readonly (GroupLabel | null)[]",
             "description": "Class labels; a row whose label is missing (`null` or NaN) is left out.",
@@ -338,7 +338,7 @@
           {
             "id": "grouping",
             "position": 2,
-            "type": "label-vector",
+            "type": "typescript-type",
             "required": true,
             "tsType": "readonly (GroupLabel | null)[]",
             "description": "Class label for each observation; a row whose label is missing (`null` or NaN) is left out.",
@@ -2234,6 +2234,8 @@
       "test/fix1492-review3-mv.test.ts",
       "test/formula122.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
+      "test/fuzzNucbox1493.test.ts",
+      "test/fuzzWatch150.test.ts",
       "test/glm1443-multivariate.test.ts",
       "test/lda.test.ts",
       "test/levels146Order.test.ts",

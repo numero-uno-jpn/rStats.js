@@ -47,8 +47,8 @@
                 "id": "at",
                 "type": "typescript-type",
                 "required": false,
-                "tsType": "Record<string, readonly GridValue[]>",
-                "description": "Values of variables: factor levels or covariate values (R's `at`).",
+                "tsType": "Record<string, GridValue | readonly GridValue[]>",
+                "description": "Values of variables: factor levels or covariate values, one or several (R's `at`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -516,6 +516,20 @@
         }
       },
       {
+        "id": "predicted",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The covariates predicted by a formula of `covReduce`: their value depends on the row, so that they have no levels to take means at",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "weights",
         "type": "numeric-vector",
         "tsType": "number[]",
@@ -591,6 +605,20 @@
         "tsType": "\"contrast\" | \"pairs\" | \"prediction\"",
         "description": "The kind of estimate (\"prediction\", \"contrast\", \"pairs\" for pairwise comparisons).",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "combined",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "The parts of simple contrasts as one family (contrast's `combine`)",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -2204,6 +2232,7 @@
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeans151.test.ts",
       "test/fix1492-format-results.test.ts",
       "test/fix1492-offset.test.ts",
       "test/fix1492-review-emm.test.ts",
