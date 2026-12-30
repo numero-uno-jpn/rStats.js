@@ -5985,7 +5985,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -5998,7 +5998,7 @@
       "D1722"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6016,7 +6016,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6029,7 +6029,7 @@
       "D1723"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready. Reproduced on R 4.6.2 and R-devel r91079.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6041,14 +6041,14 @@
     "component": "",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6060,7 +6060,7 @@
       "D1730"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): may be by design; not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6078,7 +6078,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6091,7 +6091,7 @@
       "D1731"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; no report is prepared, because of metafor's policy on AI.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6109,7 +6109,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6122,7 +6122,7 @@
       "D1735"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R151 and R152 is ready, on hold.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6140,7 +6140,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6153,17 +6153,17 @@
       "D1736"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready. Reproduced on R 4.6.2 and R-devel r91079.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
   },
   {
     "id": "R135",
-    "title": "auto.arima: the mean of a series near 1e14 is left out; it is there for the same series divided by 1e14",
-    "package": "forecast",
+    "title": "optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14",
+    "package": "R (stats)",
     "component": "",
-    "channel": "github",
+    "channel": "r-bugzilla",
     "url": null,
     "status": "candidate",
     "reporter": "user",
@@ -6171,7 +6171,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6184,7 +6184,7 @@
       "D1744"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug of R's optimHess, not of forecast; a report to R is ready. Reproduced on R 4.6.2 and R-devel r91079.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6202,7 +6202,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6215,7 +6215,7 @@
       "D1726"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6227,14 +6227,14 @@
     "component": "",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6246,7 +6246,7 @@
       "D1741"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a known limit (the help page asks for covariates scaled to about [0, 1]); not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6287,14 +6287,14 @@
     "component": "",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6305,7 +6305,7 @@
       "D1753"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): does not occur in lme4 2.1.0 on CRAN; not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6317,14 +6317,14 @@
     "component": "",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6335,7 +6335,7 @@
       "D1751"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): mostly corrected in the development version of meta, 9.1-0; not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6464,7 +6464,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6476,7 +6476,7 @@
       "D1758"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready, on hold.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6494,7 +6494,7 @@
       "found": "2026-12-30",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6506,7 +6506,7 @@
       "D1761"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug with extreme data only; not reported for now.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6518,14 +6518,14 @@
     "component": "",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6536,7 +6536,7 @@
       "D1766"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): within the design (R warns that the solution may not be unique); not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6548,14 +6548,14 @@
     "component": "",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6566,7 +6566,7 @@
       "D1767"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, reported before by others (survival's public issue 326, open); no new report.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6578,14 +6578,14 @@
     "component": "",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
-      "resolved": null
+      "lastChecked": "2026-12-31",
+      "resolved": "2026-12-31"
     },
     "drafts": [],
     "reproductions": [
@@ -6595,7 +6595,7 @@
       "D1768"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): extreme data only (R warns that the fit did not converge); not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6613,7 +6613,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6624,7 +6624,7 @@
       "D1769"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug; the report is ready.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6642,7 +6642,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6653,7 +6653,7 @@
       "D1770"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R152 is ready, on hold.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6671,7 +6671,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2026-12-31",
       "resolved": null
     },
     "drafts": [],
@@ -6682,7 +6682,7 @@
       "D1771"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R151 is ready, on hold.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""

@@ -8,10 +8,10 @@
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 294 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 295 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 431 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 166 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 736 | rStats.js の設計上の選択 |
+| `r-bug` | 164 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 737 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 39 | 背景の説明 |
@@ -20,10 +20,10 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1545 | 該当しない |
-| `suspected` | 22 | 疑い |
-| `confirmed` | 158 | 確定 |
-| `not-a-bug` | 44 | 誤りではない |
+| `n/a` | 1543 | 該当しない |
+| `suspected` | 10 | 疑い |
+| `confirmed` | 168 | 確定 |
+| `not-a-bug` | 48 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -56,12 +56,12 @@
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 49 | 8 | 9 | 4 | 24 | 4 |  |  |
 | 管理図と一対比較 (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 93 | 18 | 8 | 17 | 39 | 3 | 1 | 7 |
+| 時系列とメタ分析 (1.20.0) | 93 | 18 | 8 | 16 | 40 | 3 | 1 | 7 |
 | 描画用のデータ (1.21.0) | 15 | 1 | 1 |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | 推定周辺平均 (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | 推定周辺平均の続き (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
-| 順序のあるモデル (1.25.0) | 53 | 16 | 14 | 4 | 18 |  | 1 |  |
+| 順序のあるモデル (1.25.0) | 53 | 17 | 14 | 3 | 18 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 36 | 2 | 9 | 5 | 18 |  | 1 | 1 |
 | メタ分析の続き (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | 検定の残り (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
@@ -93,12 +93,12 @@
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | 混合モデル (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| 生存時間解析 (`survival-analysis`) | 136 | 7 | 34 | 16 | 72 | 1 | 4 | 2 |
+| 生存時間解析 (`survival-analysis`) | 136 | 8 | 34 | 15 | 72 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 107 | 18 | 9 | 23 | 45 | 4 |  | 8 |
+| 時系列 (`time-series`) | 107 | 18 | 9 | 22 | 46 | 4 |  | 8 |
 | 平滑化 (`smoothing`) | 49 | 3 | 6 | 12 | 25 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 64 | 6 | 22 |  | 24 | 8 | 2 | 2 |
@@ -117,8 +117,8 @@
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
-| `survival` | 37 | 3 | 11 | 10 | 10 |  | 2 | 1 |
-| `forecast` | 32 | 5 | 1 | 9 | 12 | 3 |  | 2 |
+| `survival` | 37 | 4 | 11 | 9 | 10 |  | 2 | 1 |
+| `forecast` | 32 | 5 | 1 | 8 | 13 | 3 |  | 2 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
@@ -210,18 +210,18 @@
 | `missing` | 179 | 欠測値 (データの NA・NaN) | 3 | 61 | 18 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | データの無限大 |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | 入力の検査: 一方でエラー、他方で通るもの | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
-| `convergence` | 281 | 反復と最適化: 止まる所、最大点、初期値 | 71 | 56 | 14 | 109 | 11 | 4 | 16 |
+| `convergence` | 281 | 反復と最適化: 止まる所、最大点、初期値 | 72 | 56 | 13 | 109 | 11 | 4 | 16 |
 | `random` | 158 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
 | `exact` | 55 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 131 | 入出力: 名前、引数、オプション、結果の形 | 1 | 24 | 7 | 85 | 5 | 9 |  |
-| `output` | 266 | メッセージ、警告、表示、ラベル | 13 | 48 | 22 | 158 | 10 | 5 | 10 |
+| `output` | 267 | メッセージ、警告、表示、ラベル | 14 | 49 | 21 | 158 | 10 | 5 | 10 |
 | `intervals` | 173 | 信頼区間と予測区間 | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
-| `p-values` | 108 | p 値と検定統計量 | 21 | 15 | 14 | 52 | 6 |  |  |
+| `p-values` | 109 | p 値と検定統計量 | 21 | 15 | 15 | 52 | 6 |  |  |
 | `r-version` | 90 | R やパッケージの版による | 32 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 188 | 重み (ケース・度数・抽出) | 15 | 41 | 21 | 90 | 11 | 7 | 3 |
+| `weights` | 188 | 重み (ケース・度数・抽出) | 16 | 41 | 20 | 90 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | 日付と暦 | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## 版ごと
@@ -278,7 +278,7 @@
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 52 | 28 | 14 | 10 |  |  |  |  |
+| 1.52.1 | 52 | 29 | 14 | 8 | 1 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -412,30 +412,30 @@
 | R126 | cellranger, readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | 候補 |  | 2026-12-30 | D1685 |
 | R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | 候補 |  | 2026-12-30 | D1606 |
 | R128 | R (stats) | wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data | 取り下げ |  | 2026-12-30 | D1651 |
-| R129 | afex | aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345) | 候補 |  |  | D1722 |
-| R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | 候補 |  |  | D1723 |
-| R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | 候補 |  |  | D1730 |
-| R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | 候補 |  |  | D1731 |
-| R133 | survival | survfit of a stratified coxph fit without events: subscript out of bounds | 候補 |  |  | D1735 |
-| R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | 候補 |  |  | D1736 |
-| R135 | forecast | auto.arima: the mean of a series near 1e14 is left out; it is there for the same series divided by 1e14 | 候補 |  |  | D1744 |
-| R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | 候補 |  |  | D1726 |
-| R137 | nnet | multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002 | 候補 |  |  | D1741 |
+| R129 | afex | aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345) | 候補 |  | 2026-12-31 | D1722 |
+| R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | 候補 |  | 2026-12-31 | D1723 |
+| R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | 取り下げ |  | 2026-12-31 | D1730 |
+| R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | 候補 |  | 2026-12-31 | D1731 |
+| R133 | survival | survfit of a stratified coxph fit without events: subscript out of bounds | 候補 |  | 2026-12-31 | D1735 |
+| R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | 候補 |  | 2026-12-31 | D1736 |
+| R135 | R (stats) | optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14 | 候補 |  | 2026-12-31 | D1744 |
+| R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | 候補 |  | 2026-12-31 | D1726 |
+| R137 | nnet | multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002 | 取り下げ |  | 2026-12-31 | D1741 |
 | [R138](https://github.com/lme4/lme4/issues/1025) | lme4 | simulate(re.form = <partial>) draws the omitted random effects with another term's theta | 修正済み | 2026-11-18 | 2026-12-30 | D1105 |
-| R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | 候補 |  |  | D1753 |
-| R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | 候補 |  |  | D1751 |
+| R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | 取り下げ |  | 2026-12-31 | D1753 |
+| R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | 取り下げ |  | 2026-12-31 | D1751 |
 | R141 | pROC | power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed | 修正済み | 2026-12-30 | 2026-12-30 | D1353 |
 | R142 | pbkrtest | Kenward-Roger degrees of freedom of a weighted lmer fit are wrong | 送付済み | 2026-12-30 | 2026-12-30 | D1570 |
 | R143 | lmerTest | Type I and II tests of a covariate in an interaction depend on its units | 送付済み | 2026-12-30 | 2026-12-30 | D1576, D1749 |
 | R144 | survival | Robust variance of coxph with tt(): the rows split at the event times are taken as independent | 送付済み | 2026-12-30 | 2026-12-30 | D1609 |
-| R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | 候補 |  |  | D1758 |
-| R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | 候補 |  |  | D1761 |
-| R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | 候補 |  |  | D1766 |
-| R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | 候補 |  |  | D1767 |
-| R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | 候補 |  |  | D1768 |
-| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  |  | D1769 |
-| R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | 候補 |  |  | D1770 |
-| R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | 候補 |  |  | D1771 |
+| R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | 候補 |  | 2026-12-31 | D1758 |
+| R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | 候補 |  | 2026-12-31 | D1761 |
+| R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | 取り下げ |  | 2026-12-31 | D1766 |
+| R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | 取り下げ |  | 2026-12-31 | D1767 |
+| R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | 取り下げ |  | 2026-12-31 | D1768 |
+| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  | 2026-12-31 | D1769 |
+| R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | 候補 |  | 2026-12-31 | D1770 |
+| R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | 候補 |  | 2026-12-31 | D1771 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -473,15 +473,15 @@
 | D1014 | 確定 | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
 | D1444 | 確定 | base-r, forecast, outliers | R002 | 偶数の長さの系列の欠測と na.interp (naInterp・tsclean・tsoutliers・nsdiffs、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 … |
 | D1449 | 確定 | MASS | R076 | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠測があると、lda(x, grouping, na.action = na.omit) と … |
-| D1735 | 疑い | survival | R133 | イベントのない層別 Cox モデルの曲線 (coxph の当てはめの survfit): survival 3.8-12 は "subscript out of bounds" で止まります。rStats.js … |
-| D1731 | 疑い | metafor | R132 | 内側の因子が 1 水準だけの rma.mv の印字 (rmaMv、struct "UN"): metafor 5.2.1 は rho を 0 に固定して当てはめますが、印字の途中で止まります ("replacement … |
+| D1735 | 確定 | survival | R133 | イベントのない層別 Cox モデルの曲線 (coxph の当てはめの survfit): survival 3.8-12 は "subscript out of bounds" で止まります。rStats.js … |
+| D1731 | 確定 | metafor | R132 | 内側の因子が 1 水準だけの rma.mv の印字 (rmaMv、struct "UN"): metafor 5.2.1 は rho を 0 に固定して当てはめますが、印字の途中で止まります ("replacement … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1429 | 確定 | base-r |  | 欠測値のある ksmooth (ksmooth、1.43.0。1.47.0 で見直し): R の ksmooth は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js … |
 | D1769 | 確定 | car | R150 | 応答の単位で変わる aov_ez の球面性の補正 (aovEz): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 … |
 | D1656 | 確定 | base-r | R088 | p を与えた 2 群の propTest の連続修正 (1.49.2): 1 群のときの R と同じく、修正は隔たりを超えません (p を与えた 2 群について、R … |
 | D1657 | 確定 | base-r | R085 | 2 つの率の比較の期待度数 (2 つの度数と 1 以外の r の poissonTest、1.49.2): 比が r のとき 1 つ目の度数の期待値は n r T1 / (r T1 + T2) で、R の p … |
 | D1697 | 確定 |  | R087 | Mauchly の検定の p 値 (mauchlyTest・aovEz、1.49.2): 展開の第 3 項は 3p (p は検定する次元) です。R は測定の数の 3 倍を使うので、同じ仮説を対比で検定すると別の p … |
-| D1722 | 疑い | afex | R129 | 誤差の平方和が 2 つ等しいときの一般化イータ二乗 (aovEz、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) … |
+| D1722 | 確定 | afex | R129 | 誤差の平方和が 2 つ等しいときの一般化イータ二乗 (aovEz、対象者内の 1 因子): 分母には、対象者の平方和と誤差の平方和が両方入ります。5 人で平方和が 0.4 (因子)・5.6 (対象者)・5.6 (誤差) … |
 | D1082 | 確定 | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
 | D1069 | 疑い | mcr |  | 点の少ない "PaBaLarge" の mcreg (1.35.0): Passing-Bablok の順位区間が定義されない所で、mcr の階級版は数え上げの外を読み、意味のない限界を返します (4 点で、傾き … |
 | D1514 | 確定 | TOSTER |  | glass を指定した boot_t_TOST の SMD の境界 (bootTTOST; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 … |
@@ -489,7 +489,6 @@
 | D1317 | 確定 | TOSTER |  | n1 ≠ n2 の対応のある要約統計量 (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using … |
 | D1648 | 確定 | geepack, sandwich | R120 | ジャックナイフの標準誤差の当てはめの geeAnova (stdErr が "jack"・"j1s"・"fij"、1.49.2): どの行もその当てはめの共分散を使います。geepack の anova(fit) … |
 | D1263 | 確定 | geepack |  | scaleFix が true のときの geeglm (geeglm, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value … |
-| D1766 | 疑い | quantreg | R147 | 経路の出発点が 1 つに決まらない順位の区間 (se: "rank" の rqSummary): 推定値での制約つきの回帰に最適な基底が 2 つあるとき (全体か 1 つの群で、行数 × tau … |
 | D1296 | 確定 |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
 | D1567 | 確定 | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
 | D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
@@ -541,10 +540,10 @@
 | D1668 | 確定 | ca | R111 | lambda "indicator" の mjca の補助カテゴリ (mjca、1.49.2): 主座標と相関は、同じ行をもつ能動カテゴリのものと同じです。ca パッケージは特異値をもう 1 回掛けるので、小さすぎます。 |
 | D1708 | 確定 | WeightIt |  | coxphWeightit の標準誤差 (coxphWeightit): vcov: "asympt" は WeightIt::coxph_weightit() の 2.2.0 と (2e-10 まで) … |
 | D1594 | 確定 | mediation |  | 処置や媒介変数から計算した項の mediate (mediate, 1.49.2): rStats.js は I(M^2)、I(X*M)、log(M)、poly() … |
-| D1758 | 疑い | survival | R145 | strata() で尺度を分けた survreg が、警告なしに最大から遠い所で終わることがある: 35 行のふつうのデータ (時間は 1〜56、共変量 1 つ、層 2 つ、Weibull) で、survival … |
+| D1758 | 確定 | survival | R145 | strata() で尺度を分けた survreg が、警告なしに最大から遠い所で終わることがある: 35 行のふつうのデータ (時間は 1〜56、共変量 1 つ、層 2 つ、Weibull) で、survival … |
 | D1406 | 確定 | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1408 | 確定 | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
-| D1723 | 疑い | base-r | R130 | 丸めだけが違う値のある Kendall の検定 (corTest): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 … |
+| D1723 | 確定 | base-r | R130 | 丸めだけが違う値のある Kendall の検定 (corTest): rStats.js は渡された値のまま順位を付け、同じ値だけを同順位と数えます (計算で作った 37 個の値で z は 1.2945 … |
 | D1513 | 確定 | qcc |  | 関数の中で設定した qcc.options (qcc の runLength; 1.47.0): 関数の中で qcc.options(run.length = 16) を呼んでも、そのあと qcc … |
 | D1678 | 確定 | qcc | R109 | Cpm の区間 (processCapability、1.49.2): 自由度は n (1 + d²)² / (1 + 2 d²) です (d は中心と目標の隔たりを標準偏差で割ったもの)。qcc には 2 … |
 | D1679 | 確定 | qcc | R108 | 大きさの違う新しい群のある np 管理図 (qcc、1.49.2): 群ごとに、大きさと較正データの割合の積を中心にします。qcc は較正の中心のままで (中心が 12 の 100 個の群で … |
@@ -566,20 +565,19 @@
 | D1252 | 確定 |  |  | lambda·z + 1 < 0 での invBoxCox のバイアス調整 (invBoxCox, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda … |
 | D1665 | 確定 | tseries | R110 | type "F" の terasvirtaTest と whiteTest の残差の自由度 (1.49.2): 大きい方の回帰の n − 2 lag − 1 − df です。tseries は n − lag − df … |
 | D1705 | 確定 |  |  | MA の項と欠測値のある method "CSS" の arima: R は最初の欠測値より後の観測値をすべて使いません (後ろの値を 5 倍しても推定値が変わりません)。rStats.js … |
-| D1744 | 疑い | forecast | R135 | auto.arima が大きな単位の系列の平均を落とす (autoArima): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) … |
-| D1730 | 疑い | forecast | R131 | 平均が負になる乗法誤差のモデル (ets): このモデルでは、1 期先の平均が正でなければなりません。forecast の ets は、そうでない当てはめを返すことがあります。正の値 22 個 (3.6e-5 から … |
+| D1744 | 確定 | forecast | R135 | auto.arima が大きな単位の系列の平均を落とす (autoArima): 9.9e13 から 1.4e14 までの 24 個の値に対し、forecast 9.1.0 は平均 0 の ARIMA(0,0,0) … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
-| D1751 | 疑い | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
+| D1751 | 確定 | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
 | D1696 | 確定 | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1548 | 確定 | emmeans, ordinal | R080, R081 | clm の emtrends (emtrends; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。 y ~ x * B では 1 行だけで … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 確定 | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
 | D1560 | 確定 | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
-| D1768 | 確定 | survival | R149 | 遠く離れた値が 1 つある共変量の、重みのない coxph: 1〜25 の 33 個の値の中に 10242 が 1 つあると、survival は対数尤度 -48.20697 … |
-| D1761 | 疑い | survival | R146 | 遠く離れた値のある共変量での coxph の頑健標準誤差: 26 行で、重みは 0.003〜22、x1 はほとんどが 65 以下で 1 つだけ 149 の例です。survival は x1 に 0.3923 … |
+| D1761 | 確定 | survival | R146 | 遠く離れた値のある共変量での coxph の頑健標準誤差: 26 行で、重みは 0.003〜22、x1 はほとんどが 65 以下で 1 つだけ 149 の例です。survival は x1 に 0.3923 … |
 | D1096 | 確定 | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
-| D1753 | 疑い | lme4 | R139 | 止まった glmer が、渡したデータのオフセットを書き換える: lme4 2.0-6 の glmer(..., offset = o) が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 o … |
-| D1736 | 疑い | base-r | R134 | 欠損値のある Error() つきの aov: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は "'qr' and 'y' must have the same number of rows" … |
+| D1753 | 確定 | lme4 | R139 | 止まった glmer が、渡したデータのオフセットを書き換える: lme4 2.0-6 の glmer(..., offset = o) が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 o … |
+| D1736 | 確定 | base-r | R134 | 欠損値のある Error() つきの aov: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は "'qr' and 'y' must have the same number of rows" … |
+| D1726 | 確定 | ordinal | R136 | cauchit リンクの clm の対数尤度: 1 行だけ遠く離れた 60 行のデータで、ordinal の clm は -50.1192 と報告しますが、その推定値で尤度を式どおり計算すると -50.1150 … |
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D1357 | 確定 | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
 | D1360 | 確定 | base-r |  | tmerge の cumevent とオプション (tmerge, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() … |
@@ -711,25 +709,18 @@
 - R127 candidate: decide whether to send (pwr: pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level)
 - R129 candidate: decide whether to send (afex: aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345))
 - R130 candidate: decide whether to send (R (stats): cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula))
-- R131 candidate: decide whether to send (forecast: ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable)
 - R132 candidate: decide whether to send (metafor: print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero)
 - R133 candidate: decide whether to send (survival: survfit of a stratified coxph fit without events: subscript out of bounds)
 - R134 candidate: decide whether to send (R (stats): aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows)
-- R135 candidate: decide whether to send (forecast: auto.arima: the mean of a series near 1e14 is left out; it is there for the same series divided by 1e14)
+- R135 candidate: decide whether to send (R (stats): optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14)
 - R136 candidate: decide whether to send (ordinal: clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150))
-- R137 candidate: decide whether to send (nnet: multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002)
 - R138 fixed in lme4 (development version): update rStats.js's documents and fixtures if they depend on the old behaviour
-- R139 candidate: decide whether to send (lme4: glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame)
-- R140 candidate: decide whether to send (meta: trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL")
 - R141 fixed in pROC 1.19.9999 (development version, not released): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R142 sent 2026-12-30: check for an answer (pbkrtest: Kenward-Roger degrees of freedom of a weighted lmer fit are wrong)
 - R143 sent 2026-12-30: check for an answer (lmerTest: Type I and II tests of a covariate in an interaction depend on its units)
 - R144 sent 2026-12-30: check for an answer (survival: Robust variance of coxph with tt(): the rows split at the event times are taken as independent)
 - R145 candidate: decide whether to send (survival: survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning)
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
-- R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
-- R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
-- R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
 - R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)

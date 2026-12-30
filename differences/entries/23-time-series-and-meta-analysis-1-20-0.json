@@ -2105,8 +2105,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "forecast's own result on the series in other units"
+        "verdict": "confirmed",
+        "basis": "forecast's own result on the series in other units; R-bug-report 2026-12-31 (#264): a bug, but of R's own optimHess and not of forecast; the same on R 4.6.2 and R-devel r91079 (#265)"
       },
       "reports": [
         "R135"
@@ -2252,11 +2252,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the fitted values of forecast's own object"
+        "verdict": "not-a-bug",
+        "basis": "the fitted values of forecast's own object; R-bug-report 2026-12-31 (#264): may be by design"
       },
       "reports": [
         "R131"

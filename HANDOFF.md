@@ -10,10 +10,10 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 
 - **済んだ準備**: 新しい警告 4 件の登録と 8 言語の訳。`step`・`stepAIC` の仕様と訳 (`scope` があれば both、なければ backward)。日本語 API の訳 (stale 0)。`docs/reliability.md` の R との比較の表 (#259。印は `reliability:random`、元は `reliability/random.json`)。誤りの一覧 `reliability/bugs.json` に 1.51.0〜1.52.1 の 31 件 (RV488〜RV518)。版の番号、CHANGELOG の見出し (日付は公開の日に合わせる)、ROADMAP、大きさの表。関係する試験と検査 (differences・spec・demo・fuzz-coverage) は合格。
 - `glm` と `arima` の新しい選択肢の組は、154 通りを R と比べた (`experiments/combos-1521/`)。
-- **残り**: (1) push (その都度了承)、(2) CI で全体の試験を 1 回 (`gh workflow run ci.yml --ref dev/w-1.52 -f full=true`)、(3) 結果で `docs/reliability.md` の試験の件数を直す (`briefs/debug/coverage.json`、今は 2026-12-24 の 18,673 件)、(4) 公開の直前に `rstats-fuzz` の `ops/totals.sh` → `node scripts/reliability-random.mjs <rstats-fuzz> 1.52.1` → `node scripts/reliability.mjs`、(5) main・タグ・npm (下の「公開の手順」)、(6) 公開後に #55 へ版の番号、#259 へ印の名前と表の形を知らせる。
+- **残り**: (1) CI の全体の試験 (2026-12-31 06:57 に `14fa42365` で開始、run 52848116627) の結果を見る、(2) その後のコミットの push (その都度了承)、(3) 結果で `docs/reliability.md` の試験の件数を直す (`briefs/debug/coverage.json`、今は 2026-12-24 の 18,673 件)、(4) 公開の直前に `rstats-fuzz` の `ops/totals.sh` → `node scripts/reliability-random.mjs <rstats-fuzz> 1.52.1` → `node scripts/reliability.mjs`、(5) main・タグ・npm (下の「公開の手順」)、(6) 公開後に #55 へ版の番号、#259 へ印の名前と表の形を知らせる。
 - **常時運転**: 2026-12-31 06:24 に `~/fuzz/watch1521n` へ差し替えた (版 `428ae5c2a`、種は 2600000000 から、`--before` は公開版の 1.52.0、`--changed geeglm,nls,arima,glmNb,influence,given,rmaMv`)。その後の計算のコードの変更は、警告の一覧だけ。06:41 で約 25 万件、台帳にない R との違いは 0。前の `watch1521m` は約 1,144 万件で終えた。公開の前に報告を読む。
 - **97 種類の判定は済んだ** (`experiments/fuzz-data-again/`)。例を 3〜5 件ずつ見た判定。R の誤りは D1766〜D1771 (報告の候補 R147〜R152、未送信)。
-- **#264 (R-bug-report)**: `dev/w-1.52` を `428ae5c2a` まで push し (ユーザーの了承済み)、新しい候補 19 件を返信した。先方の検証の結果を待つ。
+- **#264・#265 (R-bug-report)**: 新しい候補 19 件の検証結果を台帳に反映した (`experiments/r-bug-report/log.ja.md` の最後)。12 件がバグで報告の候補、7 件は報告しない (R148 は既報)。#265 の再現の出力も返信済み。作者への投稿はユーザーが行う。
 - **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` の 20〜30 秒、`rlm` の完全な共線、分離したデータの `coxZph`、`multinom` と `geeglm` で 1 件だけ極端に遅い例 (`multinom#2600001367`・`geeglm#2600001728`)、台帳の未判定 (R との比較 61、R を使わない検査 200)、D1660 の sigma2、件数の少ない関数を増やす案。
 
 ### ここまでの経緯 (2026-12-30 16:10 から)

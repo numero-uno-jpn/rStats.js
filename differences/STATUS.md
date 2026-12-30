@@ -8,10 +8,10 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 294 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 295 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 431 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 166 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 736 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 164 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 737 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 39 | background or context, not a difference by itself |
@@ -20,10 +20,10 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1545 | not a question of a bug in R |
-| `suspected` | 22 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 158 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
-| `not-a-bug` | 44 | R's behaviour is intended or defensible |
+| `n/a` | 1543 | not a question of a bug in R |
+| `suspected` | 10 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 168 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `not-a-bug` | 48 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
@@ -56,12 +56,12 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Tobit, beta regression and log-linear models (1.17.0) | 49 | 8 | 9 | 4 | 24 | 4 |  |  |
 | Control charts and paired comparisons (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | Time-dependent ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| Time series and meta-analysis (1.20.0) | 93 | 18 | 8 | 17 | 39 | 3 | 1 | 7 |
+| Time series and meta-analysis (1.20.0) | 93 | 18 | 8 | 16 | 40 | 3 | 1 | 7 |
 | Plot data (1.21.0) | 15 | 1 | 1 |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 35 | 4 | 6 | 1 | 19 |  | 4 | 1 |
 | Estimated marginal means, continued (1.24.0) | 20 |  | 4 | 2 | 12 |  | 1 | 1 |
-| Ordinal models (1.25.0) | 53 | 16 | 14 | 4 | 18 |  | 1 |  |
+| Ordinal models (1.25.0) | 53 | 17 | 14 | 3 | 18 |  | 1 |  |
 | Survival, continued (1.26.0) | 36 | 2 | 9 | 5 | 18 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 60 | 11 | 11 | 2 | 29 | 4 | 1 | 2 |
 | Tests, the rest (1.28.0) | 33 | 5 | 5 | 7 | 15 |  | 1 |  |
@@ -93,12 +93,12 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 169 | 28 | 36 | 4 | 85 | 7 | 1 | 8 |
 | Mixed models (`mixed-models`) | 110 | 18 | 25 | 12 | 49 |  | 3 | 3 |
-| Survival analysis (`survival-analysis`) | 136 | 7 | 34 | 16 | 72 | 1 | 4 | 2 |
+| Survival analysis (`survival-analysis`) | 136 | 8 | 34 | 15 | 72 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 57 | 8 | 11 | 4 | 28 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
-| Time series (`time-series`) | 107 | 18 | 9 | 23 | 45 | 4 |  | 8 |
+| Time series (`time-series`) | 107 | 18 | 9 | 22 | 46 | 4 |  | 8 |
 | Smoothing (`smoothing`) | 49 | 3 | 6 | 12 | 25 |  | 1 | 2 |
 | Plot data (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 64 | 6 | 22 |  | 24 | 8 | 2 | 2 |
@@ -117,8 +117,8 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 50 | 9 | 11 | 3 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
-| `survival` | 37 | 3 | 11 | 10 | 10 |  | 2 | 1 |
-| `forecast` | 32 | 5 | 1 | 9 | 12 | 3 |  | 2 |
+| `survival` | 37 | 4 | 11 | 9 | 10 |  | 2 | 1 |
+| `forecast` | 32 | 5 | 1 | 8 | 13 | 3 |  | 2 |
 | `meta` | 31 | 3 | 7 | 2 | 18 | 1 |  |  |
 | `pROC` | 27 | 5 | 2 | 4 | 15 |  | 1 |  |
 | `qcc` | 26 |  | 7 | 4 | 12 | 2 |  | 1 |
@@ -210,18 +210,18 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `missing` | 179 | missing values (NA, NaN in data) | 3 | 61 | 18 | 84 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
-| `convergence` | 281 | iterations and optimisers: where they stop, maxima, starting values | 71 | 56 | 14 | 109 | 11 | 4 | 16 |
+| `convergence` | 281 | iterations and optimisers: where they stop, maxima, starting values | 72 | 56 | 13 | 109 | 11 | 4 | 16 |
 | `random` | 158 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
 | `exact` | 55 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 131 | the interface: names, arguments, options, the shape of results | 1 | 24 | 7 | 85 | 5 | 9 |  |
-| `output` | 266 | messages, warnings, printing and labels | 13 | 48 | 22 | 158 | 10 | 5 | 10 |
+| `output` | 267 | messages, warnings, printing and labels | 14 | 49 | 21 | 158 | 10 | 5 | 10 |
 | `intervals` | 173 | confidence and prediction intervals | 20 | 39 | 26 | 71 | 9 | 6 | 2 |
-| `p-values` | 108 | p-values and test statistics | 21 | 15 | 14 | 52 | 6 |  |  |
+| `p-values` | 109 | p-values and test statistics | 21 | 15 | 15 | 52 | 6 |  |  |
 | `r-version` | 90 | depends on the version of R or of the package | 32 | 12 | 20 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 188 | weights (case, frequency, sampling) | 15 | 41 | 21 | 90 | 11 | 7 | 3 |
+| `weights` | 188 | weights (case, frequency, sampling) | 16 | 41 | 20 | 90 | 11 | 7 | 3 |
 | `dates-calendar` | 7 | dates and calendars | 1 | 2 | 1 | 2 |  |  | 1 |
 
 ## By version
@@ -278,7 +278,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 52 | 28 | 14 | 10 |  |  |  |  |
+| 1.52.1 | 52 | 29 | 14 | 8 | 1 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -412,30 +412,30 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R126 | cellranger, readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | candidate |  | 2026-12-30 | D1685 |
 | R127 | pwr | pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level | candidate |  | 2026-12-30 | D1606 |
 | R128 | R (stats) | wilcox.test (conf.int = TRUE, normal approximation): the limits depend on the unit of the data | withdrawn |  | 2026-12-30 | D1651 |
-| R129 | afex | aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345) | candidate |  |  | D1722 |
-| R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | candidate |  |  | D1723 |
-| R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | candidate |  |  | D1730 |
-| R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | candidate |  |  | D1731 |
-| R133 | survival | survfit of a stratified coxph fit without events: subscript out of bounds | candidate |  |  | D1735 |
-| R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | candidate |  |  | D1736 |
-| R135 | forecast | auto.arima: the mean of a series near 1e14 is left out; it is there for the same series divided by 1e14 | candidate |  |  | D1744 |
-| R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | candidate |  |  | D1726 |
-| R137 | nnet | multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002 | candidate |  |  | D1741 |
+| R129 | afex | aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345) | candidate |  | 2026-12-31 | D1722 |
+| R130 | R (stats) | cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula) | candidate |  | 2026-12-31 | D1723 |
+| R131 | forecast | ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable | withdrawn |  | 2026-12-31 | D1730 |
+| R132 | metafor | print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero | candidate |  | 2026-12-31 | D1731 |
+| R133 | survival | survfit of a stratified coxph fit without events: subscript out of bounds | candidate |  | 2026-12-31 | D1735 |
+| R134 | R (stats) | aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows | candidate |  | 2026-12-31 | D1736 |
+| R135 | R (stats) | optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14 | candidate |  | 2026-12-31 | D1744 |
+| R136 | ordinal | clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150) | candidate |  | 2026-12-31 | D1726 |
+| R137 | nnet | multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002 | withdrawn |  | 2026-12-31 | D1741 |
 | [R138](https://github.com/lme4/lme4/issues/1025) | lme4 | simulate(re.form = <partial>) draws the omitted random effects with another term's theta | fixed | 2026-11-18 | 2026-12-30 | D1105 |
-| R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | candidate |  |  | D1753 |
-| R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | candidate |  |  | D1751 |
+| R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | withdrawn |  | 2026-12-31 | D1753 |
+| R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | withdrawn |  | 2026-12-31 | D1751 |
 | R141 | pROC | power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed | fixed | 2026-12-30 | 2026-12-30 | D1353 |
 | R142 | pbkrtest | Kenward-Roger degrees of freedom of a weighted lmer fit are wrong | sent | 2026-12-30 | 2026-12-30 | D1570 |
 | R143 | lmerTest | Type I and II tests of a covariate in an interaction depend on its units | sent | 2026-12-30 | 2026-12-30 | D1576, D1749 |
 | R144 | survival | Robust variance of coxph with tt(): the rows split at the event times are taken as independent | sent | 2026-12-30 | 2026-12-30 | D1609 |
-| R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | candidate |  |  | D1758 |
-| R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | candidate |  |  | D1761 |
-| R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | candidate |  |  | D1766 |
-| R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | candidate |  |  | D1767 |
-| R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | candidate |  |  | D1768 |
-| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | candidate |  |  | D1769 |
-| R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | candidate |  |  | D1770 |
-| R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | candidate |  |  | D1771 |
+| R145 | survival | survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning | candidate |  | 2026-12-31 | D1758 |
+| R146 | survival | coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units | candidate |  | 2026-12-31 | D1761 |
+| R147 | quantreg | summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data) | withdrawn |  | 2026-12-31 | D1766 |
+| R148 | survival | survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group) | withdrawn |  | 2026-12-31 | D1767 |
+| R149 | survival | coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood | withdrawn |  | 2026-12-31 | D1768 |
+| R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | candidate |  | 2026-12-31 | D1769 |
+| R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | candidate |  | 2026-12-31 | D1770 |
+| R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | candidate |  | 2026-12-31 | D1771 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -473,15 +473,15 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1014 | confirmed | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))'s robust score test — without the offset in … |
 | D1444 | confirmed | base-r, forecast, outliers | R002 | na.interp with missing values on series of even length (naInterp, tsclean, tsoutliers, nsdiffs; 1.43.0 … |
 | D1449 | confirmed | MASS | R076 | MASS's lda on a matrix with na.omit or na.exclude (lda, 1.43.0): lda(x, grouping, na.action = na.omit) and … |
-| D1735 | suspected | survival | R133 | The curves of a stratified Cox fit without events (survfit of a coxph fit): survival 3.8-12 stops with … |
-| D1731 | suspected | metafor | R132 | Printing an rma.mv fit whose inner factor has one level (rmaMv with struct "UN"): metafor 5.2.1 makes the … |
+| D1735 | confirmed | survival | R133 | The curves of a stratified Cox fit without events (survfit of a coxph fit): survival 3.8-12 stops with … |
+| D1731 | confirmed | metafor | R132 | Printing an rma.mv fit whose inner factor has one level (rmaMv with struct "UN"): metafor 5.2.1 makes the … |
 | D0989 | confirmed | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for … |
 | D1429 | confirmed | base-r |  | ksmooth with a missing value (ksmooth; 1.43.0, revised in 1.47.0): R's ksmooth gives NA at the evaluation … |
 | D1769 | confirmed | car | R150 | The sphericity correction of aov_ez depends on the unit of the response (aovEz): with 5 subjects and 4 … |
 | D1656 | confirmed | base-r | R088 | The continuity correction of propTest for two groups with given p (1.49.2): it does not exceed the distance … |
 | D1657 | confirmed | base-r | R085 | The expected count of a comparison of two rates (poissonTest with two counts and r other than 1, 1.49.2) … |
 | D1697 | confirmed |  | R087 | The p-value of Mauchly's test (mauchlyTest, aovEz, 1.49.2): the third term of the expansion has 3p, p the … |
-| D1722 | suspected | afex | R129 | The generalized eta squared of one within-subject factor with two equal error sums of squares (aovEz): the … |
+| D1722 | confirmed | afex | R129 | The generalized eta squared of one within-subject factor with two equal error sums of squares (aovEz): the … |
 | D1082 | confirmed | TOSTER | R067 | bootTTOST (TOSTER's boot_t_TOST, 1.35.0) studentizes each resample by its own standard error (Efron and … |
 | D1069 | suspected | mcr |  | mcreg with "PaBaLarge" and too few points (1.35.0): where Passing-Bablok's rank interval is not defined … |
 | D1514 | confirmed | TOSTER |  | boot_t_TOST's SMD bounds with glass (bootTTOST; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the … |
@@ -489,7 +489,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1317 | confirmed | TOSTER |  | Paired summary statistics with n1 ≠ n2 (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n … |
 | D1648 | confirmed | geepack, sandwich | R120 | geeAnova of a fit with jackknife standard errors (stdErr "jack", "j1s", "fij", 1.49.2): every row uses the … |
 | D1263 | confirmed | geepack |  | geeglm with scaleFix true (geeglm, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's … |
-| D1766 | suspected | quantreg | R147 | Rank intervals where the start of the path is not unique (rqSummary with se: "rank"): where the restricted … |
 | D1296 | confirmed |  |  | rq's rho with weights (rq, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the … |
 | D1567 | confirmed | lme4 |  | lmer with a prior weight of 0 (lmer; 1.48.0): a row of weight 0 has infinite residual variance and no … |
 | D1568 | confirmed | lme4 |  | simulate of a weighted lmer (simulateLmer; 1.48.0): rStats.js draws the residual of row i with standard … |
@@ -541,10 +540,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1668 | confirmed | ca | R111 | mjca's supplementary categories with lambda "indicator" (mjca, 1.49.2): their principal coordinates and … |
 | D1708 | confirmed | WeightIt |  | The standard errors of coxphWeightit (coxphWeightit): vcov: "asympt" is that of WeightIt::coxph_weightit() … |
 | D1594 | confirmed | mediation |  | Terms computed from the treatment or the mediator in mediate (mediate, 1.49.2): rStats.js recomputes I(M^2) … |
-| D1758 | suspected | survival | R145 | survreg with strata() for the scale can end far from the maximum, without a warning: on 35 ordinary rows … |
+| D1758 | confirmed | survival | R145 | survreg with strata() for the scale can end far from the maximum, without a warning: on 35 ordinary rows … |
 | D1406 | confirmed | MASS | R071, R074 | theta.ml's Newton steps leave the maximum of the likelihood (thetaMl, glmNb, 1.42.0): MASS's theta.ml starts … |
 | D1408 | confirmed | MASS | R073 | theta.md returns 0 where the deviance stays below dfr (thetaMd, 1.42.0): with no overdispersion (the deviance … |
-| D1723 | suspected | base-r | R130 | Kendall's test with values that differ only by rounding (corTest): rStats.js ranks the values as they are … |
+| D1723 | confirmed | base-r | R130 | Kendall's test with values that differ only by rounding (corTest): rStats.js ranks the values as they are … |
 | D1513 | confirmed | qcc |  | qcc.options set inside a function (qcc with runLength; 1.47.0): qcc.options(run.length = 16) called inside a … |
 | D1678 | confirmed | qcc | R109 | The interval of Cpm (processCapability, 1.49.2): its degrees of freedom are n (1 + d²)² / (1 + 2 d²), d the … |
 | D1679 | confirmed | qcc | R108 | An np chart with new groups of another size (qcc, 1.49.2): each group is centred on its size times the … |
@@ -566,20 +565,19 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1252 | confirmed |  |  | invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) … |
 | D1665 | confirmed | tseries | R110 | The residual degrees of freedom of terasvirtaTest and whiteTest with type "F" (1.49.2): n − 2 lag − 1 − df … |
 | D1705 | confirmed |  |  | arima with method "CSS", an MA part and missing values: R leaves out every observation after the first … |
-| D1744 | suspected | forecast | R135 | auto.arima leaves out the mean of a series in large units (autoArima): for 24 values from 9.9e13 to 1.4e14 … |
-| D1730 | suspected | forecast | R131 | Multiplicative errors with a mean below 0 (ets): such a model needs one-step means above 0. forecast's ets … |
+| D1744 | confirmed | forecast | R135 | auto.arima leaves out the mean of a series in large units (autoArima): for 24 values from 9.9e13 to 1.4e14 … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
-| D1751 | suspected | meta, metafor | R140 | metagen and trimfill where metafor's Fisher scoring does not converge: on six studies with effects from 0.35 … |
+| D1751 | confirmed | meta, metafor | R140 | metagen and trimfill where metafor's Fisher scoring does not converge: on six studies with effects from 0.35 … |
 | D1696 | confirmed | survival | R100 | se(rmean) of a robust curve (survfit, 1.49.2): the standard error of the restricted mean is that of the … |
 | D1548 | confirmed | emmeans, ordinal | R080, R081 | emtrends of a clm (emtrends; 1.47.0): in the mean.class mode emmeans' trends can be wrong without a scale … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D1515 | confirmed | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
 | D1560 | confirmed | emmeans, ordinal |  | emmeans' bias adjustment with regrid in the same call (emmeans, refGrid, emmipData with regrid, biasAdjust … |
-| D1768 | confirmed | survival | R149 | An unweighted coxph with one covariate value far from the others: with 10242 among 33 values of 1 to 25 … |
-| D1761 | suspected | survival | R146 | Robust standard errors of coxph beside a far value of the covariate: 26 rows, weights 0.003 to 22, x1 mostly … |
+| D1761 | confirmed | survival | R146 | Robust standard errors of coxph beside a far value of the covariate: 26 rows, weights 0.003 to 22, x1 mostly … |
 | D1096 | confirmed | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
-| D1753 | suspected | lme4 | R139 | A glmer that stops overwrites the offset in the caller's data: where lme4 2.0-6's glmer(..., offset = o) ends … |
-| D1736 | suspected | base-r | R134 | aov with Error() and missing values: R stops with "'qr' and 'y' must have the same number of rows" on 54 … |
+| D1753 | confirmed | lme4 | R139 | A glmer that stops overwrites the offset in the caller's data: where lme4 2.0-6's glmer(..., offset = o) ends … |
+| D1736 | confirmed | base-r | R134 | aov with Error() and missing values: R stops with "'qr' and 'y' must have the same number of rows" on 54 … |
+| D1726 | confirmed | ordinal | R136 | The log-likelihood of clm with the cauchit link: on 60 rows, one of them far out, ordinal's clm reports … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D1357 | confirmed | base-r |  | survSplit's event of a row with a missing time (survSplit, 1.35.1): R's event there is 0 or the row's status … |
 | D1360 | confirmed | base-r |  | tmerge's cumevent and options (tmerge, 1.35.1): R's cumevent counts the events at or before a subject's … |
@@ -711,25 +709,18 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R127 candidate: decide whether to send (pwr: pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level)
 - R129 candidate: decide whether to send (afex: aov_ez: the generalized eta squared leaves out one of two equal error sums of squares (0.0667 for 0.0345))
 - R130 candidate: decide whether to send (R (stats): cor.test (method = "kendall"): the statistic and the ties in its variance follow different rules for values that differ only by rounding (z 1.2874; 1.2945 by the formula))
-- R131 candidate: decide whether to send (forecast: ets: a multiplicative-error fit with one-step means below 0 is returned, with a log-likelihood that is not comparable)
 - R132 candidate: decide whether to send (metafor: print of an rma.mv fit (struct = "UN") whose inner factor has one level stops: replacement has length zero)
 - R133 candidate: decide whether to send (survival: survfit of a stratified coxph fit without events: subscript out of bounds)
 - R134 candidate: decide whether to send (R (stats): aov with Error() and missing values stops: 'qr' and 'y' must have the same number of rows)
-- R135 candidate: decide whether to send (forecast: auto.arima: the mean of a series near 1e14 is left out; it is there for the same series divided by 1e14)
+- R135 candidate: decide whether to send (R (stats): optimHess: the Hessian depends on the scale of the parameters, with parscale too (16 and 20 for 12), so auto.arima (forecast) leaves out the mean of a series near 1e14)
 - R136 candidate: decide whether to send (ordinal: clm (link = "cauchit"): the log-likelihood reported is not that of its estimates (-50.1192 for -50.1150))
-- R137 candidate: decide whether to send (nnet: multinom with a covariate near 1e-4: standard errors of 3.7e-5 for 24722, and a search that stops at a deviance of 77.949 for 77.002)
 - R138 fixed in lme4 (development version): update rStats.js's documents and fixtures if they depend on the old behaviour
-- R139 candidate: decide whether to send (lme4: glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame)
-- R140 candidate: decide whether to send (meta: trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL")
 - R141 fixed in pROC 1.19.9999 (development version, not released): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R142 sent 2026-12-30: check for an answer (pbkrtest: Kenward-Roger degrees of freedom of a weighted lmer fit are wrong)
 - R143 sent 2026-12-30: check for an answer (lmerTest: Type I and II tests of a covariate in an interaction depend on its units)
 - R144 sent 2026-12-30: check for an answer (survival: Robust variance of coxph with tt(): the rows split at the event times are taken as independent)
 - R145 candidate: decide whether to send (survival: survreg with strata() ends at a log-likelihood of -1584.5 for a maximum of -83.5, without a warning)
 - R146 candidate: decide whether to send (survival: coxph: the robust standard error beside a far value of the covariate is off by a factor of 5 and changes with the units)
-- R147 candidate: decide whether to send (quantreg: summary.rq(se = "rank"): the interval of a slope changes when a constant is added to y (untied data))
-- R148 candidate: decide whether to send (survival: survfit.coxph(newdata=): surv is 0 throughout, or moves in steps, while cumhaz is right (year * group))
-- R149 candidate: decide whether to send (survival: coxph: with one far covariate value the reported loglik is above the maximum of the partial likelihood)
 - R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)

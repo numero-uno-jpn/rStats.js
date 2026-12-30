@@ -231,11 +231,11 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "confirmed",
-        "basis": "the reported log-likelihood (-47.90151) is above the maximum of the partial likelihood (-47.93798) and differs from the formula at R's own coefficient (-48.16834)"
+        "verdict": "not-a-bug",
+        "basis": "the reported log-likelihood (-47.90151) is above the maximum of the partial likelihood (-47.93798) and differs from the formula at R's own coefficient (-48.16834); R-bug-report 2026-12-31 (#264): extreme data only, and R warns that the fit did not converge"
       },
       "reports": [
         "R149"
@@ -286,8 +286,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, with extreme data only"
       },
       "reports": [
         "R146"
@@ -1631,8 +1631,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-31 (#264): a known limit: the help page asks for covariates scaled to about [0, 1]"
       },
       "reports": [
         "R137"
@@ -1730,8 +1730,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): does not occur in the current lme4 on CRAN, 2.1.0"
       },
       "reports": [
         "R139"
@@ -2202,8 +2202,8 @@
       },
       "version": "1.52.1",
       "text": {
-        "en": "- **`aov` with `Error()` and missing values**: R stops with \"'qr' and 'y' must have the same number of rows\" on 54 rows, 2 without y and 3 without the covariate. With these rows removed beforehand it gives rStats.js's table (F 4.892 for the covariate within subjects).",
-        "ja": "- **欠損値のある `Error()` つきの `aov`**: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は \"'qr' and 'y' must have the same number of rows\" で止まります。その行を先に除くと、rStats.js と同じ表 (対象者内の共変量の F は 4.892) になります。"
+        "en": "- **`aov` with `Error()` and missing values**: R stops with \"'qr' and 'y' must have the same number of rows\" on 54 rows, 2 without y and 3 without the covariate. Where the covariate and the variable in `Error()` are missing in equally many, different rows it does not stop, and gives another table without a warning (F 6.873 for 11.931 on `npk`). With these rows removed beforehand it gives rStats.js's table (F 4.892 for the covariate within subjects).",
+        "ja": "- **欠損値のある `Error()` つきの `aov`**: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は \"'qr' and 'y' must have the same number of rows\" で止まります。共変量と `Error()` の中の変数が、別々の行で同じ数だけ欠けているときは、止まらずに、違う表を警告なしに返します (`npk` の例で F が 11.931 のところ 6.873)。その行を先に除くと、rStats.js と同じ表 (対象者内の共変量の F は 4.892) になります。"
       },
       "functions": [
         "aov"
@@ -2216,14 +2216,16 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's own result with the rows removed beforehand"
+        "verdict": "confirmed",
+        "basis": "R's own result with the rows removed beforehand; R-bug-report 2026-12-31 (#264): a bug; the same on R 4.6.2 and R-devel r91079 (#265)"
       },
       "reports": [
         "R134"
       ],
       "evidence": [
-        "experiments/r-faults-1521/repro.R"
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-bug-report/issue265.R",
+        "experiments/r-bug-report/issue265.txt"
       ],
       "followUp": [],
       "review": {
@@ -2235,7 +2237,8 @@
       "tags": [
         "area:linear-models-and-anova",
         "pkg:base-r",
-        "topic:missing"
+        "topic:missing",
+        "topic:output"
       ]
     },
     {
@@ -2502,8 +2505,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor"
       },
       "reports": [
         "R136"

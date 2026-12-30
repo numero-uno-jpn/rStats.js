@@ -738,8 +738,8 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): mostly corrected in the development version of meta, 9.1-0"
       },
       "reports": [
         "R140"

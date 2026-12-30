@@ -1754,8 +1754,8 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor"
       },
       "reports": [
         "R133"
@@ -1905,8 +1905,8 @@
       "classification": "r-fails",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug, minor"
       },
       "reports": [
         "R132"
@@ -6198,8 +6198,8 @@
       },
       "version": "1.52.1",
       "text": {
-        "en": "- **The sphericity correction of `aov_ez` depends on the unit of the response** (`aovEz`): with 5 subjects and 4 conditions, a response of 1e8 to 3e8 gives F = 4.919 with p = 0; the same data divided by 2.35e8 give 3 and 12 degrees of freedom and p = 0.0187. With 4 subjects and a response near 1e-4 the correction of an interaction is missing (3 and 9 degrees of freedom, p = 0.406), and there after a multiplication by 1947 (1.157 and 3.470, p = 0.381). car decides whether the error matrix is singular on the scale of the response. rStats.js gives the corrected test in every unit (p = 0.0647 and 0.381).",
-        "ja": "- **応答の単位で変わる `aov_ez` の球面性の補正** (`aovEz`): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 と 12 で p = 0.0187 です。4 人で応答が 1e-4 前後のときは、交互作用の補正が付かず (自由度 3 と 9、p = 0.406)、1947 倍すると付きます (1.157 と 3.470、p = 0.381)。car が、誤差の行列が特異かどうかを応答の大きさのままで判定するためです。rStats.js は、どの単位でも補正した検定を返します (p = 0.0647 と 0.381)。"
+        "en": "- **The sphericity correction of `aov_ez` depends on the unit of the response** (`aovEz`): with 5 subjects and 4 conditions, a response of 1e8 to 3e8 gives F = 4.919 with p = 0; the same data divided by 2.35e8 give 3 and 12 degrees of freedom and p = 0.0187. With 4 subjects and a response near 1e-4 the correction of an interaction is missing (3 and 9 degrees of freedom, p = 0.406), and there after a multiplication by 1947 (1.157 and 3.470, p = 0.381). Where the correction cannot be computed, as with 3 subjects and 4 conditions, `summary()` gives the corrected p-value as 0 beside an epsilon of NA. car decides whether the error matrix is singular on the scale of the response. rStats.js gives the corrected test in every unit (p = 0.0647 and 0.381).",
+        "ja": "- **応答の単位で変わる `aov_ez` の球面性の補正** (`aovEz`): 5 人・4 条件で応答が 1e8〜3e8 のとき、F = 4.919 なのに p = 0 になります。同じデータを 2.35e8 で割ると、自由度 3 と 12 で p = 0.0187 です。4 人で応答が 1e-4 前後のときは、交互作用の補正が付かず (自由度 3 と 9、p = 0.406)、1947 倍すると付きます (1.157 と 3.470、p = 0.381)。3 人・4 条件のように補正を計算できないとき、`summary()` はイプシロンを NA、補正した p 値を 0 とします。単位で変わるのは、car が、誤差の行列が特異かどうかを応答の大きさのままで判定するためです。rStats.js は、どの単位でも補正した検定を返します (p = 0.0647 と 0.381)。"
       },
       "functions": [
         "aovEz"
@@ -6213,14 +6213,16 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "p = 0 beside F = 4.919 on 3 and 12 degrees of freedom; the p-value changes with the unit of the response"
+        "basis": "p = 0 beside F = 4.919 on 3 and 12 degrees of freedom; the p-value changes with the unit of the response; R-bug-report 2026-12-31 (#264): a bug"
       },
       "reports": [
         "R150"
       ],
       "evidence": [
         "experiments/r-faults-1521/aov-units.R",
-        "experiments/r-faults-1521/aov-units.txt"
+        "experiments/r-faults-1521/aov-units.txt",
+        "experiments/r-bug-report/aov-pvalue-na.R",
+        "experiments/r-bug-report/aov-pvalue-na.txt"
       ],
       "followUp": [],
       "review": {
@@ -6233,7 +6235,8 @@
         "area:linear-models-and-anova",
         "pkg:car",
         "topic:degenerate",
-        "topic:missing"
+        "topic:missing",
+        "topic:p-values"
       ]
     },
     {
@@ -8970,8 +8973,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the effect size against the sums of squares of the same data"
+        "verdict": "confirmed",
+        "basis": "the effect size against the sums of squares of the same data; R-bug-report 2026-12-31 (#264): a bug"
       },
       "reports": [
         "R129"
@@ -14828,8 +14831,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "not-a-bug",
+        "basis": "R-bug-report 2026-12-31 (#264): within the design: R warns that the solution may not be unique"
       },
       "reports": [
         "R147"

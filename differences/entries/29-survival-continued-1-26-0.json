@@ -1085,7 +1085,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "surv and exp(-cumhaz) of the same survfit object differ (0 and 0.238 to 1); after centring the covariate R agrees with exp(-cumhaz)"
+        "basis": "surv and exp(-cumhaz) of the same survfit object differ (0 and 0.238 to 1); after centring the covariate R agrees with exp(-cumhaz); R-bug-report 2026-12-31 (#264): a bug, reported before by others (survival's public issue 326, open)"
       },
       "reports": [
         "R148"
@@ -1138,7 +1138,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "newdata has only levels of the fit; predict works, and survfit works once the incomplete row is removed"
+        "basis": "newdata has only levels of the fit; predict works, and survfit works once the incomplete row is removed; R-bug-report 2026-12-31 (#264): a bug, minor"
       },
       "reports": [
         "R151"
@@ -1190,7 +1190,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "the fit has no xlevels when no row has an event; the same calls work without a factor, without newdata, and with events"
+        "basis": "the fit has no xlevels when no row has an event; the same calls work without a factor, without newdata, and with events; R-bug-report 2026-12-31 (#264): a bug, minor"
       },
       "reports": [
         "R152"

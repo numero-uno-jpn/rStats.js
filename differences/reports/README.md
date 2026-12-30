@@ -48,7 +48,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (46)
+## candidate (39)
 
 worth reporting; nothing drafted or decided yet
 
@@ -83,20 +83,13 @@ worth reporting; nothing drafted or decided yet
 | [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  | D1606 |
 | [R129](R129.md) | afex |  |  |  | D1722 |
 | [R130](R130.md) | R (stats) |  |  |  | D1723 |
-| [R131](R131.md) | forecast |  |  |  | D1730 |
 | [R132](R132.md) | metafor |  |  |  | D1731 |
 | [R133](R133.md) | survival |  |  |  | D1735 |
 | [R134](R134.md) | R (stats) |  |  |  | D1736 |
-| [R135](R135.md) | forecast |  |  |  | D1744 |
+| [R135](R135.md) | R (stats) |  |  |  | D1744 |
 | [R136](R136.md) | ordinal |  |  |  | D1726 |
-| [R137](R137.md) | nnet |  |  |  | D1741 |
-| [R139](R139.md) | lme4 |  |  |  | D1753 |
-| [R140](R140.md) | meta |  |  |  | D1751 |
 | [R145](R145.md) | survival |  |  |  | D1758 |
 | [R146](R146.md) | survival |  |  |  | D1761 |
-| [R147](R147.md) | quantreg |  |  |  | D1766 |
-| [R148](R148.md) | survival |  |  |  | D1767 |
-| [R149](R149.md) | survival |  |  |  | D1768 |
 | [R150](R150.md) | car |  |  |  | D1769 |
 | [R151](R151.md) | survival |  |  |  | D1770 |
 | [R152](R152.md) | survival |  |  |  | D1771 |
@@ -154,7 +147,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (42)
+## withdrawn (49)
 
 not to be reported (decided against)
 
@@ -202,3 +195,10 @@ not to be reported (decided against)
 | [R122](R122.md) | metafor | rma (ML, REML with two maxima) |  |  | D1687 |
 | [R125](R125.md) | mcr | mcreg (Passing-Bablok, decimals) |  |  | D1681 |
 | [R128](R128.md) | R (stats) | wilcox.test (conf.int = TRUE, normal approximation) |  |  | D1651 |
+| [R131](R131.md) | forecast |  |  |  | D1730 |
+| [R137](R137.md) | nnet |  |  |  | D1741 |
+| [R139](R139.md) | lme4 |  |  |  | D1753 |
+| [R140](R140.md) | meta |  |  |  | D1751 |
+| [R147](R147.md) | quantreg |  |  |  | D1766 |
+| [R148](R148.md) | survival |  |  |  | D1767 |
+| [R149](R149.md) | survival |  |  |  | D1768 |

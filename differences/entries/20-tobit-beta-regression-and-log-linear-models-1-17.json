@@ -298,8 +298,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#264): a bug"
       },
       "reports": [
         "R145"
@@ -2278,8 +2278,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the formula written out on the same values (experiments/r-faults-1521)"
+        "verdict": "confirmed",
+        "basis": "the formula written out on the same values (experiments/r-faults-1521); R-bug-report 2026-12-31 (#264): a bug, minor; the same on R 4.6.2 and R-devel r91079 (#265)"
       },
       "reports": [
         "R130"
