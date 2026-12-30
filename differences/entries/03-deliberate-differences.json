@@ -16031,7 +16031,9 @@
         "verdict": "confirmed",
         "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; not the same as R119"
       },
-      "reports": [],
+      "reports": [
+        "R143"
+      ],
       "evidence": [
         "experiments/w148/b3b/03-nagq-weight0-typeII.txt"
       ],

@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1752 件 (箇条書き 1306、表の行 446)、報告 142 件。
+項目 1752 件 (箇条書き 1306、表の行 446)、報告 144 件。
 
 ## 分類ごと
 
@@ -364,7 +364,7 @@
 | R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | 文案あり |  | 2026-12-30 | D1472 |
 | [R079](https://github.com/therneau/survival/issues/353) | survival | coxph: Wald test silently drops a covariate measured in large units, but still reports df = k | 受理・議論中 | 2026-11-15 | 2026-12-15 | D0274 |
 | R080 | emmeans | emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale | 候補 |  | 2026-12-30 | D1548 |
-| R081 | emmeans | emtrends of a clm in mode mean.class: wrong trends, one row, the trend variable named as averaged | 候補 |  | 2026-12-30 | D1548 |
+| R081 | emmeans | emtrends of a clm in mode mean.class: wrong trends, one row, the trend variable named as averaged | 送付済み | 2026-12-30 | 2026-12-30 | D1548 |
 | R082 | emmeans | ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable | 候補 |  | 2026-12-30 | D1554 |
 | R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | 取り下げ |  | 2026-12-30 | D1549 |
 | R084 | outliers | grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0 | 文案あり |  | 2026-12-30 | D1564 |
@@ -406,7 +406,7 @@
 | R120 | geepack | anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own | 候補 |  | 2026-12-30 | D1648 |
 | R121 | MASS | rlm (wt.method = "inv", weights of 0): residuals of rows of weight 0 enter the scale as 0 | 取り下げ |  | 2026-12-30 | D1647 |
 | R122 | metafor | rma (ML, REML with two maxima): the maximum next to the start is returned | 取り下げ |  |  | D1687 |
-| R123 | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns | 候補 |  | 2026-12-30 | D1518, D1690, D1691 |
+| R123 | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns | 送付済み | 2026-12-30 | 2026-12-30 | D1518, D1690, D1691 |
 | R124 | jtools, interactions | sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale | 候補 |  | 2026-12-30 | D1612 |
 | R125 | mcr | mcreg (Passing-Bablok, decimals): slopes are compared exactly, so the slope and its interval change with the unit | 取り下げ |  | 2026-12-30 | D1681 |
 | R126 | cellranger, readxl | read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1 | 候補 |  | 2026-12-30 | D1685 |
@@ -424,8 +424,10 @@
 | [R138](https://github.com/lme4/lme4/issues/1025) | lme4 | simulate(re.form = <partial>) draws the omitted random effects with another term's theta | 修正済み | 2026-11-18 | 2026-12-30 | D1105 |
 | R139 | lme4 | glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame | 候補 |  |  | D1753 |
 | R140 | meta | trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL" | 候補 |  |  | D1751 |
-| R141 | pROC | power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed | 送付済み | 2026-12-30 | 2026-12-30 | D1353 |
+| R141 | pROC | power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed | 修正済み | 2026-12-30 | 2026-12-30 | D1353 |
 | R142 | pbkrtest | Kenward-Roger degrees of freedom of a weighted lmer fit are wrong | 送付済み | 2026-12-30 | 2026-12-30 | D1570 |
+| R143 | lmerTest | Type I and II tests of a covariate in an interaction depend on its units | 送付済み | 2026-12-30 | 2026-12-30 | D1576, D1749 |
+| R144 | survival | Robust variance of coxph with tt(): the rows split at the event times are taken as independent | 送付済み | 2026-12-30 | 2026-12-30 | D1609 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -483,7 +485,7 @@
 | D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
 | D1569 | 確定 | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
 | D1570 | 確定 | emmeans, lmerTest | R142 | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
-| D1576 | 確定 | lmerTest |  | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
+| D1576 | 確定 | lmerTest | R143 | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
 | D1580 | 疑い | lme4 |  | newdata なしで se.fit つきの変量部分の予測 (行の欠けた当てはめの randomOnly: true と seFit: true の lmerPredict; 1.48.0): lme4 2.0.6 の … |
 | D1093 | 確定 | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
@@ -569,7 +571,7 @@
 | D0866 | 確定 | coxme | R004 | coxme の疎な近似は既定で R と同じです (sparse: [50, 0.02])。50 水準以上の最初のランダム項で、行の 2 % 以下の 水準どうしの切片の情報行列の要素を 0 とするので、IPL と推定値は … |
 | D1357 | 確定 | base-r |  | 時刻が欠測の行の survSplit の event (survSplit, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status … |
 | D1360 | 確定 | base-r |  | tmerge の cumevent とオプション (tmerge, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() … |
-| D1609 | 確定 | sandwich |  | tt() のある coxph の頑健分散 (coxph, 1.49.2): robust: true か整数でない重みで cluster() がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R … |
+| D1609 | 確定 | sandwich | R144 | tt() のある coxph の頑健分散 (coxph, 1.49.2): robust: true か整数でない重みで cluster() がないとき、rStats.js はサンドイッチを対象者ごとに和をとります。R … |
 | D1064 | 確定 | metafor |  | GEN の 1 列の rma.mv の AIC (rmaMv、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (~ 0 + x — outer) で 1 … |
 | D1496 | 確定 | meta |  | 度数が欠測のときの meta の Mantel-Haenszel 推定値 (metabin・metainc、1.47.0): meta の Mantel-Haenszel … |
 | D1601 | 確定 | pROC |  | 標準偏差が異なる場合と部分面積の Obuchowski の分散 (method: "obuchowski" の varRoc、covRoc、rocTest、powerRocTest, 1.49.2): pROC … |
@@ -662,7 +664,7 @@
 - R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
 - R079 acknowledged: check whether it is fixed (survival: coxph: Wald test silently drops a covariate measured in large units, but still reports df = k)
 - R080 candidate: decide whether to send (emmeans: emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale)
-- R081 candidate: decide whether to send (emmeans: emtrends of a clm in mode mean.class: wrong trends, one row, the trend variable named as averaged)
+- R081 sent 2026-12-30: check for an answer (emmeans: emtrends of a clm in mode mean.class: wrong trends, one row, the trend variable named as averaged)
 - R082 candidate: decide whether to send (emmeans: ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable)
 - R084 draft: decide whether to send (outliers: grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0)
 - R085 draft: decide whether to send (R (stats): poisson.test(): the "expected count1" of the two-sample test is wrong when r != 1)
@@ -688,7 +690,7 @@
 - R114 candidate: decide whether to send (classInt: classIntervals (style "fixed"): fixedBreaks are thrown away when the default number of classes reaches the number of distinct values)
 - R119 candidate: decide whether to send (lmerTest: anova, contest (joint F of coefficients in very different units): a degree of freedom is lost)
 - R120 candidate: decide whether to send (geepack: anova.geeglm (std.err "jack", "j1s", "fij"): anova(fit) uses the san.se covariance, anova(a, b) the fit's own)
-- R123 candidate: decide whether to send (metafor: rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns)
+- R123 sent 2026-12-30: check for an answer (metafor: rma (intercept = FALSE, equal estimates); predict (dropped moderators): QE 0 with p 1 where the residual sum is 1.6667; a row of newmods with values for all moderators is taken as the model's columns)
 - R124 candidate: decide whether to send (jtools, interactions: sim_slopes (weighted fit): the sd of the moderator divides by sum(w) - 1 of the weights as given, so it depends on their scale)
 - R126 candidate: decide whether to send (cellranger, readxl: read_excel (escapes in formula text, quotes in a sheet name of range): "a_x000D_b" is left in the text of a formula; the range "'John''s'!A1)
 - R127 candidate: decide whether to send (pwr: pwr.r.test (one-sided, sig.level above 0.5): power 0.1016 at r = 0 (n 20) with sig.level 0.9, where it must be the level)
@@ -704,8 +706,10 @@
 - R138 fixed in lme4 (development version): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R139 candidate: decide whether to send (lme4: glmer(offset = o) that stops with a PIRLS error overwrites the offset column of the caller's data frame)
 - R140 candidate: decide whether to send (meta: trimfill stops with 'Fisher scoring algorithm did not converge' after a metagen fit that converged, also with method.tau = "DL")
-- R141 sent 2026-12-30: check for an answer (pROC: power.roc.test of two curves with method = "bootstrap": the power is off and depends on the seed)
+- R141 fixed in pROC 1.19.9999 (development version, not released): update rStats.js's documents and fixtures if they depend on the old behaviour
 - R142 sent 2026-12-30: check for an answer (pbkrtest: Kenward-Roger degrees of freedom of a weighted lmer fit are wrong)
+- R143 sent 2026-12-30: check for an answer (lmerTest: Type I and II tests of a covariate in an interaction depend on its units)
+- R144 sent 2026-12-30: check for an answer (survival: Robust variance of coxph with tt(): the rows split at the event times are taken as independent)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.
@@ -724,7 +728,6 @@
 - D1567 r-bug (confirmed) without a report: - **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infi
 - D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
 - D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
-- D1576 r-bug (confirmed) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
 - D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (confirmed) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
 - D1505 r-bug (confirmed) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
@@ -763,7 +766,6 @@
 - D1096 r-bug (confirmed) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (confirmed) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
 - D1360 r-bug (confirmed) without a report: - **tmerge's cumevent and options** (`tmerge`, 1.35.1): R's cumevent counts the 
-- D1609 r-bug (confirmed) without a report: - **Robust variance of `coxph` with `tt()`** (`coxph`, 1.49.2): with `robust: tr
 - D1064 r-bug (confirmed) without a report: - **AIC of rma.mv with one GEN column** (`rmaMv`, 1.35.0): rmaMv counts the esti
 - D1496 r-bug (confirmed) without a report: - **meta's Mantel-Haenszel estimate with a missing event count** (`metabin`, `me
 - D1601 r-bug (confirmed) without a report: - **Obuchowski's variance with unequal standard deviations and partial areas** (

@@ -48,14 +48,13 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (40)
+## candidate (38)
 
 worth reporting; nothing drafted or decided yet
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R080](R080.md) | emmeans | emtrends with mode "latent" or "linear.predictor" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
-| [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm | https://github.com/rvlenth/emmeans/issues |  | D1548 |
 | [R082](R082.md) | emmeans | emmeans with mode "prob", "cum.prob", "exc.prob" or "mean.class" on a clm grid without estimable rows | https://github.com/rvlenth/emmeans/issues |  | D1554 |
 | [R087](R087.md) | R (stats) | mauchly.test |  |  | D1697 |
 | [R088](R088.md) | R (stats) | prop.test (two groups with p given) |  |  | D1656 |
@@ -79,7 +78,6 @@ worth reporting; nothing drafted or decided yet
 | [R114](R114.md) | classInt | classIntervals (style "fixed") |  |  | D1636 |
 | [R119](R119.md) | lmerTest | anova, contest (joint F of coefficients in very different units) |  |  | D1644 |
 | [R120](R120.md) | geepack | anova.geeglm (std.err "jack", "j1s", "fij") |  |  | D1648 |
-| [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  |  | D1518, D1690, D1691 |
 | [R124](R124.md) | jtools, interactions | sim_slopes (weighted fit) |  |  | D1612 |
 | [R126](R126.md) | cellranger, readxl | read_excel (escapes in formula text, quotes in a sheet name of range) |  |  | D1685 |
 | [R127](R127.md) | pwr | pwr.r.test (one-sided, sig.level above 0.5) |  |  | D1606 |
@@ -95,7 +93,7 @@ worth reporting; nothing drafted or decided yet
 | [R139](R139.md) | lme4 |  |  |  | D1753 |
 | [R140](R140.md) | meta |  |  |  | D1751 |
 
-## sent (11)
+## sent (14)
 
 sent; no answer yet
 
@@ -110,8 +108,11 @@ sent; no answer yet
 | [R021](R021.md) | R (stats) | glm.fit (step control) | R Bugzilla (https://bugs.r-project.org), product R, component Models | 2026-12-06 | D0087 |
 | [R049](R049.md) | R (stats) | runmed(na.action = "na.omit") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0908 |
 | [R068](R068.md) | R (stats) | kmeans(algorithm = "MacQueen") with overflowing squared distances | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D1199 |
-| [R141](R141.md) | pROC |  |  | 2026-12-30 | D1353 |
+| [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm | https://github.com/rvlenth/emmeans/issues | 2026-12-30 | D1548 |
+| [R123](R123.md) | metafor | rma (intercept = FALSE, equal estimates); predict (dropped moderators) |  | 2026-12-30 | D1518, D1690, D1691 |
 | [R142](R142.md) | pbkrtest |  |  | 2026-12-30 | D1570 |
+| [R143](R143.md) | lmerTest |  |  | 2026-12-30 | D1576, D1749 |
+| [R144](R144.md) | survival |  |  | 2026-12-30 | D1609 |
 
 ## acknowledged (1)
 
@@ -121,7 +122,7 @@ the maintainer answered and accepts it, or it is under discussion
 |---|---|---|---|---|---|
 | [R079](R079.md) | survival | coxph (the overall Wald test, the robust Wald and robust score tests) |  | 2026-11-15 | D0274 |
 
-## fixed (8)
+## fixed (9)
 
 fixed in R or the package (record the version)
 
@@ -135,6 +136,7 @@ fixed in R or the package (record the version)
 | [R057](R057.md) | R (stats) | ARMAacf (lag.max = 0, pacf; stationarity) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-06 | D0933 |
 | [R069](R069.md) | R (splines) | predict of a pbSpline (periodicSpline) with deriv = -1 | R Bugzilla (https://bugs.r-project.org), product R, component Add-ons | 2026-12-06 | D1224 |
 | [R138](R138.md) | lme4 | simulate.merMod, bootMer (re.form keeping some of the random terms) |  | 2026-11-18 | D1105 |
+| [R141](R141.md) | pROC |  |  | 2026-12-30 | D1353 |
 
 ## wont-fix (1)
 

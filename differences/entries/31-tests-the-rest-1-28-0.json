@@ -415,13 +415,15 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; small where the two standard deviations are equal"
+        "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; small where the two standard deviations are equal; corrected in the development version 1.19.9999, not released (the released 1.19.1 has the fault), so not reported"
       },
       "reports": [],
       "evidence": [
         "experiments/fix1492/B/04-roc.R"
       ],
-      "followUp": [],
+      "followUp": [
+        "Compare the Obuchowski variances again when the next pROC is on CRAN"
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",

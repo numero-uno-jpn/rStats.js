@@ -1442,7 +1442,9 @@
         "verdict": "confirmed",
         "basis": "R-bug-report 2026-12-30 (experiments/r-bug-report/log.ja.md): confirmed; cluster with the subjects avoids it"
       },
-      "reports": [],
+      "reports": [
+        "R144"
+      ],
       "evidence": [
         "experiments/fix1492/C2/02-tt.R"
       ],
