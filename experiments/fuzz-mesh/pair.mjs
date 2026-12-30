@@ -1,0 +1,7 @@
+import { appendFileSync } from "node:fs"; import { JsEngine } from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/engines.mjs"; import { makeCase } from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/cases.mjs"; import { functions } from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/functions.mjs"; import { compareCase } from "/Users/umetaninaoyuki/repos/EMUYN/rstats-fuzz/src/compare.mjs";
+const [a, b, part, K, ms] = process.argv.slice(2), A = new JsEngine("/private/tmp/claude-501/s/181374235427/scratchpad/mesh/all-" + a + ".mjs", 4000), B = new JsEngine("/private/tmp/claude-501/s/181374235427/scratchpad/mesh/all-" + b + ".mjs", 4000);
+const kinds = Object.keys(functions).filter((_, i) => i % +K === +part);
+for (const fn of kinds) { const t0 = Date.now(); let n = 0, diff = 0, plain = 0; const sig = {}; for (let s = 5000001; Date.now() - t0 < +ms && n < 3000; s++) { let c; try { c = makeCase(fn, s); } catch { continue; } const [x, y] = await Promise.all([A.run(c), B.run(c)]); n++; let r; try { r = compareCase(c, x, y); } catch (e) { r = { status: "cmp", signature: "CMP " + e.message, diffs: [1] }; }
+  const known = r.known ?? []; if (r.diffs.length || known.length) { diff++; const k = r.signature ?? "known " + known.join(","); (sig[k] ??= { n: 0, ex: c.id, d: r.diffs[0] }).n++; } }
+  appendFileSync("/private/tmp/claude-501/s/181374235427/scratchpad/mesh/pairs.jsonl", JSON.stringify({ a, b, fn, n, diff, sig }) + "\n"); }
+process.exit(0);

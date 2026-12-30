@@ -1,0 +1,266 @@
+{"a":"1.49.1","b":"1.49.2","fn":"chisqTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"tTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"fisherTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"corTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"lm","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"wilcoxTest","n":822,"diff":133,"sig":{"wilcoxTest(paired) | test | value | p":{"n":24,"ex":"wilcoxTest#5000005","d":{"step":"test","field":"p:","cls":"value","js":0.75207448292349,"r":0.7621215783801745,"times":10.047095456684474}},"known wilcox-root":{"n":15,"ex":"wilcoxTest#5000010"},"wilcoxTest(paired) | test | value | stat":{"n":36,"ex":"wilcoxTest#5000014","d":{"step":"test","field":"stat:","cls":"value","js":68,"r":67,"times":2.9850746268656714}},"wilcoxTest(one) | test | value | stat":{"n":24,"ex":"wilcoxTest#5000018","d":{"step":"test","field":"stat:","cls":"value","js":432.5,"r":429.5,"times":1.3969732246798603}},"known wilcox-conditional-interval":{"n":15,"ex":"wilcoxTest#5000039"},"wilcoxTest(one) | test | value | p":{"n":17,"ex":"wilcoxTest#5000107","d":{"step":"test","field":"p:","cls":"value","js":0.17466219991343024,"r":0.17772542611536912,"times":3.0632262019388845}},"wilcoxTest(two) | test | value | stat":{"n":2,"ex":"wilcoxTest#5000398","d":{"step":"test","field":"stat:","cls":"value","js":200.5,"r":199.5,"times":1.0025062656641603}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"glm","n":3000,"diff":8,"sig":{"glm(Gamma) | fit | js-error | Error: no valid s#t of co#ffici#nts has b#n found: pl#as# supply start":{"n":7,"ex":"glm#5000309","d":{"step":"fit","field":":","cls":"js-error","js":"Error: no valid set of coefficients has been found: please supply starting values","r":"a result"}},"glm(poisson) | fit | js-error | Error: no valid s#t of co#ffici#nts has b#n found: pl#as# supply start":{"n":1,"ex":"glm#5000511","d":{"step":"fit","field":":","cls":"js-error","js":"Error: no valid set of coefficients has been found: please supply starting values","r":"a result"}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"quantile","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"coxph","n":2242,"diff":5,"sig":{"coxph | fit | js-nan | est":{"n":2,"ex":"coxph#5000535","d":{"step":"fit","field":"est:x1","cls":"value","js":-0.5606379600908277,"r":-0.6113663430510763,"times":23.864254031987834}},"coxph | curves | js-nan | se":{"n":1,"ex":"coxph#5001562","d":{"step":"curves","field":"se:1@6","cls":"js-nan","js":null,"r":2.7367331944245615e+201}},"coxph | curves | value | se":{"n":1,"ex":"coxph#5001683","d":{"step":"curves","field":"se:1@1","cls":"value","js":0,"r":0.034146058723095056,"times":100}},"coxph | curves | js-nan | est":{"n":1,"ex":"coxph#5001982","d":{"step":"curves","field":"est:1@1","cls":"js-nan","js":null,"r":0}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"lmer","n":740,"diff":24,"sig":{"lmer | fit | js-error | Error: lm#r: th# minimisation of th# crit#rion ov#r th#ta did not conv":{"n":5,"ex":"lmer#5000025","d":{"step":"fit","field":":","cls":"js-error","js":"Error: lmer: the minimisation of the criterion over theta did not converge","r":"a result"}},"lmer | anova | value | val":{"n":11,"ex":"lmer#5000062","d":{"step":"anova","field":"val:x1","cls":"value","js":0.006121921485293302,"r":0.012407967160746644,"times":506.613661530281}},"lmer | anova | js-nan | val":{"n":3,"ex":"lmer#5000081","d":{"step":"anova","field":"val:x1","cls":"js-nan","js":null,"r":67783580088631030000}},"known lmer-better-optimum":{"n":1,"ex":"lmer#5000082"},"lmer | fit | value | se":{"n":1,"ex":"lmer#5000497","d":{"step":"fit","field":"se:(Intercept)","cls":"value","js":1463760.9711708804,"r":1442926.9194785994,"times":1.443874350879065}},"lmer | summary | value | df":{"n":2,"ex":"lmer#5000551","d":{"step":"summary","field":"df:(Intercept)","cls":"value","js":16.98564597050711,"r":16.67856509204112,"times":1.8411708487592195}},"lmer | fit | value | sd":{"n":1,"ex":"lmer#5000728","d":{"step":"fit","field":"sd:id (Intercept)","cls":"value","js":4.92387844045336,"r":1.8870218985971527e-21,"times":35.29504280572484}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"aov","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"polr","n":446,"diff":6,"sig":{"known polr-separated":{"n":2,"ex":"polr#5000242"},"polr(cloglog) | summary | value | val":{"n":1,"ex":"polr#5000249","d":{"step":"summary","field":"val:logLik","cls":"value","js":-95.88371863730806,"r":-95.17585478740332,"times":7.43743096908258}},"known polr-difference-hessian":{"n":3,"ex":"polr#5000271"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"loess","n":1833,"diff":202,"sig":{"known loess-weighted-deltas":{"n":105,"ex":"loess#5000013"},"loess | predict | value | val":{"n":9,"ex":"loess#5000019","d":{"step":"predict","field":"val:1","cls":"value","js":6.528316215034979,"r":6.543159965034967,"times":2.268590417979803}},"loess | fit | value | est":{"n":38,"ex":"loess#5000027","d":{"step":"fit","field":"est:1","cls":"value","js":294.60429330845983,"r":297.4917989985451,"times":9.70616904333352}},"known loess-median-zero":{"n":13,"ex":"loess#5000098"},"loess(symmetric) | fit | value | est":{"n":13,"ex":"loess#5000175","d":{"step":"fit","field":"est:3","cls":"value","js":107.80919465986572,"r":107.53742962272403,"times":2.527166941734894}},"loess | fit | value | df":{"n":5,"ex":"loess#5000179","d":{"step":"fit","field":"df:two.delta","cls":"value","js":1.5675821494796337e-58,"r":0,"times":null}},"loess | predict | value | est":{"n":5,"ex":"loess#5000194","d":{"step":"predict","field":"est:2","cls":"value","js":2.5562500000000004,"r":2.5625,"times":2.5047880256277124}},"loess | predict | js-nan | est":{"n":1,"ex":"loess#5000212","d":{"step":"predict","field":"est:2","cls":"js-nan","js":null,"r":39.822707963350716}},"loess | fit | value | val":{"n":5,"ex":"loess#5000552","d":{"step":"fit","field":"val:enp","cls":"value","js":9.383731341483184,"r":9.431760184838444,"times":5.0922460297989955}},"loess(symmetric) | predict | value | est":{"n":3,"ex":"loess#5000731","d":{"step":"predict","field":"est:1","cls":"value","js":0.6062650951464835,"r":0.6012650951464833,"times":5.58815874104735}},"loess | predict | value | se":{"n":1,"ex":"loess#5000900","d":{"step":"predict","field":"se:4","cls":"value","js":0.6042178881298058,"r":0.7081031412116129,"times":14.670921089836192}},"loess(symmetric) | predict | value | val":{"n":2,"ex":"loess#5001407","d":{"step":"predict","field":"val:1","cls":"value","js":287.2128674656693,"r":285.5257992926175,"times":5.908636547840886}},"known loess-symmetric-s":{"n":2,"ex":"loess#5001513"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"survfit","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"tsTools","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"rma","n":1652,"diff":55,"sig":{"rma(REML) | fit | value | est":{"n":26,"ex":"rma#5000040","d":{"step":"fit","field":"est:tau2","cls":"value","js":2.842673987953151e-11,"r":2.827003499168402e-11,"times":1.3294635551238443}},"rma(ML) | fit | value | est":{"n":14,"ex":"rma#5000073","d":{"step":"fit","field":"est:1","cls":"value","js":0.000003784725735556572,"r":0.0000038273946185949176,"times":4.425488902227991}},"rma(REML) | fit | value | p":{"n":5,"ex":"rma#5000116","d":{"step":"fit","field":"p:1","cls":"value","js":0.5466803958801527,"r":0.5442125919453272,"times":2.4678039348254854}},"rma(ML) | fit | value | p":{"n":2,"ex":"rma#5000231","d":{"step":"fit","field":"p:1","cls":"value","js":0.5153496858608154,"r":0.5136148837720236,"times":1.7348020887918425}},"rma(REML) | fit | value | se":{"n":3,"ex":"rma#5000335","d":{"step":"fit","field":"se:1","cls":"value","js":0.0000014897593470317357,"r":0.000001467147966581668,"times":1.541179278784702}},"rma(REML) | fit | value | val":{"n":2,"ex":"rma#5000439","d":{"step":"fit","field":"val:I2","cls":"value","js":1.2636815177521177,"r":1.352476119375489,"times":65.65336004924998}},"rma(ML) | fit | value | stat":{"n":2,"ex":"rma#5000895","d":{"step":"fit","field":"stat:1","cls":"value","js":2.9632645003304368,"r":2.9481041275608963,"times":1.0284828563422073}},"rma(REML) | fit | value | stat":{"n":1,"ex":"rma#5001135","d":{"step":"fit","field":"stat:1","cls":"value","js":3.7543580541393946,"r":3.7171046101387737,"times":2.00443344526858}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"groupTest","n":3000,"diff":108,"sig":{"known fligner-rounding":{"n":100,"ex":"groupTest#5000012"},"groupTest(ansari) | test | value | est":{"n":8,"ex":"groupTest#5000221","d":{"step":"test","field":"est:1","cls":"value","js":0.49384404924760605,"r":1.066004767201206,"times":536.7337328666991}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"clm","n":50,"diff":2,"sig":{"clm | confint | js-nan | lo":{"n":2,"ex":"clm#5000014","d":{"step":"confint","field":"lo:x1","cls":"js-nan","js":null,"r":-21639.856538513883}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"arima","n":40,"diff":3,"sig":{"arima(CSS-ML) | fit | value | est":{"n":1,"ex":"arima#5000004","d":{"step":"fit","field":"est:sar1","cls":"value","js":0.8180174432126786,"r":0.8222664326247227,"times":7.330170988307036}},"arima(ML) | fit | value | est":{"n":1,"ex":"arima#5000005","d":{"step":"fit","field":"est:ar1","cls":"value","js":0.8153423742329543,"r":0.8564626982845844,"times":36.09718334761052}},"known arima-better-optimum":{"n":1,"ex":"arima#5000029"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"oneTest","n":3000,"diff":165,"sig":{"known poisson-rate-r":{"n":118,"ex":"oneTest#5000031"},"known quade-ties":{"n":46,"ex":"oneTest#5000033"},"oneTest(mantelhaen) | test | value | lo":{"n":1,"ex":"oneTest#5001500","d":{"step":"test","field":"lo:","cls":"value","js":0,"r":0.06858427513807813,"times":975.3172952760291}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"rq","n":1310,"diff":167,"sig":{"known rq-rank-ties":{"n":42,"ex":"rq#5000006"},"rq | summary | js-error | Rang#Error: rank inv#rsion: no f#asibl# pivot":{"n":12,"ex":"rq#5000011","d":{"step":"summary","field":":","cls":"js-error","js":"RangeError: rank inversion: no feasible pivot","r":"a result"}},"rq | summary | value | se":{"n":12,"ex":"rq#5000035","d":{"step":"summary","field":"se:(Intercept)","cls":"value","js":1011.8889514378141,"r":429.0486852352015,"times":135.84478551265192}},"rq | fit | value | est":{"n":37,"ex":"rq#5000038","d":{"step":"fit","field":"est:(Intercept)","cls":"value","js":-11.571379310345066,"r":6.640295434413078,"times":2742.6000732402404}},"rq | fit | js-error | Rang#Error: singular d#sign matrix":{"n":3,"ex":"rq#5000050","d":{"step":"fit","field":":","cls":"js-error","js":"RangeError: singular design matrix","r":"a result"}},"rq | summary | js-error | Rang#Error: rank inv#rsion: no f#asibl# r#strict#d basis at th# #stima":{"n":16,"ex":"rq#5000056","d":{"step":"summary","field":":","cls":"js-error","js":"RangeError: rank inversion: no feasible restricted basis at the estimate","r":"a result"}},"rq | summary | js-error | Rang#Error: singular d#sign matrix":{"n":21,"ex":"rq#5000078","d":{"step":"summary","field":":","cls":"js-error","js":"RangeError: singular design matrix","r":"a result"}},"rq | summary | value | hi":{"n":3,"ex":"rq#5000301","d":{"step":"summary","field":"hi:factor(g)10","cls":"value","js":14.228186230687694,"r":14.699999999999996,"times":6.613636558727919}},"known rq-another-solution":{"n":16,"ex":"rq#5000349"},"rq | summary | value | lo":{"n":2,"ex":"rq#5000435","d":{"step":"summary","field":"lo:x1:gGroup 2","cls":"value","js":-6.253930277911046,"r":-6.57196513895552,"times":6.025940455644384}},"rq | summary | value | stat":{"n":1,"ex":"rq#5000590","d":{"step":"summary","field":"stat:(Intercept)","cls":"value","js":-3.0479496061894915,"r":-3.0666376121542056,"times":1.2187945449209059}},"rq | summary | r-error | Rang#Error: singular covarianc# matrix":{"n":2,"ex":"rq#5000806","d":{"step":"summary","field":":","cls":"r-error","js":"a result","r":"RangeError: singular covariance matrix"}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"emmeans","n":16,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"pairwise","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"Anova","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"roc","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"prcomp","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"glmNb","n":841,"diff":4,"sig":{"glmNb | fit | js-error | Error: no valid s#t of co#ffici#nts has b#n found: pl#as# supply start":{"n":4,"ex":"glmNb#5000282","d":{"step":"fit","field":":","cls":"js-error","js":"Error: no valid set of coefficients has been found: please supply starting values","r":"a result"}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"survreg","n":2456,"diff":62,"sig":{"survreg | summary | js-nan | est":{"n":62,"ex":"survreg#5000034","d":{"step":"summary","field":"est:(Intercept)","cls":"value","js":-42.63708446917632,"r":95.79902117210855,"times":72.351330686837}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"multinom","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"rlm","n":1440,"diff":5,"sig":{"rlm | summary | value | est":{"n":5,"ex":"rlm#5000052","d":{"step":"summary","field":"est:x1","cls":"value","js":-1.7356725079174698e-14,"r":-3.333337855946656e-15,"times":402.9929111039713}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"smoother","n":2539,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"glmer","n":94,"diff":1,"sig":{"known separated":{"n":1,"ex":"glmer#5000034"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"metabin","n":633,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"crr","n":7,"diff":1,"sig":{"crr | crr | js-error | Error: #mpty Fin#Gray risk s#t":{"n":1,"ex":"crr#5000004","d":{"step":"crr","field":":","cls":"js-error","js":"Error: empty Fine-Gray risk set","r":"a result"}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"coxZph","n":1971,"diff":11,"sig":{"coxZph | zph | value | stat":{"n":6,"ex":"coxZph#5000137","d":{"step":"zph","field":"stat:GLOBAL","cls":"value","js":3.1078412308124825,"r":3.4440947153276524,"times":19.526378471457374}},"coxZph | zph | only-r | stat":{"n":2,"ex":"coxZph#5000479","d":{"step":"zph","field":"stat:x1","cls":"value","js":0.12880899740895094,"r":0.033661609893216225,"times":9.51473875157347}},"known resid-rounding":{"n":1,"ex":"coxZph#5000587"},"coxZph | zph | js-error | Error: th# proportional#hazards information is singular":{"n":1,"ex":"coxZph#5001057","d":{"step":"zph","field":":","cls":"js-error","js":"Error: the proportional-hazards information is singular","r":"a result"}},"coxZph | zph | value | p":{"n":1,"ex":"coxZph#5001365","d":{"step":"zph","field":"p:GLOBAL","cls":"value","js":0.32822075776784615,"r":0.32690874549410986,"times":1.312012273736285}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"aovEz","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"lda","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"power","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"nls","n":2164,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"hclust","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"geeglm","n":1660,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"ets","n":60,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"influence","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"many","n":44,"diff":6,"sig":{"many(rq) | summary | value | se":{"n":1,"ex":"many#5000014","d":{"step":"summary","field":"se:(Intercept)","cls":"value","js":48.035914288890204,"r":81.35337825164324,"times":40.95400176215799}},"many(rq) | fit | value | est":{"n":5,"ex":"many#5000020","d":{"step":"fit","field":"est:(Intercept)","cls":"value","js":-532.9490784475269,"r":-651.7712922208951,"times":182.3066084553746}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"factanal","n":2138,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"rmaMv","n":137,"diff":8,"sig":{"rmaMv(HCS) | fit | value | est":{"n":2,"ex":"rmaMv#5000004","d":{"step":"fit","field":"est:2","cls":"value","js":24.90017171642141,"r":30.86511686524946,"times":9.585380118877572}},"rmaMv(UN) | fit | value | est":{"n":3,"ex":"rmaMv#5000009","d":{"step":"fit","field":"est:rho","cls":"value","js":-0.2366727435920092,"r":1,"times":1236.6727435920093}},"known rmamv-rho-undefined":{"n":1,"ex":"rmaMv#5000043"},"rmaMv(CS) | fit | value | est":{"n":1,"ex":"rmaMv#5000100","d":{"step":"fit","field":"est:1","cls":"value","js":100121.10151063812,"r":100122.72851247285,"times":53.73809322000571}},"rmaMv(AR) | fit | value | est":{"n":1,"ex":"rmaMv#5000125","d":{"step":"fit","field":"est:1","cls":"value","js":31363559218007.133,"r":10492142458370.463,"times":174.24681142727218}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"omega","n":872,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"structTS","n":32,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"clmm","n":39,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"smoothRoc","n":2462,"diff":182,"sig":{"known smooth-roc-fitdistr":{"n":42,"ex":"smoothRoc#5000017"},"smoothRoc(cauchy) | fit | value | est":{"n":61,"ex":"smoothRoc#5000029","d":{"step":"fit","field":"est:sens 100","cls":"value","js":0.55531186928039,"r":0.6382446299817485,"times":165.86552140271692}},"smoothRoc(logistic) | fit | value | est":{"n":48,"ex":"smoothRoc#5000034","d":{"step":"fit","field":"est:sens 400","cls":"value","js":0.04333903227591747,"r":0.012520980080409657,"times":61.63610439101562}},"smoothRoc(binormal) | fit | r-error | Error: ROC curv# not smoothabl# (not #nough points)#":{"n":28,"ex":"smoothRoc#5000107","d":{"step":"fit","field":":","cls":"r-error","js":"a result","r":"Error: ROC curve not smoothable (not enough points)."}},"known smooth-roc-r-failed":{"n":3,"ex":"smoothRoc#5000561"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"glmnet","n":26,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"chisqTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"tTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"fisherTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"corTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"lm","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"wilcoxTest","n":583,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"glm","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"quantile","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"coxph","n":2338,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"lmer","n":875,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"aov","n":2973,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"polr","n":454,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"loess","n":1651,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"survfit","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"rma","n":1584,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"tsTools","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"groupTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"clm","n":144,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"oneTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"arima","n":45,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"rq","n":1560,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"emmeans","n":16,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"pairwise","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"glmNb","n":829,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"Anova","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"roc","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"prcomp","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"survreg","n":2488,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"smoother","n":2487,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"rlm","n":1522,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"multinom","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"glmer","n":61,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"coxZph","n":1260,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"crr","n":6,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"metabin","n":407,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"aovEz","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"geeglm","n":963,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"power","n":2379,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"nls","n":874,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"lda","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"hclust","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"influence","n":2776,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"ets","n":32,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"many","n":31,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"factanal","n":813,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"structTS","n":14,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"rmaMv","n":640,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"omega","n":370,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"clmm","n":27,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"smoothRoc","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.2","b":"1.44.3","fn":"glmnet","n":16,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"chisqTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"tTest","n":3000,"diff":164,"sig":{"tTest(one) | test | value | stat":{"n":71,"ex":"tTest#5000012","d":{"step":"test","field":"stat:","cls":"value","js":-1.648225020245713,"r":-1.3416407864998747,"times":30.65842337458382}},"tTest(paired) | test | value | stat":{"n":79,"ex":"tTest#5000017","d":{"step":"test","field":"stat:","cls":"value","js":-4.278848271041121,"r":-4.3735035169563865,"times":4.328577560222839}},"tTest(paired) | test | value | df":{"n":6,"ex":"tTest#5000071","d":{"step":"test","field":"df:","cls":"value","js":26,"r":25,"times":null}},"tTest(one) | test | js-nan | stat":{"n":5,"ex":"tTest#5000597","d":{"step":"test","field":"stat:","cls":"js-nan","js":null,"r":-0.7079366278150072}},"tTest(one) | test | value | df":{"n":2,"ex":"tTest#5000812","d":{"step":"test","field":"df:","cls":"value","js":42,"r":39,"times":null}},"tTest(one) | test | r-error | Error: data ar# #ss#ntially constant":{"n":1,"ex":"tTest#5002006","d":{"step":"test","field":":","cls":"r-error","js":"a result","r":"Error: data are essentially constant"}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"fisherTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"corTest","n":3000,"diff":562,"sig":{"corTest(spearman) | test | value | stat":{"n":183,"ex":"corTest#5000001","d":{"step":"test","field":"stat:","cls":"value","js":19167.23685537487,"r":17221.45697220531,"times":22.59715756117461}},"corTest(kendall) | test | value | stat":{"n":178,"ex":"corTest#5000016","d":{"step":"test","field":"stat:","cls":"value","js":8.537834194544827,"r":8.80301841858481,"times":6.024847647259931}},"corTest(pearson) | test | js-nan | stat":{"n":180,"ex":"corTest#5000076","d":{"step":"test","field":"stat:","cls":"js-nan","js":null,"r":1.4551007174215185}},"corTest(spearman) | test | value | p":{"n":9,"ex":"corTest#5000110","d":{"step":"test","field":"p:","cls":"value","js":0.0037793151447775932,"r":0.009644696938215715,"times":5.865381793438122}},"corTest(spearman) | test | value | est":{"n":8,"ex":"corTest#5000169","d":{"step":"test","field":"est:1","cls":"value","js":0.430880803244913,"r":0.5312022687326078,"times":188.85737390966182}},"corTest(kendall) | test | value | est":{"n":3,"ex":"corTest#5000262","d":{"step":"test","field":"est:1","cls":"value","js":0.7019339408075531,"r":0.7265287073261838,"times":33.852435933530934}},"corTest(kendall) | test | value | p":{"n":1,"ex":"corTest#5001987","d":{"step":"test","field":"p:","cls":"value","js":0.9308554166394232,"r":0.9240187390053156,"times":6.8366776341075575}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"wilcoxTest","n":275,"diff":12,"sig":{"wilcoxTest(paired) | test | value | stat":{"n":7,"ex":"wilcoxTest#5000033","d":{"step":"test","field":"stat:","cls":"value","js":139,"r":0,"times":13900}},"wilcoxTest(one) | test | value | stat":{"n":3,"ex":"wilcoxTest#5000053","d":{"step":"test","field":"stat:","cls":"value","js":84,"r":81,"times":7.4074074074074066}},"wilcoxTest(one) | test | value | p":{"n":2,"ex":"wilcoxTest#5000075","d":{"step":"test","field":"p:","cls":"value","js":0.0017072635974462616,"r":0.008704816146933372,"times":6.997552549487111}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"lm","n":2474,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"glm","n":1617,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"coxph","n":1372,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"quantile","n":3000,"diff":576,"sig":{"quantile | quantile | value | val":{"n":213,"ex":"quantile#5000004","d":{"step":"quantile","field":"val:1","cls":"value","js":0.17899999999999996,"r":0.9535,"times":812.2705820660724}},"quantile | quantile | js-nan | val":{"n":363,"ex":"quantile#5000007","d":{"step":"quantile","field":"val:1","cls":"js-nan","js":null,"r":170.6}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"aov","n":1816,"diff":86,"sig":{"aov | tukey | value | est":{"n":84,"ex":"aov#5000027","d":{"step":"tukey","field":"est:placebo-drug","cls":"value","js":-0.3298245614035087,"r":-0.19172932330827042,"times":33.84627653924035}},"aov | tukey | value | lo":{"n":2,"ex":"aov#5000587","d":{"step":"tukey","field":"lo:mid-control","cls":"value","js":-0.26125134290711116,"r":-0.26498824019226386,"times":1.2268826699640734}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"lmer","n":524,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"loess","n":885,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"polr","n":281,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"survfit","n":2309,"diff":270,"sig":{"survfit | survdiff | value | stat":{"n":61,"ex":"survfit#5000010","d":{"step":"survdiff","field":"stat:","cls":"value","js":3.5821319033957746,"r":2.872738759693568,"times":49.38793277380201}},"survfit | survdiff | js-error | Rang#Error: 'status' must b# # (c#nsor#d) or # (#v#nt)":{"n":207,"ex":"survfit#5000015","d":{"step":"survdiff","field":":","cls":"js-error","js":"RangeError: 'status' must be 0 (censored) or 1 (event)","r":"a result"}},"survfit | survdiff | value | p":{"n":1,"ex":"survfit#5001545","d":{"step":"survdiff","field":"p:","cls":"value","js":0.6585421268553462,"r":0.6628574426333698,"times":4.315315778023576}},"survfit | survdiff | r-nan | p":{"n":1,"ex":"survfit#5001879","d":{"step":"survdiff","field":"stat:","cls":"value","js":1,"r":0,"times":100}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"rma","n":672,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"groupTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"tsTools","n":3000,"diff":258,"sig":{"tsTools(box) | test | value | stat":{"n":111,"ex":"tsTools#5000001","d":{"step":"test","field":"stat:","cls":"value","js":0.27157531529146595,"r":11.319577723146347,"times":195.20167055814906}},"tsTools(acf) | test | js-error | Typ#Error: 'x' must b# num#ric":{"n":145,"ex":"tsTools#5000011","d":{"step":"test","field":":","cls":"js-error","js":"TypeError: 'x' must be numeric","r":"a result"}},"tsTools(box) | test | value | p":{"n":2,"ex":"tsTools#5000464","d":{"step":"test","field":"p:","cls":"value","js":0.9602124602695523,"r":0.9383372920957295,"times":21.875168173822846}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"clm","n":96,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"oneTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"arima","n":38,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"rq","n":1159,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"emmeans","n":5,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"pairwise","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"glmNb","n":541,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"Anova","n":2258,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"roc","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"prcomp","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"survreg","n":1612,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"smoother","n":1937,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"rlm","n":1167,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"multinom","n":2835,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"glmer","n":93,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"coxZph","n":1604,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"crr","n":7,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"metabin","n":611,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"aovEz","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"power","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"lda","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"geeglm","n":1782,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"hclust","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"nls","n":1871,"diff":488,"sig":{"nls(exp) | summary | value | est":{"n":156,"ex":"nls#5000021","d":{"step":"summary","field":"est:a","cls":"value","js":3.824945519280829,"r":5.229162200103378,"times":582.6614725597948}},"nls(mm) | summary | value | est":{"n":135,"ex":"nls#5000029","d":{"step":"summary","field":"est:a","cls":"value","js":9.57346691819623,"r":9.924219623389797,"times":707.2423564706903}},"nls(mm) | summary | value | se":{"n":43,"ex":"nls#5000052","d":{"step":"summary","field":"se:a","cls":"value","js":6.135319381708317,"r":0.22415982192433906,"times":2637.0290219891317}},"nls(logis) | summary | value | est":{"n":138,"ex":"nls#5000070","d":{"step":"summary","field":"est:a","cls":"value","js":9.576841413471643,"r":9.403991702840006,"times":11.600417424974944}},"nls(logis) | fit | js-error | Error: st#p factor r#duc#d b#low minFactor":{"n":8,"ex":"nls#5000077","d":{"step":"fit","field":":","cls":"js-error","js":"Error: step factor reduced below minFactor","r":"a result"}},"nls(logis) | fit | js-error | Error: numb#r of it#rations #xc#d#d; nonlin#ar fit did not conv#rg#":{"n":4,"ex":"nls#5000115","d":{"step":"fit","field":":","cls":"js-error","js":"Error: number of iterations exceeded; nonlinear fit did not converge","r":"a result"}},"nls(logis) | fit | r-error | Error: numb#r of it#rations #xc#d#d; nonlin#ar fit did not conv#rg#":{"n":1,"ex":"nls#5000236","d":{"step":"fit","field":":","cls":"r-error","js":"a result","r":"Error: number of iterations exceeded; nonlinear fit did not converge"}},"nls(logis) | fit | r-error | Error: st#p factor r#duc#d b#low minFactor":{"n":1,"ex":"nls#5001607","d":{"step":"fit","field":":","cls":"r-error","js":"a result","r":"Error: step factor reduced below minFactor"}},"nls(logis) | summary | value | se":{"n":1,"ex":"nls#5001675","d":{"step":"summary","field":"se:a","cls":"value","js":0.000038529791336197135,"r":0.00003986724694118058,"times":3.354772921633399}},"nls(exp) | fit | js-error | Error: numb#r of it#rations #xc#d#d; nonlin#ar fit did not conv#rg#":{"n":1,"ex":"nls#5001846","d":{"step":"fit","field":":","cls":"js-error","js":"Error: number of iterations exceeded; nonlinear fit did not converge","r":"a result"}}}}
+{"a":"1.44.0","b":"1.44.1","fn":"influence","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"ets","n":47,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"factanal","n":1278,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"many","n":57,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"structTS","n":32,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"rmaMv","n":870,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"clmm","n":43,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"omega","n":913,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"smoothRoc","n":3000,"diff":0,"sig":{}}
+{"a":"1.44.0","b":"1.44.1","fn":"glmnet","n":26,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"chisqTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"tTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"wilcoxTest","n":243,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"fisherTest","n":2342,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"corTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"lm","n":1651,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"aov","n":1036,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"glm","n":987,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"quantile","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"coxph","n":648,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"lmer","n":218,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"survfit","n":1559,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"polr","n":110,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"loess","n":617,"diff":22,"sig":{"loess | fit | value | est":{"n":10,"ex":"loess#5000005","d":{"step":"fit","field":"est:3","cls":"value","js":-0.287449124501737,"r":-0.32375148241191787,"times":112.130321812681}},"loess | fit | value | val":{"n":1,"ex":"loess#5000080","d":{"step":"fit","field":"val:enp","cls":"value","js":9.218016667558283,"r":8.440812704704829,"times":92.07691131687447}},"loess | predict | value | est":{"n":4,"ex":"loess#5000101","d":{"step":"predict","field":"est:1","cls":"value","js":278.580568336759,"r":279.0732758620689,"times":8.429621690932567}},"known loess-exact-statistics":{"n":1,"ex":"loess#5000180"},"loess(symmetric) | predict | value | est":{"n":1,"ex":"loess#5000248","d":{"step":"predict","field":"est:3","cls":"value","js":54.900276486203275,"r":55.01090025440314,"times":6.525324705237184}},"loess | predict | value | val":{"n":3,"ex":"loess#5000361","d":{"step":"predict","field":"val:3","cls":"value","js":275.7557890040548,"r":276.16666666666663,"times":1.4877887602117958}},"loess(symmetric) | fit | value | val":{"n":1,"ex":"loess#5000363","d":{"step":"fit","field":"val:enp","cls":"value","js":7.598088354543583,"r":7.585909999759525,"times":1.6053914144043056}},"loess(symmetric) | fit | value | est":{"n":1,"ex":"loess#5000593","d":{"step":"fit","field":"est:4","cls":"value","js":2.6550036713855465,"r":2.6491355108179944,"times":2.2151228367099156}}}}
+{"a":"1.49.3","b":"1.50.0","fn":"rma","n":362,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"groupTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"tsTools","n":2897,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"clm","n":15,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"arima","n":26,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"rq","n":365,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"oneTest","n":2139,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"Anova","n":988,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"pairwise","n":1958,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"emmeans","n":5,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"glmNb","n":140,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"prcomp","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"survreg","n":656,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"roc","n":1797,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"smoother","n":708,"diff":3,"sig":{"smoother(spline) | curve | value | est":{"n":2,"ex":"smoother#5000199","d":{"step":"curve","field":"est:1","cls":"value","js":43.10000000000066,"r":43.023814221450195,"times":9.586888605259531}},"smoother(spline) | curve | value | val":{"n":1,"ex":"smoother#5000461","d":{"step":"curve","field":"val:gcv","cls":"value","js":4.5230734322192076e-11,"r":994.0118617570848,"times":999.9999999999544}}}}
+{"a":"1.49.3","b":"1.50.0","fn":"multinom","n":1287,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"glmer","n":55,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"rlm","n":343,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"coxZph","n":623,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"metabin","n":233,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"aovEz","n":2072,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"crr","n":6,"diff":1,"sig":{"crr | case | js-timeout":{"n":1,"ex":"crr#5000003","d":{"step":"case","field":":","cls":"js-timeout","js":"TIMEOUT"}}}}
+{"a":"1.49.3","b":"1.50.0","fn":"geeglm","n":513,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"nls","n":513,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"lda","n":2540,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"power","n":1207,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"hclust","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"influence","n":2015,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"many","n":13,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"ets","n":15,"diff":1,"sig":{"ets(MAA) | fit | value | val":{"n":1,"ex":"ets#5000014","d":{"step":"fit","field":"val:loglik","cls":"value","js":340.21266783991956,"r":340.6487320283728,"times":1.2800992560774842}}}}
+{"a":"1.49.3","b":"1.50.0","fn":"factanal","n":1133,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"structTS","n":14,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"omega","n":644,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"rmaMv","n":105,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"clmm","n":36,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"smoothRoc","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.3","b":"1.50.0","fn":"glmnet","n":26,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"chisqTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"tTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"fisherTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"corTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"lm","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"wilcoxTest","n":781,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"glm","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"quantile","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"coxph","n":1990,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"lmer","n":825,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"aov","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"polr","n":480,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"loess","n":2011,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"survfit","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"rma","n":1404,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"tsTools","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"groupTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"clm","n":50,"diff":1,"sig":{"clm | case | js-timeout":{"n":1,"ex":"clm#5000050","d":{"step":"case","field":":","cls":"js-timeout","js":"TIMEOUT"}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"arima","n":38,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"emmeans","n":5,"diff":1,"sig":{"emmeans | case | js-timeout":{"n":1,"ex":"emmeans#5000005","d":{"step":"case","field":":","cls":"js-timeout","js":"TIMEOUT"}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"rq","n":1056,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"oneTest","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"roc","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"pairwise","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"Anova","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"prcomp","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"glmNb","n":782,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"rlm","n":1396,"diff":9,"sig":{"rlm | fit | js-error | Error: 'x' is singular: singular fits ar# not impl#m#nt#d in 'rlm'":{"n":6,"ex":"rlm#5000151","d":{"step":"fit","field":":","cls":"js-error","js":"Error: 'x' is singular: singular fits are not implemented in 'rlm'","r":"a result"}},"rlm | summary | value | est":{"n":3,"ex":"rlm#5000533","d":{"step":"summary","field":"est:(Intercept)","cls":"value","js":80489470291.06714,"r":80050753645.65576,"times":12.653268553873119}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"survreg","n":2139,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"multinom","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"smoother","n":2096,"diff":3,"sig":{"known spline-lower-gcv":{"n":1,"ex":"smoother#5000024"},"smoother(spline) | curve | value | est":{"n":2,"ex":"smoother#5000746","d":{"step":"curve","field":"est:1","cls":"value","js":5.617521545869422,"r":5.61058488327293,"times":8.51567588745563}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"crr","n":103,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"glmer","n":125,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"metabin","n":604,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"aovEz","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"coxZph","n":1956,"diff":1,"sig":{"coxZph | zph | value | stat":{"n":1,"ex":"coxZph#5000989","d":{"step":"zph","field":"stat:x2","cls":"value","js":0.49597704077588667,"r":0.999758794039619,"times":50.37817532637323}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"power","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"lda","n":3000,"diff":18,"sig":{"lda | fit | js-error | Rang#Error: variabl#s # app#ar to b# constant within groups":{"n":18,"ex":"lda#5000060","d":{"step":"fit","field":":","cls":"js-error","js":"RangeError: variables 3 appear to be constant within groups","r":"a result"}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"hclust","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"nls","n":1935,"diff":18,"sig":{"nls(logis) | fit | js-error | Error: numb#r of it#rations #xc#d#d; nonlin#ar fit did not conv#rg#":{"n":16,"ex":"nls#5000087","d":{"step":"fit","field":":","cls":"js-error","js":"Error: number of iterations exceeded; nonlinear fit did not converge","r":"a result"}},"nls(logis) | fit | js-error | Error: st#p factor r#duc#d b#low minFactor":{"n":1,"ex":"nls#5001607","d":{"step":"fit","field":":","cls":"js-error","js":"Error: step factor reduced below minFactor","r":"a result"}},"nls(exp) | fit | js-error | Error: numb#r of it#rations #xc#d#d; nonlin#ar fit did not conv#rg#":{"n":1,"ex":"nls#5001743","d":{"step":"fit","field":":","cls":"js-error","js":"Error: number of iterations exceeded; nonlinear fit did not converge","r":"a result"}}}}
+{"a":"1.49.2","b":"1.49.3","fn":"geeglm","n":1388,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"ets","n":60,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"factanal","n":1727,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"many","n":46,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"influence","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"rmaMv","n":121,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"clmm","n":41,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"omega","n":1153,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"structTS","n":35,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"smoothRoc","n":3000,"diff":0,"sig":{}}
+{"a":"1.49.2","b":"1.49.3","fn":"glmnet","n":26,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"glmer","n":169,"diff":1,"sig":{"known separated":{"n":1,"ex":"glmer#5000034"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"lmer","n":967,"diff":34,"sig":{"lmer | fit | js-error | Error: lm#r: th# minimisation of th# crit#rion ov#r th#ta did not conv":{"n":8,"ex":"lmer#5000025","d":{"step":"fit","field":":","cls":"js-error","js":"Error: lmer: the minimisation of the criterion over theta did not converge","r":"a result"}},"lmer | anova | value | val":{"n":13,"ex":"lmer#5000062","d":{"step":"anova","field":"val:x1","cls":"value","js":0.006121921485293302,"r":0.012407967160746644,"times":506.613661530281}},"lmer | anova | js-nan | val":{"n":7,"ex":"lmer#5000081","d":{"step":"anova","field":"val:x1","cls":"js-nan","js":null,"r":67783580088631030000}},"known lmer-better-optimum":{"n":2,"ex":"lmer#5000082"},"lmer | fit | value | se":{"n":1,"ex":"lmer#5000497","d":{"step":"fit","field":"se:(Intercept)","cls":"value","js":1463760.9711708804,"r":1442926.9194785994,"times":1.443874350879065}},"lmer | summary | value | df":{"n":2,"ex":"lmer#5000551","d":{"step":"summary","field":"df:(Intercept)","cls":"value","js":16.98564597050711,"r":16.67856509204112,"times":1.8411708487592195}},"lmer | fit | value | sd":{"n":1,"ex":"lmer#5000728","d":{"step":"fit","field":"sd:id (Intercept)","cls":"value","js":4.92387844045336,"r":1.8870218985971527e-21,"times":35.29504280572484}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"clm","n":132,"diff":8,"sig":{"clm | confint | js-nan | lo":{"n":2,"ex":"clm#5000033","d":{"step":"confint","field":"lo:x1","cls":"js-nan","js":null,"r":-0.0038767336988447935}},"clm | summary | converged | flag":{"n":4,"ex":"clm#5000058","d":{"step":"summary","field":"flag:converged","cls":"converged","js":0,"r":1,"times":null}},"clm | confint | value | lo":{"n":1,"ex":"clm#5000108","d":{"step":"confint","field":"lo:x1","cls":"value","js":0.42082245447866456,"r":0.12184271887342273,"times":11.563774332374507}},"known clm-profile-spline":{"n":1,"ex":"clm#5000116"}}}
+{"a":"1.49.1","b":"1.49.2","fn":"arima","n":151,"diff":7,"sig":{"arima(CSS-ML) | fit | value | est":{"n":1,"ex":"arima#5000004","d":{"step":"fit","field":"est:sar1","cls":"value","js":0.8180174432126786,"r":0.8222664326247227,"times":7.330170988307036}},"arima(ML) | fit | value | est":{"n":1,"ex":"arima#5000005","d":{"step":"fit","field":"est:ar1","cls":"value","js":0.8153423742329543,"r":0.8564626982845844,"times":36.09718334761052}},"known arima-better-optimum":{"n":3,"ex":"arima#5000029"},"known arima-better-optimum,arima-unit-root":{"n":1,"ex":"arima#5000061"},"arima(CSS-ML) | fit | value | val":{"n":1,"ex":"arima#5000128","d":{"step":"fit","field":"val:sigma2","cls":"value","js":3.4561665636866454,"r":3.452587886363261,"times":1.0365202686133865}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"rmaMv","n":410,"diff":31,"sig":{"rmaMv(HCS) | fit | value | est":{"n":10,"ex":"rmaMv#5000004","d":{"step":"fit","field":"est:2","cls":"value","js":24.90017171642141,"r":30.86511686524946,"times":9.585380118877572}},"rmaMv(UN) | fit | value | est":{"n":16,"ex":"rmaMv#5000009","d":{"step":"fit","field":"est:rho","cls":"value","js":-0.2366727435920092,"r":1,"times":1236.6727435920093}},"known rmamv-rho-undefined":{"n":1,"ex":"rmaMv#5000043"},"rmaMv(CS) | fit | value | est":{"n":2,"ex":"rmaMv#5000100","d":{"step":"fit","field":"est:1","cls":"value","js":100121.10151063812,"r":100122.72851247285,"times":53.73809322000571}},"rmaMv(AR) | fit | value | est":{"n":1,"ex":"rmaMv#5000125","d":{"step":"fit","field":"est:1","cls":"value","js":31363559218007.133,"r":10492142458370.463,"times":174.24681142727218}},"rmaMv(crossed) | fit | value | est":{"n":1,"ex":"rmaMv#5000335","d":{"step":"fit","field":"est:1","cls":"value","js":21.594845599085637,"r":22.04428934101921,"times":41.21387180069914}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"ets","n":75,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"many","n":260,"diff":30,"sig":{"many(rq) | summary | value | se":{"n":3,"ex":"many#5000014","d":{"step":"summary","field":"se:(Intercept)","cls":"value","js":48.035914288890204,"r":81.35337825164324,"times":40.95400176215799}},"many(rq) | fit | value | est":{"n":27,"ex":"many#5000020","d":{"step":"fit","field":"est:(Intercept)","cls":"value","js":-532.9490784475269,"r":-651.7712922208951,"times":182.3066084553746}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"structTS","n":94,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"clmm","n":53,"diff":0,"sig":{}}
+{"a":"1.49.1","b":"1.49.2","fn":"crr","n":69,"diff":4,"sig":{"crr | crr | js-error | Error: #mpty Fin#Gray risk s#t":{"n":3,"ex":"crr#5000004","d":{"step":"crr","field":":","cls":"js-error","js":"Error: empty Fine-Gray risk set","r":"a result"}},"crr | case | js-timeout":{"n":1,"ex":"crr#5000006","d":{"step":"case","field":":","cls":"js-timeout","js":"TIMEOUT"}}}}
+{"a":"1.49.1","b":"1.49.2","fn":"emmeans","n":120,"diff":0,"sig":{}}
