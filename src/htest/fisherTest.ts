@@ -115,6 +115,8 @@ export interface FisherTestResult extends Omit<HTest, "statistic" | "statisticNa
  * (ties to even), with R's warning ("'x' has been rounded to integer: Mean relative difference: 0.0625", the text of
  * R's `all.equal` of the counts and the rounded counts; none where they differ by less than about 1.5e-8).
  *
+ * The mid-p value of a 2 x 2 table is `pValue.midp` of {@link oddsRatio}.
+ *
  * With `simulatePValue: true`, the p-value of a table larger than 2 x 2 is computed from `B` random tables with the
  * observed margins, drawn from the random stream of {@link setSeed} exactly as in R.
  *
