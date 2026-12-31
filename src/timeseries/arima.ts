@@ -854,15 +854,13 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   const c = powerOfTwoScale(x);
   const narma0 = (options.order?.[0] ?? 0) + (options.order?.[2] ?? 0) + (() => { const { P, Q } = normalizeSeasonal(options); return P + Q; })();
   /** The fit of x / unit, mapped back */
-  const inUnit = (unit: number): ArimaResult => {
+  const inUnit = (unit: number, fitOf: (x: number[], options: ArimaOptions) => ArimaResult): ArimaResult => {
     const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / unit : u));
-    return unscaleArima(arimaHighest(x.map((v) => v / unit), { ...options,
+    return unscaleArima(fitOf(x.map((v) => v / unit), { ...options,
       ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) }), unit, x);
   };
-  if (Math.abs(Math.log2(c)) > 200) return reported("arima", inUnit(c));
-  try {
-    return reported("arima", arimaHighest(x, options));
-  } catch (e) {
+  if (Math.abs(Math.log2(c)) > 200) return reported("arima", inUnit(c, arimaHighest));
+  return reported("arima", arimaHighest(x, options, (e) => {
     // The search went over the edge of stationarity (a series far from 0 without a mean, whose AR part comes near a unit
     // root). Another unit adds a constant to the log-likelihood and changes nothing else, but the search takes other
     // steps: the highest of the fits in such units (1.52.2; until then the error, in one unit and not in another)
@@ -870,13 +868,13 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
     let best: ArimaResult | undefined;
     for (const power of [20, -20, 10, -10, 40, -40]) {
       try {
-        const fit = inUnit(2 ** power);
+        const fit = inUnit(2 ** power, arimaOfStarts);
         if (Number.isFinite(fit.loglik) && !(best && best.loglik >= fit.loglik)) best = fit;
       } catch { /* the other units */ }
     }
     if (!best) throw e;
-    return reported("arima", best);
-  }
+    return best;
+  }));
 }
 
 /**
@@ -941,10 +939,58 @@ const UNIT_ROOT = 1 + 1e-4;
 const NEAR_UNIT_ROOT = 1.005;
 
 /**
- * `arimaFit`; where the estimates by CSS are not stationary and were moved inside for the start of ML, the fit of method
- * "ML" (from its own starting values) too, and of the two the one with the higher likelihood (1.49.3).
+ * The highest fit: `arimaOfStarts` (where that stops with an error, `afterError`) and, for a series far from 0 without a
+ * mean, `besideUnitRoot`.
  */
-function arimaHighest(x: number[], options: ArimaOptions): ArimaResult {
+function arimaHighest(x: number[], options: ArimaOptions, afterError?: (e: unknown) => ArimaResult): ArimaResult {
+  let fit: ArimaResult | undefined, failure: unknown;
+  try {
+    try { fit = arimaOfStarts(x, options); } catch (e) { if (!afterError) throw e; fit = afterError(e); }
+  } catch (e) { failure = e; }
+  const beside = besideUnitRoot(x, options);
+  if (beside && !(fit && fit.loglik >= beside.loglik - LEVEL_LOGLIK)) return beside;
+  if (!fit) throw failure;
+  return fit;
+}
+
+/** How many standard deviations from 0 the mean of a series lies for {@link besideUnitRoot} */
+const FAR_FROM_ZERO = 20;
+
+/**
+ * A series far from 0 fitted without a mean has its highest likelihood beside a unit root (the sum of the AR coefficients
+ * 1e-9 to 1e-15 below 1), and the search stops on the way there, at a place that also changes with the unit of the series.
+ * The model is nearly that of the differences with one AR term less: the highest of the fits from the estimates of that
+ * one, its AR polynomial times (1 - rho B) with three values of rho. Undefined for other series and models (1.52.2; on
+ * 365 random series of this kind 64 were higher by 0.01 or more, 20 by 1 or more).
+ */
+function besideUnitRoot(x: number[], options: ArimaOptions): ArimaResult | undefined {
+  const [p, d, q] = (options.order ?? [0, 0, 0]) as [number, number, number], { D } = normalizeSeasonal(options);
+  if (options.includeMean !== false || p < 1 || d + D > 0 || options.method === "CSS" || !isSearching()) return undefined;
+  if (options.init !== undefined || options.kappa !== undefined || options.transformPars === false || (options.xreg?.length ?? 0) > 0) return undefined;
+  if (options.fixed?.some((v) => !Number.isNaN(Number(v)))) return undefined;
+  const seen = x.filter((v) => !Number.isNaN(v)), top = maxOf(seen.map(Math.abs));
+  const mean = seen.reduce((s, v) => s + v / top, 0) / seen.length, spread = Math.sqrt(seen.reduce((s, v) => s + (v / top - mean) ** 2, 0) / seen.length);
+  if (!(spread > 0 && Math.abs(mean) > FAR_FROM_ZERO * spread)) return undefined;
+  let best: ArimaResult | undefined;
+  try {
+    const { coef } = arimaFit(x, { ...options, order: [p - 1, 1, q], method: "ML", hessian: "R" });
+    const ar = coef.slice(0, p - 1), rest = coef.slice(p - 1);
+    for (const gap of [1e-4, 1e-8, 1e-12]) {
+      const rho = 1 - gap, init = [...[...ar, 0].map((v, i) => v + (i === 0 ? rho : -rho * ar[i - 1]!)), ...rest];
+      try {
+        const fit = arimaFit(x, { ...options, method: "ML", init });
+        if (Number.isFinite(fit.loglik) && !(best && best.loglik >= fit.loglik)) best = fit;
+      } catch { /* the other starts */ }
+    }
+  } catch { /* no fit of the differences */ }
+  return best && { ...best, method: options.method === "ML" || seen.length < x.length ? "ML" : "CSS-ML" };
+}
+
+/**
+ * `arimaFit`; where the estimates by CSS are not stationary and were moved inside for the start of ML, the fit of method
+ * "ML" (from its own starting values) too, and of the two the one with the higher likelihood (1.49.3)
+ */
+function arimaOfStarts(x: number[], options: ArimaOptions): ArimaResult {
   const start = { moved: false };
   let fit: ArimaResult | undefined, failure: unknown;
   try { fit = arimaFit(x, options, start); } catch (e) { if (!start.moved) throw e; failure = e; }
