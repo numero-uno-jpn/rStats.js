@@ -1,19 +1,19 @@
 {
  "about": "Counts of the random comparison with R over all runs and versions; written by scripts/reliability-random.mjs. unexplained: before they were judged.",
- "read": "2026-12-30T21:23",
+ "read": "2026-12-31T00:23",
  "version": "1.52.1",
- "runs": 30,
+ "runs": 31,
  "total": {
-  "run": 142279303,
-  "compared": 128588149,
-  "unexplained": 219627
+  "run": 145264650,
+  "compared": 131473603,
+  "unexplained": 223133
  },
  "kinds": {
   "r": 253,
   "tie": 100,
   "fault": 46,
   "tool": 11,
-  "open": 61
+  "open": 65
  },
  "withoutR": {
   "r": 0,
@@ -24,264 +24,264 @@
  },
  "functions": {
   "Anova": {
-   "run": 1143914,
-   "compared": 1141391,
-   "unexplained": 465
+   "run": 1169174,
+   "compared": 1166597,
+   "unexplained": 471
   },
   "aov": {
-   "run": 1744536,
-   "compared": 1744155,
+   "run": 1765256,
+   "compared": 1764872,
    "unexplained": 36
   },
   "aovEz": {
-   "run": 964590,
-   "compared": 543425,
-   "unexplained": 733
+   "run": 984310,
+   "compared": 554257,
+   "unexplained": 746
   },
   "arima": {
-   "run": 359611,
-   "compared": 357055,
-   "unexplained": 8830
+   "run": 370291,
+   "compared": 367685,
+   "unexplained": 9002
   },
   "chisqTest": {
-   "run": 3737690,
-   "compared": 2453177,
+   "run": 3813670,
+   "compared": 2512986,
    "unexplained": 0
   },
   "clm": {
-   "run": 79105,
-   "compared": 63074,
-   "unexplained": 515
+   "run": 79408,
+   "compared": 63338,
+   "unexplained": 516
   },
   "clmm": {
-   "run": 172942,
-   "compared": 172942,
-   "unexplained": 287
+   "run": 174142,
+   "compared": 174142,
+   "unexplained": 289
   },
   "corTest": {
-   "run": 5623114,
-   "compared": 5621327,
-   "unexplained": 292
+   "run": 5676294,
+   "compared": 5674491,
+   "unexplained": 293
   },
   "coxph": {
-   "run": 1714530,
-   "compared": 1593890,
-   "unexplained": 8316
+   "run": 1721850,
+   "compared": 1600703,
+   "unexplained": 8325
   },
   "coxZph": {
-   "run": 1386721,
-   "compared": 1351205,
-   "unexplained": 4175
+   "run": 1401321,
+   "compared": 1365434,
+   "unexplained": 4212
   },
   "crr": {
-   "run": 571736,
-   "compared": 571736,
+   "run": 574196,
+   "compared": 574196,
    "unexplained": 45
   },
   "emmeans": {
-   "run": 165550,
-   "compared": 162914,
-   "unexplained": 1562
+   "run": 166390,
+   "compared": 163744,
+   "unexplained": 1565
   },
   "ets": {
-   "run": 457376,
-   "compared": 457376,
-   "unexplained": 2725
+   "run": 458636,
+   "compared": 458636,
+   "unexplained": 2733
   },
   "factanal": {
-   "run": 835000,
-   "compared": 834554,
+   "run": 842880,
+   "compared": 842434,
    "unexplained": 80
   },
   "fisherTest": {
-   "run": 3380750,
-   "compared": 3374209,
+   "run": 3455650,
+   "compared": 3449102,
    "unexplained": 0
   },
   "geeglm": {
-   "run": 2475880,
-   "compared": 1889662,
-   "unexplained": 4492
+   "run": 2520889,
+   "compared": 1928646,
+   "unexplained": 4587
   },
   "given": {
-   "run": 586440,
-   "compared": 584392,
-   "unexplained": 27244
+   "run": 605100,
+   "compared": 603001,
+   "unexplained": 28091
   },
   "glm": {
-   "run": 6283751,
-   "compared": 6151620,
-   "unexplained": 1725
+   "run": 7034691,
+   "compared": 6886435,
+   "unexplained": 2043
   },
   "glmer": {
-   "run": 215768,
-   "compared": 210687,
-   "unexplained": 629
+   "run": 217608,
+   "compared": 212494,
+   "unexplained": 633
   },
   "glmNb": {
-   "run": 889820,
-   "compared": 880102,
-   "unexplained": 1517
+   "run": 947800,
+   "compared": 937467,
+   "unexplained": 1615
   },
   "glmnet": {
-   "run": 535496,
-   "compared": 535495,
-   "unexplained": 1621
+   "run": 540716,
+   "compared": 540715,
+   "unexplained": 1635
   },
   "groupTest": {
-   "run": 21924198,
-   "compared": 21631735,
-   "unexplained": 6127
+   "run": 21975658,
+   "compared": 21682525,
+   "unexplained": 6131
   },
   "hclust": {
-   "run": 20784681,
-   "compared": 12716836,
-   "unexplained": 1223
+   "run": 20864921,
+   "compared": 12772809,
+   "unexplained": 1227
   },
   "influence": {
-   "run": 1217270,
-   "compared": 1214015,
-   "unexplained": 902
+   "run": 2034522,
+   "compared": 2029121,
+   "unexplained": 984
   },
   "lda": {
-   "run": 2417712,
-   "compared": 2417624,
+   "run": 2451112,
+   "compared": 2451023,
    "unexplained": 1036
   },
   "lm": {
-   "run": 721285,
-   "compared": 719576,
-   "unexplained": 45
+   "run": 737590,
+   "compared": 735839,
+   "unexplained": 46
   },
   "lmer": {
-   "run": 150403,
-   "compared": 149369,
-   "unexplained": 634
+   "run": 152583,
+   "compared": 151538,
+   "unexplained": 640
   },
   "loess": {
-   "run": 2327230,
-   "compared": 2327230,
-   "unexplained": 15990
+   "run": 2339030,
+   "compared": 2339030,
+   "unexplained": 16019
   },
   "many": {
-   "run": 15790,
-   "compared": 15768,
+   "run": 16250,
+   "compared": 16228,
    "unexplained": 0
   },
   "metabin": {
-   "run": 447170,
-   "compared": 410144,
-   "unexplained": 1766
+   "run": 452670,
+   "compared": 415105,
+   "unexplained": 1778
   },
   "multinom": {
-   "run": 2449072,
-   "compared": 2041591,
-   "unexplained": 622
+   "run": 2463252,
+   "compared": 2055730,
+   "unexplained": 625
   },
   "nls": {
-   "run": 8332848,
-   "compared": 8259473,
-   "unexplained": 38431
+   "run": 8526468,
+   "compared": 8451458,
+   "unexplained": 39379
   },
   "omega": {
-   "run": 678158,
-   "compared": 677937,
+   "run": 682438,
+   "compared": 682216,
    "unexplained": 546
   },
   "oneTest": {
-   "run": 9642933,
-   "compared": 9568561,
-   "unexplained": 7959
+   "run": 9701413,
+   "compared": 9626577,
+   "unexplained": 8017
   },
   "pairwise": {
-   "run": 1848320,
-   "compared": 1828786,
-   "unexplained": 107
+   "run": 1888500,
+   "compared": 1868542,
+   "unexplained": 109
   },
   "polr": {
-   "run": 502110,
-   "compared": 500345,
+   "run": 506130,
+   "compared": 504349,
    "unexplained": 4
   },
   "power": {
-   "run": 2700970,
-   "compared": 2700969,
-   "unexplained": 596
+   "run": 2759790,
+   "compared": 2759789,
+   "unexplained": 611
   },
   "prcomp": {
-   "run": 3256695,
-   "compared": 2640854,
+   "run": 3323155,
+   "compared": 2698914,
    "unexplained": 0
   },
   "quantile": {
-   "run": 3467530,
-   "compared": 3465863,
+   "run": 3542010,
+   "compared": 3540343,
    "unexplained": 18
   },
   "rlm": {
-   "run": 1126950,
-   "compared": 1090066,
-   "unexplained": 5638
+   "run": 1145790,
+   "compared": 1108346,
+   "unexplained": 5747
   },
   "rma": {
-   "run": 1429848,
-   "compared": 1407840,
-   "unexplained": 6217
+   "run": 1435848,
+   "compared": 1413746,
+   "unexplained": 6232
   },
   "rmaMv": {
-   "run": 91960,
-   "compared": 91960,
-   "unexplained": 70
+   "run": 96160,
+   "compared": 96160,
+   "unexplained": 72
   },
   "roc": {
-   "run": 2176754,
-   "compared": 1864423,
+   "run": 2222614,
+   "compared": 1904370,
    "unexplained": 0
   },
   "rq": {
-   "run": 743087,
-   "compared": 721529,
-   "unexplained": 4923
+   "run": 749417,
+   "compared": 727677,
+   "unexplained": 4964
   },
   "smoother": {
-   "run": 1701800,
-   "compared": 1666265,
-   "unexplained": 10603
+   "run": 1735600,
+   "compared": 1699610,
+   "unexplained": 10817
   },
   "smoothRoc": {
-   "run": 2312423,
-   "compared": 2263557,
-   "unexplained": 42339
+   "run": 2326651,
+   "compared": 2277481,
+   "unexplained": 42583
   },
   "structTS": {
-   "run": 1106522,
-   "compared": 1103567,
+   "run": 1114642,
+   "compared": 1111664,
    "unexplained": 474
   },
   "survfit": {
-   "run": 754070,
-   "compared": 574359,
-   "unexplained": 33
+   "run": 769310,
+   "compared": 587084,
+   "unexplained": 34
   },
   "survreg": {
-   "run": 1780480,
-   "compared": 1776151,
-   "unexplained": 6092
+   "run": 1802300,
+   "compared": 1797913,
+   "unexplained": 6170
   },
   "tsTools": {
-   "run": 3415110,
-   "compared": 2952392,
-   "unexplained": 1645
+   "run": 3440710,
+   "compared": 2977989,
+   "unexplained": 1651
   },
   "tTest": {
-   "run": 9144734,
-   "compared": 8810094,
-   "unexplained": 70
+   "run": 9198314,
+   "compared": 8861527,
+   "unexplained": 71
   },
   "wilcoxTest": {
-   "run": 286870,
-   "compared": 284882,
-   "unexplained": 228
+   "run": 289530,
+   "compared": 287525,
+   "unexplained": 231
   }
  }
 }

@@ -15,12 +15,12 @@ is in [differences from R](differences-from-r.md).
 | Compared with | R 4.6.2 (x86_64), CRAN packages from a dated snapshot (oracle/Dockerfile*) |
 | Functions compared with R | 848 (0 not on the covering arrays) |
 | Cases of the covering arrays (compared with R) | 153,332 (126 experiments) |
-| Tests | 18,673 |
+| Tests | 22,238 |
 | Line coverage of src/ | 98.6 % (136,637 lines) |
 <!-- /reliability:summary -->
 
-The tests are those of the CI run in which all passed (Linux, Node 22 and 24); the line coverage is that of the last run of
-the whole suite with coverage (both 2026-12-24).
+The tests are those of the CI run in which all passed (Linux, Node 22 and 24; 2026-12-31); the line coverage is that of the
+last run of the whole suite with coverage (2026-12-24, for 1.49.2).
 
 ## How the results are checked
 
@@ -50,11 +50,11 @@ all of the data, and faults that were repaired on the way are counted too.
 <!-- reliability:random -->
 | | |
 |---|---|
-| Data sets (all runs together) | 142,279,303 (30 runs up to 2026-12-30, of the versions from 1.49.2 to 1.52.1) |
-| With results of both to compare | 128,588,149 |
+| Data sets (all runs together) | 145,264,650 (31 runs up to 2026-12-31, of the versions from 1.49.2 to 1.52.1) |
+| With results of both to compare | 131,473,603 |
 | Functions or sets of functions | 52 |
 | No unexplained difference | `chisqTest`, `fisherTest`, `prcomp`, `roc` |
-| Kinds of differences | 471 (on R's side 253, neither better 100, faults of rStats.js 46, of the comparison itself 11, not judged yet 61) |
+| Kinds of differences | 475 (on R's side 253, neither better 100, faults of rStats.js 46, of the comparison itself 11, not judged yet 65) |
 <!-- /reliability:random -->
 
 A kind of difference is one quantity of one function that differs in the same way; it can hold one case or thousands. The kinds
@@ -245,10 +245,10 @@ where R is at fault, the report sent to R's maintainers.
 <!-- reliability:differences -->
 | Classification | Entries |
 |---|---:|
-| design choice | 736 |
+| design choice | 737 |
 | R fails | 431 |
-| R inaccurate | 294 |
-| R bug | 166 |
+| R inaccurate | 295 |
+| R bug | 164 |
 | matched to R | 68 |
 | note | 39 |
 | unsupported | 35 |
