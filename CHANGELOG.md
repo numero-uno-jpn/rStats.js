@@ -40,6 +40,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `glmNb` of separated data whose `theta` goes to infinity stopped in some orders of the rows with "inner loop 1; cannot correct step size". It returns the Poisson limit, with its warnings.
 - `coords` and `ciThresholds` at `"best"` with `bestWeights`: the weights are read as decimals (0.4 is 2/5), so that thresholds that are tied are all returned; the binary value of 0.4 split some ties.
 - The risk ratio and the hazard ratio had the same name in Simplified Chinese, Korean, Spanish, French and Brazilian Portuguese: in the texts of the forms (`spec/rstats-cs/locales`, 111 texts) and in the notes of seven references (`docs/references/references.json`).
+- Simplified Chinese: one term each for the odds ratio (比值比), a link function (连接函数) and binary (二分类) in the texts of the forms, the notes of the references and a warning.
 
 ### Changed
 

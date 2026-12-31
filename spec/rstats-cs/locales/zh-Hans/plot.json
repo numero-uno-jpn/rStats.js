@@ -184,7 +184,7 @@
 "forestPlotData:options.prediction:label":{"text":"显示预测区间","en":"1928c55ce351","source":"machine"},
 "forestPlotData:options.random:help":{"text":"显示随机效应估计值（仅适用于 meta 的结果）。默认 `true`。","en":"e0318ddb14d9","source":"machine"},
 "forestPlotData:options.random:label":{"text":"显示随机效应","en":"b580ecc4cbef","source":"machine"},
-"forestPlotData:options.transform:help":{"text":"对估计值和限值进行的变换，例如对数优势比使用 `Math.exp`。默认不变换。","en":"39a35ad32fec","source":"machine"},
+"forestPlotData:options.transform:help":{"text":"对估计值和限值进行的变换，例如对数比值比使用 `Math.exp`。默认不变换。","en":"39a35ad32fec","source":"machine"},
 "forestPlotData:options.transform:label":{"text":"变换估计值","en":"dfac52a5a0f3","source":"machine"},
 "forestPlotData:options:help":{"text":"研究标签、研究区间水平、估计值变换方式，以及要显示的合并估计值或预测区间。","en":"716a3ba82753","source":"machine"},
 "forestPlotData:options:label":{"text":"选项","en":"d0db8b5e364b","source":"machine"},

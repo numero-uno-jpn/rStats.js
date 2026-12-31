@@ -135,7 +135,7 @@
     "fr": "Ouvrage de référence sur l’analyse des données catégorielles. Il traite des tableaux de contingence, de la régression logistique, des modèles log-linéaires et des modèles de réponses ordinales et nominales, notamment les modèles à lien cumulatif. Il fournit un fondement théorique pour l’analyse et la modélisation des données catégorielles ordinales.",
     "ko": "범주형 자료 분석을 체계적으로 다루는 교과서이다. 분할표, 로지스틱 회귀, 로그선형 모형과 누적연결 모형을 포함한 순서형·명목형 반응 모형을 설명한다. 순서형 범주 자료의 분석과 모형화에 관한 이론적 배경을 제공한다.",
     "pt-BR": "Livro abrangente sobre análise de dados categóricos. Abrange tabelas de contingência, regressão logística, modelos log-lineares e modelos para respostas ordinais e nominais, incluindo modelos de ligação cumulativa. Fornece fundamentos teóricos para analisar e modelar dados categóricos ordinais.",
-    "zh-Hans": "本书系统介绍分类数据分析，涵盖列联表、逻辑回归、对数线性模型，以及包括累积链接模型在内的有序和名义响应模型，为有序分类数据的分析与建模提供理论背景。"
+    "zh-Hans": "本书系统介绍分类数据分析，涵盖列联表、逻辑回归、对数线性模型，以及包括累积连接模型在内的有序和名义响应模型，为有序分类数据的分析与建模提供理论背景。"
    }
   },
   "agresti2012": {
@@ -706,7 +706,7 @@
     "fr": "Cette étude de Monte-Carlo compare l’inférence pour échantillons indépendants et appariés concernant des résultats binaires après appariement par paires sur le score de propension. Dans les scénarios étudiés, le test de McNemar et les estimations de variance pour données appariées ont produit des taux d’erreur de type I et une couverture des intervalles de confiance à 95 % plus proches des valeurs nominales, avec des intervalles plus étroits, que le test du chi carré de Pearson et les erreurs-types pour échantillons indépendants. Les conclusions concernent les différences de risque après appariement et ne doivent pas être généralisées à toutes les analyses par score de propension ni à tous les types de critères.",
     "ko": "이 몬테카를로 연구는 성향점수 쌍 매칭 후 이항 결과에 대해 독립표본 추론과 대응표본 추론을 비교한다. 검토한 시나리오에서 McNemar 검정과 대응자료 분산 추정은 Pearson 카이제곱 검정 및 독립표본 표준오차보다 제1종 오류율과 95% 신뢰구간 피복률이 명목값에 더 가까웠고 구간도 더 좁았다. 결론은 쌍 매칭 후 위험차(절대 위험 감소)에 관한 것이며 모든 성향점수 분석이나 결과 유형으로 일반화해서는 안 된다.",
     "pt-BR": "Este estudo de Monte Carlo compara a inferência para amostras independentes e pareadas em desfechos binários após pareamento por escore de propensão. Nos cenários estudados, o teste de McNemar e as estimativas de variância para dados pareados produziram taxas de erro do tipo I e cobertura de intervalos de confiança de 95% mais próximas dos valores nominais, além de intervalos mais estreitos, do que o teste qui-quadrado de Pearson e os erros-padrão para amostras independentes. As conclusões dizem respeito a diferenças de risco após o pareamento e não devem ser generalizadas para toda análise por escore de propensão ou tipo de desfecho.",
-    "zh-Hans": "这项蒙特卡洛研究比较了倾向评分配对匹配后，针对二元结局采用独立样本推断与配对样本推断的表现。在所研究的情形下，与 Pearson 卡方检验和独立样本标准误相比，McNemar 检验及配对数据方差估计所得的第一类错误率和 95% 置信区间覆盖率更接近名义值，区间也更窄。结论针对配对匹配后的风险差（绝对风险降低），不应推广到所有倾向评分分析或结局类型。"
+    "zh-Hans": "这项蒙特卡洛研究比较了倾向评分配对匹配后，针对二分类结局采用独立样本推断与配对样本推断的表现。在所研究的情形下，与 Pearson 卡方检验和独立样本标准误相比，McNemar 检验及配对数据方差估计所得的第一类错误率和 95% 置信区间覆盖率更接近名义值，区间也更窄。结论针对配对匹配后的风险差（绝对风险降低），不应推广到所有倾向评分分析或结局类型。"
    }
   },
   "austin2011caliper": {
@@ -730,7 +730,7 @@
     "fr": "L’article compare par simulation les largeurs de caliper pour l’appariement sur le score de propension lors de l’estimation de différences de moyennes (critères continus) et de différences de risque (critères binaires). Il recommande un caliper égal à 0,2 écart-type du logit du score de propension. Il s’agit d’une recommandation pratique fondée sur les scénarios étudiés, et non d’une valeur universellement optimale pour toute structure de covariables ou tout estimand.",
     "ko": "이 논문은 평균차(연속형 결과)와 위험차(이항 결과)를 추정할 때 성향점수 매칭의 caliper 폭을 시뮬레이션으로 비교한다. 로짓 변환한 성향점수의 표준편차의 0.2배를 권고하지만, 이는 연구에서 검토한 시나리오에 근거한 실용적 권고이며 모든 공변량 구조나 추정대상에 보편적으로 최적인 값은 아니다.",
     "pt-BR": "O artigo compara por simulação larguras de caliper para pareamento por escore de propensão ao estimar diferenças de médias (desfechos contínuos) e diferenças de risco (desfechos binários). Recomenda um caliper igual a 0,2 desvio-padrão do logit do escore de propensão. Trata-se de uma recomendação prática baseada nos cenários estudados, não de um valor universalmente ótimo para toda estrutura de covariáveis ou estimando.",
-    "zh-Hans": "本文通过模拟比较倾向评分匹配中用于估计均值差（连续结局）和风险差（二元结局）的卡钳宽度。文章建议卡钳宽度取倾向评分 logit 的标准差的 0.2 倍。这是基于研究所考察情形的实用建议，并非适用于所有协变量结构或估计目标的普遍最优值。"
+    "zh-Hans": "本文通过模拟比较倾向评分匹配中用于估计均值差（连续结局）和风险差（二分类结局）的卡钳宽度。文章建议卡钳宽度取倾向评分 logit 的标准差的 0.2 倍。这是基于研究所考察情形的实用建议，并非适用于所有协变量结构或估计目标的普遍最优值。"
    }
   },
   "austin2015": {
@@ -836,7 +836,7 @@
     "fr": "Tutoriel pratique sur la méta-analyse de critères binaires dans R avec les packages meta et metasens. Il illustre les modèles à effets fixes et aléatoires, les analyses en sous-groupes, les analyses de sensibilité pour les critères manquants et l’évaluation des effets des petites études. L’exemple utilise le test de Harbord, trim-and-fill et la méta-analyse par limite.",
     "ko": "R의 meta 및 metasens 패키지를 이용한 이항 결과 메타분석의 실무 튜토리얼이다. 고정효과 및 무작위효과 모형, 하위그룹 분석, 결측 결과에 대한 민감도 분석, 소규모 연구 효과 평가를 예시한다. 실제 예제에서는 Harbord 검정, trim-and-fill 및 limit meta-analysis를 사용한다.",
     "pt-BR": "Tutorial prático sobre metanálise de desfechos binários no R com os pacotes meta e metasens. Demonstra modelos de efeitos fixos e aleatórios, análise de subgrupos, análises de sensibilidade para desfechos ausentes e avaliação de efeitos de estudos pequenos. O exemplo utiliza o teste de Harbord, trim-and-fill e metanálise por limite.",
-    "zh-Hans": "本文是使用 R 的 meta 和 metasens 软件包进行二元结局荟萃分析的实用教程，示范固定效应和随机效应模型、亚组分析、缺失结局的敏感性分析以及小样本研究效应评估。文中的实例使用 Harbord 检验、trim-and-fill 方法和极限荟萃分析。"
+    "zh-Hans": "本文是使用 R 的 meta 和 metasens 软件包进行二分类结局荟萃分析的实用教程，示范固定效应和随机效应模型、亚组分析、缺失结局的敏感性分析以及小样本研究效应评估。文中的实例使用 Harbord 检验、trim-and-fill 方法和极限荟萃分析。"
    }
   },
   "balduzzi2023": {
@@ -2133,7 +2133,7 @@
     "fr": "L’article présente le test de Brant pour évaluer l’hypothèse des cotes proportionnelles en régression logistique ordinale. Il compare des modèles logistiques binaires cumulatifs ajustés séparément et construit des tests d’adéquation fondés sur des résultats asymptotiques tenant compte de la corrélation entre ces ajustements. Il teste l’hypothèse de proportionnalité, et ne se borne pas à comparer la significativité des coefficients.",
     "ko": "순서형 로지스틱 회귀의 비례오즈 가정을 평가하는 Brant 검정을 제시한 논문이다. 따로 적합한 누적 이항 로지스틱 모형들을 비교하고, 그 적합 결과 사이의 상관을 고려한 점근 결과에 기초하여 적합도 검정을 구성한다. 단순히 계수의 유의성을 비교하는 것이 아니라 비례성 가정을 검정한다.",
     "pt-BR": "O artigo apresenta o teste de Brant para avaliar a suposição de odds proporcionais na regressão logística ordinal. Compara modelos logísticos binários cumulativos ajustados separadamente e constrói testes de qualidade de ajuste baseados em resultados assintóticos que consideram a correlação entre esses ajustes. Testa a suposição de proporcionalidade, em vez de apenas comparar a significância dos coeficientes.",
-    "zh-Hans": "本文提出用于评估有序 logistic 回归比例优势假定的 Brant 检验。它比较分别拟合的累积二元 logistic 模型，并基于考虑了各拟合之间相关性的渐近结果构造拟合优度检验。它检验的是比例性假定，而不只是比较系数的显著性。"
+    "zh-Hans": "本文提出用于评估有序 logistic 回归比例优势假定的 Brant 检验。它比较分别拟合的累积二分类 logistic 模型，并基于考虑了各拟合之间相关性的渐近结果构造拟合优度检验。它检验的是比例性假定，而不只是比较系数的显著性。"
    }
   },
   "brent1973_book": {
@@ -3023,7 +3023,7 @@
     "fr": "Vignette officielle sur les modèles à lien cumulatif fournie avec la version 2019.12-10 du package R ordinal. Elle documente les caractéristiques propres au package, notamment les structures de seuils, les effets nominaux et d'échelle, les fonctions de lien, la vraisemblance profilée, les tests et la prédiction. À distinguer des travaux théoriques fondateurs sur les modèles à lien cumulatif.",
     "ko": "R 패키지 ordinal 버전 2019.12-10에 포함된 누적 링크 모형 공식 비네트이다. 임계값 구조, 명목 효과와 척도 효과, 링크 함수, 프로파일 우도, 검정 및 예측 등 패키지 고유의 모형 사양을 설명한다. 누적 링크 모형의 이론적 원전과 구분해야 한다.",
     "pt-BR": "Vinheta oficial sobre modelos de ligação cumulativa distribuída com a versão 2019.12-10 do pacote ordinal para R. Documenta características específicas do pacote, incluindo estruturas de limiares, efeitos nominais e de escala, funções de ligação, verossimilhança perfilada, testes e predição. Deve ser distinguida dos trabalhos teóricos originais sobre modelos de ligação cumulativa.",
-    "zh-Hans": "这是 R 的 ordinal 包 2019.12-10 版本附带的累积链接模型官方说明文档，介绍包特有的模型特性，包括阈值结构、名义效应和尺度效应、链接函数、剖面似然、检验及预测。应与累积链接模型的理论原始文献区分。"
+    "zh-Hans": "这是 R 的 ordinal 包 2019.12-10 版本附带的累积连接模型官方说明文档，介绍包特有的模型特性，包括阈值结构、名义效应和尺度效应、连接函数、剖面似然、检验及预测。应与累积连接模型的理论原始文献区分。"
    }
   },
   "ckmeans2011": {
@@ -3568,7 +3568,7 @@
     "fr": "Deuxième édition d'un ouvrage consacré à la modélisation des données binaires et binomiales. Il traite systématiquement de la régression logistique, des fonctions de lien, de la surdispersion, des modèles mixtes et des méthodes exactes pour l'analyse des critères binaires en recherche médicale.",
     "ko": "이 교재는 이진 및 이항 자료의 모형화를 다룬 제2판이다. 의학 연구의 이진 결과 분석을 위해 로지스틱 회귀, 링크 함수, 과산포, 혼합모형 및 정확 방법을 체계적으로 설명한다.",
     "pt-BR": "Segunda edição de um livro sobre modelagem de dados binários e binomiais. Trata sistematicamente de regressão logística, funções de ligação, sobredispersão, modelos mistos e métodos exatos para análise de desfechos binários em pesquisa médica.",
-    "zh-Hans": "这是一本关于二元和二项数据建模的教材的第二版，系统介绍医学研究中二元结局分析所涉及的 logistic 回归、链接函数、过度离散、混合模型和精确方法。"
+    "zh-Hans": "这是一本关于二分类和二项数据建模的教材的第二版，系统介绍医学研究中二分类结局分析所涉及的 logistic 回归、连接函数、过度离散、混合模型和精确方法。"
    }
   },
   "collett2015_book": {
@@ -3637,7 +3637,7 @@
     "fr": "L’article traite du calcul de la taille d’échantillon pour tester des différences de proportions avec des données binaires appariées. Il indique que l’approximation de Miettinen peut surestimer la puissance et que Duffy fournit une puissance exacte, puis propose une approximation alternative plus prudente. Il ne doit pas être confondu avec la source originale des calculs de puissance exacte.",
     "ko": "짝지은 이항 자료에서 비율 차이를 검정하기 위한 표본수 설계를 다룬 논문이다. Miettinen 근사가 검정력을 과대평가할 수 있고 Duffy가 정확한 검정력을 제시했다는 점을 바탕으로 더 보수적인 대안 근사를 제안한다. 정확 검정력 계산의 원전과 혼동해서는 안 된다.",
     "pt-BR": "O artigo aborda o planejamento do tamanho amostral para testes de diferenças entre proporções com dados binários pareados. Observa que a aproximação de Miettinen pode superestimar o poder e que Duffy fornece poder exato, propondo então uma aproximação alternativa mais conservadora. Não deve ser confundido com a fonte original dos cálculos de poder exato.",
-    "zh-Hans": "本文讨论配对二元数据中比例差检验的样本量设计。文章指出 Miettinen 的近似可能高估检验效能，而 Duffy 给出了精确效能，并据此提出一种更保守的替代近似。该文不应与精确检验效能计算的原始出处混淆。"
+    "zh-Hans": "本文讨论配对二分类数据中比例差检验的样本量设计。文章指出 Miettinen 的近似可能高估检验效能，而 Duffy 给出了精确效能，并据此提出一种更保守的替代近似。该文不应与精确检验效能计算的原始出处混淆。"
    }
   },
   "conover1999_book": {
@@ -3888,7 +3888,7 @@
     "fr": "Deuxième édition d'un ouvrage sur l'analyse des données binaires. Il traite systématiquement de la régression logistique, de l'ajustement des modèles fondé sur la vraisemblance, de la comparaison des modèles et de la qualité d'ajustement. Le pseudo-R² de Cox-Snell y est présenté comme l'une des mesures d'ajustement fondées sur la vraisemblance.",
     "ko": "이진 자료 분석을 다룬 교재의 제2판이다. 로지스틱 회귀, 우도 기반 모형 적합, 모형 비교 및 적합도 평가를 체계적으로 다룬다. Cox–Snell 유사 R²는 우도에 기반한 모형 적합도 지표 중 하나로 설명된다.",
     "pt-BR": "Segunda edição de um livro sobre análise de dados binários. Trata sistematicamente da regressão logística, do ajuste de modelos baseado na verossimilhança, da comparação de modelos e da qualidade do ajuste. O pseudo-R² de Cox–Snell é apresentado nesse contexto como uma das medidas de ajuste baseadas na verossimilhança.",
-    "zh-Hans": "这是一本二元数据分析教材的第二版，系统介绍 logistic 回归、基于似然的模型拟合、模型比较和拟合优度评估。Cox–Snell 伪 R² 在此方法学背景下被视为一种基于似然的模型拟合度量。"
+    "zh-Hans": "这是一本二分类数据分析教材的第二版，系统介绍 logistic 回归、基于似然的模型拟合、模型比较和拟合优度评估。Cox–Snell 伪 R² 在此方法学背景下被视为一种基于似然的模型拟合度量。"
    }
   },
   "coxme_manual_2_2_22_2024": {
@@ -4555,7 +4555,7 @@
     "fr": "Chapitre de synthèse encyclopédique sur les corrélations polychorique et polyseriale, couvrant les modèles à variables continues latentes, les définitions, l’estimation et les applications. Il fournit le fondement théorique permettant de considérer les variables ordinales ou binaires observées comme des variables normales latentes discrétisées par seuils.",
     "ko": "다분상관과 다연상관을 다루는 백과사전식 개관 장으로, 잠재 연속변수 모형, 정의, 추정 및 응용을 정리한다. 관측된 순서형 또는 이항 변수를 잠재 정규변수의 임계값 범주화로 다루는 이론적 배경을 제공한다.",
     "pt-BR": "Capítulo de revisão enciclopédica sobre correlações policóricas e polisseriais, abrangendo modelos de variáveis contínuas latentes, definições, estimação e aplicações. Fornece a fundamentação teórica para tratar variáveis ordinais ou binárias observadas como categorizações por limiares de variáveis normais latentes.",
-    "zh-Hans": "关于多分相关和多系列相关的百科全书综述章节，涵盖潜在连续变量模型、定义、估计和应用。该章为将观测到的有序或二元变量视为潜在正态变量经阈值切分后的结果提供理论背景。"
+    "zh-Hans": "关于多分相关和多系列相关的百科全书综述章节，涵盖潜在连续变量模型、定义、估计和应用。该章为将观测到的有序或二分类变量视为潜在正态变量经阈值切分后的结果提供理论背景。"
    }
   },
   "drezner_wesolowsky1990": {
@@ -5042,7 +5042,7 @@
     "fr": "L’étude compare les versions asymptotique, asymptotique avec correction de continuité, exacte conditionnelle et mid-p du test de McNemar pour des données binaires appariées. Dans les conditions étudiées, les tests mid-p et asymptotique ordinaire ont donné de meilleurs résultats que le test exact conditionnel. Les recommandations doivent être interprétées en fonction de la taille de l’échantillon et des critères d’évaluation, et non appliquées uniformément à toutes les situations.",
     "ko": "짝지은 이항 자료에 대한 McNemar 검정의 점근검정, 연속성 보정 점근검정, 조건부 정확검정 및 mid-p 검정을 비교한 연구이다. 검토한 조건에서 mid-p 검정과 일반 점근검정은 조건부 정확검정보다 더 나은 성능을 보였다. 권고사항은 표본 크기와 평가 기준을 고려해 해석해야 하며 모든 상황에 일률적으로 적용해서는 안 된다.",
     "pt-BR": "O estudo compara as versões assintótica, assintótica com correção de continuidade, exata condicional e mid-p do teste de McNemar para dados binários pareados. Nas condições examinadas, os testes mid-p e assintótico convencional tiveram desempenho melhor que o teste exato condicional. As recomendações devem ser interpretadas considerando o tamanho da amostra e os critérios de avaliação, e não aplicadas uniformemente a todas as situações.",
-    "zh-Hans": "本文比较了配对二元数据 McNemar 检验的渐近检验、连续性校正渐近检验、条件精确检验和 mid-p 检验。在所考察的条件下，mid-p 检验和常规渐近检验的表现优于条件精确检验。应结合样本量和评价标准理解这些建议，不应将其一概应用于所有情形。"
+    "zh-Hans": "本文比较了配对二分类数据 McNemar 检验的渐近检验、连续性校正渐近检验、条件精确检验和 mid-p 检验。在所考察的条件下，mid-p 检验和常规渐近检验的表现优于条件精确检验。应结合样本量和评价标准理解这些建议，不应将其一概应用于所有情形。"
    }
   },
   "fagerland2014": {
@@ -5068,7 +5068,7 @@
     "fr": "Cet article de synthèse évalue et recommande 24 méthodes d’analyse des proportions binomiales appariées, couvrant à la fois les tests et les intervalles de confiance. Pour l’association, il recommande les tests de McNemar asymptotique et mid-p ; pour les différences de proportions, des intervalles en forme fermée et des intervalles de score ; et des procédures spécifiques pour les rapports de proportions et les rapports de cotes. Il constitue une référence méthodologique pour présenter les estimations d’effet et leurs intervalles de confiance, et pas seulement la valeur p du test de McNemar.",
     "ko": "이 튜토리얼 논문은 짝지어진 이항 비율을 분석하는 24가지 방법을 평가하고 권고하며, 검정과 신뢰구간을 모두 다룬다. 연관성 검정으로는 점근적 McNemar 검정과 McNemar mid-p 검정을 권고하고, 비율 차이에는 폐쇄형 구간과 점수 구간을, 비율비와 오즈비에는 각각의 구간 추정 절차를 권고한다. 이 논문은 McNemar 검정의 p값뿐 아니라 효과 추정치와 신뢰구간을 보고하기 위한 방법론적 참고자료이다.",
     "pt-BR": "Este artigo tutorial avalia e recomenda 24 métodos para analisar proporções binomiais emparelhadas, abrangendo testes e intervalos de confiança. Para associação, recomenda os testes de McNemar assintótico e mid-p; para diferenças entre proporções, intervalos de forma fechada e intervalos de escore; e procedimentos específicos para razões de proporções e razões de chances. É uma referência metodológica para relatar estimativas de efeito e intervalos de confiança, e não apenas o valor de p do teste de McNemar.",
-    "zh-Hans": "这篇教程性论文评估并推荐了24种配对二项比例分析方法，涵盖检验和置信区间。对于关联性检验，作者推荐渐近 McNemar 检验和 McNemar mid-p 检验；对于比例差，推荐闭式区间和得分区间；对于比例比和优势比，则推荐各自相应的区间方法。该文可作为报告效应估计值及其置信区间的方法学参考，而不仅仅是报告 McNemar 检验的 p 值。"
+    "zh-Hans": "这篇教程性论文评估并推荐了24种配对二项比例分析方法，涵盖检验和置信区间。对于关联性检验，作者推荐渐近 McNemar 检验和 McNemar mid-p 检验；对于比例差，推荐闭式区间和得分区间；对于比例比和比值比，则推荐各自相应的区间方法。该文可作为报告效应估计值及其置信区间的方法学参考，而不仅仅是报告 McNemar 检验的 p 值。"
    }
   },
   "fagerland2017_book": {
@@ -6499,7 +6499,7 @@
     "fr": "Cet article propose un coefficient général de similarité pour comparer des observations décrites par des variables de niveaux de mesure différents, notamment quantitatives, nominales, ordinales et binaires. Il constitue la référence méthodologique de la similarité ou distance de Gower, qui combine des similarités propres à chaque variable en tenant compte des valeurs manquantes et des pondérations, et concerne directement `dist(method=\"gower\")` de rStats.js.",
     "ko": "이 논문은 양적, 명목형, 순서형 및 이분형 변수를 포함하여 서로 다른 척도의 변수로 기술된 관측값을 비교하기 위한 일반화 유사도 계수를 제안한다. 변수별 유사도를 계산한 뒤 결측값과 가중치를 고려해 결합하는 Gower 유사도/거리의 방법론적 출처이며, rStats.js의 `dist(method=\"gower\")`와 직접 관련된다.",
     "pt-BR": "Este artigo propõe um coeficiente geral de similaridade para comparar observações descritas por variáveis em diferentes escalas, incluindo quantitativas, nominais, ordinais e binárias. É a fonte metodológica da similaridade ou distância de Gower, que combina similaridades específicas de cada variável levando em conta valores ausentes e pesos, e está diretamente relacionado a `dist(method=\"gower\")` do rStats.js.",
-    "zh-Hans": "本文提出了一种通用相似性系数，用于比较由不同测量尺度变量描述的观测对象，包括定量、名义、有序和二元变量。它是 Gower 相似性/距离的方法学来源：该方法结合各变量特定的相似度，并考虑缺失值和权重，与 rStats.js 的 `dist(method=\"gower\")` 直接相关。"
+    "zh-Hans": "本文提出了一种通用相似性系数，用于比较由不同测量尺度变量描述的观测对象，包括定量、名义、有序和二分类变量。它是 Gower 相似性/距离的方法学来源：该方法结合各变量特定的相似度，并考虑缺失值和权重，与 rStats.js 的 `dist(method=\"gower\")` 直接相关。"
    }
   },
   "gower_ross1969": {
@@ -6964,7 +6964,7 @@
     "fr": "Cet article introduit l’équilibrage par entropie (entropy balancing) pour les études observationnelles avec traitement binaire. Une repondération à entropie maximale permet d’égaliser des moments de covariables spécifiés à l’avance entre les groupes traité et témoin ; elle équilibre ainsi non seulement les moyennes, mais aussi les variances et, éventuellement, des moments d’ordre supérieur. Il constitue la source méthodologique originale de `weightit(method=\"ebal\")` de rStats.js.",
     "ko": "이 논문은 이분형 처치가 있는 관찰연구를 위한 엔트로피 균형(entropy balancing)을 소개한다. 최대 엔트로피 재가중을 사용해 처치군과 대조군 사이에서 사전에 지정한 공변량 모멘트를 일치시키며, 평균뿐 아니라 분산과 경우에 따라 더 높은 차수의 모멘트도 균형화한다. rStats.js의 `weightit(method=\"ebal\")`에 대한 원 방법론 문헌이다.",
     "pt-BR": "Este trabalho introduz o balanceamento por entropia (entropy balancing) para estudos observacionais com tratamentos binários. Por meio de uma reponderação de entropia máxima, iguala momentos de covariáveis especificados previamente entre os grupos tratado e controle, equilibrando não apenas as médias, mas também as variâncias e, potencialmente, momentos de ordem superior. É a fonte metodológica original de `weightit(method=\"ebal\")` do rStats.js.",
-    "zh-Hans": "本文提出了适用于二元处理观察性研究的熵平衡法（entropy balancing）。该方法通过最大熵重新加权，使处理组与对照组的预先指定协变量矩相匹配，不仅平衡均值，也可平衡方差及更高阶矩。它是 rStats.js `weightit(method=\"ebal\")` 的原始方法学来源。"
+    "zh-Hans": "本文提出了适用于二分类处理观察性研究的熵平衡法（entropy balancing）。该方法通过最大熵重新加权，使处理组与对照组的预先指定协变量矩相匹配，不仅平衡均值，也可平衡方差及更高阶矩。它是 rStats.js `weightit(method=\"ebal\")` 的原始方法学来源。"
    }
   },
   "hairer_noersett_wanner1993_book": {
@@ -7369,7 +7369,7 @@
     "fr": "L’article propose un estimateur de variance amélioré pour tester l’effet global dans les méta-analyses à effets aléatoires d’essais cliniques contrôlés avec critères binaires. Cette amélioration permet de mieux contrôler le niveau de signification fixé et constitue l’une des premières sources de la correction de variance de type Hartung–Knapp et de l’inférence fondée sur la loi t. Son champ direct concerne les critères binaires ; les extensions aux méta-analyses générales, y compris celles de critères continus, doivent également être étayées par des travaux ultérieurs.",
     "ko": "이항 결과를 갖는 대조 임상시험의 무작위효과 메타분석에서 전체 치료효과 검정에 사용하는 분산 추정량을 개선해 지정된 유의수준을 더 적절히 제어하는 방법을 제안한 논문이다. Hartung–Knapp형 분산 보정과 t분포 기반 추론의 초기 문헌 중 하나이다. 직접적인 대상은 이항 결과이며 연속 결과를 포함한 일반 메타분석으로의 확장은 관련 후속 문헌도 함께 참고해야 한다.",
     "pt-BR": "O artigo propõe um estimador de variância refinado para testar o efeito global em metanálises de efeitos aleatórios de ensaios clínicos controlados com desfechos binários. O refinamento melhora o controle do nível de significância especificado e é uma das primeiras fontes da correção de variância do tipo Hartung–Knapp e da inferência baseada na distribuição t. Seu escopo direto são desfechos binários; extensões para metanálises gerais, inclusive de desfechos contínuos, devem ser apoiadas também por trabalhos posteriores relacionados.",
-    "zh-Hans": "本文提出一种改进的方差估计量，用于检验二元结局对照临床试验随机效应荟萃分析中的总体治疗效应。该改进有助于更好地控制预设显著性水平，是 Hartung–Knapp 型方差校正和基于 t 分布推断的早期文献之一。本文直接针对二元结局；扩展到包括连续结局在内的一般荟萃分析时，还应参考相关后续文献。"
+    "zh-Hans": "本文提出一种改进的方差估计量，用于检验二分类结局对照临床试验随机效应荟萃分析中的总体治疗效应。该改进有助于更好地控制预设显著性水平，是 Hartung–Knapp 型方差校正和基于 t 分布推断的早期文献之一。本文直接针对二分类结局；扩展到包括连续结局在内的一般荟萃分析时，还应参考相关后续文献。"
    }
   },
   "harvey1989_book": {
@@ -8748,7 +8748,7 @@
     "fr": "L’article utilise un modèle probabiliste bayésien pour montrer comment la valeur prédictive positive (VPP) des résultats de recherche dépend des chances a priori, de la puissance statistique, des seuils de signification, du nombre d’hypothèses testées, des biais et des réplications par plusieurs équipes. L’affirmation selon laquelle de nombreux résultats pourraient être faux est une conclusion théorique : la VPP peut tomber sous 50 % dans certaines conditions. Il ne s’agit pas d’un audit empirique ayant classé comme faux tous les résultats publiés dans tous les domaines.",
     "ko": "연구 결과의 양성예측도(PPV)가 사전 오즈, 검정력, 유의수준, 검토한 가설 수, 편향 및 여러 연구팀의 반복 연구에 따라 달라짐을 베이지안 확률모형으로 논의한 논문이다. 많은 연구 결과가 거짓일 수 있다는 주장은 특정 조건에서 PPV가 50% 미만으로 떨어질 수 있다는 이론적 결론이지, 모든 분야의 발표 논문을 실측해 거짓으로 판정한 실증 감사 결과가 아니다.",
     "pt-BR": "O artigo utiliza um modelo probabilístico bayesiano para mostrar como o valor preditivo positivo (VPP) dos resultados de pesquisa depende das odds prévias, do poder estatístico, dos níveis de significância, do número de hipóteses testadas, do viés e da replicação por várias equipes. A afirmação de que muitos resultados podem ser falsos é uma conclusão teórica de que o VPP pode ficar abaixo de 50% em determinadas condições; não é uma auditoria empírica que classificou como falsos todos os resultados publicados em todas as áreas.",
-    "zh-Hans": "本文利用贝叶斯概率模型说明研究结果的阳性预测值（PPV）如何受到先验优势比、统计效能、显著性水平、检验假设数量、偏倚以及多个研究团队重复研究的影响。“许多研究结果可能是错误的”这一主张是指在特定条件下 PPV 可能低于 50% 的理论结论，并非通过实证审查将所有领域的已发表结果判定为错误。"
+    "zh-Hans": "本文利用贝叶斯概率模型说明研究结果的阳性预测值（PPV）如何受到先验优势、统计效能、显著性水平、检验假设数量、偏倚以及多个研究团队重复研究的影响。“许多研究结果可能是错误的”这一主张是指在特定条件下 PPV 可能低于 50% 的理论结论，并非通过实证审查将所有领域的已发表结果判定为错误。"
    }
   },
   "irwin1935": {
@@ -8852,7 +8852,7 @@
     "fr": "Cette étude compare sept modèles à effets aléatoires pour les méta-analyses de critères binaires visant à estimer l’odds ratio combiné. Elle inclut une approximation normale classique en deux étapes et des modèles linéaires généralisés mixtes en une étape. L’estimation et la couverture sont évaluées au moyen de simulations et d’un jeu de données issu d’une revue Cochrane. L’article concerne spécifiquement la comparaison de modèles à effets aléatoires pour les odds ratios dans `rmaGlmm` de rStats.js.",
     "ko": "이 연구는 요약 오즈비를 추정하는 이분형 결과 메타분석을 위해 2단계 정규근사 모형과 1단계 일반화선형혼합모형을 포함한 7가지 랜덤효과 모형을 비교한다. 시뮬레이션과 Cochrane 리뷰의 실제 자료를 사용해 추정 성능과 신뢰구간 피복률 등을 평가한다. rStats.js의 `rmaGlmm`에서 오즈비에 대한 랜덤효과 모형을 비교하는 경우에 한해 관련된다.",
     "pt-BR": "Este estudo compara sete modelos de efeitos aleatórios para metanálises de desfechos binários cujo alvo é a odds ratio resumida. Inclui uma aproximação normal convencional em duas etapas e modelos lineares generalizados mistos em uma etapa. Avalia estimação e cobertura usando simulações e um conjunto de dados de uma revisão Cochrane. É pertinente especificamente à comparação de modelos de efeitos aleatórios para odds ratios em `rmaGlmm` do rStats.js.",
-    "zh-Hans": "该研究比较了用于二分类结局荟萃分析的七种随机效应模型，目标是估计汇总优势比，其中包括传统的两阶段正态近似模型和单阶段广义线性混合模型。研究利用模拟和一项 Cochrane 综述的真实数据评估估计性能和区间覆盖率。它仅与 rStats.js `rmaGlmm` 中针对优势比的随机效应模型比较相关。"
+    "zh-Hans": "该研究比较了用于二分类结局荟萃分析的七种随机效应模型，目标是估计汇总比值比，其中包括传统的两阶段正态近似模型和单阶段广义线性混合模型。研究利用模拟和一项 Cochrane 综述的真实数据评估估计性能和区间覆盖率。它仅与 rStats.js `rmaGlmm` 中针对比值比的随机效应模型比较相关。"
    }
   },
   "jackson_turner_rhodes_viechtbauer2014": {
@@ -11762,7 +11762,7 @@
     "fr": "Cet article présente la méthode de Mantel–Haenszel pour estimer un odds ratio commun à partir de tableaux 2×2 stratifiés dans les études rétrospectives. Il développe un estimateur d’effet commun et un test ajustés pour les facteurs de confusion propres à chaque strate. Il constitue la référence méthodologique de la statistique 2×2×K dans `mantelhaenTest` de rStats.js, ainsi que de l’estimateur d’effet commun de Mantel–Haenszel, de sa variance et du test d’hétérogénéité de Tarone dans `rmaMh`.",
     "ko": "이 논문은 후향적 연구의 층화된 2×2 표에서 공통 오즈비를 추정하는 Mantel–Haenszel 방법의 원 논문이다. 층별 교란요인을 보정한 공통효과 추정량과 검정을 제시한다. rStats.js의 `mantelhaenTest`에서 2×2×K 통계량을 계산하고 `rmaMh`에서 Mantel–Haenszel 공통효과 추정량, 분산 및 Tarone 이질성 검정을 수행하는 방법론적 출처이다.",
     "pt-BR": "Este é o artigo original que introduz o método de Mantel–Haenszel para estimar uma odds ratio comum a partir de tabelas 2×2 estratificadas em estudos retrospectivos. Desenvolve um estimador de efeito comum e um teste ajustados para fatores de confusão específicos de cada estrato. É a fonte metodológica da estatística 2×2×K em `mantelhaenTest` do rStats.js e do estimador de efeito comum de Mantel–Haenszel, sua variância e o teste de heterogeneidade de Tarone em `rmaMh`.",
-    "zh-Hans": "本文是 Mantel–Haenszel 方法的原始论文，用于从回顾性研究的分层 2×2 列联表中估计共同优势比。论文提出了针对各层特异性混杂因素进行调整的共同效应估计量和检验。它是 rStats.js `mantelhaenTest` 中 2×2×K 统计量，以及 `rmaMh` 中 Mantel–Haenszel 共同效应估计、方差和 Tarone 异质性检验的方法学来源。"
+    "zh-Hans": "本文是 Mantel–Haenszel 方法的原始论文，用于从回顾性研究的分层 2×2 列联表中估计共同比值比。论文提出了针对各层特异性混杂因素进行调整的共同效应估计量和检验。它是 rStats.js `mantelhaenTest` 中 2×2×K 统计量，以及 `rmaMh` 中 Mantel–Haenszel 共同效应估计、方差和 Tarone 异质性检验的方法学来源。"
    }
   },
   "mardia_kent_bibby1979_book": {
@@ -11972,7 +11972,7 @@
     "fr": "Cet article formule des modèles de régression à lien cumulatif pour les réponses ordinales, notamment les modèles à odds proportionnels et de type risques proportionnels. Il exploite l’information ordinale au moyen de fonctions de lien appliquées aux probabilités cumulées, sans attribuer de scores numériques aux catégories. Il constitue la source théorique des modèles à odds proportionnels à effets fixes dans `clm` et `polr` de rStats.js ; les approximations d’intégration des effets aléatoires reposent sur des références distinctes, telles que Pinheiro et Bates.",
     "ko": "이 논문은 순서형 응답에 대한 누적 링크 회귀모형, 특히 비례오즈 및 비례위험형 모형을 정식화한다. 범주에 수치 점수를 부여하지 않고 누적확률의 링크함수를 통해 순서 정보를 활용한다. rStats.js의 `clm` 및 `polr`에서 고정효과 비례오즈 모형의 이론적 출처이며, 랜덤효과 적분 근사는 Pinheiro–Bates 등 별도 문헌에 근거한다.",
     "pt-BR": "Este trabalho formula modelos de regressão de ligação cumulativa para respostas ordinais, especialmente modelos de odds proporcionais e do tipo riscos proporcionais. Utiliza a informação ordinal por meio de funções de ligação para probabilidades acumuladas, sem atribuir escores numéricos às categorias. É a fonte teórica dos modelos de odds proporcionais de efeitos fixos em `clm` e `polr` do rStats.js; as aproximações de integração para efeitos aleatórios baseiam-se em fontes distintas, como Pinheiro e Bates.",
-    "zh-Hans": "本文建立了适用于有序响应的累积链接回归模型，特别是比例优势模型和比例风险型模型。该方法通过累积概率的链接函数利用类别顺序信息，而不为类别指定数值分数。它是 rStats.js `clm` 和 `polr` 中固定效应比例优势模型的理论来源；随机效应的积分近似则依据 Pinheiro 和 Bates 等其他文献。"
+    "zh-Hans": "本文建立了适用于有序响应的累积连接回归模型，特别是比例优势模型和比例风险型模型。该方法通过累积概率的连接函数利用类别顺序信息，而不为类别指定数值分数。它是 rStats.js `clm` 和 `polr` 中固定效应比例优势模型的理论来源；随机效应的积分近似则依据 Pinheiro 和 Bates 等其他文献。"
    }
   },
   "mccullagh1989_book": {
@@ -11994,7 +11994,7 @@
     "fr": "La deuxième édition est un ouvrage complet sur les modèles linéaires généralisés (GLM). Elle traite de l’estimation par vraisemblance, des moindres carrés itérativement pondérés, de la déviance, des résidus, du diagnostic d’influence et de la comparaison des modèles. Les familles binomiale, de Poisson, gamma et autres sont présentées dans un cadre unifié de fonctions de lien. Elle constitue l’une des principales références théoriques de `glm` et des fonctions de diagnostic et d’inférence GLM de rStats.js.",
     "ko": "제2판은 일반화선형모형(GLM)의 포괄적인 교재이다. 우도 추정, 반복가중최소제곱법, 편차, 잔차, 영향 진단 및 모형 비교를 다룬다. 이항, Poisson, 감마 등의 분포족을 통일된 링크함수 프레임워크로 설명한다. rStats.js의 `glm`과 GLM 진단 및 추론 함수의 주요 이론적 출처이다.",
     "pt-BR": "A segunda edição é uma obra abrangente sobre modelos lineares generalizados (GLMs). Aborda estimação por verossimilhança, mínimos quadrados iterativamente ponderados, deviance, resíduos, diagnóstico de influência e comparação de modelos. Trata as famílias binomial, Poisson, gama e outras em uma estrutura unificada de funções de ligação. É uma das principais fontes teóricas de `glm` e das funções de diagnóstico e inferência de GLM do rStats.js.",
-    "zh-Hans": "第二版是广义线性模型（GLM）方面的综合教材，涵盖似然估计、迭代加权最小二乘、偏差、残差、影响诊断和模型比较。它在统一的链接函数框架下处理二项、Poisson、Gamma 等分布族，是 rStats.js `glm` 及 GLM 诊断与推断函数的主要理论来源之一。"
+    "zh-Hans": "第二版是广义线性模型（GLM）方面的综合教材，涵盖似然估计、迭代加权最小二乘、偏差、残差、影响诊断和模型比较。它在统一的连接函数框架下处理二项、Poisson、Gamma 等分布族，是 rStats.js `glm` 及 GLM 诊断与推断函数的主要理论来源之一。"
    }
   },
   "mcdonald1999_book": {
@@ -13476,7 +13476,7 @@
     "fr": "Cet article compare le test de régression d'Egger à un test de régression fondé sur la taille de l'échantillon (une modification de la méthode de Macaskill) pour détecter le biais de publication lorsque l'effet synthétique d'une méta-analyse binaire est le logarithme du rapport des cotes. Le test alternatif régresse le logarithme du rapport des cotes sur l'inverse de la taille totale de l'échantillon, avec des pondérations fondées sur les effectifs binomiaux de chaque étude. Il présente des taux d'erreur de type I plus appropriés que le test d'Egger et une puissance comparable lorsque l'hétérogénéité inter-études est faible.",
     "ko": "이 논문은 이분형 결과 메타분석의 요약 효과크기가 로그 오즈비일 때 출판편향을 탐지하기 위해 Egger 회귀검정과 표본크기 기반 회귀검정(Macaskill 방법의 수정형)을 비교한다. 대안 검정은 로그 오즈비를 전체 표본크기의 역수에 회귀시키며 각 연구의 이항자료에 기초한 가중치를 사용한다. Egger 검정보다 적절한 제1종 오류율을 보이고, 연구 간 이질성이 낮을 때 검정력은 비슷하다고 보고한다.",
     "pt-BR": "O artigo compara o teste de regressão de Egger com um teste de regressão baseado no tamanho amostral (uma modificação do método de Macaskill) para detectar viés de publicação quando o efeito resumo de uma metanálise de desfechos binários é o logaritmo da razão de chances. A alternativa regride o logaritmo da razão de chances sobre o inverso do tamanho amostral total, usando pesos baseados nas contagens binomiais de cada estudo. Relata taxas de erro tipo I mais adequadas que as do teste de Egger e poder semelhante quando a heterogeneidade entre estudos é baixa.",
-    "zh-Hans": "该论文比较了Egger回归检验与基于样本量的回归检验（Macaskill方法的修订版），用于在二分类结局Meta分析以对数优势比作为汇总效应量时检测发表偏倚。替代检验将对数优势比回归到总样本量的倒数上，并使用基于各研究二项计数的权重。研究报告称，与Egger检验相比，该方法的第一类错误率更适当；在研究间异质性较低时，检验效能相近。"
+    "zh-Hans": "该论文比较了Egger回归检验与基于样本量的回归检验（Macaskill方法的修订版），用于在二分类结局Meta分析以对数比值比作为汇总效应量时检测发表偏倚。替代检验将对数比值比回归到总样本量的倒数上，并使用基于各研究二项计数的权重。研究报告称，与Egger检验相比，该方法的第一类错误率更适当；在研究间异质性较低时，检验效能相近。"
    }
   },
   "peto_peto1972": {
@@ -13627,7 +13627,7 @@
     "fr": "Cet article compare des approximations numériques pour évaluer la vraisemblance marginal dans les modèles mixtes non linéaires. Il examine l'approximation de Laplace, la quadrature adaptative de Gauss-Hermite, l'échantillonnage par importance et une approximation alternée, en comparant leur précision et leur coût de calcul. Il fournit le contexte méthodologique numérique des approximations d'intégration de `clmm` et `glmer` dans rStats.js, mais n'est pas la source de la formulation des modèles mixtes à lien cumulatif ou linéaires généralisés, ni de la sémantique de l'option nAGQ.",
     "ko": "이 논문은 비선형 혼합효과 모형의 주변우도를 평가하기 위한 수치 근사법을 비교한다. Laplace 근사, 적응형 Gauss–Hermite 구적법, 중요도 표본추출 및 교대 근사를 검토하고 정확도와 계산 비용을 비교한다. rStats.js의 `clmm`과 `glmer`에서 사용하는 적분 근사법의 수치적 방법론 배경을 제공하지만, 누적연결 또는 일반화선형 혼합모형의 모형 정의나 nAGQ 옵션의 의미를 정한 출처는 아니다.",
     "pt-BR": "O artigo compara aproximações numéricas para avaliar a verossimilhança marginal em modelos mistos não lineares. Examina a aproximação de Laplace, a quadratura adaptativa de Gauss–Hermite, a amostragem por importância e uma aproximação alternada, comparando precisão e custo computacional. Fornece o contexto numérico para as aproximações de integração em `clmm` e `glmer` do rStats.js, mas não é a fonte da formulação de modelos mistos de ligação cumulativa ou lineares generalizados, nem do significado da opção nAGQ.",
-    "zh-Hans": "该论文比较非线性混合效应模型边际似然的数值近似方法，包括Laplace近似、自适应Gauss–Hermite求积、重要性抽样和交替近似，并比较其精度与计算成本。它为rStats.js中`clmm`和`glmer`的积分近似提供数值方法学背景，但并非累积链接或广义线性混合模型定义、也非nAGQ选项含义的出处。"
+    "zh-Hans": "该论文比较非线性混合效应模型边际似然的数值近似方法，包括Laplace近似、自适应Gauss–Hermite求积、重要性抽样和交替近似，并比较其精度与计算成本。它为rStats.js中`clmm`和`glmer`的积分近似提供数值方法学背景，但并非累积连接或广义线性混合模型定义、也非nAGQ选项含义的出处。"
    }
   },
   "polak_ribiere1969": {
@@ -13785,7 +13785,7 @@
     "fr": "Cet article étudie la régression pour des données binaires corrélées lorsque chaque observation binaire peut avoir ses propres covariables. Il soutient que les modèles conditionnant certaines ou toutes les réponses d'un bloc peuvent décrire certaines dépendances, mais ne conviennent généralement pas à l'estimation des probabilités de réponse marginales ou des corrélations par paires ; il préconise les équations d'estimation généralisées (GEE) pour ces quantités marginales. Il constitue la source méthodologique de l'approche GEE de type Prentice pour les réponses binaires corrélées dans rStats.js.",
     "ko": "이 논문은 각 이진 관측값이 고유한 공변량을 가질 수 있는 상관 이진자료의 회귀를 다룬다. 블록 내 일부 또는 모든 반응에 조건을 부여하는 모형은 특정 종속성을 설명하는 데 유용하지만 주변 반응확률이나 쌍별 상관을 추정하는 데는 일반적으로 적절하지 않을 수 있다고 논하고, 이러한 주변량의 추론에 일반화추정방정식(GEE)을 권장한다. rStats.js의 상관 이진반응 Prentice형 GEE 접근법의 방법론적 출처이다.",
     "pt-BR": "O artigo estuda a regressão para dados binários correlacionados quando cada observação binária pode ter covariáveis próprias. Argumenta que modelos que condicionam algumas ou todas as respostas de um bloco podem descrever certas dependências, mas em geral não são adequados para estimar probabilidades marginais de resposta ou correlações par a par; recomenda equações de estimação generalizadas (GEE) para essas quantidades marginais. É a fonte metodológica da abordagem GEE do tipo Prentice para respostas binárias correlacionadas no rStats.js.",
-    "zh-Hans": "该论文研究每个二元观测均可具有自身协变量时的相关二元数据回归。作者指出，对一个区块内部分或全部响应进行条件化的模型可用于描述某些依赖结构，但通常不适合估计边际响应概率或成对相关性，因此建议使用广义估计方程（GEE）推断这些边际量。它是rStats.js中相关二元响应Prentice型GEE方法的出处。"
+    "zh-Hans": "该论文研究每个二分类观测均可具有自身协变量时的相关二分类数据回归。作者指出，对一个区块内部分或全部响应进行条件化的模型可用于描述某些依赖结构，但通常不适合估计边际响应概率或成对相关性，因此建议使用广义估计方程（GEE）推断这些边际量。它是rStats.js中相关二分类响应Prentice型GEE方法的出处。"
    }
   },
   "przyborowski_wilenski1940": {
@@ -14352,7 +14352,7 @@
     "fr": "Cet article propose un estimateur de variance du rapport des cotes commun de Mantel-Haenszel dans des tableaux 2×2 stratifiés. Il établit un estimateur facile à calculer, cohérent à la fois dans les modèles limites de données clairsemées et lorsque le nombre de strates est faible mais que chacune est grande, puis le compare par simulation aux estimateurs antérieurs. Il constitue la source directe de la variance de Robins-Breslow-Greenland utilisée avec le rapport des cotes commun de Mantel-Haenszel et en méta-analyse dans rStats.js.",
     "ko": "이 논문은 층화된 2×2 표에서 Mantel–Haenszel 공통 오즈비의 분산추정량을 제안한다. 희소자료 극한과 층 수는 적지만 각 층의 표본이 큰 극한 모두에서 일치하는 계산이 쉬운 추정량을 유도하고, 시뮬레이션으로 기존 추정량과 비교한다. rStats.js의 Mantel–Haenszel 공통 오즈비 및 메타분석에 사용하는 Robins–Breslow–Greenland 분산의 직접적인 출처이다.",
     "pt-BR": "O artigo propõe um estimador da variância da razão de chances comum de Mantel–Haenszel em tabelas 2 × 2 estratificadas. Deriva um estimador de fácil cálculo que é consistente tanto em modelos-limite de dados esparsos quanto quando há poucos estratos, mas cada um é grande, e o compara por simulação com estimadores anteriores. É a fonte direta da variância de Robins–Breslow–Greenland usada com a razão de chances comum de Mantel–Haenszel e em metanálise no rStats.js.",
-    "zh-Hans": "该论文提出分层2×2列联表中Mantel–Haenszel共同优势比的方差估计量。作者推导了一种易于计算的估计量，它在稀疏数据极限以及层数较少但每层样本量较大的极限下均具有一致性，并通过模拟与既有估计量进行比较。它是rStats.js中Mantel–Haenszel共同优势比及Meta分析所用Robins–Breslow–Greenland方差估计的直接出处。"
+    "zh-Hans": "该论文提出分层2×2列联表中Mantel–Haenszel共同比值比的方差估计量。作者推导了一种易于计算的估计量，它在稀疏数据极限以及层数较少但每层样本量较大的极限下均具有一致性，并通过模拟与既有估计量进行比较。它是rStats.js中Mantel–Haenszel共同比值比及Meta分析所用Robins–Breslow–Greenland方差估计的直接出处。"
    }
   },
   "rosenbaum_rubin1983": {
@@ -14801,7 +14801,7 @@
     "fr": "Cette courte note étudie la variance de la différence de risques de Mantel-Haenszel dans des tableaux 2×2 stratifiés et corrige des problèmes de l'estimateur de Greenland-Robins (1985). Elle traite d'estimations adaptées aux données clairsemées comme aux grandes strates. Elle constitue une source directe de l'estimateur utilisé avec les différences de risques de Mantel-Haenszel dans rStats.js, distinct des formules pour rapports de cotes ou risques relatifs.",
     "ko": "이 짧은 논문은 층화된 2×2 표에서 Mantel–Haenszel 위험차의 분산추정을 검토하고 Greenland–Robins(1985) 추정량의 문제를 수정한다. 희소자료와 큰 층 표본 모두에 적절한 분산추정을 다룬다. rStats.js의 Mantel–Haenszel 위험차 메타분석에 쓰이는 분산추정의 직접적인 출처이며 오즈비·상대위험도 분산식과 구별해야 한다.",
     "pt-BR": "Este breve artigo examina a variância da diferença de riscos de Mantel–Haenszel em tabelas 2 × 2 estratificadas e corrige problemas do estimador de Greenland–Robins (1985). Trata de estimativas adequadas tanto para dados esparsos quanto para estratos grandes. É fonte direta do estimador usado com diferenças de risco de Mantel–Haenszel na metanálise do rStats.js, distinta das fórmulas para razões de chances ou riscos relativos.",
-    "zh-Hans": "这篇短文研究分层2×2表中Mantel–Haenszel风险差的方差估计，并修正Greenland–Robins（1985）估计量存在的问题。文章讨论适用于稀疏数据和大样本层的方差估计。它是rStats.js中Mantel–Haenszel风险差Meta分析方差估计的直接出处，应与优势比或相对危险度的方差公式区分。"
+    "zh-Hans": "这篇短文研究分层2×2表中Mantel–Haenszel风险差的方差估计，并修正Greenland–Robins（1985）估计量存在的问题。文章讨论适用于稀疏数据以及层内样本量较大情形的方差估计。它是rStats.js中Mantel–Haenszel风险差Meta分析方差估计的直接出处，应与比值比或相对危险度的方差公式区分。"
    }
   },
   "satterthwaite1946": {
@@ -14901,7 +14901,7 @@
     "fr": "Cet article traite du calcul de la taille d'échantillon pour des études cliniques sur les facteurs pronostiques dans un modèle de Cox. Il considère deux facteurs pronostiques binaires et leur interaction, et calcule la puissance et le nombre d'événements requis en tenant compte de leur prévalence et corrélation, du taux d'événements et du suivi. Il fonde `powerEpiInt` et `ssizeEpiInt` dans rStats.js et se distingue de la formule de Schoenfeld pour un effet thérapeutique unique.",
     "ko": "이 논문은 Cox 비례위험 모형에서 예후인자를 평가하는 임상연구의 표본크기 설계를 다룬다. 두 이진 예후인자와 상호작용을 고려하고 인자의 유병률·상관, 사건률 및 추적기간을 반영한 검정력과 필요 사건 수를 계산한다. rStats.js의 `powerEpiInt`와 `ssizeEpiInt`의 상호작용 검출 근거이며 단일 치료효과에 대한 Schoenfeld 공식과 구별된다.",
     "pt-BR": "O artigo trata do planejamento amostral de estudos clínicos sobre fatores prognósticos em um modelo de Cox. Considera dois fatores prognósticos binários e sua interação, calculando poder e eventos necessários em função da prevalência e correlação dos fatores, taxas de eventos e acompanhamento. Fundamenta `powerEpiInt` e `ssizeEpiInt` do rStats.js e distingue-se da fórmula de Schoenfeld para um único efeito de tratamento.",
-    "zh-Hans": "该论文研究Cox比例风险模型中预后因素临床研究的样本量设计。它考虑两个二元预后因素及其交互作用，并根据因素流行率与相关性、事件率和随访时间计算检验效能及所需事件数。它为rStats.js的`powerEpiInt`和`ssizeEpiInt`中的交互作用检验提供依据，应与Schoenfeld针对单一治疗效应的公式区分。"
+    "zh-Hans": "该论文研究Cox比例风险模型中预后因素临床研究的样本量设计。它考虑两个二分类预后因素及其交互作用，并根据因素流行率与相关性、事件率和随访时间计算检验效能及所需事件数。它为rStats.js的`powerEpiInt`和`ssizeEpiInt`中的交互作用检验提供依据，应与Schoenfeld针对单一治疗效应的公式区分。"
    }
   },
   "schnabel_koonatz_weiss1985": {
@@ -15558,7 +15558,7 @@
     "fr": "Cet article présente des intervalles de confiance à l'échelle logarithmique pour les rapports de vraisemblance positifs et négatifs des tests diagnostiques, ainsi qu'une méthode de calcul de taille d'échantillon fondée sur la précision souhaitée de ces intervalles. Il couvre les résultats binaires, à plusieurs catégories et les échelles ordinales. Il constitue la source méthodologique directe des intervalles logarithmiques de LR+ et LR− et des calculs de taille d'échantillon de `diagnosticTests` dans rStats.js.",
     "ko": "이 논문은 진단검사의 양성·음성 우도비에 대한 로그척도 신뢰구간과 원하는 신뢰구간 정밀도로부터 표본크기를 구하는 방법을 제시한다. 이진 결과뿐 아니라 다범주 및 순서형 검사결과도 다룬다. rStats.js `diagnosticTests`의 LR+·LR− 로그 신뢰구간과 표본크기 계산의 직접적인 방법론적 출처이다.",
     "pt-BR": "O artigo apresenta intervalos de confiança em escala logarítmica para razões de verossimilhança positivas e negativas de testes diagnósticos e um procedimento de tamanho amostral baseado na precisão desejada desses intervalos. Abrange resultados binários, multicategóricos e escalas ordinais. É a fonte metodológica direta dos intervalos logarítmicos de LR+ e LR− e dos cálculos de tamanho amostral em `diagnosticTests` do rStats.js.",
-    "zh-Hans": "该论文提出诊断试验阳性和阴性似然比的对数尺度置信区间，以及根据目标区间精度计算所需样本量的方法。研究范围包括二元结果、多分类结果和有序尺度结果。它是rStats.js中`diagnosticTests`计算LR+、LR−对数置信区间和样本量的直接方法学出处。"
+    "zh-Hans": "该论文提出诊断试验阳性和阴性似然比的对数尺度置信区间，以及根据目标区间精度计算所需样本量的方法。研究范围包括二分类结果、多分类结果和有序尺度结果。它是rStats.js中`diagnosticTests`计算LR+、LR−对数置信区间和样本量的直接方法学出处。"
    }
   },
   "simon1985": {
@@ -15956,7 +15956,7 @@
     "fr": "Cet article passe en revue et compare les modèles linéaires généralisés mixtes à effets aléatoires (GLMM) pour la méta-analyse de critères binaires et de comptage. Il couvre les modèles binomial-logit-normal et Poisson-lognormal, permettant de modéliser l'hétérogénéité interétudes sans correction de continuité dans les situations clairsemées ou sans événement. Il fournit le fondement méthodologique des modèles binomial et Poisson de `metapropGlmm` et `rmaGlmm` dans rStats.js.",
     "ko": "이 논문은 이진 및 계수형 결과 메타분석을 위한 랜덤효과 일반화선형혼합모형(GLMM)을 검토하고 비교한다. 이항-로짓-정규 모형과 Poisson-로그정규 모형을 다루며 희소자료나 0건 사건 상황에서 연속성 보정 없이 연구 간 이질성을 모형화할 수 있다. rStats.js `metapropGlmm`와 `rmaGlmm`의 이항·Poisson 모형에 대한 방법론적 근거이다.",
     "pt-BR": "O artigo revisa e compara modelos lineares generalizados mistos de efeitos aleatórios (GLMM) para metanálise de desfechos binários e de contagem. Abrange modelos binomial-logit-normal e Poisson-lognormal, permitindo modelar a heterogeneidade entre estudos sem correções de continuidade em situações esparsas ou com zero eventos. Fornece a base metodológica dos modelos binomial e Poisson de `metapropGlmm` e `rmaGlmm` do rStats.js.",
-    "zh-Hans": "该论文综述并比较用于二元和计数结局Meta分析的随机效应广义线性混合模型（GLMM），涵盖二项-logit-正态模型和Poisson-对数正态模型，可在稀疏数据或零事件情形下不依赖连续性校正而建模研究间异质性。它为rStats.js的`metapropGlmm`和`rmaGlmm`中的二项与Poisson模型提供方法学依据。"
+    "zh-Hans": "该论文综述并比较用于二分类和计数结局Meta分析的随机效应广义线性混合模型（GLMM），涵盖二项-logit-正态模型和Poisson-对数正态模型，可在稀疏数据或零事件情形下不依赖连续性校正而建模研究间异质性。它为rStats.js的`metapropGlmm`和`rmaGlmm`中的二项与Poisson模型提供方法学依据。"
    }
   },
   "strike1991_book": {
@@ -16006,7 +16006,7 @@
     "fr": "Cet article propose un test d'homogénéité marginal pour des données appariées à k catégories, vérifiant l'égalité des fréquences marginales des lignes et des colonnes. Il constitue la contribution de Stuart à l'extension du test de McNemar des résultats binaires aux k catégories (test de Stuart-Maxwell) et porte sur une hypothèse différente du test de symétrie de Bowker. Il est une source méthodologique directe de `stuartMaxwellTest` dans rStats.js.",
     "ko": "이 논문은 k개 범주의 대응자료에서 행 주변빈도와 열 주변빈도가 같은지를 검정하는 주변동질성 검정을 제안한다. 이진 결과의 McNemar 검정을 k범주로 확장한 Stuart–Maxwell 검정에서 Stuart의 원전이며, Bowker 대칭성 검정과는 다른 가설을 다룬다. rStats.js `stuartMaxwellTest`의 직접적인 방법론적 출처이다.",
     "pt-BR": "O artigo propõe um teste de homogeneidade marginal para dados pareados com k categorias, verificando se as frequências marginais das linhas e colunas são iguais. É a contribuição de Stuart para a extensão do teste de McNemar de resultados binários para k categorias (teste de Stuart–Maxwell) e testa hipótese diferente da simetria de Bowker. É uma fonte metodológica direta de `stuartMaxwellTest` do rStats.js.",
-    "zh-Hans": "该论文提出适用于k类别配对数据的边际同质性检验，用于检验行边际频数与列边际频数是否相等。它是将二元McNemar检验扩展到k类别的Stuart–Maxwell检验中Stuart部分的原始文献，所检验的假设不同于Bowker对称性检验。它是rStats.js中`stuartMaxwellTest`的直接方法学出处。"
+    "zh-Hans": "该论文提出适用于k类别配对数据的边际同质性检验，用于检验行边际频数与列边际频数是否相等。它是将二分类McNemar检验扩展到k类别的Stuart–Maxwell检验中Stuart部分的原始文献，所检验的假设不同于Bowker对称性检验。它是rStats.js中`stuartMaxwellTest`的直接方法学出处。"
    }
   },
   "student1908": {
@@ -16173,7 +16173,7 @@
     "fr": "Cette étude de simulation compare des corrections de continuité, notamment une correction fixe de 0,5 et des corrections fondées sur la taille des bras, dans la méta-analyse de rapports de cotes avec données binaires clairsemées. Elle montre comment le choix de la correction influe sur les estimations et les conclusions lorsque l'un ou les deux bras ne présentent aucun événement, et motive les analyses de sensibilité. `metabin` de rStats.js utilise une valeur fixe `incr` et n'implémente pas la correction de continuité par bras de traitement (TACC) ; l'article fournit des éléments comparatifs sur le périmètre et les limites, non la source de l'algorithme implémenté.",
     "ko": "이 모의실험 연구는 희소 이진자료의 오즈비 메타분석에서 고정 0.5 보정과 군 크기 기반 보정 등 여러 연속성 보정을 비교한다. 한쪽 또는 양쪽 군에 사건이 없을 때 보정 선택이 추정치와 결론에 미치는 영향을 보여주며 민감도 분석의 필요성을 제시한다. rStats.js `metabin`은 고정 `incr` 값만 사용하고 treatment-arm continuity correction(TACC)은 구현하지 않으므로, 이 논문은 구현 알고리즘의 원전이 아니라 구현 범위와 한계에 대한 비교 근거이다.",
     "pt-BR": "Este estudo de simulação compara correções de continuidade, incluindo uma correção fixa de 0,5 e correções baseadas no tamanho dos braços, em metanálises de razões de chances com dados binários esparsos. Mostra como a escolha da correção afeta estimativas e conclusões quando um ou ambos os braços têm zero eventos e motiva análises de sensibilidade. `metabin` do rStats.js usa um valor fixo `incr` e não implementa correção de continuidade por braço de tratamento (TACC); o artigo fornece evidência comparativa sobre escopo e limitações, não a fonte do algoritmo implementado.",
-    "zh-Hans": "该模拟研究比较稀疏二元数据优势比Meta分析中的连续性校正方法，包括固定0.5校正和依据组样本量的校正。文章说明当一组或两组均无事件时，校正选择如何影响估计和结论，并强调敏感性分析。rStats.js的`metabin`仅使用固定`incr`值，并未实现治疗组特异连续性校正（TACC）；因此该文是实现范围和局限性的比较依据，而非当前算法的原始出处。"
+    "zh-Hans": "该模拟研究比较稀疏二分类数据比值比Meta分析中的连续性校正方法，包括固定0.5校正和依据组样本量的校正。文章说明当一组或两组均无事件时，校正选择如何影响估计和结论，并强调敏感性分析。rStats.js的`metabin`仅使用固定`incr`值，并未实现治疗组特异连续性校正（TACC）；因此该文是实现范围和局限性的比较依据，而非当前算法的原始出处。"
    }
   },
   "syntetos_boylan2005": {
@@ -16246,7 +16246,7 @@
     "fr": "Cet article modifie un test d'hétérogénéité fondé sur les scores efficaces pour un paramètre commun estimé à partir de plusieurs jeux de données indépendants et établit un test d'un rapport des cotes commun de Mantel-Haenszel dans des tableaux 2×2 stratifiés. Il ajuste la statistique de score en remplaçant l'estimateur du maximum de vraisemblance global par un estimateur cohérent mais inefficace. Il constitue la source méthodologique directe de `taroneTest` et de l'évaluation de l'hétérogénéité de Mantel-Haenszel dans rStats.js.",
     "ko": "이 논문은 여러 독립 자료집합에서 추정하는 공통 모수에 대한 효율점수 기반 이질성 검정을 수정하고 층화된 2×2 표의 Mantel–Haenszel 공통 오즈비 검정을 유도한다. 전체 최대우도추정량 대신 일치하지만 비효율적인 추정량을 사용해 점수통계량을 조정한다. rStats.js `taroneTest`와 Mantel–Haenszel 이질성 평가의 직접적인 방법론적 출처이다.",
     "pt-BR": "O artigo modifica um teste de heterogeneidade baseado em escores eficientes para um parâmetro comum estimado em vários conjuntos de dados independentes e deriva um teste para uma razão de chances comum de Mantel–Haenszel em tabelas 2 × 2 estratificadas. Ajusta a estatística de escore substituindo o estimador de máxima verossimilhança global por um estimador consistente, porém ineficiente. É a fonte metodológica direta de `taroneTest` e da avaliação de heterogeneidade de Mantel–Haenszel no rStats.js.",
-    "zh-Hans": "该论文修正了基于有效得分的异质性检验，用于从多个独立数据集中估计共同参数，并推导分层2×2表中Mantel–Haenszel共同优势比的检验。它以一致但低效的估计量替代总体最大似然估计量，从而调整得分统计量。它是rStats.js中`taroneTest`和Mantel–Haenszel异质性评估的直接方法学出处。"
+    "zh-Hans": "该论文修正了基于有效得分的异质性检验，用于从多个独立数据集中估计共同参数，并推导分层2×2表中Mantel–Haenszel共同比值比的检验。它以一致但低效的估计量替代总体最大似然估计量，从而调整得分统计量。它是rStats.js中`taroneTest`和Mantel–Haenszel异质性评估的直接方法学出处。"
    }
   },
   "temme1975_bessel": {
@@ -18064,7 +18064,7 @@
     "fr": "Cette communication présentée au SAS Global Forum 2012 décrit la mise en œuvre de différences standardisées pour des variables continues, binaires et catégorielles à plusieurs modalités. L'article attribue à un travail non publié de Dalton (2008) la mesure fondée sur la distance de Mahalanobis pour les variables catégorielles à plusieurs modalités. Dans la matrice de covariance imprimée, les éléments hors diagonale portent des signes positifs, contrairement aux covariances négatives habituelles entre catégories distinctes d'une loi multinomiale. L'équation ne doit donc pas être reprise sans vérification critique. rStats.js utilise une matrice de covariance multinomiale définie indépendamment.",
     "ko": "이 SAS Global Forum 2012 학회 논문은 연속형, 이진형 및 다수준 범주형 변수에 대한 표준화 차이의 구현 방법을 설명한다. 다수준 범주형 변수에 대한 마할라노비스 거리 기반 지표는 본문에서 Dalton(2008)의 미출판 연구에 귀속된다. 논문에 인쇄된 공분산 행렬은 비대각 원소에 양의 부호를 사용하지만, 다항분포에서 서로 다른 범주 지시변수 사이의 공분산은 통상 음수이므로 이는 일반적인 공분산 구조와 일치하지 않는다. 따라서 해당 식을 비판적 검토 없이 그대로 옮겨서는 안 된다. rStats.js는 독립적으로 정의한 다항 공분산 행렬을 사용한다.",
     "pt-BR": "Este trabalho apresentado no SAS Global Forum 2012 descreve a implementação de diferenças padronizadas para variáveis contínuas, binárias e categóricas com múltiplos níveis. O artigo atribui a um trabalho não publicado de Dalton (2008) a medida baseada na distância de Mahalanobis para variáveis categóricas multiníveis. A matriz de covariância impressa no artigo apresenta sinais positivos nos elementos fora da diagonal, o que é incompatível com as covariâncias negativas usuais entre categorias distintas de uma distribuição multinomial. Portanto, a equação não deve ser reproduzida sem análise crítica. O rStats.js utiliza uma matriz de covariância multinomial definida independentemente.",
-    "zh-Hans": "这篇发表于 SAS Global Forum 2012 的会议论文介绍了连续变量、二元变量和多水平分类变量的标准化差异实现方法。文中将多水平分类变量的马氏距离型指标归因于 Dalton（2008）的一项未发表研究。论文所列协方差矩阵的非对角元素采用正号，这与多项分布中不同类别之间通常为负的协方差不一致，因此不应未经审查便照搬该公式。rStats.js 使用独立定义的多项分布协方差矩阵。"
+    "zh-Hans": "这篇发表于 SAS Global Forum 2012 的会议论文介绍了连续变量、二分类变量和多水平分类变量的标准化差异实现方法。文中将多水平分类变量的马氏距离型指标归因于 Dalton（2008）的一项未发表研究。论文所列协方差矩阵的非对角元素采用正号，这与多项分布中不同类别之间通常为负的协方差不一致，因此不应未经审查便照搬该公式。rStats.js 使用独立定义的多项分布协方差矩阵。"
    }
   },
   "yar_chatfield1990": {
@@ -18421,7 +18421,7 @@
     "fr": "Cet article étudie la régression de Poisson modifiée, qui associe un modèle de Poisson à lien logarithmique à une estimation robuste de la variance afin d'estimer les risques relatifs pour des critères de jugement binaires. Cette méthode constitue une solution pratique lorsque les modèles log-binomiaux rencontrent des difficultés de convergence. La validité de l'estimation dépend du plan d'étude et des conditions du modèle ; elle ne garantit pas des estimations correctes dans toutes les situations.",
     "ko": "이 논문은 이진 결과의 상대위험도를 추정하기 위해 로그 링크 포아송 모형과 강건한 분산 추정을 결합하는 수정 포아송 회귀를 검토한다. 로그-이항 모형에서 수렴 문제가 발생할 때 실용적인 대안으로 사용된다. 추정의 타당성은 연구 설계와 모형 조건에 따라 달라지며, 모든 상황에서 올바른 추정치를 보장하지는 않는다.",
     "pt-BR": "Este artigo examina a regressão de Poisson modificada, que combina um modelo de Poisson com ligação logarítmica e estimação robusta da variância para estimar riscos relativos em desfechos binários. É utilizada como alternativa prática quando os modelos log-binomiais apresentam dificuldades de convergência. A validade da estimação depende do desenho do estudo e das condições do modelo; o método não garante estimativas corretas em todas as situações.",
-    "zh-Hans": "本文研究修正泊松回归：将采用对数链接函数的泊松模型与稳健方差估计相结合，以估计二元结局的相对危险度。当对数二项模型出现收敛困难时，该方法可作为一种实用替代方案。估计的有效性取决于研究设计和模型条件，并不能保证在所有情形下都得到正确的估计值。"
+    "zh-Hans": "本文研究修正泊松回归：将采用对数连接函数的泊松模型与稳健方差估计相结合，以估计二分类结局的相对危险度。当对数二项模型出现收敛困难时，该方法可作为一种实用替代方案。估计的有效性取决于研究设计和模型条件，并不能保证在所有情形下都得到正确的估计值。"
    }
   },
   "zou2013": {

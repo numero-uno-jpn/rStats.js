@@ -1,7 +1,7 @@
 {"locale":"zh-Hans","area":"causal","messages":{
 "balTab:covariates:help":{"text":"要评估的命名数值型或分类协变量列。","en":"b4f8bfc2dc6c","source":"machine"},
 "balTab:covariates:label":{"text":"协变量","en":"397207c8b3c4","source":"machine"},
-"balTab:options.binary:help":{"text":"二元协变量：`\"raw\"` 为比例差（默认，与 cobalt 一致），或 `\"std\"` 为标准化差值。","en":"176d1249a3ee","source":"machine"},
+"balTab:options.binary:help":{"text":"二分类协变量：`\"raw\"` 为比例差（默认，与 cobalt 一致），或 `\"std\"` 为标准化差值。","en":"176d1249a3ee","source":"machine"},
 "balTab:options.binary:label":{"text":"二分类协变量","en":"427ac990c5d0","source":"machine"},
 "balTab:options.binary=\"raw\":help":{"text":"比例差 (cobalt 默认)","en":"b56e703856d8","source":"machine"},
 "balTab:options.binary=\"std\":help":{"text":"使用 p(1 − p) 的标准化差值","en":"c617c0db2e24","source":"machine"},
@@ -21,7 +21,7 @@
 "balTab:options.weights:label":{"text":"权重","en":"147ec1549866","source":"machine"},
 "balTab:options:help":{"text":"可选的匹配或加权结果以及平衡性展示设置。","en":"80b0339f1020","source":"machine"},
 "balTab:options:label":{"text":"选项","en":"d0db8b5e364b","source":"machine"},
-"balTab:tr:help":{"text":"二元处理指派，每个个体一个值。","en":"fab7c4623f07","source":"machine"},
+"balTab:tr:help":{"text":"二分类处理指派，每个个体一个值。","en":"fab7c4623f07","source":"machine"},
 "balTab:tr:label":{"text":"处理分配","en":"23256ef8b31c","source":"machine"},
 "coxphWeightit:options.confLevel:help":{"text":"`lower` 和 `upper` 的置信水平（默认 0.95）。","en":"377a158949dd","source":"machine"},
 "coxphWeightit:options.confLevel:label":{"text":"置信水平","en":"679326f4a3dc","source":"machine"},
@@ -51,9 +51,9 @@
 "coxphWeightit:x:label":{"text":"处理和协变量","en":"b55123ace2c9","source":"machine"},
 "glmWeightit:options.confLevel:help":{"text":"`lower` 和 `upper` 的置信水平（默认 0.95）。","en":"377a158949dd","source":"machine"},
 "glmWeightit:options.confLevel:label":{"text":"置信水平","en":"679326f4a3dc","source":"machine"},
-"glmWeightit:options.family:help":{"text":"分布族及其默认连接函数（默认 `\"gaussian\"`）：`\"gaussian\"`（恒等：均值差）、`\"binomial\"`（logit：对数优势比）或 `\"quasipoisson\"`（对数：均值比或相对危险度的对数）。","en":"b7b2061c127c","source":"machine"},
+"glmWeightit:options.family:help":{"text":"分布族及其默认连接函数（默认 `\"gaussian\"`）：`\"gaussian\"`（恒等：均值差）、`\"binomial\"`（logit：对数比值比）或 `\"quasipoisson\"`（对数：均值比或相对危险度的对数）。","en":"b7b2061c127c","source":"machine"},
 "glmWeightit:options.family:label":{"text":"分布族","en":"bd2d677b2ed4","source":"machine"},
-"glmWeightit:options.family=\"binomial\":help":{"text":"优势比，logit 连接","en":"50014a705cd8","source":"machine"},
+"glmWeightit:options.family=\"binomial\":help":{"text":"比值比，logit 连接","en":"50014a705cd8","source":"machine"},
 "glmWeightit:options.family=\"gaussian\":help":{"text":"均值差，恒等连接（默认）","en":"b3a70aac57da","source":"machine"},
 "glmWeightit:options.family=\"quasipoisson\":help":{"text":"均值比或相对危险度，对数连接","en":"8052d1c94d4c","source":"machine"},
 "glmWeightit:options.levels:help":{"text":"二项响应变量取值的顺序，`{ y: [<failure value>, <success value>] }`，与 `glm` 一致。","en":"feb3c5ef5855","source":"machine"},
@@ -285,6 +285,6 @@
 "weightit:options.stabilize:label":{"text":"稳定化权重","en":"87f9e2829629","source":"machine"},
 "weightit:options:help":{"text":"加权方法、估计目标、连接函数及稳定化设置。","en":"d24dd4d8e832","source":"machine"},
 "weightit:options:label":{"text":"选项","en":"d0db8b5e364b","source":"machine"},
-"weightit:tr:help":{"text":"二元处理指派，每个个体一个值。","en":"fab7c4623f07","source":"machine"},
+"weightit:tr:help":{"text":"二分类处理指派，每个个体一个值。","en":"fab7c4623f07","source":"machine"},
 "weightit:tr:label":{"text":"处理分配","en":"23256ef8b31c","source":"machine"}
 }}

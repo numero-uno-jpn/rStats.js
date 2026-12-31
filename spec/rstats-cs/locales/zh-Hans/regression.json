@@ -363,7 +363,7 @@
 "cvGlmnet:sig-01:options:help":{"text":"参见 `CvGlmnetOptions`；提供分布族和交叉验证设置。","en":"cf03edf140ac","source":"machine"},
 "cvGlmnet:sig-01:y:help":{"text":"数值型响应值。","en":"70b1d499541d","source":"machine"},
 "cvGlmnet:sig-02:options:help":{"text":"参见 `CvGlmnetOptions`；`family` 必须为 `\"binomial\"` 或 `\"multinomial\"`。","en":"90ad295e34b8","source":"machine"},
-"cvGlmnet:sig-02:y:help":{"text":"二元或多项响应的标签。","en":"639cd76e385b","source":"machine"},
+"cvGlmnet:sig-02:y:help":{"text":"二分类或多项响应的标签。","en":"639cd76e385b","source":"machine"},
 "cvGlmnet:x:help":{"text":"预测变量矩阵，每行一个观测。","en":"76a5728aa5e3","source":"machine"},
 "cvGlmnet:x:label":{"text":"预测变量矩阵","en":"d492850075e8","source":"machine"},
 "cvGlmnet:y:label":{"text":"响应","en":"9061383b8e22","source":"machine"},
