@@ -6122,7 +6122,7 @@
       "D1735"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R151 and R152 is ready, on hold. Second reply (2026-12-31): the cause is a missing covariate, not the strata; met in survival 3.8-12, not in 3.8-3 (their reply names R152, which is met without missing values: asked).",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready, on hold. Second reply (2026-12-31): the cause is a missing covariate, not the strata; met in survival 3.8-12, not in 3.8-3. Third reply (2026-12-31): confirmed that the missing value is the cause of R133 and not of R152; one report with R152 has both examples. Not sent: waiting for survival's answers to the earlier reports.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6653,7 +6653,7 @@
       "D1770"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R152 is ready, on hold. Second reply (2026-12-31): not minor, a report of its own (works in survival 3.8-3, stops in 3.8-13 and 3.8-15).",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready, on hold. Second reply (2026-12-31): not minor, a report of its own (works in survival 3.8-3, stops in 3.8-13 and 3.8-15). Third reply (2026-12-31): not sent: waiting for survival's answers to the earlier reports.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6682,7 +6682,7 @@
       "D1771"
     ],
     "summary": "",
-    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; one report with R133 and R151 is ready, on hold.",
+    "response": "R-bug-report 2026-12-31 (#264): a bug, minor; the report is ready, on hold. Third reply (2026-12-31): one report with R133 has both examples (a missing covariate; a factor with newdata); R151 is a report of its own. Not sent: waiting for survival's answers to the earlier reports.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
