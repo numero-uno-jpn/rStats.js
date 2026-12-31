@@ -1,0 +1,63 @@
+diff --git a/src/models/clm.ts b/src/models/clm.ts
+index 4a6c0709c..4b48a958d 100644
+--- a/src/models/clm.ts
++++ b/src/models/clm.ts
+@@ -1818,6 +1818,9 @@ export function clmConfint(fit: ClmResult, options: ClmConfintOptions = {}): Clm
+  */
+ const oneMaximum = (p: ClmProblem): boolean => p.link !== "cauchit" && clmSizes(p).pS === 0;
+ 
++/** The Newton steps after which the pace of a search of `steadyLimits` is looked at */
++const PACE = 15;
++
+ /** The search for a limit ran into something that `steadyLimits` deals with */
+ class NotOrdinary extends Error {}
+ 
+@@ -2015,10 +2018,24 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
+   };
+   /**
+    * The search from one start. A scale that runs to infinity (or 0) with slopes that must follow it is a long curved way:
+-   * after some steps it is taken further along with its slopes at once, where the likelihood is higher there
++   * after some steps it is taken further along with its slopes at once, where the likelihood is higher there. `bar`: the
++   * value of the best point found from other starts. A search that would not come to it in all the steps it has, at the
++   * pace of its last ones, is given up (undefined): most of the time of the slow limits went into those
+    */
+-  const climb = (problem: ClmProblem, evaluate: (v: readonly number[]) => ClmEvaluation, start: readonly number[]): NewtonResult => {
+-    let r = steadyNewton(evaluate, valueOf(problem), start, fixed, 60);
++  const climb = (problem: ClmProblem, evaluate: (v: readonly number[]) => ClmEvaluation, start: readonly number[], bar?: number): NewtonResult | undefined => {
++    const newton = (from: readonly number[]): NewtonResult | undefined => {
++      if (bar === undefined) return steadyNewton(evaluate, valueOf(problem), from, fixed, 60);
++      let r = steadyNewton(evaluate, valueOf(problem), from, fixed, PACE);
++      for (let steps = PACE; r.status === 1 && steps < 60; steps += PACE) {
++        const before = r.evaluation.value;
++        r = steadyNewton(evaluate, valueOf(problem), r.psi, fixed, PACE);
++        if (r.status === 1 && r.evaluation.value - bar > (300 / PACE) * (before - r.evaluation.value)) return undefined;
++      }
++      return r;
++    };
++    const first = newton(start);
++    if (first === undefined) return undefined;
++    let r = first;
+     for (let turn = 0; r.status === 1 && turn < 4; turn++) {
+       const from = r, zeta = from.psi.slice(scaleAt);
+       const further = likely(problem, zeta.flatMap((u, l) => [-FAR, FAR].flatMap((d) => {
+@@ -2026,7 +2043,9 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
+         // (the slopes that keep each row in its place, or all as small as the smallest scale)
+         return [withScale(problem, from.psi, there), from.psi.map((v, k) => (k >= scaleAt ? there[k - scaleAt]! : k >= sizesOf.nA ? v * least : v))];
+       })).map((v) => pin(v, from.psi[fixed ?? 0]!))).filter((v) => v.value < from.evaluation.value);
+-      r = steadyNewton(evaluate, valueOf(problem), further[0]?.v ?? from.psi, fixed, 60);
++      const next = newton(further[0]?.v ?? from.psi);
++      if (next === undefined) return undefined;
++      r = next;
+       if (r.evaluation.value > from.evaluation.value) r = from;
+       // (the likelihood is that of the end of the way)
+       if (from.evaluation.value - r.evaluation.value < 1e-7 * Math.max(1, Math.abs(r.evaluation.value))) return { ...r, status: 0 };
+@@ -2076,7 +2095,8 @@ function steadyLimits(s: ClmState, c: { k: number; label: string }, z: number, d
+     for (const start of starts) {
+       // (a start far below another's end leads nowhere)
+       if (best !== undefined && !best.short && start.value > (thorough ? 100 : 10) * best.value + 100) break;
+-      const r = climb(problem, evaluate, start.v);
++      const r = climb(problem, evaluate, start.v, best?.value);
++      if (r === undefined) continue;
+       const got = { b, value: r.evaluation.value, psi: r.psi, short: r.status !== 0 };
+       // (one short of its end is taken where it is clearly the higher maximum)
+       const margin = best === undefined || best.short === got.short ? 0 : (got.short ? -1 : 1) * 1e-6 * Math.max(1, Math.abs(got.value));
