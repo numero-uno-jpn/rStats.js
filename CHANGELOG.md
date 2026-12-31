@@ -7,6 +7,13 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `glm` (binomial and Poisson families) on separated data: where the fitted means of a group went to 0 or 1, a column that only those rows determine could be left out during the iterations, with a coefficient of `NaN` and one residual degree of freedom too many, or the fit stopped far from the maximum (a deviance of 73.47 for 1.8e-8 in one case). Such rows now keep a small weight, as in R. Met on about 1 of 40,000 random data sets.
+- `glmAnova` of one fit: a column that the fit leaves out as a combination of the others, computed with rounding (`x3 = x2 - x1`), could have a degree of freedom and a p-value in the table. Its row now has 0 degrees of freedom, as the fit.
+
 ## 1.52.1 - 2026-12-31
 
 ### Fixed

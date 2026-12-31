@@ -489,6 +489,8 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     let rankPrevious: number | undefined;
     let rankFirst: number | undefined;
     let lowest = Infinity;
+    // (not in the profiles of glmConfint, whose limits follow the fit out to where the likelihood is flat)
+    const floorsWeights = !inp.untilCoefficients && UNITLESS_ETA.has(fam.name) && /binomial$|poisson$/.test(fam.family);
 
     for (iter = 1; iter <= maxit; iter++) {
       const me = eta.map((e) => fam.muEta(e));
@@ -523,6 +525,20 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
       // (positive weights do not raise the rank of the rows: where they become small, on separated data, the rounding of a
       // column that is a combination of the others can pass for a direction of its own, with coefficients of 1e10)
       rankFirst ??= q.rank;
+      if (q.rank < rankFirst && floorsWeights) {
+        // the weight of rows on their way to a mean of 0 or 1 (separated data) fell to 1e-168, and with it the part of a column that
+        // only they determine: the column was left out, with one residual degree of freedom too many. Such rows keep at least the
+        // weight of a mean of eps, as R's links do (1.52.2, glm#2600205239)
+        const floored = rows.map((i, k) => {
+          const least = Math.sqrt(w[i]!) * LEAST_SQRT_WEIGHT, r = workingResidual(fam, y[i]!, mu[i]!, me[i]!);
+          return sqrtW[i]! < least && Math.abs(r) <= 2 ? { s: least, z: (eta[i]! - offset[i]! + r) * least } : { s: sqrtW[i]!, z: zw[k]! };
+        });
+        const xf = rows.map((i, k) => x[i]!.map((v) => v * floored[k]!.s)), qf = qr(xf, { tol });
+        if (qf.rank > q.rank) {
+          q = qf;
+          rows.forEach((i, k) => { sqrtW[i] = floored[k]!.s; zw[k] = floored[k]!.z; xw[k] = xf[k]!; });
+        }
+      }
       if (q.rank > rankFirst) q = withoutCombinations(q, rows.map((i) => x[i]!), tol);
       const size = maxOf(rows.map((i) => sqrtW[i]! * Math.max(1, Math.abs(eta[i]!))));
       const byScore = previous !== undefined && UNITLESS_ETA.has(fam.name) && pearson.some((r) => Math.abs(r) > HUGE_PEARSON * size);
@@ -678,6 +694,9 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
   });
 }
 
+/** sqrt(2^-52): the square root of the working weight, per prior weight, at a poisson or binomial mean of eps */
+const LEAST_SQRT_WEIGHT = 2 ** -26;
+
 /** The rounding of a row of a combination of columns, relative to its terms, that still counts as 0 */
 const ROUNDING_OF_ROW = 1e-12;
 
@@ -689,14 +708,34 @@ const ROUNDING_OF_ROW = 1e-12;
 function withoutCombinations(q: QR, x: readonly number[][], tol: number): QR {
   const design = qr(x.map((r) => r.slice()), { tol }), k = design.rank, lead = design.pivot.slice(0, k);
   if (k >= q.rank || lead.some((j, i) => j !== q.pivot[i])) return q;
-  const combined = q.pivot.slice(k, q.rank).every((j) => {
-    const c = qrCoef(design, x.map((r) => r[j]!));
-    return x.every((r) => {
-      const terms = [r[j]!, ...lead.map((l) => -c[l]! * r[l]!)];
-      return Math.abs(terms.reduce((a, b) => a + b, 0)) <= ROUNDING_OF_ROW * terms.reduce((a, b) => a + Math.abs(b), 0);
-    });
+  return q.pivot.slice(k, q.rank).every((j) => isCombination(x, design, lead, lead, j)) ? { ...q, rank: k } : q;
+}
+
+/** Whether column `j` of `x` is in every row, but for rounding, a combination of the columns `lead` (the columns `at` of `design`) */
+function isCombination(x: readonly number[][], design: QR, at: readonly number[], lead: readonly number[], j: number): boolean {
+  const c = qrCoef(design, x.map((r) => r[j]!));
+  return x.every((r) => {
+    const terms = [r[j]!, ...lead.map((l, i) => -c[at[i]!]! * r[l]!)];
+    return Math.abs(terms.reduce((a, b) => a + b, 0)) <= ROUNDING_OF_ROW * terms.reduce((a, b) => a + Math.abs(b), 0);
   });
-  return combined ? { ...q, rank: k } : q;
+}
+
+/**
+ * The columns that a fit leaves out (a coefficient of NaN) and that are combinations of the columns before them in every
+ * row of positive weight, not only under its working weights
+ */
+export function combinedColumns(fit: { coefficients: readonly number[]; priorWeights: readonly number[]; model: { x: readonly number[][] } }): Set<number> {
+  const out = new Set<number>(), b = fit.coefficients;
+  if (!b.some(Number.isNaN)) return out;
+  const x = fit.model.x.filter((_, i) => fit.priorWeights[i]! > 0);
+  b.forEach((v, j) => {
+    if (!Number.isNaN(v)) return;
+    const lead = b.flatMap((u, l) => (l < j && !Number.isNaN(u) ? [l] : []));
+    if (lead.length === 0) return;
+    const design = qr(x.map((r) => lead.map((l) => r[l]!)), { tol: 1e-11 });
+    if (design.rank === lead.length && isCombination(x, design, lead.map((_, i) => i), lead, j)) out.add(j);
+  });
+  return out;
 }
 
 /** The halvings of a step whose deviance is not finite: from the largest double to 1 */
