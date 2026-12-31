@@ -11,8 +11,9 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ### Fixed
 
-- `glm` (binomial and Poisson families) on separated data: where the fitted means of a group went to 0 or 1, a column that only those rows determine could be left out during the iterations, with a coefficient of `NaN` and one residual degree of freedom too many, or the fit stopped far from the maximum (a deviance of 73.47 for 1.8e-8 in one case). Such rows now keep a small weight, as in R. Met on about 1 of 40,000 random data sets.
+- `glm` (binomial and Poisson families) on separated data: where the fitted means of a group went to 0 or 1, a column that only those rows determine could be left out during the iterations, with a coefficient of `NaN` and one residual degree of freedom too many, or the fit stopped far from the maximum (a deviance of 73.47 for 1.8e-8 in one case). Such rows now keep a small weight, as in R. Met mostly with the cauchit link (a deviance of 98.94 for 3.82 in one case): on random data sets of all families and links about 1 fit of 2,000 now ends at a lower deviance.
 - `glmAnova` of one fit: a column that the fit leaves out as a combination of the others, computed with rounding (`x3 = x2 - x1`), could have a degree of freedom and a p-value in the table. Its row now has 0 degrees of freedom, as the fit.
+- `glm`: a column computed as a difference of two others (`x3 = x2 - x1` with values near 1e5) is off from it by the rounding of the subtraction, and could pass for a column of its own: one degree of freedom too few, coefficients of 1e9 and most often no convergence. It is now recognised from its rows and left out, with a coefficient of `NaN` (as R's `glm` does in most cases). On 400 data sets made with such a column 18 were wrong; now all have the degrees of freedom of R.
 
 ## 1.52.1 - 2026-12-31
 

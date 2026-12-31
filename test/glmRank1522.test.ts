@@ -46,3 +46,47 @@ describe("glmAnova: a column that is a combination of those before it", () => {
     expect(a.table[4]!.every(Number.isFinite)).toBe(true);
   });
 });
+
+describe("glm: a difference of two columns is no column of its own", () => {
+  // x near 1e5 with one decimal: x2 - x1 is off by up to 1e-11, near the tolerance of the decomposition
+  it("is left out whatever its rounding, as x2 - x1 rounded to one decimal is", () => {
+    let z = 7;
+    const u = () => (z = (z * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 60; k++) {
+      const n = 15 + Math.floor(u() * 25);
+      const value = () => Number((1e5 + (u() - 0.5) * 8).toFixed(1));
+      const x1 = Array.from({ length: n }, value), x2 = Array.from({ length: n }, value);
+      const g = x1.map((_, i) => "abc"[i % 3]!), y = x1.map(() => Math.floor(u() * 12));
+      const x3 = x2.map((v, i) => v - x1[i]!);
+      const fit = glm("y ~ x1 + x2 + x3 + g", { x1, x2, x3, g, y }, { family: "poisson" });
+      const without = glm("y ~ x1 + x2 + g", { x1, x2, g, y }, { family: "poisson" });
+      expect(fit.rank).toBe(5);
+      expect(fit.coefficients[3]).toBeNaN();
+      expect(fit.converged).toBe(true);
+      expect(fit.deviance).toBeCloseTo(without.deviance, 7);
+    }
+  });
+  it("columns near the ends of the double range are not taken for combinations", () => {
+    const base = [1.2, 0.4, 2.1, 1.7, 0.9, 1.5, 0.3, 2.4, 1.1, 0.8], y = [2, 1, 4, 3, 1, 5, 0, 6, 2, 1];
+    for (const unit of [1e-307, 1e307]) {
+      const fit = glm("y ~ x1 + x2", { x1: base.map((v) => v * unit), x2: base.map((v, i) => v + (i % 3)), y }, { family: "poisson" });
+      expect(fit.rank).toBe(3);
+    }
+  });
+  it("a column with a small part of its own stays", () => {
+    const x1 = [1, 2, 3, 4, 5, 6, 7, 8], x2 = x1.map((v, i) => v + 1e-9 * [1, -1, 1, 1, -1, -1, 1, -1][i]!);
+    expect(glm("y ~ x1 + x2", { x1, x2, y: [2, 1, 4, 3, 6, 5, 9, 7] }, { family: "poisson" }).rank).toBe(3);
+  });
+});
+
+describe("glm: the cauchit link on separated data", () => {
+  it("does not lose the column of a group whose responses are all 0", () => {
+    // group b has no 1: its mean goes to 0, and the deviance is that of the other rows
+    const x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], g = x.map((_, i) => "ab"[i % 2]!), y = [0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0];
+    const fit = glm("y ~ g + x", { x, g, y }, { family: "binomial", link: "cauchit", maxit: 200 });
+    const rest = x.map((_, i) => i).filter((i) => g[i] === "a");
+    const part = glm("y ~ x", { x: rest.map((i) => x[i]!), y: rest.map((i) => y[i]!) }, { family: "binomial", link: "cauchit", maxit: 200 });
+    expect(fit.rank).toBe(3);
+    expect(fit.deviance).toBeCloseTo(part.deviance, 4);
+  });
+});

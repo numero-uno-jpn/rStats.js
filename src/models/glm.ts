@@ -17,7 +17,7 @@ import { pt1 } from "../distributions/t.js";
 import { pnorm } from "../distributions/normal.js";
 import { chol2invColumns } from "../internal/scaledInverse.js";
 import type { MatrixInput } from "../linalg/matrix.js";
-import { qr, qrCoef, qrQy, type QR } from "../linalg/qr.js";
+import { qr, qrCoef, qrQty, qrQy, type QR } from "../linalg/qr.js";
 import type { Sample } from "../htest/types.js";
 import {
   familyAic,
@@ -488,6 +488,7 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
     const guard = deviationGuard(fam, y, w);
     let rankPrevious: number | undefined;
     let rankFirst: number | undefined;
+    let combined: ReadonlySet<number> = new Set();
     let lowest = Infinity;
     // (not in the profiles of glmConfint, whose limits follow the fit out to where the likelihood is flat)
     const floorsWeights = !inp.untilCoefficients && UNITLESS_ETA.has(fam.name) && /binomial$|poisson$/.test(fam.family);
@@ -521,7 +522,11 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         zw.push(((eta[i]! - offset[i]!) + workingResidual(fam, y[i]!, mu[i]!, me[i]!)) * s);
         xw.push(x[i]!.map((v) => v * s));
       }
-      q = qr(xw, { tol });
+      q = qrWithout(xw, combined, tol);
+      if (iter === 1) {
+        combined = roundedCombinations(q, rows.map((i) => x[i]!), xw);
+        if (combined.size > 0) q = qrWithout(xw, combined, tol);
+      }
       // (positive weights do not raise the rank of the rows: where they become small, on separated data, the rounding of a
       // column that is a combination of the others can pass for a direction of its own, with coefficients of 1e10)
       rankFirst ??= q.rank;
@@ -529,11 +534,12 @@ export function irls(inp: IrlsInput, warnings: Warnings): IrlsFit {
         // the weight of rows on their way to a mean of 0 or 1 (separated data) fell to 1e-168, and with it the part of a column that
         // only they determine: the column was left out, with one residual degree of freedom too many. Such rows keep at least the
         // weight of a mean of eps, as R's links do (1.52.2, glm#2600205239)
+        // (their working residual is near -1 or 1, with the cauchit link near eta; that of a row fitted at the wrong end is far larger)
         const floored = rows.map((i, k) => {
           const least = Math.sqrt(w[i]!) * LEAST_SQRT_WEIGHT, r = workingResidual(fam, y[i]!, mu[i]!, me[i]!);
-          return sqrtW[i]! < least && Math.abs(r) <= 2 ? { s: least, z: (eta[i]! - offset[i]! + r) * least } : { s: sqrtW[i]!, z: zw[k]! };
+          return sqrtW[i]! < least && Math.abs(r) <= 2 * Math.max(1, Math.abs(eta[i]!)) ? { s: least, z: (eta[i]! - offset[i]! + r) * least } : { s: sqrtW[i]!, z: zw[k]! };
         });
-        const xf = rows.map((i, k) => x[i]!.map((v) => v * floored[k]!.s)), qf = qr(xf, { tol });
+        const xf = rows.map((i, k) => x[i]!.map((v) => v * floored[k]!.s)), qf = qrWithout(xf, combined, tol);
         if (qf.rank > q.rank) {
           q = qf;
           rows.forEach((i, k) => { sqrtW[i] = floored[k]!.s; zw[k] = floored[k]!.z; xw[k] = xf[k]!; });
@@ -711,12 +717,63 @@ function withoutCombinations(q: QR, x: readonly number[][], tol: number): QR {
   return q.pivot.slice(k, q.rank).every((j) => isCombination(x, design, lead, lead, j)) ? { ...q, rank: k } : q;
 }
 
+/** Below this part of its norm outside the columns before it a column is looked at by {@link roundedCombinations} (lm's tolerance) */
+const NEARLY_COMBINED = 1e-7;
+/** The rounding of the data and of the coefficients in a row of a combination, relative to its terms: 64 eps */
+const ROUNDING_OF_DATA = 2 ** -46;
+
+/**
+ * The columns of `x` (`q` is the decomposition of its weighted rows `xw`) that are combinations of the columns before them in
+ * every row, but for the rounding of the data. x3 = x2 - x1 of values near 1e5 is off by 1e-11, which beside a difference
+ * of 3 is near the tolerance of the decomposition (1e-11): it passed for a column of its own, with coefficients of 1e9 and
+ * no convergence (1.52.2)
+ */
+function roundedCombinations(q: QR, rows: readonly number[][], xw: readonly number[][]): Set<number> {
+  const out = new Set<number>();
+  let x: number[][] | undefined;
+  for (let k = 1; k < q.pivot.length; k++) {
+    const j = q.pivot[k]!, size = maxOf(xw.map((r) => Math.abs(r[j]!)));
+    // (a column that this decomposition leaves out can come back under the weights of a later iteration)
+    if (k < q.rank && !(Math.abs(q.qr[k]![k]!) <= NEARLY_COMBINED * Math.sqrt(xw.length) * size)) continue;
+    const lead = q.pivot.slice(0, Math.min(k, q.rank)).filter((l) => !out.has(l) && l < j);
+    if (lead.length === 0) continue;
+    x ??= inUnits(rows);
+    const design = qr(x.map((r) => lead.map((l) => r[l]!)), { tol: 1e-11 });
+    if (design.rank === lead.length && isCombination(x, design, lead.map((_, i) => i), lead, j, ROUNDING_OF_DATA)) out.add(j);
+    // (a column that is kept with so small a part of its own, nearly constant say, is no ground to leave out others for good:
+    // under other weights they stand and it goes)
+    else if (k < q.rank) break;
+  }
+  return out;
+}
+
+/** The columns divided by the power of 2 of their largest value (the terms of a row of columns near 1e308 overflowed) */
+function inUnits(x: readonly number[][]): number[][] {
+  const e = (x[0] ?? []).map((_, j) => {
+    const m = maxOf(x.map((r) => Math.abs(r[j]!)));
+    return m > 0 ? Math.floor(Math.log2(m)) : 0;
+  });
+  return x.map((r) => r.map((v, j) => ldexp(v, -e[j]!)));
+}
+
+/** The decomposition of `xw` with the columns `left` after the others and outside the rank */
+function qrWithout(xw: readonly number[][], left: ReadonlySet<number>, tol: number): QR {
+  if (left.size === 0) return qr(xw as number[][], { tol });
+  const q = qr(xw.map((r) => r.map((v, j) => (left.has(j) ? 0 : v))), { tol });
+  // (a column of zeros goes to the end; its place holds Q'x as that of any other column left out, which predictions use)
+  for (let c = q.rank; c < q.pivot.length; c++) {
+    if (!left.has(q.pivot[c]!)) continue;
+    qrQty(q, xw.map((r) => r[q.pivot[c]!]!)).forEach((v, i) => { q.qr[i]![c] = v; });
+  }
+  return q;
+}
+
 /** Whether column `j` of `x` is in every row, but for rounding, a combination of the columns `lead` (the columns `at` of `design`) */
-function isCombination(x: readonly number[][], design: QR, at: readonly number[], lead: readonly number[], j: number): boolean {
+function isCombination(x: readonly number[][], design: QR, at: readonly number[], lead: readonly number[], j: number, rounding = ROUNDING_OF_ROW): boolean {
   const c = qrCoef(design, x.map((r) => r[j]!));
   return x.every((r) => {
     const terms = [r[j]!, ...lead.map((l, i) => -c[at[i]!]! * r[l]!)];
-    return Math.abs(terms.reduce((a, b) => a + b, 0)) <= ROUNDING_OF_ROW * terms.reduce((a, b) => a + Math.abs(b), 0);
+    return Math.abs(terms.reduce((a, b) => a + b, 0)) <= rounding * terms.reduce((a, b) => a + Math.abs(b), 0);
   });
 }
 
@@ -727,7 +784,7 @@ function isCombination(x: readonly number[][], design: QR, at: readonly number[]
 export function combinedColumns(fit: { coefficients: readonly number[]; priorWeights: readonly number[]; model: { x: readonly number[][] } }): Set<number> {
   const out = new Set<number>(), b = fit.coefficients;
   if (!b.some(Number.isNaN)) return out;
-  const x = fit.model.x.filter((_, i) => fit.priorWeights[i]! > 0);
+  const x = inUnits(fit.model.x.filter((_, i) => fit.priorWeights[i]! > 0));
   b.forEach((v, j) => {
     if (!Number.isNaN(v)) return;
     const lead = b.flatMap((u, l) => (l < j && !Number.isNaN(u) ? [l] : []));

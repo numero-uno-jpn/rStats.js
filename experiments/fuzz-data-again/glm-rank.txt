@@ -1,8 +1,8 @@
 separated log {"n":91,"df_1521":0,"df_new":0,"anova_1521":0,"anova_new":0,"devWorse":0,"devLower":0,"changed":1}
-x3=x2-x1 log {"n":100,"df_1521":3,"df_new":3,"anova_1521":6,"anova_new":3,"devWorse":2,"devLower":1,"changed":3,"ex":[[361,"5 27 67.0199990501 1 1 1 0 2","6 26 66.95865349714381 0 1 1 0 3"],[601,"5 34 92.6737108709 1 1 1 0 2","6 33 94.06755078207185 1 1 1 0 3"],[617,"5 16 39.6907370635 1 1 1 0 2","6 15 39.7669930440768 1 1 1 0 3"]]}
+x3=x2-x1 log {"n":100,"df_1521":3,"df_new":0,"anova_1521":6,"anova_new":0,"devWorse":0,"devLower":0,"changed":56}
 separated logit {"n":96,"df_1521":0,"df_new":0,"anova_1521":0,"anova_new":0,"devWorse":0,"devLower":0,"changed":0}
-x3=x2-x1 logit {"n":100,"df_1521":4,"df_new":4,"anova_1521":4,"anova_new":4,"devWorse":0,"devLower":4,"changed":0,"ex":[[275,"5 30 43.1680269371 1 1 1 0 2","6 29 43.119589373089646 0 1 1 0 3"],[571,"5 15 19.7875334811 1 1 1 0 2","6 14 19.608145324237533 0 1 1 0 3"],[627,"5 33 49.603065503 1 1 1 0 2","6 32 49.005597412976726 0 1 1 0 3"]]}
+x3=x2-x1 logit {"n":100,"df_1521":4,"df_new":0,"anova_1521":4,"anova_new":0,"devWorse":0,"devLower":0,"changed":57}
 separated probit {"n":96,"df_1521":1,"df_new":0,"anova_1521":1,"anova_new":0,"devWorse":0,"devLower":2,"changed":2}
-x3=x2-x1 probit {"n":100,"df_1521":3,"df_new":3,"anova_1521":6,"anova_new":3,"devWorse":1,"devLower":3,"changed":3,"ex":[[181,"5 15 19.7312624874 1 1 1 0 2","6 14 19.655368783517723 0 1 1 0 3"],[469,"5 18 30.658669049 1 1 1 0 2","6 17 30.56858694318951 0 1 1 0 3"],[701,"5 15 19.7312624874 1 1 1 0 2","6 14 19.655368783517723 0 1 1 0 3"]]}
+x3=x2-x1 probit {"n":100,"df_1521":3,"df_new":0,"anova_1521":6,"anova_new":0,"devWorse":0,"devLower":0,"changed":57}
 separated cloglog {"n":95,"df_1521":0,"df_new":0,"anova_1521":0,"anova_new":0,"devWorse":0,"devLower":0,"changed":0}
-x3=x2-x1 cloglog {"n":100,"df_1521":8,"df_new":8,"anova_1521":9,"anova_new":8,"devWorse":2,"devLower":10,"changed":1,"ex":[[271,"5 23 36.7597091993 1 1 1 0 2","6 22 36.7035341738747 0 1 1 0 3"],[287,"5 25 38.6030264967 1 1 1 0 2","6 24 42.53597106373302 1 1 1 0 3"],[295,"5 15 15.3116083575 1 1 1 0 2","6 14 15.145560977364042 0 1 1 0 3"]]}
+x3=x2-x1 cloglog {"n":100,"df_1521":8,"df_new":0,"anova_1521":9,"anova_new":0,"devWorse":0,"devLower":4,"changed":79}
