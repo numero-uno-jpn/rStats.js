@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1777 entries (1331 list items, 446 table rows) and 157 reports.
+1778 entries (1331 list items, 447 table rows) and 157 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 298 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 166 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 167 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 739 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -21,21 +21,21 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1545 | not a question of a bug in R |
-| `suspected` | 14 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 15 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 169 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 49 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1777 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1778 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
-| Where R fails and rStats.js returns a value | 266 | 11 | 232 | 12 | 11 |  |  |  |
+| Where R fails and rStats.js returns a value | 267 | 11 | 232 | 13 | 11 |  |  |  |
 | Deliberate differences | 363 | 30 | 35 | 27 | 252 | 6 | 2 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
@@ -78,7 +78,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 
 | Area | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Distributions (`distributions`) | 209 | 87 | 63 | 6 | 44 | 7 | 1 | 1 |
+| Distributions (`distributions`) | 210 | 87 | 63 | 7 | 44 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 504 | 78 | 118 | 38 | 241 | 13 | 8 | 8 |
+| `base-r` | 505 | 78 | 118 | 39 | 241 | 13 | 8 | 8 |
 | `lme4` | 73 | 11 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 51 | 9 | 11 | 4 | 21 |  | 4 | 2 |
@@ -218,7 +218,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `output` | 272 | messages, warnings, printing and labels | 16 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | confidence and prediction intervals | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
 | `p-values` | 111 | p-values and test statistics | 22 | 15 | 16 | 52 | 6 |  |  |
-| `r-version` | 92 | depends on the version of R or of the package | 33 | 12 | 21 | 20 | 4 |  | 2 |
+| `r-version` | 93 | depends on the version of R or of the package | 33 | 12 | 22 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 189 | weights (case, frequency, sampling) | 17 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -279,7 +279,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 8 | 4 | 1 | 1 | 2 |  |  |  |
+| 1.52.2 | 9 | 4 | 1 | 2 | 2 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -472,6 +472,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0261 | confirmed |  | R031 | merge() on several keys whose values contain "\r", or NA against the text "NA" — rows with different keys … |
 | D0262 | confirmed | DescTools | R015 | JonckheereTerpstraTest (DescTools) two-sided — can exceed 1 — at most 1 |
 | D0263 | confirmed | DescTools, clinfun | R015 | JonckheereTerpstraTest (DescTools 0.99.60) exact p-value on R 4.6 (its dwilcox, PR#19375, corrected in … |
+| D1780 | suspected | base-r |  | pwilcox, dwilcox, qwilcox with sizes that change within one call, pwilcox(29, 6, c(9, 7)) (R 4.6.2; right in … |
 | D0280 | confirmed | base-r | R032 | quade.test(y) where a block (row) has a missing value, e.g. y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17) … |
 | D0359 | confirmed |  | R036 | pbeta(-1, 0, 2), pbeta(-1, 0, 0) (and an infinite shape) — 1, 0.5: the point masses are checked before q <= … |
 | D0374 | confirmed |  | R037 | integrate(f, 0, -Inf), integrate(f, Inf, 1), integrate(f, Inf, -Inf), integrate(f, Inf, Inf) — the integral … |
@@ -747,6 +748,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1121 r-bug (confirmed) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
+- D1780 r-bug (suspected) without a report: | `pwilcox`, `dwilcox`, `qwilcox` with sizes that change within one call, `pwilc
 - D1010 r-bug (confirmed) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (confirmed) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1429 r-bug (confirmed) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `

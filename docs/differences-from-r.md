@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (166)
+- [Where R is in error](#r-bug) (167)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (298)
 - [Deliberate differences](#design-choice) (739)
@@ -47,6 +47,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0898 | 1.29.0 | psmirnov with log.p | rStats.js gives the log of the exact probabilities (-Inf where one is 0). R replaces the whole vector by a Monte Carlo approximation (B = 2000, varying with the seed) with the warning "computation of exact probability failed, returning Monte Carlo approximation" when one q > 0 has probability 0 (it takes log(0) for a failure). | error of R: confirmed; reports: R046 |
 | D0989 | 1.34.0 | `qbeta(p, 0, 0, lower.tail = FALSE)` | (Beta(0, 0): mass 1/2 at 0 and at 1): R gives the lower-tail answer (0 for p = 0.25); rStats.js the upper-tail quantile (1 for p = 0.25, 0 for p > 1/2). | R: base R; error of R: confirmed; reports: R036 |
 | D1121 | 1.35.1 | pbirthday with a non-integer number of classes and more people than classes | (`pbirthday`, 1.35.1): R's product 1 − Π(1 − i/c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js gives 1 (a coincidence is certain). | R: base R; error of R: confirmed |
+| D1780 | 1.52.2 | `pwilcox`, `dwilcox`, `qwilcox` with sizes that change within one call, `pwilcox(29, 6, c(9, 7))` (R 4.6.2; right in R 4.5.2 and in R-devel, compare PR#19375) | **R:** 0.6122, 0.8718: the second is wrong; alone, `pwilcox(29, 6, 7)` is 0.8829. For sizes from 2 to 8 about one in six values is wrong, probabilities above 1 among them (1.479 for 0.539)<br>**rStats.js:** 0.6122, 0.8829, the count of all the subsets | R: base R; error of R: suspected |
 
 <a id="r-bug-descriptive-statistics"></a>
 

@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1777 件 (箇条書き 1331、表の行 446)、報告 157 件。
+項目 1778 件 (箇条書き 1331、表の行 447)、報告 157 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 298 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 166 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 167 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 739 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,21 +21,21 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1545 | 該当しない |
-| `suspected` | 14 | 疑い |
+| `suspected` | 15 | 疑い |
 | `confirmed` | 169 | 確定 |
 | `not-a-bug` | 49 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1777 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1778 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
 | 節 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 217 | 162 | 32 | 17 | 5 |  |  | 1 |
-| R が失敗し、rStats.js が値を返す場合 | 266 | 11 | 232 | 12 | 11 |  |  |  |
+| R が失敗し、rStats.js が値を返す場合 | 267 | 11 | 232 | 13 | 11 |  |  |  |
 | 意図的な違い | 363 | 30 | 35 | 27 | 252 | 6 | 2 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 32 |  |  | 3 | 16 | 1 | 12 |  |
@@ -78,7 +78,7 @@
 
 | 分野 | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| 確率分布 (`distributions`) | 209 | 87 | 63 | 6 | 44 | 7 | 1 | 1 |
+| 確率分布 (`distributions`) | 210 | 87 | 63 | 7 | 44 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 46 |  | 15 |  | 27 |  | 3 | 1 |
 | 特殊関数 (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
 | 記述統計 (`descriptive-statistics`) | 71 | 9 | 21 | 5 | 29 | 5 | 1 | 1 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 504 | 78 | 118 | 38 | 241 | 13 | 8 | 8 |
+| `base-r` | 505 | 78 | 118 | 39 | 241 | 13 | 8 | 8 |
 | `lme4` | 73 | 11 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 51 | 9 | 11 | 4 | 21 |  | 4 | 2 |
@@ -218,7 +218,7 @@
 | `output` | 272 | メッセージ、警告、表示、ラベル | 16 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | 信頼区間と予測区間 | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
 | `p-values` | 111 | p 値と検定統計量 | 22 | 15 | 16 | 52 | 6 |  |  |
-| `r-version` | 92 | R やパッケージの版による | 33 | 12 | 21 | 20 | 4 |  | 2 |
+| `r-version` | 93 | R やパッケージの版による | 33 | 12 | 22 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 189 | 重み (ケース・度数・抽出) | 17 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -279,7 +279,7 @@
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 8 | 4 | 1 | 1 | 2 |  |  |  |
+| 1.52.2 | 9 | 4 | 1 | 2 | 2 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -472,6 +472,7 @@
 | D0261 | 確定 |  | R031 | 値に "\r" を含む複数キー、または NA と文字列 "NA" での merge() — 異なるキーの行が結合される (キーを "\r" で連結するため) — 等しいキーだけを結合 |
 | D0262 | 確定 | DescTools | R015 | JonckheereTerpstraTest (DescTools) の両側 p 値 — 1 を超えることがある — 最大 1 |
 | D0263 | 確定 | DescTools, clinfun | R015 | R 4.6 での JonckheereTerpstraTest (DescTools 0.99.60) の正確な p 値 — 負になる。同順位のない 6 個ずつの 3 群 (デモの例 more-tests の x) で … |
+| D1780 | 疑い | base-r |  | 1 回の呼び出しの中で大きさが変わる pwilcox・dwilcox・qwilcox。例は pwilcox(29, 6, c(9, 7)) (R 4.6.2。R 4.5.2 と R-devel … |
 | D0280 | 確定 | base-r | R032 | 欠測値のあるブロック (行) を含む quade.test(y)。例: y <- rbind(c(10,12,15), c(11,14,16), c(12,NA,17), c(13,15,18) … |
 | D0359 | 確定 |  | R036 | pbeta(-1, 0, 2)、pbeta(-1, 0, 0) (形状が無限大のときも) — 1、0.5。点質量を q <= 0 より先に判定するので、台より左で分布関数が正になる — 0 |
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
@@ -747,6 +748,7 @@
 - D1121 r-bug (confirmed) without a report: - **pbirthday with a non-integer number of classes and more people than classes*
 - D0078 r-bug (confirmed) without a report: | `wilcox.test(x, conf.int = TRUE)` (one sample or paired), exact with ties or z
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
+- D1780 r-bug (suspected) without a report: | `pwilcox`, `dwilcox`, `qwilcox` with sizes that change within one call, `pwilc
 - D1010 r-bug (confirmed) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (confirmed) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
 - D1429 r-bug (confirmed) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `

@@ -9,3 +9,4 @@
 - `glmer-poisson-scale`: 2e-7 規模の共変量とその 2 乗で lme4 が止まる (D1777、警告が出るので報告しない)
 - `glm-cauchit-rank`: 分離したデータの cauchit で、独立な列を 1 つ落とす (D1778、R156)
 - `clm-scale-lower-maximum`: 散らばりの共変量がある `clm` が低い山で終わる (D1779、探索の限界とみて報告しない)
+- `pwilcox-vector-sizes`: 1 回の呼び出しの中で大きさが変わると `pwilcox` などが誤る (D1780。R 4.6.2 だけで、R 4.5.2 と R-devel は正しいので報告しない)
