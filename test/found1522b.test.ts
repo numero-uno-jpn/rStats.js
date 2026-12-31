@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { glmNb } from "../src/entries/regression.js";
+import { geeglm, glmNb } from "../src/entries/regression.js";
 import { glmer, lmer } from "../src/entries/mixed.js";
 import { coords, coxph, coxZph, roc } from "../src/entries/tests.js";
 
@@ -82,5 +82,25 @@ describe("lmer with one far value of a covariate that has a random slope", () =>
     expect(here.logLik).toBeCloseTo(-183.193527, 4);
     expect(here.logLik).toBeCloseTo(there.logLik, 4);
     expect(here.sigma / there.sigma).toBeCloseTo(1, 3);
+  });
+});
+
+describe("geeglm with one far value of a covariate", () => {
+  const tight = { id: "id", corstr: "ar1", epsilon: 1e-10, maxit: 200 } as const;
+  it("finds the solution where the steps of Fisher scoring go back and forth (geeglm#2600001728)", () => {
+    // experiments/geeglm-newton-1522/check.py: the solution of the equations in 40 digits
+    const d = { x: [36.1, 36.9, 37.1, 37.4, 36.5, 37.1, 37.5, 35.7, 36.5, 37.3, 36.6, 37.6, 36.9, 36.6, 37.3, 36.9, 36.5, 36.5, 37, 36.8, 35.4, 36.4, 36.9, 36.7, 36.8, 37.5, 36.7, 37, 36.5, 37.2, 36.8, 37.2, 37, 37.7, 36.5, 36.2, 36.7, 36.8, 37.3, 37, 37.1, 1035.6, 36.5, 37.1, 37.1, 36.7, 35.6, 37.4, 36.5, 36.4, 36.8, 37.6], id: [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 12, 13], y: [1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1] };
+    const fit = geeglm("y ~ x", d, { ...tight, family: "binomial" });
+    expect(fit.coefficients[0]).toBeCloseTo(-0.34672685, 6);
+    expect(fit.coefficients[1]).toBeCloseTo(-0.008992713, 8);
+    expect(fit.alpha[0]).toBeCloseTo(-0.150002, 5);
+    expect(fit.warnings).toEqual([]);
+  });
+  it("does not take a point with means of e^200 for the solution", () => {
+    const x = [-0.2, 0, -1, 1, -0.4, 2.1, -2.7, -0.8, -0.6, 0.8, -1.6, -0.2, -0.4, -0.3, 699.7, -1.6, -1.8, 1.1, 0.4, -1.7, -0.2, -0.9, 0.6, -0.7];
+    const d = { x: x.map((v) => Number((v + 16).toFixed(1))), id: [1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6], y: [1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0] };
+    const fit = geeglm("y ~ x", d, { ...tight, family: "poisson" });
+    expect(fit.coefficients[1]).toBeCloseTo(-0.0096354115, 8);
+    expect(fit.scale).toBeLessThan(1);
   });
 });

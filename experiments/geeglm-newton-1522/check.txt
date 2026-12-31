@@ -1,0 +1,15 @@
+0 ar1 alpha -0.150002 U/size 6.9e-15 4.7e-15
+1 ar1 alpha 0.365010 U/size 5.2e-13 -1.3e-12
+2 exchangeable alpha 0.103532 U/size 1.2e-13 -1.3e-12
+3 ar1 alpha 0.198627 U/size 2.5e-14 -2.7e-13
+4 ar1 alpha 0.328031 U/size -1.4e-13 -9.9e-13
+5 exchangeable alpha 0.150296 U/size -4.2e-13 1.1e-12
+6 exchangeable alpha -0.249116 U/size 1.2e-09 -1.7e-10
+7 ar1 alpha 0.171260 U/size -3.3e-13 -4.9e-12
+8 exchangeable alpha 0.239007 U/size 7.7e-14 -1.8e-13
+9 ar1 alpha -0.206670 U/size -2.3e-12 -1.1e-11
+10 ar1 alpha 0.241394 U/size 2.5e-16 -1.5e-14
+11 ar1 alpha -0.381798 U/size -3.7e-15 -3.1e-15
+12 ar1 alpha 0.321551 U/size 2.4e-14 3.2e-13
+13 ar1 alpha 0.190472 U/size 7.8e-14 -1.2e-12
+14 ar1 alpha 0.690916 U/size 7.4e-13 -2.3e-12
