@@ -61,6 +61,11 @@ const MAX_ITERATIONS = 500;
 const ENDLESS = 40;
 /** ... that lowered the criterion by less than this times max(1, |criterion|) */
 const ENDLESS_FALL = 1e-9;
+/**
+ * ... at a gradient within this times its tolerance: where the means are at the boundary the gradient is rounding noise of
+ * 1e-7 to 1e-6, above the tolerance itself, and the search went on to its limit (glmer#7000005337p: 3 s; 1.52.2)
+ */
+const ENDLESS_GRADIENT = 64;
 /** lmer: iterations in a row with the gradient at its noise level (and positive curvature) that end a minimisation */
 const NOISE_STALL = 20;
 /** The Hessian is used again after a Newton step whose actual reduction is within this ratio of the predicted one */
@@ -371,7 +376,7 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
     if (robust && problem.endless !== undefined && ++iterations % ENDLESS === 0) {
       const fallen = marked - f;
       marked = f;
-      if (fallen <= ENDLESS_FALL * Math.max(1, Math.abs(f)) && free.every((j) => Math.abs(g[j]!) <= gradientTolerance()) && problem.endless(theta)) fail();
+      if (fallen <= ENDLESS_FALL * Math.max(1, Math.abs(f)) && free.every((j) => Math.abs(g[j]!) <= ENDLESS_GRADIENT * gradientTolerance()) && problem.endless(theta)) fail();
     }
     const atFloor = radius <= radiusFloor;
     // (at the smallest radius with a small gradient, the point is the minimiser to the accuracy of the criterion: the

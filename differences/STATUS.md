@@ -2,13 +2,13 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1781 entries (1334 list items, 447 table rows) and 158 reports.
+1782 entries (1335 list items, 447 table rows) and 158 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 299 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 300 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 168 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 740 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1547 | not a question of a bug in R |
+| `n/a` | 1548 | not a question of a bug in R |
 | `suspected` | 11 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 171 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 52 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1781 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1782 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -43,7 +43,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
 | Sample size and power for trial designs | 36 | 6 | 5 | 11 | 14 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
-| Mixed models: confint and simulate | 22 | 4 | 8 | 3 | 7 |  |  |  |
+| Mixed models: confint and simulate | 23 | 5 | 8 | 3 | 7 |  |  |  |
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 15 |  | 2 | 4 | 8 | 1 |  |  |
 | Multivariate analysis: manova, lda and cancor | 12 |  | 2 | 2 | 5 |  |  | 3 |
 | Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 33 | 4 | 7 | 7 | 14 | 1 |  |  |
@@ -92,7 +92,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Generalized linear models (`generalized-linear-models`) | 98 | 16 | 30 | 6 | 35 | 7 | 1 | 3 |
 | Model selection (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | Regression (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
-| Mixed models (`mixed-models`) | 111 | 18 | 26 | 12 | 49 |  | 3 | 3 |
+| Mixed models (`mixed-models`) | 112 | 19 | 26 | 12 | 49 |  | 3 | 3 |
 | Survival analysis (`survival-analysis`) | 140 | 9 | 34 | 15 | 75 | 1 | 4 | 2 |
 | Meta-analysis (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 58 | 8 | 11 | 5 | 28 |  | 5 | 1 |
@@ -113,7 +113,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 505 | 78 | 118 | 39 | 241 | 13 | 8 | 8 |
-| `lme4` | 73 | 11 | 15 | 8 | 34 |  | 3 | 2 |
+| `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 51 | 9 | 11 | 4 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
@@ -215,10 +215,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `exact` | 54 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 132 | the interface: names, arguments, options, the shape of results | 1 | 24 | 8 | 85 | 5 | 9 |  |
-| `output` | 273 | messages, warnings, printing and labels | 17 | 50 | 21 | 160 | 10 | 5 | 10 |
+| `output` | 274 | messages, warnings, printing and labels | 18 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | confidence and prediction intervals | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
 | `p-values` | 111 | p-values and test statistics | 22 | 15 | 16 | 52 | 6 |  |  |
-| `r-version` | 94 | depends on the version of R or of the package | 33 | 12 | 23 | 20 | 4 |  | 2 |
+| `r-version` | 95 | depends on the version of R or of the package | 34 | 12 | 23 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 189 | weights (case, frequency, sampling) | 17 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -279,7 +279,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 12 | 5 | 1 | 3 | 3 |  |  |  |
+| 1.52.2 | 13 | 6 | 1 | 3 | 3 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -437,7 +437,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | candidate |  | 2026-12-31 | D1769 |
 | R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | candidate |  | 2026-12-31 | D1770 |
 | R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | candidate |  | 2026-12-31 | D1771 |
-| R153 | emmeans | adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits) | candidate |  | 2027-01-01 | D1772 |
+| R153 | emmeans | adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large | candidate |  | 2027-01-01 | D1772 |
 | R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | withdrawn |  | 2027-01-01 | D1773 |
 | R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | withdrawn |  | 2027-01-01 | D1774 |
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | withdrawn |  | 2027-01-01 | D1778 |
@@ -580,7 +580,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1751 | confirmed | meta, metafor | R140 | metagen and trimfill where metafor's Fisher scoring does not converge: on six studies with effects from 0.35 … |
 | D1696 | confirmed | survival | R100 | se(rmean) of a robust curve (survfit, 1.49.2): the standard error of the restricted mean is that of the … |
 | D1548 | confirmed | emmeans, ordinal | R080, R081 | emtrends of a clm (emtrends; 1.47.0): in the mean.class mode emmeans' trends can be wrong without a scale … |
-| D1772 | confirmed | emmeans | R153 | emmeans' Scheffe adjustment depends on options(digits) (emmeans 2.0.4): with digits of 16 or more the … |
+| D1772 | confirmed | emmeans | R153 | emmeans' Scheffe adjustment can count the rank too high (emmeans 2.0.4 and 2.0.5): a rounding rest of about … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D1515 | confirmed | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
 | D1560 | confirmed | emmeans, ordinal |  | emmeans' bias adjustment with regrid in the same call (emmeans, refGrid, emmipData with regrid, biasAdjust … |
@@ -735,7 +735,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)
-- R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits))
+- R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 

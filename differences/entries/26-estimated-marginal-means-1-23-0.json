@@ -1791,8 +1791,8 @@
       },
       "version": "1.52.2",
       "text": {
-        "en": "- **emmeans' Scheffe adjustment depends on `options(digits)`** (emmeans 2.0.4): with `digits` of 16 or more the contrasts of three means by `\"eff\"` count as rank 3 instead of 2 (a rounding rest of 1.1e-16 in the contrasts is no longer taken as 0), and the intervals and p-values are those of the larger rank (critical value 3.117 for 2.696, p 0.0132 for 0.0054). rStats.js gives rank 2, as R with its default `digits`.",
-        "ja": "- **emmeans の Scheffé の調整は `options(digits)` で変わります** (emmeans 2.0.4): `digits` が 16 以上だと、3 つの平均の `\"eff\"` の対比の階数が 2 ではなく 3 と数えられ (対比に残る 1.1e-16 の丸めが 0 とみなされなくなる)、区間も p 値も大きいほうの階数のものになります (臨界値 2.696 が 3.117、p 0.0054 が 0.0132)。rStats.js の階数は 2 で、既定の `digits` の R と同じです。"
+        "en": "- **emmeans' Scheffe adjustment can count the rank too high** (emmeans 2.0.4 and 2.0.5): a rounding rest of about 1e-16 in the contrasts is not taken as 0, and the intervals and p-values are those of the larger rank. With `breaks ~ wool * tension` (`warpbreaks`) the `\"eff\"` contrasts of the three tensions have rank 3 at the default settings, for 2: p 0.0038, 0.8731 and 0.0330 for 0.0013, 0.7071 and 0.0132. The rank also depends on `options(digits)`. rStats.js gives rank 2, as R with `scheffe.rank = 2`.",
+        "ja": "- **emmeans の Scheffé の調整は、階数を大きく数えすぎることがあります** (emmeans 2.0.4 と 2.0.5): 対比に残る 1e-16 ほどの丸めが 0 とみなされず、区間も p 値も大きいほうの階数のものになります。`breaks ~ wool * tension` (`warpbreaks`) では、3 つの張力の `\"eff\"` の対比の階数が、既定の設定で 2 ではなく 3 になります (p は 0.0013、0.7071、0.0132 のところ 0.0038、0.8731、0.0330)。階数は `options(digits)` でも変わります。rStats.js の階数は 2 で、`scheffe.rank = 2` を指定した R と同じです。"
       },
       "functions": [],
       "rFunctions": [
@@ -1806,20 +1806,22 @@
       "classSource": "manual",
       "bug": {
         "verdict": "confirmed",
-        "basis": "the same call gives another rank with options(digits = 16); the contrasts of three means have rank 2; R-bug-report 2027-01-01 (#282): a bug, minor; also in emmeans 2.0.5 and in the development version 2.0.6, and with warpbreaks"
+        "basis": "the contrasts of three means have rank 2 (the joint test has 2 df); rank 3 at the default digits with an interaction, and with digits = 16 without; R-bug-report 2027-01-01 (#282, corrected): a bug, not minor; also in emmeans 2.0.5 and in the development version 2.0.6; 16 of 154 sets of contrasts of 11 models"
       },
       "reports": [
         "R153"
       ],
       "evidence": [
         "experiments/r-faults-1522/emmeans-scheffe-digits.R",
-        "experiments/r-faults-1522/emmeans-scheffe-digits.txt"
+        "experiments/r-faults-1522/emmeans-scheffe-digits.txt",
+        "experiments/r-faults-1522/emmeans-scheffe-default.R",
+        "experiments/r-faults-1522/emmeans-scheffe-default.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-31"
+        "date": "2027-01-01"
       },
       "notes": "",
       "tags": [

@@ -1087,6 +1087,57 @@
         "topic:output",
         "topic:random"
       ]
+    },
+    {
+      "id": "D1784",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Mixed models: confint and simulate"
+        ],
+        "ja": [
+          "混合モデルの confint と simulate"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **Standard errors of `glmer` on separated data** (1.52.2): where a level has one outcome only, lme4's finite-difference Hessian is often not positive definite, and it falls back, with a warning, on standard errors that leave out the uncertainty of theta (0.5638 for 0.5724). rStats.js takes the Hessian, and the other coefficients have the standard errors that both give without the rows of that level.",
+        "ja": "- **分離したデータの `glmer` の標準誤差** (1.52.2): 結果が 1 種類しかない水準があると、lme4 が差分で求めるヘッセ行列は正定値にならないことが多く、θ の不確かさを含まない標準誤差で警告付きで代用します (0.5724 のところ 0.5638)。rStats.js はヘッセ行列から求め、ほかの係数の標準誤差は、その水準の行を除いたときに両者が返す値になります。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/glmer-separated-1522/log.ja.md",
+        "experiments/glmer-separated-1522/without-level.R",
+        "experiments/glmer-separated-1522/without-level.txt",
+        "test/found1522b.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:output",
+        "topic:r-version"
+      ]
     }
   ]
 }

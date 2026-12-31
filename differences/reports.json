@@ -6689,7 +6689,7 @@
   },
   {
     "id": "R153",
-    "title": "adjust = \"scheffe\": the rank, and so the intervals and p-values, depend on options(digits)",
+    "title": "adjust = \"scheffe\": the rank can be too high, and so the intervals too wide and the p-values too large",
     "package": "emmeans",
     "component": "",
     "channel": "github",
@@ -6705,13 +6705,14 @@
     },
     "drafts": [],
     "reproductions": [
+      "experiments/r-faults-1522/emmeans-scheffe-default.R",
       "experiments/r-faults-1522/emmeans-scheffe-digits.R"
     ],
     "entries": [
       "D1772"
     ],
     "summary": "",
-    "response": "R-bug-report 2027-01-01 (#282): a bug, minor; the report is ready, on hold (until an earlier report to emmeans is answered).",
+    "response": "R-bug-report 2027-01-01 (#282, corrected): a bug, not minor: it occurs at the default settings (breaks ~ wool * tension, warpbreaks); the report is on hold (until an earlier report to emmeans is answered).",
     "fixedIn": null,
     "followUp": [],
     "notes": ""

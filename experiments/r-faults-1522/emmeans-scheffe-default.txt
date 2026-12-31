@@ -1,0 +1,12 @@
+emmeans 2.0.4 
+ contrast  estimate       SE df t.ratio p.value
+ L effect  8.240741 2.105459 48   3.914  0.0038
+ M effect -1.759259 2.105459 48  -0.836  0.8731
+ H effect -6.481481 2.105459 48  -3.078  0.0330
+
+Results are averaged over the levels of: wool 
+P value adjustment: scheffe method with rank 3 
+Results are averaged over the levels of: wool
+P value adjustment: scheffe method with rank 3
+rank 2 given: 0.001296947 0.707106055 0.013243226 
+from the F distribution, rank 2: 0.001296947 0.707106055 0.013243226 , rank 3: 0.003793955 0.873133660 0.033007353 

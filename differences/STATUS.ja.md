@@ -2,13 +2,13 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1781 件 (箇条書き 1334、表の行 447)、報告 158 件。
+項目 1782 件 (箇条書き 1335、表の行 447)、報告 158 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 299 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 300 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 168 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 740 | rStats.js の設計上の選択 |
@@ -20,7 +20,7 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1547 | 該当しない |
+| `n/a` | 1548 | 該当しない |
 | `suspected` | 11 | 疑い |
 | `confirmed` | 171 | 確定 |
 | `not-a-bug` | 52 | 誤りではない |
@@ -28,7 +28,7 @@
 
 ## 確認
 
-確認済み 1781 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1782 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -43,7 +43,7 @@
 | パラメトリック生存時間回帰 | 11 |  |  |  | 10 |  |  | 1 |
 | 試験デザインの標本サイズと検出力 | 36 | 6 | 5 | 11 | 14 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
-| 混合モデルの confint と simulate | 22 | 4 | 8 | 3 | 7 |  |  |  |
+| 混合モデルの confint と simulate | 23 | 5 | 8 | 3 | 7 |  |  |  |
 | 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 15 |  | 2 | 4 | 8 | 1 |  |  |
 | 多変量解析: manova・lda・cancor | 12 |  | 2 | 2 | 5 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 33 | 4 | 7 | 7 | 14 | 1 |  |  |
@@ -92,7 +92,7 @@
 | 一般化線形モデル (`generalized-linear-models`) | 98 | 16 | 30 | 6 | 35 | 7 | 1 | 3 |
 | モデル選択 (`model-selection`) | 10 |  |  |  | 8 | 1 | 1 |  |
 | 回帰 (`regression`) | 172 | 31 | 36 | 4 | 85 | 7 | 1 | 8 |
-| 混合モデル (`mixed-models`) | 111 | 18 | 26 | 12 | 49 |  | 3 | 3 |
+| 混合モデル (`mixed-models`) | 112 | 19 | 26 | 12 | 49 |  | 3 | 3 |
 | 生存時間解析 (`survival-analysis`) | 140 | 9 | 34 | 15 | 75 | 1 | 4 | 2 |
 | メタ分析 (`meta-analysis`) | 96 | 17 | 16 | 6 | 46 | 6 | 2 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 58 | 8 | 11 | 5 | 28 |  | 5 | 1 |
@@ -113,7 +113,7 @@
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 505 | 78 | 118 | 39 | 241 | 13 | 8 | 8 |
-| `lme4` | 73 | 11 | 15 | 8 | 34 |  | 3 | 2 |
+| `lme4` | 74 | 12 | 15 | 8 | 34 |  | 3 | 2 |
 | `metafor` | 54 | 12 | 12 | 3 | 21 | 6 |  |  |
 | `emmeans` | 51 | 9 | 11 | 4 | 21 |  | 4 | 2 |
 | `MASS` | 46 | 8 | 14 | 3 | 17 | 2 | 1 | 1 |
@@ -215,10 +215,10 @@
 | `exact` | 54 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | 大きな規模: 速さ、メモリ、大きさの上限 | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 132 | 入出力: 名前、引数、オプション、結果の形 | 1 | 24 | 8 | 85 | 5 | 9 |  |
-| `output` | 273 | メッセージ、警告、表示、ラベル | 17 | 50 | 21 | 160 | 10 | 5 | 10 |
+| `output` | 274 | メッセージ、警告、表示、ラベル | 18 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | 信頼区間と予測区間 | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
 | `p-values` | 111 | p 値と検定統計量 | 22 | 15 | 16 | 52 | 6 |  |  |
-| `r-version` | 94 | R やパッケージの版による | 33 | 12 | 23 | 20 | 4 |  | 2 |
+| `r-version` | 95 | R やパッケージの版による | 34 | 12 | 23 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 189 | 重み (ケース・度数・抽出) | 17 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -279,7 +279,7 @@
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 12 | 5 | 1 | 3 | 3 |  |  |  |
+| 1.52.2 | 13 | 6 | 1 | 3 | 3 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -437,7 +437,7 @@
 | R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  | 2026-12-31 | D1769 |
 | R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | 候補 |  | 2026-12-31 | D1770 |
 | R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | 候補 |  | 2026-12-31 | D1771 |
-| R153 | emmeans | adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits) | 候補 |  | 2027-01-01 | D1772 |
+| R153 | emmeans | adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large | 候補 |  | 2027-01-01 | D1772 |
 | R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | 取り下げ |  | 2027-01-01 | D1773 |
 | R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | 取り下げ |  | 2027-01-01 | D1774 |
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | 取り下げ |  | 2027-01-01 | D1778 |
@@ -580,7 +580,7 @@
 | D1751 | 確定 | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
 | D1696 | 確定 | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1548 | 確定 | emmeans, ordinal | R080, R081 | clm の emtrends (emtrends; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。 y ~ x * B では 1 行だけで … |
-| D1772 | 確定 | emmeans | R153 | emmeans の Scheffé の調整は options(digits) で変わります (emmeans 2.0.4): digits が 16 以上だと、3 つの平均の "eff" の対比の階数が 2 ではなく … |
+| D1772 | 確定 | emmeans | R153 | emmeans の Scheffé の調整は、階数を大きく数えすぎることがあります (emmeans 2.0.4 と 2.0.5): 対比に残る 1e-16 ほどの丸めが 0 とみなされず、区間も p … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 確定 | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
 | D1560 | 確定 | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
@@ -735,7 +735,7 @@
 - R150 candidate: decide whether to send (car: summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9))
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)
-- R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits))
+- R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank can be too high, and so the intervals too wide and the p-values too large)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 

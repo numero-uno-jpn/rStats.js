@@ -104,3 +104,20 @@ describe("geeglm with one far value of a covariate", () => {
     expect(fit.scale).toBeLessThan(1);
   });
 });
+
+describe("glmer on separated data", () => {
+  const d = {
+    x1: [101, 119, 143, 129, 94, 87, 126, 135, 117, 139, 127, 109, 134, 111, 109, 113, 134, 132, 115, 118, 125, 137, 119, 97, 87, 120, 111, 116, 113, 108, 138, 116, 130, 93, 119, 94, 134, 139, 144, 108],
+    x2: [15, 23.6, 27.8, 26.7, 27.6, 23.2, 26.4, 30.8, 26.7, 29.4, 22.8, 28.2, 33.2, 21.1, 24.3, 32.7, 23.5, 17.4, 22.5, 23.8, 27.2, 27.8, 31.2, 21.5, 23.3, 20.6, 26.2, 22, 26, 24.1, 28.7, 24.4, 24.1, 12.5, 20.9, 19.1, 24.8, 20.1, 25.9, 28],
+    g: ["drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "drug", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo", "placebo"],
+    id: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+    y: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1],
+  };
+  it("reaches the maximum (lme4: -8.959662557, theta 40.604)", () => {
+    // it stopped at -8.96919 (experiments/glmer-separated-1522/log.ja.md)
+    const fit = glmer("y ~ x1 + x2 + g + (1 | id)", d, { family: "binomial" });
+    expect(fit.logLik).toBeGreaterThan(-8.959664);
+    expect(fit.theta[0]).toBeCloseTo(40.604, 2);
+    expect(fit.warnings.some((w) => /may be separated/.test(w))).toBe(true);
+  });
+});

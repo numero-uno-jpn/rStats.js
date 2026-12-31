@@ -285,7 +285,6 @@ const PROFILE = "D0672, D1050: the profile limits: rStats.js's are the roots of 
 const PROFILE_BAD = "D0672: R's profile of a glmer fit is not monotonic (\"non-monotonic profile\", \"bad spline fit ...: falling back to linear interpolation\"): its limits are straight-line interpolations in a table that does not cross the cutoff where rStats.js's root is";
 const PROFILE_FAILS = "D1104 (NEW-mixed-6, r-fails): lme4's profile of a glmer fit stops (\"profiling detected new, lower deviance\": its fit had stopped short, D0542; \"Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only\"); rStats.js gives the limits";
 const SEPARATION_WARNING = "D1042: glmer on separated data: rStats.js warns (\"fitted means numerically 0 or 1 occurred\"), lme4 does not";
-const GLMER_FAILS = "D1102 (NEW-mixed-4): glmer of a binomial response on 6 or 8 rows in groups of two (smallN) whose fixed part is separated (a level or a side of x with all successes or all failures: glm warns that the data may be separated; experiments/w147/w1num/c5-sep.mts): there is no finite maximum, rStats.js gives the lowest point reached with a warning (an error before 1.52.2), lme4 returns where its optimiser stopped (coefficients near 20, standard errors near 1e3)";
 const CROSSED_THETA = "D1105 (NEW-mixed-7, r-bug): simulate (and bootMer) of a fit with two terms, re.form keeping the first ((1 | S) of y ~ A + (1 | S) + (1 | I)): lme4 draws the second term's effects with the first term's theta (0.507 for I's 2.223: the draws are 0.228 times rStats.js's, experiments/check1351-emmixed-mixedprobe1.txt P5); rStats.js with the term's own";
 /** The error of rStats.js's call of the case ("" where it returns) */
 function simError(c: FuzzCase): string {
@@ -400,7 +399,6 @@ export const KNOWN: KnownFuzz[] = [
   ...["confint.lmer", "confint.glmer", "simulate.lmer", "simulate.glmer"].map((fn) => ({ fn, when: (c: FuzzCase) => flatTheta(c) && (c.fn === "simulate.glmer" || diffSize(c) <= 1e3 * thetaGap(c)), reason: MIXED_FLAT })),
   // (only the warnings differ: the numbers within the comparison's tolerance)
   { fn: "confint.glmer", when: (c) => !rWarns(/./)(c) && (jsResult(c)?.warnings as string[] | undefined)?.some((w) => /fitted means numerically 0 or 1/.test(w)) === true && diffSize(c) <= 1e-6, reason: SEPARATION_WARNING },
-  { fn: "confint.glmer", when: (c) => has(c, "smallN") && fitError(c) === "" && isGlmer(c) && (jsFit(c)?.warnings ?? []).some((w) => /fitted means numerically 0 or 1/.test(w)) && c.r.error === undefined, reason: GLMER_FAILS },
 ];
 
 // ---- the parts: the comparison split over test files, each under the test timeout (1.35.1 P3j; FuzzPart) ----

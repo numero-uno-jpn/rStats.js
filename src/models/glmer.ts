@@ -405,6 +405,14 @@ function scaledStructure(s: GlmerStructure, ez: readonly number[], ex: readonly 
   };
 }
 
+/** The share of X'WX (W the prior weights) added to the information of the fixed effects on separated data */
+const SEPARATED_INFORMATION = 1e-3;
+
+/** m + c X'WX, W the prior weights */
+function withFloor(m: readonly (readonly number[])[], x: readonly (readonly number[])[], weights: ArrayLike<number>, c: number): number[][] {
+  return m.map((row, i) => row.map((v, j) => v + c * x.reduce((sum, xk, k) => sum + weights[k]! * xk[i]! * xk[j]!, 0)));
+}
+
 /**
  * The upper-triangular Cholesky factor R (column-major) of M / φ, M = R_X'R_X: the metric of the fixed effects in the
  * minimisation. Where M is not positive definite (to rounding), the diagonal of the square roots of its diagonal
@@ -850,12 +858,15 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     }
     const held = minimum?.held;
     const familyName = s.family.family;
+    const isAtBoundary = (mu: ArrayLike<number>, separated: boolean | undefined): boolean =>
+      (familyName === "binomial" || familyName === "poisson") &&
+      (separated === true || Array.from(mu).some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10))));
     /** Whether a mean at (θ', β') lies at the boundary of the family's range */
     const atBoundary = (theta: readonly number[], beta: readonly number[] | undefined, uStart: number[] | undefined): boolean => {
       if (familyName !== "binomial" && familyName !== "poisson") return false;
       const o = uStart === undefined ? {} : { uStart };
       const r = beta === undefined ? glmerDeviance(sc, theta, undefined, 0) : glmerDeviance(sc, theta, beta, 1, o);
-      return r.separated || r.mu.some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10)));
+      return isAtBoundary(r.mu, r.separated);
     };
     /** Whether a minimisation ended on separated data without a minimum */
     let endless = false;
@@ -901,7 +912,12 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       /** The start of the conditional mode where u = 0 is outside the family's range (glmerDeviance's uStart) */
       const uStart = r0.u;
       const phi = s.family.family === "binomial" || s.family.family === "poisson" ? 1 : r0.devResid / s.weights.reduce((a, b) => a + b, 0);
-      const rFactor = metricFactor(r0.rxtrx!, phi);
+      // (separated data: the information along a direction in which the coefficients have no finite maximum is about 0 at
+      // the joint mode, and a small step of z along it changed the linear predictor by thousands, to where the deviance
+      // cannot be evaluated: the trust region shrank to 1e-10 for every coefficient, and the search ended far from the
+      // maximum, at its limit of iterations. There SEPARATED_INFORMATION of X'X is added; 1.52.2)
+      const information = isAtBoundary(r0.mu, r0.separated) ? withFloor(r0.rxtrx!, sc.x, s.weights, SEPARATED_INFORMATION * phi) : r0.rxtrx!;
+      const rFactor = metricFactor(information, phi);
       const betaOf = (x: readonly number[]): number[] => {
         const z = Float64Array.from(x.slice(nFirst));
         backSolve(rFactor, p, z);
@@ -1000,8 +1016,8 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     };
     // (of a point of a profile: the coefficient that is held may separate the data)
     let fallback: Estimate | undefined;
-    // (the first start ended on separated data without a minimum: the lowest of all the points reached is the fit)
-    const withoutMinimum = estimate !== undefined && endless;
+    // (the first start ended on separated data, with or without a minimum: the lowest of all the points reached is the fit)
+    const withoutMinimum = estimate !== undefined && (endless || (further && separated(estimate)));
     const tryFrom = (run: () => Estimate | undefined): void => {
       try {
         const other = run();
