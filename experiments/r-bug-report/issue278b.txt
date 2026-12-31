@@ -1,0 +1,45 @@
+    arima    arima0 
+-522.4730 -525.5117 
+   arima   arima0 
+1054.946 1061.023 
+      phi     arima    arima0 
+   0.9999 -657.6387 -657.6387 
+       phi      arima     arima0 
+   0.99994 -657.89603 -657.89603 
+Error in solve.default(res$hessian * n.used) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+Calls: print -> do.call -> <Anonymous> -> solve -> solve.default
+Execution halted
+======= try() around the loop
+    arima    arima0 
+-522.4730 -525.5117 
+   arima   arima0 
+1054.946 1061.023 
+      phi     arima 
+   0.9999 -657.6387 
+      phi    arima0 
+   0.9999 -657.6387 
+       phi      arima 
+   0.99994 -657.89603 
+       phi     arima0 
+   0.99994 -657.89603 
+Error in solve.default(res$hessian * n.used) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+       phi     arima0 
+   0.99996 -658.09973 
+Error in solve.default(res$hessian * n.used) : 
+  Lapack routine dgesv: system is exactly singular: U[1,1] = 0
+       phi     arima0 
+   0.99999 -658.79433 
+      loglik       sigma2         nobs 
+-228.2419883    0.8698704  168.0000000 
+      loglik       sigma2         nobs 
+-232.6035100    0.8723991  168.0000000 
+[1] "R version 4.6.2 (2026-10-29)"
+======= R-devel, the lines that differ
+24,25c24,25
+< -232.6035100    0.8723991  168.0000000 
+< [1] "R version 4.6.2 (2026-10-29)"
+---
+> -232.6035098    0.8723991  168.0000000 
+> [1] "R Under development (unstable) (2026-12-13 r91079)"

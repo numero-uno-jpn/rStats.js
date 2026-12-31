@@ -614,8 +614,10 @@ function stepped(x: readonly (readonly number[])[], beta: readonly number[], del
  * Fisher scoring has no control of its steps: from a start at fitted means near 0 or 1 (an outlying covariate value, a
  * group whose responses are all 0) one can pass far beyond the solution, to where the weights are 0 ("singular working
  * information matrix"). Then again in short steps: the solution of the estimating equations is the same (1.52.1,
- * geeglm#2400039855). `fit` gives undefined where the short steps do not converge, as on separated data, whose solution
- * is at infinity: the error stands. Not with a maxit below the default, which asks for the iterations themselves
+ * geeglm#2400039855). On separated data, whose solution is at infinity, they do not converge either: the fit is then the
+ * last point reached, with the warning that it did not converge (1.52.2; until then an error, in one order of the rows
+ * and not in another; geeglm#4000000921). `fit` gives undefined where there is no such fit: the error stands. Not with a
+ * maxit below the default, which asks for the iterations themselves
  */
 function withShortSteps<T>(maxit: number, fit: (short: boolean, most: number) => T | undefined): T {
   try {
@@ -880,11 +882,21 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
     let alpha = alphaStart, bread = identity(p), converged = false, iteration = 0;
     const betaStart = beta, scaleStart = scale;
     // (an exact fit, as of a constant response, has no solution either: its scale is 0 but for rounding)
-    const settled = (): boolean => converged && (scaleFix || scale > 1e-10);
+    const isExact = (): boolean => !(scaleFix || scale > 1e-10);
+    // (only then is a point on the way a result; a constant response, which has none, stays an error)
+    const isSeparated = startFit.warnings.some((w) => /may be separated|numerically 0/.test(w));
     const iterate = (short: boolean, most: number) => {
       beta = betaStart; scale = scaleStart; alpha = alphaStart; converged = false;
+      let last: { step: ReturnType<typeof geeStep>; beta: number[]; alpha: number[]; scale: number } | undefined;
       for (iteration = 1; iteration <= most; iteration++) {
-        const step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
+        let step: ReturnType<typeof geeStep>;
+        try { step = geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor); } catch (error) {
+          // (on the way to a solution at infinity: the last point with a working information matrix)
+          if (!short || !last || !isSeparated || !(scaleFix || last.scale > 1e-10)) throw error;
+          ({ beta, alpha, scale } = last); bread = last.step.bread; iteration--;
+          return last.step;
+        }
+        last = { step, beta, alpha, scale };
         const next = stepped(x, beta, step.delta, short);
         if (next.some((v) => !Number.isFinite(v))) throw new Error("non-finite coefficient in GEE iteration");
         const before = [...back(beta), ...alpha, iteration === 1 ? startScale : scale];
@@ -906,7 +918,7 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
         }
         if (noise.length > 0 && changesWithin(before, after, epsilon, noise)) { converged = true; break; }
       }
-      if (short && !settled()) return undefined;
+      if (short && (isExact() || !(converged || isSeparated))) return undefined;
       if (!converged) iteration = most;
       return geeStep(x, y, beta, offset, weights, family, clusterGroups, waves, corstr, alpha, scale, zcor);
     };
@@ -923,8 +935,8 @@ function geeglmFit(formula: string, data: DataFrame, options: GeeOptions, frame:
       inverse(independentStep.bread);
     } catch (error) {
       independentStep = undefined;
-      if (!converged && maxit >= 25) finalStep = iterate(false, Math.max(maxit, SHORT_STEPS)) ?? finalStep;
-      if (!settled()) throw error;
+      if (!converged && maxit >= 25) finalStep = withShortSteps(Math.max(maxit, SHORT_STEPS), iterate);
+      if (isExact() || !(converged || isSeparated)) throw error;
     }
     if (!converged) warnings.add("geeglm did not converge in " + iteration + " iterations");
     bread = finalStep.bread;
