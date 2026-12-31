@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { glmNb } from "../src/entries/regression.js";
-import { glmer } from "../src/entries/mixed.js";
+import { glmer, lmer } from "../src/entries/mixed.js";
 import { coords, coxph, coxZph, roc } from "../src/entries/tests.js";
 
 // Found by the differential fuzzing for 1.52.2 (nucbox, watch1522j)
@@ -70,5 +70,17 @@ describe("coxZph on separated data", () => {
     const fit = coxph("Surv(time, status) ~ x1 + g + x1:g", d);
     expect(fit.coefficients.map(Number.isNaN)).toEqual([false, false, true, false, false, true, false]);
     close(coxZph(fit).chisq, [0.231234555, 2.2551809358, 2.2661106907, 9.6375283388]);
+  });
+});
+
+describe("lmer with one far value of a covariate that has a random slope", () => {
+  it("has the same fit from every origin (lmer#7000185808)", () => {
+    const d = { x1: [0.1, 9999.3, -0.4, -0.5, -0.1, -0.7, 0.5, -0.2, -0.6, -0.3, -0.1, -0.8, -1, 0.7, 0.4, 0.5, -0.5, 0.2, -0.9, -1, -0.9, -0.2, 1, 0.4, 0, 0.3, -0.9, 0.5, 0.5, 0.3, 0.8, -0.2, -0.1, -1.2, 0.5], x2: [46.4, 40.6, 50.1, 59.2, 68, 40.6, 58.2, 48.9, 37, 60.2, 48, 37.8, 44, 33.1, 49.4, 72, 57.8, 45.4, 54.3, 41.3, 42.3, 46.7, 47.3, 52, 55.3, 54.5, 53.1, 43.9, 57.7, 68.1, 62.7, 41.2, 61.5, 37.6, 62.7], y: [89, 121, 125, 141, 108, 160, 112, 135, 138, 148, 99, 112, 153, 102, 92, 87, 139, 119, 143, 140, 159, 88, 72, 320, 109, 84, 134, 81, 89, 104, 46, 111, 98, 117, 61], id: ["s1", "s1", "s1", "s1", "s1", "s2", "s2", "s2", "s2", "s2", "s3", "s3", "s3", "s3", "s3", "s4", "s4", "s4", "s4", "s4", "s5", "s5", "s5", "s5", "s5", "s6", "s6", "s6", "s6", "s6", "s7", "s7", "s7", "s7", "s7"], w: [0.0652, 243, 0.863, 3.1, 0.127, 0.494, 2, 0.0316, 0.173, 1.4, 0.219, 3.43, 1.19, 2.42, 1.26, 33.3, 4.83, 1.77, 2.56, 74, 0.431, 16.9, 2.84, 0.559, 0.797, 0.0938, 0.0826, 11.8, 2.65, 4.96, 11.6, 0.331, 0.75, 0.108, 0.64] };
+    const at = (origin: number) => lmer("y ~ x1 + x2 + (x1 | id)", { ...d, x1: d.x1.map((v) => v + origin) }, { weights: "w" });
+    // (before 1.52.2: "the minimisation of the criterion over theta did not converge" at the first)
+    const [here, there] = [at(0), at(-263)];
+    expect(here.logLik).toBeCloseTo(-183.193527, 4);
+    expect(here.logLik).toBeCloseTo(there.logLik, 4);
+    expect(here.sigma / there.sigma).toBeCloseTo(1, 3);
   });
 });
