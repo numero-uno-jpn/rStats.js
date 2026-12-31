@@ -6,7 +6,7 @@
 // with the R Package ordinal" (the vignette clm_article: the model, the Jacobians of the threshold structures, the
 // algorithm of its appendix A), McCullagh (1980), Agresti (2010), and experiments/ordinal125-log.md.
 
-import { pnorm, qnorm } from "../distributions/normal.js";
+import { pnorm1, qnorm } from "../distributions/normal.js";
 import { qlogis } from "../distributions/logistic.js";
 import { qcauchy } from "../distributions/cauchy.js";
 import { chol, chol2inv } from "../linalg/chol.js";
@@ -54,7 +54,7 @@ export function linkLogCdf(t: number, link: ClmLink, upper = false): number {
     case "logit":
       return upper ? -softplus(t) : -softplus(-t);
     case "probit":
-      return pnorm(t, { lowerTail: !upper, logP: true }) as number;
+      return pnorm1(t, 0, 1, !upper, true);
     case "cauchit": {
       // F(t) = 1/2 + atan(t)/π; the smaller tail is atan(1/|t|)/π
       const s = upper ? -t : t;
@@ -326,105 +326,149 @@ export function clmEvaluate(p: ClmProblem, psi: readonly number[], derivatives =
   // the offset as a column whose coefficient is gamma = exp(-kappa): the derivatives in zeta through it by the chain rule
   const { nA, pX, pS, total } = clmSizes(p), at = nA + pX;
   const gamma = Math.exp((p.offsetLog ?? 0) - c.reduce((s, v, t) => s + v * psi[at + t]!, 0));
-  const { sCentre: _c, ...rest } = p;
-  void _c;
-  const wide: ClmProblem = { ...rest, X: p.X.map((r, i) => [...r, p.offset[i]!]), offset: p.offset.map(() => 0) };
-  const e = evaluateProblem(wide, [...psi.slice(0, at), gamma, ...psi.slice(at)], derivatives);
+  const e = evaluateProblem(offsetAsColumn(p), [...psi.slice(0, at), gamma, ...psi.slice(at)], derivatives);
   if (!derivatives) return e;
-  const J = Array.from({ length: total + 1 }, (_, i) => {
-    const row = new Array<number>(total).fill(0);
-    if (i < at) row[i] = 1;
-    else if (i > at) row[i - 1] = 1;
-    else for (let t = 0; t < pS; t++) row[at + t] = -c[t]! * gamma;
+  // (the column of gamma, times d gamma / d zeta_t, added to that of zeta_t; `0 +`: no -0)
+  const G = e.gradient, H = e.hessian, by = c.map((v) => -v * gamma);
+  const gradient = new Array<number>(total);
+  for (let j = 0; j < at; j++) gradient[j] = 0 + G[j]!;
+  for (let t = 0; t < pS; t++) gradient[at + t] = by[t] === 0 ? 0 + G[at + 1 + t]! : by[t]! * G[at]! + G[at + 1 + t]!;
+  const inZeta = H.map((r) => {
+    const row = new Array<number>(total);
+    for (let j = 0; j < at; j++) row[j] = r[j]!;
+    for (let t = 0; t < pS; t++) row[at + t] = by[t] === 0 ? r[at + 1 + t]! : r[at]! * by[t]! + r[at + 1 + t]!;
     return row;
   });
-  const gradient = Array.from({ length: total }, (_, j) => J.reduce((s, r, i) => (r[j] === 0 ? s : s + r[j]! * e.gradient[i]!), 0));
-  const HJ = e.hessian.map((r) => Array.from({ length: total }, (_, j) => J.reduce((s, jr, i) => (jr[j] === 0 ? s : s + r[i]! * jr[j]!), 0)));
-  const hessian = Array.from({ length: total }, (_, k) => Array.from({ length: total }, (_, j) =>
-    J.reduce((s, jr, i) => (jr[k] === 0 ? s : s + jr[k]! * HJ[i]![j]!), 0) + (k >= at && j >= at ? e.gradient[at]! * c[k - at]! * c[j - at]! * gamma : 0)));
+  const hessian = Array.from({ length: total }, (_, k) => {
+    const row = new Array<number>(total);
+    if (k < at) { for (let j = 0; j < total; j++) row[j] = 0 + inZeta[k]![j]!; return row; }
+    const f = by[k - at]!, own = inZeta[k + 1]!, first = inZeta[at]!;
+    for (let j = 0; j < total; j++) row[j] = (f === 0 ? own[j]! : f * first[j]! + own[j]!) + (j >= at ? G[at]! * c[k - at]! * c[j - at]! * gamma : 0);
+    return row;
+  });
   return { value: e.value, gradient, hessian };
 }
 
+/** The problems of {@link clmEvaluate} with the offset as a column of X, by the problem they are made from */
+const WIDE = new WeakMap<ClmProblem, ClmProblem>();
+
+function offsetAsColumn(p: ClmProblem): ClmProblem {
+  let wide = WIDE.get(p);
+  if (wide === undefined) {
+    const { sCentre: _c, ...rest } = p;
+    void _c;
+    wide = { ...rest, X: p.X.map((r, i) => [...r, p.offset[i]!]), offset: p.offset.map(() => 0) };
+    WIDE.set(p, wide);
+  }
+  return wide;
+}
+
+/**
+ * The likelihood of {@link clmEvaluate}, the inner loop of the searches of clm and clmConfint (up to 1e5 calls for a
+ * limit). What rows share (the thresholds, exp of a scale) is computed once, and terms that are 0 are not added; the
+ * operations and their order are otherwise those of the formulas, so that the sums do not depend on it
+ */
 function evaluateProblem(p: ClmProblem, psi: readonly number[], derivatives: boolean): ClmEvaluation {
   const { nA, a, nN, pX, pS, total } = clmSizes(p);
-  const m = p.J - 1;
+  const m = p.J - 1, at = nA + pX, n = p.y.length, { tJac, link } = p;
   const g = derivatives ? new Array<number>(total).fill(0) : [];
-  const H = derivatives ? Array.from({ length: total }, () => new Array<number>(total).fill(0)) : [];
-  let value = 0;
+  const h = new Float64Array(derivatives ? total * total : 0);
+  const hessian = (): number[][] => (derivatives ? Array.from({ length: total }, (_, s) => {
+    const row = new Array<number>(total);
+    for (let t = 0; t < total; t++) row[t] = h[s * total + t]!;
+    return row;
+  }) : []);
   const inside = p.inThresholds?.some((v) => v) === true ? p.inThresholds : undefined;
-  const dU = new Array<number>(total), dL = new Array<number>(total);
-  for (let i = 0; i < p.y.length; i++) {
+  const dU = new Float64Array(derivatives ? total : 0), dL = new Float64Array(derivatives ? total : 0), active = new Int32Array(derivatives ? total : 0);
+  const theta = (Ni: readonly number[], j: number): number => {
+    let s = 0;
+    const row = tJac[j]!;
+    for (let c = 0; c < nN; c++) {
+      const nc = Ni[c]!;
+      if (nc === 0) continue;
+      for (let q = 0; q < a; q++) s += nc * row[q]! * psi[c * a + q]!;
+    }
+    return s;
+  };
+  // (without nominal effects the rows share their thresholds)
+  const shared = new Float64Array(nN === 1 ? m : 0);
+  let sharedN = NaN, logSigma = NaN, sigma = NaN, value = 0;
+  for (let i = 0; i < n; i++) {
     const w = p.weights[i]!;
     if (w === 0) continue;
     const k = p.y[i]!;
     const Ni = p.N[i]!, Xi = p.X[i]!, Si = p.S[i]!;
+    if (nN === 1 && Ni[0] !== sharedN) {
+      sharedN = Ni[0]!;
+      for (let j = 0; j < m; j++) shared[j] = theta(Ni, j);
+    }
     let lin = p.offset[i]!;
     for (let r = 0; r < pX; r++) lin += Xi[r]! * psi[nA + r]!;
     let ls = p.scaleOffset[i]!;
-    for (let t = 0; t < pS; t++) ls += Si[t]! * psi[nA + pX + t]!;
-    const sigma = Math.exp(ls);
+    for (let t = 0; t < pS; t++) ls += Si[t]! * psi[at + t]!;
+    if (ls !== logSigma) { logSigma = ls; sigma = Math.exp(ls); }
     // (the scale of the thresholds, and of the rest)
-    const sigmaT = inside === undefined ? sigma : Math.exp(Si.reduce((acc, v, t) => (inside[t] === true ? acc : acc + v * psi[nA + pX + t]!), p.scaleOffset[i]!));
-    const etaL = inside === undefined || lin === 0 ? 0 : lin / sigma;
-    const eta = (j: number): number => (inside === undefined ? (theta(j) - lin) / sigma : theta(j) / sigmaT - etaL);
-    const theta = (j: number): number => {
-      let s = 0;
-      const row = p.tJac[j]!;
-      for (let c = 0; c < nN; c++) {
-        const nc = Ni[c]!;
-        if (nc === 0) continue;
-        for (let q = 0; q < a; q++) s += nc * row[q]! * psi[c * a + q]!;
-      }
-      return s;
-    };
-    const u = k === m ? Infinity : eta(k);
-    const l = k === 0 ? -Infinity : eta(k - 1);
+    let sigmaT = sigma, etaL = 0;
+    if (inside !== undefined) {
+      let lt = p.scaleOffset[i]!;
+      for (let t = 0; t < pS; t++) if (inside[t] !== true) lt += Si[t]! * psi[at + t]!;
+      sigmaT = Math.exp(lt);
+      if (lin !== 0) etaL = lin / sigma;
+    }
+    let u = Infinity, l = -Infinity;
+    if (k < m) { const th = nN === 1 ? shared[k]! : theta(Ni, k); u = inside === undefined ? (th - lin) / sigma : th / sigmaT - etaL; }
+    if (k > 0) { const th = nN === 1 ? shared[k - 1]! : theta(Ni, k - 1); l = inside === undefined ? (th - lin) / sigma : th / sigmaT - etaL; }
     if (!derivatives) {
-      const logP = logCategoryProbability(u, l, p.link);
-      if (!(logP > -Infinity)) return { value: Infinity, gradient: g, hessian: H };
+      const logP = logCategoryProbability(u, l, link);
+      if (!(logP > -Infinity)) return { value: Infinity, gradient: g, hessian: [] };
       value -= w * logP;
       continue;
     }
-    const ct = categoryTerms(u, l, p.link);
-    if (ct === undefined) return { value: Infinity, gradient: g, hessian: H };
+    const ct = categoryTerms(u, l, link);
+    if (ct === undefined) return { value: Infinity, gradient: g, hessian: hessian() };
     value -= w * ct.logP;
     // dη/dψ at both ends (0 at an infinite end)
-    const fill = (d: number[], j: number, eta: number, present: boolean): void => {
-      if (!present) { d.fill(0); return; }
-      const row = p.tJac[j]!;
+    for (let end = 0; end < 2; end++) {
+      const d = end === 0 ? dU : dL, j = end === 0 ? k : k - 1, eta = end === 0 ? u : l;
+      if (j < 0 || j >= m) { d.fill(0); continue; }
+      const row = tJac[j]!;
       for (let c = 0; c < nN; c++) for (let q = 0; q < a; q++) d[c * a + q] = (Ni[c]! * row[q]!) / sigmaT;
       for (let r = 0; r < pX; r++) d[nA + r] = -Xi[r]! / sigma;
-      for (let t = 0; t < pS; t++) d[nA + pX + t] = (inside?.[t] === true ? etaL : -eta) * Si[t]!;
-    };
-    fill(dU, k, u, k < m);
-    fill(dL, k - 1, l, k > 0);
-    const Auu = ct.gu - ct.ru * ct.ru, All = -ct.gl - ct.rl * ct.rl, Aul = ct.ru * ct.rl;
+      for (let t = 0; t < pS; t++) d[at + t] = (inside?.[t] === true ? etaL : -eta) * Si[t]!;
+    }
+    const { ru, rl } = ct, Auu = ct.gu - ru * ru, All = -ct.gl - rl * rl, Aul = ru * rl;
+    // the parameters that the row depends on (all of them where a product overflows, whose product with 0 is NaN)
+    let count = 0, finite = Number.isFinite(Auu) && Number.isFinite(All) && Number.isFinite(Aul);
     for (let s = 0; s < total; s++) {
-      g[s] = g[s]! - w * (ct.ru * dU[s]! - ct.rl * dL[s]!);
-      const us = dU[s]!, ls2 = dL[s]!;
-      const Hs = H[s]!;
-      for (let t = 0; t <= s; t++) {
-        const ut = dU[t]!, lt = dL[t]!;
-        Hs[t] = Hs[t]! - w * (Auu * us * ut + All * ls2 * lt + Aul * (us * lt + ls2 * ut));
+      const us = dU[s]!, vs = dL[s]!;
+      if (us === 0 && vs === 0) continue;
+      active[count++] = s;
+      if (!Number.isFinite(Auu * us) || !Number.isFinite(All * vs) || !Number.isFinite(us) || !Number.isFinite(vs)) finite = false;
+    }
+    if (!finite) for (count = 0; count < total; count++) active[count] = count;
+    for (let x = 0; x < count; x++) {
+      const s = active[x]!, us = dU[s]!, vs = dL[s]!, uu = Auu * us, ll = All * vs, base = s * total;
+      g[s] = g[s]! - w * (ru * us - rl * vs);
+      for (let y = 0; y <= x; y++) {
+        const t = active[y]!, ut = dU[t]!, lt = dL[t]!;
+        h[base + t] = h[base + t]! - w * (uu * ut + ll * lt + Aul * (us * lt + vs * ut));
       }
     }
-    if (pS > 0) {
-      // the second derivatives of η: [linear, ζ_t] = −(∂η/∂linear) z_t, [ζ_s, ζ_t] = η z_s z_t
-      const add = (d: number[], eta: number, coef: number): void => {
-        if (coef === 0) return;
-        for (let t = 0; t < pS; t++) {
-          const zt = Si[t]!;
-          const it = nA + pX + t;
-          for (let s = inside?.[t] === true ? nA : 0; s < nA + pX; s++) H[it]![s] = H[it]![s]! - w * coef * (-d[s]! * zt);
-          for (let v = 0; v <= t; v++) H[it]![nA + pX + v] = H[it]![nA + pX + v]! - w * coef * (inside !== undefined && (inside[t] === true || inside[v] === true) ? -etaL : eta) * zt * Si[v]!;
-        }
-      };
-      if (k < m) add(dU, u, ct.ru);
-      if (k > 0) add(dL, l, -ct.rl);
+    // the second derivatives of η: [linear, ζ_t] = −(∂η/∂linear) z_t, [ζ_s, ζ_t] = η z_s z_t
+    if (pS > 0) for (let end = 0; end < 2; end++) {
+      const d = end === 0 ? dU : dL, eta = end === 0 ? u : l, coef = end === 0 ? ru : -rl;
+      if (coef === 0 || (end === 0 ? k >= m : k <= 0)) continue;
+      const wc = w * coef;
+      for (let t = 0; t < pS; t++) {
+        const zt = Si[t]!, base = (at + t) * total;
+        if (zt === 0 && finite && Number.isFinite(wc) && Number.isFinite(wc * eta) && Number.isFinite(wc * etaL)) continue;
+        for (let s = inside?.[t] === true ? nA : 0; s < at; s++) h[base + s] = h[base + s]! - wc * (-d[s]! * zt);
+        for (let v = 0; v <= t; v++) h[base + at + v] = h[base + at + v]! - wc * (inside !== undefined && (inside[t] === true || inside[v] === true) ? -etaL : eta) * zt * Si[v]!;
+      }
     }
   }
-  if (derivatives) for (let s = 0; s < total; s++) for (let t = 0; t < s; t++) H[t]![s] = H[s]![t]!;
-  return { value, gradient: g, hessian: H };
+  if (derivatives) for (let s = 0; s < total; s++) for (let t = 0; t < s; t++) h[t * total + s] = h[s * total + t]!;
+  return { value, gradient: g, hessian: hessian() };
 }
 
 const maxAbs = (v: readonly number[]): number => v.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
