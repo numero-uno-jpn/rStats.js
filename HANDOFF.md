@@ -19,10 +19,11 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **#264・#265 (R-bug-report)**: 新しい候補 19 件の検証結果を台帳に反映した (`experiments/r-bug-report/log.ja.md` の最後)。12 件がバグで報告の候補、7 件は報告しない (R148 は既報)。#265 の再現の出力も返信済み。作者への投稿はユーザーが行う。
 - **1.52.2 で直したもの** (nucbox は 2026-12-31 12:57 から反映済み): `glm` の分離したデータの階数と、共線の列がある `glmAnova` の表、引き算で作った共線の列 (`test/glmRank1522.test.ts`)。 cauchit の分離したデータでは、低い逸脱度まで進むようになった。
 - **61 種類の判定は済んだ** (2026-12-31、`experiments/fuzz-data-again/log.ja.md` の最後)。R の側 33、優劣なし 8、rStats.js の側 20。直したのは `glmer` (分離したデータで 50 秒の後にエラー)・`nls` (解の近くで止まる)・`coxph` (警告なしの NaN)。試験は `test/stoppedFits1522.test.ts`。nucbox の版にも反映済み (14:28)。R の誤りは D1772〜D1778、報告の候補 R153〜R156 (未送信)。再現は `experiments/r-faults-1522/`。
+- **meta の 200 種類の判定は済んだ** (2026-12-31、`experiments/fuzz-data-again/log.ja.md` の最後)。直したのは `polr` (分離)・`clm` (`scale` の最も高い山、D1779)・`arima` (単位によるエラー)。試験は `test/ordinalSearch1522.test.ts`・`test/arimaUnit1522.test.ts`。**nucbox の版には未反映** (差し替えは要確認。`--changed polr,clm,arima`)。検査の道具の直しと台帳は送った。
 - **#272 (rStats Studio から)**: 新しい関数 `gamesHowellIntervals` を入れた (`TukeyHSD` と同じ欄に `df` と `confLevel`。p 値は `gamesHowellTest` と同じ)。試験は `test/gamesHowellIntervals.test.ts`、R の式どおりの計算と PMCMRplus の p 値は `experiments/games-howell-1522/`。`rstatix` は R の検査の許可リストになく、比べていない。1.52.2 に入れる。**公開したら番号を知らせる。**
 - **#267 (rStats Studio から)**: `rCode` に、正確な検定の両側 p 値が R と違うときの注記 (D1764) を入れた (`src/rcode/ties.ts`、`test/rCodeTies1522.test.ts`)。手元のデータで p 値が変わるときだけ出し、R の式で渡されたときと計算が大きすぎるときは「まれに違う」。`boschlooTest` は前からの注記 (D0489) で足りるとした。1.52.2 に入れると返信済み (2026-12-31)。**公開したら番号と注記の形を知らせる。**
 - **#259**: rStats-Sheets が `reliability:random` の表の行「データの数」「両方の結果を比べられたもの」「関数」を読んでいる。**行の名前や値の形を変えるときは知らせる。**
-- **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` の 20〜30 秒、`rlm` の完全な共線、分離したデータの `coxZph`、`multinom` と `geeglm` で 1 件だけ極端に遅い例 (`multinom#2600001367`・`geeglm#2600001728`)、台帳の未判定 (R を使わない検査 `meta` の 200。R との比較は 0)、`multinom` のほぼ共線 (`multinom#2200029506`)、D1660 の sigma2、件数の少ない関数を増やす案。
+- **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` の 20〜30 秒、`rlm` の完全な共線、分離したデータの `coxZph`、`multinom` と `geeglm` で 1 件だけ極端に遅い例 (`multinom#2600001367`・`geeglm#2600001728`)、`arima` の単位で変わる低い山 (`2600003692` など)、`multinom` のほぼ共線 (`multinom#2200029506`)、D1660 の sigma2、件数の少ない関数を増やす案。
 
 ### ここまでの経緯 (2026-12-30 16:10 から)
 
