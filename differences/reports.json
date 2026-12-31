@@ -6686,5 +6686,121 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R153",
+    "title": "adjust = \"scheffe\": the rank, and so the intervals and p-values, depend on options(digits)",
+    "package": "emmeans",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1522/emmeans-scheffe-digits.R"
+    ],
+    "entries": [
+      "D1772"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R154",
+    "title": "coxph reports a log-likelihood above the maximum when the coefficients diverge",
+    "package": "survival",
+    "component": "",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1522/coxph-loglik-separated.R"
+    ],
+    "entries": [
+      "D1773"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R155",
+    "title": "geeglm(corstr = \"exchangeable\"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1)",
+    "package": "geepack",
+    "component": "",
+    "channel": "email",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1522/geeglm-exchangeable-singular.R"
+    ],
+    "entries": [
+      "D1774"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
+  },
+  {
+    "id": "R156",
+    "title": "glm(binomial(link = \"cauchit\")) drops a linearly independent column on separated data",
+    "package": "stats",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1522/glm-cauchit-rank.R"
+    ],
+    "entries": [
+      "D1778"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]

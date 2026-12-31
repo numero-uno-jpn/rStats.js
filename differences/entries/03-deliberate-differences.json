@@ -14453,6 +14453,60 @@
       ]
     },
     {
+      "id": "D1774",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`geeglm` with an exchangeable correlation estimated at its lower limit**: with clusters of 5 the moment estimate can reach -1/4, where the working correlation is singular. geepack returns the fit with standard errors near 1e-15 and p-values of 0, without a warning (and error code 0); rStats.js stops with \"singular working information matrix\".",
+        "ja": "- **exchangeable の相関が下限に推定される `geeglm`**: 5 行ずつのクラスターでは、モーメント推定値が -1/4 に達し、作業相関が特異になることがあります。geepack は警告なしで (エラーの符号も 0)、1e-15 ほどの標準誤差と 0 の p 値を返します。rStats.js は \"singular working information matrix\" で止まります。"
+      },
+      "functions": [
+        "geeglm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "standard errors of 1e-15 with error code 0 where 1 + 4 alpha is -2.2e-16"
+      },
+      "reports": [
+        "R155"
+      ],
+      "evidence": [
+        "experiments/r-faults-1522/geeglm-exchangeable-singular.R",
+        "experiments/r-faults-1522/geeglm-exchangeable-singular.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:geepack",
+        "topic:degenerate",
+        "topic:output",
+        "topic:p-values"
+      ]
+    },
+    {
       "id": "D1760",
       "kind": "item",
       "section": {

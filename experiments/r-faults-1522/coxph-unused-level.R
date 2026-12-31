@@ -1,0 +1,8 @@
+# A level of factor() in the formula that only rows left out for a missing value have (R 4.6.2, survival 3.8-12)
+library(survival)
+d <- data.frame(time = c(5, 8, 3, 9, 12, 7, 4, 10), status = c(1, 1, 0, 1, 1, 1, 1, 0), x = c(NA, 2, 1, 3, 2, 4, 3, 5), g = c(3, 1, 1, 2, 2, 1, 2, 1))
+try1 <- function(e) tryCatch(print(e()), error = function(e) cat("error:", conditionMessage(e), "\n"))
+cat("factor(g) in the formula\n"); try1(function() coef(coxph(Surv(time, status) ~ x + factor(g), data = d)))
+d2 <- transform(d, g = as.character(g)); cat("a character column\n"); try1(function() coef(coxph(Surv(time, status) ~ x + g, data = d2)))
+cat("lm, factor(g)\n"); try1(function() coef(lm(time ~ x + factor(g), data = d)))
+d3 <- d; d3$g <- c(3, 1, 1, 1, 1, 1, 1, 1); cat("one level left\n"); try1(function() coef(coxph(Surv(time, status) ~ x + factor(g), data = d3))); try1(function() coef(lm(time ~ x + factor(g), data = d3)))

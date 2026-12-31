@@ -1755,6 +1755,7 @@ export function fitCoxph(
     const loglik: [number, number] = [ev.loglik, ev.loglik];
     let factor = ev.info.map((row) => row.slice());
     let rank = cholFactor(factor, tolerChol);
+    const firstRank = Math.abs(rank);
     let step = cholSolve(factor, ev.score);
     let scoreTest = 0;
     for (let i = 0; i < p; i++) scoreTest += ev.score[i]! * step[i]!;
@@ -1819,7 +1820,7 @@ export function fitCoxph(
       }
     }
     // (the variance of a right-censored fit that ran out of iterations is that of the columns one by one)
-    return { beta, ev, loglik, rank, scoreTest, iter, inverse, ranOut, converged, diagonal: ranOut && start === undefined && maxIter > 1 };
+    return { beta, ev, loglik, rank, firstRank, scoreTest, iter, inverse, ranOut, converged, diagonal: ranOut && start === undefined && maxIter > 1 };
   };
   // Nearly collinear covariates (x + I(x^2), x * z with x far from 0: a calendar year, a date) are the model at the
   // origin, but the information squares what is left of a column outside the others: columns were dropped (as R's, NA)
@@ -1831,7 +1832,8 @@ export function fitCoxph(
   const plainFit = (): ReturnType<typeof newton> => newton(data, initial, iterMax);
   let model: ReturnType<typeof newton>;
   let inBasis: BasisFit | undefined;
-  const design = p > 1 && hasFarColumn(keep.map((i) => x[i]!)) ? stratumBasis(data, means.map((m, j) => ldexp(m, -shift[j]!) * scales[j]!)) : undefined;
+  const basisOfAll = (): ReturnType<typeof stratumBasis> => stratumBasis(data, means.map((m, j) => ldexp(m, -shift[j]!) * scales[j]!));
+  let design = p > 1 && hasFarColumn(keep.map((i) => x[i]!)) ? basisOfAll() : undefined;
   const lost = (m: ReturnType<typeof newton>): number[] =>
     iterMax > 0 && Math.abs(m.rank) < p ? m.inverse.flatMap((row, j) => (row[j] === 0 && !design!.basis.aliased.has(j) ? [j] : [])) : [];
   const fitInBasis = (): void => {
@@ -1864,6 +1866,12 @@ export function fitCoxph(
   if (design !== undefined && design.smallest < ILL_CONDITIONED) fitInBasis();
   else {
     model = plainFit();
+    // Also without a covariate far from 0, where the design has no nearly collinear columns: those of separated data lose
+    // their information as the coefficients grow, and one was NaN as if it were a combination of the others (1.52.2)
+    if (design === undefined && p > 1 && iterMax > 0 && Math.abs(model.rank) < p) {
+      const all = basisOfAll();
+      if (all.smallest >= ILL_CONDITIONED) design = all;
+    }
     // a column dropped though it is not aliased (the weights of the risk sets make it nearly collinear): the fit in the
     // basis is taken where it keeps more columns and is not below this one
     if (design !== undefined && iterMax > 0 && lost(model).length > 0) {
@@ -1871,7 +1879,8 @@ export function fitCoxph(
       fitInBasis();
       const [, own] = model.loglik,
         [, other] = plain.loglik;
-      if (!(lost(model).length < lost(plain).length && own >= other - 1e-9 * (1 + Math.abs(other)))) {
+      const margin = 1 + Math.abs(other);
+      if (!((lost(model).length < lost(plain).length && own >= other - 1e-9 * margin) || own > other + 1e-6 * margin)) {
         model = plain;
         inBasis = undefined;
       }
@@ -1964,6 +1973,10 @@ export function fitCoxph(
           // (or a column has no information left at the end, though it is no combination of the others)
           inBasis.held.forEach((h, j) => h && !design!.basis.aliased.has(j) && flagged.push(j + 1));
         }
+      }
+      // (the same of a fit in the columns themselves: a column that had information at the start)
+      if (inBasis === undefined && flagged.length === 0 && Math.abs(rank) < model!.firstRank) {
+        inverse.forEach((row, j) => row[j] === 0 && !design?.basis.aliased.has(j) && flagged.push(j + 1));
       }
       if (flagged.length > 0) {
         const what = start === undefined ? "coefficient" : "beta";

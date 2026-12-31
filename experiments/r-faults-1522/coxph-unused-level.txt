@@ -1,0 +1,13 @@
+factor(g) in the formula
+         x factor(g)2 factor(g)3 
+-0.2012467 -0.3246370         NA 
+a character column
+         x         g2 
+-0.2012467 -0.3246370 
+lm, factor(g)
+(Intercept)           x  factor(g)2 
+      4.375       0.875       1.625 
+one level left
+         x factor(g)3 
+-0.1319643         NA 
+error: contrasts can be applied only to factors with 2 or more levels 

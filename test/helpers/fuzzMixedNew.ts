@@ -252,6 +252,9 @@ function replicates(c: FuzzCase): "none" | "ok" | "jsFails" | "nearExact" | "wor
     // (D1052: lme4's refit failed, rStats.js's fits)
     if (e.every(Number.isNaN) && a.every(Number.isFinite)) out = out === "none" ? "ok" : out;
     else if (a.every(Number.isNaN) && e.every(Number.isFinite)) out = "jsFails";
+    // (a refit of a glmer on separated data, without a finite maximum: an estimate beyond 10 in both, and the criterion the
+    // same to 1e-6; nAGQ > 1, whose criteria are not compared: the other estimates the same to 1e-4)
+    else if (isGlmer(c) && [a, e].every((v) => v.slice(0, k - 1).some((x) => Math.abs(x) > 10)) && (agq ? a.every((x, j) => j === k - 1 || relGap(x, e[j]!) <= 1e-4 || (Math.abs(x) > 10 && Math.abs(e[j]!) > 10 && x * e[j]! > 0)) : Math.abs(a[k - 1]! - e[k - 1]!) <= 1e-6)) out = "jsFails";
     else if (!agq && a[k - 1]! <= e[k - 1]! + 1e-8 * Math.max(1, Math.abs(e[k - 1]!))) out = out === "none" ? "ok" : out;
     // (nAGQ > 1, whose criteria are not compared: estimates within lme4's stopping, 1e-4 relative, D0542)
     else if (agq && a.every((x, j) => j === k - 1 || relGap(x, e[j]!) <= 1e-4)) out = out === "none" ? "ok" : out;
@@ -273,7 +276,7 @@ const MIXED_BETTER = "D0542, D0555: rStats.js's fit has a lower criterion than l
 const MIXED_FLAT = "D0542: the same criterion (to 1e-8), theta apart by more than 1e-7 (or 0 in one only; with nAGQ > 1 theta alone, D0557): the criterion is flat at the optimum, and what depends on theta differs by at most 1e3 times theta's difference (a simulated count by a draw)";
 const REFITS = "D0542, D0555, D1052: the replicates of the bootstrap (confint's method boot: recorded beside the interval) that differ from R's are refits whose criterion (the statistic's -2 log L) is rStats.js's lower or the same (to 1e-8), lme4's refit having stopped short or on a flat criterion, or refits lme4 failed and rStats.js fits";
 const NEAR_EXACT = "D1106 (NEW-mixed-10, r-inaccurate): a bootstrap refit of lmer on 5 rows fitted nearly exactly (sigma 0.026): lme4 reports a -2 log L 1.9e-6 below rStats.js's, which is the minimum of the profiled criterion (rStats.js's criterion at R's theta of the second term, 1.7e-8, and at 1e-8 to 1e-2 is not lower than at its 0; experiments/check1351-p1-emmixed-log.md); the other replicates as REFITS";
-const REFIT_FAILS = "D1102 (NEW-mixed-4): a replicate's glmer refit on a few binary or binomial rows that rStats.js's minimiser does not finish (\"did not converge\": the replicate fails) and lme4 returns (the failing fits of D1102 that were checked, 10 of 10, were on separated data with no finite maximum: experiments/w147/w1num/c5-sep.mts; the replicates' simulated responses were not checked); the other replicates as REFITS";
+const REFIT_FAILS = "D1102 (NEW-mixed-4): a replicate's glmer refit on a few binary or binomial rows that has no finite maximum: rStats.js gives the lowest point reached (before 1.52.2 the replicate failed), lme4 where its optimiser stopped (the fits of D1102 that were checked, 10 of 10, were on separated data with no finite maximum: experiments/w147/w1num/c5-sep.mts; the replicates' simulated responses were not checked); the other replicates as REFITS";
 const SCALE_FAIL = "D1099 (NEW-mixed-1, r-fails): lme4 fails to fit with a covariate at 1e300 or 1e-300 (\"objective in x0 returns NA\", \"Downdated VtV is not positive definite\", \"PIRLS loop resulted in NaN value\", \"pwrssUpdate did not converge\"; at 1e300 after \"Some predictor variables are on very different scales\"), and the random slope of x at 1e8 + x (\"Downdated VtV is not positive definite\"); rStats.js fits (cf. D0560)";
 const SEED_UNUSED = "D1100 (NEW-mixed-2, r-fails): confint.merMod with seed and a method other than boot: lme4 passes seed on to profile or the Wald intervals, which stop (\"unused argument (seed = ...)\"); rStats.js ignores seed there";
 const ONE_PARM = "D1101 (NEW-mixed-3, r-fails): confint.merMod with parm one name (\"x\", \".sig01\") stops (\"attempt to set an attribute on NULL\") for every method, and with numbers for a glmer fit (\"subscript out of bounds\"); rStats.js gives the rows";
@@ -282,7 +285,7 @@ const PROFILE = "D0672, D1050: the profile limits: rStats.js's are the roots of 
 const PROFILE_BAD = "D0672: R's profile of a glmer fit is not monotonic (\"non-monotonic profile\", \"bad spline fit ...: falling back to linear interpolation\"): its limits are straight-line interpolations in a table that does not cross the cutoff where rStats.js's root is";
 const PROFILE_FAILS = "D1104 (NEW-mixed-6, r-fails): lme4's profile of a glmer fit stops (\"profiling detected new, lower deviance\": its fit had stopped short, D0542; \"Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only\"); rStats.js gives the limits";
 const SEPARATION_WARNING = "D1042: glmer on separated data: rStats.js warns (\"fitted means numerically 0 or 1 occurred\"), lme4 does not";
-const GLMER_FAILS = "D1102 (NEW-mixed-4): glmer of a binomial response on 6 or 8 rows in groups of two (smallN) whose fixed part is separated (a level or a side of x with all successes or all failures: glm warns that the data may be separated; experiments/w147/w1num/c5-sep.mts): there is no finite maximum, rStats.js's minimiser of the deviance stops (\"did not converge\"), lme4 returns where its optimiser stopped (coefficients near 20, standard errors near 1e3)";
+const GLMER_FAILS = "D1102 (NEW-mixed-4): glmer of a binomial response on 6 or 8 rows in groups of two (smallN) whose fixed part is separated (a level or a side of x with all successes or all failures: glm warns that the data may be separated; experiments/w147/w1num/c5-sep.mts): there is no finite maximum, rStats.js gives the lowest point reached with a warning (an error before 1.52.2), lme4 returns where its optimiser stopped (coefficients near 20, standard errors near 1e3)";
 const CROSSED_THETA = "D1105 (NEW-mixed-7, r-bug): simulate (and bootMer) of a fit with two terms, re.form keeping the first ((1 | S) of y ~ A + (1 | S) + (1 | I)): lme4 draws the second term's effects with the first term's theta (0.507 for I's 2.223: the draws are 0.228 times rStats.js's, experiments/check1351-emmixed-mixedprobe1.txt P5); rStats.js with the term's own";
 /** The error of rStats.js's call of the case ("" where it returns) */
 function simError(c: FuzzCase): string {
@@ -382,7 +385,6 @@ export const KNOWN: KnownFuzz[] = [
   // (NEW-mixed-8, lme4's singular finite-difference Hessian of a glmer fit with nAGQ > 1 and x near 1e-6, and NEW-mixed-9,
   // glmer with x at 1e8 + x and lme4's intercept of -1.9e-16: their rows are no longer in the arrays since 1.35.1 P3j
   // (confint's seed with the profile left out; experiments/check1351-emmixed-mixedprobe1.txt P4, -mixedprobe2.txt)
-  { fn: "confint.glmer", when: (c) => has(c, "smallN") && /did not converge/.test(fitError(c)) && c.r.error === undefined, reason: GLMER_FAILS },
   { fn: "confint.glmer", when: (c) => profileMethod(c) && rError(/profiling detected new, lower deviance|Profiling over both the residual variance/)(c), reason: PROFILE_FAILS },
   { fn: "confint.glmer", when: (c) => profileMethod(c) && rWarns(/non-monotonic profile|bad spline fit/)(c) && onlyLimits(c), reason: PROFILE_BAD },
   ...["confint.lmer", "confint.glmer"].map((fn) => ({ fn, when: (c: FuzzCase) => profileMethod(c) && onlyLimits(c) && diffSize(c) <= 1e-2, reason: PROFILE })),
@@ -398,6 +400,7 @@ export const KNOWN: KnownFuzz[] = [
   ...["confint.lmer", "confint.glmer", "simulate.lmer", "simulate.glmer"].map((fn) => ({ fn, when: (c: FuzzCase) => flatTheta(c) && (c.fn === "simulate.glmer" || diffSize(c) <= 1e3 * thetaGap(c)), reason: MIXED_FLAT })),
   // (only the warnings differ: the numbers within the comparison's tolerance)
   { fn: "confint.glmer", when: (c) => !rWarns(/./)(c) && (jsResult(c)?.warnings as string[] | undefined)?.some((w) => /fitted means numerically 0 or 1/.test(w)) === true && diffSize(c) <= 1e-6, reason: SEPARATION_WARNING },
+  { fn: "confint.glmer", when: (c) => has(c, "smallN") && fitError(c) === "" && isGlmer(c) && (jsFit(c)?.warnings ?? []).some((w) => /fitted means numerically 0 or 1/.test(w)) && c.r.error === undefined, reason: GLMER_FAILS },
 ];
 
 // ---- the parts: the comparison split over test files, each under the test timeout (1.35.1 P3j; FuzzPart) ----

@@ -844,6 +844,16 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       separatedStart: boolean;
     }
     const held = minimum?.held;
+    const familyName = s.family.family;
+    /** Whether a mean at (θ', β') lies at the boundary of the family's range */
+    const atBoundary = (theta: readonly number[], beta: readonly number[] | undefined, uStart: number[] | undefined): boolean => {
+      if (familyName !== "binomial" && familyName !== "poisson") return false;
+      const o = uStart === undefined ? {} : { uStart };
+      const r = beta === undefined ? glmerDeviance(sc, theta, undefined, 0) : glmerDeviance(sc, theta, beta, 1, o);
+      return r.separated || r.mu.some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10)));
+    };
+    /** Whether a minimisation ended on separated data without a minimum */
+    let endless = false;
     /** θ' at the first elements of x: themselves, or the function of them of a held parameter */
     const thetaOf = (x: readonly number[]): number[] => {
       const theta = held?.at(x);
@@ -913,10 +923,16 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
       });
       const start = [...from, ...new Array<number>(p).fill(0)];
       const reached = held === undefined
-        ? minimiseWithRestarts({ ...problemOf(d1, nTheta + p), known: knownOne.map((v) => ({ theta: [...v.theta, ...inMetric(v.beta)], f: v.f })) }, start, blocks)
+        ? minimiseWithRestarts({ ...problemOf(d1, nTheta + p), known: knownOne.map((v) => ({ theta: [...v.theta, ...inMetric(v.beta)], f: v.f })), endless: (x) => atBoundary(x.slice(0, nTheta), betaOf(x), uStart) }, start, blocks, { bestOnFailure: true })
         : minimiseWithRestarts({ ...problemOf(d1, nFirst + p), diagonal: start.map(() => false), columns: [] }, start, [], { bestOnFailure: true });
       const best = reached.theta;
-      if (minimum === undefined && !knownOne.some((v) => v.f === reached.f)) knownOne.push({ theta: best.slice(0, nTheta), beta: betaOf(best), f: reached.f });
+      // (no minimum: on separated data, whose estimates are infinite, the lowest point reached is the fit, with the warning
+      // of the separation; else the failure. 50 s and an error for 40 rows before 1.52.2)
+      if (held === undefined && !reached.converged) {
+        if (!atBoundary(best.slice(0, nTheta), betaOf(best), uStart)) throw new Error(OPTIMISATION_FAILED);
+        endless = true;
+      }
+      if (minimum === undefined && reached.converged && !knownOne.some((v) => v.f === reached.f)) knownOne.push({ theta: best.slice(0, nTheta), beta: betaOf(best), f: reached.f });
       // the Hessian of vcov in (θ', z) from 5-point differences of the analytic gradient, then 2 [H⁻¹]_ββ' =
       // 2 R⁻¹ [H⁻¹]_zz R⁻ᵀ (the scaling of θ does not enter); in the units of β'
       const vcovHessian = (): number[][] | undefined => {
@@ -973,21 +989,19 @@ function fitGlmer(formula: string, data: DataFrame, options: GlmerOptions, refit
     const resolved = information >= MIN_INFORMATION && (estimate === undefined || !(information < FLAT_INFORMATION * Math.abs(estimate.f)));
     const further = minimum?.search !== false && minimum?.held === undefined && resolved && startTheta === undefined && startFixef === undefined && !refit && nonIntegerCount === undefined;
     /** Whether an estimate lies where the means reach the boundary (separated data: its deviance falls without end) */
-    const familyName = s.family.family;
     const separated = (e: Estimate): boolean => {
       if (e.separatedStart) return true;
-      if (familyName !== "binomial" && familyName !== "poisson") return false;
-      const o = e.uStart === undefined ? {} : { uStart: e.uStart };
-      const r = e.betaScaled === undefined ? glmerDeviance(sc, e.thetaScaled, undefined, 0) : glmerDeviance(sc, e.thetaScaled, e.betaScaled, 1, o);
-      return r.separated || r.mu.some((m, i) => s.weights[i]! > 0 && (m < 1e-10 || (familyName === "binomial" && m > 1 - 1e-10)));
+      return atBoundary(e.thetaScaled, e.betaScaled, e.uStart);
     };
     // (of a point of a profile: the coefficient that is held may separate the data)
     let fallback: Estimate | undefined;
+    // (the first start ended on separated data without a minimum: the lowest of all the points reached is the fit)
+    const withoutMinimum = estimate !== undefined && endless;
     const tryFrom = (run: () => Estimate | undefined): void => {
       try {
         const other = run();
         if (other === undefined) return;
-        if (separated(other)) {
+        if (separated(other) && !withoutMinimum) {
           if (!(other.f >= (fallback?.f ?? Infinity))) fallback = other;
           return;
         }

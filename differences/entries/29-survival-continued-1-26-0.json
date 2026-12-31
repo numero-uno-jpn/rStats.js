@@ -1164,6 +1164,58 @@
       ]
     },
     {
+      "id": "D1775",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Survival, continued (1.26.0)"
+        ],
+        "ja": [
+          "生存時間解析の続き (1.26.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`coxph` with `factor(g)` in the formula where a level is only in rows left out for a missing value**: survival keeps the level, with a coefficient of NA (as it does not for a character column, nor `lm` for either). rStats.js leaves the level out, as `lm`; where one level is left, it is the error of `lm` (\"contrasts can be applied only to factors with 2 or more levels\") and survival gives the fit of the other terms with an NA.",
+        "ja": "- **式の中の `factor(g)` の水準が、欠測で除かれる行にしかないときの `coxph`**: survival はその水準を残し、係数を NA にします (文字の列では残さず、`lm` はどちらでも残しません)。rStats.js は `lm` と同じく、その水準を除きます。水準が 1 つしか残らないと、`lm` と同じエラー (\"contrasts can be applied only to factors with 2 or more levels\") になります。survival はほかの項の当てはめに NA を付けて返します。"
+      },
+      "functions": [
+        "coxph",
+        "lm"
+      ],
+      "rFunctions": [
+        "factor"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/r-faults-1522/coxph-unused-level.R",
+        "experiments/r-faults-1522/coxph-unused-level.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-models-and-anova",
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1771",
       "kind": "item",
       "section": {

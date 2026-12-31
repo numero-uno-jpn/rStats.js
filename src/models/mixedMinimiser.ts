@@ -57,6 +57,10 @@ const BOUNDARY_CANDIDATE = 1e-4;
 /** The move along a direction of negative curvature that leaves the boundary (relative to max(1, max |x|)) */
 const NEGATIVE_CURVATURE_MOVE = 1e-3;
 const MAX_ITERATIONS = 500;
+/** `endless` is asked every so many iterations ... */
+const ENDLESS = 40;
+/** ... that lowered the criterion by less than this times max(1, |criterion|) */
+const ENDLESS_FALL = 1e-9;
 /** lmer: iterations in a row with the gradient at its noise level (and positive curvature) that end a minimisation */
 const NOISE_STALL = 20;
 /** The Hessian is used again after a Newton step whose actual reduction is within this ratio of the predicted one */
@@ -104,6 +108,11 @@ export interface MinimiserProblem {
    * rounding) end the minimisation there, converged if the gradient is below the tolerance (see localMinimum)
    */
   robust?: boolean;
+  /**
+   * robust: whether the criterion falls towards x without end (separated data, whose estimates are infinite). Asked where
+   * the gradient is within the tolerance and {@link ENDLESS} iterations have not lowered it; the minimisation then fails there
+   */
+  endless?: (x: readonly number[]) => boolean;
   /**
    * `evaluate` is a function of x alone (no state kept between calls): a local minimisation computes it once per
    * point (bit for bit) and gives the same result again. A minimisation whose steps the criterion's rounding cannot
@@ -333,11 +342,18 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
 
   /** Rejected steps in a row taken at the smallest radius (robust) */
   let stalls = 0;
+  let iterations = 0;
+  let marked = f;
   /** lmer: iterations in a row with the gradient at its noise and a positive definite Hessian */
   let noiseIterations = 0;
   /** One trust-region iteration on the free elements; returns whether it converged */
   const iterate = (free: number[]): boolean => {
     const radiusFloor = settings.stepTolerance * scaleOf();
+    if (robust && problem.endless !== undefined && ++iterations % ENDLESS === 0) {
+      const fallen = marked - f;
+      marked = f;
+      if (fallen <= ENDLESS_FALL * Math.max(1, Math.abs(f)) && free.every((j) => Math.abs(g[j]!) <= gradientTolerance()) && problem.endless(theta)) fail();
+    }
     const atFloor = radius <= radiusFloor;
     // (at the smallest radius with a small gradient, the point is the minimiser to the accuracy of the criterion: the
     // steps there are at the level of the gradient's rounding and need not become Newton steps. lmer too since 1.35.1:
