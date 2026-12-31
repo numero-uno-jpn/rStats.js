@@ -48,7 +48,7 @@ a draft exists; not sent
 | [R084](R084.md) | outliers | grubbs.test() with two.sided = TRUE (types 10, 11 and 20) | e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION) |  | D1564 |
 | [R085](R085.md) | R (stats) | poisson.test() with two counts and r other than 1 | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D0387, D1657 |
 
-## candidate (45)
+## candidate (42)
 
 worth reporting; nothing drafted or decided yet
 
@@ -94,9 +94,6 @@ worth reporting; nothing drafted or decided yet
 | [R151](R151.md) | survival |  |  |  | D1770 |
 | [R152](R152.md) | survival |  |  |  | D1771 |
 | [R153](R153.md) | emmeans |  |  |  | D1772 |
-| [R154](R154.md) | survival |  |  |  | D1773 |
-| [R155](R155.md) | geepack |  |  |  | D1774 |
-| [R156](R156.md) | stats |  |  |  | D1778 |
 | [R157](R157.md) | stats |  |  |  | D1746 |
 | [R158](R158.md) | epiR |  |  |  | D1781 |
 
@@ -153,7 +150,7 @@ the maintainer declined
 |---|---|---|---|---|---|
 | [R005](R005.md) | pROC | var(method = "obuchowski"), power.roc.test | e-mail: the maintainer of pROC (Xavier Robin, address in DESCRIPTION) | 2026-11-30 | D0890 |
 
-## withdrawn (49)
+## withdrawn (52)
 
 not to be reported (decided against)
 
@@ -208,3 +205,6 @@ not to be reported (decided against)
 | [R147](R147.md) | quantreg |  |  |  | D1766 |
 | [R148](R148.md) | survival |  |  |  | D1767 |
 | [R149](R149.md) | survival |  |  |  | D1768 |
+| [R154](R154.md) | survival |  |  |  | D1773 |
+| [R155](R155.md) | geepack |  |  |  | D1774 |
+| [R156](R156.md) | stats |  |  |  | D1778 |

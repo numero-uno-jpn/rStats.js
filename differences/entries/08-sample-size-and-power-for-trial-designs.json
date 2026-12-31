@@ -87,8 +87,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "Sizes of 52.5 and 157.5 people; the other functions of the package return whole numbers."
+        "verdict": "confirmed",
+        "basis": "Sizes of 52.5 and 157.5 people; the other functions of the package return whole numbers; R-bug-report 2027-01-01 (#282): a bug; also in epiR 3.0.3 on CRAN"
       },
       "reports": [
         "R158"

@@ -21,9 +21,9 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1547 | 該当しない |
-| `suspected` | 16 | 疑い |
-| `confirmed` | 169 | 確定 |
-| `not-a-bug` | 49 | 誤りではない |
+| `suspected` | 11 | 疑い |
+| `confirmed` | 171 | 確定 |
+| `not-a-bug` | 52 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
@@ -437,12 +437,12 @@
 | R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | 候補 |  | 2026-12-31 | D1769 |
 | R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | 候補 |  | 2026-12-31 | D1770 |
 | R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | 候補 |  | 2026-12-31 | D1771 |
-| R153 | emmeans | adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits) | 候補 |  |  | D1772 |
-| R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | 候補 |  |  | D1773 |
-| R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | 候補 |  |  | D1774 |
-| R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | 候補 |  |  | D1778 |
+| R153 | emmeans | adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits) | 候補 |  | 2027-01-01 | D1772 |
+| R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | 取り下げ |  | 2027-01-01 | D1773 |
+| R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | 取り下げ |  | 2027-01-01 | D1774 |
+| R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | 取り下げ |  | 2027-01-01 | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | 候補 |  |  | D1746 |
-| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  |  | D1781 |
+| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  | 2027-01-01 | D1781 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -497,7 +497,6 @@
 | D1317 | 確定 | TOSTER |  | n1 ≠ n2 の対応のある要約統計量 (TOSTER 方式の検定, 1.35.1): TOSTER の t 検定は小さいほうの n を使います ("Unequal number of pairs; using … |
 | D1648 | 確定 | geepack, sandwich | R120 | ジャックナイフの標準誤差の当てはめの geeAnova (stdErr が "jack"・"j1s"・"fij"、1.49.2): どの行もその当てはめの共分散を使います。geepack の anova(fit) … |
 | D1263 | 確定 | geepack |  | scaleFix が true のときの geeglm (geeglm, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value … |
-| D1774 | 疑い | geepack | R155 | exchangeable の相関が下限に推定される geeglm: 5 行ずつのクラスターでは、モーメント推定値が -1/4 に達し、作業相関が特異になることがあります。geepack は警告なしで (エラーの符号も … |
 | D1296 | 確定 |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
 | D1567 | 確定 | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
 | D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
@@ -514,7 +513,7 @@
 | D0633 | 疑い | survival | R101 | ロバストな Fleming–Harrington 信頼限界: ctype は stype: 1 の曲線を変えないので、頑健分散のとき stdErr は微小ジャックナイフの値で、限界はどの stype・ctype でも … |
 | D0644 | 確定 | cmprsk |  | cengroup のある crr の分散 (1.35.0。それまでは cengroup を拒否): cmprsk は打ち切りの群の項で、微分するリスク集合の平均にその群自身の失敗だけを数えます (群の q を、時点 u … |
 | D0658 | 確定 | epiR | R038 | 同等性の検出力 (epiSsequb・epiSsequc): epiR の検出力は負になることがあり (epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40) … |
-| D1781 | 疑い | epiR | R158 | epi.ssequc の群の人数 (epiR 3.0.0、1.52.2): epiR は切り上げを 2 度行い、整数でない人数を返すことがあります。epi.ssequc(21, 21, 10, 5, n = NA … |
+| D1781 | 確定 | epiR | R158 | epi.ssequc の群の人数 (epiR 3.0.0、1.52.2): epiR は切り上げを 2 度行い、整数でない人数を返すことがあります。epi.ssequc(21, 21, 10, 5, n = NA … |
 | D0660 | 確定 | epiR | R038 | 平均の equality の検出力 (epiSsequc、type: "equality"): epiR は内部のエラー (object 'n.treat' not found) で止まります。rStats.js … |
 | D0661 | 確定 | epiR | R038 | 割付が不均等な場合の比率の優越性の検出力 (epiSssupb): epiR の値は、出力から見つけたどの式にも従いません。 rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR … |
 | D1599 | 確定 | epiR |  | 真の差が帰無の側にあるときの標本サイズ (epiSssupb、epiSssupc、epiSsequb、epiSsequc, 1.49.2): epiR は有限の人数を返します (検出力は 1 … |
@@ -581,14 +580,12 @@
 | D1751 | 確定 | meta, metafor | R140 | metafor の Fisher scoring が収束しない場合の metagen と trimfill: 効果が 0.35 から 1.1 の 6 研究の例で、meta の metagen は "Fisher … |
 | D1696 | 確定 | survival | R100 | 頑健な分散の曲線の se(rmean) (survfit、1.49.2): 制限つき平均の標準誤差は、曲線のものと同じく (無限小) ジャックナイフのものです。survival のものは頑健ではありません。 |
 | D1548 | 確定 | emmeans, ordinal | R080, R081 | clm の emtrends (emtrends; 1.47.0): emmeans の mean.class の傾きは、尺度のモデルがなくても、項の順番によって誤ります。 y ~ x * B では 1 行だけで … |
-| D1772 | 疑い | emmeans | R153 | emmeans の Scheffé の調整は options(digits) で変わります (emmeans 2.0.4): digits が 16 以上だと、3 つの平均の "eff" の対比の階数が 2 ではなく … |
+| D1772 | 確定 | emmeans | R153 | emmeans の Scheffé の調整は options(digits) で変わります (emmeans 2.0.4): digits が 16 以上だと、3 つの平均の "eff" の対比の階数が 2 ではなく … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 確定 | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
 | D1560 | 確定 | emmeans, ordinal |  | 同じ呼び出しの regrid での emmeans のバイアス調整 (regrid・biasAdjust・sigma を与えた emmeans・refGrid・emmipData; 1.48.0): emmeans は … |
-| D1773 | 疑い | survival | R154 | 分離したデータで coxph が報告する対数尤度: 係数が発散する所 (\|xβ\| が 890 付近) では、survival の対数部分尤度は桁落ちし、最大値を超えて上がります。返された係数での尤度が -10.3259 … |
 | D1761 | 確定 | survival | R146 | 遠く離れた値のある共変量での coxph の頑健標準誤差: 26 行で、重みは 0.003〜22、x1 はほとんどが 65 以下で 1 つだけ 149 の例です。survival は x1 に 0.3923 … |
 | D1096 | 確定 | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
-| D1778 | 疑い | base-r | R156 | 分離したデータの cauchit リンクの glm は、列を 1 つ少なく数えます: 群の結果が 1 種類だけのとき、反復の途中でその群の重みが消え、R はほかの列の組み合わせではない列を除きます (7 行の y ~ … |
 | D1753 | 確定 | lme4 | R139 | 止まった glmer が、渡したデータのオフセットを書き換える: lme4 2.0-6 の glmer(..., offset = o) が罰則つき IRLS のエラーで終わると、渡したデータフレームの列 o … |
 | D1736 | 確定 | base-r | R134 | 欠損値のある Error() つきの aov: 54 行のうち 2 行で y、3 行で共変量が欠けたデータで、R は "'qr' and 'y' must have the same number of rows" … |
 | D1726 | 確定 | ordinal | R136 | cauchit リンクの clm の対数尤度: 1 行だけ遠く離れた 60 行のデータで、ordinal の clm は -50.1192 と報告しますが、その推定値で尤度を式どおり計算すると -50.1150 … |
@@ -739,9 +736,6 @@
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)
 - R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits))
-- R154 candidate: decide whether to send (survival: coxph reports a log-likelihood above the maximum when the coefficients diverge)
-- R155 candidate: decide whether to send (geepack: geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1))
-- R156 candidate: decide whether to send (stats: glm(binomial(link = "cauchit")) drops a linearly independent column on separated data)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 

@@ -1805,8 +1805,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the same call gives another rank with options(digits = 16); the contrasts of three means have rank 2"
+        "verdict": "confirmed",
+        "basis": "the same call gives another rank with options(digits = 16); the contrasts of three means have rank 2; R-bug-report 2027-01-01 (#282): a bug, minor; also in emmeans 2.0.5 and in the development version 2.0.6, and with warpbreaks"
       },
       "reports": [
         "R153"

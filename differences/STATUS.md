@@ -21,9 +21,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1547 | not a question of a bug in R |
-| `suspected` | 16 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 169 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
-| `not-a-bug` | 49 | R's behaviour is intended or defensible |
+| `suspected` | 11 | an error in R is suspected (from the output; not yet confirmed) |
+| `confirmed` | 171 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `not-a-bug` | 52 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
@@ -437,12 +437,12 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R150 | car | summary.Anova.mlm: the sphericity corrections and their p-values depend on the unit of the response (p = 0 for F = 4.9) | candidate |  | 2026-12-31 | D1769 |
 | R151 | survival | survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have | candidate |  | 2026-12-31 | D1770 |
 | R152 | survival | survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels | candidate |  | 2026-12-31 | D1771 |
-| R153 | emmeans | adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits) | candidate |  |  | D1772 |
-| R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | candidate |  |  | D1773 |
-| R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | candidate |  |  | D1774 |
-| R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | candidate |  |  | D1778 |
+| R153 | emmeans | adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits) | candidate |  | 2027-01-01 | D1772 |
+| R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | withdrawn |  | 2027-01-01 | D1773 |
+| R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | withdrawn |  | 2027-01-01 | D1774 |
+| R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | withdrawn |  | 2027-01-01 | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | candidate |  |  | D1746 |
-| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | candidate |  |  | D1781 |
+| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | candidate |  | 2027-01-01 | D1781 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -497,7 +497,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1317 | confirmed | TOSTER |  | Paired summary statistics with n1 ≠ n2 (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n … |
 | D1648 | confirmed | geepack, sandwich | R120 | geeAnova of a fit with jackknife standard errors (stdErr "jack", "j1s", "fij", 1.49.2): every row uses the … |
 | D1263 | confirmed | geepack |  | geeglm with scaleFix true (geeglm, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's … |
-| D1774 | suspected | geepack | R155 | geeglm with an exchangeable correlation estimated at its lower limit: with clusters of 5 the moment estimate … |
 | D1296 | confirmed |  |  | rq's rho with weights (rq, 1.35.1): R reports the unweighted sum of the check losses at its solution, not the … |
 | D1567 | confirmed | lme4 |  | lmer with a prior weight of 0 (lmer; 1.48.0): a row of weight 0 has infinite residual variance and no … |
 | D1568 | confirmed | lme4 |  | simulate of a weighted lmer (simulateLmer; 1.48.0): rStats.js draws the residual of row i with standard … |
@@ -514,7 +513,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0633 | suspected | survival | R101 | Robust Fleming–Harrington confidence limits: ctype does not change a stype: 1 curve, so with a robust … |
 | D0644 | confirmed | cmprsk |  | crr with cengroup, the variance (1.35.0; before it cengroup was refused): cmprsk's censoring term of a … |
 | D0658 | confirmed | epiR | R038 | Equivalence power (epiSsequb, epiSsequc): epiR's power can be negative (epi.ssequc(0.3, 0.3, sigma = 0.25 … |
-| D1781 | suspected | epiR | R158 | The group sizes of epi.ssequc (epiR 3.0.0, 1.52.2): epiR rounds up twice and can return sizes that are not … |
+| D1781 | confirmed | epiR | R158 | The group sizes of epi.ssequc (epiR 3.0.0, 1.52.2): epiR rounds up twice and can return sizes that are not … |
 | D0660 | confirmed | epiR | R038 | Equality power for means (epiSsequc, type: "equality"): epiR stops with an internal error (object 'n.treat' … |
 | D0661 | confirmed | epiR | R038 | Superiority power for proportions with unequal allocation (epiSssupb): epiR's value follows no formula found … |
 | D1599 | confirmed | epiR |  | Sample sizes for a true difference on the side of the null (epiSssupb, epiSssupc, epiSsequb, epiSsequc … |
@@ -581,14 +580,12 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1751 | confirmed | meta, metafor | R140 | metagen and trimfill where metafor's Fisher scoring does not converge: on six studies with effects from 0.35 … |
 | D1696 | confirmed | survival | R100 | se(rmean) of a robust curve (survfit, 1.49.2): the standard error of the restricted mean is that of the … |
 | D1548 | confirmed | emmeans, ordinal | R080, R081 | emtrends of a clm (emtrends; 1.47.0): in the mean.class mode emmeans' trends can be wrong without a scale … |
-| D1772 | suspected | emmeans | R153 | emmeans' Scheffe adjustment depends on options(digits) (emmeans 2.0.4): with digits of 16 or more the … |
+| D1772 | confirmed | emmeans | R153 | emmeans' Scheffe adjustment depends on options(digits) (emmeans 2.0.4): with digits of 16 or more the … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D1515 | confirmed | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
 | D1560 | confirmed | emmeans, ordinal |  | emmeans' bias adjustment with regrid in the same call (emmeans, refGrid, emmipData with regrid, biasAdjust … |
-| D1773 | suspected | survival | R154 | The log-likelihood that coxph reports on separated data: where the coefficients run off (\|x beta\| near 890) … |
 | D1761 | confirmed | survival | R146 | Robust standard errors of coxph beside a far value of the covariate: 26 rows, weights 0.003 to 22, x1 mostly … |
 | D1096 | confirmed | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
-| D1778 | suspected | base-r | R156 | glm with the cauchit link on separated data counts a column too few: where a group has only one outcome, its … |
 | D1753 | confirmed | lme4 | R139 | A glmer that stops overwrites the offset in the caller's data: where lme4 2.0-6's glmer(..., offset = o) ends … |
 | D1736 | confirmed | base-r | R134 | aov with Error() and missing values: R stops with "'qr' and 'y' must have the same number of rows" on 54 … |
 | D1726 | confirmed | ordinal | R136 | The log-likelihood of clm with the cauchit link: on 60 rows, one of them far out, ordinal's clm reports … |
@@ -739,9 +736,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R151 candidate: decide whether to send (survival: survfit.coxph(newdata=): "factor g has new levels" for a level that only incomplete rows of the data have)
 - R152 candidate: decide whether to send (survival: survfit.coxph(newdata=) fails for a fit with a factor and no events: the fit has no xlevels)
 - R153 candidate: decide whether to send (emmeans: adjust = "scheffe": the rank, and so the intervals and p-values, depend on options(digits))
-- R154 candidate: decide whether to send (survival: coxph reports a log-likelihood above the maximum when the coefficients diverge)
-- R155 candidate: decide whether to send (geepack: geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1))
-- R156 candidate: decide whether to send (stats: glm(binomial(link = "cauchit")) drops a linearly independent column on separated data)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 

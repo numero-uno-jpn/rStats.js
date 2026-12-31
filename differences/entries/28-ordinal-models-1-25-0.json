@@ -282,8 +282,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the partial likelihood written out at survival's own coefficients is -10.3259, not -9.8917"
+        "verdict": "not-a-bug",
+        "basis": "the partial likelihood written out at survival's own coefficients is -10.3259, not -9.8917; R-bug-report 2027-01-01 (#282): extreme data only (R warns that the fit did not converge); the same in survival 3.8-15"
       },
       "reports": [
         "R154"
@@ -1634,8 +1634,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "the design has rank 4, and so have R's logit and probit fits of the same data"
+        "verdict": "not-a-bug",
+        "basis": "the design has rank 4, and so have R's logit and probit fits of the same data; R-bug-report 2027-01-01 (#282): extreme data only (7 separated rows)"
       },
       "reports": [
         "R156"

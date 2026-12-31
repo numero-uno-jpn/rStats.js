@@ -6700,7 +6700,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-01",
       "resolved": null
     },
     "drafts": [],
@@ -6711,7 +6711,7 @@
       "D1772"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-01 (#282): a bug, minor; the report is ready, on hold (until an earlier report to emmeans is answered).",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6723,13 +6723,13 @@
     "component": "",
     "channel": "github",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-01",
       "resolved": null
     },
     "drafts": [],
@@ -6740,7 +6740,7 @@
       "D1773"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-01 (#282): extreme data only (R warns); not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6752,13 +6752,13 @@
     "component": "",
     "channel": "email",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-01",
       "resolved": null
     },
     "drafts": [],
@@ -6769,7 +6769,7 @@
       "D1774"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-01 (#282): data that cannot be estimated; not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6781,13 +6781,13 @@
     "component": "",
     "channel": "r-bugzilla",
     "url": null,
-    "status": "candidate",
+    "status": "withdrawn",
     "reporter": "user",
     "dates": {
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-01",
       "resolved": null
     },
     "drafts": [],
@@ -6798,7 +6798,7 @@
       "D1778"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-01 (#282): extreme data only; not reported.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""
@@ -6845,7 +6845,7 @@
       "found": "2026-12-31",
       "drafted": null,
       "sent": null,
-      "lastChecked": null,
+      "lastChecked": "2027-01-01",
       "resolved": null
     },
     "drafts": [],
@@ -6856,7 +6856,7 @@
       "D1781"
     ],
     "summary": "",
-    "response": "",
+    "response": "R-bug-report 2027-01-01 (#282): a bug; the report is ready. Also in epiR 3.0.3.",
     "fixedIn": null,
     "followUp": [],
     "notes": ""

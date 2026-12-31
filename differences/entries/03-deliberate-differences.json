@@ -14481,8 +14481,8 @@
       "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "standard errors of 1e-15 with error code 0 where 1 + 4 alpha is -2.2e-16"
+        "verdict": "not-a-bug",
+        "basis": "standard errors of 1e-15 with error code 0 where 1 + 4 alpha is -2.2e-16; R-bug-report 2027-01-01 (#282): data that cannot be estimated: 6 clusters and 6 coefficients"
       },
       "reports": [
         "R155"
