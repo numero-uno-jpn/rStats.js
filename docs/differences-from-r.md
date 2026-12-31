@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (167)
+- [Where R is in error](#r-bug) (168)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (298)
 - [Deliberate differences](#design-choice) (739)
@@ -136,6 +136,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1599 | 1.49.2 | Sample sizes for a true difference on the side of the null | (`epiSssupb`, `epiSssupc`, `epiSsequb`, `epiSsequc`, 1.49.2): epiR returns a finite sample size (with power near 1); rStats.js stops with an error, as for non-inferiority. The superiority power is that of declaring superiority; epiR adds the rejections in the other direction (near 1 for a much worse treatment, twice alpha on the margin). | R: epiR; error of R: confirmed |
 | D1606 | 1.49.2 | `pwr.r.test`, one-sided, with `sig.level` above 0.5 | (`pwrRTest`, 1.49.2): pwr takes the critical correlation as a positive square root, so it gives the power of 1 − `sig.level` (0.1004 at r = 0 and level 0.9, where the power must be the level); rStats.js keeps the sign (0.899 at n = 30) and can solve for the level, where pwr always stops. | R: pwr; error of R: confirmed; reports: R127 |
 | D1683 | 1.49.2 | An unknown proportion of `powerPropTest` | : a root in [0, 1], on the usual side of the known proportion if there is one, else on the other side with R's warning, else an error. R can return p1 = 1.0154 without a warning, or p2 = 1.0937. | R: base R; error of R: confirmed |
+| D1781 | 1.52.2 | The group sizes of `epi.ssequc` | (epiR 3.0.0, 1.52.2): epiR rounds up twice and can return sizes that are not whole numbers: `epi.ssequc(21, 21, 10, 5, n = NA, power = 0.9, r = 2, alpha = 0.1)` gives 157.5 in total with 105 and 52.5 (102.77 and 51.38 before rounding), and with `r = 1` 70 per group for 68.51. `epiSsequc` rounds the control group up and takes `r` times it: 104 and 52, and 69 per group. epiR's `epi.ssequb` and `epi.ssninfc` return whole numbers. | R: epiR; error of R: suspected; reports: R158 |
 
 <a id="r-bug-agreement-reliability-and-factor-analysis"></a>
 

@@ -10,3 +10,4 @@
 - `glm-cauchit-rank`: 分離したデータの cauchit で、独立な列を 1 つ落とす (D1778、R156)
 - `clm-scale-lower-maximum`: 散らばりの共変量がある `clm` が低い山で終わる (D1779、探索の限界とみて報告しない)
 - `pwilcox-vector-sizes`: 1 回の呼び出しの中で大きさが変わると `pwilcox` などが誤る (D1780。R 4.6.2 だけで、R 4.5.2 と R-devel は正しいので報告しない)
+- `epi-ssequc-rounding`: `epi.ssequc` が切り上げを 2 度行い、半端な人数を返す (D1781、R158)

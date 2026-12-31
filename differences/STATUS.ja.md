@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1778 件 (箇条書き 1331、表の行 447)、報告 157 件。
+項目 1779 件 (箇条書き 1332、表の行 447)、報告 158 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 298 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 432 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 167 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 168 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 739 | rStats.js の設計上の選択 |
 | `matched` | 68 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1545 | 該当しない |
-| `suspected` | 15 | 疑い |
+| `suspected` | 16 | 疑い |
 | `confirmed` | 169 | 確定 |
 | `not-a-bug` | 49 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1778 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1779 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -41,7 +41,7 @@
 | 未対応 | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
 | パラメトリック生存時間回帰 | 11 |  |  |  | 10 |  |  | 1 |
-| 試験デザインの標本サイズと検出力 | 35 | 6 | 5 | 10 | 14 |  |  |  |
+| 試験デザインの標本サイズと検出力 | 36 | 6 | 5 | 11 | 14 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
 | 混合モデルの confint と simulate | 22 | 4 | 8 | 3 | 7 |  |  |  |
 | 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 15 |  | 2 | 4 | 8 | 1 |  |  |
@@ -86,7 +86,7 @@
 | データファイル (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
 | 検定 (`hypothesis-tests`) | 214 | 48 | 48 | 26 | 78 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
-| 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
+| 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
 | 線形モデルと分散分析 (`linear-models-and-anova`) | 87 | 11 | 26 | 7 | 39 | 1 | 2 | 1 |
 | 一般化線形モデル (`generalized-linear-models`) | 98 | 16 | 30 | 6 | 35 | 7 | 1 | 3 |
@@ -125,7 +125,7 @@
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `ordinal` | 20 | 5 | 4 | 3 | 6 |  | 1 | 1 |
 | `PMCMRplus` | 20 | 1 | 5 | 5 | 7 | 1 | 1 |  |
-| `epiR` | 18 | 6 | 1 | 5 | 6 |  |  |  |
+| `epiR` | 19 | 6 | 1 | 6 | 6 |  |  |  |
 | `geepack` | 18 | 4 | 3 | 2 | 6 | 3 |  |  |
 | `lmerTest` | 18 | 3 | 5 | 3 | 6 |  | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
@@ -218,7 +218,7 @@
 | `output` | 272 | メッセージ、警告、表示、ラベル | 16 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | 信頼区間と予測区間 | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
 | `p-values` | 111 | p 値と検定統計量 | 22 | 15 | 16 | 52 | 6 |  |  |
-| `r-version` | 93 | R やパッケージの版による | 33 | 12 | 22 | 20 | 4 |  | 2 |
+| `r-version` | 94 | R やパッケージの版による | 33 | 12 | 23 | 20 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 189 | 重み (ケース・度数・抽出) | 17 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -279,7 +279,7 @@
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 9 | 4 | 1 | 2 | 2 |  |  |  |
+| 1.52.2 | 10 | 4 | 1 | 3 | 2 |  |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -442,6 +442,7 @@
 | R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | 候補 |  |  | D1774 |
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | 候補 |  |  | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | 候補 |  |  | D1746 |
+| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | 候補 |  |  | D1781 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -513,6 +514,7 @@
 | D0633 | 疑い | survival | R101 | ロバストな Fleming–Harrington 信頼限界: ctype は stype: 1 の曲線を変えないので、頑健分散のとき stdErr は微小ジャックナイフの値で、限界はどの stype・ctype でも … |
 | D0644 | 確定 | cmprsk |  | cengroup のある crr の分散 (1.35.0。それまでは cengroup を拒否): cmprsk は打ち切りの群の項で、微分するリスク集合の平均にその群自身の失敗だけを数えます (群の q を、時点 u … |
 | D0658 | 確定 | epiR | R038 | 同等性の検出力 (epiSsequb・epiSsequc): epiR の検出力は負になることがあり (epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40) … |
+| D1781 | 疑い | epiR | R158 | epi.ssequc の群の人数 (epiR 3.0.0、1.52.2): epiR は切り上げを 2 度行い、整数でない人数を返すことがあります。epi.ssequc(21, 21, 10, 5, n = NA … |
 | D0660 | 確定 | epiR | R038 | 平均の equality の検出力 (epiSsequc、type: "equality"): epiR は内部のエラー (object 'n.treat' not found) で止まります。rStats.js … |
 | D0661 | 確定 | epiR | R038 | 割付が不均等な場合の比率の優越性の検出力 (epiSssupb): epiR の値は、出力から見つけたどの式にも従いません。 rStats.js は、2 群の二項分布の分散を使う正規近似の式を使います (epiR … |
 | D1599 | 確定 | epiR |  | 真の差が帰無の側にあるときの標本サイズ (epiSssupb、epiSssupc、epiSsequb、epiSsequc, 1.49.2): epiR は有限の人数を返します (検出力は 1 … |
@@ -741,6 +743,7 @@
 - R155 candidate: decide whether to send (geepack: geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1))
 - R156 candidate: decide whether to send (stats: glm(binomial(link = "cauchit")) drops a linearly independent column on separated data)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
+- R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

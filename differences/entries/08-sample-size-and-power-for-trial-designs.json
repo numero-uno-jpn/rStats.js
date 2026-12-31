@@ -57,6 +57,59 @@
       ]
     },
     {
+      "id": "D1781",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Sample size and power for trial designs"
+        ],
+        "ja": [
+          "試験デザインの標本サイズと検出力"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **The group sizes of `epi.ssequc`** (epiR 3.0.0, 1.52.2): epiR rounds up twice and can return sizes that are not whole numbers: `epi.ssequc(21, 21, 10, 5, n = NA, power = 0.9, r = 2, alpha = 0.1)` gives 157.5 in total with 105 and 52.5 (102.77 and 51.38 before rounding), and with `r = 1` 70 per group for 68.51. `epiSsequc` rounds the control group up and takes `r` times it: 104 and 52, and 69 per group. epiR's `epi.ssequb` and `epi.ssninfc` return whole numbers.",
+        "ja": "- **`epi.ssequc` の群の人数** (epiR 3.0.0、1.52.2): epiR は切り上げを 2 度行い、整数でない人数を返すことがあります。`epi.ssequc(21, 21, 10, 5, n = NA, power = 0.9, r = 2, alpha = 0.1)` は合計 157.5、群ごとに 105 と 52.5 です (丸める前は 102.77 と 51.38)。`r = 1` では、68.51 のところ群ごとに 70 です。`epiSsequc` は対照群を切り上げ、その `r` 倍を処置群とします (104 と 52、`r = 1` では 69 ずつ)。epiR の `epi.ssequb` と `epi.ssninfc` は整数を返します。"
+      },
+      "functions": [
+        "epiSsequc",
+        "epiSsequc"
+      ],
+      "rFunctions": [
+        "epi.ssequc",
+        "epi.ssequc"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "Sizes of 52.5 and 157.5 people; the other functions of the package return whole numbers."
+      },
+      "reports": [
+        "R158"
+      ],
+      "evidence": [
+        "experiments/r-faults-1522/epi-ssequc-rounding.R"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-31"
+      },
+      "notes": "",
+      "tags": [
+        "area:effect-sizes-and-power",
+        "pkg:epiR",
+        "topic:r-version"
+      ]
+    },
+    {
       "id": "D0659",
       "kind": "item",
       "section": {

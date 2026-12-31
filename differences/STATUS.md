@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1778 entries (1331 list items, 447 table rows) and 157 reports.
+1779 entries (1332 list items, 447 table rows) and 158 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 298 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 167 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 168 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 739 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1545 | not a question of a bug in R |
-| `suspected` | 15 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 16 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 169 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 49 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1778 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1779 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -41,7 +41,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Not supported | 32 |  |  | 3 | 16 | 1 | 12 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
-| Sample size and power for trial designs | 35 | 6 | 5 | 10 | 14 |  |  |  |
+| Sample size and power for trial designs | 36 | 6 | 5 | 11 | 14 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
 | Mixed models: confint and simulate | 22 | 4 | 8 | 3 | 7 |  |  |  |
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 15 |  | 2 | 4 | 8 | 1 |  |  |
@@ -86,7 +86,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Data files (`data-files`) | 22 |  | 1 | 1 | 20 |  |  |  |
 | Hypothesis tests (`hypothesis-tests`) | 214 | 48 | 48 | 26 | 78 | 10 | 2 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 36 | 5 | 7 | 4 | 18 | 1 | 1 |  |
-| Effect sizes, power and sample size (`effect-sizes-and-power`) | 64 | 11 | 21 | 10 | 22 |  |  |  |
+| Effect sizes, power and sample size (`effect-sizes-and-power`) | 65 | 11 | 21 | 11 | 22 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 40 | 9 | 7 | 4 | 18 |  | 1 | 1 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 87 | 11 | 26 | 7 | 39 | 1 | 2 | 1 |
 | Generalized linear models (`generalized-linear-models`) | 98 | 16 | 30 | 6 | 35 | 7 | 1 | 3 |
@@ -125,7 +125,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `ordinal` | 20 | 5 | 4 | 3 | 6 |  | 1 | 1 |
 | `PMCMRplus` | 20 | 1 | 5 | 5 | 7 | 1 | 1 |  |
-| `epiR` | 18 | 6 | 1 | 5 | 6 |  |  |  |
+| `epiR` | 19 | 6 | 1 | 6 | 6 |  |  |  |
 | `geepack` | 18 | 4 | 3 | 2 | 6 | 3 |  |  |
 | `lmerTest` | 18 | 3 | 5 | 3 | 6 |  | 1 |  |
 | `mvtnorm` | 17 | 6 | 5 |  | 6 |  |  |  |
@@ -218,7 +218,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `output` | 272 | messages, warnings, printing and labels | 16 | 50 | 21 | 160 | 10 | 5 | 10 |
 | `intervals` | 174 | confidence and prediction intervals | 20 | 39 | 27 | 71 | 9 | 6 | 2 |
 | `p-values` | 111 | p-values and test statistics | 22 | 15 | 16 | 52 | 6 |  |  |
-| `r-version` | 93 | depends on the version of R or of the package | 33 | 12 | 22 | 20 | 4 |  | 2 |
+| `r-version` | 94 | depends on the version of R or of the package | 33 | 12 | 23 | 20 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
 | `weights` | 189 | weights (case, frequency, sampling) | 17 | 41 | 20 | 90 | 11 | 7 | 3 |
@@ -279,7 +279,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
 | 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
-| 1.52.2 | 9 | 4 | 1 | 2 | 2 |  |  |  |
+| 1.52.2 | 10 | 4 | 1 | 3 | 2 |  |  |  |
 
 ## Reports to R and package authors
 
@@ -442,6 +442,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | candidate |  |  | D1774 |
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | candidate |  |  | D1778 |
 | R157 | stats | arima() reports too high a log-likelihood beside a unit root | candidate |  |  | D1746 |
+| R158 | epiR | epi.ssequc() rounds up twice and can return group sizes that are not whole numbers | candidate |  |  | D1781 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -513,6 +514,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0633 | suspected | survival | R101 | Robust Fleming–Harrington confidence limits: ctype does not change a stype: 1 curve, so with a robust … |
 | D0644 | confirmed | cmprsk |  | crr with cengroup, the variance (1.35.0; before it cengroup was refused): cmprsk's censoring term of a … |
 | D0658 | confirmed | epiR | R038 | Equivalence power (epiSsequb, epiSsequc): epiR's power can be negative (epi.ssequc(0.3, 0.3, sigma = 0.25 … |
+| D1781 | suspected | epiR | R158 | The group sizes of epi.ssequc (epiR 3.0.0, 1.52.2): epiR rounds up twice and can return sizes that are not … |
 | D0660 | confirmed | epiR | R038 | Equality power for means (epiSsequc, type: "equality"): epiR stops with an internal error (object 'n.treat' … |
 | D0661 | confirmed | epiR | R038 | Superiority power for proportions with unequal allocation (epiSssupb): epiR's value follows no formula found … |
 | D1599 | confirmed | epiR |  | Sample sizes for a true difference on the side of the null (epiSssupb, epiSssupc, epiSsequb, epiSsequc … |
@@ -741,6 +743,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R155 candidate: decide whether to send (geepack: geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1))
 - R156 candidate: decide whether to send (stats: glm(binomial(link = "cauchit")) drops a linearly independent column on separated data)
 - R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
+- R158 candidate: decide whether to send (epiR: epi.ssequc() rounds up twice and can return group sizes that are not whole numbers)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

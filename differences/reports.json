@@ -6831,5 +6831,34 @@
     "fixedIn": null,
     "followUp": [],
     "notes": "Bugzilla report in preparation by R-bug-report (#277, #278)"
+  },
+  {
+    "id": "R158",
+    "title": "epi.ssequc() rounds up twice and can return group sizes that are not whole numbers",
+    "package": "epiR",
+    "component": "",
+    "channel": "unknown",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-faults-1522/epi-ssequc-rounding.R"
+    ],
+    "entries": [
+      "D1781"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": ""
   }
 ]
