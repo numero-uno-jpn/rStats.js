@@ -852,12 +852,31 @@ export function arima(xIn: readonly number[], options: ArimaOptions = {}): Arima
   // the fit of x / c for a power of two c (exact), mapped back (log 104). Not at ordinary scales, where the fit is
   // R's: the kappa prior is absolute (the fits at 1e+-150 equal the unit-scale fit to 1e-7, as R's).
   const c = powerOfTwoScale(x);
-  if (Math.abs(Math.log2(c)) <= 200) return reported("arima", arimaHighest(x, options));
   const narma0 = (options.order?.[0] ?? 0) + (options.order?.[2] ?? 0) + (() => { const { P, Q } = normalizeSeasonal(options); return P + Q; })();
-  const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / c : u));
-  const fs = arimaHighest(x.map((v) => v / c), { ...options,
-    ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) });
-  return reported("arima", unscaleArima(fs, c, x));
+  /** The fit of x / unit, mapped back */
+  const inUnit = (unit: number): ArimaResult => {
+    const regScale = (v: readonly number[] | undefined): number[] | undefined => v?.map((u, i) => (i >= narma0 ? u / unit : u));
+    return unscaleArima(arimaHighest(x.map((v) => v / unit), { ...options,
+      ...(options.fixed ? { fixed: regScale(options.fixed)! } : {}), ...(options.init ? { init: regScale(options.init)! } : {}) }), unit, x);
+  };
+  if (Math.abs(Math.log2(c)) > 200) return reported("arima", inUnit(c));
+  try {
+    return reported("arima", arimaHighest(x, options));
+  } catch (e) {
+    // The search went over the edge of stationarity (a series far from 0 without a mean, whose AR part comes near a unit
+    // root). Another unit adds a constant to the log-likelihood and changes nothing else, but the search takes other
+    // steps: the highest of the fits in such units (1.52.2; until then the error, in one unit and not in another)
+    if (!(e instanceof Error && /^non-finite (finite-difference value|value supplied by optim)/.test(e.message)) || options.kappa !== undefined) throw e;
+    let best: ArimaResult | undefined;
+    for (const power of [20, -20, 10, -10, 40, -40]) {
+      try {
+        const fit = inUnit(2 ** power);
+        if (Number.isFinite(fit.loglik) && !(best && best.loglik >= fit.loglik)) best = fit;
+      } catch { /* the other units */ }
+    }
+    if (!best) throw e;
+    return reported("arima", best);
+  }
 }
 
 /**
