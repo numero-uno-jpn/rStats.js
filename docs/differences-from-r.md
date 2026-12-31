@@ -19,9 +19,9 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (165)
+- [Where R is in error](#r-bug) (166)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (299)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (298)
 - [Deliberate differences](#design-choice) (739)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -307,6 +307,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1665 | 1.49.2 | The residual degrees of freedom of `terasvirtaTest` and `whiteTest` with type "F" | : n − 2 lag − 1 − df, those of the larger regression; tseries uses n − lag − df, with which a test at 5 % rejects 11 % for 20 values. | R: tseries; error of R: confirmed; reports: R110 |
 | D1705 | 1.49.3 | `arima` with method "CSS", an MA part and missing values | R leaves out every observation after the first missing value (multiplying the later values by 5 does not change its estimates). rStats.js uses them all, the innovation at a missing value taken as 0. | error of R: confirmed |
 | D1744 | 1.52.1 | `auto.arima` leaves out the mean of a series in large units | (`autoArima`): for 24 values from 9.9e13 to 1.4e14 forecast 9.1.0 chooses ARIMA(0,0,0) with zero mean (AICc 1625.6); divided by 1e14 the same series gets a mean, with a log-likelihood 54.5 higher in the same units. rStats.js chooses the mean in both units (AICc 1518.9). | R: forecast; error of R: confirmed; reports: R135 |
+| D1746 | 1.52.1 | The log-likelihood of `arima` with an AR part beside a unit root and no mean | (method "ML"): on a random walk of 40 values from 1000 R reports -48.848 at ar1 0.9999975, where the likelihood written out at its estimates is -58.223 (it also warns of a possible convergence problem). rStats.js reports the likelihood of the data: -55.957, at ar1 0.99999966. | error of R: confirmed; reports: R157 |
 
 <a id="r-bug-smoothing"></a>
 
@@ -1363,7 +1364,6 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1718 | 1.52.0 | The search for the variances stopping short | (`structTS`, `naKalman`, 1.52.0): R searches from one start with steps of 0.001 var(x) / 100, about the size of the variance of a slope, and can stop below the maximum or at a lower one. Without `init`, `fixed` and `optimControl` rStats.js also starts from a grid of the ratios of the variances, and returns a point whose log-likelihood is higher by more than 1e-5 (0.01 in 1.52.0). On 214 random series R's fit was lower by more than 0.01 on 15 and higher on none; R's own filter gives the log-likelihoods of rStats.js on all 214. | R: base R |
 | D1732 | 1.52.1 | Prediction from a conditional-sum-of-squares fit whose MA part is not invertible | (`arima` with method "CSS", `predictArima`): one step ahead the standard error is sigma \|theta\|. For sigma 1.99e-5 and theta -1.1145 it is 2.21e-5 in rStats.js, and 2.2e8 in R's `predict`, which warns that the MA part is not invertible. | Linear models and ANOVA; R: base R |
 | D1742 | 1.52.1 | The standard errors of `arima` with a regressor far from 0 | with x near 100050 R gives NaN for the AR coefficient and 0.000209 for x; less the mean of x 0.1134 and 0.000239, and with x also divided by 1000 0.1134 and 0.000211. rStats.js gives the last two for every origin and unit; generalised least squares at the same estimates gives 0.000208. | R: base R |
-| D1746 | 1.52.1 | The log-likelihood of `arima` with an AR part beside a unit root and no mean | (method "ML"): on a random walk of 40 values from 1000 R reports -48.848 at ar1 0.9999975, where the likelihood written out at its estimates is -58.223 (it also warns of a possible convergence problem). rStats.js reports the likelihood of the data: -55.957, at ar1 0.99999966. |  |
 
 <a id="r-inaccurate-smoothing"></a>
 

@@ -2,15 +2,15 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1777 entries (1331 list items, 446 table rows) and 156 reports.
+1777 entries (1331 list items, 446 table rows) and 157 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 299 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 298 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 432 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 165 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 166 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 739 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 68 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -20,9 +20,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1546 | not a question of a bug in R |
+| `n/a` | 1545 | not a question of a bug in R |
 | `suspected` | 14 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 168 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 169 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 49 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
@@ -56,7 +56,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Tobit, beta regression and log-linear models (1.17.0) | 49 | 8 | 9 | 4 | 24 | 4 |  |  |
 | Control charts and paired comparisons (1.18.0) | 39 | 1 | 9 | 4 | 21 | 2 |  | 2 |
 | Time-dependent ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| Time series and meta-analysis (1.20.0) | 93 | 18 | 8 | 16 | 40 | 3 | 1 | 7 |
+| Time series and meta-analysis (1.20.0) | 93 | 17 | 8 | 17 | 40 | 3 | 1 | 7 |
 | Plot data (1.21.0) | 15 | 1 | 1 |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 9 |  | 2 | 1 | 3 | 1 | 2 |  |
 | Estimated marginal means (1.23.0) | 36 | 4 | 6 | 2 | 19 |  | 4 | 1 |
@@ -98,7 +98,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Estimated marginal means (`estimated-marginal-means`) | 58 | 8 | 11 | 5 | 28 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 49 | 1 | 3 | 2 | 40 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 79 | 5 | 15 | 15 | 35 | 3 | 1 | 5 |
-| Time series (`time-series`) | 107 | 18 | 9 | 22 | 46 | 4 |  | 8 |
+| Time series (`time-series`) | 107 | 17 | 9 | 23 | 46 | 4 |  | 8 |
 | Smoothing (`smoothing`) | 49 | 3 | 6 | 12 | 25 |  | 1 | 2 |
 | Plot data (`plot-data`) | 22 |  | 2 | 1 | 17 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 64 | 6 | 22 |  | 24 | 8 | 2 | 2 |
@@ -210,8 +210,8 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `missing` | 181 | missing values (NA, NaN in data) | 3 | 62 | 18 | 85 | 11 |  | 2 |
 | `infinite-input` | 18 | infinite values in the data |  | 3 |  | 14 | 1 |  |  |
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
-| `convergence` | 283 | iterations and optimisers: where they stop, maxima, starting values | 73 | 56 | 13 | 110 | 11 | 4 | 16 |
-| `random` | 158 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 21 | 20 | 17 | 86 | 3 | 8 | 3 |
+| `convergence` | 283 | iterations and optimisers: where they stop, maxima, starting values | 72 | 56 | 14 | 110 | 11 | 4 | 16 |
+| `random` | 158 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 20 | 20 | 18 | 86 | 3 | 8 | 3 |
 | `exact` | 55 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 132 | the interface: names, arguments, options, the shape of results | 1 | 24 | 8 | 85 | 5 | 9 |  |
@@ -278,7 +278,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.49.3 | 4 |  |  | 1 | 3 |  |  |  |
 | 1.50.0 | 7 | 4 |  | 2 | 1 |  |  |  |
 | 1.52.0 | 6 | 6 |  |  |  |  |  |  |
-| 1.52.1 | 52 | 29 | 14 | 8 | 1 |  |  |  |
+| 1.52.1 | 52 | 28 | 14 | 9 | 1 |  |  |  |
 | 1.52.2 | 8 | 4 | 1 | 1 | 2 |  |  |  |
 
 ## Reports to R and package authors
@@ -441,6 +441,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R154 | survival | coxph reports a log-likelihood above the maximum when the coefficients diverge | candidate |  |  | D1773 |
 | R155 | geepack | geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1) | candidate |  |  | D1774 |
 | R156 | stats | glm(binomial(link = "cauchit")) drops a linearly independent column on separated data | candidate |  |  | D1778 |
+| R157 | stats | arima() reports too high a log-likelihood beside a unit root | candidate |  |  | D1746 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -570,6 +571,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1251 | confirmed | base-r |  | fourier with h below 1 (fourier, 1.35.1): an error in rStats.js; R's rows n + 1 to n + h count down (h = 0 … |
 | D1252 | confirmed |  |  | invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) … |
 | D1665 | confirmed | tseries | R110 | The residual degrees of freedom of terasvirtaTest and whiteTest with type "F" (1.49.2): n − 2 lag − 1 − df … |
+| D1746 | confirmed |  | R157 | The log-likelihood of arima with an AR part beside a unit root and no mean (method "ML"): on a random walk of … |
 | D1705 | confirmed |  |  | arima with method "CSS", an MA part and missing values: R leaves out every observation after the first … |
 | D1744 | confirmed | forecast | R135 | auto.arima leaves out the mean of a series in large units (autoArima): for 24 values from 9.9e13 to 1.4e14 … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
@@ -737,6 +739,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R154 candidate: decide whether to send (survival: coxph reports a log-likelihood above the maximum when the coefficients diverge)
 - R155 candidate: decide whether to send (geepack: geeglm(corstr = "exchangeable"): standard errors of 1e-15 without a warning when alpha is -1/(m - 1))
 - R156 candidate: decide whether to send (stats: glm(binomial(link = "cauchit")) drops a linearly independent column on separated data)
+- R157 candidate: decide whether to send (stats: arima() reports too high a log-likelihood beside a unit root)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (confirmed) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1442 r-bug (confirmed) without a report: - **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.

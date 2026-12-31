@@ -6802,5 +6802,34 @@
     "fixedIn": null,
     "followUp": [],
     "notes": ""
+  },
+  {
+    "id": "R157",
+    "title": "arima() reports too high a log-likelihood beside a unit root",
+    "package": "stats",
+    "component": "",
+    "channel": "r-bugzilla",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-31",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [
+      "experiments/r-bug-report/issue278.R"
+    ],
+    "entries": [
+      "D1746"
+    ],
+    "summary": "",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Bugzilla report in preparation by R-bug-report (#277, #278)"
   }
 ]

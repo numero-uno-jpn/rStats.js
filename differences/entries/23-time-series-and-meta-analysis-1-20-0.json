@@ -1852,15 +1852,18 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-inaccurate",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R-bug-report 2026-12-31 (#277, #278): confirmed; also uspop with the default settings, order c(2, 0, 1) (reported -51.750, by the definition -56.714)"
       },
-      "reports": [],
+      "reports": [
+        "R157"
+      ],
       "evidence": [
-        "experiments/r-faults-1521/repro.R"
+        "experiments/r-faults-1521/repro.R",
+        "experiments/r-bug-report/issue278.txt"
       ],
       "followUp": [],
       "review": {
