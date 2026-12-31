@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (168)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (432)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (298)
-- [意図的な違い](#design-choice) (739)
+- [意図的な違い](#design-choice) (740)
 - [R に合わせた挙動](#matched) (68)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (39)
@@ -1986,6 +1986,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1537 | 1.47.0 | Cox モデルの曲線を指定の時点で読んだときの標準誤差 | (`times` を付けた `survfitCoxph` と Cox の当てはめの `survfit`; 1.47.0): `at.stdErr` は曲線そのものの `stdErr` (R の `survfit(fit)$std.err`) と同じく累積ハザードの標準誤差です。R の `summary(survfit(fit), times)$std.err` は生存率の標準誤差で、それに生存率を掛けたものです (`at.stdErr[c][k] * at.surv[c][k]` で得られます)。時点で読んだ生存率・限界・件数は R と同じです。experiments/w147/w4/06-coxph-control.txt (b)、experiments/fuzz1351-gaps-surv.R (1.47.0 W4)。 | R: survival |
 | D1775 | 1.52.2 | 式の中の `factor(g)` の水準が、欠測で除かれる行にしかないときの `coxph` | survival はその水準を残し、係数を NA にします (文字の列では残さず、`lm` はどちらでも残しません)。rStats.js は `lm` と同じく、その水準を除きます。水準が 1 つしか残らないと、`lm` と同じエラー ("contrasts can be applied only to factors with 2 or more levels") になります。survival はほかの項の当てはめに NA を付けて返します。 | 線形モデルと分散分析; R: survival |
 | D1776 | 1.52.2 | 反復の途中で列の情報が消えたときの、`coxph` の係数が無限大という警告 | : 最初は情報があり、最後にはなくなった列 (分離したデータ) は、係数を NaN とし、"Loglik converged before variable N ; coefficient may be infinite." と警告します。survival は警告なしで NA を返します。 | R: survival |
+| D1782 | 1.52.2 | Cox 回帰の係数が無限大へ向かうときの `coxZph` | : その係数についての情報が 0 に近づき、検定は 0/0 になります。survival の `cox.zph` は、多くの場合 "system is computationally singular" で止まります。rStats.js は、係数が NA のときに両者がするのと同じように、その列を検定から外し (線形予測子には残します)、ほかの列を検定します。当てはめが「係数が無限大かもしれない」と警告したときだけです。 | R: survival |
 
 <a id="design-choice-meta-analysis"></a>
 

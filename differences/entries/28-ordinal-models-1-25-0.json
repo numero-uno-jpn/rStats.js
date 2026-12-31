@@ -2770,6 +2770,54 @@
         "pkg:base-r",
         "topic:random"
       ]
+    },
+    {
+      "id": "D1782",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **`coxZph` where a coefficient of the Cox fit goes to infinity** (1.52.2): the information about it falls to 0 and the test of it is 0/0. survival's `cox.zph` mostly stops with \"system is computationally singular\". rStats.js leaves the column out of the test, with its share kept in the linear predictors, as both do for a coefficient that is NA, and tests the others. Only where the fit warns that a coefficient may be infinite.",
+        "ja": "- **Cox 回帰の係数が無限大へ向かうときの `coxZph`** (1.52.2): その係数についての情報が 0 に近づき、検定は 0/0 になります。survival の `cox.zph` は、多くの場合 \"system is computationally singular\" で止まります。rStats.js は、係数が NA のときに両者がするのと同じように、その列を検定から外し (線形予測子には残します)、ほかの列を検定します。当てはめが「係数が無限大かもしれない」と警告したときだけです。"
+      },
+      "functions": [
+        "coxZph"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/coxzph-separated-1522/log.ja.md",
+        "test/found1522b.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "topic:degenerate"
+      ]
     }
   ]
 }

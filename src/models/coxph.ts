@@ -1857,7 +1857,9 @@ export function fitCoxph(
     const values = solveUpper(basis.r, b).map((v, j) => (held[j] ? kept[j]! : v)),
       fixed = held.map((h, j) => h || more.includes(j)),
       left = values.map((v, j) => (fixed[j] ? v : 0)),
-      own = designBasis(centred, new Set(more), sizes),
+      // (without the aliased columns too: one that is a multiple of a column of `more` alone is not aliased beside the
+      // others, and had a coefficient of 0 with a variance; 1.52.2, coxZph#60029557)
+      own = designBasis(centred, new Set(fixed.flatMap((h, j) => (h ? [j] : []))), sizes),
       g = toBasis(own.r, values.map((v, j) => (fixed[j] ? 0 : v))),
       d = dataOf(own.q, left),
       again = newton(d, g, 0);
@@ -1892,11 +1894,11 @@ export function fitCoxph(
   const scoreScaled = inBasis === undefined ? ev.score : timesR(inBasis.all.score, inBasis.all.r);
   let inverse = inBasis === undefined ? model!.inverse : covarianceOfDesign(inBasis.r, inBasis.inverse);
   if (inBasis !== undefined && model!.diagonal) {
-    const { r } = inBasis,
+    const { r, held } = inBasis,
       half = ev.info.map((row) => timesR(row, r));
     inverse = r.map((_, i) => {
       const v = r.reduce((sum, row, k) => sum + row[i]! * half[k]![i]!, 0);
-      return r.map((_row, j) => (i === j ? (v > 0 ? 1 / v : 0) : -0));
+      return r.map((_row, j) => (i === j ? (v > 0 && !held[i] ? 1 / v : 0) : -0));
     });
     inBasis = undefined;
   }

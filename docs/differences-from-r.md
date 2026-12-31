@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (168)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (298)
-- [Deliberate differences](#design-choice) (739)
+- [Deliberate differences](#design-choice) (740)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
 - [Notes](#note) (39)
@@ -1985,6 +1985,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1537 | 1.47.0 | The standard error of a Cox model's curves read at given times | (`survfitCoxph` and `survfit` of a Cox fit with `times`; 1.47.0): `at.stdErr` is the standard error of the cumulative hazard, as the curves' own `stdErr` (R's `survfit(fit)$std.err`); R's `summary(survfit(fit), times)$std.err` is the standard error of the survival, that times the survival (`at.stdErr[c][k] * at.surv[c][k]` gives it). The survival, the limits and the counts read at the times are R's. experiments/w147/w4/06-coxph-control.txt (b), experiments/fuzz1351-gaps-surv.R (1.47.0 W4). | R: survival |
 | D1775 | 1.52.2 | `coxph` with `factor(g)` in the formula where a level is only in rows left out for a missing value | survival keeps the level, with a coefficient of NA (as it does not for a character column, nor `lm` for either). rStats.js leaves the level out, as `lm`; where one level is left, it is the error of `lm` ("contrasts can be applied only to factors with 2 or more levels") and survival gives the fit of the other terms with an NA. | Linear models and ANOVA; R: survival |
 | D1776 | 1.52.2 | A warning of an infinite coefficient in `coxph` where a column loses its information during the iterations | : a column that had information at the start and none at the end (separated data) is a coefficient of NaN with "Loglik converged before variable N ; coefficient may be infinite.". survival gives NA for it without a warning. | R: survival |
+| D1782 | 1.52.2 | `coxZph` where a coefficient of the Cox fit goes to infinity | : the information about it falls to 0 and the test of it is 0/0. survival's `cox.zph` mostly stops with "system is computationally singular". rStats.js leaves the column out of the test, with its share kept in the linear predictors, as both do for a coefficient that is NA, and tests the others. Only where the fit warns that a coefficient may be infinite. | R: survival |
 
 <a id="design-choice-meta-analysis"></a>
 
