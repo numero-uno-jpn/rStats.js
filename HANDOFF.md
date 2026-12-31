@@ -26,7 +26,8 @@ R との違いは differences/ (docs/differences-from-r.md)、計画は ROADMAP.
 - **#272 (rStats Studio から)**: 新しい関数 `gamesHowellIntervals` を入れた (`TukeyHSD` と同じ欄に `df` と `confLevel`。p 値は `gamesHowellTest` と同じ)。試験は `test/gamesHowellIntervals.test.ts`、R の式どおりの計算と PMCMRplus の p 値は `experiments/games-howell-1522/`。`rstatix` は R の検査の許可リストになく、比べていない。1.52.2 に入れる。**公開したら番号を知らせる。**
 - **#267 (rStats Studio から)**: `rCode` に、正確な検定の両側 p 値が R と違うときの注記 (D1764) を入れた (`src/rcode/ties.ts`、`test/rCodeTies1522.test.ts`)。手元のデータで p 値が変わるときだけ出し、R の式で渡されたときと計算が大きすぎるときは「まれに違う」。`boschlooTest` は前からの注記 (D0489) で足りるとした。1.52.2 に入れると返信済み (2026-12-31)。**公開したら番号と注記の形を知らせる。**
 - **#259**: rStats-Sheets が `reliability:random` の表の行「データの数」「両方の結果を比べられたもの」「関数」を読んでいる。**行の名前や値の形を変えるときは知らせる。**
-- **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` のまれに 10〜20 秒かかる例 (計算は軽くした。探索の打ち切りは限界を失うので不採用。既知の弱点として残す、`experiments/clm-confint-speed-1522/log.ja.md`)、`rlm` の完全な共線、分離したデータの `coxZph`、`multinom` と `geeglm` で 1 件だけ極端に遅い例 (`multinom#2600001367`・`geeglm#2600001728`)、`arima` の単位で変わる低い山 (`2600003692` など)、`multinom` のほぼ共線 (`multinom#2200029506`)、D1660 の sigma2、件数の少ない関数を増やす案。
+- **`multinom` は直した**: 分離したデータで、ほぼ共線の列による手前の停止と、丸めであり得ないほど高く見える尤度。`experiments/multinom-collinear-1522/log.ja.md`。nucbox の版にはまだ入っていない。
+- **1.52.2 以降へ**: `arima` の ML で単位円上に MA の根が 2 つある例、`clmConfint` のまれに 10〜20 秒かかる例 (計算は軽くした。探索の打ち切りは限界を失うので不採用。既知の弱点として残す、`experiments/clm-confint-speed-1522/log.ja.md`)、`rlm` の完全な共線、分離したデータの `coxZph`、`geeglm` で 1 件だけ極端に遅い例 (`geeglm#2600001728`)、`arima` の単位で変わる低い山 (`2600003692` など)、D1660 の sigma2、件数の少ない関数を増やす案。
 
 ### ここまでの経緯 (2026-12-30 16:10 から)
 
