@@ -1,0 +1,10 @@
+// random intercept models whose covariate lies far from 0, in both orders of the rows: failures and distance from the fit of the centred covariate
+const V={now:await import(process.env.T+"/before-glmer.mjs"),"2e-2":await import(process.env.T+"/glmer-2e-2.mjs"),"2e-1":await import(process.env.T+"/glmer-2e-1.mjs")};
+let s=+process.argv[2]*7919+3;const u=()=>{s=(Math.imul(s,1103515245)+12345)&0x7fffffff;return s/0x80000000},z=()=>Math.sqrt(-2*Math.log(u()+1e-12))*Math.cos(2*Math.PI*u());
+const st={};for(const k in V)st[k]={n:0,err:0,low:0,low1:0,order:0,ms:0,same:0};const t0=Date.now();const ex=[];
+while(Date.now()-t0<48000){const n=20+Math.floor(60*u()),m=4+Math.floor(8*u()),at=[0,30,1e3,1e5][Math.floor(4*u())],x=Array.from({length:n},()=>+(at+z()).toFixed(2)),out=u()<.4;if(out)x[Math.floor(n*u())]=+(at*(1+.3*u())+5).toFixed(2);const b=Array.from({length:m},()=>.8*z()),id=x.map((_,i)=>"i"+(i%m)),pois=u()<.3,mn=x.reduce((a,c)=>a+c,0)/n;
+ const y=x.map((v,i)=>{const e=.5*Math.max(-3,Math.min(3,v-at))+b[i%m];return pois?Math.floor(-Math.log(u()+1e-9)*Math.exp(Math.min(3,e))):+(u()<1/(1+Math.exp(-e)))});
+ const o={family:pois?"poisson":"binomial",nAGQ:u()<.5?1:7},D={x,id,y},R={x:x.slice().reverse(),id:id.slice().reverse(),y:y.slice().reverse()},C={x:x.map(v=>v-mn),id,y};const fit=(N,d)=>{const t=performance.now();try{const f=N.glmer("y ~ x + (1 | id)",d,o);return{l:f.logLik,t:performance.now()-t,f}}catch(e){return{l:NaN,t:performance.now()-t}}};
+ const r={};let best=-Infinity;for(const k in V){r[k]=[fit(V[k],D),fit(V[k],R)];for(const q of[...r[k],fit(V[k],C)])if(q.l>best)best=q.l}if(best===-Infinity)continue;
+ for(const k in V){const q=st[k];q.n++;q.ms+=r[k][0].t;const bad=r[k].filter(e=>Number.isNaN(e.l)).length;q.err+=bad;q.low+=r[k].filter(e=>e.l<best-1e-4).length;q.low1+=r[k].filter(e=>e.l<best-.1).length;if(bad===1||Math.abs(r[k][0].l-r[k][1].l)>1e-4)q.order++;if(at===0&&r[k][0].l===r.now[0].l)q.same++}}
+for(const k in st)console.log(k,JSON.stringify({...st[k],ms:+(st[k].ms/st[k].n).toFixed(1)}));

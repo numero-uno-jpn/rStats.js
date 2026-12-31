@@ -260,8 +260,13 @@ export interface GlmerResult extends NaActionResult {
 
 const GLMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
 
-/** A column of X whose part outside the columns before it is below this times its norm is fitted on a basis */
-const FIXED_FAR_ORIGIN = 1e-4;
+/**
+ * A column of X whose part outside the columns before it is below this times its norm is fitted on a basis: a covariate
+ * whose mean is some 5 standard deviations from 0 or more. (1e-4 until 1.52.1: with a covariate near 1e5 the minimisation
+ * failed or stopped above the minimum in some orders of the rows, given#4000005446; at 0.2 in none of 1,097 random fits,
+ * at 2e-2 still in some, and it takes a third of the time.)
+ */
+const FIXED_FAR_ORIGIN = 0.2;
 
 /**
  * That limit for the columns of a random-effects term, higher than lmer's: the Hessian of vcov from differences of the
