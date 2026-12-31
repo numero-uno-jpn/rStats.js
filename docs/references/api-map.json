@@ -4959,6 +4959,18 @@
     "src/htest/tableTests.ts"
    ]
   },
+  "gamesHowellIntervals": {
+   "refs": [
+    {
+     "id": "games_howell1976",
+     "role": "algorithm-or-method-source",
+     "appliesTo": "Games–Howell simultaneous confidence intervals"
+    }
+   ],
+   "evidence": [
+    "src/htest/multipleComparisons.ts"
+   ]
+  },
   "gamesHowellTest": {
    "refs": [
     {

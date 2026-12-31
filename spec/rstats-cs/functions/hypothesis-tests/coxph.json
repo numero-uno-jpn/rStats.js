@@ -3181,6 +3181,7 @@
       "test/review16.test.ts",
       "test/review26.test.ts",
       "test/review43.test.ts",
+      "test/stoppedFits1522.test.ts",
       "test/survfitCoxStrata.test.ts",
       "test/survival126.test.ts",
       "test/survival126edge.test.ts",

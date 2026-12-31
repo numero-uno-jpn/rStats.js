@@ -3009,7 +3009,8 @@
       "test/mixedSimulateNew.test.ts",
       "test/mixedSubset148.test.ts",
       "test/mixfix135.test.ts",
-      "test/naaction143review.test.ts"
+      "test/naaction143review.test.ts",
+      "test/stoppedFits1522.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/gaps.json",

@@ -9,6 +9,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 
 ## Unreleased
 
+### Added
+
+- `gamesHowellIntervals`: the differences of the group means with the simultaneous confidence intervals of Games and Howell, for groups with unequal variances. It takes the data as `TukeyHSD` does (`confLevel`, `levels`) and gives the same fields for every pair (`names`, `i`, `j`, `diff`, `lwr`, `upr`, `pAdj`), with Welch's degrees of freedom (`df`). The p-values are those of `gamesHowellTest`, so an interval leaves out 0 where its p-value is below 1 - `confLevel`.
+
 ### Fixed
 
 - `glm` (binomial and Poisson families) on separated data: where the fitted means of a group went to 0 or 1, a column that only those rows determine could be left out during the iterations, with a coefficient of `NaN` and one residual degree of freedom too many, or the fit stopped far from the maximum (a deviance of 73.47 for 1.8e-8 in one case). Such rows now keep a small weight, as in R. Met mostly with the cauchit link (a deviance of 98.94 for 3.82 in one case): on random data sets of all families and links about 1 fit of 2,000 now ends at a lower deviance.

@@ -855,6 +855,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `binomDiffEquivalenceTest` | Test of equivalence of two independent proportions x1/n1 and x2/n2 within a margin. |
 | (not in R) | `blandAltmanRegression` | Regression-based limits of agreement: the bias and the standard deviation of the differences as linear functions of the magnitude. |
 | (not in R) | `blandAltmanRepeated` | Limits of agreement from repeated measurements per subject. |
+| (not in R) | `gamesHowellIntervals` | Differences of the group means with the simultaneous confidence intervals of Games and Howell (1976), for groups with unequal variances: the difference ± `qtukey(confLevel, k, df)` sqrt((s_i^2 / n_i + s_j^2 / n_j) / 2), with Welch's degrees of freedom of the pair. |
 | (not in R) | `genqInterval` | The generalised Q interval for tau2 with study weights a. |
 | (not in R) | `heterogeneityIntervals` | H and I2 with Higgins and Thompson's (2002) intervals. |
 | (not in R) | `metaSubgroup` | Subgroup analysis. |

@@ -14,7 +14,7 @@ import { anova, coxZph, drop1, predict, setWarningHandler, step, survregPredict 
 import { emmeans, emmSummary } from "../src/entries/emmeans.js";
 import {
   aggregate, aov, ansariTest, chisqTest, clogit, cochranQTest, coxph, cuminc, dscfAllPairsTest, dunnettTest, dunnTest,
-  frdAllPairsConoverTest, frdManyOneNemenyiTest, free1way, gamesHowellTest, glhtDunnett, glm, jonckheereTest, kappa2,
+  frdAllPairsConoverTest, frdManyOneNemenyiTest, free1way, gamesHowellIntervals, gamesHowellTest, glhtDunnett, glm, jonckheereTest, kappa2,
   ksTest, kwAllPairsConoverTest, kwAllPairsDunnTest, kwAllPairsNemenyiTest, kwManyOneConoverTest, kwManyOneDunnTest, lm,
   manyOneUTest, mcnemarTest, modelMatrix, moodTest, multiclassRoc, numDEpi, pageTest, pairwiseTTest, pairwiseWilcoxTest,
   powerCT, powerEpi, rmst2, scheffeTest, shirleyWilliamsTest, split, ssizeCT, ssizeEpi, survdiff, survfit,
@@ -242,7 +242,7 @@ const groupTests: [string, GroupTest][] = [
   ["kwManyOneConoverTest", kwManyOneConoverTest], ["glhtDunnett", glhtDunnett], ["pairwiseTTest", pairwiseTTest],
   ["pairwiseWilcoxTest", pairwiseWilcoxTest], ["TukeyHSD", TukeyHSD], ["kwAllPairsConoverTest", kwAllPairsConoverTest],
   ["kwAllPairsDunnTest", kwAllPairsDunnTest], ["kwAllPairsNemenyiTest", kwAllPairsNemenyiTest], ["dunnTest", dunnTest],
-  ["tukeyTest", tukeyTest], ["gamesHowellTest", gamesHowellTest], ["dscfAllPairsTest", dscfAllPairsTest],
+  ["tukeyTest", tukeyTest], ["gamesHowellTest", gamesHowellTest], ["gamesHowellIntervals", gamesHowellIntervals], ["dscfAllPairsTest", dscfAllPairsTest],
   ["scheffeTest", scheffeTest], ["tamhaneT2Test", tamhaneT2Test],
 ] as [string, GroupTest][];
 for (const [name, f] of groupTests) {

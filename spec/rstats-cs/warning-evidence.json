@@ -5120,6 +5120,11 @@
       "runtime": [],
       "noWarnings": true
     },
+    "gamesHowellIntervals": {
+      "static": [],
+      "runtime": [],
+      "noWarnings": true
+    },
     "gamesHowellTest": {
       "static": [],
       "runtime": [],

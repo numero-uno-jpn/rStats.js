@@ -262,6 +262,7 @@ export {
   kwManyOneDunnTest,
   dunnettTest,
   gamesHowellTest,
+  gamesHowellIntervals,
   tukeyTest,
   manyOneUTest,
   dunnTest,
@@ -276,6 +277,8 @@ export {
   type DunnTestResult,
   type GlhtDunnettOptions,
   type GlhtDunnettResult,
+  type GamesHowellIntervalsOptions,
+  type GamesHowellIntervalsResult,
 } from "../htest/multipleComparisons.js";
 export {
   kwAllPairsConoverTest, kwManyOneConoverTest, kwAllPairsNemenyiTest, frdAllPairsConoverTest, frdAllPairsNemenyiTest,

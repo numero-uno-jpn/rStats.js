@@ -51,6 +51,7 @@ import {
 import {
   allPairsRanksCode, blockTestCode, brunnerMunzelTestCode, jonckheereTestCode, kSampleCode, nemenyiTestCode, pageTestCode, pairwiseWilcoxTestCode, wilcoxTestCode,
 } from "./ranks.js";
+import { none } from "./simple.js";
 import { NotWritable } from "./text.js";
 import { Draft, type RCodeFunction, type RCodeResult } from "./types.js";
 
@@ -125,6 +126,7 @@ export const R_CODE_FUNCTIONS: Readonly<Record<string, RCodeFunction & { arity: 
   aovEz: { ...aovEzCode, arity: 2 },
   tukeyTest: { ...allPairsCode("tukeyTest"), arity: 3 },
   gamesHowellTest: { ...allPairsCode("gamesHowellTest"), arity: 3 },
+  gamesHowellIntervals: none(3, ["confLevel", "levels"], "no R function of these packages: the limits are the difference of the means +- qtukey(confLevel, k, df) * se / sqrt(2), with the standard error and the degrees of freedom of t.test for the pair; PMCMRplus::gamesHowellTest gives the p-values."),
   dunnettTest: { ...dunnettTestCode, arity: 3 },
   pairwiseTTest: { ...pairwiseTTestCode, arity: 3 },
   cohensD: { ...standardizedDifferenceCode("cohens_d"), arity: 3 },
