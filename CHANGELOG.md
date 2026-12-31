@@ -15,6 +15,10 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `glmAnova` of one fit: a column that the fit leaves out as a combination of the others, computed with rounding (`x3 = x2 - x1`), could have a degree of freedom and a p-value in the table. Its row now has 0 degrees of freedom, as the fit.
 - `glm`: a column computed as a difference of two others (`x3 = x2 - x1` with values near 1e5) is off from it by the rounding of the subtraction, and could pass for a column of its own: one degree of freedom too few, coefficients of 1e9 and most often no convergence. It is now recognised from its rows and left out, with a coefficient of `NaN` (as R's `glm` does in most cases). On 400 data sets made with such a column 18 were wrong; now all have the degrees of freedom of R.
 
+### Changed
+
+- `rCode` (`fisherTest`, `binomTest`, `poissonTest`, `mantelhaenTest` with `exact: true`, `oddsRatio` with `method: "wald"`): a note (D1764) tells where R's two-sided p-value is larger because R also counts outcomes that are slightly more likely than the observed one (since 1.52.1 rStats.js does not). It is given only where this changes the p-value of the data given, and as a possibility where the data are an R expression or the distribution is too long to look at.
+
 ## 1.52.1 - 2026-12-31
 
 ### Fixed

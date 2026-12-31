@@ -13,6 +13,7 @@ import { callOf, isObject, naActionOption, optionsOf } from "./options.js";
 import { blockTestCode, kSampleCode, samplesCode } from "./ranks.js";
 import { flag, inFull, kindCode, none, num, oneOf, simple, type Argument, type SimpleSpec } from "./simple.js";
 import { isRef, isVector, rArg, rCall, ref } from "./text.js";
+import { binomialAdds, isTwoSided, poissonAdds, tieNote } from "./ties.js";
 import type { Draft, RCodeFunction } from "./types.js";
 
 type Entry = RCodeFunction & { arity: number };
@@ -21,6 +22,14 @@ type Written = Readonly<Record<string, Argument>>;
 const ALTERNATIVE = oneOf("alternative", "two.sided", "less", "greater");
 const confLevel = num("conf.level");
 const same = (options: Record<string, unknown>): Record<string, "written"> => Object.fromEntries(Object.keys(options).map((k) => [k, "written" as const]));
+
+/** Whether R's p-value of poissonTest has more outcomes; undefined where a value is an R expression */
+function poissonTies(x: unknown, { T = 1, r = 1, alternative }: Record<string, unknown>): boolean | undefined {
+  const counts = isVector(x) ? Array.from(x) : [x], times = isVector(T) ? Array.from(T) : counts.map(() => T);
+  if (isRef(alternative) || ![...counts, ...times, r].every((v) => typeof v === "number")) return undefined;
+  const [x1, x2] = counts as number[], [t1, t2] = times as number[];
+  return counts.length === 1 ? poissonAdds(x1!, (r as number) * t1!) : binomialAdds(x1!, x1! + x2!, ((r as number) * t1!) / ((r as number) * t1! + t2!));
+}
 
 /** The options of a table as arguments; undefined where one is refused */
 function written(table: Written, options: Record<string, unknown>, draft: Draft): string[] | undefined {
@@ -297,7 +306,9 @@ export const TESTS: Record<string, Entry> = {
   },
   gTest: htest("DescTools::GTest", ["table"], { correct: oneOf("correct", "none", "williams", "yates"), p: { kind: "sample", name: "p" }, rescaleP: flag("rescale.p") }, { notes: [{ message: "R's p-value is 0 below about 1e-16.", difference: "D0072" }] }),
   poissonTest: htest("poisson.test", ["numbers"], { T: { kind: "numbers", name: "T" }, r: num("r"), alternative: ALTERNATIVE, confLevel }, {
-    check([x], { r }, draft) {
+    check([x], options, draft) {
+      const { r } = options;
+      if (isTwoSided(options)) tieNote(draft, poissonTies(x, options));
       if (r !== undefined && r !== 1 && !(typeof x === "number" || (isVector(x) && x.length === 1))) draft.note("different-in-r", "R's expected count of two rates is that of the ratio 1 / r; the p-value and the interval agree.", { option: "r", difference: "D1657" });
       return true;
     },

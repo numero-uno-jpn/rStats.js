@@ -499,7 +499,7 @@ describe("rCode without code", () => {
 
   it("notes for the effect sizes of tables, and R expressions for their arguments", () => {
     const notes = (name: string, ...args: unknown[]): string[] => rCode(name, args).notes.map((n) => n.difference ?? n.code);
-    expect(notes("oddsRatio", ref("tab"), { method: "wald" })).toEqual(["different-in-r"]);
+    expect(notes("oddsRatio", ref("tab"), { method: "wald" })).toEqual(["different-in-r", "D1764"]);
     expect(notes("diagnosticTests", ref("tab"), { method: "jeffreys" })).toEqual(["D0502", "D0502"]);
     expect(notes("diagnosticTests", ref("tab"))).toEqual(["D0502"]);
     expect(notes("diagnosticTests", [[6, 2], [3, 1]])).toEqual(["D0502"]);
