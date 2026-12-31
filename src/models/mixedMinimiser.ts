@@ -292,7 +292,26 @@ export function localMinimum(problem: MinimiserProblem, start: readonly number[]
     }
     return r;
   };
+  /**
+   * The lowest point of a minimisation that failed, as a minimiser is returned: a column of T_k beside the boundary (a
+   * diagonal element within 1e-6 of 0) on it where the criterion is not higher but for rounding, and no negative diagonal
+   * element (glmer#7000005337 had θ = -2.3e-8 where the estimate is 0; 1.52.2)
+   */
+  const lowestPoint = (point: { theta: number[]; f: number }): { theta: number[]; f: number } => {
+    let { theta: x, f: fx } = point;
+    for (const column of problem.columns) {
+      const d = x[column[0]!]!;
+      if (d !== 0 && Math.abs(d) <= 1e-6) {
+        const on = x.map((v, j) => (column.includes(j) ? 0 : v));
+        const r = evaluate(on);
+        if (r.f <= fx + 1e-11 * Math.max(1, Math.abs(fx))) [x, fx] = [on, r.f];
+      }
+      if (x[column[0]!]! < 0) x = x.map((v, j) => (column.includes(j) && v !== 0 ? -v : v));
+    }
+    return { theta: x, f: fx };
+  };
   const fail = (): never => {
+    if (robust && best !== undefined) best = lowestPoint(best);
     throw robust ? new MinimisationFailure(problem.failure, best) : new Error(problem.failure);
   };
   let { f, g } = evaluate(theta);

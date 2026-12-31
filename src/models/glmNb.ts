@@ -722,6 +722,19 @@ export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, o
   const inner = new Warnings();
   const model = (theta: number): GlmModel => ({ ...base.model, familySpec: spec(theta) });
   const tight = (theta: number, etastart?: number[]) => refit(model(theta), all, inner, { ...(etastart === undefined ? {} : { etastart }), untilCoefficients: true, maxit }).fit;
+  /** The Poisson limit from the first of the given linear predictors that has a valid first step: on separated data those
+   * that the alternation left, and the steps until the coefficients stand still, can go far out ("inner loop 1", by the
+   * order of the rows: glmNb#7000010612, 1.52.2). Without one, the first fit itself */
+  const poissonFrom = (...starts: number[][]): { eta: number[]; mu: number[] } => {
+    for (const start of starts) {
+      try {
+        return tight(Infinity, start);
+      } catch {
+        // the next start
+      }
+    }
+    return { eta: base.linearPredictors, mu: base.fittedValues };
+  };
   let eta = base.linearPredictors;
   let mu = base.fittedValues;
   // The start: the best inner maximum of the likelihood of theta at the first fit's means, when there is one. The
@@ -809,7 +822,7 @@ export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, o
   } else alternate();
   if (limit) {
     // the Poisson limit is a local maximum as well: the fit there, and the higher of the two likelihoods
-    const poisson = tight(Infinity, initTheta === undefined ? base.linearPredictors : eta);
+    const poisson = poissonFrom(initTheta === undefined ? base.linearPredictors : eta);
     if (!(theta < Infinity && twoLogLik(theta, mu) > twoLogLik(Infinity, poisson.mu))) [theta, eta, converged] = [Infinity, poisson.eta, true];
   }
   const warnings = new Warnings();
@@ -817,7 +830,7 @@ export function glmNb(x: string | MatrixInput | Sample, y: DataFrame | Sample, o
   for (const m of base.warnings) if (!FIRST_FIT_WARNING.test(m)) warnings.add(m);
   if (theta === Infinity) {
     warnings.add(NO_OVERDISPERSION);
-    if (!limit) eta = tight(Infinity, eta).eta;
+    if (!limit) eta = poissonFrom(eta, base.linearPredictors).eta;
   } else if (!converged) warnings.add("alternation limit reached");
   const core = fitModel(model(theta), warnings.list, eta);
   const out = {

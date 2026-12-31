@@ -900,6 +900,15 @@ function toRational(v: number): [bigint, bigint] {
   return [BigInt(m), 1n << BigInt(e)];
 }
 
+/** A positive finite double as the rational of its shortest decimal: 0.4 is 2/5, as it was typed */
+function decimalRational(v: number): [bigint, bigint] {
+  const [digits, exponent] = v.toExponential().split("e") as [string, string];
+  const [whole, fraction = ""] = digits.split(".") as [string, string?];
+  const e = Number(exponent) - fraction.length;
+  const m = BigInt(whole + fraction);
+  return e >= 0 ? [m * 10n ** BigInt(e), 1n] : [m, 10n ** BigInt(-e)];
+}
+
 /** The integer counts at given thresholds */
 function countsAt(curve: RocResult, thresholds: readonly number[]): { tp: number[]; tn: number[] } {
   const c = sortedCopy(curve.controls);
@@ -1014,9 +1023,9 @@ export function coords(curve: RocResult, x: "all" | "best" | (string & {}) | num
   if (input !== "threshold" && pick === null) thresholds = thresholdsAtInput(curve, thresholds, input);
   if (pick === "best") {
     // the criteria compared exactly: youden se + r sp times P N rd, closest.topleft minus its distance times P² N² rd,
-    // with r = rn/rd the exact rational of the double weights: r = (1 - w2)/(w1 w2) = (d2 - n2) d1/(n1 n2)
-    const [n1, d1] = toRational(cost);
-    const [n2, d2] = toRational(prevalence);
+    // with r = rn/rd the rational of the weights as decimals (the double 0.4 is not 2/5, and split a tie; 1.52.2): r = (1 - w2)/(w1 w2) = (d2 - n2) d1/(n1 n2)
+    const [n1, d1] = decimalRational(cost);
+    const [n2, d2] = decimalRational(prevalence);
     const rn = (d2 - n2) * d1;
     const rd = n1 * n2;
     const bP = BigInt(P);

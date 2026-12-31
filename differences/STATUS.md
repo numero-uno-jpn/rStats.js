@@ -212,7 +212,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `validation` | 239 | checking of the input: what is an error in one and accepted in the other | 6 | 29 | 13 | 175 | 10 | 4 | 2 |
 | `convergence` | 283 | iterations and optimisers: where they stop, maxima, starting values | 72 | 56 | 14 | 110 | 11 | 4 | 16 |
 | `random` | 158 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 20 | 20 | 18 | 86 | 3 | 8 | 3 |
-| `exact` | 55 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 22 | 8 | 3 | 15 | 4 | 2 | 1 |
+| `exact` | 54 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 15 | 4 | 2 | 1 |
 | `large` | 79 | large sizes: performance, memory, limits on sizes | 10 | 14 | 10 | 43 | 1 |  | 1 |
 | `interface` | 132 | the interface: names, arguments, options, the shape of results | 1 | 24 | 8 | 85 | 5 | 9 |  |
 | `output` | 272 | messages, warnings, printing and labels | 16 | 50 | 21 | 160 | 10 | 5 | 10 |

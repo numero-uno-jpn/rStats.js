@@ -31,6 +31,8 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `arima` of a series far from 0 fitted without a mean (`includeMean: false`): where the search came to a unit root, the fit could stop with "non-finite finite-difference value" or "non-finite value supplied by optim", and the same series in another unit did not. It is now made in other units as well, and the highest of those fits is given. The highest likelihood of such a series lies beside a unit root, and the search often stopped below it; it now also starts from the fit of the differences with one AR term less, and gives the higher of the two fits.
 - `epiSsequb`, `epiSsninfb` and `epiSssupb` with a total `n` that does not divide into the groups (an odd `n`, or `r` other than 1): the power was computed as for two means, with the treatment group as `r` times the rounded control group, and came out up to about 0.007 too high (`epiSsequb(0.5, 0.35, null, { n: 201, type: "equality" })`: 0.5877; now 0.5856, as epiR). It is now computed from the group sizes reported, and for equality from those before rounding, as epiR does.
 - `rmaMv` of estimates that are all equal and far from 0: the residuals were rounding errors instead of 0, so that `QE` could be 5.7 or 22.7 (p = 0.03) for 13 estimates of 1000020000000000, depending on the order of the rows. It is now 0.
+- `glmNb` of separated data whose `theta` goes to infinity stopped in some orders of the rows with "inner loop 1; cannot correct step size". It returns the Poisson limit, with its warnings.
+- `coords` and `ciThresholds` at `"best"` with `bestWeights`: the weights are read as decimals (0.4 is 2/5), so that thresholds that are tied are all returned; the binary value of 0.4 split some ties.
 
 ### Changed
 
