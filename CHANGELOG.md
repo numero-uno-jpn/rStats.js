@@ -39,6 +39,7 @@ they are listed under **Breaking** for each release. From 1.0.0 the project foll
 - `rmaMv` of estimates that are all equal and far from 0: the residuals were rounding errors instead of 0, so that `QE` could be 5.7 or 22.7 (p = 0.03) for 13 estimates of 1000020000000000, depending on the order of the rows. It is now 0.
 - `glmNb` of separated data whose `theta` goes to infinity stopped in some orders of the rows with "inner loop 1; cannot correct step size". It returns the Poisson limit, with its warnings.
 - `coords` and `ciThresholds` at `"best"` with `bestWeights`: the weights are read as decimals (0.4 is 2/5), so that thresholds that are tied are all returned; the binary value of 0.4 split some ties.
+- `docs/references/references.json`: in the notes of seven references, the risk ratio and the hazard ratio had the same name in Simplified Chinese, Korean, Spanish, French or Brazilian Portuguese.
 
 ### Changed
 
