@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { geeglm, glmNb } from "../src/entries/regression.js";
-import { glmer, lmer } from "../src/entries/mixed.js";
+import { clmm, clmmSummary, glmer, lmer } from "../src/entries/mixed.js";
 import { coords, coxph, coxZph, roc } from "../src/entries/tests.js";
 
 // Found by the differential fuzzing for 1.52.2 (nucbox, watch1522j)
@@ -119,5 +119,24 @@ describe("glmer on separated data", () => {
     expect(fit.logLik).toBeGreaterThan(-8.959664);
     expect(fit.theta[0]).toBeCloseTo(40.604, 2);
     expect(fit.warnings.some((w) => /may be separated/.test(w))).toBe(true);
+  });
+});
+
+describe("clmm with a variance near 0", () => {
+  // clmm#9500000313: 0.334 to 0.345 or NaN, by the order of the rows
+  const d = {
+    x1: [36.1, 36.8, 36.2, 36.7, 36.6, 36.5, 36.7, 35.7, 36.7, 36.3, 37.8, 36.9, 37.1, 36.8, 36.9, 37, 37.2, 37.3, 37.6, 37.1, 37.3, 37.4, 36.2, 37.7, 37.5, 36.7, 37.3, 37.2, 36, 37, 36.3, 35.5, 36.7, 36.1, 37.2, 37, 37.8, 36.9, 37.2, 36.3, 37.1, 36.2, 36.8, 3620.0000000000005, 36.3, 37.3, 36.8, 36.8, 36.3, 37.3, 37.1, 36.5, 37.7, 36.7, 36.3],
+    id: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s1", "s2", "s3", "s4", "s5"],
+    y: ["1", "3", "1", "5", "2", "5", "3", "4", "2", "1", "1", "3", "2", "1", "2", "2", "4", "4", "1", "3", "3", "5", "2", "5", "5", "4", "4", "1", "1", "4", "2", "3", "3", "2", "4", "5", "5", "1", "4", "2", "3", "2", "5", "4", "1", "2", "4", "5", "3", "3", "1", "1", "3", "4", "5"],
+  };
+  it("has the same standard errors in every order of the rows", () => {
+    // a separate computation with derivatives in the variance (experiments/clmm-variance-near-zero-1522/reference.mjs)
+    const expected = [0.341006, 0.282211, 0.285423, 0.366036, 0.00041997];
+    const n = d.y.length;
+    for (const step of [1, 2, 7, 13, 17, 54]) {
+      const at = <T>(v: T[]): T[] => v.map((_, i) => v[(i * step) % n]!);
+      const s = clmmSummary(clmm("y ~ x1 + (1 | id)", { x1: at(d.x1), id: at(d.id), y: at(d.y) }, { nAGQ: 7 }));
+      s.values.forEach((row, i) => expect(Math.abs(row[1]! / expected[i]! - 1), `step ${step}, row ${i}`).toBeLessThan(2e-5));
+    }
   });
 });

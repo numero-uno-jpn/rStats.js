@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (168)
 - [Where R fails and rStats.js returns a value](#r-fails) (432)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (300)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (301)
 - [Deliberate differences](#design-choice) (740)
 - [Behaviour matched to R](#matched) (68)
 - [Not supported](#unsupported) (35)
@@ -1272,6 +1272,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1740 | 1.52.1 | The standard errors of `glmer` with a covariate in large units | with x near 1e12 lme4 gives 0.342 and 1.99e-6 for the intercept and the slope, and 2.745 and 2.18e-12 (rStats.js's in both units) with x divided by 1e12. The estimates agree; lme4 warns of the scales. | R: lme4 |
 | D1745 | 1.52.1 | `coxme`'s variance stops short of the maximum | (`coxme`): R ends at 0.0163 with the integrated log-likelihood -61.98449, where its own value with the variance held at 0.0476 (rStats.js's estimate) is -61.97915. Where the maximum is at 0 it often returns about 0.0004. | R: coxme |
 | D1784 | 1.52.2 | Standard errors of `glmer` on separated data | : where a level has one outcome only, lme4's finite-difference Hessian is often not positive definite, and it falls back, with a warning, on standard errors that leave out the uncertainty of theta (0.5638 for 0.5724). rStats.js takes the Hessian, and the other coefficients have the standard errors that both give without the rows of that level. | R: lme4 |
+| D1785 | 1.52.2 | Standard errors of `clmm` where the variance of the random effect is nearly 0 | : on 55 rows with a standard deviation of the random effect of 0.003, ordinal gives a standard error of 0.3298 for the first threshold, and `NaN` for all of them in other orders of the same rows. rStats.js gives 0.3410 in every order, the value of a separate computation with derivatives in the variance. Where the information on the variance is lost in rounding, rStats.js also warns that the standard errors cannot be relied on. | R: ordinal |
 
 <a id="r-inaccurate-survival-analysis"></a>
 

@@ -1,0 +1,13 @@
+// clmm の対数尤度を分散 v の滑らかな関数として計算する (v<0 は純虚数の節点。積の実部)。rStats.js の clmm は使わない
+import {readFileSync} from "node:fs";const d=JSON.parse(readFileSync(process.env.T+"/cm/d.json"));const y=d.y.map(v=>+v-1),G=[...new Set(d.id)].map(q=>d.id.flatMap((v,i)=>v===q?[i]:[]));
+// 確率版のガウス・エルミート 12 点 (ニュートン法、対称)
+const n=12,he=(t)=>{let a=1,b=t;for(let k=1;k<n;k++)[a,b]=[b,t*b-k*a];return[b,a]};let fact=1;for(let k=2;k<n;k++)fact*=k;
+const roots=[];for(let t=-7;t<7;t+=.01){if(he(t)[0]*he(t+.01)[0]<0){let r=t+.005;for(let k=0;k<50;k++){const[b,a]=he(r);r-=b/(n*a)}roots.push(r)}}const W=roots.map(r=>fact/(n*he(r)[1]**2));console.log("節点",roots.length,"重みの和",W.reduce((a,b)=>a+b));
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];const F=(re,im)=>{const e=Math.exp(-re),c=1+e*Math.cos(im),s=-e*Math.sin(im),m=c*c+s*s;return[c/m,-s/m]};
+const SE=[.33,.28,.29,.36,4e-4,.2];const P0=[-1.250639,-.2993379,.52357,1.553912,.0002875931,0];
+const nll=z=>{const p=z.map((v,i)=>P0[i]+v*SE[i]),v=p[5],s=Math.sqrt(Math.abs(v));let t=0;for(const I of G){let S=0;roots.forEach((r,k)=>{let q=[1,0];const re=v>=0?s*r:0,im=v>=0?0:s*r;for(const i of I){const e=p[4]*d.x1[i],hi=y[i]===4?[1,0]:F(p[y[i]]-e-re,-im),lo=y[i]===0?[0,0]:F(p[y[i]-1]-e-re,-im);q=mul(q,[hi[0]-lo[0],hi[1]-lo[1]])}S+=W[k]*q[0]});t-=Math.log(S)}return t};
+const gh=(z,K,h)=>{const at=(...s)=>{const q=z.slice();for(const[j,c]of s)q[j]+=c*h;return nll(q)};const f0=nll(z);
+const d1=j=>(8*(at([j,1])-at([j,-1]))-(at([j,2])-at([j,-2])))/(12*h);
+const g=K.map(d1);const H=K.map((i,a)=>K.map((j,b)=>{if(a===b)return(-at([i,2])+16*at([i,1])-30*f0+16*at([i,-1])-at([i,-2]))/(12*h*h);const c=m=>(at([i,m],[j,m])-at([i,m],[j,-m])-at([i,-m],[j,m])+at([i,-m],[j,-m]))/(4*m*m*h*h);return(4*c(1)-c(2))/3}));return{f0,g,H}};
+const inv=A=>{const n=A.length,M=A.map((r,i)=>[...r,...r.map((_,j)=>+(i===j))]);for(let i=0;i<n;i++){let p=i;for(let r=i;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];const v=M[i][i];M[i]=M[i].map(x=>x/v);for(let r=0;r<n;r++)if(r!==i){const c=M[r][i];M[r]=M[r].map((x,j)=>x-c*M[i][j])}}return M.map(r=>r.slice(n))};
+for(const h of[.02,.05])for(const[name,K]of[["v も動かす",[0,1,2,3,4,5]],["v = 0",[0,1,2,3,4]]]){let z=[0,0,0,0,0,0],r;for(let k=0;k<8;k++){r=gh(z,K,h);const C=inv(r.H);K.forEach((j,a)=>z[j]-=C[a].reduce((t,c,b)=>t+c*r.g[b],0))}r=gh(z,K,h);const C=inv(r.H);console.log("刻み",h,name,"ll",(-r.f0).toFixed(10),"v",(z[5]*SE[5]).toPrecision(6),"se",[0,1,2,3,4].map(j=>(Math.sqrt(C[j][j])*SE[j]).toPrecision(6)).join(" "),"|g|",Math.max(...r.g.map(Math.abs)).toExponential(1),K.length===5?"v=0 での v の傾き "+(gh(z,[5],h).g[0]/SE[5]).toPrecision(4):"")}

@@ -671,6 +671,9 @@ function correlatedStarts(s: MixedModelStructure, tau: readonly number[], atZero
   return out;
 }
 
+/** Below this (in the units of the latent variable) the one θ of a model counts as near 0 for its covariance */
+const NEAR_ZERO = 0.05;
+
 /** The Hessian from central differences of the gradient, with Richardson extrapolation; undefined where the gradient is */
 function gradientHessian(g: (x: number[]) => number[] | undefined, x: readonly number[], h0: readonly number[], levels: number): number[][] | undefined {
   const columns: number[][] = [];
@@ -1173,6 +1176,40 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, wa
     const ofTau = scalarPath ? [all[a + pX]! * thetaX[0]!] : tauFromTheta(s, all.slice(a + pX), false);
     return [...all.slice(0, a + pX), ...ofTau.filter((_, k) => !tauBound[k])];
   };
+  /**
+   * The covariance with the derivatives in the variance v = θ² instead of tau = log θ, for one variance near 0. There the
+   * information on tau is of the order of θ⁴ and is lost in rounding (the standard errors of the other parameters changed
+   * by several percent with the order of the rows, or were NaN), but −logLik is a smooth function of v, also at 0. The
+   * steps in v are forward ones, as v cannot be negative.
+   */
+  const covarianceInVariance = (): number[][] | undefined => {
+    const v = theta[0]! ** 2, at = a + pX, h = Math.min(1 / 32, q / (8 * n));
+    const value = (fixed: readonly number[], w: number): number => negLogLik([...fixed, Math.sqrt(w)], false);
+    // the derivatives in the other parameters (central, one Richardson step) and the value, at v, v + h, ..., v + 6 h
+    const rows = Array.from({ length: 7 }, (_, k) => {
+      const w = v + k * h;
+      const slope = (i: number, d: number): number => (value(fixedPart.map((x, m) => (m === i ? x + d : x)), w) - value(fixedPart.map((x, m) => (m === i ? x - d : x)), w)) / (2 * d);
+      return [...fixedPart.map((_, i) => (4 * slope(i, stepsR[i]! / 2) - slope(i, stepsR[i]!)) / 3), value(fixedPart, w)];
+    });
+    // the first derivative in v of the former and the second one of the latter, from the forward differences
+    const first = [0, 1, -1 / 2, 1 / 3, -1 / 4, 1 / 5, -1 / 6], second = [0, 0, 1, -1, 11 / 12, -5 / 6, 137 / 180];
+    const column = rows[0]!.map((_, i) => {
+      let t = 0, differences = rows.map((r) => r[i]!);
+      for (let k = 0; k < 7; k++) {
+        t += (i === at ? second : first)[k]! * differences[0]!;
+        differences = differences.slice(1).map((x, m) => x - differences[m]!);
+      }
+      return ldexp(t / (i === at ? h * h : h), wExp);
+    });
+    if (!column.every(Number.isFinite)) return undefined;
+    const H = Hw.map((r, i) => r.map((x, j) => (i === at ? column[j]! : j === at ? column[i]! : x)));
+    try {
+      // (dtau/dv = 1 / (2 v))
+      return chol2inv(chol(H)).map((r, i) => r.map((x, j) => x / (i === at ? 2 * v : 1) / (j === at ? 2 * v : 1)));
+    } catch {
+      return undefined;
+    }
+  };
   const stepsR = derivativeSteps(xR, xR.map((_, j) => j), psi);
   const Hm = gradientHessian(gradientR, xR, stepsR, 3) ?? numericHessian(objR, xR, stepsR, 3);
   const Hw = Hm.map((r) => r.map((v) => ldexp(v, wExp)));
@@ -1183,6 +1220,7 @@ function clmmFit(formula: string, data: DataFrame, options: ClmmOptions = {}, wa
   const unit = Hw.map((r, i) => (i >= a && i < a + pX && bulk[i - a] !== undefined && r[i]! > n ? Math.sqrt(n / r[i]!) : 1));
   const range = eigenRange(unit.some((v) => v < 1) ? Hw.map((r, i) => r.map((v, j) => v * unit[i]! * unit[j]!)) : Hw);
   if (code === 0 && !(range.min > Math.sqrt(Number.EPSILON) * range.max)) { code = 1; message = "the Hessian is numerically singular"; }
+  if (code !== 0 && scalarPath && !tauBound[0] && theta[0]! < NEAR_ZERO) covInt = covarianceInVariance() ?? covInt;
   // (the other way for a search to end nowhere with the cauchit link: a conditional mode that jumps to another one)
   if (code !== 0 && way.from !== undefined) return undefined;
   if (code !== 0 && link === "cauchit" && !expected && Math.abs(nAGQ) <= 1) {

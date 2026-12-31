@@ -1,0 +1,12 @@
+import {reference} from "./ref.mjs";const A=await import(process.env.T+"/lib-fc192a708.mjs"),B=await import(process.env.T+"/next.mjs");const k=+process.argv[2],Q=+process.argv[3];
+let seed=k*7919+1;const u=()=>(seed=(seed*48271)%2147483647)/2147483647,nr=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.283185307*u());
+const se=(L,f)=>L.clmmSummary(f).values.map(r=>r[1]);const fit=(L,d)=>{try{return L.clmm("y ~ x1 + (1 | id)",d,{nAGQ:Q})}catch{return null}};
+const dist=(a,b)=>Math.max(...b.map((v,i)=>Math.abs(a[i]/v-1)));const R={n:0,nanA:0,nanB:0,changed:0,singular:0},oA=[],oB=[],rA=[],rB=[],bad=[];const t0=performance.now();
+while(performance.now()-t0<45000){const q=6+Math.floor(u()*8),m=4+Math.floor(u()*4),n=q*m;const x=Array.from({length:n},()=>+(nr()*2).toFixed(2)),id=x.map((_,i)=>"s"+(i%q)),y=x.map(v=>{const e=.3*v+Math.log(1/u()-1);return e<-1?"1":e<0?"2":e<1.2?"3":"4"});if(new Set(y).size<4)continue;
+ const at=t=>({x1:x.map((v,i)=>i<3?v+t:v),id,y});const sd=t=>{const f=fit(B,at(t));return f?f.stDev[0]:NaN};let lo=null,hi=null;for(const t of[0,-6,6,-15,15]){const s=sd(t);if(s===0||s<1e-6)lo??=t;else if(s>.05)hi??=t}if(lo===null||hi===null)continue;
+ let ok=null;for(let c=0;c<16;c++){const t=(lo+hi)/2,s=sd(t);if(s>1e-6&&s<.05){ok=t;break}if(s<=1e-6)lo=t;else hi=t}if(ok===null)continue;
+ const d=at(ok),a=fit(A,d),b=fit(B,d);if(!a||!b)continue;const sa=se(A,a),sb=se(B,b);R.n++;if(b.convergence?.code)R.singular++;if(sa.some(Number.isNaN))R.nanA++;if(sb.some(Number.isNaN))R.nanB++;if(dist(sa,sb)!==0)R.changed++;
+ const p=[...Array(n).keys()].map(i=>(i*(n%7?7:11)+3)%n);if(new Set(p).size===n){const D={x1:p.map(i=>d.x1[i]),id:p.map(i=>id[i]),y:p.map(i=>y[i])};oA.push(dist(se(A,fit(A,D)),sa));oB.push(dist(se(B,fit(B,D)),sb))}
+ if(Q>1){const r=reference(d,[...B.clmmSummary(b).values.map(v=>v[0]),b.stDev[0]**2],[...sb.slice(0,4),.2]);rA.push(dist(sa,r.se));const z=dist(sb,r.se);rB.push(z);if(!(z<1e-4))bad.push(`sd ${b.stDev[0].toPrecision(3)} (照合 v ${r.v.toExponential(2)}) ll差 ${(r.ll-b.logLik).toExponential(1)} 後 ${z.toExponential(1)} 前 ${dist(sa,r.se).toExponential(1)} code ${b.convergence?.code}`)}}
+const w=a=>{const s=a.map(v=>Number.isNaN(v)?Infinity:v).sort((x,y)=>x-y);return a.length?`中央 ${s[s.length>>1].toExponential(1)} 最大 ${s.at(-1).toExponential(1)}`:"-"};
+console.log("nAGQ",Q,JSON.stringify(R),"\n 並べ替えの差 前:",w(oA),"後:",w(oB),"\n 照合との差 前:",w(rA),"後:",w(rB),"\n ",bad.slice(0,8).join("\n  "));

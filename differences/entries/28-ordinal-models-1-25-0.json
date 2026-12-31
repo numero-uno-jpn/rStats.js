@@ -2583,6 +2583,57 @@
       ]
     },
     {
+      "id": "D1785",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Ordinal models (1.25.0)"
+        ],
+        "ja": [
+          "順序のあるモデル (1.25.0)"
+        ]
+      },
+      "version": "1.52.2",
+      "text": {
+        "en": "- **Standard errors of `clmm` where the variance of the random effect is nearly 0** (1.52.2): on 55 rows with a standard deviation of the random effect of 0.003, ordinal gives a standard error of 0.3298 for the first threshold, and `NaN` for all of them in other orders of the same rows. rStats.js gives 0.3410 in every order, the value of a separate computation with derivatives in the variance. Where the information on the variance is lost in rounding, rStats.js also warns that the standard errors cannot be relied on.",
+        "ja": "- **変量効果の分散がほぼ 0 のときの `clmm` の標準誤差** (1.52.2): 変量効果の標準偏差が 0.003 になる 55 行のデータで、ordinal は最初の閾値の標準誤差を 0.3298 とし、同じ行を別の順に並べるとすべて `NaN` になります。rStats.js はどの順でも 0.3410 で、分散で微分した別の計算の値と一致します。分散の情報が丸めに埋もれるときは、rStats.js も標準誤差が信頼できないと警告します。"
+      },
+      "functions": [
+        "clmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/clmm-variance-near-zero-1522/log.ja.md",
+        "experiments/clmm-variance-near-zero-1522/r.R",
+        "experiments/clmm-variance-near-zero-1522/r.txt",
+        "experiments/clmm-variance-near-zero-1522/reference.mjs",
+        "test/found1522b.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2027-01-01"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:ordinal",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D1748",
       "kind": "item",
       "section": {
